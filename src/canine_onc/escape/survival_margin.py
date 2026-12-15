@@ -61,11 +61,12 @@ class SurvivalArm:
     label: str
     mst_days: float
     source: str  # PMID or consensus tag
-    censored_long_tail: bool = False  # True when the MST is a reported lower bound (>N days)
+    censored_long_tail: bool = False  # True when the value is a reported lower bound (>N days)
+    endpoint: str = "median survival"  # the time-to-event endpoint, e.g. "time-to-progression"
 
     def __post_init__(self) -> None:
         if self.mst_days <= 0:
-            raise ValueError(f"{self.label}: MST must be a positive number of days")
+            raise ValueError(f"{self.label}: the time-to-event value must be a positive number of days")
         if not self.source:
             raise ValueError(f"{self.label}: a survival arm needs a source")
 
@@ -96,10 +97,10 @@ class SurvivalSuppression:
         return Claim(
             name=f"survival-slowing-{self.treated.label}",
             statement=(
-                f"{self.treated.label} (MST {self.treated.mst_days:g} d) grows net "
-                f"{self.fold_slowing:.2f}x slower than {self.baseline.label} "
-                f"(MST {self.baseline.mst_days:g} d); the finite treated MST means the net "
-                f"growth rate is still POSITIVE, so this slows but does not close the disease."
+                f"{self.treated.label} ({self.treated.endpoint} {self.treated.mst_days:g} d) grows "
+                f"net {self.fold_slowing:.2f}x slower than {self.baseline.label} "
+                f"({self.baseline.endpoint} {self.baseline.mst_days:g} d); the finite treated value "
+                f"means the net growth rate is still POSITIVE, so this slows but does not close the disease."
             ),
             provenance=Provenance(
                 Grade.DERIVED,
@@ -152,6 +153,15 @@ ANCHORED_SURVIVAL: dict[str, SurvivalSuppression] = {
     "nasal_carcinoma": survival_rate_suppression(
         treated=SurvivalArm("nasal RT + firocoxib", 335.0, "PMID:25703137"),
         baseline=SurvivalArm("nasal RT + placebo", 244.0, "PMID:25703137"),
+    ),
+    # Mast cell tumour: a CLEAN within-study two-arm ratio from a double-blind
+    # placebo-controlled RCT (Hahn 2008, PMID 18823406) -- masitinib raised overall
+    # time-to-progression from 75 d (placebo) to 118 d (P=.038). Endpoint is TTP, not
+    # survival, labelled as such. The KIT inhibitor buys ~1.57x net slowing overall
+    # (3.37x as first-line, 253 vs 75 d) -- quantifying why the KIT route is PARTIAL.
+    "mct": survival_rate_suppression(
+        treated=SurvivalArm("MCT masitinib", 118.0, "PMID:18823406", endpoint="time-to-progression"),
+        baseline=SurvivalArm("MCT placebo", 75.0, "PMID:18823406", endpoint="time-to-progression"),
     ),
     # Multiple myeloma: treated MST 540 d (Matus 1986, PMID 3721983). No untreated arm was
     # reported; a conservative historical untreated baseline for symptomatic canine myeloma is
