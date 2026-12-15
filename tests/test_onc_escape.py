@@ -526,9 +526,14 @@ def test_priced_regimen_engine_runs_on_grounded_data_and_abstains_otherwise():
     assert "cns-sanctuary" in led["open_routes"]
     assert led["verdict"] == "OPEN"
     assert led["margins_per_day"]["systemic-bulk"] > 0 > led["margins_per_day"]["cns-sanctuary"]
-    # the deciding quantity: the weakest route cannot be killed at all (access 0)
+    # the deciding quantity: the weakest route is the CNS sanctuary, still sub-bar even
+    # with the one BBB-crossing agent (prednisolone), so the fold-short is finite and > 1
     assert led["access_shortfall"]["worst_route"] == "cns-sanctuary"
-    assert led["access_shortfall"]["fold_short"] is None  # kill 0 -> no finite fold
+    assert led["access_shortfall"]["fold_short"] > 1.0
+    # the computed margin exposes what it stands on, incl. the derived-vs-clinical caveat
+    assert led["evidence_grades"], "grounded grades must be surfaced"
+    assert any("clinical" in v["caveat"] for v in led["evidence_grades"].values())
+    assert "buildable" in led["closure_conditions"]
 
     # every other cancer abstains explicitly rather than inventing inputs
     for cancer in ("osteosarcoma", "mammary", "ctvt", "hepatocellular_carcinoma", "insulinoma"):
