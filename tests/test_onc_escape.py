@@ -505,6 +505,13 @@ def test_survival_margin_is_ratio_only_and_never_closes_on_finite_mst():
     assert (survival_rate_suppression(SurvivalArm("t2", 400.0, "consensus:y"), base).fold_slowing
             > survival_rate_suppression(SurvivalArm("t1", 200.0, "consensus:y"), base).fold_slowing)
 
+    # the guard holds for EVERY anchored cancer: each buys a real (>1x) net slowing,
+    # yet survival alone is OPEN for all of them (finite MST = positive net rate)
+    for key, s in ANCHORED_SURVIVAL.items():
+        assert s.fold_slowing > 1.0, key
+        assert s.net_rate_still_positive, key
+        assert survival_margin_status(s)[0] == "OPEN", key
+
 
 def test_full_catalog_scope_is_enumerated_and_taxonomy_complete():
     """Mission scope: every cancer in CANCER_CATALOG now resolves to a worked

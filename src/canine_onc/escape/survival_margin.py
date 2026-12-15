@@ -144,6 +144,15 @@ ANCHORED_SURVIVAL: dict[str, SurvivalSuppression] = {
         treated=SurvivalArm("HCC lobectomy", 1460.0, "PMID:15521445", censored_long_tail=True),
         baseline=SurvivalArm("HCC non-surgical", 270.0, "PMID:15521445"),
     ),
+    # Nasal carcinoma: a CLEAN within-study two-arm ratio, both arms measured in the
+    # same randomized trial (Cancedda 2015, PMID 25703137) -- RT + firocoxib (OS 335 d)
+    # vs RT + placebo (OS 244 d). No baseline is asserted; the ratio quantifies only the
+    # COX-2 add-on, which buys ~1.37x net slowing (not significant) -- exactly why the
+    # COX-2 microenvironment route is PARTIAL, never CLOSED.
+    "nasal_carcinoma": survival_rate_suppression(
+        treated=SurvivalArm("nasal RT + firocoxib", 335.0, "PMID:25703137"),
+        baseline=SurvivalArm("nasal RT + placebo", 244.0, "PMID:25703137"),
+    ),
     # Multiple myeloma: treated MST 540 d (Matus 1986, PMID 3721983). No untreated arm was
     # reported; a conservative historical untreated baseline for symptomatic canine myeloma is
     # on the order of weeks. We use a deliberately conservative 60-day baseline labelled

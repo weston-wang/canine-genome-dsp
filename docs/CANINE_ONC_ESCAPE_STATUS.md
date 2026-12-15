@@ -39,8 +39,13 @@ rather than a PK-derived kill rate. Using only the RATIO of measured MSTs (an
 exponential-burden-to-fixed-lethal-threshold model, so no absolute kill rate or PK
 is invented), it computes the fold reduction in net growth rate a program buys:
 e.g. massive HCC lobectomy grows ~5.4x net-slower than the non-surgical arm
-(1460 vs 270 d; Liptak 2004), and myeloma melphalan/prednisolone a conservative
-≥9x slower than untreated (540 vs ~60 d; Matus 1986). The guard
+(1460 vs 270 d; Liptak 2004), myeloma melphalan/prednisolone a conservative
+≥9x slower than untreated (540 vs ~60 d; Matus 1986), and — from a clean
+within-study two-arm ratio with no asserted baseline — adding firocoxib to nasal
+radiotherapy buys only ~1.37x net slowing (335 vs 244 d; Cancedda 2015), which is
+exactly why that COX-2 route is PARTIAL and not CLOSED. Entries are added only
+where the survival numbers are PubMed-verified; cancers without a defensible
+measured baseline are deliberately left out rather than given an invented one. The guard
 (`survival_margin_status`) **refuses to upgrade any finite-MST slowing to CLOSED**
 without independent no-regrowth/cure evidence — so survival data quantitatively
 *vindicates* the qualitative ledger (every finite-MST PARTIAL is correctly not
