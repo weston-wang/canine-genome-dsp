@@ -32,6 +32,25 @@ reservoir either failed on intensification or are preclinical, so L3/L6 stay OPE
   (Wilson et al. 2026, Vet J, PMID 41319895): an early-detection feasibility signal,
   not therapeutic, and not accurate enough to act as a screen -- it does not close
   the reservoir route.
+
+Combination re-examination (treat each OPEN route as a wrong-combination problem).
+The standard program engages no tumour-directed immune effector, so the immune route
+(L9) was OPEN. A *different* obtainable combination adds one with MEASURED benefit:
+
+* Extracellular-vimentin (eVim) iBoost conjugate vaccine ADDED to doxorubicin,
+  post-splenectomy, in 23 dogs with visceral HSA vs historical doxorubicin-alone
+  controls: median OS 136 -> 235 d (NOT significant), but the restricted mean
+  survival at one year rose by 81 d (p=0.02) and the 1-year survival rate was 44%
+  vs 14% (p=0.034), with no systemic vaccine toxicity (Engbersen et al. 2025, Int
+  J Mol Sci, PMID 41009669). Anti-eVim antibodies are a named tumour/endothelial-
+  directed immune mechanism, and here the vaccine beat the chemotherapy standard on
+  a significant endpoint -- so L9 moves OPEN -> PARTIAL. It is NOT closed: median OS
+  did not significantly improve and >50% of dogs are dead by one year. (Contrast OSA,
+  where the same eVim platform beat only surgery-alone and L9 stayed OPEN.)
+* A multimodal angiogenesis-directed combination (toceranib + propranolol + piroxicam)
+  produced sustained remission of an unresectable *presumptive* HSA in one dog
+  (Park 2026, Vet Med Sci, PMID 42319213) -- single, histologically unconfirmed case;
+  noted on L3/L8, not a closure.
 """
 
 from __future__ import annotations
@@ -47,6 +66,8 @@ _ACVIM = "consensus:ACVIM-hemangiosarcoma"
 _BRANCH = "branch:codex-branch-audit-clfeiz (HSA durable-response analysis; cited, not reproduced)"
 _EBAT = "PMID:32187827"   # Borgatti 2020, Vet Comp Oncol, eBAT intensification: no benefit, more toxicity
 _PTL = "PMID:38135509"    # Schlein 2024, J Pharmacol Exp Ther, parthenolide (NF-kB): preclinical only
+_EVIM = "PMID:41009669"   # Engbersen 2025, Int J Mol Sci, eVim vaccine + DOX: 1-yr survival 44% vs 14% (p=0.034)
+_TPP = "PMID:42319213"    # Park 2026, Vet Med Sci, toceranib+propranolol+piroxicam: single presumptive-HSA case
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -77,8 +98,9 @@ ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
                 "The vascular/angiogenic niche supports tumour growth and is not closed by standard care.",
                 "microenvironment", _ACVIM),
     EscapeRoute("L9", "Immune evasion",
-                "No tumour-directed immune effector is engaged by the standard program.",
-                "immune", _ACVIM),
+                "The standard program engages no tumour-directed immune effector, but an added "
+                "anti-extracellular-vimentin vaccine beats chemo-alone on 1-year survival.",
+                "immune", _EVIM),
     EscapeRoute("L10", "Metabolic dependency escape",
                 "No metabolic dependency is targeted by this program.",
                 "metabolic", _ACVIM),
@@ -117,8 +139,24 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
                      "none (resistant subclones unaddressed)", None),
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
                      "none (angiogenic microenvironment not closed by standard care)", None),
-        RouteClosure(_U["L9"], ClosureStatus.OPEN,
-                     "none (no tumour-directed immune effector engaged in standard care)", None),
+        # Immune: MEASURED PARTIAL -- eVim vaccine added to doxorubicin beats chemo-alone on
+        # 1-year survival (44% vs 14%, p=0.034) though median OS gain was NS.
+        RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
+                     "anti-eVim vaccine added to doxorubicin engages a tumour/endothelial-directed "
+                     "immune effector and raises 1-year survival to 44% (vs 14% chemo-alone); median "
+                     "OS gain was not significant and most dogs still die within a year",
+                     Claim("hsa-evim-doxorubicin",
+                           "Adding an extracellular-vimentin iBoost vaccine to doxorubicin in 23 dogs "
+                           "with visceral HSA raised 1-year survival to 44% vs 14% for doxorubicin "
+                           "alone (p=0.034) and RMST at 1 year by 81 d (p=0.02), without added "
+                           "toxicity -- a real but partial, non-durable immune benefit (median OS "
+                           "136->235 d was not significant).",
+                           Provenance(Grade.MEASURED, source=_EVIM,
+                                      note="prospective 23-dog cohort vs historical doxorubicin-alone "
+                                      "controls; beats the chemo standard on a significant endpoint, "
+                                      "unlike the same platform in OSA which beat only surgery-alone"),
+                           tags=("often_misreported",)),
+                     sites_open=("durable-metastatic-control", "median-OS")),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted)", None),
     ]

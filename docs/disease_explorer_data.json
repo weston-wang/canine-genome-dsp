@@ -218,8 +218,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 1,
-   "n_open": 9,
+   "n_partial": 2,
+   "n_open": 8,
    "primary_program": "splenectomy + doxorubicin-based chemotherapy (standard of care)",
    "programs": [
     {
@@ -324,12 +324,15 @@
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "OPEN",
-     "mechanism": "No tumour-directed immune effector is engaged by the standard program.",
-     "closing_mechanism": "none (no tumour-directed immune effector engaged in standard care)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "status": "PARTIAL",
+     "mechanism": "The standard program engages no tumour-directed immune effector, but an added anti-extracellular-vimentin vaccine beats chemo-alone on 1-year survival.",
+     "closing_mechanism": "anti-eVim vaccine added to doxorubicin engages a tumour/endothelial-directed immune effector and raises 1-year survival to 44% (vs 14% chemo-alone); median OS gain was not significant and most dogs still die within a year",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:41009669",
+     "sites_open": [
+      "durable-metastatic-control",
+      "median-OS"
+     ]
     },
     {
      "tag": "L10",
@@ -346,6 +349,10 @@
    "partial_sites": {
     "L4": [
      "chemoresistant-and-disseminated-disease"
+    ],
+    "L9": [
+     "durable-metastatic-control",
+     "median-OS"
     ]
    },
    "taxonomy_complete": true,

@@ -55,6 +55,11 @@ Latest-research check (2022-2026, PubMed-verified):
   canine work is mechanistic (post-SBRT sinonasal immune dynamics, neutrophil/
   interferon shifts), not a durable-control outcome study (Ammons et al. 2026, Radiat
   Res, PMID 43164198). L8 stays PARTIAL with high post-RT recurrence unclosed.
+  Combination re-examination of the immune route (L9): a single stage-IV nasal
+  adenocarcinoma achieved radiographic complete response and 638-day survival on
+  anti-PD-1 mAb + toceranib (Hu et al. 2026, Vet Med Sci, PMID 41772973) -- a
+  promising immune/targeted combination, but one unconfirmed-by-cohort case, so L9
+  stays OPEN pending a controlled series.
 * AGASACA: a dose-escalated radiotherapy protocol (10 x 4.0 Gy) gave MEASURED
   long-term locoregional control -- median overall survival 1534 d, local
   progression-free survival 1554 d, 1-year local-PFS 93.3% versus 821 d / 351 d /
