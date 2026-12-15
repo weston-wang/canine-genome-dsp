@@ -61,8 +61,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 1,
-   "n_open": 9,
+   "n_partial": 2,
+   "n_open": 8,
    "primary_program": "amputation + adjuvant carboplatin (standard of care)",
    "programs": [
     {
@@ -154,14 +154,17 @@
     },
     {
      "tag": "L8",
-     "name": "Bone / osteoclast microenvironment",
+     "name": "Tumour microenvironment (bone osteoclast + metastatic myeloid)",
      "axis": "microenvironment",
-     "status": "OPEN",
-     "mechanism": "Osteoclast-driven bone remodelling supports tumour growth; the bisphosphonate attempt did not improve outcome.",
-     "closing_mechanism": "none effective (adding pamidronate to carboplatin did not improve DFI/MST)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "status": "PARTIAL",
+     "mechanism": "Osteoclast-driven bone remodelling and CCL2-CCR2-recruited myeloid cells support tumour growth and metastasis; the osteoclast-directed bisphosphonate attempt failed, but a myeloid-directed losartan+toceranib combination has measured activity.",
+     "closing_mechanism": "myeloid axis partially addressed: losartan (CCL2-CCR2 monocyte-recruitment blockade) + toceranib gives a 50% clinical-benefit rate in lung-metastatic OSA; the bone/osteoclast axis (pamidronate) remains unclosed and the benefit is not durable",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:34580111",
+     "sites_open": [
+      "bone-osteoclast-axis",
+      "durable-metastatic-control"
+     ]
     },
     {
      "tag": "L9",
@@ -189,6 +192,10 @@
    "partial_sites": {
     "L4": [
      "chemoresistant-and-metastatic-clones"
+    ],
+    "L8": [
+     "bone-osteoclast-axis",
+     "durable-metastatic-control"
     ]
    },
    "taxonomy_complete": true,

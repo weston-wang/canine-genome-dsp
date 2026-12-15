@@ -47,6 +47,23 @@ of care, and NOT closing the metastatic route). The key 2025 finding is a
 
 Net: every obtainable immunotherapy either failed its confirmatory/adjuvant trial
 or beat only surgery-alone. L9 stays OPEN -- now on measured negative evidence.
+
+Combination re-examination (the modeled program was the wrong combination for the
+microenvironment route). The standard program adds a bone-directed bisphosphonate
+(pamidronate), which failed. A *different* obtainable combination engages a
+different microenvironment axis with MEASURED benefit:
+
+* High-dose losartan (an angiotensin-receptor blocker that blocks CCL2-CCR2
+  monocyte recruitment and remodels the metastatic myeloid microenvironment),
+  combined with toceranib, was well-tolerated in 28 dogs with lung-metastatic OSA
+  and gave a clinical benefit rate of 50% (Regan et al. 2022, Clin Cancer Res,
+  PMID 34580111). A triple regimen adding carboplatin produced a dramatic
+  short-term radiographic response in one dog followed by progression and death
+  by week 43 (case report; Kwak et al. 2026, Ir Vet J, PMID 41772701).
+* This is a NAMED mechanism (CCL2-CCR2 myeloid-recruitment blockade) with measured
+  canine activity, so the microenvironment route (L8) moves OPEN -> PARTIAL. It is
+  NOT closed: a 50% clinical-benefit rate is not durable control, and the case
+  report confirms rapid escape. Verdict stays OPEN.
 """
 
 from __future__ import annotations
@@ -63,6 +80,8 @@ _CARBO = "PMID:21488959"   # McMahon 2011, JVIM, carboplatin +/- gemcitabine pos
 _PAMID = "PMID:23663234"   # Kozicki 2015, Vet Comp Oncol, pamidronate added no benefit
 _LMNEG = "PMID:39955616"   # Mason 2025, Mol Ther, 118-dog HER2-Listeria: no significant DFI/OS benefit
 _IL15NEG = "PMID:41209004" # Rebhun 2025, Front Immunol, inhaled IL-15: inferior, halted for futility
+_LOSTOC = "PMID:34580111"  # Regan 2022, Clin Cancer Res, losartan+toceranib lung-met OSA: CBR 50%, 28 dogs
+_LOSTOC_CASE = "PMID:41772701"  # Kwak 2026, Ir Vet J, losartan+toceranib+carboplatin: dramatic but transient
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -87,10 +106,11 @@ ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L7", "Genomic instability / clonal heterogeneity",
                 "High aneuploidy generates resistant subclones.",
                 "heterogeneity", _ACVIM),
-    EscapeRoute("L8", "Bone / osteoclast microenvironment",
-                "Osteoclast-driven bone remodelling supports tumour growth; the bisphosphonate "
-                "attempt did not improve outcome.",
-                "microenvironment", _PAMID),
+    EscapeRoute("L8", "Tumour microenvironment (bone osteoclast + metastatic myeloid)",
+                "Osteoclast-driven bone remodelling and CCL2-CCR2-recruited myeloid cells support "
+                "tumour growth and metastasis; the osteoclast-directed bisphosphonate attempt failed, "
+                "but a myeloid-directed losartan+toceranib combination has measured activity.",
+                "microenvironment", _LOSTOC),
     EscapeRoute("L9", "Immune evasion",
                 "No tumour-directed immune effector is engaged by the standard program; the "
                 "best-powered immunotherapy trial (118-dog HER2-Listeria) did not move survival.",
@@ -129,9 +149,23 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      "metastatic death is the norm)", None),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,
                      "none (high aneuploidy / clonal heterogeneity unaddressed)", None),
-        # Microenvironment: OPEN -- pamidronate was tried and added no benefit.
-        RouteClosure(_U["L8"], ClosureStatus.OPEN,
-                     "none effective (adding pamidronate to carboplatin did not improve DFI/MST)", None),
+        # Microenvironment: MEASURED PARTIAL -- bone/osteoclast axis failed (pamidronate),
+        # but a different combination (losartan+toceranib) engages the metastatic myeloid axis.
+        RouteClosure(_U["L8"], ClosureStatus.PARTIAL,
+                     "myeloid axis partially addressed: losartan (CCL2-CCR2 monocyte-recruitment "
+                     "blockade) + toceranib gives a 50% clinical-benefit rate in lung-metastatic "
+                     "OSA; the bone/osteoclast axis (pamidronate) remains unclosed and the benefit "
+                     "is not durable",
+                     Claim("osa-losartan-toceranib",
+                           "High-dose losartan + toceranib was well-tolerated and gave a clinical "
+                           "benefit rate of 50% in 28 dogs with lung-metastatic OSA by blocking "
+                           "CCL2-CCR2 myeloid recruitment -- a real but partial, non-durable effect "
+                           "on the metastatic microenvironment.",
+                           Provenance(Grade.MEASURED, source=_LOSTOC,
+                                      note="prospective 28-dog canine cohort; CBR 50%, not durable; "
+                                      "triple-combo case (PMID 41772701) responded then escaped by wk 43"),
+                           tags=("often_misreported",)),
+                     sites_open=("bone-osteoclast-axis", "durable-metastatic-control")),
         RouteClosure(_U["L9"], ClosureStatus.OPEN,
                      "none; the best-powered confirmatory immunotherapy trials FAILED -- 118-dog "
                      "HER2-Listeria showed no significant DFI/OS benefit (PMID 39955616) and "
