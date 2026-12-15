@@ -154,6 +154,25 @@ ANCHORED_SURVIVAL: dict[str, SurvivalSuppression] = {
         treated=SurvivalArm("nasal RT + firocoxib", 335.0, "PMID:25703137"),
         baseline=SurvivalArm("nasal RT + placebo", 244.0, "PMID:25703137"),
     ),
+    # Urothelial carcinoma: a within-study randomized two-arm ratio (Knapp 2016,
+    # PMID 27376143) -- vinblastine progression-free interval 143 d vs vinblastine +
+    # piroxicam 199 d (remission 22% -> 58%, P<.02). The COX add-on buys ~1.39x on PFI,
+    # quantifying why the COX-2 microenvironment route is PARTIAL not CLOSED. (The study's
+    # OS comparison is confounded by a sequential-piroxicam crossover arm, so the clean
+    # randomized PFI endpoint is used, labelled as PFI.)
+    "urothelial": survival_rate_suppression(
+        treated=SurvivalArm("UC vinblastine + piroxicam", 199.0, "PMID:27376143",
+                            endpoint="progression-free interval"),
+        baseline=SurvivalArm("UC vinblastine alone", 143.0, "PMID:27376143",
+                             endpoint="progression-free interval"),
+    ),
+    # Histiocytic sarcoma: lomustine MST 106 d (Skorupski 2007, PMID 17338159). Untreated
+    # disseminated HS is rapidly fatal (weeks); a conservative 30-day baseline (labelled
+    # consensus) gives a LOWER-bound slowing. Still finite => OPEN.
+    "histiocytic_sarcoma": survival_rate_suppression(
+        treated=SurvivalArm("HS lomustine", 106.0, "PMID:17338159"),
+        baseline=SurvivalArm("HS untreated (conservative)", 30.0, "consensus:HS-untreated"),
+    ),
     # Mast cell tumour: a CLEAN within-study two-arm ratio from a double-blind
     # placebo-controlled RCT (Hahn 2008, PMID 18823406) -- masitinib raised overall
     # time-to-progression from 75 d (placebo) to 118 d (P=.038). Endpoint is TTP, not
