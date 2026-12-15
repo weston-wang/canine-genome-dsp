@@ -28,6 +28,24 @@ Latest-research check (2026, PubMed-verified):
 * SET oncoprotein is highly expressed in canine mammary carcinoma by IHC and is
   proposed as a future target (Ribeiro et al. 2026, J Comp Pathol, PMID 42308593):
   a biomarker observation only, with no therapy -- not a route closure.
+
+Creative combination re-examination of the metastatic-seeding route (L6). Adjuvant
+chemotherapy has no proven survival benefit in dogs, so L6 was OPEN. A *different*,
+creatively repurposed agent -- the hemostatic vasopressin analogue desmopressin
+(DDAVP), given perioperatively to blunt intraoperative tumour-cell dissemination --
+does have randomized canine evidence:
+
+* In a randomized trial of 28 bitches with stage III/IV mammary carcinoma,
+  perioperative DDAVP (1 ug/kg IV) added to en-bloc mastectomy significantly
+  prolonged disease-free survival (P<0.001) and overall survival (P<0.01) in grade
+  2/3 carcinomas versus saline placebo; there was no benefit in grade 1 tumours
+  (Hermo et al. 2011, J Am Anim Hosp Assoc, PMID 21164169). A named antimetastatic
+  mechanism (DDAVP limits survival/spread of residual cells during the surgical
+  window) with MEASURED randomized benefit -> L6 moves OPEN -> PARTIAL. It is NOT a
+  closure: the trial is small and single-centre, the effect is confined to the
+  perioperative window (it does not eradicate an established macrometastatic
+  reservoir), it is grade-dependent, and the feline replication was negative
+  (Wood et al. 2021, Vet Comp Oncol, PMID 32619339).
 """
 
 from __future__ import annotations
@@ -41,6 +59,8 @@ MAMMARY_PROGRAM = "mastectomy +/- ovariohysterectomy (surgical standard; chemo b
 
 _ACVIM = "consensus:ACVIM-mammary"
 _LAPAT = "PMID:43118148"  # Kim 2026, JVIM, lapatinib in metastatic canine mammary carcinoma (retrospective)
+_DDAVP = "PMID:21164169"  # Hermo 2011, JAAHA, RCT perioperative desmopressin: DFS P<0.001, OS P<0.01 (gr 2/3)
+_DDAVP_CAT = "PMID:32619339"  # Wood 2021, Vet Comp Oncol, feline replication NEGATIVE (species caveat)
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux", "Efflux limits any cytotoxic arm.",
@@ -56,8 +76,9 @@ ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L5", "Drug-tolerant persister / dormancy", "Dormant disseminated cells.",
                 "phenotypic", _ACVIM),
     EscapeRoute("L6", "Distant metastatic reservoir (lung/nodes)",
-                "High-grade mammary carcinoma metastasises; surgery controls the primary, not spread.",
-                "sanctuary", _ACVIM),
+                "High-grade mammary carcinoma metastasises; surgery controls the primary, not spread, "
+                "though perioperative desmopressin measurably curbs surgical-window dissemination.",
+                "sanctuary", _DDAVP),
     EscapeRoute("L7", "Clonal heterogeneity", "Resistant subclones in high-grade disease.",
                 "heterogeneity", _ACVIM),
     EscapeRoute("L8", "Hormonal / microenvironment axis",
@@ -93,8 +114,24 @@ def mammary_ledger() -> ClosureLedger:
         RouteClosure(_U["L4"], ClosureStatus.OPEN,
                      "none (adjuvant chemo has no proven survival benefit in dogs)", None),
         RouteClosure(_U["L5"], ClosureStatus.OPEN, "none (dormant disseminated cells unaddressed)", None),
-        RouteClosure(_U["L6"], ClosureStatus.OPEN,
-                     "none (surgery controls the primary; high-grade metastasis is not closed)", None),
+        # Metastatic seeding: MEASURED PARTIAL -- perioperative DDAVP (randomized) curbs
+        # surgical-window dissemination in grade 2/3 disease; not a closure of established spread.
+        RouteClosure(_U["L6"], ClosureStatus.PARTIAL,
+                     "perioperative desmopressin (DDAVP) added to mastectomy significantly prolongs "
+                     "disease-free and overall survival in grade 2/3 carcinoma by limiting surgical-"
+                     "window tumour-cell dissemination; established macrometastasis is not cleared",
+                     Claim("mammary-ddavp",
+                           "In a randomized trial of 28 bitches with stage III/IV mammary carcinoma, "
+                           "perioperative DDAVP (1 ug/kg IV) significantly prolonged disease-free "
+                           "(P<0.001) and overall survival (P<0.01) in grade 2/3 tumours vs placebo, "
+                           "with no benefit in grade 1 -- a real but partial antimetastatic effect "
+                           "confined to the perioperative window.",
+                           Provenance(Grade.MEASURED, source=_DDAVP,
+                                      note="small single-centre RCT (18 vs 10); perioperative-window "
+                                      "mechanism only; grade-dependent; feline replication negative "
+                                      "(PMID 32619339)")),
+                     sites_open=("established-macrometastatic-reservoir", "grade-1-no-benefit",
+                                 "durable-control-not-shown")),
         RouteClosure(_U["L7"], ClosureStatus.OPEN, "none (resistant subclones unaddressed)", None),
         # Hormonal axis: PARTIAL -- OHE/early excision reduce risk (consensus); not a systemic cure.
         RouteClosure(_U["L8"], ClosureStatus.PARTIAL,
