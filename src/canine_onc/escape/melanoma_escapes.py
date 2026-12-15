@@ -16,6 +16,23 @@ Note also the canine-specific biology already recorded in CANCER_CATALOG: BRAF
 mutation is *rare* in canine (oral) melanoma, unlike human cutaneous melanoma, so
 there is no BRAF target route to close here -- the target axis is open for lack
 of a recurrent druggable driver, not for lack of a drug.
+
+Latest-research check (2026, PubMed-verified). The immune route now has a second,
+mechanism-grounded effector beyond Oncept, but it still does not close:
+
+* Gilvetmab, a caninized anti-PD-1 monoclonal antibody, is the first commercially
+  available veterinary immune checkpoint inhibitor (conditional US licensure for
+  melanoma and MCT; Chon et al. 2026, JAVMA review, PMID 42710546). In the pivotal
+  multi-institutional trial (25 melanoma dogs) the melanoma objective response rate
+  was 20% with a median time to progression of only 56 days (Chon et al. 2026,
+  JVIM, PMID 42247661). So the conserved PD-1/PD-L1 axis is now engaged by an
+  OBTAINABLE agent -- a real upgrade over the contested tyrosinase vaccine -- yet a
+  20% ORR / ~8-week TTP is a modest, non-durable PARTIAL: most dogs do not respond
+  and responders progress. The immune route (L9) stays PARTIAL, not CLOSED.
+* Elective nodal irradiation added to hypofractionated RT did NOT improve nodal or
+  distant progression-free intervals or survival (only T-stage stayed significant;
+  Gualtieri et al. 2025, Vet Comp Oncol, 100 dogs, PMID 40677085) -- the distant
+  reservoir (L6) is not closed by widening the local field.
 """
 
 from __future__ import annotations
@@ -29,6 +46,8 @@ MELANOMA_PROGRAM = "surgery/radiotherapy + Oncept (xenogeneic tyrosinase DNA vac
 
 _ACVIM = "consensus:ACVIM-oral-melanoma"
 _ONCEPT = "PMID:36356074"  # Pellin 2022, Vet Sci, Oncept review: survival benefit contested
+_GILV = "PMID:42247661"   # Chon 2026, JVIM, gilvetmab (anti-PD-1): melanoma ORR 20%, TTP 56 d
+_ENI = "PMID:40677085"    # Gualtieri 2025, Vet Comp Oncol, elective nodal RT: no outcome benefit
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -81,23 +100,31 @@ def melanoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L5"], ClosureStatus.OPEN,
                      "none (dormant disseminated cells unaddressed)", None),
         RouteClosure(_U["L6"], ClosureStatus.OPEN,
-                     "none (distant metastasis not reliably prevented; local control != systemic cure)", None),
+                     "none (distant metastasis not reliably prevented; local control != systemic cure; "
+                     "widening the local field with elective nodal irradiation gave no outcome benefit, "
+                     "PMID 40677085)", None),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,
                      "none (single-antigen immune pressure invites antigen-loss escape)", None),
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
                      "none (immunosuppressive microenvironment not addressed)", None),
-        # Immune: PARTIAL -- Oncept engages anti-tyrosinase immunity (registered), but the
-        # survival benefit is contested; do NOT promote to CLOSED.
+        # Immune: PARTIAL -- two obtainable effectors engage immunity (Oncept's anti-tyrosinase
+        # vaccine, contested; gilvetmab anti-PD-1, MEASURED but modest ORR 20%/TTP 56 d). Neither
+        # is durable; do NOT promote to CLOSED.
         RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
-                     "Oncept engages anti-tyrosinase immunity (USDA-licensed); durable survival benefit contested",
-                     Claim("melanoma-oncept",
-                           "The xenogeneic tyrosinase DNA vaccine is USDA-approved for stage II-III "
-                           "canine oral melanoma and engages anti-tyrosinase immunity, but published "
-                           "survival benefit is mixed/contested.",
-                           Provenance(Grade.MEASURED, source=_ONCEPT,
-                                      note="registered mechanism; efficacy for durable survival contested"),
+                     "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested) and "
+                     "gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis "
+                     "(MEASURED melanoma ORR 20%, TTP 56 d); modest, non-durable -- not a closure",
+                     Claim("melanoma-immune-effectors",
+                           "Two obtainable immune effectors act in canine oral melanoma: the xenogeneic "
+                           "tyrosinase DNA vaccine (USDA-approved, survival benefit mixed/contested) and "
+                           "gilvetmab, a caninized anti-PD-1 antibody with MEASURED but modest activity "
+                           "(ORR 20%, median TTP 56 d in 25 dogs). Both engage immunity; neither is durable.",
+                           Provenance(Grade.MEASURED, source=_GILV + "+" + _ONCEPT,
+                                      note="registered/licensed mechanisms; measured ORR 20% TTP 56 d, "
+                                           "most dogs do not respond and responders progress -- not durable"),
                            tags=("often_misreported",)),
-                     sites_open=("durable-survival-benefit-contested", "non-tyrosinase/antigen-loss-clones")),
+                     sites_open=("durable-survival-benefit-not-shown", "80%-non-responders",
+                                 "non-tyrosinase/antigen-loss-clones")),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted)", None),
     ]

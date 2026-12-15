@@ -959,7 +959,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "Early lymphatic/haematogenous metastasis seeds lethal distant disease that local therapy and the vaccine do not reliably prevent.",
-     "closing_mechanism": "none (distant metastasis not reliably prevented; local control != systemic cure)",
+     "closing_mechanism": "none (distant metastasis not reliably prevented; local control != systemic cure; widening the local field with elective nodal irradiation gave no outcome benefit, PMID 40677085)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -992,11 +992,12 @@
      "axis": "immune",
      "status": "PARTIAL",
      "mechanism": "Tumour escapes immune control; the vaccine targets a single lineage antigen (tyrosinase).",
-     "closing_mechanism": "Oncept engages anti-tyrosinase immunity (USDA-licensed); durable survival benefit contested",
+     "closing_mechanism": "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested) and gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis (MEASURED melanoma ORR 20%, TTP 56 d); modest, non-durable -- not a closure",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:36356074",
+     "evidence_source": "PMID:42247661+PMID:36356074",
      "sites_open": [
-      "durable-survival-benefit-contested",
+      "durable-survival-benefit-not-shown",
+      "80%-non-responders",
       "non-tyrosinase/antigen-loss-clones"
      ]
     },
@@ -1014,7 +1015,8 @@
    ],
    "partial_sites": {
     "L9": [
-     "durable-survival-benefit-contested",
+     "durable-survival-benefit-not-shown",
+     "80%-non-responders",
      "non-tyrosinase/antigen-loss-clones"
     ]
    },
