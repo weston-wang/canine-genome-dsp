@@ -47,10 +47,13 @@ a placebo-controlled RCT (Hahn 2008, PMID 18823406) — masitinib buys ~1.57x on
 time-to-progression (118 vs 75 d; 3.37x as first-line), quantifying why that KIT
 route is PARTIAL not CLOSED. Entries are added only where the numbers are
 PubMed-verified; cancers without a defensible measured baseline are deliberately
-left out rather than given an invented one. Together with the lymphoma priced
-engine, **five cancers now carry a computed quantitative margin** (lymphoma
-kill-vs-bar; HCC, myeloma, nasal, MCT net-rate-from-time-to-event); all others are
-qualitative-ledger OPEN until grounded inputs exist. The guard
+left out rather than given an invented one. Osteosarcoma adds a sixth (amputation + carboplatin MST
+321 d; Bergman 1996, PMID 8683484, significantly longer than amputation alone
+P<.001; ~2.4x lower-bound slowing against a conservative consensus baseline).
+Together with the lymphoma priced engine, **six cancers now carry a computed
+quantitative margin** (lymphoma kill-vs-bar; HCC, myeloma, nasal, MCT, OSA
+net-rate-from-time-to-event); all others are qualitative-ledger OPEN until grounded
+inputs exist. The guard
 (`survival_margin_status`) **refuses to upgrade any finite-MST slowing to CLOSED**
 without independent no-regrowth/cure evidence — so survival data quantitatively
 *vindicates* the qualitative ledger (every finite-MST PARTIAL is correctly not

@@ -163,6 +163,17 @@ ANCHORED_SURVIVAL: dict[str, SurvivalSuppression] = {
         treated=SurvivalArm("MCT masitinib", 118.0, "PMID:18823406", endpoint="time-to-progression"),
         baseline=SurvivalArm("MCT placebo", 75.0, "PMID:18823406", endpoint="time-to-progression"),
     ),
+    # Osteosarcoma: amputation + carboplatin MST 321 d (Bergman 1996, PMID 8683484),
+    # which that same prospective trial found significantly longer than amputation alone
+    # (P<.001). No in-study amputation-alone MST is printed, so a conservative 135-day
+    # baseline (labelled consensus) is used as a LOWER bound -- the computed slowing is a
+    # floor, not an overstatement. Still finite => still OPEN (the pulmonary metastatic
+    # reservoir is why).
+    "osteosarcoma": survival_rate_suppression(
+        treated=SurvivalArm("OSA amputation + carboplatin", 321.0, "PMID:8683484"),
+        baseline=SurvivalArm("OSA amputation alone (conservative)", 135.0,
+                             "consensus:OSA-amputation-alone"),
+    ),
     # Multiple myeloma: treated MST 540 d (Matus 1986, PMID 3721983). No untreated arm was
     # reported; a conservative historical untreated baseline for symptomatic canine myeloma is
     # on the order of weeks. We use a deliberately conservative 60-day baseline labelled
