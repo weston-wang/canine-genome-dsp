@@ -4,6 +4,7 @@
     canine-onc cancers       # list common+uncommon cancers; audit therapy coverage
     canine-onc combos        # Pareto-rank lymphoma pairwise combinations
     canine-onc synergy-demo  # synthetic synergy-metric recovery (software check)
+    canine-onc escape        # escape-closure conjunction (never odds) + audits
 
 All quantitative outputs are unvalidated computational hypotheses, not clinical
 recommendations. See VALIDATION.md and LIMITATIONS.md.
@@ -147,6 +148,73 @@ def _cmd_synergy_demo(args: argparse.Namespace) -> int:
     return 0
 
 
+def _print_ledger(led, verbose: bool) -> None:
+    conj = led.conjunction()
+    print(f"\n{led.program}")
+    print(f"  VERDICT: {conj['verdict']}  "
+          f"({conj['n_closed']}/{conj['n_routes']} routes closed; decidable, not odds)")
+    if conj["open_routes"]:
+        print(f"  OPEN routes : {', '.join(conj['open_routes'])}")
+    if conj["partial_routes"]:
+        pr = ", ".join(f"{p['tag']}({';'.join(p['sites_open'])})" for p in conj["partial_routes"])
+        print(f"  PARTIAL     : {pr}")
+    if verbose:
+        for r in conj["routes"]:
+            grade = r["evidence_grade"] or "-"
+            print(f"    [{r['status']:>7}] {r['tag']:<4} {r['name']}  "
+                  f"axis={r['axis']} grade={grade}")
+
+
+def _cmd_escape(args: argparse.Namespace) -> int:
+    from canine_onc.escape import (
+        audit_universe,
+        candidate_ledger,
+        chop_ledger,
+        methodological_ledger,
+    )
+
+    if args.cancer != "lymphoma":
+        print(f"No escape universe is enumerated for '{args.cancer}' yet. "
+              f"Only 'lymphoma' is worked (canine B-cell multicentric).")
+        return 2
+
+    print("=" * 78)
+    print("ESCAPE-CLOSURE CONJUNCTION -- canine B-cell multicentric lymphoma")
+    print("A program holds IFF every escape route is CLOSED. A single OPEN or PARTIAL")
+    print("route makes the conjunction OPEN. This is a decidable verdict, never a probability.")
+    print("Method ported from claude/canine-hs-analysis-graft; enumeration credited to")
+    print("claude/duplicate-codex-prefix-branch-lt1qh6. See docs/CANINE_ONC_ESCAPE_STATUS.md.")
+    print("=" * 78)
+
+    chop = chop_ledger()
+    cand = candidate_ledger()
+    _print_ledger(chop, args.verbose)
+    _print_ledger(cand, args.verbose)
+
+    print("\n" + "-" * 78)
+    print("INDEPENDENT AUDIT (universe rebuilt from an EXTERNAL taxonomy):")
+    rep = audit_universe(cand)
+    print(f"  taxonomy: {rep['taxonomy']}")
+    print(f"  ledger axes: {', '.join(rep['ledger_axes'])}")
+    if rep["complete_against_taxonomy"]:
+        print("  complete against this taxonomy: YES (no new axis demanded). "
+              "Completeness is only against the NAMED taxonomy; a different one may add axes.")
+    else:
+        print(f"  NEW GAPS: {[g['tag'] + ':' + g['axis'] for g in rep['new_gaps']]}")
+
+    print("\n" + "-" * 78)
+    print("METHODOLOGICAL SELF-AUDIT (can the software look good without being good?):")
+    _print_ledger(methodological_ledger(), args.verbose)
+
+    print("\n" + "-" * 78)
+    print("HEADLINE (honest): neither CHOP nor the candidate closes the conjunction.")
+    print("With obtainable agents the CNS sanctuary is open at every evidence grade and")
+    print("the drug-tolerant persister is not closed -- so a decade-durable response is")
+    print("NOT established. The candidate closes NF-kB and tightens efflux/apoptosis/")
+    print("immune/heterogeneity vs CHOP; it does not make the program curative.")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="canine-onc", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -170,6 +238,11 @@ def main(argv: list[str] | None = None) -> int:
 
     c = sub.add_parser("synergy-demo", help="synthetic synergy recovery check")
     c.set_defaults(func=_cmd_synergy_demo)
+
+    c = sub.add_parser("escape", help="escape-closure conjunction (never odds) + audits")
+    c.add_argument("--cancer", default="lymphoma", help="cancer to decide (only 'lymphoma' worked)")
+    c.add_argument("--verbose", action="store_true", help="list every route and its grade")
+    c.set_defaults(func=_cmd_escape)
 
     args = p.parse_args(argv)
     return args.func(args)

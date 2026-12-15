@@ -62,3 +62,31 @@ Full suite: 110 passed, 2 skipped. Reproduce: `PYTHONPATH=src pytest`.
 
 Until a hypothesis clears levels 1–3 of the hierarchy it remains labelled
 `computationally_predicted` in `RESEARCH_STATUS.json`.
+
+## Escape-closure as a validation discipline
+
+The escape-closure layer (`canine_onc.escape`, `docs/ESCAPE_METHODOLOGY.md`)
+turns "does this program achieve durable response?" into a **decidable
+conjunction** over a complete, externally-audited escape universe, rather than a
+probability. Its validation guarantees are structural, not prose:
+
+- **Decidability, not odds.** `ClosureLedger.is_closed()` ANDs the routes;
+  `forbid_odds()` raises if a probability is passed as the verdict. A probability
+  is legitimate only as a labelled sensitivity statement.
+- **The bar is enforced in types.** `RouteClosure` raises if asked to grade a
+  route `CLOSED` on `ASSUMED`/`CONTRADICTED` evidence. Closure requires a named
+  mechanism with evidence that meets *real data OR a rigorous model*.
+- **Completeness is audited from OUTSIDE the list.** `audit_universe()` rebuilds
+  the universe from Hanahan-2022 hallmarks + Holohan-2013/Vasan-2019 resistance
+  axes and reports NEW_GAPs; completeness is claimed only against that named
+  taxonomy. A deliberately incomplete ledger is tested to confirm the audit bites
+  (`tests/test_onc_escape.py::test_independent_audit_flags_a_missing_axis`).
+- **The platform audits itself.** `methodological_ledger()` closes each
+  spurious-success hatch with a passing in-repo control or records it OPEN. The
+  platform is currently **methodologically OPEN** (leakage M1 and multiplicity
+  M6 controls unmet; baseline M3 and selection M7 PARTIAL) and says so.
+- **Negative result as first-class output.** The worked lymphoma case reports
+  **OPEN** for both CHOP and the candidate program: with obtainable agents the
+  CNS sanctuary is open at every evidence grade and the persister is not closed,
+  so a decade-durable response is **not established**. This is reported as the
+  result, not smoothed into a bet.

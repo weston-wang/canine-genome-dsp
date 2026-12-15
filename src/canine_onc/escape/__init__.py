@@ -1,0 +1,92 @@
+"""Escape-closure layer for ``canine_onc``.
+
+Brings the durable-response branches' escape-closure rigour into the
+combination-discovery platform. A therapeutic question is made *decidable* by
+enumerating a complete escape universe (every way the tumour can survive the
+program) and closing each route with evidence that meets the stated bar --
+*real data OR a rigorous model* -- reported as a boolean conjunction, **never**
+as odds.
+
+Layers:
+
+* :mod:`~canine_onc.escape.evidence` -- the honesty substrate: evidence grades
+  (``MEASURED``/``TRANSFERRED``/``DERIVED``/``ASSUMED``/``CONTRADICTED``) and the
+  bar.
+* :mod:`~canine_onc.escape.routes` -- escape routes, per-route closure, and the
+  ledger that ANDs them into a verdict; :func:`~canine_onc.escape.routes.forbid_odds`
+  refuses a probability-as-verdict.
+* :mod:`~canine_onc.escape.audit` -- independent audit that rebuilds the universe
+  from an EXTERNAL taxonomy (Hanahan hallmarks + resistance reviews) and diffs.
+* :mod:`~canine_onc.escape.standard_audit` -- grades load-bearing claims and
+  names what actually fails vs. what is merely "not demonstrated in dogs".
+* :mod:`~canine_onc.escape.methodological` -- the platform auditing its OWN
+  spurious-success hatches as a conjunction.
+* :mod:`~canine_onc.escape.lymphoma_escapes` -- the worked canine B-cell
+  multicentric lymphoma escape universe, graded for CHOP and for a candidate
+  program, with its honest OPEN routes.
+
+Provenance: the method, grades, external-taxonomy audit and the "conjunction not
+odds" rule are ported from ``claude/canine-hs-analysis-graft`` (the method
+reference), with the lymphoma enumeration credited to
+``claude/duplicate-codex-prefix-branch-lt1qh6``. See
+``docs/CANINE_ONC_ESCAPE_STATUS.md`` for the per-rule inventory.
+"""
+
+from __future__ import annotations
+
+from canine_onc.escape.audit import (
+    EXTERNAL_TAXONOMY,
+    AuditOutcome,
+    Candidate,
+    audit_universe,
+)
+from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
+from canine_onc.escape.lymphoma_escapes import (
+    CANDIDATE_PROGRAM,
+    CHOP_PROGRAM,
+    ESCAPE_UNIVERSE,
+    candidate_ledger,
+    chop_ledger,
+)
+from canine_onc.escape.methodological import methodological_ledger
+from canine_onc.escape.routes import (
+    ClosureLedger,
+    ClosureStatus,
+    EscapeRoute,
+    RouteClosure,
+    forbid_odds,
+)
+from canine_onc.escape.standard_audit import (
+    audit_claims,
+    failing,
+    wrongly_reported_as_gaps,
+)
+
+__all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
+    # evidence
+    "Grade",
+    "Provenance",
+    "Claim",
+    "meets_bar",
+    # routes / ledger
+    "ClosureStatus",
+    "EscapeRoute",
+    "RouteClosure",
+    "ClosureLedger",
+    "forbid_odds",
+    # audits
+    "AuditOutcome",
+    "Candidate",
+    "EXTERNAL_TAXONOMY",
+    "audit_universe",
+    "failing",
+    "wrongly_reported_as_gaps",
+    "audit_claims",
+    "methodological_ledger",
+    # lymphoma worked example
+    "ESCAPE_UNIVERSE",
+    "CHOP_PROGRAM",
+    "CANDIDATE_PROGRAM",
+    "chop_ledger",
+    "candidate_ledger",
+]

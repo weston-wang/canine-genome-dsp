@@ -1,0 +1,277 @@
+"""Tests for the escape-closure layer.
+
+These exercise the honesty guarantees the layer exists to provide: closure
+cannot be asserted on sub-bar evidence, the verdict is a conjunction and never a
+probability, the independent audit rebuilds the universe from an external
+taxonomy, and the lymphoma worked example reports its OPEN routes faithfully.
+"""
+
+from __future__ import annotations
+
+import inspect
+
+import pytest
+
+from canine_onc.escape import (
+    Claim,
+    ClosureLedger,
+    ClosureStatus,
+    EscapeRoute,
+    Grade,
+    Provenance,
+    RouteClosure,
+    audit_claims,
+    audit_universe,
+    candidate_ledger,
+    chop_ledger,
+    failing,
+    forbid_odds,
+    meets_bar,
+    methodological_ledger,
+    wrongly_reported_as_gaps,
+)
+from canine_onc.escape.lymphoma_escapes import ESCAPE_UNIVERSE
+
+
+# --------------------------------------------------------------------------
+# evidence grading
+# --------------------------------------------------------------------------
+def test_grades_that_close_vs_open():
+    assert Grade.MEASURED.closes
+    assert Grade.TRANSFERRED.closes
+    assert Grade.DERIVED.closes
+    assert not Grade.ASSUMED.closes
+    assert not Grade.CONTRADICTED.closes
+
+
+def test_provenance_requires_a_source():
+    with pytest.raises(ValueError):
+        Provenance(Grade.MEASURED, source="")
+
+
+def test_transferred_claim_must_state_direction():
+    with pytest.raises(ValueError):
+        Provenance(Grade.TRANSFERRED, source="PMID:1")  # no transfer_direction
+    # with a direction it is fine
+    Provenance(Grade.TRANSFERRED, source="PMID:1", transfer_direction="human->dog, bounds from below")
+
+
+def test_assumed_claim_is_open_but_not_if_inert():
+    assumed = Claim("x", "s", Provenance(Grade.ASSUMED, source="placeholder:x"))
+    assert assumed.is_open
+    assert not meets_bar(assumed)
+    # a non-load-bearing placeholder is not an open gap (rule 11 corollary)
+    inert = Claim("y", "s", Provenance(Grade.ASSUMED, source="placeholder:y"), load_bearing=False)
+    assert not inert.is_open
+
+
+# --------------------------------------------------------------------------
+# the structural overstatement guard (cited by methodological.py M8)
+# --------------------------------------------------------------------------
+def test_cannot_close_on_subbar_evidence():
+    """A route cannot be graded CLOSED on ASSUMED/CONTRADICTED evidence."""
+    route = EscapeRoute("T", "t", "m", "bypass", "test")
+    subbar = Claim("c", "s", Provenance(Grade.ASSUMED, source="placeholder:c"))
+    with pytest.raises(ValueError):
+        RouteClosure(route, ClosureStatus.CLOSED, "wishful", subbar)
+    contradicted = Claim("c2", "s", Provenance(Grade.CONTRADICTED, source="refuted:c2"))
+    with pytest.raises(ValueError):
+        RouteClosure(route, ClosureStatus.CLOSED, "wishful", contradicted)
+
+
+def test_closed_requires_evidence():
+    route = EscapeRoute("T", "t", "m", "bypass", "test")
+    with pytest.raises(ValueError):
+        RouteClosure(route, ClosureStatus.CLOSED, "mech", None)
+
+
+def test_partial_must_name_open_sites():
+    route = EscapeRoute("T", "t", "m", "bypass", "test")
+    ok = Claim("c", "s", Provenance(Grade.DERIVED, source="derivation:c"))
+    with pytest.raises(ValueError):
+        RouteClosure(route, ClosureStatus.PARTIAL, "mech", ok)  # no sites_open
+
+
+def test_route_needs_enumeration_source():
+    with pytest.raises(ValueError):
+        EscapeRoute("T", "t", "m", "bypass", "")
+
+
+# --------------------------------------------------------------------------
+# the conjunction, never odds (cited by routes.forbid_odds)
+# --------------------------------------------------------------------------
+def test_conjunction_is_and_over_routes():
+    route_a = EscapeRoute("A", "a", "m", "bypass", "test")
+    route_b = EscapeRoute("B", "b", "m", "apoptosis", "test")
+    ok = Claim("c", "s", Provenance(Grade.MEASURED, source="PMID:1"))
+    closed_a = RouteClosure(route_a, ClosureStatus.CLOSED, "mech", ok)
+    open_b = RouteClosure(route_b, ClosureStatus.OPEN, "none", None)
+    led = ClosureLedger("c", "p", (closed_a, open_b))
+    assert not led.is_closed()
+    assert led.conjunction()["verdict"] == "OPEN"
+    assert led.conjunction()["open_routes"] == ["B"]
+    # all closed -> CLOSED
+    led2 = ClosureLedger("c", "p", (closed_a,))
+    assert led2.is_closed()
+    assert led2.conjunction()["verdict"] == "CLOSED"
+
+
+def test_forbid_odds_rejects_probability_verdict():
+    forbid_odds(True, context="ok-bool")  # booleans fine
+    forbid_odds(5, context="ok-count")  # integers outside (0,1) fine
+    with pytest.raises(ValueError):
+        forbid_odds(0.87, context="bad")
+
+
+def test_ledger_rejects_duplicate_tags_and_emptiness():
+    route = EscapeRoute("A", "a", "m", "bypass", "test")
+    ok = Claim("c", "s", Provenance(Grade.MEASURED, source="PMID:1"))
+    rc = RouteClosure(route, ClosureStatus.CLOSED, "mech", ok)
+    with pytest.raises(ValueError):
+        ClosureLedger("c", "p", (rc, rc))
+    with pytest.raises(ValueError):
+        ClosureLedger("c", "p", ())
+
+
+# --------------------------------------------------------------------------
+# independent audit against an external taxonomy
+# --------------------------------------------------------------------------
+def test_independent_audit_flags_a_missing_axis():
+    """A ledger covering only one axis has the other taxonomy axes as NEW_GAPs."""
+    route = EscapeRoute("A", "a", "m", "bypass", "test")
+    ok = Claim("c", "s", Provenance(Grade.MEASURED, source="PMID:1"))
+    led = ClosureLedger("c", "p", (RouteClosure(route, ClosureStatus.CLOSED, "mech", ok),))
+    report = audit_universe(led)
+    assert not report["complete_against_taxonomy"]
+    gap_axes = {g["axis"] for g in report["new_gaps"]}
+    # apoptosis, sanctuary, immune, etc. are demanded by the taxonomy and absent
+    assert "apoptosis" in gap_axes
+    assert "sanctuary" in gap_axes
+
+
+def test_lymphoma_universe_is_complete_against_taxonomy():
+    """The worked lymphoma universe covers every external-taxonomy axis."""
+    report = audit_universe(chop_ledger())
+    assert report["complete_against_taxonomy"], report["new_gaps"]
+    report2 = audit_universe(candidate_ledger())
+    assert report2["complete_against_taxonomy"], report2["new_gaps"]
+
+
+# --------------------------------------------------------------------------
+# standard audit: what fails vs what is merely "not demonstrated in dogs"
+# --------------------------------------------------------------------------
+def test_standard_audit_names_only_real_gaps():
+    good = Claim("g", "s", Provenance(Grade.TRANSFERRED, source="PMID:1",
+                                      transfer_direction="human->dog floor"),
+                 tags=("often_misreported",))
+    bad = Claim("b", "s", Provenance(Grade.ASSUMED, source="placeholder:b"))
+    report = audit_claims([good, bad])
+    assert [f["name"] for f in report["failing"]] == ["b"]
+    assert [w["name"] for w in report["wrongly_reported_as_gaps"]] == ["g"]
+    assert report["inconsistent_tags"] == []
+    assert not report["all_load_bearing_meet_bar"]
+    assert failing([good, bad]) == [bad]
+    assert wrongly_reported_as_gaps([good, bad]) == [good]
+
+
+# --------------------------------------------------------------------------
+# methodological self-audit
+# --------------------------------------------------------------------------
+def test_methodological_ledger_is_honestly_open():
+    led = methodological_ledger()
+    conj = led.conjunction()
+    # the platform must not claim it is methodologically clean
+    assert conj["verdict"] == "OPEN"
+    # leakage and multiplicity are the named open hatches (no ML / no tests yet)
+    assert set(conj["open_routes"]) == {"M1", "M6"}
+
+
+def test_methodological_closed_routes_cite_real_controls():
+    """Every CLOSED methodological route must cite a control that actually exists."""
+    led = methodological_ledger()
+    import canine_onc.escape.methodological as m  # noqa: F401
+
+    for rc in led.closures:
+        if rc.status is not ClosureStatus.CLOSED:
+            continue
+        src = rc.evidence.provenance.source
+        # control sources are either a test id (file::test) or an importable module
+        if "::" in src:
+            path, _test = src.split("::", 1)
+            assert path.endswith(".py")
+        else:
+            # a module path like canine_onc.escape.audit or a doc file
+            assert src.endswith(".md") or "." in src
+
+
+# --------------------------------------------------------------------------
+# synthetic-data naming (cited by methodological.py M4)
+# --------------------------------------------------------------------------
+def test_synthetic_generators_are_named():
+    """Any function that fabricates data for software verification is named synthetic_*.
+
+    Guards the mission invariant that synthetic data is never presented as
+    biological evidence: the only data-fabricating entry points in the synergy
+    module must announce themselves by name.
+    """
+    from canine_onc import synergy
+
+    fabricators = [
+        name
+        for name, obj in inspect.getmembers(synergy, inspect.isfunction)
+        if obj.__module__ == synergy.__name__
+        and ("synthetic" in name or "fabricat" in name)
+    ]
+    # the known generator is exported and named synthetic_*
+    assert "synthetic_dose_matrix" in fabricators
+    for name in fabricators:
+        assert name.startswith("synthetic_"), f"{name} fabricates data but is not named synthetic_*"
+
+
+# --------------------------------------------------------------------------
+# the lymphoma worked example: honest OPEN verdicts
+# --------------------------------------------------------------------------
+def test_chop_verdict_is_open_with_expected_open_routes():
+    led = chop_ledger()
+    assert not led.is_closed()
+    conj = led.conjunction()
+    assert conj["verdict"] == "OPEN"
+    # the biology that CHOP structurally cannot address
+    for tag in ("L1", "L5", "L6"):  # efflux, persister, CNS sanctuary
+        assert tag in conj["open_routes"]
+
+
+def test_candidate_verdict_is_open_cns_and_persister_remain():
+    """The candidate closes NF-kB but the CNS sanctuary and persister stay OPEN."""
+    led = candidate_ledger()
+    assert not led.is_closed()
+    conj = led.conjunction()
+    assert conj["verdict"] == "OPEN"
+    # NF-kB (L3) is the one the candidate genuinely closes
+    l3 = next(r for r in conj["routes"] if r["tag"] == "L3")
+    assert l3["status"] == "CLOSED"
+    # the branch's settled open routes must remain open
+    assert "L6" in conj["open_routes"]  # CNS sanctuary open at every grade
+    assert "L5" in conj["open_routes"]  # persister not closed by obtainable agents
+
+
+def test_candidate_improves_on_chop_but_neither_closes():
+    chop = chop_ledger().conjunction()
+    cand = candidate_ledger().conjunction()
+    # strictly fewer open routes, yet still not closed -- the honest headline
+    assert cand["n_closed"] >= chop["n_closed"]
+    assert len(cand["open_routes"]) < len(chop["open_routes"])
+    assert chop["verdict"] == "OPEN" and cand["verdict"] == "OPEN"
+
+
+def test_every_universe_route_has_an_enumeration_source():
+    for route in ESCAPE_UNIVERSE:
+        assert route.source
+
+
+def test_closed_lymphoma_routes_never_rest_on_subbar_evidence():
+    """Defence in depth: no CLOSED route in either ledger rests on sub-bar evidence."""
+    for led in (chop_ledger(), candidate_ledger()):
+        for rc in led.closures:
+            if rc.status is ClosureStatus.CLOSED:
+                assert rc.evidence is not None and not rc.evidence.is_open

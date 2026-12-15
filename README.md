@@ -81,6 +81,20 @@ What it does:
   experimental), standard of care, and candidate therapies. Canine-specific
   drivers are captured faithfully (e.g. urothelial **BRAF V595E**, histiocytic
   **PTPN11**, CTVT **LINE-1/MYC**, and the *rarity* of BRAF in canine melanoma).
+- **Escape-closure** (`canine_onc.escape`, [`docs/ESCAPE_METHODOLOGY.md`](docs/ESCAPE_METHODOLOGY.md)):
+  turns "does this program achieve durable response?" into a **decidable boolean
+  conjunction** over a complete, externally-audited escape universe — *never
+  odds*. Evidence is graded to a "real data OR rigorous model" bar; a route
+  cannot be graded CLOSED on sub-bar evidence (it raises). An independent audit
+  rebuilds the universe from an EXTERNAL taxonomy (Hanahan-2022 hallmarks +
+  Holohan-2013/Vasan-2019 resistance axes), and a methodological self-audit holds
+  the platform's own spurious-success hatches to the same standard. Worked for
+  canine B-cell lymphoma: **both CHOP and a candidate anchored program are OPEN**
+  — with obtainable agents the CNS sanctuary is open at every evidence grade and
+  the drug-tolerant persister is not closed, so a decade-durable response is
+  **not established** (the honest negative result). Method ported and credited
+  from the repository's durable-response branches; see
+  [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
 
 ```bash
 pip install -e '.[dev]'            # or: pip install numpy scipy scikit-learn pytest
@@ -88,6 +102,7 @@ canine-onc catalog                 # validate DATA + THERAPY catalogs
 canine-onc cancers                 # list common+uncommon cancers; therapy-coverage audit
 canine-onc synergy-demo            # synthetic synergy-metric recovery
 canine-onc combos --top 15         # Pareto-rank lymphoma combinations
+canine-onc escape --verbose        # escape-closure conjunction (never odds) + audits
 PYTHONPATH=src python3 scripts/run_phase1_lymphoma.py   # reproducible experiments → results/
 ```
 

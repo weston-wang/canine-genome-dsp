@@ -20,6 +20,15 @@ program is an ongoing research effort, not a one-shot task.
    `open`. The catalog validators will reject violations; do not bypass them.
 6. **Beat a baseline or drop it.** A DSP/ML method is retained only if it beats
    a conventional baseline (BENCHMARKS.md), not because it is novel.
+7. **Durability is a conjunction, never odds.** A durable-response / "will this
+   program hold" question is answered by enumerating a complete escape universe
+   and closing each route with bar-meeting evidence (`canine_onc.escape`),
+   reported as a boolean conjunction — never a probability. A route is CLOSED
+   only by a named mechanism whose evidence meets *real data OR a rigorous model*;
+   "not demonstrated in dogs" is not itself a gap; sub-bar closure is structurally
+   refused. Completeness is claimed only against a NAMED external taxonomy. Report
+   OPEN routes faithfully; never promote an open route to closed. See
+   `docs/ESCAPE_METHODOLOGY.md` and `docs/CANINE_ONC_ESCAPE_STATUS.md`.
 
 ## Workflow
 
@@ -41,6 +50,10 @@ program is an ongoing research effort, not a one-shot task.
 - Catalogs are JSON at the repo root and are loaded/validated via
   `canine_onc.catalog`, never parsed ad hoc.
 - torch is optional at test time; keep `canine_onc` CPU-only and dependency-light.
+- Escape universes live in `canine_onc.escape`; grade evidence via `Grade`/
+  `Provenance`/`Claim` and decide with `ClosureLedger`, never ad hoc. When you
+  port enumeration or numbers from another branch, credit the source in the
+  module docstring and in `docs/CANINE_ONC_ESCAPE_STATUS.md` (inventory it).
 
 ## Git / CI
 

@@ -54,6 +54,29 @@ its criteria are met — not because code was written. Status is mirrored in
       melanoma already scaffolded in `canine_dsp`.
 - **Gate (per cancer):** Phase-1 criteria met without regressing lymphoma.
 
+## Escape-closure methodology — ✅ completed (method), 🔶 depth outstanding
+- [x] Durability as a decidable boolean conjunction over a complete,
+      externally-audited escape universe, never odds (`canine_onc.escape`,
+      `docs/ESCAPE_METHODOLOGY.md`, `reports/004`). Method ported/credited from
+      `claude/canine-hs-analysis-graft`; lymphoma enumeration credited to
+      `claude/duplicate-codex-prefix-branch-lt1qh6`.
+- [x] Evidence grading to a "real data OR rigorous model" bar; structural refusal
+      to grade a route CLOSED on sub-bar evidence; independent external-taxonomy
+      audit; methodological self-audit of the platform's own spurious-success
+      hatches.
+- [x] Worked for canine B-cell multicentric lymphoma: CHOP and a candidate
+      anchored program are **both OPEN** (CNS sanctuary + persister not closed
+      with obtainable agents) — the honest negative result.
+- [ ] Port the derived-margin PK/PD clock into `canine_onc` so grades are
+      recomputed here rather than cited from the branch.
+- [ ] Enumerate escape universes for the other 21 catalogued cancers.
+- [ ] Close the platform's own methodological routes: leakage holdouts (M1),
+      multiple-hypothesis correction (M6), biological ranking baseline (M3),
+      drug-universe-vs-ATC-L01 audit (M7).
+- **Gate (per cancer):** every enumerated route CLOSED with bar-meeting evidence
+  and the universe complete against a named external taxonomy, or the OPEN routes
+  reported faithfully. A probability is never the verdict.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

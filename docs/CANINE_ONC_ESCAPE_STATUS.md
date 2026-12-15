@@ -1,0 +1,94 @@
+# `canine_onc` escape-closure: status, credit, and HS-reference inventory
+
+State of the escape-closure layer (`canine_onc.escape`) ported into the
+combination-discovery platform. Read this before answering any "did we cover X /
+what's still open" question about the escape layer. Update it in the same session
+as any new result.
+
+## Settled (do not re-raise as new)
+
+- **The verdict is a conjunction, never odds.** `ClosureLedger.is_closed()` ANDs
+  the routes; `forbid_odds()` raises if a probability is passed as a verdict.
+- **The bar is "real data OR a rigorous model."** "Not demonstrated in dogs" is
+  not, by itself, a gap. A justified transfer closes a route, graded
+  `TRANSFERRED` with a written direction. See `ESCAPE_METHODOLOGY.md` §2.
+- **Both lymphoma programs are `OPEN`.** CHOP closes 1/10 routes; the candidate
+  (doxorubicin + caninized anti-CD20 + verdinexor) closes NF-κB and partials
+  efflux/apoptosis/immune/heterogeneity, but the **CNS sanctuary (L6) is open at
+  every evidence grade** and the **drug-tolerant persister (L5)** is not closed
+  by obtainable agents. A decade-durable response is **not established**. This is
+  the lymphoma branch's settled finding, carried faithfully.
+- **Completeness is only against the named taxonomy.** The lymphoma universe is
+  complete against Hanahan-2022 hallmarks + Holohan-2013/Vasan-2019 resistance
+  axes; a different taxonomy may add axes. The audit says so.
+- **The platform's methodological self-audit is `OPEN`.** Leakage (M1) and
+  multiplicity (M6) controls are named but unmet; baseline (M3) and selection
+  (M7) are `PARTIAL`. The software does not claim to be clean.
+
+## Inventory of the HS method reference (HS-branch `CLAUDE.md` rule 3)
+
+Every escape/closure component of `origin/claude/canine-hs-analysis-graft` (the
+method reference), listed before the port. Scope for this port: bring the
+escape-closure *rigour* into `canine_onc` combined with the platform mission. An
+item is **skipped** only where it does not bear on that, with the reason. Skips
+are flagged for the user's confirmation and were not confirmed interactively.
+
+| HS component | what it does | status here |
+|---|---|---|
+| `core/evidence.py` `Measurement`/`Population`/`ProvenanceError`, provenance-as-structure | a value cannot be read for a population that did not produce it | **Adapted** (`escape/evidence.py`): `Grade`/`Provenance`/`Claim` with the same intent — provenance is required structure; a `TRANSFERRED` claim must state its direction; `MEASURED` is reserved for the case under analysis. The per-`(species,disease,agent)` triple `value_for()` guard is **not** reproduced (no numeric potency store in `canine_onc` yet); folded into grading. Revisit when `canine_onc` stores potencies. |
+| `deterministic_closure.py` | the decade as a conjunction of closed routes, not a probability; names a successor agent per route | **Ported** (`escape/routes.py`): `ClosureLedger.conjunction()` + `is_closed()`; `forbid_odds()` guard. The HS "successor agent per reroute → switch, not terminal" is represented by `closing_mechanism` per route. The margin/growth-bar arithmetic is HS-specific and **skipped** here (no canine-lymphoma PK/PD clock in `canine_onc`; it lives on the lymphoma branch). |
+| `escape_audit.py` | independent universe rebuilt from the literature (Holohan/Vasan + per-class + case biology), diffed by mechanism; ALREADY_IN_LIST / SUBSUMED / NEW_GAP | **Ported** (`escape/audit.py`): same three outcomes, diffed by axis against Hanahan-2022 + Holohan-2013 + Vasan-2019. The **per-drug-class** and **case-specific** enumeration arms are **partly adapted** — the methodological self-audit (M7) records the drug-universe-vs-ATC-L01 diff as still `PARTIAL`. Revisit when the drug universe is audited against ATC L01. |
+| `standard_audit.py` | grades live inputs against the stated bar; separates genuine gaps from "not shown in a dog" | **Ported** (`escape/standard_audit.py`): `failing()`, `wrongly_reported_as_gaps()`, `audit_claims()`. |
+| `core/mgmt_escape.py` | HS/brain-specific MGMT repair escape | **Skipped**: no lymphoma analogue (the P-gp efflux route plays the equivalent "resistance mechanism measured present" role, L1). Flagged. |
+| `docs/AUDIT_TRAIL.md`, HS write-ups | HS narrative outputs | **Skipped** as outputs; this layer's write-up is `ESCAPE_METHODOLOGY.md` + this file + report 004. |
+| HS growth-bar derivation (`pkpd.GROWTH_PER_DAY` → derived, conservative) | the single most load-bearing number, made `DERIVED` | **Skipped here, inherited on the lymphoma branch** (bar ~0.090/day set by P-gp, chemo moves it ~2%). `canine_onc` references the branch's bar as provenance; it does not recompute it. |
+
+## Inventory of the lymphoma-branch enumeration (credit)
+
+The ten-route lymphoma escape universe and every grounded number are ported from
+`origin/claude/duplicate-codex-prefix-branch-lt1qh6`
+(`docs/LYMPHOMA_STATUS.md`, `LYMPHOMA_COVERAGE_LEDGER.md`,
+`LYMPHOMA_DURABLE_RESPONSE.md`). Mapping:
+
+| `canine_onc` route | axis | branch source |
+|---|---|---|
+| L1 P-gp/ABCB1 efflux | pharmacokinetic | bar ~0.090/day; valspodar RCT negative (PMID 28357033) |
+| L2 CD20 antigen loss | target | exons 4–5 absent (PMID 32002286) |
+| L3 NF-κB via TRAF3 loss | bypass | TRAF3 58.1% founder (PMID 39922874) |
+| L4 TP53 apoptosis resistance | apoptosis | TP53 25.6% founder (PMID 39922874) |
+| L5 drug-tolerant persister | phenotypic | two-state dormancy; short ~1.16× |
+| L6 CNS sanctuary | sanctuary | open at every grade; closes only with trial-stage CD20 CAR-T + RT |
+| L7 clonal heterogeneity | heterogeneity | ~3% late drug-resistant tail |
+| L8 microenvironment/niche | microenvironment | unscoped in dogs (flagged) |
+| L9 immune evasion/checkpoint | immune | anti-PD-1 potency ASSUMED; caninized anti-CD20 established (PMID 38662527) |
+| L10 asparagine dependency | metabolic | ASNS-low subset (L-asparaginase compartment) |
+
+Candidate anchored set and its margins (branch): doxorubicin + caninized
+anti-CD20 + verdinexor, +0.101/day, clears by day 51, TP53 closes on strict
+potency at only +0.009; CAR-T persistence ~14–50 d (PMID 32002286, 35898541);
+half-body irradiation durability (PMID 42525883).
+
+## Known gaps (factual)
+
+- **L8 microenvironment is thin.** It is OPEN in both ledgers and backed only by
+  the branch's "no canine mechanistic data found" note. It is honestly a weak
+  axis, not a closed one.
+- **No canine-lymphoma PK/PD clock in `canine_onc`.** The potency/exposure/margin
+  arithmetic that justifies the branch's grades lives on the lymphoma branch;
+  `canine_onc` cites it as provenance rather than recomputing it. A derived-margin
+  port is future work (report 004 "next").
+- **Drug-universe audit (M7) is `PARTIAL`.** The escape universe is diffed vs an
+  external taxonomy; the *drug* universe is not yet diffed vs ATC L01.
+- **Methodological M1/M6 are OPEN.** No ML model (leakage control) and no emitted
+  hypothesis tests (multiplicity control) exist in `canine_onc` yet; the
+  requirements are named, not met.
+- **Only lymphoma is worked.** The other 21 catalogued cancers have no escape
+  universe yet; `canine-onc escape --cancer X` returns "not enumerated".
+
+## Tests and entry point
+
+- `tests/test_onc_escape.py` (22 tests): grading, the sub-bar-closure refusal,
+  the odds guard, the independent audit (incl. a deliberately incomplete ledger
+  flagged with NEW_GAPs), the methodological self-audit, and the lymphoma OPEN
+  verdicts.
+- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --verbose`.

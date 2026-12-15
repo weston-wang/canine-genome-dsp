@@ -1,0 +1,350 @@
+"""Canine B-cell multicentric lymphoma: the escape universe, graded honestly.
+
+This is the worked example of the escape-closure method inside ``canine_onc``:
+the finite set of ways canine B-cell multicentric lymphoma survives a therapy,
+and, for two programs (standard-of-care CHOP and a candidate anchored program),
+whether each route is CLOSED / PARTIAL / OPEN under the stated bar. The verdict
+is the boolean conjunction (:class:`~canine_onc.escape.routes.ClosureLedger`),
+never odds.
+
+**Provenance and credit.** The enumeration and every grounded number here are
+ported from the lymphoma durable-response work on
+``origin/claude/duplicate-codex-prefix-branch-lt1qh6`` (``docs/LYMPHOMA_STATUS.md``,
+``docs/LYMPHOMA_COVERAGE_LEDGER.md``, ``docs/LYMPHOMA_DURABLE_RESPONSE.md``),
+which itself ports the method from ``origin/claude/canine-hs-analysis-graft``.
+Nothing is invented here. Where that branch recorded a route as open at every
+evidence grade, it is OPEN here; the method forbids promoting it.
+
+**The honest headline both programs reach.** Neither CHOP nor the candidate
+closes the conjunction. The branch's settled finding stands: *with licensed and
+off-label agents only, nothing outcome-graded clears the B-cell persister, and
+the CNS sanctuary is open at every evidence grade.* A decade-durable response is
+therefore NOT established for an obtainable canine program; the ledger names
+exactly which routes are open rather than smearing the result into a probability.
+
+Key grounded facts carried over (see that branch for the derivations):
+
+* The growth/efflux bar (~0.090/day) is set by P-glycoprotein; a canine
+  randomised trial of valspodar + doxorubicin (n=20, PMID 28357033) showed no
+  survival difference -- efflux is not closed from the drug side with chemo.
+* CD20 antigen loss is observed in dogs (exons 4 and 5 absent, PMID 32002286),
+  so anti-CD20 carries a target-escape route.
+* TP53 (25.6%) and TRAF3 (58.1%) are founder lesions (PMID 39922874) -- present
+  from diagnosis, so earlier detection cannot remove them.
+* Low-dose-rate half-body irradiation added to CHOP improves first-remission
+  durability (39% vs 8.7% at 2y; 18% vs 4.4% at 5y; n=75 vs 115, PMID 42525883).
+* Caninized anti-CD20 products are established (PMID 38662527); measured CAR-T
+  persistence in dogs is ~14-50 days (PMID 32002286, 35898541).
+* Smallest anchored B-cell set that maximises the margin: doxorubicin + caninized
+  anti-CD20 antibody + verdinexor (XPO1) (+0.101/day; TP53 closes on strict
+  potency at only +0.009; the persister remains short by ~1.16x).
+"""
+
+from __future__ import annotations
+
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
+
+__all__ = [
+    "CANDIDATE_PROGRAM",
+    "CHOP_PROGRAM",
+    "ESCAPE_UNIVERSE",
+    "candidate_ledger",
+    "chop_ledger",
+]
+
+_BRANCH = "branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md"
+
+CHOP_PROGRAM = "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)"
+CANDIDATE_PROGRAM = (
+    "doxorubicin + caninized anti-CD20 antibody + verdinexor (XPO1) "
+    "-- smallest anchored B-cell set"
+)
+
+
+# --------------------------------------------------------------------------
+# The escape universe: one route per capability axis the external taxonomy
+# (canine_onc.escape.audit.EXTERNAL_TAXONOMY) demands. Disease-level routes for
+# canine B-cell multicentric lymphoma; closure is graded per program below.
+# --------------------------------------------------------------------------
+ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
+    EscapeRoute(
+        "L1", "P-glycoprotein / ABCB1 drug efflux",
+        "Membrane efflux lowers intracellular exposure of substrate drugs; sets the "
+        "~0.090/day growth bar the program must beat.",
+        "pharmacokinetic", _BRANCH,
+    ),
+    EscapeRoute(
+        "L2", "CD20 antigen loss",
+        "Loss/truncation of CD20 (exons 4-5 absent, PMID 32002286) removes the epitope "
+        "that antigen-targeted agents depend on.",
+        "target", _BRANCH,
+    ),
+    EscapeRoute(
+        "L3", "Constitutive NF-kB survival via TRAF3 loss",
+        "TRAF3 loss-of-function (58.1% founder, PMID 39922874) drives constitutive "
+        "NF-kB pro-survival signalling independent of the targeted node.",
+        "bypass", _BRANCH,
+    ),
+    EscapeRoute(
+        "L4", "Apoptosis resistance via TP53 loss",
+        "TP53 loss-of-function (25.6% founder, PMID 39922874) blunts the intrinsic "
+        "apoptotic response that cytotoxics rely on.",
+        "apoptosis", _BRANCH,
+    ),
+    EscapeRoute(
+        "L5", "Drug-tolerant persister / dormancy",
+        "A non-dividing (duty-cycled) sub-population survives division-gated agents; "
+        "the two-state persister wall (f=1, r=1).",
+        "phenotypic", _BRANCH,
+    ),
+    EscapeRoute(
+        "L6", "CNS pharmacological sanctuary",
+        "The blood-brain barrier shields CNS-resident disease from agents that do not "
+        "penetrate; relapse seeds from the privileged site.",
+        "sanctuary", _BRANCH,
+    ),
+    EscapeRoute(
+        "L7", "Clonal heterogeneity / resistant subclone",
+        "Pre-existing or acquired resistant subclones form a late drug-resistant tail "
+        "(~3% at the bar) not removed by clearing the bulk.",
+        "heterogeneity", _BRANCH,
+    ),
+    EscapeRoute(
+        "L8", "Microenvironment / niche protection",
+        "Stromal and marrow-niche signalling can shelter residual cells; unscoped in "
+        "dogs (no canine mechanistic data found).",
+        "microenvironment", _BRANCH,
+    ),
+    EscapeRoute(
+        "L9", "Immune evasion / checkpoint",
+        "Downregulated antigen presentation and checkpoint engagement let cells evade "
+        "immune effectors not recruited by the program.",
+        "immune", _BRANCH,
+    ),
+    EscapeRoute(
+        "L10", "Asparagine metabolic dependency escape",
+        "Tumour asparagine-synthetase status governs dependence on exogenous "
+        "asparagine; the ASNS-low subset is the asparaginase-sensitive compartment.",
+        "metabolic", _BRANCH,
+    ),
+)
+_U = {r.tag: r for r in ESCAPE_UNIVERSE}
+
+
+# --------------------------------------------------------------------------
+# CHOP -- standard of care. Effective (median PFS ~176 d) but not curative; the
+# conjunction is OPEN, with most routes unaddressed by a cytotoxic backbone.
+# --------------------------------------------------------------------------
+def chop_ledger() -> ClosureLedger:
+    """Escape closure of canine B-cell lymphoma under CHOP. Verdict: OPEN."""
+    c = [
+        # L1 efflux: OPEN. Doxorubicin and vincristine are P-gp substrates; the
+        # valspodar RCT showed no survival benefit, so efflux is not closed.
+        RouteClosure(
+            _U["L1"], ClosureStatus.OPEN,
+            "none (doxorubicin/vincristine are P-gp substrates; valspodar RCT negative)",
+            None,
+        ),
+        # L2 antigen loss: CLOSED by irrelevance -- CHOP carries no antigen-targeted
+        # agent, so CD20 loss cannot mediate escape FROM CHOP. A real, non-circular
+        # derivation, not a demonstration claim.
+        RouteClosure(
+            _U["L2"], ClosureStatus.CLOSED,
+            "not engaged: CHOP uses no antigen-targeted agent, so CD20 loss cannot "
+            "mediate escape from it",
+            Claim(
+                "chop-no-antigen-dependence",
+                "CHOP depends on no surface antigen, so antigen loss is not an escape route from it.",
+                Provenance(Grade.DERIVED, source="derivation:no-antigen-targeted-agent-in-CHOP",
+                           note="closure by non-dependence, not by demonstration"),
+            ),
+        ),
+        # L3 NF-kB bypass: OPEN -- CHOP does not target NF-kB; TRAF3-loss survival persists.
+        RouteClosure(
+            _U["L3"], ClosureStatus.OPEN,
+            "none (CHOP does not target NF-kB; constitutive survival signalling persists)",
+            None,
+        ),
+        # L4 apoptosis/TP53: PARTIAL -- cytotoxic kill clears the TP53-wt bulk, but the
+        # 25.6% TP53-null founder fraction resists.
+        RouteClosure(
+            _U["L4"], ClosureStatus.PARTIAL,
+            "cytotoxic DNA damage clears TP53-wt bulk; TP53-null founders resist",
+            Claim(
+                "chop-tp53wt-kill",
+                "CHOP clears the TP53-wt bulk (median PFS ~176 d); the TP53-null "
+                "founder fraction (25.6%) is the residual.",
+                Provenance(Grade.DERIVED, source="derivation:founder-fraction+PMID:39922874",
+                           note="TP53-null founder frequency bounds the resistant fraction"),
+            ),
+            sites_open=("TP53-null-founder-subclones",),
+        ),
+        # L5 persister: OPEN -- division-gated cytotoxics miss non-dividing persisters.
+        RouteClosure(
+            _U["L5"], ClosureStatus.OPEN,
+            "none (division-gated cytotoxics do not kill the non-dividing persister pool)",
+            None,
+        ),
+        # L6 CNS sanctuary: OPEN -- CHOP does not reliably penetrate the CNS.
+        RouteClosure(
+            _U["L6"], ClosureStatus.OPEN,
+            "none (CHOP agents do not reliably cross the blood-brain barrier)",
+            None,
+        ),
+        # L7 heterogeneity: PARTIAL -- bulk cleared, ~3% late drug-resistant tail remains.
+        RouteClosure(
+            _U["L7"], ClosureStatus.PARTIAL,
+            "bulk cleared; ~3% late drug-resistant tail at the bar",
+            Claim(
+                "chop-late-tail",
+                "CHOP clears bulk disease but leaves a ~3% late drug-resistant tail (branch inference).",
+                Provenance(Grade.DERIVED, source=_BRANCH,
+                           note="late-tail fraction inferred from the grounded clock"),
+            ),
+            sites_open=("late-drug-resistant-tail",),
+        ),
+        # L8 microenvironment: OPEN -- not addressed; unscoped in dogs.
+        RouteClosure(
+            _U["L8"], ClosureStatus.OPEN,
+            "none (niche protection not addressed; no canine mechanistic data)",
+            None,
+        ),
+        # L9 immune: OPEN -- prednisolone is immunosuppressive; no immune effector engaged.
+        RouteClosure(
+            _U["L9"], ClosureStatus.OPEN,
+            "none (CHOP engages no tumour-directed immune effector; prednisolone is immunosuppressive)",
+            None,
+        ),
+        # L10 metabolic: OPEN for base CHOP (no asparaginase). L-asparaginase addition
+        # (L-CHOP) would close the ASNS-low subset -- a different program.
+        RouteClosure(
+            _U["L10"], ClosureStatus.OPEN,
+            "none in base CHOP (L-asparaginase, not in this backbone, would close the ASNS-low subset)",
+            None,
+        ),
+    ]
+    return ClosureLedger("canine B-cell multicentric lymphoma", CHOP_PROGRAM, tuple(c))
+
+
+# --------------------------------------------------------------------------
+# Candidate anchored program. Closes NF-kB and tightens efflux / apoptosis /
+# immune / heterogeneity relative to CHOP, but the CNS sanctuary and the
+# persister remain OPEN -- so the conjunction is still OPEN. This is the
+# branch's honest result, not a win.
+# --------------------------------------------------------------------------
+def candidate_ledger() -> ClosureLedger:
+    """Escape closure under the smallest anchored B-cell set. Verdict: OPEN."""
+    c = [
+        # L1 efflux: PARTIAL -- verdinexor is not meaningfully P-gp-effluxed and the
+        # antibody is not a substrate, but doxorubicin still is.
+        RouteClosure(
+            _U["L1"], ClosureStatus.PARTIAL,
+            "verdinexor (non-substrate) and antibody bypass efflux; doxorubicin arm remains a substrate",
+            Claim(
+                "verdinexor-efflux-floor",
+                "Verdinexor and the anti-CD20 antibody are not meaningfully P-gp effluxed, "
+                "giving an exposure floor the chemo arm lacks.",
+                Provenance(Grade.TRANSFERRED, source="consensus:XPO1-inhibitor-efflux+" + _BRANCH,
+                           transfer_direction="verdinexor is less P-gp-effluxed than selinexor; "
+                           "transfer bounds exposure from BELOW (a floor), never raises the native bar"),
+            ),
+            sites_open=("doxorubicin-arm-efflux",),
+        ),
+        # L2 CD20 antigen loss: OPEN -- anti-CD20 is vulnerable; tandem CD19/CD20 (not in
+        # this set) would be needed.
+        RouteClosure(
+            _U["L2"], ClosureStatus.OPEN,
+            "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included)",
+            None,
+        ),
+        # L3 NF-kB bypass: CLOSED -- XPO1 inhibition retains IkB/p53 in the nucleus,
+        # dampening constitutive NF-kB survival signalling; verdinexor has anchored
+        # canine anti-lymphoma activity.
+        RouteClosure(
+            _U["L3"], ClosureStatus.CLOSED,
+            "verdinexor (XPO1 inhibition) nuclear-retains IkB, suppressing constitutive NF-kB",
+            Claim(
+                "verdinexor-nfkb",
+                "XPO1 inhibition retains IkB (and p53) in the nucleus, suppressing "
+                "constitutive NF-kB survival signalling; verdinexor is anchored in canine lymphoma.",
+                Provenance(Grade.TRANSFERRED, source="consensus:XPO1-IkB-mechanism+" + _BRANCH,
+                           transfer_direction="XPO1->IkB nuclear-retention mechanism conserved "
+                           "human->dog; canine verdinexor has measured anti-lymphoma activity, "
+                           "so the transfer is corroborated natively, not merely assumed"),
+            ),
+        ),
+        # L4 apoptosis/TP53: PARTIAL -- XPO1 inhibition restores nuclear TP53 (helps
+        # TP53-wt) but TP53-null persists; the branch margin is razor-thin (+0.009).
+        RouteClosure(
+            _U["L4"], ClosureStatus.PARTIAL,
+            "XPO1 inhibition restores nuclear TP53 in TP53-wt cells; TP53-null persists (+0.009 margin)",
+            Claim(
+                "candidate-tp53",
+                "Nuclear TP53 restoration closes TP53-wt on strict potency at only +0.009/day; "
+                "TP53-null founders are not covered.",
+                Provenance(Grade.DERIVED, source=_BRANCH,
+                           note="razor-thin derived margin; not a robust closure"),
+            ),
+            sites_open=("TP53-null-founder-subclones",),
+        ),
+        # L5 persister: OPEN -- per branch, nothing obtainable clears the B-cell
+        # persister (short by ~1.16x).
+        RouteClosure(
+            _U["L5"], ClosureStatus.OPEN,
+            "none obtainable (B-cell persister short by ~1.16x; no licensed/off-label agent closes it)",
+            None,
+        ),
+        # L6 CNS sanctuary: OPEN -- closes in the model only with trial-stage CD20 CAR-T
+        # + craniospinal RT + HBI on four ASSUMED potencies; not in this obtainable set.
+        RouteClosure(
+            _U["L6"], ClosureStatus.OPEN,
+            "none in this set (CNS closes only with trial-stage CD20 CAR-T + craniospinal RT "
+            "on assumed potencies)",
+            None,
+        ),
+        # L7 heterogeneity: PARTIAL -- early detection removes rare mutational escapes but
+        # not phenotypic ones; late tail remains.
+        RouteClosure(
+            _U["L7"], ClosureStatus.PARTIAL,
+            "early detection removes rare mutational escapes; phenotypic late tail remains",
+            Claim(
+                "candidate-heterogeneity",
+                "The three-filter search removes rare mutational escapes but not phenotypic "
+                "(persister-linked) ones; a late tail remains.",
+                Provenance(Grade.DERIVED, source=_BRANCH,
+                           note="mutational vs phenotypic escape distinction from the search"),
+            ),
+            sites_open=("phenotypic-late-tail",),
+        ),
+        # L8 microenvironment: OPEN -- unscoped in dogs.
+        RouteClosure(
+            _U["L8"], ClosureStatus.OPEN,
+            "none (niche protection unscoped; no canine mechanistic data)",
+            None,
+        ),
+        # L9 immune: PARTIAL -- the caninized anti-CD20 antibody recruits effector-cell
+        # killing (established product), but checkpoint/MHC evasion is not addressed
+        # (anti-PD-1 potency ASSUMED).
+        RouteClosure(
+            _U["L9"], ClosureStatus.PARTIAL,
+            "caninized anti-CD20 recruits Fc effector killing; checkpoint/MHC evasion not addressed",
+            Claim(
+                "candidate-adcc",
+                "An established caninized anti-CD20 antibody engages canine Fc effector cells "
+                "(ADCC/CDC); checkpoint and antigen-presentation evasion remain uncovered.",
+                Provenance(Grade.TRANSFERRED, source="PMID:38662527",
+                           transfer_direction="antibody Fc effector mechanism established for canine "
+                           "anti-CD20 products; direction: engages effector killing, does not address "
+                           "checkpoint/MHC evasion"),
+            ),
+            sites_open=("checkpoint-and-MHC-evasion",),
+        ),
+        # L10 metabolic: OPEN -- no asparaginase in this set.
+        RouteClosure(
+            _U["L10"], ClosureStatus.OPEN,
+            "none in this set (no asparaginase; ASNS-low subset uncovered)",
+            None,
+        ),
+    ]
+    return ClosureLedger("canine B-cell multicentric lymphoma", CANDIDATE_PROGRAM, tuple(c))

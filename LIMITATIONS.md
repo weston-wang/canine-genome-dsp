@@ -68,7 +68,32 @@ mislead. Updated as capabilities change.
   modules (they are small/linear-algebra-bound); torch is needed only by the
   `canine_dsp` RNN modules and is optional at test time.
 
+## Escape-closure layer
+
+- **Only lymphoma is worked.** The other 21 catalogued cancers have no escape
+  universe; `canine-onc escape --cancer X` returns "not enumerated". No
+  durability claim can be decided for them yet.
+- **No PK/PD clock in `canine_onc`.** The potency/exposure/margin arithmetic that
+  justifies the lymphoma grades lives on the lymphoma durable-response branch and
+  is *cited as provenance*, not recomputed here. The grades are therefore only as
+  good as that branch's derivations; a derived-margin port is outstanding.
+- **L8 (microenvironment/niche) is honestly thin** — OPEN in both ledgers,
+  backed only by a "no canine mechanistic data found" note, not a mechanism.
+- **Completeness is only against the named taxonomy** (Hanahan-2022 +
+  Holohan-2013/Vasan-2019). A different taxonomy may demand axes this universe
+  does not contain; the audit states this rather than claiming absolute coverage.
+- **The platform's methodological self-audit is OPEN**, not closed: the leakage
+  (M1) and multiplicity (M6) controls do not exist yet (no ML model, no emitted
+  hypothesis tests in `canine_onc`), and baseline (M3) and selection (M7) are
+  PARTIAL. A closed methodological ledger is a goal, not a current state.
+- **"CLOSED" is a modelling verdict, not proof of cure.** A route graded CLOSED
+  on `TRANSFERRED`/`DERIVED` evidence means the bar is met in the model's terms,
+  not that durability was demonstrated in dogs.
+
 ## Interpretation guardrail
 
 Nothing in this repository is a clinical recommendation. Outputs are research
-hypotheses with explicit evidence of what would confirm or falsify them.
+hypotheses with explicit evidence of what would confirm or falsify them. An
+escape-closure verdict of OPEN means the enumerated routes are not all closed
+with obtainable, bar-meeting evidence; a verdict of CLOSED is a decidable
+modelling statement, never a clinical claim of cure.

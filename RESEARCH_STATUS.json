@@ -20,13 +20,16 @@
       "Pairwise combination discovery engine with 5 non-collapsed objectives and known-protocol novelty flagging (canine_onc.combination)",
       "Curated canine lymphoma molecular knowledge with per-fact provenance (canine_onc.lymphoma)",
       "Versioned DATA_CATALOG and THERAPY_CATALOG with validators enforcing licensing honesty (canine_onc.catalog)",
-      "CLI (canine-onc) for catalog validation, combination ranking, synergy demo",
+      "CLI (canine-onc) for catalog validation, combination ranking, synergy demo, escape-closure",
       "Curated registry of 22 common and uncommon canine cancers with per-fact provenance and a validator (canine_onc.cancers, CANCER_CATALOG.json)",
-      "Therapy catalog expanded to 19 agents with real ChEMBL IDs; 100% therapy-coverage audit across all catalogued cancers"
+      "Therapy catalog expanded to 19 agents with real ChEMBL IDs; 100% therapy-coverage audit across all catalogued cancers",
+      "Escape-closure layer: durability as a decidable boolean conjunction over a complete, externally-audited escape universe, never odds (canine_onc.escape); evidence grading to a 'real data OR rigorous model' bar; structural refusal to grade a route CLOSED on sub-bar evidence",
+      "Independent escape audit rebuilding the universe from an EXTERNAL taxonomy (Hanahan-2022 + Holohan-2013/Vasan-2019) and the methodological self-audit of the platform's own spurious-success hatches (canine_onc.escape.audit, .methodological)"
     ],
     "computationally_predicted": [
       "Pareto frontier of canine lymphoma pairwise combinations (results/lymphoma/combination_ranking.json) -- UNVALIDATED hypotheses",
-      "8 novel (non-CHOP) front-0 combination hypotheses for canine lymphoma"
+      "8 novel (non-CHOP) front-0 combination hypotheses for canine lymphoma",
+      "Lymphoma escape-closure verdicts: CHOP and a candidate anchored program are BOTH OPEN -- with obtainable agents the CNS sanctuary is open at every evidence grade and the drug-tolerant persister is not closed, so a decade-durable response is NOT established (canine_onc.escape.lymphoma_escapes; ported/credited from the lymphoma durable-response branch)"
     ],
     "proposed": [
       "STRING/Reactome-derived canine-mapped interaction network to replace the small curated scaffold",
@@ -68,13 +71,24 @@
     "phase_4_dsp_signal_extraction": {"status": "proposed", "note": "DSP primitives exist in canine_dsp; lymphoma-specific benchmarks not yet run."},
     "phase_5_ai_uncertainty_optimization": {"status": "proposed"},
     "phase_6_higher_order_resistance": {"status": "proposed"},
-    "phase_7_next_cancer": {"status": "breadth_scaffolded", "note": "22 common+uncommon canine cancers curated with provenance in CANCER_CATALOG.json (reports/003); osteosarcoma and melanoma DSP infrastructure also exist in canine_dsp. Per-cancer networks/datasets (depth) remain outstanding."}
+    "phase_7_next_cancer": {"status": "breadth_scaffolded", "note": "22 common+uncommon canine cancers curated with provenance in CANCER_CATALOG.json (reports/003); osteosarcoma and melanoma DSP infrastructure also exist in canine_dsp. Per-cancer networks/datasets (depth) remain outstanding."},
+    "escape_closure_methodology": {
+      "status": "completed",
+      "report": "reports/004_escape_closure_decidability.md",
+      "note": "Durability made decidable as a boolean conjunction over a complete, externally-audited escape universe (canine_onc.escape); ported/credited from claude/canine-hs-analysis-graft (method) and claude/duplicate-codex-prefix-branch-lt1qh6 (lymphoma enumeration). Worked for lymphoma only; both CHOP and the candidate program are OPEN. Platform methodological self-audit is OPEN (M1 leakage, M6 multiplicity unmet).",
+      "worked_cancers": ["canine B-cell multicentric lymphoma"],
+      "outstanding": ["derived-margin PK/PD port into canine_onc", "escape universes for the other 21 cancers", "drug-universe-vs-ATC-L01 audit (M7)", "leakage + multiplicity controls (M1, M6)"]
+    }
   },
   "honesty_invariants": [
     "No biological measurement is fabricated.",
     "Synthetic data is used only for software verification and named synthetic_*.",
     "All combination rankings are unvalidated computational hypotheses.",
     "Human data is never silently substituted for canine data.",
-    "Controlled/aggregate datasets are never labelled open."
+    "Controlled/aggregate datasets are never labelled open.",
+    "Durability is reported as a decidable conjunction over enumerated escape routes, never as odds; a probability may appear only as a labelled sensitivity statement.",
+    "An escape route is CLOSED only by a named mechanism whose evidence meets the 'real data OR rigorous model' bar; 'not demonstrated in dogs' is not, by itself, a gap; sub-bar closure is structurally impossible.",
+    "Escape-universe completeness is claimed only against a NAMED external taxonomy, with the caveat stated.",
+    "The platform's own methodological status is OPEN until its leakage and multiplicity controls are met; the software does not claim to be clean."
   ]
 }
