@@ -72,6 +72,18 @@ Latest-research check (2022-2026, PubMed-verified):
   This upgrades the CNS local-control route (L8) to a MEASURED PARTIAL -- but survival
   is <1 year and progressive disease returns, so it SLOWS, it does not close, and the
   behind-the-blood-brain-barrier sanctuary (L6) stays OPEN.
+* Oral SCC: electrochemotherapy gave MEASURED local control of lingual tumours
+  (objective response 85.7%, complete response 71.4%, median OS 270 d), but dogs with
+  tonsillar tumours died predominantly of pulmonary metastasis despite 80% local
+  response (Vizcay et al. 2026, JAVMA, PMID 42785358); palliative transarterial
+  embolisation reduced oral-tumour volume ~51% (Jeon et al. 2026, Vet Comp Oncol,
+  PMID 41565473). L8 upgrades to a MEASURED PARTIAL for the rostral/lingual subset;
+  tonsillar/caudal location and nodal/pulmonary metastasis stay OPEN.
+* Multiple myeloma: a refractory-MM case report found verdinexor gave the longest
+  stable remission and bortezomib+dexamethasone controlled hyperglobulinaemia, while
+  second-line proteasome inhibitors/TKIs were of limited efficacy (Jang et al. 2025,
+  Animals, PMID 40867733). Case-level only -- it does not change the myeloma ledger
+  (the melphalan/prednisolone PARTIAL stands); the relapsed/refractory site stays open.
 """
 
 from __future__ import annotations
@@ -152,6 +164,7 @@ _AGRT = "PMID:42754359"    # Terauchi 2026 -- AGASACA dose-escalated RT, MST 153
 _TOCREV = "PMID:34981886"  # Frezoulis 2022 -- toceranib systematic review (AGASACA/NET/GIST activity)
 _GLIORT = "PMID:43088234"  # Eling 2026 -- canine glioma SRS, MST 281-325 d vs 27 d untreated (p<.005)
 _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, lasting neuro improvement
+_OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -407,13 +420,15 @@ def _oral_scc() -> ClosureLedger:
         "wide surgical excision +/- radiotherapy (+/- piroxicam)",
         {
             "L8": (ClosureStatus.PARTIAL,
-                   "wide excision +/- radiotherapy local control (rostral tumours)",
-                   _consensus("oscc-local",
-                              "Rostral/mandibular canine oral SCC is often controlled by wide excision "
-                              "+/- radiotherapy (consensus); tonsillar/caudal SCC is highly metastatic and "
-                              "carries a grave prognosis that is not closed.",
-                              "consensus:ACVIM-oral-SCC"),
-                   ("tonsillar/caudal-location", "nodal-metastasis")),
+                   "wide excision / radiotherapy / electrochemotherapy local control (rostral/lingual)",
+                   _measured("oscc-local",
+                             "Rostral/mandibular canine oral SCC is controlled by wide excision +/- "
+                             "radiotherapy (consensus), and electrochemotherapy gave MEASURED local control "
+                             "of lingual tumours (ORR 85.7%, CR 71.4%, median OS 270 d); but tonsillar/caudal "
+                             "SCC die predominantly of pulmonary metastasis despite high local response.",
+                             _OSCCECT, "measured local control of rostral/lingual subset; "
+                                       "tonsillar/caudal and metastatic routes remain open"),
+                   ("tonsillar/caudal-location", "nodal/pulmonary-metastasis")),
         },
     )
 

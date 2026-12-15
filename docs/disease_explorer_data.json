@@ -2992,12 +2992,12 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Residual disease and supporting stroma at the primary site drive recurrence.",
-     "closing_mechanism": "wide excision +/- radiotherapy local control (rostral tumours)",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-oral-SCC",
+     "closing_mechanism": "wide excision / radiotherapy / electrochemotherapy local control (rostral/lingual)",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:42785358",
      "sites_open": [
       "tonsillar/caudal-location",
-      "nodal-metastasis"
+      "nodal/pulmonary-metastasis"
      ]
     },
     {
@@ -3026,7 +3026,7 @@
    "partial_sites": {
     "L8": [
      "tonsillar/caudal-location",
-     "nodal-metastasis"
+     "nodal/pulmonary-metastasis"
     ]
    },
    "taxonomy_complete": true,
