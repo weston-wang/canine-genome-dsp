@@ -15,6 +15,23 @@ Grounded posture: doxorubicin-based chemotherapy is an established but only
 modestly life-extending standard (ACVIM consensus); no obtainable targeted agent
 reliably closes an HSA escape route. Anti-angiogenic strategies (HSA is a vascular
 tumour) have been tried but are not a standard-effective closure.
+
+Latest-research check (PubMed-verified) -- the frontier attempts on the metastatic
+reservoir either failed on intensification or are preclinical, so L3/L6 stay OPEN:
+
+* eBAT (EGF/uPAR bispecific angiotoxin) looked promising in a single cycle, but the
+  SRCBST-2 follow-up trial intensifying it to three cycles showed NO significant
+  survival benefit vs contemporary standard-of-care and "led to greater toxicity
+  and reduced efficacy" than the single cycle (Borgatti et al. 2020, Vet Comp
+  Oncol, PMID 32187827). The targeted-toxin route against the disseminated reservoir
+  is not closed.
+* Parthenolide (NF-kB inhibitor) is apoptotic and SoC-synergistic in canine HSA
+  cell lines and a mouse model only -- preclinical, no dog-patient efficacy (Schlein
+  et al. 2024, J Pharmacol Exp Ther, PMID 38135509). A candidate, not a closure.
+* VOC/odour biodetection of HSA from serum reached ~70% sensitivity/specificity
+  (Wilson et al. 2026, Vet J, PMID 41319895): an early-detection feasibility signal,
+  not therapeutic, and not accurate enough to act as a screen -- it does not close
+  the reservoir route.
 """
 
 from __future__ import annotations
@@ -28,6 +45,8 @@ HSA_PROGRAM = "splenectomy + doxorubicin-based chemotherapy (standard of care)"
 
 _ACVIM = "consensus:ACVIM-hemangiosarcoma"
 _BRANCH = "branch:codex-branch-audit-clfeiz (HSA durable-response analysis; cited, not reproduced)"
+_EBAT = "PMID:32187827"   # Borgatti 2020, Vet Comp Oncol, eBAT intensification: no benefit, more toxicity
+_PTL = "PMID:38135509"    # Schlein 2024, J Pharmacol Exp Ther, parthenolide (NF-kB): preclinical only
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -75,7 +94,9 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L2"], ClosureStatus.OPEN,
                      "none (no obtainable targeted agent reliably closes an HSA driver)", None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
-                     "none (anti-angiogenic strategies are not a standard-effective closure)", None),
+                     "none (anti-angiogenic strategies are not a standard-effective closure; the "
+                     "eBAT EGF/uPAR angiotoxin failed to improve survival on intensification, "
+                     "PMID 32187827)", None),
         # Apoptosis: PARTIAL -- doxorubicin extends survival only modestly.
         RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
                      "doxorubicin clears some chemo-sensitive disease; benefit is modest and non-durable",
@@ -89,7 +110,9 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L5"], ClosureStatus.OPEN,
                      "none (dormant disseminated cells survive division-gated agents)", None),
         RouteClosure(_U["L6"], ClosureStatus.OPEN,
-                     "none (widespread haematogenous metastasis at diagnosis is not cleared)", None),
+                     "none (widespread haematogenous metastasis at diagnosis is not cleared; "
+                     "eBAT intensification failed, PMID 32187827; parthenolide is preclinical only, "
+                     "PMID 38135509)", None),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,
                      "none (resistant subclones unaddressed)", None),
         RouteClosure(_U["L8"], ClosureStatus.OPEN,

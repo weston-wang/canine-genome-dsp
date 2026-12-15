@@ -251,7 +251,7 @@
      "axis": "bypass",
      "status": "OPEN",
      "mechanism": "As a vascular tumour, HSA sustains angiogenic survival signalling; anti-angiogenics are not a standard-effective closure.",
-     "closing_mechanism": "none (anti-angiogenic strategies are not a standard-effective closure)",
+     "closing_mechanism": "none (anti-angiogenic strategies are not a standard-effective closure; the eBAT EGF/uPAR angiotoxin failed to improve survival on intensification, PMID 32187827)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -286,7 +286,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "HSA has usually metastasised widely (liver, lungs, omentum) by diagnosis; the program does not clear the disseminated reservoir.",
-     "closing_mechanism": "none (widespread haematogenous metastasis at diagnosis is not cleared)",
+     "closing_mechanism": "none (widespread haematogenous metastasis at diagnosis is not cleared; eBAT intensification failed, PMID 32187827; parthenolide is preclinical only, PMID 38135509)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
