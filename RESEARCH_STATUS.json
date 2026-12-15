@@ -1,0 +1,80 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-15",
+  "mission": "Canine computational oncology and therapeutic combination discovery",
+  "reference_species": "dog (Canis lupus familiaris)",
+  "status_legend": {
+    "completed": "implemented, tested, and reproducible in this repo",
+    "computationally_predicted": "produced by the platform; UNVALIDATED against biology",
+    "proposed": "designed/specified but not yet implemented",
+    "experimentally_validated": "confirmed against measured biological data (NONE yet)"
+  },
+  "capability_ledger": {
+    "experimentally_validated": [],
+    "completed": [
+      "Reference synergy metrics (Bliss, HSA, Loewe, Chou-Talalay CI, ZIP) with median-effect Hill fitting (canine_onc.synergy)",
+      "Analytical validation that metrics recover injected synergy sign and that self-combination is Loewe-additive but Bliss-apparent-synergistic",
+      "Canine-human orthology mapping with no-silent-substitution guarantee and ambiguity flagging (canine_onc.orthology)",
+      "Network perturbation propagation: RWR + Laplacian heat diffusion + complementarity score (canine_onc.propagation)",
+      "Pareto multi-objective ranking (NSGA-II fast non-dominated sort + crowding) (canine_onc.pareto)",
+      "Pairwise combination discovery engine with 5 non-collapsed objectives and known-protocol novelty flagging (canine_onc.combination)",
+      "Curated canine lymphoma molecular knowledge with per-fact provenance (canine_onc.lymphoma)",
+      "Versioned DATA_CATALOG and THERAPY_CATALOG with validators enforcing licensing honesty (canine_onc.catalog)",
+      "CLI (canine-onc) for catalog validation, combination ranking, synergy demo",
+      "Curated registry of 22 common and uncommon canine cancers with per-fact provenance and a validator (canine_onc.cancers, CANCER_CATALOG.json)",
+      "Therapy catalog expanded to 19 agents with real ChEMBL IDs; 100% therapy-coverage audit across all catalogued cancers"
+    ],
+    "computationally_predicted": [
+      "Pareto frontier of canine lymphoma pairwise combinations (results/lymphoma/combination_ranking.json) -- UNVALIDATED hypotheses",
+      "8 novel (non-CHOP) front-0 combination hypotheses for canine lymphoma"
+    ],
+    "proposed": [
+      "STRING/Reactome-derived canine-mapped interaction network to replace the small curated scaffold",
+      "Ingestion of verified canine lymphoma transcriptomic datasets (GSE314293, GSE287971, ...) with checksums",
+      "Single-agent response modelling with patient-level holdouts (Phase 2)",
+      "DSP biological-signal benchmarks for lymphoma (Phase 4; DSP infra exists in canine_dsp)",
+      "Uncertainty-aware ML combination prediction (Phase 5)",
+      "Higher-order (>=3 agent) combinations and resistance modelling (Phase 6)"
+    ]
+  },
+  "phases": {
+    "phase_0_epidemiology_architecture": {
+      "status": "completed",
+      "report": "reports/001_phase0_epidemiology.md",
+      "acceptance_criteria": {
+        "epidemiological_ranking_documented": true,
+        "starting_cancer_justified": "canine lymphoma",
+        "data_resources_catalogued_with_access_tiers": true,
+        "architecture_documented": "ARCHITECTURE.md"
+      }
+    },
+    "phase_1_lymphoma_infrastructure": {
+      "status": "in_progress",
+      "report": "reports/002_phase1_lymphoma_combination_scaffold.md",
+      "acceptance_criteria": {
+        "curated_molecular_knowledge_with_provenance": true,
+        "therapy_catalog_with_real_identifiers": true,
+        "interaction_network_scaffold": "curated (small); STRING-derived network OUTSTANDING",
+        "combination_engine_recovers_known_pairs_on_frontier": true,
+        "real_dataset_ingestion_with_checksums": false
+      },
+      "blocking_for_phase_2": ["real_dataset_ingestion_with_checksums"]
+    },
+    "phase_2_single_agent_response": {"status": "proposed"},
+    "phase_3_pairwise_synergy": {
+      "status": "partially_completed",
+      "note": "Synergy math + engine complete and tested; benchmarking against measured canine combination response is blocked by data availability (see VALIDATION.md)."
+    },
+    "phase_4_dsp_signal_extraction": {"status": "proposed", "note": "DSP primitives exist in canine_dsp; lymphoma-specific benchmarks not yet run."},
+    "phase_5_ai_uncertainty_optimization": {"status": "proposed"},
+    "phase_6_higher_order_resistance": {"status": "proposed"},
+    "phase_7_next_cancer": {"status": "breadth_scaffolded", "note": "22 common+uncommon canine cancers curated with provenance in CANCER_CATALOG.json (reports/003); osteosarcoma and melanoma DSP infrastructure also exist in canine_dsp. Per-cancer networks/datasets (depth) remain outstanding."}
+  },
+  "honesty_invariants": [
+    "No biological measurement is fabricated.",
+    "Synthetic data is used only for software verification and named synthetic_*.",
+    "All combination rankings are unvalidated computational hypotheses.",
+    "Human data is never silently substituted for canine data.",
+    "Controlled/aggregate datasets are never labelled open."
+  ]
+}
