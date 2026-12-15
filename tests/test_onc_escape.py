@@ -600,7 +600,8 @@ def test_uncommon_tier_consensus_closures_never_fabricate_measurements():
     uncommon universe reaches a closed conjunction."""
     from canine_onc.escape.uncommon_escapes import UNCOMMON_LEDGERS
 
-    pmid_anchored = {"multiple_myeloma", "nasal_carcinoma", "hepatocellular_carcinoma"}
+    pmid_anchored = {"multiple_myeloma", "nasal_carcinoma", "hepatocellular_carcinoma",
+                     "insulinoma"}  # insulinoma: toceranib PFI 561 d / OS 656 d, PMID 35079406
     for key, factory in UNCOMMON_LEDGERS.items():
         led = factory()
         assert not led.is_closed()  # durable systemic response not established

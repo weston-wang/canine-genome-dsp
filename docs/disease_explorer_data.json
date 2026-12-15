@@ -2274,12 +2274,12 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 1,
-   "n_open": 9,
-   "primary_program": "partial pancreatectomy + medical glycaemic control (diazoxide/prednisolone)",
+   "n_partial": 3,
+   "n_open": 7,
+   "primary_program": "partial pancreatectomy + toceranib + medical glycaemic control (diazoxide/prednisolone)",
    "programs": [
     {
-     "program": "partial pancreatectomy + medical glycaemic control (diazoxide/prednisolone)",
+     "program": "partial pancreatectomy + toceranib + medical glycaemic control (diazoxide/prednisolone)",
      "verdict": "OPEN",
      "n_routes": 10,
      "n_closed": 0
@@ -2301,12 +2301,15 @@
      "tag": "L2",
      "name": "Driver-target escape",
      "axis": "target",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "toceranib phosphate (multi-RTK inhibition) measurably controls insulinoma",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:35079406",
+     "sites_open": [
+      "relapsed/progressive-disease",
+      "no-prospective-RCT-confirmation"
+     ]
     },
     {
      "tag": "L3",
@@ -2345,12 +2348,15 @@
      "tag": "L6",
      "name": "Distant metastatic reservoir",
      "axis": "sanctuary",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Spread beyond the primary that local therapy cannot reach.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "toceranib delays progression of metastatic insulinoma (does not clear it)",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:35079406",
+     "sites_open": [
+      "eventual-metastatic-progression",
+      "hepatic/nodal-bulk-disease"
+     ]
     },
     {
      "tag": "L7",
@@ -2401,6 +2407,14 @@
     }
    ],
    "partial_sites": {
+    "L2": [
+     "relapsed/progressive-disease",
+     "no-prospective-RCT-confirmation"
+    ],
+    "L6": [
+     "eventual-metastatic-progression",
+     "hepatic/nodal-bulk-disease"
+    ],
     "L8": [
      "nodal/hepatic-metastasis-at-diagnosis",
      "post-surgical-recurrent-hypoglycaemia"
@@ -2822,7 +2836,8 @@
      "evidence_source": "PMID:25703137",
      "sites_open": [
       "high-post-radiotherapy-local-recurrence",
-      "nodal-involvement"
+      "nodal-involvement",
+      "SBRT-studied-mechanistically-only-no-durable-control-gain-PMID-43164198"
      ]
     },
     {
@@ -2851,7 +2866,8 @@
    "partial_sites": {
     "L8": [
      "high-post-radiotherapy-local-recurrence",
-     "nodal-involvement"
+     "nodal-involvement",
+     "SBRT-studied-mechanistically-only-no-durable-control-gain-PMID-43164198"
     ]
    },
    "taxonomy_complete": true,
@@ -3347,11 +3363,12 @@
      "axis": "target",
      "status": "PARTIAL",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "receptor-tyrosine-kinase inhibition (toceranib/masitinib)",
+     "closing_mechanism": "receptor-tyrosine-kinase inhibition (toceranib/masitinib) in differentiated subtypes",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-thyroid-RTKI",
+     "evidence_source": "consensus:ACVIM-thyroid-RTKI+PMID:36583463",
      "sites_open": [
-      "no-durable-canine-response-established"
+      "no-durable-canine-response-established",
+      "medullary-subtype-in-vitro-non-response"
      ]
     },
     {
@@ -3448,7 +3465,8 @@
    ],
    "partial_sites": {
     "L2": [
-     "no-durable-canine-response-established"
+     "no-durable-canine-response-established",
+     "medullary-subtype-in-vitro-non-response"
     ],
     "L8": [
      "fixed/invasive-tumours",

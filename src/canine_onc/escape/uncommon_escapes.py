@@ -37,6 +37,24 @@ Verified anchors (confirmed via PubMed):
 * Cancedda 2015, Vet Radiol Ultrasound, PMID 25703137 -- nasal carcinoma RT is
   standard of care but local recurrence is high; COX-2 in 71-95%; firocoxib
   improved quality of life, not PFS/OS.
+
+Latest-research check (2022-2026, PubMed-verified):
+* Insulinoma: toceranib phosphate in a 30-dog retrospective multicentre study gave
+  median progression-free interval 561 d and median overall survival 656 d, with
+  66.7% complete response / partial response / stable disease (Sheppard-Olivares
+  et al. 2022, Vet Rec Open, PMID 35079406). This UPGRADES the insulinoma driver/RTK
+  route (L2) and the metastatic-reservoir route (L6) to MEASURED PARTIAL: a systemic
+  agent now measurably controls metastatic insulinoma for an interval -- but it is
+  retrospective, not curative, and relapse is the rule, so it is NOT a closure.
+* Thyroid (medullary subtype): in a patient-derived organoid model, carboplatin,
+  meloxicam and toceranib had NO effect on cell viability within achievable in-vivo
+  concentrations (Scheemaeker et al. 2023, Vet Comp Oncol, PMID 36583463). This is a
+  cautionary in-vitro note: the RTKI PARTIAL (L2) reflects consensus activity in the
+  common differentiated subtypes; the medullary subtype is named as an open site.
+* Nasal carcinoma: stereotactic body radiotherapy (SBRT) is in use, but the recent
+  canine work is mechanistic (post-SBRT sinonasal immune dynamics, neutrophil/
+  interferon shifts), not a durable-control outcome study (Ammons et al. 2026, Radiat
+  Res, PMID 43164198). L8 stays PARTIAL with high post-RT recurrence unclosed.
 """
 
 from __future__ import annotations
@@ -111,6 +129,9 @@ def _build(cancer: str, program: str, overrides: dict[str, _Override]) -> Closur
 _MM = "PMID:3721983"       # Matus 1986 -- myeloma melphalan/pred, MST 540 d
 _HCC = "PMID:15521445"     # Liptak 2004 -- massive HCC lobectomy, no local recurrence
 _NASAL = "PMID:25703137"   # Cancedda 2015 -- nasal carcinoma RT (high recurrence), COX-2/firocoxib
+_INS = "PMID:35079406"     # Sheppard-Olivares 2022 -- insulinoma toceranib, PFI 561 d, OS 656 d (n=30)
+_MTCORG = "PMID:36583463"  # Scheemaeker 2023 -- medullary thyroid organoid: no toceranib effect in vitro
+# Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
 def _multiple_myeloma() -> ClosureLedger:
@@ -168,7 +189,7 @@ def _agasaca() -> ClosureLedger:
 def _insulinoma() -> ClosureLedger:
     return _build(
         "canine insulinoma (pancreatic beta-cell tumour)",
-        "partial pancreatectomy + medical glycaemic control (diazoxide/prednisolone)",
+        "partial pancreatectomy + toceranib + medical glycaemic control (diazoxide/prednisolone)",
         {
             "L8": (ClosureStatus.PARTIAL,
                    "partial pancreatectomy removes the primary, prolonging the euglycaemic interval",
@@ -179,6 +200,23 @@ def _insulinoma() -> ClosureLedger:
                               "rather than killing tumour.",
                               "consensus:ACVIM-insulinoma"),
                    ("nodal/hepatic-metastasis-at-diagnosis", "post-surgical-recurrent-hypoglycaemia")),
+            # 2022 upgrade: toceranib is a MEASURED systemic signal (retrospective, not curative).
+            "L2": (ClosureStatus.PARTIAL,
+                   "toceranib phosphate (multi-RTK inhibition) measurably controls insulinoma",
+                   _measured("insulinoma-toceranib",
+                             "Toceranib gave median progression-free interval 561 d and overall survival "
+                             "656 d with 66.7% complete/partial response or stable disease in 30 dogs with "
+                             "insulinoma -- a measured systemic benefit, but retrospective and not curative.",
+                             _INS, "retrospective multicentre (n=30); measured PFI/OS; relapse the rule"),
+                   ("relapsed/progressive-disease", "no-prospective-RCT-confirmation")),
+            "L6": (ClosureStatus.PARTIAL,
+                   "toceranib delays progression of metastatic insulinoma (does not clear it)",
+                   _measured("insulinoma-toceranib-met",
+                             "In the same 30-dog series toceranib measurably prolonged the progression-free "
+                             "interval (561 d) of a disease with a high metastatic rate, controlling -- not "
+                             "eradicating -- the metastatic reservoir.",
+                             _INS, "measured interval control of metastatic disease; not eradication"),
+                   ("eventual-metastatic-progression", "hepatic/nodal-bulk-disease")),
         },
     )
 
@@ -197,12 +235,15 @@ def _thyroid_carcinoma() -> ClosureLedger:
                               "consensus:ACVIM-thyroid"),
                    ("fixed/invasive-tumours", "pulmonary-metastasis")),
             "L2": (ClosureStatus.PARTIAL,
-                   "receptor-tyrosine-kinase inhibition (toceranib/masitinib)",
+                   "receptor-tyrosine-kinase inhibition (toceranib/masitinib) in differentiated subtypes",
                    _consensus("thyroid-rtki",
-                              "RTKIs (toceranib/masitinib) show activity in canine thyroid carcinoma "
-                              "(consensus), but no durable response is established.",
-                              "consensus:ACVIM-thyroid-RTKI"),
-                   ("no-durable-canine-response-established",)),
+                              "RTKIs (toceranib/masitinib) show activity in canine (differentiated) thyroid "
+                              "carcinoma (consensus), but no durable response is established; in a "
+                              "patient-derived MEDULLARY thyroid organoid model toceranib had no effect on "
+                              "viability at achievable concentrations (PMID 36583463), so the medullary "
+                              "subtype is an explicit open site.",
+                              "consensus:ACVIM-thyroid-RTKI+" + _MTCORG),
+                   ("no-durable-canine-response-established", "medullary-subtype-in-vitro-non-response")),
         },
     )
 
@@ -220,7 +261,8 @@ def _nasal_carcinoma() -> ClosureLedger:
                              "firocoxib improved quality of life without a significant PFS/OS gain.",
                              _NASAL, "RT standard of care with high measured local recurrence; "
                                      "COX-2 inhibition QoL-only"),
-                   ("high-post-radiotherapy-local-recurrence", "nodal-involvement")),
+                   ("high-post-radiotherapy-local-recurrence", "nodal-involvement",
+                    "SBRT-studied-mechanistically-only-no-durable-control-gain-PMID-43164198")),
         },
     )
 
