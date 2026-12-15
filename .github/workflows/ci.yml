@@ -25,7 +25,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy scipy scikit-learn pandas PyWavelets matplotlib pytest ruff
       - name: Lint (canine_onc)
-        run: ruff check src/canine_onc tests/test_onc_*.py scripts/run_phase1_lymphoma.py
+        run: ruff check src/canine_onc tests/test_onc_*.py scripts/run_phase1_lymphoma.py scripts/build_disease_explorer.py
       - name: Run test suite (CPU; torch tests skip)
         run: PYTHONPATH=src pytest -q
       - name: Validate catalogs
@@ -34,3 +34,5 @@ jobs:
         run: PYTHONPATH=src python3 -m canine_onc.cli cancers
       - name: Reproduce Phase-1 experiments
         run: PYTHONPATH=src python3 scripts/run_phase1_lymphoma.py
+      - name: Rebuild the interactive disease explorer (from live ledgers)
+        run: PYTHONPATH=src python3 scripts/build_disease_explorer.py
