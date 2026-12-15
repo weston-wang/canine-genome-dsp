@@ -44,6 +44,46 @@ canine-dsp analyze --fasta data/raw/region.fa --vcf data/raw/region.vcf \
 The command writes `summary.json`, numeric CSV tracks, and PNG plots. Large inputs remain ignored.
 For a whole genome, split work by chromosome/contig and compare only like-for-like windows.
 
+## Canine oncology: therapeutic combination discovery (`canine_onc`)
+
+A sibling package to `canine_dsp` implementing the mission's combination-
+discovery platform. It generates **unvalidated research hypotheses** for canine
+cancer therapeutic combinations — not clinical recommendations. Phase 1 targets
+canine lymphoma (rationale in [`reports/001_phase0_epidemiology.md`](reports/001_phase0_epidemiology.md)).
+
+What it does:
+
+- **Synergy metrics** (`canine_onc.synergy`): Bliss, HSA, Loewe, Chou–Talalay CI,
+  and ZIP, with median-effect Hill fitting. Their differing null models are
+  explicit and tested (a self-combination is Loewe-additive but Bliss-apparent-
+  synergistic — the textbook discriminator).
+- **Combination engine** (`canine_onc.combination`): ranks pairwise combinations
+  on five **non-collapsed** objectives (mechanistic complementarity, pathway
+  coverage, canine-evidence quality, overlapping toxicity, uncertainty) by
+  Pareto dominance (`canine_onc.pareto`), and flags pairs that merely reproduce
+  a known protocol (e.g. CHOP) vs novel hypotheses.
+- **Network propagation** (`canine_onc.propagation`): RWR + Laplacian heat
+  diffusion for complementary-pathway reasoning.
+- **Orthology** (`canine_onc.orthology`): canine↔human mapping that never
+  silently substitutes human data for missing canine measurements.
+- **Versioned catalogs**: [`DATA_CATALOG.json`](DATA_CATALOG.json) (real
+  accessions, access tiers, licenses) and [`THERAPY_CATALOG.json`](THERAPY_CATALOG.json)
+  (real ChEMBL IDs, mechanisms, toxicity), with validators that refuse to label
+  controlled data as open.
+
+```bash
+pip install -e '.[dev]'            # or: pip install numpy scipy scikit-learn pytest
+canine-onc catalog                 # validate both catalogs
+canine-onc synergy-demo            # synthetic synergy-metric recovery
+canine-onc combos --top 15         # Pareto-rank lymphoma combinations
+PYTHONPATH=src python3 scripts/run_phase1_lymphoma.py   # reproducible experiments → results/
+```
+
+Program governance: [`RESEARCH_STATUS.json`](RESEARCH_STATUS.json),
+[`ROADMAP.md`](ROADMAP.md), [`BENCHMARKS.md`](BENCHMARKS.md),
+[`VALIDATION.md`](VALIDATION.md), [`LIMITATIONS.md`](LIMITATIONS.md),
+[`ARCHITECTURE.md`](ARCHITECTURE.md), [`AGENTS.md`](AGENTS.md).
+
 ## Nonlinear Volterra modeling
 
 Fit a basis-reduced causal spatial Volterra model to a CSV of aligned genomic windows. The example

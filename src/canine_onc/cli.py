@@ -1,0 +1,133 @@
+"""Command-line entry point for the canine oncology combination platform.
+
+    canine-onc catalog       # validate DATA_CATALOG.json + THERAPY_CATALOG.json
+    canine-onc combos        # Pareto-rank lymphoma pairwise combinations
+    canine-onc synergy-demo  # synthetic synergy-metric recovery (software check)
+
+All quantitative outputs are unvalidated computational hypotheses, not clinical
+recommendations. See VALIDATION.md and LIMITATIONS.md.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from canine_onc import catalog as cat
+from canine_onc import lymphoma, synergy
+from canine_onc.combination import CombinationDiscoveryEngine
+from canine_onc.synergy import HillCurve
+
+
+def _cmd_catalog(args: argparse.Namespace) -> int:
+    data = cat._load(args.data)
+    therapy = cat._load(args.therapy)
+    dp = cat.validate_data_catalog(data)
+    tp = cat.validate_therapy_catalog(therapy)
+    print(f"DATA_CATALOG  v{data.get('version')}: {len(data.get('datasets', []))} datasets, "
+          f"{'OK' if not dp else str(len(dp)) + ' problems'}")
+    for p in dp:
+        print("  -", p)
+    print(f"THERAPY_CATALOG v{therapy.get('version')}: {len(therapy.get('therapies', []))} "
+          f"therapies, {'OK' if not tp else str(len(tp)) + ' problems'}")
+    for p in tp:
+        print("  -", p)
+    return 1 if (dp or tp) else 0
+
+
+def _build_engine(therapy_path: str) -> CombinationDiscoveryEngine:
+    therapy = cat.load_therapy_catalog(therapy_path)
+    profiles = cat.therapy_catalog_to_profiles(therapy)
+    network = lymphoma.druggable_network()
+    known = {lymphoma.CHOP.name: lymphoma.CHOP.agents}
+    return CombinationDiscoveryEngine(
+        drugs=profiles,
+        network=network,
+        driver_pathways=lymphoma.pathway_membership_with_drug_targets(),
+        known_protocols=known,
+    )
+
+
+def _cmd_combos(args: argparse.Namespace) -> int:
+    engine = _build_engine(args.therapy)
+    candidates, result = engine.rank()
+    front0 = set(result.fronts[0])
+    novel = engine.novel_frontier()
+
+    print(f"Pairwise combinations evaluated: {len(candidates)}")
+    print(f"Pareto front (front 0): {len(front0)} combinations\n")
+    print("Rank  A x B                                   compl  cover  evid  tox  unc  note")
+    for pos, i in enumerate(result.order[: args.top], 1):
+        c = candidates[i]
+        o = c.objectives
+        note = f"reproduces {c.reproduces_protocol}" if c.reproduces_protocol else "NOVEL" \
+            if i in front0 else ""
+        print(f"{pos:>4}  {c.drug_a:>18} x {c.drug_b:<18} "
+              f"{o['mechanistic_complementarity']:.2f}  {o['pathway_coverage']:.2f}  "
+              f"{o['evidence_quality']:.2f}  {o['overlapping_toxicity']:.2f}  "
+              f"{o['uncertainty']:.2f}  {note}")
+
+    print(f"\nNovel Pareto-front hypotheses (not in CHOP): {len(novel)}")
+    for c in novel:
+        print(f"  - {c.drug_a} + {c.drug_b}")
+
+    if args.out:
+        out = {
+            "candidates": [
+                {"drug_a": c.drug_a, "drug_b": c.drug_b, "objectives": c.objectives,
+                 "reproduces_protocol": c.reproduces_protocol,
+                 "pareto_rank": int(result.rank[i])}
+                for i, c in enumerate(candidates)
+            ],
+            "pareto_front_size": len(front0),
+            "novel_frontier": [f"{c.drug_a}+{c.drug_b}" for c in novel],
+        }
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(out, indent=2))
+        print(f"\nWrote {args.out}")
+    return 0
+
+
+def _cmd_synergy_demo(args: argparse.Namespace) -> int:
+    ca = HillCurve(ec50=2.0, hill=1.5)
+    cb = HillCurve(ec50=3.0, hill=2.0)
+    da = np.array([0.0, 1, 2, 4, 8.0])
+    db = np.array([0.0, 1, 3, 9.0])
+    print("Injected    ZIP-score  label")
+    for inter, truth in [(0.6, "synergy"), (0.0, "additive"), (-0.6, "antagonism")]:
+        resp = synergy.synthetic_dose_matrix(ca, cb, da, db, interaction=inter, seed=0)
+        out = synergy.zip_delta_score(da, db, resp)
+        label = synergy.classify(out["score"], "excess", tol=0.5)
+        ok = "OK" if label == truth else "MISMATCH"
+        print(f"{truth:>10}  {out['score']:>8.2f}  {label}  [{ok}]")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="canine-onc", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    c = sub.add_parser("catalog", help="validate catalogs")
+    c.add_argument("--data", default="DATA_CATALOG.json")
+    c.add_argument("--therapy", default="THERAPY_CATALOG.json")
+    c.set_defaults(func=_cmd_catalog)
+
+    c = sub.add_parser("combos", help="Pareto-rank pairwise combinations")
+    c.add_argument("--therapy", default="THERAPY_CATALOG.json")
+    c.add_argument("--top", type=int, default=15)
+    c.add_argument("--out", default=None, help="write full ranking JSON here")
+    c.set_defaults(func=_cmd_combos)
+
+    c = sub.add_parser("synergy-demo", help="synthetic synergy recovery check")
+    c.set_defaults(func=_cmd_synergy_demo)
+
+    args = p.parse_args(argv)
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

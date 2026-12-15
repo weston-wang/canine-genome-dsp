@@ -1,4 +1,6 @@
-import torch
+import pytest
+
+torch = pytest.importorskip("torch", reason="torch optional; RNN tests skipped on CPU-only envs")
 
 from canine_dsp.hybrid_rnn import ResidualGRU
 
