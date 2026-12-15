@@ -77,6 +77,16 @@ Latest-research check (2022-2026, PubMed-verified):
   This upgrades the CNS local-control route (L8) to a MEASURED PARTIAL -- but survival
   is <1 year and progressive disease returns, so it SLOWS, it does not close, and the
   behind-the-blood-brain-barrier sanctuary (L6) stays OPEN.
+  Creative re-examination of the glioma immune route (L9): a systemic mRNA lipid-
+  particle-aggregate vaccine reached and activated immunity WITHIN the brain tumour
+  microenvironment in 10 dogs with histologically confirmed glioma (a genuine
+  solution to the CNS-access + immunosuppression barrier), with median survival
+  123-155 d and robust cytokine responses in responders (Carrera-Justiz et al. 2025,
+  J Immunother Cancer, PMID 41218853). This is a real mechanistic breakthrough, but
+  the survival comparison is only against historical PALLIATIVE care (not the RT
+  standard) and the trial is single-arm (n=10); by the same bar that keeps OSA L9
+  open (eVim beat only surgery-alone), glioma L9 stays OPEN -- documented as a
+  measured creative candidate, not a standard-beating closure.
 * Oral SCC: electrochemotherapy gave MEASURED local control of lingual tumours
   (objective response 85.7%, complete response 71.4%, median OS 270 d), but dogs with
   tonsillar tumours died predominantly of pulmonary metastasis despite 80% local
