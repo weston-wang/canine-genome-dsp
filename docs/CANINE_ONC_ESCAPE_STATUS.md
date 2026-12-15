@@ -131,8 +131,10 @@ half-body irradiation durability (PMID 42525883).
 - **Methodological M1/M6 are OPEN.** No ML model (leakage control) and no emitted
   hypothesis tests (multiplicity control) exist in `canine_onc` yet; the
   requirements are named, not met.
-- **Ten of 22 cancers are worked**, spanning both tiers and including a positive
-  control:
+- **All 22 catalogue cancers are now enumerated.** Ten are worked in dedicated
+  modules (below), spanning both tiers and including a positive control; the
+  remaining twelve uncommon cancers are enumerated together in
+  `uncommon_escapes.py` (see the paragraph after this list):
   - *common, systemically aggressive* — lymphoma, MCT, urothelial, osteosarcoma,
     oral melanoma, hemangiosarcoma (all OPEN, each with its one grounded PARTIAL);
   - *common, surgical-local-control* — mammary carcinoma and soft-tissue sarcoma.
@@ -157,15 +159,34 @@ half-body irradiation durability (PMID 42525883).
     aggressive cancers) is the point: the method is **not rigged to always return
     OPEN** — it closes routes when the biology, measured, supports it.
 
-  The remaining 12 cancers have no escape universe yet; `canine-onc escape
-  --cancer X` returns an explicit "not enumerated" naming the available ones
-  (never silent, never fabricated). Adding a cancer is a data-gated drop-in:
-  enumerate routes against the external taxonomy, grade each closure to the bar,
-  register the ledger factory. The method does not change.
+  The remaining **12 uncommon cancers are now enumerated too**
+  (`canine_onc.escape.uncommon_escapes`), completing full `CANCER_CATALOG`
+  coverage (**22/22**): multiple myeloma, leukaemia, AGASACA, insulinoma, thyroid
+  carcinoma, nasal carcinoma, pulmonary carcinoma, hepatocellular carcinoma,
+  gastric/intestinal carcinoma, pheochromocytoma, CNS (glioma/meningioma) and oral
+  SCC. Each is built from the same external-taxonomy axis skeleton (one route per
+  axis, so complete by construction) and is honestly OPEN. Closures are grounded
+  one of two ways, never fabricated:
+  - **PMID-verified MEASURED** closures — multiple myeloma (melphalan/prednisolone,
+    MST 540 d; Matus 1986, PMID 3721983), nasal carcinoma (RT standard-of-care with
+    high local recurrence, COX-2/firocoxib QoL-only; Cancedda 2015, PMID 25703137),
+    and **hepatocellular carcinoma**, a surgical discriminator where curative-intent
+    liver lobectomy CLOSES the local tumour-bed route on measured data (no local
+    recurrence, MST >1460 d; Liptak 2004, PMID 15521445) while the verdict stays
+    OPEN on the metastatic minority.
+  - **Qualitative consensus** local-control/medical closures for the rest, graded
+    `DERIVED` with a named `consensus:…` source and **no invented ORR/MST numbers**.
+    These state exactly what surgery/RT/medical management close (the local primary)
+    and what they leave open (systemic/metastatic disease).
+
+  `canine-onc escape --cancer X` still returns an explicit "not enumerated" for any
+  cancer outside the catalogue (never silent, never fabricated). Adding one remains
+  a data-gated drop-in: enumerate routes against the external taxonomy, grade each
+  closure to the bar, register the ledger factory. The method does not change.
 
 ## Tests and entry point
 
-- `tests/test_onc_escape.py` (34 tests): grading, the sub-bar-closure refusal,
+- `tests/test_onc_escape.py` (37 tests): grading, the sub-bar-closure refusal,
   the odds guard, the independent audit (incl. a deliberately incomplete ledger
   flagged with NEW_GAPs), the kill-vs-bar margin decision, the methodological
   self-audit, the registry/aliases, taxonomy completeness across every worked

@@ -24,6 +24,7 @@ from canine_onc.escape.melanoma_escapes import melanoma_ledger
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.routes import ClosureLedger
 from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
+from canine_onc.escape.uncommon_escapes import uncommon_ledger_factories
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
 
 __all__ = ["ESCAPE_REGISTRY", "available_cancers", "ledgers_for"]
@@ -40,6 +41,8 @@ ESCAPE_REGISTRY: dict[str, tuple[Callable[[], ClosureLedger], ...]] = {
     "soft_tissue_sarcoma": (soft_tissue_sarcoma_ledger,),
     "histiocytic_sarcoma": (histiocytic_sarcoma_ledger,),
     "ctvt": (ctvt_ledger,),
+    # uncommon tier (canine_onc.escape.uncommon_escapes): one ledger each.
+    **{key: (factory,) for key, factory in uncommon_ledger_factories().items()},
 }
 
 # friendly aliases so a caller can use a catalogue id or common name.
@@ -72,6 +75,42 @@ _ALIASES = {
     "transmissible_venereal_tumor": "ctvt",
     "canine_transmissible_venereal_tumour": "ctvt",
     "tvt": "ctvt",
+    # uncommon tier
+    "multiple_myeloma_/_plasma_cell_tumour": "multiple_myeloma",
+    "plasma_cell_tumour": "multiple_myeloma",
+    "myeloma": "multiple_myeloma",
+    "leukemia_(lymphoid_and_myeloid)": "leukemia",
+    "leukaemia": "leukemia",
+    "cll": "leukemia",
+    "apocrine_gland_anal_sac_adenocarcinoma_(agasaca)": "agasaca",
+    "anal_sac_adenocarcinoma": "agasaca",
+    "insulinoma_(pancreatic_beta-cell_tumour)": "insulinoma",
+    "thyroid_carcinoma": "thyroid_carcinoma",
+    "nasal_carcinoma": "nasal_carcinoma",
+    "nasosinal_carcinoma": "nasal_carcinoma",
+    "primary_pulmonary_carcinoma": "pulmonary_carcinoma",
+    "pulmonary_carcinoma": "pulmonary_carcinoma",
+    "lung_carcinoma": "pulmonary_carcinoma",
+    "hepatocellular_carcinoma": "hepatocellular_carcinoma",
+    "hcc": "hepatocellular_carcinoma",
+    "gastric_/_intestinal_carcinoma": "gastric_intestinal_carcinoma",
+    "gastrointestinal_carcinoma": "gastric_intestinal_carcinoma",
+    "intestinal_carcinoma": "gastric_intestinal_carcinoma",
+    "pheochromocytoma_(adrenal_medulla)": "pheochromocytoma",
+    "phaeochromocytoma": "pheochromocytoma",
+    "cns_tumours:_glioma_and_meningioma": "cns_tumour",
+    "cns_tumours": "cns_tumour",
+    "cns_tumour": "cns_tumour",
+    "glioma": "cns_tumour",
+    "meningioma": "cns_tumour",
+    "oral_squamous_cell_carcinoma": "oral_scc",
+    "oscc": "oral_scc",
+    # exact normalized CANCER_CATALOG display names for the four worked in
+    # dedicated modules (punctuation the others already cover above)
+    "mast_cell_tumour_(cutaneous)": "mct",
+    "oral_/_mucosal_melanoma": "melanoma",
+    "urothelial_(transitional_cell)_carcinoma": "urothelial",
+    "canine_transmissible_venereal_tumour_(ctvt)": "ctvt",
 }
 
 

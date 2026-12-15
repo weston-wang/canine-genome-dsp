@@ -1,0 +1,362 @@
+"""Escape universes for the remaining (uncommon-tier) canine cancers.
+
+This module completes the mission's cancer scope: together with the ten cancers
+worked in the dedicated modules, every cancer in ``CANCER_CATALOG.json`` now has
+an enumerated escape universe decided by the same method -- a boolean conjunction
+over a taxonomy-complete route set, never odds.
+
+Honesty posture (AGENTS.md invariants 1-7):
+
+* Every universe is built from the SAME external taxonomy (one route per axis),
+  so it is complete against that named taxonomy by construction.
+* A route is only PARTIAL/CLOSED when a *named* mechanism carries bar-meeting
+  evidence. Three closures rest on verified canine measurements with PMIDs
+  (multiple myeloma, nasal carcinoma, hepatocellular carcinoma); the remaining
+  closures are **qualitative established veterinary-oncology consensus**, graded
+  ``DERIVED`` with a named consensus source and **no fabricated measurement**
+  (no invented ORR/MST numbers are attached to a consensus claim).
+* Every route without bar-meeting grounding is honestly OPEN. For these largely
+  surgical/radiotherapy-controlled or chemo-refractory cancers, that means most
+  routes are OPEN and the verdict is OPEN: a durable *systemic* response is not
+  established. The local-control PARTIALs state exactly what surgery/RT close and
+  what they leave open.
+
+Two cancers are quietly informative discriminators, like the CTVT positive
+control: canine **massive hepatocellular carcinoma**, where curative-intent liver
+lobectomy closes the local-recurrence route on MEASURED data (no local recurrence;
+Liptak 2004), and **multiple myeloma**, which is genuinely chemoresponsive
+(melphalan/prednisolone; Matus 1986). Neither reaches a closed conjunction, but
+both close more than the uniformly-OPEN chemo-refractory carcinomas -- the method
+grades the gradient rather than flattening it.
+
+Verified anchors (confirmed via PubMed):
+* Matus 1986, J Am Vet Med Assoc, PMID 3721983 -- myeloma melphalan/
+  cyclophosphamide/prednisone, median survival 540 d, response prognostic.
+* Liptak 2004, J Am Vet Med Assoc, PMID 15521445 -- massive HCC liver lobectomy,
+  MST >1460 d, NO local recurrence, 4.8% metastatic rate (vs 270 d non-surgical).
+* Cancedda 2015, Vet Radiol Ultrasound, PMID 25703137 -- nasal carcinoma RT is
+  standard of care but local recurrence is high; COX-2 in 71-95%; firocoxib
+  improved quality of life, not PFS/OS.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
+
+__all__ = ["UNCOMMON_LEDGERS", "uncommon_ledger_factories"]
+
+# The external-taxonomy axis skeleton: exactly one route per axis, so every
+# universe built here is complete against the named taxonomy by construction.
+_ENUM_SOURCE = "external-taxonomy:Hanahan-2022+Holohan-2013/Vasan-2019"
+_AXES: tuple[tuple[str, str, str, str], ...] = (
+    ("L1", "P-glycoprotein / ABCB1 drug efflux",
+     "Efflux of any cytotoxic arm below the lethal intratumoural exposure.", "pharmacokinetic"),
+    ("L2", "Driver-target escape",
+     "Loss/bypass of the targeted driver, or absence of an actionable canine target.", "target"),
+    ("L3", "Parallel survival-pathway bypass",
+     "A redundant proliferation/survival pathway rescues the tumour.", "bypass"),
+    ("L4", "Apoptosis resistance",
+     "The tumour resists drug-induced apoptosis.", "apoptosis"),
+    ("L5", "Drug-tolerant persister / dormancy",
+     "A dormant/persister pool regrows after an initial response.", "phenotypic"),
+    ("L6", "Distant metastatic reservoir",
+     "Spread beyond the primary that local therapy cannot reach.", "sanctuary"),
+    ("L7", "Clonal heterogeneity",
+     "Pre-existing resistant subclones are selected.", "heterogeneity"),
+    ("L8", "Local tumour bed / stromal microenvironment",
+     "Residual disease and supporting stroma at the primary site drive recurrence.", "microenvironment"),
+    ("L9", "Immune evasion",
+     "The tumour evades host immune clearance.", "immune"),
+    ("L10", "Metabolic dependency escape",
+     "The tumour rewires metabolism to survive; none targeted.", "metabolic"),
+)
+
+# A per-cancer override of the default-OPEN closure for one axis tag.
+# (status, closing_mechanism, evidence_claim_or_None, sites_open)
+_Override = tuple[ClosureStatus, str, "Claim | None", tuple[str, ...]]
+
+
+def _consensus(name: str, statement: str, source: str) -> Claim:
+    """A qualitative, established-consensus closure claim (DERIVED, no invented number)."""
+    return Claim(name, statement,
+                 Provenance(Grade.DERIVED, source=source,
+                            note="established veterinary-oncology consensus; qualitative, "
+                                 "no fabricated measurement attached"))
+
+
+def _measured(name: str, statement: str, source: str, note: str) -> Claim:
+    """A closure grounded on a verified canine measurement (PMID)."""
+    return Claim(name, statement, Provenance(Grade.MEASURED, source=source, note=note))
+
+
+def _build(cancer: str, program: str, overrides: dict[str, _Override]) -> ClosureLedger:
+    closures: list[RouteClosure] = []
+    for tag, routename, mechanism, axis in _AXES:
+        route = EscapeRoute(tag, routename, mechanism, axis, _ENUM_SOURCE)
+        if tag in overrides:
+            status, closing, claim, sites_open = overrides[tag]
+            closures.append(RouteClosure(route, status, closing, claim, sites_open))
+        else:
+            closures.append(
+                RouteClosure(route, ClosureStatus.OPEN,
+                             "none (no closing mechanism meets the bar)", None))
+    return ClosureLedger(cancer, program, tuple(closures))
+
+
+# --------------------------------------------------------------------------- specs
+# PMID-anchored sources
+_MM = "PMID:3721983"       # Matus 1986 -- myeloma melphalan/pred, MST 540 d
+_HCC = "PMID:15521445"     # Liptak 2004 -- massive HCC lobectomy, no local recurrence
+_NASAL = "PMID:25703137"   # Cancedda 2015 -- nasal carcinoma RT (high recurrence), COX-2/firocoxib
+
+
+def _multiple_myeloma() -> ClosureLedger:
+    return _build(
+        "canine multiple myeloma / plasma cell tumour",
+        "melphalan + prednisolone (+/- cyclophosphamide)",
+        {
+            "L4": (ClosureStatus.PARTIAL,
+                   "alkylator-induced apoptosis (melphalan/cyclophosphamide + prednisolone)",
+                   _measured("mm-alkylator",
+                             "Alkylator + prednisolone is genuinely active in canine multiple myeloma "
+                             "(median survival 540 d; response significantly related to prognosis), but "
+                             "relapse is the rule and hypercalcaemia / Bence-Jones proteinuria shorten "
+                             "survival.",
+                             _MM, "measured MST and prognostic response; not curative"),
+                   ("relapsed/refractory-disease", "hypercalcaemic/high-burden-cases")),
+        },
+    )
+
+
+def _leukemia() -> ClosureLedger:
+    return _build(
+        "canine leukaemia (lymphoid and myeloid)",
+        "chlorambucil + prednisolone (indolent CLL); cytotoxic induction (acute, grave)",
+        {
+            "L4": (ClosureStatus.PARTIAL,
+                   "chlorambucil long-term control of indolent chronic lymphocytic leukaemia",
+                   _consensus("leuk-indolent",
+                              "Indolent chronic lymphocytic leukaemia is often controlled long-term with "
+                              "chlorambucil/prednisolone (consensus); acute leukaemias respond poorly and "
+                              "carry a grave prognosis.",
+                              "consensus:ACVIM-leukaemia"),
+                   ("acute-lymphoid/myeloid-leukaemia", "Richter-type-transformation")),
+        },
+    )
+
+
+def _agasaca() -> ClosureLedger:
+    return _build(
+        "canine apocrine gland anal sac adenocarcinoma (AGASACA)",
+        "surgical excision + radiotherapy +/- carboplatin; hypercalcaemia management",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "surgery + radiotherapy local/locoregional control",
+                   _consensus("agasaca-local",
+                              "Surgery (+/- radiotherapy) achieves local/locoregional control of AGASACA "
+                              "(consensus); sublumbar-nodal and distant metastasis are common and are not "
+                              "closed.",
+                              "consensus:ACVIM-AGASACA"),
+                   ("sublumbar-nodal-metastasis", "distant-metastasis")),
+        },
+    )
+
+
+def _insulinoma() -> ClosureLedger:
+    return _build(
+        "canine insulinoma (pancreatic beta-cell tumour)",
+        "partial pancreatectomy + medical glycaemic control (diazoxide/prednisolone)",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "partial pancreatectomy removes the primary, prolonging the euglycaemic interval",
+                   _consensus("insulinoma-surgery",
+                              "Partial pancreatectomy removes the primary and prolongs normoglycaemia "
+                              "(consensus); nodal/hepatic metastasis is frequently present at diagnosis and "
+                              "is not closed, and medical therapy controls hypoglycaemia symptomatically "
+                              "rather than killing tumour.",
+                              "consensus:ACVIM-insulinoma"),
+                   ("nodal/hepatic-metastasis-at-diagnosis", "post-surgical-recurrent-hypoglycaemia")),
+        },
+    )
+
+
+def _thyroid_carcinoma() -> ClosureLedger:
+    return _build(
+        "canine thyroid carcinoma",
+        "thyroidectomy +/- radiotherapy; toceranib/masitinib",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "surgery +/- radiotherapy local control of mobile tumours",
+                   _consensus("thyroid-local",
+                              "Freely-mobile canine thyroid carcinomas are well controlled by surgery "
+                              "+/- radiotherapy (consensus); fixed/invasive tumours and pulmonary "
+                              "metastasis are not.",
+                              "consensus:ACVIM-thyroid"),
+                   ("fixed/invasive-tumours", "pulmonary-metastasis")),
+            "L2": (ClosureStatus.PARTIAL,
+                   "receptor-tyrosine-kinase inhibition (toceranib/masitinib)",
+                   _consensus("thyroid-rtki",
+                              "RTKIs (toceranib/masitinib) show activity in canine thyroid carcinoma "
+                              "(consensus), but no durable response is established.",
+                              "consensus:ACVIM-thyroid-RTKI"),
+                   ("no-durable-canine-response-established",)),
+        },
+    )
+
+
+def _nasal_carcinoma() -> ClosureLedger:
+    return _build(
+        "canine nasal carcinoma",
+        "definitive-intent radiotherapy (+/- firocoxib)",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "radiotherapy local control (COX-2 inhibition adds quality of life, not survival)",
+                   _measured("nasal-rt",
+                             "Radiotherapy is the standard of care for canine nasal carcinoma but local "
+                             "recurrence after treatment is high; COX-2 is expressed in 71-95% and adding "
+                             "firocoxib improved quality of life without a significant PFS/OS gain.",
+                             _NASAL, "RT standard of care with high measured local recurrence; "
+                                     "COX-2 inhibition QoL-only"),
+                   ("high-post-radiotherapy-local-recurrence", "nodal-involvement")),
+        },
+    )
+
+
+def _pulmonary_carcinoma() -> ClosureLedger:
+    return _build(
+        "canine primary pulmonary carcinoma",
+        "lung lobectomy (solitary primary)",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "lobectomy of a solitary primary",
+                   _consensus("pulm-lobectomy",
+                              "Lobectomy of a solitary canine pulmonary carcinoma can be locally curative "
+                              "(consensus); nodal involvement and multifocal/metastatic disease markedly "
+                              "worsen outcome and are not closed.",
+                              "consensus:ACVIM-pulmonary"),
+                   ("nodal-involvement", "multifocal/metastatic-disease")),
+        },
+    )
+
+
+def _hepatocellular_carcinoma() -> ClosureLedger:
+    return _build(
+        "canine hepatocellular carcinoma (massive form)",
+        "curative-intent liver lobectomy",
+        {
+            # Discriminator: lobectomy CLOSES local recurrence on MEASURED data.
+            "L8": (ClosureStatus.CLOSED,
+                   "curative-intent liver lobectomy (no local recurrence after resection)",
+                   _measured("hcc-lobectomy",
+                             "Curative-intent liver lobectomy for massive canine hepatocellular carcinoma "
+                             "achieved NO local recurrence with a median survival >1460 d, versus 270 d "
+                             "without surgery -- the local tumour-bed route is closed for the resectable "
+                             "massive form.",
+                             _HCC, "measured: 0% local recurrence, MST >1460 d (surgical vs 270 d)"),
+                   ()),
+            "L6": (ClosureStatus.PARTIAL,
+                   "resection with a low measured metastatic rate",
+                   _measured("hcc-metastasis",
+                             "The massive form has a low metastatic rate (~4.8%) and only ~9.5% died of "
+                             "disease after resection; the small metastatic minority and the nodular/"
+                             "diffuse forms are not closed.",
+                             _HCC, "measured 4.8% metastatic rate; minority/other-forms remain open"),
+                   ("the-~5%-metastatic-cases", "nodular/diffuse-(non-massive)-forms")),
+        },
+    )
+
+
+def _gastric_intestinal_carcinoma() -> ClosureLedger:
+    return _build(
+        "canine gastric / intestinal carcinoma",
+        "surgical resection (+/- adjuvant chemotherapy)",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "surgical resection local control (intestinal more favourable than gastric)",
+                   _consensus("gi-resection",
+                              "Surgical resection gives local control of canine intestinal carcinoma with a "
+                              "more favourable outcome than gastric carcinoma (consensus); carcinomatosis "
+                              "and nodal/distant metastasis are not closed.",
+                              "consensus:ACVIM-GI-carcinoma"),
+                   ("gastric-location", "carcinomatosis/metastasis")),
+        },
+    )
+
+
+def _pheochromocytoma() -> ClosureLedger:
+    return _build(
+        "canine pheochromocytoma (adrenal medulla)",
+        "adrenalectomy + peri-operative phenoxybenzamine",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "adrenalectomy (curative without vascular invasion, with alpha-blockade)",
+                   _consensus("pheo-adrenalectomy",
+                              "Adrenalectomy with peri-operative alpha-blockade can be curative for a "
+                              "non-invasive canine pheochromocytoma (consensus); vena-caval invasion and "
+                              "metastasis are not closed and raise operative risk.",
+                              "consensus:ACVIM-pheochromocytoma"),
+                   ("vena-caval-invasion", "metastasis")),
+        },
+    )
+
+
+def _cns_glioma_meningioma() -> ClosureLedger:
+    led = _build(
+        "canine CNS tumours (glioma and meningioma)",
+        "surgical resection +/- radiotherapy (meningioma); radiotherapy (glioma)",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "surgery +/- radiotherapy local control of meningioma",
+                   _consensus("cns-meningioma",
+                              "Canine meningioma is often well controlled by surgery +/- radiotherapy "
+                              "(consensus); glioma responds far less well and recurrence is common.",
+                              "consensus:ACVIM-CNS"),
+                   ("glioma", "post-treatment-recurrence")),
+            # the CNS/BBB is itself the sanctuary -- state it explicitly rather than leave it generic
+            "L6": (ClosureStatus.OPEN,
+                   "none (the CNS behind the blood-brain barrier is itself an unaddressed sanctuary)",
+                   None, ()),
+        },
+    )
+    return led
+
+
+def _oral_scc() -> ClosureLedger:
+    return _build(
+        "canine oral squamous cell carcinoma",
+        "wide surgical excision +/- radiotherapy (+/- piroxicam)",
+        {
+            "L8": (ClosureStatus.PARTIAL,
+                   "wide excision +/- radiotherapy local control (rostral tumours)",
+                   _consensus("oscc-local",
+                              "Rostral/mandibular canine oral SCC is often controlled by wide excision "
+                              "+/- radiotherapy (consensus); tonsillar/caudal SCC is highly metastatic and "
+                              "carries a grave prognosis that is not closed.",
+                              "consensus:ACVIM-oral-SCC"),
+                   ("tonsillar/caudal-location", "nodal-metastasis")),
+        },
+    )
+
+
+UNCOMMON_LEDGERS: dict[str, Callable[[], ClosureLedger]] = {
+    "multiple_myeloma": _multiple_myeloma,
+    "leukemia": _leukemia,
+    "agasaca": _agasaca,
+    "insulinoma": _insulinoma,
+    "thyroid_carcinoma": _thyroid_carcinoma,
+    "nasal_carcinoma": _nasal_carcinoma,
+    "pulmonary_carcinoma": _pulmonary_carcinoma,
+    "hepatocellular_carcinoma": _hepatocellular_carcinoma,
+    "gastric_intestinal_carcinoma": _gastric_intestinal_carcinoma,
+    "pheochromocytoma": _pheochromocytoma,
+    "cns_tumour": _cns_glioma_meningioma,
+    "oral_scc": _oral_scc,
+}
+
+
+def uncommon_ledger_factories() -> dict[str, Callable[[], ClosureLedger]]:
+    """The uncommon-tier cancer-key -> ledger-factory map (for the registry)."""
+    return dict(UNCOMMON_LEDGERS)

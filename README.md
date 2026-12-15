@@ -88,9 +88,12 @@ What it does:
   cannot be graded CLOSED on sub-bar evidence (it raises). An independent audit
   rebuilds the universe from an EXTERNAL taxonomy (Hanahan-2022 hallmarks +
   Holohan-2013/Vasan-2019 resistance axes), and a methodological self-audit holds
-  the platform's own spurious-success hatches to the same standard. Worked for
-  **ten cancers** spanning the common and uncommon tiers, including a **positive
-  control** (dispatched via `canine_onc.escape.registry`). The six
+  the platform's own spurious-success hatches to the same standard. Worked across
+  the **entire `CANCER_CATALOG` (22/22 cancers)** via `canine_onc.escape.registry`
+  — ten in dedicated modules (spanning both tiers, including a **positive
+  control**) and the twelve uncommon cancers in `uncommon_escapes.py`, every one
+  honestly OPEN and complete against the named taxonomy, with closures either
+  PMID-verified or labelled consensus (never fabricated). The six
   systemically-aggressive **common** cancers are all honestly **OPEN** and
   PMID-grounded: **lymphoma** (CNS sanctuary open at every grade, persister
   unclosed), **mast cell tumour** (canine-registered KIT inhibitors give only a
@@ -109,9 +112,15 @@ What it does:
   the method **closes 7/10 routes on MEASURED remission data** — the verdict stays
   honestly OPEN on three documented rare-failure routes, but the 7/10 vs 0–1/10
   closure gap proves the method is *not* rigged to always return OPEN; it closes
-  routes when the measured biology supports it. A durable response is **not
-  established** in the nine disease targets — the honest negative result, with the
-  open routes as the testable next targets.
+  routes when the measured biology supports it. The twelve **uncommon** cancers
+  (multiple myeloma, leukaemia, AGASACA, insulinoma, thyroid, nasal, pulmonary,
+  hepatocellular, gastric/intestinal, pheochromocytoma, CNS, oral SCC) complete
+  the catalogue, all OPEN, with PMID-verified MEASURED closures for myeloma, nasal
+  carcinoma and hepatocellular carcinoma (where liver lobectomy *closes* the local
+  route — a surgical near-cure) and consensus-graded local-control partials for the
+  rest. A durable **systemic** response is **not established** in any disease target
+  (every non-CTVT verdict is OPEN) — the honest negative result, with the open
+  routes as the testable next targets.
   Method ported and credited from the repository's durable-response branches; see
   [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
 

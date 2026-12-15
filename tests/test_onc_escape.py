@@ -348,8 +348,12 @@ def test_registry_lists_enumerated_cancers_and_resolves_aliases():
     assert ledgers_for("osteosarcoma_appendicular")[0].cancer.startswith("canine appendicular")
     assert ledgers_for("oral_melanoma")[0].cancer.startswith("canine oral")
     assert ledgers_for("hsa")[0].cancer.startswith("canine visceral hemangiosarcoma")
+    # the full catalogue is now enumerated, including the uncommon tier via aliases
+    assert ledgers_for("myeloma")[0].cancer.startswith("canine multiple myeloma")
+    assert ledgers_for("hcc")[0].cancer.startswith("canine hepatocellular carcinoma")
+    # a cancer that is in no catalogue still fails loudly, never silently/fabricated
     with pytest.raises(KeyError):
-        ledgers_for("insulinoma")  # enumerated nowhere yet -> explicit, not silent
+        ledgers_for("not_a_real_canine_cancer")
 
 
 def test_every_registered_universe_is_complete_against_taxonomy():
@@ -462,6 +466,74 @@ def test_histiocytic_sarcoma_is_open_with_lomustine_as_the_only_partial():
     assert routes["L4"]["status"] == "PARTIAL" and routes["L4"]["evidence_grade"] == "MEASURED"
     # no route in this reference cancer is CLOSED
     assert all(r["status"] != "CLOSED" for r in routes.values())
+
+
+def test_full_catalog_scope_is_enumerated_and_taxonomy_complete():
+    """Mission scope: every cancer in CANCER_CATALOG now resolves to a worked
+    escape universe, and every universe is complete against the external taxonomy."""
+    import json
+    from pathlib import Path
+
+    from canine_onc.escape import audit_universe, available_cancers, ledgers_for
+    from canine_onc.escape.registry import _canonical
+
+    assert len(available_cancers()) == 22
+    catalog = json.loads(Path("CANCER_CATALOG.json").read_text())
+    entries = catalog["cancers"] if isinstance(catalog, dict) and "cancers" in catalog else catalog
+    for entry in entries:
+        name = entry.get("id") or entry.get("name")
+        assert _canonical(str(name)) is not None, f"catalog cancer not enumerated: {name!r}"
+    # and every registered universe is taxonomy-complete with no sub-bar CLOSED route
+    for cancer in available_cancers():
+        for led in ledgers_for(cancer):
+            assert audit_universe(led)["complete_against_taxonomy"], cancer
+            for rc in led.closures:
+                if rc.status is ClosureStatus.CLOSED:
+                    assert rc.evidence is not None and not rc.evidence.is_open
+
+
+def test_uncommon_tier_pmid_anchored_closures_are_measured():
+    """The three PMID-anchored uncommon closures carry MEASURED evidence; the
+    HCC discriminator closes the local route while the verdict stays OPEN."""
+    from canine_onc.escape import ledgers_for
+
+    # multiple myeloma: alkylator apoptosis is a MEASURED partial (Matus 1986)
+    mm = ledgers_for("multiple_myeloma")[0]
+    mm_l4 = next(r for r in mm.conjunction()["routes"] if r["tag"] == "L4")
+    assert mm_l4["status"] == "PARTIAL" and mm_l4["evidence_grade"] == "MEASURED"
+
+    # nasal carcinoma: radiotherapy local control is a MEASURED partial (Cancedda 2015)
+    nasal = ledgers_for("nasal_carcinoma")[0]
+    nasal_l8 = next(r for r in nasal.conjunction()["routes"] if r["tag"] == "L8")
+    assert nasal_l8["status"] == "PARTIAL" and nasal_l8["evidence_grade"] == "MEASURED"
+
+    # HCC: liver lobectomy CLOSES the local tumour-bed route on MEASURED data (Liptak 2004),
+    # yet the program verdict is still OPEN (metastasis partial + systemic routes open)
+    hcc = ledgers_for("hepatocellular_carcinoma")[0]
+    conj = hcc.conjunction()
+    hcc_l8 = next(r for r in conj["routes"] if r["tag"] == "L8")
+    assert hcc_l8["status"] == "CLOSED" and hcc_l8["evidence_grade"] == "MEASURED"
+    assert conj["verdict"] == "OPEN" and not hcc.is_closed()
+
+
+def test_uncommon_tier_consensus_closures_never_fabricate_measurements():
+    """Consensus-grounded uncommon closures are graded DERIVED (a rigorous
+    qualitative model), never dressed up as a MEASURED canine number, and no
+    uncommon universe reaches a closed conjunction."""
+    from canine_onc.escape.uncommon_escapes import UNCOMMON_LEDGERS
+
+    pmid_anchored = {"multiple_myeloma", "nasal_carcinoma", "hepatocellular_carcinoma"}
+    for key, factory in UNCOMMON_LEDGERS.items():
+        led = factory()
+        assert not led.is_closed()  # durable systemic response not established
+        for rc in led.closures:
+            if rc.evidence is None:
+                continue
+            grade = rc.evidence.provenance.grade.name
+            if key not in pmid_anchored:
+                # consensus cancers must not carry a MEASURED (numeric) canine claim
+                assert grade == "DERIVED", (key, rc.route.tag, grade)
+                assert "consensus:" in (rc.evidence.provenance.source or "")
 
 
 def test_surgical_common_cancers_are_open_with_local_control_partial():

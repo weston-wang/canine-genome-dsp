@@ -45,16 +45,19 @@ decade-durable response is **not established** for an obtainable canine program.
 The candidate is an improvement on CHOP, not a cure. This matches the lymphoma
 branch's settled finding exactly; nothing was promoted.
 
-## 2b. Generalisation — ten worked cancers (registry dispatch)
+## 2b. Generalisation — full catalogue scope (22/22, registry dispatch)
 
-The method generalises across ten cancers spanning both the common and uncommon
-tiers, and includes a **positive control**. `canine_onc.escape.registry` decides
-lymphoma, mast cell tumour, urothelial carcinoma, osteosarcoma, oral melanoma,
-hemangiosarcoma, mammary carcinoma, soft-tissue sarcoma, histiocytic sarcoma and
-CTVT; others return an explicit "not enumerated" (never silent/fabricated). Run
-e.g. `canine-onc escape --cancer osteosarcoma --verbose` or `--cancer all`. Every
-non-CTVT verdict is OPEN and PMID-grounded (or labelled consensus); every universe
-is complete against the named external taxonomy.
+The method generalises across the **entire catalogue (22/22 cancers)**.
+`canine_onc.escape.registry` decides every cancer in `CANCER_CATALOG`; a cancer
+outside it returns an explicit "not enumerated" (never silent/fabricated). Ten are
+worked in dedicated modules — lymphoma, mast cell tumour, urothelial carcinoma,
+osteosarcoma, oral melanoma, hemangiosarcoma, mammary carcinoma, soft-tissue
+sarcoma, histiocytic sarcoma and CTVT (the positive control) — and are detailed
+below; the remaining twelve uncommon cancers are enumerated in
+`uncommon_escapes.py` (summarised at the end of this section). Run e.g. `canine-onc
+escape --cancer osteosarcoma --verbose` or `--cancer all`. Every non-CTVT verdict
+is OPEN and PMID-grounded (or labelled consensus); every universe is complete
+against the named external taxonomy.
 
 **Mast cell tumour (MCT)** — best obtainable program (toceranib + vinblastine +
 prednisolone): **OPEN**, 0/10 closed. The KIT route (L2) is a **MEASURED PARTIAL**
@@ -122,8 +125,24 @@ closes routes exactly when the biology, measured, supports closure, and the
 residual PARTIALs are the literature's real rare-failure modes, graded not
 fabricated.
 
-All ten universes are **complete against the named external taxonomy**. The
-remaining 12 (uncommon) cancers are deferred as a data-gated drop-in.
+All ten universes are **complete against the named external taxonomy**.
+
+**Full catalogue scope — the remaining 12 uncommon cancers** are now enumerated
+too (`canine_onc.escape.uncommon_escapes`), giving **22/22 `CANCER_CATALOG`
+coverage**. Each is built from the same external-taxonomy axis skeleton (one route
+per axis → complete by construction) and is honestly OPEN. Closures are grounded
+two ways, never fabricated: (i) **PMID-verified MEASURED** — multiple myeloma
+(melphalan/prednisolone, MST 540 d; Matus 1986, PMID 3721983), nasal carcinoma (RT
+standard-of-care with high local recurrence, COX-2/firocoxib QoL-only; Cancedda
+2015, PMID 25703137), and **hepatocellular carcinoma**, where curative-intent
+liver lobectomy **CLOSES** the local tumour-bed route on measured data (no local
+recurrence, MST >1460 d vs 270 d non-surgical; Liptak 2004, PMID 15521445) while
+the verdict stays OPEN on the ~5 % metastatic minority; and (ii) **qualitative
+veterinary-oncology consensus** local-control/medical closures for the rest, graded
+`DERIVED` with a named `consensus:…` source and **no invented ORR/MST numbers**.
+The HCC surgical near-cure and the chemoresponsive myeloma close more routes than
+the uniformly-OPEN chemo-refractory carcinomas — the method grades the gradient
+rather than flattening it, just as the CTVT positive control does.
 
 ## 3. Independent audit
 
@@ -143,12 +162,12 @@ overstatement, provenance). The software does not claim to be clean.
 
 ## 5. Verification
 
-- `tests/test_onc_escape.py`: 34 tests (incl. the kill-vs-bar margin decision,
+- `tests/test_onc_escape.py`: 37 tests (incl. the uncommon-tier PMID-anchored closures, the full-catalogue coverage check, the kill-vs-bar margin decision,
   the "positive single-axis margin ≠ closed conjunction" check, the registry/
   aliases, taxonomy completeness across every worked cancer, the OPEN-but-
   grounded verdicts for the aggressive and surgical cancers, the HS reference, and
   the CTVT positive control — ≥7/10 CLOSED on bar-meeting evidence with ≥5 on
-  MEASURED remission, verdict still OPEN). Full suite **150 passed, 2 skipped**.
+  MEASURED remission, verdict still OPEN). Full suite **153 passed, 2 skipped**.
   CI-scoped `ruff check src/canine_onc tests/test_onc_*.py`: clean.
 - No fabrication: every grounded number is ported from the credited branches
   with its PMID; see `docs/CANINE_ONC_ESCAPE_STATUS.md` for the per-rule
