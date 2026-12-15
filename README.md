@@ -71,9 +71,21 @@ What it does:
   (real ChEMBL IDs, mechanisms, toxicity), with validators that refuse to label
   controlled data as open.
 
+- **Cancer registry** (`canine_onc.cancers`, [`CANCER_CATALOG.json`](CANCER_CATALOG.json)):
+  22 curated **common and uncommon** canine cancers (lymphoma, mast cell tumour,
+  hemangiosarcoma, osteosarcoma, mammary, melanoma, soft-tissue sarcoma,
+  urothelial carcinoma — plus histiocytic sarcoma, multiple myeloma, leukemia,
+  anal-sac adenocarcinoma, insulinoma, thyroid carcinoma, CTVT, nasal/pulmonary/
+  hepatocellular/GI carcinomas, pheochromocytoma, CNS tumours, oral SCC). Each
+  carries subtypes, recurrent drivers with per-fact provenance (PMIDs where
+  experimental), standard of care, and candidate therapies. Canine-specific
+  drivers are captured faithfully (e.g. urothelial **BRAF V595E**, histiocytic
+  **PTPN11**, CTVT **LINE-1/MYC**, and the *rarity* of BRAF in canine melanoma).
+
 ```bash
 pip install -e '.[dev]'            # or: pip install numpy scipy scikit-learn pytest
-canine-onc catalog                 # validate both catalogs
+canine-onc catalog                 # validate DATA + THERAPY catalogs
+canine-onc cancers                 # list common+uncommon cancers; therapy-coverage audit
 canine-onc synergy-demo            # synthetic synergy-metric recovery
 canine-onc combos --top 15         # Pareto-rank lymphoma combinations
 PYTHONPATH=src python3 scripts/run_phase1_lymphoma.py   # reproducible experiments → results/

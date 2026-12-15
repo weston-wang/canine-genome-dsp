@@ -20,7 +20,9 @@
       "Pairwise combination discovery engine with 5 non-collapsed objectives and known-protocol novelty flagging (canine_onc.combination)",
       "Curated canine lymphoma molecular knowledge with per-fact provenance (canine_onc.lymphoma)",
       "Versioned DATA_CATALOG and THERAPY_CATALOG with validators enforcing licensing honesty (canine_onc.catalog)",
-      "CLI (canine-onc) for catalog validation, combination ranking, synergy demo"
+      "CLI (canine-onc) for catalog validation, combination ranking, synergy demo",
+      "Curated registry of 22 common and uncommon canine cancers with per-fact provenance and a validator (canine_onc.cancers, CANCER_CATALOG.json)",
+      "Therapy catalog expanded to 19 agents with real ChEMBL IDs; 100% therapy-coverage audit across all catalogued cancers"
     ],
     "computationally_predicted": [
       "Pareto frontier of canine lymphoma pairwise combinations (results/lymphoma/combination_ranking.json) -- UNVALIDATED hypotheses",
@@ -66,7 +68,7 @@
     "phase_4_dsp_signal_extraction": {"status": "proposed", "note": "DSP primitives exist in canine_dsp; lymphoma-specific benchmarks not yet run."},
     "phase_5_ai_uncertainty_optimization": {"status": "proposed"},
     "phase_6_higher_order_resistance": {"status": "proposed"},
-    "phase_7_next_cancer": {"status": "proposed", "note": "osteosarcoma and melanoma infrastructure already exist in canine_dsp from prior work."}
+    "phase_7_next_cancer": {"status": "breadth_scaffolded", "note": "22 common+uncommon canine cancers curated with provenance in CANCER_CATALOG.json (reports/003); osteosarcoma and melanoma DSP infrastructure also exist in canine_dsp. Per-cancer networks/datasets (depth) remain outstanding."}
   },
   "honesty_invariants": [
     "No biological measurement is fabricated.",

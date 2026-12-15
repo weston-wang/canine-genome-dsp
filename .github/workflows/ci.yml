@@ -30,5 +30,7 @@ jobs:
         run: PYTHONPATH=src pytest -q
       - name: Validate catalogs
         run: PYTHONPATH=src python3 -m canine_onc.cli catalog
+      - name: Cancer registry + therapy-coverage audit
+        run: PYTHONPATH=src python3 -m canine_onc.cli cancers
       - name: Reproduce Phase-1 experiments
         run: PYTHONPATH=src python3 scripts/run_phase1_lymphoma.py

@@ -1,6 +1,7 @@
 """Command-line entry point for the canine oncology combination platform.
 
     canine-onc catalog       # validate DATA_CATALOG.json + THERAPY_CATALOG.json
+    canine-onc cancers       # list common+uncommon cancers; audit therapy coverage
     canine-onc combos        # Pareto-rank lymphoma pairwise combinations
     canine-onc synergy-demo  # synthetic synergy-metric recovery (software check)
 
@@ -16,6 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
+from canine_onc import cancers as cancer_registry
 from canine_onc import catalog as cat
 from canine_onc import lymphoma, synergy
 from canine_onc.combination import CombinationDiscoveryEngine
@@ -36,6 +38,45 @@ def _cmd_catalog(args: argparse.Namespace) -> int:
     for p in tp:
         print("  -", p)
     return 1 if (dp or tp) else 0
+
+
+def _cmd_cancers(args: argparse.Namespace) -> int:
+    profiles = cancer_registry.cancer_profiles(args.cancers)
+    therapy = cat.load_therapy_catalog(args.therapy)
+    known_drugs = {t["name"] for t in therapy["therapies"]}
+
+    common = [p for p in profiles if p.category == "common"]
+    uncommon = [p for p in profiles if p.category == "uncommon"]
+    print(f"Canine cancer registry v{cancer_registry.load_cancer_catalog(args.cancers)['version']}: "
+          f"{len(profiles)} cancers ({len(common)} common, {len(uncommon)} uncommon)\n")
+
+    for group, title in [(common, "COMMON"), (uncommon, "UNCOMMON")]:
+        print(f"== {title} ==")
+        for p in group:
+            drivers = ", ".join(sorted({a.gene for a in p.recurrent_alterations})[:5])
+            exp = sum(1 for a in p.recurrent_alterations if a.evidence_level == "experimental")
+            print(f"  {p.name}")
+            print(f"      drivers: {drivers}  ({exp} PMID-backed)")
+            print(f"      SOC: {p.standard_of_care.name} "
+                  f"[{', '.join(p.standard_of_care.modalities)}]")
+        print()
+
+    # therapy-coverage audit: do named drugs resolve in THERAPY_CATALOG?
+    missing: dict[str, set[str]] = {}
+    for p in profiles:
+        named = set(p.candidate_targeted_therapies) | set(p.standard_of_care.agents)
+        unresolved = {d for d in named if d and d not in known_drugs}
+        if unresolved:
+            missing[p.cancer_id] = unresolved
+    total_named = sum(
+        len(set(p.candidate_targeted_therapies) | set(p.standard_of_care.agents)) for p in profiles
+    )
+    total_missing = sum(len(v) for v in missing.values())
+    print(f"Therapy-coverage audit: {total_named - total_missing}/{total_named} named drug slots "
+          f"resolve in THERAPY_CATALOG.")
+    for cid, drugs in sorted(missing.items()):
+        print(f"  not-yet-catalogued for {cid}: {sorted(drugs)}")
+    return 0
 
 
 def _build_engine(therapy_path: str) -> CombinationDiscoveryEngine:
@@ -115,6 +156,11 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--data", default="DATA_CATALOG.json")
     c.add_argument("--therapy", default="THERAPY_CATALOG.json")
     c.set_defaults(func=_cmd_catalog)
+
+    c = sub.add_parser("cancers", help="list common+uncommon cancers; audit therapy coverage")
+    c.add_argument("--cancers", default="CANCER_CATALOG.json")
+    c.add_argument("--therapy", default="THERAPY_CATALOG.json")
+    c.set_defaults(func=_cmd_cancers)
 
     c = sub.add_parser("combos", help="Pareto-rank pairwise combinations")
     c.add_argument("--therapy", default="THERAPY_CATALOG.json")

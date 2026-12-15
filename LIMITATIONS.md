@@ -16,6 +16,21 @@ mislead. Updated as capabilities change.
 - ChEMBL bioactivities are predominantly human/rodent; canine target affinities
   are sparse — identifiers/mechanisms are used, not canine potencies.
 
+## Cancer registry (breadth layer)
+
+- `CANCER_CATALOG.json` covers 22 cancers, but most **non-lymphoma drivers are
+  `consensus`-level**, not canine-cohort statistics; only lymphoma, urothelial
+  carcinoma, histiocytic sarcoma, and CTVT carry PMID-backed (`experimental`)
+  drivers. The pheochromocytoma SDH driver is explicitly `inferred` from human
+  orthology.
+- Driver frequencies, where given, are order-of-magnitude literature estimates.
+- The registry is curated knowledge only: a cancer there does **not** yet have
+  an interaction network or ingested dataset, so the combination engine cannot
+  be run on it until it is promoted to the depth layer (ROADMAP Phase 7).
+- Candidate targeted therapies are mechanistic hypotheses; `toceranib` recurs
+  across many entries because it is a broadly-used canine multi-RTK inhibitor,
+  not because it is equally justified in each.
+
 ## Modelling
 
 - The interaction network is a **small curated scaffold**, not a complete

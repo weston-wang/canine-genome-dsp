@@ -16,10 +16,12 @@ canine-genome-dsp/
 │       ├── pareto.py        # NSGA-II non-dominated sort + crowding
 │       ├── combination.py   # pairwise engine: 5 objectives, novelty flag
 │       ├── lymphoma.py      # curated molecular knowledge + networks + CHOP
+│       ├── cancers.py       # registry loader/validator for CANCER_CATALOG
 │       ├── catalog.py       # catalog load/validate, checksums, profiles
 │       └── cli.py           # `canine-onc` CLI
 ├── DATA_CATALOG.json      # versioned datasets: accession/url/access/license/…
 ├── THERAPY_CATALOG.json   # versioned therapies: targets/mechanism/evidence/tox
+├── CANCER_CATALOG.json    # 22 common+uncommon cancers: drivers/SOC/therapies
 ├── RESEARCH_STATUS.json   # capability ledger + phase acceptance criteria
 ├── reports/00N_*.md       # numbered milestone reports
 ├── scripts/run_phase1_lymphoma.py   # reproducible experiments → results/

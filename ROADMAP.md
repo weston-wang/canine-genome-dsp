@@ -43,10 +43,16 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] Evolutionary resistance modelling; sequence-dependent effects.
 - **Gate:** higher-order predictions outperform best pairwise on held-out data.
 
-## Phase 7 — Next cancer — ⬜ proposed
-- [ ] Reuse validated infrastructure for mast cell tumour / hemangiosarcoma
-      (osteosarcoma & melanoma already scaffolded in `canine_dsp`).
-- **Gate:** Phase-1 criteria met for the new cancer without regressing lymphoma.
+## Phase 7 — Next cancer(s) — 🔶 breadth scaffolded, depth proposed
+- [x] **Breadth:** 22 common + uncommon canine cancers curated with provenance
+      in `CANCER_CATALOG.json` (`canine-onc cancers`, `reports/003`); 100%
+      therapy-coverage audit against `THERAPY_CATALOG.json`.
+- [ ] **Depth:** promote each cancer from registry knowledge to a full engine
+      run — build its interaction network (STRING/Reactome via orthology) and
+      ingest a canine dataset. Priority order by data availability: mast cell
+      tumour (KIT), urothelial (BRAF V595E), hemangiosarcoma; osteosarcoma &
+      melanoma already scaffolded in `canine_dsp`.
+- **Gate (per cancer):** Phase-1 criteria met without regressing lymphoma.
 
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
