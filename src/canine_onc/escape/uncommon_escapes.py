@@ -84,6 +84,18 @@ Latest-research check (2022-2026, PubMed-verified):
   second-line proteasome inhibitors/TKIs were of limited efficacy (Jang et al. 2025,
   Animals, PMID 40867733). Case-level only -- it does not change the myeloma ledger
   (the melphalan/prednisolone PARTIAL stands); the relapsed/refractory site stays open.
+
+Data-sparse cancers checked with NO route change (the honest negative of the sweep):
+* Pulmonary carcinoma: the 2026 literature is surgical-technique (lung lobectomy with
+  a linear stapler, 95% survival to discharge; Bonnemaison et al. 2026, N Z Vet J,
+  PMID 43161189) and a prognostic CEA-biomarker study (Cabral et al. 2026, Vet Sci,
+  PMID 43094019) -- it confirms the lobectomy local-control PARTIAL (L8) but adds no
+  systemic/metastatic closure.
+* Pheochromocytoma, leukaemia, gastric/intestinal carcinoma and hepatocellular
+  carcinoma: searches of the 2023-2026 window returned confirmatory surgical/
+  chemotherapy series consistent with the existing consensus/measured grades, with no
+  new bar-meeting mechanism that would upgrade or close an additional route. Their
+  ledgers are unchanged; HCC retains its lobectomy local-recurrence CLOSURE.
 """
 
 from __future__ import annotations
