@@ -25,7 +25,7 @@ from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.routes import ClosureLedger
 from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
 from canine_onc.escape.uncommon_escapes import uncommon_ledger_factories
-from canine_onc.escape.urothelial_escapes import urothelial_ledger
+from canine_onc.escape.urothelial_escapes import urothelial_ledger, urothelial_sorafenib_ledger
 
 __all__ = ["ESCAPE_REGISTRY", "available_cancers", "ledgers_for"]
 
@@ -33,7 +33,7 @@ __all__ = ["ESCAPE_REGISTRY", "available_cancers", "ledgers_for"]
 ESCAPE_REGISTRY: dict[str, tuple[Callable[[], ClosureLedger], ...]] = {
     "lymphoma": (chop_ledger, candidate_ledger),
     "mct": (mct_ledger,),
-    "urothelial": (urothelial_ledger,),
+    "urothelial": (urothelial_ledger, urothelial_sorafenib_ledger),
     "osteosarcoma": (osteosarcoma_ledger,),
     "melanoma": (melanoma_ledger,),
     "hemangiosarcoma": (hemangiosarcoma_ledger,),

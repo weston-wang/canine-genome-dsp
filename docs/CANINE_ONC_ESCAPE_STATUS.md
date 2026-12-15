@@ -120,7 +120,16 @@ search across all 22 cancers remains unported for want of grounded PK inputs.
   - UC: the signature **BRAF V595E driver (L2) is OPEN** — a druggable lesion
     (59% of UC, PMID 38659202) with **no obtainable, canine-corroborated
     inhibitor**; only the COX-2 microenvironment (L8, piroxicam) is partially
-    closed. A sharp comparative-oncology negative result.
+    closed. A sharp comparative-oncology negative result. A **second, candidate
+    program** (`urothelial_sorafenib_ledger`) ports the latest 2026 evidence:
+    sorafenib + piroxicam, first-line in 43 dogs, ORR 62.8% / OS 407 d (Maeda
+    2026, PMID 42680778). It PARTIALs three routes (L4 cytoreduction, L8
+    angiogenic/COX-2 microenvironment — the dominant, VEGFR-attributed benefit, L9
+    immune/CX3CL1 association) and is the explorer's surfaced primary program, yet
+    **the verdict stays OPEN**: the benefit is VEGFR/immune-attributed, not BRAF
+    (the dedicated BRAF inhibitor CEP32496 is called "limited," PMID 42775191), so
+    L2/L3 stay OPEN and finite OS = positive net rate. Searching the latest
+    research improved the program without manufacturing a closure.
 - **Completeness is only against the named taxonomy.** The lymphoma universe is
   complete against Hanahan-2022 hallmarks + Holohan-2013/Vasan-2019 resistance
   axes; a different taxonomy may add axes. The audit says so.

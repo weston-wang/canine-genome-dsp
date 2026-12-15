@@ -21,6 +21,24 @@ Grounded facts:
   human BRAF inhibitors (vemurafenib/dabrafenib class) are human-designed and
   their canine V595E response is unestablished -- so a transfer is NOT corroborated
   and the route stays OPEN under the bar, not promoted on human efficacy.
+
+Latest-research update (2026, PubMed-verified) and a SECOND, candidate-combination
+program (``urothelial_sorafenib_ledger``):
+
+* Sorafenib (multi-kinase: VEGFR/PDGFRβ/BRAF) + piroxicam, FIRST-LINE in 43 dogs
+  with naturally-occurring muscle-invasive UC: ORR 62.8%, median PFS 175 d, median
+  OS 407 d, exceeding piroxicam-alone historical controls; well tolerated (Maeda
+  et al. 2026, Sci Rep, PMID 42680778). Biomarker analysis attributed benefit to
+  VEGFR-pathway inhibition (treatment-induced hypertension) and immune-microenvironment
+  modulation (tumour CX3CL1), NOT to BRAF. So this is a MEASURED combination benefit
+  that partials the microenvironment/immune/cytotoxic routes -- but it does NOT close
+  the conjunction (OS is finite => positive net rate => OPEN), and it is NOT a
+  BRAF-driver closure.
+* The dedicated BRAF-inhibitor evidence stays negative for closure: CEP32496 (a
+  potent BRAF inhibitor) is active on canine UC V595E cell lines (IC50 16-150 nM)
+  and in xenograft, yet the authors state BRAF-inhibitor efficacy for UC with V595E
+  "is limited" (Yamasaki et al. 2026, Can J Vet Res, PMID 42775191). The BRAF driver
+  route (L2) therefore remains OPEN even with a BRAF inhibitor in hand.
 """
 
 from __future__ import annotations
@@ -28,12 +46,21 @@ from __future__ import annotations
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
-__all__ = ["ESCAPE_UNIVERSE", "UROTHELIAL_PROGRAM", "urothelial_ledger"]
+__all__ = [
+    "ESCAPE_UNIVERSE",
+    "SORAFENIB_PROGRAM",
+    "UROTHELIAL_PROGRAM",
+    "urothelial_ledger",
+    "urothelial_sorafenib_ledger",
+]
 
 UROTHELIAL_PROGRAM = "piroxicam (COX-2) + vinblastine (established medical standard)"
+SORAFENIB_PROGRAM = "sorafenib (VEGFR/PDGFRβ/BRAF multi-kinase) + piroxicam (candidate, PMID 42680778)"
 
 _ACVIM = "consensus:ACVIM-urothelial"
 _BRAF = "PMID:38659202"  # Aeschlimann 2024, Vet Comp Oncol, BRAF V595E in canine UC
+_SORAF = "PMID:42680778"  # Maeda 2026, Sci Rep, sorafenib+piroxicam, 43 dogs, ORR 62.8%, OS 407 d
+_CEP = "PMID:42775191"   # Yamasaki 2026, Can J Vet Res, CEP32496: BRAF-inhibitor efficacy "limited"
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -116,3 +143,79 @@ def urothelial_ledger() -> ClosureLedger:
                      "none (no metabolic dependency targeted)", None),
     ]
     return ClosureLedger("canine urothelial (transitional cell) carcinoma", UROTHELIAL_PROGRAM, tuple(c))
+
+
+def urothelial_sorafenib_ledger() -> ClosureLedger:
+    """Candidate combination: sorafenib + piroxicam (PMID 42680778). Still OPEN.
+
+    This is the honest "back to the drawing table" result of searching the latest
+    (2026) canine UC literature. Sorafenib + piroxicam is a MEASURED first-line
+    combination (43 dogs, ORR 62.8%, median PFS 175 d, median OS 407 d), so it
+    *improves* several routes beyond the piroxicam/vinblastine standard. But the
+    biomarker analysis in the same study attributed the benefit to VEGFR-pathway
+    inhibition and immune-microenvironment modulation -- NOT to BRAF -- and a
+    dedicated BRAF-inhibitor study (CEP32496, PMID 42775191) found BRAF-inhibitor
+    efficacy for V595E UC "limited." So:
+
+    * the driver route L2 and its MAPK bypass L3 stay OPEN (no corroborated BRAF
+      kill in dogs), and
+    * the measured OS is finite -> positive net growth rate -> the conjunction
+      stays OPEN.
+
+    No input was tuned to force closure. Every closed-bar route here is a MEASURED
+    *partial* with its open sites named; nothing is promoted to CLOSED.
+    """
+    c = [
+        RouteClosure(_U["L1"], ClosureStatus.OPEN,
+                     "none (sorafenib/piroxicam do not address ABCB1 efflux of the cytotoxic arm)", None),
+        # BRAF driver: still OPEN. A BRAF inhibitor exists (CEP32496) and is active in
+        # vitro, yet dedicated canine evidence calls BRAF-inhibitor efficacy "limited";
+        # sorafenib's measured benefit is explicitly NOT BRAF-attributed.
+        RouteClosure(_U["L2"], ClosureStatus.OPEN,
+                     "none corroborated (sorafenib benefit is VEGFR/immune-attributed, not BRAF; "
+                     "dedicated BRAF-inhibitor (CEP32496) efficacy for V595E UC reported 'limited')", None),
+        RouteClosure(_U["L3"], ClosureStatus.OPEN,
+                     "none (paradoxical MAPK reactivation unaddressed; sorafenib is a VEGFR/PDGFR-led "
+                     "multi-kinase agent, not a corroborated canine BRAF-pathway closure)", None),
+        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
+                     "measured cytoreduction (ORR 62.8%) under the sorafenib+piroxicam combination",
+                     Claim("uc-soraf-apoptosis",
+                           "Sorafenib + piroxicam produces measurable tumour response "
+                           "(ORR 62.8%, 43 dogs) in muscle-invasive canine UC.",
+                           Provenance(Grade.MEASURED, source=_SORAF,
+                                      note="first-line prospective series; response partial/non-durable, "
+                                           "OS 407 d finite")),
+                     sites_open=("residual-non-responders", "progression-after-PFS-175d")),
+        RouteClosure(_U["L5"], ClosureStatus.OPEN,
+                     "none (no agent in the combination kills the non-dividing persister pool)", None),
+        RouteClosure(_U["L6"], ClosureStatus.OPEN,
+                     "none (trigonal invasion/obstruction remains a locally protected compartment)", None),
+        RouteClosure(_U["L7"], ClosureStatus.OPEN,
+                     "none (subclonal/driver escape unaddressed; the BRAF driver itself stays unclosed)", None),
+        # COX-2 + angiogenesis microenvironment: PARTIAL and the MAIN measured benefit.
+        RouteClosure(_U["L8"], ClosureStatus.PARTIAL,
+                     "piroxicam targets COX-2 AND sorafenib targets the VEGFR/PDGFR angiogenic axis "
+                     "(treatment-induced hypertension tracked response -- the dominant measured benefit)",
+                     Claim("uc-soraf-angio",
+                           "Adding sorafenib (VEGFR/PDGFRβ inhibition) to piroxicam measurably extends "
+                           "control of the angiogenic/COX-2 microenvironment in canine UC; VEGFR-pathway "
+                           "engagement (hypertension) correlated with benefit.",
+                           Provenance(Grade.MEASURED, source=_SORAF,
+                                      note="biomarker-attributed dominant benefit; partial, OS still finite")),
+                     sites_open=("VEGFR-independent-angiogenesis", "COX-independent-signalling")),
+        # Immune microenvironment: PARTIAL -- an association, not an engaged effector.
+        RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
+                     "sorafenib+piroxicam is associated with immune-microenvironment modulation "
+                     "(tumour CX3CL1); association only, no tumour-directed effector engaged to bar",
+                     Claim("uc-soraf-immune",
+                           "Tumour CX3CL1 expression was associated with sorafenib+piroxicam benefit in "
+                           "canine UC, implicating immune-microenvironment modulation.",
+                           Provenance(Grade.MEASURED, source=_SORAF,
+                                      note="biomarker association, not a demonstrated effector kill; "
+                                           "does not meet a durable-immune-control bar")),
+                     sites_open=("no-engaged-cytotoxic-effector", "CX3CL1-low-tumours")),
+        RouteClosure(_U["L10"], ClosureStatus.OPEN,
+                     "none (no metabolic dependency targeted)", None),
+    ]
+    return ClosureLedger(
+        "canine urothelial (transitional cell) carcinoma", SORAFENIB_PROGRAM, tuple(c))
