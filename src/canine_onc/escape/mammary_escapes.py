@@ -12,6 +12,22 @@ and early intervention reduce risk; adjuvant chemotherapy has NOT shown a proven
 survival benefit in dogs, and there is no established canine endocrine/HER2-targeted
 therapy (tamoxifen carries unacceptable toxicity in dogs). These are deliberately
 labelled consensus, not experimental, and no route is graded on fabricated data.
+
+Latest-research check (2026, PubMed-verified):
+
+* Lapatinib (HER2/EGFR dual TKI), off-label in metastatic canine mammary carcinoma:
+  a retrospective multicentre case series (15 dogs, stage IV-V) reported median
+  tumour-specific survival 100 d, clinical benefit in 7/9 non-inflammatory dogs
+  with macroscopic disease (median duration 93 d), and longer survival for
+  HER2-positive tumours (237 vs 119.5 d) -- though that HER2 association was NOT
+  statistically significant (P=.094) and inflammatory mammary carcinoma did poorly
+  (Kim et al. 2026, JVIM, PMID 43118148). This is a first MEASURED HER2-targeted
+  signal, so the endocrine/HER2 route (L2) moves from open to a cautious PARTIAL --
+  but it is retrospective, uncontrolled, small, short-lived and unregistered, so it
+  is NOT a closure and the verdict stays OPEN.
+* SET oncoprotein is highly expressed in canine mammary carcinoma by IHC and is
+  proposed as a future target (Ribeiro et al. 2026, J Comp Pathol, PMID 42308593):
+  a biomarker observation only, with no therapy -- not a route closure.
 """
 
 from __future__ import annotations
@@ -24,13 +40,15 @@ __all__ = ["ESCAPE_UNIVERSE", "MAMMARY_PROGRAM", "mammary_ledger"]
 MAMMARY_PROGRAM = "mastectomy +/- ovariohysterectomy (surgical standard; chemo benefit unproven)"
 
 _ACVIM = "consensus:ACVIM-mammary"
+_LAPAT = "PMID:43118148"  # Kim 2026, JVIM, lapatinib in metastatic canine mammary carcinoma (retrospective)
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux", "Efflux limits any cytotoxic arm.",
                 "pharmacokinetic", _ACVIM),
     EscapeRoute("L2", "Endocrine/HER2 target escape",
-                "ER/HER2 biology with no established, safe canine targeted/endocrine therapy.",
-                "target", _ACVIM),
+                "ER/HER2 biology with no ESTABLISHED, safe canine targeted/endocrine therapy; "
+                "off-label lapatinib shows a measured but weak HER2-directed signal.",
+                "target", _LAPAT),
     EscapeRoute("L3", "Parallel survival-pathway bypass", "Redundant proliferation/survival signalling.",
                 "bypass", _ACVIM),
     EscapeRoute("L4", "Apoptosis resistance", "Chemoresistance in malignant disease (chemo benefit unproven).",
@@ -57,8 +75,20 @@ def mammary_ledger() -> ClosureLedger:
     """Escape closure of malignant canine mammary carcinoma. OPEN (a surgical-local-control disease)."""
     c = [
         RouteClosure(_U["L1"], ClosureStatus.OPEN, "none (no effective systemic cytotoxic standard)", None),
-        RouteClosure(_U["L2"], ClosureStatus.OPEN,
-                     "none (no established, safe canine endocrine/HER2-targeted therapy)", None),
+        # Endocrine/HER2: PARTIAL (2026) -- off-label lapatinib gives a measured but weak,
+        # retrospective, uncontrolled HER2-directed signal in metastatic disease; not a closure.
+        RouteClosure(_U["L2"], ClosureStatus.PARTIAL,
+                     "off-label lapatinib (HER2/EGFR TKI) gives measured clinical benefit in a subset "
+                     "(7/9 non-IMC macroscopic; median TSS 100 d); retrospective, small, unregistered",
+                     Claim("mammary-lapatinib",
+                           "Lapatinib produced clinical benefit in 7/9 non-inflammatory dogs with "
+                           "macroscopic metastatic mammary carcinoma (median duration 93 d; median TSS "
+                           "100 d, longer for HER2+ but P=.094, NS) in a 15-dog retrospective series.",
+                           Provenance(Grade.MEASURED, source=_LAPAT,
+                                      note="retrospective, uncontrolled, small, short-lived, off-label; "
+                                           "HER2 survival association not significant -- weak PARTIAL")),
+                     sites_open=("inflammatory-mammary-carcinoma", "HER2-negative-tumours",
+                                 "durable-survival-not-shown")),
         RouteClosure(_U["L3"], ClosureStatus.OPEN, "none (bypass signalling not targeted)", None),
         RouteClosure(_U["L4"], ClosureStatus.OPEN,
                      "none (adjuvant chemo has no proven survival benefit in dogs)", None),

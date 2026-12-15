@@ -357,8 +357,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 1,
-   "n_open": 9,
+   "n_partial": 2,
+   "n_open": 8,
    "primary_program": "mastectomy +/- ovariohysterectomy (surgical standard; chemo benefit unproven)",
    "programs": [
     {
@@ -384,12 +384,16 @@
      "tag": "L2",
      "name": "Endocrine/HER2 target escape",
      "axis": "target",
-     "status": "OPEN",
-     "mechanism": "ER/HER2 biology with no established, safe canine targeted/endocrine therapy.",
-     "closing_mechanism": "none (no established, safe canine endocrine/HER2-targeted therapy)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "status": "PARTIAL",
+     "mechanism": "ER/HER2 biology with no ESTABLISHED, safe canine targeted/endocrine therapy; off-label lapatinib shows a measured but weak HER2-directed signal.",
+     "closing_mechanism": "off-label lapatinib (HER2/EGFR TKI) gives measured clinical benefit in a subset (7/9 non-IMC macroscopic; median TSS 100 d); retrospective, small, unregistered",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:43118148",
+     "sites_open": [
+      "inflammatory-mammary-carcinoma",
+      "HER2-negative-tumours",
+      "durable-survival-not-shown"
+     ]
     },
     {
      "tag": "L3",
@@ -483,6 +487,11 @@
     }
    ],
    "partial_sites": {
+    "L2": [
+     "inflammatory-mammary-carcinoma",
+     "HER2-negative-tumours",
+     "durable-survival-not-shown"
+    ],
     "L8": [
      "established-high-grade-and-metastatic-disease"
     ]
