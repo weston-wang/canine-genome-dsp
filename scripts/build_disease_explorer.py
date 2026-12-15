@@ -130,7 +130,15 @@ def _collect() -> dict:
     diseases = []
     for key in available_cancers():
         ledgers = ledgers_for(key)
-        primary = ledgers[0]
+        # Mission is COMBINATION discovery, not just standard of care: show the best
+        # available program (most routes closed, then fewest left open) as the
+        # headline, while still listing every program scored. This never fabricates
+        # closure -- it reports the strongest grounded result among the worked
+        # programs, which for most diseases is still OPEN.
+        primary = max(
+            ledgers,
+            key=lambda L: (L.conjunction()["n_closed"], -len(L.conjunction()["open_routes"])),
+        )
         conj = primary.conjunction()
         audit = audit_universe(primary)
         meta = catalog.get(_REGISTRY_TO_CATALOG.get(key, ""), {})

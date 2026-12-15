@@ -672,9 +672,9 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 1,
-   "n_partial": 2,
-   "n_open": 7,
-   "primary_program": "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)",
+   "n_partial": 4,
+   "n_open": 5,
+   "primary_program": "doxorubicin + caninized anti-CD20 antibody + verdinexor (XPO1) -- smallest anchored B-cell set",
    "programs": [
     {
      "program": "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)",
@@ -694,33 +694,35 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Membrane efflux lowers intracellular exposure of substrate drugs; sets the ~0.090/day growth bar the program must beat.",
-     "closing_mechanism": "none (doxorubicin/vincristine are P-gp substrates; valspodar RCT negative)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "verdinexor (non-substrate) and antibody bypass efflux; doxorubicin arm remains a substrate",
+     "evidence_grade": "TRANSFERRED",
+     "evidence_source": "consensus:XPO1-inhibitor-efflux+branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
+     "sites_open": [
+      "doxorubicin-arm-efflux"
+     ]
     },
     {
      "tag": "L2",
      "name": "CD20 antigen loss",
      "axis": "target",
-     "status": "CLOSED",
+     "status": "OPEN",
      "mechanism": "Loss/truncation of CD20 (exons 4-5 absent, PMID 32002286) removes the epitope that antigen-targeted agents depend on.",
-     "closing_mechanism": "not engaged: CHOP uses no antigen-targeted agent, so CD20 loss cannot mediate escape from it",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "derivation:no-antigen-targeted-agent-in-CHOP",
+     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included)",
+     "evidence_grade": null,
+     "evidence_source": null,
      "sites_open": []
     },
     {
      "tag": "L3",
      "name": "Constitutive NF-kB survival via TRAF3 loss",
      "axis": "bypass",
-     "status": "OPEN",
+     "status": "CLOSED",
      "mechanism": "TRAF3 loss-of-function (58.1% founder, PMID 39922874) drives constitutive NF-kB pro-survival signalling independent of the targeted node.",
-     "closing_mechanism": "none (CHOP does not target NF-kB; constitutive survival signalling persists)",
-     "evidence_grade": null,
-     "evidence_source": null,
+     "closing_mechanism": "verdinexor (XPO1 inhibition) nuclear-retains IkB, suppressing constitutive NF-kB",
+     "evidence_grade": "TRANSFERRED",
+     "evidence_source": "consensus:XPO1-IkB-mechanism+branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
      "sites_open": []
     },
     {
@@ -729,9 +731,9 @@
      "axis": "apoptosis",
      "status": "PARTIAL",
      "mechanism": "TP53 loss-of-function (25.6% founder, PMID 39922874) blunts the intrinsic apoptotic response that cytotoxics rely on.",
-     "closing_mechanism": "cytotoxic DNA damage clears TP53-wt bulk; TP53-null founders resist",
+     "closing_mechanism": "XPO1 inhibition restores nuclear TP53 in TP53-wt cells; TP53-null persists (+0.009 margin)",
      "evidence_grade": "DERIVED",
-     "evidence_source": "derivation:founder-fraction+PMID:39922874",
+     "evidence_source": "branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
      "sites_open": [
       "TP53-null-founder-subclones"
      ]
@@ -742,7 +744,7 @@
      "axis": "phenotypic",
      "status": "OPEN",
      "mechanism": "A non-dividing (duty-cycled) sub-population survives division-gated agents; the two-state persister wall (f=1, r=1).",
-     "closing_mechanism": "none (division-gated cytotoxics do not kill the non-dividing persister pool)",
+     "closing_mechanism": "none obtainable (B-cell persister short by ~1.16x; no licensed/off-label agent closes it)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -753,7 +755,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "The blood-brain barrier shields CNS-resident disease from agents that do not penetrate; relapse seeds from the privileged site.",
-     "closing_mechanism": "none (CHOP agents do not reliably cross the blood-brain barrier)",
+     "closing_mechanism": "none in this set (CNS closes only with trial-stage CD20 CAR-T + craniospinal RT on assumed potencies)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -764,11 +766,11 @@
      "axis": "heterogeneity",
      "status": "PARTIAL",
      "mechanism": "Pre-existing or acquired resistant subclones form a late drug-resistant tail (~3% at the bar) not removed by clearing the bulk.",
-     "closing_mechanism": "bulk cleared; ~3% late drug-resistant tail at the bar",
+     "closing_mechanism": "early detection removes rare mutational escapes; phenotypic late tail remains",
      "evidence_grade": "DERIVED",
      "evidence_source": "branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
      "sites_open": [
-      "late-drug-resistant-tail"
+      "phenotypic-late-tail"
      ]
     },
     {
@@ -777,7 +779,7 @@
      "axis": "microenvironment",
      "status": "OPEN",
      "mechanism": "Stromal and marrow-niche signalling can shelter residual cells; unscoped in dogs (no canine mechanistic data found).",
-     "closing_mechanism": "none (niche protection not addressed; no canine mechanistic data)",
+     "closing_mechanism": "none (niche protection unscoped; no canine mechanistic data)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -786,12 +788,14 @@
      "tag": "L9",
      "name": "Immune evasion / checkpoint",
      "axis": "immune",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Downregulated antigen presentation and checkpoint engagement let cells evade immune effectors not recruited by the program.",
-     "closing_mechanism": "none (CHOP engages no tumour-directed immune effector; prednisolone is immunosuppressive)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "caninized anti-CD20 recruits Fc effector killing; checkpoint/MHC evasion not addressed",
+     "evidence_grade": "TRANSFERRED",
+     "evidence_source": "PMID:38662527",
+     "sites_open": [
+      "checkpoint-and-MHC-evasion"
+     ]
     },
     {
      "tag": "L10",
@@ -799,18 +803,24 @@
      "axis": "metabolic",
      "status": "OPEN",
      "mechanism": "Tumour asparagine-synthetase status governs dependence on exogenous asparagine; the ASNS-low subset is the asparaginase-sensitive compartment.",
-     "closing_mechanism": "none in base CHOP (L-asparaginase, not in this backbone, would close the ASNS-low subset)",
+     "closing_mechanism": "none in this set (no asparaginase; ASNS-low subset uncovered)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
+    "L1": [
+     "doxorubicin-arm-efflux"
+    ],
     "L4": [
      "TP53-null-founder-subclones"
     ],
     "L7": [
-     "late-drug-resistant-tail"
+     "phenotypic-late-tail"
+    ],
+    "L9": [
+     "checkpoint-and-MHC-evasion"
     ]
    },
    "taxonomy_complete": true,
