@@ -31,6 +31,25 @@ quantitative margins would need grounded IC50/exposure inputs and are left as
 qualitative-ledger verdicts rather than invented (invariant 1). This is the same
 gap already recorded under "Known gaps".
 
+**Quantitative extension (`survival_margin.py`).** The reference's defining
+move — refuse odds, *compute a margin*, and show that a finite survival is a
+positive net growth rate (a slowing, structurally OPEN, not a bet) — is now
+reproduced for cancers whose grounded quantity is a measured median survival time
+rather than a PK-derived kill rate. Using only the RATIO of measured MSTs (an
+exponential-burden-to-fixed-lethal-threshold model, so no absolute kill rate or PK
+is invented), it computes the fold reduction in net growth rate a program buys:
+e.g. massive HCC lobectomy grows ~5.4x net-slower than the non-surgical arm
+(1460 vs 270 d; Liptak 2004), and myeloma melphalan/prednisolone a conservative
+≥9x slower than untreated (540 vs ~60 d; Matus 1986). The guard
+(`survival_margin_status`) **refuses to upgrade any finite-MST slowing to CLOSED**
+without independent no-regrowth/cure evidence — so survival data quantitatively
+*vindicates* the qualitative ledger (every finite-MST PARTIAL is correctly not
+closed) and only the cure-grade signals (CTVT complete remission; HCC resection
+with no local recurrence) are consistent with a closed route. This narrows the
+quantitative gap from "lymphoma only" to "lymphoma (kill-vs-bar) + the
+PMID-anchored survival cancers (net-rate-from-MST)"; the full priced regimen
+search across all 22 cancers remains unported for want of grounded PK inputs.
+
 ## Settled (do not re-raise as new)
 
 - **The verdict is a conjunction, never odds.** `ClosureLedger.is_closed()` ANDs

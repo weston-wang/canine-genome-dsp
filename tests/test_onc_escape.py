@@ -468,6 +468,44 @@ def test_histiocytic_sarcoma_is_open_with_lomustine_as_the_only_partial():
     assert all(r["status"] != "CLOSED" for r in routes.values())
 
 
+def test_survival_margin_is_ratio_only_and_never_closes_on_finite_mst():
+    """The reference branch's logic: a finite survival time is a positive net
+    growth rate (a slowing, not a closure). The survival-margin layer computes the
+    fold-slowing from MST ratios alone and refuses to upgrade to CLOSED on survival
+    data without independent cure evidence."""
+    from canine_onc.escape import (
+        ANCHORED_SURVIVAL,
+        Claim,
+        Grade,
+        Provenance,
+        survival_margin_status,
+        survival_rate_suppression,
+    )
+    from canine_onc.escape.survival_margin import SurvivalArm
+
+    sup = ANCHORED_SURVIVAL["hepatocellular_carcinoma"]
+    # ratio-only slowing: 1460/270 ~ 5.4x, and the net rate is still positive (finite MST)
+    assert abs(sup.fold_slowing - (1460.0 / 270.0)) < 1e-9
+    assert sup.net_rate_still_positive
+    # survival alone -> OPEN, never CLOSED, however large the slowing
+    status, claim = survival_margin_status(sup)
+    assert status == "OPEN"
+    assert claim.provenance.grade is Grade.DERIVED
+    assert "ratio-only" in (claim.provenance.note or "")
+
+    # independent cure/no-regrowth evidence is what licenses a closed route
+    cure = Claim("hcc-no-recurrence",
+                 "Curative-intent lobectomy: no local recurrence after resection.",
+                 Provenance(Grade.MEASURED, source="PMID:15521445", note="0% local recurrence"))
+    status2, claim2 = survival_margin_status(sup, cure_evidence=cure)
+    assert status2 == "CLOSED-ELIGIBLE" and claim2 is cure
+
+    # a monotonicity sanity check: a longer treated MST means a larger slowing
+    base = SurvivalArm("base", 100.0, "consensus:x")
+    assert (survival_rate_suppression(SurvivalArm("t2", 400.0, "consensus:y"), base).fold_slowing
+            > survival_rate_suppression(SurvivalArm("t1", 200.0, "consensus:y"), base).fold_slowing)
+
+
 def test_full_catalog_scope_is_enumerated_and_taxonomy_complete():
     """Mission scope: every cancer in CANCER_CATALOG now resolves to a worked
     escape universe, and every universe is complete against the external taxonomy."""

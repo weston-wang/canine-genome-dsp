@@ -83,6 +83,13 @@ from canine_onc.escape.standard_audit import (
     failing,
     wrongly_reported_as_gaps,
 )
+from canine_onc.escape.survival_margin import (
+    ANCHORED_SURVIVAL,
+    SurvivalArm,
+    SurvivalSuppression,
+    survival_margin_status,
+    survival_rate_suppression,
+)
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
@@ -120,6 +127,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "LYMPHOMA_GROWTH_BAR",
     "derive_margin",
     "margin_closure",
+    # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
+    "SurvivalArm",
+    "SurvivalSuppression",
+    "survival_rate_suppression",
+    "survival_margin_status",
+    "ANCHORED_SURVIVAL",
     # other worked cancers + dispatch registry
     "mct_ledger",
     "urothelial_ledger",
