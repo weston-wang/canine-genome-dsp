@@ -90,10 +90,14 @@ def methodological_ledger() -> ClosureLedger:
                               "tests/test_onc_cancers.py::test_experimental_claims_cite_a_pmid")),
         # M3: PARTIAL -- synergy math beats analytical nulls, but the combination
         # RANKING has no biological baseline yet (no canine combination data).
+        # The derived kill-vs-bar margin now gives an analytical closure baseline
+        # (out-kill-regrowth beats 'does the drug hit a target'); the biological
+        # ranking baseline is still absent.
         RouteClosure(by_tag["M3"], ClosureStatus.PARTIAL,
-                     "synergy math validated vs analytical nulls; ranking baseline pending",
-                     _control("baseline-partial", "math baselines pass; biological baseline absent",
-                              "BENCHMARKS.md"),
+                     "synergy math + derived kill-vs-bar margin vs analytical nulls; "
+                     "biological ranking baseline pending",
+                     _control("baseline-partial", "math + margin baselines pass; biological baseline absent",
+                              "tests/test_onc_escape.py::test_margin_decides_closure_and_cannot_assert_past_arithmetic"),
                      sites_open=("combination-ranking-vs-biological-baseline",)),
         # M7: PARTIAL -- escape universe is diffed vs an external taxonomy, but the
         # DRUG universe is not yet diffed vs ATC L01.

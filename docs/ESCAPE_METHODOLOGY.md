@@ -44,6 +44,28 @@ A `TRANSFERRED` claim **must** state its `transfer_direction` — what differs a
 which way it pushes the quantity. A transfer bounds a quantity (a floor or a
 ceiling); it never *contradicts* the native number for another compound.
 
+### 2.1 Closure decided by a number: the kill-vs-bar margin
+
+The branches' distinctive rigour is that a closure is decided by *arithmetic*,
+not asserted. `escape.margin` ports that: a `GrowthBar` (the regrowth rate to
+beat, carried with its provenance as a graded `Claim`), an Emax/Hill `KillModel`
+(`kmax · C^h / (C^h + IC50^h)`), and `margin_closure()`:
+
+- `margin = kill_rate − bar`;
+- `margin ≤ 0` → **OPEN** (`margin_closure` *refuses* to emit CLOSED — you cannot
+  assert past the arithmetic);
+- `margin > 0`, named caveats → **PARTIAL**; `margin > 0`, none → **CLOSED**, on a
+  `DERIVED` claim that states the computed margin.
+
+The derivation is non-circular: the bar does not depend on any agent's kill rate,
+and no kill rate reads the bar. For canine B-cell lymphoma the bar is ~0.090/day
+(P-gp-set; ported from the lymphoma branch with its direction stated), and
+`candidate_margin_checks()` recomputes verdinexor's margin here (+0.180/day).
+**The lesson it makes concrete:** a positive single-axis margin is *not* a closed
+conjunction — verdinexor out-kills regrowth, yet the program is still OPEN because
+the CNS sanctuary and the persister are separate routes, closed on their own
+terms (and are not).
+
 ## 3. Structural honesty guarantees (enforced in code, not prose)
 
 - `RouteClosure` **cannot** be constructed as `CLOSED` on evidence that fails the

@@ -73,10 +73,17 @@ half-body irradiation durability (PMID 42525883).
 - **L8 microenvironment is thin.** It is OPEN in both ledgers and backed only by
   the branch's "no canine mechanistic data found" note. It is honestly a weak
   axis, not a closed one.
-- **No canine-lymphoma PK/PD clock in `canine_onc`.** The potency/exposure/margin
-  arithmetic that justifies the branch's grades lives on the lymphoma branch;
-  `canine_onc` cites it as provenance rather than recomputing it. A derived-margin
-  port is future work (report 004 "next").
+- **The derived kill-vs-bar margin is now ported** (`escape/margin.py`): an
+  Emax/Hill `KillModel`, a provenance-carrying `GrowthBar`, and
+  `margin_closure()` that decides CLOSED/PARTIAL/OPEN by the arithmetic and
+  **refuses to assert CLOSED on a non-positive margin**. `candidate_margin_checks()`
+  recomputes verdinexor's kill-vs-bar margin here (+0.180/day) from the
+  branch-DERIVED kill rate (0.27/day), rather than citing a verdict. **Still
+  partial:** only kill rates the branch actually derived are ported (others would
+  be ASSUMED without grounded IC50/exposure inputs, so they are omitted, not
+  invented); the full population-PK/IC50 catalogue is not reproduced. The margin
+  layer confirms the kill side of the grades; the qualitative ledger remains the
+  verdict.
 - **Drug-universe audit (M7) is `PARTIAL`.** The escape universe is diffed vs an
   external taxonomy; the *drug* universe is not yet diffed vs ATC L01.
 - **Methodological M1/M6 are OPEN.** No ML model (leakage control) and no emitted

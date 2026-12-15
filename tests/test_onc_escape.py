@@ -30,7 +30,14 @@ from canine_onc.escape import (
     methodological_ledger,
     wrongly_reported_as_gaps,
 )
-from canine_onc.escape.lymphoma_escapes import ESCAPE_UNIVERSE
+from canine_onc.escape.lymphoma_escapes import ESCAPE_UNIVERSE, candidate_margin_checks
+from canine_onc.escape.margin import (
+    LYMPHOMA_GROWTH_BAR,
+    GrowthBar,
+    KillModel,
+    derive_margin,
+    margin_closure,
+)
 
 
 # --------------------------------------------------------------------------
@@ -275,3 +282,52 @@ def test_closed_lymphoma_routes_never_rest_on_subbar_evidence():
         for rc in led.closures:
             if rc.status is ClosureStatus.CLOSED:
                 assert rc.evidence is not None and not rc.evidence.is_open
+
+
+# --------------------------------------------------------------------------
+# derived kill-vs-bar margins: closure decided by arithmetic, not assertion
+# --------------------------------------------------------------------------
+def test_kill_model_is_monotone_and_bounded():
+    km = KillModel(kmax_per_day=0.3, ic50=10.0, hill=1.0)
+    assert km.kill_rate(0.0) == 0.0
+    assert km.kill_rate(10.0) == pytest.approx(0.15)  # half-maximal at IC50
+    assert 0 < km.kill_rate(1.0) < km.kill_rate(100.0) < 0.3  # monotone, capped by kmax
+
+
+def test_growth_bar_rejects_sub_bar_basis():
+    bad = Claim("b", "s", Provenance(Grade.ASSUMED, source="placeholder:b"))
+    with pytest.raises(ValueError):
+        GrowthBar(0.09, bad)
+    with pytest.raises(ValueError):
+        GrowthBar(-1.0, LYMPHOMA_GROWTH_BAR.basis)
+
+
+def test_margin_decides_closure_and_cannot_assert_past_arithmetic():
+    route = EscapeRoute("T", "t", "m", "bypass", "test")
+    kill_ev = Claim("k", "s", Provenance(Grade.TRANSFERRED, source="PMID:1",
+                                         transfer_direction="human->dog floor"))
+    # positive margin, no caveats -> CLOSED
+    good = derive_margin("agent", 0.27, LYMPHOMA_GROWTH_BAR)
+    assert good.clears_bar
+    rc = margin_closure(route, good, kill_evidence=kill_ev)
+    assert rc.status is ClosureStatus.CLOSED
+    assert rc.evidence.provenance.grade is Grade.DERIVED
+    # positive margin WITH caveats -> PARTIAL
+    rc_p = margin_closure(route, good, kill_evidence=kill_ev, caveat_sites=("TP53-null",))
+    assert rc_p.status is ClosureStatus.PARTIAL
+    # non-positive margin -> OPEN no matter what; you cannot assert it closed
+    weak = derive_margin("agent", 0.05, LYMPHOMA_GROWTH_BAR)  # below 0.090 bar
+    assert not weak.clears_bar
+    rc_open = margin_closure(route, weak, kill_evidence=kill_ev)
+    assert rc_open.status is ClosureStatus.OPEN
+    assert rc_open.evidence is None
+
+
+def test_verdinexor_clears_bar_yet_program_stays_open():
+    """The concrete lesson: a positive single-axis margin is not a closed conjunction."""
+    checks = candidate_margin_checks()
+    verd = next(m for m in checks if "verdinexor" in m.agent)
+    assert verd.clears_bar
+    assert verd.margin_per_day == pytest.approx(0.27 - 0.090)
+    # ...and yet the full program conjunction is still OPEN
+    assert not candidate_ledger().is_closed()

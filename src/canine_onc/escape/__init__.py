@@ -46,7 +46,16 @@ from canine_onc.escape.lymphoma_escapes import (
     CHOP_PROGRAM,
     ESCAPE_UNIVERSE,
     candidate_ledger,
+    candidate_margin_checks,
     chop_ledger,
+)
+from canine_onc.escape.margin import (
+    LYMPHOMA_GROWTH_BAR,
+    GrowthBar,
+    KillModel,
+    MarginResult,
+    derive_margin,
+    margin_closure,
 )
 from canine_onc.escape.methodological import methodological_ledger
 from canine_onc.escape.routes import (
@@ -89,4 +98,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "CANDIDATE_PROGRAM",
     "chop_ledger",
     "candidate_ledger",
+    "candidate_margin_checks",
+    # derived kill-vs-bar margins
+    "GrowthBar",
+    "KillModel",
+    "MarginResult",
+    "LYMPHOMA_GROWTH_BAR",
+    "derive_margin",
+    "margin_closure",
 ]

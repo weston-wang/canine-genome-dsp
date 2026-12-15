@@ -19,6 +19,7 @@ complete, externally-audited escape universe — rather than a probability.
 | `standard_audit.py` | Grades claims; separates genuine gaps (bare ASSUMED/CONTRADICTED) from "not demonstrated in dogs". |
 | `methodological.py` | The platform audits its OWN spurious-success hatches (leakage, circularity, baseline, synthetic-as-biology, metric-gaming, multiplicity, selection, overstatement, provenance) as a conjunction, each closed by an executable control or recorded OPEN. |
 | `lymphoma_escapes.py` | The worked canine B-cell multicentric lymphoma universe (10 routes, one per taxonomy axis), graded for CHOP and a candidate anchored program. |
+| `margin.py` | Derived kill-vs-bar margins: `GrowthBar` (provenance-carrying), Emax/Hill `KillModel`, and `margin_closure()` that decides CLOSED/PARTIAL/OPEN by the arithmetic and **refuses CLOSED on a non-positive margin** — closure decided by a number, not asserted. |
 
 ## 2. Result — canine B-cell multicentric lymphoma
 
@@ -61,8 +62,9 @@ overstatement, provenance). The software does not claim to be clean.
 
 ## 5. Verification
 
-- `tests/test_onc_escape.py`: 22 tests. Full suite **138 passed, 2 skipped**
-  (116 → 138, +22). CI-scoped `ruff check src/canine_onc tests/test_onc_*.py`:
+- `tests/test_onc_escape.py`: 26 tests (incl. the kill-vs-bar margin decision and
+  the "positive single-axis margin ≠ closed conjunction" check). Full suite
+  **142 passed, 2 skipped**. CI-scoped `ruff check src/canine_onc tests/test_onc_*.py`:
   clean.
 - No fabrication: every grounded number is ported from the credited branches
   with its PMID; see `docs/CANINE_ONC_ESCAPE_STATUS.md` for the per-rule
@@ -70,9 +72,11 @@ overstatement, provenance). The software does not claim to be clean.
 
 ## 6. Limitations / next
 
-- No canine-lymphoma PK/PD clock in `canine_onc`; the margin arithmetic behind
-  the grades lives on the lymphoma branch and is cited as provenance. A
-  derived-margin port is the next depth step.
+- The derived kill-vs-bar margin is now ported (`margin.py`): verdinexor's margin
+  is recomputed here (+0.180/day vs the 0.090/day bar), not cited. Still partial —
+  only kill rates the branch actually derived are ported (others would be ASSUMED
+  without grounded IC50/exposure, so they are omitted, not invented); the full
+  population-PK/IC50 catalogue is not reproduced.
 - L8 (microenvironment) is honestly thin — OPEN, backed only by a
   "no-canine-data" note.
 - Only lymphoma is worked; the other 21 catalogued cancers need their own escape

@@ -169,6 +169,7 @@ def _cmd_escape(args: argparse.Namespace) -> int:
     from canine_onc.escape import (
         audit_universe,
         candidate_ledger,
+        candidate_margin_checks,
         chop_ledger,
         methodological_ledger,
     )
@@ -201,6 +202,15 @@ def _cmd_escape(args: argparse.Namespace) -> int:
               "Completeness is only against the NAMED taxonomy; a different one may add axes.")
     else:
         print(f"  NEW GAPS: {[g['tag'] + ':' + g['axis'] for g in rep['new_gaps']]}")
+
+    print("\n" + "-" * 78)
+    print("DERIVED KILL-vs-BAR MARGINS (closure decided by arithmetic, not assertion):")
+    for m in candidate_margin_checks():
+        verdict = "clears bar" if m.clears_bar else "does NOT clear bar"
+        print(f"  {m.agent:<22} kill {m.kill_rate_per_day:.3f}/day  "
+              f"vs bar {m.bar.rate_per_day:.3f}/day  -> margin {m.margin_per_day:+.3f}/day  [{verdict}]")
+    print("  NOTE: a positive margin on one axis is NOT a closed conjunction -- it says")
+    print("  nothing about the CNS sanctuary or the persister duty-cycle (both still OPEN).")
 
     print("\n" + "-" * 78)
     print("METHODOLOGICAL SELF-AUDIT (can the software look good without being good?):")

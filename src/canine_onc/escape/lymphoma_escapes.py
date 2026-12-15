@@ -43,6 +43,7 @@ Key grounded facts carried over (see that branch for the derivations):
 from __future__ import annotations
 
 from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR, MarginResult, derive_margin
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
 __all__ = [
@@ -50,6 +51,7 @@ __all__ = [
     "CHOP_PROGRAM",
     "ESCAPE_UNIVERSE",
     "candidate_ledger",
+    "candidate_margin_checks",
     "chop_ledger",
 ]
 
@@ -348,3 +350,31 @@ def candidate_ledger() -> ClosureLedger:
         ),
     ]
     return ClosureLedger("canine B-cell multicentric lymphoma", CANDIDATE_PROGRAM, tuple(c))
+
+
+# --------------------------------------------------------------------------
+# Derived kill-vs-bar margins (the quantitative layer behind the grades).
+# Only kill rates the lymphoma branch actually DERIVED are ported; nothing is
+# fabricated. On that branch, verdinexor's derived B-cell kill is 0.27/day; its
+# other anchored agents' rates are not reproduced here (they would be ASSUMED
+# without the branch's grounded IC50/exposure inputs), so they are omitted rather
+# than invented.
+#
+# The lesson this layer makes concrete: verdinexor out-kills regrowth on its own
+# axis (margin > 0), yet the PROGRAM conjunction is still OPEN -- clearing the
+# growth bar says nothing about the CNS sanctuary or the persister duty-cycle,
+# which are separate routes closed on their own terms (and are not).
+# --------------------------------------------------------------------------
+_VERDINEXOR_KILL_B_CELL_PER_DAY = 0.27  # branch-DERIVED (B-cell); see _BRANCH
+
+
+def candidate_margin_checks() -> list[MarginResult]:
+    """Kill-vs-bar margins for the candidate's agents whose kill rate is anchored.
+
+    Returns a list of :class:`~canine_onc.escape.margin.MarginResult`. Each is a
+    recomputation here (``kill - bar``) of a rate the branch derived, not a fresh
+    assertion. Agents without a ported kill rate are deliberately absent.
+    """
+    return [
+        derive_margin("verdinexor (XPO1)", _VERDINEXOR_KILL_B_CELL_PER_DAY, LYMPHOMA_GROWTH_BAR),
+    ]
