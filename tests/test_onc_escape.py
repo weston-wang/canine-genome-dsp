@@ -601,7 +601,9 @@ def test_uncommon_tier_consensus_closures_never_fabricate_measurements():
     from canine_onc.escape.uncommon_escapes import UNCOMMON_LEDGERS
 
     pmid_anchored = {"multiple_myeloma", "nasal_carcinoma", "hepatocellular_carcinoma",
-                     "insulinoma"}  # insulinoma: toceranib PFI 561 d / OS 656 d, PMID 35079406
+                     "insulinoma",   # toceranib PFI 561 d / OS 656 d, PMID 35079406
+                     "agasaca",      # dose-escalated RT MST 1534 d / local-PFS 1554 d, PMID 42754359
+                     "cns_tumour"}   # glioma RT MST 281-325 d vs 27 d, PMID 43088234/42043980
     for key, factory in UNCOMMON_LEDGERS.items():
         led = factory()
         assert not led.is_closed()  # durable systemic response not established

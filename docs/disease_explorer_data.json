@@ -1372,12 +1372,12 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 1,
-   "n_open": 9,
-   "primary_program": "surgical excision + radiotherapy +/- carboplatin; hypercalcaemia management",
+   "n_partial": 2,
+   "n_open": 8,
+   "primary_program": "surgical excision + dose-escalated radiotherapy +/- toceranib; hypercalcaemia management",
    "programs": [
     {
-     "program": "surgical excision + radiotherapy +/- carboplatin; hypercalcaemia management",
+     "program": "surgical excision + dose-escalated radiotherapy +/- toceranib; hypercalcaemia management",
      "verdict": "OPEN",
      "n_routes": 10,
      "n_closed": 0
@@ -1399,12 +1399,15 @@
      "tag": "L2",
      "name": "Driver-target escape",
      "axis": "target",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "toceranib phosphate (multi-RTK inhibition) has documented AGASACA activity",
+     "evidence_grade": "DERIVED",
+     "evidence_source": "systematic-review:PMID:34981886",
+     "sites_open": [
+      "no-durable-response-established",
+      "metastatic-disease"
+     ]
     },
     {
      "tag": "L3",
@@ -1467,9 +1470,9 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Residual disease and supporting stroma at the primary site drive recurrence.",
-     "closing_mechanism": "surgery + radiotherapy local/locoregional control",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-AGASACA",
+     "closing_mechanism": "surgery + dose-escalated radiotherapy (10 x 4.0 Gy) long-term locoregional control",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:42754359",
      "sites_open": [
       "sublumbar-nodal-metastasis",
       "distant-metastasis"
@@ -1499,6 +1502,10 @@
     }
    ],
    "partial_sites": {
+    "L2": [
+     "no-durable-response-established",
+     "metastatic-disease"
+    ],
     "L8": [
      "sublumbar-nodal-metastasis",
      "distant-metastasis"
@@ -1615,11 +1622,11 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Residual disease and supporting stroma at the primary site drive recurrence.",
-     "closing_mechanism": "surgery +/- radiotherapy local control of meningioma",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-CNS",
+     "closing_mechanism": "surgery +/- radiotherapy controls meningioma; RT measurably shrinks glioma",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:43088234+PMID:42043980",
      "sites_open": [
-      "glioma",
+      "glioma-progressive-disease-by-6-9-months",
       "post-treatment-recurrence"
      ]
     },
@@ -1648,7 +1655,7 @@
    ],
    "partial_sites": {
     "L8": [
-     "glioma",
+     "glioma-progressive-disease-by-6-9-months",
      "post-treatment-recurrence"
     ]
    },

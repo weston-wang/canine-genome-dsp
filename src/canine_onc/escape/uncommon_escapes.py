@@ -55,6 +55,23 @@ Latest-research check (2022-2026, PubMed-verified):
   canine work is mechanistic (post-SBRT sinonasal immune dynamics, neutrophil/
   interferon shifts), not a durable-control outcome study (Ammons et al. 2026, Radiat
   Res, PMID 43164198). L8 stays PARTIAL with high post-RT recurrence unclosed.
+* AGASACA: a dose-escalated radiotherapy protocol (10 x 4.0 Gy) gave MEASURED
+  long-term locoregional control -- median overall survival 1534 d, local
+  progression-free survival 1554 d, 1-year local-PFS 93.3% versus 821 d / 351 d /
+  45.5% for a lower-dose protocol (Terauchi et al. 2026, J Small Anim Pract, PMID
+  42754359). This upgrades the AGASACA local-control route (L8) to a MEASURED
+  PARTIAL; sublumbar-nodal and distant metastasis stay open. Toceranib has
+  documented activity in anal-sac adenocarcinoma (and neuroendocrine tumours/GIST)
+  in a systematic review (Frezoulis & Harper 2022, Vet Comp Oncol, PMID 34981886),
+  so the driver/RTK route (L2) is a DERIVED PARTIAL (qualitative, no durable cure).
+* CNS glioma: radiotherapy measurably controls canine glioma -- single-fraction
+  stereotactic radiosurgery shrank tumour volume ~75% at 3 months with median
+  survival 281-325 d versus 27 d unirradiated (p<.005; Eling et al. 2026, Cancers,
+  PMID 43088234), and a 106-dog IMRT series showed glioma volume -83% at 6 months
+  with lasting neurologic improvement (Ruessli et al. 2026, JVIM, PMID 42043980).
+  This upgrades the CNS local-control route (L8) to a MEASURED PARTIAL -- but survival
+  is <1 year and progressive disease returns, so it SLOWS, it does not close, and the
+  behind-the-blood-brain-barrier sanctuary (L6) stays OPEN.
 """
 
 from __future__ import annotations
@@ -131,6 +148,10 @@ _HCC = "PMID:15521445"     # Liptak 2004 -- massive HCC lobectomy, no local recu
 _NASAL = "PMID:25703137"   # Cancedda 2015 -- nasal carcinoma RT (high recurrence), COX-2/firocoxib
 _INS = "PMID:35079406"     # Sheppard-Olivares 2022 -- insulinoma toceranib, PFI 561 d, OS 656 d (n=30)
 _MTCORG = "PMID:36583463"  # Scheemaeker 2023 -- medullary thyroid organoid: no toceranib effect in vitro
+_AGRT = "PMID:42754359"    # Terauchi 2026 -- AGASACA dose-escalated RT, MST 1534 d, local-PFS 1554 d
+_TOCREV = "PMID:34981886"  # Frezoulis 2022 -- toceranib systematic review (AGASACA/NET/GIST activity)
+_GLIORT = "PMID:43088234"  # Eling 2026 -- canine glioma SRS, MST 281-325 d vs 27 d untreated (p<.005)
+_GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, lasting neuro improvement
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -172,16 +193,25 @@ def _leukemia() -> ClosureLedger:
 def _agasaca() -> ClosureLedger:
     return _build(
         "canine apocrine gland anal sac adenocarcinoma (AGASACA)",
-        "surgical excision + radiotherapy +/- carboplatin; hypercalcaemia management",
+        "surgical excision + dose-escalated radiotherapy +/- toceranib; hypercalcaemia management",
         {
             "L8": (ClosureStatus.PARTIAL,
-                   "surgery + radiotherapy local/locoregional control",
-                   _consensus("agasaca-local",
-                              "Surgery (+/- radiotherapy) achieves local/locoregional control of AGASACA "
-                              "(consensus); sublumbar-nodal and distant metastasis are common and are not "
-                              "closed.",
-                              "consensus:ACVIM-AGASACA"),
+                   "surgery + dose-escalated radiotherapy (10 x 4.0 Gy) long-term locoregional control",
+                   _measured("agasaca-local",
+                             "A dose-escalated RT protocol (10 x 4.0 Gy) gave median overall survival "
+                             "1534 d, local progression-free survival 1554 d and 1-year local-PFS 93.3% in "
+                             "canine AGASACA (vs 821/351 d and 45.5% for a lower-dose protocol); "
+                             "sublumbar-nodal and distant metastasis remain uncontrolled.",
+                             _AGRT, "measured locoregional control; metastatic routes still open"),
                    ("sublumbar-nodal-metastasis", "distant-metastasis")),
+            "L2": (ClosureStatus.PARTIAL,
+                   "toceranib phosphate (multi-RTK inhibition) has documented AGASACA activity",
+                   _consensus("agasaca-toceranib",
+                              "A systematic review found toceranib may have efficacy in anal-sac "
+                              "adenocarcinoma (and neuroendocrine tumours / GIST) under certain conditions "
+                              "(qualitative; no durable canine cure established).",
+                              "systematic-review:" + _TOCREV),
+                   ("no-durable-response-established", "metastatic-disease")),
         },
     )
 
@@ -351,12 +381,17 @@ def _cns_glioma_meningioma() -> ClosureLedger:
         "surgical resection +/- radiotherapy (meningioma); radiotherapy (glioma)",
         {
             "L8": (ClosureStatus.PARTIAL,
-                   "surgery +/- radiotherapy local control of meningioma",
-                   _consensus("cns-meningioma",
-                              "Canine meningioma is often well controlled by surgery +/- radiotherapy "
-                              "(consensus); glioma responds far less well and recurrence is common.",
-                              "consensus:ACVIM-CNS"),
-                   ("glioma", "post-treatment-recurrence")),
+                   "surgery +/- radiotherapy controls meningioma; RT measurably shrinks glioma",
+                   _measured("cns-rt",
+                             "Canine meningioma is often well controlled by surgery +/- radiotherapy; and "
+                             "radiotherapy measurably controls glioma too -- single-fraction stereotactic "
+                             "radiosurgery shrank tumour ~75% at 3 mo with median survival 281-325 d vs 27 d "
+                             "unirradiated (p<.005), and a 106-dog IMRT series showed glioma volume -83% at "
+                             "6 mo with lasting neurologic improvement. Survival is <1 year and progressive "
+                             "disease returns, so RT slows but does not close.",
+                             _GLIORT + "+" + _GLIORT2,
+                             "measured tumour control and survival gain; non-durable, recurrence returns"),
+                   ("glioma-progressive-disease-by-6-9-months", "post-treatment-recurrence")),
             # the CNS/BBB is itself the sanctuary -- state it explicitly rather than leave it generic
             "L6": (ClosureStatus.OPEN,
                    "none (the CNS behind the blood-brain barrier is itself an unaddressed sanctuary)",
