@@ -18,6 +18,20 @@ Grounded facts (canine-measured):
   route was attempted and is left OPEN, not closed.
 * No single recurrent driver (TP53/RB1/PTEN loss, aneuploidy) is reliably
   druggable in standard canine OSA care.
+
+Latest-research check (2024-2026; PubMed-verified, investigational, NOT standard
+of care, and NOT closing the metastatic route):
+
+* Extracellular-vimentin (eVim) vaccine, phase I/II post-amputation, 23 dogs:
+  median OS 300 d vs surgery-only 90 d (P=0.0004), with anti-eVim titre correlating
+  with survival (van Renssen et al. 2026, Eur J Cancer, PMID 43131762). A MEASURED
+  immunotherapy survival benefit -- so the immune route (L9) now has a real effector
+  direction -- but the treated MST is finite (dogs still die of metastasis), so by
+  the survival-margin logic this SLOWS, it does not CLOSE. L9 stays OPEN under SoC.
+* Trastuzumab emtansine (T-DM1): HER2 protein expressed in 4/4 canine OSA lines;
+  T-DM1 > trastuzumab in vitro and in a xenograft via DM1-induced apoptosis (Sakai
+  et al. 2025, J Vet Med Sci, PMID 40128930). Preclinical only (no dog-patient
+  efficacy), so it is a candidate antigen-directed effector, not a closure.
 """
 
 from __future__ import annotations
@@ -101,7 +115,9 @@ def osteosarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
                      "none effective (adding pamidronate to carboplatin did not improve DFI/MST)", None),
         RouteClosure(_U["L9"], ClosureStatus.OPEN,
-                     "none (no tumour-directed immune effector engaged in standard care)", None),
+                     "none in standard care; investigational antigen/immune-directed effectors show "
+                     "a MEASURED but non-durable survival signal (eVim vaccine OS 300 vs 90 d, "
+                     "PMID 43131762; T-DM1 preclinical, PMID 40128930) -- slows, does not close", None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted)", None),
     ]

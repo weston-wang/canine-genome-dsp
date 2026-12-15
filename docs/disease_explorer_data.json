@@ -169,7 +169,7 @@
      "axis": "immune",
      "status": "OPEN",
      "mechanism": "No tumour-directed immune effector is engaged by the standard program.",
-     "closing_mechanism": "none (no tumour-directed immune effector engaged in standard care)",
+     "closing_mechanism": "none in standard care; investigational antigen/immune-directed effectors show a MEASURED but non-durable survival signal (eVim vaccine OS 300 vs 90 d, PMID 43131762; T-DM1 preclinical, PMID 40128930) -- slows, does not close",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

@@ -245,9 +245,51 @@ half-body irradiation durability (PMID 42525883).
   a data-gated drop-in: enumerate routes against the external taxonomy, grade each
   closure to the bar, register the ledger factory. The method does not change.
 
+## Leverage from other branches + latest-research check (2026-12)
+
+Three further pieces of work were pulled in after a direct re-reading of the other
+branches (addressing the standing goal to *leverage work already done* and to
+*search the latest research*):
+
+1. **Grounded lymphoma priced catalogue, ported with credit.** `regimen_margin.py`
+   no longer carries a verdinexor-only stub; it carries the PMID-anchored canine
+   agent catalogue from `claude/duplicate-codex-prefix-branch-lt1qh6`
+   (`LYMPHOMA_COVERAGE_LEDGER.md` + `core/lymphoma_catalogue.py`), re-verified
+   against PubMed: verdinexor (DERIVED, PMID 40872651 × 30143046), canine anti-CD20
+   mAb (MEASURED 0.099/day, PMID 38662527), venetoclax (PARTIAL/T-only, PMID
+   36433867), hydroxychloroquine (HINGE, PMID 24991836), the CHOP cytotoxics
+   (REGIMEN-CALIBRATED) and prednisolone (BRACKET), with compartment-specific access.
+   Each `PricedAgent` carries an evidence `grade` + honest `caveat`. The computed
+   headline reproduces the branch's **final** position after its full-universe
+   sweep: systemic margin **+0.18/day (CLOSED)**, CNS sanctuary **−0.029/day
+   (OPEN, 1.48× short)** → verdict **OPEN**. The derived-vs-clinical mismatch for
+   verdinexor and the "every agent load-bearing / CNS agent is buildable-not-existing"
+   conditions are surfaced in the ledger, never smoothed over.
+
+2. **Interactive layman-readable explorer** (`scripts/build_disease_explorer.py` →
+   `docs/disease_explorer.html`). A single self-contained page, generated from the
+   live ledgers, showing every disease's escape routes in plain English with their
+   CLOSED/PARTIAL/OPEN status, evidence grade, taxonomy-completeness, and computed
+   margins. Honest headline across the catalogue: **22 diseases, 220 routes, 9
+   closed, every disease OPEN overall** — no disease has all routes closed.
+
+3. **Latest-research check (2024–2026, PubMed-verified; a first-class negative
+   result).** No new finding closes a currently-open route; all are
+   preclinical/pilot or non-durable, so no verdict changed:
+   - OSA eVim vaccine: OS 300 vs 90 d surgery-only, P=0.0004 (van Renssen 2026,
+     PMID 43131762) — a MEASURED but finite-MST immunotherapy benefit → OSA immune
+     route (L9) gains an effector *direction* but stays OPEN (slows, does not close).
+   - OSA T-DM1: HER2+ in 4/4 lines, T-DM1 > trastuzumab in vitro/xenograft (Sakai
+     2025, PMID 40128930) — preclinical antigen-directed effector, not a closure.
+   - Lymphoma PD-1/CD28 chimeric switch-receptor CAR-T (Yoshimoto 2024, PMID
+     39314237) and bendamustine lymphodepletion for CAR-T preconditioning (Lenz
+     2026, PMID 42969556) — the exact CAR-T-persistence direction the branch flagged;
+     both preclinical/pilot, immune route stays OPEN.
+
 ## Tests and entry point
 
-- `tests/test_onc_escape.py` (37 tests): grading, the sub-bar-closure refusal,
+- `tests/test_onc_escape.py` + `tests/test_onc_disease_explorer.py` (46 tests):
+  grading, the sub-bar-closure refusal,
   the odds guard, the independent audit (incl. a deliberately incomplete ledger
   flagged with NEW_GAPs), the kill-vs-bar margin decision, the methodological
   self-audit, the registry/aliases, taxonomy completeness across every worked
