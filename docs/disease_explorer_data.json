@@ -168,8 +168,8 @@
      "name": "Immune evasion",
      "axis": "immune",
      "status": "OPEN",
-     "mechanism": "No tumour-directed immune effector is engaged by the standard program.",
-     "closing_mechanism": "none in standard care; investigational antigen/immune-directed effectors show a MEASURED but non-durable survival signal (eVim vaccine OS 300 vs 90 d, PMID 43131762; T-DM1 preclinical, PMID 40128930) -- slows, does not close",
+     "mechanism": "No tumour-directed immune effector is engaged by the standard program; the best-powered immunotherapy trial (118-dog HER2-Listeria) did not move survival.",
+     "closing_mechanism": "none; the best-powered confirmatory immunotherapy trials FAILED -- 118-dog HER2-Listeria showed no significant DFI/OS benefit (PMID 39955616) and adjuvant inhaled IL-15 was inferior/halted for futility (PMID 41209004); eVim (PMID 43131762) beat only surgery-alone and T-DM1 (PMID 40128930) is preclinical -- investigational signals slow at most, none closes",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

@@ -20,18 +20,33 @@ Grounded facts (canine-measured):
   druggable in standard canine OSA care.
 
 Latest-research check (2024-2026; PubMed-verified, investigational, NOT standard
-of care, and NOT closing the metastatic route):
+of care, and NOT closing the metastatic route). The key 2025 finding is a
+*negative confirmatory* one that STRENGTHENS the OPEN verdict on the immune route:
 
+* HER2-Listeria (ADXS31-164) immunotherapy. A phase I trial (18 dogs) reported a
+  significant survival benefit vs historical SoC (Mason et al. 2016, Clin Cancer
+  Res, PMID 26994144). But the definitive 118-dog, multicentre confirmatory trial
+  found NO significant difference in median disease-free interval or overall
+  survival vs a historical SoC cohort (Mason et al. 2025, Mol Ther, PMID 39955616);
+  immune correlates separated elite from short-term survivors, but the primary
+  survival endpoint did not move. The best-powered test of OSA immunotherapy to
+  date did not replicate the phase I signal -- so L9 is OPEN with confirmatory
+  evidence, not merely for want of a trial.
+* Inhaled recombinant IL-15 (adjuvant, phase II, NCI-COTC030) was STATISTICALLY
+  INFERIOR to a validated historical control and the trial was halted for futility
+  (Rebhun et al. 2025, Front Immunol, PMID 41209004). A negative result.
 * Extracellular-vimentin (eVim) vaccine, phase I/II post-amputation, 23 dogs:
-  median OS 300 d vs surgery-only 90 d (P=0.0004), with anti-eVim titre correlating
-  with survival (van Renssen et al. 2026, Eur J Cancer, PMID 43131762). A MEASURED
-  immunotherapy survival benefit -- so the immune route (L9) now has a real effector
-  direction -- but the treated MST is finite (dogs still die of metastasis), so by
-  the survival-margin logic this SLOWS, it does not CLOSE. L9 stays OPEN under SoC.
-* Trastuzumab emtansine (T-DM1): HER2 protein expressed in 4/4 canine OSA lines;
-  T-DM1 > trastuzumab in vitro and in a xenograft via DM1-induced apoptosis (Sakai
-  et al. 2025, J Vet Med Sci, PMID 40128930). Preclinical only (no dog-patient
-  efficacy), so it is a candidate antigen-directed effector, not a closure.
+  median OS 300 d vs *surgery-only* 90 d (P=0.0004), the authors noting outcomes
+  "may be comparable" to chemotherapy (van Renssen et al. 2026, Eur J Cancer,
+  PMID 43131762). The benefit is measured against surgery alone, not against
+  chemotherapy SoC, and the treated MST is finite -- so this SLOWS, it does not
+  CLOSE, and it does not beat the standard it would have to beat.
+* Palliative radiation + HER2-Listeria pilot benefited only 5/15 dogs (Mason et al.
+  2026, Mol Ther Oncol, PMID 42291138); T-DM1 is preclinical only (4/4 lines HER2+,
+  xenograft apoptosis; Sakai et al. 2025, J Vet Med Sci, PMID 40128930).
+
+Net: every obtainable immunotherapy either failed its confirmatory/adjuvant trial
+or beat only surgery-alone. L9 stays OPEN -- now on measured negative evidence.
 """
 
 from __future__ import annotations
@@ -46,6 +61,8 @@ OSA_PROGRAM = "amputation + adjuvant carboplatin (standard of care)"
 _ACVIM = "consensus:ACVIM-osteosarcoma"
 _CARBO = "PMID:21488959"   # McMahon 2011, JVIM, carboplatin +/- gemcitabine post-amputation
 _PAMID = "PMID:23663234"   # Kozicki 2015, Vet Comp Oncol, pamidronate added no benefit
+_LMNEG = "PMID:39955616"   # Mason 2025, Mol Ther, 118-dog HER2-Listeria: no significant DFI/OS benefit
+_IL15NEG = "PMID:41209004" # Rebhun 2025, Front Immunol, inhaled IL-15: inferior, halted for futility
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -75,8 +92,9 @@ ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
                 "attempt did not improve outcome.",
                 "microenvironment", _PAMID),
     EscapeRoute("L9", "Immune evasion",
-                "No tumour-directed immune effector is engaged by the standard program.",
-                "immune", _ACVIM),
+                "No tumour-directed immune effector is engaged by the standard program; the "
+                "best-powered immunotherapy trial (118-dog HER2-Listeria) did not move survival.",
+                "immune", _LMNEG),
     EscapeRoute("L10", "Metabolic dependency escape",
                 "No metabolic dependency is targeted by this program.",
                 "metabolic", _ACVIM),
@@ -115,9 +133,11 @@ def osteosarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
                      "none effective (adding pamidronate to carboplatin did not improve DFI/MST)", None),
         RouteClosure(_U["L9"], ClosureStatus.OPEN,
-                     "none in standard care; investigational antigen/immune-directed effectors show "
-                     "a MEASURED but non-durable survival signal (eVim vaccine OS 300 vs 90 d, "
-                     "PMID 43131762; T-DM1 preclinical, PMID 40128930) -- slows, does not close", None),
+                     "none; the best-powered confirmatory immunotherapy trials FAILED -- 118-dog "
+                     "HER2-Listeria showed no significant DFI/OS benefit (PMID 39955616) and "
+                     "adjuvant inhaled IL-15 was inferior/halted for futility (PMID 41209004); "
+                     "eVim (PMID 43131762) beat only surgery-alone and T-DM1 (PMID 40128930) is "
+                     "preclinical -- investigational signals slow at most, none closes", None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted)", None),
     ]
