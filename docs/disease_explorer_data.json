@@ -101,7 +101,7 @@
      "axis": "bypass",
      "status": "OPEN",
      "mechanism": "Redundant proliferation/survival signalling sustains growth under cytotoxics.",
-     "closing_mechanism": "none (parallel survival signalling not targeted)",
+     "closing_mechanism": "none effective (adjuvant mTOR inhibition with sirolimus, the obvious survival-pathway combination, gave no DFI/OS benefit in a 324-dog RCT, PMID 33753454)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -183,7 +183,7 @@
      "axis": "metabolic",
      "status": "OPEN",
      "mechanism": "No metabolic dependency is targeted by this program.",
-     "closing_mechanism": "none (no metabolic dependency targeted)",
+     "closing_mechanism": "none (no metabolic dependency targeted; mTOR/metabolic inhibition with adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -741,7 +741,7 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "Loss/truncation of CD20 (exons 4-5 absent, PMID 32002286) removes the epitope that antigen-targeted agents depend on.",
-     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove CD20-NEGATIVE outgrowth and did not persist (PMID 41376156); human-BBz/FceRgI fixes are preclinical -- antigen loss is measured, not hypothetical, and remains unclosed",
+     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove CD20-NEGATIVE outgrowth and did not persist (PMID 41376156). The creative fix aimed squarely at this escape -- a tandem CD19/CD20 CAR that kills CD19- and/or CD20-positive canine DLBCL (PMID 42480604) -- is in-vitro only with no canine-patient data, as is XPO1-inhibitor (verdinexor) + CHOP-agent synergy (PMID 41285475); antigen loss is measured, not hypothetical, and remains unclosed",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

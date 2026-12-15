@@ -64,6 +64,18 @@ different microenvironment axis with MEASURED benefit:
   canine activity, so the microenvironment route (L8) moves OPEN -> PARTIAL. It is
   NOT closed: a 50% clinical-benefit rate is not durable control, and the case
   report confirms rapid escape. Verdict stays OPEN.
+
+Creative combination tried at scale and FAILED (a first-class negative that
+strengthens the bypass/metabolic routes). mTOR signalling drives OSA metastatic
+progression, so adjuvant mTOR inhibition was the obvious creative combination:
+
+* A 324-dog prospective randomized trial added oral sirolimus (mTOR inhibitor) to
+  amputation + carboplatin. It was well-tolerated but gave NO significant
+  improvement in disease-free interval or overall survival (DFI 204 vs 180 d; OS
+  280 vs 282 d) (LeBlanc et al. 2021, Clin Cancer Res, PMID 33753454). The best-
+  powered test of a targeted combination in canine OSA to date. L3 (parallel/
+  survival-pathway bypass) and L10 (metabolic dependency) therefore stay OPEN on
+  measured negative evidence, not for want of a trial.
 """
 
 from __future__ import annotations
@@ -82,6 +94,7 @@ _LMNEG = "PMID:39955616"   # Mason 2025, Mol Ther, 118-dog HER2-Listeria: no sig
 _IL15NEG = "PMID:41209004" # Rebhun 2025, Front Immunol, inhaled IL-15: inferior, halted for futility
 _LOSTOC = "PMID:34580111"  # Regan 2022, Clin Cancer Res, losartan+toceranib lung-met OSA: CBR 50%, 28 dogs
 _LOSTOC_CASE = "PMID:41772701"  # Kwak 2026, Ir Vet J, losartan+toceranib+carboplatin: dramatic but transient
+_SIRO = "PMID:33753454"    # LeBlanc 2021, Clin Cancer Res, 324-dog RCT adjuvant sirolimus: no DFI/OS benefit
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -130,7 +143,9 @@ def osteosarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L2"], ClosureStatus.OPEN,
                      "none (tumour-suppressor-loss driver landscape is not druggable)", None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
-                     "none (parallel survival signalling not targeted)", None),
+                     "none effective (adjuvant mTOR inhibition with sirolimus, the obvious "
+                     "survival-pathway combination, gave no DFI/OS benefit in a 324-dog RCT, "
+                     "PMID 33753454)", None),
         # Apoptosis: MEASURED PARTIAL -- carboplatin extends survival but ~88% dead by 2y.
         RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
                      "adjuvant carboplatin clears the chemo-sensitive compartment; most dogs relapse",
@@ -173,6 +188,8 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      "eVim (PMID 43131762) beat only surgery-alone and T-DM1 (PMID 40128930) is "
                      "preclinical -- investigational signals slow at most, none closes", None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
-                     "none (no metabolic dependency targeted)", None),
+                     "none (no metabolic dependency targeted; mTOR/metabolic inhibition with "
+                     "adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454)",
+                     None),
     ]
     return ClosureLedger("canine appendicular osteosarcoma", OSA_PROGRAM, tuple(c))

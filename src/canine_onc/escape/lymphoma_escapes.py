@@ -62,6 +62,13 @@ _BRANCH = "branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md"
 _CART26 = "PMID:41376156"
 # Bendamustine lymphodepletion pilot (preconditioning only, 11 dogs; Lenz 2026).
 _BENDA = "PMID:42969556"
+# Creative fix for the CD20-loss escape: a tandem CD19/CD20 CAR (TCAR) built to
+# eliminate CD19- and/or CD20-expressing canine DLBCL -- in-vitro only, no canine
+# patient data yet (Peng 2026, Mol Cancer Ther).
+_TCAR = "PMID:42480604"
+# XPO1 inhibitor verdinexor (KPT-335) + doxorubicin/vincristine suppressed canine
+# lymphoma cell proliferation more than single agents -- in-vitro only (Primarizky 2026).
+_XPO1INV = "PMID:41285475"
 
 CHOP_PROGRAM = "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)"
 CANDIDATE_PROGRAM = (
@@ -265,8 +272,11 @@ def candidate_ledger() -> ClosureLedger:
             _U["L2"], ClosureStatus.OPEN,
             "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). "
             "The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove "
-            "CD20-NEGATIVE outgrowth and did not persist (PMID 41376156); human-BBz/FceRgI fixes are "
-            "preclinical -- antigen loss is measured, not hypothetical, and remains unclosed",
+            "CD20-NEGATIVE outgrowth and did not persist (PMID 41376156). The creative fix aimed "
+            "squarely at this escape -- a tandem CD19/CD20 CAR that kills CD19- and/or CD20-positive "
+            "canine DLBCL (PMID 42480604) -- is in-vitro only with no canine-patient data, as is "
+            "XPO1-inhibitor (verdinexor) + CHOP-agent synergy (PMID 41285475); antigen loss is "
+            "measured, not hypothetical, and remains unclosed",
             None,
         ),
         # L3 NF-kB bypass: CLOSED -- XPO1 inhibition retains IkB/p53 in the nucleus,
