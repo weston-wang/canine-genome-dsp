@@ -18,6 +18,19 @@ Grounded facts:
   branch); no obtainable targeted agent reliably closes an HS route in routine care.
 * The quantitative potency/exposure/margin work for HS lives on the reference
   branch and is CITED here, not reproduced.
+
+Latest-research check (2025-2026, PubMed-verified) -- adds a second measured
+cytotoxic but does not change the OPEN verdict:
+
+* Vinorelbine as rescue in 18 dogs with HS gave an overall response rate of 38.9%
+  (2 complete, 5 partial), but median progression-free survival was only 49 days and
+  median post-vinorelbine survival 75.5 days (responders 120 d) (Vigevani et al.
+  2025, Vet Comp Oncol, PMID 40260858). A second MEASURED but modest, non-durable
+  cytotoxic option -- it broadens the L4 apoptosis PARTIAL, it does not close it.
+* A solitary primary intracranial HS was controlled for 359 days by surgical
+  resection plus low-dose CCNU (single case; Hidari et al. 2025, J Am Anim Hosp
+  Assoc, PMID 39761568). Encouraging for resectable solitary CNS disease, but a
+  single case does not close the disseminated CNS sanctuary (L6), which stays OPEN.
 """
 
 from __future__ import annotations
@@ -31,6 +44,7 @@ HS_PROGRAM = "lomustine (CCNU)-based chemotherapy (best obtainable program)"
 
 _BRANCH = "branch:canine-hs-analysis-graft (HS escape-closure method reference; cited, not reproduced)"
 _CCNU = "PMID:17338159"  # Skorupski 2007, JVIM, CCNU for canine HS: ORR 46%, MST 106 d
+_VNB = "PMID:40260858"  # Vigevani 2025, Vet Comp Oncol, vinorelbine rescue in HS: ORR 38.9%, mPFS 49 d
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "ABCB1/ABCG2 drug efflux",
@@ -77,14 +91,18 @@ def histiocytic_sarcoma_ledger() -> ClosureLedger:
                      "none (no obtainable canine-corroborated MAPK/PI3K-directed agent closes the driver)", None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
                      "none (pathway reactivation / parallel bypass not closed with obtainable agents)", None),
-        # Apoptosis: MEASURED PARTIAL -- lomustine ORR 46% but MST only 106 d.
+        # Apoptosis: MEASURED PARTIAL -- two measured-but-modest cytotoxics, neither durable.
         RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
-                     "lomustine clears the chemo-sensitive compartment (ORR 46%); survival remains ~106 d",
-                     Claim("hs-lomustine",
-                           "Lomustine gives a 46% overall response rate in gross measurable canine HS "
-                           "but a median survival of only 106 days -- a real but partial, non-durable effect.",
-                           Provenance(Grade.MEASURED, source=_CCNU,
-                                      note="multi-institutional canine cohort; majority die within months"),
+                     "lomustine (ORR 46%) and second-line vinorelbine (ORR 38.9%) clear the chemo-sensitive "
+                     "compartment; survival remains ~106 d first-line, ~75 d post-vinorelbine",
+                     Claim("hs-cytotoxic",
+                           "Lomustine gives a 46% overall response rate in gross measurable canine HS but a "
+                           "median survival of only 106 days; second-line vinorelbine gives a 38.9% response "
+                           "rate but a median PFS of 49 days -- two real but partial, non-durable cytotoxic "
+                           "effects, not a cure.",
+                           Provenance(Grade.MEASURED, source=_CCNU + "+" + _VNB,
+                                      note="two independent canine cohorts (CCNU first-line, vinorelbine "
+                                      "rescue); majority die within months on either"),
                            tags=("often_misreported",)),
                      sites_open=("chemoresistant-and-metastatic-clones",)),
         RouteClosure(_U["L5"], ClosureStatus.OPEN,

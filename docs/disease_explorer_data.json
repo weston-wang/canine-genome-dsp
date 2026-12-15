@@ -1693,11 +1693,12 @@
      "axis": "pharmacokinetic",
      "status": "PARTIAL",
      "mechanism": "P-gp upregulation is the documented mechanism of the rare vincristine-resistant CTVT.",
-     "closing_mechanism": "vincristine clears typical CTVT; rare P-gp-mediated resistance (doxorubicin salvage)",
+     "closing_mechanism": "vincristine clears typical CTVT; rare P-gp-mediated resistance (doxorubicin salvage); resistant tumours upregulate XPO1/GNG4/KCNJ3 (PMID:42001618)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19109042",
      "sites_open": [
-      "rare-P-gp-vincristine-resistant-cases"
+      "rare-P-gp-vincristine-resistant-cases",
+      "XPO1/GNG4/KCNJ3-high-resistant-transcriptome"
      ]
     },
     {
@@ -1806,7 +1807,8 @@
    ],
    "partial_sites": {
     "L1": [
-     "rare-P-gp-vincristine-resistant-cases"
+     "rare-P-gp-vincristine-resistant-cases",
+     "XPO1/GNG4/KCNJ3-high-resistant-transcriptome"
     ],
     "L6": [
      "rare-metastatic-and-immunocompromised-hosts"
@@ -2182,9 +2184,9 @@
      "axis": "apoptosis",
      "status": "PARTIAL",
      "mechanism": "Chemoresistant clones survive lomustine-induced apoptosis.",
-     "closing_mechanism": "lomustine clears the chemo-sensitive compartment (ORR 46%); survival remains ~106 d",
+     "closing_mechanism": "lomustine (ORR 46%) and second-line vinorelbine (ORR 38.9%) clear the chemo-sensitive compartment; survival remains ~106 d first-line, ~75 d post-vinorelbine",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:17338159",
+     "evidence_source": "PMID:17338159+PMID:40260858",
      "sites_open": [
       "chemoresistant-and-metastatic-clones"
      ]

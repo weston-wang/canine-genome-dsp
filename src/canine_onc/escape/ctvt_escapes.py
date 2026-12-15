@@ -25,6 +25,19 @@ survival routes are not operative in the immunocompetent host: those routes are
 CLOSED. The documented real failure modes -- P-gp-mediated vincristine resistance,
 rare metastasis, and progression in immunosuppressed hosts -- are the PARTIAL
 routes, named with the site still open.
+
+Latest-research check (2026, PubMed-verified) -- confirmatory, no status change:
+
+* A transcriptomic pilot of vincristine response grouped CTVT tumours into complete
+  response, partial response and resistant, and found resistant tumours upregulate
+  stress-adaptation/resistance genes (XPO1, GNG4, KCNJ3) while complete responders
+  upregulate immune genes (CD79A, CD19) (Lopez-Valbuena et al. 2026, Res Vet Sci,
+  PMID 42001618). This gives a molecular basis for the SAME resistant minority that
+  the L1 efflux/resistance PARTIAL already names -- it strengthens, and does not
+  overturn, the positive-control structure (7/10 CLOSED, 3 PARTIAL).
+* Silver nanoparticles were cytotoxic to a CTVT cell line in vitro (Palacios Estrada
+  et al. 2026, Front Vet Sci, PMID 42339102): preliminary cell-line work, not a
+  closure and not needed -- vincristine already cures the immunocompetent case.
 """
 
 from __future__ import annotations
@@ -39,6 +52,7 @@ CTVT_PROGRAM = "vincristine monotherapy (weekly until remission)"
 _CONSENSUS = "consensus:CTVT-biology"
 _VCR = "PMID:19109042"       # Scarpelli 2010, Vet J, 100 dogs -> complete remission
 _OCULAR = "PMID:25888603"    # Komnenou 2015, Vet Rec, extragenital/ocular CTVT remission
+_TXN = "PMID:42001618"       # Lopez-Valbuena 2026, Res Vet Sci, vincristine-response transcriptomics
 
 
 def _remission_claim(name: str, statement: str) -> Claim:
@@ -98,11 +112,15 @@ def ctvt_ledger() -> ClosureLedger:
     c = [
         # L1 efflux: PARTIAL -- rare P-gp-mediated vincristine resistance (doxorubicin salvage).
         RouteClosure(_U["L1"], ClosureStatus.PARTIAL,
-                     "vincristine clears typical CTVT; rare P-gp-mediated resistance (doxorubicin salvage)",
+                     "vincristine clears typical CTVT; rare P-gp-mediated resistance (doxorubicin salvage); "
+                     "resistant tumours upregulate XPO1/GNG4/KCNJ3 (" + _TXN + ")",
                      _remission_claim("ctvt-efflux",
                                       "Vincristine achieves complete remission in the large majority; "
-                                      "P-gp-mediated resistance is a documented but uncommon exception."),
-                     sites_open=("rare-P-gp-vincristine-resistant-cases",)),
+                                      "P-gp-mediated resistance is a documented but uncommon exception, and "
+                                      "2026 transcriptomics link the resistant minority to XPO1/stress-"
+                                      "adaptation gene upregulation."),
+                     sites_open=("rare-P-gp-vincristine-resistant-cases",
+                                 "XPO1/GNG4/KCNJ3-high-resistant-transcriptome")),
         RouteClosure(_U["L2"], ClosureStatus.CLOSED,
                      "vincristine mitotic arrest clears highly-proliferative CTVT (complete remission)",
                      _remission_claim("ctvt-mitotic",
