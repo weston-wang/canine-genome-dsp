@@ -65,6 +65,14 @@ from canine_onc.escape.mct_escapes import mct_ledger
 from canine_onc.escape.melanoma_escapes import melanoma_ledger
 from canine_onc.escape.methodological import methodological_ledger
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
+from canine_onc.escape.regimen_margin import (
+    PRICED_CATALOGUE,
+    PricedAgent,
+    PricedRegimen,
+    access_shortfall,
+    best_tolerable_regimen,
+    quantitative_margin_ledger,
+)
 from canine_onc.escape.registry import (
     ESCAPE_REGISTRY,
     available_cancers,
@@ -133,6 +141,13 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "survival_rate_suppression",
     "survival_margin_status",
     "ANCHORED_SURVIVAL",
+    # priced regimen-search engine (ported; abstains where ungrounded)
+    "PricedAgent",
+    "PricedRegimen",
+    "best_tolerable_regimen",
+    "access_shortfall",
+    "quantitative_margin_ledger",
+    "PRICED_CATALOGUE",
     # other worked cancers + dispatch registry
     "mct_ledger",
     "urothelial_ledger",

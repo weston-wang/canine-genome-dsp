@@ -513,6 +513,34 @@ def test_survival_margin_is_ratio_only_and_never_closes_on_finite_mst():
         assert survival_margin_status(s)[0] == "OPEN", key
 
 
+def test_priced_regimen_engine_runs_on_grounded_data_and_abstains_otherwise():
+    """The ported priced regimen-search engine reproduces the branch headline for
+    lymphoma (systemic bulk clears the bar, CNS sanctuary stays open) and refuses to
+    fabricate a margin for any cancer without grounded canine PK inputs."""
+    from canine_onc.escape import PricedAgent, quantitative_margin_ledger
+
+    led = quantitative_margin_ledger("lymphoma")
+    assert led["status"] == "PRICED"
+    # a positive margin on the systemic axis is NOT a closed conjunction: CNS open
+    assert "systemic-bulk" in led["closed_routes"]
+    assert "cns-sanctuary" in led["open_routes"]
+    assert led["verdict"] == "OPEN"
+    assert led["margins_per_day"]["systemic-bulk"] > 0 > led["margins_per_day"]["cns-sanctuary"]
+    # the deciding quantity: the weakest route cannot be killed at all (access 0)
+    assert led["access_shortfall"]["worst_route"] == "cns-sanctuary"
+    assert led["access_shortfall"]["fold_short"] is None  # kill 0 -> no finite fold
+
+    # every other cancer abstains explicitly rather than inventing inputs
+    for cancer in ("osteosarcoma", "mammary", "ctvt", "hepatocellular_carcinoma", "insulinoma"):
+        out = quantitative_margin_ledger(cancer)
+        assert out["status"] == "UNPRICED"
+        assert "not fabricated" in out["reason"] or "NOT fabricated" in out["reason"]
+
+    # the honesty guard at the type level: an agent cannot exist without a source
+    with pytest.raises(ValueError):
+        PricedAgent("no-source", 0.3, 1.0, 1.0, ("x",), "")
+
+
 def test_full_catalog_scope_is_enumerated_and_taxonomy_complete():
     """Mission scope: every cancer in CANCER_CATALOG now resolves to a worked
     escape universe, and every universe is complete against the external taxonomy."""
