@@ -45,15 +45,16 @@ decade-durable response is **not established** for an obtainable canine program.
 The candidate is an improvement on CHOP, not a cure. This matches the lymphoma
 branch's settled finding exactly; nothing was promoted.
 
-## 2b. Generalisation — six worked cancers (registry dispatch)
+## 2b. Generalisation — ten worked cancers (registry dispatch)
 
-The method generalises across the six systemically-aggressive **common** canine
-cancers. `canine_onc.escape.registry` decides lymphoma, mast cell tumour,
-urothelial carcinoma, osteosarcoma, oral melanoma and hemangiosarcoma; others
-return an explicit "not enumerated" (never silent/fabricated). Run e.g.
-`canine-onc escape --cancer osteosarcoma --verbose` or `--cancer all`. Every
-verdict is OPEN and PMID-grounded (or labelled consensus); every universe is
-complete against the named external taxonomy.
+The method generalises across ten cancers spanning both the common and uncommon
+tiers, and includes a **positive control**. `canine_onc.escape.registry` decides
+lymphoma, mast cell tumour, urothelial carcinoma, osteosarcoma, oral melanoma,
+hemangiosarcoma, mammary carcinoma, soft-tissue sarcoma, histiocytic sarcoma and
+CTVT; others return an explicit "not enumerated" (never silent/fabricated). Run
+e.g. `canine-onc escape --cancer osteosarcoma --verbose` or `--cancer all`. Every
+non-CTVT verdict is OPEN and PMID-grounded (or labelled consensus); every universe
+is complete against the named external taxonomy.
 
 **Mast cell tumour (MCT)** — best obtainable program (toceranib + vinblastine +
 prednisolone): **OPEN**, 0/10 closed. The KIT route (L2) is a **MEASURED PARTIAL**
@@ -94,11 +95,35 @@ Doxorubicin is a modest MEASURED PARTIAL; early haematogenous metastasis (L6) is
 OPEN. Enumeration credits the HSA analysis on
 `origin/claude/codex-branch-audit-clfeiz` (cited, not reproduced).
 
-All six universes are **complete against the named external taxonomy**; all
-verdicts are OPEN and grounded. The two remaining *common* cancers (mammary
-carcinoma, soft-tissue sarcoma) are predominantly surgical-local-control diseases
-where the durable-systemic-response framing is secondary; they and the 14 uncommon
-cancers are deferred as a data-gated drop-in.
+**Mammary carcinoma & soft-tissue sarcoma** — the two remaining *common* cancers,
+both surgical-local-control diseases: **OPEN**, 0/10 closed. Each carries a single
+consensus-sourced `DERIVED` PARTIAL for durable **local** control (STS L6, wide
+excision ± radiotherapy of the tumour bed; mammary L8, ovariohysterectomy/early
+excision on the hormonal axis), while every systemic route and the high-grade
+distant-metastatic route stay OPEN. The thinness is the honest finding: these
+diseases offer little for pharmacological escape-closure to close.
+
+**Histiocytic sarcoma (HS)** — the escape-method-reference cancer (the method was
+first worked here; ported from `origin/claude/canine-hs-analysis-graft`, cited not
+reproduced): **OPEN**, 0/10 closed. Lomustine is the one MEASURED PARTIAL (ORR
+~46%, MST ~106 d; Skorupski 2007, *JVIM*, PMID 17338159); every other route is OPEN.
+
+**CTVT — the positive control.** Vincristine monotherapy achieves complete
+remission in ~100% of immunocompetent dogs (Scarpelli 2010, *Vet J*,
+PMID 19109042; extragenital/ocular Komnenou 2015, *Vet Rec*, PMID 25888603). The
+method therefore **CLOSES 7/10 routes on MEASURED remission data** (two further
+closures are `DERIVED` from that cure) and leaves 3 genuine PARTIALs — rare
+P-gp vincristine resistance (L1), rare/immunocompromised-host metastasis (L6), and
+MHC-low immune evasion in immunosuppressed hosts (L9). The verdict is still
+honestly **OPEN** (durability is a conjunction; three routes are not closed), but
+the closure fraction — **7/10 against 0–1/10** for the aggressive cancers — is the
+decisive demonstration: the method is **not rigged to always return OPEN**. It
+closes routes exactly when the biology, measured, supports closure, and the
+residual PARTIALs are the literature's real rare-failure modes, graded not
+fabricated.
+
+All ten universes are **complete against the named external taxonomy**. The
+remaining 12 (uncommon) cancers are deferred as a data-gated drop-in.
 
 ## 3. Independent audit
 
@@ -118,11 +143,13 @@ overstatement, provenance). The software does not claim to be clean.
 
 ## 5. Verification
 
-- `tests/test_onc_escape.py`: 31 tests (incl. the kill-vs-bar margin decision,
+- `tests/test_onc_escape.py`: 34 tests (incl. the kill-vs-bar margin decision,
   the "positive single-axis margin ≠ closed conjunction" check, the registry/
-  aliases, taxonomy completeness across every worked cancer, and the OPEN-but-
-  grounded verdicts for all six). Full suite **147 passed, 2 skipped**. CI-scoped
-  `ruff check src/canine_onc tests/test_onc_*.py`: clean.
+  aliases, taxonomy completeness across every worked cancer, the OPEN-but-
+  grounded verdicts for the aggressive and surgical cancers, the HS reference, and
+  the CTVT positive control — ≥7/10 CLOSED on bar-meeting evidence with ≥5 on
+  MEASURED remission, verdict still OPEN). Full suite **150 passed, 2 skipped**.
+  CI-scoped `ruff check src/canine_onc tests/test_onc_*.py`: clean.
 - No fabrication: every grounded number is ported from the credited branches
   with its PMID; see `docs/CANINE_ONC_ESCAPE_STATUS.md` for the per-rule
   inventory and the lymphoma-route→source mapping.

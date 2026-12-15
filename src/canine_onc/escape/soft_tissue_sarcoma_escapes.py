@@ -1,0 +1,84 @@
+"""Canine soft-tissue sarcoma (STS): escape universe, graded honestly.
+
+STS is, like mammary carcinoma, predominantly a surgical-local-control disease,
+and is included to complete the common-cancer tier. The grounded consensus
+(ACVIM/Vet Surg literature) is: wide/complete surgical excision -- with adjuvant
+radiotherapy for incomplete margins or high-grade tumours -- achieves durable
+LOCAL control, and low-/intermediate-grade STS has a LOW metastatic rate
+(roughly 10-20%), so for that subset most dogs are effectively cured by local
+therapy. The escape universe concerns what local therapy does NOT close: the
+metastatic route for high-grade (grade III) tumours, where metastatic rate rises
+steeply (~40-50%) and no systemic program reliably closes it.
+
+The verdict is OPEN (the distant-metastatic route for high-grade disease is not
+closed), but -- as a milder analogue of the CTVT positive control -- local
+control is a genuine, consensus-grounded PARTIAL, which is why STS reads less
+hopeless than the aggressive systemic cancers. No route is graded on fabricated
+data; all closures cite consensus, not invented measurements.
+"""
+
+from __future__ import annotations
+
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
+
+__all__ = ["ESCAPE_UNIVERSE", "STS_PROGRAM", "soft_tissue_sarcoma_ledger"]
+
+STS_PROGRAM = "wide surgical excision +/- adjuvant radiotherapy (local-control standard)"
+
+_ACVIM = "consensus:ACVIM-STS/VetSurg"
+
+ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
+    EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux", "Efflux limits any cytotoxic arm.",
+                "pharmacokinetic", _ACVIM),
+    EscapeRoute("L2", "Driver-target escape", "Heterogeneous mesenchymal drivers; no actionable canine target.",
+                "target", _ACVIM),
+    EscapeRoute("L3", "Parallel survival-pathway bypass", "Redundant survival signalling.",
+                "bypass", _ACVIM),
+    EscapeRoute("L4", "Apoptosis resistance", "STS is relatively chemoresistant; adjuvant chemo benefit unproven.",
+                "apoptosis", _ACVIM),
+    EscapeRoute("L5", "Drug-tolerant persister / dormancy", "Dormant cells at the surgical bed or distant.",
+                "phenotypic", _ACVIM),
+    EscapeRoute("L6", "Local tumour bed / stromal-angiogenic microenvironment",
+                "Residual disease and the angiogenic stroma at the surgical bed drive local "
+                "recurrence; wide excision +/- radiotherapy controls this local microenvironment.",
+                "microenvironment", _ACVIM),
+    EscapeRoute("L7", "Clonal heterogeneity / grade progression",
+                "Grade III tumours harbour aggressive subclones.", "heterogeneity", _ACVIM),
+    EscapeRoute("L8", "Distant metastasis (high-grade)",
+                "Grade III STS metastasises (lung); local therapy does not close this.",
+                "sanctuary", _ACVIM),
+    EscapeRoute("L9", "Immune evasion", "No tumour-directed immune effector engaged.", "immune", _ACVIM),
+    EscapeRoute("L10", "Metabolic dependency escape", "No metabolic dependency targeted.",
+                "metabolic", _ACVIM),
+)
+_U = {r.tag: r for r in ESCAPE_UNIVERSE}
+
+
+def soft_tissue_sarcoma_ledger() -> ClosureLedger:
+    """Escape closure of canine soft-tissue sarcoma. OPEN; local control is a grounded PARTIAL."""
+    c = [
+        RouteClosure(_U["L1"], ClosureStatus.OPEN, "none (no effective systemic cytotoxic standard)", None),
+        RouteClosure(_U["L2"], ClosureStatus.OPEN, "none (no actionable canine driver target)", None),
+        RouteClosure(_U["L3"], ClosureStatus.OPEN, "none (bypass signalling not targeted)", None),
+        RouteClosure(_U["L4"], ClosureStatus.OPEN,
+                     "none (STS chemoresistant; adjuvant chemo benefit unproven)", None),
+        RouteClosure(_U["L5"], ClosureStatus.OPEN, "none (dormant cells unaddressed)", None),
+        # Local tumour bed: PARTIAL -- wide excision +/- RT gives durable local control (consensus).
+        RouteClosure(_U["L6"], ClosureStatus.PARTIAL,
+                     "wide excision +/- adjuvant radiotherapy achieves durable local control of the tumour bed",
+                     Claim("sts-local-control",
+                           "Wide/complete surgical excision, with adjuvant radiotherapy for incomplete "
+                           "margins, achieves durable control of the local tumour bed in canine STS "
+                           "(consensus); low-/intermediate-grade STS has a low metastatic rate, so this "
+                           "subset is often cured by local therapy alone.",
+                           Provenance(Grade.DERIVED, source=_ACVIM,
+                                      note="local control; does not address high-grade distant metastasis")),
+                     sites_open=("high-grade-grade-III-distant-metastasis",)),
+        RouteClosure(_U["L7"], ClosureStatus.OPEN, "none (aggressive grade-III subclones unaddressed)", None),
+        RouteClosure(_U["L8"], ClosureStatus.OPEN,
+                     "none (grade-III distant metastasis is not closed by local therapy)", None),
+        RouteClosure(_U["L9"], ClosureStatus.OPEN, "none (no tumour-directed immune effector engaged)", None),
+        RouteClosure(_U["L10"], ClosureStatus.OPEN, "none (no metabolic dependency targeted)", None),
+    ]
+    return ClosureLedger("canine soft-tissue sarcoma", STS_PROGRAM, tuple(c))

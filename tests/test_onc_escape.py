@@ -422,3 +422,56 @@ def test_no_registered_closed_route_rests_on_subbar_evidence():
             for rc in led.closures:
                 if rc.status is ClosureStatus.CLOSED:
                     assert rc.evidence is not None and not rc.evidence.is_open
+
+
+def test_ctvt_positive_control_closes_most_routes_on_measured_remission():
+    """CTVT is the method's POSITIVE CONTROL: vincristine cures it, so the method
+    must close most routes on MEASURED evidence -- proving it is not rigged to
+    always return OPEN. The verdict stays OPEN only because of genuine rare-failure
+    PARTIALs (P-gp resistance, rare metastasis, immunosuppressed host)."""
+    from canine_onc.escape import ctvt_ledger
+
+    led = ctvt_ledger()
+    conj = led.conjunction()
+    # discrimination: a curable cancer closes far more routes than the aggressive ones
+    assert conj["n_closed"] >= 7
+    closed = [r for r in conj["routes"] if r["status"] == "CLOSED"]
+    # every CLOSED route rests on a bar-meeting grade (never ASSUMED/CONTRADICTED)
+    for r in closed:
+        assert r["evidence_grade"] in {"MEASURED", "TRANSFERRED", "DERIVED"}
+    # and the majority are grounded directly on the MEASURED complete-remission outcome,
+    # not merely derived -- that measured cure is what makes this a positive control
+    assert sum(r["evidence_grade"] == "MEASURED" for r in closed) >= 5
+    # yet the method still refuses to declare the whole program durable (honest PARTIALs remain)
+    assert not led.is_closed()
+    assert conj["verdict"] == "OPEN"
+    # the residual open routes are the real rare-failure modes, graded not fabricated
+    open_or_partial = {r["tag"] for r in conj["routes"] if r["status"] != "CLOSED"}
+    assert open_or_partial  # at least one genuine residual route
+
+
+def test_histiocytic_sarcoma_is_open_with_lomustine_as_the_only_partial():
+    """HS is the escape-method-reference cancer; lomustine is a MEASURED partial
+    (ORR ~46%, short MST) and every other route is honestly OPEN."""
+    from canine_onc.escape import histiocytic_sarcoma_ledger
+
+    led = histiocytic_sarcoma_ledger()
+    assert not led.is_closed()
+    routes = {r["tag"]: r for r in led.conjunction()["routes"]}
+    # lomustine is the single grounded partial, on MEASURED data
+    assert routes["L4"]["status"] == "PARTIAL" and routes["L4"]["evidence_grade"] == "MEASURED"
+    # no route in this reference cancer is CLOSED
+    assert all(r["status"] != "CLOSED" for r in routes.values())
+
+
+def test_surgical_common_cancers_are_open_with_local_control_partial():
+    """Mammary and STS are surgical-local-control diseases: OPEN overall, with a
+    single consensus-grounded (DERIVED) local-control PARTIAL and no CLOSED route."""
+    from canine_onc.escape import mammary_ledger, soft_tissue_sarcoma_ledger
+
+    for led, partial_tag in ((mammary_ledger(), "L8"), (soft_tissue_sarcoma_ledger(), "L6")):
+        assert not led.is_closed()
+        routes = {r["tag"]: r for r in led.conjunction()["routes"]}
+        assert routes[partial_tag]["status"] == "PARTIAL"
+        assert routes[partial_tag]["evidence_grade"] == "DERIVED"
+        assert all(r["status"] != "CLOSED" for r in routes.values())

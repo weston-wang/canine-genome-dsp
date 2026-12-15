@@ -18,11 +18,27 @@ as any new result.
   every evidence grade** and the **drug-tolerant persister (L5)** is not closed
   by obtainable agents. A decade-durable response is **not established**. This is
   the lymphoma branch's settled finding, carried faithfully.
-- **Six cancers are now worked** (registry `canine_onc.escape.registry`) — the six
-  systemically-aggressive **common** canine cancers: lymphoma, cutaneous **mast
-  cell tumour** (MCT), **urothelial carcinoma** (UC), **appendicular
-  osteosarcoma** (OSA), **oral melanoma**, and visceral **hemangiosarcoma** (HSA).
-  All verdicts are `OPEN`, each grounded by PMID or labelled consensus:
+- **Ten cancers are now worked** (registry `canine_onc.escape.registry`), spanning
+  both tiers and including a positive control. The six systemically-aggressive
+  **common** canine cancers — lymphoma, cutaneous **mast cell tumour** (MCT),
+  **urothelial carcinoma** (UC), **appendicular osteosarcoma** (OSA), **oral
+  melanoma**, visceral **hemangiosarcoma** (HSA) — plus the two surgical **common**
+  cancers **mammary carcinoma** and **soft-tissue sarcoma** (STS); the uncommon
+  **histiocytic sarcoma** (HS, the escape-method-reference cancer); and **CTVT** as
+  a positive control. All verdicts are `OPEN` (CTVT included, on rare-failure
+  PARTIALs), each grounded by PMID or labelled consensus:
+  - CTVT (positive control): vincristine → complete remission in ~100% of
+    immunocompetent dogs (Scarpelli 2010, PMID 19109042; ocular Komnenou 2015,
+    PMID 25888603), so **7/10 routes CLOSE on MEASURED remission** (two more DERIVED
+    from the cure); 3 PARTIALs remain (P-gp resistance, rare/immunocompromised
+    metastasis, MHC-low evasion). The 7/10-vs-0–1/10 closure gap is the proof the
+    method discriminates.
+  - HS (method reference, ported from `claude/canine-hs-analysis-graft`): lomustine
+    is the one MEASURED PARTIAL (ORR ~46%, MST ~106 d; Skorupski 2007, PMID 17338159);
+    all other routes OPEN.
+  - Mammary / STS (surgical): a single consensus `DERIVED` local-control PARTIAL
+    each (ovariohysterectomy/early excision; wide excision ± radiotherapy of the
+    tumour bed); systemic and high-grade metastatic routes OPEN.
   - OSA: adjuvant carboplatin is a **MEASURED PARTIAL** (MST ~279 d, 2-yr survival
     11.3%; McMahon 2011, PMID 21488959); the pulmonary micrometastatic reservoir
     (L6) is OPEN, and the pamidronate bone-microenvironment attempt added no
@@ -115,22 +131,46 @@ half-body irradiation durability (PMID 42525883).
 - **Methodological M1/M6 are OPEN.** No ML model (leakage control) and no emitted
   hypothesis tests (multiplicity control) exist in `canine_onc` yet; the
   requirements are named, not met.
-- **Six of 22 cancers are worked** — the six systemically-aggressive common
-  cancers (lymphoma, MCT, urothelial, osteosarcoma, oral melanoma,
-  hemangiosarcoma). The remaining 16 have no escape universe yet; `canine-onc
-  escape --cancer X` returns an explicit "not enumerated" naming the available
-  ones (never silent, never fabricated). The two remaining *common* cancers
-  (mammary carcinoma, soft-tissue sarcoma) are predominantly surgical-local-control
-  diseases where the durable-systemic-response framing is secondary; they and the
-  14 uncommon cancers are deferred. Adding a cancer is a data-gated drop-in:
+- **Ten of 22 cancers are worked**, spanning both tiers and including a positive
+  control:
+  - *common, systemically aggressive* — lymphoma, MCT, urothelial, osteosarcoma,
+    oral melanoma, hemangiosarcoma (all OPEN, each with its one grounded PARTIAL);
+  - *common, surgical-local-control* — mammary carcinoma and soft-tissue sarcoma.
+    These are candidly a weaker fit for the durable-*systemic*-response frame:
+    wide excision (± radiotherapy / ovariohysterectomy) achieves durable **local**
+    control, graded as a single consensus-sourced `DERIVED` PARTIAL (STS L6 local
+    tumour bed; mammary L8 hormonal axis), while every systemic route and the
+    high-grade distant-metastatic route stay OPEN. The thinness is itself the
+    honest finding — these diseases offer little for pharmacological escape-closure
+    to close.
+  - *uncommon, method reference* — **histiocytic sarcoma**, the cancer the
+    escape-closure method was first worked on (ported from
+    `claude/canine-hs-analysis-graft`): lomustine is a MEASURED PARTIAL (ORR ~46 %,
+    MST ~106 d; PMID 17338159), every other route OPEN.
+  - *positive control* — **CTVT**. Vincristine monotherapy achieves complete
+    remission in ~100 % of immunocompetent dogs (PMID 19109042; extragenital/ocular
+    PMID 25888603), so the method **CLOSES 7/10 routes on MEASURED remission data**
+    (two further closures are `DERIVED` from that cure) and leaves 3 genuine
+    PARTIALs (rare P-gp vincristine resistance, rare/immunocompromised-host
+    metastasis, MHC-low immune evasion in immunosuppressed hosts). The verdict is
+    therefore honestly OPEN, but the closure fraction (7/10 vs 0–1/10 for the
+    aggressive cancers) is the point: the method is **not rigged to always return
+    OPEN** — it closes routes when the biology, measured, supports it.
+
+  The remaining 12 cancers have no escape universe yet; `canine-onc escape
+  --cancer X` returns an explicit "not enumerated" naming the available ones
+  (never silent, never fabricated). Adding a cancer is a data-gated drop-in:
   enumerate routes against the external taxonomy, grade each closure to the bar,
   register the ledger factory. The method does not change.
 
 ## Tests and entry point
 
-- `tests/test_onc_escape.py` (31 tests): grading, the sub-bar-closure refusal,
+- `tests/test_onc_escape.py` (34 tests): grading, the sub-bar-closure refusal,
   the odds guard, the independent audit (incl. a deliberately incomplete ledger
   flagged with NEW_GAPs), the kill-vs-bar margin decision, the methodological
   self-audit, the registry/aliases, taxonomy completeness across every worked
-  cancer, and the OPEN-but-grounded verdicts for all six.
-- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --cancer {lymphoma|mct|urothelial|osteosarcoma|melanoma|hemangiosarcoma|all|list} --verbose`.
+  cancer, the OPEN-but-grounded verdicts for the aggressive and surgical cancers,
+  the HS reference (lomustine the only PARTIAL), and the CTVT positive control
+  (≥7/10 CLOSED on bar-meeting evidence, ≥5 on MEASURED remission, verdict still
+  OPEN).
+- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --cancer {lymphoma|mct|urothelial|osteosarcoma|melanoma|hemangiosarcoma|mammary|soft_tissue_sarcoma|histiocytic_sarcoma|ctvt|all|list} --verbose`.

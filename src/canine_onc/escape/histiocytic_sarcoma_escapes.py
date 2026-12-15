@@ -1,0 +1,104 @@
+"""Canine histiocytic sarcoma (HS): escape universe, graded honestly.
+
+HS is the *method-reference* cancer: the escape-closure method this layer ports
+was built on ``origin/claude/canine-hs-analysis-graft`` for canine HS. Bringing a
+canine_onc HS escape universe here closes the loop requested -- "look at the other
+branches ... I want that kind of rigor here too." The branch's settled finding is
+reproduced faithfully: with obtainable agents at systemic exposure, the durable-
+response conjunction is OPEN (its deterministic computation found a negative
+margin against every route at both brain sites). Nothing is promoted.
+
+Grounded facts:
+
+* Lomustine (CCNU) had an overall response rate of 46% in 56 dogs with gross
+  measurable HS, but median survival was only 106 days (Skorupski et al. 2007,
+  JVIM, PMID 17338159). So the cytotoxic route is a MEASURED PARTIAL, not a cure.
+* HS frequently carries activating MAPK/PI3K lesions (e.g. PTPN11), and canine HS
+  lines over-express ABCB1/ABCG2 efflux transporters (recorded on the reference
+  branch); no obtainable targeted agent reliably closes an HS route in routine care.
+* The quantitative potency/exposure/margin work for HS lives on the reference
+  branch and is CITED here, not reproduced.
+"""
+
+from __future__ import annotations
+
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
+
+__all__ = ["ESCAPE_UNIVERSE", "HS_PROGRAM", "histiocytic_sarcoma_ledger"]
+
+HS_PROGRAM = "lomustine (CCNU)-based chemotherapy (best obtainable program)"
+
+_BRANCH = "branch:canine-hs-analysis-graft (HS escape-closure method reference; cited, not reproduced)"
+_CCNU = "PMID:17338159"  # Skorupski 2007, JVIM, CCNU for canine HS: ORR 46%, MST 106 d
+
+ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
+    EscapeRoute("L1", "ABCB1/ABCG2 drug efflux",
+                "Canine HS lines over-express efflux transporters, lowering drug exposure.",
+                "pharmacokinetic", _BRANCH),
+    EscapeRoute("L2", "Driver-target escape (MAPK/PI3K, PTPN11)",
+                "Activating MAPK/PI3K lesions with no obtainable, canine-corroborated targeted agent.",
+                "target", _BRANCH),
+    EscapeRoute("L3", "Pathway reactivation / parallel bypass",
+                "MEK/PI3K-inhibitor resistance via pathway reactivation (the reference branch's A-series gaps).",
+                "bypass", _BRANCH),
+    EscapeRoute("L4", "Apoptosis resistance",
+                "Chemoresistant clones survive lomustine-induced apoptosis.",
+                "apoptosis", _CCNU),
+    EscapeRoute("L5", "Drug-tolerant persister / dormancy",
+                "A non-dividing pool survives division-gated cytotoxics (reference-branch dormancy model).",
+                "phenotypic", _BRANCH),
+    EscapeRoute("L6", "CNS / disseminated sanctuary",
+                "Brain and disseminated sites are not reached at systemic exposure (reference branch: "
+                "negative margin at both brain sites).",
+                "sanctuary", _BRANCH),
+    EscapeRoute("L7", "Clonal heterogeneity",
+                "Resistant subclones in an aggressive, genomically unstable tumour.",
+                "heterogeneity", _BRANCH),
+    EscapeRoute("L8", "Microenvironment",
+                "Macrophage/dendritic-lineage microenvironment support.",
+                "microenvironment", _BRANCH),
+    EscapeRoute("L9", "Immune evasion",
+                "No tumour-directed immune effector is engaged by the standard program.",
+                "immune", _BRANCH),
+    EscapeRoute("L10", "Metabolic dependency escape",
+                "No metabolic dependency is targeted by this program.",
+                "metabolic", _BRANCH),
+)
+_U = {r.tag: r for r in ESCAPE_UNIVERSE}
+
+
+def histiocytic_sarcoma_ledger() -> ClosureLedger:
+    """Escape closure of canine HS under lomustine-based care. OPEN (reproduces the branch)."""
+    c = [
+        RouteClosure(_U["L1"], ClosureStatus.OPEN,
+                     "none (ABCB1/ABCG2 over-expression lowers exposure; MDR not addressed)", None),
+        RouteClosure(_U["L2"], ClosureStatus.OPEN,
+                     "none (no obtainable canine-corroborated MAPK/PI3K-directed agent closes the driver)", None),
+        RouteClosure(_U["L3"], ClosureStatus.OPEN,
+                     "none (pathway reactivation / parallel bypass not closed with obtainable agents)", None),
+        # Apoptosis: MEASURED PARTIAL -- lomustine ORR 46% but MST only 106 d.
+        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
+                     "lomustine clears the chemo-sensitive compartment (ORR 46%); survival remains ~106 d",
+                     Claim("hs-lomustine",
+                           "Lomustine gives a 46% overall response rate in gross measurable canine HS "
+                           "but a median survival of only 106 days -- a real but partial, non-durable effect.",
+                           Provenance(Grade.MEASURED, source=_CCNU,
+                                      note="multi-institutional canine cohort; majority die within months"),
+                           tags=("often_misreported",)),
+                     sites_open=("chemoresistant-and-metastatic-clones",)),
+        RouteClosure(_U["L5"], ClosureStatus.OPEN,
+                     "none (dormant/persister cells survive division-gated agents)", None),
+        RouteClosure(_U["L6"], ClosureStatus.OPEN,
+                     "none (CNS/disseminated sites not reached at systemic exposure; reference branch "
+                     "found a negative margin at both brain sites)", None),
+        RouteClosure(_U["L7"], ClosureStatus.OPEN,
+                     "none (resistant subclones unaddressed)", None),
+        RouteClosure(_U["L8"], ClosureStatus.OPEN,
+                     "none (lineage microenvironment not addressed)", None),
+        RouteClosure(_U["L9"], ClosureStatus.OPEN,
+                     "none (no tumour-directed immune effector engaged)", None),
+        RouteClosure(_U["L10"], ClosureStatus.OPEN,
+                     "none (no metabolic dependency targeted)", None),
+    ]
+    return ClosureLedger("canine histiocytic sarcoma", HS_PROGRAM, tuple(c))

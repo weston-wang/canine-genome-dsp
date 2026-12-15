@@ -89,17 +89,29 @@ What it does:
   rebuilds the universe from an EXTERNAL taxonomy (Hanahan-2022 hallmarks +
   Holohan-2013/Vasan-2019 resistance axes), and a methodological self-audit holds
   the platform's own spurious-success hatches to the same standard. Worked for
-  the **six systemically-aggressive common cancers** (dispatched via
-  `canine_onc.escape.registry`), all honestly **OPEN** and PMID-grounded:
-  **lymphoma** (CNS sanctuary open at every grade, persister unclosed), **mast
-  cell tumour** (canine-registered KIT inhibitors give only a MEASURED *partial,
-  transient* closure), **urothelial carcinoma** (signature BRAF V595E driver OPEN
-  for want of an obtainable canine inhibitor), **osteosarcoma** (carboplatin
-  delays but the pulmonary micrometastatic reservoir is OPEN), **oral melanoma**
-  (the Oncept vaccine's immune route is PARTIAL and *contested*, not promoted to
-  closed), and **hemangiosarcoma** (doxorubicin only modestly life-extending;
-  early metastasis OPEN). A durable response is **not established** in any — the
-  honest negative result, with the open routes as the testable next targets.
+  **ten cancers** spanning the common and uncommon tiers, including a **positive
+  control** (dispatched via `canine_onc.escape.registry`). The six
+  systemically-aggressive **common** cancers are all honestly **OPEN** and
+  PMID-grounded: **lymphoma** (CNS sanctuary open at every grade, persister
+  unclosed), **mast cell tumour** (canine-registered KIT inhibitors give only a
+  MEASURED *partial, transient* closure), **urothelial carcinoma** (signature BRAF
+  V595E driver OPEN for want of an obtainable canine inhibitor), **osteosarcoma**
+  (carboplatin delays but the pulmonary micrometastatic reservoir is OPEN), **oral
+  melanoma** (the Oncept vaccine's immune route is PARTIAL and *contested*, not
+  promoted to closed), and **hemangiosarcoma** (doxorubicin only modestly
+  life-extending; early metastasis OPEN). The two surgical **common** cancers —
+  **mammary carcinoma** and **soft-tissue sarcoma** — are OPEN with a single
+  consensus-grounded local-control PARTIAL (surgery ± radiotherapy controls the
+  local disease; systemic/high-grade metastasis stays open). **Histiocytic
+  sarcoma**, the escape-method-reference cancer, is OPEN with lomustine the only
+  MEASURED partial. And **CTVT is the positive control**: because vincristine
+  cures it (complete remission in ~100% of immunocompetent dogs, PMID 19109042),
+  the method **closes 7/10 routes on MEASURED remission data** — the verdict stays
+  honestly OPEN on three documented rare-failure routes, but the 7/10 vs 0–1/10
+  closure gap proves the method is *not* rigged to always return OPEN; it closes
+  routes when the measured biology supports it. A durable response is **not
+  established** in the nine disease targets — the honest negative result, with the
+  open routes as the testable next targets.
   Method ported and credited from the repository's durable-response branches; see
   [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
 

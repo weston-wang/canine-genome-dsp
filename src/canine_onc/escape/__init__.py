@@ -40,8 +40,10 @@ from canine_onc.escape.audit import (
     Candidate,
     audit_universe,
 )
+from canine_onc.escape.ctvt_escapes import ctvt_ledger
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
+from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
 from canine_onc.escape.lymphoma_escapes import (
     CANDIDATE_PROGRAM,
     CHOP_PROGRAM,
@@ -50,6 +52,7 @@ from canine_onc.escape.lymphoma_escapes import (
     candidate_margin_checks,
     chop_ledger,
 )
+from canine_onc.escape.mammary_escapes import mammary_ledger
 from canine_onc.escape.margin import (
     LYMPHOMA_GROWTH_BAR,
     GrowthBar,
@@ -74,6 +77,7 @@ from canine_onc.escape.routes import (
     RouteClosure,
     forbid_odds,
 )
+from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
 from canine_onc.escape.standard_audit import (
     audit_claims,
     failing,
@@ -122,6 +126,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "osteosarcoma_ledger",
     "melanoma_ledger",
     "hemangiosarcoma_ledger",
+    "mammary_ledger",
+    "soft_tissue_sarcoma_ledger",
+    "histiocytic_sarcoma_ledger",
+    "ctvt_ledger",
     "ESCAPE_REGISTRY",
     "available_cancers",
     "ledgers_for",

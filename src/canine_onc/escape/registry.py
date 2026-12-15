@@ -14,12 +14,16 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from canine_onc.escape.ctvt_escapes import ctvt_ledger
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
+from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
 from canine_onc.escape.lymphoma_escapes import candidate_ledger, chop_ledger
+from canine_onc.escape.mammary_escapes import mammary_ledger
 from canine_onc.escape.mct_escapes import mct_ledger
 from canine_onc.escape.melanoma_escapes import melanoma_ledger
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.routes import ClosureLedger
+from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
 
 __all__ = ["ESCAPE_REGISTRY", "available_cancers", "ledgers_for"]
@@ -32,6 +36,10 @@ ESCAPE_REGISTRY: dict[str, tuple[Callable[[], ClosureLedger], ...]] = {
     "osteosarcoma": (osteosarcoma_ledger,),
     "melanoma": (melanoma_ledger,),
     "hemangiosarcoma": (hemangiosarcoma_ledger,),
+    "mammary": (mammary_ledger,),
+    "soft_tissue_sarcoma": (soft_tissue_sarcoma_ledger,),
+    "histiocytic_sarcoma": (histiocytic_sarcoma_ledger,),
+    "ctvt": (ctvt_ledger,),
 }
 
 # friendly aliases so a caller can use a catalogue id or common name.
@@ -52,6 +60,18 @@ _ALIASES = {
     "hemangiosarcoma": "hemangiosarcoma",
     "haemangiosarcoma": "hemangiosarcoma",
     "hsa": "hemangiosarcoma",
+    "mammary_carcinoma": "mammary",
+    "mammary_tumour": "mammary",
+    "mammary_tumor": "mammary",
+    "sts": "soft_tissue_sarcoma",
+    "soft_tissue_sarcoma_sts": "soft_tissue_sarcoma",
+    "histiocytic_sarcoma_disseminated": "histiocytic_sarcoma",
+    "disseminated_histiocytic_sarcoma": "histiocytic_sarcoma",
+    "hs": "histiocytic_sarcoma",
+    "transmissible_venereal_tumour": "ctvt",
+    "transmissible_venereal_tumor": "ctvt",
+    "canine_transmissible_venereal_tumour": "ctvt",
+    "tvt": "ctvt",
 }
 
 
