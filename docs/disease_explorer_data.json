@@ -1151,7 +1151,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "Grade III STS metastasises (lung); local therapy does not close this.",
-     "closing_mechanism": "none (grade-III distant metastasis is not closed by local therapy)",
+     "closing_mechanism": "none (grade-III distant metastasis is not closed by local therapy; the 2024-2026 literature adds only local-control case reports, PMID 43027183/43020466)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

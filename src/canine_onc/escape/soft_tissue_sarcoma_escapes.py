@@ -15,6 +15,17 @@ closed), but -- as a milder analogue of the CTVT positive control -- local
 control is a genuine, consensus-grounded PARTIAL, which is why STS reads less
 hopeless than the aggressive systemic cancers. No route is graded on fabricated
 data; all closures cite consensus, not invented measurements.
+
+Latest-research check (2024-2026, PubMed-verified): the recent canine STS
+literature is dominated by LOCAL-control case reports, reinforcing that STS is a
+local-control disease and that the high-grade distant-metastatic route (L8) has no
+new closure. Emerging local adjuncts are case-level only: interstitial yttrium-90
+phosphate hydrogel (IsoPet) after marginal excision -- a single case whose authors
+state efficacy cannot be established without a comparator (Isai et al. 2026,
+Animals, PMID 43027183); and intraoperative electrochemotherapy with bleomycin for
+an infiltrative vesical rhabdomyosarcoma -- a single case with recurrence at 183 d
+(Holliday et al. 2026, Top Companion Anim Med, PMID 43020466). Both target local
+control (L6), neither closes distant metastasis; the evidence is anecdotal.
 """
 
 from __future__ import annotations
@@ -77,7 +88,8 @@ def soft_tissue_sarcoma_ledger() -> ClosureLedger:
                      sites_open=("high-grade-grade-III-distant-metastasis",)),
         RouteClosure(_U["L7"], ClosureStatus.OPEN, "none (aggressive grade-III subclones unaddressed)", None),
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
-                     "none (grade-III distant metastasis is not closed by local therapy)", None),
+                     "none (grade-III distant metastasis is not closed by local therapy; the 2024-2026 "
+                     "literature adds only local-control case reports, PMID 43027183/43020466)", None),
         RouteClosure(_U["L9"], ClosureStatus.OPEN, "none (no tumour-directed immune effector engaged)", None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN, "none (no metabolic dependency targeted)", None),
     ]
