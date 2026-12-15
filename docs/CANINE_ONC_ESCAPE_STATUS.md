@@ -5,6 +5,32 @@ combination-discovery platform. Read this before answering any "did we cover X /
 what's still open" question about the escape layer. Update it in the same session
 as any new result.
 
+## Reconciliation against the reference branch (read directly, not from memory)
+
+The method here was reconciled against the reference branch
+`claude/canine-hs-analysis-graft` by reading its source directly
+(`src/canine_dsp/deterministic_closure.py`, `escape_audit.py`), not from the
+earlier port notes. The correspondence, element by element:
+
+| Reference (`canine_dsp`) | Here (`canine_onc.escape`) | Status |
+|---|---|---|
+| decade as a CONJUNCTION, never odds (`conjunction()`; "I don't want odds") | `ClosureLedger.is_closed()` ANDs routes; `forbid_odds()` guard | **reproduced** |
+| `ClosureKind.MARGIN` = computed kill-rate exceeds the growth bar | `margin.py`: Emax/Hill `KillModel` vs `GrowthBar`; `margin_closure()` refuses CLOSED on a non-positive margin | **reproduced** (kill-vs-bar) |
+| independent `escape_audit.py` from Holohan 2013 (PMID 24060863) + Vasan 2019 (PMID 31723286), outcomes ALREADY_IN_LIST / SUBSUMED / NEW_GAP | `audit.py` rebuilds from the SAME two reviews (+ Hanahan 2022 hallmarks); reports `new_gaps` / `complete_against_taxonomy` | **reproduced** |
+| evidence graded by `core.evidence.Provenance`; no closure on a bare assumption | `evidence.py` `Grade`/`Provenance`/`Claim`; CLOSED on sub-bar evidence raises | **reproduced** |
+| `ClosureKind.STRUCTURAL` / `GATED` (closure by drug choice/schedule, or a genotype gate) | folded into the evidence `note`/`sites_open` rather than a separate enum | **equivalent, typed differently** |
+| quantitative `margin_ledger` / `access_shortfall` over a PRICED agent catalogue with access + duty + toxicity budgets and a best-tolerable-regimen deterministic search | only the kill-vs-bar MARGIN comparison is ported, for lymphoma; the priced catalogue + regimen search + access-shortfall are **not** reproduced across the 22 cancers | **partially ported (documented gap)** |
+
+**Conclusion of the reconciliation:** the *method core* — conjunction-not-odds,
+the external-taxonomy independent audit (identical source reviews), the
+evidence-grading bar, and the computed kill-vs-growth MARGIN closure — is
+faithfully reproduced. The one honest shortfall is quantitative, not
+methodological: the reference's priced regimen-search / access-shortfall
+machinery is ported only for lymphoma's derived kill rates; the other cancers'
+quantitative margins would need grounded IC50/exposure inputs and are left as
+qualitative-ledger verdicts rather than invented (invariant 1). This is the same
+gap already recorded under "Known gaps".
+
 ## Settled (do not re-raise as new)
 
 - **The verdict is a conjunction, never odds.** `ClosureLedger.is_closed()` ANDs
