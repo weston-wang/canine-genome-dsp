@@ -18,9 +18,23 @@ as any new result.
   every evidence grade** and the **drug-tolerant persister (L5)** is not closed
   by obtainable agents. A decade-durable response is **not established**. This is
   the lymphoma branch's settled finding, carried faithfully.
-- **Three cancers are now worked** (registry `canine_onc.escape.registry`):
-  lymphoma, cutaneous **mast cell tumour** (MCT), and **urothelial carcinoma**
-  (UC). All verdicts are `OPEN`, each grounded by PMID:
+- **Six cancers are now worked** (registry `canine_onc.escape.registry`) — the six
+  systemically-aggressive **common** canine cancers: lymphoma, cutaneous **mast
+  cell tumour** (MCT), **urothelial carcinoma** (UC), **appendicular
+  osteosarcoma** (OSA), **oral melanoma**, and visceral **hemangiosarcoma** (HSA).
+  All verdicts are `OPEN`, each grounded by PMID or labelled consensus:
+  - OSA: adjuvant carboplatin is a **MEASURED PARTIAL** (MST ~279 d, 2-yr survival
+    11.3%; McMahon 2011, PMID 21488959); the pulmonary micrometastatic reservoir
+    (L6) is OPEN, and the pamidronate bone-microenvironment attempt added no
+    benefit (Kozicki 2015, PMID 23663234) so L8 is OPEN.
+  - Oral melanoma: the Oncept vaccine immune route (L9) is **PARTIAL and
+    contested** — USDA-licensed, engages anti-tyrosinase immunity, but survival
+    benefit is mixed (Pellin 2022, PMID 36356074); not promoted to CLOSED. BRAF is
+    rare in canine melanoma, so the target route (L2) is OPEN for want of a driver.
+  - HSA: doxorubicin is a modest MEASURED PARTIAL; early haematogenous metastasis
+    (L6) is OPEN. Enumeration credits the HSA analysis on
+    `origin/claude/codex-branch-audit-clfeiz` (cited, not reproduced).
+  The first three verdicts, unchanged:
   - MCT: the KIT route (L2) is a **MEASURED PARTIAL** closure — toceranib
     (ORR ~37–43%, median duration ~12 wk; London 2009, PMID 19470739) and
     masitinib (TTP 75→118 d, mutant-and-WT KIT; Hahn 2008, PMID 18823406) are
@@ -101,18 +115,22 @@ half-body irradiation durability (PMID 42525883).
 - **Methodological M1/M6 are OPEN.** No ML model (leakage control) and no emitted
   hypothesis tests (multiplicity control) exist in `canine_onc` yet; the
   requirements are named, not met.
-- **Three of 22 cancers are worked** (lymphoma, MCT, urothelial). The other 19
-  have no escape universe yet; `canine-onc escape --cancer X` returns an explicit
-  "not enumerated" naming the available ones (never silent, never fabricated).
-  Adding a cancer is a data-gated drop-in: enumerate routes against the external
-  taxonomy, grade each closure to the bar, register the ledger factory. The
-  method does not change.
+- **Six of 22 cancers are worked** — the six systemically-aggressive common
+  cancers (lymphoma, MCT, urothelial, osteosarcoma, oral melanoma,
+  hemangiosarcoma). The remaining 16 have no escape universe yet; `canine-onc
+  escape --cancer X` returns an explicit "not enumerated" naming the available
+  ones (never silent, never fabricated). The two remaining *common* cancers
+  (mammary carcinoma, soft-tissue sarcoma) are predominantly surgical-local-control
+  diseases where the durable-systemic-response framing is secondary; they and the
+  14 uncommon cancers are deferred. Adding a cancer is a data-gated drop-in:
+  enumerate routes against the external taxonomy, grade each closure to the bar,
+  register the ledger factory. The method does not change.
 
 ## Tests and entry point
 
-- `tests/test_onc_escape.py` (30 tests): grading, the sub-bar-closure refusal,
+- `tests/test_onc_escape.py` (31 tests): grading, the sub-bar-closure refusal,
   the odds guard, the independent audit (incl. a deliberately incomplete ledger
   flagged with NEW_GAPs), the kill-vs-bar margin decision, the methodological
-  self-audit, the registry/aliases, and the OPEN verdicts for all three worked
-  cancers.
-- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --cancer {lymphoma|mct|urothelial|all|list} --verbose`.
+  self-audit, the registry/aliases, taxonomy completeness across every worked
+  cancer, and the OPEN-but-grounded verdicts for all six.
+- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --cancer {lymphoma|mct|urothelial|osteosarcoma|melanoma|hemangiosarcoma|all|list} --verbose`.

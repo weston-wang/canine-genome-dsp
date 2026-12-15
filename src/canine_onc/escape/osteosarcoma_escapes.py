@@ -1,0 +1,108 @@
+"""Canine appendicular osteosarcoma (OSA): escape universe, graded honestly.
+
+A systemically-lethal common cancer and a sharp test of the method: the standard
+of care (amputation + adjuvant platinum) is MEASURED to *delay* death, yet the
+defining escape -- pulmonary micrometastasis present at diagnosis -- is not
+closed by any obtainable program. The verdict is OPEN.
+
+Grounded facts (canine-measured):
+
+* Amputation + adjuvant carboplatin gives a median survival of ~8-12 months;
+  carboplatin (+/- gemcitabine) post-amputation gave MST 279 d, DFI 203 d, with
+  1- and 2-year survival of 29.5% and 11.3% (McMahon et al. 2011, JVIM, PMID
+  21488959). So chemotherapy is a MEASURED PARTIAL closure of the chemo-sensitive
+  compartment; ~88% of dogs are dead by two years.
+* Adding the bisphosphonate pamidronate to carboplatin was safe but did NOT
+  improve disease-free interval or survival (185 vs 172 d DFI; 311 vs 294 d MST;
+  Kozicki et al. 2015, Vet Comp Oncol, PMID 23663234) -- the bone-microenvironment
+  route was attempted and is left OPEN, not closed.
+* No single recurrent driver (TP53/RB1/PTEN loss, aneuploidy) is reliably
+  druggable in standard canine OSA care.
+"""
+
+from __future__ import annotations
+
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
+
+__all__ = ["ESCAPE_UNIVERSE", "OSA_PROGRAM", "osteosarcoma_ledger"]
+
+OSA_PROGRAM = "amputation + adjuvant carboplatin (standard of care)"
+
+_ACVIM = "consensus:ACVIM-osteosarcoma"
+_CARBO = "PMID:21488959"   # McMahon 2011, JVIM, carboplatin +/- gemcitabine post-amputation
+_PAMID = "PMID:23663234"   # Kozicki 2015, Vet Comp Oncol, pamidronate added no benefit
+
+ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
+    EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
+                "Efflux/MDR lowers intracellular exposure of substrate drugs.",
+                "pharmacokinetic", _ACVIM),
+    EscapeRoute("L2", "Undruggable driver landscape (TP53/RB1/PTEN loss)",
+                "Recurrent lesions are losses of tumour suppressors with no obtainable targeted agent.",
+                "target", _ACVIM),
+    EscapeRoute("L3", "Parallel survival-pathway bypass",
+                "Redundant proliferation/survival signalling sustains growth under cytotoxics.",
+                "bypass", _ACVIM),
+    EscapeRoute("L4", "Apoptosis resistance",
+                "Chemoresistant clones survive platinum-induced apoptosis.",
+                "apoptosis", _CARBO),
+    EscapeRoute("L5", "Drug-tolerant persister / dormancy",
+                "Dormant micrometastatic cells survive division-gated cytotoxics.",
+                "phenotypic", _ACVIM),
+    EscapeRoute("L6", "Pulmonary micrometastatic reservoir",
+                "Micrometastases are present at diagnosis in most dogs and seed lethal pulmonary "
+                "disease; the standard program does not clear them.",
+                "sanctuary", _ACVIM),
+    EscapeRoute("L7", "Genomic instability / clonal heterogeneity",
+                "High aneuploidy generates resistant subclones.",
+                "heterogeneity", _ACVIM),
+    EscapeRoute("L8", "Bone / osteoclast microenvironment",
+                "Osteoclast-driven bone remodelling supports tumour growth; the bisphosphonate "
+                "attempt did not improve outcome.",
+                "microenvironment", _PAMID),
+    EscapeRoute("L9", "Immune evasion",
+                "No tumour-directed immune effector is engaged by the standard program.",
+                "immune", _ACVIM),
+    EscapeRoute("L10", "Metabolic dependency escape",
+                "No metabolic dependency is targeted by this program.",
+                "metabolic", _ACVIM),
+)
+_U = {r.tag: r for r in ESCAPE_UNIVERSE}
+
+
+def osteosarcoma_ledger() -> ClosureLedger:
+    """Escape closure of canine appendicular OSA under standard of care. OPEN."""
+    c = [
+        RouteClosure(_U["L1"], ClosureStatus.OPEN,
+                     "none (MDR not addressed)", None),
+        RouteClosure(_U["L2"], ClosureStatus.OPEN,
+                     "none (tumour-suppressor-loss driver landscape is not druggable)", None),
+        RouteClosure(_U["L3"], ClosureStatus.OPEN,
+                     "none (parallel survival signalling not targeted)", None),
+        # Apoptosis: MEASURED PARTIAL -- carboplatin extends survival but ~88% dead by 2y.
+        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
+                     "adjuvant carboplatin clears the chemo-sensitive compartment; most dogs relapse",
+                     Claim("osa-carboplatin",
+                           "Amputation + carboplatin gives MST ~279 d (DFI 203 d); 1- and 2-year "
+                           "survival 29.5% and 11.3% -- a real but partial, non-durable benefit.",
+                           Provenance(Grade.MEASURED, source=_CARBO,
+                                      note="prospective canine trial; majority relapse within 2 years"),
+                           tags=("often_misreported",)),
+                     sites_open=("chemoresistant-and-metastatic-clones",)),
+        RouteClosure(_U["L5"], ClosureStatus.OPEN,
+                     "none (dormant micrometastatic cells survive division-gated agents)", None),
+        # The defining escape: pulmonary micrometastasis at diagnosis, never closed.
+        RouteClosure(_U["L6"], ClosureStatus.OPEN,
+                     "none (pulmonary micrometastases present at diagnosis are not eradicated; "
+                     "metastatic death is the norm)", None),
+        RouteClosure(_U["L7"], ClosureStatus.OPEN,
+                     "none (high aneuploidy / clonal heterogeneity unaddressed)", None),
+        # Microenvironment: OPEN -- pamidronate was tried and added no benefit.
+        RouteClosure(_U["L8"], ClosureStatus.OPEN,
+                     "none effective (adding pamidronate to carboplatin did not improve DFI/MST)", None),
+        RouteClosure(_U["L9"], ClosureStatus.OPEN,
+                     "none (no tumour-directed immune effector engaged in standard care)", None),
+        RouteClosure(_U["L10"], ClosureStatus.OPEN,
+                     "none (no metabolic dependency targeted)", None),
+    ]
+    return ClosureLedger("canine appendicular osteosarcoma", OSA_PROGRAM, tuple(c))

@@ -89,16 +89,19 @@ What it does:
   rebuilds the universe from an EXTERNAL taxonomy (Hanahan-2022 hallmarks +
   Holohan-2013/Vasan-2019 resistance axes), and a methodological self-audit holds
   the platform's own spurious-success hatches to the same standard. Worked for
-  **three cancers** (dispatched via `canine_onc.escape.registry`), all honestly
-  **OPEN** and PMID-grounded: **lymphoma** (both CHOP and a candidate program
-  leave the CNS sanctuary open at every evidence grade and the persister
-  unclosed), **mast cell tumour** (even the canine-registered KIT inhibitors
-  toceranib/masitinib give only a MEASURED *partial, transient* closure), and
-  **urothelial carcinoma** (the signature BRAF V595E driver is OPEN for want of an
-  obtainable canine inhibitor). A durable response is **not established** in any of
-  the three — the honest negative result, with the open routes as the testable
-  next targets. Method ported and credited from the repository's durable-response
-  branches; see [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
+  the **six systemically-aggressive common cancers** (dispatched via
+  `canine_onc.escape.registry`), all honestly **OPEN** and PMID-grounded:
+  **lymphoma** (CNS sanctuary open at every grade, persister unclosed), **mast
+  cell tumour** (canine-registered KIT inhibitors give only a MEASURED *partial,
+  transient* closure), **urothelial carcinoma** (signature BRAF V595E driver OPEN
+  for want of an obtainable canine inhibitor), **osteosarcoma** (carboplatin
+  delays but the pulmonary micrometastatic reservoir is OPEN), **oral melanoma**
+  (the Oncept vaccine's immune route is PARTIAL and *contested*, not promoted to
+  closed), and **hemangiosarcoma** (doxorubicin only modestly life-extending;
+  early metastasis OPEN). A durable response is **not established** in any — the
+  honest negative result, with the open routes as the testable next targets.
+  Method ported and credited from the repository's durable-response branches; see
+  [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
 
 ```bash
 pip install -e '.[dev]'            # or: pip install numpy scipy scikit-learn pytest

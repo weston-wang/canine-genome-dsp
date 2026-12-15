@@ -340,19 +340,23 @@ def test_registry_lists_enumerated_cancers_and_resolves_aliases():
     from canine_onc.escape import available_cancers, ledgers_for
 
     cancers = available_cancers()
-    assert {"lymphoma", "mct", "urothelial"} <= set(cancers)
+    assert {"lymphoma", "mct", "urothelial", "osteosarcoma", "melanoma",
+            "hemangiosarcoma"} <= set(cancers)
     # catalogue ids and common names resolve via aliases
     assert ledgers_for("mast_cell_tumor")[0].cancer == "canine cutaneous mast cell tumour"
     assert ledgers_for("transitional_cell_carcinoma")[0].cancer.startswith("canine urothelial")
+    assert ledgers_for("osteosarcoma_appendicular")[0].cancer.startswith("canine appendicular")
+    assert ledgers_for("oral_melanoma")[0].cancer.startswith("canine oral")
+    assert ledgers_for("hsa")[0].cancer.startswith("canine visceral hemangiosarcoma")
     with pytest.raises(KeyError):
-        ledgers_for("osteosarcoma")  # enumerated nowhere yet -> explicit, not silent
+        ledgers_for("insulinoma")  # enumerated nowhere yet -> explicit, not silent
 
 
 def test_every_registered_universe_is_complete_against_taxonomy():
     """Each worked cancer covers all external-taxonomy axes (complete, caveated)."""
-    from canine_onc.escape import ledgers_for
+    from canine_onc.escape import available_cancers, ledgers_for
 
-    for cancer in ("lymphoma", "mct", "urothelial"):
+    for cancer in available_cancers():
         for led in ledgers_for(cancer):
             rep = audit_universe(led)
             assert rep["complete_against_taxonomy"], (cancer, led.program, rep["new_gaps"])
@@ -377,6 +381,36 @@ def test_mct_and_urothelial_are_open_but_grounded():
     # the COX-2 microenvironment (L8) is the one genuinely (partially) addressed
     cox = next(r for r in uc.conjunction()["routes"] if r["tag"] == "L8")
     assert cox["status"] == "PARTIAL"
+
+
+def test_aggressive_common_cancers_are_open_with_grounded_partials():
+    """OSA, melanoma and HSA are honestly OPEN, each with its one grounded PARTIAL."""
+    from canine_onc.escape import (
+        hemangiosarcoma_ledger,
+        melanoma_ledger,
+        osteosarcoma_ledger,
+    )
+
+    osa = osteosarcoma_ledger()
+    assert not osa.is_closed()
+    # carboplatin is a MEASURED partial (apoptosis); the pulmonary-metastasis route is OPEN
+    routes = {r["tag"]: r for r in osa.conjunction()["routes"]}
+    assert routes["L4"]["status"] == "PARTIAL" and routes["L4"]["evidence_grade"] == "MEASURED"
+    assert routes["L6"]["status"] == "OPEN"  # pulmonary micrometastatic reservoir
+
+    mel = melanoma_ledger()
+    assert not mel.is_closed()
+    # the Oncept immune route is PARTIAL (contested), never promoted to CLOSED
+    imm = next(r for r in mel.conjunction()["routes"] if r["tag"] == "L9")
+    assert imm["status"] == "PARTIAL"
+    # no druggable driver route (BRAF rare) stays OPEN
+    assert next(r for r in mel.conjunction()["routes"] if r["tag"] == "L2")["status"] == "OPEN"
+
+    hsa = hemangiosarcoma_ledger()
+    assert not hsa.is_closed()
+    # doxorubicin is a modest MEASURED partial; early metastasis is OPEN
+    assert next(r for r in hsa.conjunction()["routes"] if r["tag"] == "L4")["status"] == "PARTIAL"
+    assert next(r for r in hsa.conjunction()["routes"] if r["tag"] == "L6")["status"] == "OPEN"
 
 
 def test_no_registered_closed_route_rests_on_subbar_evidence():

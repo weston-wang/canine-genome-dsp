@@ -41,6 +41,7 @@ from canine_onc.escape.audit import (
     audit_universe,
 )
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
+from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.lymphoma_escapes import (
     CANDIDATE_PROGRAM,
     CHOP_PROGRAM,
@@ -58,7 +59,9 @@ from canine_onc.escape.margin import (
     margin_closure,
 )
 from canine_onc.escape.mct_escapes import mct_ledger
+from canine_onc.escape.melanoma_escapes import melanoma_ledger
 from canine_onc.escape.methodological import methodological_ledger
+from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.registry import (
     ESCAPE_REGISTRY,
     available_cancers,
@@ -116,6 +119,9 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     # other worked cancers + dispatch registry
     "mct_ledger",
     "urothelial_ledger",
+    "osteosarcoma_ledger",
+    "melanoma_ledger",
+    "hemangiosarcoma_ledger",
     "ESCAPE_REGISTRY",
     "available_cancers",
     "ledgers_for",

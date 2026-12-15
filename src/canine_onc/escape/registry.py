@@ -14,8 +14,11 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.lymphoma_escapes import candidate_ledger, chop_ledger
 from canine_onc.escape.mct_escapes import mct_ledger
+from canine_onc.escape.melanoma_escapes import melanoma_ledger
+from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.routes import ClosureLedger
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
 
@@ -26,6 +29,9 @@ ESCAPE_REGISTRY: dict[str, tuple[Callable[[], ClosureLedger], ...]] = {
     "lymphoma": (chop_ledger, candidate_ledger),
     "mct": (mct_ledger,),
     "urothelial": (urothelial_ledger,),
+    "osteosarcoma": (osteosarcoma_ledger,),
+    "melanoma": (melanoma_ledger,),
+    "hemangiosarcoma": (hemangiosarcoma_ledger,),
 }
 
 # friendly aliases so a caller can use a catalogue id or common name.
@@ -38,6 +44,14 @@ _ALIASES = {
     "urothelial_carcinoma": "urothelial",
     "transitional_cell_carcinoma": "urothelial",
     "tcc": "urothelial",
+    "osteosarcoma_appendicular": "osteosarcoma",
+    "appendicular_osteosarcoma": "osteosarcoma",
+    "osa": "osteosarcoma",
+    "melanoma_oral": "melanoma",
+    "oral_melanoma": "melanoma",
+    "hemangiosarcoma": "hemangiosarcoma",
+    "haemangiosarcoma": "hemangiosarcoma",
+    "hsa": "hemangiosarcoma",
 }
 
 
