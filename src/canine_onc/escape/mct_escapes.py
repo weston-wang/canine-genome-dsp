@@ -22,6 +22,24 @@ Grounded facts (canine-measured, cited by PMID):
 So the KIT/target route is PARTIAL, not CLOSED, on MEASURED canine evidence: it
 names the sites still open (KIT-independent disease, secondary resistance, the
 durability ceiling), which is exactly the honest grade the method requires.
+
+Latest-research check (2026, PubMed-verified):
+
+* Gilvetmab, a caninized anti-PD-1 monoclonal antibody, is the first commercially
+  available veterinary immune checkpoint inhibitor (conditional US licensure for
+  MCT and melanoma; Chon et al. 2026, JAVMA review, PMID 42710546). In the pivotal
+  multi-institutional trial the MCT objective response rate was 46% (TTP not
+  reached in a small stages I-III cohort; Chon et al. 2026, JVIM, PMID 42247661).
+  This UPGRADES the previously-open immune route (L9) to a MEASURED PARTIAL: an
+  obtainable antibody now engages the conserved PD-1 axis in MCT. It is not a
+  closure -- the radiation+gilvetmab combination study found 72% progression at a
+  median PFI of 116 d and explicitly "did not provide durable tumour control"
+  (Martin et al. 2026, Vet Comp Oncol, PMID 42680555).
+* Tigilanol tiglate (Stelfonta) is a registered intratumoral agent for
+  non-metastatic cutaneous MCT -- effective for LOCAL control only (and carrying
+  rare severe local complications; Kitson et al. 2026, Front Vet Sci, PMID
+  42078853). Local control does not close any systemic escape route, so it does
+  not change the conjunction; it is noted, not credited as a route closure.
 """
 
 from __future__ import annotations
@@ -36,6 +54,8 @@ MCT_PROGRAM = "toceranib + vinblastine + prednisolone (best obtainable medical p
 _ACVIM = "consensus:ACVIM-MCT"
 _TOCERANIB = "PMID:19470739"  # London 2009, Clin Cancer Res, Palladia RCT
 _MASITINIB = "PMID:18823406"  # Hahn 2008, JVIM, masitinib RCT
+_GILV = "PMID:42247661"       # Chon 2026, JVIM, gilvetmab (anti-PD-1): MCT ORR 46%
+_GILVRT = "PMID:42680555"     # Martin 2026, Vet Comp Oncol, RT+gilvetmab: not durable (72% PD)
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -67,8 +87,9 @@ ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
                 "survival signalling.",
                 "microenvironment", _ACVIM),
     EscapeRoute("L9", "Immune evasion",
-                "No tumour-directed immune effector is engaged by the standard program.",
-                "immune", _ACVIM),
+                "The standard cytotoxic/KIT program engages no tumour-directed immune effector; "
+                "an obtainable anti-PD-1 antibody (gilvetmab) now engages the conserved PD-1 axis.",
+                "immune", _GILV),
     EscapeRoute("L10", "Metabolic dependency escape",
                 "No metabolic dependency (e.g. asparagine) is targeted by this program.",
                 "metabolic", _ACVIM),
@@ -126,8 +147,20 @@ def mct_ledger() -> ClosureLedger:
                      sites_open=("high-grade-clonal-escape",)),
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
                      "none (degranulation microenvironment not addressed therapeutically)", None),
-        RouteClosure(_U["L9"], ClosureStatus.OPEN,
-                     "none (no tumour-directed immune effector engaged)", None),
+        # Immune: PARTIAL (2026 upgrade) -- gilvetmab, a conditionally-licensed anti-PD-1,
+        # has MEASURED MCT activity (ORR 46%), but it is not durable (72% progress, PFI ~116 d
+        # in the RT combination); do NOT promote to CLOSED.
+        RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
+                     "gilvetmab (conditionally-licensed anti-PD-1) engages the PD-1 axis "
+                     "(MEASURED MCT ORR 46%); modest and non-durable (72% progress, PFI ~116 d)",
+                     Claim("mct-gilvetmab",
+                           "Gilvetmab, a caninized anti-PD-1 antibody, produced a 46% objective "
+                           "response rate in canine MCT (pivotal trial); the radiation combination "
+                           "showed 72% progression at median PFI 116 d and no durable control.",
+                           Provenance(Grade.MEASURED, source=_GILV + "+" + _GILVRT,
+                                      note="obtainable checkpoint inhibitor; measured response, "
+                                           "not durable -- most dogs eventually progress")),
+                     sites_open=("non-responders", "progression-after-~116d", "checkpoint-independent-evasion")),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted)", None),
     ]

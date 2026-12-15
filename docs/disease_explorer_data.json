@@ -503,8 +503,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 4,
-   "n_open": 6,
+   "n_partial": 5,
+   "n_open": 5,
    "primary_program": "toceranib + vinblastine + prednisolone (best obtainable medical program)",
    "programs": [
     {
@@ -617,12 +617,16 @@
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "OPEN",
-     "mechanism": "No tumour-directed immune effector is engaged by the standard program.",
-     "closing_mechanism": "none (no tumour-directed immune effector engaged)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "status": "PARTIAL",
+     "mechanism": "The standard cytotoxic/KIT program engages no tumour-directed immune effector; an obtainable anti-PD-1 antibody (gilvetmab) now engages the conserved PD-1 axis.",
+     "closing_mechanism": "gilvetmab (conditionally-licensed anti-PD-1) engages the PD-1 axis (MEASURED MCT ORR 46%); modest and non-durable (72% progress, PFI ~116 d)",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:42247661+PMID:42680555",
+     "sites_open": [
+      "non-responders",
+      "progression-after-~116d",
+      "checkpoint-independent-evasion"
+     ]
     },
     {
      "tag": "L10",
@@ -650,6 +654,11 @@
     ],
     "L7": [
      "high-grade-clonal-escape"
+    ],
+    "L9": [
+     "non-responders",
+     "progression-after-~116d",
+     "checkpoint-independent-evasion"
     ]
    },
    "taxonomy_complete": true,
