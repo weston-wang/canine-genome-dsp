@@ -89,12 +89,16 @@ What it does:
   rebuilds the universe from an EXTERNAL taxonomy (Hanahan-2022 hallmarks +
   Holohan-2013/Vasan-2019 resistance axes), and a methodological self-audit holds
   the platform's own spurious-success hatches to the same standard. Worked for
-  canine B-cell lymphoma: **both CHOP and a candidate anchored program are OPEN**
-  — with obtainable agents the CNS sanctuary is open at every evidence grade and
-  the drug-tolerant persister is not closed, so a decade-durable response is
-  **not established** (the honest negative result). Method ported and credited
-  from the repository's durable-response branches; see
-  [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
+  **three cancers** (dispatched via `canine_onc.escape.registry`), all honestly
+  **OPEN** and PMID-grounded: **lymphoma** (both CHOP and a candidate program
+  leave the CNS sanctuary open at every evidence grade and the persister
+  unclosed), **mast cell tumour** (even the canine-registered KIT inhibitors
+  toceranib/masitinib give only a MEASURED *partial, transient* closure), and
+  **urothelial carcinoma** (the signature BRAF V595E driver is OPEN for want of an
+  obtainable canine inhibitor). A durable response is **not established** in any of
+  the three — the honest negative result, with the open routes as the testable
+  next targets. Method ported and credited from the repository's durable-response
+  branches; see [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
 
 ```bash
 pip install -e '.[dev]'            # or: pip install numpy scipy scikit-learn pytest
@@ -102,7 +106,7 @@ canine-onc catalog                 # validate DATA + THERAPY catalogs
 canine-onc cancers                 # list common+uncommon cancers; therapy-coverage audit
 canine-onc synergy-demo            # synthetic synergy-metric recovery
 canine-onc combos --top 15         # Pareto-rank lymphoma combinations
-canine-onc escape --verbose        # escape-closure conjunction (never odds) + audits
+canine-onc escape --cancer all     # escape-closure conjunction (never odds) for every worked cancer
 PYTHONPATH=src python3 scripts/run_phase1_lymphoma.py   # reproducible experiments → results/
 ```
 

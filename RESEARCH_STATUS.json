@@ -25,12 +25,15 @@
       "Therapy catalog expanded to 19 agents with real ChEMBL IDs; 100% therapy-coverage audit across all catalogued cancers",
       "Escape-closure layer: durability as a decidable boolean conjunction over a complete, externally-audited escape universe, never odds (canine_onc.escape); evidence grading to a 'real data OR rigorous model' bar; structural refusal to grade a route CLOSED on sub-bar evidence",
       "Independent escape audit rebuilding the universe from an EXTERNAL taxonomy (Hanahan-2022 + Holohan-2013/Vasan-2019) and the methodological self-audit of the platform's own spurious-success hatches (canine_onc.escape.audit, .methodological)",
-      "Derived kill-vs-bar margin layer (canine_onc.escape.margin): Emax/Hill kill model + provenance-carrying growth bar; closure decided by arithmetic and refused on a non-positive margin -- the branches' quantitative rigor recomputed in canine_onc, not cited"
+      "Derived kill-vs-bar margin layer (canine_onc.escape.margin): Emax/Hill kill model + provenance-carrying growth bar; closure decided by arithmetic and refused on a non-positive margin -- the branches' quantitative rigor recomputed in canine_onc, not cited",
+      "Escape universes for three cancers via a dispatch registry (canine_onc.escape.registry): lymphoma, mast cell tumour (KIT MEASURED-partial), urothelial carcinoma (BRAF V595E driver OPEN); all verdicts OPEN and PMID-grounded, demonstrating the method generalises beyond lymphoma"
     ],
     "computationally_predicted": [
       "Pareto frontier of canine lymphoma pairwise combinations (results/lymphoma/combination_ranking.json) -- UNVALIDATED hypotheses",
       "8 novel (non-CHOP) front-0 combination hypotheses for canine lymphoma",
-      "Lymphoma escape-closure verdicts: CHOP and a candidate anchored program are BOTH OPEN -- with obtainable agents the CNS sanctuary is open at every evidence grade and the drug-tolerant persister is not closed, so a decade-durable response is NOT established (canine_onc.escape.lymphoma_escapes; ported/credited from the lymphoma durable-response branch)"
+      "Lymphoma escape-closure verdicts: CHOP and a candidate anchored program are BOTH OPEN -- with obtainable agents the CNS sanctuary is open at every evidence grade and the drug-tolerant persister is not closed, so a decade-durable response is NOT established (canine_onc.escape.lymphoma_escapes; ported/credited from the lymphoma durable-response branch)",
+      "Mast cell tumour escape-closure verdict: OPEN even under canine-registered KIT inhibitors -- toceranib/masitinib give a MEASURED but partial, transient closure of the KIT route (ORR ~37-43%, median duration ~12 wk); KIT-independent disease, persister and visceral dissemination stay open",
+      "Urothelial carcinoma escape-closure verdict: OPEN -- the signature BRAF V595E driver has no obtainable canine-corroborated inhibitor, so the target route is OPEN; only the COX-2 microenvironment (piroxicam) is partially closed. A decision-relevant comparative-oncology negative result"
     ],
     "proposed": [
       "STRING/Reactome-derived canine-mapped interaction network to replace the small curated scaffold",
@@ -77,8 +80,8 @@
       "status": "completed",
       "report": "reports/004_escape_closure_decidability.md",
       "note": "Durability made decidable as a boolean conjunction over a complete, externally-audited escape universe (canine_onc.escape); ported/credited from claude/canine-hs-analysis-graft (method) and claude/duplicate-codex-prefix-branch-lt1qh6 (lymphoma enumeration). Worked for lymphoma only; both CHOP and the candidate program are OPEN. Platform methodological self-audit is OPEN (M1 leakage, M6 multiplicity unmet).",
-      "worked_cancers": ["canine B-cell multicentric lymphoma"],
-      "outstanding": ["full population-PK/IC50 catalogue (margin primitive ported; per-agent grounded inputs partial)", "escape universes for the other 21 cancers", "drug-universe-vs-ATC-L01 audit (M7)", "leakage + multiplicity controls (M1, M6)"]
+      "worked_cancers": ["canine B-cell multicentric lymphoma", "canine cutaneous mast cell tumour (KIT; MEASURED partial closure, PMID 19470739/18823406)", "canine urothelial carcinoma (BRAF V595E driver OPEN -- no obtainable canine inhibitor, PMID 38659202)"],
+      "outstanding": ["full population-PK/IC50 catalogue (margin primitive ported; per-agent grounded inputs partial)", "escape universes for the other 19 cancers (data-gated drop-in via canine_onc.escape.registry)", "drug-universe-vs-ATC-L01 audit (M7)", "leakage + multiplicity controls (M1, M6)"]
     }
   },
   "honesty_invariants": [

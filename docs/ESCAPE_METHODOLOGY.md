@@ -137,6 +137,30 @@ program. The ledger names exactly which routes are open rather than smearing the
 result into a comfortable probability. That negative result is a first-class
 output.
 
+### 6.1 Generalisation: mast cell tumour and urothelial carcinoma
+
+`canine_onc.escape.registry` decides three cancers uniformly (others return an
+explicit "not enumerated"). The two beyond lymphoma show the method bites on the
+platform's own common cancers:
+
+- **Mast cell tumour (MCT)** — the KIT route is a **MEASURED PARTIAL** closure.
+  Toceranib (ORR ~37–43%, median duration ~12 wk; London 2009, PMID 19470739) and
+  masitinib (TTP 75→118 d; Hahn 2008, PMID 18823406) are *canine-registered* KIT
+  inhibitors, yet the response is partial and transient and the conjunction is
+  OPEN. Even a flagship canine targeted therapy does not close durability — the
+  bar refuses to over-grade a real but time-limited response.
+- **Urothelial carcinoma (UC)** — the signature **BRAF V595E driver is OPEN**.
+  It is present in ~59% of UC (Aeschlimann 2024, PMID 38659202) and "druggable" in
+  the human sense, but there is no obtainable, canine-corroborated inhibitor, and
+  a human BRAF-inhibitor transfer is *not* corroborated in dogs — so the method
+  refuses to promote it and leaves the route OPEN. Only the COX-2 microenvironment
+  (piroxicam) is partially closed. The method surfaces that UC's defining lesion
+  is pharmacologically open *in dogs* — a decision-relevant comparative hypothesis.
+
+Adding a cancer is a data-gated drop-in: enumerate its routes against the external
+taxonomy, grade each closure to the bar, register the ledger factory. The method
+does not change, and nothing is graded without grounding.
+
 ## 7. How to run it
 
 ```bash

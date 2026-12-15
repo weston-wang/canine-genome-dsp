@@ -57,7 +57,13 @@ from canine_onc.escape.margin import (
     derive_margin,
     margin_closure,
 )
+from canine_onc.escape.mct_escapes import mct_ledger
 from canine_onc.escape.methodological import methodological_ledger
+from canine_onc.escape.registry import (
+    ESCAPE_REGISTRY,
+    available_cancers,
+    ledgers_for,
+)
 from canine_onc.escape.routes import (
     ClosureLedger,
     ClosureStatus,
@@ -70,6 +76,7 @@ from canine_onc.escape.standard_audit import (
     failing,
     wrongly_reported_as_gaps,
 )
+from canine_onc.escape.urothelial_escapes import urothelial_ledger
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
     # evidence
@@ -106,4 +113,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "LYMPHOMA_GROWTH_BAR",
     "derive_margin",
     "margin_closure",
+    # other worked cancers + dispatch registry
+    "mct_ledger",
+    "urothelial_ledger",
+    "ESCAPE_REGISTRY",
+    "available_cancers",
+    "ledgers_for",
 ]

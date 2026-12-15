@@ -1,0 +1,67 @@
+"""Registry mapping a cancer to its enumerated escape universe(s).
+
+One place that knows which cancers have a worked escape universe, so the CLI and
+callers can decide any enumerated cancer uniformly and report honestly that the
+rest are *not yet enumerated* (never silently empty, never fabricated).
+
+A cancer maps to one or more programs, each a
+:class:`~canine_onc.escape.routes.ClosureLedger`. Adding a cancer is a data-gated
+drop-in: enumerate its routes against the external taxonomy, grade each closure
+to the bar, and register the ledger factory here. The method does not change.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from canine_onc.escape.lymphoma_escapes import candidate_ledger, chop_ledger
+from canine_onc.escape.mct_escapes import mct_ledger
+from canine_onc.escape.routes import ClosureLedger
+from canine_onc.escape.urothelial_escapes import urothelial_ledger
+
+__all__ = ["ESCAPE_REGISTRY", "available_cancers", "ledgers_for"]
+
+# cancer key -> ordered list of ledger factories (one per program).
+ESCAPE_REGISTRY: dict[str, tuple[Callable[[], ClosureLedger], ...]] = {
+    "lymphoma": (chop_ledger, candidate_ledger),
+    "mct": (mct_ledger,),
+    "urothelial": (urothelial_ledger,),
+}
+
+# friendly aliases so a caller can use a catalogue id or common name.
+_ALIASES = {
+    "lymphoma_multicentric": "lymphoma",
+    "multicentric_lymphoma": "lymphoma",
+    "mast_cell_tumor": "mct",
+    "mast_cell_tumour": "mct",
+    "mastcelltumour": "mct",
+    "urothelial_carcinoma": "urothelial",
+    "transitional_cell_carcinoma": "urothelial",
+    "tcc": "urothelial",
+}
+
+
+def _canonical(cancer: str) -> str | None:
+    key = cancer.strip().lower().replace(" ", "_")
+    if key in ESCAPE_REGISTRY:
+        return key
+    return _ALIASES.get(key)
+
+
+def available_cancers() -> list[str]:
+    """Cancer keys that have an enumerated escape universe, sorted."""
+    return sorted(ESCAPE_REGISTRY)
+
+
+def ledgers_for(cancer: str) -> list[ClosureLedger]:
+    """Build the ledgers for a cancer, or raise KeyError naming the available ones.
+
+    Accepts a registry key, a common name, or a CANCER_CATALOG id (via aliases).
+    """
+    key = _canonical(cancer)
+    if key is None:
+        raise KeyError(
+            f"no escape universe is enumerated for {cancer!r}; "
+            f"available: {', '.join(available_cancers())}"
+        )
+    return [factory() for factory in ESCAPE_REGISTRY[key]]

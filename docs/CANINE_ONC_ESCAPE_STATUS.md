@@ -18,6 +18,18 @@ as any new result.
   every evidence grade** and the **drug-tolerant persister (L5)** is not closed
   by obtainable agents. A decade-durable response is **not established**. This is
   the lymphoma branch's settled finding, carried faithfully.
+- **Three cancers are now worked** (registry `canine_onc.escape.registry`):
+  lymphoma, cutaneous **mast cell tumour** (MCT), and **urothelial carcinoma**
+  (UC). All verdicts are `OPEN`, each grounded by PMID:
+  - MCT: the KIT route (L2) is a **MEASURED PARTIAL** closure — toceranib
+    (ORR ~37–43%, median duration ~12 wk; London 2009, PMID 19470739) and
+    masitinib (TTP 75→118 d, mutant-and-WT KIT; Hahn 2008, PMID 18823406) are
+    *canine-registered* yet only partial and transient. Even the flagship canine
+    targeted therapy does not close the conjunction.
+  - UC: the signature **BRAF V595E driver (L2) is OPEN** — a druggable lesion
+    (59% of UC, PMID 38659202) with **no obtainable, canine-corroborated
+    inhibitor**; only the COX-2 microenvironment (L8, piroxicam) is partially
+    closed. A sharp comparative-oncology negative result.
 - **Completeness is only against the named taxonomy.** The lymphoma universe is
   complete against Hanahan-2022 hallmarks + Holohan-2013/Vasan-2019 resistance
   axes; a different taxonomy may add axes. The audit says so.
@@ -89,13 +101,18 @@ half-body irradiation durability (PMID 42525883).
 - **Methodological M1/M6 are OPEN.** No ML model (leakage control) and no emitted
   hypothesis tests (multiplicity control) exist in `canine_onc` yet; the
   requirements are named, not met.
-- **Only lymphoma is worked.** The other 21 catalogued cancers have no escape
-  universe yet; `canine-onc escape --cancer X` returns "not enumerated".
+- **Three of 22 cancers are worked** (lymphoma, MCT, urothelial). The other 19
+  have no escape universe yet; `canine-onc escape --cancer X` returns an explicit
+  "not enumerated" naming the available ones (never silent, never fabricated).
+  Adding a cancer is a data-gated drop-in: enumerate routes against the external
+  taxonomy, grade each closure to the bar, register the ledger factory. The
+  method does not change.
 
 ## Tests and entry point
 
-- `tests/test_onc_escape.py` (22 tests): grading, the sub-bar-closure refusal,
+- `tests/test_onc_escape.py` (30 tests): grading, the sub-bar-closure refusal,
   the odds guard, the independent audit (incl. a deliberately incomplete ledger
-  flagged with NEW_GAPs), the methodological self-audit, and the lymphoma OPEN
-  verdicts.
-- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --verbose`.
+  flagged with NEW_GAPs), the kill-vs-bar margin decision, the methodological
+  self-audit, the registry/aliases, and the OPEN verdicts for all three worked
+  cancers.
+- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --cancer {lymphoma|mct|urothelial|all|list} --verbose`.

@@ -69,7 +69,10 @@ its criteria are met — not because code was written. Status is mirrored in
       with obtainable agents) — the honest negative result.
 - [ ] Port the derived-margin PK/PD clock into `canine_onc` so grades are
       recomputed here rather than cited from the branch.
-- [ ] Enumerate escape universes for the other 21 catalogued cancers.
+- [x] Generalise beyond lymphoma: escape universes for mast cell tumour (KIT
+      MEASURED-partial, PMID 19470739/18823406) and urothelial carcinoma (BRAF
+      V595E driver OPEN, PMID 38659202), dispatched via `canine_onc.escape.registry`.
+- [ ] Enumerate escape universes for the remaining 19 catalogued cancers.
 - [ ] Close the platform's own methodological routes: leakage holdouts (M1),
       multiple-hypothesis correction (M6), biological ranking baseline (M3),
       drug-universe-vs-ATC-L01 audit (M7).

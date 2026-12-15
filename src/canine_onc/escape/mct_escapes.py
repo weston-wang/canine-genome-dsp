@@ -1,0 +1,134 @@
+"""Canine cutaneous mast cell tumour (MCT): escape universe, graded honestly.
+
+The second worked cancer, demonstrating the escape-closure method generalises
+beyond lymphoma. MCT is the canonical canine targeted-therapy success story
+(KIT inhibitors toceranib and masitinib are *registered* for it), which makes it
+the sharpest test of the bar: even a flagship, canine-measured targeted therapy
+only **partially** closes the target route, and the program conjunction is still
+OPEN.
+
+Grounded facts (canine-measured, cited by PMID):
+
+* KIT exon 8/11 internal tandem duplications and aberrant cytoplasmic KIT drive a
+  large fraction of MCT (consensus; ACVIM).
+* Toceranib (Palladia) placebo-controlled RCT: blinded objective response 37.2%
+  vs 7.9%; among responders the median duration of response was ~12 weeks and
+  time to progression ~18 weeks (London et al. 2009, Clin Cancer Res, PMID
+  19470739). The response is real, partial and transient.
+* Masitinib RCT: time-to-progression 75 -> 118 days (first-line 75 -> 253), and
+  the benefit held whether KIT was mutant or wild-type (Hahn et al. 2008, JVIM,
+  PMID 18823406). A delay of progression, not a cure.
+
+So the KIT/target route is PARTIAL, not CLOSED, on MEASURED canine evidence: it
+names the sites still open (KIT-independent disease, secondary resistance, the
+durability ceiling), which is exactly the honest grade the method requires.
+"""
+
+from __future__ import annotations
+
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
+
+__all__ = ["ESCAPE_UNIVERSE", "MCT_PROGRAM", "mct_ledger"]
+
+MCT_PROGRAM = "toceranib + vinblastine + prednisolone (best obtainable medical program)"
+
+_ACVIM = "consensus:ACVIM-MCT"
+_TOCERANIB = "PMID:19470739"  # London 2009, Clin Cancer Res, Palladia RCT
+_MASITINIB = "PMID:18823406"  # Hahn 2008, JVIM, masitinib RCT
+
+ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
+    EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
+                "Efflux lowers intracellular vinblastine; MDR limits the cytotoxic arm.",
+                "pharmacokinetic", _ACVIM),
+    EscapeRoute("L2", "KIT target escape",
+                "KIT-independent disease, secondary KIT mutations, or loss of KIT dependence "
+                "removes the target the TKIs act on.",
+                "target", _ACVIM),
+    EscapeRoute("L3", "Downstream MAPK/PI3K bypass",
+                "Reactivation of MAPK/PI3K downstream of KIT (or via VEGFR/PDGFR) sustains "
+                "proliferation despite receptor inhibition.",
+                "bypass", _TOCERANIB),
+    EscapeRoute("L4", "Apoptosis resistance",
+                "Dysregulated apoptosis blunts glucocorticoid- and cytotoxic-induced death.",
+                "apoptosis", _ACVIM),
+    EscapeRoute("L5", "Drug-tolerant persister / dormancy",
+                "A non-dividing sub-population survives division-gated cytotoxics.",
+                "phenotypic", _ACVIM),
+    EscapeRoute("L6", "Visceral/marrow sanctuary (disseminated mast cell disease)",
+                "Splenic/hepatic/marrow dissemination (mastocytaemia) is not reliably reached "
+                "by the cutaneous-disease program.",
+                "sanctuary", _ACVIM),
+    EscapeRoute("L7", "Clonal heterogeneity (KIT-mutant vs wild-type subclones)",
+                "Mixed KIT-mutant and wild-type subclones respond unequally to KIT inhibition.",
+                "heterogeneity", _MASITINIB),
+    EscapeRoute("L8", "Degranulation microenvironment",
+                "Mast-cell mediator release remodels the local microenvironment and supports "
+                "survival signalling.",
+                "microenvironment", _ACVIM),
+    EscapeRoute("L9", "Immune evasion",
+                "No tumour-directed immune effector is engaged by the standard program.",
+                "immune", _ACVIM),
+    EscapeRoute("L10", "Metabolic dependency escape",
+                "No metabolic dependency (e.g. asparagine) is targeted by this program.",
+                "metabolic", _ACVIM),
+)
+_U = {r.tag: r for r in ESCAPE_UNIVERSE}
+
+
+def mct_ledger() -> ClosureLedger:
+    """Escape closure of canine cutaneous MCT under the best obtainable program. OPEN."""
+    c = [
+        RouteClosure(_U["L1"], ClosureStatus.OPEN,
+                     "none (vinblastine is a P-gp substrate; MDR not addressed)", None),
+        # KIT: PARTIAL on MEASURED canine RCT evidence -- real response, but ORR ~43%
+        # and median duration ~12 wk, and KIT-independent/secondary-resistant disease persists.
+        RouteClosure(_U["L2"], ClosureStatus.PARTIAL,
+                     "toceranib/masitinib inhibit KIT (canine-registered); response is partial and transient",
+                     Claim("mct-kit",
+                           "KIT inhibition yields objective response in ~37-43% of MCT with median "
+                           "duration ~12 wk (toceranib RCT); masitinib delays progression 75->118 d.",
+                           Provenance(Grade.MEASURED, source=_TOCERANIB,
+                                      note="canine placebo-controlled RCT; partial, time-limited response"),
+                           tags=("often_misreported",)),
+                     sites_open=("KIT-independent-disease", "secondary-resistance", "durability-ceiling-~12wk")),
+        # Downstream bypass: PARTIAL -- toceranib's multi-RTK coverage (KIT/VEGFR2/PDGFRb)
+        # dampens parallel input, but MAPK/PI3K reactivation downstream is not closed.
+        RouteClosure(_U["L3"], ClosureStatus.PARTIAL,
+                     "toceranib covers KIT/VEGFR2/PDGFRb; downstream MAPK/PI3K reactivation not closed",
+                     Claim("mct-multirtk",
+                           "Toceranib inhibits KIT, VEGFR2 and PDGFRb, narrowing parallel-RTK bypass.",
+                           Provenance(Grade.MEASURED, source=_TOCERANIB,
+                                      note="multi-target kinase coverage documented in the RCT")),
+                     sites_open=("downstream-MAPK/PI3K-reactivation",)),
+        # Apoptosis: PARTIAL -- prednisolone induces mast-cell apoptosis (standard, measured
+        # clinical activity), but response is transient and not universal.
+        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
+                     "prednisolone induces mast-cell apoptosis; transient and not universal",
+                     Claim("mct-prednisolone",
+                           "Glucocorticoids produce measurable (transient) MCT cytoreduction (standard of care).",
+                           Provenance(Grade.MEASURED, source=_ACVIM,
+                                      note="established canine clinical activity; not durable alone")),
+                     sites_open=("non-responding/relapsing-clones",)),
+        RouteClosure(_U["L5"], ClosureStatus.OPEN,
+                     "none (division-gated agents do not kill the non-dividing persister pool)", None),
+        RouteClosure(_U["L6"], ClosureStatus.OPEN,
+                     "none (disseminated visceral/marrow mast cell disease not reliably reached)", None),
+        # Heterogeneity: PARTIAL -- masitinib benefit held for mutant AND wild-type KIT,
+        # partially covering subclonal KIT heterogeneity; high-grade clonal escape remains.
+        RouteClosure(_U["L7"], ClosureStatus.PARTIAL,
+                     "masitinib delays progression regardless of KIT mutation status",
+                     Claim("mct-heterogeneity",
+                           "Masitinib improved TTP for both mutant-KIT (83 d vs not reached) and "
+                           "wild-type-KIT (66 vs 253 d) MCT, covering KIT-status heterogeneity.",
+                           Provenance(Grade.MEASURED, source=_MASITINIB,
+                                      note="RCT subgroup result")),
+                     sites_open=("high-grade-clonal-escape",)),
+        RouteClosure(_U["L8"], ClosureStatus.OPEN,
+                     "none (degranulation microenvironment not addressed therapeutically)", None),
+        RouteClosure(_U["L9"], ClosureStatus.OPEN,
+                     "none (no tumour-directed immune effector engaged)", None),
+        RouteClosure(_U["L10"], ClosureStatus.OPEN,
+                     "none (no metabolic dependency targeted)", None),
+    ]
+    return ClosureLedger("canine cutaneous mast cell tumour", MCT_PROGRAM, tuple(c))

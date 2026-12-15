@@ -165,36 +165,33 @@ def _print_ledger(led, verbose: bool) -> None:
                   f"axis={r['axis']} grade={grade}")
 
 
-def _cmd_escape(args: argparse.Namespace) -> int:
+def _escape_one_cancer(cancer: str, verbose: bool) -> int:
     from canine_onc.escape import (
         audit_universe,
-        candidate_ledger,
         candidate_margin_checks,
-        chop_ledger,
-        methodological_ledger,
+        ledgers_for,
     )
 
-    if args.cancer != "lymphoma":
-        print(f"No escape universe is enumerated for '{args.cancer}' yet. "
-              f"Only 'lymphoma' is worked (canine B-cell multicentric).")
+    try:
+        ledgers = ledgers_for(cancer)
+    except KeyError as exc:
+        print(str(exc).capitalize())
         return 2
 
+    title = ledgers[0].cancer
     print("=" * 78)
-    print("ESCAPE-CLOSURE CONJUNCTION -- canine B-cell multicentric lymphoma")
+    print(f"ESCAPE-CLOSURE CONJUNCTION -- {title}")
     print("A program holds IFF every escape route is CLOSED. A single OPEN or PARTIAL")
     print("route makes the conjunction OPEN. This is a decidable verdict, never a probability.")
-    print("Method ported from claude/canine-hs-analysis-graft; enumeration credited to")
-    print("claude/duplicate-codex-prefix-branch-lt1qh6. See docs/CANINE_ONC_ESCAPE_STATUS.md.")
+    print("Method ported from claude/canine-hs-analysis-graft. See docs/CANINE_ONC_ESCAPE_STATUS.md.")
     print("=" * 78)
 
-    chop = chop_ledger()
-    cand = candidate_ledger()
-    _print_ledger(chop, args.verbose)
-    _print_ledger(cand, args.verbose)
+    for led in ledgers:
+        _print_ledger(led, verbose)
 
     print("\n" + "-" * 78)
     print("INDEPENDENT AUDIT (universe rebuilt from an EXTERNAL taxonomy):")
-    rep = audit_universe(cand)
+    rep = audit_universe(ledgers[-1])
     print(f"  taxonomy: {rep['taxonomy']}")
     print(f"  ledger axes: {', '.join(rep['ledger_axes'])}")
     if rep["complete_against_taxonomy"]:
@@ -203,26 +200,50 @@ def _cmd_escape(args: argparse.Namespace) -> int:
     else:
         print(f"  NEW GAPS: {[g['tag'] + ':' + g['axis'] for g in rep['new_gaps']]}")
 
-    print("\n" + "-" * 78)
-    print("DERIVED KILL-vs-BAR MARGINS (closure decided by arithmetic, not assertion):")
-    for m in candidate_margin_checks():
-        verdict = "clears bar" if m.clears_bar else "does NOT clear bar"
-        print(f"  {m.agent:<22} kill {m.kill_rate_per_day:.3f}/day  "
-              f"vs bar {m.bar.rate_per_day:.3f}/day  -> margin {m.margin_per_day:+.3f}/day  [{verdict}]")
-    print("  NOTE: a positive margin on one axis is NOT a closed conjunction -- it says")
-    print("  nothing about the CNS sanctuary or the persister duty-cycle (both still OPEN).")
+    # the derived kill-vs-bar margin layer is lymphoma-only for now (only there is a
+    # growth bar and a branch-derived kill rate anchored).
+    if any("lymphoma" in led.cancer for led in ledgers):
+        print("\n" + "-" * 78)
+        print("DERIVED KILL-vs-BAR MARGINS (closure decided by arithmetic, not assertion):")
+        for m in candidate_margin_checks():
+            verdict = "clears bar" if m.clears_bar else "does NOT clear bar"
+            print(f"  {m.agent:<22} kill {m.kill_rate_per_day:.3f}/day  "
+                  f"vs bar {m.bar.rate_per_day:.3f}/day  -> margin {m.margin_per_day:+.3f}/day  [{verdict}]")
+        print("  NOTE: a positive margin on one axis is NOT a closed conjunction -- it says")
+        print("  nothing about the CNS sanctuary or the persister duty-cycle (both still OPEN).")
 
     print("\n" + "-" * 78)
+    print(f"HEADLINE (honest) for {title}:")
+    any_closed = any(led.is_closed() for led in ledgers)
+    if not any_closed:
+        print("  no enumerated program closes the conjunction -- open escape routes remain")
+        print("  (see OPEN/PARTIAL above). A durable response is NOT established with the")
+        print("  enumerated obtainable agents; the open routes are the testable next targets.")
+    else:
+        print("  at least one program closes every route against the named taxonomy (see above).")
+    return 0
+
+
+def _cmd_escape(args: argparse.Namespace) -> int:
+    from canine_onc.escape import available_cancers, methodological_ledger
+
+    if args.cancer == "list":
+        print("Cancers with an enumerated escape universe:")
+        for c in available_cancers():
+            print(f"  - {c}")
+        print("\nOthers in CANCER_CATALOG are NOT yet enumerated (data-gated; never fabricated).")
+        return 0
+
+    targets = available_cancers() if args.cancer == "all" else [args.cancer]
+    rc = 0
+    for cancer in targets:
+        rc = _escape_one_cancer(cancer, args.verbose) or rc
+
+    # the methodological self-audit is about the platform, not a cancer: print once.
+    print("\n" + "=" * 78)
     print("METHODOLOGICAL SELF-AUDIT (can the software look good without being good?):")
     _print_ledger(methodological_ledger(), args.verbose)
-
-    print("\n" + "-" * 78)
-    print("HEADLINE (honest): neither CHOP nor the candidate closes the conjunction.")
-    print("With obtainable agents the CNS sanctuary is open at every evidence grade and")
-    print("the drug-tolerant persister is not closed -- so a decade-durable response is")
-    print("NOT established. The candidate closes NF-kB and tightens efflux/apoptosis/")
-    print("immune/heterogeneity vs CHOP; it does not make the program curative.")
-    return 0
+    return rc
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -250,7 +271,8 @@ def main(argv: list[str] | None = None) -> int:
     c.set_defaults(func=_cmd_synergy_demo)
 
     c = sub.add_parser("escape", help="escape-closure conjunction (never odds) + audits")
-    c.add_argument("--cancer", default="lymphoma", help="cancer to decide (only 'lymphoma' worked)")
+    c.add_argument("--cancer", default="lymphoma",
+                   help="cancer to decide; 'list' shows enumerated cancers, 'all' runs every one")
     c.add_argument("--verbose", action="store_true", help="list every route and its grade")
     c.set_defaults(func=_cmd_escape)
 

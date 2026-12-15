@@ -70,9 +70,13 @@ mislead. Updated as capabilities change.
 
 ## Escape-closure layer
 
-- **Only lymphoma is worked.** The other 21 catalogued cancers have no escape
-  universe; `canine-onc escape --cancer X` returns "not enumerated". No
-  durability claim can be decided for them yet.
+- **Three of 22 cancers are worked** (lymphoma, mast cell tumour, urothelial
+  carcinoma). The other 19 have no escape universe; `canine-onc escape --cancer X`
+  returns an explicit "not enumerated" (never silent). No durability claim can be
+  decided for them yet. MCT and UC carry no derived-margin layer (no canine growth
+  bar / anchored kill rate ported), so their closures are the graded qualitative
+  ledger only — the KIT closure in MCT is MEASURED-partial, and UC's BRAF driver is
+  OPEN for want of an obtainable canine inhibitor.
 - **No PK/PD clock in `canine_onc`.** The potency/exposure/margin arithmetic that
   justifies the lymphoma grades lives on the lymphoma durable-response branch and
   is *cited as provenance*, not recomputed here. The grades are therefore only as
