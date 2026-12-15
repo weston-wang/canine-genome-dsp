@@ -709,7 +709,7 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "Loss/truncation of CD20 (exons 4-5 absent, PMID 32002286) removes the epitope that antigen-targeted agents depend on.",
-     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included)",
+     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove CD20-NEGATIVE outgrowth and did not persist (PMID 41376156); human-BBz/FceRgI fixes are preclinical -- antigen loss is measured, not hypothetical, and remains unclosed",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -755,7 +755,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "The blood-brain barrier shields CNS-resident disease from agents that do not penetrate; relapse seeds from the privileged site.",
-     "closing_mechanism": "none in this set (CNS closes only with trial-stage CD20 CAR-T + craniospinal RT on assumed potencies)",
+     "closing_mechanism": "none in this set (CNS closes only with trial-stage CD20 CAR-T + craniospinal RT on assumed potencies; 2026 canine CAR-T did not persist, PMID 41376156, and lymphodepleting preconditioning is still a pilot, PMID 42969556)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

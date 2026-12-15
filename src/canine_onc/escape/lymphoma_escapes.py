@@ -56,6 +56,12 @@ __all__ = [
 ]
 
 _BRANCH = "branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md"
+# 2026 latest-research check (PubMed-verified): the first-in-canine anti-CD20 CAR-T
+# with canine BBz did NOT persist and drove CD20-NEGATIVE antigen-loss outgrowth;
+# human-BBz/FceRgI improvements are preclinical (Goodman 2026, Mol Ther).
+_CART26 = "PMID:41376156"
+# Bendamustine lymphodepletion pilot (preconditioning only, 11 dogs; Lenz 2026).
+_BENDA = "PMID:42969556"
 
 CHOP_PROGRAM = "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)"
 CANDIDATE_PROGRAM = (
@@ -257,7 +263,10 @@ def candidate_ledger() -> ClosureLedger:
         # this set) would be needed.
         RouteClosure(
             _U["L2"], ClosureStatus.OPEN,
-            "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included)",
+            "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). "
+            "The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove "
+            "CD20-NEGATIVE outgrowth and did not persist (PMID 41376156); human-BBz/FceRgI fixes are "
+            "preclinical -- antigen loss is measured, not hypothetical, and remains unclosed",
             None,
         ),
         # L3 NF-kB bypass: CLOSED -- XPO1 inhibition retains IkB/p53 in the nucleus,
@@ -299,10 +308,14 @@ def candidate_ledger() -> ClosureLedger:
         ),
         # L6 CNS sanctuary: OPEN -- closes in the model only with trial-stage CD20 CAR-T
         # + craniospinal RT + HBI on four ASSUMED potencies; not in this obtainable set.
+        # The 2026 check weakens even that modelled path: canine CD20 CAR-T did not
+        # persist (PMID 41376156), and preconditioning is still at the pilot stage
+        # (bendamustine lymphodepletion, PMID 42969556).
         RouteClosure(
             _U["L6"], ClosureStatus.OPEN,
             "none in this set (CNS closes only with trial-stage CD20 CAR-T + craniospinal RT "
-            "on assumed potencies)",
+            "on assumed potencies; 2026 canine CAR-T did not persist, PMID 41376156, and "
+            "lymphodepleting preconditioning is still a pilot, PMID 42969556)",
             None,
         ),
         # L7 heterogeneity: PARTIAL -- early detection removes rare mutational escapes but
