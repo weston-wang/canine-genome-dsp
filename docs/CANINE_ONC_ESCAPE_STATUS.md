@@ -286,6 +286,19 @@ branches (addressing the standing goal to *leverage work already done* and to
      2026, PMID 42969556) — the exact CAR-T-persistence direction the branch flagged;
      both preclinical/pilot, immune route stays OPEN.
 
+4. **HS-branch priced catalogue reviewed and deliberately NOT ported (negative
+   result).** `claude/canine-hs-analysis-graft`'s `core/catalogue.py` prices every
+   agent with an **ASSUMED** potency (trametinib, lomustine, clodronate, anti-PD-1,
+   …; its own header says so, and clodronate is "no kill rate measured in any
+   species") — only the *access* numbers are MEASURED (chlorambucil brain
+   penetration, PMC6128565) and the growth bar 0.055/day is DERIVED (Skorupski,
+   PMID 19453368). Seeding `PRICED_CATALOGUE` from assumed potencies is exactly the
+   fabrication the `UNPRICED` abstention exists to refuse (invariant 1), so
+   histiocytic sarcoma **stays UNPRICED** in the priced engine. Its grounded
+   closure evidence remains the qualitative ledger (lomustine L4 MEASURED PARTIAL,
+   PMID 17338159) and the survival-margin anchor (lomustine 106 d vs 30 d → 3.53×,
+   OPEN). The abstention is the correct output, not a gap to fill with assumptions.
+
 ## Tests and entry point
 
 - `tests/test_onc_escape.py` + `tests/test_onc_disease_explorer.py` (46 tests):
