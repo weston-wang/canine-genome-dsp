@@ -605,7 +605,8 @@ def test_uncommon_tier_consensus_closures_never_fabricate_measurements():
                      "agasaca",      # dose-escalated RT MST 1534 d / local-PFS 1554 d, PMID 42754359
                      "cns_tumour",   # glioma RT MST 281-325 d vs 27 d, PMID 43088234/42043980
                      "oral_scc",     # electrochemotherapy lingual ORR 85.7% / MOS 270 d, PMID 42785358
-                     "thyroid_carcinoma"}  # I-131 response OR 10.28 (p=.02), 32 dogs, PMID 40467525
+                     "thyroid_carcinoma",  # I-131 response OR 10.28 (p=.02), 32 dogs, PMID 40467525
+                     "pheochromocytoma"}  # toceranib 80% clinical benefit, mPFS 112 d, 10 PCC, PMID 39973216
     for key, factory in UNCOMMON_LEDGERS.items():
         led = factory()
         assert not led.is_closed()  # durable systemic response not established

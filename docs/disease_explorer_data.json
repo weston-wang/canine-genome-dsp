@@ -3070,8 +3070,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 1,
-   "n_open": 9,
+   "n_partial": 2,
+   "n_open": 8,
    "primary_program": "adrenalectomy + peri-operative phenoxybenzamine",
    "programs": [
     {
@@ -3097,12 +3097,15 @@
      "tag": "L2",
      "name": "Driver-target escape",
      "axis": "target",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "receptor-tyrosine-kinase inhibition (toceranib) gives clinical benefit in 80% of dogs with inoperable/macroscopic pheochromocytoma, but control is short (median progression-free survival ~112 d)",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:39973216",
+     "sites_open": [
+      "durable-control-not-shown",
+      "distant-metastasis"
+     ]
     },
     {
      "tag": "L3",
@@ -3197,6 +3200,10 @@
     }
    ],
    "partial_sites": {
+    "L2": [
+     "durable-control-not-shown",
+     "distant-metastasis"
+    ],
     "L8": [
      "vena-caval-invasion",
      "metastasis"

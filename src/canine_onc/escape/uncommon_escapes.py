@@ -193,6 +193,7 @@ _GLIORT = "PMID:43088234"  # Eling 2026 -- canine glioma SRS, MST 281-325 d vs 2
 _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, lasting neuro improvement
 _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
 _I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid carcinoma; SAA OR 10.28 (p=.02)
+_PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% clinical benefit, mPFS 112 d
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -428,6 +429,20 @@ def _pheochromocytoma() -> ClosureLedger:
                               "metastasis are not closed and raise operative risk.",
                               "consensus:ACVIM-pheochromocytoma"),
                    ("vena-caval-invasion", "metastasis")),
+            # Creative systemic option for the inoperable/metastatic driver route (L2):
+            # toceranib (VEGFR/PDGFR/KIT RTK inhibition) in the macroscopic setting.
+            "L2": (ClosureStatus.PARTIAL,
+                   ("receptor-tyrosine-kinase inhibition (toceranib) gives clinical benefit in 80% of "
+                    "dogs with inoperable/macroscopic pheochromocytoma, but control is short (median "
+                    "progression-free survival ~112 d)"),
+                   _measured("pheo-toceranib",
+                             "In 10 dogs with high-risk (inoperable/macroscopic) pheochromocytoma, "
+                             "toceranib produced clinical benefit in 80% (4 stable disease, median TTP "
+                             "176.5 d; 2 partial responses) with a median progression-free survival of "
+                             "112 d -- a real but partial, non-durable RTK-inhibition effect.",
+                             _PHEOTOC, "retrospective 16-dog adrenal-tumour cohort (10 PCC); "
+                                       "well-tolerated; short progression-free survival, not curative"),
+                   ("durable-control-not-shown", "distant-metastasis")),
         },
     )
 
