@@ -259,6 +259,18 @@ open for want of looking: they fall into two honest classes.
    not there, which the platform records as such rather than papering over with a
    human-data transfer (invariant 2).
 
+   This absence extends to the immunotherapy and targeted-radioligand modalities that
+   close the analogous *systemic* routes in human oncology. Sweeping them one by one at
+   end-2026 finds each either preclinical or wholly absent in dogs: peptide-receptor
+   radionuclide therapy (¹⁷⁷Lu-DOTATATE) for metastatic neuroendocrine L6 — no canine
+   clinical data; CD3-redirecting bispecific T-cell engagers for L9 — none in the canine
+   literature at all; checkpoint antibodies beyond the melanoma/MCT gilvetmab PARTIAL —
+   preclinical or biomarker-only; anti-CD20 CAR-T for lymphoma L2 — clinically failed;
+   BH3-mimetic BCL-2 inhibition for the aggressive-BCLL fraction — in-vitro resistant;
+   ferroptosis induction for L5 — preclinical. The systemic/metastatic/persister frontier
+   is therefore open not because the closing *mechanisms* are unknown, but because the
+   modalities that embody them have not yet generated controlled canine evidence.
+
 The platform records each route as a measured PARTIAL, a measured negative, or a
 named preclinical/absent-evidence candidate, rather than as silence. The campaign
 therefore strengthens, with evidence, the program's central honest claim: the
