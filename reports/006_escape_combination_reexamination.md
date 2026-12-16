@@ -36,13 +36,16 @@ best candidate was preclinical, single-case, or beat only a no-treatment baselin
 | Mammary | L6 metastatic seeding | adjuvant chemo (unproven) → perioperative desmopressin | RCT (28 dogs), DFS p<0.001, OS p<0.01 (grade 2/3) | 21164169 |
 | Thyroid | L6 metastatic | external modalities → I-131 radionuclide (iodine-avidity-targeted) | 32 dogs, response OR 10.28 (p=0.02) | 40467525 |
 | Pheochromocytoma | L2 driver-target | surgery-only framing → toceranib (RTK inhibition in inoperable/macroscopic PCC) | 10 dogs, 80% clinical benefit, mPFS 112 d | 39973216 |
+| Osteosarcoma | L9 immune | failed peptide/bacterial vaccines & cytokines → neoadjuvant systemic oncolytic VSV-IFNβ-NIS (virus-induced T-cell immunity) | naturally occurring OSA, ~35% long-term-survivor tail above two contemporary SoC cohorts | 37965295 |
 
-None is a closure: each is explicitly non-durable (OSA triple-combo case escaped by
+None is a closure: each is explicitly non-durable (OSA losartan triple-combo case escaped by
 week 43, PMID 41772701; HSA median-OS gain NS; desmopressin acts only in the
 surgical window and the feline replication was negative, PMID 32619339; I-131 works
 only for iodine-avid tumours and not curatively in metastatic disease; pheochromocytoma
-toceranib gave stable disease / partial response with no durable control shown). The
-closed-route total is unchanged at 9; PARTIALs increased by 5. Every verdict stays OPEN.
+toceranib gave stable disease / partial response with no durable control shown; the OSA
+oncolytic-virus tail left ~65% of dogs without long-term benefit and was restricted to the
+pre-immune subset against a non-randomized contemporary comparator). The closed-route total
+is unchanged at 9; PARTIALs increased by 6. Every verdict stays OPEN.
 
 ## 3. First-class negatives (the combination was tried and failed, at the bar)
 

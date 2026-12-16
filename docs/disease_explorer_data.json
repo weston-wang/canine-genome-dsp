@@ -61,8 +61,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 2,
-   "n_open": 8,
+   "n_partial": 3,
+   "n_open": 7,
    "primary_program": "amputation + adjuvant carboplatin (standard of care)",
    "programs": [
     {
@@ -170,12 +170,15 @@
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "OPEN",
-     "mechanism": "No tumour-directed immune effector is engaged by the standard program; the best-powered immunotherapy trial (118-dog HER2-Listeria) did not move survival.",
-     "closing_mechanism": "none; the best-powered confirmatory immunotherapy trials FAILED -- 118-dog HER2-Listeria showed no significant DFI/OS benefit (PMID 39955616) and adjuvant inhaled IL-15 was inferior/halted for futility (PMID 41209004); eVim (PMID 43131762) beat only surgery-alone and T-DM1 (PMID 40128930) is preclinical -- investigational signals slow at most, none closes",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "status": "PARTIAL",
+     "mechanism": "The standard program engages no tumour-directed immune effector; the best-powered vaccine trial (118-dog HER2-Listeria) did not move survival, but neoadjuvant oncolytic VSV-IFNbeta-NIS produced a measured long-term-survivor tail above contemporary SoC in the pre-immune subset.",
+     "closing_mechanism": "partially addressed by a creative modality: neoadjuvant systemic oncolytic VSV-IFNbeta-NIS gives a ~35% long-term-survivor tail above contemporary SoC via virus-induced T-cell immunity; the vaccine/cytokine route is unclosed (118-dog HER2-Listeria no DFI/OS benefit, PMID 39955616; inhaled IL-15 inferior/halted, PMID 41209004; eVim beat only surgery-alone, PMID 43131762) and the virotherapy benefit is non-durable and restricted to the pre-immune subset",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:37965295",
+     "sites_open": [
+      "non-pre-immune-majority",
+      "durable-metastatic-control"
+     ]
     },
     {
      "tag": "L10",
@@ -195,6 +198,10 @@
     ],
     "L8": [
      "bone-osteoclast-axis",
+     "durable-metastatic-control"
+    ],
+    "L9": [
+     "non-pre-immune-majority",
      "durable-metastatic-control"
     ]
    },

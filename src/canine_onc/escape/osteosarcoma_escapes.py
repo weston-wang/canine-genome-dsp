@@ -45,8 +45,27 @@ of care, and NOT closing the metastatic route). The key 2025 finding is a
   2026, Mol Ther Oncol, PMID 42291138); T-DM1 is preclinical only (4/4 lines HER2+,
   xenograft apoptosis; Sakai et al. 2025, J Vet Med Sci, PMID 40128930).
 
-Net: every obtainable immunotherapy either failed its confirmatory/adjuvant trial
-or beat only surgery-alone. L9 stays OPEN -- now on measured negative evidence.
+Creative combination that DOES clear the bar for a partial (a different immune
+mechanism -- systemic oncolytic virotherapy rather than a peptide/bacterial vaccine
+or cytokine):
+
+* Neoadjuvant systemic oncolytic VSV-IFNbeta-NIS, given before standard surgical
+  resection in companion dogs with naturally occurring appendicular OSA, was well-
+  tolerated and produced a "tail" of long-term survivors (~35%) exceeding two
+  contemporary standard-of-care control cohorts; every long-term responder had an
+  upregulated T-cell-anchored immune gene cluster, i.e. the benefit is driven by
+  virus-induced antitumour immunity in dogs with pre-existing immune priming
+  (Makielski et al. 2023, Mol Ther Oncolytics, PMID 37965295). This is a NAMED
+  mechanism (oncolytic-virus-induced immunogenic cell death -> T-cell immunity)
+  with MEASURED canine benefit ABOVE contemporary SoC -- so the immune route (L9)
+  moves OPEN -> PARTIAL. It is NOT closed: ~65% of dogs got no long-term benefit,
+  the effect was restricted to the pre-immune subset, and the comparator was
+  contemporary (non-randomized), not a concurrent randomized control.
+
+Net: most obtainable immunotherapies failed their confirmatory/adjuvant trial or
+beat only surgery-alone, but one creative modality (oncolytic VSV-IFNbeta-NIS) shows
+a measured long-term-survivor tail above contemporary SoC. L9 moves OPEN -> PARTIAL
+(non-durable, biomarker-restricted); the verdict stays OPEN.
 
 Combination re-examination (the modeled program was the wrong combination for the
 microenvironment route). The standard program adds a bone-directed bisphosphonate
@@ -95,6 +114,7 @@ _IL15NEG = "PMID:41209004" # Rebhun 2025, Front Immunol, inhaled IL-15: inferior
 _LOSTOC = "PMID:34580111"  # Regan 2022, Clin Cancer Res, losartan+toceranib lung-met OSA: CBR 50%, 28 dogs
 _LOSTOC_CASE = "PMID:41772701"  # Kwak 2026, Ir Vet J, losartan+toceranib+carboplatin: dramatic but transient
 _SIRO = "PMID:33753454"    # LeBlanc 2021, Clin Cancer Res, 324-dog RCT adjuvant sirolimus: no DFI/OS benefit
+_VSV = "PMID:37965295"     # Makielski 2023, Mol Ther Oncolytics, neoadjuvant systemic VSV-IFNb-NIS: ~35% long-term tail
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -125,9 +145,11 @@ ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
                 "but a myeloid-directed losartan+toceranib combination has measured activity.",
                 "microenvironment", _LOSTOC),
     EscapeRoute("L9", "Immune evasion",
-                "No tumour-directed immune effector is engaged by the standard program; the "
-                "best-powered immunotherapy trial (118-dog HER2-Listeria) did not move survival.",
-                "immune", _LMNEG),
+                "The standard program engages no tumour-directed immune effector; the best-powered "
+                "vaccine trial (118-dog HER2-Listeria) did not move survival, but neoadjuvant "
+                "oncolytic VSV-IFNbeta-NIS produced a measured long-term-survivor tail above "
+                "contemporary SoC in the pre-immune subset.",
+                "immune", _VSV),
     EscapeRoute("L10", "Metabolic dependency escape",
                 "No metabolic dependency is targeted by this program.",
                 "metabolic", _ACVIM),
@@ -183,12 +205,27 @@ def osteosarcoma_ledger() -> ClosureLedger:
                                       "triple-combo case (PMID 41772701) responded then escaped by wk 43"),
                            tags=("often_misreported",)),
                      sites_open=("bone-osteoclast-axis", "durable-metastatic-control")),
-        RouteClosure(_U["L9"], ClosureStatus.OPEN,
-                     "none; the best-powered confirmatory immunotherapy trials FAILED -- 118-dog "
-                     "HER2-Listeria showed no significant DFI/OS benefit (PMID 39955616) and "
-                     "adjuvant inhaled IL-15 was inferior/halted for futility (PMID 41209004); "
-                     "eVim (PMID 43131762) beat only surgery-alone and T-DM1 (PMID 40128930) is "
-                     "preclinical -- investigational signals slow at most, none closes", None),
+        # Immune: MEASURED PARTIAL -- vaccine/cytokine trials failed, but one creative
+        # modality (oncolytic VSV-IFNb-NIS) gave a long-term tail above contemporary SoC.
+        RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
+                     "partially addressed by a creative modality: neoadjuvant systemic oncolytic "
+                     "VSV-IFNbeta-NIS gives a ~35% long-term-survivor tail above contemporary SoC "
+                     "via virus-induced T-cell immunity; the vaccine/cytokine route is unclosed "
+                     "(118-dog HER2-Listeria no DFI/OS benefit, PMID 39955616; inhaled IL-15 "
+                     "inferior/halted, PMID 41209004; eVim beat only surgery-alone, PMID 43131762) "
+                     "and the virotherapy benefit is non-durable and restricted to the pre-immune subset",
+                     Claim("osa-oncolytic-vsv",
+                           "Neoadjuvant systemic VSV-IFNbeta-NIS before standard resection was "
+                           "well-tolerated and produced a tail of long-term survivors (~35%) "
+                           "exceeding two contemporary SoC control cohorts; all long-term "
+                           "responders had an upregulated T-cell-anchored immune gene cluster -- "
+                           "a real but partial, non-durable, biomarker-restricted immune effect.",
+                           Provenance(Grade.MEASURED, source=_VSV,
+                                      note="companion dogs, naturally occurring appendicular OSA; "
+                                      "~65% no long-term benefit; comparator contemporary, not "
+                                      "concurrently randomized"),
+                           tags=("often_misreported",)),
+                     sites_open=("non-pre-immune-majority", "durable-metastatic-control")),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted; mTOR/metabolic inhibition with "
                      "adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454)",
