@@ -34,7 +34,16 @@ of care, and NOT closing the metastatic route). The key 2025 finding is a
   evidence, not merely for want of a trial.
 * Inhaled recombinant IL-15 (adjuvant, phase II, NCI-COTC030) was STATISTICALLY
   INFERIOR to a validated historical control and the trial was halted for futility
-  (Rebhun et al. 2025, Front Immunol, PMID 41209004). A negative result.
+  (Rebhun et al. 2025, Front Immunol, PMID 41209004). A negative result. The creative
+  inhaled-delivery idea -- deliver the immunocytokine straight to the lung metastatic
+  niche -- was then re-tested in the MACROSCOPIC setting: inhaled rhIL-15 in 10 dogs with
+  established pulmonary metastases (OSA or melanoma) gave one durable complete response
+  (>1 year) but only 10% overall response / 30% clinical-benefit rate, and doxorubicin
+  lymphodepletion preconditioning did NOT improve response or alter toxicity (Luker et al.
+  2025, Vet Oncol, PMID 41041167). So inhaled IL-15 reaches the lung and occasionally
+  produces a durable responder, but closes neither the micrometastatic (L6) route as
+  adjuvant nor macroscopic lung disease; the preconditioning combination is a further
+  measured negative.
 * Extracellular-vimentin (eVim) vaccine, phase I/II post-amputation, 23 dogs:
   median OS 300 d vs *surgery-only* 90 d (P=0.0004), the authors noting outcomes
   "may be comparable" to chemotherapy (van Renssen et al. 2026, Eur J Cancer,
@@ -123,7 +132,8 @@ _ACVIM = "consensus:ACVIM-osteosarcoma"
 _CARBO = "PMID:21488959"   # McMahon 2011, JVIM, carboplatin +/- gemcitabine post-amputation
 _PAMID = "PMID:23663234"   # Kozicki 2015, Vet Comp Oncol, pamidronate added no benefit
 _LMNEG = "PMID:39955616"   # Mason 2025, Mol Ther, 118-dog HER2-Listeria: no significant DFI/OS benefit
-_IL15NEG = "PMID:41209004" # Rebhun 2025, Front Immunol, inhaled IL-15: inferior, halted for futility
+_IL15NEG = "PMID:41209004" # Rebhun 2025, Front Immunol, inhaled IL-15 ADJUVANT: inferior, halted for futility
+_IL15MAC = "PMID:41041167" # Luker 2025, Vet Oncol, inhaled rhIL-15 + DOX precond, macroscopic lung mets: 1 CR >1y, ORR 10%, precond no help
 _LOSTOC = "PMID:34580111"  # Regan 2022, Clin Cancer Res, losartan+toceranib lung-met OSA: CBR 50%, 28 dogs
 _LOSTOC_CASE = "PMID:41772701"  # Kwak 2026, Ir Vet J, losartan+toceranib+carboplatin: dramatic but transient
 _SIRO = "PMID:33753454"    # LeBlanc 2021, Clin Cancer Res, 324-dog RCT adjuvant sirolimus: no DFI/OS benefit
@@ -198,7 +208,13 @@ def osteosarcoma_ledger() -> ClosureLedger:
         # The defining escape: pulmonary micrometastasis at diagnosis, never closed.
         RouteClosure(_U["L6"], ClosureStatus.OPEN,
                      "none (pulmonary micrometastases present at diagnosis are not eradicated; "
-                     "metastatic death is the norm)", None),
+                     "metastatic death is the norm). A creative inhaled-delivery route to the lung "
+                     "was probed in both settings and does not close it: inhaled rhIL-15 was "
+                     "statistically inferior as ADJUVANT (halted for futility, PMID "
+                     f"{_IL15NEG.split(':')[1]}), and in MACROSCOPIC pulmonary metastases gave 1 "
+                     f"durable complete response of 10 dogs but only 10% ORR / 30% clinical-benefit "
+                     "rate, with doxorubicin lymphodepletion preconditioning adding no improvement "
+                     f"(PMID {_IL15MAC.split(':')[1]})", None),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,
                      "none (high aneuploidy / clonal heterogeneity unaddressed)", None),
         # Microenvironment: MEASURED PARTIAL -- bone/osteoclast axis failed (pamidronate),

@@ -136,7 +136,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "Micrometastases are present at diagnosis in most dogs and seed lethal pulmonary disease; the standard program does not clear them.",
-     "closing_mechanism": "none (pulmonary micrometastases present at diagnosis are not eradicated; metastatic death is the norm)",
+     "closing_mechanism": "none (pulmonary micrometastases present at diagnosis are not eradicated; metastatic death is the norm). A creative inhaled-delivery route to the lung was probed in both settings and does not close it: inhaled rhIL-15 was statistically inferior as ADJUVANT (halted for futility, PMID 41209004), and in MACROSCOPIC pulmonary metastases gave 1 durable complete response of 10 dogs but only 10% ORR / 30% clinical-benefit rate, with doxorubicin lymphodepletion preconditioning adding no improvement (PMID 41041167)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
