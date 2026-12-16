@@ -623,7 +623,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "Splenic/hepatic/marrow dissemination (mastocytaemia) is not reliably reached by the cutaneous-disease program.",
-     "closing_mechanism": "none (disseminated visceral/marrow mast cell disease not reliably reached)",
+     "closing_mechanism": "none (disseminated visceral/marrow mast cell disease not reliably reached; local electrochemotherapy cures low-grade cutaneous MCT -- CR 100%, MST 1198 d -- but for high-grade MCT, the grade that disseminates, ECT managed only CR 45% and MST 210 d, benefit confined to small-volume disease, PMID 41742563)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

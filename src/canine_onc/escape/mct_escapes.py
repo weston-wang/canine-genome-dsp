@@ -70,6 +70,15 @@ Latest-research check (2026, PubMed-verified):
   response rate (Cemazar et al. 2026, JAVMA, PMID 42710541). A named abscopal mechanism
   aimed squarely at the disseminated route, but the systemic benefit is not yet
   bar-meeting, so L6/L8 stay OPEN pending a controlled distant-disease endpoint.
+* ECT as LOCAL control is, by contrast, now well-grounded in a retrospective cohort of
+  29 dogs / 39 nonmetastatic cutaneous MCTs (Ojeda et al. 2026, JVIM, PMID 41742563):
+  overall complete-remission 79%, but sharply grade-split -- low-grade CR 100% (27/27)
+  with median survival 1198 d (3.3 y) and disease-free interval 1080 d, versus high-grade
+  CR 45% (5/12), median survival 210 d. ECT thus matches surgery for low-grade cutaneous
+  disease, but for the high-grade tumours -- the ones that disseminate -- it controls only
+  small-volume local disease and does NOT reach the systemic reservoir. This measured
+  grade split reinforces, rather than closes, L6/L8: durable benefit tracks exactly the
+  low-metastatic-risk subset, and high-grade disseminated disease escapes local therapy.
 """
 
 from __future__ import annotations
@@ -86,6 +95,7 @@ _TOCERANIB = "PMID:19470739"  # London 2009, Clin Cancer Res, Palladia RCT
 _MASITINIB = "PMID:18823406"  # Hahn 2008, JVIM, masitinib RCT
 _GILV = "PMID:42247661"       # Chon 2026, JVIM, gilvetmab (anti-PD-1): MCT ORR 46%
 _GILVRT = "PMID:42680555"     # Martin 2026, Vet Comp Oncol, RT+gilvetmab: not durable (72% PD)
+_ECTMCT = "PMID:41742563"     # Ojeda 2026, JVIM, ECT 29 dogs/39 MCT: low-grade CR 100% MST 1198 d; high-grade CR 45% MST 210 d
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -164,7 +174,10 @@ def mct_ledger() -> ClosureLedger:
         RouteClosure(_U["L5"], ClosureStatus.OPEN,
                      "none (division-gated agents do not kill the non-dividing persister pool)", None),
         RouteClosure(_U["L6"], ClosureStatus.OPEN,
-                     "none (disseminated visceral/marrow mast cell disease not reliably reached)", None),
+                     "none (disseminated visceral/marrow mast cell disease not reliably reached; local "
+                     "electrochemotherapy cures low-grade cutaneous MCT -- CR 100%, MST 1198 d -- but for "
+                     "high-grade MCT, the grade that disseminates, ECT managed only CR 45% and MST 210 d, "
+                     "benefit confined to small-volume disease, PMID " + _ECTMCT.split(':')[1] + ")", None),
         # Heterogeneity: PARTIAL -- masitinib benefit held for mutant AND wild-type KIT,
         # partially covering subclonal KIT heterogeneity; high-grade clonal escape remains.
         RouteClosure(_U["L7"], ClosureStatus.PARTIAL,
