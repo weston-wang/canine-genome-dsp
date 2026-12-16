@@ -65,6 +65,21 @@ not statistically significant), so L9/L6 stay PARTIAL/OPEN. A preclinical anti-P
 (2H4) showed target engagement in a Beagle model but no tumour-shrinkage difference
 versus control (He et al. 2026, Vet Immunol Immunopathol, PMID 42580049) -- earlier
 still.
+
+A THIRD, mechanistically distinct immune modality also corroborates the L9 PARTIAL:
+electrochemotherapy (ECT) combined with IL-12 (+/-IL-2) gene electrotransfer (GET),
+which turns a local cytotoxic ablation into a locoregional immunostimulant. In a
+controlled retrospective cohort of 30 dogs with inoperable stage III-IV oral melanoma,
+adding IL-2+IL-12 GET to ECT gave significantly better progression-free survival than
+ECT alone, though local response and overall survival were unchanged (Tellado et al.
+2023, Vaccines, PMID 37376422); an earlier prospective surgery+ECT+IL-12 GET series
+(n=9) reported 67% objective response and a peripheral regulatory-T-cell decline
+consistent with a systemic immune effect, but 8/9 progressed (Milevoj et al. 2019, Res
+Vet Sci, PMID 30453179). This is a MEASURED, controlled immune signal from a different
+mechanism than the antibody/vaccine effectors, but it is locoregional and non-durable:
+it does not improve OS or close the distant metastatic reservoir, so L9 stays PARTIAL
+and L6 stays OPEN. (The supporting plasmid/mechanistic work, PMID 29593358, is in-vitro
+and murine-xenograft only and is not used as canine evidence.)
 """
 
 from __future__ import annotations
@@ -79,6 +94,8 @@ MELANOMA_PROGRAM = "surgery/radiotherapy + Oncept (xenogeneic tyrosinase DNA vac
 _ACVIM = "consensus:ACVIM-oral-melanoma"
 _ONCEPT = "PMID:36356074"  # Pellin 2022, Vet Sci, Oncept review: survival benefit contested
 _GILV = "PMID:42247661"   # Chon 2026, JVIM, gilvetmab (anti-PD-1): melanoma ORR 20%, TTP 56 d
+_ECTGET = "PMID:37376422"  # Tellado 2023, Vaccines -- ECT+IL-2/IL-12 GET vs ECT: PFS better (n=30 inoperable III-IV)
+_ECTGET2 = "PMID:30453179" # Milevoj 2019, Res Vet Sci -- surgery+ECT+IL-12 GET, OR 67%, Treg decline (n=9)
 _ENI = "PMID:40677085"    # Gualtieri 2025, Vet Comp Oncol, elective nodal RT: no outcome benefit
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
@@ -139,24 +156,36 @@ def melanoma_ledger() -> ClosureLedger:
                      "none (single-antigen immune pressure invites antigen-loss escape)", None),
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
                      "none (immunosuppressive microenvironment not addressed)", None),
-        # Immune: PARTIAL -- two obtainable effectors engage immunity (Oncept's anti-tyrosinase
-        # vaccine, contested; gilvetmab anti-PD-1, MEASURED but modest ORR 20%/TTP 56 d). Neither
-        # is durable; do NOT promote to CLOSED.
+        # Immune: PARTIAL -- three obtainable effectors engage immunity (Oncept's anti-tyrosinase
+        # vaccine, contested; gilvetmab anti-PD-1, MEASURED but modest ORR 20%/TTP 56 d; and ECT +
+        # IL-12/IL-2 gene electrotransfer, a controlled-cohort locoregional immunostimulant with a
+        # measured PFS benefit). None is durable; do NOT promote to CLOSED.
         RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
-                     "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested) and "
+                     "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested); "
                      "gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis "
-                     "(MEASURED melanoma ORR 20%, TTP 56 d); modest, non-durable -- not a closure",
+                     "(MEASURED melanoma ORR 20%, TTP 56 d); and ECT + IL-12/IL-2 gene electrotransfer "
+                     "adds a measured locoregional immune PFS benefit; all modest, non-durable -- not a closure",
                      Claim("melanoma-immune-effectors",
-                           "Two obtainable immune effectors act in canine oral melanoma: the xenogeneic "
-                           "tyrosinase DNA vaccine (USDA-approved, survival benefit mixed/contested) and "
+                           "Three obtainable immune effectors act in canine oral melanoma: the xenogeneic "
+                           "tyrosinase DNA vaccine (USDA-approved, survival benefit mixed/contested); "
                            "gilvetmab, a caninized anti-PD-1 antibody with MEASURED but modest activity "
-                           "(ORR 20%, median TTP 56 d in 25 dogs). Both engage immunity; neither is durable.",
-                           Provenance(Grade.MEASURED, source=_GILV + "+" + _ONCEPT,
-                                      note="registered/licensed mechanisms; measured ORR 20% TTP 56 d, "
-                                           "most dogs do not respond and responders progress -- not durable"),
+                           "(ORR 20%, median TTP 56 d in 25 dogs); and electrochemotherapy combined with "
+                           "IL-12 (+/-IL-2) gene electrotransfer, which in a controlled cohort of 30 dogs "
+                           "with inoperable stage III-IV oral melanoma gave significantly better "
+                           "progression-free survival than ECT alone (" + _ECTGET.split(':')[1] + "), with "
+                           "a prospective series reporting 67% objective response and a peripheral "
+                           "regulatory-T-cell decline consistent with a systemic immune effect ("
+                           + _ECTGET2.split(':')[1] + "). All three engage immunity; none is durable -- "
+                           "overall survival and local response were unchanged by adding gene "
+                           "electrotransfer, and most dogs still progress.",
+                           Provenance(Grade.MEASURED, source=_GILV + "+" + _ONCEPT + "+" + _ECTGET + "+" + _ECTGET2,
+                                      note="registered/licensed + controlled-cohort mechanisms; measured "
+                                           "ORR 20% TTP 56 d and a measured ECT+GET PFS benefit, but no "
+                                           "durable survival gain -- most dogs do not respond or progress"),
                            tags=("often_misreported",)),
                      sites_open=("durable-survival-benefit-not-shown", "80%-non-responders",
-                                 "non-tyrosinase/antigen-loss-clones")),
+                                 "non-tyrosinase/antigen-loss-clones",
+                                 "ECT+GET-PFS-only-no-OS-or-distant-control")),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted; a triple metabolic-modulator combination "
                      "-- metformin [OXPHOS] potentiated by both 2-deoxyglucose [hexokinase] and "

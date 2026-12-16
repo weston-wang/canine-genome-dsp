@@ -1040,13 +1040,14 @@
      "axis": "immune",
      "status": "PARTIAL",
      "mechanism": "Tumour escapes immune control; the vaccine targets a single lineage antigen (tyrosinase).",
-     "closing_mechanism": "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested) and gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis (MEASURED melanoma ORR 20%, TTP 56 d); modest, non-durable -- not a closure",
+     "closing_mechanism": "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested); gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis (MEASURED melanoma ORR 20%, TTP 56 d); and ECT + IL-12/IL-2 gene electrotransfer adds a measured locoregional immune PFS benefit; all modest, non-durable -- not a closure",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:42247661+PMID:36356074",
+     "evidence_source": "PMID:42247661+PMID:36356074+PMID:37376422+PMID:30453179",
      "sites_open": [
       "durable-survival-benefit-not-shown",
       "80%-non-responders",
-      "non-tyrosinase/antigen-loss-clones"
+      "non-tyrosinase/antigen-loss-clones",
+      "ECT+GET-PFS-only-no-OS-or-distant-control"
      ]
     },
     {
@@ -1065,7 +1066,8 @@
     "L9": [
      "durable-survival-benefit-not-shown",
      "80%-non-responders",
-     "non-tyrosinase/antigen-loss-clones"
+     "non-tyrosinase/antigen-loss-clones",
+     "ECT+GET-PFS-only-no-OS-or-distant-control"
     ]
    },
    "taxonomy_complete": true,
