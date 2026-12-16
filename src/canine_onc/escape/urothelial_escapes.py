@@ -54,6 +54,15 @@ compartment). A different obtainable modality -- radiotherapy -- measurably does
   OPEN -> PARTIAL. It is NOT closed: OS is finite, dogs with urethral involvement
   did worse (PFS 182 vs 457 d), and RT does not address distant metastasis;
   chemotherapy did not add PFS/OS in this series.
+* A SECOND, independent, PROSPECTIVE modality corroborates the same local route by a
+  creative interventional-radiology delivery that bypasses systemic-exposure limits:
+  transarterial chemoembolization (TACE) with intra-arterial carboplatin + quick-soluble
+  gelatin microparticles in 29 dogs with unresectable lower-urinary-tract carcinoma gave
+  partial remission in 96.5%, median tumour-volume reduction 76.4% and median OS 569 d
+  (534 d tumour-specific), repeatable (28/29 re-treated) with only minor self-limiting
+  toxicity (Jeon et al. 2026, Vet Q, PMID 42216429). Two independent measured modalities
+  (RT, TACE) now reduce the obstructive compartment above the medical standard, but both
+  are finite/non-durable and neither treats distant metastasis, so L6 stays PARTIAL.
 """
 
 from __future__ import annotations
@@ -77,6 +86,7 @@ _BRAF = "PMID:38659202"  # Aeschlimann 2024, Vet Comp Oncol, BRAF V595E in canin
 _SORAF = "PMID:42680778"  # Maeda 2026, Sci Rep, sorafenib+piroxicam, 43 dogs, ORR 62.8%, OS 407 d
 _CEP = "PMID:42775191"   # Yamasaki 2026, Can J Vet Res, CEP32496: BRAF-inhibitor efficacy "limited"
 _RT = "PMID:42216724"    # Gutti 2026, Vet Radiol Ultrasound, hypofractionated RT: 82% response, OS 565 d
+_TACE = "PMID:42216429"  # Jeon 2026, Vet Q, transarterial chemoembolization (29 dogs): PR 96.5%, vol -76%, MST 569 d
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -142,18 +152,25 @@ def urothelial_ledger() -> ClosureLedger:
         # Local sanctuary: MEASURED PARTIAL -- hypofractionated RT measurably improves
         # locoregional control above the medical standard, but is non-durable and local-only.
         RouteClosure(_U["L6"], ClosureStatus.PARTIAL,
-                     "hypofractionated radiotherapy (25 Gy/5 fx) measurably reduces the locally "
-                     "protected trigonal/obstructive compartment above the medical standard; "
-                     "non-durable, urethral involvement does worse, and distant metastasis is not "
-                     "addressed",
+                     "two independent local modalities measurably reduce the locally protected "
+                     "trigonal/obstructive compartment above the medical standard -- hypofractionated "
+                     "radiotherapy (25 Gy/5 fx) and transarterial chemoembolization; both non-durable, "
+                     "urethral involvement does worse, and distant metastasis is not addressed",
                      Claim("uc-hypofractionated-rt",
                            "Hypofractionated RT (25 Gy in 5 fractions) in 18 dogs with non-metastatic "
                            "UC gave a measurable tumour response in 82% (14/17), median PFS 394 d and "
-                           "median OS 565 d, exceeding historical NSAID/chemotherapy-alone data -- a "
-                           "real but partial, non-durable gain in local control.",
-                           Provenance(Grade.MEASURED, source=_RT,
-                                      note="retrospective 18-dog cohort vs historical controls; urethral "
-                                      "involvement PFS 182 vs 457 d; RT does not treat distant metastasis"),
+                           "median OS 565 d, exceeding historical NSAID/chemotherapy-alone data. A second, "
+                           "independent, PROSPECTIVE modality corroborates the local route: transarterial "
+                           "chemoembolization (intra-arterial carboplatin + quick-soluble gelatin "
+                           "microparticles) in 29 dogs with unresectable lower-urinary-tract carcinoma "
+                           "gave partial remission in 96.5%, median tumour-volume reduction 76.4%, and "
+                           f"median OS 569 d (534 d excluding non-tumour deaths), repeatable with minor "
+                           f"self-limiting toxicity (PMID {_TACE.split(':')[1]}). Both are real but "
+                           "partial, non-durable gains in local control.",
+                           Provenance(Grade.MEASURED, source=_RT + "+" + _TACE,
+                                      note="retrospective 18-dog RT cohort vs historical controls (urethral "
+                                      "involvement PFS 182 vs 457 d) + prospective 29-dog TACE cohort; "
+                                      "neither treats distant metastasis"),
                            tags=("often_misreported",)),
                      sites_open=("urethral-involvement", "distant-metastasis")),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,

@@ -1311,9 +1311,9 @@
      "axis": "sanctuary",
      "status": "PARTIAL",
      "mechanism": "Trigonal/urethral invasion and obstruction create a locally protected, poorly-perfused compartment.",
-     "closing_mechanism": "hypofractionated radiotherapy (25 Gy/5 fx) measurably reduces the locally protected trigonal/obstructive compartment above the medical standard; non-durable, urethral involvement does worse, and distant metastasis is not addressed",
+     "closing_mechanism": "two independent local modalities measurably reduce the locally protected trigonal/obstructive compartment above the medical standard -- hypofractionated radiotherapy (25 Gy/5 fx) and transarterial chemoembolization; both non-durable, urethral involvement does worse, and distant metastasis is not addressed",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:42216724",
+     "evidence_source": "PMID:42216724+PMID:42216429",
      "sites_open": [
       "urethral-involvement",
       "distant-metastasis"
