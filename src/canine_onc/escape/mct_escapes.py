@@ -44,6 +44,18 @@ Latest-research check (2026, PubMed-verified):
   surgically curable non-metastatic tumour does not close any SYSTEMIC escape route
   (metastasis, KIT-independent resistance), so it does not change the conjunction;
   it is noted, not credited as a route closure.
+* A 115-dog surgical series (digital/distal-limb MCT) reaffirms with MEASURED data that
+  outcome is grade-driven: wide excision gave a median progression-free interval of
+  2270 d versus 888 d for marginal excision, overall survival was not reached for
+  low-grade but was ~3 years for high-grade, and recurrence rose with incomplete margins
+  (10% complete / 20% narrow / 35% incomplete) and high grade; grade, not lymph-node
+  status, drove PFI/OS, and the authors explicitly flag adjuvant therapy and metastatic
+  high-grade disease as unresolved (Erickson et al. 2026, J Small Anim Pract, PMID
+  40957727). This confirms local surgery cures the low-grade/non-metastatic subset but
+  leaves the high-grade disseminated routes (L6 visceral/marrow sanctuary, L8) OPEN. The
+  2024-2026 MCT literature is otherwise prognostic/mechanistic (peritumoral lymphatic
+  vessel density, PMID 41450047; PD-L2 reverse signalling, PMID 42162896) with no new
+  systemic-route closure.
 """
 
 from __future__ import annotations
