@@ -71,7 +71,13 @@ Latest-research check (2022-2026, PubMed-verified):
   progression-free survival 1554 d, 1-year local-PFS 93.3% versus 821 d / 351 d /
   45.5% for a lower-dose protocol (Terauchi et al. 2026, J Small Anim Pract, PMID
   42754359). This upgrades the AGASACA local-control route (L8) to a MEASURED
-  PARTIAL; sublumbar-nodal and distant metastasis stay open. Toceranib has
+  PARTIAL. The sublumbar-NODAL component of that route is now measurably addressable:
+  stereotactic body RT to metastatic sacroiliac nodes in 25 dogs gave MST 451 d (best
+  response CR 21% / PR 58% / SD 17%, only 12% treated-node progression) as an effective
+  alternative to nodal extirpation (Martin et al. 2025, Vet Comp Oncol, PMID 40110661) --
+  but non-durably (32% primary recurrence, ~48% late hind-limb gait toxicity), so nodal
+  disease moves from uncontrolled to measured-but-non-durable and distant metastasis
+  stays open. Toceranib has
   documented activity in anal-sac adenocarcinoma (and neuroendocrine tumours/GIST)
   in a systematic review (Frezoulis & Harper 2022, Vet Comp Oncol, PMID 34981886),
   so the driver/RTK route (L2) is a DERIVED PARTIAL (qualitative, no durable cure).
@@ -227,6 +233,7 @@ _AGRT = "PMID:42754359"    # Terauchi 2026 -- AGASACA dose-escalated RT, MST 153
 _TOCREV = "PMID:34981886"  # Frezoulis 2022 -- toceranib systematic review (AGASACA/NET/GIST activity)
 _AGTOC = "PMID:40234196"   # Morey 2025 -- toceranib durable HHM control in 2 metastatic AGASACA (12-15 mo)
 _AGPDGFRB = "PMID:41472102"  # Dell'Aere 2025 -- PDGFRb expressed in 43/51 AGASACA + 27/33 nodal mets
+_AGSBRT = "PMID:40110661"  # Martin 2025 -- SBRT to metastatic sublumbar nodes in 25 AGASACA, MST 451 d, CR 21%/PR 58%
 _GLIORT = "PMID:43088234"  # Eling 2026 -- canine glioma SRS, MST 281-325 d vs 27 d untreated (p<.005)
 _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, lasting neuro improvement
 _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
@@ -305,10 +312,16 @@ def _agasaca() -> ClosureLedger:
                    _measured("agasaca-local",
                              "A dose-escalated RT protocol (10 x 4.0 Gy) gave median overall survival "
                              "1534 d, local progression-free survival 1554 d and 1-year local-PFS 93.3% in "
-                             "canine AGASACA (vs 821/351 d and 45.5% for a lower-dose protocol); "
-                             "sublumbar-nodal and distant metastasis remain uncontrolled.",
-                             _AGRT, "measured locoregional control; metastatic routes still open"),
-                   ("sublumbar-nodal-metastasis", "distant-metastasis")),
+                             "canine AGASACA (vs 821/351 d and 45.5% for a lower-dose protocol). The "
+                             "sublumbar-NODAL route is now measurably addressable too: stereotactic body RT "
+                             "to metastatic sacroiliac nodes in 25 dogs gave MST 451 d, best response complete "
+                             "21% / partial 58% / stable 17%, with only 12% treated-node progression -- an "
+                             f"effective alternative to nodal extirpation (PMID {_AGSBRT.split(':')[1]}) -- but "
+                             "it is non-durable (32% primary-mass recurrence, late hind-limb gait toxicity in "
+                             "~48%), and DISTANT metastasis stays uncontrolled.",
+                             _AGRT + "+" + _AGSBRT,
+                             "measured locoregional + nodal control; nodal non-durable, distant metastasis open"),
+                   ("sublumbar-nodal-metastasis-(SBRT-controls-but-non-durable)", "distant-metastasis")),
             "L2": (ClosureStatus.PARTIAL,
                    ("toceranib phosphate (multi-RTK inhibition) has documented AGASACA activity, with "
                     "PDGFRb target expression and primary case-level durable paraneoplastic control"),
@@ -491,7 +504,11 @@ def _gastric_intestinal_carcinoma() -> ClosureLedger:
                    _consensus("gi-resection",
                               "Surgical resection gives local control of canine intestinal carcinoma with a "
                               "more favourable outcome than gastric carcinoma (consensus); carcinomatosis "
-                              "and nodal/distant metastasis are not closed.",
+                              "and nodal/distant metastasis are not closed. For non-resectable rectal "
+                              "carcinoma a palliative probe exists but does not close the route: piroxicam "
+                              "suppositories gave owner-reported clinical benefit in 4/8 dogs (2 complete, "
+                              "mostly stable disease) with renal toxicity, an uncontrolled case series only "
+                              "(PMID 41408490).",
                               "consensus:ACVIM-GI-carcinoma"),
                    ("gastric-location", "carcinomatosis/metastasis")),
         },

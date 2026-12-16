@@ -60,7 +60,11 @@ time-to-progression 873 d / OS 756 d / disease-specific survival 1078 d at 10% t
 568 d; Louie 2026, PMID 41960352); and (iii) leukaemia L4 — a 121-dog B-cell CLL cohort
 grounds the indolent-CLL PARTIAL at MST 300 d (non-Boxer 423 d) and names the aggressive
 fraction not durably controlled (Boxer MST 178 d, Ki67>40% MST 173 d; Rout 2021, PMID
-33998726). All three routes stay PARTIAL: meningioma recurs (28%) and glioma is non-durable;
+33998726); and (iv) AGASACA L8 — the sublumbar-NODAL component (previously an open site) is
+now measurably addressable: SBRT to metastatic sacroiliac nodes in 25 dogs gave MST 451 d,
+best response CR 21% / PR 58%, only 12% treated-node progression, an effective alternative to
+nodal extirpation (Martin 2025, PMID 40110661), though non-durable (32% primary recurrence,
+~48% late gait toxicity) with distant metastasis still open. All four routes stay PARTIAL: meningioma recurs (28%) and glioma is non-durable;
 pulmonary nodal/metastatic disease is unaddressed; aggressive BCLL and acute leukaemias stay open.
 
 ## 3. First-class negatives (the combination was tried and failed, at the bar)
