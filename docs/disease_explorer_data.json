@@ -265,7 +265,7 @@
      "axis": "bypass",
      "status": "OPEN",
      "mechanism": "As a vascular tumour, HSA sustains angiogenic survival signalling; anti-angiogenics are not a standard-effective closure.",
-     "closing_mechanism": "none (anti-angiogenic strategies are not a standard-effective closure; the eBAT EGF/uPAR angiotoxin failed to improve survival on intensification, PMID 32187827)",
+     "closing_mechanism": "none (anti-angiogenic strategies are not a standard-effective closure; the eBAT EGF/uPAR angiotoxin gave a promising single-cycle phase I-II signal [6-mo survival 40->70%, PMID 28193671] that the prospective intensification follow-up FAILED to replicate, PMID 32187827 -- a non-confirmed signal, not a closure)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -300,7 +300,7 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "HSA has usually metastasised widely (liver, lungs, omentum) by diagnosis; the program does not clear the disseminated reservoir.",
-     "closing_mechanism": "none (widespread haematogenous metastasis at diagnosis is not cleared; eBAT intensification failed, PMID 32187827; parthenolide is preclinical only, PMID 38135509)",
+     "closing_mechanism": "none (widespread haematogenous metastasis at diagnosis is not cleared; the promising single-cycle eBAT signal [PMID 28193671] was not replicated on intensification, PMID 32187827; parthenolide is preclinical only, PMID 38135509)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -757,7 +757,7 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "Loss/truncation of CD20 (exons 4-5 absent, PMID 32002286) removes the epitope that antigen-targeted agents depend on.",
-     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove CD20-NEGATIVE outgrowth and did not persist (PMID 41376156). The creative fix aimed squarely at this escape -- a tandem CD19/CD20 CAR that kills CD19- and/or CD20-positive canine DLBCL (PMID 42480604) -- is in-vitro only with no canine-patient data, as is XPO1-inhibitor (verdinexor) + CHOP-agent synergy (PMID 41285475); antigen loss is measured, not hypothetical, and remains unclosed",
+     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove CD20-NEGATIVE outgrowth and did not persist (PMID 41376156). The creative fix aimed squarely at this escape -- a tandem CD19/CD20 CAR that kills CD19- and/or CD20-positive canine DLBCL (PMID 42480604) -- is in-vitro only with no canine-patient data, as is XPO1-inhibitor (verdinexor) + CHOP-agent synergy (PMID 41285475); antigen loss is measured, not hypothetical, and remains unclosed. Even the enabling step for a durable cell therapy is still being built: bendamustine lymphodepletion preconditioning was tolerable in an 11-dog pilot with a short-term nodal decrease in 8/11 but no efficacy or persistence endpoint (PMID 42969556)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

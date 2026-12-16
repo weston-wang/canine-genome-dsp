@@ -19,12 +19,18 @@ tumour) have been tried but are not a standard-effective closure.
 Latest-research check (PubMed-verified) -- the frontier attempts on the metastatic
 reservoir either failed on intensification or are preclinical, so L3/L6 stay OPEN:
 
-* eBAT (EGF/uPAR bispecific angiotoxin) looked promising in a single cycle, but the
-  SRCBST-2 follow-up trial intensifying it to three cycles showed NO significant
-  survival benefit vs contemporary standard-of-care and "led to greater toxicity
-  and reduced efficacy" than the single cycle (Borgatti et al. 2020, Vet Comp
-  Oncol, PMID 32187827). The targeted-toxin route against the disseminated reservoir
-  is not closed.
+* eBAT (EGF/uPAR bispecific angiotoxin, simultaneously targeting tumour EGFR and
+  neovascular uPAR) gave a genuinely promising single-cycle phase I-II result:
+  23 dogs with stage I-II splenic HSA (splenectomy + one eBAT cycle + adjuvant
+  doxorubicin) had 6-month survival rise from <40% (comparison population) to ~70%
+  at the biologically active dose, with 6 long-term survivors >450 d (Borgatti et al.
+  2017, Mol Cancer Ther, PMID 28193671). BUT the prospective SRCBST-2 follow-up
+  intensifying it to three cycles showed NO significant survival benefit vs
+  contemporary standard-of-care and "led to greater toxicity and reduced efficacy"
+  than the single cycle (Borgatti et al. 2020, Vet Comp Oncol, PMID 32187827). So
+  this is a NON-REPLICATED phase II signal, not an established benefit: the
+  confirmatory trial failed (invariant 6, beat-a-baseline), so the targeted-toxin
+  route against the disseminated reservoir is NOT upgraded and stays OPEN.
 * Parthenolide (NF-kB inhibitor) is apoptotic and SoC-synergistic in canine HSA
   cell lines and a mouse model only -- preclinical, no dog-patient efficacy (Schlein
   et al. 2024, J Pharmacol Exp Ther, PMID 38135509). A candidate, not a closure.
@@ -64,7 +70,8 @@ HSA_PROGRAM = "splenectomy + doxorubicin-based chemotherapy (standard of care)"
 
 _ACVIM = "consensus:ACVIM-hemangiosarcoma"
 _BRANCH = "branch:codex-branch-audit-clfeiz (HSA durable-response analysis; cited, not reproduced)"
-_EBAT = "PMID:32187827"   # Borgatti 2020, Vet Comp Oncol, eBAT intensification: no benefit, more toxicity
+_EBAT1 = "PMID:28193671"  # Borgatti 2017, Mol Cancer Ther, eBAT single-cycle phase I-II: 6-mo survival 40->70%
+_EBAT = "PMID:32187827"   # Borgatti 2020, Vet Comp Oncol, eBAT intensification: no benefit, more toxicity (not replicated)
 _PTL = "PMID:38135509"    # Schlein 2024, J Pharmacol Exp Ther, parthenolide (NF-kB): preclinical only
 _EVIM = "PMID:41009669"   # Engbersen 2025, Int J Mol Sci, eVim vaccine + DOX: 1-yr survival 44% vs 14% (p=0.034)
 _TPP = "PMID:42319213"    # Park 2026, Vet Med Sci, toceranib+propranolol+piroxicam: single presumptive-HSA case
@@ -117,8 +124,10 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
                      "none (no obtainable targeted agent reliably closes an HSA driver)", None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
                      "none (anti-angiogenic strategies are not a standard-effective closure; the "
-                     "eBAT EGF/uPAR angiotoxin failed to improve survival on intensification, "
-                     "PMID 32187827)", None),
+                     "eBAT EGF/uPAR angiotoxin gave a promising single-cycle phase I-II signal "
+                     "[6-mo survival 40->70%, PMID 28193671] that the prospective intensification "
+                     "follow-up FAILED to replicate, PMID 32187827 -- a non-confirmed signal, not a "
+                     "closure)", None),
         # Apoptosis: PARTIAL -- doxorubicin extends survival only modestly.
         RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
                      "doxorubicin clears some chemo-sensitive disease; benefit is modest and non-durable",
@@ -132,8 +141,9 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L5"], ClosureStatus.OPEN,
                      "none (dormant disseminated cells survive division-gated agents)", None),
         RouteClosure(_U["L6"], ClosureStatus.OPEN,
-                     "none (widespread haematogenous metastasis at diagnosis is not cleared; "
-                     "eBAT intensification failed, PMID 32187827; parthenolide is preclinical only, "
+                     "none (widespread haematogenous metastasis at diagnosis is not cleared; the "
+                     f"promising single-cycle eBAT signal [PMID {_EBAT1.split(':')[1]}] was not "
+                     "replicated on intensification, PMID 32187827; parthenolide is preclinical only, "
                      "PMID 38135509)", None),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,
                      "none (resistant subclones unaddressed)", None),
