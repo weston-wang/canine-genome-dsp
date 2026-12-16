@@ -38,6 +38,12 @@ Key grounded facts carried over (see that branch for the derivations):
 * Smallest anchored B-cell set that maximises the margin: doxorubicin + caninized
   anti-CD20 antibody + verdinexor (XPO1) (+0.101/day; TP53 closes on strict
   potency at only +0.009; the persister remains short by ~1.16x).
+* Rescue after first-line CHOP does not durably salvage the resistant-relapse tail:
+  in 187 dogs, short PFI during/after CHOP predicted lower rescue response and shorter
+  post-rescue PFI/survival with CCNU, L-asparaginase/prednisone or rabacfosadine (the
+  canine-licensed relapse agent); immunophenotype affected only rabacfosadine PFI
+  (Parker/Thamm 2024, JVIM, PMID 38961691). A measured negative: the heterogeneity/
+  relapse tail (L7) is open on real data, not branch inference alone.
 """
 
 from __future__ import annotations
@@ -73,6 +79,11 @@ _XPO1INV = "PMID:41285475"
 # T lymphocytes are VEN-sensitive (EC50 ~0.023 uM) but most non-indolent B-cell cancers
 # are RESISTANT (EC50 ~288 uM); BCL2 level does not predict it (Jegatheeson 2023, JVIM).
 _BH3 = "PMID:36433867"
+# Rescue-after-CHOP outcome in 187 dogs: short PFI during/after 1st-line CHOP predicts
+# lower rescue response and shorter PFI/survival with CCNU, LAP or rabacfosadine; early
+# progressors are not durably salvaged (Parker/Thamm 2024, JVIM) -- a measured negative
+# grounding the resistant-relapse tail (L7) rather than branch inference alone.
+_RESCUE = "PMID:38961691"
 
 CHOP_PROGRAM = "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)"
 CANDIDATE_PROGRAM = (
@@ -230,11 +241,17 @@ def chop_ledger() -> ClosureLedger:
             "bulk cleared; ~3% late drug-resistant tail at the bar",
             Claim(
                 "chop-late-tail",
-                "CHOP clears bulk disease but leaves a ~3% late drug-resistant tail (branch inference).",
-                Provenance(Grade.DERIVED, source=_BRANCH,
-                           note="late-tail fraction inferred from the grounded clock"),
+                "CHOP clears bulk disease but leaves a ~3% late drug-resistant tail (branch inference). "
+                "The resistant-relapse fraction is not durably salvaged: in 187 dogs, short PFI during/"
+                "after 1st-line CHOP predicted lower rescue response and shorter post-rescue PFI/survival "
+                "with CCNU, L-asparaginase/prednisone or rabacfosadine (immunophenotype affected only "
+                f"rabacfosadine PFI) (PMID {_RESCUE.split(':')[1]}) -- a measured negative corroborating "
+                "that the tail is open, not an inference alone.",
+                Provenance(Grade.DERIVED, source=_BRANCH + "+" + _RESCUE,
+                           note="late-tail fraction inferred from the grounded clock; rescue-failure "
+                                "measured in 187 dogs (early progressors not salvaged)"),
             ),
-            sites_open=("late-drug-resistant-tail",),
+            sites_open=("late-drug-resistant-tail", "early-CHOP-progressors-fail-rescue"),
         ),
         # L8 microenvironment: OPEN -- not addressed; unscoped in dogs.
         RouteClosure(
