@@ -158,8 +158,10 @@ def melanoma_ledger() -> ClosureLedger:
                      sites_open=("durable-survival-benefit-not-shown", "80%-non-responders",
                                  "non-tyrosinase/antigen-loss-clones")),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
-                     "none (no metabolic dependency targeted; metformin + 2-deoxyglucose metabolic "
-                     "co-inhibition reduced canine melanoma cell viability in vitro, PMID 40373651, "
-                     "but this is preclinical and untested in dogs)", None),
+                     "none (no metabolic dependency targeted; a triple metabolic-modulator combination "
+                     "-- metformin [OXPHOS] potentiated by both 2-deoxyglucose [hexokinase] and "
+                     "6-aminonicotinamide [G6PDH/pentose-phosphate] -- reduced canine melanoma cell "
+                     "viability and arrested the cell cycle in vitro, PMID 40373651, but this is "
+                     "preclinical cell-line work untested in dogs)", None),
     ]
     return ClosureLedger("canine oral malignant melanoma", MELANOMA_PROGRAM, tuple(c))
