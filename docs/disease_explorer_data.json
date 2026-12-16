@@ -3413,9 +3413,9 @@
      "axis": "target",
      "status": "PARTIAL",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "receptor-tyrosine-kinase inhibition (toceranib/masitinib) in differentiated subtypes",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-thyroid-RTKI+PMID:36583463",
+     "closing_mechanism": "receptor-tyrosine-kinase inhibition (toceranib) gives MEASURED clinical benefit",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:22236194+PMID:36583463",
      "sites_open": [
       "no-durable-canine-response-established",
       "medullary-subtype-in-vitro-non-response"

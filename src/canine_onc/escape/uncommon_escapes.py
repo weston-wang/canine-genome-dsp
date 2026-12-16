@@ -263,6 +263,7 @@ _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, 
 _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
 _OSCCRT = "PMID:41330080"  # Maeda 2026 -- accelerated fx RT gingival SCC, 93% response, PFS 222 d/OS 322 d
 _I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid carcinoma; SAA OR 10.28 (p=.02)
+_THYTOC = "PMID:22236194"  # London 2012 -- toceranib solid tumours; thyroid CB 12/15 (4 PR, 8 SD)
 _PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% clinical benefit, mPFS 112 d
 _PHEOSURG = "PMID:35141905"  # Enright 2022, Vet Surg -- 53 dogs, adrenalectomy MST 1169 d (3.2 y)
 _PHEOSURG2 = "PMID:37652746" # Piegols 2023, Vet Comp Oncol -- 302-dog multi-inst, survival 3.96 y; phenoxybenzamine no benefit
@@ -438,14 +439,20 @@ def _thyroid_carcinoma() -> ClosureLedger:
                    ("non-iodine-avid/poorly-differentiated-tumours", "bulky-metastatic-burden",
                     "durable-metastatic-control-not-shown")),
             "L2": (ClosureStatus.PARTIAL,
-                   "receptor-tyrosine-kinase inhibition (toceranib/masitinib) in differentiated subtypes",
-                   _consensus("thyroid-rtki",
-                              "RTKIs (toceranib/masitinib) show activity in canine (differentiated) thyroid "
-                              "carcinoma (consensus), but no durable response is established; in a "
-                              "patient-derived MEDULLARY thyroid organoid model toceranib had no effect on "
-                              "viability at achievable concentrations (PMID 36583463), so the medullary "
-                              "subtype is an explicit open site.",
-                              "consensus:ACVIM-thyroid-RTKI+" + _MTCORG),
+                   "receptor-tyrosine-kinase inhibition (toceranib) gives MEASURED clinical benefit",
+                   _measured("thyroid-rtki",
+                             "Toceranib gave MEASURED clinical benefit in 12/15 dogs with thyroid carcinoma "
+                             "(4 partial responses, 8 stable disease) in a multicentre solid-tumour cohort "
+                             "(PMID " + _THYTOC.split(':')[1] + "); the reported objective response rate is "
+                             "~25% with stable disease in a further 50-60% (PMID 22630170), and a phase I "
+                             "carboplatin+toceranib study saw responses across mixed histologies including "
+                             "thyroid (PMID 28799187). But no DURABLE response is established, and in a "
+                             "patient-derived MEDULLARY thyroid organoid model toceranib had no effect on "
+                             "viability at achievable concentrations (PMID 36583463), so the medullary "
+                             "subtype is an explicit open site.",
+                             _THYTOC + "+" + _MTCORG,
+                             "multicentre cohort (thyroid clinical benefit 12/15; 4 PR, 8 SD); differentiated "
+                             "subtype only; non-durable; medullary subtype shows in-vitro non-response"),
                    ("no-durable-canine-response-established", "medullary-subtype-in-vitro-non-response")),
         },
     )
