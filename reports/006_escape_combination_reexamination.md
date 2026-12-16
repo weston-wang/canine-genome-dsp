@@ -111,6 +111,16 @@ the RT standard, so nasal L2 stays OPEN.
   tumours (100× plasma HCQ) with ORR 93.3%, but PFI (~5 mo) was only **comparable**
   to single-agent doxorubicin (Barnard 2014, PMID 24991836). Target engaged, no
   durability gain → tested-but-unclosed.
+- **Pan-cancer L5 (persister/dormancy) — ferroptosis probe:** drug-tolerant persisters
+  are selectively ferroptosis-vulnerable (GPX4-dependent), making ferroptosis induction
+  the mechanistically-correct creative fix for the dormancy route that is OPEN in nearly
+  every disease here. The end-2026 canine ferroptosis literature does **not** supply a
+  clinical closure: the most recent work (FePt-nanoparticle ferroptosis radiosensitizer,
+  PMID 42494419) is a human-TNBC/mouse study with only a small comparative canine
+  liver-tumour transarterial-embolization adjunct (regression/stabilization + immune
+  infiltration, no survival endpoint) — preclinical, not persister-targeted, and not a
+  spontaneous-tumour outcome study. No canine persister-targeting clinical data exists;
+  L5 stays OPEN across all diseases on absence of clinical evidence (a true gap, named).
 - **Lymphoma L2 (CD20 antigen loss):** the obvious creative fix — a first-in-canine
   anti-CD20 CAR-T — **failed clinically**, driving CD20-negative lymphoma outgrowth
   (the exact escape) and failing to persist or deplete B cells (Goodman/Mason 2026,
