@@ -125,7 +125,7 @@
      "axis": "phenotypic",
      "status": "OPEN",
      "mechanism": "Dormant micrometastatic cells survive division-gated cytotoxics.",
-     "closing_mechanism": "none (dormant micrometastatic cells survive division-gated agents)",
+     "closing_mechanism": "none (dormant micrometastatic cells survive division-gated agents; a subset of canine OSA lines is autophagy-dependent and HCQ-sensitive in vitro, PMID 37724007, but this is preclinical and untested in dogs)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -1048,7 +1048,7 @@
      "axis": "metabolic",
      "status": "OPEN",
      "mechanism": "No metabolic dependency is targeted by this program.",
-     "closing_mechanism": "none (no metabolic dependency targeted)",
+     "closing_mechanism": "none (no metabolic dependency targeted; metformin + 2-deoxyglucose metabolic co-inhibition reduced canine melanoma cell viability in vitro, PMID 40373651, but this is preclinical and untested in dogs)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

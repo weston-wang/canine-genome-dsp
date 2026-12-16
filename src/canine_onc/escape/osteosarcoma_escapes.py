@@ -157,7 +157,9 @@ def osteosarcoma_ledger() -> ClosureLedger:
                            tags=("often_misreported",)),
                      sites_open=("chemoresistant-and-metastatic-clones",)),
         RouteClosure(_U["L5"], ClosureStatus.OPEN,
-                     "none (dormant micrometastatic cells survive division-gated agents)", None),
+                     "none (dormant micrometastatic cells survive division-gated agents; a subset of "
+                     "canine OSA lines is autophagy-dependent and HCQ-sensitive in vitro, PMID 37724007, "
+                     "but this is preclinical and untested in dogs)", None),
         # The defining escape: pulmonary micrometastasis at diagnosis, never closed.
         RouteClosure(_U["L6"], ClosureStatus.OPEN,
                      "none (pulmonary micrometastases present at diagnosis are not eradicated; "

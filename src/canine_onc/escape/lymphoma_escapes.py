@@ -196,9 +196,17 @@ def chop_ledger() -> ClosureLedger:
             sites_open=("TP53-null-founder-subclones",),
         ),
         # L5 persister: OPEN -- division-gated cytotoxics miss non-dividing persisters.
+        # Actively TESTED creatively: pharmacologic autophagy inhibition (the canonical
+        # persister-survival mechanism) with hydroxychloroquine + doxorubicin in a 30-dog
+        # canine phase I trial achieved PD-confirmed autophagy blockade in tumours (100x
+        # plasma HCQ) and ORR 93.3%, but PFI (~5 mo) was only COMPARABLE to single-agent
+        # doxorubicin (Barnard 2014, Autophagy, PMID 24991836) -- target engaged, no
+        # durability gain, so the persister route is tested-but-unclosed, not merely assumed.
         RouteClosure(
             _U["L5"], ClosureStatus.OPEN,
-            "none (division-gated cytotoxics do not kill the non-dividing persister pool)",
+            "none (division-gated cytotoxics miss the non-dividing pool; autophagy inhibition "
+            "with hydroxychloroquine+doxorubicin was pharmacodynamically achieved in canine "
+            "lymphoma but did not improve PFI over doxorubicin, PMID 24991836)",
             None,
         ),
         # L6 CNS sanctuary: OPEN -- CHOP does not reliably penetrate the CNS.
