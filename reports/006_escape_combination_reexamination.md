@@ -197,6 +197,14 @@ high-grade/metastatic sites stay OPEN.
   endpoint** and **no observed day-7 target engagement** (Takada 2024, PMID 38889903).
   The mechanistically-correct agent for the HS driver thus stays a named candidate; L2
   stays OPEN — now on MEASURED phase-I-without-efficacy, not absence of evidence.
+- **Leukemia L4 (apoptosis, aggressive-BCLL site) — venetoclax:** the canonical
+  human-CLL apoptosis fix, BCL-2 inhibition with the BH3 mimetic venetoclax, was
+  tested on primary canine hematological-cancer cells and does **not** address the
+  open aggressive fraction even in vitro: neoplastic T lymphocytes were sensitive
+  (EC50 ~0.023 µM) but most non-indolent B-cell cancers were **resistant** (EC50
+  ~288 µM), with BCL2 level non-predictive (Jegatheeson 2023, PMID 36433867). In
+  vitro, uncontrolled — a mechanistic negative for the aggressive-BCLL site and a
+  T-cell candidate, not a closure. L4 stays PARTIAL; open sites unchanged.
 - **OSA L5 / melanoma L10:** autophagy-dependence/HCQ-sensitivity in a subset of
   canine OSA lines (PMID 37724007); metformin + 2-deoxyglucose metabolic co-inhibition
   in canine melanoma lines (PMID 40373651) — both preclinical.

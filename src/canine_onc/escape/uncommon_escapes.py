@@ -273,6 +273,7 @@ _PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% c
 _PHEOSURG = "PMID:35141905"  # Enright 2022, Vet Surg -- 53 dogs, adrenalectomy MST 1169 d (3.2 y)
 _PHEOSURG2 = "PMID:37652746" # Piegols 2023, Vet Comp Oncol -- 302-dog multi-inst, survival 3.96 y; phenoxybenzamine no benefit
 _OLAP = "PMID:40616061"    # Pasaol 2025 -- olaparib (PARP) single-agent + DOX-sensitiser in canine leukaemia/lymphoma lines (in-vitro)
+_VEN = "PMID:36433867"     # Jegatheeson 2023 -- BH3 mimetics (venetoclax/navitoclax) in primary canine haem cancers (in-vitro): T-cell sensitive, non-indolent B-cell resistant
 _MMSALV = "PMID:40867733"  # Jang 2025 -- refractory canine MM: verdinexor longest remission, bortezomib+dex active (N=1, non-durable)
 _HCCSBRT = "PMID:42002308" # Newberry 2026 -- SBRT in 12 HCC dogs, MST 301 d but grade 4-5 hepatotoxicity
 _HCCTKI = "PMID:38840628"  # Lee 2024 -- canine HCC lines toceranib>sorafenib sensitivity (in-vitro/xenograft)
@@ -325,7 +326,14 @@ def _leukemia() -> ClosureLedger:
                              "fraction -- the PARP inhibitor olaparib -- showed single-agent activity and "
                              "doxorubicin chemosensitisation in canine leukaemia lines (CLB70, GL-1) with "
                              f"DDR-mutation-dependent sensitivity (PMID {_OLAP.split(':')[1]}), but this is "
-                             "in-vitro only and does not close the route.",
+                             "in-vitro only and does not close the route. The canonical human-CLL apoptosis "
+                             "fix -- BCL-2 inhibition with the BH3 mimetic venetoclax -- was tested on primary "
+                             "canine haematological-cancer cells and, importantly, does NOT address the open "
+                             "aggressive fraction even in vitro: neoplastic T lymphocytes were venetoclax-"
+                             "sensitive (EC50 ~0.023 uM) but most non-indolent B-cell cancers were resistant "
+                             "(EC50 ~288 uM), and BCL2 protein level did not predict sensitivity (PMID "
+                             f"{_VEN.split(':')[1]}) -- in-vitro, uncontrolled, and a mechanistic negative for "
+                             "the aggressive-BCLL site rather than a fix.",
                              _BCLL, "measured 121-dog BCLL MST 300 d; aggressive Boxer/high-Ki67/high-count "
                                     "fraction and acute leukaemias remain open"),
                    ("aggressive-BCLL-(Boxer/high-Ki67/high-count)", "acute-lymphoid/myeloid-leukaemia",
