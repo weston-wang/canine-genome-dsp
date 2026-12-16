@@ -35,11 +35,15 @@ Latest-research check (2026, PubMed-verified):
   closure -- the radiation+gilvetmab combination study found 72% progression at a
   median PFI of 116 d and explicitly "did not provide durable tumour control"
   (Martin et al. 2026, Vet Comp Oncol, PMID 42680555).
-* Tigilanol tiglate (Stelfonta) is a registered intratumoral agent for
-  non-metastatic cutaneous MCT -- effective for LOCAL control only (and carrying
-  rare severe local complications; Kitson et al. 2026, Front Vet Sci, PMID
-  42078853). Local control does not close any systemic escape route, so it does
-  not change the conjunction; it is noted, not credited as a route closure.
+* Tigilanol tiglate (Stelfonta), a PKC-modulating registered intratumoral agent for
+  non-metastatic cutaneous MCT, is effective for LOCAL control only: a 149-dog
+  multicentre series reported a 75% complete response at 1 month after a single
+  dose, durable at 1 year in 64% (Musser et al. 2024, JVIM, PMID 39417411), but it
+  can carry rare severe local complications (limb amputation case, Kitson et al.
+  2026, Front Vet Sci, PMID 42078853). Durable LOCAL control of an already
+  surgically curable non-metastatic tumour does not close any SYSTEMIC escape route
+  (metastasis, KIT-independent resistance), so it does not change the conjunction;
+  it is noted, not credited as a route closure.
 """
 
 from __future__ import annotations
