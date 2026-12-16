@@ -28,6 +28,14 @@ Latest-research check (2026, PubMed-verified):
 * SET oncoprotein is highly expressed in canine mammary carcinoma by IHC and is
   proposed as a future target (Ribeiro et al. 2026, J Comp Pathol, PMID 42308593):
   a biomarker observation only, with no therapy -- not a route closure.
+* Immune route (L9) re-examined and left OPEN on absent canine outcome, not for want
+  of looking: a 2025 narrative review finds the evaluation of immune checkpoints
+  (PD-1/PD-L1, PD-L2, CTLA-4) in canine mammary tumours "still very incipient" --
+  expression/prognostic associations only, with NO obtainable checkpoint-inhibitor
+  outcome study in canine mammary carcinoma (Monteiro et al. 2025, Crit Rev Oncol
+  Hematol, PMID 41033595). So L9 stays OPEN because no canine ICI effector is
+  established, not because the route is unexamined -- and no human breast-cancer ICI
+  data is transferred in to stand for the missing canine evidence (invariant 2).
 
 Creative combination re-examination of the metastatic-seeding route (L6). Adjuvant
 chemotherapy has no proven survival benefit in dogs, so L6 was OPEN. A *different*,
