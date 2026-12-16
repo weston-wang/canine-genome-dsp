@@ -108,14 +108,25 @@ is unchanged at 9; PARTIALs increased by 6. Every verdict stays OPEN.
 
 After the re-examination, the OPEN routes that remain cluster in L3 (bypass), L5
 (persister/dormancy), L7 (clonal heterogeneity) and L10 (metabolic). These are not
-open for want of looking: they have now been *tested* with the best obtainable
-canine evidence — a 324-dog RCT (sirolimus) and a 30-dog pharmacodynamic trial
-(HCQ) are the exemplars — and the real data shows target engagement without durable
-closure, or preclinical-only candidates. The platform records each route as a
-measured PARTIAL, a measured negative, or a named preclinical candidate, rather than
-as silence. The campaign therefore strengthens, with evidence, the program's central
-honest claim: the durable-response conjunction for these cancers is **OPEN**, and no
-route has been forced closed.
+open for want of looking: they fall into two honest classes.
+
+1. **Tested, target engaged, no durable closure** — a 324-dog RCT (sirolimus,
+   L3/L10) and a 30-dog pharmacodynamic trial (HCQ autophagy blockade, L5) are the
+   exemplars: the obvious creative combination was run and the real data shows
+   engagement without durability.
+2. **No obtainable canine therapy exists yet** — for the senescence/persister (L5),
+   clonal-heterogeneity (L7) and metabolic (L10) routes, the mechanistically obvious
+   fixes (senolytics such as dasatinib+quercetin, HDAC/epigenetic priming, glutaminase/
+   glycolysis inhibition) have **no canine clinical efficacy data at all** — they are
+   preclinical concepts in dogs. The route is OPEN because the evidence genuinely is
+   not there, which the platform records as such rather than papering over with a
+   human-data transfer (invariant 2).
+
+The platform records each route as a measured PARTIAL, a measured negative, or a
+named preclinical/absent-evidence candidate, rather than as silence. The campaign
+therefore strengthens, with evidence, the program's central honest claim: the
+durable-response conjunction for these cancers is **OPEN**, and no route has been
+forced closed.
 
 ## Reproduce
 
