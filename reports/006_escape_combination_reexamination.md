@@ -169,6 +169,13 @@ the RT standard, so nasal L2 stays OPEN.
   single-arm subset vs a HISTORICAL comparator (invariant 6); controlled endpoints are
   feasibility/pain/immunomodulation, not a concurrent-controlled survival gain. No OSA
   route grade changes.
+- **Histiocytic sarcoma L2 (MAPK/PI3K driver) — trametinib:** MAPK is the key HS
+  oncogenic pathway and the MEK1/2 inhibitor trametinib is the on-target agent. A
+  phase I 3+3 dose-escalation trial in 18 (mixed-cancer, not HS-specific) dogs set an
+  MTD/RP2D of 0.5 mg/m²/day PO with acceptable safety, but carried **no efficacy
+  endpoint** and **no observed day-7 target engagement** (Takada 2024, PMID 38889903).
+  The mechanistically-correct agent for the HS driver thus stays a named candidate; L2
+  stays OPEN — now on MEASURED phase-I-without-efficacy, not absence of evidence.
 - **OSA L5 / melanoma L10:** autophagy-dependence/HCQ-sensitivity in a subset of
   canine OSA lines (PMID 37724007); metformin + 2-deoxyglucose metabolic co-inhibition
   in canine melanoma lines (PMID 40373651) — both preclinical.

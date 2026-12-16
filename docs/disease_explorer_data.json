@@ -2192,7 +2192,7 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "Activating MAPK/PI3K lesions with no obtainable, canine-corroborated targeted agent.",
-     "closing_mechanism": "none (no obtainable canine-corroborated MAPK/PI3K-directed agent closes the driver)",
+     "closing_mechanism": "none: the on-target MEK inhibitor trametinib has only a phase-I canine dose/safety result (PMID 38889903) with no efficacy endpoint and no day-7 target engagement -- a named candidate, not a canine-corroborated closure of the MAPK/PI3K driver",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []

@@ -31,6 +31,16 @@ cytotoxic but does not change the OPEN verdict:
   resection plus low-dose CCNU (single case; Hidari et al. 2025, J Am Anim Hosp
   Assoc, PMID 39761568). Encouraging for resectable solitary CNS disease, but a
   single case does not close the disseminated CNS sanctuary (L6), which stays OPEN.
+* Driver-target route (L2), mechanistically-correct creative probe -- MEK inhibition:
+  MAPK is the key oncogenic pathway in canine HS, and trametinib (MEK1/2 inhibitor)
+  is the on-target agent. A phase I 3+3 dose-escalation trial in 18 dogs with cancer
+  established a maximum tolerated / recommended phase II dose (0.5 mg/m2/day PO) and
+  acceptable safety (Takada et al. 2024, Vet Comp Oncol, PMID 38889903). This keeps
+  L2 OPEN, not closed, and does so on MEASURED phase-I data rather than absence of
+  evidence: the trial carried NO efficacy endpoint, the cohort was mixed (not HS-
+  specific), and target engagement was NOT observed in day-0/day-7 biospecimens. The
+  on-target agent for the HS driver therefore remains a named candidate whose
+  anti-tumour efficacy and even pathway engagement are unproven in dogs.
 """
 
 from __future__ import annotations
@@ -45,6 +55,7 @@ HS_PROGRAM = "lomustine (CCNU)-based chemotherapy (best obtainable program)"
 _BRANCH = "branch:canine-hs-analysis-graft (HS escape-closure method reference; cited, not reproduced)"
 _CCNU = "PMID:17338159"  # Skorupski 2007, JVIM, CCNU for canine HS: ORR 46%, MST 106 d
 _VNB = "PMID:40260858"  # Vigevani 2025, Vet Comp Oncol, vinorelbine rescue in HS: ORR 38.9%, mPFS 49 d
+_TRAM = "PMID:38889903"  # Takada 2024, Vet Comp Oncol, trametinib phase I (18 dogs): MTD/RP2D, no efficacy endpoint, no day-7 target engagement
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "ABCB1/ABCG2 drug efflux",
@@ -88,7 +99,10 @@ def histiocytic_sarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L1"], ClosureStatus.OPEN,
                      "none (ABCB1/ABCG2 over-expression lowers exposure; MDR not addressed)", None),
         RouteClosure(_U["L2"], ClosureStatus.OPEN,
-                     "none (no obtainable canine-corroborated MAPK/PI3K-directed agent closes the driver)", None),
+                     "none: the on-target MEK inhibitor trametinib has only a phase-I canine dose/safety "
+                     f"result (PMID {_TRAM.split(':')[1]}) with no efficacy endpoint and no day-7 target "
+                     "engagement -- a named candidate, not a canine-corroborated closure of the MAPK/PI3K driver",
+                     None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
                      "none (pathway reactivation / parallel bypass not closed with obtainable agents)", None),
         # Apoptosis: MEASURED PARTIAL -- two measured-but-modest cytotoxics, neither durable.
