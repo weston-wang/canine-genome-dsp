@@ -1157,11 +1157,12 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Residual disease and the angiogenic stroma at the surgical bed drive local recurrence; wide excision +/- radiotherapy controls this local microenvironment.",
-     "closing_mechanism": "wide excision +/- adjuvant radiotherapy achieves durable local control of the tumour bed",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-STS/VetSurg",
+     "closing_mechanism": "wide excision +/- adjuvant radiotherapy controls the tumour bed; for incompletely excised STS, adjuvant electrochemotherapy measurably beats surgery alone",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:42421602",
      "sites_open": [
-      "high-grade-grade-III-distant-metastasis"
+      "high-grade-grade-III-distant-metastasis",
+      "one-third-still-recur-after-adjuvant-ECT"
      ]
     },
     {
@@ -1211,7 +1212,8 @@
    ],
    "partial_sites": {
     "L6": [
-     "high-grade-grade-III-distant-metastasis"
+     "high-grade-grade-III-distant-metastasis",
+     "one-third-still-recur-after-adjuvant-ECT"
     ]
    },
    "taxonomy_complete": true,

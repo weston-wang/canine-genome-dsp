@@ -624,12 +624,20 @@ def test_uncommon_tier_consensus_closures_never_fabricate_measurements():
 
 def test_surgical_common_cancers_are_open_with_local_control_partial():
     """Mammary and STS are surgical-local-control diseases: OPEN overall, with a
-    single consensus-grounded (DERIVED) local-control PARTIAL and no CLOSED route."""
+    single local-control PARTIAL and no CLOSED route.
+
+    Mammary's local PARTIAL stays consensus-grounded (DERIVED). STS's local PARTIAL
+    is MEASURED: a controlled canine cohort (PMID 42421602) shows adjuvant
+    electrochemotherapy beats surgery alone for incompletely excised STS -- real
+    data above the surgical standard, so the grade is MEASURED, not DERIVED. The
+    route stays PARTIAL (a third still recur; distant metastasis untouched)."""
     from canine_onc.escape import mammary_ledger, soft_tissue_sarcoma_ledger
 
-    for led, partial_tag in ((mammary_ledger(), "L8"), (soft_tissue_sarcoma_ledger(), "L6")):
+    expected_grade = {"mammary": "DERIVED", "sts": "MEASURED"}
+    cases = (("mammary", mammary_ledger(), "L8"), ("sts", soft_tissue_sarcoma_ledger(), "L6"))
+    for key, led, partial_tag in cases:
         assert not led.is_closed()
         routes = {r["tag"]: r for r in led.conjunction()["routes"]}
         assert routes[partial_tag]["status"] == "PARTIAL"
-        assert routes[partial_tag]["evidence_grade"] == "DERIVED"
+        assert routes[partial_tag]["evidence_grade"] == expected_grade[key]
         assert all(r["status"] != "CLOSED" for r in routes.values())

@@ -17,15 +17,23 @@ hopeless than the aggressive systemic cancers. No route is graded on fabricated
 data; all closures cite consensus, not invented measurements.
 
 Latest-research check (2024-2026, PubMed-verified): the recent canine STS
-literature is dominated by LOCAL-control case reports, reinforcing that STS is a
+literature is dominated by LOCAL-control reports, reinforcing that STS is a
 local-control disease and that the high-grade distant-metastatic route (L8) has no
-new closure. Emerging local adjuncts are case-level only: interstitial yttrium-90
-phosphate hydrogel (IsoPet) after marginal excision -- a single case whose authors
-state efficacy cannot be established without a comparator (Isai et al. 2026,
-Animals, PMID 43027183); and intraoperative electrochemotherapy with bleomycin for
+new closure. The local route (L6) gains its first CONTROLLED canine evidence for an
+adjuvant that beats surgery alone: in 43 dogs with incompletely excised low/
+intermediate-grade cutaneous/subcutaneous STS, adjuvant bleomycin electrochemotherapy
+(ECT) after surgery cut local recurrence from 68.2% (surgery alone, n=22) to 33.3%
+(surgery+ECT, n=21) and prolonged time-to-recurrence (median not reached vs 534 d,
+p=0.044), well tolerated (Ramos et al. 2026, Vet Comp Oncol, PMID 42421602). This
+UPGRADES the L6 local adjunct from anecdotal to MEASURED for the incomplete-margin
+subset -- but it strengthens the existing PARTIAL rather than closing L6: a third of
+dogs still recur, and distant metastasis is untouched. Other local adjuncts remain
+case-level: interstitial yttrium-90 phosphate hydrogel (IsoPet) after marginal
+excision -- a single case whose authors state efficacy cannot be established without
+a comparator (Isai et al. 2026, Animals, PMID 43027183); and intraoperative ECT for
 an infiltrative vesical rhabdomyosarcoma -- a single case with recurrence at 183 d
-(Holliday et al. 2026, Top Companion Anim Med, PMID 43020466). Both target local
-control (L6), neither closes distant metastasis; the evidence is anecdotal.
+(Holliday et al. 2026, Top Companion Anim Med, PMID 43020466). None closes distant
+metastasis (L8), which stays OPEN.
 
 The adjuvant-systemic route (L4) gains a MEASURED NEGATIVE: in a 115-dog
 multi-institutional retrospective of splenic stromal sarcomas, adjuvant
@@ -48,6 +56,7 @@ __all__ = ["ESCAPE_UNIVERSE", "STS_PROGRAM", "soft_tissue_sarcoma_ledger"]
 STS_PROGRAM = "wide surgical excision +/- adjuvant radiotherapy (local-control standard)"
 
 _ACVIM = "consensus:ACVIM-STS/VetSurg"
+_ECT = "PMID:42421602"  # Ramos 2026, Vet Comp Oncol -- controlled: surgery+adjuvant ECT vs surgery alone
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux", "Efflux limits any cytotoxic arm.",
@@ -87,17 +96,28 @@ def soft_tissue_sarcoma_ledger() -> ClosureLedger:
                      "stromal sarcoma study: neither doxorubicin nor metronomic improved survival, "
                      "PMID 41139476)", None),
         RouteClosure(_U["L5"], ClosureStatus.OPEN, "none (dormant cells unaddressed)", None),
-        # Local tumour bed: PARTIAL -- wide excision +/- RT gives durable local control (consensus).
+        # Local tumour bed: PARTIAL -- wide excision +/- RT (consensus), and for the hard
+        # incomplete-margin subset adjuvant ECT now beats surgery alone in a CONTROLLED cohort.
         RouteClosure(_U["L6"], ClosureStatus.PARTIAL,
-                     "wide excision +/- adjuvant radiotherapy achieves durable local control of the tumour bed",
+                     "wide excision +/- adjuvant radiotherapy controls the tumour bed; for incompletely "
+                     "excised STS, adjuvant electrochemotherapy measurably beats surgery alone",
                      Claim("sts-local-control",
                            "Wide/complete surgical excision, with adjuvant radiotherapy for incomplete "
                            "margins, achieves durable control of the local tumour bed in canine STS "
                            "(consensus); low-/intermediate-grade STS has a low metastatic rate, so this "
-                           "subset is often cured by local therapy alone.",
-                           Provenance(Grade.DERIVED, source=_ACVIM,
-                                      note="local control; does not address high-grade distant metastasis")),
-                     sites_open=("high-grade-grade-III-distant-metastasis",)),
+                           "subset is often cured by local therapy alone. For the harder incompletely "
+                           "excised subset a controlled cohort now gives MEASURED benefit over the "
+                           "surgery-alone standard: adjuvant bleomycin electrochemotherapy cut local "
+                           "recurrence from 68.2% to 33.3% and prolonged time-to-recurrence (median not "
+                           "reached vs 534 d, p=0.044) in 43 dogs with low/intermediate-grade STS "
+                           "(PMID " + _ECT.split(':')[1] + "). Local control is improved, not made "
+                           "absolute (a third still recur), and distant metastasis is untouched.",
+                           Provenance(Grade.MEASURED, source=_ECT,
+                                      note="controlled cohort (n=22 surgery vs n=21 surgery+ECT); measured "
+                                      "local-control benefit over the surgical standard for incomplete "
+                                      "margins; does not address high-grade distant metastasis")),
+                     sites_open=("high-grade-grade-III-distant-metastasis",
+                                 "one-third-still-recur-after-adjuvant-ECT")),
         RouteClosure(_U["L7"], ClosureStatus.OPEN, "none (aggressive grade-III subclones unaddressed)", None),
         RouteClosure(_U["L8"], ClosureStatus.OPEN,
                      "none (grade-III distant metastasis is not closed by local therapy; the 2024-2026 "
