@@ -26,6 +26,16 @@ Animals, PMID 43027183); and intraoperative electrochemotherapy with bleomycin f
 an infiltrative vesical rhabdomyosarcoma -- a single case with recurrence at 183 d
 (Holliday et al. 2026, Top Companion Anim Med, PMID 43020466). Both target local
 control (L6), neither closes distant metastasis; the evidence is anecdotal.
+
+The adjuvant-systemic route (L4) gains a MEASURED NEGATIVE: in a 115-dog
+multi-institutional retrospective of splenic stromal sarcomas, adjuvant
+chemotherapy after splenectomy -- whether doxorubicin-based OR low-dose
+metronomic -- did NOT improve survival (median 8.4 mo overall); only mitotic
+count (>=9/10 hpf, HR 2.27) and metastasis at diagnosis (HR 2.19) were
+prognostic (Morey et al. 2026, Aust Vet J, PMID 41139476). This upgrades the L4
+annotation from "adjuvant chemo unproven" (absence of evidence) to a measured
+negative (evidence of absence), consistent with the chemoresistant biology; the
+route stays OPEN on that negative, not on a gap.
 """
 
 from __future__ import annotations
@@ -73,7 +83,9 @@ def soft_tissue_sarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L2"], ClosureStatus.OPEN, "none (no actionable canine driver target)", None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN, "none (bypass signalling not targeted)", None),
         RouteClosure(_U["L4"], ClosureStatus.OPEN,
-                     "none (STS chemoresistant; adjuvant chemo benefit unproven)", None),
+                     "none (STS chemoresistant; adjuvant chemo MEASURED not to help -- 115-dog splenic "
+                     "stromal sarcoma study: neither doxorubicin nor metronomic improved survival, "
+                     "PMID 41139476)", None),
         RouteClosure(_U["L5"], ClosureStatus.OPEN, "none (dormant cells unaddressed)", None),
         # Local tumour bed: PARTIAL -- wide excision +/- RT gives durable local control (consensus).
         RouteClosure(_U["L6"], ClosureStatus.PARTIAL,

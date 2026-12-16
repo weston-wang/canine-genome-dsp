@@ -91,6 +91,12 @@ glioma is non-durable; pulmonary nodal/metastatic disease is unaddressed.
   cohort (Louie 2026, PMID 41960352). Metronomic chemotherapy tripled the PFI over MTD
   (168 vs 52 d) and beat no treatment in unresectable disease, but is non-durable, so
   the systemic/metastatic route stays OPEN on a measured post-surgical negative.
+- **Soft-tissue sarcoma L4 (adjuvant systemic control):** a 115-dog multi-institutional
+  study of splenic stromal sarcomas found adjuvant chemotherapy after splenectomy —
+  **doxorubicin-based or low-dose metronomic** — did **not** improve survival (median
+  8.4 mo; only mitotic count HR 2.27 and metastasis-at-diagnosis HR 2.19 were prognostic;
+  Morey 2026, PMID 41139476). Upgrades the STS L4 annotation from "unproven" (absence of
+  evidence) to a measured negative (evidence of absence); OPEN on the negative, not a gap.
 
 ## 4. Named creative candidates documented (preclinical / case-level — route stays OPEN)
 

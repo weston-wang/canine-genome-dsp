@@ -1135,7 +1135,7 @@
      "axis": "apoptosis",
      "status": "OPEN",
      "mechanism": "STS is relatively chemoresistant; adjuvant chemo benefit unproven.",
-     "closing_mechanism": "none (STS chemoresistant; adjuvant chemo benefit unproven)",
+     "closing_mechanism": "none (STS chemoresistant; adjuvant chemo MEASURED not to help -- 115-dog splenic stromal sarcoma study: neither doxorubicin nor metronomic improved survival, PMID 41139476)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
