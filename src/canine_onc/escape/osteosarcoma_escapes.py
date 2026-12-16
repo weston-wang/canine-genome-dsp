@@ -53,6 +53,15 @@ of care, and NOT closing the metastatic route). The key 2025 finding is a
 * Palliative radiation + HER2-Listeria pilot benefited only 5/15 dogs (Mason et al.
   2026, Mol Ther Oncol, PMID 42291138); T-DM1 is preclinical only (4/4 lines HER2+,
   xenograft apoptosis; Sakai et al. 2025, J Vet Med Sci, PMID 40128930).
+* Autologous cancer-cell vaccine + ex-vivo-activated adoptive T-cell transfer + IL-2
+  (chemotherapy-free), 14 dogs post-amputation: median disease-free interval 213 d,
+  median survival 415 d, with 5 dogs > 730 d and one spontaneous regression of
+  cutaneous metastasis (Flesner et al. 2020, JVIM, PMID 32649801). A real prospective
+  cellular-immunotherapy survival signal engaging the immune route, but the trial is
+  SINGLE-ARM against historical amputation controls -- it is not a concurrent-controlled
+  comparison and does not demonstrate benefit over the chemotherapy standard, so it
+  corroborates that OSA immunity is engageable without itself meeting the
+  controlled-comparison bar; most dogs still relapse. It does not change L9's grade.
 
 Creative combination that DOES clear the bar for a partial (a different immune
 mechanism -- systemic oncolytic virotherapy rather than a peptide/bacterial vaccine
@@ -138,6 +147,7 @@ _LOSTOC = "PMID:34580111"  # Regan 2022, Clin Cancer Res, losartan+toceranib lun
 _LOSTOC_CASE = "PMID:41772701"  # Kwak 2026, Ir Vet J, losartan+toceranib+carboplatin: dramatic but transient
 _SIRO = "PMID:33753454"    # LeBlanc 2021, Clin Cancer Res, 324-dog RCT adjuvant sirolimus: no DFI/OS benefit
 _VSV = "PMID:37965295"     # Makielski 2023, Mol Ther Oncolytics, neoadjuvant systemic VSV-IFNb-NIS: ~35% long-term tail
+_ELIAS = "PMID:32649801"   # Flesner 2020, JVIM, autologous vaccine + ACT + IL-2, 14 dogs: MST 415 d (single-arm vs historical)
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
