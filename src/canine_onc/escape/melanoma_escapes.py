@@ -33,6 +33,24 @@ mechanism-grounded effector beyond Oncept, but it still does not close:
   distant progression-free intervals or survival (only T-stage stayed significant;
   Gualtieri et al. 2025, Vet Comp Oncol, 100 dogs, PMID 40677085) -- the distant
   reservoir (L6) is not closed by widening the local field.
+
+Creative intratumoral/innate-immune modalities tried (mechanism engaged, efficacy
+NOT yet shown above standard -- these do NOT raise L9 past its gilvetmab PARTIAL;
+recorded as first-class candidates, not closures):
+
+* Intratumoral cowpea-mosaic-virus (CPMV) virus-like particles, a TLR-agonist plant
+  nanoparticle, in 4 refractory canine oral tumors (incl. melanoma): only a mild
+  initial response with LOCAL PROGRESSION IN ALL dogs, though tumour T-cell
+  infiltration rose and pro-tumoral IL-8/CXCL1 fell (Delgado-Bonet et al. 2025, Mol
+  Pharm, PMID 40226939). A 9-dog CPMV/calreticulin-nanoparticle pilot gave only SD
+  with occasional PR and the authors explicitly call for larger trials with OS
+  endpoints (Singh et al. 2025, Front Immunol, PMID 40386779). Mechanism engaged,
+  efficacy-above-standard unproven.
+* A systemic STING agonist (GSK856, IV) in 19 dogs with solid tumours (9 oral
+  melanoma) was a pharmacodynamic/safety study only: robust interferon-stimulated-
+  gene induction and tolerated dosing, no efficacy endpoint (dogs went to surgery)
+  (Lenz et al. 2025, J Immunother Cancer, PMID 41381219). On-target innate priming
+  without demonstrated clinical benefit.
 """
 
 from __future__ import annotations
