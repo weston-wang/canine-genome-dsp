@@ -481,11 +481,12 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Ovarian-hormone-driven promotion; ovariohysterectomy/early excision reduce risk.",
-     "closing_mechanism": "ovariohysterectomy / early excision reduce hormone-driven risk",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-mammary",
+     "closing_mechanism": "ovariohysterectomy at excision (randomized): cuts new-tumour risk and benefits a hormone-defined subset of established carcinomas, not the whole",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:23701181+PMID:26687731",
      "sites_open": [
-      "established-high-grade-and-metastatic-disease"
+      "established-carcinoma-outside-the-high-E2/grade-2-subset",
+      "high-grade-and-metastatic-disease"
      ]
     },
     {
@@ -523,7 +524,8 @@
      "durable-control-not-shown"
     ],
     "L8": [
-     "established-high-grade-and-metastatic-disease"
+     "established-carcinoma-outside-the-high-E2/grade-2-subset",
+     "high-grade-and-metastatic-disease"
     ]
    },
    "taxonomy_complete": true,

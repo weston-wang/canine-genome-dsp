@@ -13,6 +13,12 @@ survival benefit in dogs, and there is no established canine endocrine/HER2-targ
 therapy (tamoxifen carries unacceptable toxicity in dogs). These are deliberately
 labelled consensus, not experimental, and no route is graded on fabricated data.
 
+The hormonal axis (L8), however, is anchored on randomized data rather than consensus
+(see below): two RCTs MEASURE exactly what ovariohysterectomy at excision does and does
+not do -- it cuts new-tumour risk and helps a hormone-defined subset, but gives no
+overall survival benefit for established carcinoma. That is a stronger, more honest
+statement than a bare consensus label, and it keeps L8 PARTIAL (not a closure).
+
 Latest-research check (2026, PubMed-verified):
 
 * Lapatinib (HER2/EGFR dual TKI), off-label in metastatic canine mammary carcinoma:
@@ -68,6 +74,8 @@ MAMMARY_PROGRAM = "mastectomy +/- ovariohysterectomy (surgical standard; chemo b
 _ACVIM = "consensus:ACVIM-mammary"
 _LAPAT = "PMID:43118148"  # Kim 2026, JVIM, lapatinib in metastatic canine mammary carcinoma (retrospective)
 _DDAVP = "PMID:21164169"  # Hermo 2011, JAAHA, RCT perioperative desmopressin: DFS P<0.001, OS P<0.01 (gr 2/3)
+_OHE_NMT = "PMID:23701181"  # Kristiansen 2013, JVIM, RCT n=84 benign: OHE cut new-tumour risk ~50% (HR 0.47, p=.022); survival NS
+_OHE_CA = "PMID:26687731"   # Kristiansen 2016, JVIM, RCT n=60 carcinoma: no overall benefit (HR 0.64 p=.18); subgroup high-E2 HR 0.22, grade-2 HR 0.26
 _DDAVP_CAT = "PMID:32619339"  # Wood 2021, Vet Comp Oncol, feline replication NEGATIVE (species caveat)
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
@@ -141,16 +149,27 @@ def mammary_ledger() -> ClosureLedger:
                      sites_open=("established-macrometastatic-reservoir", "grade-1-no-benefit",
                                  "durable-control-not-shown")),
         RouteClosure(_U["L7"], ClosureStatus.OPEN, "none (resistant subclones unaddressed)", None),
-        # Hormonal axis: PARTIAL -- OHE/early excision reduce risk (consensus); not a systemic cure.
+        # Hormonal axis: PARTIAL, now MEASURED on two RCTs -- OHE reduces new-tumour risk and
+        # helps a hormone-defined subset, but gives NO overall benefit for established carcinoma.
         RouteClosure(_U["L8"], ClosureStatus.PARTIAL,
-                     "ovariohysterectomy / early excision reduce hormone-driven risk",
+                     "ovariohysterectomy at excision (randomized): cuts new-tumour risk and benefits a "
+                     "hormone-defined subset of established carcinomas, not the whole",
                      Claim("mammary-ohe",
-                           "Ovariohysterectomy and early intervention reduce the ovarian-hormone-driven "
-                           "risk of canine mammary carcinoma (consensus); not a systemic closure of "
-                           "established malignant disease.",
-                           Provenance(Grade.DERIVED, source=_ACVIM,
-                                      note="risk reduction, not eradication of established disease")),
-                     sites_open=("established-high-grade-and-metastatic-disease",)),
+                           "Two randomized controlled trials MEASURE the hormonal axis. In 84 dogs with "
+                           "non-malignant tumours, ovariohysterectomy at tumour removal cut the risk of NEW "
+                           "mammary tumours by ~50% (HR 0.47, p=0.022) but did NOT significantly change "
+                           f"survival (PMID {_OHE_NMT.split(':')[1]}). In 60 dogs with mammary CARCINOMAS, "
+                           "OHE gave NO significant overall reduction in relapse (HR 0.64, p=0.18) or "
+                           "all-cause death (HR 0.87, p=0.64); only a hormone-defined subset benefited -- "
+                           "dogs with high peri-surgical oestradiol (HR 0.22, p=0.012) or grade-2 tumours "
+                           f"(HR 0.26, p=0.02) (PMID {_OHE_CA.split(':')[1]}). So the hormonal axis is "
+                           "measurably addressable for prevention and for a defined subgroup, but is NOT a "
+                           "systemic closure of established malignant disease.",
+                           Provenance(Grade.MEASURED, source=_OHE_NMT + "+" + _OHE_CA,
+                                      note="two RCTs: new-tumour risk reduced (HR 0.47); established "
+                                      "carcinoma has no overall OHE benefit, only a high-E2/grade-2 subset")),
+                     sites_open=("established-carcinoma-outside-the-high-E2/grade-2-subset",
+                                 "high-grade-and-metastatic-disease")),
         RouteClosure(_U["L9"], ClosureStatus.OPEN, "none (no tumour-directed immune effector engaged)", None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN, "none (no metabolic dependency targeted)", None),
     ]

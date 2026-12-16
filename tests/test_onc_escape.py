@@ -626,14 +626,16 @@ def test_surgical_common_cancers_are_open_with_local_control_partial():
     """Mammary and STS are surgical-local-control diseases: OPEN overall, with a
     single local-control PARTIAL and no CLOSED route.
 
-    Mammary's local PARTIAL stays consensus-grounded (DERIVED). STS's local PARTIAL
-    is MEASURED: a controlled canine cohort (PMID 42421602) shows adjuvant
-    electrochemotherapy beats surgery alone for incompletely excised STS -- real
-    data above the surgical standard, so the grade is MEASURED, not DERIVED. The
-    route stays PARTIAL (a third still recur; distant metastasis untouched)."""
+    Both local PARTIALs are now MEASURED on controlled canine data. Mammary's
+    hormonal-axis PARTIAL (L8) rests on two RCTs (PMID 23701181, 26687731):
+    ovariohysterectomy at excision cuts new-tumour risk (HR 0.47) and helps a
+    high-E2/grade-2 subset, but gives no overall benefit for established carcinoma.
+    STS's local PARTIAL (L6) is MEASURED on a controlled cohort (PMID 42421602) where
+    adjuvant electrochemotherapy beats surgery alone for incompletely excised STS.
+    Both routes stay PARTIAL (established/metastatic disease untouched)."""
     from canine_onc.escape import mammary_ledger, soft_tissue_sarcoma_ledger
 
-    expected_grade = {"mammary": "DERIVED", "sts": "MEASURED"}
+    expected_grade = {"mammary": "MEASURED", "sts": "MEASURED"}
     cases = (("mammary", mammary_ledger(), "L8"), ("sts", soft_tissue_sarcoma_ledger(), "L6"))
     for key, led, partial_tag in cases:
         assert not led.is_closed()

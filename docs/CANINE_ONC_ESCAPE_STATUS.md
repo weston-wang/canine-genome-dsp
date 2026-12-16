@@ -98,12 +98,16 @@ search across all 22 cancers remains unported for want of grounded PK inputs.
     is the one MEASURED PARTIAL (ORR ~46%, MST ~106 d; Skorupski 2007, PMID 17338159);
     all other routes OPEN.
   - Mammary / STS (surgical): a local-control PARTIAL each (ovariohysterectomy/early
-    excision; wide excision ± radiotherapy of the tumour bed). Mammary L8 stays a
-    consensus `DERIVED` PARTIAL; STS L6 is now a **MEASURED PARTIAL** — a controlled
-    cohort (surgery + adjuvant electrochemotherapy vs surgery alone, n=43) cut local
-    recurrence 68.2%→33.3% with longer time-to-recurrence (median not reached vs
-    534 d, p=0.044; Ramos 2026, PMID 42421602). Systemic and high-grade metastatic
-    routes stay OPEN for both.
+    excision; wide excision ± radiotherapy of the tumour bed), both now **MEASURED**.
+    Mammary L8 (hormonal axis) is anchored on two RCTs: ovariohysterectomy at excision
+    cut new-tumour risk ~50% (HR 0.47, p=0.022; Kristiansen 2013, PMID 23701181) but
+    gave **no** overall benefit for established carcinoma (relapse HR 0.64, p=0.18) —
+    only a hormone-defined subset benefited (high peri-surgical E2 HR 0.22, p=0.012;
+    grade-2 HR 0.26, p=0.02; Kristiansen 2016, PMID 26687731). STS L6 is a **MEASURED
+    PARTIAL** — a controlled cohort (surgery + adjuvant electrochemotherapy vs surgery
+    alone, n=43) cut local recurrence 68.2%→33.3% with longer time-to-recurrence
+    (median not reached vs 534 d, p=0.044; Ramos 2026, PMID 42421602). Systemic and
+    high-grade metastatic routes stay OPEN for both.
   - OSA: adjuvant carboplatin is a **MEASURED PARTIAL** (MST ~279 d, 2-yr survival
     11.3%; McMahon 2011, PMID 21488959); the pulmonary micrometastatic reservoir
     (L6) is OPEN, and the pamidronate bone-microenvironment attempt added no
@@ -214,10 +218,12 @@ half-body irradiation durability (PMID 42525883).
   - *common, surgical-local-control* — mammary carcinoma and soft-tissue sarcoma.
     These are candidly a weaker fit for the durable-*systemic*-response frame:
     wide excision (± radiotherapy / ovariohysterectomy) achieves durable **local**
-    control. Mammary's local PARTIAL (L8 hormonal axis) is a consensus-sourced
-    `DERIVED` claim; STS's local PARTIAL (L6 tumour bed) is now **MEASURED** on a
-    controlled adjuvant-electrochemotherapy cohort (PMID 42421602). Every systemic
-    route and the high-grade distant-metastatic route stay OPEN. The thinness is itself the
+    control. Mammary's local PARTIAL (L8 hormonal axis) is now **MEASURED** on two
+    ovariohysterectomy RCTs (PMID 23701181, 26687731 — new-tumour risk reduced, no
+    overall benefit for established carcinoma beyond a high-E2/grade-2 subset); STS's
+    local PARTIAL (L6 tumour bed) is **MEASURED** on a controlled adjuvant-
+    electrochemotherapy cohort (PMID 42421602). Every systemic route and the
+    high-grade distant-metastatic route stay OPEN. The thinness is itself the
     honest finding — these diseases offer little for pharmacological escape-closure
     to close.
   - *uncommon, method reference* — **histiocytic sarcoma**, the cancer the

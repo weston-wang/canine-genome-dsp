@@ -98,6 +98,17 @@ non-curative, and the metastatic route is untouched. The same cohort's nasal-car
 recorded as a *candidate only*: single-arm, SD-predominant, n=7 in a mixed study with no comparison to
 the RT standard, so nasal L2 stays OPEN.
 
+**Mammary L8 (hormonal axis) consensus→MEASURED on two RCTs (same cycle; verdict/tally unchanged).**
+The mammary hormonal-axis PARTIAL was previously consensus-grounded (DERIVED); it is now anchored on two
+randomized controlled trials by Kristiansen et al. In 84 dogs with non-malignant tumours, ovariohysterectomy
+at tumour removal cut the risk of NEW mammary tumours ~50% (HR 0.47, p=0.022) but did not significantly
+change survival (PMID 23701181). In 60 dogs with mammary carcinomas, OHE gave NO significant overall
+reduction in relapse (HR 0.64, p=0.18) or all-cause death (HR 0.87, p=0.64); only a hormone-defined subset
+benefited — high peri-surgical oestradiol (HR 0.22, p=0.012) or grade-2 tumours (HR 0.26, p=0.02; PMID
+26687731). This is a genuine grade upgrade (RCT data replaces a consensus label) that makes the route *more*
+honest, not a status change: L8 stays PARTIAL, and the established-carcinoma-outside-the-subset and
+high-grade/metastatic sites stay OPEN.
+
 ## 3. First-class negatives (the combination was tried and failed, at the bar)
 
 - **OSA L3/L10 (bypass/metabolic):** adjuvant sirolimus (mTOR inhibition) — the
