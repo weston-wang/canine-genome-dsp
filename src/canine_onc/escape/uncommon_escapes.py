@@ -141,6 +141,14 @@ Latest-research check (2022-2026, PubMed-verified):
   et al. 2026, Am J Vet Res, PMID 41330080) -- corroborating local control across a
   second subsite and modality. L8 is a MEASURED PARTIAL for the rostral/lingual/
   gingival subset; tonsillar/caudal location and nodal/pulmonary metastasis stay OPEN.
+  A controlled series in the DISTINCT entity of canine CUTANEOUS (sun-exposed) SCC --
+  not the oral/tonsillar disease modelled here -- found surgery + ECT gave a 32% higher
+  survival rate than surgery alone (HR 0.32, p=0.038; ECT +/- surgery objective response
+  90.9%; de Castro Cunha et al. 2023, Vet Comp Oncol, PMID 36745052). This corroborates
+  the ECT electroporation platform for SCC generally, but it is NOT transferred to the
+  oral-SCC grade: cutaneous SCC is less aggressive, whereas the oral/tonsillar route
+  dies of metastasis despite good local control, so the oral L8 PARTIAL and the
+  metastatic OPEN are unchanged.
 * Multiple myeloma: a refractory-MM case report found verdinexor gave the longest
   stable remission and bortezomib+dexamethasone controlled hyperglobulinaemia, while
   second-line proteasome inhibitors/TKIs were of limited efficacy (Jang et al. 2025,
