@@ -607,7 +607,8 @@ def test_uncommon_tier_consensus_closures_never_fabricate_measurements():
                      "oral_scc",     # electrochemotherapy lingual ORR 85.7% / MOS 270 d, PMID 42785358
                      "thyroid_carcinoma",  # I-131 response OR 10.28 (p=.02), 32 dogs, PMID 40467525
                      "pheochromocytoma",  # toceranib 80% clinical benefit, mPFS 112 d, 10 PCC, PMID 39973216
-                     "pulmonary_carcinoma"}  # lobectomy MST 568 d (best of 4 modalities), 39 dogs, PMID 41960352
+                     "pulmonary_carcinoma",  # lobectomy MST 568 d (best of 4 modalities), 39 dogs, PMID 41960352
+                     "leukemia"}  # B-cell CLL MST 300 d (non-Boxer 423), 121 dogs, PMID 33998726
     for key, factory in UNCOMMON_LEDGERS.items():
         led = factory()
         assert not led.is_closed()  # durable systemic response not established

@@ -57,8 +57,11 @@ time-to-progression 873 d / OS 756 d / disease-specific survival 1078 d at 10% t
 (Ahrens 2026, PMID 42304866), plus a 21-dog surgery±RT series at MST 845 d (Uno 2026, PMID
 42379561), correcting the earlier "<1 year" claim (true only for the glioma side of that route);
 (ii) pulmonary carcinoma L8 — a 39-dog cohort makes lobectomy the measured best modality (MST
-568 d; Louie 2026, PMID 41960352). Both routes stay PARTIAL: meningioma recurs (28%) and
-glioma is non-durable; pulmonary nodal/metastatic disease is unaddressed.
+568 d; Louie 2026, PMID 41960352); and (iii) leukaemia L4 — a 121-dog B-cell CLL cohort
+grounds the indolent-CLL PARTIAL at MST 300 d (non-Boxer 423 d) and names the aggressive
+fraction not durably controlled (Boxer MST 178 d, Ki67>40% MST 173 d; Rout 2021, PMID
+33998726). All three routes stay PARTIAL: meningioma recurs (28%) and glioma is non-durable;
+pulmonary nodal/metastatic disease is unaddressed; aggressive BCLL and acute leukaemias stay open.
 
 ## 3. First-class negatives (the combination was tried and failed, at the bar)
 

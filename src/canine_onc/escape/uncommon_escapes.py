@@ -112,6 +112,14 @@ Latest-research check (2022-2026, PubMed-verified):
   unresectable disease metronomic chemotherapy tripled the progression-free interval
   over MTD (168 vs 52 d) and beat no treatment -- a real but non-durable systemic
   benefit, so the metastatic/systemic route stays OPEN.
+* Leukaemia: the indolent-CLL L4 PARTIAL is upgraded from consensus to MEASURED by a
+  121-dog B-cell CLL cohort -- median survival 300 d overall, 423 d in non-Boxers, but
+  an aggressive fraction (Boxers MST 178 d, Ki67>40% MST 173 d, high lymphocyte count or
+  clinical signs) is not durably controlled (Rout et al. 2021, JVIM, PMID 33998726). The
+  measurement both grounds the PARTIAL and names the open sub-sites; acute lymphoid/
+  myeloid leukaemia stays OPEN (grave prognosis), and a small LGL T-cell CLL series
+  (n=6) with immune-mediated cytopaenia is consistent but too small to close anything
+  (Capasso et al. 2023, Animals, PMID 36766246).
 * Oral SCC: electrochemotherapy gave MEASURED local control of lingual tumours
   (objective response 85.7%, complete response 71.4%, median OS 270 d), but dogs with
   tonsillar tumours died predominantly of pulmonary metastasis despite 80% local
@@ -232,6 +240,7 @@ _HCCTKI = "PMID:38840628"  # Lee 2024 -- canine HCC lines toceranib>sorafenib se
 _MENRT = "PMID:42304866"   # Ahrens 2026 -- Zurich 10x4 Gy meningioma RT, 110 dogs, TTP 873 d, OS 756 d, DSS 1078 d
 _MENSURG = "PMID:42379561" # Uno 2026 -- meningioma surgery +/- RT, 21 dogs, MST 845 d, 28% recurrence, no proven RT benefit
 _PPCCHEMO = "PMID:41960352" # Louie 2026 -- 39-dog PPC: surgery MST 568 d; adjuvant MTD worse; metronomic PFI 3x MTD
+_BCLL = "PMID:33998726"    # Rout 2021 -- 121-dog B-cell CLL, MST 300 d (non-Boxer 423, Boxer 178, Ki67>40% 173)
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -265,18 +274,23 @@ def _leukemia() -> ClosureLedger:
         "chlorambucil + prednisolone (indolent CLL); cytotoxic induction (acute, grave)",
         {
             "L4": (ClosureStatus.PARTIAL,
-                   "chlorambucil long-term control of indolent chronic lymphocytic leukaemia",
-                   _consensus("leuk-indolent",
-                              "Indolent chronic lymphocytic leukaemia is often controlled long-term with "
-                              "chlorambucil/prednisolone (consensus); acute leukaemias respond poorly and "
-                              "carry a grave prognosis. A creative apoptosis/DNA-repair fix for the grave "
-                              "acute/resistant fraction -- the PARP inhibitor olaparib -- showed "
-                              "single-agent activity and doxorubicin chemosensitisation in canine "
-                              f"leukaemia lines (CLB70, GL-1) with DDR-mutation-dependent sensitivity "
-                              f"(PMID {_OLAP.split(':')[1]}), but this is in-vitro only and does not close "
-                              "the route.",
-                              "consensus:ACVIM-leukaemia"),
-                   ("acute-lymphoid/myeloid-leukaemia", "Richter-type-transformation")),
+                   "chlorambucil control of indolent B-cell CLL (measured, heterogeneous course)",
+                   _measured("leuk-indolent",
+                             "Indolent B-cell chronic lymphocytic leukaemia is controlled with chlorambucil/"
+                             "prednisolone but with a MEASURED, heterogeneous course: in 121 dogs the median "
+                             "survival was 300 d overall (non-Boxer 423 d), and an aggressive fraction is NOT "
+                             "durably controlled -- Boxers (MST 178 d), high proliferation (Ki67>40%, MST 173 d) "
+                             f"and high lymphocyte count / clinical signs all shortened survival (PMID "
+                             f"{_BCLL.split(':')[1]}). Acute leukaemias respond poorly and carry a grave "
+                             "prognosis. A creative apoptosis/DNA-repair fix for the grave acute/resistant "
+                             "fraction -- the PARP inhibitor olaparib -- showed single-agent activity and "
+                             "doxorubicin chemosensitisation in canine leukaemia lines (CLB70, GL-1) with "
+                             f"DDR-mutation-dependent sensitivity (PMID {_OLAP.split(':')[1]}), but this is "
+                             "in-vitro only and does not close the route.",
+                             _BCLL, "measured 121-dog BCLL MST 300 d; aggressive Boxer/high-Ki67/high-count "
+                                    "fraction and acute leukaemias remain open"),
+                   ("aggressive-BCLL-(Boxer/high-Ki67/high-count)", "acute-lymphoid/myeloid-leukaemia",
+                    "Richter-type-transformation")),
         },
     )
 

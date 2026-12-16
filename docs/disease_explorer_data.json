@@ -2522,10 +2522,11 @@
      "axis": "apoptosis",
      "status": "PARTIAL",
      "mechanism": "The tumour resists drug-induced apoptosis.",
-     "closing_mechanism": "chlorambucil long-term control of indolent chronic lymphocytic leukaemia",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-leukaemia",
+     "closing_mechanism": "chlorambucil control of indolent B-cell CLL (measured, heterogeneous course)",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:33998726",
      "sites_open": [
+      "aggressive-BCLL-(Boxer/high-Ki67/high-count)",
       "acute-lymphoid/myeloid-leukaemia",
       "Richter-type-transformation"
      ]
@@ -2599,6 +2600,7 @@
    ],
    "partial_sites": {
     "L4": [
+     "aggressive-BCLL-(Boxer/high-Ki67/high-count)",
      "acute-lymphoid/myeloid-leukaemia",
      "Richter-type-transformation"
     ]
