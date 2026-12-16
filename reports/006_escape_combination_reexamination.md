@@ -132,6 +132,17 @@ high-grade/metastatic sites stay OPEN.
   infiltration, no survival endpoint) — preclinical, not persister-targeted, and not a
   spontaneous-tumour outcome study. No canine persister-targeting clinical data exists;
   L5 stays OPEN across all diseases on absence of clinical evidence (a true gap, named).
+- **Neuroendocrine L6 (insulinoma / pheochromocytoma metastatic reservoir) — PRRT:**
+  peptide-receptor radionuclide therapy (¹⁷⁷Lu-DOTATATE) is the human standard of care
+  for metastatic somatostatin-receptor-positive neuroendocrine tumours, making it the
+  mechanistically-ideal fix for the open metastatic route in canine insulinoma and
+  pheochromocytoma. The canine literature supplies **no clinical PRRT outcome data**:
+  the end-2026 radioligand work in dogs is preclinical (a CAIX ⁶⁸Ga/¹⁷⁷Lu theranostic
+  tested only in human xenografts + *healthy* beagle biodistribution, PMID 38514083;
+  an older single canine somatostatin-receptor report, PMID 10225531). The targeted-
+  radionuclide approach that controls metastatic human NETs is simply unavailable in
+  dogs as evidence — insulinoma/pheo L6 stays as-is (insulinoma L6 remains its
+  toceranib MEASURED PARTIAL; pheo metastatic stays OPEN), a named gap, not a closure.
 - **Lymphoma L2 (CD20 antigen loss):** the obvious creative fix — a first-in-canine
   anti-CD20 CAR-T — **failed clinically**, driving CD20-negative lymphoma outgrowth
   (the exact escape) and failing to persist or deplete B cells (Goodman/Mason 2026,
@@ -208,6 +219,12 @@ high-grade/metastatic sites stay OPEN.
 - **OSA L5 / melanoma L10:** autophagy-dependence/HCQ-sensitivity in a subset of
   canine OSA lines (PMID 37724007); metformin + 2-deoxyglucose metabolic co-inhibition
   in canine melanoma lines (PMID 40373651) — both preclinical.
+- **OSA L6/L9 (metastatic/TME) — targeted radioimmunotherapy:** ¹⁷⁷Lu-/²²⁵Ac-labeled
+  anti-IGF2R antibody (IF3) reduced IGF2R+ OS cells and OS stem cells and depleted
+  pro-tumorigenic M2 macrophages in SCID mice bearing canine (and human) OSA xenografts
+  (Giri 2024, PMID 38718557) — a mechanistically appealing alpha/beta-emitter approach
+  to the metastatic reservoir and immunosuppressive TME, but xenograft/IHC-only with no
+  canine clinical outcome. Preclinical candidate; no OSA route changes.
 - **Urothelial L2 (BRAF V595E):** dual BRAF inhibition (CEP32496 + vemurafenib) is
   cell-line/xenograft only and investigators call BRAF-inhibitor efficacy in V595E
   "limited" (PMID 42775191) — mechanistically explains why the driver route stays open
