@@ -46,6 +46,11 @@ Latest-research check (2022-2026, PubMed-verified):
   route (L2) and the metastatic-reservoir route (L6) to MEASURED PARTIAL: a systemic
   agent now measurably controls metastatic insulinoma for an interval -- but it is
   retrospective, not curative, and relapse is the rule, so it is NOT a closure.
+  A second, independent controlled series corroborates benefit ABOVE the palliative
+  standard (toceranib + palliative overall survival 399 d vs palliative alone 67 d,
+  p=0.042; Alonso-Miguel et al. 2021, N Z Vet J, PMID 33944682) -- strengthening the
+  PARTIAL (benefit now exceeds a defined standard, not just a no-treatment baseline)
+  without closing it: both series are retrospective, neither an RCT, neither curative.
 * Thyroid (medullary subtype): in a patient-derived organoid model, carboplatin,
   meloxicam and toceranib had NO effect on cell viability within achievable in-vivo
   concentrations (Scheemaeker et al. 2023, Vet Comp Oncol, PMID 36583463). This is a
@@ -228,6 +233,7 @@ _MM = "PMID:3721983"       # Matus 1986 -- myeloma melphalan/pred, MST 540 d
 _HCC = "PMID:15521445"     # Liptak 2004 -- massive HCC lobectomy, no local recurrence
 _NASAL = "PMID:25703137"   # Cancedda 2015 -- nasal carcinoma RT (high recurrence), COX-2/firocoxib
 _INS = "PMID:35079406"     # Sheppard-Olivares 2022 -- insulinoma toceranib, PFI 561 d, OS 656 d (n=30)
+_INS2 = "PMID:33944682"    # Alonso-Miguel 2021 -- controlled: toceranib+palliative 399 d vs palliative 67 d (p=0.042)
 _MTCORG = "PMID:36583463"  # Scheemaeker 2023 -- medullary thyroid organoid: no toceranib effect in vitro
 _AGRT = "PMID:42754359"    # Terauchi 2026 -- AGASACA dose-escalated RT, MST 1534 d, local-PFS 1554 d
 _TOCREV = "PMID:34981886"  # Frezoulis 2022 -- toceranib systematic review (AGASACA/NET/GIST activity)
@@ -360,8 +366,15 @@ def _insulinoma() -> ClosureLedger:
                    _measured("insulinoma-toceranib",
                              "Toceranib gave median progression-free interval 561 d and overall survival "
                              "656 d with 66.7% complete/partial response or stable disease in 30 dogs with "
-                             "insulinoma -- a measured systemic benefit, but retrospective and not curative.",
-                             _INS, "retrospective multicentre (n=30); measured PFI/OS; relapse the rule"),
+                             "insulinoma (" + _INS.split(':')[1] + "). A second, independent controlled series "
+                             "corroborates benefit ABOVE the palliative standard: toceranib + palliative care "
+                             "gave overall survival 399 d versus 67 d for palliative care alone (diet/prednisone/"
+                             "+/-octreotide), p=0.042 (" + _INS2.split(':')[1] + ") -- a measured systemic "
+                             "benefit over the applicable standard, but both series are retrospective and "
+                             "neither is curative (relapse the rule).",
+                             _INS + "+" + _INS2,
+                             "two independent cohorts (n=30; controlled n=5 vs 7); measured benefit over "
+                             "palliative standard; still retrospective, not an RCT; not curative"),
                    ("relapsed/progressive-disease", "no-prospective-RCT-confirmation")),
             "L6": (ClosureStatus.PARTIAL,
                    "toceranib delays progression of metastatic insulinoma (does not clear it)",

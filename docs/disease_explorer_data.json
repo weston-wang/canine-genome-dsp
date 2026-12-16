@@ -1055,7 +1055,7 @@
      "axis": "metabolic",
      "status": "OPEN",
      "mechanism": "No metabolic dependency is targeted by this program.",
-     "closing_mechanism": "none (no metabolic dependency targeted; metformin + 2-deoxyglucose metabolic co-inhibition reduced canine melanoma cell viability in vitro, PMID 40373651, but this is preclinical and untested in dogs)",
+     "closing_mechanism": "none (no metabolic dependency targeted; a triple metabolic-modulator combination -- metformin [OXPHOS] potentiated by both 2-deoxyglucose [hexokinase] and 6-aminonicotinamide [G6PDH/pentose-phosphate] -- reduced canine melanoma cell viability and arrested the cell cycle in vitro, PMID 40373651, but this is preclinical cell-line work untested in dogs)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -2340,7 +2340,7 @@
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
      "closing_mechanism": "toceranib phosphate (multi-RTK inhibition) measurably controls insulinoma",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:35079406",
+     "evidence_source": "PMID:35079406+PMID:33944682",
      "sites_open": [
       "relapsed/progressive-disease",
       "no-prospective-RCT-confirmation"
