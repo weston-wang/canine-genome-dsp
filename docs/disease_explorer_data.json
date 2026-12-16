@@ -1431,9 +1431,9 @@
      "axis": "target",
      "status": "PARTIAL",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "toceranib phosphate (multi-RTK inhibition) has documented AGASACA activity, with PDGFRb target expression and primary case-level durable paraneoplastic control",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "systematic-review:PMID:34981886",
+     "closing_mechanism": "toceranib phosphate (multi-RTK inhibition) gives MEASURED clinical benefit in AGASACA, with PDGFRb target expression and case-level durable paraneoplastic control",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:22236194+PMID:41472102+PMID:40234196",
      "sites_open": [
       "no-durable-response-established",
       "metastatic-disease"

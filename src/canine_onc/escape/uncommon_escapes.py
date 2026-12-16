@@ -258,6 +258,7 @@ _TOCREV = "PMID:34981886"  # Frezoulis 2022 -- toceranib systematic review (AGAS
 _AGTOC = "PMID:40234196"   # Morey 2025 -- toceranib durable HHM control in 2 metastatic AGASACA (12-15 mo)
 _AGPDGFRB = "PMID:41472102"  # Dell'Aere 2025 -- PDGFRb expressed in 43/51 AGASACA + 27/33 nodal mets
 _AGSBRT = "PMID:40110661"  # Martin 2025 -- SBRT to metastatic sublumbar nodes in 25 AGASACA, MST 451 d, CR 21%/PR 58%
+_AGTOC2 = "PMID:22236194"  # London 2012 -- toceranib solid tumours; AGASACA clinical benefit 28/32 (8 PR, 20 SD)
 _GLIORT = "PMID:43088234"  # Eling 2026 -- canine glioma SRS, MST 281-325 d vs 27 d untreated (p<.005)
 _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, lasting neuro improvement
 _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
@@ -350,18 +351,22 @@ def _agasaca() -> ClosureLedger:
                              "measured locoregional + nodal control; nodal non-durable, distant metastasis open"),
                    ("sublumbar-nodal-metastasis-(SBRT-controls-but-non-durable)", "distant-metastasis")),
             "L2": (ClosureStatus.PARTIAL,
-                   ("toceranib phosphate (multi-RTK inhibition) has documented AGASACA activity, with "
-                    "PDGFRb target expression and primary case-level durable paraneoplastic control"),
-                   _consensus("agasaca-toceranib",
-                              "A systematic review found toceranib may have efficacy in anal-sac "
-                              "adenocarcinoma (and neuroendocrine tumours / GIST) under certain conditions "
-                              "(qualitative; no durable canine cure established). Primary data corroborate "
-                              f"the target and the effect: PDGFRb is expressed in 43/51 AGASACA and 27/33 "
-                              f"nodal metastases (PMID {_AGPDGFRB.split(':')[1]}), and toceranib monotherapy "
-                              "gave durable control of malignant hypercalcaemia (12-15 mo) with stable gross "
-                              f"disease in 2 dogs with metastatic AGASACA (PMID {_AGTOC.split(':')[1]}) -- a "
-                              "real but partial, non-curative RTK effect that does not close metastasis.",
-                              "systematic-review:" + _TOCREV),
+                   ("toceranib phosphate (multi-RTK inhibition) gives MEASURED clinical benefit in AGASACA, "
+                    "with PDGFRb target expression and case-level durable paraneoplastic control"),
+                   _measured("agasaca-toceranib",
+                             "Toceranib gave MEASURED clinical benefit in 28/32 dogs with AGASACA (8 partial "
+                             "responses, 20 stable disease) in a multicentre solid-tumour cohort (PMID "
+                             + _AGTOC2.split(':')[1] + "); a systematic review concurs it may have efficacy "
+                             "in anal-sac adenocarcinoma. Primary data corroborate the target and the "
+                             "effect: PDGFRb is expressed in 43/51 AGASACA and 27/33 nodal metastases (PMID "
+                             + _AGPDGFRB.split(':')[1] + "), and toceranib monotherapy gave durable control "
+                             "of malignant hypercalcaemia (12-15 mo) with stable gross disease in 2 dogs "
+                             "with metastatic AGASACA (PMID " + _AGTOC.split(':')[1] + ") -- a real but "
+                             "partial, non-curative RTK effect (mostly stable disease, not remission) that "
+                             "does not close metastasis.",
+                             _AGTOC2 + "+" + _AGPDGFRB + "+" + _AGTOC,
+                             "multicentre cohort (AGASACA clinical benefit 28/32; 8 PR, 20 SD); "
+                             "predominantly stable disease, non-curative; metastasis not closed"),
                    ("no-durable-response-established", "metastatic-disease")),
         },
     )
