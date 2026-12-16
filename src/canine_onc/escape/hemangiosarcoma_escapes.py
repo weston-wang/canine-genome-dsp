@@ -57,6 +57,18 @@ The standard program engages no tumour-directed immune effector, so the immune r
   produced sustained remission of an unresectable *presumptive* HSA in one dog
   (Park 2026, Vet Med Sci, PMID 42319213) -- single, histologically unconfirmed case;
   noted on L3/L8, not a closure.
+* Creative re-examination of the drug-efflux route (L1), tested to the clinical bar and
+  FAILED: HSA shares with human angiosarcoma a doxorubicin-resistant subpopulation that
+  sequesters doxorubicin in lysosomes. Propranolol -- a weak base that also accumulates in
+  lysosomes -- reduces that sequestration and cellular efflux in canine HSA cells in vitro,
+  and the effect is b-AR-INDEPENDENT (the receptor-inactive R-(+) enantiomer works equally),
+  so it is a genuine mechanistic fix for the efflux route rather than a signalling effect
+  (Saha et al. 2021, Front Oncol, PMID 33598432). But when propranolol + doxorubicin was
+  taken into a 20-dog phase I clinical trial (PRO-DOX), propranolol did NOT improve outcomes;
+  the long-term survivors were young dogs whose benefit tracked age-related tumour biology
+  (immune-high signatures) and drug metabolism, not propranolol (Borgatti et al. 2025, Res Sq,
+  PMID 40386412). Mechanism engaged in vitro, no clinical benefit -> L1 stays OPEN on a
+  measured negative, not an untested gap.
 """
 
 from __future__ import annotations
@@ -75,6 +87,8 @@ _EBAT = "PMID:32187827"   # Borgatti 2020, Vet Comp Oncol, eBAT intensification:
 _PTL = "PMID:38135509"    # Schlein 2024, J Pharmacol Exp Ther, parthenolide (NF-kB): preclinical only
 _EVIM = "PMID:41009669"   # Engbersen 2025, Int J Mol Sci, eVim vaccine + DOX: 1-yr survival 44% vs 14% (p=0.034)
 _TPP = "PMID:42319213"    # Park 2026, Vet Med Sci, toceranib+propranolol+piroxicam: single presumptive-HSA case
+_PROPIV = "PMID:33598432" # Saha 2021, Front Oncol, propranolol (R-(+), b-AR-independent) cuts lysosomal DOX sequestration/efflux in vitro
+_PRODOX = "PMID:40386412" # Borgatti 2025, PRO-DOX phase I, 20 dogs: propranolol+DOX did NOT improve outcomes (age-related effect only)
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -119,7 +133,13 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
     """Escape closure of canine visceral HSA under standard of care. OPEN."""
     c = [
         RouteClosure(_U["L1"], ClosureStatus.OPEN,
-                     "none (doxorubicin is a P-gp substrate; MDR not addressed)", None),
+                     "none at the clinical bar (doxorubicin is a P-gp substrate; MDR not addressed). The "
+                     "creative repurposing probe failed: propranolol disrupts lysosomal doxorubicin "
+                     "sequestration and efflux in canine HSA cells in vitro (b-AR-independent, R-(+) "
+                     f"enantiomer; PMID {_PROPIV.split(':')[1]}), but the 20-dog PRO-DOX phase I trial of "
+                     "propranolol + doxorubicin showed NO outcome benefit (the apparent long-term survival "
+                     f"was age-related tumour biology, not drug effect; PMID {_PRODOX.split(':')[1]})",
+                     None),
         RouteClosure(_U["L2"], ClosureStatus.OPEN,
                      "none (no obtainable targeted agent reliably closes an HSA driver)", None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,

@@ -243,7 +243,7 @@
      "axis": "pharmacokinetic",
      "status": "OPEN",
      "mechanism": "Doxorubicin is a P-gp substrate; MDR limits the cytotoxic arm.",
-     "closing_mechanism": "none (doxorubicin is a P-gp substrate; MDR not addressed)",
+     "closing_mechanism": "none at the clinical bar (doxorubicin is a P-gp substrate; MDR not addressed). The creative repurposing probe failed: propranolol disrupts lysosomal doxorubicin sequestration and efflux in canine HSA cells in vitro (b-AR-independent, R-(+) enantiomer; PMID 33598432), but the 20-dog PRO-DOX phase I trial of propranolol + doxorubicin showed NO outcome benefit (the apparent long-term survival was age-related tumour biology, not drug effect; PMID 40386412)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
