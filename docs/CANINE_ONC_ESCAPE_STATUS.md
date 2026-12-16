@@ -97,9 +97,13 @@ search across all 22 cancers remains unported for want of grounded PK inputs.
   - HS (method reference, ported from `claude/canine-hs-analysis-graft`): lomustine
     is the one MEASURED PARTIAL (ORR ~46%, MST ~106 d; Skorupski 2007, PMID 17338159);
     all other routes OPEN.
-  - Mammary / STS (surgical): a single consensus `DERIVED` local-control PARTIAL
-    each (ovariohysterectomy/early excision; wide excision ± radiotherapy of the
-    tumour bed); systemic and high-grade metastatic routes OPEN.
+  - Mammary / STS (surgical): a local-control PARTIAL each (ovariohysterectomy/early
+    excision; wide excision ± radiotherapy of the tumour bed). Mammary L8 stays a
+    consensus `DERIVED` PARTIAL; STS L6 is now a **MEASURED PARTIAL** — a controlled
+    cohort (surgery + adjuvant electrochemotherapy vs surgery alone, n=43) cut local
+    recurrence 68.2%→33.3% with longer time-to-recurrence (median not reached vs
+    534 d, p=0.044; Ramos 2026, PMID 42421602). Systemic and high-grade metastatic
+    routes stay OPEN for both.
   - OSA: adjuvant carboplatin is a **MEASURED PARTIAL** (MST ~279 d, 2-yr survival
     11.3%; McMahon 2011, PMID 21488959); the pulmonary micrometastatic reservoir
     (L6) is OPEN, and the pamidronate bone-microenvironment attempt added no
@@ -210,9 +214,10 @@ half-body irradiation durability (PMID 42525883).
   - *common, surgical-local-control* — mammary carcinoma and soft-tissue sarcoma.
     These are candidly a weaker fit for the durable-*systemic*-response frame:
     wide excision (± radiotherapy / ovariohysterectomy) achieves durable **local**
-    control, graded as a single consensus-sourced `DERIVED` PARTIAL (STS L6 local
-    tumour bed; mammary L8 hormonal axis), while every systemic route and the
-    high-grade distant-metastatic route stay OPEN. The thinness is itself the
+    control. Mammary's local PARTIAL (L8 hormonal axis) is a consensus-sourced
+    `DERIVED` claim; STS's local PARTIAL (L6 tumour bed) is now **MEASURED** on a
+    controlled adjuvant-electrochemotherapy cohort (PMID 42421602). Every systemic
+    route and the high-grade distant-metastatic route stay OPEN. The thinness is itself the
     honest finding — these diseases offer little for pharmacological escape-closure
     to close.
   - *uncommon, method reference* — **histiocytic sarcoma**, the cancer the
@@ -237,13 +242,19 @@ half-body irradiation durability (PMID 42525883).
   SCC. Each is built from the same external-taxonomy axis skeleton (one route per
   axis, so complete by construction) and is honestly OPEN. Closures are grounded
   one of two ways, never fabricated:
-  - **PMID-verified MEASURED** closures — multiple myeloma (melphalan/prednisolone,
-    MST 540 d; Matus 1986, PMID 3721983), nasal carcinoma (RT standard-of-care with
-    high local recurrence, COX-2/firocoxib QoL-only; Cancedda 2015, PMID 25703137),
-    and **hepatocellular carcinoma**, a surgical discriminator where curative-intent
-    liver lobectomy CLOSES the local tumour-bed route on measured data (no local
-    recurrence, MST >1460 d; Liptak 2004, PMID 15521445) while the verdict stays
-    OPEN on the metastatic minority.
+  - **PMID-verified MEASURED** closures/PARTIALs — multiple myeloma (melphalan/
+    prednisolone, MST 540 d; Matus 1986, PMID 3721983), nasal carcinoma (RT
+    standard-of-care with high local recurrence, COX-2/firocoxib QoL-only; Cancedda
+    2015, PMID 25703137); **hepatocellular carcinoma**, a surgical discriminator
+    where curative-intent liver lobectomy CLOSES the local tumour-bed route on
+    measured data (no local recurrence, MST >1460 d; Liptak 2004, PMID 15521445)
+    while the verdict stays OPEN on the metastatic minority; **insulinoma** (L2
+    toceranib MEASURED PARTIAL — PFI 561 d/OS 656 d, PMID 35079406, with an
+    independent controlled series beating palliative care 399 vs 67 d, p=0.042, PMID
+    33944682); and **pheochromocytoma** (L8 adrenalectomy upgraded consensus→MEASURED
+    on two cohorts, MST 3.2 y n=53 / 3.96 y n=302, PMID 35141905 + 37652746, carrying
+    a measured negative that peri-operative phenoxybenzamine is not survival-
+    associated). All stay OPEN overall on systemic/metastatic routes.
   - **Qualitative consensus** local-control/medical closures for the rest, graded
     `DERIVED` with a named `consensus:…` source and **no invented ORR/MST numbers**.
     These state exactly what surgery/RT/medical management close (the local primary)
