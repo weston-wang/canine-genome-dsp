@@ -153,11 +153,21 @@ Data-sparse cancers checked with NO route change (the honest negative of the swe
   PMID 43161189) and a prognostic CEA-biomarker study (Cabral et al. 2026, Vet Sci,
   PMID 43094019) -- it confirms the lobectomy local-control PARTIAL (L8) but adds no
   systemic/metastatic closure.
-* Pheochromocytoma, leukaemia, gastric/intestinal carcinoma and hepatocellular
-  carcinoma: searches of the 2023-2026 window returned confirmatory surgical/
-  chemotherapy series consistent with the existing consensus/measured grades, with no
-  new bar-meeting mechanism that would upgrade or close an additional route. Their
-  ledgers are unchanged; HCC retains its lobectomy local-recurrence CLOSURE.
+* Pheochromocytoma: the surgical route (L8) is UPGRADED from consensus (DERIVED) to
+  MEASURED on two independent cohorts -- adrenalectomy median survival 1169 d (3.2 y)
+  in 53 dogs (Enright et al. 2022, Vet Surg, PMID 35141905) and tumour-related
+  survival 3.96 y in a 302-dog multi-institutional series (Piegols et al. 2023, Vet
+  Comp Oncol, PMID 37652746). Both find peri-operative phenoxybenzamine NOT associated
+  with a survival or peri-operative-mortality benefit -- a first-class MEASURED
+  negative that corrects the conventional alpha-blockade regimen named in the program.
+  L8 stays PARTIAL (vena-caval invasion and distant metastasis remain unclosed); no
+  canine MIBG radionuclide-therapy outcome data exists, so that creative route cannot
+  be closed under the canine-reference invariant.
+* Leukaemia, gastric/intestinal carcinoma and hepatocellular carcinoma: searches of
+  the 2023-2026 window returned confirmatory surgical/chemotherapy series consistent
+  with the existing consensus/measured grades, with no new bar-meeting mechanism that
+  would upgrade or close an additional route. Their ledgers are unchanged; HCC retains
+  its lobectomy local-recurrence CLOSURE.
 """
 
 from __future__ import annotations
@@ -246,6 +256,8 @@ _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingua
 _OSCCRT = "PMID:41330080"  # Maeda 2026 -- accelerated fx RT gingival SCC, 93% response, PFS 222 d/OS 322 d
 _I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid carcinoma; SAA OR 10.28 (p=.02)
 _PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% clinical benefit, mPFS 112 d
+_PHEOSURG = "PMID:35141905"  # Enright 2022, Vet Surg -- 53 dogs, adrenalectomy MST 1169 d (3.2 y)
+_PHEOSURG2 = "PMID:37652746" # Piegols 2023, Vet Comp Oncol -- 302-dog multi-inst, survival 3.96 y; phenoxybenzamine no benefit
 _OLAP = "PMID:40616061"    # Pasaol 2025 -- olaparib (PARP) single-agent + DOX-sensitiser in canine leukaemia/lymphoma lines (in-vitro)
 _MMSALV = "PMID:40867733"  # Jang 2025 -- refractory canine MM: verdinexor longest remission, bortezomib+dex active (N=1, non-durable)
 _HCCSBRT = "PMID:42002308" # Newberry 2026 -- SBRT in 12 HCC dogs, MST 301 d but grade 4-5 hepatotoxicity
@@ -534,13 +546,21 @@ def _pheochromocytoma() -> ClosureLedger:
         "adrenalectomy + peri-operative phenoxybenzamine",
         {
             "L8": (ClosureStatus.PARTIAL,
-                   "adrenalectomy (curative without vascular invasion, with alpha-blockade)",
-                   _consensus("pheo-adrenalectomy",
-                              "Adrenalectomy with peri-operative alpha-blockade can be curative for a "
-                              "non-invasive canine pheochromocytoma (consensus); vena-caval invasion and "
-                              "metastasis are not closed and raise operative risk.",
-                              "consensus:ACVIM-pheochromocytoma"),
-                   ("vena-caval-invasion", "metastasis")),
+                   "adrenalectomy gives measured multi-year survival for non-invasive pheochromocytoma",
+                   _measured("pheo-adrenalectomy",
+                             "Adrenalectomy for canine pheochromocytoma gives MEASURED long-term survival in "
+                             "two independent cohorts: median 1169 d (3.2 y) in 53 dogs surviving to discharge, "
+                             "with recurrence/metastasis in only 3/8 ("
+                             + _PHEOSURG.split(':')[1] + "), and tumour-related survival 3.96 y with 87% "
+                             "discharge in a 302-dog multi-institutional series ("
+                             + _PHEOSURG2.split(':')[1] + "). Both series find peri-operative phenoxybenzamine "
+                             "NOT associated with a survival or peri-operative-mortality benefit -- a measured "
+                             "negative correcting the conventional alpha-blockade regimen. Vena-caval invasion "
+                             "and distant metastasis remain unclosed and raise operative risk.",
+                             _PHEOSURG + "+" + _PHEOSURG2,
+                             "two independent cohorts (n=53; n=302 multi-institutional); measured 3.2-3.96 y "
+                             "survival; phenoxybenzamine benefit not supported; invasive/metastatic minority open"),
+                   ("vena-caval-invasion", "metastasis", "phenoxybenzamine-benefit-unsupported")),
             # Creative systemic option for the inoperable/metastatic driver route (L2):
             # toceranib (VEGFR/PDGFR/KIT RTK inhibition) in the macroscopic setting.
             "L2": (ClosureStatus.PARTIAL,

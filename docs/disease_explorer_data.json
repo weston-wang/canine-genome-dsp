@@ -3173,12 +3173,13 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Residual disease and supporting stroma at the primary site drive recurrence.",
-     "closing_mechanism": "adrenalectomy (curative without vascular invasion, with alpha-blockade)",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-pheochromocytoma",
+     "closing_mechanism": "adrenalectomy gives measured multi-year survival for non-invasive pheochromocytoma",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:35141905+PMID:37652746",
      "sites_open": [
       "vena-caval-invasion",
-      "metastasis"
+      "metastasis",
+      "phenoxybenzamine-benefit-unsupported"
      ]
     },
     {
@@ -3211,7 +3212,8 @@
     ],
     "L8": [
      "vena-caval-invasion",
-     "metastasis"
+     "metastasis",
+     "phenoxybenzamine-benefit-unsupported"
     ]
    },
    "taxonomy_complete": true,
