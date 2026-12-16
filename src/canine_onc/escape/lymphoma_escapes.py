@@ -284,7 +284,10 @@ def candidate_ledger() -> ClosureLedger:
             "squarely at this escape -- a tandem CD19/CD20 CAR that kills CD19- and/or CD20-positive "
             "canine DLBCL (PMID 42480604) -- is in-vitro only with no canine-patient data, as is "
             "XPO1-inhibitor (verdinexor) + CHOP-agent synergy (PMID 41285475); antigen loss is "
-            "measured, not hypothetical, and remains unclosed",
+            "measured, not hypothetical, and remains unclosed. Even the enabling step for a durable "
+            "cell therapy is still being built: bendamustine lymphodepletion preconditioning was "
+            "tolerable in an 11-dog pilot with a short-term nodal decrease in 8/11 but no efficacy or "
+            f"persistence endpoint (PMID {_BENDA.split(':')[1]})",
             None,
         ),
         # L3 NF-kB bypass: CLOSED -- XPO1 inhibition retains IkB/p53 in the nucleus,
