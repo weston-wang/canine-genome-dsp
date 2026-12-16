@@ -76,8 +76,17 @@ its criteria are met — not because code was written. Status is mirrored in
       pulmonary metastasis OPEN, PMID 21488959/23663234), oral melanoma (Oncept
       immune PARTIAL/contested, PMID 36356074), and hemangiosarcoma (doxorubicin
       modest partial; credits `codex-branch-audit-clfeiz`).
-- [ ] Enumerate escape universes for the remaining 16 catalogued cancers
-      (mammary + soft-tissue sarcoma, then the 14 uncommon).
+- [x] Enumerate escape universes for the remaining 16 catalogued cancers
+      (mammary + soft-tissue sarcoma, then the 14 uncommon) — all 22 enumerated and
+      taxonomy-complete; interactive layman artifact built from the live ledgers
+      (`scripts/build_disease_explorer.py`).
+- [x] Combination / creative re-examination of every OPEN route (report 006):
+      treat each OPEN route as a possible wrong combination and look again, within
+      the bar. Four measured non-durable OPEN→PARTIAL upgrades (OSA L8
+      losartan+toceranib; HSA L9 doxorubicin+eVim; mammary L6 desmopressin; thyroid
+      L6 I-131); frontier routes (L5/L10) actively tested — sirolimus 324-dog RCT
+      and HCQ phase I both target-engaged-but-no-durable-closure — and reported
+      OPEN; no route forced closed.
 - [ ] Close the platform's own methodological routes: leakage holdouts (M1),
       multiple-hypothesis correction (M6), biological ranking baseline (M3),
       drug-universe-vs-ATC-L01 audit (M7).

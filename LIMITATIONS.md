@@ -90,6 +90,24 @@ mislead. Updated as capabilities change.
   good as that branch's derivations; a derived-margin port is outstanding.
 - **L8 (microenvironment/niche) is honestly thin** — OPEN in both ledgers,
   backed only by a "no canine mechanistic data found" note, not a mechanism.
+- **Every combination/creative OPEN→PARTIAL upgrade is explicitly non-durable, not
+  a closure.** The four upgrades from the re-examination campaign (report 006) —
+  OSA L8 (losartan+toceranib), HSA L9 (doxorubicin+eVim), mammary L6 (perioperative
+  desmopressin), thyroid L6 (I-131) — each rest on a named mechanism with measured
+  canine benefit but a finite, non-curative effect (a 50% clinical-benefit rate, a
+  1-year-survival gain with NS median OS, a perioperative-window-only effect, or an
+  iodine-avidity-restricted response). PARTIAL means "real but incomplete", never
+  "solved"; the closed-route total is unchanged and every disease verdict stays OPEN.
+- **The frontier routes (L5 persister, L7 heterogeneity, L10 metabolic) are tested,
+  not merely assumed open.** Direct pharmacologic tests exist and did not close
+  them: adjuvant sirolimus (mTOR) gave no benefit in a 324-dog OSA RCT (PMID
+  33753454), and hydroxychloroquine+doxorubicin achieved pharmacodynamically-
+  confirmed autophagy inhibition in canine lymphoma tumours yet no PFI gain over
+  doxorubicin (PMID 24991836). The remaining candidates (tandem CD19/CD20 CAR,
+  verdinexor, metformin/2-DG, venetoclax, mRNA-LPA brain vaccine) are preclinical or
+  single-arm-vs-palliative-care, so they are documented as named candidates and the
+  routes stay OPEN. Absence of closure here reflects the biology, not absence of
+  looking.
 - **Completeness is only against the named taxonomy** (Hanahan-2022 +
   Holohan-2013/Vasan-2019). A different taxonomy may demand axes this universe
   does not contain; the audit states this rather than claiming absolute coverage.
