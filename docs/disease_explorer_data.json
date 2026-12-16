@@ -1232,7 +1232,7 @@
    "n_closed": 0,
    "n_partial": 3,
    "n_open": 7,
-   "primary_program": "sorafenib (VEGFR/PDGFRβ/BRAF multi-kinase) + piroxicam (candidate, PMID 42680778)",
+   "primary_program": "piroxicam (COX-2) + vinblastine (established medical standard)",
    "programs": [
     {
      "program": "piroxicam (COX-2) + vinblastine (established medical standard)",
@@ -1254,7 +1254,7 @@
      "axis": "pharmacokinetic",
      "status": "OPEN",
      "mechanism": "Efflux lowers intracellular vinblastine exposure; MDR limits the cytotoxic arm.",
-     "closing_mechanism": "none (sorafenib/piroxicam do not address ABCB1 efflux of the cytotoxic arm)",
+     "closing_mechanism": "none (vinblastine is a P-gp substrate; MDR not addressed)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -1265,7 +1265,7 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "The defining BRAF V595E oncogenic driver has no obtainable, canine-corroborated inhibitor in the standard program.",
-     "closing_mechanism": "none corroborated (sorafenib benefit is VEGFR/immune-attributed, not BRAF; dedicated BRAF-inhibitor (CEP32496) efficacy for V595E UC reported 'limited')",
+     "closing_mechanism": "none obtainable (BRAF V595E has no canine-registered/corroborated inhibitor; human BRAF inhibitors' canine V595E response is unestablished)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -1276,7 +1276,7 @@
      "axis": "bypass",
      "status": "OPEN",
      "mechanism": "RAF-inhibitor resistance via RAF dimerization and paradoxical MAPK reactivation -- the known escape even where a BRAF inhibitor is applied.",
-     "closing_mechanism": "none (paradoxical MAPK reactivation unaddressed; sorafenib is a VEGFR/PDGFR-led multi-kinase agent, not a corroborated canine BRAF-pathway closure)",
+     "closing_mechanism": "none (paradoxical MAPK reactivation is the known RAF-inhibitor escape; not addressed with obtainable agents)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -1287,12 +1287,11 @@
      "axis": "apoptosis",
      "status": "PARTIAL",
      "mechanism": "Apoptosis dysregulation blunts cytotoxic-induced death.",
-     "closing_mechanism": "measured cytoreduction (ORR 62.8%) under the sorafenib+piroxicam combination",
+     "closing_mechanism": "cytotoxic (vinblastine) induces some apoptosis; transient and incomplete",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:42680778",
+     "evidence_source": "consensus:ACVIM-urothelial",
      "sites_open": [
-      "residual-non-responders",
-      "progression-after-PFS-175d"
+      "chemoresistant-clones"
      ]
     },
     {
@@ -1301,7 +1300,7 @@
      "axis": "phenotypic",
      "status": "OPEN",
      "mechanism": "A non-dividing sub-population survives division-gated cytotoxics.",
-     "closing_mechanism": "none (no agent in the combination kills the non-dividing persister pool)",
+     "closing_mechanism": "none (division-gated agents do not kill the non-dividing persister pool)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -1310,12 +1309,15 @@
      "tag": "L6",
      "name": "Local trigonal invasion / obstructive sanctuary",
      "axis": "sanctuary",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Trigonal/urethral invasion and obstruction create a locally protected, poorly-perfused compartment.",
-     "closing_mechanism": "none (trigonal invasion/obstruction remains a locally protected compartment)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "hypofractionated radiotherapy (25 Gy/5 fx) measurably reduces the locally protected trigonal/obstructive compartment above the medical standard; non-durable, urethral involvement does worse, and distant metastasis is not addressed",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:42216724",
+     "sites_open": [
+      "urethral-involvement",
+      "distant-metastasis"
+     ]
     },
     {
      "tag": "L7",
@@ -1323,7 +1325,7 @@
      "axis": "heterogeneity",
      "status": "OPEN",
      "mechanism": "Subclonal escape; note BRAF V595E itself is highly clonal (rare heterogeneity).",
-     "closing_mechanism": "none (subclonal/driver escape unaddressed; the BRAF driver itself stays unclosed)",
+     "closing_mechanism": "none (subclonal escape unaddressed; the clonal BRAF driver itself is unclosed)",
      "evidence_grade": null,
      "evidence_source": null,
      "sites_open": []
@@ -1334,11 +1336,10 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "COX-2-driven prostaglandin signalling supports proliferation, angiogenesis and immune suppression in the tumour microenvironment.",
-     "closing_mechanism": "piroxicam targets COX-2 AND sorafenib targets the VEGFR/PDGFR angiogenic axis (treatment-induced hypertension tracked response -- the dominant measured benefit)",
+     "closing_mechanism": "piroxicam targets the overexpressed COX-2/prostaglandin axis",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:42680778",
+     "evidence_source": "consensus:ACVIM-urothelial",
      "sites_open": [
-      "VEGFR-independent-angiogenesis",
       "COX-independent-signalling"
      ]
     },
@@ -1346,15 +1347,12 @@
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "No tumour-directed immune effector is engaged beyond COX-2-mediated effects.",
-     "closing_mechanism": "sorafenib+piroxicam is associated with immune-microenvironment modulation (tumour CX3CL1); association only, no tumour-directed effector engaged to bar",
-     "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:42680778",
-     "sites_open": [
-      "no-engaged-cytotoxic-effector",
-      "CX3CL1-low-tumours"
-     ]
+     "closing_mechanism": "none (no tumour-directed immune effector engaged)",
+     "evidence_grade": null,
+     "evidence_source": null,
+     "sites_open": []
     },
     {
      "tag": "L10",
@@ -1370,16 +1368,14 @@
    ],
    "partial_sites": {
     "L4": [
-     "residual-non-responders",
-     "progression-after-PFS-175d"
+     "chemoresistant-clones"
+    ],
+    "L6": [
+     "urethral-involvement",
+     "distant-metastasis"
     ],
     "L8": [
-     "VEGFR-independent-angiogenesis",
      "COX-independent-signalling"
-    ],
-    "L9": [
-     "no-engaged-cytotoxic-effector",
-     "CX3CL1-low-tumours"
     ]
    },
    "taxonomy_complete": true,

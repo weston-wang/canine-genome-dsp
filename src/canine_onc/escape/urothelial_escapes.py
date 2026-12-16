@@ -39,6 +39,21 @@ program (``urothelial_sorafenib_ledger``):
   and in xenograft, yet the authors state BRAF-inhibitor efficacy for UC with V595E
   "is limited" (Yamasaki et al. 2026, Can J Vet Res, PMID 42775191). The BRAF driver
   route (L2) therefore remains OPEN even with a BRAF inhibitor in hand.
+
+Combination re-examination of the LOCAL sanctuary route (L6 was OPEN; the standard
+medical program does not clear the locally-protected trigonal/obstructive
+compartment). A different obtainable modality -- radiotherapy -- measurably does:
+
+* A hypofractionated RT protocol (25 Gy in 5 every-other-day fractions, all dogs on
+  an NSAID, 67% also chemotherapy) in 18 dogs with non-metastatic UC gave a
+  measurable tumour response in 82% (14/17), median PFS 394 d and median OS 565 d,
+  exceeding historical NSAID/chemotherapy-alone data; it was well tolerated (Gutti
+  et al. 2026, Vet Radiol Ultrasound, PMID 42216724). This is a NAMED, obtainable
+  modality (conformal RT) with MEASURED locoregional benefit above the medical
+  standard, so the local-sanctuary route (L6) of the standard ledger moves
+  OPEN -> PARTIAL. It is NOT closed: OS is finite, dogs with urethral involvement
+  did worse (PFS 182 vs 457 d), and RT does not address distant metastasis;
+  chemotherapy did not add PFS/OS in this series.
 """
 
 from __future__ import annotations
@@ -61,6 +76,7 @@ _ACVIM = "consensus:ACVIM-urothelial"
 _BRAF = "PMID:38659202"  # Aeschlimann 2024, Vet Comp Oncol, BRAF V595E in canine UC
 _SORAF = "PMID:42680778"  # Maeda 2026, Sci Rep, sorafenib+piroxicam, 43 dogs, ORR 62.8%, OS 407 d
 _CEP = "PMID:42775191"   # Yamasaki 2026, Can J Vet Res, CEP32496: BRAF-inhibitor efficacy "limited"
+_RT = "PMID:42216724"    # Gutti 2026, Vet Radiol Ultrasound, hypofractionated RT: 82% response, OS 565 d
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -123,8 +139,23 @@ def urothelial_ledger() -> ClosureLedger:
                      sites_open=("chemoresistant-clones",)),
         RouteClosure(_U["L5"], ClosureStatus.OPEN,
                      "none (division-gated agents do not kill the non-dividing persister pool)", None),
-        RouteClosure(_U["L6"], ClosureStatus.OPEN,
-                     "none (trigonal invasion/obstruction is a locally protected compartment)", None),
+        # Local sanctuary: MEASURED PARTIAL -- hypofractionated RT measurably improves
+        # locoregional control above the medical standard, but is non-durable and local-only.
+        RouteClosure(_U["L6"], ClosureStatus.PARTIAL,
+                     "hypofractionated radiotherapy (25 Gy/5 fx) measurably reduces the locally "
+                     "protected trigonal/obstructive compartment above the medical standard; "
+                     "non-durable, urethral involvement does worse, and distant metastasis is not "
+                     "addressed",
+                     Claim("uc-hypofractionated-rt",
+                           "Hypofractionated RT (25 Gy in 5 fractions) in 18 dogs with non-metastatic "
+                           "UC gave a measurable tumour response in 82% (14/17), median PFS 394 d and "
+                           "median OS 565 d, exceeding historical NSAID/chemotherapy-alone data -- a "
+                           "real but partial, non-durable gain in local control.",
+                           Provenance(Grade.MEASURED, source=_RT,
+                                      note="retrospective 18-dog cohort vs historical controls; urethral "
+                                      "involvement PFS 182 vs 457 d; RT does not treat distant metastasis"),
+                           tags=("often_misreported",)),
+                     sites_open=("urethral-involvement", "distant-metastasis")),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,
                      "none (subclonal escape unaddressed; the clonal BRAF driver itself is unclosed)", None),
         # COX-2 microenvironment: PARTIAL -- piroxicam targets the overexpressed COX-2 axis,
