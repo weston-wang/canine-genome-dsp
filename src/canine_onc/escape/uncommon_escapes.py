@@ -192,6 +192,7 @@ _TOCREV = "PMID:34981886"  # Frezoulis 2022 -- toceranib systematic review (AGAS
 _GLIORT = "PMID:43088234"  # Eling 2026 -- canine glioma SRS, MST 281-325 d vs 27 d untreated (p<.005)
 _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, lasting neuro improvement
 _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
+_I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid carcinoma; SAA OR 10.28 (p=.02)
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -304,6 +305,22 @@ def _thyroid_carcinoma() -> ClosureLedger:
                               "metastasis are not.",
                               "consensus:ACVIM-thyroid"),
                    ("fixed/invasive-tumours", "pulmonary-metastasis")),
+            # Creative modality for the metastatic route: targeted-radionuclide I-131, which
+            # iodine-avid thyroid carcinoma concentrates, delivering beta radiation to distant
+            # iodine-avid metastases -- a MEASURED but partial, iodine-avidity-dependent effect.
+            "L6": (ClosureStatus.PARTIAL,
+                   ("radioiodine (I-131) targets iodine-avid tumour including distant metastases; "
+                    "higher administered activity improves response (OR 10.28)"),
+                   _measured("thyroid-i131",
+                             "In 32 dogs with thyroid carcinoma treated with I-131, higher specific "
+                             "administered activity significantly improved the odds of response "
+                             "(OR 10.28, p=0.02) and tumour radiation-dose uptake affected survival, "
+                             "while metastasis stage still worsened it (p<0.01) -- a real but partial, "
+                             "iodine-avidity- and dose-dependent effect on metastatic disease.",
+                             _I131, "retrospective 32-dog cohort; only iodine-avid/differentiated "
+                                    "tumours concentrate I-131; not curative in metastatic disease"),
+                   ("non-iodine-avid/poorly-differentiated-tumours", "bulky-metastatic-burden",
+                    "durable-metastatic-control-not-shown")),
             "L2": (ClosureStatus.PARTIAL,
                    "receptor-tyrosine-kinase inhibition (toceranib/masitinib) in differentiated subtypes",
                    _consensus("thyroid-rtki",

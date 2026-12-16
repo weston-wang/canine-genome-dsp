@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "n_diseases": 22,
  "axis_plain": {
   "pharmacokinetic": "Getting the drug to the cell (absorption, efflux, clearance)",
@@ -3366,8 +3366,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 2,
-   "n_open": 8,
+   "n_partial": 3,
+   "n_open": 7,
    "primary_program": "thyroidectomy +/- radiotherapy; toceranib/masitinib",
    "programs": [
     {
@@ -3440,12 +3440,16 @@
      "tag": "L6",
      "name": "Distant metastatic reservoir",
      "axis": "sanctuary",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "Spread beyond the primary that local therapy cannot reach.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "radioiodine (I-131) targets iodine-avid tumour including distant metastases; higher administered activity improves response (OR 10.28)",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:40467525",
+     "sites_open": [
+      "non-iodine-avid/poorly-differentiated-tumours",
+      "bulky-metastatic-burden",
+      "durable-metastatic-control-not-shown"
+     ]
     },
     {
      "tag": "L7",
@@ -3499,6 +3503,11 @@
     "L2": [
      "no-durable-canine-response-established",
      "medullary-subtype-in-vitro-non-response"
+    ],
+    "L6": [
+     "non-iodine-avid/poorly-differentiated-tumours",
+     "bulky-metastatic-burden",
+     "durable-metastatic-control-not-shown"
     ],
     "L8": [
      "fixed/invasive-tumours",
