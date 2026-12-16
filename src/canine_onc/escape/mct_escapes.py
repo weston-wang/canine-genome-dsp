@@ -56,6 +56,20 @@ Latest-research check (2026, PubMed-verified):
   2024-2026 MCT literature is otherwise prognostic/mechanistic (peritumoral lymphatic
   vessel density, PMID 41450047; PD-L2 reverse signalling, PMID 42162896) with no new
   systemic-route closure.
+* Creative candidate for the systemic/disseminated route (L6/L8), documented but NOT
+  credited as a closure: intratumoral IL-12 gene electrotransfer (GET) added to
+  electrochemotherapy (ECT) -- both on the same electroporation platform -- is designed
+  to convert local ablation into an abscopal/systemic antitumour response. In an MCT on
+  the nasal planum, ECT + IL-12 GET + a tyrosine-kinase inhibitor gave durable LOCAL
+  control for 18 months before recurrence, with reduced microvessel density and
+  proliferation (Lampreht Tratar et al. 2026, Front Vet Sci, PMID 42137774, n=1). A
+  cross-tumour veterinary review reports that ECT + IL-12 GET across various canine
+  tumours achieves excellent local control with INDICATIONS of systemic effect
+  (regression of distant untreated tumours and nodal metastases, transient circulating
+  CD8+ rises), but these are associations, not a controlled measured distant-disease
+  response rate (Cemazar et al. 2026, JAVMA, PMID 42710541). A named abscopal mechanism
+  aimed squarely at the disseminated route, but the systemic benefit is not yet
+  bar-meeting, so L6/L8 stay OPEN pending a controlled distant-disease endpoint.
 """
 
 from __future__ import annotations
