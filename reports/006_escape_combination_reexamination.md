@@ -60,6 +60,18 @@ is unchanged at 9; PARTIALs increased by 6. Every verdict stays OPEN.
   tumours (100× plasma HCQ) with ORR 93.3%, but PFI (~5 mo) was only **comparable**
   to single-agent doxorubicin (Barnard 2014, PMID 24991836). Target engaged, no
   durability gain → tested-but-unclosed.
+- **Lymphoma L2 (CD20 antigen loss):** the obvious creative fix — a first-in-canine
+  anti-CD20 CAR-T — **failed clinically**, driving CD20-negative lymphoma outgrowth
+  (the exact escape) and failing to persist or deplete B cells (Goodman/Mason 2026,
+  PMID 41376156). The hBBζ/FcεRγI enhancement that rescues function is in-vitro +
+  xenograft only, and even the enabling lymphodepletion step (bendamustine) is still
+  a tolerability pilot with no efficacy endpoint (PMID 42969556). OPEN on measured
+  clinical failure.
+- **HSA L3/L6 (angiogenic/metastatic reservoir):** the eBAT EGFR/uPAR bispecific
+  angiotoxin gave a promising single-cycle phase I-II signal (6-mo survival <40%→~70%,
+  PMID 28193671), but the prospective intensification follow-up **failed to replicate**
+  any survival benefit and worsened toxicity (PMID 32187827). A non-confirmed phase II
+  signal → OPEN (invariant 6).
 
 ## 4. Named creative candidates documented (preclinical / case-level — route stays OPEN)
 
@@ -80,6 +92,17 @@ is unchanged at 9; PARTIALs increased by 6. Every verdict stays OPEN.
   cell-line/xenograft only and investigators call BRAF-inhibitor efficacy in V595E
   "limited" (PMID 42775191) — mechanistically explains why the driver route stays open
   (V595E signals as a dimer, resistant to monomer-selective inhibitors).
+- **Melanoma / solid-tumour L9 (immune), innate/intratumoral modalities:** intratumoral
+  cowpea-mosaic-virus VLPs (TLR agonist) engaged tumour T-cell infiltration but gave
+  local progression in all 4 oral-tumour dogs (PMID 40226939); a 9-dog CPMV/
+  calreticulin-nanoparticle pilot reached only SD/PR and the authors call for larger
+  OS-endpoint trials (PMID 40386779); a systemic STING agonist (GSK856, 19 dogs) was a
+  pharmacodynamic/safety study with robust ISG induction but no efficacy endpoint
+  (PMID 41381219). Mechanism engaged, efficacy-above-standard unproven — L9 holds at
+  its gilvetmab PARTIAL.
+- **MCT, local modality:** tigilanol tiglate gives durable LOCAL control (149 dogs,
+  75% CR at 1 mo, 64% at 1 yr; PMID 39417411) of already-resectable non-metastatic
+  tumours — closes no systemic route; noted, not credited.
 
 ## 5. The honest convergence
 
