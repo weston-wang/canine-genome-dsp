@@ -208,6 +208,8 @@ _I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid c
 _PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% clinical benefit, mPFS 112 d
 _OLAP = "PMID:40616061"    # Pasaol 2025 -- olaparib (PARP) single-agent + DOX-sensitiser in canine leukaemia/lymphoma lines (in-vitro)
 _MMSALV = "PMID:40867733"  # Jang 2025 -- refractory canine MM: verdinexor longest remission, bortezomib+dex active (N=1, non-durable)
+_HCCSBRT = "PMID:42002308" # Newberry 2026 -- SBRT in 12 HCC dogs, MST 301 d but grade 4-5 hepatotoxicity
+_HCCTKI = "PMID:38840628"  # Lee 2024 -- canine HCC lines toceranib>sorafenib sensitivity (in-vitro/xenograft)
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -423,8 +425,14 @@ def _hepatocellular_carcinoma() -> ClosureLedger:
                    _measured("hcc-metastasis",
                              "The massive form has a low metastatic rate (~4.8%) and only ~9.5% died of "
                              "disease after resection; the small metastatic minority and the nodular/"
-                             "diffuse forms are not closed.",
-                             _HCC, "measured 4.8% metastatic rate; minority/other-forms remain open"),
+                             "diffuse forms are not closed. The non-resectable forms have been probed "
+                             "without closure: stereotactic body RT in 12 dogs gave MST 301 d -- barely "
+                             "above the ~270 d no-surgery baseline -- with serious hepatotoxicity "
+                             f"(grade 4-5 incl. liver failure) (PMID {_HCCSBRT.split(':')[1]}), and "
+                             "toceranib is only in-vitro-active on canine HCC lines (more than sorafenib) "
+                             f"(PMID {_HCCTKI.split(':')[1]}).",
+                             _HCC, "measured 4.8% metastatic rate; minority/other-forms remain open; "
+                                   "SBRT marginal+toxic, TKI in-vitro only"),
                    ("the-~5%-metastatic-cases", "nodular/diffuse-(non-massive)-forms")),
         },
     )
