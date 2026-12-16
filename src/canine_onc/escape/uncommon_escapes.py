@@ -196,6 +196,7 @@ _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, 
 _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
 _I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid carcinoma; SAA OR 10.28 (p=.02)
 _PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% clinical benefit, mPFS 112 d
+_OLAP = "PMID:40616061"    # Pasaol 2025 -- olaparib (PARP) single-agent + DOX-sensitiser in canine leukaemia/lymphoma lines (in-vitro)
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -227,7 +228,12 @@ def _leukemia() -> ClosureLedger:
                    _consensus("leuk-indolent",
                               "Indolent chronic lymphocytic leukaemia is often controlled long-term with "
                               "chlorambucil/prednisolone (consensus); acute leukaemias respond poorly and "
-                              "carry a grave prognosis.",
+                              "carry a grave prognosis. A creative apoptosis/DNA-repair fix for the grave "
+                              "acute/resistant fraction -- the PARP inhibitor olaparib -- showed "
+                              "single-agent activity and doxorubicin chemosensitisation in canine "
+                              f"leukaemia lines (CLB70, GL-1) with DDR-mutation-dependent sensitivity "
+                              f"(PMID {_OLAP.split(':')[1]}), but this is in-vitro only and does not close "
+                              "the route.",
                               "consensus:ACVIM-leukaemia"),
                    ("acute-lymphoid/myeloid-leukaemia", "Richter-type-transformation")),
         },
