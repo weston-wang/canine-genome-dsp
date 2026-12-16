@@ -95,6 +95,19 @@ progression, so adjuvant mTOR inhibition was the obvious creative combination:
   powered test of a targeted combination in canine OSA to date. L3 (parallel/
   survival-pathway bypass) and L10 (metabolic dependency) therefore stay OPEN on
   measured negative evidence, not for want of a trial.
+
+Theranostic / skeletal-targeted radiotherapy angle probed (palliative only, closes
+no systemic route):
+
+* CycloSam (Sm-153-DOTMP), a bone-seeking radiopharmaceutical, in a 20-dog phase I
+  dose-finding study (recommended dose 1.75 mCi/kg) gave "some pain control with
+  minimal toxicity" and was safely combined with carboplatin, but the efficacy was
+  palliative and MIXED -- objective lameness improved in 4 dogs, was equivocal in 3,
+  and WORSENED in 4, with QoL worse in 5 of 12 (Selting et al. 2023, Vet Radiol
+  Ultrasound, PMID 37431065). This is bone-pain palliation, not tumour or metastatic
+  control; it closes no escape route and does not change the conjunction. The broader
+  radioligand/theranostic angle (PSMA/SSTR-targeted) has no canine OSA therapeutic
+  efficacy data, so it is a candidate concept only, not a closure.
 """
 
 from __future__ import annotations
