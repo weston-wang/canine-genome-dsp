@@ -159,6 +159,16 @@ the RT standard, so nasal L2 stays OPEN.
   same bar that keeps OSA L9 open (eVim beat only surgery-alone), it stays OPEN.
 - **Nasal L9 (immune):** anti-PD-1 + toceranib, one stage-IV CR case, 638 d
   (Hu 2026, PMID 41772973) — case-level.
+- **OSA local-ablation + L9 (immune) — histotripsy:** non-thermal mechanical
+  focused-ultrasound ablation, a mechanistically distinct modality that both ablates
+  the primary bone tumour and provokes systemic immunity (pro-inflammatory/TCR/B-cell
+  gene signatures, day-5 monocyte activation), with a *subset* of histotripsy-then-SoC
+  dogs exceeding the historical 10–12-mo MST (Hay 2026, PMID 42588726), plus a 9-dog
+  limb-sparing feasibility study with reduced limb pain in 4/6 (Vickers 2026, PMID
+  41872305; MRI validation PMID 41109828). Candidate only: the survival signal is a
+  single-arm subset vs a HISTORICAL comparator (invariant 6); controlled endpoints are
+  feasibility/pain/immunomodulation, not a concurrent-controlled survival gain. No OSA
+  route grade changes.
 - **OSA L5 / melanoma L10:** autophagy-dependence/HCQ-sensitivity in a subset of
   canine OSA lines (PMID 37724007); metformin + 2-deoxyglucose metabolic co-inhibition
   in canine melanoma lines (PMID 40373651) — both preclinical.

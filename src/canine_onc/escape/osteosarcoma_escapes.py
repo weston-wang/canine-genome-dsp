@@ -62,6 +62,21 @@ of care, and NOT closing the metastatic route). The key 2025 finding is a
   comparison and does not demonstrate benefit over the chemotherapy standard, so it
   corroborates that OSA immunity is engageable without itself meeting the
   controlled-comparison bar; most dogs still relapse. It does not change L9's grade.
+* Histotripsy (non-thermal mechanical focused-ultrasound ablation) is a mechanistically
+  distinct creative modality that both locally ablates the primary bone tumour and
+  provokes a systemic immune response -- directly targeting the immunosuppressive TME
+  that keeps L9/L6 open. In spontaneous canine OSA it gave MEASURED local+systemic
+  immunomodulation (pro-inflammatory/TCR/B-cell tumour gene signatures; monocyte
+  activation by day 5) with a SUBSET of histotripsy-then-standard-of-care dogs
+  exceeding the historical 10-12-mo MST (Hay et al. 2026, Cancers, PMID 42588726);
+  a separate 9-dog limb-sparing feasibility study ablated large tumours over
+  fractionated sessions with reduced limb pain in 4/6 (Vickers et al. 2026, Sci Rep,
+  PMID 41872305; MRI validation in Vickers et al. 2026, Ultrasound Med Biol, PMID
+  41109828). This is a NAMED candidate at the local (physical-ablation) and immune
+  routes, but it does NOT clear the closure bar: the survival signal is a single-arm
+  subset exceeding a HISTORICAL comparator (invariant 6), and the controlled endpoints
+  are feasibility, pain/QoL, and immunomodulation -- not a concurrent-controlled
+  survival gain. It does not change any OSA route grade.
 
 Creative combination that DOES clear the bar for a partial (a different immune
 mechanism -- systemic oncolytic virotherapy rather than a peptide/bacterial vaccine
