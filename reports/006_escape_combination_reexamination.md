@@ -1,0 +1,98 @@
+# 006 — Escape-closure: combination / creative re-examination of the OPEN routes
+
+**Status:** completed (campaign executed; ongoing by design as new evidence appears).
+**Scope:** every OPEN route across the 22 enumerated cancers (173 OPEN routes on
+the primary programs at the start of the campaign).
+**Claim level:** `completed` for the enumeration, the literature re-examination and
+the grading; `computationally_predicted` only where a margin is cited. No
+`experimentally_validated` claim is made. Every cited PMID was verified against
+PubMed before use.
+
+This report records the work done against the standing directive — *treat each
+OPEN route as a case of the wrong combination and look again; get creative if
+needed* — and states, with evidence, exactly what that re-examination did and did
+not close. The governing constraint is unchanged (AGENTS.md invariants 1 and 7): a
+route is CLOSED only by a named mechanism with bar-meeting evidence; durability is
+a boolean conjunction, never odds; "not demonstrated in dogs" is not itself a gap;
+OPEN routes are reported faithfully and never promoted; negative results are
+first-class outputs.
+
+## 1. Method
+
+For each OPEN route the modeled program was treated as a hypothesis that could be
+the *wrong* combination. We asked, per route: is there a *different* obtainable
+combination or modality whose named mechanism engages this escape, and does it
+carry bar-meeting canine evidence (MEASURED / TRANSFERRED / DERIVED)? A route moved
+OPEN → PARTIAL only when the answer was a real, named, measured-in-dogs effect that
+was nonetheless non-durable; it stayed OPEN (with the attempt documented) when the
+best candidate was preclinical, single-case, or beat only a no-treatment baseline.
+
+## 2. Genuine OPEN → PARTIAL upgrades (named mechanism + measured canine benefit, non-durable)
+
+| Cancer | Route | Wrong → right combination | Evidence | PMID |
+|---|---|---|---|---|
+| Osteosarcoma | L8 microenvironment | bisphosphonate (failed) → losartan + toceranib (CCL2–CCR2 myeloid blockade) | 28 dogs, clinical-benefit rate 50% | 34580111 |
+| Hemangiosarcoma | L9 immune | doxorubicin alone → doxorubicin + eVim vaccine | 23 dogs, 1-yr survival 44% vs 14% (p=0.034), RMST +81 d (p=0.02) | 41009669 |
+| Mammary | L6 metastatic seeding | adjuvant chemo (unproven) → perioperative desmopressin | RCT (28 dogs), DFS p<0.001, OS p<0.01 (grade 2/3) | 21164169 |
+| Thyroid | L6 metastatic | external modalities → I-131 radionuclide (iodine-avidity-targeted) | 32 dogs, response OR 10.28 (p=0.02) | 40467525 |
+
+None is a closure: each is explicitly non-durable (OSA triple-combo case escaped by
+week 43, PMID 41772701; HSA median-OS gain NS; desmopressin acts only in the
+surgical window and the feline replication was negative, PMID 32619339; I-131 works
+only for iodine-avid tumours and not curatively in metastatic disease). The closed-
+route total is unchanged at 9; PARTIALs increased by 4. Every verdict stays OPEN.
+
+## 3. First-class negatives (the combination was tried and failed, at the bar)
+
+- **OSA L3/L10 (bypass/metabolic):** adjuvant sirolimus (mTOR inhibition) — the
+  obvious survival-pathway combination — gave **no** DFI/OS benefit in a **324-dog**
+  randomized trial (DFI 204 vs 180 d; OS 280 vs 282 d; LeBlanc 2021, PMID 33753454).
+  The best-powered targeted-combination test in canine OSA to date. OPEN on measured
+  negative evidence.
+- **Lymphoma L5 (persister/dormancy):** autophagy is the canonical persister-survival
+  mechanism, so hydroxychloroquine was the creative probe. A 30-dog phase I trial of
+  HCQ + doxorubicin achieved **pharmacodynamically-confirmed** autophagy blockade in
+  tumours (100× plasma HCQ) with ORR 93.3%, but PFI (~5 mo) was only **comparable**
+  to single-agent doxorubicin (Barnard 2014, PMID 24991836). Target engaged, no
+  durability gain → tested-but-unclosed.
+
+## 4. Named creative candidates documented (preclinical / case-level — route stays OPEN)
+
+- **Lymphoma L2 (CD20 antigen loss):** tandem CD19/CD20 CAR built to defeat exactly
+  this escape (Peng 2026, PMID 42480604) — in-vitro only; verdinexor (XPO1) + CHOP-
+  agent synergy in canine lymphoma lines (Primarizky 2026, PMID 41285475) — in-vitro.
+- **CNS glioma L9 (immune):** systemic mRNA lipid-particle vaccine reaches and
+  activates immunity within the canine brain tumour microenvironment, 10 dogs, MST
+  123–155 d (Carrera-Justiz 2025, PMID 41218853) — a real mechanistic breakthrough,
+  but beats only historical palliative care (not the RT standard), single-arm. By the
+  same bar that keeps OSA L9 open (eVim beat only surgery-alone), it stays OPEN.
+- **Nasal L9 (immune):** anti-PD-1 + toceranib, one stage-IV CR case, 638 d
+  (Hu 2026, PMID 41772973) — case-level.
+- **OSA L5 / melanoma L10:** autophagy-dependence/HCQ-sensitivity in a subset of
+  canine OSA lines (PMID 37724007); metformin + 2-deoxyglucose metabolic co-inhibition
+  in canine melanoma lines (PMID 40373651) — both preclinical.
+- **Urothelial L2 (BRAF V595E):** dual BRAF inhibition (CEP32496 + vemurafenib) is
+  cell-line/xenograft only and investigators call BRAF-inhibitor efficacy in V595E
+  "limited" (PMID 42775191) — mechanistically explains why the driver route stays open
+  (V595E signals as a dimer, resistant to monomer-selective inhibitors).
+
+## 5. The honest convergence
+
+After the re-examination, the OPEN routes that remain cluster in L3 (bypass), L5
+(persister/dormancy), L7 (clonal heterogeneity) and L10 (metabolic). These are not
+open for want of looking: they have now been *tested* with the best obtainable
+canine evidence — a 324-dog RCT (sirolimus) and a 30-dog pharmacodynamic trial
+(HCQ) are the exemplars — and the real data shows target engagement without durable
+closure, or preclinical-only candidates. The platform records each route as a
+measured PARTIAL, a measured negative, or a named preclinical candidate, rather than
+as silence. The campaign therefore strengthens, with evidence, the program's central
+honest claim: the durable-response conjunction for these cancers is **OPEN**, and no
+route has been forced closed.
+
+## Reproduce
+
+- `PYTHONPATH=src python scripts/build_disease_explorer.py`
+  → `22 diseases · 220 routes · 9 closed · 22 diseases OPEN overall`.
+- `PYTHONPATH=src python -m pytest tests/test_onc_escape.py tests/test_onc_disease_explorer.py`
+  (46 tests) and `ruff check src/canine_onc tests/test_onc_*.py scripts/build_disease_explorer.py`.
+- `PYTHONPATH=src python -m canine_onc.cli escape --cancer all --verbose`.
