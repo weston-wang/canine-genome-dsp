@@ -67,6 +67,28 @@ nodal extirpation (Martin 2025, PMID 40110661), though non-durable (32% primary 
 ~48% late gait toxicity) with distant metastasis still open. All four routes stay PARTIAL: meningioma recurs (28%) and glioma is non-durable;
 pulmonary nodal/metastatic disease is unaddressed; aggressive BCLL and acute leukaemias stay open.
 
+**Electroporation-platform sweep + endocrine/surgical cohorts (later cycle; grades strengthened,
+verdict/tally unchanged at 220/9/45/166).** A cross-cutting probe of electrochemotherapy (ECT) and
+IL-12 gene electrotransfer (GET) — one physical platform addressing several OPEN locoregional routes —
+yielded genuine controlled canine data: (i) soft-tissue sarcoma L6 DERIVED→MEASURED — a controlled
+cohort (surgery+adjuvant ECT vs surgery alone, n=43) cut local recurrence 68.2%→33.3% with longer
+time-to-recurrence (median not reached vs 534 d, p=0.044) for incompletely excised STS (Ramos 2026,
+PMID 42421602); (ii) melanoma L9 gains a third, mechanistically distinct immune modality — ECT+IL-2/
+IL-12 GET improved PFS over ECT alone in 30 dogs with inoperable stage III–IV oral melanoma (OS/local
+response unchanged; Tellado 2023, PMID 37376422; Milevoj 2019, PMID 30453179); (iii) MCT L6/L8 — a
+29-dog/39-tumour ECT cohort grounds a grade split (low-grade CR 100% / MST 1198 d, surgery-equivalent;
+high-grade CR 45% / MST 210 d), reinforcing that the disseminating high-grade fraction escapes local
+therapy (Ojeda 2026, PMID 41742563); (iv) oral SCC — a controlled CUTANEOUS-SCC series (surgery+ECT
+survival HR 0.32, p=0.038; de Castro Cunha 2023, PMID 36745052) corroborates the ECT platform but is
+NOT transferred to the more aggressive oral/tonsillar grade. Alongside these, pheochromocytoma L8
+DERIVED→MEASURED on two adrenalectomy cohorts (MST 3.2 y, n=53; tumour-related survival 3.96 y, n=302
+multi-institutional; Enright 2022, PMID 35141905; Piegols 2023, PMID 37652746), carrying a first-class
+MEASURED negative (peri-operative phenoxybenzamine unsupported); and insulinoma L2 gains an independent
+controlled series (toceranib+palliative 399 d vs palliative 67 d, p=0.042; Alonso-Miguel 2021, PMID
+33944682) confirming benefit over the palliative STANDARD. Every route stays PARTIAL/OPEN: the durable
+benefit is always LOCAL/physical control of confined disease, and the systemic/metastatic reservoir is
+untouched — the recurring mechanistic signature of this whole program.
+
 ## 3. First-class negatives (the combination was tried and failed, at the bar)
 
 - **OSA L3/L10 (bypass/metabolic):** adjuvant sirolimus (mTOR inhibition) — the
