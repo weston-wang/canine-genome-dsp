@@ -89,6 +89,15 @@ controlled series (toceranib+palliative 399 d vs palliative 67 d, p=0.042; Alons
 benefit is always LOCAL/physical control of confined disease, and the systemic/metastatic reservoir is
 untouched — the recurring mechanistic signature of this whole program.
 
+**TKI-cohort anchoring (same cycle; grades strengthened, verdict/tally unchanged).** The London et al.
+2012 multicentre toceranib solid-tumour cohort (PMID 22236194) supplies controlled multi-histotype
+clinical-benefit data that upgrades two driver-target (L2) routes from consensus/DERIVED to MEASURED
+without changing their PARTIAL status: thyroid carcinoma (clinical benefit 12/15: 4 PR, 8 SD) and
+AGASACA (28/32: 8 PR, 20 SD). Both stay PARTIAL, not CLOSED — benefit is predominantly stable disease,
+non-curative, and the metastatic route is untouched. The same cohort's nasal-carcinoma signal (5/7) is
+recorded as a *candidate only*: single-arm, SD-predominant, n=7 in a mixed study with no comparison to
+the RT standard, so nasal L2 stays OPEN.
+
 ## 3. First-class negatives (the combination was tried and failed, at the bar)
 
 - **OSA L3/L10 (bypass/metabolic):** adjuvant sirolimus (mTOR inhibition) — the
@@ -126,6 +135,17 @@ untouched — the recurring mechanistic signature of this whole program.
   8.4 mo; only mitotic count HR 2.27 and metastasis-at-diagnosis HR 2.19 were prognostic;
   Morey 2026, PMID 41139476). Upgrades the STS L4 annotation from "unproven" (absence of
   evidence) to a measured negative (evidence of absence); OPEN on the negative, not a gap.
+
+- **Pan-cancer L9 (checkpoint-antibody sweep):** the 2026 canine PD-1/PD-L1-antibody
+  literature was swept for a controlled efficacy closure beyond the melanoma/MCT
+  gilvetmab PARTIAL and found none at the bar. An anti-canine PD-1 (2H4) showed **no**
+  tumour-shrinkage difference in a Beagle xenograft and explicitly requires
+  spontaneous-cancer trials (He 2026, PMID 42580049); HugPetmab anti-cPD-1 was an
+  **n=7 intratumoral proof-of-concept** controlling "a subset of injected tumours"
+  (Hartman 2026, PMID 42274559); and a CD3+/Granzyme-B+ tumour-infiltrating-lymphocyte
+  study in anti-PD-L1-treated oral melanoma identified a **predictive biomarker**
+  (who responds), not a new effector or controlled efficacy gain (Kamo 2026, PMID
+  41681116). All corroborate the existing L9 PARTIAL; none promotes any OPEN L9.
 
 ## 4. Named creative candidates documented (preclinical / case-level — route stays OPEN)
 

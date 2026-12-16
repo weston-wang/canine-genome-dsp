@@ -80,6 +80,18 @@ mechanism than the antibody/vaccine effectors, but it is locoregional and non-du
 it does not improve OS or close the distant metastatic reservoir, so L9 stays PARTIAL
 and L6 stays OPEN. (The supporting plasmid/mechanistic work, PMID 29593358, is in-vitro
 and murine-xenograft only and is not used as canine evidence.)
+
+A predictive-biomarker study corroborates the immunological phenotype behind the L9
+PARTIAL without changing its grade: in canine oral melanoma treated with anti-PD-L1
+antibody, high pre-treatment CD3+ and Granzyme-B+ tumour-infiltrating-lymphocyte
+infiltration was significantly associated with longer PFS and OS, and the
+cytotoxic:regulatory cell balance tracked survival (Kamo et al. 2026, Vet Comp Oncol,
+PMID 41681116). This identifies WHO responds (a biomarker), not a new effector or a
+controlled efficacy gain over standard, so L9 stays PARTIAL. Contemporaneous
+checkpoint-antibody work remains below the closure bar and is NOT used: an anti-canine
+PD-1 (2H4) showed no tumour-shrinkage difference in a Beagle xenograft (PMID 42580049),
+and HugPetmab anti-cPD-1 was an n=7 intratumoral proof-of-concept controlling "a subset
+of injected tumours" (PMID 42274559) -- both preclinical/uncontrolled.
 """
 
 from __future__ import annotations

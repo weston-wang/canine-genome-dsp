@@ -70,7 +70,11 @@ Latest-research check (2022-2026, PubMed-verified):
   adenocarcinoma achieved radiographic complete response and 638-day survival on
   anti-PD-1 mAb + toceranib (Hu et al. 2026, Vet Med Sci, PMID 41772973) -- a
   promising immune/targeted combination, but one unconfirmed-by-cohort case, so L9
-  stays OPEN pending a controlled series.
+  stays OPEN pending a controlled series. The driver-target route (L2) also stays
+  OPEN: the London 2012 multicentre toceranib cohort recorded clinical benefit in
+  5/7 nasal-carcinoma dogs (PMID 22236194), but this is a single-arm,
+  SD-predominant signal in n=7 within a mixed solid-tumour study with no comparison
+  to the RT standard -- a candidate activity signal, below the closure bar.
 * AGASACA: a dose-escalated radiotherapy protocol (10 x 4.0 Gy) gave MEASURED
   long-term locoregional control -- median overall survival 1534 d, local
   progression-free survival 1554 d, 1-year local-PFS 93.3% versus 821 d / 351 d /
