@@ -92,8 +92,11 @@ Latest-research check (2022-2026, PubMed-verified):
   tonsillar tumours died predominantly of pulmonary metastasis despite 80% local
   response (Vizcay et al. 2026, JAVMA, PMID 42785358); palliative transarterial
   embolisation reduced oral-tumour volume ~51% (Jeon et al. 2026, Vet Comp Oncol,
-  PMID 41565473). L8 upgrades to a MEASURED PARTIAL for the rostral/lingual subset;
-  tonsillar/caudal location and nodal/pulmonary metastasis stay OPEN.
+  PMID 41565473); and accelerated twice-daily fractionated RT in locally advanced
+  GINGIVAL SCC gave a 93% response (7/14 CR) with median PFS 222 d / OS 322 d (Maeda
+  et al. 2026, Am J Vet Res, PMID 41330080) -- corroborating local control across a
+  second subsite and modality. L8 is a MEASURED PARTIAL for the rostral/lingual/
+  gingival subset; tonsillar/caudal location and nodal/pulmonary metastasis stay OPEN.
 * Multiple myeloma: a refractory-MM case report found verdinexor gave the longest
   stable remission and bortezomib+dexamethasone controlled hyperglobulinaemia, while
   second-line proteasome inhibitors/TKIs were of limited efficacy (Jang et al. 2025,
@@ -194,6 +197,7 @@ _AGPDGFRB = "PMID:41472102"  # Dell'Aere 2025 -- PDGFRb expressed in 43/51 AGASA
 _GLIORT = "PMID:43088234"  # Eling 2026 -- canine glioma SRS, MST 281-325 d vs 27 d untreated (p<.005)
 _GLIORT2 = "PMID:42043980" # Ruessli 2026 -- 106-dog IMRT, glioma -83% at 6 mo, lasting neuro improvement
 _OSCCECT = "PMID:42785358" # Vizcay 2026 -- oral SCC electrochemotherapy, lingual ORR 85.7%, MOS 270 d
+_OSCCRT = "PMID:41330080"  # Maeda 2026 -- accelerated fx RT gingival SCC, 93% response, PFS 222 d/OS 322 d
 _I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid carcinoma; SAA OR 10.28 (p=.02)
 _PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% clinical benefit, mPFS 112 d
 _OLAP = "PMID:40616061"    # Pasaol 2025 -- olaparib (PARP) single-agent + DOX-sensitiser in canine leukaemia/lymphoma lines (in-vitro)
@@ -496,10 +500,12 @@ def _oral_scc() -> ClosureLedger:
                    "wide excision / radiotherapy / electrochemotherapy local control (rostral/lingual)",
                    _measured("oscc-local",
                              "Rostral/mandibular canine oral SCC is controlled by wide excision +/- "
-                             "radiotherapy (consensus), and electrochemotherapy gave MEASURED local control "
-                             "of lingual tumours (ORR 85.7%, CR 71.4%, median OS 270 d); but tonsillar/caudal "
-                             "SCC die predominantly of pulmonary metastasis despite high local response.",
-                             _OSCCECT, "measured local control of rostral/lingual subset; "
+                             "radiotherapy (consensus); electrochemotherapy gave MEASURED local control "
+                             "of lingual tumours (ORR 85.7%, CR 71.4%, median OS 270 d); and accelerated "
+                             "fractionated RT gave a 93% response in gingival SCC (median OS 322 d, "
+                             f"PMID {_OSCCRT.split(':')[1]}); but tonsillar/caudal SCC die predominantly of "
+                             "pulmonary metastasis despite high local response.",
+                             _OSCCECT, "measured local control of rostral/lingual/gingival subset; "
                                        "tonsillar/caudal and metastatic routes remain open"),
                    ("tonsillar/caudal-location", "nodal/pulmonary-metastasis")),
         },
