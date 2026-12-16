@@ -50,6 +50,16 @@ hypofractionated RT gave finite OS with urethral-involvement cases doing worse a
 effect on distant metastasis). The closed-route total is unchanged at 9; PARTIALs increased
 by 7 (32 -> 45). Every verdict stays OPEN.
 
+**Evidence-grade enrichments (route already PARTIAL; grade strengthened, verdict/tally unchanged).**
+Two 2026 cohorts raise existing PARTIALs from consensus to MEASURED without moving the
+conjunction: (i) CNS meningioma L8 — a 110-dog definitive-intent 10x4 Gy protocol gave median
+time-to-progression 873 d / OS 756 d / disease-specific survival 1078 d at 10% transient toxicity
+(Ahrens 2026, PMID 42304866), plus a 21-dog surgery±RT series at MST 845 d (Uno 2026, PMID
+42379561), correcting the earlier "<1 year" claim (true only for the glioma side of that route);
+(ii) pulmonary carcinoma L8 — a 39-dog cohort makes lobectomy the measured best modality (MST
+568 d; Louie 2026, PMID 41960352). Both routes stay PARTIAL: meningioma recurs (28%) and
+glioma is non-durable; pulmonary nodal/metastatic disease is unaddressed.
+
 ## 3. First-class negatives (the combination was tried and failed, at the bar)
 
 - **OSA L3/L10 (bypass/metabolic):** adjuvant sirolimus (mTOR inhibition) — the
@@ -75,6 +85,12 @@ by 7 (32 -> 45). Every verdict stays OPEN.
   PMID 28193671), but the prospective intensification follow-up **failed to replicate**
   any survival benefit and worsened toxicity (PMID 32187827). A non-confirmed phase II
   signal → OPEN (invariant 6).
+- **Pulmonary carcinoma L8 (adjuvant systemic control):** the intuitive add-on —
+  adjuvant maximum-tolerated-dose chemotherapy after lobectomy — was **worse than
+  surgery alone**, shortening time-to-progression (143 vs 427 d, p=0.013) in a 39-dog
+  cohort (Louie 2026, PMID 41960352). Metronomic chemotherapy tripled the PFI over MTD
+  (168 vs 52 d) and beat no treatment in unresectable disease, but is non-durable, so
+  the systemic/metastatic route stays OPEN on a measured post-surgical negative.
 
 ## 4. Named creative candidates documented (preclinical / case-level — route stays OPEN)
 

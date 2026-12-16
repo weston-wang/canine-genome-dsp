@@ -1648,9 +1648,9 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Residual disease and supporting stroma at the primary site drive recurrence.",
-     "closing_mechanism": "surgery +/- radiotherapy controls meningioma; RT measurably shrinks glioma",
+     "closing_mechanism": "surgery +/- radiotherapy durably controls meningioma; RT measurably shrinks glioma",
      "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:43088234+PMID:42043980",
+     "evidence_source": "PMID:42304866+PMID:42379561+PMID:43088234+PMID:42043980",
      "sites_open": [
       "glioma-progressive-disease-by-6-9-months",
       "post-treatment-recurrence"
@@ -3323,9 +3323,9 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "Residual disease and supporting stroma at the primary site drive recurrence.",
-     "closing_mechanism": "lobectomy of a solitary primary",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:ACVIM-pulmonary",
+     "closing_mechanism": "lobectomy of a solitary primary (measured longest survival)",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:41960352",
      "sites_open": [
       "nodal-involvement",
       "multifocal/metastatic-disease"

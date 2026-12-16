@@ -93,6 +93,25 @@ Latest-research check (2022-2026, PubMed-verified):
   standard) and the trial is single-arm (n=10); by the same bar that keeps OSA L9
   open (eVim beat only surgery-alone), glioma L9 stays OPEN -- documented as a
   measured creative candidate, not a standard-beating closure.
+* CNS meningioma (distinct from glioma, and the commonest canine primary brain
+  tumour): the local-control route is MUCH more durable than the glioma side of the
+  same L8. A 110-dog definitive-intent 10x4 Gy radiotherapy protocol gave median
+  time-to-progression 873 d, overall survival 756 d and disease-specific survival
+  1078 d with only 10% transient toxicity (Ahrens et al. 2026, Vet Comp Oncol,
+  PMID 42304866), and a 21-dog surgery +/- RT series gave MST 845 d with 28%
+  recurrence and no statistically proven incremental RT benefit (Uno et al. 2026,
+  JAAHA, PMID 42379561). This corrects the earlier claim that CNS survival is <1
+  year -- true for glioma, false for meningioma -- so the meningioma L8 PARTIAL is a
+  years-durable local control; recurrence (28%) and the glioma subtype keep it PARTIAL.
+* Pulmonary carcinoma: a 39-dog cohort gives the first MEASURED survival gradient
+  (Louie et al. 2026, Front Vet Sci, PMID 41960352) -- lobectomy alone had the longest
+  median survival (568 d, best of four modalities), upgrading the L8 lobectomy PARTIAL
+  from consensus to MEASURED. Two first-class findings on the systemic route: adjuvant
+  maximum-tolerated-dose chemotherapy after surgery was WORSE than surgery alone
+  (time-to-progression 143 vs 427 d, p=0.013; a NEGATIVE result), while in advanced/
+  unresectable disease metronomic chemotherapy tripled the progression-free interval
+  over MTD (168 vs 52 d) and beat no treatment -- a real but non-durable systemic
+  benefit, so the metastatic/systemic route stays OPEN.
 * Oral SCC: electrochemotherapy gave MEASURED local control of lingual tumours
   (objective response 85.7%, complete response 71.4%, median OS 270 d), but dogs with
   tonsillar tumours died predominantly of pulmonary metastasis despite 80% local
@@ -210,6 +229,9 @@ _OLAP = "PMID:40616061"    # Pasaol 2025 -- olaparib (PARP) single-agent + DOX-s
 _MMSALV = "PMID:40867733"  # Jang 2025 -- refractory canine MM: verdinexor longest remission, bortezomib+dex active (N=1, non-durable)
 _HCCSBRT = "PMID:42002308" # Newberry 2026 -- SBRT in 12 HCC dogs, MST 301 d but grade 4-5 hepatotoxicity
 _HCCTKI = "PMID:38840628"  # Lee 2024 -- canine HCC lines toceranib>sorafenib sensitivity (in-vitro/xenograft)
+_MENRT = "PMID:42304866"   # Ahrens 2026 -- Zurich 10x4 Gy meningioma RT, 110 dogs, TTP 873 d, OS 756 d, DSS 1078 d
+_MENSURG = "PMID:42379561" # Uno 2026 -- meningioma surgery +/- RT, 21 dogs, MST 845 d, 28% recurrence, no proven RT benefit
+_PPCCHEMO = "PMID:41960352" # Louie 2026 -- 39-dog PPC: surgery MST 568 d; adjuvant MTD worse; metronomic PFI 3x MTD
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -394,12 +416,19 @@ def _pulmonary_carcinoma() -> ClosureLedger:
         "lung lobectomy (solitary primary)",
         {
             "L8": (ClosureStatus.PARTIAL,
-                   "lobectomy of a solitary primary",
-                   _consensus("pulm-lobectomy",
-                              "Lobectomy of a solitary canine pulmonary carcinoma can be locally curative "
-                              "(consensus); nodal involvement and multifocal/metastatic disease markedly "
-                              "worsen outcome and are not closed.",
-                              "consensus:ACVIM-pulmonary"),
+                   "lobectomy of a solitary primary (measured longest survival)",
+                   _measured("pulm-lobectomy",
+                             "Lobectomy of a solitary canine pulmonary carcinoma gives the longest MEASURED "
+                             "survival -- median 568 d, significantly better than every other modality in a "
+                             f"39-dog cohort (PMID {_PPCCHEMO.split(':')[1]}); nodal involvement and multifocal/"
+                             "metastatic disease markedly worsen outcome and are not closed. Systemic control is "
+                             "weak: adjuvant maximum-tolerated-dose chemotherapy after surgery was WORSE than "
+                             "surgery alone (time-to-progression 143 vs 427 d, p=0.013), and for advanced/"
+                             "unresectable disease chemotherapy only delayed progression (metronomic PFI 168 d "
+                             "vs MTD 52 d; stable disease 57%, partial response 29%) -- better than no treatment "
+                             "but non-durable, so the metastatic/systemic route stays open.",
+                             _PPCCHEMO, "measured: surgery MST 568 d (best); adjuvant MTD harmful; "
+                                        "metronomic modest + non-durable"),
                    ("nodal-involvement", "multifocal/metastatic-disease")),
         },
     )
@@ -492,16 +521,20 @@ def _cns_glioma_meningioma() -> ClosureLedger:
         "surgical resection +/- radiotherapy (meningioma); radiotherapy (glioma)",
         {
             "L8": (ClosureStatus.PARTIAL,
-                   "surgery +/- radiotherapy controls meningioma; RT measurably shrinks glioma",
+                   "surgery +/- radiotherapy durably controls meningioma; RT measurably shrinks glioma",
                    _measured("cns-rt",
-                             "Canine meningioma is often well controlled by surgery +/- radiotherapy; and "
-                             "radiotherapy measurably controls glioma too -- single-fraction stereotactic "
-                             "radiosurgery shrank tumour ~75% at 3 mo with median survival 281-325 d vs 27 d "
-                             "unirradiated (p<.005), and a 106-dog IMRT series showed glioma volume -83% at "
-                             "6 mo with lasting neurologic improvement. Survival is <1 year and progressive "
-                             "disease returns, so RT slows but does not close.",
-                             _GLIORT + "+" + _GLIORT2,
-                             "measured tumour control and survival gain; non-durable, recurrence returns"),
+                             "Meningioma (the commonest canine primary brain tumour) is durably controlled: a "
+                             "110-dog definitive-intent 10x4 Gy protocol gave median time-to-progression 873 d, "
+                             "overall survival 756 d and disease-specific survival 1078 d with only 10% transient "
+                             f"toxicity (PMID {_MENRT.split(':')[1]}), and a 21-dog surgery +/- RT series gave MST "
+                             f"845 d (PMID {_MENSURG.split(':')[1]}) -- so the meningioma local route is years-durable, "
+                             "not <1 year. Glioma responds too -- single-fraction stereotactic radiosurgery shrank "
+                             "tumour ~75% at 3 mo with median survival 281-325 d vs 27 d unirradiated (p<.005), and a "
+                             "106-dog IMRT series showed glioma volume -83% at 6 mo with lasting neurologic "
+                             "improvement -- but glioma survival stays <1 year and recurs. RT durably controls "
+                             "meningioma locally yet closes neither glioma progression nor recurrence overall.",
+                             _MENRT + "+" + _MENSURG + "+" + _GLIORT + "+" + _GLIORT2,
+                             "measured years-durable meningioma control; glioma non-durable, recurrence returns"),
                    ("glioma-progressive-disease-by-6-9-months", "post-treatment-recurrence")),
             # the CNS/BBB is itself the sanctuary -- state it explicitly rather than leave it generic
             "L6": (ClosureStatus.OPEN,
