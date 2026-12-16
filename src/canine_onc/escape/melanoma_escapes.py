@@ -51,6 +51,20 @@ recorded as first-class candidates, not closures):
   gene induction and tolerated dosing, no efficacy endpoint (dogs went to surgery)
   (Lenz et al. 2025, J Immunother Cancer, PMID 41381219). On-target innate priming
   without demonstrated clinical benefit.
+
+A SECOND obtainable checkpoint agent corroborates the L9 PARTIAL (without raising it
+past gilvetmab): the canine chimeric anti-PD-L1 antibody c4G12/HFC-L1 engages the
+same PD-1/PD-L1 axis from the ligand side. In a randomized dose-ranging study in
+stage-IV pulmonary-metastatic oral melanoma (n=8-9 per arm), 5-10 mg/kg gave
+numerically longer median OS than 2 mg/kg with a similar safety profile (Hosoya et al.
+2025, Vet Sci, PMID 41012775), and in a 12-dog multi-histotype exploratory study ORR
+was 10% with a lung-metastasis response in a ceruminous carcinoma (Takagi et al. 2025,
+J Vet Med Sci, PMID 41083373). Two independent anti-PD-L1 studies engage the axis in
+the distant-metastatic setting but remain small/exploratory and non-durable (OS gains
+not statistically significant), so L9/L6 stay PARTIAL/OPEN. A preclinical anti-PD-1
+(2H4) showed target engagement in a Beagle model but no tumour-shrinkage difference
+versus control (He et al. 2026, Vet Immunol Immunopathol, PMID 42580049) -- earlier
+still.
 """
 
 from __future__ import annotations
