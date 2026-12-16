@@ -54,7 +54,13 @@ Latest-research check (2022-2026, PubMed-verified):
 * Nasal carcinoma: stereotactic body radiotherapy (SBRT) is in use, but the recent
   canine work is mechanistic (post-SBRT sinonasal immune dynamics, neutrophil/
   interferon shifts), not a durable-control outcome study (Ammons et al. 2026, Radiat
-  Res, PMID 43164198). L8 stays PARTIAL with high post-RT recurrence unclosed.
+  Res, PMID 43164198). Two larger 2025 palliative-RT cohorts quantify the measured-
+  but-non-durable local PARTIAL: a cyclical hypofractionated 'quad-shot' protocol in
+  81 dogs gave clinical improvement in 77-90% with median PFI 207 d / OST 296 d
+  (Cabral et al. 2025, Vet Comp Oncol, PMID 40851414), and a 41-dog comparison of two
+  palliative protocols achieved ~100% clinical-sign control with MST 298-375 d (Hayes
+  et al. 2025, Vet Radiol Ultrasound, PMID 41047698) -- high symptomatic response,
+  finite survival, progression the rule. L8 stays PARTIAL with high post-RT recurrence unclosed.
   Combination re-examination of the immune route (L9): a single stage-IV nasal
   adenocarcinoma achieved radiographic complete response and 638-day survival on
   anti-PD-1 mAb + toceranib (Hu et al. 2026, Vet Med Sci, PMID 41772973) -- a
@@ -201,6 +207,7 @@ _OSCCRT = "PMID:41330080"  # Maeda 2026 -- accelerated fx RT gingival SCC, 93% r
 _I131 = "PMID:40467525"    # Chamseddine 2025 -- I-131 in 32 dogs with thyroid carcinoma; SAA OR 10.28 (p=.02)
 _PHEOTOC = "PMID:39973216" # Chalfon 2025 -- toceranib, 10 inoperable PCC: 80% clinical benefit, mPFS 112 d
 _OLAP = "PMID:40616061"    # Pasaol 2025 -- olaparib (PARP) single-agent + DOX-sensitiser in canine leukaemia/lymphoma lines (in-vitro)
+_MMSALV = "PMID:40867733"  # Jang 2025 -- refractory canine MM: verdinexor longest remission, bortezomib+dex active (N=1, non-durable)
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -215,8 +222,14 @@ def _multiple_myeloma() -> ClosureLedger:
                              "Alkylator + prednisolone is genuinely active in canine multiple myeloma "
                              "(median survival 540 d; response significantly related to prognosis), but "
                              "relapse is the rule and hypercalcaemia / Bence-Jones proteinuria shorten "
-                             "survival.",
-                             _MM, "measured MST and prognostic response; not curative"),
+                             "survival. For the relapsed/refractory fraction the creative salvage agents "
+                             "are documented only at case level and are non-durable: verdinexor (XPO1) "
+                             "gave the longest stable remission and bortezomib+dexamethasone controlled "
+                             f"hyperglobulinaemia, but toxicity limited use and the dog died of "
+                             f"hyperviscosity (PMID {_MMSALV.split(':')[1]}); 2nd-line proteasome "
+                             "inhibitors and TKIs showed limited efficacy.",
+                             _MM, "measured MST and prognostic response; not curative; refractory salvage "
+                                  "is case-level and non-durable"),
                    ("relapsed/refractory-disease", "hypercalcaemic/high-burden-cases")),
         },
     )
