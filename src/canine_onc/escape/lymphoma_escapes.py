@@ -69,6 +69,10 @@ _TCAR = "PMID:42480604"
 # XPO1 inhibitor verdinexor (KPT-335) + doxorubicin/vincristine suppressed canine
 # lymphoma cell proliferation more than single agents -- in-vitro only (Primarizky 2026).
 _XPO1INV = "PMID:41285475"
+# BH3-mimetic (venetoclax) sensitivity is T-cell-restricted in vitro: neoplastic canine
+# T lymphocytes are VEN-sensitive (EC50 ~0.023 uM) but most non-indolent B-cell cancers
+# are RESISTANT (EC50 ~288 uM); BCL2 level does not predict it (Jegatheeson 2023, JVIM).
+_BH3 = "PMID:36433867"
 
 CHOP_PROGRAM = "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)"
 CANDIDATE_PROGRAM = (
@@ -182,10 +186,15 @@ def chop_ledger() -> ClosureLedger:
             None,
         ),
         # L4 apoptosis/TP53: PARTIAL -- cytotoxic kill clears the TP53-wt bulk, but the
-        # 25.6% TP53-null founder fraction resists.
+        # 25.6% TP53-null founder fraction resists. The obvious creative apoptosis-targeting
+        # fix (a BH3-mimetic) is specifically shown NOT to rescue this disease: canine
+        # non-indolent B-cell lymphoma is venetoclax-RESISTANT in vitro (T-cell only sensitive).
         RouteClosure(
             _U["L4"], ClosureStatus.PARTIAL,
-            "cytotoxic DNA damage clears TP53-wt bulk; TP53-null founders resist",
+            "cytotoxic DNA damage clears TP53-wt bulk; TP53-null founders resist. The creative "
+            f"BH3-mimetic fix does not apply: non-indolent B-cell canine lymphoma is "
+            f"venetoclax-resistant in vitro (EC50 ~288 uM; only neoplastic T cells are sensitive), "
+            f"PMID {_BH3.split(':')[1]} -- in-vitro only",
             Claim(
                 "chop-tp53wt-kill",
                 "CHOP clears the TP53-wt bulk (median PFS ~176 d); the TP53-null "
