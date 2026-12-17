@@ -269,7 +269,13 @@ def chop_ledger() -> ClosureLedger:
         # (L-CHOP) would close the ASNS-low subset -- a different program.
         RouteClosure(
             _U["L10"], ClosureStatus.OPEN,
-            "none in base CHOP (L-asparaginase, not in this backbone, would close the ASNS-low subset)",
+            "none in base CHOP (L-asparaginase, not in this backbone, would close the ASNS-low "
+            "subset). A second metabolic dependency is a NAMED CANDIDATE, not a closure: glutaminase "
+            "is over-expressed in canine large-cell alimentary lymphoma lines and the glutaminase "
+            "inhibitor CB-839 (telaglenastat) induced dose-dependent growth suppression, G0/G1 arrest "
+            "and apoptosis with glutamine accumulation and TCA-intermediate depletion in vitro (Sakai "
+            "2025, PMID 40988645) -- canine cell-line data only (no in-vivo/clinical evidence) and in "
+            "alimentary, not multicentric, disease, so the route stays OPEN",
             None,
         ),
     ]
