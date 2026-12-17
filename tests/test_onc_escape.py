@@ -1788,3 +1788,90 @@ def test_clonal_coverage_shortfall_is_the_decision_boundary():
     # the majority's depth is irrelevant: only the worst clone sets the shortfall
     deeper_majority = Subclone("sensitive", 0.9, -5.0, basis)
     assert coverage_shortfall((deeper_majority, uncovered), bar) == pytest.approx(0.05)
+
+
+def test_coupling_is_monotone_never_easier_than_either_parent():
+    """Structural invariant over the whole coupling layer: a coupled closing requirement
+    is NEVER easier than the single-route parent it extends, with equality only at the
+    no-coupling limit (phi=1, pi=0 or d=1, a single subclone). Coupling can only make
+    closure harder. The per-coupling tests check this at one point each; this asserts it
+    as a swept invariant so a future regression that silently loosens a composite is caught.
+    """
+    from canine_onc.escape.apoptotic_priming import (
+        ApoptoticPriming,
+        min_added_neutralisation,
+    )
+    from canine_onc.escape.coupled_escape import (
+        PersisterSubclone,
+        achievable_bypass_suppression,
+        cam_dr_buffer,
+        clonal_persister_cap,
+        coupled_eradication_cap,
+        min_efflux_inhibition_for_bypass,
+        min_neutralisation_in_niche,
+        min_sanctuary_checkpoint_relief,
+    )
+    from canine_onc.escape.immune_dynamics import min_checkpoint_relief
+    from canine_onc.escape.niche_protection import NicheProtection
+    from canine_onc.escape.persister import eradication_rate_cap
+
+    bar = _bar(0.09)
+    kp = 0.5
+
+    # L5xL6: coupled eradication cap <= single-route cap (a lower cap is harder to beat),
+    # equality exactly at phi=1 (a trafficking agent recovers the full kp).
+    kin = _persister_kin(beta=0.02)
+    single_cap = eradication_rate_cap(kin, kp)
+    for phi in (0.1, 0.25, 0.5, 0.9, 1.0):
+        coup = coupled_eradication_cap(kin, _reach(phi), kp)
+        assert coup <= single_cap + 1e-12
+        if phi == 1.0:
+            assert coup == pytest.approx(single_cap)
+    assert coupled_eradication_cap(kin, _reach(0.5), kp) < single_cap
+
+    # L6xL9: coupled checkpoint-relief requirement >= single-route requirement, eq at phi=1.
+    ctrl = _immune(kmax=0.30)
+    single_r = min_checkpoint_relief(ctrl, bar)
+    for phi in (0.2, 0.5, 0.9, 1.0):
+        coup_r = min_sanctuary_checkpoint_relief(ctrl, _reach(phi), bar)
+        assert coup_r >= single_r - 1e-12
+        if phi == 1.0:
+            assert coup_r == pytest.approx(single_r)
+    assert min_sanctuary_checkpoint_relief(ctrl, _reach(0.5), bar) > single_r
+
+    # L8xL4: adherent CAM-DR buffer >= suspension buffer, and the coupled neutralisation
+    # requirement >= the suspension requirement, with equality only at pi=0 or d=1.
+    priming = ApoptoticPriming(g0=0.2, buffer=5.0, basis=_claim(Grade.DERIVED))
+    for pi in (0.0, 0.3, 0.7):
+        niche = NicheProtection(g=0.09, adherent_fraction=0.8, protection=pi,
+                                basis=_claim(Grade.DERIVED))
+        for d in (0.0, 0.5, 1.0):
+            buf = cam_dr_buffer(niche, priming, d)
+            assert buf >= priming.buffer - 1e-12
+            x = 2.0
+            assert (min_neutralisation_in_niche(niche, priming, x, d)
+                    >= min_added_neutralisation(priming, x) - 1e-12)
+            if pi == 0.0 or d == 1.0:
+                assert buf == pytest.approx(priming.buffer)
+
+    # L1xL3: the coupling adds a non-negative efflux-inhibition requirement that only
+    # grows with the pump; achievable suppression is monotone in q and recovers the
+    # un-pumped target (1.0) only at full block.
+    bypass = _bypass_kin()
+    q_weak = min_efflux_inhibition_for_bypass(_efflux(rho=1.0, pump=1.0), bypass)
+    q_strong = min_efflux_inhibition_for_bypass(_efflux(rho=4.0, pump=3.0), bypass)
+    assert q_strong >= q_weak >= 0.0
+    eff = _efflux(rho=4.0, pump=3.0)
+    assert (achievable_bypass_suppression(eff, 0.0)
+            < achievable_bypass_suppression(eff, 0.5)
+            < achievable_bypass_suppression(eff, 1.0))
+    assert achievable_bypass_suppression(eff, 1.0) == pytest.approx(1.0)
+
+    # L5xL7: adding a subclone can only lower (never raise) the population eradication cap,
+    # which is dominated by the worst subclone -- heterogeneity is monotone-harder.
+    a = PersisterSubclone("a", 0.6, beta=0.03, kp=0.20, basis=_claim(Grade.DERIVED))
+    b = PersisterSubclone("b", 0.4, beta=0.01, kp=0.05, basis=_claim(Grade.DERIVED))
+    one = clonal_persister_cap((a,))
+    two = clonal_persister_cap((a, b))
+    assert two <= one
+    assert two == pytest.approx(min(a.cap, b.cap))
