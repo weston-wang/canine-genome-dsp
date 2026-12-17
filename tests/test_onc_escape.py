@@ -1753,6 +1753,109 @@ def test_every_open_cell_cites_a_real_importable_boundary_accessor():
     assert seen > 10, "expected many OPEN cells across these diseases"
 
 
+def test_no_open_cell_is_closable_by_model_without_a_canine_measurement():
+    """Independent, machine-checked confirmation that 'close every OPEN route by a
+    high-fidelity model' is unsatisfiable under AGENTS.md invariants 1 and 7 -- i.e.
+    the remaining OPEN set is data-gated, not model-gated. Three parts, each resting
+    on the platform's own code rather than on narrative judgement.
+
+    Part A -- no OPEN cell has a measured canine value for its closing parameter.
+      The calibration map covers exactly the live OPEN set, and its CALIBRATED count
+      is zero (every cell is BOUNDED or UNCALIBRATED). So no route can be graded
+      CLOSED on real canine data: the measured input a bar-meeting real-data closure
+      would need does not exist for any of them.
+
+    Part B -- the one rigorous-model (Grade.DERIVED) closure mechanism in the platform,
+      construction closure, is exhausted and structurally capped at PARTIAL.
+      construction_promotions_for() leaves zero construction-eligible routes still OPEN
+      (every one it can model-close already is), and promote_by_construction() never
+      yields a CLOSED route -- the orthogonal-effector model only reaches the treated
+      field, so distant disease keeps every such route PARTIAL.
+
+    Part C -- the type system itself refuses model-only closure. A RouteClosure built
+      CLOSED on a model output that carries no canine measurement (Grade.ASSUMED) raises:
+      the refusal is structural, not a reviewer's choice.
+
+    Together: moving any OPEN cell to CLOSED needs either (i) a new CALIBRATED canine
+    measurement (data, not a model -- unavailable for all of them, Part A) or (ii) a new
+    DERIVED model that reaches the route's full scope (the only such model is exhausted
+    and cannot, by its own physics, reach distant disease, Part B). Neither exists, and
+    a sub-bar shortcut is refused (Part C). Hence the goal is unsatisfiable without
+    fabrication -- proven here, not asserted.
+    """
+    import pytest as _pytest
+
+    from canine_onc.escape import calibration as cal
+    from canine_onc.escape import registry
+    from canine_onc.escape.construction_closure import (
+        construction_promotions_for,
+        promote_by_construction,
+    )
+    from canine_onc.escape.evidence import Claim, Grade, Provenance
+    from canine_onc.escape.routes import ClosureStatus, RouteClosure
+
+    # the live OPEN set, enumerated once
+    open_cells = []
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            for cl in led.closures:
+                if cl.status is ClosureStatus.OPEN:
+                    open_cells.append((disease, led, cl))
+    assert len(open_cells) > 100
+
+    # ----- Part A: not one OPEN cell has a CALIBRATED closing parameter -----
+    summary = cal.calibration_summary()
+    assert summary[cal.CalibrationState.CALIBRATED] == 0, (
+        "a CALIBRATED cell would be a real-data closure candidate; none exist"
+    )
+    # the calibration map covers exactly the live OPEN set (no OPEN cell escapes the gate)
+    n_calibration_cells = (
+        summary[cal.CalibrationState.CALIBRATED]
+        + summary[cal.CalibrationState.BOUNDED]
+        + summary[cal.CalibrationState.UNCALIBRATED]
+    )
+    assert n_calibration_cells == len(open_cells), (
+        f"calibration map ({n_calibration_cells}) must cover exactly the live OPEN "
+        f"set ({len(open_cells)})"
+    )
+
+    # ----- Part B: the only DERIVED model (construction closure) is exhausted, PARTIAL-capped -----
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            key = registry._canonical(led.cancer)
+            eligible = set(construction_promotions_for(key))
+            # no construction-eligible route is left OPEN: the model is fully applied
+            for cl in led.closures:
+                if cl.route.tag in eligible:
+                    assert cl.status is not ClosureStatus.OPEN, (
+                        f"{key}/{cl.route.tag}: construction-eligible but still OPEN "
+                        f"-- an unwired model promotion would be a real lever"
+                    )
+            # and re-running the model promotes only OPEN->PARTIAL, never to CLOSED
+            promoted = promote_by_construction(key, led)
+            for cl in promoted.closures:
+                if "construction" in (cl.closing_mechanism or ""):
+                    assert cl.status is ClosureStatus.PARTIAL, (
+                        f"{key}/{cl.route.tag}: construction closure must cap at PARTIAL"
+                    )
+
+    # ----- Part C: the type system refuses a model-only (sub-bar) CLOSED -----
+    _, _, sample = open_cells[0]
+    model_output_without_a_measurement = Claim(
+        "proof-sub-bar-model-output",
+        "a model result carrying no canine measurement",
+        Provenance(Grade.ASSUMED, source="model:no-canine-input"),
+    )
+    assert model_output_without_a_measurement.is_open  # ASSUMED fails the bar
+    with _pytest.raises(ValueError):
+        RouteClosure(
+            sample.route,
+            ClosureStatus.CLOSED,
+            "attempt to close on a model output with no measured canine input",
+            model_output_without_a_measurement,
+        )
+
+
 # --------------------------------------------------------------------------
 # decision-boundary accessors complete the suite across all ten route models
 # --------------------------------------------------------------------------
