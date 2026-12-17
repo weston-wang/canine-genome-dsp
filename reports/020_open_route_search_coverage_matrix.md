@@ -63,6 +63,12 @@ pass, spanning every disease and the route-types L2/L4/L5/L6/L9/L10:
   glioma-CED, melanoma-metabolic, lactate/MCT1, STS-eribulin, urothelial-metabolic.
 - **Round 4** (L9 immune cells + CAR-T/vaccine): MCT, mammary, urothelial, glioma-DC,
   thyroid, leukemia, gastric, MM.
+- **Round 5** (driver L2/L3 + metastasis L6 cells): hemangiosarcoma-angiogenesis/PI3K,
+  glioma-EGFR/PDGFRA, oral-SCC-EGFR, melanoma-KIT/NRAS, OSA-lung-metastasis,
+  MCT-avapritinib, melanoma-brain-metastasis. **No new encodable finding** — 5/8 queries
+  zero; the one HSA hit (toceranib+propranolol+piroxicam, n=1 presumptive case,
+  PMID 42319213) was already a module constant and is now also wired into the HSA L3
+  route text (a code↔docstring consistency fix). Strong confirmation of saturation.
 
 ### Encodings (9 total — all graded sub-closure; no route changed status)
 

@@ -147,7 +147,10 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
                      "eBAT EGF/uPAR angiotoxin gave a promising single-cycle phase I-II signal "
                      "[6-mo survival 40->70%, PMID 28193671] that the prospective intensification "
                      "follow-up FAILED to replicate, PMID 32187827 -- a non-confirmed signal, not a "
-                     "closure)", None),
+                     "closure. A multimodal angiogenesis-directed combination (toceranib + propranolol "
+                     f"+ piroxicam) produced sustained remission in ONE unresectable presumptive-HSA dog "
+                     f"(PMID {_TPP.split(':')[1]}) -- a single, histologically-unconfirmed case, a named "
+                     "candidate combination well below the closure bar)", None),
         # Apoptosis: PARTIAL -- doxorubicin extends survival only modestly.
         RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
                      "doxorubicin clears some chemo-sensitive disease; benefit is modest and non-durable",
