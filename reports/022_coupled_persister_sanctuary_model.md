@@ -1,4 +1,4 @@
-# 022 — Coupled escape models: persister-in-sanctuary (L5 × L6) and clonal-persister (L5 × L7)
+# 022 — Coupled escape models: L5×L6 (persister-in-sanctuary), L5×L7 (clonal-persister), L6×L9 (sanctuary-immune)
 
 Computational higher-fidelity upgrade. The ten route models each decide one escape
 mechanism in isolation; that is a real simplification, because two routes acting
@@ -67,10 +67,32 @@ is a boolean conjunction over named subclones (never odds, invariant 7), reports
 uncovered subclones by name, and refuses to close on any illustrative subclone basis or
 without a bar-meeting `kp`.
 
+## Third coupling: sanctuary × immune privilege (L6 × L9)
+
+The sanctuary model's one structural escape from penetration limits is a *trafficking*
+effector (φ=1 by construction). But the effector that traffics is an immune cell, so its
+kill in the compartment is governed by the immune model's saturating ceiling, which the
+local microenvironment can suppress. Composed, the delivered immune kill is
+
+```
+delivered = phi · kmax·(1 + relief)      closure needs it ≥ g + bar
+```
+
+and the required checkpoint relief is the immune boundary inflated by `1/phi`:
+`r_min = max(0, (g+bar)/(phi·kmax) − 1)`.
+
+**The trade neither single-route model sees.** The sanctuary model treats the kill as a
+fixed input (so φ=1 always looks decisive); the immune model assumes full access (so it
+ignores penetration). Coupled, the φ=1 trafficking advantage is **worthless in an
+immune-privileged compartment** (small `kmax` → large `r_min` even at φ=1), and a high
+local ceiling is worthless if a non-trafficking agent cannot reach it. `immune_sanctuary_closure`
+closes only when `kmax`, `phi` and a checkpoint-relief are each bar-meeting and the
+delivered kill beats `g + bar`.
+
 ## Verification
 
-- `pytest tests/test_onc_escape.py` → 71 passed (3 coupled-model tests: the L5xL6 cap is
+- `pytest tests/test_onc_escape.py` → 72 passed (4 coupled-model tests: the L5xL6 cap is
   strictly below either single route and scales as `1/phi`; the closure refuses every
-  unmeasured input; and the L5xL7 worst-cap subclone is not the worst-proliferating one). Full suite 194 passed
+  unmeasured input; and the L5xL7 worst-cap subclone is not the worst-proliferating one; and the L6xL9 phi=1 advantage trades off against local immune suppression). Full suite 195 passed
   / 2 skipped.
 - `ruff check src/canine_onc` → clean.

@@ -56,6 +56,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.immune_dynamics import ImmuneControl
 from canine_onc.escape.margin import GrowthBar
 from canine_onc.escape.persister import PersisterKinetics
 from canine_onc.escape.routes import ClosureStatus, EscapeRoute, RouteClosure
@@ -67,6 +68,9 @@ __all__ = [
     "clonal_persister_closure",
     "coupled_closure",
     "coupled_eradication_cap",
+    "coupled_immune_sanctuary_kill",
+    "immune_sanctuary_closure",
+    "min_sanctuary_checkpoint_relief",
     "min_sanctuary_persister_kill",
     "uncovered_persister_subclones",
 ]
@@ -301,4 +305,115 @@ def clonal_persister_closure(
                             derived, sites_open=caveat_sites)
     return RouteClosure(route, ClosureStatus.CLOSED,
                         f"every subclone's dormancy cap clears the bar (margin {margin:+.3f}/day)",
+                        derived)
+
+
+# ---------------------------------------------------------------------------
+# Coupled sanctuary x immune privilege (L6 x L9)
+# ---------------------------------------------------------------------------
+# The sanctuary model's one structural escape from penetration limits is a *trafficking*
+# effector (phi=1 by construction) -- but the effector that traffics is an immune cell,
+# so its kill in the compartment is governed by the immune model's saturating ceiling,
+# which the local microenvironment can suppress. Compose them: the delivered immune kill
+# in the sanctuary is phi * kmax*(1+relief). The sanctuary advantage (phi->1) and the
+# immune suppression (small kmax) trade off -- phi=1 is worthless if the compartment is
+# immune-privileged, and a high local kmax is worthless if a non-trafficking agent cannot
+# reach it. Neither single-route model sees the trade: the sanctuary model treats the
+# kill as a fixed input, the immune model assumes full access.
+
+
+def coupled_immune_sanctuary_kill(
+    ctrl: ImmuneControl, reach: SanctuaryReach, relief: float = 0.0
+) -> float:
+    """Immune kill actually delivered to the sanctuary: ``phi * kmax*(1+relief)`` (per day).
+
+    A trafficking effector has ``phi=1`` and delivers the full (possibly suppressed) local
+    ceiling; a penetration-limited immune agent is throttled by ``phi`` on top of any
+    microenvironmental suppression already baked into ``kmax``.
+    """
+    if relief < 0:
+        raise ValueError("relief cannot be negative")
+    return reach.phi * ctrl.kmax * (1.0 + relief)
+
+
+def min_sanctuary_checkpoint_relief(
+    ctrl: ImmuneControl, reach: SanctuaryReach, bar: GrowthBar
+) -> float:
+    """Smallest checkpoint relief ``r`` that closes the coupled sanctuary-immune route.
+
+    Decision boundary for L6 x L9: the delivered immune kill must beat regrowth by the
+    bar, ``phi*kmax*(1+r) >= g + bar``, so ``r_min = max(0, (g+bar)/(phi*kmax) - 1)``.
+    This is the immune boundary inflated by ``1/phi``: a penetration-limited sanctuary
+    demands proportionally more checkpoint relief, and ``inf`` when ``phi*kmax = 0``
+    (no immune kill can be delivered, whatever the relief). Shows the trade explicitly --
+    the ``phi=1`` trafficking advantage only helps when the local ceiling ``kmax`` is not
+    suppressed to near zero.
+    """
+    denom = reach.phi * ctrl.kmax
+    if denom <= 0.0:
+        return float("inf")
+    return max(0.0, (ctrl.g + bar.rate_per_day) / denom - 1.0)
+
+
+def immune_sanctuary_closure(
+    route: EscapeRoute,
+    ctrl: ImmuneControl,
+    *,
+    reach: SanctuaryReach,
+    relief: float,
+    bar: GrowthBar,
+    relief_evidence: Claim | None = None,
+    caveat_sites: tuple[str, ...] = (),
+) -> RouteClosure:
+    """Decide the coupled sanctuary-immune route from the composed arithmetic.
+
+    OPEN unless the immune-kinetics basis (``kmax``) and sanctuary reach basis (``phi``)
+    both meet the bar, a bar-meeting checkpoint-relief is supplied, AND the delivered
+    immune kill ``phi*kmax*(1+relief)`` beats regrowth by the bar. Strictly harder than
+    either the sanctuary or the immune gate alone.
+    """
+    delivered = coupled_immune_sanctuary_kill(ctrl, reach, relief)
+    required = ctrl.g + bar.rate_per_day
+    reach_kind = "trafficking effector" if reach.trafficking else f"penetration phi={reach.phi:.2f}"
+
+    open_reason: str | None = None
+    if not ctrl.basis_meets_bar:
+        open_reason = ("immune kinetics (the local kill ceiling kmax) are not measured in dogs; the "
+                       f"delivered sanctuary immune kill {delivered:.3f}/day rests on an illustrative basis")
+    elif not reach.basis_meets_bar:
+        open_reason = (f"sanctuary reach ({reach_kind}) is not measured in dogs; a trafficking immune "
+                       "effector must be shown to reach and function in the compartment")
+    elif relief_evidence is None or relief_evidence.is_open:
+        open_reason = "no bar-meeting checkpoint-relief evidence; the local immune ceiling is unlifted"
+    elif delivered < required:
+        open_reason = (f"delivered sanctuary immune kill {delivered:.3f}/day ({reach_kind}) is short of "
+                       f"regrowth+bar {required:.3f}/day: phi={reach.phi:.2f} and kmax={ctrl.kmax:.3f} "
+                       "trade off (sanctuary access vs local immune suppression)")
+
+    if open_reason is not None:
+        return RouteClosure(route, ClosureStatus.OPEN, f"none ({open_reason})", None)
+
+    margin = delivered - required
+    derived = Claim(
+        name=f"{route.tag}-coupled-sanctuary-immune-margin",
+        statement=(
+            f"Coupled L6xL9 model: {reach_kind} delivers immune kill phi*kmax*(1+r)={delivered:.3f}/day "
+            f"vs regrowth+bar {required:.3f}/day -> margin {margin:+.3f}/day."
+        ),
+        provenance=Provenance(
+            Grade.DERIVED,
+            source=f"derivation:coupled-sanctuary-immune+{relief_evidence.provenance.source}",
+            note="composes the sanctuary access fraction with the saturating immune ceiling; the "
+                 "phi=1 trafficking advantage and local immune suppression trade off, which neither "
+                 "single-route model sees",
+        ),
+        tags=relief_evidence.tags,
+    )
+    if caveat_sites:
+        return RouteClosure(route, ClosureStatus.PARTIAL,
+                            f"coupled sanctuary-immune kill clears the bar (margin {margin:+.3f}/day); "
+                            "named sites remain",
+                            derived, sites_open=caveat_sites)
+    return RouteClosure(route, ClosureStatus.CLOSED,
+                        f"coupled sanctuary-immune kill clears the bar (margin {margin:+.3f}/day)",
                         derived)

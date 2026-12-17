@@ -1479,6 +1479,66 @@ def test_coupled_clonal_persister_worst_cap_is_not_the_worst_proliferating_clone
     assert rc3.status is ClosureStatus.OPEN
 
 
+def test_coupled_sanctuary_immune_trades_access_against_local_suppression():
+    """Higher-fidelity L6xL9: the delivered immune kill is phi*kmax*(1+relief). A
+    trafficking effector's phi=1 advantage is worthless in an immune-privileged
+    (low-kmax) compartment, and the required relief scales as 1/phi -- a trade neither
+    single-route model sees."""
+    from canine_onc.escape.coupled_escape import (
+        coupled_immune_sanctuary_kill,
+        immune_sanctuary_closure,
+        min_sanctuary_checkpoint_relief,
+    )
+    from canine_onc.escape.immune_dynamics import ImmuneControl
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+
+    bar = LYMPHOMA_GROWTH_BAR  # 0.09/day
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    ctrl = ImmuneControl(g=0.09, kmax=0.30, e_half=1.0,
+                         basis=Claim("imm", "illustrative immune kinetics", prov))
+    traffic = _reach(1.0, trafficking=True, grade=Grade.MEASURED)
+    pen = _reach(0.25, grade=Grade.MEASURED)
+    # trafficking effector delivers the full local ceiling; penetration-limited is throttled
+    assert coupled_immune_sanctuary_kill(ctrl, traffic, relief=0.0) == pytest.approx(0.30)
+    assert coupled_immune_sanctuary_kill(ctrl, pen, relief=0.0) == pytest.approx(0.075)
+    # required relief scales as 1/phi: penetration-limited needs 4x the (g+bar)/kmax budget
+    r_traffic = min_sanctuary_checkpoint_relief(ctrl, traffic, bar)
+    r_pen = min_sanctuary_checkpoint_relief(ctrl, pen, bar)
+    # g+bar=0.18 <= kmax=0.30, so at phi=1 the raw (g+bar)/kmax-1 is negative -> clamped to 0
+    assert r_traffic == 0.0
+    assert r_pen == pytest.approx(max(0.0, (0.09 + 0.09) / (0.25 * 0.30) - 1.0))
+    assert r_pen > r_traffic
+    # an immune-privileged compartment (kmax -> small) makes even phi=1 insufficient
+    suppressed = ImmuneControl(g=0.09, kmax=0.05, e_half=1.0,
+                               basis=Claim("imm", "illustrative", prov))
+    assert min_sanctuary_checkpoint_relief(suppressed, traffic, bar) > 0.0
+
+    # closure gates (route; measured bases)
+    route = EscapeRoute("L6xL9", "sanctuary-immune", "privileged compartment", "coupled", "test")
+    measured_ctrl = ImmuneControl(g=0.09, kmax=0.30, e_half=1.0,
+                                  basis=Claim("imm", "measured", Provenance(Grade.MEASURED, source="PMID:7")))
+    relief_ok = Claim("r", "measured relief", Provenance(Grade.MEASURED, source="PMID:8"))
+    # (a) trafficking + measured + sufficient ceiling -> CLOSED
+    rc = immune_sanctuary_closure(route, measured_ctrl, reach=traffic, relief=0.0, bar=bar,
+                                  relief_evidence=relief_ok)
+    assert rc.status is ClosureStatus.CLOSED and rc.evidence.provenance.grade is Grade.DERIVED
+    # (b) same ceiling but penetration-limited -> delivered 0.075 < 0.18 -> OPEN
+    rc2 = immune_sanctuary_closure(route, measured_ctrl, reach=pen, relief=0.0, bar=bar,
+                                   relief_evidence=relief_ok)
+    assert rc2.status is ClosureStatus.OPEN and rc2.evidence is None
+    # (c) illustrative (ASSUMED) immune basis -> OPEN
+    illus_ctrl = ImmuneControl(g=0.09, kmax=0.30, e_half=1.0,
+                               basis=Claim("imm", "illustrative",
+                                           Provenance(Grade.ASSUMED, source="placeholder:illustrative")))
+    rc3 = immune_sanctuary_closure(route, illus_ctrl, reach=traffic, relief=0.0, bar=bar,
+                                   relief_evidence=relief_ok)
+    assert rc3.status is ClosureStatus.OPEN
+    # (d) no relief evidence -> OPEN
+    rc4 = immune_sanctuary_closure(route, measured_ctrl, reach=traffic, relief=0.0, bar=bar,
+                                   relief_evidence=None)
+    assert rc4.status is ClosureStatus.OPEN
+
+
 def test_open_verdict_is_data_gated_not_analysis_gated():
     """Shows (not asserts) that the OPEN conjunction can only move with new measured
     data, never by re-analysis of what is already in the repository.

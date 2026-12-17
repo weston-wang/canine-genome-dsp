@@ -72,6 +72,9 @@ from canine_onc.escape.coupled_escape import (
     clonal_persister_closure,
     coupled_closure,
     coupled_eradication_cap,
+    coupled_immune_sanctuary_kill,
+    immune_sanctuary_closure,
+    min_sanctuary_checkpoint_relief,
     min_sanctuary_persister_kill,
     uncovered_persister_subclones,
 )
@@ -232,6 +235,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "clonal_persister_cap",
     "clonal_persister_closure",
     "uncovered_persister_subclones",
+    # higher-fidelity coupled sanctuary-immune model (L6 x L9)
+    "coupled_immune_sanctuary_kill",
+    "immune_sanctuary_closure",
+    "min_sanctuary_checkpoint_relief",
     # higher-fidelity two-compartment sanctuary/distant-reservoir model (L6)
     "SanctuaryReach",
     "delivered_kill",
