@@ -1341,6 +1341,99 @@ def test_every_open_cell_proposes_a_candidate_combination_that_changes_no_verdic
     assert closed == 10  # the candidates are hypotheses, not closures
 
 
+def test_coupled_persister_sanctuary_cap_is_stricter_than_either_route_alone():
+    """Higher-fidelity L5xL6: a persister pool in a sanctuary is capped at
+    beta + phi*kp -- the dormancy ceiling with the persister-directed kill throttled
+    by sanctuary penetration. Strictly below what either single-route model allows."""
+    from canine_onc.escape.coupled_escape import (
+        coupled_eradication_cap,
+        min_sanctuary_persister_kill,
+    )
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+    from canine_onc.escape.persister import eradication_rate_cap
+
+    kin = _persister_kin(beta=0.02, tau=0.0)
+    kp = 0.30
+    # single-route persister cap (implicitly phi=1): beta + kp
+    assert eradication_rate_cap(kin, kp=kp) == pytest.approx(kin.beta + kp)
+    # coupled cap at phi=0.1 is throttled: beta + 0.1*kp << beta + kp
+    penetration = _reach(0.1, grade=Grade.MEASURED)
+    coupled = coupled_eradication_cap(kin, penetration, kp)
+    assert coupled == pytest.approx(kin.beta + 0.1 * kp)
+    assert coupled < eradication_rate_cap(kin, kp=kp)
+    # a trafficking persister-agent (phi=1) recovers the full kp -- what dose cannot buy
+    traffic = _reach(1.0, trafficking=True, grade=Grade.MEASURED)
+    assert coupled_eradication_cap(kin, traffic, kp) == pytest.approx(kin.beta + kp)
+    # the boundary scales as 1/phi: penetration-limited sanctuary needs proportionally more kp
+    bar = LYMPHOMA_GROWTH_BAR
+    kp_needed_01 = min_sanctuary_persister_kill(kin, penetration, bar)
+    kp_needed_1 = min_sanctuary_persister_kill(kin, traffic, bar)
+    assert kp_needed_01 == pytest.approx((bar.rate_per_day - kin.beta) / 0.1)
+    assert kp_needed_01 == pytest.approx(10.0 * kp_needed_1)
+    # if dormancy alone already clears the bar, no persister agent is required
+    fast = _persister_kin(beta=0.5)
+    assert min_sanctuary_persister_kill(fast, penetration, bar) == 0.0
+
+
+def test_coupled_closure_refuses_unmeasured_inputs_and_is_harder_than_single_routes():
+    """coupled_closure emits CLOSED only when beta, phi and kp are all bar-meeting AND
+    the composed cap beats the bar -- strictly harder than either single-route gate."""
+    from canine_onc.escape.coupled_escape import coupled_closure
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+
+    route = EscapeRoute("L5xL6", "persister-in-sanctuary", "dormant pool behind a barrier",
+                        "coupled", "test")
+    bar = LYMPHOMA_GROWTH_BAR
+    kp_ok = Claim("kp", "measured persister-directed kill",
+                  Provenance(Grade.MEASURED, source="PMID:9"))
+    big_kp = 5.0  # large enough that beta + phi*kp clears the bar even at phi=1
+
+    # (a) illustrative persister kinetics -> OPEN
+    rc = coupled_closure(route, kin=_persister_kin(basis_grade=Grade.ASSUMED),
+                         reach=_reach(1.0, trafficking=True, grade=Grade.MEASURED),
+                         kp=big_kp, bar=bar, kp_evidence=kp_ok)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) illustrative sanctuary reach -> OPEN
+    rc2 = coupled_closure(route, kin=_persister_kin(),
+                          reach=_reach(0.9, grade=Grade.ASSUMED),
+                          kp=big_kp, bar=bar, kp_evidence=kp_ok)
+    assert rc2.status is ClosureStatus.OPEN
+
+    # (c) no bar-meeting persister agent -> OPEN (cytotoxic cannot beat dormancy)
+    rc3 = coupled_closure(route, kin=_persister_kin(),
+                          reach=_reach(1.0, trafficking=True, grade=Grade.MEASURED),
+                          kp=big_kp, bar=bar, kp_evidence=None)
+    assert rc3.status is ClosureStatus.OPEN
+
+    # (d) all measured but penetration-limited so the coupled cap is short -> OPEN,
+    #     even though a trafficking effector with the same kp WOULD close it.
+    #     beta=0.02, phi=0.02, kp=1.0 -> cap 0.02 + 0.02 = 0.04 < bar 0.09.
+    short = _reach(0.02, grade=Grade.MEASURED)
+    small_kp = 1.0
+    rc4 = coupled_closure(route, kin=_persister_kin(), reach=short,
+                          kp=small_kp, bar=bar, kp_evidence=kp_ok)
+    assert rc4.status is ClosureStatus.OPEN
+    # same kp via a trafficking effector (phi=1): cap 0.02 + 1.0 = 1.02 >> bar -> CLOSED
+    rc4b = coupled_closure(route, kin=_persister_kin(),
+                           reach=_reach(1.0, trafficking=True, grade=Grade.MEASURED),
+                           kp=small_kp, bar=bar, kp_evidence=kp_ok)
+    assert rc4b.status is ClosureStatus.CLOSED
+
+    # (e) measured trafficking effector with a bar-meeting kp -> CLOSED on a DERIVED claim
+    rc5 = coupled_closure(route, kin=_persister_kin(),
+                          reach=_reach(1.0, trafficking=True, grade=Grade.MEASURED),
+                          kp=big_kp, bar=bar, kp_evidence=kp_ok)
+    assert rc5.status is ClosureStatus.CLOSED
+    assert rc5.evidence.provenance.grade is Grade.DERIVED
+    # with caveats -> PARTIAL
+    rc6 = coupled_closure(route, kin=_persister_kin(),
+                          reach=_reach(1.0, trafficking=True, grade=Grade.MEASURED),
+                          kp=big_kp, bar=bar, kp_evidence=kp_ok,
+                          caveat_sites=("antigen-loss-variant",))
+    assert rc6.status is ClosureStatus.PARTIAL and rc6.sites_open
+
+
 def test_open_verdict_is_data_gated_not_analysis_gated():
     """Shows (not asserts) that the OPEN conjunction can only move with new measured
     data, never by re-analysis of what is already in the repository.

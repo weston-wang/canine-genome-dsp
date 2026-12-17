@@ -66,6 +66,11 @@ from canine_onc.escape.clonal_coverage import (
     population_rate,
     uncovered_subclones,
 )
+from canine_onc.escape.coupled_escape import (
+    coupled_closure,
+    coupled_eradication_cap,
+    min_sanctuary_persister_kill,
+)
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
 from canine_onc.escape.driver_addiction import (
     DriverAddiction,
@@ -214,6 +219,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "eradication_rate_cap",
     "min_persister_kill",
     "persister_closure",
+    # higher-fidelity coupled persister-in-sanctuary model (L5 x L6)
+    "coupled_closure",
+    "coupled_eradication_cap",
+    "min_sanctuary_persister_kill",
     # higher-fidelity two-compartment sanctuary/distant-reservoir model (L6)
     "SanctuaryReach",
     "delivered_kill",
