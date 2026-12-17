@@ -776,3 +776,61 @@ def test_persister_closure_refuses_to_close_on_unmeasured_or_cytotoxic_only():
     rc2 = persister_closure(route, measured, kc=1000.0, kp=0.3, bar=LYMPHOMA_GROWTH_BAR,
                             kill_evidence=kill, caveat_sites=("deep-dormancy-subset",))
     assert rc2.status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity sanctuary/distant-reservoir (L6): two-compartment model
+# --------------------------------------------------------------------------
+def _reach(phi, *, trafficking=False, grade=Grade.MEASURED):
+    from canine_onc.escape.sanctuary import SanctuaryReach
+    src = "PMID:1" if grade is not Grade.ASSUMED else "placeholder:illustrative"
+    prov = (Provenance(grade, source=src, transfer_direction="human->dog floor")
+            if grade is Grade.TRANSFERRED else Provenance(grade, source=src))
+    return SanctuaryReach(phi=phi, trafficking=trafficking,
+                          basis=Claim("reach", "sanctuary reach", prov))
+
+
+def test_access_shortfall_is_bar_over_delivered():
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+    from canine_onc.escape.sanctuary import access_shortfall, delivered_kill
+
+    reach = _reach(0.1)  # 10% penetration
+    assert delivered_kill(0.5, reach) == pytest.approx(0.05)
+    # bar 0.090 over delivered 0.05 -> 1.8x short (OPEN)
+    assert access_shortfall(0.5, reach, LYMPHOMA_GROWTH_BAR) == pytest.approx(0.090 / 0.05)
+    # a trafficking effector at phi=1 with a high systemic kill clears it (<1x)
+    traffic = _reach(1.0, trafficking=True)
+    assert access_shortfall(0.5, traffic, LYMPHOMA_GROWTH_BAR) < 1.0
+
+
+def test_sanctuary_closure_refuses_illustrative_penetration_and_shortfalls():
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+    from canine_onc.escape.sanctuary import sanctuary_closure
+
+    route = EscapeRoute("L6", "sanctuary", "distant reservoir", "sanctuary", "test")
+    kill = Claim("k", "systemic kill",
+                 Provenance(Grade.TRANSFERRED, source="PMID:2", transfer_direction="human->dog floor"))
+
+    # (a) penetration not measured in dogs -> OPEN however favourable the number
+    illustrative = _reach(0.9, grade=Grade.ASSUMED)
+    rc = sanctuary_closure(route, systemic_kill_per_day=0.5, reach=illustrative,
+                           bar=LYMPHOMA_GROWTH_BAR, kill_evidence=kill)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) measured but penetration-limited and short of the bar -> OPEN, names the fold-short
+    short = _reach(0.1, grade=Grade.MEASURED)
+    rc2 = sanctuary_closure(route, systemic_kill_per_day=0.5, reach=short,
+                            bar=LYMPHOMA_GROWTH_BAR, kill_evidence=kill)
+    assert rc2.status is ClosureStatus.OPEN
+
+    # (c) measured trafficking effector reaching the compartment above the bar -> CLOSED
+    traffic = _reach(1.0, trafficking=True, grade=Grade.MEASURED)
+    rc3 = sanctuary_closure(route, systemic_kill_per_day=0.5, reach=traffic,
+                            bar=LYMPHOMA_GROWTH_BAR, kill_evidence=kill)
+    assert rc3.status is ClosureStatus.CLOSED
+    assert rc3.evidence.provenance.grade is Grade.DERIVED
+    # with caveats -> PARTIAL
+    rc4 = sanctuary_closure(route, systemic_kill_per_day=0.5, reach=traffic,
+                            bar=LYMPHOMA_GROWTH_BAR, kill_evidence=kill,
+                            caveat_sites=("bulky-macrometastasis",))
+    assert rc4.status is ClosureStatus.PARTIAL

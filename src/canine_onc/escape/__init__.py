@@ -92,6 +92,11 @@ from canine_onc.escape.routes import (
     RouteClosure,
     forbid_odds,
 )
+from canine_onc.escape.sanctuary import (
+    SanctuaryReach,
+    delivered_kill,
+    sanctuary_closure,
+)
 from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
 from canine_onc.escape.standard_audit import (
     audit_claims,
@@ -148,6 +153,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "eradication_rate_cap",
     "min_persister_kill",
     "persister_closure",
+    # higher-fidelity two-compartment sanctuary/distant-reservoir model (L6)
+    "SanctuaryReach",
+    "delivered_kill",
+    "sanctuary_closure",
     # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
     "SurvivalArm",
     "SurvivalSuppression",
