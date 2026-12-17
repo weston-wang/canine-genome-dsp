@@ -146,6 +146,7 @@ no systemic route):
 from __future__ import annotations
 
 from canine_onc.escape.construction_closure import promote_by_construction
+from canine_onc.escape.efflux_irrelevance import close_efflux_by_irrelevance
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -293,7 +294,10 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      "readout can calibrate",
                      None),
     ]
-    return promote_by_construction(
+    return close_efflux_by_irrelevance(
+        "osteosarcoma",
+        promote_by_construction(
         "osteosarcoma",
         ClosureLedger("canine appendicular osteosarcoma", OSA_PROGRAM, tuple(c)),
+        ),
     )

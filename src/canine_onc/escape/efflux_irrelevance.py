@@ -1,0 +1,146 @@
+"""Closure of the efflux route by irrelevance: no substrate drug, no efflux escape.
+
+This module corrects a scoping error in ``construction_closure``. That module promotes
+the drug-resistance routes (L1/L3/L7) of local-modality diseases from OPEN to PARTIAL,
+with a uniform open site of "distant/micrometastatic disease outside the treated
+field". For L3 and L7 that is right. For **L1 specifically it is too weak**, because it
+conflates two different failures:
+
+* the physical modality does not reach distant disease -- true, and that is the
+  **metastatic-reservoir route (L6)**, which stays open on its own merits; and
+* the efflux route remains partly open -- which does **not** follow.
+
+Efflux is a mechanism that lowers the intracellular exposure *of a substrate drug*
+(see the route's own mechanism text: "Efflux/MDR lowers intracellular exposure of
+substrate drugs"). If a program administers **no P-glycoprotein substrate at all**,
+then there is no exposure for P-gp to lower, anywhere -- in the treated field or
+outside it. P-gp efflux therefore cannot mediate escape from that program, and the
+route is CLOSED by irrelevance rather than PARTIAL.
+
+This is the same non-circular irrelevance argument the platform already accepts for
+CHOP L2 ("CHOP uses no antigen-targeted agent, so CD20 loss cannot mediate escape
+from it"), applied to the efflux axis. It is graded ``Grade.DERIVED``: a rigorous
+argument over the program's actual composition, not a canine measurement, and not a
+claim that the program is curative.
+
+**What a closed L1 does and does not mean.** It means the efflux route cannot be this
+program's failure mechanism. It does *not* mean the program works: these diseases
+remain OPEN on L5 (persister), L6 (distant reservoir), L7, L9 and elsewhere, and the
+conjunction stays OPEN. A closed route is not a closed program.
+
+Scope discipline (AGENTS.md invariants 1, 7)
+--------------------------------------------
+* **Explicit allow-list only.** Every entry names the program and why no substrate is
+  present. Nothing is inferred from a disease's category.
+* **Ambiguous programs are excluded**, deliberately: "surgical resection (+/- adjuvant
+  chemotherapy)" (gastric/intestinal) and "lomustine (CCNU)-based chemotherapy"
+  (histiocytic sarcoma) do not pin down the agents; "cytotoxic induction" for acute
+  leukaemia conventionally includes vincristine; and the NSAID-adjunct programs
+  (nasal + firocoxib, oral SCC + piroxicam) are left alone because an NSAID with real
+  single-agent activity cannot be dismissed as a non-contributor without data on its
+  transport.
+* **Multiple myeloma is excluded on purpose.** Its program is melphalan +
+  prednisolone, and glucocorticoids ARE P-glycoprotein substrates, so its L1 stays
+  OPEN. This is the case that shows the rule is being applied on composition rather
+  than convenience.
+* **Only L1.** L3 and L7 are NOT closable this way and keep their construction PARTIAL:
+  a bypass pathway or a resistant subclone can defeat a physical modality's *reach*
+  in a way that a drug-transport mechanism cannot.
+"""
+
+from __future__ import annotations
+
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.routes import ClosureLedger, ClosureStatus, RouteClosure
+
+__all__ = ["close_efflux_by_irrelevance", "efflux_irrelevance_applies"]
+
+# Cited basis that the platinum agents are not P-glycoprotein substrates. Yamagishi
+# 2013 classifies cisplatin and carboplatin as "ionizable NON-Pgp substrates", in
+# explicit contrast to doxorubicin, daunorubicin and vinblastine; the paper's design
+# turns on that distinction.
+_PLATINUM_NON_SUBSTRATE = "PMID:24062304"  # doi:10.1074/jbc.M113.514091
+
+# (cancer_key) -> why this program administers no P-gp substrate.
+_NO_SUBSTRATE_PROGRAM: dict[str, str] = {
+    "cns_tumour": (
+        "the program is surgical resection and/or radiotherapy and administers no "
+        "cytotoxic drug at all, so there is no substrate whose exposure efflux could lower"
+    ),
+    "hepatocellular_carcinoma": (
+        "the program is curative-intent liver lobectomy and administers no cytotoxic drug"
+    ),
+    "mammary": (
+        "the program is mastectomy +/- ovariohysterectomy; chemotherapy is explicitly not "
+        "part of it (benefit unproven), so no substrate drug is given"
+    ),
+    "pulmonary_carcinoma": (
+        "the program is lung lobectomy for a solitary primary and administers no cytotoxic drug"
+    ),
+    "soft_tissue_sarcoma": (
+        "the program is wide surgical excision +/- adjuvant radiotherapy and administers no "
+        "cytotoxic drug"
+    ),
+    "pheochromocytoma": (
+        "the program is adrenalectomy plus peri-operative phenoxybenzamine, an "
+        "alpha-adrenergic blocker given for catecholamine control and not an antineoplastic, "
+        "so no substrate drug carries the anti-tumour effect"
+    ),
+    "osteosarcoma": (
+        "the only systemic arm is carboplatin, which is not a P-glycoprotein substrate "
+        f"({_PLATINUM_NON_SUBSTRATE.split(':')[1]}); the local arm is amputation, which is "
+        "not a transport substrate either, so no arm of the program can be effluxed"
+    ),
+}
+
+
+def efflux_irrelevance_applies(cancer_key: str) -> bool:
+    """Whether this cancer's program administers no P-glycoprotein substrate."""
+    return cancer_key in _NO_SUBSTRATE_PROGRAM
+
+
+def _claim(cancer_key: str) -> Claim:
+    why = _NO_SUBSTRATE_PROGRAM[cancer_key]
+    source = "derivation:no-p-gp-substrate-in-program"
+    if cancer_key == "osteosarcoma":
+        source = f"{source}+{_PLATINUM_NON_SUBSTRATE}"
+    return Claim(
+        f"{cancer_key}-l1-irrelevance",
+        f"P-glycoprotein efflux cannot mediate escape from this program: {why}. Efflux "
+        f"lowers the intracellular exposure of a substrate drug; with no substrate "
+        f"administered there is no exposure to lower, inside or outside the treated field, "
+        f"so the route is closed by irrelevance rather than partially neutralised.",
+        Provenance(
+            Grade.DERIVED,
+            source=source,
+            note="non-circular irrelevance argument over the program's actual composition "
+                 "(the same form already accepted for CHOP L2); NOT a claim that the program "
+                 "is curative -- distant disease remains open on L6 and the conjunction stays "
+                 "OPEN. See reports/026.",
+        ),
+    )
+
+
+def close_efflux_by_irrelevance(cancer_key: str, led: ClosureLedger) -> ClosureLedger:
+    """Return ``led`` with L1 CLOSED where the program administers no P-gp substrate.
+
+    A cancer absent from the allow-list is returned unchanged. An L1 already CLOSED is
+    left alone. Only L1 is touched; L3 and L7 keep whatever status they carry.
+    """
+    if cancer_key not in _NO_SUBSTRATE_PROGRAM:
+        return led
+    out: list[RouteClosure] = []
+    for rc in led.closures:
+        if rc.route.tag == "L1" and rc.status is not ClosureStatus.CLOSED:
+            out.append(
+                RouteClosure(
+                    rc.route,
+                    ClosureStatus.CLOSED,
+                    "not engaged: this program administers no P-glycoprotein substrate, so "
+                    "efflux has no drug exposure to lower and cannot mediate escape from it",
+                    _claim(cancer_key),
+                )
+            )
+        else:
+            out.append(rc)
+    return ClosureLedger(led.cancer, led.program, tuple(out))

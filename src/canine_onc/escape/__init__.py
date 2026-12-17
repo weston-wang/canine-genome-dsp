@@ -114,6 +114,10 @@ from canine_onc.escape.driver_addiction import (
     min_dependence_for_closure,
     residual_growth_floor,
 )
+from canine_onc.escape.efflux_irrelevance import (
+    close_efflux_by_irrelevance,
+    efflux_irrelevance_applies,
+)
 from canine_onc.escape.efflux_kinetics import (
     EffluxKinetics,
     achievable_intracellular,
@@ -383,6 +387,9 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "combination_space_size",
     "route_coverage",
     "uncoverable_routes",
+    # efflux closed by irrelevance (no P-gp substrate in the program)
+    "close_efflux_by_irrelevance",
+    "efflux_irrelevance_applies",
     # model-based closure: derive the closing parameter, let the data decide
     "DerivationResult",
     "DerivedParameter",

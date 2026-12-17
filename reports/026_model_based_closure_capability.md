@@ -191,3 +191,62 @@ expectations from the live registry, since enumerating a real program legitimate
 the totals.
 
 Verification: `PYTHONPATH=src pytest` → 215 passed / 2 skipped; ruff clean.
+
+## Addendum 3 — the efflux route closed by irrelevance across seven programs
+
+Applying the same reasoning systematically exposed a **scoping error in
+`construction_closure`**, which is corrected in `canine_onc.escape.efflux_irrelevance`.
+
+Construction closure promotes L1/L3/L7 of local-modality diseases to PARTIAL with a
+uniform open site of "distant/micrometastatic disease outside the treated field". For
+L3 and L7 that is right. For **L1 it conflates two different failures**:
+
+- the physical modality does not reach distant disease — true, and that is the
+  **metastatic-reservoir route (L6)**, which stays open on its own merits; and
+- the efflux route remains partly open — which does **not** follow.
+
+Efflux lowers the intracellular exposure *of a substrate drug* (the route's own
+mechanism text). If a program administers **no P-glycoprotein substrate at all**, there
+is no exposure to lower — inside or outside the treated field — so efflux cannot
+mediate escape from that program. L1 is CLOSED by irrelevance, not PARTIAL. This is the
+same non-circular argument already accepted for CHOP L2, applied to the efflux axis,
+and graded `Grade.DERIVED`.
+
+**Seven programs qualify** (PARTIAL → CLOSED):
+
+| disease | program | why no substrate |
+|---|---|---|
+| hepatocellular carcinoma | curative-intent liver lobectomy | no cytotoxic drug at all |
+| primary pulmonary carcinoma | lung lobectomy (solitary primary) | no cytotoxic drug |
+| CNS tumours | surgical resection ± radiotherapy | no cytotoxic drug |
+| mammary carcinoma | mastectomy ± ovariohysterectomy | chemotherapy explicitly not part of it |
+| soft-tissue sarcoma | wide excision ± adjuvant radiotherapy | no cytotoxic drug |
+| pheochromocytoma | adrenalectomy + phenoxybenzamine | an α-blocker for catecholamine control, not an antineoplastic |
+| **appendicular osteosarcoma** | amputation + adjuvant carboplatin | **carboplatin is not a P-gp substrate** (PMID 24062304) |
+
+The osteosarcoma case rests on cited pharmacology: according to PubMed, Yamagishi et al.
+([DOI](https://doi.org/10.1074/jbc.M113.514091), PMID 24062304) classify cisplatin and
+carboplatin as *"ionizable non-Pgp substrates"*, in explicit contrast to doxorubicin,
+daunorubicin and vinblastine — the paper's experimental design turns on the distinction.
+
+**Excluded on purpose, which is what shows the rule is applied on composition rather than
+convenience:**
+
+- **Multiple myeloma stays OPEN** — its program is melphalan + prednisolone, and
+  glucocorticoids *are* P-gp substrates.
+- **Leukaemia** — the acute arm is "cytotoxic induction", conventionally vincristine-containing.
+- **Histiocytic sarcoma** ("CCNU-based chemotherapy") and **gastric/intestinal carcinoma**
+  ("± adjuvant chemotherapy") do not pin down their agents.
+- **Nasal carcinoma (+ firocoxib)** and **oral SCC (+ piroxicam)** are left alone: an NSAID
+  with real single-agent activity cannot be dismissed as a non-contributor without
+  transport data.
+- **Only L1** is touched; L3 and L7 keep their construction PARTIAL.
+
+**Verdict: 148 OPEN / 83 PARTIAL / 19 CLOSED** (from 148 / 90 / 12). Seven PARTIALs
+became CLOSED; no OPEN route moved. Every affected program's **conjunction remains
+OPEN** — asserted in `test_efflux_closes_by_irrelevance_only_where_no_substrate_is_administered`
+— because closing the efflux route leaves the persister, sanctuary, metastatic and
+immune routes untouched. Two tests that encoded the old "L1 must be PARTIAL" expectation
+were updated to the new semantics rather than weakened.
+
+Verification: `PYTHONPATH=src pytest` → 217 passed / 2 skipped; ruff clean.

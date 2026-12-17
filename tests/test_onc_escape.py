@@ -643,7 +643,13 @@ def test_surgical_common_cancers_are_open_with_local_control_partial():
         routes = {r["tag"]: r for r in led.conjunction()["routes"]}
         assert routes[partial_tag]["status"] == "PARTIAL"
         assert routes[partial_tag]["evidence_grade"] == expected_grade[key]
-        assert all(r["status"] != "CLOSED" for r in routes.values())
+        # L1 is now CLOSED by irrelevance (these programs administer no P-gp substrate),
+        # so the meaningful invariant is that the CONJUNCTION still fails, not that no
+        # route is closed. Every other route must remain OPEN or PARTIAL.
+        assert routes["L1"]["status"] == "CLOSED"
+        assert all(
+            r["status"] != "CLOSED" for tag, r in routes.items() if tag != "L1"
+        )
 
 
 # --------------------------------------------------------------------------
@@ -695,7 +701,11 @@ def test_construction_closure_excludes_systemic_and_measured_negative_routes():
     # measured-negative / different-reason OPENs are preserved, not promoted
     osa = {r.route.tag: r for r in ledgers_for("osteosarcoma")[0].closures}
     assert osa["L3"].status is ClosureStatus.OPEN   # 324-dog sirolimus RCT negative
-    assert osa["L1"].status is ClosureStatus.PARTIAL  # placeholder OPEN -> construction PARTIAL
+    # L1 is CLOSED by efflux-irrelevance, not merely construction-PARTIAL: the only
+    # systemic arm is carboplatin, a non-P-gp substrate (PMID 24062304), and amputation
+    # is not a transport substrate either, so efflux cannot mediate escape at all.
+    assert osa["L1"].status is ClosureStatus.CLOSED
+    assert "no-p-gp-substrate" in osa["L1"].evidence.provenance.source
     mel = {r.route.tag: r for r in ledgers_for("melanoma")[0].closures}
     assert mel["L7"].status is ClosureStatus.OPEN   # antigen-loss escape, not drug-resistance
     assert mel["L1"].status is ClosureStatus.PARTIAL
@@ -2543,3 +2553,51 @@ def test_non_substrate_arms_alone_do_not_carry_the_lymphoma_program():
     assert not res.clears_bar
     assert res.margin < -0.07, "shortfall against the growth bar is large, not marginal"
     assert derived_claim(res).is_open
+
+
+def test_efflux_closes_by_irrelevance_only_where_no_substrate_is_administered():
+    """L1 closes where the program gives no P-gp substrate -- and NOT where it does.
+
+    The negative case is the point: multiple myeloma's program is melphalan +
+    prednisolone, and glucocorticoids ARE P-glycoprotein substrates, so its L1 must
+    stay OPEN. Leukaemia's acute arm uses cytotoxic induction and the ambiguous
+    programs ("+/- adjuvant chemotherapy", "CCNU-based") are excluded too. This shows
+    the rule is applied on the program's actual composition, not for convenience.
+    """
+    from canine_onc.escape import registry
+    from canine_onc.escape.efflux_irrelevance import efflux_irrelevance_applies
+    from canine_onc.escape.routes import ClosureStatus
+
+    # included: no P-gp substrate anywhere in the program
+    for key in ("hepatocellular_carcinoma", "pulmonary_carcinoma", "cns_tumour",
+                "mammary", "soft_tissue_sarcoma", "pheochromocytoma", "osteosarcoma"):
+        assert efflux_irrelevance_applies(key), key
+        for led in registry.ledgers_for(key):
+            l1 = next(c for c in led.closures if c.route.tag == "L1")
+            assert l1.status is ClosureStatus.CLOSED, key
+            assert l1.evidence is not None and not l1.evidence.is_open
+            # closing L1 must NOT close the program
+            assert not led.is_closed(), f"{key}: a closed route is not a closed program"
+
+    # excluded: a substrate is present, or the program is ambiguous
+    for key in ("multiple_myeloma", "leukemia", "histiocytic_sarcoma",
+                "gastric_intestinal_carcinoma", "nasal_carcinoma", "oral_scc"):
+        assert not efflux_irrelevance_applies(key), key
+
+    # specifically: myeloma keeps L1 open because prednisolone is a P-gp substrate
+    for led in registry.ledgers_for("multiple_myeloma"):
+        l1 = next(c for c in led.closures if c.route.tag == "L1")
+        assert l1.status is ClosureStatus.OPEN
+
+
+def test_efflux_irrelevance_touches_only_l1():
+    """L3 and L7 keep their construction PARTIAL: a bypass or a resistant subclone can
+    defeat a physical modality's reach in a way a drug-transport mechanism cannot."""
+    from canine_onc.escape import registry
+    from canine_onc.escape.routes import ClosureStatus
+
+    for led in registry.ledgers_for("osteosarcoma"):
+        by = {c.route.tag: c for c in led.closures}
+        assert by["L1"].status is ClosureStatus.CLOSED
+        assert by["L7"].status is ClosureStatus.PARTIAL   # construction, unchanged
+        assert by["L3"].status is ClosureStatus.OPEN      # sirolimus RCT negative, unchanged

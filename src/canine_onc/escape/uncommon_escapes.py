@@ -198,6 +198,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from canine_onc.escape.construction_closure import promote_by_construction
+from canine_onc.escape.efflux_irrelevance import close_efflux_by_irrelevance
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -744,7 +745,7 @@ def _with_construction(key: str, factory: Callable[[], ClosureLedger]) -> Callab
     are absent from the allow-list, so ``promote_by_construction`` returns them
     unchanged -- they stay OPEN.
     """
-    return lambda: promote_by_construction(key, factory())
+    return lambda: close_efflux_by_irrelevance(key, promote_by_construction(key, factory()))
 
 
 # Public map: each ledger carries its construction PARTIALs (single verdict,
