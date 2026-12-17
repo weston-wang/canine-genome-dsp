@@ -61,6 +61,13 @@ from canine_onc.escape.clonal_coverage import (
     uncovered_subclones,
 )
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
+from canine_onc.escape.driver_addiction import (
+    DriverAddiction,
+    driver_closure,
+    growth_under_inhibition,
+    min_dependence_for_closure,
+    residual_growth_floor,
+)
 from canine_onc.escape.efflux_kinetics import (
     EffluxKinetics,
     achievable_intracellular,
@@ -97,7 +104,21 @@ from canine_onc.escape.margin import (
 )
 from canine_onc.escape.mct_escapes import mct_ledger
 from canine_onc.escape.melanoma_escapes import melanoma_ledger
+from canine_onc.escape.metabolic_dependency import (
+    MetabolicDependency,
+    growth_under_starvation,
+    metabolic_closure,
+    min_compensatory_inhibition,
+    plasticity_floor,
+)
 from canine_onc.escape.methodological import methodological_ledger
+from canine_onc.escape.niche_protection import (
+    NicheProtection,
+    effective_kill,
+    min_niche_disruption,
+    niche_closure,
+    protected_kill_ceiling,
+)
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.persister import (
     PersisterKinetics,
@@ -220,6 +241,24 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "max_immune_kill",
     "min_checkpoint_relief",
     "immune_closure",
+    # higher-fidelity oncogene-addiction driver model (L2)
+    "DriverAddiction",
+    "growth_under_inhibition",
+    "residual_growth_floor",
+    "min_dependence_for_closure",
+    "driver_closure",
+    # higher-fidelity CAM-DR niche-protection model (L8)
+    "NicheProtection",
+    "effective_kill",
+    "protected_kill_ceiling",
+    "min_niche_disruption",
+    "niche_closure",
+    # higher-fidelity metabolic-dependency model (L10)
+    "MetabolicDependency",
+    "growth_under_starvation",
+    "plasticity_floor",
+    "min_compensatory_inhibition",
+    "metabolic_closure",
     # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
     "SurvivalArm",
     "SurvivalSuppression",

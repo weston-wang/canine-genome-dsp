@@ -1174,3 +1174,96 @@ def test_immune_closure_refuses_uncalibrated_ceiling_or_unlifted_microenvironmen
     rc2 = immune_closure(route, measured, effector_level=1e6, relief=2.0,
                          bar=bar, relief_evidence=relief_ev, caveat_sites=("antigen-loss-L7",))
     assert rc2.status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity driver addiction (L2), niche protection (L8), metabolism (L10)
+# --------------------------------------------------------------------------
+def _claim(grade, src="PMID:1"):
+    return Claim("ev", "illustrative agent",
+                 Provenance(grade, source=src,
+                            transfer_direction="human->dog floor" if grade is Grade.TRANSFERRED else None))
+
+
+def test_driver_addiction_floors_growth_unless_the_driver_is_essential():
+    from canine_onc.escape.driver_addiction import (
+        DriverAddiction,
+        driver_closure,
+        residual_growth_floor,
+    )
+
+    bar = _bar(0.02)
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    # non-addictive (tumour-suppressor-loss, delta=0.5): full inhibition floors growth at g0/2
+    weak = DriverAddiction(g0=0.09, dependence=0.5, basis=Claim("d", "x", prov))
+    assert residual_growth_floor(weak) == pytest.approx(0.045)
+    route = EscapeRoute("L2", "driver", "driver addiction", "target", "test")
+    rc = driver_closure(route, weak, inhibition=1.0, bar=bar, inhibitor_evidence=_claim(Grade.TRANSFERRED))
+    assert rc.status is ClosureStatus.OPEN   # not addictive enough
+    # addictive driver (delta~1) + obtainable inhibitor -> CLOSED
+    strong = DriverAddiction(g0=0.09, dependence=1.0, basis=Claim("d", "x", prov))
+    rc1 = driver_closure(route, strong, inhibition=1.0, bar=bar, inhibitor_evidence=_claim(Grade.TRANSFERRED))
+    assert rc1.status is ClosureStatus.CLOSED
+    # addictive but NO obtainable canine inhibitor -> OPEN (availability necessary)
+    rc2 = driver_closure(route, strong, inhibition=1.0, bar=bar, inhibitor_evidence=None)
+    assert rc2.status is ClosureStatus.OPEN
+    # uncalibrated addiction -> OPEN
+    assumed = DriverAddiction(g0=0.09, dependence=1.0,
+                              basis=Claim("d", "x", Provenance(Grade.ASSUMED, source="placeholder:x")))
+    rc3 = driver_closure(route, assumed, inhibition=1.0, bar=bar, inhibitor_evidence=_claim(Grade.TRANSFERRED))
+    assert rc3.status is ClosureStatus.OPEN
+
+
+def test_niche_protection_caps_kill_until_the_niche_is_disrupted():
+    from canine_onc.escape.niche_protection import (
+        NicheProtection,
+        niche_closure,
+        protected_kill_ceiling,
+    )
+
+    bar = _bar(0.02)
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    # 60% adherent, 90% protected: undisrupted kill ceiling = k*(1 - 0.54)
+    niche = NicheProtection(g=0.09, adherent_fraction=0.6, protection=0.9, basis=Claim("n", "x", prov))
+    assert protected_kill_ceiling(niche, 0.15) == pytest.approx(0.15 * (1 - 0.54))
+    route = EscapeRoute("L8", "niche", "CAM-DR", "microenvironment", "test")
+    # niche binding (ceiling 0.069 < g+bar 0.11): no disruptor -> OPEN
+    rc0 = niche_closure(route, niche, systemic_kill=0.15, disruption=0.0, bar=bar, disruptor_evidence=None)
+    assert rc0.status is ClosureStatus.OPEN
+    # full niche disruption restores kill to k=0.15 > 0.11 -> CLOSED
+    rc1 = niche_closure(route, niche, systemic_kill=0.15, disruption=1.0, bar=bar,
+                        disruptor_evidence=_claim(Grade.TRANSFERRED))
+    assert rc1.status is ClosureStatus.CLOSED
+    # uncalibrated niche -> OPEN
+    assumed = NicheProtection(g=0.09, adherent_fraction=0.6, protection=0.9,
+                              basis=Claim("n", "x", Provenance(Grade.ASSUMED, source="placeholder:x")))
+    rc2 = niche_closure(route, assumed, systemic_kill=0.15, disruption=1.0, bar=bar,
+                        disruptor_evidence=_claim(Grade.TRANSFERRED))
+    assert rc2.status is ClosureStatus.OPEN
+
+
+def test_metabolic_plasticity_floors_growth_until_compensation_is_co_inhibited():
+    from canine_onc.escape.metabolic_dependency import (
+        MetabolicDependency,
+        metabolic_closure,
+        plasticity_floor,
+    )
+
+    bar = _bar(0.02)
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    # primary carries 90% of growth, 50% plasticity: floor = g0*(1 - 0.9*0.5) = g0*0.55
+    dep = MetabolicDependency(g0=0.09, primary_fraction=0.9, plasticity=0.5, basis=Claim("m", "x", prov))
+    assert plasticity_floor(dep) == pytest.approx(0.09 * 0.55)
+    route = EscapeRoute("L10", "metabolic", "glutamine addiction", "metabolic", "test")
+    # primary starvation alone (no co-inhibitor) -> OPEN (plasticity floor)
+    rc0 = metabolic_closure(route, dep, m=1.0, s=0.0, bar=bar, coinhibitor_evidence=None)
+    assert rc0.status is ClosureStatus.OPEN
+    # a low-plasticity, high-dependence tumour + co-inhibition -> CLOSED
+    tight = MetabolicDependency(g0=0.09, primary_fraction=1.0, plasticity=0.3, basis=Claim("m", "x", prov))
+    rc1 = metabolic_closure(route, tight, m=1.0, s=1.0, bar=bar, coinhibitor_evidence=_claim(Grade.TRANSFERRED))
+    assert rc1.status is ClosureStatus.CLOSED
+    # uncalibrated -> OPEN
+    assumed = MetabolicDependency(g0=0.09, primary_fraction=1.0, plasticity=0.3,
+                                  basis=Claim("m", "x", Provenance(Grade.ASSUMED, source="placeholder:x")))
+    rc2 = metabolic_closure(route, assumed, m=1.0, s=1.0, bar=bar, coinhibitor_evidence=_claim(Grade.TRANSFERRED))
+    assert rc2.status is ClosureStatus.OPEN

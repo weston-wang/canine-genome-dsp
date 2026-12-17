@@ -70,9 +70,9 @@ diseases**, no verdict changed (**22/22 still OPEN**), no route made CLOSED. Reg
 **240 routes · 10 closed · 90 partial · 140 open**; the explorer's representative-program view
 reads **220 · 9 closed**.
 
-**Higher-fidelity route models (reports 008/009/014/015/016/017).** Seven OPEN routes now
-carry a kinetic/threshold model that *derives* the governing condition and caps what any dose
-can achieve, each refusing to close on illustrative/in-vitro canine inputs:
+**Higher-fidelity route models — ALL TEN routes (reports 008/009/014/015/016/017/018).** Every
+escape route now carries a kinetic/threshold model that *derives* the governing condition and
+caps what any dose can achieve, each refusing to close on illustrative/in-vitro canine inputs:
 
 - **L1 efflux/MDR** (`escape/efflux_kinetics.py`) — pump-vs-influx steady state; intracellular
   fraction `1/(1+ρ·P·(1-q))`, floored below the cytotoxic threshold at high MDR, minimum
@@ -94,13 +94,20 @@ can achieve, each refusing to close on illustrative/in-vitro canine inputs:
   minimum microenvironment relief `r_min = (g+bar)/kmax − 1`; grounded in the modest canine
   anti-PD-1 signal (gilvetmab ORR ~20%, PMID 42247661). Antigen-loss escape is the separate L7
   conjunction.
+- **L2 driver** (`escape/driver_addiction.py`) — oncogene-addiction depth; growth floored at
+  `g0·(1-δ)` under full inhibition, so a non-addictive (tumour-suppressor-loss) landscape cannot
+  be closed even by a perfect inhibitor; needs `δ ≥ δ_min` *and* an obtainable canine inhibitor.
+- **L8 niche/CAM-DR** (`escape/niche_protection.py`) — adhesion protection; effective kill
+  `k·(1 − f·π·(1−d))` capped at `k·(1−f·π)` without a disruptor, minimum niche disruption `d_min`;
+  distinct from dormancy (L5) in parameters and intervention.
+- **L10 metabolic** (`escape/metabolic_dependency.py`) — primary-vs-compensatory flux; growth
+  floored at `g0·(1 − p·(1−φ))` under primary starvation (metabolic plasticity), minimum
+  compensatory co-inhibition `s_min`; grounded in the glutaminase/CB-839 in-vitro candidate.
 
-All seven keep their routes OPEN under current canine evidence. The three unmodelled routes are
-unmodelled for a stated reason, not a gap: **L2** is a binary driver-availability question (is
-there an obtainable canine-corroborated agent — report 011), **L8** (niche/CAM-DR) is
-*isomorphic* to the persister two-state model (free vs niche-protected pool), and **L10**
-(metabolic) is isomorphic to the bypass compensatory-flux model (a separate module would
-duplicate, not add). Each is handled at grade in its report.
+All ten keep their routes OPEN under current canine evidence; each refuses CLOSED/PARTIAL on an
+uncalibrated/in-vitro basis and hands a trial designer an explicit quantified target. (L8 and L10
+share the floor *structure* of the persister and bypass models respectively but carry distinct
+parameters, grounding and interventions, so each is its own module rather than an alias.)
 
 **Quantitative extension (`survival_margin.py`).** The reference's defining
 move — refuse odds, *compute a margin*, and show that a finite survival is a
