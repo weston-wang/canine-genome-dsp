@@ -110,6 +110,7 @@ _GILV = "PMID:42247661"   # Chon 2026, JVIM, gilvetmab (anti-PD-1): melanoma ORR
 _ECTGET = "PMID:37376422"  # Tellado 2023, Vaccines -- ECT+IL-2/IL-12 GET vs ECT: PFS better (n=30 inoperable III-IV)
 _ECTGET2 = "PMID:30453179" # Milevoj 2019, Res Vet Sci -- surgery+ECT+IL-12 GET, OR 67%, Treg decline (n=9)
 _ENI = "PMID:40677085"    # Gualtieri 2025, Vet Comp Oncol, elective nodal RT: no outcome benefit
+_CYCD2 = "PMID:40723239"  # Wei 2025, Cancers, trametinib resistance via cyclin D1->D2 switch + PI3K/mTOR crosstalk
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -156,7 +157,13 @@ def melanoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L2"], ClosureStatus.OPEN,
                      "none (no recurrent druggable driver; BRAF is rare in canine oral melanoma)", None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
-                     "none (MAPK/PI3K bypass not targeted)", None),
+                     "none at the bar, but the bypass is now NAMED with a candidate vertical "
+                     "combination: under trametinib (MEK) inhibition, canine mucosal melanoma cells "
+                     "escape via a compensatory cyclin D1->D2 switch and PI3K/AKT/mTOR crosstalk; "
+                     "cyclin D2 knockdown or mTORC1/2 inhibition restores sensitivity in vitro "
+                     f"(5 cell lines; PMID {_CYCD2.split(':')[1]}). This motivates a MEK + mTOR (or "
+                     "CDK4/6-vs-cyclin-D2) combination, but it is in-vitro only with no in-dog "
+                     "corroboration, so L3 stays OPEN", None),
         RouteClosure(_U["L4"], ClosureStatus.OPEN,
                      "none (resistant clones survive; no durable apoptotic closure)", None),
         RouteClosure(_U["L5"], ClosureStatus.OPEN,
