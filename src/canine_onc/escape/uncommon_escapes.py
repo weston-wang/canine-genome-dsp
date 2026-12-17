@@ -334,7 +334,10 @@ def _leukemia() -> ClosureLedger:
                              "sensitive (EC50 ~0.023 uM) but most non-indolent B-cell cancers were resistant "
                              "(EC50 ~288 uM), and BCL2 protein level did not predict sensitivity (PMID "
                              f"{_VEN.split(':')[1]}) -- in-vitro, uncontrolled, and a mechanistic negative for "
-                             "the aggressive-BCLL site rather than a fix.",
+                             "the aggressive-BCLL site rather than a fix. The mitochondrial-priming model "
+                             "(canine_onc.escape.apoptotic_priming) formalises why: the ~4-log B-vs-T EC50 "
+                             "gap puts the B-cell anti-apoptotic buffer above any tolerable single-agent "
+                             "exposure, so closing the route needs a second guardian (BCL-xL/MCL1), not dose.",
                              _BCLL, "measured 121-dog BCLL MST 300 d; aggressive Boxer/high-Ki67/high-count "
                                     "fraction and acute leukaemias remain open"),
                    ("aggressive-BCLL-(Boxer/high-Ki67/high-count)", "acute-lymphoid/myeloid-leukaemia",

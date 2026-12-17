@@ -70,15 +70,20 @@ diseases**, no verdict changed (**22/22 still OPEN**), no route made CLOSED. Reg
 **240 routes · 10 closed · 90 partial · 140 open**; the explorer's representative-program view
 reads **220 · 9 closed**.
 
-**Higher-fidelity route models (reports 008/009/014).** Three OPEN routes now carry a
-kinetic model that *derives* the governing condition and caps what any dose can achieve,
-each refusing to close on illustrative/in-vitro canine inputs: **L5 persister**
-(`escape/persister.py` — two-state `P⇌Q`; eradication rate capped at `β+kp`),
-**L6 sanctuary** (`escape/sanctuary.py` — two-compartment delivered-kill `φ·systemic`;
-access shortfall `bar/delivered`), and **L3 bypass** (`escape/bypass_kinetics.py` — two-node
-compensatory flux; primary-inhibition floor `(1-p)+c·p`, minimum bypass co-suppression
-`s_min = 1-θ/floor`, grounded in the canine-melanoma cyclin D1→D2 finding PMID 40723239).
-All three keep their routes OPEN under current canine evidence.
+**Higher-fidelity route models (reports 008/009/014/015).** Four OPEN routes now carry a
+kinetic/threshold model that *derives* the governing condition and caps what any dose can
+achieve, each refusing to close on illustrative/in-vitro canine inputs: **L3 bypass**
+(`escape/bypass_kinetics.py` — two-node compensatory flux; primary-inhibition floor
+`(1-p)+c·p`, minimum co-suppression `s_min = 1-θ/floor`, grounded in the canine-melanoma
+cyclin D1→D2 finding PMID 40723239), **L4 apoptosis** (`escape/apoptotic_priming.py` —
+mitochondrial priming; kill = 0 when the anti-apoptotic buffer ≥ tolerable exposure,
+minimum added neutralisation `buffer − x_available`, grounded in the ~4-log canine B-vs-T
+venetoclax EC50 split PMID 36433867), **L5 persister** (`escape/persister.py` — two-state
+`P⇌Q`; eradication rate capped at `β+kp`), and **L6 sanctuary** (`escape/sanctuary.py` —
+two-compartment delivered-kill `φ·systemic`; access shortfall `bar/delivered`). All four
+keep their routes OPEN under current canine evidence; the remaining routes (L1 efflux PK,
+L2 driver druggability, L7 heterogeneity, L8/L9/L10) do not admit a comparable closed-form
+model and are handled per report.
 
 **Quantitative extension (`survival_margin.py`).** The reference's defining
 move — refuse odds, *compute a margin*, and show that a finite survival is a

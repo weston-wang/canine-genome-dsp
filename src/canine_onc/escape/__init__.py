@@ -34,6 +34,13 @@ reference), with the lymphoma enumeration credited to
 
 from __future__ import annotations
 
+from canine_onc.escape.apoptotic_priming import (
+    ApoptoticPriming,
+    apoptosis_closure,
+    committed_to_apoptosis,
+    kill_rate,
+    min_added_neutralisation,
+)
 from canine_onc.escape.audit import (
     EXTERNAL_TAXONOMY,
     AuditOutcome,
@@ -170,6 +177,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "monotherapy_floor",
     "min_bypass_suppression",
     "bypass_closure",
+    # higher-fidelity mitochondrial apoptotic-priming model (L4)
+    "ApoptoticPriming",
+    "committed_to_apoptosis",
+    "kill_rate",
+    "min_added_neutralisation",
+    "apoptosis_closure",
     # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
     "SurvivalArm",
     "SurvivalSuppression",

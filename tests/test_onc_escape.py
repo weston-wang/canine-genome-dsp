@@ -916,3 +916,73 @@ def test_bypass_closure_refuses_to_close_on_invitro_or_unsuppressed_bypass():
     rc2 = bypass_closure(route, measured, m=1.0, s=0.95, suppression_evidence=supp,
                          caveat_sites=("kill-route-still-open",))
     assert rc2.status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity apoptosis (L4): mitochondrial priming threshold model
+# --------------------------------------------------------------------------
+def _priming(basis_grade=Grade.DERIVED, *, buffer=5.0):
+    from canine_onc.escape.apoptotic_priming import ApoptoticPriming
+    prov = (Provenance(basis_grade, source="derivation:illustrative")
+            if basis_grade is Grade.DERIVED
+            else Provenance(basis_grade, source="placeholder:illustrative"))
+    return ApoptoticPriming(g0=0.2, buffer=buffer,
+                            basis=Claim("prime", "illustrative priming/reserve", prov))
+
+
+def test_apoptotic_priming_kill_is_zero_below_the_tolerable_ceiling():
+    """The fidelity result: if the anti-apoptotic buffer exceeds achievable (tolerable)
+    neutralisation, the kill rate is identically 0 at any dose."""
+    from canine_onc.escape.apoptotic_priming import committed_to_apoptosis, kill_rate
+
+    kin = _priming(buffer=5.0)
+    # x_max (tolerable) below the buffer -> no commitment however large the nominal dose
+    assert committed_to_apoptosis(kin, neutralisation=100.0, x_max=4.0) is False
+    assert kill_rate(kin, neutralisation=100.0, x_max=4.0) == 0.0
+    # a tolerable exposure that clears the buffer commits the cell
+    assert committed_to_apoptosis(kin, neutralisation=6.0, x_max=8.0) is True
+    assert kill_rate(kin, neutralisation=6.0, x_max=8.0) == pytest.approx(0.2)
+
+
+def test_min_added_neutralisation_is_the_quantified_open_condition():
+    from canine_onc.escape.apoptotic_priming import min_added_neutralisation
+
+    kin = _priming(buffer=5.0)
+    # first agent delivers 3 at tolerable exposure; a second guardian must add >=2
+    assert min_added_neutralisation(kin, x_available=3.0) == pytest.approx(2.0)
+    # if the first agent already breaches, no combination is needed
+    assert min_added_neutralisation(kin, x_available=6.0) == 0.0
+
+
+def test_apoptosis_closure_refuses_uncalibrated_reserve_or_subthreshold_exposure():
+    """Honesty guards: an uncalibrated canine reserve, or a tolerable exposure that cannot
+    breach MOMP, stay OPEN; only a calibrated buffer cleared by a real agent commits."""
+    from canine_onc.escape.apoptotic_priming import apoptosis_closure
+
+    route = EscapeRoute("L4", "apoptosis", "anti-apoptotic reserve", "apoptosis", "test")
+    combo = Claim("c", "second BH3 guardian (BCL-xL/MCL1)",
+                  Provenance(Grade.TRANSFERRED, source="PMID:36433867",
+                             transfer_direction="human->dog floor"))
+
+    # (a) reserve not calibrated to bar -> OPEN however favourable the exposure
+    illustrative = _priming(Grade.ASSUMED, buffer=5.0)
+    rc = apoptosis_closure(route, illustrative, neutralisation=100.0, x_max=100.0,
+                           combo_evidence=combo)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) calibrated but tolerable exposure below the buffer (B-cell-like) -> OPEN, names gap
+    resistant = _priming(Grade.DERIVED, buffer=50.0)
+    rc0 = apoptosis_closure(route, resistant, neutralisation=100.0, x_max=4.0,
+                            combo_evidence=combo)
+    assert rc0.status is ClosureStatus.OPEN
+
+    # (c) calibrated and MOMP breached by a real agent -> CLOSED (DERIVED)
+    sensitive = _priming(Grade.DERIVED, buffer=1.0)
+    rc1 = apoptosis_closure(route, sensitive, neutralisation=6.0, x_max=8.0,
+                            combo_evidence=combo)
+    assert rc1.status is ClosureStatus.CLOSED
+    assert rc1.evidence.provenance.grade is Grade.DERIVED
+    # with caveats -> PARTIAL
+    rc2 = apoptosis_closure(route, sensitive, neutralisation=6.0, x_max=8.0,
+                            combo_evidence=combo, caveat_sites=("persister-pool",))
+    assert rc2.status is ClosureStatus.PARTIAL
