@@ -9,6 +9,7 @@ taxonomy, and the lymphoma worked example reports its OPEN routes faithfully.
 from __future__ import annotations
 
 import inspect
+import math
 
 import pytest
 
@@ -698,3 +699,80 @@ def test_construction_closure_excludes_systemic_and_measured_negative_routes():
     mel = {r.route.tag: r for r in ledgers_for("melanoma")[0].closures}
     assert mel["L7"].status is ClosureStatus.OPEN   # antigen-loss escape, not drug-resistance
     assert mel["L1"].status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity persister/dormancy (L5): two-state kinetic model
+# --------------------------------------------------------------------------
+def _persister_kin(basis_grade=Grade.DERIVED, *, beta=0.02, tau=0.0):
+    from canine_onc.escape.persister import PersisterKinetics
+    prov = (Provenance(basis_grade, source="derivation:illustrative")
+            if basis_grade is Grade.DERIVED
+            else Provenance(basis_grade, source="placeholder:illustrative"))
+    return PersisterKinetics(g=0.09, alpha=0.05, beta=beta, tau=tau,
+                             basis=Claim("kin", "illustrative two-state rates", prov))
+
+
+def test_persister_eradication_rate_is_capped_at_beta_plus_kp():
+    """The fidelity result: escalating the division-gated cytotoxic cannot push the
+    decline past the dormancy ceiling beta (+ any persister-directed kill kp)."""
+    from canine_onc.escape.persister import eradication_rate_cap, on_therapy_rate
+
+    kin = _persister_kin(beta=0.02, tau=0.0)
+    # as kc grows with kp=0, the on-therapy rate approaches -beta from above, never past it
+    r_lo = on_therapy_rate(kin, kc=0.5, kp=0.0)
+    r_hi = on_therapy_rate(kin, kc=50.0, kp=0.0)
+    r_huge = on_therapy_rate(kin, kc=5000.0, kp=0.0)
+    assert r_lo > r_hi > r_huge > -kin.beta - 1e-6   # monotone down, bounded by -beta
+    assert r_huge == pytest.approx(-kin.beta, abs=1e-3)
+    assert eradication_rate_cap(kin, kp=0.0) == pytest.approx(kin.beta)
+    # a persister-directed kill lifts the ceiling to beta + kp
+    assert eradication_rate_cap(kin, kp=0.3) == pytest.approx(kin.beta + 0.3)
+    assert on_therapy_rate(kin, kc=5000.0, kp=0.3) == pytest.approx(-(kin.beta + 0.3), abs=1e-3)
+
+
+def test_min_persister_kill_is_the_quantified_open_condition():
+    from canine_onc.escape.persister import min_persister_kill
+
+    kin = _persister_kin(beta=0.02)
+    # clearing 6 decades over 180 d needs ln(10)*6/180 = 0.0767/day; beta supplies 0.02,
+    # so the persister agent must supply the remaining ~0.0567/day.
+    kp = min_persister_kill(kin, horizon_days=180.0, log10_burden_to_clear=6.0)
+    assert kp == pytest.approx(math.log(10) * 6 / 180 - 0.02, abs=1e-6)
+    # if the dormancy ceiling alone already clears it, no persister agent is required
+    fast = _persister_kin(beta=0.5)
+    assert min_persister_kill(fast, horizon_days=180.0, log10_burden_to_clear=6.0) == 0.0
+
+
+def test_persister_closure_refuses_to_close_on_unmeasured_or_cytotoxic_only():
+    """Honesty guards: illustrative canine kinetics or a cytotoxic-only regimen stay OPEN;
+    only bar-meeting kinetics + a persister-directed kill above the cap can close."""
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+    from canine_onc.escape.persister import persister_closure
+
+    route = EscapeRoute("L5", "persister", "dormant pool regrows", "phenotypic", "test")
+    kill = Claim("kp", "persister-directed kill",
+                 Provenance(Grade.TRANSFERRED, source="PMID:1",
+                            transfer_direction="human->dog floor"))
+
+    # (a) kinetics not measured in dogs -> OPEN regardless of how big kc/kp are
+    illustrative = _persister_kin(Grade.ASSUMED, beta=0.02)
+    rc = persister_closure(route, illustrative, kc=50.0, kp=0.5,
+                           bar=LYMPHOMA_GROWTH_BAR, kill_evidence=kill)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) measured kinetics but cytotoxic alone (kp=0) -> OPEN (cannot beat beta ceiling)
+    measured = _persister_kin(Grade.DERIVED, beta=0.02)
+    rc0 = persister_closure(route, measured, kc=1000.0, kp=0.0, bar=LYMPHOMA_GROWTH_BAR)
+    assert rc0.status is ClosureStatus.OPEN
+
+    # (c) measured kinetics + a persister kill that lifts the cap past the bar -> CLOSED,
+    #     but the reported decline cannot exceed beta+kp (the clamp)
+    rc1 = persister_closure(route, measured, kc=1000.0, kp=0.3,
+                            bar=LYMPHOMA_GROWTH_BAR, kill_evidence=kill)
+    assert rc1.status is ClosureStatus.CLOSED
+    assert rc1.evidence.provenance.grade is Grade.DERIVED
+    # with caveats it is PARTIAL, never asserted past the arithmetic
+    rc2 = persister_closure(route, measured, kc=1000.0, kp=0.3, bar=LYMPHOMA_GROWTH_BAR,
+                            kill_evidence=kill, caveat_sites=("deep-dormancy-subset",))
+    assert rc2.status is ClosureStatus.PARTIAL

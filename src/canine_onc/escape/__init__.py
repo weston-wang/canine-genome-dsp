@@ -65,6 +65,13 @@ from canine_onc.escape.mct_escapes import mct_ledger
 from canine_onc.escape.melanoma_escapes import melanoma_ledger
 from canine_onc.escape.methodological import methodological_ledger
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
+from canine_onc.escape.persister import (
+    PersisterKinetics,
+    eradication_rate_cap,
+    min_persister_kill,
+    on_therapy_rate,
+    persister_closure,
+)
 from canine_onc.escape.regimen_margin import (
     PRICED_CATALOGUE,
     PricedAgent,
@@ -135,6 +142,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "LYMPHOMA_GROWTH_BAR",
     "derive_margin",
     "margin_closure",
+    # higher-fidelity two-state persister/dormancy model (L5)
+    "PersisterKinetics",
+    "on_therapy_rate",
+    "eradication_rate_cap",
+    "min_persister_kill",
+    "persister_closure",
     # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
     "SurvivalArm",
     "SurvivalSuppression",
