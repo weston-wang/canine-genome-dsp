@@ -32,6 +32,7 @@ from dataclasses import dataclass
 from canine_onc.escape import registry
 
 __all__ = [
+    "ROUTE_BOUNDARY_ACCESSOR",
     "ROUTE_CLOSING_PARAMETER",
     "CalibrationCell",
     "CalibrationState",
@@ -60,6 +61,24 @@ ROUTE_CLOSING_PARAMETER: dict[str, tuple[str, str, str]] = {
     "L8": ("niche_protection", "adherent fraction f and niche protection pi", "fraction"),
     "L9": ("immune_dynamics", "saturating immune-kill ceiling kmax (checkpoint relief r)", "fraction"),
     "L10": ("metabolic_dependency", "metabolic plasticity phi (compensatory flux)", "fraction"),
+}
+
+
+# The decision-boundary function each route model exposes: the critical value the
+# closing parameter must beat for the route to close. Every OPEN cell cites its
+# accessor so the roadmap names a runnable closing condition, not just an unknown.
+# Keyed by route_tag -> "module.function".
+ROUTE_BOUNDARY_ACCESSOR: dict[str, str] = {
+    "L1": "efflux_kinetics.min_efflux_inhibition",
+    "L2": "driver_addiction.min_dependence_for_closure",
+    "L3": "bypass_kinetics.min_bypass_suppression",
+    "L4": "apoptotic_priming.min_added_neutralisation",
+    "L5": "persister.min_persister_kill",
+    "L6": "sanctuary.min_penetration",
+    "L7": "clonal_coverage.coverage_shortfall",
+    "L8": "niche_protection.min_niche_disruption",
+    "L9": "immune_dynamics.min_checkpoint_relief",
+    "L10": "metabolic_dependency.min_compensatory_inhibition",
 }
 
 
@@ -123,19 +142,22 @@ def disease_calibration(disease: str) -> list[CalibrationCell]:
             if spec is None:
                 continue
             module, parameter, unit = spec
+            accessor = ROUTE_BOUNDARY_ACCESSOR[tag]
             key = (registry._canonical(disease), tag)
             bounded = _BOUNDED.get(key)
             if bounded is None:
                 # try the raw disease string too (registry keys are canonical)
                 bounded = _BOUNDED.get((disease, tag))
             if bounded is not None:
-                note, source = bounded
+                bnote, source = bounded
+                note = f"{bnote}; closing condition computed by {accessor}()"
                 state = CalibrationState.BOUNDED
             else:
                 note = (
                     f"no canine measurement of {parameter}; model abstains -> route "
-                    f"OPEN by insufficient data. Falsifying experiment: measure it in "
-                    f"this disease"
+                    f"OPEN by insufficient data. Closing condition computed by "
+                    f"{accessor}(); falsifying experiment: measure {parameter} in "
+                    f"this disease and compare to that boundary"
                 )
                 source = None
                 state = CalibrationState.UNCALIBRATED

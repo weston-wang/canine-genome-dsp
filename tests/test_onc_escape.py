@@ -1312,6 +1312,34 @@ def test_calibration_cells_name_the_missing_parameter_and_cite_bounds():
         )
 
 
+def test_every_open_cell_cites_a_real_importable_boundary_accessor():
+    """The roadmap names a runnable closing condition per cell, not just an unknown.
+
+    Every modelled route has a decision-boundary accessor, each accessor resolves to
+    an actual callable in its module, and every calibration cell's note cites the
+    accessor for its route. This is what makes the UNCALIBRATED cells a concrete
+    per-route experiment roadmap rather than prose.
+    """
+    import importlib
+
+    from canine_onc.escape import calibration as cal
+
+    # every route with a closing parameter also has a boundary accessor
+    assert set(cal.ROUTE_BOUNDARY_ACCESSOR) == set(cal.ROUTE_CLOSING_PARAMETER)
+    # each accessor resolves to a real callable
+    for tag, dotted in cal.ROUTE_BOUNDARY_ACCESSOR.items():
+        module_name, fn_name = dotted.split(".")
+        mod = importlib.import_module(f"canine_onc.escape.{module_name}")
+        assert callable(getattr(mod, fn_name)), f"{tag}: {dotted} is not callable"
+    # and every emitted cell cites its route's accessor in the note
+    seen = 0
+    for disease in ("lymphoma", "osteosarcoma", "hemangiosarcoma", "mct"):
+        for c in cal.disease_calibration(disease):
+            assert f"{cal.ROUTE_BOUNDARY_ACCESSOR[c.route_tag]}()" in c.note
+            seen += 1
+    assert seen > 10, "expected many OPEN cells across these diseases"
+
+
 # --------------------------------------------------------------------------
 # decision-boundary accessors complete the suite across all ten route models
 # --------------------------------------------------------------------------

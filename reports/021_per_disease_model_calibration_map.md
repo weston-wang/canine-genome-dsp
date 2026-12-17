@@ -73,9 +73,17 @@ All ten models now answer "closes iff [parameter] beats [boundary]" in a uniform
 form. This sharpens every OPEN route from "parameter unknown" to a quantitative,
 falsifiable threshold, and still closes nothing on its own.
 
+**Wired into the map.** `ROUTE_BOUNDARY_ACCESSOR` maps each route tag to its
+boundary function, and every calibration cell's note now cites it: an UNCALIBRATED
+cell reads "no canine measurement of X; closing condition computed by
+`module.fn()`; falsifying experiment: measure X and compare to that boundary." A
+test asserts every accessor resolves to a real callable and every emitted cell
+cites the one for its route — so the 137 UNCALIBRATED cells are a concrete,
+runnable per-route experiment roadmap, not prose.
+
 ## Verification
 
-- `pytest tests/test_onc_escape.py` → 65 passed (2 calibration tests + 2 boundary-
+- `pytest tests/test_onc_escape.py` → 66 passed (2 calibration tests + 2 boundary-
   accessor tests for L6/L7; full suite 188 passed / 2 skipped). The 2 calibration
   tests: the
   summary-honesty invariant — 0 CALIBRATED, >100 UNCALIBRATED — and the
