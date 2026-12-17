@@ -17,7 +17,11 @@ from collections.abc import Callable
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
-from canine_onc.escape.lymphoma_escapes import candidate_ledger, chop_ledger
+from canine_onc.escape.lymphoma_escapes import (
+    candidate_ledger,
+    chop_ledger,
+    rabacfosadine_ledger,
+)
 from canine_onc.escape.mammary_escapes import mammary_ledger
 from canine_onc.escape.mct_escapes import mct_ledger
 from canine_onc.escape.melanoma_escapes import melanoma_ledger
@@ -31,7 +35,7 @@ __all__ = ["ESCAPE_REGISTRY", "available_cancers", "ledgers_for"]
 
 # cancer key -> ordered list of ledger factories (one per program).
 ESCAPE_REGISTRY: dict[str, tuple[Callable[[], ClosureLedger], ...]] = {
-    "lymphoma": (chop_ledger, candidate_ledger),
+    "lymphoma": (chop_ledger, candidate_ledger, rabacfosadine_ledger),
     "mct": (mct_ledger,),
     "urothelial": (urothelial_ledger, urothelial_sorafenib_ledger),
     "osteosarcoma": (osteosarcoma_ledger,),

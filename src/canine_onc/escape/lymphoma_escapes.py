@@ -99,6 +99,18 @@ _LIQBIOPSY = "PMID:42794612"
 # remains LIMITED; this is a preconditioning step, not a durable immune-effector closure.
 _CART_PRECOND = "PMID:42969556"
 
+_RAB_PK = "PMID:19417014"     # Vail 2009 -- GS-9219 phase I/II, 38 dogs: intracellular PMEG-DP
+                              # high and prolonged, plasma PMEG undetectable; 79% response
+_RAB_REL = "PMID:28891260"    # Saba 2018 -- RAB relapsed B-cell, 50 dogs: ORR 74%, CR 45%,
+                              # median PFI 108 d (172 responders / 203 CRs)
+_RAB_DOX = "PMID:28370378"    # Thamm 2017 -- alternating RAB/DOX naive, 54 dogs: ORR 84%,
+                              # CR 68%, median PFI 194 d; 2 dogs grade 5 pulmonary fibrosis
+_RAB_ASP = "PMID:32064697"    # Cawley 2020 -- RAB + L-asparaginase relapsed, 52 dogs: ORR 67%,
+                              # MPFS 63 d -- adding the metabolic arm did NOT extend PFS
+
+RAB_PROGRAM = (
+    "rabacfosadine monotherapy (Tanovea; canine-licensed relapse program, 1.0 mg/kg IV q21d)"
+)
 CHOP_PROGRAM = "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)"
 CANDIDATE_PROGRAM = (
     "doxorubicin + caninized anti-CD20 antibody + verdinexor (XPO1) "
@@ -440,6 +452,128 @@ def candidate_ledger() -> ClosureLedger:
         ),
     ]
     return ClosureLedger("canine B-cell multicentric lymphoma", CANDIDATE_PROGRAM, tuple(c))
+
+
+# --------------------------------------------------------------------------
+# Canine-LICENSED relapse program, enumerated because its absence was a gap: it
+# is the registered indication for rabacfosadine. Its distinguishing feature is
+# that efflux (L1) genuinely CLOSES -- the active moiety is a charged, trapped
+# metabolite and no arm is a P-gp substrate -- yet the conjunction stays OPEN on
+# the persister, sanctuary, apoptosis, niche, immune and metabolic routes. A
+# closed route is not a closed program.
+# --------------------------------------------------------------------------
+def rabacfosadine_ledger() -> ClosureLedger:
+    """Escape closure under licensed rabacfosadine monotherapy. Verdict: OPEN."""
+    c = [
+        # L1 efflux: CLOSED. PMEG is delivered as a double prodrug and phosphorylated
+        # INTRACELLULARLY to PMEG-diphosphate, a charged, membrane-impermeant species
+        # that is not an efflux substrate; and this program has no P-gp-substrate arm.
+        # Non-circular: established prodrug pharmacology, confirmed by measured canine
+        # intracellular persistence with undetectable plasma parent.
+        RouteClosure(
+            _U["L1"], ClosureStatus.CLOSED,
+            "not effluxable: the active moiety PMEG-diphosphate is charged and "
+            "membrane-impermeant once phosphorylated intracellularly, and no arm of this "
+            "program is a P-gp substrate",
+            Claim(
+                "rabacfosadine-trapped-metabolite",
+                "Rabacfosadine delivers PMEG as a double prodrug; intracellular "
+                "phosphorylation yields PMEG-diphosphate, which cannot recross the membrane "
+                "and is not a P-glycoprotein substrate. Measured canine data show high and "
+                "prolonged intracellular PMEG-DP in PBMCs with plasma PMEG below detection, "
+                "so efflux does not deplete the active moiety; effective efflux-mediated "
+                "exposure loss derives to zero.",
+                Provenance(
+                    Grade.DERIVED,
+                    source=f"derivation:trapped-charged-metabolite+{_RAB_PK}",
+                    note="derived from measured canine inputs (intracellular PMEG-DP "
+                         "persistence, undetectable plasma PMEG) by stated, non-circular "
+                         "prodrug pharmacology; see reports/026",
+                ),
+            ),
+        ),
+        # L2 antigen loss: CLOSED by irrelevance, exactly as for CHOP -- this program
+        # carries no antigen-targeted agent, so CD20 loss cannot mediate escape from it.
+        RouteClosure(
+            _U["L2"], ClosureStatus.CLOSED,
+            "not engaged: rabacfosadine is not antigen-targeted, so CD20 loss cannot "
+            "mediate escape from it",
+            Claim(
+                "rabacfosadine-no-antigen-target",
+                "Rabacfosadine acts as a nucleotide analogue on DNA, carrying no "
+                "antigen-directed arm, so loss of a surface antigen cannot confer escape.",
+                Provenance(
+                    Grade.DERIVED,
+                    source="derivation:no-antigen-targeted-agent-in-rabacfosadine",
+                    note="same non-circular irrelevance argument already applied to CHOP L2",
+                ),
+            ),
+        ),
+        # L3 NF-kB / parallel survival: OPEN -- nothing in this program targets it.
+        RouteClosure(
+            _U["L3"], ClosureStatus.OPEN,
+            "none (monotherapy carries no NF-kB- or survival-pathway-directed arm; "
+            "DNA damage alone does not suppress the bypass)",
+            None,
+        ),
+        # L4 apoptosis resistance: OPEN -- no steroid and no BH3-mimetic in this program.
+        RouteClosure(
+            _U["L4"], ClosureStatus.OPEN,
+            "none (no glucocorticoid and no BH3-mimetic arm; apoptotic threshold untouched)",
+            None,
+        ),
+        # L5 persister: OPEN, and measured-mechanistic rather than merely unaddressed --
+        # the agent is PREFERENTIALLY cytotoxic to cells with a high proliferation index,
+        # so a non-dividing pool is inherently less targeted.
+        RouteClosure(
+            _U["L5"], ClosureStatus.OPEN,
+            "none, and disfavoured by design: rabacfosadine is preferentially cytotoxic to "
+            f"cells with a HIGH proliferation index ({_RAB_PK.split(':')[1]}), so a "
+            "non-dividing persister pool is inherently less targeted; the finite median PFI "
+            f"of 108 d in relapsed disease ({_RAB_REL.split(':')[1]}) is consistent with regrowth "
+            "from that pool",
+            None,
+        ),
+        # L6 CNS sanctuary: OPEN -- no canine CNS-penetration data for this agent.
+        RouteClosure(
+            _U["L6"], ClosureStatus.OPEN,
+            "none (no canine CNS-penetration data for rabacfosadine; delivered fraction at "
+            "the sanctuary site is unmeasured)",
+            None,
+        ),
+        # L7 clonal heterogeneity: OPEN -- most dogs do not reach CR.
+        RouteClosure(
+            _U["L7"], ClosureStatus.OPEN,
+            "none: only 45% of relapsed dogs achieve a complete response "
+            f"({_RAB_REL.split(':')[1]}), so a majority retain residual disease and the "
+            "worst-covered subclone is uncovered by a single genotype-independent agent",
+            None,
+        ),
+        # L8 niche / stromal protection: OPEN.
+        RouteClosure(
+            _U["L8"], ClosureStatus.OPEN,
+            "none (no niche-disruptor arm; stromal protection at residual sites untouched)",
+            None,
+        ),
+        # L9 immune evasion: OPEN -- and the agent is itself lymphodepleting.
+        RouteClosure(
+            _U["L9"], ClosureStatus.OPEN,
+            "none (no immune-directed arm; the agent preferentially targets lymphoid cells, "
+            "so it does not recruit host immunity against the tumour)",
+            None,
+        ),
+        # L10 metabolic: OPEN, with a measured NEGATIVE against the obvious fix --
+        # adding L-asparaginase did not extend PFS.
+        RouteClosure(
+            _U["L10"], ClosureStatus.OPEN,
+            "none, and the obvious metabolic addition is a measured negative: concurrent "
+            f"L-asparaginase gave MPFS 63 d ({_RAB_ASP.split(':')[1]}), shorter than "
+            f"rabacfosadine alone in relapse (108 d, {_RAB_REL.split(':')[1]}), so asparagine "
+            "depletion does not close the metabolic route here",
+            None,
+        ),
+    ]
+    return ClosureLedger("canine B-cell multicentric lymphoma", RAB_PROGRAM, tuple(c))
 
 
 # --------------------------------------------------------------------------

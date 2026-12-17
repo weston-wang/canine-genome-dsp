@@ -136,3 +136,58 @@ such a program is a hypothesis to test, not a closure to assert.
 
 Verification: `PYTHONPATH=src pytest tests/test_onc_escape.py` → 92 passed; ruff clean;
 live verdict 140 OPEN / 90 PARTIAL / 10 CLOSED.
+
+## Addendum 2 — the licensed rabacfosadine program, enumerated; L1 now CLOSED in the ledger
+
+The derivation above closed L1 "in principle" but moved no ledger cell, because no
+enumerated program was anchored on a trapped-metabolite agent. That was a genuine gap
+rather than a hypothetical: **rabacfosadine monotherapy is the canine-licensed
+indication** (Tanovea, 1.0 mg/kg IV q21d for relapsed lymphoma) and the platform had
+never enumerated it. It is now a third lymphoma program, with all ten routes decided on
+measured evidence. According to PubMed:
+
+| study | n | result |
+|---|---:|---|
+| Vail 2009, GS-9219 phase I/II ([DOI](https://doi.org/10.1158/1078-0432.CCR-08-3113), PMID 19417014) | 38 | intracellular PMEG-DP high and prolonged, plasma PMEG undetectable; 79% response |
+| Saba 2018, relapsed B-cell ([DOI](https://doi.org/10.1111/vco.12337), PMID 28891260) | 50 | ORR 74%, CR 45%; median PFI 108 d (172 responders, 203 CRs) |
+| Thamm 2017, alternating RAB/DOX naïve ([DOI](https://doi.org/10.1111/jvim.14700), PMID 28370378) | 54 | ORR 84%, CR 68%, PFI 194 d; 2 dogs grade 5 pulmonary fibrosis |
+| Cawley 2020, RAB + L-asparaginase relapsed ([DOI](https://doi.org/10.1111/jvim.15723), PMID 32064697) | 52 | ORR 67%, MPFS **63 d** — the metabolic addition did *not* extend PFS |
+
+**Ten-route verdict for the licensed program**
+
+- **L1 efflux — CLOSED** (`Grade.DERIVED`). The active moiety PMEG-diphosphate is charged
+  and membrane-impermeant once phosphorylated intracellularly, so it is not a P-gp
+  substrate, and no arm of this monotherapy is one. Confirmed by the measured canine
+  intracellular persistence with undetectable plasma parent. **This is a real new closure,
+  earned by derivation from measured inputs — the first of this program of work.**
+- **L2 antigen loss — CLOSED** (`Grade.DERIVED`), by the same non-circular irrelevance
+  argument already accepted for CHOP L2: the program carries no antigen-targeted arm, so
+  CD20 loss cannot mediate escape from it.
+- **L3, L4, L6, L8, L9 — OPEN.** No NF-κB-directed, BH3-mimetic, CNS-delivery,
+  niche-disruptor or immune arm. L6 specifically lacks any canine CNS-penetration
+  measurement for this agent.
+- **L5 persister — OPEN, and disfavoured by design.** The agent is *preferentially*
+  cytotoxic to cells with a high proliferation index (PMID 19417014), so a non-dividing
+  pool is inherently less targeted; the finite 108-day median PFI is consistent with
+  regrowth from it. A mechanistically grounded OPEN, not an unexamined one.
+- **L7 heterogeneity — OPEN.** Only 45% of relapsed dogs reach CR, so a majority retain
+  residual disease.
+- **L10 metabolic — OPEN, with a measured negative against the obvious fix.** Concurrent
+  L-asparaginase gave MPFS 63 d, *shorter* than rabacfosadine alone in relapse (108 d).
+
+**Verdict movement, stated plainly.** Enumerating a program adds cells in both columns:
+**140 → 148 OPEN, 90 PARTIAL, 10 → 12 CLOSED** (240 → 250 cells). The OPEN count rose
+because eight of the new program's routes are open. Two closures were earned, one of them
+by the derivation this report exists to implement.
+
+**The program conjunction remains OPEN** (`is_closed() == False`), as it must: closing the
+efflux route does not close a program whose persister, sanctuary, apoptosis, niche, immune
+and metabolic routes are all still open, and whose median PFI is 108 days. A closed route
+is not a closed program — which is the whole point of reporting durability as a conjunction
+rather than a score.
+
+Two brittle tests that had frozen the counts at 140 and 10 were rewritten to derive their
+expectations from the live registry, since enumerating a real program legitimately moves
+the totals.
+
+Verification: `PYTHONPATH=src pytest` → 215 passed / 2 skipped; ruff clean.
