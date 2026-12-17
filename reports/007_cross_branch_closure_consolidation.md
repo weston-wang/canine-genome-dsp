@@ -250,3 +250,67 @@ branch explicitly refused (the eBAT and HCQ negatives are *kept*, the trametinib
 **Reproduce:** branch tips read — HS `9b8501a`, HSA `4bab896`, lymphoma `492114a`,
 registry `e2f66a1`. All PMIDs above were taken from the branches' own verified citations or from
 `reports/006`; none is cited from memory here.
+
+## 7. Discrepancies between this platform and the three branches (flagged, not smoothed over)
+
+These are the places where this platform's ledger reaches a **different verdict** than a branch did.
+They are not errors on either side; they are a deliberate, single difference in grading philosophy,
+and the user asked to be told them explicitly.
+
+**Root cause (one divergence, three symptoms).** All three branches use "closed **by construction**",
+"closed **by rigorous model**", and "closed **by transfer**" as paths to a **CLOSED** route. This
+platform is stricter in three linked ways, all downstream of AGENTS.md invariants 6 and 7
+("sub-bar closure is structurally refused"; "beat a baseline — a failed confirmatory trial keeps a
+route open"):
+
+1. **Construction/model closures cap at PARTIAL, not CLOSED,** whenever the required effector is not
+   demonstrated *at the potency/delivery bar in dogs*. The branches grade the same argument CLOSED.
+2. **A failed confirmatory canine trial keeps a route OPEN** and load-bearing. The branches discount
+   two such negatives as confounded (see below).
+3. **An engineered or transferred effector that does not yet exist in dogs does not CLOSE a route**
+   — it is at most PARTIAL/proposed. The branches close on constructs "built for canine" or on
+   human→dog transfer.
+
+**Per-disease, the concrete discrepancies:**
+
+- **Hemangiosarcoma (sharpest).** The HSA branch reports routes 1–3 **CLOSED by construction**
+  (a MEK inhibitor on the reciprocal node clears the M2327I 9.5× shift; exposure anchored at
+  16.2 nM vs IC50 11 nM, Wei 2020 / Takada), route 4 CLOSED-conditional with an NK missing-self
+  supplier, and only **two untested gaps** remaining. **This platform grades HSA L1/L2/L3 OPEN and
+  L4/L9 PARTIAL — conjunction OPEN.** Reasons: (a) this platform keeps the **eBAT intensification
+  failure (PMID 32187827)** and the **PRO-DOX propranolol failure** as load-bearing negatives on
+  L1/L3/L6, whereas the HSA branch explicitly discounts the eBAT failure as *schedule-confounded*
+  and the trametinib engagement assay as *pre–steady-state*; (b) the branch's own "two untested
+  gaps" (trametinib engagement in a canine tumour; systemic NK) are exactly the effector-at-bar
+  conditions that, unmet, make this a PARTIAL/OPEN here rather than CLOSED; (c) HSA was deliberately
+  **excluded** from this platform's construction promotion (systemic-at-diagnosis, measured
+  negatives). Net: **branch ≈ "closed but for two gaps"; this platform = OPEN with two PARTIALs.**
+
+- **Lymphoma.** The lymphoma branch reports "every mechanism and escape closed by data/model/both
+  **except** apoptosis-evasion (partial) and the late tail (managed)" — the chemoresistance clones
+  by construction (a CD20 effector), antigen loss by a **tandem CD19/CD20 CAR built for canine**,
+  and the **CNS sanctuary** by a trafficking effector (two-compartment Monte-Carlo, penetration
+  **labelled illustrative, not measured**). **This platform's `chop_ledger` keeps L1/L5/L6 OPEN and
+  its `candidate_ledger` closes only L3 (NF-κB), L5/L6 staying OPEN — conjunction OPEN.** Reason: the
+  branch's closers are engineered/transfer effectors not established in dogs at bar and a CNS sweep
+  the branch itself calls illustrative; under rules 1 and 3 above those are OPEN/PARTIAL here, not
+  CLOSED. The construction layer **excluded** the hand-graded lymphoma example, so none of the
+  branch's construction closures were imported into it. Net: **this platform's lymphoma is markedly
+  more conservative than the lymphoma branch.**
+
+- **Histiocytic sarcoma (agreement, minor nuance).** The HS branch's deterministic margin finds
+  **all 10 routes OPEN** under obtainable systemic agents (negative margin at both brain sites),
+  closing only under local delivery + continuous dosing. This platform agrees the verdict is **OPEN**
+  but grades **L4 a MEASURED PARTIAL** (lomustine ORR ~46%, short MST) where the branch's margin
+  shows bare OPEN. No conflict — a PARTIAL is not a closure — but the ledgers differ on that one row.
+
+- **CTVT (agreement).** This platform's positive control closes ≥7 routes on MEASURED cure; no branch
+  worked CTVT, so there is nothing to conflict with — it is the discrimination check that the method
+  is not rigged to always return OPEN.
+
+**Bottom line for the reader.** Where a branch says a canine cancer's escape universe is essentially
+*closed* (HSA, lymphoma), this platform says *OPEN with graded PARTIALs*. The gap is entirely
+grading philosophy: the branches admit construction/model/transfer closures to CLOSED and discount
+two confounded negatives; this platform caps those at PARTIAL and keeps failed-trial negatives
+load-bearing. The construction-closure encoding (§6) narrowed the gap by importing the branches'
+construction argument — but as PARTIAL, by design, so a real divergence remains and is intended.
