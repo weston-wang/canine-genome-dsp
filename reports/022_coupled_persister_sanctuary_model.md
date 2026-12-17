@@ -1,4 +1,4 @@
-# 022 — Coupled escape models: L5×L6 (persister-in-sanctuary), L5×L7 (clonal-persister), L6×L9 (sanctuary-immune)
+# 022 — Coupled escape models: L5×L6, L5×L7, L6×L9, L1×L3
 
 Computational higher-fidelity upgrade. The ten route models each decide one escape
 mechanism in isolation; that is a real simplification, because two routes acting
@@ -89,10 +89,29 @@ local ceiling is worthless if a non-trafficking agent cannot reach it. `immune_s
 closes only when `kmax`, `phi` and a checkpoint-relief are each bar-meeting and the
 delivered kill beats `g + bar`.
 
+## Fourth coupling: efflux × bypass (L1 × L3)
+
+The bypass model closes L3 by suppressing the compensatory node to `s ≥ s_min` with a
+bypass inhibitor. If that inhibitor is itself an ABCB1/P-gp substrate, the efflux pump
+(L1) throttles its intracellular level, so the *achievable* suppression is capped at the
+efflux intracellular fraction `phi(q)` at efflux-inhibition `q`. Composed, closure needs
+
+```
+phi(q) ≥ s_min      with boundary  q_min = 1 − (1/s_min − 1)/(rho·P)
+```
+
+**What neither single-route model sees.** The bypass model assumes the inhibitor is
+fully present; the efflux model only tracks the primary cytotoxic. Coupled, a strongly
+MDR+ tumour (large `rho·P`) must be **nearly fully efflux-blocked before the bypass
+inhibitor engages at all** — the two resistance routes compound. The test shows `phi(0) =
+1/13 ≪ s_min` for a `rho·P = 12` pump, `q_min` rising toward 1 as the pump strengthens,
+and `achievable = s_min` exactly at `q_min`. `coupled_efflux_bypass_closure` closes only
+when both kinetic bases and a bar-meeting combination are present and `phi(q) ≥ s_min`.
+
 ## Verification
 
-- `pytest tests/test_onc_escape.py` → 72 passed (4 coupled-model tests: the L5xL6 cap is
+- `pytest tests/test_onc_escape.py` → 73 passed (5 coupled-model tests: the L5xL6 cap is
   strictly below either single route and scales as `1/phi`; the closure refuses every
-  unmeasured input; and the L5xL7 worst-cap subclone is not the worst-proliferating one; and the L6xL9 phi=1 advantage trades off against local immune suppression). Full suite 195 passed
+  unmeasured input; and the L5xL7 worst-cap subclone is not the worst-proliferating one; and the L6xL9 phi=1 advantage trades off against local immune suppression; and the L1xL3 pump throttles the bypass inhibitor so high MDR forces near-complete efflux block). Full suite 196 passed
   / 2 skipped.
 - `ruff check src/canine_onc` → clean.

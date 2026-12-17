@@ -1539,6 +1539,68 @@ def test_coupled_sanctuary_immune_trades_access_against_local_suppression():
     assert rc4.status is ClosureStatus.OPEN
 
 
+def test_coupled_efflux_bypass_pump_throttles_the_bypass_inhibitor():
+    """Higher-fidelity L1xL3: when the bypass inhibitor is an efflux substrate, the pump
+    caps achievable suppression at phi(q); closure needs phi(q) >= s_min, so high MDR
+    forces near-complete efflux block before the bypass node can be suppressed."""
+    from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
+    from canine_onc.escape.coupled_escape import (
+        achievable_bypass_suppression,
+        coupled_efflux_bypass_closure,
+        min_efflux_inhibition_for_bypass,
+    )
+    from canine_onc.escape.efflux_kinetics import EffluxKinetics
+
+    bprov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    # bypass needs substantial suppression: p=0.7, c=0.8, theta=0.3
+    bypass = BypassKinetics(g0=0.09, primary_frac=0.7, comp_gain=0.8, entry_threshold=0.3,
+                            basis=Claim("byp", "illustrative", bprov))
+    s_min = min_bypass_suppression(bypass)
+    assert 0.0 < s_min < 1.0
+
+    eprov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    # strong pump: rho=4, P=3 -> rho*P=12
+    strong = EffluxKinetics(efflux_ratio=4.0, pump_level=3.0, cytotoxic_threshold=1.0,
+                            tolerable_cmax=2.0, basis=Claim("eff", "illustrative", eprov))
+    # at q=0 the pump throttles the bypass inhibitor hard: phi(0)=1/(1+12)=1/13 << s_min
+    assert achievable_bypass_suppression(strong, 0.0) == pytest.approx(1.0 / 13.0)
+    assert achievable_bypass_suppression(strong, 0.0) < s_min
+    # the coupled boundary: q must rise toward 1 for a strong pump
+    q_min = min_efflux_inhibition_for_bypass(strong, bypass)
+    assert 0.0 < q_min < 1.0
+    # at exactly q_min the achievable suppression meets s_min
+    assert achievable_bypass_suppression(strong, q_min) == pytest.approx(s_min, abs=1e-9)
+    # a weaker pump needs less efflux inhibition for the same bypass requirement
+    weak = EffluxKinetics(efflux_ratio=1.0, pump_level=1.0, cytotoxic_threshold=1.0,
+                          tolerable_cmax=2.0, basis=Claim("eff", "illustrative", eprov))
+    assert min_efflux_inhibition_for_bypass(weak, bypass) < q_min
+
+    # closure gates
+    route = EscapeRoute("L1xL3", "efflux-bypass", "pump effluxes the bypass inhibitor",
+                        "coupled", "test")
+    combo = Claim("cmb", "measured combo", Provenance(Grade.MEASURED, source="PMID:3"))
+    # (a) insufficient efflux inhibition -> OPEN (pump throttles the bypass inhibitor)
+    rc = coupled_efflux_bypass_closure(route, efflux=strong, bypass=bypass, q=0.0,
+                                       combination_evidence=combo)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+    # (b) enough efflux inhibition that phi(q) >= s_min -> CLOSED
+    rc2 = coupled_efflux_bypass_closure(route, efflux=strong, bypass=bypass, q=0.99,
+                                        combination_evidence=combo)
+    assert rc2.status is ClosureStatus.CLOSED and rc2.evidence.provenance.grade is Grade.DERIVED
+    # (c) illustrative efflux basis -> OPEN even at full block
+    illus_eff = EffluxKinetics(efflux_ratio=4.0, pump_level=3.0, cytotoxic_threshold=1.0,
+                               tolerable_cmax=2.0,
+                               basis=Claim("eff", "illustrative",
+                                           Provenance(Grade.ASSUMED, source="placeholder")))
+    rc3 = coupled_efflux_bypass_closure(route, efflux=illus_eff, bypass=bypass, q=1.0,
+                                        combination_evidence=combo)
+    assert rc3.status is ClosureStatus.OPEN
+    # (d) no combination evidence -> OPEN
+    rc4 = coupled_efflux_bypass_closure(route, efflux=strong, bypass=bypass, q=1.0,
+                                        combination_evidence=None)
+    assert rc4.status is ClosureStatus.OPEN
+
+
 def test_open_verdict_is_data_gated_not_analysis_gated():
     """Shows (not asserts) that the OPEN conjunction can only move with new measured
     data, never by re-analysis of what is already in the repository.

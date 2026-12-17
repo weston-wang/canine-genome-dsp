@@ -55,6 +55,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
+from canine_onc.escape.efflux_kinetics import EffluxKinetics, intracellular_fraction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.immune_dynamics import ImmuneControl
 from canine_onc.escape.margin import GrowthBar
@@ -64,12 +66,15 @@ from canine_onc.escape.sanctuary import SanctuaryReach
 
 __all__ = [
     "PersisterSubclone",
+    "achievable_bypass_suppression",
     "clonal_persister_cap",
     "clonal_persister_closure",
     "coupled_closure",
+    "coupled_efflux_bypass_closure",
     "coupled_eradication_cap",
     "coupled_immune_sanctuary_kill",
     "immune_sanctuary_closure",
+    "min_efflux_inhibition_for_bypass",
     "min_sanctuary_checkpoint_relief",
     "min_sanctuary_persister_kill",
     "uncovered_persister_subclones",
@@ -416,4 +421,108 @@ def immune_sanctuary_closure(
                             derived, sites_open=caveat_sites)
     return RouteClosure(route, ClosureStatus.CLOSED,
                         f"coupled sanctuary-immune kill clears the bar (margin {margin:+.3f}/day)",
+                        derived)
+
+
+# ---------------------------------------------------------------------------
+# Coupled efflux x bypass (L1 x L3)
+# ---------------------------------------------------------------------------
+# The bypass model closes L3 by suppressing the compensatory node to a fraction
+# s >= s_min with a bypass inhibitor. But if that inhibitor is itself an ABCB1/P-gp
+# substrate, the efflux pump (L1) throttles its intracellular level, so the *achievable*
+# suppression is capped at the efflux model's intracellular fraction phi(q) at
+# efflux-inhibition q. Compose them: closing the coupled route needs phi(q) >= s_min,
+# i.e. the pump must be inhibited enough that the bypass inhibitor reaches the cell at a
+# level sufficient to suppress the compensatory node. Neither single-route model sees
+# this: the bypass model assumes the inhibitor is fully present, the efflux model only
+# tracks the primary cytotoxic. High MDR (rho*P) forces near-complete efflux block before
+# the bypass inhibitor can work at all -- the two resistance routes compound.
+
+
+def achievable_bypass_suppression(efflux: EffluxKinetics, q: float) -> float:
+    """Max bypass-node suppression an efflux-substrate inhibitor can reach at
+    efflux-inhibition ``q``: the intracellular fraction ``phi(q) = C_in/C_out`` the pump
+    permits (target engagement scales with intracellular drug). ``q=1`` (full block)
+    gives 1.0; a strong pump at ``q=0`` gives a small fraction.
+    """
+    return intracellular_fraction(efflux, q)
+
+
+def min_efflux_inhibition_for_bypass(efflux: EffluxKinetics, bypass: BypassKinetics) -> float:
+    """Smallest efflux-inhibition ``q`` so an efflux-substrate bypass inhibitor reaches the
+    suppression the bypass route needs (``phi(q) >= s_min``).
+
+    Solving ``1/(1+rho*P*(1-q)) = s_min`` gives ``q_min = 1 - (1/s_min - 1)/(rho*P)``
+    (clamped to 0). Returns 0 when no bypass suppression is needed (``s_min = 0``) or there
+    is no pump. The boundary rises toward 1 as the pump ``rho*P`` grows: a strongly
+    MDR+ tumour must be nearly fully efflux-blocked before the bypass inhibitor engages.
+    """
+    s_min = min_bypass_suppression(bypass)
+    if s_min <= 0.0:
+        return 0.0
+    rho_p = efflux.efflux_ratio * efflux.pump_level
+    if rho_p <= 0.0:
+        return 0.0
+    return max(0.0, 1.0 - (1.0 / s_min - 1.0) / rho_p)
+
+
+def coupled_efflux_bypass_closure(
+    route: EscapeRoute,
+    *,
+    efflux: EffluxKinetics,
+    bypass: BypassKinetics,
+    q: float,
+    combination_evidence: Claim | None = None,
+    caveat_sites: tuple[str, ...] = (),
+) -> RouteClosure:
+    """Decide the coupled efflux-bypass route: a bypass inhibitor that is an efflux substrate.
+
+    OPEN unless the efflux-kinetics basis (``phi``), the bypass-kinetics basis
+    (``s_min``) and a bar-meeting combination evidence are all present, AND the achievable
+    suppression ``phi(q)`` reaches the required ``s_min`` (so the compensatory node is
+    arrested despite efflux). Strictly harder than either single-route gate.
+    """
+    s_min = min_bypass_suppression(bypass)
+    achievable = achievable_bypass_suppression(efflux, q)
+
+    open_reason: str | None = None
+    if not efflux.basis_meets_bar:
+        open_reason = ("efflux kinetics (pump level / ratio) are not measured in dogs; the achievable "
+                       f"bypass suppression phi(q)={achievable:.2f} rests on an illustrative basis")
+    elif not bypass.basis_meets_bar:
+        open_reason = (f"bypass kinetics (compensatory gain) are not measured in dogs; the required "
+                       f"suppression s_min={s_min:.2f} rests on an illustrative basis")
+    elif combination_evidence is None or combination_evidence.is_open:
+        open_reason = "no bar-meeting efflux-inhibitor + bypass-inhibitor combination is in hand"
+    elif achievable < s_min:
+        open_reason = (f"efflux throttles the bypass inhibitor: achievable suppression phi(q)="
+                       f"{achievable:.2f} is below the required s_min={s_min:.2f}; the pump must be "
+                       "inhibited further before the bypass node can be suppressed")
+
+    if open_reason is not None:
+        return RouteClosure(route, ClosureStatus.OPEN, f"none ({open_reason})", None)
+
+    margin = achievable - s_min
+    derived = Claim(
+        name=f"{route.tag}-coupled-efflux-bypass-margin",
+        statement=(
+            f"Coupled L1xL3 model: at efflux-inhibition q={q:.2f} the efflux-substrate bypass "
+            f"inhibitor reaches suppression phi(q)={achievable:.2f} vs required s_min={s_min:.2f} "
+            f"-> margin {margin:+.2f}; the compensatory node is arrested despite the pump."
+        ),
+        provenance=Provenance(
+            Grade.DERIVED,
+            source=f"derivation:coupled-efflux-bypass+{combination_evidence.provenance.source}",
+            note="composes the efflux intracellular fraction with the bypass suppression requirement; "
+                 "high MDR forces near-complete efflux block before the bypass inhibitor engages, "
+                 "which neither single-route model sees",
+        ),
+        tags=combination_evidence.tags,
+    )
+    if caveat_sites:
+        return RouteClosure(route, ClosureStatus.PARTIAL,
+                            f"bypass node arrested despite efflux (margin {margin:+.2f}); named sites remain",
+                            derived, sites_open=caveat_sites)
+    return RouteClosure(route, ClosureStatus.CLOSED,
+                        f"bypass node arrested despite efflux (margin {margin:+.2f})",
                         derived)
