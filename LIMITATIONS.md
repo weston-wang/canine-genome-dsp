@@ -206,3 +206,16 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   mechanism text (enforced at construction) and report `evidence_meets_bar is False`.
 - The audit keyed on explicit non-durability concessions; a cell that overstates PARTIAL
   without conceding it would not be caught.
+
+## HSA divergence (report 033)
+
+- This platform's HSA ledger covers **standard of care only** (splenectomy + doxorubicin). The
+  reference branch analyses a designed multi-modal program; its closures for the
+  driver/bypass/target routes depend on a vaccine this program does not administer. The
+  verdicts are OPEN as a matter of **program scope**, not of demonstrated negative margin.
+- The HSA universe here is **not site-resolved**. The reference branch resolves six anatomical
+  compartments and credits that split with exposing two of its own mis-closures.
+- **Reach is necessary for closure and never sufficient.** 0 of 23 CLOSED cells here rest on
+  reach/access alone; a guard test keeps it so.
+- Earlier reports (007, 031, 032) described the branch as closing routes 1–3 "by construction"
+  without its conditions. That summary over-read it and is corrected in report 033.

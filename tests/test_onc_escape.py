@@ -3555,3 +3555,76 @@ def test_the_one_immune_partial_rests_on_durability_not_on_a_response_proportion
     # the condition where the bar is met, and the sites still open, are both named
     assert "pre-immune subset" in cl.closing_mechanism
     assert cl.sites_open == ("non-pre-immune-majority", "durable-metastatic-control")
+
+
+# --- report 033: reach is a necessary condition, not a sufficient one --------------
+
+
+def test_no_closed_cell_rests_on_reach_or_access_alone():
+    """Reach is necessary for closure and never sufficient (report 033).
+
+    The HSA reference branch (`claude/codex-branch-audit-clfeiz`, 4bab896) decides closure
+    with ``CLOSED if any(reaches(m, site) for m in route.closed_by) else OPEN`` -- i.e. on
+    whether a closing mechanism *reaches* the anatomical site, with potency held in a
+    separate CONDITIONS list that its own ``conjunction()`` headline does not return. Its
+    routes 1-3 therefore read CLOSED at all six sites while the condition gating them,
+    "vaccine height must reach ~1.40x measured (1.50x at the conservative bar)", is
+    TRANSFERRED and unmeasured.
+
+    That is the report-032 defect in the other direction: a NECESSARY condition stated in
+    the vocabulary of a SUFFICIENT one. This test asserts this platform does not do it.
+    """
+    import re
+
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+    from canine_onc.escape.routes import ClosureStatus
+
+    reach = re.compile(
+        r"\breach(es|ed|ing)?\b|penetrat|cross(es)? the blood|access|deliver(y|ed)|biodistribut",
+        re.IGNORECASE,
+    )
+    kill = re.compile(
+        r"kill|log[- ]kill|margin|/day|EC50|IC50|cytotox|eradicat|MST|survival|lysis"
+        r"|apopto|clear(s|ed|ance)?\b|not engaged|not effluxable|impermeant",
+        re.IGNORECASE,
+    )
+    offenders = []
+    for disease in available_cancers():
+        for led in ledgers_for(disease):
+            for cl in led.closures:
+                if cl.status is not ClosureStatus.CLOSED:
+                    continue
+                txt = (cl.closing_mechanism or "") + " " + (
+                    cl.evidence.statement if cl.evidence else ""
+                )
+                if reach.search(txt) and not kill.search(txt):
+                    offenders.append((disease, cl.route.tag))
+    assert not offenders, (
+        "a CLOSED cell rests on reach/access without a potency or scoping argument: "
+        f"{offenders}"
+    )
+
+
+def test_the_hsa_divergence_is_program_scope_not_a_grading_error():
+    """Why this platform's HSA routes are OPEN where the reference branch closes them.
+
+    The branch's routes 1-3 (PI3K/AKT reactivation, MAPK crosstalk, target-site mutation)
+    are closed by the vaccine's T-cell / antibody arms on an orthogonality argument --
+    "resistance to a drug does not change what the immune system was trained to see".
+    That argument is sound and is the same one this platform uses in report 029.
+
+    It is unavailable here because the encoded program is the standard of care --
+    splenectomy plus doxorubicin -- which contains NO vaccine. A closing mechanism that is
+    not administered cannot close anything, so these cells are correctly OPEN. The
+    divergence is the scope of the program analysed, not a difference of grading standard.
+    """
+    from canine_onc.escape.registry import ledgers_for
+
+    leds = list(ledgers_for("hemangiosarcoma"))
+    assert len(leds) == 1, "HSA carries only the standard-of-care program"
+    program = leds[0].program.lower()
+    assert "splenectomy" in program and "doxorubicin" in program
+    for token in ("vaccine", "ebat", "pd-1", "trametinib", "lomustine", "temozolomide"):
+        assert token not in program, f"{token} is not in the encoded HSA program"
+    # Every route is OPEN, and none claims a mechanism the program does not administer.
+    assert all(cl.status.name == "OPEN" for cl in leds[0].closures)

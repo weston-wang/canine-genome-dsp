@@ -556,3 +556,37 @@ endpoint, not a response proportion; its contradictory "non-durable" wording was
 **Histiocytic sarcoma is now 10/10 OPEN, agreeing with the reference branch** — reached by
 applying the branch's standard (kill margin vs growth bar) to a cell graded on a response
 rate, not by adopting its number. The hemangiosarcoma divergence still runs the other way.
+
+## Report 033 — the HSA divergence investigated; a correction to this document
+
+**No ledger cell changed. Tally stays 156 OPEN / 71 PARTIAL / 23 CLOSED.** Unlike report 032,
+this investigation found no error in this platform's HSA verdicts.
+
+**Correction to the reconciliation table above.** This document, and report 007 before it,
+recorded `codex-branch-audit-clfeiz` as *"routes 1–3 CLOSED by construction"*. That quotes the
+branch's route matrix and its `conjunction()` headline, and **drops the conditions the branch
+itself lists**. Routes 1–3 are gated there by *"vaccine height must reach ~1.40x measured
+(1.50x at the conservative bar)"*, status **TRANSFERRED**, settled by an unrun five-arm
+growth-rate readout. The branch states a **conditional** closure; its headline function omits
+the condition (`conjunction()` returns no `conditions` key despite its docstring promising
+one); my summary quoted the headline. The over-reading was mine.
+
+Three substantive findings:
+
+1. **The divergence is program scope.** The branch closes routes 1–3 via the vaccine's T-cell
+   arm on a sound orthogonality argument (*"resistance to a drug does not change what the
+   immune system was trained to see"* — the same argument report 029 uses). This platform
+   encodes the **standard of care**, splenectomy + doxorubicin, which contains no vaccine. A
+   mechanism that is not administered closes nothing, so those cells are correctly OPEN.
+2. **The two reference branches do not share a closure criterion.** `canine-hs-analysis-graft`
+   requires a computed kill margin above the growth bar; `codex-branch-audit-clfeiz` decides
+   `CLOSED if any(reaches(m, site) ...)` — reach, with potency held in a separate list. Reach
+   is necessary and never sufficient; a guard test now asserts no CLOSED cell here rests on
+   reach alone (audited: 0 of 23).
+3. **eVim — the only vaccine with canine HSA outcome data — is explicitly disqualified** for
+   the T-cell arm routes 1–3 require ("ERstrePs qualifies, eVim does not"), and ERstrePs has
+   no canine HSA efficacy anchor.
+
+**Adopted as outstanding:** the branch's **site dimension** is a real advantage this platform
+lacks. Its own docstring credits splitting by anatomical compartment with exposing two routes
+it had wrongly called closed. This platform's HSA universe is not site-resolved.
