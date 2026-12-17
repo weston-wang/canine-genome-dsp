@@ -130,10 +130,14 @@ from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
 from canine_onc.escape.identifiability import (
     IdentifiabilityVerdict,
+    ObservableStatus,
     ParameterSupport,
+    RouteIdentifiability,
+    computable_closures,
     off_therapy_rate,
     persister_identifiability,
     required_observable,
+    route_identifiability,
 )
 from canine_onc.escape.immune_dynamics import (
     ImmuneControl,
@@ -405,6 +409,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "ProgramComposition",
     "analyse_program",
     "IdentifiabilityVerdict",
+    "ObservableStatus",
+    "RouteIdentifiability",
+    "computable_closures",
+    "route_identifiability",
     "ParameterSupport",
     "off_therapy_rate",
     "persister_identifiability",

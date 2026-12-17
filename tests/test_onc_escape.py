@@ -2915,3 +2915,71 @@ def test_the_experiment_that_would_close_l5_is_named() -> None:
     # It must name a concrete assay, and say what each outcome would mean.
     assert "ASO-PCR" in text or "NGS" in text
     assert "would close" in text and "open" in text
+
+
+def test_the_ten_route_sweep_covers_every_route_and_separates_the_blocking_reasons() -> None:
+    """Every route model is assessed, and the reason it is stuck is of a named kind.
+
+    The point of the sweep is that "no canine measurement" hides four different
+    situations: a parameter an assay reads off directly, one recoverable from several
+    measurable quantities, one entangled with more unknowns than the data can separate,
+    and one whose closure a canine experiment has already refuted. Only the first two
+    describe a closure that could actually be computed.
+    """
+    from canine_onc.escape.calibration import ROUTE_CLOSING_PARAMETER
+    from canine_onc.escape.identifiability import (
+        ObservableStatus,
+        computable_closures,
+        route_identifiability,
+    )
+
+    sweep = route_identifiability()
+    assert {r.route_tag for r in sweep} == set(ROUTE_CLOSING_PARAMETER)
+
+    for row in sweep:
+        model, parameter, _unit = ROUTE_CLOSING_PARAMETER[row.route_tag]
+        # The sweep must describe the model the platform actually uses for that route.
+        assert row.model_module == model, row.route_tag
+        assert parameter.split()[0] in row.closing_parameter, row.route_tag
+        assert row.required_observable, row.route_tag
+        assert row.canine_evidence, row.route_tag
+        # An under-determined verdict has to name what is blocking it, and a resolved
+        # one must not pretend to be blocked.
+        if row.status is ObservableStatus.COMPOSITE_UNDERDETERMINED:
+            assert row.blocking_unknowns, row.route_tag
+        else:
+            assert not row.blocking_unknowns, row.route_tag
+
+    computable = {r.route_tag for r in computable_closures()}
+    assert computable == {"L4", "L6", "L8"}
+    # L1 is refuted by a canine outcome, not merely unmeasured: that is a stronger
+    # statement and must not be filed as a data gap.
+    l1 = next(r for r in sweep if r.route_tag == "L1")
+    assert l1.status is ObservableStatus.REFUTED
+    assert not l1.closure_is_computable
+
+
+def test_the_sweep_cites_only_pmids_the_package_already_carries() -> None:
+    """The sweep is an analysis of existing evidence; it introduces no new citation.
+
+    A table that quietly added PMIDs would be asserting new empirical facts under cover
+    of a methodology change (AGENTS.md invariant 1).
+    """
+    import pathlib
+    import re
+
+    from canine_onc.escape.identifiability import route_identifiability
+
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    elsewhere: set[str] = set()
+    for pattern in ("src/canine_onc/**/*.py", "reports/*.md", "docs/*.md"):
+        for path in repo.glob(pattern):
+            if path.name == "identifiability.py":
+                continue
+            elsewhere |= set(re.findall(r"PMID[:\s]?\s*(\d{7,8})", path.read_text()))
+
+    used = set()
+    for row in route_identifiability():
+        used |= set(re.findall(r"PMID[:\s]?\s*(\d{7,8})", row.canine_evidence))
+    assert used, "the sweep should cite the evidence it rests on"
+    assert used <= elsewhere, f"sweep introduces uncorroborated PMIDs: {sorted(used - elsewhere)}"

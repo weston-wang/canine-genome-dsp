@@ -118,3 +118,74 @@ merely conservative.
 The same analysis should be run on the remaining nine route models. Where a closing
 parameter turns out to be identifiable from data that exists, that is a closure waiting
 to be computed; where it does not, the cell gets a named experiment instead of a shrug.
+
+---
+
+## Addendum — the sweep across all ten route models
+
+Report 027 closed with the note that this analysis should be run on the other nine
+models. It has been. `identifiability.route_identifiability()` classifies each route's
+closing parameter by how it relates to what a canine assay can supply:
+
+| Route | Closing parameter | Status | Computable? |
+|---|---|---|---|
+| L1 efflux | pump level P vs influx | **REFUTED** | no |
+| L2 driver | addiction depth δ | under-determined | no |
+| L3 bypass | compensatory-flux gain c | under-determined | no |
+| **L4 apoptosis** | anti-apoptotic buffer | **DIRECT** | **yes** |
+| L5 persister | cap β + kp | under-determined | no |
+| **L6 sanctuary** | delivered fraction φ | **DIRECT** | **yes** |
+| L7 clonal | worst-subclone growth rate | under-determined | no |
+| **L8 niche** | adherent fraction f, protection π | **COMPOSITE_IDENTIFIABLE** | **yes** |
+| L9 immune | kill ceiling kmax, relief r | under-determined | no |
+| L10 metabolic | plasticity φ | under-determined | no |
+
+Three findings matter.
+
+**L1 is refuted, not unmeasured, and that is stronger.** Both halves of its parameter
+exist in dogs and they disagree with closure. According to PubMed, P-gp activity is low
+at diagnosis and rises only after chemotherapy (PMID:25600546, PMID:33518631), and
+PSC833 "fully reversed" doxorubicin and vincristine resistance in a canine lymphoid line
+(PMID:24975508, [DOI](https://doi.org/10.1016/j.tiv.2014.06.004)) — yet the canine
+valspodar randomised trial was negative. A measured outcome outranks a favourable model.
+Filing this as a data gap would misdescribe it.
+
+**L8 is the cheapest open parameter in the taxonomy, by a wide margin.** Both the
+adherent fraction `f` and niche protection `π` are standard in vitro co-culture readouts
+— tumour cells on stroma versus suspension at matched exposure. **No live dog, no new
+assay technology, no regulatory pathway.** The route's own text concedes it is "unscoped
+in dogs (no canine mechanistic data found)": the data has simply never been generated.
+Across 10 OPEN cells, this is the highest value-per-cost experiment the analysis
+identifies, and it is the concrete recommendation this report ends on.
+
+**L2's denominator is structurally unavailable, not merely missing.** Closing it needs
+δ = (1 − λ_treated/g₀)/i. Treated outcomes are measured (toceranib pivotal,
+PMID:19470739), but `g₀` is the untreated growth rate — and serially imaging an
+untreated canine tumour to obtain it is not an ethical study design. This is a different
+kind of blockage from L5's and should not be pooled with it.
+
+**L6 is agent-specific**, which is why it is computable in principle yet stuck in
+practice. φ is a site-to-plasma concentration ratio, directly measurable per agent. The
+platform's blocking case is stark: according to PubMed, for lomustine — used in dogs for
+resistant lymphoma, mast cell tumour, meningioma and histiocytic sarcoma — "there is no
+pharmacokinetics information available regarding this compound in dogs"
+(PMID:20040134, [DOI](https://doi.org/10.1093/jat/33.9.595)). That is a missing
+measurement, not an unmeasurable one.
+
+### A correction this surfaced
+
+PMID:24975508 also reports the resistant canine line was more resistant to doxorubicin
+and vincristine **but not to prednisolone**. The multiple-myeloma L1 exclusion had been
+justified partly on "glucocorticoids ARE P-glycoprotein substrates", which this canine
+result does not support. The exclusion stands — melphalan and cyclophosphamide have no
+non-substrate citation — but its stated reason has been narrowed in
+`efflux_irrelevance` to what the canine data carries. Verdict unchanged.
+
+### Still no route closed
+
+**144 OPEN / 83 PARTIAL / 23 CLOSED.** Seven of ten routes cannot be closed by any
+model on data that exists or could ethically be obtained; one is refuted by outcome; and
+of the three that are computable, L4 is already PARTIAL on the venetoclax bound
+(PMID:36433867), L6 waits on per-agent PK, and L8 waits on an in vitro experiment nobody
+has run. A test asserts the sweep introduces no PMID the repository does not already
+carry, so this table re-reads existing evidence rather than adding claims.

@@ -235,3 +235,186 @@ def required_observable() -> str:
         "the growth bar would close L5; a plateau would confirm it open and measure how "
         "deep the dormancy is."
     )
+
+
+# ---------------------------------------------------------------------------
+# The ten-route sweep.
+#
+# For each route: is the closing parameter recoverable from an observable that
+# canine data can supply? The verdict follows from the MODEL'S OWN STRUCTURE --
+# how many unknowns the closing parameter is entangled with -- not from a survey
+# of the literature, which would date immediately.
+#
+# Citations are PMIDs already carried and verified elsewhere in this package; this
+# table adds no new empirical claim of its own.
+# ---------------------------------------------------------------------------
+
+
+class ObservableStatus(str, Enum):
+    """How the closing parameter relates to what a canine assay can read off."""
+
+    DIRECT = "a single quantity an existing canine assay reads off directly"
+    COMPOSITE_IDENTIFIABLE = (
+        "a combination of several quantities, all of which canine assays can supply"
+    )
+    COMPOSITE_UNDERDETERMINED = (
+        "entangled with more unknowns than the available observables can separate"
+    )
+    REFUTED = "a canine experiment has already tested this closure route and it failed"
+
+
+@dataclass(frozen=True)
+class RouteIdentifiability:
+    """Whether a route's closing parameter can be recovered from canine data."""
+
+    route_tag: str
+    model_module: str
+    closing_parameter: str
+    status: ObservableStatus
+    required_observable: str
+    blocking_unknowns: tuple[str, ...]
+    canine_evidence: str
+
+    @property
+    def closure_is_computable(self) -> bool:
+        """True only when the parameter could actually be put in and a verdict read out."""
+        return self.status in (
+            ObservableStatus.DIRECT,
+            ObservableStatus.COMPOSITE_IDENTIFIABLE,
+        )
+
+
+_SWEEP: tuple[RouteIdentifiability, ...] = (
+    RouteIdentifiability(
+        "L1",
+        "efflux_kinetics",
+        "efflux pump level P (and ratio rho) vs influx",
+        ObservableStatus.REFUTED,
+        "P-glycoprotein expression/activity in tumour cells, plus the clinical effect of "
+        "reversing it",
+        (),
+        "Both halves exist in dogs and they disagree with closure: P-gp activity is LOW at "
+        "diagnosis and rises only after chemotherapy (PMID:25600546, PMID:33518631), and "
+        "PSC833/valspodar fully reverses the phenotype in canine cells (PMID:24975508) yet "
+        "the canine valspodar randomised trial was NEGATIVE. The parameter is measurable; "
+        "the closure is refuted by outcome, which outranks a favourable model.",
+    ),
+    RouteIdentifiability(
+        "L2",
+        "driver_addiction",
+        "oncogene-addiction depth delta",
+        ObservableStatus.COMPOSITE_UNDERDETERMINED,
+        "delta = (1 - lambda_treated/g0)/i: needs treated net growth, UNTREATED growth g0, "
+        "and the in vivo target-inhibition fraction i",
+        ("g0 (untreated growth rate)", "i (in vivo target inhibition)"),
+        "Treated outcomes are measured (toceranib pivotal, PMID:19470739). g0 is not and "
+        "largely cannot be: serially imaging an untreated canine tumour to extinction is "
+        "not an ethical study design, so the denominator of delta is structurally "
+        "unavailable rather than merely missing.",
+    ),
+    RouteIdentifiability(
+        "L3",
+        "bypass_kinetics",
+        "compensatory-flux gain c at primary fraction p",
+        ObservableStatus.COMPOSITE_UNDERDETERMINED,
+        "pathway flux through the bypass node before and after primary-node inhibition, in "
+        "the same tumour",
+        ("paired intra-tumour flux measurement", "p (primary-node inhibited fraction)"),
+        "Requires paired biopsies with quantitative phospho-signalling on both nodes. "
+        "Canine TRAF3/NF-kB founder frequencies are measured (PMID:39922874) but a "
+        "frequency is not a flux.",
+    ),
+    RouteIdentifiability(
+        "L4",
+        "apoptotic_priming",
+        "anti-apoptotic buffer vs tolerable exposure",
+        ObservableStatus.DIRECT,
+        "BH3 profiling / BCL-2-family dependence of the tumour, read against an achievable "
+        "exposure",
+        (),
+        "BH3-mimetic sensitivity IS directly assayable in canine lymphoid cells and a "
+        "venetoclax EC50 bound is already on record (PMID:36433867). This is the one "
+        "closing parameter in the taxonomy that an existing canine assay reads off directly, "
+        "which is why L4 is PARTIAL rather than OPEN in the lymphoid ledgers.",
+    ),
+    RouteIdentifiability(
+        "L5",
+        "persister",
+        "persister reversion/eradication rate kp (cap beta+kp)",
+        ObservableStatus.COMPOSITE_UNDERDETERMINED,
+        "the ON-THERAPY MRD decay slope, which converges to -(beta+kp)",
+        ("beta (dormancy exit rate)",),
+        "The available canine observable is the MRD lead time BEFORE clinical relapse "
+        "(PMID:42847792), which constrains off-therapy regrowth. beta spans ~4 orders of "
+        "magnitude inside that window (see persister_identifiability), so the cap is not "
+        "bounded. The needed observable is a sampling-schedule change, not a new assay.",
+    ),
+    RouteIdentifiability(
+        "L6",
+        "sanctuary",
+        "delivered-fraction phi at the sanctuary site",
+        ObservableStatus.DIRECT,
+        "site-to-plasma drug concentration ratio (e.g. CSF:plasma) for the administered agent",
+        (),
+        "phi is a concentration ratio and is directly measurable in dogs per agent. It is "
+        "agent-specific, so it must be measured for the agent actually administered: the "
+        "platform's blocking case is that no canine lomustine PK exists at all "
+        "(PMID:20040134), which is a missing measurement rather than an unmeasurable one.",
+    ),
+    RouteIdentifiability(
+        "L7",
+        "clonal_coverage",
+        "net growth rate of the worst-covered subclone",
+        ObservableStatus.COMPOSITE_UNDERDETERMINED,
+        "per-subclone growth rates under therapy, i.e. longitudinal clonal tracking",
+        ("subclone identity", "per-subclone growth rate"),
+        "Needs serial single-cell or deep clonal sequencing through treatment. Canine "
+        "founder-mutation frequencies are measured (PMID:39922874) but give the clone "
+        "census at one time point, not per-clone kinetics.",
+    ),
+    RouteIdentifiability(
+        "L8",
+        "niche_protection",
+        "adherent fraction f and niche protection pi",
+        ObservableStatus.COMPOSITE_IDENTIFIABLE,
+        "co-culture survival of tumour cells on stroma vs suspension, at matched drug "
+        "exposure (gives pi), plus the adherent fraction f",
+        (),
+        "Both are standard in vitro readouts and neither needs a live dog; the canine "
+        "mechanistic data simply has not been generated ('unscoped in dogs' is the route's "
+        "own text). This is the cheapest unmeasured parameter in the taxonomy.",
+    ),
+    RouteIdentifiability(
+        "L9",
+        "immune_dynamics",
+        "saturating immune-kill ceiling kmax (checkpoint relief r)",
+        ObservableStatus.COMPOSITE_UNDERDETERMINED,
+        "effector-to-target kill rate in vivo as a function of checkpoint blockade",
+        ("kmax", "r (relief achieved in vivo)"),
+        "Canine checkpoint-blockade outcome data exists but an outcome is not a kill rate; "
+        "separating kmax from r needs a dose-response in effector function that has not "
+        "been run in dogs.",
+    ),
+    RouteIdentifiability(
+        "L10",
+        "metabolic_dependency",
+        "metabolic plasticity phi (compensatory flux)",
+        ObservableStatus.COMPOSITE_UNDERDETERMINED,
+        "compensatory flux through the alternative metabolic route after the primary "
+        "dependency is blocked",
+        ("phi (compensatory flux)",),
+        "18F-FDG PET/CT quantifies the glycolytic readout in dogs (PMID:38655687) but not "
+        "the compensatory plasticity: a fall in TLG shows the primary route was hit, not "
+        "what flux replaced it.",
+    ),
+)
+
+
+def route_identifiability() -> tuple[RouteIdentifiability, ...]:
+    """The ten-route sweep: which closing parameters are recoverable from canine data."""
+    return _SWEEP
+
+
+def computable_closures() -> tuple[RouteIdentifiability, ...]:
+    """Routes whose closing parameter could actually be supplied and a verdict read out."""
+    return tuple(r for r in _SWEEP if r.closure_is_computable)

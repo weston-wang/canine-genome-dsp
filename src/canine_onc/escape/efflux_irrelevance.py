@@ -45,9 +45,18 @@ Scope discipline (AGENTS.md invariants 1, 7)
   single-agent activity cannot be dismissed as a non-contributor without data on its
   transport.
 * **Multiple myeloma is excluded on purpose.** Its program is melphalan +
-  prednisolone, and glucocorticoids ARE P-glycoprotein substrates, so its L1 stays
-  OPEN. This is the case that shows the rule is being applied on composition rather
-  than convenience.
+  prednisolone + optional cyclophosphamide, none of which is a documented
+  non-substrate, so its L1 stays OPEN. This is the case that shows the rule is being
+  applied on composition rather than convenience.
+
+  *Qualification on the prednisolone half of that reasoning.* Glucocorticoids are
+  generally described as P-glycoprotein substrates, but the canine evidence does not
+  support leaning on that here: in the GL-40 canine lymphoid model, P-gp
+  overexpression conferred resistance to doxorubicin and vincristine **but not to
+  prednisolone** (PMID:24975508). The exclusion therefore rests on melphalan and
+  cyclophosphamide, for which no non-substrate citation exists, rather than on
+  prednisolone. The verdict is unchanged; the stated reason is narrowed to what the
+  canine data actually carries.
 * **Only L1.** L3 and L7 are NOT closable this way and keep their construction PARTIAL:
   a bypass pathway or a resistant subclone can defeat a physical modality's *reach*
   in a way that a drug-transport mechanism cannot.
