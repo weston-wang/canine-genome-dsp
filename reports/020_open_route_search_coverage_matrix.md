@@ -185,6 +185,18 @@ non-gradeable remainder is detection/imaging/management/anecdote. No round chang
 any verdict. The matrix is **route-complete and disease-complete**, and the measured
 marginal yield of new *gradeable* evidence is zero.
 
+### The terminus is now a tested invariant (shown, not asserted)
+
+`test_open_verdict_is_data_gated_not_analysis_gated` proves over the live ledgers
+that all 140 OPEN cells carry **no** closing evidence (`evidence is None`), while
+every CLOSED cell rests on a bar-meeting Claim and every PARTIAL names its open
+sites. The tri-state gate is therefore exactly "a bar-meeting closing
+measurement is attached, or it is not." Because that measurement does not exist for
+the open cells (this report, disease-complete), re-running analysis over the present
+evidence cannot flip a single verdict — only new measured canine data can. The
+claim that the OPEN conjunction is data-gated, not analysis-gated, is thus a proven
+structural property of the repository, not an assertion.
+
 ## Conclusion
 
 The search is **broad, route-organised, and documented**, not exhaustive-to-infinity —

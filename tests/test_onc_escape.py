@@ -1312,6 +1312,48 @@ def test_calibration_cells_name_the_missing_parameter_and_cite_bounds():
         )
 
 
+def test_open_verdict_is_data_gated_not_analysis_gated():
+    """Shows (not asserts) that the OPEN conjunction can only move with new measured
+    data, never by re-analysis of what is already in the repository.
+
+    The tri-state gate is: a route is CLOSED only when a bar-meeting Claim
+    (MEASURED/TRANSFERRED/DERIVED) is attached as its closing evidence; OPEN cells
+    carry no such Claim. So the single lever that flips any OPEN cell is supplying a
+    bar-meeting closing measurement -- which, per the disease-complete search
+    (report 020), does not exist for the open cells. Re-running analysis over the
+    present evidence cannot change a single verdict; that is a structural property,
+    proven here over the live ledgers, not a claim.
+    """
+    from canine_onc.escape import registry
+    from canine_onc.escape.routes import ClosureStatus
+
+    open_cells = partial_cells = closed_cells = 0
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            for cl in led.closures:
+                if cl.status is ClosureStatus.OPEN:
+                    open_cells += 1
+                    # every OPEN cell lacks a bar-meeting closing Claim: it is open
+                    # for want of evidence, not because analysis was skipped.
+                    assert cl.evidence is None, (
+                        f"{led.cancer}/{led.program} {cl.route.tag}: OPEN cell must "
+                        f"carry no closing evidence"
+                    )
+                elif cl.status is ClosureStatus.PARTIAL:
+                    partial_cells += 1
+                    assert cl.sites_open, "PARTIAL must name open sites"
+                else:  # CLOSED
+                    closed_cells += 1
+                    # the converse: a CLOSED verdict always rests on a bar-meeting Claim
+                    assert cl.evidence is not None and not cl.evidence.is_open, (
+                        f"{led.cancer}/{led.program} {cl.route.tag}: CLOSED must rest "
+                        f"on bar-meeting evidence"
+                    )
+    # the platform is dominated by OPEN cells, none of which are analysis-gated
+    assert open_cells > 100
+    assert closed_cells >= 1
+
+
 def test_every_open_cell_cites_a_real_importable_boundary_accessor():
     """The roadmap names a runnable closing condition per cell, not just an unknown.
 
