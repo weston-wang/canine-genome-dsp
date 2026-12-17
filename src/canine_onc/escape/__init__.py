@@ -54,6 +54,12 @@ from canine_onc.escape.bypass_kinetics import (
     monotherapy_floor,
     proliferation_rate,
 )
+from canine_onc.escape.calibration import (
+    CalibrationCell,
+    CalibrationState,
+    calibration_summary,
+    disease_calibration,
+)
 from canine_onc.escape.clonal_coverage import (
     Subclone,
     clonal_closure,
@@ -230,6 +236,11 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "achievable_intracellular",
     "min_efflux_inhibition",
     "efflux_closure",
+    # per-disease route-model calibration map (fidelity without fabrication)
+    "CalibrationCell",
+    "CalibrationState",
+    "disease_calibration",
+    "calibration_summary",
     # higher-fidelity clonal-coverage conjunction model (L7; never odds)
     "Subclone",
     "population_rate",

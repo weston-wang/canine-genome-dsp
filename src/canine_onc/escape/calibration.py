@@ -1,0 +1,168 @@
+"""Per-disease route-model calibration map -- fidelity without fabrication.
+
+The route models in this package (``efflux_kinetics`` ... ``metabolic_dependency``)
+each *derive* the governing condition for closing one escape route and name the
+single kinetic parameter that a therapy must beat. This module asks, for every
+OPEN (disease, route) cell, the honest per-disease modelling question:
+
+    Does a canine MEASUREMENT exist that calibrates this route's closing
+    parameter for THIS disease?
+
+It never invents a value (AGENTS.md invariant 1). The output is one of three
+calibration states per cell:
+
+* ``CALIBRATED``   -- a measured canine value for the closing parameter exists
+                      (none currently do; closing a route needs exactly this).
+* ``BOUNDED``      -- a measured canine quantity constrains the timescale/ordering
+                      but does NOT determine the closing parameter (so the route is
+                      still OPEN; the value and PMID are recorded).
+* ``UNCALIBRATED`` -- no canine measurement; the model abstains and names the
+                      specific measurement that would raise fidelity.
+
+The dominant state is ``UNCALIBRATED``. That is the point: this is the per-disease
+*experiment roadmap* -- each cell names the one number whose absence keeps the route
+open -- not a set of fabricated per-disease models. Verdicts never change here; a
+route is closed only through its ledger on bar-meeting evidence.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+from canine_onc.escape import registry
+
+__all__ = [
+    "ROUTE_CLOSING_PARAMETER",
+    "CalibrationCell",
+    "CalibrationState",
+    "calibration_summary",
+    "disease_calibration",
+]
+
+
+class CalibrationState:
+    CALIBRATED = "CALIBRATED"
+    BOUNDED = "BOUNDED"
+    UNCALIBRATED = "UNCALIBRATED"
+
+
+# The single parameter each route model requires to close the route, and the model
+# module that derives the condition. Mirrors the models' own docstrings.
+ROUTE_CLOSING_PARAMETER: dict[str, tuple[str, str, str]] = {
+    # route_tag: (model_module, closing_parameter, unit)
+    "L1": ("efflux_kinetics", "efflux pump level P (and ratio rho) vs influx", "dimensionless"),
+    "L2": ("driver_addiction", "oncogene-addiction depth delta", "fraction"),
+    "L3": ("bypass_kinetics", "compensatory-flux gain c at primary fraction p", "dimensionless"),
+    "L4": ("apoptotic_priming", "anti-apoptotic buffer vs tolerable exposure", "fraction of x_max"),
+    "L5": ("persister", "persister reversion/eradication rate kp", "1/day"),
+    "L6": ("sanctuary", "delivered-fraction phi at the sanctuary site", "fraction"),
+    "L7": ("clonal_coverage", "net growth rate of the worst-covered subclone", "1/day"),
+    "L8": ("niche_protection", "adherent fraction f and niche protection pi", "fraction"),
+    "L9": ("immune_dynamics", "saturating immune-kill ceiling kmax (checkpoint relief r)", "fraction"),
+    "L10": ("metabolic_dependency", "metabolic plasticity phi (compensatory flux)", "fraction"),
+}
+
+
+# Measured canine quantities that BOUND (never determine) a closing parameter, keyed
+# by (disease, route_tag). Every entry cites a PMID already grounded in the ledgers.
+# These are the only non-UNCALIBRATED cells; all were verified against PubMed.
+_BOUNDED: dict[tuple[str, str], tuple[str, str]] = {
+    ("lymphoma", "L5"): (
+        ("MRD molecular-relapse window 42-168 d (ASO-PCR/NGS) bounds the persister "
+         "timescale but does not measure kp"),
+        "PMID:42847792",
+    ),
+    # (lymphoma/leukemia L4 are PARTIAL, not OPEN, so they do not surface here; the
+    # venetoclax EC50 bound PMID 36433867 is recorded in those ledgers' L4 text.)
+    ("osteosarcoma", "L10"): (
+        ("18F-FDG PET/CT total-lesion-glycolysis / metabolic-tumour-volume quantify "
+         "the glycolytic flux readout but not the compensatory plasticity phi"),
+        "PMID:38655687",
+    ),
+}
+
+
+@dataclass(frozen=True)
+class CalibrationCell:
+    """Calibration status of one route model for one disease."""
+
+    disease: str
+    program: str
+    route_tag: str
+    model_module: str
+    closing_parameter: str
+    unit: str
+    state: str
+    note: str
+    source: str | None = None
+
+    def __post_init__(self) -> None:
+        if self.state not in (
+            CalibrationState.CALIBRATED,
+            CalibrationState.BOUNDED,
+            CalibrationState.UNCALIBRATED,
+        ):
+            raise ValueError(f"unknown calibration state: {self.state}")
+        if self.state == CalibrationState.BOUNDED and not self.source:
+            raise ValueError("BOUNDED cell must cite a source (PMID)")
+
+
+def disease_calibration(disease: str) -> list[CalibrationCell]:
+    """Calibration status of every OPEN route of ``disease`` (all programs).
+
+    Routes are read live from the ledgers so this never drifts from the verdicts.
+    A route with no derived model (not in ROUTE_CLOSING_PARAMETER) is skipped.
+    """
+    cells: list[CalibrationCell] = []
+    for led in registry.ledgers_for(disease):
+        for closure in led.closures:
+            if closure.status.name != "OPEN":
+                continue
+            tag = closure.route.tag
+            spec = ROUTE_CLOSING_PARAMETER.get(tag)
+            if spec is None:
+                continue
+            module, parameter, unit = spec
+            key = (registry._canonical(disease), tag)
+            bounded = _BOUNDED.get(key)
+            if bounded is None:
+                # try the raw disease string too (registry keys are canonical)
+                bounded = _BOUNDED.get((disease, tag))
+            if bounded is not None:
+                note, source = bounded
+                state = CalibrationState.BOUNDED
+            else:
+                note = (
+                    f"no canine measurement of {parameter}; model abstains -> route "
+                    f"OPEN by insufficient data. Falsifying experiment: measure it in "
+                    f"this disease"
+                )
+                source = None
+                state = CalibrationState.UNCALIBRATED
+            cells.append(
+                CalibrationCell(
+                    disease=led.cancer,
+                    program=led.program,
+                    route_tag=tag,
+                    model_module=module,
+                    closing_parameter=parameter,
+                    unit=unit,
+                    state=state,
+                    note=note,
+                    source=source,
+                )
+            )
+    return cells
+
+
+def calibration_summary() -> dict[str, int]:
+    """Tally calibration states across every enumerated disease and program."""
+    totals = {
+        CalibrationState.CALIBRATED: 0,
+        CalibrationState.BOUNDED: 0,
+        CalibrationState.UNCALIBRATED: 0,
+    }
+    for disease in registry.available_cancers():
+        for cell in disease_calibration(disease):
+            totals[cell.state] += 1
+    return totals

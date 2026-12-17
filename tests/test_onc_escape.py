@@ -1267,3 +1267,46 @@ def test_metabolic_plasticity_floors_growth_until_compensation_is_co_inhibited()
                                   basis=Claim("m", "x", Provenance(Grade.ASSUMED, source="placeholder:x")))
     rc2 = metabolic_closure(route, assumed, m=1.0, s=1.0, bar=bar, coinhibitor_evidence=_claim(Grade.TRANSFERRED))
     assert rc2.status is ClosureStatus.OPEN
+
+
+# --------------------------------------------------------------------------- #
+# Per-disease route-model calibration map (fidelity without fabrication).
+# --------------------------------------------------------------------------- #
+
+def test_calibration_summary_is_honest_about_missing_data():
+    """No OPEN route cell is CALIBRATED; the map is dominated by UNCALIBRATED."""
+    from canine_onc.escape import calibration as cal
+
+    totals = cal.calibration_summary()
+    # Closing a route needs a measured canine parameter; none exist yet.
+    assert totals[cal.CalibrationState.CALIBRATED] == 0
+    # Only a few cells have even a BOUNDING canine measurement.
+    assert totals[cal.CalibrationState.BOUNDED] >= 1
+    # The overwhelming majority are UNCALIBRATED -- the honest data gap.
+    assert totals[cal.CalibrationState.UNCALIBRATED] > 100
+    # Every cell maps to exactly one of the three states (no silent drop).
+    assert sum(totals.values()) >= 130
+
+
+def test_calibration_cells_name_the_missing_parameter_and_cite_bounds():
+    from canine_onc.escape import calibration as cal
+
+    cells = cal.disease_calibration("lymphoma")
+    assert cells, "lymphoma has OPEN routes with derived models"
+    by_tag = {c.route_tag: c for c in cells}
+    # L5 persister is BOUNDED by the measured MRD window and cites its PMID.
+    assert by_tag["L5"].state == cal.CalibrationState.BOUNDED
+    assert by_tag["L5"].source == "PMID:42847792"
+    assert "kp" in by_tag["L5"].closing_parameter
+    # An UNCALIBRATED cell names the specific missing measurement and has no source.
+    l6 = by_tag["L6"]
+    assert l6.state == cal.CalibrationState.UNCALIBRATED
+    assert l6.source is None
+    assert "no canine measurement" in l6.note
+    # A BOUNDED cell must carry a source (constructor invariant).
+    with pytest.raises(ValueError):
+        cal.CalibrationCell(
+            disease="x", program="p", route_tag="L5", model_module="persister",
+            closing_parameter="kp", unit="1/day",
+            state=cal.CalibrationState.BOUNDED, note="n", source=None,
+        )
