@@ -53,6 +53,7 @@ from canine_onc.catalog import load_therapy_catalog
 
 __all__ = [
     "AXIS_BY_ROUTE",
+    "CLINICALLY_REFUTED_AXES",
     "AgentAxis",
     "Coverage",
     "RouteCoverage",
@@ -61,6 +62,26 @@ __all__ = [
     "route_coverage",
     "uncoverable_routes",
 ]
+
+# Axes where the gap is NOT mere catalogue absence: an agent of the class was taken
+# into dogs and failed. This is stronger than ABSENT -- widening the catalogue with
+# that class would not help, because the class has already been refuted in vivo.
+# Kept separate from the coverage tables so the two reasons are never conflated.
+CLINICALLY_REFUTED_AXES: dict[str, str] = {
+    "L1": (
+        "efflux inhibition was tested in dogs and failed: the P-gp inhibitor "
+        "valspodar/PSC833 fully reverses doxorubicin and vincristine resistance and "
+        "rhodamine-123 transport in a canine lymphoid line in vitro "
+        "(PMID 24975508, doi:10.1016/j.tiv.2014.06.004), yet the canine valspodar RCT "
+        "was negative -- a textbook in-vitro/in-vivo discordance already encoded as the "
+        "lymphoma L1 closing note. Consistent with this, P-gp and MRP1 are expressed but "
+        "show LOW activity in 22 dogs at diagnosis, with no expression/activity "
+        "correlation (PMID 25600546), so efflux is probably not the dominant up-front "
+        "escape; in recurrent lymphoma both P-gp and BCRP turn positive only AFTER "
+        "chemotherapy, including on tumour capillary endothelium acting as a "
+        "blood-tumour barrier (PMID 33518631, doi:10.1292/jvms.20-0718)."
+    ),
+}
 
 
 class Coverage(str, Enum):

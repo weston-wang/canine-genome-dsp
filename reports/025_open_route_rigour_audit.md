@@ -109,3 +109,45 @@ earlier framing was wrong and is withdrawn here.
 `PYTHONPATH=src pytest tests/test_onc_escape.py` → 86 passed.
 `ruff check src/canine_onc tests/test_onc_escape.py` → clean.
 Live verdict unchanged: 140 OPEN / 90 PARTIAL / 10 CLOSED.
+
+## Addendum — L1 is clinically refuted, not merely uncovered
+
+A first pass of identification work on the deepest-debt routes produced a finding
+that *strengthens* Finding 2 for L1 and corrects its framing. According to PubMed:
+
+- Zandvliet et al. ([DOI](https://doi.org/10.1016/j.tiv.2014.06.004), PMID 24975508):
+  a canine lymphoid line with acquired doxorubicin resistance shows highly increased
+  P-gp/*ABCB1* expression and rhodamine-123 transport; it is resistant to doxorubicin
+  and vincristine but **not** prednisolone, and both the resistance and the transport
+  are **fully reversed** by the P-gp inhibitor PSC833. MRP-1 and BCRP are unchanged.
+- Poźniak et al. (PMID 25600546, In Vivo 2015): in 22 dogs at diagnosis P-gp and MRP1
+  are expressed in all samples but **activity is low**, with no expression/activity
+  correlation; spontaneous up-regulation is "not a common phenomenon".
+- Hyokai et al. ([DOI](https://doi.org/10.1292/jvms.20-0718), PMID 33518631): three
+  recurrent canine lymphomas were **negative** for P-gp and BCRP before chemotherapy
+  and **positive** after, with expression on capillary endothelium acting as a
+  blood-tumour barrier.
+
+Critically, the platform's lymphoma L1 route was *already* specified
+("P-glycoprotein / ABCB1 drug efflux") and already carried the closing note
+*"valspodar RCT negative"* — and **valspodar is PSC833**. So for L1 the gap is not
+catalogue absence: the class was taken into dogs and failed, despite complete
+reversal in canine cells in vitro. Widening the catalogue with an efflux inhibitor
+would therefore **not** help. Recorded as `CLINICALLY_REFUTED_AXES["L1"]`, kept
+separate from the coverage tables so "absent from the catalogue" and "tested and
+refuted in dogs" are never conflated.
+
+This also locates the identification debt precisely. It is **not** in the
+well-worked diseases: lymphoma, MCT, urothelial carcinoma, melanoma, osteosarcoma
+and hemangiosarcoma carry specified mechanisms for most routes. It is concentrated
+in the taxonomy-default tiers — canine leukaemia (9/9 cells unspecified), multiple
+myeloma (9/9), CNS tumours (6/6), gastric/intestinal carcinoma (6/6), nasal
+carcinoma (6/6), oral SCC (6/6), pulmonary carcinoma (6/6), AGASACA (5/5),
+hepatocellular carcinoma (5/5), pheochromocytoma (5/5), insulinoma (4/4), thyroid
+carcinoma (4/4). Those universes were enumerated to taxonomy completeness but never
+given disease-specific mechanism identification.
+
+Scope note: retiring that debt is a per-disease research program (identify the
+pump, dependency or population and its marker, per cancer, from canine literature),
+not a single pass. It is logged here as the platform's next body of work rather
+than claimed as done.
