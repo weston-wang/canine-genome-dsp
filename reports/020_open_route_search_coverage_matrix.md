@@ -264,3 +264,32 @@ disease set; the only positives were already in the ledgers. The verdict is unch
 (140 OPEN / 90 PARTIAL / 10 CLOSED). This discharges "cover every disease, not a sample":
 the data that would calibrate a closing parameter is, for every enumerated disease, still
 unpublished for dogs. Negative result, recorded per the operating contract.
+
+## Round 11 — model-based closure tested under the relaxed goal (negative result)
+
+The standing goal was relaxed to "model-based closure is acceptable so long as the model is
+high fidelity and trustworthy." Model-based closure is already how the 10 CLOSED cells and the
+~47 construction PARTIALs are graded (DERIVED). The open question the relaxed rule poses is
+whether any *currently open/PARTIAL* cell can reach CLOSED by a trustworthy model without a
+fabricated canine parameter. The single strongest candidate was tested explicitly.
+
+**Hypothesis.** Hepatocellular-carcinoma L8 is CLOSED because a liver lobectomy anatomically
+removes the entire local tumour unit (no local recurrence) and the massive form has a
+documented low metastatic rate. **Pulmonary carcinoma L8** looked parallel: a lung lobectomy
+removes the whole lobe by the same construction, so if local recurrence after complete
+lobectomy were negligible, L8 would close on identical high-fidelity grounds (distant disease
+stays OPEN as L6).
+
+**Refuted by real canine data.** According to PubMed, Treggiari et al. (89 dogs undergoing lung
+lobectomy for primary pulmonary carcinoma; [DOI](https://doi.org/10.1111/jsap.13874), PMID
+40281651) report overall median survival 252 d, 1/2/3-yr survival 61/47/30%, median
+progression-free interval 140 d, and — decisively — **completeness of surgical margins did NOT
+influence survival**. Failure is driven by occult metastatic disease present at surgery, which
+complete local resection does not touch. Closing the local tumour bed therefore does not close
+the route; the HCC pattern does not transfer. Pulmonary L8 correctly stays PARTIAL.
+
+**Result.** The HCC-L8 closure is genuinely exceptional (biologically low-metastatic + complete
+anatomic resection); the parallel does not generalise. No currently open/PARTIAL cell was
+promoted. This is a demonstrated refutation against a named dataset, not an invariant-7
+assertion. Verdict unchanged: 140 OPEN / 90 PARTIAL / 10 CLOSED. Negative result recorded per
+AGENTS.md.
