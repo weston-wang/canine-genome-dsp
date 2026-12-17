@@ -1875,3 +1875,42 @@ def test_coupling_is_monotone_never_easier_than_either_parent():
     two = clonal_persister_cap((a, b))
     assert two <= one
     assert two == pytest.approx(min(a.cap, b.cap))
+
+
+def test_open_route_revisit_ledger_covers_exactly_the_live_open_set():
+    """The revisit ledger is the honest form of 'go back to the drawing board for each
+    open': it joins the LIVE OPEN closures to the calibration map, so its rows are exactly
+    the current OPEN set (140), each naming a different combination, a runnable decision
+    boundary, and the single canine measurement whose absence keeps the route OPEN. It
+    closes nothing and invents nothing.
+    """
+    import importlib
+
+    from canine_onc.escape import open_route_revisit_ledger, registry
+
+    rows = open_route_revisit_ledger()
+
+    # live OPEN set, straight from the registry verdict
+    live_open = set()
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            for rc in led.closures:
+                if rc.status is ClosureStatus.OPEN:
+                    live_open.add((led.cancer, led.program, rc.route.tag))
+
+    ledger_keys = {(r.disease, r.program, r.route_tag) for r in rows}
+    assert len(rows) == len(live_open) == 140
+    assert ledger_keys == live_open
+
+    for r in rows:
+        # a different combination is proposed for every open route
+        assert r.candidate_combination.strip()
+        # the named decision boundary actually imports and is callable
+        module_name, func_name = r.boundary_accessor.split(".")
+        mod = importlib.import_module(f"canine_onc.escape.{module_name}")
+        assert callable(getattr(mod, func_name))
+        # every row names the gap against a runnable boundary (invariant 7: OPEN is
+        # data-gated) -- UNCALIBRATED names a falsifying experiment, BOUNDED names a canine
+        # quantity that constrains but does not determine the closing parameter; both cite it.
+        assert "closing condition computed by" in r.missing_measurement.lower()
+        assert len(r.missing_measurement) > len(r.boundary_accessor) + 20

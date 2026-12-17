@@ -57,8 +57,10 @@ from canine_onc.escape.bypass_kinetics import (
 from canine_onc.escape.calibration import (
     CalibrationCell,
     CalibrationState,
+    RevisitRow,
     calibration_summary,
     disease_calibration,
+    open_route_revisit_ledger,
 )
 from canine_onc.escape.clonal_coverage import (
     Subclone,
@@ -281,8 +283,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     # per-disease route-model calibration map (fidelity without fabrication)
     "CalibrationCell",
     "CalibrationState",
+    "RevisitRow",
     "disease_calibration",
     "calibration_summary",
+    "open_route_revisit_ledger",
     # higher-fidelity clonal-coverage conjunction model (L7; never odds)
     "Subclone",
     "population_rate",
