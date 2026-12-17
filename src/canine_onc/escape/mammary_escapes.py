@@ -71,7 +71,10 @@ does have randomized canine evidence:
 from __future__ import annotations
 
 from canine_onc.escape.construction_closure import promote_by_construction
-from canine_onc.escape.efflux_irrelevance import close_efflux_by_irrelevance
+from canine_onc.escape.efflux_irrelevance import (
+    close_apoptosis_by_irrelevance,
+    close_efflux_by_irrelevance,
+)
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -194,10 +197,13 @@ def mammary_ledger() -> ClosureLedger:
                      "with no canine-tested inhibitor, so the route stays OPEN (see canine_onc.escape.metabolic_dependency)",
                      None),
     ]
-    return close_efflux_by_irrelevance(
+    return close_apoptosis_by_irrelevance(
+        "mammary",
+        close_efflux_by_irrelevance(
         "mammary",
         promote_by_construction(
         "mammary",
         ClosureLedger("canine mammary carcinoma (malignant)", MAMMARY_PROGRAM, tuple(c)),
+        ),
         ),
     )

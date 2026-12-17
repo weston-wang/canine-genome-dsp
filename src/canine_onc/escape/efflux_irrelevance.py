@@ -1,4 +1,9 @@
-"""Closure of the efflux route by irrelevance: no substrate drug, no efflux escape.
+"""Closure of DRUG-DEPENDENT escape routes by irrelevance.
+
+Two routes in the taxonomy are defined over the action of an administered drug: L1
+(efflux lowers the intracellular exposure *of a substrate drug*) and L4 (the tumour
+resists *drug-induced* apoptosis / is chemoresistant). Neither can mediate escape from
+a program that administers no such drug. Both closures are handled here.
 
 This module corrects a scoping error in ``construction_closure``. That module promotes
 the drug-resistance routes (L1/L3/L7) of local-modality diseases from OPEN to PARTIAL,
@@ -139,6 +144,87 @@ def close_efflux_by_irrelevance(cancer_key: str, led: ClosureLedger) -> ClosureL
                     "not engaged: this program administers no P-glycoprotein substrate, so "
                     "efflux has no drug exposure to lower and cannot mediate escape from it",
                     _claim(cancer_key),
+                )
+            )
+        else:
+            out.append(rc)
+    return ClosureLedger(led.cancer, led.program, tuple(out))
+
+
+# ---------------------------------------------------------------------------
+# L4 (apoptosis resistance) by irrelevance -- PURELY SURGICAL programs only.
+#
+# The route is defined over DRUG-induced apoptosis ("The tumour resists drug-induced
+# apoptosis"; for mammary, "Chemoresistance in malignant disease"). Surgical excision
+# removes tissue mechanically: a cell's apoptotic competence has no bearing on whether
+# it is cut out. So where a program administers no cytotoxic drug AND no radiotherapy,
+# apoptosis resistance cannot mediate escape from it.
+#
+# RADIOTHERAPY IS DISQUALIFYING, and this is the critical exclusion: apoptosis
+# resistance also confers radioresistance (the reason construction_closure refuses to
+# touch L4 at all). Any program with an RT arm therefore keeps its L4 open. Residual or
+# distant disease after surgery escapes ANATOMICALLY, not apoptotically -- that is the
+# L6/L8 territory, which stays open on its own merits.
+# ---------------------------------------------------------------------------
+_PURELY_SURGICAL_PROGRAM: dict[str, str] = {
+    "hepatocellular_carcinoma": "curative-intent liver lobectomy: no cytotoxic drug, no radiotherapy",
+    "pulmonary_carcinoma": "lung lobectomy for a solitary primary: no cytotoxic drug, no radiotherapy",
+    "mammary": (
+        "mastectomy +/- ovariohysterectomy, with chemotherapy explicitly not part of the "
+        "program (benefit unproven): the route's own mechanism is chemoresistance, and no "
+        "chemotherapy is given"
+    ),
+    "pheochromocytoma": (
+        "adrenalectomy plus peri-operative phenoxybenzamine, an alpha-adrenergic blocker for "
+        "catecholamine control and not an antineoplastic: no apoptosis-inducing agent is given"
+    ),
+}
+
+
+def apoptosis_irrelevance_applies(cancer_key: str) -> bool:
+    """Whether this program is purely surgical (no cytotoxic drug and no radiotherapy)."""
+    return cancer_key in _PURELY_SURGICAL_PROGRAM
+
+
+def _apoptosis_claim(cancer_key: str) -> Claim:
+    why = _PURELY_SURGICAL_PROGRAM[cancer_key]
+    return Claim(
+        f"{cancer_key}-l4-irrelevance",
+        f"Resistance to drug-induced apoptosis cannot mediate escape from this program: "
+        f"{why}. Surgical excision removes tissue mechanically, so a cell's apoptotic "
+        f"competence has no bearing on whether it is resected; with no apoptosis-inducing "
+        f"agent and no radiotherapy administered, the route has nothing to act on. Disease "
+        f"left behind or already distant escapes anatomically, not apoptotically, and those "
+        f"routes (L6/L8) remain open.",
+        Provenance(
+            Grade.DERIVED,
+            source="derivation:no-apoptosis-inducing-agent-in-program",
+            note="non-circular irrelevance argument over the program's actual composition; "
+                 "radiotherapy is disqualifying because apoptosis resistance also confers "
+                 "radioresistance, so RT-containing programs are excluded. NOT a claim that "
+                 "the program is curative. See reports/026.",
+        ),
+    )
+
+
+def close_apoptosis_by_irrelevance(cancer_key: str, led: ClosureLedger) -> ClosureLedger:
+    """Return ``led`` with L4 CLOSED where the program is purely surgical.
+
+    A cancer absent from the allow-list is returned unchanged, as is an L4 that is
+    already CLOSED. Only L4 is touched.
+    """
+    if cancer_key not in _PURELY_SURGICAL_PROGRAM:
+        return led
+    out: list[RouteClosure] = []
+    for rc in led.closures:
+        if rc.route.tag == "L4" and rc.status is not ClosureStatus.CLOSED:
+            out.append(
+                RouteClosure(
+                    rc.route,
+                    ClosureStatus.CLOSED,
+                    "not engaged: this program administers no apoptosis-inducing agent and no "
+                    "radiotherapy, and surgical excision does not depend on apoptotic competence",
+                    _apoptosis_claim(cancer_key),
                 )
             )
         else:

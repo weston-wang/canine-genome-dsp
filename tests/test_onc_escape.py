@@ -646,9 +646,14 @@ def test_surgical_common_cancers_are_open_with_local_control_partial():
         # L1 is now CLOSED by irrelevance (these programs administer no P-gp substrate),
         # so the meaningful invariant is that the CONJUNCTION still fails, not that no
         # route is closed. Every other route must remain OPEN or PARTIAL.
-        assert routes["L1"]["status"] == "CLOSED"
+        # Mammary administers no cytotoxic drug at all, so both the efflux route (no P-gp
+        # substrate) and the apoptosis route (no apoptosis-inducing agent) close as
+        # not-engaged. STS carries an adjuvant radiotherapy arm, and apoptosis resistance
+        # is also radioresistance, so only its efflux route closes.
+        irrelevant = {"mammary": {"L1", "L4"}, "sts": {"L1"}}[key]
+        assert all(routes[tag]["status"] == "CLOSED" for tag in irrelevant)
         assert all(
-            r["status"] != "CLOSED" for tag, r in routes.items() if tag != "L1"
+            r["status"] != "CLOSED" for tag, r in routes.items() if tag not in irrelevant
         )
 
 
@@ -2601,3 +2606,92 @@ def test_efflux_irrelevance_touches_only_l1():
         assert by["L1"].status is ClosureStatus.CLOSED
         assert by["L7"].status is ClosureStatus.PARTIAL   # construction, unchanged
         assert by["L3"].status is ClosureStatus.OPEN      # sirolimus RCT negative, unchanged
+
+
+def test_apoptosis_closes_by_irrelevance_only_where_the_program_is_purely_surgical() -> None:
+    """L4 is defined over DRUG-induced apoptosis, so a drug-free program cannot be escaped by it.
+
+    The exclusions carry the argument's weight. Radiotherapy is disqualifying because
+    apoptosis resistance also confers radioresistance, and a platinum arm obviously
+    induces apoptosis, so neither kind of program may close here.
+    """
+    from canine_onc.escape import ledgers_for
+    from canine_onc.escape.efflux_irrelevance import apoptosis_irrelevance_applies
+
+    def l4(disease: str) -> list[RouteClosure]:
+        return [
+            rc
+            for led in ledgers_for(disease)
+            for rc in led.closures
+            if rc.route.tag == "L4"
+        ]
+
+    # Purely surgical: no cytotoxic drug, no radiotherapy -> the route cannot engage.
+    for disease in ("hepatocellular_carcinoma", "pulmonary_carcinoma", "mammary", "pheochromocytoma"):
+        assert apoptosis_irrelevance_applies(disease)
+        rows = l4(disease)
+        assert rows, disease
+        for rc in rows:
+            assert rc.status is ClosureStatus.CLOSED, disease
+            assert "no-apoptosis-inducing-agent" in rc.evidence.provenance.source
+            assert rc.evidence.provenance.grade is Grade.DERIVED
+            # The closure is an irrelevance argument, not a cure claim.
+            assert not rc.evidence.is_open
+
+    # Radiotherapy in the program disqualifies it: apoptosis resistance is also
+    # radioresistance, which is exactly why construction_closure refuses to touch L4.
+    for disease in ("cns_tumour", "soft_tissue_sarcoma"):
+        assert not apoptosis_irrelevance_applies(disease)
+        for rc in l4(disease):
+            assert rc.status is not ClosureStatus.CLOSED, disease
+
+    # Osteosarcoma gives carboplatin and has a MEASURED chemoresistant-clone finding:
+    # it must keep its existing partial verdict, not be swept up by the allow-list.
+    assert not apoptosis_irrelevance_applies("osteosarcoma")
+    for rc in l4("osteosarcoma"):
+        assert rc.status is not ClosureStatus.CLOSED
+
+
+def test_apoptosis_irrelevance_touches_only_l4_and_changes_no_verdict() -> None:
+    """Closing L4 must not leak into other routes, and must not make any program durable.
+
+    Checked by forcing L4 back to OPEN and re-applying the closure: exactly one cell may
+    change. That is a stronger statement than eyeballing the final table, because it holds
+    even where a neighbouring route was already closed on its own evidence (HCC's L8, for
+    instance, is closed by a measured surgical local-control result, not by this argument).
+    """
+    from canine_onc.escape import ledgers_for
+    from canine_onc.escape.efflux_irrelevance import close_apoptosis_by_irrelevance
+
+    for disease in ("hepatocellular_carcinoma", "pulmonary_carcinoma", "mammary", "pheochromocytoma"):
+        for led in ledgers_for(disease):
+            reopened = ClosureLedger(
+                led.cancer,
+                led.program,
+                tuple(
+                    RouteClosure(
+                        rc.route,
+                        ClosureStatus.OPEN,
+                        "",
+                        Claim(
+                            "forced-open",
+                            "forced open for this test",
+                            Provenance(Grade.ASSUMED, source="test"),
+                        ),
+                    )
+                    if rc.route.tag == "L4"
+                    else rc
+                    for rc in led.closures
+                ),
+            )
+            after = close_apoptosis_by_irrelevance(disease, reopened)
+            changed = {
+                a.route.tag
+                for b, a in zip(reopened.closures, after.closures, strict=True)
+                if b.status is not a.status
+            }
+            assert changed == {"L4"}, (disease, changed)
+            # The conjunction still fails: closing a route that cannot act is honest
+            # bookkeeping of which routes are live, not progress toward durability.
+            assert led.is_closed() is False, disease
+            assert after.is_closed() is False, disease

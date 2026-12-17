@@ -250,3 +250,56 @@ immune routes untouched. Two tests that encoded the old "L1 must be PARTIAL" exp
 were updated to the new semantics rather than weakened.
 
 Verification: `PYTHONPATH=src pytest` → 217 passed / 2 skipped; ruff clean.
+
+---
+
+## Addendum 4 — the first genuine OPEN → CLOSED moves: L4 by irrelevance
+
+The three closures above were honest but, on the arithmetic, evasive: every one was a
+PARTIAL promoted to CLOSED, or a route in a newly enumerated program. **No route that
+was OPEN had ever become CLOSED.** This addendum records the first four that did.
+
+### The argument
+
+L4's own mechanism text is drug-scoped. The generic route reads *"The tumour resists
+**drug-induced** apoptosis"*; mammary's reads *"**Chemoresistance** in malignant disease
+(chemo benefit unproven)"*. Resistance to drug-induced apoptosis is a statement about
+what a cell does when a cytotoxic agent engages it. Surgical excision removes tissue
+mechanically: a cell's apoptotic competence has no bearing on whether it is cut out. So
+for a program that administers **no apoptosis-inducing agent and no radiotherapy**, the
+route has nothing to act on — the same non-circular irrelevance form already accepted for
+CHOP L2 and for L1 (Addendum 3), applied to a route that was genuinely OPEN.
+
+### What closed, and what did not
+
+| Program | L4 before | L4 after | Why |
+|---|---|---|---|
+| hepatocellular_carcinoma — curative-intent liver lobectomy | OPEN | **CLOSED** | no cytotoxic drug, no RT |
+| pulmonary_carcinoma — lung lobectomy (solitary primary) | OPEN | **CLOSED** | no cytotoxic drug, no RT |
+| mammary — mastectomy ± OHE (chemo benefit unproven) | OPEN | **CLOSED** | the route *is* chemoresistance; no chemo is given |
+| pheochromocytoma — adrenalectomy + phenoxybenzamine | OPEN | **CLOSED** | phenoxybenzamine is an α-blocker for catecholamine control, not an antineoplastic |
+| cns_tumour — resection ± RT (meningioma); RT (glioma) | OPEN | **OPEN** | **radiotherapy present** |
+| soft_tissue_sarcoma — wide excision ± adjuvant RT | OPEN | **OPEN** | **radiotherapy present** |
+| osteosarcoma — amputation + adjuvant carboplatin | PARTIAL | **PARTIAL** | platinum induces apoptosis; measured chemoresistant-clone finding stands |
+
+**Radiotherapy is the load-bearing exclusion.** Apoptosis resistance also confers
+radioresistance — which is precisely why `construction_closure` refuses to touch L4 at
+all. An RT arm therefore disqualifies a program here, and two of the seven candidates are
+excluded on exactly that ground. Without that exclusion the argument would be a
+rationalisation; with it, it is a scoping claim about the program's actual composition.
+
+### What this does *not* claim
+
+Nothing about cure. Residual or already-distant disease after surgery escapes
+**anatomically**, not apoptotically: that is L6 (metastatic reservoir) and L8 (local
+tumour bed) territory, and in every one of the four programs those routes remain OPEN or
+PARTIAL on their own evidence. `test_apoptosis_irrelevance_touches_only_l4_and_changes_no_verdict`
+enforces the containment by forcing L4 back to OPEN, re-applying the closure, and
+requiring that **exactly one** cell changes — a stronger check than reading the final
+table, since HCC's L8 is independently closed by a measured surgical local-control result
+and would otherwise mask a leak. Every affected conjunction still returns
+`is_closed() == False`.
+
+**Verdict: 144 OPEN / 83 PARTIAL / 23 CLOSED** (from 148 / 83 / 19). The first four cells
+in this program's history to move from OPEN to CLOSED. Four, not seven — the three
+excluded programs stay open and are reported as such.
