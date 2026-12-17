@@ -293,3 +293,31 @@ anatomic resection); the parallel does not generalise. No currently open/PARTIAL
 promoted. This is a demonstrated refutation against a named dataset, not an invariant-7
 assertion. Verdict unchanged: 140 OPEN / 90 PARTIAL / 10 CLOSED. Negative result recorded per
 AGENTS.md.
+
+## Round 12 — second model-based closure test: thyroid L8 (subset-limited)
+
+Continuing the relaxed-goal closure effort, the next HCC-parallel candidate (curative local
+control + documented low metastasis) is **mobile thyroid carcinoma**. According to PubMed:
+
+- Tuohy et al. ([DOI](https://doi.org/10.2460/javma.241.1.95), PMID 22720993): 15 dogs with
+  resected mobile bilateral thyroid carcinomas — **no local recurrence or de novo distant
+  metastasis detected** at last follow-up; median survival 38.3 months, several dying of
+  unrelated causes. For the mobile (non-invasive) subset, complete resection genuinely cures.
+- Broome et al. ([DOI](https://doi.org/10.1111/jvim.12406), PMID 25056508): sublingual ectopic
+  thyroid tumours metastasise less (15% vs 30% eutopic); surgery effective for local control.
+
+**Why it does not promote the disease-level verdict to CLOSED.** The escape universe is
+per-disease, and canine thyroid carcinoma includes fixed/invasive presentations (~30%
+metastatic) that complete resection cannot control. The mobile-subset cure confirms the
+existing **PARTIAL** (closed for the mobile presentation, open for the invasive one); it
+strengthens the evidence basis without changing the honest verdict.
+
+**The demonstrated structural rule.** Two strongest HCC-parallel candidates have now been
+tested against real canine data: pulmonary L8 **refuted** (surgical-margin completeness did not
+influence survival, PMID 40281651), thyroid L8 **confirmed-but-subset-limited**. A disease-level
+route closes to CLOSED only where the biology is *uniformly* favourable — CTVT (transmissible,
+vincristine-curable) and massive HCC (low metastatic rate + complete anatomic resection). Where
+a disease carries an aggressive subset (occult metastasis or invasive/unresectable
+presentation), the route stays PARTIAL/OPEN by that subset, whatever the favourable subset
+shows. This is the structural reason the verdict holds at 140/90/10 even under model-based
+closure — demonstrated against named datasets, not asserted from invariant 7.
