@@ -135,6 +135,29 @@ This is a first-class negative: the flagship open route, probed through its most
 promising structural mechanism, returned literature the ledger had already captured
 and graded. It is direct evidence the sweep is saturated, not merely asserted to be.
 
+### Round 8 — multi-disease deep pass (six flagship routes)
+
+Round 8 extended the round-7 protocol to the defining OPEN route of six more
+diseases in parallel (HSA metastasis, melanoma immune/L9, MCT KIT-resistance,
+urothelial BRAF driver, multiple-myeloma proteasome/L4, glioma BBB sanctuary),
+newest-first, 2025–2026. Every gradeable hit was **already encoded**:
+
+| Disease · route | Newest primary hit | Already in ledger? | Grade / verdict |
+|---|---|---|---|
+| Urothelial L2/L3 (BRAF/VEGFR) | sorafenib+piroxicam, 43 dogs, ORR 62.8%, OS 407 d (Maeda 2026, Sci Rep, PMID 42680778) | yes — `_SORAF` | MEASURED combo benefit, mPFS 175 d = progression; benefit is VEGFR not BRAF → L2 OPEN |
+| Urothelial L2 (BRAF) | CEP32496 ± vemurafenib, 5 UC lines + xenograft (Yamasaki 2026, Can J Vet Res, PMID 42775191) | yes — `_CEP` | in-vitro/xenograft; authors call BRAF-i efficacy "limited" → L2 OPEN |
+| Multiple myeloma L4 | verdinexor / bortezomib+dex refractory case, n=1, fatal (Jang 2025, Animals, PMID 40867733) | yes — `_MMSALV` | case-level anecdote → OPEN unchanged |
+| Melanoma L9 | TME + ICI/vaccine review; gilvetmab anti-PD-1 review (PMID 42838287; 42710546) | — | reviews, not primary efficacy data |
+| HSA L6 | extradural HSA with lung mets, imaging case report (PMID 42007628) | — | diagnostic/staging, no therapy efficacy |
+| MCT KIT-resistance | 0 primary hits in window | — | documented negative |
+
+Net: **zero new gradeable evidence; zero verdict change.** The strongest hits
+(urothelial n=43 combination, the MM salvage case) were already captured and graded
+sub-closure in the ledgers. Reviews and imaging case reports are not bar-meeting.
+Rounds 7–8 together probed eight diseases' flagship open routes directly and
+recovered only literature the platform already holds — the saturation is tested
+across diseases, not assumed.
+
 ## Conclusion
 
 The search is **broad, route-organised, and documented**, not exhaustive-to-infinity —
