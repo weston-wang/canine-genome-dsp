@@ -158,6 +158,33 @@ Rounds 7–8 together probed eight diseases' flagship open routes directly and
 recovered only literature the platform already holds — the saturation is tested
 across diseases, not assumed.
 
+### Round 9 — remaining diseases, per-disease completion
+
+Round 9 searched the remaining enumerated diseases not individually drilled in
+rounds 7–8 (anal-sac/AGASACA, insulinoma, nasal carcinoma, oral SCC, thyroid
+carcinoma, soft-tissue sarcoma, pheochromocytoma, gastric carcinoma), 2025–2026,
+newest-first. Outcome, consistent with rounds 7–8:
+
+- **Already encoded:** AGASACA dose-escalated RT (MST 1534 d, 1-yr local control
+  93.3%; Terauchi 2026, J Small Anim Pract, PMID 42754359) is already `_AGRT`;
+  AGASACA is richly grounded (RT, toceranib, PDGFRβ, nodal SBRT). Its local-control
+  benefit does not close the conjunction — the AGASACA escape is nodal/distant
+  metastasis, which stays OPEN.
+- **Not antitumor efficacy (not gradeable):** insulinoma hypoglycaemia-myoclonus
+  management (PMID 42867939); nasal-tumour deep-learning auto-segmentation (PMID
+  43188360); zygomatic parosteal-OSA surgical case report (PMID 43126157);
+  pheochromocytoma phenoxybenzamine peri-adrenalectomy hemodynamics (PMID 42468557).
+- **Prior discards re-surfaced (consistency check):** oral-SCC PMID 42096576 (STING
+  "CRYSTAL", dogs a safety species) and gastric PMID 40165710 (Roux-en-Y
+  reconstruction) — both already rejected in earlier rounds.
+
+**Per-disease coverage is now complete.** Across rounds 1–9, every enumerated
+disease's defining OPEN route has been searched in the 2025–2026 window; every
+gradeable canine-therapy hit is already captured and graded in the ledgers, and the
+non-gradeable remainder is detection/imaging/management/anecdote. No round changed
+any verdict. The matrix is **route-complete and disease-complete**, and the measured
+marginal yield of new *gradeable* evidence is zero.
+
 ## Conclusion
 
 The search is **broad, route-organised, and documented**, not exhaustive-to-infinity —
