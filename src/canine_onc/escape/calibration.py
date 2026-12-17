@@ -111,8 +111,15 @@ ROUTE_CANDIDATE_INTERVENTION: dict[str, str] = {
 # These are the only non-UNCALIBRATED cells; all were verified against PubMed.
 _BOUNDED: dict[tuple[str, str], tuple[str, str]] = {
     ("lymphoma", "L5"): (
-        ("MRD molecular-relapse window 42-168 d (ASO-PCR/NGS) bounds the persister "
-         "timescale but does not measure kp"),
+        # Precise about which quantity is measured: the source reports a LEAD TIME
+        # (molecular relapse detectable 42-168 d BEFORE clinical manifestation), which
+        # constrains off-therapy regrowth, not the on-therapy dormancy-exit rate beta
+        # that caps eradication. escape.identifiability proves beta is non-identifiable
+        # from this observable (it spans ~4 orders of magnitude inside the window), so
+        # this cell cannot be closed on it however much more such data is collected.
+        ("MRD molecular-relapse lead time 42-168 d before clinical manifestation "
+         "(ASO-PCR/NGS) constrains off-therapy regrowth; beta (and hence the "
+         "eradication cap beta+kp) is NON-IDENTIFIABLE from it -- see identifiability"),
         "PMID:42847792",
     ),
     # (lymphoma/leukemia L4 are PARTIAL, not OPEN, so they do not surface here; the

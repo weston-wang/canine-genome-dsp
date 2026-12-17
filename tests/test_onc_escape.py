@@ -2810,3 +2810,108 @@ def test_every_non_substrate_claim_carries_a_citation() -> None:
     assert cited, "the non-substrate map must not be empty"
     for agent, basis in cited.items():
         assert "PMID:" in basis, f"{agent} is treated as a non-substrate without a citation"
+
+
+def test_the_mrd_lead_time_cannot_identify_the_parameter_that_closes_l5() -> None:
+    """L5's largest-block openness is a structural result, not merely a data gap.
+
+    persister derives that the eradication rate is capped at beta + kp whatever the
+    cytotoxic dose, so closing L5 requires knowing beta. The one measured canine
+    quantity bounding the L5 timescale is the MRD molecular-relapse lead time
+    (42-168 d before clinical manifestation, PMID:42847792). This test asserts that
+    the lead time does not pin beta -- so the route cannot be decided on it, however
+    much more of that data is collected.
+    """
+    from canine_onc.escape.identifiability import (
+        IdentifiabilityVerdict,
+        persister_identifiability,
+    )
+
+    verdict, supports, why = persister_identifiability()
+    assert verdict is IdentifiabilityVerdict.NON_IDENTIFIABLE
+    assert "orders of magnitude" in why
+
+    # The conclusion must hold for EVERY assay gap swept, not just one assumed value,
+    # or it would be an artefact of the gap we picked.
+    assert len(supports) >= 5
+    for gap, support in supports.items():
+        assert not support.is_useful, gap
+        assert support.decades_spanned > 1.0, gap
+
+
+def test_the_identifiability_method_can_return_identified_on_data_that_pins_the_parameter() -> None:
+    """Positive control: a method that always answers NON_IDENTIFIABLE proves nothing.
+
+    Synthetic data generated from a known beta, with the nuisance parameters fixed and
+    a tight window, must recover that beta. Synthetic by construction and used only to
+    verify the software (AGENTS.md invariant 1) -- it is not canine evidence.
+    """
+    from canine_onc.escape.identifiability import (
+        beta_consistent_with_lead_time,
+        lead_time_days,
+    )
+
+    synthetic_true_beta = 0.05
+    g, alpha, gap = 0.090, 0.05, 4.0
+    synthetic_lead = lead_time_days(g, alpha, synthetic_true_beta, gap)
+    grid = (0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0)
+
+    recovered = beta_consistent_with_lead_time(
+        lead_days_lo=synthetic_lead * 0.98,
+        lead_days_hi=synthetic_lead * 1.02,
+        g_values=(g,),
+        alpha_values=(alpha,),
+        beta_values=grid,
+        log10_gap=gap,
+    )
+    assert recovered.is_useful
+    assert recovered.lo == recovered.hi == synthetic_true_beta
+
+    # And the real window fails to pin beta even with g and alpha fixed exactly, so the
+    # failure is intrinsic to the observable rather than caused by sweeping nuisances.
+    real = beta_consistent_with_lead_time(
+        lead_days_lo=42.0,
+        lead_days_hi=168.0,
+        g_values=(g,),
+        alpha_values=(alpha,),
+        beta_values=grid,
+        log10_gap=gap,
+    )
+    assert not real.is_useful
+    assert real.decades_spanned >= 1.0
+
+
+def test_dormancy_slows_regrowth_without_abolishing_it() -> None:
+    """The off-therapy rate must lie in (g - alpha, g): the model's own bracket.
+
+    This is the property that makes beta appear in the lead-time observable at all --
+    the route is under-determined, not absent from the data, and the distinction is
+    what the identifiability verdict turns on.
+    """
+    from canine_onc.escape.identifiability import off_therapy_rate
+
+    g, alpha = 0.090, 0.05
+    deep = off_therapy_rate(g, alpha, 1e-6)
+    shallow = off_therapy_rate(g, alpha, 1e3)
+    assert g - alpha < deep < shallow < g
+    assert math.isclose(deep, g - alpha, abs_tol=1e-3)
+    assert math.isclose(shallow, g, abs_tol=1e-3)
+
+    # Monotone in beta: faster wake-up means faster observed regrowth.
+    rates = [off_therapy_rate(g, alpha, b) for b in (0.001, 0.01, 0.05, 0.5, 5.0)]
+    assert rates == sorted(rates)
+
+    with pytest.raises(ValueError):
+        off_therapy_rate(0.0, alpha, 0.05)
+
+
+def test_the_experiment_that_would_close_l5_is_named() -> None:
+    """AGENTS.md invariant 3: a route left open must name what would settle it."""
+    from canine_onc.escape.identifiability import required_observable
+
+    text = required_observable()
+    assert "during remission" in text.lower()
+    assert "beta + kp" in text or "beta+kp" in text
+    # It must name a concrete assay, and say what each outcome would mean.
+    assert "ASO-PCR" in text or "NGS" in text
+    assert "would close" in text and "open" in text

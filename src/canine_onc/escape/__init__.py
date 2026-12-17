@@ -128,6 +128,13 @@ from canine_onc.escape.efflux_kinetics import (
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
+from canine_onc.escape.identifiability import (
+    IdentifiabilityVerdict,
+    ParameterSupport,
+    off_therapy_rate,
+    persister_identifiability,
+    required_observable,
+)
 from canine_onc.escape.immune_dynamics import (
     ImmuneControl,
     immune_closure,
@@ -397,6 +404,11 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "close_efflux_by_irrelevance",
     "ProgramComposition",
     "analyse_program",
+    "IdentifiabilityVerdict",
+    "ParameterSupport",
+    "off_therapy_rate",
+    "persister_identifiability",
+    "required_observable",
     "verify_apoptosis_premise",
     "verify_efflux_premise",
     "efflux_irrelevance_applies",
