@@ -102,6 +102,42 @@ closure. This is positive evidence on two points:
    is the falsifiable next experiment for each open route, now bounded by measured
    quantities (e.g. the 42–168 d MRD window, the FDG-PET flux drop).
 
+## Round 2 — the diseases not covered in round 1
+
+Round 1 searched the high-OPEN-count common/haematologic cancers. Round 2 covered
+the remainder (agasaca, CNS, gastric/intestinal, hepatocellular, insulinoma, nasal,
+oral SCC, pheochromocytoma, pulmonary, STS, thyroid) and the cross-cutting L6
+sanctuary / blood–brain-barrier axis. According to PubMed:
+
+- **Pulmonary L2 — ENCODED (grounded-OPEN).** Sakthikumar et al., *Vet Comp Oncol*
+  2026 ([DOI](https://doi.org/10.1111/vco.70063), PMID 41914575): RNA-seq of 36
+  canine pulmonary adenocarcinomas found **recurrent SDC4::NRG1 fusions** (mutually
+  exclusive with HER2 alterations, converging on HER2) and PTEN-axis disruptions —
+  newly-named candidate drivers implicating HER2/TKI inhibition. Genomic target
+  identification only → L2 upgraded from "no known target" to "named candidates,
+  untested in vivo," still OPEN.
+- **Nasal L9/L2 — already encoded** (confirms currency). The anti-PD-1 (MP-001) +
+  toceranib n=1 complete response, 638 d (Hu et al. 2026, PMID 41772973) was already
+  in the nasal docstring from the prior sweep; routes already correctly OPEN.
+- **OSA L9 — note only.** Jegatheeson et al., *Cancer Metastasis Rev* 2026
+  ([DOI](https://doi.org/10.1007/s10555-026-10400-8), PMID 43106274): comparative-
+  oncology CAR-T *review*. OSA L9 already grounded (eVim, inhaled IL-15); no new
+  closure.
+- **DISCARDED on verification:** PMID 42096576 (Zhou et al., *Science* 2026,
+  STING-agonist "CRYSTAL" nanoparticle) — dogs appear only as a pharmacology/safety
+  species (STING activation without cytokine-release syndrome); antitumor efficacy
+  was in mice/rabbits and the translational biopsy was human HNSCC. Not canine-tumor
+  efficacy, so it does not count as canine oral-SCC L9 evidence.
+- **Representative negatives:** `canine glioma temozolomide immunotherapy` (0),
+  `canine thyroid carcinoma tyrosine kinase inhibitor` (0) — no new closure-grade
+  evidence for those OPEN routes.
+
+Round 2 reinforces the same finding: new canine driver biology (NRG1 fusions) and
+new combination case reports (anti-PD-1 + toceranib) appear, but as **target
+identification and anecdote**, never bar-meeting durability — so every route stays
+OPEN, and two "canine" hits (vodobatinib, CRYSTAL) were correctly rejected as not
+canine-oncology efficacy.
+
 ## Verification
 
 - Closure counts unchanged pre/post edit (lymphoma-CHOP 7 OPEN/2 PARTIAL/1 CLOSED;

@@ -425,7 +425,14 @@ branches (addressing the standing goal to *leverage work already done* and to
    these routes is detection/monitoring, descriptive, or in-vitro/early-phase — not
    bar-meeting eradication. The OPEN verdict is therefore current, not stale, and
    the missing evidence is specifically *in-vivo canine durability* of persister-,
-   metabolic-, and driver-directed combinations.
+   metabolic-, and driver-directed combinations. **Round 2** (report 019) covered the
+   remaining diseases (agasaca, CNS, gastric/intestinal, hepatocellular, insulinoma,
+   nasal, oral SCC, pheochromocytoma, pulmonary, STS, thyroid) and the L6 sanctuary
+   axis: one new grounded-OPEN encoding — pulmonary L2 gains NAMED candidate drivers
+   (recurrent SDC4::NRG1 fusions converging on HER2, PTEN-axis disruptions; Sakthikumar
+   2026, PMID 41914575), genomic target ID only, route stays OPEN. A second "canine"
+   hit was discarded on verification: PMID 42096576 (Science STING "CRYSTAL") used dogs
+   only as a safety species, not canine-tumor efficacy.
 
 ## Tests and entry point
 

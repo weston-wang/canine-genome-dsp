@@ -164,7 +164,12 @@ Data-sparse cancers checked with NO route change (the honest negative of the swe
   a linear stapler, 95% survival to discharge; Bonnemaison et al. 2026, N Z Vet J,
   PMID 43161189) and a prognostic CEA-biomarker study (Cabral et al. 2026, Vet Sci,
   PMID 43094019) -- it confirms the lobectomy local-control PARTIAL (L8) but adds no
-  systemic/metastatic closure.
+  systemic/metastatic closure. The driver-target route (L2) gains NAMED candidate
+  drivers (not a closure): RNA-seq of 36 canine pulmonary adenocarcinomas found
+  recurrent SDC4::NRG1 fusions converging on HER2 (mutually exclusive with HER2
+  alterations) and PTEN-axis disruptions, implicating HER2/TKI inhibition (Sakthikumar
+  et al. 2026, Vet Comp Oncol, PMID 41914575) -- genomic target identification only,
+  no canine in-vivo efficacy, so L2 stays OPEN.
 * Pheochromocytoma: the surgical route (L8) is UPGRADED from consensus (DERIVED) to
   MEASURED on two independent cohorts -- adrenalectomy median survival 1169 d (3.2 y)
   in 53 dogs (Enright et al. 2022, Vet Surg, PMID 35141905) and tumour-related
@@ -281,6 +286,7 @@ _HCCTKI = "PMID:38840628"  # Lee 2024 -- canine HCC lines toceranib>sorafenib se
 _MENRT = "PMID:42304866"   # Ahrens 2026 -- Zurich 10x4 Gy meningioma RT, 110 dogs, TTP 873 d, OS 756 d, DSS 1078 d
 _MENSURG = "PMID:42379561" # Uno 2026 -- meningioma surgery +/- RT, 21 dogs, MST 845 d, 28% recurrence, no proven RT benefit
 _PPCCHEMO = "PMID:41960352" # Louie 2026 -- 39-dog PPC: surgery MST 568 d; adjuvant MTD worse; metronomic PFI 3x MTD
+_PPCFUS = "PMID:41914575"  # Sakthikumar 2026, Vet Comp Oncol -- RNA-seq of 36 canine pulmonary adenocarcinomas: recurrent SDC4::NRG1 fusions (converge on HER2), PTEN-axis disruptions -- candidate targetable drivers, genomic only (no in-vivo efficacy)
 _BCLL = "PMID:33998726"    # Rout 2021 -- 121-dog B-cell CLL, MST 300 d (non-Boxer 423, Boxer 178, Ki67>40% 173)
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
@@ -518,6 +524,17 @@ def _pulmonary_carcinoma() -> ClosureLedger:
                              _PPCCHEMO, "measured: surgery MST 568 d (best); adjuvant MTD harmful; "
                                         "metronomic modest + non-durable"),
                    ("nodal-involvement", "multifocal/metastatic-disease")),
+            # Driver-target route (L2): a 2026 genomic landscape now NAMES candidate canine
+            # drivers, upgrading L2 from "no actionable target known" to "named candidates,
+            # untested in vivo" -- still OPEN (target identification is not a therapy).
+            "L2": (ClosureStatus.OPEN,
+                   ("none meets the bar, but candidate targetable drivers are now NAMED: RNA-seq of 36 "
+                    "canine pulmonary adenocarcinomas found recurrent SDC4::NRG1 fusions (mutually "
+                    "exclusive with HER2 alterations and converging on HER2 signalling) and PTEN-axis "
+                    f"disruptions (PMID {_PPCFUS.split(':')[1]}), implicating HER2/tyrosine-kinase "
+                    "inhibition as a rational targeted approach. This is genomic target identification "
+                    "only -- no canine in-vivo efficacy or durability -- so L2 stays OPEN"),
+                   None, ()),
         },
     )
 
