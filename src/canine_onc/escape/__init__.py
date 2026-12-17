@@ -207,6 +207,12 @@ from canine_onc.escape.registry import (
     available_cancers,
     ledgers_for,
 )
+from canine_onc.escape.robustness import (
+    RobustnessResult,
+    RobustVerdict,
+    robust_verdict,
+    sweep,
+)
 from canine_onc.escape.routes import (
     ClosureLedger,
     ClosureStatus,
@@ -408,6 +414,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "close_efflux_by_irrelevance",
     "ProgramComposition",
     "analyse_program",
+    "RobustVerdict",
+    "RobustnessResult",
+    "robust_verdict",
+    "sweep",
     "IdentifiabilityVerdict",
     "ObservableStatus",
     "RouteIdentifiability",

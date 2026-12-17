@@ -248,3 +248,78 @@ def route_coverage() -> list[RouteCoverage]:
 def uncoverable_routes() -> tuple[str, ...]:
     """Route tags no combination from this catalogue can ever act on (Coverage.ABSENT)."""
     return tuple(rc.route_tag for rc in route_coverage() if rc.coverage is Coverage.ABSENT)
+
+
+# ---------------------------------------------------------------------------
+# MODALITY GAP -- the limit of the exhaustion proof.
+#
+# The union-closure argument is exhaustive over every subset OF THIS CATALOGUE. The
+# catalogue is 18 small molecules plus one enzyme: it contains NO immunotherapy, no
+# oncolytic virus, no cell therapy and no therapeutic antibody. So Coverage.ABSENT means
+# "no cocktail drawn from these 19 agents reaches this axis" -- NOT "no canine therapy
+# reaches this axis". Reporting ABSENT as the latter overstates the proof, and this
+# block exists so that cannot happen silently.
+#
+# The distinction is load-bearing rather than pedantic, because immune effector kill is
+# mechanistically ORTHOGONAL to the axes the small-molecule catalogue cannot reach:
+#
+#   L1 (efflux)    an antibody or a T cell is not a P-glycoprotein substrate, so efflux
+#                  cannot lower its intracellular exposure -- there is nothing to efflux.
+#   L4 (apoptosis) granzyme B cleaves caspase-3/-7 directly, DOWNSTREAM of mitochondrial
+#                  outer-membrane permeabilisation, so the anti-apoptotic buffer that
+#                  gates a BH3-mimetic does not gate it (see escape.robustness, where
+#                  sweeping that buffer over 12 decades leaves the verdict unchanged).
+#   L5 (persister) cytotoxic lymphocyte killing is not division-gated: a quiescent cell
+#                  is killed as readily as a cycling one, so immune kill is a genuine
+#                  kp term that lifts the beta+kp eradication cap (see escape.persister).
+#
+# These agents are obtainable in dogs, not hypothetical. A canine-chimerised anti-PD-L1
+# (c4G12/HFC-L1) has been dosed in client-owned dogs with objective responses in oral
+# malignant melanoma and undifferentiated sarcoma (PMID:28827658) and tolerated at
+# 5 mg/kg q2w across mixed tumour types with a 10% ORR (PMID:41083373); an anti-canine
+# PD-1 antibody showed tumour control in a subset of seven dogs (PMID:42274559).
+#
+# WHAT THIS DOES NOT LICENSE. Response rates of 10-14% are low, and an immune kill
+# requires the effector to reach and engage the cell -- which is route L9 (immune
+# evasion), still OPEN. So adding this modality does not close L1, L4 or L5 outright; it
+# COUPLES them to L9. A coupling is a real reduction in the escape universe's
+# dimensionality and is reported as such (escape.coupled_escape), never as a closure.
+# ---------------------------------------------------------------------------
+MODALITIES_ABSENT_FROM_CATALOGUE: dict[str, str] = {
+    "immune checkpoint blockade": "canine anti-PD-L1 c4G12/HFC-L1 and anti-canine-PD-1 are "
+    "dosed in client-owned dogs (PMID:28827658, PMID:41083373, PMID:42274559); ORR 10-14%",
+    "therapeutic antibody (direct)": "a caninized anti-CD20 antibody appears in the lymphoma "
+    "candidate program but is absent from THERAPY_CATALOG.json",
+    "therapeutic vaccine": "Oncept xenogeneic tyrosinase DNA vaccine appears in the melanoma "
+    "program but is absent from THERAPY_CATALOG.json",
+    "oncolytic virus": "not represented in the catalogue and not encoded in any program",
+    "adoptive cell therapy": "not represented in the catalogue and not encoded in any program",
+    "cytokine therapy": "not represented in the catalogue and not encoded in any program",
+}
+
+# Axes an immune effector reaches that no catalogue agent does, with the mechanistic
+# reason. Keyed by route tag.
+IMMUNE_REACHABLE_AXES: dict[str, str] = {
+    "L1": "not a P-glycoprotein substrate; efflux has nothing to act on",
+    "L4": "granzyme B cleaves caspase-3/-7 downstream of MOMP, bypassing the "
+    "anti-apoptotic buffer",
+    "L5": "lymphocyte killing is not division-gated, so it is a kp term that lifts the "
+    "beta+kp eradication cap",
+}
+
+
+def modalities_absent_from_catalogue() -> dict[str, str]:
+    """Therapeutic modalities the exhaustion proof does NOT cover, with canine status."""
+    return dict(MODALITIES_ABSENT_FROM_CATALOGUE)
+
+
+def exhaustion_scope() -> str:
+    """One sentence stating exactly what the exhaustion proof covers, for honest reporting."""
+    n = len(agent_axes())
+    return (
+        f"Exhaustive over all {2**n - 1} non-empty subsets of the {n}-agent "
+        f"THERAPY_CATALOG, which contains no immunotherapy, oncolytic virus, cell therapy "
+        f"or therapeutic antibody. Coverage.ABSENT is catalogue-relative and must not be "
+        f"reported as 'no canine therapy reaches this axis': immune effectors reach "
+        f"{', '.join(sorted(IMMUNE_REACHABLE_AXES))}, coupled to L9."
+    )

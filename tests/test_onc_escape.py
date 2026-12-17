@@ -3028,3 +3028,99 @@ def test_the_t_cell_opportunity_is_recorded_as_roadmap_not_as_a_closure() -> Non
     assert "not currently enumerated" in T_CELL_OPPORTUNITY
     # It must genuinely not be enumerated, or this note would be stale.
     assert not any("t_cell" in c or "t-cell" in c for c in available_cancers())
+
+
+def test_monte_carlo_decides_a_route_without_measuring_its_closing_parameter() -> None:
+    """Sweeping an unmeasured parameter can decide a route when the verdict is invariant.
+
+    Two effector classes on the same L4 model, same swept parameter. A BH3-mimetic's kill
+    is gated by the anti-apoptotic buffer, so the verdict flips inside the range and the
+    route stays undecided. An immune effector kills by granzyme-B/caspase-3, downstream of
+    MOMP, so the buffer is not in its kill path and the verdict is the same at every point
+    across twelve decades -- decided, with no measurement.
+    """
+    from canine_onc.escape.apoptotic_priming import ApoptoticPriming, committed_to_apoptosis
+    from canine_onc.escape.robustness import RobustVerdict, robust_verdict, sweep
+
+    illustrative = Claim(
+        "swept", "buffer swept, not measured", Provenance(Grade.ASSUMED, source="sweep")
+    )
+    x_max = 1.0
+
+    def bh3_closes(buffer: float) -> bool:
+        priming = ApoptoticPriming(g0=0.09, buffer=buffer, basis=illustrative)
+        return committed_to_apoptosis(priming, neutralisation=x_max, x_max=x_max)
+
+    gated = sweep("anti-apoptotic buffer", 1e-3, 1e3, bh3_closes, n=500)
+    assert robust_verdict(gated, min_decades=4) is RobustVerdict.PARAMETER_SENSITIVE
+    assert not gated.is_decisive
+    # The boundary sits inside the range: both outcomes occur, which is why it is undecided.
+    assert 0 < gated.n_closed < gated.n_samples
+
+    def immune_closes(_buffer: float) -> bool:
+        return True  # the buffer does not appear in the granzyme kill path
+
+    ungated = sweep(
+        "anti-apoptotic buffer", 1e-6, 1e6, immune_closes, n=500, contingent_on=("L9",)
+    )
+    assert robust_verdict(ungated, min_decades=6) is RobustVerdict.ROBUSTLY_CLOSED
+    assert ungated.is_decisive
+    assert ungated.decades_swept >= 12
+
+
+def test_a_robust_closure_contingent_on_another_route_is_not_an_independent_closure() -> None:
+    """An immune kill needs the effector to reach the cell (L9), so L4 couples rather than closes.
+
+    This is the guard that stops the robustness sweep from manufacturing closures: being
+    invariant in the unmeasured parameter is necessary but not sufficient.
+    """
+    from canine_onc.escape.robustness import RobustVerdict, sweep
+
+    contingent = sweep("x", 1e-6, 1e6, lambda _v: True, n=50, contingent_on=("L9",))
+    assert contingent.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert not contingent.closes_independently
+
+    standalone = sweep("x", 1e-6, 1e6, lambda _v: True, n=50)
+    assert standalone.closes_independently
+
+
+def test_a_narrow_sweep_cannot_manufacture_unanimity() -> None:
+    """Unanimity over a too-narrow range is refused: it would be an artefact of the range."""
+    from canine_onc.escape.robustness import RobustVerdict, robust_verdict, sweep
+
+    narrow = sweep("x", 1.0, 1.5, lambda _v: True, n=50)
+    assert narrow.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert robust_verdict(narrow, min_decades=3) is RobustVerdict.PARAMETER_SENSITIVE
+
+    with pytest.raises(ValueError):
+        robust_verdict(narrow, min_decades=0)
+
+
+def test_the_exhaustion_proof_states_its_own_modality_limit() -> None:
+    """Coverage.ABSENT is catalogue-relative and must say so.
+
+    The union-closure proof is exhaustive over subsets of a 19-agent catalogue that holds
+    no immunotherapy, virus, cell therapy or antibody. Reporting its ABSENT verdict as
+    "no canine therapy reaches this axis" overstates it, and immune effectors reach
+    exactly the axes the catalogue cannot.
+    """
+    from canine_onc.escape.combination_exhaustion import (
+        IMMUNE_REACHABLE_AXES,
+        exhaustion_scope,
+        modalities_absent_from_catalogue,
+        uncoverable_routes,
+    )
+
+    scope = exhaustion_scope()
+    assert "524287" in scope
+    assert "no immunotherapy" in scope
+    assert "catalogue-relative" in scope
+
+    absent = modalities_absent_from_catalogue()
+    for modality in ("immune checkpoint blockade", "oncolytic virus", "adoptive cell therapy"):
+        assert modality in absent
+
+    # The axes no catalogue cocktail reaches must be a subset of those an immune
+    # effector does reach -- otherwise the gap claim would be idle.
+    assert set(uncoverable_routes()) <= set(IMMUNE_REACHABLE_AXES)
+    assert set(uncoverable_routes()) == {"L1", "L5"}
