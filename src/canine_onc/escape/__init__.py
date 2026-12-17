@@ -177,6 +177,12 @@ from canine_onc.escape.persister import (
     on_therapy_rate,
     persister_closure,
 )
+from canine_onc.escape.premise_check import (
+    ProgramComposition,
+    analyse_program,
+    verify_apoptosis_premise,
+    verify_efflux_premise,
+)
 from canine_onc.escape.regimen_margin import (
     PRICED_CATALOGUE,
     PricedAgent,
@@ -389,6 +395,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "uncoverable_routes",
     # efflux closed by irrelevance (no P-gp substrate in the program)
     "close_efflux_by_irrelevance",
+    "ProgramComposition",
+    "analyse_program",
+    "verify_apoptosis_premise",
+    "verify_efflux_premise",
     "efflux_irrelevance_applies",
     # model-based closure: derive the closing parameter, let the data decide
     "DerivationResult",

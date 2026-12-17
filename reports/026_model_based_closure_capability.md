@@ -303,3 +303,94 @@ and would otherwise mask a leak. Every affected conjunction still returns
 **Verdict: 144 OPEN / 83 PARTIAL / 23 CLOSED** (from 148 / 83 / 19). The first four cells
 in this program's history to move from OPEN to CLOSED. Four, not seven — the three
 excluded programs stay open and are reported as such.
+
+---
+
+## Addendum 5 — auditing the irrelevance closures: premises made machine-checked
+
+A fair objection to Addendum 4: an irrelevance closure is *not* a model whose fidelity
+can be calibrated, so calling it "high-fidelity" would be a category error. This
+addendum says what kind of argument it actually is, and then removes its one real
+soundness hole.
+
+### What kind of argument it is
+
+An irrelevance closure is a **scoping theorem**, not a biological model:
+
+> (1) route R is defined over the action of an agent of class C;
+> (2) program P administers no agent of class C;
+> ∴ R cannot mediate escape from P.
+
+The inference is deductive and truth-preserving. Premise (1) is a fact about the route's
+own mechanism text — quoted, not paraphrased ("lowers intracellular exposure of
+*substrate drugs*"; "resists *drug-induced* apoptosis"). So the closure's trustworthiness
+reduces **entirely** to whether premise (2) is true. There is no fidelity parameter to
+assess, and claiming one would be false precision.
+
+### The hole that was actually there
+
+Premise (2) was asserted in a prose comment on a hand-curated allow-list. **Nothing
+checked that the comment described the program that is actually encoded.** Had the
+mammary program later gained an adjuvant arm, the closure would have persisted silently
+and become false — a CLOSED verdict resting on a premise that no longer held. That is a
+genuine defect in Addendum 4 as shipped, and it is the right target for the objection.
+
+`canine_onc.escape.premise_check` now re-derives premise (2) from the program string and
+`THERAPY_CATALOG.json`, **independently of the allow-lists**, so it can contradict them.
+It is conservative by construction: an unrecognised drug-ish token makes the composition
+*ambiguous* and blocks closure, so the failure mode is a refused closure, never a false
+one.
+
+### Result
+
+All eleven allow-listed premises are mechanically true of the encoded programs, and
+every exclusion is refused for exactly the reason its prose claimed:
+
+| Program | Premise | Verifier's finding |
+|---|---|---|
+| hepatocellular carcinoma, pulmonary carcinoma, mammary | L4 | purely surgical |
+| pheochromocytoma | L4 | purely surgical; supportive only: phenoxybenzamine |
+| osteosarcoma | L1 | non-substrates only: carboplatin (PMID:24062304) |
+| cns_tumour, soft_tissue_sarcoma | L4 refused | *administers radiotherapy* |
+| osteosarcoma | L4 refused | *administers carboplatin* |
+| multiple myeloma | L1 refused | *melphalan, prednisolone [known substrates]* |
+| gastric/intestinal, histiocytic sarcoma | L1 refused | *ambiguous: "chemotherapy"* |
+| leukaemia | L1 refused | *ambiguous: "cytotoxic induction"* |
+| nasal, oral SCC | L1 refused | *firocoxib / piroxicam* |
+
+**One convergence.** The rabacfosadine lymphoma program is not on the L1 allow-list, yet
+satisfies the efflux premise. That is not a gap: its L1 was already CLOSED by the
+independent trapped-charged-metabolite derivation (Addendum 2), and the checker reaches
+the same verdict from a different premise (PMEG-DP is not a transport substrate). Two
+arguments, one conclusion. A test pins this as the *only* permitted convergence — any
+other unlisted program meeting the premise fails the build as a real gap.
+
+**The guard is itself tested.** A mutation test adds `+ adjuvant doxorubicin` to the
+mammary program and requires both premises to fail naming the offender; adds
+`+ adjuvant radiotherapy` and requires L4 to fail while L1 *survives* (radiation is not
+effluxed — the two premises are genuinely different, not one check wearing two hats);
+and requires `(+/- adjuvant chemotherapy)` to be refused as ambiguous rather than passed.
+Without that test the checker could agree with the allow-lists by being wrong in the
+same way.
+
+### What is still not closable, and why
+
+Two levers were examined this round and **both were refused**, which is the more
+informative result:
+
+* **L10 (24 OPEN) — refused.** For 21 of 24 cells the encoded mechanism reads *"No
+  metabolic dependency is targeted by this program."* The absence of the target **is**
+  the escape. This is the same structure that forced the earlier withdrawal of an
+  L2-by-irrelevance lever. The principled distinction: L1/L4 describe *defensive
+  mechanisms a tumour deploys against a drug* (no drug ⇒ no defence operates, the tumour
+  gains nothing); L10/L2 as encoded describe *unexploited axes of attack* (no drug ⇒ the
+  axis is simply unused, which is precisely the gap). Closing the latter by irrelevance
+  would redefine the route to manufacture a closure.
+* **L5 (24 OPEN) — refused.** Mammary's reads *"Dormant disseminated cells"* and STS's
+  *"Dormant cells at the surgical bed or distant"* — exactly how a resected carcinoma
+  recurs. The route text itself refuses the lever.
+
+**The irrelevance lever is therefore exhausted at two routes, L1 and L4.** It is not a
+general-purpose closure device, and this round establishes its boundary rather than
+extending it. Verdict unchanged at **144 OPEN / 83 PARTIAL / 23 CLOSED**: this addendum
+adds no closure, it makes the existing twenty-three auditable.

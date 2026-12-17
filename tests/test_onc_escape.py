@@ -2695,3 +2695,118 @@ def test_apoptosis_irrelevance_touches_only_l4_and_changes_no_verdict() -> None:
             # bookkeeping of which routes are live, not progress toward durability.
             assert led.is_closed() is False, disease
             assert after.is_closed() is False, disease
+
+
+def test_irrelevance_premises_are_mechanically_true_of_the_encoded_programs() -> None:
+    """The premise each irrelevance closure rests on is re-derived from the program text.
+
+    An irrelevance closure is a scoping theorem: route R is defined over agent class C,
+    program P contains no agent of class C, therefore R cannot mediate escape from P. The
+    inference is deductive, so the whole closure stands or falls on the second premise --
+    which was originally only asserted in a prose comment on an allow-list. Here it is
+    recomputed from the program string and the therapy catalogue, independently of those
+    allow-lists, so a disagreement fails the build.
+    """
+    from canine_onc.escape import available_cancers, ledgers_for
+    from canine_onc.escape.efflux_irrelevance import (
+        _NO_SUBSTRATE_PROGRAM,
+        _PURELY_SURGICAL_PROGRAM,
+    )
+    from canine_onc.escape.premise_check import (
+        verify_apoptosis_premise,
+        verify_efflux_premise,
+    )
+
+    for disease in available_cancers():
+        for led in ledgers_for(disease):
+            if disease in _PURELY_SURGICAL_PROGRAM:
+                holds, why = verify_apoptosis_premise(disease, led.program)
+                assert holds, f"L4 closure for {disease} rests on a false premise: {why}"
+            else:
+                holds, _ = verify_apoptosis_premise(disease, led.program)
+                assert not holds, (
+                    f"{disease} satisfies the L4 premise but is not allow-listed: either close "
+                    f"it or record why it is excluded"
+                )
+
+            if disease in _NO_SUBSTRATE_PROGRAM:
+                holds, why = verify_efflux_premise(disease, led.program)
+                assert holds, f"L1 closure for {disease} rests on a false premise: {why}"
+
+
+def test_the_one_unlisted_program_meeting_the_efflux_premise_is_closed_by_a_stronger_argument() -> None:
+    """Rabacfosadine is the single convergence, and it is a convergence rather than a gap.
+
+    Its L1 is already CLOSED, by the trapped-charged-metabolite derivation in
+    lymphoma_escapes rather than by the irrelevance allow-list. The premise checker
+    reaches the same verdict from a different premise (PMEG-DP is not a transport
+    substrate), so the two arguments agree. Any OTHER unlisted program that satisfies the
+    efflux premise would be a genuine gap and fails this test.
+    """
+    from canine_onc.escape import available_cancers, ledgers_for
+    from canine_onc.escape.efflux_irrelevance import _NO_SUBSTRATE_PROGRAM
+    from canine_onc.escape.premise_check import verify_efflux_premise
+
+    convergent = []
+    for disease in available_cancers():
+        if disease in _NO_SUBSTRATE_PROGRAM:
+            continue
+        for led in ledgers_for(disease):
+            holds, _ = verify_efflux_premise(disease, led.program)
+            if not holds:
+                continue
+            convergent.append((disease, led.program))
+            l1 = next(rc for rc in led.closures if rc.route.tag == "L1")
+            assert l1.status is ClosureStatus.CLOSED, (disease, led.program)
+
+    assert len(convergent) == 1
+    assert convergent[0][0] == "lymphoma"
+    assert "rabacfosadine" in convergent[0][1].lower()
+
+
+def test_the_premise_guard_actually_guards_against_a_program_edit() -> None:
+    """Mutation test: adding a drug arm to a closed program must break its premise.
+
+    This is the test that gives the guard its value. Without it, the premise checker
+    could agree with the allow-lists simply because both are wrong in the same way.
+    """
+    from canine_onc.escape.premise_check import (
+        analyse_program,
+        verify_apoptosis_premise,
+        verify_efflux_premise,
+    )
+
+    # The real mammary program closes both L1 and L4.
+    real = "mastectomy +/- ovariohysterectomy (surgical standard; chemo benefit unproven)"
+    assert verify_apoptosis_premise("mammary", real)[0]
+    assert verify_efflux_premise("mammary", real)[0]
+
+    # Add a named cytotoxic: both premises must fail, naming the offender.
+    mutated = real + " + adjuvant doxorubicin"
+    holds, why = verify_apoptosis_premise("mammary", mutated)
+    assert not holds and "doxorubicin" in why
+    holds, why = verify_efflux_premise("mammary", mutated)
+    assert not holds and "doxorubicin" in why and "known substrate" in why
+
+    # Add radiotherapy: L4 must fail (apoptosis resistance is also radioresistance) while
+    # L1 survives, because radiation is not effluxed. The two premises are not the same.
+    rt = real + " + adjuvant radiotherapy"
+    assert not verify_apoptosis_premise("mammary", rt)[0]
+    assert verify_efflux_premise("mammary", rt)[0]
+
+    # An unnamed chemo arm is ambiguous, not permissive: it must refuse, not pass.
+    vague = "mastectomy (+/- adjuvant chemotherapy)"
+    for check in (verify_apoptosis_premise, verify_efflux_premise):
+        holds, why = check("mammary", vague)
+        assert not holds and "ambiguous" in why
+    assert analyse_program("mammary", vague).is_ambiguous
+
+
+def test_every_non_substrate_claim_carries_a_citation() -> None:
+    """A drug may only be treated as a non-substrate on a named, cited basis."""
+    from canine_onc.escape.premise_check import documented_non_substrates
+
+    cited = documented_non_substrates()
+    assert cited, "the non-substrate map must not be empty"
+    for agent, basis in cited.items():
+        assert "PMID:" in basis, f"{agent} is treated as a non-substrate without a citation"
