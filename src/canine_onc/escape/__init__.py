@@ -99,6 +99,14 @@ from canine_onc.escape.coupled_escape import (
     uncovered_sanctuary_persister_subclones,
 )
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
+from canine_onc.escape.derived_closure import (
+    DerivationResult,
+    DerivedParameter,
+    MeasuredInput,
+    decide,
+    derive_closing_parameter,
+    derived_claim,
+)
 from canine_onc.escape.driver_addiction import (
     DriverAddiction,
     driver_closure,
@@ -375,6 +383,13 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "combination_space_size",
     "route_coverage",
     "uncoverable_routes",
+    # model-based closure: derive the closing parameter, let the data decide
+    "DerivationResult",
+    "DerivedParameter",
+    "MeasuredInput",
+    "decide",
+    "derive_closing_parameter",
+    "derived_claim",
     # mechanism specification audit (identification debt vs data gaps)
     "Specificity",
     "SpecificityRow",

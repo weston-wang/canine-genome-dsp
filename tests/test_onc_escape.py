@@ -2341,3 +2341,113 @@ def test_the_audits_change_no_verdict():
     assert tally() == before
     assert before["OPEN"] > 100 and before["CLOSED"] >= 1
     assert ClosureStatus.OPEN.name == "OPEN"
+
+
+# --------------------------------------------------------------------------
+# model-based closure as a runnable capability (derive, then let data decide)
+# --------------------------------------------------------------------------
+def test_derivation_closes_a_route_when_measured_inputs_clear_the_boundary():
+    """POSITIVE CONTROL: the machinery must be able to CLOSE, not only refuse.
+
+    Grade.DERIVED requires measured *inputs*, not a measured closing parameter. When
+    a derivation from real inputs clears the route's boundary and nothing contradicts
+    it, the claim grades DERIVED and the route closes. Without this test the module
+    could be a machine that always says no, which would be useless.
+    """
+    from canine_onc.escape.derived_closure import (
+        MeasuredInput,
+        decide,
+        derive_closing_parameter,
+        derived_claim,
+    )
+    from canine_onc.escape.evidence import Grade
+
+    inputs = (
+        MeasuredInput("complete and durable response fraction", 1.0, " fraction",
+                      "PMID:synthetic-positive-control", "canine"),
+    )
+    param = derive_closing_parameter(
+        "L2", "oncogene-addiction depth delta", 1.0, " fraction",
+        "complete dependence demonstrated by a uniformly curative single agent", inputs,
+    )
+    res = decide(param, boundary=1.0, higher_is_better=True)
+    assert res.clears_bar and res.closes_route
+    claim = derived_claim(res)
+    assert claim.provenance.grade is Grade.DERIVED
+    assert not claim.is_open, "a cleared derivation must meet the closure bar"
+
+
+def test_derivation_on_mct_l2_does_not_clear_on_the_real_measured_inputs():
+    """The same machinery, on real canine inputs, returns OPEN -- the data decides.
+
+    MCT L2 (KIT driver escape): addiction depth is bounded above by the measured
+    complete-response fraction, because only cells fully dependent on KIT are
+    eradicated by KIT blockade. The toceranib pivotal trial gives a CR fraction far
+    below the complete-dependence boundary, so the arithmetic does not clear.
+    """
+    from canine_onc.escape.derived_closure import (
+        MeasuredInput,
+        decide,
+        derive_closing_parameter,
+        derived_claim,
+    )
+
+    inputs = (
+        MeasuredInput("toceranib objective response rate, KIT-mutant MCT", 0.60, " fraction",
+                      "PMID:19470739", "canine"),
+        MeasuredInput("complete response fraction", 0.08, " fraction",
+                      "PMID:19470739", "canine"),
+    )
+    param = derive_closing_parameter(
+        "L2", "oncogene-addiction depth delta", 0.08, " fraction",
+        "depth bounded above by the measured complete-response fraction", inputs,
+    )
+    res = decide(param, boundary=1.0, higher_is_better=True,
+                 measured_outcome_refutes="toceranib response is partial and transient")
+    assert not res.clears_bar
+    assert not res.closes_route
+    assert derived_claim(res).is_open
+
+
+def test_measured_outcome_outranks_a_favourable_derivation():
+    """A model that clears the bar but contradicts measured outcome is CONTRADICTED."""
+    from canine_onc.escape.derived_closure import (
+        MeasuredInput,
+        decide,
+        derive_closing_parameter,
+        derived_claim,
+    )
+    from canine_onc.escape.evidence import Grade
+
+    param = derive_closing_parameter(
+        "L6", "delivered fraction phi", 0.95, " fraction",
+        "PBPK-style derivation from measured partitioning",
+        (MeasuredInput("tissue:plasma partition", 0.95, " ratio", "PMID:placeholder-source"),),
+    )
+    res = decide(param, boundary=0.5, higher_is_better=True,
+                 measured_outcome_refutes="finite median survival with CNS relapse on therapy")
+    assert res.clears_bar, "arithmetic clears"
+    assert not res.closes_route, "but measured outcome governs"
+    assert derived_claim(res).provenance.grade is Grade.CONTRADICTED
+
+
+def test_derivation_refuses_ungrounded_inputs():
+    """The honesty gates are structural: no source, no unit, no bare cross-species."""
+    import pytest as _pytest
+
+    from canine_onc.escape.derived_closure import MeasuredInput, derive_closing_parameter
+
+    with _pytest.raises(ValueError):
+        MeasuredInput("efflux ratio", 2.0, " ratio", source="")
+    with _pytest.raises(ValueError):
+        MeasuredInput("efflux ratio", 2.0, "", source="PMID:1")
+    # a human value carried over with no justification is refused (invariant 2)
+    with _pytest.raises(ValueError):
+        MeasuredInput("human persister kill rate", 0.3, " 1/day", "PMID:1", species="human")
+    # with a stated justification it is permitted, and auditable
+    ok = MeasuredInput("conserved target IC50", 10.0, " nM", "ChEMBL", species="human",
+                       transfer_justification="target orthologue structurally conserved")
+    assert ok.transfer_justification
+    # a derivation with no measured inputs at all is an assumption, not a model
+    with _pytest.raises(ValueError):
+        derive_closing_parameter("L1", "efflux ratio", 1.0, " ratio", "stated", ())
