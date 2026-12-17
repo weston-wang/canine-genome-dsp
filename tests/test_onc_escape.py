@@ -2983,3 +2983,48 @@ def test_the_sweep_cites_only_pmids_the_package_already_carries() -> None:
         used |= set(re.findall(r"PMID[:\s]?\s*(\d{7,8})", row.canine_evidence))
     assert used, "the sweep should cite the evidence it rests on"
     assert used <= elsewhere, f"sweep introduces uncorroborated PMIDs: {sorted(used - elsewhere)}"
+
+
+def test_the_one_directly_measurable_closing_parameter_refuses_the_open_l4_cell() -> None:
+    """L4 is the only closing parameter a canine assay reads off directly -- and it says no.
+
+    The single OPEN lymphoid L4 cell is a B-cell program, and the measured canine BH3
+    data splits by lineage: T-cell neoplasms are venetoclax-sensitive while non-indolent
+    B-cell cancers are resistant by ~4 orders of magnitude. So the most promising route
+    in the sweep returns a measured refusal, not a closure. This test pins that the
+    distinction is recorded, because a later reader would otherwise see "DIRECT" and
+    assume the route was closable.
+    """
+    from canine_onc.escape import available_cancers, ledgers_for
+    from canine_onc.escape.identifiability import ObservableStatus, route_identifiability
+
+    l4 = next(r for r in route_identifiability() if r.route_tag == "L4")
+    assert l4.status is ObservableStatus.DIRECT
+    # The observable is the functional EC50, not the immunoblot: the canine paper found
+    # BCL2 protein did not predict sensitivity.
+    assert "NOT BCL-2 protein quantification" in l4.required_observable
+    assert "CONTRADICTS" in l4.canine_evidence
+    assert "T lymphocytes" in l4.canine_evidence and "B-cell" in l4.canine_evidence
+
+    # The OPEN lymphoid L4 cell this bears on is a B-cell program, so the measured
+    # resistance applies to it and it must stay OPEN.
+    open_l4 = [
+        (d, led.program)
+        for d in available_cancers()
+        for led in ledgers_for(d)
+        for rc in led.closures
+        if rc.route.tag == "L4" and rc.status is ClosureStatus.OPEN and d == "lymphoma"
+    ]
+    assert len(open_l4) == 1
+    assert "rabacfosadine" in open_l4[0][1].lower()
+
+
+def test_the_t_cell_opportunity_is_recorded_as_roadmap_not_as_a_closure() -> None:
+    """The most favourable measured parameter belongs to a disease that is not enumerated."""
+    from canine_onc.escape import available_cancers
+    from canine_onc.escape.identifiability import T_CELL_OPPORTUNITY
+
+    assert "0.023" in T_CELL_OPPORTUNITY
+    assert "not currently enumerated" in T_CELL_OPPORTUNITY
+    # It must genuinely not be enumerated, or this note would be stale.
+    assert not any("t_cell" in c or "t-cell" in c for c in available_cancers())

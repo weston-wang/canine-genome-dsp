@@ -329,13 +329,19 @@ _SWEEP: tuple[RouteIdentifiability, ...] = (
         "apoptotic_priming",
         "anti-apoptotic buffer vs tolerable exposure",
         ObservableStatus.DIRECT,
-        "BH3 profiling / BCL-2-family dependence of the tumour, read against an achievable "
-        "exposure",
+        "FUNCTIONAL BH3-mimetic EC50 on the tumour's own cells, read against an achievable "
+        "exposure -- NOT BCL-2 protein quantification, which the canine data shows does not "
+        "predict sensitivity",
         (),
-        "BH3-mimetic sensitivity IS directly assayable in canine lymphoid cells and a "
-        "venetoclax EC50 bound is already on record (PMID:36433867). This is the one "
-        "closing parameter in the taxonomy that an existing canine assay reads off directly, "
-        "which is why L4 is PARTIAL rather than OPEN in the lymphoid ledgers.",
+        "BH3-mimetic sensitivity IS directly assayable in canine lymphoid cells and the "
+        "canine EC50s are on record (PMID:36433867). The measurement is lineage-splitting "
+        "and it CONTRADICTS closure for B-cell disease: neoplastic canine T lymphocytes are "
+        "venetoclax-sensitive (EC50 0.023 +/- 0.018 uM) while most non-indolent B-cell "
+        "cancers are resistant (EC50 288 +/- 700 uM), ~4 orders of magnitude apart. So the "
+        "one directly-measurable closing parameter in the taxonomy, applied to the one OPEN "
+        "lymphoid L4 cell (a B-cell program), returns a measured refusal rather than a "
+        "closure. The same paper reports BCL2 protein detection was NOT associated with "
+        "sensitivity, so the immunoblot is not the observable; the functional EC50 is.",
     ),
     RouteIdentifiability(
         "L5",
@@ -413,6 +419,19 @@ _SWEEP: tuple[RouteIdentifiability, ...] = (
 def route_identifiability() -> tuple[RouteIdentifiability, ...]:
     """The ten-route sweep: which closing parameters are recoverable from canine data."""
     return _SWEEP
+
+
+# Roadmap, not a closure: the measured canine T-lymphocyte venetoclax EC50 (0.023 uM,
+# PMID:36433867) is the most favourable closing parameter anywhere in this analysis, but
+# no T-cell lymphoid disease is enumerated among the platform's 22 universes -- the
+# lymphoma ledgers are B-cell (their L2 route is CD20 loss). Enumerating canine T-cell
+# lymphoma would create a disease whose L4 could be decided on measured canine data
+# rather than left open. That is new enumeration work, not a reclassification of an
+# existing cell, so it is recorded here rather than acted on.
+T_CELL_OPPORTUNITY = (
+    "canine T-cell lymphoid neoplasia: venetoclax EC50 0.023 +/- 0.018 uM measured "
+    "(PMID:36433867); not currently enumerated as a disease universe"
+)
 
 
 def computable_closures() -> tuple[RouteIdentifiability, ...]:

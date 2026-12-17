@@ -189,3 +189,75 @@ of the three that are computable, L4 is already PARTIAL on the venetoclax bound
 (PMID:36433867), L6 waits on per-agent PK, and L8 waits on an in vitro experiment nobody
 has run. A test asserts the sweep introduces no PMID the repository does not already
 carry, so this table re-reads existing evidence rather than adding claims.
+
+---
+
+## Addendum 2 — the last lead, closed by measurement
+
+The sweep left exactly one lead worth chasing: L4 is the only closing parameter in the
+taxonomy that an existing canine assay reads off **directly**, canine data was already on
+record (PMID:36433867), and one OPEN L4 cell is lymphoid — the rabacfosadine program,
+open on *"TP53 loss-of-function (25.6% founder, PMID:39922874) blunts the intrinsic
+apoptotic response that cytotoxics rely on."*
+
+The mechanistic case for closure was strong a priori. BH3 mimetics act **downstream of
+p53**, displacing BIM/BAX from BCL-2 at the mitochondrion directly, which is precisely
+why they retain activity in TP53-aberrant disease. A route open because p53 is lost looks
+like the ideal target for an agent that does not need p53.
+
+**The canine measurement refuses it.** According to PubMed
+(PMID:36433867, [DOI](https://doi.org/10.1111/jvim.16587)), in 18 dogs with
+haematological cancer:
+
+| Compartment | Venetoclax EC₅₀ |
+|---|---|
+| Neoplastic **T** lymphocytes | **0.023 ± 0.018 μM** (sensitive) |
+| Most non-indolent **B**-cell cancers | **288 ± 700 μM** (resistant) |
+| Unclassified leukaemias | 0.49 ± 0.66 μM (variable) |
+
+That is roughly **four orders of magnitude** between lineages. The platform's lymphoma
+ledgers are B-cell disease — their L2 route is CD20 loss — so the resistant arm is the
+one that applies. The single directly-measurable closing parameter in the taxonomy,
+applied to the single OPEN lymphoid cell it could bear on, returns a **measured
+refusal**. Not absence of data: data saying no.
+
+This is the strongest form the negative result can take, and it is worth more than the
+closure would have been. "We have no canine measurement" invites someone to go and
+measure. "The canine measurement was taken and the agent does not work in this lineage"
+closes the question.
+
+### Two refinements this forced
+
+**The observable is the functional assay, not the immunoblot.** The sweep had recorded
+L4's observable as "BH3 profiling / BCL-2-family dependence". The same paper reports that
+"[d]etection of BCL2 protein was not associated with VEN sensitivity" — so BCL-2 protein
+quantification does **not** read the buffer. L4 remains DIRECT, but only via a functional
+EC₅₀ on the tumour's own cells. The row has been corrected; a reader who saw "DIRECT" and
+reached for an immunoblot would have been misled.
+
+**A genuine opportunity, recorded as roadmap rather than acted on.** The measured canine
+T-lymphocyte EC₅₀ of 0.023 μM is the most favourable closing parameter anywhere in this
+entire analysis. But **no T-cell lymphoid disease is enumerated** among the platform's 22
+universes. Enumerating canine T-cell lymphoma would create a disease whose L4 could be
+decided on measured canine data instead of left open. That is new enumeration work, not a
+reclassification of an existing cell, so it is recorded in
+`identifiability.T_CELL_OPPORTUNITY` with a test asserting the disease really is absent
+(so the note cannot go stale) rather than smuggled in as a closure.
+
+### The search is exhausted
+
+**144 OPEN / 83 PARTIAL / 23 CLOSED.** Every route model in the package has now been
+assessed against the canine data that exists:
+
+* **1 refuted by a randomised canine outcome** (L1, valspodar);
+* **1 refuted by a measured canine EC₅₀ in the relevant lineage** (L4, B-cell);
+* **6 under-determined**, with the blocking unknowns named (L2, L3, L5, L7, L9, L10) —
+  and for L2 the blocking quantity cannot ethically be obtained at all;
+* **2 computable but ungenerated** (L6, per-agent sanctuary PK; L8, in vitro co-culture).
+
+L8 remains the single highest value-per-cost experiment identified: both its parameters
+are in vitro co-culture readouts requiring no live dog, no new assay and no regulatory
+pathway, across 10 OPEN cells.
+
+No further model-based closure is available on existing canine data. Further closures
+require new measurements, and this analysis now names, per route, exactly which ones.
