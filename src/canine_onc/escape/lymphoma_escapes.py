@@ -225,13 +225,22 @@ def chop_ledger() -> ClosureLedger:
         # L4 apoptosis/TP53: PARTIAL -- cytotoxic kill clears the TP53-wt bulk, but the
         # 25.6% TP53-null founder fraction resists. The obvious creative apoptosis-targeting
         # fix (a BH3-mimetic) is specifically shown NOT to rescue this disease: canine
-        # non-indolent B-cell lymphoma is venetoclax-RESISTANT in vitro (T-cell only sensitive).
+        # Non-indolent B-cell lymphoma has a venetoclax EC50 *population mean* far above
+        # reach, but the published summary does not characterise the distribution. See
+        # escape.personalization: an SD 2.4x the mean of a non-negative quantity admits a
+        # sensitive subset, bounded distribution-free at 0-85.5%. The route stays PARTIAL
+        # either way -- this is a precision fix to an over-stated claim, not a promotion.
         RouteClosure(
             _U["L4"], ClosureStatus.PARTIAL,
-            "cytotoxic DNA damage clears TP53-wt bulk; TP53-null founders resist. The creative "
-            f"BH3-mimetic fix does not apply: non-indolent B-cell canine lymphoma is "
-            f"venetoclax-resistant in vitro (EC50 ~288 uM; only neoplastic T cells are sensitive), "
-            f"PMID {_BH3.split(':')[1]} -- in-vitro only",
+            "cytotoxic DNA damage clears TP53-wt bulk; TP53-null founders resist. The BH3-mimetic "
+            f"fix is NOT ruled out, only unevidenced: the non-indolent B-cell venetoclax EC50 "
+            f"MEAN is ~288 uM (SD ~700 uM, 18 dogs, in vitro) against ~0.023 uM in neoplastic "
+            f"T cells, PMID {_BH3.split(':')[1]}. The mean is unreachable; the distribution is "
+            f"uncharacterised (individual EC50s unpublished) and admits a sensitive subset of "
+            f"0-85.5%. This matters because BH3-mimetics act at MOMP, DOWNSTREAM of the p53 "
+            f"transcriptional programme, so a sensitive subset would not be defeated by the "
+            f"TP53-null founders that are this route's residual -- the one agent class that "
+            f"could address them is the one the summary statistics cannot adjudicate",
             Claim(
                 "chop-tp53wt-kill",
                 "CHOP clears the TP53-wt bulk (median PFS ~176 d); the TP53-null "

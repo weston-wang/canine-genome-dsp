@@ -501,3 +501,33 @@ full.
 - **Summary statistics underdetermine personalization:** the venetoclax B-cell figure
   288 ± 700 μM admits 0–85.5% of dogs being sensitive (distribution-free, Cauchy–Schwarz).
   An upper bound only — it settles nothing, and closes nothing.
+
+## Three-branch reconciliation re-checked after reports 030–031 (2026-12)
+
+Reports 030 (trafficking + checkpoint) and 031 (personalization) were **not** driven by the
+three branch diseases. 030 started from **CNS tumour**, because that is where the canine
+trafficking-effector data lives (PMID:36600663); 031 started from **lymphoma**, because that
+is where the ex vivo platform lives (PMID:33025640). Only one of the three was touched, and
+incidentally. Re-checked against `reports/007`:
+
+| Disease | Branch verdict (as read) | This platform now | Status |
+|---|---|---|---|
+| Histiocytic sarcoma (`canine-hs-analysis-graft`) | all 10 routes OPEN under obtainable systemic agents | 9 OPEN + **L4 PARTIAL** | **Known divergence, method-level.** Mine grades the measured lomustine ORR 46% / vinorelbine 38.9% as supporting PARTIAL; the branch's deterministic-margin arithmetic found a negative margin. Mine is the more generous reading. Not reconciled to a single answer. |
+| Hemangiosarcoma (`codex-branch-audit-clfeiz`) | routes 1–3 CLOSED by construction | L1/L2/L3 **OPEN** | **Pre-existing, documented.** `construction_closure` gates promotion on a documented *local modality*; HSA has none in the allow-list (splenectomy does not define a field containing disease that is metastatic at diagnosis in most dogs). Report 007 §5 already rejected the blanket construction closure. |
+| Lymphoma (`duplicate-codex-prefix-branch-lt1qh6`) | every route closed except apoptosis-evasion (partial) + late tail | best program: 1 CLOSED / 4 PARTIAL / 5 OPEN | **Pre-existing, documented** (report 007 §5: the branches' "every escape closed" holds only conditional on an obtainable canine effector meeting the bar and reaching the compartment; L5 and L8 genuinely open). |
+
+**One new discrepancy, created by report 031 and now fixed.** The lymphoma L4 text asserted
+that non-indolent B-cell canine lymphoma *"is venetoclax-resistant in vitro"* and that the
+BH3-mimetic fix therefore *"does not apply"*. That is stronger than the cited evidence
+supports: 288 μM is a **population mean** with SD ~700 μM over 18 dogs, and
+`escape.personalization.admissible_sensitive_fraction` bounds the admissible sensitive
+fraction at **0–85.5%** distribution-free. The claim now reads that the mean is unreachable
+while the distribution is uncharacterised.
+
+This matters more than a wording nit: **BH3-mimetics act at MOMP, downstream of the p53
+transcriptional programme**, so a venetoclax-sensitive subset would *not* be defeated by the
+TP53-null founders that are this route's named residual — and TP53-null founders are
+precisely the lymphoma branch's single admitted open gap. The one agent class that could
+address the branch's gap is the one the published summary statistics cannot adjudicate.
+
+**No verdict moved.** L4 stays PARTIAL; tally unchanged at 144 OPEN / 83 PARTIAL / 23 CLOSED.
