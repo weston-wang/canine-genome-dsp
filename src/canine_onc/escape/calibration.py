@@ -33,6 +33,7 @@ from canine_onc.escape import registry
 
 __all__ = [
     "ROUTE_BOUNDARY_ACCESSOR",
+    "ROUTE_CANDIDATE_INTERVENTION",
     "ROUTE_CLOSING_PARAMETER",
     "CalibrationCell",
     "CalibrationState",
@@ -82,6 +83,26 @@ ROUTE_BOUNDARY_ACCESSOR: dict[str, str] = {
 }
 
 
+# The mechanistic intervention CLASS that would beat each route's boundary -- the
+# "different combo to try" for an open route, drawn from each model's own derivation
+# (not invented biology). These are PROPOSED hypotheses (AGENTS.md invariant 3), never
+# evidence: naming a candidate does not close a route and changes no verdict. Each is
+# a resistance-reversal class added to the active program, to be confirmed/falsified by
+# the experiment the cell names.
+ROUTE_CANDIDATE_INTERVENTION: dict[str, str] = {
+    "L1": "add an MDR1/P-gp efflux inhibitor to the cytotoxic to restore intracellular exposure",
+    "L2": "deepen driver blockade (covalent/vertical pathway inhibition) to raise addiction depth",
+    "L3": "co-target the compensatory bypass node so primary + bypass are suppressed together",
+    "L4": "add a BH3-mimetic to lower the apoptotic threshold below tolerable exposure",
+    "L5": "add a persister-directed agent (autophagy/ferroptosis induction) to lift the kc->inf cap",
+    "L6": "use a trafficking effector (adoptive cell therapy) or local delivery to raise phi toward 1",
+    "L7": "add an agent covering the worst subclone so every clone declines past the bar",
+    "L8": "add a niche-disruptor (CXCR4 / integrin / CAM-DR blockade) to strip stromal protection",
+    "L9": "add checkpoint relief or an immune agonist to raise the saturating kill ceiling kmax",
+    "L10": "co-inhibit the compensatory metabolic flux to collapse plasticity phi",
+}
+
+
 # Measured canine quantities that BOUND (never determine) a closing parameter, keyed
 # by (disease, route_tag). Every entry cites a PMID already grounded in the ledgers.
 # These are the only non-UNCALIBRATED cells; all were verified against PubMed.
@@ -114,6 +135,7 @@ class CalibrationCell:
     state: str
     note: str
     source: str | None = None
+    candidate: str = ""  # PROPOSED intervention class to beat the boundary (invariant 3)
 
     def __post_init__(self) -> None:
         if self.state not in (
@@ -172,6 +194,7 @@ def disease_calibration(disease: str) -> list[CalibrationCell]:
                     state=state,
                     note=note,
                     source=source,
+                    candidate=ROUTE_CANDIDATE_INTERVENTION[tag],
                 )
             )
     return cells

@@ -1312,6 +1312,35 @@ def test_calibration_cells_name_the_missing_parameter_and_cite_bounds():
         )
 
 
+def test_every_open_cell_proposes_a_candidate_combination_that_changes_no_verdict():
+    """The honest form of 'find a different combo for each open route': every OPEN
+    cell names a PROPOSED mechanistic intervention class (invariant 3), and proposing
+    it closes nothing -- the verdict is identical whether or not candidates are read.
+    """
+    from canine_onc.escape import calibration as cal
+    from canine_onc.escape import registry
+    from canine_onc.escape.routes import ClosureStatus
+
+    # every modelled route has a candidate intervention
+    assert set(cal.ROUTE_CANDIDATE_INTERVENTION) == set(cal.ROUTE_CLOSING_PARAMETER)
+    # every emitted OPEN cell carries a non-empty candidate distinct from its unknown
+    for disease in ("osteosarcoma", "urothelial", "hemangiosarcoma"):
+        cells = cal.disease_calibration(disease)
+        assert cells
+        for c in cells:
+            assert c.candidate == cal.ROUTE_CANDIDATE_INTERVENTION[c.route_tag]
+            assert c.candidate and c.candidate != c.closing_parameter
+    # proposing candidates must not have promoted any route: verdict is unchanged
+    closed = sum(
+        1
+        for d in registry.available_cancers()
+        for led in registry.ledgers_for(d)
+        for cl in led.closures
+        if cl.status is ClosureStatus.CLOSED
+    )
+    assert closed == 10  # the candidates are hypotheses, not closures
+
+
 def test_open_verdict_is_data_gated_not_analysis_gated():
     """Shows (not asserts) that the OPEN conjunction can only move with new measured
     data, never by re-analysis of what is already in the repository.

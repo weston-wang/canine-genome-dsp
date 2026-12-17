@@ -81,6 +81,19 @@ test asserts every accessor resolves to a real callable and every emitted cell
 cites the one for its route — so the 137 UNCALIBRATED cells are a concrete,
 runnable per-route experiment roadmap, not prose.
 
+## Candidate interventions (the honest "different combo per open route")
+
+Each OPEN cell now also carries a `candidate`: the mechanistic intervention *class*
+that would beat its decision boundary, taken from the route model's own derivation
+(e.g. L5 → add a persister-directed agent to lift the kc→∞ cap; L6 → a trafficking
+effector to raise φ→1; L1 → an MDR1 inhibitor; L9 → checkpoint relief). These are
+**PROPOSED hypotheses** (invariant 3), never evidence — `ROUTE_CANDIDATE_INTERVENTION`
+is a resistance-reversal class to add to the active program, to be confirmed or
+falsified by the experiment the cell names. Naming a candidate closes nothing: a
+test asserts the CLOSED count stays 10 whether or not candidates are read. The cell
+is now a complete per-route research object: **unknown parameter → runnable boundary
+→ candidate combination → falsifying experiment.**
+
 ## Verification
 
 - `pytest tests/test_onc_escape.py` → 66 passed (2 calibration tests + 2 boundary-
