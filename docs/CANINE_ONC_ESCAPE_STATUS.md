@@ -70,20 +70,33 @@ diseases**, no verdict changed (**22/22 still OPEN**), no route made CLOSED. Reg
 **240 routes · 10 closed · 90 partial · 140 open**; the explorer's representative-program view
 reads **220 · 9 closed**.
 
-**Higher-fidelity route models (reports 008/009/014/015).** Four OPEN routes now carry a
+**Higher-fidelity route models (reports 008/009/014/015/016).** Six OPEN routes now carry a
 kinetic/threshold model that *derives* the governing condition and caps what any dose can
-achieve, each refusing to close on illustrative/in-vitro canine inputs: **L3 bypass**
-(`escape/bypass_kinetics.py` — two-node compensatory flux; primary-inhibition floor
-`(1-p)+c·p`, minimum co-suppression `s_min = 1-θ/floor`, grounded in the canine-melanoma
-cyclin D1→D2 finding PMID 40723239), **L4 apoptosis** (`escape/apoptotic_priming.py` —
-mitochondrial priming; kill = 0 when the anti-apoptotic buffer ≥ tolerable exposure,
-minimum added neutralisation `buffer − x_available`, grounded in the ~4-log canine B-vs-T
-venetoclax EC50 split PMID 36433867), **L5 persister** (`escape/persister.py` — two-state
-`P⇌Q`; eradication rate capped at `β+kp`), and **L6 sanctuary** (`escape/sanctuary.py` —
-two-compartment delivered-kill `φ·systemic`; access shortfall `bar/delivered`). All four
-keep their routes OPEN under current canine evidence; the remaining routes (L1 efflux PK,
-L2 driver druggability, L7 heterogeneity, L8/L9/L10) do not admit a comparable closed-form
-model and are handled per report.
+achieve, each refusing to close on illustrative/in-vitro canine inputs:
+
+- **L1 efflux/MDR** (`escape/efflux_kinetics.py`) — pump-vs-influx steady state; intracellular
+  fraction `1/(1+ρ·P·(1-q))`, floored below the cytotoxic threshold at high MDR, minimum
+  efflux inhibition `q_min`; grounded in the tariquidar reversal PMID 37175843.
+- **L3 bypass** (`escape/bypass_kinetics.py`) — two-node compensatory flux; primary-inhibition
+  floor `(1-p)+c·p`, minimum co-suppression `s_min = 1-θ/floor`; grounded in the canine-melanoma
+  cyclin D1→D2 finding PMID 40723239.
+- **L4 apoptosis** (`escape/apoptotic_priming.py`) — mitochondrial priming; kill = 0 when the
+  anti-apoptotic buffer ≥ tolerable exposure, minimum added neutralisation `buffer − x_available`;
+  grounded in the ~4-log canine B-vs-T venetoclax EC50 split PMID 36433867.
+- **L5 persister** (`escape/persister.py`) — two-state `P⇌Q`; eradication rate capped at `β+kp`.
+- **L6 sanctuary** (`escape/sanctuary.py`) — two-compartment delivered-kill `φ·systemic`; access
+  shortfall `bar/delivered`.
+- **L7 heterogeneity** (`escape/clonal_coverage.py`) — a **boolean conjunction over subclones**
+  (`population_rate = max_i r_i`, never a probability-of-resistance — invariant 7); covered only
+  if every subclone declines past the bar; grounded in the ~4% BRAF-V595E clonality PMID 38659202.
+
+All six keep their routes OPEN under current canine evidence. The four unmodelled routes are
+unmodelled for a stated reason, not a gap: **L2** is a binary driver-availability question (is
+there an obtainable canine-corroborated agent — report 011), **L8** (niche/CAM-DR) is
+*isomorphic* to the persister two-state model (free vs niche-protected pool) and **L10**
+(metabolic) to the bypass compensatory-flux model (so a separate module would duplicate, not
+add), and **L9** (immune predator–prey with antigen-loss escape) admits a model but none is
+built here; each is handled at grade in its report.
 
 **Quantitative extension (`survival_margin.py`).** The reference's defining
 move — refuse odds, *compute a margin*, and show that a finite survival is a

@@ -142,7 +142,10 @@ def urothelial_ledger() -> ClosureLedger:
                      "named mechanistic probe stays below the bar: the specific MDR1 inhibitor tariquidar "
                      "reverses acquired doxorubicin-resistance in 6 canine bladder/prostate cell-line "
                      f"sublines in vitro (MDR1 over-expression the common driver; PMID {_TARIQ.split(':')[1]}), "
-                     "but 3/9 sublines retained non-MDR1 resistance and there is no in-dog corroboration",
+                     "but 3/9 sublines retained non-MDR1 resistance and there is no in-dog corroboration. "
+                     "The pump-vs-influx model (canine_onc.escape.efflux_kinetics) floors achievable "
+                     "intracellular drug at 1/(1+rho*P) and names the minimum efflux inhibition q_min; "
+                     "the canine pump level is in-vitro only, so L1 stays OPEN",
                      None),
         # BRAF: OPEN -- druggable driver, but no obtainable canine-corroborated inhibitor.
         # Human BRAF inhibitors are NOT a corroborated transfer, so the bar is not met.
@@ -186,7 +189,12 @@ def urothelial_ledger() -> ClosureLedger:
                            tags=("often_misreported",)),
                      sites_open=("urethral-involvement", "distant-metastasis")),
         RouteClosure(_U["L7"], ClosureStatus.OPEN,
-                     "none (subclonal escape unaddressed; the clonal BRAF driver itself is unclosed)", None),
+                     "none (subclonal escape unaddressed; the clonal BRAF driver itself is unclosed). "
+                     "The clonal-coverage conjunction (canine_onc.escape.clonal_coverage) is favourable "
+                     "here -- BRAF V595E is highly clonal (~4% intratumour heterogeneity, PMID 38659202) "
+                     "-- but closure needs every subclone's net rate below the bar, which fails while the "
+                     "driver/efflux subclones are themselves OPEN; computed as a conjunction, never odds",
+                     None),
         # COX-2 microenvironment: PARTIAL -- piroxicam targets the overexpressed COX-2 axis,
         # the one genuinely addressed route (established canine activity).
         RouteClosure(_U["L8"], ClosureStatus.PARTIAL,

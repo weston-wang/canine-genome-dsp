@@ -54,7 +54,20 @@ from canine_onc.escape.bypass_kinetics import (
     monotherapy_floor,
     proliferation_rate,
 )
+from canine_onc.escape.clonal_coverage import (
+    Subclone,
+    clonal_closure,
+    population_rate,
+    uncovered_subclones,
+)
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
+from canine_onc.escape.efflux_kinetics import (
+    EffluxKinetics,
+    achievable_intracellular,
+    efflux_closure,
+    intracellular_fraction,
+    min_efflux_inhibition,
+)
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
@@ -183,6 +196,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "kill_rate",
     "min_added_neutralisation",
     "apoptosis_closure",
+    # higher-fidelity pump-vs-influx efflux/MDR model (L1)
+    "EffluxKinetics",
+    "intracellular_fraction",
+    "achievable_intracellular",
+    "min_efflux_inhibition",
+    "efflux_closure",
+    # higher-fidelity clonal-coverage conjunction model (L7; never odds)
+    "Subclone",
+    "population_rate",
+    "uncovered_subclones",
+    "clonal_closure",
     # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
     "SurvivalArm",
     "SurvivalSuppression",

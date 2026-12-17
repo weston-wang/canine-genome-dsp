@@ -986,3 +986,122 @@ def test_apoptosis_closure_refuses_uncalibrated_reserve_or_subthreshold_exposure
     rc2 = apoptosis_closure(route, sensitive, neutralisation=6.0, x_max=8.0,
                             combo_evidence=combo, caveat_sites=("persister-pool",))
     assert rc2.status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity efflux/MDR (L1): pump-vs-influx steady-state model
+# --------------------------------------------------------------------------
+def _efflux(basis_grade=Grade.DERIVED, *, rho=1.0, pump=9.0, theta_c=0.3, cmax=1.0):
+    from canine_onc.escape.efflux_kinetics import EffluxKinetics
+    prov = (Provenance(basis_grade, source="derivation:illustrative")
+            if basis_grade is Grade.DERIVED
+            else Provenance(basis_grade, source="placeholder:illustrative"))
+    return EffluxKinetics(efflux_ratio=rho, pump_level=pump, cytotoxic_threshold=theta_c,
+                          tolerable_cmax=cmax,
+                          basis=Claim("eff", "illustrative pump kinetics", prov))
+
+
+def test_efflux_floors_intracellular_drug_below_threshold_at_any_dose():
+    """The fidelity result: a high pump holds intracellular drug below the cytotoxic
+    threshold at tolerable dose; only an efflux inhibitor lifts it."""
+    from canine_onc.escape.efflux_kinetics import (
+        achievable_intracellular,
+        intracellular_fraction,
+        min_efflux_inhibition,
+    )
+
+    kin = _efflux(rho=1.0, pump=9.0, theta_c=0.3, cmax=1.0)
+    # no inhibitor: C_in/C_out = 1/(1+9) = 0.1, below threshold 0.3
+    assert intracellular_fraction(kin, 0.0) == pytest.approx(0.1)
+    assert achievable_intracellular(kin, 0.0) == pytest.approx(0.1)
+    # need 1/(1+9*(1-q)) >= 0.3 -> 9*(1-q) <= 1/0.3 - 1 = 2.333 -> q >= 1 - 0.2593 = 0.7407
+    q_min = min_efflux_inhibition(kin)
+    assert q_min == pytest.approx(1 - (1 / 0.3 - 1) / 9.0)
+    assert achievable_intracellular(kin, q_min) == pytest.approx(0.3, abs=1e-9)
+    # if even full block cannot reach theta_c (C_max < theta_c) -> inf
+    unreachable = _efflux(theta_c=2.0, cmax=1.0)
+    assert min_efflux_inhibition(unreachable) == float("inf")
+
+
+def test_efflux_closure_refuses_invitro_pump_or_unblocked_efflux():
+    from canine_onc.escape.efflux_kinetics import efflux_closure
+
+    route = EscapeRoute("L1", "efflux", "P-gp/MDR", "pharmacokinetic", "test")
+    inh = Claim("i", "MDR1 inhibitor (tariquidar)",
+                Provenance(Grade.TRANSFERRED, source="PMID:37175843",
+                           transfer_direction="human->dog floor"))
+
+    # (a) canine pump not calibrated (in-vitro) -> OPEN
+    invitro = _efflux(Grade.ASSUMED)
+    rc = efflux_closure(route, invitro, q=0.9, inhibitor_evidence=inh)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) calibrated but no inhibitor -> OPEN (pump floors exposure)
+    measured = _efflux(Grade.DERIVED)
+    rc0 = efflux_closure(route, measured, q=0.0, inhibitor_evidence=None)
+    assert rc0.status is ClosureStatus.OPEN
+
+    # (c) calibrated + inhibitor below q_min -> OPEN
+    rc_lo = efflux_closure(route, measured, q=0.5, inhibitor_evidence=inh)
+    assert rc_lo.status is ClosureStatus.OPEN
+
+    # (d) calibrated + inhibitor at/above q_min -> CLOSED (DERIVED); caveat -> PARTIAL
+    rc1 = efflux_closure(route, measured, q=0.9, inhibitor_evidence=inh)
+    assert rc1.status is ClosureStatus.CLOSED
+    assert rc1.evidence.provenance.grade is Grade.DERIVED
+    rc2 = efflux_closure(route, measured, q=0.9, inhibitor_evidence=inh,
+                         caveat_sites=("non-MDR1-resistance",))
+    assert rc2.status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity clonal heterogeneity (L7): conjunction over subclones (never odds)
+# --------------------------------------------------------------------------
+def _bar(rate):
+    from canine_onc.escape.margin import GrowthBar
+    return GrowthBar(rate_per_day=rate,
+                     basis=Claim("bar", "illustrative growth bar",
+                                 Provenance(Grade.DERIVED, source="derivation:illustrative")))
+
+
+def _subclone(name, fraction, net_rate, grade=Grade.DERIVED):
+    from canine_onc.escape.clonal_coverage import Subclone
+    prov = (Provenance(grade, source="derivation:illustrative")
+            if grade is Grade.DERIVED
+            else Provenance(grade, source="placeholder:illustrative"))
+    return Subclone(name=name, fraction=fraction, net_rate=net_rate,
+                    basis=Claim("sc", "illustrative subclone rate", prov))
+
+
+def test_population_rate_is_the_worst_subclone_not_an_average():
+    from canine_onc.escape.clonal_coverage import population_rate, uncovered_subclones
+
+    bar = _bar(0.05)
+    subs = (_subclone("bulk", 0.96, -0.30), _subclone("resistant", 0.04, +0.02))
+    # asymptotics are set by the fastest-growing/least-declining clone, not the mixture mean
+    assert population_rate(subs) == pytest.approx(0.02)
+    assert uncovered_subclones(subs, bar) == ("resistant",)
+
+
+def test_clonal_closure_is_a_conjunction_over_subclones_never_odds():
+    from canine_onc.escape.clonal_coverage import clonal_closure
+
+    route = EscapeRoute("L7", "heterogeneity", "subclonal escape", "heterogeneity", "test")
+    bar = _bar(0.05)
+
+    # (a) an uncovered resistant subclone keeps the route OPEN however small its fraction
+    mixed = (_subclone("bulk", 0.96, -0.30), _subclone("resistant", 0.04, +0.02))
+    rc = clonal_closure(route, mixed, bar=bar)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) an unmeasured subclone rate -> OPEN
+    partly = (_subclone("bulk", 0.9, -0.30), _subclone("minor", 0.1, -0.30, grade=Grade.ASSUMED))
+    assert clonal_closure(route, partly, bar=bar).status is ClosureStatus.OPEN
+
+    # (c) every subclone declines past the bar -> CLOSED (DERIVED); caveat -> PARTIAL
+    covered = (_subclone("bulk", 0.96, -0.30), _subclone("minor", 0.04, -0.20))
+    rc1 = clonal_closure(route, covered, bar=bar)
+    assert rc1.status is ClosureStatus.CLOSED
+    assert rc1.evidence.provenance.grade is Grade.DERIVED
+    rc2 = clonal_closure(route, covered, bar=bar, caveat_sites=("new-subclone-emergence",))
+    assert rc2.status is ClosureStatus.PARTIAL
