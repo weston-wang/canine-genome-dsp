@@ -834,3 +834,85 @@ def test_sanctuary_closure_refuses_illustrative_penetration_and_shortfalls():
                             bar=LYMPHOMA_GROWTH_BAR, kill_evidence=kill,
                             caveat_sites=("bulky-macrometastasis",))
     assert rc4.status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity bypass/reactivation (L3): two-node compensatory-flux model
+# --------------------------------------------------------------------------
+def _bypass_kin(basis_grade=Grade.DERIVED, *, comp_gain=0.8, primary_frac=0.7, theta=0.3):
+    from canine_onc.escape.bypass_kinetics import BypassKinetics
+    prov = (Provenance(basis_grade, source="derivation:illustrative")
+            if basis_grade is Grade.DERIVED
+            else Provenance(basis_grade, source="placeholder:illustrative"))
+    return BypassKinetics(g0=0.09, primary_frac=primary_frac, comp_gain=comp_gain,
+                          entry_threshold=theta,
+                          basis=Claim("kin", "illustrative two-node rates", prov))
+
+
+def test_bypass_monotherapy_floors_proliferation_above_zero():
+    """The fidelity result: escalating primary (MEK) inhibition cannot drive
+    proliferation to zero -- the induced bypass floors effector flux at (1-p)+c*p."""
+    from canine_onc.escape.bypass_kinetics import (
+        effector_activity,
+        monotherapy_floor,
+        proliferation_rate,
+    )
+
+    kin = _bypass_kin(comp_gain=0.8, primary_frac=0.7, theta=0.3)
+    assert monotherapy_floor(kin) == pytest.approx(0.86)        # (1-0.7)+0.8*0.7
+    # proliferation falls monotonically with m but never reaches 0 (s=0)
+    r0 = proliferation_rate(kin, 0.0, 0.0)
+    r_half = proliferation_rate(kin, 0.5, 0.0)
+    r_full = proliferation_rate(kin, 1.0, 0.0)
+    assert r0 > r_half > r_full > 0.0
+    # the floor rate is g0*(floor-theta)/(1-theta) and is what m->1 converges to
+    assert r_full == pytest.approx(0.09 * (0.86 - 0.3) / (1 - 0.3))
+    assert effector_activity(kin, 1.0, 0.0) == pytest.approx(0.86)
+
+
+def test_min_bypass_suppression_is_the_quantified_open_condition():
+    from canine_onc.escape.bypass_kinetics import min_bypass_suppression, proliferation_rate
+
+    kin = _bypass_kin(comp_gain=0.8, primary_frac=0.7, theta=0.3)
+    s_min = min_bypass_suppression(kin)
+    assert s_min == pytest.approx(1 - 0.3 / 0.86)               # drive floor to threshold
+    # at m=1 with exactly s_min, proliferation is arrested (residual ~0)
+    assert proliferation_rate(kin, 1.0, s_min) == pytest.approx(0.0, abs=1e-9)
+    # if the primary node alone already drops below threshold, no bypass suppression needed
+    weak = _bypass_kin(comp_gain=0.1, primary_frac=0.9, theta=0.5)   # floor=0.1+0.1*0.9=0.19<theta
+    assert min_bypass_suppression(weak) == 0.0
+
+
+def test_bypass_closure_refuses_to_close_on_invitro_or_unsuppressed_bypass():
+    """Honesty guards: illustrative (in-vitro) canine gain, or primary inhibition with no
+    bar-meeting bypass-suppression agent, stay OPEN; only measured kinetics + a suppressor
+    at s>=s_min arrest proliferation."""
+    from canine_onc.escape.bypass_kinetics import bypass_closure
+
+    route = EscapeRoute("L3", "bypass", "cyclin-D2 compensation", "bypass", "test")
+    supp = Claim("s", "bypass (mTOR/CDK4-6) suppressor",
+                 Provenance(Grade.TRANSFERRED, source="PMID:40723239",
+                            transfer_direction="human->dog floor"))
+
+    # (a) canine in-vivo gain not measured (in-vitro) -> OPEN however good m,s
+    invitro = _bypass_kin(Grade.ASSUMED)
+    rc = bypass_closure(route, invitro, m=1.0, s=0.9, suppression_evidence=supp)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) measured kinetics but primary inhibition alone (no suppressor) -> OPEN (floor)
+    measured = _bypass_kin(Grade.DERIVED)
+    rc0 = bypass_closure(route, measured, m=1.0, s=0.0, suppression_evidence=None)
+    assert rc0.status is ClosureStatus.OPEN
+
+    # (c) measured + suppressor but below s_min (residual proliferation) -> OPEN
+    rc_lo = bypass_closure(route, measured, m=1.0, s=0.4, suppression_evidence=supp)
+    assert rc_lo.status is ClosureStatus.OPEN
+
+    # (d) measured + suppressor at/above s_min -> CLOSED (cytostatic arrest), DERIVED
+    rc1 = bypass_closure(route, measured, m=1.0, s=0.95, suppression_evidence=supp)
+    assert rc1.status is ClosureStatus.CLOSED
+    assert rc1.evidence.provenance.grade is Grade.DERIVED
+    # with caveats -> PARTIAL
+    rc2 = bypass_closure(route, measured, m=1.0, s=0.95, suppression_evidence=supp,
+                         caveat_sites=("kill-route-still-open",))
+    assert rc2.status is ClosureStatus.PARTIAL

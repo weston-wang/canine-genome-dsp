@@ -40,6 +40,13 @@ from canine_onc.escape.audit import (
     Candidate,
     audit_universe,
 )
+from canine_onc.escape.bypass_kinetics import (
+    BypassKinetics,
+    bypass_closure,
+    min_bypass_suppression,
+    monotherapy_floor,
+    proliferation_rate,
+)
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
@@ -157,6 +164,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "SanctuaryReach",
     "delivered_kill",
     "sanctuary_closure",
+    # higher-fidelity two-node compensatory-bypass model (L3)
+    "BypassKinetics",
+    "proliferation_rate",
+    "monotherapy_floor",
+    "min_bypass_suppression",
+    "bypass_closure",
     # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
     "SurvivalArm",
     "SurvivalSuppression",

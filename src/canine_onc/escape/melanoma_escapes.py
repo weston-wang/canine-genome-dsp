@@ -162,8 +162,10 @@ def melanoma_ledger() -> ClosureLedger:
                      "escape via a compensatory cyclin D1->D2 switch and PI3K/AKT/mTOR crosstalk; "
                      "cyclin D2 knockdown or mTORC1/2 inhibition restores sensitivity in vitro "
                      f"(5 cell lines; PMID {_CYCD2.split(':')[1]}). This motivates a MEK + mTOR (or "
-                     "CDK4/6-vs-cyclin-D2) combination, but it is in-vitro only with no in-dog "
-                     "corroboration, so L3 stays OPEN", None),
+                     "CDK4/6-vs-cyclin-D2) combination; the two-node compensatory-flux model "
+                     "(canine_onc.escape.bypass_kinetics) shows MEK monotherapy floors effector flux "
+                     "at (1-p)+c*p and names the minimum bypass co-suppression, but the gain is "
+                     "in-vitro only with no in-dog corroboration, so L3 stays OPEN", None),
         RouteClosure(_U["L4"], ClosureStatus.OPEN,
                      "none (resistant clones survive; no durable apoptotic closure)", None),
         RouteClosure(_U["L5"], ClosureStatus.OPEN,

@@ -70,6 +70,16 @@ diseases**, no verdict changed (**22/22 still OPEN**), no route made CLOSED. Reg
 **240 routes · 10 closed · 90 partial · 140 open**; the explorer's representative-program view
 reads **220 · 9 closed**.
 
+**Higher-fidelity route models (reports 008/009/014).** Three OPEN routes now carry a
+kinetic model that *derives* the governing condition and caps what any dose can achieve,
+each refusing to close on illustrative/in-vitro canine inputs: **L5 persister**
+(`escape/persister.py` — two-state `P⇌Q`; eradication rate capped at `β+kp`),
+**L6 sanctuary** (`escape/sanctuary.py` — two-compartment delivered-kill `φ·systemic`;
+access shortfall `bar/delivered`), and **L3 bypass** (`escape/bypass_kinetics.py` — two-node
+compensatory flux; primary-inhibition floor `(1-p)+c·p`, minimum bypass co-suppression
+`s_min = 1-θ/floor`, grounded in the canine-melanoma cyclin D1→D2 finding PMID 40723239).
+All three keep their routes OPEN under current canine evidence.
+
 **Quantitative extension (`survival_margin.py`).** The reference's defining
 move — refuse odds, *compute a margin*, and show that a finite survival is a
 positive net growth rate (a slowing, structurally OPEN, not a bet) — is now
