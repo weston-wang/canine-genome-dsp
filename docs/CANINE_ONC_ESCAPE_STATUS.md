@@ -452,3 +452,31 @@ branches (addressing the standing goal to *leverage work already done* and to
   (≥7/10 CLOSED on bar-meeting evidence, ≥5 on MEASURED remission, verdict still
   OPEN).
 - CLI: `PYTHONPATH=src python -m canine_onc.cli escape --cancer {lymphoma|mct|urothelial|osteosarcoma|melanoma|hemangiosarcoma|mammary|soft_tissue_sarcoma|histiocytic_sarcoma|ctvt|all|list} --verbose`.
+
+## Trafficking effector + checkpoint blockade (report 030)
+
+L9 is load-bearing: 53 cells across L1/L4/L5 couple to it (report 029). The one combination
+with a mechanistic rationale in dogs pairs a *trafficking* effector (φ = 1 by construction,
+`escape.sanctuary`) against checkpoint relief of the kill ceiling (`escape.immune_dynamics`).
+
+**Status: L9 NOT closed anywhere. Tally unchanged at 144 OPEN / 83 PARTIAL / 23 CLOSED.**
+
+Three findings, encoded in `canine_onc.escape.trafficking_checkpoint`:
+
+1. **Kill exceeded growth by direct measurement** in 2/7 dCelyvir responders — net −0.0255
+   and −0.0351/day over 8 weeks (PMID:36600663), derived from measured size change and
+   duration with `g` unknown. Strongest immune result in the platform.
+2. **The unmeasured ceiling cancels.** A non-responder needs `r ≥ bar/g`; `kmax` drops out,
+   so no measurement of the immunosuppressive ceiling could sharpen the bound. At `bar ≈ g`
+   checkpoint blockade must at least **double** the kill ceiling.
+3. **The measured rate misses an eradication bar by 3.5–8×** inside its own observation
+   window. This refuted the analysis's advance expectation of PARTIAL-on-eradication, which
+   is recorded as refuted rather than quietly dropped.
+
+Monte Carlo (`escape.robustness`) relocates the decisive unknown from `kmax` and `r` to
+**durability**, boundary ≈ 361 days of sustained response against 56 days observed.
+
+Deciding measurement: net on-therapy rate under the combination in effector non-responders,
+by serial MRI volume on the PMID:36600663 schedule — no new assay or endpoint.
+
+No canine combination data exists; PMID:33005623 is a protocol, not results.

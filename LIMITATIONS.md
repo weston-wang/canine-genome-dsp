@@ -158,3 +158,17 @@ overstatement, and it is withdrawn. The honest decomposition is:
 
 Only gate 3 matches the earlier "data-gated" description. Neither audit module
 grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
+
+## Trafficking effector + checkpoint blockade (report 030)
+
+- The two dCelyvir partial responses (PMID:36600663) are **2 of 7 evaluable dogs**. Monte
+  Carlo resolves parameter uncertainty, not sampling uncertainty — no sweep can turn 2/7
+  into a population result.
+- The measured net on-therapy rate (−0.0255 to −0.0351/day) meets a **growth-control** bar
+  only. It is 3.5–8× too slow to clear 3–5 logs of burden inside the 8-week observation
+  window, so it must not be reported as meeting an eradication bar.
+- **Durability beyond 8 weeks is unmeasured**, and it is the parameter that decides L9:
+  ~361 days of sustained response would be required to clear 4 logs at the measured rate.
+- Checkpoint relief `r` is **not measured in dogs**. Canine checkpoint monotherapy ORRs of
+  10–20% are outcomes, not relief factors, and are not used to bound `r`.
+- **No canine combination data exists.** PMID:33005623 is a trial protocol with no results.

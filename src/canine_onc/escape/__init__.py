@@ -251,6 +251,19 @@ from canine_onc.escape.survival_margin import (
     survival_margin_status,
     survival_rate_suppression,
 )
+from canine_onc.escape.trafficking_checkpoint import (
+    DCELYVIR_RESPONSES,
+    CombinationVerdict,
+    combination_analysis,
+    days_to_clear,
+    eradication_rate_required,
+    min_relief_for_non_responder,
+    net_on_therapy_rate,
+    robustness_sweeps,
+)
+from canine_onc.escape.trafficking_checkpoint import (
+    required_observable as trafficking_checkpoint_observable,
+)
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
@@ -421,9 +434,18 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "ProgramComposition",
     "analyse_program",
     "CouplingRow",
+    "CombinationVerdict",
+    "DCELYVIR_RESPONSES",
     "ImmuneEvidence",
     "coupling_analysis",
     "coupling_summary",
+    "combination_analysis",
+    "days_to_clear",
+    "eradication_rate_required",
+    "min_relief_for_non_responder",
+    "net_on_therapy_rate",
+    "robustness_sweeps",
+    "trafficking_checkpoint_observable",
     "RobustVerdict",
     "RobustnessResult",
     "robust_verdict",

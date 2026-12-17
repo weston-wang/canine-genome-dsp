@@ -3216,3 +3216,115 @@ def test_disease_specific_immune_corroboration_is_separated_from_mere_availabili
     plain, plain_note = immune_evidence_for("insulinoma")
     assert plain is ImmuneEvidence.AGENT_OBTAINABLE
     assert "no canine immune data in this disease" in plain_note
+
+
+# --- trafficking effector + checkpoint blockade -----------------------------------
+
+
+def test_the_responder_shrinkage_shows_kill_exceeding_growth_without_knowing_growth():
+    """net = g - kill, so a measured negative net proves kill > g with g unknown."""
+    from canine_onc.escape.trafficking_checkpoint import (
+        DCELYVIR_RESPONSES,
+        combination_analysis,
+        net_on_therapy_rate,
+    )
+
+    rates = [net_on_therapy_rate(p) for p in DCELYVIR_RESPONSES]
+    assert all(r < 0 for r in rates)
+    # Both derived from two measured quantities only: size change and duration.
+    assert rates[0] == pytest.approx(-0.0255, abs=5e-4)
+    assert rates[1] == pytest.approx(-0.0351, abs=5e-4)
+    assert combination_analysis().kill_exceeded_growth_in_responders
+
+
+def test_the_non_responder_relief_bound_does_not_depend_on_the_unmeasured_ceiling():
+    """r >= bar/g is ceiling-free: kmax cancels, so no kmax assumption can move it."""
+    from canine_onc.escape.trafficking_checkpoint import min_relief_for_non_responder
+
+    # The bound is a function of bar/g alone -- there is no kmax argument to supply.
+    for bar_over_g in (0.25, 0.5, 1.0, 2.0):
+        assert min_relief_for_non_responder(bar_over_g) == pytest.approx(bar_over_g)
+    # bar ~ g means the ceiling must at least double.
+    assert min_relief_for_non_responder(1.0) == pytest.approx(1.0)
+    assert combination_analysis_is_ceiling_free()
+
+
+def combination_analysis_is_ceiling_free() -> bool:
+    from canine_onc.escape.trafficking_checkpoint import combination_analysis
+
+    return combination_analysis().relief_bound_is_ceiling_free
+
+
+def test_a_measured_shrinkage_still_misses_an_eradication_bar_in_the_observed_window():
+    """The analysis's own advance expectation (PARTIAL on eradication) is refuted here."""
+    from canine_onc.escape.robustness import RobustVerdict, robust_verdict
+    from canine_onc.escape.trafficking_checkpoint import (
+        eradication_rate_required,
+        robustness_sweeps,
+    )
+
+    # Short by roughly an order of magnitude at every plausible burden.
+    assert eradication_rate_required(3.0, 56.0) == pytest.approx(0.1234, abs=1e-3)
+    assert eradication_rate_required(5.0, 56.0) == pytest.approx(0.2056, abs=1e-3)
+
+    result = robustness_sweeps()["burden_within_observed_window"]
+    assert result.decades_swept == pytest.approx(8.0)
+    assert robust_verdict(result, min_decades=2.0) is RobustVerdict.ROBUSTLY_OPEN
+    assert result.n_closed == 0
+
+
+def test_the_decisive_unknown_is_durability_and_the_sweep_localises_its_boundary():
+    from canine_onc.escape.robustness import RobustVerdict, robust_verdict
+    from canine_onc.escape.trafficking_checkpoint import days_to_clear, robustness_sweeps
+
+    result = robustness_sweeps()["sustained_response_days"]
+    assert robust_verdict(result, min_decades=2.0) is RobustVerdict.PARAMETER_SENSITIVE
+    # Flipping inside the range is the finding: durability decides, so L9 stays open.
+    assert 0 < result.n_closed < result.n_samples
+    # ~1 year of sustained response against the 8 weeks actually observed.
+    assert days_to_clear(4.0, -0.0255) == pytest.approx(361.0, abs=5.0)
+
+
+def test_checkpoint_relief_for_a_non_responder_is_undecided_not_refused():
+    from canine_onc.escape.robustness import RobustVerdict, robust_verdict
+    from canine_onc.escape.trafficking_checkpoint import robustness_sweeps
+
+    result = robustness_sweeps()["checkpoint_relief_for_non_responder"]
+    assert robust_verdict(result, min_decades=2.0) is RobustVerdict.PARAMETER_SENSITIVE
+    assert not result.closes_independently
+    assert "r-is-unmeasured-in-dogs" in result.contingent_on
+
+
+def test_monte_carlo_cannot_repair_a_sampling_limitation():
+    """Parameter robustness is not population generality; 2-of-7 is not a parameter."""
+    from canine_onc.escape.trafficking_checkpoint import combination_analysis
+
+    verdict = combination_analysis()
+    assert verdict.responders < verdict.evaluable
+    assert any("did-not-respond" in site for site in verdict.open_sites)
+    assert any("durability" in site for site in verdict.open_sites)
+
+
+def test_the_protocol_only_study_is_never_read_as_combination_evidence():
+    from canine_onc.escape import trafficking_checkpoint
+
+    doc = trafficking_checkpoint.__doc__ or ""
+    assert "33005623" in doc
+    assert "protocol" in doc.lower()
+    verdict = trafficking_checkpoint.combination_analysis()
+    assert any("protocol" in site for site in verdict.open_sites)
+
+
+def test_the_response_derivation_refuses_impossible_inputs():
+    from canine_onc.escape.trafficking_checkpoint import (
+        days_to_clear,
+        net_on_therapy_rate,
+    )
+
+    for bad in (0.0, 100.0, -5.0, 120.0):
+        with pytest.raises(ValueError):
+            net_on_therapy_rate(bad)
+    with pytest.raises(ValueError):
+        net_on_therapy_rate(76.0, days=0.0)
+    with pytest.raises(ValueError):
+        days_to_clear(4.0, 0.01)  # a growing tumour never clears

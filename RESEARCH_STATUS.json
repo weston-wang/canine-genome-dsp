@@ -36,7 +36,8 @@
       "Urothelial carcinoma escape-closure verdict: OPEN -- the signature BRAF V595E driver has no obtainable canine-corroborated inhibitor, so the target route is OPEN; only the COX-2 microenvironment (piroxicam) is partially closed. A decision-relevant comparative-oncology negative result",
       "Osteosarcoma escape-closure verdict: OPEN -- adjuvant carboplatin is a MEASURED partial (MST ~279 d, 2-yr survival 11.3%, PMID 21488959) but the pulmonary micrometastatic reservoir is OPEN and the pamidronate bone-microenvironment attempt added no benefit (PMID 23663234)",
       "Oral melanoma escape-closure verdict: OPEN -- the Oncept vaccine immune route is PARTIAL and contested (USDA-licensed but survival benefit mixed, PMID 36356074; not promoted to CLOSED); no recurrent druggable driver (BRAF rare in canine melanoma)",
-      "Hemangiosarcoma escape-closure verdict: OPEN -- doxorubicin is a modest MEASURED partial; early haematogenous metastasis is OPEN (enumeration credits claude/codex-branch-audit-clfeiz)"
+      "Hemangiosarcoma escape-closure verdict: OPEN -- doxorubicin is a modest MEASURED partial; early haematogenous metastasis is OPEN (enumeration credits claude/codex-branch-audit-clfeiz)",
+      "Trafficking effector + checkpoint blockade (CNS tumour L9): kill EXCEEDED growth by direct measurement in 2/7 dCelyvir responders (net -0.0255 and -0.0351/day over 8 weeks, PMID 36600663) -- but that rate is 3.5-8x too slow to clear 3-5 logs of burden inside the observed window, so it licenses a growth-control bar only, NOT eradication. The non-responder relief bound r >= bar/g is CEILING-FREE (kmax cancels). Monte Carlo relocates the decisive unknown to durability: ~361 d of sustained response needed vs 56 d observed. Combination PARAMETER_SENSITIVE; L9 NOT closed; no canine combination data exists (PMID 33005623 is a protocol, not results). Report 030"
     ],
     "proposed": [
       "STRING/Reactome-derived canine-mapped interaction network to replace the small curated scaffold",
@@ -68,35 +69,76 @@
         "combination_engine_recovers_known_pairs_on_frontier": true,
         "real_dataset_ingestion_with_checksums": false
       },
-      "blocking_for_phase_2": ["real_dataset_ingestion_with_checksums"]
+      "blocking_for_phase_2": [
+        "real_dataset_ingestion_with_checksums"
+      ]
     },
-    "phase_2_single_agent_response": {"status": "proposed"},
+    "phase_2_single_agent_response": {
+      "status": "proposed"
+    },
     "phase_3_pairwise_synergy": {
       "status": "partially_completed",
       "note": "Synergy math + engine complete and tested; benchmarking against measured canine combination response is blocked by data availability (see VALIDATION.md)."
     },
-    "phase_4_dsp_signal_extraction": {"status": "proposed", "note": "DSP primitives exist in canine_dsp; lymphoma-specific benchmarks not yet run."},
-    "phase_5_ai_uncertainty_optimization": {"status": "proposed"},
-    "phase_6_higher_order_resistance": {"status": "proposed"},
-    "phase_7_next_cancer": {"status": "breadth_scaffolded", "note": "22 common+uncommon canine cancers curated with provenance in CANCER_CATALOG.json (reports/003); osteosarcoma and melanoma DSP infrastructure also exist in canine_dsp. Per-cancer networks/datasets (depth) remain outstanding."},
+    "phase_4_dsp_signal_extraction": {
+      "status": "proposed",
+      "note": "DSP primitives exist in canine_dsp; lymphoma-specific benchmarks not yet run."
+    },
+    "phase_5_ai_uncertainty_optimization": {
+      "status": "proposed"
+    },
+    "phase_6_higher_order_resistance": {
+      "status": "proposed"
+    },
+    "phase_7_next_cancer": {
+      "status": "breadth_scaffolded",
+      "note": "22 common+uncommon canine cancers curated with provenance in CANCER_CATALOG.json (reports/003); osteosarcoma and melanoma DSP infrastructure also exist in canine_dsp. Per-cancer networks/datasets (depth) remain outstanding."
+    },
     "escape_closure_methodology": {
       "status": "completed",
       "report": "reports/004_escape_closure_decidability.md",
       "note": "Durability made decidable as a boolean conjunction over a complete, externally-audited escape universe (canine_onc.escape); ported/credited from claude/canine-hs-analysis-graft (method) and claude/duplicate-codex-prefix-branch-lt1qh6 (lymphoma enumeration). Worked for lymphoma only; both CHOP and the candidate program are OPEN. Platform methodological self-audit is OPEN (M1 leakage, M6 multiplicity unmet).",
-      "worked_cancers": ["canine B-cell multicentric lymphoma", "canine cutaneous mast cell tumour (KIT; MEASURED partial, PMID 19470739/18823406)", "canine urothelial carcinoma (BRAF V595E driver OPEN, PMID 38659202)", "canine appendicular osteosarcoma (carboplatin partial; pulmonary metastasis OPEN, PMID 21488959/23663234)", "canine oral melanoma (Oncept immune PARTIAL/contested, PMID 36356074)", "canine visceral hemangiosarcoma (doxorubicin modest partial; credits codex-branch-audit-clfeiz)"],
-      "outstanding": ["full population-PK/IC50 catalogue (margin primitive ported; per-agent grounded inputs partial; lymphoma carries a derived priced margin, 7 cancers carry survival-derived net-rate margins)", "drug-universe-vs-ATC-L01 audit (M7)", "leakage + multiplicity controls (M1, M6)"]
+      "worked_cancers": [
+        "canine B-cell multicentric lymphoma",
+        "canine cutaneous mast cell tumour (KIT; MEASURED partial, PMID 19470739/18823406)",
+        "canine urothelial carcinoma (BRAF V595E driver OPEN, PMID 38659202)",
+        "canine appendicular osteosarcoma (carboplatin partial; pulmonary metastasis OPEN, PMID 21488959/23663234)",
+        "canine oral melanoma (Oncept immune PARTIAL/contested, PMID 36356074)",
+        "canine visceral hemangiosarcoma (doxorubicin modest partial; credits codex-branch-audit-clfeiz)"
+      ],
+      "outstanding": [
+        "full population-PK/IC50 catalogue (margin primitive ported; per-agent grounded inputs partial; lymphoma carries a derived priced margin, 7 cancers carry survival-derived net-rate margins)",
+        "drug-universe-vs-ATC-L01 audit (M7)",
+        "leakage + multiplicity controls (M1, M6)",
+        "trafficking-effector + checkpoint combination trial readout: net on-therapy rate under combination in effector non-responders (serial MRI volume, PMID 36600663 schedule) -- the single measurement that would move CNS-tumour L9 either way"
+      ]
     },
     "escape_closure_full_catalogue_and_artifact": {
       "status": "completed",
       "report": "reports/005_escape_closure_leverage_artifact_and_ceiling.md",
       "note": "All 22 common+uncommon cancers enumerated and taxonomy-complete (22/22). Grounded lymphoma priced catalogue ported with credit + PubMed re-verification (regimen_margin.py; verdinexor/anti-CD20/venetoclax/HCQ/CHOP, PMIDs 40872651, 30143046, 38662527, 36433867, 24991836); HS-branch priced catalogue reviewed and NOT ported (assumed potencies -> stays UNPRICED, a negative result). Interactive layman artifact built from the live ledgers (scripts/build_disease_explorer.py -> docs/disease_explorer.html). Latest-research 2024-2026 checked (PMIDs 43131762, 40128930, 39314237, 42969556); none closes an open route. Honest ceiling: 220 routes, 9 CLOSED, 32 PARTIAL, 179 OPEN; every disease OPEN overall except the curable positive control (CTVT 7C/0O). Full closure is equivalent to durably curing every cancer and is refused where evidence does not meet the bar (invariant 7); the faithful OPEN report IS the deliverable.",
-      "closure_tally": {"routes": 220, "closed": 9, "partial": 32, "open": 179, "taxonomy_complete": "22/22", "curable_positive_control": "CTVT 7 closed / 0 open"}
+      "closure_tally": {
+        "routes": 220,
+        "closed": 9,
+        "partial": 32,
+        "open": 179,
+        "taxonomy_complete": "22/22",
+        "curable_positive_control": "CTVT 7 closed / 0 open"
+      }
     },
     "escape_closure_combination_reexamination": {
       "status": "completed",
       "report": "reports/006_escape_combination_reexamination.md",
       "note": "Per-disease latest-research sweep (2026) plus a combination/creative re-examination of every OPEN route (treat each as a possible wrong combination; get creative within the bar). Four genuine OPEN->PARTIAL upgrades on named mechanisms with measured, non-durable canine benefit: OSA L8 losartan+toceranib CCL2-CCR2 (PMID 34580111), HSA L9 doxorubicin+eVim vaccine (PMID 41009669), mammary L6 perioperative desmopressin RCT (PMID 21164169), thyroid L6 I-131 radionuclide (PMID 40467525). First-class negatives recorded: OSA L3/L10 sirolimus 324-dog RCT no benefit (PMID 33753454); lymphoma L5 HCQ+doxorubicin phase I engaged autophagy pharmacodynamically but no PFI gain over doxorubicin (PMID 24991836). Named preclinical/case-level candidates documented and kept OPEN: lymphoma L2 tandem CD19/CD20 CAR (PMID 42480604) + verdinexor (PMID 41285475); CNS glioma L9 systemic mRNA-LPA vaccine reaching brain TME (PMID 41218853, beats only palliative care); nasal L9 anti-PD-1+toceranib case (PMID 41772973); OSA L5 / melanoma L10 autophagy/metabolic preclinical (PMID 37724007, 40373651); urothelial L2 dual BRAF inhibition preclinical+limited (PMID 42775191). No route forced closed; every verdict stays OPEN.",
-      "closure_tally": {"routes": 220, "closed": 9, "partial": 45, "open": 166, "taxonomy_complete": "22/22", "curable_positive_control": "CTVT 7 closed / 0 open", "note": "primary-program view; partials up from 32 via measured non-durable upgrades, closed unchanged"}
+      "closure_tally": {
+        "routes": 220,
+        "closed": 9,
+        "partial": 45,
+        "open": 166,
+        "taxonomy_complete": "22/22",
+        "curable_positive_control": "CTVT 7 closed / 0 open",
+        "note": "primary-program view; partials up from 32 via measured non-durable upgrades, closed unchanged"
+      }
     }
   },
   "honesty_invariants": [
