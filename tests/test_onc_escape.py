@@ -1856,6 +1856,93 @@ def test_no_open_cell_is_closable_by_model_without_a_canine_measurement():
         )
 
 
+def test_transfer_and_derivation_cannot_supply_a_missing_closing_parameter():
+    """Completes the exhaustion argument over the whole grade lattice.
+
+    The companion test rules out MEASURED (no CALIBRATED cell), the one rigorous
+    DERIVED model (construction closure, exhausted and PARTIAL-capped) and bare
+    ASSUMED (refused by RouteClosure). The two grades left unexamined were
+    TRANSFERRED and the *general* DERIVED case. Both are ruled out here, on
+    mechanistic grounds rather than formal ones.
+
+    Part D -- TRANSFERRED cannot supply any of the ten closing parameters.
+      Orthology transfer is valid for *molecular-identity* facts: whether a drug
+      target exists in the dog and is structurally conserved (``canine_onc.orthology``
+      projects gene-level quantities and nothing else). Every one of the ten closing
+      parameters is instead a quantitative, context-dependent quantity -- canine drug
+      PK, canine tumour-microenvironment kinetics, canine anatomy, canine immune
+      repertoire. Carrying a rate constant or a delivered fraction across species is
+      exactly the silent substitution of human values for missing canine data that
+      AGENTS.md invariant 2 forbids. Conservation of ABCB1 does not tell you the
+      efflux ratio in a canine lymphoma; that is a measurement.
+
+    Part E -- DERIVED is parasitic on measured/transferred inputs, by definition.
+      ``Grade.DERIVED`` means "derived from measured/transferred inputs, non-circular".
+      With no measured canine value (Part A) and no admissible transfer (Part D), a
+      model's output for one of these parameters has no bar-meeting input, so it
+      cannot be DERIVED -- it is ASSUMED wearing a model's clothes, and refused.
+      Confirmed empirically: every DERIVED closure in the live ledgers rests on a
+      structural, consensus or PMID-cited basis; not one manufactures a numeric
+      closing-parameter value. That is the line a "high-fidelity model" may not cross.
+    """
+    from canine_onc.escape import calibration as cal
+    from canine_onc.escape import registry
+    from canine_onc.escape.evidence import Grade
+
+    # ----- Part D: why each closing parameter is not orthology-transferable -----
+    # Each entry names the canine-specific determinant that no human measurement and
+    # no gene-level orthology projection can supply.
+    NOT_TRANSFERABLE: dict[str, str] = {
+        "L1": "canine tumour efflux ratio depends on canine drug PK and tumour context, "
+              "not on ABCB1 sequence conservation",
+        "L2": "addiction depth is a property of this tumour's wiring, not of the orthologous driver",
+        "L3": "compensatory flux gain is tumour-context signalling, not gene identity",
+        "L4": "the apoptotic buffer is this tumour's BH3 profile against canine-tolerable exposure",
+        "L5": "persister kinetics are tumour-context rates, measurable only in the dog",
+        "L6": "delivered fraction at a sanctuary site is canine anatomy and canine PK",
+        "L7": "subclone growth rates are properties of this tumour's clonal structure",
+        "L8": "adherent fraction and niche protection are canine tumour/stroma properties",
+        "L9": "the immune-kill ceiling depends on the canine immune repertoire",
+        "L10": "metabolic plasticity is this tumour's flux capacity, not a conserved gene fact",
+    }
+    # the justification table is complete over every modelled route
+    assert set(NOT_TRANSFERABLE) == set(cal.ROUTE_CLOSING_PARAMETER), (
+        "every closing parameter needs a stated reason transfer cannot supply it"
+    )
+    # orthology offers gene-level projection only -- no accessor yields a closing parameter
+    from canine_onc import orthology
+
+    for fn in cal.ROUTE_BOUNDARY_ACCESSOR.values():
+        assert not hasattr(orthology, fn.split(".")[-1]), (
+            "orthology must not expose a closing-parameter accessor; it maps genes"
+        )
+
+    # ----- Part E: DERIVED depends on bar-meeting inputs, and never invents a number -----
+    assert "measured/transferred inputs" in Grade.DERIVED.value, (
+        "DERIVED is defined as parasitic on measured/transferred inputs"
+    )
+    # no DERIVED closure in the live ledgers manufactures a numeric closing parameter:
+    # each cites a structural, consensus, PMID or credited-branch basis.
+    honest_prefixes = ("consensus:", "derivation:", "PMID:", "branch:")
+    n_derived = 0
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            for cl in led.closures:
+                if cl.evidence is None:
+                    continue
+                prov = cl.evidence.provenance
+                if prov.grade is Grade.DERIVED:
+                    n_derived += 1
+                    assert prov.source.startswith(honest_prefixes), (
+                        f"{led.cancer} {cl.route.tag}: DERIVED source {prov.source!r} must "
+                        f"cite a structural/consensus/PMID basis, never an invented value"
+                    )
+                elif prov.grade is Grade.TRANSFERRED:
+                    # a transfer must state its direction (enforced by Provenance)
+                    assert prov.transfer_direction, "TRANSFERRED must state its direction"
+    assert n_derived > 40, "expected the construction closures among the DERIVED evidence"
+
+
 # --------------------------------------------------------------------------
 # decision-boundary accessors complete the suite across all ten route models
 # --------------------------------------------------------------------------

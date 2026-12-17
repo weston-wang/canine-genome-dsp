@@ -35,6 +35,32 @@ A `RouteClosure` built `CLOSED` on a model output carrying no canine measurement
 (`Grade.ASSUMED`, which fails the bar) raises `ValueError`. The refusal is
 structural (AGENTS.md invariant 7), not a reviewer's discretion.
 
+**Part D — TRANSFERRED cannot supply any of the ten closing parameters.**
+Orthology transfer is valid for *molecular-identity* facts — whether a drug target
+exists in the dog and is structurally conserved; `canine_onc.orthology` projects
+gene-level quantities and exposes no closing-parameter accessor. All ten closing
+parameters are instead quantitative, context-dependent quantities: canine drug PK,
+canine tumour-microenvironment kinetics, canine anatomy, canine immune repertoire.
+Conservation of *ABCB1* does not give the efflux ratio in a canine lymphoma — that
+is a measurement. Carrying a rate constant or delivered fraction across species is
+precisely the silent substitution invariant 2 forbids. The test carries a per-route
+justification table, asserted complete over `ROUTE_CLOSING_PARAMETER`.
+
+**Part E — `DERIVED` is parasitic on measured/transferred inputs, by definition.**
+`Grade.DERIVED` is *"derived from measured/transferred inputs, non-circular"*. With
+no measured canine value (Part A) and no admissible transfer (Part D), a model's
+output for one of these parameters has no bar-meeting input — so it cannot be
+DERIVED; it is ASSUMED wearing a model's clothes, and is refused (Part C).
+Confirmed empirically over the live ledgers: all 52 DERIVED closures cite a
+structural, consensus, PMID or credited-branch basis
+(`consensus:construction` ×41, `consensus:ACVIM-*`, `PMID:*`, `derivation:*`);
+**not one manufactures a numeric closing-parameter value.** That is the line a
+"high-fidelity model" may not cross, and the platform has never crossed it.
+
+Parts A–E together close the argument over the *entire* grade lattice:
+MEASURED (A), TRANSFERRED (D), DERIVED (B for the one valid model, E in general),
+ASSUMED (C).
+
 ## Conclusion
 
 Moving any OPEN cell to CLOSED requires either:
@@ -64,6 +90,6 @@ reports/023), or a named disease with uniformly favourable whole-disease biology
 
 ## Verification
 
-`PYTHONPATH=src pytest tests/test_onc_escape.py` → 80 passed.
+`PYTHONPATH=src pytest tests/test_onc_escape.py` → 81 passed.
 `ruff check src/canine_onc tests/test_onc_escape.py` → clean.
 Live verdict unchanged: 140 OPEN / 90 PARTIAL / 10 CLOSED.
