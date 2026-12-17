@@ -53,6 +53,8 @@ Honesty guards (AGENTS.md invariants 1, 2, 7), all tested:
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.margin import GrowthBar
 from canine_onc.escape.persister import PersisterKinetics
@@ -60,9 +62,13 @@ from canine_onc.escape.routes import ClosureStatus, EscapeRoute, RouteClosure
 from canine_onc.escape.sanctuary import SanctuaryReach
 
 __all__ = [
+    "PersisterSubclone",
+    "clonal_persister_cap",
+    "clonal_persister_closure",
     "coupled_closure",
     "coupled_eradication_cap",
     "min_sanctuary_persister_kill",
+    "uncovered_persister_subclones",
 ]
 
 
@@ -166,4 +172,133 @@ def coupled_closure(
                             derived, sites_open=caveat_sites)
     return RouteClosure(route, ClosureStatus.CLOSED,
                         f"coupled persister-sanctuary kill clears the bar (margin {margin:+.3f}/day)",
+                        derived)
+
+
+# ---------------------------------------------------------------------------
+# Coupled persister x clonal-heterogeneity (L5 x L7)
+# ---------------------------------------------------------------------------
+# The clonal model (clonal_coverage) asks every subclone's *proliferating* net rate to
+# decline past the bar, ignoring dormancy; the persister model asks the dormancy cap to
+# beat the bar for *one* population, ignoring heterogeneity. Put them together: each
+# subclone has its own persister compartment, so its best achievable eradication rate is
+# its own cap (beta_i + kp_i, tau=0). The mixture is dominated by the subclone with the
+# SMALLEST cap, so coverage requires EVERY subclone's dormancy cap to beat the bar. The
+# worst-capped subclone -- the hidden escape -- need NOT be the worst-proliferating one:
+# a subclone that a cytotoxic clears fast can still carry a deeply dormant pool (small
+# beta, no persister agent) that neither single-route model flags.
+
+
+@dataclass(frozen=True)
+class PersisterSubclone:
+    """One subclone carrying its own persister compartment, with provenance.
+
+    ``fraction`` in [0, 1]; ``beta`` the subclone's dormancy wake rate and ``kp`` the
+    persister-directed kill delivered to it (both per day, non-negative). ``cap`` is its
+    eradication ceiling ``beta + kp`` (tau=0 worst case): no cytotoxic dose drives this
+    subclone's decline faster. ``basis`` is the evidence for its rates; an illustrative/
+    ASSUMED basis cannot license a closure.
+    """
+
+    name: str
+    fraction: float
+    beta: float
+    kp: float
+    basis: Claim
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("subclone name must be non-empty")
+        if not (0.0 <= self.fraction <= 1.0):
+            raise ValueError("subclone fraction must lie in [0, 1]")
+        if self.beta < 0 or self.kp < 0:
+            raise ValueError("beta and kp must be non-negative per-day rates")
+
+    @property
+    def cap(self) -> float:
+        """Eradication ceiling for this subclone: ``beta + kp`` (per day)."""
+        return self.beta + self.kp
+
+    @property
+    def basis_meets_bar(self) -> bool:
+        return not self.basis.is_open
+
+
+def clonal_persister_cap(subclones: tuple[PersisterSubclone, ...]) -> float:
+    """Population eradication cap of a heterogeneous, partly-dormant tumour (per day).
+
+    The minimum over subclones of ``beta_i + kp_i``: the least-eradicable dormant
+    subclone sets the long-run decline, exactly as the clonal model's worst subclone
+    sets the proliferating rate -- but here the worst is the smallest *dormancy cap*.
+    """
+    if not subclones:
+        raise ValueError("need at least one subclone")
+    return min(sc.cap for sc in subclones)
+
+
+def uncovered_persister_subclones(
+    subclones: tuple[PersisterSubclone, ...], bar: GrowthBar
+) -> tuple[str, ...]:
+    """Names of subclones whose dormancy cap does not clear the bar (``cap <= bar``)."""
+    return tuple(sc.name for sc in subclones if sc.cap <= bar.rate_per_day)
+
+
+def clonal_persister_closure(
+    route: EscapeRoute,
+    *,
+    subclones: tuple[PersisterSubclone, ...],
+    bar: GrowthBar,
+    kp_evidence: Claim | None = None,
+    caveat_sites: tuple[str, ...] = (),
+) -> RouteClosure:
+    """Decide the coupled clonal-persister route (L5 x L7) as a conjunction over subclones.
+
+    Never odds (invariant 7): the decision is boolean over named subclones. OPEN unless
+    every subclone's basis is bar-meeting, a bar-meeting ``kp`` is in hand, AND every
+    subclone's dormancy cap beats the bar; the uncovered subclones are reported by name.
+    Strictly harder than either the clonal or the persister gate alone.
+    """
+    if not subclones:
+        raise ValueError("need at least one subclone")
+    pop_cap = clonal_persister_cap(subclones)
+    uncovered = uncovered_persister_subclones(subclones, bar)
+
+    open_reason: str | None = None
+    if any(not sc.basis_meets_bar for sc in subclones):
+        illustrative = tuple(sc.name for sc in subclones if not sc.basis_meets_bar)
+        open_reason = (f"subclone rates are not measured in dogs ({', '.join(illustrative)}); the "
+                       f"coupled cap min_i(beta_i+kp_i)={pop_cap:.3f}/day rests on an illustrative basis")
+    elif kp_evidence is None or kp_evidence.is_open:
+        open_reason = ("no bar-meeting persister-directed agent (kp) is in hand; a cytotoxic cannot "
+                       "beat any subclone's dormancy ceiling")
+    elif uncovered:
+        open_reason = (f"dormant subclones not cleared past the bar {bar.rate_per_day:.3f}/day: "
+                       f"{', '.join(uncovered)} (worst cap {pop_cap:.3f}/day)")
+
+    if open_reason is not None:
+        return RouteClosure(route, ClosureStatus.OPEN, f"none ({open_reason})", None)
+
+    margin = pop_cap - bar.rate_per_day
+    derived = Claim(
+        name=f"{route.tag}-coupled-clonal-persister-margin",
+        statement=(
+            f"Coupled L5xL7 model: every subclone's dormancy cap beta_i+kp_i clears the bar; "
+            f"worst cap {pop_cap:.3f}/day vs bar {bar.rate_per_day:.3f}/day -> margin {margin:+.3f}/day "
+            f"over {len(subclones)} named subclones."
+        ),
+        provenance=Provenance(
+            Grade.DERIVED,
+            source=f"derivation:coupled-clonal-persister+{kp_evidence.provenance.source}",
+            note="boolean conjunction over named subclones (never odds); the worst-capped subclone "
+                 "need not be the worst-proliferating one, which single-route models miss",
+        ),
+        tags=kp_evidence.tags,
+    )
+    if caveat_sites:
+        return RouteClosure(route, ClosureStatus.PARTIAL,
+                            f"every subclone's dormancy cap clears the bar (margin {margin:+.3f}/day); "
+                            "named sites remain",
+                            derived, sites_open=caveat_sites)
+    return RouteClosure(route, ClosureStatus.CLOSED,
+                        f"every subclone's dormancy cap clears the bar (margin {margin:+.3f}/day)",
                         derived)

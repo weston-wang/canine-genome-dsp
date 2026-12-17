@@ -1434,6 +1434,51 @@ def test_coupled_closure_refuses_unmeasured_inputs_and_is_harder_than_single_rou
     assert rc6.status is ClosureStatus.PARTIAL and rc6.sites_open
 
 
+def test_coupled_clonal_persister_worst_cap_is_not_the_worst_proliferating_clone():
+    """Higher-fidelity L5xL7: coverage requires EVERY subclone's dormancy cap
+    beta_i+kp_i to beat the bar. The hidden escape is the smallest-cap subclone, which
+    need not be the worst-proliferating one -- a gap neither single-route model flags."""
+    from canine_onc.escape.coupled_escape import (
+        PersisterSubclone,
+        clonal_persister_cap,
+        clonal_persister_closure,
+        uncovered_persister_subclones,
+    )
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+
+    bar = LYMPHOMA_GROWTH_BAR  # 0.09/day
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    basis = Claim("sc", "illustrative subclone rates", prov)
+    # dominant clone: well-covered dormancy cap (fast wake + strong persister kill)
+    dominant = PersisterSubclone("dominant", 0.9, beta=0.05, kp=0.20, basis=basis)
+    # minor clone: deeply dormant (small beta) with a weak delivered kp -> cap 0.04 < bar
+    minor = PersisterSubclone("deep-dormant-minor", 0.1, beta=0.02, kp=0.02, basis=basis)
+    clones = (dominant, minor)
+    # population cap is the MINIMUM cap -> set by the minor, deeply-dormant clone
+    assert clonal_persister_cap(clones) == pytest.approx(0.04)
+    assert uncovered_persister_subclones(clones, bar) == ("deep-dormant-minor",)
+    # even though the minor clone is a small fraction, it keeps the route OPEN
+    kp_ok = Claim("kp", "measured kp", Provenance(Grade.MEASURED, source="PMID:9"))
+    rc = clonal_persister_closure(
+        EscapeRoute("L5xL7", "clonal-persister", "dormant subclone", "coupled", "test"),
+        subclones=clones, bar=bar, kp_evidence=kp_ok)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+    # lift the minor clone's cap past the bar (e.g. a persister agent it is sensitive to)
+    minor_covered = PersisterSubclone("deep-dormant-minor", 0.1, beta=0.02, kp=0.10, basis=basis)
+    rc2 = clonal_persister_closure(
+        EscapeRoute("L5xL7", "clonal-persister", "dormant subclone", "coupled", "test"),
+        subclones=(dominant, minor_covered), bar=bar, kp_evidence=kp_ok)
+    assert rc2.status is ClosureStatus.CLOSED
+    assert rc2.evidence.provenance.grade is Grade.DERIVED
+    # illustrative subclone basis -> OPEN regardless of caps
+    illus = PersisterSubclone("x", 1.0, beta=0.5, kp=0.5,
+                              basis=Claim("x", "illustrative", Provenance(Grade.ASSUMED, source="p")))
+    rc3 = clonal_persister_closure(
+        EscapeRoute("L5xL7", "clonal-persister", "dormant subclone", "coupled", "test"),
+        subclones=(illus,), bar=bar, kp_evidence=kp_ok)
+    assert rc3.status is ClosureStatus.OPEN
+
+
 def test_open_verdict_is_data_gated_not_analysis_gated():
     """Shows (not asserts) that the OPEN conjunction can only move with new measured
     data, never by re-analysis of what is already in the repository.

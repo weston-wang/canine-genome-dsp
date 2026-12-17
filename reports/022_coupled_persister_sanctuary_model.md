@@ -1,4 +1,4 @@
-# 022 — Coupled escape model: persister-in-sanctuary (L5 × L6)
+# 022 — Coupled escape models: persister-in-sanctuary (L5 × L6) and clonal-persister (L5 × L7)
 
 Computational higher-fidelity upgrade. The ten route models each decide one escape
 mechanism in isolation; that is a real simplification, because two routes acting
@@ -47,10 +47,30 @@ effector (`phi → 1`) — precisely what dose escalation cannot buy.
    90 PARTIAL / 10 CLOSED). It is an analysis primitive; closing L5×L6 says nothing
    about antigen loss or clonal escape, which stay separately OPEN.
 
+## Second coupling: persister × clonal heterogeneity (L5 × L7)
+
+Same composition principle, a different pair. The clonal model asks every subclone's
+*proliferating* rate to beat the bar (ignoring dormancy); the persister model asks the
+dormancy cap to beat the bar for *one* population (ignoring heterogeneity). Coupled,
+each subclone carries its own persister compartment, so its best achievable eradication
+rate is its own cap `beta_i + kp_i`. The mixture is dominated by the **smallest** cap:
+
+```
+population cap = min_i (beta_i + kp_i)      coverage requires it to beat the bar
+```
+
+**What both single-route models miss.** The worst-capped subclone — the hidden escape —
+need not be the worst-*proliferating* one. A subclone a cytotoxic clears fast can still
+harbour a deeply dormant pool (small `beta`, weak delivered `kp`) whose cap falls below
+the bar, keeping the route open at a tiny population fraction. `clonal_persister_closure`
+is a boolean conjunction over named subclones (never odds, invariant 7), reports the
+uncovered subclones by name, and refuses to close on any illustrative subclone basis or
+without a bar-meeting `kp`.
+
 ## Verification
 
-- `pytest tests/test_onc_escape.py` → 70 passed (2 new coupled-model tests: the cap is
+- `pytest tests/test_onc_escape.py` → 71 passed (3 coupled-model tests: the L5xL6 cap is
   strictly below either single route and scales as `1/phi`; the closure refuses every
-  unmeasured input and is harder than either single-route gate). Full suite 193 passed
+  unmeasured input; and the L5xL7 worst-cap subclone is not the worst-proliferating one). Full suite 194 passed
   / 2 skipped.
 - `ruff check src/canine_onc` → clean.

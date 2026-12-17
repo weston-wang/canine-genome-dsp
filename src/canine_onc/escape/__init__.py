@@ -67,9 +67,13 @@ from canine_onc.escape.clonal_coverage import (
     uncovered_subclones,
 )
 from canine_onc.escape.coupled_escape import (
+    PersisterSubclone,
+    clonal_persister_cap,
+    clonal_persister_closure,
     coupled_closure,
     coupled_eradication_cap,
     min_sanctuary_persister_kill,
+    uncovered_persister_subclones,
 )
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
 from canine_onc.escape.driver_addiction import (
@@ -223,6 +227,11 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "coupled_closure",
     "coupled_eradication_cap",
     "min_sanctuary_persister_kill",
+    # higher-fidelity coupled clonal-persister model (L5 x L7)
+    "PersisterSubclone",
+    "clonal_persister_cap",
+    "clonal_persister_closure",
+    "uncovered_persister_subclones",
     # higher-fidelity two-compartment sanctuary/distant-reservoir model (L6)
     "SanctuaryReach",
     "delivered_kill",
