@@ -1,0 +1,111 @@
+# 025 — Open-route rigour audit: the OPEN verdict was under-specified
+
+## Why this report exists
+
+The OPEN verdict was challenged as hand-wavy: *had the escape mechanism actually
+been identified for each open route, and had the therapy space been exhaustively
+combined?* Both challenges were correct, and this report records what the audit
+found. It **corrects an overstatement made earlier in this program** — that the
+remaining OPEN cells are uniformly "data-gated, not analysis-gated". That claim is
+true for a minority of them.
+
+Two new read-only modules, neither of which closes a route or changes a verdict:
+`canine_onc.escape.specification_audit` and
+`canine_onc.escape.combination_exhaustion`.
+
+## Finding 1 — 121 of 140 OPEN cells name no mechanism at all
+
+`specification_summary()` over the live ledgers:
+
+| Specificity | Cells | Meaning |
+|---|---:|---|
+| `PLACEHOLDER` | **121** | mechanism restates its taxonomy category only |
+| `SPECIFIED` | 19 | names a concrete molecular/cellular entity |
+
+Representative placeholder mechanisms, each carried by many cells: *"The tumour
+rewires metabolism to survive; none targeted."* (12), *"The tumour evades host
+immune clearance."* (12), *"A dormant/persister pool regrows after an initial
+response."* (12), *"The tumour resists drug-induced apoptosis."* (10). These name no
+gene, no pathway, no cell population and no marker.
+
+Identification debt by route: **L5 23, L10 21, L6 16, L9 16, L4 12, L2 10, L8 8,
+L1 7, L7 5, L3 3.** L5 is 0-for-23 — not one persister route identifies the
+population it claims regrows.
+
+**Consequence.** A placeholder cell is not awaiting a canine *measurement*; it is
+awaiting *identification*. Until the escape is specified at molecular resolution no
+closing experiment can be designed and no therapy can be rationally matched to it.
+That is analysis debt owed by this platform, not a gap in the veterinary
+literature, and it must not be reported as the latter. `specification_debt()`
+returns the backlog, each row naming identification as its next step.
+
+The classifier is deliberately crude (a mechanism counts as SPECIFIED if it
+contains a gene-symbol-shaped token), so it *over*-counts SPECIFIED: **121 is a
+lower bound** on the debt.
+
+## Finding 2 — exhaustive combination, decided by union-closure
+
+The prior "candidate intervention" was one generic string per route *tag*, shared
+across all 22 diseases — far too coarse to answer the combination question. The
+decisive structural fact:
+
+> The mechanism classes reachable by a combination are the **union** of its members'
+> classes. Synergy changes an effect's *magnitude*, never introduces a class no
+> member has — no combination of DNA-damaging agents produces PD-1 blockade.
+
+So exhaustive search over the combination lattice is decidable in O(n) by one union
+rather than O(2ⁿ) by enumeration, and the answer covers **all 524,287** non-empty
+subsets of the 19-agent catalogue, singles through the full cocktail. Coverage of
+each escape axis:
+
+| Coverage | Routes | Agents |
+|---|---|---|
+| `DIRECT` | L2, L3 | toceranib, masitinib, imatinib |
+| `DIRECT` | L10 | L-asparaginase (ASNS), hydroxyurea (RRM1/2) |
+| `INDIRECT` | L4 | prednisolone, verdinexor, bortezomib (priming, not BH3-mimetics) |
+| `INDIRECT` | L6 | lomustine (CNS-penetrant delivery only) |
+| `INDIRECT` | L7 | 15 cytotoxics (genotype-independent coverage) |
+| `INDIRECT` | L8, L9 | piroxicam (COX/PGE2 milieu only) |
+| **`ABSENT`** | **L1, L5** | **none, directly or indirectly** |
+
+**L1 (efflux) and L5 (persister) cannot be closed by any combination drawn from
+this catalogue** — the catalogue contains no efflux-pump inhibitor and no
+persister-directed agent, and union-closure extends that to every subset. These are
+**armamentarium gaps**: no canine measurement would change them. That is a stronger
+and more auditable statement than "the closing parameter is unmeasured", and it is
+the kind of answer the open verdict should have been giving all along.
+
+Note also L9: **zero immunotherapeutics** in the catalogue; immune escape is touched
+only indirectly, by a COX inhibitor.
+
+## Scope limitation — this is a catalogue gap, not a veterinary one
+
+`THERAPY_CATALOG.json` is explicitly *"Canine lymphoma (Phase 1)"*, 19 agents. An
+`ABSENT` verdict means absent **from this catalogue**, not absent from veterinary
+oncology. Agents outside it (efflux inhibitors, BH3-mimetics, checkpoint
+inhibitors, vaccines, adoptive cells) are a catalogue gap and are reported as such.
+Widening the catalogue is the obvious next step and would change Finding 2 — not by
+closing routes, but by moving axes out of `ABSENT`.
+
+## What this does and does not change
+
+Unchanged: the live verdict, **140 OPEN / 90 PARTIAL / 10 CLOSED**. Neither module
+grades evidence, registers a route, or promotes a status; `test_the_audits_change_no_verdict`
+asserts this.
+
+Changed: the *account* of why routes are open, which was the thing under challenge.
+The honest decomposition is three gates, not one —
+
+1. **identification debt** (121 cells): specify the mechanism before measuring;
+2. **armamentarium gap** (L1, L5, and effectively L9): no agent acts on the axis, so
+   combination is provably futile;
+3. **genuine data gap** (19 cells): mechanism named, canine measurement owed.
+
+Only gate 3 matches the "data-gated" description applied earlier to all 140. That
+earlier framing was wrong and is withdrawn here.
+
+## Verification
+
+`PYTHONPATH=src pytest tests/test_onc_escape.py` → 86 passed.
+`ruff check src/canine_onc tests/test_onc_escape.py` → clean.
+Live verdict unchanged: 140 OPEN / 90 PARTIAL / 10 CLOSED.

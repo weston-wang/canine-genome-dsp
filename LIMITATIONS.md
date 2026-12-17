@@ -126,3 +126,31 @@ hypotheses with explicit evidence of what would confirm or falsify them. An
 escape-closure verdict of OPEN means the enumerated routes are not all closed
 with obtainable, bar-meeting evidence; a verdict of CLOSED is a decidable
 modelling statement, never a clinical claim of cure.
+
+## Open-route rigour: three gates, not one (report 025)
+
+An audit of the 140 OPEN escape cells found that an earlier framing in this
+program — that the OPEN set is uniformly "data-gated, not analysis-gated" — was an
+overstatement, and it is withdrawn. The honest decomposition is:
+
+1. **Identification debt — 121 of 140 cells.** The route's mechanism restates its
+   taxonomy category only ("the tumour rewires metabolism to survive"), naming no
+   gene, pathway, population or marker. L5 is 0-for-23. No closing experiment can be
+   designed and no therapy rationally matched until the escape is identified at
+   molecular resolution. This is analysis debt owed *here*, not a gap in the
+   veterinary literature. See `canine_onc.escape.specification_audit`
+   (`specification_debt()` returns the backlog). The classifier over-counts
+   SPECIFIED, so 121 is a lower bound.
+2. **Armamentarium gap — L1 and L5 (and effectively L9).** By union-closure over all
+   524,287 non-empty subsets of the 19-agent therapy catalogue, no combination can
+   act on the efflux or persister axes: the catalogue holds no efflux-pump inhibitor
+   and no persister-directed agent, and L9 is touched only indirectly by a COX
+   inhibitor (zero immunotherapeutics). No canine measurement would change this. See
+   `canine_onc.escape.combination_exhaustion`. NOTE: `THERAPY_CATALOG.json` is
+   lymphoma-scoped Phase 1, so ABSENT means absent *from the catalogue*, not from
+   veterinary oncology; widening the catalogue is the remedy.
+3. **Genuine data gap — 19 of 140 cells.** Mechanism named; a canine measurement of
+   the closing parameter is owed.
+
+Only gate 3 matches the earlier "data-gated" description. Neither audit module
+grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).

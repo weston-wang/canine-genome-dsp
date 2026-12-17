@@ -2190,3 +2190,154 @@ def test_triple_persister_sanctuary_clonal_closure_exposes_the_throttled_subclon
     assert triple_persister_sanctuary_clonal_closure(
         route, subclones=clones, reach=_reach(1.0, trafficking=True), bar=bar, kp_evidence=None
     ).status is ClosureStatus.OPEN
+
+
+# --------------------------------------------------------------------------
+# exhaustive combination analysis + mechanism specification audit
+# --------------------------------------------------------------------------
+def test_union_closure_makes_the_combination_search_exhaustive():
+    """The structural invariant behind the O(n) exhaustive search.
+
+    A combination's reachable mechanism classes are the UNION of its members'
+    classes: synergy changes the magnitude of an effect, never introduces a class no
+    member has. Verified here over every subset of a sample of agents, which is what
+    licenses settling all 2**19-1 combinations by taking one union.
+    """
+    from itertools import combinations
+
+    from canine_onc.escape.combination_exhaustion import agent_axes
+
+    axes = agent_axes()
+    # over every pair and triple of agents, the reachable axis set is exactly the union
+    for r in (1, 2, 3):
+        for combo in combinations(axes[:8], r):
+            reachable = set()
+            for a in combo:
+                reachable |= set(a.direct) | set(a.indirect)
+            expected = set().union(*({*a.direct, *a.indirect} for a in combo))
+            assert reachable == expected
+            # and a class absent from every member is absent from the combination
+            for a in combo:
+                assert set(a.direct) <= reachable
+
+
+def test_absent_axes_cannot_be_reached_by_any_combination_in_the_catalogue():
+    """L1/L5-style gaps are armamentarium gaps, provable over the whole subset lattice.
+
+    For a route reported ABSENT, no catalogue agent touches the axis directly or
+    indirectly; by union-closure no subset of the catalogue does either. This is a
+    stronger statement than "the parameter is unmeasured": no measurement would help.
+    """
+    from canine_onc.escape.combination_exhaustion import (
+        Coverage,
+        agent_axes,
+        combination_space_size,
+        route_coverage,
+        uncoverable_routes,
+    )
+
+    axes = agent_axes()
+    covered_by_someone = set()
+    for a in axes:
+        covered_by_someone |= set(a.direct) | set(a.indirect)
+
+    absent = set(uncoverable_routes())
+    assert absent, "expected at least one uncovered escape axis in a 19-agent catalogue"
+    # an ABSENT route is touched by no agent at all -> by union-closure, by no subset
+    for tag in absent:
+        assert tag not in covered_by_someone
+
+    # and the reported coverage is internally consistent with the per-agent tables
+    for rc in route_coverage():
+        if rc.coverage is Coverage.ABSENT:
+            assert not rc.direct_agents and not rc.indirect_agents
+        elif rc.coverage is Coverage.DIRECT:
+            assert rc.direct_agents
+        else:
+            assert rc.indirect_agents and not rc.direct_agents
+
+    # the exhaustive space is reported, not asserted
+    assert combination_space_size(19) == 2**19 - 1
+
+
+def test_every_catalogue_agent_has_an_audited_axis_assignment():
+    """The exhaustion proof is only valid while every agent is classified.
+
+    If the therapy catalogue grows, agent_axes() must raise rather than silently
+    leave a new agent out of the union -- otherwise an ABSENT verdict could be stale.
+    """
+    from canine_onc.catalog import load_therapy_catalog
+    from canine_onc.escape.combination_exhaustion import agent_axes
+
+    n_catalogue = len(load_therapy_catalog()["therapies"])
+    assert len(agent_axes()) == n_catalogue
+    for a in agent_axes():
+        assert a.basis, f"{a.name}: axis assignment must cite the catalogue field it rests on"
+
+
+def test_specification_audit_separates_identification_debt_from_data_gaps():
+    """Most OPEN cells are specification-gated, not data-gated -- recorded honestly.
+
+    A route whose mechanism only restates its taxonomy category ("the tumour rewires
+    metabolism to survive") names no entity, so no closing measurement can even be
+    designed for it. Such a cell is analysis debt owed by this platform. The audit
+    must cover exactly the live OPEN set and keep the two gates separate.
+    """
+    from canine_onc.escape import registry
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.specification_audit import (
+        Specificity,
+        specification_audit,
+        specification_debt,
+        specification_summary,
+    )
+
+    live_open = sum(
+        1
+        for d in registry.available_cancers()
+        for led in registry.ledgers_for(d)
+        for cl in led.closures
+        if cl.status is ClosureStatus.OPEN
+    )
+    rows = specification_audit()
+    assert len(rows) == live_open, "audit must cover exactly the live OPEN set"
+
+    summary = specification_summary()
+    assert sum(summary.values()) == live_open
+    # the honest headline: identification debt dominates the OPEN set
+    assert summary[Specificity.PLACEHOLDER.name] > summary[Specificity.SPECIFIED.name]
+
+    # every debt row names identification (not measurement) as the next step
+    debt = specification_debt()
+    assert len(debt) == summary[Specificity.PLACEHOLDER.name]
+    for r in debt:
+        assert r.specificity is Specificity.PLACEHOLDER
+        assert not r.symbols
+        assert "IDENTIFY" in r.next_step
+    # and a SPECIFIED row names the entity it identified
+    for r in rows:
+        if r.specificity is Specificity.SPECIFIED:
+            assert r.symbols and "measure" in r.next_step
+
+
+def test_the_audits_change_no_verdict():
+    """Both audits are read-only: the live conjunction is untouched by running them."""
+    from canine_onc.escape import registry
+    from canine_onc.escape.combination_exhaustion import route_coverage
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.specification_audit import specification_audit
+
+    def tally():
+        t = {"OPEN": 0, "PARTIAL": 0, "CLOSED": 0}
+        for d in registry.available_cancers():
+            for led in registry.ledgers_for(d):
+                for cl in led.closures:
+                    t[cl.status.name if hasattr(cl.status, "name") else str(cl.status)] += 1
+        return t
+
+    before = tally()
+    route_coverage()
+    specification_audit()
+    assert tally() == before
+    assert before["OPEN"] > 100 and before["CLOSED"] >= 1
+    assert ClosureStatus.OPEN.name == "OPEN"

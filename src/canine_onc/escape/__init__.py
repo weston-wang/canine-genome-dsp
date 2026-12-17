@@ -68,6 +68,16 @@ from canine_onc.escape.clonal_coverage import (
     population_rate,
     uncovered_subclones,
 )
+from canine_onc.escape.combination_exhaustion import (
+    AXIS_BY_ROUTE,
+    AgentAxis,
+    Coverage,
+    RouteCoverage,
+    agent_axes,
+    combination_space_size,
+    route_coverage,
+    uncoverable_routes,
+)
 from canine_onc.escape.coupled_escape import (
     PersisterSubclone,
     achievable_bypass_suppression,
@@ -181,6 +191,13 @@ from canine_onc.escape.sanctuary import (
     sanctuary_closure,
 )
 from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
+from canine_onc.escape.specification_audit import (
+    Specificity,
+    SpecificityRow,
+    specification_audit,
+    specification_debt,
+    specification_summary,
+)
 from canine_onc.escape.standard_audit import (
     audit_claims,
     failing,
@@ -349,4 +366,19 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "ESCAPE_REGISTRY",
     "available_cancers",
     "ledgers_for",
+    # exhaustive combination coverage (union-closure over the armamentarium)
+    "AXIS_BY_ROUTE",
+    "AgentAxis",
+    "Coverage",
+    "RouteCoverage",
+    "agent_axes",
+    "combination_space_size",
+    "route_coverage",
+    "uncoverable_routes",
+    # mechanism specification audit (identification debt vs data gaps)
+    "Specificity",
+    "SpecificityRow",
+    "specification_audit",
+    "specification_debt",
+    "specification_summary",
 ]
