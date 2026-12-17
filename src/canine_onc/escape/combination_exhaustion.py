@@ -143,6 +143,22 @@ _ASSIGNMENT: dict[str, tuple[tuple[str, ...], tuple[str, ...], str]] = {
     "vincristine": ((), ("L7",), "targets=TUBB: division-gated, so it cannot act on non-dividing persisters (L5)"),
     "prednisolone": ((), ("L4", "L7"), "targets=NR3C1: 'induces apoptosis in malignant lymphocytes' -- lowers the apoptotic threshold indirectly, not a BH3-mimetic"),
     "L-asparaginase": (("L10",), ("L7",), "targets=ASNS, drug_class='enzyme (asparagine depletion)': depletes a metabolic substrate -- directly on the metabolic axis"),
+    # --- 2026 immune / viral / cell-therapy modalities -------------------------------
+    # These are DIRECT on L9 only. They are deliberately NOT marked direct on L1, L4 or
+    # L5: those axes are "efflux-pump inhibition", "BH3-mimetic" and "persister-directed
+    # kill" respectively, and an antibody or T cell does none of those things. What it
+    # does is BYPASS those escape mechanisms -- its kill path never traverses them. A
+    # bypass is not axis coverage, and conflating the two would overstate the catalogue.
+    # See escape.robustness for the bypass argument and its contingency on L9.
+    "c4G12 (HFC-L1) anti-PD-L1": (("L9",), ("L7",), "targets=CD274, drug_class='immune checkpoint inhibitor': directly augments immune killing -- the L9 axis"),
+    "gilvetmab (anti-canine PD-1)": (("L9",), ("L7",), "targets=PDCD1, drug_class='immune checkpoint inhibitor': directly augments immune killing -- the L9 axis"),
+    # The only catalogue agent that is axis-directed at L6: MSC carriers are literally a
+    # trafficking effector, and systemic dosing put virus inside intracranial tumour
+    # tissue in 3/9 dogs (PMID:36600663), which is sanctuary delivery by measurement.
+    "dCelyvir (ICOCAV17 oncolytic adenovirus)": (("L6", "L9"), ("L7",), "drug_class='oncolytic virotherapy ... carried in autologous mesenchymal stem cells': a trafficking effector that reached intracranial tumour after systemic dosing, and liberates antigen to prime immunity"),
+    "caninized anti-CD20 mAb": (("L9",), ("L7",), "targets=MS4A1, drug_class='therapeutic antibody': kill via ADCC/CDC -- effector-mediated, the L9 axis"),
+    "Oncept (xenogeneic tyrosinase DNA vaccine)": (("L9",), (), "targets=TYR, drug_class='therapeutic cancer vaccine': primes anti-tyrosinase immunity -- the L9 axis; licensure is not efficacy"),
+    "anti-CD20 CAR-T (canine)": (("L9",), ("L7",), "targets=MS4A1, drug_class='adoptive cell therapy': the L9 axis, but the canine trial is a MEASURED NEGATIVE (no persistence, antigen-loss outgrowth, PMID:41376156)"),
     "lomustine": ((), ("L6", "L7"), "drug_class='nitrosourea': lipophilic and CNS-penetrant, so it reaches the CNS sanctuary; delivery, not a trafficking effector"),
     "chlorambucil": ((), ("L7",), "targets=DNA: genotype-independent cytotoxic"),
     "rabacfosadine": ((), ("L7",), "targets=DNA (PMEG prodrug): genotype-independent cytotoxic"),
@@ -297,8 +313,8 @@ MODALITIES_ABSENT_FROM_CATALOGUE: dict[str, str] = {
     "cytokine therapy": "not represented in the catalogue and not encoded in any program",
 }
 
-# Axes an immune effector reaches that no catalogue agent does, with the mechanistic
-# reason. Keyed by route tag.
+# Axes an immune effector BYPASSES (its kill path does not traverse them) -- note this
+# is NOT axis coverage: see the _ASSIGNMENT note. Keyed by route tag.
 IMMUNE_REACHABLE_AXES: dict[str, str] = {
     "L1": "not a P-glycoprotein substrate; efflux has nothing to act on",
     "L4": "granzyme B cleaves caspase-3/-7 downstream of MOMP, bypassing the "
@@ -318,8 +334,11 @@ def exhaustion_scope() -> str:
     n = len(agent_axes())
     return (
         f"Exhaustive over all {2**n - 1} non-empty subsets of the {n}-agent "
-        f"THERAPY_CATALOG, which contains no immunotherapy, oncolytic virus, cell therapy "
-        f"or therapeutic antibody. Coverage.ABSENT is catalogue-relative and must not be "
-        f"reported as 'no canine therapy reaches this axis': immune effectors reach "
-        f"{', '.join(sorted(IMMUNE_REACHABLE_AXES))}, coupled to L9."
+        f"THERAPY_CATALOG, which since 2026 includes immune checkpoint antibodies, a "
+        f"therapeutic vaccine, an oncolytic virotherapy and adoptive cells. L1 and L5 "
+        f"remain Coverage.ABSENT after those additions, and that is correct: their axes "
+        f"are efflux-pump inhibition and persister-directed kill, which an antibody or "
+        f"T cell does not perform. An immune effector BYPASSES those mechanisms (its "
+        f"kill path does not traverse them) rather than covering their axes -- a bypass "
+        f"contingent on L9, not a closure. See escape.immune_coupling."
     )

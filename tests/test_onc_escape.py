@@ -3112,9 +3112,12 @@ def test_the_exhaustion_proof_states_its_own_modality_limit() -> None:
     )
 
     scope = exhaustion_scope()
-    assert "524287" in scope
-    assert "no immunotherapy" in scope
-    assert "catalogue-relative" in scope
+    assert "33554431" in scope
+    assert "25-agent" in scope
+    # The catalogue now HOLDS immune agents, so the honest statement is no longer
+    # "contains no immunotherapy" but "bypass is not coverage".
+    assert "BYPASSES" in scope
+    assert "not a closure" in scope
 
     absent = modalities_absent_from_catalogue()
     for modality in ("immune checkpoint blockade", "oncolytic virus", "adoptive cell therapy"):
@@ -3124,3 +3127,92 @@ def test_the_exhaustion_proof_states_its_own_modality_limit() -> None:
     # effector does reach -- otherwise the gap claim would be idle.
     assert set(uncoverable_routes()) <= set(IMMUNE_REACHABLE_AXES)
     assert set(uncoverable_routes()) == {"L1", "L5"}
+
+
+def test_adding_immune_agents_covers_l9_and_l6_but_not_l1_or_l5() -> None:
+    """Bypass is not axis coverage, and the coverage map must keep saying so.
+
+    L1's axis is efflux-pump inhibition and L5's is persister-directed kill. An antibody
+    or T cell does neither -- it bypasses those mechanisms by not traversing them. So
+    after adding six immune/viral/cell-therapy agents, L1 and L5 must STILL report
+    ABSENT. What does change is L9 (now directly covered) and L6 (the MSC-carried
+    oncolytic virus is a trafficking effector that reached intracranial tumour).
+    """
+    from canine_onc.escape.combination_exhaustion import (
+        Coverage,
+        agent_axes,
+        route_coverage,
+        uncoverable_routes,
+    )
+
+    assert len(agent_axes()) == 25
+    cov = {rc.route_tag: rc for rc in route_coverage()}
+
+    assert cov["L9"].coverage is Coverage.DIRECT
+    assert len(cov["L9"].direct_agents) >= 5
+    assert cov["L6"].coverage is Coverage.DIRECT
+    assert any("dCelyvir" in a for a in cov["L6"].direct_agents)
+
+    # The honest part: the bypassable axes are still uncovered.
+    assert set(uncoverable_routes()) == {"L1", "L5"}
+
+
+def test_every_catalogue_agent_including_the_new_ones_has_an_audited_axis() -> None:
+    """A catalogue entry with no axis assignment would silently fall out of the proof."""
+    import json
+    import pathlib
+
+    from canine_onc.escape.combination_exhaustion import agent_axes
+
+    repo = pathlib.Path(__file__).resolve().parents[1]
+    catalog = json.loads((repo / "THERAPY_CATALOG.json").read_text())
+    names = {t["name"] for t in catalog["therapies"]}
+    assigned = {a.name for a in agent_axes()}
+    assert names == assigned, f"unassigned: {sorted(names - assigned)}"
+    for axis in agent_axes():
+        assert axis.basis, axis.name
+
+
+def test_immune_coupling_couples_routes_to_l9_and_closes_nothing() -> None:
+    """The analysis must report a coupling, never a closure, while L9 stays open.
+
+    Coupling to L9 only helps if L9 can be closed, and on canine evidence it cannot:
+    checkpoint ORRs are 10-14%, the anti-CD20 CAR-T did not persist, Oncept's benefit is
+    contested. So every examined cell must remain contingent and none may close.
+    """
+    from canine_onc.escape.immune_coupling import coupling_analysis, coupling_summary
+
+    summary = coupling_summary()
+    assert summary["cells_examined"] > 0
+    assert summary["couple_to_l9"] > 0
+    # The load-bearing assertion of this whole analysis.
+    assert summary["closed_by_this_analysis"] == 0
+
+    for row in coupling_analysis():
+        assert row.l9_status != "CLOSED", (row.cancer_key, row.route_tag)
+        if row.couples_to_l9:
+            assert row.would_close_if_l9_closed
+        # The bypass must be invariant in the route's unmeasured parameter, checked by
+        # an actual sweep rather than asserted.
+        assert row.bypass_is_parameter_free
+        assert row.bypass_mechanism
+
+
+def test_disease_specific_immune_corroboration_is_separated_from_mere_availability() -> None:
+    """An ORR in oral melanoma says nothing about insulinoma, and the code must agree."""
+    from canine_onc.escape.immune_coupling import ImmuneEvidence, immune_evidence_for
+
+    corroborated, note = immune_evidence_for("melanoma")
+    assert corroborated is ImmuneEvidence.DISEASE_CORROBORATED
+    assert "PMID:" in note
+
+    # Lymphoma is the refuted case: CAR-T was tested in dogs and failed to persist.
+    refuted, refuted_note = immune_evidence_for("lymphoma")
+    assert refuted is ImmuneEvidence.DISEASE_REFUTED
+    assert "did not persist" in refuted_note
+    assert "antigen-loss" in refuted_note
+
+    # A disease with no immune data must not inherit another disease's response rate.
+    plain, plain_note = immune_evidence_for("insulinoma")
+    assert plain is ImmuneEvidence.AGENT_OBTAINABLE
+    assert "no canine immune data in this disease" in plain_note

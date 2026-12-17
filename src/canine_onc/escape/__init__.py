@@ -139,6 +139,12 @@ from canine_onc.escape.identifiability import (
     required_observable,
     route_identifiability,
 )
+from canine_onc.escape.immune_coupling import (
+    CouplingRow,
+    ImmuneEvidence,
+    coupling_analysis,
+    coupling_summary,
+)
 from canine_onc.escape.immune_dynamics import (
     ImmuneControl,
     immune_closure,
@@ -414,6 +420,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "close_efflux_by_irrelevance",
     "ProgramComposition",
     "analyse_program",
+    "CouplingRow",
+    "ImmuneEvidence",
+    "coupling_analysis",
+    "coupling_summary",
     "RobustVerdict",
     "RobustnessResult",
     "robust_verdict",
