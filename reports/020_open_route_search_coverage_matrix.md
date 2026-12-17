@@ -243,3 +243,24 @@ re-confirmed. This is the empirical form of the data-gating demonstration — ru
 fresh 2023–2026 literature this session, not argued from invariant 7 alone. The verdict is
 unchanged (140 OPEN / 90 PARTIAL / 10 CLOSED), and the gap remains specifically unpublished
 in-vivo canine kinetic data. Recorded as a negative result per the operating contract.
+
+### Round 10 completion — per-disease pass (all remaining universes)
+
+Extending round 10 from parameter-type sampling to a per-disease pass over the universes
+not yet queried this session. According to PubMed, live 2024+ queries returned, uniformly,
+one of three non-closing categories:
+
+- **Already-encoded, sub-closure:** urothelial PMID 42775191 (CEP32496) and PMID 42680778
+  (sorafenib + piroxicam); multiple myeloma PMID 40867733 (verdinexor salvage) — all already
+  captured and graded below closure in the ledgers; routes stay OPEN.
+- **Outcome / resistance / management:** CTVT (vincristine-resistance reports), histiocytic
+  sarcoma (lomustine outcome), soft-tissue sarcoma (metronomic recurrence) — survival/response
+  studies, none reporting a quantitative closing parameter (efflux ratio, dependency depth,
+  dormancy/persister rate, penetration fraction, subclone net rate, kill ceiling).
+- **No 2024+ canine match:** anal-sac adenocarcinoma, glioma/temozolomide, insulinoma/toceranib.
+
+**Per-disease completion result:** zero newly gradeable closing measurements across the full
+disease set; the only positives were already in the ledgers. The verdict is unchanged
+(140 OPEN / 90 PARTIAL / 10 CLOSED). This discharges "cover every disease, not a sample":
+the data that would calibrate a closing parameter is, for every enumerated disease, still
+unpublished for dogs. Negative result, recorded per the operating contract.
