@@ -50,9 +50,34 @@ Each cell gets one of three states:
 - It changes **no verdict**: closure still happens only in a ledger on bar-meeting
   evidence. The calibration map cannot close anything; it documents the gap.
 
+## Decision-boundary accessors complete the model suite
+
+Eight of the ten route models already exposed the critical value their closing
+parameter must beat (`min_efflux_inhibition`, `min_dependence_for_closure`,
+`min_bypass_suppression`, `min_added_neutralisation`, `min_persister_kill`/
+`eradication_rate_cap`, `min_niche_disruption`, `min_checkpoint_relief`,
+`min_compensatory_inhibition`). The sanctuary (L6) and clonal-heterogeneity (L7)
+models did not — they decided closure without naming the boundary. This round
+closes that gap, derived from each model's existing arithmetic (no new biology):
+
+- **L6 `sanctuary.min_penetration(systemic_kill, bar)`** → critical delivered
+  fraction `phi = bar / systemic_kill`. `> 1` means no penetration-limited agent
+  suffices at that systemic kill and only a trafficking effector (`phi = 1` by
+  construction) can close the compartment.
+- **L7 `clonal_coverage.coverage_shortfall(subclones, bar)`** → `population_rate +
+  bar`, the extra per-day kill the *worst* subclone still needs. `> 0` = OPEN; the
+  majority's suppression depth is irrelevant (a margin on the named worst clone,
+  never odds — invariant 7).
+
+All ten models now answer "closes iff [parameter] beats [boundary]" in a uniform
+form. This sharpens every OPEN route from "parameter unknown" to a quantitative,
+falsifiable threshold, and still closes nothing on its own.
+
 ## Verification
 
-- `pytest tests/test_onc_escape.py` → 63 passed (2 new calibration tests: the
+- `pytest tests/test_onc_escape.py` → 65 passed (2 calibration tests + 2 boundary-
+  accessor tests for L6/L7; full suite 188 passed / 2 skipped). The 2 calibration
+  tests: the
   summary-honesty invariant — 0 CALIBRATED, >100 UNCALIBRATED — and the
   per-cell parameter-naming + BOUNDED-needs-a-source constructor guard).
 - `ruff check src/canine_onc tests/test_onc_escape.py` → clean.

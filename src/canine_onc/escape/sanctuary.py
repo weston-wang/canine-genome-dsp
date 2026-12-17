@@ -50,6 +50,7 @@ __all__ = [
     "SanctuaryReach",
     "access_shortfall",
     "delivered_kill",
+    "min_penetration",
     "sanctuary_closure",
 ]
 
@@ -96,6 +97,25 @@ def access_shortfall(systemic_kill_per_day: float, reach: SanctuaryReach, bar: G
     if delivered <= 0.0:
         return float("inf")
     return bar.rate_per_day / delivered
+
+
+def min_penetration(systemic_kill_per_day: float, bar: GrowthBar) -> float:
+    """Critical delivered-fraction ``phi`` the sanctuary needs to be closeable.
+
+    The decision boundary for L6, in the same form the other nine route models
+    expose their closing threshold: an effector with systemic kill
+    ``systemic_kill_per_day`` closes the compartment only if its penetration
+    ``phi`` reaches ``bar / systemic`` (so that ``phi * systemic >= bar``). Returns
+    that critical ``phi``; ``> 1`` means no achievable penetration suffices at this
+    systemic kill (the compartment is structurally OPEN to a penetration-limited
+    agent and needs a trafficking effector with ``phi = 1`` by construction).
+    ``inf`` if there is no systemic kill to deliver.
+    """
+    if systemic_kill_per_day < 0:
+        raise ValueError("systemic kill rate cannot be negative")
+    if systemic_kill_per_day == 0.0:
+        return float("inf")
+    return bar.rate_per_day / systemic_kill_per_day
 
 
 def sanctuary_closure(

@@ -1310,3 +1310,40 @@ def test_calibration_cells_name_the_missing_parameter_and_cite_bounds():
             closing_parameter="kp", unit="1/day",
             state=cal.CalibrationState.BOUNDED, note="n", source=None,
         )
+
+
+# --------------------------------------------------------------------------
+# decision-boundary accessors complete the suite across all ten route models
+# --------------------------------------------------------------------------
+def test_sanctuary_min_penetration_is_the_decision_boundary():
+    """L6 now names the critical delivered-fraction phi, like the other models."""
+    from canine_onc.escape.sanctuary import min_penetration
+
+    bar = GrowthBar(0.09, LYMPHOMA_GROWTH_BAR.basis)
+    # a systemic kill of 0.18/day needs phi >= 0.09/0.18 = 0.5 to meet the bar
+    assert min_penetration(0.18, bar) == pytest.approx(0.5)
+    # a weak systemic kill demands phi > 1 -> no penetration-limited agent suffices
+    assert min_penetration(0.05, bar) > 1.0
+    # no systemic kill to deliver -> no finite penetration closes it
+    assert min_penetration(0.0, bar) == float("inf")
+    with pytest.raises(ValueError):
+        min_penetration(-1.0, bar)
+
+
+def test_clonal_coverage_shortfall_is_the_decision_boundary():
+    """L7 now names the extra kill the worst subclone still needs; never odds."""
+    from canine_onc.escape.clonal_coverage import Subclone, coverage_shortfall
+
+    bar = GrowthBar(0.09, LYMPHOMA_GROWTH_BAR.basis)
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    basis = Claim("clone", "illustrative subclone rate", prov)
+    covered = Subclone("sensitive", 0.9, -0.5, basis)
+    # worst clone declines at only -0.04/day; bar is 0.09 -> shortfall 0.05/day OPEN
+    uncovered = Subclone("resistant", 0.1, -0.04, basis)
+    assert coverage_shortfall((covered, uncovered), bar) == pytest.approx(0.05)
+    # once the worst clone is driven past the bar the shortfall goes non-positive
+    now_covered = Subclone("resistant", 0.1, -0.20, basis)
+    assert coverage_shortfall((covered, now_covered), bar) <= 0.0
+    # the majority's depth is irrelevant: only the worst clone sets the shortfall
+    deeper_majority = Subclone("sensitive", 0.9, -5.0, basis)
+    assert coverage_shortfall((deeper_majority, uncovered), bar) == pytest.approx(0.05)

@@ -50,6 +50,7 @@ from canine_onc.escape.routes import ClosureStatus, EscapeRoute, RouteClosure
 __all__ = [
     "Subclone",
     "clonal_closure",
+    "coverage_shortfall",
     "population_rate",
     "uncovered_subclones",
 ]
@@ -90,6 +91,21 @@ def population_rate(subclones: tuple[Subclone, ...]) -> float:
 def uncovered_subclones(subclones: tuple[Subclone, ...], bar: GrowthBar) -> tuple[str, ...]:
     """Names of subclones not declining past the bar (``net_rate >= -bar``)."""
     return tuple(sc.name for sc in subclones if sc.net_rate >= -bar.rate_per_day)
+
+
+def coverage_shortfall(subclones: tuple[Subclone, ...], bar: GrowthBar) -> float:
+    """Extra per-day kill the worst-covered subclone still needs to be covered.
+
+    The decision boundary for L7, in the same form the other nine route models
+    expose their closing threshold. The route is covered only if the worst subclone
+    declines past the bar (``population_rate < -bar``), so the shortfall is
+    ``population_rate + bar``: ``> 0`` means that worst subclone is uncovered and a
+    covering combination must add at least this much kill *to that subclone*
+    (deeper suppression of the sensitive majority does nothing); ``<= 0`` means
+    every subclone is covered. Not a probability -- a margin on the named worst
+    clone (AGENTS.md invariant 7).
+    """
+    return population_rate(subclones) + bar.rate_per_day
 
 
 def clonal_closure(
