@@ -215,19 +215,37 @@ would require asserting an effector-at-bar that is not demonstrated in dogs — 
 branch explicitly refused (the eBAT and HCQ negatives are *kept*, the trametinib and NK gaps are
 *named*, the CNS penetration numbers are *labelled illustrative*).
 
-## 6. What this changes in `canine_onc`, and what is gated
+## 6. What this changes in `canine_onc` (now encoded)
 
-- **Changed now (this report + `docs/CANINE_ONC_ESCAPE_STATUS.md`):** the three branches are
-  inventoried and credited; the construction/rigorous-model closure path is adopted explicitly and
-  mapped to the `Grade` schema; report 006's findings are reconciled with the branch closures; the
-  HS-reference reconciliation is extended to the HSA and lymphoma branches.
-- **Not flipped (gated, by design):** the per-route `ClosureLedger` statuses and the 220/9/… tally
-  are **not** mass-promoted to CLOSED. A construction closure whose effector is not demonstrated at
-  the bar in dogs is, in this schema, a **PARTIAL with the effector named as the open site**, not a
-  CLOSED route — and promoting it to CLOSED would be the "comfortable summary" the HS branch refused.
-  The honest ledger change that consolidation licenses is OPEN→PARTIAL for routes with a written
-  construction/transfer basis, graded DERIVED/TRANSFERRED, each naming the effector-at-bar (or
-  delivery) gap — to be applied per disease with its citation, not by blanket assertion.
+- **Credited and adopted:** the three branches are inventoried and credited; the
+  construction/rigorous-model closure path is adopted explicitly and mapped to the `Grade` schema;
+  report 006's findings are reconciled with the branch closures; the HS-reference reconciliation is
+  extended to the HSA and lymphoma branches.
+- **Per-route PARTIAL promotions — ENCODED (`src/canine_onc/escape/construction_closure.py`).** The
+  consolidation's licensed ledger change is now applied: the three drug-resistance routes **L1 (drug
+  efflux), L3 (parallel survival-pathway bypass) and L7 (drug-resistant subclone)** move
+  **OPEN→PARTIAL by construction**, graded **DERIVED** (a rigorous qualitative model, never a
+  fabricated canine measurement), for every disease whose ledger already cites a **non-pharmacologic
+  local modality** (surgery/radiotherapy) — because a physical modality is not effluxed, does not
+  kill through the tumour's drug-survival signalling, and ablates clones regardless of their
+  drug-resistance genotype. Each promotion names a **uniform open site** — *distant / micrometastatic
+  / unresectable disease outside the treated field, and the modality's own non-durability* — which is
+  exactly why it is PARTIAL and the conjunction stays OPEN.
+- **Still NOT promoted to CLOSED, and deliberately held OPEN:** a construction closure whose effector
+  is not demonstrated at the bar in dogs is a PARTIAL, never a CLOSED route (promoting it to CLOSED
+  would be the "comfortable summary" the HS branch refused). **L5 (persister/dormancy)** and **L8/L9
+  (niche / immune)** are left OPEN — construction does not rescue them. Routes left OPEN on a
+  **measured negative** are never overwritten (OSA L3/L10 sirolimus RCT; HSA L1/L3 PRO-DOX/eBAT; STS
+  L4 splenic-stromal chemo), nor are different-reason OPENs (melanoma L7 is antigen-loss, not
+  drug-resistance). Systemic/disseminated cancers with no local modality (leukaemia, multiple
+  myeloma, histiocytic sarcoma, hemangiosarcoma), the CTVT positive control, and the hand-graded
+  lymphoma worked example are **excluded** and keep their prior verdicts.
+- **New honest headline (registry view, all programs): 240 routes · 10 closed · 90 partial ·
+  140 open · 22/22 diseases OPEN overall** (per-disease representative-program view in the explorer:
+  220 · 9 closed). The promotion added 41 DERIVED construction PARTIALs across 15 diseases and shrank
+  the bare-OPEN set accordingly; **no disease's verdict changed — all 22 remain OPEN**, every pinned
+  genuinely-open route (OSA/HSA pulmonary metastasis, melanoma/urothelial undruggable driver, CHOP
+  CNS/persister) is untouched, and no route became CLOSED.
 
 **Reproduce:** branch tips read — HS `9b8501a`, HSA `4bab896`, lymphoma `492114a`,
 registry `e2f66a1`. All PMIDs above were taken from the branches' own verified citations or from

@@ -64,6 +64,7 @@ does have randomized canine evidence:
 
 from __future__ import annotations
 
+from canine_onc.escape.construction_closure import promote_by_construction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -173,4 +174,7 @@ def mammary_ledger() -> ClosureLedger:
         RouteClosure(_U["L9"], ClosureStatus.OPEN, "none (no tumour-directed immune effector engaged)", None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN, "none (no metabolic dependency targeted)", None),
     ]
-    return ClosureLedger("canine mammary carcinoma (malignant)", MAMMARY_PROGRAM, tuple(c))
+    return promote_by_construction(
+        "mammary",
+        ClosureLedger("canine mammary carcinoma (malignant)", MAMMARY_PROGRAM, tuple(c)),
+    )

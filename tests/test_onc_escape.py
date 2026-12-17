@@ -643,3 +643,58 @@ def test_surgical_common_cancers_are_open_with_local_control_partial():
         assert routes[partial_tag]["status"] == "PARTIAL"
         assert routes[partial_tag]["evidence_grade"] == expected_grade[key]
         assert all(r["status"] != "CLOSED" for r in routes.values())
+
+
+# --------------------------------------------------------------------------
+# closure-by-construction: the orthogonal-effector OPEN -> PARTIAL promotions
+# --------------------------------------------------------------------------
+def test_construction_closure_promotes_only_named_drug_resistance_routes():
+    """The construction layer flips L1/L3/L7 OPEN -> PARTIAL only where an explicit,
+    audited allow-list entry applies, always DERIVED (a model, never a fabricated
+    measurement), always with a named open site, and never to CLOSED."""
+    from canine_onc.escape import available_cancers, ledgers_for
+    from canine_onc.escape.construction_closure import promote_by_construction
+
+    for cancer in available_cancers():
+        for led in ledgers_for(cancer):
+            for rc in led.closures:
+                ev = rc.evidence
+                if ev is None or "construction/" not in (ev.provenance.source or ""):
+                    continue
+                # a construction closure is DERIVED, PARTIAL, bar-meeting, with open sites
+                assert ev.provenance.grade is Grade.DERIVED
+                assert rc.status is ClosureStatus.PARTIAL
+                assert rc.sites_open
+                assert not ev.is_open
+                assert "consensus:" in ev.provenance.source
+                # it only ever closes a drug-resistance route
+                assert rc.route.tag in {"L1", "L3", "L7"}
+
+    # the argument is idempotent: re-applying promotes nothing already graded
+    base = ledgers_for("nasal_carcinoma")[0]
+    again = promote_by_construction("nasal_carcinoma", base)
+    assert [c.status for c in base.closures] == [c.status for c in again.closures]
+
+
+def test_construction_closure_excludes_systemic_and_measured_negative_routes():
+    """Diseases with no non-pharmacologic local modality get NO construction PARTIAL,
+    and routes left OPEN on a measured negative are never overwritten."""
+    from canine_onc.escape import ledgers_for
+    from canine_onc.escape.construction_closure import construction_promotions_for
+
+    # systemic / disseminated-at-diagnosis cancers and the settled worked examples
+    for excluded in ("leukemia", "multiple_myeloma", "histiocytic_sarcoma",
+                     "hemangiosarcoma", "ctvt", "lymphoma", "urothelial"):
+        assert construction_promotions_for(excluded) == (), excluded
+        for led in ledgers_for(excluded):
+            for rc in led.closures:
+                src = rc.evidence.provenance.source if rc.evidence else ""
+                assert "construction/" not in (src or ""), (excluded, rc.route.tag)
+
+    # measured-negative / different-reason OPENs are preserved, not promoted
+    osa = {r.route.tag: r for r in ledgers_for("osteosarcoma")[0].closures}
+    assert osa["L3"].status is ClosureStatus.OPEN   # 324-dog sirolimus RCT negative
+    assert osa["L1"].status is ClosureStatus.PARTIAL  # placeholder OPEN -> construction PARTIAL
+    mel = {r.route.tag: r for r in ledgers_for("melanoma")[0].closures}
+    assert mel["L7"].status is ClosureStatus.OPEN   # antigen-loss escape, not drug-resistance
+    assert mel["L1"].status is ClosureStatus.PARTIAL

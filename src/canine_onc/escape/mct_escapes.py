@@ -83,6 +83,7 @@ Latest-research check (2026, PubMed-verified):
 
 from __future__ import annotations
 
+from canine_onc.escape.construction_closure import promote_by_construction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -207,4 +208,7 @@ def mct_ledger() -> ClosureLedger:
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted)", None),
     ]
-    return ClosureLedger("canine cutaneous mast cell tumour", MCT_PROGRAM, tuple(c))
+    return promote_by_construction(
+        "mct",
+        ClosureLedger("canine cutaneous mast cell tumour", MCT_PROGRAM, tuple(c)),
+    )

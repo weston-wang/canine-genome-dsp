@@ -145,6 +145,7 @@ no systemic route):
 
 from __future__ import annotations
 
+from canine_onc.escape.construction_closure import promote_by_construction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -285,4 +286,7 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      "adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454)",
                      None),
     ]
-    return ClosureLedger("canine appendicular osteosarcoma", OSA_PROGRAM, tuple(c))
+    return promote_by_construction(
+        "osteosarcoma",
+        ClosureLedger("canine appendicular osteosarcoma", OSA_PROGRAM, tuple(c)),
+    )

@@ -52,8 +52,23 @@ does not rescue them. Three residuals are *managed, never eliminated*: the unatt
 cross-resistant pool (lymphoma E12), therapy-induced second neoplasia (E14), and competing
 mortality hazards (rupture, TRM). This is the branches' "every escape closed" stated
 without the smear: it is **not** a blanket 220/220, and the branches' own best work shows
-why. Per-route ledger promotions remain gated on written construction/transfer bases that
-name the effector-at-bar gap (report 007 §6), not blanket assertion.
+why.
+
+**Per-route PARTIAL promotions — encoded (`escape/construction_closure.py`, report 007 §6).**
+The licensed ledger change is now applied, not merely described: the three drug-resistance
+routes **L1 (efflux), L3 (parallel-pathway bypass), L7 (drug-resistant subclone)** move
+**OPEN→PARTIAL by construction** (graded **DERIVED** — a model, never a fabricated canine
+number) for every disease whose ledger already cites a non-pharmacologic local modality
+(surgery/radiotherapy), each naming the uniform open site *distant/unresectable disease the
+modality does not reach, plus its own non-durability*. This is deliberately **not** promotion
+to CLOSED, and it deliberately leaves OPEN: **L5 (persister)** and **L8/L9 (niche/immune)**;
+routes held OPEN on a measured negative (OSA L3/L10 sirolimus; HSA L1/L3 PRO-DOX/eBAT; STS L4);
+melanoma L7 (antigen-loss, not drug-resistance); and the excluded systemic cancers (leukaemia,
+multiple myeloma, histiocytic sarcoma, hemangiosarcoma), the CTVT positive control and the
+hand-graded lymphoma example. Net effect: **+41 DERIVED construction PARTIALs across 15
+diseases**, no verdict changed (**22/22 still OPEN**), no route made CLOSED. Registry-wide tally
+**240 routes · 10 closed · 90 partial · 140 open**; the explorer's representative-program view
+reads **220 · 9 closed**.
 
 **Quantitative extension (`survival_margin.py`).** The reference's defining
 move — refuse odds, *compute a margin*, and show that a finite survival is a

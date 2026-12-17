@@ -96,6 +96,7 @@ of injected tumours" (PMID 42274559) -- both preclinical/uncontrolled.
 
 from __future__ import annotations
 
+from canine_onc.escape.construction_closure import promote_by_construction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -205,4 +206,7 @@ def melanoma_ledger() -> ClosureLedger:
                      "viability and arrested the cell cycle in vitro, PMID 40373651, but this is "
                      "preclinical cell-line work untested in dogs)", None),
     ]
-    return ClosureLedger("canine oral malignant melanoma", MELANOMA_PROGRAM, tuple(c))
+    return promote_by_construction(
+        "melanoma",
+        ClosureLedger("canine oral malignant melanoma", MELANOMA_PROGRAM, tuple(c)),
+    )

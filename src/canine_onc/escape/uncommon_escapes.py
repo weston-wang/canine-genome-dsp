@@ -186,6 +186,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
+from canine_onc.escape.construction_closure import promote_by_construction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -662,7 +663,8 @@ def _oral_scc() -> ClosureLedger:
     )
 
 
-UNCOMMON_LEDGERS: dict[str, Callable[[], ClosureLedger]] = {
+# Raw (pre-construction) factories, one per uncommon-tier cancer.
+_RAW_UNCOMMON: dict[str, Callable[[], ClosureLedger]] = {
     "multiple_myeloma": _multiple_myeloma,
     "leukemia": _leukemia,
     "agasaca": _agasaca,
@@ -675,6 +677,24 @@ UNCOMMON_LEDGERS: dict[str, Callable[[], ClosureLedger]] = {
     "pheochromocytoma": _pheochromocytoma,
     "cns_tumour": _cns_glioma_meningioma,
     "oral_scc": _oral_scc,
+}
+
+
+def _with_construction(key: str, factory: Callable[[], ClosureLedger]) -> Callable[[], ClosureLedger]:
+    """Wrap a raw factory so its allow-listed drug-resistance routes (L1/L3/L7) are
+    promoted OPEN -> PARTIAL by the orthogonal-effector construction argument.
+
+    Diseases with no non-pharmacologic local modality (leukaemia, multiple myeloma)
+    are absent from the allow-list, so ``promote_by_construction`` returns them
+    unchanged -- they stay OPEN.
+    """
+    return lambda: promote_by_construction(key, factory())
+
+
+# Public map: each ledger carries its construction PARTIALs (single verdict,
+# whether reached via this map or via the registry).
+UNCOMMON_LEDGERS: dict[str, Callable[[], ClosureLedger]] = {
+    key: _with_construction(key, factory) for key, factory in _RAW_UNCOMMON.items()
 }
 
 

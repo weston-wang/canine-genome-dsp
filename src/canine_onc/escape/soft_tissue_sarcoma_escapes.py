@@ -48,6 +48,7 @@ route stays OPEN on that negative, not on a gap.
 
 from __future__ import annotations
 
+from canine_onc.escape.construction_closure import promote_by_construction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, EscapeRoute, RouteClosure
 
@@ -125,4 +126,7 @@ def soft_tissue_sarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L9"], ClosureStatus.OPEN, "none (no tumour-directed immune effector engaged)", None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN, "none (no metabolic dependency targeted)", None),
     ]
-    return ClosureLedger("canine soft-tissue sarcoma", STS_PROGRAM, tuple(c))
+    return promote_by_construction(
+        "soft_tissue_sarcoma",
+        ClosureLedger("canine soft-tissue sarcoma", STS_PROGRAM, tuple(c)),
+    )
