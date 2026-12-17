@@ -172,3 +172,22 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - Checkpoint relief `r` is **not measured in dogs**. Canine checkpoint monotherapy ORRs of
   10–20% are outcomes, not relief factors, and are not used to bound `r`.
 - **No canine combination data exists.** PMID:33005623 is a trial protocol with no results.
+
+## Personalized medicine (report 031)
+
+- **Claim scope is not expressible.** `escape.evidence.Provenance` has no scope field, so
+  every one of the 250 ledger cells reads `Grade.MEASURED` ("measured in the case under
+  analysis") as *the disease*, not *the dog*. `PatientScope` names the axis but is **not
+  threaded through `Provenance`** — the defect is documented, not repaired.
+- **Selection invariance.** Personalization chooses among catalogued agents; it adds none.
+  L1 (efflux) and L5 (persisters) stay `Coverage.ABSENT` regardless of how well the
+  five-cytotoxic ex vivo panel is selected from.
+- **Response is not durability.** Assay-guided rescue achieved a second complete remission
+  and the dog relapsed at 38 days and died (PMID:41929729). Personalization must not be
+  reported as a durability intervention.
+- **Use the test-set discrimination.** ROC-AUC > 0.65 (PMID:33025640); the ">0.95 overall"
+  figure includes training data and does not estimate out-of-sample performance.
+- The 0–85% admissible-sensitive-fraction bound is an **upper** bound on what the published
+  mean ± SD permits. It cannot establish that a venetoclax-sensitive B-cell subset exists,
+  and no route moves on it.
+- Adaptive therapy is **proposed**, not available: no canine literature was found.

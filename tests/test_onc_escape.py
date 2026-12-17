@@ -3328,3 +3328,91 @@ def test_the_response_derivation_refuses_impossible_inputs():
         net_on_therapy_rate(76.0, days=0.0)
     with pytest.raises(ValueError):
         days_to_clear(4.0, 0.01)  # a growing tumour never clears
+
+
+# --- personalized medicine ---------------------------------------------------------
+
+
+def test_personalization_enlarges_no_agent_set_so_axis_coverage_is_invariant():
+    """The ex vivo panel is five cytotoxics already catalogued: selection, not coverage."""
+    from canine_onc.catalog import load_therapy_catalog
+    from canine_onc.escape.combination_exhaustion import agent_axes
+    from canine_onc.escape.personalization import personalization_effect
+
+    therapies = load_therapy_catalog()["therapies"]
+    names = " ".join(t["name"].lower() for t in therapies)
+    for agent in ("doxorubicin", "vincristine", "cyclophosphamide", "lomustine", "rabacfosadine"):
+        assert agent in names, f"{agent} should already be catalogued"
+
+    effect = personalization_effect()
+    assert not effect.enlarges_agent_set
+    assert not effect.adds_mechanism_class
+    assert not effect.closes_any_route
+    # No member of the panel is an efflux inhibitor or a persister-directed agent.
+    assert len(agent_axes()) == len(therapies)
+
+
+def test_the_claim_scope_gap_is_asserted_and_will_flip_when_it_is_fixed():
+    """Provenance cannot say WHO a claim is about; this test documents that as a defect."""
+    from canine_onc.escape.personalization import (
+        PatientScope,
+        personalization_effect,
+        scope_is_expressible,
+    )
+
+    assert not scope_is_expressible(), (
+        "a scope field was added to Provenance -- update personalization.py and this test"
+    )
+    assert personalization_effect().changes_claim_scope
+    assert {s.name for s in PatientScope} == {"POPULATION", "STRATUM", "INDIVIDUAL"}
+
+
+def test_the_honest_discrimination_figure_is_the_test_set_one():
+    from canine_onc.escape.personalization import EX_VIVO_PLATFORM, personalization_effect
+
+    assert personalization_effect().selection_discrimination_auc == pytest.approx(0.65)
+    assert EX_VIVO_PLATFORM.n == 261
+    # The in-sample 0.95 must be named as not estimating out-of-sample discrimination.
+    assert "does not estimate out-of-sample" in EX_VIVO_PLATFORM.finding
+
+
+def test_personalization_is_recorded_as_improving_response_but_not_durability():
+    from canine_onc.escape.personalization import ASSAY_GUIDED_RESCUE, personalization_effect
+
+    assert "38 days" in ASSAY_GUIDED_RESCUE.finding
+    assert "complete remission" in ASSAY_GUIDED_RESCUE.finding
+    assert "died" in ASSAY_GUIDED_RESCUE.finding
+    assert "38 d" in personalization_effect().durability_counterexample
+
+
+def test_summary_statistics_cannot_settle_the_sensitive_subset_question():
+    """288 +/- 700 uM admits almost any answer; the bound is an UPPER bound only."""
+    from canine_onc.escape.personalization import admissible_sensitive_fraction
+
+    wide = admissible_sensitive_fraction(288.0, 700.0, 0.15)
+    assert wide == pytest.approx(0.855, abs=0.01)
+    # Positive control: a tight distribution admits almost no low-tail mass.
+    tight = admissible_sensitive_fraction(288.0, 5.0, 0.15)
+    assert tight < 0.01
+    # Monotone in the threshold, and bounded by 1.
+    assert admissible_sensitive_fraction(288.0, 700.0, 1.0) >= wide
+    assert admissible_sensitive_fraction(288.0, 700.0, 500.0) == pytest.approx(1.0)
+    for bad in ((0.0, 700.0, 1.0), (288.0, -1.0, 1.0), (288.0, 700.0, -1.0)):
+        with pytest.raises(ValueError):
+            admissible_sensitive_fraction(*bad)
+
+
+def test_the_sensitive_subset_bound_closes_nothing():
+    """Invariant 7: an under-determined population figure never promotes a route."""
+    from canine_onc.escape.personalization import personalization_effect
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+
+    assert not personalization_effect().closes_any_route
+    closed = sum(
+        1
+        for d in available_cancers()
+        for led in ledgers_for(d)
+        for cl in led.closures
+        if cl.status.name == "CLOSED"
+    )
+    assert closed == 23, "personalization must not have moved any verdict"

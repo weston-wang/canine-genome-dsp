@@ -480,3 +480,24 @@ Deciding measurement: net on-therapy rate under the combination in effector non-
 by serial MRI volume on the PMID:36600663 schedule — no new assay or endpoint.
 
 No canine combination data exists; PMID:33005623 is a protocol, not results.
+
+## Personalized medicine (report 031)
+
+**Status: nothing closed. Tally unchanged at 144 OPEN / 83 PARTIAL / 23 CLOSED.**
+
+Unlike the immunotherapy gap (report 029, a *coverage* gap), personalization adds no agent.
+The deployed canine platform's five-agent ex vivo panel — doxorubicin, vincristine,
+cyclophosphamide, lomustine, rabacfosadine (PMID:33025640, n=261) — is already catalogued in
+full.
+
+- **Selection invariance:** personalization is a selection operator on an existing agent set,
+  so axis coverage is invariant under it. L1 and L5 stay ABSENT.
+- **The real gap is scope:** `Provenance` has no scope field, so all 250 cells read "the case
+  under analysis" as the disease. `escape.personalization.PatientScope` names
+  POPULATION / STRATUM / INDIVIDUAL; a test asserts the gap and fails when it is fixed.
+- **Response ≠ durability:** assay-guided rescue gave a second complete remission, then
+  relapse at 38 days and death (PMID:41929729).
+- **Honest discrimination:** test-set ROC-AUC > 0.65, not the in-sample > 0.95.
+- **Summary statistics underdetermine personalization:** the venetoclax B-cell figure
+  288 ± 700 μM admits 0–85.5% of dogs being sensitive (distribution-free, Cauchy–Schwarz).
+  An upper bound only — it settles nothing, and closes nothing.
