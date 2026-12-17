@@ -70,9 +70,9 @@ diseases**, no verdict changed (**22/22 still OPEN**), no route made CLOSED. Reg
 **240 routes · 10 closed · 90 partial · 140 open**; the explorer's representative-program view
 reads **220 · 9 closed**.
 
-**Higher-fidelity route models (reports 008/009/014/015/016).** Six OPEN routes now carry a
-kinetic/threshold model that *derives* the governing condition and caps what any dose can
-achieve, each refusing to close on illustrative/in-vitro canine inputs:
+**Higher-fidelity route models (reports 008/009/014/015/016/017).** Seven OPEN routes now
+carry a kinetic/threshold model that *derives* the governing condition and caps what any dose
+can achieve, each refusing to close on illustrative/in-vitro canine inputs:
 
 - **L1 efflux/MDR** (`escape/efflux_kinetics.py`) — pump-vs-influx steady state; intracellular
   fraction `1/(1+ρ·P·(1-q))`, floored below the cytotoxic threshold at high MDR, minimum
@@ -89,14 +89,18 @@ achieve, each refusing to close on illustrative/in-vitro canine inputs:
 - **L7 heterogeneity** (`escape/clonal_coverage.py`) — a **boolean conjunction over subclones**
   (`population_rate = max_i r_i`, never a probability-of-resistance — invariant 7); covered only
   if every subclone declines past the bar; grounded in the ~4% BRAF-V595E clonality PMID 38659202.
+- **L9 immune** (`escape/immune_dynamics.py`) — saturating-kill ceiling `kmax·E/(E+E½)`; if the
+  immunosuppressive ceiling `kmax·(1+r)` is below growth no effector dose controls the tumour,
+  minimum microenvironment relief `r_min = (g+bar)/kmax − 1`; grounded in the modest canine
+  anti-PD-1 signal (gilvetmab ORR ~20%, PMID 42247661). Antigen-loss escape is the separate L7
+  conjunction.
 
-All six keep their routes OPEN under current canine evidence. The four unmodelled routes are
+All seven keep their routes OPEN under current canine evidence. The three unmodelled routes are
 unmodelled for a stated reason, not a gap: **L2** is a binary driver-availability question (is
 there an obtainable canine-corroborated agent — report 011), **L8** (niche/CAM-DR) is
-*isomorphic* to the persister two-state model (free vs niche-protected pool) and **L10**
-(metabolic) to the bypass compensatory-flux model (so a separate module would duplicate, not
-add), and **L9** (immune predator–prey with antigen-loss escape) admits a model but none is
-built here; each is handled at grade in its report.
+*isomorphic* to the persister two-state model (free vs niche-protected pool), and **L10**
+(metabolic) is isomorphic to the bypass compensatory-flux model (a separate module would
+duplicate, not add). Each is handled at grade in its report.
 
 **Quantitative extension (`survival_margin.py`).** The reference's defining
 move — refuse odds, *compute a margin*, and show that a finite survival is a

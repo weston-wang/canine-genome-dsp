@@ -186,7 +186,10 @@ def melanoma_ledger() -> ClosureLedger:
                      "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested); "
                      "gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis "
                      "(MEASURED melanoma ORR 20%, TTP 56 d); and ECT + IL-12/IL-2 gene electrotransfer "
-                     "adds a measured locoregional immune PFS benefit; all modest, non-durable -- not a closure",
+                     "adds a measured locoregional immune PFS benefit; all modest, non-durable -- not a closure. "
+                     "The saturating-ceiling model (canine_onc.escape.immune_dynamics) formalises why: the "
+                     "immunosuppressive ceiling kmax holds the modest ORR, so closure needs microenvironment "
+                     "relief r>=r_min, not more effector; antigen-loss escape is the separate L7 conjunction",
                      Claim("melanoma-immune-effectors",
                            "Three obtainable immune effectors act in canine oral melanoma: the xenogeneic "
                            "tyrosinase DNA vaccine (USDA-approved, survival benefit mixed/contested); "

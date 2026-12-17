@@ -1105,3 +1105,72 @@ def test_clonal_closure_is_a_conjunction_over_subclones_never_odds():
     assert rc1.evidence.provenance.grade is Grade.DERIVED
     rc2 = clonal_closure(route, covered, bar=bar, caveat_sites=("new-subclone-emergence",))
     assert rc2.status is ClosureStatus.PARTIAL
+
+
+# --------------------------------------------------------------------------
+# higher-fidelity immune evasion (L9): saturating-kill ceiling model
+# --------------------------------------------------------------------------
+def _immune(basis_grade=Grade.DERIVED, *, g=0.09, kmax=0.05, e_half=1.0):
+    from canine_onc.escape.immune_dynamics import ImmuneControl
+    prov = (Provenance(basis_grade, source="derivation:illustrative")
+            if basis_grade is Grade.DERIVED
+            else Provenance(basis_grade, source="placeholder:illustrative"))
+    return ImmuneControl(g=g, kmax=kmax, e_half=e_half,
+                         basis=Claim("imm", "illustrative immune ceiling", prov))
+
+
+def test_immune_kill_is_capped_by_the_microenvironmental_ceiling():
+    """The fidelity result: effector level cannot push kill past kmax*(1+relief); if that
+    ceiling is below growth, no dose controls the tumour."""
+    from canine_onc.escape.immune_dynamics import (
+        immune_kill_rate,
+        max_immune_kill,
+        min_checkpoint_relief,
+    )
+
+    ctrl = _immune(g=0.09, kmax=0.05, e_half=1.0)
+    bar = _bar(0.02)
+    # kill saturates below the ceiling and converges to kmax as E grows
+    assert immune_kill_rate(ctrl, 1.0, 0.0) == pytest.approx(0.05 * 0.5)
+    assert immune_kill_rate(ctrl, 1e6, 0.0) == pytest.approx(0.05, abs=1e-5)
+    assert max_immune_kill(ctrl, 0.0) == pytest.approx(0.05)
+    # need kmax*(1+r) >= g + bar = 0.11 -> r_min = 0.11/0.05 - 1 = 1.2
+    assert min_checkpoint_relief(ctrl, bar) == pytest.approx(0.11 / 0.05 - 1)
+    # kmax=0 (no achievable immune kill) -> infinite relief required
+    assert min_checkpoint_relief(_immune(kmax=0.0), bar) == float("inf")
+
+
+def test_immune_closure_refuses_uncalibrated_ceiling_or_unlifted_microenvironment():
+    from canine_onc.escape.immune_dynamics import immune_closure
+
+    route = EscapeRoute("L9", "immune", "immunosuppressive ceiling", "immune", "test")
+    bar = _bar(0.02)
+    relief_ev = Claim("r", "checkpoint/microenvironment relief",
+                      Provenance(Grade.TRANSFERRED, source="PMID:42247661",
+                                 transfer_direction="human->dog floor"))
+
+    # (a) ceiling not calibrated -> OPEN however high the effector/relief
+    illustrative = _immune(Grade.ASSUMED, kmax=0.05)
+    rc = immune_closure(route, illustrative, effector_level=1e6, relief=5.0,
+                        bar=bar, relief_evidence=relief_ev)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+
+    # (b) calibrated but no relief agent -> OPEN (ceiling below growth, cannot out-dose)
+    measured = _immune(Grade.DERIVED, g=0.09, kmax=0.05)
+    rc0 = immune_closure(route, measured, effector_level=1e6, relief=0.0,
+                         bar=bar, relief_evidence=None)
+    assert rc0.status is ClosureStatus.OPEN
+
+    # (c) calibrated + relief below r_min -> OPEN
+    rc_lo = immune_closure(route, measured, effector_level=1e6, relief=0.5,
+                           bar=bar, relief_evidence=relief_ev)
+    assert rc_lo.status is ClosureStatus.OPEN
+
+    # (d) calibrated + relief above r_min at saturating effector -> CLOSED (DERIVED)
+    rc1 = immune_closure(route, measured, effector_level=1e6, relief=2.0,
+                         bar=bar, relief_evidence=relief_ev)
+    assert rc1.status is ClosureStatus.CLOSED
+    assert rc1.evidence.provenance.grade is Grade.DERIVED
+    rc2 = immune_closure(route, measured, effector_level=1e6, relief=2.0,
+                         bar=bar, relief_evidence=relief_ev, caveat_sites=("antigen-loss-L7",))
+    assert rc2.status is ClosureStatus.PARTIAL

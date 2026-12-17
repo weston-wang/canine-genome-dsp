@@ -71,6 +71,13 @@ from canine_onc.escape.efflux_kinetics import (
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
+from canine_onc.escape.immune_dynamics import (
+    ImmuneControl,
+    immune_closure,
+    immune_kill_rate,
+    max_immune_kill,
+    min_checkpoint_relief,
+)
 from canine_onc.escape.lymphoma_escapes import (
     CANDIDATE_PROGRAM,
     CHOP_PROGRAM,
@@ -207,6 +214,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "population_rate",
     "uncovered_subclones",
     "clonal_closure",
+    # higher-fidelity saturating-ceiling immune model (L9)
+    "ImmuneControl",
+    "immune_kill_rate",
+    "max_immune_kill",
+    "min_checkpoint_relief",
+    "immune_closure",
     # survival-derived net-rate margins (ratio-only; finite MST => OPEN)
     "SurvivalArm",
     "SurvivalSuppression",
