@@ -1,4 +1,4 @@
-# 022 — Coupled escape models: L5×L6, L5×L7, L6×L9, L1×L3, L8×L4, L9×L7
+# 022 — Coupled escape models: L5×L6, L5×L7, L6×L9, L1×L3, L8×L4, L9×L7; triple L5×L6×L7
 
 Computational higher-fidelity upgrade. The ten route models each decide one escape
 mechanism in isolation; that is a real simplification, because two routes acting
@@ -152,16 +152,49 @@ shows a `kmax=0` subclone uncovered even at relief `100×`, the route OPEN namin
 closure only when every subclone retains the antigen with a sufficient ceiling and a
 bar-meeting relief is in hand.
 
+## Apex: triple persister × sanctuary × clonal (L5 × L6 × L7)
+
+The one three-way coupling with a distinct, clinically real mechanism the pairs miss:
+**subclonal minimal residual disease seeded in a pharmacological sanctuary** (CNS, marrow
+niche). Each subclone carries its own dormant persister compartment (`beta_i`, L5) and its
+own persister-directed kill `kp_i`, that kill is throttled to the sanctuary-delivered
+fraction `phi` (L6), and coverage is a conjunction over subclones (L7). So each subclone's
+achievable eradication cap is `beta_i + phi·kp_i`, and the population is dominated by the
+smallest:
+
+```
+population cap = min_i (beta_i + phi · kp_i)      closure needs it to beat the bar
+```
+
+**Why a triple earns its place (and why only this one).** The six pairwise couplings are not
+calibrated either; each earns its place by capturing a distinct named interaction with
+honesty guards and a monotonicity proof. By that same standard this triple qualifies: it is
+strictly harder than *every* constituent pair — vs L5×L7 (full delivery) `phi ≤ 1` throttles
+each `kp_i`; vs L5×L6 (one population) the `min` over subclones can only lower the cap; vs
+L6×L7 it adds the dormancy floor `beta_i` — and the degenerate limits recover the pairs
+exactly (`phi=1 → L5×L7`, a single subclone `→ L5×L6`), both asserted by test. The escape it
+exposes: a subclone that clears the bar **at full delivery** can reappear OPEN once the
+sanctuary throttles its persister agent (e.g. `0.02 + 0.20 = 0.22 > bar` but
+`0.02 + 0.25·0.20 = 0.07 < bar`) — a route no pair sees jointly. Other triples have no
+mechanism the pairs miss, so building them would be illustration, not fidelity; this is the
+terminus of the composition layer. `triple_persister_sanctuary_clonal_closure` is a boolean
+conjunction over named subclones (never odds, invariant 7) and abstains to OPEN on any
+illustrative subclone basis, unmeasured sanctuary reach, or absent `kp`.
+
 ## Verification
 
-- `pytest tests/test_onc_escape.py` → 75 passed (7 coupled-model tests: the L5×L6 cap is
+- `pytest tests/test_onc_escape.py` → 79 passed. Coupled-model tests: the L5×L6 cap is
   strictly below either single route and scales as `1/phi`; the closure refuses every
   unmeasured input; the L5×L7 worst-cap subclone is not the worst-proliferating one; the
   L6×L9 φ=1 advantage trades off against local immune suppression; the L1×L3 pump throttles
   the bypass inhibitor so high MDR forces near-complete efflux block; the L8×L4 CAM-DR
-  buffer exceeds the suspension buffer and a niche disruptor relaxes it; and the L9×L7
-  antigen-loss subclone defeats any checkpoint relief). Full suite 198 passed / 2 skipped.
+  buffer exceeds the suspension buffer and a niche disruptor relaxes it; the L9×L7
+  antigen-loss subclone defeats any checkpoint relief; the **triple L5×L6×L7** cap is below
+  every constituent pair (with the degenerate limits recovering the pairs) and its closure
+  exposes a subclone that only full delivery would hide. A swept **coupling-monotonicity
+  invariant** asserts across the whole layer that composition is never easier than either
+  parent. Full suite 202 passed / 2 skipped.
 - `ruff check src/canine_onc` → clean.
-- Live verdict unchanged: **140 OPEN / 90 PARTIAL / 10 CLOSED** — every coupling registers
-  no route and changes no verdict; each is an analysis primitive that makes closure
-  *harder*, never easier.
+- Live verdict unchanged: **140 OPEN / 90 PARTIAL / 10 CLOSED** — every coupling (pairs and
+  the triple) registers no route and changes no verdict; each is an analysis primitive that
+  makes closure *harder*, never easier.

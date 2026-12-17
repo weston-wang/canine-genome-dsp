@@ -82,8 +82,11 @@ from canine_onc.escape.coupled_escape import (
     min_neutralisation_in_niche,
     min_sanctuary_checkpoint_relief,
     min_sanctuary_persister_kill,
+    sanctuary_clonal_persister_cap,
+    triple_persister_sanctuary_clonal_closure,
     uncovered_antigen_subclones,
     uncovered_persister_subclones,
+    uncovered_sanctuary_persister_subclones,
 )
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
 from canine_onc.escape.driver_addiction import (
@@ -258,6 +261,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "ImmuneSubclone",
     "clonal_immune_closure",
     "uncovered_antigen_subclones",
+    # triple persister-sanctuary-clonal model (L5 x L6 x L7; never odds)
+    "sanctuary_clonal_persister_cap",
+    "triple_persister_sanctuary_clonal_closure",
+    "uncovered_sanctuary_persister_subclones",
     # higher-fidelity two-compartment sanctuary/distant-reservoir model (L6)
     "SanctuaryReach",
     "delivered_kill",

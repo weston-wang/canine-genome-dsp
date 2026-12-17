@@ -84,8 +84,12 @@ __all__ = [
     "min_neutralisation_in_niche",
     "min_sanctuary_checkpoint_relief",
     "min_sanctuary_persister_kill",
+    # triple persister-sanctuary-clonal model (L5 x L6 x L7; never odds)
+    "sanctuary_clonal_persister_cap",
+    "triple_persister_sanctuary_clonal_closure",
     "uncovered_antigen_subclones",
     "uncovered_persister_subclones",
+    "uncovered_sanctuary_persister_subclones",
 ]
 
 
@@ -748,4 +752,117 @@ def clonal_immune_closure(
                             derived, sites_open=caveat_sites)
     return RouteClosure(route, ClosureStatus.CLOSED,
                         f"every subclone immune-controlled (margin {margin:+.3f}/day)",
+                        derived)
+
+
+# ---------------------------------------------------------------------------
+# Triple: persister x sanctuary x clonal heterogeneity (L5 x L6 x L7)
+# ---------------------------------------------------------------------------
+# The apex of the composition layer, and the only three-way coupling with a distinct,
+# clinically real mechanism the pairs miss: subclonal minimal residual disease seeded in
+# a pharmacological sanctuary (CNS, marrow niche). Each subclone carries its own dormant
+# persister compartment (L5 beta_i), its own persister-directed kill (kp_i), and that kill
+# is throttled to the sanctuary-delivered fraction phi (L6). Coverage is a conjunction over
+# subclones (L7). So each subclone's achievable eradication cap is beta_i + phi*kp_i, and
+# the population is dominated by the SMALLEST such cap:
+#
+#     population cap = min_i (beta_i + phi * kp_i)      closure needs it to beat the bar
+#
+# This is strictly harder than every constituent pair: vs L5xL6 (one population) the min
+# over subclones can only lower the cap; vs L5xL7 (full delivery) phi<=1 throttles each
+# kp_i; vs L6xL7 it adds the dormancy floor beta_i. The degenerate limits recover the
+# pairs exactly: phi=1 -> L5xL7, a single subclone -> L5xL6.
+
+
+def sanctuary_clonal_persister_cap(
+    subclones: tuple[PersisterSubclone, ...], reach: SanctuaryReach
+) -> float:
+    """Population eradication cap of heterogeneous, partly-dormant MRD in a sanctuary
+    (per day): ``min_i(beta_i + phi * kp_i)``. The least-eradicable dormant subclone, with
+    its persister-directed kill throttled by the sanctuary-delivered fraction ``phi``, sets
+    the long-run decline. Never exceeds the full-delivery clonal-persister cap (``phi<=1``).
+    """
+    if not subclones:
+        raise ValueError("need at least one subclone")
+    return min(sc.beta + reach.phi * sc.kp for sc in subclones)
+
+
+def uncovered_sanctuary_persister_subclones(
+    subclones: tuple[PersisterSubclone, ...], reach: SanctuaryReach, bar: GrowthBar
+) -> tuple[str, ...]:
+    """Names of subclones whose sanctuary-throttled dormancy cap ``beta_i + phi*kp_i`` does
+    not clear the bar. A subclone covered at full delivery can reappear here once the
+    sanctuary throttles its persister agent -- the escape the pairs do not jointly see.
+    """
+    return tuple(
+        sc.name for sc in subclones if sc.beta + reach.phi * sc.kp <= bar.rate_per_day
+    )
+
+
+def triple_persister_sanctuary_clonal_closure(
+    route: EscapeRoute,
+    *,
+    subclones: tuple[PersisterSubclone, ...],
+    reach: SanctuaryReach,
+    bar: GrowthBar,
+    kp_evidence: Claim | None = None,
+    caveat_sites: tuple[str, ...] = (),
+) -> RouteClosure:
+    """Decide the triple L5xL6xL7 route (subclonal persister MRD in a sanctuary).
+
+    Never odds (invariant 7): a boolean conjunction over named subclones. OPEN unless every
+    subclone basis is bar-meeting, the sanctuary reach basis is bar-meeting, a bar-meeting
+    persister-directed ``kp`` is in hand, AND every subclone's sanctuary-throttled dormancy
+    cap ``beta_i + phi*kp_i`` beats the bar. Strictly harder than every constituent pair;
+    the uncovered subclones (which full delivery would have hidden) are reported by name.
+    """
+    if not subclones:
+        raise ValueError("need at least one subclone")
+    pop_cap = sanctuary_clonal_persister_cap(subclones, reach)
+    uncovered = uncovered_sanctuary_persister_subclones(subclones, reach, bar)
+    reach_kind = "trafficking effector" if reach.trafficking else f"penetration phi={reach.phi:.2f}"
+
+    open_reason: str | None = None
+    if any(not sc.basis_meets_bar for sc in subclones):
+        illustrative = tuple(sc.name for sc in subclones if not sc.basis_meets_bar)
+        open_reason = (f"subclone rates are not measured in dogs ({', '.join(illustrative)}); the "
+                       f"triple cap min_i(beta_i+phi*kp_i)={pop_cap:.3f}/day rests on an illustrative basis")
+    elif not reach.basis_meets_bar:
+        open_reason = (f"sanctuary reach ({reach_kind}) is not measured in dogs; each subclone's "
+                       f"persister kill is throttled to phi*kp_i on an illustrative basis")
+    elif kp_evidence is None or kp_evidence.is_open:
+        open_reason = ("no bar-meeting persister-directed agent (kp) is in hand; a cytotoxic cannot "
+                       "beat any subclone's dormancy ceiling in the sanctuary")
+    elif uncovered:
+        open_reason = (f"subclones not cleared past the bar {bar.rate_per_day:.3f}/day once the "
+                       f"sanctuary throttles their persister agent: {', '.join(uncovered)} "
+                       f"(worst cap {pop_cap:.3f}/day at {reach_kind})")
+
+    if open_reason is not None:
+        return RouteClosure(route, ClosureStatus.OPEN, f"none ({open_reason})", None)
+
+    margin = pop_cap - bar.rate_per_day
+    derived = Claim(
+        name=f"{route.tag}-triple-persister-sanctuary-clonal-margin",
+        statement=(
+            f"Triple L5xL6xL7 model: every subclone's sanctuary-throttled dormancy cap "
+            f"beta_i+phi*kp_i clears the bar; worst {pop_cap:.3f}/day vs {bar.rate_per_day:.3f}/day "
+            f"-> margin {margin:+.3f}/day over {len(subclones)} named subclones at {reach_kind}."
+        ),
+        provenance=Provenance(
+            Grade.DERIVED,
+            source=f"derivation:triple-persister-sanctuary-clonal+{kp_evidence.provenance.source}",
+            note="boolean conjunction over named subclones (never odds); composes dormancy, "
+                 "sanctuary penetration and heterogeneity at once -- strictly harder than any pair, "
+                 "and the uncovered subclone that full delivery would hide is the escape the pairs miss",
+        ),
+        tags=kp_evidence.tags,
+    )
+    if caveat_sites:
+        return RouteClosure(route, ClosureStatus.PARTIAL,
+                            f"every subclone's sanctuary-throttled cap clears the bar "
+                            f"(margin {margin:+.3f}/day); named sites remain",
+                            derived, sites_open=caveat_sites)
+    return RouteClosure(route, ClosureStatus.CLOSED,
+                        f"every subclone's sanctuary-throttled cap clears the bar (margin {margin:+.3f}/day)",
                         derived)

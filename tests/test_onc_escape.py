@@ -1914,3 +1914,89 @@ def test_open_route_revisit_ledger_covers_exactly_the_live_open_set():
         # quantity that constrains but does not determine the closing parameter; both cite it.
         assert "closing condition computed by" in r.missing_measurement.lower()
         assert len(r.missing_measurement) > len(r.boundary_accessor) + 20
+
+
+def test_triple_persister_sanctuary_clonal_is_stricter_than_every_constituent_pair():
+    """Apex coupling L5xL6xL7 (subclonal persister MRD in a sanctuary): the population cap
+    min_i(beta_i + phi*kp_i) is <= every constituent pair's cap, strictly below when the
+    sanctuary throttles (phi<1) and the pool is heterogeneous. Degenerate limits recover
+    the pairs: phi=1 -> clonal-persister; a single subclone -> persister-in-sanctuary.
+    """
+    from canine_onc.escape.coupled_escape import (
+        PersisterSubclone,
+        clonal_persister_cap,
+        coupled_eradication_cap,
+        sanctuary_clonal_persister_cap,
+    )
+
+    g = _claim(Grade.DERIVED)
+    # two subclones: 'a' clears fast at full delivery, 'b' is deeply dormant
+    a = PersisterSubclone("a", 0.7, beta=0.05, kp=0.40, basis=g)
+    b = PersisterSubclone("b", 0.3, beta=0.02, kp=0.20, basis=g)
+    clones = (a, b)
+    reach = _reach(0.25)  # penetration-limited sanctuary
+
+    triple = sanctuary_clonal_persister_cap(clones, reach)
+    # vs L5xL7 (full delivery, phi=1): triple throttles each kp -> strictly lower
+    full_clonal = clonal_persister_cap(clones)
+    assert triple < full_clonal
+    # vs L5xL6 (one population in the sanctuary): the min over subclones can only lower it
+    for sc in clones:
+        kin = _persister_kin(beta=sc.beta)
+        single_in_sanctuary = coupled_eradication_cap(kin, reach, sc.kp)
+        assert triple <= single_in_sanctuary + 1e-12
+    assert triple == pytest.approx(min(sc.beta + 0.25 * sc.kp for sc in clones))
+
+    # degenerate limit phi=1 recovers the full-delivery clonal-persister cap
+    assert sanctuary_clonal_persister_cap(clones, _reach(1.0)) == pytest.approx(full_clonal)
+    # degenerate limit single subclone recovers persister-in-sanctuary
+    kin_a = _persister_kin(beta=a.beta)
+    assert (sanctuary_clonal_persister_cap((a,), reach)
+            == pytest.approx(coupled_eradication_cap(kin_a, reach, a.kp)))
+
+
+def test_triple_persister_sanctuary_clonal_closure_exposes_the_throttled_subclone():
+    """The triple closure is a boolean conjunction over named subclones (never odds); a
+    subclone covered at full delivery can reappear OPEN once the sanctuary throttles its
+    persister agent, and every unmeasured input abstains to OPEN.
+    """
+    from canine_onc.escape.coupled_escape import (
+        PersisterSubclone,
+        triple_persister_sanctuary_clonal_closure,
+        uncovered_sanctuary_persister_subclones,
+    )
+
+    bar = _bar(0.09)
+    g = _claim(Grade.DERIVED)
+    route = EscapeRoute("L5xL6xL7", "persister-sanctuary-clonal", "MRD in sanctuary", "coupled", "test")
+    kp_ok = _claim(Grade.MEASURED, src="PMID:9")
+
+    # 'b' clears the bar at full delivery (0.02+0.20=0.22 > 0.09) but NOT once throttled to
+    # phi=0.25 (0.02 + 0.25*0.20 = 0.07 < 0.09): the escape the pairs do not jointly see.
+    a = PersisterSubclone("a", 0.7, beta=0.05, kp=0.40, basis=g)
+    b = PersisterSubclone("b", 0.3, beta=0.02, kp=0.20, basis=g)
+    clones = (a, b)
+    throttled = _reach(0.25)
+    assert "b" in uncovered_sanctuary_persister_subclones(clones, throttled, bar)
+    rc = triple_persister_sanctuary_clonal_closure(route, subclones=clones, reach=throttled,
+                                                   bar=bar, kp_evidence=kp_ok)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+    assert "b" in rc.closing_mechanism
+
+    # a trafficking effector (phi=1) recovers full delivery; now every subclone clears -> CLOSED
+    rc2 = triple_persister_sanctuary_clonal_closure(route, subclones=clones, reach=_reach(1.0, trafficking=True),
+                                                    bar=bar, kp_evidence=kp_ok)
+    assert rc2.status is ClosureStatus.CLOSED and rc2.evidence.provenance.grade is Grade.DERIVED
+
+    # honesty guards: illustrative subclone basis / unmeasured reach / absent kp each -> OPEN
+    illus = PersisterSubclone("c", 0.5, beta=0.05, kp=0.40,
+                              basis=_claim(Grade.ASSUMED, src="placeholder:illustrative"))
+    assert triple_persister_sanctuary_clonal_closure(
+        route, subclones=(illus,), reach=_reach(1.0, trafficking=True), bar=bar, kp_evidence=kp_ok
+    ).status is ClosureStatus.OPEN
+    assert triple_persister_sanctuary_clonal_closure(
+        route, subclones=clones, reach=_reach(1.0, grade=Grade.ASSUMED), bar=bar, kp_evidence=kp_ok
+    ).status is ClosureStatus.OPEN
+    assert triple_persister_sanctuary_clonal_closure(
+        route, subclones=clones, reach=_reach(1.0, trafficking=True), bar=bar, kp_evidence=None
+    ).status is ClosureStatus.OPEN
