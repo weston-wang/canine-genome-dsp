@@ -101,3 +101,51 @@ on construction/model/transfer grounds that this platform caps at PARTIAL, not L
 
 Until such data exist, L2 is reported OPEN. This is a decision-relevant negative
 result (the signature lesion is pharmacologically open in dogs), not a modelling gap.
+
+## 6. Adjacent routes searched this pass (L1 efflux, L4 apoptosis)
+
+To complete the "different-combination" angle, the 2026 canine literature was also
+searched for the two classic combination routes. According to PubMed:
+
+- **L1 (efflux/MDR), one new below-bar probe.** The specific MDR1 inhibitor
+  **tariquidar** reverses acquired doxorubicin-resistance in 6 canine bladder/prostate
+  cell-line sublines in vitro, with MDR1 over-expression the common driver — but 3/9
+  sublines kept non-MDR1 resistance and there is no in-dog corroboration (Packeiser
+  et al. 2023, *Int J Mol Sci*, [10.3390/ijms24098136](https://doi.org/10.3390/ijms24098136),
+  PMID 37175843). Wired onto urothelial L1 (both programs) as a named candidate
+  combination (MDR1-inhibitor + cytotoxic); **L1 stays OPEN** — in-vitro sublines, no
+  dog data, partial reversal.
+- **L4 (apoptosis), no new closer; a sharpened negative.** The only canine BH3-mimetic
+  dataset remains Jegatheeson et al. 2023, *J Vet Intern Med*
+  ([10.1111/jvim.16587](https://doi.org/10.1111/jvim.16587), PMID 36433867): neoplastic
+  canine **T**-cell lymphoma is venetoclax-sensitive in vitro (EC50 ~0.023 µM) but most
+  non-indolent **B**-cell cancers are resistant (EC50 ~288 µM), and BCL2 protein level
+  does not predict sensitivity. Since canine lymphoma is predominantly B-cell, this
+  does not close L4 for the main indication; it is already encoded as the leukemia-L4
+  below-bar probe and is not promoted.
+
+Net: the adjacent-route search yielded one in-vitro L1 candidate and no new L4 closer.
+Both are recorded at sub-closure grade; neither moves the conjunction.
+
+## 7. Campaign status (every route has had a drawing-board pass)
+
+With this report the "for each of the open route, back to the drawing board" campaign
+has covered all ten routes across the registry:
+
+| Route | Drawing-board treatment | Terminus |
+|---|---|---|
+| L1 efflux | construction PARTIAL (modality-orthogonal) + tariquidar in-vitro probe (§6) | PARTIAL / OPEN |
+| L2 driver | this report (urothelial sorafenib/CEP32496; HS trametinib) | OPEN (mechanistic) |
+| L3 bypass | construction PARTIAL; MAPK reactivation is the named open bypass | PARTIAL / OPEN |
+| L4 apoptosis | BH3-mimetic probe; no new closer (§6) | OPEN |
+| L5 persister | report 008 — two-state kinetic model, eradication cap β+kp | OPEN (quantified) |
+| L6 sanctuary | report 009 — two-compartment access model | OPEN (quantified) |
+| L7 heterogeneity | construction PARTIAL where modality-orthogonal | PARTIAL / OPEN |
+| L8/L9/L10 niche/immune/metabolic | report 010 — research pass + CB-839 candidate | OPEN |
+
+The honest terminus is OPEN for the load-bearing routes: every named candidate is
+graded sub-bar, two higher-fidelity models prove the openness structurally, and no
+2026 datum meets the eradication bar. Under the invariants (no fabrication, no sub-bar
+closure), "everything possible" has been done — the campaign converges on a faithful
+OPEN conjunction, not a forced closure.
+

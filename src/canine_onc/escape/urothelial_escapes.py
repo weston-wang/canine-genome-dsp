@@ -39,6 +39,12 @@ program (``urothelial_sorafenib_ledger``):
   and in xenograft, yet the authors state BRAF-inhibitor efficacy for UC with V595E
   "is limited" (Yamasaki et al. 2026, Can J Vet Res, PMID 42775191). The BRAF driver
   route (L2) therefore remains OPEN even with a BRAF inhibitor in hand.
+* The efflux route (L1) gains a NAMED but below-bar mechanistic probe: the specific
+  MDR1 inhibitor tariquidar reverses acquired doxorubicin-resistance in 6 canine
+  bladder/prostate cell-line sublines in vitro (MDR1 over-expression the common
+  driver), yet 3/9 sublines retained non-MDR1 resistance and there is no in-dog
+  corroboration (Packeiser et al. 2023, Int J Mol Sci, PMID 37175843). Recorded on L1
+  as a candidate combination (MDR1-inhibitor + cytotoxic); L1 stays OPEN.
 
 Combination re-examination of the LOCAL sanctuary route (L6 was OPEN; the standard
 medical program does not clear the locally-protected trigonal/obstructive
@@ -87,6 +93,7 @@ _SORAF = "PMID:42680778"  # Maeda 2026, Sci Rep, sorafenib+piroxicam, 43 dogs, O
 _CEP = "PMID:42775191"   # Yamasaki 2026, Can J Vet Res, CEP32496: BRAF-inhibitor efficacy "limited"
 _RT = "PMID:42216724"    # Gutti 2026, Vet Radiol Ultrasound, hypofractionated RT: 82% response, OS 565 d
 _TACE = "PMID:42216429"  # Jeon 2026, Vet Q, transarterial chemoembolization (29 dogs): PR 96.5%, vol -76%, MST 569 d
+_TARIQ = "PMID:37175843"  # Packeiser 2023, Int J Mol Sci, tariquidar (MDR1-i) reverses dox-resistance in vitro
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -131,7 +138,12 @@ def urothelial_ledger() -> ClosureLedger:
     """Escape closure of canine UC under the established medical standard. OPEN."""
     c = [
         RouteClosure(_U["L1"], ClosureStatus.OPEN,
-                     "none (vinblastine is a P-gp substrate; MDR not addressed)", None),
+                     "none at the clinical bar (vinblastine is a P-gp substrate; MDR not addressed). A "
+                     "named mechanistic probe stays below the bar: the specific MDR1 inhibitor tariquidar "
+                     "reverses acquired doxorubicin-resistance in 6 canine bladder/prostate cell-line "
+                     f"sublines in vitro (MDR1 over-expression the common driver; PMID {_TARIQ.split(':')[1]}), "
+                     "but 3/9 sublines retained non-MDR1 resistance and there is no in-dog corroboration",
+                     None),
         # BRAF: OPEN -- druggable driver, but no obtainable canine-corroborated inhibitor.
         # Human BRAF inhibitors are NOT a corroborated transfer, so the bar is not met.
         RouteClosure(_U["L2"], ClosureStatus.OPEN,
@@ -215,7 +227,9 @@ def urothelial_sorafenib_ledger() -> ClosureLedger:
     """
     c = [
         RouteClosure(_U["L1"], ClosureStatus.OPEN,
-                     "none (sorafenib/piroxicam do not address ABCB1 efflux of the cytotoxic arm)", None),
+                     "none at the clinical bar (sorafenib/piroxicam do not address ABCB1 efflux of the "
+                     "cytotoxic arm; the tariquidar in-vitro MDR1-reversal probe stays below the bar, "
+                     f"no in-dog corroboration; PMID {_TARIQ.split(':')[1]})", None),
         # BRAF driver: still OPEN. A BRAF inhibitor exists (CEP32496) and is active in
         # vitro, yet dedicated canine evidence calls BRAF-inhibitor efficacy "limited";
         # sorafenib's measured benefit is explicitly NOT BRAF-attributed.
