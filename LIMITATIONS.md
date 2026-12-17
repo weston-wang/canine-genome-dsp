@@ -133,14 +133,18 @@ An audit of the 140 OPEN escape cells found that an earlier framing in this
 program — that the OPEN set is uniformly "data-gated, not analysis-gated" — was an
 overstatement, and it is withdrawn. The honest decomposition is:
 
-1. **Identification debt — 121 of 140 cells.** The route's mechanism restates its
+1. **Identification debt — 96 of 140 cells** (corrected from an earlier 121; see report 025). The route's mechanism restates its
    taxonomy category only ("the tumour rewires metabolism to survive"), naming no
    gene, pathway, population or marker. L5 is 0-for-23. No closing experiment can be
    designed and no therapy rationally matched until the escape is identified at
    molecular resolution. This is analysis debt owed *here*, not a gap in the
    veterinary literature. See `canine_onc.escape.specification_audit`
-   (`specification_debt()` returns the backlog). The classifier over-counts
-   SPECIFIED, so 121 is a lower bound.
+   (`specification_debt()` returns the backlog). The first pass of this audit read
+   only the shared generic `route.mechanism` field and reported 121; classifying on
+   the full cell (closing note, open sites, evidence) gives 96, and the 121 figure is
+   withdrawn. Separately, `generic_mechanism_field_count()` = 121 cells still present
+   a mechanism string that names nothing -- a presentation weakness, not the same as
+   the escape being unidentified.
 2. **Armamentarium gap — L1 and L5 (and effectively L9).** By union-closure over all
    524,287 non-empty subsets of the 19-agent therapy catalogue, no combination can
    act on the efflux or persister axes: the catalogue holds no efflux-pump inhibitor

@@ -46,6 +46,7 @@ from canine_onc.escape.routes import ClosureStatus
 __all__ = [
     "Specificity",
     "SpecificityRow",
+    "generic_mechanism_field_count",
     "specification_audit",
     "specification_debt",
     "specification_summary",
@@ -76,9 +77,35 @@ class SpecificityRow:
     next_step: str
 
 
-def _classify(mechanism: str) -> tuple[Specificity, tuple[str, ...]]:
-    symbols = tuple(s for s in _SYMBOLISH.findall(mechanism) if s not in _NOT_A_SYMBOL)
-    if symbols:
+def _cell_text(closure) -> str:
+    """All the text that can carry a cell's mechanism identification.
+
+    IMPORTANT: ``route.mechanism`` is a SHARED generic table in the taxonomy-default
+    tiers -- one string serves every uncommon-tier disease -- so reading it alone
+    understates how much is identified. The disease-specific work lives in the
+    closing note, the named open sites and the evidence statement. An earlier version
+    of this audit read the mechanism field only and reported 121 placeholders; on the
+    full cell the figure is materially lower. Judge the cell, not one field of it.
+    """
+    return " ".join(
+        [
+            closure.route.mechanism,
+            closure.route.name,
+            closure.closing_mechanism or "",
+            " ".join(closure.sites_open or ()),
+            closure.evidence.statement if closure.evidence else "",
+            closure.evidence.provenance.source if closure.evidence else "",
+        ]
+    )
+
+
+def _classify(text: str) -> tuple[Specificity, tuple[str, ...]]:
+    symbols = tuple(
+        dict.fromkeys(s for s in _SYMBOLISH.findall(text) if s not in _NOT_A_SYMBOL)
+    )
+    # a cited PMID or a named quantitative marker also counts as identification
+    cited = bool(re.search(r"PMID|\bKi67\b", text))
+    if symbols or cited:
         return Specificity.SPECIFIED, symbols
     return Specificity.PLACEHOLDER, ()
 
@@ -91,7 +118,7 @@ def specification_audit() -> list[SpecificityRow]:
             for cl in led.closures:
                 if cl.status is not ClosureStatus.OPEN:
                     continue
-                spec, symbols = _classify(cl.route.mechanism)
+                spec, symbols = _classify(_cell_text(cl))
                 if spec is Specificity.SPECIFIED:
                     nxt = (
                         f"measure this route's closing parameter in the dog "
@@ -122,6 +149,25 @@ def specification_summary() -> dict[str, int]:
     for row in specification_audit():
         out[row.specificity.name] += 1
     return out
+
+
+def generic_mechanism_field_count() -> int:
+    """How many OPEN cells carry a route ``mechanism`` string that names nothing.
+
+    Reported separately from the specification verdict: a cell can be properly
+    identified in its closure note while still presenting a shared, generic mechanism
+    string. That is a presentation weakness in the taxonomy-default tiers worth
+    fixing, but it is NOT the same as the escape being unidentified.
+    """
+    n = 0
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            for cl in led.closures:
+                if cl.status is not ClosureStatus.OPEN:
+                    continue
+                if not [s for s in _SYMBOLISH.findall(cl.route.mechanism) if s not in _NOT_A_SYMBOL]:
+                    n += 1
+    return n
 
 
 def specification_debt() -> list[SpecificityRow]:

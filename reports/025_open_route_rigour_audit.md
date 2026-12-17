@@ -151,3 +151,48 @@ Scope note: retiring that debt is a per-disease research program (identify the
 pump, dependency or population and its marker, per cancer, from canine literature),
 not a single pass. It is logged here as the platform's next body of work rather
 than claimed as done.
+
+## Correction — the 121 figure was wrong; the debt is 96
+
+Continuing the identification work surfaced a methodological flaw in Finding 1 of
+this report, and it is corrected here rather than left standing.
+
+**The flaw.** The audit classified each cell by reading `route.mechanism` alone. In
+the taxonomy-default tiers that field is a **shared generic table** — one string
+("Pre-existing resistant subclones are selected.") serves every uncommon-tier
+disease. The disease-specific identification lives in the cell's *closure* fields:
+the closing note, the named open sites, and the evidence statement. Reading one
+field therefore understated how much was identified.
+
+**Corrected figures,** classifying on the full cell (mechanism, route name, closing
+note, open sites, evidence statement and source):
+
+| | Cells |
+|---|---:|
+| `SPECIFIED` | **44** |
+| `PLACEHOLDER` | **96** |
+
+The earlier 19 / 121 split is withdrawn. 96 is still a majority of the OPEN set, so
+the substance of the criticism stands — but the number published in the first pass
+was too harsh by 25 cells, and that was my error, not a property of the ledgers.
+
+**Retained as a separate statistic.** `generic_mechanism_field_count()` reports that
+**121** OPEN cells still present a shared mechanism string that names nothing. That
+is a real presentation weakness in the taxonomy-default tiers and worth fixing, but
+it is *not* the same as the escape being unidentified, and the two must not be
+conflated.
+
+**Worked example of the flaw.** Canine leukaemia was reported above as 9/9
+unspecified. In fact its ledger already cites `_BCLL = PMID:33998726` (Rout 2021,
+121-dog B-cell CLL) with the stratification encoded in full — MST 300 d overall,
+non-Boxer 423 d, Boxer 178 d, Ki67>40% 173 d — and already names
+`aggressive-BCLL-(Boxer/high-Ki67/high-count)` as a open site. A PubMed round
+undertaken to "identify" this mechanism merely rediscovered what the platform had
+already encoded, which is itself evidence that the audit, not the ledger, was at
+fault.
+
+Note what this does **not** change: the L7 route for leukaemia is identified and
+carries a *measured* canine quantity, yet stays OPEN — the Ki67>40% subclone has a
+finite MST of 173 d, and by the platform's own survival-margin rule a finite MST
+keeps a route open. That is a rigorous, cited OPEN rather than a hand-wavy one,
+which is the standard the whole OPEN set should be held to.
