@@ -209,3 +209,37 @@ not canine-tumor efficacy. Per-disease *re-modelling* is not represented here be
 requires disease-specific kinetic parameters that are not measured in dogs — fabricating
 them is forbidden (invariant 1). The honest terminus is the faithful OPEN conjunction,
 and the gap is specifically **in-vivo canine durability data that is not yet published**.
+
+## Round 10 — fresh live-database confirmation (negative result, first-class)
+
+Prompted to pursue *every* OPEN route, this round ran fresh live PubMed/bioRxiv
+queries (2023–2026) across the distinct closing-parameter *types*, not to re-list
+candidates but to test whether any newly indexed canine study reports a **quantitative
+closing parameter** at a bar-meeting value. According to PubMed, representative hits and
+their verdict against the bar:
+
+- **L1 efflux (osteosarcoma)** — PMID 39566701 ([DOI](https://doi.org/10.1016/j.ijpharm.2024.124970)):
+  canine OSA cell lines + P-gp modulation; qualitative "species-specific differences …
+  warrant further investigation"; no in-vivo efflux ratio ρ or pump level P. Supports the
+  already-mapped L1 candidate; calibrates no value. OPEN unchanged.
+- **L5 persister / MRD (lymphoma)** — PMID 42575081 ([DOI](https://doi.org/10.1016/j.rvsc.2026.106358)):
+  a CD20/CD3ε double-stain immunocytochemistry *diagnostic*; not MRD kinetics. Calibrates nothing.
+- **L9 immune (melanoma)** — PMID 39789732 ([DOI](https://doi.org/10.1111/vco.13039)):
+  PD-L1/PD-1/CTLA-4 ISH *expression* prevalence, **no association with disease-free interval
+  or survival**; expression ≠ immune-kill ceiling kmax. PMID 38893123
+  ([DOI](https://doi.org/10.3390/cancers16112003), review) states caninized checkpoint-antibody
+  efficacy "remains suboptimal, especially for canine oral melanoma." Both argue *for* OPEN.
+  PMID 39205202 ([DOI](https://doi.org/10.3390/v16081228)) is a **mouse** melanoma model
+  (invariant 2 bars mouse-for-dog substitution).
+- **L7 heterogeneity (osteosarcoma)** — canine OSA single-cell RNA-seq hits characterize
+  transcriptional clusters, not per-subclone *net growth rates* (the L7 closing parameter).
+  Bounds existence of heterogeneity; calibrates no r_i.
+- **L10 metabolism (osteosarcoma)** — PMID 38655687 ([DOI](https://doi.org/10.3390/ani14081216))
+  re-surfaced; it is **already** the OSA-L10 BOUNDED citation (FDG-PET flux readout bounds, but
+  does not measure, compensatory plasticity φ). No change.
+
+**Result:** zero newly gradeable closing measurements; two already-encoded BOUNDED cells
+re-confirmed. This is the empirical form of the data-gating demonstration — run against
+fresh 2023–2026 literature this session, not argued from invariant 7 alone. The verdict is
+unchanged (140 OPEN / 90 PARTIAL / 10 CLOSED), and the gap remains specifically unpublished
+in-vivo canine kinetic data. Recorded as a negative result per the operating contract.
