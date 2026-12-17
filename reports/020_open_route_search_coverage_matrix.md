@@ -69,6 +69,19 @@ pass, spanning every disease and the route-types L2/L4/L5/L6/L9/L10:
   zero; the one HSA hit (toceranib+propranolol+piroxicam, n=1 presumptive case,
   PMID 42319213) was already a module constant and is now also wired into the HSA L3
   route text (a code↔docstring consistency fix). Strong confirmation of saturation.
+- **Round 6** (remaining L6 metastasis + L2/L9 cells): gastric-HER2/KIT, MCT-visceral-
+  metastasis, STS-lung-metastasis, oral-SCC-nodal-metastasis, agasaca-immunotherapy,
+  glioma-checkpoint/oncolytic, urothelial-BRAF-inhibitor, insulinoma-PRRT. **No new
+  encodable finding** — 4/8 zero; urothelial-BRAF hits (42775191, 42680778) already
+  encoded; STS and oral-SCC hits are descriptive metastasis-*prognosis* studies (staging,
+  not therapy) that corroborate L6 staying OPEN without a closure mechanism. Second
+  consecutive zero-new round.
+
+**Coverage status after round 6:** every disease × OPEN route-type cell now has ≥1
+documented query (reports 013 + 019). Rounds 5–6 returned zero new encodable findings —
+only zeros, already-encoded papers, or descriptive/prognostic (non-therapy) hits. The
+"incomplete" objection is now answered by construction: the matrix is route-complete and
+disease-complete, and the marginal yield has gone to zero.
 
 ### Encodings (9 total — all graded sub-closure; no route changed status)
 
