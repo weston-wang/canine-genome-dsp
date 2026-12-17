@@ -403,6 +403,30 @@ branches (addressing the standing goal to *leverage work already done* and to
    PMID 17338159) and the survival-margin anchor (lomustine 106 d vs 30 d → 3.53×,
    OPEN). The abstention is the correct output, not a gap to fill with assumptions.
 
+5. **Deep per-disease OPEN-route sweep (report 019; 2025–2026, PubMed-verified).**
+   Where report 013 gave each disease one currency query, this sweep enumerated
+   each disease's OPEN routes and ran mechanism-specific queries against them.
+   L5 (persister/MRD) and L10 (metabolic) are OPEN in ~all 24 program-ledgers, so a
+   universal-route closure would move many diseases — none was found. Five findings
+   encoded, all graded **sub-closure** (no verdict changed): canine-lymphoma MRD
+   molecular-relapse lead-time 42–168 d (Kang 2026, PMID 42847792) + ctDNA/MRD review
+   (PMID 42794612) → L5 stays OPEN (detection, not eradication; now *bounds* the
+   persister model's falsification window); bendamustine CAR-T preconditioning
+   (Lenz 2026, PMID 42969556) → lymphoma L9 route text wired to match this list;
+   duvelisib (PI3Kγ) selective for the Akt-addicted canine-HS "Group A" subgroup
+   in vitro, IC50 287 nM (Sakuma 2026, PMID 42129963) → HS L2 gains a *different*
+   candidate beyond the trametinib MEK probe, L2/L3 stay OPEN; ¹⁸F-FDG PET/CT
+   glycolytic-flux readout in canine OSA (Martin 2024, PMID 38655687) → OSA L10
+   stays OPEN (imaging, not a metabolic agent); canine-mammary metabolic-
+   reprogramming candidates (Tamarindo 2023, PMID 37685021) → mammary L10 stays
+   OPEN. **Discarded on verification:** PMID 42320588 (vodobatinib) is a rat/human
+   ADME study using MDCK canine-kidney cells, not canine oncology — encoding it
+   would have been a misattribution. **Key finding:** the 2026 canine literature on
+   these routes is detection/monitoring, descriptive, or in-vitro/early-phase — not
+   bar-meeting eradication. The OPEN verdict is therefore current, not stale, and
+   the missing evidence is specifically *in-vivo canine durability* of persister-,
+   metabolic-, and driver-directed combinations.
+
 ## Tests and entry point
 
 - `tests/test_onc_escape.py` + `tests/test_onc_disease_explorer.py` (46 tests):

@@ -75,6 +75,7 @@ MAMMARY_PROGRAM = "mastectomy +/- ovariohysterectomy (surgical standard; chemo b
 _ACVIM = "consensus:ACVIM-mammary"
 _LAPAT = "PMID:43118148"  # Kim 2026, JVIM, lapatinib in metastatic canine mammary carcinoma (retrospective)
 _DDAVP = "PMID:21164169"  # Hermo 2011, JAAHA, RCT perioperative desmopressin: DFS P<0.001, OS P<0.01 (gr 2/3)
+_CMTMETAB = "PMID:37685021"  # Tamarindo 2023, Animals, review: canine mammary tumour metabolic reprogramming -- glutaminase/glycolytic-enzyme upregulation, FAO -- NAMED candidate vulnerabilities, no targeting agent tested in dogs
 _OHE_NMT = "PMID:23701181"  # Kristiansen 2013, JVIM, RCT n=84 benign: OHE cut new-tumour risk ~50% (HR 0.47, p=.022); survival NS
 _OHE_CA = "PMID:26687731"   # Kristiansen 2016, JVIM, RCT n=60 carcinoma: no overall benefit (HR 0.64 p=.18); subgroup high-E2 HR 0.22, grade-2 HR 0.26
 _DDAVP_CAT = "PMID:32619339"  # Wood 2021, Vet Comp Oncol, feline replication NEGATIVE (species caveat)
@@ -172,7 +173,12 @@ def mammary_ledger() -> ClosureLedger:
                      sites_open=("established-carcinoma-outside-the-high-E2/grade-2-subset",
                                  "high-grade-and-metastatic-disease")),
         RouteClosure(_U["L9"], ClosureStatus.OPEN, "none (no tumour-directed immune effector engaged)", None),
-        RouteClosure(_U["L10"], ClosureStatus.OPEN, "none (no metabolic dependency targeted)", None),
+        RouteClosure(_U["L10"], ClosureStatus.OPEN,
+                     "none (no metabolic dependency targeted). Candidate vulnerabilities are now catalogued for "
+                     "canine mammary carcinoma -- glutaminase and glycolytic-enzyme up-regulation and increased "
+                     f"fatty-acid oxidation (review, PMID {_CMTMETAB.split(':')[1]}) -- but these are NAMED targets "
+                     "with no canine-tested inhibitor, so the route stays OPEN (see canine_onc.escape.metabolic_dependency)",
+                     None),
     ]
     return promote_by_construction(
         "mammary",

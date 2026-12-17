@@ -164,6 +164,7 @@ _LOSTOC_CASE = "PMID:41772701"  # Kwak 2026, Ir Vet J, losartan+toceranib+carbop
 _SIRO = "PMID:33753454"    # LeBlanc 2021, Clin Cancer Res, 324-dog RCT adjuvant sirolimus: no DFI/OS benefit
 _VSV = "PMID:37965295"     # Makielski 2023, Mol Ther Oncolytics, neoadjuvant systemic VSV-IFNb-NIS: ~35% long-term tail
 _ELIAS = "PMID:32649801"   # Flesner 2020, JVIM, autologous vaccine + ACT + IL-2, 14 dogs: MST 415 d (single-arm vs historical)
+_FDGPET = "PMID:38655687"  # Martin 2024, Vet Radiol Ultrasound, serial 18F-FDG PET/CT in canine appendicular OSA: TLG/MTV drop ~99.8% after SBRT+carboplatin -- measured glycolytic-flux readout (monitoring, not a metabolic-targeting therapy)
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "P-glycoprotein / ABCB1 drug efflux",
@@ -283,7 +284,13 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      sites_open=("non-pre-immune-majority", "durable-metastatic-control")),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted; mTOR/metabolic inhibition with "
-                     "adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454)",
+                     "adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454). "
+                     "The glycolytic phenotype is now MEASURED in canine OSA -- serial 18F-FDG PET/CT "
+                     "quantifies total-lesion-glycolysis and metabolic-tumour-volume (both fell ~99.8% "
+                     f"after SBRT+carboplatin), PMID {_FDGPET.split(':')[1]} -- but that is a flux READOUT "
+                     "(imaging/monitoring), not an agent that closes a metabolic dependency, so L10 stays OPEN; "
+                     "see canine_onc.escape.metabolic_dependency for the primary-vs-compensatory-flux model this "
+                     "readout can calibrate",
                      None),
     ]
     return promote_by_construction(

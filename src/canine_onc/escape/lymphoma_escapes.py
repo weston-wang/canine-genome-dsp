@@ -84,6 +84,20 @@ _BH3 = "PMID:36433867"
 # progressors are not durably salvaged (Parker/Thamm 2024, JVIM) -- a measured negative
 # grounding the resistant-relapse tail (L7) rather than branch inference alone.
 _RESCUE = "PMID:38961691"
+# MRD / molecular-relapse DETECTION (not eradication) in canine lymphoma. ASO-PCR/NGS
+# detects molecular relapse 42-168 days before clinical manifestation (Kang 2026, J Vet
+# Sci review, PMID 42847792); a companion liquid-biopsy review (PMID 42794612) surveys
+# ctDNA/CTC/EV MRD assays across canine OSA/HSA/lymphoma/mammary/melanoma. These quantify
+# that the persister pool exists and is trackable -- they bound the L5 falsification window
+# -- but neither supplies an agent that ERADICATES the dormant pool, so L5 stays OPEN.
+_MRD = "PMID:42847792"
+_LIQBIOPSY = "PMID:42794612"
+# Bendamustine lymphodepletion as preconditioning for autologous canine CAR-T: prospective
+# dose-escalation pilot, 11 dogs with relapsed lymphoma, up to 90 mg/m2 well tolerated,
+# peripheral lymphodepletion (880 -> 310 cells/uL), IL-6 drop, short-term nodal response in
+# 8/11 (Lenz 2026, JVIM, PMID 42969556). The paper states canine CAR-T expansion/persistence
+# remains LIMITED; this is a preconditioning step, not a durable immune-effector closure.
+_CART_PRECOND = "PMID:42969556"
 
 CHOP_PROGRAM = "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)"
 CANDIDATE_PROGRAM = (
@@ -226,7 +240,12 @@ def chop_ledger() -> ClosureLedger:
             _U["L5"], ClosureStatus.OPEN,
             "none (division-gated cytotoxics miss the non-dividing pool; autophagy inhibition "
             "with hydroxychloroquine+doxorubicin was pharmacodynamically achieved in canine "
-            "lymphoma but did not improve PFI over doxorubicin, PMID 24991836)",
+            "lymphoma but did not improve PFI over doxorubicin, PMID 24991836). MRD monitoring "
+            f"now confirms the residual pool empirically -- ASO-PCR/NGS detects molecular relapse "
+            f"42-168 d before clinical disease (PMID {_MRD.split(':')[1]}; liquid-biopsy survey "
+            f"PMID {_LIQBIOPSY.split(':')[1]}) -- but detection is not eradication, so L5 stays OPEN. "
+            "See canine_onc.escape.persister for the two-state model whose eradication condition "
+            "(rate >= beta+kp) this 42-168 d window now bounds",
             None,
         ),
         # L6 CNS sanctuary: OPEN -- CHOP does not reliably penetrate the CNS.
@@ -262,7 +281,12 @@ def chop_ledger() -> ClosureLedger:
         # L9 immune: OPEN -- prednisolone is immunosuppressive; no immune effector engaged.
         RouteClosure(
             _U["L9"], ClosureStatus.OPEN,
-            "none (CHOP engages no tumour-directed immune effector; prednisolone is immunosuppressive)",
+            "none (CHOP engages no tumour-directed immune effector; prednisolone is immunosuppressive). "
+            "The rational immune-effector path -- autologous CAR-T on the human B-cell template -- has a "
+            f"real 2026 canine step: bendamustine lymphodepletion preconditioning (11 dogs, up to 90 mg/m2, "
+            f"880 -> 310 cells/uL, nodal response 8/11; PMID {_CART_PRECOND.split(':')[1]}), but that same "
+            "report states canine CAR-T expansion/persistence is still LIMITED, so the effector is not yet "
+            "a closure -- L9 stays OPEN",
             None,
         ),
         # L10 metabolic: OPEN for base CHOP (no asparaginase). L-asparaginase addition

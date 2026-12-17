@@ -41,6 +41,16 @@ cytotoxic but does not change the OPEN verdict:
   specific), and target engagement was NOT observed in day-0/day-7 biospecimens. The
   on-target agent for the HS driver therefore remains a named candidate whose
   anti-tumour efficacy and even pathway engagement are unproven in dogs.
+* Driver-target route (L2), a DIFFERENT combination from the drawing board --
+  PI3K arm: a high-throughput screen of 1824 compounds across 10 canine HS cell
+  lines found the PI3Kgamma inhibitor duvelisib selectively antiproliferative in
+  the Akt-addicted "Group A" molecular subgroup (median IC50 287 nM, with Akt
+  dephosphorylation and cell-cycle arrest) and minimally toxic to normal PBMCs,
+  while no compound was effective for "Group B" (Sakuma et al. 2026, Vet Comp
+  Oncol, PMID 42129963). This is in-vitro cell-line evidence only: it adds a
+  mechanistically-distinct candidate (and an in-vitro signal of an insensitive
+  bypass subgroup, L3) but supplies no in-vivo canine efficacy or durability, so
+  L2 and L3 stay OPEN.
 """
 
 from __future__ import annotations
@@ -56,6 +66,7 @@ _BRANCH = "branch:canine-hs-analysis-graft (HS escape-closure method reference; 
 _CCNU = "PMID:17338159"  # Skorupski 2007, JVIM, CCNU for canine HS: ORR 46%, MST 106 d
 _VNB = "PMID:40260858"  # Vigevani 2025, Vet Comp Oncol, vinorelbine rescue in HS: ORR 38.9%, mPFS 49 d
 _TRAM = "PMID:38889903"  # Takada 2024, Vet Comp Oncol, trametinib phase I (18 dogs): MTD/RP2D, no efficacy endpoint, no day-7 target engagement
+_DUV = "PMID:42129963"  # Sakuma 2026, Vet Comp Oncol, HTS of 1824 compounds on 10 canine HS lines: duvelisib (PI3Kgamma) selective for Akt-addicted "Group A" (median IC50 287 nM) -- in-vitro cell-line only
 
 ESCAPE_UNIVERSE: tuple[EscapeRoute, ...] = (
     EscapeRoute("L1", "ABCB1/ABCG2 drug efflux",
@@ -99,12 +110,21 @@ def histiocytic_sarcoma_ledger() -> ClosureLedger:
         RouteClosure(_U["L1"], ClosureStatus.OPEN,
                      "none (ABCB1/ABCG2 over-expression lowers exposure; MDR not addressed)", None),
         RouteClosure(_U["L2"], ClosureStatus.OPEN,
-                     "none: the on-target MEK inhibitor trametinib has only a phase-I canine dose/safety "
-                     f"result (PMID {_TRAM.split(':')[1]}) with no efficacy endpoint and no day-7 target "
-                     "engagement -- a named candidate, not a canine-corroborated closure of the MAPK/PI3K driver",
+                     "none: two on-target candidates for the MAPK/PI3K driver, neither a canine-corroborated "
+                     f"closure. (1) MEK arm -- trametinib has only a phase-I canine dose/safety result "
+                     f"(PMID {_TRAM.split(':')[1]}) with no efficacy endpoint and no day-7 target engagement. "
+                     f"(2) PI3K arm (a DIFFERENT COMBINATION, drawing-board) -- a 2026 high-throughput screen of "
+                     f"1824 compounds across 10 canine HS lines found the PI3Kgamma inhibitor duvelisib selective "
+                     f"for the Akt-addicted 'Group A' molecular subgroup (median IC50 287 nM, Akt dephosphorylation, "
+                     f"cell-cycle arrest) with minimal normal-cell toxicity (PMID {_DUV.split(':')[1]}). This is "
+                     "in-vitro cell-line data only (no in-vivo canine efficacy or durability), so the driver route "
+                     "stays OPEN; see canine_onc.escape.driver_addiction for the addiction-depth model the subgroup "
+                     "split illustrates",
                      None),
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
-                     "none (pathway reactivation / parallel bypass not closed with obtainable agents)", None),
+                     "none (pathway reactivation / parallel bypass not closed with obtainable agents; the duvelisib "
+                     f"screen showed the Group-B subgroup has NO effective compound at all, PMID {_DUV.split(':')[1]} "
+                     "-- an in-vitro signal that a bypass/insensitive compartment exists)", None),
         # Apoptosis: MEASURED PARTIAL -- two measured-but-modest cytotoxics, neither durable.
         RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
                      "lomustine (ORR 46%) and second-line vinorelbine (ORR 38.9%) clear the chemo-sensitive "
