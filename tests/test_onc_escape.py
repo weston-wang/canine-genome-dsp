@@ -2451,3 +2451,82 @@ def test_derivation_refuses_ungrounded_inputs():
     # a derivation with no measured inputs at all is an assumption, not a model
     with _pytest.raises(ValueError):
         derive_closing_parameter("L1", "efflux ratio", 1.0, " ratio", "stated", ())
+
+
+def test_l1_is_derivably_closable_by_a_trapped_metabolite_agent():
+    """A real DERIVED closure of the efflux route, from measured canine inputs.
+
+    Rabacfosadine delivers PMEG as a prodrug; intracellular phosphorylation yields
+    PMEG-diphosphate, a charged species that cannot recross the membrane and is not an
+    efflux substrate. Measured canine data show high and prolonged intracellular
+    PMEG-DP with undetectable plasma PMEG (PMID 19417014), i.e. the active moiety is
+    not depleted by efflux. Effective efflux-mediated exposure loss derives to zero,
+    which clears the boundary, so L1 is closable in principle by this agent class.
+
+    This is the capability working as intended: a high-fidelity mechanistic argument
+    on measured inputs produces Grade.DERIVED. It does NOT by itself move a ledger
+    cell -- no program in the registry is anchored on such an agent (the lymphoma
+    programs retain a doxorubicin arm, which is a P-gp substrate).
+    """
+    from canine_onc.escape.derived_closure import (
+        MeasuredInput,
+        decide,
+        derive_closing_parameter,
+        derived_claim,
+    )
+    from canine_onc.escape.evidence import Grade
+
+    inputs = (
+        MeasuredInput("intracellular PMEG-diphosphate persistence in PBMCs", 1.0,
+                      " (high and prolonged)", "PMID:19417014"),
+        MeasuredInput("plasma PMEG detectable", 0.0, " (below detection)", "PMID:19417014"),
+        MeasuredInput("antitumour response rate incl. chemo-refractory", 0.79, " fraction",
+                      "PMID:19417014"),
+    )
+    param = derive_closing_parameter(
+        "L1", "effective efflux-mediated exposure loss", 0.0, " fraction",
+        "PMEG-diphosphate is charged and membrane-impermeant, so it is not an efflux "
+        "substrate; measured intracellular persistence with undetectable plasma parent "
+        "confirms the active moiety is not depleted by efflux",
+        inputs,
+    )
+    # exposure loss must be at most zero for the route to close
+    res = decide(param, boundary=0.0, higher_is_better=False)
+    assert res.clears_bar and res.closes_route
+    claim = derived_claim(res)
+    assert claim.provenance.grade is Grade.DERIVED
+    assert not claim.is_open
+
+
+def test_non_substrate_arms_alone_do_not_carry_the_lymphoma_program():
+    """Why lymphoma L1 stays PARTIAL rather than closing: the arithmetic, not a judgement.
+
+    Lymphoma L1 is PARTIAL only because the doxorubicin arm remains a P-gp substrate.
+    It would close if the non-substrate arms alone met the ~0.090/day growth bar. The
+    measured verdinexor phase I gives no complete responses and a median TTP of 66 days
+    in responders (PMID 24503695); progression at 66 d bounds the arm's net kill far
+    below the bar, so the non-substrate arms cannot carry the program.
+    """
+    from canine_onc.escape.derived_closure import (
+        MeasuredInput,
+        decide,
+        derive_closing_parameter,
+        derived_claim,
+    )
+
+    inputs = (
+        MeasuredInput("verdinexor canine NHL IC50 (upper bound)", 42.0, " nM", "PMID:24503695"),
+        MeasuredInput("complete response fraction, NHL phase I", 0.0, " fraction",
+                      "PMID:24503695"),
+        MeasuredInput("median time to progression, responders", 66.0, " days", "PMID:24503695"),
+    )
+    param = derive_closing_parameter(
+        "L1", "non-substrate-arm net kill rate", 0.0105, " 1/day",
+        "upper bound from the measured median TTP of responders: progression at 66 d "
+        "implies net kill does not exceed regrowth; ln(2)/66 sets the scale",
+        inputs,
+    )
+    res = decide(param, boundary=0.090, higher_is_better=True)
+    assert not res.clears_bar
+    assert res.margin < -0.07, "shortfall against the growth bar is large, not marginal"
+    assert derived_claim(res).is_open

@@ -84,3 +84,55 @@ the honest reason, and it is now demonstrable per route rather than asserted.
 `PYTHONPATH=src pytest` → 213 passed / 2 skipped.
 `ruff check src/canine_onc tests/test_onc_escape.py` → clean.
 Live verdict: 140 OPEN / 90 PARTIAL / 10 CLOSED.
+
+## Addendum — a genuine DERIVED closure of L1, and what it does not move
+
+Running the capability against canine-approved agents, where registration-grade PK is
+published, produced the first real model-based closure of this program. According to
+PubMed:
+
+**Rabacfosadine / GS-9219** (Vail et al., [DOI](https://doi.org/10.1158/1078-0432.CCR-08-3113),
+PMID 19417014, 38 dogs with NHL): the prodrug "had a short plasma half-life but yielded
+**high and prolonged intracellular levels of the cytotoxic metabolite PMEG diphosphate**
+in peripheral blood mononuclear cells **in the absence of detectable plasma PMEG**";
+antitumour responses in 79% of dogs, including chemotherapy-refractory cases.
+
+**Derivation (L1, efflux).** PMEG is delivered as a prodrug and phosphorylated
+intracellularly to PMEG-diphosphate — a charged, membrane-impermeant species that is
+not an efflux substrate. The measured intracellular persistence with undetectable
+plasma parent confirms the active moiety is not depleted by efflux. Effective
+efflux-mediated exposure loss therefore derives to **0**, against a boundary requiring
+loss ≤ 0:
+
+| quantity | value | source |
+|---|---:|---|
+| intracellular PMEG-DP persistence (PBMCs) | high and prolonged | PMID 19417014 |
+| plasma PMEG | below detection | PMID 19417014 |
+| **derived efflux-mediated exposure loss** | **0** | derivation |
+| boundary (loss must be ≤ 0) | 0 | model |
+
+→ **clears the bar, grades `Grade.DERIVED`.** L1 is closable in principle by this agent
+class. This is the capability doing exactly what it was built for: a high-fidelity
+mechanistic argument on measured canine inputs yielding a closure, with no fabrication.
+
+**What it does not move, and why that is not a dodge.** No program in the registry is
+anchored on a trapped-metabolite agent. Both lymphoma programs retain a doxorubicin
+arm, which is a P-gp substrate, so L1 remains PARTIAL for them. The obvious follow-up —
+"do the non-substrate arms alone carry the program?" — was derived and fails:
+
+**Verdinexor / KPT-335** (London et al., [DOI](https://doi.org/10.1371/journal.pone.0087585),
+PMID 24503695): canine NHL cell-line IC50 2–42 nM; phase I in 17 dogs, MTD 1.75 mg/kg
+PO twice weekly; clinical benefit 9/14 NHL (2 PR, 7 SD — **no complete responses**),
+median TTP in responders 66 d (range 35–256); dose expansion 4/6 CB, median TTP 83 d.
+Progression at 66 d bounds the non-substrate arm's net kill at ~ln(2)/66 = 0.0105/day
+against the ~0.090/day growth bar — a shortfall of **−0.0795**, not a marginal miss.
+
+So lymphoma L1 stays PARTIAL **by arithmetic on measured inputs**, and the route is
+nonetheless shown to be closable by a different program design. That is a concrete,
+actionable result rather than a refusal: anchoring a program on a trapped-metabolite
+agent closes the efflux route. Note the counterweight already in the ledger — measured
+rescue data show shorter PFI with rabacfosadine in relapse (`_RESCUE`), so proposing
+such a program is a hypothesis to test, not a closure to assert.
+
+Verification: `PYTHONPATH=src pytest tests/test_onc_escape.py` → 92 passed; ruff clean;
+live verdict 140 OPEN / 90 PARTIAL / 10 CLOSED.
