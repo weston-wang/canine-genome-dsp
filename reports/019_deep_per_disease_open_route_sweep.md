@@ -138,6 +138,32 @@ identification and anecdote**, never bar-meeting durability — so every route s
 OPEN, and two "canine" hits (vodobatinib, CRYSTAL) were correctly rejected as not
 canine-oncology efficacy.
 
+## Round 3 — route-specific cells (L9/L10/L6) across the uncommon diseases
+
+A further ~11 mechanism-specific queries targeted the specific OPEN route-types the
+prior rounds had not individually probed (immune L9, metabolic L10, sanctuary L6) in
+hepatocellular, gastric/intestinal, insulinoma, pheochromocytoma, melanoma, multiple
+myeloma, CNS/glioma, soft-tissue sarcoma and urothelial. **Result: almost entirely
+negative** — 0 hits for insulinoma-everolimus, pheochromocytoma-toceranib/MIBG,
+multiple-myeloma-daratumumab, glioma-convection-enhanced-delivery, cancer-lactate/MCT1,
+STS-eribulin, and urothelial-metabolic. This is a strong first-class negative: for the
+uncommon diseases' metabolic/immune/sanctuary routes there is no new closure- or
+sub-closure-grade canine literature in 2022–2026.
+
+One encodable find:
+
+- **Hepatocellular L2/L9 — ENCODED (grounded-OPEN).** Dan et al., *Front Vet Sci*
+  2026 ([DOI](https://doi.org/10.3389/fvets.2026.1942682), PMID 42904074): a single
+  unresectable-HCC case combined genomics-guided **olaparib (PARP) + cytoreductive
+  surgery + canine IL-15**, reaching 10-month stability with a serum-AFP drop, then
+  recurrence on cIL-15 withdrawal (died 20 mo). A named, genomics-guided candidate
+  *combination* for the HCC driver (L2) and immune (L9) routes; n=1 and non-durable →
+  both stay OPEN.
+
+- **DISCARDED on verification:** PMID 40165710 — a Roux-en-Y upper-GI/biliary
+  *reconstruction* case series (obstruction palliation), not a cancer-therapy or
+  escape-route result.
+
 ## Verification
 
 - Closure counts unchanged pre/post edit (lymphoma-CHOP 7 OPEN/2 PARTIAL/1 CLOSED;

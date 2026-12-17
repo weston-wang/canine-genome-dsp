@@ -432,7 +432,13 @@ branches (addressing the standing goal to *leverage work already done* and to
    (recurrent SDC4::NRG1 fusions converging on HER2, PTEN-axis disruptions; Sakthikumar
    2026, PMID 41914575), genomic target ID only, route stays OPEN. A second "canine"
    hit was discarded on verification: PMID 42096576 (Science STING "CRYSTAL") used dogs
-   only as a safety species, not canine-tumor efficacy.
+   only as a safety species, not canine-tumor efficacy. **Round 3** probed the specific
+   L9/L10/L6 cells across the uncommon diseases and returned almost entirely negatives
+   (a strong first-class negative: no new metabolic/immune/sanctuary closure-grade canine
+   literature for them). One grounded-OPEN encoding — hepatocellular L2/L9 names a
+   genomics-guided multimodal candidate (olaparib + cytoreductive surgery + canine IL-15;
+   n=1, non-durable; Dan 2026, PMID 42904074), both routes stay OPEN; one discard
+   (PMID 40165710, a Roux-en-Y reconstruction series, not a cancer therapy).
 
 ## Tests and entry point
 

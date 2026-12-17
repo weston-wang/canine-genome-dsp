@@ -184,7 +184,13 @@ Data-sparse cancers checked with NO route change (the honest negative of the swe
   the 2023-2026 window returned confirmatory surgical/chemotherapy series consistent
   with the existing consensus/measured grades, with no new bar-meeting mechanism that
   would upgrade or close an additional route. Their ledgers are unchanged; HCC retains
-  its lobectomy local-recurrence CLOSURE.
+  its lobectomy local-recurrence CLOSURE. A 2026 deep-sweep addition for HCC names a
+  genomics-guided multimodal candidate without changing any status: a single
+  unresectable-HCC case combined the PARP inhibitor olaparib with cytoreductive surgery
+  and canine IL-15, giving 10-month stability and a serum-AFP drop before recurring on
+  cIL-15 withdrawal (died 20 mo; Dan et al. 2026, Front Vet Sci, PMID 42904074). This
+  is encoded as a NAMED candidate at the driver (L2) and immune (L9) routes, explicitly
+  n=1 and non-durable, so both stay OPEN.
 """
 
 from __future__ import annotations
@@ -283,6 +289,7 @@ _VEN = "PMID:36433867"     # Jegatheeson 2023 -- BH3 mimetics (venetoclax/navito
 _MMSALV = "PMID:40867733"  # Jang 2025 -- refractory canine MM: verdinexor longest remission, bortezomib+dex active (N=1, non-durable)
 _HCCSBRT = "PMID:42002308" # Newberry 2026 -- SBRT in 12 HCC dogs, MST 301 d but grade 4-5 hepatotoxicity
 _HCCTKI = "PMID:38840628"  # Lee 2024 -- canine HCC lines toceranib>sorafenib sensitivity (in-vitro/xenograft)
+_HCCMULTI = "PMID:42904074" # Dan 2026, Front Vet Sci -- n=1 canine HCC: genomics-guided olaparib (PARP) + cytoreductive surgery + canine IL-15; 10-mo stability, AFP drop, rebound on cIL-15 withdrawal, died 20 mo
 _MENRT = "PMID:42304866"   # Ahrens 2026 -- Zurich 10x4 Gy meningioma RT, 110 dogs, TTP 873 d, OS 756 d, DSS 1078 d
 _MENSURG = "PMID:42379561" # Uno 2026 -- meningioma surgery +/- RT, 21 dogs, MST 845 d, 28% recurrence, no proven RT benefit
 _PPCCHEMO = "PMID:41960352" # Louie 2026 -- 39-dog PPC: surgery MST 568 d; adjuvant MTD worse; metronomic PFI 3x MTD
@@ -568,6 +575,23 @@ def _hepatocellular_carcinoma() -> ClosureLedger:
                              _HCC, "measured 4.8% metastatic rate; minority/other-forms remain open; "
                                    "SBRT marginal+toxic, TKI in-vitro only"),
                    ("the-~5%-metastatic-cases", "nodular/diffuse-(non-massive)-forms")),
+            # Driver-target route (L2): a named, genomics-guided candidate, single-case only.
+            "L2": (ClosureStatus.OPEN,
+                   ("none meets the bar. Molecular-targeted options for unresectable canine HCC are "
+                    "case-level and in-vitro: a genomics-guided multimodal case gave the PARP inhibitor "
+                    "olaparib with cytoreductive surgery and canine IL-15, reaching 10-month clinical/"
+                    "radiographic stability with a serum-AFP drop, but the tumour recurred when cIL-15 was "
+                    f"stopped and olaparib reduced, and the dog died at 20 months (n=1, PMID {_HCCMULTI.split(':')[1]}); "
+                    f"toceranib is only in-vitro-active on canine HCC lines (PMID {_HCCTKI.split(':')[1]}). "
+                    "A named, DDR-/genomics-guided candidate combination, not a canine-corroborated closure"),
+                   None, ()),
+            # Immune route (L9): the cIL-15 arm of that same single case -- a named effector, n=1.
+            "L9": (ClosureStatus.OPEN,
+                   ("none meets the bar. Canine IL-15 immunotherapy was used as the micrometastasis-control "
+                    "arm of the olaparib multimodal HCC case and its withdrawal coincided with AFP rebound "
+                    f"and recurrence (n=1, PMID {_HCCMULTI.split(':')[1]}) -- a named immune effector direction, "
+                    "single-case and not durable, so L9 stays OPEN"),
+                   None, ()),
         },
     )
 
