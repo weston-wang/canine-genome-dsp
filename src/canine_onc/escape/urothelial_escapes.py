@@ -155,8 +155,8 @@ def urothelial_ledger() -> ClosureLedger:
         RouteClosure(_U["L3"], ClosureStatus.OPEN,
                      "none (paradoxical MAPK reactivation is the known RAF-inhibitor escape; "
                      "not addressed with obtainable agents)", None),
-        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
-                     "cytotoxic (vinblastine) induces some apoptosis; transient and incomplete",
+        RouteClosure(_U["L4"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- cytotoxic (vinblastine) induces some apoptosis; transient and incomplete",
                      Claim("uc-vinblastine",
                            "Vinblastine produces measurable (partial, non-durable) cytoreduction in canine UC.",
                            Provenance(Grade.MEASURED, source=_ACVIM,
@@ -166,8 +166,8 @@ def urothelial_ledger() -> ClosureLedger:
                      "none (division-gated agents do not kill the non-dividing persister pool)", None),
         # Local sanctuary: MEASURED PARTIAL -- hypofractionated RT measurably improves
         # locoregional control above the medical standard, but is non-durable and local-only.
-        RouteClosure(_U["L6"], ClosureStatus.PARTIAL,
-                     "two independent local modalities measurably reduce the locally protected "
+        RouteClosure(_U["L6"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- two independent local modalities measurably reduce the locally protected "
                      "trigonal/obstructive compartment above the medical standard -- hypofractionated "
                      "radiotherapy (25 Gy/5 fx) and transarterial chemoembolization; both non-durable, "
                      "urethral involvement does worse, and distant metastasis is not addressed",

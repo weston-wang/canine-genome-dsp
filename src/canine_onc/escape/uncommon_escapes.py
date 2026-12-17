@@ -656,8 +656,8 @@ def _pheochromocytoma() -> ClosureLedger:
                    ("vena-caval-invasion", "metastasis", "phenoxybenzamine-benefit-unsupported")),
             # Creative systemic option for the inoperable/metastatic driver route (L2):
             # toceranib (VEGFR/PDGFR/KIT RTK inhibition) in the macroscopic setting.
-            "L2": (ClosureStatus.PARTIAL,
-                   ("receptor-tyrosine-kinase inhibition (toceranib) gives clinical benefit in 80% of "
+            "L2": (ClosureStatus.OPEN,
+                   ("none meeting the bar (measured engagement, no site where it is met) -- receptor-tyrosine-kinase inhibition (toceranib) gives clinical benefit in 80% of "
                     "dogs with inoperable/macroscopic pheochromocytoma, but control is short (median "
                     "progression-free survival ~112 d)"),
                    _measured("pheo-toceranib",

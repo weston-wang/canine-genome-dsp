@@ -191,3 +191,18 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   mean ± SD permits. It cannot establish that a venetoclax-sensitive B-cell subset exists,
   and no route moves on it.
 - Adaptive therapy is **proposed**, not available: no canine literature was found.
+
+## Response is not closure (report 032 — correction)
+
+- Twelve cells were graded `PARTIAL` on a measurable but conceded-non-durable effect. PARTIAL
+  means "closed at some sites/conditions but not all" and so requires the bar to be **met**
+  somewhere; these had no such site. All twelve are now OPEN.
+- **An ORR is a patient-level proportion, not a tumour-level kill rate.** It must never be
+  read as clearing a compartment. A finite MST is a slowing, not a closure.
+- The twelve are OPEN **for want of bar-meeting evidence**, which is weaker than the HS
+  reference branch's positive demonstration of a *negative* margin. No margins were computed
+  for them here.
+- An OPEN cell may now carry measured sub-bar evidence. It must state the failure in its
+  mechanism text (enforced at construction) and report `evidence_meets_bar is False`.
+- The audit keyed on explicit non-durability concessions; a cell that overstates PARTIAL
+  without conceding it would not be caught.

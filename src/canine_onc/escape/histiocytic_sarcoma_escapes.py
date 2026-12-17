@@ -126,8 +126,8 @@ def histiocytic_sarcoma_ledger() -> ClosureLedger:
                      f"screen showed the Group-B subgroup has NO effective compound at all, PMID {_DUV.split(':')[1]} "
                      "-- an in-vitro signal that a bypass/insensitive compartment exists)", None),
         # Apoptosis: MEASURED PARTIAL -- two measured-but-modest cytotoxics, neither durable.
-        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
-                     "lomustine (ORR 46%) and second-line vinorelbine (ORR 38.9%) clear the chemo-sensitive "
+        RouteClosure(_U["L4"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- lomustine (ORR 46%) and second-line vinorelbine (ORR 38.9%) clear the chemo-sensitive "
                      "compartment; survival remains ~106 d first-line, ~75 d post-vinorelbine",
                      Claim("hs-cytotoxic",
                            "Lomustine gives a 46% overall response rate in gross measurable canine HS but a "

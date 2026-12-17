@@ -152,8 +152,8 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
                      f"(PMID {_TPP.split(':')[1]}) -- a single, histologically-unconfirmed case, a named "
                      "candidate combination well below the closure bar)", None),
         # Apoptosis: PARTIAL -- doxorubicin extends survival only modestly.
-        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
-                     "doxorubicin clears some chemo-sensitive disease; benefit is modest and non-durable",
+        RouteClosure(_U["L4"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- doxorubicin clears some chemo-sensitive disease; benefit is modest and non-durable",
                      Claim("hsa-doxorubicin",
                            "Splenectomy + doxorubicin extends median survival only modestly (to ~4-6 "
                            "months); the large majority relapse and die of metastatic disease.",
@@ -174,8 +174,8 @@ def hemangiosarcoma_ledger() -> ClosureLedger:
                      "none (angiogenic microenvironment not closed by standard care)", None),
         # Immune: MEASURED PARTIAL -- eVim vaccine added to doxorubicin beats chemo-alone on
         # 1-year survival (44% vs 14%, p=0.034) though median OS gain was NS.
-        RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
-                     "anti-eVim vaccine added to doxorubicin engages a tumour/endothelial-directed "
+        RouteClosure(_U["L9"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- anti-eVim vaccine added to doxorubicin engages a tumour/endothelial-directed "
                      "immune effector and raises 1-year survival to 44% (vs 14% chemo-alone); median "
                      "OS gain was not significant and most dogs still die within a year",
                      Claim("hsa-evim-doxorubicin",

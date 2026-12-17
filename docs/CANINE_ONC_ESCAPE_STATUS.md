@@ -531,3 +531,28 @@ precisely the lymphoma branch's single admitted open gap. The one agent class th
 address the branch's gap is the one the published summary statistics cannot adjudicate.
 
 **No verdict moved.** L4 stays PARTIAL; tally unchanged at 144 OPEN / 83 PARTIAL / 23 CLOSED.
+
+## Report 032 correction — response is not closure
+
+**Tally: 144 OPEN / 83 PARTIAL / 23 CLOSED → 156 OPEN / 71 PARTIAL / 23 CLOSED.** Twelve cells
+moved PARTIAL → OPEN; none moved toward closure.
+
+`PARTIAL` requires the bar to be met at some site. Twelve cells used it to mean "an agent did
+something measurable" while conceding non-durability in their own text — most often on an
+**ORR, which is a patient-level proportion, not a kill rate**. The platform already held the
+right principle for CLOSED (*"a finite survival time is a slowing, not a closure"*) and had
+never applied it to PARTIAL.
+
+Root cause was structural: `RouteClosure.evidence` was asserted to be `None` whenever OPEN, so
+there was no way to record *"analysed, measured, and it does not close"* — attaching real data
+forced the grade up. OPEN cells may now carry sub-bar evidence, must begin their mechanism
+with `none` (machine-checked at construction), and expose `evidence_meets_bar`.
+
+Untouched: the ~35 construction/irrelevance PARTIALs (a surgical field genuinely has no
+efflux), multiple myeloma L4 (front-line MST 540 d; the concession is about salvage), and
+osteosarcoma L9 (a ~35% long-term-survivor tail in a biomarker-defined subset — a durability
+endpoint, not a response proportion; its contradictory "non-durable" wording was corrected).
+
+**Histiocytic sarcoma is now 10/10 OPEN, agreeing with the reference branch** — reached by
+applying the branch's standard (kill margin vs growth bar) to a cell graded on a response
+rate, not by adopting its number. The hemangiosarcoma divergence still runs the other way.

@@ -182,8 +182,8 @@ def melanoma_ledger() -> ClosureLedger:
         # vaccine, contested; gilvetmab anti-PD-1, MEASURED but modest ORR 20%/TTP 56 d; and ECT +
         # IL-12/IL-2 gene electrotransfer, a controlled-cohort locoregional immunostimulant with a
         # measured PFS benefit). None is durable; do NOT promote to CLOSED.
-        RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
-                     "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested); "
+        RouteClosure(_U["L9"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested); "
                      "gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis "
                      "(MEASURED melanoma ORR 20%, TTP 56 d); and ECT + IL-12/IL-2 gene electrotransfer "
                      "adds a measured locoregional immune PFS benefit; all modest, non-durable -- not a closure. "

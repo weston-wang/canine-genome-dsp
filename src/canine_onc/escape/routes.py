@@ -73,7 +73,13 @@ class RouteClosure:
     route: EscapeRoute
     status: ClosureStatus
     closing_mechanism: str  # the agent/modality/engineering condition that closes it
-    evidence: Claim | None  # the load-bearing evidence; None only when OPEN
+    # The load-bearing evidence. CLOSED/PARTIAL require one. An OPEN cell MAY carry one:
+    # measured evidence that fails the bar (an agent engages the axis, no site meets it).
+    # That is not a contradiction -- it is the difference between "not analysed" and
+    # "analysed, and it does not close". Report 032 added this: without it the only way to
+    # record a measured-but-sub-bar effect was to inflate the cell to PARTIAL, which is
+    # defined as "closed at some sites" and so overstated 12 cells.
+    evidence: Claim | None
     sites_open: tuple[str, ...] = field(default_factory=tuple)  # for PARTIAL
 
     def __post_init__(self) -> None:
@@ -87,6 +93,14 @@ class RouteClosure:
                 )
         if self.status is ClosureStatus.PARTIAL and not self.sites_open:
             raise ValueError(f"{self.route.tag}: PARTIAL must name the sites/conditions still open")
+        # An OPEN cell must SAY it is open in its mechanism text. The repo convention is that
+        # these begin "none ..."; machine-checking it stops an OPEN cell from reading like a
+        # closure, which matters now that OPEN may carry (sub-bar) evidence.
+        if self.status is ClosureStatus.OPEN and not self.closing_mechanism.strip().lower().startswith("none"):
+            raise ValueError(
+                f"{self.route.tag}: an OPEN cell's closing_mechanism must begin with "
+                f"'none' and say what fails the bar; got {self.closing_mechanism[:60]!r}"
+            )
 
 
 @dataclass(frozen=True)
@@ -143,6 +157,12 @@ class ClosureLedger:
                     "closing_mechanism": c.closing_mechanism,
                     "evidence_grade": c.evidence.provenance.grade.name if c.evidence else None,
                     "evidence_source": c.evidence.provenance.source if c.evidence else None,
+                    # An OPEN cell may carry MEASURED evidence that nonetheless fails the
+                    # bar (report 032). Readers must not mistake the grade for support, so
+                    # the record says outright whether the evidence meets the bar.
+                    "evidence_meets_bar": (
+                        None if c.evidence is None else c.status is not ClosureStatus.OPEN
+                    ),
                 }
                 for c in self.closures
             ],

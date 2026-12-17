@@ -33,6 +33,7 @@ from pathlib import Path
 
 from canine_onc.escape import (
     ANCHORED_SURVIVAL,
+    ClosureStatus,
     audit_universe,
     available_cancers,
     ledgers_for,
@@ -158,6 +159,11 @@ def _collect() -> dict:
                 "closing_mechanism": c.closing_mechanism,
                 "evidence_grade": prov.grade.name if prov is not None else None,
                 "evidence_source": prov.source if prov is not None else None,
+                # report 032: an OPEN route may carry measured evidence that FAILS the
+                # bar; a reader must never mistake the grade for support.
+                "evidence_meets_bar": (
+                    None if prov is None else c.status is not ClosureStatus.OPEN
+                ),
                 "sites_open": list(c.sites_open),
             })
 
@@ -273,6 +279,7 @@ cursor:pointer;font-size:18px;width:34px;height:34px}
 .mech{font-size:13.5px;margin:5px 0}.closing{font-size:13px;color:var(--muted);margin:4px 0}
 .ev{font-size:12px;color:var(--muted);margin-top:4px}
 .ev .g{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 6px;margin-right:6px;color:var(--ink)}
+.ev .subbar{color:#b4532a;font-style:italic}
 .flag{font-size:12.5px;color:var(--partial);margin-top:4px}
 .foot{color:var(--muted);font-size:12.5px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
 """
@@ -302,7 +309,11 @@ function card(d){
 function routeHTML(r,d){
   const sites=(d.partial_sites[r.tag]||[]);
   let ev='';
-  if(r.evidence_grade) ev=`<div class="ev"><span class="g">${esc(r.evidence_grade)}</span>${esc(r.evidence_source||'')}</div>`;
+  if(r.evidence_grade){
+    const subBar = r.evidence_meets_bar===false;
+    const note = subBar ? ' <span class="subbar">measured, but does not meet the bar</span>' : '';
+    ev=`<div class="ev"><span class="g">${esc(r.evidence_grade)}</span>${esc(r.evidence_source||'')}${note}</div>`;
+  }
   let flag='';
   if(r.status==='PARTIAL'&&sites.length) flag=`<div class="flag">Still escapes at: ${sites.map(esc).join(', ')}</div>`;
   return `<div class="route ${r.status}">

@@ -220,8 +220,8 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      "survival-pathway combination, gave no DFI/OS benefit in a 324-dog RCT, "
                      "PMID 33753454)", None),
         # Apoptosis: MEASURED PARTIAL -- carboplatin extends survival but ~88% dead by 2y.
-        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
-                     "adjuvant carboplatin clears the chemo-sensitive compartment; most dogs relapse",
+        RouteClosure(_U["L4"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- adjuvant carboplatin clears the chemo-sensitive compartment; most dogs relapse",
                      Claim("osa-carboplatin",
                            "Amputation + carboplatin gives MST ~279 d (DFI 203 d); 1- and 2-year "
                            "survival 29.5% and 11.3% -- a real but partial, non-durable benefit.",
@@ -247,8 +247,8 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      "none (high aneuploidy / clonal heterogeneity unaddressed)", None),
         # Microenvironment: MEASURED PARTIAL -- bone/osteoclast axis failed (pamidronate),
         # but a different combination (losartan+toceranib) engages the metastatic myeloid axis.
-        RouteClosure(_U["L8"], ClosureStatus.PARTIAL,
-                     "myeloid axis partially addressed: losartan (CCL2-CCR2 monocyte-recruitment "
+        RouteClosure(_U["L8"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- myeloid axis partially addressed: losartan (CCL2-CCR2 monocyte-recruitment "
                      "blockade) + toceranib gives a 50% clinical-benefit rate in lung-metastatic "
                      "OSA; the bone/osteoclast axis (pamidronate) remains unclosed and the benefit "
                      "is not durable",
@@ -270,7 +270,7 @@ def osteosarcoma_ledger() -> ClosureLedger:
                      "via virus-induced T-cell immunity; the vaccine/cytokine route is unclosed "
                      "(118-dog HER2-Listeria no DFI/OS benefit, PMID 39955616; inhaled IL-15 "
                      "inferior/halted, PMID 41209004; eVim beat only surgery-alone, PMID 43131762) "
-                     "and the virotherapy benefit is non-durable and restricted to the pre-immune subset",
+                     "and the virotherapy benefit is restricted to the pre-immune subset (durable IN that subset -- a long-term-survivor tail, not a response proportion -- but metastatic control outside it is unclosed)",
                      Claim("osa-oncolytic-vsv",
                            "Neoadjuvant systemic VSV-IFNbeta-NIS before standard resection was "
                            "well-tolerated and produced a tail of long-term survivors (~35%) "

@@ -109,10 +109,10 @@ def methodological_ledger() -> ClosureLedger:
         # M1: OPEN -- no ML model is trained in canine_onc yet (Phase 5), so there
         # is no leakage control to exercise; the requirement is named, not met.
         RouteClosure(by_tag["M1"], ClosureStatus.OPEN,
-                     "patient/study-level holdouts (required when Phase-5 ML lands)", None),
+                     "none (patient/study-level holdouts required when Phase-5 ML lands)", None),
         # M6: OPEN -- the ranking is deterministic (no p-values), but once any
         # hypothesis test is emitted, multiple-testing correction is required.
         RouteClosure(by_tag["M6"], ClosureStatus.OPEN,
-                     "multiple-hypothesis correction (required once tests are emitted)", None),
+                     "none (multiple-hypothesis correction required once tests are emitted)", None),
     ]
     return ClosureLedger("platform", "canine_onc methodological self-audit", tuple(closures))

@@ -49,14 +49,27 @@ def test_every_route_has_a_decided_status_and_mechanism(data: dict) -> None:
 
 
 def test_closure_is_never_asserted_without_evidence(data: dict) -> None:
-    """Invariant 7: a route is CLOSED/PARTIAL only with a named evidence grade; an
-    OPEN route is never dressed up with closing evidence."""
+    """Invariant 7: a route is CLOSED/PARTIAL only with a named evidence grade; an OPEN
+    route is never dressed up as supported.
+
+    Report 032: an OPEN route MAY carry measured evidence that fails the bar -- that is
+    how "analysed, and it does not close" is recorded. What must never happen is a reader
+    mistaking that grade for support, so such a route must declare `evidence_meets_bar`
+    false AND say so in its mechanism text.
+    """
     for d in data["diseases"]:
         for r in d["routes"]:
             if r["status"] in {"CLOSED", "PARTIAL"}:
                 assert r["evidence_grade"], (d["key"], r["tag"], "closed without a grade")
+                assert r["evidence_meets_bar"] is True, (d["key"], r["tag"])
             else:  # OPEN
-                assert r["evidence_grade"] is None, (d["key"], r["tag"], "open with a grade")
+                assert r["closing_mechanism"].strip().lower().startswith("none"), (
+                    d["key"], r["tag"], "an OPEN route must state what fails the bar"
+                )
+                if r["evidence_grade"] is not None:
+                    assert r["evidence_meets_bar"] is False, (
+                        d["key"], r["tag"], "sub-bar evidence must be flagged as such"
+                    )
 
 
 def test_verdict_is_consistent_with_route_counts(data: dict) -> None:

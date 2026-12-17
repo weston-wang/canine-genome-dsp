@@ -167,8 +167,8 @@ def margin_closure(
     if not margin.clears_bar:
         # cannot assert past the arithmetic: a non-positive margin is OPEN.
         return RouteClosure(route, ClosureStatus.OPEN,
-                            f"{margin.agent} does not out-kill regrowth here "
-                            f"(margin {margin.margin_per_day:+.3f}/day)", None)
+                            f"none ({margin.agent} does not out-kill regrowth here, "
+                            f"margin {margin.margin_per_day:+.3f}/day)", None)
     if caveat_sites:
         return RouteClosure(route, ClosureStatus.PARTIAL,
                             f"{margin.agent} clears the growth bar (margin "

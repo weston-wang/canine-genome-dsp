@@ -145,8 +145,8 @@ def mct_ledger() -> ClosureLedger:
                      "none (vinblastine is a P-gp substrate; MDR not addressed)", None),
         # KIT: PARTIAL on MEASURED canine RCT evidence -- real response, but ORR ~43%
         # and median duration ~12 wk, and KIT-independent/secondary-resistant disease persists.
-        RouteClosure(_U["L2"], ClosureStatus.PARTIAL,
-                     "toceranib/masitinib inhibit KIT (canine-registered); response is partial and transient",
+        RouteClosure(_U["L2"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- toceranib/masitinib inhibit KIT (canine-registered); response is partial and transient",
                      Claim("mct-kit",
                            "KIT inhibition yields objective response in ~37-43% of MCT with median "
                            "duration ~12 wk (toceranib RCT); masitinib delays progression 75->118 d.",
@@ -165,8 +165,8 @@ def mct_ledger() -> ClosureLedger:
                      sites_open=("downstream-MAPK/PI3K-reactivation",)),
         # Apoptosis: PARTIAL -- prednisolone induces mast-cell apoptosis (standard, measured
         # clinical activity), but response is transient and not universal.
-        RouteClosure(_U["L4"], ClosureStatus.PARTIAL,
-                     "prednisolone induces mast-cell apoptosis; transient and not universal",
+        RouteClosure(_U["L4"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- prednisolone induces mast-cell apoptosis; transient and not universal",
                      Claim("mct-prednisolone",
                            "Glucocorticoids produce measurable (transient) MCT cytoreduction (standard of care).",
                            Provenance(Grade.MEASURED, source=_ACVIM,
@@ -194,8 +194,8 @@ def mct_ledger() -> ClosureLedger:
         # Immune: PARTIAL (2026 upgrade) -- gilvetmab, a conditionally-licensed anti-PD-1,
         # has MEASURED MCT activity (ORR 46%), but it is not durable (72% progress, PFI ~116 d
         # in the RT combination); do NOT promote to CLOSED.
-        RouteClosure(_U["L9"], ClosureStatus.PARTIAL,
-                     "gilvetmab (conditionally-licensed anti-PD-1) engages the PD-1 axis "
+        RouteClosure(_U["L9"], ClosureStatus.OPEN,
+                     "none meeting the bar (measured engagement, no site where it is met) -- gilvetmab (conditionally-licensed anti-PD-1) engages the PD-1 axis "
                      "(MEASURED MCT ORR 46%); modest and non-durable (72% progress, PFI ~116 d)",
                      Claim("mct-gilvetmab",
                            "Gilvetmab, a caninized anti-PD-1 antibody, produced a 46% objective "

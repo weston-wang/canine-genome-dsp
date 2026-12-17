@@ -373,9 +373,11 @@ def test_mct_and_urothelial_are_open_but_grounded():
 
     mct = mct_ledger()
     assert not mct.is_closed()
-    # KIT (L2) is a MEASURED partial closure, not OPEN and not overstated as CLOSED
+    # KIT (L2): toceranib/masitinib engagement is MEASURED but "partial and transient"
+    # (durability ceiling ~12 wk), so no site meets the bar -> OPEN carrying sub-bar
+    # evidence (report 032). The measured engagement is kept, not discarded.
     kit = next(r for r in mct.conjunction()["routes"] if r["tag"] == "L2")
-    assert kit["status"] == "PARTIAL"
+    assert kit["status"] == "OPEN"
     assert kit["evidence_grade"] == "MEASURED"
 
     uc = urothelial_ledger()
@@ -400,21 +402,24 @@ def test_aggressive_common_cancers_are_open_with_grounded_partials():
     assert not osa.is_closed()
     # carboplatin is a MEASURED partial (apoptosis); the pulmonary-metastasis route is OPEN
     routes = {r["tag"]: r for r in osa.conjunction()["routes"]}
-    assert routes["L4"]["status"] == "PARTIAL" and routes["L4"]["evidence_grade"] == "MEASURED"
+    # carboplatin "clears the chemo-sensitive compartment; most dogs relapse" -- a finite
+    # MST is a slowing, not a closure at any site, so L4 is OPEN on sub-bar evidence.
+    assert routes["L4"]["status"] == "OPEN" and routes["L4"]["evidence_grade"] == "MEASURED"
     assert routes["L6"]["status"] == "OPEN"  # pulmonary micrometastatic reservoir
 
     mel = melanoma_ledger()
     assert not mel.is_closed()
-    # the Oncept immune route is PARTIAL (contested), never promoted to CLOSED
+    # the immune route states "all modest, non-durable -- not a closure" in its own
+    # mechanism text, and its open sites include durable-survival-benefit-not-shown: OPEN
     imm = next(r for r in mel.conjunction()["routes"] if r["tag"] == "L9")
-    assert imm["status"] == "PARTIAL"
+    assert imm["status"] == "OPEN"
     # no druggable driver route (BRAF rare) stays OPEN
     assert next(r for r in mel.conjunction()["routes"] if r["tag"] == "L2")["status"] == "OPEN"
 
     hsa = hemangiosarcoma_ledger()
     assert not hsa.is_closed()
-    # doxorubicin is a modest MEASURED partial; early metastasis is OPEN
-    assert next(r for r in hsa.conjunction()["routes"] if r["tag"] == "L4")["status"] == "PARTIAL"
+    # doxorubicin is "modest and non-durable": measured, sub-bar, therefore OPEN
+    assert next(r for r in hsa.conjunction()["routes"] if r["tag"] == "L4")["status"] == "OPEN"
     assert next(r for r in hsa.conjunction()["routes"] if r["tag"] == "L6")["status"] == "OPEN"
 
 
@@ -455,18 +460,25 @@ def test_ctvt_positive_control_closes_most_routes_on_measured_remission():
     assert open_or_partial  # at least one genuine residual route
 
 
-def test_histiocytic_sarcoma_is_open_with_lomustine_as_the_only_partial():
-    """HS is the escape-method-reference cancer; lomustine is a MEASURED partial
-    (ORR ~46%, short MST) and every other route is honestly OPEN."""
+def test_histiocytic_sarcoma_is_fully_open_and_lomustine_is_sub_bar_not_partial():
+    """HS is the escape-method-reference cancer. All ten routes are OPEN, which is what
+    the HS reference branch (`claude/canine-hs-analysis-graft`, 9b8501a) found by its own
+    deterministic-margin computation (margin -0.049/day parenchyma, -0.036/day CSF).
+
+    This platform previously graded L4 PARTIAL on lomustine ORR 46% / vinorelbine 38.9%.
+    That was wrong twice over: an ORR is a patient-level proportion, not a kill rate, and
+    the cited evidence carries MST ~106 d first-line -- a finite survival is a slowing, not
+    a closure at any site. Report 032 corrected it, which brings this cancer into agreement
+    with the reference branch."""
     from canine_onc.escape import histiocytic_sarcoma_ledger
 
     led = histiocytic_sarcoma_ledger()
     assert not led.is_closed()
     routes = {r["tag"]: r for r in led.conjunction()["routes"]}
-    # lomustine is the single grounded partial, on MEASURED data
-    assert routes["L4"]["status"] == "PARTIAL" and routes["L4"]["evidence_grade"] == "MEASURED"
-    # no route in this reference cancer is CLOSED
-    assert all(r["status"] != "CLOSED" for r in routes.values())
+    # every route OPEN -- agreeing with the HS reference branch
+    assert all(r["status"] == "OPEN" for r in routes.values()), routes
+    # the measured lomustine finding is RETAINED as sub-bar evidence, not deleted
+    assert routes["L4"]["evidence_grade"] == "MEASURED"
 
 
 def test_survival_margin_is_ratio_only_and_never_closes_on_finite_mst():
@@ -1728,12 +1740,17 @@ def test_open_verdict_is_data_gated_not_analysis_gated():
             for cl in led.closures:
                 if cl.status is ClosureStatus.OPEN:
                     open_cells += 1
-                    # every OPEN cell lacks a bar-meeting closing Claim: it is open
-                    # for want of evidence, not because analysis was skipped.
-                    assert cl.evidence is None, (
-                        f"{led.cancer}/{led.program} {cl.route.tag}: OPEN cell must "
-                        f"carry no closing evidence"
+                    # An OPEN cell either carries no closing Claim, or carries measured
+                    # evidence that FAILS the bar (report 032). Either way it must say so
+                    # in its mechanism text, which is what the "none ..." convention is
+                    # for and what RouteClosure now enforces at construction.
+                    assert cl.closing_mechanism.strip().lower().startswith("none"), (
+                        f"{led.cancer}/{led.program} {cl.route.tag}: an OPEN cell must "
+                        f"state what fails the bar"
                     )
+                    if cl.evidence is not None:
+                        # sub-bar evidence is allowed, but it must never read as a closure
+                        assert "none" in cl.closing_mechanism.lower()[:40]
                 elif cl.status is ClosureStatus.PARTIAL:
                     partial_cells += 1
                     assert cl.sites_open, "PARTIAL must name open sites"
@@ -2672,7 +2689,7 @@ def test_apoptosis_irrelevance_touches_only_l4_and_changes_no_verdict() -> None:
                     RouteClosure(
                         rc.route,
                         ClosureStatus.OPEN,
-                        "",
+                        "none (forced open by this test)",
                         Claim(
                             "forced-open",
                             "forced open for this test",
@@ -3416,3 +3433,125 @@ def test_the_sensitive_subset_bound_closes_nothing():
         if cl.status.name == "CLOSED"
     )
     assert closed == 23, "personalization must not have moved any verdict"
+
+
+# --- report 032: response is not closure -------------------------------------------
+
+
+def test_no_partial_or_closed_cell_rests_on_a_conceded_non_durable_effect():
+    """The defect report 032 fixed, now machine-guarded.
+
+    ``PARTIAL`` is defined as "closed at some sites/conditions but not all", so it requires
+    the bar to be MET somewhere. Twelve cells instead used it to mean "an agent produced a
+    measurable effect", while their own mechanism text conceded the effect was non-durable
+    -- i.e. no site met the bar at all. Those are OPEN.
+
+    An ORR is the specific trap: it is a patient-level proportion, not a tumour-level kill
+    rate, so "ORR 46% clears the compartment" conflates "46% of dogs responded" with "a
+    compartment was cleared". The platform already refused to promote to CLOSED on a finite
+    MST (``test_survival_margin_is_ratio_only_and_never_closes_on_finite_mst``); that same
+    principle had simply never been applied one notch down, to PARTIAL.
+    """
+    import re
+
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+    from canine_onc.escape.routes import ClosureStatus
+
+    concedes = re.compile(
+        r"non-durable|not durable|\btransient\b|benefit not shown|most dogs relapse",
+        re.IGNORECASE,
+    )
+    # The one documented exception: the concession describes the relapsed/refractory
+    # SALVAGE fraction, while the closed condition (front-line melphalan + prednisolone)
+    # carries a measured MST of 540 d and a prognostically significant response.
+    allowed = {("multiple_myeloma", "L4")}
+
+    offenders = []
+    for disease in available_cancers():
+        for led in ledgers_for(disease):
+            for cl in led.closures:
+                if cl.status is ClosureStatus.OPEN:
+                    continue
+                if (disease, cl.route.tag) in allowed:
+                    continue
+                if concedes.search(cl.closing_mechanism or ""):
+                    offenders.append((disease, cl.route.tag, cl.status.name))
+    assert not offenders, (
+        "a PARTIAL/CLOSED cell concedes its own effect is non-durable, so no site meets "
+        f"the bar and it must be OPEN: {offenders}"
+    )
+
+
+def test_an_open_cell_may_keep_measured_evidence_that_fails_the_bar():
+    """The schema fix: recording "analysed, and it does not close" must be possible.
+
+    Before report 032 the only way to attach a measured finding to a route was to grade the
+    route PARTIAL or CLOSED, because an OPEN cell was asserted to carry no evidence at all.
+    That is what pushed the twelve cells upward. An OPEN cell can now keep the measurement
+    while stating that it fails the bar.
+    """
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+    from canine_onc.escape.routes import ClosureStatus
+
+    sub_bar = [
+        (d, cl.route.tag)
+        for d in available_cancers()
+        for led in ledgers_for(d)
+        for cl in led.closures
+        if cl.status is ClosureStatus.OPEN and cl.evidence is not None
+    ]
+    assert len(sub_bar) == 12, sub_bar
+    # Every one of them states the failure in its mechanism text, enforced at construction.
+    for d in available_cancers():
+        for led in ledgers_for(d):
+            for cl in led.closures:
+                if cl.status is ClosureStatus.OPEN:
+                    assert cl.closing_mechanism.strip().lower().startswith("none")
+    # And the machine-readable record says outright that the evidence misses the bar,
+    # so the user-facing explorer cannot render it as support.
+    for d in available_cancers():
+        for led in ledgers_for(d):
+            for r in led.conjunction()["routes"]:
+                if r["status"] == "OPEN" and r["evidence_grade"] is not None:
+                    assert r["evidence_meets_bar"] is False, (d, r["tag"])
+
+
+def test_the_histiocytic_sarcoma_verdict_now_agrees_with_the_reference_branch():
+    """HS was the clearest divergence: the reference branch found all 10 routes OPEN by a
+    deterministic kill-margin computation, this platform had 9 OPEN + L4 PARTIAL on an ORR.
+    After report 032 the two agree."""
+    from canine_onc.escape.registry import ledgers_for
+
+    for led in ledgers_for("histiocytic_sarcoma"):
+        statuses = {cl.route.tag: cl.status.name for cl in led.closures}
+        assert set(statuses.values()) == {"OPEN"}, statuses
+        assert len(statuses) == 10
+
+
+def test_the_one_immune_partial_rests_on_durability_not_on_a_response_proportion():
+    """Why osteosarcoma L9 survives the report-032 sweep when the other immune cells did not.
+
+    The guard above is not "no immune cell may be PARTIAL". It asks whether the endpoint is
+    a patient-level RESPONSE proportion or a DURABILITY endpoint measured at a named
+    condition. MCT L9 (ORR 46%, 72% progression by ~116 d) and melanoma L9 (ORR 20%, TTP
+    56 d) are the former. Osteosarcoma L9 is the latter: a ~35% long-term-survivor tail
+    above two contemporary standard-of-care cohorts, in a biomarker-defined subset (an
+    upregulated T-cell-anchored immune gene cluster). That is "closed at some
+    sites/conditions but not all" in the literal sense the status requires.
+
+    Its text previously also called the benefit "non-durable", which contradicted its own
+    long-term-survivor evidence; report 032 corrected the wording rather than the grade.
+    """
+    from canine_onc.escape.registry import ledgers_for
+    from canine_onc.escape.routes import ClosureStatus
+
+    cells = [cl for led in ledgers_for("osteosarcoma") for cl in led.closures
+             if cl.route.tag == "L9"]
+    assert len(cells) == 1
+    cl = cells[0]
+    assert cl.status is ClosureStatus.PARTIAL
+    assert "long-term-survivor tail" in cl.closing_mechanism
+    assert "non-durable" not in cl.closing_mechanism
+    # the condition where the bar is met, and the sites still open, are both named
+    assert "pre-immune subset" in cl.closing_mechanism
+    assert cl.sites_open == ("non-pre-immune-majority", "durable-metastatic-control")
