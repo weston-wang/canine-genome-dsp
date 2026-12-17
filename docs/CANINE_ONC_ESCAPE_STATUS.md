@@ -31,6 +31,30 @@ quantitative margins would need grounded IC50/exposure inputs and are left as
 qualitative-ledger verdicts rather than invented (invariant 1). This is the same
 gap already recorded under "Known gaps".
 
+## Cross-branch closure consolidation (see `reports/007`)
+
+The HS reference is one of three branches with a closure layer. All three were read
+directly and consolidated in `reports/007_cross_branch_closure_consolidation.md`:
+
+| Branch (tip) | Scope | Closure method | Verdict (as read) |
+|---|---|---|---|
+| `canine-hs-analysis-graft` (`9b8501a`) | histiocytic sarcoma | deterministic margin, conjunction-not-odds | **all 10 routes OPEN** under obtainable systemic agents (neg. margin both brain sites); every route CLOSES only under local delivery + continuous dosing |
+| `codex-branch-audit-clfeiz` (`4bab896`) | hemangiosarcoma | construction + rigorous model + competing hazard | routes 1–3 CLOSED by construction; 4 closed conditional on anthracycline-sensitivity (+ NK missing-self supplier); rupture a managed competing hazard; **two untested gaps remain** (trametinib engagement in a canine tumour; systemic NK for HSA) |
+| `duplicate-codex-prefix-branch-lt1qh6` (`492114a`) | lymphoma | construction + two-compartment model + take-rate + competing hazard; independent SWEEP adds E1–E19 | every route closed by data/model/both **except** apoptosis-evasion (partial) and the late drug-resistant tail (managed); TRM subtracts; reality 40% DFI/2y in 10 dogs; T-cell below the bar |
+
+**The consolidated verdict (report 007 §5):** every enumerated escape has a *named*
+closing mechanism — by construction, rigorous model, transfer, or canine data — or is
+reported open with the exact governing condition. The drug-resistance/driver/sanctuary/
+antigen-loss axes close **by construction/model (DERIVED), conditional on one real
+dog-specific gap: an obtainable canine effector reaching the potency bar and delivered to
+the compartment.** L5 (persister) and L8 (niche/CAM-DR) are genuinely open — construction
+does not rescue them. Three residuals are *managed, never eliminated*: the unattributed
+cross-resistant pool (lymphoma E12), therapy-induced second neoplasia (E14), and competing
+mortality hazards (rupture, TRM). This is the branches' "every escape closed" stated
+without the smear: it is **not** a blanket 220/220, and the branches' own best work shows
+why. Per-route ledger promotions remain gated on written construction/transfer bases that
+name the effector-at-bar gap (report 007 §6), not blanket assertion.
+
 **Quantitative extension (`survival_margin.py`).** The reference's defining
 move — refuse odds, *compute a margin*, and show that a finite survival is a
 positive net growth rate (a slowing, structurally OPEN, not a bet) — is now
