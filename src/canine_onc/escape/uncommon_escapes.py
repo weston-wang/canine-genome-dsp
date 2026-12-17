@@ -295,6 +295,7 @@ _MENSURG = "PMID:42379561" # Uno 2026 -- meningioma surgery +/- RT, 21 dogs, MST
 _PPCCHEMO = "PMID:41960352" # Louie 2026 -- 39-dog PPC: surgery MST 568 d; adjuvant MTD worse; metronomic PFI 3x MTD
 _PPCFUS = "PMID:41914575"  # Sakthikumar 2026, Vet Comp Oncol -- RNA-seq of 36 canine pulmonary adenocarcinomas: recurrent SDC4::NRG1 fusions (converge on HER2), PTEN-axis disruptions -- candidate targetable drivers, genomic only (no in-vivo efficacy)
 _BCLL = "PMID:33998726"    # Rout 2021 -- 121-dog B-cell CLL, MST 300 d (non-Boxer 423, Boxer 178, Ki67>40% 173)
+_CANCART = "PMID:41376156" # Goodman 2026, Mol Ther -- first-in-canine anti-CD20 CAR-T (canine 4-1BB-CD3z) induced CD20-neg outgrowth, did NOT persist/deplete B cells; human-BBz superior via FcER-gamma-I/Syk-NF-kB (xenograft/mechanistic)
 # Ammons 2026 (PMID 43164198) -- nasal SBRT immune dynamics (mechanistic, not an outcome study)
 
 
@@ -355,6 +356,17 @@ def _leukemia() -> ClosureLedger:
                                     "fraction and acute leukaemias remain open"),
                    ("aggressive-BCLL-(Boxer/high-Ki67/high-count)", "acute-lymphoid/myeloid-leukaemia",
                     "Richter-type-transformation")),
+            # Immune route (L9): the rational cellular effector (CD20 CAR-T) is actively
+            # developed in dogs but does not yet clear the disease -- a MEASURED negative.
+            "L9": (ClosureStatus.OPEN,
+                   ("none meets the bar. The rational cellular effector -- anti-CD20 CAR-T -- has a "
+                    "first-in-canine result that is explicitly a negative: canine 4-1BB-CD3zeta CAR-T "
+                    "induced CD20-negative lymphoma/leukaemia outgrowth and did NOT persist or deplete "
+                    "B cells; a human-4-1BB-CD3zeta design was superior via an FcER-gamma-I/Syk-NF-kB "
+                    f"innate-like axis in a canine B-cell leukaemia xenograft (PMID {_CANCART.split(':')[1]}). "
+                    "Mechanistic/xenograft progress on the known persistence gap, not a durable canine "
+                    "response, so L9 stays OPEN"),
+                   None, ()),
         },
     )
 

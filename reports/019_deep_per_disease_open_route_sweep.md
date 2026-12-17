@@ -164,6 +164,27 @@ One encodable find:
   *reconstruction* case series (obstruction palliation), not a cancer-therapy or
   escape-route result.
 
+## Round 4 — L9 immune cells (CAR-T / vaccine era)
+
+Targeted the L9 immune cells not yet probed (MCT, mammary, urothelial, glioma,
+thyroid, leukemia, gastric, MM). Most hits overlapped already-encoded papers
+(gilvetmab, Yoshimoto PD-1/CD28 CAR-T, the bortezomib MM case). Two new encodings:
+
+- **Mammary L9 — ENCODED (grounded-OPEN).** Lee et al., *Vaccine* 2026
+  ([DOI](https://doi.org/10.1016/j.vaccine.2026.129347), PMID 43019901): an **mRNA-LNP
+  vaccine against mutation-derived canine BRCA2/p53** raised antigen-specific IFN-γ
+  T-cell responses in beagles with acceptable safety, but "anticancer efficacy was not
+  assessed" (healthy dogs). Named, efficacy-untested effector → L9 stays OPEN.
+- **Leukemia L9 — ENCODED (grounded-OPEN).** Goodman et al., *Mol Ther* 2026
+  ([DOI](https://doi.org/10.1016/j.ymthe.2025.12.010), PMID 41376156): first-in-canine
+  anti-CD20 CAR-T (canine 4-1BB-CD3ζ) **induced CD20-negative outgrowth and did not
+  persist or deplete B cells**; a human-BBζ design was superior via an FcεRγI/Syk-NF-κB
+  axis (xenograft). Mechanistic progress on the persistence gap, not a durable response
+  → L9 stays OPEN. (A measured negative, in the spirit of recording first-class
+  negatives.)
+- **DISCARDED:** PMID 42856641 (bioRxiv preprint) — canine sarcomatoid-UC data is a
+  transcriptomic comparator only; anti-PD1 efficacy was murine.
+
 ## Verification
 
 - Closure counts unchanged pre/post edit (lymphoma-CHOP 7 OPEN/2 PARTIAL/1 CLOSED;

@@ -42,6 +42,12 @@ Latest-research check (2026, PubMed-verified):
   Hematol, PMID 41033595). So L9 stays OPEN because no canine ICI effector is
   established, not because the route is unexamined -- and no human breast-cancer ICI
   data is transferred in to stand for the missing canine evidence (invariant 2).
+  A 2026 drawing-board addition does not change this: an mRNA-LNP vaccine encoding
+  mutation-derived canine BRCA2/p53 neoantigens induced antigen-specific IFN-gamma
+  T-cell responses in beagles with acceptable safety, but "anticancer efficacy was
+  not assessed" -- immunogenicity in healthy dogs, not a tumour-bearing outcome
+  (Lee et al. 2026, Vaccine, PMID 43019901). A NAMED candidate effector for L9,
+  explicitly efficacy-untested, so the route stays OPEN.
 
 Creative combination re-examination of the metastatic-seeding route (L6). Adjuvant
 chemotherapy has no proven survival benefit in dogs, so L6 was OPEN. A *different*,
@@ -76,6 +82,7 @@ _ACVIM = "consensus:ACVIM-mammary"
 _LAPAT = "PMID:43118148"  # Kim 2026, JVIM, lapatinib in metastatic canine mammary carcinoma (retrospective)
 _DDAVP = "PMID:21164169"  # Hermo 2011, JAAHA, RCT perioperative desmopressin: DFS P<0.001, OS P<0.01 (gr 2/3)
 _CMTMETAB = "PMID:37685021"  # Tamarindo 2023, Animals, review: canine mammary tumour metabolic reprogramming -- glutaminase/glycolytic-enzyme upregulation, FAO -- NAMED candidate vulnerabilities, no targeting agent tested in dogs
+_MRNAVAC = "PMID:43019901"  # Lee 2026, Vaccine, mRNA-LNP vaccine vs canine BRCA2/p53 neoantigens: antigen-specific T-cell responses in beagles, anticancer efficacy NOT assessed (immunogenicity/safety only)
 _OHE_NMT = "PMID:23701181"  # Kristiansen 2013, JVIM, RCT n=84 benign: OHE cut new-tumour risk ~50% (HR 0.47, p=.022); survival NS
 _OHE_CA = "PMID:26687731"   # Kristiansen 2016, JVIM, RCT n=60 carcinoma: no overall benefit (HR 0.64 p=.18); subgroup high-E2 HR 0.22, grade-2 HR 0.26
 _DDAVP_CAT = "PMID:32619339"  # Wood 2021, Vet Comp Oncol, feline replication NEGATIVE (species caveat)
@@ -172,7 +179,13 @@ def mammary_ledger() -> ClosureLedger:
                                       "carcinoma has no overall OHE benefit, only a high-E2/grade-2 subset")),
                      sites_open=("established-carcinoma-outside-the-high-E2/grade-2-subset",
                                  "high-grade-and-metastatic-disease")),
-        RouteClosure(_U["L9"], ClosureStatus.OPEN, "none (no tumour-directed immune effector engaged)", None),
+        RouteClosure(_U["L9"], ClosureStatus.OPEN,
+                     "none (no tumour-directed immune effector engaged). Checkpoint evaluation in canine "
+                     "mammary tumours is expression/prognostic only (PMID 41033595); a 2026 mRNA-LNP vaccine "
+                     "against mutation-derived canine BRCA2/p53 raised antigen-specific T-cell responses in "
+                     "beagles but did NOT assess anticancer efficacy (PMID 43019901) -- a named, efficacy-"
+                     "untested candidate effector, so L9 stays OPEN",
+                     None),
         RouteClosure(_U["L10"], ClosureStatus.OPEN,
                      "none (no metabolic dependency targeted). Candidate vulnerabilities are now catalogued for "
                      "canine mammary carcinoma -- glutaminase and glycolytic-enzyme up-regulation and increased "

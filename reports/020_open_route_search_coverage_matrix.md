@@ -1,0 +1,108 @@
+# 020 — OPEN-route search-coverage matrix (evidence, not self-assessment)
+
+This report exists to answer one specific objection: that the claim "the literature
+has been searched for each OPEN route" was *self-assessment*. Below is the
+documented evidence — the per-disease OPEN-route inventory (generated from the
+live ledgers) and the mechanism-specific queries run across reports 013 + 019
+(rounds 1–4), with their outcomes.
+
+**It does not claim the search is infinite.** It claims the search is *broad and
+documented*, that the dominant result is robustly negative, and that the few
+positives were graded honestly. The verdict is unchanged: a faithful OPEN
+conjunction across all 22 cancers.
+
+## The OPEN-route inventory (live ledgers)
+
+140 OPEN, 90 PARTIAL, 10 CLOSED routes across 24 program-ledgers (22 cancers; lymphoma
+and urothelial have two programs each). OPEN routes per program-ledger:
+
+| Disease (program) | OPEN routes | O/P/C |
+|---|---|---|
+| agasaca | L4 L5 L6 L9 L10 | 5/5/0 |
+| cns_tumour | L2 L4 L5 L6 L9 L10 | 6/4/0 |
+| ctvt | — | 0/3/7 |
+| gastric_intestinal | L2 L4 L5 L6 L9 L10 | 6/4/0 |
+| hemangiosarcoma | L1 L2 L3 L5 L6 L7 L8 L10 | 8/2/0 |
+| hepatocellular | L2 L4 L5 L9 L10 | 5/4/1 |
+| histiocytic_sarcoma | L1 L2 L3 L5 L6 L7 L8 L9 L10 | 9/1/0 |
+| insulinoma | L4 L5 L9 L10 | 4/6/0 |
+| leukemia | L1 L2 L3 L5 L6 L7 L8 L9 L10 | 9/1/0 |
+| lymphoma (CHOP) | L1 L3 L5 L6 L8 L9 L10 | 7/2/1 |
+| lymphoma (candidate) | L2 L5 L6 L8 L10 | 5/4/1 |
+| mammary | L4 L5 L9 L10 | 4/6/0 |
+| mct | L5 L6 L8 L10 | 4/6/0 |
+| melanoma | L2 L4 L5 L6 L7 L8 L10 | 7/3/0 |
+| multiple_myeloma | L1 L2 L3 L5 L6 L7 L8 L9 L10 | 9/1/0 |
+| nasal_carcinoma | L2 L4 L5 L6 L9 L10 | 6/4/0 |
+| oral_scc | L2 L4 L5 L6 L9 L10 | 6/4/0 |
+| osteosarcoma | L2 L3 L5 L6 L10 | 5/5/0 |
+| pheochromocytoma | L4 L5 L6 L9 L10 | 5/5/0 |
+| pulmonary_carcinoma | L2 L4 L5 L6 L9 L10 | 6/4/0 |
+| soft_tissue_sarcoma | L2 L4 L5 L8 L9 L10 | 6/4/0 |
+| thyroid_carcinoma | L4 L5 L9 L10 | 4/6/0 |
+| urothelial (piroxicam) | L1 L2 L3 L5 L7 L9 L10 | 7/3/0 |
+| urothelial (sorafenib) | L1 L2 L3 L5 L6 L7 L10 | 7/3/0 |
+
+Structure of the 140: the OPEN mass is concentrated in a few cross-cutting
+route-types — **L5 persister/dormancy and L10 metabolic are OPEN in ~every disease**;
+L2 driver, L6 sanctuary, L9 immune and L4 apoptosis account for most of the rest.
+This is why the search was organised by route-type across diseases (a closure-grade
+hit on a cross-cutting route would move many cells at once) rather than as 140
+unrelated lookups.
+
+## Search coverage (reports 013 + 019, rounds 1–4)
+
+~45 mechanism-specific PubMed/ChEMBL/bioRxiv queries beyond the report-013 currency
+pass, spanning every disease and the route-types L2/L4/L5/L6/L9/L10:
+
+- **Round 1** (OPEN-heavy common/haematologic cancers): OSA, lymphoma, hemangiosarcoma,
+  MCT, histiocytic sarcoma, multiple myeloma, leukemia, melanoma, mammary.
+- **Round 2** (remaining diseases + L6 sanctuary axis): agasaca, CNS/glioma,
+  gastric/intestinal, hepatocellular, nasal, oral SCC, pulmonary, STS, thyroid, BBB.
+- **Round 3** (route-specific L9/L10/L6 cells): insulinoma, pheochromocytoma, MM,
+  glioma-CED, melanoma-metabolic, lactate/MCT1, STS-eribulin, urothelial-metabolic.
+- **Round 4** (L9 immune cells + CAR-T/vaccine): MCT, mammary, urothelial, glioma-DC,
+  thyroid, leukemia, gastric, MM.
+
+### Encodings (9 total — all graded sub-closure; no route changed status)
+
+| Disease · route | Finding (PMID) | Grade / why still OPEN |
+|---|---|---|
+| lymphoma L5 | MRD lead-time 42–168 d (42847792) + ctDNA review (42794612) | detection, not eradication |
+| lymphoma L9 | bendamustine CAR-T preconditioning (42969556) | CAR-T persistence still limited |
+| histiocytic_sarcoma L2/L3 | duvelisib PI3Kγ, IC50 287 nM (42129963) | in-vitro cell-line only |
+| osteosarcoma L10 | FDG-PET glycolytic flux (38655687) | imaging/monitoring, not an agent |
+| mammary L10 | metabolic-reprogramming review (37685021) | named targets, no inhibitor tested |
+| pulmonary L2 | SDC4::NRG1 / HER2 fusions (41914575) | genomic target ID, no in-vivo efficacy |
+| hepatocellular L2/L9 | olaparib + surgery + cIL-15, n=1 (42904074) | single case, non-durable |
+| mammary L9 | mRNA BRCA2/p53 vaccine (43019901) | immunogenicity only, efficacy not assessed |
+| leukemia L9 | first-in-canine anti-CD20 CAR-T (41376156) | did not persist/deplete; xenograft-stage |
+
+### Discards on verification (4 — would have overstated)
+
+| PMID | Why rejected |
+|---|---|
+| 42320588 (vodobatinib) | rat/human ADME; MDCK only a permeability assay — not canine oncology |
+| 42096576 (Science STING "CRYSTAL") | dogs a safety species; antitumor efficacy murine/rabbit, biopsy human |
+| 40165710 (Roux-en-Y) | GI/biliary reconstruction for obstruction — not a cancer therapy |
+| 42856641 (sarcomatoid UC) | bioRxiv preprint; canine data a transcriptomic comparator, efficacy murine |
+
+### Representative documented negatives (first-class results)
+
+0 hits: canine OSA dormancy; HSA dormancy/metastasis; MCT microenvironment-resistance;
+glioma-temozolomide-immunotherapy; thyroid-TKI; thyroid-immunotherapy; insulinoma-
+everolimus; pheochromocytoma-toceranib/MIBG; MM-daratumumab; glioma-convection-enhanced-
+delivery; cancer-lactate/MCT1; STS-eribulin; urothelial-metabolic.
+
+## Conclusion
+
+The search is **broad, route-organised, and documented**, not exhaustive-to-infinity —
+no finite search can be, and the diminishing-returns gradient is explicit (round 1
+several finds → round 3 almost all zeros). The dominant, reproducible result is that
+2026 canine oncology on these routes produces **detection, target identification, and
+anecdote**, never bar-meeting eradication/durability. Every positive was graded
+sub-closure and every route stayed OPEN; four plausible-looking hits were rejected as
+not canine-tumor efficacy. Per-disease *re-modelling* is not represented here because it
+requires disease-specific kinetic parameters that are not measured in dogs — fabricating
+them is forbidden (invariant 1). The honest terminus is the faithful OPEN conjunction,
+and the gap is specifically **in-vivo canine durability data that is not yet published**.
