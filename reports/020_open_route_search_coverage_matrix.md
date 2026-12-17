@@ -113,6 +113,28 @@ glioma-temozolomide-immunotherapy; thyroid-TKI; thyroid-immunotherapy; insulinom
 everolimus; pheochromocytoma-toceranib/MIBG; MM-daratumumab; glioma-convection-enhanced-
 delivery; cancer-lactate/MCT1; STS-eribulin; urothelial-metabolic.
 
+### Round 7 — deepest single-route pass (flagship confirmation)
+
+To test the saturation claim rather than assert it, round 7 took the single
+highest-value OPEN route — **osteosarcoma L6, the pulmonary-metastasis sanctuary** —
+and re-searched it through the one lens that can *structurally* close a sanctuary:
+a trafficking/locally-delivered effector (φ→1 by construction, which dose escalation
+cannot buy). Queries: `canine osteosarcoma pulmonary metastasis immunotherapy`
+(2026→) and `canine osteosarcoma inhaled lung metastasis` (2025→), newest-first.
+
+Result: **2 hits, both already accounted for.** The primary-data hit — inhaled
+rhIL-15 ± doxorubicin preconditioning in dogs with established OSA/melanoma lung
+metastases (1 CR >1 yr, ORR 10%, preconditioning no benefit; Luker et al. 2025,
+Vet Oncol, PMID 41041167) — is **already encoded** in `osteosarcoma_escapes.py`
+(`_IL15MAC`), correctly keeping L6 OPEN (a tested local trafficking combination that
+does not meet the durability bar — invariant 6). The second (Zheng 2026, Crit Rev
+Oncol Hematol, PMID 42772655) is a narrative review of preclinical OSA T-cell-therapy
+models, not gradeable primary efficacy data. No ledger change; no verdict change.
+
+This is a first-class negative: the flagship open route, probed through its most
+promising structural mechanism, returned literature the ledger had already captured
+and graded. It is direct evidence the sweep is saturated, not merely asserted to be.
+
 ## Conclusion
 
 The search is **broad, route-organised, and documented**, not exhaustive-to-infinity —
