@@ -1,4 +1,4 @@
-# 022 — Coupled escape models: L5×L6, L5×L7, L6×L9, L1×L3
+# 022 — Coupled escape models: L5×L6, L5×L7, L6×L9, L1×L3, L8×L4, L9×L7
 
 Computational higher-fidelity upgrade. The ten route models each decide one escape
 mechanism in isolation; that is a real simplification, because two routes acting
@@ -108,10 +108,60 @@ inhibitor engages at all** — the two resistance routes compound. The test show
 and `achievable = s_min` exactly at `q_min`. `coupled_efflux_bypass_closure` closes only
 when both kinetic bases and a bar-meeting combination are present and `phi(q) ≥ s_min`.
 
+## Fifth coupling: niche × apoptosis — CAM-DR (L8 × L4)
+
+The apoptosis model (L4) decides whether a BH3-mimetic delivers enough neutralisation to
+breach the anti-apoptotic buffer; it calibrates that buffer in *suspension*. But cell-
+adhesion-mediated drug resistance (CAM-DR) is exactly that stromal contact raises the
+buffer. Composed, the adherent subpopulation's buffer is
+
+```
+cam_dr_buffer = buffer · (1 + pi·(1 − d))      closure needs delivered neutralisation > it
+```
+
+where `pi` is the niche protection (L8) and `d ∈ [0,1]` a niche-disruptor effect.
+
+**What neither single-route model sees.** The apoptosis model (suspension buffer) is
+systematically too optimistic for an adherent tumour by the factor `1 + pi(1−d)`; the
+niche model tracks a kill rate, not the apoptotic threshold. Coupled, a BH3-mimetic
+calibrated in suspension underestimates the adherent requirement, and the only ways to
+close are more neutralisation or a niche disruptor (`d → 1` collapses the buffer back to
+suspension). The test shows a suspension buffer `1.0` rising to `1.5` at `pi=0.5, d=0`,
+an agent delivering `1.2` breaching suspension but **not** the adherent buffer (→ OPEN),
+and a disruptor `d=1` relaxing it so the same agent closes.
+`coupled_niche_apoptosis_closure` closes only when both kinetic bases and a bar-meeting
+BH3-mimetic are present and the tolerable delivered neutralisation breaches the adherent
+buffer.
+
+## Sixth coupling: immune × clonal — antigen loss (L9 × L7)
+
+The immune model (L9) lifts a single kill ceiling `kmax` with checkpoint relief; the
+clonal model (L7) asks every subclone to decline. But immune kill is antigen-dependent,
+so an antigen-negative subclone has `kmax_i = 0` and is **invisible** to the effector — no
+checkpoint relief raises a zero ceiling. Coverage is a conjunction over subclones:
+
+```
+every subclone:  kmax_i·(1 + relief) ≥ g + bar      (never odds, invariant 7)
+```
+
+**The escape neither single-route model sees.** The immune model sees one antigen-positive
+population (so relief always looks sufficient); the clonal model has no immune mechanism.
+Coupled, an antigen-loss variant at any fraction keeps the route OPEN at any relief —
+`uncovered_antigen_subclones` lists it by name and flags it as antigen-loss. The test
+shows a `kmax=0` subclone uncovered even at relief `100×`, the route OPEN naming it, and
+closure only when every subclone retains the antigen with a sufficient ceiling and a
+bar-meeting relief is in hand.
+
 ## Verification
 
-- `pytest tests/test_onc_escape.py` → 73 passed (5 coupled-model tests: the L5xL6 cap is
+- `pytest tests/test_onc_escape.py` → 75 passed (7 coupled-model tests: the L5×L6 cap is
   strictly below either single route and scales as `1/phi`; the closure refuses every
-  unmeasured input; and the L5xL7 worst-cap subclone is not the worst-proliferating one; and the L6xL9 phi=1 advantage trades off against local immune suppression; and the L1xL3 pump throttles the bypass inhibitor so high MDR forces near-complete efflux block). Full suite 196 passed
-  / 2 skipped.
+  unmeasured input; the L5×L7 worst-cap subclone is not the worst-proliferating one; the
+  L6×L9 φ=1 advantage trades off against local immune suppression; the L1×L3 pump throttles
+  the bypass inhibitor so high MDR forces near-complete efflux block; the L8×L4 CAM-DR
+  buffer exceeds the suspension buffer and a niche disruptor relaxes it; and the L9×L7
+  antigen-loss subclone defeats any checkpoint relief). Full suite 198 passed / 2 skipped.
 - `ruff check src/canine_onc` → clean.
+- Live verdict unchanged: **140 OPEN / 90 PARTIAL / 10 CLOSED** — every coupling registers
+  no route and changes no verdict; each is an analysis primitive that makes closure
+  *harder*, never easier.

@@ -55,28 +55,36 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from canine_onc.escape.apoptotic_priming import ApoptoticPriming
 from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
 from canine_onc.escape.efflux_kinetics import EffluxKinetics, intracellular_fraction
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.immune_dynamics import ImmuneControl
 from canine_onc.escape.margin import GrowthBar
+from canine_onc.escape.niche_protection import NicheProtection
 from canine_onc.escape.persister import PersisterKinetics
 from canine_onc.escape.routes import ClosureStatus, EscapeRoute, RouteClosure
 from canine_onc.escape.sanctuary import SanctuaryReach
 
 __all__ = [
+    "ImmuneSubclone",
     "PersisterSubclone",
     "achievable_bypass_suppression",
+    "cam_dr_buffer",
+    "clonal_immune_closure",
     "clonal_persister_cap",
     "clonal_persister_closure",
     "coupled_closure",
     "coupled_efflux_bypass_closure",
     "coupled_eradication_cap",
     "coupled_immune_sanctuary_kill",
+    "coupled_niche_apoptosis_closure",
     "immune_sanctuary_closure",
     "min_efflux_inhibition_for_bypass",
+    "min_neutralisation_in_niche",
     "min_sanctuary_checkpoint_relief",
     "min_sanctuary_persister_kill",
+    "uncovered_antigen_subclones",
     "uncovered_persister_subclones",
 ]
 
@@ -525,4 +533,219 @@ def coupled_efflux_bypass_closure(
                             derived, sites_open=caveat_sites)
     return RouteClosure(route, ClosureStatus.CLOSED,
                         f"bypass node arrested despite efflux (margin {margin:+.2f})",
+                        derived)
+
+
+# ---------------------------------------------------------------------------
+# Coupled niche x apoptosis: cell-adhesion-mediated drug resistance (L8 x L4)
+# ---------------------------------------------------------------------------
+# The apoptosis model closes L4 when the delivered BH3-mimetic neutralisation x breaches
+# the anti-apoptotic buffer. But stromal contact (L8) is not merely a kill shield -- it
+# *raises* the anti-apoptotic reserve (CAM-DR: adhesion up-regulates BCL-2/BCL-xL/MCL-1).
+# Compose them: the adherent subpopulation's effective buffer is buffer*(1 + pi*(1-d)),
+# so a BH3-mimetic calibrated in suspension underestimates what adherent cells need, and
+# the population is covered only if even the adherent (worst) cells are breached. A niche
+# disruptor (d->1) collapses the amplification back to the suspension buffer.
+
+
+def cam_dr_buffer(niche: NicheProtection, priming: ApoptoticPriming, disruption: float) -> float:
+    """Anti-apoptotic buffer of the adherent subpopulation under CAM-DR.
+
+    ``buffer * (1 + pi*(1 - d))``: stromal protection ``pi`` raises the BH3-mimetic
+    neutralisation needed to breach MOMP; a niche disruptor ``d`` in [0,1] relaxes it back
+    toward the suspension buffer (``d=1`` -> buffer).
+    """
+    if not (0.0 <= disruption <= 1.0):
+        raise ValueError("disruption d must lie in [0, 1]")
+    return priming.buffer * (1.0 + niche.protection * (1.0 - disruption))
+
+
+def min_neutralisation_in_niche(
+    niche: NicheProtection, priming: ApoptoticPriming, x_available: float, disruption: float
+) -> float:
+    """Additional BH3-mimetic neutralisation needed to breach the adherent (CAM-DR) buffer,
+    given what is delivered: ``max(0, cam_dr_buffer - x_available)``. Larger than the
+    suspension requirement by exactly the niche amplification ``buffer*pi*(1-d)``.
+    """
+    if x_available < 0:
+        raise ValueError("x_available must be non-negative")
+    return max(0.0, cam_dr_buffer(niche, priming, disruption) - x_available)
+
+
+def coupled_niche_apoptosis_closure(
+    route: EscapeRoute,
+    *,
+    niche: NicheProtection,
+    priming: ApoptoticPriming,
+    neutralisation: float,
+    x_max: float,
+    disruption: float = 0.0,
+    evidence: Claim | None = None,
+    caveat_sites: tuple[str, ...] = (),
+) -> RouteClosure:
+    """Decide the coupled niche-apoptosis (CAM-DR) route from the composed arithmetic.
+
+    OPEN unless both kinetic bases are bar-meeting, a bar-meeting agent evidence is in
+    hand, AND the tolerable delivered neutralisation breaches the *adherent* buffer
+    ``buffer*(1 + pi*(1-d))`` (not the suspension buffer). Strictly harder than the
+    suspension apoptosis gate: the niche raises the bar it must clear.
+    """
+    required = cam_dr_buffer(niche, priming, disruption)
+    delivered = min(neutralisation, x_max)
+
+    open_reason: str | None = None
+    if not niche.basis_meets_bar:
+        open_reason = ("niche protection (pi) is not measured in dogs; the CAM-DR buffer "
+                       f"{required:.3f} rests on an illustrative basis")
+    elif not priming.basis_meets_bar:
+        open_reason = (f"apoptotic priming (buffer) is not measured in dogs; the adherent buffer "
+                       f"{required:.3f} rests on an illustrative basis")
+    elif evidence is None or evidence.is_open:
+        open_reason = "no bar-meeting BH3-mimetic (+/- niche disruptor) combination is in hand"
+    elif delivered <= required:
+        open_reason = (f"tolerable neutralisation {delivered:.3f} does not breach the adherent CAM-DR "
+                       f"buffer {required:.3f} (suspension buffer {priming.buffer:.3f} amplified by "
+                       f"pi={niche.protection:.2f} at disruption d={disruption:.2f})")
+
+    if open_reason is not None:
+        return RouteClosure(route, ClosureStatus.OPEN, f"none ({open_reason})", None)
+
+    margin = delivered - required
+    derived = Claim(
+        name=f"{route.tag}-coupled-niche-apoptosis-margin",
+        statement=(
+            f"Coupled L8xL4 (CAM-DR) model: tolerable neutralisation {delivered:.3f} breaches the "
+            f"adherent buffer {required:.3f} = suspension {priming.buffer:.3f} x (1+pi*(1-d)) at "
+            f"pi={niche.protection:.2f}, d={disruption:.2f} -> margin {margin:+.3f}."
+        ),
+        provenance=Provenance(
+            Grade.DERIVED,
+            source=f"derivation:coupled-niche-apoptosis+{evidence.provenance.source}",
+            note="adhesion raises the anti-apoptotic reserve (CAM-DR); a BH3-mimetic calibrated in "
+                 "suspension underestimates the adherent requirement, which neither single-route model sees",
+        ),
+        tags=evidence.tags,
+    )
+    if caveat_sites:
+        return RouteClosure(route, ClosureStatus.PARTIAL,
+                            f"adherent CAM-DR buffer breached (margin {margin:+.3f}); named sites remain",
+                            derived, sites_open=caveat_sites)
+    return RouteClosure(route, ClosureStatus.CLOSED,
+                        f"adherent CAM-DR buffer breached (margin {margin:+.3f})",
+                        derived)
+
+
+# ---------------------------------------------------------------------------
+# Coupled immune x clonal heterogeneity: antigen-loss escape (L9 x L7)
+# ---------------------------------------------------------------------------
+# The immune model lifts the kill ceiling kmax with checkpoint relief; the clonal model
+# asks every subclone to decline. Compose them per subclone: immune kill is antigen-
+# dependent, so an antigen-negative subclone has kmax_i = 0 and is INVISIBLE to the
+# effector -- no amount of checkpoint relief raises a zero ceiling. Coverage requires
+# every subclone's relieved ceiling kmax_i*(1+relief) to beat regrowth+bar; the worst
+# subclone is the antigen-loss variant, which the immune model (one antigen-positive
+# population) and the clonal model (no immune mechanism) each miss.
+
+
+@dataclass(frozen=True)
+class ImmuneSubclone:
+    """One subclone with its own antigen-dependent immune-kill ceiling, with provenance.
+
+    ``fraction`` in [0, 1]; ``kmax`` the saturating immune kill on THIS subclone (per day) --
+    ``0`` for an antigen-loss variant the effector cannot see. ``basis`` is the evidence for
+    the rates; an illustrative/ASSUMED basis cannot license a closure.
+    """
+
+    name: str
+    fraction: float
+    kmax: float
+    basis: Claim
+
+    def __post_init__(self) -> None:
+        if not self.name:
+            raise ValueError("subclone name must be non-empty")
+        if not (0.0 <= self.fraction <= 1.0):
+            raise ValueError("subclone fraction must lie in [0, 1]")
+        if self.kmax < 0:
+            raise ValueError("kmax must be non-negative")
+
+    @property
+    def basis_meets_bar(self) -> bool:
+        return not self.basis.is_open
+
+
+def uncovered_antigen_subclones(
+    subclones: tuple[ImmuneSubclone, ...], g: float, relief: float, bar: GrowthBar
+) -> tuple[str, ...]:
+    """Names of subclones whose relieved immune kill ``kmax_i*(1+relief)`` fails to beat
+    regrowth by the bar (``< g + bar``). Antigen-loss variants (``kmax=0``) are always here.
+    """
+    if relief < 0:
+        raise ValueError("relief cannot be negative")
+    need = g + bar.rate_per_day
+    return tuple(sc.name for sc in subclones if sc.kmax * (1.0 + relief) < need)
+
+
+def clonal_immune_closure(
+    route: EscapeRoute,
+    *,
+    subclones: tuple[ImmuneSubclone, ...],
+    g: float,
+    relief: float,
+    bar: GrowthBar,
+    relief_evidence: Claim | None = None,
+    caveat_sites: tuple[str, ...] = (),
+) -> RouteClosure:
+    """Decide the coupled immune-clonal (antigen-loss) route as a conjunction over subclones.
+
+    Never odds (invariant 7). OPEN unless every subclone basis is bar-meeting, a
+    bar-meeting checkpoint-relief is in hand, AND every subclone's relieved immune kill
+    beats regrowth+bar. An antigen-loss subclone (kmax=0) keeps it OPEN at any relief --
+    the escape neither single-route model sees.
+    """
+    if not subclones:
+        raise ValueError("need at least one subclone")
+    if g <= 0:
+        raise ValueError("g (regrowth rate) must be positive")
+    uncovered = uncovered_antigen_subclones(subclones, g, relief, bar)
+    antigen_loss = tuple(sc.name for sc in subclones if sc.kmax == 0.0)
+
+    open_reason: str | None = None
+    if any(not sc.basis_meets_bar for sc in subclones):
+        illustrative = tuple(sc.name for sc in subclones if not sc.basis_meets_bar)
+        open_reason = f"subclone immune kinetics not measured in dogs ({', '.join(illustrative)})"
+    elif relief_evidence is None or relief_evidence.is_open:
+        open_reason = "no bar-meeting checkpoint-relief evidence; the immune ceilings are unlifted"
+    elif uncovered:
+        tail = f" (antigen-loss: {', '.join(antigen_loss)})" if antigen_loss else ""
+        open_reason = (f"subclones not controlled past regrowth+bar {g + bar.rate_per_day:.3f}/day: "
+                       f"{', '.join(uncovered)}{tail}")
+
+    if open_reason is not None:
+        return RouteClosure(route, ClosureStatus.OPEN, f"none ({open_reason})", None)
+
+    worst = min(sc.kmax * (1.0 + relief) for sc in subclones)
+    margin = worst - (g + bar.rate_per_day)
+    derived = Claim(
+        name=f"{route.tag}-coupled-immune-clonal-margin",
+        statement=(
+            f"Coupled L9xL7 model: every subclone's relieved immune kill clears regrowth+bar; "
+            f"worst {worst:.3f}/day vs {g + bar.rate_per_day:.3f}/day -> margin {margin:+.3f}/day "
+            f"over {len(subclones)} named subclones (all antigen-positive)."
+        ),
+        provenance=Provenance(
+            Grade.DERIVED,
+            source=f"derivation:coupled-immune-clonal+{relief_evidence.provenance.source}",
+            note="boolean conjunction over named subclones (never odds); an antigen-loss subclone "
+                 "(kmax=0) is invisible to the effector and no checkpoint relief helps, which the "
+                 "single-route immune and clonal models each miss",
+        ),
+        tags=relief_evidence.tags,
+    )
+    if caveat_sites:
+        return RouteClosure(route, ClosureStatus.PARTIAL,
+                            f"every subclone immune-controlled (margin {margin:+.3f}/day); named sites remain",
+                            derived, sites_open=caveat_sites)
+    return RouteClosure(route, ClosureStatus.CLOSED,
+                        f"every subclone immune-controlled (margin {margin:+.3f}/day)",
                         derived)

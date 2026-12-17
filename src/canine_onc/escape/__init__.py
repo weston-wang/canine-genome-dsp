@@ -77,8 +77,10 @@ from canine_onc.escape.coupled_escape import (
     coupled_immune_sanctuary_kill,
     immune_sanctuary_closure,
     min_efflux_inhibition_for_bypass,
+    min_neutralisation_in_niche,
     min_sanctuary_checkpoint_relief,
     min_sanctuary_persister_kill,
+    uncovered_antigen_subclones,
     uncovered_persister_subclones,
 )
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
@@ -246,6 +248,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "achievable_bypass_suppression",
     "coupled_efflux_bypass_closure",
     "min_efflux_inhibition_for_bypass",
+    # higher-fidelity coupled niche-apoptosis (CAM-DR) model (L8 x L4)
+    "cam_dr_buffer",
+    "coupled_niche_apoptosis_closure",
+    "min_neutralisation_in_niche",
+    # higher-fidelity coupled immune-clonal (antigen-loss) model (L9 x L7)
+    "ImmuneSubclone",
+    "clonal_immune_closure",
+    "uncovered_antigen_subclones",
     # higher-fidelity two-compartment sanctuary/distant-reservoir model (L6)
     "SanctuaryReach",
     "delivered_kill",

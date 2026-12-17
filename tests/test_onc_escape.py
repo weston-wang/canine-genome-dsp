@@ -1601,6 +1601,88 @@ def test_coupled_efflux_bypass_pump_throttles_the_bypass_inhibitor():
     assert rc4.status is ClosureStatus.OPEN
 
 
+def test_coupled_niche_apoptosis_cam_dr_raises_the_apoptotic_buffer():
+    """Higher-fidelity L8xL4: stromal contact raises the anti-apoptotic buffer to
+    buffer*(1+pi*(1-d)); a BH3-mimetic calibrated in suspension underestimates the
+    adherent requirement, and a niche disruptor relaxes it back."""
+    from canine_onc.escape.apoptotic_priming import ApoptoticPriming
+    from canine_onc.escape.coupled_escape import (
+        cam_dr_buffer,
+        coupled_niche_apoptosis_closure,
+        min_neutralisation_in_niche,
+    )
+    from canine_onc.escape.niche_protection import NicheProtection
+
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    niche = NicheProtection(g=0.09, adherent_fraction=0.8, protection=0.5,
+                            basis=Claim("n", "illustrative", prov))
+    priming = ApoptoticPriming(g0=0.2, buffer=1.0, basis=Claim("a", "illustrative", prov))
+    # suspension buffer 1.0; adherent buffer at d=0 is 1.0*(1+0.5) = 1.5
+    assert cam_dr_buffer(niche, priming, 0.0) == pytest.approx(1.5)
+    # a niche disruptor relaxes it back toward suspension
+    assert cam_dr_buffer(niche, priming, 1.0) == pytest.approx(1.0)
+    # a BH3-mimetic delivering x=1.2 breaches suspension (1.0) but NOT the adherent buffer (1.5)
+    assert min_neutralisation_in_niche(niche, priming, 1.2, 0.0) == pytest.approx(0.3)
+
+    route = EscapeRoute("L8xL4", "niche-apoptosis", "CAM-DR", "coupled", "test")
+    agent = Claim("bh3", "measured BH3-mimetic", Provenance(Grade.MEASURED, source="PMID:4"))
+    m_niche = NicheProtection(g=0.09, adherent_fraction=0.8, protection=0.5,
+                              basis=Claim("n", "measured", Provenance(Grade.MEASURED, source="PMID:5")))
+    m_priming = ApoptoticPriming(g0=0.2, buffer=1.0,
+                                 basis=Claim("a", "measured", Provenance(Grade.MEASURED, source="PMID:6")))
+    # (a) x=1.2 > suspension buffer but < adherent buffer 1.5 -> OPEN (CAM-DR)
+    rc = coupled_niche_apoptosis_closure(route, niche=m_niche, priming=m_priming,
+                                         neutralisation=1.2, x_max=5.0, disruption=0.0, evidence=agent)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+    # (b) adding a niche disruptor d=1 collapses the buffer to 1.0 -> x=1.2 now breaches -> CLOSED
+    rc2 = coupled_niche_apoptosis_closure(route, niche=m_niche, priming=m_priming,
+                                          neutralisation=1.2, x_max=5.0, disruption=1.0, evidence=agent)
+    assert rc2.status is ClosureStatus.CLOSED and rc2.evidence.provenance.grade is Grade.DERIVED
+    # (c) unmeasured (ASSUMED) niche basis -> OPEN even when the math would otherwise close
+    open_niche = NicheProtection(
+        g=0.09, adherent_fraction=0.8, protection=0.5,
+        basis=Claim("n", "illustrative", Provenance(Grade.ASSUMED, source="assumption:illustrative")))
+    rc3 = coupled_niche_apoptosis_closure(route, niche=open_niche, priming=m_priming,
+                                          neutralisation=5.0, x_max=5.0, disruption=1.0, evidence=agent)
+    assert rc3.status is ClosureStatus.OPEN and rc3.evidence is None
+
+
+def test_coupled_immune_clonal_antigen_loss_subclone_defeats_any_checkpoint_relief():
+    """Higher-fidelity L9xL7: an antigen-negative subclone has kmax=0, so no checkpoint
+    relief controls it; coverage needs every subclone's relieved kill to beat g+bar."""
+    from canine_onc.escape.coupled_escape import (
+        ImmuneSubclone,
+        clonal_immune_closure,
+        uncovered_antigen_subclones,
+    )
+    from canine_onc.escape.margin import LYMPHOMA_GROWTH_BAR
+
+    bar = LYMPHOMA_GROWTH_BAR  # 0.09/day
+    g = 0.09
+    prov = Provenance(Grade.DERIVED, source="derivation:illustrative")
+    basis = Claim("sc", "illustrative", prov)
+    antigen_pos = ImmuneSubclone("antigen-pos", 0.9, kmax=0.40, basis=basis)
+    antigen_loss = ImmuneSubclone("antigen-loss", 0.1, kmax=0.0, basis=basis)
+    clones = (antigen_pos, antigen_loss)
+    # even enormous relief cannot control the kmax=0 subclone
+    assert "antigen-loss" in uncovered_antigen_subclones(clones, g, relief=100.0, bar=bar)
+    route = EscapeRoute("L9xL7", "immune-clonal", "antigen loss", "coupled", "test")
+    relief_ok = Claim("r", "measured relief", Provenance(Grade.MEASURED, source="PMID:8"))
+    rc = clonal_immune_closure(route, subclones=clones, g=g, relief=1.0, bar=bar,
+                               relief_evidence=relief_ok)
+    assert rc.status is ClosureStatus.OPEN and rc.evidence is None
+    assert "antigen-loss" in rc.closing_mechanism
+    # if every subclone retains the antigen with a sufficient ceiling -> CLOSED
+    all_pos = (antigen_pos, ImmuneSubclone("minor-pos", 0.1, kmax=0.30, basis=basis))
+    rc2 = clonal_immune_closure(route, subclones=all_pos, g=g, relief=0.0, bar=bar,
+                                relief_evidence=relief_ok)
+    assert rc2.status is ClosureStatus.CLOSED and rc2.evidence.provenance.grade is Grade.DERIVED
+    # no relief evidence -> OPEN
+    rc3 = clonal_immune_closure(route, subclones=all_pos, g=g, relief=0.0, bar=bar,
+                                relief_evidence=None)
+    assert rc3.status is ClosureStatus.OPEN
+
+
 def test_open_verdict_is_data_gated_not_analysis_gated():
     """Shows (not asserts) that the OPEN conjunction can only move with new measured
     data, never by re-analysis of what is already in the repository.
