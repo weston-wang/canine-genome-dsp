@@ -2713,3 +2713,33 @@ Why it is still not closed: not because the deficit is large, but because no bar
 arm here has a canine rate. Radiotherapy is the strongest candidate precisely because its
 penetration is not a parameter; the cohort's authors decline to attribute outcome to modality, so
 it stays unpriced.
+
+### Report 106 — a second canine arm, priced from a controlled comparison
+
+**No route status changed.** Lymphoma remains **9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT
+DURABLE.**
+
+`canine_onc.escape.radiotherapy_arm` prices low-dose-rate sequential half-body radiotherapy
+(6 Gy) against report 104's recorded requirement for "a second antigen-independent,
+MOMP-independent arm with a canine rate". Sources, both canine and both controlled: PMID 42525883
+(75 treated vs 115 controls; median PFS 532 vs 296 d, median OS 752 vs 457 d, both P < .0001) and
+PMID 37700548 (9 vs 9 blind-matched; **medians not reached** at 730 d vs 261/286 d; HR 0.218 and
+0.173).
+
+| Quantity | Value |
+|---|---|
+| Increment bracket | 0.0030–0.0085/day (3.3–9.5% of bar) |
+| Course depth added | 0.97–2.70 logs |
+| α_eff (inverted, effective) | 0.233–0.649/Gy |
+| `sweep_effective_alpha()` | **ROBUSTLY_OPEN, 0/2002** |
+| Routes promoted / demoted | none / none |
+
+Orthogonality: **efflux and antigen YES by physics; the mitochondrial pore NO** (LDR lymphocyte
+selectivity attributed to apoptotic induction). So report 104's nine-cell correlation is reduced
+on two axes and unmoved on the one that matters most — L4 and L8 still share one mechanism.
+Recorded in `orthogonal_arm_closure.the_single_point_of_failure()` as
+`partially_decorrelated_in_report_106`, which does not retract the original requirement.
+
+**Cannot bear on L6**: PMID 42525883 excluded dogs with central nervous involvement by design, and
+neither paper states the cranial field border. The ceiling is marrow and is measured; no
+marrow-sparing variant is priced.

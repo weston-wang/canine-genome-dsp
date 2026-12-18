@@ -12046,3 +12046,164 @@ def test_report_068s_second_l6_finding_is_not_paid_by_the_wiring_fix() -> None:
     assert len(paid) == 1
     assert "is NOT paid and survives this fix" in paid[0]
     assert "metabolic rather than spontaneous" in paid[0]
+
+
+# ---------------------------------------------------------------------------
+# report 106 -- the radiotherapy arm, priced from a controlled canine comparison
+# ---------------------------------------------------------------------------
+
+
+def test_the_radiotherapy_increment_is_a_small_fraction_of_the_bar() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    lo, hi = radiotherapy_arm.increment_bracket_per_day()
+    assert lo == pytest.approx(0.002974, abs=1e-6)
+    assert hi == pytest.approx(0.008529, abs=1e-6)
+    bar = radiotherapy_arm.LYMPHOMA_BAR_PER_DAY
+    assert 0.03 < lo / bar < 0.04
+    assert 0.09 < hi / bar < 0.10
+
+
+def test_the_radiotherapy_arm_closes_nothing_alone() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    incs = radiotherapy_arm.radiotherapy_increments()
+    assert len(incs) == 3
+    assert not any(i.closes_anything_alone for i in incs)
+    moved = radiotherapy_arm.what_the_radiotherapy_arm_moves()
+    assert moved["closes_nothing_alone"] is True
+    assert moved["routes_promoted"] == ()
+    assert moved["routes_demoted"] == ()
+
+
+def test_report_106_changed_no_route_status() -> None:
+    """The arm is new evidence, not a promotion. The program is unchanged by it."""
+    from canine_onc.escape import lymphoma_closure_program
+
+    summary = lymphoma_closure_program.program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+    partial = tuple(d.route for d in summary["decisions"] if d.status == "PARTIAL")
+    assert partial == ("L6",)
+
+
+def test_the_censored_endpoint_is_used_as_a_lower_bound_only() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    incs = {i.endpoint: i for i in radiotherapy_arm.radiotherapy_increments()}
+    dfi = incs["DFI"]
+    assert dfi.treated_is_censored is True
+    # The treated median was NOT reached, so the horizon stands in for it and the resulting
+    # rate understates the arm. It must therefore be the largest of the three, and declared.
+    assert dfi.increment_per_day == max(i.increment_per_day for i in incs.values())
+    alpha = radiotherapy_arm.effective_alpha_bracket()["per_endpoint"]
+    bounds = {k: v["is_a_lower_bound"] for k, v in alpha.items()}
+    assert sum(bounds.values()) == 1
+    assert any("37700548" in k and v for k, v in bounds.items())
+
+
+def test_the_radiotherapy_arm_is_orthogonal_on_two_axes_of_three() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    table = radiotherapy_arm.RADIOTHERAPY_ORTHOGONALITY
+    orthogonal = {k for k, (flag, _why) in table.items() if flag}
+    assert orthogonal == {"efflux (L1)", "antigen (L2, L7's antigen-negative corner)"}
+    pore = table["the mitochondrial pore (L4, L8)"]
+    assert pore[0] is False
+    assert "apoptotic" in pore[1]
+    moved = radiotherapy_arm.what_the_radiotherapy_arm_moves()
+    assert "two axes out of three" in moved["decorrelates_report_104_partially"]
+    assert "antigen-independent only" in moved["decorrelates_report_104_partially"]
+
+
+def test_report_104s_single_point_of_failure_is_only_partially_discharged() -> None:
+    from canine_onc.escape import orthogonal_arm_closure
+
+    spof = orthogonal_arm_closure.the_single_point_of_failure()
+    note = spof["partially_decorrelated_in_report_106"]
+    assert "TWO AXES OUT OF THREE" in note
+    assert "NOT orthogonal to the mitochondrial pore" in note
+    # The original requirement is not retracted: an MOMP-independent arm is still wanted.
+    assert "MOMP-independent" in spof["what_would_decorrelate_it"]
+
+
+def test_the_radiotherapy_arm_cannot_be_applied_to_l6_by_design() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    moved = radiotherapy_arm.what_the_radiotherapy_arm_moves()
+    why = moved["cannot_be_applied_to_l6"]
+    assert "exclusion criteria" in why
+    assert radiotherapy_arm.LARGE_COHORT["cns_was_an_exclusion_criterion"] is True
+    shares = moved["covers_this_share_of_l6s_deficit_if_it_could"]
+    # The arithmetic is reported, and labelled as not being evidence.
+    assert 0.2 < shares["at_the_pfs_increment"] < 0.3
+    assert 0.4 < shares["at_the_censored_bound"] < 0.5
+    assert "cannot be applied to L6" in shares["but"]
+
+
+def test_the_effective_alpha_is_inverted_from_the_outcome_not_assumed() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    bracket = radiotherapy_arm.effective_alpha_bracket()
+    alphas = [v["alpha_eff_per_gy"] for v in bracket["per_endpoint"].values()]
+    assert min(alphas) == pytest.approx(0.2330, abs=1e-3)
+    assert max(alphas) == pytest.approx(0.6486, abs=1e-3)
+    assert "NOT a radiobiological alpha" in bracket["what_alpha_eff_absorbs"]
+    assert bracket["alpha_beta_assumed"] == 10.0
+    # Round-trip: the inverted alpha reproduces the depth it was derived from.
+    for inc in radiotherapy_arm.radiotherapy_increments():
+        a = radiotherapy_arm.effective_alpha_per_gy(inc.course_logs)
+        d = radiotherapy_arm.HBRT_DOSE_GY
+        beta = a / radiotherapy_arm.ALPHA_BETA_GY
+        assert (a * d + beta * d * d) / math.log(10.0) == pytest.approx(inc.course_logs)
+
+
+def test_the_alpha_beta_sweep_cannot_manufacture_kill() -> None:
+    from canine_onc.escape import radiotherapy_arm
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = radiotherapy_arm.sweep_effective_alpha()
+    assert res.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert res.n_closed == 0
+    assert res.n_samples == 2002
+    assert any("cannot manufacture kill" in c for c in res.contingent_on)
+
+
+def test_a_non_positive_radiotherapy_increment_is_refused() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    with pytest.raises(ValueError, match="must out-kill the control"):
+        radiotherapy_arm.RadiotherapyIncrement(
+            endpoint="synthetic_harmful",
+            source_pmid="0",
+            treated_days=100.0,
+            control_days=200.0,
+            treated_kill_per_day=0.05,
+            control_kill_per_day=0.06,
+            increment_per_day=-0.01,
+            treated_is_censored=False,
+        )
+    with pytest.raises(ValueError, match="course depth must be positive"):
+        radiotherapy_arm.effective_alpha_per_gy(0.0)
+
+
+def test_the_radiotherapy_ceiling_is_marrow_and_measured() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    assert "hypocellularity" in radiotherapy_arm.MARROW_CEILING
+    assert "MARROW-limited rather than" in radiotherapy_arm.MARROW_CEILING
+    assert "marrow-sparing variant" in radiotherapy_arm.MARROW_CEILING
+
+
+def test_the_radiotherapy_claim_is_derived_and_declares_what_it_stipulates() -> None:
+    from canine_onc.escape import radiotherapy_arm
+
+    claim = radiotherapy_arm.radiotherapy_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.transfer_direction.startswith("none")
+    stip = claim.provenance.stipulated_inputs
+    assert len(stip) == 3
+    assert "Neither comparison is randomised" in claim.provenance.note
+    assert any("backbone schedule" in s for s in stip)

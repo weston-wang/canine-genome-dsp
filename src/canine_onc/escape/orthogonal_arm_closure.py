@@ -481,6 +481,18 @@ def the_single_point_of_failure(closed_routes: int = 9) -> dict:
             "063); the BH3-mimetic remains blocked on 18 uncollected per-dog EC50s "
             "(PMID 36433867). Either would make the conjunction mean what it appears to mean."
         ),
+        "partially_decorrelated_in_report_106": (
+            "TWO AXES OUT OF THREE. Low-dose-rate half-body radiotherapy is priced in "
+            "`radiotherapy_arm` from a controlled canine comparison (75 vs 115, and 9 vs 9 with "
+            "CENSORED medians). It is orthogonal to efflux and to antigen BY PHYSICS -- a photon "
+            "is not pump cargo and engages no target -- so L1, L2 and L7's antigen-negative "
+            "corner no longer rest on the phagocytic arm alone. It is NOT orthogonal to the "
+            "mitochondrial pore: low-dose-rate lymphocyte selectivity is attributed to apoptotic "
+            "induction, so L4 and L8, whose closures are built on the target running no death "
+            "programme, still share one mechanism. The arm's increment is also only "
+            "0.0030-0.0085/day, 3.3-9.5% of the bar, so it substitutes for nothing. The "
+            "correlation is reduced on two axes and unmoved on the one that matters most."
+        ),
     }
 
 

@@ -2334,3 +2334,26 @@ limitations of that promotion:
   carries no information and is not read as one requirement being the stricter.
 - **The verdict did not move.** L6 remains the single non-closed route and the conjunction still
   fails.
+
+## Report 106 — the radiotherapy arm (`canine_onc.escape.radiotherapy_arm`)
+
+- The arm's increment, **0.0030–0.0085/day (3.3–9.5% of the bar)**, closes **no route**. It is
+  reported because the evidence quality is high, not because the rate is large.
+- `alpha_eff` (0.233–0.649/Gy) is an **effective whole-body-equivalent** value inverted from the
+  measured outcome. It absorbs half-body geometry, the inter-fraction interval, translocation from
+  the unirradiated half, and repopulation. **It is not a radiobiological alpha for canine lymphoma
+  cells**; using it as one overstates what 6 Gy does to a cell. α/β = 10 is assumed and swept.
+- **Neither comparison is randomised.** PMID 42525883 uses a contemporaneous institutional
+  control; PMID 37700548 uses blind-matched historical controls and **stopped early on an interim
+  analysis**, which inflates effect size. The treated arms also differ from controls in
+  chemotherapy schedule.
+- The DFI increment is a **lower bound only**: the treated median was not reached, so the 730-day
+  horizon stands in for it.
+- The arm is **not MOMP-independent**. Report 104's single point of failure is discharged on two
+  axes of three; **L4 and L8 still rest on one mechanism**.
+- The arm **cannot be applied to L6**: PMID 42525883 names central nervous involvement among its
+  exclusion criteria, and neither paper states where the cranial field border sits. The share-of-
+  deficit figures (25.6%, 42.1%) are arithmetic and are labelled as not being evidence.
+- The ceiling is **marrow**, measured (grade 3 hypocellularity 16%/40% before the caudal
+  fraction). **No marrow-sparing variant is priced**, and nothing here claims the increment would
+  grow if one were.

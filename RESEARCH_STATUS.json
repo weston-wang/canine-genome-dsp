@@ -195,6 +195,15 @@
         "falsifier": "A hydrolysis half-life for nimustine in buffer at physiological pH below 20.794 minutes fails the barrier side across the whole equilibration range and moves L6 towards OPEN. A canine CNS lymphoma series with a censored survival distribution and a modality breakdown could close it or refute it, and the direction is not predictable from the cohort median. A per-modality rate for craniospinal radiotherapy exceeding 0.0203/day as an addition would close the route on a barrier-independent arm, which is the only visible path to DURABLE.",
         "ledger_effect": "None on status: L6 PARTIAL before and after, program 9 CLOSED / 1 PARTIAL / 0 OPEN, verdict NOT DURABLE. Report 068's finding 1 is RETIRED as paid and its finding 2 (the derivation cannot price prednisolone, whose elimination is metabolic rather than spontaneous) survives. dominant_unknown now reports one pivoting route instead of three and its binding threshold rose from 0.300/day to 0.401916/day, which lands within 0.04% of the eradication requirement -- recorded as a coincidence from unrelated chains, not an ordering.",
         "report": "reports/105_the_last_route_had_a_case_report_where_a_population_exists.md"
+      },
+      {
+        "id": "CP-081",
+        "claim": "Low-dose-rate sequential half-body radiotherapy (6 Gy) adds a course-averaged 0.0030-0.0085/day (3.3-9.5% of the lymphoma growth bar) over a chemotherapy control in two controlled canine comparisons, closing no escape route on its own; it is orthogonal to efflux and antigen by physics but NOT to the mitochondrial pore, so it discharges two of the three conditions report 104 set for decorrelating the nine-route phagocytic-arm dependency.",
+        "evidence": "PMID 42525883 (75 treated vs 115 controls, median PFS 532 vs 296 d, median OS 752 vs 457 d, both P<.0001, grade 3 marrow hypocellularity 16%/40% before the caudal fraction) and PMID 37700548 (9 vs 9 blind-matched, medians NOT REACHED at 730 d vs 261/286 d, HR 0.218 and 0.173, stopped early on interim analysis), each median inverted on report 094's pinned lethal-burden depth and differenced. sweep_effective_alpha() ROBUSTLY_OPEN 0/2002 across alpha/beta 3-20.",
+        "module": "canine_onc.escape.radiotherapy_arm",
+        "report": "reports/106_a_second_arm_answers_two_of_the_three_questions_report_104_asked.md",
+        "falsifier": "a canine LDR-HBRT series reporting the cranial field border and including or stratifying CNS-involved dogs; or a marrow-sparing geometry with a measured increment; or a canine in vitro alpha/beta for lymphoma, against which alpha_eff could be compared and the geometry loss quantified rather than absorbed",
+        "limitations": "neither comparison is randomised; the smaller stopped early, which inflates effect size; the DFI increment is a lower bound because the treated median was not reached; alpha_eff is an effective whole-body-equivalent value and NOT a radiobiological alpha; the arm cannot be applied to L6 because central nervous involvement was an exclusion criterion; no route status changed"
       }
     ],
     "proposed": [
