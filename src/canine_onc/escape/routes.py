@@ -29,7 +29,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from enum import Enum
 
-from canine_onc.escape.evidence import Claim
+from canine_onc.escape.evidence import Claim, Grade
 
 __all__ = [
     "ClosureLedger",
@@ -90,6 +90,25 @@ class RouteClosure:
                 raise ValueError(
                     f"{self.route.tag}: cannot be CLOSED on evidence that fails the bar "
                     f"(grade {self.evidence.provenance.grade.name}); mark it OPEN or PARTIAL"
+                )
+            # Report 096 closes report 066's "hole 2" at THIS layer. A CLOSED verdict
+            # resting on a TRANSFERRED claim must either name the measurement it was
+            # transferred from, or declare the magnitude it grants. The probe
+            # closure_guard_audit built to demonstrate the hole -- "canine NK effectors
+            # persist >= 5.6 h post-infusion", a number its own note says "appears in no
+            # species" and "is the requirement restated as if it were an observation" --
+            # can do neither, so it is now refused by construction rather than by a reader
+            # noticing the note. This does NOT forbid cross-species transfer: a real
+            # transfer has a source measurement to name.
+            prov = self.evidence.provenance
+            if prov.grade is Grade.TRANSFERRED and not (
+                prov.transferred_value is not None or prov.stipulated_inputs
+            ):
+                raise ValueError(
+                    f"{self.route.tag}: CLOSED on a TRANSFERRED claim must name the value it "
+                    f"was transferred from (transferred_value + transferred_from) or declare "
+                    f"the magnitude it grants (stipulated_inputs). Neither is set, so the "
+                    f"number in {prov.source!r} is checked against nothing"
                 )
         if self.status is ClosureStatus.PARTIAL and not self.sites_open:
             raise ValueError(f"{self.route.tag}: PARTIAL must name the sites/conditions still open")

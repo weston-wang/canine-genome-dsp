@@ -6557,7 +6557,9 @@ def test_every_guard_guarantee_still_refuses() -> None:
     audit = audit_closure_guards()
     assert audit["regressions"] == (), f"a closure guard regressed: {audit['regressions']}"
     assert audit["all_guarantees_hold"] is True
-    assert audit["guarantees_checked"] == len(GUARD_PROBES_EXPECTED_TO_REFUSE) == 6
+    # Six when report 066 wrote this; seven since report 096 closed the
+    # asserted-TRANSFERRED route at the RouteClosure layer.
+    assert audit["guarantees_checked"] == len(GUARD_PROBES_EXPECTED_TO_REFUSE) == 7
     # Each named guarantee must appear among the refusals, by name.
     for name in GUARD_PROBES_EXPECTED_TO_REFUSE:
         assert name in audit["refused"], f"{name} was not refused"
@@ -6579,24 +6581,33 @@ def test_the_probes_actually_exercised_the_guards() -> None:
             )
 
 
-def test_two_routes_to_a_false_closed_remain_open() -> None:
-    """The honest half: the type system does not refuse every false closure."""
+def test_one_route_to_a_false_closed_remains_open() -> None:
+    """The honest half: the type system still does not refuse every false closure.
+
+    Report 066 found TWO routes and judged the asserted-TRANSFERRED one unfixable. Report 096
+    closed that one at the RouteClosure layer, leaving the declarative sweep flag -- which is
+    correct by design, because report 062 needed exactly that expressiveness.
+    """
     from canine_onc.escape.closure_guard_audit import (
         audit_closure_guards,
         the_guards_that_do_not_hold,
     )
 
     audit = audit_closure_guards()
-    assert audit["n_accepted"] == 2
-    assert "CLOSED on an asserted TRANSFERRED claim" in audit["accepted"]
-    assert "CLOSED after declaring the sweep a magnitude probe" in audit["accepted"]
-    # Neither accepted probe is one of the guarantees -- they are known holes.
+    assert audit["n_accepted"] == 1
+    assert audit["accepted"] == ("CLOSED after declaring the sweep a magnitude probe",)
+    # Report 096 moved this one from accepted to refused.
+    assert "CLOSED on an asserted TRANSFERRED claim" in audit["refused"]
+    # The accepted probe is not one of the guarantees -- it is a known hole.
     for name in audit["accepted"]:
         assert name not in audit["refused"]
 
     holes = the_guards_that_do_not_hold()
+    # meets_bar itself is UNCHANGED: the hole is closed where it produces a verdict,
+    # not at its root, and the module must keep saying so.
     assert holes["hole_2_grade_is_a_declaration"]["meets_bar"] is True
-    assert "six" in holes["corrected_claim"]
+    assert "CLOSED at the RouteClosure layer" in holes["hole_2_grade_is_a_declaration"]["status"]
+    assert "SEVEN" in holes["corrected_claim"]
     assert "invariant 1" in holes["corrected_claim"] or "articulate" in holes["corrected_claim"]
 
 
@@ -10457,3 +10468,99 @@ def test_report_095_l7_stays_partial_and_the_ledger_does_not_move() -> None:
     assert routes["L7"].status == ClosureStatus.PARTIAL.name
     closed = {r for r, d in routes.items() if d.status == ClosureStatus.CLOSED.name}
     assert closed == {"L1", "L2", "L3", "L9"}
+
+
+# ---------------------------------------------------------------------------
+# Report 096: the transfer-provenance guard (report 066's "unfixable" hole 2)
+# ---------------------------------------------------------------------------
+
+
+def test_report_096_provenance_transfer_fields_validate() -> None:
+    from canine_onc.escape.evidence import Grade, Provenance
+
+    # A value with no source system is not a transfer.
+    with pytest.raises(ValueError, match="transferred_from"):
+        Provenance(Grade.TRANSFERRED, source="PMID:1", transfer_direction="x->y",
+                   transferred_value=0.5)
+    with pytest.raises(ValueError, match="transferred_from names a source system"):
+        Provenance(Grade.TRANSFERRED, source="PMID:1", transfer_direction="x->y",
+                   transferred_from="mouse thymocytes")
+    with pytest.raises(ValueError, match="stipulated input"):
+        Provenance(Grade.TRANSFERRED, source="PMID:1", transfer_direction="x->y",
+                   stipulated_inputs=("  ",))
+    ok = Provenance(Grade.TRANSFERRED, source="PMID:1", transfer_direction="x->y",
+                    transferred_value=0.5, transferred_from="mouse thymocytes")
+    assert ok.transferred_value == 0.5
+    # Everything written before report 096 is unaffected: the fields default.
+    legacy = Provenance(Grade.TRANSFERRED, source="PMID:1", transfer_direction="x->y")
+    assert legacy.transferred_value is None and legacy.stipulated_inputs == ()
+
+
+def test_report_096_closed_on_asserted_transfer_is_now_refused() -> None:
+    """The probe report 066 recorded as ACCEPTED and judged unfixable."""
+    from canine_onc.escape.closure_guard_audit import (
+        GUARD_PROBES_EXPECTED_TO_REFUSE,
+        audit_closure_guards,
+    )
+
+    assert "CLOSED on an asserted TRANSFERRED claim" in GUARD_PROBES_EXPECTED_TO_REFUSE
+    audit = audit_closure_guards()
+    assert audit["n_refused"] == 7
+    assert audit["regressions"] == ()
+    assert audit["all_guarantees_hold"] is True
+    # Exactly one route to a false CLOSED remains, and it is correct by design.
+    assert audit["accepted"] == ("CLOSED after declaring the sweep a magnitude probe",)
+
+
+def test_report_096_cross_species_transfer_is_not_forbidden() -> None:
+    """Report 066 rejected the fix because it would forbid transfer. It does not."""
+    from canine_onc.escape.evidence import Claim, Grade, Provenance
+    from canine_onc.escape.routes import ClosureStatus, EscapeRoute, RouteClosure
+
+    route = EscapeRoute(tag="X1", name="probe", mechanism="probe mechanism",
+                        axis="bypass", source="consensus:probe")
+    real = Claim("real transfer", "a quantity measured in mice, carried to dog",
+                 Provenance(Grade.TRANSFERRED, source="PMID:8353276",
+                            transfer_direction="mouse thymocyte -> canine B cell",
+                            transferred_value=1.0,
+                            transferred_from="p53-nullizygous mouse thymocytes"))
+    closure = RouteClosure(route=route, status=ClosureStatus.CLOSED,
+                           closing_mechanism="a named mechanism", evidence=real)
+    assert closure.status is ClosureStatus.CLOSED
+
+
+def test_report_096_every_transferred_closure_declares_itself() -> None:
+    from canine_onc.escape.transfer_provenance_guard import (
+        closures_resting_on_stipulated_inputs,
+        transferred_closures,
+    )
+
+    census = closures_resting_on_stipulated_inputs()
+    assert census["every_transferred_closure_declares_itself"] is True
+    # Exactly one CLOSED verdict in 22 diseases rests on transferred evidence: lymphoma L3.
+    assert census["n_closed_on_transferred_evidence"] == 1
+    assert census["n_granting_a_magnitude"] == 1
+    assert set(census["granted"]) == {"lymphoma/L3"}
+    assert len(census["granted"]["lymphoma/L3"]) == 2
+    only = transferred_closures()[0]
+    assert (only.disease, only.route) == ("lymphoma", "L3")
+
+
+def test_report_096_l3_is_not_demoted_and_the_ledger_is_unchanged() -> None:
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+    from canine_onc.escape.transfer_provenance_guard import what_the_guard_moves
+
+    out = what_the_guard_moves()
+    assert out["routes_promoted"] == () and out["routes_demoted"] == ()
+    assert out["l3_demoted"] is False
+    routes = {r.route: r.status for r in decide_all_routes()}
+    closed = {r for r, s in routes.items() if s == ClosureStatus.CLOSED.name}
+    assert closed == {"L1", "L2", "L3", "L9"}
+
+
+def test_report_096_every_disease_ledger_still_builds() -> None:
+    """A schema change touching 250 route cells must not break any of the 22 diseases."""
+    from canine_onc.escape.registry import ESCAPE_REGISTRY, ledgers_for
+
+    for disease in sorted(ESCAPE_REGISTRY):
+        assert ledgers_for(disease), disease

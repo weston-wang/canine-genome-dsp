@@ -33,6 +33,7 @@ should say so rather than count to ten.
 
 from __future__ import annotations
 
+from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.lymphoma_escapes import ESCAPE_UNIVERSE
 from canine_onc.escape.routes import ClosureLedger, ClosureStatus, RouteClosure
@@ -53,10 +54,18 @@ _ROUTES = {r.tag: r for r in ESCAPE_UNIVERSE}
 
 
 def _claim(name: str, statement: str, grade: Grade, source: str, note: str,
-           direction: str = "", tags: tuple[str, ...] = ()) -> Claim:
+           direction: str = "", tags: tuple[str, ...] = (),
+           transferred_value: float | None = None,
+           transferred_from: str = "") -> Claim:
     kw: dict[str, object] = {"grade": grade, "source": source, "note": note}
     if grade is Grade.TRANSFERRED:
         kw["transfer_direction"] = direction
+        # Report 096: a CLOSED verdict on a TRANSFERRED claim must name the value it was
+        # transferred from. Every transfer in this ledger can, because each carries a
+        # measured source reading rather than an asserted magnitude.
+        if transferred_value is not None:
+            kw["transferred_value"] = transferred_value
+            kw["transferred_from"] = transferred_from
     return Claim(name=name, statement=statement, provenance=Provenance(**kw), tags=tags)  # type: ignore[arg-type]
 
 
@@ -143,7 +152,9 @@ def designed_ledger() -> ClosureLedger:
             "lymphoid cells oppose each other. Report 047's coupling means this closure also "
             "carries L7 and L9.",
             direction="neither a floor nor a ceiling: the two mechanistic effects oppose",
-            tags=("momp-independent", "founder-count", "locus-independence")),
+            tags=("momp-independent", "founder-count", "locus-independence"),
+            transferred_value=ONCOLYTIC_MEASURED_KILL_PER_DAY,
+            transferred_from="canine high-grade glioma, 2/7 responders (PMID 36600663)"),
     ))
 
     c.append(RouteClosure(

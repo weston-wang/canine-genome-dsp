@@ -380,7 +380,29 @@ def candidate_ledger() -> ClosureLedger:
                 Provenance(Grade.TRANSFERRED, source="consensus:XPO1-IkB-mechanism+" + _BRANCH,
                            transfer_direction="XPO1->IkB nuclear-retention mechanism conserved "
                            "human->dog; canine verdinexor has measured anti-lymphoma activity, "
-                           "so the transfer is corroborated natively, not merely assumed"),
+                           "so the transfer is corroborated natively, not merely assumed",
+                           # Report 096. The MECHANISM is corroborated and its IkB-dependency
+                           # is knockdown-validated (PMID 33975179, selinexor in neuroblastoma:
+                           # IkB nuclear retention, synergy abrogated by IkB siRNA). The
+                           # MAGNITUDE is not measured in any species, so it is declared here
+                           # rather than left in prose. Report 091 closed this route by
+                           # COMPOSING two such suppressors to 0.99 against a 0.95 requirement;
+                           # one agent at 0.90 does not close it, so the granted number cannot
+                           # have been reverse-engineered from the requirement -- which is the
+                           # signature closure_guard_audit's demonstration claim carries.
+                           stipulated_inputs=(
+                               (
+                                   "a single XPO1->IkB suppressor achieves >=0.90 fractional "
+                                   "NF-kB suppression: mechanism corroborated (PMID 33975179, "
+                                   "IkB-dependency knockdown-validated, neuroblastoma), "
+                                   "magnitude unmeasured in any species"
+                               ),
+                               (
+                                   "the two named suppressors (XPO1->IkB nuclear retention; "
+                                   "GR->p65 transrepression) are <44.4% redundant (report "
+                                   "091's critical redundancy)"
+                               ),
+                           )),
             ),
         ),
         # L4 apoptosis/TP53: PARTIAL -- XPO1 inhibition restores nuclear TP53 (helps

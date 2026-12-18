@@ -80,6 +80,9 @@ GUARD_PROBES_EXPECTED_TO_REFUSE: tuple[str, ...] = (
     "PARTIAL naming no open site",
     "OPEN whose mechanism text reads like a closure",
     "CLOSED contradicting its own closure sweep",
+    # Added in report 096, which closed this one at the RouteClosure layer. Report 066
+    # listed it as ACCEPTED and judged it unfixable; see transfer_provenance_guard.
+    "CLOSED on an asserted TRANSFERRED claim",
 )
 
 
@@ -262,8 +265,12 @@ def audit_closure_guards() -> dict:
         "what_this_is": (
             "the guards executed, not inspected. Reports 057-065 asserted that a CLOSED "
             "verdict on L4 was structurally refused; this converts that assertion into a "
-            "machine-checked statement, and finds it true for the six structural guards "
-            "and FALSE as a general claim, because two routes to a false CLOSED remain."
+            "machine-checked statement. Report 066 found it true for six structural guards "
+            "and false as a general claim, with TWO routes to a false CLOSED remaining. "
+            "Report 096 closed one of them -- the asserted TRANSFERRED claim -- at the "
+            "RouteClosure layer, so SEVEN guards now hold and ONE route remains: the "
+            "declarative sweep flag, which is correct by design and cannot be closed "
+            "without removing the expressiveness report 062 needed."
         ),
     }
 
@@ -290,10 +297,17 @@ def the_guards_that_do_not_hold() -> dict:
         },
         "hole_2_grade_is_a_declaration": {
             "where": "canine_onc.escape.evidence.meets_bar",
+            "status": (
+                "CLOSED at the RouteClosure layer in report 096; still live at meets_bar "
+                "itself, which is a different and narrower statement than report 066 made"
+            ),
             "behaviour": (
-                "a TRANSFERRED claim meets the bar on the strength of its grade and a "
-                "non-empty transfer_direction; the statement's number is never checked "
-                "against any source"
+                "meets_bar STILL returns True for a TRANSFERRED claim on the strength of "
+                "its grade and a non-empty transfer_direction, and still never checks the "
+                "statement's number against any source. What changed is that a CLOSED "
+                "RouteClosure resting on such a claim must now name the value it was "
+                "transferred from, or declare the magnitude it grants, so the articulate "
+                "false closure no longer passes the type system unannounced"
             ),
             "demonstration_claim": asserted.statement,
             "demonstration_note": asserted.provenance.note,
@@ -304,10 +318,13 @@ def the_guards_that_do_not_hold() -> dict:
             ),
         },
         "corrected_claim": (
-            "'a CLOSED verdict on L4 is structurally refused' is true of the six "
-            "structural guards and false as a general statement. The accurate form is: "
-            "the lazy false closure is refused by construction; the articulate false "
-            "closure is refused only by invariant 1."
+            "'a CLOSED verdict on L4 is structurally refused' was true of six structural "
+            "guards when report 066 wrote it, and false as a general statement. Report 096 "
+            "closed the asserted-TRANSFERRED route at the RouteClosure layer, so SEVEN guards "
+            "now hold and one route remains. The accurate form is: the lazy false closure is "
+            "refused by construction; the articulate false closure must now DECLARE itself, "
+            "and is refused only by invariant 1 and a reader -- but the reader is handed a "
+            "count rather than a prose note."
         ),
     }
 

@@ -2021,3 +2021,27 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
 - **Five of the six unclosed routes (L4, L5, L6, L7, L8) fail at one shared corner** — the
   antigen-negative, non-cycling, matrix-adherent cell, where the full nine-arm program delivers
   0.004339/day (4.8% of the bar). The remaining gap is one well-specified arm, not six diffuse ones.
+
+## Report 096 — The transfer-provenance guard
+
+- Report 066's "hole 2" is now closed **at the `RouteClosure` layer**: a CLOSED verdict resting on a
+  TRANSFERRED claim must name the value it was transferred from (`transferred_value` +
+  `transferred_from`) or declare the magnitude it grants (`stipulated_inputs`). Report 066 judged
+  this unfixable because a check on *every* transferred number would forbid cross-species transfer;
+  the check is required only where a transfer is load-bearing for a closure, and a legitimate
+  transfer can always name its source measurement.
+- **`meets_bar` is unchanged.** It still returns True for a TRANSFERRED claim on grade plus a
+  non-empty transfer direction. The hole is closed where it produces a verdict, not at its root.
+- **`stipulated_inputs` is self-declared.** It converts a prose note into a counted field; it does
+  not verify the stipulation. A determined agent can still obtain a CLOSED verdict over an invented
+  magnitude — but visibly and countably. The barrier against an articulate false closure is still
+  invariant 1 and a reader.
+- The census covers **CLOSED verdicts only**. A PARTIAL resting on an asserted transferred magnitude
+  is not caught, and L3's own history shows the same unmeasured 0.90 was load-bearing for its
+  PARTIAL as well as its CLOSED.
+- **Exactly one CLOSED verdict in 22 diseases rests on transferred evidence: lymphoma L3**, promoted
+  in report 091 this session. Its ≥0.90 fractional NF-κB suppression is measured in no species
+  (mechanism corroborated and IκB-dependency knockdown-validated in neuroblastoma, PMID 33975179;
+  no fractional value reported). It is **not demoted**, because the granted 0.90 is *below* L3's
+  0.95 requirement and so cannot have been reverse-engineered from it — closure came from composing
+  two independent suppressors to 0.99, contingent on <44.4% redundancy.

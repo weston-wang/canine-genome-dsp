@@ -1019,6 +1019,15 @@ from canine_onc.escape.trafficking_checkpoint import (
 from canine_onc.escape.trafficking_checkpoint import (
     required_observable as trafficking_checkpoint_observable,
 )
+from canine_onc.escape.transfer_provenance_guard import (
+    HOLE_066_VERDICT,
+    REMAINING_ROUTE_TO_A_FALSE_CLOSED,
+    StipulatedClosure,
+    closures_resting_on_stipulated_inputs,
+    the_hole_066_called_unfixable,
+    transferred_closures,
+    what_the_guard_moves,
+)
 from canine_onc.escape.unpriced_arm_census import (
     CONTROL_DEPTH_BRACKET_LOGS,
     COVERAGE_COMPLETE,
@@ -1977,4 +1986,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_residual_is_antigen_loss_not_retained_sensitivity",
     "the_residual_is_model_form_not_biology",
     "what_the_efflux_resolution_moves",
+    # report 096: the transfer-provenance guard, closing report 066's hole 2
+    "HOLE_066_VERDICT",
+    "REMAINING_ROUTE_TO_A_FALSE_CLOSED",
+    "StipulatedClosure",
+    "closures_resting_on_stipulated_inputs",
+    "the_hole_066_called_unfixable",
+    "transferred_closures",
+    "what_the_guard_moves",
 ]

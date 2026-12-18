@@ -87,6 +87,23 @@ class Provenance:
     # claim, and reporting one as the other is the error this field prevents.
     scope_fraction: float | None = None
     scope_basis: str = ""
+    # Report 096. For a TRANSFERRED number: the value as MEASURED in the source system,
+    # and what that system is. Report 066 recorded that a TRANSFERRED claim meets the bar
+    # "on the strength of its grade and a non-empty transfer_direction; the statement's
+    # number is never checked against any source", and judged that unfixable because
+    # "requiring a machine-checkable source for every TRANSFERRED number would forbid the
+    # cross-species transfer the method depends on". That reasoning assumes the check must
+    # apply to every transferred number. It does not: a LEGITIMATE transfer can name the
+    # measurement it came from, and an ASSERTED one cannot, because there is no such
+    # measurement. These default to None/"" so every claim written before report 096 is
+    # unaffected -- the same additive pattern report 040 used for `scope`.
+    transferred_value: float | None = None
+    transferred_from: str = ""
+    # A magnitude the closure GRANTS rather than measures. Declaring it keeps the closure
+    # expressible while making the stipulation countable instead of prose. A reader no
+    # longer has to find it in a note, which report 066 called "the only reason a reader
+    # catches it".
+    stipulated_inputs: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if not self.source:
@@ -96,6 +113,17 @@ class Provenance:
                 "a TRANSFERRED claim must state the transfer direction "
                 "(what differs and which way it pushes the quantity)"
             )
+        if self.transferred_value is not None and not self.transferred_from:
+            raise ValueError(
+                "a transferred_value must name the system it was measured in "
+                "(transferred_from); a number with no source system is not a transfer"
+            )
+        if self.transferred_value is None and self.transferred_from:
+            raise ValueError(
+                "transferred_from names a source system but no transferred_value was given"
+            )
+        if any(not entry.strip() for entry in self.stipulated_inputs):
+            raise ValueError("every stipulated input must say what is being granted")
         if self.scope not in {"population", "stratum", "individual"}:
             raise ValueError(
                 f"scope must be population, stratum or individual; got {self.scope!r}"

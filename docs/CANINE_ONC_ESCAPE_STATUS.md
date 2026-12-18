@@ -2360,3 +2360,37 @@ division-independent arm at ≥ 0.090/day would move all five.
 **Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN (L4) → NOT DURABLE.**
 
 Module: `canine_onc.escape.l7_efflux_resolution`. Report: `reports/095_*.md`.
+
+## Report 096 — Closing report 066's "unfixable" hole 2
+
+Report 066 found two routes to a false CLOSED and recorded the second as having "no code fix that
+preserves the method". Its premise — that the check must apply to every TRANSFERRED number — has a
+gap: a legitimate transfer can name the measurement it came from, an asserted one cannot, and the
+check need only bind where a transfer is load-bearing for a closure.
+
+`Provenance` gains `transferred_value`, `transferred_from` and `stipulated_inputs` (all defaulting,
+per report 040's pattern for `scope`); `RouteClosure` refuses a CLOSED verdict on a TRANSFERRED
+claim supplying neither. **Guard probes: 6 refused / 2 accepted → 7 refused / 1 accepted**, no
+regressions. The remaining route (declarative `sweep_is_closure_test`) is correct by design and
+left alone.
+
+**Audit of this platform's own ledger:** 250 route cells, 23 CLOSED, **exactly one on TRANSFERRED
+evidence — lymphoma L3**, promoted in report 091 this session. Its ≥0.90 fractional NF-κB
+suppression is measured in no species (PMID 33975179 corroborates the mechanism and
+knockdown-validates IκB-dependency in neuroblastoma; no fractional value). **Not demoted:** the
+granted 0.90 is *below* the 0.95 requirement, so it cannot have been reverse-engineered from it;
+closure came from composing two independent suppressors to 0.99. Its two granted magnitudes are now
+declared and counted.
+
+The guard also caught a second TRANSFERRED closure outside the registry — the **designed** ledger's
+L4 on PMID 36600663 (measured canine oncolytic activity in high-grade glioma, transferred to
+lymphoma). That is precisely the case report 066 feared the fix would forbid, and it passed by
+naming what was already true of it: `transferred_value=0.0255/day`. Every TRANSFERRED closure in the
+repository now either names its source measurement or declares the magnitude it grants.
+
+**Honest limit:** the guard makes a false closure *visible and countable*, not impossible.
+`meets_bar` is unchanged.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.transfer_provenance_guard`. Report: `reports/096_*.md`.
