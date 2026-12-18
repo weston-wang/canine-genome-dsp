@@ -2818,3 +2818,37 @@ instance moves one of them and fails a test on purpose.
 **The repair changed no value.** All 402 module-level constants were fingerprinted before and after;
 no literal changed, every route kept its status, and the verdict stayed NOT DURABLE. This is a
 negative result and is recorded as one.
+
+## Report 120 — what the migration analysis does and does not license
+
+The sealed-box requirement `bar / (access × retained)`, used by every L6 report from 036 to 118, is
+an **upper bound** on the systemic kill needed, not the requirement: conservative migration — where
+a cell leaving a compartment is debited from it — can only lower the spectral abscissa. Verified
+over a 972-point deterministic grid, max excess 1.11e-16 with 648 exact ties at the zero-migration
+corners. The limits on reading more into that:
+
+- **Ventricular, not subarachnoid.** PMID 28244335 measured the *ventricular* CSF compartment
+  (0.97–2.94 mL in 12 dogs of 7.5–35.0 kg). The derived 13.2–40.0/day turnover describes that
+  compartment. Most CSF volume sits in the subarachnoid space in species where it has been
+  partitioned, and leptomeningeal disease lives there; the turnover figure must not be applied to it.
+- **Bulk flow carries only what floats.** Egress at the fluid's turnover rate applies to suspended
+  cells. Adhesion — the sanctuary property actually at issue — is exactly what exempts a cell from
+  bulk flow, so Result 3 removes a candidate sub-population without touching the one that matters.
+- **The adherent detachment rate is unmeasured and zero is not excluded.** At δ = 0 the sealed
+  requirement stands unchanged however fast the CSF turns over. Relief is slow in δ: ~0.03/day (a
+  23-day adherent half-life) buys 22.7%, ~0.1/day buys 47.6%. The deciding sweep across four decades
+  is PARAMETER_SENSITIVE at 93/202 (46.0%).
+- **Ingress, attachment and δ are swept, not measured.** Only the egress/turnover term rests on
+  measurement.
+- **One-way mutation is assumed** so the resistant block is autonomous. Back-mutation would couple
+  the blocks and, by Result 1, could only lower the requirement further — the sealed figure remains
+  an upper bound either way.
+- **`a = 0.40` is report 036's assumption**, carried only for comparability with the existing pivot.
+  `cns_kinetics` exists to replace it; this module does not endorse it.
+- **The favourable direction is not closure.** Two of the three results need no measurement and both
+  favour the route. L6 stays PARTIAL and the programme NOT DURABLE. `this_does_not_close_l6()` states
+  this in the module so the arithmetic cannot be read as a verdict.
+
+**Discharged:** the canine CSF volume debt recorded by reports 107 and 117 after failed searches.
+Both sides of the turnover are canine and the formation cohort (12–17 kg) lies inside the volume
+cohort (7.5–35.0 kg); a test enforces that containment, so the figure carries no species transfer.

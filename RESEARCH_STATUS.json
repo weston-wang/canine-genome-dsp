@@ -452,6 +452,20 @@
         "withdrawn": "none",
         "falsifier": "A future edit that introduces an unowned rate literal, a new multiply-owned distinctive value, or a prose-only number copied into code moves one of the pinned counts and fails test_report_119_finding_counts_are_pinned.",
         "negative_result": "The audit's headline result is negative and is recorded as such: the defect class has produced drift risk and no drift. The nine CLOSED lymphoma routes and L6's PARTIAL do not rest on an arithmetic error. Three of the six recorded forms are semantic and remain undetectable syntactically; two candidate checks were built and rejected for imprecision (39 findings across 19 modules; 66 of 73) and are recorded in-module as rejected."
+      },
+      {
+        "id": "CP-095",
+        "report": "reports/120_the_sealed_box_is_the_worst_case_not_the_case_and_one_sub_population_is_measured_out_of_it.md",
+        "claim": "The requirement bar/(access*retained) used by every L6 report from 036 to 118 is the zero-migration limit of a two-compartment system and is an UPPER BOUND, not the requirement: conservative migration can only lower the spectral abscissa (972-point grid, max excess 1.11e-16, 648 exact ties at the zero-migration corners). Only egress relieves; ingress is neutral at the margin. Canine ventricular CSF turnover of 13.2-40.0/day, from canine volume (PMID 28244335, 12 dogs 7.5-35.0 kg) and canine formation (PMID 1119314, 12-17 kg) with overlapping cohorts, is 1300-4000x the egress at which relief begins, so a CSF-suspended population is not a kinetic sanctuary.",
+        "status": "computationally_predicted",
+        "route": "L6 (with L7 coupling)",
+        "disease": "lymphoma",
+        "verdict_effect": "NONE. L6 stays PARTIAL, conjunction_holds False, NOT DURABLE, n_swept_parameters 8. The deciding parameter moves from an assumed penetration phi to the detachment rate of adherent CNS lymphoma cells.",
+        "deciding_sweep": "sweep_adherent_detachment: PARAMETER_SENSITIVE, 93/202 (46.0%) across four decades of adherent detachment rate",
+        "corrects": "Report 118 recorded that the ten-cell conjunction cannot express L7-inside-L6; the couplings in coupled_escape are scalar cap algebra with no spatial dynamics. This adds the dynamics and shows the existing pricing errs conservatively, not optimistically. Also discharges the canine CSF volume debt recorded by reports 107 and 117.",
+        "withdrawn": "none",
+        "falsifier": "A measured canine adherent detachment rate below ~0.003/day makes the relief negligible and confirms sealed-box pricing as effectively exact; one above ~0.1/day cuts the requirement by nearly half and makes L6 turn on supply rather than access. The sweep is pinned at 93/202, so either finding moves a test.",
+        "negative_result": "Two of three results need no measurement and both favour the route, and the third removes a candidate sub-population by canine measurement -- yet L6 is NOT closed. Eradication is a conjunction over sub-populations and the least mobile one sets the requirement; adhesion exempts a cell from bulk flow, and at detachment zero the sealed requirement stands exactly. this_does_not_close_l6() states this in the module so favourable arithmetic cannot be read as a verdict. A self-caught error is also recorded: the first iteration check compared against the 2x2 block with attachment zero and disagreed by 0.47/day, because an unreachable compartment is isolated, not absent."
       }
     ],
     "proposed": [

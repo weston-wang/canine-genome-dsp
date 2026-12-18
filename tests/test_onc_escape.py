@@ -14853,3 +14853,207 @@ def test_report_119_the_repair_moved_no_route_and_no_verdict() -> None:
     assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
     assert audit_closure_guards()["all_guarantees_hold"] is True
     assert guard_consistency_audit()["matches_the_pinned_expectation"] is True
+
+
+# ---------------------------------------------------------------------------------------------
+# Report 120: the sealed box is the worst case, not the case. Migration can only lower the L6
+# requirement; canine CSF turnover removes the suspended fraction; the adherent fraction stays open.
+# ---------------------------------------------------------------------------------------------
+
+
+def test_report_120_canine_csf_turnover_is_canine_on_both_sides() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import CANINE_CSF_FORMATION_COHORT_KG
+    from canine_onc.escape.l6_migration_resolution import (
+        CANINE_CSF_VOLUME_COHORT_KG,
+        CANINE_CSF_VOLUME_COHORT_N,
+        CANINE_VENTRICULAR_CSF_ML,
+        THE_VOLUME_DEBT_IS_DISCHARGED,
+        VENTRICULAR_COMPARTMENT_SHARES,
+        ventricular_turnover_per_day,
+    )
+
+    assert CANINE_VENTRICULAR_CSF_ML == (0.97, 2.94)
+    assert CANINE_CSF_VOLUME_COHORT_N == 12
+    # The formation cohort must lie INSIDE the volume cohort, or the turnover mixes populations.
+    lo_v, hi_v = CANINE_CSF_VOLUME_COHORT_KG
+    lo_f, hi_f = CANINE_CSF_FORMATION_COHORT_KG
+    assert lo_v <= lo_f and hi_f <= hi_v
+    assert sum(VENTRICULAR_COMPARTMENT_SHARES.values()) == pytest.approx(1.0, abs=2e-3)
+    low, high = ventricular_turnover_per_day()
+    assert low == pytest.approx(13.21, abs=0.02)
+    assert high == pytest.approx(40.05, abs=0.02)
+    assert "no species transfer" in THE_VOLUME_DEBT_IS_DISCHARGED
+
+
+def test_report_120_the_closed_form_collapses_to_the_sealed_box() -> None:
+    """At zero migration the two-compartment requirement must equal bar/(access*retained)."""
+    from canine_onc.escape.l6_migration_resolution import (
+        sealed_box_requirement,
+        two_compartment_requirement,
+    )
+
+    for access, retained in ((0.40, 1.0), (0.30, 0.60), (0.60, 0.80), (1.0, 1.0)):
+        assert two_compartment_requirement(
+            access=access, retained=retained, ingress_per_day=0.0, egress_per_day=0.0
+        ) == pytest.approx(sealed_box_requirement(access, retained), rel=1e-12)
+
+
+def test_report_120_the_sealed_box_requirement_is_the_owned_pivot() -> None:
+    from canine_onc.escape.cns_kinetics import L6_PIVOT_PER_DAY, REPORT_036_ASSUMED_PENETRATION
+    from canine_onc.escape.l6_migration_resolution import sealed_box_requirement
+
+    assert sealed_box_requirement(REPORT_036_ASSUMED_PENETRATION, 1.0) == pytest.approx(
+        L6_PIVOT_PER_DAY, rel=1e-12
+    )
+
+
+def test_report_120_migration_can_only_lower_the_requirement() -> None:
+    """Result 1, and it is the OPPOSITE of the intuition that coupled routes are harder."""
+    from canine_onc.escape.l6_migration_resolution import migration_can_only_lower_the_requirement
+
+    result = migration_can_only_lower_the_requirement()
+    assert result["points_checked"] == 972
+    assert result["holds"] is True
+    assert result["max_excess_over_sealed_box"] <= 1e-12
+    assert result["exact_ties"] == 648  # the zero-migration corners, where the bound is attained
+    assert "UPPER BOUND" in result["reading"]
+
+
+def test_report_120_egress_relieves_and_ingress_does_not() -> None:
+    from canine_onc.escape.l6_migration_resolution import egress_relieves_and_ingress_is_neutral
+
+    result = egress_relieves_and_ingress_is_neutral()
+    assert result["pivot_agrees"] is True
+    assert result["egress_is_roughly_one_for_one"] is True
+    assert result["ingress_is_neutral"] is True
+    # Every egress value must push the abscissa negative; every ingress value must leave it at zero.
+    assert all(value < 0.0 for _, value in result["egress_only"])
+    assert all(abs(value) < 1e-9 for _, value in result["ingress_only"])
+    assert "break-even" in result["mechanism"]
+
+
+def test_report_120_iteration_matches_the_exact_block_diagonal_answer() -> None:
+    from canine_onc.escape.l6_migration_resolution import the_closed_form_matches_the_iteration
+
+    result = the_closed_form_matches_the_iteration()
+    assert result["agree"] is True
+    assert result["max_absolute_difference"] < 1e-9
+
+
+def test_report_120_suspended_fraction_is_not_a_sanctuary() -> None:
+    from canine_onc.escape.l6_migration_resolution import the_suspended_fraction_is_not_a_sanctuary
+
+    result = the_suspended_fraction_is_not_a_sanctuary()
+    assert result["sealed_requirement_per_day"] == pytest.approx(0.225)
+    assert result["fully_mixed_requirement_per_day"] == pytest.approx(0.090)
+    # At the measured turnover the requirement sits within a few percent of the fully-mixed limit.
+    assert all(0.0 < pct < 5.0 for pct in result["within_percent_of_fully_mixed"])
+    assert result["fold_above_the_relief_threshold"] > 1000.0
+    assert "not a kinetic sanctuary" in result["reading"]
+
+
+def test_report_120_zero_detachment_restores_the_sealed_requirement() -> None:
+    """The reason the favourable arithmetic does not close the route."""
+    from canine_onc.escape.l6_migration_resolution import (
+        required_kill_at_detachment,
+        sealed_box_requirement,
+        the_requirement_is_set_by_the_least_mobile_subpopulation,
+    )
+
+    result = the_requirement_is_set_by_the_least_mobile_subpopulation()
+    assert result["at_zero_detachment_nothing_changes"] is True
+    assert required_kill_at_detachment(0.0) == pytest.approx(sealed_box_requirement(0.40, 1.0))
+    # Relief is slow: a fifth of the way needs a 23-day adherent half-life.
+    assert result["adherent_half_life_at_that_rate_days"] == pytest.approx(23.1, abs=0.1)
+    ladder = result["ladder"]
+    assert [round(relief, 3) for _, _, relief in ladder] == [0.0, 0.025, 0.083, 0.227, 0.476, 0.567]
+    # Monotone: more detachment never raises the requirement.
+    kills = [kill for _, kill, _ in ladder]
+    assert kills == sorted(kills, reverse=True)
+
+
+def test_report_120_the_deciding_sweep_is_parameter_sensitive() -> None:
+    from canine_onc.escape.l6_migration_resolution import sweep_adherent_detachment
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_adherent_detachment()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert result.n_closed == 93
+    assert result.n_samples == 202
+    assert result.decades_swept == pytest.approx(4.0)
+    assert not result.is_decisive
+    assert any("PMID 28244335" in reason for reason in result.contingent_on)
+
+
+def test_report_120_states_plainly_that_it_does_not_close_l6() -> None:
+    from canine_onc.escape.l6_migration_resolution import (
+        migration_claim,
+        this_does_not_close_l6,
+        what_this_changes_about_l6,
+    )
+
+    text = this_does_not_close_l6()
+    assert text.startswith("NOT CLOSED")
+    assert "invariant 7" in text
+    changed = what_this_changes_about_l6()
+    assert changed["route_status_change"] == "none"
+    assert "NOT DURABLE" in changed["not_closed"]
+    claim = migration_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert "Does NOT close L6" in claim.provenance.note
+    assert claim.provenance.stipulated_inputs  # the assumptions are declared, not hidden
+
+
+def test_report_120_does_not_redefine_the_bar_or_the_pivot() -> None:
+    from pathlib import Path
+
+    src = Path("src/canine_onc/escape/l6_migration_resolution.py").read_text()
+    assert "LYMPHOMA_BAR_PER_DAY: float =" not in src
+    assert "LYMPHOMA_BAR_PER_DAY = " not in src
+    assert "L6_PIVOT_PER_DAY: float =" not in src
+    assert "from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY" in src
+
+
+def test_report_120_rejects_impossible_compartment_parameters() -> None:
+    from canine_onc.escape.l6_migration_resolution import MigrationChain, two_compartment_abscissa
+
+    with pytest.raises(ValueError, match="access must lie in"):
+        MigrationChain(
+            suspended_access=0.0,
+            adherent_access=0.4,
+            ingress_per_day=1.0,
+            egress_per_day=1.0,
+            attachment_per_day=1.0,
+            detachment_per_day=0.1,
+        )
+    with pytest.raises(ValueError, match="non-negative rate"):
+        MigrationChain(
+            suspended_access=1.0,
+            adherent_access=0.4,
+            ingress_per_day=-1.0,
+            egress_per_day=1.0,
+            attachment_per_day=1.0,
+            detachment_per_day=0.1,
+        )
+    with pytest.raises(ValueError, match="access must lie in"):
+        two_compartment_abscissa(
+            growth_per_day=0.09,
+            systemic_kill_per_day=0.2,
+            access=1.5,
+            retained=1.0,
+            ingress_per_day=0.0,
+            egress_per_day=0.0,
+        )
+
+
+def test_report_120_leaves_every_route_and_the_verdict_where_they_were() -> None:
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.sweep_resolution_audit import audit_route_sweeps
+
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+    assert "NOT DURABLE" in summary["verdict"]
+    assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8

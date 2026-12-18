@@ -3369,3 +3369,45 @@ not rest on an arithmetic error. A fingerprint of all 402 module-level constants
 after the repair shows **no changed literal**; `program_closure_summary`, `audit_route_sweeps`
 (`n_swept_parameters` 8), `audit_closure_guards` and `guard_consistency_audit` are all unchanged.
 Findings fell 33 → 18, and the residue is pinned so the next instance fails a test.
+
+## Report 120 — migration resolution: the sealed box is an upper bound
+
+**Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / 1 PARTIAL / 0 OPEN).**
+
+Report 118 located L6's residual failure as a resistant subpopulation inside the sanctuary (L7
+surfacing inside L6) and recorded that the ten-cell conjunction cannot express it. The couplings in
+`coupled_escape` are scalar cap algebra with no spatial dynamics, so nothing in the package could
+price it. Report 120 adds the dynamics.
+
+### Inventory
+
+| Added | Purpose |
+| --- | --- |
+| `l6_migration_resolution.py` | `two_compartment_abscissa` (closed form), `two_compartment_requirement`, `MigrationChain` (3-compartment Metzler chain, Perron root by power iteration), `sealed_box_requirement`, `fully_mixed_requirement`, `required_kill_at_detachment`, `sweep_adherent_detachment`, plus the three results and `this_does_not_close_l6` |
+| `CANINE_VENTRICULAR_CSF_ML = (0.97, 2.94)` | canine ventricular CSF volume, 3D MRI, 12 dogs of 7.5–35.0 kg (PMID 28244335) — **discharges the volume debt of reports 107 and 117** |
+| `ventricular_turnover_per_day()` | 13.2–40.0/day, from canine volume × canine formation (PMID 1119314) with overlapping weight cohorts |
+
+### The three results
+
+1. **Conservative migration can only lower the requirement** (972-point grid, max excess 1.11e-16,
+   648 exact ties). `bar/(a·r)` — the form behind the 0.225/day pivot — is an **upper bound**. This
+   inverts the premise `coupled_escape` rests on: coupling that *adds* cells is harder, coupling
+   that *moves* them is not.
+2. **Egress relieves ~1:1; ingress is neutral at the margin.** At the sealed requirement the
+   sanctuary is at break-even and the systemic compartment in surplus, so leaving is gain and
+   entering is free.
+3. **Canine ventricular CSF turns over 13.2–40.0×/day** — 1300–4000× the egress at which relief
+   begins. At that turnover the requirement falls from 0.2250 to 0.0913–0.0940/day, within 1.5–4.4%
+   of the fully-mixed limit. **A CSF-suspended population is not a kinetic sanctuary.**
+
+### Why L6 stays PARTIAL
+
+Eradication is a conjunction over sub-populations and the **least mobile** one sets the requirement.
+Adhesion exempts a cell from bulk flow, so the adherent leptomeningeal/parenchymal fraction survives
+Result 3 untouched; its detachment rate δ is unmeasured and **at δ = 0 the sealed requirement stands
+exactly**. Relief is slow — δ ≈ 0.03/day (23-day adherent half-life) buys 22.7%. The deciding sweep
+over δ across four decades is **PARAMETER_SENSITIVE, 93/202 (46.0%)**.
+
+**What moved:** L6's deciding parameter changes from an assumed penetration φ to the detachment rate
+of adherent CNS lymphoma cells — the first time this route's open quantity has been a physical rate
+rather than a stipulated share.
