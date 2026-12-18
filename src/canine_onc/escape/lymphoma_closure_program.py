@@ -494,8 +494,27 @@ def _decide_l4() -> RouteDecision:
         notes=(
             (
                 "Prednisolone contributes p53-INDEPENDENT apoptosis through the glucocorticoid "
-                "receptor, which is why L4 is PARTIAL rather than OPEN in CHOP-containing "
-                "programs; but no canine fractional-neutralisation figure exists for it either."
+                "receptor (NR3C1 -> BIM), which is why L4 is PARTIAL rather than OPEN in "
+                "CHOP-containing programs. Report 053 upgrades this from unmeasured to a "
+                "MEASURED CANINE NEGATIVE: in the prospective 109-dog, 15-institution Canine "
+                "Lymphoma Steroid Only trial, prednisone monotherapy gave a median overall "
+                "survival of 50 days, 95% CI 41-59 (PMID 34125606). A finite median survival "
+                "means burden reached a lethal threshold on treatment, so the net rate stayed "
+                "POSITIVE and the kill delivered is strictly below the 0.090/day bar -- an "
+                "inequality needing no inversion, no untreated baseline and no assumed "
+                "lethal-burden log count."
+                ),
+            (
+                "REQUIREMENT CORRECTED in report 053. Report 047 called this route's requirement "
+                "'MOMP-independent kill'. The route as enumerated is TP53 loss, and a TP53-null "
+                "cell is not MOMP-blocked: TP53 loss removes the TRANSCRIPTIONAL induction of "
+                "BAX/PUMA/NOXA but deletes neither BAX nor BAK and does not close the pore, so "
+                "any p53-INDEPENDENT BH3-only induction still executes MOMP in it. "
+                "MOMP-independence is sufficient, not necessary, and the eligible class is wider "
+                "than report 047 allowed. The widened class still fails: of its four members, "
+                "the glucocorticoid axis and complement-dependent cytotoxicity now carry "
+                "measured canine refutations, the oncolytic reaches 28% of the bar, and only the "
+                "BH3-mimetic is undecided."
                 ),
             (
                 "This route's requirement is the cheapest to settle in the whole program: it needs "

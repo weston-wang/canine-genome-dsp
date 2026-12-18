@@ -659,3 +659,22 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   loss raises the MOMP-independent share) constrains the SIGN of the fraction but not its
   magnitude, and the bar needs a magnitude. Derived and kept: cell-cycle time is hard-bounded
   above by ln(2)/g = 7.70 d.
+
+## Report 053 — L4's corrected requirement
+
+- **Report 047 over-tightened L4.** Its requirement is p53-INDEPENDENT induction, not
+  MOMP-INDEPENDENT kill: the escaping cell is TP53-null, not MOMP-blocked, and TP53 loss removes
+  transcriptional BAX/PUMA/NOXA induction without deleting BAX/BAK or closing the pore.
+  MOMP-independence is sufficient, not necessary. Scoped to L4; L7 and L9 are untouched.
+- **Third criterion error of one family.** Licensure for the evidence bar (048, 052), a response
+  rate for a death rate (051), a sufficient condition for a necessary one (053). All three were
+  caught by re-reading a definition, never by a test. The suite pins what the code says, not
+  whether the right question was asked — treat a passing suite as no evidence on that point.
+- **The prednisolone bound is an inequality, not a rate.** The CLSO trial (PMID 34125606, 109
+  dogs, median OS 50 d) proves the net rate stayed positive and so bounds the kill strictly below
+  0.090/day. Converting 50 days into a per-day figure would need an untreated canine baseline and
+  a lethal-burden log count, neither of which this program has grounded; the module reports the
+  inequality and refuses the point estimate.
+- **A monotherapy survival datum bounds an arm, it does not price it.** The 50-day median says
+  what prednisolone cannot do, not what it contributes inside a combination, where it may still
+  carry non-zero weight.

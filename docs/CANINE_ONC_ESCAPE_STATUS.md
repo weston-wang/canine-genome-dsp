@@ -1199,3 +1199,26 @@ report 048 named and report 049 had already corrected for HBRT. It now returns *
 
 **L4 and L7 remain OPEN**, now with a single named threshold rather than an unspecified gap.
 Governing lymphoma ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.
+
+### Report 053 — L4 requirement corrected; prednisolone refuted (lymphoma)
+
+`canine_onc.escape.p53_independent_induction` corrects report 047's framing of L4 from
+"MOMP-independent kill" to **p53-INDEPENDENT induction**. The route is TP53 loss; a TP53-null
+cell is not MOMP-blocked, since TP53 loss removes transcriptional BAX/PUMA/NOXA induction without
+deleting BAX/BAK or closing the pore, so any p53-independent BH3-only induction still executes
+MOMP in it. MOMP-independence is sufficient, not necessary. L7 and L9 are unaffected.
+
+The widened class has four members and **none clears the bar**: the glucocorticoid axis
+(measured negative, below), complement-dependent cytotoxicity (refuted in report 051), the
+oncolytic arm (0.0255/day, 28% of bar), and the BH3-mimetic (the one undecided candidate).
+
+**Prednisolone is now a measured canine negative.** The Canine Lymphoma Steroid Only trial --
+prospective, 15 institutions, 109 previously untreated dogs, prednisone monotherapy -- reports
+median overall survival **50 days (95% CI 41-59)**, PMID 34125606. A finite median survival means
+burden reached a lethal threshold on treatment, so the net rate stayed positive and the kill is
+strictly below 0.090/day. The bound needs no inversion, no untreated baseline and no assumed
+lethal-burden log count, and the module deliberately refuses to convert 50 days into a per-day
+rate. `survival_margin.survival_margin_status` already encodes the same guard.
+
+**L4 remains OPEN**, with two of three candidate mechanisms now carrying measured canine
+refutations rather than silence. Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN.

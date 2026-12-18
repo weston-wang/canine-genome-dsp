@@ -5612,3 +5612,89 @@ def test_the_fourth_framing_is_recorded_as_rejected():
     # And the honest reason it fails: an extra unknown, not a biological objection.
     assert "SECOND unmeasured parameter" in r["why_it_still_fails"]
     assert r["cycle_time_upper_bound_days"] == pytest.approx(7.7016, abs=1e-3)
+
+
+# --------------------------------------------------------------------------------------
+# Report 053: L4's requirement is p53-independence; prednisolone is a measured negative
+# --------------------------------------------------------------------------------------
+
+
+def test_l4_requirement_was_over_tightened_by_report_047():
+    """MOMP-independence is sufficient for L4, not necessary: the cell is TP53-null, not MOMP-blocked."""
+    from canine_onc.escape.p53_independent_induction import l4_requirement_correction
+
+    c = l4_requirement_correction()
+    assert c["report_047_said"] == "MOMP-independent kill"
+    assert "TP53-null, not" in c["the_route_actually_says"]
+    assert "SUFFICIENT but not NECESSARY" in c["the_mechanistic_difference"]
+    # The correction must be scoped to L4 and must not leak into L7/L9.
+    assert "L7 and L9 are untouched" in c["what_it_does_not_widen"]
+
+
+def test_the_clso_trial_is_recorded_with_its_design():
+    from canine_onc.escape.p53_independent_induction import (
+        CLSO_TRIAL,
+        PREDNISONE_MONOTHERAPY_MST_DAYS,
+    )
+
+    lo, med, hi = PREDNISONE_MONOTHERAPY_MST_DAYS
+    assert (lo, med, hi) == (41.0, 50.0, 59.0)
+    assert lo < med < hi
+    assert CLSO_TRIAL["pmid"] == "34125606"
+    assert CLSO_TRIAL["n_dogs"] == 109
+    assert CLSO_TRIAL["median_overall_survival_days"] == med
+    # Monotherapy is what makes it apportionment-free; that must be pinned.
+    assert "monotherapy" in CLSO_TRIAL["why_it_is_the_right_datum"]
+
+
+def test_a_finite_median_survival_bounds_the_kill_below_the_bar():
+    """The inequality needs no inversion, no baseline and no assumed burden."""
+    from canine_onc.escape.p53_independent_induction import (
+        why_a_finite_median_survival_refutes_a_bar_clearing_arm,
+    )
+
+    r = why_a_finite_median_survival_refutes_a_bar_clearing_arm()
+    assert "< 0.090/day (strict)" in r["bound"]
+    assert "No untreated baseline" in r["what_it_does_not_require"]
+    # It must refuse to invent a magnitude.
+    assert "refuses the point estimate" in r["what_it_cannot_give"]
+    assert "number chosen, not derived" in r["what_it_cannot_give"]
+
+
+def test_the_widened_arm_class_still_fails():
+    from canine_onc.escape.p53_independent_induction import p53_independent_arms_for_l4
+
+    arms = p53_independent_arms_for_l4()
+    # Every member must be p53-independent -- that is the entry criterion.
+    assert all(a["p53_independent"] for a in arms.values())
+    # Exactly one candidate survives, and it is undecided rather than refuted.
+    undecided = [k for k, a in arms.items() if a["clears_the_bar"] is None]
+    assert len(undecided) == 1
+    assert "BH3-mimetic" in undecided[0]
+    # No member clears the bar.
+    assert not any(a["clears_the_bar"] for a in arms.values())
+
+
+def test_prednisolone_moves_from_unmeasured_to_measured_negative():
+    from canine_onc.escape.p53_independent_induction import (
+        prednisolone_is_a_measured_canine_negative,
+    )
+
+    r = prednisolone_is_a_measured_canine_negative()
+    assert "mechanism is not the problem" in r["mechanism_is_correct"]
+    assert "unmeasured quantity" in r["status_before"].lower()
+    assert "34125606" in r["status_after"]
+    assert "stays OPEN" in r["effect_on_the_ledger"]
+    assert "first-class outputs" in r["why_this_is_progress"]
+
+
+def test_l4_ledger_entry_carries_the_measured_negative_and_the_correction():
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    l4 = next(d for d in decide_all_routes() if d.route == "L4")
+    assert l4.status == "OPEN"
+    notes = " ".join(l4.notes)
+    assert "MEASURED CANINE NEGATIVE" in notes
+    assert "34125606" in notes
+    assert "REQUIREMENT CORRECTED" in notes
+    assert "sufficient, not necessary" in notes

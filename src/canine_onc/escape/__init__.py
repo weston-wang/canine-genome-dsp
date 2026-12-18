@@ -328,6 +328,14 @@ from canine_onc.escape.obtainable_with_radiotherapy import (
     sweep_l5_persister_clearance,
 )
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
+from canine_onc.escape.p53_independent_induction import (
+    CLSO_TRIAL,
+    PREDNISONE_MONOTHERAPY_MST_DAYS,
+    l4_requirement_correction,
+    p53_independent_arms_for_l4,
+    prednisolone_is_a_measured_canine_negative,
+    why_a_finite_median_survival_refutes_a_bar_clearing_arm,
+)
 from canine_onc.escape.persister import (
     PersisterKinetics,
     eradication_rate_cap,
@@ -911,4 +919,11 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sweep_stack_closes",
     "antigen_loss_defeats_cdc_closure",
     "DRUG_RESISTANT_TAIL_FRACTION",
+    # Report 053: L4's requirement is p53-independence, and prednisolone's measured negative.
+    "CLSO_TRIAL",
+    "PREDNISONE_MONOTHERAPY_MST_DAYS",
+    "l4_requirement_correction",
+    "p53_independent_arms_for_l4",
+    "prednisolone_is_a_measured_canine_negative",
+    "why_a_finite_median_survival_refutes_a_bar_clearing_arm",
 ]
