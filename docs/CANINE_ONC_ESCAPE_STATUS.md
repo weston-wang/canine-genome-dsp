@@ -1849,3 +1849,32 @@ That is the rule-of-three failure of reports 072–074 and 077, caught a fourth 
 discipline built for it. Full temporal coverage converts an escape failure into a compartment
 failure rather than removing it. Effector exhaustion is still not modelled — the clearest
 remaining optimism.
+
+### Report 079 — which arm properties are necessary
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Enumerating the five reach-deciding arm properties at one fixed rate gives **2 closing
+profiles of 32**, sharing four necessary properties — antigen independence, quiescence
+retention 1.0, adherent retention 1.0, CNS access 1.0 — with MOMP dependence free.
+
+> **Zero of the nine priced arms has all four.**
+
+In the binding state `systemic:chemo_resistant+antigen_negative+quiescent+adherent+plastic`
+only two arms contribute: oncolytic 0.003825 + radiation 0.002402 = **0.006227/day** against
+the 0.090/day bar — **6.92%, short 14.45×**, reproducing report 073's worst corner exactly.
+That is why report 072's exhaustive subset search found 0 of 511: the four properties are a
+conjunction **on one arm in the state where it is needed**, not a union across the table.
+
+| | figure |
+|---|---|
+| rate a qualifying arm needs | **0.175/day** (1.944× bar), 3 seeds × 20,000 draws |
+| single-seed bisection (refuted) | 0.162500/day → 19,999/20,000 on a second seed |
+| scaling in adherent retention | exactly 1/retention (12 cells within 1.2%) |
+| cost of CNS access 1.00 → 0.05 | 11.93× in rate |
+| CXCR4 mobilisation benefit | empties the niche, then **saturates at 5.03×** |
+| windowed intrathecal CNS arm | **0.13%** |
+
+Corrects report 078's framing: the "CNS adherent compartment" constraint holds for the
+burden-coupled model's worst draws, where the effector's reach was limiting; under adverse
+flux rates the binding state is the five-trait systemic one.

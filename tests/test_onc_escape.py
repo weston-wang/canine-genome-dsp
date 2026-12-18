@@ -8278,3 +8278,196 @@ def test_conditioning_rejects_quantities_that_are_not_swept() -> None:
         sweep_coupled_closure_conditioned(
             EXTENDED_ARM_TABLE, conditions={"not_a_quantity": 1.0}, draws=1
         )
+
+
+# ---------------------------------------------------------------------------
+# Report 079: which arm PROPERTIES are necessary
+# ---------------------------------------------------------------------------
+
+
+def test_only_two_of_thirty_two_profiles_close() -> None:
+    from canine_onc.escape.arm_profile_requirements import necessary_arm_properties
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+
+    n = necessary_arm_properties(EXTENDED_ARM_TABLE)
+    assert n["profiles_enumerated"] == 32
+    assert n["profiles_that_close"] == 2
+    assert n["necessary"]["antigen_independence"]
+    assert n["necessary"]["quiescence_retention"]
+    assert n["necessary"]["adherent_retention"]
+    assert n["necessary"]["cns_access"]
+    # MOMP dependence is the one property that is free: both corners close.
+    assert not n["necessary"]["momp_independence"]
+    assert n["momp_dependence_is_the_only_free_property"]
+
+
+def test_antigen_independence_dominates_by_eleven_orders_of_magnitude() -> None:
+    from canine_onc.escape.arm_profile_requirements import necessary_arm_properties
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+
+    n = necessary_arm_properties(EXTENDED_ARM_TABLE)
+    assert n["antigen_loss_cost_in_residual"] > 1e10
+
+
+def test_no_priced_arm_has_all_four_necessary_properties() -> None:
+    from canine_onc.escape.arm_profile_requirements import no_priced_arm_qualifies
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+
+    q = no_priced_arm_qualifies(EXTENDED_ARM_TABLE)
+    assert q["arms_examined"] == 9
+    assert q["arms_qualifying"] == 0
+    # Every arm must be missing at least one property, and the reason must be named.
+    for row in q["rows"]:
+        assert row["missing"]
+        assert not row["qualifies"]
+    assert q["closest_arm"].startswith("radiation")
+    assert q["closest_arm_missing"] == ("retains against quiescence",)
+
+
+def test_the_binding_state_gets_seven_percent_of_what_it_needs() -> None:
+    """And it matches report 073's independently derived worst corner."""
+    from canine_onc.escape.arm_profile_requirements import (
+        the_binding_state_has_two_contributors,
+    )
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+
+    b = the_binding_state_has_two_contributors(EXTENDED_ARM_TABLE)
+    assert b["n_contributing"] == 2
+    assert b["n_arms_in_table"] == 9
+    assert b["total_delivered_per_day"] == pytest.approx(0.006227, rel=1e-3)
+    assert b["fraction_of_requirement"] < 0.07
+    assert b["shortfall_multiple"] == pytest.approx(14.45, rel=0.01)
+    assert set(b["contributing_arms"]) == {
+        "oncolytic virus",
+        "radiation (mitotic-catastrophe share only)",
+    }
+
+
+def test_the_requirement_scales_as_one_over_adherent_retention() -> None:
+    """Report 072's delivered-rate invariance, reconfirmed on the profile grid."""
+    from canine_onc.escape.arm_profile_requirements import the_access_rate_tradeoff
+
+    t = the_access_rate_tradeoff()
+    assert len(t["grid"]) == 16
+    assert t["scales_as_one_over_adherent_retention"]
+    assert t["cns_access_cost_full_to_five_percent"] == pytest.approx(11.93, rel=0.01)
+    assert t["the_expensive_property"] == "CNS access"
+
+
+def test_a_second_seed_refuted_the_single_seed_pivot() -> None:
+    """The verified figure is 0.175/day, not the 0.1625 a single-seed bisection gave."""
+    from canine_onc.escape.arm_profile_requirements import (
+        QUALIFYING_PROFILE_RATE_PER_DAY,
+    )
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+
+    assert QUALIFYING_PROFILE_RATE_PER_DAY == 0.175
+    assert QUALIFYING_PROFILE_RATE_PER_DAY > 0.1625
+    assert QUALIFYING_PROFILE_RATE_PER_DAY / LYMPHOMA_BAR_PER_DAY == pytest.approx(
+        1.944, rel=0.01
+    )
+
+
+def test_the_qualifying_profile_closes_the_adverse_corner_and_lesser_ones_do_not() -> None:
+    from canine_onc.escape.arm_profile_requirements import (
+        ADVERSE_CNS_SEEDING_FRACTION,
+        ADVERSE_CORNER,
+        ADVERSE_RESISTANT_FRACTION,
+        QUALIFYING_PROFILE_RATE_PER_DAY,
+        probe_arm,
+    )
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.coverage_limited_arms import simulate_with_windowed_arm
+
+    def run(**profile: object) -> bool:
+        arm = probe_arm(QUALIFYING_PROFILE_RATE_PER_DAY, **profile)  # type: ignore[arg-type]
+        return simulate_with_windowed_arm(
+            EXTENDED_ARM_TABLE,
+            (arm,),
+            ADVERSE_CORNER,
+            coverage_fraction=1.0,
+            resistant_fraction=ADVERSE_RESISTANT_FRACTION,
+            cns_seeding_fraction=ADVERSE_CNS_SEEDING_FRACTION,
+        ).closes
+
+    assert run()
+    # Drop each necessary property in turn; each drop must break it.
+    assert not run(defeated_by_antigen_loss=True)
+    assert not run(quiescent_retention=0.0)
+    assert not run(cns_access=0.0)
+
+
+# ---------------------------------------------------------------------------
+# Transition-modifying and window-limited arms
+# ---------------------------------------------------------------------------
+
+
+def test_mobilisation_empties_the_niche_then_saturates() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.coverage_limited_arms import mobilisation_alone_does_not_help
+
+    m = mobilisation_alone_does_not_help(EXTENDED_ARM_TABLE)
+    assert m["residual_falls_with_mobilisation"]
+    # It works on its target: the dominant state loses the adherent trait.
+    assert "adherent" in m["rows"][0]["dominant_state"]
+    assert "adherent" not in m["rows"][-1]["dominant_state"]
+    # And then it stops helping: a hundredfold off-rate buys about fivefold.
+    assert 4.0 < m["fold_reduction_at_hundredfold"] < 7.0
+    # Thirtyfold to hundredfold changes almost nothing -- it has saturated.
+    assert m["rows"][-1]["total_residual"] / m["rows"][-2]["total_residual"] > 0.9
+
+
+def test_a_transition_modifier_validates_its_fields() -> None:
+    from canine_onc.escape.coverage_limited_arms import TransitionModifier
+
+    with pytest.raises(ValueError, match="not a FluxRates field"):
+        TransitionModifier("x", {"no_such_rate": 2.0}, "src")
+    with pytest.raises(ValueError, match="at least one rate"):
+        TransitionModifier("x", {}, "src")
+    with pytest.raises(ValueError, match="multipliers must be positive"):
+        TransitionModifier("x", {"adherence_off_per_day": 0.0}, "src")
+    with pytest.raises(ValueError, match="active fraction"):
+        TransitionModifier("x", {"adherence_off_per_day": 2.0}, "src", active_fraction=0.0)
+
+
+def test_the_modifier_time_average_reduces_to_identity_at_fold_one() -> None:
+    from canine_onc.escape.coverage_limited_arms import cxcr4_mobilisation
+    from canine_onc.escape.escape_flux import FluxRates
+
+    base = FluxRates()
+    assert cxcr4_mobilisation(1.0).apply(base) == base
+    # Half-time coverage of a tenfold effect is a 5.5-fold effective multiplier.
+    half = cxcr4_mobilisation(10.0, active_fraction=0.5).apply(base)
+    assert half.adherence_off_per_day == pytest.approx(base.adherence_off_per_day * 5.5)
+
+
+def test_the_intrathecal_arm_claims_access_not_rate() -> None:
+    from canine_onc.escape.coverage_limited_arms import (
+        INTRATHECAL_REMISSION_DAYS,
+        intrathecal_cns_arm,
+    )
+
+    arm = intrathecal_cns_arm(0.10)
+    assert arm.cns_access == 1.0
+    assert "access only" in arm.source
+    assert "rate swept" in arm.source
+    assert INTRATHECAL_REMISSION_DAYS == pytest.approx(24.5)
+
+
+def test_the_windowed_solve_tracks_active_days() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.coverage_limited_arms import (
+        intrathecal_cns_arm,
+        simulate_with_windowed_arm,
+    )
+
+    full = simulate_with_windowed_arm(
+        EXTENDED_ARM_TABLE, (intrathecal_cns_arm(0.10),), coverage_fraction=1.0, days=180.0
+    )
+    assert full.active_days == pytest.approx(180.0, rel=1e-6)
+    quarter = simulate_with_windowed_arm(
+        EXTENDED_ARM_TABLE, (intrathecal_cns_arm(0.10),), coverage_fraction=0.25, days=180.0
+    )
+    assert quarter.active_days < full.active_days
+    with pytest.raises(ValueError, match="coverage fraction"):
+        simulate_with_windowed_arm(EXTENDED_ARM_TABLE, (), coverage_fraction=0.0)

@@ -1374,3 +1374,47 @@ does not transfer to effector scarcity; the conserved quantity is the kill flux.
   serial capacity is derived, not measured, and assumes effector excess, making it a lower
   bound. The saturation form is a modelling choice, not a measured rate law.
 - **Ledger effect: none.** L4 was OPEN and stays OPEN. This report makes the closure harder.
+
+## Report 079 — the shortfall is a profile gap, not a potency gap
+
+Reports 072–078 asked how fast an added arm must kill. An arm contributes nothing in a state
+that defeats it, and the Bliss-independent sum of defeated arms is zero, so the prior question
+is which PROPERTIES an arm must have.
+
+- **Enumerating all 32 corners of the five reach-deciding properties at one fixed rate: 2
+  close.** Both have antigen independence, quiescence retention 1.0, adherent retention 1.0
+  and CNS access 1.0; MOMP dependence is the only free property. Each of the four is
+  individually necessary — dropping any one breaks the closure. Antigen independence dominates
+  by **4.8 × 10¹¹** in residual.
+- **Zero of the nine priced arms has all four.** Closest is radiation (missing only quiescence
+  retention, and capped at 0.0096/day); the tandem CD19/CD20 effector and the oncolytic virus
+  each miss two.
+- **In the binding state** `systemic:chemo_resistant+antigen_negative+quiescent+adherent+plastic`
+  only two of nine arms contribute at all — oncolytic 0.003825 + radiation 0.002402 =
+  **0.006227/day against a 0.090/day bar, 6.92%, short 14.45×.** That reproduces report 073's
+  independently derived worst corner exactly. **This is why report 072 found 0 of 511 subsets
+  eradicating**: the four properties are a conjunction on ONE arm in the state where it is
+  needed, not a union across the table.
+- **A qualifying arm needs 0.175/day** (1.944× the bar), verified at three independent seeds
+  of 20,000 draws. A single-seed bisection gave 0.162500/day and a second seed refuted it at
+  19,999/20,000 — **the fourth resolution catch in this programme and the first where a second
+  SEED, not more draws, was what caught it.** Draws bound the failure rate; they do not bound
+  the seed.
+- **The requirement scales exactly as 1/adherent_retention** (all twelve off-row grid cells
+  within 1.2%), reconfirming report 072's delivered-rate invariance. **CNS access is the
+  expensive property**: full access to 5% costs 11.93× in rate, uncompensated by niche
+  retention. Grid cells are 2,000-draw pivots, quoted for shape, not magnitude.
+- **Two new arm classes were built and are worth little.** CXCR4 mobilisation does empty the
+  niche — the adherent trait leaves the dominant state — but **saturates at 5.03×** because
+  what it exposes is antigen-negative; it adds no killing, so its ceiling is set by the arms
+  already present. A windowed intrathecal CNS arm is worth **0.13%** across a 10-fold rate and
+  5-fold coverage range, because the residual is not in the CNS under adverse flux rates.
+- **A correction to report 078's framing.** The claim that the constraint "moved to the CNS
+  adherent compartment" holds for the burden-coupled model's worst draws, where the effector's
+  REACH was limiting. Under adverse flux rates the binding state is the five-trait SYSTEMIC
+  one. The CNS arm was therefore tested where CNS actually dominates, and found not to help.
+- **Grading.** The mobilisation magnitude is swept, never asserted; PMID 16105977's canine
+  AMD3100 data mobilised normal CD34⁺ progenitors, not lymphoma, so the transfer is explicit
+  and graded. The intrathecal arm's ACCESS is supported by one canine case (PMID 37732143); its
+  rate is not, and is swept — a 3.5-week remission bounds durability, not rate.
+- **Ledger effect: none.** L4 stays OPEN.
