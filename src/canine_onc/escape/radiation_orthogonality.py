@@ -423,6 +423,7 @@ def combined_program_ensemble(
     control_depth_logs: tuple[float, float] = (2.0, 4.0),
     with_radiation: bool = True,
     mu_antigen_range: tuple[float, float] = (1e-7, 1e-6),
+    momp_retention_range: tuple[float, float] = (0.50, 1.00),
 ) -> dict:
     """Joint Monte Carlo over the whole program INCLUDING radiotherapy's own uncertainty.
 
@@ -476,7 +477,7 @@ def combined_program_ensemble(
             resistant_fraction=rng.uniform(0.01, 0.10),
             adherent_fraction=rng.uniform(0.10, 0.63),
             plastic_fraction=rng.uniform(0.20, 0.60),
-            momp_retention=rng.uniform(0.50, 1.00),
+            momp_retention=rng.uniform(*momp_retention_range),
             cns_seeding_fraction=10 ** rng.uniform(-5, -3),
         )
         worst = max(worst, res.total_residual)

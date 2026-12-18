@@ -254,6 +254,20 @@ from canine_onc.escape.model_closure import (
     model_margin_ledger,
     sweep_model_margin,
 )
+from canine_onc.escape.momp_independence import (
+    COUPLED_ROUTES,
+    MOMP_INDEPENDENT_ARMS,
+    TP53_FOUNDER_FRACTION,
+    MompRequirement,
+    coupled_route_claim,
+    coupled_state_founder_count,
+    momp_independent_kill,
+    momp_requirement,
+    obtainable_momp_independent_kill,
+    required_momp_independent_fraction,
+    sweep_momp_independence,
+    why_radiation_does_not_close_l7_by_irrelevance,
+)
 from canine_onc.escape.mutation_supply import (
     ANTIGEN_LOSS_RATE_PER_DIVISION,
     FounderPool,
@@ -806,4 +820,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sweep_valency_closes",
     "valency_closure",
     "valency_required_for_physical_closure",
+    # report 047: the three OPEN routes are one coupled MOMP requirement
+    "COUPLED_ROUTES",
+    "MOMP_INDEPENDENT_ARMS",
+    "MompRequirement",
+    "TP53_FOUNDER_FRACTION",
+    "coupled_route_claim",
+    "coupled_state_founder_count",
+    "momp_independent_kill",
+    "momp_requirement",
+    "obtainable_momp_independent_kill",
+    "required_momp_independent_fraction",
+    "sweep_momp_independence",
+    "why_radiation_does_not_close_l7_by_irrelevance",
 ]

@@ -5091,3 +5091,86 @@ def test_the_obtainable_lymphoma_ledger_is_untouched_by_the_designed_program():
     assert prog["open"] == ("L4", "L7", "L9")
     assert prog["verdict"] == "NOT DURABLE"
     assert prog["conjunction_holds"] is False
+
+
+# --------------------------------------------------------------------------------------
+# Report 047: L4, L7 and L9 are one coupled requirement gated by TP53
+# --------------------------------------------------------------------------------------
+
+
+def test_the_three_open_routes_are_one_requirement():
+    from canine_onc.escape.momp_independence import COUPLED_ROUTES, momp_requirement
+
+    assert COUPLED_ROUTES == ("L4", "L7", "L9")
+    req = momp_requirement(total_kill_per_day=0.270, momp_independent_fraction=0.50)
+    assert req.routes == COUPLED_ROUTES
+    assert req.required_fraction == pytest.approx(0.090 / 0.270)
+    assert req.closes is True
+    assert momp_requirement(
+        total_kill_per_day=0.270, momp_independent_fraction=0.20
+    ).closes is False
+
+
+def test_at_the_bar_the_whole_program_must_be_momp_independent():
+    """A program merely at the bar has no slack: any MOMP-dependent share fails."""
+    from canine_onc.escape.momp_independence import required_momp_independent_fraction
+
+    assert required_momp_independent_fraction(0.090) == pytest.approx(1.0)
+    assert required_momp_independent_fraction(0.270) == pytest.approx(1.0 / 3.0)
+
+
+def test_no_obtainable_arm_supplies_momp_independent_kill():
+    """The honest zero: nothing licensed for dogs has a nameable MOMP-independent figure."""
+    from canine_onc.escape.momp_independence import (
+        MOMP_INDEPENDENT_ARMS,
+        obtainable_momp_independent_kill,
+    )
+
+    assert obtainable_momp_independent_kill() == 0.0
+    # The oncolytic is the only arm with a real figure, and it is NOT obtainable.
+    onc = MOMP_INDEPENDENT_ARMS["oncolytic adenoviral lysis"]
+    assert onc["obtainable"] is False
+    assert onc["kill_per_day"] == 0.0255
+    # L-asparaginase must carry its measured negative, not a hopeful number.
+    asp = MOMP_INDEPENDENT_ARMS["L-asparaginase nutrient withdrawal"]
+    assert asp["kill_per_day"] == 0.0
+    assert "32064697" in str(asp["mechanism"])
+
+
+def test_the_tempting_irrelevance_argument_is_recorded_as_wrong():
+    """Reports 044-045 could have claimed L7 by irrelevance. This says why that fails."""
+    from canine_onc.escape.momp_independence import (
+        why_radiation_does_not_close_l7_by_irrelevance,
+    )
+
+    w = why_radiation_does_not_close_l7_by_irrelevance()
+    assert "closes L7 by irrelevance" in w["the_tempting_argument"]
+    assert "not orthogonal to" in w["why_it_fails"].lower()
+    assert "39922874" in w["why_it_fails"]
+    # What survives must be stated too, or the retraction overshoots.
+    assert "efflux axis" in w["what_survives_of_it"]
+
+
+def test_the_coupling_claim_is_derived_and_makes_the_ledger_harder():
+    from canine_onc.escape.momp_independence import coupled_route_claim
+
+    c = coupled_route_claim()
+    assert c.provenance.grade.name == "DERIVED"
+    assert c.provenance.grade.closes
+    assert "HARDER rather than easier" in c.provenance.note
+    assert "withdraws an irrelevance closure" in c.provenance.note
+
+
+def test_valency_three_empties_the_coupled_state_but_valency_two_barely_does():
+    """The margin, not just the sign, is what separates the two constructs."""
+    from canine_onc.escape.momp_independence import coupled_state_founder_count
+
+    two = coupled_state_founder_count(valency=2)
+    three = coupled_state_founder_count(valency=3)
+    assert two["founders_of_the_worst_state"] < 1.0
+    assert two["orders_of_magnitude_below_one_cell"] < 0.5, "bivalent is marginal, not safe"
+    assert three["orders_of_magnitude_below_one_cell"] > 5.0
+    # The measured TP53 frequency must be a multiplier, not a swept guess.
+    assert three["multipliers"]["tp53_null (MEASURED founder frequency)"] == pytest.approx(0.256)
+    assert "last-cell criterion" in three["why_this_is_a_count_and_not_a_probability"]
+    assert "independence at" in three["what_would_break_it"]

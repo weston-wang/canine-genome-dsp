@@ -1061,3 +1061,27 @@ returns CLOSED-BY-SIMULATION on all ten routes.
 is deliberately not a `ClosureLedger`. The gap between them is an **engineering** one: no
 trivalent canine construct has been reported. `independence_is_the_load_bearing_assumption()`
 names what would break it and what each failure mode's remedy is.
+
+## Report 047 — L4, L7 and L9 are one coupled requirement, and an argument is retracted
+
+`momp_independence` shows the three OPEN routes are gated by one measured lesion: TP53 loss at
+25.6% founder frequency (PMID:39922874). A TP53-null cell is apoptosis-resistant (L4), resistant
+to the apoptotic fraction of every DNA-damaging backbone agent (L7 — hence the cross-resistant
+tail spanning three drug classes together, PMID:38961691), and blunts an antibody-dependent
+effector (L9). Three requirements become one: the MOMP-independent fraction of program kill, which
+must reach `bar / total kill` = 0.333 at the top of the backbone sweep.
+
+**An argument is retracted.** Radiation does NOT close L7 by irrelevance. Efflux is orthogonal to
+radiation (P-gp does not transport photons); apoptosis resistance is not, because interphase death
+runs through p53 → BAX/BAK, the node the DNA-damaging drugs share.
+`why_radiation_does_not_close_l7_by_irrelevance()` records this. The potency side of the ledger is
+**harder** after this report.
+
+On potency the requirement is unmet: `obtainable_momp_independent_kill()` is 0.0/day. On count it
+closes — `coupled_state_founder_count()` gives 5.67e-6 founders at valency 3 (5.2 orders below one
+cell) versus 0.6157 at valency 2 (only 0.2 orders, marginal). Under a **near-total MOMP block**
+(0.01–0.30) the trivalent program is ERADICATED_IN_ALL 1024/1024 × 3 seeds at 450 d with the
+sub-bar oncolytic and no radiotherapy: the block does not change the answer because the closure
+never rested on apoptotic competence.
+
+Obtainable-program ledger unchanged and governing: 2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE.

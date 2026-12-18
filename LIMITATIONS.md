@@ -523,3 +523,23 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   420 d result should not be quoted without it.
 - The obtainable-program ledger is unchanged (2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE) and a
   regression test pins it. The designed program is a separate, clearly labelled claim.
+
+## Report 047 — the coupled MOMP requirement
+
+- The L4/L7/L9 coupling is **DERIVED, not MEASURED**. No canine study has shown that TP53-null
+  lymphoma cells resist radiation specifically; the argument is mechanistic over measured inputs
+  (PMID:39922874, PMID:38961691, PMID:38662527).
+- The **MOMP-independent fraction of kill is unmeasured in dogs for every arm** and is swept. The
+  sweep is PARAMETER_SENSITIVE (741/2002) — genuinely undecided.
+- `obtainable_momp_independent_kill()` is **0.0/day**. Nothing licensed for dogs supplies
+  MOMP-independent kill at a figure this platform can name.
+- The founder multipliers assume **independence at initialisation**. A founder clone already
+  TP53-null *and* chemo-resistant, or quiescence induced *by* therapy rather than pre-existing,
+  breaks the multiplication.
+- The **bivalent** construct's margin on the coupled state is **0.2 orders of magnitude** (0.6157
+  founders). That is not a safety factor and must not be read as closing the state.
+- `momp_retention = 0` is structurally forbidden by the simulation. Justified (BAX/BAK proteins
+  persist after TP53 loss; NR3C1→BIM is p53-independent) but it is a modelling bound, and results
+  are therefore reported at 0.01 rather than at 0.
+- **Report 047 withdraws an irrelevance closure** that reports 044–045 could have claimed for L7.
+  The potency side of the ledger is harder after this report, not easier.
