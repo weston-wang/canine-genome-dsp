@@ -1766,3 +1766,37 @@ statements about durability under pressure; that distinction was not drawn there
 What a closure would need first: per-day trait-state transition rates under treatment, so
 an arm can be credited with suppressing a transition rather than only killing its product.
 A model extension, not a parameter sweep.
+
+### Report 076 — flux-bearing escape simulator (`canine_onc.escape.escape_flux`)
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Builds the trait-state flux report 075 named as missing. 64 states solved at once;
+mutational transitions replication-coupled so **killing suppresses escape**; adherence and
+plasticity reversible, genetic traits not; all 64 states reachable where the static model
+seeds 32.
+
+| configuration | static | flux | agree |
+|---|---|---|---|
+| nine priced arms | 8.0518, not eradicated | 10.076, not closed | yes |
+| + NK at 0.141/day | 1.223e-8, eradicated | 2.747e-9, closed | yes |
+
+| sweep over the 12 unmeasured rates | draws | closing | verdict |
+|---|---|---|---|
+| nine arms | 1,000 | 0.30800 | PARAMETER_SENSITIVE |
+| + NK at 0.141/day | 20,000 | 1.000000 | **ROBUSTLY_CLOSED** |
+| + NK, protected states permanent (off-rate 1e-6/day) | 1,000 | 1.00000 | ROBUSTLY_CLOSED |
+
+Worst residual over 20,000 draws: 0.00267 cells in
+`systemic:chemo_resistant+antigen_negative+adherent+plastic` — the same double escape
+reports 073–074 found.
+
+**The extension did not change the verdict**, which is the honest headline: it removes
+report 075's objection that the closure question was unanswerable, and cross-validates the
+static result under a model built very differently. No route goes CLOSED because report
+074's gating quantity stands — the NK arm reaches 0.141/day only on a 7-day schedule with
+per-cycle retention ≥ 0.9899, which no canine study reports.
+
+Self-caught: the first draft started the tumour wild-type, dropping the measured 3%
+cross-resistant tail, and would have manufactured a closure (0.043 cells against the static
+model's 182.3). Initial conditions now match `program_simulation`'s seeding.

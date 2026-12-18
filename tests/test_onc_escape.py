@@ -7876,3 +7876,125 @@ def test_report_075_states_what_a_closure_would_need_first() -> None:
     assert "model extension, not a parameter" in (
         d["what_closing_these_routes_would_require_first"]
     )
+
+
+# ---------------------------------------------------------------------------
+# Report 076: the flux-bearing escape simulator
+# ---------------------------------------------------------------------------
+
+
+def test_the_flux_generator_moves_cells_between_trait_states() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import flux_state_labels, simulate_with_flux
+
+    assert len(flux_state_labels()) == 64
+    assert len(set(flux_state_labels())) == 64
+    result = simulate_with_flux(EXTENDED_ARM_TABLE)
+    # Report 075's finding was that the static model seeds 32 of 64 states and the other
+    # 32 can never arise. Here every state is reachable by flux even when unseeded.
+    assert result.states_seeded == 32
+    reached = sum(1 for v in result.residual_by_state.values() if v > 0.0)
+    assert reached == 64, reached
+
+
+def test_the_initial_condition_keeps_the_standing_resistant_tail() -> None:
+    import inspect
+
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import simulate_with_flux
+
+    # The first draft started the tumour entirely wild-type, which dropped the measured
+    # 3% cross-resistant tail and manufactured a closure. Pin that it is seeded.
+    source = inspect.getsource(simulate_with_flux)
+    assert '"chemo_resistant": resistant_fraction' in source
+    assert "manufactured" in source
+    high = simulate_with_flux(EXTENDED_ARM_TABLE, resistant_fraction=0.30)
+    low = simulate_with_flux(EXTENDED_ARM_TABLE, resistant_fraction=0.003)
+    assert high.total_residual > low.total_residual
+
+
+def test_killing_suppresses_escape_which_the_static_model_could_not_express() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import killing_suppresses_escape
+
+    d = killing_suppresses_escape(EXTENDED_ARM_TABLE)
+    # Mutants are made at divisions, so a faster-killing program permits fewer divisions
+    # and generates fewer escapees. This is the capability report 075 named as missing.
+    assert d["divisions_fall_monotonically_with_kill"]
+    rows = d["rows"]
+    assert rows[0]["integrated_divisions"] > rows[-1]["integrated_divisions"]
+    assert rows[0]["expected_double_escapees"] > rows[-1]["expected_double_escapees"]
+
+
+def test_the_flux_model_agrees_with_the_static_one() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        EXTENDED_ARM_TABLE,
+        nk_arm_at_persistence,
+    )
+    from canine_onc.escape.escape_flux import the_flux_model_does_not_change_the_verdict
+
+    nk = nk_arm_at_persistence(
+        sustained_kill_per_day=0.141, cns_access=1.0, adherent_retention=0.80
+    )
+    # The point of building it was not to get a different answer. Both models say the nine
+    # priced arms leave cells behind and that adding the NK arm clears every state.
+    without = the_flux_model_does_not_change_the_verdict(EXTENDED_ARM_TABLE)
+    with_nk = the_flux_model_does_not_change_the_verdict(EXTENDED_ARM_TABLE + (nk,))
+    assert without["models_agree"]
+    assert with_nk["models_agree"]
+    assert not without["static_eradicates"] and not without["flux_closes"]
+    assert with_nk["static_eradicates"] and with_nk["flux_closes"]
+    assert "No route status changes" in with_nk["what_it_did_not_buy"]
+
+
+def test_flux_closure_is_unanimous_only_with_the_added_arm() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        EXTENDED_ARM_TABLE,
+        nk_arm_at_persistence,
+    )
+    from canine_onc.escape.escape_flux import FLUX_SWEEP_RANGES, sweep_flux_closure
+
+    assert len(FLUX_SWEEP_RANGES) == 12
+    nine = sweep_flux_closure(EXTENDED_ARM_TABLE, draws=200, seed=0)
+    assert nine["verdict"] == "PARAMETER_SENSITIVE"
+    assert nine["closing_fraction"] < 0.6
+    nk = nk_arm_at_persistence(
+        sustained_kill_per_day=0.141, cns_access=1.0, adherent_retention=0.80
+    )
+    with_nk = sweep_flux_closure(EXTENDED_ARM_TABLE + (nk,), draws=200, seed=0)
+    assert with_nk["verdict"] == "ROBUSTLY_CLOSED"
+    assert with_nk["worst_residual"] < 1.0
+    assert with_nk["worst_generated_escapees"] < 1.0
+
+
+def test_flux_closure_survives_making_protected_states_permanent() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        EXTENDED_ARM_TABLE,
+        nk_arm_at_persistence,
+    )
+    from canine_onc.escape.escape_flux import sweep_flux_closure
+
+    nk = nk_arm_at_persistence(
+        sustained_kill_per_day=0.141, cns_access=1.0, adherent_retention=0.80
+    )
+    # Permanence is the static model's assumption and is what makes the niche and
+    # metabolic compartments sanctuaries. A closure that only held for reversible states
+    # would be an artefact of the extension.
+    adversarial = sweep_flux_closure(
+        EXTENDED_ARM_TABLE + (nk,), draws=200, seed=7, adherence_off_floor=1e-6
+    )
+    assert adversarial["protected_states_made_permanent"]
+    assert adversarial["verdict"] == "ROBUSTLY_CLOSED"
+
+
+def test_flux_rates_reject_a_birth_rate_below_the_bar() -> None:
+    from canine_onc.escape.escape_flux import FluxRates
+
+    # The bar is NET of death, so a gross birth rate below it is incoherent and would
+    # understate the mutational supply.
+    with pytest.raises(ValueError):
+        FluxRates(gross_birth_per_day=0.05)
+    with pytest.raises(ValueError):
+        FluxRates(mu_antigen=0.0)
+    with pytest.raises(ValueError):
+        FluxRates(adherence_on_per_day=-1.0)

@@ -1266,3 +1266,35 @@ pre-existing subclones, not escape under treatment pressure.**
 - **This is not a claim that the simulator is wrong.** It answers a narrower question than
   has been asked of it, and the narrower answer was mistaken for the wider one across three
   reports.
+
+## Report 076 — the flux-bearing escape simulator
+
+`canine_onc.escape.escape_flux` supplies the trait-state flux report 075 named as missing:
+all 64 states solved at once, mutational transitions replication-coupled (`mu × gross birth
+rate × N`), phenotypic transitions (adherence, plasticity) reversible, genetic ones not.
+Killing now suppresses escape, because mutants are made at divisions and the expected
+escapee supply is `mu` times the integrated division count.
+
+- **A self-caught error that would have manufactured a closure.** The first draft started
+  the tumour entirely wild-type, dropping the measured 3% cross-resistant tail
+  (PMID 38961691), and read the 7-arm program as closing at 0.043 cells against the static
+  model's 182.3. The initial condition now seeds the same standing trait frequencies
+  `program_simulation` uses, including the fractional-founder cutoff, and then applies flux.
+- **The extension does not change the verdict.** Both models agree at both arm sets: nine
+  priced arms leave cells behind (8.05 static / 10.08 flux) and adding an antigen- and
+  resistance-independent arm at 0.141/day clears every state (1.22e-8 / 2.75e-9).
+- **Closure is unanimous only with that arm**: nine arms alone close in 0.308 of draws
+  (PARAMETER_SENSITIVE); with the arm, 20,000/20,000, worst residual 0.00267 cells, and it
+  survives lowering the protected-state off-rates to 1e-6/day (the static model's
+  permanence), so it is not an artefact of reversibility.
+- **It is still not a closure.** Report 074 showed that rate needs a 7-day schedule and
+  per-cycle retention ≥ 0.9899, which no canine study reports. `ClosureLedger` grades on
+  evidence-bearing Claims, not on model output.
+- **Transition rates are unmeasured** — all twelve swept, none asserted.
+- **Mutational flux is forward-only for genetic traits.** Correct for deletion, wrong for
+  epigenetic silencing: a silenced antigen would both arise and revert far faster, and that
+  case is not modelled.
+- **The gross birth rate is swept over (0.090, 0.700)/day** because canine lymphoma
+  labelling index has not been converted to a birth rate in this repository. The division
+  accumulator counts divisions in cycling states only. Bliss independence across arms is
+  inherited from `state_kill_per_day`.
