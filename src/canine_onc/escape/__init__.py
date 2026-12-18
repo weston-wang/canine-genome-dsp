@@ -117,6 +117,21 @@ from canine_onc.escape.clonal_coverage import (
     population_rate,
     uncovered_subclones,
 )
+from canine_onc.escape.closure_exhaustion import (
+    BLOCKERS,
+    L4_FULL_COVERAGE_MOMP_INDEPENDENT_PER_DAY,
+    L4_THRESHOLD_PER_DAY,
+    L6_PENETRATION_BRACKET,
+    L7_ASSUMED_RETAINED_SENSITIVITY,
+    RADIATION_DEPTH_LOGS,
+    STATE_FOUNDER_FRACTIONS,
+    WHAT_EACH_ROUTE_NEEDS,
+    both_levers_are_spent,
+    depth_lever_ceiling,
+    modelling_is_exhausted,
+    route_blocker,
+    straddling_fraction,
+)
 from canine_onc.escape.closure_guard_audit import (
     GUARD_PROBES_EXPECTED_TO_REFUSE,
     GuardProbe,
@@ -1847,4 +1862,18 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "l5_closes_without_the_swept_transfer",
     "the_combination_buys_almost_nothing_on_rate",
     "what_the_repricing_moves",
+    # report 092: what is left, and why simulation cannot finish it
+    "BLOCKERS",
+    "L4_FULL_COVERAGE_MOMP_INDEPENDENT_PER_DAY",
+    "L4_THRESHOLD_PER_DAY",
+    "L6_PENETRATION_BRACKET",
+    "L7_ASSUMED_RETAINED_SENSITIVITY",
+    "RADIATION_DEPTH_LOGS",
+    "STATE_FOUNDER_FRACTIONS",
+    "WHAT_EACH_ROUTE_NEEDS",
+    "both_levers_are_spent",
+    "depth_lever_ceiling",
+    "modelling_is_exhausted",
+    "route_blocker",
+    "straddling_fraction",
 ]

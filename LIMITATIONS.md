@@ -1893,3 +1893,37 @@ CLOSED / 5 PARTIAL / 1 OPEN. The program verdict is unchanged: NOT DURABLE.**
   live codebase.
 - Nothing here is newly measured. The conservative MOMP end is 0.01 rather than 0 because
   `state_kill_per_day` requires (0, 1].
+
+## Report 092
+
+`canine_onc.escape.closure_exhaustion`. A negative result, and the accounting behind it. **Ledger
+unchanged: 4 CLOSED / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+- **The platform has two levers and both are spent.** *Rate*: the conservative nine-arm program
+  delivers 0.273496/day against one agent's 0.270000, +1.3%, because six of nine arms are
+  MOMP-dependent. *Depth*: half-body radiotherapy supplies 1.0588 logs (PMID 42525883), which is
+  matched almost exactly to the dual-resistant founder pool's 1.059 logs and falls **6.6×–9.9×
+  short** of every common state — L6's CNS seed needs 7.000 logs, L7's subclone 9.000–10.000,
+  L8's adherent compartment 10.477.
+- **L4 is foreclosed on coverage.** Enumerated against PMID 42510591's five axes plus four
+  classical modalities: ferroptosis 0.2685 coverage (rate-independent failure), necroptosis RIPK3
+  silencing with zero canine records, pyroptosis gasdermin-restricted, complement lysis
+  antigen-dependent. The oncolytic is the only full-coverage MOMP-independent arm and is **2.53×**
+  short of the 0.0645/day threshold.
+- **L8 is foreclosed on both levers** — 36.2× short on rate, 9.4 logs short on depth.
+- **L5 is blocked by a missing bracket, not biology** (closes 8.46× on arithmetic).
+- **L6 and L7 are straddling ranges, missing by under 10%** — L6 clears 83.10% of its bracket, L7
+  misses the assumed 0.30 mean by 9.7%.
+- **L10 is blocked by report 067's missing model term `q`.**
+- **The criterion is every point of the range, not a majority of draws.** A Monte Carlo over a
+  straddling range returns a fraction (83.10%, 73%, 90.3%); more draws return the same fraction
+  more precisely. Simulation computes the fraction and cannot shrink the range; shrinking it is a
+  measurement. `modelling_is_exhausted()` reports `n_routes_blocked_by_a_modelling_gap: 0`, and a
+  test holds the blocker set equal to the live union of PARTIAL and OPEN.
+- **The two-lever claim is about this platform's priced arms, not about oncology.** An arm class
+  never priced here could supply rate or depth that does not currently exist, which is why L4's
+  entry names the missing inhibitors rather than asserting none can exist.
+- The founder counts use the independent trait frequencies report 090 flagged; correcting the
+  correlation would **raise** the counts and make the depth lever worse, so the conclusion is
+  conservative in that direction. L6's bracket and L7's assumed mean are themselves unmeasured in
+  dogs, so the straddling fractions describe the platform's brackets, not canine biology.

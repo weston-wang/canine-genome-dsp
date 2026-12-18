@@ -2247,3 +2247,28 @@ so 089's 2.22× was a mean-field artefact — corrected here.
 
 **L10 not promoted on model structure**, not requirement size: the co-inhibition term has no
 glutamine component, and report 067 specified and refused to populate the missing `q`.
+
+## Report 092 — the exhaustion accounting (2026-12-18)
+
+`canine_onc.escape.closure_exhaustion`. Promotes nothing; a computed negative result.
+**4 CLOSED / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+**Two levers, both spent.** *Rate*: 0.273496/day conservative against one agent's 0.270000, +1.3%,
+six of nine arms being MOMP-dependent. *Depth*: 1.0588 logs from half-body radiotherapy (PMID
+42525883) empties the dual-resistant pool (1.059 logs needed) and **nothing else** — L6's CNS seed
+needs 7.000, L7's subclone 9.000–10.000, L8's adherent compartment 10.477, i.e. 6.6×–9.9× more.
+
+**By blocker:** L4 coverage (oncolytic, the only full-coverage MOMP-independent arm, is 2.53×
+short); L8 both levers (36.2× on rate, 9.4 logs on depth); L5 a missing bracket, not biology
+(closes 8.46×); L6/L7 straddling ranges missing by <10% (83.10% of bracket; 9.7%); L10 report 067's
+missing `q`.
+
+**Why simulation does not finish it.** The criterion is every point of the range, not a majority of
+draws. A Monte Carlo over a straddling range returns a fraction — 83.10%, 73%, 90.3% — and more
+draws return it more precisely. Simulation computes the fraction; shrinking the range is a
+measurement. `n_routes_blocked_by_a_modelling_gap: 0`, held to the live ledger by test.
+
+**What each needs:** L4 an FSP1/GCH1/NQO1 inhibitor existing at all; L5 a delivered-effector
+bracket; L6 the delivered CNS penetration; L7 the *distribution* of retained sensitivity; L8 a
+22.08% protection-depth reduction; L10 a CB-839 dose-response growth rate in canine multicentric
+disease.

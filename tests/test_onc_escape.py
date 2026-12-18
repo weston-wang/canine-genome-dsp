@@ -10046,3 +10046,106 @@ def test_l10_is_not_promoted_and_the_reason_is_model_structure() -> None:
 
     decisions = {d.route: d for d in decide_all_routes()}
     assert decisions["L10"].status == ClosureStatus.PARTIAL.name
+
+
+# --------------------------------------------------------------------------------------
+# Report 092: what is left after the re-pricing, and why simulation cannot finish it
+# --------------------------------------------------------------------------------------
+
+
+def test_the_depth_lever_empties_only_the_dual_resistant_pool() -> None:
+    from canine_onc.escape.closure_exhaustion import (
+        RADIATION_DEPTH_LOGS,
+        depth_lever_ceiling,
+    )
+
+    d = depth_lever_ceiling()
+    assert d["n_emptied"] == 1
+    assert d["states_emptied"] == ("dual-resistant (report 042)",)
+    rows = {row["state"]: row for row in d["rows"]}
+    # Radiation's depth is matched to the dual-resistant pool almost exactly.
+    assert math.isclose(rows["dual-resistant (report 042)"]["logs_needed"], 1.059, abs_tol=5e-4)
+    assert RADIATION_DEPTH_LOGS >= rows["dual-resistant (report 042)"]["logs_needed"]
+    # Every common state needs 6.6x to 9.9x more depth than exists.
+    common = [row for row in d["rows"] if not row["emptied"]]
+    assert len(common) == 4
+    assert all(6.6 < row["shortfall_fold"] < 9.9 for row in common)
+    assert min(row["logs_needed"] for row in common) == 7.0
+    with pytest.raises(ValueError, match="presenting burden"):
+        depth_lever_ceiling(presenting_cells=0.0)
+    with pytest.raises(ValueError, match="available depth"):
+        depth_lever_ceiling(depth_logs=0.0)
+
+
+def test_both_levers_are_spent() -> None:
+    from canine_onc.escape.closure_exhaustion import both_levers_are_spent
+
+    d = both_levers_are_spent()
+    assert d["rate_lever"]["spent"] is True
+    assert d["rate_lever"]["gain_fraction"] < 0.02
+    assert d["depth_lever"]["spent"] is True
+    assert d["depth_lever"]["n_states_emptied"] == 1
+    assert d["both_spent"] is True
+
+
+def test_a_straddling_range_is_not_closed_however_many_draws() -> None:
+    from canine_onc.escape.closure_exhaustion import (
+        L6_PENETRATION_BRACKET,
+        straddling_fraction,
+    )
+    from canine_onc.escape.combination_repricing import conservative_program_kill
+    from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
+
+    requirement = LYMPHOMA_BAR_PER_DAY / conservative_program_kill()
+    d = straddling_fraction(requirement=requirement, bracket=L6_PENETRATION_BRACKET)
+    # The combination improves L6 from 79.24% of its bracket to 83.10%, and 83.10% is not a
+    # closure: the criterion is every point, not a majority of draws.
+    assert 0.830 < d["fraction_clearing"] < 0.832
+    assert d["closes_everywhere"] is False
+    assert d["more_draws_would_help"] is False
+    # Degenerate ends behave.
+    assert straddling_fraction(requirement=0.1, bracket=(0.2, 0.9))["fraction_clearing"] == 1.0
+    assert straddling_fraction(requirement=0.95, bracket=(0.2, 0.9))["fraction_clearing"] == 0.0
+    with pytest.raises(ValueError, match="ordered"):
+        straddling_fraction(requirement=0.5, bracket=(0.9, 0.2))
+
+
+def test_no_remaining_route_is_blocked_by_an_unbuilt_model() -> None:
+    from canine_onc.escape.closure_exhaustion import (
+        BLOCKERS,
+        WHAT_EACH_ROUTE_NEEDS,
+        modelling_is_exhausted,
+        route_blocker,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    # Every route that is not closed must be accounted for here, and no other.
+    not_closed = set(summary["partial"]) | set(summary["open"])
+    assert set(BLOCKERS) == not_closed == set(WHAT_EACH_ROUTE_NEEDS)
+
+    d = modelling_is_exhausted()
+    assert d["exhausted"] is True
+    assert d["n_routes_blocked_by_a_modelling_gap"] == 0
+    # L4's only full-coverage MOMP-independent arm is short by 2.53x -- a rate gap on top of
+    # the coverage gap, so neither lever reaches it.
+    assert 2.52 < d["l4_shortfall_fold"] < 2.54
+    # L7 misses by under ten percent, which is a straddling range and not a modelling gap.
+    assert 0.09 < d["l7_shortfall_fraction"] < 0.10
+
+    for route in sorted(BLOCKERS):
+        b = route_blocker(route)
+        assert b["is_a_modelling_gap"] is False
+        assert len(b["needs"]) > 30
+    with pytest.raises(ValueError, match="not a route this module accounts for"):
+        route_blocker("L1")
+
+
+def test_report_092_promotes_nothing_and_the_verdict_stands() -> None:
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
+    assert summary["open"] == ("L4",)
+    assert summary["verdict"] == "NOT DURABLE"
