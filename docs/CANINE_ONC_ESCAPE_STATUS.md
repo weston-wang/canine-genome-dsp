@@ -2212,3 +2212,38 @@ regrows to 1e11 in **316.8 days**, inside the 408-day horizon. L5's verdict depe
 
 **Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4)
 → NOT DURABLE.
+
+## Report 091 — the re-pricing, and the one route it closes (2026-12-18)
+
+`canine_onc.escape.combination_repricing`. Reports 085 and 089 found that six of eight
+Monte-Carlo routes price their condition against one agent while the program prices nine, and
+both declined to move a status. This acts on it.
+
+**Ledger: 3 CLOSED / 6 PARTIAL / 1 OPEN → 4 CLOSED / 5 PARTIAL / 1 OPEN. Verdict unchanged:
+NOT DURABLE.**
+
+**The deciding number.** At the conservative (MOMP-deficient) end the nine-arm program delivers
+**0.273496/day** against verdinexor's 0.270000 — **+1.3%**, not the +146% the mean-field
+0.665303/day suggests, because **six of nine arms are MOMP-dependent**. Routes needing a larger
+rate are not rescued.
+
+**L3 CLOSED.** Its test allowed *one* agent 0.90 fractional NF-κB suppression. Two mechanistically
+distinct suppressors are priced — verdinexor (XPO1 → IκBα nuclear retention) and prednisolone
+(GR tethering to p65) — composing to 0.99 against the worst swept requirement of 0.9500 and
+*lowering* the per-agent requirement to 0.7764. Zero transitions over a 401-point grid
+(`sweep_resolution_audit`), so not a boundary artefact. The **allowance** changed, not the range.
+Contingent on prednisolone's GR transrepression (class-level mechanism, not a canine measurement)
+and on redundancy **ρ ≤ 0.4444**.
+
+**L5 re-priced, NOT promoted** — the load-bearing negative result. Two division-independent arms
+deliver 0.2400/day against 0.0284 (**8.46×**, closing above 11.8% of the priced rate), but promotion
+needed either `sweep_is_closure_test=False` — the declarative hole report 066 listed as *accepted,
+not closed*, and the guard raised on the attempt — or a delivered-effector bracket that does not
+exist. Open site rewritten, not closed.
+
+**L6/L7/L8 not rescued.** Required φ and `bar/k` fall only 0.3333 → 0.3291; L8 is short by 36.2×
+and needs 9.90/day. **L7 is worse than report 089 said**: 0.3291 sits *above* the assumed 0.30 mean,
+so 089's 2.22× was a mean-field artefact — corrected here.
+
+**L10 not promoted on model structure**, not requirement size: the co-inhibition term has no
+glutamine component, and report 067 specified and refused to populate the missing `q`.

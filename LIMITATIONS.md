@@ -1847,3 +1847,49 @@ narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.
   TP53-null limit is approached, not evaluated.
 - No decider was re-priced. Turning the scalar into a trait would move recorded figures across
   twelve modules and belongs in a reported finding, not a silent edit.
+
+## Report 091
+
+`canine_onc.escape.combination_repricing` acts on reports 085/089's finding instead of re-reporting
+it. **The ledger moves for the first time in fifteen reports: 3 CLOSED / 6 PARTIAL / 1 OPEN → 4
+CLOSED / 5 PARTIAL / 1 OPEN. The program verdict is unchanged: NOT DURABLE.**
+
+- **The conservative nine-arm rate is 0.273496/day against one agent's 0.270000** — a gain of 1.3%,
+  not the 146% the mean-field 0.665303/day suggests, because **six of the nine arms are
+  MOMP-dependent**. Any route needing a larger kill rate is not rescued by the combination.
+- **L3 closes.** Its test allowed one agent 0.90 fractional NF-κB suppression; the program prices
+  two mechanistically distinct suppressors (verdinexor's XPO1-mediated IκBα nuclear retention,
+  prednisolone's GR tethering to p65), which compose to 0.99 against the worst swept requirement of
+  0.9500 and **lower** the per-agent requirement to 0.7764. `sweep_resolution_audit` confirms zero
+  transitions over a 401-point grid, so the verdict is not a boundary artefact. **The allowance
+  changed, not the sweep range.**
+- **L3's single point of failure is named:** prednisolone's GR-mediated transrepression of p65 is a
+  class-level mechanistic claim, not a canine measurement. If it is wrong, L3 returns to PARTIAL.
+  Closure is further contingent on the two suppressors being **less than 44.4% redundant**
+  (verified: 0.4444 closes, 0.45 does not); the redundancy model is a modelling choice, not a
+  measured interaction term, and no canine readout of their joint effect exists.
+- **L5 was re-priced and deliberately NOT promoted.** On the arithmetic it closes — the two
+  division-independent arms deliver 0.2400/day against a 0.0284/day requirement, 8.46×, closing for
+  any delivered effector function above 11.8% of the priced rate — but promotion needed either
+  `sweep_is_closure_test=False`, the declarative hole report 066 listed as an *accepted, not-closed*
+  gap (and `__post_init__` raised on the attempt), or a sweep over a delivered-effector bracket that
+  does not exist. Choosing a range that produces closure is the defect, not the fix. L5's open site
+  is rewritten, not closed.
+- **L7 is worse than report 089 recorded.** Its corrected requirement, `bar/k` = 0.3291 at the
+  conservative rate, sits **above** the ledger's assumed retained-sensitivity mean of 0.30, so 089's
+  mean-field 0.1353 and "2.22× the bar" were optimistic. Corrected here rather than left standing.
+- **L8 is short by 36.2×** at the conservative rate (0.002735/day against 0.099), needing 9.90/day
+  outright. L6's required penetration falls only 0.3333 → 0.3291.
+- **L10 is not promoted and the reason is model structure.** Its requirement is modest
+  (`s ≥ 0.142945` at the worst swept plasticity) and CB-839 is priced, but the co-inhibition term
+  multiplies only the compensatory re-routing of asparagine flux; glutamine has no term of its own,
+  and the corrected model needs an independent dependency fraction `q` identifiable only from a
+  CB-839 dose-response growth **rate** in canine multicentric B-cell lymphoma, reported nowhere.
+  Report 067 specified that term and refused to populate it; supplying `s` now would be the same act.
+- **Eighteen stale test pins were checked individually, not swept.** Four historical reports' claims
+  were rescoped rather than deleted (report 065 changed no status, and that remains true), and report
+  085's recorded `ledger_effect` was rewritten from "none; 3 CLOSED / 6 PARTIAL / 1 OPEN is
+  unchanged" to name 091's later promotion — otherwise it would have become a false statement in the
+  live codebase.
+- Nothing here is newly measured. The conservative MOMP end is 0.01 rather than 0 because
+  `state_kill_per_day` requires (0, 1].

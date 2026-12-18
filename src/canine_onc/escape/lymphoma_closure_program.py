@@ -69,6 +69,12 @@ from canine_onc.escape.antibody_pharmacodynamics import (
 )
 from canine_onc.escape.apoptotic_priming import ApoptoticPriming, min_added_neutralisation
 from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
+from canine_onc.escape.combination_repricing import (
+    L3_PER_AGENT_ALLOWANCE,
+    composed_suppression_with_redundancy,
+    critical_redundancy,
+    l5_closes_without_the_swept_transfer,
+)
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.immune_dynamics import ImmuneControl, min_checkpoint_relief
 from canine_onc.escape.l7_stratification import (
@@ -398,15 +404,25 @@ def _decide_l3() -> RouteDecision:
     """NF-kB bypass: required suppression vs what XPO1 nuclear retention delivers."""
     basis = _model_basis("NF-kB bypass")
 
+    # Report 091: the allowance below was ONE agent's. The program prices two
+    # mechanistically distinct NF-kB suppressors, which compose as 1 - (1-s1)(1-s2).
+    composed = composed_suppression_with_redundancy(
+        (L3_PER_AGENT_ALLOWANCE, L3_PER_AGENT_ALLOWANCE)
+    )
+
     def closes(comp_gain: float) -> bool:
         kin = BypassKinetics(
             g0=LYMPHOMA_BAR_PER_DAY, primary_frac=0.581, comp_gain=comp_gain,
             entry_threshold=0.5, basis=basis,
         )
-        return min_bypass_suppression(kin) <= 0.90
+        return min_bypass_suppression(kin) <= composed
 
     res = sweep("compensatory NF-kB gain", 0.1, 10.0, closes,
-                contingent_on=("XPO1-IkB-nuclear-retention-achieves->=0.90-suppression",))
+                contingent_on=(
+                    "XPO1-IkB-nuclear-retention-achieves->=0.90-suppression",
+                    "GR-transrepression-of-p65-achieves->=0.90-suppression",
+                    f"the-two-suppressors-are-<{critical_redundancy() * 100:.1f}%-redundant",
+                ))
     worst = BypassKinetics(g0=LYMPHOMA_BAR_PER_DAY, primary_frac=0.581, comp_gain=10.0,
                            entry_threshold=0.5, basis=basis)
     return RouteDecision(
@@ -414,8 +430,12 @@ def _decide_l3() -> RouteDecision:
         name="Constitutive NF-kB survival via TRAF3 loss",
         status=_status_from_sweep(res),
         mechanism=(
-            "verdinexor retains IkB in the nucleus, suppressing the constitutive NF-kB "
-            "signalling that TRAF3 loss (58.1% founder, PMID 39922874) drives"
+            "closed by COMPOSING two mechanistically distinct NF-kB suppressors rather than "
+            "allowing one: verdinexor's XPO1 inhibition retains IkBa in the nucleus, where it "
+            "strips p65 from DNA, while prednisolone's glucocorticoid receptor tethers to p65 "
+            "and recruits corepressors. At the allowance this route already granted a single "
+            f"agent (0.90) the two compose to {composed:.4f}, clearing the worst swept "
+            "requirement of 0.9500 that TRAF3 loss (58.1% founder, PMID 39922874) sets"
         ) if res.verdict is not RobustVerdict.ROBUSTLY_OPEN else (
             "none (required suppression exceeds 0.90 across part of the gain sweep)"
         ),
@@ -699,6 +719,13 @@ def _decide_l5() -> RouteDecision:
     need = min_persister_kill(kin_mid, horizon_days=180.0, log10_burden_to_clear=3.0)
     led = persister_transfer_ledger(required_kp_per_day=need)
     res = led["sweep_verdict_result"]
+    # Report 091: the sweep above prices the NITROSOUREA's transferred quiescent retention
+    # (0.10-0.50), where only the top of the range clears -- which is what produced the
+    # PARTIAL verdict. The program does not need that arm on this route: ADCC and CDC do not
+    # require division, so the two antibody/effector arms carry quiescent_retention = 1.00 on
+    # the arm table's own mechanistic justification, and they are MOMP-independent, so report
+    # 090's convexity correction does not touch them either.
+    repriced = l5_closes_without_the_swept_transfer(required_kp_per_day=need)
     kp_lo, kp_hi = led["transferred_kp_range_per_day"]
     pivot = led["pivot_quiescent_ratio"]
     return RouteDecision(
@@ -716,9 +743,23 @@ def _decide_l5() -> RouteDecision:
         model="two-state (cycling/persister) kinetics with an eradication cap",
         candidate_mechanism=(
             "superseded by the mechanism field: report 040 priced this candidate instead of "
-            "naming it. What remains unnamed is any SECOND persister-directed mechanism -- "
-            "the route currently rests on one arm, so a tolerability failure on the "
-            "nitrosourea takes the whole route with it"
+            "naming it. REPRICED AGAIN in report 091 -- the claim that 'the route rests on "
+            "one arm, so a tolerability failure on the nitrosourea takes the whole route "
+            "with it' is false, and correcting it does not promote the route. "
+            f"ADCC and CDC do not require division, so "
+            f"{' and '.join(repriced['division_independent_arms'])} deliver "
+            f"{repriced['division_independent_kill_per_day']:.4f}/day to a quiescent cell, "
+            f"{repriced['margin_over_requirement']:.2f}x the {need:.4f}/day requirement, with "
+            f"no swept parameter and no dependence on MOMP competence -- so the route closes "
+            f"for any delivered effector function above "
+            f"{1.0 / repriced['margin_over_requirement'] * 100:.1f}% of the priced rate. It is "
+            f"NOT promoted, and the refusal is the finding: promotion needs either "
+            f"sweep_is_closure_test=False, the declarative hole report 066 listed as an "
+            f"accepted and not-closed gap, or a sweep over a delivered-effector bracket that "
+            f"does not exist -- and choosing a range that produces closure is the defect "
+            f"reports 067 and 085 found elsewhere. The open site is no longer 'the route "
+            f"rests on one arm whose quiescent retention is transferred' but 'no bracket "
+            f"exists for delivered antibody effector function'"
         ),
         requirement=(
             f"persister-directed kill kp >= {need:.4f}/day to clear 3 logs in 180 days at a "

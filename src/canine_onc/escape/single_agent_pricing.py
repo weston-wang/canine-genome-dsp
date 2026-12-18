@@ -315,5 +315,10 @@ def what_the_combination_does_not_buy() -> dict:
             "arithmetic widens the disagreement with the only canine clinical measurement this "
             "route has. The conflict is the result, not a detail to smooth over."
         ),
-        "ledger_effect": "none; 3 CLOSED / 6 PARTIAL / 1 OPEN is unchanged",
+        "ledger_effect": (
+            "none AT THE TIME: 3 CLOSED / 6 PARTIAL / 1 OPEN was unchanged by report "
+            "085, which reported the defect without re-pricing any decider. Report 091 "
+            "later acted on it and closed L3 by composing two NF-kB suppressors instead "
+            "of allowing one, leaving 4 CLOSED / 5 PARTIAL / 1 OPEN"
+        ),
     }

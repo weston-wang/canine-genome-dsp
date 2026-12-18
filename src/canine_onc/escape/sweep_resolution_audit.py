@@ -86,7 +86,7 @@ ROUTES_WITHOUT_MONTE_CARLO: tuple[str, ...] = ("_decide_l1", "_decide_l2")
 #: the same at every point (L9 closes everywhere); one means a single threshold the endpoints
 #: already bracket; two or more would mean an interior band that sampling could miss.
 ROUTE_SWEEP_TRANSITIONS: dict[str, int] = {
-    "_decide_l3": 1,
+    "_decide_l3": 0,  # report 091: closes at every swept gain
     "_decide_l4": 1,
     "_decide_l5": 1,
     "_decide_l6": 1,
