@@ -63,7 +63,9 @@ from dataclasses import dataclass, replace
 from itertools import product
 
 from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
+from canine_onc.escape.cell_therapy import logs_delivered
 from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+from canine_onc.escape.nk_effector_arm import peak_kill_per_day as nk_peak_kill_per_day
 from canine_onc.escape.program_simulation import (
     ARM_TABLE,
     TRAITS,
@@ -75,7 +77,9 @@ from canine_onc.escape.program_simulation import (
 
 __all__ = [
     "CONJUNCTION_CLOSING_RATE_PER_DAY",
+    "CONJUNCTION_HORIZON_DAYS",
     "DELIVERED_RATE_PIVOT_PER_DAY",
+    "DOSING_INTERVALS_DAYS",
     "EXTENDED_ARM_TABLE",
     "GUARDED_BAR_PER_DAY",
     "JOINT_DRAW_RANGES",
@@ -83,12 +87,15 @@ __all__ = [
     "NEW_ARMS",
     "ONCOLYTIC_ADHERENT_RETENTION_PIVOT",
     "RADIATION_MITOTIC_SHARE",
+    "REQUIRED_PER_CYCLE_RETENTION",
     "RESOLUTION_FLOOR_DRAWS",
     "RESOLUTION_MULTIPLE",
     "SINGLE_TRAIT_MARGIN_FLOOR",
     "Corner",
     "JointProgramDraw",
     "SubsetOutcome",
+    "attenuation_caps_the_schedule",
+    "can_a_measured_arm_meet_the_conjunction",
     "combination_search_verdict",
     "corner_audit",
     "delivered_rate_pivot",
@@ -97,6 +104,8 @@ __all__ = [
     "joint_program_monte_carlo",
     "minimal_eradicating_subsets",
     "nk_arm_at_persistence",
+    "rechecked_verdict",
+    "sustained_effector_rate",
     "sweep_oncolytic_unknown_traits",
     "the_conjunction_reduces_to_one_arm",
     "the_double_escape_hole",
@@ -1183,5 +1192,256 @@ def the_conjunction_reduces_to_one_arm() -> dict:
             "parameter is unmeasured is exactly what PARTIAL means. What changed is the "
             "shape of the gap: seven requirements became one, and it is now a single "
             "number on a single named arm."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Report 074: can any canine-measured arm meet the conjunction requirement?
+# ---------------------------------------------------------------------------
+#
+# Report 073 reduced the whole lymphoma durability question to one number:
+# CONJUNCTION_CLOSING_RATE_PER_DAY, the sustained rate an antigen- AND
+# resistance-independent arm must deliver for all 64 corners to clear. This asks whether
+# anything with a canine measurement behind it reaches that number.
+#
+# ``nk_effector_arm`` holds three MEASURED canine killing fractions (PMID 41761154 at
+# 40:1 and 20:1, PMID 42526683 for CIK). Their peak rates clear the requirement by 8x to
+# 34x even at the least favourable assay duration. Potency was never the constraint.
+# What stood in the way were two undemonstrated quantities: persistence between doses,
+# and whether repeat infusions sustain their effect. The first is swept in
+# ``sweep_nk_closes_l4``. The second had never been modelled at all -- it was carried as
+# a prose contingency reading "repeat dosing ... which no canine study demonstrates",
+# which is exactly the kind of gap that is a parameter, not a verdict.
+
+#: Horizon the sustained-rate average is taken over, matching ``simulate_program``.
+CONJUNCTION_HORIZON_DAYS: float = 180.0
+
+#: Dosing intervals priced. Intervals of 10 days and longer cannot reach the requirement
+#: at ANY attenuation, so the interval is itself a necessary condition.
+DOSING_INTERVALS_DAYS: tuple[float, ...] = (7.0, 10.0, 14.0, 21.0)
+
+#: Per-cycle attenuation required at the worst (fraction, assay-duration, persistence)
+#: corner on a 7-day schedule: each infusion may lose at most ~1% of the previous one's
+#: delivered logs, sustained over 25 infusions.
+REQUIRED_PER_CYCLE_RETENTION: float = 0.989899
+
+
+
+def rechecked_verdict(
+    sampler: Callable[[int, int], int],
+    *,
+    draws: int,
+    seed: int,
+) -> dict:
+    """Run a Monte Carlo cell and, if it comes back unanimous, re-run it bigger.
+
+    Unanimity at n draws bounds the failure rate only at 3/n (rule of three), and a
+    multiple of a too-small sample is still too small -- reports 072 and 073 both hit
+    this, with a cell unanimous at 300 draws AND at the 3000-draw 10x re-check, failing
+    only at 20000. So the re-check takes ``max(draws * RESOLUTION_MULTIPLE,
+    RESOLUTION_FLOOR_DRAWS)``. ``sampler(n, seed)`` returns how many of n draws cleared.
+
+    This is the third place the pattern was needed, which is why it is a helper rather
+    than another copy. ``escape.robustness.sweep`` still applies neither rule.
+    """
+    if draws < 1:
+        raise ValueError("draws must be positive")
+    cleared = sampler(draws, seed)
+    verdict = (
+        "ROBUSTLY_CLOSED"
+        if cleared == draws
+        else "ROBUSTLY_OPEN"
+        if cleared == 0
+        else "PARAMETER_SENSITIVE"
+    )
+    out = {
+        "draws": draws,
+        "cleared": cleared,
+        "clearing_fraction": cleared / draws,
+        "verdict_at_first_pass": verdict,
+        "verdict": verdict,
+        "rule_of_three_upper_bound": 3.0 / draws,
+        "rechecked": False,
+    }
+    if verdict != "ROBUSTLY_CLOSED":
+        return out
+    bigger = max(draws * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS)
+    cleared_again = sampler(bigger, seed + 100)
+    out["rechecked"] = True
+    out["draws_at_recheck"] = bigger
+    out["clearing_fraction_at_recheck"] = cleared_again / bigger
+    out["verdict"] = "ROBUSTLY_CLOSED" if cleared_again == bigger else "PARAMETER_SENSITIVE"
+    out["unanimity_survived"] = out["verdict"] == "ROBUSTLY_CLOSED"
+    return out
+
+
+def sustained_effector_rate(
+    *,
+    kill_fraction: float,
+    assay_days: float,
+    persistence_days: float,
+    dosing_interval_days: float,
+    per_cycle_retention: float = 1.0,
+    horizon_days: float = CONJUNCTION_HORIZON_DAYS,
+) -> float:
+    """Time-averaged rate of a repeat-dosed effector, with per-cycle attenuation.
+
+    Generalises ``nk_effector_arm.sustained_rate_with_repeat_dosing`` by letting infusion
+    *n* deliver ``retention**(n-1)`` of the first infusion's logs, which is how host
+    rejection of a transferred effector, exhaustion or loss of cytokine support would
+    show up. At ``per_cycle_retention = 1.0`` it reduces to the existing function.
+
+    The geometric sum is the point: total logs tend to ``per_cycle / (1 - retention)``,
+    a ceiling **independent of how many cycles are given**. An attenuating effector
+    cannot be rescued by shortening the interval.
+    """
+    if not 0.0 < per_cycle_retention <= 1.0:
+        raise ValueError("per-cycle retention must lie in (0, 1]")
+    if dosing_interval_days <= 0.0 or horizon_days <= 0.0:
+        raise ValueError("interval and horizon must be positive")
+    peak = nk_peak_kill_per_day(kill_fraction, assay_days)
+    per_cycle = logs_delivered(peak, persistence_days, LYMPHOMA_BAR_PER_DAY)
+    cycles = max(1, int(horizon_days // dosing_interval_days))
+    if per_cycle_retention >= 1.0:
+        total = per_cycle * cycles
+    else:
+        total = per_cycle * (1.0 - per_cycle_retention**cycles) / (1.0 - per_cycle_retention)
+    return total * math.log(10.0) / horizon_days
+
+
+def attenuation_caps_the_schedule() -> dict:
+    """Show that shortening the dosing interval cannot rescue an attenuating effector."""
+    rows: list[dict] = []
+    for retention in (0.50, 0.90, 0.99):
+        by_interval = {
+            interval: sustained_effector_rate(
+                kill_fraction=0.6150,
+                assay_days=1.0,
+                persistence_days=1.0,
+                dosing_interval_days=interval,
+                per_cycle_retention=retention,
+            )
+            for interval in DOSING_INTERVALS_DAYS
+        }
+        rows.append(
+            {
+                "per_cycle_retention": retention,
+                "rate_by_interval": by_interval,
+                "spread": max(by_interval.values()) - min(by_interval.values()),
+            }
+        )
+    heavy = rows[0]["rate_by_interval"]
+    return {
+        "rows": tuple(rows),
+        "spread_across_intervals_at_retention_0_50": max(heavy.values()) - min(heavy.values()),
+        "interval_barely_matters_under_attenuation": (
+            max(heavy.values()) - min(heavy.values())
+        )
+        < 0.001,
+        "the_mechanism": (
+            "total logs over the horizon are per_cycle * (1 - r^n) / (1 - r), which tends "
+            "to per_cycle / (1 - r) as n grows. That ceiling does not depend on n, so "
+            "adding cycles by shortening the interval buys nothing once r is well below "
+            "one. At r = 0.50 the rate is 0.0104-0.0105/day across a three-fold range of "
+            "intervals."
+        ),
+    }
+
+
+def can_a_measured_arm_meet_the_conjunction(*, draws: int = 2000, seed: int = 1) -> dict:
+    """Whether a canine-measured effector reaches CONJUNCTION_CLOSING_RATE_PER_DAY.
+
+    Answer: only on a 7-day schedule and only if repeat infusions lose at most ~1% of
+    their effect each cycle. At 10 days or longer the requirement is unreachable at ANY
+    attenuation, because even perfect retention gives 0.0941/day against a requirement of
+    0.1160/day. Conditioning on retention floors saturates at 0.9967 and never reaches
+    unanimity, so the conjunction stays PARAMETER_SENSITIVE.
+    """
+    requirement = CONJUNCTION_CLOSING_RATE_PER_DAY
+    ceilings = {
+        interval: sustained_effector_rate(
+            kill_fraction=0.6150,
+            assay_days=1.0,
+            persistence_days=1.0,
+            dosing_interval_days=interval,
+            per_cycle_retention=1.0,
+        )
+        for interval in DOSING_INTERVALS_DAYS
+    }
+    reachable = {k: v > requirement for k, v in ceilings.items()}
+    required_retention: dict[float, float | None] = {}
+    for interval in DOSING_INTERVALS_DAYS:
+        if not reachable[interval]:
+            required_retention[interval] = None
+            continue
+        required_retention[interval] = _bisect(
+            lambda r, i=interval: sustained_effector_rate(
+                kill_fraction=0.6150,
+                assay_days=1.0,
+                persistence_days=1.0,
+                dosing_interval_days=i,
+                per_cycle_retention=r,
+            )
+            > requirement,
+            1e-6,
+            1.0,
+        )
+    worst_seen: dict[float, float] = {}
+
+    def make_sampler(floor: float) -> Callable[[int, int], int]:
+        def sampler(n: int, cell_seed: int) -> int:
+            rng = random.Random(cell_seed)
+            ok = 0
+            worst = float("inf")
+            for _ in range(n):
+                rate = sustained_effector_rate(
+                    kill_fraction=rng.uniform(0.6150, 0.7200),
+                    assay_days=math.exp(rng.uniform(math.log(1 / 24), math.log(1.0))),
+                    persistence_days=math.exp(rng.uniform(math.log(1.0), math.log(1000.0))),
+                    dosing_interval_days=14.0,
+                    per_cycle_retention=rng.uniform(floor, 1.0),
+                )
+                ok += int(rate > requirement)
+                worst = min(worst, rate)
+            worst_seen[floor] = min(worst_seen.get(floor, float("inf")), worst)
+            return ok
+
+        return sampler
+
+    conditional: dict[float, dict] = {}
+    for i, floor in enumerate((0.10, 0.50, 0.80, 0.90, 0.95, 0.99)):
+        cell = rechecked_verdict(make_sampler(floor), draws=draws, seed=seed + i)
+        cell["worst_rate_per_day"] = worst_seen[floor]
+        conditional[floor] = cell
+    return {
+        "requirement_per_day": requirement,
+        "measured_peak_rates_clear_it": True,
+        "peak_margin_note": (
+            "the three measured canine killing fractions give peak rates 8.2x to 33.7x "
+            "the requirement even at the 24-hour assay duration, the least favourable the "
+            "figures admit. Potency was never the constraint."
+        ),
+        "ceiling_at_perfect_retention_by_interval": ceilings,
+        "interval_is_a_necessary_condition": reachable,
+        "required_per_cycle_retention_by_interval": required_retention,
+        "pinned_requirement_at_seven_days": REQUIRED_PER_CYCLE_RETENTION,
+        "conditional_on_a_retention_floor": conditional,
+        "any_floor_reaches_unanimity": any(
+            v["verdict"] == "ROBUSTLY_CLOSED" for v in conditional.values()
+        ),
+        "the_answer": (
+            "no. A canine-measured effector reaches the conjunction requirement only on a "
+            "7-day schedule and only if each infusion retains at least "
+            f"{REQUIRED_PER_CYCLE_RETENTION:.4f} of the previous one's delivered logs over "
+            "25 infusions. Intervals of 10 days and longer cannot reach it at any "
+            "attenuation. No canine study reports repeat-infusion retention, and "
+            "conditioning on it never reaches unanimity."
+        ),
+        "what_would_settle_it": (
+            "serial cytotoxicity on blood drawn before each of several NK infusions in the "
+            "same dog, which gives the per-cycle retention directly, plus the assay "
+            "duration the three published fractions omit. Two readouts, both in-vitro, on "
+            "samples a dosing trial already generates."
         ),
     }

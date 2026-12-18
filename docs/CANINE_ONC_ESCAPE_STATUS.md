@@ -1718,3 +1718,25 @@ Second resolution finding: report 072's 10x re-check of a unanimous Monte Carlo 
 itself insufficient. With `mu_antigen` swept the tightest cell is unanimous at 300 draws
 and again at 3,000 (the 10x re-check), failing only at 20,000. The re-check now runs at
 `max(draws * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS = 20_000)`.
+
+### Report 074 — the conjunction requirement vs canine-measured effectors
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+| finding | value |
+|---|---|
+| requirement (report 073) | 0.115967/day sustained, antigen- and resistance-independent |
+| measured peak rates (24-h assay floor) | 0.9545 / 1.2730 / 3.9120 per day = 8.2x / 11.0x / 33.7x |
+| binding quantity | **per-cycle retention `r`** — unreported in dogs, previously prose not parameter |
+| structural result | total logs → `per_cycle/(1−r)`, independent of cycle count |
+| spread across 7–21 d intervals at r = 0.50 | **0.000041/day** — no schedule rescues attenuation |
+| ceiling at perfect retention, 7 d | 0.130641/day — reachable |
+| ceilings at 10 / 14 / 21 d | 0.0941 / 0.0627 / 0.0418 per day — unreachable at **any** r |
+| required retention on a 7-day schedule | **r ≥ 0.989899** over 25 infusions |
+| best conditioned cell (r ≥ 0.99) | 0.9965, PARAMETER_SENSITIVE |
+
+Falsifier: serial cytotoxicity on blood drawn before each of several NK infusions in the
+same dog (gives `r` directly), plus the assay duration the three published fractions omit.
+
+Also lands `rechecked_verdict`, a shared helper applying the rule-of-three multiple and the
+20,000-draw absolute floor — the third site that needed it.

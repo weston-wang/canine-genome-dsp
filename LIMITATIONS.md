@@ -1210,3 +1210,32 @@ What the corner audit establishes, and its limits:
   `max(draws * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS)` with the floor at 20,000 --
   the count at which the failure was observed. `escape.robustness` still applies neither
   the multiple nor the floor.
+
+## Report 074 — the conjunction requirement against canine-measured effectors
+
+The conjunction requirement of report 073 (0.115967/day from one antigen- and
+resistance-independent arm) is tested against the three measured canine killing fractions
+in `nk_effector_arm`.
+
+- **Potency was never the constraint.** The measured fractions give peak rates 8.2× to
+  33.7× the requirement even at the least favourable assay duration.
+- **The binding quantity is per-cycle retention**, which no canine study reports and which
+  had been carried as prose ("repeat dosing ... which no canine study demonstrates")
+  rather than modelled. `sustained_effector_rate` adds it as a parameter.
+- **Attenuation caps the schedule.** Total logs tend to `per_cycle/(1 − r)`, a ceiling
+  independent of cycle count, so shortening the dosing interval cannot rescue an
+  attenuating effector. At r = 0.50 a three-fold change of interval moves the delivered
+  rate by 4 × 10⁻⁵/day.
+- **The interval is a necessary condition.** Only a 7-day schedule can reach the
+  requirement at all (ceiling 0.130641/day); 10, 14 and 21 days cap at 0.0941, 0.0627 and
+  0.0418/day respectively and are unreachable at any retention. On 7 days the requirement
+  is r ≥ 0.989899 across 25 infusions.
+- **No retention floor reaches unanimity**, saturating at 0.9965 even at r ≥ 0.99.
+- **The attenuation model is geometric.** Real rejection kinetics could be sigmoidal or
+  could recover between doses; neither is captured. Peak rates are inverted under a
+  first-order killing assumption, and the 0.9800 fraction at 40:1 is not invertible and is
+  excluded from every rate calculation. All three source studies are in vitro and none is
+  in lymphoma.
+- **The resolution discipline is now `rechecked_verdict`**, a shared helper applying both
+  the 10× multiple and the 20,000-draw floor. This was the third site needing it.
+  `escape.robustness.sweep` still applies neither rule.

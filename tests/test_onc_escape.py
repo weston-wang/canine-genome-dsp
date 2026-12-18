@@ -7683,3 +7683,126 @@ def test_the_conjunction_result_does_not_close_any_route() -> None:
     assert tuple(after["open"]) == ("L4",)
     assert tuple(after["closed"]) == ("L1", "L2", "L9")
     assert len(after["partial"]) == 6
+
+
+# ---------------------------------------------------------------------------
+# Report 074: can a canine-measured arm meet the conjunction requirement?
+# ---------------------------------------------------------------------------
+
+
+def test_attenuation_caps_the_schedule_independently_of_cycle_count() -> None:
+    from canine_onc.escape.combination_closure_search import attenuation_caps_the_schedule
+
+    a = attenuation_caps_the_schedule()
+    # At r = 0.50 the geometric sum saturates, so a three-fold change of interval moves
+    # the delivered rate by under 0.001/day. Shortening the schedule buys nothing.
+    assert a["interval_barely_matters_under_attenuation"]
+    assert a["spread_across_intervals_at_retention_0_50"] < 1e-3
+    # The spread grows as retention approaches one, where the sum stops saturating.
+    spreads = [row["spread"] for row in a["rows"]]
+    assert spreads == sorted(spreads)
+
+
+def test_sustained_effector_rate_reduces_to_the_existing_function() -> None:
+    from canine_onc.escape.combination_closure_search import sustained_effector_rate
+    from canine_onc.escape.nk_effector_arm import sustained_rate_with_repeat_dosing
+
+    # At perfect retention the generalisation must agree with nk_effector_arm's form,
+    # up to the horizon discretisation (whole cycles only).
+    rate = sustained_effector_rate(
+        kill_fraction=0.72,
+        assay_days=1.0,
+        persistence_days=10.0,
+        dosing_interval_days=18.0,
+        per_cycle_retention=1.0,
+        horizon_days=180.0,
+    )
+    reference = sustained_rate_with_repeat_dosing(0.72, 1.0, 10.0, 18.0)
+    assert rate == pytest.approx(reference, rel=1e-9)
+    with pytest.raises(ValueError):
+        sustained_effector_rate(
+            kill_fraction=0.72,
+            assay_days=1.0,
+            persistence_days=10.0,
+            dosing_interval_days=18.0,
+            per_cycle_retention=0.0,
+        )
+
+
+def test_measured_peak_rates_were_never_the_constraint() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        CONJUNCTION_CLOSING_RATE_PER_DAY,
+    )
+    from canine_onc.escape.nk_effector_arm import (
+        CANINE_NK_KILL_FRACTIONS,
+        peak_kill_bracket,
+    )
+
+    invertible = {k: v for k, v in CANINE_NK_KILL_FRACTIONS.items() if v < 1.0}
+    assert len(invertible) >= 2
+    for name, fraction in invertible.items():
+        floor, _ = peak_kill_bracket(fraction)
+        # Even at the least favourable assay duration the measured fractions give peak
+        # rates many times the conjunction requirement.
+        assert floor > 8.0 * CONJUNCTION_CLOSING_RATE_PER_DAY, name
+
+
+def test_only_a_seven_day_schedule_can_reach_the_requirement() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        CONJUNCTION_CLOSING_RATE_PER_DAY,
+        REQUIRED_PER_CYCLE_RETENTION,
+        can_a_measured_arm_meet_the_conjunction,
+    )
+
+    c = can_a_measured_arm_meet_the_conjunction(draws=300)
+    reachable = c["interval_is_a_necessary_condition"]
+    assert reachable[7.0] is True
+    # 10 days and longer cannot reach the requirement at ANY attenuation: even perfect
+    # retention leaves the ceiling below it. The interval is a necessary condition.
+    for interval in (10.0, 14.0, 21.0):
+        assert reachable[interval] is False
+        assert (
+            c["ceiling_at_perfect_retention_by_interval"][interval]
+            < CONJUNCTION_CLOSING_RATE_PER_DAY
+        )
+        assert c["required_per_cycle_retention_by_interval"][interval] is None
+    assert c["required_per_cycle_retention_by_interval"][7.0] == pytest.approx(
+        REQUIRED_PER_CYCLE_RETENTION, abs=1e-4
+    )
+
+
+def test_no_retention_floor_reaches_unanimity() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        can_a_measured_arm_meet_the_conjunction,
+    )
+
+    c = can_a_measured_arm_meet_the_conjunction(draws=400)
+    assert not c["any_floor_reaches_unanimity"]
+    cells = c["conditional_on_a_retention_floor"]
+    assert all(v["verdict"] == "PARAMETER_SENSITIVE" for v in cells.values())
+    # Each cell draws on its own seed, so strict ordering across adjacent floors is not
+    # guaranteed at a few hundred draws; compare the separated ends instead.
+    fractions = {k: cells[k]["clearing_fraction"] for k in cells}
+    assert fractions[0.10] < fractions[0.99]
+    assert max(fractions.values()) < 1.0
+    # Any cell that did come back unanimous must have been re-checked and dissolved.
+    for cell in cells.values():
+        if cell["verdict_at_first_pass"] == "ROBUSTLY_CLOSED":
+            assert cell["rechecked"]
+            assert not cell["unanimity_survived"]
+    assert c["the_answer"].startswith("no.")
+
+
+def test_report_074_changes_no_route_status() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        can_a_measured_arm_meet_the_conjunction,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    before = program_closure_summary()
+    can_a_measured_arm_meet_the_conjunction(draws=100)
+    after = program_closure_summary()
+    assert tuple(after["open"]) == ("L4",)
+    assert tuple(after["closed"]) == ("L1", "L2", "L9")
+    assert len(after["partial"]) == 6
+    assert before["decisions"] is not None and after["decisions"] is not None
