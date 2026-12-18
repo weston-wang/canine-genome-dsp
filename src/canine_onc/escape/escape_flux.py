@@ -169,29 +169,27 @@ class FluxResult:
     dominant_count: float
 
 
-def simulate_with_flux(
+def build_flux_generator(
     arms: tuple[Arm, ...],
-    rates: FluxRates | None = None,
+    r: FluxRates,
     *,
-    days: float = 180.0,
-    initial_cells: float = 1e11,
     growth_per_day: float = LYMPHOMA_BAR_PER_DAY,
     momp_retention: float = 0.50,
-    resistant_fraction: float = 0.03,
-    cns_seeding_fraction: float = 1e-4,
-) -> FluxResult:
-    """Solve the 64-state system with transitions between trait states.
+) -> np.ndarray:
+    """Assemble the (64 + 1) x (64 + 1) generator: 64 trait states plus a division row.
 
-    The generator carries net growth and kill on the diagonal and transition rates
-    off it. Mutational fluxes are multiplied by the gross birth rate, which is what makes
-    killing suppress escape: fewer surviving cells divide, so fewer mutants are made.
+    Net growth and kill sit on the diagonal; transition rates sit off it. Mutational
+    fluxes are multiplied by the gross birth rate, which is what makes killing suppress
+    escape -- fewer surviving cells divide, so fewer mutants are made. The last row
+    accumulates the integral of the division rate so the expected escapee supply comes
+    out of the same solve.
+
+    Factored out of ``simulate_with_flux`` so a burden-coupled effector model can reuse
+    the identical generator instead of duplicating it.
     """
-    r = rates or FluxRates()
     states = _states()
     index = {(tuple(sorted(t.items())), c): i for i, (t, c) in enumerate(states)}
     n = len(states)
-    # One extra row accumulates the integral of the division rate, so the expected number
-    # of generated escapees comes out of the same matrix exponential.
     a = np.zeros((n + 1, n + 1), dtype=float)
 
     def add(src: int, dst: int, rate: float) -> None:
@@ -245,13 +243,28 @@ def simulate_with_flux(
         # One-way seeding into the CNS compartment.
         if not in_cns:
             add(i, index[(tuple(sorted(traits.items())), True)], r.cns_seeding_per_day)
+    return a
 
-    # Initial condition: the SAME standing trait frequencies program_simulation seeds,
-    # including its "a fractional cell is not a cell" cutoff. Starting the tumour pristine
-    # and letting flux make every escapee would be a far more optimistic model than the
-    # static one -- it would drop the 3% standing cross-resistant tail (PMID 38961691)
-    # altogether -- and the first draft of this module did exactly that, which manufactured
-    # a closure. Pre-existing subclones AND escape dynamics, not one or the other.
+
+def flux_initial_condition(
+    r: FluxRates,
+    *,
+    initial_cells: float = 1e11,
+    resistant_fraction: float = 0.03,
+    cns_seeding_fraction: float = 1e-4,
+) -> tuple[np.ndarray, int]:
+    """The SAME standing trait frequencies ``program_simulation`` seeds.
+
+    Including its "a fractional cell is not a cell" cutoff. Starting the tumour pristine
+    and letting flux make every escapee would be a far more optimistic model than the
+    static one -- it would drop the 3% standing cross-resistant tail (PMID 38961691)
+    altogether -- and the first draft of this module did exactly that, which manufactured
+    a closure. Pre-existing subclones AND escape dynamics, not one or the other.
+
+    Returns the state vector (with a zero division accumulator appended) and the number
+    of states that cleared the one-cell cutoff.
+    """
+    states = _states()
     freq = {
         "chemo_resistant": resistant_fraction,
         "antigen_negative": r.mu_antigen**2 * math.log(initial_cells) ** 2 / 2.0,
@@ -262,7 +275,7 @@ def simulate_with_flux(
         "plastic": r.plasticity_on_per_day
         / (r.plasticity_on_per_day + r.plasticity_off_per_day),
     }
-    x0 = np.zeros(n + 1, dtype=float)
+    x0 = np.zeros(len(states) + 1, dtype=float)
     seeded = 0
     for i, (traits, in_cns) in enumerate(states):
         p = 1.0
@@ -274,6 +287,37 @@ def simulate_with_flux(
             continue
         x0[i] = count
         seeded += 1
+    return x0, seeded
+
+
+def simulate_with_flux(
+    arms: tuple[Arm, ...],
+    rates: FluxRates | None = None,
+    *,
+    days: float = 180.0,
+    initial_cells: float = 1e11,
+    growth_per_day: float = LYMPHOMA_BAR_PER_DAY,
+    momp_retention: float = 0.50,
+    resistant_fraction: float = 0.03,
+    cns_seeding_fraction: float = 1e-4,
+) -> FluxResult:
+    """Solve the 64-state system with transitions between trait states.
+
+    The generator carries net growth and kill on the diagonal and transition rates
+    off it. Mutational fluxes are multiplied by the gross birth rate, which is what makes
+    killing suppress escape: fewer surviving cells divide, so fewer mutants are made.
+    """
+    r = rates or FluxRates()
+    a = build_flux_generator(
+        arms, r, growth_per_day=growth_per_day, momp_retention=momp_retention
+    )
+    n = a.shape[0] - 1
+    x0, seeded = flux_initial_condition(
+        r,
+        initial_cells=initial_cells,
+        resistant_fraction=resistant_fraction,
+        cns_seeding_fraction=cns_seeding_fraction,
+    )
     end = expm(a * days) @ x0
     residual = {
         label: float(max(end[i], 0.0)) for i, label in enumerate(flux_state_labels())

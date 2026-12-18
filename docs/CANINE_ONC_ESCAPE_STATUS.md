@@ -1820,3 +1820,32 @@ agreeing with the bad pivot to four figures, so acting on it would have conclude
 
 The gating quantity is unchanged — canine NK repeat-infusion retention, unreported — but
 its threshold is now about twice as easy to hit.
+
+### Report 078 — the effector arm was priced at an unreachable effector-to-target ratio
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE. This report makes the
+L4 closure *harder*, not easier.
+
+The added antigen- and resistance-independent arm of reports 072–077 was a constant
+per-capita rate from assays at 40:1 / 20:1 / 10:1. The measured canine manufacturing yield
+(258.9 ± 76.1 × 10⁶ cells, PMID 29254507) affords **0.00259 : 1** against a 10¹¹ burden —
+**3,862-fold below the lowest measured ratio.**
+
+| | reports 074 / 077 | report 078 |
+|---|---|---|
+| arm pricing | constant per-capita rate | `capacity × E`, two regimes |
+| sweep verdict | ROBUSTLY_CLOSED (20,000/20,000) | **PARAMETER_SENSITIVE (0.94050)** |
+| gating quantity | per-cycle retention ≥ 0.978141 | dose **count** and in-vivo **half-life** |
+| arm's role | induction | **consolidation**, after 1.22–3.59 logs of debulking |
+| worst residual | 0.00267 cells | 9.34e5 cells (`systemic:chemo_resistant+antigen_negative+adherent`) |
+
+Dose SIZE barely discriminates (median 2.566e8 closing vs 2.518e8 failing, ratio 0.98);
+dose COUNT and persistence do (0.272 and 0.322).
+
+**No condition tested closes at verified resolution.** The best case — all 26 weekly doses
+plus a 7-day in-vivo half-life, everything else swept — reads 2,000/2,000 at 2,000 draws but
+**19,997/20,000 at 20,000**, leaving 67,808 cells in `CNS:chemo_resistant+adherent+plastic`.
+That is the rule-of-three failure of reports 072–074 and 077, caught a fourth time by the
+discipline built for it. Full temporal coverage converts an escape failure into a compartment
+failure rather than removing it. Effector exhaustion is still not modelled — the clearest
+remaining optimism.

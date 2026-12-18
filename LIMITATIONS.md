@@ -1322,3 +1322,55 @@ clearance generates fewer escapees) lowers the closure requirement from the stat
   `adherent_retention` 0.80); a weaker profile needs a proportionally higher nominal rate
   by report 072's delivered-rate invariance. Retention figures assume report 074's geometric
   attenuation model.
+
+## Report 078 — the added effector arm was priced at an in-vitro ratio no dog can be given
+
+Reports 072–077 priced their added antigen- and resistance-independent arm as a constant
+per-capita rate taken from canine cytotoxicity assays at 40:1, 20:1 and 10:1. The measured
+14-day autologous canine NK yield is 258.9 ± 76.1 × 10⁶ cells (PMID 29254507), which against
+this package's 10¹¹ presenting burden is an effector-to-target ratio of **0.00259 : 1 —
+3,862-fold below the lowest measured ratio.** A per-capita rate measured in effector excess
+does not transfer to effector scarcity; the conserved quantity is the kill flux.
+
+- **What replaces it:** a two-regime law bounded by the same measurements. Effector-limited
+  flux `capacity × E` at high burden (per-capita rate falls as 1/burden); per-capita
+  saturation at the assay's own peak at low burden. Serial capacity is derived as
+  `f/(R·t)`, giving 0.0245–1.476 targets per effector per day across the three canine
+  measurements and the assay-duration sweep.
+- **Structural consequence:** the arm is **consolidation, not induction** — it supplies the
+  required rate only below a crossover burden of 2.58e7 to 5.98e9 cells, so **1.22 to 3.59
+  logs of debulking must come from the other arms first.** The coupling runs the wrong way
+  in the corners already failing: where antigen loss defeats the other arms the burden grows,
+  so the effector's per-capita rate falls.
+- **The verdict moved against the program.** Report 076's constant-rate arm closed
+  20,000/20,000. The same measured product priced by manufacture closes **1,881/2,000 =
+  0.94050, PARAMETER_SENSITIVE**, worst residual 9.34e5 cells in
+  `systemic:chemo_resistant+antigen_negative+adherent`.
+- **Dose size is nearly irrelevant; coverage decides it.** Median manufactured dose is 2.566e8
+  in closing draws against 2.518e8 in failing ones (ratio 0.98) and per-dose engraftment
+  0.750 against 0.760 (1.013), while dose COUNT is 13.59 against 3.69 (0.272) and in-vivo
+  half-life 5.72 d against 1.84 d (0.322). In the saturated regime a bigger dose is capped by
+  the assay peak; in the effector-limited regime it cannot bridge a 3-log gap. What a dose
+  buys is a window in which the antigen-negative clone is opposed, and left unopposed that
+  clone nets +0.0597/day.
+- **Nothing tested closes at verified resolution.** Conditioned on all 26 weekly doses the
+  sweep is still sensitive (1,998/2,000, worst 228.7 cells). Pinning a 5-day or 7-day in-vivo
+  half-life as well reads 2,000/2,000 — but at 20,000 draws the 7-day cell gives
+  **19,997/20,000, worst residual 67,808 cells**. The apparent unanimity was the rule-of-three
+  failure reports 072–074 found three times and report 077 found in its own first estimate,
+  **caught a fourth time here by the discipline built for it**: a 2,000-draw bound on the
+  failure rate is 0.0015 and the true rate is about 1.5e−4. A second gating quantity has
+  appeared alongside dose count: **in-vivo persistence**.
+- **Full temporal coverage converts an escape failure into a compartment failure.** The
+  survivor moves from `systemic:…+antigen_negative+adherent` to
+  `CNS:chemo_resistant+adherent+plastic` — report 072's delivery problem — rather than
+  disappearing.
+- **Two unmeasured gating quantities now, not one.** No canine study reports adoptive NK or
+  CIK in-vivo half-life, or post-thaw recovery for a repeat-dosed product; PMID 29254507
+  reports persistence of labelled cells qualitatively, without a decay constant.
+- **Remaining optimism, named:** per-encounter lethality is held at the assay's peak for the
+  whole 180-day course — effector **exhaustion is not modelled**. Effector proliferation in
+  the host is also not modelled, so a product that expands in vivo is under-priced. The
+  serial capacity is derived, not measured, and assumes effector excess, making it a lower
+  bound. The saturation form is a modelling choice, not a measured rate law.
+- **Ledger effect: none.** L4 was OPEN and stays OPEN. This report makes the closure harder.

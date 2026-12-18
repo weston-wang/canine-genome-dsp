@@ -7901,11 +7901,38 @@ def test_the_initial_condition_keeps_the_standing_resistant_tail() -> None:
     import inspect
 
     from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
-    from canine_onc.escape.escape_flux import simulate_with_flux
+    from canine_onc.escape.escape_flux import (
+        FluxRates,
+        flux_initial_condition,
+        flux_state_labels,
+        simulate_with_flux,
+    )
 
     # The first draft started the tumour entirely wild-type, which dropped the measured
-    # 3% cross-resistant tail and manufactured a closure. Pin that it is seeded.
-    source = inspect.getsource(simulate_with_flux)
+    # 3% cross-resistant tail and manufactured a closure. Pin the BEHAVIOUR, not the
+    # source text: the seeding moved into flux_initial_condition when the generator was
+    # factored out for the burden-coupled model, and a textual guard broke while the
+    # guarantee it was protecting held.
+
+    x0, _ = flux_initial_condition(
+        FluxRates(), initial_cells=1e11, resistant_fraction=0.03, cns_seeding_fraction=1e-4
+    )
+    labels = flux_state_labels()
+    resistant = sum(
+        float(x0[i]) for i, lab in enumerate(labels) if "chemo_resistant" in lab
+    )
+    total = float(sum(x0[: len(labels)]))
+    assert resistant / total == pytest.approx(0.03, rel=0.05)
+    # And a pristine start would be a different, more optimistic model: pin that the
+    # fraction actually drives the seeding.
+    x_low, _ = flux_initial_condition(
+        FluxRates(), initial_cells=1e11, resistant_fraction=0.003, cns_seeding_fraction=1e-4
+    )
+    resistant_low = sum(
+        float(x_low[i]) for i, lab in enumerate(labels) if "chemo_resistant" in lab
+    )
+    assert resistant_low < resistant / 5.0
+    source = inspect.getsource(flux_initial_condition)
     assert '"chemo_resistant": resistant_fraction' in source
     assert "manufactured" in source
     high = simulate_with_flux(EXTENDED_ARM_TABLE, resistant_fraction=0.30)
@@ -8062,3 +8089,192 @@ def test_the_flux_pivot_is_the_resolution_checked_value() -> None:
         sweep_flux_closure(EXTENDED_ARM_TABLE + (above,), draws=300, seed=11)["verdict"]
         == "ROBUSTLY_CLOSED"
     )
+
+
+# ---------------------------------------------------------------------------
+# Report 078: burden-coupled effector killing
+# ---------------------------------------------------------------------------
+
+
+def test_the_assay_ratio_is_unreachable_at_the_presenting_burden() -> None:
+    from canine_onc.escape.effector_burden_coupling import (
+        the_in_vitro_ratio_is_unreachable_in_vivo,
+    )
+
+    r = the_in_vitro_ratio_is_unreachable_in_vivo()
+    # 258.9e6 manufactured cells against 1e11 tumour cells.
+    assert r["achievable_effector_target_ratio"] == pytest.approx(0.002589, rel=1e-6)
+    assert r["fold_below_lowest_measured_ratio"] > 3_000.0
+    assert r["lowest_measured_ratio"] == 10.0
+
+
+def test_serial_capacity_rises_as_the_assay_ratio_falls() -> None:
+    """Effector excess deflates the quotient, so 10:1 reads higher than 40:1."""
+    from canine_onc.escape.effector_burden_coupling import measured_serial_capacities
+
+    caps = measured_serial_capacities()
+    at_one_day = {k: v["capacity_at_one_day"] for k, v in caps.items()}
+    assert at_one_day["CIK 10:1 (PMID 42526683)"] > at_one_day["NK 20:1 (PMID 41761154)"]
+    assert at_one_day["NK 20:1 (PMID 41761154)"] > at_one_day["NK 40:1 (PMID 41761154)"]
+    assert at_one_day["NK 40:1 (PMID 41761154)"] == pytest.approx(0.0245, rel=1e-9)
+
+
+def test_the_effector_arm_is_consolidation_not_induction() -> None:
+    from canine_onc.escape.effector_burden_coupling import debulking_logs_required
+    from canine_onc.escape.escape_flux import FLUX_CLOSING_RATE_PER_DAY
+
+    d = debulking_logs_required(required_rate_per_day=FLUX_CLOSING_RATE_PER_DAY)
+    assert d["the_arm_is_consolidation_not_induction"]
+    assert 1.2 < d["min_logs_required"] < 1.3
+    assert 3.5 < d["max_logs_required"] < 3.7
+
+
+def test_the_two_regime_law_is_bounded_by_both_measurements() -> None:
+    from canine_onc.escape.effector_burden_coupling import effector_kill_flux
+
+    # Effector-limited at huge burden: flux tends to capacity * E and the per-capita
+    # rate therefore falls as 1/burden.
+    big = effector_kill_flux(
+        capacity_per_day=0.0615,
+        effector_cells=2.589e8,
+        peak_per_capita_per_day=0.9545,
+        accessible_burden=1e11,
+    )
+    assert big == pytest.approx(0.0615 * 2.589e8, rel=0.02)
+    # Target-limited at tiny burden: per-capita rate saturates at the assay peak.
+    small = effector_kill_flux(
+        capacity_per_day=0.0615,
+        effector_cells=2.589e8,
+        peak_per_capita_per_day=0.9545,
+        accessible_burden=10.0,
+    )
+    assert small / 10.0 == pytest.approx(0.9545, rel=0.02)
+    # Bounded above by both regimes everywhere.
+    for burden in (1e2, 1e5, 1e8, 1e11):
+        f = effector_kill_flux(
+            capacity_per_day=0.0615,
+            effector_cells=2.589e8,
+            peak_per_capita_per_day=0.9545,
+            accessible_burden=burden,
+        )
+        assert f <= 0.0615 * 2.589e8
+        assert f <= 0.9545 * burden
+
+
+def test_the_coupled_integration_is_converged() -> None:
+    """A 10x step refinement must not move the residual."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.effector_burden_coupling import (
+        measured_product,
+        simulate_with_coupled_effector,
+    )
+
+    product = measured_product()
+    coarse = simulate_with_coupled_effector(EXTENDED_ARM_TABLE, product, step_days=0.10)
+    fine = simulate_with_coupled_effector(EXTENDED_ARM_TABLE, product, step_days=0.01)
+    assert coarse.integrated_divisions == pytest.approx(fine.integrated_divisions, rel=1e-4)
+    assert coarse.closes == fine.closes
+
+
+def test_short_persistence_with_few_doses_leaves_the_antigen_loss_corner_alive() -> None:
+    """The adversarial corner the constant-rate arm could not express."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.effector_burden_coupling import (
+        EffectorProduct,
+        simulate_with_coupled_effector,
+    )
+    from canine_onc.escape.nk_effector_arm import peak_kill_per_day
+
+    def product(doses: int, half_life: float, engraftment: float) -> EffectorProduct:
+        return EffectorProduct(
+            name="adversarial",
+            dose_cells=1.067e8,
+            serial_capacity_per_day=0.0615,
+            peak_per_capita_per_day=peak_kill_per_day(0.6150, 1.0),
+            in_vivo_half_life_days=half_life,
+            per_dose_engraftment=engraftment,
+            max_doses=doses,
+        )
+
+    starved = simulate_with_coupled_effector(
+        EXTENDED_ARM_TABLE, product(4, 1.0, 0.50), step_days=0.05
+    )
+    assert not starved.closes
+    assert "antigen_negative" in starved.dominant_state
+    covered = simulate_with_coupled_effector(
+        EXTENDED_ARM_TABLE, product(26, 1.0, 0.50), step_days=0.05
+    )
+    assert covered.closes
+
+
+def test_the_coupled_model_is_not_unanimous() -> None:
+    """The headline correction: pricing by manufacture makes the closure sensitive."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.effector_burden_coupling import sweep_coupled_closure
+
+    r = sweep_coupled_closure(EXTENDED_ARM_TABLE, draws=120, seed=3, step_days=0.05)
+    assert r["verdict"] == "PARAMETER_SENSITIVE"
+    assert 0.80 < r["closing_fraction"] < 1.0
+    assert len(r["swept_quantities"]) == 17
+
+
+def test_the_correction_is_recorded_and_does_not_move_the_ledger() -> None:
+    from canine_onc.escape.effector_burden_coupling import (
+        the_constant_rate_arm_was_an_overstatement,
+    )
+
+    c = the_constant_rate_arm_was_an_overstatement()
+    assert c["burden_coupled_verdict"] == "PARAMETER_SENSITIVE"
+    assert c["the_dominant_discriminator"] == "max_doses"
+    assert "antigen_negative" in c["the_failing_corner"]
+    assert "stays OPEN" in c["ledger_effect"]
+
+
+def test_the_effector_product_validates_its_inputs() -> None:
+    from canine_onc.escape.effector_burden_coupling import EffectorProduct
+
+    kwargs = {
+        "name": "x",
+        "dose_cells": 1e8,
+        "serial_capacity_per_day": 0.0615,
+        "peak_per_capita_per_day": 0.9545,
+    }
+    for bad in (
+        {"dose_cells": 0.0},
+        {"serial_capacity_per_day": -1.0},
+        {"in_vivo_half_life_days": 0.0},
+        {"per_dose_engraftment": 0.0},
+        {"per_dose_engraftment": 1.5},
+        {"cns_access": 1.5},
+        {"max_doses": 0},
+    ):
+        with pytest.raises(ValueError):
+            EffectorProduct(**{**kwargs, **bad})  # type: ignore[arg-type]
+
+
+def test_even_the_best_case_coupled_cell_is_not_unanimous_at_resolution() -> None:
+    """The 2,000-draw unanimity at a 7-day half-life was false; 20,000 draws found 3 failures."""
+    from canine_onc.escape.effector_burden_coupling import (
+        COUPLED_BEST_CASE_CLOSING_FRACTION,
+        COUPLED_BEST_CASE_WORST_RESIDUAL_CELLS,
+        the_constant_rate_arm_was_an_overstatement,
+    )
+
+    assert COUPLED_BEST_CASE_CLOSING_FRACTION == pytest.approx(19997 / 20000, rel=1e-9)
+    assert COUPLED_BEST_CASE_CLOSING_FRACTION < 1.0
+    assert COUPLED_BEST_CASE_WORST_RESIDUAL_CELLS > 1.0
+    c = the_constant_rate_arm_was_an_overstatement()
+    assert "19,997/20,000" in c["even_the_best_case_is_not_unanimous"]
+    assert "CNS" in c["the_surviving_residual_moved"]
+
+
+def test_conditioning_rejects_quantities_that_are_not_swept() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.effector_burden_coupling import (
+        sweep_coupled_closure_conditioned,
+    )
+
+    with pytest.raises(ValueError, match="not swept"):
+        sweep_coupled_closure_conditioned(
+            EXTENDED_ARM_TABLE, conditions={"not_a_quantity": 1.0}, draws=1
+        )
