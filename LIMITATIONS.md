@@ -267,3 +267,26 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   compartment, so a fitness cost to antigen loss does not rescue an antigen-targeted arm.
 - `cell_therapy` prices an **effector arm**, not a program, so it is attached to no route cell.
   It cannot by itself move L9 or L2 from OPEN.
+
+## The designed lymphoma program (report 036)
+
+- **The program has never been given to a dog.** It is an assembly of arms with individual
+  canine anchors, decided against a model. Nothing in it is a clinical recommendation.
+- Two of its closures (L1 efflux, L2 CD20 loss) are **by irrelevance**: they establish that
+  those escapes are unavailable against an antigen-independent, non-effluxable backbone, at any
+  magnitude. They say nothing about whether the program controls disease.
+- **L8 rests entirely on unmeasured structural fractions** (adherent fraction, protection) and
+  the program carries **no niche-disrupting arm**. It is decided by arithmetic, not mechanism.
+  Likewise L5: no arm in the program is persister-directed, and the one canine attempt
+  (hydroxychloroquine) achieved its pharmacodynamic endpoint without improving PFI.
+- **L10's model and the clinical record disagree** on the exact pairing the program would give:
+  adding L-asparaginase to rabacfosadine measurably worsened outcome (MPFS 63 d vs 108 d,
+  PMID 32064697). The arithmetic closure does not override that.
+- The **CNS anchor is n = 2 case reports** (PMID 37756055). It is the weakest-powered input and
+  the most likely to be overturned; it is reported PARTIAL for that reason, with the
+  countervailing lomustine data (PMID 41495378, PMID 10499719) inside the same claim.
+- **The binding threshold (0.300/day) lies above the swept range**, so the program's three
+  backbone-dependent routes cannot all close on any figure currently published. Reporting that
+  is the result; it is not a reason to widen the sweep until something closes.
+- `MARGIN_GUARD` (10% of the bar) is itself a judgement call. It is set to catch closures
+  inside the noise of assumed inputs, not derived from a measurement error model.

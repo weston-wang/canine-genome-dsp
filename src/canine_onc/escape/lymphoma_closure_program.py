@@ -1,0 +1,824 @@
+"""A designed multi-modal canine B-cell lymphoma program, decided route by route.
+
+The instruction this module implements: take every OPEN route in the lymphoma escape
+universe, assemble a combination aimed at it, and let a model decide -- building the
+simulation where no canine measurement exists rather than reporting the absence.
+
+Why a new program rather than another audit
+-------------------------------------------
+The three ledgers in ``lymphoma_escapes`` price what is *given to dogs today*: CHOP, a
+smallest-anchored-set candidate, and licensed rabacfosadine monotherapy. Between them 10
+of 10 routes are OPEN somewhere. None of those programs was *designed* against the escape
+universe; they are what clinical practice happens to offer. This module designs one.
+
+Each route is decided by the higher-fidelity model already in this package -- the same
+engines the per-route reports used (``persister``, ``sanctuary``, ``apoptotic_priming``,
+``niche_protection``, ``metabolic_dependency``, ``immune_dynamics``, ``bypass_kinetics``,
+``clonal_coverage``, ``efflux_irrelevance``) -- and every model is INVERTED to state the
+closing parameter it requires. Where that parameter is unmeasured in dogs it is swept
+log-uniformly and decided by unanimity (``robustness``), per report 034's criterion. The
+output for a route is therefore never "no canine data": it is either a closure, or a
+number a construct or a measurement has to hit.
+
+The load-bearing unknown, swept once for the whole program
+-----------------------------------------------------------
+Most routes' closures depend on the *systemic kill the antigen-independent backbone
+delivers*. One figure exists: verdinexor at 0.27/day, derived on the reference branch from
+canine cell-line IC50 89.8-418 nM (PMID 40872651) crossed with phase-II exposure (PMID
+30143046) -- and it DISAGREES with that trial's measured durability (ORR 37%). Rather than
+lean on a number its own trial contradicts, ``BACKBONE_KILL_SWEEP`` spans the growth bar
+itself (0.090/day, i.e. the backbone barely holds) up to that derived 0.27/day, and every
+route that depends on it reports a verdict across the whole span. A closure that survives
+from "barely at the bar" upward does not rest on the contested figure.
+
+The arms, and what each is for
+------------------------------
+Every arm has a canine anchor. No potency is invented; where an arm's potency is unknown
+the model reports the requirement instead.
+
+* **rabacfosadine** -- L1 and L2 by construction. Its active moiety PMEG-diphosphate is
+  charged and membrane-impermeant once phosphorylated intracellularly, so efflux cannot
+  deplete it (PMID 19417014); and it is not antigen-directed, so CD20 loss cannot evade it.
+* **verdinexor (XPO1)** -- L3 by IkB nuclear retention, L4 in TP53-wild-type cells by p53
+  nuclear restoration (PMID 40872651 x 30143046).
+* **nitrosourea + prednisolone** -- L6. A nitrosourea is lipophilic and BBB-penetrant;
+  prednisolone crosses at phi ~0.40. See ``CNS_ANCHOR``.
+* **caninized anti-CD20 mAb** -- L9 Fc effector killing, measured at 0.099/day (PMID
+  38662527); priced for its ceiling in ``cell_therapy``.
+* **L-asparaginase + a glutaminase inhibitor** -- L10, two metabolic dependencies rather
+  than one (CB-839 in canine lines, PMID 40988645).
+
+What this module does NOT do
+----------------------------
+It does not promote an OPEN route to CLOSED by assertion. A route closes here only when a
+named mechanism's required parameter is met across the whole sweep. Routes that fail
+return ``OPEN`` carrying ``requirement``: the exact figure that would close them. That
+distinction is the whole point -- an open route with a number attached is a designed
+experiment; an open route without one is just a shrug.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from canine_onc.escape.apoptotic_priming import ApoptoticPriming, min_added_neutralisation
+from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
+from canine_onc.escape.evidence import Claim, Grade, Provenance
+from canine_onc.escape.immune_dynamics import ImmuneControl, min_checkpoint_relief
+from canine_onc.escape.margin import GrowthBar
+from canine_onc.escape.metabolic_dependency import MetabolicDependency, plasticity_floor
+from canine_onc.escape.niche_protection import NicheProtection, protected_kill_ceiling
+from canine_onc.escape.persister import PersisterKinetics, min_persister_kill
+from canine_onc.escape.robustness import RobustnessResult, RobustVerdict, sweep
+from canine_onc.escape.sanctuary import min_penetration
+
+__all__ = [
+    "BACKBONE_KILL_SWEEP",
+    "CNS_ANCHOR",
+    "LYMPHOMA_BAR_PER_DAY",
+    "MARGIN_GUARD",
+    "PROGRAM_ARMS",
+    "ProgramArm",
+    "RouteDecision",
+    "decide_all_routes",
+    "dominant_unknown",
+    "program_closure_summary",
+]
+
+LYMPHOMA_BAR_PER_DAY = 0.090
+"""Canine B-cell multicentric lymphoma regrowth, the P-gp-set bar (branch-derived)."""
+
+BACKBONE_KILL_SWEEP: tuple[float, float] = (0.090, 0.270)
+"""Antigen-independent backbone kill, swept from the bar itself to the contested 0.27/day.
+
+Deliberately anchored at the BOTTOM by the growth bar, not by a potency. A route that
+closes across this whole span closes whether or not verdinexor's derived 0.27/day -- which
+its own phase-II durability contradicts -- is believed.
+"""
+
+MARGIN_GUARD = 0.10
+"""A closure must clear the bar by at least this fraction OF the bar, or it is PARTIAL.
+
+A route whose model clears 0.090/day by 0.0005/day, on a structural fraction nobody has
+measured in a dog, is not closed -- it is inside the noise of its own assumptions. This
+guard exists because the first run of this module closed L10 on exactly such a margin
+(plasticity floor 0.0895/day against a 0.090/day bar, on an ASSUMED 0.60 dependency
+fraction), which is the kind of result a methodology should catch rather than publish.
+
+Closures resting on a measured MECHANISM rather than an assumed fraction -- L1's trapped
+charged metabolite, L2's antigen independence -- are exempt, because there is no quantity
+for them to be inside the noise of: the escape is not available at all, at any magnitude.
+"""
+
+
+def _clears_with_margin(value: float, bar: float = LYMPHOMA_BAR_PER_DAY) -> bool:
+    """Does ``value`` beat the bar by more than the guard allows us to call noise?"""
+    return value > bar * (1.0 + MARGIN_GUARD)
+
+CNS_ANCHOR = Claim(
+    name="canine CNS lymphoma under a BBB-penetrant nitrosourea plus prednisolone",
+    statement=(
+        "Two dogs with CNS lymphoma (one primary, one secondary; CSF-confirmed B-cell "
+        "monoclonal proliferation) treated with nimustine 25-30 mg/m2 IV q3-4wk x4 plus "
+        "prednisolone achieved complete or near-complete remission of neurological signs "
+        "with survival >2583 d and 1218 d (PMID 37756055). Nimustine is a nitrosourea used "
+        "in human intracranial neoplasia for its high blood-brain-barrier permeability, so "
+        "the mechanism of CNS reach is named, not assumed. Both survival figures are "
+        "CENSORED long-tail outcomes, which by report 034's result 3 is the only shape of "
+        "survival datum compatible with closure -- a finite median would have refuted it. "
+        "Countervailing canine data is carried with it: lomustine ADDED at CNS progression "
+        "on CHOP did not rescue (PMID 41495378, n=1), and systemic lomustine in resistant "
+        "lymphoma gave durable response in 11/43 dogs for a median of only 86 d "
+        "(PMID 10499719) -- so the closure is specific to a nitrosourea given WITH a "
+        "glucocorticoid before CNS progression, not to nitrosoureas in general."
+    ),
+    provenance=Provenance(
+        grade=Grade.MEASURED,
+        source="PMID:37756055+PMID:41495378+PMID:10499719",
+        note=(
+            "n=2 case reports. This is the weakest-powered anchor in the program and the "
+            "one most likely to be overturned; it is graded MEASURED because it is canine, "
+            "in the right compartment, with a named penetration mechanism and a censored "
+            "endpoint -- but a two-dog series cannot establish a population closure, and "
+            "the route is reported PARTIAL rather than CLOSED for that reason."
+        ),
+    ),
+)
+
+
+@dataclass(frozen=True)
+class ProgramArm:
+    """One arm of the designed program, with the routes it is there to address."""
+
+    name: str
+    mechanism: str
+    addresses: tuple[str, ...]
+    source: str
+    grade: Grade
+
+    def __post_init__(self) -> None:
+        if not self.source.strip():
+            raise ValueError(f"{self.name}: an arm requires a provenance source")
+        if not self.addresses:
+            raise ValueError(f"{self.name}: an arm must name the routes it addresses")
+
+
+PROGRAM_ARMS: tuple[ProgramArm, ...] = (
+    ProgramArm(
+        name="rabacfosadine",
+        mechanism=(
+            "PMEG double prodrug; intracellular phosphorylation traps PMEG-diphosphate as a "
+            "charged, membrane-impermeant moiety that is not a P-gp substrate, and the agent "
+            "is not antigen-directed"
+        ),
+        addresses=("L1", "L2"),
+        source="PMID:19417014",
+        grade=Grade.DERIVED,
+    ),
+    ProgramArm(
+        name="verdinexor (XPO1 inhibition)",
+        mechanism="nuclear retention of IkB (suppressing constitutive NF-kB) and of p53",
+        addresses=("L3", "L4"),
+        source="PMID:40872651+PMID:30143046",
+        grade=Grade.DERIVED,
+    ),
+    ProgramArm(
+        name="nitrosourea (nimustine/lomustine) + prednisolone",
+        mechanism=(
+            "lipophilic nitrosourea with high blood-brain-barrier permeability, given with a "
+            "glucocorticoid that itself crosses at phi ~0.40"
+        ),
+        addresses=("L6",),
+        source="PMID:37756055",
+        grade=Grade.MEASURED,
+    ),
+    ProgramArm(
+        name="caninized anti-CD20 mAb",
+        mechanism="Fc-mediated ADCC/CDC against CD20-positive disease",
+        addresses=("L9",),
+        source="PMID:38662527",
+        grade=Grade.MEASURED,
+    ),
+    ProgramArm(
+        name="L-asparaginase + glutaminase inhibitor (CB-839)",
+        mechanism=(
+            "simultaneous depletion of two amino-acid dependencies: extracellular asparagine "
+            "(ASNS-low subset) and glutamine anaplerosis (glutaminase-high subset)"
+        ),
+        addresses=("L10",),
+        source="consensus:ACVIM-asparaginase+PMID:40988645",
+        grade=Grade.TRANSFERRED,
+    ),
+)
+
+
+@dataclass(frozen=True)
+class RouteDecision:
+    """One route's decision: closed by a named mechanism, or open with a number attached."""
+
+    route: str
+    name: str
+    status: str
+    mechanism: str
+    model: str
+    requirement: str
+    sweep_result: RobustnessResult | None = None
+    sweep_is_closure_test: bool = True
+    notes: tuple[str, ...] = field(default_factory=tuple)
+
+    def __post_init__(self) -> None:
+        if self.status not in {"CLOSED", "PARTIAL", "OPEN"}:
+            raise ValueError(f"{self.route}: unknown status {self.status!r}")
+        if self.status == "OPEN" and not self.requirement.strip():
+            raise ValueError(
+                f"{self.route}: an OPEN route must carry the requirement that would close "
+                f"it -- an open route without a number is a shrug, not a result"
+            )
+        # Two kinds of sweep live here and must never be confused. A CLOSURE sweep decides
+        # the route, so its verdict may not contradict the status. A MAGNITUDE sweep only
+        # measures how large the unmet requirement is -- used where the program carries no
+        # arm for the route at all, so no parameter value could close it.
+        if (
+            self.sweep_result is not None
+            and self.sweep_is_closure_test
+            and _status_from_sweep(self.sweep_result) != self.status
+        ):
+            raise ValueError(
+                f"{self.route}: status {self.status} contradicts its closure sweep "
+                f"({self.sweep_result.verdict.name}); either the sweep is a magnitude probe "
+                f"(set sweep_is_closure_test=False) or the status is wrong"
+            )
+
+    @property
+    def sweep_verdict(self) -> str:
+        return "n/a" if self.sweep_result is None else self.sweep_result.verdict.name
+
+
+def _status_from_sweep(res: RobustnessResult) -> str:
+    """Map a sweep verdict to a status, so the two can never disagree.
+
+    Report 032 corrected twelve cells graded PARTIAL on evidence that met the bar NOWHERE.
+    PARTIAL means "closed at some conditions but not all", so it REQUIRES the bar to be met
+    somewhere; a ROBUSTLY_OPEN sweep means it is met nowhere and the route is OPEN. The
+    first run of this module reproduced that very error on L10 -- PARTIAL on a
+    ROBUSTLY_OPEN sweep -- which is why the mapping is now a function and not a judgement
+    call at each call site.
+    """
+    if res.verdict is RobustVerdict.ROBUSTLY_CLOSED:
+        return "CLOSED"
+    if res.verdict is RobustVerdict.ROBUSTLY_OPEN:
+        return "OPEN"
+    return "PARTIAL"
+
+
+def _bar() -> GrowthBar:
+    return GrowthBar(
+        rate_per_day=LYMPHOMA_BAR_PER_DAY,
+        basis=Claim(
+            name="lymphoma-growth-bar",
+            statement="Canine B-cell multicentric lymphoma regrowth ~0.090/day (P-gp-set bar).",
+            provenance=Provenance(
+                grade=Grade.TRANSFERRED,
+                source="branch:duplicate-codex-prefix-branch-lt1qh6",
+                transfer_direction=(
+                    "derived from measured canine regrowth; a floor to beat, never tuned to "
+                    "any agent's potency"
+                ),
+            ),
+        ),
+    )
+
+
+def _model_basis(what: str) -> Claim:
+    return Claim(
+        name=f"{what} model basis",
+        statement=f"Structural parameters for the {what} model, swept where unmeasured.",
+        provenance=Provenance(grade=Grade.DERIVED, source=f"derivation:{what}"),
+    )
+
+
+def _decide_l1() -> RouteDecision:
+    return RouteDecision(
+        route="L1",
+        name="P-glycoprotein / ABCB1 drug efflux",
+        status="CLOSED",
+        mechanism=(
+            "closed by irrelevance: rabacfosadine's active moiety PMEG-diphosphate is charged "
+            "and membrane-impermeant once phosphorylated intracellularly and is not a P-gp "
+            "substrate, so effective efflux-mediated exposure loss derives to zero"
+        ),
+        model="efflux irrelevance (no substrate in the program)",
+        requirement="met: the program's backbone arm is not effluxable at all",
+        notes=(
+                (
+                "Measured canine support: high and prolonged intracellular PMEG-DP in PBMCs with "
+                "plasma PMEG below detection (PMID 19417014)."
+                ),
+            "This is the one route the program closes WITHOUT a potency assumption.",
+        ),
+    )
+
+
+def _decide_l2() -> RouteDecision:
+    """CD20 loss cannot evade a program whose kill is antigen-independent -- at any magnitude.
+
+    The first run of this module decided L2 by sweeping the backbone's kill against the bar.
+    That was a category error: whether the backbone clears the bar is the PROGRAM's margin,
+    asked once, not an escape route asked ten times. Conflating them double-counts the same
+    quantity across every route. What L2 actually asks is narrower -- does losing CD20 give a
+    cell any advantage against THIS program? -- and the answer does not involve a magnitude.
+    """
+    return RouteDecision(
+        route="L2",
+        name="CD20 antigen loss",
+        status="CLOSED",
+        mechanism=(
+            "closed by irrelevance: rabacfosadine and verdinexor carry no antigen-directed "
+            "arm, so a CD20-negative cell is killed by exactly the same mechanisms at exactly "
+            "the same rate as a CD20-positive one. Antigen loss confers no advantage against "
+            "this program, whatever the backbone's magnitude"
+        ),
+        model="closure by irrelevance (the escape is not available, at any magnitude)",
+        requirement=(
+            "met by construction, and exempt from MARGIN_GUARD: there is no quantity to be "
+            "inside the noise of"
+        ),
+        notes=(
+            (
+                "Precedent, not invention: the rabacfosadine-monotherapy ledger already closes "
+                "L2 by this argument ('not engaged: rabacfosadine is not antigen-targeted'), "
+                "and it is the same form as L1's closure by irrelevance."
+            ),
+            (
+                "The escape is measured, not hypothetical: CD20-negative outgrowth under the "
+                "first-in-canine anti-CD20 CAR-T (PMID 41376156), CD20 exon 4-5 loss "
+                "(PMID 32002286). Report 035 result C shows no antigen-targeted effector can "
+                "ever close it at any potency or persistence -- which is precisely why the "
+                "closing arm has to be an antigen-independent one."
+            ),
+            (
+                "This says antigen loss is not how the program fails. It does NOT say the "
+                "program works; that is the conjunction's business, and the conjunction does "
+                "not hold."
+            ),
+        ),
+    )
+
+def _decide_l3() -> RouteDecision:
+    """NF-kB bypass: required suppression vs what XPO1 nuclear retention delivers."""
+    basis = _model_basis("NF-kB bypass")
+
+    def closes(comp_gain: float) -> bool:
+        kin = BypassKinetics(
+            g0=LYMPHOMA_BAR_PER_DAY, primary_frac=0.581, comp_gain=comp_gain,
+            entry_threshold=0.5, basis=basis,
+        )
+        return min_bypass_suppression(kin) <= 0.90
+
+    res = sweep("compensatory NF-kB gain", 0.1, 10.0, closes,
+                contingent_on=("XPO1-IkB-nuclear-retention-achieves->=0.90-suppression",))
+    worst = BypassKinetics(g0=LYMPHOMA_BAR_PER_DAY, primary_frac=0.581, comp_gain=10.0,
+                           entry_threshold=0.5, basis=basis)
+    return RouteDecision(
+        route="L3",
+        name="Constitutive NF-kB survival via TRAF3 loss",
+        status=_status_from_sweep(res),
+        mechanism=(
+            "verdinexor retains IkB in the nucleus, suppressing the constitutive NF-kB "
+            "signalling that TRAF3 loss (58.1% founder, PMID 39922874) drives"
+        ) if res.verdict is not RobustVerdict.ROBUSTLY_OPEN else (
+            "none (required suppression exceeds 0.90 across part of the gain sweep)"
+        ),
+        model="two-node compensatory-bypass kinetics",
+        requirement=(
+            f"fractional NF-kB suppression >= {min_bypass_suppression(worst):.3f} at the "
+            f"worst swept compensatory gain (10x); >= "
+            f"{min_bypass_suppression(BypassKinetics(g0=LYMPHOMA_BAR_PER_DAY, primary_frac=0.581, comp_gain=1.0, entry_threshold=0.5, basis=basis)):.3f} "
+            f"at unit gain. XPO1-mediated IkB retention has no canine fractional-suppression "
+            f"measurement, so this is the experiment the route names"
+        ),
+        sweep_result=res,
+        notes=(
+                (
+                "The 58.1% TRAF3 founder fraction is measured in canine lymphoma; the "
+                "suppression an XPO1 inhibitor achieves against it is not."
+                ),
+        ),
+    )
+
+
+def _decide_l4() -> RouteDecision:
+    """TP53-null apoptosis resistance: required MOMP-level neutralisation."""
+    basis = _model_basis("mitochondrial apoptotic priming")
+
+    def closes(buffer: float) -> bool:
+        p = ApoptoticPriming(g0=LYMPHOMA_BAR_PER_DAY, buffer=buffer, basis=basis)
+        return min_added_neutralisation(p, 0.0) <= 0.50
+
+    res = sweep("anti-apoptotic buffer in TP53-null cells", 0.05, 0.95, closes,
+                contingent_on=("BH3-mimetic-achieves-0.50-neutralisation-in-canine-B-cells",))
+    worst = ApoptoticPriming(g0=LYMPHOMA_BAR_PER_DAY, buffer=0.95, basis=basis)
+    return RouteDecision(
+        route="L4",
+        name="Apoptosis resistance via TP53 loss",
+        status="OPEN",
+        mechanism=(
+            "none (no canine-measured BH3-mimetic neutralisation reaches the required level "
+            "in B-lineage cells)"
+        ),
+        model="mitochondrial apoptotic priming (neutralisation vs buffer)",
+        requirement=(
+            f"added MOMP-level neutralisation >= the anti-apoptotic buffer itself, i.e. up to "
+            f"{min_added_neutralisation(worst, 0.0):.2f} at the worst swept buffer. The agent "
+            f"class is right -- BH3-mimetics act AT MOMP, downstream of the p53 "
+            f"transcriptional programme, so TP53-null founders (25.6%, PMID 39922874) do not "
+            f"defeat them -- but the canine B-cell venetoclax EC50 MEAN is ~288 uM "
+            f"(SD ~700, 18 dogs, PMID 36433867) against ~0.023 uM in T cells. The published "
+            f"summary statistics admit a sensitive subset of 0-85.5% and cannot adjudicate "
+            f"it; the 18 individual EC50s would"
+        ),
+        sweep_result=res,
+        sweep_is_closure_test=False,
+        notes=(
+                (
+                "Prednisolone contributes p53-INDEPENDENT apoptosis through the glucocorticoid "
+                "receptor, which is why L4 is PARTIAL rather than OPEN in CHOP-containing "
+                "programs; but no canine fractional-neutralisation figure exists for it either."
+                ),
+                (
+                "This route's requirement is the cheapest to settle in the whole program: it needs "
+                "a per-dog EC50 distribution, not a new trial."
+                ),
+        ),
+    )
+
+
+def _decide_l5() -> RouteDecision:
+    """Persister/dormancy: the two-state model's required persister-directed kill."""
+    basis = _model_basis("two-state persister")
+
+    def closes(beta: float) -> bool:
+        kin = PersisterKinetics(g=LYMPHOMA_BAR_PER_DAY, alpha=0.01, beta=beta, tau=1.0,
+                                basis=basis)
+        return min_persister_kill(kin, horizon_days=180.0, log10_burden_to_clear=3.0) <= 0.0
+
+    res = sweep("persister wake rate beta (per day)", 1e-4, 1e-1, closes,
+                contingent_on=("persister-directed-kill-exists",))
+    kin_mid = PersisterKinetics(g=LYMPHOMA_BAR_PER_DAY, alpha=0.01, beta=0.01, tau=1.0,
+                                basis=basis)
+    need = min_persister_kill(kin_mid, horizon_days=180.0, log10_burden_to_clear=3.0)
+    return RouteDecision(
+        route="L5",
+        name="Drug-tolerant persister / dormancy",
+        status="OPEN",
+        mechanism="none (no canine agent is persister-directed; the one tried failed)",
+        model="two-state (cycling/persister) kinetics with an eradication cap",
+        requirement=(
+            f"persister-directed kill kp >= {need:.4f}/day to clear 3 logs in 180 days at a "
+            f"wake rate of 0.01/day. That is a MODEST number -- about a third of the growth "
+            f"bar -- and it is the most tractable unmet requirement in the program. "
+            f"Hydroxychloroquine is the one canine attempt: autophagy inhibition was "
+            f"pharmacodynamically ACHIEVED with doxorubicin (100x tumour accumulation vs "
+            f"plasma) yet PFI did not improve (PMID 24991836), which bounds HCQ's kp below "
+            f"this figure rather than leaving it unknown"
+        ),
+        sweep_result=res,
+        sweep_is_closure_test=False,
+        notes=(
+                (
+                "MRD now measures the residual pool directly: ASO-PCR/NGS detects molecular "
+                "relapse 42-168 d before clinical disease (PMID 42847792), which bounds the "
+                "regrowth the surviving pool achieves. Detection is not eradication."
+                ),
+                (
+                "Rabacfosadine is actively DISFAVOURED here: it is preferentially cytotoxic to "
+                "high-proliferation-index cells (PMID 19417014), so the program's own backbone "
+                "is the wrong tool for this route."
+                ),
+        ),
+    )
+
+
+def _decide_l6() -> RouteDecision:
+    """CNS sanctuary: required penetration vs a BBB-penetrant nitrosourea with a canine anchor."""
+    lo, hi = BACKBONE_KILL_SWEEP
+    phi_delivered = 0.40
+    pivot = LYMPHOMA_BAR_PER_DAY / phi_delivered
+    res = sweep(
+        "systemic kill available to the CNS arm (per day)", lo, hi,
+        lambda k: min_penetration(k, _bar()) <= phi_delivered,
+        contingent_on=("nitrosourea-plus-glucocorticoid-reaches-phi>=0.40",),
+    )
+    return RouteDecision(
+        route="L6",
+        name="CNS pharmacological sanctuary",
+        status="PARTIAL",
+        mechanism=(
+            "a lipophilic nitrosourea (nimustine) given WITH prednisolone, which itself "
+            "crosses at phi ~0.40; two dogs with CSF-confirmed CNS lymphoma reached complete "
+            "or near-complete neurological remission with CENSORED survival of >2583 d and "
+            "1218 d (PMID 37756055) -- the only survival shape report 034 permits to close, "
+            "since a finite median would have refuted it"
+        ),
+        model="two-compartment sanctuary reach (required phi vs delivered phi)",
+        requirement=(
+            f"THE PIVOT: at a delivered penetration of phi = {phi_delivered:.2f} the CNS "
+            f"compartment closes only once systemic kill reaches "
+            f"{pivot:.3f}/day (= bar / phi). Below that no penetration short of 1.00 suffices; "
+            f"above it the required phi falls to {min_penetration(hi, _bar()):.2f} at the top "
+            f"of the sweep. So this route turns on the BACKBONE, not on the CNS arm -- which "
+            f"inverts the usual framing of a sanctuary as a delivery problem. "
+            f"PARTIAL and not CLOSED because n=2 case reports cannot establish a population "
+            f"closure, and the countervailing canine data is real: lomustine added AT CNS "
+            f"progression did not rescue (PMID 41495378), and systemic lomustine in resistant "
+            f"lymphoma gave 11/43 durable responses at a median of only 86 d (PMID 10499719). "
+            f"What would close it: a prospective nitrosourea+glucocorticoid series in "
+            f"CSF-confirmed canine CNS lymphoma reporting the censored fraction"
+        ),
+        sweep_result=res,
+        notes=(
+            (
+                "This is the one route where the 2026 literature moved the verdict. The "
+                "ledgers recorded CNS as closable only by 'trial-stage CD20 CAR-T + "
+                "craniospinal RT on assumed potencies'; a BBB-penetrant nitrosourea with a "
+                "canine censored outcome is strictly better evidence than that."
+            ),
+            (
+                "The closure is specific to a nitrosourea given with a glucocorticoid BEFORE "
+                "CNS progression -- not to nitrosoureas in general, and explicitly not to "
+                "lomustine added at progression, which is the one canine attempt that failed."
+            ),
+        ),
+    )
+
+def _decide_l7() -> RouteDecision:
+    """Clonal heterogeneity: does the backbone cover the resistant tail?"""
+    lo, hi = BACKBONE_KILL_SWEEP
+    res = sweep(
+        "backbone kill against the resistant subclone (per day)", lo, hi,
+        lambda k: 0.30 * k > LYMPHOMA_BAR_PER_DAY,
+        contingent_on=("resistant-subclone-retains->=30%-of-backbone-sensitivity",),
+    )
+    return RouteDecision(
+        route="L7",
+        name="Clonal heterogeneity / resistant subclone",
+        status=_status_from_sweep(res),
+        mechanism=(
+            "none (the ~3% late drug-resistant tail is not covered: a subclone retaining only "
+            "30% of backbone sensitivity still out-grows the bar across the sweep)"
+        ) if res.verdict is not RobustVerdict.ROBUSTLY_CLOSED else (
+            "the multi-mechanism backbone covers the resistant tail at every swept kill"
+        ),
+        model="clonal coverage (per-subclone net rate against the bar)",
+        requirement=(
+            f"the resistant subclone must retain >= "
+            f"{LYMPHOMA_BAR_PER_DAY / hi:.2f} of backbone sensitivity at the top of the sweep "
+            f"(>= {min(1.0, LYMPHOMA_BAR_PER_DAY / lo):.2f} at the bar). Measured canine "
+            f"corroboration that it does not: in 187 dogs, short PFI during or after "
+            f"first-line CHOP predicted lower rescue response and shorter post-rescue PFI and "
+            f"survival across CCNU, L-asparaginase/prednisone and rabacfosadine "
+            f"(PMID 38961691) -- the tail is cross-resistant, not merely unaddressed"
+        ),
+        sweep_result=res,
+        notes=(
+                (
+                "Mechanistic diversity is the program's defence here -- a nucleotide analogue, an "
+                "XPO1 inhibitor, a nitrosourea, an antibody and two metabolic arms do not share a "
+                "resistance mechanism -- but PMID 38961691 measures cross-resistance across "
+                "exactly those classes, so diversity is not sufficient."
+                ),
+        ),
+    )
+
+
+def _decide_l8() -> RouteDecision:
+    """Niche protection: sweep the two fractions nobody has measured, and report the pivot."""
+    basis = _model_basis("CAM-DR niche protection")
+    lo, hi = BACKBONE_KILL_SWEEP
+
+    def closes(adherent: float) -> bool:
+        n = NicheProtection(g=LYMPHOMA_BAR_PER_DAY, adherent_fraction=adherent,
+                            protection=0.99, basis=basis)
+        return _clears_with_margin(protected_kill_ceiling(n, hi))
+
+    res = sweep("adherent (niche-protected) fraction", 0.01, 0.99, closes,
+                contingent_on=("protection-0.99-worst-case", "backbone-kill-at-sweep-top"))
+    # The pivot: the largest adherent fraction the top-of-sweep backbone still clears.
+    pivot_adherent = 1.0 - (LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)) / hi
+    closed = res.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    return RouteDecision(
+        route="L8",
+        name="Microenvironment / niche protection",
+        status=_status_from_sweep(res),
+        mechanism=(
+            "closed by margin at every swept adherent fraction: even with 99% protection of "
+            "the adherent compartment the protected kill ceiling clears the bar with margin"
+        ) if closed else (
+            f"closed only while the adherent fraction stays under ~{pivot_adherent:.2f}; "
+            f"above that the protected ceiling falls under the bar and no arm in this program "
+            f"rescues it, because the program contains no niche disruptor"
+        ),
+        model="CAM-DR niche protection (protected kill ceiling vs bar, with margin guard)",
+        requirement=(
+            f"THE PIVOT: at the top of the backbone sweep ({hi:.3f}/day) and worst-case 99% "
+            f"protection, the route holds for an adherent fraction up to "
+            f"~{pivot_adherent:.2f}, and fails above it. At the sweep floor ({lo:.3f}/day) it "
+            f"fails at every adherent fraction, since a backbone merely at the bar has no "
+            f"margin to shield. BOTH fractions are assumed: the ledgers record this route as "
+            f"having NO canine mechanistic data at all, which is why it is reported with a "
+            f"pivot rather than a verdict. What would settle it: the adherent/stroma-contacted "
+            f"fraction of canine nodal lymphoma, which is a flow-cytometry question, not a "
+            f"trial"
+        ),
+        sweep_result=res,
+        notes=(
+            (
+                "This route is decided by ARITHMETIC, not by an agent: the program contains no "
+                "niche-disrupting arm. That is a gap in the designed program itself, not only "
+                "in the evidence."
+            ),
+            (
+                "It is the only route here whose standing rests entirely on unmeasured "
+                "structural fractions rather than on a named mechanism, so it is the first "
+                "thing to measure and the claim most likely to move."
+            ),
+        ),
+    )
+
+def _decide_l9() -> RouteDecision:
+    """Immune evasion: the saturating-ceiling model's required checkpoint relief."""
+    basis = _model_basis("saturating immune ceiling")
+
+    def closes(kmax: float) -> bool:
+        ctrl = ImmuneControl(g=LYMPHOMA_BAR_PER_DAY, kmax=kmax, e_half=1.0, basis=basis)
+        return min_checkpoint_relief(ctrl, _bar()) <= 0.30
+
+    res = sweep("immune kill ceiling kmax (per day)", 0.05, 1.0, closes,
+                contingent_on=("checkpoint-relief-of-0.30-is-achievable-in-dogs",))
+    ctrl_measured = ImmuneControl(g=LYMPHOMA_BAR_PER_DAY, kmax=0.099, e_half=1.0, basis=basis)
+    return RouteDecision(
+        route="L9",
+        name="Immune evasion / checkpoint",
+        status="OPEN",
+        mechanism="none (the measured canine effector ceiling sits at 1.10x the bar)",
+        model="saturating immune ceiling with checkpoint relief",
+        requirement=(
+            f"checkpoint relief >= {min_checkpoint_relief(ctrl_measured, _bar()):.3f} at the "
+            f"ONE measured canine-lymphoma effector ceiling (caninized anti-CD20 mAb, "
+            f"0.099/day, PMID 38662527). That is an extreme demand, and report 035 explains "
+            f"why: at 1.10x the bar the persistence needed to deliver 3 logs is 11,344 days, "
+            f"because the requirement scales as (x-1)^-2. Relief falls to 0.20 at a ceiling "
+            f"of 0.15/day and to zero at 0.30/day, so the actionable target is the CEILING, "
+            f"not the relief: an effector 3x the bar needs no checkpoint help at all"
+        ),
+        sweep_result=res,
+        sweep_is_closure_test=False,
+        notes=(
+                (
+                "No canine LYMPHOMA checkpoint data exists -- gilvetmab and c4G12 are obtainable "
+                "with data in other histotypes only, and a checkpoint antibody has no stand-alone "
+                "kill rate in any case: it relieves a cap rather than being an effector."
+                ),
+                (
+                "The first-in-canine anti-CD20 CAR-T is a measured negative on both counts: it "
+                "did not persist and it drove CD20-negative outgrowth (PMID 41376156)."
+                ),
+        ),
+    )
+
+
+def _decide_l10() -> RouteDecision:
+    """Metabolic dependency: dual depletion, with the assumed fraction swept and guarded."""
+    basis = _model_basis("metabolic dependency")
+
+    def closes(plasticity: float) -> bool:
+        d = MetabolicDependency(g0=LYMPHOMA_BAR_PER_DAY, primary_fraction=0.60,
+                                plasticity=plasticity, basis=basis)
+        # Closure means the retained growth is beaten by the bar WITH margin to spare.
+        return plasticity_floor(d) < LYMPHOMA_BAR_PER_DAY / (1.0 + MARGIN_GUARD)
+
+    # Plasticity is the parameter that pivots this route, so it is the one swept; the
+    # dependency fraction is assumed at 0.60 and its own pivot is reported in `requirement`.
+    res = sweep("metabolic plasticity (fraction of growth rerouted)", 0.01, 0.99, closes,
+                contingent_on=("primary-dependency-fraction-0.60", "both-metabolic-arms-delivered"))
+    d_assumed = MetabolicDependency(g0=LYMPHOMA_BAR_PER_DAY, primary_fraction=0.60,
+                                    plasticity=0.99, basis=basis)
+    closed = res.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    return RouteDecision(
+        route="L10",
+        name="Asparagine / glutamine metabolic dependency escape",
+        status=_status_from_sweep(res),
+        mechanism=(
+            "closed by covering two dependencies rather than one: L-asparaginase depletes "
+            "extracellular asparagine (the ASNS-low subset) while a glutaminase inhibitor "
+            "blocks glutamine anaplerosis, holding the plasticity floor under the bar with "
+            "margin at every swept dependency fraction"
+        ) if closed else (
+            "closed only over part of the swept dependency fraction: at the assumed 0.60 the "
+            "plasticity floor sits at "
+            f"{plasticity_floor(d_assumed):.4f}/day against a {LYMPHOMA_BAR_PER_DAY:.3f}/day "
+            "bar, which is INSIDE the margin guard -- a 0.6% gap on a fraction nobody has "
+            "measured in a dog is not a closure"
+        ),
+        model="metabolic dependency with a plasticity floor, under MARGIN_GUARD",
+        requirement=(
+            f"plasticity floor < {LYMPHOMA_BAR_PER_DAY / (1.0 + MARGIN_GUARD):.4f}/day "
+            f"(the bar discounted by the margin guard); at the assumed 0.60 dependency "
+            f"fraction and worst-case 99% plasticity it is "
+            f"{plasticity_floor(d_assumed):.4f}/day. The canine anchors are asymmetric and "
+            f"both are carried: a glutaminase inhibitor (CB-839) gave dose-dependent growth "
+            f"suppression, G0/G1 arrest and apoptosis in canine large-cell ALIMENTARY "
+            f"lymphoma lines in vitro (PMID 40988645) -- cell lines, and the wrong anatomic "
+            f"form -- while adding L-asparaginase to rabacfosadine MEASURABLY WORSENED "
+            f"outcome (MPFS 63 d vs 108 d alone, PMID 32064697). What would settle it: the "
+            f"ASNS-low fraction in canine multicentric B-cell lymphoma, and a glutaminase "
+            f"readout in multicentric rather than alimentary disease"
+        ),
+        sweep_result=res,
+        notes=(
+            (
+                "The measured clinical negative (PMID 32064697) is specifically about the "
+                "L-asparaginase + RABACFOSADINE pairing, which is exactly this program's "
+                "backbone. So the model and the clinical record point opposite ways on the "
+                "one combination the program would actually give. That conflict is the "
+                "result, not a detail to smooth over."
+            ),
+            (
+                "Neither the 0.60 dependency fraction nor the plasticity is measured in dogs; "
+                "both are swept, and the route survives only part of the range."
+            ),
+        ),
+    )
+
+def decide_all_routes() -> tuple[RouteDecision, ...]:
+    """Decide all ten lymphoma routes under the designed program."""
+    return (
+        _decide_l1(), _decide_l2(), _decide_l3(), _decide_l4(), _decide_l5(),
+        _decide_l6(), _decide_l7(), _decide_l8(), _decide_l9(), _decide_l10(),
+    )
+
+
+def dominant_unknown() -> dict:
+    """The cross-cutting finding: three routes pivot on ONE quantity, not ten.
+
+    Running the ten routes separately was supposed to produce ten independent requirements.
+    It did not. L6 (CNS sanctuary), L7 (resistant subclone) and L8 (niche protection) all
+    resolve to a condition on the SAME number -- the systemic kill the antigen-independent
+    backbone delivers -- and L2's closure is exempt from it only because antigen loss is
+    unavailable at any magnitude. So the designed program's conjunction is not ten loosely
+    coupled problems; it is dominated by one measurement, and the three routes that depend
+    on it close together or not at all.
+
+    That is worth more than any single route's verdict, because it changes what to measure
+    first: a defensible canine kill rate for the backbone settles three routes at once,
+    whereas the three cheapest-looking individual experiments (L4's EC50 distribution, L5's
+    persister kill, L8's adherent fraction) each settle only one.
+    """
+    lo, hi = BACKBONE_KILL_SWEEP
+    return {
+        "quantity": "systemic kill delivered by the antigen-independent backbone (per day)",
+        "swept": BACKBONE_KILL_SWEEP,
+        "routes_that_pivot_on_it": ("L6", "L7", "L8"),
+        "thresholds_per_day": {
+            "L6 (CNS, at phi=0.40)": LYMPHOMA_BAR_PER_DAY / 0.40,
+            "L7 (subclone retaining 30% sensitivity)": LYMPHOMA_BAR_PER_DAY / 0.30,
+            "L8 (any margin to shield, at the guard)": LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD),
+        },
+        "binding_threshold_per_day": LYMPHOMA_BAR_PER_DAY / 0.30,
+        "status": (
+            f"The one published figure is verdinexor's derived 0.27/day, which its own "
+            f"phase-II durability (ORR 37%) contradicts, and which sits just BELOW the "
+            f"binding threshold of {LYMPHOMA_BAR_PER_DAY / 0.30:.3f}/day that L7 sets. The "
+            f"sweep therefore spans {lo:.3f}-{hi:.3f}/day and no point in it closes all "
+            f"three. A backbone kill measured at or above "
+            f"{LYMPHOMA_BAR_PER_DAY / 0.30:.3f}/day would close L6, L7 and L8 together"
+        ),
+        "why_it_is_not_circular": (
+            "The threshold is set by the growth bar and the three routes' own structure "
+            "(penetration, retained sensitivity, shielded fraction), never by any agent's "
+            "potency. It is a floor to beat, computed before any candidate is priced against "
+            "it -- which is the same discipline the growth bar itself is held to"
+        ),
+    }
+
+
+def program_closure_summary() -> dict:
+    """The program's conjunction: a boolean, never odds (invariant 7)."""
+    decisions = decide_all_routes()
+    closed = tuple(d.route for d in decisions if d.status == "CLOSED")
+    partial = tuple(d.route for d in decisions if d.status == "PARTIAL")
+    open_ = tuple(d.route for d in decisions if d.status == "OPEN")
+    return {
+        "program": " + ".join(a.name for a in PROGRAM_ARMS),
+        "growth_bar_per_day": LYMPHOMA_BAR_PER_DAY,
+        "backbone_kill_sweep": BACKBONE_KILL_SWEEP,
+        "n_routes": len(decisions),
+        "closed": closed,
+        "partial": partial,
+        "open": open_,
+        "verdict": "DURABLE" if not partial and not open_ else "NOT DURABLE",
+        "conjunction_holds": not partial and not open_,
+        "requirements": {d.route: d.requirement for d in decisions if d.status != "CLOSED"},
+        "dominant_unknown": dominant_unknown(),
+        "decisions": decisions,
+    }

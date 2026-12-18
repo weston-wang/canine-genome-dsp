@@ -685,3 +685,36 @@ results:
 **Abstentions are recorded, not hidden.** CAR-T, gilvetmab/c4G12, bendamustine lymphodepletion
 and dCelyvir carry no canine-lymphoma potency anchor and are left unpriced with the reason
 attached, in the same spirit as `regimen_margin`'s `UNPRICED` status.
+
+## Report 036 — a designed lymphoma program, decided route by route
+
+**This does not change the 22-disease ledger tally (156 OPEN / 71 PARTIAL / 23 CLOSED).** It
+adds a *designed* program alongside the three clinical lymphoma ledgers and decides all ten
+routes against the 0.090/day bar.
+
+**Verdict: NOT DURABLE — 2 CLOSED / 4 PARTIAL / 4 OPEN**, against CHOP's 1 closed and 7 open.
+Closures: L1 (efflux) and L2 (CD20 loss), both **by irrelevance** — against a non-effluxable,
+antigen-independent backbone those escapes are unavailable at any magnitude. L2 follows the
+precedent already set in the rabacfosadine ledger, not a new argument.
+
+**Every non-closed route carries the figure that would close it**, enforced at construction:
+suppression ≥0.50–0.92 (L3), MOMP neutralisation up to 0.95 (L4), persister kill ≥0.0284/day
+(L5), backbone ≥0.225/day (L6), retained sensitivity ≥0.33 (L7), adherent fraction ≤0.63 (L8),
+checkpoint relief ≥0.818 *or* a ceiling of 0.30/day (L9), plasticity floor <0.0818/day (L10).
+
+**The cross-cutting finding.** L6, L7 and L8 all reduce to a condition on one quantity — the
+antigen-independent backbone's systemic kill — at 0.225, 0.300 and 0.099/day respectively. The
+binding 0.300/day sits **just above** the only published figure (verdinexor's derived 0.27/day,
+contradicted by its own phase-II ORR of 37%), so no point in the swept range closes all three.
+Measuring that one rate settles three routes; each single-route experiment settles one.
+
+**L6 moved on new canine evidence.** Nimustine — a BBB-penetrant nitrosourea — with
+prednisolone in two CSF-confirmed canine CNS lymphomas gave **censored** survival of >2583 d
+and 1218 d (PMID 37756055), the only survival shape report 034 permits to close. Graded PARTIAL
+at n=2, with the countervailing lomustine data (PMID 41495378, PMID 10499719) in the same claim.
+
+**Two guards added after this module's own first run failed them.** `MARGIN_GUARD` rejects a
+closure inside the noise of its assumed inputs — it caught L10 closing on a 0.6% margin from an
+unmeasured dependency fraction. And a closure sweep may no longer contradict its route's status:
+the first run graded L10 PARTIAL on a `ROBUSTLY_OPEN` sweep, which is precisely the error report
+032 corrected across twelve cells, so the mapping is now a function and a contradiction raises.

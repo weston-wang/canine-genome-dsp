@@ -3830,3 +3830,108 @@ def test_control_window_is_zero_for_a_sub_bar_effector_and_finite_above_it():
     assert logs_delivered(0.05, 30.0, 0.090) == 0.0
     assert control_window_days(0.18, 30.0, 0.090) == pytest.approx(30.0)  # one half-life
     assert logs_delivered(0.18, 30.0, 0.090) > 0.0
+
+
+# ---------------------------------------------------------------------------
+# Report 036: the designed lymphoma program, decided route by route
+# ---------------------------------------------------------------------------
+
+
+def test_every_non_closed_route_carries_the_number_that_would_close_it():
+    """The point of the exercise: no route may be reported open without a requirement."""
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    for d in decide_all_routes():
+        assert d.requirement.strip(), f"{d.route} has no requirement"
+        if d.status != "CLOSED":
+            # A requirement must contain a number, not a sentiment.
+            assert any(ch.isdigit() for ch in d.requirement), f"{d.route}: no figure"
+
+
+def test_a_closure_sweep_can_never_contradict_its_status():
+    """Report 032's error, made structurally impossible."""
+    from canine_onc.escape.lymphoma_closure_program import (
+        RouteDecision,
+        decide_all_routes,
+    )
+    from canine_onc.escape.robustness import sweep
+
+    for d in decide_all_routes():
+        if d.sweep_result is not None and d.sweep_is_closure_test:
+            expected = {
+                "ROBUSTLY_CLOSED": "CLOSED",
+                "ROBUSTLY_OPEN": "OPEN",
+                "PARAMETER_SENSITIVE": "PARTIAL",
+            }[d.sweep_result.verdict.name]
+            assert d.status == expected, f"{d.route}: {d.status} vs {d.sweep_verdict}"
+
+    # And the guard actually fires: PARTIAL on a nowhere-met sweep is refused.
+    never = sweep("x", 1.0, 10.0, lambda v: False)
+    with pytest.raises(ValueError, match="contradicts its closure sweep"):
+        RouteDecision(
+            route="LX", name="bogus", status="PARTIAL",
+            mechanism="m", model="m", requirement="1.0/day", sweep_result=never,
+        )
+
+
+def test_an_open_route_without_a_requirement_is_refused():
+    from canine_onc.escape.lymphoma_closure_program import RouteDecision
+
+    with pytest.raises(ValueError, match="a shrug, not a result"):
+        RouteDecision(
+            route="LX", name="bogus", status="OPEN",
+            mechanism="none (unmeasured)", model="m", requirement="   ",
+        )
+
+
+def test_the_designed_program_beats_the_clinical_ones_but_is_not_durable():
+    """It must improve on CHOP, and it must not claim durability it has not earned."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    s = program_closure_summary()
+    assert s["n_routes"] == 10
+    assert s["conjunction_holds"] is False
+    assert s["verdict"] == "NOT DURABLE"
+    # CHOP closes 1 of 10 and leaves 7 open; the designed program must do better than that
+    # on BOTH counts or there was no point building it.
+    assert len(s["closed"]) >= 2
+    assert len(s["open"]) <= 6
+
+
+def test_the_margin_guard_refuses_a_closure_inside_its_own_noise():
+    """L10's 0.6% margin on an assumed fraction must not read as CLOSED."""
+    from canine_onc.escape.lymphoma_closure_program import (
+        LYMPHOMA_BAR_PER_DAY,
+        MARGIN_GUARD,
+        decide_all_routes,
+    )
+
+    assert MARGIN_GUARD > 0.0
+    l10 = next(d for d in decide_all_routes() if d.route == "L10")
+    assert l10.status != "CLOSED"
+    assert f"{LYMPHOMA_BAR_PER_DAY / (1.0 + MARGIN_GUARD):.4f}" in l10.requirement
+
+
+def test_three_routes_pivot_on_one_quantity_and_the_threshold_is_not_agent_derived():
+    from canine_onc.escape.lymphoma_closure_program import (
+        BACKBONE_KILL_SWEEP,
+        dominant_unknown,
+    )
+
+    d = dominant_unknown()
+    assert d["routes_that_pivot_on_it"] == ("L6", "L7", "L8")
+    # The binding threshold must sit ABOVE the swept range, which is why nothing closes.
+    assert d["binding_threshold_per_day"] > BACKBONE_KILL_SWEEP[1]
+    assert "never by any agent's potency" in d["why_it_is_not_circular"]
+
+
+def test_the_cns_anchor_is_censored_which_is_what_permits_it_to_close():
+    """Report 034 result 3: only a censored survival shape is compatible with closure."""
+    from canine_onc.escape.lymphoma_closure_program import CNS_ANCHOR
+
+    assert CNS_ANCHOR.provenance.grade is Grade.MEASURED
+    assert "CENSORED" in CNS_ANCHOR.statement
+    assert "37756055" in CNS_ANCHOR.provenance.source
+    # The countervailing canine data must travel with it, not be dropped.
+    assert "41495378" in CNS_ANCHOR.provenance.source
+    assert "10499719" in CNS_ANCHOR.provenance.source

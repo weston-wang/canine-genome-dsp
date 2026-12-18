@@ -160,6 +160,17 @@ from canine_onc.escape.immune_dynamics import (
     max_immune_kill,
     min_checkpoint_relief,
 )
+from canine_onc.escape.lymphoma_closure_program import (
+    BACKBONE_KILL_SWEEP,
+    CNS_ANCHOR,
+    MARGIN_GUARD,
+    PROGRAM_ARMS,
+    ProgramArm,
+    RouteDecision,
+    decide_all_routes,
+    dominant_unknown,
+    program_closure_summary,
+)
 from canine_onc.escape.lymphoma_escapes import (
     CANDIDATE_PROGRAM,
     CHOP_PROGRAM,
@@ -524,4 +535,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "effector_ledger",
     "logs_delivered",
     "required_persistence_days",
+    # the designed lymphoma program, decided route by route against the bar
+    "BACKBONE_KILL_SWEEP",
+    "CNS_ANCHOR",
+    "MARGIN_GUARD",
+    "PROGRAM_ARMS",
+    "ProgramArm",
+    "RouteDecision",
+    "decide_all_routes",
+    "dominant_unknown",
+    "program_closure_summary",
 ]
