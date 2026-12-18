@@ -2418,3 +2418,43 @@ for the compensatory term `s` represents.
 **Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
 
 Module: `canine_onc.escape.l10_cb839_canine_potency`. Report: `reports/097_*.md`.
+
+## Report 098 — the arm the census could not see
+
+**Report 093's completeness claim is refuted.** It swept nine MOMP-independent *death* modalities
+and concluded "no unpriced arm class supplies the ~0.04/day ... that L4, L6 and L7 need".
+Phagocytosis **removes** the target rather than killing it, so it has no row in a taxonomy of
+death modalities and was never enumerated. Report 007 had already inventoried CD47/SIRPα as an
+*escape*; the escape list and the arm list were never cross-walked.
+
+**The arm is canine-measured in this ledger's disease.** PMID 27856424: engineered SIRPα variants
+against canine CD47; canine macrophages from three dogs phagocytose canine CLBL-1 B-cell lymphoma
+under blockade; **as a single agent, with no opsonising antibody**, CV1-hIgG4 left 50% of animals
+with no evidence of disease at 200 days while every control died. Inverting the eradication gives
+a net rate ≥ **0.329/day (3.66× the bar)** even at the most conservative seeding fraction — and the
+control cohort's 21-day time-to-morbidity places a kinetic **floor** on that fraction, so the rate
+cannot simply be talked down.
+
+**The NSG host is the control, not the flaw, for this claim:** with no T cells the measured effect
+cannot be the T-cell pathway that runs granzyme B through BID to MOMP. That is the mirror of the
+census's own downgrade of the second oncolytic.
+
+**The niche is measured and cuts both ways** (PMID 34438760, 25 dogs, canine nodal lymphoma,
+Poisson log-link contrasts): macrophages in all cases and densest in high-grade B-cell disease
+(1.490× low grade, 1.448× T-cell) — so the effector is resident where it must act, and CAM-DR,
+which `adherent_retention` encodes, is a resistance of apoptosis this arm does not use. **But** the
+high-grade excess is M2 (CD204⁺ 1.545×, CD163⁺ 1.745×) and M1 runs the other way (iNOS⁺ 1.467× in
+low grade), CD204 vs iNOS Spearman −0.449.
+
+**Blocker replaced, not removed.** From "no such arm is available to price" to one number in one
+named assay: *the fraction of an M2-polarised canine macrophage's phagocytic capacity that CD47
+blockade restores against canine B-cell lymphoma.* Bounded in [0,1], load-bearing, measured in no
+species for this pairing, so invariant 7 keeps the route open.
+
+**New model-form gap:** the program model has only additive kills with multiplicative retentions,
+so an effector-modifying agent (liposomal MP-LPS reverses M2→M1 in vitro; phase 1 tolerance in
+**healthy** dogs to 10 µg/kg) is named but cannot be priced.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.cd47_phagocytic_arm`. Report: `reports/098_*.md`.

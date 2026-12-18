@@ -2067,3 +2067,46 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
   cycle independently, so it needs its own term) and separately supports the compensatory term
   (2-oxoglutarate unchanged while downstream intermediates fall = anaplerosis at that node). It
   **justifies** the structural fix; it does not populate it.
+
+## Report 098 — the CD47 phagocytic arm, and a refuted completeness claim
+
+- **Report 093's census was not empty, and the omission was categorical.** It enumerated nine
+  MOMP-independent *death* modalities. A phagocyte does not make the target die, it removes it,
+  so a taxonomy of death modalities has no row for clearance. Phagocytosis was never ruled out
+  there; it was never enumerated. The census's own limitations paragraph scoped completeness
+  correctly ("complete against the modalities named here"), and its headline claim did not — the
+  headline is what report 092's two-lever conclusion carried forward.
+- **The two lists were never cross-walked.** Report 007 already inventoried CD47/SIRPα among the
+  sibling branch's *escape* routes. An arm census organised by drug class misses every escape
+  whose therapeutic inverse is a blocking agent.
+- **The arm does not close any route.** The ledger is unchanged at 4 CLOSED / 5 PARTIAL / 1 OPEN
+  → NOT DURABLE.
+- The in-vivo rate is derived from a **murine-host** xenograft of canine cells; the canine
+  effector evidence is in vitro. Transfer direction is argued upward (NSG macrophages are
+  impaired, no T/B/NK help) but not measured, so no floor is claimed.
+- **Measured negative kept with the positive:** against *established* disseminated burden
+  (treatment from day 6) one week of CV1-hIgG4 reduced bioluminescent burden but did **not**
+  significantly extend survival. The demonstrated eradication is at 1e5 cells, ~6 logs below a
+  dog's presenting burden — a residual-disease arm on this evidence, not a debulking one.
+- **The niche evidence cuts both ways and both are recorded.** Macrophages are present in all 25
+  dogs of a canine nodal series and densest in high-grade B-cell disease (1.490× low grade,
+  1.448× T-cell), so the effector is resident in the compartment that decides — but the
+  high-grade excess is M2 (CD204⁺ 1.545×, CD163⁺ 1.745×) while M1 runs the other way (iNOS⁺
+  1.467× in low grade). Abundance in the right stratum is not capability in it.
+- No absolute macrophage density is derived: the published values are Poisson contrasts on a log
+  link and the per-field medians appear only in figures.
+- Derived rates are **net** (kill minus growth) and are treated as kills — conservative by
+  exactly the growth term.
+- **The sweep's degenerate endpoint is guarded, not hidden.** At the fast end of the doubling
+  sweep the kinetic floor admits single-cell seeding, where "eradication" is zero logs and the
+  derived rate collapses — report 067's unphysical lower-endpoint trap, which report 094 caught
+  in report 059. The sweep floors at the bioluminescence detection scale.
+- The Monte Carlo's clearing fraction (60.3% of admissible draws) is **not** a closure: invariant
+  7 makes durability a conjunction, never odds.
+- **A model-form gap, newly named:** `program_simulation` has only additive kills with
+  multiplicative per-trait retentions. An effector-modifying agent — repolarisation, effector-side
+  checkpoint relief, cytokine support — multiplies another arm rather than adding its own kill,
+  and the model cannot express it. Liposomal MP-LPS (reverses M2→M1 in vitro; phase 1 tolerance in
+  **healthy** dogs to 10 µg/kg, no canine lymphoma efficacy) is therefore named but not priced.
+- The arm's stroma and quiescence retentions are swept, not measured. The argument that CAM-DR —
+  a resistance of apoptosis — has no purchase on engulfment is mechanistic, not a measurement.

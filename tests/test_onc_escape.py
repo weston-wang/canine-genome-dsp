@@ -10634,3 +10634,205 @@ def test_report_097_l10_stays_partial_and_the_ledger_does_not_move() -> None:
     assert routes["L10"] == ClosureStatus.PARTIAL.name
     closed = {r for r, s in routes.items() if s == ClosureStatus.CLOSED.name}
     assert closed == {"L1", "L2", "L3", "L9"}
+
+
+def test_report_098_the_net_rate_bracket_is_a_sweep_not_a_point() -> None:
+    """Every seeding fraction in the sweep clears the bar, and the floor is the smallest."""
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        CD47_ENGRAFTED_CELLS,
+        CD47_TREATMENT_DAYS,
+        net_rate_bracket,
+    )
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+
+    bracket = net_rate_bracket()
+    assert len(bracket) == 4
+    # strictly decreasing in the seeding fraction, and never below the bar
+    rates = [b.net_rate_per_day for b in bracket]
+    for a, b in itertools.pairwise(rates):
+        assert a > b
+    assert min(rates) > LYMPHOMA_BAR_PER_DAY
+    assert min(b.multiple_of_bar for b in bracket) > 3.0
+    # the derivation is the depth inversion on an endpoint, not a fitted number
+    full = bracket[0]
+    assert full.seeding_fraction == 1.0
+    assert full.seeded_cells == CD47_ENGRAFTED_CELLS
+    assert full.logs_cleared == pytest.approx(5.0)
+    assert full.net_rate_per_day == pytest.approx(
+        math.log(10.0) * 5.0 / CD47_TREATMENT_DAYS
+    )
+
+
+def test_report_098_a_seeding_fraction_below_one_cell_is_refused() -> None:
+    """Report 067's unphysical lower endpoint, guarded in the dataclass this time."""
+    from canine_onc.escape.cd47_phagocytic_arm import net_rate_bracket
+
+    with pytest.raises(ValueError, match="below one clonogenic cell"):
+        net_rate_bracket(sweep=(1e-6,))
+    with pytest.raises(ValueError, match=r"\(0, 1\]"):
+        net_rate_bracket(sweep=(1.5,))
+
+
+def test_report_098_the_control_cohort_bounds_the_free_parameter() -> None:
+    """The seeding floor rises as growth slows, and the slow end is inadmissible."""
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        seeding_fraction_floor_from_control_kinetics as floor,
+    )
+
+    fast = floor(doubling_time_hours=12.0, lethal_burden_cells=2.5e8)
+    slow = floor(doubling_time_hours=48.0, lethal_burden_cells=2.5e8)
+    assert fast["seeding_fraction_floor"] < slow["seeding_fraction_floor"]
+    assert fast["admissible"] is True
+    # a 48 h doubling cannot reach a lethal burden from 1e5 cells in 21 days at all
+    assert slow["admissible"] is False
+    assert float(slow["seeding_fraction_floor"]) > 1.0
+
+
+def test_report_098_the_arm_is_momp_and_antigen_independent_by_construction() -> None:
+    """The trait vector is fixed from mechanism; only two numbers are free."""
+    from canine_onc.escape.cd47_phagocytic_arm import cd47_arm
+
+    arm = cd47_arm(net_rate_per_day=0.3289)
+    assert arm.momp_dependent is False
+    assert arm.defeated_by_antigen_loss is False
+    assert arm.defeated_by_chemo_resistance is False
+    assert arm.defeated_by_plasticity is False
+    assert arm.quiescent_retention == 1.00
+    # NOT given the cellular effector's CNS access: this is an Fc-fusion protein
+    assert arm.cns_access == 0.002
+    assert arm.rests_on_a_ceiling is False
+    with pytest.raises(ValueError, match="positive per-day rate"):
+        cd47_arm(net_rate_per_day=0.0)
+
+
+def test_report_098_the_five_route_corner_closure_threshold_is_inside_the_unit_interval() -> None:
+    """The corner's fate reduces to one bounded retention, and the threshold is decidable."""
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        SHARED_CORNER_WITHOUT_CD47_PER_DAY,
+        corner_closes_above_adherent_retention,
+        net_rate_bracket,
+    )
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+
+    floor_rate = min(b.net_rate_per_day for b in net_rate_bracket())
+    out = corner_closes_above_adherent_retention(net_rate_per_day=floor_rate)
+    assert out["program_without_the_arm_per_day"] == pytest.approx(
+        SHARED_CORNER_WITHOUT_CD47_PER_DAY
+    )
+    threshold = float(out["adherent_retention_threshold"])
+    assert 0.0 < threshold < 1.0
+    assert out["corner_closes_somewhere_in_the_unit_interval"] is True
+    assert float(out["program_with_the_arm_at_full_stroma_retention_per_day"]) > (
+        LYMPHOMA_BAR_PER_DAY
+    )
+
+
+def test_report_098_the_monte_carlo_is_not_read_as_a_probability_of_closure() -> None:
+    """Invariant 7: a region with mass below the bar is OPEN whatever the mass."""
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        DISSEMINATION_DETECTION_FLOOR_CELLS,
+        joint_corner_monte_carlo,
+    )
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+
+    out = joint_corner_monte_carlo(draws=4000)
+    assert out["minimum_seeded_cells"] == DISSEMINATION_DETECTION_FLOOR_CELLS
+    assert int(out["admissible_draws"]) > 0
+    assert int(out["inadmissible_draws"]) > 0  # the slow-doubling end is excluded
+    # the detection floor keeps the derived rate off the degenerate zero-log endpoint
+    assert float(out["minimum_derived_net_rate_per_day"]) > LYMPHOMA_BAR_PER_DAY
+    fraction = float(out["fraction_clearing_the_bar"])
+    assert 0.0 < fraction < 1.0  # positive mass on BOTH sides: not a closure
+    assert "never odds" in str(out["this_fraction_is_not_a_closure"])
+    # the degenerate tail is visible on request rather than hidden
+    degenerate = joint_corner_monte_carlo(draws=4000, minimum_seeded_cells=1.0)
+    assert float(degenerate["minimum_derived_net_rate_per_day"]) < LYMPHOMA_BAR_PER_DAY
+    with pytest.raises(ValueError, match="too few draws"):
+        joint_corner_monte_carlo(draws=10)
+
+
+def test_report_098_the_census_correction_is_recorded_without_closing_anything() -> None:
+    """The arm clears report 093's requirement; exactly one claim stays open."""
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        the_census_enumerated_the_wrong_category,
+        what_the_arm_moves,
+    )
+    from canine_onc.escape.evidence import Grade, meets_bar
+
+    correction = the_census_enumerated_the_wrong_category()
+    assert "No unpriced arm class supplies" in str(correction["statement_corrected"])
+    assert "never enumerat" not in str(correction["statement_corrected"])
+    assert "still_not_settled" in " ".join(correction)
+
+    claims = what_the_arm_moves()
+    open_claims = [c for c in claims if not meets_bar(c)]
+    assert len(open_claims) == 1
+    assert open_claims[0].name == "the_remaining_quantity_is_one_number_in_one_named_assay"
+    assert open_claims[0].provenance.grade is Grade.ASSUMED
+    assert open_claims[0].load_bearing is True
+    # the rate claim names what it was transferred from, per report 096's guard
+    rate = next(c for c in claims if c.name.startswith("cd47_blockade_is"))
+    assert rate.provenance.grade is Grade.TRANSFERRED
+    assert rate.provenance.transferred_value is not None
+    assert "CLBL-1" in rate.provenance.transferred_from
+
+
+def test_report_098_the_niche_evidence_is_recorded_in_both_directions() -> None:
+    """Macrophages are densest in this stratum AND polarised against the arm."""
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        TAM_LOG_CONTRASTS,
+        the_effector_is_measured_in_the_niche_and_polarised_the_wrong_way,
+        what_the_arm_moves,
+    )
+    from canine_onc.escape.evidence import Grade
+
+    out = the_effector_is_measured_in_the_niche_and_polarised_the_wrong_way()
+    assert float(out["pan_macrophage_high_over_low_grade"]) > 1.0
+    assert float(out["pan_macrophage_b_over_t_cell"]) > 1.0
+    assert float(out["m2_cd204_high_over_low_grade"]) > 1.0
+    # M1 runs the OTHER way across grade -- the finding that cuts against the arm
+    assert float(out["m1_inos_low_over_high_grade"]) > 1.0
+    assert TAM_LOG_CONTRASTS["iNOS_M1"]["low_minus_high_grade"] > 0.0
+    assert TAM_LOG_CONTRASTS["Iba1_pan_macrophage"]["low_minus_high_grade"] < 0.0
+    # no absolute density is invented from contrasts on a log link
+    assert "no" in str(out["what_it_does_not_give"]).lower()
+
+    both = [c for c in what_the_arm_moves() if c.provenance.grade is Grade.MEASURED]
+    assert {c.name for c in both} == {
+        "the_effector_is_resident_in_the_compartment_that_decides",
+        "the_resident_effector_is_m2_polarised_against_the_arm",
+    }
+
+
+def test_report_098_the_repolarising_partner_is_named_but_not_priced() -> None:
+    """A kill model with additive arms cannot hold an effector-modifying agent."""
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        the_repolarising_partner_is_canine_tolerated_and_unpriceable,
+    )
+    from canine_onc.escape.program_simulation import Arm
+
+    out = the_repolarising_partner_is_canine_tolerated_and_unpriceable()
+    assert "HEALTHY dogs" in str(out["canine_evidence"])
+    assert "kills nothing" in str(out["why_it_is_not_priced"])
+    assert "effector-modifying" in str(out["the_model_gap_this_exposes"])
+    # and the model genuinely cannot hold a zero-kill arm, which is the gap
+    with pytest.raises(ValueError, match="kill must be positive"):
+        Arm("liposomal MP-LPS", 0.0, "PMID 37223101; repolarises M2 towards M1")
+
+
+def test_report_098_the_lymphoma_ledger_does_not_move() -> None:
+    """Four CLOSED, five PARTIAL, one OPEN -> NOT DURABLE, unchanged by report 098."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
+    assert summary["open"] == ("L4",)
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+    statuses = {str(getattr(d.route, "tag", d.route)): d.status for d in summary["decisions"]}
+    assert statuses["L4"] == ClosureStatus.OPEN.name
+    for tag in ("L1", "L2", "L3", "L9"):
+        assert statuses[tag] == ClosureStatus.CLOSED.name
+    for tag in ("L5", "L6", "L7", "L8", "L10"):
+        assert statuses[tag] == ClosureStatus.PARTIAL.name

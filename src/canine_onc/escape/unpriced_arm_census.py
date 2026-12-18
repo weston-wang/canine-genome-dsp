@@ -129,6 +129,45 @@ the effect is real. The coverage column is a mechanistic judgement for each moda
 measurement, and the T-cell inference for oncolytic virotherapy rests on a single-animal
 preprint. The census is complete against the modalities named here; one outside the list is not
 covered by it.
+
+CORRECTED in report 098: the census was not empty, and its two claims contradicted each other
+-----------------------------------------------------------------------------------------------
+Note what the paragraph above already concedes -- *"the census is complete against the
+modalities named here; one outside the list is not covered by it"* -- against what the section
+before it asserts: *"No unpriced arm class supplies the ~0.04/day of full-coverage
+MOMP-independent kill that L4, L6 and L7 need."* The scoped caveat is correct and the broad
+claim is not, and **the broad claim is the one that was carried forward** into report 092's
+two-lever conclusion. A limitation stated once in a closing paragraph does not neutralise a
+headline claim written without it.
+
+The arm outside the list was outside it **categorically**. Every row of the coverage table is a
+way to make a cell *die*. A phagocyte does not make the target die; it **removes** it, so the
+target's apoptotic machinery is not in the causal path at all. A taxonomy of death modalities has
+no row for a clearance mechanism, so no amount of care inside the table would have surfaced one.
+Phagocytosis was never ruled out here; it was never enumerated.
+
+And an arm exists, with canine evidence in this ledger's own disease. PMID 27856424 engineered
+high-affinity SIRPalpha variants against **canine** CD47, showed **canine** macrophages from
+three healthy dogs phagocytose **canine** CLBL-1 B-cell lymphoma under CD47 blockade, and
+eradicated disseminated CLBL-1 in 50% of animals with the fusion protein **as a single agent** --
+no opsonising antibody, so the kill does not need the CD20 an antigen-negative escapee drops.
+Inverting that eradication gives a net rate of at least 0.329/day even at the most conservative
+seeding fraction: an order of magnitude above the 0.0390 and 0.0265/day gaps stated above.
+
+This platform had already named the axis. Report 007 inventoried "CD47/SIRPalpha" among the
+sibling branch's **escape** routes; the arm catalogue never asked what blocking it would do. The
+two lists were never cross-walked, and a census organised by drug class will miss every escape
+whose therapeutic inverse is a blocking agent.
+
+Section 3's reasoning also contains the mirror of the blind spot, and it is worth keeping: it
+downgrades the second oncolytic because the canine effect may be a T-cell response, and T-cell
+killing runs granzyme B through BID to MOMP. The CD47 result was obtained in NSG mice, which
+have **no** T cells -- so for that arm the same consideration runs the other way and guarantees
+the measured effect is macrophage-intrinsic.
+
+None of this closes a route. See ``canine_onc.escape.cd47_phagocytic_arm`` for the derivation,
+the kinetic constraint the control cohort places on it, the measured niche evidence that cuts
+both ways, and the single named quantity the route still turns on.
 """
 
 from __future__ import annotations
