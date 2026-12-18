@@ -2523,3 +2523,35 @@ DLBCL — a recalculation, not a new experiment — would lift it.
 **Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
 
 Module: `canine_onc.escape.l8_clearance_mass_balance`. Report: `reports/100_*.md`.
+
+## Report 101 — the remaining ratio was in the other arm
+
+**The clean step needs no effector quantity.** PMID 27856424 ran two arms from one 100,000-cell
+injection: untreated to morbidity in ~21 days, treated to extinction within the 14 treated days.
+The added clearance is the difference of the two net rates, `g + r` = **1.0305–1.3046/day** across
+the whole admissible region (spread 26.6% of the floor; the terms trade off against the unknown
+seeding fraction). The floor alone is **11.4× the bar**.
+
+**A ratio transfers where a rate does not.** `response_ratio = (g + r)/(b − g)` normalises out
+effector abundance, throughput and compartment. Floor over the region **1.3465**; times the dog's
+slowest admissible spontaneous clearance (0.330/day) = **0.4443/day = 4.94× the bar**. The upper
+tail (to 39.5) comes from a vanishing denominator and is discarded, per the same
+unphysical-endpoint discipline reports 094 and 098 applied.
+
+**Report 100 corrected:** `b − g` is the clearance *performed*, not the capacity. Its conclusions
+stand; the distinction matters because a ratio above 1.0 means blockade recruits spare capacity.
+
+**At report 095's five-route corner:** 0.004339/day without the arm → **0.3598/day = 4.00× the
+bar** at this repository's own immune-effector stroma retention of 0.80 (the value both the
+anti-CD20 mAb and the tandem effector already carry). Clears at every retention down to 0.20;
+**threshold 0.1928**. No double-count: the *added* clearance is added, because the dog's
+spontaneous clearance is already inside the net growth rate that defines the bar.
+
+**Still OPEN.** One load-bearing ASSUMED claim remains: the stroma retention of a phagocytic arm.
+The corner fails only if a resident macrophage loses more than 80.7% of its engulfment to the
+niche it lives in. The mechanistic case against that is an argument, not a measurement, so the
+term stays swept and **no route status is changed**.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.cd47_response_ratio`. Report: `reports/101_*.md`.

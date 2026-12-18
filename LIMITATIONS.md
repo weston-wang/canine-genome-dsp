@@ -2180,3 +2180,33 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
 - Report 098's limitations stand unchanged: murine-host-derived rate, eradication demonstrated at
   1e5 cells with no survival benefit against established burden, effector-modifying partner still
   unpriceable in this program model.
+
+## Report 101 — the blockade response ratio
+
+- **Report 100's "capacity" was the wrong word.** `b − g` is the clearance the compartment
+  *performs*, which bounds capacity from below. Report 100's conclusions stand (a lower bound on
+  capacity makes its `ε` threshold an upper bound on the requirement), but the distinction is
+  load-bearing here: a response ratio above 1.0 is coherent only because the spontaneous flux was
+  not capacity-limited.
+- **The added clearance assumes treatment changed the clearance rate and not the birth rate.** That
+  is what a phagocytic mechanism asserts and the source makes no antiproliferative claim, but a
+  treatment that also slowed proliferation would inflate the derived value.
+- **Ratio conservation across the effector species is a stipulation**, declared in
+  `stipulated_inputs`. Argued upward (blocker engineered against canine CD47, cognate
+  higher-affinity axis in the dog, NSG host lacking lymph nodes) but not measured.
+- **The murine spontaneous clearance uses the canine growth fraction for CLBL-1 in vivo** — a
+  transfer *inside* the derivation. It sits in the ratio's denominator, so a lower true murine
+  growth fraction would *raise* the ratio, the non-conservative direction. This is the input most
+  worth checking.
+- **The degenerate ratio tail is discarded, not used.** Ratios up to 39.5 arise where the
+  xenograft's birth rate barely exceeds its net growth and the denominator approaches zero
+  (0.0288/day); the minimum over the region is transferred.
+- The canine spontaneous clearance inherits every report 100 limitation: swept cell cycle, a
+  growth fraction from a 2% histotype, steady state, Ki-67 read as a cycling rate.
+- **The stroma retention of a phagocytic arm is unmeasured and is the whole remaining gap.** The
+  corner fails only below 0.1928. The mechanistic case against that (CAM-DR is apoptosis
+  resistance; macrophages measured as resident and densest in this stratum) is an argument, not a
+  measurement, so the term stays swept and **no route status is changed**.
+- Report 098's limitations stand: eradication at 1e5 cells with no survival benefit against
+  established burden — a residual-disease arm on this evidence — and the effector-modifying
+  partner remains unpriceable in this program model.

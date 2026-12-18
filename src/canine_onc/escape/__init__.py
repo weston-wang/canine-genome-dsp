@@ -103,6 +103,17 @@ from canine_onc.escape.calibration import (
     disease_calibration,
     open_route_revisit_ledger,
 )
+from canine_onc.escape.cd47_response_ratio import (
+    IMMUNE_EFFECTOR_ADHERENT_RETENTION,
+    REPORT_100_TERMINOLOGY_CORRECTED,
+    ResponseRatioDraw,
+    added_clearance_bracket,
+    canine_added_clearance,
+    response_ratio_region,
+    the_corner_with_the_response_ratio,
+    the_degenerate_tail_is_an_artifact_not_an_effect,
+    what_the_response_ratio_moves,
+)
 from canine_onc.escape.cell_therapy import (
     LYMPHOMA_EFFECTORS,
     EffectorArm,
@@ -2075,4 +2086,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_scope_limit_is_the_histotype",
     "what_the_mass_balance_moves",
     "why_epsilon_is_not_opaque",
+    # report 101: the response ratio from the experiment's other arm
+    "IMMUNE_EFFECTOR_ADHERENT_RETENTION",
+    "REPORT_100_TERMINOLOGY_CORRECTED",
+    "ResponseRatioDraw",
+    "added_clearance_bracket",
+    "canine_added_clearance",
+    "response_ratio_region",
+    "the_corner_with_the_response_ratio",
+    "the_degenerate_tail_is_an_artifact_not_an_effect",
+    "what_the_response_ratio_moves",
 ]

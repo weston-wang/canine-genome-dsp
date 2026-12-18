@@ -11128,3 +11128,145 @@ def test_report_100_exactly_one_claim_stays_open_and_the_ledger_holds() -> None:
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
     assert summary["open"] == ("L4",)
     assert summary["conjunction_holds"] is False
+
+
+def test_report_101_the_added_clearance_needs_no_effector_quantity() -> None:
+    """g + r from two measured arms, stable across the free parameter."""
+    from canine_onc.escape.cd47_response_ratio import added_clearance_bracket
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+
+    out = added_clearance_bracket()
+    floor = float(out["added_clearance_floor_per_day"])
+    ceiling = float(out["added_clearance_ceiling_per_day"])
+    assert floor == pytest.approx(1.0305, abs=1e-3)
+    assert ceiling == pytest.approx(1.3046, abs=1e-3)
+    assert floor > 10.0 * LYMPHOMA_BAR_PER_DAY
+    # the sum is stable because the two terms trade off against the seeding fraction
+    assert float(out["spread_as_a_fraction_of_the_floor"]) < 0.30
+    assert "subtracted" in str(out["what_does_not_enter"])
+
+
+def test_report_101_the_degenerate_ratio_tail_is_discarded_not_used() -> None:
+    """Large ratios come from a vanishing denominator; the minimum is what is used."""
+    from canine_onc.escape.cd47_response_ratio import (
+        canine_added_clearance,
+        response_ratio_region,
+        the_degenerate_tail_is_an_artifact_not_an_effect,
+    )
+
+    tail = the_degenerate_tail_is_an_artifact_not_an_effect()
+    assert float(tail["ratio_ceiling"]) > 10.0 * float(tail["ratio_floor"])
+    # the ceiling draw has a near-zero spontaneous clearance; the floor draw does not
+    assert float(tail["ceiling_spontaneous_clearance_per_day"]) < 0.05
+    assert float(tail["floor_spontaneous_clearance_per_day"]) > 0.5
+    assert "unstable quotient" in str(tail["why_the_ceiling_is_discarded"])
+    # and the transferred value is the floor, not the ceiling or any average
+    draws = response_ratio_region()
+    assert float(canine_added_clearance()["response_ratio_floor"]) == pytest.approx(
+        min(d.response_ratio for d in draws)
+    )
+
+
+def test_report_101_an_inadmissible_draw_is_refused_not_counted_as_favourable() -> None:
+    """A non-positive spontaneous clearance divides by nothing."""
+    from canine_onc.escape.cd47_response_ratio import ResponseRatioDraw
+
+    with pytest.raises(ValueError, match="nothing to divide by"):
+        ResponseRatioDraw(
+            seeding_fraction=1.0,
+            lethal_burden_cells=2.5e8,
+            cell_cycle_hours=96.0,
+            untreated_net_per_day=0.40,
+            treated_net_per_day=0.82,
+            added_clearance_per_day=1.22,
+            spontaneous_clearance_per_day=-0.19,
+            response_ratio=-6.4,
+        )
+
+
+def test_report_101_a_ratio_is_transferred_rather_than_a_rate() -> None:
+    """The dimensionless fold-increase normalises out what differs between hosts."""
+    from canine_onc.escape.cd47_response_ratio import canine_added_clearance
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l8_clearance_mass_balance import (
+        CELL_CYCLE_SWEEP_HOURS,
+        clearance_capacity,
+    )
+
+    out = canine_added_clearance()
+    ratio = float(out["response_ratio_floor"])
+    slow = clearance_capacity(cell_cycle_hours=CELL_CYCLE_SWEEP_HOURS[1]).loss_per_day
+    assert float(out["canine_spontaneous_clearance_floor_per_day"]) == pytest.approx(slow)
+    assert float(out["canine_added_clearance_floor_per_day"]) == pytest.approx(ratio * slow)
+    assert float(out["canine_added_clearance_floor_per_day"]) == pytest.approx(0.4443, abs=1e-3)
+    assert float(out["multiple_of_bar_at_the_floor"]) == pytest.approx(
+        float(out["canine_added_clearance_floor_per_day"]) / LYMPHOMA_BAR_PER_DAY
+    )
+    assert "not a rate" in str(out["what_is_transferred"])
+    assert "stipulation" in " ".join(out)
+
+
+def test_report_101_the_corner_clears_and_the_threshold_is_reported() -> None:
+    """Multiples of the bar at the platform's own immune-effector retention."""
+    from canine_onc.escape.cd47_phagocytic_arm import SHARED_CORNER_WITHOUT_CD47_PER_DAY
+    from canine_onc.escape.cd47_response_ratio import (
+        IMMUNE_EFFECTOR_ADHERENT_RETENTION,
+        the_corner_with_the_response_ratio,
+    )
+    from canine_onc.escape.program_simulation import ARM_TABLE
+
+    # 0.80 is not invented for this arm: the repository already uses it for immune effectors
+    immune = [a for a in ARM_TABLE if not a.momp_dependent and a.defeated_by_antigen_loss]
+    assert immune
+    assert all(a.adherent_retention == IMMUNE_EFFECTOR_ADHERENT_RETENTION for a in immune)
+
+    out = the_corner_with_the_response_ratio()
+    assert float(out["program_without_the_arm_per_day"]) == pytest.approx(
+        SHARED_CORNER_WITHOUT_CD47_PER_DAY
+    )
+    assert out["clears_the_bar"] is True
+    assert float(out["multiple_of_bar"]) == pytest.approx(4.00, abs=0.05)
+    threshold = float(out["adherent_retention_threshold"])
+    assert 0.0 < threshold < 0.25
+    # it fails only below that threshold, and the dependence is visible either way
+    assert the_corner_with_the_response_ratio(adherent_retention=0.05)["clears_the_bar"] is False
+    assert the_corner_with_the_response_ratio(adherent_retention=1.0)["clears_the_bar"] is True
+
+
+def test_report_101_report_100s_capacity_wording_is_corrected() -> None:
+    """Performed flux bounds capacity from below; a ratio above 1 needs that distinction."""
+    from canine_onc.escape.cd47_response_ratio import REPORT_100_TERMINOLOGY_CORRECTED
+
+    assert "PERFORMS" in REPORT_100_TERMINOLOGY_CORRECTED
+    assert "bounds capacity from below" in REPORT_100_TERMINOLOGY_CORRECTED
+    assert "conclusion stands" in REPORT_100_TERMINOLOGY_CORRECTED
+    docstring = __import__(
+        "canine_onc.escape.l8_clearance_mass_balance", fromlist=["x"]
+    ).__doc__
+    assert docstring is not None
+    assert "CORRECTED in report 101" in docstring
+
+
+def test_report_101_nothing_is_promoted_and_one_claim_stays_open() -> None:
+    """The magnitude is settled; the stroma retention is not; the ledger does not move."""
+    from canine_onc.escape.cd47_response_ratio import what_the_response_ratio_moves
+    from canine_onc.escape.evidence import Grade, meets_bar
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    claims = what_the_response_ratio_moves()
+    open_claims = [c for c in claims if not meets_bar(c)]
+    assert len(open_claims) == 1
+    assert open_claims[0].name == "the_stroma_retention_of_a_phagocytic_arm_is_still_unmeasured"
+    assert open_claims[0].provenance.grade is Grade.ASSUMED
+    assert open_claims[0].load_bearing is True
+    # the transferred claim satisfies report 096's guard
+    transferred = next(c for c in claims if c.provenance.grade is Grade.TRANSFERRED)
+    assert transferred.provenance.transferred_value is not None
+    assert transferred.provenance.stipulated_inputs
+    assert "conserved" in " ".join(transferred.provenance.stipulated_inputs)
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
+    assert summary["open"] == ("L4",)
+    assert summary["conjunction_holds"] is False

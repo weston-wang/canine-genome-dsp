@@ -155,6 +155,14 @@
         "falsifier": "a canine phagocytosis assay reporting engulfment of VIABLE lymphoma cells under CD47 blockade as a fraction of engulfment of APOPTOTIC ones would settle epsilon directly; a value below 0.077 defeats the arm at every admissible cycle time, above 0.273 meets the bar at all of them. A macrophage-excluded Ki-67 index in canine DLBCL -- a recalculation of an index already reported, not a new experiment -- would lift the 2% histotype scope.",
         "ledger_effect": "none: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN -> NOT DURABLE. The capacity half of the requirement is measured and exceeded; the redirectability half is not. The identity gives capacity, not redirectability: that the compartment clears apoptotic cells at b - g does not show the same capacity can be turned on viable cells.",
         "report": "reports/100_the_effector_count_cancels_and_the_gap_is_one_ratio.md"
+      },
+      {
+        "id": "CP-076",
+        "claim": "Report 100's remaining quantity is derivable from the control arm of the same experiment. PMID 27856424 ran two arms from one 100,000-cell injection, so the clearance CD47 blockade added is the difference of the two net rates, g + r = 1.0305-1.3046/day across the whole admissible region -- no effector density, throughput or growth fraction enters. Transferring the dimensionless fold-increase (g + r)/(b - g) rather than the rate normalises out effector abundance and compartment; its floor is 1.3465, giving a canine added clearance of 0.4443/day = 4.94x the bar. At report 095's five-route corner the program rises from 0.004339/day to 0.3598/day (4.00x bar) at this repository's own immune-effector stroma retention of 0.80, clearing at every retention above 0.1928. The route is NOT promoted: the stroma retention of a phagocytic arm remains load-bearing and unmeasured.",
+        "evidence": "canine_onc.escape.cd47_response_ratio; PMID 27856424 both arms of the disseminated CLBL-1 model; PMID 33816589 macrophage-excluded Ki-67 growth fraction; report 100's clearance identity; PMID 34438760 macrophages resident and densest in this stratum; 7 tests in tests/test_onc_escape.py",
+        "falsifier": "a canine measurement of phagocytic engulfment against a stroma-contacted lymphoma cell below 0.193 of its unattached value would defeat the arm at the deciding corner; a measured murine CLBL-1 in-vivo growth fraction below the canine 0.84 used here would RAISE the response ratio, so that input is the one most worth checking",
+        "ledger_effect": "none: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN -> NOT DURABLE. Also corrects report 100's use of 'capacity' for what is the clearance PERFORMED, which bounds capacity from below; report 100's conclusions stand but a response ratio above 1.0 is coherent only because the spontaneous flux was not capacity-limited.",
+        "report": "reports/101_the_remaining_ratio_was_in_the_other_arm.md"
       }
     ],
     "proposed": [

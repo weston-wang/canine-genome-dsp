@@ -38,6 +38,15 @@ and is flatly inconsistent with reading the index as the few-hour lifetime of a 
 cell. The two measurements agree on the picture the histology shows: the counted apoptotic
 material is mostly already inside macrophages.
 
+CORRECTED in report 101: "capacity" is the wrong word
+-------------------------------------------------------
+``b - g`` is the clearance the compartment **performs**, not the clearance it *can* perform. The
+performed flux bounds capacity from below, so every number below is a floor and the ``epsilon``
+threshold derived from it is an upper bound on what is required -- the conclusions stand. But the
+distinction is load-bearing elsewhere: report 101 derives a blockade response ratio above 1.0,
+which is coherent only because the spontaneous flux was not capacity-limited. Read "capacity" in
+this module as "performed clearance flux" throughout.
+
 What this leaves
 ----------------
 ``rho * lambda`` measured, the bar is met iff ``epsilon >= bar / (b - g)``, where ``epsilon`` is
