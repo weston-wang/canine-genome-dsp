@@ -1126,3 +1126,29 @@ before report 045 identified it. The result is differentiated:
 **Obtainable + radiotherapy: 3 CLOSED (L1, L2, L6) / 4 PARTIAL / 3 OPEN. NOT DURABLE.**
 `lymphoma_closure_program` is untouched and still returns 2 CLOSED / 8 PARTIAL / 0 OPEN for the
 arm list it prices; this module prices a different arm list.
+
+### Report 050 — anti-CD20 depletion pharmacodynamics (lymphoma L9)
+
+`canine_onc.escape.antibody_pharmacodynamics` re-prices the caninized anti-CD20 arm
+from the **pharmacodynamic** readout of PMID:38662527 (42 dogs, canine B-cell
+lymphoma) rather than its response rate. Measured CD21+ depletion to 0.04 of baseline
+at day 7 and 0.01 at day 21 inverts to **0.4598/day** and **0.2193/day** — 5.11× and
+2.44× the `LYMPHOMA_BAR_PER_DAY` of 0.090, and 4.6×/2.2× the 0.099/day figure report
+041 carried.
+
+Both exceed report 041's no-relief ceiling `g + bar = 0.180/day`, so L9's required
+checkpoint relief falls from **0.818 to zero**: the requirement is removed, not met.
+`sweep_l9_on_measured_depletion()` returns **ROBUSTLY_CLOSED, 2002/2002**.
+
+Graded `TRANSFERRED` with `transfer_direction` naming the blood→node compartment
+transfer as a **CEILING, not a floor**; the doxorubicin co-administration is disclosed
+in the provenance note.
+
+L4 and L7 move **OPEN → PARTIAL** (not CLOSED): complement-dependent cytotoxicity is
+MOMP-independent lytic kill from an obtainable arm, but the required CDC share
+(0.196–0.410) is unmeasured in dogs and would be an ASSUMED grade.
+
+**Obtainable lymphoma program after this report:** CLOSED `L1, L2, L6, L9`; PARTIAL
+`L3, L4, L5, L7, L8, L10`; **OPEN: none**; verdict **NOT DURABLE** (a conjunction needs
+every route CLOSED). `lymphoma_closure_program.program_closure_summary()` is unchanged
+at 2 CLOSED / 8 PARTIAL / 0 OPEN for the arm list it prices, pinned by regression test.

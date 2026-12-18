@@ -5337,3 +5337,87 @@ def test_the_radiotherapy_augmented_obtainable_program_is_differentiated():
     why = s["what_changed_and_why_it_is_not_a_promotion"]
     assert "changes the program, not the evidence bar" in why
     assert "report-032 error" in why
+
+
+# --------------------------------------------------------------------------------------
+# Report 050: the measured canine anti-CD20 depletion rate closes L9
+# --------------------------------------------------------------------------------------
+
+
+def test_depletion_rate_inverts_the_measured_fraction():
+    from canine_onc.escape.antibody_pharmacodynamics import depletion_rate_per_day
+
+    assert depletion_rate_per_day(7.0, 0.04) == pytest.approx(math.log(1 / 0.04) / 7.0)
+    assert depletion_rate_per_day(21.0, 0.01) == pytest.approx(math.log(1 / 0.01) / 21.0)
+    # A fraction of 1.0 is no depletion and must be refused, not silently returned as zero.
+    with pytest.raises(ValueError, match="fraction of baseline"):
+        depletion_rate_per_day(7.0, 1.0)
+
+
+def test_the_measured_ceiling_exceeds_the_figure_the_ledger_carried():
+    """The finding: the same paper supplying 0.099/day reports a 2.2-4.6x larger measurement."""
+    from canine_onc.escape.antibody_pharmacodynamics import l9_closes_on_measured_ceiling
+
+    r = l9_closes_on_measured_ceiling()
+    for t in r["timepoints"].values():
+        assert t["fold_over_repo_figure"] > 2.0
+        assert t["fold_over_bar"] > 2.0
+
+
+def test_l9_closes_because_the_requirement_is_removed_not_met():
+    from canine_onc.escape.antibody_pharmacodynamics import (
+        l9_closes_on_measured_ceiling,
+        sweep_l9_on_measured_depletion,
+    )
+
+    r = l9_closes_on_measured_ceiling()
+    assert r["status"] == "CLOSED"
+    assert r["every_timepoint_clears_it"] is True
+    # Required relief must be zero at EVERY measured timepoint, not just the best one.
+    for t in r["timepoints"].values():
+        assert t["required_checkpoint_relief"] == pytest.approx(0.0)
+    assert "REMOVED" in r["requirement_after"]
+    assert sweep_l9_on_measured_depletion(n=400).verdict.name == "ROBUSTLY_CLOSED"
+
+
+def test_the_ceiling_claim_is_a_compartment_transfer_graded_as_a_ceiling():
+    from canine_onc.escape.antibody_pharmacodynamics import measured_ceiling_claim
+
+    c = measured_ceiling_claim()
+    assert c.provenance.grade.name == "TRANSFERRED"
+    assert c.provenance.grade.closes
+    assert "CEILING" in c.provenance.transfer_direction
+    assert "not a floor" in c.provenance.transfer_direction
+    # The doxorubicin confound must be disclosed, not buried.
+    assert "doxorubicin" in c.provenance.note
+
+
+def test_l4_and_l7_move_to_partial_not_closed():
+    """CDC is MOMP-independent obtainable kill, but its share is unmeasured."""
+    from canine_onc.escape.antibody_pharmacodynamics import (
+        cdc_fraction_requirement,
+        obtainable_after_measured_ceiling,
+    )
+
+    cdc = cdc_fraction_requirement()
+    lo, hi = cdc["range_of_required_cdc_fraction"]
+    assert 0.0 < lo < hi < 1.0
+    assert "nobody has measured" in cdc["why_it_is_not_closed"]
+    assert "ASSUMED" in cdc["why_it_is_not_closed"]
+
+    o = obtainable_after_measured_ceiling()
+    assert o["closed"] == ("L1", "L2", "L6", "L9")
+    assert "L4" in o["partial"] and "L7" in o["partial"]
+    assert o["open"] == ()
+    # No OPEN routes is NOT durability, and the module must say so.
+    assert "NOT DURABLE" in o["verdict"]
+    assert "not about outcome" in o["what_is_still_not_claimed"]
+    assert o["sites_still_open_on_l4_and_l7"]
+
+
+def test_no_open_routes_is_not_claimed_as_durability():
+    from canine_onc.escape.antibody_pharmacodynamics import obtainable_after_measured_ceiling
+
+    o = obtainable_after_measured_ceiling()
+    assert len(o["partial"]) == 6
+    assert "weaker statement than durability" in o["verdict"]

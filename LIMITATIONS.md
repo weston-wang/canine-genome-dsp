@@ -578,3 +578,30 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   2-log one. The PARAMETER_SENSITIVE verdict reflects that, rather than selecting a corner.
 - The mitotic-catastrophe (MOMP-independent) fraction of radiation kill is **unmeasured in canine
   lymphoid cells**, which is what limits L3.
+
+## Report 050 — the measured antibody ceiling (L9)
+
+- The load-bearing quantity is a **compartment transfer**: circulating CD21+ cells by
+  flow cytometry, read as a ceiling on nodal tumour kill. Blood is the compartment the
+  antibody reaches best, so this over-reads nodal killing. It is graded `TRANSFERRED`
+  and priced as a CEILING, which is the direction L9's requirement needs; it must never
+  be re-used as a floor on nodal kill.
+- **The depletion is attributable to a combination.** The 42 dogs in PMID:38662527
+  also received doxorubicin. The ceiling is a ceiling on antibody + anthracycline, not
+  on the antibody alone.
+- **The two measured timepoints disagree by 2.1×** (0.4598/day at day 7 vs 0.2193/day
+  at day 21). The slower figure is used wherever one number is needed. Neither is a
+  steady-state rate; a front-loaded depletion that slows as the accessible pool empties
+  would produce exactly this pattern, and the repository has no canine datum that
+  distinguishes that from assay variation.
+- **The ADCC/CDC split is unmeasured in dogs.** L4 and L7 reach PARTIAL and no further
+  because the required CDC fraction (0.196–0.410) is a number nobody has measured.
+  Treating it as satisfied would be an ASSUMED grade.
+- **Process lesson.** Report 041 priced this antibody at 0.099/day from a *response
+  rate* while the same paper reported the *depletion curve*. L9 sat OPEN for five
+  reports on a figure 2.2× too small. When a route is OPEN on a single scalar,
+  re-read the source of that scalar before building a new arm.
+- **"No OPEN routes" is not durability.** The obtainable lymphoma program reaches
+  4 CLOSED / 6 PARTIAL / 0 OPEN and the verdict stays **NOT DURABLE**. The claim is
+  about enumeration and evidence grade, not outcome. L8 is additionally *worsened* by
+  the radiotherapy arm that closed L6 (oxygen enhancement ratio).

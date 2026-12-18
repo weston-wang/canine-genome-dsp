@@ -34,6 +34,19 @@ reference), with the lymphoma enumeration credited to
 
 from __future__ import annotations
 
+from canine_onc.escape.antibody_pharmacodynamics import (
+    ANTIBODY_DEPLETION_TIMEPOINTS,
+    DAY_196_RECOVERY,
+    NO_RELIEF_CEILING_PER_DAY,
+    REPO_FIGURE_IN_USE_PER_DAY,
+    AntibodyCeiling,
+    cdc_fraction_requirement,
+    depletion_rate_per_day,
+    l9_closes_on_measured_ceiling,
+    measured_ceiling_claim,
+    obtainable_after_measured_ceiling,
+    sweep_l9_on_measured_depletion,
+)
 from canine_onc.escape.apoptotic_priming import (
     ApoptoticPriming,
     apoptosis_closure,
@@ -865,4 +878,16 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "obtainable_with_radiotherapy_summary",
     "routes_radiotherapy_does_not_reach",
     "sweep_l5_persister_clearance",
+    # report 050: the measured canine anti-CD20 depletion rate, and L9's closure
+    "ANTIBODY_DEPLETION_TIMEPOINTS",
+    "AntibodyCeiling",
+    "DAY_196_RECOVERY",
+    "NO_RELIEF_CEILING_PER_DAY",
+    "REPO_FIGURE_IN_USE_PER_DAY",
+    "cdc_fraction_requirement",
+    "depletion_rate_per_day",
+    "l9_closes_on_measured_ceiling",
+    "measured_ceiling_claim",
+    "obtainable_after_measured_ceiling",
+    "sweep_l9_on_measured_depletion",
 ]
