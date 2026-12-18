@@ -13306,3 +13306,194 @@ def test_report_111_module_is_exported():
     from canine_onc.escape import l6_schedule_closure as m
 
     assert [n for n in m.__all__ if n not in escape.__all__] == []
+
+
+# ----------------------------------------------------------------------------------------
+# Report 112 -- the ITC+backbone combination, and the rate audit that stops it
+# ----------------------------------------------------------------------------------------
+
+
+def test_report_112_the_combination_closes_at_every_corner():
+    """Intrathecal on the compartment plus the backbone on the reservoir adds no duration."""
+    from canine_onc.escape import l6_combined_arm_audit as m
+
+    rows = m.itc_plus_backbone_schedule()
+    assert len(rows) == 6
+    assert all(v.adds_no_duration for v in rows)
+    days = [v.days_to_one_cell for v in rows]
+    assert 35.0 < min(days) < 40.0
+    assert 105.0 < max(days) < 110.0
+    # Every corner finishes inside the reservoir's own window.
+    assert all(v.days_to_one_cell < v.reservoir_days for v in rows)
+    assert all(155.0 < v.reservoir_days < 162.0 for v in rows)
+
+
+def test_report_112_both_sweeps_are_robustly_closed():
+    """Unlike report 111's 1.62%, this combination closes across the whole swept space."""
+    from canine_onc.escape.l6_combined_arm_audit import (
+        sweep_itc_rate_with_backbone,
+        sweep_seeding_with_backbone,
+    )
+    from canine_onc.escape.l6_schedule_closure import the_joint_space
+    from canine_onc.escape.robustness import RobustVerdict
+
+    rate = sweep_itc_rate_with_backbone()
+    seeding = sweep_seeding_with_backbone()
+    assert rate.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert seeding.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert rate.n_closed == rate.n_samples
+    assert seeding.n_closed == seeding.n_samples
+    # And it is strictly better than the steroid route report 111 decided.
+    assert the_joint_space(n=2000, seed=2)["finishes_inside_percent"] < 10.0
+    # The rate sweep declares that its own input is audited and found wanting.
+    assert any("audits" in c for c in rate.contingent_on)
+
+
+def test_report_112_no_tabulated_case_reports_clearance():
+    """The largest rate in the programme rests on an endpoint no case in the series reports."""
+    from canine_onc.escape.l6_combined_arm_audit import no_case_reports_cytologic_clearance
+
+    audit = no_case_reports_cytologic_clearance()
+    assert audit["none_report_clearance"] is True
+    assert audit["cases_reporting_clearance"] == ()
+    assert audit["n_cases"] == 5
+    assert audit["n_dogs"] == 7
+    # And most of the dogs had concurrent radiotherapy.
+    assert audit["dogs_with_concurrent_radiotherapy"] == 5
+    assert audit["cases_with_concurrent_radiotherapy"] == 3
+
+
+def test_report_112_the_ten_days_coincides_with_a_euthanasia_interval():
+    """The clearance window's slow end equals the survival of three euthanised dogs."""
+    from canine_onc.escape.l6_combined_arm_audit import the_ten_days_is_also_a_euthanasia_interval
+    from canine_onc.escape.l6_intrathecal_arm import CYTOLOGIC_CLEARANCE_DAYS
+
+    finding = the_ten_days_is_also_a_euthanasia_interval()
+    assert finding["clearance_window_slow_end_days"] == CYTOLOGIC_CLEARANCE_DAYS[1] == 10.0
+    assert finding["the_numbers_coincide"] is True
+    assert finding["dogs_in_those_cases"] == 3
+    # The module does not overclaim that they are the same dogs.
+    assert "not recoverable from the review" in finding[
+        "this_module_does_not_assert_they_are_the_same_dogs"
+    ]
+    assert "measurement of dying" in finding["why_it_still_blocks"] or (
+        "its host was dying" in finding["why_it_still_blocks"]
+    )
+
+
+def test_report_112_refuses_to_bound_the_confound_with_report_106():
+    """A 6 Gy half-body increment does not bound a 44 Gy CNS-directed confound."""
+    from canine_onc.escape.l6_combined_arm_audit import WHY_REPORT_106_CANNOT_BOUND_THE_CONFOUND
+
+    note = WHY_REPORT_106_CANNOT_BOUND_THE_CONFOUND
+    assert "1.4%" in note
+    assert "EXCLUDED CNS involvement" in note
+    assert "44 Gy" in note
+    assert "wrong target volume" in note
+
+
+def test_report_112_grades_the_claim_contradicted():
+    """The input is contradicted by the series that supplies it, so the claim cannot close."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_combined_arm_audit import l6_combined_arm_claim
+
+    claim = l6_combined_arm_claim()
+    assert claim.provenance.grade is Grade.CONTRADICTED
+    # CONTRADICTED does not close, structurally.
+    assert Grade.CONTRADICTED not in (Grade.MEASURED, Grade.TRANSFERRED, Grade.DERIVED)
+    assert "not a closure" in claim.statement
+    assert "PARTIAL" in claim.statement
+    assert "provenance rather than on magnitude" in claim.statement
+    note = claim.provenance.note
+    assert "correction to report 107's provenance, not to its arithmetic" in note
+
+
+def test_report_112_qualifies_report_107_without_touching_its_arithmetic():
+    """Report 107's integrator is what this module integrates with; only provenance is qualified."""
+    from canine_onc.escape.l6_combined_arm_audit import (
+        REPORT_107S_RATE_IS_QUALIFIED,
+        combined_verdict,
+    )
+    from canine_onc.escape.l6_intrathecal_arm import cns_nadir_cells, compartment_kill_bracket
+
+    note = REPORT_107S_RATE_IS_QUALIFIED
+    assert "arithmetic is untouched" in note
+    assert "provenance of the one input" in note
+    # The integrator still runs and still agrees with the schedule function.
+    slow, _fast = compartment_kill_bracket()
+    v = combined_verdict(slow.kill_per_day)
+    assert (
+        cns_nadir_cells(
+            v.seeding_rate_per_day,
+            compartment_kill_per_day=v.compartment_kill_per_day,
+            systemic_kill_per_day=v.systemic_kill_per_day,
+            horizon_days=v.days_to_one_cell,
+            step_days=0.5,
+        )
+        < 1.0
+    )
+
+
+def test_report_112_names_one_study_and_prices_its_burden():
+    """The blocker is one specified study, with its procedural burden stated both ways."""
+    from canine_onc.escape.l6_combined_arm_audit import the_one_study_that_would_close_it
+
+    study = the_one_study_that_would_close_it()
+    assert "without" in study["design"] and "radiotherapy" in study["design"]
+    assert "alive at the end" in study["design"]
+    assert study["intrathecal_procedures_at_report_108_spacing"] == 31
+    assert study["expected_complications"] == pytest.approx(31 / 112, rel=1e-6)
+    assert "1 in 112" in study["measured_complication_rate"]
+    assert "reconciles neither" in study["the_denominators_differ_and_are_not_reconciled"]
+    assert study["nothing_in_the_programme_substitutes_for_it"] is True
+
+
+def test_report_112_does_not_redefine_the_spacing_constant():
+    """The duplication defect report 111 flagged is not repeated here."""
+    import pathlib as _pathlib
+
+    from canine_onc.escape import l6_combined_arm_audit as m
+    from canine_onc.escape.l6_deliverability import ITC_SPACING_DAYS
+
+    assert m.ITC_SPACING_DAYS is ITC_SPACING_DAYS
+    source = _pathlib.Path(m.__file__).read_text()
+    assert "\nITC_SPACING_DAYS = " not in source
+    assert "\nLYMPHOMA_BAR_PER_DAY" not in source
+
+
+def test_report_112_sub_bar_compartment_arm_is_refused():
+    """A compartment arm at the bar cannot be given a combined verdict."""
+    from canine_onc.escape.l6_combined_arm_audit import CombinedVerdict
+
+    with pytest.raises(ValueError, match="holds nothing"):
+        CombinedVerdict(
+            compartment_kill_per_day=0.090,
+            systemic_kill_per_day=0.250,
+            seeding_rate_per_day=1e-4,
+            days_to_one_cell=None,
+            reservoir_days=158.3,
+        )
+
+
+def test_report_112_changed_no_route_status():
+    """Nine closed, L6 partial, none open, verdict unchanged."""
+    from canine_onc.escape.l6_combined_arm_audit import what_the_combined_audit_moves
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+    moves = what_the_combined_audit_moves()
+    assert moves["routes_whose_status_changes"] == ()
+    assert moves["l6_before"] == moves["l6_after"] == "PARTIAL"
+    assert moves["the_blocker_is_now_provenance_not_magnitude"] is True
+
+
+def test_report_112_module_is_exported():
+    """Every public name reaches the package surface."""
+    from canine_onc import escape
+    from canine_onc.escape import l6_combined_arm_audit as m
+
+    assert [n for n in m.__all__ if n not in escape.__all__] == []

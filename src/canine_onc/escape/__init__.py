@@ -645,6 +645,23 @@ from canine_onc.escape.l6_combination_pivot import (
     the_barrier_is_settled_the_evidence_is_not,
     the_two_modules_disagree_about_one_quantity,
 )
+from canine_onc.escape.l6_combined_arm_audit import (
+    BACKBONE_SYSTEMIC_RATE_PER_DAY,
+    REPORT_107S_RATE_IS_QUALIFIED,
+    THE_TWO_PATHS_WERE_NEVER_CROSSED,
+    WHY_REPORT_106_CANNOT_BOUND_THE_CONFOUND,
+    CombinedVerdict,
+    combined_verdict,
+    itc_plus_backbone_schedule,
+    l6_combined_arm_claim,
+    no_case_reports_cytologic_clearance,
+    sweep_itc_rate_with_backbone,
+    sweep_seeding_with_backbone,
+    the_one_study_that_would_close_it,
+    the_rate_cannot_carry_a_closure,
+    the_ten_days_is_also_a_euthanasia_interval,
+    what_the_combined_audit_moves,
+)
 from canine_onc.escape.l6_deliverability import (
     ITC_SPACING_DAYS,
     MEASURED_CANINE_ANTAGONISM,
@@ -1340,6 +1357,22 @@ from canine_onc.escape.valency_closure import (
 )
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
+    # report 112 -- the ITC+backbone combination, and the rate audit that stops it
+    "BACKBONE_SYSTEMIC_RATE_PER_DAY",
+    "REPORT_107S_RATE_IS_QUALIFIED",
+    "THE_TWO_PATHS_WERE_NEVER_CROSSED",
+    "WHY_REPORT_106_CANNOT_BOUND_THE_CONFOUND",
+    "CombinedVerdict",
+    "combined_verdict",
+    "itc_plus_backbone_schedule",
+    "l6_combined_arm_claim",
+    "no_case_reports_cytologic_clearance",
+    "sweep_itc_rate_with_backbone",
+    "sweep_seeding_with_backbone",
+    "the_one_study_that_would_close_it",
+    "the_rate_cannot_carry_a_closure",
+    "the_ten_days_is_also_a_euthanasia_interval",
+    "what_the_combined_audit_moves",
     # report 111 -- the schedule decided against the reservoir window; 110's rate closure withdrawn
     "ARM_TABLE_NITROSOUREA_ACCESS",
     "REPORT_110S_RATE_CLOSURE_IS_WITHDRAWN",

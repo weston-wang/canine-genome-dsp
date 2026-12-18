@@ -3015,3 +3015,57 @@ the L6 line; the refusal is the result.
 - A check that no analysis takes a bracketed `ARM_TABLE` constant as a point value.
   `audit_route_sweeps` does not currently detect this, and it has now caused two consecutive
   corrections.
+
+## Report 112 — The combination that closes L6, and the rate audit that stops it
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_combined_arm_audit` — runs the intrathecal arm together with the systemic
+backbone for the first time, then audits the rate it depends on.
+
+### The combination
+
+| k_cns | σ | days to <1 cell | ITC procedures |
+|---|---|---|---|
+| 0.5940 | 1e-8 / 1e-6 / **1e-4** | 50.0 / 79.0 / **107.5** | 15 / 23 / **31** |
+| 2.9701 | 1e-8 / 1e-6 / 1e-4 | 37.0 / 66.0 / 94.5 | 11 / 19 / 27 |
+
+Reservoir window: **158.3 days**. Every corner is inside it.
+`sweep_itc_rate_with_backbone` and `sweep_seeding_with_backbone`: both **ROBUSTLY_CLOSED
+2002/2002** — against report 111's steroid route at **1.62%**.
+
+### The three defects in the rate
+
+| # | Defect | Check |
+|---|---|---|
+| 1 | annotated "after ITC **+ CNS RT**"; 5 of 7 dogs had radiotherapy | `the_rate_cannot_carry_a_closure` |
+| 2 | **no tabulated case reports clearance as an endpoint** | `no_case_reports_cytologic_clearance` → True |
+| 3 | window's slow end (10 d) = survival of 3 dogs euthanised for neurological deterioration | `the_ten_days_is_also_a_euthanasia_interval` |
+
+Claim graded **CONTRADICTED**. The input is contradicted by the series that supplies it.
+
+### Explicitly refused
+
+- Bounding the radiotherapy confound with report 106's 0.0030–0.0085/day. That arm is 6 Gy
+  half-body LDR from a trial that *excluded* CNS involvement; the confound is CNS-directed therapy
+  at up to 44 Gy. Borrowing it because it is small would be using a number from the wrong target
+  volume.
+- Asserting that the dogs whose CSF cleared are the dogs euthanised at ten days. Not recoverable
+  from the review; the coincidence is reported, the identity is not claimed.
+
+### Correction to report 107
+
+Its arithmetic stands in full — triangular-system result, exact integrator, threshold systemic rate
+— and `cns_nadir_cells` is what report 112 integrates with, pinned by test. Qualified: the
+provenance of the compartment rate, graded as derived from measurement without auditing the
+measurement's endpoint.
+
+### Still owed
+
+- **Serial CSF cytology through a multi-dose canine intrathecal schedule, without concurrent CNS
+  radiotherapy, in dogs alive at the end of the window.** This is now the single binding blocker on
+  L6, and nothing in the programme substitutes for it.
+- A general detector for bracketed constants used as point values, and for module constants never
+  exported. Both defects were hit again while writing this report.

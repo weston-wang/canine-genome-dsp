@@ -329,6 +329,31 @@
           "37756055"
         ],
         "tests": 11
+      },
+      {
+        "id": "CP-087",
+        "title": "A complete L6 combination that closes 100% of the swept space, on a rate whose provenance is contradicted",
+        "report": "reports/112_the_combination_that_closes_l6_and_the_rate_audit_that_stops_it.md",
+        "module": "canine_onc.escape.l6_combined_arm_audit",
+        "claim_level": "computationally_predicted",
+        "route_status_change": "none -- lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN, NOT DURABLE",
+        "finding": "Reports 107-111 worked L6 down two paths and never crossed them. Run together -- intrathecal cytarabine/methotrexate on the compartment at 0.5940-2.9701/day, the nitrosourea-and-steroid backbone on the reservoir at 0.250/day -- the compartment clears in 37-108 days against the reservoir's own 158.3, inside the window at EVERY corner including the slowest intrathecal rate crossed with the top of the declared seeding sweep. Both sweeps return ROBUSTLY_CLOSED 2002/2002, against report 111's steroid route at 1.62% of its joint space. This is the first complete, schedule-compatible L6 combination in the programme. It is not a closure, because the compartment rate's sole source -- CYTOLOGIC_CLEARANCE_DAYS = (2.0, 10.0) -- is annotated in its own source as the clearance window after ITC PLUS CNS radiotherapy (5 of 7 dogs), is not an endpoint reported by any of the 5 tabulated cases (they report survival, time to neurological relapse, and 'no response reported'), and has a slow end of 10 days equal to the survival of three dogs euthanised for neurological deterioration or systemic toxicity. L6 remains PARTIAL, blocked on provenance rather than magnitude for the first time.",
+        "grade": "CONTRADICTED",
+        "why_contradicted": "the input the closure depends on is contradicted by the series that supplies it. Grade.CONTRADICTED does not close, structurally.",
+        "corrections": [
+          "report 107's compartment rate is QUALIFIED on provenance: it was called 'the largest rate in the program' and carried forward without flagging that its radiotherapy confound cannot be bounded by anything in this repository, or that its slow end coincides with a euthanasia interval in the same series. Report 107's arithmetic is untouched -- triangular-system result, exact integrator and threshold systemic rate all stand, and cns_nadir_cells is what report 112 integrates with, pinned by test.",
+          "ITC_SPACING_DAYS was defined in l6_deliverability (report 108) and never added to __all__; fixed here. Found by lint when this module briefly redefined it -- the exact defect class report 111 recorded as undetected."
+        ],
+        "refused": [
+          "bounding the radiotherapy confound with report 106's 0.0030-0.0085/day increment. That arm prices 6 Gy half-body LDR from a trial that EXCLUDED CNS involvement, against a confound of CNS-directed therapy at up to 44 Gy. Borrowing it because it is small would be using a number from the wrong target volume.",
+          "asserting that the dogs whose CSF cleared are the dogs euthanised at ten days. Not recoverable from the review; the coincidence is reported, the identity is not claimed."
+        ],
+        "falsified_by": "serial CSF cytology through a multi-dose canine intrathecal schedule, without concurrent CNS radiotherapy, with the dogs alive at the end of the window. Every quantity the combination needs is in that one study and nothing in the programme substitutes for it. An unconfounded rate at or above 0.5940/day closes the compartment arm; materially below it, the combination fails on schedule as report 111's steroid route does.",
+        "deliverability": "31 intrathecal procedures over 107.5 days at report 108's 3.5-day spacing, 0.277 expected complications at a measured canine 1-in-112 rate, against one tentorial herniation death among the six reviewed CNS-lymphoma cases. Denominators differ and are not reconciled; both reported.",
+        "evidence_pmids": [
+          "37732143"
+        ],
+        "tests": 12
       }
     ],
     "proposed": [

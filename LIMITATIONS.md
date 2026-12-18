@@ -2587,3 +2587,52 @@ nitrosourea, `0.400` for prednisolone) carry provenance comments describing them
 derived brackets, and both were used as point values by analyses that swept everything else.
 `audit_route_sweeps` pins route-decision sweeps but does not check whether an analysis has taken a
 bracketed constant as a point. That gap is recorded and unpaid.
+
+## Report 112 — A complete L6 combination, blocked on provenance rather than magnitude
+
+**What was found.** Reports 107–111 worked L6 down two paths and never crossed them: report 107
+priced the intrathecal arm, found it refed from the reservoir, recorded the route as "not an
+independent route" and moved on (having already derived the threshold systemic rate
+`k_sys* = 0.1046–0.1438/day` that the backbone's 0.250/day clears); reports 109–111 went down the
+steroid path. Run together — intrathecal on the compartment, nitrosourea-and-steroid backbone on
+the reservoir — the compartment clears in **37–108 days against the reservoir's own 158.3**, inside
+the window at every corner including the slowest intrathecal rate crossed with the top of the
+declared seeding sweep. Both sweeps return ROBUSTLY_CLOSED (2002/2002), against report 111's
+steroid route at 1.62% of its joint space.
+
+**Why it is still not a closure.** `CYTOLOGIC_CLEARANCE_DAYS = (2.0, 10.0)` is the sole source of
+the compartment rate, and auditing it against the series the same module tabulates finds three
+defects: (1) the constant's own annotation reads "after ITC **+ CNS RT**" and 5 of the 7 dogs
+carry `had_radiotherapy = True`; (2) **no tabulated case reports clearance as an endpoint** — they
+report survival, time to neurological relapse, and "no response reported"; (3) the window's slow
+end of 10 days equals the survival of **three dogs euthanised for neurological deterioration or
+systemic toxicity**. A clearance measured at the moment of euthanasia would describe a compartment
+emptying because its host was dying, which is not a therapeutic rate. The claim is graded
+CONTRADICTED, which does not close.
+
+**Report 106 cannot bound the confound.** Its 0.0030–0.0085/day increment would bound it at ~1.4%
+of the observed rate, but it prices 6 Gy half-body LDR from a trial that *excluded* CNS
+involvement, against a confound of CNS-directed therapy at up to 44 Gy. Using it because it
+happens to be small would be borrowing a number from the wrong target volume. Nothing in this
+repository bounds it.
+
+**Correction owed to report 107.** It called the bracket "the largest rate in the program" and
+carried it forward without flagging either defect. Its arithmetic is untouched — the
+triangular-system result, the exact integrator and the threshold systemic rate all stand, and
+`cns_nadir_cells` is what report 112 integrates with, pinned by test. What is qualified is the
+provenance of the one input, graded as derived from measurement without auditing the measurement's
+endpoint.
+
+**What would close it.** One study: serial CSF cytology through a multi-dose canine intrathecal
+schedule, without concurrent CNS radiotherapy, with the dogs alive at the end of the window. Every
+quantity the combination needs is in it; nothing in the programme substitutes for it. Procedural
+burden at the worst corner is 31 intrathecal procedures over 107.5 days, 0.277 expected
+complications at a measured 1-in-112 canine rate — against one tentorial herniation death among the
+six reviewed CNS-lymphoma cases. The denominators differ and are not reconciled.
+
+**The audit gap report 111 flagged is now evidenced twice over.** `audit_route_sweeps` does not
+detect an analysis taking a bracketed constant as a point value, and it also does not detect a
+constant defined in one module and never exported. Writing report 112 briefly redefined
+`ITC_SPACING_DAYS`, which lint caught — and that caught, in turn, that report 108 had defined the
+constant without ever adding it to `__all__`. Both are now fixed; the general detector is still
+unpaid.
