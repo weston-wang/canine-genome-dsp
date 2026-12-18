@@ -1624,3 +1624,51 @@ is the one route the lens found nothing new in.
 
 Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10)
 / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 072 — exhaustive combination search over the arm table
+
+**Module:** `canine_onc.escape.combination_closure_search`. **Ledger effect: none.**
+3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT DURABLE.
+
+First enumeration of `program_simulation`'s arm subsets. Three arms priced in earlier
+reports but never added to `ARM_TABLE` are added here as `NEW_ARMS`: the canine-measured
+oncolytic (0.0255/day, PMID 36600663, rate measured intracranially in canine high-grade
+glioma), radiation's mitotic-catastrophe share only (0.0096/day — report 060 established
+radiation apoptosis is p53-dependent, so only the LQ beta component survives the TP53-null
+escapee), and the NK effector as a parametric constructor (`nk_arm_at_persistence`) rather
+than a table entry, because its persistence is unmeasured.
+
+| finding | value |
+|---|---|
+| subsets enumerated | 511 (all non-empty subsets of nine arms) |
+| subsets that eradicate | **0** |
+| seven-arm residual | 182.329 cells (99.357% in CNS) |
+| nine-arm residual | 8.0518 cells (99.350% in CNS) |
+| delivered-rate pivot | **0.00799478/day** into the CNS adherent compartment |
+| invariance of that pivot | relative spread 0.0 across five trait profiles |
+| MOMP-dependence penalty | exactly 2.0 (= 1 / `momp_retention`); exactly 4.0 at 0.25 |
+| oncolytic adherent-retention pivot | **0.81850** (assumed 0.50) |
+| joint MC, nine arms | 0.48595 eradicating, PARAMETER_SENSITIVE |
+| joint MC, + NK @ 0.141/day | 0.91920 eradicating, PARAMETER_SENSITIVE |
+| best conditioned cell | 0.99975, PARAMETER_SENSITIVE |
+| dominant blocking quantity | `cns_seeding_fraction` (failure median 9.03× overall) |
+
+Two things the search established that the route audits had not:
+
+1. **The combination question has a definite negative answer, and the obstruction is not
+   an arm.** Adding every priced arm, including a full-strength antigen-independent
+   CNS-competent effector, leaves 8% of the joint parameter space un-eradicated, and the
+   quantity that separates those draws is the CNS-seeded share of the starting burden —
+   a staging variable no therapy can change.
+2. **Unanimity at n = 2000 is not closure.** The tightest conditioned cell is unanimous at
+   the draw count `escape.robustness.sweep` uses as its convention, and that unanimity
+   dissolves at 20,000 draws (0.99995). The rule-of-three bound at n = 2000 is 1.5 × 10⁻³,
+   thirty times looser than the cell's measured failure rate. `the_obstruction_is_cns_seeding`
+   re-draws any unanimous cell at `RESOLUTION_MULTIPLE = 10×`; `escape.robustness` does not.
+
+The falsifiable target: the oncolytic's adhesion-versus-suspension cytotoxicity ratio on
+canine B-lymphoma cells. Above 0.8185 the designed program eradicates in this model at
+default parameters; below it the CNS adherent state persists.
+
+Also fixed here: six names were in `canine_onc.escape.__all__` without being imported, so
+`from canine_onc.escape import *` raised. Pre-existing at HEAD; pinned by a test.

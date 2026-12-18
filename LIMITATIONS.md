@@ -1123,3 +1123,42 @@ against.
 
 Detection is syntactic: a route hard-coding `0.099` or `1.1 *` would read as unguarded.
 None currently does. The audit covers the ten lymphoma decision functions only.
+
+## Report 072 — the combination search is exhaustive over arms, not over parameters
+
+`canine_onc.escape.combination_closure_search` enumerates every non-empty subset of the
+nine priced arms (511 subsets) through the 64-state simulator. **None eradicates** at
+default parameters; the nine-arm program leaves 8.0518 cells, 99.35% of them behind the
+blood-brain barrier. The search then collapses to one invariant scalar — an added arm
+must deliver **0.00799478/day** into the CNS adherent compartment, doubled if its killing
+is apoptosis-gated — and the canine-measured oncolytic supplies it alone if its adherent
+retention is ≥ 0.81850 rather than the assumed 0.50.
+
+Limits of that result:
+
+- **Bliss independence across arms.** The simulator sums kill rates Bliss-independently.
+  It assumes no antagonism and no pharmacokinetic interaction between arms; real
+  combination pharmacology can be sub-additive, which would raise every pivot here.
+- **Trait retentions are scalars, not exposure functions.** `quiescent_retention`,
+  `adherent_retention` and `cns_access` are fixed per arm rather than derived from dose,
+  schedule or penetration kinetics. `cns_kinetics` has a derived penetration bracket that
+  is still not wired into the simulator.
+- **The eradication criterion is a convention.** "Fewer than one cell in each of the 64
+  states" is a modelling threshold, not a clinical endpoint, and it is read at a single
+  180-day horizon.
+- **Under joint parameter uncertainty nothing closes.** 20,000 draws over the nine
+  unmeasured quantities: nine arms eradicate in 0.48595 of draws; adding a full-strength
+  antigen-independent CNS-competent effector reaches 0.91920; narrowing both CNS seeding
+  and resistant fraction reaches 0.99975. All PARAMETER_SENSITIVE. The blocking quantity
+  is `cns_seeding_fraction`, an initial condition set by stage at presentation — not
+  something any combination can move.
+- **Unanimity at the repository's own draw count is not decisive.** The tightest
+  conditioned cell is unanimous at n = 2000, the convention `escape.robustness.sweep`
+  uses everywhere, and that unanimity dissolves at 20,000 draws (0.99995). By the rule of
+  three, unanimity at n only bounds the failure rate at 3/n. `the_obstruction_is_cns_seeding`
+  now re-draws any unanimous cell at 10× before the claim stands; `escape.robustness`
+  itself still does not.
+- **No route status changed, and none should have.** Simulator output is not evidence
+  meeting the closure bar. The oncolytic rate is a cross-disease transfer (canine
+  high-grade glioma, PMID 36600663), its retentions are swept rather than measured, and
+  five arms in any near-eradicating subset rest on ceilings.

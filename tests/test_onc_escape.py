@@ -7350,3 +7350,195 @@ def test_guard_audit_does_not_claim_the_eight_are_wrong() -> None:
     assert "assumed 10%" in claim
     assert "undocumented" in claim
     assert "state the guard policy per route" in a["recommendation"]
+
+
+# ---------------------------------------------------------------------------
+# Report 072: the exhaustive combination search
+# ---------------------------------------------------------------------------
+
+
+def test_no_subset_of_the_nine_priced_arms_eradicates() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        EXTENDED_ARM_TABLE,
+        exhaustive_subset_search,
+    )
+
+    outcomes = exhaustive_subset_search()
+    assert len(outcomes) == 2 ** len(EXTENDED_ARM_TABLE) - 1 == 511
+    assert sum(1 for o in outcomes if o.eradicated) == 0
+    nine = next(o for o in outcomes if len(o.arms) == len(EXTENDED_ARM_TABLE))
+    assert 8.0 < nine.total_residual < 8.1
+
+
+def test_the_residual_is_overwhelmingly_in_the_cns() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        the_residual_is_a_cns_delivery_problem,
+    )
+
+    r = the_residual_is_a_cns_delivery_problem()
+    assert not r["eradicated"]
+    # Not every survivor STATE is in the CNS -- the claim is about mass, and the
+    # distinction is why the key exists. An earlier draft of the prose said "every".
+    assert not r["every_survivor_is_in_the_cns"]
+    assert r["cns_share_of_residual_mass"] > 0.99
+    assert r["dominant_state"].startswith("CNS:")
+
+
+def test_the_pivot_is_invariant_in_the_delivered_rate() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        DELIVERED_RATE_PIVOT_PER_DAY,
+        MOMP_DEPENDENCE_PENALTY,
+        the_pivot_is_a_compartment_rate_not_an_arm,
+    )
+
+    d = the_pivot_is_a_compartment_rate_not_an_arm()
+    assert d["invariant_in_delivered_rate"]
+    full = [r for r in d["rows"] if r["quiescent_retention"] == 1.0 and not r["momp_dependent"]]
+    assert len(full) >= 5
+    for row in full:
+        assert row["delivered_pivot_per_day"] == pytest.approx(
+            DELIVERED_RATE_PIVOT_PER_DAY, rel=1e-9
+        )
+        # The nominal rate differs across rows; only the product is fixed.
+        assert row["nominal_pivot_per_day"] >= DELIVERED_RATE_PIVOT_PER_DAY
+    assert {r["nominal_pivot_per_day"] for r in full} != {DELIVERED_RATE_PIVOT_PER_DAY}
+    assert d["momp_penalty"] == pytest.approx(MOMP_DEPENDENCE_PENALTY, rel=1e-9)
+
+
+def test_the_momp_penalty_is_the_reciprocal_of_momp_retention() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        MOMP_DEPENDENCE_PENALTY,
+        delivered_rate_pivot,
+    )
+
+    # The default momp_retention is 0.50, so an apoptosis-gated arm keeps half its
+    # rate against the BCL-2-high escapee and must be exactly twice as strong.
+    assert MOMP_DEPENDENCE_PENALTY == pytest.approx(1.0 / 0.50)
+    bare = delivered_rate_pivot()
+    gated = delivered_rate_pivot(momp_dependent=True)
+    assert bare is not None and gated is not None
+    assert gated / bare == pytest.approx(2.0, rel=1e-9)
+    # At a different retention the penalty moves with it, which is what makes it a
+    # model consequence rather than a coincidence of the default.
+    gated_quarter = delivered_rate_pivot(momp_dependent=True, momp_retention=0.25)
+    bare_quarter = delivered_rate_pivot(momp_retention=0.25)
+    assert gated_quarter is not None and bare_quarter is not None
+    assert gated_quarter / bare_quarter == pytest.approx(4.0, rel=1e-6)
+
+
+def test_the_measured_oncolytic_can_supply_the_increment_alone() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        ONCOLYTIC_ADHERENT_RETENTION_PIVOT,
+        the_measured_arm_can_supply_it_alone,
+    )
+
+    d = the_measured_arm_can_supply_it_alone()
+    assert d["pivot_is_reachable"]
+    assert d["assumed_adherent_retention"] == 0.50
+    assert d["pivot_adherent_retention"] == pytest.approx(
+        ONCOLYTIC_ADHERENT_RETENTION_PIVOT, rel=1e-9
+    )
+    # Strictly above the generic probe's requirement, because the oncolytic is coded
+    # at 0.30 quiescent retention rather than 1.00.
+    assert 0.80 < d["pivot_adherent_retention"] < 0.83
+
+
+def test_the_joint_monte_carlo_is_never_unanimous() -> None:
+    from canine_onc.escape.combination_closure_search import joint_program_monte_carlo
+
+    base = joint_program_monte_carlo(draws=400, seed=0)
+    assert base["verdict"] == "PARAMETER_SENSITIVE"
+    assert not base["is_decisive"]
+    assert 0.40 < base["eradicating_fraction"] < 0.60
+    # A full-strength antigen-independent CNS-competent effector raises the closing
+    # fraction a long way and still does not decide it.
+    strong = joint_program_monte_carlo(nk_kill_per_day=0.141, draws=400, seed=0)
+    assert strong["eradicating_fraction"] > base["eradicating_fraction"]
+    assert strong["verdict"] == "PARAMETER_SENSITIVE"
+
+
+def test_the_monte_carlo_is_monotone_in_the_added_rate() -> None:
+    from canine_onc.escape.combination_closure_search import joint_program_monte_carlo
+
+    fractions = [
+        joint_program_monte_carlo(nk_kill_per_day=k, draws=300, seed=7)["eradicating_fraction"]
+        for k in (0.010, 0.025, 0.050, 0.141)
+    ]
+    assert fractions == sorted(fractions)
+    assert fractions[0] < fractions[-1]
+
+
+def test_the_blocking_quantity_is_an_initial_condition_not_an_arm() -> None:
+    from canine_onc.escape.combination_closure_search import the_obstruction_is_cns_seeding
+
+    d = the_obstruction_is_cns_seeding(draws=400)
+    assert d["dominant_parameter"] == "cns_seeding_fraction"
+    top = d["separation_ranked"][0]
+    assert top["parameter"] == "cns_seeding_fraction"
+    assert top["median_among_failures"] > top["median_overall"]
+    assert not d["any_conditioning_reaches_unanimity"]
+
+
+def test_unanimity_at_the_repos_own_draw_count_does_not_survive_resolution() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        RESOLUTION_MULTIPLE,
+        the_obstruction_is_cns_seeding,
+    )
+
+    # The tightest conditioned cell comes back unanimous at a few hundred draws and at
+    # 2000 -- the n that escape.robustness.sweep uses as its convention everywhere else
+    # in this repository -- and that unanimity dissolves when it is re-drawn. The
+    # finding is about the convention, not only about this cell.
+    d = the_obstruction_is_cns_seeding(draws=300)
+    first_pass_only = d["unanimity_at_first_pass_only"]
+    assert first_pass_only, "expected the tightest cell to be unanimous at 300 draws"
+    for label in first_pass_only:
+        recheck = d["resolution_rechecks"][label]
+        assert recheck["draws_at_recheck"] == recheck["draws_at_first_pass"] * RESOLUTION_MULTIPLE
+        assert not recheck["unanimity_survived"]
+        assert recheck["verdict_at_recheck"] == "PARAMETER_SENSITIVE"
+        # The rule-of-three bound at the first pass is far looser than the failure
+        # rate the recheck measures, which is why the first pass carried no information.
+        measured_failure = 1.0 - recheck["eradicating_fraction_at_recheck"]
+        assert recheck["rule_of_three_upper_bound_at_first_pass"] > measured_failure
+    assert not d["any_conditioning_reaches_unanimity"]
+
+
+def test_the_search_changes_no_route_status() -> None:
+    from canine_onc.escape.combination_closure_search import why_no_combination_closes_a_route
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    before = program_closure_summary()
+    w = why_no_combination_closes_a_route(draws=200)
+    after = program_closure_summary()
+    assert w["subsets_that_eradicate"] == 0
+    assert not w["reaches_unanimity"]
+    assert w["what_this_changes_in_the_ledger"] == "nothing; no route status changes"
+    assert len(w["three_findings"]) == 3
+    assert (before["open"], before["partial"], before["closed"]) == (
+        after["open"],
+        after["partial"],
+        after["closed"],
+    )
+
+
+def test_the_probe_arm_is_not_offered_as_a_therapy() -> None:
+    import inspect
+
+    from canine_onc.escape import combination_closure_search as mod
+
+    source = inspect.getsource(mod)
+    assert '"pivot probe"' in source
+    assert "carries no evidence and names no agent" in source
+    # The probe must never appear in the arm table that other modules consume.
+    assert all(arm.name != "pivot probe" for arm in mod.EXTENDED_ARM_TABLE)
+
+
+def test_the_package_all_resolves() -> None:
+    import canine_onc.escape as pkg
+
+    # Six names sat in __all__ without being imported before report 072, so
+    # ``from canine_onc.escape import *`` raised. Pin that it resolves.
+    unresolved = [name for name in pkg.__all__ if not hasattr(pkg, name)]
+    assert unresolved == []
+    assert len(pkg.__all__) == len(set(pkg.__all__))
