@@ -14469,3 +14469,190 @@ def test_report_117_does_not_redefine_the_bar() -> None:
     src = Path("src/canine_onc/escape/l6_csf_clearance_identity.py").read_text()
     assert "LYMPHOMA_BAR_PER_DAY = " not in src
     assert "from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY" in src
+
+
+# ---------------------------------------------------------------------------
+# Report 118: CNS-directed radiotherapy refused as L6's closing arm, on
+# measured outcome. A negative result, and the claim is CONTRADICTED by design.
+# ---------------------------------------------------------------------------
+
+
+def test_report_118_inverted_alpha_range_is_read_from_its_source() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import inverted_alpha_range_per_gy
+    from canine_onc.escape.radiotherapy_arm import effective_alpha_bracket
+
+    lo, hi = inverted_alpha_range_per_gy()
+    assert lo < hi
+    # Must match radiotherapy_arm's own uncensored inversions, not a hard-coded docstring value.
+    expected = [
+        float(e["alpha_eff_per_gy"])
+        for e in effective_alpha_bracket()["per_endpoint"].values()
+        if not e["is_a_lower_bound"]
+    ]
+    assert (lo, hi) == (min(expected), max(expected))
+    assert lo == pytest.approx(0.233, abs=5e-3)
+
+
+def test_report_118_whole_inverted_range_predicts_eradication() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import (
+        RTOG_LOCAL_CONTROL,
+        alpha_that_exactly_eradicates,
+        inverted_alpha_range_per_gy,
+        the_model_predicts_eradication_across_the_inverted_range,
+    )
+
+    out = the_model_predicts_eradication_across_the_inverted_range()
+    assert out["burden_logs"] == pytest.approx(7.0)
+    assert out["all_predict_eradication"] is True
+    assert out["the_whole_inverted_range_lies_above_the_threshold"] is True
+    assert alpha_that_exactly_eradicates() == pytest.approx(0.2239, abs=5e-4)
+    assert alpha_that_exactly_eradicates() < inverted_alpha_range_per_gy()[0]
+    assert RTOG_LOCAL_CONTROL == 0.39
+
+
+def test_report_118_fractionated_course_uses_dose_per_fraction() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import FractionatedCourse
+
+    course = FractionatedCourse(total_dose_gy=60.0, fraction_gy=2.0, alpha_per_gy=0.233)
+    assert course.n_fractions == pytest.approx(30.0)
+    # n * (alpha*d + beta*d^2) with beta = alpha/10
+    assert course.effect_nats == pytest.approx(30 * (0.233 * 2 + 0.0233 * 4), rel=1e-12)
+    assert course.depth_logs == pytest.approx(7.29, abs=5e-3)
+    assert course.eradicates_the_compartment is True
+    # The same total dose in one fraction is far more effective: fractionation sparing is real
+    # and is exactly why the dose-per-fraction form, not total dose, must be used.
+    single = FractionatedCourse(total_dose_gy=60.0, fraction_gy=60.0, alpha_per_gy=0.233)
+    assert single.effect_nats == pytest.approx(0.233 * 60 + 0.0233 * 3600, rel=1e-12)
+    assert single.effect_nats / course.effect_nats == pytest.approx(5.83, abs=0.02)
+
+
+def test_report_118_course_guards() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import FractionatedCourse
+
+    with pytest.raises(ValueError, match="must be positive"):
+        FractionatedCourse(total_dose_gy=0.0, fraction_gy=2.0, alpha_per_gy=0.233)
+    with pytest.raises(ValueError, match="cannot exceed"):
+        FractionatedCourse(total_dose_gy=2.0, fraction_gy=60.0, alpha_per_gy=0.233)
+
+
+def test_report_118_failure_is_in_field_not_delivery() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import (
+        RTOG_IN_FIELD_RECURRENCE_SHARE,
+        the_failure_is_not_delivery,
+    )
+
+    out = the_failure_is_not_delivery()
+    assert RTOG_IN_FIELD_RECURRENCE_SHARE == 0.79
+    for mechanism in ("delivery", "penetration", "target", "cycle_gating"):
+        assert "excluded" in out[mechanism]
+    assert "L7" in out["remains"]
+
+
+def test_report_118_same_histology_outside_the_cns_is_the_control() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import (
+        NON_CNS_DLCL_LOCAL_CONTROL,
+        the_same_histology_outside_the_cns,
+    )
+
+    out = the_same_histology_outside_the_cns()
+    assert NON_CNS_DLCL_LOCAL_CONTROL == (0.75, 0.90)
+    # The compartment, not the histology, is the variable.
+    assert out["ratio_against_the_midpoint"] == pytest.approx(2.115, abs=5e-3)
+    assert "compartment" in out["reading"]
+
+
+def test_report_118_no_classic_dose_response_refuses_the_lq_form() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import (
+        PCNSL_THRESHOLD_DOSE_MEDIAN_GY,
+        PCNSL_THRESHOLD_DOSE_RANGE_GY,
+        there_is_no_classic_dose_response,
+    )
+
+    text = there_is_no_classic_dose_response()
+    assert "threshold is not a gradient" in text
+    assert "independently of any" in text
+    assert PCNSL_THRESHOLD_DOSE_RANGE_GY == (30.0, 50.0)
+    assert PCNSL_THRESHOLD_DOSE_MEDIAN_GY == 40.0
+
+
+def test_report_118_declares_the_single_fraction_transport() -> None:
+    from pathlib import Path
+
+    src = Path("src/canine_onc/escape/l6_radiotherapy_refusal.py").read_text()
+    assert "single 6 Gy fraction" in src
+    assert "exactly that misuse" in src
+    res_mod = __import__(
+        "canine_onc.escape.l6_radiotherapy_refusal", fromlist=["x"]
+    )
+    probe = res_mod.sweep_alpha_against_the_measured_control()
+    assert any("single 6 Gy fraction" in c for c in probe.contingent_on)
+
+
+def test_report_118_claim_is_contradicted_and_not_an_open_gap() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_radiotherapy_refusal import radiotherapy_refusal_claim
+
+    claim = radiotherapy_refusal_claim()
+    assert claim.provenance.grade is Grade.CONTRADICTED
+    assert claim.provenance.grade.closes is False
+    # A refusal closes off an avenue; it does not itself create an open gap.
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+    assert "NEGATIVE result" in claim.provenance.transfer_direction
+    assert "L7" in claim.statement
+    assert len(claim.provenance.stipulated_inputs) == 2
+
+
+def test_report_118_does_not_refuse_radiotherapy_as_a_modality() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import (
+        RADIOTHERAPY_IS_NOT_REFUSED_AS_A_MODALITY,
+        REDUCED_WBRT_GY,
+        REDUCED_WBRT_TWO_YEAR_OS,
+    )
+
+    assert REDUCED_WBRT_GY == 23.4
+    assert REDUCED_WBRT_TWO_YEAR_OS == 0.67
+    assert "CONSOLIDATION" in RADIOTHERAPY_IS_NOT_REFUSED_AS_A_MODALITY
+    assert "does nothing" in RADIOTHERAPY_IS_NOT_REFUSED_AS_A_MODALITY
+
+
+def test_report_118_corroborates_report_117s_systemic_arm() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import (
+        MATRIX_COHORT_N,
+        MATRIX_CR_WITH_THIOTEPA,
+        MATRIX_CR_WITHOUT_THIOTEPA,
+        THE_SAME_SEARCH_CORROBORATED_REPORT_117S_ARM,
+    )
+
+    assert MATRIX_CR_WITHOUT_THIOTEPA == 0.23
+    assert MATRIX_CR_WITH_THIOTEPA == 0.49
+    assert MATRIX_COHORT_N == 227
+    # It must state that this does NOT move report 117's deciding sweep.
+    assert "not a canine kill rate" in THE_SAME_SEARCH_CORROBORATED_REPORT_117S_ARM
+    assert "untouched" in THE_SAME_SEARCH_CORROBORATED_REPORT_117S_ARM
+
+
+def test_report_118_explains_the_canine_deaths_and_keeps_the_verdict() -> None:
+    from canine_onc.escape.l6_radiotherapy_refusal import (
+        CANINE_RT_EARLY_DEATHS,
+        THE_REPOSITORY_PRICED_THE_WRONG_RADIOTHERAPY,
+        what_the_refusal_moves,
+    )
+
+    assert CANINE_RT_EARLY_DEATHS == (3, 5)
+    assert "HALF-BODY" in THE_REPOSITORY_PRICED_THE_WRONG_RADIOTHERAPY
+    moved = what_the_refusal_moves()
+    assert "39%" in moved["refused"]
+    assert "L7 surfacing inside L6" in moved["relocated"]
+    assert "NOT DURABLE" in moved["unchanged"]
+
+
+def test_report_118_does_not_redefine_the_bar() -> None:
+    from pathlib import Path
+
+    from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l6_radiotherapy_refusal import the_bar_is_unchanged_by_this_report
+
+    src = Path("src/canine_onc/escape/l6_radiotherapy_refusal.py").read_text()
+    assert "LYMPHOMA_BAR_PER_DAY = " not in src
+    assert the_bar_is_unchanged_by_this_report() == LYMPHOMA_BAR_PER_DAY

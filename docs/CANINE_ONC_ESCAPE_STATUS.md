@@ -3286,3 +3286,44 @@ systemic alkylators. Better posed, cheaper to settle, still open.
 
 **Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
 the count stays at 13. Both stipulated inputs are declared in `stipulated_inputs`.
+
+## Report 118 — radiotherapy is refused by measurement, not by missing data
+
+**The omission.** Report 112 convicted the clearance bracket because five of six canine cases
+carried CNS radiotherapy; the repository then left radiotherapy as a confound and never priced it as
+an arm, despite its being barrier-independent by physics and received by the two longest-surviving
+dogs (286 d with 44 Gy, 84 d with six fractions). `radiotherapy_arm` prices low-dose-rate
+**half-body** RT at 6 Gy and rightly refuses it for L6 — a sound conclusion about a different
+modality. There is no canine CNS-lymphoma radiotherapy literature at all.
+
+**The refusal.** PMID 10563430: at 40 Gy plus a 20 Gy boost the RTOG measured local control of
+**39%** with **79% of recurrences inside the 60 Gy region**, against **75-90%** for the same
+histology outside the CNS at a lower dose — hold histology fixed, change only the compartment, and
+2.1x of the control disappears. The source also states the disease has **no classic dose response**
+but a threshold (30 to >50 Gy), which refuses the linear-quadratic form on its own terms.
+
+**The model is falsified by this repository's own numbers.** The alpha reproducing exactly the
+7.00-log compartment burden at 60 Gy in 2 Gy fractions is **0.2239/Gy**, which lies *below*
+`radiotherapy_arm`'s whole inverted range (0.233-0.288): every value in it predicts eradication,
+giving 7.29-9.00 logs. Measured, 39%. The range is read from `effective_alpha_bracket()` rather than
+hard-coded from that module's prose, where it is stated in a docstring and exported as no constant.
+
+**What the failure is.** Delivery is excluded (recurrences in-field), penetration and target by
+physics, cycle-gating by interphase apoptosis. What remains is a resistant subpopulation inside a
+fully dosed volume — **L7 surfacing inside L6**, a coupling the ten-cell conjunction cannot express
+(report 104's recorded cost). This also supplies the account report 112 lacked for the three
+irradiated dogs euthanised within ten days.
+
+**Not refused:** consolidative radiotherapy. PMID 17947720 reports 23.4 Gy after chemotherapy-induced
+CR with 2-year OS 67%. Consolidating a remission something else induced is a different claim.
+
+**Corroborated:** report 117's systemic thiotepa arm. PMID 27132696 (IELSG32/MATRix, n=227,
+randomised) raised complete remission from 23% to 49% by adding systemic thiotepa (HR 0.46) — the
+right compartment, contribution isolated by randomisation. A human CR proportion, not a canine kill
+rate, so report 117's deciding sweep is untouched.
+
+**Claim grade.** CONTRADICTED and non-load-bearing: a refusal closes an avenue, it does not create
+an open gap.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13.

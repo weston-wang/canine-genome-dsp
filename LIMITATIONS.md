@@ -2760,3 +2760,28 @@ unpaid.
   PARAMETER_SENSITIVE.
 - **The glucocorticoid access 0.400 still carries no derivation**, as `l6_glucocorticoid_access`
   records. It is carried, not repaired.
+
+## Report 118 — CNS-directed radiotherapy refused (L6/L7, lymphoma)
+
+- **The RTOG figures are quoted through a review** (PMID 10563430), not read from the primary trial
+  report. The 39% local control, the 79% in-field recurrence share and the 11.6-month median
+  survival all inherit that.
+- **Local control is a population statistic over an unmeasured burden distribution.** What is
+  falsified is the linear-quadratic model's prediction of near-universal control at 60 Gy, not a
+  point estimate for any dog's compartment.
+- **The alpha is transported from a single 6 Gy fraction into a thirty-fraction course**, which is
+  exactly the misuse `radiotherapy_arm` warns against. The conclusion does not rest on it — it holds
+  for any alpha at or above 0.2239/Gy — but the transport is in the module and is declared.
+- **The 1e7 compartment burden is this program's own partition** and is measured in no dog. A larger
+  burden would make the overprediction smaller, though not reverse its direction.
+- **No canine CNS-lymphoma radiotherapy series exists at all**, so nothing on the canine side checks
+  this transfer. It is admitted only because it runs in the negative direction.
+- **The L7-inside-L6 attribution is an elimination, not a measurement.** Delivery, penetration,
+  target and cycle-gating are each excluded on separate grounds and a resistant subpopulation is
+  what remains. No clonal analysis of an irradiated CNS lymphoma is cited here, and the ten-cell
+  conjunction cannot express the coupling in any case.
+- **Consolidative radiotherapy is not refused.** PMID 17947720's 23.4 Gy after chemotherapy-induced
+  complete remission is a different claim from closing the compartment, and this report does not
+  price it.
+- **The MATRix corroboration is a human complete-remission proportion, not a canine kill rate.** It
+  does not move report 117's deciding sweep and must not be read as having done so.
