@@ -4053,3 +4053,80 @@ def test_the_persister_candidate_is_the_non_division_gated_arm():
     # And it must say why the licensed backbone cannot serve: rabacfosadine prefers
     # high-proliferation-index cells, so it is disqualified on this route by design.
     assert "19417014" in l5.candidate_mechanism
+
+
+# ---------------------------------------------------------------------------
+# Report 039: cyclical MRD-guided interception -- scheduling vs potency
+# ---------------------------------------------------------------------------
+
+
+def test_a_sub_bar_program_gains_no_depth_from_any_schedule():
+    """Result 1: with k < g every on/off cycle ADDS log-burden, at every duty cycle."""
+    from canine_onc.escape.cyclical_interception import (
+        cycle_log_change,
+        cycles_accumulate_depth,
+    )
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY
+
+    sub_bar = LYMPHOMA_BAR_PER_DAY * 0.9
+    for on in (7.0, 70.0, 300.0):
+        for off in (0.0, 42.0, 168.0):
+            assert cycle_log_change(sub_bar, on, off) > 0.0
+            assert cycles_accumulate_depth(sub_bar, on, off) is False
+
+
+def test_mrd_lead_time_converts_to_a_derived_burden_advantage():
+    """Result 2: 42-168 d of lead time is 1.64-6.57 logs below clinical burden."""
+    from canine_onc.escape.cyclical_interception import (
+        MRD_LEAD_TIME_DAYS,
+        logs_below_clinical,
+    )
+
+    lo, hi = MRD_LEAD_TIME_DAYS
+    assert logs_below_clinical(lo) == pytest.approx(1.64, abs=0.01)
+    assert logs_below_clinical(hi) == pytest.approx(6.57, abs=0.01)
+    # It is a shift in level, not in slope: the function has no kill argument at all.
+    assert set(inspect.signature(logs_below_clinical).parameters) == {
+        "lead_time_days",
+        "bar_per_day",
+    }
+
+
+def test_eradication_is_reported_as_a_cell_count_never_as_odds():
+    """Invariant 7: a durability question is never answered with a probability."""
+    from canine_onc.escape import cyclical_interception as ci
+
+    # No exported name offers a probability; the criterion is a count and a boolean.
+    for name in ci.__all__:
+        assert not any(w in name.lower() for w in ("prob", "odds", "likelihood", "risk")), name
+    assert ci.nadir_cells(1e11, 0.03, 12.6) < 1.0
+    assert ci.nadir_cells(1e11, 0.03, 3.0) > 1.0
+    # And the outcome's verdict is a sentence about cells, not a number in [0, 1].
+    assert isinstance(ci.assess_cycling(0.196).verdict, str)
+
+
+def test_the_eradication_threshold_is_stricter_than_the_rate_threshold():
+    """A count-based requirement must exceed the rate-based one; it asks to FINISH the clone."""
+    from canine_onc.escape.cyclical_interception import kill_for_eradication
+    from canine_onc.escape.lymphoma_closure_program import dominant_unknown
+
+    rate_threshold = dominant_unknown()["binding_threshold_per_day"]
+    assert kill_for_eradication() > rate_threshold
+
+
+def test_cycling_does_not_rescue_the_designed_programs_delivered_kill():
+    """The honest negative: no MRD interval closes it at the calibrated delivered kill."""
+    from canine_onc.escape.cyclical_interception import sweep_cycling_rescue
+
+    res = sweep_cycling_rescue(0.196)
+    assert res.verdict.name == "ROBUSTLY_OPEN"
+    assert res.closed_fraction == 0.0
+
+
+def test_the_weak_input_is_swept_and_shown_not_to_be_load_bearing():
+    """A 2-log sweep of presenting burden moves the requirement by exactly 2 logs."""
+    from canine_onc.escape.cyclical_interception import depth_for_last_cell
+
+    lo = depth_for_last_cell(1e10, 0.03)
+    hi = depth_for_last_cell(1e12, 0.03)
+    assert hi - lo == pytest.approx(2.0, abs=1e-9)

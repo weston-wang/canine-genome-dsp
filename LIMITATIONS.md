@@ -313,3 +313,21 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - The calibration **moved a verdict against closure** on the route that matters most (L7). It
   was built to settle whether an additive argument could reach the 0.300/day binding threshold,
   and the answer is that no combination of currently priced canine agents delivers it.
+
+## Cyclical interception (report 039)
+
+- The presenting tumour cell count in canine multicentric lymphoma is **not measured** in any
+  study this platform cites. It is swept 10¹⁰–10¹² rather than fixed. Because the last-cell
+  requirement turns on its log₁₀, the 2-log sweep moves that requirement by exactly 2 logs
+  against a shortfall of 6–7, so it is not load-bearing — but it is the weakest input here.
+- The last-cell criterion is a **deterministic count**, chosen over the more familiar
+  extinction-probability framing because invariant 7 forbids answering a durability question
+  with odds. It therefore ignores stochastic effects near the nadir, which cut both ways.
+- Exponential regrowth between cycles with no re-equilibration of the subclone fraction. A
+  resistant clone that expands its *share* during the off-phase would make the picture worse,
+  not better, so the direction of that simplification favours the therapy.
+- Result 1 is proved for a **sub-bar** program. A supra-bar program does accumulate depth
+  across cycles, and the module reports that honestly rather than overstating the theorem.
+- The 70-day on-time and 105-day off-time are the most favourable realistic assumptions
+  (intervention as soon as molecular relapse could be detected). They are not a canine
+  protocol.

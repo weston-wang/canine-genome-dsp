@@ -753,3 +753,33 @@ Two further structural results:
 threshold, and calibrating it against CHOP's own durability closed that route off. No
 combination of currently priced canine agents delivers 0.300/day. The calibration was built to
 settle the question either way, and it went against closure on the route that matters most.
+
+## Report 039 — scheduling is not a substitute for potency
+
+Cycling and MRD-guided interception were the two remaining levers that needed **no new
+measurement**. Both are now closed off as routes to closure, rigorously rather than by
+assertion.
+
+- **Result 1.** One on/off cycle changes log-burden by `[(k-g)*T_on + g*T_off]/ln(10)`, linear
+  in cycle count, so cycling ratchets only if that is negative. For a sub-bar program it is
+  positive at **every** duty cycle (asserted across on-times 7–300 d, off-times 0–168 d), so no
+  schedule gains depth and the nadir is bounded by one cycle. This generalises report 034: a
+  finite median survival implies a negative margin, and a negative margin implies no schedule
+  rescues it.
+- **Result 2.** The measured 42–168 d canine MRD lead time (PMID 42847792) converts to
+  **1.64–6.57 logs** below clinical burden — a large, genuinely measured advantage that shifts
+  the trajectory down **without changing its slope**. It buys time, not closure.
+  `logs_below_clinical` takes no kill argument, which is the result encoded in the signature.
+- **Result 3, and the better number.** Burden closes a route in exactly one way: fewer than one
+  cell remains. Reported as a **count**, never an extinction probability (invariant 7 forbids
+  odds). Inverting it gives `k >= g + log10(N0*f)*ln(10)/T_on` = **0.402/day** at 10¹¹ cells and
+  a 70-day on-time, which **supersedes report 036's 0.300/day**: that came from a *rate*
+  comparison and says nothing about finishing the clone; this comes from a count and is what
+  eradication costs. A test asserts the count threshold exceeds the rate threshold.
+
+The designed program is PARTIAL against it: **ROBUSTLY_OPEN (0/2002)** at the calibrated
+mid-case of 0.196/day, short by 6.3 logs, but reaching eradication at the top of report 037's
+delivery bracket. So the route turns on the same single delivery-efficiency measurement.
+
+**This is a negative result and it is first-class output.** The remaining routes cannot be
+closed by cleverness about schedule; a potency measurement is genuinely required.

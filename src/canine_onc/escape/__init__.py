@@ -107,6 +107,17 @@ from canine_onc.escape.coupled_escape import (
     uncovered_sanctuary_persister_subclones,
 )
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
+from canine_onc.escape.cyclical_interception import (
+    MRD_LEAD_TIME_DAYS,
+    CycleOutcome,
+    assess_cycling,
+    cycle_log_change,
+    cycles_accumulate_depth,
+    depth_for_last_cell,
+    kill_for_eradication,
+    logs_below_clinical,
+    nadir_cells,
+)
 from canine_onc.escape.delivery_calibration import (
     CHOP_ADDITIVE_KILL_PER_DAY,
     CHOP_PFS_DAYS,
@@ -566,4 +577,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "eta_bracket",
     "induction_bracket",
     "recalibrated_backbone_ledger",
+    # cyclical MRD-guided interception: scheduling is not a substitute for potency
+    "MRD_LEAD_TIME_DAYS",
+    "CycleOutcome",
+    "assess_cycling",
+    "cycle_log_change",
+    "cycles_accumulate_depth",
+    "depth_for_last_cell",
+    "kill_for_eradication",
+    "logs_below_clinical",
+    "nadir_cells",
 ]
