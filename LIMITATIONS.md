@@ -967,3 +967,39 @@ is invisible because both are fractions in [0,1] with plausible magnitudes.
 L10 stays PARTIAL. The pre-existing conflict is unresolved: adding L-asparaginase
 to rabacfosadine — this program's own backbone — measurably worsened outcome
 (MPFS 63 d vs 108 d, PMID 32064697).
+
+## Report 068 — L6's verdict ignores the platform's own derived penetration
+
+Auditing L6 (`canine_onc.escape.l6_pivot_bracket`) found four things.
+
+1. **Wiring defect.** `lymphoma_closure_program` imports nothing from
+   `cns_kinetics`. `_decide_l6` hardcodes `phi_delivered = 0.40` and
+   `dominant_unknown` tabulates the same, while the platform already holds a
+   `DERIVED` bracket for that quantity (`phi = 1/(1 + k_dec*tau_eq)` from
+   two-compartment mass balance, `phi = 0.19384-0.99426`). This is the only gap these
+   audits found whose fix needs **no new measurement**. A test asserts the import is
+   still absent, so the finding cannot go stale silently.
+2. **The single pivot is a point artifact.** Under the derived bracket the pivot
+   `bar/phi` spans 0.0905–0.4643/day, and the pessimistic corner exceeds the backbone
+   sweep top of 0.270/day — so at that corner no backbone kill in the designed sweep
+   closes L6 at all. Exactly 17.43% of the derived bracket fails at the sweep top;
+   0.40 was drawn from the comfortable part of the range.
+3. **The barrier side is one bench number.** `phi >= 1/3` at the sweep top is exactly
+   `k_dec*tau_eq <= 2`, i.e. `tau_eq <= 2.8854*t_half`, so the whole swept
+   equilibration range clears it iff the chemical half-life is at least
+   `ln(2)*60/2 = 20.794` min — a hydrolysis measurement in buffer, not an animal
+   study. Since `phi` is a ceiling, the true requirement is longer, never shorter.
+4. **Structural: the model cannot price prednisolone.** `k_dec` is applied equally in
+   brain and plasma because nitrosoureas decompose *spontaneously*; prednisolone is
+   cleared metabolically, so that symmetry fails. The closing mechanism names both
+   agents, so half of it is priced by a model that cannot apply to it, and the
+   `~0.40` for the glucocorticoid is still one of the three assumed fractions
+   `cns_kinetics` set out to retire. A corrected form needs asymmetric elimination,
+   `phi = (PS/V_b)/(PS/V_b + k_brain)`, with no decomposition term; `k_brain` is not
+   reported in dogs, so it is specified and not built.
+
+**Pattern with report 067:** in L10 and L6 alike the model cannot represent one of
+the two arms its closing mechanism names, and in both the defect was invisible while
+the route was judged on a point value.
+
+L6 stays PARTIAL.

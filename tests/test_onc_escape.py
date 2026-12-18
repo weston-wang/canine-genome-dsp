@@ -6809,3 +6809,155 @@ def test_l10_audit_does_not_promote_the_route() -> None:
     l10 = next(d for d in summary["decisions"] if d.route == "L10")
     assert l10.status == "PARTIAL"
     assert "L10" in summary["partial"]
+
+
+# ---------------------------------------------------------------------------
+# Report 068: L6's derived penetration is unwired, and misses the steroid arm.
+# ---------------------------------------------------------------------------
+
+
+def test_l6_derivation_is_not_consumed_by_the_verdict() -> None:
+    """The wiring defect, asserted against the source rather than described.
+
+    ``cns_kinetics`` derived ``phi`` and graded it DERIVED; ``_decide_l6`` still
+    hardcodes 0.40. This test reads the module source so the claim cannot drift
+    out of date silently -- if someone wires it up, the test fails and the audit's
+    finding must be retired.
+    """
+    import pathlib
+
+    from canine_onc.escape import lymphoma_closure_program
+    from canine_onc.escape.l6_pivot_bracket import (
+        ASSUMED_POINT_PENETRATION,
+        the_derivation_is_not_wired_in,
+    )
+
+    source = pathlib.Path(lymphoma_closure_program.__file__).read_text()
+    assert "from canine_onc.escape.cns_kinetics import" not in source, (
+        "lymphoma_closure_program now imports cns_kinetics -- retire report 068's "
+        "finding 1 and re-derive L6's pivot from the bracket"
+    )
+    assert "import canine_onc.escape.cns_kinetics" not in source
+    assert f"phi_delivered = {ASSUMED_POINT_PENETRATION}" in source
+
+    wiring = the_derivation_is_not_wired_in()
+    assert wiring["imports_cns_kinetics"] is False
+    assert wiring["what_the_verdict_uses"] == ASSUMED_POINT_PENETRATION
+    assert "WIRING defect" in wiring["classification"]
+    assert "no new measurement" in wiring["classification"]
+
+
+def test_l6_pivot_is_a_bracket_and_the_point_flatters_it() -> None:
+    """The derived bracket puts part of the pivot outside the backbone sweep."""
+    from canine_onc.escape.cns_kinetics import cns_penetration
+    from canine_onc.escape.l6_pivot_bracket import pivot_bracket
+    from canine_onc.escape.lymphoma_closure_program import (
+        BACKBONE_KILL_SWEEP,
+        LYMPHOMA_BAR_PER_DAY,
+    )
+
+    b = pivot_bracket()
+    phi_lo, phi_hi = cns_penetration().phi_bracket
+    assert b.pivot_per_day[0] == pytest.approx(LYMPHOMA_BAR_PER_DAY / phi_hi)
+    assert b.pivot_per_day[1] == pytest.approx(LYMPHOMA_BAR_PER_DAY / phi_lo)
+    assert b.point_pivot_per_day == pytest.approx(LYMPHOMA_BAR_PER_DAY / 0.40)
+    assert b.point_pivot_per_day == pytest.approx(0.225)
+    # The point lands inside the sweep; the pessimistic corner does not.
+    assert b.point_pivot_inside_the_sweep is True
+    assert b.worst_corner_exceeds_the_sweep is True
+    assert b.pivot_per_day[1] > BACKBONE_KILL_SWEEP[1]
+    # And the failing share of the bracket is a real fraction, not all-or-nothing.
+    frac = b.fraction_of_the_phi_bracket_that_closes
+    assert 0.0 < frac < 1.0
+    assert frac == pytest.approx(0.82572, abs=1e-4)
+
+
+def test_l6_pivot_bracket_rejects_a_disordered_bracket() -> None:
+    from canine_onc.escape.l6_pivot_bracket import PivotBracket
+
+    with pytest.raises(ValueError, match="ordered"):
+        PivotBracket(phi_bracket=(0.2, 0.9), pivot_per_day=(0.5, 0.1), point_phi=0.4,
+                     point_pivot_per_day=0.225, backbone_sweep=(0.09, 0.27))
+
+
+def test_l6_barrier_side_reduces_to_one_half_life() -> None:
+    """``phi >= 1/3`` at the sweep top is exactly ``k_dec*tau_eq <= 2``."""
+    from canine_onc.escape.cns_kinetics import (
+        BRAIN_EQUILIBRATION_MINUTES,
+        penetration_fraction,
+        required_penetration,
+    )
+    from canine_onc.escape.l6_pivot_bracket import (
+        REQUIRED_HALF_LIFE_MINUTES,
+        closing_condition_in_one_group,
+        required_half_life_minutes,
+    )
+    from canine_onc.escape.lymphoma_closure_program import BACKBONE_KILL_SWEEP
+
+    c = closing_condition_in_one_group()
+    assert c["group_ceiling"] == pytest.approx(2.0)
+    assert c["tau_multiple_of_half_life"] == pytest.approx(2.0 / math.log(2.0))
+    assert REQUIRED_HALF_LIFE_MINUTES == pytest.approx(20.7944, abs=1e-3)
+    assert c["threshold_is_inside_the_swept_range"] is True
+
+    # The threshold is exact: at it, phi equals the requirement to within rounding.
+    tau_hi = BRAIN_EQUILIBRATION_MINUTES[1]
+    needed = required_penetration(BACKBONE_KILL_SWEEP[1])
+    assert penetration_fraction(tau_hi, REQUIRED_HALF_LIFE_MINUTES) == pytest.approx(needed)
+
+    # A kill that only equals the bar leaves no headroom for any barrier.
+    assert required_half_life_minutes(systemic_kill_per_day=0.090) == math.inf
+    with pytest.raises(ValueError):
+        required_half_life_minutes(systemic_kill_per_day=0.0)
+    with pytest.raises(ValueError):
+        required_half_life_minutes(tau_eq_minutes=0.0)
+
+
+def test_l6_joint_sweep_samples_all_three_axes_with_corners() -> None:
+    from canine_onc.escape.l6_pivot_bracket import sample_joint_cns_space
+
+    r = sample_joint_cns_space(n=20000)
+    assert r["n_draws"] == 20002
+    assert r["corners_included"] is True
+    assert r["verdict"] == "PARAMETER_SENSITIVE"
+    assert r["unanimous"] is False
+    assert r["worst_corner_closes"] is False
+    assert r["best_corner_closes"] is True
+    assert 0.0 < r["closing_fraction"] < 1.0
+    assert "never as the verdict" in r["not_a_probability"]
+    with pytest.raises(ValueError, match="at least 2"):
+        sample_joint_cns_space(n=1)
+
+
+def test_l6_model_cannot_price_the_glucocorticoid_arm() -> None:
+    """The structural finding: spontaneous decomposition is not metabolic clearance."""
+    from canine_onc.escape.l6_pivot_bracket import the_model_cannot_price_the_glucocorticoid
+
+    g = the_model_cannot_price_the_glucocorticoid()
+    assert g["agent"] == "prednisolone"
+    assert "spontaneously" in g["why_the_derivation_does_not_cover_it"]
+    assert "metabolically" in g["why_the_derivation_does_not_cover_it"]
+    # The corrected form must be specified, have no decomposition term, and not be faked.
+    assert "k_brain" in g["what_a_corrected_model_needs"]
+    assert "no spontaneous-decomposition term" in g["what_a_corrected_model_needs"]
+    assert "invention" in g["not_built_here_because"]
+    assert g["identifiable"] is True
+
+
+def test_l6_audit_does_not_promote_the_route_and_names_the_pattern() -> None:
+    from canine_onc.escape.l6_pivot_bracket import l6_audited
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    v = l6_audited()
+    assert v["status"] == "PARTIAL"
+    assert v["status_unchanged_by_this_audit"] is True
+    assert v["derivation_consumed_by_the_verdict"] is False
+    assert len(v["four_findings"]) == 4
+    # The cross-route pattern with report 067 must be stated, not left implicit.
+    assert "L10 and L6" in v["pattern_with_report_067"]
+    assert "41495378" in v["not_promoted_because"]
+
+    summary = program_closure_summary()
+    l6 = next(d for d in summary["decisions"] if d.route == "L6")
+    assert l6.status == "PARTIAL"
+    assert "L6" in summary["partial"]

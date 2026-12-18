@@ -1529,3 +1529,26 @@ instance after reports 057 (L4) and 065 (L3).
 
 Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
 L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 068 — L6 audited (no ledger change)
+
+`canine_onc.escape.l6_pivot_bracket`. (1) `lymphoma_closure_program` imports nothing
+from `cns_kinetics`, so L6's verdict reads an assumed `phi = 0.40` while the platform
+holds a DERIVED bracket 0.19384–0.99426; a test asserts the import is still absent.
+(2) The reported 0.225/day pivot is a point artifact — under the bracket it spans
+0.0905–0.4643/day and the pessimistic corner exceeds the 0.270/day sweep top, with
+17.43% of the bracket failing at that top. (3) Closure at the sweep top is exactly
+`k_dec*tau_eq <= 2`, i.e. `tau_eq <= 2.8854*t_half`, so the whole swept range clears
+iff `t_half >= 20.794` min — a buffer hydrolysis measurement. Joint MC over
+(tau_eq, t_half, kill), 20,002 log-uniform draws with corners: 0.76787 closing,
+PARAMETER_SENSITIVE, worst corner open. (4) Structural: the derivation applies
+`k_dec` symmetrically because nitrosoureas decompose spontaneously, so it cannot
+price prednisolone (metabolically cleared), the second agent the closing mechanism
+names; corrected form `phi = (PS/V_b)/(PS/V_b + k_brain)` specified, `k_brain`
+unreported in dogs, not fabricated.
+
+Same shape as report 067: in both routes the model cannot represent one of the two
+arms the closing mechanism names.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
+L10) / 1 OPEN (L4) → NOT DURABLE.

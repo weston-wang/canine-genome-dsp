@@ -803,6 +803,47 @@ def _decide_l6() -> RouteDecision:
                 "CNS progression -- not to nitrosoureas in general, and explicitly not to "
                 "lomustine added at progression, which is the one canine attempt that failed."
             ),
+            (
+                "AUDITED in report 068 (l6_pivot_bracket). Four findings. (1) WIRING DEFECT: "
+                "this decision hardcodes phi_delivered = 0.40 and dominant_unknown tabulates "
+                "the same, while the platform already holds a DERIVED bracket for the same "
+                "quantity -- phi = 1/(1 + k_dec*tau_eq) from two-compartment mass balance, "
+                "giving phi = 0.19384-0.99426. This module imports nothing from that "
+                "derivation. It is the only gap these audits found whose fix needs no new "
+                "measurement, and a test asserts the import is still absent so the finding "
+                "cannot go stale silently. (2) The single 0.225/day pivot is a POINT "
+                "ARTIFACT: under the derived bracket the pivot spans 0.0905-0.4643/day, and "
+                "the pessimistic corner EXCEEDS the backbone sweep top of 0.270/day, so at "
+                "that corner no backbone kill in the designed sweep closes L6 at all. Exactly "
+                "17.43% of the derived phi bracket fails the requirement at the sweep top; "
+                "0.40 was drawn from the comfortable part of the range. (3) The barrier side "
+                "reduces to ONE BENCH NUMBER: requiring phi >= 1/3 at the sweep top is "
+                "exactly k_dec*tau_eq <= 2, i.e. tau_eq <= 2.8854*t_half, so the whole swept "
+                "equilibration range clears it iff the nitrosourea's chemical half-life is at "
+                "least ln(2)*60/2 = 20.794 min -- a hydrolysis measurement in buffer at "
+                "physiological pH, not an animal study and not a canine one. Joint Monte "
+                "Carlo over (tau_eq, t_half, backbone kill), 20,002 log-uniform draws with "
+                "both corners: 76.787% closing, PARAMETER_SENSITIVE, worst corner open and "
+                "best corner closed."
+            ),
+            (
+                "STRUCTURAL DEFECT found in report 068: the derived model cannot price "
+                "PREDNISOLONE, the second agent this closing mechanism names. The derivation "
+                "applies k_dec at the same rate in brain and plasma, and says why -- "
+                "chloroethylnitrosoureas decompose SPONTANEOUSLY by chemical hydrolysis "
+                "rather than enzymatically. Prednisolone is cleared metabolically, so its "
+                "elimination is not equal in the two compartments and the symmetry the "
+                "derivation rests on fails for it. The phi ~0.40 carried for the "
+                "glucocorticoid is therefore still one of the three assumed fractions that "
+                "derivation set out to retire: it retired the nitrosourea's and left this one "
+                "standing, while the mechanism depends on both. A corrected form needs "
+                "asymmetric elimination, phi = (PS/V_b)/(PS/V_b + k_brain), with no "
+                "spontaneous-decomposition term at all; k_brain for prednisolone is not "
+                "reported in dogs, so the form is specified and not built. This is the same "
+                "shape as report 067's L10 finding -- in both routes the model cannot "
+                "represent one of the two arms the closing mechanism names, and in both it "
+                "was invisible while the route was judged on a point value."
+            ),
         ),
     )
 

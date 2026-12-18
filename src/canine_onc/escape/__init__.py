@@ -328,6 +328,19 @@ from canine_onc.escape.l4_residual_identifiability import (
     l4_is_identifiable_and_unmeasured,
     l4_residual_routes,
 )
+from canine_onc.escape.l6_pivot_bracket import (
+    ASSUMED_POINT_PENETRATION,
+    GLUCOCORTICOID_ARM,
+    REQUIRED_HALF_LIFE_MINUTES,
+    PivotBracket,
+    closing_condition_in_one_group,
+    l6_audited,
+    pivot_bracket,
+    required_half_life_minutes,
+    sample_joint_cns_space,
+    the_derivation_is_not_wired_in,
+    the_model_cannot_price_the_glucocorticoid,
+)
 from canine_onc.escape.l7_stratification import (
     ASSUMED_RETAINED_SENSITIVITY,
     BACKBONE_SWEEP,
@@ -1185,4 +1198,16 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sample_joint_dependency_space",
     "the_dependency_fraction_is_a_stratum_not_a_scalar",
     "the_model_has_no_glutamine_term",
+    # report 068: L6's derived penetration is unwired, and misses the steroid arm
+    "ASSUMED_POINT_PENETRATION",
+    "GLUCOCORTICOID_ARM",
+    "REQUIRED_HALF_LIFE_MINUTES",
+    "PivotBracket",
+    "closing_condition_in_one_group",
+    "l6_audited",
+    "pivot_bracket",
+    "required_half_life_minutes",
+    "sample_joint_cns_space",
+    "the_derivation_is_not_wired_in",
+    "the_model_cannot_price_the_glucocorticoid",
 ]
