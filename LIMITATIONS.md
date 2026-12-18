@@ -652,3 +652,10 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - **The oncolytic magnitude carries a disease transfer.** 0.0255/day is measured in canine
   high-grade glioma (PMID 36600663, 2/7 responders), not in lymphoma. Correcting an
   obtainability flag does not improve a rate.
+- **The cycle-clock framing for L4/L7 was tested and rejected** (report 052 §7). Pricing mitotic
+  catastrophe per cell cycle looked window-free, but that holds only if lesions persist through
+  every division; allowing repair-time decay restores a 4.0x window dependence that straddles the
+  deficit, and adds a second unmeasured parameter. The TP53 mechanism argument (G1/S checkpoint
+  loss raises the MOMP-independent share) constrains the SIGN of the fraction but not its
+  magnitude, and the bar needs a magnitude. Derived and kept: cell-cycle time is hard-bounded
+  above by ln(2)/g = 7.70 d.

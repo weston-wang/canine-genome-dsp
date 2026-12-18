@@ -98,3 +98,45 @@ Neither is a new trial. Both are readouts on work already done.
 Three reports in a row have now tested a closure for L4 and L7 and declined to assert one:
 report 050 claimed it, report 051 refuted it by founder count, report 052 reduces it to a
 measurable fraction and still refuses. That sequence is the method working, not failing.
+
+---
+
+## 7. A fourth framing, tested and rejected (addendum)
+
+After §6 I tried once more, on the most promising remaining idea: price mitotic catastrophe on
+the **cell-cycle clock** rather than the protocol clock. The rate `−ln(1−h)/T_c` carries no
+window term at all, so it appeared to escape report 045's 92× bracket outright.
+
+**The supporting mechanism is real and is kept on the record.** TP53 loss removes the G1/S
+checkpoint, so a p53-null cell cannot arrest with unrepaired double-strand breaks and carries
+them into mitosis. The MOMP-independent share of radiation kill is therefore **higher** in
+exactly the founders L4 is about, not lower. Lymphoid cells are the classic apoptosis-prone
+exception *because* p53 is intact; removing it reverts them toward the general case, where
+reproductive death dominates clonogenic killing. That argument constrains the **sign** of the
+fraction.
+
+**It does not bound the magnitude, and the framing fails.** The window-free form holds only if
+lesions persist through *every* division in the window. They do not — lesions arrive per
+fraction and are repaired or segregated out within a few cycles. Allowing the hazard to decay
+restores the window dependence:
+
+| inter-fraction interval | sustained rate |
+|---|---|
+| 21 d | 0.2115 /day |
+| 84 d | 0.0529 /day |
+
+A **4.0× swing straddling the 0.0645/day deficit** — and the model now carries **two** unmeasured
+parameters (initial hazard, repair half-time) where §3 had one. A reframing that multiplies the
+unknowns is not progress.
+
+**What survives:** the direction of the TP53 effect, and a hard ceiling on cell-cycle time of
+`ln(2)/g` = **7.70 days**, derived from the bar itself with no new measurement — a tumour cannot
+net-double faster than its cells divide, and cell loss only shortens the true cycle, which
+increases the division count and so favours closure. At that worst-case cycle time the
+constant-hazard model would need a per-division catastrophe probability above **0.391**.
+
+Four framings have now been tested for L4 and L7: report 050 claimed a CDC closure, report 051
+refuted it by founder count, §1–§6 reduced it to one unmeasured fraction, and §7 tried to escape
+the delivery window and reintroduced it with an extra unknown attached. Recorded in
+`why_the_cycle_clock_framing_does_not_close_l4_or_l7()` so a fifth attempt starts here rather
+than repeating it.

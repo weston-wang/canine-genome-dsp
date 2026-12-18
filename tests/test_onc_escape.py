@@ -5566,3 +5566,49 @@ def test_report_052_leaves_the_governing_ledger_at_two_open():
     assert prog["closed"] == ("L1", "L2", "L9")
     assert prog["open"] == ("L4", "L7")
     assert prog["verdict"] == "NOT DURABLE"
+
+
+def test_the_cycle_time_ceiling_is_derived_not_assumed():
+    """ln(2)/g needs no measurement: a tumour cannot net-double faster than its cells divide."""
+    from canine_onc.escape.antigen_independent_stack import cycle_time_upper_bound_days
+
+    assert cycle_time_upper_bound_days(0.090) == pytest.approx(math.log(2) / 0.090)
+    assert cycle_time_upper_bound_days(0.090) == pytest.approx(7.7016, abs=1e-3)
+    with pytest.raises(ValueError, match="net growth rate"):
+        cycle_time_upper_bound_days(0.0)
+
+
+def test_the_constant_hazard_model_is_window_free_and_that_is_the_trap():
+    from canine_onc.escape.antigen_independent_stack import (
+        mitotic_catastrophe_rate_per_day,
+        sustained_rate_with_lesion_decay,
+    )
+
+    # Window-free form: halving the cycle time doubles the rate, with no window term at all.
+    assert mitotic_catastrophe_rate_per_day(0.2, 1.0) == pytest.approx(
+        2 * mitotic_catastrophe_rate_per_day(0.2, 2.0)
+    )
+    assert mitotic_catastrophe_rate_per_day(0.0, 1.0) == 0.0
+    with pytest.raises(ValueError, match="per-division hazard"):
+        mitotic_catastrophe_rate_per_day(1.0, 1.0)
+    # Decaying form: the window reappears, which is the whole refutation.
+    short = sustained_rate_with_lesion_decay(0.9, 3.0, 7.0, 21.0)
+    long = sustained_rate_with_lesion_decay(0.9, 3.0, 7.0, 84.0)
+    assert short == pytest.approx(4.0 * long, rel=1e-6)
+    assert long < 0.0645 < short  # straddles the deficit: undecidable, not closed
+
+
+def test_the_fourth_framing_is_recorded_as_rejected():
+    from canine_onc.escape.antigen_independent_stack import (
+        why_the_cycle_clock_framing_does_not_close_l4_or_l7,
+    )
+
+    r = why_the_cycle_clock_framing_does_not_close_l4_or_l7()
+    assert "remain OPEN" in r["verdict"]
+    assert "fourth framing" in r["verdict"]
+    # The real mechanism must be kept even though the closure is rejected.
+    assert "G1/S checkpoint" in r["the_supporting_mechanism_is_real"]
+    assert "HIGHER" in r["the_supporting_mechanism_is_real"]
+    # And the honest reason it fails: an extra unknown, not a biological objection.
+    assert "SECOND unmeasured parameter" in r["why_it_still_fails"]
+    assert r["cycle_time_upper_bound_days"] == pytest.approx(7.7016, abs=1e-3)
