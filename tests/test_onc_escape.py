@@ -4030,3 +4030,26 @@ def test_the_calibration_claim_is_derived_and_names_its_lumped_nature():
     assert claim.provenance.grade is Grade.DERIVED
     assert "LUMPED" in claim.provenance.note
     assert "chop-pfs-inversion" in claim.provenance.source
+
+
+def test_every_open_route_names_a_candidate_mechanism_rather_than_only_none():
+    """'none' hides the difference between no hypothesis and an unquantified one."""
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    for d in decide_all_routes():
+        if d.status == "OPEN":
+            assert d.candidate_mechanism.strip(), f"{d.route} names no candidate mechanism"
+            # The status must not be softened by naming one.
+            assert d.mechanism.strip().lower().startswith("none")
+
+
+def test_the_persister_candidate_is_the_non_division_gated_arm():
+    """L5's ledgers said 'none'; the nitrosourea added for L6 is cell-cycle nonspecific."""
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    l5 = next(d for d in decide_all_routes() if d.route == "L5")
+    assert l5.status == "OPEN"
+    assert "CELL-CYCLE NONSPECIFIC" in l5.candidate_mechanism
+    # And it must say why the licensed backbone cannot serve: rabacfosadine prefers
+    # high-proliferation-index cells, so it is disqualified on this route by design.
+    assert "19417014" in l5.candidate_mechanism

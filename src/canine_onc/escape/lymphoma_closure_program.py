@@ -214,7 +214,16 @@ PROGRAM_ARMS: tuple[ProgramArm, ...] = (
 
 @dataclass(frozen=True)
 class RouteDecision:
-    """One route's decision: closed by a named mechanism, or open with a number attached."""
+    """One route's decision: closed by a named mechanism, or open with a number attached.
+
+    ``candidate_mechanism`` is deliberately separate from ``mechanism``. A route that is OPEN
+    keeps ``mechanism`` beginning with "none", per the convention report 032 established and
+    ``routes.RouteClosure`` enforces -- an open cell must say what fails. But "none" was
+    hiding a real distinction: a route for which NO mechanism has even been named is in a
+    different state from one where the mechanism is identified and only its magnitude is
+    unmeasured. The second is a designed experiment; the first is not yet a hypothesis.
+    ``candidate_mechanism`` records the difference without weakening the status.
+    """
 
     route: str
     name: str
@@ -224,6 +233,7 @@ class RouteDecision:
     requirement: str
     sweep_result: RobustnessResult | None = None
     sweep_is_closure_test: bool = True
+    candidate_mechanism: str = ""
     notes: tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
@@ -427,6 +437,16 @@ def _decide_l4() -> RouteDecision:
             "in B-lineage cells)"
         ),
         model="mitochondrial apoptotic priming (neutralisation vs buffer)",
+        candidate_mechanism=(
+            "two mechanisms act BELOW the p53 transcriptional programme and so are not "
+            "defeated by the TP53-null founders that are this route's residual: a BH3-mimetic "
+            "at MOMP itself, and glucocorticoid-induced apoptosis through NR3C1, whose BIM "
+            "induction is substantially p53-independent. The program already carries the "
+            "second (prednisolone). Neither has a canine fractional-neutralisation figure, so "
+            "the route stays OPEN -- but the agent class is identified and, for venetoclax, "
+            "the adjudicating datum is 18 already-collected per-dog EC50 values that were "
+            "published only as a mean and an SD (PMID 36433867)"
+        ),
         requirement=(
             f"added MOMP-level neutralisation >= the anti-apoptotic buffer itself, i.e. up to "
             f"{min_added_neutralisation(worst, 0.0):.2f} at the worst swept buffer. The agent "
@@ -471,8 +491,26 @@ def _decide_l5() -> RouteDecision:
         route="L5",
         name="Drug-tolerant persister / dormancy",
         status="OPEN",
-        mechanism="none (no canine agent is persister-directed; the one tried failed)",
+        mechanism=(
+            "none meeting the bar (the nitrosourea arm is cell-cycle nonspecific and is the "
+            "named candidate, but its persister kill in dogs is unmeasured; hydroxychloroquine "
+            "-- the one canine attempt -- achieved its pharmacodynamic endpoint without "
+            "improving PFI)"
+        ),
         model="two-state (cycling/persister) kinetics with an eradication cap",
+        candidate_mechanism=(
+            "a nitrosourea is CELL-CYCLE NONSPECIFIC: it forms DNA adducts and interstrand "
+            "crosslinks whether or not the cell is dividing, which is why nitrosoureas are "
+            "the alkylators of choice in low-proliferative-index human intracranial tumours. "
+            "Every other arm this platform has priced for lymphoma is division-gated -- "
+            "vincristine is frankly an antimitotic, and rabacfosadine is explicitly "
+            "PREFERENTIAL for high-proliferation-index cells (PMID 19417014), so the "
+            "licensed backbone is the wrong tool for a non-dividing pool by design. The "
+            "nitrosourea arm added for L6 is therefore the first mechanism in any lymphoma "
+            "program here that is not disqualified a priori on this route. Its kp in dogs is "
+            "unmeasured, so this is a named candidate and not a closure -- but 'none' was the "
+            "wrong word for it, and the requirement it has to meet is only 0.0284/day"
+        ),
         requirement=(
             f"persister-directed kill kp >= {need:.4f}/day to clear 3 logs in 180 days at a "
             f"wake rate of 0.01/day. That is a MODEST number -- about a third of the growth "
@@ -570,6 +608,19 @@ def _decide_l7() -> RouteDecision:
             "the multi-mechanism backbone covers the resistant tail at every swept kill"
         ),
         model="clonal coverage (per-subclone net rate against the bar)",
+        candidate_mechanism=(
+            "intercept the tail when it is SMALLEST rather than out-kill it when it is large. "
+            "MRD by ASO-PCR/NGS detects molecular relapse 42-168 d before clinical disease in "
+            "dogs (PMID 42847792), and the clonal-coverage model is linear in burden: a "
+            "subclone caught at 2-3 logs lower burden needs correspondingly fewer logs of "
+            "kill, so the same sub-bar agent that cannot salvage clinical relapse may clear a "
+            "molecular one. This reframes L7 from a potency problem into a TIMING problem, "
+            "which is the only framing under which the measured cross-resistance "
+            "(PMID 38961691, 187 dogs) is not immediately fatal -- that study measured rescue "
+            "at CLINICAL relapse, which is the regime this candidate avoids. It stays OPEN "
+            "because no canine study has yet treated at molecular relapse, so the fraction of "
+            "the tail that is catchable is unmeasured"
+        ),
         requirement=(
             f"the resistant subclone must retain >= "
             f"{LYMPHOMA_BAR_PER_DAY / hi:.2f} of backbone sensitivity at the top of the sweep "
@@ -662,6 +713,17 @@ def _decide_l9() -> RouteDecision:
         status="OPEN",
         mechanism="none (the measured canine effector ceiling sits at 1.10x the bar)",
         model="saturating immune ceiling with checkpoint relief",
+        candidate_mechanism=(
+            "raise the CEILING rather than relieve the checkpoint. The model is explicit that "
+            "an effector at 3x the bar (0.30/day) needs no checkpoint help at all, while the "
+            "measured 1.10x effector needs relief of 0.818 -- so the tractable target is "
+            "effector potency, not co-stimulation. The named candidate is a tandem CD19/CD20 "
+            "construct, which kills canine DLBCL expressing either antigen in vitro "
+            "(PMID 42480604) and is the only design that also answers report 035's result C; "
+            "bendamustine lymphodepletion is the enabling step, tolerable in an 11-dog pilot "
+            "with 8/11 nodal responses but persistence still limited (PMID 42969556). Both "
+            "are canine and both are pre-efficacy, so the route stays OPEN"
+        ),
         requirement=(
             f"checkpoint relief >= {min_checkpoint_relief(ctrl_measured, _bar()):.3f} at the "
             f"ONE measured canine-lymphoma effector ceiling (caninized anti-CD20 mAb, "
@@ -819,6 +881,9 @@ def program_closure_summary() -> dict:
         "verdict": "DURABLE" if not partial and not open_ else "NOT DURABLE",
         "conjunction_holds": not partial and not open_,
         "requirements": {d.route: d.requirement for d in decisions if d.status != "CLOSED"},
+        "candidate_mechanisms": {
+            d.route: d.candidate_mechanism for d in decisions if d.candidate_mechanism
+        },
         "dominant_unknown": dominant_unknown(),
         "decisions": decisions,
     }
