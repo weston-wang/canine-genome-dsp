@@ -1745,3 +1745,35 @@ narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.
 - **No status moved.** L4 stays OPEN; the open site moved from "no agent class has the profile" to
   "an approved agent has the profile and the dependency is a minority of cases". The experiment
   L4 names is now a prevalence measurement, not a kill-rate assay.
+
+## Report 088 — the coverage union, and three axes with no inhibitor
+
+- **Closure requires every axis, not a majority.** A cell survives if any intact ferroptosis
+  defence is uninhibited, so coverage(S) = prod over uncovered axes of (1 - p_i), and coverage
+  reaches 1 only when S contains every axis. Partial stacking never closes L4 — verified across
+  the swept prevalence range, not argued.
+- **Two of the taxonomy's five redox axes have an approved agent; three do not.** GPX4 via
+  altretamine (CHEMBL1455, 1990) and DHODH-CoQ10 via leflunomide (CHEMBL960, 1998) or
+  teriflunomide (CHEMBL973, 2012). FSP1-CoQ10 has only tool compounds (iFSP1, viFSP1); GCH1-BH4
+  and NQO1-NADPH have no approved inhibitor. Maximum coverage from both approved agents is 0.7290
+  at p_intact 0.10 and 0.0080 at 0.80 — never 1.0 at any prevalence. The obstruction to L4 is
+  neither potency nor a canine measurement: it is three axes with no approved inhibitor.
+- **This corrects report 087's coverage figure.** 087 took a GPX4 arm's coverage to be the
+  GPX4-expressing fraction, 0.3548, which is a single-axis model. The union model gives 0.6561 at
+  p_other 0.10, 0.4096 at 0.20, 0.1732 at 0.3548 and 0.0625 at 0.50 — above 087's figure at low
+  prevalence and below it at high, so 087's number is neither conservative nor central but simply
+  a different model. 087's rate-independent conclusion (no rate closes a coverage gap) is
+  unaffected and is now countable.
+- **Independence across axes is optimistic.** The source review describes the network as
+  coordinated and NRF2-driven, i.e. positively correlated, which would push true coverage LOWER
+  than computed.
+- **Five axes is not the whole taxonomy.** The same review names NRF2-driven transcriptional
+  programmes, iron sequestration, lipid remodelling reducing PUFA availability, and ABC
+  transporters as further resistance layers outside the five. Covering all five is an upper bound
+  on a larger problem, not a solution; those layers are not modelled.
+- **Only GPX4's prevalence is measured, and it is human.** 33/93 DLBCL (PMID 29463878) is transfer
+  input under invariant 2; the other four axes are swept, never asserted, and no canine value
+  exists for any of the five.
+- **Leflunomide, teriflunomide and altretamine all carry black box warnings** and show
+  `veterinary: 0` in ChEMBL. No canine PK, tolerability or efficacy is claimed for any of them.
+- **No status moved.** L4 stays OPEN.

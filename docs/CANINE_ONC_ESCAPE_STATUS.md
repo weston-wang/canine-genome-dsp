@@ -2100,3 +2100,40 @@ with `canine_value` explicitly `None` per invariant 2.
 approved, orally dosable agent has it and the dependency is a minority of cases", and the
 experiment it names changed from a kill-rate assay to a prevalence measurement: the GPX4-dependent
 fraction of canine multicentric B-cell lymphoma, by immunohistochemistry on archived nodes.
+
+## Report 088 — coverage union across the named ferroptosis taxonomy (2026-12-18)
+
+`canine_onc.escape.ferroptosis_defence_union`. Report 087 named coverage union as L4's only
+closing construction and did not compute it; this report does, against the **named external
+taxonomy** invariant 7 requires: PMID 42510591 (Sinha, Antioxidants 2026) — the
+cysteine-glutathione-GPX4 axis plus parallel FSP1-CoQ10, DHODH-CoQ10, GCH1-BH4 and NQO1-NADPH
+systems.
+
+**Model.** A cell survives if ANY intact defence axis is uninhibited, so
+`coverage(S) = Π_{i∉S}(1−p_i)`. Closure needs coverage exactly 1, which holds **iff S contains
+every axis**. Partial stacking never closes it.
+
+| axis | approved agent |
+|---|---|
+| GPX4 | altretamine (CHEMBL1455, 1990) |
+| DHODH-CoQ10 | leflunomide (CHEMBL960, 1998) / teriflunomide (CHEMBL973, 2012) |
+| FSP1-CoQ10 | **none** (iFSP1/viFSP1 tool compounds) |
+| GCH1-BH4 | **none** |
+| NQO1-NADPH | **none** |
+
+Coverage from both approved agents: 0.7290 / 0.5120 / 0.2685 / 0.1250 / 0.0080 at `p_intact`
+0.10 / 0.20 / 0.3548 / 0.50 / 0.80. **Never 1.0.** The obstruction to L4 is neither potency nor a
+canine measurement but **three axes with no approved inhibitor** — countable and falsifiable.
+
+**Report 087 corrected.** Its 0.3548 was a single-axis coverage; the union model gives 0.6561 /
+0.4096 / 0.1732 / 0.0625 at `p_other` 0.10 / 0.20 / 0.3548 / 0.50 — above 087's figure at low
+prevalence, below it at high, so neither conservative nor central. 087's rate-independent
+conclusion survives and is now countable.
+
+**Not claimed exhaustive.** The same review names NRF2 transcriptional programmes, iron
+sequestration, PUFA-reducing lipid remodelling and ABC transporters outside the five redox axes;
+covering all five is an upper bound on a larger problem. Independence across axes is optimistic,
+since the review calls the network coordinated and NRF2-driven.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE.

@@ -372,6 +372,19 @@ from canine_onc.escape.escape_flux import (
     what_the_flux_feedback_buys,
 )
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
+from canine_onc.escape.ferroptosis_defence_union import (
+    APPROVED_AGENT_AXES,
+    AXES_WITHOUT_AN_APPROVED_INHIBITOR,
+    FERROPTOSIS_DEFENCE_AXES,
+    GPX4_INTACT_FRACTION,
+    RESISTANCE_LAYERS_OUTSIDE_THE_FIVE_AXES,
+    TAXONOMY_SOURCE,
+    axis_coverage,
+    best_coverage_by_axis_count,
+    coverage_from_approved_agents,
+    only_full_axis_coverage_closes,
+    report_087_used_a_single_axis_model,
+)
 from canine_onc.escape.glucocorticoid_p53_independence import (
     GLUCOCORTICOID_P53_INDEPENDENCE,
     RESOLVED_P53_INDEPENDENT_SHARE,
@@ -1638,6 +1651,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "capture_route_sweeps",
     "every_route_sweep_is_monotone",
     "why_endpoint_inclusion_is_enough",
+    "APPROVED_AGENT_AXES",
+    "AXES_WITHOUT_AN_APPROVED_INHIBITOR",
+    "FERROPTOSIS_DEFENCE_AXES",
+    "GPX4_INTACT_FRACTION",
+    "RESISTANCE_LAYERS_OUTSIDE_THE_FIVE_AXES",
+    "TAXONOMY_SOURCE",
+    "axis_coverage",
+    "best_coverage_by_axis_count",
+    "coverage_from_approved_agents",
+    "only_full_axis_coverage_closes",
+    "report_087_used_a_single_axis_model",
     "ALTRETAMINE_CHEMBL_ID",
     "FERROPTOSIS_IS_MOMP_INDEPENDENT",
     "GPX4_POSITIVE_DLBCL",

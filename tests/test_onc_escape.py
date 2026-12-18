@@ -9422,3 +9422,121 @@ def test_the_canine_gaps_are_named_not_waved_at() -> None:
 
     statuses = {r.route: r.status for r in decide_all_routes()}
     assert statuses["L4"] == ClosureStatus.OPEN.name
+
+
+# --------------------------------------------------------------------------------------
+# Report 088: coverage union across the named ferroptosis-defence taxonomy.
+# --------------------------------------------------------------------------------------
+
+
+def test_the_taxonomy_is_named_and_its_axes_are_split_by_dosability() -> None:
+    from canine_onc.escape.ferroptosis_defence_union import (
+        APPROVED_AGENT_AXES,
+        AXES_WITHOUT_AN_APPROVED_INHIBITOR,
+        FERROPTOSIS_DEFENCE_AXES,
+        TAXONOMY_SOURCE,
+    )
+
+    # Invariant 7 permits completeness only against a NAMED external taxonomy.
+    assert "42510591" in TAXONOMY_SOURCE
+    assert len(FERROPTOSIS_DEFENCE_AXES) == 5
+    # Every axis is classified exactly once, with no gaps or overlaps.
+    assert set(APPROVED_AGENT_AXES) | set(AXES_WITHOUT_AN_APPROVED_INHIBITOR) == set(
+        FERROPTOSIS_DEFENCE_AXES
+    )
+    assert not set(APPROVED_AGENT_AXES) & set(AXES_WITHOUT_AN_APPROVED_INHIBITOR)
+    assert len(APPROVED_AGENT_AXES) == 2
+    assert len(AXES_WITHOUT_AN_APPROVED_INHIBITOR) == 3
+
+
+def test_coverage_is_the_product_over_uncovered_axes() -> None:
+    from canine_onc.escape.ferroptosis_defence_union import (
+        FERROPTOSIS_DEFENCE_AXES,
+        GPX4_INTACT_FRACTION,
+        axis_coverage,
+    )
+
+    # Covering everything kills everything, at any swept prevalence.
+    assert axis_coverage(FERROPTOSIS_DEFENCE_AXES, 0.3548) == pytest.approx(1.0)
+    assert axis_coverage(FERROPTOSIS_DEFENCE_AXES, 0.80) == pytest.approx(1.0)
+    # GPX4 is the MEASURED axis and is deliberately not swept, so covering nothing at
+    # p_other = 0 still leaves GPX4 standing in its measured fraction of cases.
+    assert axis_coverage((), 0.0) == pytest.approx(1.0 - GPX4_INTACT_FRACTION)
+    # A GPX4-only arm is the product over the other four.
+    p = 0.20
+    assert axis_coverage(("GPX4",), p) == pytest.approx((1.0 - p) ** 4)
+    # Adding an axis never lowers coverage.
+    small = axis_coverage(("GPX4",), p)
+    larger = axis_coverage(("GPX4", "FSP1-CoQ10"), p)
+    assert larger >= small
+    # GPX4's own intactness is the measured transfer figure.
+    assert GPX4_INTACT_FRACTION == pytest.approx(33.0 / 93.0)
+
+
+def test_axis_coverage_rejects_axes_outside_the_named_taxonomy() -> None:
+    from canine_onc.escape.ferroptosis_defence_union import axis_coverage
+
+    with pytest.raises(ValueError, match="not axes of the named taxonomy"):
+        axis_coverage(("GPX4", "SLC7A11"), 0.2)
+    with pytest.raises(ValueError, match="fraction in"):
+        axis_coverage(("GPX4",), 1.5)
+
+
+def test_only_full_axis_coverage_closes_and_approved_agents_never_do() -> None:
+    """The central result, and the countable reason L4 stays open."""
+    from canine_onc.escape.ferroptosis_defence_union import only_full_axis_coverage_closes
+
+    d = only_full_axis_coverage_closes()
+    assert d["full_coverage_always_closes"] is True
+    assert d["partial_coverage_ever_closes"] is False
+    assert d["approved_agents_ever_close"] is False
+    assert d["blocking_count"] == 3
+    assert d["ledger_effect"] == "none; L4 stays OPEN"
+    # Coverage from approved agents falls as the other axes get more prevalent, never to 1.
+    covs = d["approved_agent_coverage"]
+    assert covs == tuple(sorted(covs, reverse=True))
+    assert max(covs) < 1.0
+    assert covs[0] == pytest.approx(0.7290, abs=1e-4)
+    assert covs[-1] == pytest.approx(0.0080, abs=1e-4)
+
+
+def test_coverage_from_approved_agents_names_what_blocks_it() -> None:
+    from canine_onc.escape.ferroptosis_defence_union import coverage_from_approved_agents
+
+    d = coverage_from_approved_agents(0.3548)
+    assert d["coverage"] == pytest.approx(0.2685, abs=1e-4)
+    assert d["closes"] is False
+    assert d["shortfall"] == pytest.approx(1.0 - d["coverage"])
+    assert set(d["axes_uncovered"]) == {"FSP1-CoQ10", "GCH1-BH4", "NQO1-NADPH"}
+
+
+def test_the_five_axes_are_not_claimed_to_be_the_whole_taxonomy() -> None:
+    from canine_onc.escape.ferroptosis_defence_union import (
+        RESISTANCE_LAYERS_OUTSIDE_THE_FIVE_AXES,
+        only_full_axis_coverage_closes,
+    )
+
+    assert len(RESISTANCE_LAYERS_OUTSIDE_THE_FIVE_AXES) == 4
+    d = only_full_axis_coverage_closes()
+    assert d["five_axes_is_not_the_whole_taxonomy"] == RESISTANCE_LAYERS_OUTSIDE_THE_FIVE_AXES
+    # And the independence assumption is flagged as optimistic, not neutral.
+    assert "LOWER" in d["independence_is_optimistic"]
+
+
+def test_report_087s_coverage_figure_is_corrected_not_defended() -> None:
+    from canine_onc.escape.ferroptosis_defence_union import report_087_used_a_single_axis_model
+
+    d = report_087_used_a_single_axis_model()
+    rows = d["rows"]
+    # 087's figure sits above the union model at high prevalence and below it at low, so it is
+    # not a bound in either direction -- which is exactly what the module must say.
+    assert any(r["087_was_optimistic"] for r in rows)
+    assert any(not r["087_was_optimistic"] for r in rows)
+    assert "neither conservative nor central" in d["087s_number_is_not_a_bound"]
+    # But 087's rate-independent conclusion is untouched.
+    assert "no rate closes a coverage gap" in d["087s_conclusion_survives"]
+    # The ledger is still unmoved.
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    statuses = {r.route: r.status for r in decide_all_routes()}
+    assert statuses["L4"] == ClosureStatus.OPEN.name
