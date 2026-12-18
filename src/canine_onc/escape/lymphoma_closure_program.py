@@ -750,6 +750,47 @@ def _decide_l5() -> RouteDecision:
                 "relapse 42-168 d before clinical disease (PMID 42847792), which bounds the "
                 "regrowth the surviving pool achieves. Detection is not eradication."
                 ),
+                (
+                "AUDITED in report 070 (l5_burden_scale). (1) The requirement reads only "
+                "THREE of the five kinetic parameters: min_persister_kill is "
+                "max(0, ln(10)*L/T - beta), and neither alpha nor tau appears -- verified "
+                "over nine (alpha, tau) combinations, all giving 0.028376/day. The full "
+                "PersisterKinetics built here is inert at the point the threshold is set "
+                "(alpha and tau do matter to on_therapy_rate and eradication_rate_cap). "
+                "(2) A fourth collapse: the requirement depends on the ratio L/T, the "
+                "clearance demand in logs per day, not on burden and horizon separately, and "
+                "is linear in beta with slope -1 -- so a HIGHER wake rate makes closure "
+                "EASIER and the route retires entirely at beta >= ln(10)*L/T = 0.038376/day. "
+                "Cells that never wake are also cells the division-gated backbone never has "
+                "to beat. (3) TWO BURDEN SCALES FOR ONE DISEASE: L4 works inside a DERIVED "
+                "1.9543-log ceiling (bar*MST/ln10 from the measured 50-day prednisone "
+                "monotherapy median, PMID 34125606) which this module cites by name, while "
+                "L5 prices against 3.0 logs -- a figure appearing at this call site and "
+                "nowhere else, justified nowhere. Repricing on the derived ceiling lowers "
+                "the requirement 1.8918x to exactly 0.015000/day."
+                ),
+                (
+                "AND THE VERDICT IS CURRENTLY RIGHT FOR THE WRONG REASON (report 070). At the "
+                "derived burden the requirement is 0.015000/day and the bottom of the "
+                "transferred range is 0.10*0.15 = 0.015000/day. The two agree to 1.735e-18 by "
+                "independent chains: ln(10)*L_max/T = bar*MST/T = 0.090*50/180 = 0.0250, minus "
+                "beta 0.0100; versus ratio_lo * cycling_kill. At that requirement the sweep "
+                "returns PARAMETER_SENSITIVE with 2001 of 2002 samples closing, the single "
+                "failure being the endpoint missing by 1.735e-18 -- a floating-point artifact, "
+                "neither evidence of closure nor of sensitivity. What makes PARTIAL a finding "
+                "rather than a rounding error is a guard this route does not apply: L6, L8 and "
+                "L10 all test against bar*(1+MARGIN_GUARD) while L5 tests kp >= need bare. With "
+                "the guard the pivot ratio moves 0.1000 -> 0.1100 and failures rise from 1 to "
+                "142 of 2002. Joint Monte Carlo over all four unmeasured axes (L, T, beta, "
+                "ratio) with the guard applied, 20,002 draws including both corners: 68.068% "
+                "closing, PARAMETER_SENSITIVE, worst corner open, and 12.594% of the box needs "
+                "no persister agent at all. So the status is correct under every reading and "
+                "the reasoning is not. Two corrections are recorded and NEITHER is the status: "
+                "reconcile the burden scale with L4's (noting that the other candidate "
+                "reading, absolute burden at presentation, points the OPPOSITE way and would "
+                "RAISE the requirement, so 'the requirement is wrong' does not imply the route "
+                "is closeable), and apply MARGIN_GUARD here for consistency."
+                ),
         ),
     )
 

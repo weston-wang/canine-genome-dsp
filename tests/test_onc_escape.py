@@ -7106,3 +7106,140 @@ def test_l8_audit_neither_promotes_nor_demotes_the_route() -> None:
     l8 = next(d for d in summary["decisions"] if d.route == "L8")
     assert l8.status == "PARTIAL"
     assert "L8" in summary["partial"]
+
+
+# ---------------------------------------------------------------------------
+# Report 070: L5's burden scale, an exact tie, and the missing margin guard.
+# ---------------------------------------------------------------------------
+
+
+def test_l5_requirement_ignores_alpha_and_tau() -> None:
+    """Two of the five kinetic parameters never reach the threshold -- verified."""
+    from canine_onc.escape.l5_burden_scale import the_requirement_ignores_alpha_and_tau
+
+    i = the_requirement_ignores_alpha_and_tau()
+    assert i["combinations_tested"] == 9
+    assert i["distinct_requirements"] == 1
+    assert i["all_identical"] is True
+    assert i["the_value"] == pytest.approx(0.028376, abs=1e-6)
+    assert "alpha (entry into persistence)" in i["parameters_not_read"]
+    assert "tau (residual sensitivity)" in i["parameters_not_read"]
+    # The module must say where they DO matter, not imply they are dead.
+    assert "on_therapy_rate" in i["where_they_do_matter"]
+
+
+def test_l5_requirement_collapses_to_logs_per_day_and_is_linear_in_beta() -> None:
+    from canine_onc.escape.l5_burden_scale import (
+        persister_requirement,
+        wake_rate_that_retires_the_route,
+    )
+
+    # Only L/T matters: doubling both leaves the requirement unchanged.
+    a = persister_requirement(burden_logs=3.0, horizon_days=180.0)
+    b = persister_requirement(burden_logs=6.0, horizon_days=360.0)
+    assert a == pytest.approx(b)
+    # Linear in beta with slope -1.
+    base = persister_requirement(wake_rate_per_day=0.010)
+    assert persister_requirement(wake_rate_per_day=0.020) == pytest.approx(base - 0.010)
+    # A fast enough wake rate retires the route entirely -- higher beta is EASIER.
+    retire = wake_rate_that_retires_the_route()
+    assert retire == pytest.approx(math.log(10.0) * 3.0 / 180.0)
+    assert persister_requirement(wake_rate_per_day=retire) == 0.0
+    assert persister_requirement(wake_rate_per_day=retire * 2) == 0.0
+    for bad in ({"burden_logs": 0.0}, {"horizon_days": 0.0}, {"wake_rate_per_day": -1.0}):
+        with pytest.raises(ValueError):
+            persister_requirement(**bad)
+
+
+def test_l5_and_l4_use_different_burden_scales_for_one_disease() -> None:
+    from canine_onc.escape.l4_closure_region import lethal_burden_upper_bound_logs
+    from canine_onc.escape.l5_burden_scale import BurdenScale, burden_scales
+
+    s = burden_scales()
+    assert s["derived"].logs == pytest.approx(lethal_burden_upper_bound_logs())
+    assert s["derived"].grade == "DERIVED"
+    assert s["as_coded"].logs == 3.0
+    assert s["as_coded"].grade == "ASSUMED"
+    assert s["overstatement_factor"] == pytest.approx(1.8918, abs=1e-4)
+    assert s["requirement_derived_per_day"] == pytest.approx(0.015, abs=1e-9)
+    # The audit must NOT impose a correction: both readings point opposite ways.
+    assert "OPPOSITE" in s["direction_matters"]
+    assert "larger" in s["what_this_module_does_not_settle"].lower()
+    with pytest.raises(ValueError, match="name the routes"):
+        BurdenScale(name="x", logs=1.0, grade="ASSUMED", source="y", used_by=())
+
+
+def test_l5_exact_tie_is_a_floating_point_artifact_not_a_sensitivity() -> None:
+    """2001/2002 close; the one failure misses by 1.7e-18 at the endpoint."""
+    from canine_onc.escape.l5_burden_scale import the_exact_tie
+
+    t = the_exact_tie()
+    assert t["absolute_difference"] < 1e-17
+    assert t["n_samples"] == 2002
+    assert t["n_closed"] == 2001
+    assert t["n_failing"] == 1
+    assert t["chains_are_independent"] is True
+    assert "0.090*50/180" in t["chain_a"]
+    assert "0.10 * 0.15" in t["chain_b"]
+    # It must be refused as evidence in BOTH directions.
+    assert "neither evidence of closure nor evidence of sensitivity" in t["reading"]
+    assert "least robust position" in t["why_it_is_not_a_promotion"]
+
+
+def test_l5_is_the_one_route_that_omits_the_margin_guard() -> None:
+    from canine_onc.escape.l5_burden_scale import l5_omits_the_margin_guard
+    from canine_onc.escape.lymphoma_closure_program import MARGIN_GUARD
+
+    g = l5_omits_the_margin_guard()
+    assert g["guard"] == MARGIN_GUARD
+    assert set(g["routes_that_apply_it"]) == {"L6", "L8", "L10"}
+    assert g["route_that_does_not"] == "L5"
+    assert g["status_unchanged_either_way"] is True
+    rows = {r["burden"]: r for r in g["by_burden"]}
+    coded = rows["as coded (L = 3.0 logs)"]
+    derived = rows["derived ceiling (L = 1.9543 logs)"]
+    # As coded the bare test already fails on a real interval.
+    assert coded["bare_n_failing"] > 100
+    # At the derived burden only the tie fails bare -- the guard makes it real.
+    assert derived["bare_n_failing"] == 1
+    assert derived["guarded_n_failing"] > 100
+    assert derived["guarded_pivot_ratio"] == pytest.approx(0.11, abs=1e-9)
+    # The fix is recommended, not applied: changing a live closure test is not this
+    # module's call.
+    assert "recorded rather than applied here" in g["recommendation"]
+
+
+def test_l5_joint_sweep_samples_all_four_axes() -> None:
+    from canine_onc.escape.l5_burden_scale import sample_joint_persister_space
+
+    r = sample_joint_persister_space(n=20000)
+    assert r["n_draws"] == 20002
+    assert r["corners_included"] is True
+    assert r["guard_applied"] is True
+    assert r["verdict"] == "PARAMETER_SENSITIVE"
+    assert r["worst_corner_closes"] is False
+    assert r["best_corner_closes"] is True
+    # Part of the box needs no persister agent at all (beta above the retirement rate).
+    assert 0.0 < r["fraction_needing_no_persister_agent"] < 1.0
+    assert "rather than choosing between them" in r["not_a_probability"]
+    with pytest.raises(ValueError, match="at least 2"):
+        sample_joint_persister_space(n=1)
+
+
+def test_l5_audit_changes_the_reasoning_not_the_status() -> None:
+    from canine_onc.escape.l5_burden_scale import l5_audited
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    v = l5_audited()
+    assert v["status"] == "PARTIAL"
+    assert v["status_unchanged_by_this_audit"] is True
+    assert v["guard_applied_by_l5"] is False
+    assert v["tie_n_failing_of_n_samples"] == (1, 2002)
+    assert "correct and its reasoning is not" in v["the_headline"]
+    assert "neither of which is the status" in v["what_should_change"]
+    assert "fourth" in v["pattern_with_reports_067_069"]
+
+    summary = program_closure_summary()
+    l5 = next(d for d in summary["decisions"] if d.route == "L5")
+    assert l5.status == "PARTIAL"
+    assert "L5" in summary["partial"]

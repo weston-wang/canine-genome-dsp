@@ -1575,3 +1575,25 @@ either direction). Third variant of the 067/068 pattern.
 
 Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
 L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 070 — L5 audited (no ledger change)
+
+`canine_onc.escape.l5_burden_scale`. The requirement `max(0, ln(10)*L/T - beta)` reads
+only `beta`, `T` and `L` — `alpha` and `tau` never appear (nine combinations verified
+identical at 0.028376/day). Fourth collapse: it depends on `L/T` and is linear in
+`beta` with slope −1, retiring the route entirely at `beta >= 0.038376/day`. Two burden
+scales for one disease: L4's DERIVED 1.9543-log ceiling (PMID 34125606) versus L5's
+unjustified 3.0 logs, a 1.8918x overstatement — not corrected here, because the rival
+reading (absolute burden at presentation) points the opposite way. At the derived
+burden the requirement and the transferred range's bottom coincide to 1.735e-18 by
+independent chains, and the sweep then closes 2001/2002 with the one failure being the
+endpoint at that margin — a floating-point artifact, not a sensitivity. L5 is also the
+one route omitting `MARGIN_GUARD`: with it the pivot moves 0.1000 → 0.1100 and failures
+go 1 → 142 of 2002. Joint MC over (L, T, beta, ratio) with the guard, 20,002 draws with
+corners: 0.68068 closing, PARAMETER_SENSITIVE, 0.12594 of the box needing no persister
+agent at all.
+
+Status right, reasoning not. Fourth variant of the 067–069 pattern.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10)
+/ 1 OPEN (L4) → NOT DURABLE.

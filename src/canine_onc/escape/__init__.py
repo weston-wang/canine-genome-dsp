@@ -328,6 +328,20 @@ from canine_onc.escape.l4_residual_identifiability import (
     l4_is_identifiable_and_unmeasured,
     l4_residual_routes,
 )
+from canine_onc.escape.l5_burden_scale import (
+    AS_CODED_BURDEN_LOGS,
+    AS_CODED_HORIZON_DAYS,
+    AS_CODED_WAKE_RATE_PER_DAY,
+    BurdenScale,
+    burden_scales,
+    l5_audited,
+    l5_omits_the_margin_guard,
+    persister_requirement,
+    sample_joint_persister_space,
+    the_exact_tie,
+    the_requirement_ignores_alpha_and_tau,
+    wake_rate_that_retires_the_route,
+)
 from canine_onc.escape.l6_pivot_bracket import (
     ASSUMED_POINT_PENETRATION,
     GLUCOCORTICOID_ARM,
@@ -1237,4 +1251,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_pivot_is_an_initial_condition",
     "the_requirement_text_omits_protection",
     "the_route_turns_on_protection_not_adherence",
+    # report 070: L5's burden scale, the exact tie, and the missing margin guard
+    "AS_CODED_BURDEN_LOGS",
+    "AS_CODED_HORIZON_DAYS",
+    "AS_CODED_WAKE_RATE_PER_DAY",
+    "BurdenScale",
+    "burden_scales",
+    "l5_audited",
+    "l5_omits_the_margin_guard",
+    "persister_requirement",
+    "sample_joint_persister_space",
+    "the_exact_tie",
+    "the_requirement_ignores_alpha_and_tau",
+    "wake_rate_that_retires_the_route",
 ]

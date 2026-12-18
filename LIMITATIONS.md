@@ -1049,3 +1049,41 @@ assumption rather than a result.
 two arms their closing mechanism names; L8 has a model that cannot represent the
 stratification its own parameters describe. In all three the defect was invisible
 while the route was judged on a point value of one parameter.
+
+## Report 070 — L5's status is right and its reasoning is not
+
+Auditing L5 (`canine_onc.escape.l5_burden_scale`):
+
+1. **The requirement reads three of five parameters.** `min_persister_kill` is
+   `max(0, ln(10)*L/T - beta)`; `alpha` and `tau` never appear (verified over nine
+   combinations). The full `PersisterKinetics` built at the decision site is inert at
+   the point the threshold is set — though both do drive `on_therapy_rate` and
+   `eradication_rate_cap`.
+2. **Fourth collapse.** The requirement depends on `L/T`, not on burden and horizon
+   separately, and is linear in `beta` with slope −1 — so a *higher* wake rate makes
+   closure easier and the route retires at `beta >= 0.038376/day`.
+3. **Two burden scales for one disease.** L4 works inside a `DERIVED` 1.9543-log
+   ceiling (`bar*MST/ln10`, PMID 34125606) that the program text cites by name; L5
+   prices against 3.0 logs, justified nowhere. Repricing lowers the requirement 1.8918x
+   to 0.015000/day. **Not imposed:** the derived figure is the diagnosis-to-lethal
+   headroom, while an eradication claim arguably needs the absolute burden at
+   presentation, which is far larger than 3.0 logs and would *raise* the requirement.
+   The candidate corrections point opposite ways, so the requirement being wrong does
+   not imply the route is closeable.
+4. **An exact tie.** At the derived burden the requirement (0.015000/day) and the
+   bottom of the transferred range (0.10 × 0.15 = 0.015000/day) agree to 1.735e-18 by
+   independent chains. The sweep then returns PARAMETER_SENSITIVE with 2001/2002
+   closing, the one failure being the endpoint missing by that margin — a
+   floating-point artifact, and evidence of neither closure nor sensitivity.
+5. **L5 omits `MARGIN_GUARD`.** L6, L8 and L10 all apply it; L5 tests `kp >= need`
+   bare. With the guard the pivot ratio moves 0.1000 → 0.1100 and failures rise from
+   1 to 142 of 2002. The guard is what makes PARTIAL a finding rather than a rounding
+   error.
+
+L5 stays PARTIAL under every reading. Two corrections are recorded and neither is the
+status: reconcile the burden scale with L4's, and apply `MARGIN_GUARD` for consistency.
+Both are recorded rather than applied, because changing a live closure test belongs to
+the route's own module and the burden question needs a measurement to settle.
+
+The 180-day horizon is as ungrounded as the 3-log burden; it is swept (90–365 d) here
+without being resolved.
