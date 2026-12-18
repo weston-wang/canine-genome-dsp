@@ -6961,3 +6961,148 @@ def test_l6_audit_does_not_promote_the_route_and_names_the_pattern() -> None:
     l6 = next(d for d in summary["decisions"] if d.route == "L6")
     assert l6.status == "PARTIAL"
     assert "L6" in summary["partial"]
+
+
+# ---------------------------------------------------------------------------
+# Report 069: L8 averages two strata whose kill rates differ 36.7-fold.
+# ---------------------------------------------------------------------------
+
+
+def test_l8_collapses_to_one_dimensionless_ratio() -> None:
+    """``f*pi <= 1 - (1+G)/kappa`` -- bar and kill collapse into ``kappa``."""
+    from canine_onc.escape.l8_shielded_compartment import (
+        collapse_to_one_ratio,
+        protection_ceiling,
+    )
+    from canine_onc.escape.lymphoma_closure_program import (
+        BACKBONE_KILL_SWEEP,
+        LYMPHOMA_BAR_PER_DAY,
+        MARGIN_GUARD,
+    )
+
+    c = collapse_to_one_ratio()
+    assert c["minimum_kappa"] == pytest.approx(1.0 + MARGIN_GUARD)
+    assert c["minimum_kill_per_day"] == pytest.approx(LYMPHOMA_BAR_PER_DAY * 1.1)
+    # At the sweep floor the backbone sits at the bar and tolerates no shielding at all.
+    floor = c["by_backbone_kill"][0]
+    assert floor["systemic_kill_per_day"] == pytest.approx(BACKBONE_KILL_SWEEP[0])
+    assert floor["shielded_fraction_ceiling"] < 0.0
+    assert floor["any_shielding_tolerable"] is False
+    # The ceiling is monotone increasing in the backbone kill.
+    ceilings = [r["shielded_fraction_ceiling"] for r in c["by_backbone_kill"]]
+    assert ceilings == sorted(ceilings)
+    assert protection_ceiling(BACKBONE_KILL_SWEEP[1]) == pytest.approx(0.633333, abs=1e-6)
+    with pytest.raises(ValueError):
+        protection_ceiling(0.0)
+
+
+def test_l8_governing_condition_is_on_protection_not_adherence() -> None:
+    """The inversion, cross-checked against the live model's own averaged figure."""
+    from canine_onc.escape.l8_shielded_compartment import (
+        PROTECTION_SWEPT_WORST_CASE,
+        the_route_turns_on_protection_not_adherence,
+    )
+
+    i = the_route_turns_on_protection_not_adherence()
+    assert i["condition_is_independent_of_f"] is True
+    # The audit must not quietly re-derive the averaged kill: it matches the live model.
+    assert i["averaged_kill_matches_the_live_model"] is True
+    # The swept protection is far above the ceiling the shielded stratum needs.
+    assert PROTECTION_SWEPT_WORST_CASE > i["protection_ceiling_at_the_sweep_top"]
+    assert i["shielded_kill_per_day"] == pytest.approx(0.0027, abs=1e-9)
+    assert i["requirement_per_day"] == pytest.approx(0.099, abs=1e-9)
+    assert i["shortfall_factor"] == pytest.approx(36.6667, abs=1e-3)
+    # At the quoted pivot the averaged reading closes and the shielded one does not.
+    assert i["the_two_readings_disagree_at_the_pivot"] is True
+    # And the audit must credit the sweep for being conservative about pi's direction.
+    assert i["pinning_pi_high_is_conservative_for_the_model_as_written"] is True
+
+
+def test_l8_shielded_reading_is_never_more_optimistic() -> None:
+    """Resolving the strata can only make the route harder, never easier."""
+    from canine_onc.escape.l8_shielded_compartment import ShieldedReading
+
+    for k in (0.090, 0.135, 0.180, 0.270):
+        for pi in (0.0, 0.25, 0.5, 0.633333, 0.9, 0.99, 1.0):
+            for f in (0.0, 0.1, 0.5, 0.633333, 0.99, 1.0):
+                r = ShieldedReading(systemic_kill_per_day=k, protection=pi,
+                                    adherent_fraction=f)
+                assert r.shielded_kill_per_day <= r.averaged_kill_per_day + 1e-12
+                if r.shielded_reading_closes:
+                    assert r.averaged_reading_closes, (k, pi, f)
+    with pytest.raises(ValueError, match="protection"):
+        ShieldedReading(systemic_kill_per_day=0.27, protection=1.5, adherent_fraction=0.5)
+
+
+def test_l8_pivot_is_an_initial_condition_that_undoes_itself() -> None:
+    """The shielded stratum takes over in days, using the repo's own L2 arithmetic."""
+    from canine_onc.escape.l8_shielded_compartment import (
+        REPORTED_PIVOT_ADHERENT_FRACTION,
+        shielded_takeover_days,
+        the_pivot_is_an_initial_condition,
+    )
+
+    t = the_pivot_is_an_initial_condition()
+    assert t["share_gain_rate_per_day"] == pytest.approx(0.270 * 0.99)
+    assert t["days_from_the_reported_pivot"] == pytest.approx(15.15, abs=0.05)
+    assert "antigen_negative_takeover_days" in t["credited_to"]
+    # Takeover is faster from a larger starting fraction, and finite throughout.
+    days = [r["days_to_99_percent"] for r in t["takeover"]]
+    assert days == sorted(days, reverse=True)
+    assert all(math.isfinite(d) and d > 0 for d in days)
+    # From 1% it still takes over inside five weeks.
+    assert shielded_takeover_days(0.01) == pytest.approx(34.38, abs=0.05)
+    # With no protection the strata never diverge.
+    assert shielded_takeover_days(0.5, protection=0.0) == math.inf
+    with pytest.raises(ValueError, match="must exceed"):
+        shielded_takeover_days(REPORTED_PIVOT_ADHERENT_FRACTION, target_fraction=0.5)
+
+
+def test_l8_requirement_text_quotes_the_pivot_at_pi_equals_one() -> None:
+    """A small internal inconsistency, and it errs on the strict side."""
+    from canine_onc.escape.l8_shielded_compartment import (
+        the_requirement_text_omits_protection,
+    )
+
+    d = the_requirement_text_omits_protection()
+    assert d["reported_in_the_requirement"] == pytest.approx(0.633333, abs=1e-6)
+    assert d["pivot_consistent_with_the_sweep"] == pytest.approx(0.639731, abs=1e-6)
+    assert d["discrepancy"] > 0.0  # the reported pivot is the stricter one
+    assert "STRICTER" in d["direction"]
+
+
+def test_l8_joint_sweep_separates_the_two_readings() -> None:
+    from canine_onc.escape.l8_shielded_compartment import sample_joint_niche_space
+
+    r = sample_joint_niche_space(n=20000)
+    assert r["n_draws"] == 20002
+    assert r["corners_included"] is True
+    assert r["shielded_is_never_more_optimistic"] is True
+    assert r["closing_fraction_shielded"] < r["closing_fraction_averaged"]
+    assert r["verdict_averaged"] == r["verdict_shielded"] == "PARAMETER_SENSITIVE"
+    assert 0.0 < r["fraction_where_the_readings_disagree"] < 1.0
+    assert "never as the verdict" in r["not_a_probability"]
+    with pytest.raises(ValueError, match="at least 2"):
+        sample_joint_niche_space(n=1)
+
+
+def test_l8_audit_neither_promotes_nor_demotes_the_route() -> None:
+    """The compartment reading is worse, so no promotion; pi is unmeasured, so no demotion."""
+    from canine_onc.escape.l8_shielded_compartment import l8_audited
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    v = l8_audited()
+    assert v["status"] == "PARTIAL"
+    assert v["status_unchanged_by_this_audit"] is True
+    assert v["condition_is_independent_of_f"] is True
+    assert "cannot be promoted" in v["why_still_partial"]
+    assert "not demoted to OPEN" in v["why_still_partial"]
+    assert "EITHER direction" in v["why_still_partial"]
+    # The audit's output is a change to the REQUIREMENT, not to the status.
+    assert "requirement text" in v["what_should_change"]
+    assert "third variant" in v["pattern_with_reports_067_and_068"]
+
+    summary = program_closure_summary()
+    l8 = next(d for d in summary["decisions"] if d.route == "L8")
+    assert l8.status == "PARTIAL"
+    assert "L8" in summary["partial"]

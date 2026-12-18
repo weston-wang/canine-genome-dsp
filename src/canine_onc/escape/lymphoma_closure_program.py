@@ -979,6 +979,46 @@ def _decide_l8() -> RouteDecision:
                 "structural fractions rather than on a named mechanism, so it is the first "
                 "thing to measure and the claim most likely to move."
             ),
+            (
+                "AUDITED in report 069 (l8_shielded_compartment). THE SWEEP FROZE THE "
+                "PARAMETER THAT GOVERNS. Closure here is k*(1 - f*pi) >= bar*(1+G), i.e. "
+                "f*pi <= 1 - (1+G)/kappa with kappa = k/bar, so both rates collapse into one "
+                "dimensionless ratio and the two parameters enter only as their product -- "
+                "the same collapse as L4 (depth L cancels) and L10 (g0 and the bar cancel). "
+                "But k*(1 - f*pi) is a POPULATION AVERAGE over a shielded stratum of size f "
+                "killed at k*(1-pi) and a free stratum killed at k. A two-stratum population "
+                "does not decline as one exponential at the mean rate; it declines as a sum "
+                "of two, and the slower term dominates. Resolving the compartments, the "
+                "shielded stratum clears the bar iff k*(1-pi) >= bar*(1+G), i.e. "
+                "pi <= 1 - (1+G)/kappa = 0.6333 at the sweep top -- a condition that does "
+                "NOT involve f at all. The sweep pins pi = 0.99, where the shielded stratum "
+                "is killed at 0.270*0.01 = 0.0027/day against a 0.099/day requirement, short "
+                "by a factor of 36.7. Pinning pi high is genuinely conservative for the model "
+                "as written; the defect is that the averaged model is the wrong object for a "
+                "conjunction decided on the worst stratum. Joint Monte Carlo over (f, pi, k), "
+                "20,002 draws with both corners: the averaged reading closes 62.359% of the "
+                "box and the compartment-resolved reading 33.292%, the two disagreeing in "
+                "29.067% of draws, with the shielded reading verified never more optimistic."
+            ),
+            (
+                "AND THE PIVOT IS AN INITIAL CONDITION, not a requirement (report 069). The "
+                "strata are killed at k*(1-pi) and k, so the shielded one gains share at "
+                "k*pi = 0.2673/day and the odds ratio grows exponentially. Using the same "
+                "arithmetic this repository already applies to L2's antigen-negative "
+                "compartment (cell_therapy.antigen_negative_takeover_days), from the quoted "
+                "pivot f = 0.6333 the shielded stratum reaches 99% of the burden in 15.2 "
+                "days, from f = 0.10 in 25.4 days and from f = 0.01 in 34.4 days -- all "
+                "inside any plausible treatment window. So 'the adherent fraction stays under "
+                "~0.63' describes a quantity that undoes itself within weeks. The requirement "
+                "text should name pi and the takeover time rather than a bound on f. Also "
+                "recorded for accuracy: that text computes the pivot as 1 - bar*(1+G)/k = "
+                "0.6333, which solves the condition at pi = 1, while the sweep that sets the "
+                "status uses pi = 0.99, whose pivot is 0.6397; the reported figure is the "
+                "STRICTER of the two, so nothing is overstated, but they should agree. L8 is "
+                "neither promoted (the compartment reading is worse, not better) nor demoted "
+                "to OPEN (pi has no canine value in EITHER direction, and a demotion on an "
+                "assumed pi would be as unfounded as a closure on one)."
+            ),
         ),
     )
 

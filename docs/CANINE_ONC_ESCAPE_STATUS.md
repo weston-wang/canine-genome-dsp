@@ -1552,3 +1552,26 @@ arms the closing mechanism names.
 
 Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
 L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 069 — L8 audited (no ledger change)
+
+`canine_onc.escape.l8_shielded_compartment`. Closure collapses to
+`f*pi <= 1 - (1+G)/kappa`, `kappa = k/bar`. But `k*(1 - f*pi)` averages a shielded
+stratum killed at `k*(1-pi)` with a free stratum killed at `k`; resolving them, the
+shielded stratum clears iff `pi <= 1 - (1+G)/kappa = 0.6333` at the sweep top, a
+condition independent of `f`. The sweep pins `pi = 0.99`, where the shielded stratum
+is killed at 0.0027/day against 0.099/day — short by 36.7×. So the live decision froze
+the governing parameter and swept the one that drops out. Joint MC over (f, pi, k),
+20,002 draws with corners: averaged 0.62359 closing vs compartment-resolved 0.33292,
+disagreeing in 0.29067 of draws, shielded verified never more optimistic. Takeover
+(credited to `cell_therapy.antigen_negative_takeover_days`): the shielded stratum
+reaches 99% of burden in 15.2 d from the quoted pivot, 34.4 d from f=0.01 — the pivot
+is an initial condition, not a requirement. Also: the requirement quotes the pivot at
+an implicit `pi = 1` (0.633333) while the sweep uses 0.99 (0.639731); the reported
+figure is the stricter one.
+
+L8 neither promoted (compartment reading is worse) nor demoted (`pi` unmeasured in
+either direction). Third variant of the 067/068 pattern.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
+L10) / 1 OPEN (L4) → NOT DURABLE.

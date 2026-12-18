@@ -1003,3 +1003,49 @@ the two arms its closing mechanism names, and in both the defect was invisible w
 the route was judged on a point value.
 
 L6 stays PARTIAL.
+
+## Report 069 — L8 averages two strata whose kill rates differ 36.7-fold
+
+Auditing L8 (`canine_onc.escape.l8_shielded_compartment`): the sweep varies the
+adherent fraction `f` with protection pinned at `pi = 0.99`. Pinning `pi` high is
+conservative for the model as written, so the direction is not the defect.
+
+**The collapse.** Closure is `f*pi <= 1 - (1+G)/kappa` with `kappa = k/bar`: both
+rates collapse into one ratio and the parameters enter only as their product. Below
+`kappa = 1.10` no shielding is tolerable, which is why the sweep floor fails at every
+`f`.
+
+**The inversion.** `k*(1 - f*pi)` is a population average over a shielded stratum
+killed at `k*(1-pi)` and a free stratum killed at `k`. A two-stratum population
+declines as a sum of two exponentials, and the slower term dominates. The shielded
+stratum clears the bar iff `k*(1-pi) >= bar*(1+G)`, i.e. `pi <= 0.6333` at the sweep
+top — **independent of f**. At the swept `pi = 0.99` the shielded stratum is killed at
+0.0027/day against a 0.099/day requirement, short by 36.7×. So L8 turns on the
+protection coefficient and the live decision froze exactly that parameter while
+sweeping the one that drops out. Joint MC over (f, pi, k), 20,002 draws with corners:
+the averaged reading closes 62.359% of the box, the compartment-resolved reading
+33.292%, disagreeing in 29.067% of draws; the shielded reading is verified never more
+optimistic.
+
+**The pivot is an initial condition.** The shielded stratum gains share at
+`k*pi = 0.2673/day`, so using the repo's own L2 takeover arithmetic
+(`cell_therapy.antigen_negative_takeover_days`) it reaches 99% of the burden in 15.2
+days from the quoted pivot and 34.4 days from `f = 0.01`. "The adherent fraction stays
+under ~0.63" describes a quantity that undoes itself within weeks.
+
+**Smaller inconsistency.** The requirement text computes the pivot at an implicit
+`pi = 1` (0.633333) while the sweep uses `pi = 0.99` (0.639731). The reported figure
+is the stricter one, so nothing is overstated; they should still agree.
+
+L8 stays PARTIAL — not promoted (the compartment reading is worse), not demoted (`pi`
+has no canine value in either direction). What should change is the requirement text.
+
+**Caveat on the takeover arithmetic:** it assumes the strata exchange slowly relative
+to `k*pi`. Adhesion is reversible and a fast-exchange regime would blunt the takeover;
+no canine exchange rate is reported, so the slow-exchange reading is stated as an
+assumption rather than a result.
+
+**Pattern across 067–069:** L10 and L6 have models that cannot represent one of the
+two arms their closing mechanism names; L8 has a model that cannot represent the
+stratification its own parameters describe. In all three the defect was invisible
+while the route was judged on a point value of one parameter.

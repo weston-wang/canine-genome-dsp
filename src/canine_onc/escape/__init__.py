@@ -352,6 +352,20 @@ from canine_onc.escape.l7_stratification import (
     sweep_l7_by_retained_sensitivity,
     the_citation_refutes_a_constant,
 )
+from canine_onc.escape.l8_shielded_compartment import (
+    PROTECTION_SWEPT_WORST_CASE,
+    REPORTED_PIVOT_ADHERENT_FRACTION,
+    ShieldedReading,
+    collapse_to_one_ratio,
+    l8_audited,
+    protection_ceiling,
+    sample_joint_niche_space,
+    shielded_compartment_kill,
+    shielded_takeover_days,
+    the_pivot_is_an_initial_condition,
+    the_requirement_text_omits_protection,
+    the_route_turns_on_protection_not_adherence,
+)
 from canine_onc.escape.l10_dependency_product import (
     ASSUMED_PLASTICITY_WORST_CASE,
     ASSUMED_PRIMARY_FRACTION,
@@ -1210,4 +1224,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sample_joint_cns_space",
     "the_derivation_is_not_wired_in",
     "the_model_cannot_price_the_glucocorticoid",
+    # report 069: L8 averages two strata whose rates differ 36.7-fold
+    "PROTECTION_SWEPT_WORST_CASE",
+    "REPORTED_PIVOT_ADHERENT_FRACTION",
+    "ShieldedReading",
+    "collapse_to_one_ratio",
+    "l8_audited",
+    "protection_ceiling",
+    "sample_joint_niche_space",
+    "shielded_compartment_kill",
+    "shielded_takeover_days",
+    "the_pivot_is_an_initial_condition",
+    "the_requirement_text_omits_protection",
+    "the_route_turns_on_protection_not_adherence",
 ]
