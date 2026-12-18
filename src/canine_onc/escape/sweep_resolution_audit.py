@@ -91,7 +91,7 @@ ROUTE_SWEEP_TRANSITIONS: dict[str, int] = {
     "_decide_l5": 1,
     "_decide_l6": 1,
     "_decide_l7": 1,
-    "_decide_l8": 1,
+    "_decide_l8": 0,  # report 103: the shielded stratum clears at every point of the rate bracket
     "_decide_l9": 0,
     "_decide_l10": 1,
 }

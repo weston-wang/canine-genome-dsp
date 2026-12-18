@@ -2238,3 +2238,32 @@ L4 moved from OPEN to CLOSED on a phagocytic arm. The limitations of that promot
   decided against `bar*(1+MARGIN_GUARD)`; the other four still used the bare bar, and seven of
   ten routes still do. A reader still cannot tell from a route's status which bar decided it.
 - **The verdict did not move.** Five PARTIAL routes remain and the conjunction still fails.
+
+## Report 103 — L8's closure, and what it does not settle
+
+L8 moved from PARTIAL to CLOSED on the compartment-resolved condition report 069 named. The
+limitations of that promotion:
+
+- **The grade is TRANSFERRED.** The niche in which the rate was measured is a disseminated NSG
+  mouse, not a canine lymph node. The direction is argued conservative (impaired NSG
+  macrophages, no T/B/NK help) but that is an argument, so no floor is claimed.
+- **The day-6 effect size is in a figure.** That arm -- treatment begun once imaging had
+  confirmed dissemination -- is the direct test of the niche question and is positive on burden,
+  but the fold reduction is in Fig. 4F of PMID 27856424 and is not extractable here. No number
+  is invented for it.
+- **The day-6 survival null is answered by power, not by data.** What is computed is the effect
+  size the route's requirement implies (a 4-9% survival extension on a 21-day control course in
+  cohorts of 7-10), not an alpha or a beta: the cohort's survival distribution is unpublished.
+- **Report 100's in-node flux is a scale check only.** The dog's spontaneous clearance is largely
+  engulfment of cells that have already died; CD47 blockade enables engulfment of viable cells.
+  Shared compartment, different substrate. The route is decided on the direct in-vivo
+  disseminated rate so that no substitution between the two is needed.
+- **The double-count argument has a stated failure mode.** Treatment began at 24 h in the priced
+  arm, so homing and clearance overlap and the split between circulating and tissue-resident
+  kill is unresolved.
+- **The adherent fraction of canine nodal lymphoma is still unmeasured.** Report 069 asked for
+  it; the deciding condition does not contain it, which is not the same as it being unimportant.
+- **If the double-count argument is rejected outright**, the route fails only for an in-niche
+  retention below 0.2928.
+- **The verdict did not move.** L5, L6, L7 and L10 remain PARTIAL and the conjunction still
+  fails.

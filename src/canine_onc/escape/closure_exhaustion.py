@@ -174,7 +174,11 @@ BLOCKERS: dict[str, str] = {
     "L5": "a missing bracket, not biology",
     "L6": "a parameter range that straddles the threshold",
     "L7": "a parameter range that straddles the threshold",
-    "L8": "both levers exhausted -- rate short 36.2x, depth short 9.4 logs",
+    # L8 was here until report 103, as "both levers exhausted -- rate short 36.2x, depth short
+    # 9.4 logs". Both levers WERE exhausted for the arms then priced. The shortfall was in the
+    # shielded stratum, where CAM-DR raises the apoptotic threshold; an arm that requires no
+    # apoptosis is not discounted by it, and its rate was measured in a disseminated model.
+    # The route is CLOSED and no longer carries a blocker.
     "L10": "a missing model term (report 067's q)",
 }
 
@@ -187,7 +191,8 @@ WHAT_EACH_ROUTE_NEEDS: dict[str, str] = {
     "L5": "a bracket for delivered antibody effector function in dogs",
     "L6": "the delivered CNS penetration of this program, collapsing an 0.80-wide bracket",
     "L7": "the DISTRIBUTION, not the mean, of retained backbone sensitivity in the subclone",
-    "L8": "a mechanism that reduces niche protection depth by 22.08%",
+    # L8's entry read: "a mechanism that reduces niche protection depth by 22.08%". Report 103
+    # did not reduce the protection depth; it supplied an arm the protection does not apply to.
     "L10": "a CB-839 dose-response growth RATE in canine multicentric B-cell lymphoma",
 }
 

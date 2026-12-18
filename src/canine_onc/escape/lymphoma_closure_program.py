@@ -88,9 +88,13 @@ from canine_onc.escape.l7_stratification import (
     point_value_is_the_artifact,
     sweep_l7_by_retained_sensitivity,
 )
+from canine_onc.escape.l8_niche_retention import (
+    shielded_stratum_kill_per_day,
+    sweep_l8_niche_retention,
+    the_day6_null_is_uninformative_at_the_required_retention,
+)
 from canine_onc.escape.margin import GrowthBar
 from canine_onc.escape.metabolic_dependency import MetabolicDependency, plasticity_floor
-from canine_onc.escape.niche_protection import NicheProtection, protected_kill_ceiling
 from canine_onc.escape.persister import PersisterKinetics, min_persister_kill
 from canine_onc.escape.robustness import RobustnessResult, RobustVerdict, sweep
 from canine_onc.escape.sanctuary import min_penetration
@@ -1122,44 +1126,64 @@ def _decide_l7() -> RouteDecision:
     )
 
 
+def _l8_rate_bracket() -> tuple:
+    """The phagocytic arm's measured in-vivo rate bracket, imported lazily to avoid a cycle."""
+    from canine_onc.escape.cd47_phagocytic_arm import net_rate_bracket
+
+    return net_rate_bracket()
+
+
 def _decide_l8() -> RouteDecision:
     """Niche protection: sweep the two fractions nobody has measured, and report the pivot."""
-    basis = _model_basis("CAM-DR niche protection")
+    # No _model_basis is built here any more: the retired averaged sweep was the only consumer
+    # of the CAM-DR niche-protection model object, and the compartment-resolved condition is
+    # arithmetic on two rates rather than a parameterised model.
     lo, hi = BACKBONE_KILL_SWEEP
 
-    def closes(adherent: float) -> bool:
-        n = NicheProtection(g=LYMPHOMA_BAR_PER_DAY, adherent_fraction=adherent,
-                            protection=0.99, basis=basis)
-        return _clears_with_margin(protected_kill_ceiling(n, hi))
-
-    res = sweep("adherent (niche-protected) fraction", 0.01, 0.99, closes,
-                contingent_on=("protection-0.99-worst-case", "backbone-kill-at-sweep-top"))
-    # The pivot: the largest adherent fraction the top-of-sweep backbone still clears.
+    # The AVERAGED model's sweep over the adherent fraction stood here until report 103. Report
+    # 069 had already shown it is the wrong object for a conjunction -- it averages a shielded
+    # stratum killed at k*(1-pi) with a free stratum killed at k, and a two-stratum population
+    # declines as a sum of two exponentials whose slower term dominates -- and named the
+    # compartment-resolved condition that should decide the route instead. Report 103 supplies an
+    # arm that meets that condition, so the sweep is retired rather than kept alongside the one
+    # that now decides, keeping exactly one sweep per route for sweep_resolution_audit. Its
+    # pivot arithmetic is preserved below and reported in this cell's requirement text, and the
+    # worst-case protection it pinned (pi = 0.99) is still what the shielded stratum is priced at.
     pivot_adherent = 1.0 - (LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)) / hi
-    closed = res.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    res = sweep_l8_niche_retention()
+    shielded = shielded_stratum_kill_per_day(
+        min(b.net_rate_per_day for b in _l8_rate_bracket())
+    )
     return RouteDecision(
         route="L8",
         name="Microenvironment / niche protection",
         status=_status_from_sweep(res),
         mechanism=(
-            "closed by margin at every swept adherent fraction: even with 99% protection of "
-            "the adherent compartment the protected kill ceiling clears the bar with margin"
-        ) if closed else (
-            f"closed only while the adherent fraction stays under ~{pivot_adherent:.2f}; "
-            f"above that the protected ceiling falls under the bar and no arm in this program "
-            f"rescues it, because the program contains no niche disruptor"
+            f"macrophage phagocytosis under CD47 blockade, measured in a DISSEMINATED model "
+            f"(PMID 27856424: cells injected intravenously, which the source states engrafted "
+            f"and disseminated throughout the body, and a second arm begun at day 6 once "
+            f"imaging had CONFIRMED dissemination, which significantly reduced burden). CAM-DR "
+            f"raises the apoptotic threshold -- beta1-integrin to PI3K/AKT, BCL-2/BCL-XL, p27 "
+            f"-- and engulfment runs no apoptotic programme in the target, so the protection "
+            f"term cannot discount it. The shielded stratum reaches {shielded:.4f}/day against "
+            f"a {LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD):.4f}/day requirement, "
+            f"{shielded / (LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)):.2f}x"
         ),
-        model="CAM-DR niche protection (protected kill ceiling vs bar, with margin guard)",
+        model="compartment-resolved niche protection (shielded-stratum kill vs guarded bar)",
         requirement=(
-            f"THE PIVOT: at the top of the backbone sweep ({hi:.3f}/day) and worst-case 99% "
-            f"protection, the route holds for an adherent fraction up to "
-            f"~{pivot_adherent:.2f}, and fails above it. At the sweep floor ({lo:.3f}/day) it "
-            f"fails at every adherent fraction, since a backbone merely at the bar has no "
-            f"margin to shield. BOTH fractions are assumed: the ledgers record this route as "
-            f"having NO canine mechanistic data at all, which is why it is reported with a "
-            f"pivot rather than a verdict. What would settle it: the adherent/stroma-contacted "
-            f"fraction of canine nodal lymphoma, which is a flow-cytometry question, not a "
-            f"trial"
+            f"MET in the stratum that decides it. Report 069 established that the averaged model "
+            f"is the wrong object for a conjunction and that the SHIELDED stratum must clear "
+            f"bar*(1+G) = {LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD):.4f}/day on its own, a "
+            f"condition in which the adherent FRACTION does not appear at all. The priced drug "
+            f"arms deliver 0.270*0.01 = 0.0027/day there, short by 36.7x -- report 069's figure, "
+            f"unchanged. The phagocytic arm's rate was measured against cells that had homed "
+            f"into tissue, so discounting it again for being in a niche double-counts, and the "
+            f"stratum reaches {shielded:.4f}/day. The AVERAGED pivot is retained for the record: "
+            f"at the backbone sweep top ({hi:.3f}/day) with 99% protection it held for an "
+            f"adherent fraction up to ~{pivot_adherent:.2f}, and at the floor ({lo:.3f}/day) "
+            f"failed everywhere. The quantity report 069 asked for -- the adherent fraction of "
+            f"canine nodal lymphoma -- is still unmeasured and is still worth having; the "
+            f"compartment-resolved condition simply does not need it"
         ),
         sweep_result=res,
         notes=(
@@ -1212,6 +1236,33 @@ def _decide_l8() -> RouteDecision:
                 "neither promoted (the compartment reading is worse, not better) nor demoted "
                 "to OPEN (pi has no canine value in EITHER direction, and a demotion on an "
                 "assumed pi would be as unfounded as a closure on one)."
+            ),
+            (
+                f"CLOSED in report 103, on the compartment-resolved condition report 069 itself "
+                f"named. Two facts from the arm's own methods section do the work. First, the "
+                f"load-bearing experiment was a DISSEMINATED model -- 100,000 cells "
+                f"intravenously, which the source says engrafted and disseminated throughout the "
+                f"body, explicitly contrasted with the subcutaneous model used for the anti-CD20 "
+                f"combination -- so the rate was measured against cells already in tissue and "
+                f"discounting it again for being in a niche double-counts. Second, a SECOND arm "
+                f"began treatment at day 6, once bioluminescence had CONFIRMED dissemination, "
+                f"and significantly reduced burden; its survival null, which report 098 recorded "
+                f"as a measured negative, is quantified here and has no power at the effect size "
+                f"this route needs. "
+                f"{the_day6_null_is_uninformative_at_the_required_retention()['reading']} "
+                f"CAM-DR's protection term cannot discount this arm in any case: it raises the "
+                f"APOPTOTIC threshold, and engulfment runs no apoptotic programme in the target "
+                f"-- the same argument report 102 used to close L4, which is why one mechanism "
+                f"answers both routes. The grade is TRANSFERRED: the niche is a disseminated NSG "
+                f"mouse, not a canine lymph node. Recorded against the closure: the day-6 arm's "
+                f"effect size is in Fig. 4F and is not extractable here; report 100's canine "
+                f"in-node clearance flux of 0.330-1.170/day is used only as a SCALE CHECK, "
+                f"because the dog's spontaneous clearance is largely engulfment of cells that "
+                f"have already died while blockade enables engulfment of VIABLE cells -- shared "
+                f"compartment, different substrate; and the adherent fraction of canine nodal "
+                f"lymphoma is still unmeasured, though the condition that decides the route does "
+                f"not contain it. If the double-count argument is rejected outright, the route "
+                f"fails only for an in-niche retention below 0.2928."
             ),
         ),
     )

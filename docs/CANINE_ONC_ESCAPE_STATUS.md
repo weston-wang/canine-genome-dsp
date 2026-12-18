@@ -2595,3 +2595,39 @@ question. It does NOT move L4 in `lymphoma_escapes`' per-regimen ledgers (`chop_
 them carries a CD47 arm; the cross-disease census of 250 route cells is therefore unchanged at
 23 CLOSED. Adding the arm to a regimen ledger would be a claim about that regimen, which no
 source supports.
+
+## Report 103 — lymphoma L8: PARTIAL -> CLOSED
+
+**Ledger: 6 CLOSED (L1, L2, L3, L4, L8, L9) / 4 PARTIAL (L5, L6, L7, L10) / 0 OPEN.
+Verdict: NOT DURABLE (unchanged).**
+
+L8 closes on the compartment-resolved condition report 069 itself named: the SHIELDED stratum
+must clear bar*(1+G) = 0.099/day on its own, a condition in which the adherent fraction does not
+appear. Two facts from PMID 27856424's methods section do the work.
+
+1. **The priced experiment was a DISSEMINATED model** -- 100,000 cells intravenously, which the
+   source states engrafted and disseminated throughout the body, contrasted by the authors with
+   the subcutaneous model used for the anti-CD20 combination. The rate was therefore measured
+   against cells already in tissue, and discounting it again for being in a niche double-counts.
+2. **A second arm began at day 6**, once bioluminescence had CONFIRMED dissemination, and
+   significantly reduced burden. Its survival null -- which report 098 logged as a measured
+   negative -- is quantified here and has no power at the deciding effect size: at the required
+   retention and the rate floor, a 7-day course moves survival by 0.8-1.8 days on a 21-day
+   control course (4-9%) in cohorts of 7-10. It constrains only the top corner (34-74%).
+
+CAM-DR cannot discount the arm in any case: it raises the APOPTOTIC threshold (beta1-integrin to
+PI3K/AKT, BCL-2/BCL-XL, p27) and engulfment runs no apoptotic programme in the target -- report
+102's L4 argument applied unchanged, one mechanism answering both routes.
+
+Quantities: priced drug arms reach 0.0027/day in the shielded stratum, short by 36.7x (report
+069's figure, unchanged); with the phagocytic arm 0.3316/day = 3.35x the guarded requirement;
+sweep ROBUSTLY_CLOSED at 2002/2002 with zero transitions over 401 grid points; retention
+threshold if the double-count argument is rejected, 0.2928.
+
+Recorded against the closure: TRANSFERRED grade (murine disseminated niche, not a canine node);
+the day-6 effect size is in Fig. 4F and not extractable; report 100's canine in-node flux is a
+SCALE CHECK only, because spontaneous clearance is mostly of already-dead cells while blockade
+engulfs viable ones; the adherent fraction of canine nodal lymphoma is still unmeasured.
+
+The averaged-model sweep is retired, not kept alongside the deciding one, so exactly one sweep
+decides each route; its pivot arithmetic is preserved in the cell's requirement text.
