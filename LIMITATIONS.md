@@ -801,3 +801,22 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   bound and not an estimate: the true depth could be anywhere at or below 1.954 logs.
 - **The Marconato pair is not ingested into `ANCHORED_SURVIVAL`.** It is carried in
   `l4_closure_region.MARCONATO_TRIAL` only; the repository still has no lymphoma survival anchor.
+
+## Report 060 — phi resolved by transfer
+
+- **`phi = 1.0` rests on a mouse-thymocyte transfer.** The grade is `TRANSFERRED` and the
+  justification is topological, but it is not a canine B-cell measurement. A canine result showing
+  a p53-dependent component of glucocorticoid killing reopens the coordinate and restores report
+  059's two-dimensional region.
+- **Thymocytes are not lymphoma cells.** Both studies assayed normal thymocyte apoptosis; a
+  transformed canine B cell may route glucocorticoid signalling differently, and neither study
+  addresses lymphoma.
+- **The enhancement result is not used as a multiplier.** Glucocorticoid-induced apoptosis being
+  *increased* in p53-null mice is read only as making `phi = 1.0` conservative. Treating it as
+  `phi > 1` would convert an apoptosis-index observation into a kill-rate scaling, which it is not.
+- **The radiation floor uses radiobiological conventions.** A 2 Gy fraction and `alpha/beta = 10`
+  Gy are standard for tumour and early-responding tissue, not canine lymphoma measurements, and
+  the alpha/beta of canine lymphoid tumours is not established here.
+- **The linear-quadratic attribution is a model, not a partition.** Reading the beta term as the
+  mitotic-catastrophe component and the alpha term as the apoptotic one is the conventional
+  mechanistic interpretation; it is not a measured decomposition of canine radiation lethality.

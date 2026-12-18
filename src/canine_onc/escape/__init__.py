@@ -229,6 +229,13 @@ from canine_onc.escape.efflux_kinetics import (
     min_efflux_inhibition,
 )
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
+from canine_onc.escape.glucocorticoid_p53_independence import (
+    GLUCOCORTICOID_P53_INDEPENDENCE,
+    RESOLVED_P53_INDEPENDENT_SHARE,
+    l4_reduces_to_one_scalar,
+    p53_independent_share_claim,
+    radiation_apoptosis_is_p53_dependent,
+)
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
 from canine_onc.escape.identifiability import (
@@ -1056,4 +1063,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "required_p53_independent_share",
     "sample_closure_region",
     "vaccine_added_kill",
+    # report 060 -- phi resolved; L4 reduces to one scalar
+    "GLUCOCORTICOID_P53_INDEPENDENCE",
+    "RESOLVED_P53_INDEPENDENT_SHARE",
+    "l4_reduces_to_one_scalar",
+    "p53_independent_share_claim",
+    "radiation_apoptosis_is_p53_dependent",
 ]

@@ -6202,3 +6202,79 @@ def test_report_059_supersedes_058_and_leaves_the_ledger_at_one_open() -> None:
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
     assert l4.status == "OPEN"
     assert any("REPRICED in report 059" in n for n in l4.notes)
+
+
+# ---------------------------------------------------------------------------
+# Report 060 -- phi resolved by topology transfer; L4 reduces to one scalar
+# ---------------------------------------------------------------------------
+
+
+def test_the_p53_independence_claim_is_transferred_and_meets_the_bar() -> None:
+    """Mouse thymocyte data never becomes a canine measurement, and must still clear the bar."""
+    from canine_onc.escape.evidence import Grade, meets_bar
+    from canine_onc.escape.glucocorticoid_p53_independence import p53_independent_share_claim
+
+    claim = p53_independent_share_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.grade is not Grade.MEASURED
+    assert "mouse thymocyte" in claim.provenance.transfer_direction
+    assert "canine" in claim.provenance.transfer_direction
+    # evidence.py requires the justification in writing.
+    assert "topology" in claim.provenance.note.lower()
+    assert meets_bar(claim) is True
+
+
+def test_the_resolved_share_clears_l4s_requirement() -> None:
+    """phi = 1.0 against a requirement of 0.717, and the enhancement result makes it conservative."""
+    from canine_onc.escape.glucocorticoid_p53_independence import (
+        GLUCOCORTICOID_P53_INDEPENDENCE,
+        RESOLVED_P53_INDEPENDENT_SHARE,
+        l4_reduces_to_one_scalar,
+    )
+
+    d = l4_reduces_to_one_scalar()
+    assert RESOLVED_P53_INDEPENDENT_SHARE == 1.0
+    assert d["required_value"] == pytest.approx(0.7167, abs=1e-4)
+    assert d["requirement_met"] is True
+    # Not set above 1.0 despite the enhancement finding.
+    assert RESOLVED_P53_INDEPENDENT_SHARE <= 1.0
+    assert "increased" in GLUCOCORTICOID_P53_INDEPENDENCE["PMID:10435642"]["finding"]
+
+
+def test_l4_now_turns_on_one_bounded_number_and_stays_open() -> None:
+    """Resolving a coordinate is not closing a route."""
+    from canine_onc.escape.glucocorticoid_p53_independence import l4_reduces_to_one_scalar
+
+    d = l4_reduces_to_one_scalar()
+    assert d["L_must_be_at_most_logs"] == pytest.approx(0.7058, abs=1e-4)
+    assert d["L_ceiling_logs"] == pytest.approx(1.9543, abs=1e-4)
+    assert d["fraction_of_the_admissible_depth_range_that_closes"] == pytest.approx(
+        0.3611, abs=1e-4
+    )
+    assert d["verdict"] == "OPEN"
+    assert "refused five times" in d["why_still_open"]
+
+
+def test_the_radiation_arm_gains_a_derived_floor_that_changes_nothing() -> None:
+    """An honest negative: a floor on a fraction cannot rescue a rate bracket that reaches zero."""
+    from canine_onc.escape.glucocorticoid_p53_independence import (
+        radiation_apoptosis_is_p53_dependent,
+    )
+
+    d = radiation_apoptosis_is_p53_dependent()
+    assert d["derived_catastrophe_share"] == pytest.approx(2.0 / 12.0)
+    assert d["floor_on_the_catastrophe_rate_per_day"] < 0.002
+    assert d["as_a_share_of_the_bar"] < 0.02
+    assert "conventions" in d["caveat"]
+
+
+def test_report_060_leaves_the_governing_ledger_at_one_open() -> None:
+    """Two coordinates became one; no route's status moved."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert tuple(summary["open"]) == ("L4",)
+    assert set(summary["closed"]) == {"L1", "L2", "L9"}
+    l4 = next(d for d in summary["decisions"] if d.route == "L4")
+    assert l4.status == "OPEN"
+    assert any("SECOND COORDINATE RESOLVED in report 060" in n for n in l4.notes)

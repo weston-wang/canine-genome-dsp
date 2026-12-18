@@ -563,6 +563,28 @@ def _decide_l4() -> RouteDecision:
                 "coordinate is pinned, and the route stays OPEN."
                 ),
             (
+                "SECOND COORDINATE RESOLVED in report 060, and the route still does not close. The "
+                "share of glucocorticoid killing that survives TP53 loss is fixed at 1.0 on a "
+                "TRANSFERRED topology claim: apoptosis of thymocytes induced by dexamethasone is "
+                "undiminished in p53-deficient mice while irradiated thymocytes from the same "
+                "animals are resistant (PMID 8353276), and glucocorticoid-induced apoptosis is "
+                "CONSIDERABLY INCREASED in p53-nullizygous mice while radiation-induced apoptosis "
+                "is reduced (PMID 10435642) -- so the glucocorticoid-receptor route to the "
+                "mitochondrial pore does not pass through p53, and 1.0 is the conservative reading "
+                "rather than the optimistic one. The transfer is justified as TOPOLOGY rather than "
+                "magnitude: NR3C1 and BCL2L11 are conserved in the dog, the receptor is itself the "
+                "transcription factor that induces BIM, and the finding is the ABSENCE of a p53 "
+                "requirement. That clears the 0.717 requirement and collapses report 059's region "
+                "to ONE number: L4 closes if and only if the lethal-burden depth is at most 0.7058 "
+                "logs, 36.1% of the derived 1.9543-log ceiling. The same two papers also show "
+                "radiation-induced apoptosis IS p53-dependent, which gives the mitotic-catastrophe "
+                "fraction a derived floor of 0.1667 from the linear-quadratic beta share -- a real "
+                "gain over report 052's 'unmeasured across 0-1' that changes nothing, since at the "
+                "bottom of report 045's rate bracket it is 0.0016/day, 1.8% of the bar. The route "
+                "stays OPEN: a requirement that WOULD be met if an unpinned parameter fell in the "
+                "right part of its range is not a closure."
+                ),
+            (
                 "PREVALENCE CONFLATION, corrected in report 057 and NOT in this route's favour. "
                 "The 25.6% this cell cites is 11 of the 43 dogs in PMID 39922874's WGS cohort -- "
                 "a per-dog prevalence, not the share of cells in a tumour, which is how "

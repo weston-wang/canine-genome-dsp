@@ -1361,3 +1361,28 @@ axes are bounded and the region is 6.0% of the admissible box.
 **L4 stays OPEN**, now characterised by two bounded numbers with a computed boundary rather than
 by an absent lower bound. Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL /
 1 OPEN (L4), NOT DURABLE.
+
+### Report 060 — phi resolved by topology transfer (lymphoma L4)
+
+`canine_onc.escape.glucocorticoid_p53_independence` resolves the second of the two coordinates
+report 059 left on L4. The share of glucocorticoid killing that survives TP53 loss is fixed at 1.0
+on a TRANSFERRED claim: dexamethasone-induced thymocyte apoptosis is undiminished in p53-deficient
+mice while irradiated thymocytes from the same animals are resistant (PMID 8353276), and
+glucocorticoid-induced apoptosis is considerably INCREASED in p53-nullizygous mice while
+radiation-induced apoptosis is reduced (PMID 10435642). So 1.0 is the conservative reading, and
+the route's 0.717 requirement is met. Graded TRANSFERRED, never MEASURED, direction mouse
+thymocyte -> canine B-cell lymphoma, justified in writing as a TOPOLOGY rather than a magnitude
+transfer: NR3C1 and BCL2L11 are conserved in the dog, the receptor is itself the transcription
+factor inducing BIM, and the finding is the ABSENCE of a p53 requirement.
+
+The same two papers cut against the radiation arm. Radiation-induced apoptosis IS p53-dependent,
+so in a TP53-null cell only mitotic catastrophe survives, giving the catastrophe fraction a derived
+floor of 0.1667 from the linear-quadratic beta share at 2 Gy with alpha/beta = 10 Gy. This changes
+nothing: at the bottom of report 045's rate bracket it is 0.0016/day, 1.8% of the bar. Recorded as
+an honest negative and as report 058's asymmetry appearing a second time.
+
+L4 now turns on ONE bounded number -- it closes if and only if the lethal-burden depth is at most
+0.7058 logs, 36.1% of the derived 1.9543-log ceiling -- which is a measurable property of canine
+lymphoma geometry rather than of any drug. **L4 stays OPEN**: a requirement that would be met if an
+unpinned parameter fell in the right part of its range is not a closure. Governing ledger
+unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
