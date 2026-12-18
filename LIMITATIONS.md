@@ -678,3 +678,26 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - **A monotherapy survival datum bounds an arm, it does not price it.** The 50-day median says
   what prednisolone cannot do, not what it contributes inside a combination, where it may still
   carry non-zero weight.
+
+## Report 054 — L4 non-identifiability
+
+- **L4 is provably undecidable from the published EC50 summary**, not merely unmeasured. Two
+  moments of an 18-point non-negative sample permit a sensitive fraction anywhere in
+  [0.000, 0.833], and the interval is FLAT from 0.023 uM to 10 uM, so the ambiguity is intrinsic
+  to the summary rather than to the sensitivity threshold. No further summary statistic of the
+  same 18 values narrows it.
+- **This is a bound on what can be concluded, not a closure.** The published data is consistent
+  with a program that closes L4 and with one that cannot. Selecting the favourable end would be
+  choosing rather than deriving.
+- **The SD/SEM convention is not stated in the source.** Read as an SEM the implied SD is
+  700*sqrt(18) ~ 2970 and the interval widens to [0.000, 0.944]. The verdict is unchanged, but
+  the figure must carry its convention wherever it is reused; the two differ by 4.24x.
+- **The feasibility test is a sufficient condition over a restricted family.** It places the
+  sensitive group at the threshold and the remainder at a common value, which minimises spread
+  for that split; configurations outside this family cannot make a split feasible that the test
+  rejects, but the proof of that is structural reasoning about where extreme points of
+  moment-constrained sets lie, not an exhaustive search.
+- **A simulation cannot manufacture a constraint the data does not contain.** Where a route turns
+  on a parameter whose published summary spans the decision boundary, the honest computational
+  output is the feasible interval and a named data release -- not a point estimate drawn from
+  the favourable end.

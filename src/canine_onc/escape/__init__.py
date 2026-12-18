@@ -235,6 +235,17 @@ from canine_onc.escape.immune_dynamics import (
     max_immune_kill,
     min_checkpoint_relief,
 )
+from canine_onc.escape.l4_identifiability import (
+    EC50_MEAN_UM,
+    EC50_N_DOGS,
+    EC50_SD_UM,
+    TCELL_EC50_UM,
+    FeasibleSensitiveFraction,
+    feasible_sensitive_fraction,
+    l4_is_structurally_non_identifiable,
+    max_sensitive_count,
+    sd_convention_ambiguity,
+)
 from canine_onc.escape.lymphoma_closure_program import (
     BACKBONE_KILL_SWEEP,
     CNS_ANCHOR,
@@ -926,4 +937,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "p53_independent_arms_for_l4",
     "prednisolone_is_a_measured_canine_negative",
     "why_a_finite_median_survival_refutes_a_bar_clearing_arm",
+    # Report 054: L4 is non-identifiable from the published EC50 summary.
+    "EC50_MEAN_UM",
+    "EC50_N_DOGS",
+    "EC50_SD_UM",
+    "TCELL_EC50_UM",
+    "FeasibleSensitiveFraction",
+    "feasible_sensitive_fraction",
+    "l4_is_structurally_non_identifiable",
+    "max_sensitive_count",
+    "sd_convention_ambiguity",
 ]

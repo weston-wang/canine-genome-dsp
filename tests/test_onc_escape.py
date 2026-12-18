@@ -5698,3 +5698,81 @@ def test_l4_ledger_entry_carries_the_measured_negative_and_the_correction():
     assert "34125606" in notes
     assert "REQUIREMENT CORRECTED" in notes
     assert "sufficient, not necessary" in notes
+
+
+# --------------------------------------------------------------------------------------
+# Report 054: L4 is structurally non-identifiable from the published EC50 summary
+# --------------------------------------------------------------------------------------
+
+
+def test_zero_sensitive_dogs_is_always_feasible():
+    """17 at 123 uM and one at 3093 uM reproduce mean 288 and SD 700 with no sensitive dog."""
+    vals = [123.0] * 17 + [3093.0]
+    mean = sum(vals) / 18
+    sd = math.sqrt(sum((v - mean) ** 2 for v in vals) / 17)
+    assert mean == pytest.approx(288.0, abs=0.5)
+    assert sd == pytest.approx(700.0, abs=1.0)
+
+
+def test_the_feasible_interval_is_flat_in_the_threshold():
+    """The ambiguity is intrinsic to two moments, not to where sensitivity is drawn."""
+    from canine_onc.escape.l4_identifiability import feasible_sensitive_fraction
+
+    his = {feasible_sensitive_fraction(t).hi for t in (0.023, 0.1, 1.0, 10.0)}
+    assert len(his) == 1
+    assert his.pop() == pytest.approx(15 / 18)
+
+
+def test_max_sensitive_count_rejects_a_threshold_above_the_mean():
+    from canine_onc.escape.l4_identifiability import max_sensitive_count
+
+    with pytest.raises(ValueError, match="below the published mean"):
+        max_sensitive_count(500.0)
+    with pytest.raises(ValueError, match="may not be negative"):
+        max_sensitive_count(-1.0)
+
+
+def test_l4_is_non_identifiable_not_merely_unmeasured():
+    from canine_onc.escape.l4_identifiability import (
+        feasible_sensitive_fraction,
+        l4_is_structurally_non_identifiable,
+    )
+
+    f = feasible_sensitive_fraction()
+    assert f.lo == 0.0
+    assert f.hi == pytest.approx(15 / 18)
+    # An interval spanning the closure question is the definition of non-identifiable here.
+    assert f.is_identifiable is False
+    assert f.width > 0.8
+
+    r = l4_is_structurally_non_identifiable()
+    assert r["verdict"] == "NON-IDENTIFIABLE"
+    assert r["interval_is_flat_in_threshold"] is True
+    # It must say plainly that this is neither a closure nor a refutation.
+    assert "not a closure and not a refutation" in r["what_this_is_not"]
+    assert "Choosing the favourable end" in r["what_this_is_not"]
+    # And that the sufficient experiment is a data release, not a trial.
+    assert "already measured" in r["what_it_adds"]
+    assert "not a trial" in r["what_it_adds"]
+
+
+def test_an_identifiable_interval_is_recognised_as_such():
+    """The guard must not call everything non-identifiable."""
+    from canine_onc.escape.l4_identifiability import FeasibleSensitiveFraction
+
+    assert FeasibleSensitiveFraction(1.0, 0.6, 0.9, 18).is_identifiable is True
+    assert FeasibleSensitiveFraction(1.0, 0.0, 0.2, 18).is_identifiable is True
+    assert FeasibleSensitiveFraction(1.0, 0.1, 0.9, 18).is_identifiable is False
+    with pytest.raises(ValueError, match="lo <= hi"):
+        FeasibleSensitiveFraction(1.0, 0.9, 0.1, 18)
+
+
+def test_the_sd_convention_ambiguity_is_recorded_not_resolved():
+    from canine_onc.escape.l4_identifiability import sd_convention_ambiguity
+
+    a = sd_convention_ambiguity()
+    assert a["read_as_standard_error"]["implied_sd_um"] == pytest.approx(700 * math.sqrt(18))
+    # Widens the interval, but does not change the verdict -- that must be stated.
+    assert a["read_as_standard_error"]["interval"][1] > a["read_as_sample_sd"]["interval"][1]
+    assert a["does_the_conclusion_turn_on_it"] is False
+    assert "which was assumed" in a["note"]

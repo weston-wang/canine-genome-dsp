@@ -1222,3 +1222,23 @@ rate. `survival_margin.survival_margin_status` already encodes the same guard.
 
 **L4 remains OPEN**, with two of three candidate mechanisms now carrying measured canine
 refutations rather than silence. Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN.
+
+### Report 054 — L4 non-identifiability (lymphoma)
+
+`canine_onc.escape.l4_identifiability` computes what the repository had only asserted. The 18
+per-dog canine venetoclax EC50 values behind L4's one surviving candidate were published as a
+mean of 288 uM and an SD of 700 over 18 dogs (PMID 36433867). Enumerating every non-negative
+configuration consistent with those moments gives a feasible sensitive fraction of
+**[0.000, 0.833]**, FLAT across thresholds from the canine T-cell EC50 of 0.023 uM up to 10 uM.
+Zero is always feasible: 17 values at 123 uM and one at 3093 uM reproduce the moments exactly
+with no sensitive dog. The route closes near the top of the interval and fails near the bottom,
+so the published data is consistent with both.
+
+Verdict **NON-IDENTIFIABLE** in the sense `identifiability` defines -- the observable cannot
+recover the parameter however much more of it is collected -- which is strictly stronger than a
+data gap. The sufficient experiment is named exactly: the release of 18 already-measured values,
+not a trial and not a new assay. Independently tightens the 0-85.5% figure carried from another
+branch to 15/18 = 0.833. A second ambiguity (sample SD vs standard error; as SEM the interval
+widens to [0.000, 0.944]) is recorded without changing the verdict.
+
+**L4 remains OPEN.** Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.
