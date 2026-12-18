@@ -4313,3 +4313,113 @@ def test_the_program_reports_the_l5_transfer_rather_than_stranding_it():
     # The conjunction is unmoved: closing one route does not make a program durable.
     assert summary["verdict"] == "NOT DURABLE"
     assert summary["conjunction_holds"] is False
+
+
+# --- report 041: the effector-potency transfer ----------------------------------------
+
+
+def test_a_ceiling_transfer_can_never_produce_a_closed_status():
+    """The structural guard: an optimistic bound establishes a conditional, not a closure."""
+    from canine_onc.escape.effector_transfer import EffectorTransfer
+
+    with pytest.raises(ValueError, match="ceiling transfer cannot produce CLOSED"):
+        EffectorTransfer(
+            route="L9",
+            threshold_per_day=0.18,
+            threshold_basis="x",
+            status="CLOSED",
+            sweep_verdict="ROBUSTLY_CLOSED",
+            kill_bracket_per_day=(0.2, 0.4),
+            construct_quality_needed=(0.5, 0.9),
+            persistence_days_needed=(30.0, 60.0),
+        )
+
+
+def test_the_transfer_carries_its_direction_and_says_it_is_a_ceiling():
+    """A transfer without a direction is an assertion; this one bounds from ABOVE."""
+    from canine_onc.escape.effector_transfer import effector_route_ledger
+    from canine_onc.escape.evidence import Grade
+
+    prov = effector_route_ledger()["claim"].provenance
+    assert prov.grade is Grade.TRANSFERRED
+    assert "ABOVE" in prov.transfer_direction
+    assert "not a floor" in prov.transfer_direction.lower()
+    # And it must say why it is admissible where report 040's venetoclax transfer was not.
+    assert "no canine car-t potency exists" in prov.note.lower()
+    assert "contrary" in prov.note.lower()
+
+
+def test_kill_is_read_off_depth_and_time_and_includes_the_growth_offset():
+    """k = g + logs*ln10/T. Omitting g would credit the agent with the clone's own growth."""
+    from canine_onc.escape.effector_transfer import transferred_effector_kill
+
+    assert transferred_effector_kill(3.0, 30.0) == pytest.approx(
+        0.090 + 3.0 * math.log(10.0) / 30.0
+    )
+    # Halving the time doubles the kill ABOVE the bar, not the kill itself.
+    fast = transferred_effector_kill(3.0, 30.0) - 0.090
+    slow = transferred_effector_kill(3.0, 60.0) - 0.090
+    assert fast == pytest.approx(2.0 * slow)
+    for bad in ((0.0, 30.0), (3.0, 0.0), (-1.0, 30.0)):
+        with pytest.raises(ValueError):
+            transferred_effector_kill(*bad)
+
+
+def test_the_l9_threshold_is_read_out_of_the_checkpoint_model_not_asserted():
+    """Relief hits zero at kmax = g + bar, so the ceiling is 0.180/day, not a round multiple."""
+    from canine_onc.escape.effector_transfer import (
+        _TRANSFER_BASIS,
+        no_relief_ceiling_per_day,
+    )
+
+    assert no_relief_ceiling_per_day(_TRANSFER_BASIS) == pytest.approx(0.180, abs=1e-3)
+
+
+def test_both_effector_routes_land_partial_and_name_their_pivot():
+    """Three shrugs become three numbers; none of them becomes a closure."""
+    from canine_onc.escape.effector_transfer import effector_route_ledger
+
+    led = effector_route_ledger()
+    for key in ("l4", "l9"):
+        t = led[key]
+        assert t.status == "PARTIAL"
+        assert t.sweep_verdict == "PARAMETER_SENSITIVE"
+        lo, hi = t.construct_quality_needed
+        assert 0.0 < lo < 1.0 < hi  # reachable at one corner, unreachable at the other
+    assert led["l4"].threshold_per_day > led["l9"].threshold_per_day
+
+
+def test_the_measured_negative_is_not_transferred_outside_its_mechanism():
+    """L7's chemo cross-resistance bounds chemo rescue, and is not applied to an effector."""
+    from canine_onc.escape.effector_transfer import antigen_retention_requirement
+
+    req = antigen_retention_requirement()
+    assert "38961691" in req["why_cross_resistance_does_not_transfer"]
+    assert req["condition"].startswith("antigen retention")
+    # Report 035 result C: takeover time contains neither potency nor persistence, so it must
+    # depend only on the negative fraction.
+    days = req["takeover_days_by_negative_fraction"]
+    assert days[0.1] < days[0.01] < days[1e-3]
+
+
+def test_adding_an_effector_arm_leaves_no_open_route_and_still_fails_the_conjunction():
+    """The milestone and its limit, asserted together so neither can be quoted alone."""
+    from canine_onc.escape.effector_transfer import effector_augmented_program
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    before, after = program_closure_summary(), effector_augmented_program()
+    assert before["open"] == ("L4", "L7", "L9")
+    assert after["open"] == ()
+    assert after["conjunction_holds"] is False
+    assert after["verdict"] == "NOT DURABLE"
+    # Routes the arm does not touch are carried over unchanged, not silently upgraded.
+    assert set(before["closed"]) == set(after["closed"])
+
+
+def test_the_augmented_program_states_what_the_transfers_cost():
+    """A result that reports only its gain is a sales pitch."""
+    from canine_onc.escape.effector_transfer import effector_augmented_program
+
+    cost = effector_augmented_program()["what_it_cost"].lower()
+    assert "ceiling" in cost and "above" in cost
+    assert "not eliminated" in cost

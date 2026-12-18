@@ -370,3 +370,32 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   refusals — and it was live in the first run of this module. It is now verified against the
   exponential closed form, but it is a reminder that a numerical bug in a closure test is not
   symmetric in its consequences.
+
+## The effector-potency transfer (report 041)
+
+- **The transferred potency is a CEILING on a canine construct, not a floor.** Human CD19 CAR-T
+  products carry construct and manufacturing optimisation canine constructs do not, so a canine
+  construct may perform anywhere below 0.1412/day. Every verdict resting on it is capped at
+  PARTIAL by construction — `EffectorTransfer.__post_init__` raises on `CLOSED` and
+  `_status_capped_at_partial` maps `ROBUSTLY_CLOSED` to `PARTIAL`.
+- **The 30-day end of the time-to-CR bracket is an assumed restaging interval**, not a cited
+  figure. Only the 90-day end is anchored (PMID 35850429). Human response *rates* are not
+  transferred at all.
+- **CR depth in logs has never been measured in dogs.** Swept 2–4. Report 037 identified it; it
+  is now load-bearing for three routes instead of one, which makes it the single most valuable
+  unmet measurement in the lymphoma program.
+- **The MOMP-retention range (0.50–1.00) is a class-level transfer** with no canine number. The
+  closure sweeps use its pessimistic end so it cannot carry a verdict, but it is an assumption,
+  and the L4 chain is therefore **two transfers deep**.
+- **Construct quality (0.10–1.00 of human potency) is deliberately NOT swept into the verdicts.**
+  It is reported as the dominant unknown with its pivots, so the thresholds remain thresholds on
+  a measurable canine quantity rather than on a product of three assumptions. At the pessimistic
+  bracket corner both routes need construct quality **above 1.0**, i.e. they are unreachable
+  there even if a canine construct matched an optimised human product exactly.
+- **`effector_augmented_program` is a different program from `decide_all_routes`**, not a
+  reinterpretation of it. The seven routes the effector arm does not touch are carried over
+  verbatim. Nothing in the designed program's own ledger changed.
+- **No route OPEN is not the same as durable.** Under the augmented program 8 of 10 routes are
+  PARTIAL; a PARTIAL route is one where the bar is met under some conditions and not others, and
+  a dog is not treated under "some conditions." The conjunction fails.
+- No dog has received this combination. Nothing here is a clinical recommendation.

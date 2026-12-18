@@ -835,3 +835,53 @@ series/continued-fraction split and verified against the exponential closed form
 A numerical bug in a closure test is **not** symmetric in its consequences.
 
 **Designed program after 040: 2 CLOSED / 5 PARTIAL / 3 OPEN — verdict unchanged, NOT DURABLE.**
+
+## Report 041 — three open routes, one number
+
+The three routes report 040 left OPEN in lymphoma are not three problems. L4, L7 and L9 are all
+decided by **the per-day kill an antigen-directed cellular effector delivers in a dog**.
+
+- **L4 by irrelevance** — granzyme B cleaves caspase-3 and BID directly and complement MAC is
+  lytic, so neither traverses the MOMP block a BCL2-high clone raises. Same pattern as L1/L2.
+- **L7 by mechanism independence** — the 187-dog measured cross-resistance (PMID 38961691) is to
+  CCNU / L-asparaginase-prednisone / rabacfosadine. Applying it to an effector would transfer a
+  measured **negative** outside the mechanism it was measured in.
+- **L9 by raising the ceiling** — not by relieving the checkpoint, which report 035 showed is
+  hopeless at 1.10× the bar (persistence requirement scales as `(x−1)⁻²`).
+
+`k = g + logs·ln(10)/T`, CR depth swept 2–4 logs (never measured in dogs), time to CR swept
+30–90 d (90 d anchored to a 260-patient real-world cohort, PMID 35850429; **30 d assumed**):
+
+```
+transferred kill    0.1412 – 0.3970 /day   =  1.57× – 4.41× the bar
+measured canine mAb                           1.10× the bar      (PMID 38662527)
+persistence for 3 logs   28 – 449 d   vs   11,344 d at 1.10×
+```
+
+| route | threshold | source of the threshold | verdict |
+|---|---|---|---|
+| L4 | ≥ 0.1980/day | bar + 10% guard ÷ worst MOMP retention (0.50) | PARTIAL |
+| L9 | ≥ 0.1800/day | **read out of `immune_dynamics`** — relief hits zero at `kmax = g + bar`; report 035's prose "0.30/day" was loose | PARTIAL |
+| L7 | antigen retention | report 035 result C: `t_return = ln(1/f_neg)/g`, no potency term | PARTIAL |
+
+L4's threshold is **higher** than L9's, because L4 is charged the worst MOMP discount *and* the
+margin guard — apoptosis resistance is the harder of the two, inverting the earlier ranking.
+
+**Admissible because no canine CAR-T potency exists** (the transfer fills a void) and the one
+measured canine effector is a different modality, so nothing native is overwritten — the exact
+converse of report 040's refused venetoclax transfer.
+
+**Nothing closes**, and the guard is in the type: `EffectorTransfer.__post_init__` raises on
+`CLOSED`, `_status_capped_at_partial` maps `ROBUSTLY_CLOSED` → `PARTIAL`. A ceiling transfer
+establishes *"closes IF a canine construct matches an optimised human product"* — a conditional.
+
+```
+designed program            2 CLOSED / 5 PARTIAL / 3 OPEN   NOT DURABLE   (open: L4, L7, L9)
++ cellular effector arm     2 CLOSED / 8 PARTIAL / 0 OPEN   NOT DURABLE   (open: none)
+```
+
+**No route in canine lymphoma is left OPEN — and the conjunction still fails.** PARTIAL is not
+CLOSED, and a dog is not treated under "some conditions." The remaining openness has been
+converted from *unmeasured* into *one measurement*: a canine dose-finding study of a tandem
+CD19/CD20 effector with a **log-burden** readout reports the delivered kill, the persistence and
+the antigen-negative fraction together.

@@ -144,6 +144,20 @@ from canine_onc.escape.driver_addiction import (
     min_dependence_for_closure,
     residual_growth_floor,
 )
+from canine_onc.escape.effector_transfer import (
+    CONSTRUCT_QUALITY_SWEEP,
+    CR_DEPTH_LOGS,
+    MOMP_INDEPENDENT_RETENTION,
+    TIME_TO_CR_DAYS,
+    EffectorTransfer,
+    antigen_retention_requirement,
+    construct_discount_pivot,
+    effector_augmented_program,
+    effector_kill_bracket,
+    effector_route_ledger,
+    no_relief_ceiling_per_day,
+    transferred_effector_kill,
+)
 from canine_onc.escape.efflux_irrelevance import (
     close_efflux_by_irrelevance,
     efflux_irrelevance_applies,
@@ -622,4 +636,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "persister_transfer_ledger",
     "t_lineage_stratum",
     "venetoclax_stratum",
+    # effector-potency transfer: three open routes collapse onto one number (report 041)
+    "CONSTRUCT_QUALITY_SWEEP",
+    "CR_DEPTH_LOGS",
+    "MOMP_INDEPENDENT_RETENTION",
+    "TIME_TO_CR_DAYS",
+    "EffectorTransfer",
+    "antigen_retention_requirement",
+    "construct_discount_pivot",
+    "effector_augmented_program",
+    "effector_kill_bracket",
+    "effector_route_ledger",
+    "no_relief_ceiling_per_day",
+    "transferred_effector_kill",
 ]
