@@ -4841,3 +4841,116 @@ def test_a_sparse_ensemble_manufactures_closure():
 
     assert min(open_routes(48, s) for s in range(5)) == 5, "48 draws must find it every time"
     assert min(open_routes(24, s) for s in range(5)) == 0, "24 draws must be shown to miss it"
+
+
+# --------------------------------------------------------------------------------------
+# Report 045: radiotherapy as the second orthogonal arm -- depth, not rate
+# --------------------------------------------------------------------------------------
+
+
+def test_radiation_depth_increment_inverts_the_pfs_ratio():
+    from canine_onc.escape.radiation_orthogonality import added_depth_logs
+
+    # The backbone regrowth rate cancels, so only the ratio and the control depth enter.
+    d = added_depth_logs(pfs_treated_days=532.0, pfs_control_days=296.0, control_depth_logs=2.0)
+    assert d == pytest.approx(2.0 * (532.0 / 296.0 - 1.0))
+    # Doubling the control depth doubles the increment: the relation is linear in L.
+    d2 = added_depth_logs(pfs_treated_days=532.0, pfs_control_days=296.0, control_depth_logs=4.0)
+    assert d2 == pytest.approx(2.0 * d)
+
+
+def test_a_non_improvement_yields_no_depth_increment():
+    """A PFS ratio at or below 1.0 is not a kill, and the model must refuse to call it one."""
+    from canine_onc.escape.radiation_orthogonality import added_depth_logs
+
+    with pytest.raises(ValueError, match="not an improvement"):
+        added_depth_logs(pfs_treated_days=296.0, pfs_control_days=532.0, control_depth_logs=2.0)
+
+
+def test_the_rate_framing_is_declared_an_artifact():
+    """A quantity that moves ~92x on an unmeasured denominator is not a rate."""
+    from canine_onc.escape.radiation_orthogonality import rate_framing_is_an_artifact
+
+    a = rate_framing_is_an_artifact()
+    assert a["bracket_width_fold"] > 50.0
+    assert "not a rate" in a["why_it_is_an_artifact"]
+    assert "DEPTH" in a["what_follows"]
+
+
+def test_radiation_alone_does_not_clear_the_bar_as_a_rate():
+    from canine_onc.escape.radiation_orthogonality import sweep_hbrt_clears_bar
+
+    assert sweep_hbrt_clears_bar(n=200).verdict.name in {
+        "ROBUSTLY_OPEN",
+        "PARAMETER_SENSITIVE",
+    }
+
+
+def test_the_carried_branch_figures_are_recorded_as_unverified():
+    """Invariant 1: a number carried from another branch that the abstract does not show is flagged."""
+    from canine_onc.escape.radiation_orthogonality import CARRIED_CLAIM_NOT_VERIFIED
+
+    assert "39%" in CARRIED_CLAIM_NOT_VERIFIED and "8.7%" in CARRIED_CLAIM_NOT_VERIFIED
+    assert "NOT in the abstract" in CARRIED_CLAIM_NOT_VERIFIED
+    assert "532" in CARRIED_CLAIM_NOT_VERIFIED and "296" in CARRIED_CLAIM_NOT_VERIFIED
+
+
+def test_closure_is_a_disjunction_of_rate_or_founder_count():
+    """Either condition suffices alone; failing both is what every surviving draw shares."""
+    from canine_onc.escape.radiation_orthogonality import closure_condition
+
+    # Rate alone: sub-bar depth, above-bar kill.
+    rate_only = closure_condition(
+        oncolytic_kill_per_day=0.1251, radiation_depth_logs=0.70, presenting_burden=1e12
+    )
+    assert rate_only["closes"] and rate_only["basis"] == "rate"
+    # Founder alone: sub-bar kill, sufficient depth.
+    founder_only = closure_condition(
+        oncolytic_kill_per_day=0.0255, radiation_depth_logs=1.595, presenting_burden=1e12
+    )
+    assert founder_only["closes"] and founder_only["basis"] == "founder count"
+    # Neither: this is the corner the ensemble's rare survivors occupy.
+    neither = closure_condition(
+        oncolytic_kill_per_day=0.0255, radiation_depth_logs=0.70, presenting_burden=1e12
+    )
+    assert not neither["closes"] and neither["basis"] == "neither"
+    assert "grows with exposure" in neither["why_duration_does_not_help_when_neither_closes"]
+
+
+def test_the_pivot_burden_rises_with_radiation_depth():
+    from canine_onc.escape.radiation_orthogonality import pivot_presenting_burden
+
+    burdens = [pivot_presenting_burden(radiation_depth_logs=d) for d in (0.70, 1.059, 1.595)]
+    assert burdens[0] < burdens[1] < burdens[2]
+    # Each log of depth should buy roughly a decade of tolerable burden.
+    assert burdens[2] / burdens[0] == pytest.approx(10 ** (1.595 - 0.70), rel=0.25)
+
+
+def test_the_orthogonal_stack_adds_without_invoking_synergy():
+    from canine_onc.escape.radiation_orthogonality import orthogonal_stack
+
+    s = orthogonal_stack({"a": 0.05, "b": 0.08}, required_per_day=0.10)
+    assert s["total_per_day"] == pytest.approx(0.13)
+    assert s["clears"] is True
+    assert "No synergy model is invoked" in s["assumption"]
+    # Retentions must dilute, not be ignored.
+    s2 = orthogonal_stack({"a": 0.05, "b": 0.08}, retentions={"b": 0.5}, required_per_day=0.10)
+    assert s2["total_per_day"] == pytest.approx(0.09)
+    assert s2["clears"] is False
+
+
+def test_the_radiation_arm_price_carries_its_radiobiological_penalties():
+    """Orthogonality is not a free pass: the OER and MOMP dependence must be priced in."""
+    from canine_onc.escape.radiation_orthogonality import (
+        OXYGEN_ENHANCEMENT_RATIO,
+        price_radiation_arm,
+    )
+
+    p = price_radiation_arm()
+    assert p.momp_dependent is True, "interphase death in lymphoid cells is p53/MOMP-dependent"
+    assert p.adherent_retention == pytest.approx(1.0 / OXYGEN_ENHANCEMENT_RATIO[1])
+    assert p.quiescent_retention > 0.5, "interphase death is not division-gated"
+    assert p.cns_access == 1.0, "the cranial half-body field includes the neuraxis"
+    assert p.provenance.provenance.grade.closes
+    assert "42525883" in p.provenance.provenance.source
+    assert "not randomised" in p.provenance.provenance.note

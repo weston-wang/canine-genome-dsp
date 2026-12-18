@@ -1015,3 +1015,29 @@ Analytic per-route ledgers are **unchanged** and remain the governing record
 (2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE). The simulation readout is reported alongside them,
 never in place of them: it answers "is this escape traversed when the whole program runs", which
 is a different question from "can this route be closed on its own evidence".
+
+## Report 045 — radiotherapy as the second orthogonal arm; closure becomes a disjunction
+
+`radiation_orthogonality` prices low-dose-rate half-body radiotherapy from PMID:42525883 —
+**canine multicentric lymphoma itself**, so no disease transfer is needed. It is orthogonal to
+both hole-forming traits mechanically (P-gp does not transport photons; no antigen is addressed;
+the measured cross-resistant tail was measured across drugs only), and its penalties are priced
+rather than waved past (MOMP-dependent interphase death, OER-based hypoxic protection at 1/3
+adherent retention, CNS relief only from the cranial field).
+
+It is modelled as **depth, not rate**: priced as a rate it spans 92×, the width being the
+unmeasured delivery window. `rate_framing_is_an_artifact()` records that, and the corollary — a
+one-time depth increment cannot close a positive-net-rate state.
+
+`closure_condition()` therefore reports a **disjunction**: rate closure (orthogonal kill ≥
+0.090/day) OR founder closure (depth ≥ log₁₀ of the founder pool). At published point estimates
+the conservative oncolytic reading closes by founder count (11.45 → 0.29 cells); the generous
+reading closes by rate even at radiation's CI floor. Only "conservative + CI-floor" closes by
+neither, and that is the exact signature of all five survivors in the 1024-draw ensemble
+(burden 3.8e11–9.9e11, depth 0.599–0.804 logs).
+
+**Discrepancy against the carried branch figures** is recorded in `CARRIED_CLAIM_NOT_VERIFIED`:
+the "39% vs 8.7% at 2y; 18% vs 4.4% at 5y" carried into `lymphoma_escapes` is not in the
+published abstract. Nothing in this module depends on it.
+
+Analytic per-route ledgers remain unchanged and governing (2 CLOSED / 8 PARTIAL / 0 OPEN).

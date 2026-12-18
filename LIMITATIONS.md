@@ -485,3 +485,22 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   is a modelling choice, not a measurement.
 - An ensemble of fewer than ~48 draws **misses** the dual-resistant escape and falsely reports
   every route closed. Ensemble size is a correctness requirement here, not a performance knob.
+
+## Report 045 — the radiotherapy (depth) arm
+
+- PMID:42525883 is **retrospective case-control, not randomised**. Allocation was not controlled,
+  and no Monte Carlo sweep in this repository removes selection risk.
+- The depth inversion assumes the post-induction regrowth rate is **common to both arms** — that
+  assumption is precisely what lets the rate cancel out of the PFS ratio.
+- `L_control`, the nadir-to-detection log distance, is **swept (2–4 logs), not measured**.
+- Radiation is modelled as a one-time **depth** increment, never as a per-day arm: priced as a
+  rate it spans 0.0096–0.8805/day, a 92× bracket whose width is the unmeasured delivery window.
+  It therefore **cannot** close a state whose net growth rate is positive.
+- Over the full 95% CI envelope, founder closure is **PARAMETER_SENSITIVE (1461/2002)**, not
+  closed: the least favourable corner would need a 6.04-log control depth.
+- Grade 3–4 toxicity occurred in **4.5% of administered treatments**, with 39 dose reductions and
+  74 delays over a 28-week protocol in a 30-dog subset. The simulation models **no** toxicity.
+- A carried branch claim for this PMID ("39% vs 8.7% at 2y; 18% vs 4.4% at 5y") is **not in the
+  published abstract** and is **not verified**; see `CARRIED_CLAIM_NOT_VERIFIED`.
+- The 256-draw ensemble reported closure where the 1024-draw ensemble does not. Ensemble size is
+  a correctness requirement in this program, and the larger figure governs.
