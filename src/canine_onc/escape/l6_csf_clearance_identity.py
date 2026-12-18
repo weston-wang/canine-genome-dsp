@@ -268,7 +268,8 @@ def the_injection_adds_nothing_for_this_agent() -> dict[str, object]:
         "reading": THE_INTRATHECAL_ROUTE_PAYS_FOR_EXCLUDED_AGENTS,
         "what_reports_115_and_116_assumed": (
             "report 115 granted compartment access 1.0; report 116 floored it at "
-            f"{NITROSOUREA_ACCESS:.3f} by a delivery argument and required {0.8176:.4f}"
+            f"{NITROSOUREA_ACCESS:.3f} by a delivery argument and required "
+            f"{required_relative_potency():.4f}"
         ),
     }
 

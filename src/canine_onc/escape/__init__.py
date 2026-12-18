@@ -155,12 +155,15 @@ from canine_onc.escape.closure_guard_audit import (
 from canine_onc.escape.cns_kinetics import (
     BRAIN_EQUILIBRATION_MINUTES,
     DECOMPOSITION_HALF_LIFE_MINUTES,
+    L6_PIVOT_PER_DAY,
+    REPORT_036_ASSUMED_PENETRATION,
     CnsPenetration,
     cns_penetration,
     l6_kinetic_ledger,
     penetration_fraction,
     pivot_equilibration_minutes,
     required_penetration,
+    the_pivot_is_the_quotient,
 )
 from canine_onc.escape.cohort_prevalence_vs_clonality import (
     COHORT_N_DOGS,
@@ -294,6 +297,22 @@ from canine_onc.escape.cyclical_interception import (
     kill_for_eradication,
     logs_below_clinical,
     nadir_cells,
+)
+from canine_onc.escape.defect_class_audit import (
+    DISTINCTIVE_DECIMALS,
+    GENERIC_VALUES,
+    RATE_NAME_MARKERS,
+    SWEEP_ENDPOINTS_ARE_EXCLUDED_DELIBERATELY,
+    SWEEP_NAME_MARKERS,
+    THE_SEVEN_OCCURRENCES,
+    WHAT_THIS_DETECTS_AND_WHAT_IT_DOES_NOT,
+    QuantityFinding,
+    audit_dependent_quantities,
+    duplicate_ownership,
+    is_distinctive,
+    prose_only_values,
+    the_audit_found_risk_not_drift,
+    unowned_rate_literals,
 )
 from canine_onc.escape.delivery_calibration import (
     CHOP_ADDITIVE_KILL_PER_DAY,
@@ -784,7 +803,9 @@ from canine_onc.escape.l6_measured_population import (
     CNS_COHORT_RANGE_DAYS,
     CNS_COHORT_SIZE,
     CNS_COHORT_TREATED_BEYOND_PREDNISONE,
+    L6_DEFICIT_PER_DAY,
     MEASURED_CSF_HALF_LIFE_MINUTES,
+    MEASURED_POPULATION_SUPPLY_PER_DAY,
     SWEPT_HALF_LIFE_MINUTES,
     CompartmentInversion,
     cns_cohort_inversion,
@@ -792,6 +813,7 @@ from canine_onc.escape.l6_measured_population import (
     invert_median,
     measured_phi_bracket,
     sweep_measured_penetration,
+    the_deficit_is_the_difference,
     the_measured_half_life_is_a_one_sided_bound,
     what_the_population_anchor_moves,
 )
@@ -1505,6 +1527,7 @@ from canine_onc.escape.transfer_provenance_guard import (
     what_the_guard_moves,
 )
 from canine_onc.escape.unpriced_arm_census import (
+    ASSUMED_BAR_OVER_KILL_RATIO,
     CONTROL_DEPTH_BRACKET_LOGS,
     COVERAGE_COMPLETE,
     L4_GAP_PER_DAY,
@@ -1541,6 +1564,27 @@ from canine_onc.escape.valency_closure import (
 )
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
+    "ASSUMED_BAR_OVER_KILL_RATIO",
+    "DISTINCTIVE_DECIMALS",
+    "GENERIC_VALUES",
+    "L6_DEFICIT_PER_DAY",
+    "L6_PIVOT_PER_DAY",
+    "MEASURED_POPULATION_SUPPLY_PER_DAY",
+    "QuantityFinding",
+    "RATE_NAME_MARKERS",
+    "REPORT_036_ASSUMED_PENETRATION",
+    "SWEEP_ENDPOINTS_ARE_EXCLUDED_DELIBERATELY",
+    "SWEEP_NAME_MARKERS",
+    "THE_SEVEN_OCCURRENCES",
+    "WHAT_THIS_DETECTS_AND_WHAT_IT_DOES_NOT",
+    "audit_dependent_quantities",
+    "duplicate_ownership",
+    "is_distinctive",
+    "prose_only_values",
+    "the_audit_found_risk_not_drift",
+    "the_deficit_is_the_difference",
+    "the_pivot_is_the_quotient",
+    "unowned_rate_literals",
     "CANINE_RT_EARLY_DEATHS",
     "FractionatedCourse",
     "MATRIX_COHORT_N",

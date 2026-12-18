@@ -60,6 +60,7 @@ import math
 import random
 from dataclasses import dataclass
 
+from canine_onc.escape.cns_kinetics import L6_PIVOT_PER_DAY
 from canine_onc.escape.lymphoma_closure_program import (
     BACKBONE_KILL_SWEEP,
     LYMPHOMA_BAR_PER_DAY,
@@ -153,7 +154,7 @@ def shielded_takeover_days(
 def collapse_to_one_ratio() -> dict:
     """Both rates collapse into ``kappa = k/bar``; the parameters into their product."""
     rows = []
-    for k in (BACKBONE_KILL_SWEEP[0], 0.135, 0.180, 0.225, BACKBONE_KILL_SWEEP[1]):
+    for k in (BACKBONE_KILL_SWEEP[0], 0.135, 0.180, L6_PIVOT_PER_DAY, BACKBONE_KILL_SWEEP[1]):
         ceiling = protection_ceiling(k)
         rows.append({
             "systemic_kill_per_day": k,

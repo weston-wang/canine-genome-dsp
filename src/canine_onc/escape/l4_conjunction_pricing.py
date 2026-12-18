@@ -91,6 +91,7 @@ from __future__ import annotations
 
 import math
 
+from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
 from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
 
 __all__ = [
@@ -182,7 +183,7 @@ def arms_surviving_the_l4_conjunction(arms: tuple) -> dict:
 
 def l4_closure_threshold_on_prednisolone(
     *,
-    other_surviving_per_day: float = 0.0255,
+    other_surviving_per_day: float = ONCOLYTIC_MEASURED_KILL_PER_DAY,
     bar_per_day: float = LYMPHOMA_BAR_PER_DAY,
 ) -> dict:
     """The one scalar L4's closure reduces to, with the bound measurement supplies."""
@@ -212,7 +213,7 @@ def implied_prednisolone_kill(
     *,
     mos_days: float = PREDNISONE_MONOTHERAPY_MOS_DAYS,
     bar_per_day: float = LYMPHOMA_BAR_PER_DAY,
-    other_surviving_per_day: float = 0.0255,
+    other_surviving_per_day: float = ONCOLYTIC_MEASURED_KILL_PER_DAY,
 ) -> dict:
     """Invert the measured median survival for a kill rate, at an assumed lethal headroom."""
     if headroom_logs <= 0:

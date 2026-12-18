@@ -121,6 +121,7 @@ from __future__ import annotations
 
 import math
 
+from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
 from canine_onc.escape.combination_repricing import conservative_program_kill
 from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
 
@@ -156,7 +157,7 @@ STATE_FOUNDER_FRACTIONS: dict[str, float] = {
 L4_THRESHOLD_PER_DAY: float = 0.0645
 
 #: The only full-coverage MOMP-independent arm the program prices.
-L4_FULL_COVERAGE_MOMP_INDEPENDENT_PER_DAY: float = 0.0255
+L4_FULL_COVERAGE_MOMP_INDEPENDENT_PER_DAY: float = ONCOLYTIC_MEASURED_KILL_PER_DAY
 
 #: L6's derived delivered-penetration bracket (``l6_pivot_bracket``).
 L6_PENETRATION_BRACKET: tuple[float, float] = (0.19384, 0.99426)

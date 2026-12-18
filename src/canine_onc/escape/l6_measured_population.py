@@ -102,6 +102,14 @@ REQUIRED_HALF_LIFE_MINUTES: float = math.log(2.0) * 60.0 / 2.0
 
 #: PMID 9754986: ACNU half-life in human CSF under perfusion, 0.2-1.1 h. A DISAPPEARANCE
 #: half-life, so a one-sided bound on chemical decomposition -- see the module docstring.
+#: The compartment supply this module's population anchor establishes, and the deficit against
+#: the bar that it leaves. Report 119 gave both an owner: the deficit was stated in two modules'
+#: prose and hard-coded three times in ``radiotherapy_arm`` while no constant anywhere held it.
+#: Kept literal so the figure the reports quote stays bit-exact;
+#: ``the_deficit_is_the_difference`` checks it against ``bar - supply``.
+MEASURED_POPULATION_SUPPLY_PER_DAY: float = 0.069737
+L6_DEFICIT_PER_DAY: float = 0.020263
+
 MEASURED_CSF_HALF_LIFE_MINUTES: tuple[float, float] = (12.0, 66.0)
 
 #: The swept range this replaces, kept so the narrowing is visible rather than asserted.
@@ -365,6 +373,17 @@ def cns_population_claim() -> Claim:
     )
 
 
+def the_deficit_is_the_difference() -> dict[str, object]:
+    """That the owned deficit equals the bar less this module's measured population supply."""
+    difference = LYMPHOMA_BAR_PER_DAY - MEASURED_POPULATION_SUPPLY_PER_DAY
+    return {
+        "owned_deficit": L6_DEFICIT_PER_DAY,
+        "difference": difference,
+        "agree": abs(L6_DEFICIT_PER_DAY - difference) < 1e-9,
+        "supply_as_fraction_of_bar": MEASURED_POPULATION_SUPPLY_PER_DAY / LYMPHOMA_BAR_PER_DAY,
+    }
+
+
 __all__ = [
     "A_FINITE_MEDIAN_CANNOT_CLOSE",
     "BACKBONE_KILL_SWEEP",
@@ -375,9 +394,11 @@ __all__ = [
     "CNS_COHORT_RANGE_DAYS",
     "CNS_COHORT_SIZE",
     "CNS_COHORT_TREATED_BEYOND_PREDNISONE",
+    "L6_DEFICIT_PER_DAY",
     "LYMPHOMA_BAR_PER_DAY",
     "MARGIN_GUARD",
     "MEASURED_CSF_HALF_LIFE_MINUTES",
+    "MEASURED_POPULATION_SUPPLY_PER_DAY",
     "REQUIRED_HALF_LIFE_MINUTES",
     "SWEPT_HALF_LIFE_MINUTES",
     "CompartmentInversion",
@@ -386,6 +407,7 @@ __all__ = [
     "invert_median",
     "measured_phi_bracket",
     "sweep_measured_penetration",
+    "the_deficit_is_the_difference",
     "the_measured_half_life_is_a_one_sided_bound",
     "what_the_population_anchor_moves",
 ]

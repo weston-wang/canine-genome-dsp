@@ -106,7 +106,7 @@ import math
 from dataclasses import dataclass
 
 from canine_onc.escape.evidence import Claim, Grade, Provenance
-from canine_onc.escape.l6_measured_population import invert_median
+from canine_onc.escape.l6_measured_population import L6_DEFICIT_PER_DAY, invert_median
 from canine_onc.escape.robustness import RobustnessResult, sweep
 
 _LN10 = math.log(10.0)
@@ -389,9 +389,9 @@ def what_the_radiotherapy_arm_moves() -> dict:
         ),
         "cannot_be_applied_to_l6": RADIOTHERAPY_ORTHOGONALITY["anatomy (L6)"][1],
         "covers_this_share_of_l6s_deficit_if_it_could": {
-            "l6_deficit_per_day": 0.020263,
-            "at_the_pfs_increment": incs[0].increment_per_day / 0.020263,
-            "at_the_censored_bound": incs[2].increment_per_day / 0.020263,
+            "l6_deficit_per_day": L6_DEFICIT_PER_DAY,
+            "at_the_pfs_increment": incs[0].increment_per_day / L6_DEFICIT_PER_DAY,
+            "at_the_censored_bound": incs[2].increment_per_day / L6_DEFICIT_PER_DAY,
             "but": "it cannot be applied to L6, so these shares are arithmetic and not evidence",
         },
         "marrow_ceiling": MARROW_CEILING,

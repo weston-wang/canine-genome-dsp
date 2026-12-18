@@ -172,9 +172,15 @@ both ways, and the single named quantity the route still turns on.
 
 from __future__ import annotations
 
-from canine_onc.escape.closure_exhaustion import RADIATION_DEPTH_LOGS, depth_lever_ceiling
+from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
+from canine_onc.escape.closure_exhaustion import (
+    L4_THRESHOLD_PER_DAY,
+    RADIATION_DEPTH_LOGS,
+    depth_lever_ceiling,
+)
 from canine_onc.escape.combination_repricing import conservative_program_kill
 from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
+from canine_onc.escape.l7_efflux_resolution import CONSERVATIVE_PROGRAM_KILL_PER_DAY
 from canine_onc.escape.radiation_orthogonality import added_depth_logs
 
 __all__ = [
@@ -239,22 +245,30 @@ COVERAGE_COMPLETE: tuple[str, ...] = tuple(
     name for name, (complete, _) in MODALITY_COVERAGE.items() if complete
 )
 
-#: L4's gap: threshold 0.0645/day less the only full-coverage MOMP-independent arm's 0.0255.
-L4_GAP_PER_DAY: float = 0.0645 - 0.0255
+#: The bar-over-kill ratio the L6/L7 requirement assumes. Report 119 gave it a name: it was
+#: written as a bare 0.30 in two places, which is the shape this module's own census warns about.
+ASSUMED_BAR_OVER_KILL_RATIO: float = 0.30
 
-#: L6/L7's gap: the rate at which bar/k reaches the assumed 0.30, less the conservative rate.
-L6_L7_GAP_PER_DAY: float = LYMPHOMA_BAR_PER_DAY / 0.30 - 0.273496
+#: L4's gap: the threshold less the only full-coverage MOMP-independent arm. Report 119 made
+#: both terms imports; they were hard-coded here as 0.0645 - 0.0255 and could drift from source.
+L4_GAP_PER_DAY: float = L4_THRESHOLD_PER_DAY - ONCOLYTIC_MEASURED_KILL_PER_DAY
+
+#: L6/L7's gap: the rate at which bar/k reaches the assumed ratio, less the conservative rate.
+#: Report 119 made the subtrahend an import; it was hard-coded here as 0.273496.
+L6_L7_GAP_PER_DAY: float = (
+    LYMPHOMA_BAR_PER_DAY / ASSUMED_BAR_OVER_KILL_RATIO - CONSERVATIVE_PROGRAM_KILL_PER_DAY
+)
 
 
 def the_requirement_an_unpriced_arm_must_meet() -> dict:
     """What a new arm would have to deliver, and which routes it would move."""
     conservative = conservative_program_kill()
-    needed_for_l6_l7 = LYMPHOMA_BAR_PER_DAY / 0.30
+    needed_for_l6_l7 = LYMPHOMA_BAR_PER_DAY / ASSUMED_BAR_OVER_KILL_RATIO
     return {
         "must_be_momp_independent": True,
         "must_be_coverage_complete": True,
-        "l4_threshold_per_day": 0.0645,
-        "l4_current_full_coverage_arm_per_day": 0.0255,
+        "l4_threshold_per_day": L4_THRESHOLD_PER_DAY,
+        "l4_current_full_coverage_arm_per_day": ONCOLYTIC_MEASURED_KILL_PER_DAY,
         "l4_gap_per_day": L4_GAP_PER_DAY,
         "l6_l7_conservative_rate_per_day": conservative,
         "l6_l7_rate_needed_per_day": needed_for_l6_l7,

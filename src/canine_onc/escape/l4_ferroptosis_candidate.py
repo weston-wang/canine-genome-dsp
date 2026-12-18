@@ -100,6 +100,7 @@ from __future__ import annotations
 
 import math
 
+from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
 from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
 
 __all__ = [
@@ -125,7 +126,7 @@ FERROPTOSIS_IS_MOMP_INDEPENDENT: bool = True
 GPX4_POSITIVE_DLBCL: tuple[int, int] = (33, 93)
 
 #: The only arm surviving L4's conjunction after report 086's flag correction.
-ONCOLYTIC_PER_DAY: float = 0.0255
+ONCOLYTIC_PER_DAY: float = ONCOLYTIC_MEASURED_KILL_PER_DAY
 
 #: A population conjunction closes only at full coverage; anything less leaves dogs uncovered.
 REQUIRED_COVERAGE: float = 1.0

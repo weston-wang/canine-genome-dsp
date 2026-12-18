@@ -51,6 +51,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 
 __all__ = [
@@ -103,7 +104,7 @@ MOMP_INDEPENDENT_ARMS: dict[str, dict[str, object]] = {
             "rate is unchanged and remains far below the 0.090/day bar on its own."
         ),
         "fraction_is_swept": False,
-        "kill_per_day": 0.0255,
+        "kill_per_day": ONCOLYTIC_MEASURED_KILL_PER_DAY,
     },
     "L-asparaginase nutrient withdrawal": {
         "obtainable": True,

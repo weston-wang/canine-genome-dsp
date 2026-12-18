@@ -2785,3 +2785,36 @@ unpaid.
   price it.
 - **The MATRix corroboration is a human complete-remission proportion, not a canine kill rate.** It
   does not move report 117's deciding sweep and must not be read as having done so.
+
+## Report 119 — the defect-class detector, and what it cannot detect
+
+`canine_onc.escape.defect_class_audit` mechanically checks the package's own source for the defect
+reports 114–118 recorded seven times: a dependent or derivable quantity used as though it were free.
+Its limits are structural and are stated here rather than implied away.
+
+- **Three of six recorded forms are covered.** The three it catches are syntactic (an unowned
+  rate-shaped literal, one value with several owners, a number living in prose and copied into
+  code). The three it misses are semantic: a pinned quantity swept against something it depends on,
+  a marginal agent's margin quoted as the programme's, and a combination's measured effect credited
+  to one of its arms. No syntactic rule separates those from correct code. They still rest on review.
+- **Package scope only.** The checks parse `canine_onc/escape/*.py`. A quantity duplicated between
+  `canine_onc` and `canine_dsp` is invisible to them.
+- **"Distinctive" is a heuristic** — three or more decimal places. A genuinely shared round constant
+  is never flagged; a coincidental collision of two unrelated three-decimal values would be.
+- **The sweep-endpoint exclusion works by constant name.** A rate placed in a constant whose name
+  contains `SWEEP`, `RANGE`, `LADDER`, `BRACKET` or similar escapes the duplicate-ownership check.
+- **A finding is a prompt, not a proof.** The first run's own result was that all 33 findings were
+  drift *risk*, not drift: every flagged value was numerically consistent wherever it appeared.
+- **Two checks were built and rejected** for imprecision (39 findings across 19 modules for docstring
+  ranges; 66 of 73 for tuple endpoints colliding on round numbers). They are recorded in-module as
+  rejected with the reason, so they are not rebuilt.
+
+**18 findings are left standing and pinned.** Most are legitimate coincidences between different
+quantities, or a bracket whose endpoint is the owned point value. One genuine unowned literal
+(`momp_independence`'s `adherent_fraction = 0.63`) and four prose-only values (0.4598, 0.717, and
+0.333 twice) are recorded rather than silently repaired. The pinned counts are the falsifier: a new
+instance moves one of them and fails a test on purpose.
+
+**The repair changed no value.** All 402 module-level constants were fingerprinted before and after;
+no literal changed, every route kept its status, and the verdict stayed NOT DURABLE. This is a
+negative result and is recorded as one.

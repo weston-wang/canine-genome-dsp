@@ -438,6 +438,20 @@
         "evidence": "Holding histology fixed and changing only the compartment costs 2.1x of local control at a higher dose. Supplies the account report 112 lacked for the three of five irradiated canine cases euthanised within ten days. Corroborates report 117's systemic thiotepa arm en passant: PMID 27132696 (IELSG32/MATRix, n=227, randomised) raised complete remission from 23% to 49% by adding systemic thiotepa, HR 0.46 -- a human CR proportion, not a canine kill rate, so report 117's deciding sweep is untouched.",
         "falsifier": "A canine CNS-lymphoma radiotherapy series showing durable in-field control at a deliverable dose would overturn the refusal. None exists; the search returns zero. Alternatively, a clonal analysis of an irradiated CNS lymphoma showing no resistant subpopulation would overturn the L7-inside-L6 attribution, which is reached here by elimination rather than measurement.",
         "negative_result": "Eighth consecutive report leaving L6 PARTIAL, and the first to close off an entire modality rather than narrow a parameter. The report was begun intending to PRICE radiotherapy optimistically via the LQ model; the measured outcome stopped that, which is the method working. Instance (b) of report 114's defect class recurred during drafting -- the inverted alpha range is stated in radiotherapy_arm's prose and exported as no constant, and the first draft hard-coded it; it is now read from effective_alpha_bracket()."
+      },
+      {
+        "id": "CP-094",
+        "report": "reports/119_the_defect_class_had_an_eighth_instance_and_the_detector_found_it_in_yesterdays_commit.md",
+        "claim": "A mechanical detector for the defect class reports 114-118 recorded seven times (a dependent or derivable quantity used as though it were free) found 33 instances, including an eighth occurrence inside report 117's code committed the day before. The L6 pivot of 0.225/day, stated in four modules' prose and hard-coded in three, was owned by no constant; the canine-measured oncolytic rate of 0.0255/day had six competing owners while L4's entire closure inequality rests on it. Every flagged value was numerically consistent wherever it appeared: drift RISK across the package, no actual drift.",
+        "status": "computationally_predicted",
+        "route": "tooling (no route)",
+        "disease": "lymphoma (package-wide)",
+        "verdict_effect": "NONE. All 402 module-level constants fingerprinted before and after the repair: no changed literal. 9 CLOSED / L6 PARTIAL / 0 OPEN, conjunction_holds False, NOT DURABLE, n_swept_parameters 8, all four audits unchanged.",
+        "deciding_sweep": "not applicable; the pinned finding counts (1 unowned / 13 duplicate / 4 prose) are the falsifier",
+        "corrects": "Removes eight hard-coded dependent quantities: the L6 pivot (3 sites), the L6 deficit (3 sites), the oncolytic rate (6 owners + 3 literals), L4_GAP_PER_DAY, L6_L7_GAP_PER_DAY, the 0.30 bar-over-kill ratio (2 sites), and report 117's copy of report 116's 0.8176.",
+        "withdrawn": "none",
+        "falsifier": "A future edit that introduces an unowned rate literal, a new multiply-owned distinctive value, or a prose-only number copied into code moves one of the pinned counts and fails test_report_119_finding_counts_are_pinned.",
+        "negative_result": "The audit's headline result is negative and is recorded as such: the defect class has produced drift risk and no drift. The nine CLOSED lymphoma routes and L6's PARTIAL do not rest on an arithmetic error. Three of the six recorded forms are semantic and remain undetectable syntactically; two candidate checks were built and rejected for imprecision (39 findings across 19 modules; 66 of 73) and are recorded in-module as rejected."
       }
     ],
     "proposed": [

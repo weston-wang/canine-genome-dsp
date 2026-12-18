@@ -113,6 +113,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
 from canine_onc.escape.l4_depth_resolution import DERIVED_DEPTH_LOGS
 
 __all__ = [
@@ -361,7 +362,7 @@ def the_residual_is_antigen_loss_not_retained_sensitivity(
     *, bar_per_day: float = LYMPHOMA_BAR_PER_DAY
 ) -> dict:
     """What actually blocks L7 -- and four other routes -- once the efflux axis is settled."""
-    oncolytic_only = 0.0255
+    oncolytic_only = ONCOLYTIC_MEASURED_KILL_PER_DAY
     return {
         "efflux_axis_only_per_day": NON_EFFLUXABLE_KILL_PER_DAY,
         "efflux_axis_only_fold_over_bar": NON_EFFLUXABLE_KILL_PER_DAY / bar_per_day,

@@ -68,6 +68,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from canine_onc.escape.cns_kinetics import L6_PIVOT_PER_DAY
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.robustness import sweep
 
@@ -264,7 +265,7 @@ def orthogonal_stack(
     arm_kills: dict[str, float],
     *,
     retentions: dict[str, float] | None = None,
-    required_per_day: float = 0.2250,
+    required_per_day: float = L6_PIVOT_PER_DAY,
 ) -> dict:
     """Do the orthogonal arms, SUMMED, reach what the worst state requires?
 

@@ -94,6 +94,7 @@ from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
 from canine_onc.escape.program_simulation import TRAITS, Arm, state_kill_per_day
+from canine_onc.escape.unpriced_arm_census import L4_GAP_PER_DAY, L6_L7_GAP_PER_DAY
 
 __all__ = [
     "CD47_ENGRAFTED_CELLS",
@@ -535,8 +536,8 @@ def the_census_enumerated_the_wrong_category() -> dict[str, object]:
             "restricted enzyme, no cell-cycle gate), and has canine lymphoma evidence."
         ),
         "what_the_requirement_was": {
-            "l4_full_coverage_momp_independent_gap_per_day": 0.0390,
-            "l6_and_l7_program_rate_gap_per_day": 0.0265,
+            "l4_full_coverage_momp_independent_gap_per_day": L4_GAP_PER_DAY,
+            "l6_and_l7_program_rate_gap_per_day": L6_L7_GAP_PER_DAY,
         },
         "what_the_arm_supplies": (
             "a net rate of at least 0.3288/day even at the most conservative seeding fraction "

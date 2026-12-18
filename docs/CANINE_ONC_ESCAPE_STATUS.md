@@ -3327,3 +3327,45 @@ an open gap.
 
 **Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
 the count stays at 13.
+
+## Report 119 — a detector for the defect class, and the repair of eight instances
+
+**Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / 1 PARTIAL / 0 OPEN).**
+
+Reports 114–118 each recorded one instance of a single defect — a dependent, derivable or
+jointly-produced quantity used as though it were free — in six distinct forms, seven occurrences,
+two of them committed in the module that recorded the previous instance. `audit_route_sweeps`
+detects none of them. Report 119 builds `canine_onc.escape.defect_class_audit`, which parses the
+package's own source and runs three syntactic checks. It found 33 instances and an eighth occurrence
+of the defect class **inside report 117's code, committed the day before the detector existed**.
+
+### Inventory
+
+| Added | Purpose |
+| --- | --- |
+| `defect_class_audit.py` | `unowned_rate_literals`, `duplicate_ownership`, `prose_only_values`, `audit_dependent_quantities`, `the_audit_found_risk_not_drift`, `is_distinctive`, `QuantityFinding` |
+| `cns_kinetics.L6_PIVOT_PER_DAY` | the single owner of 0.225/day — four modules stated it in prose, three hard-coded it, one as `0.2250`, and no constant held it. With `REPORT_036_ASSUMED_PENETRATION` and `the_pivot_is_the_quotient()` recording that it is `bar / φ`. |
+| `l6_measured_population.L6_DEFICIT_PER_DAY` | the single owner of 0.020263/day, with `MEASURED_POPULATION_SUPPLY_PER_DAY` and `the_deficit_is_the_difference()` |
+| `unpriced_arm_census.ASSUMED_BAR_OVER_KILL_RATIO` | the 0.30 ratio, previously a bare literal in two places |
+
+### Repaired
+
+- **`0.0255/day`**, a canine-*measured* oncolytic rate, had **six competing owners** plus three bare
+  literals, and `l4_conjunction_pricing` states L4's whole closure as `p >= bar − 0.0255`. One of
+  the nine CLOSED routes therefore rested on a quantity with no single owner and no pinning test.
+  Consolidated onto `antigen_independent_stack.ONCOLYTIC_MEASURED_KILL_PER_DAY`.
+- **`L4_GAP_PER_DAY = 0.0645 - 0.0255`** and **`L6_L7_GAP_PER_DAY = … - 0.273496`** each hard-coded a
+  subtrahend another module owns. Both are now expressions over `L4_THRESHOLD_PER_DAY`,
+  `ONCOLYTIC_MEASURED_KILL_PER_DAY` and `CONSERVATIVE_PROGRAM_KILL_PER_DAY`. The values were already
+  right — this removes the drift risk, not an error.
+- **`l6_csf_clearance_identity`** no longer hard-codes report 116's `0.8176` into a narrative string;
+  it calls `required_relative_potency()`, which computes the identical arithmetic.
+
+### The result is negative, and that is the finding
+
+Every flagged value was numerically **consistent wherever it appeared**. The defect class produced
+drift *risk* across the package and **no actual drift**: the nine CLOSED routes and L6's PARTIAL do
+not rest on an arithmetic error. A fingerprint of all 402 module-level constants taken before and
+after the repair shows **no changed literal**; `program_closure_summary`, `audit_route_sweeps`
+(`n_swept_parameters` 8), `audit_closure_guards` and `guard_consistency_audit` are all unchanged.
+Findings fell 33 → 18, and the residue is pinned so the next instance fails a test.

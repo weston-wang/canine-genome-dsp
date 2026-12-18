@@ -14656,3 +14656,200 @@ def test_report_118_does_not_redefine_the_bar() -> None:
     src = Path("src/canine_onc/escape/l6_radiotherapy_refusal.py").read_text()
     assert "LYMPHOMA_BAR_PER_DAY = " not in src
     assert the_bar_is_unchanged_by_this_report() == LYMPHOMA_BAR_PER_DAY
+
+
+# ---------------------------------------------------------------------------------------------
+# Report 119: a detector for the defect class reports 114-118 recorded seven times, and the
+# repair of the instances it found. Every test here pins that the repair changed NO value.
+# ---------------------------------------------------------------------------------------------
+
+
+def test_report_119_detector_states_what_it_cannot_detect() -> None:
+    from canine_onc.escape.defect_class_audit import (
+        THE_SEVEN_OCCURRENCES,
+        WHAT_THIS_DETECTS_AND_WHAT_IT_DOES_NOT,
+        audit_dependent_quantities,
+    )
+
+    audit = audit_dependent_quantities()
+    # Three of six forms are syntactic; the detector must not claim the other three.
+    assert audit["forms_covered"] == 3
+    assert audit["forms_in_the_defect_class"] == 6
+    assert len(audit["uncovered_forms"]) == 3
+    assert "marginal margin quoted as a total" in " ".join(audit["uncovered_forms"])
+    assert "NOT covered" in WHAT_THIS_DETECTS_AND_WHAT_IT_DOES_NOT
+    assert "seven occurrences" in THE_SEVEN_OCCURRENCES
+
+
+def test_report_119_distinctiveness_heuristic() -> None:
+    from canine_onc.escape.defect_class_audit import is_distinctive
+
+    assert is_distinctive(0.0255)
+    assert is_distinctive(0.273496)
+    assert not is_distinctive(1.0)
+    assert not is_distinctive(0.5)
+    assert not is_distinctive(0.25)
+    assert not is_distinctive(0.09)  # two decimals: too round to identify a quantity
+
+
+def test_report_119_finding_requires_its_provenance() -> None:
+    import pytest
+
+    from canine_onc.escape.defect_class_audit import QuantityFinding
+
+    with pytest.raises(ValueError, match="must name its check"):
+        QuantityFinding(check="", module="x.py", name="n", value=1.5, detail="d")
+    with pytest.raises(ValueError, match="must name its check"):
+        QuantityFinding(check="c", module="", name="n", value=1.5, detail="d")
+
+
+def test_report_119_finding_counts_are_pinned() -> None:
+    """A NEW instance of the defect class moves one of these and fails this test on purpose."""
+    from canine_onc.escape.defect_class_audit import (
+        duplicate_ownership,
+        prose_only_values,
+        unowned_rate_literals,
+    )
+
+    assert len(unowned_rate_literals()) == 1
+    assert len(duplicate_ownership()) == 13
+    assert len(prose_only_values()) == 4
+
+
+def test_report_119_the_audit_found_risk_not_drift() -> None:
+    from canine_onc.escape.defect_class_audit import the_audit_found_risk_not_drift
+
+    verdict = the_audit_found_risk_not_drift()
+    assert "no actual drift" in verdict["reading"]
+    assert "NOT DURABLE" not in verdict["reading"]  # the audit does not touch the verdict
+    assert "missing import, not a wrong number" in verdict["worked_examples"]
+
+
+def test_report_119_the_l6_pivot_has_exactly_one_owner() -> None:
+    """0.225/day was stated in four modules' prose and copied into three, owned by nothing."""
+    from pathlib import Path
+
+    from canine_onc.escape.cns_kinetics import (
+        L6_PIVOT_PER_DAY,
+        REPORT_036_ASSUMED_PENETRATION,
+        the_pivot_is_the_quotient,
+    )
+
+    assert L6_PIVOT_PER_DAY == 0.225  # bit-exact: tests elsewhere use it as a dict key
+    assert REPORT_036_ASSUMED_PENETRATION == 0.40
+    assert the_pivot_is_the_quotient()["agree"] is True
+    # The three consumers must reference the owner, not a literal.
+    for module in (
+        "l6_combination_pivot.py",
+        "l8_shielded_compartment.py",
+        "radiation_orthogonality.py",
+    ):
+        src = Path(f"src/canine_onc/escape/{module}").read_text()
+        code = "\n".join(
+            line for line in src.splitlines() if not line.lstrip().startswith(("#", '"', "*"))
+        )
+        assert "L6_PIVOT_PER_DAY" in code, module
+        assert "0.2250," not in code, module
+
+
+def test_report_119_l6_deficit_has_one_owner_and_equals_the_difference() -> None:
+    from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l6_measured_population import (
+        L6_DEFICIT_PER_DAY,
+        MEASURED_POPULATION_SUPPLY_PER_DAY,
+        the_deficit_is_the_difference,
+    )
+
+    assert L6_DEFICIT_PER_DAY == 0.020263
+    assert MEASURED_POPULATION_SUPPLY_PER_DAY == 0.069737
+    identity = the_deficit_is_the_difference()
+    assert identity["agree"] is True
+    assert identity["supply_as_fraction_of_bar"] == pytest.approx(0.775, abs=5e-4)
+    assert MEASURED_POPULATION_SUPPLY_PER_DAY + L6_DEFICIT_PER_DAY == pytest.approx(
+        LYMPHOMA_BAR_PER_DAY
+    )
+
+
+def test_report_119_the_oncolytic_rate_is_consolidated() -> None:
+    """Six constants held 0.0255/day, a canine-MEASURED rate, with no single owner."""
+    from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
+    from canine_onc.escape.closure_exhaustion import L4_FULL_COVERAGE_MOMP_INDEPENDENT_PER_DAY
+    from canine_onc.escape.l4_ferroptosis_candidate import ONCOLYTIC_PER_DAY
+    from canine_onc.escape.program_simulation import ONCOLYTIC_NET_RATE_PER_DAY
+
+    assert ONCOLYTIC_MEASURED_KILL_PER_DAY == 0.0255
+    assert L4_FULL_COVERAGE_MOMP_INDEPENDENT_PER_DAY is ONCOLYTIC_MEASURED_KILL_PER_DAY
+    assert ONCOLYTIC_PER_DAY is ONCOLYTIC_MEASURED_KILL_PER_DAY
+    # The bracket legitimately contains the point value; it is a different object.
+    assert ONCOLYTIC_NET_RATE_PER_DAY[0] == ONCOLYTIC_MEASURED_KILL_PER_DAY
+
+
+def test_report_119_the_two_gap_figures_are_now_expressions() -> None:
+    """L4's and L6/L7's gaps were computed from hard-coded subtrahends another module owned."""
+    from pathlib import Path
+
+    from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
+    from canine_onc.escape.closure_exhaustion import L4_THRESHOLD_PER_DAY
+    from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l7_efflux_resolution import CONSERVATIVE_PROGRAM_KILL_PER_DAY
+    from canine_onc.escape.unpriced_arm_census import (
+        ASSUMED_BAR_OVER_KILL_RATIO,
+        L4_GAP_PER_DAY,
+        L6_L7_GAP_PER_DAY,
+    )
+
+    # The values are unchanged from before the repair.
+    assert L4_GAP_PER_DAY == pytest.approx(0.039, abs=1e-12)
+    assert L6_L7_GAP_PER_DAY == pytest.approx(0.026504, abs=1e-12)
+    # And they are now computed from their sources.
+    assert L4_GAP_PER_DAY == pytest.approx(
+        L4_THRESHOLD_PER_DAY - ONCOLYTIC_MEASURED_KILL_PER_DAY
+    )
+    assert L6_L7_GAP_PER_DAY == pytest.approx(
+        LYMPHOMA_BAR_PER_DAY / ASSUMED_BAR_OVER_KILL_RATIO - CONSERVATIVE_PROGRAM_KILL_PER_DAY
+    )
+    src = Path("src/canine_onc/escape/unpriced_arm_census.py").read_text()
+    assert "L4_GAP_PER_DAY: float = 0.0645 - 0.0255" not in src
+    assert "L6_L7_GAP_PER_DAY: float = LYMPHOMA_BAR_PER_DAY / 0.30 - 0.273496" not in src
+
+
+def test_report_119_report_117_no_longer_copies_report_116s_figure() -> None:
+    """The detector's eighth find was in code committed the day before it existed."""
+    from pathlib import Path
+
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        required_relative_potency,
+        the_injection_adds_nothing_for_this_agent,
+    )
+
+    src = Path("src/canine_onc/escape/l6_csf_clearance_identity.py").read_text()
+    code = "\n".join(line for line in src.splitlines() if not line.lstrip().startswith("#"))
+    assert "{0.8176" not in code
+    stated = the_injection_adds_nothing_for_this_agent()["what_reports_115_and_116_assumed"]
+    assert f"{required_relative_potency():.4f}" in stated
+
+
+def test_report_119_cd47s_gap_figures_import_their_sources() -> None:
+    from canine_onc.escape.cd47_phagocytic_arm import the_census_enumerated_the_wrong_category
+    from canine_onc.escape.unpriced_arm_census import L4_GAP_PER_DAY, L6_L7_GAP_PER_DAY
+
+    was = the_census_enumerated_the_wrong_category()["what_the_requirement_was"]
+    assert was["l4_full_coverage_momp_independent_gap_per_day"] == L4_GAP_PER_DAY
+    assert was["l6_and_l7_program_rate_gap_per_day"] == L6_L7_GAP_PER_DAY
+
+
+def test_report_119_the_repair_moved_no_route_and_no_verdict() -> None:
+    from canine_onc.escape.closure_guard_audit import audit_closure_guards
+    from canine_onc.escape.guard_consistency import guard_consistency_audit
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.sweep_resolution_audit import audit_route_sweeps
+
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+    assert "NOT DURABLE" in summary["verdict"]
+    assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
+    assert audit_closure_guards()["all_guarantees_hold"] is True
+    assert guard_consistency_audit()["matches_the_pinned_expectation"] is True

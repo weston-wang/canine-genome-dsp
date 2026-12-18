@@ -58,6 +58,7 @@ import itertools
 
 from canine_onc.escape.cns_kinetics import (
     BACKBONE_KILL_SWEEP,
+    L6_PIVOT_PER_DAY,
     cns_penetration,
     required_penetration,
 )
@@ -253,7 +254,7 @@ def the_barrier_is_settled_the_evidence_is_not(arms: tuple[Arm, ...]) -> dict:
     retiring = minimal_subsets_reaching(arms, PHI_RETIRING_KILL_PER_DAY)
     without_phi = cns_delivered_rate(arms, exclude=PHI_DEPENDENT_ARMS)
     return {
-        "threshold_bisected_per_day": 0.225,
+        "threshold_bisected_per_day": L6_PIVOT_PER_DAY,
         "sweep_decades_closing": "0.079 of 0.477 -- the narrowest margin of any lymphoma route",
         "at_the_named_dose": named["verdict"],
         "arms_that_retire_phi": retiring["minimal_size"],

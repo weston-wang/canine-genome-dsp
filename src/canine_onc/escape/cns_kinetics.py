@@ -63,9 +63,31 @@ from dataclasses import dataclass
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.robustness import RobustnessResult, sweep
 
+
+def the_pivot_is_the_quotient() -> dict[str, object]:
+    """That the owned pivot equals ``bar / phi``, so the literal cannot drift from its derivation.
+
+    Report 119's detector found 0.225/day stated in four modules' prose and copied as a bare
+    literal into three, owned by no constant. It is not a free number: it is the bar divided by
+    the penetration report 036 assumed. This records the identity next to the constant.
+    """
+    quotient = _BAR / REPORT_036_ASSUMED_PENETRATION
+    return {
+        "owned_value": L6_PIVOT_PER_DAY,
+        "quotient": quotient,
+        "agree": abs(L6_PIVOT_PER_DAY - quotient) < 1e-12,
+        "note": (
+            "phi = 0.40 is report 036's ASSUMPTION, which this module exists to replace. The "
+            "pivot is owned so it cannot drift, not endorsed."
+        ),
+    }
+
+
 __all__ = [
     "BRAIN_EQUILIBRATION_MINUTES",
     "DECOMPOSITION_HALF_LIFE_MINUTES",
+    "L6_PIVOT_PER_DAY",
+    "REPORT_036_ASSUMED_PENETRATION",
     "CnsPenetration",
     "cns_penetration",
     "l6_kinetic_ledger",
@@ -73,6 +95,7 @@ __all__ = [
     "pivot_equilibration_minutes",
     "required_penetration",
     "sweep_cns_penetration",
+    "the_pivot_is_the_quotient",
 ]
 
 _BAR = 0.090
@@ -94,6 +117,14 @@ Also note this constant is DEFINED THREE TIMES with identical values -- here, in
 ``l6_measured_population`` and in ``lymphoma_closure_program``. Consolidating it touches many
 modules and is recorded in LIMITATIONS.md rather than done in passing.
 """
+
+#: The delivered penetration report 036 assumed, and the systemic-kill pivot it implies
+#: (``bar / phi`` = 0.090 / 0.40). Report 119 gave the pivot an owner: four modules stated it in
+#: prose and three hard-coded it as a bare literal -- one of them spelled ``0.2250`` -- while no
+#: constant anywhere held it. The value here is the quotient, kept literal so that the figure the
+#: reports quote is bit-exact; ``the_pivot_is_the_quotient`` checks the two agree.
+REPORT_036_ASSUMED_PENETRATION: float = 0.40
+L6_PIVOT_PER_DAY: float = 0.225
 
 BRAIN_EQUILIBRATION_MINUTES: tuple[float, float] = (1.0, 60.0)
 """``tau_eq = V_b / PS``, the brain equilibration time constant. Swept; ASSUMED.
