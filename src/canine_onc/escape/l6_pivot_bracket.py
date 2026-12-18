@@ -157,6 +157,19 @@ GLUCOCORTICOID_ARM: dict = {
 }
 
 
+def _verdict_imports_the_derivation() -> bool:
+    """Whether the verdict module actually imports the derivation, read from its source."""
+    import pathlib as _pathlib
+
+    from canine_onc.escape import lymphoma_closure_program
+
+    source = _pathlib.Path(lymphoma_closure_program.__file__).read_text()
+    return (
+        "from canine_onc.escape.cns_kinetics import" in source
+        or "import canine_onc.escape.cns_kinetics" in source
+    )
+
+
 def the_derivation_is_not_wired_in() -> dict:
     """L6's verdict reads an assumed point while the repo holds a derived bracket."""
     pen = cns_penetration()
@@ -166,10 +179,20 @@ def the_derivation_is_not_wired_in() -> dict:
         "derived_phi_bracket": pen.phi_bracket,
         "what_the_verdict_uses": ASSUMED_POINT_PENETRATION,
         "where": (
-            "lymphoma_closure_program._decide_l6 hardcodes phi_delivered = 0.40, and "
-            "dominant_unknown tabulates 'L6 (CNS, at phi=0.40)'"
+            "lymphoma_closure_program._decide_l6 hardcoded phi_delivered = 0.40 until report "
+            "105, and dominant_unknown tabulated 'L6 (CNS, at phi=0.40)'"
         ),
-        "imports_cns_kinetics": False,
+        # Read from the source rather than hardcoded, so this entry cannot assert a defect
+        # that has been fixed. It read False from report 068 until report 105 paid it.
+        "imports_cns_kinetics": _verdict_imports_the_derivation(),
+        "retired_in_report_105": (
+            "PAID. `_decide_l6` now imports cns_kinetics and decides L6 on the derived phi "
+            "bracket, narrowed by the measured ACNU CSF half-life bound (PMID 9754986), in "
+            "place of the hardcoded point. The status did NOT change -- 1479 of 2002 samples "
+            "close and the verdict stays PARAMETER_SENSITIVE -- which is what this finding "
+            "predicted: the point was unrepresentative rather than wrong. Report 068's OTHER "
+            "L6 finding, that the derivation cannot price prednisolone, is not paid."
+        ),
         "classification": (
             "a WIRING defect, not a modelling one. Unlike every other gap these audits "
             "found, closing it needs no new measurement -- only that the verdict read "

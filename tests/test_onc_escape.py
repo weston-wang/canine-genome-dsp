@@ -3946,16 +3946,21 @@ def test_the_margin_guard_refuses_a_closure_inside_its_own_noise():
     assert f"{LYMPHOMA_BAR_PER_DAY / (1.0 + MARGIN_GUARD):.4f}" in l10.requirement
 
 
-def test_three_routes_pivot_on_one_quantity_and_the_threshold_is_not_agent_derived():
+def test_one_route_now_pivots_on_the_quantity_and_the_threshold_is_not_agent_derived():
+    """Three routes pivoted on the backbone until reports 103 and 104 closed L8 and L7."""
     from canine_onc.escape.lymphoma_closure_program import (
         BACKBONE_KILL_SWEEP,
         dominant_unknown,
     )
 
     d = dominant_unknown()
-    assert d["routes_that_pivot_on_it"] == ("L6", "L7", "L8")
-    # The binding threshold must sit ABOVE the swept range, which is why nothing closes.
+    assert d["routes_that_pivot_on_it"] == ("L6",)
+    assert d["routes_that_used_to_pivot_on_it"] == ("L7", "L8")
+    assert d["which_route_binds"] == "L6"
+    # The binding threshold must still sit ABOVE the swept range, which is why L6 does not close.
     assert d["binding_threshold_per_day"] > BACKBONE_KILL_SWEEP[1]
+    # And it ROSE when L7 closed: L6's pessimistic pivot is harder than L7's retained fraction.
+    assert d["binding_threshold_per_day"] > d["superseded_binding_threshold_per_day"]
     assert "never by any agent's potency" in d["why_it_is_not_circular"]
 
 
@@ -4144,13 +4149,31 @@ def test_eradication_is_reported_as_a_cell_count_never_as_odds():
     assert isinstance(ci.assess_cycling(0.196).verdict, str)
 
 
-def test_the_eradication_threshold_is_stricter_than_the_rate_threshold():
-    """A count-based requirement must exceed the rate-based one; it asks to FINISH the clone."""
+def test_the_eradication_and_rate_thresholds_now_coincide_by_coincidence():
+    """The count-based requirement exceeded the rate-based one until report 105 moved the latter.
+
+    While L7 bound the backbone, the eradication requirement (0.401741/day) exceeded the rate
+    requirement (0.300000/day) with real margin, and that ordering carried the intended meaning:
+    finishing the clone asks more than out-growing it. Report 104 closed L7, so L6 now binds, and
+    L6's requirement at the pessimistic end of the measured penetration bracket is 0.401916/day.
+
+    The two agree to **0.000175/day, 0.04%**, from entirely unrelated chains -- a nadir-count
+    model on one side and bar/phi on the other. That is a COINCIDENCE and is asserted as one:
+    the sign of the difference carries no information at this separation, so the test pins the
+    agreement and the reversal, not a claim that either requirement is now the stricter.
+    """
     from canine_onc.escape.cyclical_interception import kill_for_eradication
     from canine_onc.escape.lymphoma_closure_program import dominant_unknown
 
-    rate_threshold = dominant_unknown()["binding_threshold_per_day"]
-    assert kill_for_eradication() > rate_threshold
+    d = dominant_unknown()
+    eradication = kill_for_eradication()
+    # Against the threshold that held while L7 bound, the original premise is intact.
+    assert eradication > d["superseded_binding_threshold_per_day"]
+    # Against L6's, the two are the same number to within 0.1% and the ordering has flipped.
+    rate_threshold = d["binding_threshold_per_day"]
+    assert abs(rate_threshold - eradication) / eradication < 1e-3
+    assert rate_threshold > eradication
+    assert abs(rate_threshold - eradication) == pytest.approx(0.000175, abs=5e-6)
 
 
 def test_cycling_does_not_rescue_the_designed_programs_delivered_kill():
@@ -6853,13 +6876,13 @@ def test_l10_audit_does_not_promote_the_route() -> None:
 # ---------------------------------------------------------------------------
 
 
-def test_l6_derivation_is_not_consumed_by_the_verdict() -> None:
-    """The wiring defect, asserted against the source rather than described.
+def test_l6_derivation_is_now_consumed_by_the_verdict() -> None:
+    """Report 068's finding 1, PAID in report 105 and asserted against the source.
 
-    ``cns_kinetics`` derived ``phi`` and graded it DERIVED; ``_decide_l6`` still
-    hardcodes 0.40. This test reads the module source so the claim cannot drift
-    out of date silently -- if someone wires it up, the test fails and the audit's
-    finding must be retired.
+    This test used to assert the ABSENCE of the import, so the wiring defect could not go
+    stale silently. Report 105 paid it: ``_decide_l6`` consumes the derived bracket, the
+    hardcoded point is gone, and the status did not change -- which is exactly what the
+    finding predicted, since the point was unrepresentative rather than wrong.
     """
     import pathlib
 
@@ -6870,16 +6893,14 @@ def test_l6_derivation_is_not_consumed_by_the_verdict() -> None:
     )
 
     source = pathlib.Path(lymphoma_closure_program.__file__).read_text()
-    assert "from canine_onc.escape.cns_kinetics import" not in source, (
-        "lymphoma_closure_program now imports cns_kinetics -- retire report 068's "
-        "finding 1 and re-derive L6's pivot from the bracket"
-    )
-    assert "import canine_onc.escape.cns_kinetics" not in source
-    assert f"phi_delivered = {ASSUMED_POINT_PENETRATION}" in source
+    assert "from canine_onc.escape.cns_kinetics import" in source
+    assert f"phi_delivered = {ASSUMED_POINT_PENETRATION}" not in source
 
     wiring = the_derivation_is_not_wired_in()
-    assert wiring["imports_cns_kinetics"] is False
-    assert wiring["what_the_verdict_uses"] == ASSUMED_POINT_PENETRATION
+    # Read from the source, so neither the defect nor its fix can be asserted stale.
+    assert wiring["imports_cns_kinetics"] is True
+    assert "PAID" in wiring["retired_in_report_105"]
+    assert "status did NOT change" in wiring["retired_in_report_105"]
     assert "WIRING defect" in wiring["classification"]
     assert "no new measurement" in wiring["classification"]
 
@@ -6988,7 +7009,7 @@ def test_l6_audit_does_not_promote_the_route_and_names_the_pattern() -> None:
     v = l6_audited()
     assert v["status"] == "PARTIAL"
     assert v["status_unchanged_by_this_audit"] is True
-    assert v["derivation_consumed_by_the_verdict"] is False
+    assert v["derivation_consumed_by_the_verdict"] is True  # report 105 paid finding 1
     assert len(v["four_findings"]) == 4
     # The cross-route pattern with report 067 must be stated, not left implicit.
     assert "L10 and L6" in v["pattern_with_report_067"]
@@ -11859,3 +11880,169 @@ def test_report_067s_structural_defect_survives_l10s_closure() -> None:
     assert len(negative) == 1
     assert "PMID 32064697" in negative[0]
     assert "Nothing here suggests giving L-asparaginase with rabacfosadine" in negative[0]
+
+
+# --------------------------------------------------------------------------------------
+# Report 105: L6 had a case report where a population exists, and the one wiring defect
+# in the program is paid. The route still does not close.
+# --------------------------------------------------------------------------------------
+
+
+def test_report_105_does_not_promote_l6_and_the_verdict_stands() -> None:
+    from canine_onc.escape.l6_measured_population import what_the_population_anchor_moves
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    out = what_the_population_anchor_moves()
+    assert out["status_before"] == out["status_after"] == "PARTIAL"
+    assert out["routes_promoted"] == () and out["routes_demoted"] == ()
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["conjunction_holds"] is False
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_the_cns_cohort_inverts_to_a_measured_population_deficit() -> None:
+    """18 dogs, 7 institutions, where the cell was resting on two."""
+    from canine_onc.escape.l6_measured_population import (
+        CNS_COHORT_MEDIAN_DAYS,
+        CNS_COHORT_SIZE,
+        LYMPHOMA_BAR_PER_DAY,
+        cns_cohort_inversion,
+    )
+
+    median, longest = cns_cohort_inversion()
+    assert CNS_COHORT_SIZE == 18
+    assert median.median_days == CNS_COHORT_MEDIAN_DAYS == 171.0
+    assert median.kill_per_day == pytest.approx(0.069737, abs=5e-6)
+    assert median.fraction_of_bar == pytest.approx(0.7749, abs=5e-4)
+    assert median.deficit_per_day == pytest.approx(0.020263, abs=5e-6)
+    assert median.guarded_deficit_per_day > median.deficit_per_day
+    assert median.closes is False
+    # The longest survival in the cohort is closer and still short.
+    assert longest.median_days == 1942.0
+    assert longest.fraction_of_bar == pytest.approx(0.9802, abs=5e-4)
+    assert longest.closes is False
+    assert longest.kill_per_day < LYMPHOMA_BAR_PER_DAY
+
+
+def test_a_finite_median_cannot_reach_the_bar_by_construction() -> None:
+    """The near-miss is arithmetic, not biology, and the module says so."""
+    from canine_onc.escape.l6_measured_population import (
+        A_FINITE_MEDIAN_CANNOT_CLOSE,
+        LYMPHOMA_BAR_PER_DAY,
+        invert_median,
+    )
+
+    # k = bar - ln(10)*depth/median is strictly below the bar for any finite median.
+    for days in (200.0, 2_000.0, 20_000.0, 200_000.0):
+        inv = invert_median("probe", days)
+        assert inv.kill_per_day < LYMPHOMA_BAR_PER_DAY
+        assert inv.closes is False
+    assert "EVERY finite median" in A_FINITE_MEDIAN_CANNOT_CLOSE
+    assert "arithmetic, not a near miss" in A_FINITE_MEDIAN_CANNOT_CLOSE
+    assert "CENSORED" in A_FINITE_MEDIAN_CANNOT_CLOSE
+    # A median too short to be consistent with the pinned depth is refused, not clamped.
+    with pytest.raises(ValueError, match="mutually inconsistent|inconsistent"):
+        invert_median("too short", 10.0)
+    with pytest.raises(ValueError, match="must be positive"):
+        invert_median("nonsense", 0.0)
+
+
+def test_the_measured_half_life_is_used_in_one_direction_only() -> None:
+    """A CSF disappearance half-life bounds chemical decomposition from below, never above."""
+    from canine_onc.escape.l6_measured_population import (
+        MEASURED_CSF_HALF_LIFE_MINUTES,
+        REQUIRED_HALF_LIFE_MINUTES,
+        measured_phi_bracket,
+        the_measured_half_life_is_a_one_sided_bound,
+    )
+
+    h = the_measured_half_life_is_a_one_sided_bound()
+    assert MEASURED_CSF_HALF_LIFE_MINUTES == (12.0, 66.0)
+    assert REQUIRED_HALF_LIFE_MINUTES == pytest.approx(20.7944, abs=1e-4)
+    assert "bounds the chemical half-life FROM BELOW" in h["why_one_sided"]
+    # The usable end of the bracket does NOT reach report 068's threshold.
+    assert h["bound_reaches_the_threshold"] is False
+    # The bracket narrows but still straddles the requirement, so the verdict cannot move.
+    swept_lo, swept_hi = h["phi_bracket_swept"]
+    meas_lo, meas_hi = measured_phi_bracket()
+    assert meas_lo > swept_lo and meas_hi < swept_hi
+    assert h["still_straddles_the_requirement"] is True
+    assert "MEASURED reason rather than an unmeasured one" in h["what_changed"]
+    # And the bench number report 068 asked for is still explicitly unmeasured.
+    assert "SPONTANEOUS" in h["what_is_not_claimed"]
+    assert "reports no rate" in h["what_is_not_claimed"]
+
+
+def test_l6_requirement_now_names_a_quantity_and_a_shape() -> None:
+    from canine_onc.escape.l6_measured_population import what_the_population_anchor_moves
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    l6 = next(d for d in decide_all_routes() if d.route == "L6")
+    assert l6.status == "PARTIAL"
+    assert l6.requirement.strip()
+    assert "0.0203" in l6.requirement  # the quantity
+    assert "CENSORED survival distribution" in l6.requirement  # the shape
+    assert "30022475" in l6.requirement
+    out = what_the_population_anchor_moves()
+    assert "0.0203" in out["the_open_requirement_now"]
+    assert "CENSORED" in out["the_open_requirement_now"]
+    # The cell's earlier request is answered in one half and not the other, and that is stated.
+    assert "and not the shape half" in out["what_the_cell_asked_for"]
+
+
+def test_every_barrier_independent_class_is_named_and_left_unpriced() -> None:
+    """The route is open for want of a canine rate, not for want of a mechanism."""
+    from canine_onc.escape.l6_measured_population import (
+        BARRIER_INDEPENDENT_CLASSES,
+        what_the_population_anchor_moves,
+    )
+
+    assert set(BARRIER_INDEPENDENT_CLASSES) == {
+        "radiotherapy",
+        "intraventricular or intrathecal delivery",
+        "cellular effectors",
+    }
+    assert "not attenuated by the barrier" in BARRIER_INDEPENDENT_CLASSES["radiotherapy"]
+    assert "none is invented" in BARRIER_INDEPENDENT_CLASSES["radiotherapy"]
+    assert "no canine rate" in BARRIER_INDEPENDENT_CLASSES[
+        "intraventricular or intrathecal delivery"
+    ]
+    assert "assumed CAR-T potencies" in BARRIER_INDEPENDENT_CLASSES["cellular effectors"]
+    why = what_the_population_anchor_moves()["why_the_route_is_not_closed"]
+    assert "not because the deficit is large" in why
+    assert "no barrier-independent arm in this repository has a canine rate" in why
+
+
+def test_l6_is_the_only_route_still_pivoting_on_the_backbone() -> None:
+    from canine_onc.escape.lymphoma_closure_program import dominant_unknown
+
+    d = dominant_unknown()
+    assert d["routes_that_pivot_on_it"] == ("L6",)
+    assert d["routes_that_used_to_pivot_on_it"] == ("L7", "L8")
+    # The pessimistic end of the measured bracket puts L6's pivot outside the backbone sweep.
+    pessimistic = d["thresholds_per_day"][
+        "L6 (CNS, at the measured phi bracket's pessimistic end)"
+    ]
+    assert pessimistic == pytest.approx(0.4019, abs=5e-4)
+    assert pessimistic > d["swept"][1]
+    # The retired point is kept so the flattery is visible rather than deleted.
+    assert d["thresholds_per_day"]["L6 (CNS, at the retired point phi=0.40)"] == pytest.approx(
+        0.225
+    )
+
+
+def test_report_068s_second_l6_finding_is_not_paid_by_the_wiring_fix() -> None:
+    """The derivation still cannot price prednisolone, and the cell says so."""
+    from canine_onc.escape.l6_pivot_bracket import the_model_cannot_price_the_glucocorticoid
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    g = the_model_cannot_price_the_glucocorticoid()
+    assert "spontaneously" in g["why_the_derivation_does_not_cover_it"]
+    assert g["identifiable"] is True
+    l6 = next(d for d in decide_all_routes() if d.route == "L6")
+    paid = [n for n in l6.notes if "WIRING DEFECT PAID" in n]
+    assert len(paid) == 1
+    assert "is NOT paid and survives this fix" in paid[0]
+    assert "metabolic rather than spontaneous" in paid[0]

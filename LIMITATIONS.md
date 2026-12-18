@@ -2305,3 +2305,32 @@ limitations of that promotion:
   than canine observations.
 - **The verdict did not move.** L6 remains PARTIAL on an anatomical escape the arm cannot answer
   (`cns_access = 0.002`), and the conjunction still fails.
+
+## Report 105 — L6's evidence improved and the route still does not close
+
+- **No finite median can close a route judged against the bar.** The inversion is
+  `k = bar - ln(10)*depth/median`, so the implied kill approaches the bar asymptotically and never
+  reaches it. The 18-dog cohort's longest survival (1942 d) inverts to 98.0% of the bar; that is
+  arithmetic, not a near miss, and it is why report 034 permits closure only on a censored shape.
+- **The cohort is retrospective, mixed-modality and reports a median, not a censored fraction.**
+  It answers the population half of what the cell asked for and not the shape half. The derived
+  rate is the compartment's under whatever those eighteen dogs received, not any one regimen's.
+- **The inversion shares L4's and L7's pinned lethal-burden depth**, which is not independently
+  measured in the CNS compartment.
+- **The measured ACNU half-life is one-sided and from the wrong species and matrix.** A CSF
+  disappearance half-life bounds chemical decomposition from below only; the upper end (66 min) is
+  not usable at all. The bench measurement report 068 asked for — a hydrolysis half-life in buffer
+  at physiological pH — is still owed, and PMID 3863922 establishes the mechanism without a rate.
+- **phi is still a ceiling.** The derivation carries no efflux, no brain metabolism and no binding
+  asymmetry, so the true requirement is harder than the test applied, never easier.
+- **Report 068's second L6 finding is not paid.** The derivation cannot price prednisolone, whose
+  elimination is metabolic rather than spontaneous; the corrected asymmetric form is specified and
+  not built, because `k_brain` for prednisolone is not reported in dogs.
+- **Three barrier-independent mechanism classes are named and all are unpriced.** Radiotherapy is
+  the strongest candidate because its penetration is not a parameter, and the cohort's authors
+  decline to attribute outcome to modality, so it has no canine rate here.
+- **The agreement between L6's rate threshold (0.401916/day) and the eradication requirement
+  (0.401741/day) is a coincidence**, 0.04% from unrelated chains. The sign of the difference
+  carries no information and is not read as one requirement being the stricter.
+- **The verdict did not move.** L6 remains the single non-closed route and the conjunction still
+  fails.

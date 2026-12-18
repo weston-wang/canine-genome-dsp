@@ -2673,3 +2673,43 @@ cannot express that; one falsifier (CD47 IHC on an archived canine nodal series)
 each closed route's own parameter is now inert, so the sweeps no longer show that it is unmeasured;
 and report 102's imported compensating-ligand escape loses the PARTIAL cell it was routed to, which
 `l4_phagocytic_closure.IMPORTED_ESCAPE` states as a weakening rather than absorbing.
+
+## Report 105 — the last route had a case report where a population exists
+
+After report 104 the conjunction fails on ONE route, so L6's evidence determines the verdict's
+quality. Three things change and the status does not.
+
+1. **A canine population replaces reliance on two dogs.** 18 dogs, seven institutions, 2001-2015,
+   median survival 171 d (range 1-1942), 15 of 18 treated beyond prednisone (PMID 30022475).
+   Inverted on report 094's pinned depth: 0.069737/day, 77.5% of the bar, deficit 0.020263/day.
+   The cohort's longest survival inverts to 98.0% -- **which is arithmetic, not a near miss**,
+   because `k = bar - ln(10)*depth/median` is below the bar for every finite median. The cohort is
+   better evidence about the compartment and worse evidence for closure, at once. L6's open
+   requirement sharpens to a QUANTITY and a SHAPE: 0.0203/day more compartment kill (0.0293/day
+   guarded), shown with a CENSORED distribution rather than a median.
+2. **Report 068's bench number is bounded from one side.** ACNU decomposes SPONTANEOUSLY at pH 7.4
+   by intramolecular cyclisation, the mechanism the symmetric k_dec rests on, with no rate reported
+   (PMID 3863922). A half-life exists in human CSF under perfusion, 12-66 min (PMID 9754986), and
+   is usable in one direction only: a disappearance half-life bounds chemical decomposition from
+   BELOW. `t_half >= 12 min` does not reach the 20.794-minute threshold. phi narrows from
+   (0.19384, 0.99426) to (0.22393, 0.98961) and still straddles the required 0.33333. The route
+   stays PARAMETER_SENSITIVE for a MEASURED reason rather than an unmeasured one.
+3. **The program's one wiring defect is paid.** `_decide_l6` now consumes the derived bracket
+   instead of a hardcoded point; the superseded systemic-kill sweep is retired. The status does
+   not change (1479/2002), which is what report 068 predicted -- the point was unrepresentative,
+   not wrong. What it concealed is now visible: at the bracket's pessimistic end L6's pivot is
+   0.4019/day against a backbone sweep topping out at 0.270/day, so that corner is OUTSIDE the
+   sweep, where the retired point put the pivot at 0.225/day. The test asserting the import's
+   absence is replaced by one asserting its presence, and the audit now reads the verdict module's
+   source rather than hardcoding the answer. Report 068's SECOND L6 finding -- that the derivation
+   cannot price prednisolone -- is not paid and survives the fix.
+
+Consequences elsewhere: L6 is now the only route pivoting on the backbone (L7 and L8 closed against
+an arm that is not the backbone), and the binding threshold ROSE from 0.300/day to 0.401916/day,
+landing within 0.04% of the eradication requirement -- recorded as a coincidence from unrelated
+chains, not as an ordering.
+
+Why it is still not closed: not because the deficit is large, but because no barrier-independent
+arm here has a canine rate. Radiotherapy is the strongest candidate precisely because its
+penetration is not a parameter; the cohort's authors decline to attribute outcome to modality, so
+it stays unpriced.

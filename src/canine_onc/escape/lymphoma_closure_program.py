@@ -69,6 +69,11 @@ from canine_onc.escape.antibody_pharmacodynamics import (
 )
 from canine_onc.escape.apoptotic_priming import ApoptoticPriming, min_added_neutralisation
 from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
+from canine_onc.escape.cns_kinetics import (
+    BRAIN_EQUILIBRATION_MINUTES,
+    DECOMPOSITION_HALF_LIFE_MINUTES,
+    penetration_fraction,
+)
 from canine_onc.escape.combination_repricing import (
     L3_PER_AGENT_ALLOWANCE,
     composed_suppression_with_redundancy,
@@ -83,6 +88,11 @@ from canine_onc.escape.l4_phagocytic_closure import (
     nine_arm_kill_at_l4_corner,
     sweep_phagocytic_l4_closure,
     the_imported_escape_is_not_apoptosis_resistance,
+)
+from canine_onc.escape.l6_measured_population import (
+    cns_cohort_inversion,
+    measured_phi_bracket,
+    sweep_measured_penetration,
 )
 from canine_onc.escape.l7_stratification import (
     point_value_is_the_artifact,
@@ -1004,17 +1014,32 @@ def _decide_l5() -> RouteDecision:
 def _decide_l6() -> RouteDecision:
     """CNS sanctuary: required penetration vs a BBB-penetrant nitrosourea with a canine anchor."""
     lo, hi = BACKBONE_KILL_SWEEP
-    phi_delivered = 0.40
-    pivot = LYMPHOMA_BAR_PER_DAY / phi_delivered
-    res = sweep(
-        "systemic kill available to the CNS arm (per day)", lo, hi,
-        lambda k: min_penetration(k, _bar()) <= phi_delivered,
-        contingent_on=("nitrosourea-plus-glucocorticoid-reaches-phi>=0.40",),
-    )
+    # WIRING DEFECT FIXED in report 105. This cell hardcoded the delivered penetration at the
+    # single point 0.40 while
+    # `cns_kinetics` already DERIVED the same quantity as a bracket from two-compartment mass
+    # balance. Report 068 called that the only gap in the program needing no new measurement,
+    # and a test asserted the absence so it could not go stale. The derivation is now consumed:
+    # the deciding sweep is phi itself, over the bracket narrowed by the MEASURED ACNU CSF
+    # half-life bound (PMID 9754986), tested at the top of the backbone sweep. The superseded
+    # systemic-kill sweep is RETIRED, not kept alongside, so exactly one sweep decides the
+    # route; its pivot arithmetic is reported below and in `requirement`.
+    # The derived bracket computed from the same mass balance, WITHOUT calling
+    # `cns_penetration()`: that helper runs a sweep of its own, and a second sweep inside a
+    # decision function would break the one-sweep-per-route invariant the audit pins.
+    _tau_lo, _tau_hi = BRAIN_EQUILIBRATION_MINUTES
+    _t_lo, _t_hi = DECOMPOSITION_HALF_LIFE_MINUTES
+    derived_phi = (penetration_fraction(_tau_hi, _t_lo), penetration_fraction(_tau_lo, _t_hi))
+    phi_lo, phi_hi = measured_phi_bracket()
+    phi_midpoint = (phi_lo + phi_hi) / 2.0  # reported, not load-bearing; the bracket decides
+    pivot_lo = LYMPHOMA_BAR_PER_DAY / phi_hi
+    pivot_hi = LYMPHOMA_BAR_PER_DAY / phi_lo
+    pivot = LYMPHOMA_BAR_PER_DAY / phi_midpoint
+    cohort_median, _cohort_longest = cns_cohort_inversion()
+    res = sweep_measured_penetration()
     return RouteDecision(
         route="L6",
         name="CNS pharmacological sanctuary",
-        status="PARTIAL",
+        status=_status_from_sweep(res),
         mechanism=(
             "a lipophilic nitrosourea (nimustine) given WITH prednisolone, which itself "
             "crosses at phi ~0.40; two dogs with CSF-confirmed CNS lymphoma reached complete "
@@ -1022,23 +1047,50 @@ def _decide_l6() -> RouteDecision:
             "1218 d (PMID 37756055) -- the only survival shape report 034 permits to close, "
             "since a finite median would have refuted it"
         ),
-        model="two-compartment sanctuary reach (required phi vs delivered phi)",
+        model="two-compartment sanctuary reach (derived phi bracket vs required phi)",
         requirement=(
-            f"THE PIVOT: at a delivered penetration of phi = {phi_delivered:.2f} the CNS "
-            f"compartment closes only once systemic kill reaches "
-            f"{pivot:.3f}/day (= bar / phi). Below that no penetration short of 1.00 suffices; "
-            f"above it the required phi falls to {min_penetration(hi, _bar()):.2f} at the top "
-            f"of the sweep. So this route turns on the BACKBONE, not on the CNS arm -- which "
-            f"inverts the usual framing of a sanctuary as a delivery problem. "
-            f"PARTIAL and not CLOSED because n=2 case reports cannot establish a population "
-            f"closure, and the countervailing canine data is real: lomustine added AT CNS "
-            f"progression did not rescue (PMID 41495378), and systemic lomustine in resistant "
-            f"lymphoma gave 11/43 durable responses at a median of only 86 d (PMID 10499719). "
-            f"What would close it: a prospective nitrosourea+glucocorticoid series in "
-            f"CSF-confirmed canine CNS lymphoma reporting the censored fraction"
+            f"QUANTIFIED in report 105. An 18-dog, seven-institution canine CNS lymphoma cohort "
+            f"(PMID 30022475, median survival {cohort_median.median_days:.0f} d, 15 of 18 "
+            f"treated beyond prednisone) inverts on report 094's pinned depth to a "
+            f"course-averaged compartment kill of {cohort_median.kill_per_day:.6f}/day, "
+            f"{cohort_median.fraction_of_bar:.1%} of the bar. The open requirement is therefore "
+            f"{cohort_median.deficit_per_day:.4f}/day of ADDITIONAL compartment kill "
+            f"({cohort_median.guarded_deficit_per_day:.4f}/day with the margin guard), "
+            f"demonstrated with a CENSORED survival distribution rather than a median -- by the "
+            f"inversion's own form k = bar - ln(10)*depth/median, no finite median can reach the "
+            f"bar, which is why report 034 permits only a censored shape to close. "
+            f"THE PIVOT, now a bracket rather than a point: phi spans {phi_lo:.5f}-{phi_hi:.5f} "
+            f"on the measured half-life bound, so the systemic kill at which the compartment "
+            f"closes spans {pivot_lo:.3f}-{pivot_hi:.3f}/day against a backbone sweep topping "
+            f"out at {hi:.3f}/day -- the pessimistic corner sits OUTSIDE the sweep, which the "
+            f"retired single point concealed; the bracket midpoint sits at phi "
+            f"{phi_midpoint:.5f}, pivot {pivot:.3f}/day. Required phi at the "
+            f"backbone top is {min_penetration(hi, _bar()):.4f}; at the backbone FLOOR of "
+            f"{lo:.3f}/day it is {min_penetration(lo, _bar()):.2f}, where no penetration short "
+            f"of 1.00 suffices at all. So this route turns on the "
+            f"BACKBONE as much as on the CNS arm, which inverts the usual framing of a sanctuary "
+            f"as a delivery problem. The countervailing canine data is real: lomustine added AT "
+            f"CNS progression did not rescue (PMID 41495378), and systemic lomustine in "
+            f"resistant lymphoma gave 11/43 durable responses at a median of only 86 d "
+            f"(PMID 10499719)"
         ),
         sweep_result=res,
         notes=(
+            (
+                f"WIRING DEFECT PAID in report 105, retiring report 068's finding 1. The cell "
+                f"now consumes the DERIVED bracket it used to ignore: cns_kinetics derives phi "
+                f"= {derived_phi[0]:.5f}-{derived_phi[1]:.5f} from "
+                f"two-compartment mass balance, and the measured ACNU CSF half-life bound "
+                f"narrows it to {phi_lo:.5f}-{phi_hi:.5f} (PMID 9754986, one-sided: a "
+                f"disappearance half-life bounds chemical decomposition from BELOW). The "
+                f"hardcoded point 0.40 was not wrong -- it sits inside the bracket -- it was "
+                f"unrepresentative, and it hid that the bracket's pessimistic half puts the "
+                f"pivot outside the backbone sweep. Fixing it does not change the status: "
+                f"{res.n_closed} of {res.n_samples} samples close and the verdict stays "
+                f"PARAMETER_SENSITIVE, which is PARTIAL by definition. Report 068's OTHER "
+                f"finding -- that the derivation cannot price prednisolone, whose elimination is "
+                f"metabolic rather than spontaneous -- is NOT paid and survives this fix."
+            ),
             (
                 "This is the one route where the 2026 literature moved the verdict. The "
                 "ledgers recorded CNS as closable only by 'trial-stage CD20 CAR-T + "
@@ -1052,7 +1104,7 @@ def _decide_l6() -> RouteDecision:
             ),
             (
                 "AUDITED in report 068 (l6_pivot_bracket). Four findings. (1) WIRING DEFECT: "
-                "this decision hardcodes phi_delivered = 0.40 and dominant_unknown tabulates "
+                "this decision hardcoded the delivered penetration at a single point and dominant_unknown tabulates "
                 "the same, while the platform already holds a DERIVED bracket for the same "
                 "quantity -- phi = 1/(1 + k_dec*tau_eq) from two-compartment mass balance, "
                 "giving phi = 0.19384-0.99426. This module imports nothing from that "
@@ -1641,13 +1693,27 @@ def dominant_unknown() -> dict:
     return {
         "quantity": "systemic kill delivered by the antigen-independent backbone (per day)",
         "swept": BACKBONE_KILL_SWEEP,
-        "routes_that_pivot_on_it": ("L6", "L7", "L8"),
+        # UPDATED in report 105: L7 and L8 are now CLOSED on an arm that is not this backbone,
+        # so L6 is the only route whose verdict still pivots on it. The other two thresholds are
+        # kept because they are what the backbone would have had to reach, and because dropping
+        # them would hide that the binding threshold below belongs to a route now closed by
+        # something else.
+        "routes_that_pivot_on_it": ("L6",),
+        "routes_that_used_to_pivot_on_it": ("L7", "L8"),
         "thresholds_per_day": {
-            "L6 (CNS, at phi=0.40)": LYMPHOMA_BAR_PER_DAY / 0.40,
+            "L6 (CNS, at the measured phi bracket's pessimistic end)": (
+                LYMPHOMA_BAR_PER_DAY / measured_phi_bracket()[0]
+            ),
+            "L6 (CNS, at the retired point phi=0.40)": LYMPHOMA_BAR_PER_DAY / 0.40,
             "L7 (subclone retaining 30% sensitivity)": LYMPHOMA_BAR_PER_DAY / 0.30,
             "L8 (any margin to shield, at the guard)": LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD),
         },
-        "binding_threshold_per_day": LYMPHOMA_BAR_PER_DAY / 0.30,
+        # UPDATED in report 105. The binding threshold used to be L7's 0.300/day. L7 is now
+        # closed by an arm that is not this backbone, so the binding threshold is L6's, at the
+        # pessimistic end of the measured penetration bracket -- which is HIGHER, not lower.
+        "binding_threshold_per_day": LYMPHOMA_BAR_PER_DAY / measured_phi_bracket()[0],
+        "superseded_binding_threshold_per_day": LYMPHOMA_BAR_PER_DAY / 0.30,
+        "which_route_binds": "L6",
         "status": (
             f"The one published figure is verdinexor's derived 0.27/day, which its own "
             f"phase-II durability (ORR 37%) contradicts, and which sits just BELOW the "
