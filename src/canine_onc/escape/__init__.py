@@ -657,6 +657,21 @@ from canine_onc.escape.l7_stratification import (
     sweep_l7_by_retained_sensitivity,
     the_citation_refutes_a_constant,
 )
+from canine_onc.escape.l8_clearance_mass_balance import (
+    APOPTOTIC_INDEX_RANGE,
+    BURKITT_LIKE_SHARE_OF_NODAL_LYMPHOMA,
+    CELL_CYCLE_SWEEP_HOURS,
+    KI67_EXCLUDING_MACROPHAGES,
+    KI67_INCLUDING_MACROPHAGES,
+    ClearanceCapacity,
+    clearance_capacity,
+    implied_debris_persistence_hours,
+    required_relative_engulfability,
+    the_count_cancels,
+    the_scope_limit_is_the_histotype,
+    what_the_mass_balance_moves,
+    why_epsilon_is_not_opaque,
+)
 from canine_onc.escape.l8_effector_density_model import (
     GENEROUS_MURINE_EFFECTOR_FRACTION,
     MIS_SPECIFIED_QUANTITY,
@@ -2046,4 +2061,18 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_count_that_would_settle_it_has_been_performed",
     "throughput_floor_from_the_in_vivo_rate",
     "what_the_density_model_moves",
+    # report 100: the clearance identity that removes the count
+    "APOPTOTIC_INDEX_RANGE",
+    "BURKITT_LIKE_SHARE_OF_NODAL_LYMPHOMA",
+    "CELL_CYCLE_SWEEP_HOURS",
+    "KI67_EXCLUDING_MACROPHAGES",
+    "KI67_INCLUDING_MACROPHAGES",
+    "ClearanceCapacity",
+    "clearance_capacity",
+    "implied_debris_persistence_hours",
+    "required_relative_engulfability",
+    "the_count_cancels",
+    "the_scope_limit_is_the_histotype",
+    "what_the_mass_balance_moves",
+    "why_epsilon_is_not_opaque",
 ]

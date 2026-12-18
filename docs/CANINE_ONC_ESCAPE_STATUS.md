@@ -2491,3 +2491,35 @@ assay read as events per macrophage, would settle it.
 **Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
 
 Module: `canine_onc.escape.l8_effector_density_model`. Report: `reports/099_*.md`.
+
+## Report 100 — the effector count cancels
+
+**Report 099's blocker is removed by an identity, not by a measurement.** `ρ·λ` is engulfment
+events per tumour cell per day; at steady state that is the tumour's cell loss rate, so
+`ρ·λ = b − g` and the macrophage count cancels. Accounting on the tumour, not a model of the
+effector — its one premise (macrophages clear the loss) is what tingible body macrophages are.
+
+**Inputs, both canine:** `g = 0.090/day` (report 094 from PMID 9839202) and a growth fraction of
+**84%** — PMID 33816589's Ki-67 *"recalculated excluding macrophages"*, up from 32.8%. The size of
+that correction is itself a measure of how much of the counted field is effector and debris.
+
+**Capacity = 0.330–1.170/day = 3.67×–13.0× the bar** across a swept 16–48 h cycle time.
+
+**Cross-check from the same 13 dogs:** the measured apoptotic index (23.5–68.5%) divided by the
+mass-balance flux gives an apoptotic-material persistence of 4.8–50 h, centred near half a day —
+digestion inside a macrophage, not the few-hour lifetime of a free apoptotic cell. Two independent
+canine measurements agree on the starry-sky picture.
+
+**What is left:** `ε ≥ 0.077–0.273` — how engulfable CD47 blockade makes a *viable* lymphoma cell
+relative to an apoptotic one. Not opaque: an apoptotic cell carries two signals (phosphatidylserine
+exposure, CD47 loss) and blockade reproduces exactly the second. PMID 27856424's monotherapy
+eradication puts `ε > 0`; nothing measures the magnitude.
+
+**Scope declared, not widened:** the growth fraction is from Burkitt-like lymphoma, ~2% of nodal
+canine lymphoma, and the source proposes the high apoptotic index as a feature *differentiating*
+B-LL from DLBCL. Graded TRANSFERRED, `scope_fraction=0.02`. A macrophage-excluded Ki-67 in canine
+DLBCL — a recalculation, not a new experiment — would lift it.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.l8_clearance_mass_balance`. Report: `reports/100_*.md`.

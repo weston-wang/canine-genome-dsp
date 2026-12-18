@@ -2147,3 +2147,36 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
 - Report 098's other limitations are unaffected: the rate is still murine-host-derived, still a
   residual-disease rate (eradication at 1e5 cells, no survival benefit against established
   burden), and the effector-modifying partner is still unpriceable in this program model.
+
+## Report 100 — the clearance mass-balance identity
+
+- **Report 099's blocker (a macrophage count published only as a figure) was one step short.**
+  `ρ·λ` is engulfment events per tumour cell per day, which at steady state equals the tumour's
+  cell loss rate `b − g`. Effector density and per-macrophage throughput cancel.
+- **The capacity half of the requirement is now measured and exceeded by 3.67×–13.0×** across the
+  swept cell cycle time, from a macrophage-excluded Ki-67 of 84% (PMID 33816589) and the
+  platform's own derived untreated net growth of 0.090/day. **The route still does not close.**
+- **The cell cycle time is swept (16–48 h), not measured.** No canine cycle time is cited;
+  capacity scales inversely with it, and the conservative 3.67× uses the slow end.
+- **The growth fraction is from Burkitt-like lymphoma, ~2% of nodal canine lymphoma**, carried to
+  a DLBCL-dominant disease. Graded TRANSFERRED with `scope="stratum"`, `scope_fraction=0.02` and
+  the basis declared. The source itself proposes the high apoptotic index as a feature
+  *differentiating* B-LL from DLBCL, so that index is used **only** as a consistency check on the
+  digestion time and never as an input to the capacity.
+- **The apoptotic index is hot-spot selected** ("areas of highest apoptotic activity were
+  selected") and so biased upward; its low end is the anchor.
+- `ρ·λ = b − g` assumes **steady state** and macrophage-dominated clearance. Necrosis is an
+  alternative sink; the source reports necrosis in "only small focal areas", which supports but
+  does not prove dominance.
+- **Ki-67 is a growth fraction, not a cycling rate.** `b = Ki67/T_c` assumes every Ki-67-positive
+  cell completes a cycle in `T_c`; cells arrested in a Ki-67-positive state would inflate `b` and
+  the derived capacity with it.
+- **The identity gives capacity, not redirectability.** That the compartment clears apoptotic
+  cells at `b − g` does not show the same capacity can be turned on viable cells — that is exactly
+  what `ε` is, and `ε`'s magnitude is the open half. Its mechanism is specific (blockade
+  reproduces CD47 loss, one of the two signals an apoptotic cell carries, and not
+  phosphatidylserine exposure) and PMID 27856424's monotherapy eradication puts it above zero,
+  but nothing measures how far above.
+- Report 098's limitations stand unchanged: murine-host-derived rate, eradication demonstrated at
+  1e5 cells with no survival benefit against established burden, effector-modifying partner still
+  unpriceable in this program model.

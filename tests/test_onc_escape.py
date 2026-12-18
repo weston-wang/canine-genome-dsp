@@ -10980,3 +10980,151 @@ def test_report_099_the_lymphoma_ledger_still_does_not_move() -> None:
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
     assert summary["open"] == ("L4",)
     assert summary["conjunction_holds"] is False
+
+
+def test_report_100_the_effector_count_cancels_out_of_the_identity() -> None:
+    """rho and lambda never appear: rho*lambda = b - g is accounting on the tumour."""
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l8_clearance_mass_balance import (
+        KI67_EXCLUDING_MACROPHAGES,
+        clearance_capacity,
+        the_count_cancels,
+    )
+
+    cap = clearance_capacity(cell_cycle_hours=24.0)
+    assert cap.birth_per_day == pytest.approx(KI67_EXCLUDING_MACROPHAGES)
+    assert cap.loss_per_day == pytest.approx(
+        KI67_EXCLUDING_MACROPHAGES - LYMPHOMA_BAR_PER_DAY
+    )
+    assert cap.multiple_of_bar == pytest.approx(cap.loss_per_day / LYMPHOMA_BAR_PER_DAY)
+    out = the_count_cancels()
+    assert "cancels" in " ".join(out)
+    assert "accounting on the tumour population" in str(out["what_makes_it_an_identity_not_a_model"])
+    assert "epsilon" in str(out["what_is_still_open"])
+
+
+def test_report_100_capacity_exceeds_the_bar_across_the_whole_cycle_sweep() -> None:
+    """3.7x at the slowest admissible cycle, 13x at the fastest."""
+    from canine_onc.escape.l8_clearance_mass_balance import (
+        CELL_CYCLE_SWEEP_HOURS,
+        clearance_capacity,
+    )
+
+    slow = clearance_capacity(cell_cycle_hours=CELL_CYCLE_SWEEP_HOURS[1])
+    fast = clearance_capacity(cell_cycle_hours=CELL_CYCLE_SWEEP_HOURS[0])
+    assert slow.multiple_of_bar == pytest.approx(3.667, abs=1e-3)
+    assert fast.multiple_of_bar == pytest.approx(13.0, abs=1e-3)
+    # monotone in the cycle time, and above the bar everywhere in the sweep
+    multiples = [
+        clearance_capacity(cell_cycle_hours=tc).multiple_of_bar
+        for tc in (16.0, 24.0, 36.0, 48.0)
+    ]
+    for a, b in itertools.pairwise(multiples):
+        assert a > b > 1.0
+
+
+def test_report_100_a_cycle_too_slow_to_leave_any_loss_is_refused() -> None:
+    """A birth rate at or below net growth contradicts the tingible body macrophages."""
+    from canine_onc.escape.l8_clearance_mass_balance import clearance_capacity
+
+    with pytest.raises(ValueError, match="leaves no cell loss to clear"):
+        clearance_capacity(cell_cycle_hours=240.0)
+    with pytest.raises(ValueError, match="growth fraction must lie"):
+        clearance_capacity(cell_cycle_hours=24.0, growth_fraction=1.5)
+
+
+def test_report_100_the_required_relative_engulfability_is_a_few_tenths() -> None:
+    """The open quantity's threshold falls from report 099's uncountable density."""
+    from canine_onc.escape.l8_clearance_mass_balance import (
+        CELL_CYCLE_SWEEP_HOURS,
+        required_relative_engulfability,
+    )
+
+    slow = required_relative_engulfability(cell_cycle_hours=CELL_CYCLE_SWEEP_HOURS[1])
+    fast = required_relative_engulfability(cell_cycle_hours=CELL_CYCLE_SWEEP_HOURS[0])
+    assert float(slow["required_relative_engulfability"]) == pytest.approx(0.2727, abs=1e-3)
+    assert float(fast["required_relative_engulfability"]) == pytest.approx(0.0769, abs=1e-3)
+    # reachable in principle everywhere in the sweep: blockade need not beat an apoptotic cell
+    for tc in (16.0, 24.0, 36.0, 48.0):
+        assert required_relative_engulfability(cell_cycle_hours=tc)["reachable_in_principle"]
+
+
+def test_report_100_the_digestion_cross_check_uses_two_independent_measurements() -> None:
+    """AI over the mass-balance flux lands on digestion, not free-apoptotic-cell lifetime."""
+    from canine_onc.escape.l8_clearance_mass_balance import (
+        APOPTOTIC_INDEX_RANGE,
+        implied_debris_persistence_hours,
+    )
+
+    low, high = APOPTOTIC_INDEX_RANGE
+    assert low < high
+    at_median_cycle = implied_debris_persistence_hours(
+        cell_cycle_hours=24.0, apoptotic_index=low
+    )
+    assert float(at_median_cycle["implied_persistence_hours"]) > 6.0
+    assert "tingible body macrophage" in str(at_median_cycle["reading_it_supports"])
+    # a larger standing fraction at the same flux means longer persistence
+    assert float(
+        implied_debris_persistence_hours(cell_cycle_hours=24.0, apoptotic_index=high)[
+            "implied_persistence_hours"
+        ]
+    ) > float(at_median_cycle["implied_persistence_hours"])
+    with pytest.raises(ValueError, match="apoptotic index must lie"):
+        implied_debris_persistence_hours(cell_cycle_hours=24.0, apoptotic_index=0.0)
+
+
+def test_report_100_the_histotype_scope_is_declared_not_quietly_widened() -> None:
+    """A 2% stratum is not read as the whole disease."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l8_clearance_mass_balance import (
+        BURKITT_LIKE_SHARE_OF_NODAL_LYMPHOMA,
+        the_scope_limit_is_the_histotype,
+        what_the_mass_balance_moves,
+    )
+
+    out = the_scope_limit_is_the_histotype()
+    assert out["share_of_nodal_canine_lymphoma"] == BURKITT_LIKE_SHARE_OF_NODAL_LYMPHOMA
+    assert "differentiate canine B-LL from DLBCL" in str(
+        out["why_the_apoptotic_index_cannot_be_carried"]
+    )
+    claim = next(
+        c
+        for c in what_the_mass_balance_moves()
+        if c.name == "the_capacity_is_measured_in_a_two_percent_histotype"
+    )
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == BURKITT_LIKE_SHARE_OF_NODAL_LYMPHOMA
+    assert claim.provenance.scope_basis
+    # report 096's guard: a TRANSFERRED claim names the value it carried
+    assert claim.provenance.transferred_value is not None
+    assert claim.provenance.transferred_from
+
+
+def test_report_100_exactly_one_claim_stays_open_and_the_ledger_holds() -> None:
+    """The capacity half meets the bar; the efficiency half does not; nothing moves."""
+    from canine_onc.escape.evidence import Grade, meets_bar
+    from canine_onc.escape.l8_clearance_mass_balance import (
+        what_the_mass_balance_moves,
+        why_epsilon_is_not_opaque,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    claims = what_the_mass_balance_moves()
+    open_claims = [c for c in claims if not meets_bar(c)]
+    assert len(open_claims) == 1
+    assert open_claims[0].name == "the_open_half_is_one_relative_efficiency"
+    assert open_claims[0].provenance.grade is Grade.ASSUMED
+    assert open_claims[0].load_bearing is True
+
+    why = why_epsilon_is_not_opaque()
+    assert "phosphatidylserine" in str(why["what_an_apoptotic_cell_carries"])
+    assert "not the first" in str(why["what_blockade_reproduces"])
+    assert "above zero" in str(why["measured_lower_bound"])
+    assert "magnitude" in str(why["what_is_not_measured"])
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
+    assert summary["open"] == ("L4",)
+    assert summary["conjunction_holds"] is False
