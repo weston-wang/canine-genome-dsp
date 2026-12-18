@@ -629,3 +629,34 @@ says nothing about which route carries the shortfall — it bounds the conjuncti
 terms — so it is surfaced at ledger level (inside the per-disease record the explorer headline
 is built from, deliberately not in a side list: report 033 found the HSA branch's headline
 dropping exactly this kind of condition) and attached to **no route cell**.
+
+## Lymphoma branch — the third verification, recorded
+
+Reports 032 and 033 read the histiocytic-sarcoma and hemangiosarcoma reference branches at
+their tips and recorded what they found. The lymphoma branch,
+`claude/duplicate-codex-prefix-branch-lt1qh6` (`492114a`), was read the same way; this records
+the result so all three are on the page.
+
+**Finding: the branch does not claim what the reconciliation table above implies it claims.**
+Row 43 records it as *"every route closed by data/model/both except apoptosis-evasion (partial)
+and the late drug-resistant tail (managed)"*. That is an accurate quotation of its route matrix,
+and the branch's own docstring qualifies it in two ways:
+
+- *"Growth rates, kill ceilings and immunotherapy potency are **illustrative placeholders swept
+  across ranges**"* — the closures are model closures over swept inputs, not data closures.
+- *"**no combination described has been given to a dog**"*.
+
+Its own `the_gap_that_matters` states that everything which could clear the ~0.090/day bar is
+*"either not yet potency-measured in a dog or carries real treatment-related mortality"*.
+
+**Conclusion: no divergence, and no error on either side.** The branch and this platform agree
+on the arithmetic and on the gap. Where they differ is in what gets written in the status
+column: the branch records a swept-model closure as CLOSED and states the qualification in
+prose; this platform requires the qualification to be *in* the cell, which `ClosureLedger`
+enforces. Report 034 adopts the branch's **criterion** (computed margin, unknowns swept) while
+keeping that stricter bookkeeping, which is why adopting it changed no verdict here.
+
+This also means the three branches differ among themselves — HS requires a computed margin
+above the bar, HSA decides on reach, lymphoma decides on a swept model with the potency
+admittedly unmeasured — so "match the branches" is not a single standard. Where they conflict,
+this platform follows the strictest: HS's.
