@@ -6470,3 +6470,65 @@ def test_report_064_leaves_the_governing_ledger_at_one_open() -> None:
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
     assert l4.status == "OPEN"
     assert any("RESIDUAL CLASSIFIED in report 064" in n for n in l4.notes)
+
+
+# ---------------------------------------------------------------------------
+# Report 065 -- L3 substitutes a per-dog prevalence for a signalling-flux fraction
+# ---------------------------------------------------------------------------
+
+
+def test_l3s_primary_fraction_is_a_prevalence_not_a_flux_fraction() -> None:
+    """Three levels conflated, with no conversion between them."""
+    from canine_onc.escape.l3_flux_fraction_audit import the_parameter_is_a_different_quantity
+
+    d = the_parameter_is_a_different_quantity()
+    assert d["value_used"] == pytest.approx(0.581, abs=1e-3)
+    assert "25/43" in d["what_it_actually_is"]
+    assert d["conversion_exists"] is False
+    assert len(d["levels_conflated"]) == 3
+    assert "signalling flux" in d["levels_conflated"]
+
+
+def test_the_clonal_reading_raises_l3s_requirement() -> None:
+    """As in report 057, correcting the reading makes the carrier stratum harder."""
+    from canine_onc.escape.l3_flux_fraction_audit import clonality_raises_the_requirement
+
+    d = clonality_raises_the_requirement()
+    assert d["required_suppression_at_published_value"] == pytest.approx(0.9197, abs=1e-3)
+    assert d["required_suppression_if_clonal"] == pytest.approx(0.9500, abs=1e-3)
+    assert d["required_suppression_if_clonal"] > d["required_suppression_at_published_value"]
+    assert d["both_exceed_the_achievable"] is True
+
+
+def test_no_point_value_of_the_flux_fraction_is_conservative() -> None:
+    """The sign of p's effect is the sign of (c - 1), so safety has no fixed direction."""
+    from canine_onc.escape.l3_flux_fraction_audit import a_point_value_is_not_conservative
+
+    d = a_point_value_is_not_conservative()
+    by_gain = {row["comp_gain"]: row["direction"] for row in d["by_gain"]}
+    assert by_gain[0.1] == "better"
+    assert by_gain[1.0] == "irrelevant"
+    assert by_gain[10.0] == "worse"
+    assert d["flips_at_gain"] == 1.0
+
+
+def test_the_joint_pc_box_mostly_closes_and_the_conjunction_still_fails() -> None:
+    """Report 058's shape again: a high closing share is not unanimity."""
+    from canine_onc.escape.l3_flux_fraction_audit import sample_joint_pc
+
+    box = sample_joint_pc(n=5000)
+    assert 0.90 < box.closing_fraction < 1.0
+    assert box.unanimous is False
+
+
+def test_report_065_leaves_l3_partial_with_its_foundation_corrected() -> None:
+    """Status unchanged; the note records the audit."""
+    from canine_onc.escape.l3_flux_fraction_audit import l3_foundation_corrected
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    assert l3_foundation_corrected()["status_changed"] is False
+    summary = program_closure_summary()
+    assert "L3" in summary["partial"]
+    l3 = next(d for d in summary["decisions"] if d.route == "L3")
+    assert l3.status == "PARTIAL"
+    assert any("PARAMETER AUDITED in report 065" in n for n in l3.notes)

@@ -262,6 +262,14 @@ from canine_onc.escape.immune_dynamics import (
     max_immune_kill,
     min_checkpoint_relief,
 )
+from canine_onc.escape.l3_flux_fraction_audit import (
+    JointBox,
+    a_point_value_is_not_conservative,
+    clonality_raises_the_requirement,
+    l3_foundation_corrected,
+    sample_joint_pc,
+    the_parameter_is_a_different_quantity,
+)
 from canine_onc.escape.l4_closure_region import (
     MARCONATO_TRIAL,
     PREDNISONE_MST_DAYS,
@@ -1122,4 +1130,11 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "POST_INFUSION_SAMPLING",
     "l4_is_identifiable_and_unmeasured",
     "l4_residual_routes",
+    # report 065 -- L3 flux-fraction audit
+    "JointBox",
+    "a_point_value_is_not_conservative",
+    "clonality_raises_the_requirement",
+    "l3_foundation_corrected",
+    "sample_joint_pc",
+    "the_parameter_is_a_different_quantity",
 ]

@@ -1465,3 +1465,25 @@ parameter with no canine value equals the assumption fed to it, which invariant 
 models across reports 050-063 each narrowed the route; what remains is two numbers. **L4 stays
 OPEN, reported as a negative result rather than a pending one.** Governing ledger: 3 CLOSED (L1,
 L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Report 065 — L3's flux fraction is a per-dog prevalence (lymphoma L3)
+
+`canine_onc.escape.l3_flux_fraction_audit` finishes report 057's correction. That report found the
+ledger reading PMID 39922874's TP53 (11/43) and TRAF3 (25/43) frequencies as cell fractions and
+corrected only the TP53 case on L4. The TRAF3 case belongs to L3, and the error there is worse:
+0.581 is passed to BypassKinetics.primary_frac, which is the share of baseline effector FLUX
+carried by the inhibitor-sensitive node, so a count of dogs stands in for a fraction of signalling
+flux -- three levels with no conversion between them.
+
+Reading the lesion correctly as clonal, since it is a founder lesion, raises the required bypass
+suppression from 0.9197 to 0.9500 at the worst swept gain, further above the 0.90 the closure test
+allows: as in report 057 the correction makes the carrier stratum HARDER. And no point value for
+this parameter is conservative, because the monotherapy floor is (1 - p) + c*p = 1 + (c - 1)*p, so
+the sign of p's effect is the sign of (c - 1) -- above unit gain a larger primary share is worse,
+below it better, at unit gain irrelevant. L3's existing sweep varies the gain at a FIXED p,
+exploring a line through a two-dimensional space; sampled jointly, 95.2% of the (p, c) box closes
+and the conjunction still fails, which is report 058's shape for report 058's reason.
+
+**L3 stays PARTIAL** -- status unchanged, foundation corrected. The module does not claim to know
+the true flux fraction, only that 0.581 has no title to be it. Governing ledger unchanged: 3 CLOSED
+(L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.

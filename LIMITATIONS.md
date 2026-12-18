@@ -875,3 +875,23 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - **"Either number alone closes L4" assumes the rest of the ledger holds.** Both statements are
   conditional on the arms and bounds reports 058-063 established, each carrying its own recorded
   limitations.
+
+## Report 065 — L3's flux fraction
+
+- **The true flux fraction is not supplied.** This module shows 0.581 has no title to the parameter
+  and that no point value is conservative; it does not determine what the value is. `primary_frac`
+  is left at 0.581 in the decision rather than silently re-valued, because changing it would alter
+  the route's published requirement, and the note records the audit instead.
+- **The compensation gain and entry threshold remain unmeasured in dogs.** `bypass_kinetics` says
+  so and refuses CLOSED/PARTIAL on an ASSUMED basis; this audit inherits that limitation and adds
+  the joint sample on top of it.
+- **The joint sample's priors are stated choices.** p uniform on [0,1] and c log-uniform over the
+  route's own swept range. A different prior changes the 95.2%, not the failure of unanimity, which
+  is fixed by the corners.
+- **"Clonal implies p = 1" is an upper reading, not a measurement.** A founder lesion being clonal
+  bounds the carrier stratum's lesion fraction at ~1, but it does not follow that the
+  inhibitor-sensitive node carries all the effector flux in such a cell. The 0.95 figure is
+  therefore the requirement at the extreme of the correct reading, not a derived requirement.
+- **L5, L6, L8 and L10 are not audited here.** L6's point CNS penetration, L8's adherent-fraction
+  threshold and L10's assumed 0.60 dependency fraction are the remaining candidates for the same
+  defect, and L10's is the most acute: its PARTIAL rests on a 0.6% margin at an assumed value.

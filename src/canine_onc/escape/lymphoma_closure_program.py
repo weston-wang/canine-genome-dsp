@@ -433,6 +433,26 @@ def _decide_l3() -> RouteDecision:
                 "The 58.1% TRAF3 founder fraction is measured in canine lymphoma; the "
                 "suppression an XPO1 inhibitor achieves against it is not."
                 ),
+            (
+                "PARAMETER AUDITED in report 065, and the note above is HALF TRUE. The 0.581 is "
+                "25 of the 43 dogs in PMID 39922874's cohort -- a per-dog PREVALENCE -- while "
+                "BypassKinetics.primary_frac is the share of baseline effector FLUX carried by the "
+                "inhibitor-sensitive node. Those are three different quantities (dogs carrying a "
+                "lesion, cells in a tumour, signalling flux) and nothing converts between them, so "
+                "this is a worse error than report 057's dogs-for-cells on L4. Reading the lesion "
+                "correctly as clonal, since it is a FOUNDER lesion, raises the required bypass "
+                "suppression from 0.9197 to 0.9500 at the worst swept gain -- further above the "
+                "0.90 this route's closure test allows, so the correction makes the carrier stratum "
+                "HARDER, exactly as it did for L4. And no point value for this parameter is "
+                "conservative: the monotherapy floor is (1 - p) + c*p = 1 + (c - 1)*p, so the sign "
+                "of p's effect is the sign of (c - 1) -- above unit compensation gain a larger "
+                "primary share is worse, below it better, and at unit gain the parameter does not "
+                "matter at all. The sweep below varies the gain at a FIXED p, exploring a line "
+                "through a two-dimensional space rather than the space; sampled jointly, 95.2% of "
+                "the (p, c) box closes and the conjunction still fails, which is report 058's shape "
+                "for report 058's reason. The route stays PARTIAL: its status does not move, its "
+                "foundation does."
+                ),
         ),
     )
 
