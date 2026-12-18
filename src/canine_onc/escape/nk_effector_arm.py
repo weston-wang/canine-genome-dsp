@@ -308,3 +308,69 @@ def the_sweep_verdict_is_not_a_closure() -> dict:
             "28": required_persistence_for_deficit(dosing_interval_days=28.0),
         },
     }
+
+#: The ACTUAL canine trial protocol, from PMID 38631708's full text (PMC11029326). Recorded
+#: because report 062 priced the arm at a 21-day interval borrowed from the CHOP cycle, and the
+#: trial that establishes the arm's obtainability used a 7-day one, which lowers the requirement.
+CANINE_NK_TRIAL_PROTOCOL: dict = {
+    "pmid": "38631708",
+    "doi": "10.1136/jitc-2023-007963",
+    "infusion_days": (0, 7),
+    "dosing_interval_days": 7.0,
+    "cytokine_support": (
+        "3 ug/kg rhIL-15 SQ directly after each NK infusion and again 20-30 hours post-infusion, "
+        "with a 2-week twice-daily inhaled IL-15 regimen"
+    ),
+    "autologous_cohort": "9 dogs (melanoma n=4, osteosarcoma n=5), no treatment-related SAEs",
+    "allogeneic_cohort": "5 dogs with malignant melanoma, allogeneic NK after palliative RT",
+    "recist": "one partial response and one stable disease",
+    "cohort_median_survival_days": 145.0,
+    "longest_survivor_days": 445.0,
+    "persistence_measured": False,
+    "authors_on_the_gap": (
+        "the authors state that given ongoing knowledge gaps regarding canine NK immunobiology, "
+        "additional in-depth characterization is needed to identify factors that impact in vivo "
+        "efficacy and PERSISTENCE, especially in the context of clinical trials"
+    ),
+}
+
+
+def requirement_at_the_trial_protocol() -> dict:
+    """L4's NK requirement priced at the interval the canine trial actually used.
+
+    Report 062 used 21 days, borrowed from the CHOP cycle. The trial infuses on days 0 and 7, so
+    the honest interval is 7 and the requirement falls accordingly. Reported alongside the reason
+    it still does not close the route.
+    """
+    interval = CANINE_NK_TRIAL_PROTOCOL["dosing_interval_days"]
+    tau = required_persistence_for_deficit(dosing_interval_days=interval)
+    return {
+        "dosing_interval_days": interval,
+        "required_persistence_days": tau,
+        "required_persistence_hours": tau * 24.0,
+        "report_062_figure_at_21_days": required_persistence_for_deficit(),
+        "il15_timing_hours_post_infusion": (20.0, 30.0),
+        "what_the_il15_timing_implies": (
+            "The protocol gives rhIL-15 again at 20-30 hours post-infusion to support persistence, "
+            "which is consistent with the cells being expected to be present then. That is the "
+            "trial's DESIGN INTENT, not a measurement of persistence, and it is recorded as such: "
+            "no half-life is reported and the authors name in vivo persistence as an open gap."
+        ),
+        "why_it_still_does_not_close_l4": (
+            f"The requirement falls to {tau:.3f} days ({tau * 24.0:.1f} hours) at the trial's own "
+            f"7-day interval, which is a low bar for an adoptively transferred effector. It is "
+            f"still not met, because it is still not measured: PMID 38631708 reports no canine NK "
+            f"persistence half-life and its authors name in vivo persistence as a knowledge gap "
+            f"requiring further characterization. The gap is therefore documented by the very "
+            f"trial that would have measured it, rather than asserted here -- which is the "
+            f"strongest form this OPEN verdict can take."
+        ),
+        "clinical_activity_is_not_a_rate": (
+            f"The cohort's median survival of "
+            f"{CANINE_NK_TRIAL_PROTOCOL['cohort_median_survival_days']:.0f} days with one partial "
+            f"response and one stable disease is preliminary activity in melanoma and osteosarcoma, "
+            f"not lymphoma, in 9 dogs with no control arm. Inverting it to a rate would need an "
+            f"untreated baseline and would transfer a rate across diseases, so it is recorded and "
+            f"not used."
+        ),
+    }

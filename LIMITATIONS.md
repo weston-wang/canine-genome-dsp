@@ -843,3 +843,17 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   nor a rate. Adding it there would weaken the catalogue's meaning.
 - **`sweep_nk_closes_l4` returns ROBUSTLY_CLOSED and must not be read as closure.** It is retained
   precisely so the refusal is auditable; `the_sweep_verdict_is_not_a_closure` states why.
+
+## Report 063 — the canine NK trial protocol
+
+- **The 7-day interval is the trial's, not necessarily a durable schedule.** PMID 38631708 infused
+  on days 0 and 7 only; nothing establishes that a 7-day cycle can be sustained indefinitely, and
+  L4's requirement is a sustained rate.
+- **The trial's clinical activity is recorded and deliberately not used.** Nine dogs, no control
+  arm, melanoma and osteosarcoma rather than lymphoma.
+- **IL-15 redosing at 20-30 h is design intent, not a persistence measurement**, and is labelled
+  that way in code so it cannot later be read as evidence.
+- **Report 062's 21-day figure is retained** as the default of
+  `required_persistence_for_deficit`, with the trial figure in a separate function, so earlier
+  reports' published numbers stay reproducible. Callers wanting the protocol-accurate requirement
+  must use `requirement_at_the_trial_protocol`.

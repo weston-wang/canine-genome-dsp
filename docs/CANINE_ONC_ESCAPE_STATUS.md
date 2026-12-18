@@ -1420,3 +1420,26 @@ the potency.
 **L4 stays OPEN**, with the reason shifted from "no such arm exists" to "this arm's persistence is
 unmeasured and a log budget is not a sustained rate". Governing ledger unchanged: 3 CLOSED (L1, L2,
 L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Report 063 — the canine NK trial's actual protocol (lymphoma L4)
+
+Report 062 priced the NK arm at a 21-day interval borrowed from the CHOP cycle. The full text of
+PMID 38631708 (PMC11029326) shows the trial infused on days 0 and 7 -- a 7-day interval -- with
+3 ug/kg rhIL-15 after each infusion and again at 20-30 h, plus a two-week twice-daily inhaled
+IL-15 regimen. Correcting it lowers L4's requirement from a 0.695-day (16.7 h) persistence
+half-life to 0.232 days (5.6 h).
+
+The trial enrolled 9 dogs autologously (melanoma n=4, OSA n=5) with no treatment-related serious
+adverse events, plus a 5-dog allogeneic melanoma cohort after palliative RT, with one partial
+response, one stable disease, cohort median survival 145 d and a 445-d longest survivor. That
+activity is recorded and NOT used: 9 dogs, no control arm, wrong disease. The IL-15 redosing at
+20-30 h is labelled design intent rather than a persistence measurement.
+
+Decisively, no persistence half-life is reported and the authors themselves state that ongoing
+knowledge gaps in canine NK immunobiology require further characterization of factors impacting in
+vivo efficacy and PERSISTENCE. The gap is therefore documented by the trial that would have
+measured it rather than asserted by this repository.
+
+**L4 stays OPEN**, with its requirement now a canine NK persistence half-life of at least 5.6 hours
+under the trial's own schedule. Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL /
+1 OPEN (L4), NOT DURABLE.

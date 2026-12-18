@@ -6372,3 +6372,43 @@ def test_reports_061_and_062_leave_the_governing_ledger_at_one_open() -> None:
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
     assert l4.status == "OPEN"
     assert any("ENUMERATION CHECKED AGAINST A NAMED TAXONOMY" in n for n in l4.notes)
+
+
+# ---------------------------------------------------------------------------
+# Report 063 -- the canine NK trial's actual protocol
+# ---------------------------------------------------------------------------
+
+
+def test_the_trial_protocol_lowers_the_requirement_and_still_does_not_meet_it() -> None:
+    """The trial infuses on days 0 and 7, not on a 21-day CHOP cycle."""
+    from canine_onc.escape.nk_effector_arm import (
+        CANINE_NK_TRIAL_PROTOCOL,
+        requirement_at_the_trial_protocol,
+    )
+
+    assert CANINE_NK_TRIAL_PROTOCOL["infusion_days"] == (0, 7)
+    assert CANINE_NK_TRIAL_PROTOCOL["persistence_measured"] is False
+    d = requirement_at_the_trial_protocol()
+    assert d["dosing_interval_days"] == 7.0
+    assert d["required_persistence_hours"] == pytest.approx(5.56, abs=0.05)
+    # Strictly easier than report 062's 21-day figure.
+    assert d["required_persistence_days"] < d["report_062_figure_at_21_days"]
+    assert "not measured" in d["why_it_still_does_not_close_l4"]
+
+
+def test_the_trials_clinical_activity_is_recorded_but_not_converted_to_a_rate() -> None:
+    """Preliminary activity in melanoma and OSA is not a lymphoma kill rate."""
+    from canine_onc.escape.nk_effector_arm import requirement_at_the_trial_protocol
+
+    d = requirement_at_the_trial_protocol()
+    assert "not lymphoma" in d["clinical_activity_is_not_a_rate"]
+    assert "recorded and not used" in d["clinical_activity_is_not_a_rate"]
+
+
+def test_the_il15_timing_is_labelled_design_intent_not_measurement() -> None:
+    """A protocol that redoses cytokine at 20-30 h expects cells present; it does not measure it."""
+    from canine_onc.escape.nk_effector_arm import requirement_at_the_trial_protocol
+
+    d = requirement_at_the_trial_protocol()
+    assert d["il15_timing_hours_post_infusion"] == (20.0, 30.0)
+    assert "DESIGN INTENT, not a measurement" in d["what_the_il15_timing_implies"]

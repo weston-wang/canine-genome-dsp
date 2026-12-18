@@ -402,12 +402,14 @@ from canine_onc.escape.nk_effector_arm import (
     ASSAY_DURATION_SWEEP_DAYS,
     CANINE_NK_CLINICAL,
     CANINE_NK_KILL_FRACTIONS,
+    CANINE_NK_TRIAL_PROTOCOL,
     NkRequirement,
     nk_arm_does_not_close_l4,
     nk_requirement,
     peak_kill_bracket,
     peak_kill_per_day,
     required_persistence_for_deficit,
+    requirement_at_the_trial_protocol,
     sustained_rate_with_repeat_dosing,
     sweep_nk_closes_l4,
     the_sweep_verdict_is_not_a_closure,
@@ -1108,4 +1110,7 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sustained_rate_with_repeat_dosing",
     "sweep_nk_closes_l4",
     "the_sweep_verdict_is_not_a_closure",
+    # report 063 -- the canine NK trial protocol
+    "CANINE_NK_TRIAL_PROTOCOL",
+    "requirement_at_the_trial_protocol",
 ]
