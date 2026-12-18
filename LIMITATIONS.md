@@ -2425,3 +2425,11 @@ limitations of that promotion:
 - A **degenerate case was live in report 107's `cns_nadir_cells`**: `k_cns − k_sys` vanishes at
   access 1.0 — the very arm this report turns on — and the closed form divided by zero. Fixed by
   taking the limit; continuity verified by test.
+- **The 11% cannot be closed by re-pricing.** Report 108 checked the canine literature for a higher
+  rate on the nearest arm and found the opposite: the tandem CD19/CD20 construct is in vitro only
+  (PMID 42480604) and the one first-in-canine trial of its antigen class did not persist, did not
+  deplete B cells, and induced CD20-negative outgrowth (PMID 41376156) — both already on record in
+  `cell_therapy`. The canine evidence argues 0.1410/day is **optimistic**, which would move L6
+  further from closure. The canine-evidenced improvement path (human 4-1BB-CD3ζ, via FcεRγI and a
+  Syk–NF-κB axis) **reports no rate** and cannot be priced. Raising the rate to reach closure is
+  refused as fitting the parameter to the verdict.

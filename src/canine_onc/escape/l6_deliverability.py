@@ -291,6 +291,23 @@ def the_requirement_is_one_number_on_one_arm() -> dict:
         "the_rate_it_would_need_per_day": needed,
         "the_shortfall_factor": needed / tandem.kill_per_day,
         "the_shortfall_as_percent": (needed / tandem.kill_per_day - 1.0) * 100.0,
+        "and_the_canine_evidence_runs_the_wrong_way": (
+            "report 108 checked whether the canine literature supports a higher rate for this "
+            "arm, since 11% is the most leveraged number left in the lymphoma program. It does "
+            "not, and the repository already records why. The tandem CD19/CD20 construct is "
+            "IN VITRO ONLY with no canine patient data (PMID 42480604, cell_therapy), and the "
+            "one first-in-canine trial of its antigen class -- anti-CD20 CAR-T with canine "
+            "4-1BB-CD3zeta -- DID NOT PERSIST, did not deplete B cells, and induced CD20-negative "
+            "lymphoma outgrowth (PMID 41376156, also already recorded in cell_therapy). So the "
+            "11% is not merely unmet: the canine evidence argues this arm's 0.1410/day is "
+            "OPTIMISTIC rather than 11% pessimistic, which would move L6 further from closure, "
+            "not nearer. A named improvement path exists and is canine-evidenced -- CARTs "
+            "carrying human 4-1BB-CD3zeta show greater cytolysis and CD8 outgrowth in repetitive "
+            "killing assays and a canine B-cell leukaemia xenograft, via FcepsilonRgammaI and a "
+            "Syk-NF-kB axis (PMID 41376156) -- but that paper reports no rate, so it cannot be "
+            "priced here. Raising the rate to 0.1568 to reach closure would be fitting the "
+            "parameter to the desired verdict, and is refused."
+        ),
         "why_11_percent_is_not_a_rounding_error": (
             "(1) the 0.1410/day is a priced value, not a measured canine rate, and report 086 "
             "recorded that this arm's momp_dependent=False flag carries NO justification comment "

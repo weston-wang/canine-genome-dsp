@@ -8,6 +8,7 @@ taxonomy, and the lymphoma worked example reports its OPEN routes faithfully.
 
 from __future__ import annotations
 
+import importlib
 import inspect
 import itertools
 import math
@@ -12637,3 +12638,22 @@ def test_the_deliverability_claim_declares_the_arm_tables_provenance() -> None:
     assert "not uniformly canine-measured" in claim.provenance.note
     assert "no justification comment" in claim.provenance.note
     assert len(claim.provenance.stipulated_inputs) == 4
+
+
+def test_the_canine_evidence_for_the_nearest_arm_runs_the_wrong_way() -> None:
+    """The 11% cannot be closed by re-pricing: the canine trial argues the rate is optimistic."""
+    from canine_onc.escape import l6_deliverability
+
+    note = l6_deliverability.the_requirement_is_one_number_on_one_arm()[
+        "and_the_canine_evidence_runs_the_wrong_way"
+    ]
+    assert "IN VITRO ONLY" in note
+    assert "DID NOT PERSIST" in note
+    assert "OPTIMISTIC rather than 11% pessimistic" in note
+    assert "fitting the parameter to the desired verdict, and is refused" in note
+    # Both PMIDs were already on record in cell_therapy before report 108 looked.
+    src = pathlib.Path(
+        importlib.import_module("canine_onc.escape.cell_therapy").__file__
+    ).read_text()
+    assert "41376156" in src
+    assert "42480604" in src

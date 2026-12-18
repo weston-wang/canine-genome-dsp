@@ -78,6 +78,29 @@ It would be easy to call 0.1410 and 0.1568 the same number. Three things keep th
    against a one-cell criterion** — report 039's count criterion failing by **2.74 logs**, not by a
    hair.
 
+### And the canine evidence runs the wrong way
+
+Because 11% is the most leveraged number left in the lymphoma program, I checked whether the canine
+literature supports a higher rate for this arm. **It does not, and the repository already records
+why.** According to PubMed:
+
+- The tandem CD19/CD20 construct is **in vitro only, with no canine patient data** (PMID 42480604,
+  already in `cell_therapy`).
+- The one **first-in-canine trial** of its antigen class — anti-CD20 CAR-T with canine
+  4-1BB-CD3ζ — **did not persist, did not deplete B cells, and induced CD20-negative lymphoma
+  outgrowth** (PMID 41376156, [DOI](https://doi.org/10.1016/j.ymthe.2025.12.010); also already in
+  `cell_therapy`).
+
+So the 11% is not merely unmet. **The canine evidence argues this arm's 0.1410/day is optimistic
+rather than 11% pessimistic**, which would move L6 *further* from closure, not nearer. A named
+improvement path does exist and is canine-evidenced — CARTs carrying *human* 4-1BB-CD3ζ show greater
+cytolysis and CD8 outgrowth in repetitive killing assays and a canine B-cell leukaemia xenograft
+model, mediated by FcεRγI through a Syk–NF-κB axis (PMID 41376156) — but that paper reports **no
+rate**, so it cannot be priced here.
+
+Raising the rate to 0.1568 to reach closure would be fitting the parameter to the desired verdict.
+It is refused.
+
 ## What the two deliverable alternatives cost
 
 **By procedure.** Holding the compartment at the measured clearance rate's slow end while a systemic
@@ -120,7 +143,11 @@ combination measurement contradicts.
 ## What would move this
 
 - **An 11% increase in one arm's rate** closes L6 outright — no procedure, no summation, no new
-  agent class. That is the single most leveraged number left in the lymphoma program.
+  agent class. That is the single most leveraged number left in the lymphoma program, and the
+  canine evidence currently runs against it rather than for it.
+- A **rate** for the human-4-1BB-CD3ζ construct, whose superiority over the canine domain is
+  canine-evidenced but unquantified (PMID 41376156). It is the only named path to the 11% that does
+  not require re-pricing an arm upward without evidence.
 - A **justification for the tandem effector's `momp_dependent=False`**, outstanding since report
   086, since that arm is now load-bearing for the one non-closed route.
 - A **canine measurement of combination behaviour** in this backbone that is not PMID 32064697 —
@@ -131,5 +158,5 @@ combination measurement contradicts.
 
 ## Code
 
-`src/canine_onc/escape/l6_deliverability.py`; 9 tests in `tests/test_onc_escape.py`;
+`src/canine_onc/escape/l6_deliverability.py`; 10 tests in `tests/test_onc_escape.py`;
 `cns_kinetics.BACKBONE_KILL_SWEEP`'s docstring corrected; `cns_nadir_cells`' degenerate case fixed.
