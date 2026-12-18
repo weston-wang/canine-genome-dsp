@@ -541,6 +541,28 @@ def _decide_l4() -> RouteDecision:
                 "evidence, and is explicitly not grounds to promote this route to PARTIAL."
                 ),
             (
+                "REPRICED in report 059, which SUPERSEDES report 058's optimistic share. Pricing "
+                "these arms by inverting measured canine medians rather than over brackets open at "
+                "the bottom collapses the closing share from 87-99.99% to about 6%. Requiring only "
+                "that a glucocorticoid cannot kill at a negative rate bounds the lethal-burden "
+                "depth outright at L <= 1.954 logs (PMID 34125606 and the bar alone, with no "
+                "untreated arm and no assumed lethal count), which turns both survival-derived "
+                "rates into functions of one bounded scalar. A fifth arm passes BOTH L4 filters and "
+                "is immunological: cytotoxic T cells raised by the autologous HSPPC vaccine of "
+                "PMID 24300788 -- a randomized, placebo-controlled, double-blinded trial in 19 dogs "
+                "with DLBCL, median lymphoma-specific survival 505 d versus 159 d -- kill through "
+                "granzyme B, which cleaves caspase-3 directly and bypasses the pore, and the "
+                "response is polyclonal across a large antigen repertoire rather than one surface "
+                "marker, so it is not evaded by the single-antigen loss that forced report 051 to "
+                "exclude complement-dependent cytotoxicity. Its magnitude is nonetheless small: a "
+                "3.18-fold survival extension converts to at most 0.0194/day, 22% of the bar, "
+                "because survival inverts as 1/r. L4 closes IF AND ONLY IF the depth is at most "
+                "0.706 logs (a 5.08-fold burden rise to death) AND the p53-independent share of "
+                "glucocorticoid kill is at least 0.717, rising to 1.000 at that crossover; beyond "
+                "it no share suffices. Both axes are bounded, the region is non-empty, neither "
+                "coordinate is pinned, and the route stays OPEN."
+                ),
+            (
                 "PREVALENCE CONFLATION, corrected in report 057 and NOT in this route's favour. "
                 "The 25.6% this cell cites is 11 of the 43 dogs in PMID 39922874's WGS cohort -- "
                 "a per-dog prevalence, not the share of cells in a tumour, which is how "

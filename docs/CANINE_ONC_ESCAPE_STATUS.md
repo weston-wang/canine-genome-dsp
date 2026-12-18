@@ -1335,3 +1335,29 @@ be met on bar-meeting evidence; the module refuses that promotion in code and in
 
 **L4 stays OPEN.** Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4),
 NOT DURABLE.
+
+### Report 059 — L4's closure region from canine survival inversion (lymphoma L4)
+
+`canine_onc.escape.l4_closure_region` reprices L4's arms by inverting measured canine medians
+instead of sampling brackets open at the bottom, and SUPERSEDES report 058's optimistic share:
+the closing fraction falls from 87-99.99% to about 6%. Report 058's structural finding -- that a
+conjunction is decided by its worst corner, so ceilings are the wrong statistic -- survives and is
+what this report acts on.
+
+Requiring only that a glucocorticoid cannot kill at a negative rate bounds the lethal-burden depth
+outright at L <= 1.954 logs, from PMID 34125606 and the bar alone, with no untreated arm and no
+assumed lethal count. A fifth arm passes BOTH L4 filters: cytotoxic T cells raised by the
+autologous HSPPC vaccine of PMID 24300788 (randomized, placebo-controlled, double-blinded, 19 dogs
+with DLBCL, median lymphoma-specific survival 505 d vs 159 d) kill via granzyme B, which cleaves
+caspase-3 directly and bypasses the pore, and the polyclonal multi-antigen response is not evaded
+by the single-antigen loss that forced report 051 to exclude complement-dependent cytotoxicity.
+Its magnitude is small -- a 3.18-fold survival extension is at most 0.0194/day, 22% of the bar --
+because survival inverts as 1/r.
+
+L4 closes IF AND ONLY IF the depth is at most 0.706 logs (a 5.08-fold burden rise to death) AND at
+least 71.7% of glucocorticoid killing survives TP53 loss, rising to 100% at that crossover. Both
+axes are bounded and the region is 6.0% of the admissible box.
+
+**L4 stays OPEN**, now characterised by two bounded numbers with a computed boundary rather than
+by an absent lower bound. Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL /
+1 OPEN (L4), NOT DURABLE.

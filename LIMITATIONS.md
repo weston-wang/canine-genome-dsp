@@ -781,3 +781,23 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   carries `why_this_is_not_PARTIAL` to block that reading.
 - **A fifth eligible arm may exist.** The set is complete against the arms this repository has
   enumerated for L4, not against an external taxonomy of p53-independent killing.
+
+## Report 059 — L4's closure region
+
+- **A units mismatch, and it is optimistic.** A survival inversion returns kill TIME-AVERAGED
+  over the treatment course, which is the quantity durability needs. The oncolytic (0.0255/day)
+  and radiation arms are priced from short windows and may not be sustainable at those rates
+  (report 035's decaying-effector problem). Carrying them into this sum unchanged favours them,
+  so the 6% closing share is an **upper** estimate.
+- **`g` and `T_pred` are independent measurements forced into one relation.** Writing
+  `ln(10)·L = g·T_untreated` pins the lethal-burden depth only if the bar and the median describe
+  the same burden clock. Both are canine lymphoma figures, but nothing verifies the consistency.
+- **The 19-dog vaccine trial is small**, and the inversion uses its two medians without
+  propagating their confidence intervals. The repository records no CIs for that pair.
+- **`φ` has a mechanistic argument and no canine number.** That glucocorticoid-receptor-driven
+  BIM transcription needs no p53 is structural; what share of prednisolone's *killing* that
+  accounts for in canine B cells is unmeasured, and the region's boundary is sensitive to it.
+- **The depth ceiling assumes prednisone kill ≥ 0.** That is safe, but it means the ceiling is a
+  bound and not an estimate: the true depth could be anywhere at or below 1.954 logs.
+- **The Marconato pair is not ingested into `ANCHORED_SURVIVAL`.** It is carried in
+  `l4_closure_region.MARCONATO_TRIAL` only; the repository still has no lymphoma survival anchor.

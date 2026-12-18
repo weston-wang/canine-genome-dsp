@@ -255,6 +255,20 @@ from canine_onc.escape.immune_dynamics import (
     max_immune_kill,
     min_checkpoint_relief,
 )
+from canine_onc.escape.l4_closure_region import (
+    MARCONATO_TRIAL,
+    PREDNISONE_MST_DAYS,
+    RegionSample,
+    a_large_survival_ratio_is_a_small_rate,
+    combined_floor,
+    crossover_depth_logs,
+    l4_closure_region,
+    lethal_burden_upper_bound_logs,
+    prednisolone_time_averaged_kill,
+    required_p53_independent_share,
+    sample_closure_region,
+    vaccine_added_kill,
+)
 from canine_onc.escape.l4_identifiability import (
     EC50_MEAN_UM,
     EC50_N_DOGS,
@@ -1029,4 +1043,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sample_joint_set",
     "the_floor_not_the_ceiling_is_the_obstacle",
     "the_joint_set_does_not_close_l4",
+    # report 059 -- L4 closure region from canine survival inversion
+    "MARCONATO_TRIAL",
+    "PREDNISONE_MST_DAYS",
+    "RegionSample",
+    "a_large_survival_ratio_is_a_small_rate",
+    "combined_floor",
+    "crossover_depth_logs",
+    "l4_closure_region",
+    "lethal_burden_upper_bound_logs",
+    "prednisolone_time_averaged_kill",
+    "required_p53_independent_share",
+    "sample_closure_region",
+    "vaccine_added_kill",
 ]

@@ -6104,3 +6104,101 @@ def test_report_058_leaves_the_governing_ledger_at_one_open() -> None:
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
     assert l4.status == "OPEN"
     assert any("JOINT SET SAMPLED in report 058" in n for n in l4.notes)
+
+
+# ---------------------------------------------------------------------------
+# Report 059 -- L4's closure region, priced by inversion from canine survival
+# ---------------------------------------------------------------------------
+
+
+def test_the_prednisone_arm_bounds_the_lethal_burden_depth() -> None:
+    """L <= g*T/ln(10), from the bar and one median -- no untreated arm, no assumed log count."""
+    from canine_onc.escape.l4_closure_region import (
+        lethal_burden_upper_bound_logs,
+        prednisolone_time_averaged_kill,
+    )
+
+    ceiling = lethal_burden_upper_bound_logs()
+    assert ceiling == pytest.approx(1.9543, abs=1e-4)
+    # At the ceiling the arm's own kill has fallen exactly to zero; beyond it, it goes negative.
+    assert prednisolone_time_averaged_kill(ceiling) == pytest.approx(0.0, abs=1e-12)
+    assert prednisolone_time_averaged_kill(0.0) == pytest.approx(0.090)
+    with pytest.raises(ValueError, match="may not be negative"):
+        prednisolone_time_averaged_kill(-0.1)
+
+
+def test_the_vaccine_arm_passes_both_l4_filters() -> None:
+    """Granzyme B bypasses the pore, and a polyclonal response is not lost with one antigen."""
+    from canine_onc.escape.l4_closure_region import MARCONATO_TRIAL
+
+    assert MARCONATO_TRIAL["design"] == "randomized, placebo-controlled, double-blinded"
+    assert MARCONATO_TRIAL["vaccine_lss_days"] > MARCONATO_TRIAL["control_lss_days"]
+    why = MARCONATO_TRIAL["why_it_is_eligible_for_L4"]
+    assert "granzyme B" in why and "polyclonal" in why
+
+
+def test_a_threefold_survival_extension_buys_under_a_quarter_of_the_bar() -> None:
+    """The inversion is logarithmic: survival ratios compress into small rate changes."""
+    from canine_onc.escape.l4_closure_region import a_large_survival_ratio_is_a_small_rate
+
+    d = a_large_survival_ratio_is_a_small_rate()
+    assert d["survival_ratio"] == pytest.approx(505.0 / 159.0)
+    assert d["added_kill_at_the_depth_ceiling_per_day"] == pytest.approx(0.0194, abs=5e-4)
+    assert d["as_a_share_of_the_bar"] < 0.25
+
+
+def test_l4_closure_is_a_bounded_region_and_the_route_stays_open() -> None:
+    """Both axes finite, region non-empty, neither coordinate pinned."""
+    from canine_onc.escape.l4_closure_region import l4_closure_region
+
+    d = l4_closure_region()
+    assert d["crossover_depth_logs"] == pytest.approx(0.7058, abs=1e-4)
+    assert d["crossover_as_burden_ratio"] == pytest.approx(5.08, abs=0.01)
+    assert d["required_share_at_zero_depth"] == pytest.approx(0.7167, abs=1e-4)
+    assert 0.0 < d["closing_fraction_of_the_region"] < 0.10
+    assert d["unanimous"] is False
+    assert d["verdict"] == "OPEN"
+
+
+def test_beyond_the_crossover_no_p53_independent_share_suffices() -> None:
+    """phi* rises through 1.0 at the crossover and is infeasible past it."""
+    from canine_onc.escape.l4_closure_region import (
+        crossover_depth_logs,
+        lethal_burden_upper_bound_logs,
+        required_p53_independent_share,
+    )
+
+    x = crossover_depth_logs()
+    assert required_p53_independent_share(x) == pytest.approx(1.0, abs=1e-6)
+    assert required_p53_independent_share(x * 0.5) < 1.0
+    assert required_p53_independent_share(x * 1.5) > 1.0
+    assert math.isinf(required_p53_independent_share(lethal_burden_upper_bound_logs()))
+
+
+def test_the_combined_floor_rejects_an_out_of_range_share() -> None:
+    """A share outside [0, 1] is not a share."""
+    from canine_onc.escape.l4_closure_region import combined_floor
+
+    assert combined_floor(0.0, 1.0) == pytest.approx(0.1155)
+    assert combined_floor(0.0, 0.0) == pytest.approx(0.0255)
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        combined_floor(0.0, 1.5)
+
+
+def test_report_059_supersedes_058_and_leaves_the_ledger_at_one_open() -> None:
+    """The inversion governs where it disagrees with a bracket, and no status changes."""
+    from canine_onc.escape.l4_closure_region import l4_closure_region
+    from canine_onc.escape.l4_joint_feasible_set import the_joint_set_does_not_close_l4
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    bracket_share = min(the_joint_set_does_not_close_l4(n=2000)["closing_fraction"].values())
+    region_share = l4_closure_region()["closing_fraction_of_the_region"]
+    assert region_share < bracket_share, "the inversion must be the more pessimistic pricing"
+    why = l4_closure_region()["why_it_supersedes_report_058"]
+    assert "inversion governs" in why
+
+    summary = program_closure_summary()
+    assert tuple(summary["open"]) == ("L4",)
+    l4 = next(d for d in summary["decisions"] if d.route == "L4")
+    assert l4.status == "OPEN"
+    assert any("REPRICED in report 059" in n for n in l4.notes)
