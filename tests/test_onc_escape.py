@@ -9540,3 +9540,126 @@ def test_report_087s_coverage_figure_is_corrected_not_defended() -> None:
 
     statuses = {r.route: r.status for r in decide_all_routes()}
     assert statuses["L4"] == ClosureStatus.OPEN.name
+
+
+# --------------------------------------------------------------------------------------
+# Report 089: L5 and L7 under combination pricing.
+# --------------------------------------------------------------------------------------
+
+
+def test_l5_does_not_rest_on_one_arm() -> None:
+    """The route's own text says one arm; the arm table says three."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l5_l7_combination_pricing import (
+        QUIESCENT_RETENTION_FULL_ARMS,
+        l5_arms_clearing_the_persister_requirement,
+    )
+
+    d = l5_arms_clearing_the_persister_requirement(EXTENDED_ARM_TABLE)
+    assert d["count_clearing_alone"] == 3
+    assert "nitrosourea" in d["arms_clearing_alone"]
+    # Both fully-retained immune arms clear, and out-deliver the priced nitrosourea.
+    by_arm = {r["arm"]: r for r in d["rows"]}
+    nitro = by_arm["nitrosourea"]["quiescent_kill_per_day"]
+    for arm in QUIESCENT_RETENTION_FULL_ARMS:
+        assert by_arm[arm]["quiescent_retention"] == pytest.approx(1.0)
+        assert by_arm[arm]["quiescent_kill_per_day"] > nitro
+    assert by_arm["tandem CD19/CD20 effector"]["quiescent_kill_per_day"] == pytest.approx(0.1410)
+    assert by_arm["caninized anti-CD20 mAb"]["quiescent_kill_per_day"] == pytest.approx(0.0990)
+    # Rabacfosadine is the genuinely division-gated one and clears nothing.
+    assert by_arm["rabacfosadine"]["quiescent_kill_per_day"] == pytest.approx(0.0)
+    assert by_arm["rabacfosadine"]["clears_alone"] is False
+
+
+def test_correcting_l5s_arm_count_makes_its_position_worse() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l5_l7_combination_pricing import (
+        l5_binding_state_is_a_triple_conjunction,
+    )
+
+    d = l5_binding_state_is_a_triple_conjunction(EXTENDED_ARM_TABLE)
+    rows = d["rows"]
+    # Kill falls monotonically as traits are conjoined.
+    kills = [r["kill_per_day"] for r in rows]
+    assert kills == sorted(kills, reverse=True)
+    # The quiescent state alone is comfortable; the triple state is not.
+    assert rows[0]["fold_over_bar"] > 3.0
+    assert rows[-1]["fold_over_bar"] == pytest.approx(0.11, abs=0.01)
+    assert rows[-1]["clears_bar"] is False
+    # And the triple state fails even the modest persister requirement.
+    assert rows[-1]["clears_persister_requirement"] is False
+    assert rows[1]["clears_persister_requirement"] is True
+    assert "antigen-independent" in d["the_open_site_renamed"]
+
+
+def test_l5_triple_conjunction_rejects_impossible_momp() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l5_l7_combination_pricing import (
+        l5_binding_state_is_a_triple_conjunction,
+    )
+
+    with pytest.raises(ValueError, match=r"MOMP retention must lie"):
+        l5_binding_state_is_a_triple_conjunction(EXTENDED_ARM_TABLE, momp_retention=0.0)
+
+
+def test_l7s_point_value_closes_under_combination_pricing() -> None:
+    """Report 056 called the empty stratum an artifact of the form. It was the pricing."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l5_l7_combination_pricing import (
+        the_point_value_closes_under_combination_pricing,
+    )
+
+    d = the_point_value_closes_under_combination_pricing(EXTENDED_ARM_TABLE)
+    # At one agent the constant 0.30 falls just under the bar -- hence 056's "artifact".
+    assert d["point_value_at_single_agent"] == pytest.approx(0.0810)
+    assert d["point_value_closes_at_single_agent"] is False
+    # At the combination it clears with room to spare, with no change to the point value.
+    assert d["point_value_closes_at_combination"] is True
+    assert d["fold_over_bar_at_combination"] == pytest.approx(2.22, abs=0.01)
+    # And the requirement itself falls by the same factor the pricing rose.
+    assert d["required_retained_at_single_agent"] == pytest.approx(0.3333, abs=1e-4)
+    assert d["required_retained_at_combination"] == pytest.approx(0.1353, abs=1e-4)
+
+
+def test_the_heterogeneity_effect_inverts_between_pricings() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l5_l7_combination_pricing import (
+        heterogeneity_helps_only_under_single_agent_pricing,
+    )
+
+    d = heterogeneity_helps_only_under_single_agent_pricing(EXTENDED_ARM_TABLE, draws=4000)
+    assert d["the_sign_inverts"] is True
+    assert d["spread_helps_under_single_agent_pricing"] is True
+    assert d["spread_helps_under_combination_pricing"] is False
+    # Under the combination every stratum is a majority; under one agent none is.
+    assert all(x > 0.5 for x in d["stratum_under_combination"])
+    assert all(x < 0.5 for x in d["stratum_under_backbone_sweep"])
+    # Most homogeneous kappa reaches full coverage only under the combination.
+    assert d["stratum_under_combination"][0] == pytest.approx(1.0)
+    assert d["stratum_under_backbone_sweep"][0] < 0.05
+    assert "reverses" in d["what_this_corrects"]
+
+
+def test_l7_stratum_rejects_impossible_arguments() -> None:
+    from canine_onc.escape.l5_l7_combination_pricing import l7_stratum_at_kill
+
+    with pytest.raises(ValueError, match="concentration must be positive"):
+        l7_stratum_at_kill(0.0, 0.5)
+    with pytest.raises(ValueError, match="at least one draw"):
+        l7_stratum_at_kill(5.0, 0.5, draws=0)
+    with pytest.raises(ValueError, match="combination kill must be positive"):
+        l7_stratum_at_kill(5.0, 0.0)
+
+
+def test_neither_l5_nor_l7_is_promoted() -> None:
+    from canine_onc.escape.l5_l7_combination_pricing import L7_REQUIRED_RETAINED_BY_PRICING
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    # The requirement falls with better pricing, monotonically.
+    vals = list(L7_REQUIRED_RETAINED_BY_PRICING.values())
+    assert vals == sorted(vals, reverse=True)
+    statuses = {r.route: r.status for r in decide_all_routes()}
+    assert statuses["L5"] == ClosureStatus.PARTIAL.name
+    assert statuses["L7"] == ClosureStatus.PARTIAL.name
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 3
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 1

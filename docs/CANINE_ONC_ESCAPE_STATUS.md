@@ -2137,3 +2137,38 @@ since the review calls the network coordinated and NRF2-driven.
 
 **Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
 (L4) → NOT DURABLE.
+
+## Report 089 — L5 and L7 under combination pricing (2026-12-18)
+
+`canine_onc.escape.l5_l7_combination_pricing`. The two lymphoma routes reports 085–088 had not
+examined. Both are instances of the single-agent pricing defect, bringing the count to **six of
+eight Monte-Carlo routes** (L3, L5, L6, L7, L8, L10).
+
+**L5 — the route's text is factually wrong.** `_decide_l5` says it "rests on one arm" and that
+"every other arm priced here is division-gated". Three arms clear its own 0.0284/day requirement
+individually: the tandem CD19/CD20 effector (0.1410/day), the anti-CD20 mAb (0.0990/day) and the
+nitrosourea (0.0450/day). The two immune arms carry `quiescent_retention = 1.00` on the table's own
+justification ("ADCC/CDC do not require division") and out-deliver the priced nitrosourea 3.1× and
+2.2×. **Correcting the count makes L5 worse**: both are antigen-dependent and the nitrosourea is
+chemo-resistance-dependent, so the triple state (quiescent + antigen-negative + chemo-resistant)
+delivers 0.0101/day, **0.11× the bar**, failing even the persister requirement. Open site renamed
+to "no persister-directed mechanism that is also antigen-independent AND
+chemo-resistance-independent".
+
+**L7 — the artifact was the pricing.** Required retained sensitivity is `bar/k`: 0.3333 at the
+backbone top, **0.1353** at the nine-arm combination, 0.0845 at momp 1.00. Report 056 called the
+empty closeable stratum an artifact of the point-value form; in fact `0.30 × 0.270 = 0.0810/day`
+sits just under the bar while `0.30 × 0.6653 = 0.1996/day` is **2.22×** it. The constant needed no
+rescuing once multiplied by the program. Stratum by κ (200/20/5/1): 0.0070/0.0592/0.1316/0.2213
+under the sweep versus **1.0000/0.9630/0.7826/0.5241** under the combination.
+
+**The heterogeneity effect inverts.** Spread helped under single-agent pricing (requirement above
+the mean, only an upper tail reaches) and hurts under combination pricing (requirement below the
+mean, only a lower tail misses). Report 056's framing is pricing-specific and reverses — a
+correction to a recorded conclusion.
+
+**Ledger effect: none.** L7 needs a stratum of exactly 1.0000, which holds only at the most
+homogeneous κ, and κ is unmeasured (PMID 38961691 gives associations, not a distribution). Neither
+decider was re-priced: changing `BACKBONE_SWEEP` would move a recorded status, which belongs in a
+reported finding. 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT
+DURABLE.

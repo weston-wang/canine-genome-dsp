@@ -541,6 +541,17 @@ from canine_onc.escape.l5_burden_scale import (
     the_requirement_ignores_alpha_and_tau,
     wake_rate_that_retires_the_route,
 )
+from canine_onc.escape.l5_l7_combination_pricing import (
+    KAPPA_SWEEP,
+    L5_PERSISTER_REQUIREMENT_PER_DAY,
+    L7_REQUIRED_RETAINED_BY_PRICING,
+    QUIESCENT_RETENTION_FULL_ARMS,
+    heterogeneity_helps_only_under_single_agent_pricing,
+    l5_arms_clearing_the_persister_requirement,
+    l5_binding_state_is_a_triple_conjunction,
+    l7_stratum_at_kill,
+    the_point_value_closes_under_combination_pricing,
+)
 from canine_onc.escape.l6_combination_pivot import (
     CNS_DELIVERED_PER_DAY,
     MINIMAL_SUBSET_SIZE,
@@ -1682,6 +1693,15 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "l4_closure_threshold_on_prednisolone",
     "one_flag_decided_whether_l4_looked_closeable",
     "the_justification_proves_a_different_property",
+    "KAPPA_SWEEP",
+    "L5_PERSISTER_REQUIREMENT_PER_DAY",
+    "L7_REQUIRED_RETAINED_BY_PRICING",
+    "QUIESCENT_RETENTION_FULL_ARMS",
+    "heterogeneity_helps_only_under_single_agent_pricing",
+    "l5_arms_clearing_the_persister_requirement",
+    "l5_binding_state_is_a_triple_conjunction",
+    "l7_stratum_at_kill",
+    "the_point_value_closes_under_combination_pricing",
     "CNS_DELIVERED_PER_DAY",
     "MINIMAL_SUBSET_SIZE",
     "NAMED_MECHANISM_ARMS",

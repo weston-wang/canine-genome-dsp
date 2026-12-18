@@ -1777,3 +1777,38 @@ narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.
 - **Leflunomide, teriflunomide and altretamine all carry black box warnings** and show
   `veterinary: 0` in ChEMBL. No canine PK, tolerability or efficacy is claimed for any of them.
 - **No status moved.** L4 stays OPEN.
+
+## Report 089 — L5's arm count and L7's inverted heterogeneity
+
+- **L5's own text is factually wrong about its arm count.** `_decide_l5` says "the route
+  currently rests on one arm" and "every other arm priced here is division-gated". Against its own
+  0.0284/day requirement, three arms clear individually in the quiescent state: the tandem
+  CD19/CD20 effector (0.1410/day), the caninized anti-CD20 mAb (0.0990/day) and the nitrosourea
+  (0.0450/day). The two immune arms carry `quiescent_retention = 1.00` on the table's own
+  justification that ADCC/CDC do not require division, and deliver 3.1x and 2.2x the priced
+  nitrosourea's quiescent kill.
+- **Correcting the count makes L5 worse, not better.** Both rescuing arms are antigen-dependent
+  and the nitrosourea is chemo-resistance-dependent, so the triple state strips all three:
+  quiescent alone 0.3021/day (3.36x bar), + antigen-negative 0.0621/day (0.69x), + chemo-resistant
+  0.0101/day (0.11x), which fails even the modest persister requirement. L5's open site is renamed
+  from "no second persister-directed mechanism" to "no persister-directed mechanism that is also
+  antigen-independent AND chemo-resistance-independent".
+- **L7's empty stratum was an artifact of the PRICING, not of the point value.** Report 056
+  attributed it to the point-value form. At the backbone top, 0.30 x 0.270 = 0.0810/day, just
+  under the 0.090 bar; at the nine-arm combination, 0.30 x 0.6653 = 0.1996/day, 2.22x the bar. The
+  constant needed no rescuing once it was multiplied by the program rather than by one agent. The
+  required retained sensitivity falls from 0.3333 to 0.1353.
+- **The sign of L7's heterogeneity effect inverts.** Under single-agent pricing spread helped
+  (stratum 0.0070 at kappa 200 rising to 0.2213 at kappa 1, since only an upper tail reached the
+  bar); under combination pricing spread hurts (1.0000 falling to 0.5241, since the requirement
+  now sits below the mean). Report 056's framing is specific to single-agent pricing and reverses
+  under the combination — a correction to a recorded conclusion, not a refinement.
+- **Neither route is promoted.** L7 needs a stratum of exactly 1.0000, which holds only at the most
+  homogeneous kappa; kappa is unmeasured because PMID 38961691 reports associations rather than a
+  distribution, and a stratum of 0.9630 leaves 3.7% of dogs uncovered.
+- **Neither decider was re-priced.** Changing `BACKBONE_SWEEP` in `_decide_l7` would move a
+  recorded status, which belongs in a reported finding rather than a silent edit.
+- **Nothing here is newly measured.** L5's 1.00 quiescent retention for ADCC/CDC is a mechanistic
+  claim, not a canine measurement; L7's mean retained sensitivity and spread are both unmeasured in
+  dogs; and the 0.6653/day combination inherits report 084's full-dose simultaneity assumption, so
+  under realistic protocols L7's requirement sits between 0.1353 and 0.3333.
