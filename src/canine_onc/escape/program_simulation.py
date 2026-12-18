@@ -198,7 +198,14 @@ ARM_TABLE: tuple[Arm, ...] = (
         quiescent_retention=0.20,
         adherent_retention=0.50,
         cns_access=0.40,
-        momp_dependent=False,       # NR3C1 -> BIM induction is substantially p53-independent
+        # REPORT 086: was False, justified as "NR3C1 -> BIM induction is substantially
+        # p53-independent". That establishes p53-independence, NOT MOMP-independence:
+        # BIM is a BH3-only protein whose whole mode of action is BAX/BAK activation at
+        # the outer mitochondrial membrane, and glucocorticoid apoptosis in lymphoid
+        # cells is blocked by BCL-2 overexpression and by BAX/BAK loss. So prednisolone
+        # is p53-independent and MOMP-DEPENDENT, and L4's anti-apoptotic buffer blocks
+        # it. This flag decided whether L4 looked closeable; see report 086.
+        momp_dependent=True,
     ),
     Arm(
         "caninized anti-CD20 mAb", 0.099, "PMID:38662527 (a normal-B depletion rate; generous)",

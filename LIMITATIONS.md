@@ -1666,3 +1666,43 @@ narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.
   more easily disagrees more loudly with the only canine clinical measurement the route has.
 - **No status moved.** Lymphoma stands at 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE. The
   corrections land in thresholds, not in statuses.
+
+## Report 086 — L4's conjunction, and a corrected arm flag
+
+- **An arm flag was justified by a property it does not establish.** `program_simulation` priced
+  prednisolone with `momp_dependent=False`, justified as "NR3C1 -> BIM induction is substantially
+  p53-independent". That establishes p53-independence of the *induction*; the field asserts
+  independence of the *execution* from MOMP. BIM activates BAX/BAK at the outer mitochondrial
+  membrane, which is MOMP itself, and glucocorticoid apoptosis in lymphoid cells is blocked by
+  BCL-2 overexpression and BAX/BAK loss. The flag is corrected to `True`.
+- **That one flag decided whether L4 looked closeable.** L4's residual is the conjunction
+  TP53-null AND CD20-negative, so an arm survives only if MOMP-independent *and*
+  antigen-independent. As priced, two arms qualified and delivered 0.1325/day (1.47× the bar) as
+  `momp_retention -> 0`; corrected, one qualifies — the oncolytic virus — delivering 0.0335/day
+  (0.37×), short by 2.7×.
+- **Prednisolone's priced rate was already falsified by the platform's own measurement.** The
+  table carries 0.1000/day, above the 0.090/day bar, sourced as a "CHOP arm allocation (report
+  037)". Report 053 measured prednisone monotherapy at MOS 50 d in 109 dogs (PMID 34125606),
+  which puts its kill strictly below the bar. An allocation stands where a measurement exists.
+- **L4's closure reduces to one scalar with a one-sided bound.** Closure needs prednisolone at
+  >= 0.0645/day. Measurement bounds it above at < 0.090/day; a lower bound requires an assumed
+  lethal-burden headroom, which report 053 noted its upper bound does not need. The inference
+  flips at 0.5537 logs of headroom (a 3.6× burden rise, implausibly tight) and becomes incoherent
+  beyond 1.9543 logs, where it implies a negative kill rate — bounding the platform's own bar as
+  much as the arm.
+- **The tandem CD19/CD20 effector's `momp_dependent=False` carries no justification at all** and
+  is left standing, not corrected. Granzyme B's canonical route is BID cleavage to MOMP, so the
+  flag is optimistic. Correcting it would not change L4 (the arm is already antigen-dependent)
+  but would lower the program rate further.
+- **In the corrected reading L4's entire surviving kill rests on one cross-disease transfer.**
+  The oncolytic's 0.0255/day is a measured net rate in canine high-grade glioma delivered
+  intracranially (PMID 36600663), transferred into nodal lymphoma. It is the weakest
+  load-bearing figure in the route.
+- **Every figure the correction moves, it moves pessimistically, and no verdict flips.** Program
+  rate 0.7153 -> 0.6653/day at `momp_retention = 0.50` (unchanged at 1.00); weakest single-trait
+  corner `CNS:chemo_resistant` 0.171501/day -> `CNS:adherent` 0.167662/day; `SINGLE_TRAIT_MARGIN_
+  FLOOR` 1.7323 -> 1.6936; nine-arm residual ~8.05 -> 8.41. Report 085's L8 result survives with
+  22.08% in place of 20.47%. Reports 073-085 computed under the prior flag and stand as dated
+  records; they are not rewritten.
+- **Correcting a flag on mechanistic grounds is not a measurement.** What report 086 supplies is
+  consistency between a field and its own justification, not canine data.

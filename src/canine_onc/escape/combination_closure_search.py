@@ -980,11 +980,14 @@ def why_no_combination_closes_a_route(*, draws: int = 2000) -> dict:
 GUARDED_BAR_PER_DAY: float = LYMPHOMA_BAR_PER_DAY * 1.10
 
 #: The weakest single-trait corner's margin over the guarded bar, as a multiple of it.
-#: Measured, not assumed: CNS:chemo_resistant receives 0.171501/day, which is 1.7323x the
-#: guarded bar and 1.9056x the bare one. Three earlier drafts of this figure quoted 3.0x,
-#: 2.7x and 2.696x -- the first was computed against the bare bar on systemic corners only,
-#: and the others were round numbers guessed from a failing assertion rather than measured.
-SINGLE_TRAIT_MARGIN_FLOOR: float = 1.7323
+#: Measured, not assumed: CNS:adherent receives 0.167662/day, which is 1.6936x the guarded
+#: bar and 1.8629x the bare one. Three earlier drafts of this figure quoted 3.0x, 2.7x and
+#: 2.696x -- the first was computed against the bare bar on systemic corners only, and the
+#: others were round numbers guessed from a failing assertion rather than measured. Report
+#: 086 then corrected prednisolone to momp_dependent=True, which discounts its CNS
+#: contribution and moves the tightest corner off CNS:chemo_resistant (0.171501/day,
+#: 1.7323x, the figure this constant previously held) onto CNS:adherent.
+SINGLE_TRAIT_MARGIN_FLOOR: float = 1.6936
 
 #: Minimum rate for an arm that is BOTH antigen-independent and resistance-independent
 #: at which every one of the 64 corners clears the guarded bar. Obtained by bisection.

@@ -7367,7 +7367,9 @@ def test_no_subset_of_the_nine_priced_arms_eradicates() -> None:
     assert len(outcomes) == 2 ** len(EXTENDED_ARM_TABLE) - 1 == 511
     assert sum(1 for o in outcomes if o.eradicated) == 0
     nine = next(o for o in outcomes if len(o.arms) == len(EXTENDED_ARM_TABLE))
-    assert 8.0 < nine.total_residual < 8.1
+    # Report 086 corrected prednisolone to momp_dependent=True, which lowers delivered
+    # kill and so RAISES the residual. The verdict (nothing eradicates) is unchanged.
+    assert 8.4 < nine.total_residual < 8.5
 
 
 def test_the_residual_is_overwhelmingly_in_the_cns() -> None:
@@ -7490,9 +7492,12 @@ def test_unanimity_at_the_repos_own_draw_count_does_not_survive_resolution() -> 
     # 2000 -- the n that escape.robustness.sweep uses as its convention everywhere else
     # in this repository -- and that unanimity dissolves when it is re-drawn. The
     # finding is about the convention, not only about this cell.
-    d = the_obstruction_is_cns_seeding(draws=300)
+    # 200, not 300: report 086's momp correction weakens the program, so the tightest
+    # cell loses its false unanimity at a lower draw count than before. The finding --
+    # unanimity at the repo's own convention dissolving on recheck -- is unchanged.
+    d = the_obstruction_is_cns_seeding(draws=200)
     first_pass_only = d["unanimity_at_first_pass_only"]
-    assert first_pass_only, "expected the tightest cell to be unanimous at 300 draws"
+    assert first_pass_only, "expected the tightest cell to be unanimous at 200 draws"
     for label in first_pass_only:
         recheck = d["resolution_rechecks"][label]
         assert recheck["draws_at_recheck"] == max(
@@ -7586,10 +7591,12 @@ def test_every_route_compartment_taken_singly_clears_by_a_wide_margin() -> None:
         assert corner.clears_guarded_bar, corner.label
     # The floor is measured, not guessed. Three earlier drafts of this assertion used
     # round numbers (3.0x, 2.7x, 2.696x) taken from whichever corner happened to fail
-    # first; the true minimum is CNS:chemo_resistant.
+    # first. Report 086: with prednisolone correctly MOMP-dependent its CNS contribution
+    # is discounted, and the tightest corner moves off CNS:chemo_resistant (0.171501/day)
+    # onto CNS:adherent. Every corner still clears the guarded bar, which is the point.
     weakest = min(singles, key=lambda c: c.combined_kill_per_day)
-    assert weakest.label == "CNS:chemo_resistant"
-    assert weakest.combined_kill_per_day == pytest.approx(0.171501, abs=1e-6)
+    assert weakest.label == "CNS:adherent"
+    assert weakest.combined_kill_per_day == pytest.approx(0.167662, abs=1e-6)
     assert weakest.combined_kill_per_day / GUARDED_BAR_PER_DAY == pytest.approx(
         SINGLE_TRAIT_MARGIN_FLOOR, abs=1e-4
     )
@@ -8490,7 +8497,7 @@ def test_antigen_reexpression_defaults_to_zero_and_changes_nothing() -> None:
     )
     assert default.total_residual == explicit.total_residual
     # The flux reading of the nine priced arms, pinned (report 076).
-    assert default.total_residual == pytest.approx(10.07620924839952, rel=1e-12)
+    assert default.total_residual == pytest.approx(10.09383684254331, rel=1e-12)
     with pytest.raises(ValueError, match="antigen_reexpression_per_day"):
         FluxRates(antigen_reexpression_per_day=-1.0)
 
@@ -8961,7 +8968,7 @@ def test_two_modules_price_the_designed_program_differently() -> None:
     d = the_two_modules_disagree_about_one_quantity(EXTENDED_ARM_TABLE)
     assert d["cns_kinetics_sweep"] == (0.090, 0.270)
     assert d["it_is_a_real_inconsistency"]
-    assert d["ratio"] == pytest.approx(2.649, abs=0.01)
+    assert d["ratio"] == pytest.approx(2.464, abs=0.01)
     # Neither figure is adopted because it is convenient.
     assert "neither is adopted" in d["which_is_right"]
 
@@ -9078,27 +9085,36 @@ def test_l8_combination_cuts_the_required_niche_disruption_threefold() -> None:
     single = l8_protection_ceiling(0.270, horizon_days=408.0)
     nine = l8_protection_ceiling(combination, horizon_days=408.0)
     assert single["blockade_against_pinned_protection"] == pytest.approx(0.5588, abs=1e-4)
-    assert nine["blockade_against_pinned_protection"] == pytest.approx(0.2047, abs=1e-4)
-    # The combination demands strictly less of the niche disruptor, by about threefold.
+    assert nine["blockade_against_pinned_protection"] == pytest.approx(0.2208, abs=1e-4)
+    # The combination demands strictly less of the niche disruptor, by about 2.5x.
     ratio = (
         single["blockade_against_pinned_protection"]
         / nine["blockade_against_pinned_protection"]
     )
-    assert 2.5 < ratio < 3.0
+    assert 2.4 < ratio < 2.7
     # And no reachable kill clears the pinned 0.99 outright.
     assert l8_protection_ceiling(combination)["protection_ceiling"] < 0.99
 
 
 def test_l8_horizon_condition_is_stricter_than_the_rate_condition() -> None:
     """Report 082's duration constraint applies here too: the pivot is not sufficient."""
+    # Derived from the table rather than hardcoded, so the test tracks a corrected arm
+    # flag (report 086) instead of pinning a figure that moved.
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import state_kill_per_day
     from canine_onc.escape.single_agent_pricing import l8_protection_ceiling
 
-    rate_only = l8_protection_ceiling(0.7153032633935281)
-    in_408 = l8_protection_ceiling(0.7153032633935281, horizon_days=408.0)
-    in_180 = l8_protection_ceiling(0.7153032633935281, horizon_days=180.0)
+    naive = {
+        "chemo_resistant": False, "antigen_negative": False, "quiescent": False,
+        "adherent": False, "plastic": False,
+    }
+    k = state_kill_per_day(EXTENDED_ARM_TABLE, naive, in_cns=False, momp_retention=0.50)
+    rate_only = l8_protection_ceiling(k)
+    in_408 = l8_protection_ceiling(k, horizon_days=408.0)
+    in_180 = l8_protection_ceiling(k, horizon_days=180.0)
     assert rate_only["protection_ceiling"] > in_408["protection_ceiling"]
     assert in_408["protection_ceiling"] > in_180["protection_ceiling"]
-    assert in_180["protection_ceiling"] == pytest.approx(0.6775, abs=1e-4)
+    assert in_180["protection_ceiling"] == pytest.approx(0.6532, abs=1e-4)
 
 
 def test_l8_protection_ceiling_rejects_impossible_arguments() -> None:
@@ -9154,7 +9170,7 @@ def test_the_substitution_spans_four_of_the_eight_monte_carlo_routes() -> None:
     assert inventory["routes_affected"] == 4
     assert set(SINGLE_AGENT_PRICED_ROUTES) == {"L3", "L6", "L8", "L10"}
     assert inventory["single_agent_kill_per_day"] == pytest.approx(0.270)
-    assert inventory["fold"] == pytest.approx(2.6493, abs=1e-4)
+    assert inventory["fold"] == pytest.approx(2.4641, abs=1e-4)
     # With no arms the fold is undefined rather than fabricated.
     assert the_same_substitution_decides_four_routes()["fold"] is None
 
@@ -9175,3 +9191,123 @@ def test_correcting_the_arithmetic_promotes_nothing() -> None:
     assert statuses["L8"] == ClosureStatus.PARTIAL.name
     assert statuses["L10"] == ClosureStatus.PARTIAL.name
     assert statuses["L4"] == ClosureStatus.OPEN.name
+
+
+# --------------------------------------------------------------------------------------
+# Report 086: L4's escape conjunction, and the arm flag that decided it.
+# --------------------------------------------------------------------------------------
+
+
+def test_the_momp_justification_proves_a_different_property() -> None:
+    from canine_onc.escape.l4_conjunction_pricing import (
+        UNJUSTIFIED_MOMP_FLAGS,
+        the_justification_proves_a_different_property,
+    )
+
+    d = the_justification_proves_a_different_property()
+    assert d["field"] == "momp_dependent"
+    assert "p53-independen" in d["what_it_establishes"]
+    assert "MOMP" in d["what_the_field_asserts"]
+    assert d["corrected"] is True
+    # The optimistic flag that was recorded rather than corrected is still named.
+    assert "tandem CD19/CD20 effector" in UNJUSTIFIED_MOMP_FLAGS
+    assert "LEFT STANDING" in UNJUSTIFIED_MOMP_FLAGS["tandem CD19/CD20 effector"]
+
+
+def test_prednisolone_is_priced_as_momp_dependent() -> None:
+    """The correction report 086 applies, pinned so it cannot silently regress."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+
+    pred = next(a for a in EXTENDED_ARM_TABLE if a.name == "prednisolone")
+    assert pred.momp_dependent is True
+    # Its p53-independence is a separate property and is NOT what the flag records.
+    assert pred.defeated_by_antigen_loss is False
+    # The sibling flags whose justifications do establish MOMP-independence stand.
+    cd20 = next(a for a in EXTENDED_ARM_TABLE if "anti-CD20" in a.name)
+    onc = next(a for a in EXTENDED_ARM_TABLE if "oncolytic" in a.name)
+    assert cd20.momp_dependent is False
+    assert onc.momp_dependent is False
+
+
+def test_exactly_one_arm_survives_l4s_escape_conjunction() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l4_conjunction_pricing import arms_surviving_the_l4_conjunction
+
+    d = arms_surviving_the_l4_conjunction(EXTENDED_ARM_TABLE)
+    assert d["count"] == 1
+    assert d["surviving_arms"] == ("oncolytic virus",)
+    assert d["delivered_per_day"] == pytest.approx(0.0255)
+    assert d["fold_over_bar"] == pytest.approx(0.2833, abs=1e-4)
+    assert d["clears_bar"] is False
+    # The route's residual is the conjunction, not either trait alone.
+    assert "also" in d["why_a_conjunction"]
+
+
+def test_l4_closure_reduces_to_one_scalar_whose_priced_value_is_falsified() -> None:
+    from canine_onc.escape.l4_conjunction_pricing import l4_closure_threshold_on_prednisolone
+
+    d = l4_closure_threshold_on_prednisolone()
+    assert d["threshold_per_day"] == pytest.approx(0.0645)
+    # The table prices the arm ABOVE the bar, which report 053 measured as impossible.
+    assert d["priced_value_per_day"] == pytest.approx(0.100)
+    assert d["priced_value_is_falsified"] is True
+    assert "34125606" in d["upper_bound_source"]
+    with pytest.raises(ValueError, match="negative rate"):
+        l4_closure_threshold_on_prednisolone(other_surviving_per_day=-0.1)
+
+
+def test_the_headroom_inversion_flips_and_then_goes_incoherent() -> None:
+    from canine_onc.escape.l4_conjunction_pricing import (
+        HEADROOM_INCOHERENCE_LOGS,
+        implied_prednisolone_kill,
+    )
+
+    tight = implied_prednisolone_kill(0.25)
+    flip = implied_prednisolone_kill(0.5537)
+    plausible = implied_prednisolone_kill(1.0)
+    absurd = implied_prednisolone_kill(2.0)
+    assert tight["closes"] is True
+    assert flip["implied_kill_per_day"] == pytest.approx(flip["threshold_per_day"], abs=1e-4)
+    # At a single log of headroom -- already generous -- the route does not close.
+    assert plausible["closes"] is False
+    assert plausible["implied_kill_per_day"] == pytest.approx(0.0439, abs=1e-4)
+    # Past the incoherence point the measured median and the bar cannot both hold.
+    assert absurd["coherent"] is False
+    assert plausible["incoherent_beyond_logs"] == pytest.approx(
+        HEADROOM_INCOHERENCE_LOGS, abs=1e-3
+    )
+    assert plausible["flip_at_logs"] == pytest.approx(0.5537, abs=1e-3)
+    # Implied kill falls monotonically in the headroom.
+    rates = [implied_prednisolone_kill(h)["implied_kill_per_day"] for h in (0.25, 0.5, 1.0, 1.5)]
+    assert rates == sorted(rates, reverse=True)
+
+
+def test_headroom_inversion_rejects_impossible_arguments() -> None:
+    from canine_onc.escape.l4_conjunction_pricing import implied_prednisolone_kill
+
+    with pytest.raises(ValueError, match="positive number of logs"):
+        implied_prednisolone_kill(0.0)
+    with pytest.raises(ValueError, match="median survival must be positive"):
+        implied_prednisolone_kill(1.0, mos_days=0.0)
+
+
+def test_the_flag_correction_moves_every_figure_pessimistically_and_flips_nothing() -> None:
+    from canine_onc.escape.l4_conjunction_pricing import (
+        FLAG_DELTAS,
+        one_flag_decided_whether_l4_looked_closeable,
+    )
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    d = one_flag_decided_whether_l4_looked_closeable()
+    assert d["verdicts_flipped"] == 0
+    assert d["l4_stays_open"] is True
+    assert "unchanged" in d["ledger"]
+    # Every recorded delta is a fall or a hold -- never a rise.
+    for before, after in FLAG_DELTAS.values():
+        assert after <= before
+    # And the ledger itself is unmoved.
+    statuses = {r.route: r.status for r in decide_all_routes()}
+    assert statuses["L4"] == ClosureStatus.OPEN.name
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 3
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.PARTIAL.name) == 6
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 1

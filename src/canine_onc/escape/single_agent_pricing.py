@@ -2,7 +2,8 @@
 
 Report 084 found this in L6: ``cns_kinetics.BACKBONE_KILL_SWEEP`` tops out at 0.270/day, which
 is the best single agent (verdinexor), while the flux model sums the same designed program to
-0.7153/day. That looked like one module's bookkeeping error. It is not -- the same substitution
+0.6653/day (0.7153/day as reports 084 and 085 computed it, before report 086 corrected
+prednisolone to ``momp_dependent=True``). That looked like one module's bookkeeping error. It is not -- the same substitution
 decides **four of the eight Monte-Carlo routes**, and in each the decision function evaluates a
 single agent (or pins a second agent's contribution to zero) while the route's own ``mechanism``
 text describes a combination.
@@ -23,7 +24,7 @@ Where it bites, and what the combination buys:
   **not involve the adherent fraction at all** -- so the governing parameter is protection DEPTH,
   not protected SHARE. Against the pinned ``pi = 0.99`` the single agent demands a **55.88%**
   reduction in protection depth to clear inside report 082's 408-day closing horizon; the nine
-  priced arms (0.7153/day) demand **20.47%**, and 13.41% at ``momp_retention = 1.00``. No kill
+  priced arms (0.6653/day) demand **22.08%**, and 13.41% at ``momp_retention = 1.00``. No kill
   rate this program can reach clears ``pi = 0.99`` outright: that needs 9.90/day.
 * **L10 (metabolic).** ``closes(plasticity)`` calls ``plasticity_floor``, which is *defined* at
   ``s = 0`` -- the compensatory co-inhibitor's effect pinned to zero -- while the route's own

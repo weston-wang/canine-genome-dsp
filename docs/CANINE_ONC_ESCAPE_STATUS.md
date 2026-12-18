@@ -2026,3 +2026,38 @@ status was over-claimed by it; the correction lands on each route's named experi
 threshold was set against a program nobody would give. L10 is the exception worth flagging: its
 corrected arithmetic widens, rather than narrows, the disagreement with PMID 32064697's measured
 canine negative on this program's own backbone pairing.
+
+## Report 086 — L4's escape conjunction and a corrected MOMP flag (2026-12-18)
+
+`canine_onc.escape.l4_conjunction_pricing`. L4 is a fifth instance of report 085's single-agent
+pricing (`min_added_neutralisation(p, 0.0)` pins existing neutralisation to zero), but its
+residual is a **conjunction** — TP53-null AND CD20-negative — because the program's
+MOMP-independent killing is Fc/complement-mediated and so antigen-dependent (report 050). An arm
+survives only if `momp_dependent=False` *and* `defeated_by_antigen_loss=False`.
+
+**Flag corrected.** Prednisolone was priced `momp_dependent=False`, justified as "NR3C1 -> BIM
+induction is substantially p53-independent" — a claim about p53, not about MOMP. BIM activates
+BAX/BAK at the mitochondrion, which *is* MOMP. Corrected to `True`.
+
+| reading | arms surviving the conjunction | delivered (`momp_retention -> 0`) |
+|---|---|---|
+| as priced | 2 (prednisolone, oncolytic) | 0.1325/day, **1.47×** bar |
+| corrected | 1 (oncolytic only) | 0.0335/day, **0.37×** bar |
+
+Even granting the old flag, the arm's priced 0.1000/day exceeds the bar and is contradicted by
+report 053's measured canine negative (PMID 34125606, prednisone monotherapy MOS 50 d, 109 dogs).
+L4's closure then reduces to one scalar: prednisolone ≥ 0.0645/day, bounded above at < 0.090/day
+by measurement and below only through an assumed lethal-burden headroom — flipping at 0.5537 logs
+and incoherent beyond 1.9543 logs.
+
+**Deltas, all pessimistic, no verdict flipped:** program rate 0.7153 → 0.6653/day at
+`momp_retention = 0.50` (unchanged at 1.00); weakest single-trait corner `CNS:chemo_resistant`
+0.171501 → `CNS:adherent` 0.167662/day; `SINGLE_TRAIT_MARGIN_FLOOR` 1.7323 → 1.6936; nine-arm
+residual ~8.05 → 8.41; report 085's L8 blockade 20.47% → 22.08% (still ~2.5× better than the
+single agent). The tandem CD19/CD20 effector's unjustified `momp_dependent=False` is recorded and
+left standing.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE. L4 stays OPEN with a stronger reason: exactly one arm survives its
+conjunction, delivering 0.283× the bar, and in that reading the route's entire surviving kill
+rests on a single cross-disease, cross-site transfer (PMID 36600663, canine glioma, intracranial).

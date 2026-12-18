@@ -10,8 +10,10 @@ same quantity an order of magnitude apart.** ``cns_kinetics.BACKBONE_KILL_SWEEP`
 itself as "the designed program's systemic-kill sweep" and runs (0.090, 0.270) -- which is the
 bar at one end and the best SINGLE agent (verdinexor, 0.2700/day) at the other, so it prices no
 combination at all. The flux model used throughout reports 072-082 sums the same designed
-program Bliss-independently and gets 0.7153/day at ``momp_retention = 0.50``, **2.649x the
-sweep's top** (and 1.0651/day, 3.945x, at ``momp_retention = 1.00``).
+program Bliss-independently and gets 0.6653/day at ``momp_retention = 0.50``, **2.464x the
+sweep's top** (and 1.0651/day, 3.945x, at ``momp_retention = 1.00``). This report computed the
+first figure as 0.7153/day and 2.649x; report 086 then corrected prednisolone to
+``momp_dependent=True``, which lowers it. The inconsistency the report is about is unaffected.
 One of the two is wrong about the same program, and neither figure should be adopted because it
 gives the convenient answer. So this module prices the question at the doses the route's own
 mechanism names, and reports what each combination buys.
