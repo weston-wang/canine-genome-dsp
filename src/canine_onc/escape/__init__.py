@@ -986,6 +986,25 @@ from canine_onc.escape.trafficking_checkpoint import (
 from canine_onc.escape.trafficking_checkpoint import (
     required_observable as trafficking_checkpoint_observable,
 )
+from canine_onc.escape.unpriced_arm_census import (
+    CONTROL_DEPTH_BRACKET_LOGS,
+    COVERAGE_COMPLETE,
+    L4_GAP_PER_DAY,
+    L6_L7_GAP_PER_DAY,
+    MODALITY_COVERAGE,
+    VSV_CANINE_LYMPHOMA_RESPONSES,
+    WBH_ADJUSTED_P,
+    WBH_CARDIAC_DEGENERATION_P,
+    WBH_DFS_CONTROL_DAYS,
+    WBH_DFS_TREATED_DAYS,
+    WBH_N_RANDOMISED,
+    WBH_UNADJUSTED_P,
+    a_second_oncolytic_is_immune_mediated_not_lytic,
+    hyperthermia_is_a_measured_negative,
+    the_requirement_an_unpriced_arm_must_meet,
+    the_unpriced_arm_census_is_empty,
+    wbh_depth_duplicates_radiation,
+)
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
 from canine_onc.escape.valency_closure import (
     CANINE_PRESENTING_BURDEN_RANGE,
@@ -1876,4 +1895,22 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "modelling_is_exhausted",
     "route_blocker",
     "straddling_fraction",
+    # report 093: the unpriced-arm census report 092 owed
+    "CONTROL_DEPTH_BRACKET_LOGS",
+    "COVERAGE_COMPLETE",
+    "L4_GAP_PER_DAY",
+    "L6_L7_GAP_PER_DAY",
+    "MODALITY_COVERAGE",
+    "VSV_CANINE_LYMPHOMA_RESPONSES",
+    "WBH_ADJUSTED_P",
+    "WBH_CARDIAC_DEGENERATION_P",
+    "WBH_DFS_CONTROL_DAYS",
+    "WBH_DFS_TREATED_DAYS",
+    "WBH_N_RANDOMISED",
+    "WBH_UNADJUSTED_P",
+    "a_second_oncolytic_is_immune_mediated_not_lytic",
+    "hyperthermia_is_a_measured_negative",
+    "the_requirement_an_unpriced_arm_must_meet",
+    "the_unpriced_arm_census_is_empty",
+    "wbh_depth_duplicates_radiation",
 ]

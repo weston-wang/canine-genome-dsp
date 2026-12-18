@@ -2272,3 +2272,32 @@ measurement. `n_routes_blocked_by_a_modelling_gap: 0`, held to the live ledger b
 bracket; L6 the delivered CNS penetration; L7 the *distribution* of retained sensitivity; L8 a
 22.08% protection-depth reduction; L10 a CB-839 dose-response growth rate in canine multicentric
 disease.
+
+## Report 093 — the unpriced-arm census (2026-12-18)
+
+`canine_onc.escape.unpriced_arm_census`. Report 092 said its two-lever conclusion covered only
+*priced* arms and did not test that. This does. **Ledger unchanged: 4 CLOSED / 5 PARTIAL / 1 OPEN
+→ NOT DURABLE.**
+
+**The ask is small:** one MOMP-independent, coverage-complete arm at ~**0.04/day** would move L4
+(gap 0.0390/day over the oncolytic's 0.0255) and L6/L7 (gap 0.0265/day to reach 0.300/day).
+
+**Six of nine MOMP-independent modalities fail coverage first** — ferroptosis, necroptosis,
+pyroptosis, complement/MAC lysis, T-cell cytotoxicity, mitotic catastrophe — and a coverage gap is
+rate-independent (087/088). Survivors: hyperthermia, oncolytic lysis, LMP/cathepsin.
+
+**Hyperthermia is a measured negative.** Randomised phase III (PMID 1573308): DFS 239 vs 189 d,
+p = 0.17 (0.10 adjusted), with significantly greater myocyte degeneration (p = 0.012); 42 dogs in
+PMID 10598945 show no difference. **Its point-estimate depth is 1.0582 logs against radiation's
+1.0588 — within 0.06%**, so the two are redundant, not additive; even additive, 2.1170 logs is
+8.360 short of the deepest state. A null ratio yields no derivable depth at all.
+
+**The second oncolytic (VSV-IFNβ-NIS, PMID 29158470) gave two transient PTCL remissions in nine
+dogs** — depth, not rate — and a preprint (PMID 42779884, n = 1, newer version PMID 43122754
+pending) suggests the effect is an anti-viral T-cell response, which would make it not
+coverage-complete. Held loosely, not priced.
+
+**LMP/cathepsin: zero canine lymphoma records.**
+
+**Verdict:** no unpriced arm is available to price now. The census explicitly does **not** claim
+none can exist.

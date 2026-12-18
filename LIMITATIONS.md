@@ -1927,3 +1927,42 @@ unchanged: 4 CLOSED / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
   correlation would **raise** the counts and make the depth lever worse, so the conclusion is
   conservative in that direction. L6's bracket and L7's assumed mean are themselves unmeasured in
   dogs, so the straddling fractions describe the platform's brackets, not canine biology.
+
+## Report 093
+
+`canine_onc.escape.unpriced_arm_census` tests the one limitation report 092 stated and did not
+check: that its two-lever claim covers only *priced* arms. **Ledger unchanged: 4 CLOSED / 5
+PARTIAL / 1 OPEN → NOT DURABLE.**
+
+- **The requirement is small and sharp.** L4 needs > 0.0645/day of full-coverage MOMP-independent
+  kill against the oncolytic's 0.0255 — a gap of **0.0390/day**; L6/L7 need the conservative rate
+  to rise from 0.273496 to 0.300/day — **0.0265/day**. One arm at ~0.04/day would move three routes.
+- **Six of nine MOMP-independent modalities fail coverage before any canine question is asked**
+  (ferroptosis, necroptosis, pyroptosis, complement/MAC lysis, T-cell cytotoxicity, mitotic
+  catastrophe), and reports 087/088 established that a coverage gap is rate-independent. Three
+  survive: hyperthermia, oncolytic lysis, lysosomal membrane permeabilisation.
+- **Hyperthermia is a measured negative, not a void.** Randomised phase III, 46 dogs randomised
+  (PMID 1573308): DFS 239 d vs 189 d, **p = 0.17** (0.10 adjusted), with **significantly greater
+  post-mortem myocyte degeneration (p = 0.012)**; a second study of 42 dogs (PMID 10598945) reports
+  no difference. A bound with a toxicity signal, not missing data.
+- **Its point-estimate depth duplicates radiation.** Inverted through
+  `radiation_orthogonality`'s own PFS-ratio form, the 1.2646 DFS ratio implies 0.5291/0.7937/**1.0582**
+  logs at 2/3/4-log control depths against radiation's **1.0588** — within **0.06%**. Redundant,
+  not additive; at its own ceiling it does not even empty the pool radiation empties, and granting
+  perfect additivity 2.1170 logs is **8.360 short** of the deepest state. At a null ratio of 1.0
+  `added_depth_logs` refuses to derive anything, and a test pins that refusal.
+- **Using a p = 0.17 point estimate is deliberately generous to the arm** and still insufficient;
+  that is the argument, not a claim the effect is real.
+- **The second oncolytic platform is transient.** VSV-IFNβ-NIS in nine dogs (PMID 29158470): two
+  high-grade PTCL responders, both *transient*. A rate arm must hold over a horizon; a reversing
+  remission supplies depth, not rate.
+- **A preprint signal would remove oncolytic lysis from the coverage-complete column** — VSV
+  reached B cells but the transcriptional response was predominantly in the ≤6% T-cell compartment
+  (PMID 42779884), and T-cell killing runs granzyme B → BID → MOMP. **Held loosely: n = 1, and a
+  newer peer-reviewed version exists (PMID 43122754) whose results may differ.** Not priced.
+- **LMP/cathepsin returns zero canine lymphoma records** — a void, which `evidence.py` says is not
+  itself a gap, but is also not an arm.
+- **The census does not claim no such arm can exist** (`proves_no_such_arm_can_exist: False`,
+  asserted by test); it establishes that none is available to price now. The coverage column is a
+  mechanistic judgement per modality, not a measurement, and the census is complete against the
+  nine modalities named.

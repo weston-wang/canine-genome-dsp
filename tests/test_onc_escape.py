@@ -10149,3 +10149,124 @@ def test_report_092_promotes_nothing_and_the_verdict_stands() -> None:
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
     assert summary["open"] == ("L4",)
     assert summary["verdict"] == "NOT DURABLE"
+
+
+# --------------------------------------------------------------------------------------
+# Report 093: the unpriced-arm census report 092 owed
+# --------------------------------------------------------------------------------------
+
+
+def test_one_arm_would_move_three_routes_and_the_ask_is_small() -> None:
+    from canine_onc.escape.unpriced_arm_census import (
+        the_requirement_an_unpriced_arm_must_meet,
+    )
+
+    d = the_requirement_an_unpriced_arm_must_meet()
+    assert d["must_be_momp_independent"] is True
+    assert d["must_be_coverage_complete"] is True
+    assert d["routes_one_arm_would_move"] == ("L4", "L6", "L7")
+    # L4's gap is the larger of the two and is still under 0.04/day.
+    assert math.isclose(d["l4_gap_per_day"], 0.0390, abs_tol=1e-9)
+    assert 0.026 < d["l6_l7_gap_per_day"] < 0.027
+    assert d["l4_gap_per_day"] > d["l6_l7_gap_per_day"]
+
+
+def test_most_momp_independent_modalities_fail_coverage_before_any_canine_question() -> None:
+    from canine_onc.escape.unpriced_arm_census import COVERAGE_COMPLETE, MODALITY_COVERAGE
+
+    assert len(MODALITY_COVERAGE) == 9
+    assert len(COVERAGE_COMPLETE) == 3
+    assert set(COVERAGE_COMPLETE) == {
+        "hyperthermia",
+        "oncolytic lysis",
+        "lysosomal membrane permeabilisation",
+    }
+    # Reports 087/088's rule: a coverage gap is rate-independent, so these are out regardless.
+    for modality in ("ferroptosis", "necroptosis", "pyroptosis", "complement/MAC lysis"):
+        complete, why = MODALITY_COVERAGE[modality]
+        assert complete is False
+        assert len(why) > 15
+
+
+def test_hyperthermia_is_a_bound_not_a_void() -> None:
+    from canine_onc.escape.unpriced_arm_census import hyperthermia_is_a_measured_negative
+
+    d = hyperthermia_is_a_measured_negative()
+    assert d["is_a_bound_not_a_void"] is True
+    assert d["n_randomised"] == 46
+    assert math.isclose(d["dfs_ratio"], 239.0 / 189.0)
+    # The efficacy result is null and the toxicity result is not.
+    assert d["significant_at_0_05"] is False
+    assert d["toxicity_signal_is_significant"] is True
+    assert "10598945" in d["second_study"]
+
+
+def test_hyperthermias_point_estimate_depth_duplicates_radiation() -> None:
+    from canine_onc.escape.closure_exhaustion import RADIATION_DEPTH_LOGS
+    from canine_onc.escape.unpriced_arm_census import wbh_depth_duplicates_radiation
+
+    d = wbh_depth_duplicates_radiation()
+    # Two independent canine trials, the same inversion, within 0.06% of each other.
+    assert d["duplicates_radiation"] is True
+    assert abs(d["ratio_to_radiation"] - 1.0) < 0.001
+    assert 1.057 < d["point_estimate_ceiling_logs"] < 1.059
+    # At its own ceiling it does not even empty the pool radiation empties.
+    assert d["n_states_it_would_empty"] == 0
+    assert d["point_estimate_ceiling_logs"] < RADIATION_DEPTH_LOGS
+    # Even granting perfect additivity it falls many logs short.
+    assert d["still_short_of_deepest_state_logs"] > 8.0
+    # Added depth rises with the assumed control depth, monotonically.
+    logs = [row["added_depth_logs"] for row in d["rows"]]
+    assert logs == sorted(logs)
+    with pytest.raises(ValueError, match="positive and ordered"):
+        wbh_depth_duplicates_radiation(control_depth_bracket=(4.0, 2.0))
+
+
+def test_a_non_significant_ratio_of_one_yields_no_depth_at_all() -> None:
+    """The guard enforces the honest reading at the lower bound of a null result."""
+    from canine_onc.escape.radiation_orthogonality import added_depth_logs
+
+    with pytest.raises(ValueError, match="not an improvement"):
+        added_depth_logs(
+            pfs_treated_days=189.0, pfs_control_days=189.0, control_depth_logs=4.0
+        )
+
+
+def test_the_second_oncolytic_is_transient_and_possibly_not_coverage_complete() -> None:
+    from canine_onc.escape.unpriced_arm_census import (
+        a_second_oncolytic_is_immune_mediated_not_lytic,
+    )
+
+    d = a_second_oncolytic_is_immune_mediated_not_lytic()
+    assert d["lymphoma_responders"] == 2
+    assert d["dogs_treated"] == 9
+    assert d["responses_were_transient"] is True
+    # The mechanistic inference is flagged as preprint-grade and held loosely.
+    assert d["signal_is_a_preprint"] is True
+    assert "43122754" in d["preprint_caveats"]
+    assert d["if_it_holds_the_arm_is_not_coverage_complete"] is True
+
+
+def test_the_census_is_empty_without_claiming_no_arm_can_exist() -> None:
+    from canine_onc.escape.unpriced_arm_census import (
+        COVERAGE_COMPLETE,
+        the_unpriced_arm_census_is_empty,
+    )
+
+    d = the_unpriced_arm_census_is_empty()
+    assert d["census_is_empty"] is True
+    assert d["n_priceable_now"] == 0
+    assert d["n_coverage_complete"] == len(COVERAGE_COMPLETE) == 3
+    # The honest scope: unavailable to price now, not impossible in principle.
+    assert d["proves_no_such_arm_can_exist"] is False
+    assert set(d["verdicts"]) == set(COVERAGE_COMPLETE)
+
+
+def test_report_093_promotes_nothing() -> None:
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
+    assert summary["open"] == ("L4",)
+    assert summary["verdict"] == "NOT DURABLE"
