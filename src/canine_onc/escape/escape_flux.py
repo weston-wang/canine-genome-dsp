@@ -114,6 +114,13 @@ class FluxRates:
     plasticity_on_per_day: float = 0.05
     plasticity_off_per_day: float = 0.05
     cns_seeding_per_day: float = 1e-5
+    #: Rate at which antigen-negative cells regain antigen. Defaults to 0.0, which is the
+    #: forward-only model reports 072-079 used. Non-zero represents EPIGENETIC silencing
+    #: being reversible: the value is the product of the epigenetically silenced share and
+    #: the de-repression rate, because genetic deletion cannot be reversed and a single
+    #: binary trait cannot distinguish the two mechanisms. No canine study reports either
+    #: factor, so it is swept, never asserted.
+    antigen_reexpression_per_day: float = 0.0
 
     def __post_init__(self) -> None:
         if self.gross_birth_per_day < LYMPHOMA_BAR_PER_DAY:
@@ -130,6 +137,7 @@ class FluxRates:
             "plasticity_on_per_day",
             "plasticity_off_per_day",
             "cns_seeding_per_day",
+            "antigen_reexpression_per_day",
         ):
             if getattr(self, name) < 0.0:
                 raise ValueError(f"{name} must be non-negative")
@@ -228,6 +236,17 @@ def build_flux_generator(
                     index[(tuple(sorted(m.items())), in_cns)],
                     r.gross_birth_per_day * r.mu_resistance,
                 )
+        # Antigen re-expression: epigenetic de-repression, which unlike mutation does not
+        # require a division, so it is NOT multiplied by the birth rate and applies to
+        # quiescent cells too.
+        if traits["antigen_negative"] and r.antigen_reexpression_per_day > 0.0:
+            back = dict(traits)
+            back["antigen_negative"] = False
+            add(
+                i,
+                index[(tuple(sorted(back.items())), in_cns)],
+                r.antigen_reexpression_per_day,
+            )
         # Reversible phenotypic transitions.
         for trait, on_rate, off_rate in (
             ("adherent", r.adherence_on_per_day, r.adherence_off_per_day),

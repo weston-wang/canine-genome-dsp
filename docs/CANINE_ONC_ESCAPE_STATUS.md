@@ -1878,3 +1878,29 @@ conjunction **on one arm in the state where it is needed**, not a union across t
 Corrects report 078's framing: the "CNS adherent compartment" constraint holds for the
 burden-coupled model's worst draws, where the effector's reach was limiting; under adverse
 flux rates the binding state is the five-trait systemic one.
+
+### Report 080 — buying back two of the four necessary properties
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Two of report 079's four necessary properties are features of the tumour STATE, not the arm,
+so a transition-modifying arm can buy them: antigen loss is reversible where it is epigenetic
+(new `FluxRates.antigen_reexpression_per_day`, default 0.0, so reports 072–079 are unchanged),
+and niche retention is an off-rate (report 079's CXCR4 mobilisation).
+
+| | report 079 | report 080 |
+|---|---|---|
+| rate a qualifying arm needs | 0.175/day (1.944× bar) | **0.110/day (1.22× bar)**, 3 seeds × 20,000 |
+| closing fraction, no new arm | 0.3510 | **0.8475** |
+| binding state | `systemic:` four traits | `CNS:chemo_resistant` |
+| verdict | OPEN | **OPEN** |
+
+**Super-additive:** re-expression alone buys 15.3%, mobilisation alone 9.1% (sum 24.4%),
+together **48.9%** — twice the sum, because mobilisation moves a cell to where the
+antigen-directed arms reach it and re-expression is what makes them work when it arrives.
+
+The 2,000-draw bisection gave 0.0774/day, **29% low** — the fifth resolution catch here.
+
+The windowed intrathecal arm is now worth **exactly nothing** (identical to four decimals
+across a ten-fold rate range): it IS chemotherapy, and the binding state is chemo-resistant.
+That supersedes report 079's explanation, which held only before the modifiers.

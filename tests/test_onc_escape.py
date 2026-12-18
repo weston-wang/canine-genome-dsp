@@ -8471,3 +8471,106 @@ def test_the_windowed_solve_tracks_active_days() -> None:
     assert quarter.active_days < full.active_days
     with pytest.raises(ValueError, match="coverage fraction"):
         simulate_with_windowed_arm(EXTENDED_ARM_TABLE, (), coverage_fraction=0.0)
+
+
+# ---------------------------------------------------------------------------
+# Report 080: reversible antigen loss, and buying back necessary properties
+# ---------------------------------------------------------------------------
+
+
+def test_antigen_reexpression_defaults_to_zero_and_changes_nothing() -> None:
+    """Every result in reports 072-079 must be untouched by the new field."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import FluxRates, simulate_with_flux
+
+    assert FluxRates().antigen_reexpression_per_day == 0.0
+    default = simulate_with_flux(EXTENDED_ARM_TABLE)
+    explicit = simulate_with_flux(
+        EXTENDED_ARM_TABLE, FluxRates(antigen_reexpression_per_day=0.0)
+    )
+    assert default.total_residual == explicit.total_residual
+    # The flux reading of the nine priced arms, pinned (report 076).
+    assert default.total_residual == pytest.approx(10.07620924839952, rel=1e-12)
+    with pytest.raises(ValueError, match="antigen_reexpression_per_day"):
+        FluxRates(antigen_reexpression_per_day=-1.0)
+
+
+def test_reexpression_is_not_replication_coupled() -> None:
+    """De-repression does not need a division, so it must act on quiescent cells too."""
+    import inspect
+
+    from canine_onc.escape.escape_flux import build_flux_generator
+
+    source = inspect.getsource(build_flux_generator)
+    reexp = source.index("antigen_reexpression_per_day")
+    # The re-expression block must sit outside the `if cycling:` mutational section.
+    cycling_block = source.index("# Replication-coupled mutational transitions")
+    phenotypic = source.index("# Reversible phenotypic transitions")
+    assert cycling_block < reexp < phenotypic
+    assert "r.gross_birth_per_day * r.antigen_reexpression_per_day" not in source
+
+
+def test_reexpression_moves_the_residual_out_of_the_antigen_negative_state() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import FluxRates, simulate_with_flux
+
+    off = simulate_with_flux(EXTENDED_ARM_TABLE)
+    on = simulate_with_flux(EXTENDED_ARM_TABLE, FluxRates(antigen_reexpression_per_day=0.10))
+    assert "antigen_negative" in off.dominant_state
+    assert "antigen_negative" not in on.dominant_state
+    assert on.total_residual < off.total_residual
+
+
+def test_the_two_modifiers_are_super_additive() -> None:
+    from canine_onc.escape.reversible_antigen_loss import the_modifiers_are_super_additive
+
+    s = the_modifiers_are_super_additive()
+    assert s["is_super_additive"]
+    # Together they buy about twice what they buy apart.
+    assert 1.8 < s["super_additivity_ratio"] < 2.2
+    assert s["reduction_from_reexpression_alone"] == pytest.approx(0.153, abs=0.01)
+    assert s["reduction_from_mobilisation_alone"] == pytest.approx(0.091, abs=0.01)
+    # And the verified figure, which is the one to quote.
+    assert s["verified_requirement_per_day"] == 0.110
+    assert s["report_079_requirement_per_day"] == 0.175
+    assert s["verified_reduction"] == pytest.approx(0.371, abs=0.005)
+
+
+def test_the_requirement_fell_but_was_not_met() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.reversible_antigen_loss import what_the_modifiers_do_not_buy
+
+    w = what_the_modifiers_do_not_buy(EXTENDED_ARM_TABLE, draws=120)
+    assert w["verdict"] == "PARAMETER_SENSITIVE"
+    assert w["closing_fraction_with_both_modifiers_and_no_new_arm"] < 1.0
+    assert "CNS" in w["worst_state"]
+    assert "chemo_resistant" in w["worst_state"]
+    assert "stays OPEN" in w["ledger_effect"]
+
+
+def test_a_cns_chemotherapeutic_cannot_clear_a_cns_chemo_resistant_residual() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.reversible_antigen_loss import (
+        the_intrathecal_arm_is_defeated_by_the_state_it_was_built_for,
+    )
+
+    i = the_intrathecal_arm_is_defeated_by_the_state_it_was_built_for(
+        EXTENDED_ARM_TABLE, draws=120
+    )
+    assert i["a_tenfold_rate_change_buys_nothing"]
+    assert i["rate_zero_is_the_same"]
+    assert all("chemo_resistant" in row["worst_state"] for row in i["rows"])
+
+
+def test_the_modifier_configuration_validates_its_inputs() -> None:
+    from canine_onc.escape.reversible_antigen_loss import ModifierConfiguration
+
+    assert not ModifierConfiguration().both_active
+    assert not ModifierConfiguration(antigen_reexpression_per_day=0.1).both_active
+    assert ModifierConfiguration(
+        antigen_reexpression_per_day=0.1, mobilisation_fold=10.0
+    ).both_active
+    with pytest.raises(ValueError, match="non-negative"):
+        ModifierConfiguration(antigen_reexpression_per_day=-0.1)
+    with pytest.raises(ValueError, match="cannot reduce the off-rate"):
+        ModifierConfiguration(mobilisation_fold=0.5)

@@ -1418,3 +1418,44 @@ is which PROPERTIES an arm must have.
   and graded. The intrathecal arm's ACCESS is supported by one canine case (PMID 37732143); its
   rate is not, and is swept — a 3.5-week remission bounds durability, not rate.
 - **Ledger effect: none.** L4 stays OPEN.
+
+## Report 080 — two of report 079's four necessary properties can be bought, but not the route
+
+Report 079's four necessary arm properties are a dead end only if they are immutable features
+of the ARM. Two are features of the tumour STATE, and an arm can change a state instead of
+killing in it.
+
+- **New model field, inert by default.** `FluxRates.antigen_reexpression_per_day` defaults to
+  0.0, so every figure in reports 072–079 is bit-identical (pinned: nine priced arms still read
+  10.07620924839952). The value is the product of the epigenetically silenced share and the
+  de-repression rate, because one binary trait cannot separate genetic deletion from epigenetic
+  silencing. **Neither factor is measured in any species cited here** — searches for canine CD20
+  downregulation and epigenetic reversal returned nothing — so it is swept over four orders of
+  magnitude, never asserted. It is deliberately not replication-coupled: de-repression needs no
+  division, so it acts on quiescent cells too (pinned by test).
+- **Nominal closure is not swept closure.** Nominally, re-expression at 1e−2/day flips the
+  nine-arm verdict (residual 10.08 → 4.21) and the antigen-negative trait leaves the dominant
+  state. Under the sweep the gain caps at 0.5135 of draws, with the binding state moving to
+  `CNS:chemo_resistant+adherent`.
+- **The two modifiers are super-additive.** At matched 2,000-draw resolution, re-expression
+  alone lowers the rate requirement 15.3% and mobilisation alone 9.1% — 24.4% if they added —
+  while together they lower it **48.9%, twice the sum**. Mechanism: mobilisation moves a cell to
+  where the antigen-directed arms reach it, and re-expression is what makes those arms work when
+  it arrives. Those four figures are quoted for the RATIO; their absolute values are 13–29% low.
+- **Verified requirement: 0.110/day** (3 seeds × 20,000 draws; worst 0.879, 0.720, 1.44 cells)
+  against report 079's 0.175/day — a **37.1% reduction**. The 2,000-draw bisection gave 0.0774,
+  **29% low**: the fifth resolution catch in this programme, and the second needing both more
+  draws and more seeds.
+- **A CNS chemotherapeutic cannot clear a CNS chemo-resistant residual.** With both modifiers
+  active the residual IS in the CNS, and the windowed intrathecal arm is worth exactly nothing —
+  identical closing fractions to four decimals across a ten-fold rate range, and identical to
+  giving no arm. Intrathecal cytarabine and methotrexate ARE chemotherapy, so the arm is defeated
+  by chemo-resistance and the binding state is `CNS:chemo_resistant`. This supersedes report
+  079's explanation (that the residual was not in the CNS), which held only before the modifiers.
+- **Ledger effect: none.** L4 stays OPEN. The binding state collapsed from four traits to two
+  and the requirement fell by more than a third, but no catalogued arm supplies 0.110/day with
+  that profile, and both modifiers rest on unreported quantities.
+- **Criterion caveat.** Closure is this package's per-state criterion, under which a total
+  residual of 1.44 cells spread across states each below one cell counts as closed. That is
+  pre-existing policy (report 039), flagged rather than changed, and it matters here because one
+  of the three verifying seeds sits at exactly that total.
