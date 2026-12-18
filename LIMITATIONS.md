@@ -1812,3 +1812,38 @@ narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.
   claim, not a canine measurement; L7's mean retained sensitivity and spread are both unmeasured in
   dogs; and the 0.6653/day combination inherits report 084's full-dose simultaneity assumption, so
   under realistic protocols L7's requirement sits between 0.1353 and 0.3333.
+
+## Report 090
+
+`canine_onc.escape.momp_heterogeneity` audits the simulator that reports 085–089 priced through.
+
+- **`program_simulation` applies apoptotic competence as a population-wide scalar**,
+  `momp_retention`, identical in all 32 trait states. Its docstring flags the independence of
+  trait frequencies as "the only place independence is assumed"; the retention scalar is flagged
+  nowhere, because it does not look like a distributional assumption. It is one.
+- **Survival is convex in the kill rate**, so `E[exp(−kt)] ≥ exp(−E[k]t)` and the mean-field
+  program evaluates the wrong side of the inequality. For `antigen_negative` the net exponent
+  *changes sign* across the retention range — +0.056504/day at `m = 0.01`, −0.335303/day at 0.50 —
+  so a population with any deficient fraction carries a growing subpopulation the scalar never
+  instantiates.
+- **Nine of 128 corners flip from cured to progressing at a deficient fraction of 0.001**
+  (variance 0.00024), rising to 13 at 0.50; worst gap 66.43 to 69.12 logs. The finding is
+  structural, not a variance artefact: no refinement of the scalar repairs it.
+- **Scope is narrow and is stated as such.** No route decider reads `momp_retention`, so nothing
+  is un-closed and no status moves — held to the repository by a test that greps
+  `lymphoma_closure_program.py`. What is invalidated is the optimism of the combination figures in
+  twelve analysis modules, reports 085–089 included; their headline rates are mean-field rates.
+- **Same error class as report 089's L7 inversion**, one level down: both evaluate a nonlinear
+  function at a mean instead of taking the mean of the function.
+- **Founder occupancy (secondary).** L5's triple state holds under one cell across most of the
+  swept space, crossing at `mu_antigen = 7.8963e-07` only with chemo-resistance at the top of its
+  bracket. This is **not** relief: quiescence is entered dynamically, so the reachable pool is the
+  double state at twice the count (3.2076 cells at the ceiling), and one cell regrows to 1e11 in
+  316.8 days, inside the 408-day horizon. L5's verdict depends on `mu_antigen`, unmeasured in dogs.
+- **The mixture assumes heritable MOMP competence.** Correct for TP53/BCL2 lesions, wrong for
+  fast-fluctuating transcriptional states, where mean-field is right. The 69 logs bound the error
+  attributable to the heritable component; they are not claimed to be realised.
+- `DEFICIENT_RETENTION = 0.01` rather than 0, because `state_kill_per_day` requires (0, 1]. The
+  TP53-null limit is approached, not evaluated.
+- No decider was re-priced. Turning the scalar into a trait would move recorded figures across
+  twelve modules and belongs in a reported finding, not a silent edit.

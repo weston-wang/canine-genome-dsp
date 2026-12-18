@@ -2172,3 +2172,43 @@ homogeneous κ, and κ is unmeasured (PMID 38961691 gives associations, not a di
 decider was re-priced: changing `BACKBONE_SWEEP` would move a recorded status, which belongs in a
 reported finding. 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT
 DURABLE.
+
+## Report 090 — the simulator's own defect: MOMP as a scalar (2026-12-18)
+
+`canine_onc.escape.momp_heterogeneity`. Reports 085–089 priced routes *through*
+`program_simulation`; this audits the simulator.
+
+**The defect.** `program_simulation` resolves five traits as an explicit 32-state product, then
+applies apoptotic competence as a single population-wide multiplier identical in every state. Its
+docstring flags trait-frequency independence as "the only place independence is assumed"; the
+retention scalar is flagged nowhere, because it does not look distributional. It is.
+
+**Why it bites.** Survival is `exp((g − k(m))·t)`, convex in `k`, so `E[exp(−kt)] ≥ exp(−E[k]t)`.
+For `antigen_negative` the net exponent **changes sign**: +0.056504/day at `m = 0.01`,
+−0.335303/day at 0.50, −0.727110/day at 0.99. Any deficient fraction implies a growing
+subpopulation the scalar never instantiates.
+
+**How large.** Over all 128 state × compartment × horizon corners at fixed mean 0.50: **9 corners
+flip from cured to progressing at a deficient fraction of 0.001** (variance 0.00024), 11 at 0.020,
+13 at 0.500; worst gap 66.43 → 69.12 logs, monotone as convexity requires. Structural, not a
+variance artefact. Worst flip: `antigen_negative+adherent` at 408 days, 1.921e-04 → **1.318e+21**
+cells, ten orders beyond the presenting burden.
+
+**Scope.** **No decider reads `momp_retention`** — `lymphoma_closure_program.py` has no reference
+to it, so nothing is un-closed and no status moves, a claim held by a test that greps the decider
+source. Invalidated instead is the optimism of combination figures in **twelve** analysis modules,
+reports 085–089 included: 0.6653/day, L7's 2.22×, L5's 0.0101/day are mean-field rates.
+
+**Same error class as 089's L7 inversion**, one level down — both evaluate a nonlinear function at
+a mean. The arc's methodological result: **the platform's optimism lives in its averages, not its
+parameters.**
+
+**Founder occupancy (secondary).** L5's triple state holds under one cell across most of the
+sweep, crossing at `mu_antigen = 7.8963e-07` only with chemo-resistance at the top of its bracket
+(2.4970e-06 and 1.4417e-06 at 0.01 and 0.03, both above the sweep ceiling). Not relief: quiescence
+is entered dynamically so the reachable pool is the double state at 3.2076 cells, and one cell
+regrows to 1e11 in **316.8 days**, inside the 408-day horizon. L5's verdict depends on
+`mu_antigen`, unmeasured in dogs.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4)
+→ NOT DURABLE.

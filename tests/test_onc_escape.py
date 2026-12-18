@@ -9663,3 +9663,185 @@ def test_neither_l5_nor_l7_is_promoted() -> None:
     assert statuses["L7"] == ClosureStatus.PARTIAL.name
     assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 3
     assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 1
+
+
+# --------------------------------------------------------------------------------------
+# Report 090: MOMP competence is a population scalar, and averaging it hides 69 logs
+# --------------------------------------------------------------------------------------
+
+
+def test_two_point_mixture_preserves_the_mean() -> None:
+    from canine_onc.escape.momp_heterogeneity import MEAN_FIELD_RETENTION, two_point_mixture
+
+    for weight in (0.001, 0.01, 0.10, 0.50):
+        mixture = two_point_mixture(weight)
+        assert math.isclose(sum(w for _, w in mixture), 1.0)
+        mean = sum(m * w for m, w in mixture)
+        assert math.isclose(mean, MEAN_FIELD_RETENTION, rel_tol=1e-12)
+        # Every support point must be a retention state_kill_per_day will accept.
+        assert all(0.0 < m <= 1.0 for m, _ in mixture)
+
+
+def test_two_point_mixture_rejects_an_unreachable_mean() -> None:
+    from canine_onc.escape.momp_heterogeneity import two_point_mixture
+
+    # At a 0.75 deficient weight the competent arm would need retention > 1 to average 0.50.
+    with pytest.raises(ValueError, match="unreachable"):
+        two_point_mixture(0.75)
+    with pytest.raises(ValueError, match="deficient fraction"):
+        two_point_mixture(0.0)
+    with pytest.raises(ValueError, match="different mean"):
+        two_point_mixture(1.0)
+
+
+def test_averaging_momp_inverts_the_sign_of_the_exponent() -> None:
+    from canine_onc.escape.momp_heterogeneity import (
+        DEFICIENT_RETENTION,
+        averaging_inverts_the_sign_of_the_exponent,
+    )
+
+    d = averaging_inverts_the_sign_of_the_exponent()
+    assert d["sign_changes"] is True
+    # Only the deficient end grows; the mean and the competent end both clear.
+    assert d["retentions_that_grow"] == (DEFICIENT_RETENTION,)
+    rows = {row["retention"]: row for row in d["rows"]}
+    assert rows[DEFICIENT_RETENTION]["net_per_day"] > 0.0
+    assert rows[0.50]["net_per_day"] < 0.0
+    # The mean-field state is reported extinct while the deficient state is expanding.
+    assert rows[0.50]["survival_fraction"] < 1e-50
+    assert rows[DEFICIENT_RETENTION]["survival_fraction"] > 1e9
+
+
+def test_the_momp_gap_is_structural_not_a_variance_artefact() -> None:
+    from canine_onc.escape.momp_heterogeneity import the_gap_is_structural_not_parametric
+
+    d = the_gap_is_structural_not_parametric()
+    assert d["structural"] is True
+    assert d["monotone_in_weight"] is True
+    # Nine corners flip at one deficient cell in a thousand, where the mixture is for
+    # practical purposes a point mass at the mean.
+    assert d["flips_at_the_smallest_weight"] == 9
+    assert d["variance_at_the_smallest_weight"] < 0.0003
+    worst = max(row["worst_gap_logs"] for row in d["rows"])
+    assert 69.0 < worst < 69.2
+
+
+def test_corners_flip_from_cured_to_progressing_at_equal_mean() -> None:
+    from canine_onc.escape.momp_heterogeneity import corners_that_flip
+
+    d = corners_that_flip(deficient_fraction=0.001)
+    assert d["corners_scanned"] == 128
+    assert d["any_flip"] is True
+    assert d["n_flipping"] == 9
+    # Every flip is by construction mean-field < 1 cell <= mixture.
+    for row in d["flipping"]:
+        assert row["mean_field_cells"] < 1.0 <= row["mixture_cells"]
+    labels = {row["corner"] for row in d["flipping"]}
+    assert "antigen_negative" in labels
+    worst = d["flipping"][0]
+    # The worst flip is not a marginal residual: it exceeds the presenting burden.
+    assert worst["mixture_cells"] > 1e11
+
+
+def test_the_momp_scalar_moves_no_route_status() -> None:
+    import pathlib
+
+    from canine_onc.escape.momp_heterogeneity import (
+        DECIDERS_CONSUMING_MOMP,
+        where_the_scalar_reaches_the_ledger,
+    )
+
+    d = where_the_scalar_reaches_the_ledger()
+    assert DECIDERS_CONSUMING_MOMP == ()
+    assert d["any_status_moves"] is False
+    assert d["n_analysis_modules"] == 12
+    assert "l5_l7_combination_pricing" in d["analysis_modules_consuming_momp"]
+    # Hold the claim to the repository: the deciders must really not read the scalar.
+    decider_source = (
+        pathlib.Path(__file__).resolve().parents[1]
+        / "src"
+        / "canine_onc"
+        / "escape"
+        / "lymphoma_closure_program.py"
+    ).read_text()
+    assert "momp_retention" not in decider_source
+
+
+def test_l5s_triple_state_crosses_one_founder_inside_the_platforms_own_sweep() -> None:
+    from canine_onc.escape.momp_heterogeneity import (
+        critical_mu_for_one_founder,
+        founder_occupancy,
+    )
+
+    # Only at the top of the chemo-resistance bracket does the crossing fall inside.
+    assert critical_mu_for_one_founder(chemo_resistant_fraction=0.01)["inside_the_sweep"] is False
+    assert critical_mu_for_one_founder(chemo_resistant_fraction=0.03)["inside_the_sweep"] is False
+    top = critical_mu_for_one_founder(chemo_resistant_fraction=0.10)
+    assert top["inside_the_sweep"] is True
+    assert 7.8e-7 < top["critical_mu_antigen"] < 8.0e-7
+
+    # Below the crossing the state cannot gate; at the sweep ceiling it does.
+    low = founder_occupancy(mu_antigen=3e-7, chemo_resistant_fraction=0.10)
+    assert low["triple_state_gates"] is False
+    high = founder_occupancy(mu_antigen=1e-6, chemo_resistant_fraction=0.10)
+    assert high["triple_state_gates"] is True
+    # The reachable pool is the double state, which is twice the triple at f_q = 0.50.
+    assert math.isclose(high["double_state_cells"], 2.0 * high["triple_state_cells"])
+    assert high["reachable_pool_is_the_double_state"] is True
+
+
+def test_founder_occupancy_rejects_impossible_arguments() -> None:
+    from canine_onc.escape.momp_heterogeneity import (
+        critical_mu_for_one_founder,
+        founder_occupancy,
+    )
+
+    with pytest.raises(ValueError, match="mu_antigen"):
+        founder_occupancy(mu_antigen=0.0, chemo_resistant_fraction=0.10)
+    with pytest.raises(ValueError, match="chemo_resistant_fraction"):
+        founder_occupancy(mu_antigen=1e-6, chemo_resistant_fraction=0.0)
+    with pytest.raises(ValueError, match="quiescent_fraction"):
+        founder_occupancy(mu_antigen=1e-6, chemo_resistant_fraction=0.1, quiescent_fraction=1.5)
+    with pytest.raises(ValueError, match="chemo_resistant_fraction"):
+        critical_mu_for_one_founder(chemo_resistant_fraction=0.0)
+
+
+def test_one_surviving_founder_is_a_relapse_not_a_residual() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.momp_heterogeneity import (
+        L5_REGROWTH_TO_PRESENTING_DAYS,
+        L5_TRIPLE_STATE_PER_DAY,
+        PRESENTING_CELLS,
+    )
+    from canine_onc.escape.program_simulation import state_kill_per_day
+
+    traits = {
+        "chemo_resistant": True,
+        "antigen_negative": True,
+        "quiescent": True,
+        "adherent": False,
+        "plastic": False,
+    }
+    kill = state_kill_per_day(
+        EXTENDED_ARM_TABLE, traits, in_cns=False, momp_retention=0.50
+    )
+    assert math.isclose(kill, L5_TRIPLE_STATE_PER_DAY, rel_tol=1e-4)
+    net = LYMPHOMA_BAR_PER_DAY - kill
+    assert net > 0.0
+    days = math.log(PRESENTING_CELLS) / net
+    assert math.isclose(days, L5_REGROWTH_TO_PRESENTING_DAYS, rel_tol=1e-3)
+    # The relapse completes inside the 408-day closing horizon, so occupancy at or above
+    # one cell is not a small residual.
+    assert days < 408.0
+
+
+def test_report_090_promotes_nothing() -> None:
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    decisions = {d.route: d for d in decide_all_routes()}
+    assert decisions["L4"].status == ClosureStatus.OPEN.name
+    for route in ("L3", "L5", "L6", "L7", "L8", "L10"):
+        assert decisions[route].status == ClosureStatus.PARTIAL.name
+    for route in ("L1", "L2", "L9"):
+        assert decisions[route].status == ClosureStatus.CLOSED.name
