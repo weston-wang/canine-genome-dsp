@@ -123,6 +123,14 @@
         "falsifier": "a canine anti-CD20 or tandem-effector arm measured to retain activity against CD20-negative outgrowth would break the antigen-loss collapse; a Pgp stratum whose derived kill inverts outside (0, bar) would break the inversion",
         "ledger_effect": "none to the status line; L7 stays PARTIAL with its reason changed from an assumption below its requirement to a measurement 2.80x above it, blocked only by model form. The remaining program gap collapses to ONE requirement: a MOMP-independent, antigen-independent, division-independent arm at >= 0.090/day would move L4, L5, L6, L7 and L8 together.",
         "report": "reports/095_l7s_efflux_axis_is_measured_and_five_routes_share_one_corner.md"
+      },
+      {
+        "id": "CP-072",
+        "claim": "L10 (metabolic dependency) in canine lymphoma: report 067 recorded PMID 40988645 as supplying 'quantitatively nothing'. It reports three canine IC50 values (CLC 0.25 uM, Ema > 10 uM, Nody-1 0.030 uM). Correcting that does NOT close L10: an IC50 is a concentration and s is a fraction, so no conversion is performed; and Ema is refractory (IC50 above the highest concentration tested, no significant cycle or apoptosis change at 1 uM), so the conjunction's worst corner is now MEASURED and does not respond. The blocker moves from 'no canine rate exists' to 'canine rates exist in three lines and one is refractory'.",
+        "evidence": "canine_onc.escape.l10_cb839_canine_potency; PMID 40988645 section 3.2 (Sakai et al., Vet Med Sci 2025, three canine large-cell alimentary lymphoma lines, 0-10 uM series, flow cytometry at 1 uM, CE-TOF/MS metabolome); 5 tests in tests/test_onc_escape.py",
+        "falsifier": "a CB-839 dose-response in canine multicentric B-cell lymphoma reporting the suppression of compensatory flux as a FRACTION, in a cohort with no refractory stratum, would close L10; a fourth refractory canine line at achievable exposure would harden the verdict",
+        "ledger_effect": "none: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN -> NOT DURABLE. Also records a transfer gap not crossed (large-cell ALIMENTARY, T-cell-like EATL analogue, vs multicentric B-cell) and corroborates report 067's criticism of its own model structure with canine metabolomics.",
+        "report": "reports/097_l10s_missing_rate_was_an_under_reading_and_the_paper_refutes_it.md"
       }
     ],
     "proposed": [

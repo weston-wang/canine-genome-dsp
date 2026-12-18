@@ -671,6 +671,20 @@ from canine_onc.escape.l8_shielded_compartment import (
     the_requirement_text_omits_protection,
     the_route_turns_on_protection_not_adherence,
 )
+from canine_onc.escape.l10_cb839_canine_potency import (
+    CB839_HIGHEST_TESTED_UM,
+    CB839_IC50_UM,
+    L10_REQUIRED_S_AT_WORST_PLASTICITY,
+    REPO_STATEMENT_CORRECTED,
+    CellLinePotency,
+    an_ic50_is_not_a_flux_suppression_fraction,
+    measured_potencies,
+    metabolomics_corroborates_the_structural_criticism,
+    the_refractory_line_decides,
+    the_repo_under_recorded_its_own_citation,
+    the_transfer_gap,
+    what_the_potency_moves,
+)
 from canine_onc.escape.l10_dependency_product import (
     ASSUMED_PLASTICITY_WORST_CASE,
     ASSUMED_PRIMARY_FRACTION,
@@ -1994,4 +2008,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_hole_066_called_unfixable",
     "transferred_closures",
     "what_the_guard_moves",
+    # report 097: L10's CB-839 canine potency, corrected from report 067's under-reading
+    "CB839_HIGHEST_TESTED_UM",
+    "CB839_IC50_UM",
+    "L10_REQUIRED_S_AT_WORST_PLASTICITY",
+    "REPO_STATEMENT_CORRECTED",
+    "CellLinePotency",
+    "an_ic50_is_not_a_flux_suppression_fraction",
+    "measured_potencies",
+    "metabolomics_corroborates_the_structural_criticism",
+    "the_refractory_line_decides",
+    "the_repo_under_recorded_its_own_citation",
+    "the_transfer_gap",
+    "what_the_potency_moves",
 ]

@@ -36,6 +36,15 @@ this repository: CB-839 in canine large-cell alimentary lymphoma lines is record
 as "dose-dependent growth suppression, G0/G1 arrest and apoptosis" (PMID 40988645),
 which is qualitatively far more than 14.3% and quantitatively nothing.
 
+**CORRECTED in report 096's successor, report 097: "quantitatively nothing" was an
+under-reading of this module's own citation.** PMID 40988645 section 3.2 reports three
+canine IC50 values -- CLC 2.5e-1 uM, Ema > 10 uM, Nody-1 3.0e-2 uM. The conclusion
+nevertheless stands, for two reasons the correction makes sharper rather than weaker.
+An IC50 is a CONCENTRATION and ``s`` is a FRACTION, so the numbers still do not supply
+``s``; and Ema is refractory (IC50 above the highest concentration tested, no significant
+cycle or apoptosis change at 1 uM), so the worst corner of the conjunction is now MEASURED
+and does not respond. See ``l10_cb839_canine_potency``.
+
 **The structural finding.** ``s`` only ever multiplies ``g0*p*phi``, the
 *compensatory re-routing of asparagine flux*. The model gives glutamine no term of
 its own. Two consequences. (a) As ``p -> 0`` -- the ASNS-high stratum, where

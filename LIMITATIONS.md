@@ -2045,3 +2045,25 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
   no fractional value reported). It is **not demoted**, because the granted 0.90 is *below* L3's
   0.95 requirement and so cannot have been reverse-engineered from it — closure came from composing
   two independent suppressors to 0.99, contingent on <44.4% redundancy.
+
+## Report 097 — L10's CB-839 canine potency
+
+- **Corrected a factual error against our own citation.** `l10_dependency_product` recorded
+  PMID 40988645 as supplying "quantitatively nothing". It reports three canine IC50 values: CLC
+  0.25 µM, Ema > 10 µM, Nody-1 0.030 µM. An under-reading, now fixed in that module's docstring.
+- **L10 still does not close**, for two reasons the correction sharpens: an IC50 is a
+  *concentration* while `s` is a *fraction* (the conversion is refused, not performed), and Ema is
+  **refractory** — IC50 above the highest concentration tested, no significant cycle or apoptosis
+  change at 1 µM. A conjunction is decided at its worst corner, and that corner is now measured.
+- **Ema's IC50 is right-censored.** "> 10 µM" is not a value and is not imputed; a dataclass
+  invariant and a test prevent it from being read as 10 µM. No canine CB-839 pharmacokinetics is
+  cited, so whether any achievable exposure reaches it is neither established nor assumed.
+- **Transfer gap, recorded but not made:** these are large-cell *alimentary* lines which the source
+  paper likens to human enteropathy-associated *T-cell* lymphoma; this ledger is multicentric
+  *B-cell* lymphoma. Using the numbers crosses anatomical form and lineage.
+- Three immortalised cell lines, one laboratory, 72-h viability endpoint — no in-vivo rate, no
+  persistence, delivery or stromal term.
+- The metabolomics corroborates report 067's criticism of its own model (glutamine feeds the TCA
+  cycle independently, so it needs its own term) and separately supports the compensatory term
+  (2-oxoglutarate unchanged while downstream intermediates fall = anaplerosis at that node). It
+  **justifies** the structural fix; it does not populate it.

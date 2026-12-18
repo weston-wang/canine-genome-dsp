@@ -2394,3 +2394,27 @@ repository now either names its source measurement or declares the magnitude it 
 **Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
 
 Module: `canine_onc.escape.transfer_provenance_guard`. Report: `reports/096_*.md`.
+
+## Report 097 — L10's "missing rate" was an under-reading
+
+**Citation corrected.** `l10_dependency_product` recorded PMID 40988645 as supplying
+"quantitatively nothing". Section 3.2 reports three canine IC50s: **CLC 0.25 µM, Ema > 10 µM,
+Nody-1 0.030 µM**.
+
+**L10 still PARTIAL**, for two sharper reasons. An IC50 is a concentration and `s` is a fraction, so
+the numbers do not supply `s` and the module refuses the conversion. And **Ema is refractory** —
+IC50 above the highest tested concentration, no significant cycle or apoptosis change at 1 µM, with
+the authors calling it resistance. A conjunction is decided at its worst corner, and that corner is
+now **measured** rather than absent: a stronger OPEN than a missing number.
+
+**Transfer gap recorded, not made:** large-cell *alimentary* (T-cell-like, EATL analogue) lines vs
+this ledger's multicentric *B-cell* disease — crossing both anatomical form and lineage.
+
+**Metabolomics corroborates report 067's self-criticism:** glutamine accumulates and TCA
+intermediates deplete, so glutamine feeds the TCA cycle independently and needs its own term.
+2-oxoglutarate unchanged while downstream intermediates fall is anaplerosis at that node — support
+for the compensatory term `s` represents.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.l10_cb839_canine_potency`. Report: `reports/097_*.md`.

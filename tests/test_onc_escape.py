@@ -10564,3 +10564,73 @@ def test_report_096_every_disease_ledger_still_builds() -> None:
 
     for disease in sorted(ESCAPE_REGISTRY):
         assert ledgers_for(disease), disease
+
+
+# ---------------------------------------------------------------------------
+# Report 097: L10's CB-839 canine potency -- correcting report 067's under-reading
+# ---------------------------------------------------------------------------
+
+
+def test_report_097_the_three_canine_ic50s_are_recorded_with_censoring() -> None:
+    from canine_onc.escape.l10_cb839_canine_potency import (
+        CB839_IC50_UM,
+        CellLinePotency,
+        measured_potencies,
+    )
+
+    assert CB839_IC50_UM == {"CLC": 0.25, "Ema": None, "Nody-1": 0.030}
+    lines = {p.line: p for p in measured_potencies()}
+    # ">10 uM" is right-censored and must never be silently read as 10 uM.
+    assert lines["Ema"].ic50_um is None
+    assert lines["Ema"].censored_above_um == 10.0
+    with pytest.raises(ValueError, match="censoring bound"):
+        CellLinePotency("bad", 1.0, 10.0, cycle_arrest_at_1um=True, apoptosis_at_1um=True)
+    with pytest.raises(ValueError, match="censoring bound"):
+        CellLinePotency("bad", None, None, cycle_arrest_at_1um=True, apoptosis_at_1um=True)
+
+
+def test_report_097_repo_statement_is_corrected_without_closing_l10() -> None:
+    from canine_onc.escape.l10_cb839_canine_potency import (
+        an_ic50_is_not_a_flux_suppression_fraction,
+        the_repo_under_recorded_its_own_citation,
+    )
+
+    out = the_repo_under_recorded_its_own_citation()
+    assert out["does_this_close_l10"] is False
+    assert "quantitatively nothing" in out["repo_statement"]
+    # An IC50 is a concentration; s is a fraction. The module must refuse the conversion.
+    conv = an_ic50_is_not_a_flux_suppression_fraction()
+    assert conv["conversion_performed"] is False
+    assert conv["required_s"] == pytest.approx(0.142945, abs=1e-6)
+
+
+def test_report_097_the_refractory_line_is_the_deciding_corner() -> None:
+    from canine_onc.escape.l10_cb839_canine_potency import the_refractory_line_decides
+
+    out = the_refractory_line_decides()
+    assert out["refractory"] == ("Ema",)
+    assert set(out["responsive"]) == {"CLC", "Nody-1"}
+    assert out["worst_corner"] == "Ema"
+    assert out["status"] == "PARTIAL"
+
+
+def test_report_097_the_transfer_is_recorded_but_not_made() -> None:
+    from canine_onc.escape.l10_cb839_canine_potency import the_transfer_gap
+
+    out = the_transfer_gap()
+    assert out["transfer_made_here"] is False
+    assert set(out["axes_crossed"]) == {"anatomical form", "lineage"}
+
+
+def test_report_097_l10_stays_partial_and_the_ledger_does_not_move() -> None:
+    from canine_onc.escape.l10_cb839_canine_potency import what_the_potency_moves
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    out = what_the_potency_moves()
+    assert out["routes_promoted"] == () and out["routes_demoted"] == ()
+    assert out["l10_status_before"] == out["l10_status_after"] == "PARTIAL"
+    assert out["citation_corrected"] is True
+    routes = {r.route: r.status for r in decide_all_routes()}
+    assert routes["L10"] == ClosureStatus.PARTIAL.name
+    closed = {r for r, s in routes.items() if s == ClosureStatus.CLOSED.name}
+    assert closed == {"L1", "L2", "L3", "L9"}
