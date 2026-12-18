@@ -1041,3 +1041,23 @@ the "39% vs 8.7% at 2y; 18% vs 4.4% at 5y" carried into `lymphoma_escapes` is no
 published abstract. Nothing in this module depends on it.
 
 Analytic per-route ledgers remain unchanged and governing (2 CLOSED / 8 PARTIAL / 0 OPEN).
+
+## Report 046 — valency closes the founder route unconditionally; two ledgers kept apart
+
+`valency_closure` generalises report 042's two-step count to `N·Πμ·ln(N)^k/k!`. Each added
+specificity divides the founder pool by ~μ·ln(N)/k. A **trivalent** construct's pool does not
+reach one cell until 1.41e15 cells, against a ~3e13 physical ceiling for a 30 kg dog — so unlike
+every earlier closure, the pivot lies **outside the achievable range**, and the sweep at the
+ceiling is ROBUSTLY_CLOSED 2002/2002 (valency 2 is ROBUSTLY_OPEN 0/2002). It is equivalent to a
+bivalent μ of 3.035e-9, which is 97× below report 043's gating pivot.
+
+With the **conservative, sub-bar** oncolytic reading the 64-state ensemble is ERADICATED_IN_ALL
+at 1024 draws × 4 seeds (365 d with radiotherapy; 420 d without), and the per-route readout
+returns CLOSED-BY-SIMULATION on all ten routes.
+
+**Two ledgers, kept apart.** The obtainable-program ledger is UNCHANGED and governing —
+2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE — with a regression test pinning all three tuples.
+`designed_program_route_basis()` gives per-route grounds for the designed trivalent program and
+is deliberately not a `ClosureLedger`. The gap between them is an **engineering** one: no
+trivalent canine construct has been reported. `independence_is_the_load_bearing_assumption()`
+names what would break it and what each failure mode's remedy is.

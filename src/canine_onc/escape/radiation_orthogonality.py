@@ -422,6 +422,7 @@ def combined_program_ensemble(
     days: float = 365.0,
     control_depth_logs: tuple[float, float] = (2.0, 4.0),
     with_radiation: bool = True,
+    mu_antigen_range: tuple[float, float] = (1e-7, 1e-6),
 ) -> dict:
     """Joint Monte Carlo over the whole program INCLUDING radiotherapy's own uncertainty.
 
@@ -468,7 +469,10 @@ def combined_program_ensemble(
             initial_cells=n0 / (10.0**depth_logs),
             alpha=10 ** rng.uniform(-3, -1.5),
             beta=10 ** rng.uniform(-3, -1.5),
-            mu_antigen=10 ** rng.uniform(-7, -6),
+            mu_antigen=10
+            ** rng.uniform(
+                math.log10(mu_antigen_range[0]), math.log10(mu_antigen_range[1])
+            ),
             resistant_fraction=rng.uniform(0.01, 0.10),
             adherent_fraction=rng.uniform(0.10, 0.63),
             plastic_fraction=rng.uniform(0.20, 0.60),

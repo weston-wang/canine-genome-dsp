@@ -4954,3 +4954,140 @@ def test_the_radiation_arm_price_carries_its_radiobiological_penalties():
     assert p.provenance.provenance.grade.closes
     assert "42525883" in p.provenance.provenance.source
     assert "not randomised" in p.provenance.provenance.note
+
+
+# --------------------------------------------------------------------------------------
+# Report 046: construct valency -- the founder pool scales as mu**valency
+# --------------------------------------------------------------------------------------
+
+
+def test_valency_two_reproduces_the_double_mutant_count():
+    """Consistency with report 042: the general k-step form must agree exactly at k=2."""
+    from canine_onc.escape.mutation_supply import double_mutant_count
+    from canine_onc.escape.valency_closure import founder_count_for_valency
+
+    assert founder_count_for_valency(1e12, 1e-6, 2) == pytest.approx(
+        double_mutant_count(1e12, 1e-6, 1e-6), rel=1e-12
+    )
+
+
+def test_valency_one_is_the_single_locus_mean():
+    from canine_onc.escape.mutation_supply import single_mutant_count
+    from canine_onc.escape.valency_closure import founder_count_for_valency
+
+    assert founder_count_for_valency(1e12, 1e-6, 1) == pytest.approx(
+        single_mutant_count(1e12, 1e-6, statistic="mean"), rel=1e-12
+    )
+
+
+def test_trivalency_closes_at_every_physically_possible_canine_burden():
+    """The decisive claim: the pivot moves OUTSIDE the range a dog can occupy."""
+    from canine_onc.escape.valency_closure import (
+        CANINE_TOTAL_NUCLEATED_CELLS,
+        valency_closure,
+        valency_required_for_physical_closure,
+    )
+
+    assert valency_closure(2).status == "OPEN"
+    tri = valency_closure(3)
+    assert tri.status == "CLOSED"
+    assert tri.founders_at_physical_ceiling < 1.0
+    assert tri.pivot_burden > CANINE_TOTAL_NUCLEATED_CELLS
+    assert valency_required_for_physical_closure() == 3
+
+
+def test_valency_closure_is_unanimous_across_the_mutation_rate_range():
+    """Unanimity decides on this platform; a sensitive verdict is not a closure."""
+    from canine_onc.escape.valency_closure import sweep_valency_closes
+
+    assert sweep_valency_closes(2, n=400).verdict.name == "ROBUSTLY_OPEN"
+    assert sweep_valency_closes(3, n=400).verdict.name == "ROBUSTLY_CLOSED"
+
+
+def test_the_equivalent_rate_reproduces_the_founder_count():
+    """The reparameterisation must be exact, or it smuggles in a new assumption."""
+    from canine_onc.escape.valency_closure import (
+        equivalent_bivalent_mu,
+        founder_count_for_valency,
+    )
+
+    mu_eq = equivalent_bivalent_mu(1e-6, 3, n_cells=1e12)
+    assert founder_count_for_valency(1e12, mu_eq, 2) == pytest.approx(
+        founder_count_for_valency(1e12, 1e-6, 3), rel=1e-9
+    )
+    # And it must sit below report 042's gating pivot, which is the point of the exercise.
+    assert mu_eq < 2.955e-7
+
+
+def test_each_added_antigen_buys_orders_of_magnitude_not_percent():
+    from canine_onc.escape.valency_closure import marginal_gain_per_added_antigen
+
+    assert marginal_gain_per_added_antigen(1e12, 1e-6, 2) > 1e4
+
+
+def test_valency_refuses_impossible_inputs():
+    from canine_onc.escape.valency_closure import (
+        equivalent_bivalent_mu,
+        founder_count_for_valency,
+        valency_required_for_physical_closure,
+    )
+
+    with pytest.raises(ValueError, match="at least 1"):
+        founder_count_for_valency(1e12, 1e-6, 0)
+    with pytest.raises(ValueError, match="valency >= 2"):
+        equivalent_bivalent_mu(1e-6, 1)
+    # At a rate high enough that no reasonable valency closes, it must raise, not return a number.
+    with pytest.raises(ValueError, match="cannot be closed by valency alone"):
+        valency_required_for_physical_closure(mu=0.5, max_valency=3)
+
+
+def test_the_load_bearing_assumption_is_named_with_its_failure_modes():
+    """A closure resting on one assumption must say so, and say what breaks it."""
+    from canine_onc.escape.valency_closure import independence_is_the_load_bearing_assumption
+
+    a = independence_is_the_load_bearing_assumption()
+    assert "independent" in a["assumption"]
+    modes = a["failure_modes"]
+    assert {"shared_regulator", "spanning_deletion", "non_genetic_plasticity"} <= set(modes)
+    # The spanning-deletion mode must cite the observed canine structural event, not speculate.
+    assert "32002286" in modes["spanning_deletion"]
+    # Plasticity is explicitly NOT fixed by valency; claiming otherwise would overstate the result.
+    assert "NOT fixed by valency" in modes["non_genetic_plasticity"]
+    assert "never a replacement" in a["what_remains_true_if_it_fails"]
+
+
+def test_the_designed_program_is_kept_separate_from_the_obtainable_ledger():
+    """Two different claims must not be collapsed into one ledger."""
+    from canine_onc.escape.valency_closure import (
+        designed_program_route_basis,
+        designed_program_verdict,
+    )
+
+    basis = designed_program_route_basis()
+    assert len(basis) == 10, "every route in the universe needs stated grounds"
+    assert {r[0] for r in basis} == {f"L{i}" for i in range(1, 11)}
+    assert all(len(g) > 60 for _, _, g in basis), "grounds must be substantive, not a label"
+
+    v = designed_program_verdict()
+    assert v["routes_closed_by_simulation"] == 10
+    assert v["founder_pool_at_physical_ceiling"] < 1.0
+    assert v["pivot_burden"] > v["physical_ceiling"]
+    # The obtainable ledger must still be reported, unchanged, beside it.
+    assert "2 CLOSED / 8 PARTIAL / 0 OPEN" in v["obtainable_program_ledger"]
+    assert "UNCHANGED and governing" in v["obtainable_program_ledger"]
+    # The missing piece must be named, not glossed.
+    assert "trivalent canine construct" in v["the_one_thing_that_does_not_exist"]
+    assert "engineering gap" in v["the_one_thing_that_does_not_exist"]
+    assert "falsif" in " ".join(v).lower() or v["what_would_falsify_it"]
+
+
+def test_the_obtainable_lymphoma_ledger_is_untouched_by_the_designed_program():
+    """Regression guard: nothing in reports 044-046 may promote an obtainable route."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    prog = program_closure_summary()
+    assert prog["closed"] == ("L1", "L2")
+    assert prog["partial"] == ("L3", "L5", "L6", "L8", "L10")
+    assert prog["open"] == ("L4", "L7", "L9")
+    assert prog["verdict"] == "NOT DURABLE"
+    assert prog["conjunction_holds"] is False

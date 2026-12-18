@@ -504,3 +504,22 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   published abstract** and is **not verified**; see `CARRIED_CLAIM_NOT_VERIFIED`.
 - The 256-draw ensemble reported closure where the 1024-draw ensemble does not. Ensemble size is
   a correctness requirement in this program, and the larger figure governs.
+
+## Report 046 — construct valency
+
+- **No trivalent canine construct exists.** Caninized anti-CD20 is established (PMID:38662527)
+  and a CD19/CD20 tandem is priced; a third specificity has not been reported in dogs. Everything
+  in report 046 is conditional on building one — an engineering gap, not a measurement gap.
+- **Independence across the targeted loci is the single load-bearing assumption.** A shared
+  regulator collapses the k-step count to one step; a deletion spanning two loci turns two events
+  into one, and this is not hypothetical (canine CD20 loss is observed as absent exons 4–5,
+  PMID:32002286); non-genetic plasticity means no founder count applies at all and is **not**
+  fixed by valency.
+- The 3e13 physical ceiling on canine nucleated cells is a **derived order-of-magnitude bound**
+  (~1e9 cells/g over ~3e4 g), not a measurement. It is used only as a ceiling on burden.
+- Valency closes the **antigen axis only**. The dual-trait state still requires the orthogonal
+  arms of reports 044–045 to carry non-zero kill.
+- At 365 d without radiotherapy the closure is marginal — worst residual **1.677 cells**. The
+  420 d result should not be quoted without it.
+- The obtainable-program ledger is unchanged (2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE) and a
+  regression test pins it. The designed program is a separate, clearly labelled claim.

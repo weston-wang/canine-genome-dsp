@@ -423,6 +423,21 @@ from canine_onc.escape.trafficking_checkpoint import (
     required_observable as trafficking_checkpoint_observable,
 )
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
+from canine_onc.escape.valency_closure import (
+    CANINE_PRESENTING_BURDEN_RANGE,
+    CANINE_TOTAL_NUCLEATED_CELLS,
+    ValencyClosure,
+    designed_program_route_basis,
+    designed_program_verdict,
+    equivalent_bivalent_mu,
+    founder_count_for_valency,
+    independence_is_the_load_bearing_assumption,
+    marginal_gain_per_added_antigen,
+    pivot_burden_for_valency,
+    sweep_valency_closes,
+    valency_closure,
+    valency_required_for_physical_closure,
+)
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
     # evidence
@@ -777,4 +792,18 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "required_depth_logs",
     "sweep_founder_pool_emptied",
     "sweep_hbrt_clears_bar",
+    # report 046: construct valency as an unconditional founder closure
+    "CANINE_PRESENTING_BURDEN_RANGE",
+    "CANINE_TOTAL_NUCLEATED_CELLS",
+    "ValencyClosure",
+    "designed_program_route_basis",
+    "designed_program_verdict",
+    "equivalent_bivalent_mu",
+    "founder_count_for_valency",
+    "independence_is_the_load_bearing_assumption",
+    "marginal_gain_per_added_antigen",
+    "pivot_burden_for_valency",
+    "sweep_valency_closes",
+    "valency_closure",
+    "valency_required_for_physical_closure",
 ]
