@@ -13784,3 +13784,151 @@ def test_the_failing_window_is_the_indolent_tail_not_the_aggressive_one() -> Non
     # and it is stated as a location for the gap, not a closure of it
     assert "not an argument that it is closed" in str(window["note"])
     assert "journal-access problem" in str(window["access"])
+
+
+# ---------------------------------------------------------------------------
+# report 114 -- self-consistent kinetics; report 113's cell-loss threshold withdrawn
+# ---------------------------------------------------------------------------
+
+
+def test_growth_is_derived_from_the_same_kinetics_that_set_the_kill() -> None:
+    import math
+
+    from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l6_self_consistent_kinetics import (
+        cell_loss_that_reproduces_the_bar,
+        self_consistent_point,
+    )
+
+    phi = cell_loss_that_reproduces_the_bar()
+    assert phi == pytest.approx(0.5585, abs=1e-3)
+    pt = self_consistent_point(3.4, phi)
+    assert pt.birth_rate_per_day == pytest.approx(math.log(2.0) / 3.4, rel=1e-12)
+    # the whole point: derived growth reproduces the programme's population bar
+    assert pt.net_growth_per_day == pytest.approx(LYMPHOMA_BAR_PER_DAY, abs=1e-6)
+
+
+def test_the_sphase_and_growth_terms_cancel_exactly() -> None:
+    from canine_onc.escape.l6_self_consistent_kinetics import the_cancellation_identity
+
+    for tpot, loss in ((3.4, 0.5585), (1.2, 0.20), (7.0, 0.80)):
+        identity = the_cancellation_identity(tpot, loss)
+        assert identity["agree"] is True
+        assert identity["closed_form_b_phi_plus_S"] == pytest.approx(
+            identity["computed_k_cns_minus_g"], rel=1e-12
+        )
+    assert "cancels exactly" in str(the_cancellation_identity()["note"])
+
+
+def test_self_consistent_point_validates_its_inputs() -> None:
+    from canine_onc.escape.l6_self_consistent_kinetics import self_consistent_point
+
+    with pytest.raises(ValueError, match="must be positive"):
+        self_consistent_point(0.0, 0.5)
+    for bad in (0.0, 1.0, 1.5):
+        with pytest.raises(ValueError, match=r"strictly in \(0, 1\)"):
+            self_consistent_point(3.4, bad)
+
+
+def test_at_the_measured_median_tpot_the_whole_cell_loss_range_closes() -> None:
+    from canine_onc.escape.l6_self_consistent_kinetics import (
+        sweep_cell_loss_at_measured_tpot,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_cell_loss_at_measured_tpot()
+    assert res.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert res.n_closed == res.n_samples
+    assert res.contingent_on
+
+
+def test_the_corrected_deciding_sweep_keeps_the_route_partial() -> None:
+    from canine_onc.escape.l6_self_consistent_kinetics import sweep_tpot_self_consistent
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_tpot_self_consistent()
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert not res.is_decisive
+    # strictly worse than report 113's 0.9246, which is the correction's adverse direction
+    assert res.closed_fraction < 0.9246
+
+
+def test_the_residual_is_a_bounded_overshoot_not_a_failure_to_clear() -> None:
+    from canine_onc.escape.l6_self_consistent_kinetics import (
+        plane_scan,
+        within_days_of_the_window,
+    )
+
+    scan = plane_scan()
+    assert scan["admissible_points"] > 6000
+    # almost nothing fails to clear the compartment outright
+    assert scan["never_clears"] < 0.01 * scan["admissible_points"]
+    # and the overshoot is bounded at roughly two months
+    assert 0.0 < scan["overshoot_median_days"] < 50.0
+    assert scan["overshoot_max_days"] < 70.0
+    assert within_days_of_the_window(60.0) > 0.95
+    assert within_days_of_the_window(90.0) > 0.99
+    # a binary reading understates how close the near-misses are
+    assert within_days_of_the_window(60.0) > 3.0 * scan["inside_fraction"]
+    with pytest.raises(ValueError, match="cannot be negative"):
+        within_days_of_the_window(-1.0)
+
+
+def test_slower_disease_shrinks_the_window_it_is_judged_against() -> None:
+    from canine_onc.escape.l6_self_consistent_kinetics import (
+        cell_loss_that_reproduces_the_bar,
+        self_consistent_point,
+    )
+
+    phi = cell_loss_that_reproduces_the_bar()
+    fast = self_consistent_point(3.4, phi)
+    slow = self_consistent_point(10.0, phi)
+    assert slow.net_growth_per_day < fast.net_growth_per_day
+    # the counter-intuitive part: the indolent dog's reservoir window is SHORTER
+    assert slow.reservoir_days is not None and fast.reservoir_days is not None
+    assert slow.reservoir_days < fast.reservoir_days
+    assert fast.adds_no_duration
+    assert not slow.adds_no_duration
+
+
+def test_report_113s_cell_loss_threshold_is_withdrawn_but_its_ceiling_stands() -> None:
+    from canine_onc.escape.l6_self_consistent_kinetics import (
+        report_113s_tpot_sweep_is_corrected,
+    )
+
+    correction = report_113s_tpot_sweep_is_corrected()
+    assert "20.4%" in str(correction["what_is_withdrawn"])
+    assert "artefact" in str(correction["what_is_withdrawn"])
+    # the S-phase ceiling and the third arm do not depend on how growth was wired
+    stands = str(correction["what_stands_from_report_113"])
+    assert "ln2/Tpot" in stands
+    assert "third arm" in stands
+    assert "PARTIAL" in str(correction["status_effect"])
+
+
+def test_self_consistent_claim_declares_what_it_grants() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_self_consistent_kinetics import (
+        self_consistent_kinetics_claim,
+    )
+
+    claim = self_consistent_kinetics_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.grade.closes
+    assert not claim.is_open
+    assert claim.provenance.scope == "population"
+    # both granted inputs are declared rather than buried in prose
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert any("glucocorticoid" in entry for entry in claim.provenance.stipulated_inputs)
+    assert any("cell-loss factor" in entry for entry in claim.provenance.stipulated_inputs)
+    assert "BOUNDED SCHEDULE OVERSHOOT" in claim.statement
+    assert "report-114" in claim.tags
+
+
+def test_report_114_does_not_move_the_lymphoma_program_verdict() -> None:
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"

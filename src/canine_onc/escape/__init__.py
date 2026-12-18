@@ -793,6 +793,25 @@ from canine_onc.escape.l6_schedule_closure import (
     the_requirement_at_every_corner,
     threshold_penetration_for_no_added_duration,
 )
+from canine_onc.escape.l6_self_consistent_kinetics import (
+    CELL_LOSS_SCAN,
+    NO_CEILING_IS_ASSERTED,
+    SLOWER_DISEASE_SHRINKS_THE_WINDOW_IT_IS_JUDGED_AGAINST,
+    THE_INCONSISTENCY_IN_REPORT_113,
+    THE_OVERSHOOT_IS_BOUNDED_NOT_A_FAILURE_TO_CLEAR,
+    THE_SPHASE_TERM_AND_THE_GROWTH_TERM_CANCEL,
+    TPOT_SCAN_DAYS,
+    SelfConsistentPoint,
+    cell_loss_that_reproduces_the_bar,
+    plane_scan,
+    report_113s_tpot_sweep_is_corrected,
+    self_consistent_kinetics_claim,
+    self_consistent_point,
+    sweep_cell_loss_at_measured_tpot,
+    sweep_tpot_self_consistent,
+    the_cancellation_identity,
+    within_days_of_the_window,
+)
 from canine_onc.escape.l6_sphase_ceiling import (
     CANINE_LABELLING_INDEX,
     CANINE_TPOT_MEDIAN_DAYS,
@@ -1397,6 +1416,24 @@ from canine_onc.escape.valency_closure import (
 )
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
+    # report 114 -- self-consistent kinetics; report 113's cell-loss threshold withdrawn
+    "CELL_LOSS_SCAN",
+    "NO_CEILING_IS_ASSERTED",
+    "SLOWER_DISEASE_SHRINKS_THE_WINDOW_IT_IS_JUDGED_AGAINST",
+    "THE_INCONSISTENCY_IN_REPORT_113",
+    "THE_OVERSHOOT_IS_BOUNDED_NOT_A_FAILURE_TO_CLEAR",
+    "THE_SPHASE_TERM_AND_THE_GROWTH_TERM_CANCEL",
+    "TPOT_SCAN_DAYS",
+    "SelfConsistentPoint",
+    "cell_loss_that_reproduces_the_bar",
+    "plane_scan",
+    "report_113s_tpot_sweep_is_corrected",
+    "self_consistent_kinetics_claim",
+    "self_consistent_point",
+    "sweep_cell_loss_at_measured_tpot",
+    "sweep_tpot_self_consistent",
+    "the_cancellation_identity",
+    "within_days_of_the_window",
     # report 113 -- the measured canine S-phase ceiling, and the third compartment arm
     "NEITHER_TPOT_COHORT_IS_IN_PMC",
     "THE_FAILING_WINDOW_IS_THE_INDOLENT_TAIL",

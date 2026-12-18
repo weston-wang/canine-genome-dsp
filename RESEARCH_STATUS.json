@@ -366,6 +366,20 @@
         "deciding_sweep": "Tpot over (0.301, 7.702] days -> PARAMETER_SENSITIVE",
         "falsifier": "A canine high-grade lymphoma Tpot distribution in which a material fraction exceeds 6.128 d would refute the closure; a measured canine intrathecal glucocorticoid kill rate below 0.00924/day would refute the third arm.",
         "negative_result": "Fifth consecutive failure to close L6. The blocking quantity is no longer a prospective canine trial but the upper tail of a Tpot distribution already measured in 97 dogs (PMID 10598945 n=42, PMID 8647231 n=55), which is a literature retrieval."
+      },
+      {
+        "id": "CP-089",
+        "report": "reports/114_the_growth_rate_was_pinned_while_the_cycle_time_varied.md",
+        "claim": "Report 113 swept Tpot while holding net growth at LYMPHOMA_BAR_PER_DAY; since g = (ln2/Tpot)(1 - phi_L) those are dependent, so the cell-loss factor absorbed the variation and report 113 published it as a finding. Corrected: with the S-phase ceiling as the compartment arm the net decline is exactly b*phi_L + S, the cycle speed cancelling. At the measured median Tpot the combination closes across the entire cell-loss range (ROBUSTLY_CLOSED 2002/2002); across the full plane it finishes inside at 28.7%, but only 7 of 6162 points fail to clear the compartment at all and the overshoot is at most 65.8 d.",
+        "status": "computationally_predicted",
+        "route": "L6",
+        "disease": "lymphoma",
+        "corrects": "CP-088 (report 113)",
+        "verdict_effect": "none; L6 stays PARTIAL and the programme stays NOT DURABLE",
+        "deciding_sweep": "Tpot with growth derived, not pinned -> PARAMETER_SENSITIVE",
+        "withdrawn": "Report 113's 'closes iff the cell-loss factor is at least 20.4%', and the 4.92% labelling-index floor derived from it, both artefacts of pinning growth while Tpot varied.",
+        "falsifier": "A toxicity ceiling for extended intrathecal glucocorticoid below the ~66-day maximum overshoot would refute the closure in indolent disease; one above it would close the route. No canine datum in this repository supplies either.",
+        "negative_result": "Fourth self-caught correction in the 107-114 sequence and the second where the error was publishing a quantity the model had been forced to absorb. The defect class -- a dependent or bracketed quantity used as though it were free -- is still undetected by audit_route_sweeps."
       }
     ],
     "proposed": [

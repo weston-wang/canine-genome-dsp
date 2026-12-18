@@ -2663,3 +2663,21 @@ unpaid.
   (2.412 d at λ=1 versus 3.4 d), which would raise the ceiling. The reported median is used
   throughout as the conservative input. A ratio of medians is not the median of a ratio, so this is
   a consistency check, not a competing value.
+
+## Report 114 — self-consistent kinetics (L6, lymphoma)
+
+- **Report 113's cell-loss threshold is withdrawn.** It swept Tpot while the integrator held growth
+  at `LYMPHOMA_BAR_PER_DAY`; since `g = (ln2/Tpot)(1 - phi_L)`, pinning `g` forces `phi_L` to absorb
+  the variation, and report 113 reported that absorbed quantity as a finding. The labelling-index
+  floor of 4.92% in its addendum inherits the same defect and is withdrawn with it.
+- **The cell-loss factor has no canine measurement here.** It is scanned across (0.02, 0.98) and
+  never adopted at any value. The result that carries is the one holding across the whole range.
+- **The residual is a bounded overshoot, not an open route — and the bound cannot be adjudicated.**
+  Only 7 of 6,162 admissible points fail to clear the compartment; elsewhere the arm overshoots the
+  reservoir window by at most ~66 days. Whether that is deliverable needs a toxicity ceiling for
+  extended intrathecal glucocorticoid, which report 110 explicitly refused to assert from the one
+  available canine datum (PMID 3343186, topical ophthalmic dosing). None exists in this repository.
+- **The overshoot assumes the arm can simply run longer**, which is the assumption report 110's
+  schedule finding questioned and which this report does not re-answer.
+- **The cancellation identity is exact only at the ceiling.** An intrathecal arm weaker than
+  `ln2/Tpot` does not cancel the growth term; that case is not modelled.

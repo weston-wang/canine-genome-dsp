@@ -3127,3 +3127,38 @@ risk sits in the indolent tail rather than in the aggressive disease the program
 locates the gap and does not close it. Both cohorts return a bare PMID with no PMCID, so the
 distributions are published but not reachable from this environment: a journal-access problem, not a
 new-animal problem.
+
+## Report 114 — L6: report 113's Tpot sweep corrected for self-consistency
+
+`canine_onc.escape.l6_self_consistent_kinetics`. **L6 stays PARTIAL; the programme stays NOT
+DURABLE.**
+
+Report 113 swept Tpot while the integrator pinned growth to `LYMPHOMA_BAR_PER_DAY`. Since
+`g = (ln2/Tpot)(1 - phi_L)`, that forces the cell-loss factor to absorb the variation, and report
+113 published the absorbed quantity ("closes iff cell loss >= 20.4%") as a finding. Withdrawn, along
+with the 4.92% labelling-index floor derived from it.
+
+**The identity.** With the S-phase ceiling as the compartment arm, `k_cns - g = b*phi_L + S`: the
+S-phase kill and the growth term cancel exactly. What clears the compartment is the cell-loss rate
+plus the non-cycle-specific arm, not the cycle speed — a sharper statement of why the S-phase arm
+alone could never carry the route.
+
+**Both directions.** Slower disease clears systemically faster, so the reservoir window shrinks while
+the compartment rate tends to the steroid term alone: report 111's criterion is *harder* for indolent
+disease. On a binary reading the plane closes at 28.7% against report 113's 92.46%. But only 7 of
+6,162 admissible points fail to clear the compartment at all; elsewhere the overshoot is a median of
+34.4 d and at most 65.8 d, with 97.8% inside 60 days. At the measured median Tpot the combination
+closes across the entire cell-loss range (ROBUSTLY_CLOSED 2002/2002). Both 92.46% and 28.7% were
+misleading — the first by pinning growth, the second by reading a near-miss as a failure.
+
+**Why still PARTIAL.** Whether a <=66-day overshoot defeats the closure needs a toxicity ceiling for
+extended intrathecal glucocorticoid. Report 110 refused the one canine candidate (PMID 3343186) as
+topical ophthalmic dosing, and none exists here. `sweep_tpot_self_consistent` is the corrected
+deciding sweep and returns PARAMETER_SENSITIVE.
+
+**What stands from report 113.** The S-phase ceiling from 42 dogs, its conviction of report 107's
+clearance bracket, the third-arm identification, and the dissolution of reports 109-111's
+penetration objections. None depends on how growth was wired.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.
