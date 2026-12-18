@@ -12657,3 +12657,269 @@ def test_the_canine_evidence_for_the_nearest_arm_runs_the_wrong_way() -> None:
     ).read_text()
     assert "41376156" in src
     assert "42480604" in src
+
+
+# ----------------------------------------------------------------------------------------
+# Report 109 -- L6's steroid access priced from a measured P-gp efflux ratio
+# ----------------------------------------------------------------------------------------
+
+
+def test_report_109_prices_prednisolone_from_a_measured_efflux_ratio():
+    """The access bracket is read off one measured ratio, not asserted."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    assert g.PREDNISOLONE_EFFLUX_RATIO == 4.5
+    assert g.NON_PGP_EFFLUX_FLOOR == 1.5
+    bracket = g.prednisolone_access_bracket()
+    lo, hi = bracket.edges
+    assert lo == pytest.approx(1.0 / 4.5)
+    assert hi == pytest.approx(1.5 / 4.5)
+    assert lo < hi
+    # Both edges are genuine access fractions.
+    assert 0.0 < lo < 1.0 and 0.0 < hi < 1.0
+
+
+def test_report_109_efflux_table_matches_the_cited_assay():
+    """The congener table carries the assay's own ordering, floor included."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    table = g.measured_efflux_ratios()
+    # A copy, so the constant cannot be mutated through the accessor.
+    table["prednisolone"] = 99.0
+    assert g.CORTICOSTEROID_EFFLUX_RATIOS["prednisolone"] == 4.5
+    fresh = g.measured_efflux_ratios()
+    # Hydrocortisone and aldosterone are the assay's reported non-P-gp floor.
+    assert fresh["hydrocortisone"] == g.NON_PGP_EFFLUX_FLOOR
+    assert fresh["aldosterone"] == g.NON_PGP_EFFLUX_FLOOR
+    # Prednisolone's active/prodrug pair runs the documented way round.
+    assert fresh["prednisolone"] > fresh["prednisone"]
+    # Methylprednisolone, the 6-alpha-methyl congener, is the highest in the table.
+    assert fresh["methylprednisolone"] == max(fresh.values())
+
+
+def test_report_109_the_arm_table_access_is_above_both_bracket_edges():
+    """The program's assumed 0.400 priced this arm high; it is not inside the bracket."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    verdict = g.the_arm_table_was_optimistic()
+    assert verdict["arm_table_assumed_access"] == 0.400
+    assert verdict["assumed_is_above_both_edges"] is True
+    assert not g.prednisolone_access_bracket().straddles_the_arm_table_value
+    assert verdict["overstatement_factor_against_the_lower_edge"] == pytest.approx(1.8)
+    assert verdict["overstatement_factor_against_the_upper_edge"] == pytest.approx(1.2)
+
+
+def test_report_109_does_not_fit_the_parameter_to_the_verdict():
+    """Nothing in the module evaluates the mechanism at ARM_TABLE's assumed access."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    lo, hi = g.prednisolone_access_bracket().edges
+    # The sweeps are anchored on the measured bracket, never on the assumed value.
+    assert g.sweep_measured_access().lo == pytest.approx(lo)
+    assert g.sweep_measured_access().hi == pytest.approx(hi)
+    # And the assumed value lies strictly outside the swept interval.
+    assert not lo <= g.ARM_TABLE_ASSUMED_ACCESS <= hi
+
+
+def test_report_109_access_bracket_validates():
+    """A ratio with no efflux in it, or a floor above it, is refused."""
+    from canine_onc.escape.l6_glucocorticoid_access import AccessBracket
+
+    with pytest.raises(ValueError, match="no efflux to invert"):
+        AccessBracket(efflux_ratio=1.0, non_pgp_floor=1.0)
+    with pytest.raises(ValueError, match="non-P-gp floor"):
+        AccessBracket(efflux_ratio=4.5, non_pgp_floor=4.5)
+    with pytest.raises(ValueError, match="non-P-gp floor"):
+        AccessBracket(efflux_ratio=4.5, non_pgp_floor=0.5)
+
+
+def test_report_109_the_nitrosourea_term_is_exactly_the_bar_and_closes_nothing():
+    """The whole closure rests on the steroid, because the other arm sits on the bar."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    finding = g.nitrosourea_alone_closes_nothing()
+    assert finding["equals_the_bar"] is True
+    assert finding["nitrosourea_compartment_rate_per_day"] == pytest.approx(0.090)
+    # At zero steroid access the mechanism closes at no horizon, however long.
+    assert all(not closed for _, closed in finding["closes_at_any_horizon"])
+    assert g.l6_compartment_rate_per_day(0.0) == pytest.approx(0.090)
+
+
+def test_report_109_the_measured_access_sweep_is_robustly_closed():
+    """Static, the whole measured bracket empties the compartment at the shorter horizon."""
+    from canine_onc.escape.l6_glucocorticoid_access import sweep_measured_access
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_measured_access()
+    assert res.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert res.n_closed == res.n_samples
+    # The result is explicitly contingent on there being no drift, which the next sweep removes.
+    assert any("drift" in c for c in res.contingent_on)
+
+
+def test_report_109_the_induction_sweep_is_the_deciding_one_and_is_sensitive():
+    """L6 stays PARTIAL because the measured induction range straddles the tolerance."""
+    from canine_onc.escape.l6_glucocorticoid_access import sweep_induction_factor
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_induction_factor()
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert not res.is_decisive
+    assert 0.0 < res.closed_fraction < 1.0
+    assert res.lo == 1.0
+    assert res.hi == 2.0
+
+
+def test_report_109_the_measured_induction_range_straddles_the_tolerance():
+    """One edge of the assay fails the measured floor, the other clears its ceiling."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    straddle = g.the_measured_induction_straddles_the_tolerance()
+    assert straddle["measured_induction_range"] == (1.6, 2.0)
+    raw = straddle["tolerance_at_the_raw_efflux_ratio"]
+    attributable = straddle["tolerance_at_the_attributable_efflux_ratio"]
+    floor, ceiling = straddle["measured_induction_range"]
+    assert raw < floor
+    assert ceiling < attributable
+    assert straddle["raw_edge_fails"] is True
+    assert straddle["attributable_edge_holds"] is True
+    assert straddle["horizon_days"] == min(g.CENSORED_CANINE_HORIZONS_DAYS)
+
+
+def test_report_109_the_longer_horizon_closes_but_is_not_banked():
+    """The 2583-day observation closes the worst corner; the 1218-day one still governs."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    longer = g.the_measured_induction_straddles_the_tolerance()["and_the_longer_horizon_closes"]
+    assert longer["horizon_days"] == max(g.CENSORED_CANINE_HORIZONS_DAYS)
+    assert longer["worst_corner_closes"] is True
+    assert "weakest support" in longer["but"]
+    # And the module's own route accounting still reports PARTIAL.
+    moves = g.what_the_glucocorticoid_analysis_moves()
+    assert moves["routes_whose_status_changes"] == ()
+    assert moves["l6_before"] == moves["l6_after"] == "PARTIAL"
+
+
+def test_report_109_induction_tolerance_rises_with_horizon():
+    """A longer course tolerates more induction, monotonically, at both efflux edges."""
+    from canine_onc.escape.l6_glucocorticoid_access import induction_tolerance_table
+
+    rows = induction_tolerance_table()
+    assert len(rows) == 6
+    assert all(len(row) == 3 for row in rows)
+    for column in (1, 2):
+        values = [row[column] for row in rows if row[column] is not None]
+        assert values == sorted(values)
+        assert len(values) >= 5
+    # The 730-day horizon does not close at the conservative efflux edge at all.
+    assert rows[0][0] == 730.0
+    assert rows[0][1] is None
+    assert rows[0][2] is not None
+
+
+def test_report_109_corrects_report_108s_seeding_rate_default():
+    """Report 108's shortfall was computed 100x above its own declared sweep top."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+    from canine_onc.escape.l6_deliverability import arm_by_arm
+    from canine_onc.escape.l6_intrathecal_arm import SEEDING_RATE_SWEEP_PER_DAY
+
+    correction = g.report_108_overstated_the_shortfall()
+    assert correction["factor"] == 100.0
+    assert correction["what_report_108_used"] == pytest.approx(SEEDING_RATE_SWEEP_PER_DAY[1] * 100.0)
+    assert correction["the_declared_sweep_top"] == SEEDING_RATE_SWEEP_PER_DAY[1]
+    assert max(correction["shortfall_within_the_declared_range_percent"]) < min(
+        correction["published_shortfalls_percent"]
+    )
+    # The correction is to a magnitude, not to a conclusion: no arm still closes L6.
+    assert correction["sign_of_the_conclusion_unaffected"] is True
+    assert not any(v.closes for v in arm_by_arm(seeding_rate_per_day=SEEDING_RATE_SWEEP_PER_DAY[1]))
+    # And the default really is the inflated one, which is what made the correction necessary:
+    # arm_by_arm() resolves None to 100x the declared top inside its own body.
+    inflated = SEEDING_RATE_SWEEP_PER_DAY[1] * 100.0
+    assert [v.nadir_cells for v in arm_by_arm()] == [
+        v.nadir_cells for v in arm_by_arm(seeding_rate_per_day=inflated)
+    ]
+    assert [v.nadir_cells for v in arm_by_arm()] != [
+        v.nadir_cells for v in arm_by_arm(seeding_rate_per_day=SEEDING_RATE_SWEEP_PER_DAY[1])
+    ]
+    # The misdescription of that default is corrected where it lives.
+    assert "100x the top of this" in arm_by_arm.__doc__
+
+
+def test_report_109_does_not_discharge_report_068_finding_4():
+    """The pivot-bracket derivation still cannot price prednisolone; it is routed around."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+    from canine_onc.escape.l6_pivot_bracket import the_model_cannot_price_the_glucocorticoid
+
+    note = g.REPORT_068_FINDING_4_IS_ROUTED_AROUND_NOT_DISCHARGED
+    assert "still cannot price prednisolone" in note
+    assert "Nothing here" in note and "repairs that derivation" in note
+    assert g.what_the_glucocorticoid_analysis_moves()["report_068_finding_4"] == note
+    # The finding's own accessor in the pivot module is untouched and still reports it.
+    assert the_model_cannot_price_the_glucocorticoid()
+    assert "the_model_cannot_price_the_glucocorticoid" in note
+
+
+def test_report_109_records_the_coupling_to_l1():
+    """L6's binding parameter is set by L1's transporter, and the ledger cannot say so."""
+    from canine_onc.escape import l6_glucocorticoid_access as g
+
+    coupling = g.the_coupling_to_l1()
+    assert coupling["nth_instance_of_coupling"] == 3
+    assert "P-glycoprotein" in coupling["what_sets_it"]
+    assert "ABCB1-1Delta" in coupling["and_in_dogs_it_is_polymorphic"]
+    assert coupling["recorded_not_resolved"] is True
+
+
+def test_report_109_claim_is_transferred_and_names_both_transfers():
+    """Two substitutions carry the pricing, and neither is permitted to carry a closure."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_glucocorticoid_access import glucocorticoid_access_claim
+
+    claim = glucocorticoid_access_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    note = claim.provenance.note
+    assert "human intestinal epithelium to canine brain endothelium" in note
+    assert "inhaled congeners to prednisolone" in note
+    assert "permitted to carry a closure" in note
+    assert "PARTIAL" in claim.statement
+    assert "22464980" in claim.provenance.source
+    # The reciprocal-access reading is stipulated, not claimed as measured.
+    assert any("reciprocal access fraction" in s for s in claim.provenance.stipulated_inputs)
+
+
+def test_report_109_changed_no_route_status():
+    """Nine closed, L6 partial, none open, verdict unchanged."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+
+
+def test_report_109_module_is_exported():
+    """Every public name reaches the package surface."""
+    import pathlib as _pathlib
+
+    from canine_onc import escape
+    from canine_onc.escape import l6_glucocorticoid_access as g
+    from canine_onc.escape import l6_intrathecal_arm
+
+    assert [n for n in g.__all__ if n not in escape.__all__] == []
+    # The growth bar is imported, not redefined: this module is not a fourteenth definition.
+    assert "LYMPHOMA_BAR_PER_DAY" not in g.__all__
+    assert g.LYMPHOMA_BAR_PER_DAY is l6_intrathecal_arm.LYMPHOMA_BAR_PER_DAY
+    source = _pathlib.Path(g.__file__).read_text()
+    assert "\nLYMPHOMA_BAR_PER_DAY" not in source
+    # And the duplication that search turned up is recorded rather than silently tolerated.
+    assert "thirteen" in g.__doc__
+    assert (
+        sum(
+            1
+            for p in _pathlib.Path(g.__file__).parent.glob("*.py")
+            if "\nLYMPHOMA_BAR_PER_DAY" in p.read_text()
+        )
+        == 13
+    )

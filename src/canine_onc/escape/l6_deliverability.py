@@ -193,7 +193,16 @@ def _nadir(k_sys: float, phi: float, sigma: float) -> float:
 
 
 def arm_by_arm(*, seeding_rate_per_day: float | None = None) -> tuple[ArmCompartmentVerdict, ...]:
-    """Every arm in the program's table, on its own, at the worst swept seeding rate by default."""
+    """Every arm in the program's table, on its own, at a given seeding rate.
+
+    The default is ``SEEDING_RATE_SWEEP_PER_DAY[1] * 100.0``, which is **100x the top of this
+    program's declared seeding sweep**, not the worst swept value as report 108 described it.
+    Report 109 corrected the description and recomputed the shortfalls inside the declared range,
+    where they are 0.3%-4.6% rather than the 11%-13.5% published here. The default is left as it
+    stands so that report 108's published figures remain reproducible from this function; pass
+    ``SEEDING_RATE_SWEEP_PER_DAY[1]`` for the worst value actually inside the declared range. The
+    ordering of the arms, and the conclusion that no single arm closes L6, hold at both.
+    """
     sigma = (
         SEEDING_RATE_SWEEP_PER_DAY[1] * 100.0
         if seeding_rate_per_day is None

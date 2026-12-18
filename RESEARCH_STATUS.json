@@ -222,6 +222,47 @@
         "report": "reports/108_l6s_requirement_is_now_eleven_percent_on_one_arm.md",
         "falsifier": "an 11% increase in the tandem CD19/CD20 effector's rate, to 0.1568/day, closes L6 outright with no procedure, no summation and no new agent class -- the single most leveraged number left in the lymphoma program; a justification for that arm's momp_dependent=False flag, outstanding since report 086 and now load-bearing; a canine combination measurement in this backbone other than PMID 32064697; or a measured per-arm CNS access, since phi is ARM_TABLE's own model and is not measured arm by arm",
         "limitations": "arm rates and accesses carry ARM_TABLE's provenance, which is not uniformly canine-measured; the arm nearest to closing L6 is the one whose momp_dependent flag report 086 recorded as unjustified, and that gap is not paid here; one antagonistic pairing is thin evidence for a general additivity ban and is doing a lot of work against the summation branch; BACKBONE_KILL_SWEEP is still defined three times with identical values and consolidation is not done; a degenerate case in report 107's cns_nadir_cells (k_cns == k_sys at access 1.0) was live and is fixed here; no route status changed"
+      },
+      {
+        "id": "CP-084",
+        "title": "L6's closure rests on prednisolone's CNS access, priced from a measured P-gp efflux ratio",
+        "report": "reports/109_l6s_closure_rests_on_one_steroid_and_that_steroid_is_a_p_gp_substrate.md",
+        "module": "canine_onc.escape.l6_glucocorticoid_access",
+        "claim_level": "computationally_predicted",
+        "route_status_change": "none -- lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN, NOT DURABLE",
+        "finding": "The nitrosourea arm of L6's named closing mechanism delivers exactly the growth bar (0.600 x 0.150 = 0.090/day) and so holds a static compartment at every horizon tested, which places the whole of L6's closure on prednisolone's fractional CNS access. That access, carried in ARM_TABLE as an ASSUMED 0.400 with no derivation and recorded by report 068 finding 4 as unpriceable, is bracketed at 0.2222-0.3333 by a measured Caco-2 P-gp efflux ratio of 4.5 (PMID 22464980) -- below the assumed value at both edges. Static, the whole bracket closes the compartment over the mechanism's shorter censored canine observation (1218 d, PMID 37756055): ROBUSTLY_CLOSED 2002/2002. Carrying the measured 1.6-2.0x glucocorticoid induction of P-gp as a divisor, tolerance is 1.488 at the raw efflux edge and 2.233 at the P-gp-attributable edge, so the measured range straddles it and the deciding sweep returns PARAMETER_SENSITIVE 1146/2002. L6 remains PARTIAL, now blocked on one canine number rather than on an unpriceable parameter.",
+        "grade": "TRANSFERRED",
+        "transfers": [
+          "human intestinal epithelium -> canine brain endothelium, for the access fraction",
+          "inhaled corticosteroid congeners -> prednisolone, for the induction fold"
+        ],
+        "neither_transfer_carries_a_closure": true,
+        "evidence_pmids": [
+          "22464980",
+          "19101657",
+          "10537053",
+          "15359572",
+          "37756055",
+          "32064697"
+        ],
+        "corrections": [
+          "report 108's published shortfalls (11.2%, 13.5%) were computed with arm_by_arm's seeding-rate default of SEEDING_RATE_SWEEP_PER_DAY[1] * 100.0, i.e. 100x this program's declared sweep top; inside the declared range they are 0.3%-4.6%. The docstring that misdescribed that default is corrected in place; the default is kept so report 108's figures stay reproducible. The structural conclusion that no single arm closes L6 is unaffected.",
+          "l6_deliverability.arm_by_arm docstring no longer claims to use the worst swept seeding rate by default."
+        ],
+        "refused": [
+          "banking the 2583-day horizon, at which the worst corner of the joint bracket closes; a conjunction is evaluated against its weakest support",
+          "evaluating the mechanism at ARM_TABLE's assumed 0.400, which lies outside the measured bracket; pinned by test"
+        ],
+        "not_discharged": "report 068 finding 4 -- the pivot-bracket derivation still cannot price prednisolone, because it applies k_dec equally to both compartments. Routed around by a model that has no k_dec; the finding stands against l6_pivot_bracket.",
+        "coupling_recorded": "L6's binding parameter is set by P-glycoprotein, which is L1's mechanism, and canine ABCB1 carries a null allele (ABCB1-1Delta) making it genotype-dependent. Third coupling the ten-cell ledger structurally cannot express, after L4/L8 and L5/L9.",
+        "falsified_by": "a canine prednisolone CSF:plasma ratio measured before and after a course in dogs of known ABCB1 genotype. A before/after ratio at or above 1.6 with an access at the raw efflux edge leaves L6 open; below 1.488 at that edge, or below 2.233 at the attributable edge, closes the compartment arm.",
+        "new_technical_debt": "LYMPHOMA_BAR_PER_DAY = 0.090 is defined independently in thirteen modules of canine_onc.escape. All agree; the count is pinned by test and consolidation is deferred.",
+        "tests": 17,
+        "audits_after": {
+          "closure_guards": "all_guarantees_hold true, regressions none",
+          "route_sweeps": "all_monotone true, interior_bands none, n_swept_parameters 8 (unchanged)",
+          "guard_consistency": "matches_the_pinned_expectation true"
+        }
       }
     ],
     "proposed": [

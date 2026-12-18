@@ -2433,3 +2433,63 @@ limitations of that promotion:
   further from closure. The canine-evidenced improvement path (human 4-1BB-CD3ζ, via FcεRγI and a
   Syk–NF-κB axis) **reports no rate** and cannot be priced. Raising the rate to reach closure is
   refused as fitting the parameter to the verdict.
+
+## Report 109 — L6's steroid access, and a thirteen-way duplicated constant
+
+**What was priced.** L6's closing mechanism is nitrosourea plus prednisolone, and in report 107's
+exchange model the nitrosourea term is exactly the growth bar (0.600 × 0.150 = 0.090/day), so it
+holds a static compartment and closes nothing at any horizon. The whole of L6's closure therefore
+rests on prednisolone's fractional CNS access, which `program_simulation.ARM_TABLE` carries as a
+bare 0.400 with no derivation. A measured Caco-2 P-gp efflux ratio of 4.5 (PMID 22464980) brackets
+that access at 0.2222–0.3333 — **below the assumed 0.400 at both edges**, so every prior L6 figure
+using 0.400 priced this arm high.
+
+**Why the route is still PARTIAL.** Static, the whole measured bracket closes the compartment over
+the mechanism's shorter censored canine observation (1218 d). But glucocorticoids induce P-gp:
+1.6–2.0× for the inhaled congeners (PMID 22464980), rising with cumulative prednisolone dose on
+human T cells (PMID 19101657), and acutely at rat brain endothelium without any change in
+expression (PMID 10537053). Carried as a divisor, the mechanism tolerates 1.488 at the raw efflux
+edge and 2.233 at the P-gp-attributable edge, so the measured range straddles the tolerance and
+`sweep_induction_factor` returns PARAMETER_SENSITIVE (1146/2002). The verdict is set by which edge
+of one assay is read.
+
+**What is explicitly not banked.** At the longer censored canine observation (2583 d) the worst
+corner of the joint bracket closes. That result is reported and not used. A conjunction is
+evaluated against its weakest support, and selecting the longer of two observations because it
+gives the wanted answer is refused.
+
+**What is transferred.** Human intestinal epithelium → canine brain endothelium for the access;
+inhaled congeners → prednisolone for the induction fold. Neither carries a closure here, because
+the deciding sweep is sensitive either way. The reading `φ = 1/ER` is a first-order transcellular
+model, not a measurement of canine brain access: it assumes P-gp is the only asymmetry-generating
+barrier and operates below saturation, and Mrp-free conditions are reported only for the
+brain-endothelial line (PMID 10537053), not for Caco-2. The one quantitative in-vivo BBB P-gp
+anchor cited (PMID 15359572) is murine and for other substrates.
+
+**Report 068 finding 4 is not discharged.** The pivot-bracket derivation still cannot price
+prednisolone — it applies `k_dec` equally to both compartments, and a metabolically-cleared
+steroid breaks that symmetry. Nothing in report 109 repairs that derivation; the finding is routed
+around by using a model that has no `k_dec`.
+
+**Correction to report 108.** `arm_by_arm`'s seeding-rate default resolves to
+`SEEDING_RATE_SWEEP_PER_DAY[1] * 100.0`, i.e. 100× this program's declared sweep top, while its
+docstring called it the worst swept value. The published shortfalls (11.2%, 13.5%) are therefore
+inflated; inside the declared range they are 0.3%–4.6%. The structural conclusion — no single arm
+closes L6 — is unaffected, but report 108's argument that an 11% gap was too large to re-price is
+weaker at 0.3%. Docstring corrected; default left in place so report 108's figures stay
+reproducible.
+
+**Cross-route coupling, third instance.** The quantity L6's closure turns on is set by
+P-glycoprotein, which is L1's mechanism, and canine ABCB1 carries a null allele (ABCB1-1Δ) that
+makes it genotype-dependent. The ten-cell ledger scores L1 and L6 independently and has no field
+for either fact, so a population verdict on L6 is not a verdict on an individual dog. After the
+L4/L8 mitochondrial pore (report 104) and the L5/L9 phagocytic axis (report 100), this is the
+third coupling the ledger structurally cannot express.
+
+**Unpaid: a thirteen-way duplicated constant.** `LYMPHOMA_BAR_PER_DAY = 0.090` is defined
+independently in thirteen modules of `canine_onc.escape`. All thirteen agree today. The hazard is
+that the audits pin verdicts rather than constants, so a partial edit would surface as a genuine
+disagreement between routes rather than as the typo it would be. Report 109's module imports the
+value and a test pins the count at 13; consolidation into a single `cns_kinetics`-level definition
+is deferred. This supersedes report 108's narrower note about the triply-defined
+`BACKBONE_KILL_SWEEP`.

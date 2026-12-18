@@ -2824,3 +2824,64 @@ program's own backbone pairing.
 
 Also fixed: a degenerate case in report 107's `cns_nadir_cells` (`k_cns − k_sys` vanishes at access
 1.0, the very arm this report turns on), resolved by taking the limit.
+
+## Report 109 — L6's closure rests on one steroid, and that steroid is a P-gp substrate
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_glucocorticoid_access` — prices prednisolone's fractional CNS access, the
+quantity L6's named closing mechanism turns on, from a measured P-glycoprotein efflux ratio.
+
+### What moved
+
+| Before report 109 | After report 109 |
+|---|---|
+| L6 blocked on an **unpriceable** parameter (report 068 finding 4) | L6 blocked on **one number with a measured bracket** and a named adverse mechanism |
+| prednisolone CNS access = **0.400, ASSUMED**, no derivation | **0.2222–0.3333, TRANSFERRED** from a measured efflux ratio of 4.5 (PMID 22464980) |
+| report 108: nearest arm **11.2–13.5% short** | **0.3–4.6% short** inside the declared seeding range; 108's σ default was 100× its own sweep top |
+| `BACKBONE_KILL_SWEEP` defined 3× (report 108) | `LYMPHOMA_BAR_PER_DAY` defined **13×**; count pinned by test |
+
+### The decision
+
+- `sweep_measured_access` — the access bracket itself, static: **ROBUSTLY_CLOSED, 2002/2002** at
+  the mechanism's shorter censored canine horizon (1218 d, PMID 37756055). The route is not
+  blocked on whether the steroid reaches the compartment.
+- `sweep_induction_factor` — **the deciding sweep.** P-gp induction as a divisor on access over
+  [1.0, 2.0]: **PARAMETER_SENSITIVE, 1146/2002 (57.2%)**. Tolerance is 1.488 at the raw efflux
+  edge and 2.233 at the P-gp-attributable edge; the measured class range 1.6–2.0 straddles it.
+
+### Inventory of evidence used
+
+| PMID | DOI | What it supplies | Species / system |
+|---|---|---|---|
+| 22464980 | [10.1016/j.taap.2012.03.008](https://doi.org/10.1016/j.taap.2012.03.008) | prednisolone efflux ratio 4.5, congener table, non-P-gp floor ≤1.5, induction 1.6–2.0× | human, Caco-2 |
+| 19101657 | [10.1016/j.intimp.2008.11.007](https://doi.org/10.1016/j.intimp.2008.11.007) | P-gp function rising with cumulative prednisolone dose (r = 0.55 CD3⁺, 0.48 CD4⁺) | human, T lymphocytes |
+| 10537053 | — | acute dexamethasone activation of P-gp at brain endothelium, PKC-dependent, no expression change | rat, GPNT line |
+| 15359572 | [10.1023/b:pham.0000036911.49191.da](https://doi.org/10.1023/b:pham.0000036911.49191.da) | quantitative BBB P-gp kinetics (vinblastine Km 16 µM, Jmax ≈ 8 pmol/s/g) | mouse, in-situ perfusion |
+| 37756055 | — | the two censored canine observations of the L6 mechanism (1218 d, 2583 d) | **canine** |
+| 32064697 | — | the canine combination antagonism that rules out in-compartment summation | **canine** |
+
+All sourced via PubMed.
+
+### Explicitly refused
+
+- Banking the 2583-day result, at which the worst corner of the joint bracket closes. A
+  conjunction is evaluated against its weakest support; picking the longer of two observations
+  because it yields the wanted verdict is refusal-grade.
+- Reading `ARM_TABLE`'s 0.400 as the access. It lies outside the measured bracket, and a test
+  (`test_report_109_does_not_fit_the_parameter_to_the_verdict`) pins that neither sweep touches it.
+
+### Coupling recorded, not resolved
+
+L6's binding parameter is set by P-glycoprotein — **L1's mechanism** — and canine ABCB1 carries a
+null allele (ABCB1-1Δ), so the parameter is genotype-dependent. Third coupling the ten-cell
+ledger cannot express, after L4/L8 (report 104) and L5/L9 (report 100).
+
+### Still owed
+
+- A canine prednisolone CSF:plasma ratio, before and after a course, stratified by ABCB1 genotype.
+  One number; collapses the deciding sweep.
+- Report 068 finding 4 against `l6_pivot_bracket` — routed around, not discharged.
+- Consolidation of the thirteen definitions of `LYMPHOMA_BAR_PER_DAY`.
