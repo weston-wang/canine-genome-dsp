@@ -1904,3 +1904,29 @@ The 2,000-draw bisection gave 0.0774/day, **29% low** — the fifth resolution c
 The windowed intrathecal arm is now worth **exactly nothing** (identical to four decimals
 across a ten-fold rate range): it IS chemotherapy, and the binding state is chemo-resistant.
 That supersedes report 079's explanation, which held only before the modifiers.
+
+### Report 081 — the two CNS terms, and the end of the parameter line
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+| configuration (both report 080 modifiers active) | closing fraction |
+|---|---|
+| neither CNS term | 0.8475 |
+| baseline CNS burden ≤1e−6, seeding realistic | **0.8715** (saturates) |
+| ongoing seeding abolished, baseline ≤1e−3 | **0.9665** (saturates past ÷1000) |
+| both, 2,000 draws | 1.0000 — *false* |
+| **both, 20,000 draws × 3 seeds** | **19,997 / 19,995 / 19,997 → PARAMETER_SENSITIVE** |
+
+Prophylaxis addresses only `cns_seeding_per_day`; only cytoreduction touches
+`cns_seeding_fraction`. Neither alone suffices and nor does the conjunction. Sixth resolution
+catch. Progression 079 → 080 → 081: need 0.175/day → 0.110/day → 0.99985 closing but still
+sensitive, worst residual 2.4–4.6 cells in `CNS:chemo_resistant+adherent`.
+
+Reproduce with `canine_onc.escape.sweep_with_cns_terms` on `CNS_SWEEP_SEED = 21`; its defaults
+(fold 1.0, no cap) reproduce report 080's `sweep_with_modifiers` cell exactly, so the
+zero-intervention corner is the same calculation rather than a separate one.
+
+**The residual needs an arm, not a parameter.** The highest-value experiment identified: the
+fraction of canine multicentric lymphoma burden in the CNS at diagnosis (threshold ≤1e−6) —
+unperformed, not unmeasurable, since fluid flow cytometry with PARR is demonstrated in dogs
+(PMID 32128847).

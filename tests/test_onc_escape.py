@@ -8574,3 +8574,113 @@ def test_the_modifier_configuration_validates_its_inputs() -> None:
         ModifierConfiguration(antigen_reexpression_per_day=-0.1)
     with pytest.raises(ValueError, match="cannot reduce the off-rate"):
         ModifierConfiguration(mobilisation_fold=0.5)
+
+
+# --- report 081: the two CNS terms, and the end of the parameter line -------------
+
+
+def test_the_two_cns_terms_are_not_interchangeable() -> None:
+    """Prophylaxis addresses the seeding RATE; only cytoreduction touches the BASELINE share."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.reversible_antigen_loss import (
+        CNS_TERM_CEILINGS,
+        HEADLINE_MOBILISATION_FOLD,
+        HEADLINE_REEXPRESSION_PER_DAY,
+        ModifierConfiguration,
+        sweep_with_cns_terms,
+    )
+
+    cfg = ModifierConfiguration(
+        antigen_reexpression_per_day=HEADLINE_REEXPRESSION_PER_DAY,
+        mobilisation_fold=HEADLINE_MOBILISATION_FOLD,
+    )
+    # Defaults reproduce the no-CNS-intervention cell of report 080 exactly.
+    neither = sweep_with_cns_terms(EXTENDED_ARM_TABLE, cfg, draws=2000)
+    assert neither["closing_fraction"] == CNS_TERM_CEILINGS["neither CNS term"]
+    assert "CNS" in neither["worst_state"]
+    assert "chemo_resistant" in neither["worst_state"]
+
+    # Both terms together read unanimous at 2,000 draws -- the reading report 081 refutes.
+    both = sweep_with_cns_terms(
+        EXTENDED_ARM_TABLE, cfg, seeding_blockade_fold=1e9, baseline_cns_cap=1e-6, draws=2000
+    )
+    assert both["closing_fraction"] == CNS_TERM_CEILINGS["both CNS terms (2,000 draws)"]
+    assert both["verdict"] == "ROBUSTLY_CLOSED"
+
+
+def test_each_cns_term_alone_saturates_short_of_closure() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.reversible_antigen_loss import (
+        HEADLINE_MOBILISATION_FOLD,
+        HEADLINE_REEXPRESSION_PER_DAY,
+        ModifierConfiguration,
+        sweep_with_cns_terms,
+    )
+
+    cfg = ModifierConfiguration(
+        antigen_reexpression_per_day=HEADLINE_REEXPRESSION_PER_DAY,
+        mobilisation_fold=HEADLINE_MOBILISATION_FOLD,
+    )
+    # Baseline reduction alone: three orders of magnitude buy almost nothing, because
+    # ongoing seeding refills the compartment.
+    loose = sweep_with_cns_terms(
+        EXTENDED_ARM_TABLE, cfg, baseline_cns_cap=1e-3, draws=400
+    )["closing_fraction"]
+    tight = sweep_with_cns_terms(
+        EXTENDED_ARM_TABLE, cfg, baseline_cns_cap=1e-6, draws=400
+    )["closing_fraction"]
+    assert tight >= loose
+    assert tight - loose < 0.10
+    assert tight < 1.0
+
+    # Seeding blockade alone saturates too: a thousand-fold and a billion-fold are identical,
+    # because the compartment is already seeded at presentation.
+    thousand = sweep_with_cns_terms(
+        EXTENDED_ARM_TABLE, cfg, seeding_blockade_fold=1e3, draws=400
+    )["closing_fraction"]
+    billion = sweep_with_cns_terms(
+        EXTENDED_ARM_TABLE, cfg, seeding_blockade_fold=1e9, draws=400
+    )["closing_fraction"]
+    assert thousand == billion
+    assert billion < 1.0
+
+
+def test_the_cns_conjunction_is_not_unanimous_at_resolution() -> None:
+    """Sixth resolution catch: 2,000 draws read 2,000/2,000 and 20,000 do not."""
+    from canine_onc.escape.reversible_antigen_loss import (
+        CNS_CONJUNCTION_AT_RESOLUTION,
+        CNS_CONJUNCTION_DRAWS,
+        neither_cns_term_suffices_and_nor_do_both,
+    )
+
+    c = neither_cns_term_suffices_and_nor_do_both()
+    assert c["both_read_unanimous_at_two_thousand_draws"]
+    assert c["baseline_reduction_alone_saturates"]
+    assert c["seeding_blockade_alone_saturates"]
+    # Three independent seeds, none unanimous.
+    assert len(CNS_CONJUNCTION_AT_RESOLUTION) == 3
+    assert all(n < CNS_CONJUNCTION_DRAWS for n in CNS_CONJUNCTION_AT_RESOLUTION)
+    assert c["verdict_at_resolution"] == "PARAMETER_SENSITIVE"
+    assert c["best_closing_fraction_at_resolution"] > 0.999
+    assert "CNS" in c["surviving_state"]
+    assert "chemo_resistant" in c["surviving_state"]
+    # And the route is not promoted.
+    assert "OPEN" in c["ledger_effect"]
+    assert "ARM" in c["what_this_ends"]
+
+
+def test_the_cns_sweep_rejects_incoherent_interventions() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.reversible_antigen_loss import (
+        ModifierConfiguration,
+        sweep_with_cns_terms,
+    )
+
+    with pytest.raises(ValueError, match="cannot increase seeding"):
+        sweep_with_cns_terms(
+            EXTENDED_ARM_TABLE, ModifierConfiguration(), seeding_blockade_fold=0.5, draws=1
+        )
+    with pytest.raises(ValueError, match="non-negative"):
+        sweep_with_cns_terms(
+            EXTENDED_ARM_TABLE, ModifierConfiguration(), baseline_cns_cap=-1.0, draws=1
+        )

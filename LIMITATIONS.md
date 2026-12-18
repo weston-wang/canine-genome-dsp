@@ -1459,3 +1459,40 @@ killing in it.
   residual of 1.44 cells spread across states each below one cell counts as closed. That is
   pre-existing policy (report 039), flagged rather than changed, and it matters here because one
   of the three verifying seeds sits at exactly that total.
+
+## Report 081 — neither CNS term suffices, nor does the conjunction, and that ends the line
+
+Two distinct CNS quantities live in the flux model and are not interchangeable:
+`cns_seeding_per_day` (the rate the systemic compartment feeds the CNS during treatment, which
+is what prophylaxis addresses — VLA-4-dependent transmigration is natalizumab's mode of action)
+and `cns_seeding_fraction` (the share of the presenting burden already in the CNS at diagnosis,
+which only cytoreduction touches).
+
+- **Each alone saturates**, with both report 080 modifiers active: baseline burden capped at
+  1e−6 with realistic seeding gives **0.8715**; ongoing seeding abolished with baseline up to
+  1e−3 gives **0.9665**; neither gives 0.8475. The baseline-cap ladder is nearly flat across
+  three orders of magnitude (0.8475 → 0.8715 from 1e−3 to 1e−6) because seeding refills the
+  compartment, and beyond a ÷1000 seeding blockade further reduction buys literally zero.
+- **A correction to my own first reading.** The baseline burden initially read as decisive
+  because it was measured with ongoing seeding already abolished. Separating the terms shows
+  neither is decisive alone.
+- **The conjunction is not unanimous either.** Both CNS terms addressed, both modifiers active,
+  nine priced arms, everything else swept: 2,000 draws read 2,000/2,000, but 20,000 draws read
+  **19,997 / 19,995 / 19,997 on three independent seeds** — PARAMETER_SENSITIVE, worst residual
+  2.4–4.6 cells in `CNS:chemo_resistant+adherent`. Sixth resolution catch in this programme.
+- **This ends the parameter line.** Four favourable conditions — two with canine-grounded
+  candidate mechanisms, two with no candidate agent at all and which are properties of the
+  disease at presentation — still leave about 1.5 failures per 10,000 draws. The residual needs
+  an ARM (CNS-accessing, not defeated by chemo-resistance, at 0.110/day), not another
+  favourable parameter. All three CNS-accessing chemo-resistance-independent arms in the priced
+  table are already counted in the 0.99985.
+- **The ÷10⁹ blockade and 1e−6 cap are parameter manipulations, not arms.** No agent in any
+  species achieves them; they are included to show that even the limiting case fails, which is
+  stronger than any realistic intervention would support.
+- **What would settle the CNS term is an observable, not an abstraction:** the fraction of
+  canine multicentric lymphoma burden resident in the CNS at diagnosis, threshold ≤1e−6 in
+  conjunction with seeding blockade. No canine CSF burden quantitation exists, but fluid flow
+  cytometry with PARR is demonstrated feasible in dogs (PMID 32128847). This is an unperformed
+  measurement, not an unmeasurable one, and it is the highest-value experiment this programme
+  has identified.
+- **Ledger effect: none.** L4 stays OPEN.

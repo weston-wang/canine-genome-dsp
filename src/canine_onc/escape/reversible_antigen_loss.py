@@ -270,3 +270,168 @@ def what_the_modifiers_do_not_buy(arms: tuple[Arm, ...], *, draws: int = 400) ->
             "mobilisation in lymphoma rather than in normal CD34+ progenitors."
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# Report 081: the two CNS terms, and the end of the parameter line
+# ---------------------------------------------------------------------------
+
+#: Seed behind every 2,000-draw figure in reports 080 and 081, kept explicit so the ceilings
+#: below are reproducible rather than anecdotal.
+CNS_SWEEP_SEED: int = 21
+
+
+def sweep_with_cns_terms(
+    arms: tuple[Arm, ...],
+    configuration: ModifierConfiguration,
+    *,
+    seeding_blockade_fold: float = 1.0,
+    baseline_cns_cap: float | None = None,
+    draws: int = 2000,
+    seed: int = CNS_SWEEP_SEED,
+    days: float = 180.0,
+) -> dict:
+    """Sweep with the modifiers applied AND one or both CNS terms addressed.
+
+    Two distinct CNS quantities live in the flux model and are not interchangeable:
+
+    * ``cns_seeding_per_day`` -- the rate at which the systemic compartment feeds the CNS
+      *during* treatment. ``seeding_blockade_fold`` divides it. Mechanistically this is
+      VLA-4-dependent transmigration across the blood-brain barrier, which is natalizumab's
+      entire mode of action; no canine agent is priced for it, so the fold is a parameter
+      manipulation and large values are included to show that **even the limiting case
+      fails**, which is stronger than any realistic intervention would support.
+    * ``cns_seeding_fraction`` -- the share of the presenting burden **already in the CNS at
+      diagnosis**. ``baseline_cns_cap`` caps it. No prophylaxis touches this; only
+      cytoreduction does.
+
+    Defaults reproduce :func:`sweep_with_modifiers` exactly (fold 1.0, no cap).
+    """
+    if seeding_blockade_fold < 1.0:
+        raise ValueError("seeding_blockade_fold cannot increase seeding; pass >= 1.0")
+    if baseline_cns_cap is not None and baseline_cns_cap < 0.0:
+        raise ValueError("baseline_cns_cap must be non-negative")
+    rng = random.Random(seed)
+    closing = 0
+    worst_residual = 0.0
+    worst_state = ""
+    for _ in range(draws):
+        drawn = {
+            name: (
+                math.exp(rng.uniform(math.log(lo), math.log(hi)))
+                if scale == "log"
+                else rng.uniform(lo, hi)
+            )
+            for name, (lo, hi, scale) in FLUX_SWEEP_RANGES.items()
+        }
+        kwargs = {
+            k: v
+            for k, v in drawn.items()
+            if k not in {"resistant_fraction", "cns_seeding_fraction"}
+        }
+        kwargs["adherence_off_per_day"] *= configuration.mobilisation_fold
+        kwargs["cns_seeding_per_day"] /= seeding_blockade_fold
+        baseline = drawn["cns_seeding_fraction"]
+        if baseline_cns_cap is not None:
+            baseline = min(baseline, baseline_cns_cap)
+        rates = FluxRates(
+            antigen_reexpression_per_day=configuration.antigen_reexpression_per_day, **kwargs
+        )
+        result = simulate_with_flux(
+            arms,
+            rates,
+            days=days,
+            resistant_fraction=drawn["resistant_fraction"],
+            cns_seeding_fraction=baseline,
+        )
+        closing += int(result.closes)
+        if result.total_residual > worst_residual:
+            worst_residual = result.total_residual
+            worst_state = result.dominant_state
+    verdict = (
+        "ROBUSTLY_CLOSED"
+        if closing == draws
+        else "ROBUSTLY_OPEN"
+        if closing == 0
+        else "PARAMETER_SENSITIVE"
+    )
+    return {
+        "seeding_blockade_fold": seeding_blockade_fold,
+        "baseline_cns_cap": baseline_cns_cap,
+        "draws": draws,
+        "n_closing": closing,
+        "closing_fraction": closing / draws,
+        "verdict": verdict,
+        "worst_residual": worst_residual,
+        "worst_state": worst_state,
+    }
+
+
+#: Closing fraction at 2,000 draws with both modifiers active and ONE of the two CNS terms
+#: addressed. Neither alone suffices and each saturates: reducing the baseline CNS burden
+#: from 1e-3 to 1e-6 moves the fraction only 0.8475 -> 0.8715 because ongoing seeding refills
+#: the compartment, and abolishing ongoing seeding leaves 0.9665 because the compartment is
+#: already seeded at presentation.
+CNS_TERM_CEILINGS: dict[str, float] = {
+    "neither CNS term": 0.8475,
+    "baseline burden capped at 1e-6, seeding realistic": 0.8715,
+    "seeding abolished, baseline burden up to 1e-3": 0.9665,
+    "both CNS terms (2,000 draws)": 1.0000,
+}
+
+#: The same cell at 20,000 draws on three independent seeds: 19,997 / 19,995 / 19,997.
+#: The 2,000-draw unanimity above is FALSE. This is the sixth resolution catch in this
+#: programme, and it ends the parameter line: no combination of swept conditions closes L4.
+CNS_CONJUNCTION_AT_RESOLUTION: tuple[int, ...] = (19997, 19995, 19997)
+CNS_CONJUNCTION_DRAWS: int = 20000
+CNS_CONJUNCTION_WORST_RESIDUAL_CELLS: float = 4.606
+
+
+def neither_cns_term_suffices_and_nor_do_both() -> dict:
+    """The CNS compartment needs a conjunction, and even the conjunction is not unanimous.
+
+    Two distinct CNS quantities appear in this model and they are not interchangeable:
+    ``cns_seeding_per_day``, the rate at which the systemic compartment feeds the CNS during
+    treatment, and ``cns_seeding_fraction``, the share of the presenting burden already in the
+    CNS at diagnosis. Prophylaxis addresses only the first; cytoreduction only the second.
+
+    Each alone saturates. Together they read unanimous at 2,000 draws and are NOT unanimous
+    at 20,000 on any of three seeds. The residual that survives sits in
+    ``CNS:chemo_resistant+adherent``.
+    """
+    best = max(CNS_CONJUNCTION_AT_RESOLUTION) / CNS_CONJUNCTION_DRAWS
+    return {
+        "ceilings_at_two_thousand_draws": dict(CNS_TERM_CEILINGS),
+        "baseline_reduction_alone_saturates": (
+            CNS_TERM_CEILINGS["baseline burden capped at 1e-6, seeding realistic"] < 0.90
+        ),
+        "seeding_blockade_alone_saturates": (
+            CNS_TERM_CEILINGS["seeding abolished, baseline burden up to 1e-3"] < 1.0
+        ),
+        "both_read_unanimous_at_two_thousand_draws": (
+            CNS_TERM_CEILINGS["both CNS terms (2,000 draws)"] == 1.0
+        ),
+        "but_at_twenty_thousand_draws": CNS_CONJUNCTION_AT_RESOLUTION,
+        "best_closing_fraction_at_resolution": best,
+        "verdict_at_resolution": "PARAMETER_SENSITIVE",
+        "worst_residual_cells": CNS_CONJUNCTION_WORST_RESIDUAL_CELLS,
+        "surviving_state": "CNS:chemo_resistant+adherent",
+        "the_sixth_resolution_catch": (
+            "2,000 draws read 2,000/2,000 and 20,000 read 19,995-19,997/20,000 on each of "
+            "three seeds. A 2,000-draw bound on the failure rate is 3/2,000 = 0.0015 and the "
+            "true rate is about 1.5e-4, so 2,000 draws cannot see it."
+        ),
+        "what_this_ends": (
+            "the parameter line. Reports 080 and 081 bought two of report 079's four "
+            "necessary properties and addressed both CNS terms, and the program still fails "
+            "about 1.5 draws in 10,000. The residual needs an ARM -- CNS-accessing and not "
+            "defeated by chemo-resistance, at 0.110/day -- not another favourable parameter."
+        ),
+        "a_correction": (
+            "the baseline CNS burden first read as decisive because it was measured with "
+            "ongoing seeding already abolished. Separating the terms shows neither is "
+            "decisive alone: the baseline-cap ladder moves only 0.8475 to 0.8715 across three "
+            "orders of magnitude when seeding is left realistic."
+        ),
+        "ledger_effect": "none -- L4 stays OPEN",
+    }
