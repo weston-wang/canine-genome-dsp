@@ -1632,3 +1632,37 @@ narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.
   oncolytic transfers a measured intracranial rate across disease, and 1.00 for the tandem
   effector is a design claim about a trial-stage product, not a canine measurement.
 - **Ledger effect: none.** L6 stays PARTIAL with a narrower open site.
+
+## Report 085 — four routes priced against one agent
+
+- **L3, L6, L8 and L10 are decided against a single agent while the program prices nine.** The
+  decision functions evaluate `BACKBONE_KILL_SWEEP[1]` (0.270/day, verdinexor alone) for L6 and
+  L8, a single suppressor's 0.90 allowance for L3, and `plasticity_floor` at `s = 0` for L10 —
+  four of the eight Monte-Carlo routes. Single-agent pricing is conservative for a *closure*
+  claim, so nothing recorded was over-claimed; what it distorts is the **experiment**, setting
+  each route's named threshold against a program nobody would give.
+- **L3's per-agent target falls from 0.9500 to 0.7764, and remains unmeasured.** Two independent
+  NF-κB suppressors at the 0.90 the route already grants deliver 0.9900, clearing the worst
+  swept gain under both readings of `primary_frac`. The composition is multiplicative on
+  residual flux, which is optimistic: verdinexor and prednisolone converge on nuclear p65, so
+  the true figure is weaker than the product. `contingent_on` stays non-empty either way.
+- **L8's governing parameter is protection depth, not protected share.** Report 069's
+  compartment-resolved condition `π ≤ 1 − bar(1+G)/k` contains no adherent fraction, so CXCR4
+  mobilisation — which reduces the share — cannot move it, and an earlier reading of this route
+  that proposed mobilisation was wrong about the agent class. The nine-arm program cuts the
+  required depth reduction from 55.88% to 20.47% at report 082's 408-day closing horizon, but
+  `π = 0.99` is a pinned worst case with no canine measurement, and no reachable kill clears it
+  outright (that needs 9.90/day against a best priced 1.0651/day).
+- **L8's rate pivot is not sufficient for clearance.** At the margin-guarded pivot the shielded
+  stratum clears the bare bar by 0.0090/day and reaches one cell in 2,815 days — report 082's
+  duration constraint reappearing on a different route.
+- **L10 needs no third metabolic dependency; it needs the second one un-zeroed.** The whole
+  swept plasticity range closes at `s ≥ 0.142945`, and CB-839 is already priced in this program.
+  An earlier reading held that a third dependency was required and the platform supplied none;
+  that reading was wrong.
+- **L10 is the one route where better arithmetic widens the conflict with measured canine data.**
+  PMID 32064697 measured L-asparaginase added to rabacfosadine — this program's own backbone
+  pairing — at MPFS 63 d versus 108 d for rabacfosadine alone. A model that closes the route
+  more easily disagrees more loudly with the only canine clinical measurement the route has.
+- **No status moved.** Lymphoma stands at 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE. The
+  corrections land in thresholds, not in statuses.

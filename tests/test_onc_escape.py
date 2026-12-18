@@ -8988,3 +8988,190 @@ def test_the_l6_route_verdict_is_unchanged_by_this_report() -> None:
     from canine_onc.escape.lymphoma_closure_program import _decide_l6
 
     assert _decide_l6().status == "PARTIAL"
+
+
+# --------------------------------------------------------------------------------------
+# Report 085: four routes priced against one agent while the program prices nine.
+# --------------------------------------------------------------------------------------
+
+
+def test_suppression_composes_on_residual_flux() -> None:
+    from canine_onc.escape.single_agent_pricing import (
+        composed_suppression,
+        per_agent_suppression,
+    )
+
+    assert composed_suppression(0.90, 1) == pytest.approx(0.90)
+    assert composed_suppression(0.90, 2) == pytest.approx(0.99)
+    assert composed_suppression(0.90, 3) == pytest.approx(0.999)
+    # per_agent_suppression inverts it exactly.
+    for agents in (1, 2, 3, 5):
+        target = 0.95
+        each = per_agent_suppression(target, agents)
+        assert composed_suppression(each, agents) == pytest.approx(target)
+
+
+def test_suppression_composition_rejects_impossible_arguments() -> None:
+    from canine_onc.escape.single_agent_pricing import (
+        composed_suppression,
+        per_agent_suppression,
+    )
+
+    with pytest.raises(ValueError, match="fraction in"):
+        composed_suppression(1.5, 2)
+    with pytest.raises(ValueError, match="at least one suppressor"):
+        composed_suppression(0.5, 0)
+    with pytest.raises(ValueError, match="fraction in"):
+        per_agent_suppression(1.0, 2)
+    with pytest.raises(ValueError, match="at least one suppressor"):
+        per_agent_suppression(0.5, 0)
+
+
+def test_two_nfkb_suppressors_clear_the_worst_swept_gain() -> None:
+    """L3's own 0.90 allowance, granted twice, clears a requirement one agent misses."""
+    from canine_onc.escape.single_agent_pricing import l3_per_agent_suppression
+
+    clonal = l3_per_agent_suppression(primary_fraction=1.0, comp_gain=10.0, agents=2)
+    # One agent at the granted allowance does NOT reach the clonal requirement.
+    assert clonal["single_agent_requirement"] == pytest.approx(0.95)
+    assert clonal["single_agent_requirement"] > 0.90
+    # Two do, and the per-agent target falls well below the allowance.
+    assert clonal["delivered_at_the_granted_allowance"] == pytest.approx(0.99)
+    assert clonal["clears"] is True
+    assert clonal["per_agent_requirement"] == pytest.approx(0.7764, abs=1e-4)
+    # The prevalence reading is the easier of the two, as report 065 implies.
+    prevalence = l3_per_agent_suppression(primary_fraction=0.581, comp_gain=10.0, agents=2)
+    assert prevalence["single_agent_requirement"] < clonal["single_agent_requirement"]
+    assert prevalence["per_agent_requirement"] == pytest.approx(0.7167, abs=1e-4)
+
+
+def test_l8_protection_ceiling_does_not_involve_the_adherent_fraction() -> None:
+    """Report 069's compartment-resolved condition is a statement about depth, not share."""
+    from canine_onc.escape.escape_flux import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.lymphoma_closure_program import MARGIN_GUARD
+    from canine_onc.escape.single_agent_pricing import l8_protection_ceiling
+
+    rate = l8_protection_ceiling(0.270)
+    assert rate["condition"].startswith("margin-guarded")
+    assert rate["protection_ceiling"] == pytest.approx(
+        1.0 - LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD) / 0.270
+    )
+    assert rate["protection_ceiling"] == pytest.approx(0.6333, abs=1e-4)
+    # A kill merely at the bar has no margin to shield, so no depth is tolerable.
+    floor = l8_protection_ceiling(LYMPHOMA_BAR_PER_DAY)
+    assert floor["reachable"] is False
+    assert floor["blockade_against_pinned_protection"] is None
+
+
+def test_l8_combination_cuts_the_required_niche_disruption_threefold() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.escape_flux import state_kill_per_day
+    from canine_onc.escape.single_agent_pricing import l8_protection_ceiling
+
+    naive = {
+        "chemo_resistant": False, "antigen_negative": False, "quiescent": False,
+        "adherent": False, "plastic": False,
+    }
+    combination = state_kill_per_day(
+        EXTENDED_ARM_TABLE, naive, in_cns=False, momp_retention=0.50
+    )
+    single = l8_protection_ceiling(0.270, horizon_days=408.0)
+    nine = l8_protection_ceiling(combination, horizon_days=408.0)
+    assert single["blockade_against_pinned_protection"] == pytest.approx(0.5588, abs=1e-4)
+    assert nine["blockade_against_pinned_protection"] == pytest.approx(0.2047, abs=1e-4)
+    # The combination demands strictly less of the niche disruptor, by about threefold.
+    ratio = (
+        single["blockade_against_pinned_protection"]
+        / nine["blockade_against_pinned_protection"]
+    )
+    assert 2.5 < ratio < 3.0
+    # And no reachable kill clears the pinned 0.99 outright.
+    assert l8_protection_ceiling(combination)["protection_ceiling"] < 0.99
+
+
+def test_l8_horizon_condition_is_stricter_than_the_rate_condition() -> None:
+    """Report 082's duration constraint applies here too: the pivot is not sufficient."""
+    from canine_onc.escape.single_agent_pricing import l8_protection_ceiling
+
+    rate_only = l8_protection_ceiling(0.7153032633935281)
+    in_408 = l8_protection_ceiling(0.7153032633935281, horizon_days=408.0)
+    in_180 = l8_protection_ceiling(0.7153032633935281, horizon_days=180.0)
+    assert rate_only["protection_ceiling"] > in_408["protection_ceiling"]
+    assert in_408["protection_ceiling"] > in_180["protection_ceiling"]
+    assert in_180["protection_ceiling"] == pytest.approx(0.6775, abs=1e-4)
+
+
+def test_l8_protection_ceiling_rejects_impossible_arguments() -> None:
+    from canine_onc.escape.single_agent_pricing import l8_protection_ceiling
+
+    with pytest.raises(ValueError, match="kill rate must be positive"):
+        l8_protection_ceiling(0.0)
+    with pytest.raises(ValueError, match="positive number of days"):
+        l8_protection_ceiling(0.270, horizon_days=0.0)
+
+
+def test_l10_closes_once_the_second_agent_is_allowed_to_act() -> None:
+    """plasticity_floor is defined at s = 0; the route's own mechanism names two agents."""
+    from canine_onc.escape.single_agent_pricing import (
+        L10_COMPENSATORY_CONSTANT,
+        l10_compensatory_requirement,
+    )
+
+    worst = l10_compensatory_requirement(plasticity=0.99)
+    assert worst["closes_at_s_zero"] is False
+    assert worst["min_compensatory_inhibition"] == pytest.approx(0.142945, abs=1e-6)
+    # At that inhibition growth sits exactly on the guarded target.
+    assert worst["growth_at_that_inhibition_per_day"] == pytest.approx(
+        worst["guarded_target_per_day"]
+    )
+    # The closed form s >= 1 - C/phi reproduces it, and C is the sweep's own threshold.
+    assert worst["min_compensatory_inhibition"] == pytest.approx(
+        1.0 - L10_COMPENSATORY_CONSTANT / 0.99, abs=1e-5
+    )
+    # Below the threshold no second agent is needed at all.
+    easy = l10_compensatory_requirement(plasticity=0.60)
+    assert easy["closes_at_s_zero"] is True
+    assert easy["min_compensatory_inhibition"] == pytest.approx(0.0)
+
+
+def test_l10_compensatory_requirement_rejects_impossible_plasticity() -> None:
+    from canine_onc.escape.single_agent_pricing import l10_compensatory_requirement
+
+    with pytest.raises(ValueError, match="fraction in"):
+        l10_compensatory_requirement(plasticity=0.0)
+    with pytest.raises(ValueError, match="fraction in"):
+        l10_compensatory_requirement(plasticity=1.5)
+
+
+def test_the_substitution_spans_four_of_the_eight_monte_carlo_routes() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.single_agent_pricing import (
+        SINGLE_AGENT_PRICED_ROUTES,
+        the_same_substitution_decides_four_routes,
+    )
+
+    inventory = the_same_substitution_decides_four_routes(EXTENDED_ARM_TABLE)
+    assert inventory["routes_affected"] == 4
+    assert set(SINGLE_AGENT_PRICED_ROUTES) == {"L3", "L6", "L8", "L10"}
+    assert inventory["single_agent_kill_per_day"] == pytest.approx(0.270)
+    assert inventory["fold"] == pytest.approx(2.6493, abs=1e-4)
+    # With no arms the fold is undefined rather than fabricated.
+    assert the_same_substitution_decides_four_routes()["fold"] is None
+
+
+def test_correcting_the_arithmetic_promotes_nothing() -> None:
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+    from canine_onc.escape.single_agent_pricing import what_the_combination_does_not_buy
+
+    reasons = what_the_combination_does_not_buy()
+    assert reasons["ledger_effect"] == "none; 3 CLOSED / 6 PARTIAL / 1 OPEN is unchanged"
+    for route in ("L3", "L6", "L8", "L10"):
+        assert len(reasons[route]) > 80
+    # L10's reason must name the measured canine negative it conflicts with.
+    assert "32064697" in reasons["L10"]
+    # And the ledger itself is unmoved.
+    statuses = {d.route: d.status for d in decide_all_routes()}
+    assert statuses["L3"] == ClosureStatus.PARTIAL.name
+    assert statuses["L8"] == ClosureStatus.PARTIAL.name
+    assert statuses["L10"] == ClosureStatus.PARTIAL.name
+    assert statuses["L4"] == ClosureStatus.OPEN.name

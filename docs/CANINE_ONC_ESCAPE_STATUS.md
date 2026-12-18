@@ -1996,3 +1996,33 @@ PARTIAL because arithmetic was never its reason: n=2 censored case reports, real
 data (PMIDs 41495378, 10499719), and the φ-independent rate is carried by exactly report 082's
 four unsustainable carrier arms. **The open site moves** from the barrier to the population
 evidence and arm deliverability — the same residual report 082 reached independently.
+
+## Report 085 — single-agent pricing across four routes (2026-12-18)
+
+`canine_onc.escape.single_agent_pricing` inventories a substitution that decides **four of the
+eight Monte-Carlo lymphoma routes**: the decision function prices one agent, or pins a second
+agent's effect to zero, while the route's own `mechanism` text describes a combination.
+
+| Route | Substitution | Combination result |
+|---|---|---|
+| L3 | one suppressor's 0.90 allowance | per-agent target 0.9500 → **0.7764** at n=2 |
+| L6 | `BACKBONE_KILL_SWEEP[1]` (report 084) | barrier settled; open site moved to evidence |
+| L8 | `BACKBONE_KILL_SWEEP[1]` | depth reduction 55.88% → **20.47%** at 408 d |
+| L10 | `plasticity_floor` at `s = 0` | whole range closes at **s ≥ 0.142945** |
+
+Designed-program kill: 0.270/day priced as a single agent versus 0.7153/day summed
+(`momp_retention = 0.50`), a fold of **2.6493**.
+
+Two corrections are inventoried against earlier readings of these routes. CXCR4 mobilisation
+(report 079) was proposed for L8 and is the wrong agent class: report 069's compartment-resolved
+condition `π ≤ 1 − bar(1+G)/k` has no adherent fraction in it, so share-reducing agents cannot
+move the decision and depth-reducing ones (integrin/VLA-4, β1-integrin signalling) must. And L10
+was read as requiring a third metabolic dependency the platform does not supply; it requires the
+second one, CB-839, already priced at 0.1200/day, un-zeroed.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE. Single-agent pricing is conservative for a closure claim, so no recorded
+status was over-claimed by it; the correction lands on each route's named experiment, whose
+threshold was set against a program nobody would give. L10 is the exception worth flagging: its
+corrected arithmetic widens, rather than narrows, the disagreement with PMID 32064697's measured
+canine negative on this program's own backbone pairing.
