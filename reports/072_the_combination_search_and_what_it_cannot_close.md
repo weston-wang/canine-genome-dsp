@@ -1,5 +1,16 @@
 # 072 — The exhaustive combination search, and the one thing it cannot close
 
+> **CORRECTED by report 073.** Two errors. (1) The joint Monte Carlo below omitted
+> `mu_antigen`, pinning it at the 3e-7 default; at that value the dual-antigen-loss
+> founder frequency puts the double-escape state below one cell, so it was never
+> instantiated. Sweeping it over (1e-7, 1e-6), as `program_simulation`'s own ensembles
+> do, raises the worst residual from ~4.9e3 to ~1.0e6 cells. (2) The headline claim that
+> the residual is a CNS delivery problem holds **only at the default mutation rate**;
+> under the fuller sweep the dominant residual is systemic
+> `chemo_resistant+antigen_negative`, not CNS. The delivered-rate pivot in §4 and the
+> oncolytic retention pivot in §5 are unaffected — both are default-parameter results
+> and are reproduced by tests — but they are not the program's binding constraint.
+
 **Status:** computationally_predicted. No route status changes. The ledger stands at
 3 CLOSED / 6 PARTIAL / 1 OPEN → **NOT DURABLE**.
 
@@ -181,6 +192,12 @@ Specific gaps that keep this a hypothesis:
   the antibody, the tandem effector, radiation), so their true rates can only be lower.
 
 ## 9. What the program gains
+
+> Superseded in part by report 073: the binding constraint is the antigen-loss
+> conjunction, not the CNS compartment. The ratio below remains the right measurement for
+> the CNS residual at default parameters, but it is no longer the most consequential
+> number — see report 073 §3.
+
 
 A falsifiable target one in-vitro ratio wide. **Measure the oncolytic's adhesion-versus-
 suspension cytotoxicity ratio on canine B-lymphoma cells.** Above 0.8185 the designed

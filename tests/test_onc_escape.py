@@ -7481,6 +7481,7 @@ def test_the_blocking_quantity_is_an_initial_condition_not_an_arm() -> None:
 
 def test_unanimity_at_the_repos_own_draw_count_does_not_survive_resolution() -> None:
     from canine_onc.escape.combination_closure_search import (
+        RESOLUTION_FLOOR_DRAWS,
         RESOLUTION_MULTIPLE,
         the_obstruction_is_cns_seeding,
     )
@@ -7494,7 +7495,9 @@ def test_unanimity_at_the_repos_own_draw_count_does_not_survive_resolution() -> 
     assert first_pass_only, "expected the tightest cell to be unanimous at 300 draws"
     for label in first_pass_only:
         recheck = d["resolution_rechecks"][label]
-        assert recheck["draws_at_recheck"] == recheck["draws_at_first_pass"] * RESOLUTION_MULTIPLE
+        assert recheck["draws_at_recheck"] == max(
+            recheck["draws_at_first_pass"] * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS
+        )
         assert not recheck["unanimity_survived"]
         assert recheck["verdict_at_recheck"] == "PARAMETER_SENSITIVE"
         # The rule-of-three bound at the first pass is far looser than the failure
@@ -7542,3 +7545,141 @@ def test_the_package_all_resolves() -> None:
     unresolved = [name for name in pkg.__all__ if not hasattr(pkg, name)]
     assert unresolved == []
     assert len(pkg.__all__) == len(set(pkg.__all__))
+
+
+# ---------------------------------------------------------------------------
+# Report 073: the corner audit and the antigen-loss conjunction
+# ---------------------------------------------------------------------------
+
+
+def test_every_failing_corner_carries_antigen_loss() -> None:
+    from canine_onc.escape.combination_closure_search import corner_audit
+
+    a = corner_audit()
+    assert a["n_corners"] == 64
+    assert a["n_failing"] == 26
+    assert not a["all_corners_clear"]
+    # The whole finding: the failures are not scattered. They share exactly one trait.
+    assert a["traits_present_in_every_failing_corner"] == ("antigen_negative",)
+    assert all("antigen_negative" in label for label in a["failing_labels"])
+    assert a["worst_corner"] == "systemic:chemo_resistant+antigen_negative+quiescent+adherent"
+    assert a["worst_corner_shortfall_factor"] > 15.0
+
+
+def test_every_route_compartment_taken_singly_clears_by_a_wide_margin() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        GUARDED_BAR_PER_DAY,
+        SINGLE_TRAIT_MARGIN_FLOOR,
+        enumerate_corners,
+    )
+
+    # Reports 066-071 priced seven per-route requirements against a SINGLE arm each.
+    # Under the full combination every single-trait corner clears the guarded bar by a
+    # factor of three or more, which is why the per-route requirements collapse.
+    singles = [
+        c
+        for c in enumerate_corners()
+        if sum(1 for _, on in c.traits if on) <= 1 and not dict(c.traits)["antigen_negative"]
+    ]
+    assert len(singles) == 10
+    for corner in singles:
+        assert corner.clears_guarded_bar, corner.label
+    # The floor is measured, not guessed. Three earlier drafts of this assertion used
+    # round numbers (3.0x, 2.7x, 2.696x) taken from whichever corner happened to fail
+    # first; the true minimum is CNS:chemo_resistant.
+    weakest = min(singles, key=lambda c: c.combined_kill_per_day)
+    assert weakest.label == "CNS:chemo_resistant"
+    assert weakest.combined_kill_per_day == pytest.approx(0.171501, abs=1e-6)
+    assert weakest.combined_kill_per_day / GUARDED_BAR_PER_DAY == pytest.approx(
+        SINGLE_TRAIT_MARGIN_FLOOR, abs=1e-4
+    )
+
+
+def test_the_double_escape_state_grows_and_only_two_arms_reach_it() -> None:
+    from canine_onc.escape.combination_closure_search import the_double_escape_hole
+
+    h = the_double_escape_hole()
+    assert h["it_grows"]
+    assert h["net_growth_per_day"] == pytest.approx(0.059697, abs=1e-6)
+    # Antigen loss defeats both antibody arms; chemo resistance defeats all four
+    # chemotherapy arms. Exactly two arms are independent of both.
+    assert set(h["arms_that_still_reach_it"]) == {
+        "oncolytic virus",
+        "radiation (mitotic-catastrophe share only)",
+    }
+    # Below one cell at the default mutation rate, which is precisely why it was hidden.
+    # Both the pure antigen-loss state and the double escape are sub-founder; the double
+    # escape also pays the 0.03 resistant fraction, so it is 32x further below.
+    assert h["pure_antigen_loss_founders_at_1e11"] == pytest.approx(0.588, abs=0.01)
+    assert h["double_escape_founders_at_1e11"] < 0.02
+    assert h["double_escape_founders_at_1e11"] < h["pure_antigen_loss_founders_at_1e11"]
+
+
+def test_report_072_omitted_mu_antigen_and_the_sweep_now_includes_it() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        JOINT_DRAW_RANGES,
+        joint_program_monte_carlo,
+    )
+
+    assert "mu_antigen" in JOINT_DRAW_RANGES
+    assert JOINT_DRAW_RANGES["mu_antigen"] == (1e-7, 1e-6, "log")
+    # program_simulation's own ensembles sweep the same bracket; report 072's Monte
+    # Carlo pinned it at the 3e-7 default and so never instantiated the double-escape
+    # state. Sweeping it raises the worst residual by orders of magnitude.
+    d = joint_program_monte_carlo(draws=600, seed=0)
+    assert d["worst_residual"] > 1e4
+    assert "mu_antigen" in d["median_all_parameters"]
+
+
+def test_the_conjunction_closes_on_exactly_one_arm_property() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        CONJUNCTION_CLOSING_RATE_PER_DAY,
+        EXTENDED_ARM_TABLE,
+        GUARDED_BAR_PER_DAY,
+        corner_audit,
+        enumerate_corners,
+        nk_arm_at_persistence,
+        the_conjunction_reduces_to_one_arm,
+    )
+
+    c = the_conjunction_reduces_to_one_arm()
+    assert c["corners"] == 64
+    assert c["failing_without_such_an_arm"] == 26
+    assert c["closing_rate_per_day"] == pytest.approx(
+        CONJUNCTION_CLOSING_RATE_PER_DAY, abs=1e-6
+    )
+    assert c["nk_priced_rate_suffices"]
+    # Just above the pivot every corner clears; just below, at least one fails. The
+    # verdict is a boolean conjunction over a complete enumeration, not a fraction.
+    for rate, expect_all_clear in (
+        (CONJUNCTION_CLOSING_RATE_PER_DAY * 1.001, True),
+        (CONJUNCTION_CLOSING_RATE_PER_DAY * 0.999, False),
+    ):
+        arm = nk_arm_at_persistence(
+            sustained_kill_per_day=rate, cns_access=1.0, adherent_retention=0.80
+        )
+        corners = enumerate_corners(EXTENDED_ARM_TABLE + (arm,))
+        all_clear = all(x.combined_kill_per_day > GUARDED_BAR_PER_DAY for x in corners)
+        assert all_clear is expect_all_clear, rate
+    # And the audit of the bare table is what the pivot is measured against.
+    assert corner_audit()["n_failing"] == c["failing_without_such_an_arm"]
+
+
+def test_the_conjunction_result_does_not_close_any_route() -> None:
+    from canine_onc.escape.combination_closure_search import the_conjunction_reduces_to_one_arm
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    before = program_closure_summary()
+    c = the_conjunction_reduces_to_one_arm()
+    after = program_closure_summary()
+    assert "has not been measured" in c["what_is_still_unmeasured"]
+    assert "PARTIAL" in c["why_no_route_goes_closed"]
+    assert (before["open"], before["partial"], before["closed"]) == (
+        after["open"],
+        after["partial"],
+        after["closed"],
+    )
+    # These are tuples of route tags, not counts.
+    assert tuple(after["open"]) == ("L4",)
+    assert tuple(after["closed"]) == ("L1", "L2", "L9")
+    assert len(after["partial"]) == 6

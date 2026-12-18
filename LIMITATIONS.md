@@ -1162,3 +1162,51 @@ Limits of that result:
   meeting the closure bar. The oncolytic rate is a cross-disease transfer (canine
   high-grade glioma, PMID 36600663), its retentions are swept rather than measured, and
   five arms in any near-eradicating subset rest on ceilings.
+
+## Report 073 — the corner audit corrects report 072 and relocates the binding constraint
+
+Two errors in report 072, both corrected in place:
+
+1. **`mu_antigen` was never swept.** `JOINT_DRAW_RANGES` omitted it, pinning it at the
+   3e-7 default, where the dual-antigen-loss founder frequency puts the pure antigen-loss
+   state at 0.588 of a cell and the double-escape state at 0.018 — both below
+   `program_simulation`'s "a fractional cell is not a cell" cutoff, so neither was
+   instantiated. `program_simulation`'s own ensembles sweep it over (1e-7, 1e-6). With it
+   swept, the worst residual over the joint space rises from ~4.9e3 to ~1.0e6 cells.
+2. **The CNS headline was conditional.** "The residual is a CNS delivery problem" holds
+   only at the default mutation rate. Under the fuller sweep the dominant residual is
+   `systemic:chemo_resistant+antigen_negative`, not CNS. Report 072's two pivots are
+   unaffected (both are default-parameter results, reproduced by tests) but neither is
+   the program's binding constraint.
+
+What the corner audit establishes, and its limits:
+
+- **Every route taken singly is closed by the combination**, by 1.73× to 7.23× over the
+  guarded bar. The floor is `CNS:chemo_resistant` at 0.171501/day, measured and pinned as
+  `SINGLE_TRAIT_MARGIN_FLOOR`. Three earlier drafts of that figure (3.0×, 2.7×, 2.696×)
+  were wrong — the first computed against the bare bar on systemic corners only, the
+  others guessed from a failing assertion instead of measuring.
+- **26 of 64 corners fail, and all 26 carry `antigen_negative`.** Only two of the nine
+  arms are independent of both antigen loss and drug resistance, summing to 0.030303/day
+  against a 0.090/day bar. The conjunction that breaks involves **L2, a route the ledger
+  calls CLOSED** — which is why invariant 7 insists durability is a conjunction and never
+  a per-route tally.
+- **The seven per-route requirements collapse into one**: an arm that is both
+  antigen-independent and resistance-independent at ≥ 0.115967/day lifts every corner
+  above the guarded bar. The oncolytic has the right independences but is short by 4.55×.
+- **That rate is unmeasured**, so no route goes CLOSED. Canine NK sustained kill at a
+  realistic dosing interval has never been measured; reports 062–063 priced the arm
+  parametrically for that reason.
+- **The audit reads delivered kill, not clearance time.** It tests whether a state shrinks,
+  not how fast. Bliss independence is assumed throughout; antagonism would raise the pivot.
+- **Antigen loss is modelled as dual-antigen loss** because the program carries two
+  antibody arms against different targets. A single-antigen program would found that state
+  about 3 × 10⁴ times more often, and the hole would be correspondingly worse.
+
+- **Report 072's 10x resolution re-check was not enough either.** With `mu_antigen` swept,
+  the tightest conditioned cell is unanimous at 300 draws and again at the 3,000-draw
+  re-check a 10x multiple gives, failing only at 20,000. A multiple of a too-small sample
+  is still too small, so the re-check now runs at
+  `max(draws * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS)` with the floor at 20,000 --
+  the count at which the failure was observed. `escape.robustness` still applies neither
+  the multiple nor the floor.

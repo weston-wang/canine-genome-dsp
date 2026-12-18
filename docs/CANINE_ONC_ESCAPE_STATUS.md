@@ -1672,3 +1672,49 @@ default parameters; below it the CNS adherent state persists.
 
 Also fixed here: six names were in `canine_onc.escape.__all__` without being imported, so
 `from canine_onc.escape import *` raised. Pre-existing at HEAD; pinned by a test.
+
+### Report 073 — corner audit over the complete escape space
+
+**Module:** `canine_onc.escape.combination_closure_search` (extended). **Ledger effect: none.**
+3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT DURABLE.
+
+Report 072 enumerated arm *subsets*; this enumerates the *escape space* — 2⁵ traits × 2
+compartments = 64 corners — and tests the combination's delivered kill at each against the
+guarded bar (0.099/day).
+
+| finding | value |
+|---|---|
+| corners enumerated | 64 |
+| corners below the guarded bar | **26** |
+| trait shared by all 26 | **`antigen_negative`** (only one) |
+| worst corner | `systemic:chemo_resistant+antigen_negative+quiescent+adherent`, 0.006227/day, short 15.9× |
+| single-trait margin floor | `CNS:chemo_resistant`, 0.171501/day = 1.7323× guarded bar |
+| single-trait margin ceiling | `systemic:wildtype`, 0.715303/day = 7.2253× |
+| arms independent of both antigen loss and resistance | 2 of 9 (oncolytic, radiation mitotic share) |
+| their combined kill on the double escape | 0.030303/day vs 0.090/day bar → grows at +0.059697/day |
+| rate that lifts **every** corner | **0.115967/day** for one antigen- and resistance-independent arm |
+| NK at its priced 0.141/day | suffices; worst corner then 0.119027/day |
+| oncolytic (right independences, measured rate) | short by **4.55×** |
+
+Two things this settles:
+
+1. **Every route taken singly is closed by the combination** (1.73×–7.23× margin). The
+   seven requirements reports 066–071 priced separately against single arms — L3 bypass,
+   L4 NK persistence, L5 quiescent ratio, L6 half-life, L7 retained sensitivity, L8 niche
+   protection, L10 co-inhibition — are each satisfied once the arms act together. Priced
+   per-arm they looked like seven problems; they are one.
+2. **The conjunction breaks on a pair that includes a CLOSED route.** Antigen loss is L2,
+   graded CLOSED. The combination holds at every single-trait corner and fails at 26
+   corners that all carry it. This is the concrete case for invariant 7's insistence that
+   durability is a conjunction, never a per-route tally.
+
+Corrects report 072: `JOINT_DRAW_RANGES` had omitted `mu_antigen`, pinning it at 3e-7
+where dual-antigen loss founds below one cell, so the double-escape state was never
+instantiated; and report 072's "the residual is a CNS delivery problem" holds only at
+default parameters. Both corrected in place; report 072's two pivots stand but are not the
+binding constraint.
+
+Second resolution finding: report 072's 10x re-check of a unanimous Monte Carlo cell is
+itself insufficient. With `mu_antigen` swept the tightest cell is unanimous at 300 draws
+and again at 3,000 (the 10x re-check), failing only at 20,000. The re-check now runs at
+`max(draws * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS = 20_000)`.

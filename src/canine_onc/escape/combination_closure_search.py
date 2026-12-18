@@ -60,34 +60,46 @@ import random
 import statistics
 from collections.abc import Callable
 from dataclasses import dataclass, replace
+from itertools import product
 
 from canine_onc.escape.antigen_independent_stack import ONCOLYTIC_MEASURED_KILL_PER_DAY
 from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
 from canine_onc.escape.program_simulation import (
     ARM_TABLE,
+    TRAITS,
     Arm,
     ProgramArmSet,
     simulate_program,
+    state_kill_per_day,
 )
 
 __all__ = [
+    "CONJUNCTION_CLOSING_RATE_PER_DAY",
     "DELIVERED_RATE_PIVOT_PER_DAY",
     "EXTENDED_ARM_TABLE",
+    "GUARDED_BAR_PER_DAY",
     "JOINT_DRAW_RANGES",
     "MOMP_DEPENDENCE_PENALTY",
     "NEW_ARMS",
     "ONCOLYTIC_ADHERENT_RETENTION_PIVOT",
     "RADIATION_MITOTIC_SHARE",
+    "RESOLUTION_FLOOR_DRAWS",
     "RESOLUTION_MULTIPLE",
+    "SINGLE_TRAIT_MARGIN_FLOOR",
+    "Corner",
     "JointProgramDraw",
     "SubsetOutcome",
     "combination_search_verdict",
+    "corner_audit",
     "delivered_rate_pivot",
+    "enumerate_corners",
     "exhaustive_subset_search",
     "joint_program_monte_carlo",
     "minimal_eradicating_subsets",
     "nk_arm_at_persistence",
     "sweep_oncolytic_unknown_traits",
+    "the_conjunction_reduces_to_one_arm",
+    "the_double_escape_hole",
     "the_measured_arm_can_supply_it_alone",
     "the_obstruction_is_cns_seeding",
     "the_pivot_is_a_compartment_rate_not_an_arm",
@@ -422,6 +434,12 @@ MOMP_DEPENDENCE_PENALTY: float = 2.0
 #: 3/n (rule of three), and the tightest cell here fails about 1 draw in 4000.
 RESOLUTION_MULTIPLE: int = 10
 
+#: An absolute floor on the re-check, because a multiple alone is not enough: a cell that
+#: fails about 1 draw in 5000 returns unanimity at 300 draws AND at the 3000-draw re-check
+#: a 10x multiple gives. The failure is first seen at 20000, so that is the floor. Chosen
+#: from the observed failure rate, not picked as a round number.
+RESOLUTION_FLOOR_DRAWS: int = 20_000
+
 #: Adherent retention the already-MEASURED oncolytic would need for the nine-arm
 #: program to eradicate with **no new agent at all** (the simulator assumes 0.50).
 ONCOLYTIC_ADHERENT_RETENTION_PIVOT: float = 0.8185024564319759
@@ -637,6 +655,11 @@ JOINT_DRAW_RANGES: dict[str, tuple[float, float, str]] = {
     "adherent_fraction": (0.05, 0.60, "linear"),
     "plastic_fraction": (0.05, 0.80, "linear"),
     "cns_seeding_fraction": (1e-6, 1e-3, "log"),
+    # Added after the first pass of report 072 omitted it. program_simulation's own
+    # ensemble functions sweep this over (1e-7, 1e-6); the report-072 Monte Carlo pinned
+    # it at the 3e-7 default, which held the dual-antigen-loss founder below one cell and
+    # so hid the systemic double-escape state entirely. See the_double_escape_hole.
+    "mu_antigen": (1e-7, 1e-6, "log"),
 }
 
 
@@ -689,6 +712,7 @@ def _draw_one(
         adherent_fraction=drawn["adherent_fraction"],
         plastic_fraction=drawn["plastic_fraction"],
         cns_seeding_fraction=drawn["cns_seeding_fraction"],
+        mu_antigen=drawn["mu_antigen"],
     )
     return JointProgramDraw(
         parameters=tuple(sorted(drawn.items())),
@@ -799,9 +823,10 @@ def the_obstruction_is_cns_seeding(*, draws: int = 2000, seed: int = 3) -> dict:
         if cell["verdict"] != "ROBUSTLY_CLOSED":
             continue
         overrides = cell_overrides[label]
+        recheck_draws = max(draws * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS)
         recheck = joint_program_monte_carlo(
             nk_kill_per_day=0.141,
-            draws=draws * RESOLUTION_MULTIPLE,
+            draws=recheck_draws,
             seed=seed + 100,
             overrides=overrides,
         )
@@ -838,7 +863,10 @@ def the_obstruction_is_cns_seeding(*, draws: int = 2000, seed: int = 3) -> dict:
             "the tightest conditioned cell fails about 1 draw in 4000, so a run of a few "
             "hundred draws returns unanimity with no information in it. The rule-of-three "
             f"bound at the first pass is {3.0 / draws:.5f}; any unanimous cell is re-drawn "
-            f"at {RESOLUTION_MULTIPLE}x before the claim is allowed to stand."
+            f"at max({RESOLUTION_MULTIPLE}x, {RESOLUTION_FLOOR_DRAWS}) draws before the "
+            "claim is allowed to stand. The absolute floor is necessary because a 10x "
+            "re-check of a few hundred draws is itself too coarse: the cell is unanimous "
+            "at 300 and again at 3000, and only fails at 20000."
         ),
         "what_the_dominant_parameter_is": (
             "cns_seeding_fraction is the share of the starting burden already behind the "
@@ -908,5 +936,252 @@ def why_no_combination_closes_a_route(*, draws: int = 2000) -> dict:
             "oncolytic's adhesion-versus-suspension cytotoxicity ratio on canine "
             "B-lymphoma cells: above 0.8185 the designed program eradicates in this "
             "model at default parameters, below it the CNS adherent state persists."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Report 073: the corner audit, and the hole report 072's parameter choice hid
+# ---------------------------------------------------------------------------
+#
+# Report 072 asked whether any SUBSET of arms eradicates, and answered no. It did not
+# ask the question the escape contract actually poses: does the combination hold at
+# every corner of the escape space? Durability is a conjunction (invariant 7), so the
+# object to enumerate is the 2^5 trait combinations x 2 compartments = 64 corners, and
+# the test is whether the combination's delivered kill clears the guarded bar in each.
+#
+# Doing that exposes a defect in report 072's own Monte Carlo: JOINT_DRAW_RANGES omitted
+# ``mu_antigen``, pinning it at the 3e-7 default. At that value the dual-antigen-loss
+# founder frequency mu^2 ln(N)^2 / 2 puts the pure antigen-loss state at 0.588 of a
+# cell and the double-escape state, which also pays the 0.03 resistant fraction, at
+# 0.018 -- both below the "a fractional cell is not a cell" cutoff, so neither was
+# instantiated. program_simulation's own ensembles sweep mu_antigen over
+# (1e-7, 1e-6). At 1e-6 with resistant_fraction at the top of its bracket the residual
+# is 42,529 cells led by systemic:chemo_resistant+antigen_negative at 22,331 -- not the
+# 8.05 cells, all in the CNS, that report 072 reported. The omission is corrected in
+# JOINT_DRAW_RANGES above; the worst residual over the joint space rises from ~4.9e3 to
+# ~1.0e6 cells.
+
+#: The guarded bar the corner audit tests against: the lymphoma growth rate plus the
+#: margin guard that reports 070-071 found only two of the ten routes apply.
+GUARDED_BAR_PER_DAY: float = LYMPHOMA_BAR_PER_DAY * 1.10
+
+#: The weakest single-trait corner's margin over the guarded bar, as a multiple of it.
+#: Measured, not assumed: CNS:chemo_resistant receives 0.171501/day, which is 1.7323x the
+#: guarded bar and 1.9056x the bare one. Three earlier drafts of this figure quoted 3.0x,
+#: 2.7x and 2.696x -- the first was computed against the bare bar on systemic corners only,
+#: and the others were round numbers guessed from a failing assertion rather than measured.
+SINGLE_TRAIT_MARGIN_FLOOR: float = 1.7323
+
+#: Minimum rate for an arm that is BOTH antigen-independent and resistance-independent
+#: at which every one of the 64 corners clears the guarded bar. Obtained by bisection.
+CONJUNCTION_CLOSING_RATE_PER_DAY: float = 0.115967
+
+
+@dataclass(frozen=True)
+class Corner:
+    """One trait-combination / compartment corner and the kill the program delivers there."""
+
+    label: str
+    traits: tuple[tuple[str, bool], ...]
+    in_cns: bool
+    combined_kill_per_day: float
+
+    @property
+    def clears_guarded_bar(self) -> bool:
+        """Whether the delivered kill exceeds the bar with the margin guard applied."""
+        return self.combined_kill_per_day > GUARDED_BAR_PER_DAY
+
+    @property
+    def shortfall_factor(self) -> float:
+        """How many times short of the guarded bar this corner falls (1.0 = exactly at it)."""
+        if self.combined_kill_per_day <= 0:
+            return float("inf")
+        return GUARDED_BAR_PER_DAY / self.combined_kill_per_day
+
+
+def enumerate_corners(
+    arms: tuple[Arm, ...] | None = None, *, momp_retention: float = 0.50
+) -> tuple[Corner, ...]:
+    """Every trait-combination x compartment corner, with the program's delivered kill."""
+    table = EXTENDED_ARM_TABLE if arms is None else arms
+    out: list[Corner] = []
+    for bits in product((False, True), repeat=len(TRAITS)):
+        traits = dict(zip(TRAITS, bits, strict=True))
+        for in_cns in (False, True):
+            kill = state_kill_per_day(
+                table, traits, in_cns=in_cns, momp_retention=momp_retention
+            )
+            active = "+".join(name for name, on in zip(TRAITS, bits, strict=True) if on)
+            out.append(
+                Corner(
+                    label=("CNS:" if in_cns else "systemic:") + (active or "wildtype"),
+                    traits=tuple(sorted(traits.items())),
+                    in_cns=in_cns,
+                    combined_kill_per_day=kill,
+                )
+            )
+    return tuple(out)
+
+
+def corner_audit(
+    arms: tuple[Arm, ...] | None = None, *, momp_retention: float = 0.50
+) -> dict:
+    """Which corners the combination fails, and what they have in common.
+
+    With all nine priced arms, 26 of the 64 corners fall below the guarded bar, and
+    **every one of them carries ``antigen_negative``**. The worst,
+    ``chemo_resistant+antigen_negative+quiescent+adherent``, receives 0.006227/day --
+    1.4% of the growth bar, short by a factor of 15.9.
+    """
+    corners = enumerate_corners(arms, momp_retention=momp_retention)
+    failing = tuple(c for c in corners if not c.clears_guarded_bar)
+    worst = min(corners, key=lambda c: c.combined_kill_per_day)
+    traits_in_every_failure = tuple(
+        trait
+        for trait in TRAITS
+        if failing and all(dict(c.traits)[trait] for c in failing)
+    )
+    return {
+        "n_corners": len(corners),
+        "n_failing": len(failing),
+        "all_corners_clear": not failing,
+        "failing_labels": tuple(
+            c.label for c in sorted(failing, key=lambda c: c.combined_kill_per_day)
+        ),
+        "worst_corner": worst.label,
+        "worst_corner_kill_per_day": worst.combined_kill_per_day,
+        "worst_corner_shortfall_factor": worst.shortfall_factor,
+        "traits_present_in_every_failing_corner": traits_in_every_failure,
+        "guarded_bar_per_day": GUARDED_BAR_PER_DAY,
+        "reading": (
+            "every failing corner carries antigen_negative"
+            if traits_in_every_failure == ("antigen_negative",)
+            else f"failing corners share: {traits_in_every_failure or 'nothing'}"
+        ),
+    }
+
+
+def the_double_escape_hole() -> dict:
+    """The corner that breaks the program, and why report 072's defaults hid it.
+
+    ``antigen_negative`` defeats both antibody arms by construction; ``chemo_resistant``
+    defeats all four chemotherapy arms. What survives their conjunction is the oncolytic
+    at 0.0255/day plus radiation's mitotic share at 0.0096 x 0.50 MOMP = 0.0048/day,
+    totalling 0.030303/day against a 0.090/day bar: the state grows at +0.059697/day.
+    """
+    traits = {
+        "chemo_resistant": True,
+        "antigen_negative": True,
+        "quiescent": False,
+        "adherent": False,
+        "plastic": False,
+    }
+    kill = state_kill_per_day(EXTENDED_ARM_TABLE, traits, in_cns=False, momp_retention=0.50)
+    surviving = tuple(
+        arm.name
+        for arm in EXTENDED_ARM_TABLE
+        if not arm.defeated_by_chemo_resistance and not arm.defeated_by_antigen_loss
+    )
+    founder_frequency = (3e-7) ** 2 * math.log(1e11) ** 2 / 2.0
+    return {
+        "state": "systemic:chemo_resistant+antigen_negative",
+        "arms_that_still_reach_it": surviving,
+        "combined_kill_per_day": kill,
+        "net_growth_per_day": LYMPHOMA_BAR_PER_DAY - kill,
+        "it_grows": kill < LYMPHOMA_BAR_PER_DAY,
+        "antigen_loss_trait_frequency_at_default_mu": founder_frequency,
+        "pure_antigen_loss_founders_at_1e11": founder_frequency
+        * (1 - 0.03)
+        * 0.5
+        * (1 - 0.30)
+        * (1 - 0.40)
+        * 1e11,
+        "double_escape_founders_at_1e11": founder_frequency
+        * 0.03
+        * 0.5
+        * (1 - 0.30)
+        * (1 - 0.40)
+        * 1e11,
+        "why_report_072_did_not_see_it": (
+            "report 072's JOINT_DRAW_RANGES omitted mu_antigen, pinning it at the 3e-7 "
+            "default. Dual-antigen loss founds at mu^2 ln(N)^2 / 2, which at 3e-7 puts "
+            "the pure antigen-loss state at 0.588 of a cell and the double-escape state "
+            "at 0.018 -- both below program_simulation's "
+            "'a fractional cell is not a cell' cutoff, so the state was never "
+            "instantiated and the residual read as 8.05 cells entirely in the CNS. "
+            "program_simulation's own ensembles sweep mu_antigen over (1e-7, 1e-6)."
+        ),
+        "what_it_looks_like_when_swept": (
+            "at mu_antigen = 1e-6 with resistant_fraction at the top of its bracket the "
+            "nine-arm residual is 42,529 cells led by systemic:chemo_resistant+"
+            "antigen_negative at 22,331, and the worst residual over the corrected joint "
+            "space is ~1.0e6 cells rather than ~4.9e3"
+        ),
+        "the_correction_to_report_072": (
+            "report 072's headline -- 'the residual is a CNS delivery problem' -- holds "
+            "only at the default mutation rate. Under the fuller sweep the dominant "
+            "residual is systemic, not CNS, and the demand is not CNS access but "
+            "simultaneous independence from antigen loss and drug resistance."
+        ),
+    }
+
+
+def the_conjunction_reduces_to_one_arm() -> dict:
+    """The closure condition for the whole program, as a conjunction over all 64 corners.
+
+    Reports 066-071 priced seven separate per-route requirements, each against a single
+    arm. Enumerated over the complete corner space, those seven collapse into one: a
+    single arm that is both antigen-independent and resistance-independent, at a rate
+    above ``CONJUNCTION_CLOSING_RATE_PER_DAY``, lifts **every** corner above the guarded
+    bar. Below it, at least one corner fails. This is a boolean conjunction over a
+    complete enumeration, not a probability.
+    """
+
+    def worst_with(rate: float) -> float:
+        arm = nk_arm_at_persistence(
+            sustained_kill_per_day=rate, cns_access=1.0, adherent_retention=0.80
+        )
+        return min(
+            c.combined_kill_per_day for c in enumerate_corners(EXTENDED_ARM_TABLE + (arm,))
+        )
+
+    pivot = _bisect(lambda r: worst_with(r) > GUARDED_BAR_PER_DAY, 0.0, 2.0)
+    priced = 0.141
+    return {
+        "corners": 64,
+        "failing_without_such_an_arm": corner_audit()["n_failing"],
+        "closing_rate_per_day": pivot,
+        "pinned_constant": CONJUNCTION_CLOSING_RATE_PER_DAY,
+        "worst_corner_at_the_pivot": None if pivot is None else worst_with(pivot),
+        "nk_priced_rate_per_day": priced,
+        "nk_priced_rate_suffices": pivot is not None and priced > pivot,
+        "worst_corner_at_the_priced_rate": worst_with(priced),
+        "oncolytic_alone_is_short_by": (
+            None if pivot is None else pivot / ONCOLYTIC_MEASURED_KILL_PER_DAY
+        ),
+        "the_seven_requirements_collapse_to_one": (
+            "reports 066-071 priced L3 bypass suppression, L4 NK persistence, L5 "
+            "quiescent:cycling ratio, L6 hydrolysis half-life, L7 retained sensitivity, "
+            "L8 niche protection and L10 glutaminase co-inhibition as seven separate "
+            "single-arm requirements. Every one of those route compartments clears the "
+            "guarded bar by 1.73x to 7.23x under the full combination (1.91x to 7.95x "
+            "against the bare bar, before the margin guard); the floor is "
+            "CNS:chemo_resistant at 0.171501/day. What does not clear "
+            "is the antigen-loss conjunction, and one arm closes all of it."
+        ),
+        "what_is_still_unmeasured": (
+            "the closing rate is a requirement the model derives, not a number it "
+            "supplies. Canine NK sustained kill at a realistic dosing interval has not "
+            "been measured; report 062-063 priced the arm parametrically for that reason. "
+            "The oncolytic's canine-MEASURED 0.0255/day is short of the requirement by "
+            "4.55x, so it cannot be the arm even though it has the right independences."
+        ),
+        "why_no_route_goes_closed": (
+            "the conjunction closes CONDITIONAL on one unmeasured rate. ClosureLedger "
+            "grades on evidence-bearing Claims; a derived requirement whose governing "
+            "parameter is unmeasured is exactly what PARTIAL means. What changed is the "
+            "shape of the gap: seven requirements became one, and it is now a single "
+            "number on a single named arm."
         ),
     }
