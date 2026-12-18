@@ -2301,3 +2301,35 @@ coverage-complete. Held loosely, not priced.
 
 **Verdict:** no unpriced arm is available to price now. The census explicitly does **not** claim
 none can exist.
+
+## Report 094 — L4 depth coordinate measured; it refutes
+
+Report 064 left L4 as two identifiable, unmeasured numbers, either of which closes it, and held
+that no further simulation could supply either. Correct about simulation; wrong that the depth had
+no canine value.
+
+**Ingested (new to this repository):** PMID 9839202 — Kiupel, Bostock & Bergmann, *J Comp Pathol*
+1998 — median survival of **untreated** dogs with malignant lymphoma, 38.5 d for mean AgNOR > 5.5
+(none beyond 85 d) and 154 d for mean AgNOR < 4.0.
+
+An untreated arm has zero kill, so `L = g·T/ln(10)` is an **equality**. Derived depth
+**1.5048 logs**, consistent with the **1.9543-log** ceiling derived independently from PMID
+34125606 — two canine datasets twenty-three years apart agreeing on the geometry. The low-grade
+stratum returns 6.0193 logs, exceeding the ceiling, correctly flagging that the 0.090/day bar is a
+high-grade figure and that stratum out of scope.
+
+**Refutation:** L4 closes only if `L ≤ 0.7058` logs. Derived depth is 2.1321× too deep, and `φ` is
+a share bounded by 1.0, so testing it there tests the whole axis: at `φ = 1.0` (report 060's
+established value) the eligible conjunction reaches 0.0611/day, 67.9% of the bar, short by
+0.0289/day. Report 059's ~6% closing share was carried by the unphysical small-`L` end of a
+uniformly sampled box.
+
+**Adversarial self-check, passed:** the same inversion prices prednisolone at 0.0207/day
+time-averaged against the arm table's 0.100/day — 4.83× over-priced. At the deciding MOMP-deficient
+corner the nine-arm program moves 0.273496 → 0.272703/day, so no CLOSED route is at risk.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL (L5, L6, L7, L8, L10) / 1 OPEN (L4) →
+NOT DURABLE.** L4's reason moves from "identifiable and unmeasured, twice" to "one coordinate
+refuting, one still live" (canine NK persistence half-life ≥ 5.6 h, report 062).
+
+Module: `canine_onc.escape.l4_depth_resolution`. Report: `reports/094_*.md`.

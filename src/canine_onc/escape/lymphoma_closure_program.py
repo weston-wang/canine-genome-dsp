@@ -699,6 +699,28 @@ def _decide_l4() -> RouteDecision:
                 f"dogs (PMID 41376156, PMID 32002286). An antigen-dependent arm cannot close a "
                 f"route whose escaping cell can drop the antigen."
                 ),
+            (
+                "FIRST COORDINATE RESOLVED in report 094, AGAINST the closure. Report 064 left "
+                "this route as two identifiable, unmeasured numbers, either of which closes it, "
+                "and held that no further simulation could supply either -- correct about "
+                "simulation, wrong that the depth had no canine value. An UNTREATED arm has zero "
+                "kill by construction, so L = g*T/ln(10) is an equality there rather than the "
+                "prednisone arm's inequality, and PMID 9839202 reports median survival of "
+                "untreated dogs with malignant lymphoma at 38.5 d for the high-grade stratum "
+                "(mean AgNOR > 5.5, none beyond 85 d). That pins the depth at 1.5048 logs, which "
+                "lands INSIDE the 1.9543-log ceiling derived independently from the 109-dog "
+                "prednisone trial -- two canine datasets twenty-three years apart agreeing on the "
+                "geometry. Closure needs 0.7058 logs, so the derived depth is 2.1321x too deep, "
+                "and the failure is unconditional on the second axis: at phi = 1.0, already "
+                "established by report 060, the eligible conjunction reaches 67.9% of the bar and "
+                "falls short by 0.0289/day. Report 059's ~6% closing share does not survive -- it "
+                "was carried by the unphysical small-L end of a uniformly sampled box, report "
+                "067's trap. The same inversion prices prednisolone's time-averaged kill at "
+                "0.0207/day against the arm table's 0.100/day, a 4.83x over-pricing that is real "
+                "and changes no verdict, because at the MOMP-deficient corner that decides a "
+                "conjunction this MOMP-dependent arm contributes 0.000793/day. The route stays "
+                "OPEN with one coordinate refuted and one still live: canine NK persistence."
+                ),
         ),
     )
 

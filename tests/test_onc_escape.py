@@ -10270,3 +10270,91 @@ def test_report_093_promotes_nothing() -> None:
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
     assert summary["open"] == ("L4",)
     assert summary["verdict"] == "NOT DURABLE"
+
+
+# ---------------------------------------------------------------------------
+# Report 094: L4's depth coordinate, resolved against untreated canine survival
+# ---------------------------------------------------------------------------
+
+
+def test_report_094_depth_from_untreated_survival_is_an_equality() -> None:
+    from canine_onc.escape.l4_depth_resolution import (
+        DERIVED_DEPTH_LOGS,
+        depth_from_untreated_survival,
+    )
+
+    # L = g*T/ln(10) with g = 0.090/day and the high-grade untreated median of 38.5 d.
+    assert depth_from_untreated_survival(38.5) == pytest.approx(1.504827, abs=1e-5)
+    assert DERIVED_DEPTH_LOGS == pytest.approx(1.504827, abs=1e-5)
+    for bad in (0.0, -1.0):
+        with pytest.raises(ValueError):
+            depth_from_untreated_survival(bad)
+        with pytest.raises(ValueError):
+            depth_from_untreated_survival(38.5, bar_per_day=bad)
+
+
+def test_report_094_derived_depth_is_consistent_with_the_independent_ceiling() -> None:
+    """Two canine datasets 23 years apart must agree, or the geometry is broken."""
+    from canine_onc.escape.l4_depth_resolution import strata_consistency
+
+    strata = {s.stratum: s for s in strata_consistency()}
+    high = strata["high_grade_agnor_above_5.5"]
+    assert high.within_ceiling is True
+    assert high.derived_depth_logs < high.ceiling_logs
+    assert high.ceiling_logs == pytest.approx(1.954335, abs=1e-5)
+    # The bar is a HIGH-GRADE regrowth figure; the low-grade stratum is out of its scope, and
+    # a contradiction that localises itself there is a scope check passing.
+    low = strata["low_grade_agnor_below_4.0"]
+    assert low.within_ceiling is False
+    assert "out of scope" in low.verdict
+
+
+def test_report_094_closing_end_of_the_depth_box_is_unphysical() -> None:
+    from canine_onc.escape.l4_depth_resolution import the_closing_end_of_the_box_is_unphysical
+
+    out = the_closing_end_of_the_box_is_unphysical()
+    assert out["sampled_box_logs"][0] == 0.0  # a dog that dies without growing
+    assert out["closing_subinterval_logs"][1] == pytest.approx(0.705791, abs=1e-5)
+    assert out["closing_share_under_uniform_prior"] == pytest.approx(0.3611, abs=1e-3)
+    assert out["derived_depth_is_in_the_closing_region"] is False
+
+
+def test_report_094_l4_closure_region_is_empty_at_every_admissible_share() -> None:
+    """phi is a fraction, so testing it at 1.0 tests the whole axis."""
+    from canine_onc.escape.l4_depth_resolution import (
+        l4_closure_region_is_empty_at_the_derived_depth,
+    )
+
+    out = l4_closure_region_is_empty_at_the_derived_depth()
+    assert out["any_share_closes"] is False
+    assert out["fold_too_deep"] == pytest.approx(2.1321, abs=1e-3)
+    best = out["by_share"]["phi=1.000"]
+    assert best["closes"] is False
+    assert best["fraction_of_bar"] == pytest.approx(0.6792, abs=1e-3)
+    assert best["shortfall_per_day"] > 0.0
+
+
+def test_report_094_prednisolone_overpricing_does_not_break_a_closed_route() -> None:
+    """An adversarial check on this platform's own closures, recorded because it was run."""
+    from canine_onc.escape.l4_depth_resolution import prednisolone_is_overpriced_for_durability
+
+    out = prednisolone_is_overpriced_for_durability()
+    assert out["overpricing_fold"] == pytest.approx(4.8309, abs=1e-3)
+    assert out["breaks_a_closed_route"] is False
+    # The deciding corner is MOMP-deficient, where a MOMP-dependent arm contributes ~nothing.
+    assert out["deciding_corner_cost_per_day"] == pytest.approx(0.000793, abs=1e-5)
+    assert out["deciding_corner_after_per_day"] > 0.090
+
+
+def test_report_094_l4_stays_open_and_the_ledger_does_not_move() -> None:
+    from canine_onc.escape.l4_depth_resolution import what_the_resolution_moves
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    out = what_the_resolution_moves()
+    assert out["routes_promoted"] == ()
+    assert out["routes_demoted"] == ()
+    assert out["l4_status_before"] == out["l4_status_after"] == "OPEN"
+    routes = {r.route: r for r in decide_all_routes()}
+    assert routes["L4"].status == ClosureStatus.OPEN.name
+    closed = {r for r, d in routes.items() if d.status == ClosureStatus.CLOSED.name}
+    assert closed == {"L1", "L2", "L3", "L9"}

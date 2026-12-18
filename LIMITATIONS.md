@@ -1966,3 +1966,35 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
   asserted by test); it establishes that none is available to price now. The coverage column is a
   mechanistic judgement per modality, not a measurement, and the census is complete against the
   nine modalities named.
+
+## Report 094 — L4's depth coordinate, resolved against untreated canine survival
+
+- The lethal-burden depth `L` had been **sampled uniformly on [0, 1.9543] logs**, and L4's closing
+  region is the small-`L` end (`L ≤ 0.7058`). `L = 0` is a dog that dies at exactly its presenting
+  burden, having grown by nothing. Report 059's ~6.02% closing share was therefore carried by the
+  physically least admissible part of the box — report 067's unphysical-lower-endpoint trap,
+  inflating a closure share rather than a requirement.
+- The depth is now **derived, not swept**: an untreated arm has zero kill by construction, so
+  `L = g·T/ln(10)` is an equality. PMID 9839202 gives 38.5 d median survival for untreated
+  high-grade canine lymphoma (AgNOR > 5.5, none beyond 85 d) → **L = 1.5048 logs**, which sits
+  inside the 1.9543-log ceiling derived independently from PMID 34125606.
+- **The derived depth refutes L4's closure**, 2.1321× too deep, unconditionally on `φ`: even at
+  `φ = 1.0` the eligible conjunction reaches 67.9% of the bar. The closure region is empty, not
+  small. L4 stays OPEN; only the NK-persistence coordinate remains live.
+- Non-circularity rests on `LYMPHOMA_BAR_PER_DAY` being derived from measured canine **regrowth**
+  (P-gp-set), not from any survival median. If that provenance is ever revised to a survival-based
+  derivation, this inversion becomes circular and must be withdrawn.
+- "Lethal burden" is a **euthanasia-threshold** burden, not a biological lethal cell count. It
+  applies identically to both arms so the geometry is consistent, but the depth is a
+  clinical-threshold depth.
+- PMID 9839202 is a 1998 Kiel-classification study; its untreated medians are stratum-specific and
+  the per-stratum dog counts are not in the abstract, so no confidence interval propagates.
+- Exponential growth is assumed. Gompertzian deceleration would make the true depth *smaller* for
+  the same survival — the direction favouring closure — so this is optimistic for L4 and the
+  refutation is conservative.
+- **Known over-pricing, recorded and immaterial:** `program_simulation.ARM_TABLE` prices
+  prednisolone at 0.100/day while the survival inversion gives 0.0207/day time-averaged — a 4.83×
+  over-pricing. It costs 0.000793/day at the deciding MOMP-deficient corner and breaks no CLOSED
+  route. The arm table has not been changed; the discrepancy is documented rather than silently
+  reconciled, because the two figures measure different things (short-window response vs
+  course-averaged kill) and only the latter is what durability needs.

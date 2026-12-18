@@ -514,6 +514,20 @@ from canine_onc.escape.l4_conjunction_pricing import (
     one_flag_decided_whether_l4_looked_closeable,
     the_justification_proves_a_different_property,
 )
+from canine_onc.escape.l4_depth_resolution import (
+    AGNOR_STRATA,
+    DERIVED_DEPTH_LOGS,
+    PREDNISOLONE_ARM_TABLE_PER_DAY,
+    PROGRAM_RATE_WITH_REPRICED_PREDNISOLONE,
+    UNTREATED_SOURCE,
+    DepthStratum,
+    depth_from_untreated_survival,
+    l4_closure_region_is_empty_at_the_derived_depth,
+    prednisolone_is_overpriced_for_durability,
+    strata_consistency,
+    the_closing_end_of_the_box_is_unphysical,
+    what_the_resolution_moves,
+)
 from canine_onc.escape.l4_effector_completeness import (
     DOCUMENTED_ABSENCES,
     depth_independent_deficit,
@@ -1913,4 +1927,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_requirement_an_unpriced_arm_must_meet",
     "the_unpriced_arm_census_is_empty",
     "wbh_depth_duplicates_radiation",
+    # report 094: L4's depth coordinate resolved against untreated canine survival
+    "AGNOR_STRATA",
+    "DERIVED_DEPTH_LOGS",
+    "PREDNISOLONE_ARM_TABLE_PER_DAY",
+    "PROGRAM_RATE_WITH_REPRICED_PREDNISOLONE",
+    "UNTREATED_SOURCE",
+    "DepthStratum",
+    "depth_from_untreated_survival",
+    "l4_closure_region_is_empty_at_the_derived_depth",
+    "prednisolone_is_overpriced_for_durability",
+    "strata_consistency",
+    "the_closing_end_of_the_box_is_unphysical",
+    "what_the_resolution_moves",
 ]
