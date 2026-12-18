@@ -89,6 +89,12 @@ from canine_onc.escape.l4_phagocytic_closure import (
     sweep_phagocytic_l4_closure,
     the_imported_escape_is_not_apoptosis_resistance,
 )
+from canine_onc.escape.l6_intrathecal_arm import (
+    compartment_kill_bracket,
+    days_for_the_systemic_arm_to_clear,
+    per_dose_depth_logs,
+    the_corrected_requirement,
+)
 from canine_onc.escape.l6_measured_population import (
     cns_cohort_inversion,
     measured_phi_bracket,
@@ -1035,6 +1041,10 @@ def _decide_l6() -> RouteDecision:
     pivot_hi = LYMPHOMA_BAR_PER_DAY / phi_lo
     pivot = LYMPHOMA_BAR_PER_DAY / phi_midpoint
     cohort_median, _cohort_longest = cns_cohort_inversion()
+    # Report 107 prices delivery INTO the compartment and finds this cell's requirement
+    # mis-specified. These helpers evaluate closed-form expressions and run NO sweep of their
+    # own, so the one-sweep-per-route invariant the audit pins is preserved.
+    _itc_slow, _itc_fast = compartment_kill_bracket()
     res = sweep_measured_penetration()
     return RouteDecision(
         route="L6",
@@ -1076,6 +1086,29 @@ def _decide_l6() -> RouteDecision:
         ),
         sweep_result=res,
         notes=(
+            (
+                f"REQUIREMENT CORRECTED in report 107, which is the finding of record for this "
+                f"cell. The requirement stated above -- additional compartment kill -- cannot "
+                f"close L6 AT ANY MAGNITUDE, and the intrathecal arm demonstrates it. "
+                f"Intrathecal cytarabine with methotrexate clears CSF neoplastic cells in 2-10 d "
+                f"by cytology against a measured canine compartment burden of 1,900/uL (0-5/uL "
+                f"reference), which is "
+                f"{_itc_slow.kill_per_day:.4f}-{_itc_fast.kill_per_day:.4f}/day, "
+                f"{_itc_slow.multiple_of_bar:.1f}x-{_itc_fast.multiple_of_bar:.1f}x the bar and "
+                f"the LARGEST rate anywhere in this program; one dose is worth "
+                f"{per_dose_depth_logs():.3f} logs, derived from a 25-day interval to "
+                f"neurological relapse (PMID 37732143). The route still does not close. With an "
+                f"ongoing systemic-to-CNS seeding term the two-compartment system is TRIANGULAR, "
+                f"so its eigenvalues are exactly (g - k_cns) and (g - k_sys): while seeding is "
+                f"nonzero the compartment cannot decline faster than the systemic compartment, "
+                f"and a large compartment kill buys a lower quasi-steady FLOOR rather than a "
+                f"faster decline. At the guarded bar the systemic reservoir's own lifetime is "
+                f"{days_for_the_systemic_arm_to_clear():.0f} days. L6 is therefore NOT an "
+                f"independent route: its closure is conditioned on the systemic program's depth, "
+                f"which the ten-cell ledger cannot express. "
+                f"{the_corrected_requirement()['corrected_requirement']} The status is unchanged "
+                f"and no deciding sweep was added."
+            ),
             (
                 f"WIRING DEFECT PAID in report 105, retiring report 068's finding 1. The cell "
                 f"now consumes the DERIVED bracket it used to ignore: cns_kinetics derives phi "

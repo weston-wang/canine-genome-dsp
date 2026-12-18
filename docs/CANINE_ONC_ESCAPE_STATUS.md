@@ -2743,3 +2743,37 @@ Recorded in `orthogonal_arm_closure.the_single_point_of_failure()` as
 **Cannot bear on L6**: PMID 42525883 excluded dogs with central nervous involvement by design, and
 neither paper states the cranial field border. The ceiling is marrow and is measured; no
 marrow-sparing variant is priced.
+
+### Report 107 — delivery into the compartment, and why it does not close L6
+
+**No route status changed.** Lymphoma remains **9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.**
+`n_swept_parameters` stays at 8; no deciding sweep was added.
+
+`canine_onc.escape.l6_intrathecal_arm` prices intrathecal cytarabine + methotrexate from PMID
+37732143 and the six-case series it reviews — seven canine dogs in all.
+
+| Quantity | Value |
+|---|---|
+| Compartment kill | 0.594–2.970/day (**6.6×–33× bar**), the largest rate in this program |
+| Measured compartment burden | 1,900/µL vs 0–5/µL reference = 2.580 logs |
+| Per-dose depth (derived from a 25-day relapse) | 0.977 logs = 64.9% of the pinned depth |
+| Doses for a 10⁶-cell compartment | 6.14 (the record reports a six-dose schedule) |
+| Dogs refused by the depth guard | **5 of 7** (courses shorter than 38.5 d) |
+| `sweep_seeding_rate()` | **ROBUSTLY_OPEN, 0/2002** across four decades |
+| Routes promoted / demoted | none / none |
+
+**The finding.** Adding an ongoing systemic→CNS exchange term makes the two-compartment system
+**triangular**, with eigenvalues exactly `g − k_cns` and `g − k_sys`. While σ > 0 the compartment
+cannot decline faster than its source; a large compartment kill buys a lower quasi-steady floor
+`C* = σ·S/(k_cns − k_sys)`, not a faster decline. Emptying the compartment needs
+`S < (k_cns − g)/σ` — 2.54–9.30 logs of systemic depth, 650–2,379 days at the guarded bar, against
+a systemic reservoir lifetime of 2,814 days. No module modelled this before:
+`program_simulation.simulate_program` partitions the CNS **once at t=0**. Same mathematics as
+`l8_shielded_compartment` found across a phenotype boundary, now across a compartment boundary.
+
+**Consequences.** Report 105's L6 requirement (additional compartment kill) is **withdrawn as
+mis-specified** — it cannot be met at any magnitude. The corrected requirement is a *maintained*
+compartment arm carried until the reservoir is below `(k_cns − g)/σ`, or a measured canine seeding
+rate. And **L6 is not an independent route**: its closure is conditioned on the systemic program's
+depth, which the ten-cell ledger cannot express — the same class of defect report 104 recorded for
+correlated cells, in a different place. Both are carried in `_decide_l6`'s own notes.

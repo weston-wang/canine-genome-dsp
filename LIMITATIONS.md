@@ -2357,3 +2357,30 @@ limitations of that promotion:
 - The ceiling is **marrow**, measured (grade 3 hypocellularity 16%/40% before the caudal
   fraction). **No marrow-sparing variant is priced**, and nothing here claims the increment would
   grow if one were.
+
+## Report 107 — the intrathecal arm (`canine_onc.escape.l6_intrathecal_arm`)
+
+- The arm **closes no route**, despite supplying 0.594–2.970/day (6.6×–33× the bar), the largest
+  compartment kill rate in this program.
+- **Five of the seven reported canine dogs are structurally unpriceable**: their courses are
+  shorter than the 38.5 days report 094's pinned depth requires, so they invert negative and the
+  depth guard refuses them. Only the 84-day and 286-day cases price. **As a whole denominator the
+  series is worse than report 105's 18-dog population**, and quoting the 286-day case alone would
+  invert the evidence.
+- The measured burden (1,900/µL) and the measured clearance window (2–10 d) come from **different
+  cases in the same series**, so pairing them is a cross-case splice.
+  `minimum_count_for_clearance_to_meet_the_bar()` reports the counts below which the window would
+  stop implying the bar (6.0 and 12.3/µL); the one measured count exceeds both by two orders of
+  magnitude, which is stated rather than assumed away.
+- Cytologic clearance to the reference ceiling **bounds the depth cleared from below only** — cells
+  below cytologic detection remain, which the 25-day relapse demonstrates.
+- The per-dose depth (0.977 logs) assumes **regrowth from nadir to the symptomatic threshold runs
+  at the bar**. That is what converts a relapse interval into a depth, and it is an assumption.
+- **σ, the systemic-to-CNS seeding rate, is ASSUMED** — no canine study measures it. It is swept
+  over four decades rather than pinned, and it is now the binding unknown for L6.
+- The two-compartment model assumes **no back-seeding** from compartment to reservoir. That favours
+  closure, so it strengthens the negative result and weakens nothing.
+- **Report 105's L6 requirement is withdrawn as mis-specified.** A requirement that cannot be met at
+  any magnitude was not a requirement. **L6 is not an independent route**: its closure is
+  conditioned on the systemic program's depth, and the ten-cell ledger cannot express a conditional
+  cell. Recorded, not resolved.

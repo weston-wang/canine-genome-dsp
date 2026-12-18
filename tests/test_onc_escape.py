@@ -12207,3 +12207,192 @@ def test_the_radiotherapy_claim_is_derived_and_declares_what_it_stipulates() -> 
     assert len(stip) == 3
     assert "Neither comparison is randomised" in claim.provenance.note
     assert any("backbone schedule" in s for s in stip)
+
+
+# ---------------------------------------------------------------------------
+# report 107 -- delivery into the compartment, and why it does not close L6
+# ---------------------------------------------------------------------------
+
+
+def test_the_intrathecal_arm_is_the_largest_rate_in_the_program() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    slow, fast = l6_intrathecal_arm.compartment_kill_bracket()
+    assert slow.kill_per_day == pytest.approx(0.5940, abs=1e-3)
+    assert fast.kill_per_day == pytest.approx(2.9701, abs=1e-3)
+    assert slow.multiple_of_bar == pytest.approx(6.6, abs=0.05)
+    assert fast.multiple_of_bar == pytest.approx(33.0, abs=0.05)
+    assert slow.meets_the_bar and fast.meets_the_bar
+    # It dwarfs the phagocytic arm that closed nine routes in report 104.
+    from canine_onc.escape.orthogonal_arm_closure import l5_orthogonality
+
+    assert slow.kill_per_day > l5_orthogonality().arm_rate_per_day
+
+
+def test_report_107_changed_no_route_status() -> None:
+    from canine_onc.escape import lymphoma_closure_program
+
+    summary = lymphoma_closure_program.program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+
+
+def test_the_intrathecal_arm_adds_no_deciding_sweep() -> None:
+    """L6 must still be decided by exactly one sweep, report 105's."""
+    from canine_onc.escape.sweep_resolution_audit import audit_route_sweeps
+
+    audit = audit_route_sweeps(grid_points=401)
+    assert audit["n_swept_parameters"] == 8
+    assert audit["all_monotone"] is True
+
+
+def test_five_of_the_seven_reported_dogs_are_refused_by_the_depth_guard() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    series = l6_intrathecal_arm.the_series_is_worse_than_the_population()
+    assert series["n_entries"] == 5
+    assert series["n_dogs"] == 7
+    assert series["n_dogs_refused_by_the_depth_guard"] == 5
+    assert len(series["priced"]) == 2
+    # Exactly one case beats report 105's population rate; quoting it alone would invert the
+    # evidence, which the finding string says in as many words.
+    assert len(series["cases_above_the_population_rate"]) == 1
+    assert "WORSE than that population" in series["finding"]
+    assert series["full_depth_days"] == pytest.approx(38.5)
+
+
+def test_a_course_shorter_than_the_full_depth_cannot_be_priced() -> None:
+    from canine_onc.escape.l6_measured_population import invert_median
+
+    with pytest.raises(ValueError, match="inconsistent"):
+        invert_median("25-day intrathecal interval", 25.0)
+    # 38.5 days is the boundary; just past it prices.
+    assert invert_median("just past the boundary", 40.0).kill_per_day > 0.0
+
+
+def test_the_two_compartment_system_is_triangular_and_the_slow_root_binds() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    finding = l6_intrathecal_arm.the_compartment_is_refed()
+    assert finding["eigenvalues"] == ("g - k_cns", "g - k_sys")
+    assert "larger (less negative)" in finding["the_binding_one"]
+    assert "TRIANGULAR" in finding["why"]
+    assert "buys a lower quasi-steady FLOOR" in finding["why"]
+    # The floor is proportional to the seeding rate and inversely to the rate differential.
+    slow, fast = l6_intrathecal_arm.compartment_kill_bracket()
+    f1 = l6_intrathecal_arm.quasi_steady_floor_cells(
+        1e-6, compartment_kill_per_day=slow.kill_per_day
+    )
+    f10 = l6_intrathecal_arm.quasi_steady_floor_cells(
+        1e-5, compartment_kill_per_day=slow.kill_per_day
+    )
+    assert f10 == pytest.approx(10.0 * f1)
+    # A faster compartment arm lowers the floor but never to zero.
+    assert 0.0 < l6_intrathecal_arm.quasi_steady_floor_cells(
+        1e-6, compartment_kill_per_day=fast.kill_per_day
+    ) < f1
+
+
+def test_a_compartment_arm_below_the_systemic_rate_has_no_floor() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    with pytest.raises(ValueError, match="no floor"):
+        l6_intrathecal_arm.quasi_steady_floor_cells(1e-6, compartment_kill_per_day=0.05)
+    with pytest.raises(ValueError, match="must be positive"):
+        l6_intrathecal_arm.systemic_burden_the_compartment_can_empty_under(
+            0.0, compartment_kill_per_day=1.0
+        )
+
+
+def test_the_seeding_sweep_fails_at_every_rate_despite_a_generous_test() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = l6_intrathecal_arm.sweep_seeding_rate()
+    assert res.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert res.n_closed == 0
+    assert res.n_samples == 2002
+    assert res.decades_swept == pytest.approx(4.0)
+    # The generosity is declared, which is what makes the negative result worth anything.
+    assert any("more than the record reports" in c for c in res.contingent_on)
+    assert any("favours closure" in c for c in res.contingent_on)
+
+
+def test_the_requirement_report_105_set_is_recorded_as_mis_specified() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    corrected = l6_intrathecal_arm.the_corrected_requirement()
+    assert "0.020263/day of additional compartment kill" in corrected["report_105_requirement"]
+    assert "cannot close L6" in corrected["why_it_is_mis_specified"]
+    assert "L6 is NOT an independent route" in corrected["what_this_says_about_the_enumeration"]
+    assert "PARTIAL" in corrected["status_unchanged"]
+    # And the program's own L6 cell carries it.
+    from canine_onc.escape import lymphoma_closure_program
+
+    l6 = next(
+        d
+        for d in lymphoma_closure_program.program_closure_summary()["decisions"]
+        if d.route == "L6"
+    )
+    assert l6.status == "PARTIAL"
+    assert any("REQUIREMENT CORRECTED in report 107" in n for n in l6.notes)
+    assert any("NOT an independent route" in n for n in l6.notes)
+
+
+def test_the_per_dose_depth_and_the_dose_count_are_consistent_with_the_record() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    depth = l6_intrathecal_arm.per_dose_depth_logs()
+    assert depth == pytest.approx(0.9772, abs=1e-4)
+    # A million-cell compartment needs ~6 doses; the record reports a six-dose schedule.
+    assert l6_intrathecal_arm.doses_required(1e6) == pytest.approx(6.14, abs=0.01)
+    assert l6_intrathecal_arm.doses_required(1e6) > l6_intrathecal_arm.doses_required(1e3)
+    with pytest.raises(ValueError, match="below one cell"):
+        l6_intrathecal_arm.doses_required(0.5)
+
+
+def test_the_clearance_window_only_implies_the_bar_above_a_stated_count() -> None:
+    """A clearance window is not a rate until the burden cleared is known. The adverse end."""
+    from canine_onc.escape import l6_intrathecal_arm
+
+    counts = l6_intrathecal_arm.minimum_count_for_clearance_to_meet_the_bar()
+    thresholds = [v for k, v in counts.items() if "at least" in k]
+    assert len(thresholds) == 2
+    assert max(thresholds) == pytest.approx(12.298, abs=1e-3)
+    # The one measured count clears every threshold by two orders of magnitude -- stated, not
+    # assumed away.
+    assert counts["the one measured count (per uL)"] / max(thresholds) > 100.0
+
+
+def test_the_intrathecal_arm_is_not_marrow_limited_unlike_the_radiotherapy_arm() -> None:
+    from canine_onc.escape import l6_intrathecal_arm, radiotherapy_arm
+
+    moved = l6_intrathecal_arm.what_the_intrathecal_arm_moves()
+    assert "no myelotoxicity" in moved["not_myelotoxic"]
+    assert moved["complication_rate"] == "1 in 112 canine intrathecal procedures"
+    assert moved["routes_promoted"] == ()
+    assert moved["routes_demoted"] == ()
+    assert "MARROW-limited" in radiotherapy_arm.MARROW_CEILING
+
+
+def test_the_intrathecal_claim_declares_the_cross_case_splice() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    claim = l6_intrathecal_arm.intrathecal_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert "cross-case splice" in claim.provenance.note
+    assert "Five of the seven" in claim.provenance.note
+    assert len(claim.provenance.stipulated_inputs) == 4
+    assert any("swept over four decades" in s for s in claim.provenance.stipulated_inputs)
+
+
+def test_the_package_had_no_ongoing_compartment_exchange_before_report_107() -> None:
+    """program_simulation partitions the CNS once at t=0; that is the defect, not the number."""
+    from canine_onc.escape import l6_intrathecal_arm
+
+    finding = l6_intrathecal_arm.the_compartment_is_refed()
+    assert "ONCE at t=0" in finding["no_module_modelled_this"]
+    assert "l8_shielded_compartment" in finding["credit"]
+    assert l6_intrathecal_arm.CNS_SEEDING_FRACTION_AT_T0 == 1e-4
