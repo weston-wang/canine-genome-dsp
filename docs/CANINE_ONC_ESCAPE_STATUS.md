@@ -1597,3 +1597,30 @@ Status right, reasoning not. Fourth variant of the 067–069 pattern.
 
 Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10)
 / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 071 — guard consistency across all ten routes (no ledger change)
+
+`canine_onc.escape.guard_consistency` parses `lymphoma_closure_program` with string
+literals excluded and reports guard use in executable code. **Only L8
+(`_clears_with_margin`) and L10 (`bar/(1+G)`) apply `MARGIN_GUARD`; eight routes test
+against the bare bar**, and every CLOSED cell (L1, L2, L9) was decided against the bare
+bar — the weaker standard. Bars in use: bare 0.090000, L8-guarded 0.099000,
+L10-discounted 0.081818 per day; the two guarded forms differ but are each conservative
+in the direction appropriate to their quantity.
+
+**Corrects report 070**, which said L6 applies the guard. It does not (`_bar()` carries
+no guard; `min_penetration` is `bar/systemic`). The error came from reading the
+requirement text instead of the predicate; the module now derives the answer from the
+AST and a test pins it, so it cannot go stale silently. L2 and L5 are flagged as
+discussing the guard without applying it.
+
+Not claimed: that the eight are wrongly decided. `MARGIN_GUARD` is an assumed 10%, and a
+per-route policy is as defensible as a uniform one — but the split is undocumented, so
+two routes' CLOSED verdicts mean different things.
+
+This closes the lymphoma route sweep: all ten audited (057–065 L3/L4, 067 L10, 068 L6,
+069 L8, 070 L5, 071 cross-route). L7, already repriced distributionally by report 056,
+is the one route the lens found nothing new in.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10)
+/ 1 OPEN (L4) → NOT DURABLE.

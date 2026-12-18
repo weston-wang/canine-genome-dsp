@@ -7186,13 +7186,14 @@ def test_l5_exact_tie_is_a_floating_point_artifact_not_a_sensitivity() -> None:
     assert "least robust position" in t["why_it_is_not_a_promotion"]
 
 
-def test_l5_is_the_one_route_that_omits_the_margin_guard() -> None:
+def test_l5_omits_the_margin_guard_as_do_seven_other_routes() -> None:
+    """Report 070 said L6 applies the guard too; report 071 found it does not."""
     from canine_onc.escape.l5_burden_scale import l5_omits_the_margin_guard
     from canine_onc.escape.lymphoma_closure_program import MARGIN_GUARD
 
     g = l5_omits_the_margin_guard()
     assert g["guard"] == MARGIN_GUARD
-    assert set(g["routes_that_apply_it"]) == {"L6", "L8", "L10"}
+    assert set(g["routes_that_apply_it"]) == {"L8", "L10"}
     assert g["route_that_does_not"] == "L5"
     assert g["status_unchanged_either_way"] is True
     rows = {r["burden"]: r for r in g["by_burden"]}
@@ -7243,3 +7244,109 @@ def test_l5_audit_changes_the_reasoning_not_the_status() -> None:
     l5 = next(d for d in summary["decisions"] if d.route == "L5")
     assert l5.status == "PARTIAL"
     assert "L5" in summary["partial"]
+
+
+# ---------------------------------------------------------------------------
+# Report 071: which routes apply the margin guard, read from the source.
+# ---------------------------------------------------------------------------
+
+
+def test_guard_use_matches_the_pinned_route_list() -> None:
+    """Only L8 and L10 apply MARGIN_GUARD. Pinned so it cannot go stale silently.
+
+    If a route is wired to the guard, this test fails and report 071's finding must
+    be retired rather than inherited.
+    """
+    from canine_onc.escape.guard_consistency import (
+        ROUTES_EXPECTED_TO_APPLY_THE_GUARD,
+        guard_consistency_audit,
+    )
+
+    a = guard_consistency_audit()
+    assert a["n_routes"] == 10
+    assert a["routes_applying_the_guard"] == ROUTES_EXPECTED_TO_APPLY_THE_GUARD
+    assert a["routes_applying_the_guard"] == ("L8", "L10")
+    assert a["matches_the_pinned_expectation"] is True
+    assert len(a["routes_testing_against_the_bare_bar"]) == 8
+
+
+def test_guard_audit_excludes_prose_from_code() -> None:
+    """Prose about the guard must never be counted as use of it.
+
+    This is the mechanism that prevents report 070's error from recurring: L2 and L5
+    discuss margins in their notes while applying none in their predicates.
+    """
+    from canine_onc.escape.guard_consistency import guard_consistency_audit, route_guard_use
+
+    uses = {u.route: u for u in route_guard_use()}
+    # L5's note (added by report 070) discusses the guard; its test does not apply one.
+    assert uses["L5"].prose_mentions > 0
+    assert uses["L5"].applies_guard is False
+    assert uses["L5"].discusses_but_does_not_apply is True
+    # L10 both discusses and applies it, so prose alone is not the signal either way.
+    assert uses["L10"].prose_mentions > 0
+    assert uses["L10"].applies_guard is True
+    assert uses["L10"].discusses_but_does_not_apply is False
+    audit = guard_consistency_audit()
+    assert set(audit["routes_that_discuss_the_guard_without_applying_it"]) == {"L2", "L5"}
+
+
+def test_guard_use_invariant_is_enforced() -> None:
+    from canine_onc.escape.guard_consistency import RouteGuardUse
+
+    with pytest.raises(ValueError, match="must follow from the code lines"):
+        RouteGuardUse(route="L1", applies_guard=True, code_lines=(), prose_mentions=0)
+
+
+def test_every_closed_cell_was_decided_against_the_bare_bar() -> None:
+    """The reason the split matters: the settled cells use the weaker standard."""
+    from canine_onc.escape.guard_consistency import guard_consistency_audit
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    a = guard_consistency_audit()
+    closed = program_closure_summary()["closed"]
+    assert set(a["closed_routes_decided_without_the_guard"]) == set(closed)
+    assert set(closed) == {"L1", "L2", "L9"}
+    assert "weaker of the two standards" in a["the_finding"]
+
+
+def test_the_two_guard_forms_differ_and_both_are_conservative() -> None:
+    from canine_onc.escape.guard_consistency import what_the_guard_costs
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY, MARGIN_GUARD
+
+    c = what_the_guard_costs()
+    assert c["bare_bar_per_day"] == pytest.approx(LYMPHOMA_BAR_PER_DAY)
+    assert c["guarded_bar_per_day"] == pytest.approx(LYMPHOMA_BAR_PER_DAY * (1 + MARGIN_GUARD))
+    assert c["discounted_bar_per_day"] == pytest.approx(
+        LYMPHOMA_BAR_PER_DAY / (1 + MARGIN_GUARD)
+    )
+    # L8 multiplies and L10 divides -- different numbers, both stricter than the bare bar.
+    assert c["guarded_bar_per_day"] > c["bare_bar_per_day"] > c["discounted_bar_per_day"]
+    assert "not the same test" in c["two_forms_in_use"]
+    assert "WEAKER" in c["direction"]
+
+
+def test_report_070s_l6_claim_is_corrected_in_place() -> None:
+    """The correction is recorded, not buried, and L6 really does test bare."""
+    from canine_onc.escape.guard_consistency import the_correction_to_report_070
+    from canine_onc.escape.l5_burden_scale import l5_omits_the_margin_guard
+
+    c = the_correction_to_report_070()
+    assert c["l6_applies_guard"] is False
+    assert c["l6_prose_mentions"] == 0
+    assert "only L8 and L10 do" in c["what_is_true"]
+    assert "reading the requirement text" in c["how_the_error_was_made"]
+    # And the module that made the claim now reports the corrected list.
+    assert l5_omits_the_margin_guard()["routes_that_apply_it"] == ("L8", "L10")
+
+
+def test_guard_audit_does_not_claim_the_eight_are_wrong() -> None:
+    """A consistency finding, not a verdict on the routes."""
+    from canine_onc.escape.guard_consistency import guard_consistency_audit
+
+    a = guard_consistency_audit()
+    claim = a["what_is_not_claimed"]
+    assert claim.startswith("that the eight unguarded routes are wrongly decided")
+    assert "assumed 10%" in claim
+    assert "undocumented" in claim
+    assert "state the guard policy per route" in a["recommendation"]

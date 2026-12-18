@@ -1087,3 +1087,39 @@ the route's own module and the burden question needs a measurement to settle.
 
 The 180-day horizon is as ungrounded as the 3-log burden; it is swept (90–365 d) here
 without being resolved.
+
+## Report 071 — two of ten routes apply the margin guard (corrects report 070)
+
+**Correction.** Report 070 said "L6, L8 and L10 all test against `bar*(1+MARGIN_GUARD)`
+or discount the bar by it". That was **wrong about L6**: `_decide_l6`'s test is
+`min_penetration(k, _bar()) <= phi_delivered`, `_bar()` carries no guard, and
+`min_penetration` returns `bar/systemic`. The error was made by reading the requirement
+text, which discusses margins, instead of the predicate, which applies none — the same
+substitution of description for mechanism that reports 067–070 each found in the code
+they were auditing. Corrected in `l5_burden_scale`, `_decide_l5`'s note, report 070,
+this file, `docs/CANINE_ONC_ESCAPE_STATUS.md` and `RESEARCH_STATUS.json`.
+
+`canine_onc.escape.guard_consistency` now **parses the source with string literals
+excluded**, so prose about the guard cannot be counted as use of it, and a test pins the
+route list.
+
+**The finding: only L8 (`_clears_with_margin`) and L10 (`bar/(1+G)`) apply the guard in
+executable code.** The other eight test against the bare bar, so the conjunction is
+graded against two different bars with no stated reason for the split — and **every one
+of the CLOSED cells (L1, L2, L9) was decided against the bare bar**, the weaker of the
+two standards. Those are the three cells the conjunction treats as settled.
+
+The two forms in use are coherent in themselves: L8 multiplies the bar (0.099000/day)
+and L10 divides it (0.081818/day), which differ, but both are conservative in the
+direction appropriate to what each measures — a kill to exceed versus a residual growth
+to fall under.
+
+**Not claimed:** that the eight unguarded routes are wrongly decided. `MARGIN_GUARD` is
+itself an assumed 10% with no canine grounding, it is not obvious that an antigen-loss
+route and a metabolic route should carry the same margin, and some of the eight are
+already PARTIAL or OPEN for reasons no margin affects. The claim is that the split is
+undocumented and a reader cannot tell from a route's status which bar it was judged
+against.
+
+Detection is syntactic: a route hard-coding `0.099` or `1.1 *` would read as unguarded.
+None currently does. The audit covers the ten lymphoma decision functions only.

@@ -45,9 +45,11 @@ floating-point artifact at an exact tie, not a parameter sensitivity, and it mus
 be read as one in either direction -- it is neither evidence of closure nor evidence
 of sensitivity.
 
-What makes the verdict robust is a guard L5 does not apply. L6, L8 and L10 all test
+What makes the verdict robust is a guard L5 does not apply. ``L8`` and ``L10`` test
 against ``bar*(1+MARGIN_GUARD)`` or discount the bar by it; L5 tests ``kp >= need``
-bare. With the guard the pivot ratio moves from 0.1000 to 0.1100, the failures become
+bare. (An earlier draft of this module said L6 applies it too. It does not: ``_bar()``
+carries no guard and ``min_penetration`` is ``bar/systemic``. Report 071 audits guard
+use across all ten routes from the source and finds only two apply it.) With the guard the pivot ratio moves from 0.1000 to 0.1100, the failures become
 real rather than numerical, and PARTIAL is the honest verdict at both burden figures.
 So **L5's status is correct and its reasoning is not**: it survives the burden-scale
 error only because the error happens to land on a tie, and it would survive a
@@ -296,7 +298,7 @@ def l5_omits_the_margin_guard() -> dict:
         })
     return {
         "guard": MARGIN_GUARD,
-        "routes_that_apply_it": ("L6", "L8", "L10"),
+        "routes_that_apply_it": ("L8", "L10"),
         "route_that_does_not": "L5",
         "l5_test_as_written": "nitrosourea_persister_kill(ratio) >= required_kp_per_day",
         "by_burden": tuple(rows),
@@ -304,10 +306,12 @@ def l5_omits_the_margin_guard() -> dict:
             "at the derived burden the bare test fails on one sample by 1.7e-18, while the "
             "guarded test moves the pivot ratio from 0.1000 to 0.1100 and fails on a real "
             "interval. The guard is what makes PARTIAL a finding rather than a rounding "
-            "error, and L5 is the one route in this conjunction not using it."
+            "error, and L5 is one of eight routes in this conjunction not using it "
+            "(report 071)."
         ),
         "recommendation": (
-            "apply MARGIN_GUARD to L5's closure test for consistency with L6, L8 and L10. "
+            "apply MARGIN_GUARD to L5's closure test for consistency with L8 and L10 -- "
+            "or, per report 071, settle the guard question for all ten routes at once. "
             "It does not change the status at either burden figure -- both are PARTIAL "
             "with and without it -- so this is a correction to the reasoning, not to the "
             "verdict, and is recorded rather than applied here because changing a live "
@@ -398,6 +402,7 @@ def l5_audited() -> dict:
         "tie_n_failing_of_n_samples": (tie["n_failing"], tie["n_samples"]),
         "guard_applied_by_l5": False,
         "guard_applied_by": guard["routes_that_apply_it"],
+        "guard_omitted_by_eight_of_ten_routes": True,
         "joint_sweep": joint,
         "why_still_partial": (
             f"under every reading. As coded the sweep is PARAMETER_SENSITIVE on a real "
@@ -406,7 +411,7 @@ def l5_audited() -> dict:
             f"0.015000/day, which coincides with the bottom of the transferred range to "
             f"1.7e-18, and the sweep then fails on ONE sample out of 2002 by that margin "
             f"-- a floating-point artifact, not a sensitivity, and not grounds to promote. "
-            f"With the MARGIN_GUARD that L6, L8 and L10 apply and L5 does not, the pivot "
+            f"With the MARGIN_GUARD that L8 and L10 apply and L5 does not, the pivot "
             f"ratio moves 0.1000 -> 0.1100 and the failure becomes real."
         ),
         "the_headline": (

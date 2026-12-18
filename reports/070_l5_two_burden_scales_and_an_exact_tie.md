@@ -75,10 +75,17 @@ nor evidence of sensitivity**, and must not be read as either. A verdict that tu
 whether a comparison is `>=` or `>` at an exact tie is the least robust position
 available.
 
-## 5. L5 is the one route that omits `MARGIN_GUARD`
+## 5. L5 omits `MARGIN_GUARD` — as do seven other routes
 
-L6, L8 and L10 all test against `bar·(1+MARGIN_GUARD)` or discount the bar by it. L5
-tests `nitrosourea_persister_kill(ratio) >= required_kp_per_day` **bare**.
+> **Corrected by report 071.** This section originally read "L5 is the one route that
+> omits `MARGIN_GUARD`" and said L6 applies it. L6 does **not**: `_bar()` carries no
+> guard and `min_penetration` returns `bar/systemic`. Only **L8 and L10** apply the
+> guard, in executable code; eight routes test against the bare bar. The error was made
+> by reading L6's requirement text, which discusses margins, instead of its predicate,
+> which applies none.
+
+`L8` and `L10` test against `bar·(1+MARGIN_GUARD)` or discount the bar by it. L5 tests
+`nitrosourea_persister_kill(ratio) >= required_kp_per_day` **bare**.
 
 | burden | bare verdict | bare pivot | bare failures | guarded pivot | guarded failures |
 |---|---|---|---|---|---|
@@ -117,7 +124,8 @@ spans both candidate scales rather than choosing between them.
    different one — noting that the other candidate reading points the opposite way.
 2. Apply `MARGIN_GUARD` to L5's closure test, so `PARTIAL` rests on an interval rather
    than on 1.7e-18. Recorded rather than applied here: changing a live closure test is
-   a decision for the route's own module.
+   a decision for the route's own module — and per report 071 the guard question is
+   better settled for all ten routes at once than for L5 alone.
 
 ## The pattern across 067–070
 

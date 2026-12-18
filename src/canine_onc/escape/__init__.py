@@ -245,6 +245,15 @@ from canine_onc.escape.glucocorticoid_p53_independence import (
     p53_independent_share_claim,
     radiation_apoptosis_is_p53_dependent,
 )
+from canine_onc.escape.guard_consistency import (
+    GUARD_TOKENS,
+    ROUTES_EXPECTED_TO_APPLY_THE_GUARD,
+    RouteGuardUse,
+    guard_consistency_audit,
+    route_guard_use,
+    the_correction_to_report_070,
+    what_the_guard_costs,
+)
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
 from canine_onc.escape.identifiability import (
@@ -1264,4 +1273,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_exact_tie",
     "the_requirement_ignores_alpha_and_tau",
     "wake_rate_that_retires_the_route",
+    # report 071: which routes apply the margin guard, read from the source
+    "GUARD_TOKENS",
+    "ROUTES_EXPECTED_TO_APPLY_THE_GUARD",
+    "RouteGuardUse",
+    "guard_consistency_audit",
+    "route_guard_use",
+    "the_correction_to_report_070",
+    "what_the_guard_costs",
 ]
