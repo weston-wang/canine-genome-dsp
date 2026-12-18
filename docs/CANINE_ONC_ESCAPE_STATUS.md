@@ -3069,3 +3069,51 @@ measurement's endpoint.
   L6, and nothing in the programme substitutes for it.
 - A general detector for bracketed constants used as point values, and for module constants never
   exported. Both defects were hit again while writing this report.
+
+## Report 113 — L6: a measured kinetic ceiling replaces a confounded clearance rate
+
+`canine_onc.escape.l6_sphase_ceiling`. **L6 stays PARTIAL; the programme stays NOT DURABLE.**
+
+**What the module adds.** Intrathecal cytarabine and methotrexate are both S-phase specific, so
+their kill rate is bounded by the rate at which cells enter S phase. That rate is measured in dogs:
+PMID 10598945 gives median Tpot 3.4 d, Ts 7.23 h, LI 12.49% in 42 dogs with untreated lymphoma, so
+`ln2/Tpot = 0.20387/day`, 2.27× the growth bar.
+
+**It convicts report 107's rate independently of report 112.** The 0.5940–2.9701/day clearance
+bracket is 2.91×–14.57× that ceiling. An S-phase-specific pair cannot produce it; something killing
+outside S contributed, and the one non-cycle-specific modality in those cases is the radiotherapy
+report 112 found by auditing the constant's annotation. Provenance and kinetics convict the same
+number by unrelated routes, which is the strongest corroboration this cell has had.
+
+**The third arm.** The ceiling alone closes up to σ = 2.54e-5/day and fails at 1e-4. A
+non-cycle-specific compartment agent needs supply only 0.00924/day (10.3% of the bar).
+Glucocorticoid apoptosis is transcriptional (NR3C1 → BIM), not cycle-gated, and human triple
+intrathecal chemotherapy already delivers it into the compartment (PMID 11354696). Access is 1.0 by
+construction. The three-arm rate is 0.30387/day and finishes in 76–119 d against the reservoir's
+158.3 d at every declared seeding decade, in 11–17 procedures rather than report 112's 31.
+
+**Reports 109–111's objections are dissolved, not overridden.** The nitrosourea penetration
+midpoint, the steroid efflux edge and the no-induction assumption are all barrier-penetration
+parameters. None applies to a drug placed in the CSF. This is a change of mechanism, not a
+re-reading of the same parameters.
+
+**Why it is still PARTIAL.** The deciding sweep is Tpot over its admissible range (Ts to ln2/bar,
+0.301–7.702 d) and returns PARAMETER_SENSITIVE. The combination closes for Tpot ≤ 6.128 d — a
+cell-loss factor ≥ 20.4% against 55.9% at the measured median — and the fraction of dogs above the
+ceiling is not in hand. `sweep_seeding_at_three_arm_rate` and `sweep_backbone_at_three_arm_rate` are
+both ROBUSTLY_CLOSED and are explicitly declared as *not* the deciding sweep, because electing a
+robust sweep as the deciding one is choosing the sweep that produces the verdict.
+
+**Inventory.** No enumeration or numbers were ported from another branch. The Tpot, Ts and LI
+medians are from PMID 10598945; the second cohort (PMID 8647231, 55 dogs) is cited for per-dog
+measurability and is not used as a value. `LYMPHOMA_BAR_PER_DAY` is imported, not redefined — the
+count of independent definitions stays at 13.
+
+**Blocking quantity, restated.** No longer a prospective trial. It is the fraction of canine
+high-grade lymphomas with Tpot above 6.128 d, and 97 dogs' worth of Tpot already exists in the
+literature (PMID 10598945 n=42, PMID 8647231 n=55). A retrieval, not an experiment.
+
+**A guard that bit.** The claim was first scoped `stratum` on the per-dog result;
+`Provenance.__post_init__` refused it for want of a population fraction, which is precisely what is
+missing. It is scoped `population` instead — the ceiling bounds a mechanism, not a subgroup — and a
+regression test pins that the guard still refuses a fraction-less stratum claim.

@@ -354,6 +354,18 @@
           "37732143"
         ],
         "tests": 12
+      },
+      {
+        "id": "CP-088",
+        "report": "reports/113_the_measured_ceiling_that_convicts_the_rate_and_the_third_arm_that_survives_it.md",
+        "claim": "Intrathecal cytarabine and methotrexate are both S-phase specific, so their kill rate is bounded by the measured canine rate of S-phase entry, ln2/Tpot = 0.20387/day at the median Tpot of 3.4 d in 42 dogs (PMID 10598945). That ceiling convicts report 107's 0.5940-2.9701/day clearance bracket independently of report 112's provenance audit, being 2.91x-14.57x a rate S-phase agents cannot exceed. Adding an intrathecal glucocorticoid, which is not cycle-gated, supplies the 0.00924/day still required and the combination finishes in 76-119 d against the reservoir's 158.3 d at every declared seeding decade.",
+        "status": "computationally_predicted",
+        "route": "L6",
+        "disease": "lymphoma",
+        "verdict_effect": "none; L6 stays PARTIAL and the programme stays NOT DURABLE",
+        "deciding_sweep": "Tpot over (0.301, 7.702] days -> PARAMETER_SENSITIVE",
+        "falsifier": "A canine high-grade lymphoma Tpot distribution in which a material fraction exceeds 6.128 d would refute the closure; a measured canine intrathecal glucocorticoid kill rate below 0.00924/day would refute the third arm.",
+        "negative_result": "Fifth consecutive failure to close L6. The blocking quantity is no longer a prospective canine trial but the upper tail of a Tpot distribution already measured in 97 dogs (PMID 10598945 n=42, PMID 8647231 n=55), which is a literature retrieval."
       }
     ],
     "proposed": [

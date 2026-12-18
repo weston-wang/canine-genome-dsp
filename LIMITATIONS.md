@@ -2636,3 +2636,30 @@ constant defined in one module and never exported. Writing report 112 briefly re
 `ITC_SPACING_DAYS`, which lint caught — and that caught, in turn, that report 108 had defined the
 constant without ever adding it to `__all__`. Both are now fixed; the general detector is still
 unpaid.
+
+## Report 113 — the S-phase ceiling and the third compartment arm (L6, lymphoma)
+
+- **The ceiling is canine; the arm that clears it is not.** `ln2/Tpot = 0.20387/day` rests on
+  measured canine lymphoma kinetics (PMID 10598945, 42 dogs). The intrathecal glucocorticoid that
+  supplies the remaining 0.00924/day does not: it is a **site transfer** of this repository's
+  systemic canine glucocorticoid price into the CNS compartment, and intrathecal glucocorticoid is
+  **not attested anywhere in the canine CNS lymphoma record**. The seven-dog series used cytarabine
+  and methotrexate without a steroid. The transfer is tolerable only because the requirement is
+  10.8× below the transferred value, and the module declares it rather than relying on it.
+- **Saturating exposure is transferred from six children under three years.** PMID 19492871's
+  7–14-day window above the cytotoxic threshold is liposomal cytarabine, intraventricular, human,
+  n=6. The kinetic ceiling does not depend on it; the 7-day dosing interval does.
+- **Only Tpot's median is in hand.** The closure requires Tpot ≤ 6.128 d and the measured median is
+  3.4 d, but the fraction of dogs above the ceiling is unknown. The cell-loss restatement (closes
+  iff cell loss ≥ 20.4%, measured median 55.9%) is arithmetic on the same median, not a second
+  measurement. The route is PARTIAL for exactly this reason.
+- **No measured canine cell-loss factor exists in this repository.** The argument that
+  Tpot ∈ (6.128, 7.702] — four of five cells born surviving — is implausible for high-grade
+  lymphoma is stated and *not* used to close the window.
+- **The ceiling bounds the cycling population only.** An S-phase-specific agent cannot kill a cell
+  that never enters S at any exposure. That is L5's route; it is closed separately and is not
+  re-closed here.
+- **`tpot_from_labelling_index()` disagrees with the reported median in the favourable direction**
+  (2.412 d at λ=1 versus 3.4 d), which would raise the ceiling. The reported median is used
+  throughout as the conservative input. A ratio of medians is not the median of a ratio, so this is
+  a consistency check, not a competing value.

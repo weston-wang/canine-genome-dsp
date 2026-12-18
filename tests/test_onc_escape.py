@@ -13497,3 +13497,252 @@ def test_report_112_module_is_exported():
     from canine_onc.escape import l6_combined_arm_audit as m
 
     assert [n for n in m.__all__ if n not in escape.__all__] == []
+
+
+# ---------------------------------------------------------------------------
+# report 113 -- the measured canine S-phase ceiling and the third compartment arm
+# ---------------------------------------------------------------------------
+
+
+def test_sphase_ceiling_is_ln2_over_the_measured_canine_tpot() -> None:
+    import math
+
+    from canine_onc.escape import l6_sphase_ceiling as mod
+
+    ceiling = mod.kinetic_ceiling()
+    assert ceiling.tpot_days == mod.CANINE_TPOT_MEDIAN_DAYS == 3.4
+    assert ceiling.sphase_entry_rate_per_day == pytest.approx(
+        math.log(2.0) / 3.4, rel=1e-12
+    )
+    assert ceiling.sphase_entry_rate_per_day == pytest.approx(0.20387, abs=1e-5)
+    assert ceiling.multiple_of_bar == pytest.approx(2.265, abs=1e-3)
+
+
+def test_tpot_cannot_exceed_the_zero_cell_loss_doubling_time() -> None:
+    import math
+
+    from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l6_sphase_ceiling import (
+        KineticCeiling,
+        tpot_absolute_max_days,
+    )
+
+    assert tpot_absolute_max_days() == pytest.approx(
+        math.log(2.0) / LYMPHOMA_BAR_PER_DAY, rel=1e-12
+    )
+    assert tpot_absolute_max_days() == pytest.approx(7.702, abs=1e-3)
+    with pytest.raises(ValueError, match="zero cell loss"):
+        KineticCeiling(tpot_days=9.0, bar_per_day=LYMPHOMA_BAR_PER_DAY)
+    with pytest.raises(ValueError, match="must be positive"):
+        KineticCeiling(tpot_days=0.0, bar_per_day=LYMPHOMA_BAR_PER_DAY)
+
+
+def test_the_cell_loss_restatement_is_the_same_arithmetic() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        kinetic_ceiling,
+        tpot_closure_ceiling_days,
+    )
+
+    assert kinetic_ceiling().cell_loss_factor == pytest.approx(0.559, abs=1e-3)
+    at_ceiling = kinetic_ceiling(tpot_closure_ceiling_days()).cell_loss_factor
+    assert at_ceiling == pytest.approx(0.204, abs=2e-3)
+    # the failing window is where nearly every cell born survives
+    assert kinetic_ceiling(7.70).cell_loss_factor < 0.01
+
+
+def test_the_labelling_index_cross_check_runs_shorter_not_longer() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        CANINE_TPOT_MEDIAN_DAYS,
+        tpot_from_labelling_index,
+    )
+
+    # a shorter Tpot would RAISE the ceiling, so the reported median is the conservative input
+    assert tpot_from_labelling_index() < CANINE_TPOT_MEDIAN_DAYS
+    assert tpot_from_labelling_index() == pytest.approx(2.412, abs=1e-3)
+    assert tpot_from_labelling_index(0.693) == pytest.approx(1.671, abs=1e-3)
+    with pytest.raises(ValueError, match=r"\(0, 1\]"):
+        tpot_from_labelling_index(1.5)
+
+
+def test_the_kinetic_ceiling_convicts_report_107s_clearance_bracket() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        the_ceiling_convicts_the_clearance_bracket,
+    )
+
+    conviction = the_ceiling_convicts_the_clearance_bracket()
+    assert conviction["slow_end_multiple_of_ceiling"] == pytest.approx(2.91, abs=0.02)
+    assert conviction["fast_end_multiple_of_ceiling"] == pytest.approx(14.57, abs=0.05)
+    # an S-phase-specific pair cannot exceed the ceiling, so the bracket needs another killer
+    assert conviction["clearance_slow_per_day"] > conviction["ceiling_per_day"]
+    assert "radiotherapy" in str(conviction["verdict"])
+
+
+def test_sphase_arm_alone_leaves_the_route_turning_on_the_seeding_rate() -> None:
+    from canine_onc.escape.l6_intrathecal_arm import SEEDING_RATE_SWEEP_PER_DAY
+    from canine_onc.escape.l6_sphase_ceiling import (
+        seeding_decision_boundary,
+        sphase_alone_table,
+    )
+
+    rows = sphase_alone_table()
+    closes = {sigma: ok for sigma, _need, ok in rows}
+    assert closes[1e-8] and closes[1e-6] and closes[1e-5]
+    assert not closes[1e-4]
+    lo, hi = SEEDING_RATE_SWEEP_PER_DAY
+    boundary = seeding_decision_boundary()
+    assert lo < boundary < hi
+    assert boundary == pytest.approx(2.542e-5, rel=1e-2)
+
+
+def test_the_third_arm_requirement_is_small_and_the_steroid_clears_it() -> None:
+    from canine_onc.escape.l6_glucocorticoid_access import PREDNISOLONE_RATE_PER_DAY
+    from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l6_sphase_ceiling import (
+        required_non_cycle_specific_rate,
+        steroid_transfer_floor,
+    )
+
+    need = required_non_cycle_specific_rate()
+    assert need == pytest.approx(0.00924, abs=1e-4)
+    assert need < 0.11 * LYMPHOMA_BAR_PER_DAY * 1.05
+    assert PREDNISOLONE_RATE_PER_DAY / need > 10.0
+    assert steroid_transfer_floor() == pytest.approx(0.0924, abs=1e-3)
+
+
+def test_the_three_arm_combination_closes_at_every_declared_seeding_decade() -> None:
+    from canine_onc.escape.l6_combined_arm_audit import combined_verdict
+    from canine_onc.escape.l6_sphase_ceiling import three_arm_rate, three_arm_schedule
+
+    rate = three_arm_rate()
+    assert rate == pytest.approx(0.30387, abs=1e-5)
+    for sigma in (1e-8, 1e-7, 1e-6, 1e-5, 1e-4):
+        assert combined_verdict(rate, seeding_rate_per_day=sigma).adds_no_duration
+    rows = three_arm_schedule()
+    assert len(rows) == 5
+    assert all(days <= 158.4 for _s, days, _n in rows)
+    # fewer procedures than report 112's conventional-cytarabine schedule
+    assert max(n for _s, _d, n in rows) < 31
+
+
+def test_the_deciding_sweep_is_tpot_and_the_route_stays_partial() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        THE_DECIDING_SWEEP_MUST_BE_TPOT,
+        sweep_tpot,
+        tpot_absolute_max_days,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_tpot()
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert res.hi == pytest.approx(tpot_absolute_max_days(), rel=1e-12)
+    assert 0.0 < res.closed_fraction < 1.0
+    assert not res.is_decisive
+    assert "produces the verdict" in THE_DECIDING_SWEEP_MUST_BE_TPOT
+
+
+def test_the_robust_sweeps_are_declared_as_not_the_deciding_one() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        sweep_backbone_at_three_arm_rate,
+        sweep_seeding_at_three_arm_rate,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    for res in (sweep_seeding_at_three_arm_rate(), sweep_backbone_at_three_arm_rate()):
+        assert res.verdict is RobustVerdict.ROBUSTLY_CLOSED
+        assert res.n_closed == res.n_samples
+        # each is explicitly contingent, so neither can stand alone as the decision
+        assert res.contingent_on
+
+
+def test_tpot_closure_ceiling_sits_above_the_measured_median() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        CANINE_TPOT_MEDIAN_DAYS,
+        per_dog_closure,
+        tpot_absolute_max_days,
+        tpot_closure_ceiling_days,
+    )
+
+    ceiling = tpot_closure_ceiling_days()
+    assert ceiling == pytest.approx(6.128, abs=1e-2)
+    assert CANINE_TPOT_MEDIAN_DAYS < ceiling < tpot_absolute_max_days()
+    per_dog = per_dog_closure()
+    assert per_dog["margin_at_the_median"] == pytest.approx(ceiling / 3.4, rel=1e-9)
+    assert "not in hand" in str(per_dog["this_is_a_stratum_claim_not_a_population_claim"])
+
+
+def test_report_111s_three_objections_are_dissolved_not_overridden() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import the_three_objections_are_dissolved
+
+    dissolved = the_three_objections_are_dissolved()
+    assert len(dissolved) == 4
+    for key in (
+        "nitrosourea penetration midpoint",
+        "steroid efflux at the favourable edge",
+        "no P-gp induction over a four-month course",
+    ):
+        assert key in dissolved
+        assert len(dissolved[key]) > 60
+    assert (
+        "dissolved rather than overridden"
+        in dissolved["why this is not the same closure re-read"]
+    )
+
+
+def test_sphase_ceiling_claim_is_transferred_with_a_named_source_measurement() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_glucocorticoid_access import PREDNISOLONE_RATE_PER_DAY
+    from canine_onc.escape.l6_sphase_ceiling import sphase_ceiling_claim
+
+    claim = sphase_ceiling_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.grade.closes
+    assert not claim.is_open
+    assert claim.load_bearing
+    # population-scoped because the ceiling bounds a MECHANISM, not a subgroup
+    assert claim.provenance.scope == "population"
+    assert claim.provenance.transfer_direction
+    assert claim.provenance.transferred_value == PREDNISOLONE_RATE_PER_DAY
+    assert claim.provenance.transferred_from
+    assert "L6" in claim.tags and "report-113" in claim.tags
+
+
+def test_a_stratum_claim_without_a_fraction_is_still_refused() -> None:
+    """The guard that forced report 113's claim to be population-scoped must still bite."""
+    from canine_onc.escape.evidence import Grade, Provenance
+
+    # MEASURED, so the transfer-direction guard does not fire first and mask this one
+    with pytest.raises(ValueError, match="fraction of the population"):
+        Provenance(grade=Grade.MEASURED, source="PMID:10598945", scope="stratum")
+
+
+def test_the_sphase_module_does_not_redefine_the_growth_bar() -> None:
+    from pathlib import Path
+
+    from canine_onc.escape import l6_intrathecal_arm, l6_sphase_ceiling
+
+    assert (
+        l6_sphase_ceiling.LYMPHOMA_BAR_PER_DAY
+        is l6_intrathecal_arm.LYMPHOMA_BAR_PER_DAY
+    )
+    source = Path(l6_sphase_ceiling.__file__).read_text(encoding="utf-8")
+    assert "\nLYMPHOMA_BAR_PER_DAY" not in source
+
+
+def test_three_arm_rate_validates_its_transfer_fraction() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import three_arm_rate
+
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        three_arm_rate(steroid_fraction=1.5)
+    with pytest.raises(ValueError, match=r"\[0, 1\]"):
+        three_arm_rate(steroid_fraction=-0.1)
+
+
+def test_report_113_does_not_move_the_lymphoma_program_verdict() -> None:
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+    assert summary["conjunction_holds"] is False
+    assert summary["verdict"] == "NOT DURABLE"
