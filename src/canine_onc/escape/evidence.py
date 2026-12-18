@@ -22,6 +22,18 @@ disease / class transfer is acceptable *if justified in writing* and graded
 
 No input may be tuned to force a closure; a transfer bounds a quantity (floor
 or ceiling), it never *contradicts* the native number for another compound.
+
+Scope (added in report 040)
+---------------------------
+``Provenance`` also records WHO a claim is about. Every cell written before that
+report meant the whole disease, so ``scope`` defaults to ``"population"`` and
+nothing existing changes. The axis was added because report 031 found a real
+expressiveness gap: a closure that holds only for a named sub-class -- a
+venetoclax-sensitive stratum, a B- rather than T-lineage tumour -- could not be
+written down at all, so it had to be reported as if it were population-wide or
+not at all. Both are wrong. A ``"stratum"`` claim must state the fraction it
+covers and how that fraction was established, so it can never be silently read
+as a population closure.
 """
 
 from __future__ import annotations
@@ -67,6 +79,14 @@ class Provenance:
     note: str = ""
     # for a transfer: what differs and which way it pushes the quantity
     transfer_direction: str = ""
+    # WHO the claim is about. Defaults to the whole disease, which is what every
+    # cell written before report 040 meant, so existing cells are unaffected.
+    scope: str = "population"
+    # for a stratum-scoped claim: the fraction of the population it covers, and
+    # how that fraction was established. A stratum claim is NOT a population
+    # claim, and reporting one as the other is the error this field prevents.
+    scope_fraction: float | None = None
+    scope_basis: str = ""
 
     def __post_init__(self) -> None:
         if not self.source:
@@ -76,6 +96,34 @@ class Provenance:
                 "a TRANSFERRED claim must state the transfer direction "
                 "(what differs and which way it pushes the quantity)"
             )
+        if self.scope not in {"population", "stratum", "individual"}:
+            raise ValueError(
+                f"scope must be population, stratum or individual; got {self.scope!r}"
+            )
+        if self.scope == "stratum":
+            if self.scope_fraction is None:
+                raise ValueError(
+                    "a STRATUM-scoped claim must state what fraction of the population it "
+                    "covers -- otherwise it reads as a population claim, which is the "
+                    "overstatement this field exists to prevent"
+                )
+            if not 0.0 < self.scope_fraction <= 1.0:
+                raise ValueError(
+                    f"scope_fraction must lie in (0, 1]; got {self.scope_fraction}"
+                )
+            if not self.scope_basis.strip():
+                raise ValueError(
+                    "a STRATUM-scoped claim must say how its fraction was established"
+                )
+        elif self.scope_fraction is not None:
+            raise ValueError(
+                f"scope_fraction is only meaningful for a stratum; scope is {self.scope!r}"
+            )
+
+    @property
+    def is_population_wide(self) -> bool:
+        """A closure that applies to the whole disease, not a named sub-class."""
+        return self.scope == "population"
 
 
 @dataclass(frozen=True)

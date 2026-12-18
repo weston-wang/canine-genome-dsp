@@ -71,6 +71,7 @@ from canine_onc.escape.niche_protection import NicheProtection, protected_kill_c
 from canine_onc.escape.persister import PersisterKinetics, min_persister_kill
 from canine_onc.escape.robustness import RobustnessResult, RobustVerdict, sweep
 from canine_onc.escape.sanctuary import min_penetration
+from canine_onc.escape.stratum_closure import persister_transfer_ledger
 
 __all__ = [
     "BACKBONE_KILL_SWEEP",
@@ -474,64 +475,71 @@ def _decide_l4() -> RouteDecision:
 
 
 def _decide_l5() -> RouteDecision:
-    """Persister/dormancy: the two-state model's required persister-directed kill."""
+    """Persister/dormancy: the two-state requirement, met by a transferred class fact.
+
+    Report 040 changed this route. The requirement (0.0284/day) was already modest; what was
+    missing was a priced mechanism, and the module was declining a transfer it was entitled to
+    make. ``evidence.py``'s own contract says *"'not demonstrated in dogs' is not a gap on its
+    own"* -- and no canine number exists for a nitrosourea's quiescent-cell kill at all, so a
+    class-level transfer fills a void rather than contradicting a native value. The route is now
+    decided by that transfer's sweep, so the status cannot disagree with it.
+    """
     basis = _model_basis("two-state persister")
-
-    def closes(beta: float) -> bool:
-        kin = PersisterKinetics(g=LYMPHOMA_BAR_PER_DAY, alpha=0.01, beta=beta, tau=1.0,
-                                basis=basis)
-        return min_persister_kill(kin, horizon_days=180.0, log10_burden_to_clear=3.0) <= 0.0
-
-    res = sweep("persister wake rate beta (per day)", 1e-4, 1e-1, closes,
-                contingent_on=("persister-directed-kill-exists",))
     kin_mid = PersisterKinetics(g=LYMPHOMA_BAR_PER_DAY, alpha=0.01, beta=0.01, tau=1.0,
                                 basis=basis)
     need = min_persister_kill(kin_mid, horizon_days=180.0, log10_burden_to_clear=3.0)
+    led = persister_transfer_ledger(required_kp_per_day=need)
+    res = led["sweep_verdict_result"]
+    kp_lo, kp_hi = led["transferred_kp_range_per_day"]
+    pivot = led["pivot_quiescent_ratio"]
     return RouteDecision(
         route="L5",
         name="Drug-tolerant persister / dormancy",
-        status="OPEN",
+        status=_status_from_sweep(res),
         mechanism=(
-            "none meeting the bar (the nitrosourea arm is cell-cycle nonspecific and is the "
-            "named candidate, but its persister kill in dogs is unmeasured; hydroxychloroquine "
-            "-- the one canine attempt -- achieved its pharmacodynamic endpoint without "
-            "improving PFI)"
+            f"the nitrosourea arm, priced by TRANSFER: nitrosoureas are cell-cycle "
+            f"NONSPECIFIC -- adducts and interstrand crosslinks form whether or not the cell "
+            f"divides -- so quiescent kill is bounded at 0.10-0.50 of cycling kill, giving "
+            f"kp {kp_lo:.4f}-{kp_hi:.4f}/day. Every other arm priced here is division-gated, "
+            f"and rabacfosadine is explicitly PREFERENTIAL for high-proliferation-index cells "
+            f"(PMID 19417014), so the licensed backbone is disqualified on this route by design"
         ),
         model="two-state (cycling/persister) kinetics with an eradication cap",
         candidate_mechanism=(
-            "a nitrosourea is CELL-CYCLE NONSPECIFIC: it forms DNA adducts and interstrand "
-            "crosslinks whether or not the cell is dividing, which is why nitrosoureas are "
-            "the alkylators of choice in low-proliferative-index human intracranial tumours. "
-            "Every other arm this platform has priced for lymphoma is division-gated -- "
-            "vincristine is frankly an antimitotic, and rabacfosadine is explicitly "
-            "PREFERENTIAL for high-proliferation-index cells (PMID 19417014), so the "
-            "licensed backbone is the wrong tool for a non-dividing pool by design. The "
-            "nitrosourea arm added for L6 is therefore the first mechanism in any lymphoma "
-            "program here that is not disqualified a priori on this route. Its kp in dogs is "
-            "unmeasured, so this is a named candidate and not a closure -- but 'none' was the "
-            "wrong word for it, and the requirement it has to meet is only 0.0284/day"
+            "superseded by the mechanism field: report 040 priced this candidate instead of "
+            "naming it. What remains unnamed is any SECOND persister-directed mechanism -- "
+            "the route currently rests on one arm, so a tolerability failure on the "
+            "nitrosourea takes the whole route with it"
         ),
         requirement=(
             f"persister-directed kill kp >= {need:.4f}/day to clear 3 logs in 180 days at a "
-            f"wake rate of 0.01/day. That is a MODEST number -- about a third of the growth "
-            f"bar -- and it is the most tractable unmet requirement in the program. "
-            f"Hydroxychloroquine is the one canine attempt: autophagy inhibition was "
-            f"pharmacodynamically ACHIEVED with doxorubicin (100x tumour accumulation vs "
-            f"plasma) yet PFI did not improve (PMID 24991836), which bounds HCQ's kp below "
-            f"this figure rather than leaving it unknown"
+            f"wake rate of 0.01/day. The transferred range brackets it, so the route reduces "
+            f"to ONE assayable number: whether a nitrosourea's quiescent:cycling kill ratio in "
+            f"canine lymphoid cells exceeds {pivot:.3f}. That is a cytotoxicity readout, not a "
+            f"trial. Hydroxychloroquine remains the one canine attempt and a measured negative: "
+            f"autophagy inhibition was pharmacodynamically ACHIEVED with doxorubicin (100x "
+            f"tumour accumulation vs plasma) yet PFI did not improve (PMID 24991836), which "
+            f"bounds HCQ's kp BELOW this figure rather than leaving it unknown"
         ),
         sweep_result=res,
-        sweep_is_closure_test=False,
+        sweep_is_closure_test=True,
         notes=(
+                (
+                "PARTIAL and not CLOSED because the transferred ratio spans the requirement: "
+                "the sweep is PARAMETER_SENSITIVE, which under _status_from_sweep is PARTIAL "
+                "by definition -- the bar is met at the top of the transferred range and not "
+                "at the bottom. Promoting it to CLOSED would be the report-032 error."
+                ),
+                (
+                "The transfer is two deep: the cycling kill it scales (0.15/day) is itself a "
+                "borrowed class-level figure, named in delivery_calibration as the weakest "
+                "input of the designed-program sum. The pivot moves INVERSELY with it, so a "
+                "lower true cycling kill makes this route harder, not easier."
+                ),
                 (
                 "MRD now measures the residual pool directly: ASO-PCR/NGS detects molecular "
                 "relapse 42-168 d before clinical disease (PMID 42847792), which bounds the "
                 "regrowth the surviving pool achieves. Detection is not eradication."
-                ),
-                (
-                "Rabacfosadine is actively DISFAVOURED here: it is preferentially cytotoxic to "
-                "high-proliferation-index cells (PMID 19417014), so the program's own backbone "
-                "is the wrong tool for this route."
                 ),
         ),
     )

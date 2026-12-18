@@ -783,3 +783,55 @@ delivery bracket. So the route turns on the same single delivery-efficiency meas
 
 **This is a negative result and it is first-class output.** The remaining routes cannot be
 closed by cleverness about schedule; a potency measurement is genuinely required.
+
+## Report 040 — stratum scope, and the transfer that was being declined
+
+Two of the four open lymphoma routes were blocked by this platform, not by the biology.
+
+**Scope is now expressible.** `Provenance` carries `scope` ∈ {population, stratum, individual}
+with `scope_fraction` and `scope_basis`, validated so a stratum claim must name its fraction and
+basis and a non-stratum claim is refused one. `is_population_wide` is false on a stratum claim, so
+it cannot be quoted as the disease-level verdict — the overstatement report 032 had to correct
+twelve times is now prevented by construction. `personalization.scope_is_expressible()` returns
+`True`; every pre-040 claim defaults to `population`, so nothing on record changed meaning.
+
+**L4, re-decided by distribution and split by lineage.** Fit a log-normal
+(`σ² = ln(1+(s/m)²)`, `μ = ln m − σ²/2`) *and* a gamma (`k=(m/s)²`, `θ=s²/m`) to the published
+two-moment canine venetoclax summary, and claim a stratum only where both agree. Run on **both
+lineages of the same study** (PMID 36433867):
+
+| lineage | published | median | mean/median | log-normal | gamma | agree |
+|---|---|---|---|---|---|---|
+| B (non-indolent) | 288 ± 700 µM | 109.6 µM | 2.6× | 0.0004–0.0425 | 0.3062–0.4518 | **no (840×)** |
+| T | 0.023 ± 0.018 µM | 0.0181 µM | 1.3× | 1.000 | 1.000 | **yes** |
+
+- **T-lineage: CLOSED, stratum-scoped.** 1–10 µM sits 55–552× above the median; robust by more
+  than two further logs (still closes at 0.0036 µM). Graded `DERIVED`, fraction recorded at the
+  floor of an assumed 20–40% share, which enters no closure test.
+  `identifiability.T_CELL_OPPORTUNITY` identified this parameter and recorded that acting on it
+  needed a disease universe the platform lacks; the scope axis supplies the third option.
+  **Credit is that module's.**
+- **B-lineage: OPEN.** A gamma of shape 0.169 piles mass at zero and the log-normal does not:
+  two moments do not pin the left tail, and the left tail *is* the stratum. A negative result
+  about the **publication** — the 18 per-dog EC₅₀ values settle it and no modelling replaces them.
+- **No human potency is imported.** Nanomolar human venetoclax against a measured canine 288 µM
+  mean would be substituting a foreign number for a **contrary native** one (invariant 2).
+- **The T closure does not move the designed program**, which is B-lineage (anti-CD20 arm,
+  L2 = CD20 loss). Borrowing it across strata is what invariant 7 forbids.
+
+**L5: OPEN → PARTIAL.** Nitrosoureas are cell-cycle **nonspecific** (adducts and interstrand
+crosslinks regardless of phase — the reason they are the alkylators of choice in low-growth-fraction
+human intracranial tumours). Transferred as a bound, 0.10–0.50 of cycling kill, direction written
+down, graded `TRANSFERRED`: `kp` = 0.0150–0.0750/day against a 0.0284/day requirement →
+`PARAMETER_SENSITIVE` → **PARTIAL**, pivoting on whether the quiescent:cycling ratio exceeds
+**0.189**. Legitimate because **no canine number for that quantity exists at all** — the transfer
+fills a void rather than contradicting a native value. That is the boundary: *extrapolate where
+there is no data* and *overwrite data you dislike* are different operations.
+
+**A false negative caught in this work.** The gamma CDF's series expansion returns 0 beyond
+`x = k+1` (the `exp(−x)` factor underflows while the sum diverges), which produced a spurious
+"sensitive fraction 0.0000" at 10 µM on the first T-lineage run. Replaced with the standard
+series/continued-fraction split and verified against the exponential closed form at shape 1.
+A numerical bug in a closure test is **not** symmetric in its consequences.
+
+**Designed program after 040: 2 CLOSED / 5 PARTIAL / 3 OPEN — verdict unchanged, NOT DURABLE.**

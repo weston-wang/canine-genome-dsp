@@ -331,3 +331,42 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - The 70-day on-time and 105-day off-time are the most favourable realistic assumptions
   (intervention as soon as molecular relapse could be detected). They are not a canine
   protocol.
+
+## Stratum scope and transfer-derived closure (report 040)
+
+- `Provenance` now carries `scope` (population / stratum / individual). **Every claim written
+  before report 040 defaults to `population`**, which is what they already meant — but the
+  default means an un-audited pre-040 claim has not been *checked* for whether it was really a
+  stratum claim all along. Only the two claims written in report 040 are scope-audited.
+- The **achievable venetoclax exposure (1–10 µM) is assumed**; this platform cites no canine
+  venetoclax PK study. It is swept one log. It is not load-bearing for the T-lineage closure
+  (which survives a further two logs, down to 0.0036 µM) and it is not what refuses the
+  B-lineage (the families disagree at every exposure in the sweep) — but it is an assumption
+  in both.
+- The **T-lineage share of canine lymphoma (20–40%) is assumed and swept.** It enters no
+  closure test and is recorded at its floor, so the claim understates its reach. This platform
+  holds no canine-measured immunophenotype split.
+- **A stratum closure is not a population closure.** For dogs outside the stratum L4 is exactly
+  as open as before. `is_population_wide` is false on such a claim precisely so it cannot be
+  quoted as the disease-level result.
+- The T-lineage L4 closure **does not move the designed lymphoma program**, which is a B-lineage
+  program (anti-CD20 arm, L2 = CD20 loss). It is a closure for a different program over a
+  different stratum, and that program's other nine routes are **not** decided anywhere.
+- The **B-lineage refusal is about the publication, not the biology.** Two moments do not
+  determine the left tail; the 18 per-dog EC₅₀ values do, and they exist. No amount of further
+  modelling substitutes for them, and saying otherwise would be the failure mode this report
+  was written to avoid.
+- The **nitrosourea cycling kill (0.15/day) that L5's transfer scales is a borrowed class-level
+  figure**, already named in `delivery_calibration` as the weakest input of the designed-program
+  sum. The L5 pivot (0.189) moves inversely with it, so a lower true cycling kill makes the
+  route harder, not easier. The L5 chain is **two transfers deep** and is graded `TRANSFERRED`
+  for that reason rather than `DERIVED`.
+- **A transfer that would overwrite contrary canine data is not available**, and this is the
+  boundary the report draws: L5's transfer fills a void (no canine number for quiescent kill
+  exists); an L4 transfer of human nanomolar venetoclax potency would contradict a measured
+  canine 288 µM mean, and is refused under invariant 2.
+- The gamma CDF initially returned **0 instead of 1** deep in the tail (series expansion used
+  beyond its convergence range). That is a *false-negative* failure mode — it manufactures
+  refusals — and it was live in the first run of this module. It is now verified against the
+  exponential closed form, but it is a reminder that a numerical bug in a closure test is not
+  symmetric in its consequences.

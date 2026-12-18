@@ -3369,19 +3369,50 @@ def test_personalization_enlarges_no_agent_set_so_axis_coverage_is_invariant():
     assert len(agent_axes()) == len(therapies)
 
 
-def test_the_claim_scope_gap_is_asserted_and_will_flip_when_it_is_fixed():
-    """Provenance cannot say WHO a claim is about; this test documents that as a defect."""
+def test_the_claim_scope_gap_report_031_found_is_now_fixed():
+    """Report 031 found Provenance could not say WHO a claim is about. Report 040 fixed it."""
     from canine_onc.escape.personalization import (
         PatientScope,
         personalization_effect,
         scope_is_expressible,
     )
 
-    assert not scope_is_expressible(), (
-        "a scope field was added to Provenance -- update personalization.py and this test"
-    )
+    assert scope_is_expressible()
     assert personalization_effect().changes_claim_scope
     assert {s.name for s in PatientScope} == {"POPULATION", "STRATUM", "INDIVIDUAL"}
+
+
+def test_scope_defaults_to_population_so_nothing_written_before_040_changed():
+    from canine_onc.escape.evidence import Grade, Provenance
+
+    p = Provenance(grade=Grade.MEASURED, source="PMID:1")
+    assert p.scope == "population"
+    assert p.is_population_wide
+    assert p.scope_fraction is None
+
+
+def test_a_stratum_claim_cannot_masquerade_as_a_population_one():
+    """A stratum closure must state its fraction and how the fraction was established."""
+    from canine_onc.escape.evidence import Grade, Provenance
+
+    with pytest.raises(ValueError, match="must state what fraction"):
+        Provenance(grade=Grade.DERIVED, source="derivation:x", scope="stratum")
+    with pytest.raises(ValueError, match="how its fraction was established"):
+        Provenance(
+            grade=Grade.DERIVED, source="derivation:x", scope="stratum", scope_fraction=0.04
+        )
+    with pytest.raises(ValueError, match="only meaningful for a stratum"):
+        Provenance(grade=Grade.DERIVED, source="derivation:x", scope_fraction=0.04)
+    with pytest.raises(ValueError, match="must lie in"):
+        Provenance(
+            grade=Grade.DERIVED, source="derivation:x", scope="stratum",
+            scope_fraction=1.5, scope_basis="b",
+        )
+    ok = Provenance(
+        grade=Grade.DERIVED, source="derivation:x", scope="stratum",
+        scope_fraction=0.04, scope_basis="log-normal fit to a published mean and SD",
+    )
+    assert not ok.is_population_wide
 
 
 def test_the_honest_discrimination_figure_is_the_test_set_one():
@@ -4044,15 +4075,20 @@ def test_every_open_route_names_a_candidate_mechanism_rather_than_only_none():
 
 
 def test_the_persister_candidate_is_the_non_division_gated_arm():
-    """L5's ledgers said 'none'; the nitrosourea added for L6 is cell-cycle nonspecific."""
+    """L5's ledgers said 'none'; the nitrosourea added for L6 is cell-cycle nonspecific.
+
+    Report 040 priced that candidate by transfer instead of leaving it named, so the route is
+    now PARTIAL and the mechanism -- not the candidate field -- carries the pharmacology. The
+    assertion that the licensed backbone is disqualified on this route must survive the move.
+    """
     from canine_onc.escape.lymphoma_closure_program import decide_all_routes
 
     l5 = next(d for d in decide_all_routes() if d.route == "L5")
-    assert l5.status == "OPEN"
-    assert "CELL-CYCLE NONSPECIFIC" in l5.candidate_mechanism
+    assert l5.status == "PARTIAL"
+    assert "NONSPECIFIC" in l5.mechanism
     # And it must say why the licensed backbone cannot serve: rabacfosadine prefers
     # high-proliferation-index cells, so it is disqualified on this route by design.
-    assert "19417014" in l5.candidate_mechanism
+    assert "19417014" in l5.mechanism
 
 
 # ---------------------------------------------------------------------------
@@ -4130,3 +4166,150 @@ def test_the_weak_input_is_swept_and_shown_not_to_be_load_bearing():
     lo = depth_for_last_cell(1e10, 0.03)
     hi = depth_for_last_cell(1e12, 0.03)
     assert hi - lo == pytest.approx(2.0, abs=1e-9)
+
+
+# --- report 040: stratum-scoped closure and transfer-derived kill ----------------------
+
+
+def test_the_gamma_cdf_matches_its_closed_form_special_case():
+    """A numerical model that is wrong deep in the tail manufactures false negatives.
+
+    At shape 1 the gamma reduces to the exponential, whose CDF is closed-form. The module's
+    first implementation used a series expansion everywhere and silently returned 0 for
+    large x, which is precisely the error direction that would have fabricated a refusal.
+    """
+    from canine_onc.escape.stratum_closure import gamma_sensitive_fraction
+
+    for x in (0.1, 0.5, 1.0, 3.0, 10.0, 40.0, 200.0):
+        assert gamma_sensitive_fraction(x, 1.0, 1.0) == pytest.approx(
+            1.0 - math.exp(-x), abs=1e-12
+        )
+
+
+def test_the_two_moment_fit_recovers_the_median_the_published_mean_hides():
+    """A right-skewed summary overstates the typical animal; the fit says by how much."""
+    from canine_onc.escape.stratum_closure import (
+        VENETOCLAX_CANINE_B_CELL_MEAN_UM,
+        lognormal_params,
+        lognormal_quantile,
+    )
+
+    mu, sigma = lognormal_params(VENETOCLAX_CANINE_B_CELL_MEAN_UM, 700.0)
+    assert sigma > 1.0  # SD > 2x mean is heavy skew
+    median = lognormal_quantile(0.5, VENETOCLAX_CANINE_B_CELL_MEAN_UM, 700.0)
+    assert median == pytest.approx(math.exp(mu), rel=1e-6)
+    assert median < VENETOCLAX_CANINE_B_CELL_MEAN_UM / 2.0
+
+
+def test_the_b_lineage_stratum_is_refused_because_the_families_disagree():
+    """The honest negative: two moments do not pin the left tail, and the tail IS the stratum."""
+    from canine_onc.escape.stratum_closure import l4_stratified_verdict
+
+    b = l4_stratified_verdict()["b_lineage"]
+    assert b.families_agree is False
+    assert b.disagreement_fold > 100.0
+    assert l4_stratified_verdict()["b_status"] == "OPEN"
+
+
+def test_the_same_model_closes_the_t_lineage_so_it_discriminates():
+    """A model that returns 'closed' for every input is not a model.
+
+    Same study, same assay, same assumed exposure, opposite verdict -- that asymmetry is the
+    evidence the distributional test discriminates rather than rubber-stamps.
+    """
+    from canine_onc.escape.stratum_closure import l4_stratified_verdict
+
+    v = l4_stratified_verdict()
+    assert v["t_lineage"].families_agree is True
+    assert v["b_lineage"].families_agree is False
+    assert v["t_lineage"].median_um < v["b_lineage"].median_um / 1000.0
+
+
+def test_no_human_potency_is_imported_for_the_contrary_canine_number():
+    """Invariant 2: a transfer may fill a void, never overwrite a contrary native value."""
+    from canine_onc.escape import stratum_closure as sc
+
+    note = sc.venetoclax_stratum().claim.provenance.note.lower()
+    assert "no human potency is imported" in note
+    assert "contrary" in note
+    # Every priced concentration in the module is canine-sourced or an explicit assumption.
+    assert sc.VENETOCLAX_CANINE_B_CELL_MEAN_UM == 288.0
+    assert sc.T_LINEAGE_EC50_MEAN_UM == 0.023
+
+
+def test_a_t_stratum_closure_cannot_be_read_as_a_population_closure():
+    """Report 032's error, structurally prevented: the scope axis is carried on the claim."""
+    from canine_onc.escape.stratum_closure import t_lineage_stratum
+
+    prov = t_lineage_stratum().claim.provenance
+    assert prov.scope == "stratum"
+    assert prov.is_population_wide is False
+    assert 0.0 < prov.scope_fraction <= 1.0
+    assert prov.scope_basis
+
+
+def test_the_t_stratum_closure_does_not_move_the_designed_b_cell_program():
+    """Invariant 7: a closure established elsewhere is never promoted into another cell."""
+    from canine_onc.escape.stratum_closure import l4_stratified_verdict
+
+    v = l4_stratified_verdict()
+    assert v["moves_designed_program"] is False
+    assert v["designed_program_status"] == "OPEN"
+    assert "anti-CD20" in v["why_it_does_not_move_the_designed_program"]
+
+
+def test_the_persister_transfer_is_graded_transferred_with_a_direction():
+    """'Not demonstrated in dogs' is not a gap; an ungrounded transfer is."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.stratum_closure import persister_transfer_ledger
+
+    claim = persister_transfer_ledger()["claim"]
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert "BELOW" in claim.provenance.transfer_direction
+    assert "ABOVE" in claim.provenance.transfer_direction
+    assert claim.provenance.grade.closes
+
+
+def test_the_persister_route_turns_on_one_assayable_ratio():
+    """L5 moves OPEN -> PARTIAL and names the single number that decides it."""
+    from canine_onc.escape.stratum_closure import (
+        QUIESCENT_KILL_RATIO,
+        persister_transfer_ledger,
+    )
+
+    led = persister_transfer_ledger()
+    assert led["status"] == "PARTIAL"
+    assert led["sweep_verdict"] == "PARAMETER_SENSITIVE"
+    lo, hi = QUIESCENT_KILL_RATIO
+    assert lo < led["pivot_quiescent_ratio"] < hi
+
+
+def test_the_persister_kill_scales_linearly_and_refuses_impossible_ratios():
+    """Guard the arithmetic the route's verdict rests on."""
+    from canine_onc.escape.stratum_closure import nitrosourea_persister_kill
+
+    assert nitrosourea_persister_kill(0.5) == pytest.approx(
+        2.0 * nitrosourea_persister_kill(0.25)
+    )
+    for bad in (0.0, -0.1, 1.5):
+        with pytest.raises(ValueError):
+            nitrosourea_persister_kill(bad)
+
+
+def test_the_program_reports_the_l5_transfer_rather_than_stranding_it():
+    """A module result that never reaches the program summary has not moved anything."""
+    from canine_onc.escape.lymphoma_closure_program import (
+        decide_all_routes,
+        program_closure_summary,
+    )
+
+    summary = program_closure_summary()
+    assert "L5" in summary["partial"]
+    assert "L5" not in summary["open"]
+    (l5,) = [d for d in decide_all_routes() if d.route == "L5"]
+    assert l5.sweep_is_closure_test is True
+    assert l5.sweep_verdict == "PARAMETER_SENSITIVE"
+    assert "TRANSFER" in l5.mechanism
+    # The conjunction is unmoved: closing one route does not make a program durable.
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
