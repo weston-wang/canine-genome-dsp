@@ -561,3 +561,20 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - Seven of the ten routes close on DERIVED (rigorous-model) evidence rather than canine
   measurement. That meets invariant 7's bar, but a model is not a measurement and the report says
   which is which, route by route.
+
+## Report 049 — the obtainable program with radiotherapy
+
+- PMID:42525883 is **retrospective case-control, not randomised**. Allocation was not controlled
+  and selection risk is unremoved by any sweep.
+- Grade 3–4 toxicity occurred in **4.5% of administered treatments**, with 39 dose reductions and
+  74 delays over a 28-week protocol in a 30-dog subset. **No toxicity is modelled anywhere.**
+- The **L6 closure is about field coverage, not cure.** An external beam needs no penetration
+  fraction because it crosses no barrier, but dose sufficiency *inside* the field is a separate
+  question this report does not answer, and report 047's coupling still applies to the apoptotic
+  fraction of the dose.
+- **Radiotherapy makes L8 worse**, not better: the oxygen enhancement ratio protects hypoxic
+  niche-resident cells 2–3×. The program still contains no niche disruptor.
+- L5 remains PARTIAL and is **depth-dependent**: it closes at a 4-log control depth and not at a
+  2-log one. The PARAMETER_SENSITIVE verdict reflects that, rather than selecting a corner.
+- The mitotic-catastrophe (MOMP-independent) fraction of radiation kill is **unmeasured in canine
+  lymphoid cells**, which is what limits L3.

@@ -293,6 +293,17 @@ from canine_onc.escape.niche_protection import (
     niche_closure,
     protected_kill_ceiling,
 )
+from canine_onc.escape.obtainable_with_radiotherapy import (
+    OBTAINABLE_ARMS_ADDED,
+    PERSISTER_LOGS_REQUIRED,
+    RadiotherapyRouteEffect,
+    l5_with_radiotherapy,
+    l6_with_radiotherapy,
+    l8_is_worsened_by_radiotherapy,
+    obtainable_with_radiotherapy_summary,
+    routes_radiotherapy_does_not_reach,
+    sweep_l5_persister_clearance,
+)
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.persister import (
     PersisterKinetics,
@@ -844,4 +855,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "designed_conjunction",
     "designed_ledger",
     "shared_assumption_audit",
+    # report 049: the obtainable program with the radiotherapy arm it was missing
+    "OBTAINABLE_ARMS_ADDED",
+    "PERSISTER_LOGS_REQUIRED",
+    "RadiotherapyRouteEffect",
+    "l5_with_radiotherapy",
+    "l6_with_radiotherapy",
+    "l8_is_worsened_by_radiotherapy",
+    "obtainable_with_radiotherapy_summary",
+    "routes_radiotherapy_does_not_reach",
+    "sweep_l5_persister_clearance",
 ]

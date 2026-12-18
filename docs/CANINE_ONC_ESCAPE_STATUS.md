@@ -1106,3 +1106,23 @@ sequencing antigen loci in dogs relapsing after a *bivalent* construct — tests
 Both ledgers are kept. `lymphoma_closure_program` (obtainable, today) remains **2 CLOSED /
 8 PARTIAL / 0 OPEN, NOT DURABLE** and governing, regression-tested. They answer different
 questions and neither replaces the other.
+
+## Report 049 — the obtainable program gains the radiotherapy arm; L6 closes
+
+`obtainable_with_radiotherapy` adds low-dose-rate half-body radiotherapy (PMID:42525883 — 75 dogs,
+canine multicentric lymphoma, obtainable today) to the obtainable arm list, which was assembled
+before report 045 identified it. The result is differentiated:
+
+- **L6 PARTIAL → CLOSED.** The pivot requiring 0.225/day systemic kill at φ = 0.40 existed only
+  because a *drug* must cross the blood–brain barrier. An external beam deposits dose wherever the
+  field is placed; the cranial half-body field encompasses the neuraxis. The trial corroborates
+  that field placement is operative — delaying the caudal field worsened PFS and OS.
+- **L8 is WORSENED.** The oxygen enhancement ratio protects hypoxic niche cells 2–3×, so this arm
+  widens the protected/unprotected gap. A guard refuses to record a worsened route as CLOSED.
+- **L5 helps, stays PARTIAL** (989/2002): nitrosourea 1.17–5.86 logs plus radiotherapy 0.350 logs
+  at its least favourable pairing, against 3 logs required. Depth-dependent.
+- L3 helps only via the MOMP-independent fraction; L10 neutral.
+
+**Obtainable + radiotherapy: 3 CLOSED (L1, L2, L6) / 4 PARTIAL / 3 OPEN. NOT DURABLE.**
+`lymphoma_closure_program` is untouched and still returns 2 CLOSED / 8 PARTIAL / 0 OPEN for the
+arm list it prices; this module prices a different arm list.

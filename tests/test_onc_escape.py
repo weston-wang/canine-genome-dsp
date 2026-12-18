@@ -5256,3 +5256,84 @@ def test_the_conjunction_is_not_ten_independent_confirmations():
     assert set(a["routes_resting_on_locus_independence"]) == {"L2", "L4", "L7"}
     assert "three routes fail together" in a["the_warning"]
     assert "BIVALENT" in a["single_experiment_that_tests_the_most"]
+
+
+# --------------------------------------------------------------------------------------
+# Report 049: the obtainable program with the radiotherapy arm it was missing
+# --------------------------------------------------------------------------------------
+
+
+def test_radiotherapy_closes_l6_on_the_obtainable_program():
+    """L6 closes by field geometry, not pharmacology: no barrier is crossed."""
+    from canine_onc.escape.obtainable_with_radiotherapy import l6_with_radiotherapy
+
+    e = l6_with_radiotherapy()
+    assert e.status_before == "PARTIAL"
+    assert e.status_after == "CLOSED"
+    assert e.direction == "closes"
+    assert "neuraxis" in e.quantity
+    assert "42525883" in e.detail
+    # It must disclose what it does NOT claim.
+    assert "does NOT claim" in e.detail
+
+
+def test_radiotherapy_worsens_l8_and_the_ledger_says_so():
+    """A one-sided ledger is not a ledger: the oxygen effect cuts against this arm."""
+    from canine_onc.escape.obtainable_with_radiotherapy import l8_is_worsened_by_radiotherapy
+
+    e = l8_is_worsened_by_radiotherapy()
+    assert e.direction == "worsens"
+    assert e.status_after == "PARTIAL"
+    assert "oxygen enhancement ratio" in e.quantity
+    assert "WIDENS" in e.detail
+    assert "niche disruptor" in e.detail
+
+
+def test_a_worsened_route_cannot_be_recorded_as_closed():
+    """Structural guard on the new dataclass."""
+    from canine_onc.escape.obtainable_with_radiotherapy import RadiotherapyRouteEffect
+
+    with pytest.raises(ValueError, match="worsened route cannot be CLOSED"):
+        RadiotherapyRouteEffect(
+            route="LX", direction="worsens", status_before="PARTIAL",
+            status_after="CLOSED", quantity="q", detail="d",
+        )
+    with pytest.raises(ValueError, match="must yield status CLOSED"):
+        RadiotherapyRouteEffect(
+            route="LY", direction="closes", status_before="PARTIAL",
+            status_after="PARTIAL", quantity="q", detail="d",
+        )
+
+
+def test_l5_is_helped_but_not_closed_by_radiotherapy():
+    """Honest: the combined logs straddle the 3-log requirement across the transferred range."""
+    from canine_onc.escape.obtainable_with_radiotherapy import (
+        l5_with_radiotherapy,
+        sweep_l5_persister_clearance,
+    )
+
+    res = sweep_l5_persister_clearance(n=400)
+    assert res.verdict.name == "PARAMETER_SENSITIVE"
+    e = l5_with_radiotherapy()
+    assert e.status_after == "PARTIAL"
+    assert e.direction == "helps"
+    assert "not division-gated" in e.detail.lower()
+
+
+def test_the_radiotherapy_augmented_obtainable_program_is_differentiated():
+    """Radiation helps some routes, worsens one, and leaves others alone."""
+    from canine_onc.escape.obtainable_with_radiotherapy import (
+        obtainable_with_radiotherapy_summary,
+    )
+
+    s = obtainable_with_radiotherapy_summary()
+    assert s["newly_closed"] == ("L6",)
+    assert s["worsened_by_the_added_arm"] == ("L8",)
+    assert s["closed_total"] == ("L1", "L2", "L6")
+    assert s["still_open"] == ("L4", "L7", "L9")
+    assert "NOT DURABLE" in s["verdict"]
+    # Every one of the five formerly-PARTIAL routes must be accounted for.
+    assert set(s["effects"]) == {"L3", "L5", "L6", "L8", "L10"}
+    why = s["what_changed_and_why_it_is_not_a_promotion"]
+    assert "changes the program, not the evidence bar" in why
+    assert "report-032 error" in why
