@@ -629,3 +629,26 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   status with a ceiling-capped PARTIAL for the same route; the two agreed until report 050, so
   nothing failed. `_not_a_downgrade` makes the monotonicity explicit. Any module that re-decides
   a route from a second source needs the same guard.
+
+## Report 052 — the antigen-independent stack
+
+- **L4 and L7 remain OPEN.** The stack of the two surviving arms (oncolytic lysis + the
+  mitotic-catastrophe fraction of radiotherapy) is PARAMETER_SENSITIVE even swept at the TOP of
+  report 045's radiation bracket. The deciding fraction is unmeasured across its whole range, so
+  the sweep is a magnitude test and not a closure test.
+- **The requirement spans the impossible.** At the favourable end of the radiation bracket the
+  mitotic-catastrophe share need only exceed 0.073; at the unfavourable end it would have to
+  exceed 6.71, which no fraction can. The 92x width of that bracket is itself an artifact of the
+  unmeasured inter-fraction delivery window (report 045), so the stack is **undecidable on
+  present evidence** rather than closed or refuted. Reporting a single mid-range figure here
+  would be false precision.
+- **Report 047's zero was an artifact, now corrected.**
+  `obtainable_momp_independent_kill()` returned 0.0 because the oncolytic entry was flagged
+  not-obtainable for want of a LICENCE. Invariant 7's bar is evidence, not licensure (report
+  048), and report 049 had already applied that correction elsewhere. It now returns 0.0255/day
+  — 28% of the bar. Three reports applied one criterion while a fourth entry kept the old one;
+  cross-module criterion drift is a recurring failure mode in this repository and is only caught
+  by re-reading entries, not by tests.
+- **The oncolytic magnitude carries a disease transfer.** 0.0255/day is measured in canine
+  high-grade glioma (PMID 36600663, 2/7 responders), not in lymphoma. Correcting an
+  obtainability flag does not improve a rate.

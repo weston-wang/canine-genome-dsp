@@ -47,6 +47,16 @@ from canine_onc.escape.antibody_pharmacodynamics import (
     obtainable_after_measured_ceiling,
     sweep_l9_on_measured_depletion,
 )
+from canine_onc.escape.antigen_independent_stack import (
+    ONCOLYTIC_MEASURED_KILL_PER_DAY,
+    STACK_CONSTRAINTS,
+    StackRequirement,
+    obtainable_antigen_independent_stack,
+    oncolytic_obtainability_correction,
+    required_mitotic_catastrophe_fraction,
+    stack_requirement,
+    sweep_stack_closes,
+)
 from canine_onc.escape.apoptotic_priming import (
     ApoptoticPriming,
     apoptosis_closure,
@@ -890,4 +900,15 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "measured_ceiling_claim",
     "obtainable_after_measured_ceiling",
     "sweep_l9_on_measured_depletion",
+    # Report 052: the antigen-independent, MOMP-independent stack.
+    "ONCOLYTIC_MEASURED_KILL_PER_DAY",
+    "STACK_CONSTRAINTS",
+    "StackRequirement",
+    "obtainable_antigen_independent_stack",
+    "oncolytic_obtainability_correction",
+    "required_mitotic_catastrophe_fraction",
+    "stack_requirement",
+    "sweep_stack_closes",
+    "antigen_loss_defeats_cdc_closure",
+    "DRUG_RESISTANT_TAIL_FRACTION",
 ]

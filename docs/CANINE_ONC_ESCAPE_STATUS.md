@@ -1177,3 +1177,25 @@ added arm from overwriting a CLOSED base status with a ceiling-capped PARTIAL.
 
 **Requirement for L4/L7, unchanged:** MOMP-independent, drug-resistance-independent kill at
 >= 0.090/day from an **antigen-independent** arm.
+
+### Report 052 — antigen-independent stack (lymphoma L4, L7)
+
+`canine_onc.escape.antigen_independent_stack` applies all three constraints an L4/L7-closing arm
+must satisfy at once -- MOMP-independent (report 047), drug-resistance-independent
+(PMID 38961691), antigen-independent (report 051) -- and finds exactly two obtainable arms
+surviving: oncolytic adenoviral lysis and the mitotic-catastrophe fraction of half-body
+radiotherapy. Excluded arms are retained with reasons (anti-CD20 CDC: antigen-dependent;
+radiation interphase apoptosis: MOMP-dependent; L-asparaginase: measured negative, PMID 32064697;
+BH3-mimetic: acts at MOMP rather than bypassing it).
+
+**Correction to report 047:** `obtainable_momp_independent_kill()` returned 0.0 only because the
+oncolytic entry was flagged `obtainable: False` for want of a licence -- the criterion error
+report 048 named and report 049 had already corrected for HBRT. It now returns **0.0255/day**,
+28% of the bar. No magnitude changed.
+
+**Requirement:** required mitotic-catastrophe fraction = (0.090 - 0.0255) / r_radiation, i.e.
+**0.073** at the top of report 045's rate bracket and **6.71** (impossible) at the bottom.
+`sweep_stack_closes()` returns PARAMETER_SENSITIVE even at the favourable end.
+
+**L4 and L7 remain OPEN**, now with a single named threshold rather than an unspecified gap.
+Governing lymphoma ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.

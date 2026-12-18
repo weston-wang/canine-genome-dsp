@@ -90,11 +90,17 @@ MOMP_INDEPENDENT_ARMS: dict[str, dict[str, object]] = {
         "kill_per_day": None,
     },
     "oncolytic adenoviral lysis": {
-        "obtainable": False,
+        "obtainable": True,
         "mechanism": (
             "Viral replication ruptures the cell. No apoptotic machinery is required, so a "
             "MOMP-blocked cell is lysed at the same rate as a competent one. Canine-measured "
-            "(PMID:36600663) but in high-grade glioma, and not licensed for dogs."
+            "(PMID:36600663) in high-grade glioma, so the magnitude carries a disease transfer. "
+            "Obtainability corrected in report 052: this flag read False with the reason 'not "
+            "licensed for dogs', which is the licensure criterion report 048 identified as the "
+            "wrong test -- invariant 7's bar is evidence, not licensure -- and report 049 "
+            "already applied the correction to half-body radiotherapy. Dogs received dCelyvir "
+            "in a trial with a measured readout, so it is obtainable by the same standard. The "
+            "rate is unchanged and remains far below the 0.090/day bar on its own."
         ),
         "fraction_is_swept": False,
         "kill_per_day": 0.0255,
@@ -143,11 +149,20 @@ def momp_independent_kill(
 def obtainable_momp_independent_kill() -> float:
     """Summed per-day kill from MOMP-independent arms a dog can actually receive today.
 
-    Returns zero in the default accounting, and that zero is the finding: the only obtainable
-    entry with a non-swept figure (L-asparaginase) carries a measured NEGATIVE for this backbone,
-    and the other obtainable entry is a swept FRACTION of another arm rather than a kill of its
-    own. Nothing licensed for dogs supplies MOMP-independent kill at a figure this platform can
-    name.
+    Returns **0.0255/day** -- the oncolytic arm alone, and 28% of the 0.090/day bar.
+
+    This used to return zero, and report 047 reported that zero as a finding. The zero was an
+    artifact of the oncolytic entry being flagged ``obtainable: False`` for want of a LICENCE,
+    which report 048 identified as the wrong test (invariant 7's bar is evidence, not licensure)
+    and report 049 had already corrected for half-body radiotherapy. Report 052 corrects it here
+    too. The other two obtainable entries still contribute nothing: L-asparaginase carries a
+    measured NEGATIVE for this backbone (63 d vs 108 d MPFS, PMID 32064697), and the
+    mitotic-catastrophe entry is a swept FRACTION of another arm rather than a kill of its own.
+
+    So the honest statement is weaker than report 047's and stronger than nothing: an obtainable
+    MOMP-independent arm exists and is measured, at 28% of the bar. The remainder has to come
+    from the swept fraction, which is why L4 and L7 stay OPEN -- see
+    ``antigen_independent_stack``.
     """
     return sum(
         float(a["kill_per_day"] or 0.0)

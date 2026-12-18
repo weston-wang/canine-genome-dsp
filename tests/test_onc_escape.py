@@ -5124,18 +5124,21 @@ def test_at_the_bar_the_whole_program_must_be_momp_independent():
     assert required_momp_independent_fraction(0.270) == pytest.approx(1.0 / 3.0)
 
 
-def test_no_obtainable_arm_supplies_momp_independent_kill():
-    """The honest zero: nothing licensed for dogs has a nameable MOMP-independent figure."""
+def test_obtainable_momp_independent_kill_is_the_oncolytic_arm_alone():
+    """Report 052 corrected report 047's zero: it rested on a LICENSURE test, not an evidence one."""
     from canine_onc.escape.momp_independence import (
         MOMP_INDEPENDENT_ARMS,
         obtainable_momp_independent_kill,
     )
 
-    assert obtainable_momp_independent_kill() == 0.0
-    # The oncolytic is the only arm with a real figure, and it is NOT obtainable.
+    # 0.0255/day -- the oncolytic alone, and only 28% of the 0.090/day bar.
+    assert obtainable_momp_independent_kill() == pytest.approx(0.0255)
+    assert obtainable_momp_independent_kill() < 0.090
     onc = MOMP_INDEPENDENT_ARMS["oncolytic adenoviral lysis"]
-    assert onc["obtainable"] is False
+    assert onc["obtainable"] is True
     assert onc["kill_per_day"] == 0.0255
+    # The correction must be recorded in the entry itself, not only in a report.
+    assert "report 052" in str(onc["mechanism"]).lower()
     # L-asparaginase must carry its measured negative, not a hopeful number.
     asp = MOMP_INDEPENDENT_ARMS["L-asparaginase nutrient withdrawal"]
     assert asp["kill_per_day"] == 0.0
@@ -5494,3 +5497,72 @@ def test_an_added_arm_can_never_downgrade_a_closed_route():
     before, after = program_closure_summary(), effector_augmented_program()
     # Every route closed in the base ledger stays closed once the arm is added.
     assert set(before["closed"]) <= set(after["closed"])
+
+
+# --------------------------------------------------------------------------------------
+# Report 052: the antigen-independent, MOMP-independent stack
+# --------------------------------------------------------------------------------------
+
+
+def test_the_stack_names_all_three_constraints():
+    from canine_onc.escape.antigen_independent_stack import STACK_CONSTRAINTS
+
+    joined = " ".join(STACK_CONSTRAINTS).lower()
+    assert "momp-independent" in joined
+    assert "drug-resistance-independent" in joined
+    assert "antigen-independent" in joined
+
+
+def test_required_mitotic_fraction_is_honest_above_one():
+    """A requirement no fraction can satisfy must be reported, not clamped to 1.0."""
+    from canine_onc.escape.antigen_independent_stack import (
+        required_mitotic_catastrophe_fraction,
+        stack_requirement,
+    )
+
+    assert required_mitotic_catastrophe_fraction(0.0) == float("inf")
+    worst = required_mitotic_catastrophe_fraction(0.00960652678705616)
+    assert worst > 1.0  # impossible, and said so rather than clipped
+    assert stack_requirement(0.00960652678705616).is_achievable is False
+    best = required_mitotic_catastrophe_fraction(0.8805490245735472)
+    assert 0.0 < best < 0.10
+    assert stack_requirement(0.8805490245735472).is_achievable is True
+    # An arm already clearing the bar needs nothing from radiation.
+    assert required_mitotic_catastrophe_fraction(0.5, oncolytic_kill_per_day=0.2) == 0.0
+
+
+def test_the_stack_does_not_close_l4_or_l7():
+    from canine_onc.escape.antigen_independent_stack import (
+        obtainable_antigen_independent_stack,
+        sweep_stack_closes,
+    )
+
+    s = obtainable_antigen_independent_stack()
+    assert "remain OPEN" in s["verdict"]
+    assert s["achievable_at_best"] is True and s["achievable_at_worst"] is False
+    # The refuted and the MOMP-dependent arms must stay on the record with their reasons.
+    assert "ANTIGEN-dependent" in s["arms_excluded_and_why"]["caninized anti-CD20 (CDC)"]
+    assert "MOMP-DEPENDENT" in s["arms_excluded_and_why"]["radiation interphase apoptosis"]
+    assert "32064697" in s["arms_excluded_and_why"]["L-asparaginase"]
+    assert "report 032's error" in s["why_this_is_not_a_closure"]
+    assert len(s["the_two_experiments"]) == 2
+    # Swept at the most generous radiation rate and still not unanimous.
+    assert sweep_stack_closes(n=400).verdict.name == "PARAMETER_SENSITIVE"
+
+
+def test_the_obtainability_correction_changes_no_magnitude():
+    from canine_onc.escape.antigen_independent_stack import oncolytic_obtainability_correction
+
+    c = oncolytic_obtainability_correction()
+    assert c["flag_was"] is False and c["flag_should_be"] is True
+    assert "licensure" in c["why_that_is_the_wrong_test"]
+    assert "closes nothing by itself" in c["what_it_does_not_change"]
+
+
+def test_report_052_leaves_the_governing_ledger_at_two_open():
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    prog = program_closure_summary()
+    assert prog["closed"] == ("L1", "L2", "L9")
+    assert prog["open"] == ("L4", "L7")
+    assert prog["verdict"] == "NOT DURABLE"
