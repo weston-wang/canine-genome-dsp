@@ -925,3 +925,45 @@ its own bounds), so it is retained with its justification recorded.
 Practical rule: before writing `status=CLOSED`, name the source line carrying the
 number in the statement. If none carries it, the grade is `ASSUMED` whatever the
 `transfer_direction` says, and the route is OPEN.
+
+## Report 067 — L10's model cannot express the agent it relies on
+
+Auditing L10 (`canine_onc.escape.l10_dependency_product`) found three things.
+
+1. **The closure test collapses.** With `g0` set equal to the bar, both cancel and
+   the test is exactly `p*(1-phi) > MARGIN_GUARD/(1+MARGIN_GUARD) = 1/11`. L10 is a
+   one-parameter route in that product (verified against `plasticity_floor` at 35
+   grid points), so sweeping `phi` with `p` frozen at 0.60 freezes half of the only
+   quantity there is.
+2. **The verdict carries no information about `p`.** Since `p <= 1`, closure needs
+   `phi < 10/11 = 0.9091` whatever `p`, and the live sweep's upper endpoint 0.99
+   sits above that ceiling — so `PARAMETER_SENSITIVE` is produced by a corner no
+   dependency fraction can rescue. That is why the frozen `p` went unnoticed.
+3. **The requirement is modest and unpriced.** With the glutaminase arm the
+   composite is `p*(1 - phi*(1-s)) > 1/11`; at the assumed (0.60, 0.99) the arm
+   needs only `s > 0.1429` to cover the whole 0.007642/day shortfall against the
+   guard-discounted bar. L10 is open because `s` has no rate, not because the bar
+   is hard to reach.
+
+**Structural defect.** `s` multiplies only `g0*p*m*phi`, the compensatory
+re-routing of asparagine flux; glutamine has no term of its own. So as `p -> 0`
+(the ASNS-high stratum) full inhibition of *both* arms still leaves growth at
+`g0` = the bar — every arm useless by construction — and CB-839's canine effect,
+observed as **monotherapy** (PMID 40988645), is a mode the model cannot represent
+at all. The model therefore understates the one agent with canine in-vitro
+evidence, and the dead `p -> 0` stratum is partly an artifact of that. A corrected
+model needs an independent glutamine-dependency fraction `q`:
+`growth = g0*(1 - p*m - q*s) + g0*p*m*phi*(1-s)`. `q` is identifiable from a
+CB-839 dose-response growth **rate** in canine multicentric B-cell lymphoma and is
+reported nowhere, so the term is specified and not built — choosing a value would
+pass the type guards (report 066) and violate invariant 1.
+
+**Third instance of one defect.** `p` is used as a per-cell flux share but indexes
+an ASNS expression stratum. Report 057 found per-dog TP53 prevalence standing in
+for a cell fraction (L4); report 065 found per-dog TRAF3 prevalence standing in for
+a signalling-flux fraction (L3). A per-dog quantity substituted for a per-cell one
+is invisible because both are fractions in [0,1] with plausible magnitudes.
+
+L10 stays PARTIAL. The pre-existing conflict is unresolved: adding L-asparaginase
+to rabacfosadine — this program's own backbone — measurably worsened outcome
+(MPFS 63 d vs 108 d, PMID 32064697).

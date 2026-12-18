@@ -1084,6 +1084,49 @@ def _decide_l10() -> RouteDecision:
                 "Neither the 0.60 dependency fraction nor the plasticity is measured in dogs; "
                 "both are swept, and the route survives only part of the range."
             ),
+            (
+                "AUDITED in report 067 (l10_dependency_product). Three findings. (1) The "
+                "closure test COLLAPSES: with g0 set equal to the bar, both cancel and the "
+                "test is exactly p*(1-phi) > MARGIN_GUARD/(1+MARGIN_GUARD) = 1/11 = "
+                "0.090909. L10 is a one-parameter route in that product, verified against "
+                "plasticity_floor at every grid point, so sweeping phi with p frozen at "
+                "0.60 freezes half of the only quantity there is. (2) Each parameter "
+                "carries a necessary bound the other cannot rescue: because p <= 1, closure "
+                "needs phi < 10/11 = 0.9091 whatever p, and the sweep's upper endpoint 0.99 "
+                "sits above that ceiling -- so the PARAMETER_SENSITIVE verdict is produced "
+                "by a corner no dependency fraction can save, and carries no information "
+                "about p. Symmetrically closure needs p > 0.0909 even at zero plasticity. "
+                "(3) The co-inhibition requirement is MODEST and unpriced: with the "
+                "glutaminase arm the composite becomes p*(1-phi*(1-s)) > 1/11, and at the "
+                "assumed (0.60, 0.99) the arm needs only s > 0.1429 to cover the whole "
+                "0.007642/day shortfall against the guard-discounted bar. L10 is not open "
+                "because the requirement is hard; it is open because s has no rate."
+            ),
+            (
+                "STRUCTURAL DEFECT found in report 067, and the reason this route is not "
+                "re-stated as PARTIAL-with-a-named-open-stratum. In growth(m,s) the "
+                "co-inhibition s multiplies only g0*p*m*phi -- the compensatory RE-ROUTING "
+                "of asparagine flux. Glutamine has no term of its own. So (a) as p -> 0 "
+                "(the ASNS-high stratum) full inhibition of BOTH arms still leaves growth "
+                "at g0 = the bar, every arm useless by construction; and (b) CB-839's "
+                "canine effect was observed as MONOTHERAPY (PMID 40988645), a mode this "
+                "model cannot represent at all, so it structurally understates the one "
+                "agent with canine in-vitro evidence. A corrected model needs an "
+                "independent glutamine-dependency fraction q: growth = g0*(1 - p*m - q*s) "
+                "+ g0*p*m*phi*(1-s). q is identifiable from a CB-839 dose-response growth "
+                "RATE in canine multicentric B-cell lymphoma and is reported nowhere, so "
+                "the term is specified and not built -- choosing a value would pass the "
+                "type guards (report 066) and violate invariant 1."
+            ),
+            (
+                "Also: p is used as a per-cell flux share but indexes an ASNS expression "
+                "STRATUM, and this route's own requirement text already asks for 'the "
+                "ASNS-low fraction'. That is the third instance of one defect -- report 057 "
+                "found per-dog TP53 prevalence standing in for a cell fraction (L4), report "
+                "065 found per-dog TRAF3 prevalence standing in for a signalling-flux "
+                "fraction (L3). A per-dog quantity substituted for a per-cell one is "
+                "invisible because both are fractions in [0,1] with plausible magnitudes."
+            ),
         ),
     )
 

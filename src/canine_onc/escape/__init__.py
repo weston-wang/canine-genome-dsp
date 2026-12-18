@@ -339,6 +339,22 @@ from canine_onc.escape.l7_stratification import (
     sweep_l7_by_retained_sensitivity,
     the_citation_refutes_a_constant,
 )
+from canine_onc.escape.l10_dependency_product import (
+    ASSUMED_PLASTICITY_WORST_CASE,
+    ASSUMED_PRIMARY_FRACTION,
+    CB839_CANINE_READOUT,
+    REQUIRED_PRODUCT,
+    JointDraw,
+    closure_requires_one_product,
+    l10_audited,
+    necessary_conditions,
+    plasticity_ceiling,
+    required_coinhibition,
+    required_dependency_fraction,
+    sample_joint_dependency_space,
+    the_dependency_fraction_is_a_stratum_not_a_scalar,
+    the_model_has_no_glutamine_term,
+)
 from canine_onc.escape.lymphoma_closure_program import (
     BACKBONE_KILL_SWEEP,
     CNS_ANCHOR,
@@ -1154,4 +1170,19 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "probe_route_decision_guards",
     "the_guards_that_do_not_hold",
     "what_actually_blocks_a_false_closure",
+    # report 067: L10 collapses to one product; the model has no glutamine term
+    "ASSUMED_PLASTICITY_WORST_CASE",
+    "ASSUMED_PRIMARY_FRACTION",
+    "CB839_CANINE_READOUT",
+    "REQUIRED_PRODUCT",
+    "JointDraw",
+    "closure_requires_one_product",
+    "l10_audited",
+    "necessary_conditions",
+    "plasticity_ceiling",
+    "required_coinhibition",
+    "required_dependency_fraction",
+    "sample_joint_dependency_space",
+    "the_dependency_fraction_is_a_stratum_not_a_scalar",
+    "the_model_has_no_glutamine_term",
 ]

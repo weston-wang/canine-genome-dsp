@@ -1506,3 +1506,26 @@ closure; the *articulate* one is refused only by invariant 1.
 
 Ledger unchanged and asserted unchanged in tests: lymphoma 3 CLOSED (L1, L2, L9)
 / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 067 — L10 audited (no ledger change)
+
+`canine_onc.escape.l10_dependency_product`. The L10 closure test collapses to one
+product once `g0` and the bar cancel: `p*(1-phi) > MARGIN_GUARD/(1+MARGIN_GUARD) =
+1/11 = 0.090909`, checked against `plasticity_floor` at 35 grid points. Necessary
+bounds: `phi < 10/11` whatever `p` (the live sweep's 0.99 endpoint is above it, so
+the PARAMETER_SENSITIVE verdict is set by a corner `p` cannot rescue), and
+`p > 1/11` even at zero plasticity. With the glutaminase arm the composite is
+`p*(1 - phi*(1-s)) > 1/11`; at the assumed (0.60, 0.99) only `s > 0.1429` is
+needed. Joint MC over (p, phi, s), 20,002 draws with both corners: closing fraction
+0.68833 / 0.81522 / 0.85341 at `s` ceilings 0.0 / 0.5 / 1.0, PARAMETER_SENSITIVE
+throughout, infimum 0.
+
+Structural: `s` multiplies only re-routed asparagine flux, so at `p -> 0` both arms
+are useless by construction (growth = 0.090000/day = the bar) and CB-839's observed
+MONOTHERAPY effect (PMID 40988645) cannot be represented. Corrected model needs an
+independent glutamine fraction `q`; identifiable, unreported, deliberately not
+fabricated. `p` is also an ASNS stratum, not a per-cell flux share — the third
+instance after reports 057 (L4) and 065 (L3).
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
+L10) / 1 OPEN (L4) → NOT DURABLE.

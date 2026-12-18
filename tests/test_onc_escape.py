@@ -6649,3 +6649,163 @@ def test_the_audit_did_not_change_the_live_l4_verdict() -> None:
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
     assert l4.status == "OPEN"
     assert "L4" in summary["open"]
+
+
+# ---------------------------------------------------------------------------
+# Report 067: L10 collapses to one product; its model has no glutamine term.
+# ---------------------------------------------------------------------------
+
+
+def test_l10_closure_test_collapses_to_one_product() -> None:
+    """``g0`` and the bar both cancel, leaving ``p*(1-phi) > G/(1+G)``.
+
+    Verified against the live model rather than asserted: the algebraic predicate
+    must agree with ``plasticity_floor`` at every grid point.
+    """
+    from canine_onc.escape.evidence import Claim, Grade, Provenance
+    from canine_onc.escape.l10_dependency_product import (
+        REQUIRED_PRODUCT,
+        closure_requires_one_product,
+    )
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY, MARGIN_GUARD
+    from canine_onc.escape.metabolic_dependency import MetabolicDependency, plasticity_floor
+
+    assert REQUIRED_PRODUCT == pytest.approx(MARGIN_GUARD / (1.0 + MARGIN_GUARD))
+    assert REQUIRED_PRODUCT == pytest.approx(1.0 / 11.0)
+
+    basis = Claim(name="b", statement="s",
+                  provenance=Provenance(grade=Grade.ASSUMED, source="derivation:illustrative"))
+    discounted = LYMPHOMA_BAR_PER_DAY / (1.0 + MARGIN_GUARD)
+    for p_i in (0.05, 0.2, 0.6, 0.9, 1.0):
+        for phi_i in (0.0, 0.01, 0.5, 0.848485, 0.9, 0.99, 1.0):
+            dep = MetabolicDependency(g0=LYMPHOMA_BAR_PER_DAY, primary_fraction=p_i,
+                                      plasticity=phi_i, basis=basis)
+            from_model = plasticity_floor(dep) < discounted
+            from_algebra = p_i * (1.0 - phi_i) > REQUIRED_PRODUCT
+            assert from_model == from_algebra, (p_i, phi_i)
+
+    collapse = closure_requires_one_product()
+    assert collapse["after_cancelling"] == "p*(1 - phi) > G/(1+G)"
+    assert "the growth bar itself" in collapse["what_cancels"]
+    # And the basis must not pretend to meet the bar.
+    assert collapse["basis_meets_bar"] is False
+
+
+def test_l10_each_parameter_has_a_necessary_bound() -> None:
+    """``phi < 0.9091`` whatever p; ``p > 0.0909`` whatever phi."""
+    from canine_onc.escape.l10_dependency_product import (
+        REQUIRED_PRODUCT,
+        necessary_conditions,
+        plasticity_ceiling,
+        required_dependency_fraction,
+    )
+
+    c = necessary_conditions()
+    assert c["on_plasticity"]["bound"] == pytest.approx(1.0 - REQUIRED_PRODUCT)
+    assert c["on_plasticity"]["bound"] == pytest.approx(10.0 / 11.0)
+    assert c["on_dependency_fraction"]["bound"] == pytest.approx(REQUIRED_PRODUCT)
+    # The live sweep's upper endpoint is above the ceiling, which is what makes the
+    # verdict PARAMETER_SENSITIVE independently of p.
+    assert c["on_plasticity"]["endpoint_is_above_the_ceiling"] is True
+    # At worst-case plasticity no admissible dependency fraction closes it.
+    assert c["required_p_at_worst_case_is_infeasible"] is True
+    assert c["required_p_at_worst_case_phi"] > 1.0
+    assert plasticity_ceiling(0.60) == pytest.approx(0.848485, abs=1e-6)
+    assert plasticity_ceiling(1.0) == pytest.approx(10.0 / 11.0)
+    assert required_dependency_fraction(0.0) == pytest.approx(REQUIRED_PRODUCT)
+
+
+def test_l10_required_coinhibition_is_modest_and_unpriced() -> None:
+    """The arm needs only ~14.3% co-inhibition; no source gives it a rate."""
+    from canine_onc.escape.l10_dependency_product import (
+        CB839_CANINE_READOUT,
+        required_coinhibition,
+    )
+
+    assert required_coinhibition(0.60, 0.99) == pytest.approx(0.142945, abs=1e-6)
+    # Monotone in the right directions: more dependency is easier, more plasticity harder.
+    assert required_coinhibition(1.00, 0.99) < required_coinhibition(0.60, 0.99)
+    assert required_coinhibition(0.60, 0.85) < required_coinhibition(0.60, 0.99)
+    # Below the necessary floor on p, no co-inhibition suffices.
+    assert required_coinhibition(0.05, 0.99) == math.inf
+    # Already closed without the arm -> zero required.
+    assert required_coinhibition(0.60, 0.50) == 0.0
+    # And the canine evidence is explicitly not a rate.
+    assert CB839_CANINE_READOUT["reported_as_a_rate"] is False
+    assert "alimentary" in CB839_CANINE_READOUT["anatomic_form_mismatch"]
+
+
+def test_l10_joint_sweep_includes_corners_and_is_not_unanimous() -> None:
+    """Report 058's lesson applied: sample the box with both corners in it."""
+    from canine_onc.escape.l10_dependency_product import sample_joint_dependency_space
+
+    for hi in (0.0, 0.5, 1.0):
+        r = sample_joint_dependency_space(coinhibition_hi=hi, n=20000)
+        assert r["n_draws"] == 20002, "both corners must be present"
+        assert r["corners_included"] is True
+        assert r["verdict"] == "PARAMETER_SENSITIVE"
+        assert r["unanimous"] is False
+        assert 0.0 < r["closing_fraction"] < 1.0
+        assert r["min_composite"] == pytest.approx(0.0, abs=1e-12)
+    # A better arm can only help: closing fraction is monotone in the ceiling on s.
+    fractions = [sample_joint_dependency_space(coinhibition_hi=h)["closing_fraction"]
+                 for h in (0.0, 0.5, 1.0)]
+    assert fractions == sorted(fractions)
+
+
+def test_l10_joint_sweep_rejects_a_degenerate_sample() -> None:
+    from canine_onc.escape.l10_dependency_product import sample_joint_dependency_space
+
+    with pytest.raises(ValueError, match="at least 2"):
+        sample_joint_dependency_space(n=1)
+    with pytest.raises(ValueError, match="coinhibition_hi"):
+        sample_joint_dependency_space(coinhibition_hi=1.5)
+
+
+def test_l10_dependency_fraction_is_the_third_prevalence_conflation() -> None:
+    from canine_onc.escape.l10_dependency_product import (
+        the_dependency_fraction_is_a_stratum_not_a_scalar,
+    )
+
+    st = the_dependency_fraction_is_a_stratum_not_a_scalar()
+    same = st["the_same_defect_three_times"]
+    assert set(same) == {"report_057_L4", "report_065_L3", "report_067_this_L10", "common_shape"}
+    assert "per CELL" in same["common_shape"]
+    # The worst stratum governs a conjunction, and it does not close at any s.
+    assert st["asns_high_stratum"]["closes_at_any_s"] is False
+    assert st["asns_high_stratum"]["required_coinhibition"] == math.inf
+    # But the module must not stop there -- the stratum's immunity is partly structural.
+    assert "artifact of the model's" in st["but_see"]
+
+
+def test_l10_model_has_no_independent_glutamine_term() -> None:
+    """The structural finding: at p->0 both arms are useless by construction."""
+    from canine_onc.escape.l10_dependency_product import the_model_has_no_glutamine_term
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY
+
+    g = the_model_has_no_glutamine_term()
+    dead = g["consequence_a_dead_stratum"]
+    # Full inhibition of BOTH arms still leaves growth at the bar when p -> 0.
+    assert dead["at_p_approaching_zero"] == pytest.approx(LYMPHOMA_BAR_PER_DAY, rel=1e-6)
+    assert g["consequence_b_the_evidence_does_not_fit"]["observed_mode"].startswith(
+        "CB-839 suppressed growth as MONOTHERAPY"
+    )
+    # The correction must be specified, and explicitly not fabricated.
+    assert "q" in g["what_a_corrected_model_needs"]
+    assert "invention" in g["why_it_is_not_built_here"]
+    assert g["identifiable"] is True
+
+
+def test_l10_audit_does_not_promote_the_route() -> None:
+    from canine_onc.escape.l10_dependency_product import l10_audited
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    v = l10_audited()
+    assert v["status"] == "PARTIAL"
+    assert v["status_unchanged_by_this_audit"] is True
+    assert "invariant 1" in v["not_promoted_because"]
+    # The live program must agree.
+    summary = program_closure_summary()
+    l10 = next(d for d in summary["decisions"] if d.route == "L10")
+    assert l10.status == "PARTIAL"
+    assert "L10" in summary["partial"]
