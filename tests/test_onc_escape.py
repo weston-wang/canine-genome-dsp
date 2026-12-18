@@ -10836,3 +10836,147 @@ def test_report_098_the_lymphoma_ledger_does_not_move() -> None:
         assert statuses[tag] == ClosureStatus.CLOSED.name
     for tag in ("L5", "L6", "L7", "L8", "L10"):
         assert statuses[tag] == ClosureStatus.PARTIAL.name
+
+
+def test_report_099_the_mis_specified_blocker_is_retired_not_promoted() -> None:
+    """Report 098's remaining quantity presupposed a deficit its own source refutes."""
+    from canine_onc.escape.cd47_phagocytic_arm import the_deciding_quantity_is_now_named
+    from canine_onc.escape.l8_effector_density_model import (
+        MIS_SPECIFIED_QUANTITY,
+        report_098s_deciding_quantity_was_mis_specified,
+    )
+
+    # the retired quantity is exactly the one report 098 named, quoted not paraphrased
+    assert MIS_SPECIFIED_QUANTITY == the_deciding_quantity_is_now_named()["the_remaining_quantity"]
+    out = report_098s_deciding_quantity_was_mis_specified()
+    assert "suppressed engulfment capacity" in str(out["what_it_presupposes"])
+    assert "scavenger receptor" in str(out["why_the_source_refutes_it"])
+    assert "tingible body" in str(out["why_the_source_refutes_it"])
+    # the correction does not claim a closure, and says so
+    assert "does not close a route" in str(out["the_correction_is_not_a_promotion"])
+    # and it does not dispute the prognostic association it reinterprets
+    assert "real and" in str(out["what_report_098_got_right"])
+
+
+def test_report_099_the_throughput_floor_runs_against_the_arms_best_case() -> None:
+    """A generous effector ceiling yields a conservative throughput floor."""
+    from canine_onc.escape.l8_effector_density_model import (
+        GENEROUS_MURINE_EFFECTOR_FRACTION,
+        throughput_floor_from_the_in_vivo_rate,
+    )
+
+    out = throughput_floor_from_the_in_vivo_rate()
+    assert out["murine_effector_fraction_ceiling"] == GENEROUS_MURINE_EFFECTOR_FRACTION
+    floor = float(out["throughput_times_efficiency_floor_per_day"])
+    ceiling = float(out["throughput_times_efficiency_at_the_rate_ceiling_per_day"])
+    assert floor < ceiling
+    assert floor == pytest.approx(
+        float(out["net_rate_floor_per_day"]) / GENEROUS_MURINE_EFFECTOR_FRACTION
+    )
+    # a MORE generous effector ceiling must give a LOWER throughput floor
+    looser = throughput_floor_from_the_in_vivo_rate(murine_effector_fraction=0.50)
+    assert float(looser["throughput_times_efficiency_floor_per_day"]) < floor
+    with pytest.raises(ValueError, match=r"\(0, 1\]"):
+        throughput_floor_from_the_in_vivo_rate(murine_effector_fraction=0.0)
+
+
+def test_report_099_the_density_requirement_is_countable_and_modest() -> None:
+    """The bar reduces to a few macrophages per hundred tumour cells."""
+    from canine_onc.escape.l4_closure_region import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l8_effector_density_model import effector_density_required
+
+    req = effector_density_required(throughput_per_day=3.289407)
+    assert req.macrophages_per_hundred_targets == pytest.approx(2.736, abs=1e-3)
+    assert req.effector_per_target == pytest.approx(
+        LYMPHOMA_BAR_PER_DAY / 3.289407
+    )
+    # the requirement falls as throughput rises, monotonically
+    densities = [
+        effector_density_required(throughput_per_day=lam).macrophages_per_hundred_targets
+        for lam in (3.0, 6.0, 12.0, 24.0)
+    ]
+    for a, b in itertools.pairwise(densities):
+        assert a > b
+    # a throughput so low that it demands more effectors than targets is refused, not reported
+    with pytest.raises(ValueError, match="more effectors than targets"):
+        effector_density_required(throughput_per_day=0.05)
+    with pytest.raises(ValueError, match=r"\(0, 1\]"):
+        effector_density_required(throughput_per_day=6.0, efficiency=1.5)
+
+
+def test_report_099_the_region_is_bounded_and_is_not_odds() -> None:
+    """Across the whole admissible region the requirement stays under 3 per hundred."""
+    from canine_onc.escape.l8_effector_density_model import density_requirement_monte_carlo
+
+    out = density_requirement_monte_carlo(draws=5000)
+    assert int(out["admissible_draws"]) > 0
+    best = float(out["best_macrophages_per_hundred_targets"])
+    worst = float(out["worst_macrophages_per_hundred_targets"])
+    assert 0.0 < best < worst < 3.0
+    assert best <= float(out["median_macrophages_per_hundred_targets"]) <= worst
+    assert "never odds" in str(out["this_is_not_a_probability_of_closure"])
+    with pytest.raises(ValueError, match="too few draws"):
+        density_requirement_monte_carlo(draws=10)
+
+
+def test_report_099_the_compartment_argument_states_a_direction_not_a_magnitude() -> None:
+    """Il2rg-null lacks lymph nodes; the mouse keeps a spleen, so no multiplier is derived."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l8_effector_density_model import (
+        nsg_lacks_the_compartment_the_rate_must_apply_in,
+        what_the_density_model_moves,
+    )
+
+    out = nsg_lacks_the_compartment_the_rate_must_apply_in()
+    assert "Il2rg" in str(out["genotype"])
+    assert "neither lymph nodes nor Peyer patches" in str(out["consequence"])
+    assert "spleen" in str(out["what_it_does_not_establish"])
+    assert "no multiplier" in str(out["what_it_does_not_establish"])
+
+    claim = next(
+        c
+        for c in what_the_density_model_moves()
+        if c.name == "the_rate_was_measured_without_the_compartment_it_must_apply_in"
+    )
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    # report 096's guard: a TRANSFERRED claim must declare what it grants
+    assert claim.provenance.stipulated_inputs
+    assert claim.provenance.transfer_direction
+
+
+def test_report_099_the_blocker_is_published_data_not_absent_data() -> None:
+    """Exactly one claim stays open, and it names where the number already lives."""
+    from canine_onc.escape.evidence import Grade, meets_bar
+    from canine_onc.escape.l8_effector_density_model import (
+        the_count_that_would_settle_it_has_been_performed,
+        what_the_density_model_moves,
+    )
+
+    out = the_count_that_would_settle_it_has_been_performed()
+    assert "yes" in str(out["whether_it_was_measured"]).lower()
+    assert "only in Figures" in str(out["why_it_is_not_usable_here"])
+    assert "not extractable here" in str(out["the_honest_blocker"])
+
+    claims = what_the_density_model_moves()
+    open_claims = [c for c in claims if not meets_bar(c)]
+    assert len(open_claims) == 1
+    assert open_claims[0].name == "the_deciding_count_is_published_as_a_figure"
+    assert open_claims[0].provenance.grade is Grade.ASSUMED
+    assert open_claims[0].load_bearing is True
+    assert {c.provenance.grade for c in claims} == {
+        Grade.MEASURED,
+        Grade.DERIVED,
+        Grade.TRANSFERRED,
+        Grade.ASSUMED,
+    }
+
+
+def test_report_099_the_lymphoma_ledger_still_does_not_move() -> None:
+    """Four CLOSED, five PARTIAL, one OPEN -> NOT DURABLE, unchanged by report 099."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
+    assert summary["open"] == ("L4",)
+    assert summary["conjunction_holds"] is False

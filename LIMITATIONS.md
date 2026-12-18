@@ -2110,3 +2110,40 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
   **healthy** dogs to 10 µg/kg, no canine lymphoma efficacy) is therefore named but not priced.
 - The arm's stroma and quiescence retentions are swept, not measured. The argument that CAM-DR —
   a resistance of apoptosis — has no purchase on engulfment is mechanistic, not a measurement.
+
+## Report 099 — the effector-density model for the phagocytic arm
+
+- **Report 098's remaining blocker was mis-specified.** It asked for "the fraction of an
+  M2-polarised canine macrophage's phagocytic capacity that CD47 blockade restores", which
+  presupposes a suppressed capacity. Its own source (PMID 34438760) identifies M2 *by scavenger
+  receptors* (CD204, CD163), attributes M2 polarisation *to* phagocytosis of apoptotic bodies, and
+  reports tingible body macrophages — cells defined by engulfed lymphocyte debris — in large
+  amounts in exactly the high-grade stratum that decides. The prognostic association between M2
+  density and poor outcome is real and unchallenged; what is corrected is reading it as a deficit
+  of the mechanical act rather than of anti-tumour immunity.
+- **Retiring a mis-specified blocker is not a closure.** The ledger is unchanged at 4 CLOSED / 5
+  PARTIAL / 1 OPEN → NOT DURABLE.
+- **The 10% ceiling on the murine effector fraction is stipulated, not measured**, and is
+  load-bearing: it converts report 098's rate into a throughput floor. It is chosen generously so
+  the derived density requirement is harder, but it is an assumption.
+- The throughput band (1–24 engulfment events per macrophage per day) is bounded by engulfment and
+  digestion kinetics as a class, not by any canine measurement. The in-vivo inversion floors it;
+  nothing measured here caps it.
+- `k = ρ·λ·ε` is a **mean-field** product: it assumes macrophages and targets are well mixed and
+  that throughput is not saturated by target abundance. A lymphoma-packed node is precisely the
+  regime where handling-limited saturation would reduce effective λ.
+- The `Il2rg`/lymph-node-agenesis argument transfers a developmental consequence of a shared
+  genetic lesion from human (PMID 34261794) to mouse. It establishes a **direction and no
+  magnitude** — the mouse keeps a macrophage-rich splenic red pulp, so no inter-compartment
+  multiplier is derived.
+- **No canine macrophage density is derived or asserted.** The requirement is 0.378–2.736
+  macrophages per hundred tumour cells across the whole admissible region; whether canine
+  high-grade nodal lymphoma meets it is not decided here.
+- **The deciding count has been performed and published as a figure.** PMID 34438760 counted
+  immunolabelled cells in 10 high-power fields per slide in 25 dogs, but the absolute medians
+  appear only in Figures 1 and 4 and the published numbers are Poisson log-link contrasts (ratios,
+  not densities). Reading a count off a figure axis is not a measurement this platform claims. The
+  blocker is "measured, reported graphically, not extractable here".
+- Report 098's other limitations are unaffected: the rate is still murine-host-derived, still a
+  residual-disease rate (eradication at 1e5 cells, no survival benefit against established
+  burden), and the effector-modifying partner is still unpriceable in this program model.

@@ -657,6 +657,19 @@ from canine_onc.escape.l7_stratification import (
     sweep_l7_by_retained_sensitivity,
     the_citation_refutes_a_constant,
 )
+from canine_onc.escape.l8_effector_density_model import (
+    GENEROUS_MURINE_EFFECTOR_FRACTION,
+    MIS_SPECIFIED_QUANTITY,
+    THROUGHPUT_SWEEP_PER_DAY,
+    DensityRequirement,
+    density_requirement_monte_carlo,
+    effector_density_required,
+    nsg_lacks_the_compartment_the_rate_must_apply_in,
+    report_098s_deciding_quantity_was_mis_specified,
+    the_count_that_would_settle_it_has_been_performed,
+    throughput_floor_from_the_in_vivo_rate,
+    what_the_density_model_moves,
+)
 from canine_onc.escape.l8_shielded_compartment import (
     PROTECTION_SWEPT_WORST_CASE,
     REPORTED_PIVOT_ADHERENT_FRACTION,
@@ -2021,4 +2034,16 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_repo_under_recorded_its_own_citation",
     "the_transfer_gap",
     "what_the_potency_moves",
+    # report 099: the effector-density model that replaces report 098's blocker
+    "GENEROUS_MURINE_EFFECTOR_FRACTION",
+    "MIS_SPECIFIED_QUANTITY",
+    "THROUGHPUT_SWEEP_PER_DAY",
+    "DensityRequirement",
+    "density_requirement_monte_carlo",
+    "effector_density_required",
+    "nsg_lacks_the_compartment_the_rate_must_apply_in",
+    "report_098s_deciding_quantity_was_mis_specified",
+    "the_count_that_would_settle_it_has_been_performed",
+    "throughput_floor_from_the_in_vivo_rate",
+    "what_the_density_model_moves",
 ]

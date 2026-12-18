@@ -2458,3 +2458,36 @@ so an effector-modifying agent (liposomal MP-LPS reverses M2→M1 in vitro; phas
 **Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
 
 Module: `canine_onc.escape.cd47_phagocytic_arm`. Report: `reports/098_*.md`.
+
+## Report 099 — the blocker was mis-specified; the gap is now a count
+
+**Report 098's remaining quantity is retired.** It asked what fraction of an M2-polarised canine
+macrophage's phagocytic capacity CD47 blockade restores — presupposing a suppressed capacity. Its
+own source (PMID 34438760) identifies M2 by **scavenger receptors** (CD204 = SR-A, CD163 = Hb-Hp
+receptor), attributes M2 polarisation **to** phagocytosis of apoptotic bodies, and reports
+**tingible body macrophages in large amounts** in the deciding high-grade stratum. Engulfment of
+this target in this compartment is histologically observed. The M2/outcome association is real —
+it is about anti-tumour immunity (no IL-12, no antigen presentation), not about engulfment.
+
+**What replaces it:** `k = ρ·λ·ε` — effector:target ratio × engulfment events per macrophage per
+day × engulfment efficiency. Inverting report 098's in-vivo rate against a *generous* 10% ceiling
+on the murine effector fraction floors `λ·ε` at **3.289/day**, which puts the canine requirement at
+**2.736 macrophages per hundred tumour cells** at the rate floor, and **0.378–2.736 across the
+entire admissible region** (median 1.346, zero unreachable draws).
+
+**The compartment argument is structural:** NSG carries `Il2rg`-null, and PMID 34261794 reports
+the same human lesion leaves lymphoid structure in thymus, spleen and appendix but "in neither
+lymph nodes nor Peyer patches". Canine multicentric lymphoma is a disease *of lymph nodes*. The
+rate was measured without the compartment it must apply in — a direction, not a magnitude (the
+mouse keeps splenic red pulp).
+
+**Still OPEN, with a precise blocker.** The deciding count *has been performed* — PMID 34438760
+counted immunolabelled cells in 10 HPF per slide in 25 dogs — but the absolute medians appear only
+in figures; the published numbers are Poisson log-link contrasts, i.e. ratios without densities.
+**"Measured, reported graphically, not extractable here"** is neither "no measured data" nor a
+closure. A tumour-cell denominator on the published counts, or the existing canine phagocytosis
+assay read as events per macrophage, would settle it.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.l8_effector_density_model`. Report: `reports/099_*.md`.
