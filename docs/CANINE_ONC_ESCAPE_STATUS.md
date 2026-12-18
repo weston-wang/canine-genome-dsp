@@ -3117,3 +3117,13 @@ literature (PMID 10598945 n=42, PMID 8647231 n=55). A retrieval, not an experime
 `Provenance.__post_init__` refused it for want of a population fraction, which is precisely what is
 missing. It is scoped `population` instead — the ceiling bounds a mechanism, not a subgroup — and a
 regression test pins that the guard still refuses a fraction-less stratum claim.
+
+**Addendum — where L6's residual gap sits.** `Tpot = lambda * Ts / LI` inverts the Tpot ceiling into
+a labelling-index floor: the combination fails below LI = 4.92% (λ=1), against a measured median of
+12.49% in the same 42-dog cohort. PMID 10598945's own LI ≥ 20% stratum sits at Tpot ≤ 1.506 d, deep
+inside the ceiling. The dogs this mechanism does not close are therefore the *slowly proliferating*
+ones — which that paper found to have longer remission duration on chemotherapy alone. The residual
+risk sits in the indolent tail rather than in the aggressive disease the programme targets. This
+locates the gap and does not close it. Both cohorts return a bare PMID with no PMCID, so the
+distributions are published but not reachable from this environment: a journal-access problem, not a
+new-animal problem.

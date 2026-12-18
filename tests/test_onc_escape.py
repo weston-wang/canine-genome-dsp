@@ -13746,3 +13746,41 @@ def test_report_113_does_not_move_the_lymphoma_program_verdict() -> None:
     assert len(summary["closed"]) == 9
     assert summary["conjunction_holds"] is False
     assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_the_tpot_ceiling_inverts_to_a_labelling_index_floor() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        CANINE_LABELLING_INDEX,
+        CANINE_TS_HOURS,
+        labelling_index_floor,
+        tpot_closure_ceiling_days,
+    )
+
+    floor = labelling_index_floor()
+    assert floor == pytest.approx(0.0492, abs=5e-4)
+    assert floor == pytest.approx(
+        (CANINE_TS_HOURS / 24.0) / tpot_closure_ceiling_days(), rel=1e-12
+    )
+    # the measured median sits well above the floor
+    assert CANINE_LABELLING_INDEX > floor
+    assert CANINE_LABELLING_INDEX / floor == pytest.approx(2.54, abs=0.05)
+    # a smaller age-distribution correction only lowers the floor
+    assert labelling_index_floor(0.693) < floor
+    with pytest.raises(ValueError, match=r"\(0, 1\]"):
+        labelling_index_floor(0.0)
+
+
+def test_the_failing_window_is_the_indolent_tail_not_the_aggressive_one() -> None:
+    from canine_onc.escape.l6_sphase_ceiling import (
+        the_failing_window_is_the_indolent_tail,
+        tpot_closure_ceiling_days,
+    )
+
+    window = the_failing_window_is_the_indolent_tail()
+    # the paper's own high-LI stratum is far inside the ceiling
+    assert window["the_papers_own_high_stratum_tpot_days"] == pytest.approx(1.506, abs=1e-3)
+    assert window["the_papers_own_high_stratum_tpot_days"] < tpot_closure_ceiling_days()
+    assert "LONGER remission duration" in str(window["note"])
+    # and it is stated as a location for the gap, not a closure of it
+    assert "not an argument that it is closed" in str(window["note"])
+    assert "journal-access problem" in str(window["access"])

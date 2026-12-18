@@ -204,6 +204,24 @@ THE_DECIDING_SWEEP_MUST_BE_TPOT = (
     "range. The cell stays PARTIAL."
 )
 
+NEITHER_TPOT_COHORT_IS_IN_PMC = (
+    "PMID 10598945 and PMID 8647231 both return a bare PMID with no PMCID, so neither full text "
+    "is reachable from this environment. The Tpot distributions exist and are published; getting "
+    "them is a journal-access problem, not a new-animal problem. That distinction is the point: "
+    "report 112's blocking study needed dogs, and this one needs a library."
+)
+
+THE_FAILING_WINDOW_IS_THE_INDOLENT_TAIL = (
+    "Tpot = lambda * Ts / LI, so a ceiling on Tpot is a FLOOR on the labelling index. The "
+    "combination fails below LI = 4.92% (lambda = 1), against a median of 12.49% in the same "
+    "cohort. The paper's own stratification is LI >= 20% versus LI < 20%, and the >= 20% group "
+    "sits at Tpot <= 1.506 d, far inside the ceiling. So the dogs this mechanism does NOT close "
+    "are the slowly proliferating ones -- which are the same dogs PMID 10598945 found to have "
+    "LONGER remission duration on chemotherapy alone. The residual L6 risk sits in the indolent "
+    "tail, not in the aggressive disease the programme is designed against. That is an "
+    "observation about where the gap is, not an argument that it is closed."
+)
+
 THE_BLOCKING_QUANTITY_IS_A_RETRIEVAL_NOT_AN_EXPERIMENT = (
     "Report 112 named a prospective trial: serial CSF cytology through a multi-dose canine "
     "intrathecal schedule, no concurrent radiotherapy, dogs alive at the end of the window. The "
@@ -450,6 +468,30 @@ def sweep_steroid_transfer() -> RobustnessResult:
             seeding_rate_per_day=SEEDING_RATE_SWEEP_PER_DAY[1],
         ).adds_no_duration,
     )
+
+
+def labelling_index_floor(lambda_correction: float = 1.0) -> float:
+    """The BrdUrd labelling index below which the three-arm combination stops closing.
+
+    Inverts the Tpot ceiling through the same paper's Tpot = lambda * Ts / LI relation, which
+    turns an unobservable doubling time into the flow-cytometry number a laboratory reports.
+    """
+    if not 0.0 < lambda_correction <= 1.0:
+        raise ValueError("the age-distribution correction lies in (0, 1]")
+    return lambda_correction * (CANINE_TS_HOURS / 24.0) / tpot_closure_ceiling_days()
+
+
+def the_failing_window_is_the_indolent_tail() -> dict[str, object]:
+    """Which dogs this mechanism does not close, and what else is true of them."""
+    floor = labelling_index_floor()
+    return {
+        "labelling_index_floor": floor,
+        "measured_median_labelling_index": CANINE_LABELLING_INDEX,
+        "margin_at_the_median": CANINE_LABELLING_INDEX / floor,
+        "the_papers_own_high_stratum_tpot_days": (CANINE_TS_HOURS / 24.0) / 0.20,
+        "note": THE_FAILING_WINDOW_IS_THE_INDOLENT_TAIL,
+        "access": NEITHER_TPOT_COHORT_IS_IN_PMC,
+    }
 
 
 def the_three_objections_are_dissolved() -> dict[str, str]:

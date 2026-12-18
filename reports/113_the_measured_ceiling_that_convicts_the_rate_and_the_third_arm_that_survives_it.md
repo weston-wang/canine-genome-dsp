@@ -102,6 +102,24 @@ measured canine cell-loss factor, so the window is reported open rather than arg
   first remission duration, p=0.017). The distributions are in those papers, not in their
   abstracts. **That is a literature retrieval, not an experiment.**
 
+### Where the gap actually sits
+
+`Tpot = lambda * Ts / LI`, so a ceiling on Tpot is a **floor on the labelling index** — the
+flow-cytometry number a laboratory actually reports. The combination fails below **LI = 4.92%**
+(λ=1; 3.41% at λ=0.693), against a **measured median of 12.49%** in the same cohort, a 2.5× margin.
+PMID 10598945's own stratification is LI ≥ 20% versus LI < 20%, and the ≥ 20% group sits at
+**Tpot ≤ 1.506 d** — far inside the ceiling.
+
+**So the dogs this mechanism does not close are the slowly proliferating ones** — the same dogs
+that paper found to have *longer* remission duration on chemotherapy alone. The residual L6 risk
+sits in the indolent tail, not in the aggressive disease the programme is designed against. That
+locates the gap; it does not close it, and the module says so in those words.
+
+**Access.** Both cohorts return a bare PMID with no PMCID, so neither full text is reachable from
+this environment. The distributions are published and the numbers exist; obtaining them is a
+journal-access problem rather than a new-animal problem. That distinction is the whole change
+report 113 makes to the cost of this cell.
+
 It also makes L6 decidable **per dog**: PMID 8647231 reports that Tpot by BrdU delayed biopsy "was
 readily applied in the dog". A patient whose Tpot measures at or below 6.128 d has this route
 closed; one above does not.
