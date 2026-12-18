@@ -2707,3 +2707,30 @@ unpaid.
 - **335 of 1,001 Tpot samples still fail**, and every one is a *backbone* failure (`g > k_sys`),
   not a compartment overshoot. Those are L6-irrelevant and are already inside `BACKBONE_KILL_SWEEP`;
   counting them against L6 is the error report 114 corrected, not a residual gap.
+
+## Report 116 — route-resolved supply and the index case's real arms (L6, lymphoma)
+
+- **Report 113's 3.02x intrathecal margin is withdrawn.** PMID 37732143's index case was described
+  there as "the one unconfounded canine ITC datum". Table 2 of the full text shows continuous
+  systemic glucocorticoid for all 35 days before the ITC and throughout the 25 days after it, plus
+  vincristine on day 44 and doxorubicin on day 51 — both inside the interval the inversion is drawn
+  from. The 0.9772 logs are the combination's depth, not the intrathecal arm's.
+  `had_radiotherapy = False` stands; "unconfounded" does not.
+- **The three out-of-sample checks are sign tests, not rate measurements.** No CSF sample was taken
+  after the ITC, so the agreement between the priced arms and the dog's CNS course is directional
+  only. It cannot be promoted into a rate, and none of the three prices an arm.
+- **The favourable check is favourable, which is its own warning.** An arm priced at exactly the bar
+  produced complete remission rather than the predicted stasis. That makes `NITROSOUREA_ACCESS`
+  conservative, but a single dog cannot calibrate it, and the module does not adjust it.
+- **The injected arm's floor is a delivery argument, not a kill measurement.** An injection into the
+  compartment cannot deliver less to it than the systemic route does, which floors compartment access
+  at `NITROSOUREA_ACCESS = 0.600`. That bounds *delivery*. It says nothing about whether the
+  intrathecal dosing interval reproduces the systemic schedule's exposure — report 110's schedule
+  question, which this report does not re-answer either.
+- **The steroid access 0.400 still carries no derivation.** `l6_glucocorticoid_access` records that
+  explicitly. This module sweeps it rather than adopting it, and the sweep is PARAMETER_SENSITIVE.
+- **Report 115's class transfer is unchanged** and remains load-bearing: the injected arm is priced
+  at this repository's systemic canine nitrosourea rate carried to intrathecal thiotepa.
+- **The CSF protein and stroma arguments are not used to price anything.** CSF total protein of
+  0.34 g/L and the absence of a stromal compartment both argue a site transfer above 1, but neither
+  is quantified here and neither enters any rate.

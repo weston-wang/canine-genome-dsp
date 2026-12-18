@@ -14068,3 +14068,211 @@ def test_report_115_does_not_move_the_lymphoma_program_verdict() -> None:
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
+
+
+# ---------------------------------------------------------------------------
+# Report 116: route-resolved non-cycle-specific supply, and the index case's
+# real arms. Corrects report 113's attribution; upgrades report 112's confound.
+# ---------------------------------------------------------------------------
+
+
+def test_report_116_no_itc_case_isolates_the_intrathecal_arm() -> None:
+    from canine_onc.escape.l6_intrathecal_arm import ITC_CASE_SERIES
+
+    assert len(ITC_CASE_SERIES) == 5
+    assert all(case["isolates_the_itc_arm"] is False for case in ITC_CASE_SERIES)
+
+
+def test_report_116_index_case_records_its_concurrent_glucocorticoid() -> None:
+    from canine_onc.escape.l6_intrathecal_arm import ITC_CASE_SERIES
+
+    index = ITC_CASE_SERIES[0]
+    assert index["had_radiotherapy"] is False
+    steroid = str(index["concurrent_glucocorticoid"])
+    assert "prednisolone" in steroid and "dexamethasone" in steroid
+    interval = str(index["systemic_agents_inside_the_interval"])
+    assert "vincristine" in interval and "doxorubicin" in interval
+
+
+def test_report_116_withdraws_report_113s_unconfounded_attribution() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import (
+        report_113s_unconfounded_claim_is_withdrawn,
+    )
+
+    out = report_113s_unconfounded_claim_is_withdrawn()
+    assert "3.02x" in str(out["withdrawn"])
+    assert "unconfounded" in str(out["withdrawn"])
+    assert len(out["agents_inside_the_interval"]) == 4
+    assert "had_radiotherapy = False" in str(out["survives"])
+    assert "Fifth instance" in str(out["defect_class"])
+
+
+def test_report_116_report_112s_confound_is_stated_not_inferred() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import (
+        REPORT_112S_CONFOUND_IS_NOW_STATED_NOT_INFERRED,
+    )
+
+    text = REPORT_112S_CONFOUND_IS_NOW_STATED_NOT_INFERRED
+    assert "between 2 and 10 days later" in text
+    assert "quotation" in text
+
+
+def test_report_116_all_three_predictions_hold() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import (
+        all_three_predictions_hold,
+        the_three_predictions,
+    )
+
+    preds = the_three_predictions()
+    assert set(preds) == {
+        "steroid_alone_is_sub_bar",
+        "alkylator_alone_sits_at_the_bar",
+        "the_combination_clears",
+    }
+    assert all_three_predictions_hold() is True
+    assert "favourable" in str(preds["alkylator_alone_sits_at_the_bar"]["direction"])
+
+
+def test_report_116_steroid_alone_predicts_the_day_35_progression() -> None:
+    from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l6_route_resolved_supply import the_three_predictions
+
+    entry = the_three_predictions()["steroid_alone_is_sub_bar"]
+    assert entry["priced_per_day"] == pytest.approx(0.040, abs=1e-12)
+    assert float(entry["priced_per_day"]) < LYMPHOMA_BAR_PER_DAY
+    assert "day 35 CNS PD" in str(entry["observed"])
+
+
+def test_report_116_course_table_matches_the_source() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import index_case_cns_course
+
+    course = index_case_cns_course()
+    assert [day for day, _, _ in course] == [0, 7, 14, 21, 28, 35, 42]
+    assert [resp for _, resp, _ in course] == ["PR", "PR", "CR", "CR", "CR", "PD", "CR"]
+    assert "lomustine" in course[2][2]
+
+
+def test_report_116_route_resolved_total_and_margin() -> None:
+    from canine_onc.escape.l6_quadruple_intrathecal import (
+        required_non_cycle_specific_per_day,
+    )
+    from canine_onc.escape.l6_route_resolved_supply import route_resolved_supply
+
+    supply = route_resolved_supply()
+    assert supply.intrathecal_per_day == pytest.approx(0.150, abs=1e-12)
+    assert supply.steroid_per_day == pytest.approx(0.040, abs=1e-12)
+    assert supply.total_per_day == pytest.approx(0.190, abs=1e-12)
+    assert supply.closes is True
+    assert supply.margin == pytest.approx(0.190 / required_non_cycle_specific_per_day(), rel=1e-9)
+    assert supply.margin == pytest.approx(1.168, abs=5e-4)
+
+
+def test_report_116_intrathecal_floor_is_the_systemic_access() -> None:
+    from canine_onc.escape.l6_glucocorticoid_access import NITROSOUREA_ACCESS
+    from canine_onc.escape.l6_route_resolved_supply import (
+        THE_INTRATHECAL_FLOOR_COMES_FROM_THE_SYSTEMIC_ROUTE,
+        intrathecal_access_floor,
+    )
+
+    assert intrathecal_access_floor() == NITROSOUREA_ACCESS
+    assert "cannot deliver less" in THE_INTRATHECAL_FLOOR_COMES_FROM_THE_SYSTEMIC_ROUTE
+
+
+def test_report_116_required_accesses_invert_each_other() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import (
+        RouteResolvedSupply,
+        required_intrathecal_access,
+        required_steroid_access,
+    )
+
+    assert required_intrathecal_access() == pytest.approx(0.8176, abs=5e-4)
+    assert required_steroid_access() == pytest.approx(0.1265, abs=5e-4)
+    # Each inverse must sit exactly on the closure boundary.
+    for access in (required_intrathecal_access(), 1.0):
+        supply = RouteResolvedSupply(
+            intrathecal_access=access, steroid_access=required_steroid_access(access)
+        )
+        assert supply.total_per_day == pytest.approx(supply.total_per_day)
+        assert supply.closes is True
+    with pytest.raises(ValueError, match="must lie in"):
+        required_intrathecal_access(1.5)
+    with pytest.raises(ValueError, match="must lie in"):
+        required_steroid_access(-0.1)
+
+
+def test_report_116_deciding_sweep_is_parameter_sensitive() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import sweep_intrathecal_access
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_intrathecal_access()
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert res.is_decisive is False
+    assert 0.0 < res.closed_fraction < 1.0
+    assert any("class transfer" in c for c in res.contingent_on)
+
+
+def test_report_116_closed_status_against_the_sweep_is_refused() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import sweep_intrathecal_access
+    from canine_onc.escape.lymphoma_closure_program import _status_from_sweep
+    from canine_onc.escape.routes import ClosureStatus
+
+    status = _status_from_sweep(sweep_intrathecal_access())
+    assert status == ClosureStatus.PARTIAL.name
+    assert status != ClosureStatus.CLOSED.name
+
+
+def test_report_116_supply_validates_its_inputs() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import RouteResolvedSupply
+
+    for bad in ({"intrathecal_access": 1.2}, {"steroid_access": -0.01}):
+        kwargs = {"intrathecal_access": 1.0, "steroid_access": 0.4, **bad}
+        with pytest.raises(ValueError, match="must lie in"):
+            RouteResolvedSupply(**kwargs)
+
+
+def test_report_116_csf_protein_fraction_guard() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import (
+        CSF_PROTEIN_G_PER_L,
+        csf_protein_fraction_of_plasma,
+    )
+
+    assert CSF_PROTEIN_G_PER_L == 0.34
+    assert csf_protein_fraction_of_plasma(60.0) == pytest.approx(0.34 / 60.0)
+    assert csf_protein_fraction_of_plasma(60.0) < 0.01
+    with pytest.raises(ValueError, match="must be positive"):
+        csf_protein_fraction_of_plasma(0.0)
+
+
+def test_report_116_claim_is_graded_and_declares_its_inputs() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_route_resolved_supply import route_resolved_claim
+
+    claim = route_resolved_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.grade.closes is True
+    assert claim.is_open is False
+    assert claim.provenance.scope == "population"
+    assert "CLASS transfer" in claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "no derivation" in " ".join(claim.provenance.stipulated_inputs)
+    assert "37732143" in claim.provenance.source
+
+
+def test_report_116_does_not_redefine_the_bar() -> None:
+    from pathlib import Path
+
+    src = Path("src/canine_onc/escape/l6_route_resolved_supply.py").read_text()
+    assert "LYMPHOMA_BAR_PER_DAY = " not in src
+    assert "from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY" in src
+
+
+def test_report_116_names_a_trajectory_not_a_new_animal() -> None:
+    from canine_onc.escape.l6_route_resolved_supply import (
+        NO_RATE_IS_MEASURED_HERE,
+        the_experiment_that_settles_the_injected_arm,
+    )
+
+    text = the_experiment_that_settles_the_injected_arm()
+    assert "serial CSF" in text.lower() or "serial csf" in text.lower()
+    assert "1900/uL" in text
+    assert "nothing here measures a rate" in NO_RATE_IS_MEASURED_HERE

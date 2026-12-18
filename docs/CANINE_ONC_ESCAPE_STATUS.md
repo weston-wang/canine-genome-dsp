@@ -3197,3 +3197,49 @@ the way report 107 inverted the 25-day relapse interval.
 
 **Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
 the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.
+
+## Report 116 — the index case was never unconfounded; the pricing survives its first out-of-sample test
+
+**Why.** Report 115 left the systemic-to-CSF site transfer of two compartment arms as its deciding
+sweep. Rather than model on top of it, this report reads the full text of the primary source the
+whole L6 arm rests on — PMID 37732143, PMC10507905 — instead of its abstract.
+
+**Correction.** Report 113 called the index case "the one unconfounded canine ITC datum" and credited
+its inverted depth (0.9772 logs, 0.6429/day, a 3.02x margin) to the *intrathecal* arm. Table 2 shows
+continuous systemic glucocorticoid for all 35 days before the ITC and across the 25 days after it,
+plus vincristine on day 44 and doxorubicin on day 51 — inside the interval. `had_radiotherapy = False`
+stands; the attribution does not. **The 3.02x margin is withdrawn.** Fifth instance of the defect
+class of report 114.
+
+**Upgrade.** Report 112 inferred that `CYTOLOGIC_CLEARANCE_DAYS = (2.0, 10.0)` is the radiotherapy
+cohort's. The source states it: the other five cases "received additional local treatment, including
+CNS radiotherapy, which led to ... clearance of CSF lymphoid neoplastic cells between 2 and 10 days
+later." All six prior cases had single-agent intrathecal cytarabine; LaRue's — cytarabine alone, no
+radiotherapy — had no response and was euthanised after 3 days. Report 107's bracket is
+radiotherapy-priced by the source's own words.
+
+**The new test.** Nine reports priced L6's arms without ever checking one against an observed canine
+CNS trajectory. Table 2 is one, and three predictions from constants fixed beforehand all hold:
+glucocorticoid alone priced sub-bar (0.04000 vs 0.09000/day) against day-35 CNS PD; nitrosourea alone
+priced at exactly the bar, which this repository says "closes nothing at any horizon", against CNS CR
+at days 14-28 — **favourable**, so `NITROSOUREA_ACCESS = 0.600` is conservative; and the combination
+clearing, against resolution within 24 h holding 25 days. Sign tests only: no post-ITC CSF sample
+exists, so no rate is measured.
+
+**Route resolution.** Pricing each arm on the route it is actually given by removes the
+glucocorticoid's site transfer entirely — the index case dosed it systemically q24h, exactly as
+`ARM_TABLE` prices it, access factor included. Injected alkylator 0.15000 + systemic glucocorticoid
+0.04000 = **0.19000/day** against 0.16265/day required (**1.168x**). The injected arm's compartment
+access is floored at **0.600** by `NITROSOUREA_ACCESS`, since an injection into the compartment
+cannot deliver less to it than the systemic route does.
+
+**Why still PARTIAL.** The deciding sweep is one number: injected-arm compartment access, floored at
+0.600 and needing **0.8176**. `sweep_intrathecal_access` returns PARAMETER_SENSITIVE (798/2002,
+39.86%); `sweep_steroid_access_at_full_injection` likewise (903/2002), and the 0.400 it varies is
+recorded as underived. Report 115's class transfer is unchanged.
+
+**Net movement.** From "a common discount on two arms, floor 65.1%" to "one arm's compartment access,
+floored at 60% by this repository's own systemic constant, needing 81.8%."
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.

@@ -170,9 +170,14 @@ MEASURED_CSF_COUNT_PER_UL: float = 1900.0
 CSF_REFERENCE_CEILING_PER_UL: float = 5.0
 
 #: PMID 37732143, reviewing refs 12-13: CSF neoplastic-cell clearance window after ITC + CNS RT.
+#: Report 116: the source states this outright -- the other five cases "received additional local
+#: treatment, including CNS radiotherapy, which led to ... clearance of CSF lymphoid neoplastic
+#: cells between 2 and 10 days later." Report 112's confound is a quotation, not an inference.
 CYTOLOGIC_CLEARANCE_DAYS: tuple[float, float] = (2.0, 10.0)
 
-#: PMID 37732143: time from a single ITC to neurological relapse, the one clean interval on record.
+#: PMID 37732143: time from a single ITC to neurological relapse. NOT a clean interval: report 116
+#: reads Table 2 and finds continuous systemic glucocorticoid plus vincristine (day 44) and
+#: doxorubicin (day 51) inside it. Report 113's attribution of this depth to the ITC is withdrawn.
 SINGLE_DOSE_RELAPSE_DAYS: float = 25.0
 
 #: PMID 37732143 citing Genoni et al.: complications per intrathecal procedure in dogs.
@@ -190,6 +195,14 @@ ITC_CASE_SERIES: tuple[dict[str, object], ...] = (
         "n_dogs": 1,
         "modalities": ("ITC", "systemic chemotherapy"),
         "had_radiotherapy": False,
+        "isolates_the_itc_arm": False,
+        "concurrent_glucocorticoid": (
+            "prednisolone 0.5-1 mg/kg PO q24h days 0-35; dexamethasone 0.2 mg/kg q24h from "
+            "day 42 and 0.1 mg/kg q24h from day 51, i.e. across the whole 25-day interval"
+        ),
+        "systemic_agents_inside_the_interval": (
+            "vincristine 0.5 mg/m2 IV day 44; doxorubicin 1 mg/kg IV day 51"
+        ),
     },
     {
         "case": "LaRue et al., cited as ref 12, cytarabine alone",
@@ -198,6 +211,7 @@ ITC_CASE_SERIES: tuple[dict[str, object], ...] = (
         "n_dogs": 1,
         "modalities": ("ITC", "systemic chemotherapy"),
         "had_radiotherapy": False,
+        "isolates_the_itc_arm": False,
     },
     {
         "case": "three cases cited as ref 13, euthanised within 10 days",
@@ -206,6 +220,7 @@ ITC_CASE_SERIES: tuple[dict[str, object], ...] = (
         "n_dogs": 3,
         "modalities": ("ITC", "CNS radiotherapy", "systemic chemotherapy"),
         "had_radiotherapy": True,
+        "isolates_the_itc_arm": False,
     },
     {
         "case": "one case cited as ref 13, 6x ITC twice weekly + 6x CNS RT",
@@ -214,6 +229,7 @@ ITC_CASE_SERIES: tuple[dict[str, object], ...] = (
         "modalities": ("ITC x6", "CNS radiotherapy x6", "systemic chemotherapy"),
         "n_dogs": 1,
         "had_radiotherapy": True,
+        "isolates_the_itc_arm": False,
     },
     {
         "case": "one case cited as ref 13, ITC + 44 Gy + CHOP with rescue CCNU",
@@ -222,6 +238,7 @@ ITC_CASE_SERIES: tuple[dict[str, object], ...] = (
         "modalities": ("ITC", "radiotherapy 44 Gy", "CHOP", "CCNU"),
         "n_dogs": 1,
         "had_radiotherapy": True,
+        "isolates_the_itc_arm": False,
     },
 )
 
