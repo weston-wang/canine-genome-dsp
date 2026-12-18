@@ -993,3 +993,25 @@ pivots": **one** measurement — the per-division antigen-loss rate — gates th
 the other four only set the required duration. The per-route ledgers are deliberately not rewritten
 (still 2 CLOSED / 8 PARTIAL / 0 OPEN): a simulation of a conjunction is a different claim from ten
 route verdicts.
+
+## Report 044 — the orthogonal (oncolytic) arm closes the 64-state hole structurally
+
+`program_simulation.oncolytic_arm()` adds an eighth arm priced from PMID:36600663 (MEASURED
+canine, 2/7 responders, **high-grade glioma** — a disease transfer, TRANSFERRED, no direction
+claimed). It is the only arm in the table defeated by neither chemo-resistance nor antigen loss,
+so it fills all 16 zero-kill states of report 043: `missing_arm()` returns `n_untouched = 0`.
+
+`simulated_route_status()` adds the per-route readout the analytic ledgers cannot express. Under
+the sub-bar reading of the same measurement it reports five routes OPEN-BY-SIMULATION — which is
+**one** surviving state carrying five traits, not five independent failures. Under the above-bar
+reading all routes read CLOSED-BY-SIMULATION and the ensemble eradicates 256/256 by 365 d.
+
+`deepest_state_requirement()` reports the limit honestly: 14 of 64 states stay sub-bar even on
+the generous reading, and the orthogonal arm needs **0.2250/day** (bar ÷ 0.40 retention,
+invariant to the reading) for all 64 to clear it on potency. The generous reading's eradication
+rests on the last-cell **count** of report 039, not on potency, and is labelled as such.
+
+Analytic per-route ledgers are **unchanged** and remain the governing record
+(2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE). The simulation readout is reported alongside them,
+never in place of them: it answers "is this escape traversed when the whole program runs", which
+is a different question from "can this route be closed on its own evidence".

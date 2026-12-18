@@ -465,3 +465,23 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   with no mutation at all, and neither report 042's mutation supply nor this simulation bounds it.
 - **The per-route ledgers were not rewritten.** The simulation's conditional closure of the
   conjunction does not change any route's status, and the two claims must not be conflated.
+
+## Report 044 — the orthogonal arm
+
+- dCelyvir's canine efficacy (PMID:36600663) is measured in **high-grade glioma, not lymphoma**.
+  Using it in the lymphoma program is a disease transfer, graded TRANSFERRED. **No transfer
+  direction is claimed**: delivery to nodal and circulating disease is easier than to an
+  intracranial tumour, but adenoviral entry is CAR/integrin-dependent and lymphoid cells are
+  CAR-poor, so permissiveness may be worse. The two effects oppose each other, so both readings
+  of the magnitude (0.0255 and 0.1251/day) are carried and the verdict is reported under each.
+- The responder denominator is **2 of 7**.
+- Even on the generous reading, **14 of 64 states remain below the growth bar**; the program
+  eradicates in those draws only because none of the 14 acquires a founder cell. That is report
+  039's last-cell **count**, not potency closure, and it fails if the presenting burden or the
+  mutation supply exceeds what was assumed.
+- The orthogonal arm needs **0.2250/day** (2.5× the bar) for all 64 states to clear it on potency
+  alone. Nothing measured in dogs establishes that figure for lymphoma.
+- The quiescent retention of 0.50 assigned to oncolysis reflects that lysis needs replication; it
+  is a modelling choice, not a measurement.
+- An ensemble of fewer than ~48 draws **misses** the dual-resistant escape and falsely reports
+  every route closed. Ensemble size is a correctness requirement here, not a performance knob.

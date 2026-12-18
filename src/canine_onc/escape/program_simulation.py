@@ -80,16 +80,21 @@ import numpy as np
 __all__ = [
     "ANTIGEN_LOSS_SWEEP",
     "ARM_TABLE",
+    "ONCOLYTIC_KILL_READINGS",
+    "ONCOLYTIC_NET_RATE_PER_DAY",
     "TRAITS",
     "Arm",
     "EnsembleVerdict",
     "ProgramArmSet",
     "SimulationResult",
+    "deepest_state_requirement",
     "eradication_ledger",
     "last_survivor",
     "missing_arm",
+    "oncolytic_arm",
     "simulate_ensemble",
     "simulate_program",
+    "simulated_route_status",
     "state_kill_per_day",
     "trait_states",
     "two_by_two_expm",
@@ -547,3 +552,219 @@ def eradication_ledger(
             "trail": tuple(trail),
         }
     return out
+
+
+#: Measured canine net regression rates in the two dCelyvir responders (PMID:36600663),
+#: recomputed here from the published tumour-size reductions and trial duration.
+ONCOLYTIC_NET_RATE_PER_DAY: tuple[float, float] = (0.0255, 0.0351)
+"""Net per-day regression measured in 2/7 canine high-grade glioma responders.
+
+MEASURED, canine, but in the WRONG DISEASE. ``evidence.py`` sanctions a disease transfer when
+it is justified in writing and graded TRANSFERRED, and no canine lymphoma oncolytic figure
+exists, so the transfer fills a void rather than contradicting a native value.
+"""
+
+ONCOLYTIC_KILL_READINGS: dict[str, float] = {
+    "conservative": ONCOLYTIC_NET_RATE_PER_DAY[0],
+    "generous": _BAR + ONCOLYTIC_NET_RATE_PER_DAY[1],
+}
+"""Two defensible readings of the same measurement, which straddle the bar.
+
+* **conservative** -- take the measured NET regression as the arm's incremental kill. This is
+  the minimum the data supports: the arm demonstrably produced that much net regression.
+* **generous** -- treat the measured net as ``g - k`` and solve for ``k`` using the canine
+  LYMPHOMA growth bar. This overstates the arm, because canine high-grade glioma almost
+  certainly grows more slowly than the lymphoma bar, so the inferred ``k`` is too high.
+
+The honest position is that the canine measurement does not distinguish them, so both are
+carried and the verdict is reported under each. Note what the two readings bracket: 0.0255/day
+is below the bar and 0.1251/day is above it, so this one arm is the difference between a hole
+that is filled and a hole that is merely papered over.
+"""
+
+
+def oncolytic_arm(reading: str = "conservative") -> Arm:
+    """An arm that is neither chemotherapeutic nor antigen-directed -- the hole-filling mechanism.
+
+    dCelyvir is an ICOCAV17 oncolytic adenovirus carried in autologous mesenchymal stem cells.
+    Three properties make it the arm the 64-state simulation says is missing:
+
+    * **Not defeated by chemo-resistance.** Oncolytic replication and lysis share no mechanism
+      with alkylators, antimetabolites, XPO1 inhibition or glucocorticoids, so the measured
+      cross-resistant tail (PMID 38961691) does not bind it. That study measured chemotherapy
+      rescue; applying it here would transfer a measured negative outside its mechanism.
+    * **Not defeated by antigen loss.** Entry is by the virus's own receptor, not by CD19 or
+      CD20, so a dual-antigen-negative cell is not invisible to it.
+    * **Trafficking rather than penetrating.** The MSC carrier reached intracranial tumour after
+      SYSTEMIC dosing in dogs, which is the one delivery property a small molecule cannot buy.
+
+    The honest counterweight, stated because it cuts the other way: adenovirus entry depends on
+    CAR/integrin expression, and lymphoid cells are notoriously CAR-poor. Delivery to nodal and
+    circulating disease is EASIER than to an intracranial tumour, but replication permissiveness
+    may well be WORSE. Those two effects point in opposite directions, so no transfer direction
+    is claimed -- which is why both readings of the magnitude are carried instead.
+    """
+    if reading not in ONCOLYTIC_KILL_READINGS:
+        raise ValueError(f"reading must be one of {sorted(ONCOLYTIC_KILL_READINGS)}")
+    return Arm(
+        f"dCelyvir oncolytic adenovirus ({reading} reading)",
+        ONCOLYTIC_KILL_READINGS[reading],
+        "PMID:36600663 -- MEASURED canine, 2/7 responders, high-grade glioma (disease transfer)",
+        defeated_by_chemo_resistance=False,
+        defeated_by_antigen_loss=False,
+        defeated_by_plasticity=False,
+        quiescent_retention=0.50,   # lysis needs replication, which favours cycling cells
+        adherent_retention=0.80,
+        cns_access=1.000,           # MSC-carried, reached intracranial tumour systemically
+        momp_dependent=False,       # oncolysis is not mitochondrial apoptosis
+        rests_on_a_ceiling=(reading == "generous"),
+    )
+
+
+def simulated_route_status(
+    arm_set: ProgramArmSet,
+    *,
+    draws: int = 256,
+    seed: int = 1,
+    days: float = 720.0,
+    mu_antigen_range: tuple[float, float] = ANTIGEN_LOSS_SWEEP,
+) -> dict:
+    """Per-ROUTE verdicts read out of the whole-program simulation.
+
+    A route is reported CLOSED-BY-SIMULATION when every state carrying its trait is below one
+    cell in EVERY ensemble draw. This is not the same claim as the analytic ledger's CLOSED,
+    which asks whether the route can be closed on its own terms from evidence; this asks whether
+    the route's escape is traversed when the whole program runs. Both are kept, because
+    collapsing them would lose the distinction.
+    """
+    route_traits = {
+        "L1/L3/L7 (efflux, bypass, clonal)": "chemo_resistant",
+        "L2/L9 (antigen loss, immune evasion)": "antigen_negative",
+        "L5 (persister)": "quiescent",
+        "L8 (niche / CAM-DR)": "adherent",
+        "L10 (metabolic plasticity)": "plastic",
+    }
+    rng = np.random.default_rng(seed)
+    survived: dict[str, bool] = dict.fromkeys(route_traits, False)
+    cns_survived = False
+    for _ in range(draws):
+        res = simulate_program(
+            arm_set,
+            days=days,
+            initial_cells=10 ** rng.uniform(10, 12),
+            alpha=10 ** rng.uniform(-3, -1.5),
+            beta=10 ** rng.uniform(-3, -1.5),
+            mu_antigen=10
+            ** rng.uniform(
+                math.log10(mu_antigen_range[0]), math.log10(mu_antigen_range[1])
+            ),
+            resistant_fraction=rng.uniform(0.01, 0.10),
+            adherent_fraction=rng.uniform(0.10, 0.63),
+            plastic_fraction=rng.uniform(0.20, 0.60),
+            momp_retention=rng.uniform(0.50, 1.00),
+            cns_seeding_fraction=10 ** rng.uniform(-5, -3),
+        )
+        for (label, in_cns), n in res.residual_by_state.items():
+            if n < 1.0:
+                continue
+            if in_cns:
+                cns_survived = True
+            for route, trait in route_traits.items():
+                if trait in label:
+                    survived[route] = True
+    out = {
+        route: "OPEN-BY-SIMULATION" if hit else "CLOSED-BY-SIMULATION"
+        for route, hit in survived.items()
+    }
+    out["L6 (sanctuary / CNS)"] = (
+        "OPEN-BY-SIMULATION" if cns_survived else "CLOSED-BY-SIMULATION"
+    )
+    out["L4 (apoptosis resistance)"] = (
+        "CLOSED-BY-SIMULATION applied as a multiplier on the MOMP-dependent arms across "
+        "0.50-1.00 retention; no state survives on account of it alone"
+        if not any(survived.values()) and not cns_survived
+        else "carried as a multiplier; see the states that survive"
+    )
+    out["_conditions"] = {
+        "days": days,
+        "mu_antigen_range": mu_antigen_range,
+        "draws": draws,
+        "arms": arm_set.name,
+        "ceiling_arms": arm_set.ceiling_arms,
+    }
+    return out
+
+
+def deepest_state_requirement(
+    arm_set: ProgramArmSet,
+    *,
+    momp_retention: float = 0.50,
+    bar_per_day: float = _BAR,
+) -> dict:
+    """What the hole-filling arm must deliver for EVERY state to clear the bar on potency alone.
+
+    Two ways a state can fail to regrow: its kill exceeds the growth bar (potency), or it never
+    acquires a founder cell (the last-cell count of report 039). This function reports only the
+    first, because the second is a property of the burden and the mutation supply rather than of
+    the program, and conflating them is how a hole gets papered over.
+
+    The returned ``required_orthogonal_kill_per_day`` is the gross kill the non-chemotherapeutic,
+    non-antigen-directed arm needs so that the WORST state clears the bar without relying on the
+    founder count -- i.e. after the quiescent and adherent retention multipliers have been applied.
+    """
+    orthogonal = tuple(
+        a
+        for a in arm_set.arms
+        if not a.defeated_by_chemo_resistance and not a.defeated_by_antigen_loss
+    )
+    if not orthogonal:
+        raise ValueError("no orthogonal arm: the hole cannot be filled by potency at any dose")
+    worst: tuple[str, float, dict] | None = None
+    for traits in trait_states():
+        for in_cns in (False, True):
+            k = state_kill_per_day(
+                arm_set.arms, traits, in_cns=in_cns, momp_retention=momp_retention
+            )
+            if worst is None or k < worst[1]:
+                worst = (_state_label(traits, in_cns=in_cns), k, dict(traits))
+    assert worst is not None
+    label, worst_kill, worst_traits = worst
+    # The retention the orthogonal arms suffer in that state, which is what dilutes the dose.
+    retention = 1.0
+    for a in orthogonal:
+        r = 1.0
+        if worst_traits["quiescent"]:
+            r *= a.quiescent_retention
+        if worst_traits["adherent"]:
+            r *= a.adherent_retention
+        if in_cns_label := label.startswith("CNS:"):
+            r *= a.cns_access
+        retention = min(retention, r) if r > 0 else 0.0
+    sub_bar = [
+        _state_label(t, in_cns=c)
+        for t in trait_states()
+        for c in (False, True)
+        if state_kill_per_day(arm_set.arms, t, in_cns=c, momp_retention=momp_retention)
+        < bar_per_day
+    ]
+    return {
+        "worst_state": label,
+        "worst_state_kill_per_day": worst_kill,
+        "bar_per_day": bar_per_day,
+        "fold_short_at_worst_state": bar_per_day / worst_kill if worst_kill > 0 else math.inf,
+        "orthogonal_arms": tuple(a.name for a in orthogonal),
+        "orthogonal_retention_at_worst_state": retention,
+        "required_orthogonal_kill_per_day": (
+            bar_per_day / retention if retention > 0 else math.inf
+        ),
+        "n_states_below_bar": len(sub_bar),
+        "states_below_bar": tuple(sub_bar),
+        "worst_state_is_in_cns": in_cns_label,
+        "what_the_shortfall_means": (
+            "These states do not clear the bar on potency. The program can still eradicate if "
+            "none of them acquires a founder cell, which is a COUNT (report 039's last-cell "
+            "criterion) and not a probability -- but that is a different closure argument and "
+            "must be reported as such, because it fails the moment the presenting burden or the "
+            "mutation supply is larger than assumed."
+        ),
+    }

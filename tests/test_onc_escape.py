@@ -4695,3 +4695,149 @@ def test_eradication_is_gated_by_the_founder_pool_not_by_potency_or_duration():
         arm_set, draws=64, seed=1, days=1440.0, mu_antigen_range=(1e-7, 1e-6)
     )
     assert longer.worst_total_residual > above.worst_total_residual
+
+
+# --------------------------------------------------------------------------------------
+# Report 044: the orthogonal (oncolytic) arm, per-route simulation readout
+# --------------------------------------------------------------------------------------
+
+
+def test_the_oncolytic_arm_is_orthogonal_to_both_hole_forming_traits():
+    """The hole is formed by chemo-resistance AND antigen loss; the arm must dodge both."""
+    from canine_onc.escape.program_simulation import oncolytic_arm
+
+    arm = oncolytic_arm("conservative")
+    assert arm.defeated_by_chemo_resistance is False
+    assert arm.defeated_by_antigen_loss is False
+    assert arm.momp_dependent is False
+    assert "36600663" in arm.source
+    # The canine data is glioma, not lymphoma: the source must say so, since that is the transfer.
+    assert "glioma" in arm.source.lower()
+
+
+def test_the_oncolytic_arm_fills_every_zero_kill_state():
+    """Report 043 found 16 states with exactly zero kill. The orthogonal arm must reach all of them."""
+    from canine_onc.escape.program_simulation import ARM_TABLE, missing_arm, oncolytic_arm
+
+    before = missing_arm(ARM_TABLE)
+    assert before["n_untouched"] > 0, "report 043's hole should still be present in the base table"
+    for reading in ("conservative", "generous"):
+        after = missing_arm(ARM_TABLE + (oncolytic_arm(reading),))
+        assert after["n_untouched"] == 0, reading
+
+
+def test_the_two_readings_of_the_canine_measurement_straddle_the_bar():
+    """The honest crux: one measurement, two defensible readings, on opposite sides of 0.090/day."""
+    from canine_onc.escape.program_simulation import ONCOLYTIC_KILL_READINGS
+
+    assert ONCOLYTIC_KILL_READINGS["conservative"] < 0.090 < ONCOLYTIC_KILL_READINGS["generous"]
+
+
+def test_filling_the_hole_structurally_does_not_by_itself_clear_the_bar():
+    """A non-zero kill is not a sufficient kill. 14 states stay sub-bar even on the generous reading."""
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        deepest_state_requirement,
+        oncolytic_arm,
+    )
+
+    req = deepest_state_requirement(
+        ProgramArmSet("generous", ARM_TABLE + (oncolytic_arm("generous"),))
+    )
+    assert req["n_states_below_bar"] > 0
+    assert req["fold_short_at_worst_state"] > 1.0
+    assert "quiescent" in req["worst_state"] and "adherent" in req["worst_state"]
+    assert "COUNT" in req["what_the_shortfall_means"]
+
+
+def test_the_potency_requirement_does_not_depend_on_which_reading_is_taken():
+    """0.225/day is set by the retention multipliers and the bar, not by the measured value."""
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        deepest_state_requirement,
+        oncolytic_arm,
+    )
+
+    reqs = [
+        deepest_state_requirement(ProgramArmSet(r, ARM_TABLE + (oncolytic_arm(r),)))[
+            "required_orthogonal_kill_per_day"
+        ]
+        for r in ("conservative", "generous")
+    ]
+    assert reqs[0] == pytest.approx(reqs[1])
+    assert reqs[0] == pytest.approx(0.090 / 0.40, rel=1e-9)
+
+
+def test_the_sub_bar_reading_makes_the_residual_grow_with_time():
+    """A positive net rate is diagnosable: more days make it worse, which no closure can survive."""
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        oncolytic_arm,
+        simulate_program,
+    )
+
+    arms = ProgramArmSet("c", ARM_TABLE + (oncolytic_arm("conservative"),))
+    kw = {
+        "initial_cells": 1e12,
+        "mu_antigen": 1e-6,
+        "resistant_fraction": 0.10,
+        "adherent_fraction": 0.63,
+    }
+    early = simulate_program(arms, days=365.0, **kw).total_residual
+    late = simulate_program(arms, days=730.0, **kw).total_residual
+    assert late > early, "the dual-resistant state should be growing, not shrinking"
+
+
+def test_per_route_simulation_readout_agrees_with_the_conjunction():
+    """Every route reads closed only when the ensemble eradicates in every draw."""
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        oncolytic_arm,
+        simulated_route_status,
+    )
+
+    gen = simulated_route_status(
+        ProgramArmSet("g", ARM_TABLE + (oncolytic_arm("generous"),)), draws=24, days=720.0
+    )
+    con = simulated_route_status(
+        ProgramArmSet("c", ARM_TABLE + (oncolytic_arm("conservative"),)), draws=48, days=720.0
+    )
+    assert all(v.startswith("CLOSED") for k, v in gen.items() if k != "_conditions")
+    assert any(v.startswith("OPEN") for k, v in con.items() if k != "_conditions")
+    # The readout must disclose which arms rest on a ceiling, or it reads as stronger than it is.
+    assert gen["_conditions"]["ceiling_arms"]
+
+
+def test_the_oncolytic_arm_rejects_an_unknown_reading():
+    from canine_onc.escape.program_simulation import oncolytic_arm
+
+    with pytest.raises(ValueError, match="reading must be one of"):
+        oncolytic_arm("optimistic")
+
+
+def test_a_sparse_ensemble_manufactures_closure():
+    """Methodological guard: too few draws miss the rare founder and read as CLOSED.
+
+    At 24 draws the sampler misses the dual-resistant escape in 2 of 5 seeds; at 48 it finds it
+    in all 5. An ensemble that is too small does not report uncertainty, it reports the wrong
+    answer, in the direction that flatters the program.
+    """
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        oncolytic_arm,
+        simulated_route_status,
+    )
+
+    arms = ProgramArmSet("c", ARM_TABLE + (oncolytic_arm("conservative"),))
+
+    def open_routes(draws: int, seed: int) -> int:
+        st = simulated_route_status(arms, draws=draws, days=720.0, seed=seed)
+        return sum(1 for k, v in st.items() if k != "_conditions" and v.startswith("OPEN"))
+
+    assert min(open_routes(48, s) for s in range(5)) == 5, "48 draws must find it every time"
+    assert min(open_routes(24, s) for s in range(5)) == 0, "24 draws must be shown to miss it"
