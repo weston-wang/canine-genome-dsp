@@ -701,3 +701,24 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   on a parameter whose published summary spans the decision boundary, the honest computational
   output is the feasible interval and a named data release -- not a point estimate drawn from
   the favourable end.
+
+## Report 055 — Monte Carlo over the feasible EC50 set
+
+- **The verdict is family-dependent, and the family is the assumption.** A moment-matched
+  lognormal gives P(majority sensitive) = 0.000; a moment-matched gamma gives 0.045; a bimodal
+  mixture gives 0.510. All three reproduce the published mean and SD. Any single-family result
+  quoted from this module without its family label is meaningless.
+- **The cause is exact, not statistical.** CV = 2.43 forces gamma shape k = 0.169 < 1, putting the
+  gamma mode at zero, while the same moments put the lognormal median at 109.6 uM. This is
+  arithmetic, and it will recur for any heavily right-skewed quantity summarised by two moments.
+- **Rejection sampling inherits its proposal.** Acceptance rates are 1.3e-3 to 9.7e-3, so the
+  accepted sets are thin relative to the full feasible region, and the reported quantiles
+  describe the proposal restricted to the moment shell rather than a uniform measure over all
+  feasible configurations. There is no canonical uniform measure here, which is why three
+  families are reported side by side instead of one pooled number.
+- **The 6% moment tolerance is a choice.** Tightening it shrinks acceptance toward zero; loosening
+  it admits configurations that do not reproduce the published summary. The qualitative result
+  (families disagree) is stable across the range tried, but exact quantiles are not.
+- **The discrimination calculation assumes the values are exchangeable draws.** If the 18 dogs
+  were not a random sample of the population the route concerns, three values do not carry the
+  stated power.

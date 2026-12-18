@@ -183,6 +183,19 @@ from canine_onc.escape.driver_addiction import (
     min_dependence_for_closure,
     residual_growth_floor,
 )
+from canine_onc.escape.ec50_family_discrimination import (
+    FAMILIES,
+    MOMENT_TOLERANCE,
+    SENSITIVE_THRESHOLD_UM,
+    FamilySample,
+    draw_bimodal_mixture,
+    draw_gamma,
+    draw_lognormal,
+    gamma_shape_is_below_one,
+    sample_family,
+    the_family_decides_the_verdict,
+    values_needed_to_discriminate,
+)
 from canine_onc.escape.effector_transfer import (
     CONSTRUCT_QUALITY_SWEEP,
     CR_DEPTH_LOGS,
@@ -947,4 +960,16 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "l4_is_structurally_non_identifiable",
     "max_sensitive_count",
     "sd_convention_ambiguity",
+    # Report 055: Monte Carlo over the feasible EC50 set and the power to decide L4.
+    "FAMILIES",
+    "MOMENT_TOLERANCE",
+    "SENSITIVE_THRESHOLD_UM",
+    "FamilySample",
+    "draw_bimodal_mixture",
+    "draw_gamma",
+    "draw_lognormal",
+    "gamma_shape_is_below_one",
+    "sample_family",
+    "the_family_decides_the_verdict",
+    "values_needed_to_discriminate",
 ]

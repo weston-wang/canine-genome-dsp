@@ -1242,3 +1242,27 @@ branch to 15/18 = 0.833. A second ambiguity (sample SD vs standard error; as SEM
 widens to [0.000, 0.944]) is recorded without changing the verdict.
 
 **L4 remains OPEN.** Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.
+
+### Report 055 — Monte Carlo over the feasible EC50 set (lymphoma L4)
+
+`canine_onc.escape.ec50_family_discrimination` samples the feasible set report 054 only bounded.
+Three families moment-matched to the published mean 288 uM / SD 700 (PMID 36433867) and
+rejection-sampled to reproduce both moments give, at a 1 uM sensitivity threshold:
+lognormal median sensitive fraction **0.000** and P(majority sensitive) **0.000**; gamma **0.333**
+and **0.045**; bimodal mixture **0.500** and **0.510**. Two standard unimodal families, identical
+first two moments, opposite answers.
+
+The cause is exact: CV = 700/288 = 2.43 forces gamma shape k = 1/CV^2 = 0.169, and k < 1 puts the
+gamma mode AT ZERO, while the same moments put the lognormal median at 109.6 uM. No further
+moment of the same 18 values separates them.
+
+**Power result:** the families differ in mass below 1 uM by three orders of magnitude, so
+`values_needed_to_discriminate` shows **three to five individual values** detect the
+discriminating families at >= 0.70 confidence while the lognormal stays near zero across all 18.
+The adjudicating dataset is three numbers, not eighteen. A single value does not settle the
+fraction but does eliminate a family, which is what the verdict turns on.
+
+The fraction counted is of **dogs**, not cells, so L4's verdict is intrinsically stratified and a
+population-level verdict hides the stratum size a personalised program needs.
+
+**L4 remains OPEN.** Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.

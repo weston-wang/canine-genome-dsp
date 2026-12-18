@@ -5776,3 +5776,83 @@ def test_the_sd_convention_ambiguity_is_recorded_not_resolved():
     assert a["read_as_standard_error"]["interval"][1] > a["read_as_sample_sd"]["interval"][1]
     assert a["does_the_conclusion_turn_on_it"] is False
     assert "which was assumed" in a["note"]
+
+
+# --------------------------------------------------------------------------------------
+# Report 055: Monte Carlo over the feasible EC50 set, and the power to decide L4
+# --------------------------------------------------------------------------------------
+
+
+def test_gamma_and_lognormal_disagree_on_identical_moments():
+    """The mechanical cause of the ambiguity: k < 1 puts the gamma mode at zero."""
+    from canine_onc.escape.ec50_family_discrimination import gamma_shape_is_below_one
+
+    g = gamma_shape_is_below_one()
+    assert g["coefficient_of_variation"] == pytest.approx(700 / 288)
+    assert g["gamma_shape_k"] == pytest.approx(1 / (700 / 288) ** 2)
+    assert g["gamma_shape_k"] < 1.0
+    assert g["gamma_mode_at_zero"] is True
+    # The lognormal with the SAME moments sits far from zero.
+    assert g["lognormal_median_um"] > 100.0
+    assert "opposite mass near the origin" in g["why"]
+
+
+def test_every_family_reproduces_the_published_moments():
+    """A draw is only admitted if it actually matches mean and SD within tolerance."""
+    import random
+
+    from canine_onc.escape.ec50_family_discrimination import (
+        FAMILIES,
+        MOMENT_TOLERANCE,
+        _reproduces_moments,
+    )
+
+    rng = random.Random(0)
+    for draw in FAMILIES.values():
+        vals = draw(rng)
+        assert len(vals) == 18
+        assert all(v >= 0.0 for v in vals)
+    # The gate itself must reject a configuration with the wrong moments.
+    assert _reproduces_moments([288.0] * 18) is False  # zero SD
+    assert MOMENT_TOLERANCE < 0.2
+
+
+def test_the_verdict_tracks_the_family_not_the_moments():
+    from canine_onc.escape.ec50_family_discrimination import the_family_decides_the_verdict
+
+    r = the_family_decides_the_verdict(target=60, seed=5)
+    probs = {k: v["probability_majority_sensitive"] for k, v in r["by_family"].items()}
+    # The unimodal lognormal puts essentially no dogs below 1 uM; the mixture puts many.
+    assert probs["lognormal (unimodal)"] < 0.05
+    assert probs["bimodal mixture"] > 0.25
+    assert r["probability_spread_across_families"] > 0.25
+    assert r["verdict_tracks_family_not_moments"] is True
+    # And it must say what is being counted: dogs, not cells.
+    assert "fraction of DOGS, not of cells" in r["what_is_actually_being_counted"]
+    assert "stays OPEN" in r["what_this_means_for_l4"]
+
+
+def test_sample_family_rejects_an_unknown_family():
+    from canine_onc.escape.ec50_family_discrimination import sample_family
+
+    with pytest.raises(ValueError, match="family must be one of"):
+        sample_family("gaussian")
+
+
+def test_three_to_five_values_decide_it():
+    """The adjudicating dataset is not 18 numbers."""
+    from canine_onc.escape.ec50_family_discrimination import values_needed_to_discriminate
+
+    d = values_needed_to_discriminate()
+    needed = d["values_needed_at_confidence"]
+    # The lognormal is not listed: its per-value probability is too low to detect at all.
+    assert "lognormal (unimodal)" not in needed
+    assert all(n <= 5 for n in needed.values())
+    curve = d["detection_curve"]
+    # Three values give >= 0.70 under the discriminating families and ~0 under the lognormal.
+    assert curve[3]["gamma (unimodal)"] > 0.70
+    assert curve[3]["bimodal mixture"] > 0.85
+    assert curve[18]["lognormal (unimodal)"] < 0.02
+    assert "eliminate a family" in d["why_a_single_value_is_informative"]
+    with pytest.raises(ValueError, match="confidence must lie"):
+        values_needed_to_discriminate(confidence=1.0)
