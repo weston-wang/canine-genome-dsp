@@ -895,3 +895,33 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - **L5, L6, L8 and L10 are not audited here.** L6's point CNS penetration, L8's adherent-fraction
   threshold and L10's assumed 0.60 dependency fraction are the remaining candidates for the same
   defect, and L10's is the most acute: its PARTIAL rests on a 0.6% margin at an assumed value.
+
+## Report 066 — the closure guards are only partly structural
+
+The guards that decide closure were executed rather than inspected
+(`canine_onc.escape.closure_guard_audit`). Six deliberately false closures are
+refused by `__post_init__` and two are not.
+
+- **Refused:** CLOSED with no evidence; CLOSED on `ASSUMED`; CLOSED on
+  `CONTRADICTED`; PARTIAL naming no open site; an OPEN cell whose prose reads as
+  closed; a `RouteDecision` status contradicting a sweep flagged as a closure test.
+- **Not refused:** (a) `RouteDecision(..., sweep_is_closure_test=False)` disarms
+  the sweep/status cross-check; (b) `meets_bar` returns True for a `TRANSFERRED`
+  claim whose number is asserted rather than measured, because a grade is a
+  declaration by the author and is never checked against a source.
+
+This **corrects an overstatement repeated in reports 057–065**, which each said a
+CLOSED verdict on L4 was "structurally refused". That is true of the six
+structural guards and false as a general claim. The lazy false closure is refused
+by construction; the articulate false closure is refused only by `AGENTS.md`
+invariant 1 (no fabrication), which is enforced by the author and by review.
+
+Hole (b) has no fix that preserves the method — requiring a machine-checkable
+source for every `TRANSFERRED` number would forbid the cross-species transfer the
+method is built on. It is documented, not closed. Hole (a) is a necessary
+capability (report 062 needed it to refuse a sweep verdict that was an artifact of
+its own bounds), so it is retained with its justification recorded.
+
+Practical rule: before writing `status=CLOSED`, name the source line carrying the
+number in the statement. If none carries it, the grade is `ASSUMED` whatever the
+`transfer_direction` says, and the route is OPEN.

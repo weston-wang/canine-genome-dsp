@@ -99,6 +99,15 @@ from canine_onc.escape.clonal_coverage import (
     population_rate,
     uncovered_subclones,
 )
+from canine_onc.escape.closure_guard_audit import (
+    GUARD_PROBES_EXPECTED_TO_REFUSE,
+    GuardProbe,
+    audit_closure_guards,
+    probe_route_closure_guards,
+    probe_route_decision_guards,
+    the_guards_that_do_not_hold,
+    what_actually_blocks_a_false_closure,
+)
 from canine_onc.escape.cns_kinetics import (
     BRAIN_EQUILIBRATION_MINUTES,
     DECOMPOSITION_HALF_LIFE_MINUTES,
@@ -1137,4 +1146,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "l3_foundation_corrected",
     "sample_joint_pc",
     "the_parameter_is_a_different_quantity",
+    # report 066: the closure guards, executed rather than inspected
+    "GUARD_PROBES_EXPECTED_TO_REFUSE",
+    "GuardProbe",
+    "audit_closure_guards",
+    "probe_route_closure_guards",
+    "probe_route_decision_guards",
+    "the_guards_that_do_not_hold",
+    "what_actually_blocks_a_false_closure",
 ]

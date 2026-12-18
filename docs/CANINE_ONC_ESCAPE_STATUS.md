@@ -1487,3 +1487,22 @@ and the conjunction still fails, which is report 058's shape for report 058's re
 **L3 stays PARTIAL** -- status unchanged, foundation corrected. The module does not claim to know
 the true flux fraction, only that 0.581 has no title to be it. Governing ledger unchanged: 3 CLOSED
 (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Report 066 — the guards executed (software verification; no ledger change)
+
+`canine_onc.escape.closure_guard_audit` constructs eight false closures and
+records what the code does. 6 refused / 2 accepted; all six named guarantees hold
+(`GUARD_PROBES_EXPECTED_TO_REFUSE`, regression-tested).
+
+Refused: CLOSED with `evidence=None`; CLOSED on `ASSUMED`; CLOSED on
+`CONTRADICTED`; PARTIAL with no named open site; OPEN whose `closing_mechanism`
+does not begin "none"; `RouteDecision` CLOSED against a `PARAMETER_SENSITIVE`
+closure sweep.
+
+Accepted (known holes, documented not closed): `sweep_is_closure_test=False`
+disarms the cross-check; a `TRANSFERRED` claim asserting an unmeasured number
+meets the bar. Corrected claim: the structural guards refuse the *lazy* false
+closure; the *articulate* one is refused only by invariant 1.
+
+Ledger unchanged and asserted unchanged in tests: lymphoma 3 CLOSED (L1, L2, L9)
+/ 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT DURABLE.

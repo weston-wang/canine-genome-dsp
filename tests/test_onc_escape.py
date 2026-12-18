@@ -6532,3 +6532,120 @@ def test_report_065_leaves_l3_partial_with_its_foundation_corrected() -> None:
     l3 = next(d for d in summary["decisions"] if d.route == "L3")
     assert l3.status == "PARTIAL"
     assert any("PARAMETER AUDITED in report 065" in n for n in l3.notes)
+
+
+# ---------------------------------------------------------------------------
+# Report 066: the closure guards, executed rather than inspected.
+# ---------------------------------------------------------------------------
+
+
+def test_every_guard_guarantee_still_refuses() -> None:
+    """The six refusals the repository's verdicts depend on must all still fire.
+
+    This is the regression test for the escape method itself. If any probe here
+    starts being ACCEPTED, a closure verdict anywhere in the repo may be
+    well-formed nonsense, and that must fail loudly rather than quietly.
+    """
+    from canine_onc.escape.closure_guard_audit import (
+        GUARD_PROBES_EXPECTED_TO_REFUSE,
+        audit_closure_guards,
+    )
+
+    audit = audit_closure_guards()
+    assert audit["regressions"] == (), f"a closure guard regressed: {audit['regressions']}"
+    assert audit["all_guarantees_hold"] is True
+    assert audit["guarantees_checked"] == len(GUARD_PROBES_EXPECTED_TO_REFUSE) == 6
+    # Each named guarantee must appear among the refusals, by name.
+    for name in GUARD_PROBES_EXPECTED_TO_REFUSE:
+        assert name in audit["refused"], f"{name} was not refused"
+
+
+def test_the_probes_actually_exercised_the_guards() -> None:
+    """A TypeError from a bad constructor call is not a refusal by a guard.
+
+    The first attempt at this audit passed ``name=`` to ``RouteClosure``, which
+    takes no such field; the resulting TypeError looked like a refusal and was
+    not one. Every refusal must carry a ValueError raised by ``__post_init__``.
+    """
+    from canine_onc.escape.closure_guard_audit import audit_closure_guards
+
+    for probe in audit_closure_guards()["probes"]:
+        if probe.refused:
+            assert probe.detail.startswith("ValueError:"), (
+                f"{probe.name} was refused by {probe.detail.split(':')[0]}, not by a guard"
+            )
+
+
+def test_two_routes_to_a_false_closed_remain_open() -> None:
+    """The honest half: the type system does not refuse every false closure."""
+    from canine_onc.escape.closure_guard_audit import (
+        audit_closure_guards,
+        the_guards_that_do_not_hold,
+    )
+
+    audit = audit_closure_guards()
+    assert audit["n_accepted"] == 2
+    assert "CLOSED on an asserted TRANSFERRED claim" in audit["accepted"]
+    assert "CLOSED after declaring the sweep a magnitude probe" in audit["accepted"]
+    # Neither accepted probe is one of the guarantees -- they are known holes.
+    for name in audit["accepted"]:
+        assert name not in audit["refused"]
+
+    holes = the_guards_that_do_not_hold()
+    assert holes["hole_2_grade_is_a_declaration"]["meets_bar"] is True
+    assert "six" in holes["corrected_claim"]
+    assert "invariant 1" in holes["corrected_claim"] or "articulate" in holes["corrected_claim"]
+
+
+def test_grade_alone_cannot_detect_an_invented_number() -> None:
+    """A correctly-graded TRANSFERRED claim whose number is unmeasured meets the bar."""
+    from canine_onc.escape.closure_guard_audit import the_guards_that_do_not_hold
+
+    hole = the_guards_that_do_not_hold()["hole_2_grade_is_a_declaration"]
+    assert hole["meets_bar"] is True
+    # The module must say out loud that the number is not a measurement.
+    assert "NO canine persistence value" in hole["demonstration_note"]
+    assert "requirement restated" in hole["demonstration_note"]
+
+
+def test_the_sweep_flag_hole_is_recorded_with_its_justification() -> None:
+    """The flag is a hole AND is correct; report 062 is why. Both must be stated."""
+    from canine_onc.escape.closure_guard_audit import the_guards_that_do_not_hold
+
+    hole = the_guards_that_do_not_hold()["hole_1_declarative_sweep_flag"]
+    assert hole["where"] == "RouteDecision.sweep_is_closure_test"
+    assert "2002/2002" in hole["why_the_flag_is_nonetheless_correct"]
+    assert "declarative" in hole["consequence"]
+
+
+def test_the_operative_barrier_is_named_as_invariant_1() -> None:
+    from canine_onc.escape.closure_guard_audit import what_actually_blocks_a_false_closure
+
+    w = what_actually_blocks_a_false_closure()
+    assert "invariant 1" in w["the_operative_barrier"]
+    assert "no fabrication" in w["the_operative_barrier"]
+    assert w["guarantees_hold"] is True
+    assert w["regressions"] == ()
+    # And it must still report L4 as open, with the reason, not just the status.
+    assert "0.0451" in w["l4_is_still_open_because"]
+    assert "5.56 h" in w["l4_is_still_open_because"]
+    assert "OPEN, not CLOSED" in w["l4_is_still_open_because"]
+
+
+def test_a_probe_must_record_what_happened() -> None:
+    from canine_onc.escape.closure_guard_audit import GuardProbe
+
+    with pytest.raises(ValueError, match="record what happened"):
+        GuardProbe(name="x", layer="RouteClosure", attempt="y", refused=True, detail="")
+
+
+def test_the_audit_did_not_change_the_live_l4_verdict() -> None:
+    """Probing the guards must not mutate the program. L4 stays OPEN."""
+    from canine_onc.escape.closure_guard_audit import audit_closure_guards
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    audit_closure_guards()
+    summary = program_closure_summary()
+    l4 = next(d for d in summary["decisions"] if d.route == "L4")
+    assert l4.status == "OPEN"
+    assert "L4" in summary["open"]
