@@ -9311,3 +9311,114 @@ def test_the_flag_correction_moves_every_figure_pessimistically_and_flips_nothin
     assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 3
     assert sum(1 for s in statuses.values() if s == ClosureStatus.PARTIAL.name) == 6
     assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 1
+
+
+# --------------------------------------------------------------------------------------
+# Report 087: L4's missing arm class exists, is dosable, and still fails on coverage.
+# --------------------------------------------------------------------------------------
+
+
+def test_the_ferroptosis_arm_class_has_l4s_required_profile() -> None:
+    from canine_onc.escape.l4_ferroptosis_candidate import the_arm_class_exists_and_is_dosable
+
+    d = the_arm_class_exists_and_is_dosable()
+    # L4's conjunction demands both properties at once.
+    assert d["momp_independent"] is True
+    assert d["antigen_independent"] is True
+    assert "nonapoptotic" in d["momp_independence_basis"]
+    assert "177" in d["lineage_evidence"]
+    # And the class is not confined to tool compounds.
+    assert d["not_only_tool_compounds"] is True
+    assert d["agent_approved_year"] == 1990
+    assert d["agent_oral"] is True
+    assert d["agent_ro5_violations"] == 0
+    # The caveats are carried, not dropped.
+    assert "black box" in d["caveats"]
+    assert "no canine PK" in d["caveats"]
+
+
+def test_the_gpx4_coverage_figure_is_carried_as_a_transfer() -> None:
+    from canine_onc.escape.l4_ferroptosis_candidate import gpx4_coverage_transfer
+
+    t = gpx4_coverage_transfer()
+    assert t["species"] == "human"
+    assert t["grade"] == "TRANSFERRED"
+    assert t["cohort"] == (33, 93)
+    assert t["fraction"] == pytest.approx(0.3548, abs=1e-4)
+    lo, hi = t["wilson_95_ci"]
+    assert lo == pytest.approx(0.2651, abs=1e-4)
+    assert hi == pytest.approx(0.4561, abs=1e-4)
+    assert lo < t["fraction"] < hi
+    # Invariant 2: the canine value is absent and is NOT filled with the human one.
+    assert t["canine_value"] is None
+    assert "not replaced" in t["never_substituted"]
+
+
+def test_gpx4_coverage_transfer_rejects_impossible_cohorts() -> None:
+    from canine_onc.escape.l4_ferroptosis_candidate import gpx4_coverage_transfer
+
+    with pytest.raises(ValueError, match="cohort size must be positive"):
+        gpx4_coverage_transfer(positive=1, total=0)
+    with pytest.raises(ValueError, match=r"positive count must lie"):
+        gpx4_coverage_transfer(positive=94, total=93)
+
+
+def test_no_rate_closes_l4_while_coverage_is_short_of_one() -> None:
+    """The decisive result: the verdict is rate-independent, so potency cannot rescue it."""
+    from canine_onc.escape.l4_ferroptosis_candidate import no_rate_closes_a_coverage_gap
+
+    d = no_rate_closes_a_coverage_gap()
+    assert d["any_rate_closes"] is False
+    assert d["coverage"] == pytest.approx(0.3548, abs=1e-4)
+    assert d["coverage_shortfall"] == pytest.approx(0.6452, abs=1e-4)
+    assert d["ledger_effect"] == "none; L4 stays OPEN"
+    # Every covered stratum clears; every uncovered stratum does not. That is the whole point.
+    for row in d["rows"]:
+        assert row["covered_clears"] is True
+        assert row["uncovered_clears"] is False
+        assert row["closes_for_every_dog"] is False
+    # Even at an absurd rate far beyond any agent.
+    absurd = d["rows"][-1]
+    assert absurd["arm_rate_per_day"] == pytest.approx(5.0)
+    assert absurd["covered_fold"] > 50.0
+
+
+def test_full_coverage_is_what_closes_the_conjunction() -> None:
+    """The complement of the finding: at coverage 1.0 a sufficient rate does close it."""
+    from canine_onc.escape.l4_ferroptosis_candidate import coverage_limited_closure
+
+    enough = coverage_limited_closure(0.0645, coverage=1.0)
+    assert enough["uncovered_fraction"] == pytest.approx(0.0)
+    assert enough["closes_for_every_dog"] is True
+    # But a rate below the threshold fails even at full coverage.
+    too_little = coverage_limited_closure(0.0644, coverage=1.0)
+    assert too_little["closes_for_every_dog"] is False
+    # And full coverage with no arm at all leaves the oncolytic short.
+    none_at_all = coverage_limited_closure(0.0, coverage=1.0)
+    assert none_at_all["covered_fold"] == pytest.approx(0.2833, abs=1e-4)
+    assert none_at_all["closes_for_every_dog"] is False
+
+
+def test_coverage_limited_closure_rejects_impossible_arguments() -> None:
+    from canine_onc.escape.l4_ferroptosis_candidate import coverage_limited_closure
+
+    with pytest.raises(ValueError, match="rate cannot be negative"):
+        coverage_limited_closure(-0.1)
+    with pytest.raises(ValueError, match="fraction in"):
+        coverage_limited_closure(0.1, coverage=1.5)
+
+
+def test_the_canine_gaps_are_named_not_waved_at() -> None:
+    from canine_onc.escape.l4_ferroptosis_candidate import NAMED_CANINE_GAPS
+
+    assert len(NAMED_CANINE_GAPS) == 3
+    joined = " ".join(NAMED_CANINE_GAPS.values())
+    # Each gap cites what was actually searched.
+    assert "Canis familiaris" in joined
+    assert "42893846" in joined
+    assert "29463878" in joined
+    # And the ledger is still unmoved.
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    statuses = {r.route: r.status for r in decide_all_routes()}
+    assert statuses["L4"] == ClosureStatus.OPEN.name

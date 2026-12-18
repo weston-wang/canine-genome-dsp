@@ -2061,3 +2061,42 @@ left standing.
 (L4) → NOT DURABLE. L4 stays OPEN with a stronger reason: exactly one arm survives its
 conjunction, delivering 0.283× the bar, and in that reading the route's entire surviving kill
 rests on a single cross-disease, cross-site transfer (PMID 36600663, canine glioma, intracranial).
+
+## Report 087 — L4's candidate arm class and the coverage ceiling (2026-12-18)
+
+`canine_onc.escape.l4_ferroptosis_candidate`. Report 086 left L4 with one surviving arm; the
+nine-arm table is the program, not the universe, so this report enumerated beyond it for an arm
+that is MOMP-independent AND antigen-independent.
+
+**Found.** Ferroptosis is non-apoptotic (PMID 24439385), bypassing BAX/BAK and so not blocked by
+L4's anti-apoptotic buffer at MOMP; a small molecule needs no antigen. DLBCL is among the most
+GPX4-ferroptosis-susceptible lineages in a 177-cell-line panel. Altretamine (ChEMBL CHEMBL1455,
+approved 1990, oral, 0 Ro5 violations, QED 0.70) depletes GPX4 by DNMT3A-mediated silencing plus
+HSC70-dependent lysosomal degradation (PMID 42393460) — a dosable agent, not a tool compound.
+
+**And it fails, on coverage rather than potency.** GPX4 is expressed in 33/93 DLBCL cases (35.5%,
+Wilson 95% CI 0.265–0.456; PMID 29463878); the rest rely on FSP1–CoQ10 or GCH1–BH4, where the arm
+has no leverage.
+
+| arm rate | covered | uncovered | closes for all |
+|---|---|---|---|
+| 0.0645/day | 1.00× bar | 0.283× bar | no |
+| 0.5000/day | 5.84× bar | 0.283× bar | no |
+| 5.0000/day | **55.8×** bar | 0.283× bar | **no** |
+
+Required coverage 1.0000, transferred coverage 0.3548, shortfall **64.5 points**. The verdict is
+rate-independent: no potency closes a coverage gap. The complement is tested — at coverage 1.0,
+0.0645/day closes and 0.0644/day does not — so this is a statement about coverage, not a model
+that never closes. **L2 and L7 fail by the same structure**, making this a general platform
+property: a dependency-limited arm cannot close a route whose verdict quantifies over every dog.
+
+**Canine gaps named, not filled:** no *Canis familiaris* GPX4 target in ChEMBL (human/mouse only);
+one PubMed record for canine lymphoma ferroptosis, a doxorubicin-cardiotoxicity review (PMID
+42893846); canine lymphoma necroptosis returns zero; the 35.5% is carried as grade `TRANSFERRED`
+with `canine_value` explicitly `None` per invariant 2.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE. L4's open site moved from "no agent class has the required profile" to "an
+approved, orally dosable agent has it and the dependency is a minority of cases", and the
+experiment it names changed from a kill-rate assay to a prevalence measurement: the GPX4-dependent
+fraction of canine multicentric B-cell lymphoma, by immunohistochemistry on archived nodes.

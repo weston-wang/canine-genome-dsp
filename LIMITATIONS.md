@@ -1706,3 +1706,42 @@ narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.
   records; they are not rewritten.
 - **Correcting a flag on mechanistic grounds is not a measurement.** What report 086 supplies is
   consistency between a field and its own justification, not canine data.
+
+## Report 087 — L4's candidate arm class, and why coverage defeats it
+
+- **The agent class L4 needs exists and is dosable.** Ferroptosis is non-apoptotic (PMID
+  24439385), so it bypasses BAX/BAK and is not blocked by L4's anti-apoptotic buffer at MOMP, and
+  a small molecule needs no surface antigen — the exact two-property profile L4's conjunction
+  demands. DLBCL is among the most GPX4-ferroptosis-susceptible lineages in a 177-cell-line panel.
+  Altretamine (ChEMBL CHEMBL1455) has been approved since 1990, is oral and Ro5-compliant, and
+  depletes GPX4 by DNMT3A-mediated silencing and HSC70-dependent lysosomal degradation (PMID
+  42393460). The class is not confined to tool compounds.
+- **It cannot close L4, and no rate can.** GPX4 inhibition needs a GPX4-dependent cell, and GPX4
+  is expressed in 33/93 DLBCL cases (35.5%, Wilson 95% CI 0.265-0.456; PMID 29463878). A
+  durability verdict is a conjunction over the population, so the uncovered 64.5% retains L4's
+  escape state with only the oncolytic (0.0255/day, 0.283× the bar). At an arm rate of 5.0/day —
+  56× the bar — the route is still open. Required coverage is 1.0; the shortfall is 64.5
+  percentage points. The obstruction is a population the arm does not reach, not a potency figure.
+- **This is a general property of the platform, not a one-off.** L2 (antigen loss) and L7 (clonal
+  founders) fail by the same structure: a dependency-limited arm cannot close a route whose
+  verdict quantifies over every dog.
+- **Three canine gaps are named, not filled.** No *Canis familiaris* GPX4 target exists in ChEMBL
+  (human and mouse only); PubMed returns one record for canine lymphoma ferroptosis and it is a
+  doxorubicin-cardiotoxicity review (PMID 42893846), with canine lymphoma necroptosis returning
+  zero; and the 35.5% is human transfer input whose canine counterpart is unmeasured and is NOT
+  substituted (`canine_value` is explicitly `None`, grade `TRANSFERRED`).
+- **No kill rate is asserted anywhere in this report.** No ferroptosis agent has an in-vivo net
+  rate for lymphoma in any species. The rate is swept and the conclusion is rate-independent by
+  construction.
+- **Altretamine's own caveats are load-bearing**: black box warning, no canine PK or tolerability
+  record, no veterinary approval.
+- **A modelling bug was caught by the report's own complement test.** `coverage_limited_closure`
+  gated the verdict on the uncovered stratum unconditionally, reporting "does not close" even at
+  coverage 1.0 where that stratum is empty. An empty stratum cannot keep a route open; each
+  stratum now gates only when populated.
+- **Whether GPX4-negative cases are ferroptosis-resistant or already primed is unsettled.** The
+  survival data cut against the primed reading (GPX4-negative patients did better), but under
+  either reading coverage is at most 1.0 and the canine value is unknown.
+- **No status moved.** L4 stays OPEN; the open site moved from "no agent class has the profile" to
+  "an approved agent has the profile and the dependency is a minority of cases". The experiment
+  L4 names is now a prevalence measurement, not a kill-rate assay.
