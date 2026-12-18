@@ -660,3 +660,28 @@ This also means the three branches differ among themselves — HS requires a com
 above the bar, HSA decides on reach, lymphoma decides on a swept model with the potency
 admittedly unmeasured — so "match the branches" is not a single standard. Where they conflict,
 this platform follows the strictest: HS's.
+
+## Report 035 — the non-small-molecule modalities, priced
+
+**No ledger cell changed. Tally stays 156 OPEN / 71 PARTIAL / 23 CLOSED.**
+
+The immune analysis existed; the **pricing** did not. `PRICED_CATALOGUE["lymphoma"]` holds 11
+agents of which 10 are small molecules, so every immune and cell-therapy option lived as prose
+inside an OPEN cell rather than as an arm run against the 0.090/day bar.
+`canine_onc.escape.cell_therapy` models `k(t) = k_peak · 2^(−t/τ)` and gives three structural
+results:
+
+- **A.** A one-shot effector's total log-kill budget is `k_peak·τ/(ln2·ln10)` — finite.
+- **B.** Required persistence scales as **(x−1)⁻²** near the bar. The one measured canine
+  effector (anti-CD20 mAb, 0.099/day, PMID 38662527) sits at **1.10×**, needing an
+  **11,344-day** half-life for 3 logs. Sweeping τ over 1–1000 days: **ROBUSTLY_OPEN, 0/2002**.
+- **C.** Antigen-negative relapse time `ln(1/f_neg)/g` contains **neither potency nor
+  persistence**. L2 is therefore not closable by a better antigen-targeted construct — which
+  is what the canine CAR-T result measured (CD20-negative outgrowth, no persistence,
+  PMID 41376156; CD20 exon 4–5 loss, PMID 32002286). The only closure is a second
+  antigen-**independent** arm above the bar: the tandem CD19/CD20 construct, in vitro only
+  (PMID 42480604).
+
+**Abstentions are recorded, not hidden.** CAR-T, gilvetmab/c4G12, bendamustine lymphodepletion
+and dCelyvir carry no canine-lymphoma potency anchor and are left unpriced with the reason
+attached, in the same spirit as `regimen_margin`'s `UNPRICED` status.

@@ -243,3 +243,27 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   rather than reporting a spuriously small margin.
 - Only **7 of 22** diseases carry a matched treated/untreated median pair. The criterion does
   not reach the other fifteen until anchors exist for them.
+
+## Immune effectors were analysed but unpriced (report 035 — correction)
+
+- The immune analysis was real (`immune_coupling` across 22 diseases, `immune_dynamics`,
+  report 030) but the **priced** lymphoma catalogue was **10 small molecules out of 11**.
+  Cell therapy, checkpoint blockade, vaccines and virotherapy appeared only as prose inside
+  OPEN cells — named as candidates, never run against the 0.090/day bar. That is a pricing
+  gap, not an enumeration gap, and it made the ledger read as chemo-only.
+- A cell therapy **cannot** be priced as a constant `potency × access × duty`. Using its peak
+  flatters it; using its mean buries it. `cell_therapy` models the contraction explicitly.
+- There is exactly **one** canine-lymphoma immune effector with a measured potency (caninized
+  anti-CD20 mAb, 0.099/day, PMID:38662527), and it is a **normal-B-cell depletion rate** used
+  as a tumour-kill ceiling, which is generous to the therapy.
+- CAR-T, checkpoint antibodies, lymphodepletion and oncolytic virus are **deliberately
+  unpriced**: no canine potency exists for them in lymphoma, and inventing one is what
+  invariant 1 forbids. A checkpoint antibody additionally has no stand-alone kill rate — it
+  relieves a cap on an effector rather than being one.
+- Single-exponential effector contraction with no expansion phase and no saturation. Both
+  omissions are generous to the therapy (expansion shortens the control window; the
+  suppressive ceiling lowers `k_peak`), but they are assumptions.
+- Result C's potency-independence holds for any positive growth rate of the antigen-negative
+  compartment, so a fitness cost to antigen loss does not rescue an antigen-targeted arm.
+- `cell_therapy` prices an **effector arm**, not a program, so it is attached to no route cell.
+  It cannot by itself move L9 or L2 from OPEN.

@@ -62,6 +62,14 @@ from canine_onc.escape.calibration import (
     disease_calibration,
     open_route_revisit_ledger,
 )
+from canine_onc.escape.cell_therapy import (
+    LYMPHOMA_EFFECTORS,
+    EffectorArm,
+    antigen_negative_takeover_days,
+    effector_ledger,
+    logs_delivered,
+    required_persistence_days,
+)
 from canine_onc.escape.clonal_coverage import (
     Subclone,
     clonal_closure,
@@ -509,4 +517,11 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "specification_audit",
     "specification_debt",
     "specification_summary",
+    # persistence-limited immune effectors priced at the bar (CAR-T / antibody / NK)
+    "LYMPHOMA_EFFECTORS",
+    "EffectorArm",
+    "antigen_negative_takeover_days",
+    "effector_ledger",
+    "logs_delivered",
+    "required_persistence_days",
 ]

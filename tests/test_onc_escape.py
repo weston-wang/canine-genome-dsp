@@ -3738,3 +3738,95 @@ def test_the_model_margin_agrees_in_sign_with_the_hs_reference_branch():
     m = model_margin("histiocytic_sarcoma")
     assert m.margin_per_day < 0
     assert 0.01 < abs(m.margin_per_day) < 0.30
+
+
+# ---------------------------------------------------------------------------
+# Report 035: persistence-limited immune effectors priced at the bar
+# ---------------------------------------------------------------------------
+
+
+def test_antigen_loss_relapse_time_is_independent_of_effector_potency_and_persistence():
+    """Result C: no engineering of an antigen-targeted arm changes antigen-negative relapse.
+
+    t_return = ln(1/f_neg)/g contains neither peak kill nor persistence. This is the
+    reason L2 cannot be closed by a better CAR, and it is what was measured in dogs
+    (CD20-negative outgrowth, PMID 41376156).
+    """
+    from canine_onc.escape.cell_therapy import antigen_negative_takeover_days
+
+    baseline = antigen_negative_takeover_days(0.01, 0.090)
+    # The function's signature admits no effector parameter at all -- that IS the result.
+    params = set(inspect.signature(antigen_negative_takeover_days).parameters)
+    assert params == {"antigen_negative_fraction", "growth_bar_per_day"}
+    # And relapse time depends only on the fraction and the bar.
+    assert antigen_negative_takeover_days(0.01, 0.090) == pytest.approx(baseline)
+    assert antigen_negative_takeover_days(0.001, 0.090) > baseline
+
+
+def test_required_persistence_blows_up_quadratically_near_the_bar():
+    """Near x = 1, x - 1 - ln x ~ (x-1)**2/2, so tau_required scales as (x-1)**-2."""
+    from canine_onc.escape.cell_therapy import required_persistence_days
+
+    bar = 0.090
+    tau_11 = required_persistence_days(1.1 * bar, bar, 3.0)
+    tau_12 = required_persistence_days(1.2 * bar, bar, 3.0)
+    # Halving the shortfall (0.2 -> 0.1 above the bar) should roughly quadruple the need.
+    assert tau_11 / tau_12 == pytest.approx(4.0, rel=0.10)
+    # A sub-bar effector can never deliver any number of logs.
+    assert required_persistence_days(0.9 * bar, bar, 1.0) == math.inf
+
+
+def test_the_one_measured_canine_lymphoma_effector_is_robustly_open():
+    """The caninized anti-CD20 antibody is 1.10x the bar; 3 decades of persistence fail."""
+    from canine_onc.escape.cell_therapy import LYMPHOMA_EFFECTORS, effector_ledger
+
+    (arm,) = LYMPHOMA_EFFECTORS
+    led = effector_ledger(arm, logs=3.0)
+    assert led["fold_over_bar"] == pytest.approx(1.10, rel=1e-3)
+    assert led["persistence_sweep_verdict"] == "ROBUSTLY_OPEN"
+    assert led["persistence_decades_swept"] == pytest.approx(3.0)
+    assert led["required_persistence_days"] > 10_000
+    assert led["verdict"].startswith("ROBUSTLY_OPEN by model")
+    assert led["antigen_loss_is_potency_independent"] is True
+
+
+def test_effector_catalogue_refuses_ungrounded_potencies():
+    """An EffectorArm cannot exist without a provenance source (invariant 1)."""
+    from canine_onc.escape.cell_therapy import EffectorArm
+
+    with pytest.raises(ValueError, match="provenance source"):
+        EffectorArm(
+            name="speculative CAR-T",
+            peak_kill_per_day=0.5,
+            antigen_targeted=True,
+            source="   ",
+            grade=Grade.ASSUMED,
+        )
+    with pytest.raises(ValueError, match="peak kill"):
+        EffectorArm(
+            name="zero-kill arm",
+            peak_kill_per_day=0.0,
+            antigen_targeted=False,
+            source="PMID:1",
+            grade=Grade.MEASURED,
+        )
+
+
+def test_the_effector_claim_is_derived_and_meets_the_bar_as_a_grade():
+    """Model-decided, graded DERIVED per invariant 7 -- the report 034 criterion."""
+    from canine_onc.escape.cell_therapy import LYMPHOMA_EFFECTORS, effector_ledger
+
+    claim = effector_ledger(LYMPHOMA_EFFECTORS[0])["claim"]
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.grade.closes
+    assert not claim.is_open
+    assert "derivation:decaying-effector-control-window" in claim.provenance.source
+
+
+def test_control_window_is_zero_for_a_sub_bar_effector_and_finite_above_it():
+    from canine_onc.escape.cell_therapy import control_window_days, logs_delivered
+
+    assert control_window_days(0.05, 30.0, 0.090) == 0.0
+    assert logs_delivered(0.05, 30.0, 0.090) == 0.0
+    assert control_window_days(0.18, 30.0, 0.090) == pytest.approx(30.0)  # one half-life
+    assert logs_delivered(0.18, 30.0, 0.090) > 0.0
