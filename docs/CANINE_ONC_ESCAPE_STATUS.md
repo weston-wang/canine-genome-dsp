@@ -1930,3 +1930,35 @@ zero-intervention corner is the same calculation rather than a separate one.
 fraction of canine multicentric lymphoma burden in the CNS at diagnosis (threshold ≤1e−6) —
 unperformed, not unmeasurable, since fluid flow cytometry with PARR is demonstrated in dogs
 (PMID 32128847).
+
+### Report 082 — the binding constraint is duration, not an arm
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Report 081's arm specification was **wrong**. The 11 failing draws of 60,000 occupy one corner
+(near-maximal `adherence_on_per_day`, near-minimal `adherence_off_per_day`, a standing
+resistant fraction near 0.24), and in the surviving state `CNS:chemo_resistant+adherent` the
+arms already deliver **0.130512/day against a 0.090/day bar — 1.45×**. Clearing that state's
+2.85e4 cells at the resulting 0.040512/day takes **253 days**; the conjunction was scored at 180.
+The state was under-timed, not under-killed.
+
+| perfect retention | 180 d | 270 d | 365 d | **408 d** | 540 d |
+|---|---|---|---|---|---|
+| closing (2,000 draws) | 0.8475 | 0.9975 | 1.0000 | 1.0000 | 1.0000 |
+| 20,000 × 3 seeds | — | — | 19,999/20,000/19,999 | **20,000 ×3** | 20,000 ×3 |
+
+So reports 079–081's CNS manipulations bought nothing that time does not buy. But an
+*attenuating* program cannot buy time: report 072's log ceiling `per_cycle/(1−r)` divided by a
+longer horizon falls as 1/T, exactly as the required rate does, making the feasible set an
+interior window. Every attenuated cell tested — down to 0.999 per cycle — is
+PARAMETER_SENSITIVE at 20,000 × 3 seeds (three more resolution catches).
+
+408 days is **58 weekly cycles at zero attenuation**, and each of the four carrier arms (the
+only ones that deliver in a chemo-resistant state, once the modifiers are bought — without
+antigen re-expression the chemo arms do matter) has a named mechanism against it: anti-drug
+antibody, engraftment decay (0.75/dose, ≤26 doses, report 078), neutralising antiviral
+immunity, and cumulative normal-tissue tolerance — the last a physical ceiling, not a
+parameter. Evidence *against* a mechanism does not close a route.
+
+Reproduce with `canine_onc.escape.sweep_with_horizon`; `the_binding_constraint_is_duration()`
+and `the_gap_is_one_quantity_with_four_mechanisms_against_it()` carry the figures.

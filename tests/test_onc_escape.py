@@ -8684,3 +8684,141 @@ def test_the_cns_sweep_rejects_incoherent_interventions() -> None:
         sweep_with_cns_terms(
             EXTENDED_ARM_TABLE, ModifierConfiguration(), baseline_cns_cap=-1.0, draws=1
         )
+
+
+# --- report 082: the binding constraint is duration, not an arm ------------------
+
+
+def test_the_binding_state_is_not_under_killed() -> None:
+    """Report 081's arm specification was answering the wrong question."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.horizon_attenuation import single_state_clearance_days
+
+    s = single_state_clearance_days(
+        EXTENDED_ARM_TABLE, resistant_fraction=0.2853, cns_seeding_fraction=1e-6
+    )
+    assert s["it_is_not_under_killed"]
+    assert s["multiple_of_bar"] == pytest.approx(1.45, abs=0.01)
+    assert s["delivered_per_day"] == pytest.approx(0.130512, abs=1e-6)
+    # Under-timed, not under-killed: 253 days to one cell against a 180-day score.
+    assert s["days_to_one_cell"] == pytest.approx(253.2, abs=0.5)
+    assert s["days_to_one_cell"] > 180.0
+
+
+def test_attenuation_dilutes_a_ceilinged_log_budget() -> None:
+    from canine_onc.escape.horizon_attenuation import attenuation_factor
+
+    # Perfect retention is the identity at every horizon.
+    assert attenuation_factor(180.0, 1.0) == 1.0
+    assert attenuation_factor(730.0, 1.0) == 1.0
+    # Otherwise the factor falls monotonically with the horizon, because the numerator
+    # ceilings at 1/(1-r) while the cycle count keeps growing.
+    falling = [attenuation_factor(d, 0.95) for d in (180.0, 365.0, 540.0, 730.0)]
+    assert falling == sorted(falling, reverse=True)
+    # And it approaches the interval/(T(1-r)) asymptote.
+    assert attenuation_factor(7000.0, 0.95) == pytest.approx(7.0 / (7000.0 * 0.05), rel=0.05)
+    with pytest.raises(ValueError, match="retention must lie"):
+        attenuation_factor(180.0, 1.5)
+    with pytest.raises(ValueError, match="must be positive"):
+        attenuation_factor(0.0, 0.9)
+
+
+def test_more_time_makes_an_attenuating_program_worse() -> None:
+    """The window is interior, so a longer horizon is not free."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.horizon_attenuation import sweep_with_horizon
+    from canine_onc.escape.reversible_antigen_loss import (
+        HEADLINE_MOBILISATION_FOLD,
+        HEADLINE_REEXPRESSION_PER_DAY,
+        ModifierConfiguration,
+    )
+
+    cfg = ModifierConfiguration(
+        antigen_reexpression_per_day=HEADLINE_REEXPRESSION_PER_DAY,
+        mobilisation_fold=HEADLINE_MOBILISATION_FOLD,
+    )
+    short = sweep_with_horizon(
+        EXTENDED_ARM_TABLE, cfg, horizon_days=180.0, per_cycle_retention=0.95, draws=200
+    )
+    long = sweep_with_horizon(
+        EXTENDED_ARM_TABLE, cfg, horizon_days=730.0, per_cycle_retention=0.95, draws=200
+    )
+    assert long["attenuation_factor"] < short["attenuation_factor"]
+    assert long["closing_fraction"] <= short["closing_fraction"]
+    # Perfect retention goes the other way, which is the whole contrast.
+    patient = sweep_with_horizon(
+        EXTENDED_ARM_TABLE, cfg, horizon_days=540.0, draws=200
+    )
+    assert patient["attenuation_factor"] == 1.0
+    assert patient["closing_fraction"] > short["closing_fraction"]
+
+
+def test_the_chemo_arms_do_not_decide_the_verdict() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.horizon_attenuation import chemo_arms_are_irrelevant_to_the_verdict
+
+    c = chemo_arms_are_irrelevant_to_the_verdict(EXTENDED_ARM_TABLE, draws=120)
+    assert c["modifiers_active"]
+    assert c["identical"]
+    assert c["n_chemo_arms_left_untouched"] == 5
+    assert len(c["carrier_arms"]) == 4
+    assert "tandem CD19/CD20 effector" in c["carrier_arms"]
+    assert "rabacfosadine" not in c["carrier_arms"]
+
+
+def test_the_chemo_arms_do_matter_without_antigen_reexpression() -> None:
+    """The irrelevance is bought by the modifiers; it is not a property of the arm table."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.horizon_attenuation import chemo_arms_are_irrelevant_to_the_verdict
+    from canine_onc.escape.reversible_antigen_loss import ModifierConfiguration
+
+    bare = chemo_arms_are_irrelevant_to_the_verdict(
+        EXTENDED_ARM_TABLE, configuration=ModifierConfiguration(), draws=120
+    )
+    assert not bare["modifiers_active"]
+    assert not bare["identical"]
+
+
+def test_the_delivery_window_is_necessary_not_sufficient() -> None:
+    from canine_onc.escape.horizon_attenuation import (
+        RETENTION_AT_RESOLUTION,
+        delivery_window,
+    )
+
+    w = delivery_window(0.999)
+    assert w["t_min_days"] == pytest.approx(253.2, abs=0.5)
+    assert w["window_is_non_empty"]
+    assert w["analytic_retention_floor"] == pytest.approx(0.9724, abs=0.001)
+    # The analytic floor admits retentions the 64-state sweep refutes, which is why it is
+    # labelled necessary-only.
+    admitted = [r for r, _ in RETENTION_AT_RESOLUTION if r > w["analytic_retention_floor"]]
+    assert admitted
+    for r, t in RETENTION_AT_RESOLUTION:
+        if r in admitted:
+            assert any(n < 20000 for n in RETENTION_AT_RESOLUTION[(r, t)])
+    assert not delivery_window(0.90)["window_is_non_empty"]
+
+
+def test_duration_is_the_constraint_and_the_route_is_still_open() -> None:
+    from canine_onc.escape.horizon_attenuation import (
+        CARRIER_ARM_RETENTION_MECHANISMS,
+        WEEKLY_CYCLES_AT_CLOSING_HORIZON,
+        the_binding_constraint_is_duration,
+        the_gap_is_one_quantity_with_four_mechanisms_against_it,
+    )
+
+    d = the_binding_constraint_is_duration()
+    assert d["every_attenuated_cell_is_sensitive"]
+    assert d["closing_horizon_bracket_days"] == (365.0, 408.0)
+    assert d["shortest_verified_closing_horizon_days"] == 408.0
+    assert WEEKLY_CYCLES_AT_CLOSING_HORIZON == 58
+    assert d["ledger_effect"] == "none -- L4 stays OPEN"
+    assert "against" in d["why_not_closed"]
+
+    g = the_gap_is_one_quantity_with_four_mechanisms_against_it()
+    assert g["value_that_closes"] == 1.0
+    assert g["its_verdict"] == "PARAMETER_SENSITIVE"
+    assert len(CARRIER_ARM_RETENTION_MECHANISMS) == 4
+    assert g["one_is_physical_not_parametric"].startswith("radiation")
+    # The falsifier is a number, not a wish.
+    assert "0.130/day" in g["what_would_falsify_the_open_verdict"]

@@ -1496,3 +1496,63 @@ which only cytoreduction touches).
   measurement, not an unmeasurable one, and it is the highest-value experiment this programme
   has identified.
 - **Ledger effect: none.** L4 stays OPEN.
+
+## Report 082 — the binding constraint is duration, and report 081's arm specification was wrong
+
+Report 081 closed by specifying a missing arm (CNS-accessing, chemo-resistance-independent,
+0.110/day). **That specification was wrong**, and the diagnostic that shows it is looking at
+the draws that fail, which 081 did not do.
+
+- **The 11 failing draws of 60,000 are one corner, not a scatter.** Discriminating medians
+  (failing vs closing): `adherence_on_per_day` 0.3981 vs 0.02279 (17.47x),
+  `resistant_fraction` 0.2407 vs 0.02994 (8.04x), `adherence_off_per_day` 0.00124 vs 0.02239
+  (0.055x), `alpha_quiescence_per_day` 0.001638 vs 0.01008. No failure leaves that corner.
+- **The surviving state is not under-killed.** `CNS:chemo_resistant+adherent` receives
+  0.130512/day against the 0.090/day bar -- **1.45x** -- so the net clearance is 0.040512/day
+  and taking its worst-case 2.85e4 cells to one cell takes **253 days**. The conjunction was
+  being scored at 180. It was under-TIMED.
+- **The horizon, not the CNS, is what binds.** With report 080's two modifiers and NO CNS
+  intervention, the closing fraction runs 0.8475 (180 d) -> 0.9975 (270 d) -> 1.0000 (365 d) at
+  2,000 draws. Reports 079-081's CNS manipulations (intrathecal access, seeding blockade,
+  baseline cytoreduction) bought nothing that time does not buy; the ÷1e9 blockade and 1e-6 cap
+  are retired.
+- **But an attenuating program cannot buy time.** Report 072's retention model ceilings total
+  delivered logs at `per_cycle/(1-r)` independently of cycle count, so the sustained rate falls
+  as 1/T -- while the rate needed to clear in T days also falls as 1/T. Both scaling together
+  makes the feasible set a WINDOW, not a threshold, and below a retention floor it is empty:
+  at r = 0.990 the closing fraction peaks interior at 450 d (0.9325) and falls to 0.7175 by
+  730 d. The analytic floor (one state, inflow ignored) is r >= 0.9724; the 64-state sweep is
+  stricter, which is why the analytic form is labelled necessary-only.
+- **At resolution only perfect retention survives.** Every cell read unanimous at 400 draws; at
+  20,000 draws x 3 seeds, r = 0.995/450 d gives 19,971/19,963/19,974, r = 0.997/365 d gives
+  19,984/19,976/19,988, r = 0.999/365 d gives 19,997/19,997/19,998, and even r = 1.000/365 d
+  gives 19,999/**20,000**/19,999 -- one seed of three unanimous and two not. Three more
+  resolution catches (seventh, eighth, ninth in this programme).
+- **The first cell in reports 077-082 to survive the discipline:** perfect retention at
+  **408 days**, bisected (open at 365, closed at 408), 20,000 x 3 seeds unanimous with worst
+  residual 0.19 cells against a one-cell criterion. Not marginal.
+- **The chemotherapy does not decide it -- but only once the modifiers are bought.** With
+  report 080's two modifiers active, attenuating all nine arms and attenuating only the four
+  chemo-resistance-independent arms give identical closing fractions to four decimals, because
+  the deciding state is chemo-resistant; durability then rests entirely on the caninized
+  anti-CD20 mAb, the tandem CD19/CD20 effector, the oncolytic virus and the mitotic share of
+  radiation. WITHOUT antigen re-expression the deciding state is antigen-negative instead, the
+  chemo arms are antigen-independent and do deliver in it, and the two columns separate
+  (0.1000 vs 0.1083 at 120 draws). The irrelevance is a consequence of the modifiers, not a
+  standing property of the arm table; the unconditional claim would have been wrong and the
+  test of it failed before the conditionality was added.
+- **Why this is NOT a closure.** 408 days is **58 consecutive weekly cycles with zero
+  attenuation**, and each carrier arm has a named mechanism against exactly that: anti-drug
+  antibody (mAb), engraftment decay (effector -- report 078 swept 0.75 per dose over at most 26
+  doses, two orders of magnitude worse per cycle than the floor), neutralising antiviral
+  immunity (oncolytic), and cumulative normal-tissue tolerance (radiation -- a PHYSICAL ceiling,
+  already flagged `rests_on_a_ceiling`; 58 weekly craniospinal fractions is not a schedule that
+  can be written down). Invariant 7 wants a named mechanism whose evidence meets the bar; here
+  the evidence runs against the mechanism, and evidence against does not close a route.
+- **A single uniform retention factor** stands in for dose delays, cumulative toxicity,
+  anti-drug antibody and host rejection, which differ by arm and are measured for none of them
+  in a nine-arm canine program. The decomposition test shows the choice does not change the
+  verdict; it does not make the uniform factor correct.
+- **Ledger effect: none.** L4 stays OPEN. The remaining gap is now one scalar -- sustained
+  per-cycle retention of four named arms over 58 weekly cycles, needing >0.999 against a
+  canine-side anchor of 0.75 -- with four named mechanisms opposing it.
