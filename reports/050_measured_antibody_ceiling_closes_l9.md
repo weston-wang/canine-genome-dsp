@@ -128,3 +128,24 @@ answered; a depletion curve measures how fast cells die. L9 sat OPEN for five re
 on a figure 2.2× too small, drawn from a paper that contained the right number the
 whole time. The general lesson, recorded in `LIMITATIONS.md`: **when a route is OPEN on
 a single scalar, re-read the source of that scalar before building a new arm.**
+
+---
+
+## RETRACTION (report 051)
+
+**§4 and §5 of this report are partly retracted.** The claim that L4 and L7 move OPEN →
+PARTIAL on the CDC argument is withdrawn, for two reasons given in full in report 051:
+
+1. The CDC share is unmeasured across its *entire* range, so a sweep over it is a magnitude
+   sweep and not a closure test. Grading PARTIAL on it would be report 032's error.
+2. CDC is **antigen-dependent**. The escaping cell need only also lose CD20, and
+   `antigen_loss_defeats_cdc_closure()` shows that coupled state is populated at every swept
+   corner — 5.90 founders (L4) and 0.69 (L7) at the most favourable corner, rising to 3.5e6
+   and 4.2e5 at presenting burden. CD20 loss is measured in dogs (PMID 41376156, PMID 32002286).
+
+**L4 and L7 remain OPEN.** The consolidated position in §5 — "no lymphoma route is OPEN on the
+obtainable program" — is therefore **false as written** and is withdrawn with it.
+
+**§1–§3 stand.** L9's closure rests on the measured *total* depletion rate, which does not
+depend on the ADCC/CDC apportionment, and it is now carried in the governing ledger
+(`lymphoma_closure_program`), not only in this module.

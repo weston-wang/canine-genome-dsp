@@ -61,6 +61,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from canine_onc.escape.antibody_pharmacodynamics import (
+    ANTIBODY_DEPLETION_TIMEPOINTS,
+    antigen_loss_defeats_cdc_closure,
+    depletion_rate_per_day,
+    measured_ceiling_claim,
+)
 from canine_onc.escape.apoptotic_priming import ApoptoticPriming, min_added_neutralisation
 from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
 from canine_onc.escape.evidence import Claim, Grade, Provenance
@@ -345,9 +351,9 @@ def _decide_l2() -> RouteDecision:
         status="CLOSED",
         mechanism=(
             "closed by irrelevance: rabacfosadine and verdinexor carry no antigen-directed "
-            "arm, so a CD20-negative cell is killed by exactly the same mechanisms at exactly "
-            "the same rate as a CD20-positive one. Antigen loss confers no advantage against "
-            "this program, whatever the backbone's magnitude"
+            "arm, so a CD20-negative cell faces the SAME ANTIGEN-INDEPENDENT BACKBONE, at the "
+            "same rate, as a CD20-positive one. Antigen loss buys no relief from the arms "
+            "that set this program's floor, whatever the backbone's magnitude"
         ),
         model="closure by irrelevance (the escape is not available, at any magnitude)",
         requirement=(
@@ -359,6 +365,15 @@ def _decide_l2() -> RouteDecision:
                 "Precedent, not invention: the rabacfosadine-monotherapy ledger already closes "
                 "L2 by this argument ('not engaged: rabacfosadine is not antigen-targeted'), "
                 "and it is the same form as L1's closure by irrelevance."
+            ),
+            (
+                "Wording corrected in report 050. This cell used to say a CD20-negative cell is "
+                "killed 'at exactly the same rate' as a CD20-positive one. That stopped being "
+                "true the moment L9 was closed on the anti-CD20 arm's measured depletion: a "
+                "CD20-negative cell forfeits that arm's contribution. The irrelevance claim is "
+                "and always was about the ANTIGEN-INDEPENDENT BACKBONE, which antigen loss does "
+                "not touch, so the closure stands -- but the total-rate phrasing overstated it, "
+                "and the same coupling is why CDC cannot close L4 or L7."
             ),
             (
                 "The escape is measured, not hypothetical: CD20-negative outgrowth under the "
@@ -419,7 +434,18 @@ def _decide_l3() -> RouteDecision:
 
 
 def _decide_l4() -> RouteDecision:
-    """TP53-null apoptosis resistance: required MOMP-level neutralisation."""
+    """TP53-null apoptosis resistance: required MOMP-level neutralisation.
+
+    Report 050 tested and REJECTED a closure here. Complement-dependent cytotoxicity from the
+    anti-CD20 arm is genuinely MOMP-independent -- the membrane attack complex lyses
+    osmotically, downstream of nothing TP53 loss removes -- so the mechanism is right. It
+    still does not close the route, for two reasons the module now computes rather than
+    asserts. The CDC share of total killing is unmeasured in dogs, so a sweep over it is a
+    MAGNITUDE sweep and grading PARTIAL on it would be report 032's error. And CDC is
+    ANTIGEN-dependent: the TP53-null cell escapes it by also losing CD20, a state populated
+    at 5.9 founders at the most favourable swept corner and 3.5e6 at presenting burden
+    (``antigen_loss_defeats_cdc_closure``). The route stays OPEN.
+    """
     basis = _model_basis("mitochondrial apoptotic priming")
 
     def closes(buffer: float) -> bool:
@@ -429,46 +455,60 @@ def _decide_l4() -> RouteDecision:
     res = sweep("anti-apoptotic buffer in TP53-null cells", 0.05, 0.95, closes,
                 contingent_on=("BH3-mimetic-achieves-0.50-neutralisation-in-canine-B-cells",))
     worst = ApoptoticPriming(g0=LYMPHOMA_BAR_PER_DAY, buffer=0.95, basis=basis)
+    antigen = antigen_loss_defeats_cdc_closure()
     return RouteDecision(
         route="L4",
         name="Apoptosis resistance via TP53 loss",
         status="OPEN",
         mechanism=(
-            "none (no canine-measured BH3-mimetic neutralisation reaches the required level "
-            "in B-lineage cells)"
+            "none (no canine-measured MOMP-independent arm reaches the bar in a form the "
+            "escaping cell cannot also evade: the BH3-mimetic has no canine B-cell "
+            "neutralisation figure, and the antibody's MOMP-independent share is both "
+            "unmeasured and antigen-dependent)"
         ),
         model="mitochondrial apoptotic priming (neutralisation vs buffer)",
         candidate_mechanism=(
-            "two mechanisms act BELOW the p53 transcriptional programme and so are not "
-            "defeated by the TP53-null founders that are this route's residual: a BH3-mimetic "
-            "at MOMP itself, and glucocorticoid-induced apoptosis through NR3C1, whose BIM "
-            "induction is substantially p53-independent. The program already carries the "
-            "second (prednisolone). Neither has a canine fractional-neutralisation figure, so "
-            "the route stays OPEN -- but the agent class is identified and, for venetoclax, "
-            "the adjudicating datum is 18 already-collected per-dog EC50 values that were "
-            "published only as a mean and an SD (PMID 36433867)"
+            "three mechanisms act BELOW the p53 transcriptional programme and so are not "
+            "defeated by the TP53-null founders that are this route's residual. (1) A "
+            "BH3-mimetic at MOMP itself. (2) Glucocorticoid-induced apoptosis through NR3C1, "
+            "whose BIM induction is substantially p53-independent -- the program already "
+            "carries prednisolone. (3) Complement-dependent cytotoxicity from the anti-CD20 "
+            "arm, which kills by membrane-attack-complex osmotic lysis and is therefore "
+            "MOMP-independent; report 050 adds this one and report 050's own founder "
+            "computation then rejects it as a closure, because the escaping cell need only "
+            "also lose CD20. For venetoclax the adjudicating datum is 18 already-collected "
+            "per-dog EC50 values published only as a mean and an SD (PMID 36433867)"
         ),
         requirement=(
             f"added MOMP-level neutralisation >= the anti-apoptotic buffer itself, i.e. up to "
-            f"{min_added_neutralisation(worst, 0.0):.2f} at the worst swept buffer. The agent "
-            f"class is right -- BH3-mimetics act AT MOMP, downstream of the p53 "
-            f"transcriptional programme, so TP53-null founders (25.6%, PMID 39922874) do not "
-            f"defeat them -- but the canine B-cell venetoclax EC50 MEAN is ~288 uM "
-            f"(SD ~700, 18 dogs, PMID 36433867) against ~0.023 uM in T cells. The published "
-            f"summary statistics admit a sensitive subset of 0-85.5% and cannot adjudicate "
-            f"it; the 18 individual EC50s would"
+            f"{min_added_neutralisation(worst, 0.0):.2f} at the worst swept buffer, delivered "
+            f"by an ANTIGEN-INDEPENDENT arm. The agent class is right -- BH3-mimetics act AT "
+            f"MOMP, downstream of the p53 transcriptional programme, so TP53-null founders "
+            f"(25.6%, PMID 39922874) do not defeat them -- but the canine B-cell venetoclax "
+            f"EC50 MEAN is ~288 uM (SD ~700, 18 dogs, PMID 36433867) against ~0.023 uM in "
+            f"T cells. The published summary statistics admit a sensitive subset of 0-85.5% "
+            f"and cannot adjudicate it; the 18 individual EC50s would"
         ),
         sweep_result=res,
         sweep_is_closure_test=False,
         notes=(
-                (
+            (
                 "Prednisolone contributes p53-INDEPENDENT apoptosis through the glucocorticoid "
                 "receptor, which is why L4 is PARTIAL rather than OPEN in CHOP-containing "
                 "programs; but no canine fractional-neutralisation figure exists for it either."
                 ),
-                (
+            (
                 "This route's requirement is the cheapest to settle in the whole program: it needs "
                 "a per-dog EC50 distribution, not a new trial."
+                ),
+            (
+                f"REJECTED closure, recorded as a negative result: CDC is MOMP-independent kill "
+                f"from an arm the program already carries, but it is antigen-DEPENDENT. The "
+                f"TP53-null AND CD20-negative state carries "
+                f"{antigen['worst_case_l4_founders']:.3g} founders at the most favourable swept "
+                f"corner and rises to millions at presenting burden, and CD20 loss is measured in "
+                f"dogs (PMID 41376156, PMID 32002286). An antigen-dependent arm cannot close a "
+                f"route whose escaping cell can drop the antigen."
                 ),
         ),
     )
@@ -646,6 +686,17 @@ def _decide_l7() -> RouteDecision:
                 "resistance mechanism -- but PMID 38961691 measures cross-resistance across "
                 "exactly those classes, so diversity is not sufficient."
                 ),
+                (
+                "REJECTED closure, recorded as a negative result. Report 050 argued that the "
+                "cross-resistant subclone of PMID 38961691 is resistant to the DRUGS in that "
+                "study, while complement-dependent cytotoxicity is a physical membrane process "
+                "that shares no mechanism with efflux, DNA repair or apoptotic blockade -- so "
+                "CDC should cover the tail. It does not close the route: CDC is "
+                "antigen-DEPENDENT, and the cross-resistant AND CD20-negative state carries "
+                f"{antigen_loss_defeats_cdc_closure()['worst_case_l7_founders']:.3g} founders at "
+                "the most favourable swept corner and ~4e5 at presenting burden. The subclone "
+                "escapes by dropping the antigen, which is measured in dogs (PMID 41376156)."
+                ),
         ),
     )
 
@@ -705,54 +756,84 @@ def _decide_l8() -> RouteDecision:
     )
 
 def _decide_l9() -> RouteDecision:
-    """Immune evasion: the saturating-ceiling model's required checkpoint relief."""
-    basis = _model_basis("saturating immune ceiling")
+    """Immune evasion, decided on the MEASURED depletion curve rather than a response rate.
+
+    Report 050 corrected a data-extraction error this function carried. PMID 38662527 was
+    read for its response rate (0.099/day, 1.10x the bar), which made the required checkpoint
+    relief 0.818 and left the route OPEN. The same 42-dog study reports the pharmacodynamic
+    readout -- circulating CD21+ cells at 0.04 of baseline by day 7 and 0.01 by day 21 --
+    which inverts to 0.2193-0.4598/day, i.e. 2.4-5.1x the bar. A response rate counts dogs
+    that answered; a depletion curve measures how fast cells die, and the latter is the
+    quantity this model's ``kmax`` means. Both measured timepoints exceed the no-relief
+    ceiling ``g + bar = 0.180/day``, so the requirement is REMOVED rather than met: the route
+    closes with zero checkpoint relief, which is why no canine checkpoint datum is needed.
+    """
+    basis = measured_ceiling_claim()
+    lo = min(depletion_rate_per_day(d, f) for d, f in ANTIBODY_DEPLETION_TIMEPOINTS)
+    hi = max(depletion_rate_per_day(d, f) for d, f in ANTIBODY_DEPLETION_TIMEPOINTS)
 
     def closes(kmax: float) -> bool:
         ctrl = ImmuneControl(g=LYMPHOMA_BAR_PER_DAY, kmax=kmax, e_half=1.0, basis=basis)
-        return min_checkpoint_relief(ctrl, _bar()) <= 0.30
+        return min_checkpoint_relief(ctrl, _bar()) <= 0.0
 
-    res = sweep("immune kill ceiling kmax (per day)", 0.05, 1.0, closes,
-                contingent_on=("checkpoint-relief-of-0.30-is-achievable-in-dogs",))
-    ctrl_measured = ImmuneControl(g=LYMPHOMA_BAR_PER_DAY, kmax=0.099, e_half=1.0, basis=basis)
+    res = sweep(
+        "measured canine anti-CD20 effector ceiling (per day)",
+        lo,
+        hi,
+        closes,
+        contingent_on=(
+            (
+                "a CEILING transfer from circulating CD21+ cells by flow to nodal disease; nodal "
+                "effector kill is AT MOST this, and L9's requirement is computed against the "
+                "ceiling, so the transfer runs in the direction the requirement needs"
+            ),
+            (
+                "depletion attributable to anti-CD20 plus doxorubicin together, since all 42 dogs "
+                "received both -- this bounds the combination, not the antibody alone"
+            ),
+        ),
+    )
     return RouteDecision(
         route="L9",
         name="Immune evasion / checkpoint",
-        status="OPEN",
-        mechanism="none (the measured canine effector ceiling sits at 1.10x the bar)",
-        model="saturating immune ceiling with checkpoint relief",
-        candidate_mechanism=(
-            "raise the CEILING rather than relieve the checkpoint. The model is explicit that "
-            "an effector at 3x the bar (0.30/day) needs no checkpoint help at all, while the "
-            "measured 1.10x effector needs relief of 0.818 -- so the tractable target is "
-            "effector potency, not co-stimulation. The named candidate is a tandem CD19/CD20 "
-            "construct, which kills canine DLBCL expressing either antigen in vitro "
-            "(PMID 42480604) and is the only design that also answers report 035's result C; "
-            "bendamustine lymphodepletion is the enabling step, tolerable in an 11-dog pilot "
-            "with 8/11 nodal responses but persistence still limited (PMID 42969556). Both "
-            "are canine and both are pre-efficacy, so the route stays OPEN"
+        status=_status_from_sweep(res),
+        mechanism=(
+            "caninized anti-CD20 mAb depletion measured in the target species AND disease at "
+            "0.2193-0.4598/day (PMID 38662527, 42 dogs, CD21+ at 0.04 of baseline by day 7 and "
+            "0.01 by day 21), which exceeds the no-relief ceiling g + bar = 0.180/day at every "
+            "measured timepoint -- the route closes by removing its own requirement"
         ),
+        model="saturating immune ceiling with checkpoint relief",
         requirement=(
-            f"checkpoint relief >= {min_checkpoint_relief(ctrl_measured, _bar()):.3f} at the "
-            f"ONE measured canine-lymphoma effector ceiling (caninized anti-CD20 mAb, "
-            f"0.099/day, PMID 38662527). That is an extreme demand, and report 035 explains "
-            f"why: at 1.10x the bar the persistence needed to deliver 3 logs is 11,344 days, "
-            f"because the requirement scales as (x-1)^-2. Relief falls to 0.20 at a ceiling "
-            f"of 0.15/day and to zero at 0.30/day, so the actionable target is the CEILING, "
-            f"not the relief: an effector 3x the bar needs no checkpoint help at all"
+            "met with zero checkpoint relief required. r_min = max(0, (g+bar)/kmax - 1) vanishes "
+            "once kmax >= 0.180/day; the slower measured timepoint already gives 0.2193/day "
+            "(2.44x the bar) and the faster gives 0.4598/day (5.11x). Report 035's persistence "
+            "objection -- 11,344 days to deliver 3 logs at 1.10x the bar, since the requirement "
+            "scales as (x-1)^-2 -- does not bind an effector at 2.4-5.1x, and the durability is "
+            "measured too: 6 of 17 dogs still on study held CD21+ above 0.5 of baseline at day 196"
         ),
         sweep_result=res,
-        sweep_is_closure_test=False,
         notes=(
-                (
+            (
+                "The grade is TRANSFERRED and never MEASURED: the compartment transfer runs from "
+                "circulating CD21+ cells to nodal burden, and is priced as a CEILING and not a "
+                "floor, because blood is the compartment the antibody reaches best."
+            ),
+            (
+                "This closure does NOT reach L4 or L7. Antibody killing splits between ADCC "
+                "(apoptotic, MOMP-dependent) and CDC (membrane attack complex, lytic, "
+                "MOMP-independent), and only the CDC share answers report 047's mechanism "
+                "question. That share is unmeasured in dogs."
+            ),
+            (
                 "No canine LYMPHOMA checkpoint data exists -- gilvetmab and c4G12 are obtainable "
-                "with data in other histotypes only, and a checkpoint antibody has no stand-alone "
-                "kill rate in any case: it relieves a cap rather than being an effector."
-                ),
-                (
-                "The first-in-canine anti-CD20 CAR-T is a measured negative on both counts: it "
-                "did not persist and it drove CD20-negative outgrowth (PMID 41376156)."
-                ),
+                "with data in other histotypes only. The route no longer needs any, which is the "
+                "point: raising the ceiling retired the demand that relief was meant to satisfy."
+            ),
+            (
+                "The first-in-canine anti-CD20 CAR-T remains a measured negative on persistence "
+                "and drove CD20-negative outgrowth (PMID 41376156); it is not the arm priced here."
+            ),
         ),
     )
 

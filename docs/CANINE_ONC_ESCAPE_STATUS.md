@@ -1152,3 +1152,28 @@ MOMP-independent lytic kill from an obtainable arm, but the required CDC share
 `L3, L4, L5, L7, L8, L10`; **OPEN: none**; verdict **NOT DURABLE** (a conjunction needs
 every route CLOSED). `lymphoma_closure_program.program_closure_summary()` is unchanged
 at 2 CLOSED / 8 PARTIAL / 0 OPEN for the arm list it prices, pinned by regression test.
+
+### Report 051 — governing lymphoma ledger: L9 CLOSED, L4/L7 CDC closure rejected
+
+`lymphoma_closure_program.program_closure_summary()` now returns **CLOSED `L1, L2, L9`;
+PARTIAL `L3, L5, L6, L8, L10`; OPEN `L4, L7`; NOT DURABLE** (was 2 / 5 / 3).
+
+**L9 CLOSED.** `_decide_l9` priced the caninized anti-CD20 arm at 0.099/day, the response-rate
+reading of PMID 38662527. The same study reports CD21+ depletion to 0.04 of baseline by day 7
+and 0.01 by day 21, i.e. 0.4598/day and 0.2193/day. Both exceed `g + bar = 0.180/day`, so
+required checkpoint relief falls from 0.818 to zero and the sweep over the measured envelope is
+ROBUSTLY_CLOSED. A data-extraction correction, not a new arm.
+
+**L4/L7 CDC closure REJECTED** (retracts part of report 050). CDC is MOMP-independent but
+antigen-DEPENDENT; `antigen_loss_defeats_cdc_closure()` shows the TP53-null-and-CD20-negative
+and cross-resistant-and-CD20-negative states are populated at **every** swept corner
+(5.90 / 0.69 founders at the most favourable, 3.5e6 / 4.2e5 at presenting burden). CD20 loss is
+measured in dogs (PMID 41376156, PMID 32002286). Recorded as a negative result; the mechanism is
+retained as `candidate_mechanism` on L4 and as `REJECTED closure` notes on both.
+
+**Two couplings fixed.** L2's "exactly the same rate" phrasing is corrected to name the
+antigen-independent backbone (closure unchanged). `effector_transfer._not_a_downgrade` stops an
+added arm from overwriting a CLOSED base status with a ceiling-capped PARTIAL.
+
+**Requirement for L4/L7, unchanged:** MOMP-independent, drug-resistance-independent kill at
+>= 0.090/day from an **antigen-independent** arm.

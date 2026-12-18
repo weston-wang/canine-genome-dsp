@@ -4408,7 +4408,9 @@ def test_adding_an_effector_arm_leaves_no_open_route_and_still_fails_the_conjunc
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     before, after = program_closure_summary(), effector_augmented_program()
-    assert before["open"] == ("L4", "L7", "L9")
+    # Report 050 closed L9 on the corrected depletion reading, so the governing ledger now
+    # carries two open routes rather than three. The augmented program still clears both.
+    assert before["open"] == ("L4", "L7")
     assert after["open"] == ()
     assert after["conjunction_holds"] is False
     assert after["verdict"] == "NOT DURABLE"
@@ -5086,9 +5088,12 @@ def test_the_obtainable_lymphoma_ledger_is_untouched_by_the_designed_program():
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     prog = program_closure_summary()
-    assert prog["closed"] == ("L1", "L2")
+    # L9 CLOSED by report 050: a corrected reading of PMID 38662527, the same paper the cell
+    # already cited -- a data-extraction fix, not a new arm and not a lowered bar.
+    assert prog["closed"] == ("L1", "L2", "L9")
     assert prog["partial"] == ("L3", "L5", "L6", "L8", "L10")
-    assert prog["open"] == ("L4", "L7", "L9")
+    # L4 and L7 stay OPEN. Report 050 tested a CDC closure for both and REJECTED it.
+    assert prog["open"] == ("L4", "L7")
     assert prog["verdict"] == "NOT DURABLE"
     assert prog["conjunction_holds"] is False
 
@@ -5421,3 +5426,71 @@ def test_no_open_routes_is_not_claimed_as_durability():
     o = obtainable_after_measured_ceiling()
     assert len(o["partial"]) == 6
     assert "weaker statement than durability" in o["verdict"]
+
+
+def test_cdc_cannot_close_l4_or_l7_because_the_antigen_can_be_dropped():
+    """The negative result report 050 computed against its own first draft."""
+    from canine_onc.escape.antibody_pharmacodynamics import antigen_loss_defeats_cdc_closure
+
+    r = antigen_loss_defeats_cdc_closure()
+    # The coupled escape compartment is POPULATED at every swept corner, not merely at the bad one.
+    for corner in r["corners"].values():
+        assert corner["l4_coupled_founders"] > 1.0
+    assert r["escape_compartment_is_empty"] is False
+    assert r["worst_case_l4_founders"] > 1.0
+    assert "antigen-DEPENDENT" in r["verdict"] or "antigen-dependent" in r["verdict"]
+    assert "retracted" in r["correction_to_report_050"]
+    # L9's closure must be explicitly carved out: it rests on the TOTAL, not the split.
+    assert "L9" in r["correction_to_report_050"]
+    assert "ANTIGEN-INDEPENDENT" in r["what_would_close_them"]
+
+
+def test_l2_no_longer_claims_an_identical_total_rate():
+    """Closing L9 on an antigen-directed arm falsified L2's old 'same rate' phrasing."""
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    l2 = next(d for d in decide_all_routes() if d.route == "L2")
+    assert l2.status == "CLOSED"
+    assert "exactly the same rate" not in l2.mechanism
+    assert "ANTIGEN-INDEPENDENT BACKBONE" in l2.mechanism
+    assert any("overstated it" in n for n in l2.notes)
+
+
+def test_l4_and_l7_record_the_rejected_closure_as_a_negative_result():
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    routes = {d.route: d for d in decide_all_routes()}
+    for tag in ("L4", "L7"):
+        assert routes[tag].status == "OPEN"
+        assert any("REJECTED closure" in n for n in routes[tag].notes), tag
+    # L4's candidate mechanism must now name CDC, so the arm is not lost from the record.
+    assert "omplement" in routes["L4"].candidate_mechanism
+
+
+def test_l9_is_closed_on_the_corrected_reading_of_the_same_paper():
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    l9 = next(d for d in decide_all_routes() if d.route == "L9")
+    assert l9.status == "CLOSED"
+    assert l9.sweep_is_closure_test is True
+    assert l9.sweep_result is not None
+    assert l9.sweep_result.verdict.name == "ROBUSTLY_CLOSED"
+    assert "zero checkpoint relief" in l9.requirement
+    assert "38662527" in l9.mechanism
+    # The closure must disclose that it does not reach the MOMP-coupled routes.
+    assert any("does NOT reach L4 or L7" in n for n in l9.notes)
+
+
+def test_an_added_arm_can_never_downgrade_a_closed_route():
+    """Guard against an artifact of assignment order masquerading as biology."""
+    from canine_onc.escape.effector_transfer import _not_a_downgrade, effector_augmented_program
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    assert _not_a_downgrade("CLOSED", "PARTIAL") == "CLOSED"
+    assert _not_a_downgrade("OPEN", "PARTIAL") == "PARTIAL"
+    assert _not_a_downgrade("PARTIAL", "PARTIAL") == "PARTIAL"
+    assert _not_a_downgrade("CLOSED", "OPEN") == "CLOSED"
+
+    before, after = program_closure_summary(), effector_augmented_program()
+    # Every route closed in the base ledger stays closed once the arm is added.
+    assert set(before["closed"]) <= set(after["closed"])

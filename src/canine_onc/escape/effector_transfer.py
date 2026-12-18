@@ -433,20 +433,27 @@ def effector_augmented_program() -> dict:
 
     The seven routes this arm does not touch are carried over from the designed program
     verbatim. Only L4, L7 and L9 are re-decided, and all three are capped at PARTIAL because
-    the potency behind them is a ceiling transfer.
+    the potency behind them is a ceiling transfer -- capped, never forced: a route the base
+    ledger already CLOSES keeps that status, since an added arm can improve a route or leave
+    it alone but can never make it worse.
     """
     from canine_onc.escape.lymphoma_closure_program import decide_all_routes
 
     led = effector_route_ledger()
     base = {d.route: d for d in decide_all_routes()}
     revised: dict[str, str] = {r: d.status for r, d in base.items()}
-    revised["L4"] = led["l4"].status
-    revised["L9"] = led["l9"].status
+    revised["L4"] = _not_a_downgrade(base["L4"].status, led["l4"].status)
+    # Report 050 closed L9 in the base ledger on a corrected reading of PMID 38662527. This
+    # arm's own L9 cell is capped at PARTIAL by a ceiling transfer, and a weaker argument for
+    # the same route must never REPLACE a stronger one that already stands: adding an arm can
+    # only ever improve a route or leave it alone. Before report 050 the two happened to
+    # agree, so the overwrite was invisible; it is a guard now rather than a coincidence.
+    revised["L9"] = _not_a_downgrade(base["L9"].status, led["l9"].status)
     # L7: the effector is not cross-resistant to chemotherapy, so the measured 187-dog negative
     # does not bind it -- but antigen loss does, and the takeover model contains no potency
     # term. The bar is met for the chemo-resistant, antigen-POSITIVE fraction and not for the
     # antigen-negative one, which is PARTIAL by definition and must not be rounded up.
-    revised["L7"] = "PARTIAL"
+    revised["L7"] = _not_a_downgrade(base["L7"].status, "PARTIAL")
     closed = tuple(sorted((r for r, s in revised.items() if s == "CLOSED"), key=_route_key))
     partial = tuple(sorted((r for r, s in revised.items() if s == "PARTIAL"), key=_route_key))
     open_ = tuple(sorted((r for r, s in revised.items() if s == "OPEN"), key=_route_key))
@@ -463,8 +470,10 @@ def effector_augmented_program() -> dict:
         "conjunction_holds": len(closed) == len(revised),
         "verdict": "NOT DURABLE" if len(closed) != len(revised) else "DURABLE",
         "what_changed": (
-            f"L4, L7 and L9 move OPEN -> PARTIAL, so NO route in canine lymphoma is left OPEN "
-            f"under this program. The conjunction still FAILS: {len(partial)} routes are "
+            f"L4 and L7 move OPEN -> PARTIAL, so NO route in canine lymphoma is left OPEN "
+            f"under this program. L9 is already CLOSED in the base ledger on the measured "
+            f"depletion rate (report 050) and this arm does not and cannot weaken it. "
+            f"The conjunction still FAILS: {len(partial)} routes are "
             f"PARTIAL and PARTIAL is not CLOSED. That is not a technicality -- a PARTIAL route "
             f"is one where the bar is met under some conditions and not others, and a dog is "
             f"not treated under 'some conditions'"
@@ -490,3 +499,17 @@ def effector_augmented_program() -> dict:
 
 def _route_key(route: str) -> int:
     return int(route[1:])
+
+
+_STATUS_RANK = {"OPEN": 0, "PARTIAL": 1, "CLOSED": 2}
+
+
+def _not_a_downgrade(base_status: str, arm_status: str) -> str:
+    """Keep the stronger of two statuses for the same route.
+
+    Adding an arm cannot make a route worse. Without this, a cell whose own argument is
+    capped at PARTIAL by a ceiling transfer would silently overwrite a CLOSED status that
+    rests on measured data, and the augmented program would report a weaker conjunction than
+    the program it augments -- which would be an artifact of assignment order, not biology.
+    """
+    return base_status if _STATUS_RANK[base_status] >= _STATUS_RANK[arm_status] else arm_status

@@ -605,3 +605,27 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   4 CLOSED / 6 PARTIAL / 0 OPEN and the verdict stays **NOT DURABLE**. The claim is
   about enumeration and evidence grade, not outcome. L8 is additionally *worsened* by
   the radiotherapy arm that closed L6 (oxygen enhancement ratio).
+
+## Report 051 — the governing ledger, and a rejected closure
+
+- **Report 050's L4/L7 claim is retracted.** Complement-dependent cytotoxicity is genuinely
+  MOMP-independent, but it is **antigen-dependent**, and the escaping cell need only also lose
+  CD20 — a state populated at 5.90 (L4) and 0.69 (L7) founders at the most favourable swept
+  corner and 3.5e6 / 4.2e5 at presenting burden. There is **no corner of the swept space where
+  the double-escape compartment is empty**, so this is a refutation and not a
+  sensitive-parameter result. L4 and L7 remain OPEN.
+- **A general rule this produced:** an antigen-dependent arm can never close a route whose
+  escaping cell can drop the antigen. Checking a candidate closure's antigen dependence is now
+  a required step, not an optional one.
+- **L9's closure is a data-extraction correction, not a new result.** The arm was already in the
+  program. `_decide_l9` read a response rate where the model's `kmax` means a death rate, from a
+  paper that reported both. The correction is therefore as strong as the original datum and no
+  stronger: still a `TRANSFERRED` compartment ceiling, still confounded by doxorubicin.
+- **L2's closure stands but its wording did not.** "Killed at exactly the same rate" was false
+  once the program leaned on an antigen-directed arm. The irrelevance claim is about the
+  antigen-independent backbone only. Closures stated in terms of a program's *total* rate should
+  be re-read whenever an arm is added.
+- **Ordering bugs can masquerade as biology.** `effector_transfer` overwrote a CLOSED base
+  status with a ceiling-capped PARTIAL for the same route; the two agreed until report 050, so
+  nothing failed. `_not_a_downgrade` makes the monotonicity explicit. Any module that re-decides
+  a route from a second source needs the same guard.

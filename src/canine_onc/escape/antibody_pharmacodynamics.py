@@ -50,9 +50,12 @@ from canine_onc.escape.evidence import Claim, Grade, Provenance
 __all__ = [
     "ANTIBODY_DEPLETION_TIMEPOINTS",
     "DAY_196_RECOVERY",
+    "DRUG_RESISTANT_TAIL_FRACTION",
     "NO_RELIEF_CEILING_PER_DAY",
     "REPO_FIGURE_IN_USE_PER_DAY",
+    "TP53_FOUNDER_FRACTION",
     "AntibodyCeiling",
+    "antigen_loss_defeats_cdc_closure",
     "cdc_fraction_requirement",
     "depletion_rate_per_day",
     "l9_closes_on_measured_ceiling",
@@ -69,6 +72,9 @@ DAY_196_RECOVERY: tuple[int, int] = (6, 17)
 
 #: The figure lymphoma_closure_program currently prices this antibody at.
 REPO_FIGURE_IN_USE_PER_DAY: float = 0.099
+# Measured canine founder fractions the antigen-loss coupling is computed against.
+TP53_FOUNDER_FRACTION: float = 0.256  # PMID 39922874
+DRUG_RESISTANT_TAIL_FRACTION: float = 0.03  # late cross-resistant tail, PMID 38961691
 
 #: g + bar, the ceiling at which required checkpoint relief reaches zero (report 041).
 NO_RELIEF_CEILING_PER_DAY: float = 0.180
@@ -333,5 +339,75 @@ def obtainable_after_measured_ceiling() -> dict:
             "on a fraction nobody has measured, one (L8) made WORSE by the radiotherapy arm, and "
             "no toxicity is modelled anywhere. 'No OPEN routes' is a statement about enumeration "
             "and evidence grade, not about outcome."
+        ),
+    }
+
+
+def antigen_loss_defeats_cdc_closure(
+    *,
+    n_cells_range: tuple[float, float] = (1e10, 1e12),
+    mu_antigen_range: tuple[float, float] = (1e-9, 1e-6),
+) -> dict:
+    """Why CDC does NOT close L4 or L7, computed rather than asserted.
+
+    Report 050's first draft moved L4 and L7 from OPEN to PARTIAL on the ground that
+    complement-dependent cytotoxicity is MOMP-independent kill from an obtainable arm. That
+    was report 032's error about to repeat, and it fails for two independent reasons.
+
+    First, the CDC share of total killing is unmeasured in dogs. A sweep whose parameter is
+    unmeasured across its entire range is a MAGNITUDE sweep, not a closure test; grading the
+    route PARTIAL on it would be PARTIAL on evidence that meets the bar nowhere.
+
+    Second -- and this one is decidable now -- CDC is ANTIGEN-DEPENDENT. The cell that escapes
+    L4 (TP53-null, measured at a 0.256 founder fraction, PMID 39922874) or L7 (the ~3% late
+    drug-cross-resistant tail, PMID 38961691) escapes CDC as well if it ALSO loses CD20, and
+    CD20 loss is measured in dogs: CD20-negative outgrowth under antigen-directed pressure
+    (PMID 41376156) and CD20 exon 4-5 loss (PMID 32002286). This function counts that coupled
+    state with the repository's Lea-Coulson machinery. It is populated at every corner of the
+    swept space -- the most favourable corner still carries founders of order one, and the
+    presenting-burden corner carries millions -- so the escape compartment is not empty and
+    the route cannot be closed by an antigen-dependent arm.
+
+    This is a NEGATIVE result and it is recorded as a first-class output: the arm is real, the
+    mechanism is right, and it still does not close the route.
+    """
+    from canine_onc.escape.mutation_supply import single_mutant_count
+
+    lo_n, hi_n = n_cells_range
+    lo_mu, hi_mu = mu_antigen_range
+    corners = {}
+    for n in (lo_n, hi_n):
+        for mu in (lo_mu, hi_mu):
+            antigen_negative = single_mutant_count(n, mu, statistic="median")
+            corners[f"N={n:.0e}, mu={mu:.0e}"] = {
+                "antigen_negative_founders": antigen_negative,
+                "l4_coupled_founders": antigen_negative * TP53_FOUNDER_FRACTION,
+                "l7_coupled_founders": antigen_negative * DRUG_RESISTANT_TAIL_FRACTION,
+            }
+    l4_min = min(v["l4_coupled_founders"] for v in corners.values())
+    l7_min = min(v["l7_coupled_founders"] for v in corners.values())
+    return {
+        "corners": corners,
+        "worst_case_l4_founders": l4_min,
+        "worst_case_l7_founders": l7_min,
+        "escape_compartment_is_empty": l4_min < 1.0 and l7_min < 1.0,
+        "verdict": (
+            "CDC does NOT close L4 or L7. The coupled antigen-negative state is populated at "
+            f"{l4_min:.3g} founders (L4) and {l7_min:.3g} founders (L7) even at the most "
+            "favourable swept corner, rising to millions at presenting burden. An "
+            "antigen-dependent arm cannot close a route whose escaping cell can simply drop "
+            "the antigen -- and in dogs it is measured to do so."
+        ),
+        "what_would_close_them": (
+            "MOMP-independent, drug-resistance-independent kill from an ANTIGEN-INDEPENDENT "
+            "arm at >= 0.090/day. Report 047's requirement is unchanged by report 050; the "
+            "antibody raised the effector ceiling (which closed L9) without supplying the "
+            "mechanism these two routes need."
+        ),
+        "correction_to_report_050": (
+            "Report 050 recorded L4 and L7 as moving OPEN -> PARTIAL. That was wrong on both "
+            "counts above and is retracted here. L9's closure is unaffected: it rests on the "
+            "MEASURED total depletion rate, which is a total and does not depend on how the "
+            "killing is apportioned between ADCC and CDC."
         ),
     }
