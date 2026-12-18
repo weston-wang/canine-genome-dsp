@@ -20,7 +20,7 @@ rather than inherit a stale claim.
 
 The finding
 -----------
-**Three of the ten routes apply the guard in executable code: L4, L8 and L10.** The other
+**Five of the ten routes apply the guard in executable code: L4, L5, L7, L8 and L10.** The other
 seven test against the bare bar. The conjunction is therefore graded against two
 different bars depending on the route, with no stated reason for the split.
 
@@ -81,7 +81,7 @@ GUARD_TOKENS: tuple[str, ...] = ("MARGIN_GUARD", "_clears_with_margin")
 #: updated and report 071's finding retired -- it must not go stale silently.
 #: Report 102 added L4. It is the FIRST closed cell decided against the guarded bar rather
 #: than the bare one, which partly answers report 070's criticism below instead of repeating it.
-ROUTES_EXPECTED_TO_APPLY_THE_GUARD: tuple[str, ...] = ("L4", "L8", "L10")
+ROUTES_EXPECTED_TO_APPLY_THE_GUARD: tuple[str, ...] = ("L4", "L5", "L7", "L8", "L10")
 
 
 @dataclass(frozen=True)
@@ -169,7 +169,7 @@ def what_the_guard_costs() -> dict:
             "residual growth to fall under)."
         ),
         "direction": (
-            "a route tested bare is held to a WEAKER standard, so the eight unguarded "
+            "a route tested bare is held to a WEAKER standard, so the unguarded "
             "routes are the permissive ones"
         ),
     }
@@ -246,7 +246,7 @@ def guard_consistency_audit() -> dict:
             f"route's status alone."
         ),
         "what_is_not_claimed": (
-            "that the eight unguarded routes are wrongly decided. Applying the guard "
+            "that the unguarded routes are wrongly decided. Applying the guard "
             "uniformly is a modelling decision with real content: MARGIN_GUARD is itself "
             "an assumed 10%, it is not obvious that an antigen-loss route and a metabolic "
             "route should carry the same margin, and some of the eight are already "

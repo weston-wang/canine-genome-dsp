@@ -63,6 +63,8 @@ anaplerotic compensation AT the 2-oxoglutarate node -- which is precisely the co
 re-routing ``s`` is meant to capture, now observed in a canine cell rather than posited.
 
 Ledger effect: none. L10 stays PARTIAL, with a corrected citation and a measured refractory corner.
+SUPERSEDED in report 104: L10 is now CLOSED, by an arm that imposes no metabolic dependency.
+This report's own effect -- none -- is unchanged and the refractory corner it measured stands.
 
 Limitations
 -----------

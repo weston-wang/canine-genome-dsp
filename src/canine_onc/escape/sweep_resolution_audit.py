@@ -83,17 +83,24 @@ AUDIT_GRID_POINTS: int = 2001
 ROUTES_WITHOUT_MONTE_CARLO: tuple[str, ...] = ("_decide_l1", "_decide_l2")
 
 #: Boolean transitions counted on the audit grid, route by route. Nought means the verdict is
-#: the same at every point (L9 closes everywhere); one means a single threshold the endpoints
-#: already bracket; two or more would mean an interior band that sampling could miss.
+#: the same at every point; one means a single threshold the endpoints already bracket; two
+#: or more would mean an interior band that sampling could miss.
+#:
+#: UPDATED in report 104. After L5, L7 and L10 closed, only L6 still has a transition. That
+#: is a loss of resolution as much as a result: a route whose sweep never changes verdict is
+#: one whose parameter has stopped being load-bearing, and this audit can no longer tell the
+#: difference between a parameter that was measured and one that was made inert by an
+#: orthogonal arm. `orthogonal_arm_closure.the_route_parameter_stops_mattering` reports that
+#: distinction per route, because nothing here does.
 ROUTE_SWEEP_TRANSITIONS: dict[str, int] = {
     "_decide_l3": 0,  # report 091: closes at every swept gain
     "_decide_l4": 0,  # report 102: closes at every point of the phagocytic rate bracket
-    "_decide_l5": 1,
+    "_decide_l5": 0,  # report 104: the arm clears the guarded requirement at every ratio
     "_decide_l6": 1,
-    "_decide_l7": 1,
+    "_decide_l7": 0,  # report 104: the arm is not the backbone, so no retained fraction gates it
     "_decide_l8": 0,  # report 103: the shielded stratum clears at every point of the rate bracket
     "_decide_l9": 0,
-    "_decide_l10": 1,
+    "_decide_l10": 0,  # report 104: the arm out-kills the plasticity floor at every plasticity
 }
 
 

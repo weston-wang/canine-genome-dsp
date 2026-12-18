@@ -2631,3 +2631,45 @@ engulfs viable ones; the adherent fraction of canine nodal lymphoma is still unm
 
 The averaged-model sweep is retired, not kept alongside the deciding one, so exactly one sweep
 decides each route; its pivot arithmetic is preserved in the cell's requirement text.
+
+## Report 104 — nine routes were about the cell, one was about the map
+
+Reading all ten lymphoma routes by what each escape ACTS ON shows the taxonomy was never ten
+independent requirements. Nine are statements about the tumour cell's phenotype — efflux, antigen,
+a signalling node, the mitochondrial pore, the cell cycle, retained backbone sensitivity, the
+apoptotic threshold, effector availability, a metabolic dependency. **One is a statement about
+where the cell is: L6's blood-brain barrier.** An arm orthogonal to phenotype closes the nine and
+leaves the geographic route standing.
+
+L5, L7 and L10 move PARTIAL -> CLOSED against the phagocytic arm of reports 098-103. L6 does not
+move and is not claimed to: the arm carries `cns_access = 0.002`, and a sanctuary route is not
+answered by an agent that cannot enter the sanctuary. **The priced program now reads 9 CLOSED /
+1 PARTIAL / 0 OPEN -> NOT DURABLE.**
+
+- **L5** — engulfment has no cell-cycle gate; extinction of a two-state population requires the
+  SLOWER stratum to have been cleared, so the derived rate is already persister-inclusive and
+  discounting it again double-counts (report 103's error class); tingible-body macrophages engulf
+  APOPTOTIC, hence non-cycling, canine lymphocytes in node (PMID 34438760). Decided against the
+  GUARDED requirement 0.031214/day, paying one of report 070's two recorded corrections. Margin
+  11.59x.
+- **L7** — the arm is not the backbone, and the load-bearing experiment contained no backbone at
+  all (CV1-hIgG4 monotherapy, no chemotherapy, no opsonin), so retained backbone sensitivity
+  cannot be load-bearing for it. **Report 095 wrote the specification into this cell's own notes
+  before the arm was priced**: "one MOMP-independent, antigen-independent, division-independent
+  arm at >= 0.090/day". Margin 3.32x against the guarded bar.
+- **L10** — the arm imposes no metabolic dependency, so rerouting does not reduce it; it covers
+  the whole worst-case retained growth with 27.2% of its rate. Margin 3.68x. Report 067's missing
+  glutamine term and the measured L-asparaginase + rabacfosadine negative (PMID 32064697) both
+  SURVIVE the closure; the route stopped depending on the model rather than the model being fixed.
+
+Method: unlike reports 102 and 103, the deciding sweep here is the ROUTE's own parameter with the
+arm pinned at its rate FLOOR, which is the stricter test. L4 and L8 decide at a pinned corner and
+had no route parameter left to sweep, which is why they swept the arm instead. Each superseded
+sweep is retired, not demoted: `n_swept_parameters` stays at 8 and only `_decide_l6` still shows
+a transition on a 401-point grid.
+
+Recorded against the result: nine of ten cells now share one point of failure and the conjunction
+cannot express that; one falsifier (CD47 IHC on an archived canine nodal series) moves all nine;
+each closed route's own parameter is now inert, so the sweeps no longer show that it is unmeasured;
+and report 102's imported compensating-ligand escape loses the PARTIAL cell it was routed to, which
+`l4_phagocytic_closure.IMPORTED_ESCAPE` states as a weakening rather than absorbing.

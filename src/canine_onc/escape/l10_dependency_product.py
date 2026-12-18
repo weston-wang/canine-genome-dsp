@@ -431,7 +431,12 @@ def the_model_has_no_glutamine_term() -> dict:
 
 
 def l10_audited() -> dict:
-    """The audit's verdict. L10 stays PARTIAL; the reasons are restated correctly."""
+    """The audit's verdict. L10 stayed PARTIAL here; the reasons are restated correctly.
+
+    SUPERSEDED in report 104: L10 is CLOSED. Both findings below survive the closure rather than
+    being answered by it -- the glutamine term is still missing and the one-parameter collapse is
+    still real. The route stopped depending on this model; the model was not fixed.
+    """
     product = closure_requires_one_product()
     conditions = necessary_conditions()
     no_arm = sample_joint_dependency_space(coinhibition_hi=0.0)

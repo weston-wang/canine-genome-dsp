@@ -379,8 +379,9 @@ def what_the_repricing_moves() -> dict:
         "stays_partial_on_rate": ROUTES_THAT_NEED_A_LARGER_RATE,
         "stays_partial_on_model_structure": ("L10",),
         "stays_open": ("L4",),
-        "closed_after": ("L1", "L2", "L3", "L4", "L8", "L9"),  # L3 by 091, L4 by 102, L8 by 103
-        "partial_after": ("L5", "L6", "L7", "L10"),
+        # L3 by 091, L4 by 102, L8 by 103, L5/L7/L10 by 104
+        "closed_after": ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10"),
+        "partial_after": ("L6",),
         "verdict_after": "NOT DURABLE",
         "verdict_changes": False,
         "reading": (

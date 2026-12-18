@@ -55,7 +55,10 @@ So **L5's status is correct and its reasoning is not**: it survives the burden-s
 error only because the error happens to land on a tie, and it would survive a
 corrected burden only because of a guard it is not currently using.
 
-L5 stays PARTIAL. It is not promoted on a 1.7e-18 margin, and the burden inconsistency
+L5 stays PARTIAL. (SUPERSEDED in report 104: L5 is now CLOSED, and this report's OTHER
+correction -- apply MARGIN_GUARD -- was paid there. The burden-scale inconsistency it names
+was NOT paid and survives the closure.) It is not promoted on a 1.7e-18 margin, and the
+burden inconsistency
 is recorded rather than silently resolved, because which quantity "logs to clear"
 should name -- the diagnosis-to-lethal headroom L4 derives, or the absolute burden at
 presentation -- is a modelling question this module raises and does not settle.
@@ -298,7 +301,7 @@ def l5_omits_the_margin_guard() -> dict:
         })
     return {
         "guard": MARGIN_GUARD,
-        "routes_that_apply_it": ("L4", "L8", "L10"),  # L4 added by report 102
+        "routes_that_apply_it": ("L4", "L5", "L7", "L8", "L10"),  # L4 added by report 102
         "route_that_does_not": "L5",
         "l5_test_as_written": "nitrosourea_persister_kill(ratio) >= required_kp_per_day",
         "by_burden": tuple(rows),

@@ -120,12 +120,23 @@ IMPORTED_ESCAPE: dict[str, str] = {
     "where_it_belongs": (
         "L9 for the evasion itself and L7 for the clone that carries it. L9's closure rests on "
         "measured antigen-DEPENDENT anti-CD20 depletion and its own notes say it does not reach "
-        "L4 or L7, so it does not cover a CD20-negative cell that gains CD24. L7 is PARTIAL."
+        "L4 or L7, so it does not cover a CD20-negative cell that gains CD24. L7 WAS PARTIAL "
+        "when this entry was written; report 104 closed it, so this escape no longer has a "
+        "PARTIAL cell to land in. See `net_effect_on_the_verdict`."
     ),
     "net_effect_on_the_verdict": (
-        "none. The triple-negative corner (TP53-null AND CD20-null AND compensating-ligand-"
-        "positive) is already inside L7's PARTIAL, and the program verdict is a conjunction, so "
-        "it fails there whether or not L4 closes."
+        "UNCHANGED in report 102 and WEAKENED in report 104. In 102 the triple-negative corner "
+        "(TP53-null AND CD20-null AND compensating-ligand-positive) sat inside L7's PARTIAL, so "
+        "the conjunction failed there whether or not L4 closed, and the escape was accounted "
+        "for. Report 104 closed L7 against an arm that this escape is specifically the defeat "
+        "of -- a cell that regains a 'don't eat me' signal is not engulfed -- so the corner no "
+        "longer has a non-closed cell to land in. That is a real weakening of the enumeration "
+        "introduced by report 104, not a resolution of the escape. It is recorded here rather "
+        "than absorbed: if a compensating anti-phagocytic ligand is demonstrated on a canine "
+        "cross-resistant, CD20-negative clone, L7 and every other route closed on this arm "
+        "returns to non-closed, and no cell in the present ledger represents that. The program "
+        "verdict is unaffected only because L6 keeps the conjunction failing for an unrelated "
+        "reason."
     ),
     "not_claimed": (
         "no canine measurement of CD24, LILRB1 or PD-L1 as a phagocytic checkpoint exists in "

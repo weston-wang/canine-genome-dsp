@@ -2267,3 +2267,41 @@ limitations of that promotion:
   retention below 0.2928.
 - **The verdict did not move.** L5, L6, L7 and L10 remain PARTIAL and the conjunction still
   fails.
+
+## Report 104 — L5, L7 and L10 closed by an arm orthogonal to nine of the ten routes
+
+- **Nine of ten routes now rest on one mechanism.** The ten-route ledger treats routes as
+  independent cells and takes a boolean AND over them. It has no way to express that nine of
+  those cells share a point of failure, and nothing in `ClosureLedger` detects the correlation.
+  A conjunction over correlated terms overstates its own strength, and a reader who counts closed
+  cells without reading *which arm closed them* will overestimate this result.
+- **One falsifier now moves nine cells.** CD47 immunohistochemistry on an archived canine nodal
+  lymphoma series was L4's falsifier in report 102; it is now the falsifier for L4, L5, L7, L8,
+  L10 and, through them, the shape of the whole lymphoma program.
+- **Each closed route's own parameter is now inert.** The nitrosourea's quiescent:cycling ratio,
+  the subclone's retained backbone sensitivity and the metabolic plasticity are all still
+  unmeasured in dogs. Their sweeps return ROBUSTLY_CLOSED because the parameters stopped being
+  load-bearing, not because they were measured, and `sweep_resolution_audit` can no longer tell
+  the two cases apart. Each cell's `requirement` keeps the ORIGINAL requirement alongside the met
+  one, and `the_route_parameter_stops_mattering` reports the inertness per route.
+- **The enumeration was weakened, and it is recorded in the module that made the import.**
+  Report 102 imported a compensating anti-phagocytic ligand (CD24/Siglec-10, MHC-I/LILRB1, PD-L1)
+  as an escape and routed its triple-negative corner into L7's PARTIAL. Closing L7 leaves that
+  corner with **no non-closed cell to land in**. `l4_phagocytic_closure.IMPORTED_ESCAPE` states
+  this as a weakening rather than absorbing it.
+- **The L5 argument assumes the cell cycle and the "eat-me" signal are independent.** A persister
+  state that suppressed calreticulin exposure as well as dividing slowly would defeat it, and
+  nothing measured here establishes the independence.
+- **Report 091's gap is still open.** No bracket exists for delivered antibody effector function
+  in dogs. The route closed on a different arm; the gap was not filled.
+- **Report 070's burden-scale correction is still owed.** L5 prices against 3.0 logs where L4
+  uses a DERIVED 1.9543-log ceiling. Only the MARGIN_GUARD half of that report's correction was
+  paid.
+- **Report 067's structural defect is still owed.** `growth(m,s)` has no independent glutamine
+  term; as *p* → 0 the metabolic arms remain useless by construction. L10 stopped depending on
+  the model rather than the model being fixed.
+- **All three closures are graded TRANSFERRED.** The arm has never been measured in a dog, and
+  three of the four properties the closures rest on are structural facts about engulfment rather
+  than canine observations.
+- **The verdict did not move.** L6 remains PARTIAL on an anatomical escape the arm cannot answer
+  (`cns_access = 0.002`), and the conjunction still fails.

@@ -75,7 +75,9 @@ L6, L7 and L8 together. Report 093's census found no unpriced modality that supp
 nine it examined, so the gap is now a single well-specified requirement rather than six diffuse
 ones -- which is the most useful form a negative result on this program has taken.
 
-Ledger effect: none. L7 stays PARTIAL; its REASON changes from "the central value is assumed below
+Ledger effect: none. SUPERSEDED in report 104: L7 is now CLOSED, by an arm whose closure does
+not depend on the measured central value this report supplied. L7 stays PARTIAL; its REASON
+changes from "the central value is assumed below
 its requirement" to "the efflux axis is settled by measurement at 2.95x the bar, and the residual
 is antigen loss, shared with four other routes."
 

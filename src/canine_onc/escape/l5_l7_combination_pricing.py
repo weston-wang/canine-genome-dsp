@@ -81,7 +81,9 @@ persister-directed mechanism" (there are two, both better-retained than the pric
 persister-directed mechanism that is also antigen-independent AND chemo-resistance-independent",
 which is the triple state where the route delivers 0.11x the bar.
 
-**L7 stays PARTIAL.** Closure needs every dog to clear, i.e. a stratum of exactly 1.0000. That
+**L7 stays PARTIAL.** (SUPERSEDED in report 104: L7 is now CLOSED, by an arm that is not the
+backbone, so no retained fraction gates it. This report promoted nothing and that is unchanged.)
+Closure needs every dog to clear, i.e. a stratum of exactly 1.0000. That
 holds at ``kappa = 200`` and fails at 20, 5 and 1 -- and ``kappa`` is unmeasured, because the
 route's own citation (PMID 38961691) reports associations rather than a distribution. A stratum
 of 0.9630 is 3.7% of dogs uncovered, which is PARTIAL by ``ClosureStatus``'s definition. The

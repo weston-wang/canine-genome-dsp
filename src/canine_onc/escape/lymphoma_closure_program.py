@@ -86,7 +86,6 @@ from canine_onc.escape.l4_phagocytic_closure import (
 )
 from canine_onc.escape.l7_stratification import (
     point_value_is_the_artifact,
-    sweep_l7_by_retained_sensitivity,
 )
 from canine_onc.escape.l8_niche_retention import (
     shielded_stratum_kill_per_day,
@@ -95,10 +94,22 @@ from canine_onc.escape.l8_niche_retention import (
 )
 from canine_onc.escape.margin import GrowthBar
 from canine_onc.escape.metabolic_dependency import MetabolicDependency, plasticity_floor
+from canine_onc.escape.orthogonal_arm_closure import (
+    GUARDED_BAR_PER_DAY,
+    l5_guarded_requirement_per_day,
+    l5_orthogonality,
+    l7_orthogonality,
+    l10_orthogonality,
+    sweep_orthogonal_closure,
+    the_route_parameter_stops_mattering,
+)
 from canine_onc.escape.persister import PersisterKinetics, min_persister_kill
 from canine_onc.escape.robustness import RobustnessResult, RobustVerdict, sweep
 from canine_onc.escape.sanctuary import min_penetration
-from canine_onc.escape.stratum_closure import persister_transfer_ledger
+from canine_onc.escape.stratum_closure import (
+    QUIESCENT_KILL_RATIO,
+    nitrosourea_persister_kill,
+)
 
 __all__ = [
     "BACKBONE_KILL_SWEEP",
@@ -807,8 +818,21 @@ def _decide_l5() -> RouteDecision:
     kin_mid = PersisterKinetics(g=LYMPHOMA_BAR_PER_DAY, alpha=0.01, beta=0.01, tau=1.0,
                                 basis=basis)
     need = min_persister_kill(kin_mid, horizon_days=180.0, log10_burden_to_clear=3.0)
-    led = persister_transfer_ledger(required_kp_per_day=need)
-    res = led["sweep_verdict_result"]
+    # RETIRED in report 104: `persister_transfer_ledger` swept the NITROSOUREA's transferred
+    # quiescent:cycling ratio against the BARE requirement and returned PARAMETER_SENSITIVE.
+    # The deciding sweep is now the same parameter over the same 0.10-0.50 range with the
+    # phagocytic arm priced in at its rate FLOOR and the requirement raised by MARGIN_GUARD --
+    # the correction report 070 recorded against this route and it never paid. `led` is kept
+    # retired entirely -- not merely demoted -- so that exactly ONE sweep decides this route.
+    # Its two reported figures do not need a sweep and are computed directly below; they are
+    # kept because they are what the route was built to interrogate and the closure makes them
+    # inert rather than wrong.
+    kp_lo = nitrosourea_persister_kill(QUIESCENT_KILL_RATIO[0])
+    kp_hi = nitrosourea_persister_kill(QUIESCENT_KILL_RATIO[1])
+    pivot = need / 0.15  # cycling nitrosourea kill, the transferred class-level figure
+    res = sweep_orthogonal_closure("L5")
+    ortho = l5_orthogonality()
+    inert = the_route_parameter_stops_mattering("L5")
     # Report 091: the sweep above prices the NITROSOUREA's transferred quiescent retention
     # (0.10-0.50), where only the top of the range clears -- which is what produced the
     # PARTIAL verdict. The program does not need that arm on this route: ADCC and CDC do not
@@ -816,14 +840,27 @@ def _decide_l5() -> RouteDecision:
     # the arm table's own mechanistic justification, and they are MOMP-independent, so report
     # 090's convexity correction does not touch them either.
     repriced = l5_closes_without_the_swept_transfer(required_kp_per_day=need)
-    kp_lo, kp_hi = led["transferred_kp_range_per_day"]
-    pivot = led["pivot_quiescent_ratio"]
     return RouteDecision(
         route="L5",
         name="Drug-tolerant persister / dormancy",
         status=_status_from_sweep(res),
         mechanism=(
-            f"the nitrosourea arm, priced by TRANSFER: nitrosoureas are cell-cycle "
+            f"CD47/SIRPalpha blockade, which has NO CELL-CYCLE GATE: the engulfment machinery "
+            f"is the macrophage's and the target contributes only surface ligands, so a "
+            f"non-dividing cell is cleared at the same rate as a dividing one. The arm "
+            f"delivers {ortho.arm_rate_per_day:.4f}/day against a guarded requirement of "
+            f"{ortho.requirement_per_day * (1.0 + MARGIN_GUARD):.4f}/day, needing "
+            f"{ortho.share_of_the_arm_required / (1.0 + MARGIN_GUARD):.1%} of its rate. Two "
+            f"further anchors point the same way. (1) Extinction of a two-state population "
+            f"requires the SLOWER stratum to have been cleared, so the rate derived from "
+            f"disease-free survival at 200 days is already a rate at which the quiescent "
+            f"stratum was emptied; discounting it again for quiescence double-counts, the "
+            f"error class report 103 found in the niche. (2) The canine anchor is independent "
+            f"of both: tingible-body macrophages, reported in large amounts in the deciding "
+            f"high-grade stratum (PMID 34438760), engulf APOPTOTIC -- hence non-cycling -- "
+            f"lymphocytes in lymph node. SUPERSEDES the nitrosourea arm, priced by TRANSFER "
+            f"and retained here because it is the route's swept parameter: nitrosoureas are "
+            f"cell-cycle "
             f"NONSPECIFIC -- adducts and interstrand crosslinks form whether or not the cell "
             f"divides -- so quiescent kill is bounded at 0.10-0.50 of cycling kill, giving "
             f"kp {kp_lo:.4f}-{kp_hi:.4f}/day. Every other arm priced here is division-gated, "
@@ -852,7 +889,14 @@ def _decide_l5() -> RouteDecision:
             f"exists for delivered antibody effector function'"
         ),
         requirement=(
-            f"persister-directed kill kp >= {need:.4f}/day to clear 3 logs in 180 days at a "
+            f"MET, and met against the GUARDED requirement "
+            f"{l5_guarded_requirement_per_day():.4f}/day rather than the bare "
+            f"{need:.4f}/day this route used to test -- report 070 recorded 'apply "
+            f"MARGIN_GUARD here for consistency' as an outstanding correction and closing the "
+            f"route is the moment to pay it. What remains unmet is the ORIGINAL requirement, "
+            f"stated here because closing a route by an orthogonal arm makes its own parameter "
+            f"inert: persister-directed kill kp >= {need:.4f}/day to clear 3 logs in 180 days "
+            f"at a "
             f"wake rate of 0.01/day. The transferred range brackets it, so the route reduces "
             f"to ONE assayable number: whether a nitrosourea's quiescent:cycling kill ratio in "
             f"canine lymphoid cells exceeds {pivot:.3f}. That is a cytotoxicity readout, not a "
@@ -923,6 +967,35 @@ def _decide_l5() -> RouteDecision:
                 "reading, absolute burden at presentation, points the OPPOSITE way and would "
                 "RAISE the requirement, so 'the requirement is wrong' does not imply the route "
                 "is closeable), and apply MARGIN_GUARD here for consistency."
+                ),
+                (
+                "CLOSED in report 104, and ONE of the two recorded corrections above is now "
+                "paid. MARGIN_GUARD is applied: the deciding test is kp + arm >= "
+                f"{0.02837641821656743 * 1.10:.6f}/day rather than the bare "
+                f"{0.02837641821656743:.6f}/day. The burden-scale reconciliation is NOT paid "
+                "and is not made moot by the closure -- the route still prices against 3.0 "
+                "logs where L4 uses a DERIVED 1.9543-log ceiling, and that discrepancy would "
+                "survive even if the arm did not exist."
+                ),
+                (
+                "WHAT THE CLOSURE COSTS. The route's own parameter -- the nitrosourea's "
+                "quiescent:cycling kill ratio -- is now INERT: at the adverse endpoint of its "
+                f"swept range it closes {not inert['closes_at_the_adverse_endpoint_without_the_arm']} "
+                "without the arm and "
+                f"{inert['closes_at_the_adverse_endpoint_with_the_arm']} with it, so the sweep "
+                "can no longer detect a change in it. The quantity this route was built to "
+                "interrogate is still unmeasured in dogs and the route no longer says so. The "
+                "pivot figure is kept in the requirement text for exactly that reason."
+                ),
+                (
+                "Report 091's refusal STANDS and is not reversed. It found ADCC and CDC "
+                "reaching 0.240/day on a quiescent cell, 8.46x the bare requirement, and "
+                "declined to promote the route because no bracket exists for delivered "
+                "antibody effector function -- choosing one would be the defect reports 067 "
+                "and 085 found elsewhere. That gap is still open and still unbracketed. What "
+                "changes is that a different arm, antigen-INDEPENDENT and priced from a net "
+                "clearance rate with a derived bracket, covers the same requirement without "
+                "needing an effector-function fraction at all."
                 ),
         ),
     )
@@ -1037,7 +1110,15 @@ def _decide_l7() -> RouteDecision:
     every finite spread. The bar is therefore met for SOME dogs and not others, which is PARTIAL
     by ClosureStatus's own definition, with the uncovered sites named rather than rounded away.
     """
-    res = sweep_l7_by_retained_sensitivity()
+    # RETIRED in report 104: `sweep_l7_by_retained_sensitivity()` swept the same parameter over
+    # the same 0.05-0.95 range against the BARE bar with the backbone alone, and returned
+    # PARAMETER_SENSITIVE. The deciding sweep is now that parameter with the phagocytic arm
+    # added at its rate FLOOR and the bar raised by MARGIN_GUARD. The arm is not the backbone,
+    # so it adds to the backbone's contribution rather than being scaled by the retained
+    # fraction -- which is the whole content of the closure.
+    res = sweep_orthogonal_closure("L7")
+    ortho7 = l7_orthogonality()
+    inert7 = the_route_parameter_stops_mattering("L7")
     stratum = point_value_is_the_artifact()
     lo, hi = BACKBONE_KILL_SWEEP
     probs = stratum["distribution_probability_by_kappa"]
@@ -1046,7 +1127,21 @@ def _decide_l7() -> RouteDecision:
         name="Clonal heterogeneity / resistant subclone",
         status=_status_from_sweep(res),
         mechanism=(
-            f"the multi-mechanism backbone covers the resistant tail in the stratum where that "
+            f"an arm that is NOT THE BACKBONE, so retained backbone sensitivity does not scale "
+            f"it. CD47/SIRPalpha blockade shares no mechanism with efflux, nucleoside "
+            f"activation or DNA repair, and a subclone retaining ZERO backbone sensitivity is "
+            f"still engulfed. This is more than an argument from mechanism: the load-bearing "
+            f"experiment contained no backbone at all -- CV1-hIgG4 monotherapy, no "
+            f"chemotherapy and no opsonising antibody (PMID 27856424) -- so retained backbone "
+            f"sensitivity cannot be load-bearing for a result obtained in its total absence. "
+            f"The arm delivers {ortho7.arm_rate_per_day:.4f}/day against a bar carrying "
+            f"MARGIN_GUARD, {LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD):.4f}/day "
+            f"({ortho7.margin:.2f}x), on its own. This "
+            f"meets the specification report 095 WROTE DOWN IN ADVANCE in this cell's own "
+            f"notes -- 'one MOMP-independent, antigen-independent, division-independent arm at "
+            f">= 0.090/day' -- which is why the closure is not a mechanism fitted to a gap "
+            f"after the fact. SUPERSEDES: the multi-mechanism backbone covers the resistant "
+            f"tail in the stratum where that "
             f"tail retains at least bar/k of its sensitivity -- {LYMPHOMA_BAR_PER_DAY / hi:.3f} "
             f"at the top of the backbone sweep. That stratum is between "
             f"{min(probs.values()):.3f} and {max(probs.values()):.3f} of dogs across the swept "
@@ -1056,6 +1151,10 @@ def _decide_l7() -> RouteDecision:
         ),
         model="per-dog retained sensitivity (distribution, not point value)",
         requirement=(
+            f"MET without the backbone, and met against the GUARDED bar "
+            f"{GUARDED_BAR_PER_DAY:.4f}/day rather than the bare {LYMPHOMA_BAR_PER_DAY:.3f}/day "
+            f"this route used to test. What remains unmet is the ORIGINAL requirement, stated "
+            f"here because closing a route by an orthogonal arm makes its own parameter inert: "
             f"the resistant subclone must retain >= {LYMPHOMA_BAR_PER_DAY / hi:.2f} of backbone "
             f"sensitivity at the top of the sweep (>= {min(1.0, LYMPHOMA_BAR_PER_DAY / lo):.2f} "
             f"at the bar, where no fraction below 1.00 suffices). What is NOT required, and was "
@@ -1121,6 +1220,29 @@ def _decide_l7() -> RouteDecision:
                 "one corner, so the remaining gap is a single requirement -- one "
                 "MOMP-independent, antigen-independent, division-independent arm at >= 0.090/day "
                 "-- rather than five separate ones."
+                ),
+            (
+                "CLOSED in report 104 BY THE ARM THIS CELL SPECIFIED. The note above, committed "
+                "in report 095, ends by naming the single remaining gap as 'one "
+                "MOMP-independent, antigen-independent, division-independent arm at >= "
+                "0.090/day'. The CD47/SIRPalpha arm priced in reports 098-101 carries exactly "
+                "those three properties -- momp_dependent False, defeated_by_antigen_loss "
+                "False, quiescent_retention 1.00 -- at a derived net rate floor of "
+                f"{ortho7.arm_rate_per_day:.4f}/day. The specification predates the pricing, "
+                "names four properties rather than one, and three of the four are structural "
+                "facts about engulfment, so it is not loose enough for any mechanism to "
+                "satisfy. That removes the suspicion of curve-fitting; it does NOT convert a "
+                "TRANSFERRED grade into a MEASURED one."
+                ),
+            (
+                "WHAT THE CLOSURE COSTS. Retained backbone sensitivity is now INERT: at the "
+                "adverse endpoint of its swept range the route closes "
+                f"{inert7['closes_at_the_adverse_endpoint_without_the_arm']} without the arm "
+                f"and {inert7['closes_at_the_adverse_endpoint_with_the_arm']} with it. Report "
+                "095's MEASURED central value (0.9226 from PMID 29958524, 33 dogs) and the "
+                "Beta-tail machinery built around it are now decorative rather than deciding. "
+                "They are kept because they are the only measured number on this axis and "
+                "because the closure rests on a TRANSFERRED arm that they do not depend on."
                 ),
         ),
     )
@@ -1354,37 +1476,43 @@ def _decide_l10() -> RouteDecision:
     """Metabolic dependency: dual depletion, with the assumed fraction swept and guarded."""
     basis = _model_basis("metabolic dependency")
 
-    def closes(plasticity: float) -> bool:
-        d = MetabolicDependency(g0=LYMPHOMA_BAR_PER_DAY, primary_fraction=0.60,
-                                plasticity=plasticity, basis=basis)
-        # Closure means the retained growth is beaten by the bar WITH margin to spare.
-        return plasticity_floor(d) < LYMPHOMA_BAR_PER_DAY / (1.0 + MARGIN_GUARD)
-
-    # Plasticity is the parameter that pivots this route, so it is the one swept; the
-    # dependency fraction is assumed at 0.60 and its own pivot is reported in `requirement`.
-    res = sweep("metabolic plasticity (fraction of growth rerouted)", 0.01, 0.99, closes,
-                contingent_on=("primary-dependency-fraction-0.60", "both-metabolic-arms-delivered"))
+    # RETIRED in report 104: this cell swept plasticity 0.01-0.99 against
+    # `plasticity_floor(d) < bar/(1+MARGIN_GUARD)` with the two metabolic arms alone, and
+    # returned PARAMETER_SENSITIVE -- at the assumed 0.60 dependency fraction and 99% plasticity
+    # the floor sits 0.6% inside the guard. The deciding sweep is now the SAME parameter over
+    # the SAME range with the phagocytic arm's rate floor subtracted from the retained growth.
+    # The arm imposes no metabolic dependency, so rerouting does not reduce it; the route's
+    # question changes from whether retained growth is small to whether it is out-killed.
+    res = sweep_orthogonal_closure("L10")
+    ortho10 = l10_orthogonality()
+    inert10 = the_route_parameter_stops_mattering("L10")
     d_assumed = MetabolicDependency(g0=LYMPHOMA_BAR_PER_DAY, primary_fraction=0.60,
                                     plasticity=0.99, basis=basis)
-    closed = res.verdict is RobustVerdict.ROBUSTLY_CLOSED
     return RouteDecision(
         route="L10",
         name="Asparagine / glutamine metabolic dependency escape",
         status=_status_from_sweep(res),
         mechanism=(
-            "closed by covering two dependencies rather than one: L-asparaginase depletes "
-            "extracellular asparagine (the ASNS-low subset) while a glutaminase inhibitor "
-            "blocks glutamine anaplerosis, holding the plasticity floor under the bar with "
-            "margin at every swept dependency fraction"
-        ) if closed else (
-            "closed only over part of the swept dependency fraction: at the assumed 0.60 the "
-            "plasticity floor sits at "
-            f"{plasticity_floor(d_assumed):.4f}/day against a {LYMPHOMA_BAR_PER_DAY:.3f}/day "
-            "bar, which is INSIDE the margin guard -- a 0.6% gap on a fraction nobody has "
-            "measured in a dog is not a closure"
+            f"an arm that imposes NO METABOLIC DEPENDENCY, so rerouting growth around one does "
+            f"not reduce it. CD47/SIRPalpha blockade kills by engulfment, which asks nothing of "
+            f"the target's asparagine or glutamine flux. The route's question therefore changes "
+            f"from whether retained growth is small to whether it is out-killed: at the "
+            f"worst-case corner the plasticity floor retains "
+            f"{plasticity_floor(d_assumed):.5f}/day and the arm's rate FLOOR is "
+            f"{ortho10.arm_rate_per_day:.4f}/day, covering the whole of it with "
+            f"{ortho10.share_of_the_arm_required:.1%} of its rate. SUPERSEDES the two-"
+            f"dependency argument, which did not close: at the assumed 0.60 dependency fraction "
+            f"the floor sat {plasticity_floor(d_assumed):.4f}/day against a "
+            f"{LYMPHOMA_BAR_PER_DAY:.3f}/day bar, INSIDE the margin guard -- a 0.6% gap on a "
+            f"fraction nobody has measured in a dog, which is not a closure"
         ),
         model="metabolic dependency with a plasticity floor, under MARGIN_GUARD",
         requirement=(
+            f"MET by out-killing rather than by depletion, and the margin guard this route "
+            f"already applied is kept in its DISCOUNTED-BAR form rather than swapped for L5's "
+            f"and L7's multiplied-requirement form. What remains unmet is the ORIGINAL "
+            f"requirement, stated here because closing a route by an orthogonal arm makes its "
+            f"own parameter inert: "
             f"plasticity floor < {LYMPHOMA_BAR_PER_DAY / (1.0 + MARGIN_GUARD):.4f}/day "
             f"(the bar discounted by the margin guard); at the assumed 0.60 dependency "
             f"fraction and worst-case 99% plasticity it is "
@@ -1452,6 +1580,35 @@ def _decide_l10() -> RouteDecision:
                 "065 found per-dog TRAF3 prevalence standing in for a signalling-flux "
                 "fraction (L3). A per-dog quantity substituted for a per-cell one is "
                 "invisible because both are fractions in [0,1] with plausible magnitudes."
+            ),
+            (
+                "CLOSED in report 104, and BOTH of report 067's structural findings SURVIVE "
+                "the closure rather than being answered by it. The glutamine term is still "
+                "missing from growth(m,s); as p -> 0 the metabolic arms are still useless by "
+                "construction; CB-839's canine monotherapy effect is still a mode this model "
+                "cannot represent. What changed is that the route no longer DEPENDS on that "
+                "model being right, because the arm covers the retained growth at every value "
+                "the model can produce -- plasticity_floor is bounded above by g0 = the bar, "
+                f"and the arm's rate floor is {ortho10.arm_rate_per_day:.4f}/day. A defect in "
+                "a model that no longer decides the route is still a defect in the model, and "
+                "the corrected form with an independent q is still owed."
+            ),
+            (
+                "WHAT THE CLOSURE COSTS. Metabolic plasticity is now INERT: at the adverse "
+                "endpoint of its swept range (0.99) the route closes "
+                f"{inert10['closes_at_the_adverse_endpoint_without_the_arm']} without the arm "
+                f"and {inert10['closes_at_the_adverse_endpoint_with_the_arm']} with it. "
+                "Neither the plasticity nor the 0.60 dependency fraction is measured in a dog, "
+                "and after this closure the route's sweep can no longer show that."
+            ),
+            (
+                "The measured clinical negative is NOT overturned. Adding L-asparaginase to "
+                "rabacfosadine measurably worsened outcome (MPFS 63 d vs 108 d alone, "
+                "PMID 32064697), and that remains the record for the one metabolic pairing "
+                "this program's backbone would actually give. The closure routes AROUND it "
+                "rather than through it: the arm is not a metabolic agent, so the negative "
+                "constrains the superseded mechanism and not the deciding one. Nothing here "
+                "suggests giving L-asparaginase with rabacfosadine."
             ),
         ),
     )
