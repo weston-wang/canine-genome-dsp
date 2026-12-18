@@ -7998,3 +7998,67 @@ def test_flux_rates_reject_a_birth_rate_below_the_bar() -> None:
         FluxRates(mu_antigen=0.0)
     with pytest.raises(ValueError):
         FluxRates(adherence_on_per_day=-1.0)
+
+
+# ---------------------------------------------------------------------------
+# Report 077: what the escape-suppression feedback buys
+# ---------------------------------------------------------------------------
+
+
+def test_the_flux_feedback_relaxes_the_requirement_but_only_modestly() -> None:
+    from canine_onc.escape.combination_closure_search import CONJUNCTION_CLOSING_RATE_PER_DAY
+    from canine_onc.escape.escape_flux import (
+        FLUX_CLOSING_RATE_PER_DAY,
+        what_the_flux_feedback_buys,
+    )
+
+    d = what_the_flux_feedback_buys()
+    # Killing suppresses escape, so the flux model needs a weaker arm than the static
+    # corner audit -- but the feedback is worth 12.5%, not an order of magnitude.
+    assert FLUX_CLOSING_RATE_PER_DAY < CONJUNCTION_CLOSING_RATE_PER_DAY
+    assert 0.85 < d["ratio"] < 0.90
+    assert 12.0 < d["relaxation_percent"] < 13.0
+    # The per-infusion loss budget roughly doubles, which is the practically useful part.
+    assert 2.0 < d["loss_budget_multiple"] < 2.3
+    assert d["flux_loss_budget_percent"] == pytest.approx(2.19, abs=0.01)
+
+
+def test_the_seven_day_schedule_is_still_mandatory_under_flux() -> None:
+    from canine_onc.escape.escape_flux import (
+        FLUX_CLOSING_RATE_PER_DAY,
+        what_the_flux_feedback_buys,
+    )
+
+    d = what_the_flux_feedback_buys()
+    # The relaxation is not enough to admit a longer interval: 10 days caps at
+    # 0.094062/day, which is below the flux requirement, so it stays unreachable.
+    assert d["only_seven_days_reaches_it"]
+    assert d["ceiling_at_perfect_retention_by_interval"][10.0] < FLUX_CLOSING_RATE_PER_DAY
+    assert d["ceiling_at_perfect_retention_by_interval"][7.0] > FLUX_CLOSING_RATE_PER_DAY
+    assert "No route status changes" in d["what_it_does_not_change"]
+
+
+def test_the_flux_pivot_is_the_resolution_checked_value() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        EXTENDED_ARM_TABLE,
+        nk_arm_at_persistence,
+    )
+    from canine_onc.escape.escape_flux import (
+        FLUX_CLOSING_RATE_PER_DAY,
+        sweep_flux_closure,
+        what_the_flux_feedback_buys,
+    )
+
+    # A 400-draw bisection put the pivot at 0.094020/day, 7.9% low. Pin that the stored
+    # constant is the 20,000-draw value and that the low estimate is on the record.
+    assert FLUX_CLOSING_RATE_PER_DAY == pytest.approx(0.101484, abs=1e-6)
+    assert "0.094020" in what_the_flux_feedback_buys()["the_four_hundred_draw_error"]
+    assert FLUX_CLOSING_RATE_PER_DAY / 0.094020 == pytest.approx(1.079, abs=0.002)
+    # Comfortably above the pivot the sweep is unanimous at a tractable draw count.
+    above = nk_arm_at_persistence(
+        sustained_kill_per_day=0.141, cns_access=1.0, adherent_retention=0.80
+    )
+    assert (
+        sweep_flux_closure(EXTENDED_ARM_TABLE + (above,), draws=300, seed=11)["verdict"]
+        == "ROBUSTLY_CLOSED"
+    )

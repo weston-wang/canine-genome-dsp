@@ -60,6 +60,8 @@ from canine_onc.escape.program_simulation import TRAITS, Arm, state_kill_per_day
 __all__ = [
     "ADHERENCE_OFF_SWEEP_PER_DAY",
     "ADHERENCE_ON_SWEEP_PER_DAY",
+    "FLUX_CLOSING_RATE_PER_DAY",
+    "FLUX_REQUIRED_PER_CYCLE_RETENTION",
     "FLUX_SWEEP_RANGES",
     "GROSS_BIRTH_SWEEP_PER_DAY",
     "MU_ANTIGEN_SWEEP",
@@ -74,6 +76,7 @@ __all__ = [
     "simulate_with_flux",
     "sweep_flux_closure",
     "the_flux_model_does_not_change_the_verdict",
+    "what_the_flux_feedback_buys",
 ]
 
 #: Gross per-day birth rate of cycling cells. The bar (0.090/day) is NET of death, so the
@@ -487,5 +490,72 @@ def the_flux_model_does_not_change_the_verdict(arms: tuple[Arm, ...]) -> dict:
             "a changed verdict. The gating quantity is still the NK arm's sustained rate, "
             "which report 074 showed requires a 7-day schedule and per-cycle retention of "
             "at least 0.9899. No route status changes."
+        ),
+    }
+
+
+#: The added antigen- AND resistance-independent arm rate at which the flux model closes
+#: unanimously over all twelve swept quantities. Verified at 20,000 draws; a 400-draw
+#: bisection gave 0.094020/day, 7.9% low, which is the rule-of-three failure reports
+#: 072-074 kept finding, caught here in this module's own first estimate.
+FLUX_CLOSING_RATE_PER_DAY: float = 0.101484
+
+#: Per-cycle retention the measured canine effector needs on a 7-day schedule to reach
+#: ``FLUX_CLOSING_RATE_PER_DAY``. Report 074's static figure was 0.989899; the flux
+#: feedback roughly doubles the loss budget, from 1.01% to 2.19% per infusion.
+FLUX_REQUIRED_PER_CYCLE_RETENTION: float = 0.978141
+
+
+def what_the_flux_feedback_buys() -> dict:
+    """How much the escape-suppression feedback relaxes the closure requirement.
+
+    Because mutants are made at divisions, a program that clears faster generates fewer
+    escapees, so the flux model should need a slightly weaker arm than the static corner
+    audit. It does -- but only by 12.5%, and the 7-day schedule stays mandatory.
+    """
+    from canine_onc.escape.combination_closure_search import (
+        CONJUNCTION_CLOSING_RATE_PER_DAY,
+        REQUIRED_PER_CYCLE_RETENTION,
+        sustained_effector_rate,
+    )
+
+    ceilings = {
+        interval: sustained_effector_rate(
+            kill_fraction=0.6150,
+            assay_days=1.0,
+            persistence_days=1.0,
+            dosing_interval_days=interval,
+            per_cycle_retention=1.0,
+        )
+        for interval in (7.0, 10.0, 14.0, 21.0)
+    }
+    reachable = {k: v > FLUX_CLOSING_RATE_PER_DAY for k, v in ceilings.items()}
+    return {
+        "static_requirement_per_day": CONJUNCTION_CLOSING_RATE_PER_DAY,
+        "flux_requirement_per_day": FLUX_CLOSING_RATE_PER_DAY,
+        "ratio": FLUX_CLOSING_RATE_PER_DAY / CONJUNCTION_CLOSING_RATE_PER_DAY,
+        "relaxation_percent": 100.0
+        * (1.0 - FLUX_CLOSING_RATE_PER_DAY / CONJUNCTION_CLOSING_RATE_PER_DAY),
+        "static_required_retention": REQUIRED_PER_CYCLE_RETENTION,
+        "flux_required_retention": FLUX_REQUIRED_PER_CYCLE_RETENTION,
+        "static_loss_budget_percent": 100.0 * (1.0 - REQUIRED_PER_CYCLE_RETENTION),
+        "flux_loss_budget_percent": 100.0 * (1.0 - FLUX_REQUIRED_PER_CYCLE_RETENTION),
+        "loss_budget_multiple": (1.0 - FLUX_REQUIRED_PER_CYCLE_RETENTION)
+        / (1.0 - REQUIRED_PER_CYCLE_RETENTION),
+        "ceiling_at_perfect_retention_by_interval": ceilings,
+        "interval_still_a_necessary_condition": reachable,
+        "only_seven_days_reaches_it": [k for k, v in reachable.items() if v] == [7.0],
+        "the_four_hundred_draw_error": (
+            "a 400-draw bisection put the flux pivot at 0.094020/day, 7.9% below the "
+            "20,000-draw value. The rule of three at 400 draws bounds the failure rate "
+            "only at 0.0075, and the true cell fails about 1 draw in 400-2000, so the "
+            "small bisection returned a confident wrong answer. This is the same defect "
+            "reports 072-074 found three times, caught here in this module's own estimate."
+        ),
+        "what_it_does_not_change": (
+            "the verdict. The requirement falls 12.5% and the per-infusion loss budget "
+            "roughly doubles, from 1.01% to 2.19%, but a 7-day schedule is still the only "
+            "one that reaches the requirement at any retention, and canine repeat-infusion "
+            "retention is still unreported. No route status changes."
         ),
     }

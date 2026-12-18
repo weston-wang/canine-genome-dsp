@@ -1800,3 +1800,23 @@ per-cycle retention ≥ 0.9899, which no canine study reports.
 Self-caught: the first draft started the tumour wild-type, dropping the measured 3%
 cross-resistant tail, and would have manufactured a closure (0.043 cells against the static
 model's 182.3). Initial conditions now match `program_simulation`'s seeding.
+
+### Report 077 — what the escape-suppression feedback buys
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+| quantity | static (073/074) | flux (077) |
+|---|---|---|
+| closure requirement | 0.115967/day | **0.101484/day** (87.5%, −12.5%) |
+| required per-cycle retention, 7-day schedule | 0.989899 | **0.978141** |
+| permitted loss per infusion | 1.01% | **2.19%** (×2.16) |
+| intervals that reach the requirement | 7 d only | 7 d only |
+
+Verified at 20,000 draws per bisection probe. A **400-draw bisection gave 0.094020/day,
+7.9% low** — the same rule-of-three defect reports 072–074 found three times, here in this
+module's own first estimate. The error mattered: a 10-day schedule caps at 0.094062/day,
+agreeing with the bad pivot to four figures, so acting on it would have concluded that
+10-day dosing works. It does not.
+
+The gating quantity is unchanged — canine NK repeat-infusion retention, unreported — but
+its threshold is now about twice as easy to hit.

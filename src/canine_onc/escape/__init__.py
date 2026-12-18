@@ -291,6 +291,8 @@ from canine_onc.escape.efflux_kinetics import (
 from canine_onc.escape.escape_flux import (
     ADHERENCE_OFF_SWEEP_PER_DAY,
     ADHERENCE_ON_SWEEP_PER_DAY,
+    FLUX_CLOSING_RATE_PER_DAY,
+    FLUX_REQUIRED_PER_CYCLE_RETENTION,
     FLUX_SWEEP_RANGES,
     GROSS_BIRTH_SWEEP_PER_DAY,
     MU_ANTIGEN_SWEEP,
@@ -305,6 +307,7 @@ from canine_onc.escape.escape_flux import (
     simulate_with_flux,
     sweep_flux_closure,
     the_flux_model_does_not_change_the_verdict,
+    what_the_flux_feedback_buys,
 )
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
 from canine_onc.escape.glucocorticoid_p53_independence import (
@@ -1395,6 +1398,8 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "why_this_is_not_a_route_closure",
     "ADHERENCE_OFF_SWEEP_PER_DAY",
     "ADHERENCE_ON_SWEEP_PER_DAY",
+    "FLUX_CLOSING_RATE_PER_DAY",
+    "FLUX_REQUIRED_PER_CYCLE_RETENTION",
     "FLUX_SWEEP_RANGES",
     "GROSS_BIRTH_SWEEP_PER_DAY",
     "MU_ANTIGEN_SWEEP",
@@ -1409,4 +1414,5 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "simulate_with_flux",
     "sweep_flux_closure",
     "the_flux_model_does_not_change_the_verdict",
+    "what_the_flux_feedback_buys",
 ]

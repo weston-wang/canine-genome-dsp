@@ -1298,3 +1298,27 @@ escapee supply is `mu` times the integrated division count.
   labelling index has not been converted to a birth rate in this repository. The division
   accumulator counts divisions in cycling states only. Bliss independence across arms is
   inherited from `state_kill_per_day`.
+
+## Report 077 — the flux feedback relaxes the requirement by 12.5%, not more
+
+The escape-suppression feedback in `escape_flux` (mutants are made at divisions, so faster
+clearance generates fewer escapees) lowers the closure requirement from the static
+0.115967/day to **0.101484/day**, verified at 20,000 draws per bisection probe.
+
+- **A 400-draw bisection got this wrong by 7.9%**, returning 0.094020/day, which at 20,000
+  draws closes in only 0.998800 of draws. The rule of three at 400 draws bounds the failure
+  rate at 0.0075 and the cell fails about 1 in 400–2,000. This is the same defect reports
+  072–074 found three times, and it appeared in this module's own first estimate.
+- **The coincidence is dangerous.** A 10-day schedule caps at 0.094062/day, which agrees
+  with the unverified pivot to four figures. Had that estimate stood, the conclusion would
+  have been that 10-day dosing just works. It does not — the verified requirement puts it
+  0.0074/day short.
+- **What it buys:** the per-cycle retention requirement on a 7-day schedule falls from
+  0.989899 to 0.978141, so the permitted loss per infusion roughly doubles (1.01% → 2.19%,
+  ×2.16). That is the practically useful consequence.
+- **What it does not buy:** a longer interval. Weekly dosing remains a necessary condition,
+  and canine repeat-infusion retention remains unreported, so no route status changes.
+- **The pivot is specific** to this arm table and the NK trait profile (`cns_access` 1.0,
+  `adherent_retention` 0.80); a weaker profile needs a proportionally higher nominal rate
+  by report 072's delivered-rate invariance. Retention figures assume report 074's geometric
+  attenuation model.
