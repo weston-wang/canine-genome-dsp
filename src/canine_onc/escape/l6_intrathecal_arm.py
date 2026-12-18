@@ -456,11 +456,18 @@ def cns_nadir_cells(
     b = -(systemic_kill_per_day - LYMPHOMA_BAR_PER_DAY)
     best = compartment_cells
     steps = int(horizon_days / step_days)
+    # b - a = k_cns - k_sys vanishes when an arm's CNS access is 1.0, so the two exponentials
+    # coincide and the particular solution degenerates to t*exp(a t). Taking the limit rather
+    # than dividing by zero: lim (exp(bt) - exp(at))/(b - a) = t*exp(at) as b -> a.
+    degenerate = abs(b - a) < 1e-12
     for i in range(steps + 1):
         t = i * step_days
-        c = compartment_cells * math.exp(a * t) + seeding_rate_per_day * systemic_cells * (
-            math.exp(b * t) - math.exp(a * t)
-        ) / (b - a)
+        if degenerate:
+            c = (compartment_cells + seeding_rate_per_day * systemic_cells * t) * math.exp(a * t)
+        else:
+            c = compartment_cells * math.exp(a * t) + seeding_rate_per_day * systemic_cells * (
+                math.exp(b * t) - math.exp(a * t)
+            ) / (b - a)
         best = min(best, c)
     return best
 

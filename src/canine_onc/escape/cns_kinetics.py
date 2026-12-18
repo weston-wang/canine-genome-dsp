@@ -79,7 +79,21 @@ _BAR = 0.090
 """The canine lymphoma growth bar, as every other lymphoma module here prices it."""
 
 BACKBONE_KILL_SWEEP: tuple[float, float] = (0.090, 0.270)
-"""The designed program's systemic-kill sweep, carried so L6's requirement stays tied to it."""
+"""Systemic-kill sweep for the routes that price one agent: the bar to the best SINGLE agent.
+
+**Mislabelling corrected in report 108.** This string used to read "the designed program's
+systemic-kill sweep", which it is not and never was. Its top, 0.270/day, is verdinexor alone --
+the best single agent in ``program_simulation.ARM_TABLE`` -- while the same table's seven arms sum
+to 0.635/day at ``momp_retention = 0.50`` and 1.030/day at 1.00. Report 084 found the gap and
+named it correctly ("BACKBONE_KILL_SWEEP tops at the best single agent"); the docstring was never
+brought into line, so a reader taking it at its word would believe four routes are decided against
+the whole program when they are decided against one agent. The VALUES are right for what they
+are; only the description was wrong. Reports 084 and 108 inventory which routes this affects.
+
+Also note this constant is DEFINED THREE TIMES with identical values -- here, in
+``l6_measured_population`` and in ``lymphoma_closure_program``. Consolidating it touches many
+modules and is recorded in LIMITATIONS.md rather than done in passing.
+"""
 
 BRAIN_EQUILIBRATION_MINUTES: tuple[float, float] = (1.0, 60.0)
 """``tau_eq = V_b / PS``, the brain equilibration time constant. Swept; ASSUMED.

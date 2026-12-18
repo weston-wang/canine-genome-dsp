@@ -2397,3 +2397,31 @@ limitations of that promotion:
   any magnitude was not a requirement. **L6 is not an independent route**: its closure is
   conditioned on the systemic program's depth, and the ten-cell ledger cannot express a conditional
   cell. Recorded, not resolved.
+
+## Report 108 — L6 deliverability (`canine_onc.escape.l6_deliverability`)
+
+- **No single arm in `program_simulation.ARM_TABLE` closes L6** — zero of seven. Only the tandem
+  CD19/CD20 effector holds the compartment above the bar at all. The structural reason is that the
+  high-access arms are the low-rate arms.
+- The requirement is **one arm at access-weighted CNS kill ≥ ~0.147/day and systemic kill ≥
+  0.157/day**. The nearest arm is 11% short — and that 11% is **not** a rounding error: its nadir is
+  554 cells against a one-cell criterion, 2.74 logs short.
+- **The arm nearest to closing L6 is the one with an unjustified flag.** Report 086 recorded that
+  the tandem effector's `momp_dependent=False` carries no justification comment; it is now
+  load-bearing for the only non-closed route. That gap is not paid here.
+- Arm rates and CNS accesses carry **ARM_TABLE's own provenance, which is not uniformly
+  canine-measured**. `φ` is that table's model and is not measured arm by arm.
+- The **procedural alternative** costs 13–103 intrathecal doses, i.e. **0.11–0.92 expected
+  complications per dog** at the measured 1-in-112 rate, with one herniation death among the six
+  reported canine CNS cases.
+- The **summation alternative** is contradicted by PMID 32064697 (L-asparaginase + rabacfosadine,
+  MPFS 63 d vs 108 d alone) — measured canine antagonism where the model assumes additivity. One
+  antagonistic pairing is thin evidence for a general ban and is currently doing a lot of work; that
+  is stated rather than relied on silently.
+- `BACKBONE_KILL_SWEEP` was **mislabelled** as "the designed program's systemic-kill sweep" when its
+  top is the best single agent. Corrected. It is also **defined three times** with identical values
+  (`cns_kinetics`, `l6_measured_population`, `lymphoma_closure_program`); consolidation touches many
+  modules and is **not done**.
+- A **degenerate case was live in report 107's `cns_nadir_cells`**: `k_cns − k_sys` vanishes at
+  access 1.0 — the very arm this report turns on — and the closed form divided by zero. Fixed by
+  taking the limit; continuity verified by test.

@@ -11,6 +11,7 @@ from __future__ import annotations
 import inspect
 import itertools
 import math
+import pathlib
 
 import pytest
 
@@ -12478,3 +12479,161 @@ def test_the_package_had_no_ongoing_compartment_exchange_before_report_107() -> 
     assert "ONCE at t=0" in finding["no_module_modelled_this"]
     assert "l8_shielded_compartment" in finding["credit"]
     assert l6_intrathecal_arm.CNS_SEEDING_FRACTION_AT_T0 == 1e-4
+
+
+# ---------------------------------------------------------------------------
+# report 108 -- the reconciliation, and L6's requirement as one number on one arm
+# ---------------------------------------------------------------------------
+
+
+def test_the_backbone_sweep_was_never_the_program() -> None:
+    """Report 107 left this to settle. It was a mislabelling, not a disagreement."""
+    from canine_onc.escape import cns_kinetics, l6_deliverability
+    from canine_onc.escape.program_simulation import ARM_TABLE, TRAITS, state_kill_per_day
+
+    assert cns_kinetics.BACKBONE_KILL_SWEEP == (0.090, 0.270)
+    # The top is the best SINGLE agent, exactly.
+    assert max(a.kill_per_day for a in ARM_TABLE) == pytest.approx(0.270)
+    # The table's sum is far above it, which is the figure the flux model reports.
+    wt = {t: False for t in TRAITS}
+    summed = state_kill_per_day(ARM_TABLE, wt, in_cns=False, momp_retention=0.50)
+    assert summed == pytest.approx(0.635, abs=1e-6)
+    assert summed / cns_kinetics.BACKBONE_KILL_SWEEP[1] > 2.3
+    # And the docstring now says so rather than claiming to be the program.
+    src = pathlib.Path(cns_kinetics.__file__).read_text()
+    assert "Mislabelling corrected in report 108" in src
+    assert "the designed program's systemic-kill sweep" not in src.split("Mislabelling")[0]
+    assert "best single agent" in l6_deliverability.THE_SWEEP_WAS_NEVER_THE_PROGRAM
+    assert "only one label on the wrong quantity" in (
+        l6_deliverability.THE_SWEEP_WAS_NEVER_THE_PROGRAM
+    )
+
+
+def test_no_single_arm_closes_l6_and_the_reason_is_structural() -> None:
+    from canine_onc.escape import l6_deliverability
+
+    finding = l6_deliverability.no_single_arm_closes_l6()
+    assert finding["n_arms"] == 7
+    assert finding["arms_that_close"] == ()
+    # Exactly one arm even holds the compartment above the bar, and it is the full-access one.
+    assert finding["arms_that_hold_the_compartment_at_all"] == ("tandem CD19/CD20 effector",)
+    assert "the high-access arms are the low-rate arms" in finding["finding"]
+    # The nitrosourea sits exactly AT the bar -- static, not declining. That is why > not >=.
+    nitro = finding["per_arm"]["nitrosourea"]
+    assert nitro["cns_kill_per_day"] == pytest.approx(0.090)
+    assert nitro["holds_the_compartment"] is False
+
+
+def test_l6s_requirement_is_one_number_on_one_named_arm() -> None:
+    from canine_onc.escape import l6_deliverability
+
+    req = l6_deliverability.the_requirement_is_one_number_on_one_arm()
+    assert req["the_nearest_arm"] == "tandem CD19/CD20 effector"
+    assert req["its_priced_rate_per_day"] == pytest.approx(0.1410)
+    assert req["the_rate_it_would_need_per_day"] == pytest.approx(0.1568, abs=1e-3)
+    assert req["the_shortfall_as_percent"] == pytest.approx(11.2, abs=0.3)
+    # Higher access needs a lower systemic rate; the trade-off is monotone.
+    rows = req["per_access_level"]
+    k40 = rows["access 0.40"]["required_systemic_kill_per_day"]
+    k60 = rows["access 0.60"]["required_systemic_kill_per_day"]
+    k100 = rows["access 1.00"]["required_systemic_kill_per_day"]
+    assert k40 > k60 > k100
+    # But the implied CNS kill is nearly constant -- it is the compartment that sets the need.
+    cns = [rows[k]["implied_cns_kill_per_day"] for k in rows]
+    assert max(cns) / min(cns) < 1.1
+
+
+def test_the_eleven_percent_shortfall_is_not_waved_through() -> None:
+    from canine_onc.escape import l6_deliverability
+
+    why = l6_deliverability.the_requirement_is_one_number_on_one_arm()[
+        "why_11_percent_is_not_a_rounding_error"
+    ]
+    assert "momp_dependent=False flag carries NO justification comment" in why
+    assert "WORST swept seeding rate" in why
+    assert "554 cells against a one-cell criterion" in why
+    # And the nadir really is two and a half logs short, not a hair.
+    tandem = next(v for v in l6_deliverability.arm_by_arm() if "tandem" in v.name)
+    assert tandem.closes is False
+    assert tandem.logs_short == pytest.approx(2.74, abs=0.05)
+    assert tandem.holds_the_compartment is True
+
+
+def test_the_procedural_alternative_is_priced_at_the_measured_complication_rate() -> None:
+    from canine_onc.escape import l6_deliverability
+
+    with_verdinexor = l6_deliverability.intrathecal_procedures_required(0.270)
+    rows = with_verdinexor["per_seeding_rate"]
+    assert rows["sigma=1e-08"]["intrathecal_doses"] == pytest.approx(12.8, abs=0.2)
+    assert rows["sigma=1e-02"]["intrathecal_doses"] == pytest.approx(34.7, abs=0.2)
+    assert rows["sigma=1e-02"]["expected_complications"] == pytest.approx(0.31, abs=0.01)
+    # A weaker systemic arm means a longer hold and more procedures, approaching one complication.
+    with_nitro = l6_deliverability.intrathecal_procedures_required(0.150)
+    worst = with_nitro["per_seeding_rate"]["sigma=1e-02"]
+    assert worst["intrathecal_doses"] > 100.0
+    assert worst["expected_complications"] > 0.9
+    assert "tentorial herniation" in with_verdinexor["and_one_death"]
+
+
+def test_the_summation_branch_is_contradicted_by_the_one_canine_measurement() -> None:
+    from canine_onc.escape import l6_deliverability
+
+    ant = l6_deliverability.MEASURED_CANINE_ANTAGONISM
+    assert ant["pmid"] == "32064697"
+    assert ant["combination_mpfs_days"] < ant["single_agent_mpfs_days"]
+    assert "WORSE than the single agent" in str(ant["direction"])
+    moved = l6_deliverability.what_the_deliverability_analysis_moves()
+    by_sum = moved["by_summation"]
+    assert by_sum["would_hold_the_compartment"] is True
+    assert by_sum["but"] is ant
+
+
+def test_the_single_arm_sweep_range_is_set_by_the_arm_table() -> None:
+    from canine_onc.escape import l6_deliverability
+    from canine_onc.escape.program_simulation import ARM_TABLE
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = l6_deliverability.sweep_single_arm_rate()
+    assert res.lo == pytest.approx(min(a.kill_per_day for a in ARM_TABLE))
+    assert res.hi == pytest.approx(max(a.kill_per_day for a in ARM_TABLE))
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert any("not a range chosen here" in c for c in res.contingent_on)
+
+
+def test_report_108_changed_no_route_status() -> None:
+    from canine_onc.escape import l6_deliverability, lymphoma_closure_program
+
+    summary = lymphoma_closure_program.program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    moved = l6_deliverability.what_the_deliverability_analysis_moves()
+    assert moved["routes_promoted"] == ()
+    assert moved["routes_demoted"] == ()
+    assert "L6 stays PARTIAL" in moved["verdict"]
+
+
+def test_the_degenerate_compartment_case_takes_the_limit() -> None:
+    """k_cns == k_sys when an arm's access is 1.0; the closed form divides by zero there."""
+    from canine_onc.escape import l6_intrathecal_arm
+
+    at_equal = l6_intrathecal_arm.cns_nadir_cells(
+        1e-2, compartment_kill_per_day=0.141, systemic_kill_per_day=0.141
+    )
+    assert math.isfinite(at_equal)
+    assert at_equal == pytest.approx(552.7, rel=0.02)
+    # Continuity: approaching equality from either side agrees with the limit.
+    near = l6_intrathecal_arm.cns_nadir_cells(
+        1e-2, compartment_kill_per_day=0.1410001, systemic_kill_per_day=0.141
+    )
+    assert near == pytest.approx(at_equal, rel=1e-3)
+
+
+def test_the_deliverability_claim_declares_the_arm_tables_provenance() -> None:
+    from canine_onc.escape import l6_deliverability
+
+    claim = l6_deliverability.deliverability_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert "not uniformly canine-measured" in claim.provenance.note
+    assert "no justification comment" in claim.provenance.note
+    assert len(claim.provenance.stipulated_inputs) == 4

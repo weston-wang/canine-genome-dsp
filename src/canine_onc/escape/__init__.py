@@ -645,6 +645,20 @@ from canine_onc.escape.l6_combination_pivot import (
     the_barrier_is_settled_the_evidence_is_not,
     the_two_modules_disagree_about_one_quantity,
 )
+from canine_onc.escape.l6_deliverability import (
+    ITC_SPACING_DAYS,
+    MEASURED_CANINE_ANTAGONISM,
+    THE_SWEEP_WAS_NEVER_THE_PROGRAM,
+    ArmCompartmentVerdict,
+    arm_by_arm,
+    deliverability_claim,
+    intrathecal_procedures_required,
+    no_single_arm_closes_l6,
+    required_single_arm_rate,
+    sweep_single_arm_rate,
+    the_requirement_is_one_number_on_one_arm,
+    what_the_deliverability_analysis_moves,
+)
 from canine_onc.escape.l6_intrathecal_arm import (
     A_LARGE_RATE_BUYS_A_FLOOR_NOT_A_DECLINE,
     CANINE_ITC_COMPLICATIONS,
@@ -2356,4 +2370,17 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sweep_backbone_rate",
     "the_seeding_rate_barely_matters",
     "threshold_systemic_rate",
+    # report 108 -- l6_deliverability
+    "ITC_SPACING_DAYS",
+    "MEASURED_CANINE_ANTAGONISM",
+    "THE_SWEEP_WAS_NEVER_THE_PROGRAM",
+    "ArmCompartmentVerdict",
+    "arm_by_arm",
+    "deliverability_claim",
+    "intrathecal_procedures_required",
+    "no_single_arm_closes_l6",
+    "required_single_arm_rate",
+    "sweep_single_arm_rate",
+    "the_requirement_is_one_number_on_one_arm",
+    "what_the_deliverability_analysis_moves",
 ]

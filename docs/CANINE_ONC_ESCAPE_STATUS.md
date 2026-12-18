@@ -2790,3 +2790,37 @@ mis-specified**. The corrected requirement is a systemic rate above k_sys\*. And
 independent route**: its closure is conditioned on the systemic program's
 depth, which the ten-cell ledger cannot express — the same class of defect report 104 recorded for
 correlated cells, in a different place. Both are carried in `_decide_l6`'s own notes.
+
+### Report 108 — L6's requirement reduced to 11% on one named arm
+
+**No route status changed.** Lymphoma remains **9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.**
+
+**The reconciliation report 107 left open is settled, and was never a disagreement.**
+`BACKBONE_KILL_SWEEP`'s top (0.270/day) is verdinexor **alone**, the best single agent; the same
+table's seven arms sum to 0.635/day (momp_retention 0.50) and 1.030/day (1.00). Report 084 named it;
+the docstring was never corrected, and now is. Neither figure had to be adopted: L6's systemic
+threshold sits below several individual arms, so the contested sum is not load-bearing.
+
+**Clearing the reservoir is only half of L6.** The compartment must also be held above the bar while
+the reservoir empties. Evaluating each arm on both halves at once (`k_sys = k`, `k_cns = φ·k`):
+
+| Arm | k_sys | φ | k_cns | holds? | closes? |
+|---|---|---|---|---|---|
+| tandem CD19/CD20 effector | 0.1410 | 1.000 | 0.1410 | **yes** | no (nadir 554) |
+| nitrosourea | 0.1500 | 0.600 | 0.0900 | no (**= bar**) | no |
+| verdinexor | 0.2700 | 0.050 | 0.0135 | no | no |
+| rabacfosadine / L-asn+CB-839 / prednisolone / anti-CD20 | ≤0.150 | ≤0.40 | ≤0.040 | no | no |
+
+**Zero of seven.** The high-access arms are the low-rate arms. L6's requirement is therefore **one
+arm at k_cns ≥ ~0.147/day and k_sys ≥ 0.157/day** — the tandem effector at **1.11× its priced rate,
+an 11% increase**. Not a rounding error: the nadir is 554 cells against a one-cell criterion, 2.74
+logs short, and report 086's unjustified `momp_dependent=False` flag sits on exactly this arm.
+
+**The two deliverable alternatives, each with a measured objection.** By procedure: 13–35 doses with
+verdinexor, 37–103 with a nitrosourea, i.e. **0.11–0.92 expected complications** at the measured
+1-in-112 rate with one herniation death on record. By summation: `l6_combination_pivot`'s 0.3333/day
+would hold the compartment, but PMID 32064697 measured **antagonism** (MPFS 63 d vs 108 d) in this
+program's own backbone pairing.
+
+Also fixed: a degenerate case in report 107's `cns_nadir_cells` (`k_cns − k_sys` vanishes at access
+1.0, the very arm this report turns on), resolved by taking the limit.
