@@ -3935,3 +3935,98 @@ def test_the_cns_anchor_is_censored_which_is_what_permits_it_to_close():
     # The countervailing canine data must travel with it, not be dropped.
     assert "41495378" in CNS_ANCHOR.provenance.source
     assert "10499719" in CNS_ANCHOR.provenance.source
+
+
+# ---------------------------------------------------------------------------
+# Report 037: in-vivo delivery calibration against CHOP's measured durability
+# ---------------------------------------------------------------------------
+
+
+def test_remission_depth_is_free_of_every_agent_potency():
+    """depth = g*(PFS - T)/ln10 -- substituting eta cancels k_add and eta outright."""
+    from canine_onc.escape.delivery_calibration import (
+        CHOP_PFS_DAYS,
+        calibrate,
+        logs_of_depth,
+    )
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY
+
+    for t_ind in (40.0, 70.0, 120.0):
+        cal = calibrate(t_ind)
+        closed_form = (
+            LYMPHOMA_BAR_PER_DAY * (CHOP_PFS_DAYS - t_ind) / math.log(10.0)
+        )
+        assert logs_of_depth(t_ind, cal.eta) == pytest.approx(closed_form, rel=1e-9)
+        assert cal.depth_logs == pytest.approx(closed_form, rel=1e-9)
+
+
+def test_eta_above_one_is_refused_not_clamped():
+    """Delivering more than the in-vitro ceiling is an inconsistent input set, not a cap."""
+    from canine_onc.escape.delivery_calibration import (
+        delivery_efficiency,
+        min_induction_days,
+    )
+
+    floor = min_induction_days()
+    assert delivery_efficiency(floor * 1.01) < 1.0
+    with pytest.raises(ValueError, match="cannot reach"):
+        delivery_efficiency(floor * 0.5)
+
+
+def test_two_independent_constraints_bracket_the_induction_from_both_sides():
+    from canine_onc.escape.delivery_calibration import (
+        eta_bracket,
+        induction_bracket,
+        min_induction_days,
+    )
+
+    lo, hi = induction_bracket(3.0)
+    assert lo == pytest.approx(min_induction_days())
+    assert lo < hi
+    # A deeper demanded remission must tighten the bracket from above, never from below.
+    assert induction_bracket(4.0)[1] < hi
+    assert induction_bracket(4.0)[0] == pytest.approx(lo)
+    lo_e, hi_e = eta_bracket(3.0)
+    assert 0.0 < lo_e < hi_e <= 1.0
+
+
+def test_an_impossible_remission_depth_is_refused():
+    """If the constraints cross, no induction explains the data and the module says so."""
+    from canine_onc.escape.delivery_calibration import induction_bracket
+
+    with pytest.raises(ValueError, match="cannot all be true together"):
+        induction_bracket(60.0)
+
+
+def test_the_calibration_explains_the_catalogues_standing_contradiction():
+    """verdinexor's 0.27/day becomes sub-bar once delivered, matching its ORR of 37%."""
+    from canine_onc.escape.delivery_calibration import recalibrated_backbone_ledger
+
+    v = recalibrated_backbone_ledger()["verdinexor"]
+    assert v["clears_bar_at_19_weeks"] is False
+    assert v["delivered_at_19_weeks_per_day"] < 0.090
+    assert "artefact of pricing an in-vitro rate" in v["resolves"]
+
+
+def test_calibration_closes_the_niche_route_and_leaves_the_subclone_route_open():
+    """The calibrated result: L8 robustly closed, L7 never, L6 only at a deep remission."""
+    from canine_onc.escape.delivery_calibration import recalibrated_backbone_ledger
+
+    routes = recalibrated_backbone_ledger(3.0)["routes"]
+    by_thr = {round(r["threshold_per_day"], 3): r for r in routes.values()}
+    assert by_thr[0.099]["status"] == "CLOSED"
+    assert by_thr[0.300]["status"] == "PARTIAL"
+    # L6 turns on remission depth, which is the measurable the route now names.
+    deep = recalibrated_backbone_ledger(4.0)["routes"]
+    deep_by_thr = {round(r["threshold_per_day"], 3): r for r in deep.values()}
+    assert deep_by_thr[0.225]["status"] == "CLOSED"
+    assert by_thr[0.225]["status"] == "PARTIAL"
+
+
+def test_the_calibration_claim_is_derived_and_names_its_lumped_nature():
+    from canine_onc.escape.delivery_calibration import recalibrated_backbone_ledger
+
+    claim = recalibrated_backbone_ledger()["claim"]
+    assert claim.provenance.grade is Grade.DERIVED
+    assert "LUMPED" in claim.provenance.note
+    assert "chop-pfs-inversion" in claim.provenance.source

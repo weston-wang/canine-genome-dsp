@@ -290,3 +290,26 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   is the result; it is not a reason to widen the sweep until something closes.
 - `MARGIN_GUARD` (10% of the bar) is itself a judgement call. It is set to catch closures
   inside the noise of assumed inputs, not derived from a measurement error model.
+
+## In-vivo delivery calibration (report 037)
+
+- **`eta` is a LUMPED factor.** It absorbs protein binding, tumour penetration, schedule gaps,
+  the 72-hour-culture-IC₅₀-to-dosing-interval mismatch and any sub-additivity between arms,
+  and identifies none of them. It is a calibration, not a mechanism, and must not be read as
+  one.
+- The per-arm inputs it is built from are themselves `REGIMEN-CALIBRATED` or `BRACKET`:
+  cyclophosphamide's active-metabolite IC₅₀ differs **87×** between laboratories and
+  prednisolone's two canine measurements **~15×**. Their sum is a *generous* upper bound, so
+  the implied discount is the **mildest defensible one** — the real overstatement may be worse.
+- The designed program's additive sum borrows two figures it did not derive: a nitrosourea and
+  rabacfosadine carried at the catalogue's comparable-class level (0.15, 0.12/day), because
+  neither has a canine potency measurement of its own. This is the weakest input in the module.
+- **"Progression means return to presenting burden"** is a modelling choice. Detecting
+  progression earlier would raise the implied depth and raise `eta`, so that error favours the
+  therapy and the reported discount is conservative in the direction that matters.
+- `COMPLETE_REMISSION_LOGS` (2–4) is a reasoned bracket on what a clinical CR implies, not a
+  canine measurement. L6's closure turns on it, which is why report 037 reports L6 as a
+  measurement rather than a verdict.
+- The calibration **moved a verdict against closure** on the route that matters most (L7). It
+  was built to settle whether an additive argument could reach the 0.300/day binding threshold,
+  and the answer is that no combination of currently priced canine agents delivers it.

@@ -718,3 +718,38 @@ closure inside the noise of its assumed inputs — it caught L10 closing on a 0.
 unmeasured dependency fraction. And a closure sweep may no longer contradict its route's status:
 the first run graded L10 PARTIAL on a `ROBUSTLY_OPEN` sweep, which is precisely the error report
 032 corrected across twelve cells, so the mapping is now a function and a contradiction raises.
+
+## Report 037 — every in-vitro rate recalibrated against CHOP's measured durability
+
+**Does not change the 22-disease ledger tally.** It re-decides report 036's three pivot routes
+and explains the priced catalogue's longest-standing internal contradiction.
+
+Inverting CHOP's ~176 d median PFS against the Bliss-additive sum of its four in-vitro-derived
+arm kills (0.52/day) and the 0.090/day bar gives `eta = g*PFS/(k_add*T_ind)` = **0.229** at a
+19-week induction. In-vitro rates therefore overstate **delivered** kill ~4.4×, and
+verdinexor's 0.27/day delivers **0.062/day — sub-bar**. That is what an ORR of 37% with
+non-durable responses looks like, so the conflict the catalogue could only annotate
+(*"DISAGREES with measured clinical durability"*) is now explained.
+
+Two further structural results:
+
+- Substituting `eta` into the depth expression cancels `k_add` **and** `eta`, leaving
+  `depth = g*(PFS - T)/ln(10)` — the bar, the PFS and the induction duration, with **no agent
+  potency in it at all**.
+- Two independent constraints bracket the induction from both sides: `eta <= 1` forces
+  `T >= 30.5 d`, and achieving a complete remission's depth forces `T <= 99.2 d` at 3 logs. The
+  kill must be delivered **early**, which is how CHOP is actually given — the calibration
+  reproducing that unprompted is a check on the method.
+
+**Re-deciding the three pivot routes** (designed-program additive sum 0.64/day):
+
+| Route | Threshold | Verdict |
+|---|---|---|
+| L8 niche | 0.099/day | **CLOSED** at every admissible `eta`, and no longer dependent on the unmeasured adherent fraction report 036 rested it on |
+| L6 CNS | 0.225/day | **CLOSED iff CHOP reaches ≥4 logs of remission depth** — converting an unmeasured penetration into one readable number, which MRD (PMID 42847792) can read |
+| L7 subclone | 0.300/day | **PARTIAL at every `eta`** |
+
+**The honest headline:** the additive argument was the last remaining route to L7's binding
+threshold, and calibrating it against CHOP's own durability closed that route off. No
+combination of currently priced canine agents delivers 0.300/day. The calibration was built to
+settle the question either way, and it went against closure on the route that matters most.

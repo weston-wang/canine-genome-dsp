@@ -107,6 +107,17 @@ from canine_onc.escape.coupled_escape import (
     uncovered_sanctuary_persister_subclones,
 )
 from canine_onc.escape.ctvt_escapes import ctvt_ledger
+from canine_onc.escape.delivery_calibration import (
+    CHOP_ADDITIVE_KILL_PER_DAY,
+    CHOP_PFS_DAYS,
+    DESIGNED_ADDITIVE_KILL_PER_DAY,
+    DeliveryCalibration,
+    calibrate,
+    delivery_efficiency,
+    eta_bracket,
+    induction_bracket,
+    recalibrated_backbone_ledger,
+)
 from canine_onc.escape.derived_closure import (
     DerivationResult,
     DerivedParameter,
@@ -545,4 +556,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "decide_all_routes",
     "dominant_unknown",
     "program_closure_summary",
+    # in-vivo delivery calibration against CHOP's measured durability
+    "CHOP_ADDITIVE_KILL_PER_DAY",
+    "CHOP_PFS_DAYS",
+    "DESIGNED_ADDITIVE_KILL_PER_DAY",
+    "DeliveryCalibration",
+    "calibrate",
+    "delivery_efficiency",
+    "eta_bracket",
+    "induction_bracket",
+    "recalibrated_backbone_ledger",
 ]
