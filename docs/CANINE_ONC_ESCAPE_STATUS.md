@@ -3243,3 +3243,46 @@ floored at 60% by this repository's own systemic constant, needing 81.8%."
 
 **Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
 the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.
+
+## Report 117 — the access was derivable, and the agent's own PK refutes the injection
+
+**The error corrected is this repository's own.** Reports 115 and 116 swept the injected alkylator's
+compartment access as a free scalar, report 116 flooring it by a delivery argument one section after
+withdrawing report 113's margin for the same class of error. Access is the ratio of achieved CSF
+exposure to the exposure that priced the systemic rate, and compartment pharmacokinetics derive it.
+Sixth instance of report 114's defect class, committed in the module that recorded the fifth.
+
+**The identity.** From the steady-state ratio `R = PS/(PS+Vf)` comes `PS = Vf·R/(1-R)`, so an
+intrathecal bolus is cleared at `Vf/(1-R)` and has exposure `Dose·(1-R)/Vf`. The barrier permeability
+and the CSF **volume** both cancel — discharging a debt carried since report 107, after two failed
+searches for a canine CSF volume. PMID 1119314 measured canine CSF formation at 0.065 mL/min in dogs
+of 12-17 kg, pressure-independent. Both identities verified against direct integration to 1e-12.
+
+**The consequence is not intuitive.** An injection's worth scales with `1-R`: an agent that crosses
+the barrier freely has no separate compartment to inject into. Intrathecal dosing pays for agents
+*excluded* from the CSF. The magnitude probe confirms the route is worth twofold or better across
+98.4% of ratios below 0.99 — where it applies.
+
+**Thiotepa is not such an agent.** PMID 2491958 measured CSF:plasma AUC ratios of 1.01 and 0.95 for
+thiotepa and tepa in a 19-child Phase I cohort, "nearly identical to simultaneous plasma
+concentrations". Reports 115 and 116 chose thiotepa *because* it is used intrathecally; its own PK
+says that route adds nothing. The injected arm is **contradicted, not unproven**, and
+`intrathecal_auc` refuses the calculation at a ratio >= 1 rather than returning a flattering number.
+
+**The replacement needs no grant.** At parity a *systemically* dosed thiotepa delivers full plasma
+exposure to the compartment: access measured at ~1.0, against `NITROSOUREA_ACCESS = 0.600` for the
+priced lomustine. Systemic thiotepa 0.15000 + systemic glucocorticoid 0.04000 = **0.19000/day**
+against 0.16265 required (**1.168x**) — the same total as report 116, reached with no access grant,
+no intrathecal procedure, and no 1-in-112 complication rate. Report 110's schedule question and
+report 112's radiotherapy-confounded bracket leave this arm's critical path: they are questions
+about injections.
+
+**Why still PARTIAL.** The deciding parameter changes meaning rather than disappearing: thiotepa must
+be at least **81.8%** as potent systemically as the priced canine lomustine.
+`sweep_relative_potency` returns PARAMETER_SENSITIVE (186/2002, 9.29%).
+
+**Net movement.** From a delivery assumption about a procedure to a potency comparison between two
+systemic alkylators. Better posed, cheaper to settle, still open.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both stipulated inputs are declared in `stipulated_inputs`.

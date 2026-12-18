@@ -2734,3 +2734,29 @@ unpaid.
 - **The CSF protein and stroma arguments are not used to price anything.** CSF total protein of
   0.34 g/L and the absence of a stromal compartment both argue a site transfer above 1, but neither
   is quantified here and neither enters any rate.
+
+## Report 117 — the CSF clearance identity (L6, lymphoma)
+
+- **The defect corrected here is this repository's own, twice over.** Reports 115 and 116 swept the
+  injected arm's compartment access as a free scalar; report 116 floored it by a delivery argument
+  one section after withdrawing report 113's margin for the same class of error. Access is derivable
+  from compartment pharmacokinetics. Sixth instance of report 114's defect class.
+- **`Vf` is measured in anaesthetised dogs and is not corrected for that.** PMID 2105064 and
+  PMID 6496990 both show anaesthetics change CSF formation and reabsorption resistance. A lower `Vf`
+  *raises* computed intrathecal exposure, so the direction is unfavourable to conservatism. Declared,
+  not adjusted.
+- **The identity assumes one well-mixed CSF compartment, and its own source contradicts that.**
+  PMID 1119314 reports 58.5% of formation as extraventricular and ran separate spinal subarachnoid
+  perfusions. The index case injected at the cisterna magna for a lesion at L3. Exposure at a distant
+  site would be overstated. This is why `sweep_csf_plasma_ratio_of_the_injected_arm` is labelled a
+  magnitude probe and is not a closure test.
+- **The exposure-to-rate step is linear** by this repository's own `access` convention and is not
+  re-derived. Access is capped at parity so a measured CSF:plasma ratio above 1 cannot inflate an arm.
+- **The thiotepa ratio is human.** It transfers as a physicochemical partition — lipophilicity and
+  absence of efflux affinity — not as a kill rate. That is a better-founded transfer than potency,
+  which is precisely why potency is what remains open.
+- **The replacement arm's potency is unmeasured in dogs.** Thiotepa must be at least 81.8% as potent
+  systemically as the priced canine lomustine. Nothing here measures that, and the sweep is
+  PARAMETER_SENSITIVE.
+- **The glucocorticoid access 0.400 still carries no derivation**, as `l6_glucocorticoid_access`
+  records. It is carried, not repaired.

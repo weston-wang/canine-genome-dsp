@@ -14276,3 +14276,196 @@ def test_report_116_names_a_trajectory_not_a_new_animal() -> None:
     assert "serial CSF" in text.lower() or "serial csf" in text.lower()
     assert "1900/uL" in text
     assert "nothing here measures a rate" in NO_RATE_IS_MEASURED_HERE
+
+
+# ---------------------------------------------------------------------------
+# Report 117: the CSF clearance identity. Derives the access that reports 115
+# and 116 swept, and refutes their injected arm on the agent's own PK.
+# ---------------------------------------------------------------------------
+
+
+def _integrate_intrathecal_auc(
+    dose: float, ratio: float, vf: float, vcsf: float = 0.030, dt: float = 1e-5
+) -> float:
+    """Direct integration of a CSF bolus leaving by barrier back-flux and bulk flow."""
+    ps = vf * ratio / (1.0 - ratio)
+    conc = dose / vcsf
+    auc = 0.0
+    for _ in range(int(60.0 / dt)):
+        auc += conc * dt
+        conc -= (ps + vf) * conc / vcsf * dt
+        if conc < 1e-18:
+            break
+    return auc
+
+
+def test_report_117_intrathecal_auc_identity_matches_integration() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        csf_formation_l_per_day,
+        intrathecal_auc,
+    )
+
+    vf = csf_formation_l_per_day()
+    for ratio in (0.1, 0.4, 0.6, 0.8, 0.95):
+        closed_form = intrathecal_auc(1.0, ratio)
+        numeric = _integrate_intrathecal_auc(1.0, ratio, vf)
+        assert closed_form == pytest.approx(numeric, rel=1e-6)
+        assert closed_form == pytest.approx((1.0 - ratio) / vf, rel=1e-12)
+
+
+def test_report_117_barrier_term_recovers_the_steady_state_ratio() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        barrier_exchange_l_per_day,
+        csf_formation_l_per_day,
+    )
+
+    vf = csf_formation_l_per_day()
+    for ratio in (0.05, 0.3, 0.6, 0.9):
+        ps = barrier_exchange_l_per_day(ratio)
+        # The steady-state identity this inverts: R = PS / (PS + Vf).
+        assert ps / (ps + vf) == pytest.approx(ratio, rel=1e-12)
+
+
+def test_report_117_canine_formation_rate_is_the_measured_one() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        CANINE_CSF_FORMATION_COHORT_KG,
+        CANINE_CSF_FORMATION_ML_PER_MIN,
+        csf_formation_l_per_day,
+    )
+
+    assert CANINE_CSF_FORMATION_ML_PER_MIN == 0.065
+    assert CANINE_CSF_FORMATION_COHORT_KG == (12.0, 17.0)
+    assert csf_formation_l_per_day() == pytest.approx(0.0936, abs=1e-9)
+
+
+def test_report_117_advantage_vanishes_as_the_ratio_approaches_one() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import intrathecal_advantage
+
+    kwargs = {"dose_ratio": 0.25, "clearance_over_formation": 100.0}
+    values = [intrathecal_advantage(r, **kwargs) for r in (0.1, 0.5, 0.9, 0.99)]
+    assert values == sorted(values, reverse=True)
+    assert values[-1] < 1.0
+    assert values[0] > values[-1] * 100
+
+
+def test_report_117_thiotepas_pk_refuses_the_injected_arm() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        THIOTEPA_CSF_PLASMA_AUC_RATIO,
+        intrathecal_auc,
+    )
+
+    assert THIOTEPA_CSF_PLASMA_AUC_RATIO == 1.01
+    with pytest.raises(ValueError, match="must be below 1"):
+        intrathecal_auc(10.0, THIOTEPA_CSF_PLASMA_AUC_RATIO)
+
+
+def test_report_117_systemic_arm_needs_no_access_grant() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        route_free_supply_per_day,
+        thiotepa_systemic_arm,
+    )
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        NITROSOUREA_ACCESS,
+        NITROSOUREA_RATE_PER_DAY,
+    )
+
+    arm = thiotepa_systemic_arm()
+    # Access is capped at parity, so a measured ratio above 1 cannot inflate the arm.
+    assert arm.compartment_rate_per_day == pytest.approx(NITROSOUREA_RATE_PER_DAY, abs=1e-12)
+    assert arm.clears_the_bar is True
+    # And it strictly beats the priced lomustine arm, which sits exactly at the bar.
+    assert arm.compartment_rate_per_day > NITROSOUREA_ACCESS * NITROSOUREA_RATE_PER_DAY
+    assert route_free_supply_per_day() == pytest.approx(0.190, abs=1e-12)
+
+
+def test_report_117_deciding_sweep_is_a_potency_transfer() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        required_relative_potency,
+        sweep_relative_potency,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    assert required_relative_potency() == pytest.approx(0.8176, abs=5e-4)
+    res = sweep_relative_potency()
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert res.is_decisive is False
+    assert "potency" in res.parameter
+    assert any("partition" in c for c in res.contingent_on)
+
+
+def test_report_117_closed_status_against_the_sweep_is_refused() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import sweep_relative_potency
+    from canine_onc.escape.lymphoma_closure_program import _status_from_sweep
+    from canine_onc.escape.routes import ClosureStatus
+
+    assert _status_from_sweep(sweep_relative_potency()) == ClosureStatus.PARTIAL.name
+
+
+def test_report_117_records_its_own_defect_class_instance() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        ACCESS_WAS_NEVER_A_FREE_PARAMETER,
+        THE_SOURCE_CONTRADICTS_THE_WELL_MIXED_ASSUMPTION,
+    )
+
+    assert "sixth instance" in ACCESS_WAS_NEVER_A_FREE_PARAMETER
+    assert "recorded the fifth" in ACCESS_WAS_NEVER_A_FREE_PARAMETER
+    # The module must state the assumption its own source contradicts.
+    assert "58.5%" in THE_SOURCE_CONTRADICTS_THE_WELL_MIXED_ASSUMPTION
+    assert "L3" in THE_SOURCE_CONTRADICTS_THE_WELL_MIXED_ASSUMPTION
+
+
+def test_report_117_discharges_the_csf_volume_debt() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        THE_BARRIER_TERM_CANCELS,
+        what_the_identity_moves,
+    )
+
+    assert "no canine CSF volume" in THE_BARRIER_TERM_CANCELS
+    moved = what_the_identity_moves()
+    assert "volume" in moved["discharged"]
+    assert "refuted" in moved and "1.01" in moved["refuted"]
+    assert "NOT DURABLE" in moved["unchanged"]
+
+
+def test_report_117_input_guards() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import (
+        SystemicCompartmentArm,
+        intrathecal_advantage,
+        intrathecal_auc,
+        systemic_csf_auc,
+    )
+
+    with pytest.raises(ValueError, match="dose_mg must be positive"):
+        intrathecal_auc(0.0, 0.5)
+    with pytest.raises(ValueError, match="csf_plasma_ratio must be positive"):
+        intrathecal_auc(1.0, 0.0)
+    with pytest.raises(ValueError, match="clearance_l_per_day must be positive"):
+        systemic_csf_auc(1.0, 0.5, 0.0)
+    with pytest.raises(ValueError, match="dose_ratio must be positive"):
+        intrathecal_advantage(0.5, dose_ratio=0.0, clearance_over_formation=10.0)
+    with pytest.raises(ValueError, match="must be positive"):
+        SystemicCompartmentArm(systemic_rate_per_day=0.0, csf_plasma_ratio=1.0)
+    # Parity is admissible for a systemic arm, which is the whole point of the replacement.
+    assert systemic_csf_auc(1.0, 1.0, 10.0) == pytest.approx(0.1)
+
+
+def test_report_117_claim_declares_a_partition_not_a_potency_transfer() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_csf_clearance_identity import csf_clearance_identity_claim
+
+    claim = csf_clearance_identity_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.is_open is False
+    assert "PHYSICOCHEMICAL PARTITION" in claim.provenance.transfer_direction
+    assert "rather than a kill rate" in claim.provenance.transfer_direction
+    assert "1119314" in claim.provenance.source and "2491958" in claim.provenance.source
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "extraventricular" in claim.provenance.note
+
+
+def test_report_117_does_not_redefine_the_bar() -> None:
+    from pathlib import Path
+
+    src = Path("src/canine_onc/escape/l6_csf_clearance_identity.py").read_text()
+    assert "LYMPHOMA_BAR_PER_DAY = " not in src
+    assert "from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY" in src
