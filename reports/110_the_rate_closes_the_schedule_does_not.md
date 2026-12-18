@@ -169,3 +169,34 @@ modelled requirement, not as a protocol.
 
 - `src/canine_onc/escape/l6_steroid_substitution.py` — new.
 - 14 tests in `tests/test_onc_escape.py`.
+
+---
+
+## Addendum — the NK arm cannot substitute for the effector, and why (negative result)
+
+The obvious alternative to the tandem CD19/CD20 construct is `nk_effector_arm`, which this
+package already prices and which has the canine evidence the tandem construct lacks: according to
+PubMed, PMID 38631708 ran first-in-dog trials of PBMC-expanded NK cells in melanoma and
+osteosarcoma, autologous and allogeneic, **with no serious adverse events**; PMID 41761154
+measured 72.00% ± 2.02 killing at 20:1 and 98.00% ± 0.42 at 40:1 against canine lines with 5.01%
+± 0.04 against normal cells. Its recognition is missing-self and non-MHC-restricted, so the
+CD20-negative outgrowth that defeats the tandem arm (PMID 41376156) cannot evade it.
+
+Arithmetically it also fits. Under nitrosourea plus dexamethasone the compartment is already
+declining at 0.0714/day, so by the day the reservoir clears (158 d) only **3.19 logs** remain at
+the best steroid corner and 6.29 at the worst. Against an NK peak-kill bracket of 1.273–30.551/day
+(14×–339× the bar, from the 72% figure with the assay duration swept 1–24 h), the persistence
+half-life needed to deliver 3.19 logs is **0.12–3.68 days** — inside, not beyond, the range the
+package already sweeps.
+
+**It is nonetheless refused, on a missing parameter rather than a missing result.**
+`nk_effector_arm` prices a *systemic* peak kill from in-vitro cytotoxicity. Nothing in this
+package prices NK trafficking into the CNS compartment, and there is no canine measurement of it
+here. Using the arm in L6 would mean assigning it a CNS access — and assigning full access to an
+effector with no measured trafficking is precisely the defect report 086 flagged on the tandem
+construct's `momp_dependent=False`. Substituting NK for the tandem arm therefore trades a
+**persistence** unknown for a **trafficking** unknown, with no net gain in evidence.
+
+Recorded as a negative result: the arithmetic works, the parameter does not exist, and the arm is
+not used. What would make it usable is one canine readout — NK or cytokine-induced-killer cell
+recovery from CSF after systemic transfer, which is a cell count, not a new assay class.

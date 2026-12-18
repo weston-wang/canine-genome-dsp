@@ -298,7 +298,8 @@
           "closure_guards": "all_guarantees_hold true, regressions none",
           "route_sweeps": "all_monotone true, interior_bands none, n_swept_parameters 8 (unchanged)",
           "guard_consistency": "matches_the_pinned_expectation true"
-        }
+        },
+        "negative_result": "The NK effector arm cannot substitute for the tandem CD19/CD20 construct in L6's schedule role. It has the canine evidence the tandem arm lacks (PMID 38631708 first-in-dog trials, no serious adverse events; PMID 41761154 72.00% +/- 2.02 killing at 20:1) and non-MHC-restricted recognition that CD20-negative outgrowth cannot evade, and the arithmetic fits: only 3.19 logs remain in the compartment at reservoir clearance (158 d) under nitrosourea plus dexamethasone, needing a persistence half-life of 0.12-3.68 days against a peak-kill bracket of 1.273-30.551/day. It is refused because nk_effector_arm prices a SYSTEMIC rate and this package has no canine measurement of NK trafficking into the CNS compartment. Assigning the arm full access would reproduce exactly the defect report 086 flagged on the tandem construct. The substitution trades a persistence unknown for a trafficking unknown. Resolvable by one canine readout: NK or cytokine-induced-killer cell recovery from CSF after systemic transfer, which is a cell count."
       }
     ],
     "proposed": [

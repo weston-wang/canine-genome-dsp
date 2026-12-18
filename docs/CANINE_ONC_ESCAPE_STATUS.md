@@ -2951,3 +2951,18 @@ Sourced via PubMed. Reused from earlier reports: 22464980, 10537053, 37756055, 4
   This is now the binding blocker on L6.
 - A canine dexamethasone CSF:plasma ratio.
 - A measured canine glucocorticoid equipotency ratio (stipulated here, swept sixteen-fold).
+
+### Report 110 addendum — NK arm refused on a missing parameter (negative result)
+
+`nk_effector_arm` has the canine evidence the tandem CD19/CD20 construct lacks (PMID 38631708
+first-in-dog trials with no serious adverse events; PMID 41761154 72.00% ± 2.02 killing at 20:1)
+and non-MHC-restricted recognition immune to CD20-negative outgrowth. The arithmetic fits too:
+3.19 logs remain in the compartment at reservoir clearance under nitrosourea plus dexamethasone,
+needing a 0.12–3.68 day persistence half-life against a 1.273–30.551/day peak-kill bracket —
+inside the package's existing sweep range.
+
+**Refused anyway.** The arm is priced systemically and this package holds no canine measurement of
+NK trafficking into the CNS compartment. Assigning it full access would reproduce the defect
+report 086 flagged on the tandem construct. The substitution trades a persistence unknown for a
+trafficking unknown. Resolvable by one canine readout: NK or CIK cell recovery from CSF after
+systemic transfer.
