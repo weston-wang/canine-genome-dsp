@@ -1588,3 +1588,47 @@ than asserting it.**
   2,001 points is far finer than any threshold these models produce.
 - **Ledger effect: none.** Every verdict stands exactly as recorded. Recorded anyway, because a
   check that found nothing is still evidence and this one retires a standing worry.
+
+## Report 084 — L6's barrier side priced against a combination; the open site moves
+
+Report 083 made every route threshold exact and so worth bisecting. L6's is **0.225/day of
+systemic kill** inside a sweep running only to 0.270/day -- **0.079 of 0.477 decades closing, the
+narrowest margin of any lymphoma route** (L10 1.929/1.996, L3 1.897/2.000, L8 1.806/1.996, L4
+1.000/1.279, L7 0.455/1.279, L5 0.422/0.699).
+
+- **An inconsistency the bisection exposed.** `cns_kinetics.BACKBONE_KILL_SWEEP` calls itself
+  "the designed program's systemic-kill sweep" and runs (0.090, 0.270) -- the bar at one end and
+  the best SINGLE agent (verdinexor, 0.2700/day) at the other, pricing no combination at all --
+  while the flux model sums the same designed program at 0.7153/day (momp 0.50), **2.649x the
+  sweep top**, and 1.0651/day (3.945x) at momp 1.00. **Neither figure is adopted**, because each
+  errs in a different direction: the sweep prices one agent where the mechanism names two, and
+  the flux sum assumes nine simultaneous full doses no protocol delivers -- report 082's
+  deliverability objection applied to simultaneity rather than duration.
+- **At its own named dose L6's barrier does not close.** Nitrosourea + prednisolone = 0.2500/day,
+  requiring phi >= 0.3600 against a derived bracket of (0.19384, 0.99426): **79.24%** of the
+  bracket meets it, PARAMETER_SENSITIVE -- close to report 068's independently computed 76.787%
+  by a different route.
+- **Three arms retire the penetration question.** The whole bracket closes once systemic kill
+  reaches bar/phi_lo = **0.4643/day**, and the minimal subsets reaching it have three members
+  (15 of them), e.g. verdinexor + rabacfosadine + nitrosourea at 0.5700/day.
+- **The barrier already clears without the unpriced quantity.** Summing each arm's kill against
+  its OWN priced CNS access, the nine arms deliver 0.3333/day (3.70x the bar); excluding both
+  phi-dependent arms still leaves **0.2033/day, 2.26x**; the four chemo-resistance-independent
+  carriers alone leave 0.1763/day, 1.96x. **Three of report 068's findings therefore stop being
+  load-bearing** -- the hardcoded phi = 0.40, the point-artifact pivot, and the derivation's
+  inability to price the glucocorticoid -- because none can change a verdict that holds without
+  phi at all. The quantity is not corrected; it is removed from the critical path.
+- **Why the route still does not close.** Arithmetic was never L6's reason for being PARTIAL: the
+  decision records n=2 censored case reports and real countervailing canine data (lomustine at
+  CNS progression did not rescue, PMID 41495378; systemic lomustine gave 11/43 durable responses
+  at a median of 86 d, PMID 10499719). A combination that settles the barrier supplies no
+  population closure, and the arms carrying the phi-independent 0.2033/day are precisely report
+  082's four carriers -- the compartment is reached by exactly the arms that cannot be sustained.
+- **The open site moves** from "the barrier -- does anything reach the CNS at the bar?" to "the
+  population evidence and the deliverability of the arms that reach the compartment", which is
+  the same residual report 082 ended on: two independent lines arriving at one gap.
+- **Limitations.** Bliss summation inherits the flux model's full-dose-per-arm assumption, which
+  is why the flux figure is not adopted either. Each `cns_access` is itself priced: 1.00 for the
+  oncolytic transfers a measured intracranial rate across disease, and 1.00 for the tandem
+  effector is a design claim about a trial-stage product, not a canine measurement.
+- **Ledger effect: none.** L6 stays PARTIAL with a narrower open site.

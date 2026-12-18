@@ -1974,3 +1974,25 @@ exactly, for any n and any seed. The only dangerous shape is an interior band, w
 proved possible, so it is checked: **0 interior bands out of 8 swept route parameters** (L3–L8
 and L10 one transition each, L9 nought — it closes everywhere; L1 and L2 use no Monte Carlo).
 `every_route_sweep_is_monotone` keeps it that way.
+
+### Report 084 — L6's barrier priced against a combination; the open site moves
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE; L6 stays PARTIAL.
+
+L6 has the narrowest closing margin in the ledger (0.079 of 0.477 decades; threshold 0.225/day).
+Bisecting it exposed that `cns_kinetics.BACKBONE_KILL_SWEEP` (0.090, 0.270) prices only the best
+**single** agent while the flux model prices the same designed program at 0.7153/day — 2.649×
+apart. Neither is adopted; the question is priced at the mechanism's own dose instead.
+
+| pricing | result |
+|---|---|
+| nitrosourea + prednisolone = 0.2500/day | requires φ ≥ 0.3600 → **79.24%** of bracket → sensitive |
+| whole φ bracket closes at | 0.4643/day — **3 arms** suffice (15 subsets) |
+| CNS-delivered, **no φ at all** | 0.3333/day (3.70×); **0.2033/day (2.26×) excluding φ-dependent arms** |
+
+So the hardcoded φ=0.40, the point-artifact pivot and the unpriceable glucocorticoid all stop
+being load-bearing — removed from the critical path rather than corrected. The route stays
+PARTIAL because arithmetic was never its reason: n=2 censored case reports, real countervailing
+data (PMIDs 41495378, 10499719), and the φ-independent rate is carried by exactly report 082's
+four unsustainable carrier arms. **The open site moves** from the barrier to the population
+evidence and arm deliverability — the same residual report 082 reached independently.

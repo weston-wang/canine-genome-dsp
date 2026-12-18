@@ -8886,3 +8886,105 @@ def test_the_null_result_is_recorded_as_a_null_result() -> None:
     assert w["ledger_effect"].startswith("none")
     assert "adding draws" in w["the_remedy_is_not_more_draws"]
     assert "still evidence" in w["why_record_a_null_result"]
+
+
+# --- report 084: L6's barrier side priced against a combination --------------------
+
+
+def test_l6_does_not_close_at_the_dose_its_own_mechanism_names() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l6_combination_pivot import named_mechanism_requirement
+
+    n = named_mechanism_requirement(EXTENDED_ARM_TABLE)
+    # nitrosourea 0.1500 + prednisolone 0.1000
+    assert n["systemic_kill_per_day"] == pytest.approx(0.2500, abs=1e-9)
+    assert n["required_phi"] == pytest.approx(0.3600, abs=1e-6)
+    assert n["verdict"] == "PARAMETER_SENSITIVE"
+    assert n["at_its_own_named_dose_it_does_not_close"]
+    # Independently computed in report 068 as 76.787%; this route gives 79.24%.
+    assert n["fraction_of_bracket_meeting_it"] == pytest.approx(0.7924, abs=0.001)
+
+
+def test_three_arms_retire_the_penetration_question() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l6_combination_pivot import (
+        MINIMAL_SUBSET_SIZE,
+        PHI_RETIRING_KILL_PER_DAY,
+        minimal_subsets_reaching,
+    )
+
+    m = minimal_subsets_reaching(EXTENDED_ARM_TABLE, PHI_RETIRING_KILL_PER_DAY)
+    assert m["minimal_size"] == MINIMAL_SUBSET_SIZE == 3
+    assert m["n_subsets_of_that_size"] == 15
+    # Every example really does reach the target.
+    for _names, kill in m["examples"]:
+        assert kill >= PHI_RETIRING_KILL_PER_DAY
+    # No single arm does.
+    assert minimal_subsets_reaching(EXTENDED_ARM_TABLE, 10.0, max_size=2)["minimal_size"] is None
+    with pytest.raises(ValueError, match="must be positive"):
+        minimal_subsets_reaching(EXTENDED_ARM_TABLE, 0.0)
+
+
+def test_the_cns_barrier_clears_without_the_unpriced_penetration() -> None:
+    """The strongest of the three findings: the verdict does not rest on phi at all."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l6_combination_pivot import (
+        PHI_DEPENDENT_ARMS,
+        cns_delivered_rate,
+    )
+
+    everything = cns_delivered_rate(EXTENDED_ARM_TABLE)
+    assert everything["delivered_per_day"] == pytest.approx(0.3333, abs=0.001)
+    assert everything["multiple_of_bar"] == pytest.approx(3.70, abs=0.02)
+    assert everything["uses_the_phi_derivation"]
+
+    without = cns_delivered_rate(EXTENDED_ARM_TABLE, exclude=PHI_DEPENDENT_ARMS)
+    assert not without["uses_the_phi_derivation"]
+    assert without["clears_the_bar"]
+    assert without["delivered_per_day"] == pytest.approx(0.2033, abs=0.001)
+    assert without["multiple_of_bar"] == pytest.approx(2.26, abs=0.02)
+
+    carriers = cns_delivered_rate(
+        EXTENDED_ARM_TABLE, exclude=PHI_DEPENDENT_ARMS, carriers_only=True
+    )
+    assert carriers["clears_the_bar"]
+    assert carriers["multiple_of_bar"] == pytest.approx(1.96, abs=0.02)
+    assert carriers["n_arms"] == 4
+
+
+def test_two_modules_price_the_designed_program_differently() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l6_combination_pivot import (
+        the_two_modules_disagree_about_one_quantity,
+    )
+
+    d = the_two_modules_disagree_about_one_quantity(EXTENDED_ARM_TABLE)
+    assert d["cns_kinetics_sweep"] == (0.090, 0.270)
+    assert d["it_is_a_real_inconsistency"]
+    assert d["ratio"] == pytest.approx(2.649, abs=0.01)
+    # Neither figure is adopted because it is convenient.
+    assert "neither is adopted" in d["which_is_right"]
+
+
+def test_l6_stays_partial_and_its_open_site_moves() -> None:
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.l6_combination_pivot import (
+        the_barrier_is_settled_the_evidence_is_not,
+    )
+
+    b = the_barrier_is_settled_the_evidence_is_not(EXTENDED_ARM_TABLE)
+    assert b["threshold_bisected_per_day"] == 0.225
+    assert b["at_the_named_dose"] == "PARAMETER_SENSITIVE"
+    assert b["multiple_of_bar_without_phi"] > 2.0
+    assert len(b["report_068_findings_no_longer_load_bearing"]) == 3
+    assert b["the_open_site_moves"]["was"].startswith("the barrier")
+    assert "population evidence" in b["the_open_site_moves"]["is_now"]
+    assert b["ledger_effect"].startswith("none")
+    assert "arithmetic was never" in b["why_not_closed"]
+
+
+def test_the_l6_route_verdict_is_unchanged_by_this_report() -> None:
+    """Report 084 moves a site, not a verdict -- assert the ledger did not move."""
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6
+
+    assert _decide_l6().status == "PARTIAL"
