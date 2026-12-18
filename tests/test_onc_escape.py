@@ -3628,3 +3628,113 @@ def test_the_hsa_divergence_is_program_scope_not_a_grading_error():
         assert token not in program, f"{token} is not in the encoded HSA program"
     # Every route is OPEN, and none claims a mechanism the program does not administer.
     assert all(cl.status.name == "OPEN" for cl in leds[0].closures)
+
+
+# --- report 034: closure decided by model + sweep, not by measurement status -------
+
+
+def test_a_finite_treated_survival_can_never_clear_the_bar_at_any_swept_value():
+    """The structural result: margin = -ln(10)*L/T_t, negative for every finite T_t.
+
+    This is the branches' criterion applied generally. It is NOT "open for want of data" --
+    it is a demonstrated negative margin, because a kill exceeding growth would drive the
+    burden down without bound and survival would not be finite.
+    """
+    from canine_onc.escape.model_closure import (
+        LETHAL_EXPANSION_LOGS,
+        model_margin,
+        sweep_model_margin,
+    )
+    from canine_onc.escape.robustness import RobustVerdict, robust_verdict
+    from canine_onc.escape.survival_margin import ANCHORED_SURVIVAL
+
+    for disease, anchor in ANCHORED_SURVIVAL.items():
+        result = sweep_model_margin(disease)
+        assert result.n_closed == 0, (disease, result.n_closed)
+        assert robust_verdict(result, min_decades=0.4) is RobustVerdict.ROBUSTLY_OPEN, disease
+        # unanimous because the swept parameter does not enter the sign at all
+        for logs in LETHAL_EXPANSION_LOGS + (3.0, 4.0, 5.0):
+            assert not model_margin(disease, logs).clears_bar, (disease, logs)
+        assert anchor.treated.mst_days > anchor.baseline.mst_days
+
+
+def test_the_fold_kill_required_is_free_of_the_swept_parameter():
+    """g/k = T_t/(T_t - T_b): the unknown cancels, so this rests on measured survivals alone."""
+    from canine_onc.escape.model_closure import (
+        achieved_kill_per_day,
+        fold_kill_required,
+        growth_bar_per_day,
+        model_margin,
+    )
+
+    t_b, t_t = 135.0, 321.0  # osteosarcoma
+    expected = t_t / (t_t - t_b)
+    assert fold_kill_required(t_b, t_t) == pytest.approx(expected)
+    # identical at wildly different values of the swept parameter
+    for logs in (2.0, 4.0, 6.0, 20.0):
+        ratio = growth_bar_per_day(t_b, logs) / achieved_kill_per_day(t_b, t_t, logs)
+        assert ratio == pytest.approx(expected)
+        assert model_margin("osteosarcoma", logs).fold_required == pytest.approx(expected)
+    # and the figures are the ones reported
+    assert fold_kill_required(30.0, 106.0) == pytest.approx(1.39, abs=0.01)   # HS
+    assert fold_kill_required(60.0, 540.0) == pytest.approx(1.12, abs=0.01)   # myeloma
+    assert fold_kill_required(143.0, 199.0) == pytest.approx(3.55, abs=0.01)  # urothelial
+
+
+def test_the_model_refuses_to_conclude_on_a_censored_treated_arm():
+    """A censored median is a LOWER bound, so it cannot establish a finite growth rate.
+
+    The only disease so flagged is hepatocellular carcinoma after curative-intent lobectomy,
+    which is independently the one disease carrying a genuine CLOSED cell on local control.
+    The model reproducing that boundary unprompted is a consistency check.
+    """
+    from canine_onc.escape.model_closure import model_margin_ledger
+    from canine_onc.escape.registry import ledgers_for
+    from canine_onc.escape.survival_margin import ANCHORED_SURVIVAL
+
+    censored = [d for d, a in ANCHORED_SURVIVAL.items() if a.treated.censored_long_tail]
+    assert censored == ["hepatocellular_carcinoma"]
+    r = model_margin_ledger("hepatocellular_carcinoma")
+    assert r["censored_refusal"] is True
+    assert r["verdict"].startswith("REFUSED")
+    # and that disease does carry a CLOSED local-control cell
+    closed = [cl.route.tag for led in ledgers_for("hepatocellular_carcinoma")
+              for cl in led.closures if cl.status.name == "CLOSED"]
+    assert "L8" in closed
+
+    # every other anchored disease concludes
+    for d in ANCHORED_SURVIVAL:
+        if d == "hepatocellular_carcinoma":
+            continue
+        assert model_margin_ledger(d)["verdict"].startswith("ROBUSTLY_OPEN"), d
+
+
+def test_the_model_margin_is_graded_derived_and_cites_its_measured_inputs():
+    """Invariant 7 permits closure by a rigorous model; DERIVED is about the INPUTS."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.model_closure import model_margin_ledger
+
+    claim = model_margin_ledger("osteosarcoma")["claim"]
+    assert claim.provenance.grade is Grade.DERIVED
+    # DERIVED counts toward closure: invariant 7's "real data OR a rigorous model"
+    assert claim.provenance.grade.closes
+    assert not claim.is_open
+    # the measured survival sources are carried, not hidden behind "derivation:"
+    assert "PMID:8683484" in claim.provenance.source
+    assert "survival-inversion" in claim.provenance.source
+    # the assumption that could overturn it is stated
+    assert "exponential" in claim.provenance.note
+
+
+def test_the_model_margin_agrees_in_sign_with_the_hs_reference_branch():
+    """Independent derivations, same conclusion.
+
+    The HS branch priced agents and found -0.049/day (invaded parenchyma) and -0.036/day
+    (leptomeninges/CSF). This module inverts measured survival instead and gets the same
+    sign at the same order of magnitude -- two unrelated routes to one negative margin.
+    """
+    from canine_onc.escape.model_closure import model_margin
+
+    m = model_margin("histiocytic_sarcoma")
+    assert m.margin_per_day < 0
+    assert 0.01 < abs(m.margin_per_day) < 0.30

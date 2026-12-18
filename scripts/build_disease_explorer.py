@@ -37,6 +37,7 @@ from canine_onc.escape import (
     audit_universe,
     available_cancers,
     ledgers_for,
+    model_margin_ledger,
     quantitative_margin_ledger,
     survival_margin_status,
 )
@@ -122,6 +123,19 @@ _GLOSSARY = [
 def _load_catalog() -> dict:
     data = json.loads((ROOT / "CANCER_CATALOG.json").read_text())
     return {c["cancer_id"]: c for c in data["cancers"]}
+
+
+def _model_margin_json(key: str) -> dict | None:
+    """JSON-safe program-level model margin, provenance included rather than dropped."""
+    if key not in ANCHORED_SURVIVAL:
+        return None
+    r = dict(model_margin_ledger(key))
+    claim = r.pop("claim")
+    r["claim_statement"] = claim.statement
+    r["claim_grade"] = claim.provenance.grade.name
+    r["claim_source"] = claim.provenance.source
+    r["claim_assumption"] = claim.provenance.note
+    return r
 
 
 def _collect() -> dict:
@@ -213,6 +227,10 @@ def _collect() -> dict:
             "new_gaps": audit["new_gaps"],
             "survival": survival,
             "priced": priced,
+            # report 034: the program-level model margin. Carried HERE, in the record the
+            # headline is built from, because report 033 found the HSA branch's headline
+            # dropped exactly this kind of condition.
+            "model_margin": _model_margin_json(key),
         })
     diseases.sort(key=lambda d: (d["category"] != "common", d["name"]))
     return {

@@ -590,3 +590,42 @@ Three substantive findings:
 **Adopted as outstanding:** the branch's **site dimension** is a real advantage this platform
 lacks. Its own docstring credits splitting by anatomical compartment with exposing two routes
 it had wrongly called closed. This platform's HSA universe is not site-resolved.
+
+## Report 034 — the branches' criterion adopted: closure decided by model + sweep
+
+**No ledger cell changed. Tally stays 156 OPEN / 71 PARTIAL / 23 CLOSED.** What changed is the
+standard by which a verdict is reached.
+
+`canine-hs-analysis-graft` defines `ClosureKind.MARGIN = "computed kill margin exceeds the
+growth bar"`; `duplicate-codex-prefix-branch-lt1qh6` sets an explicit ~0.090/day bar and
+**sweeps** its potencies, stating in its own docstring that they are *"illustrative placeholders
+swept across ranges"*. Both decide on a model. This platform had been answering "not measured in
+a dog", which invariant 7 never required: the bar is *"real data **OR a rigorous model**"*, and
+`Grade.DERIVED` describes the **inputs**, not the conclusion.
+
+`canine_onc.escape.model_closure` (new) implements the criterion for the seven diseases with a
+matched treated/untreated median-survival anchor in `ANCHORED_SURVIVAL`:
+
+- **A finite treated median can never clear the bar.** Inverting the pair gives
+  `margin = -ln(10)·L/T_t`, negative at every value of the unmeasured lethal-expansion
+  parameter `L`, swept 2–6 logs. The sweep is unanimous because `L` does not enter the sign.
+  A reported finite MST is therefore **positive evidence of an open route**, not absence of
+  evidence — which is the HS branch's numerical result derived in general.
+- **The fold-shortfall is parameter-free**: `g/k = T_t/(T_t - T_b)`, in which `L` cancels.
+  Myeloma 1.12x, histiocytic sarcoma 1.39x, osteosarcoma 1.73x, MCT 2.74x, urothelial 3.55x,
+  nasal 3.68x. All seven sweeps `ROBUSTLY_OPEN`, 0 of 2002 samples clearing.
+- **The model refuses where the inputs cannot carry it.** A censored treated median is a lower
+  bound and cannot fix a finite growth rate. Exactly one disease is flagged —
+  hepatocellular carcinoma after lobectomy — which is independently the one disease holding a
+  genuine CLOSED local-control cell. The boundary reproducing itself is a consistency check,
+  and a test asserts it.
+
+**Cross-check (independent derivations, no shared inputs):** the HS branch prices agents against
+a derived bar and gets **-0.049/day** (parenchyma) / **-0.036/day** (CSF); this module inverts
+measured survivals and gets **-0.087/day**. Same sign, same order. A test asserts the bracket.
+
+**Scope caveat, stated in the module docstring:** the inversion prices a **whole program**. It
+says nothing about which route carries the shortfall — it bounds the conjunction, not the
+terms — so it is surfaced at ledger level (inside the per-disease record the explorer headline
+is built from, deliberately not in a side list: report 033 found the HSA branch's headline
+dropping exactly this kind of condition) and attached to **no route cell**.

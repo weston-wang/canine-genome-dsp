@@ -219,3 +219,27 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   reach/access alone; a guard test keeps it so.
 - Earlier reports (007, 031, 032) described the branch as closing routes 1–3 "by construction"
   without its conditions. That summary over-read it and is corrected in report 033.
+
+## Model-decided closure (report 034 — criterion change)
+
+- The criterion is now the reference branches': a **computed kill margin against a growth bar**,
+  with unmeasured parameters swept Monte-Carlo and decided by unanimity. Invariant 7 has always
+  permitted *"real data OR a rigorous model"*, and `Grade.DERIVED` is a statement about the
+  **inputs**. Earlier reports read it as data-only and answered "not measured in a dog"; that is
+  the wrong output for a computational programme.
+- The survival-inversion model prices a **whole program**, not a route. It bounds the
+  conjunction, not the terms, so it is reported at ledger level and attached to **no individual
+  route cell**. Per-route model closure needs independently derived per-agent kill rates.
+- **A survival anchor can never CLOSE anything.** `margin = -ln(10)L/T_t < 0` for every finite
+  treated median at every swept value of the lethal-expansion parameter. Closure still requires
+  censored/cure data or an independently derived kill rate above the bar.
+- The model assumes exponential net growth and a fixed lethal burden threshold. Gompertzian
+  slowing would lower the late bar and make closure *easier*, so the error is conservative in
+  the direction that matters — but it is an assumption, not a measurement.
+- Untreated arms for histiocytic sarcoma, osteosarcoma and multiple myeloma are
+  `consensus:`-graded rather than PMID-anchored; their fold-shortfall figures inherit that grade.
+- A **censored** treated median is a lower bound and cannot establish a finite growth rate. The
+  module refuses to conclude for such arms (hepatocellular carcinoma is the only one flagged)
+  rather than reporting a spuriously small margin.
+- Only **7 of 22** diseases carry a matched treated/untreated median pair. The criterion does
+  not reach the other fifteen until anchors exist for them.

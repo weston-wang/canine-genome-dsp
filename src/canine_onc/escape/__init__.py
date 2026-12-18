@@ -179,6 +179,16 @@ from canine_onc.escape.metabolic_dependency import (
     plasticity_floor,
 )
 from canine_onc.escape.methodological import methodological_ledger
+from canine_onc.escape.model_closure import (
+    LETHAL_EXPANSION_LOGS,
+    ModelMargin,
+    achieved_kill_per_day,
+    fold_kill_required,
+    growth_bar_per_day,
+    model_margin,
+    model_margin_ledger,
+    sweep_model_margin,
+)
 from canine_onc.escape.niche_protection import (
     NicheProtection,
     effective_kill,
@@ -444,6 +454,8 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "analyse_program",
     "CouplingRow",
     "CombinationVerdict",
+    "LETHAL_EXPANSION_LOGS",
+    "ModelMargin",
     "ASSAY_GUIDED_RESCUE",
     "EX_VIVO_PLATFORM",
     "PatientScope",
@@ -453,6 +465,12 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "coupling_analysis",
     "coupling_summary",
     "combination_analysis",
+    "achieved_kill_per_day",
+    "fold_kill_required",
+    "growth_bar_per_day",
+    "model_margin",
+    "model_margin_ledger",
+    "sweep_model_margin",
     "admissible_sensitive_fraction",
     "personalization_effect",
     "scope_is_expressible",
