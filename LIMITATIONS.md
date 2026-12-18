@@ -2493,3 +2493,51 @@ disagreement between routes rather than as the typo it would be. Report 109's mo
 value and a test pins the count at 13; consolidation into a single `cns_kinetics`-level definition
 is deferred. This supersedes report 108's narrower note about the triply-defined
 `BACKBONE_KILL_SWEEP`.
+
+## Report 110 — L6's rate closes once the steroid is substituted; its schedule does not
+
+**What closed.** Among the eight congeners in one measured Caco-2 efflux table (PMID 22464980),
+dexamethasone (2.1) is the lowest-effluxed high-potency systemic glucocorticoid, against
+prednisolone's 4.5. Substituted at equipotent dosing — under which the potency difference cancels,
+because access is a concentration ratio and both agents run at the same plasma-to-EC50 ratio
+through NR3C1, so `k_cns = φ·k` is the self-consistent form and no transferred potency figure
+enters — the access bracket moves from 0.2222–0.3333 to 0.4762–0.7143 and does not overlap it.
+Report 109's deciding sweep over the measured P-gp induction range returns ROBUSTLY_CLOSED
+(2002/2002) in place of PARAMETER_SENSITIVE (1146/2002), with tolerance rising from 1.488 to 3.190
+against a measured ceiling of 2.0. On rate, the compartment arm closes.
+
+**What did not.** Closing on rate says nothing about how long the rate must be held. The reservoir
+clears in 158 days; the compartment takes 261–767 days, because the nitrosourea arm delivers
+exactly the bar and the steroid alone carries the decline. The only measured canine
+chronic-dexamethasone exposure found (PMID 3343186) is a *topical* ophthalmic study reporting
+adrenal suppression from week 2 and hepatic vacuolation at 8–16 weeks — weeks to a few months of
+canine experience against a requirement of eight months to two years.
+
+**The 112 days is not read as a ceiling.** PMID 3343186 ran a topical dose, reported all dogs
+healthy and muscle normal, and bounds no systemic oncologic schedule numerically. Converting it
+into a tolerance limit would be manufacturing a closure criterion the paper does not supply. It is
+used for order of magnitude only.
+
+**Where the conjunction now fails.** The tandem CD19/CD20 effector is the only arm with full CNS
+access, so it is the only one that shortens the schedule materially — to 88–111 days. It is also
+the arm with the weakest canine evidence in the table: report 086 flagged its unjustified
+`momp_dependent=False`, the construct is in vitro only in dogs (PMID 42480604), and the one
+first-in-canine trial of its antigen class did not persist, did not deplete B cells and induced
+CD20-negative outgrowth (PMID 41376156). At the declared seeding top the three-arm schedule is 111
+days against a 112-day window — a one-day margin on a canine seeding rate nobody has measured,
+thinner than the uncertainty in any input it rests on. Reported, not banked.
+
+**A favourable reading stated and refused.** PMID 9452971 reports prednisolone rapidly absorbed
+from rat small intestine and concludes the 6α-methyl group is P-gp's substrate requirement, which
+would void report 109's bracket entirely. It reconciles with PMID 22464980 through passive
+permeability: a transporter competing against fast passive influx moves a small share of the flux,
+so a 4.5-fold asymmetry need not visibly slow intestinal absorption, while at the blood-brain
+barrier the passive term for a polar steroid is far smaller and the same transporter has *more*
+leverage. Reading the intestinal result into the brain is the reading that would favour closure,
+and it is refused rather than quietly adopted.
+
+**Unpaid.** Equipotency is stipulated, not measured in dogs (swept over sixteen-fold; 36% of
+headroom at the worst corner). No canine dexamethasone CSF-to-plasma ratio exists in this
+analysis. Dexamethasone's induction fold is carried at prednisolone's transferred 1.6–2.0×. The
+tandem effector's priced rate and full CNS access are `ARM_TABLE`'s, unsupported by any canine
+in-vivo result.

@@ -12923,3 +12923,233 @@ def test_report_109_module_is_exported():
         )
         == 13
     )
+
+
+# ----------------------------------------------------------------------------------------
+# Report 110 -- L6's steroid substituted for the one the same assay effluxes least
+# ----------------------------------------------------------------------------------------
+
+
+def test_report_110_dexamethasone_is_chosen_on_the_measurement():
+    """The congener ordering comes from the published table, not from the verdict."""
+    from canine_onc.escape import l6_steroid_substitution as m
+    from canine_onc.escape.l6_glucocorticoid_access import CORTICOSTEROID_EFFLUX_RATIOS
+
+    choice = m.dexamethasone_is_the_forced_choice()
+    assert choice["chosen"] == "dexamethasone"
+    assert choice["its_efflux_ratio"] == m.DEXAMETHASONE_EFFLUX_RATIO == 2.1
+    # It is the lowest of the eligible congeners, and the ratio is the table's own.
+    assert m.DEXAMETHASONE_EFFLUX_RATIO == CORTICOSTEROID_EFFLUX_RATIOS["dexamethasone"]
+    assert m.DEXAMETHASONE_EFFLUX_RATIO < CORTICOSTEROID_EFFLUX_RATIOS["prednisolone"]
+    # Every excluded congener carries a reason that is a property of the agent.
+    for name, reason in m.WHY_NOT_THE_OTHER_CONGENERS.items():
+        assert name in CORTICOSTEROID_EFFLUX_RATIOS
+        assert len(reason) > 15
+    # The two lowest-effluxed congeners are excluded on potency, not kept because they flatter.
+    assert "hydrocortisone" in m.WHY_NOT_THE_OTHER_CONGENERS
+    assert "prednisone" in m.WHY_NOT_THE_OTHER_CONGENERS
+
+
+def test_report_110_substitution_more_than_doubles_the_access():
+    """Same assay, same non-P-gp floor, only the agent changes."""
+    from canine_onc.escape import l6_steroid_substitution as m
+    from canine_onc.escape.l6_glucocorticoid_access import prednisolone_access_bracket
+
+    dexa_lo, dexa_hi = m.dexamethasone_access_bracket().edges
+    pred_lo, pred_hi = prednisolone_access_bracket().edges
+    assert dexa_lo > pred_hi  # the brackets do not even overlap
+    assert dexa_lo / pred_lo == pytest.approx(4.5 / 2.1)
+    assert dexa_lo == pytest.approx(1.0 / 2.1)
+    assert dexa_hi == pytest.approx(1.5 / 2.1)
+
+
+def test_report_110_the_rate_closes_where_report_109s_did_not():
+    """Report 109's deciding sweep, re-run on the substituted agent, is robust."""
+    from canine_onc.escape.l6_glucocorticoid_access import sweep_induction_factor
+    from canine_onc.escape.l6_steroid_substitution import sweep_induction_on_dexamethasone
+    from canine_onc.escape.robustness import RobustVerdict
+
+    pred = sweep_induction_factor()
+    dexa = sweep_induction_on_dexamethasone()
+    # Same parameter, same range: only the efflux ratio differs.
+    assert (dexa.lo, dexa.hi) == (pred.lo, pred.hi)
+    assert pred.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert dexa.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert dexa.n_closed == dexa.n_samples
+    # And the closure is declared as closure on rate only.
+    assert any("RATE only" in c for c in dexa.contingent_on)
+
+
+def test_report_110_the_compartment_not_the_reservoir_sets_the_schedule():
+    """The nitrosourea arm sits on the bar, so the steroid alone carries the decline."""
+    from canine_onc.escape.l6_steroid_substitution import (
+        schedule_table,
+        the_reservoir_is_not_the_slow_part,
+    )
+
+    res = the_reservoir_is_not_the_slow_part()
+    assert res["reservoir_days_to_one_cell"] == pytest.approx(158.0, abs=1.0)
+    two_arm = [
+        r for r in schedule_table() if "tandem" not in r.label and "dexamethasone" in r.label
+    ]
+    assert all(r.days_to_one_cell > res["reservoir_days_to_one_cell"] for r in two_arm)
+
+
+def test_report_110_the_schedule_is_the_blocker():
+    """Rate closes; 261-767 days of continuous glucocorticoid does not."""
+    from canine_onc.escape import l6_steroid_substitution as m
+
+    blocker = m.the_schedule_is_the_new_blocker()
+    assert blocker["rate_closes"] == "ROBUSTLY_CLOSED"
+    assert blocker["verdict"] == "L6 remains PARTIAL"
+    two_lo, two_hi = blocker["two_arm_days_required"]
+    assert 255.0 < two_lo < 270.0
+    assert 750.0 < two_hi < 780.0
+    # Every two-arm schedule exceeds the measured canine exposure window.
+    assert two_lo > m.CANINE_HEPATIC_CHANGE_WINDOW_DAYS[1]
+
+
+def test_report_110_the_three_arm_margin_is_one_day_and_is_not_banked():
+    """The arm that fixes the schedule leaves a margin thinner than its own uncertainty."""
+    from canine_onc.escape import l6_steroid_substitution as m
+
+    blocker = m.the_schedule_is_the_new_blocker()
+    three_lo, three_hi = blocker["three_arm_days_required"]
+    assert three_lo < three_hi <= m.CANINE_HEPATIC_CHANGE_WINDOW_DAYS[1]
+    assert blocker["three_arm_margin_days"] == pytest.approx(1.0, abs=0.5)
+    assert "not a closure" in blocker["and_that_margin_is_on_an_unmeasured_parameter"]
+    # And the arm is named as the weakest in the table, with its canine evidence cited.
+    weakest = m.THE_ARM_THAT_FIXES_THE_SCHEDULE_IS_THE_WEAKEST
+    assert "42480604" in weakest and "41376156" in weakest and "086" in weakest
+    assert "nothing is withdrawn from it either" in weakest
+
+
+def test_report_110_does_not_read_the_toxicity_paper_as_a_ceiling():
+    """A topical ophthalmic study is not converted into a systemic tolerance limit."""
+    from canine_onc.escape import l6_steroid_substitution as m
+
+    note = m.THE_TOXICITY_PAPER_FIXES_NO_CEILING
+    assert "topical" in note
+    assert "bound no systemic oncologic schedule numerically" in note
+    assert "manufacturing a closure criterion" in note
+    assert m.CANINE_ADRENAL_SUPPRESSION_ONSET_DAYS == 14.0
+    assert m.CANINE_HEPATIC_CHANGE_WINDOW_DAYS == (56.0, 112.0)
+
+
+def test_report_110_refuses_the_reading_that_would_favour_closure():
+    """PMID 9452971 would void the bracket; the module states and refuses that reading."""
+    from canine_onc.escape import l6_steroid_substitution as m
+
+    note = m.THE_TWO_ASSAYS_ARE_RECONCILABLE
+    assert "9452971" in note and "22464980" in note
+    assert "MORE leverage, not less" in note
+    assert "favour closure" in note and "refused rather than quietly adopted" in note
+
+
+def test_report_110_equipotency_is_stipulated_and_swept():
+    """The load-bearing stipulation is swept over a sixteen-fold range, not asserted."""
+    from canine_onc.escape import l6_steroid_substitution as m
+
+    res = m.sweep_equipotency()
+    assert res.lo == pytest.approx(0.025)
+    assert res.hi == pytest.approx(0.400)
+    assert res.hi / res.lo == pytest.approx(16.0)
+    assert 0.0 < res.closed_fraction < 1.0
+    # The headroom is reported as a rate, and the worst corner closes well below the priced value.
+    assert m.EQUIPOTENCY_HEADROOM_RATE_PER_DAY < 0.100
+    assert m.mechanism_closes_on_rate(
+        m.dexamethasone_access_bracket().raw_access / 2.0, horizon_days=1218.0
+    )
+
+
+def test_report_110_schedule_guard_refuses_a_sub_bar_arm():
+    """A compartment or systemic arm at the bar cannot be given a schedule."""
+    from canine_onc.escape.l6_steroid_substitution import CompartmentSchedule
+
+    with pytest.raises(ValueError, match="never reaches one cell"):
+        CompartmentSchedule(
+            label="at the bar",
+            compartment_kill_per_day=0.090,
+            systemic_kill_per_day=0.250,
+            seeding_rate_per_day=1e-4,
+            days_to_one_cell=None,
+        )
+    with pytest.raises(ValueError, match="never empties the reservoir"):
+        CompartmentSchedule(
+            label="reservoir at the bar",
+            compartment_kill_per_day=0.150,
+            systemic_kill_per_day=0.090,
+            seeding_rate_per_day=1e-4,
+            days_to_one_cell=None,
+        )
+
+
+def test_report_110_days_to_clear_agrees_with_the_nadir_integrator():
+    """The schedule function and report 107's nadir function are the same closed form."""
+    from canine_onc.escape.l6_intrathecal_arm import cns_nadir_cells
+    from canine_onc.escape.l6_steroid_substitution import days_to_clear_the_compartment
+
+    k_cns, k_sys = 0.1614, 0.250
+    days = days_to_clear_the_compartment(
+        compartment_kill_per_day=k_cns, systemic_kill_per_day=k_sys
+    )
+    assert days is not None
+    # Below one cell by the reported day, above it comfortably before.
+    assert (
+        cns_nadir_cells(
+            1e-4,
+            compartment_kill_per_day=k_cns,
+            systemic_kill_per_day=k_sys,
+            horizon_days=days,
+            step_days=0.5,
+        )
+        < 1.0
+    )
+    assert (
+        cns_nadir_cells(
+            1e-4,
+            compartment_kill_per_day=k_cns,
+            systemic_kill_per_day=k_sys,
+            horizon_days=days - 10.0,
+            step_days=0.5,
+        )
+        > 1.0
+    )
+
+
+def test_report_110_changed_no_route_status():
+    """Nine closed, L6 partial, none open, verdict unchanged."""
+    from canine_onc.escape.l6_steroid_substitution import what_the_substitution_moves
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+    moves = what_the_substitution_moves()
+    assert moves["routes_whose_status_changes"] == ()
+    assert moves["l6_before"] == moves["l6_after"] == "PARTIAL"
+
+
+def test_report_110_claim_separates_rate_closure_from_schedule():
+    """The claim says the rate closes and the schedule does not, in the same sentence."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_steroid_substitution import steroid_substitution_claim
+
+    claim = steroid_substitution_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert "closes on rate" in claim.statement
+    assert "does not close on schedule" in claim.statement
+    assert "PARTIAL" in claim.statement
+    assert "3343186" in claim.provenance.source
+    assert any("equipotent dosing" in s for s in claim.provenance.stipulated_inputs)
+    assert any("report 086 flagged" in s for s in claim.provenance.stipulated_inputs)
+
+
+def test_report_110_module_is_exported():
+    """Every public name reaches the package surface."""
+    from canine_onc import escape
+    from canine_onc.escape import l6_steroid_substitution as m
+
+    assert [n for n in m.__all__ if n not in escape.__all__] == []

@@ -2885,3 +2885,69 @@ ledger cannot express, after L4/L8 (report 104) and L5/L9 (report 100).
   One number; collapses the deciding sweep.
 - Report 068 finding 4 against `l6_pivot_bracket` — routed around, not discharged.
 - Consolidation of the thirteen definitions of `LYMPHOMA_BAR_PER_DAY`.
+
+## Report 110 — The rate closes, the schedule does not
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_steroid_substitution` — substitutes L6's steroid for the congener the same
+assay measures as least effluxed, and prices the schedule the resulting rate must be held for.
+
+### What moved
+
+| Before report 110 | After report 110 |
+|---|---|
+| deciding sweep (P-gp induction) **PARAMETER_SENSITIVE 1146/2002** | **ROBUSTLY_CLOSED 2002/2002** on the substituted agent |
+| induction tolerance **1.488** vs measured ceiling 2.0 | **3.190**, clear of it |
+| steroid access **0.2222–0.3333** | **0.4762–0.7143** (non-overlapping) |
+| blocker: the priced parameter's drift | blocker: **one arm's canine persistence** |
+
+### Congener selection, on the measurement
+
+| Congener | ER | Status |
+|---|---|---|
+| hydrocortisone / aldosterone | ≤1.5 | at the non-P-gp floor; no priced lymphoid kill |
+| prednisone | 1.8 | prodrug — the brain sees prednisolone's 4.5 |
+| **dexamethasone** | **2.1** | **chosen: lowest of the high-potency systemic congeners** |
+| fluticasone / beclomethasone | 2.3 / 3.3 | inhaled; no systemic indication |
+| prednisolone | 4.5 | the route's current agent |
+| methylprednisolone | 5.1 | worse; 6α-methyl is the P-gp determinant (PMID 9452971) |
+
+### The schedule table
+
+| Mechanism | k_cns | days to <1 cell |
+|---|---|---|
+| nitrosourea + prednisolone, worst / best | 0.1011 / 0.1233 | 1635 / 550 |
+| nitrosourea + dexamethasone, worst / best | 0.1138 / 0.1614 | 766 / 261 |
+| + tandem CD19/CD20 effector, worst / best | 0.2548 / 0.3024 | **111 / 88** |
+
+Reservoir clearance at `k_sys = 0.250/day` is 158 days, so the compartment — not the reservoir —
+sets the schedule.
+
+### Inventory of new evidence
+
+| PMID | DOI | What it supplies | Species / system |
+|---|---|---|---|
+| 9452971 | [10.1021/js970163u](https://doi.org/10.1021/js970163u) | 6α-methyl as the P-gp substrate determinant; the apparent disagreement reconciled in this module | rat, intestine in situ |
+| 3343186 | — | measured canine chronic dexamethasone exposure: adrenal suppression from week 2, hepatic change at 8–16 weeks, topical ophthalmic | **canine** |
+
+Sourced via PubMed. Reused from earlier reports: 22464980, 10537053, 37756055, 42480604, 41376156.
+
+### Explicitly refused
+
+- Reading PMID 3343186's 112 days as a systemic tolerance ceiling. A topical study that reported
+  all dogs healthy bounds no systemic schedule numerically.
+- Banking the three-arm 111-day schedule against the 112-day window. A one-day margin on an
+  unmeasured canine seeding rate is a coincidence, not a closure.
+- Reading PMID 9452971 as evidence that P-gp is irrelevant to prednisolone's brain access. That
+  reading would void report 109's bracket and favour closure; it imports an intestinal result into
+  a tissue whose competing passive term differs.
+
+### Still owed
+
+- A canine in-vivo persistence and B-cell-depletion readout for the tandem CD19/CD20 construct.
+  This is now the binding blocker on L6.
+- A canine dexamethasone CSF:plasma ratio.
+- A measured canine glucocorticoid equipotency ratio (stipulated here, swept sixteen-fold).

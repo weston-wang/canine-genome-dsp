@@ -263,6 +263,42 @@
           "route_sweeps": "all_monotone true, interior_bands none, n_swept_parameters 8 (unchanged)",
           "guard_consistency": "matches_the_pinned_expectation true"
         }
+      },
+      {
+        "id": "CP-085",
+        "title": "L6's compartment arm closes on rate once the steroid is substituted; the schedule it needs does not",
+        "report": "reports/110_the_rate_closes_the_schedule_does_not.md",
+        "module": "canine_onc.escape.l6_steroid_substitution",
+        "claim_level": "computationally_predicted",
+        "route_status_change": "none -- lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN, NOT DURABLE",
+        "finding": "Among the eight congeners in one measured Caco-2 efflux table (PMID 22464980), dexamethasone (2.1) is the lowest-effluxed high-potency systemic glucocorticoid against prednisolone's 4.5; methylprednisolone is worse (5.1, the 6-alpha-methyl determinant, PMID 9452971), prednisone is a prodrug delivering prednisolone, and the floor congeners carry no priced lymphoid kill. Substituted at equipotent dosing -- under which the potency difference cancels, because access is a concentration ratio and both agents run at the same plasma-to-EC50 ratio through NR3C1 -- the access bracket moves to 0.4762-0.7143, non-overlapping with prednisolone's, and report 109's deciding sweep returns ROBUSTLY_CLOSED 2002/2002 in place of PARAMETER_SENSITIVE 1146/2002, with induction tolerance rising from 1.488 to 3.190 against a measured ceiling of 2.0. On rate, the compartment arm closes. On schedule it does not: the reservoir clears in 158 days but the compartment needs 261-767, because the nitrosourea arm delivers exactly the bar and the steroid alone carries the decline. Adding the only full-CNS-access arm cuts that to 88-111 days -- and that arm is in vitro only in dogs (PMID 42480604) with its antigen class failing to persist in the one canine trial (PMID 41376156), and at the declared seeding top its schedule is 111 days against a 112-day measured canine window. L6 remains PARTIAL, now blocked on one effector arm's canine persistence.",
+        "grade": "TRANSFERRED",
+        "transfers": [
+          "human intestinal epithelium -> canine brain endothelium, for the access fraction",
+          "prednisolone's induction fold -> dexamethasone (PMID 10537053 evidences direction, not fold)"
+        ],
+        "evidence_pmids": [
+          "22464980",
+          "9452971",
+          "3343186",
+          "10537053",
+          "37756055",
+          "42480604",
+          "41376156"
+        ],
+        "refused": [
+          "reading PMID 3343186's 112 days as a systemic tolerance ceiling; it is a topical ophthalmic study that reported all dogs healthy and bounds no systemic schedule",
+          "banking the three-arm 111-day schedule against that 112-day window -- a one-day margin on an unmeasured canine seeding rate is a coincidence of provenance, not a closure",
+          "reading PMID 9452971 as evidence that P-gp is irrelevant to prednisolone's brain access, which would void report 109's bracket and favour closure; it imports an intestinal result into a tissue whose competing passive term differs"
+        ],
+        "stipulated_and_swept": "equipotency, swept over a sixteen-fold range of the steroid's systemic rate (0.025-0.400/day, PARAMETER_SENSITIVE 1363/2002); the worst corner still closes on rate down to 0.0636/day, 63.6% of the priced prednisolone rate",
+        "falsified_by": "a canine in-vivo persistence and B-cell-depletion readout for the tandem CD19/CD20 construct. Persistence at the priced rate makes the three-arm schedule 88-111 days and the compartment arm deliverable; behaviour like PMID 41376156's anti-CD20 CAR-T reverts the schedule to 261-767 days of continuous glucocorticoid.",
+        "tests": 14,
+        "audits_after": {
+          "closure_guards": "all_guarantees_hold true, regressions none",
+          "route_sweeps": "all_monotone true, interior_bands none, n_swept_parameters 8 (unchanged)",
+          "guard_consistency": "matches_the_pinned_expectation true"
+        }
       }
     ],
     "proposed": [
