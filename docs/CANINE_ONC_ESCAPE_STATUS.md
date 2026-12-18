@@ -3162,3 +3162,38 @@ penetration objections. None depends on how growth was wired.
 
 **Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
 the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.
+
+## Report 115 — the fourth agent eliminates the overshoot; one transfer stops the closure
+
+**The question report 114 left unasked.** Report 114 tolerated a bounded overshoot (median 34.4 d,
+max 65.8 d) and went PARTIAL for want of a toxicity ceiling to adjudicate it. The alternative is to
+*eliminate* the overshoot rather than tolerate it. Scanning the non-cycle-specific supply upward
+gives a requirement of **0.16265/day** — a deficit of 0.06265/day over prednisolone alone, which is
+0.696x the lymphoma bar. That number is derived before any agent is chosen.
+
+**The agent.** According to PubMed, thiotepa is one of only three or four agents in routine
+intrathecal use, named independently by PMID 12057097, PMID 15813508, PMID 9696379 (indexed under
+*Alkylating Agents*) and PMID 26827696; two of them state intra-CSF therapy is efficacious chiefly
+for haematopoietic neoplasms, with lymphoma among the best responders — the programme's own
+histology. An alkylator forms DNA adducts in any cell-cycle phase, so it is not bound by the
+`ln2/Tpot` ceiling of report 113.
+
+**Result.** At the repository's alkylator-class rate (0.1500/day) with access 1.0, **1552/1552
+in-scope points close with 0 overshoots**, against **432/1552 with glucocorticoid alone (1120
+overshoots)**. The in-scope sets are identical, so the fourth agent and not the scoping does the
+work. Unchanged at systemic-completion caps of 365/730/1000/3650 d. All four declared seeding
+decades close. The Tpot decomposition at the four-agent rate is 666 closing, **0 compartment
+overshoots**, 335 backbone failures, 0 quasi-steady floors.
+
+**Why still PARTIAL.** The deciding sweep is now the **site transfer**: both non-cycle-specific arms
+are priced from systemic canine rates and granted CSF access of 1.0. A common discount is tolerated
+only to 65.1% — a margin of **1.537x**, not the 2.39x the marginal agent suggests.
+`sweep_site_transfer_discount` returns PARAMETER_SENSITIVE (297/2002, 14.84%), `_status_from_sweep`
+maps that to PARTIAL, and `RouteDecision.__post_init__` would refuse a CLOSED status set against it.
+
+**The experiment that settles it.** A CSF lymphoid-kill rate for an intrathecal alkylator or
+glucocorticoid in the dog — serial CSF cytology through a quadruple intrathecal schedule, inverted
+the way report 107 inverted the 25-day relapse interval.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.

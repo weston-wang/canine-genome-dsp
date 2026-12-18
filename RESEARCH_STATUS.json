@@ -380,6 +380,19 @@
         "withdrawn": "Report 113's 'closes iff the cell-loss factor is at least 20.4%', and the 4.92% labelling-index floor derived from it, both artefacts of pinning growth while Tpot varied.",
         "falsifier": "A toxicity ceiling for extended intrathecal glucocorticoid below the ~66-day maximum overshoot would refute the closure in indolent disease; one above it would close the route. No canine datum in this repository supplies either.",
         "negative_result": "Fourth self-caught correction in the 107-114 sequence and the second where the error was publishing a quantity the model had been forced to absorb. The defect class -- a dependent or bracketed quantity used as though it were free -- is still undetected by audit_route_sweeps."
+      },
+      {
+        "id": "CP-090",
+        "report": "reports/115_the_fourth_agent_eliminates_the_overshoot_and_one_transfer_stops_the_closure.md",
+        "claim": "Report 114 tolerated a bounded compartment overshoot; eliminating it instead requires a total non-cycle-specific intrathecal kill of 0.16265/day, a deficit of 0.06265/day (0.696x the lymphoma bar) over prednisolone alone -- a requirement derived before any agent is named. A fourth intrathecal agent of the alkylator class forms DNA adducts in any cell-cycle phase and so is not bound by report 113's ln2/Tpot ceiling; thiotepa is one of only three or four agents in routine intrathecal use (PMID 12057097, 15813508, 9696379, 26827696), two of which name lymphoma among the best intra-CSF responders. At the repository's alkylator-class rate (0.1500/day, access 1.0) all 1552 in-scope plane points close with 0 overshoots, against 432/1552 and 1120 overshoots with glucocorticoid alone over an identical in-scope set; the Tpot decomposition yields 0 compartment overshoots and 335 backbone failures.",
+        "status": "computationally_predicted",
+        "route": "L6",
+        "disease": "lymphoma",
+        "verdict_effect": "none; L6 stays PARTIAL and the programme stays NOT DURABLE",
+        "deciding_sweep": "common systemic-to-CSF site-transfer discount on both non-cycle-specific arms, tolerated only to 65.1% (margin 1.537x) -> PARAMETER_SENSITIVE (297/2002)",
+        "corrects": "its own first reading: the alkylator's 2.39x is the MARGINAL agent's margin, not the programme's, which is 1.537x; quoting it would overstate the closure by 56%",
+        "falsifier": "A measured CSF lymphoid-kill rate for an intrathecal alkylator or glucocorticoid in the dog below 65.1% of the systemic canine rate refutes the closure; at or above it the deciding sweep becomes ROBUSTLY_CLOSED. Serial CSF cytology through a quadruple intrathecal schedule, inverted as report 107 inverted the 25-day relapse interval, supplies it.",
+        "negative_result": "Sixth consecutive failure to close L6. The gap has narrowed monotonically and is now a single site transfer with a 1.537x margin, but four transfers (species, site, class, access) now stack on this route and neither non-cycle-specific arm has any canine CNS-lymphoma precedent. The defect class caught here -- a marginal agent's margin quoted as the programme's -- is the fourth instance of a dependent or bracketed quantity used as though it were free, and audit_route_sweeps still does not detect it."
       }
     ],
     "proposed": [

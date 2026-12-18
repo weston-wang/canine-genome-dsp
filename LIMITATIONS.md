@@ -2681,3 +2681,29 @@ unpaid.
   schedule finding questioned and which this report does not re-answer.
 - **The cancellation identity is exact only at the ceiling.** An intrathecal arm weaker than
   `ln2/Tpot` does not cancel the growth term; that case is not modelled.
+
+## Report 115 — the fourth intrathecal agent (L6, lymphoma)
+
+- **The site transfer is the binding assumption, and it is the deciding sweep.** Both
+  non-cycle-specific compartment arms are priced from *systemic* canine rates and then granted CSF
+  access of 1.0. `sweep_site_transfer_discount` tolerates a common discount only down to 65.1% of
+  that pricing — a margin of 1.537x — and returns PARAMETER_SENSITIVE (297/2002). A CLOSED status
+  set against it would be refused by `RouteDecision.__post_init__`; a regression test pins that.
+- **The programme's margin is 1.537x, not 2.39x.** The alkylator alone supplies 0.1500/day against a
+  requirement of 0.16265/day, so the *marginal* agent clears by 2.39x only because the steroid is
+  already there. Quoting the marginal agent's margin as the programme's would overstate the closure
+  by 56%. Recorded as `THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES`.
+- **Neither non-cycle-specific arm has a canine CNS-lymphoma precedent.** Intrathecal thiotepa is
+  established human practice (PMID 12057097, 15813508, 9696379, 26827696) and intrathecal
+  hydrocortisone is recorded in triple therapy (PMID 11354696), but neither has a reported CSF
+  lymphoid-kill rate in the dog. The alkylator rate is a within-class transfer from the repository's
+  systemic canine nitrosourea rate, not a measurement of thiotepa.
+- **Four transfers now stack on this route**: species (for the ceiling), site (systemic to CSF),
+  class (nitrosourea to thiotepa), and access (granted at 1.0). They are declared, not hidden, but
+  they compound.
+- **The requirement 0.16265/day is derived before any agent is named**, so it is not a fit to
+  thiotepa; but it inherits every assumption of the self-consistent kinetics of report 114,
+  including that the S-phase arm sits exactly at `ln2/Tpot`.
+- **335 of 1,001 Tpot samples still fail**, and every one is a *backbone* failure (`g > k_sys`),
+  not a compartment overshoot. Those are L6-irrelevant and are already inside `BACKBONE_KILL_SWEEP`;
+  counting them against L6 is the error report 114 corrected, not a residual gap.

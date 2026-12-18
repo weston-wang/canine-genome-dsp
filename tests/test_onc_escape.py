@@ -13932,3 +13932,139 @@ def test_report_114_does_not_move_the_lymphoma_program_verdict() -> None:
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
+
+
+# ---------------------------------------------------------------------------
+# report 115 -- the cycle-non-specific fourth agent, and the site transfer that stops it
+# ---------------------------------------------------------------------------
+
+
+def test_the_deficit_the_fourth_agent_has_to_cover() -> None:
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        NITROSOUREA_RATE_PER_DAY,
+        PREDNISOLONE_RATE_PER_DAY,
+    )
+    from canine_onc.escape.l6_quadruple_intrathecal import (
+        NON_CYCLE_SPECIFIC_SUPPLY_PER_DAY,
+        deficit_as_fraction_of_bar,
+        required_non_cycle_specific_per_day,
+    )
+
+    required = required_non_cycle_specific_per_day()
+    assert required == pytest.approx(0.16265, abs=5e-4)
+    # the single glucocorticoid arm is not enough; the shortfall is ~0.7 of the bar
+    assert required > PREDNISOLONE_RATE_PER_DAY
+    assert deficit_as_fraction_of_bar() == pytest.approx(0.696, abs=0.02)
+    assert NON_CYCLE_SPECIFIC_SUPPLY_PER_DAY == pytest.approx(
+        PREDNISOLONE_RATE_PER_DAY + NITROSOUREA_RATE_PER_DAY, rel=1e-12
+    )
+
+
+def test_the_alkylator_and_not_the_scoping_is_doing_the_work() -> None:
+    from canine_onc.escape.l6_quadruple_intrathecal import (
+        the_alkylator_is_doing_the_work,
+        the_scoping_is_insensitive,
+    )
+
+    work = the_alkylator_is_doing_the_work()
+    with_it = work["with_alkylator"]
+    without = work["steroid_only"]
+    # identical in-scope sets, so the comparison is like for like
+    assert work["in_scope_is_identical"] is True
+    assert with_it.all_close
+    assert with_it.overshoots == 0
+    assert without.overshoots > 0
+    assert without.closed_fraction < 0.40
+    # and the systemic cap is not what produces the result
+    rows = the_scoping_is_insensitive()
+    assert len(rows) == 4
+    for _cap, in_scope, closes in rows:
+        assert in_scope == closes
+    assert "Alkylating Agents" in work["practice"]
+    assert "any phase" in work["note"]
+
+
+def test_the_tpot_axis_decomposes_into_backbone_failures() -> None:
+    from canine_onc.escape.l6_quadruple_intrathecal import decompose_the_tpot_axis
+
+    parts = decompose_the_tpot_axis(n=401)
+    # the whole point: no compartment overshoot survives the fourth agent
+    assert parts["compartment_overshoots"] == 0
+    assert parts["closes"] > 0
+    # what looked like sensitivity is the systemic disease outrunning the backbone
+    assert parts["systemic_outgrows_the_backbone"] > 0
+    assert "BACKBONE_KILL_SWEEP" in str(parts["note"])
+
+
+def test_every_declared_seeding_decade_closes_at_the_four_agent_rate() -> None:
+    from canine_onc.escape.l6_quadruple_intrathecal import the_seeding_decades
+
+    rows = the_seeding_decades()
+    assert len(rows) == 4
+    for _sigma, in_scope, closes in rows:
+        assert in_scope > 0
+        assert closes == in_scope
+
+
+def test_the_site_transfer_margin_is_the_one_that_decides() -> None:
+    from canine_onc.escape.l6_quadruple_intrathecal import (
+        site_transfer_floor,
+        sweep_site_transfer_discount,
+        what_the_fourth_agent_moves,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    floor = site_transfer_floor()
+    assert floor == pytest.approx(0.651, abs=0.01)
+    # 1.54x, not the marginal agent's 2.39x
+    assert 1.0 / floor == pytest.approx(1.537, abs=0.02)
+    assert 1.0 / floor < 2.0
+    res = sweep_site_transfer_discount()
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert not res.is_decisive
+    moves = what_the_fourth_agent_moves()
+    assert "stays PARTIAL" in moves["not_moved"]
+    assert "overstate the closure" in moves["the_margin_that_counts"]
+
+
+def test_plane_result_validates_and_reports_fractions() -> None:
+    from canine_onc.escape.l6_quadruple_intrathecal import PlaneResult, plane_result
+
+    with pytest.raises(ValueError, match="cannot be negative"):
+        plane_result(-0.1)
+    empty = PlaneResult(in_scope=0, closes=0, overshoots=0, never_clears=0)
+    assert empty.closed_fraction == 0.0
+    assert not empty.all_close
+
+
+def test_quadruple_claim_declares_a_class_transfer_and_its_stipulations() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_glucocorticoid_access import NITROSOUREA_RATE_PER_DAY
+    from canine_onc.escape.l6_quadruple_intrathecal import quadruple_intrathecal_claim
+
+    claim = quadruple_intrathecal_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transferred_value == NITROSOUREA_RATE_PER_DAY
+    # the transfer direction must say it is a CLASS transfer, not a thiotepa measurement
+    assert "CLASS transfer" in claim.provenance.transfer_direction
+    assert "2.39x" in claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert any("access of 1.0" in s for s in claim.provenance.stipulated_inputs)
+    assert "report-115" in claim.tags
+
+
+def test_the_status_guard_would_refuse_closed_against_a_sensitive_sweep() -> None:
+    """The machinery enforces what report 115 concluded, rather than being consulted after."""
+    from canine_onc.escape.l6_quadruple_intrathecal import sweep_site_transfer_discount
+    from canine_onc.escape.lymphoma_closure_program import _status_from_sweep
+
+    assert _status_from_sweep(sweep_site_transfer_discount()) == "PARTIAL"
+
+
+def test_report_115_does_not_move_the_lymphoma_program_verdict() -> None:
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"

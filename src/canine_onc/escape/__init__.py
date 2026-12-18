@@ -776,6 +776,29 @@ from canine_onc.escape.l6_pivot_bracket import (
     the_derivation_is_not_wired_in,
     the_model_cannot_price_the_glucocorticoid,
 )
+from canine_onc.escape.l6_quadruple_intrathecal import (
+    AN_ALKYLATOR_IS_NOT_GATED_ON_S_PHASE,
+    LONG_HORIZON_DAYS,
+    NON_CYCLE_SPECIFIC_SUPPLY_PER_DAY,
+    SYSTEMIC_COMPLETION_CAP_DAYS,
+    THE_MACHINERY_AND_THE_JUDGEMENT_AGREE,
+    THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES,
+    THE_TPOT_AXIS_WAS_NEVER_A_COMPARTMENT_PROBLEM,
+    THIOTEPA_IS_ROUTINE_INTRATHECAL_PRACTICE,
+    PlaneResult,
+    decompose_the_tpot_axis,
+    deficit_as_fraction_of_bar,
+    plane_result,
+    quadruple_intrathecal_claim,
+    required_non_cycle_specific_per_day,
+    site_transfer_floor,
+    sweep_site_transfer_discount,
+    the_alkylator_is_doing_the_work,
+    the_experiment_that_settles_it,
+    the_scoping_is_insensitive,
+    the_seeding_decades,
+    what_the_fourth_agent_moves,
+)
 from canine_onc.escape.l6_schedule_closure import (
     ARM_TABLE_NITROSOUREA_ACCESS,
     REPORT_110S_RATE_CLOSURE_IS_WITHDRAWN,
@@ -1416,6 +1439,28 @@ from canine_onc.escape.valency_closure import (
 )
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
+    # report 115 -- the cycle-non-specific fourth agent, and the site transfer that stops it
+    "AN_ALKYLATOR_IS_NOT_GATED_ON_S_PHASE",
+    "LONG_HORIZON_DAYS",
+    "NON_CYCLE_SPECIFIC_SUPPLY_PER_DAY",
+    "SYSTEMIC_COMPLETION_CAP_DAYS",
+    "THE_MACHINERY_AND_THE_JUDGEMENT_AGREE",
+    "THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES",
+    "THE_TPOT_AXIS_WAS_NEVER_A_COMPARTMENT_PROBLEM",
+    "THIOTEPA_IS_ROUTINE_INTRATHECAL_PRACTICE",
+    "PlaneResult",
+    "decompose_the_tpot_axis",
+    "deficit_as_fraction_of_bar",
+    "plane_result",
+    "quadruple_intrathecal_claim",
+    "required_non_cycle_specific_per_day",
+    "site_transfer_floor",
+    "sweep_site_transfer_discount",
+    "the_alkylator_is_doing_the_work",
+    "the_experiment_that_settles_it",
+    "the_scoping_is_insensitive",
+    "the_seeding_decades",
+    "what_the_fourth_agent_moves",
     # report 114 -- self-consistent kinetics; report 113's cell-loss threshold withdrawn
     "CELL_LOSS_SCAN",
     "NO_CEILING_IS_ASSERTED",
