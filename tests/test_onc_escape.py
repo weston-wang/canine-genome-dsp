@@ -9,6 +9,7 @@ taxonomy, and the lymphoma worked example reports its OPEN routes faithfully.
 from __future__ import annotations
 
 import inspect
+import itertools
 import math
 
 import pytest
@@ -10356,5 +10357,103 @@ def test_report_094_l4_stays_open_and_the_ledger_does_not_move() -> None:
     assert out["l4_status_before"] == out["l4_status_after"] == "OPEN"
     routes = {r.route: r for r in decide_all_routes()}
     assert routes["L4"].status == ClosureStatus.OPEN.name
+    closed = {r for r, d in routes.items() if d.status == ClosureStatus.CLOSED.name}
+    assert closed == {"L1", "L2", "L3", "L9"}
+
+
+# ---------------------------------------------------------------------------
+# Report 095: L7's efflux axis measured, and the corner five routes share
+# ---------------------------------------------------------------------------
+
+
+def test_report_095_strata_invert_inside_the_admissible_band() -> None:
+    """A treated arm must show positive kill below the untreated bar, or the depth is wrong."""
+    from canine_onc.escape.l7_efflux_resolution import (
+        measured_retained_sensitivity,
+        retained_sensitivity_from_strata,
+    )
+
+    for inv in measured_retained_sensitivity():
+        assert 0.0 < inv.kill_resistant_per_day < 0.090
+        assert 0.0 < inv.kill_sensitive_per_day < 0.090
+        assert inv.kill_resistant_per_day < inv.kill_sensitive_per_day
+    by = {i.endpoint: i for i in measured_retained_sensitivity()}
+    assert by["overall_survival"].retained == pytest.approx(0.9226, abs=1e-3)
+    assert by["overall_survival"].endpoint_matches_the_depth is True
+    # The relapse endpoint is mis-paired with a survival-derived depth; reported, not primary.
+    assert by["relapse_free_period"].endpoint_matches_the_depth is False
+    assert by["relapse_free_period"].retained == pytest.approx(0.7131, abs=1e-3)
+    # An inconsistent median must raise rather than return a small ratio.
+    with pytest.raises(ValueError):
+        retained_sensitivity_from_strata(30.0, 428.0)
+
+
+def test_report_095_measurement_replaces_an_assumption_below_its_own_requirement() -> None:
+    from canine_onc.escape.l7_efflux_resolution import the_residual_is_model_form_not_biology
+
+    out = the_residual_is_model_form_not_biology()
+    assert out["assumed_mean_before"] < out["requirement"]  # the defect report 091 left
+    assert out["fold_over_requirement"] == pytest.approx(2.8036, abs=1e-3)
+    assert out["tail_at_the_assumed_mean"] == pytest.approx(0.6333, abs=1e-3)
+    assert out["tail_by_kappa_at_the_measured_mean"][20.0] < 1e-9
+
+
+def test_report_095_failing_region_is_never_empty_under_a_beta() -> None:
+    """Invariant 7: a 3.4e-10 residual is odds, not a conjunction. No promotion."""
+    from canine_onc.escape.l7_efflux_resolution import (
+        beta_tail_below_requirement,
+        the_residual_is_model_form_not_biology,
+    )
+
+    out = the_residual_is_model_form_not_biology()
+    assert out["failing_region_is_empty"] is False
+    tails = out["tail_by_kappa_at_the_measured_mean"]
+    # Monotone decreasing in concentration, but positive wherever double precision can see it.
+    ordered = [tails[k] for k in sorted(tails)]
+    assert all(a >= b for a, b in itertools.pairwise(ordered))
+    assert beta_tail_below_requirement(0.9578, 20.0) > 0.0
+    for bad in (0.0, 1.0):
+        with pytest.raises(ValueError):
+            beta_tail_below_requirement(bad, 20.0)
+    with pytest.raises(ValueError):
+        beta_tail_below_requirement(0.9578, 0.0)
+
+
+def test_report_095_non_effluxable_floor_clears_the_bar_on_molecular_grounds() -> None:
+    from canine_onc.escape.l7_efflux_resolution import non_effluxable_floor
+
+    out = non_effluxable_floor()
+    assert out["clears_the_bar"] is True
+    assert out["fold_over_bar"] == pytest.approx(2.950, abs=1e-3)
+    assert out["holds_at_the_momp_deficient_corner"] is True
+    assert set(out["arms"]) == {
+        "caninized anti-CD20 mAb",
+        "tandem CD19/CD20 effector",
+        "oncolytic virus",
+    }
+
+
+def test_report_095_residual_is_antigen_loss_shared_by_five_routes() -> None:
+    from canine_onc.escape.l7_efflux_resolution import (
+        the_residual_is_antigen_loss_not_retained_sensitivity,
+    )
+
+    out = the_residual_is_antigen_loss_not_retained_sensitivity()
+    assert out["efflux_axis_only_fold_over_bar"] > 1.0
+    assert out["with_antigen_loss_fold_over_bar"] < 1.0
+    assert out["shared_corner"] == ("antigen_negative", "quiescent", "adherent")
+    assert out["shared_corner_fold_over_bar"] == pytest.approx(0.0482, abs=1e-3)
+    assert set(out["routes_failing_at_this_corner"]) == {"L4", "L5", "L6", "L7", "L8"}
+
+
+def test_report_095_l7_stays_partial_and_the_ledger_does_not_move() -> None:
+    from canine_onc.escape.l7_efflux_resolution import what_the_efflux_resolution_moves
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    out = what_the_efflux_resolution_moves()
+    assert out["routes_promoted"] == ()
+    assert out["l7_status_before"] == out["l7_status_after"] == "PARTIAL"
+    routes = {r.route: r for r in decide_all_routes()}
+    assert routes["L7"].status == ClosureStatus.PARTIAL.name
     closed = {r for r, d in routes.items() if d.status == ClosureStatus.CLOSED.name}
     assert closed == {"L1", "L2", "L3", "L9"}

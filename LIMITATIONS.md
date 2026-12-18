@@ -1998,3 +1998,26 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
   route. The arm table has not been changed; the discrepancy is documented rather than silently
   reconciled, because the two figures measure different things (short-window response vs
   course-averaged kill) and only the latter is what durability needs.
+
+## Report 095 — L7's efflux axis, and the shared corner
+
+- L7's retained sensitivity was **assumed at 0.30, below its own 0.3291 requirement**. It is now
+  measured at **0.9226** (PMID 29958524 inverted at report 094's pinned depth), 2.80× the
+  requirement; P(a dog fails) falls from 6.33e-01 to 3.38e-10.
+- **L7 is still not promoted.** A Beta on (0, 1) has positive mass below any threshold at every
+  finite concentration, so the failing region is never empty; the 0.0 at κ = 1000 is underflow, not
+  an exact zero. Invariant 7 makes durability a conjunction, never odds. The blocker is the model's
+  *form*, not the biology — a bounded-support model of retained sensitivity would close it.
+- **Load-bearing and unverifiable:** the lethal-burden depth is assumed equal in both Pgp strata.
+  The ratio is sensitive to it. Across the full admissible depth range the figure moves only
+  0.9226 → 0.8964, so the conclusion is robust while the point value is not.
+- The RFP inversion (0.7131) is **mis-paired**: the depth is presentation-to-death and derived from
+  untreated survival, so pairing it with a relapse endpoint does not yield a kill rate. Reported
+  rather than discarded; it still clears the requirement by 2.17×.
+- The measurement is **between-dog, not within-tumour** — not a subclone competition measurement.
+- Pgp substrate status is asserted only for the three arms where molecular size and site of action
+  settle it; the six small-molecule arms are conservatively excluded, making the 0.2655/day
+  non-effluxable floor a lower bound.
+- **Five of the six unclosed routes (L4, L5, L6, L7, L8) fail at one shared corner** — the
+  antigen-negative, non-cycling, matrix-adherent cell, where the full nine-arm program delivers
+  0.004339/day (4.8% of the bar). The remaining gap is one well-specified arm, not six diffuse ones.

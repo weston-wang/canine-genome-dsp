@@ -107,6 +107,14 @@
         "falsifier": "an untreated or placebo-controlled canine high-grade multicentric lymphoma cohort with median survival <= 18.06 days would put the derived depth inside the closing region and reopen the coordinate",
         "ledger_effect": "none to the status line; L4 stays OPEN with one coordinate refuted and one live (canine NK persistence half-life >= 5.6 h). Also records a 4.83x over-pricing of prednisolone in program_simulation.ARM_TABLE (0.100/day vs 0.0207/day time-averaged) that costs 0.000793/day at the deciding MOMP-deficient corner and breaks no CLOSED route.",
         "report": "reports/094_l4s_depth_coordinate_is_measured_and_it_refutes.md"
+      },
+      {
+        "id": "CP-071",
+        "claim": "L7 (clonal heterogeneity) in canine B-cell multicentric lymphoma has its retained sensitivity MEASURED rather than assumed: 0.9226 from PMID 29958524's Pgp strata inverted at report 094's pinned depth, 2.80x the 0.3291 requirement, against an assumed 0.30 that sat BELOW it; exact Beta tail P(a dog fails) 6.33e-01 -> 3.38e-10. NOT promoted, because a Beta on (0,1) never has an empty failing region and invariant 7 makes durability a conjunction, never odds. Separately, three arms are not P-glycoprotein cargo on molecular grounds and deliver 0.2655/day = 2.950x the bar MOMP-independently, so the efflux axis is met. The residual is antigen loss: at the antigen-negative + quiescent + adherent corner the full nine-arm program delivers 0.004339/day (4.8% of bar), and L4, L5, L6, L7 and L8 ALL fail at that one corner.",
+        "evidence": "canine_onc.escape.l7_efflux_resolution; PMID 29958524 (33 dogs, Pgp IHC, OST/RFP by stratum), report 094's pinned depth from PMID 9839202; exact regularised incomplete beta rather than Monte Carlo; 6 tests in tests/test_onc_escape.py",
+        "falsifier": "a canine anti-CD20 or tandem-effector arm measured to retain activity against CD20-negative outgrowth would break the antigen-loss collapse; a Pgp stratum whose derived kill inverts outside (0, bar) would break the inversion",
+        "ledger_effect": "none to the status line; L7 stays PARTIAL with its reason changed from an assumption below its requirement to a measurement 2.80x above it, blocked only by model form. The remaining program gap collapses to ONE requirement: a MOMP-independent, antigen-independent, division-independent arm at >= 0.090/day would move L4, L5, L6, L7 and L8 together.",
+        "report": "reports/095_l7s_efflux_axis_is_measured_and_five_routes_share_one_corner.md"
       }
     ],
     "proposed": [

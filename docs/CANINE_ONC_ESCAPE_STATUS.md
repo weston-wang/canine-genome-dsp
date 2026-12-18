@@ -2333,3 +2333,30 @@ NOT DURABLE.** L4's reason moves from "identifiable and unmeasured, twice" to "o
 refuting, one still live" (canine NK persistence half-life ≥ 5.6 h, report 062).
 
 Module: `canine_onc.escape.l4_depth_resolution`. Report: `reports/094_*.md`.
+
+## Report 095 — L7's efflux axis measured; five routes share one corner
+
+**Ingested (new to this repository):** PMID 29958524 — Vajdovich et al., *Acta Vet Hung* 2018 —
+33 dogs, Pgp IHC, CHOP ± L-asparaginase; OST 240 d (Pgp ≥ 35%) vs 428 d, RFP 95 d vs 232 d.
+
+Report 094's pinned depth converts any canine median survival into a derived kill, so L7's retained
+sensitivity stops being assumed. Measured at **0.9226** (OST, the endpoint the depth is defined
+against), **2.80× the 0.3291 requirement**, against an assumed 0.30 that sat *below* it. Exact Beta
+tail: P(a dog fails) 6.33e-01 → **3.38e-10**.
+
+**Not promoted.** A Beta on (0, 1) never has an empty failing region; invariant 7 makes durability a
+conjunction, never odds. The blocker is model form, not biology.
+
+**Mechanistic floor:** three arms are not P-glycoprotein cargo on molecular grounds (≈150 kDa IgG,
+protein/cell effector, replicating virus) and deliver **0.2655/day = 2.950× the bar**,
+MOMP-independently. The efflux axis is met with a 2.95× margin — consistent with L1 CLOSED.
+
+**The larger result:** with antigen loss the non-effluxable set collapses to the oncolytic alone at
+0.283× the bar, and at the antigen-negative + quiescent + adherent corner the full nine-arm program
+delivers **0.004339/day, 4.8% of the bar**. **L4, L5, L6, L7 and L8 all fail at that one corner.**
+The remaining gap is a single requirement: one MOMP-independent, antigen-independent,
+division-independent arm at ≥ 0.090/day would move all five.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN (L4) → NOT DURABLE.**
+
+Module: `canine_onc.escape.l7_efflux_resolution`. Report: `reports/095_*.md`.

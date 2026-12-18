@@ -1030,6 +1030,30 @@ def _decide_l7() -> RouteDecision:
                 "the program holds. The conjunction still fails, and this route still contributes "
                 "a non-empty set of uncovered dogs to that failure."
                 ),
+            (
+                "CENTRAL VALUE MEASURED in report 095, and the residual relocated. This cell's "
+                "retained sensitivity had been ASSUMED at 0.30 -- below its own 0.3291 "
+                "requirement, which is what kept the closeable stratum small. Report 094's pinned "
+                "lethal-burden depth converts any canine median survival into a derived "
+                "course-averaged kill, and PMID 29958524 (33 dogs, Pgp IHC on CHOP +/- "
+                "L-asparaginase; OST 240 d at Pgp >= 35% vs 428 d below) inverts to a MEASURED "
+                "retained sensitivity of 0.9226, 2.80x the requirement. The exact Beta tail "
+                "(regularised incomplete beta, not Monte Carlo) falls from 6.33e-01 to 3.38e-10. "
+                "The route is NOT promoted: a Beta on (0, 1) has positive mass below any "
+                "threshold at every finite concentration, so the failing region is never empty, "
+                "and invariant 7 makes durability a conjunction rather than odds -- the blocker is "
+                "the model's FORM, not the biology. Separately, three arms are not "
+                "P-glycoprotein cargo on molecular grounds (a ~150 kDa IgG, a protein/cell "
+                "effector, a replicating virus) and deliver 0.2655/day = 2.950x the bar "
+                "MOMP-independently, so the efflux axis is MET with margin, consistent with L1. "
+                "What actually blocks this route is antigen loss: with antigen_negative set the "
+                "non-effluxable set collapses to the oncolytic alone at 0.283x the bar, and at "
+                "the antigen-negative AND quiescent AND adherent corner the full nine-arm program "
+                "delivers 0.004339/day, 4.8% of the bar. L4, L5, L6, L7 and L8 all fail at that "
+                "one corner, so the remaining gap is a single requirement -- one "
+                "MOMP-independent, antigen-independent, division-independent arm at >= 0.090/day "
+                "-- rather than five separate ones."
+                ),
         ),
     )
 
