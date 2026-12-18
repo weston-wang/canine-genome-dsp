@@ -430,3 +430,38 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - **The three inconsistent penetration values that previously coexisted in this codebase (0.40,
   0.50, 0.40) have not been reconciled in `regimen_margin`.** Report 042 derives the form; it does
   not rewrite the priced catalogue, so the inconsistency is documented rather than removed.
+
+## The whole-program simulation (report 043)
+
+- **Trait independence at initialisation.** State occupancies are the product of independent trait
+  frequencies across all five traits. Report 042 flagged this for the two antigen loci; here it
+  applies to resistance, quiescence, adherence and plasticity as well. **Any positive correlation
+  between chemo-resistance and antigen loss populates the 16-state hole at a lower mutation rate
+  than the pivot implies**, and that is the most consequential assumption in the model.
+- **Four of the seven arms rest on ceiling transfers.** Pricing the cellular effector at its bracket
+  floor is the pessimistic end of an *optimistic bound*, which is not a floor on canine performance.
+  `ProgramArmSet.ceiling_arms` names them so a reader cannot miss it.
+- **The arm table's kill rates are propagated, not validated.** `nitrosourea` 0.150 and
+  `L-asparaginase + CB-839` 0.120 are class-level allocations; `verdinexor` 0.270 is contradicted by
+  its own phase-II durability (ORR 37%). The simulation inherits every one of these weaknesses and
+  does not test any of them.
+- **Per-arm trait-retention factors are assumptions.** Only the nitrosourea's quiescent retention
+  (0.10–0.50, report 040) carries a written transfer justification. The adherent retentions and the
+  remaining quiescent retentions follow the mechanisms earlier reports established but have no
+  canine number.
+- **720 days is not a canine lymphoma protocol.** Standard protocols run 19–25 weeks. The model says
+  what duration the stated kill rates imply; it says nothing about tolerability, and **cumulative
+  alkylator toxicity over two years is a real and entirely unmodelled constraint**. A result that
+  requires two years of continuous multi-agent therapy should be read as a statement about the
+  arithmetic, not as a protocol.
+- **A 1e43-cell residual is not a prediction.** It is a demonstration that the model contains a
+  state nothing opposes. Unbounded exponential growth past any physical limit means the model has
+  left its domain of validity, and the correct reading is "this state is untouched", not a number.
+- **Kills add (Bliss independence)** — the same additivity `delivery_calibration` calibrated CHOP
+  against, but an assumption nonetheless. Antagonism between arms is not modelled, and
+  `L-asparaginase` added to rabacfosadine **measurably worsened** canine outcome (PMID 32064697),
+  which is an observed antagonism this additive model cannot represent.
+- **Reversible, non-genetic antigen modulation is outside the model.** It would populate the hole
+  with no mutation at all, and neither report 042's mutation supply nor this simulation bounds it.
+- **The per-route ledgers were not rewritten.** The simulation's conditional closure of the
+  conjunction does not change any route's status, and the two claims must not be conflated.

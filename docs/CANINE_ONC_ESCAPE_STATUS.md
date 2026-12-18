@@ -943,3 +943,53 @@ assay (L7, 2.955e−7/division), a brain:plasma unbound AUC ratio (L6, τ_eq 28.
 cellular-effector dose-finding study with a **log-burden** readout (L4/L9, 0.198 and 0.180/day), a
 quiescent-vs-cycling cytotoxicity assay (L5, ratio 0.189), and flow cytometry for the
 stroma-contacted fraction (L8, ~0.63).
+
+## Report 043 — the whole program simulated: the conjunction closes under two named conditions
+
+The previous twelve reports asked the ten routes **one at a time** with unanimity sweeps — a method
+that cannot return a closure when a range is wide, and that answers a question nobody is treated by.
+A dog has one tumour whose cells carry **combinations** of traits. This simulates that: five binary
+traits × two compartments = **64 states**, L4 applied as a multiplier on the MOMP-dependent arms.
+Linear within each trait combination, so the solution is a **closed-form 2×2 matrix exponential** —
+no integrator, no tolerance (checked against `scipy.linalg.expm` to 1e−9).
+
+**A false negative caught in the first run:** a deterministic ODE exponentiated a **0.086-cell**
+founder into 4.4e4 cells — the last-cell fallacy run *backwards*. States below one expected founder
+are no longer instantiated; 32 of 64 then have no founder, and the residual falls to 182 cells.
+
+**The effector is what makes the program work at all** (180 d, N₀ = 1e11):
+
+| program | residual | eradicated |
+|---|---|---|
+| no cellular effector | **3.88e11** (above the starting burden) | no |
+| + effector at bracket floor (0.141/day) | **182 cells** | no |
+| + effector at bracket top (0.397/day) | 1.8e−14 | **yes** |
+
+**The residue is one corner:** CNS × chemo-resistant × adherent — **L6 × L7 × L8** — at a net
+−0.0228/day, reached only by the trafficking effector. Negative, so that corner is a **duration**
+problem, the first route in thirteen reports to reduce to a variable a clinician controls.
+
+**The program has a hole: 16 of 64 states have a kill of exactly `0.0000/day`.** Every chemotherapy
+arm falls *together* to the measured cross-resistant tail (PMID 38961691 forbids independence) and
+both antigen arms fall *together* to antigen loss. A zero-kill state grows at the full bar forever,
+so **no duration, potency or schedule reaches it** — which is why the worst-case residual *grows*
+with treatment time. Filling it needs an arm that is neither chemotherapeutic nor antigen-directed.
+
+**Whether the hole is occupied is report 042's closed-form pivot**, `mu = 2.955e−7`. Ensemble of 256
+draws over every uncertain parameter, effector at its pessimistic floor:
+
+| `mu` | 180 d | 360 d | 720 d | 1440 d |
+|---|---|---|---|---|
+| full range 1e−7 – 1e−6 | 9/256 | 115/256 | 230/256 | 230/256 — **never all** |
+| below pivot 1e−8 – 1e−7 | 9/256 | 121/256 | **256/256 ERADICATED_IN_ALL** | — |
+
+**The conjunction closes, as a cell count, iff (1) the dual-antigen-negative chemo-resistant founder
+pool is empty and (2) therapy runs ≈720 days at the pessimistic effector price** — 180 days at its
+bracket top. Above the pivot, condition (2) is irrelevant and longer therapy is worse.
+**Potency and duration do not substitute for founder absence.**
+
+This **corrects** reports 034–042's closing statement. It is not "five experiments retire five
+pivots": **one** measurement — the per-division antigen-loss rate — gates the entire conjunction, and
+the other four only set the required duration. The per-route ledgers are deliberately not rewritten
+(still 2 CLOSED / 8 PARTIAL / 0 OPEN): a simulation of a conjunction is a different claim from ten
+route verdicts.

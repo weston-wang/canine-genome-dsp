@@ -4548,3 +4548,150 @@ def test_both_new_models_declare_their_error_direction_as_generous():
     note = l6_kinetic_ledger()["claim"].provenance.note.lower()
     assert "generous to the therapy" in note
     assert "ceiling" in note
+
+
+# --- report 043: the whole-program 64-state simulation ---------------------------------
+
+
+def test_the_closed_form_matrix_exponential_is_exact():
+    """A closed form must match a reference implementation, or the dynamics are unverified."""
+    import numpy as np
+
+    from canine_onc.escape.program_simulation import two_by_two_expm
+
+    scipy_linalg = pytest.importorskip("scipy.linalg")
+    rng = np.random.default_rng(7)
+    for _ in range(200):
+        a = rng.uniform(-3.0, 3.0, size=(2, 2))
+        a[0, 1], a[1, 0] = abs(a[0, 1]), abs(a[1, 0])  # the reachable branch: q, r >= 0
+        assert np.allclose(two_by_two_expm(a), scipy_linalg.expm(a), atol=1e-9)
+
+
+def test_the_state_space_is_the_escape_universe():
+    """Five binary traits times two compartments is 64 states, one per escape combination."""
+    from canine_onc.escape.program_simulation import TRAITS, trait_states
+
+    assert len(TRAITS) == 5
+    assert len(trait_states()) == 2 ** len(TRAITS)
+    assert len({tuple(sorted(s.items())) for s in trait_states()}) == 32
+
+
+def test_a_fractional_founder_is_not_a_cell():
+    """The last-cell fallacy run backwards: 0.086 expected cells must not grow to 4e4.
+
+    This failure mode was LIVE in the first run of this module -- a deterministic ODE happily
+    exponentiates a sub-unit founder count. A state with fewer than one expected founder does
+    not exist and is not instantiated.
+    """
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        simulate_program,
+    )
+
+    arm_set = ProgramArmSet("full", ARM_TABLE)
+    guarded = simulate_program(arm_set, days=180.0, initial_cells=1e11)
+    unguarded = simulate_program(
+        arm_set, days=180.0, initial_cells=1e11, seed_only_existing_founders=False
+    )
+    assert guarded.states_without_a_founder
+    assert guarded.total_residual < unguarded.total_residual / 100.0
+
+
+def test_the_program_has_a_hole_and_it_is_sixteen_states_wide():
+    """Zero kill is not a thin margin. No duration or potency reaches a state nothing touches."""
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        TRAITS,
+        missing_arm,
+        state_kill_per_day,
+    )
+
+    holes = missing_arm()
+    assert holes["n_untouched"] == 16
+    traits = dict.fromkeys(TRAITS, False) | {
+        "chemo_resistant": True,
+        "antigen_negative": True,
+    }
+    for in_cns in (False, True):
+        assert state_kill_per_day(
+            ARM_TABLE, traits, in_cns=in_cns, momp_retention=1.0
+        ) == 0.0
+    # And it must name the measurement that forces the chemotherapy arms to fall together.
+    assert "38961691" in holes["why"]
+
+
+def test_the_cellular_effector_is_what_makes_the_program_work_at_all():
+    """Without it the residual is above the starting burden; with it, hundreds of cells."""
+    from dataclasses import replace
+
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        simulate_program,
+    )
+
+    without = simulate_program(
+        ProgramArmSet("no effector", tuple(a for a in ARM_TABLE if "tandem" not in a.name))
+    )
+    with_floor = simulate_program(ProgramArmSet("floor effector", ARM_TABLE))
+    with_top = simulate_program(
+        ProgramArmSet(
+            "top effector",
+            tuple(
+                replace(a, kill_per_day=0.397) if "tandem" in a.name else a
+                for a in ARM_TABLE
+            ),
+        )
+    )
+    assert without.total_residual > 1e10
+    assert with_floor.total_residual < 1e4
+    assert with_top.eradicated is True
+
+
+def test_the_ensemble_verdict_is_never_reported_as_a_probability():
+    """all / none / some, exactly parallel to RobustVerdict. The fraction is a diagnostic."""
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        simulate_ensemble,
+    )
+
+    ev = simulate_ensemble(ProgramArmSet("full", ARM_TABLE), draws=24, seed=3, days=180.0)
+    assert ev.verdict in {
+        "ERADICATED_IN_ALL",
+        "ERADICATED_IN_NONE",
+        "PARAMETER_SENSITIVE",
+    }
+    assert 0.0 <= ev.eradicated_fraction <= 1.0
+    # No field of the verdict object is named as odds.
+    from dataclasses import fields
+
+    from canine_onc.escape.program_simulation import EnsembleVerdict
+
+    names = " ".join(f.name for f in fields(EnsembleVerdict))
+    assert "probability" not in names and "odds" not in names
+
+
+def test_eradication_is_gated_by_the_founder_pool_not_by_potency_or_duration():
+    """The headline: below the pivot the whole 64-state universe dies; above it, never."""
+    from canine_onc.escape.program_simulation import (
+        ARM_TABLE,
+        ProgramArmSet,
+        simulate_ensemble,
+    )
+
+    arm_set = ProgramArmSet("full", ARM_TABLE)
+    below = simulate_ensemble(
+        arm_set, draws=64, seed=1, days=720.0, mu_antigen_range=(1e-8, 1e-7)
+    )
+    above = simulate_ensemble(
+        arm_set, draws=64, seed=1, days=720.0, mu_antigen_range=(1e-7, 1e-6)
+    )
+    assert below.verdict == "ERADICATED_IN_ALL"
+    assert above.verdict != "ERADICATED_IN_ALL"
+    # Above the pivot, longer therapy does not help -- the untouched state grows unopposed.
+    longer = simulate_ensemble(
+        arm_set, draws=64, seed=1, days=1440.0, mu_antigen_range=(1e-7, 1e-6)
+    )
+    assert longer.worst_total_residual > above.worst_total_residual
