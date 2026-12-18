@@ -306,6 +306,11 @@ from canine_onc.escape.l4_joint_feasible_set import (
     the_floor_not_the_ceiling_is_the_obstacle,
     the_joint_set_does_not_close_l4,
 )
+from canine_onc.escape.l4_residual_identifiability import (
+    POST_INFUSION_SAMPLING,
+    l4_is_identifiable_and_unmeasured,
+    l4_residual_routes,
+)
 from canine_onc.escape.l7_stratification import (
     ASSUMED_RETAINED_SENSITIVITY,
     BACKBONE_SWEEP,
@@ -1113,4 +1118,8 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     # report 063 -- the canine NK trial protocol
     "CANINE_NK_TRIAL_PROTOCOL",
     "requirement_at_the_trial_protocol",
+    # report 064 -- L4 residual identifiability
+    "POST_INFUSION_SAMPLING",
+    "l4_is_identifiable_and_unmeasured",
+    "l4_residual_routes",
 ]

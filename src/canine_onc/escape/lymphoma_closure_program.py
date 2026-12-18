@@ -617,6 +617,28 @@ def _decide_l4() -> RouteDecision:
                 "that supplies the potency. The route stays OPEN."
                 ),
             (
+                "RESIDUAL CLASSIFIED in report 064, and the computational work on this route is "
+                "finished. The canine trial that could have bounded NK persistence from below "
+                "collected SIX post-infusion timepoints of PBMC RNA-seq and reported clustering by "
+                "patient rather than by treatment timepoint, so it supplies no positive evidence "
+                "of persistence -- read narrowly as absence of a detectable bulk-blood "
+                "transcriptome signal rather than as evidence the cells did not persist, since "
+                "transferred NK cells traffic into tissue. Both of this route's residuals are then "
+                "classified DIRECT on identifiability.ObservableStatus: the lethal-burden depth is "
+                "one geometric quantity bounded above at 1.9543 logs, and the canine NK persistence "
+                "half-life is one pharmacodynamic quantity an existing assay reads off, each "
+                "entangled with nothing else, and closure_is_computable is True for both. That is "
+                "the OPPOSITE class from report 054's venetoclax residual, which no further "
+                "collection could recover: L4 is identifiable and UNMEASURED, twice, by "
+                "independent routes. Either number alone closes it -- a depth at or below 0.7058 "
+                "logs, or a persistence half-life at or above 5.6 hours. Neither is measured, and "
+                "no further simulation can supply one, because a simulated verdict over a single "
+                "directly-measurable parameter with no canine value equals the assumption fed to "
+                "it, which invariant 1 forbids. Eight models across reports 050-063 each narrowed "
+                "this route; what remains is not a modelling gap but two numbers. The route stays "
+                "OPEN, and that is reported as a negative result rather than a pending one."
+                ),
+            (
                 "PREVALENCE CONFLATION, corrected in report 057 and NOT in this route's favour. "
                 "The 25.6% this cell cites is 11 of the 43 dogs in PMID 39922874's WGS cohort -- "
                 "a per-dog prevalence, not the share of cells in a tumour, which is how "

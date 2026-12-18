@@ -1443,3 +1443,25 @@ measured it rather than asserted by this repository.
 **L4 stays OPEN**, with its requirement now a canine NK persistence half-life of at least 5.6 hours
 under the trial's own schedule. Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL /
 1 OPEN (L4), NOT DURABLE.
+
+### Report 064 — L4's residual is identifiable and unmeasured (lymphoma L4, terminal)
+
+`canine_onc.escape.l4_residual_identifiability` performs the last available check and then
+classifies L4's residuals. PMID 38631708's full text (PMC11029326) shows the trial isolated PBMCs
+at SIX post-infusion timepoints for 3'-Tag-RNA-seq and reported clustering by patient rather than
+by treatment timepoint, so it supplies no positive evidence of NK persistence. That is read
+narrowly as absence of a detectable bulk-blood transcriptome signal rather than as evidence the
+cells did not persist, since transferred NK cells traffic into tissue.
+
+Both of L4's closure routes are then classified DIRECT on identifiability.ObservableStatus, with
+empty blocking_unknowns and closure_is_computable True: the lethal-burden depth (<= 0.7058 logs,
+bounded above at 1.9543) and the canine NK persistence half-life (>= 5.6 h at the trial's 7-day
+schedule). This is the OPPOSITE class from report 054's venetoclax residual, which no further
+collection could recover. L4 is identifiable and UNMEASURED, twice, independently; either number
+alone closes it and neither is measured.
+
+Computation on this route is finished. A simulated verdict over a single directly-measurable
+parameter with no canine value equals the assumption fed to it, which invariant 1 forbids. Eight
+models across reports 050-063 each narrowed the route; what remains is two numbers. **L4 stays
+OPEN, reported as a negative result rather than a pending one.** Governing ledger: 3 CLOSED (L1,
+L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.

@@ -6412,3 +6412,61 @@ def test_the_il15_timing_is_labelled_design_intent_not_measurement() -> None:
     d = requirement_at_the_trial_protocol()
     assert d["il15_timing_hours_post_infusion"] == (20.0, 30.0)
     assert "DESIGN INTENT, not a measurement" in d["what_the_il15_timing_implies"]
+
+
+# ---------------------------------------------------------------------------
+# Report 064 -- L4's residual is identifiable and unmeasured, not underdetermined
+# ---------------------------------------------------------------------------
+
+
+def test_both_l4_residuals_are_direct_not_underdetermined() -> None:
+    """The opposite class from report 054's venetoclax residual."""
+    from canine_onc.escape.identifiability import ObservableStatus
+    from canine_onc.escape.l4_residual_identifiability import (
+        l4_is_identifiable_and_unmeasured,
+        l4_residual_routes,
+    )
+
+    routes = l4_residual_routes()
+    assert len(routes) == 2
+    assert all(r.status is ObservableStatus.DIRECT for r in routes)
+    assert all(r.closure_is_computable for r in routes)
+    assert all(r.blocking_unknowns == () for r in routes)
+    d = l4_is_identifiable_and_unmeasured()
+    assert d["any_underdetermined"] is False
+    assert d["both_computable"] is True
+    assert d["verdict"] == "OPEN"
+
+
+def test_the_six_timepoint_result_is_read_narrowly() -> None:
+    """No positive evidence of persistence is not evidence the cells did not persist."""
+    from canine_onc.escape.l4_residual_identifiability import POST_INFUSION_SAMPLING
+
+    assert POST_INFUSION_SAMPLING["n_timepoints"] == 6
+    assert POST_INFUSION_SAMPLING["persistence_half_life_reported"] is False
+    how = POST_INFUSION_SAMPLING["how_to_read_it"]
+    assert "not evidence that the cells did not persist" in how
+    assert "traffic out of blood into tissue" in how
+
+
+def test_either_number_alone_closes_l4_and_neither_is_measured() -> None:
+    """Two independent single-parameter routes, both unmeasured."""
+    from canine_onc.escape.l4_residual_identifiability import l4_is_identifiable_and_unmeasured
+
+    d = l4_is_identifiable_and_unmeasured()
+    assert "0.7058" in d["the_two_numbers"]
+    assert "5.6" in d["the_two_numbers"]
+    assert "Either one alone closes L4" in d["the_two_numbers"]
+    assert "equals the assumption fed to it" in d["why_simulation_stops_here"]
+
+
+def test_report_064_leaves_the_governing_ledger_at_one_open() -> None:
+    """Classifying a residual is not closing a route."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert tuple(summary["open"]) == ("L4",)
+    assert set(summary["closed"]) == {"L1", "L2", "L9"}
+    l4 = next(d for d in summary["decisions"] if d.route == "L4")
+    assert l4.status == "OPEN"
+    assert any("RESIDUAL CLASSIFIED in report 064" in n for n in l4.notes)

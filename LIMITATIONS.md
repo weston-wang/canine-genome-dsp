@@ -857,3 +857,21 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   `required_persistence_for_deficit`, with the trial figure in a separate function, so earlier
   reports' published numbers stay reproducible. Callers wanting the protocol-accurate requirement
   must use `requirement_at_the_trial_protocol`.
+
+## Report 064 — L4's residual classification
+
+- **The six-timepoint PCA result is weak, and is deliberately not used as a negative.** Clustering
+  by patient rather than timepoint shows inter-individual variation exceeding a treatment-timepoint
+  effect in bulk PBMC transcriptome. It is not a persistence measurement in either direction, and
+  the module states so; transferred NK cells traffic into tissue, where this assay cannot see them.
+- **`ObservableStatus.DIRECT` asserts an assay exists, not that it is easy.** Measuring a canine NK
+  persistence half-life needs labelled or genetically marked cells and serial sampling; calling the
+  parameter directly measurable is a statement about identifiability, not about cost.
+- **The depth route's `DIRECT` status is the weaker of the two.** Burden at presentation versus at
+  death is measurable in principle but has no established canine protocol, and death in multicentric
+  lymphoma is frequently an owner-elected clinical endpoint rather than a fixed cell count -- which
+  may mean the depth is not a single constant across dogs at all. If so that route is worse than
+  DIRECT, and the NK route becomes the only single-parameter one.
+- **"Either number alone closes L4" assumes the rest of the ledger holds.** Both statements are
+  conditional on the arms and bounds reports 058-063 established, each carrying its own recorded
+  limitations.
