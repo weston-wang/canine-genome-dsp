@@ -147,6 +147,12 @@ from canine_onc.escape.derived_closure import (
     derive_closing_parameter,
     derived_claim,
 )
+from canine_onc.escape.designed_lymphoma_ledger import (
+    DESIGNED_PROGRAM,
+    designed_conjunction,
+    designed_ledger,
+    shared_assumption_audit,
+)
 from canine_onc.escape.driver_addiction import (
     DriverAddiction,
     driver_closure,
@@ -833,4 +839,9 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "required_momp_independent_fraction",
     "sweep_momp_independence",
     "why_radiation_does_not_close_l7_by_irrelevance",
+    # report 048: the designed program's ledger, adjudicated by ClosureLedger itself
+    "DESIGNED_PROGRAM",
+    "designed_conjunction",
+    "designed_ledger",
+    "shared_assumption_audit",
 ]

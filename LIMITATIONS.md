@@ -543,3 +543,21 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   are therefore reported at 0.01 rather than at 0.
 - **Report 047 withdraws an irrelevance closure** that reports 044–045 could have claimed for L7.
   The potency side of the ledger is harder after this report, not easier.
+
+## Report 048 — the designed program's ledger
+
+- **The ten closures are not ten independent confirmations.** `shared_assumption_audit()` finds
+  **6** distinct load-bearing assumptions. L2, L4 and L7 all rest on **locus independence**; if it
+  fails, three routes fail together. It is the single most consequential assumption in the program.
+- **No trivalent canine construct exists**, and the MSC-carried oncolytic is canine-measured in
+  **glioma, not lymphoma** (2/7 responders) and is unlicensed. These are engineering and
+  translational gaps, not evidence gaps — which is why they do not change a route's grade, and why
+  this ledger is kept separate from the obtainable one rather than replacing it.
+- The obtainable-program ledger is **unchanged and still governing** (2 CLOSED / 8 PARTIAL /
+  0 OPEN, NOT DURABLE), with a regression test pinning it.
+- **No toxicity is modelled anywhere in the program simulation.** The 365–450 d durations exceed
+  canine protocols (19–25 weeks), and grade 3–4 toxicity occurred in 4.5% of administered
+  half-body radiotherapy treatments (PMID:42525883, itself retrospective and non-randomised).
+- Seven of the ten routes close on DERIVED (rigorous-model) evidence rather than canine
+  measurement. That meets invariant 7's bar, but a model is not a measurement and the report says
+  which is which, route by route.

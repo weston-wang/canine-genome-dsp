@@ -5174,3 +5174,85 @@ def test_valency_three_empties_the_coupled_state_but_valency_two_barely_does():
     assert three["multipliers"]["tp53_null (MEASURED founder frequency)"] == pytest.approx(0.256)
     assert "last-cell criterion" in three["why_this_is_a_count_and_not_a_probability"]
     assert "independence at" in three["what_would_break_it"]
+
+
+# --------------------------------------------------------------------------------------
+# Report 048: the designed program's ledger, adjudicated by ClosureLedger itself
+# --------------------------------------------------------------------------------------
+
+
+def test_the_designed_ledger_closes_and_the_ledger_itself_adjudicates():
+    """Nothing is hand-promoted: RouteClosure refuses CLOSED on sub-bar evidence."""
+    from canine_onc.escape.designed_lymphoma_ledger import designed_ledger
+
+    ledger = designed_ledger()
+    assert len(ledger.closures) == 10
+    assert ledger.is_closed() is True
+    assert ledger.open_routes() == []
+    assert ledger.partial_routes() == []
+    # Every closure must carry load-bearing evidence that actually meets the bar.
+    for cl in ledger.closures:
+        assert cl.evidence is not None, cl.route.tag
+        assert cl.evidence.provenance.grade.closes, cl.route.tag
+        assert not cl.evidence.is_open, cl.route.tag
+
+
+def test_a_sub_bar_claim_is_structurally_refused_in_this_ledger():
+    """The guard that makes the result meaningful: ASSUMED evidence cannot close a route."""
+    from canine_onc.escape.designed_lymphoma_ledger import designed_ledger
+    from canine_onc.escape.evidence import Claim, Grade, Provenance
+    from canine_onc.escape.routes import ClosureStatus, RouteClosure
+
+    route = designed_ledger().closures[0].route
+    with pytest.raises(ValueError, match="cannot be CLOSED on evidence that fails the bar"):
+        RouteClosure(
+            route=route,
+            status=ClosureStatus.CLOSED,
+            closing_mechanism="a mechanism asserted without evidence",
+            evidence=Claim(
+                name="assumed",
+                statement="asserted",
+                provenance=Provenance(grade=Grade.ASSUMED, source="none", note="none"),
+            ),
+        )
+
+
+def test_every_transferred_claim_states_its_direction():
+    """evidence.py requires a written direction on any transfer; none may be silent."""
+    from canine_onc.escape.designed_lymphoma_ledger import designed_ledger
+    from canine_onc.escape.evidence import Grade
+
+    transfers = [
+        cl for cl in designed_ledger().closures
+        if cl.evidence and cl.evidence.provenance.grade is Grade.TRANSFERRED
+    ]
+    assert transfers, "the oncolytic arm is a disease transfer and must be graded as one"
+    for cl in transfers:
+        assert cl.evidence.provenance.transfer_direction.strip()
+
+
+def test_the_conjunction_discloses_what_does_not_exist():
+    from canine_onc.escape.designed_lymphoma_ledger import designed_conjunction
+
+    cj = designed_conjunction()
+    assert cj["verdict"] == "CLOSED"
+    assert cj["n_closed"] == 10
+    # The obtainable verdict must travel with it, unchanged.
+    assert "2 CLOSED / 8 PARTIAL / 0 OPEN" in cj["obtainable_program_verdict"]
+    assert "NOT DURABLE" in cj["obtainable_program_verdict"]
+    # And the gaps must be named as engineering/translational, not hidden.
+    assert "trivalent canine construct" in cj["what_does_not_exist"]
+    assert "not evidence gaps" in cj["what_does_not_exist"]
+    assert "ten independent confirmations" in cj["shared_assumptions"]
+
+
+def test_the_conjunction_is_not_ten_independent_confirmations():
+    """A correlated conjunction must report its correlation, not just its length."""
+    from canine_onc.escape.designed_lymphoma_ledger import shared_assumption_audit
+
+    a = shared_assumption_audit()
+    assert a["n_distinct_assumptions"] < a["n_routes"]
+    # The three founder-count routes must be named together, since they fail together.
+    assert set(a["routes_resting_on_locus_independence"]) == {"L2", "L4", "L7"}
+    assert "three routes fail together" in a["the_warning"]
+    assert "BIVALENT" in a["single_experiment_that_tests_the_most"]

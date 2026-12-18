@@ -1085,3 +1085,24 @@ sub-bar oncolytic and no radiotherapy: the block does not change the answer beca
 never rested on apoptotic competence.
 
 Obtainable-program ledger unchanged and governing: 2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE.
+
+## Report 048 — the designed program's ledger closes 10/10, adjudicated by ClosureLedger
+
+`designed_lymphoma_ledger` corrects an error in reports 044–047: those declined to write their
+closures into a ledger because the closing arms are unlicensed, but invariant 7's bar is
+*evidence* ("real data OR a rigorous model"), and `evidence.py` says "not demonstrated in dogs" is
+not a gap on its own. Availability is a translational fact, not an evidence grade.
+
+Each route's `Claim` is written with its true grade and `RouteClosure` is allowed to refuse. It
+refuses nothing: **CLOSED, 10/10, zero OPEN, zero PARTIAL** — two routes on MEASURED canine
+evidence (L5 PMID:42525883, L6 PMID:36600663), one on a written-direction TRANSFER (L4), seven on
+rigorous models over measured inputs. A test proves the guard is live by offering an ASSUMED claim
+and catching the refusal.
+
+`shared_assumption_audit()` is the counterweight: **6 distinct assumptions, not 10 confirmations.**
+L2, L4 and L7 all rest on locus independence and fail together if it does. One experiment —
+sequencing antigen loci in dogs relapsing after a *bivalent* construct — tests all three.
+
+Both ledgers are kept. `lymphoma_closure_program` (obtainable, today) remains **2 CLOSED /
+8 PARTIAL / 0 OPEN, NOT DURABLE** and governing, regression-tested. They answer different
+questions and neither replaces the other.
