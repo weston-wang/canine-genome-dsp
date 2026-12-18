@@ -2541,3 +2541,49 @@ headroom at the worst corner). No canine dexamethasone CSF-to-plasma ratio exist
 analysis. Dexamethasone's induction fold is carried at prednisolone's transferred 1.6–2.0×. The
 tandem effector's priced rate and full CNS access are `ARM_TABLE`'s, unsupported by any canine
 in-vivo result.
+
+## Report 111 — L6 is not closable on this evidence, and report 110's rate closure is withdrawn
+
+**The correction.** `ARM_TABLE` carries the nitrosourea at `cns_access = 0.60`, annotated in its
+own source as "within report 042's derived phi bracket 0.194-0.994" — the **midpoint of a five-fold
+derived bracket**, where `0.600 × 0.150` lands on the growth bar to the digit. That coincidence is
+what made reports 109 and 110 read as "the steroid carries the whole decline". Report 110's
+ROBUSTLY_CLOSED rate verdict held that midpoint; swept across the bracket the same question returns
+PARAMETER_SENSITIVE (891/2002), and at the bracket's lower reaches the two-arm mechanism is
+**sub-bar** rather than slow. **Report 110's rate finding is withdrawn as conditional on an
+unstated parameter choice; its schedule finding stands.**
+
+**The reference point.** Report 110 left the schedule question decided against a topical canine
+toxicity study whose 112 days it then, correctly, refused to treat as a ceiling — i.e. decided
+against nothing in particular. Report 111 replaces it with an internal quantity: the systemic
+programme must run until the reservoir is empty, `ln(1e11)/0.160 = 158.3 days`. A compartment arm
+finishing inside that window adds no treatment duration at all. This is a stated modelling
+convention, not a clinical threshold; `days_beyond_the_reservoir_window` exposes the continuous
+quantity so the line can be moved, and moving it does not change the corners where the requirement
+exceeds 1.0.
+
+**The answer.** Required nitrosourea access for the compartment to add no duration: **0.9445** at
+the best dexamethasone corner (top 6% of the bracket), and **above 1.0 — physically impossible** at
+the worst dexamethasone corner and at both prednisolone corners. Over the joint space of every
+swept quantity (20,000 draws): 77.91% reach one cell, **1.62% finish inside the window**, 17.36%
+are sub-bar.
+
+**The negative result.** L6 cannot be closed on this programme's evidence — not for want of a
+measurement (109 priced the "unpriceable" parameter; 110 moved it with a second one) but because
+98% of the honest parameter space requires a course longer than the systemic programme it attaches
+to. Closing it would require fixing nitrosourea penetration in the top 6% of a five-fold bracket
+AND the steroid's efflux at its assay's favourable edge AND no P-gp induction over four months.
+Each is permitted by the data; taking all three together because they jointly close the route is
+fitting parameters to the verdict. Refused, and the refusal is the result.
+
+**The one measurement with leverage.** A canine CSF-to-plasma ratio for lomustine. The five-fold
+bracket exists because of its absence: at the top the route closes at the best steroid corner, at
+the midpoint the course runs 261–767 days, at the bottom the mechanism is sub-bar. No other number
+in the chain moves the verdict as far.
+
+**Methodological note for future work.** Two reports in a row were published with a headline result
+that a later sweep of an `ARM_TABLE` constant reopened. Both constants (`cns_access` for the
+nitrosourea, `0.400` for prednisolone) carry provenance comments describing them as choices inside
+derived brackets, and both were used as point values by analyses that swept everything else.
+`audit_route_sweeps` pins route-decision sweeps but does not check whether an analysis has taken a
+bracketed constant as a point. That gap is recorded and unpaid.

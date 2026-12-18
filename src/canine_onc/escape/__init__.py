@@ -759,6 +759,23 @@ from canine_onc.escape.l6_pivot_bracket import (
     the_derivation_is_not_wired_in,
     the_model_cannot_price_the_glucocorticoid,
 )
+from canine_onc.escape.l6_schedule_closure import (
+    ARM_TABLE_NITROSOUREA_ACCESS,
+    REPORT_110S_RATE_CLOSURE_IS_WITHDRAWN,
+    THE_MIDPOINT_WAS_DOING_THE_WORK,
+    ScheduleVerdict,
+    compartment_rate,
+    l6_is_not_closable_on_this_evidence,
+    penetration_table,
+    reservoir_clearance_days,
+    schedule_closure_claim,
+    schedule_verdict,
+    sweep_nitrosourea_penetration,
+    sweep_schedule_adds_no_duration,
+    the_joint_space,
+    the_requirement_at_every_corner,
+    threshold_penetration_for_no_added_duration,
+)
 from canine_onc.escape.l6_steroid_substitution import (
     CANINE_ADRENAL_SUPPRESSION_ONSET_DAYS,
     CANINE_HEPATIC_CHANGE_WINDOW_DAYS,
@@ -1323,6 +1340,22 @@ from canine_onc.escape.valency_closure import (
 )
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
+    # report 111 -- the schedule decided against the reservoir window; 110's rate closure withdrawn
+    "ARM_TABLE_NITROSOUREA_ACCESS",
+    "REPORT_110S_RATE_CLOSURE_IS_WITHDRAWN",
+    "THE_MIDPOINT_WAS_DOING_THE_WORK",
+    "ScheduleVerdict",
+    "compartment_rate",
+    "l6_is_not_closable_on_this_evidence",
+    "penetration_table",
+    "reservoir_clearance_days",
+    "schedule_closure_claim",
+    "schedule_verdict",
+    "sweep_nitrosourea_penetration",
+    "sweep_schedule_adds_no_duration",
+    "the_joint_space",
+    "the_requirement_at_every_corner",
+    "threshold_penetration_for_no_added_duration",
     # report 110 -- L6's steroid substituted for the one the same assay effluxes least
     "CANINE_ADRENAL_SUPPRESSION_ONSET_DAYS",
     "CANINE_HEPATIC_CHANGE_WINDOW_DAYS",

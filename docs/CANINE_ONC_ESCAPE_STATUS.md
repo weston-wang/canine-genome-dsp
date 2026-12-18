@@ -2966,3 +2966,52 @@ NK trafficking into the CNS compartment. Assigning it full access would reproduc
 report 086 flagged on the tandem construct. The substitution trades a persistence unknown for a
 trafficking unknown. Resolvable by one canine readout: NK or CIK cell recovery from CSF after
 systemic transfer.
+
+## Report 111 — L6 is not closable on this evidence; report 110 corrected
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_schedule_closure` — decides the schedule question against an internally
+derived reference, and withdraws report 110's rate closure as conditional on a bracket midpoint.
+
+### The withdrawal
+
+| | report 110 | report 111 |
+|---|---|---|
+| nitrosourea CNS access | held at `ARM_TABLE`'s 0.600 | swept across report 042's **0.194–0.994** |
+| rate verdict | ROBUSTLY_CLOSED 2002/2002 | **PARAMETER_SENSITIVE 891/2002** |
+| at the bracket floor | not examined | **sub-bar — never reaches one cell** |
+
+`0.600 × 0.150 = 0.090` is the growth bar to the digit, which is why every prior analysis read as
+"the steroid carries the whole decline".
+
+### The schedule criterion
+
+The systemic programme runs 158.3 days (`ln(1e11)/0.160`). A compartment arm finishing inside that
+adds no treatment duration. Internal to the model; no toxicity ceiling, no transferred number.
+
+| Steroid corner | required nitrosourea φ |
+|---|---|
+| dexamethasone, best | 0.9445 (top 6% of the bracket) |
+| dexamethasone, worst | **impossible (>1.0)** |
+| prednisolone, best | **impossible (>1.0)** |
+| prednisolone, worst | **impossible (>1.0)** |
+
+Joint space, 20,000 draws: reaches one cell **77.91%**, finishes inside the window **1.62%**,
+sub-bar **17.36%**.
+
+### Explicitly refused
+
+Closing L6 by taking three individually-permitted parameter choices together — nitrosourea
+penetration in the top 6% of its bracket, steroid efflux at the favourable assay edge, and no P-gp
+induction over four months — because they jointly produce a closure. Fifth refusal of this kind in
+the L6 line; the refusal is the result.
+
+### Still owed
+
+- **A canine CSF:plasma ratio for lomustine** — the single highest-leverage number in the chain.
+- A check that no analysis takes a bracketed `ARM_TABLE` constant as a point value.
+  `audit_route_sweeps` does not currently detect this, and it has now caused two consecutive
+  corrections.

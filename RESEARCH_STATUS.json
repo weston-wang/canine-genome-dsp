@@ -300,6 +300,35 @@
           "guard_consistency": "matches_the_pinned_expectation true"
         },
         "negative_result": "The NK effector arm cannot substitute for the tandem CD19/CD20 construct in L6's schedule role. It has the canine evidence the tandem arm lacks (PMID 38631708 first-in-dog trials, no serious adverse events; PMID 41761154 72.00% +/- 2.02 killing at 20:1) and non-MHC-restricted recognition that CD20-negative outgrowth cannot evade, and the arithmetic fits: only 3.19 logs remain in the compartment at reservoir clearance (158 d) under nitrosourea plus dexamethasone, needing a persistence half-life of 0.12-3.68 days against a peak-kill bracket of 1.273-30.551/day. It is refused because nk_effector_arm prices a SYSTEMIC rate and this package has no canine measurement of NK trafficking into the CNS compartment. Assigning the arm full access would reproduce exactly the defect report 086 flagged on the tandem construct. The substitution trades a persistence unknown for a trafficking unknown. Resolvable by one canine readout: NK or cytokine-induced-killer cell recovery from CSF after systemic transfer, which is a cell count."
+      },
+      {
+        "id": "CP-086",
+        "title": "L6 is not closable on this programme's evidence; report 110's rate closure withdrawn",
+        "report": "reports/111_l6_is_not_closable_on_this_evidence_and_report_110_is_corrected.md",
+        "module": "canine_onc.escape.l6_schedule_closure",
+        "claim_level": "computationally_predicted",
+        "is_negative_result": true,
+        "route_status_change": "none -- lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN, NOT DURABLE",
+        "finding": "ARM_TABLE carries the nitrosourea at cns_access = 0.60, annotated in its own source as 'within report 042's derived phi bracket 0.194-0.994' -- the midpoint of a five-fold derived bracket, whose contribution 0.600 * 0.150 = 0.090 lands on the growth bar to the digit. Report 110's ROBUSTLY_CLOSED rate verdict held that midpoint; swept across the bracket the same question returns PARAMETER_SENSITIVE (891/2002), and at the bracket's lower reaches the two-arm mechanism is SUB-BAR rather than slow. Deciding the schedule against an internal reference -- the 158.3 days the systemic programme runs anyway, so that a compartment arm finishing inside it adds no duration -- the required nitrosourea access is 0.9445 at the best dexamethasone corner (top 6% of the bracket) and above 1.0, physically impossible, at the worst dexamethasone corner and at both prednisolone corners. Over the joint space of every swept quantity (20,000 draws): 77.91% reach one cell, 1.62% finish inside the window, 17.36% are sub-bar. L6 is not closable on this evidence.",
+        "grade": "DERIVED",
+        "corrections": [
+          "report 110's rate finding (ROBUSTLY_CLOSED 2002/2002 on the substituted steroid) is WITHDRAWN as conditional on an unstated parameter choice. Its schedule finding stands."
+        ],
+        "refused": [
+          "closing L6 by taking three individually-permitted parameter choices together -- nitrosourea penetration in the top 6% of its derived bracket, steroid efflux at the favourable edge of its assay, and no P-gp induction over a four-month course -- because they jointly produce a closure. Fifth refusal of this kind in the L6 line."
+        ],
+        "falsified_by": "a canine CSF-to-plasma ratio for lomustine. At the bracket's top the route closes at the best steroid corner; at its midpoint the course runs 261-767 days; at its bottom the mechanism is sub-bar. No other single number in the chain moves the verdict as far.",
+        "new_technical_debt": "audit_route_sweeps pins route-decision sweeps but does not detect an analysis taking a bracketed ARM_TABLE constant as a point value. That gap has now caused two consecutive corrections (prednisolone's assumed 0.400 in report 109, the nitrosourea's midpoint 0.600 here). Recorded and unpaid.",
+        "stipulated_inputs": [
+          "the reservoir-window criterion: a stated modelling convention, not a clinical threshold; days_beyond_the_reservoir_window exposes the continuous quantity so the line can be moved",
+          "report 042's penetration bracket, carried unchanged and not re-derived",
+          "ARM_TABLE's model that an arm's CNS access multiplies its systemic rate"
+        ],
+        "evidence_pmids": [
+          "22464980",
+          "37756055"
+        ],
+        "tests": 11
       }
     ],
     "proposed": [

@@ -13153,3 +13153,156 @@ def test_report_110_module_is_exported():
     from canine_onc.escape import l6_steroid_substitution as m
 
     assert [n for n in m.__all__ if n not in escape.__all__] == []
+
+
+# ----------------------------------------------------------------------------------------
+# Report 111 -- the schedule against the reservoir window; report 110's rate closure withdrawn
+# ----------------------------------------------------------------------------------------
+
+
+def test_report_111_the_arm_table_value_is_a_bracket_midpoint():
+    """0.600 is a choice inside a five-fold derived bracket, and it lands on the bar."""
+    from canine_onc.escape import l6_schedule_closure as m
+    from canine_onc.escape.closure_exhaustion import L6_PENETRATION_BRACKET
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        LYMPHOMA_BAR_PER_DAY,
+        NITROSOUREA_RATE_PER_DAY,
+    )
+
+    lo, hi = L6_PENETRATION_BRACKET
+    assert lo < m.ARM_TABLE_NITROSOUREA_ACCESS < hi
+    assert hi / lo > 5.0
+    # And the midpoint's contribution equals the growth bar to the digit.
+    assert m.ARM_TABLE_NITROSOUREA_ACCESS * NITROSOUREA_RATE_PER_DAY == pytest.approx(
+        LYMPHOMA_BAR_PER_DAY
+    )
+    assert "midpoint choice" in m.THE_MIDPOINT_WAS_DOING_THE_WORK
+
+
+def test_report_111_withdraws_report_110s_rate_closure():
+    """Swept across the bracket, report 110's ROBUSTLY_CLOSED becomes sensitive."""
+    from canine_onc.escape.l6_schedule_closure import (
+        REPORT_110S_RATE_CLOSURE_IS_WITHDRAWN,
+        sweep_nitrosourea_penetration,
+    )
+    from canine_onc.escape.l6_steroid_substitution import sweep_induction_on_dexamethasone
+    from canine_onc.escape.robustness import RobustVerdict
+
+    assert sweep_induction_on_dexamethasone().verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert sweep_nitrosourea_penetration().verdict is RobustVerdict.PARAMETER_SENSITIVE
+    note = REPORT_110S_RATE_CLOSURE_IS_WITHDRAWN
+    assert "held the nitrosourea at ARM_TABLE's midpoint" in note
+    assert "schedule finding of report 110 stands" in note
+    assert "rate finding is withdrawn" in note
+
+
+def test_report_111_at_the_bracket_floor_the_mechanism_is_sub_bar():
+    """Below the bracket's lower reaches it does not take a long time; it never closes."""
+    from canine_onc.escape import l6_schedule_closure as m
+    from canine_onc.escape.closure_exhaustion import L6_PENETRATION_BRACKET
+
+    rows = m.penetration_table()
+    assert rows[0][0] == pytest.approx(L6_PENETRATION_BRACKET[0])
+    worst_at_floor = rows[0][1]
+    assert worst_at_floor.is_sub_bar
+    assert not worst_at_floor.reaches_one_cell
+    assert worst_at_floor.days_beyond_the_reservoir_window is None
+    # And at the bracket top the generous corner does finish inside the window.
+    assert rows[-1][2].adds_no_duration
+
+
+def test_report_111_the_reference_is_internal_not_imported():
+    """The schedule is decided against the model's own reservoir clearance time."""
+    from canine_onc.escape.l6_glucocorticoid_access import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.l6_intrathecal_arm import SYSTEMIC_BURDEN_CELLS
+    from canine_onc.escape.l6_schedule_closure import reservoir_clearance_days
+
+    days = reservoir_clearance_days()
+    assert days == pytest.approx(math.log(SYSTEMIC_BURDEN_CELLS) / (0.250 - LYMPHOMA_BAR_PER_DAY))
+    assert 155.0 < days < 162.0
+    with pytest.raises(ValueError, match="never empties the reservoir"):
+        reservoir_clearance_days(systemic_kill_per_day=LYMPHOMA_BAR_PER_DAY)
+
+
+def test_report_111_three_of_four_corners_are_physically_impossible():
+    """Only the most generous steroid corner has any attainable penetration requirement."""
+    from canine_onc.escape.l6_schedule_closure import the_requirement_at_every_corner
+
+    corners = the_requirement_at_every_corner()
+    assert corners["dexamethasone, best corner"] == pytest.approx(0.9445, abs=0.01)
+    assert corners["dexamethasone, worst corner"] is None
+    assert corners["prednisolone, best corner"] is None
+    assert corners["prednisolone, worst corner"] is None
+    # The attainable one sits in the top decile of the bracket.
+    from canine_onc.escape.closure_exhaustion import L6_PENETRATION_BRACKET
+
+    lo, hi = L6_PENETRATION_BRACKET
+    assert corners["dexamethasone, best corner"] > lo + 0.9 * (hi - lo)
+
+
+def test_report_111_the_joint_space_is_reported_as_counts_not_odds():
+    """The diagnostic is explicit that it is not a probability of durability."""
+    from canine_onc.escape.l6_schedule_closure import the_joint_space
+
+    joint = the_joint_space(n=4000, seed=1)
+    assert joint["n_draws"] == 4000
+    assert 60.0 < joint["reaches_one_cell_percent"] < 90.0
+    assert joint["finishes_inside_percent"] < 10.0
+    assert joint["sub_bar_percent"] > 5.0
+    assert "not odds" in joint["not_a_probability_of_durability"]
+
+
+def test_report_111_states_the_negative_result_as_a_result():
+    """The refusal is the output, with what closing it would have required spelled out."""
+    from canine_onc.escape.l6_schedule_closure import l6_is_not_closable_on_this_evidence
+
+    res = l6_is_not_closable_on_this_evidence()
+    assert "not closable" in res["verdict"]
+    assert res["refused"] is True
+    assert "fitting the parameters to the verdict" in res["what_closing_it_from_here_would_require"]
+    assert "not blocked on an absent number" in res["why_not_a_missing_measurement"]
+    assert "lomustine" in res["the_one_measurement_with_leverage"]
+
+
+def test_report_111_keeps_the_continuous_quantity_behind_the_line():
+    """The reservoir-window criterion is a stated convention, and the raw days are exposed."""
+    from canine_onc.escape.l6_schedule_closure import schedule_closure_claim, schedule_verdict
+
+    v = schedule_verdict(0.600, 1.5 / 2.1)
+    assert v.days_beyond_the_reservoir_window == pytest.approx(
+        v.days_to_one_cell - v.reservoir_days
+    )
+    assert v.days_beyond_the_reservoir_window > 0.0
+    note = schedule_closure_claim().provenance.note
+    assert "stated modelling convention and not a clinical threshold" in note
+    assert "so the line can be moved" in note
+    assert "does not change the corners where the requirement exceeds 1.0" in note
+
+
+def test_report_111_access_inputs_are_validated():
+    """An access fraction outside [0, 1] is refused rather than silently clamped."""
+    from canine_onc.escape.l6_schedule_closure import compartment_rate
+
+    with pytest.raises(ValueError, match="nitrosourea access"):
+        compartment_rate(1.4, 0.5)
+    with pytest.raises(ValueError, match="steroid access"):
+        compartment_rate(0.6, -0.1)
+
+
+def test_report_111_changed_no_route_status():
+    """Nine closed, L6 partial, none open, verdict unchanged."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10")
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+
+
+def test_report_111_module_is_exported():
+    """Every public name reaches the package surface."""
+    from canine_onc import escape
+    from canine_onc.escape import l6_schedule_closure as m
+
+    assert [n for n in m.__all__ if n not in escape.__all__] == []
