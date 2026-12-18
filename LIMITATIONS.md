@@ -1239,3 +1239,30 @@ in `nk_effector_arm`.
 - **The resolution discipline is now `rechecked_verdict`**, a shared helper applying both
   the 10× multiple and the 20,000-draw floor. This was the third site needing it.
   `escape.robustness.sweep` still applies neither rule.
+
+## Report 075 — the simulator models outgrowth, not escape
+
+`simulate_program` solves each of the 32 trait combinations as an independent 2×2 system.
+The only off-diagonal terms in the model are `alpha` and `beta` (quiescence exchange);
+`chemo_resistant`, `antigen_negative`, `adherent` and `plastic` are initial conditions with
+no transition rates anywhere. The model therefore represents **the outgrowth of
+pre-existing subclones, not escape under treatment pressure.**
+
+- **The residual is discontinuous.** A state that does not found at t = 0 can never arise,
+  so the residual is a step function of founder frequency. The double-escape state founds
+  at `mu_antigen = 7.034550e-07`, inside the swept bracket; a 0.2% change across that
+  threshold moves the residual 159-fold (79.77 → 12,708.53 cells).
+- **Reports 072–074's requirements are about eradicating pre-existing escapees, not about
+  durability under pressure.** That distinction was not drawn in those reports. Their
+  arithmetic holds; their scope is narrower than their framing suggested.
+- **A combination that suppresses the emergence of antigen loss is unrepresentable.** No
+  combination search over this simulator can return CLOSED for a route whose mechanism is
+  acquisition (L2, L7, L9 by construction; L5 and L10 in part).
+- **What would be needed first:** per-day trait-state transition rates under treatment, so
+  an arm can be credited with suppressing a transition rather than only killing its
+  product. That is a model extension, not a parameter. Its rates are unmeasured in dogs,
+  and inventing them is what invariant 1 forbids — so the extension would itself have to be
+  swept over honest brackets and would plausibly return PARAMETER_SENSITIVE.
+- **This is not a claim that the simulator is wrong.** It answers a narrower question than
+  has been asked of it, and the narrower answer was mistaken for the wider one across three
+  reports.

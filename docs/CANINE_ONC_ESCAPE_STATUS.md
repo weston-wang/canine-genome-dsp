@@ -1740,3 +1740,29 @@ same dog (gives `r` directly), plus the assay duration the three published fract
 
 Also lands `rechecked_verdict`, a shared helper applying the rule-of-three multiple and the
 20,000-draw absolute floor — the third site that needed it.
+
+### Report 075 — why the combination search cannot close a route
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Reports 072–074 searched for a closing combination three ways (arm subsets, escape corners,
+measured effector rates) and each returned a sharper requirement instead of a closure. This
+identifies why.
+
+| finding | value |
+|---|---|
+| off-diagonal fluxes in `simulate_program` | **1** — quiescence exchange (`alpha`/`beta`) only |
+| traits with no dynamics | `chemo_resistant`, `antigen_negative`, `adherent`, `plastic` |
+| double-escape founder threshold | `mu_antigen = 7.034550e-07`, inside the swept (1e-7, 1e-6) |
+| residual just below / above | 79.77 / 12,708.53 cells |
+| step factor on a 0.2% parameter change | **159×** |
+
+The simulator represents the outgrowth of pre-existing subclones, not escape under
+treatment pressure. A combination that suppresses the *emergence* of antigen loss — what
+closing L2 under pressure means — is not expressible in it. Reports 072–074's requirements
+are therefore correct statements about eradicating pre-existing escapees and are **not**
+statements about durability under pressure; that distinction was not drawn there.
+
+What a closure would need first: per-day trait-state transition rates under treatment, so
+an arm can be credited with suppressing a transition rather than only killing its product.
+A model extension, not a parameter sweep.

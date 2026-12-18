@@ -83,6 +83,7 @@ __all__ = [
     "EXTENDED_ARM_TABLE",
     "GUARDED_BAR_PER_DAY",
     "JOINT_DRAW_RANGES",
+    "MODELLED_TRAIT_FLUXES",
     "MOMP_DEPENDENCE_PENALTY",
     "NEW_ARMS",
     "ONCOLYTIC_ADHERENT_RETENTION_PIVOT",
@@ -91,6 +92,7 @@ __all__ = [
     "RESOLUTION_FLOOR_DRAWS",
     "RESOLUTION_MULTIPLE",
     "SINGLE_TRAIT_MARGIN_FLOOR",
+    "TRAITS_WITHOUT_DYNAMICS",
     "Corner",
     "JointProgramDraw",
     "SubsetOutcome",
@@ -101,6 +103,7 @@ __all__ = [
     "delivered_rate_pivot",
     "enumerate_corners",
     "exhaustive_subset_search",
+    "founder_threshold_mu_antigen",
     "joint_program_monte_carlo",
     "minimal_eradicating_subsets",
     "nk_arm_at_persistence",
@@ -110,6 +113,7 @@ __all__ = [
     "the_conjunction_reduces_to_one_arm",
     "the_double_escape_hole",
     "the_measured_arm_can_supply_it_alone",
+    "the_model_has_no_escape_dynamics",
     "the_obstruction_is_cns_seeding",
     "the_pivot_is_a_compartment_rate_not_an_arm",
     "the_residual_is_a_cns_delivery_problem",
@@ -1443,5 +1447,113 @@ def can_a_measured_arm_meet_the_conjunction(*, draws: int = 2000, seed: int = 1)
             "same dog, which gives the per-cycle retention directly, plus the assay "
             "duration the three published fractions omit. Two readouts, both in-vitro, on "
             "samples a dosing trial already generates."
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Report 075: why the combination search cannot close a route
+# ---------------------------------------------------------------------------
+#
+# Reports 072-074 searched for a combination that closes the open lymphoma routes three
+# ways -- over arm subsets, over escape corners, and against canine-measured effector
+# rates -- and each pass returned a sharper requirement rather than a closure. This
+# explains why, and the reason is a property of the simulator, not of the therapy.
+#
+# ``simulate_program`` runs ``for traits in trait_states()`` and solves each of the 32
+# trait combinations as an INDEPENDENT 2x2 system in (cycling, quiescent). The only
+# off-diagonal flux in the whole model is quiescence exchange at alpha / beta. There is
+# no flux between trait states: no acquisition of resistance under treatment pressure,
+# no antigen loss during therapy, no reversion. Every trait is an initial condition.
+#
+# So the model represents the OUTGROWTH OF PRE-EXISTING SUBCLONES, not escape. A
+# combination that suppresses the emergence of antigen loss -- which is what closing L2
+# under treatment pressure would mean -- is not expressible in it.
+
+#: Trait-state pairs between which ``simulate_program`` moves cells. Quiescence exchange
+#: is the only one; every other trait is fixed for the life of a simulated clone.
+MODELLED_TRAIT_FLUXES: tuple[str, ...] = ("cycling <-> quiescent (alpha / beta)",)
+
+#: Traits that are initial conditions only, with no dynamics under treatment.
+TRAITS_WITHOUT_DYNAMICS: tuple[str, ...] = (
+    "chemo_resistant",
+    "antigen_negative",
+    "adherent",
+    "plastic",
+)
+
+
+def founder_threshold_mu_antigen(
+    *,
+    initial_cells: float = 1e11,
+    resistant_fraction: float = 0.30,
+    quiescent_fraction: float = 0.50,
+    adherent_fraction: float = 0.30,
+    plastic_fraction: float = 0.40,
+) -> float:
+    """The mutation rate at which the double-escape state first founds a single cell.
+
+    Solves ``initial_cells * (mu^2 ln(N)^2 / 2) * prod(trait frequencies) = 1`` for mu.
+    Inside the swept bracket (1e-7, 1e-6), which is why the residual is discontinuous in
+    a parameter the ensembles draw over.
+    """
+    share = (
+        resistant_fraction
+        * (1.0 - quiescent_fraction)
+        * (1.0 - adherent_fraction)
+        * (1.0 - plastic_fraction)
+    )
+    denominator = initial_cells * (math.log(initial_cells) ** 2 / 2.0) * share
+    if denominator <= 0.0:
+        raise ValueError("trait frequencies must leave a positive share")
+    return math.sqrt(1.0 / denominator)
+
+
+def the_model_has_no_escape_dynamics() -> dict:
+    """Why no combination can close a route in this simulator, whatever its arms.
+
+    The residual is a step function of ``mu_antigen``: a 0.2% change across the founder
+    threshold moves it 159-fold, because a state that does not found at t = 0 can never
+    arise and one that does grows exponentially from the first cell. That is not a
+    numerical artefact to smooth away -- it is the signature of a model with no flux
+    between trait states.
+    """
+    threshold = founder_threshold_mu_antigen()
+    arms = ProgramArmSet(name="nine arms", arms=EXTENDED_ARM_TABLE)
+    below = simulate_program(arms, mu_antigen=threshold * 0.999, resistant_fraction=0.30)
+    above = simulate_program(arms, mu_antigen=threshold * 1.001, resistant_fraction=0.30)
+    return {
+        "modelled_fluxes": MODELLED_TRAIT_FLUXES,
+        "traits_without_dynamics": TRAITS_WITHOUT_DYNAMICS,
+        "founder_threshold_mu_antigen": threshold,
+        "threshold_is_inside_the_swept_bracket": 1e-7 < threshold < 1e-6,
+        "residual_just_below": below.total_residual,
+        "residual_just_above": above.total_residual,
+        "step_factor": above.total_residual / below.total_residual,
+        "parameter_change_that_causes_it": 0.002,
+        "what_the_model_represents": (
+            "the outgrowth of pre-existing subclones, each trait combination evolving "
+            "independently from a founder count fixed at t = 0"
+        ),
+        "what_it_does_not_represent": (
+            "escape itself -- the acquisition of a resistant or antigen-negative phenotype "
+            "under treatment pressure. A combination that suppresses the EMERGENCE of "
+            "antigen loss, which is what closing L2 under pressure would mean, cannot be "
+            "expressed in this model at all."
+        ),
+        "why_reports_072_to_074_returned_requirements_not_closures": (
+            "each pass asked a combination to out-kill a state whose size is set entirely "
+            "by a founder frequency at t = 0. The searches were sound and the arithmetic "
+            "holds, but the object being searched cannot express the mechanism a closure "
+            "would need: suppression of escape, rather than eradication of what escaped "
+            "before treatment started."
+        ),
+        "what_closing_these_routes_would_require_first": (
+            "trait-state flux in simulate_program -- per-day transition rates between "
+            "trait combinations under treatment, so that an arm can be credited with "
+            "SUPPRESSING a transition rather than only killing its product. That is a "
+            "model extension, not a parameter, and until it exists no combination search "
+            "over this simulator can return CLOSED for a route whose mechanism is "
+            "acquisition."
         ),
     }

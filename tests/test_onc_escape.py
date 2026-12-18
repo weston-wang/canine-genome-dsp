@@ -7806,3 +7806,73 @@ def test_report_074_changes_no_route_status() -> None:
     assert tuple(after["closed"]) == ("L1", "L2", "L9")
     assert len(after["partial"]) == 6
     assert before["decisions"] is not None and after["decisions"] is not None
+
+
+# ---------------------------------------------------------------------------
+# Report 075: why the combination search cannot close a route
+# ---------------------------------------------------------------------------
+
+
+def test_the_simulator_has_only_one_trait_flux() -> None:
+    import inspect
+
+    from canine_onc.escape import program_simulation
+    from canine_onc.escape.combination_closure_search import (
+        MODELLED_TRAIT_FLUXES,
+        TRAITS_WITHOUT_DYNAMICS,
+    )
+
+    # The claim is structural, so check the source: the only off-diagonal terms in the
+    # 2x2 generator are alpha and beta, the quiescence exchange.
+    source = inspect.getsource(program_simulation.simulate_program)
+    assert "[[g - k_cyc - alpha, beta], [alpha, -k_q - beta]]" in source
+    assert len(MODELLED_TRAIT_FLUXES) == 1
+    # Every other trait is an initial condition with no transition rate anywhere.
+    for trait in TRAITS_WITHOUT_DYNAMICS:
+        assert trait in program_simulation.TRAITS
+        assert f"{trait}_rate" not in source
+        assert f"mu_{trait}" not in source
+
+
+def test_the_residual_is_discontinuous_at_the_founder_threshold() -> None:
+    from canine_onc.escape.combination_closure_search import (
+        founder_threshold_mu_antigen,
+        the_model_has_no_escape_dynamics,
+    )
+
+    threshold = founder_threshold_mu_antigen()
+    # Inside the bracket program_simulation's own ensembles draw over.
+    assert 1e-7 < threshold < 1e-6
+    assert threshold == pytest.approx(7.034550e-07, rel=1e-5)
+    d = the_model_has_no_escape_dynamics()
+    assert d["threshold_is_inside_the_swept_bracket"]
+    # A 0.2% parameter change moves the residual by more than two orders of magnitude,
+    # because a state that does not found at t = 0 can never arise.
+    assert d["step_factor"] > 100.0
+    assert d["residual_just_below"] < 100.0
+    assert d["residual_just_above"] > 1e4
+
+
+def test_the_founder_threshold_scales_as_the_inverse_square_root() -> None:
+    from canine_onc.escape.combination_closure_search import founder_threshold_mu_antigen
+
+    # Dual-antigen loss founds at mu^2, so the threshold goes as 1/sqrt(share): a
+    # four-fold rarer resistant subclone needs a two-fold higher mutation rate.
+    base = founder_threshold_mu_antigen(resistant_fraction=0.30)
+    quarter = founder_threshold_mu_antigen(resistant_fraction=0.075)
+    assert quarter / base == pytest.approx(2.0, rel=1e-9)
+    with pytest.raises(ValueError):
+        founder_threshold_mu_antigen(resistant_fraction=0.0)
+
+
+def test_report_075_states_what_a_closure_would_need_first() -> None:
+    from canine_onc.escape.combination_closure_search import the_model_has_no_escape_dynamics
+
+    d = the_model_has_no_escape_dynamics()
+    assert "outgrowth of pre-existing subclones" in d["what_the_model_represents"]
+    assert "cannot be expressed in this model" in d["what_it_does_not_represent"]
+    # The finding must name the model extension rather than blame the therapy.
+    assert "trait-state flux" in d["what_closing_these_routes_would_require_first"]
+    assert "model extension, not a parameter" in (
+        d["what_closing_these_routes_would_require_first"]
+    )
