@@ -327,7 +327,11 @@ def prednisolone_is_overpriced_for_durability() -> dict:
 
 
 def what_the_resolution_moves() -> dict:
-    """Ledger effect: the status does not move, the REASON does."""
+    """Ledger effect of REPORT 094: the status did not move, the REASON did.
+
+    Kept as the historical record of this report. Report 102 later closed L4 by a route
+    outside this module's two-coordinate framing; see ``superseded_by``.
+    """
     return {
         "routes_promoted": (),
         "routes_demoted": (),
@@ -342,6 +346,15 @@ def what_the_resolution_moves() -> dict:
         ),
         "coordinate_still_live": (
             "canine NK persistence half-life >= 5.6 hours (report 062). Untouched here."
+        ),
+        "superseded_by": (
+            "report 102, which closed L4 without supplying either coordinate. Both of report "
+            "064's numbers describe arms that act THROUGH the target's own death machinery -- a "
+            "depth in logs delivered by cytotoxic kill, a persistence for a cytotoxic effector. "
+            "A phagocytic arm needs neither, because the target is removed rather than induced "
+            "to die. This entry stands as report 094's own effect, which was none: the depth "
+            "coordinate is still refuted at 2.1321x and the NK coordinate is still unmeasured. "
+            "The route closed for a third reason that was outside the two-coordinate framing."
         ),
         "claim_level": "computationally_predicted",
         "falsifier": (

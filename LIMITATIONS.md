@@ -2210,3 +2210,31 @@ PARTIAL / 1 OPEN → NOT DURABLE.**
 - Report 098's limitations stand: eradication at 1e5 cells with no survival benefit against
   established burden — a residual-disease arm on this evidence — and the effector-modifying
   partner remains unpriceable in this program model.
+
+## Report 102 — L4's closure, and what it does not settle
+
+L4 moved from OPEN to CLOSED on a phagocytic arm. The limitations of that promotion:
+
+- **The grade is TRANSFERRED, never MEASURED.** The in vitro work is canine-on-canine (canine
+  macrophages, canine CD47, canine CLBL-1) but the in-vivo rate comes from an NSG host. Two
+  derivations bracket it — an absolute-rate inversion (report 098) and a dimensionless response
+  ratio (report 101) — and the sweep runs over their union, but neither is a canine in-vivo
+  clearance measurement.
+- **The evidence base is one publication.** PubMed holds exactly one canine CD47 record and it
+  is this arm's own source: three macrophage donors, one xenograft cohort. CD47
+  immunohistochemistry on an archived canine nodal lymphoma series would broaden or refute the
+  closure using tissue that already exists. If CD47 is absent or patchy, L4 returns to OPEN.
+- **The closure imports an escape that is enumerated but not closed.** Gain of a compensating
+  anti-phagocytic ligand (CD24/Siglec-10, MHC-I/LILRB1, PD-L1) evades the arm. It is not
+  apoptosis resistance, so it is not L4's cell; it is routed to L9 — whose closure is
+  antigen-dependent and so does not cover a CD20-negative cell — and to L7, which is PARTIAL.
+  No canine measurement of any of the three as a phagocytic checkpoint exists here.
+- **Report 101's open claim is untouched.** Stroma retention of a phagocytic arm remains ASSUMED
+  and load-bearing for L8 and for report 095's joint corner. L4's corner does not set
+  `adherent`, which is why it is not load-bearing there; this is checked, not asserted.
+- **The venetoclax residual is not retired.** The 18 individual canine EC50s behind
+  PMID 36433867's mean remain uncollected.
+- **Report 070's guard criticism is narrowed, not answered.** L4 is the first CLOSED cell
+  decided against `bar*(1+MARGIN_GUARD)`; the other four still used the bare bar, and seven of
+  ten routes still do. A reader still cannot tell from a route's status which bar decided it.
+- **The verdict did not move.** Five PARTIAL routes remain and the conjunction still fails.

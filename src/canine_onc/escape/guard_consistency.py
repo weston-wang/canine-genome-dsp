@@ -20,15 +20,23 @@ rather than inherit a stale claim.
 
 The finding
 -----------
-**Two of the ten routes apply the guard in executable code: L8 and L10.** The other
-eight test against the bare bar. The conjunction is therefore graded against two
+**Three of the ten routes apply the guard in executable code: L4, L8 and L10.** The other
+seven test against the bare bar. The conjunction is therefore graded against two
 different bars depending on the route, with no stated reason for the split.
 
 Direction of the inconsistency: a route tested bare is held to a *weaker* standard than
-one tested against ``bar*(1+G)``, so the eight ungarded routes are the permissive ones.
-Three of them are currently CLOSED (L1, L2, L9) -- which is the reason this matters
-rather than being a tidiness complaint, because those three are exactly the cells the
+one tested against ``bar*(1+G)``, so the seven unguarded routes are the permissive ones.
+Four of them are currently CLOSED (L1, L2, L3, L9) -- which is the reason this matters
+rather than being a tidiness complaint, because those four are exactly the cells the
 conjunction treats as settled.
+
+UPDATED in report 102, which added L4 and gave the split its first documented case. L4
+closed against ``bar*(1+G)`` on a phagocytic arm whose floor is 5.02x the guarded
+requirement, so the guard was applied where it costs nothing and the closure is reported
+against the STRONGER standard. That does not settle the policy question -- the other seven
+routes are unchanged and a reader still cannot tell from a route's status which bar decided
+it -- but ``guard_consistency_audit`` now reports the two groups separately, so the
+distinction is at least visible.
 
 What this module does and does not claim
 ----------------------------------------
@@ -71,7 +79,9 @@ GUARD_TOKENS: tuple[str, ...] = ("MARGIN_GUARD", "_clears_with_margin")
 
 #: The audited result, pinned by a test. If a route is wired to the guard, this must be
 #: updated and report 071's finding retired -- it must not go stale silently.
-ROUTES_EXPECTED_TO_APPLY_THE_GUARD: tuple[str, ...] = ("L8", "L10")
+#: Report 102 added L4. It is the FIRST closed cell decided against the guarded bar rather
+#: than the bare one, which partly answers report 070's criticism below instead of repeating it.
+ROUTES_EXPECTED_TO_APPLY_THE_GUARD: tuple[str, ...] = ("L4", "L8", "L10")
 
 
 @dataclass(frozen=True)
@@ -201,7 +211,7 @@ def the_correction_to_report_070() -> dict:
 
 
 def guard_consistency_audit() -> dict:
-    """Two of ten routes apply the guard; the conjunction is graded against two bars."""
+    """Three of ten routes apply the guard; the conjunction is graded against two bars."""
     uses = route_guard_use()
     applying = tuple(u.route for u in uses if u.applies_guard)
     omitting = tuple(u.route for u in uses if not u.applies_guard)
@@ -212,6 +222,7 @@ def guard_consistency_audit() -> dict:
     summary = program_closure_summary()
     status = {d.route: d.status for d in summary["decisions"]}
     closed_without_guard = tuple(r for r in omitting if status.get(r) == "CLOSED")
+    closed_with_guard = tuple(r for r in applying if status.get(r) == "CLOSED")
 
     return {
         "n_routes": len(uses),
@@ -220,13 +231,19 @@ def guard_consistency_audit() -> dict:
         "matches_the_pinned_expectation": applying == ROUTES_EXPECTED_TO_APPLY_THE_GUARD,
         "routes_that_discuss_the_guard_without_applying_it": trap,
         "closed_routes_decided_without_the_guard": closed_without_guard,
+        "closed_routes_decided_with_the_guard": closed_with_guard,
         "costs": what_the_guard_costs(),
         "the_finding": (
             f"{len(applying)} of {len(uses)} routes apply MARGIN_GUARD in executable "
-            f"code. The conjunction is graded against two different bars depending on "
-            f"the route, with no stated reason for the split, and every one of the "
-            f"CLOSED cells ({', '.join(closed_without_guard)}) was decided against the "
-            f"bare bar -- the weaker of the two standards."
+            f"code. The conjunction is still graded against two different bars depending "
+            f"on the route, with no stated reason for the split. "
+            f"{len(closed_without_guard)} of the CLOSED cells "
+            f"({', '.join(closed_without_guard)}) were decided against the bare bar -- the "
+            f"weaker of the two standards -- which was report 070's criticism and remains "
+            f"true of them. Report 102 is the first partial answer to it: "
+            f"{', '.join(closed_with_guard) or 'no route'} closed against the GUARDED bar, "
+            f"so a reader can now tell the two apart from this audit, though not from a "
+            f"route's status alone."
         ),
         "what_is_not_claimed": (
             "that the eight unguarded routes are wrongly decided. Applying the guard "

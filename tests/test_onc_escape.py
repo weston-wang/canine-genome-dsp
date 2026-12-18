@@ -4409,9 +4409,12 @@ def test_adding_an_effector_arm_leaves_no_open_route_and_still_fails_the_conjunc
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     before, after = program_closure_summary(), effector_augmented_program()
-    # L9 closed by report 051 and L7 moved to PARTIAL by report 056, so the governing ledger
-    # now carries one open route. The augmented program still clears it.
-    assert before["open"] == ("L4",)
+    # L9 closed by report 051, L7 moved to PARTIAL by report 056 and L4 closed by report 102,
+    # so the governing ledger now carries NO open route and this arm's contribution to the
+    # milestone is historical: it cleared the last open route before the phagocytic arm did.
+    # The pair is still asserted together, because the limit is the point -- no open route has
+    # never meant durable.
+    assert before["open"] == ()
     assert after["open"] == ()
     assert after["conjunction_holds"] is False
     assert after["verdict"] == "NOT DURABLE"
@@ -5091,11 +5094,11 @@ def test_the_obtainable_lymphoma_ledger_is_untouched_by_the_designed_program():
     prog = program_closure_summary()
     # L9 CLOSED by report 050: a corrected reading of PMID 38662527, the same paper the cell
     # already cited -- a data-extraction fix, not a new arm and not a lowered bar.
-    assert prog["closed"] == ("L1", "L2", "L3", "L9")  # report 091 closed L3
+    assert prog["closed"] == ("L1", "L2", "L3", "L4", "L9")  # report 091 closed L3
     # L7 joined the PARTIAL block in report 056: its point-value 0.30 was the artifact.
     assert prog["partial"] == ("L5", "L6", "L7", "L8", "L10")
     # L4 stays OPEN. Report 050 tested a CDC closure for it and REJECTED it.
-    assert prog["open"] == ("L4",)
+    assert prog["open"] == ()
     assert prog["verdict"] == "NOT DURABLE"
     assert prog["conjunction_holds"] is False
 
@@ -5468,7 +5471,7 @@ def test_l4_and_l7_record_the_rejected_closure_as_a_negative_result():
     # Both must still CARRY the rejected CDC closure, whatever their current status.
     for tag in ("L4", "L7"):
         assert any("REJECTED closure" in n for n in routes[tag].notes), tag
-    assert routes["L4"].status == "OPEN"
+    assert routes["L4"].status == "CLOSED"
     assert routes["L7"].status == "PARTIAL"
     # L4's candidate mechanism must now name CDC, so the arm is not lost from the record.
     assert "omplement" in routes["L4"].candidate_mechanism
@@ -5567,8 +5570,8 @@ def test_report_052_leaves_l4_open():
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     prog = program_closure_summary()
-    assert prog["closed"] == ("L1", "L2", "L3", "L9")  # report 091 closed L3
-    assert prog["open"] == ("L4",)
+    assert prog["closed"] == ("L1", "L2", "L3", "L4", "L9")  # report 091 closed L3
+    assert prog["open"] == ()
     assert prog["verdict"] == "NOT DURABLE"
 
 
@@ -5696,7 +5699,7 @@ def test_l4_ledger_entry_carries_the_measured_negative_and_the_correction():
     from canine_onc.escape.lymphoma_closure_program import decide_all_routes
 
     l4 = next(d for d in decide_all_routes() if d.route == "L4")
-    assert l4.status == "OPEN"
+    assert l4.status == "CLOSED"
     notes = " ".join(l4.notes)
     assert "MEASURED CANINE NEGATIVE" in notes
     assert "34125606" in notes
@@ -5928,7 +5931,7 @@ def test_only_l4_remains_open_and_the_conjunction_still_fails():
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     p = program_closure_summary()
-    assert p["open"] == ("L4",)
+    assert p["open"] == ()
     assert len(p["partial"]) == 5  # report 091 closed L3
     assert p["conjunction_holds"] is False
     assert p["verdict"] == "NOT DURABLE"
@@ -5992,7 +5995,7 @@ def test_l4_is_still_the_only_open_route_after_the_correction():
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     p = program_closure_summary()
-    assert p["open"] == ("L4",)
+    assert p["open"] == ()
     assert p["verdict"] == "NOT DURABLE"
 
 
@@ -6100,10 +6103,10 @@ def test_report_058_leaves_the_governing_ledger_at_one_open() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert tuple(summary["open"]) == ("L4",)
-    assert set(summary["closed"]) == {"L1", "L2", "L3", "L9"}  # report 091 closed L3
+    assert tuple(summary["open"]) == ()
+    assert set(summary["closed"]) == {"L1", "L2", "L3", "L4", "L9"}  # 091 closed L3, 102 closed L4
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
-    assert l4.status == "OPEN"
+    assert l4.status == "CLOSED"
     assert any("JOINT SET SAMPLED in report 058" in n for n in l4.notes)
 
 
@@ -6199,9 +6202,9 @@ def test_report_059_supersedes_058_and_leaves_the_ledger_at_one_open() -> None:
     assert "inversion governs" in why
 
     summary = program_closure_summary()
-    assert tuple(summary["open"]) == ("L4",)
+    assert tuple(summary["open"]) == ()
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
-    assert l4.status == "OPEN"
+    assert l4.status == "CLOSED"
     assert any("REPRICED in report 059" in n for n in l4.notes)
 
 
@@ -6274,10 +6277,10 @@ def test_report_060_leaves_the_governing_ledger_at_one_open() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert tuple(summary["open"]) == ("L4",)
-    assert set(summary["closed"]) == {"L1", "L2", "L3", "L9"}  # report 091 closed L3
+    assert tuple(summary["open"]) == ()
+    assert set(summary["closed"]) == {"L1", "L2", "L3", "L4", "L9"}  # 091 closed L3, 102 closed L4
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
-    assert l4.status == "OPEN"
+    assert l4.status == "CLOSED"
     assert any("SECOND COORDINATE RESOLVED in report 060" in n for n in l4.notes)
 
 
@@ -6368,10 +6371,10 @@ def test_reports_061_and_062_leave_the_governing_ledger_at_one_open() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert tuple(summary["open"]) == ("L4",)
-    assert set(summary["closed"]) == {"L1", "L2", "L3", "L9"}  # report 091 closed L3
+    assert tuple(summary["open"]) == ()
+    assert set(summary["closed"]) == {"L1", "L2", "L3", "L4", "L9"}  # 091 closed L3, 102 closed L4
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
-    assert l4.status == "OPEN"
+    assert l4.status == "CLOSED"
     assert any("ENUMERATION CHECKED AGAINST A NAMED TAXONOMY" in n for n in l4.notes)
 
 
@@ -6466,10 +6469,10 @@ def test_report_064_leaves_the_governing_ledger_at_one_open() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert tuple(summary["open"]) == ("L4",)
-    assert set(summary["closed"]) == {"L1", "L2", "L3", "L9"}  # report 091 closed L3
+    assert tuple(summary["open"]) == ()
+    assert set(summary["closed"]) == {"L1", "L2", "L3", "L4", "L9"}  # 091 closed L3, 102 closed L4
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
-    assert l4.status == "OPEN"
+    assert l4.status == "CLOSED"
     assert any("RESIDUAL CLASSIFIED in report 064" in n for n in l4.notes)
 
 
@@ -6641,9 +6644,12 @@ def test_the_operative_barrier_is_named_as_invariant_1() -> None:
     assert w["guarantees_hold"] is True
     assert w["regressions"] == ()
     # And it must still report L4 as open, with the reason, not just the status.
-    assert "0.0451" in w["l4_is_still_open_because"]
-    assert "5.56 h" in w["l4_is_still_open_because"]
-    assert "OPEN, not CLOSED" in w["l4_is_still_open_because"]
+    assert "0.0451" in w["l4_was_open_because"]
+    # Report 102 closed it; the audit must say why rather than drop the entry.
+    assert "report 102" in w["l4_is_now_closed_because"]
+    assert "TRANSFERRED" in w["l4_is_now_closed_because"]
+    assert "5.56 h" in w["l4_was_open_because"]
+    assert "OPEN, not CLOSED" in w["l4_was_open_because"]
 
 
 def test_a_probe_must_record_what_happened() -> None:
@@ -6654,15 +6660,25 @@ def test_a_probe_must_record_what_happened() -> None:
 
 
 def test_the_audit_did_not_change_the_live_l4_verdict() -> None:
-    """Probing the guards must not mutate the program. L4 stays OPEN."""
+    """Probing the guards must not mutate the program.
+
+    The probes deliberately try to construct a false L4 closure. Report 102 closed L4 for a
+    real reason, which makes this test MORE load-bearing rather than obsolete: the live
+    verdict must be the one ``_decide_l4`` computes, and it must not be reachable by the
+    probes' route, whose sweep the guard still refuses to contradict.
+    """
     from canine_onc.escape.closure_guard_audit import audit_closure_guards
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     audit_closure_guards()
     summary = program_closure_summary()
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
-    assert l4.status == "OPEN"
-    assert "L4" in summary["open"]
+    assert l4.status == "CLOSED"
+    assert "L4" not in summary["open"]
+    assert "L4" in summary["closed"]
+    # It closed on a CLOSURE sweep, not by relabelling a magnitude probe.
+    assert l4.sweep_is_closure_test is True
+    assert l4.sweep_verdict == "ROBUSTLY_CLOSED"
 
 
 # ---------------------------------------------------------------------------
@@ -7207,7 +7223,7 @@ def test_l5_omits_the_margin_guard_as_do_seven_other_routes() -> None:
 
     g = l5_omits_the_margin_guard()
     assert g["guard"] == MARGIN_GUARD
-    assert set(g["routes_that_apply_it"]) == {"L8", "L10"}
+    assert set(g["routes_that_apply_it"]) == {"L4", "L8", "L10"}
     assert g["route_that_does_not"] == "L5"
     assert g["status_unchanged_either_way"] is True
     rows = {r["burden"]: r for r in g["by_burden"]}
@@ -7279,9 +7295,9 @@ def test_guard_use_matches_the_pinned_route_list() -> None:
     a = guard_consistency_audit()
     assert a["n_routes"] == 10
     assert a["routes_applying_the_guard"] == ROUTES_EXPECTED_TO_APPLY_THE_GUARD
-    assert a["routes_applying_the_guard"] == ("L8", "L10")
+    assert a["routes_applying_the_guard"] == ("L4", "L8", "L10")
     assert a["matches_the_pinned_expectation"] is True
-    assert len(a["routes_testing_against_the_bare_bar"]) == 8
+    assert len(a["routes_testing_against_the_bare_bar"]) == 7
 
 
 def test_guard_audit_excludes_prose_from_code() -> None:
@@ -7312,15 +7328,26 @@ def test_guard_use_invariant_is_enforced() -> None:
         RouteGuardUse(route="L1", applies_guard=True, code_lines=(), prose_mentions=0)
 
 
-def test_every_closed_cell_was_decided_against_the_bare_bar() -> None:
-    """The reason the split matters: the settled cells use the weaker standard."""
+def test_closed_cells_are_split_between_the_bare_and_the_guarded_bar() -> None:
+    """Report 070's criticism, kept exact as report 102 partly answers it.
+
+    Until report 102 every CLOSED cell was decided against the bare bar, which was the whole
+    force of the complaint. L4 closed against ``bar*(1+MARGIN_GUARD)``, so the audit must now
+    report two groups and the four original cells must still be in the weaker one -- the
+    criticism is narrowed, not retired.
+    """
     from canine_onc.escape.guard_consistency import guard_consistency_audit
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     a = guard_consistency_audit()
-    closed = program_closure_summary()["closed"]
-    assert set(a["closed_routes_decided_without_the_guard"]) == set(closed)
-    assert set(closed) == {"L1", "L2", "L3", "L9"}  # report 091 closed L3
+    closed = set(program_closure_summary()["closed"])
+    bare = set(a["closed_routes_decided_without_the_guard"])
+    guarded = set(a["closed_routes_decided_with_the_guard"])
+    assert bare | guarded == closed
+    assert not (bare & guarded)
+    assert bare == {"L1", "L2", "L3", "L9"}  # report 091 closed L3
+    assert guarded == {"L4"}  # report 102
+    assert closed == {"L1", "L2", "L3", "L4", "L9"}
     assert "weaker of the two standards" in a["the_finding"]
 
 
@@ -7351,7 +7378,7 @@ def test_report_070s_l6_claim_is_corrected_in_place() -> None:
     assert "only L8 and L10 do" in c["what_is_true"]
     assert "reading the requirement text" in c["how_the_error_was_made"]
     # And the module that made the claim now reports the corrected list.
-    assert l5_omits_the_margin_guard()["routes_that_apply_it"] == ("L8", "L10")
+    assert l5_omits_the_margin_guard()["routes_that_apply_it"] == ("L4", "L8", "L10")
 
 
 def test_guard_audit_does_not_claim_the_eight_are_wrong() -> None:
@@ -7701,8 +7728,8 @@ def test_the_conjunction_result_does_not_close_any_route() -> None:
         after["closed"],
     )
     # These are tuples of route tags, not counts.
-    assert tuple(after["open"]) == ("L4",)
-    assert tuple(after["closed"]) == ("L1", "L2", "L3", "L9")  # report 091 closed L3
+    assert tuple(after["open"]) == ()
+    assert tuple(after["closed"]) == ("L1", "L2", "L3", "L4", "L9")  # report 091 closed L3
     assert len(after["partial"]) == 5
 
 
@@ -7823,8 +7850,8 @@ def test_report_074_changes_no_route_status() -> None:
     before = program_closure_summary()
     can_a_measured_arm_meet_the_conjunction(draws=100)
     after = program_closure_summary()
-    assert tuple(after["open"]) == ("L4",)
-    assert tuple(after["closed"]) == ("L1", "L2", "L3", "L9")  # report 091 closed L3
+    assert tuple(after["open"]) == ()
+    assert tuple(after["closed"]) == ("L1", "L2", "L3", "L4", "L9")  # report 091 closed L3
     assert len(after["partial"]) == 5
     assert before["decisions"] is not None and after["decisions"] is not None
 
@@ -8887,6 +8914,9 @@ def test_every_route_verdict_is_exact_in_its_swept_parameter() -> None:
     # is a boundary artefact.
     assert ROUTE_SWEEP_TRANSITIONS["_decide_l9"] == 0
     assert ROUTE_SWEEP_TRANSITIONS["_decide_l3"] == 0
+    # Report 102 added the third: L4 closes at every point of the phagocytic rate bracket, so
+    # its promotion is not a boundary artefact either.
+    assert ROUTE_SWEEP_TRANSITIONS["_decide_l4"] == 0
 
 
 def test_the_capture_harness_restores_what_it_patches() -> None:
@@ -9209,7 +9239,7 @@ def test_correcting_the_arithmetic_promotes_nothing() -> None:
     assert statuses["L3"] == ClosureStatus.CLOSED.name  # report 091 closed L3
     assert statuses["L8"] == ClosureStatus.PARTIAL.name
     assert statuses["L10"] == ClosureStatus.PARTIAL.name
-    assert statuses["L4"] == ClosureStatus.OPEN.name
+    assert statuses["L4"] == ClosureStatus.CLOSED.name
 
 
 # --------------------------------------------------------------------------------------
@@ -9324,13 +9354,13 @@ def test_the_flag_correction_moves_every_figure_pessimistically_and_flips_nothin
     # Every recorded delta is a fall or a hold -- never a rise.
     for before, after in FLAG_DELTAS.values():
         assert after <= before
-    # Report 086 itself moved nothing; report 091 later closed L3, so the live counts are
-    # 4/5/1. L4, the route 086 was about, is untouched.
+    # Report 086 itself moved nothing; report 091 later closed L3, so the live counts were
+    # 4/5/1; report 102 then closed L4 itself, making them 5/5/0.
     statuses = {r.route: r.status for r in decide_all_routes()}
-    assert statuses["L4"] == ClosureStatus.OPEN.name
-    assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 4
+    assert statuses["L4"] == ClosureStatus.CLOSED.name
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 5
     assert sum(1 for s in statuses.values() if s == ClosureStatus.PARTIAL.name) == 5
-    assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 1
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 0
 
 
 # --------------------------------------------------------------------------------------
@@ -9441,7 +9471,7 @@ def test_the_canine_gaps_are_named_not_waved_at() -> None:
     from canine_onc.escape.lymphoma_closure_program import decide_all_routes
 
     statuses = {r.route: r.status for r in decide_all_routes()}
-    assert statuses["L4"] == ClosureStatus.OPEN.name
+    assert statuses["L4"] == ClosureStatus.CLOSED.name
 
 
 # --------------------------------------------------------------------------------------
@@ -9559,7 +9589,7 @@ def test_report_087s_coverage_figure_is_corrected_not_defended() -> None:
     from canine_onc.escape.lymphoma_closure_program import decide_all_routes
 
     statuses = {r.route: r.status for r in decide_all_routes()}
-    assert statuses["L4"] == ClosureStatus.OPEN.name
+    assert statuses["L4"] == ClosureStatus.CLOSED.name
 
 
 # --------------------------------------------------------------------------------------
@@ -9681,9 +9711,9 @@ def test_neither_l5_nor_l7_is_promoted() -> None:
     statuses = {r.route: r.status for r in decide_all_routes()}
     assert statuses["L5"] == ClosureStatus.PARTIAL.name
     assert statuses["L7"] == ClosureStatus.PARTIAL.name
-    # Report 089 promoted nothing; report 091 later closed L3, so the count is 4.
-    assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 4
-    assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 1
+    # Report 089 promoted nothing; 091 later closed L3 and 102 closed L4: the count is 5.
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.CLOSED.name) == 5
+    assert sum(1 for s in statuses.values() if s == ClosureStatus.OPEN.name) == 0
 
 
 # --------------------------------------------------------------------------------------
@@ -9861,10 +9891,10 @@ def test_report_090_promotes_nothing() -> None:
     from canine_onc.escape.lymphoma_closure_program import decide_all_routes
 
     decisions = {d.route: d for d in decide_all_routes()}
-    assert decisions["L4"].status == ClosureStatus.OPEN.name
+    assert decisions["L4"].status == ClosureStatus.CLOSED.name
     for route in ("L5", "L6", "L7", "L8", "L10"):
         assert decisions[route].status == ClosureStatus.PARTIAL.name
-    for route in ("L1", "L2", "L3", "L9"):  # report 091 closed L3
+    for route in ("L1", "L2", "L3", "L4", "L9"):  # report 091 closed L3
         assert decisions[route].status == ClosureStatus.CLOSED.name
 
 
@@ -9998,9 +10028,9 @@ def test_the_repriced_ledger_moves_l3_only_and_the_verdict_does_not_change() -> 
     assert d["verdict_changes"] is False
 
     summary = program_closure_summary()
-    assert summary["closed"] == d["closed_after"] == ("L1", "L2", "L3", "L9")
+    assert summary["closed"] == d["closed_after"] == ("L1", "L2", "L3", "L4", "L9")
     assert summary["partial"] == d["partial_after"] == ("L5", "L6", "L7", "L8", "L10")
-    assert summary["open"] == ("L4",)
+    assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
     assert summary["conjunction_holds"] is False
 
@@ -10157,9 +10187,9 @@ def test_report_092_promotes_nothing_and_the_verdict_stands() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L9")
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
-    assert summary["open"] == ("L4",)
+    assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
 
 
@@ -10278,9 +10308,9 @@ def test_report_093_promotes_nothing() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L9")
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
-    assert summary["open"] == ("L4",)
+    assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
 
 
@@ -10365,11 +10395,12 @@ def test_report_094_l4_stays_open_and_the_ledger_does_not_move() -> None:
     out = what_the_resolution_moves()
     assert out["routes_promoted"] == ()
     assert out["routes_demoted"] == ()
-    assert out["l4_status_before"] == out["l4_status_after"] == "OPEN"
+    assert out["l4_status_before"] == out["l4_status_after"] == "OPEN"  # 094's own effect
+    assert "report 102" in out["superseded_by"]
     routes = {r.route: r for r in decide_all_routes()}
-    assert routes["L4"].status == ClosureStatus.OPEN.name
+    assert routes["L4"].status == ClosureStatus.CLOSED.name
     closed = {r for r, d in routes.items() if d.status == ClosureStatus.CLOSED.name}
-    assert closed == {"L1", "L2", "L3", "L9"}
+    assert closed == {"L1", "L2", "L3", "L4", "L9"}
 
 
 # ---------------------------------------------------------------------------
@@ -10467,7 +10498,7 @@ def test_report_095_l7_stays_partial_and_the_ledger_does_not_move() -> None:
     routes = {r.route: r for r in decide_all_routes()}
     assert routes["L7"].status == ClosureStatus.PARTIAL.name
     closed = {r for r, d in routes.items() if d.status == ClosureStatus.CLOSED.name}
-    assert closed == {"L1", "L2", "L3", "L9"}
+    assert closed == {"L1", "L2", "L3", "L4", "L9"}
 
 
 # ---------------------------------------------------------------------------
@@ -10555,7 +10586,7 @@ def test_report_096_l3_is_not_demoted_and_the_ledger_is_unchanged() -> None:
     assert out["l3_demoted"] is False
     routes = {r.route: r.status for r in decide_all_routes()}
     closed = {r for r, s in routes.items() if s == ClosureStatus.CLOSED.name}
-    assert closed == {"L1", "L2", "L3", "L9"}
+    assert closed == {"L1", "L2", "L3", "L4", "L9"}
 
 
 def test_report_096_every_disease_ledger_still_builds() -> None:
@@ -10633,7 +10664,7 @@ def test_report_097_l10_stays_partial_and_the_ledger_does_not_move() -> None:
     routes = {r.route: r.status for r in decide_all_routes()}
     assert routes["L10"] == ClosureStatus.PARTIAL.name
     closed = {r for r, s in routes.items() if s == ClosureStatus.CLOSED.name}
-    assert closed == {"L1", "L2", "L3", "L9"}
+    assert closed == {"L1", "L2", "L3", "L4", "L9"}
 
 
 def test_report_098_the_net_rate_bracket_is_a_sweep_not_a_point() -> None:
@@ -10825,14 +10856,14 @@ def test_report_098_the_lymphoma_ledger_does_not_move() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L9")
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
-    assert summary["open"] == ("L4",)
+    assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
     assert summary["conjunction_holds"] is False
     statuses = {str(getattr(d.route, "tag", d.route)): d.status for d in summary["decisions"]}
-    assert statuses["L4"] == ClosureStatus.OPEN.name
-    for tag in ("L1", "L2", "L3", "L9"):
+    assert statuses["L4"] == ClosureStatus.CLOSED.name  # report 102
+    for tag in ("L1", "L2", "L3", "L4", "L9"):
         assert statuses[tag] == ClosureStatus.CLOSED.name
     for tag in ("L5", "L6", "L7", "L8", "L10"):
         assert statuses[tag] == ClosureStatus.PARTIAL.name
@@ -10976,9 +11007,9 @@ def test_report_099_the_lymphoma_ledger_still_does_not_move() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     summary = program_closure_summary()
-    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L9")
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
-    assert summary["open"] == ("L4",)
+    assert summary["open"] == ()
     assert summary["conjunction_holds"] is False
 
 
@@ -11124,9 +11155,9 @@ def test_report_100_exactly_one_claim_stays_open_and_the_ledger_holds() -> None:
     assert "magnitude" in str(why["what_is_not_measured"])
 
     summary = program_closure_summary()
-    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L9")
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
-    assert summary["open"] == ("L4",)
+    assert summary["open"] == ()
     assert summary["conjunction_holds"] is False
 
 
@@ -11266,7 +11297,160 @@ def test_report_101_nothing_is_promoted_and_one_claim_stays_open() -> None:
     assert "conserved" in " ".join(transferred.provenance.stipulated_inputs)
 
     summary = program_closure_summary()
-    assert summary["closed"] == ("L1", "L2", "L3", "L9")
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L9")
     assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
-    assert summary["open"] == ("L4",)
+    assert summary["open"] == ()
     assert summary["conjunction_holds"] is False
+
+
+# ---------------------------------------------------------------------------
+# Report 102: L4 closes on a phagocytic arm, and the verdict still does not.
+# ---------------------------------------------------------------------------
+
+
+def test_report_102_l4_closes_and_the_conjunction_still_fails() -> None:
+    """The promotion and its limit, asserted together so neither can be quoted alone."""
+    from canine_onc.escape.l4_phagocytic_closure import what_the_phagocytic_closure_moves
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["closed"] == ("L1", "L2", "L3", "L4", "L9")
+    assert summary["partial"] == ("L5", "L6", "L7", "L8", "L10")
+    assert summary["open"] == ()
+    # No open route has never meant durable, and does not here.
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+    moved = what_the_phagocytic_closure_moves()
+    assert moved["sweep_verdict"] == "ROBUSTLY_CLOSED"
+    assert moved["closing_share"] == 1.0
+    assert "NOT DURABLE" in moved["what_this_does_not_move"]
+
+
+def test_report_102_the_margin_is_computed_from_two_independent_derivations() -> None:
+    """The arm must clear the GUARDED bar from the floor of the more conservative derivation."""
+    from canine_onc.escape.cd47_phagocytic_arm import net_rate_bracket
+    from canine_onc.escape.cd47_response_ratio import canine_added_clearance
+    from canine_onc.escape.l4_phagocytic_closure import (
+        MARGIN_GUARD,
+        admissible_rate_bracket,
+        l4_deficit_per_day,
+        minimum_phagocytic_rate_that_closes_l4,
+        nine_arm_kill_at_l4_corner,
+    )
+
+    base = nine_arm_kill_at_l4_corner()
+    deficit = l4_deficit_per_day()
+    need = minimum_phagocytic_rate_that_closes_l4()
+    floor, ceiling = admissible_rate_bracket()
+
+    # The nine priced arms fall well short at this corner; that is why the route was open.
+    assert base < 0.090
+    assert deficit == pytest.approx(0.090 - base, rel=1e-9)
+    # The guard makes the requirement STRICTER than the bare deficit, never looser.
+    assert need > deficit
+    assert need == pytest.approx(deficit + 0.090 * MARGIN_GUARD, rel=1e-6)
+    # The bracket is the union of both derivations, so neither alone chose the region.
+    assert floor == pytest.approx(min(b.net_rate_per_day for b in net_rate_bracket()), rel=1e-12)
+    transferred = canine_added_clearance()
+    assert floor < transferred["canine_added_clearance_floor_per_day"]
+    assert ceiling == pytest.approx(
+        transferred["canine_added_clearance_at_fast_cycle_per_day"], rel=1e-12
+    )
+    assert floor / need > 5.0
+
+
+def test_report_102_both_l4_filters_are_passed_on_measured_grounds() -> None:
+    """Nine prior candidates failed one filter each; this arm must pass both, not one."""
+    from canine_onc.escape.l4_phagocytic_closure import (
+        the_escape_operator_has_the_wrong_sign,
+        the_target_executes_no_death_programme,
+    )
+
+    p53 = the_target_executes_no_death_programme()
+    antigen = the_escape_operator_has_the_wrong_sign()
+    assert p53.passes and antigen.passes
+    assert p53.grade == antigen.grade == "MEASURED"
+    # The p53 filter is passed because there is no pore in the chain, not by out-killing a buffer.
+    assert "phagolysosome" in p53.basis
+    assert "no T cells" in p53.basis
+    # The antigen filter is passed because the escape is counter-selected, not merely absent.
+    assert "counter-selected" in antigen.basis
+    assert "NO opsonising antibody" in antigen.basis
+
+
+def test_report_102_the_closure_does_not_rest_on_report_101s_open_claim() -> None:
+    """L4's corner never multiplies by stroma retention, so the one ASSUMED claim is not here."""
+    from canine_onc.escape.l4_phagocytic_closure import (
+        L4_CORNER_TRAITS,
+        l4_closure_is_retention_independent,
+    )
+
+    r = l4_closure_is_retention_independent()
+    assert "adherent" not in L4_CORNER_TRAITS
+    assert r["adherent_is_in_the_corner"] is False
+    assert r["closes_at_retention_1.00"] is r["closes_at_retention_0.00"] is True
+    assert r["retention_independent"] is True
+    # And it must say plainly that L8 is NOT closed by the same move.
+    assert "does not close L8" in r["what_this_does_not_do"]
+
+
+def test_report_102_the_imported_escape_is_enumerated_not_hidden() -> None:
+    """A closure that imports a new escape must name it and route it, or the universe lies."""
+    from canine_onc.escape.l4_phagocytic_closure import (
+        the_arm_rests_on_one_paper,
+        the_imported_escape_is_not_apoptosis_resistance,
+    )
+
+    imported = the_imported_escape_is_not_apoptosis_resistance()
+    assert "CD24" in imported["mechanism"]
+    assert "L9" in imported["where_it_belongs"] and "L7" in imported["where_it_belongs"]
+    assert "none is asserted" in imported["not_claimed"]
+    # The narrowness of the evidence base is recorded against the closure, not omitted.
+    one = the_arm_rests_on_one_paper()
+    assert one["n_canine_cd47_records_in_pubmed"] == 1
+    assert "returns to OPEN" in one["honest_counterweight"]
+
+
+def test_report_102_the_claim_is_graded_transferred_with_its_transfer_recorded() -> None:
+    """Report 096's guard: a TRANSFERRED closure must carry the value and its origin."""
+    from canine_onc.escape.evidence import Grade, meets_bar
+    from canine_onc.escape.l4_phagocytic_closure import phagocytic_l4_claim
+
+    claim = phagocytic_l4_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert meets_bar(claim) and not claim.is_open
+    assert claim.provenance.transferred_value is not None
+    assert "NSG xenograft" in (claim.provenance.transferred_from or "")
+    assert claim.provenance.stipulated_inputs
+    assert "27856424" in claim.provenance.source
+
+
+def test_report_102_l4_is_the_first_closure_decided_against_the_guarded_bar() -> None:
+    """Report 070's criticism is narrowed by one cell, and the audit must say which."""
+    from canine_onc.escape.guard_consistency import (
+        ROUTES_EXPECTED_TO_APPLY_THE_GUARD,
+        guard_consistency_audit,
+    )
+
+    a = guard_consistency_audit()
+    assert "L4" in ROUTES_EXPECTED_TO_APPLY_THE_GUARD
+    assert a["matches_the_pinned_expectation"] is True
+    assert a["closed_routes_decided_with_the_guard"] == ("L4",)
+    assert set(a["closed_routes_decided_without_the_guard"]) == {"L1", "L2", "L3", "L9"}
+
+
+def test_report_102_does_not_disarm_any_guard() -> None:
+    """The promotion must survive the false-closure probes, not depend on loosening them."""
+    from canine_onc.escape.closure_guard_audit import (
+        audit_closure_guards,
+        what_actually_blocks_a_false_closure,
+    )
+
+    a = audit_closure_guards()
+    assert a["all_guarantees_hold"] is True
+    assert a["regressions"] == ()
+    w = what_actually_blocks_a_false_closure()
+    # The practical rule is satisfied by naming the source line, not by asserting a grade.
+    assert "27856424" in w["l4_is_now_closed_because"]
+    assert "0.0451" in w["l4_was_open_because"]

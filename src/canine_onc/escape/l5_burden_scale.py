@@ -277,7 +277,7 @@ def the_exact_tie() -> dict:
 
 
 def l5_omits_the_margin_guard() -> dict:
-    """L6, L8 and L10 discount the bar by ``MARGIN_GUARD``; L5 tests the threshold bare."""
+    """L4, L6, L8 and L10 discount the bar by ``MARGIN_GUARD``; L5 tests the threshold bare."""
     scales = burden_scales()
     rows = []
     for label, need in (
@@ -298,7 +298,7 @@ def l5_omits_the_margin_guard() -> dict:
         })
     return {
         "guard": MARGIN_GUARD,
-        "routes_that_apply_it": ("L8", "L10"),
+        "routes_that_apply_it": ("L4", "L8", "L10"),  # L4 added by report 102
         "route_that_does_not": "L5",
         "l5_test_as_written": "nitrosourea_persister_kill(ratio) >= required_kp_per_day",
         "by_burden": tuple(rows),

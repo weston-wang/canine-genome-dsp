@@ -77,6 +77,13 @@ from canine_onc.escape.combination_repricing import (
 )
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.immune_dynamics import ImmuneControl, min_checkpoint_relief
+from canine_onc.escape.l4_phagocytic_closure import (
+    admissible_rate_bracket,
+    minimum_phagocytic_rate_that_closes_l4,
+    nine_arm_kill_at_l4_corner,
+    sweep_phagocytic_l4_closure,
+    the_imported_escape_is_not_apoptosis_resistance,
+)
 from canine_onc.escape.l7_stratification import (
     point_value_is_the_artifact,
     sweep_l7_by_retained_sensitivity,
@@ -488,29 +495,49 @@ def _decide_l4() -> RouteDecision:
     MAGNITUDE sweep and grading PARTIAL on it would be report 032's error. And CDC is
     ANTIGEN-dependent: the TP53-null cell escapes it by also losing CD20, a state populated
     at 5.9 founders at the most favourable swept corner and 3.5e6 at presenting burden
-    (``antigen_loss_defeats_cdc_closure``). The route stays OPEN.
+    (``antigen_loss_defeats_cdc_closure``). The route stayed OPEN through reports 050-064 and
+    094 for that reason.
+
+    CLOSED in report 102, by an arm that passes both filters instead of one. Macrophage
+    phagocytosis under CD47 blockade asks the target for nothing -- no pore, no BH3-only
+    protein, no caspase -- so p53-independence is passed vacuously rather than by magnitude,
+    and the one canine-on-canine experiment gave no opsonising antibody, so antigen
+    independence is demonstrated rather than argued. CD47 is the PROTECTIVE ligand the arm
+    blocks: deleting it makes the cell more edible, so report 050's escape operator runs
+    backwards here. The sweep is a closure test over the arm's rate across the union of two
+    independent derivations and returns ROBUSTLY_CLOSED. See
+    ``canine_onc.escape.l4_phagocytic_closure``.
     """
     basis = _model_basis("mitochondrial apoptotic priming")
 
-    def closes(buffer: float) -> bool:
-        p = ApoptoticPriming(g0=LYMPHOMA_BAR_PER_DAY, buffer=buffer, basis=basis)
-        return min_added_neutralisation(p, 0.0) <= 0.50
-
-    res = sweep("anti-apoptotic buffer in TP53-null cells", 0.05, 0.95, closes,
-                contingent_on=("BH3-mimetic-achieves-0.50-neutralisation-in-canine-B-cells",))
+    # The anti-apoptotic-buffer sweep that stood here until report 102 was a MAGNITUDE probe,
+    # never a closure test: no value of the buffer could close the route, because the program
+    # carried no eligible arm. It is retired rather than kept alongside the closure sweep, so
+    # that exactly one sweep decides each route and sweep_resolution_audit's per-route capture
+    # is unambiguous. Its content -- the neutralisation the route used to demand -- survives in
+    # ``worst`` below and in this cell's requirement text.
     worst = ApoptoticPriming(g0=LYMPHOMA_BAR_PER_DAY, buffer=0.95, basis=basis)
     antigen = antigen_loss_defeats_cdc_closure()
+    res = sweep_phagocytic_l4_closure()
+    need = minimum_phagocytic_rate_that_closes_l4()
+    floor, ceiling = admissible_rate_bracket()
     return RouteDecision(
         route="L4",
         name="Apoptosis resistance via TP53 loss",
-        status="OPEN",
+        status=_status_from_sweep(res),
         mechanism=(
-            "none (no canine-measured MOMP-independent arm reaches the bar in a form the "
-            "escaping cell cannot also evade: the BH3-mimetic has no canine B-cell "
-            "neutralisation figure, and the antibody's MOMP-independent share is both "
-            "unmeasured and antigen-dependent)"
+            f"macrophage phagocytosis under high-affinity SIRPalpha blockade of CANINE CD47 "
+            f"(PMID 27856424), which passes both of this route's filters. The target executes no "
+            f"death programme -- it is engulfed and digested, so there is no pore for an "
+            f"anti-apoptotic buffer to hold shut and nothing for TP53 loss to withhold -- and the "
+            f"load-bearing experiment gave NO opsonising antibody, so the arm engages no tumour "
+            f"antigen. CD47 is the PROTECTIVE ligand the arm blocks, not a targeting ligand, so "
+            f"the antigen-loss escape that rejected complement-dependent cytotoxicity runs "
+            f"backwards here: a CD47-null cell is more phagocytosed, not less. Rate "
+            f"{floor:.4f}-{ceiling:.4f}/day by two independent derivations against a requirement "
+            f"of {need:.4f}/day at this route's corner"
         ),
-        model="mitochondrial apoptotic priming (neutralisation vs buffer)",
+        model="phagocytic clearance added to the priced arm table at L4's corner",
         candidate_mechanism=(
             "three mechanisms act BELOW the p53 transcriptional programme and so are not "
             "defeated by the TP53-null founders that are this route's residual. (1) A "
@@ -524,17 +551,21 @@ def _decide_l4() -> RouteDecision:
             "per-dog EC50 values published only as a mean and an SD (PMID 36433867)"
         ),
         requirement=(
-            f"added MOMP-level neutralisation >= the anti-apoptotic buffer itself, i.e. up to "
-            f"{min_added_neutralisation(worst, 0.0):.2f} at the worst swept buffer, delivered "
-            f"by an ANTIGEN-INDEPENDENT arm. The agent class is right -- BH3-mimetics act AT "
-            f"MOMP, downstream of the p53 transcriptional programme, so TP53-null founders "
-            f"(25.6%, PMID 39922874) do not defeat them -- but the canine B-cell venetoclax "
-            f"EC50 MEAN is ~288 uM (SD ~700, 18 dogs, PMID 36433867) against ~0.023 uM in "
-            f"T cells. The published summary statistics admit a sensitive subset of 0-85.5% "
-            f"and cannot adjudicate it; the 18 individual EC50s would"
+            f"MET, and met by removing the quantity the route asked for rather than supplying it. "
+            f"The old requirement was added MOMP-level neutralisation >= the anti-apoptotic "
+            f"buffer itself, up to {min_added_neutralisation(worst, 0.0):.2f} at the worst swept "
+            f"buffer, delivered by an ANTIGEN-INDEPENDENT arm; a phagocytic arm needs ZERO "
+            f"neutralisation because it never engages the pore. What remains is a rate: the nine "
+            f"priced arms reach {nine_arm_kill_at_l4_corner():.4f}/day at this corner "
+            f"({nine_arm_kill_at_l4_corner() / LYMPHOMA_BAR_PER_DAY:.3f}x the bar), so the arm "
+            f"must carry {need:.4f}/day including MARGIN_GUARD, and the floor of the more "
+            f"conservative of two independent derivations is {floor:.4f}/day, "
+            f"{floor / need:.2f}x the requirement. The venetoclax residual is NOT retired: the 18 "
+            f"individual canine EC50s behind PMID 36433867's ~288 uM mean remain uncollected and "
+            f"would decide the BH3-mimetic arm independently"
         ),
         sweep_result=res,
-        sweep_is_closure_test=False,
+        sweep_is_closure_test=True,
         notes=(
             (
                 "Prednisolone contributes p53-INDEPENDENT apoptosis through the glucocorticoid "
@@ -720,6 +751,39 @@ def _decide_l4() -> RouteDecision:
                 "and changes no verdict, because at the MOMP-deficient corner that decides a "
                 "conjunction this MOMP-dependent arm contributes 0.000793/day. The route stays "
                 "OPEN with one coordinate refuted and one still live: canine NK persistence."
+                ),
+            (
+                f"CLOSED in report 102. Neither of report 064's two identifiable numbers was "
+                f"supplied; the route closed because a sixth arm makes both of them irrelevant. "
+                f"Every candidate from reports 047-094 failed one of this route's two filters, "
+                f"and the one that passed both -- the HSPPC vaccine's cytotoxic T cells -- "
+                f"reached 22% of the bar. A phagocytic arm passes the p53 filter VACUOUSLY: the "
+                f"cell is engulfed and digested rather than induced to kill itself, so there is "
+                f"no mitochondrial pore in the causal chain at all and an anti-apoptotic buffer "
+                f"has nothing to hold shut. It passes the antigen filter with the escape "
+                f"operator's sign reversed -- CD47 is the 'don't eat me' ligand the arm BLOCKS, "
+                f"not a targeting ligand, so the CD20-loss move that rejected complement-"
+                f"dependent cytotoxicity ({antigen['worst_case_l4_founders']:.3g} founders at "
+                f"the most favourable swept corner) makes the tumour's position worse here "
+                f"rather than better; and the load-bearing experiment gave NO opsonising "
+                f"antibody. The nine priced arms deliver "
+                f"{nine_arm_kill_at_l4_corner():.4f}/day at this route's corner, so the arm must "
+                f"carry {minimum_phagocytic_rate_that_closes_l4():.4f}/day with MARGIN_GUARD "
+                f"applied; report 098's in-vivo inversion floors at 0.3289/day and report 101's "
+                f"dimensionless response ratio at 0.4443/day, the lower being "
+                f"{admissible_rate_bracket()[0] / minimum_phagocytic_rate_that_closes_l4():.2f}x "
+                f"the requirement, and the closure sweep over the union of both derivations "
+                f"closes at every sample. The grade is TRANSFERRED, not MEASURED: the in vitro "
+                f"work is canine macrophages on canine CLBL-1, but the in vivo rate comes from "
+                f"an NSG host. Two things are recorded against this closure rather than "
+                f"explained away. PubMed holds exactly ONE canine CD47 record and it is this "
+                f"arm's own source, so the evidence base is one publication; CD47 "
+                f"immunohistochemistry on an existing canine nodal lymphoma series would "
+                f"broaden or refute it. And the closure IMPORTS an escape -- "
+                f"{the_imported_escape_is_not_apoptosis_resistance()['mechanism']} -- which is "
+                f"not apoptosis resistance and so is not this route's, but is routed to L9 and "
+                f"L7 rather than dropped. The program verdict does not move: L5, L6, L7, L8 and "
+                f"L10 remain PARTIAL and the conjunction still fails."
                 ),
         ),
     )

@@ -211,21 +211,42 @@ def probe_route_closure_guards() -> tuple[GuardProbe, ...]:
 def probe_route_decision_guards() -> tuple[GuardProbe, ...]:
     """Try to build false closures at the ``RouteDecision`` layer (lymphoma program)."""
     from canine_onc.escape.lymphoma_closure_program import RouteDecision, decide_all_routes
+    from canine_onc.escape.robustness import RobustVerdict
 
-    live = next(d for d in decide_all_routes() if d.route == "L4")
+    # The probe needs a live decision whose CLOSURE sweep does NOT return ROBUSTLY_CLOSED, so
+    # that asserting CLOSED on it genuinely contradicts the sweep. Pinning this to L4 was wrong:
+    # report 102 closed L4 on a ROBUSTLY_CLOSED phagocytic sweep, at which point "CLOSED
+    # contradicting its own closure sweep" stopped contradicting anything and the audit reported
+    # a regression where no guard had moved. Selecting the route by its sweep verdict instead of
+    # by name makes the probe immune to any future route legitimately closing.
+    decisions = decide_all_routes()
+    live = next(
+        (
+            d
+            for d in decisions
+            if d.sweep_result is not None
+            and d.sweep_result.verdict is not RobustVerdict.ROBUSTLY_CLOSED
+        ),
+        None,
+    )
+    if live is None:  # pragma: no cover - every route closing robustly would be a different repo
+        raise RuntimeError(
+            "no route carries a non-ROBUSTLY_CLOSED sweep, so the contradiction probe has "
+            "nothing to contradict; the guard is untested rather than broken"
+        )
     probes: list[GuardProbe] = []
 
     for name, attempt, flag in (
         ("CLOSED contradicting its own closure sweep",
-         "flip L4 to CLOSED while keeping the PARAMETER_SENSITIVE sweep that decided it",
+         "flip a PARAMETER_SENSITIVE route to CLOSED while keeping the sweep that decided it",
          True),
         ("CLOSED after declaring the sweep a magnitude probe",
-         "flip L4 to CLOSED and re-label the sweep so the cross-check does not apply",
+         "flip the same route to CLOSED and re-label the sweep so the cross-check does not apply",
          False),
     ):
         try:
             decision = RouteDecision(
-                route="L4",
+                route=live.route,
                 name=live.name,
                 status="CLOSED",
                 mechanism="NK effector arm at 5.6 h persistence",
@@ -360,11 +381,24 @@ def what_actually_blocks_a_false_closure() -> dict:
         ),
         "guarantees_hold": audit["all_guarantees_hold"],
         "regressions": audit["regressions"],
-        "l4_is_still_open_because": (
-            "the 0.0451/day depth-independent deficit (report 061) is covered only by an "
+        "l4_was_open_because": (
+            "the 0.0451/day depth-independent deficit (report 061) was covered only by an "
             "NK arm whose required persistence -- 0.2317 d = 5.56 h at the trial's own "
             "7-day interval (report 063) -- is reported nowhere in any species. Report "
             "064 classified that residual DIRECT and identifiable. Identifiable and "
             "unreported is OPEN, not CLOSED."
+        ),
+        "l4_is_now_closed_because": (
+            "report 102 did not supply either of report 064's two numbers. It added a SIXTH arm "
+            "that makes both irrelevant: macrophage phagocytosis under CD47 blockade needs no "
+            "persistence of a cytotoxic effector in the target's mitochondria because it never "
+            "engages them, and it needs no antigen because the load-bearing canine experiment "
+            "gave no opsonising antibody. The grade is TRANSFERRED on PMID 27856424 with the "
+            "rate recorded in transferred_value, so the practical rule below is satisfied: the "
+            "source line carrying the statement is the single-agent arm's 50% no-evidence-of-"
+            "disease at 200 days against total control mortality (P=0.002). This closure's own "
+            "weaknesses are recorded in l4_phagocytic_closure rather than here: one canine CD47 "
+            "publication exists, and the closure imports a compensating-ligand escape routed to "
+            "L9 and L7."
         ),
     }

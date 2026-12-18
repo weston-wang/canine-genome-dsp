@@ -2555,3 +2555,43 @@ term stays swept and **no route status is changed**.
 **Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
 
 Module: `canine_onc.escape.cd47_response_ratio`. Report: `reports/101_*.md`.
+
+## Report 102 — lymphoma L4: OPEN -> CLOSED (first route promotion since report 091)
+
+**Ledger: 5 CLOSED (L1, L2, L3, L4, L9) / 5 PARTIAL (L5, L6, L7, L8, L10) / 0 OPEN.
+Verdict: NOT DURABLE (unchanged).**
+
+L4 closes on macrophage phagocytosis under high-affinity SIRPalpha blockade of canine CD47
+(PMID 27856424), the arm derived in report 098 and narrowed by reports 099-101. It is the first
+candidate to pass BOTH of L4's filters:
+
+- **p53-independence, passed vacuously.** The target is engulfed and digested; it never
+  permeabilises its own mitochondria, so there is no pore for an anti-apoptotic buffer to hold
+  shut. The NSG host has no T cells, so the single-agent effect cannot be the
+  granzyme-B -> caspase-3 route the HSPPC arm uses.
+- **antigen-independence, passed with the escape operator's sign reversed.** CD47 is the
+  protective ligand the arm blocks, not a targeting ligand; a CD47-null cell is more
+  phagocytosed. The load-bearing experiment gave no opsonising antibody.
+
+Quantities: nine priced arms reach 0.0335/day at L4's corner (37.2% of bar); requirement with
+MARGIN_GUARD is 0.0655/day; admissible rate 0.3289-1.5754/day across two independent
+derivations; margin at the floor 5.02x; sweep ROBUSTLY_CLOSED at 2002/2002 with zero transitions
+over 401 grid points.
+
+Recorded against the closure: the grade is TRANSFERRED; PubMed holds one canine CD47 record and
+it is this arm's source; the closure imports a compensating-anti-phagocytic-ligand escape routed
+to L9 and L7. Report 101's stroma-retention claim stays ASSUMED and load-bearing for L8.
+
+Guard bookkeeping: L4 is the first CLOSED cell decided against bar*(1+MARGIN_GUARD), so
+`guard_consistency_audit` now splits closed cells into `closed_routes_decided_with_the_guard`
+and `..._without_the_guard`. `closure_guard_audit`'s contradiction probe now selects its route
+by sweep verdict rather than by the literal tag "L4", so a legitimate closure can no longer be
+misreported as a guard regression.
+
+**Scope of the promotion, so the two lymphoma objects are not confused.** This moves L4 in
+`lymphoma_closure_program`, the PRICED PROGRAM whose conjunction answers the durability
+question. It does NOT move L4 in `lymphoma_escapes`' per-regimen ledgers (`chop_ledger`,
+`candidate_ledger`, `rabacfosadine_ledger`), because those describe actual regimens and none of
+them carries a CD47 arm; the cross-disease census of 250 route cells is therefore unchanged at
+23 CLOSED. Adding the arm to a regimen ledger would be a claim about that regimen, which no
+source supports.

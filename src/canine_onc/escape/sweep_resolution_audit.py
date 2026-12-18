@@ -87,7 +87,7 @@ ROUTES_WITHOUT_MONTE_CARLO: tuple[str, ...] = ("_decide_l1", "_decide_l2")
 #: already bracket; two or more would mean an interior band that sampling could miss.
 ROUTE_SWEEP_TRANSITIONS: dict[str, int] = {
     "_decide_l3": 0,  # report 091: closes at every swept gain
-    "_decide_l4": 1,
+    "_decide_l4": 0,  # report 102: closes at every point of the phagocytic rate bracket
     "_decide_l5": 1,
     "_decide_l6": 1,
     "_decide_l7": 1,

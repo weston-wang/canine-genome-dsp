@@ -166,7 +166,11 @@ L7_ASSUMED_RETAINED_SENSITIVITY: float = 0.30
 
 #: What blocks each route that is not closed, as a category rather than a narrative.
 BLOCKERS: dict[str, str] = {
-    "L4": "coverage -- no rate and no depth helps",
+    # L4 was here until report 102, as "coverage -- no rate and no depth helps". That diagnosis
+    # was right about the arms then priced and wrong about the arms that exist: it is answered
+    # by a full-coverage arm rather than by a rate or a depth. A phagocytic arm engages neither
+    # the mitochondrial pore nor a tumour antigen, so it covers the state the coverage complaint
+    # was about. The route is CLOSED and no longer carries a blocker.
     "L5": "a missing bracket, not biology",
     "L6": "a parameter range that straddles the threshold",
     "L7": "a parameter range that straddles the threshold",
@@ -176,10 +180,10 @@ BLOCKERS: dict[str, str] = {
 
 #: The specific thing each route needs, which is a measurement or a molecule, not a model.
 WHAT_EACH_ROUTE_NEEDS: dict[str, str] = {
-    "L4": (
-        "an FSP1, GCH1 or NQO1 inhibitor existing at all, or any full-coverage "
-        "MOMP-independent arm above 0.0645/day -- a medicinal-chemistry fact, not a parameter"
-    ),
+    # L4's entry read: "an FSP1, GCH1 or NQO1 inhibitor existing at all, or any full-coverage
+    # MOMP-independent arm above 0.0645/day -- a medicinal-chemistry fact, not a parameter".
+    # Report 102 supplied the second disjunct. The medicinal-chemistry fact turned out to be a
+    # biologic rather than a small molecule, which is why nine small-molecule sweeps missed it.
     "L5": "a bracket for delivered antibody effector function in dogs",
     "L6": "the delivered CNS penetration of this program, collapsing an 0.80-wide bracket",
     "L7": "the DISTRIBUTION, not the mean, of retained backbone sensitivity in the subclone",
