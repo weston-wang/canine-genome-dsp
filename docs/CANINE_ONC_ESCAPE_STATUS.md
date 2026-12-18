@@ -1386,3 +1386,37 @@ L4 now turns on ONE bounded number -- it closes if and only if the lethal-burden
 lymphoma geometry rather than of any drug. **L4 stays OPEN**: a requirement that would be met if an
 unpinned parameter fell in the right part of its range is not a closure. Governing ledger
 unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Reports 061-062 — effector completeness and the canine NK arm (lymphoma L4)
+
+`canine_onc.escape.l4_effector_completeness` checks reports 058-060's ad-hoc arm list against a
+NAMED taxonomy, as invariant 7 requires: cell_therapy.LYMPHOMA_EFFECTORS plus its documented
+absences. The catalogue holds exactly ONE canine-lymphoma effector with a measured potency and it
+is antigen-targeted, so none of its members passes L4's antigen-independence filter, and
+immune_coupling grades canine lymphoma DISEASE_REFUTED on exactly that axis. Closing L4 without
+determining the lethal-burden depth would take depth-INDEPENDENT eligible arms totalling
+0.0451/day; the only candidate class passing both filters on mechanism was natural-killer
+effectors, absent from the repository entirely.
+
+`canine_onc.escape.nk_effector_arm` fills that hole with canine evidence. NK killing is via
+granzyme B, which cleaves caspase-3 directly, and missing-self recognition is non-MHC-restricted,
+so antigen_negative_takeover_days -- the result that kills every CAR arm here -- cannot be applied
+to it. The arm is obtainable in dogs on first-in-dog trial evidence with no serious adverse events
+(PMID 38631708), and canine cytotoxicity is measured at 72% at 20:1 and 98% at 40:1
+(PMID 41761154), with canine CIK cells at 61.5% at 10:1 (PMID 42526683). No study reports the
+assay duration, so it is swept across 1-24 h; potency is not the binding constraint at any point,
+reaching 14x the bar at the least favourable reading.
+
+The arm still does not close L4. logs_delivered is a log BUDGET while L4 requires a SUSTAINED rate,
+so the arm counts only under repeat dosing, and the required canine NK persistence half-life --
+0.695 days, 16.7 hours, at 21-day dosing -- is reported by no study. The persistence sweep returns
+ROBUSTLY_CLOSED across 1-1000 days and is explicitly REFUSED as a closure, because the requirement
+sits below that interval's floor, which is a convention rather than a canine measurement: a sweep
+cannot test a bound it inherits. This is report 058's asymmetry a third time. PMID 41761154's own
+metabolomics further identifies tryptophan metabolism as a mechanism of canine NK inhibition in
+tumour interaction, so repeat dosing recovering the budget is contradicted by the source supplying
+the potency.
+
+**L4 stays OPEN**, with the reason shifted from "no such arm exists" to "this arm's persistence is
+unmeasured and a log budget is not a sustained rate". Governing ledger unchanged: 3 CLOSED (L1, L2,
+L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.

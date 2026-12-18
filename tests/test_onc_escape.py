@@ -6278,3 +6278,97 @@ def test_report_060_leaves_the_governing_ledger_at_one_open() -> None:
     l4 = next(d for d in summary["decisions"] if d.route == "L4")
     assert l4.status == "OPEN"
     assert any("SECOND COORDINATE RESOLVED in report 060" in n for n in l4.notes)
+
+
+# ---------------------------------------------------------------------------
+# Reports 061-062 -- L4 effector completeness, and the canine NK arm
+# ---------------------------------------------------------------------------
+
+
+def test_the_named_effector_catalogue_has_no_arm_passing_l4s_antigen_filter() -> None:
+    """Completeness against a NAMED taxonomy, as invariant 7 requires -- not an ad-hoc list."""
+    from canine_onc.escape.l4_effector_completeness import (
+        eligible_catalogue_effectors,
+        l4_depth_dependence_is_irreducible,
+    )
+
+    d = l4_depth_dependence_is_irreducible()
+    assert d["catalogue_size"] == 1
+    assert eligible_catalogue_effectors() == ()
+    assert d["can_the_deficit_be_filled_from_the_catalogue"] is False
+    assert d["lymphoma_immune_evidence_grade"] == "DISEASE_REFUTED"
+    assert d["verdict"] == "OPEN"
+    assert "natural-killer effectors" in d["documented_absences"]
+
+
+def test_the_depth_independent_deficit_is_measured_at_the_worst_depth() -> None:
+    """At the derived depth ceiling the glucocorticoid arm is gone; only two arms remain."""
+    from canine_onc.escape.l4_effector_completeness import depth_independent_deficit
+
+    assert depth_independent_deficit() == pytest.approx(0.0451, abs=1e-4)
+
+
+def test_lymphoma_is_immune_refuted_not_merely_unmeasured() -> None:
+    """The canine record documents the antigen-loss escape, it does not merely lack support."""
+    from canine_onc.escape.l4_effector_completeness import (
+        why_the_immune_route_fails_this_disease_specifically,
+    )
+
+    d = why_the_immune_route_fails_this_disease_specifically()
+    assert d["is_refuted_not_merely_unmeasured"] is True
+    assert "CD20" in d["note"]
+
+
+def test_an_nk_arm_passes_both_l4_filters_and_potency_is_not_the_constraint() -> None:
+    """Granzyme B bypasses the pore; missing-self recognition is not evaded by antigen loss."""
+    from canine_onc.escape.nk_effector_arm import nk_arm_does_not_close_l4
+
+    d = nk_arm_does_not_close_l4()
+    assert d["passes_both_l4_filters"] is True
+    assert d["potency_is_the_binding_constraint"] is False
+    lo, hi = d["fold_over_bar_bracket"]
+    assert lo > 10.0 and hi > 300.0
+    assert d["verdict"] == "OPEN"
+    assert "antigen_negative_takeover_days" in d["why"]
+
+
+def test_a_complete_killing_fraction_cannot_be_inverted_to_a_rate() -> None:
+    """The 40:1 figure of 98% is invertible; a reported 100% is not, and must raise."""
+    from canine_onc.escape.nk_effector_arm import peak_kill_per_day
+
+    assert peak_kill_per_day(0.98, 1.0) == pytest.approx(math.log(50.0))
+    with pytest.raises(ValueError, match="complete killing cannot be inverted"):
+        peak_kill_per_day(1.0, 1.0)
+    with pytest.raises(ValueError, match="must be positive"):
+        peak_kill_per_day(0.5, 0.0)
+
+
+def test_the_robustly_closed_sweep_is_refused_as_a_closure() -> None:
+    """Unanimity produced by an inherited lower bound is not evidence."""
+    from canine_onc.escape.nk_effector_arm import (
+        required_persistence_for_deficit,
+        the_sweep_verdict_is_not_a_closure,
+    )
+
+    tau = required_persistence_for_deficit()
+    assert tau == pytest.approx(0.6952, abs=1e-3)
+    d = the_sweep_verdict_is_not_a_closure()
+    assert d["requirement_sits_below_the_sweep_floor"] is True
+    assert "cannot test a bound it inherits" in d["why_not_a_closure"]
+    # The source that supplies the potency also reports a counter-mechanism.
+    assert "tryptophan" in d["counter_mechanism_in_the_source_itself"]
+    # Shorter dosing intervals need less persistence; longer need more.
+    sens = d["dosing_interval_sensitivity_days"]
+    assert sens["7"] < sens["21"] < sens["28"]
+
+
+def test_reports_061_and_062_leave_the_governing_ledger_at_one_open() -> None:
+    """Filling the taxonomy's one hole with canine evidence did not move the verdict."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert tuple(summary["open"]) == ("L4",)
+    assert set(summary["closed"]) == {"L1", "L2", "L9"}
+    l4 = next(d for d in summary["decisions"] if d.route == "L4")
+    assert l4.status == "OPEN"
+    assert any("ENUMERATION CHECKED AGAINST A NAMED TAXONOMY" in n for n in l4.notes)

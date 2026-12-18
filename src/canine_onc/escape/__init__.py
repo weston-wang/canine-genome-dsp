@@ -276,6 +276,13 @@ from canine_onc.escape.l4_closure_region import (
     sample_closure_region,
     vaccine_added_kill,
 )
+from canine_onc.escape.l4_effector_completeness import (
+    DOCUMENTED_ABSENCES,
+    depth_independent_deficit,
+    eligible_catalogue_effectors,
+    l4_depth_dependence_is_irreducible,
+    why_the_immune_route_fails_this_disease_specifically,
+)
 from canine_onc.escape.l4_identifiability import (
     EC50_MEAN_UM,
     EC50_N_DOGS,
@@ -390,6 +397,20 @@ from canine_onc.escape.niche_protection import (
     min_niche_disruption,
     niche_closure,
     protected_kill_ceiling,
+)
+from canine_onc.escape.nk_effector_arm import (
+    ASSAY_DURATION_SWEEP_DAYS,
+    CANINE_NK_CLINICAL,
+    CANINE_NK_KILL_FRACTIONS,
+    NkRequirement,
+    nk_arm_does_not_close_l4,
+    nk_requirement,
+    peak_kill_bracket,
+    peak_kill_per_day,
+    required_persistence_for_deficit,
+    sustained_rate_with_repeat_dosing,
+    sweep_nk_closes_l4,
+    the_sweep_verdict_is_not_a_closure,
 )
 from canine_onc.escape.obtainable_with_radiotherapy import (
     OBTAINABLE_ARMS_ADDED,
@@ -1069,4 +1090,22 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "l4_reduces_to_one_scalar",
     "p53_independent_share_claim",
     "radiation_apoptosis_is_p53_dependent",
+    # reports 061-062 -- L4 effector completeness and the canine NK arm
+    "DOCUMENTED_ABSENCES",
+    "depth_independent_deficit",
+    "eligible_catalogue_effectors",
+    "l4_depth_dependence_is_irreducible",
+    "why_the_immune_route_fails_this_disease_specifically",
+    "ASSAY_DURATION_SWEEP_DAYS",
+    "CANINE_NK_CLINICAL",
+    "CANINE_NK_KILL_FRACTIONS",
+    "NkRequirement",
+    "nk_arm_does_not_close_l4",
+    "nk_requirement",
+    "peak_kill_bracket",
+    "peak_kill_per_day",
+    "required_persistence_for_deficit",
+    "sustained_rate_with_repeat_dosing",
+    "sweep_nk_closes_l4",
+    "the_sweep_verdict_is_not_a_closure",
 ]

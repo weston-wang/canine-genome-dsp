@@ -820,3 +820,26 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - **The linear-quadratic attribution is a model, not a partition.** Reading the beta term as the
   mitotic-catastrophe component and the alpha term as the apoptotic one is the conventional
   mechanistic interpretation; it is not a measured decomposition of canine radiation lethality.
+
+## Reports 061-062 — L4 effector completeness and the canine NK arm
+
+- **A catalogue of one measured effector is a thin taxonomy.** `LYMPHOMA_EFFECTORS` holding a
+  single arm means the completeness claim, while now made against a named taxonomy, is made
+  against a small one.
+- **The NK arm's canine cytotoxicity is in vitro and not in lymphoma.** K562 is human; D17 is
+  canine osteosarcoma and CMT1211 canine mammary. The transfer to lymphoma is unjustified beyond
+  the mechanism being lineage-agnostic, which is an argument about recognition, not about potency.
+- **No study reports the assay duration**, so the peak rate is a bracket spanning 24x. The verdict
+  does not turn on it, because potency is not the binding constraint at any point in the bracket.
+- **The 40:1 figure of 98% is near-uninvertible** and 100% would be strictly uninvertible; the
+  module raises rather than clamping. The 20:1 figure is used throughout for that reason.
+- **Canine NK persistence is unmeasured**, and the only neighbouring canine datum for an
+  adoptively transferred lymphoid effector in lymphoma is the anti-CD20 CAR-T NEGATIVE.
+- **Repeat dosing sustaining the per-cycle budget is assumed and contradicted.** PMID 41761154's
+  own metabolomics identifies tryptophan metabolism as a mechanism of canine NK inhibition in
+  tumour interaction; MHC-I upregulation and exhaustion are further untested counter-mechanisms.
+- **The NK arm is deliberately NOT added to `LYMPHOMA_EFFECTORS`.** That catalogue is for
+  canine-lymphoma effectors with a measured potency, and this arm has neither a lymphoma target
+  nor a rate. Adding it there would weaken the catalogue's meaning.
+- **`sweep_nk_closes_l4` returns ROBUSTLY_CLOSED and must not be read as closure.** It is retained
+  precisely so the refusal is auditable; `the_sweep_verdict_is_not_a_closure` states why.
