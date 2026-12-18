@@ -885,3 +885,61 @@ CLOSED, and a dog is not treated under "some conditions." The remaining openness
 converted from *unmeasured* into *one measurement*: a canine dose-finding study of a tandem
 CD19/CD20 effector with a **log-burden** readout reports the delivered kill, the persistence and
 the antigen-negative fraction together.
+
+## Report 042 — mechanistic sub-models in place of swept placeholders
+
+Every remaining PARTIAL route was PARTIAL for one structural reason: its verdict rested on a
+parameter **swept log-uniformly**, and a sweep wide enough to contain the truth is wide enough to
+straddle the threshold. Two of those parameters are mechanistically determined, and both are now
+modelled.
+
+**L7 — mutation supply, not a swept fraction.** `f_neg` is the frequency of a pre-existing variant
+in a population that grew by division, so Luria–Delbrück fixes it (a **named external model**, as
+invariant 7 requires), with the Lea–Coulson median and the two-step form
+`N·mu_a·mu_b·ln(N)²/2` for dual loss, feeding report 039's last-cell **count**:
+
+| design | escape founders at 1e12 cells, `mu` 1e−7 → 1e−6 | clone exists throughout? |
+|---|---|---|
+| single-antigen effector alone | 2.76e6 – 2.76e7 | yes |
+| tandem CD19/CD20 alone | 3.82 – 382 | yes |
+| single-antigen + backbone | 8.29e4 – 8.29e5 | yes |
+| **tandem + backbone** | **0.11 – 11.4** | **no** |
+
+Only the **combination** empties the pool. Closed-form pivot **`mu = 2.955e−7` per division**; the
+sweep collapsed from five logs to one, and the pivot sits inside it → PARTIAL.
+
+**The move that would have closed it is forbidden by measurement.** Multiplying the backbone arms'
+resistant fractions as if independent would drive the founder count below one everywhere — but in
+187 dogs the post-CHOP tail is cross-resistant across CCNU, L-asparaginase/prednisone *and*
+rabacfosadine (PMID 38961691). What stands between L7 and closure is a canine result that says no,
+not an absent model.
+
+**L6 — a closed form in place of three inconsistent guesses** (0.40 in the L6 decision, ~0.50 for a
+CNS-penetrant nitrosourea, ~0.40 for a glucocorticoid, none derived). Brain mass balance integrated
+`0 → ∞`:
+
+```
+φ = 1 / (1 + k_dec·τ_eq),   τ_eq = V_b/PS
+φ = 0.194 – 0.994     (τ_eq 1–60 min, chemical t½ 10–120 min)
+required φ = 0.333 at the backbone sweep top, 1.000 at its floor
+pivot: equilibration slower than 28.9 min fails at the sweep top
+```
+
+Three consequences an assumed fraction hides: spontaneous decomposition does **not** cancel between
+compartments (drug entering brain decomposes there before the gradient equilibrates); lipophilicity
+enters only through `τ_eq`; **efflux, not polarity, is the thing to ask about**. The derived bracket
+*contains* 0.40 and 0.50. Still PARTIAL because `φ` is a **ceiling** and because the requirement is
+1.000 at the sweep floor — **L6 is a backbone question wearing a barrier's clothing**, which report
+036 found from route structure and this model confirms from kinetics.
+
+**Status unchanged: 2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE.** What changed is the kind of thing
+each PARTIAL rests on.
+
+**The general conclusion of reports 034–042:** modelling converts unknowns into measurable
+quantities with units; it cannot manufacture measurements. Every route that moved did so because a
+model *determined* a parameter. Every route that did not is one where the parameter is **empirical**
+and no mechanism fixes it. Five experiments retire the five remaining pivots — a canine fluctuation
+assay (L7, 2.955e−7/division), a brain:plasma unbound AUC ratio (L6, τ_eq 28.9 min), a
+cellular-effector dose-finding study with a **log-burden** readout (L4/L9, 0.198 and 0.180/day), a
+quiescent-vs-cycling cytotoxicity assay (L5, ratio 0.189), and flow cytometry for the
+stroma-contacted fraction (L8, ~0.63).

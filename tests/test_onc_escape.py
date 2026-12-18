@@ -4423,3 +4423,128 @@ def test_the_augmented_program_states_what_the_transfers_cost():
     cost = effector_augmented_program()["what_it_cost"].lower()
     assert "ceiling" in cost and "above" in cost
     assert "not eliminated" in cost
+
+
+# --- report 042: mechanistic sub-models replacing swept placeholders ------------------
+
+
+def test_luria_delbruck_counts_match_their_closed_forms():
+    """The mean is mu*N*ln(N) and the median mu*N*ln(N*mu); the mean must exceed the median."""
+    from canine_onc.escape.mutation_supply import (
+        mutant_fraction_mean,
+        mutant_fraction_median,
+        single_mutant_count,
+    )
+
+    n, mu = 1e12, 1e-7
+    assert single_mutant_count(n, mu, statistic="mean") == pytest.approx(
+        mu * n * math.log(n)
+    )
+    assert single_mutant_count(n, mu, statistic="median") == pytest.approx(
+        mu * n * math.log(n * mu)
+    )
+    assert mutant_fraction_mean(n, mu) > mutant_fraction_median(n, mu)
+    # Below N*mu = 1 the median form is undefined and the honest answer is zero.
+    assert single_mutant_count(1e3, 1e-7, statistic="median") == 0.0
+
+
+def test_the_founder_pool_empties_only_for_the_combination():
+    """The point of the model: neither arm alone empties it, and that is a claim about combos."""
+    from canine_onc.escape.mutation_supply import l7_mutation_supply_ledger
+
+    pools = l7_mutation_supply_ledger()["founder_pools"]
+    assert pools["single-antigen effector alone"].clone_exists_everywhere is True
+    assert pools["tandem CD19/CD20 effector alone"].clone_exists_everywhere is True
+    assert pools["single-antigen effector + chemotherapy backbone"].clone_exists_everywhere
+    combo = pools["tandem CD19/CD20 effector + chemotherapy backbone"]
+    assert combo.clone_exists_everywhere is False
+    assert combo.founders_at_low_mu < 1.0 < combo.founders_at_high_mu
+
+
+def test_the_pivot_mutation_rate_puts_exactly_one_founder_in_the_pool():
+    """A closed-form pivot must satisfy the equation it was solved from."""
+    from canine_onc.escape.mutation_supply import escape_founder_count, pivot_mutation_rate
+
+    mu = pivot_mutation_rate()
+    assert escape_founder_count(
+        1e12, mu, tandem=True, also_chemo_resistant=True
+    ) == pytest.approx(1.0, rel=1e-9)
+
+
+def test_the_measured_cross_resistance_forbids_multiplying_the_backbone_arms():
+    """The move that would have closed L7 is blocked by a measurement, and it says so."""
+    from canine_onc.escape.mutation_supply import l7_mutation_supply_ledger
+
+    why = l7_mutation_supply_ledger()["why_the_backbone_arms_cannot_be_multiplied"]
+    assert "38961691" in why
+    assert "not independent" in why or "CROSS-resistant" in why
+
+
+def test_l7_narrows_by_four_logs_without_closing():
+    """The honest result: a five-log sweep becomes a one-log sweep, and still straddles."""
+    from canine_onc.escape.mutation_supply import l7_mutation_supply_ledger
+
+    led = l7_mutation_supply_ledger()
+    assert led["status"] == "PARTIAL"
+    assert led["sweep_verdict"] == "PARAMETER_SENSITIVE"
+    lo, hi = led["swept_mutation_rate"]
+    assert math.log10(hi / lo) == pytest.approx(1.0)
+    assert lo < led["pivot_mutation_rate"] < hi
+    # Completeness is claimed only against a NAMED external model (invariant 7).
+    assert "Luria" in led["external_model_named"]
+
+
+def test_cns_penetration_is_derived_from_mass_balance_not_assumed():
+    """phi = 1/(1 + k_dec*tau_eq) -- check the closed form and its two limits."""
+    from canine_onc.escape.cns_kinetics import penetration_fraction
+
+    # Instant equilibration or an indestructible drug both give phi -> 1.
+    assert penetration_fraction(1e-9, 60.0) == pytest.approx(1.0, abs=1e-9)
+    assert penetration_fraction(5.0, 1e9) == pytest.approx(1.0, abs=1e-8)
+    # And it is monotone decreasing in the equilibration time.
+    assert penetration_fraction(1.0, 30.0) > penetration_fraction(60.0, 30.0)
+    for bad in ((0.0, 30.0), (5.0, 0.0), (-1.0, 30.0)):
+        with pytest.raises(ValueError):
+            penetration_fraction(*bad)
+
+
+def test_the_derived_phi_contains_the_numbers_the_platform_had_been_assuming():
+    """A model that excluded the old guesses would be suspicious; this one brackets them."""
+    from canine_onc.escape.cns_kinetics import cns_penetration
+
+    lo, hi = cns_penetration().phi_bracket
+    assert lo < 0.40 < hi
+    assert lo < 0.50 < hi
+
+
+def test_the_pivot_equilibration_time_satisfies_its_own_requirement():
+    from canine_onc.escape.cns_kinetics import (
+        penetration_fraction,
+        pivot_equilibration_minutes,
+        required_penetration,
+    )
+
+    needed = required_penetration(0.270)
+    tau = pivot_equilibration_minutes(needed, 10.0)
+    assert penetration_fraction(tau, 10.0) == pytest.approx(needed, rel=1e-9)
+
+
+def test_l6_stays_a_backbone_question_and_the_model_says_why():
+    """At the sweep floor the backbone sits at the bar, so NO penetration suffices."""
+    from canine_onc.escape.cns_kinetics import l6_kinetic_ledger, required_penetration
+
+    led = l6_kinetic_ledger()
+    assert led["status"] == "PARTIAL"
+    assert required_penetration(0.090) == pytest.approx(1.0)
+    assert led["required_phi_bracket"][1] == pytest.approx(1.0)
+    assert "BACKBONE question" in led["why_it_is_still_not_closed"]
+
+
+def test_both_new_models_declare_their_error_direction_as_generous():
+    """A ceiling must be labelled a ceiling, or it reads as a measurement."""
+    from canine_onc.escape.cns_kinetics import cns_penetration, l6_kinetic_ledger
+
+    assert cns_penetration().phi_is_a_ceiling is True
+    note = l6_kinetic_ledger()["claim"].provenance.note.lower()
+    assert "generous to the therapy" in note
+    assert "ceiling" in note

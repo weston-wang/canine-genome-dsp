@@ -76,6 +76,16 @@ from canine_onc.escape.clonal_coverage import (
     population_rate,
     uncovered_subclones,
 )
+from canine_onc.escape.cns_kinetics import (
+    BRAIN_EQUILIBRATION_MINUTES,
+    DECOMPOSITION_HALF_LIFE_MINUTES,
+    CnsPenetration,
+    cns_penetration,
+    l6_kinetic_ledger,
+    penetration_fraction,
+    pivot_equilibration_minutes,
+    required_penetration,
+)
 from canine_onc.escape.combination_exhaustion import (
     AXIS_BY_ROUTE,
     AgentAxis,
@@ -243,6 +253,18 @@ from canine_onc.escape.model_closure import (
     model_margin,
     model_margin_ledger,
     sweep_model_margin,
+)
+from canine_onc.escape.mutation_supply import (
+    ANTIGEN_LOSS_RATE_PER_DIVISION,
+    FounderPool,
+    double_mutant_count,
+    escape_founder_count,
+    founder_pool,
+    l7_mutation_supply_ledger,
+    mutant_fraction_mean,
+    mutant_fraction_median,
+    pivot_mutation_rate,
+    single_mutant_count,
 )
 from canine_onc.escape.niche_protection import (
     NicheProtection,
@@ -649,4 +671,23 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "effector_route_ledger",
     "no_relief_ceiling_per_day",
     "transferred_effector_kill",
+    # mechanistic sub-models replacing swept placeholders (report 042)
+    "ANTIGEN_LOSS_RATE_PER_DIVISION",
+    "BRAIN_EQUILIBRATION_MINUTES",
+    "DECOMPOSITION_HALF_LIFE_MINUTES",
+    "CnsPenetration",
+    "FounderPool",
+    "cns_penetration",
+    "double_mutant_count",
+    "escape_founder_count",
+    "founder_pool",
+    "l6_kinetic_ledger",
+    "l7_mutation_supply_ledger",
+    "mutant_fraction_mean",
+    "mutant_fraction_median",
+    "penetration_fraction",
+    "pivot_equilibration_minutes",
+    "pivot_mutation_rate",
+    "required_penetration",
+    "single_mutant_count",
 ]

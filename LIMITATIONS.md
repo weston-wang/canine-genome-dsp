@@ -399,3 +399,34 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   PARTIAL; a PARTIAL route is one where the bar is met under some conditions and not others, and
   a dog is not treated under "some conditions." The conjunction fails.
 - No dog has received this combination. Nothing here is a clinical recommendation.
+
+## Mechanistic sub-models (report 042)
+
+- **Independence of the two antigen-loss events is ASSUMED.** A shared transcriptional regulator,
+  a deletion spanning both loci, or reversible non-genetic antigen modulation breaks it and
+  collapses the double-mutant estimate toward the single-locus one, where the founder pool is
+  1e4–1e6 cells and **L7 reopens immediately**. This is the single assumption that would overturn
+  the L7 result, and it is not a datum.
+- **Luria–Delbrück models heritable events arising during division only.** Reversible antigen
+  modulation, internalisation and lineage plasticity are outside the model entirely and are **not
+  bounded by it**. A route can therefore be "closed" against mutational escape and still fail to
+  non-genetic escape, which this model cannot see.
+- **The per-division antigen-loss rate is not measured in canine lymphoma** for CD19 or CD20. It
+  is swept over the conventional single-locus range, which is one log wide — a large improvement
+  on the five-log `f_neg` sweep it replaces, but still a sweep.
+- **The 3% resistant-subclone fraction** that the L7 conjunction multiplies against is carried
+  from `cyclical_interception` and is itself an assumption, flagged there.
+- **Multiplying the backbone arms' resistant fractions is forbidden by measurement**, not merely
+  avoided out of caution: PMID 38961691 (187 dogs) shows the post-CHOP tail is cross-resistant
+  across CCNU, L-asparaginase/prednisone and rabacfosadine. Any future analysis tempted to treat
+  those arms as independent is contradicting a canine result.
+- **Neither CNS kinetic parameter is measured in dogs for the nitrosourea arm.** Both `τ_eq` and
+  the chemical half-life are swept, and the derived `φ` is a **ceiling**: active efflux,
+  brain-specific metabolism, protein-binding asymmetry and finite intra-compartment mixing are all
+  omitted, and all of them reduce it. The L6 verdict is capped at PARTIAL for that reason.
+- **`φ = 1/(1 + k_dec·τ_eq)` assumes passive, symmetric permeation.** For an agent that is an
+  efflux substrate the expression is wrong, not merely imprecise — `PS` becomes net of efflux and
+  can fall by orders of magnitude, which is what `regimen_margin`'s ~0.002 for an antibody reflects.
+- **The three inconsistent penetration values that previously coexisted in this codebase (0.40,
+  0.50, 0.40) have not been reconciled in `regimen_margin`.** Report 042 derives the form; it does
+  not rewrite the priced catalogue, so the inconsistency is documented rather than removed.
