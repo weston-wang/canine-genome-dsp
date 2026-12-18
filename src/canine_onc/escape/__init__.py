@@ -830,6 +830,17 @@ from canine_onc.escape.survival_margin import (
     survival_margin_status,
     survival_rate_suppression,
 )
+from canine_onc.escape.sweep_resolution_audit import (
+    AUDIT_GRID_POINTS,
+    ROUTE_SWEEP_TRANSITIONS,
+    ROUTES_WITHOUT_MONTE_CARLO,
+    SweptParameter,
+    audit_route_sweeps,
+    boolean_transitions,
+    capture_route_sweeps,
+    every_route_sweep_is_monotone,
+    why_endpoint_inclusion_is_enough,
+)
 from canine_onc.escape.trafficking_checkpoint import (
     DCELYVIR_RESPONSES,
     CombinationVerdict,
@@ -1562,6 +1573,15 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sweep_with_horizon",
     "the_binding_constraint_is_duration",
     "the_gap_is_one_quantity_with_four_mechanisms_against_it",
+    "AUDIT_GRID_POINTS",
+    "ROUTE_SWEEP_TRANSITIONS",
+    "ROUTES_WITHOUT_MONTE_CARLO",
+    "SweptParameter",
+    "audit_route_sweeps",
+    "boolean_transitions",
+    "capture_route_sweeps",
+    "every_route_sweep_is_monotone",
+    "why_endpoint_inclusion_is_enough",
     "CAPACITY_SWEEP_PER_DAY",
     "COUPLED_BEST_CASE_CLOSING_FRACTION",
     "COUPLED_BEST_CASE_WORST_RESIDUAL_CELLS",

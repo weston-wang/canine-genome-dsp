@@ -1962,3 +1962,15 @@ parameter. Evidence *against* a mechanism does not close a route.
 
 Reproduce with `canine_onc.escape.sweep_with_horizon`; `the_binding_constraint_is_duration()`
 and `the_gap_is_one_quantity_with_four_mechanisms_against_it()` carry the figures.
+
+### Report 083 — the sweep that decides the verdicts is exact (null result)
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE, every verdict exact.
+
+The standing worry since report 072 — that `robustness.sweep` applies none of the resolution
+discipline that caught nine errors in the flux sweeps — does not bite. `sweep` samples one
+parameter and always evaluates both endpoints, so a monotone decision function is decided
+exactly, for any n and any seed. The only dangerous shape is an interior band, which report 082
+proved possible, so it is checked: **0 interior bands out of 8 swept route parameters** (L3–L8
+and L10 one transition each, L9 nought — it closes everywhere; L1 and L2 use no Monte Carlo).
+`every_route_sweep_is_monotone` keeps it that way.

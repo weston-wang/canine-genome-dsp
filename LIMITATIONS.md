@@ -1556,3 +1556,35 @@ the draws that fail, which 081 did not do.
 - **Ledger effect: none.** L4 stays OPEN. The remaining gap is now one scalar -- sustained
   per-cycle retention of four named arms over 58 weekly cycles, needing >0.999 against a
   canine-side anchor of 0.75 -- with four named mechanisms opposing it.
+
+## Report 083 — the sweep that decides the route verdicts is exact (a null result)
+
+Since report 072 this package has carried a written worry: `escape.robustness.sweep` applies
+neither the ten-fold re-check, the 20,000-draw floor, nor multiple seeds, and it is what decides
+the actual route verdicts. Reports 072-082 produced nine resolution catches, so the worry was
+reasonable. **It is unfounded, and `canine_onc.escape.sweep_resolution_audit` shows why rather
+than asserting it.**
+
+- `robustness.sweep` samples ONE parameter and **always evaluates both endpoints**, unlike the
+  12-dimensional flux sweeps whose failing corner has measure ~1.5e-4. A monotone boolean
+  sequence has at most one transition and the endpoints bracket it, so the verdict is exact for
+  any sample count and any seed; more draws buy nothing.
+- The only shape that can mislead in one dimension is an **interior band** differing from both
+  endpoints -- which report 082 showed is possible (closure against horizon is non-monotone once
+  delivery attenuates), so it is checked rather than assumed.
+- **Nought interior bands out of eight swept route parameters**, counted on a 2,001-point log
+  grid against each decider's own inline `closes` callable: L3, L4, L5, L6, L7, L8, L10 each have
+  exactly one transition, L9 has nought (it closes at every grid point), and L1 and L2 use no
+  Monte Carlo at all. Every lymphoma route verdict is therefore exact in its swept parameter.
+- **The guard is not vacuous:** `boolean_transitions` returns 2 for a known interior window and
+  for a known interior failing band (both endpoints closing, the middle not), which is the
+  dangerous shape.
+- **Monotonicity is a property of the current decision functions, not a theorem.** A future
+  decider carrying a window would need the full resolution discipline; `every_route_sweep_is_monotone`
+  is now a test so that would be caught.
+- The audit patches `sweep` in every module holding a reference and restores it in a `finally`
+  block; a module importing `sweep` during the audited block would not be patched, though every
+  current one is imported first. A band narrower than one log-grid step would be missed, which at
+  2,001 points is far finer than any threshold these models produce.
+- **Ledger effect: none.** Every verdict stands exactly as recorded. Recorded anyway, because a
+  check that found nothing is still evidence and this one retires a standing worry.

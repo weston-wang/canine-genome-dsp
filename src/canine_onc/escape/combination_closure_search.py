@@ -1247,7 +1247,11 @@ def rechecked_verdict(
     RESOLUTION_FLOOR_DRAWS)``. ``sampler(n, seed)`` returns how many of n draws cleared.
 
     This is the third place the pattern was needed, which is why it is a helper rather
-    than another copy. ``escape.robustness.sweep`` still applies neither rule.
+    than another copy. ``escape.robustness.sweep`` applies neither rule and does not need
+    to: report 083 showed it samples one parameter with both endpoints always evaluated,
+    and every route decider's decision function is monotone there, so its verdicts are
+    exact for any sample count and seed. See
+    :mod:`canine_onc.escape.sweep_resolution_audit`.
     """
     if draws < 1:
         raise ValueError("draws must be positive")

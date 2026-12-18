@@ -8822,3 +8822,67 @@ def test_duration_is_the_constraint_and_the_route_is_still_open() -> None:
     assert g["one_is_physical_not_parametric"].startswith("radiation")
     # The falsifier is a number, not a wish.
     assert "0.130/day" in g["what_would_falsify_the_open_verdict"]
+
+
+# --- report 083: the sweep that decides the verdicts is exact, and here is why ----
+
+
+def test_the_band_detector_detects_a_band() -> None:
+    """A guard that cannot fail is worthless, so check it on a known interior band."""
+    from canine_onc.escape.sweep_resolution_audit import boolean_transitions
+
+    # Monotone: closes below a threshold, never above.
+    assert boolean_transitions(lambda v: v < 10.0, 1.0, 1000.0) == 1
+    # Constant either way.
+    assert boolean_transitions(lambda v: True, 1.0, 1000.0) == 0
+    assert boolean_transitions(lambda v: False, 1.0, 1000.0) == 0
+    # An interior WINDOW -- the shape report 082 found for the horizon -- has two.
+    assert boolean_transitions(lambda v: 10.0 <= v <= 100.0, 1.0, 1000.0) == 2
+    # And an interior FAILING band, which is the dangerous one: both endpoints close.
+    assert boolean_transitions(lambda v: not (10.0 <= v <= 100.0), 1.0, 1000.0) == 2
+    with pytest.raises(ValueError, match="0 < lo < hi"):
+        boolean_transitions(lambda v: True, 0.0, 1.0)
+    with pytest.raises(ValueError, match="at least 3"):
+        boolean_transitions(lambda v: True, 1.0, 10.0, grid_points=2)
+
+
+def test_every_route_verdict_is_exact_in_its_swept_parameter() -> None:
+    """The standing worry carried since report 072 does not bite -- checked, not asserted."""
+    from canine_onc.escape.sweep_resolution_audit import (
+        ROUTE_SWEEP_TRANSITIONS,
+        ROUTES_WITHOUT_MONTE_CARLO,
+        audit_route_sweeps,
+    )
+
+    a = audit_route_sweeps(grid_points=401)
+    assert a["all_monotone"]
+    assert a["interior_bands"] == ()
+    assert a["n_swept_parameters"] == 8
+    assert a["n_routes_without_monte_carlo"] == len(ROUTES_WITHOUT_MONTE_CARLO)
+    # The recorded table is the live one.
+    assert a["transitions"] == ROUTE_SWEEP_TRANSITIONS
+    # L9 is the only CLOSED route decided by a sweep, and it closes at every point.
+    assert ROUTE_SWEEP_TRANSITIONS["_decide_l9"] == 0
+
+
+def test_the_capture_harness_restores_what_it_patches() -> None:
+    from canine_onc.escape import robustness
+    from canine_onc.escape.sweep_resolution_audit import capture_route_sweeps
+
+    before = robustness.sweep
+    with capture_route_sweeps() as calls:
+        assert robustness.sweep is not before
+        robustness.sweep("probe", 1.0, 10.0, lambda v: v < 5.0, n=4)
+        assert len(calls) == 1
+        assert calls[0].parameter == "probe"
+    assert robustness.sweep is before
+
+
+def test_the_null_result_is_recorded_as_a_null_result() -> None:
+    from canine_onc.escape.sweep_resolution_audit import why_endpoint_inclusion_is_enough
+
+    w = why_endpoint_inclusion_is_enough()
+    assert w["interior_bands_found"] == 0
+    assert w["ledger_effect"].startswith("none")
+    assert "adding draws" in w["the_remedy_is_not_more_draws"]
+    assert "still evidence" in w["why_record_a_null_result"]
