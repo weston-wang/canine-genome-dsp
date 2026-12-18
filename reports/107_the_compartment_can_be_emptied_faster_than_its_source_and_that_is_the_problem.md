@@ -89,25 +89,58 @@ A large `k_cns` buys a lower *floor*, not a faster *decline*. In quasi-steady st
 sits at `C* = σ·S/(k_cns − k_sys)`, proportional to the systemic burden, so emptying the compartment
 requires emptying its source: `C* < 1` needs `S < (k_cns − g)/σ`.
 
-At the guarded bar (`k_sys` = 0.099/day, the minimum the program's own margin guard demands) a
-10¹¹-cell systemic burden declines at 0.009/day net and takes **2,814 days** to reach one cell. The
-systemic depth that must be reached first, and the time it takes:
+### The binding quantity is the systemic rate
 
-| σ /day | k_cns 0.594/day | k_cns 2.970/day |
+Integrating the exchange term exactly — `cns_nadir_cells`, a closed-form solution, no integration
+error — and solving for the systemic rate at which the compartment first reaches one cell gives the
+route's real pivot:
+
+> **k_sys\* = 0.1046–0.1438/day, i.e. 1.16×–1.60× the bar.**
+
+| σ /day | k_cns = 0.594/day (slow) | k_cns = 2.970/day (fast) |
 |---|---|---|
-| 10⁻⁸ | 3.30 logs, 844 d | 2.54 logs, 650 d |
-| 10⁻⁶ | 5.30 logs, 1,355 d | 4.54 logs, 1,162 d |
-| 10⁻⁴ | 7.30 logs, 1,867 d | 6.54 logs, 1,673 d |
-| 10⁻² | 9.30 logs, 2,379 d | 8.54 logs, 2,185 d |
+| 10⁻⁸ | 0.109081 (1.212× bar) | 0.104639 (1.163× bar) |
+| 10⁻⁶ | 0.120656 (1.341×) | 0.116164 (1.291×) |
+| 10⁻⁴ | 0.132232 (1.469×) | 0.127688 (1.419×) |
+| 10⁻² | 0.143810 (1.598×) | 0.139213 (1.547×) |
 
-`sweep_seeding_rate()` sweeps σ over four decades and is **deliberately generous to the arm**: the
-compartment is held at the *fast* end of the clearance window **indefinitely** rather than for the
-six doses the record reports, and no back-seeding from compartment to reservoir is modelled. It
-still comes back **ROBUSTLY_OPEN, 0/2002.** The time is set by the reservoir, not by the arm.
+Two things make that the finding rather than a footnote:
 
-This is the same mathematics `l8_shielded_compartment` found across a *phenotype* boundary — "it
-declines as a sum of two, and the slower term dominates" — now found across a *compartment*
-boundary. Credit to that module for the form of the argument.
+- **Four decades of σ move the threshold by less than a third**, and a five-fold change in the
+  *compartment* arm's own rate — the entire measured clearance window — moves it by **under 5%**.
+  **Neither arm's rate is the binding quantity, and neither is the unmeasured parameter.** The
+  backbone is, and the backbone is measured.
+- **Every threshold exceeds the guarded bar of 0.0990/day**, so the margin guard alone does not
+  close L6; and every threshold sits well below the backbone sweep's top of 0.270/day, so most of
+  the program's own documented backbone range does.
+
+The deciding sweep, `sweep_backbone_rate()`, runs over `BACKBONE_KILL_SWEEP` with the compartment
+pinned at the **slow** end — the conservative corner — and returns **PARAMETER_SENSITIVE at
+1325/2002 (66.2%)**. That is PARTIAL: the status L6 already holds, now for a quantified reason. The
+secondary sweep over σ at the backbone's top returns ROBUSTLY_CLOSED 2002/2002, which is the point
+— σ is benign wherever the backbone is adequate.
+
+This also confirms what `_decide_l6`'s existing requirement text already said before any of this
+was computed: *"this route turns on the BACKBONE as much as on the CNS arm, which inverts the usual
+framing of a sanctuary as a delivery problem."*
+
+### A correction to this report's own first version
+
+The first version of this module pinned `k_sys` at the guarded bar, computed a **2,814-day
+reservoir lifetime**, and reported `sweep_seeding_rate()` as **ROBUSTLY_OPEN** — concluding that no
+seeding rate closes the route. **Both were artifacts, and both are withdrawn.**
+
+- The pin was the **floor** of the program's documented range, not a representative value. At the
+  backbone sweep's top the reservoir lifetime is 141 days, not 2,814, and the systemic depth
+  needed drops from 1,162–1,673 days to 43–84.
+- The closure test conjoined `quasi_steady_floor_cells` evaluated at the **initial** systemic
+  burden. That asks whether the compartment is empty while its source is still full — not a state
+  the system ever occupies, and not a closure question. The floor remains correct as the
+  explanatory quantity it is (the compartment tracks its source) and now decides nothing.
+
+The triangular-system argument is **unaffected** — it is precisely what makes the systemic rate the
+binding one. What changes is the consequence drawn from it: not "L6 cannot close", but "L6 closes
+iff the backbone clears 1.16–1.60× the bar, and the unmeasured parameter barely matters".
 
 ## What this corrects, and what it costs
 
@@ -115,10 +148,11 @@ Report 105 asked L6 for additional compartment kill. The intrathecal arm supplie
 of exactly that and the route stays PARTIAL, so **the requirement was the wrong one**. The
 corrected requirement, in `the_corrected_requirement()`:
 
-> Either a **maintained** compartment arm carried until the systemic reservoir is itself below
-> `(k_cns − g)/σ` — 650–2,379 days of systemic therapy depending on σ — **or** a measured canine
-> systemic-to-CNS seeding rate low enough that the quasi-steady floor is already below one cell.
-> Neither is a penetration question and neither is a dose question.
+> A **systemic** rate above `k_sys* = 0.1046–0.1438/day` (1.16×–1.60× the bar), carried alongside a
+> compartment arm anywhere in the measured clearance window. Four decades of the unmeasured seeding
+> rate move it by under a third; the whole measured range of the compartment arm's own rate moves
+> it by under 5%. It is not a penetration question, not a dose question, and not a question about
+> the CNS arm at all.
 
 And the structural cost, recorded rather than resolved:
 
@@ -138,17 +172,25 @@ and `n_swept_parameters` stays at 8.
 2. **Five of seven reported dogs are structurally unpriceable**: their courses are shorter than the
    38.5 days the pinned depth requires.
 3. The ITC series **as a whole denominator is worse than report 105's 18-dog population.**
-4. `sweep_seeding_rate()` is **ROBUSTLY_OPEN at every seeding rate** under a test deliberately
-   generous in three ways.
+4. The **margin guard alone does not close L6**: every threshold systemic rate exceeds 0.0990/day.
+   `sweep_backbone_rate()` is **PARAMETER_SENSITIVE at 1325/2002** with the compartment pinned at
+   its slow end.
 5. The burden and the clearance window are a **cross-case splice** within one series.
 6. Report 105's L6 requirement is **withdrawn as mis-specified**. A requirement that cannot be met
    at any magnitude was not a requirement.
+7. **This module's own first version is corrected in place**: its 2,814-day reservoir lifetime and
+   its ROBUSTLY_OPEN seeding sweep were artifacts of pinning the systemic rate at its floor and of
+   using a quasi-steady floor at the initial burden as a closure test. Both are withdrawn; the
+   triangular-system argument that motivated them stands.
 
 ## What would move this
 
-- A **measured canine systemic-to-CNS seeding rate** — the one assumed parameter here, and now the
-  binding unknown for L6. Serial paired CSF and peripheral-blood clonality on a treated canine
-  cohort would give it.
+- A **canine systemic kill rate measured against this threshold.** The route turns on whether the
+  backbone clears 1.16×–1.60× the bar, which is a question about the systemic program and not about
+  the CNS at all. That is where L6's remaining uncertainty now sits.
+- A **measured canine systemic-to-CNS seeding rate** would narrow the threshold band from
+  0.1046–0.1438 to a point, but cannot move it outside that band — so it is worth less to this
+  route than it looked before the threshold was computed.
 - A canine ITC series reporting **CSF cytology at the end of a multi-dose schedule** with a
   censored survival distribution, which is what report 105's censored-shape criterion actually
   needs from this modality.
@@ -160,6 +202,6 @@ and `n_swept_parameters` stays at 8.
 
 ## Code
 
-`src/canine_onc/escape/l6_intrathecal_arm.py`; 14 tests in `tests/test_onc_escape.py`;
+`src/canine_onc/escape/l6_intrathecal_arm.py`; 17 tests in `tests/test_onc_escape.py`;
 `_decide_l6` gains the corrected requirement as its first note, with no change to its sweep or
 status.

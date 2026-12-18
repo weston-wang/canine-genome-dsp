@@ -648,6 +648,7 @@ from canine_onc.escape.l6_combination_pivot import (
 from canine_onc.escape.l6_intrathecal_arm import (
     A_LARGE_RATE_BUYS_A_FLOOR_NOT_A_DECLINE,
     CANINE_ITC_COMPLICATIONS,
+    CNS_BURDEN_CELLS,
     CNS_SEEDING_FRACTION_AT_T0,
     CSF_REFERENCE_CEILING_PER_UL,
     CYTOLOGIC_CLEARANCE_DAYS,
@@ -659,6 +660,7 @@ from canine_onc.escape.l6_intrathecal_arm import (
     STANDARD_DOSE_MG,
     SYSTEMIC_BURDEN_CELLS,
     CompartmentRate,
+    cns_nadir_cells,
     compartment_kill_bracket,
     days_for_the_systemic_arm_to_clear,
     days_to_reach_that_burden,
@@ -668,11 +670,14 @@ from canine_onc.escape.l6_intrathecal_arm import (
     minimum_count_for_clearance_to_meet_the_bar,
     per_dose_depth_logs,
     quasi_steady_floor_cells,
+    sweep_backbone_rate,
     sweep_seeding_rate,
     systemic_burden_the_compartment_can_empty_under,
     the_compartment_is_refed,
     the_corrected_requirement,
+    the_seeding_rate_barely_matters,
     the_series_is_worse_than_the_population,
+    threshold_systemic_rate,
     what_the_intrathecal_arm_moves,
 )
 from canine_onc.escape.l6_measured_population import (
@@ -2346,4 +2351,9 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "the_corrected_requirement",
     "the_series_is_worse_than_the_population",
     "what_the_intrathecal_arm_moves",
+    "CNS_BURDEN_CELLS",
+    "cns_nadir_cells",
+    "sweep_backbone_rate",
+    "the_seeding_rate_barely_matters",
+    "threshold_systemic_rate",
 ]

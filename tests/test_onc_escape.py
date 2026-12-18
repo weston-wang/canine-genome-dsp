@@ -12306,18 +12306,97 @@ def test_a_compartment_arm_below_the_systemic_rate_has_no_floor() -> None:
         )
 
 
-def test_the_seeding_sweep_fails_at_every_rate_despite_a_generous_test() -> None:
+def test_the_backbone_is_the_deciding_sweep_not_the_seeding_rate() -> None:
+    """The module's first version got this backwards; the correction is pinned here."""
     from canine_onc.escape import l6_intrathecal_arm
     from canine_onc.escape.robustness import RobustVerdict
 
-    res = l6_intrathecal_arm.sweep_seeding_rate()
-    assert res.verdict is RobustVerdict.ROBUSTLY_OPEN
-    assert res.n_closed == 0
-    assert res.n_samples == 2002
-    assert res.decades_swept == pytest.approx(4.0)
-    # The generosity is declared, which is what makes the negative result worth anything.
-    assert any("more than the record reports" in c for c in res.contingent_on)
-    assert any("favours closure" in c for c in res.contingent_on)
+    deciding = l6_intrathecal_arm.sweep_backbone_rate()
+    assert "systemic (backbone) kill rate" in deciding.parameter
+    assert deciding.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert deciding.n_closed == 1325
+    assert deciding.n_samples == 2002
+    assert deciding.closed_fraction == pytest.approx(0.6618, abs=1e-3)
+    # The compartment is held at the SLOW end -- the conservative corner, not the flattering one.
+    slow, _fast = l6_intrathecal_arm.compartment_kill_bracket()
+    assert any(f"{slow.kill_per_day:.4f}/day" in c for c in deciding.contingent_on)
+    # And the unmeasured parameter is benign where the backbone is adequate.
+    secondary = l6_intrathecal_arm.sweep_seeding_rate()
+    assert secondary.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert secondary.decades_swept == pytest.approx(4.0)
+    assert any("at the guarded bar" in c for c in secondary.contingent_on)
+
+
+def test_neither_arms_rate_is_the_binding_quantity() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    d = l6_intrathecal_arm.the_seeding_rate_barely_matters()
+    lo, hi = d["span"]
+    assert lo == pytest.approx(0.10464, abs=1e-4)
+    assert hi == pytest.approx(0.14380, abs=1e-4)
+    # Four decades of the unmeasured parameter move the threshold by under a third.
+    assert hi / lo < 1.40
+    # The whole measured range of the compartment arm's own rate moves it by under 5%.
+    slow, fast = l6_intrathecal_arm.compartment_kill_bracket()
+    at_slow = l6_intrathecal_arm.threshold_systemic_rate(
+        1e-6, compartment_kill_per_day=slow.kill_per_day
+    )
+    at_fast = l6_intrathecal_arm.threshold_systemic_rate(
+        1e-6, compartment_kill_per_day=fast.kill_per_day
+    )
+    assert fast.kill_per_day / slow.kill_per_day == pytest.approx(5.0)
+    assert abs(at_slow - at_fast) / at_slow < 0.05
+    # Every threshold clears the guarded bar but sits below the backbone sweep top.
+    assert lo > 0.099
+    assert hi < l6_intrathecal_arm.BACKBONE_KILL_SWEEP[1]
+    assert "margin guard alone does not close" in d["against_the_guarded_bar"]
+
+
+def test_the_quasi_steady_floor_no_longer_decides_anything() -> None:
+    """It was conjoined into the first version's closure test at the INITIAL burden. That asks
+    whether the compartment is empty while its source is still full, which is not a state."""
+    from canine_onc.escape import l6_intrathecal_arm
+
+    doc = l6_intrathecal_arm.cns_nadir_cells.__doc__ or ""
+    assert "supersedes the quasi-steady floor as a closure test" in doc
+    assert "while its source is still full" in doc
+    # The exact solution: at the guarded bar the compartment never empties; at the sweep top it
+    # does, by a wide margin. That contrast is the whole finding.
+    slow, _fast = l6_intrathecal_arm.compartment_kill_bracket()
+    at_guard = l6_intrathecal_arm.cns_nadir_cells(
+        1e-4,
+        compartment_kill_per_day=slow.kill_per_day,
+        systemic_kill_per_day=l6_intrathecal_arm.GUARDED_BAR_PER_DAY,
+    )
+    at_top = l6_intrathecal_arm.cns_nadir_cells(
+        1e-4,
+        compartment_kill_per_day=slow.kill_per_day,
+        systemic_kill_per_day=l6_intrathecal_arm.BACKBONE_KILL_SWEEP[1],
+    )
+    assert at_guard > 1.0
+    assert at_top < 1.0
+    with pytest.raises(ValueError, match="never empties the reservoir"):
+        l6_intrathecal_arm.cns_nadir_cells(
+            1e-6, compartment_kill_per_day=1.0, systemic_kill_per_day=0.090
+        )
+    with pytest.raises(ValueError, match="does not hold the compartment"):
+        l6_intrathecal_arm.cns_nadir_cells(
+            1e-6, compartment_kill_per_day=0.05, systemic_kill_per_day=0.200
+        )
+
+
+def test_the_first_versions_artifacts_are_recorded_not_quietly_dropped() -> None:
+    from canine_onc.escape import l6_intrathecal_arm
+
+    doc = l6_intrathecal_arm.__doc__ or ""
+    assert "A correction to this module's first version" in doc
+    assert "2814-day reservoir lifetime" in doc
+    assert "Both were artifacts" in doc
+    assert "triangular-system argument is unaffected" in doc
+    finding = l6_intrathecal_arm.the_compartment_is_refed()
+    assert "pinned the floor and drew a conclusion from it" in (
+        finding["but_the_guarded_bar_is_the_floor_of_the_range"]
+    )
 
 
 def test_the_requirement_report_105_set_is_recorded_as_mis_specified() -> None:
@@ -12326,6 +12405,8 @@ def test_the_requirement_report_105_set_is_recorded_as_mis_specified() -> None:
     corrected = l6_intrathecal_arm.the_corrected_requirement()
     assert "0.020263/day of additional compartment kill" in corrected["report_105_requirement"]
     assert "cannot close L6" in corrected["why_it_is_mis_specified"]
+    assert "k_sys* = 0.1046-0.1438/day" in corrected["corrected_requirement"]
+    assert "not a question about the CNS arm at all" in corrected["corrected_requirement"]
     assert "L6 is NOT an independent route" in corrected["what_this_says_about_the_enumeration"]
     assert "PARTIAL" in corrected["status_unchanged"]
     # And the program's own L6 cell carries it.
@@ -12339,6 +12420,7 @@ def test_the_requirement_report_105_set_is_recorded_as_mis_specified() -> None:
     assert l6.status == "PARTIAL"
     assert any("REQUIREMENT CORRECTED in report 107" in n for n in l6.notes)
     assert any("NOT an independent route" in n for n in l6.notes)
+    assert any("k_sys* = 0.1046-0.1438/day" in n for n in l6.notes)
 
 
 def test_the_per_dose_depth_and_the_dose_count_are_consistent_with_the_record() -> None:

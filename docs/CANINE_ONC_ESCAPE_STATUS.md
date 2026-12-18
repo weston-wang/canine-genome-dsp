@@ -2759,7 +2759,8 @@ marrow-sparing variant is priced.
 | Per-dose depth (derived from a 25-day relapse) | 0.977 logs = 64.9% of the pinned depth |
 | Doses for a 10⁶-cell compartment | 6.14 (the record reports a six-dose schedule) |
 | Dogs refused by the depth guard | **5 of 7** (courses shorter than 38.5 d) |
-| `sweep_seeding_rate()` | **ROBUSTLY_OPEN, 0/2002** across four decades |
+| `sweep_backbone_rate()` (deciding, over the SYSTEMIC rate) | **PARAMETER_SENSITIVE, 1325/2002 (66.2%)** |
+| Threshold systemic rate k_sys\* | **0.1046–0.1438/day = 1.16×–1.60× bar** |
 | Routes promoted / demoted | none / none |
 
 **The finding.** Adding an ongoing systemic→CNS exchange term makes the two-compartment system
@@ -2771,9 +2772,21 @@ a systemic reservoir lifetime of 2,814 days. No module modelled this before:
 `program_simulation.simulate_program` partitions the CNS **once at t=0**. Same mathematics as
 `l8_shielded_compartment` found across a phenotype boundary, now across a compartment boundary.
 
+**So the binding quantity is the systemic rate.** Solving the integrated system for the rate at
+which the compartment first reaches one cell gives k_sys\* = **0.1046–0.1438/day (1.16×–1.60× the
+bar)**. Four decades of the unmeasured seeding rate move that by under a third; the whole measured
+range of the compartment arm's own rate moves it by under 5%. **Neither arm's rate is binding and
+neither is the unmeasured parameter.** Every threshold exceeds the guarded bar (0.0990/day), so the
+margin guard alone does not close L6; every threshold sits below the backbone sweep top (0.270/day),
+so most of the program's documented range does.
+
+**Corrected in place.** This module's first version pinned the systemic rate at the guarded bar, got
+a 2,814-day reservoir lifetime, and reported ROBUSTLY_OPEN. Both were artifacts — an unrepresentative
+pin, and a quasi-steady floor evaluated at the initial burden used as a closure test. Withdrawn; the
+triangular-system argument stands and is what makes the systemic rate binding.
+
 **Consequences.** Report 105's L6 requirement (additional compartment kill) is **withdrawn as
-mis-specified** — it cannot be met at any magnitude. The corrected requirement is a *maintained*
-compartment arm carried until the reservoir is below `(k_cns − g)/σ`, or a measured canine seeding
-rate. And **L6 is not an independent route**: its closure is conditioned on the systemic program's
+mis-specified**. The corrected requirement is a systemic rate above k_sys\*. And **L6 is not an
+independent route**: its closure is conditioned on the systemic program's
 depth, which the ten-cell ledger cannot express — the same class of defect report 104 recorded for
 correlated cells, in a different place. Both are carried in `_decide_l6`'s own notes.

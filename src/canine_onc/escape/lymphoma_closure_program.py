@@ -91,9 +91,9 @@ from canine_onc.escape.l4_phagocytic_closure import (
 )
 from canine_onc.escape.l6_intrathecal_arm import (
     compartment_kill_bracket,
-    days_for_the_systemic_arm_to_clear,
     per_dose_depth_logs,
     the_corrected_requirement,
+    the_seeding_rate_barely_matters,
 )
 from canine_onc.escape.l6_measured_population import (
     cns_cohort_inversion,
@@ -1045,6 +1045,7 @@ def _decide_l6() -> RouteDecision:
     # mis-specified. These helpers evaluate closed-form expressions and run NO sweep of their
     # own, so the one-sweep-per-route invariant the audit pins is preserved.
     _itc_slow, _itc_fast = compartment_kill_bracket()
+    _itc_k_star = the_seeding_rate_barely_matters()["span"]
     res = sweep_measured_penetration()
     return RouteDecision(
         route="L6",
@@ -1102,10 +1103,20 @@ def _decide_l6() -> RouteDecision:
                 f"so its eigenvalues are exactly (g - k_cns) and (g - k_sys): while seeding is "
                 f"nonzero the compartment cannot decline faster than the systemic compartment, "
                 f"and a large compartment kill buys a lower quasi-steady FLOOR rather than a "
-                f"faster decline. At the guarded bar the systemic reservoir's own lifetime is "
-                f"{days_for_the_systemic_arm_to_clear():.0f} days. L6 is therefore NOT an "
-                f"independent route: its closure is conditioned on the systemic program's depth, "
-                f"which the ten-cell ledger cannot express. "
+                f"faster decline. Integrating the exchange term and solving for the systemic "
+                f"rate at which the compartment first reaches one cell gives the route's real "
+                f"pivot: k_sys* = {_itc_k_star[0]:.4f}-{_itc_k_star[1]:.4f}/day, "
+                f"{_itc_k_star[0] / LYMPHOMA_BAR_PER_DAY:.2f}x-"
+                f"{_itc_k_star[1] / LYMPHOMA_BAR_PER_DAY:.2f}x the bar. Four decades of the "
+                f"UNMEASURED seeding rate move that by under a third, and the whole measured "
+                f"range of the compartment arm's own rate moves it by under 5%: neither arm's "
+                f"rate is the binding quantity. "
+                f"{the_corrected_requirement()['and_the_guarded_bar_does_not_reach_it']} "
+                f"NOTE that this cell is still DECIDED against the bare bar by the penetration "
+                f"sweep; the guarded bar appears here only as the comparison the threshold "
+                f"exceeds, which is why guard_consistency still lists L6 as bare-bar. L6 is "
+                f"therefore NOT an independent route: its closure is conditioned on the systemic "
+                f"program's RATE, which the ten-cell ledger cannot express. "
                 f"{the_corrected_requirement()['corrected_requirement']} The status is unchanged "
                 f"and no deciding sweep was added."
             ),

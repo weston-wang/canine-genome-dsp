@@ -2377,7 +2377,20 @@ limitations of that promotion:
 - The per-dose depth (0.977 logs) assumes **regrowth from nadir to the symptomatic threshold runs
   at the bar**. That is what converts a relapse interval into a depth, and it is an assumption.
 - **σ, the systemic-to-CNS seeding rate, is ASSUMED** — no canine study measures it. It is swept
-  over four decades rather than pinned, and it is now the binding unknown for L6.
+  over four decades, and the finding is that it **barely matters**: four decades move the route's
+  threshold systemic rate only from 0.1046 to 0.1438/day. Measuring it would narrow that band to a
+  point but cannot move it outside the band.
+- **The module's first version is corrected in place.** It pinned the systemic rate at the guarded
+  bar — the FLOOR of the program's documented range — computed a 2,814-day reservoir lifetime, and
+  reported `sweep_seeding_rate()` as ROBUSTLY_OPEN. Both were artifacts: the pin was
+  unrepresentative, and the closure test conjoined `quasi_steady_floor_cells` evaluated at the
+  INITIAL systemic burden, which asks whether the compartment is empty while its source is still
+  full — not a state the system occupies. `cns_nadir_cells` integrates the system in closed form
+  instead, and the quasi-steady floor now decides nothing. The triangular-system argument is
+  unaffected; the consequence drawn from it is not.
+- The deciding sweep is now over the **systemic** rate, and it is PARAMETER_SENSITIVE (1325/2002,
+  66.2%) — so **L6 remains PARTIAL**. The margin guard alone does not close it: every threshold
+  systemic rate exceeds 0.0990/day.
 - The two-compartment model assumes **no back-seeding** from compartment to reservoir. That favours
   closure, so it strengthens the negative result and weakens nothing.
 - **Report 105's L6 requirement is withdrawn as mis-specified.** A requirement that cannot be met at

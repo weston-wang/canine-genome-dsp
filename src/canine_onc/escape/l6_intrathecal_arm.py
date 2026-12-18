@@ -89,24 +89,49 @@ emptying the compartment requires emptying its source: ``C* < 1`` needs
 
     **S < (k_cns - g) / sigma**
 
-At the guarded bar (``k_sys = 0.099/day``, the minimum the program's own margin guard demands) a
-systemic burden of 10^11 cells declines at 0.009/day net and takes **2814 days** to reach one
-cell. The systemic depth that must be reached first, and the time it takes, are swept below
-against ``sigma``, which **no canine study measures** and which is therefore the module's one
-assumed parameter, swept over four decades.
-
 This is the same mathematics ``l8_shielded_compartment`` found across a *phenotype* boundary --
 "it declines as a sum of two, and the slower term dominates" -- now found across a *compartment*
 boundary. Credit to that module for the form of the argument.
 
-What this corrects
-------------------
+So the route's binding quantity is the SYSTEMIC rate
+-----------------------------------------------------
+Integrating the exchange term exactly (``cns_nadir_cells``) and solving for the systemic rate at
+which the compartment first reaches one cell gives the route's real pivot:
+
+    **k_sys* = 0.1046-0.1438/day, i.e. 1.16x-1.60x the bar.**
+
+Two things make that the module's finding rather than a footnote:
+
+* **Four decades of sigma move it by less than a third** (0.1046 to 0.1438/day), and a five-fold
+  change in the *compartment* arm's own rate -- 0.594 to 2.970/day, the whole measured clearance
+  window -- moves it by under 5%. **Neither arm's rate is the binding quantity, and neither is the
+  unmeasured parameter.** The backbone is, and the backbone is measured.
+* **Every threshold exceeds the guarded bar of 0.0990/day**, so the margin guard alone does not
+  close this route; and every threshold sits far below the backbone sweep's top of 0.270/day, so
+  most of the program's own documented backbone range does. The deciding sweep,
+  ``sweep_backbone_rate``, runs over that range and returns **PARAMETER_SENSITIVE at 1325/2002
+  (66.2%)**, which is PARTIAL -- the status L6 already holds, now for a quantified reason.
+
+A correction to this module's first version
+-------------------------------------------
+Its first version pinned ``k_sys`` at the guarded bar, computed a 2814-day reservoir lifetime, and
+reported ``sweep_seeding_rate`` as ROBUSTLY_OPEN -- concluding that no seeding rate closes the
+route. **Both were artifacts.** The pin was the floor of the program's range, not a representative
+value, and the closure test conjoined ``quasi_steady_floor_cells`` evaluated at the INITIAL
+systemic burden, which asks whether the compartment is empty while its source is still full. That
+is not a state the system occupies and not a closure question. The floor stands as the explanatory
+quantity it is and decides nothing; ``cns_nadir_cells`` integrates the system instead. The
+triangular-system argument is unaffected -- it is what makes the systemic rate binding in the
+first place.
+
+What this corrects in report 105
+---------------------------------
 Report 105 asked L6 for additional compartment kill. The intrathecal arm supplies 6.6-33x the bar
-of exactly that and the route stays PARTIAL, so the requirement was the wrong one. **L6 is not an
-independent route.** Its closure is conditioned on the systemic program's depth in a way the
-ten-cell ledger cannot express -- the same class of defect report 104 recorded when nine cells
-came to share one mechanism, in a different place. The corrected requirement is stated in
-``the_corrected_requirement()``.
+of exactly that, the route stays PARTIAL, and moving that rate five-fold barely shifts the
+threshold -- so the requirement was the wrong one. **L6 is not an independent route.** Its closure
+is conditioned on the systemic program's rate in a way the ten-cell ledger cannot express -- the
+same class of defect report 104 recorded when nine cells came to share one mechanism, in a
+different place. The corrected requirement is stated in ``the_corrected_requirement()``.
 
 **No route status changes.** L6 remains PARTIAL, decided by the sweep report 105 wired in. This
 module adds no deciding sweep and does not touch ``_decide_l6``.
@@ -122,6 +147,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from canine_onc.escape.cns_kinetics import BACKBONE_KILL_SWEEP
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.l4_depth_resolution import DERIVED_DEPTH_LOGS
 from canine_onc.escape.robustness import RobustnessResult, sweep
@@ -205,6 +231,9 @@ SEEDING_RATE_SWEEP_PER_DAY: tuple[float, float] = (1e-8, 1e-4)
 
 #: The systemic burden the program's other routes are priced against (program_simulation).
 SYSTEMIC_BURDEN_CELLS: float = 1e11
+
+#: The compartment burden the model starts from: program_simulation's partition of 10^11.
+CNS_BURDEN_CELLS: float = 1e7
 
 #: program_simulation's one-time CNS partition, for reference. This module's point is that a
 #: one-time partition is the wrong model, not that this number is the wrong size.
@@ -393,33 +422,110 @@ def days_for_the_systemic_arm_to_clear() -> float:
     )
 
 
-def sweep_seeding_rate(*, n: int = 2000, seed: int = 0) -> RobustnessResult:
-    """Does the compartment empty within the systemic arm's own lifetime, at any seeding rate?
+def cns_nadir_cells(
+    seeding_rate_per_day: float,
+    *,
+    compartment_kill_per_day: float,
+    systemic_kill_per_day: float,
+    compartment_cells: float = CNS_BURDEN_CELLS,
+    systemic_cells: float = SYSTEMIC_BURDEN_CELLS,
+    horizon_days: float = 400.0,
+    step_days: float = 0.05,
+) -> float:
+    """Lowest CNS burden reached, integrating the exchange term in closed form.
 
-    The closure test is deliberately generous to the arm: the compartment is held at the FAST end
-    of the measured clearance window (2.970/day, 33x the bar) indefinitely -- not for the six
-    doses the record reports -- and no back-seeding from the compartment to the systemic
-    reservoir is modelled. It still fails at every seeding rate, because the time is set by the
-    reservoir and not by the arm.
+    ``dC/dt = (g - k_cns) C + sigma S0 exp(-(k_sys - g) t)`` has the exact solution
+
+        C(t) = C0 exp(a t) + sigma S0 (exp(b t) - exp(a t)) / (b - a),
+        a = g - k_cns,  b = -(k_sys - g)
+
+    so no integration error enters. **This supersedes the quasi-steady floor as a closure test.**
+    ``quasi_steady_floor_cells`` evaluates ``sigma S / (k_cns - k_sys)`` at a FIXED ``S``; using
+    it at the INITIAL burden asks whether the compartment is empty while its source is still full,
+    which is not a state the system ever occupies and is not a closure question. The floor remains
+    correct as the explanatory quantity it is -- the compartment tracks its source -- and is no
+    longer used to decide anything.
     """
-    lo, hi = SEEDING_RATE_SWEEP_PER_DAY
-    _slow, fast = compartment_kill_bracket()
-    horizon = days_for_the_systemic_arm_to_clear()
+    if systemic_kill_per_day <= LYMPHOMA_BAR_PER_DAY:
+        raise ValueError("a systemic arm at or below the bar never empties the reservoir")
+    if compartment_kill_per_day <= LYMPHOMA_BAR_PER_DAY:
+        raise ValueError("a compartment arm at or below the bar does not hold the compartment")
+    if seeding_rate_per_day <= 0.0:
+        raise ValueError("a seeding rate must be positive; at sigma = 0 the route is not L6")
+    a = LYMPHOMA_BAR_PER_DAY - compartment_kill_per_day
+    b = -(systemic_kill_per_day - LYMPHOMA_BAR_PER_DAY)
+    best = compartment_cells
+    steps = int(horizon_days / step_days)
+    for i in range(steps + 1):
+        t = i * step_days
+        c = compartment_cells * math.exp(a * t) + seeding_rate_per_day * systemic_cells * (
+            math.exp(b * t) - math.exp(a * t)
+        ) / (b - a)
+        best = min(best, c)
+    return best
 
-    def closes(sigma: float) -> bool:
-        return (
-            days_to_reach_that_burden(
-                sigma, compartment_kill_per_day=fast.kill_per_day
+
+def threshold_systemic_rate(
+    seeding_rate_per_day: float, *, compartment_kill_per_day: float
+) -> float | None:
+    """The systemic rate at which the compartment first reaches one cell. The route's real pivot.
+
+    Returns ``None`` if no rate inside the program's own backbone sweep suffices.
+    """
+    lo, hi = BACKBONE_KILL_SWEEP
+    lo = max(lo, LYMPHOMA_BAR_PER_DAY) + 1e-4
+    if (
+        cns_nadir_cells(
+            seeding_rate_per_day,
+            compartment_kill_per_day=compartment_kill_per_day,
+            systemic_kill_per_day=hi,
+        )
+        >= 1.0
+    ):
+        return None
+    for _ in range(80):
+        mid = (lo + hi) / 2.0
+        if (
+            cns_nadir_cells(
+                seeding_rate_per_day,
+                compartment_kill_per_day=compartment_kill_per_day,
+                systemic_kill_per_day=mid,
             )
-            < horizon
-            and quasi_steady_floor_cells(
-                sigma, compartment_kill_per_day=fast.kill_per_day
+            < 1.0
+        ):
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def sweep_backbone_rate(
+    *, seeding_rate_per_day: float = 1e-4, n: int = 2000, seed: int = 0
+) -> RobustnessResult:
+    """**The deciding sweep for this module.** Over the SYSTEMIC rate, not the compartment's.
+
+    The compartment is pinned at the SLOW end of the measured clearance window -- the
+    conservative corner -- and the backbone is swept over the program's own documented range.
+    This is the sweep the route's existing requirement text already pointed at: "this route turns
+    on the BACKBONE as much as on the CNS arm".
+    """
+    lo, hi = BACKBONE_KILL_SWEEP
+    slow, _fast = compartment_kill_bracket()
+
+    def closes(k_sys: float) -> bool:
+        if k_sys <= LYMPHOMA_BAR_PER_DAY:
+            return False
+        return (
+            cns_nadir_cells(
+                seeding_rate_per_day,
+                compartment_kill_per_day=slow.kill_per_day,
+                systemic_kill_per_day=k_sys,
             )
             < 1.0
         )
 
     return sweep(
-        "systemic-to-CNS seeding rate sigma (per day), the module's one assumed parameter",
+        "systemic (backbone) kill rate, which is what the compartment inherits",
         lo,
         hi,
         closes,
@@ -427,13 +533,90 @@ def sweep_seeding_rate(*, n: int = 2000, seed: int = 0) -> RobustnessResult:
         seed=seed,
         contingent_on=(
             (
-                "the compartment held at the FAST end of the measured clearance window "
-                "indefinitely, which is more than the record reports"
+                f"the compartment held at the SLOW end of the measured clearance window "
+                f"({slow.kill_per_day:.4f}/day), the conservative corner"
             ),
+            (
+                f"sigma = {seeding_rate_per_day:.0e}/day, which moves the threshold by under a "
+                f"third across four decades (see the_seeding_rate_barely_matters)"
+            ),
+            "report 094's pinned lethal-burden depth and a 400-day horizon",
             "no back-seeding from the compartment to the systemic reservoir, which favours closure",
-            "report 094's pinned lethal-burden depth and the guarded bar as the systemic rate",
         ),
     )
+
+
+def sweep_seeding_rate(*, n: int = 2000, seed: int = 0) -> RobustnessResult:
+    """Secondary: sweep the unmeasured parameter at the backbone sweep's TOP, where it is benign.
+
+    Reported to show that ``sigma`` is not the route's binding quantity. The deciding sweep is
+    ``sweep_backbone_rate``.
+    """
+    lo, hi = SEEDING_RATE_SWEEP_PER_DAY
+    slow, _fast = compartment_kill_bracket()
+    _k_lo, k_top = BACKBONE_KILL_SWEEP
+
+    def closes(sigma: float) -> bool:
+        return (
+            cns_nadir_cells(
+                sigma,
+                compartment_kill_per_day=slow.kill_per_day,
+                systemic_kill_per_day=k_top,
+            )
+            < 1.0
+        )
+
+    return sweep(
+        "systemic-to-CNS seeding rate sigma (per day), at the backbone sweep's top",
+        lo,
+        hi,
+        closes,
+        n=n,
+        seed=seed,
+        contingent_on=(
+            (
+                f"the backbone pinned at the sweep top ({k_top:.3f}/day); at the guarded bar "
+                f"({GUARDED_BAR_PER_DAY:.3f}/day) no seeding rate in this range closes"
+            ),
+            "the compartment at the slow end of the measured clearance window",
+        ),
+    )
+
+
+def the_seeding_rate_barely_matters() -> dict:
+    """Four decades of the unmeasured parameter against the measured one. The point of the module."""
+    slow, fast = compartment_kill_bracket()
+    rows: dict[str, float | None] = {}
+    for sigma in (1e-8, 1e-6, 1e-4, 1e-2):
+        for rate, label in ((slow, "slow"), (fast, "fast")):
+            rows[f"sigma={sigma:.0e}, k_cns={rate.kill_per_day:.4f} ({label})"] = (
+                threshold_systemic_rate(
+                    sigma, compartment_kill_per_day=rate.kill_per_day
+                )
+            )
+    vals = [v for v in rows.values() if v is not None]
+    return {
+        "threshold_systemic_rate_per_day": rows,
+        "span": (min(vals), max(vals)),
+        "span_as_multiple_of_bar": (
+            min(vals) / LYMPHOMA_BAR_PER_DAY,
+            max(vals) / LYMPHOMA_BAR_PER_DAY,
+        ),
+        "finding": (
+            f"Four decades of sigma -- the one parameter no canine study measures -- move the "
+            f"threshold systemic rate only from {min(vals):.6f} to {max(vals):.6f}/day, a span of "
+            f"{max(vals) / min(vals):.2f}x. A five-fold change in the COMPARTMENT arm's own rate "
+            f"(0.594 to 2.970/day) moves it under 5%. **Neither arm's rate is the route's binding "
+            f"quantity and neither is the unmeasured one.** The backbone is, and the backbone is "
+            f"measured."
+        ),
+        "against_the_guarded_bar": (
+            f"every threshold exceeds the guarded bar of {GUARDED_BAR_PER_DAY:.4f}/day, so the "
+            f"margin guard alone does not close this route; and every threshold sits far below "
+            f"the backbone sweep top of {BACKBONE_KILL_SWEEP[1]:.3f}/day, so most of the "
+            f"program's own documented backbone range does."
+        ),
+    }
 
 
 def the_compartment_is_refed() -> dict:
@@ -464,7 +647,17 @@ def the_compartment_is_refed() -> dict:
         "eigenvalues": ("g - k_cns", "g - k_sys"),
         "the_binding_one": "g - k_sys, because it is the larger (less negative) of the two",
         "per_decade": rows,
-        "systemic_reservoir_lifetime_days": days_for_the_systemic_arm_to_clear(),
+        "systemic_reservoir_lifetime_days_at_the_guarded_bar": (
+            days_for_the_systemic_arm_to_clear()
+        ),
+        "but_the_guarded_bar_is_the_floor_of_the_range": (
+            f"that lifetime is computed at {GUARDED_BAR_PER_DAY:.4f}/day, the MINIMUM the "
+            f"program's margin guard demands, and it falls to "
+            f"{math.log10(SYSTEMIC_BURDEN_CELLS) * _LN10 / (BACKBONE_KILL_SWEEP[1] - LYMPHOMA_BAR_PER_DAY):.0f}"
+            f" days at the backbone sweep's top of {BACKBONE_KILL_SWEEP[1]:.3f}/day. This "
+            f"module's first version pinned the floor and drew a conclusion from it; the "
+            f"threshold systemic rate in the_seeding_rate_barely_matters supersedes that."
+        ),
         "no_module_modelled_this": (
             "program_simulation.simulate_program partitions cns_seeding_fraction ONCE at t=0 and "
             "then evolves the two compartments independently, so the package had no ongoing "
@@ -494,11 +687,18 @@ def the_corrected_requirement() -> dict:
             "compartment's decline rate."
         ),
         "corrected_requirement": (
-            "EITHER a maintained compartment arm carried until the systemic reservoir is itself "
-            "below (k_cns - g)/sigma -- which at the guarded bar is 650-2379 days of systemic "
-            "therapy depending on sigma -- OR a measured canine systemic-to-CNS seeding rate low "
-            "enough that the quasi-steady floor is already below one cell. Neither is a "
-            "penetration question and neither is a dose question."
+            "a SYSTEMIC rate above k_sys* = 0.1046-0.1438/day (1.16x-1.60x the bar), carried "
+            "alongside a compartment arm anywhere in the measured clearance window. That is the "
+            "quantity the route turns on: four decades of the unmeasured seeding rate move it by "
+            "under a third, and the whole measured range of the compartment arm's own rate moves "
+            "it by under 5%. It is not a penetration question, not a dose question, and not a "
+            "question about the CNS arm at all."
+        ),
+        "and_the_guarded_bar_does_not_reach_it": (
+            "every threshold exceeds 0.0990/day, so the margin guard alone does not close L6; "
+            "every threshold sits well below the backbone sweep top of 0.270/day, so most of the "
+            "program's documented backbone range does. sweep_backbone_rate returns "
+            "PARAMETER_SENSITIVE at 1325/2002, which is PARTIAL."
         ),
         "what_this_says_about_the_enumeration": (
             "L6 is NOT an independent route. Its closure is conditioned on the systemic "
@@ -518,7 +718,7 @@ def the_corrected_requirement() -> dict:
 def what_the_intrathecal_arm_moves() -> dict:
     """The arm's effect on the ledger, which is none, and what it establishes anyway."""
     slow, fast = compartment_kill_bracket()
-    res = sweep_seeding_rate()
+    res = sweep_backbone_rate()
     comp, total = CANINE_ITC_COMPLICATIONS
     return {
         "arm": "intrathecal cytarabine + methotrexate, cisterna magna",
@@ -542,15 +742,18 @@ def what_the_intrathecal_arm_moves() -> dict:
             "count below what the depth arithmetic asks for."
         ),
         "series_vs_population": the_series_is_worse_than_the_population(),
+        "deciding_sweep": "sweep_backbone_rate (over the SYSTEMIC rate)",
         "sweep_verdict": res.verdict.name,
         "sweep_closed_fraction": res.closed_fraction,
+        "threshold_systemic_rate": the_seeding_rate_barely_matters(),
         "structural_finding": the_compartment_is_refed(),
         "corrected_requirement": the_corrected_requirement(),
         "why_it_closes_nothing": (
             "not because the rate is too small -- it is the largest in this program -- but "
             "because the compartment is refed from a reservoir whose own decline rate caps it. "
-            "The sweep is generous to the arm in three ways and still fails at every seeding "
-            "rate."
+            "Raising the compartment arm's rate five-fold moves the route's threshold by under "
+            "5%; the route turns on the BACKBONE, where 66.2% of the program's documented range "
+            "closes it, which is PARAMETER_SENSITIVE and therefore PARTIAL."
         ),
         "what_is_nonetheless_new": (
             "the first measured canine CNS lymphoma compartment burden (1,900/uL against a 0-5 "
@@ -578,7 +781,10 @@ def intrathecal_claim() -> Claim:
             f"logs, derived from a 25-day interval to neurological relapse. L6 nevertheless does "
             f"not close: with an ongoing systemic-to-CNS seeding term the two-compartment system "
             f"is triangular, so the compartment inherits the systemic compartment's decline rate "
-            f"and a large compartment kill buys a lower floor rather than a faster decline."
+            f"and a large compartment kill buys a lower floor rather than a faster decline. The "
+            f"route's binding quantity is therefore the SYSTEMIC rate, with a threshold of "
+            f"0.1046-0.1438/day (1.16x-1.60x the bar) that four decades of the unmeasured seeding "
+            f"rate move by under a third."
         ),
         provenance=Provenance(
             grade=Grade.DERIVED,
@@ -617,6 +823,7 @@ def intrathecal_claim() -> Claim:
 __all__ = [
     "A_LARGE_RATE_BUYS_A_FLOOR_NOT_A_DECLINE",
     "CANINE_ITC_COMPLICATIONS",
+    "CNS_BURDEN_CELLS",
     "CNS_SEEDING_FRACTION_AT_T0",
     "CSF_REFERENCE_CEILING_PER_UL",
     "CYTOLOGIC_CLEARANCE_DAYS",
@@ -629,6 +836,7 @@ __all__ = [
     "STANDARD_DOSE_MG",
     "SYSTEMIC_BURDEN_CELLS",
     "CompartmentRate",
+    "cns_nadir_cells",
     "compartment_kill_bracket",
     "days_for_the_systemic_arm_to_clear",
     "days_to_reach_that_burden",
@@ -638,10 +846,13 @@ __all__ = [
     "minimum_count_for_clearance_to_meet_the_bar",
     "per_dose_depth_logs",
     "quasi_steady_floor_cells",
+    "sweep_backbone_rate",
     "sweep_seeding_rate",
     "systemic_burden_the_compartment_can_empty_under",
     "the_compartment_is_refed",
     "the_corrected_requirement",
+    "the_seeding_rate_barely_matters",
     "the_series_is_worse_than_the_population",
+    "threshold_systemic_rate",
     "what_the_intrathecal_arm_moves",
 ]
