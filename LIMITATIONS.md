@@ -741,3 +741,23 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   study associates with rescue response; it is not a direct read of the subclone's retained
   sensitivity, and the strength of that association is reported as significance rather than as an
   effect size this module could propagate.
+
+## Report 057 — prevalence vs clonality
+
+- **`TP53_FOUNDER_FRACTION = 0.256` is a per-dog prevalence used as a within-tumour cell
+  fraction**, and every downstream multiplication by it is wrong in one direction or the other.
+  The same applies to TRAF3's 58.1% (25/43) in L3. The constants are left in place and annotated
+  rather than silently re-valued, because changing them would alter several reports' published
+  numbers; callers must read the annotation.
+- **The correction makes L4's carrier stratum harder, not easier.** A founder lesion is clonal, so
+  a carrier dog's tumour is ~100% TP53-null and every MOMP-dependent arm is defeated across the
+  whole tumour.
+- **The non-carrier stratum is not closeable.** De novo TP53-null founders number 460 at the most
+  favourable swept corner. Protection at diagnosis is not closure.
+- **The clonality inference is structural, not measured here.** That founder lesions are clonal
+  follows from what "founder" means and from the source calling them that; this module does not
+  carry a canine variant-allele-frequency distribution, which is what would establish the
+  within-tumour fraction directly. A subclonal TP53 lesion in some carriers would soften the
+  "~100%" figure.
+- **43 dogs is a small cohort for a prevalence.** The binomial interval on 11/43 is wide, and
+  neither the ledger nor this module propagates it.

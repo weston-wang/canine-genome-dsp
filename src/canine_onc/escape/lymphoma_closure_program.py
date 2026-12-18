@@ -525,6 +525,18 @@ def _decide_l4() -> RouteDecision:
                 "a per-dog EC50 distribution, not a new trial."
                 ),
             (
+                "PREVALENCE CONFLATION, corrected in report 057 and NOT in this route's favour. "
+                "The 25.6% this cell cites is 11 of the 43 dogs in PMID 39922874's WGS cohort -- "
+                "a per-dog prevalence, not the share of cells in a tumour, which is how "
+                "TP53_FOUNDER_FRACTION has been used. Since these are FOUNDER lesions and so "
+                "clonal, the real picture is that ~100% of tumour cells are TP53-null in the "
+                "25.6% of dogs that carry it (worse than modelled: every MOMP-dependent arm is "
+                "defeated across the whole tumour, not a quarter of it) and ~0% in the rest at "
+                "diagnosis. The wild-type stratum is not closeable: de novo TP53-null founders "
+                "number 460 at the most favourable swept corner and 1.4e7 at presenting burden, "
+                "so its protection belongs to the moment of diagnosis rather than to the program."
+                ),
+            (
                 f"REJECTED closure, recorded as a negative result: CDC is MOMP-independent kill "
                 f"from an arm the program already carries, but it is antigen-DEPENDENT. The "
                 f"TP53-null AND CD20-negative state carries "

@@ -109,6 +109,13 @@ from canine_onc.escape.cns_kinetics import (
     pivot_equilibration_minutes,
     required_penetration,
 )
+from canine_onc.escape.cohort_prevalence_vs_clonality import (
+    COHORT_N_DOGS,
+    LESION_PREVALENCE,
+    acquisition_defeats_the_wild_type_stratum,
+    clonality_makes_the_carrier_stratum_worse,
+    prevalence_is_not_a_cell_fraction,
+)
 from canine_onc.escape.combination_exhaustion import (
     AXIS_BY_ROUTE,
     AgentAxis,
@@ -993,4 +1000,10 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "required_retained_sensitivity",
     "sweep_l7_by_retained_sensitivity",
     "the_citation_refutes_a_constant",
+    # Report 057: cohort prevalence vs within-tumour clonality.
+    "COHORT_N_DOGS",
+    "LESION_PREVALENCE",
+    "acquisition_defeats_the_wild_type_stratum",
+    "clonality_makes_the_carrier_stratum_worse",
+    "prevalence_is_not_a_cell_fraction",
 ]

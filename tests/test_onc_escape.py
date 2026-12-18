@@ -5931,3 +5931,65 @@ def test_only_l4_remains_open_and_the_conjunction_still_fails():
     assert len(p["partial"]) == 6
     assert p["conjunction_holds"] is False
     assert p["verdict"] == "NOT DURABLE"
+
+
+# --------------------------------------------------------------------------------------
+# Report 057: a cohort prevalence is not a within-tumour cell fraction
+# --------------------------------------------------------------------------------------
+
+
+def test_both_published_frequencies_are_dogs_over_the_cohort():
+    """11/43 and 25/43 reproduce 25.6% and 58.1% exactly -- they count dogs, not cells."""
+    from canine_onc.escape.cohort_prevalence_vs_clonality import (
+        COHORT_N_DOGS,
+        prevalence_is_not_a_cell_fraction,
+    )
+
+    assert COHORT_N_DOGS == 43
+    p = prevalence_is_not_a_cell_fraction()
+    assert p["all_reproduce"] is True
+    assert p["checks"]["TP53"]["dogs_over_cohort"] == pytest.approx(11 / 43)
+    assert p["checks"]["TRAF3"]["dogs_over_cohort"] == pytest.approx(25 / 43)
+    assert p["checks"]["TP53"]["route"] == "L4"
+    assert p["checks"]["TRAF3"]["route"] == "L3"
+    assert "fraction of DOGS" in p["the_conflation"]
+
+
+def test_the_correction_makes_the_carrier_stratum_worse():
+    """A founder lesion is clonal: in a carrier dog the whole tumour is TP53-null."""
+    from canine_onc.escape.cohort_prevalence_vs_clonality import (
+        clonality_makes_the_carrier_stratum_worse,
+    )
+
+    c = clonality_makes_the_carrier_stratum_worse()
+    assert c["cell_fraction_within_a_carrier"] == 1.0
+    assert c["cell_fraction_the_ledger_assumed"] == 0.256
+    assert c["cell_fraction_within_a_carrier"] > c["cell_fraction_the_ledger_assumed"]
+    assert c["direction"] == "WORSE"
+    assert "harder, not easier" in c["why"]
+    # It must not be mistaken for a new measurement.
+    assert "not a new measurement" in c["what_it_does_not_change"]
+
+
+def test_the_wild_type_stratum_is_not_closeable():
+    """Briefly absent is not closed: TP53-null subclones arise at every swept corner."""
+    from canine_onc.escape.cohort_prevalence_vs_clonality import (
+        acquisition_defeats_the_wild_type_stratum,
+    )
+
+    a = acquisition_defeats_the_wild_type_stratum()
+    assert a["wild_type_fraction_of_dogs"] == pytest.approx(32 / 43)
+    # Populated at EVERY corner, not merely the bad one.
+    assert all(v > 1.0 for v in a["de_novo_founders_by_corner"].values())
+    assert a["fewest_founders_at_any_corner"] > 1.0
+    assert a["stratum_is_durably_protected"] is False
+    assert "MOMENT OF DIAGNOSIS" in a["verdict"]
+    assert "stays OPEN" in a["net_effect_on_l4"]
+
+
+def test_l4_is_still_the_only_open_route_after_the_correction():
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    p = program_closure_summary()
+    assert p["open"] == ("L4",)
+    assert p["verdict"] == "NOT DURABLE"

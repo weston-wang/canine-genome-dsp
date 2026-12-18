@@ -1287,3 +1287,24 @@ which makes it a decision rule rather than a retrospective label. The spread SIZ
 established (associations, not a distribution), so the stratum is reported as a range.
 
 **Governing ledger: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.**
+
+### Report 057 — cohort prevalence vs clonality (lymphoma L4, L3)
+
+`canine_onc.escape.cohort_prevalence_vs_clonality` identifies that the 25.6% (TP53) and 58.1%
+(TRAF3) frequencies the ledger carries from PMID 39922874 are **per-dog cohort prevalences** --
+11/43 = 25.58% and 25/43 = 58.14%, both exact, from a 43-dog WGS cohort -- while downstream code
+reads them as within-tumour cell fractions.
+
+Combined with these being FOUNDER (clonal) lesions, the correct reading is a stratification with
+opposite signs: in the ~25.6% of dogs carrying TP53 loss, ~100% of tumour cells are TP53-null, so
+every MOMP-dependent arm is defeated across the whole tumour (WORSE than the ledger's 25.6%); in
+the other ~74.4% the lesion is absent at diagnosis.
+
+The non-carrier stratum is **not** closeable: de novo TP53-null founders number 460 at the most
+favourable swept corner (N=1e10, mu=1e-8) and 1.4e7 at presenting burden, populated at every
+corner, so protection belongs to the moment of diagnosis rather than to the program.
+
+**L4 stays OPEN** -- repriced, not closed, and harder in the carrier stratum. Recorded as a
+negative result and the fifth instance of one defect (a varying quantity priced as a single
+number), the first to worsen the position. Governing ledger unchanged: 3 CLOSED / 6 PARTIAL /
+1 OPEN (L4), NOT DURABLE.
