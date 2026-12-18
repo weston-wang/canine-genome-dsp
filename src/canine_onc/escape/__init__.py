@@ -266,6 +266,18 @@ from canine_onc.escape.l4_identifiability import (
     max_sensitive_count,
     sd_convention_ambiguity,
 )
+from canine_onc.escape.l4_joint_feasible_set import (
+    JointSample,
+    L4Arm,
+    combined_rate,
+    eligible_arms,
+    l4_arms,
+    measured_floor,
+    required_from_the_unmeasured_arms,
+    sample_joint_set,
+    the_floor_not_the_ceiling_is_the_obstacle,
+    the_joint_set_does_not_close_l4,
+)
 from canine_onc.escape.l7_stratification import (
     ASSUMED_RETAINED_SENSITIVITY,
     BACKBONE_SWEEP,
@@ -1006,4 +1018,15 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "acquisition_defeats_the_wild_type_stratum",
     "clonality_makes_the_carrier_stratum_worse",
     "prevalence_is_not_a_cell_fraction",
+    # report 058 -- joint feasible set for L4
+    "L4Arm",
+    "JointSample",
+    "combined_rate",
+    "eligible_arms",
+    "l4_arms",
+    "measured_floor",
+    "required_from_the_unmeasured_arms",
+    "sample_joint_set",
+    "the_floor_not_the_ceiling_is_the_obstacle",
+    "the_joint_set_does_not_close_l4",
 ]

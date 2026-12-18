@@ -525,6 +525,22 @@ def _decide_l4() -> RouteDecision:
                 "a per-dog EC50 distribution, not a new trial."
                 ),
             (
+                "JOINT SET SAMPLED in report 058, and the shape of the failure is now known. The "
+                "four arms that pass BOTH L4 filters -- p53-independent AND antigen-independent, "
+                "which excludes complement-dependent cytotoxicity -- were sampled together rather "
+                "than one at a time, with arms sharing the mitochondrial pore contributing their "
+                "maximum rather than their sum. Between 87.4% and 99.99% of the feasible set "
+                "clears the 0.090/day bar, across three priors and both bottleneck groupings, and "
+                "the conjunction still fails: the set's floor is the measured oncolytic point at "
+                "0.0255/day, 28% of the bar, because every other eligible arm is bounded from "
+                "ABOVE only. Three of the four ceilings alone exceed the 0.0645/day deficit while "
+                "exactly one arm has a non-zero lower bound, so a conjunction decided by its worst "
+                "corner is not moved by finding further high-ceilinged arms -- which is why "
+                "reports 047, 050, 052, 053 and 054 each found a plausible arm and none changed "
+                "the verdict. The high closing share is a fact about the SET, not about the "
+                "evidence, and is explicitly not grounds to promote this route to PARTIAL."
+                ),
+            (
                 "PREVALENCE CONFLATION, corrected in report 057 and NOT in this route's favour. "
                 "The 25.6% this cell cites is 11 of the 43 dogs in PMID 39922874's WGS cohort -- "
                 "a per-dog prevalence, not the share of cells in a tumour, which is how "

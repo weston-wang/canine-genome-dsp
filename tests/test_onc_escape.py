@@ -5993,3 +5993,114 @@ def test_l4_is_still_the_only_open_route_after_the_correction():
     p = program_closure_summary()
     assert p["open"] == ("L4",)
     assert p["verdict"] == "NOT DURABLE"
+
+
+# ---------------------------------------------------------------------------
+# Report 058 -- joint Monte Carlo over the feasible set of arms eligible for L4
+# ---------------------------------------------------------------------------
+
+
+def test_the_antigen_filter_excludes_complement_dependent_cytotoxicity() -> None:
+    """CDC is p53-independent yet ineligible: the escaping cell can drop the antigen."""
+    from canine_onc.escape.l4_joint_feasible_set import eligible_arms, l4_arms
+
+    all_names = [a.name for a in l4_arms()]
+    eligible = [a.name for a in eligible_arms()]
+    cdc = next(a for a in l4_arms() if "complement" in a.name)
+    assert cdc.p53_independent is True
+    assert cdc.antigen_independent is False
+    assert cdc.name in all_names and cdc.name not in eligible
+    assert len(eligible) == 4
+
+
+def test_arms_sharing_the_mitochondrial_pore_do_not_add() -> None:
+    """Within a bottleneck the contribution is the maximum; across bottlenecks it is the sum."""
+    from canine_onc.escape.l4_joint_feasible_set import combined_rate, eligible_arms
+
+    arms = eligible_arms()
+    rates = {a.name: 0.0 for a in arms}
+    rates["glucocorticoid (NR3C1 -> BIM)"] = 0.05
+    rates["BH3-mimetic at MOMP"] = 0.05
+    rates["oncolytic adenoviral lysis"] = 0.0255
+    # Two MOMP arms at 0.05 contribute 0.05, not 0.10; the lytic arm adds on top.
+    assert combined_rate(rates, arms, "catastrophe_independent") == pytest.approx(0.0755)
+
+
+def test_the_joint_set_floor_is_the_measured_oncolytic_point() -> None:
+    """Every other eligible arm is bounded from above only, so the floor is the one measurement."""
+    from canine_onc.escape.l4_joint_feasible_set import (
+        eligible_arms,
+        measured_floor,
+        required_from_the_unmeasured_arms,
+    )
+
+    assert measured_floor() == pytest.approx(0.0255)
+    assert required_from_the_unmeasured_arms() == pytest.approx(0.0645)
+    with_floor = [a.name for a in eligible_arms() if a.lo > 0.0]
+    assert with_floor == ["oncolytic adenoviral lysis"]
+
+
+def test_most_of_the_feasible_set_closes_l4_and_the_conjunction_still_fails() -> None:
+    """The point of the report: a high closing share is not unanimity."""
+    from canine_onc.escape.l4_joint_feasible_set import the_joint_set_does_not_close_l4
+
+    d = the_joint_set_does_not_close_l4(n=4000)
+    shares = d["closing_fraction"].values()
+    assert min(shares) > 0.80, "most of the set should clear the bar"
+    assert max(shares) < 1.0, "the floor corner must fail under every prior"
+    assert d["any_grouping_or_prior_unanimous"] is False
+    assert d["verdict"] == "OPEN"
+    assert "not about the evidence" in d["why_this_is_not_PARTIAL"]
+
+
+def test_the_corners_are_sampled_so_a_tilted_prior_cannot_fake_unanimity() -> None:
+    """An optimistic prior over a set whose infimum fails must still report that infimum."""
+    from canine_onc.escape.l4_joint_feasible_set import measured_floor, sample_joint_set
+
+    s = sample_joint_set(prior="optimistic", n=500, seed=3)
+    assert s.min_rate == pytest.approx(measured_floor())
+    assert s.unanimous is False
+    assert s.closing_fraction > 0.9
+
+
+def test_the_obstacle_is_the_floor_not_the_ceiling() -> None:
+    """Three ceilings alone exceed the deficit; one arm has a lower bound. Corners decide."""
+    from canine_onc.escape.l4_joint_feasible_set import (
+        required_from_the_unmeasured_arms,
+        the_floor_not_the_ceiling_is_the_obstacle,
+    )
+
+    d = the_floor_not_the_ceiling_is_the_obstacle()
+    assert len(d["ceilings_that_alone_exceed_the_deficit"]) == 3
+    assert d["arms_with_a_nonzero_measured_lower_bound"] == ("oncolytic adenoviral lysis",)
+    assert all(
+        d["every_eligible_arms_ceiling_per_day"][n] >= required_from_the_unmeasured_arms()
+        for n in d["ceilings_that_alone_exceed_the_deficit"]
+    )
+
+
+def test_an_unknown_grouping_or_prior_is_refused() -> None:
+    """A mistyped grouping would silently change the verdict, so it raises."""
+    from canine_onc.escape.l4_joint_feasible_set import (
+        combined_rate,
+        eligible_arms,
+        sample_joint_set,
+    )
+
+    arms = eligible_arms()
+    with pytest.raises(ValueError, match="unknown grouping"):
+        combined_rate({a.name: 0.0 for a in arms}, arms, "no-such-grouping")
+    with pytest.raises(ValueError, match="unknown prior"):
+        sample_joint_set(prior="wishful", n=10)
+
+
+def test_report_058_leaves_the_governing_ledger_at_one_open() -> None:
+    """The joint analysis sharpens L4's OPEN verdict without changing any route's status."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert tuple(summary["open"]) == ("L4",)
+    assert set(summary["closed"]) == {"L1", "L2", "L9"}
+    l4 = next(d for d in summary["decisions"] if d.route == "L4")
+    assert l4.status == "OPEN"
+    assert any("JOINT SET SAMPLED in report 058" in n for n in l4.notes)

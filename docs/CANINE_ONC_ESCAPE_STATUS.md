@@ -1308,3 +1308,30 @@ corner, so protection belongs to the moment of diagnosis rather than to the prog
 negative result and the fifth instance of one defect (a varying quantity priced as a single
 number), the first to worsen the position. Governing ledger unchanged: 3 CLOSED / 6 PARTIAL /
 1 OPEN (L4), NOT DURABLE.
+
+### Report 058 — joint Monte Carlo over L4's feasible arm set (lymphoma L4)
+
+`canine_onc.escape.l4_joint_feasible_set` samples the four arms that pass BOTH of L4's filters
+-- p53-independent AND antigen-independent, which excludes complement-dependent cytotoxicity on
+report 051's grounds -- jointly rather than one at a time, with arms sharing the mitochondrial
+pore contributing their maximum rather than their sum, under three priors and both readings of
+whether mitotic catastrophe shares that pore.
+
+Between 87.4% and 99.99% of the feasible set clears the 0.090/day bar, and the conjunction fails
+in all six cells. The set's floor is 0.0255/day (28% of the bar) under every prior, because the
+oncolytic point is the only non-zero lower bound: the glucocorticoid's measured bound is an UPPER
+one, and the BH3-mimetic and catastrophe brackets are magnitude ranges open at the bottom.
+
+Three of the four arms have ceilings that alone exceed the 0.0645/day deficit while exactly one
+has a floor, so a conjunction decided by its worst corner is not moved by finding further
+high-ceilinged arms -- which explains why reports 047, 050, 052, 053 and 054 each found a
+plausible arm and none changed the verdict. What closes L4 is a LOWER bound at or above
+0.0645/day on any single eligible arm.
+
+A first version of the sampler omitted the corners and an optimistic prior returned exactly
+1.000; corners are now included, as robustness.sweep includes its endpoints, and no cell reaches
+unanimity. The high closing share is explicitly NOT grounds for PARTIAL, which requires the bar
+be met on bar-meeting evidence; the module refuses that promotion in code and in test.
+
+**L4 stays OPEN.** Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4),
+NOT DURABLE.

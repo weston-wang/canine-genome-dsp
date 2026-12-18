@@ -761,3 +761,23 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
   "~100%" figure.
 - **43 dogs is a small cohort for a prevalence.** The binomial interval on 11/43 is wide, and
   neither the ledger nor this module propagates it.
+
+## Report 058 — joint feasible set for L4
+
+- **Additivity across bottlenecks is an assumption.** Rates of killing by mechanistically
+  independent processes are summed. Within a bottleneck the maximum is taken, which is
+  conservative, but nothing here establishes that lytic, mitotic and MOMP death are independent
+  in vivo rather than competing for the same dying cells.
+- **Whether mitotic catastrophe shares the mitochondrial pore is unresolved**, which is why both
+  groupings are reported. It changes the closing share by 3–7 points and changes no verdict.
+- **The BH3-mimetic's kill-if-sensitive is capped at 0.270/day**, the top of the only single-agent
+  rate bracket this repository uses — not a canine measurement. A lower cap narrows that arm's
+  bracket and lowers the closing share without moving the floor, so the verdict is insensitive
+  to it; a higher cap is not justified.
+- **The three priors are stated choices, not derived ones.** They are reported together for that
+  reason. The verdict is prior-independent; the closing *share* is not, and ranges 0.874–0.9999.
+- **The closing share is not evidence.** It describes the shape of a feasible set built from
+  upper bounds. It must not be read as a probability that the program closes L4, and the module
+  carries `why_this_is_not_PARTIAL` to block that reading.
+- **A fifth eligible arm may exist.** The set is complete against the arms this repository has
+  enumerated for L4, not against an external taxonomy of p53-independent killing.
