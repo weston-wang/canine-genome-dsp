@@ -4408,9 +4408,9 @@ def test_adding_an_effector_arm_leaves_no_open_route_and_still_fails_the_conjunc
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     before, after = program_closure_summary(), effector_augmented_program()
-    # Report 050 closed L9 on the corrected depletion reading, so the governing ledger now
-    # carries two open routes rather than three. The augmented program still clears both.
-    assert before["open"] == ("L4", "L7")
+    # L9 closed by report 051 and L7 moved to PARTIAL by report 056, so the governing ledger
+    # now carries one open route. The augmented program still clears it.
+    assert before["open"] == ("L4",)
     assert after["open"] == ()
     assert after["conjunction_holds"] is False
     assert after["verdict"] == "NOT DURABLE"
@@ -5091,9 +5091,10 @@ def test_the_obtainable_lymphoma_ledger_is_untouched_by_the_designed_program():
     # L9 CLOSED by report 050: a corrected reading of PMID 38662527, the same paper the cell
     # already cited -- a data-extraction fix, not a new arm and not a lowered bar.
     assert prog["closed"] == ("L1", "L2", "L9")
-    assert prog["partial"] == ("L3", "L5", "L6", "L8", "L10")
-    # L4 and L7 stay OPEN. Report 050 tested a CDC closure for both and REJECTED it.
-    assert prog["open"] == ("L4", "L7")
+    # L7 joined the PARTIAL block in report 056: its point-value 0.30 was the artifact.
+    assert prog["partial"] == ("L3", "L5", "L6", "L7", "L8", "L10")
+    # L4 stays OPEN. Report 050 tested a CDC closure for it and REJECTED it.
+    assert prog["open"] == ("L4",)
     assert prog["verdict"] == "NOT DURABLE"
     assert prog["conjunction_holds"] is False
 
@@ -5463,9 +5464,11 @@ def test_l4_and_l7_record_the_rejected_closure_as_a_negative_result():
     from canine_onc.escape.lymphoma_closure_program import decide_all_routes
 
     routes = {d.route: d for d in decide_all_routes()}
+    # Both must still CARRY the rejected CDC closure, whatever their current status.
     for tag in ("L4", "L7"):
-        assert routes[tag].status == "OPEN"
         assert any("REJECTED closure" in n for n in routes[tag].notes), tag
+    assert routes["L4"].status == "OPEN"
+    assert routes["L7"].status == "PARTIAL"
     # L4's candidate mechanism must now name CDC, so the arm is not lost from the record.
     assert "omplement" in routes["L4"].candidate_mechanism
 
@@ -5559,12 +5562,12 @@ def test_the_obtainability_correction_changes_no_magnitude():
     assert "closes nothing by itself" in c["what_it_does_not_change"]
 
 
-def test_report_052_leaves_the_governing_ledger_at_two_open():
+def test_report_052_leaves_l4_open():
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     prog = program_closure_summary()
     assert prog["closed"] == ("L1", "L2", "L9")
-    assert prog["open"] == ("L4", "L7")
+    assert prog["open"] == ("L4",)
     assert prog["verdict"] == "NOT DURABLE"
 
 
@@ -5856,3 +5859,75 @@ def test_three_to_five_values_decide_it():
     assert "eliminate a family" in d["why_a_single_value_is_informative"]
     with pytest.raises(ValueError, match="confidence must lie"):
         values_needed_to_discriminate(confidence=1.0)
+
+
+# --------------------------------------------------------------------------------------
+# Report 056: L7's ROBUSTLY_OPEN was an artifact of a point value
+# --------------------------------------------------------------------------------------
+
+
+def test_the_point_value_is_the_artifact_not_the_biology():
+    """Same mean, allowed to vary: a flat no becomes a non-empty stratum."""
+    from canine_onc.escape.l7_stratification import point_value_is_the_artifact
+
+    r = point_value_is_the_artifact(draws=4000)
+    assert r["required_retained_at_backbone_floor"] == pytest.approx(1.0)
+    assert r["required_retained_at_backbone_top"] == pytest.approx(1 / 3, abs=1e-3)
+    # The point value returns a flat no.
+    assert r["point_value_probability"] == 0.0
+    # Every finite spread returns a non-empty stratum, at the SAME mean.
+    assert r["stratum_non_empty_for_every_finite_kappa"] is True
+    assert all(v > 0.0 for v in r["distribution_probability_by_kappa"].values())
+    # Holding the mean fixed is what makes the comparison mean anything.
+    assert "isolates spread" in r["why_the_mean_is_held_fixed"]
+
+
+def test_more_heterogeneity_means_a_larger_closeable_stratum():
+    from canine_onc.escape.l7_stratification import closeable_stratum
+
+    tight = closeable_stratum(200.0, draws=4000, seed=3)
+    loose = closeable_stratum(1.0, draws=4000, seed=3)
+    assert loose.probability_dog_closes > tight.probability_dog_closes
+    assert tight.stratum_is_non_empty and loose.stratum_is_non_empty
+    assert tight.mean_retained == loose.mean_retained == 0.30
+    with pytest.raises(ValueError, match="concentration must be positive"):
+        closeable_stratum(0.0)
+
+
+def test_the_citation_rules_out_the_constant_it_was_used_for():
+    from canine_onc.escape.l7_stratification import the_citation_refutes_a_constant
+
+    r = the_citation_refutes_a_constant()
+    assert r["pmid"] == "38961691"
+    assert "constant 0.30" in r["what_the_ledger_uses_it_for"]
+    assert "ASSOCIATED" in r["what_the_study_reports"]
+    assert "A constant denies exactly that" in r["the_contradiction"]
+    # It must not overclaim: the study gives associations, not a spread.
+    assert "does not establish" in " ".join(r.keys()).replace("_", " ")
+    assert "SIZE of the spread" in r["what_it_does_not_establish"]
+    # The stratifier must be pre-rescue to be actionable.
+    assert "BEFORE rescue" in r["the_useful_consequence"]
+
+
+def test_l7_is_partial_with_its_open_sites_named():
+    from canine_onc.escape.l7_stratification import sweep_l7_by_retained_sensitivity
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    assert sweep_l7_by_retained_sensitivity(n=400).verdict.name == "PARAMETER_SENSITIVE"
+    l7 = next(d for d in decide_all_routes() if d.route == "L7")
+    assert l7.status == "PARTIAL"
+    assert l7.sweep_is_closure_test is True
+    assert "Open in the complementary stratum" in l7.mechanism
+    # PARTIAL must not be allowed to read as success.
+    assert any("weaker claim than it may read as" in n for n in l7.notes)
+    assert any("conjunction still fails" in n for n in l7.notes)
+
+
+def test_only_l4_remains_open_and_the_conjunction_still_fails():
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    p = program_closure_summary()
+    assert p["open"] == ("L4",)
+    assert len(p["partial"]) == 6
+    assert p["conjunction_holds"] is False
+    assert p["verdict"] == "NOT DURABLE"

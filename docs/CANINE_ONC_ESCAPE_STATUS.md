@@ -1266,3 +1266,24 @@ The fraction counted is of **dogs**, not cells, so L4's verdict is intrinsically
 population-level verdict hides the stratum size a personalised program needs.
 
 **L4 remains OPEN.** Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.
+
+### Report 056 — L7 point-value artifact (lymphoma)
+
+`canine_onc.escape.l7_stratification` shows `_decide_l7`'s ROBUSTLY_OPEN verdict was an artifact
+of pricing retained subclone sensitivity as a constant 0.30. The cell cited PMID 38961691 for
+cross-resistance; that study (187 dogs, six pooled studies) reports first-line CHOP PFI as
+SIGNIFICANTLY ASSOCIATED with rescue response, PFI and survival -- an association being a
+statement that the quantity varies between dogs. A constant denies exactly that, and zero spread
+is the only reading under which the closeable stratum is empty.
+
+Holding the mean at the cell's own 0.30 and allowing spread (Beta, with `k` log-uniform over the
+backbone sweep), P(an individual dog closes) goes from **0.0000** at the point value to **0.0071**
+(kappa=200), **0.0609** (20), **0.1317** (5) and **0.2197** (1) -- non-empty for every finite
+spread. Required retained sensitivity is bar/k: 1.000 at the backbone floor, 0.333 at the top.
+
+`sweep_l7_by_retained_sensitivity` returns PARAMETER_SENSITIVE, so **L7 moves OPEN -> PARTIAL**
+with its uncovered stratum named. The stratifier is first-line CHOP PFI, observable BEFORE rescue,
+which makes it a decision rule rather than a retrospective label. The spread SIZE is not
+established (associations, not a distribution), so the stratum is reported as a range.
+
+**Governing ledger: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.**

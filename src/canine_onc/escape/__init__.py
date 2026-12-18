@@ -259,6 +259,17 @@ from canine_onc.escape.l4_identifiability import (
     max_sensitive_count,
     sd_convention_ambiguity,
 )
+from canine_onc.escape.l7_stratification import (
+    ASSUMED_RETAINED_SENSITIVITY,
+    BACKBONE_SWEEP,
+    LYMPHOMA_BAR,
+    StratumEstimate,
+    closeable_stratum,
+    point_value_is_the_artifact,
+    required_retained_sensitivity,
+    sweep_l7_by_retained_sensitivity,
+    the_citation_refutes_a_constant,
+)
 from canine_onc.escape.lymphoma_closure_program import (
     BACKBONE_KILL_SWEEP,
     CNS_ANCHOR,
@@ -972,4 +983,14 @@ __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorte
     "sample_family",
     "the_family_decides_the_verdict",
     "values_needed_to_discriminate",
+    # Report 056: L7's point-value artifact and its closeable stratum.
+    "ASSUMED_RETAINED_SENSITIVITY",
+    "BACKBONE_SWEEP",
+    "LYMPHOMA_BAR",
+    "StratumEstimate",
+    "closeable_stratum",
+    "point_value_is_the_artifact",
+    "required_retained_sensitivity",
+    "sweep_l7_by_retained_sensitivity",
+    "the_citation_refutes_a_constant",
 ]

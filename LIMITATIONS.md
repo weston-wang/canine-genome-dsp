@@ -722,3 +722,22 @@ grades evidence or changes a verdict (140 OPEN / 90 PARTIAL / 10 CLOSED).
 - **The discrimination calculation assumes the values are exchangeable draws.** If the 18 dogs
   were not a random sample of the population the route concerns, three values do not carry the
   stated power.
+
+## Report 056 — L7 stratification
+
+- **PARTIAL is not success.** L7 clears the bar for a stratum of 0.7%-25% of dogs and fails for
+  the complement. The conjunction still fails and this route still contributes uncovered dogs.
+- **The stratum SIZE is not established.** PMID 38961691 reports associations, not a distribution
+  of retained sensitivity, so the Beta concentration stays swept and the result is a range. Any
+  single figure quoted from it is a choice of kappa, not a finding.
+- **Beta is a convenience family.** Retained sensitivity is a fraction in [0, 1] and Beta spans
+  that support with one concentration parameter, but nothing in the cited study licenses Beta
+  specifically. A different family with the same mean would give different stratum sizes; what is
+  robust is only that the stratum is non-empty for every finite spread.
+- **The mean of 0.30 is inherited, not derived.** It came from the branch that wrote the original
+  cell. Holding it fixed is what makes the point-vs-distribution comparison interpretable, but it
+  is not itself a canine-grounded figure, and if the true mean is lower the stratum shrinks.
+- **The stratifier is PFI, not a resistance assay.** First-line PFI is a proxy that the cited
+  study associates with rescue response; it is not a direct read of the subclone's retained
+  sensitivity, and the strength of that association is reported as significance rather than as an
+  effect size this module could propagate.

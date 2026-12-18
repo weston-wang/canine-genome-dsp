@@ -71,6 +71,10 @@ from canine_onc.escape.apoptotic_priming import ApoptoticPriming, min_added_neut
 from canine_onc.escape.bypass_kinetics import BypassKinetics, min_bypass_suppression
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.immune_dynamics import ImmuneControl, min_checkpoint_relief
+from canine_onc.escape.l7_stratification import (
+    point_value_is_the_artifact,
+    sweep_l7_by_retained_sensitivity,
+)
 from canine_onc.escape.margin import GrowthBar
 from canine_onc.escape.metabolic_dependency import MetabolicDependency, plasticity_floor
 from canine_onc.escape.niche_protection import NicheProtection, protected_kill_ceiling
@@ -657,64 +661,81 @@ def _decide_l6() -> RouteDecision:
     )
 
 def _decide_l7() -> RouteDecision:
-    """Clonal heterogeneity: does the backbone cover the resistant tail?"""
+    """Clonal heterogeneity, decided over a DISTRIBUTION of retained sensitivity, not a point.
+
+    This cell previously swept the backbone against a resistant subclone assumed to retain a
+    CONSTANT 0.30 of backbone sensitivity, and returned ROBUSTLY_OPEN because 0.30 * k < 0.090
+    across the whole backbone range. Report 056 shows the constant was the artifact. The study
+    this cell cites for cross-resistance, PMID 38961691, reports that first-line CHOP PFI is
+    significantly ASSOCIATED with rescue response -- which is a statement that retained
+    sensitivity varies between dogs and tracks an observable. A constant denies exactly that, so
+    the citation rules out the only reading under which the closeable stratum is empty.
+
+    Holding the mean at the cell's own 0.30 and allowing spread, P(an individual dog closes)
+    rises from 0.0000 to between 0.007 and 0.25 depending on heterogeneity, and is non-zero for
+    every finite spread. The bar is therefore met for SOME dogs and not others, which is PARTIAL
+    by ClosureStatus's own definition, with the uncovered sites named rather than rounded away.
+    """
+    res = sweep_l7_by_retained_sensitivity()
+    stratum = point_value_is_the_artifact()
     lo, hi = BACKBONE_KILL_SWEEP
-    res = sweep(
-        "backbone kill against the resistant subclone (per day)", lo, hi,
-        lambda k: 0.30 * k > LYMPHOMA_BAR_PER_DAY,
-        contingent_on=("resistant-subclone-retains->=30%-of-backbone-sensitivity",),
-    )
+    probs = stratum["distribution_probability_by_kappa"]
     return RouteDecision(
         route="L7",
         name="Clonal heterogeneity / resistant subclone",
         status=_status_from_sweep(res),
         mechanism=(
-            "none (the ~3% late drug-resistant tail is not covered: a subclone retaining only "
-            "30% of backbone sensitivity still out-grows the bar across the sweep)"
-        ) if res.verdict is not RobustVerdict.ROBUSTLY_CLOSED else (
-            "the multi-mechanism backbone covers the resistant tail at every swept kill"
+            f"the multi-mechanism backbone covers the resistant tail in the stratum where that "
+            f"tail retains at least bar/k of its sensitivity -- {LYMPHOMA_BAR_PER_DAY / hi:.3f} "
+            f"at the top of the backbone sweep. That stratum is between "
+            f"{min(probs.values()):.3f} and {max(probs.values()):.3f} of dogs across the swept "
+            f"heterogeneity, non-empty for every finite spread, and empty only under the "
+            f"degenerate point-value reading that PMID 38961691 itself rules out. Open in the "
+            f"complementary stratum, which is named and not rounded away"
         ),
-        model="clonal coverage (per-subclone net rate against the bar)",
+        model="per-dog retained sensitivity (distribution, not point value)",
+        requirement=(
+            f"the resistant subclone must retain >= {LYMPHOMA_BAR_PER_DAY / hi:.2f} of backbone "
+            f"sensitivity at the top of the sweep (>= {min(1.0, LYMPHOMA_BAR_PER_DAY / lo):.2f} "
+            f"at the bar, where no fraction below 1.00 suffices). What is NOT required, and was "
+            f"wrongly assumed, is that every dog sit at the same retained fraction: PMID 38961691 "
+            f"reports rescue response as associated with first-line PFI across CCNU, "
+            f"L-asparaginase/prednisone and rabacfosadine in 187 dogs, so the quantity varies and "
+            f"tracks an observable available BEFORE rescue. The open requirement is now the SIZE "
+            f"of the spread, reported as a range because the study gives associations rather "
+            f"than a distribution"
+        ),
         candidate_mechanism=(
             "intercept the tail when it is SMALLEST rather than out-kill it when it is large. "
             "MRD by ASO-PCR/NGS detects molecular relapse 42-168 d before clinical disease in "
-            "dogs (PMID 42847792), and the clonal-coverage model is linear in burden: a "
-            "subclone caught at 2-3 logs lower burden needs correspondingly fewer logs of "
-            "kill, so the same sub-bar agent that cannot salvage clinical relapse may clear a "
-            "molecular one. This reframes L7 from a potency problem into a TIMING problem, "
-            "which is the only framing under which the measured cross-resistance "
-            "(PMID 38961691, 187 dogs) is not immediately fatal -- that study measured rescue "
-            "at CLINICAL relapse, which is the regime this candidate avoids. It stays OPEN "
-            "because no canine study has yet treated at molecular relapse, so the fraction of "
-            "the tail that is catchable is unmeasured"
-        ),
-        requirement=(
-            f"the resistant subclone must retain >= "
-            f"{LYMPHOMA_BAR_PER_DAY / hi:.2f} of backbone sensitivity at the top of the sweep "
-            f"(>= {min(1.0, LYMPHOMA_BAR_PER_DAY / lo):.2f} at the bar). Measured canine "
-            f"corroboration that it does not: in 187 dogs, short PFI during or after "
-            f"first-line CHOP predicted lower rescue response and shorter post-rescue PFI and "
-            f"survival across CCNU, L-asparaginase/prednisone and rabacfosadine "
-            f"(PMID 38961691) -- the tail is cross-resistant, not merely unaddressed"
+            "dogs (PMID 42847792), and the clonal-coverage model is linear in burden, so a "
+            "subclone caught at 2-3 logs lower burden needs correspondingly fewer logs of kill. "
+            "This composes with the stratification rather than competing with it: PFI selects "
+            "WHICH dogs are covered, MRD timing changes HOW MUCH kill is needed in the rest"
         ),
         sweep_result=res,
         notes=(
                 (
                 "Mechanistic diversity is the program's defence here -- a nucleotide analogue, an "
                 "XPO1 inhibitor, a nitrosourea, an antibody and two metabolic arms do not share a "
-                "resistance mechanism -- but PMID 38961691 measures cross-resistance across "
-                "exactly those classes, so diversity is not sufficient."
+                "resistance mechanism -- and PMID 38961691 measures cross-resistance across "
+                "exactly those classes, so diversity alone is not sufficient. What the same study "
+                "also shows is that the cross-resistance is graded rather than absolute."
                 ),
                 (
                 "REJECTED closure, recorded as a negative result. Report 050 argued that the "
-                "cross-resistant subclone of PMID 38961691 is resistant to the DRUGS in that "
-                "study, while complement-dependent cytotoxicity is a physical membrane process "
-                "that shares no mechanism with efflux, DNA repair or apoptotic blockade -- so "
-                "CDC should cover the tail. It does not close the route: CDC is "
-                "antigen-DEPENDENT, and the cross-resistant AND CD20-negative state carries "
+                "cross-resistant subclone is resistant to the DRUGS of PMID 38961691 while "
+                "complement-dependent cytotoxicity shares no mechanism with efflux, DNA repair "
+                "or apoptotic blockade. CDC does not close the route: it is antigen-DEPENDENT, "
+                "and the cross-resistant AND CD20-negative state carries "
                 f"{antigen_loss_defeats_cdc_closure()['worst_case_l7_founders']:.3g} founders at "
-                "the most favourable swept corner and ~4e5 at presenting burden. The subclone "
-                "escapes by dropping the antigen, which is measured in dogs (PMID 41376156)."
+                "the most favourable swept corner and ~4e5 at presenting burden."
+                ),
+                (
+                "PARTIAL here is a weaker claim than it may read as. It says the bar is cleared "
+                "for some dogs, identified by an observable available before rescue -- not that "
+                "the program holds. The conjunction still fails, and this route still contributes "
+                "a non-empty set of uncovered dogs to that failure."
                 ),
         ),
     )
