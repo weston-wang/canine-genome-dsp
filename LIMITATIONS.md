@@ -3470,3 +3470,47 @@ canine in-species evidence; pricing it would need two transfers and no measureme
 
 Claim graded TRANSFERRED, `load_bearing=False`, **scope `stratum` at 0.25** with basis stated. L6
 remains PARTIAL; the programme remains NOT DURABLE.
+
+## Report 139 — the sonodynamic arm (L6, canine lymphoma)
+
+Prices the sub-class report 138 named. **The closest any L6 arm has come in twenty-nine reports,
+and still not closed.**
+
+**Why it is structurally unlike the arms before it.** Its reach is the product of a pharmacological
+sonosensitiser accumulation and a steerable acoustic field — neither a dose budget nor a geometry,
+which is what every prior refusal rested on. Its effect extends past its own focus (necrosis in the
+focus area, apoptosis in the perifocus area, normal brain intact, PMID 29350596), making it the
+first candidate for reaching infiltrating cells rather than a mass. Its mechanism is
+ROS-dependent and was established by scavenger ablation rather than assertion — edaravone
+"completely eliminated the cytotoxic effects".
+
+**Where the model lands.** The nearest tissue is a human phase I trial of topical ALA on cutaneous
+neurofibromas (PMID 33470897): TUNEL-positive cells 42.5 ± 19.9 per visual field vs 1.1 ± 1.4
+vehicle at 48 h, a **denominator-free ratio of 38.6×**, and not a median fold. The guarded bar of
+0.099/day demands an apoptotic fraction of 0.1796 over 48 h, so 42.5 cells meet it iff a field
+holds ~**237** cells. `sweep_cells_per_visual_field()` → **PARAMETER_SENSITIVE, 387/2002**: clears
+at the sparse end with 1.68× margin, falls short at the dense end by 6.89×.
+
+**Why it does not close.** (1) The deciding denominator — nucleated cells per visual field — is not
+reported by the source, and the bar is crossed *inside* the plausible bracket, so assigning it
+would decide the route. It is named, bounded, swept and **left unowned**; report 129 was retracted
+for supplying such a number and report 137 for reading an estimator past its information content.
+(2) The stratum problem survives a supplied denominator: delivery in the source is **topical to
+skin**, which does not reach a deep nerve trunk, and report 120's rule makes the least accessible
+sub-population binding. Four transfers separate the evidence from the compartment, all enumerated:
+species, lineage, depth, modality.
+
+**Limits of the evidence.** No canine study exists for this arm — the nearest in-species anchor is
+report 138's canine 5-ALA series, which is bladder, not nerve. The porcine work establishes safety,
+not efficacy, and required "a wide fronto-parietal craniotomy ... to allow transmission of
+ultrasonic beams" (PMID 34235081), a materially different delivery problem from the transcranial
+opening achieved in dogs without craniotomy. Glioma efficacy is rodent. The TUNEL counts are a
+48-hour snapshot after a single treatment; that the index is sustained across repeats is **not**
+assumed and is recorded as a stipulated, unassigned input.
+
+**What would close it is not a new experiment**: the field area and magnification of the existing
+TUNEL sections plus a tissue nucleated-cell density, combined with a delivery route reaching a deep
+nerve trunk and in-species confirmation.
+
+Claim graded TRANSFERRED, `load_bearing=False`, scope `stratum` 0.25. L6 remains PARTIAL; the
+programme remains NOT DURABLE.

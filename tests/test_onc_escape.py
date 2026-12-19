@@ -18098,3 +18098,168 @@ def test_report_138_claim_is_a_stratum_claim_not_a_population_claim() -> None:
     assert claim.provenance.scope_basis.strip()
     assert claim.provenance.transfer_direction.strip()
     assert "19159117" in claim.provenance.source
+
+
+# --- report 139: the sonodynamic arm, modelled -----------------------------------------------
+
+
+def test_report_139_module_is_registered_and_credits_its_sources() -> None:
+    mod = importlib.import_module("canine_onc.escape.l6_sonodynamic_arm")
+    doc = inspect.getdoc(mod) or ""
+    for pmid in ("33470897", "29350596", "30522817", "34235081"):
+        assert pmid in doc, f"report 139 must credit PMID {pmid}"
+    for name in mod.__all__:
+        assert hasattr(escape, name), f"{name} is not re-exported"
+
+
+def test_report_139_does_not_redefine_the_bar() -> None:
+    src = pathlib.Path("src/canine_onc/escape/l6_sonodynamic_arm.py").read_text()
+    assert "LYMPHOMA_BAR_PER_DAY =" not in src
+    assert "GUARDED_BAR_PER_DAY =" not in src
+    assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in src
+
+
+def test_report_139_evidence_ladder_has_no_canine_rung_and_says_so() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import sonodynamic_evidence_ladder
+
+    ladder = sonodynamic_evidence_ladder()
+    assert len(ladder) == 4
+    assert not any(r.is_in_species for r in ladder), "no canine evidence exists for this arm"
+    assert {r.species for r in ladder} == {"human", "mouse", "rat", "pig"}
+    assert min(r.transfers_needed for r in ladder) == 2
+    assert max(r.transfers_needed for r in ladder) == 4
+
+
+def test_report_139_evidence_rung_validates() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import SonodynamicEvidence
+
+    base = {
+        "name": "x",
+        "species": "pig",
+        "compartment": "brain",
+        "establishes": "a",
+        "transfers_needed": 1,
+        "source": "PMID 1",
+    }
+    for bad in ({"name": " "}, {"source": ""}, {"transfers_needed": -1}, {"establishes": " "}):
+        kwargs = dict(base)
+        kwargs.update(bad)
+        with pytest.raises(ValueError):
+            SonodynamicEvidence(**kwargs)  # type: ignore[arg-type]
+
+
+def test_report_139_the_apoptotic_ratio_is_denominator_free_and_not_a_median() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import apoptotic_index_ratio
+
+    r = apoptotic_index_ratio()
+    assert r["is_denominator_free"] is True
+    assert r["is_a_median_fold"] is False
+    assert r["ratio"] == pytest.approx(38.6, abs=0.1)
+    assert r["treated_tumours"] == 14
+    assert r["vehicle_tumours"] == 4
+    assert "report 137" in r["why_that_matters"]
+
+
+def test_report_139_required_fraction_derives_from_the_imported_bar() -> None:
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+    from canine_onc.escape.l6_sonodynamic_arm import (
+        implied_rate_from_apoptotic_index,
+        required_apoptotic_fraction,
+    )
+
+    f = required_apoptotic_fraction(2.0)
+    assert f == pytest.approx(1.0 - math.exp(-GUARDED_BAR_PER_DAY * 2.0))
+    # Monotone: a denser field means a smaller fraction and a lower implied rate.
+    rates = [implied_rate_from_apoptotic_index(n) for n in (200.0, 400.0, 800.0, 1600.0)]
+    assert all(b < a for a, b in itertools.pairwise(rates))
+    for bad in (0.0, -5.0):
+        with pytest.raises(ValueError):
+            implied_rate_from_apoptotic_index(bad)
+        with pytest.raises(ValueError):
+            required_apoptotic_fraction(bad)
+
+
+def test_report_139_the_bar_is_crossed_inside_the_bracket() -> None:
+    """The finding: the arm clears at the sparse end and falls short at the dense end."""
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+    from canine_onc.escape.l6_sonodynamic_arm import (
+        CELLS_PER_VISUAL_FIELD_SWEEP,
+        cells_per_field_that_would_meet_the_bar,
+        implied_rate_from_apoptotic_index,
+    )
+
+    lo, hi = CELLS_PER_VISUAL_FIELD_SWEEP
+    threshold = cells_per_field_that_would_meet_the_bar()
+    assert lo < threshold < hi, "the whole point is that the threshold is inside the bracket"
+    assert threshold == pytest.approx(237.0, abs=1.0)
+    assert implied_rate_from_apoptotic_index(lo) > GUARDED_BAR_PER_DAY
+    assert implied_rate_from_apoptotic_index(hi) < GUARDED_BAR_PER_DAY
+
+
+def test_report_139_the_sweep_is_genuine_and_parameter_sensitive() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import sweep_cells_per_visual_field
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_cells_per_visual_field()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    # Unlike the sweep report 138 removed, this one's inner test returns both outcomes.
+    assert 0 < result.n_closed < result.n_samples
+    assert result.is_decisive is False
+    assert any("not reported by the source" in c for c in result.contingent_on)
+    assert any("four transfers" in c for c in result.contingent_on)
+
+
+def test_report_139_the_deciding_denominator_is_named_and_not_assigned() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import the_denominator_is_unowned
+
+    u = the_denominator_is_unowned()
+    assert u["reported_by_the_source"] is False
+    assert u["is_assigned_here"] is False
+    assert u["threshold_is_inside_the_bracket"] is True
+    assert u["margin_fold_at_the_sparse_end"] > 1.0
+    assert u["shortfall_fold_at_the_dense_end"] > 1.0
+    # The precedents for refusing to supply it are named.
+    why_not = str(u["why_not"]).lower()
+    assert "report 129" in why_not
+    assert "report 137" in why_not
+    assert "without a new experiment" in u["what_would_supply_it"]
+
+
+def test_report_139_the_stratum_problem_survives_a_supplied_denominator() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import the_stratum_problem_survives_the_model
+
+    s = the_stratum_problem_survives_the_model()
+    assert s["reaches_a_deep_nerve_trunk"] is False
+    assert s["canine_evidence_for_this_arm"] == 0
+    assert s["transfers_from_the_compartment_at_issue"] == 4
+    assert len(s["transfers_enumerated"]) == 4
+    assert "report 120" in s["binding_rule"]
+    assert "craniotomy" in s["large_animal_caveat"]
+
+
+def test_report_139_decision_does_not_move_the_route() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import decide_sonodynamic_arm
+
+    d = decide_sonodynamic_arm()
+    assert d["route_status"] == "PARTIAL"
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert d["route_moved"] is False
+    assert d["reach_is_a_geometry"] is False
+    assert d["reach_is_a_dose_budget"] is False
+    assert d["mechanism_has_its_own_falsification_test"] is True
+    assert d["sweep_verdict"] == "PARAMETER_SENSITIVE"
+    assert d["denominator_is_assigned"] is False
+    assert d["canine_evidence"] == 0
+
+
+def test_report_139_claim_is_a_stratum_claim_with_both_inputs_stipulated() -> None:
+    from canine_onc.escape.l6_sonodynamic_arm import sonodynamic_claim
+
+    claim = sonodynamic_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is False
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 0.25
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "not assigned" in claim.provenance.stipulated_inputs[0]
+    assert "four transfers" in claim.provenance.transfer_direction

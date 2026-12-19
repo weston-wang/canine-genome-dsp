@@ -777,6 +777,30 @@
           "PMID 15150727"
         ],
         "negative_result": true
+      },
+      {
+        "id": "CP-114",
+        "title": "L6 sonodynamic arm modelled; parameter-sensitive on an unowned denominator",
+        "report": "reports/139_the_sonodynamic_arm_and_the_unowned_denominator.md",
+        "module": "canine_onc.escape.l6_sonodynamic_arm",
+        "claim_level": "computationally_predicted",
+        "summary": "Prices the sub-class report 138 named. This is the first L6 arm whose reach is neither a dose budget nor a geometry: it is the product of a pharmacological sonosensitiser accumulation and a steerable acoustic field, and its effect extends past its own focus, with necrosis in the focus area and apoptosis in the perifocus area while normal brain stays intact. The mechanism is reactive-oxygen-species dependent and was established by radical-scavenger ablation rather than by assertion. In the nearest tissue there is, a human phase I trial of topical aminolevulinic acid on cutaneous neurofibromas, the apoptotic index was 38.6-fold over vehicle, a denominator-free ratio and not a median fold. Converting that index into a kill rate needs the number of cells in a visual field, which the source does not report; the guarded bar of 0.099 per day is met at about 237 cells per field, inside the plausible bracket, so the sweep is parameter-sensitive at 387 of 2002 and the denominator is named, bounded, swept and left unowned rather than assigned. Even supplied it would decide a stratum, since the delivery in the source is topical to skin and four transfers separate it from canine neurolymphomatosis. Closest any L6 arm has come; not closed.",
+        "route": "L6",
+        "disease": "lymphoma",
+        "route_status_after": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "evidence_grade": "TRANSFERRED",
+        "load_bearing": false,
+        "scope": "stratum",
+        "scope_fraction": 0.25,
+        "sweep_verdict": "PARAMETER_SENSITIVE",
+        "sources": [
+          "PMID 33470897",
+          "PMID 29350596",
+          "PMID 30522817",
+          "PMID 34235081"
+        ],
+        "negative_result": true
       }
     ],
     "proposed": [

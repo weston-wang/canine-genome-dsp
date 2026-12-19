@@ -4158,3 +4158,36 @@ annotated.
 deliberately unpriced.
 
 Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 139 — the sonodynamic arm, modelled (L6, canine lymphoma)
+
+`canine_onc.escape.l6_sonodynamic_arm`. Prices the sub-class report 138 left OPEN. Imports
+`GUARDED_BAR_PER_DAY` from `l6_intrathecal_arm`; defines no bar of its own.
+
+**Structural difference** (`THE_REACH_IS_A_PRODUCT_OF_TWO_NON_GEOMETRIES`): reach = pharmacological
+sonosensitiser accumulation × steerable acoustic field. Neither factor is a dose budget or a
+geometry, which every prior L6 refusal rested on. `THE_PERIFOCUS_EFFECT_IS_THE_STRUCTURAL_
+DIFFERENCE`: necrosis in the focus area, apoptosis in the **perifocus** area, normal brain intact
+(PMID 29350596) — first candidate for infiltrating cells rather than a mass. Mechanism ROS-
+dependent, established by edaravone scavenger ablation.
+
+**Evidence ladder** (`sonodynamic_evidence_ladder()`, 4 rungs, **no canine rung**): human phase I
+topical ALA on cutaneous neurofibroma, 4 transfers (PMID 33470897); mouse glioma SDT+HIFU, 3
+(PMID 29350596); rat 220 kHz transcranial MRgFUS, 3 (PMID 30522817); porcine safety, 4 brains per
+sensitiser, 2 transfers (PMID 34235081).
+
+**The model.** `apoptotic_index_ratio()` → 38.6×, denominator-free, **not** a median fold.
+`required_apoptotic_fraction(2.0)` → 0.1796 against the 0.099/day guarded bar.
+`cells_per_field_that_would_meet_the_bar()` → **237**.
+`sweep_cells_per_visual_field()` → **PARAMETER_SENSITIVE, 387/2002**; clears at 150 cells/field
+(1.68× margin), falls short at 1500 (6.89× shortfall). A genuine sweep — the inner test returns
+both outcomes — unlike the degenerate one report 138 removed.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** `the_denominator_is_unowned()` —
+`is_assigned_here=False`, `threshold_is_inside_the_bracket=True`, precedents named (reports 129 and
+137). `the_stratum_problem_survives_the_model()` — topical delivery does not reach a deep nerve
+trunk, report 120's rule binds, 4 transfers enumerated, porcine craniotomy caveat recorded. Claim
+graded **TRANSFERRED**, `load_bearing=False`, scope `stratum` 0.25, two stipulated-and-unassigned
+inputs.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
