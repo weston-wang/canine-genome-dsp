@@ -4191,3 +4191,32 @@ graded **TRANSFERRED**, `load_bearing=False`, scope `stratum` 0.25, two stipulat
 inputs.
 
 Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 140 — the field denominator is not recoverable (L6, canine lymphoma)
+
+`canine_onc.escape.l6_field_denominator`. **Refutes report 139's own proposed avenue**, recorded
+rather than left standing.
+
+**The refutation** (`report_139s_proposed_avenue_is_refuted()`, verdict REFUTED): a high-power field
+is not a defined area, so a per-field count does not carry a density. Named sources: PMID 2626364
+(volume-corrected mitotic index, built because "[t]he microscope fields vary in size in different
+microscopes"), PMID 32150458 (restated for digital pathology). The denominator belongs to the
+source study's microscope, not the tissue; no other paper supplies it.
+
+**What the search established.** `derived_field_area_mm2()` → **0.0716 mm²** from paired indices on
+one material (42.6/mm², 30.5/10 HPF, PMID 12181262); `nominal_field_area_mm2()` → **0.2376 mm²**
+(optics: FN 22 at 40×). `field_area_bracket_mm2()` → spread **3.32×**, with
+`derived_value_is_the_neurofibroma_study_s_field = False`.
+`required_nuclear_density_bracket()` → **996–3305 /mm²**, `both_ends_inside_the_plausible_sweep =
+True`. `sweep_nuclear_density()` → **PARAMETER_SENSITIVE, 537/2002**, at the more favourable field
+area.
+
+**Eighth defect form** (`the_eighth_form_of_the_defect_class()`): a quantity derived from a count
+per unspecified field carries non-recoverable denominator uncertainty. Cheap check —
+`USE_IT_AS_A_RATIO_NEVER_AS_A_DENSITY`. Report 139 is held to it and passes. Forms enumerated 8,
+covered syntactically still 3; enumerated and not detected.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** Claim graded **DERIVED**, `load_bearing=False`,
+two stipulated inputs, the second of which disclaims the transfer the module does not make.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.

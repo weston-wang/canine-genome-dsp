@@ -18263,3 +18263,109 @@ def test_report_139_claim_is_a_stratum_claim_with_both_inputs_stipulated() -> No
     assert len(claim.provenance.stipulated_inputs) == 2
     assert "not assigned" in claim.provenance.stipulated_inputs[0]
     assert "four transfers" in claim.provenance.transfer_direction
+
+
+# --- report 140: the field denominator is not recoverable by literature search ----------------
+
+
+def test_report_140_module_is_registered_and_credits_its_sources() -> None:
+    mod = importlib.import_module("canine_onc.escape.l6_field_denominator")
+    doc = inspect.getdoc(mod) or ""
+    for pmid in ("2626364", "32150458", "12181262", "33470897"):
+        assert pmid in doc, f"report 140 must credit PMID {pmid}"
+    for name in mod.__all__:
+        assert hasattr(escape, name), f"{name} is not re-exported"
+
+
+def test_report_140_the_field_area_spread_is_the_finding() -> None:
+    from canine_onc.escape.l6_field_denominator import (
+        derived_field_area_mm2,
+        field_area_bracket_mm2,
+        nominal_field_area_mm2,
+    )
+
+    derived, nominal = derived_field_area_mm2(), nominal_field_area_mm2()
+    assert derived == pytest.approx(0.0716, abs=1e-4)
+    assert nominal == pytest.approx(0.2376, abs=1e-4)
+    b = field_area_bracket_mm2()
+    assert b["spread_fold"] == pytest.approx(3.32, abs=0.02)
+    # The derived value is explicitly NOT claimed to be the source study's field.
+    assert b["derived_value_is_the_neurofibroma_study_s_field"] is False
+    assert "not a measurement" in b["nominal_basis"]
+
+
+def test_report_140_the_required_density_falls_inside_the_plausible_range() -> None:
+    from canine_onc.escape.l6_field_denominator import required_nuclear_density_bracket
+
+    r = required_nuclear_density_bracket()
+    lo, hi = r["required_density_bracket_per_mm2"]
+    assert lo == pytest.approx(996.0, abs=2.0)
+    assert hi == pytest.approx(3305.0, abs=2.0)
+    assert r["both_ends_inside_the_plausible_sweep"] is True
+    assert "relocated" in r["so_the_question_is"]
+
+
+def test_report_140_the_sweep_is_parameter_sensitive_at_the_better_corner() -> None:
+    from canine_onc.escape.l6_field_denominator import sweep_nuclear_density
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_nuclear_density()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0 < result.n_closed < result.n_samples
+    assert result.is_decisive is False
+    assert any("better corner" in c for c in result.contingent_on)
+    assert any("relocates the unowned quantity" in c for c in result.contingent_on)
+
+
+def test_report_140_refutes_report_139s_own_proposed_avenue() -> None:
+    """A proposal this platform made is tested and recorded as refuted, not left standing."""
+    from canine_onc.escape.l6_field_denominator import (
+        report_139s_proposed_avenue_is_refuted,
+    )
+
+    a = report_139s_proposed_avenue_is_refuted()
+    assert a["proposed_by"] == "report 139"
+    assert a["search_was_run"] is True
+    assert a["verdict"] == "REFUTED"
+    assert "2626364" in a["named_sources_for_the_refutation"]
+    assert "unpublished" in a["what_actually_remains"]
+    assert "first-class output" in a["recorded_rather_than_left_standing"]
+
+
+def test_report_140_adds_an_eighth_defect_form_consistent_with_the_seventh() -> None:
+    from canine_onc.escape.l6_field_denominator import the_eighth_form_of_the_defect_class
+    from canine_onc.escape.l6_marking_identifiability import (
+        the_seventh_form_of_the_defect_class,
+    )
+
+    eighth, seventh = the_eighth_form_of_the_defect_class(), (
+        the_seventh_form_of_the_defect_class()
+    )
+    assert eighth["forms_now_enumerated"] == 8
+    assert seventh["forms_now_enumerated"] == 7
+    assert eighth["forms_covered_syntactically"] == seventh["forms_covered_syntactically"]
+    assert "enumerated and not detected" in eighth["honest_note"]
+    # Report 139 is held to the new standard and passes it.
+    assert "passes its own test" in eighth["instance_found"]
+
+
+def test_report_140_report_139_used_the_ratio_and_refused_the_fraction() -> None:
+    """The eighth form's cheap check, applied to the report that prompted it."""
+    from canine_onc.escape.l6_sonodynamic_arm import (
+        apoptotic_index_ratio,
+        the_denominator_is_unowned,
+    )
+
+    assert apoptotic_index_ratio()["is_denominator_free"] is True
+    assert the_denominator_is_unowned()["is_assigned_here"] is False
+
+
+def test_report_140_claim_is_derived_and_disclaims_the_transfer_it_does_not_make() -> None:
+    from canine_onc.escape.l6_field_denominator import field_denominator_claim
+
+    claim = field_denominator_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "explicitly NOT claimed" in claim.provenance.stipulated_inputs[1]
+    assert "stays PARTIAL" in claim.statement

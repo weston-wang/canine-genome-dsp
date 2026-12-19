@@ -3514,3 +3514,39 @@ nerve trunk and in-species confirmation.
 
 Claim graded TRANSFERRED, `load_bearing=False`, scope `stratum` 0.25. L6 remains PARTIAL; the
 programme remains NOT DURABLE.
+
+## Report 140 — the field denominator is not recoverable (L6, canine lymphoma)
+
+**Refutes report 139's own proposed next step.** Report 139 left the sonodynamic arm
+parameter-sensitive on the cells-per-visual-field denominator and named a literature search as the
+remedy. The search was run and **does not work**, for a structural reason.
+
+A count per high-power field is not a measurement of a density, because a high-power field is not a
+defined area. The volume-corrected mitotic index exists precisely because "[t]he microscope fields
+vary in size in different microscopes, which makes comparisons arbitrary" (PMID 2626364, 1989),
+restated for digital pathology in PMID 32150458. The denominator is a property of the source
+study's microscope and graticule, not of the tissue, so **no other paper can supply it**.
+
+What the search did establish: dividing a per-mm² index by a per-field index reported on the same
+material (42.6/mm² and 30.5/10 HPF, PMID 12181262) gives **0.0716 mm²** per field, **3.32× smaller**
+than a nominal 22 mm field-number, 40× objective field (0.2376 mm², optics not measurement). Across
+that bracket the guarded bar requires a nucleated cell density of **996–3305 /mm²** — both ends
+inside the plausible range. `sweep_nuclear_density()` → **PARAMETER_SENSITIVE, 537/2002** at the
+more favourable field area. The question is relocated from one unowned number to another, not
+resolved.
+
+**What actually remains**: the field area and magnification of the original TUNEL sections, which
+exist but are unpublished, plus a delivery route reaching a deep nerve trunk and in-species
+confirmation.
+
+**Eighth defect form**: a quantity derived from a count per unspecified field carries
+non-recoverable denominator uncertainty. Cheap check — such a quantity may be used as a ratio
+against a same-field control and **never** as a density. Report 139 used the 38.6-fold ratio and
+refused the fraction, so it passes its own test. Forms enumerated: 8; covered syntactically: still
+3. This one is detectable in principle but no check is implemented, so it is enumerated and not
+detected.
+
+**Limits.** The derived field area belongs to one breast-carcinoma series and is **explicitly not
+claimed** to be the neurofibroma study's field — recorded as a stipulated input. The nominal area
+is optics. No cell density for cutaneous neurofibroma is asserted. Claim graded DERIVED,
+`load_bearing=False`. L6 remains PARTIAL; the programme remains NOT DURABLE.

@@ -800,6 +800,30 @@
           "PMID 30522817",
           "PMID 34235081"
         ],
+        "negative_result": true,
+        "proposed_avenue_refuted_by": "CP-115 (reports/140_the_denominator_is_not_recoverable.md)"
+      },
+      {
+        "id": "CP-115",
+        "title": "L6 field denominator is not recoverable by literature search",
+        "report": "reports/140_the_denominator_is_not_recoverable.md",
+        "module": "canine_onc.escape.l6_field_denominator",
+        "claim_level": "computationally_predicted",
+        "refutes": "the next step proposed by CP-114 / report 139",
+        "summary": "Report 139 left the sonodynamic arm parameter-sensitive on a cells-per-visual-field denominator and named a literature search as the remedy. The search was run and is refuted for a structural reason: a count per high-power field is not a measurement of a density, because a high-power field is not a defined area. The volume-corrected mitotic index was built in 1989 precisely because microscope fields vary in size between microscopes, and the same problem was restated for digital pathology. The denominator is a property of the source study's microscope and graticule rather than of the tissue, so no other paper can supply it. Dividing a per-square-millimetre index by a per-field index reported on the same material gives a field area of 0.0716 mm2, 3.32 times smaller than a nominal field computed from eyepiece optics, which is the variation at issue rather than a discrepancy. Across that bracket the guarded bar requires a nucleated cell density between 996 and 3305 per square millimetre, both inside the plausible range, so the sweep is parameter-sensitive again at the more favourable corner and the question is relocated rather than resolved. Adds an eighth form to the dependent-quantity defect class: a quantity derived from a count per unspecified field carries non-recoverable denominator uncertainty, and may be used as a ratio against a same-field control but never as a density. Report 139 is held to that standard and passes it.",
+        "route": "L6",
+        "disease": "lymphoma",
+        "route_status_after": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "evidence_grade": "DERIVED",
+        "load_bearing": false,
+        "sweep_verdict": "PARAMETER_SENSITIVE",
+        "sources": [
+          "PMID 2626364",
+          "PMID 32150458",
+          "PMID 12181262",
+          "PMID 33470897"
+        ],
         "negative_result": true
       }
     ],
