@@ -1190,6 +1190,29 @@
         "net_effect_on_the_ledger": "none; both verdicts are unchanged. The defects were in the detectors' reliability, not in their conclusions, and neither was visible to a local run on a single interpreter.",
         "what_is_not_established": "that the chemo arms are mechanistically irrelevant in the antigen-negative state. The sweep cannot resolve a difference, which bounds any real effect below its resolution rather than setting it to zero; separating the two needs a deterministic evaluation at the deciding state, not more draws.",
         "falsified_by": "a guard applied beyond GUARD_CALL_DEPTH or by arithmetic naming neither guard token would still be missed; a deterministic evaluation showing a chemo-arm effect above the sweep's resolution would reinstate the withdrawn claim"
+      },
+      {
+        "id": "CP-133",
+        "claim_level": "computationally_predicted",
+        "report": "reports/157_the_required_penetration_was_already_on_the_books.md",
+        "module": "canine_onc.escape.l6_penetration_threshold",
+        "disease": "lymphoma",
+        "route": "L6",
+        "statement": "Reports 146, 151 and 156 each named one number differently and a fourth module held a hard-coded copy; it is the penetration fraction this compartment requires, GUARDED_BAR_PER_DAY / 0.3304. Report 147 retired report 146 naming as misconceived and was right to, but that retires the interpretation and not the arithmetic: the same quotient is what a DELIVERED agent must achieve, a different arm from the genetically brake-released effector report 147 concerns, so both statements are current. Stated as a receptor efficiency the requirement looked to need a measurement on a new footing; stated as a penetration fraction its determinants are measured. Raising the stored penetration coefficient by the measured polyamine multiplier bracket (111-349x, PMID 8627316) delivers 0.2220-0.6980, which straddles the requirement, crossing at 149.82x. Three of four corners of the two measured brackets clear the guarded bar (closing fraction 0.9656); fifteen of sixteen once the nitrosourea arm the route is already graded against is added (0.99995). The surviving corner delivers 0.093502/day: 1.0389x the bare bar and 0.9445x the guarded bar. It clears the bar and fails the 10% margin, and MARGIN_GUARD refuses it.",
+        "reframes": [
+          "CP-130",
+          "CP-131"
+        ],
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "rate_assigned": null,
+        "informative_sweep": "sweep_delivered_penetration -> PARAMETER_SENSITIVE, 0.7512",
+        "report_155_blocker_status": "reframed, not closed. Cationization converts superficial carboxyl groups (PMID 11833458), so loss of binding requires a carboxylate hit inside the contact interface -- stoichiometric, not binary. Retention is measured for a cationized anti-tetanus Fab'2 (PMID 10537059, 'does not alter Fab'2 affinity'), and PMID 11833458 records that affinity can also be compromised. Achievable and demonstrated, not guaranteed.",
+        "load_bearing_assumption": "that the phagocytic and nitrosourea arms' rates add independently on the same cells in the same compartment; if they interfere, only the four-corner phagocytic result survives",
+        "closing_fractions_are_not_probabilities": true,
+        "falsified_by": "a cationized anti-canine-CD47 construct that fails to bind; a permeability multiplier below 149.82x for an Fc fusion; an endoneurial phagocytic rate below 0.3304/day; evidence that nitrosourea exposure reduces phagocytic susceptibility",
+        "also_fixed": "l6_brake_not_signal held the figure as a hard-coded literal in a returned dict; it now calls required_penetration_fraction, and a test fails if any module in the package writes the figure down again. The new module states it as no literal at all, in prose or constant: the platform dependent-quantity detector caught the first draft doing so in three docstrings and the prose was rewritten rather than the pinned census loosened."
       }
     ],
     "proposed": [

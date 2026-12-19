@@ -269,15 +269,35 @@ def the_corrected_third_horn() -> dict[str, object]:
 
 
 def no_efficiency_transfer_remains() -> dict[str, object]:
-    """The 29.96% requirement is retired, not revised."""
+    """The 29.96% requirement is retired, not revised.
+
+    The figure is computed rather than restated. It was a hard-coded literal here until report
+    157, which found it to be the fourth place the platform wrote down a number that
+    ``GUARDED_BAR_PER_DAY`` and report 133's resident bracket already determine. Retiring an
+    interpretation is not a reason to keep a stale copy of the arithmetic behind it.
+    """
+    from canine_onc.escape.l6_penetration_threshold import required_penetration_fraction
+    from canine_onc.escape.l6_receptor_carrying_effector import (
+        RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY,
+    )
+
     return {
-        "report_146_requirement": 0.299637,
+        "report_146_requirement": required_penetration_fraction(
+            RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY[0]
+        ),
         "status": "RETIRED AS MISCONCEIVED",
         "why": (
             "it priced an opsonin-to-CAR substitution against a reference rate measured with no "
             "opsonin. An effector whose brake is released genetically operates under the same "
             "mechanism the bracket measures, not an analogue of it, so there is no efficiency "
             "ratio to estimate"
+        ),
+        "report_157_reinterpretation": (
+            "report 157 found the same arithmetic is the penetration fraction a DELIVERED agent "
+            "must achieve in this compartment. That does not revive the efficiency ratio retired "
+            "here: this module's argument is about an effector whose brake is released "
+            "genetically, which needs no agent delivered and so no penetration fraction either. "
+            "The two statements concern different arms and are both current."
         ),
         "what_replaces_it": (
             "epsilon, the relative engulfability of a viable versus an apoptotic cell, which the "

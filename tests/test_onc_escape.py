@@ -21110,3 +21110,157 @@ def test_guard_detector_does_not_saturate() -> None:
     assert audit["guard_call_depth_searched"] == escape.GUARD_CALL_DEPTH
     # The bound is a real limit, so it must be small enough to be meaningful.
     assert 1 <= escape.GUARD_CALL_DEPTH <= 4
+
+
+def test_report_157_three_reports_named_one_number() -> None:
+    """The required penetration IS report 146's required receptor efficiency."""
+    identity = escape.the_three_names_are_one_number()
+    assert identity["they_are_the_same_number"] is True
+    assert identity["difference_is_only_rounding"] is True
+    assert identity["required_penetration_fraction"] == pytest.approx(0.299637, abs=5e-7)
+    # And it is just the bar over the pessimistic resident rate, not a new quantity.
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+    from canine_onc.escape.l6_receptor_carrying_effector import (
+        RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY,
+    )
+
+    assert escape.required_penetration_fraction(
+        RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY[0]
+    ) == pytest.approx(GUARDED_BAR_PER_DAY / RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY[0], rel=1e-12)
+    with pytest.raises(ValueError):
+        escape.required_penetration_fraction(0.0)
+
+
+def test_report_157_delivered_penetration_straddles_the_requirement() -> None:
+    """The measured polyamine bracket contains the threshold: the sweep can refuse, and does."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    lo, hi = escape.delivered_penetration_bracket()
+    assert lo == pytest.approx(0.2220, abs=1e-4)
+    assert hi == pytest.approx(0.6980, abs=1e-4)
+    assert lo < 0.299637 < hi
+    assert escape.crossover_multiplier() == pytest.approx(149.8184, abs=1e-3)
+    result = escape.sweep_delivered_penetration(n=400)
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.5 < result.closed_fraction < 0.9
+    # The cap binds: an absurd multiplier cannot push penetration above one.
+    assert escape.delivered_penetration(1e6) == 1.0
+    with pytest.raises(ValueError):
+        escape.delivered_penetration(0.0)
+
+
+def test_report_157_phagocytic_arm_closes_three_of_four_corners() -> None:
+    """Two measured brackets, one failing corner."""
+    result = escape.sweep_two_measured_brackets(n=20000)
+    assert result["n_corners"] == 4
+    assert result["n_corners_clearing_the_guarded_bar"] == 3
+    assert result["crossover_is_inside_the_measured_bracket"] is True
+    assert 0.95 < result["closing_fraction"] < 0.98
+    assert result["verdict"] == "PARAMETER_SENSITIVE"
+
+
+def test_report_157_adding_the_nitrosourea_arm_leaves_one_corner() -> None:
+    """Fifteen of sixteen corners, and the sixteenth clears the bare bar."""
+    result = escape.sweep_with_the_nitrosourea_arm(n=20000)
+    assert result["n_corners"] == 16
+    assert result["n_corners_clearing_the_guarded_bar"] == 15
+    assert result["n_corners_failing"] == 1
+    assert result["every_failing_corner_clears_the_bare_bar"] is True
+    assert result["closing_fraction"] > 0.999
+    assert result["backbone_rate_that_would_close_the_worst_phagocytic_corner"] == pytest.approx(
+        0.11455, abs=1e-4
+    )
+
+
+def test_report_157_the_surviving_corner_fails_only_the_margin() -> None:
+    """The finding: it clears the bar and fails the 10% guard, so closure is refused."""
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY
+
+    corner = escape.the_surviving_corner()
+    assert corner["multiplier"] == 111.0
+    assert corner["resident_rate_per_day"] == pytest.approx(0.3304)
+    assert corner["backbone_kill_per_day"] == pytest.approx(0.09)
+    assert corner["compartment_kill_per_day"] == pytest.approx(0.093502, abs=1e-5)
+    assert corner["clears_the_bare_bar"] is True
+    assert corner["clears_the_guarded_bar"] is False
+    assert corner["only_the_margin_refuses_it"] is True
+    assert corner["ratio_to_the_bare_bar"] == pytest.approx(1.0389, abs=1e-3)
+    assert corner["ratio_to_the_guarded_bar"] == pytest.approx(0.9445, abs=1e-3)
+    assert corner["compartment_kill_per_day"] > LYMPHOMA_BAR_PER_DAY
+
+
+def test_report_157_corner_outcome_validates() -> None:
+    from canine_onc.escape.l6_penetration_threshold import CornerOutcome
+
+    ok = CornerOutcome(
+        multiplier=111.0,
+        resident_rate_per_day=0.3304,
+        nitrosourea_penetration=0.2239,
+        backbone_kill_per_day=0.09,
+        compartment_kill_per_day=0.0935,
+    )
+    assert ok.only_the_margin_refuses_it is True
+    for bad in (
+        {"multiplier": 0.0},
+        {"resident_rate_per_day": 0.0},
+        {"nitrosourea_penetration": 1.5},
+        {"compartment_kill_per_day": -1.0},
+    ):
+        kwargs = {
+            "multiplier": 111.0,
+            "resident_rate_per_day": 0.3304,
+            "nitrosourea_penetration": 0.2239,
+            "backbone_kill_per_day": 0.09,
+            "compartment_kill_per_day": 0.0935,
+            **bad,
+        }
+        with pytest.raises(ValueError):
+            CornerOutcome(**kwargs)
+
+
+def test_report_157_reframes_but_does_not_close() -> None:
+    """A 99.995% closing fraction is PARAMETER_SENSITIVE, which is not closure."""
+    decision = escape.decide_penetration_threshold()
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["surviving_corners"] == 1
+    assert "reframed, not closed" in str(decision["report_155_blocker_status"])
+    claim = escape.penetration_threshold_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == pytest.approx(0.9375)
+    assert len(claim.provenance.stipulated_inputs) >= 4
+    limits = escape.what_this_does_not_show()
+    assert len(limits) >= 5
+    assert any("rates add" in text for text in limits)
+    assert any("probability of durability" in text for text in limits)
+    # Both directions of the cationization evidence are recorded, not just the helpful one.
+    sources = dict(escape.CATIONIZATION_AFFINITY_EVIDENCE)
+    assert "compromise its binding affinity" in sources["PMID 11833458"]
+    assert "does not alter Fab'2 affinity" in sources["PMID 10537059"]
+
+
+def test_report_157_removed_the_fourth_hard_coded_copy() -> None:
+    """l6_brake_not_signal held the figure as a literal; it is now the computation."""
+    from canine_onc.escape.l6_receptor_carrying_effector import (
+        RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY,
+    )
+
+    retirement = escape.no_efficiency_transfer_remains()
+    assert retirement["report_146_requirement"] == pytest.approx(
+        escape.required_penetration_fraction(RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY[0]), rel=1e-12
+    )
+    # Retiring an interpretation does not retire the arithmetic, and the two arms differ.
+    assert retirement["status"] == "RETIRED AS MISCONCEIVED"
+    assert "different arms" in retirement["report_157_reinterpretation"]
+    # No module may hold this figure as a bare literal again.
+    root = pathlib.Path(escape.__file__).parent
+    offenders = [
+        path.name
+        for path in root.glob("*.py")
+        if "0.299637" in path.read_text() or "0.29964," in path.read_text()
+    ]
+    assert offenders == [], f"the figure is hard-coded again in {offenders}"

@@ -4150,3 +4150,22 @@ the bug survived fifteen reports of defect-class auditing.
 - **Indistinguishable is not zero.** `chemo_arm_irrelevance_across_seeds` bounds the chemo-arm
   effect below the sweep's resolution. It does not show the arms are mechanistically irrelevant in
   the antigen-negative state, and the module says so.
+
+## Report 157 — the combined L6 arm
+
+- **Additivity is assumed, not measured.** `combined_compartment_kill` adds a phagocytic rate and a
+  nitrosourea kill on the same cells in the same compartment. If the arms interfere in either
+  direction the sixteen-corner result is wrong; only the four-corner phagocytic result survives.
+  This is the module's load-bearing assumption and it is stated in the function's own docstring.
+- **Three transfers, each named.** The 111–349× permeability multiplier was measured for rat IgG,
+  not a canine Fc fusion of different size and shape. Affinity retention under cationization was
+  measured for an anti-tetanus Fab'2 in a bovine/rat barrier model, not for an anti-CD47 construct in
+  a dog. Report 133's resident phagocytic bracket was measured into the resident PNS macrophage pool,
+  not specifically the endoneurium of a nerve trunk — a distinction report 146 had already recorded.
+- **Closing fractions are not probabilities.** 0.9656 and 0.99995 are shares of a swept box under a
+  log-uniform prior chosen for scale-invariance. They are not frequencies of durability, and quoting
+  them as such would be exactly the odds-for-conjunction substitution invariant 7 forbids.
+- **The surviving corner clears the bare bar.** It is refused by `MARGIN_GUARD`, not by the bar. That
+  is the correct behaviour of the guard and it is also the whole of the remaining gap, so anyone
+  reading this route's status should know the refusal rests on a 10% margin over an uncertain bar
+  rather than on a shortfall against a confident one.

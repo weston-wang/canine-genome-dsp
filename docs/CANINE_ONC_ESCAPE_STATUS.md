@@ -4922,3 +4922,60 @@ state the antigen-independent chemo arms should deliver — may well be right. W
 is that this sweep cannot resolve a difference, which bounds any real effect below its resolution
 rather than setting it to zero. Separating the two would need a deterministic evaluation at the
 deciding state, not more draws.
+
+### Report 157 — the required penetration was already on the books, and measurement straddles it
+
+`canine_onc.escape.l6_penetration_threshold` (19 exports, 7 tests). Lymphoma L6.
+**Route unchanged: PARTIAL. Programme verdict unchanged: NOT DURABLE.** No rate assigned.
+
+**An identity three reports missed.** Report 146's "required receptor efficiency at the pessimistic
+corner" (0.299637), report 151's "implied blocked fraction" (0.29964) and report 156's `c/(1+c)` are
+one quantity: `GUARDED_BAR_PER_DAY / 0.3304` — the penetration fraction this compartment requires.
+Report 146 concluded the arm needed a receptor-directed phagocytic rate measured "on this platform's
+footing … in any species", which is true of a *receptor efficiency* and not of the same requirement
+written as a *penetration fraction*, whose determinants are measured. Proved by computation at six
+decimals, the precision report 146 publishes.
+
+Report 147 retired report 146's figure "as misconceived" and was right to — an efficiency ratio
+priced an opsonin-to-CAR substitution against a reference rate measured with no opsonin. That
+retires the **interpretation, not the arithmetic**: the same quotient is the penetration fraction a
+*delivered* agent must achieve, a different arm from the genetically brake-released effector report
+147 concerns. Both statements are current. A fourth module, `l6_brake_not_signal`, kept the figure as
+a hard-coded literal in a returned dict until this report replaced it with the computation; a test
+now fails if any module in the package writes the figure down again.
+
+The value is deliberately **not a literal anywhere in the new module**. The platform's own
+dependent-quantity detector caught the first draft stating it in three docstrings, and the prose was
+rewritten rather than the pinned census loosened.
+
+**Report 155's blocker is reframed, not closed.** Reports 155 and 156 closed on "whether a
+polyamine-modified anti-CD47 Fc fusion still binds canine CD47", treated as an unanswerable binary.
+PMID 11833458: cationization "causes the conversion of superficial carboxyl groups … into extended
+primary amino groups", so loss of binding needs a carboxylate hit *inside the interface* — a
+stoichiometric question. PMID 10537059: cationized anti-tetanus Fab'2 "does not alter … affinity for
+tetanus toxin" and crossed a barrier model "without any modification of affinity". PMID 11833458 also
+records that affinity *can* be compromised. Both directions are stored in
+`CATIONIZATION_AFFINITY_EVIDENCE`. Retention is achievable and demonstrated, not guaranteed.
+
+**Measurement straddles the requirement.** Delivered penetration over the measured polyamine bracket
+is 0.2220–0.6980, containing 0.299637, crossing at **149.82×**.
+`sweep_delivered_penetration()` → **PARAMETER_SENSITIVE 0.7512**, guarded so it raises if the
+threshold ever leaves the bracket rather than running vacuous.
+
+**Corners.** Phagocytic arm alone over two measured brackets: **3 of 4** corners clear, closing
+fraction **0.9656**. Adding the nitrosourea arm the route is already graded against (penetration
+0.2239–0.9896, backbone 0.09–0.27/day): **15 of 16** corners, closing fraction **0.99995**.
+
+**The surviving corner is the finding.** 111× × 0.3304/day × 0.2239 × 0.09/day → **0.093502/day**,
+which is **1.0389× the bare bar and 0.9445× the guarded bar**. It clears the bar and fails the
+margin. `MARGIN_GUARD` exists to refuse a closure resting on a 3.9% margin, so it refuses this one.
+A backbone of 0.11455/day would close it; the sweep floor is 0.09.
+
+**Not closure.** 0.99995 is PARAMETER_SENSITIVE; ROBUSTLY_CLOSED requires unanimity. These fractions
+are shares of a swept log-uniform box, **not probabilities of durability**. What changed is the shape
+of the residue: from "an undeliverable molecule" (reports 111–126), through "an unanswerable binary"
+(155–156), to **one corner of a box of four measured brackets missing a 10% margin by 5.5%**, with
+two named exits that both lie inside measured ranges.
+
+Load-bearing assumption: **that the two arms' rates add**. If a nitrosourea-damaged cell is a worse
+phagocytic target, the sixteen-corner result is withdrawn and the four-corner one stands.
