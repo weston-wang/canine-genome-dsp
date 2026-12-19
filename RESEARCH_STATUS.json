@@ -916,6 +916,29 @@
           "a bound compared against the wrong quantity, which passes this check",
           "a cumulative-fluence tolerance for sonodynamic therapy at a nerve sheath"
         ]
+      },
+      {
+        "id": "CP-120",
+        "report": "reports/145_the_censored_estimator_detector_and_a_missing_domain_guard.md",
+        "module": "canine_onc.escape.estimator_saturation_audit",
+        "claim": "The seventh defect form -- a censored estimator read as if it resolved its whole range -- is closed numerically rather than syntactically: forward-running 111 public single-numeric-argument functions over a 51-point grid flags 7 that vary somewhere and hold a contiguous plateau over at least a quarter of their finite outputs. Defect-class coverage rises from 4 to 5 of 9 (four syntactic, one numerical). Of the 7 flags, 1 is the known defect, 4 are legitimate saturation, 1 is an intentional log(0) clamp outside its swept domain, and 1 is a latent bisection-endpoint risk that does not arise in the domain its module sweeps.",
+        "claim_level": "computationally_predicted",
+        "route": "all lymphoma routes (audit)",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "DERIVED",
+        "load_bearing": false,
+        "validates": "CP-115",
+        "validation": "The scan independently rediscovers report 137's censored estimator without being told about it: implied_marked_fraction plateaus at exactly 0.5 across 94.4% of its probed range, which is the censoring point report 137 derived by bisecting the mixture CDF. Two independent routes, same number.",
+        "closed_route_reaudit": "clean on this form: the nine CLOSED lymphoma routes contain no censored estimator the probe can see. The one censored estimator found is already documented (reports 137, 143) as the reason L6's requirement is undecidable on the available statistic, which is neither closed nor impossible.",
+        "self_finding": "tpot_closure_ceiling_days (l6_sphase_ceiling) had no domain guard and raised 'a compartment arm at or below the bar holds nothing' from l6_combined_arm_audit for every steroid fraction below about 0.56 -- roughly half the nominal input range of a function exported in __all__. Fixed: it validates [0, 1] and re-raises the construction failure naming the trial Tpot and combined rate. In-domain values preserved exactly (0.6 -> 4.5271 d, 0.8 -> 5.2074 d, 1.0 -> 6.1281 d, bracket top 40). The fix is visible in the scan: the function dropped off the flagged list because the probes that produced its plateau at the bracket top are now rejected as out of domain.",
+        "recorded_against_the_author": "Three drafts of the probe, and the first draft of that fix, each acted on a quantity without consulting the bound that governs it -- report 141's error, committed four times inside the detector built to catch it, after report 141's cap omission and report 144's near miss. Kept in THE_PROBE_KEPT_COMMITTING_THE_ERROR_IT_HUNTED and in the claim's provenance note rather than tidied away.",
+        "latent_risk_recorded_not_fixed": "required_compartment_rate returns its bisection bracket top of 3.0/day when nothing in the bracket satisfies the condition, so 'requires 3.0/day' and 'no rate up to 3.0/day suffices' are the same return value. Across its real seeding domain (1e-8 to 1e-4/day) it returns 0.192-0.213/day and never reaches the endpoint, so it is RISK, NOT DRIFT, with a test that fails if a real seeding rate ever reaches it.",
+        "falsifiers": [
+          "a function in this package censored over less than a quarter of its range would pass the detector silently; lowering PLATEAU_FRACTION_THRESHOLD and finding new true positives would show the threshold is set too loosely",
+          "a two-argument censored estimator anywhere in the package would show the arity restriction, not the threshold, is the binding limit",
+          "any of the four LEGITIMATE triage verdicts turning out to be a censoring would falsify a hand judgement the suite does not mechanically check"
+        ]
       }
     ],
     "proposed": [

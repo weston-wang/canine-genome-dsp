@@ -377,7 +377,24 @@ def three_arm_schedule() -> tuple[tuple[float, float, int], ...]:
 
 
 def tpot_closure_ceiling_days(steroid_fraction: float = 1.0) -> float:
-    """Longest Tpot at which the three-arm combination still adds no treatment duration."""
+    """Longest Tpot at which the three-arm combination still adds no treatment duration.
+
+    ``steroid_fraction`` is the share of the prednisolone rate the compartment receives, so it
+    lies in [0, 1]. It is additionally bounded below: the bisection evaluates trial rates of
+    ``ln2 / Tpot + PREDNISOLONE_RATE_PER_DAY * steroid_fraction`` at Tpot up to 40 days, where the
+    first term is negligible, so below roughly ``LYMPHOMA_BAR_PER_DAY / PREDNISOLONE_RATE_PER_DAY``
+    the trial rate falls to or below the bar and ``combined_verdict`` refuses to construct. Report
+    145 found that this surfaced as an opaque ValueError raised from ``l6_combined_arm_audit``
+    rather than as a statement about this function's domain, for every steroid fraction below about
+    0.5. The guard below names the restriction here instead. Inside the admissible domain the
+    answer is 4.5-6.1 days and never reaches the bracket top, so the saturation at 40.0 that
+    report 145's probe reported comes only from inputs above 1.0, which are not fractions at all.
+    """
+    if not 0.0 <= steroid_fraction <= 1.0:
+        raise ValueError(
+            "steroid_fraction is a share of the prednisolone rate and must lie in [0, 1]; "
+            f"got {steroid_fraction}"
+        )
     lo, hi = 0.5, 40.0
     for _ in range(80):
         mid = (lo + hi) / 2.0
@@ -386,9 +403,18 @@ def tpot_closure_ceiling_days(steroid_fraction: float = 1.0) -> float:
             if mid > 0
             else float("inf")
         )
-        if combined_verdict(
-            rate, seeding_rate_per_day=SEEDING_RATE_SWEEP_PER_DAY[1]
-        ).adds_no_duration:
+        try:
+            holds = combined_verdict(
+                rate, seeding_rate_per_day=SEEDING_RATE_SWEEP_PER_DAY[1]
+            ).adds_no_duration
+        except ValueError as exc:
+            raise ValueError(
+                "this Tpot ceiling is undefined for a steroid fraction this low: at a trial Tpot "
+                f"of {mid:.4f} days the combined rate is {rate:.6f}/day, at or below the bar of "
+                f"{LYMPHOMA_BAR_PER_DAY}/day, so the combination holds nothing and there is no "
+                f"ceiling to find. Got steroid_fraction={steroid_fraction}"
+            ) from exc
+        if holds:
             lo = mid
         else:
             hi = mid

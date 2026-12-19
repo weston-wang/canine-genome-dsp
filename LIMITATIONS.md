@@ -3685,3 +3685,37 @@ Limits:
   and the gap recorded; inventing a cumulative tolerance would stipulate a quantity no study
   supplies.
 - **The route did not move.** L6 remains PARTIAL and the lymphoma programme remains NOT DURABLE.
+
+## Report 145 — the censored-estimator detector is numerical, and partial
+
+The seventh defect form (a censored estimator read as if it resolved its whole range) now has a
+detector, but it works by forward-running code rather than parsing it, and that buys specific
+limits:
+
+- **Arity.** It probes only functions taking exactly one numeric positional argument — 111 of them.
+  A censored estimator with two numeric arguments is invisible to it, so the seven flags are a lower
+  bound, not a census.
+- **It flags, it does not triage.** Six of the seven flags are correct code (an integer count, a log
+  requirement flooring at zero, a true asymptote, a coverage cap, and an intentional `log(0)` clamp).
+  Separating a censoring from a legitimate asymptote was done by hand in `triage_table()` and is not
+  mechanically checked. If that judgement is wrong anywhere, nothing in the suite catches it.
+- **Threshold and grid are chosen.** `PLATEAU_FRACTION_THRESHOLD = 0.25` and the 51-point grid are
+  conventions. A function censored across 20% of its range passes silently.
+- **A latent risk left in place.** `required_compartment_rate` returns its bisection bracket top
+  (3.0/day) when nothing in the bracket satisfies the condition, so "requires 3.0/day" and "no rate
+  up to 3.0/day suffices" are the same return value. It is not fixed, because across the seeding
+  domain the module actually sweeps (1e-8 to 1e-4/day) it returns 0.192–0.213/day and never reaches
+  the endpoint. A test fails if that ever changes; until then it is recorded as risk, not drift.
+
+**A missing domain guard was found and fixed.** `tpot_closure_ceiling_days` had no documented domain
+and raised from a different module across roughly half its nominal input range. It now validates
+`[0, 1]` and re-raises naming the trial Tpot and rate. In-domain values are unchanged
+(0.6 → 4.5271 d, 0.8 → 5.2074 d, 1.0 → 6.1281 d).
+
+**Recorded against myself:** three drafts of this detector, and the first draft of that fix, all
+failed the same way — probing or bounding a quantity without consulting the bound that governs it.
+That is report 141's error, committed four times inside the detector built to catch it. It is kept
+in `THE_PROBE_KEPT_COMMITTING_THE_ERROR_IT_HUNTED` and in the claim's provenance note.
+
+Defect-class coverage: **five of nine** forms (four syntactic, one numerical). The eighth form
+(instrument-dependent denominators) still has no detector.

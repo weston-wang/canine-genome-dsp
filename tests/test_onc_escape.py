@@ -19084,3 +19084,145 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     assert len(claim.provenance.stipulated_inputs) == 2
     assert "never correctness" in claim.provenance.stipulated_inputs[0]
     assert "lower bound" in claim.provenance.stipulated_inputs[1]
+
+
+def test_report_145_detector_rediscovers_report_137s_censored_estimator() -> None:
+    """The validation: the numerical probe recovers a defect it was not told about.
+
+    Report 137 found ``implied_marked_fraction`` censored at 0.5 by solving the mixture CDF.
+    The probe finds the same number by running the function. A detector that recovers a known
+    defect without being pointed at it is the only kind worth trusting on fresh findings.
+    """
+    agreement = escape.the_detector_rediscovers_report_137()
+    assert agreement["found"] is True
+    assert agreement["agrees"] is True
+    assert agreement["plateau_value"] == 0.5
+    assert agreement["report_137_derived_censoring_point"] == 0.5
+    # the plateau covers the great majority of the probed range, which is what "censored" means
+    assert agreement["plateau_fraction"] > 0.9
+    # the two routes to the number are different
+    assert "mixture CDF" in str(agreement["report_137_found_it_by"])
+    assert "probe grid" in str(agreement["this_found_it_by"])
+
+
+def test_report_145_every_flagged_function_is_triaged() -> None:
+    """The detector flags; a human triages. Neither set may contain a name the other lacks."""
+    flagged = {finding.name for finding in escape.saturation_scan()}
+    triaged = {entry.name for entry in escape.triage_table()}
+    assert flagged == triaged, (
+        "a flagged function with no triage is an unexamined finding, and a triage entry with no "
+        "flag is a stale claim about code that no longer saturates"
+    )
+    assert len(flagged) == 7
+
+
+def test_report_145_exactly_one_flag_is_a_defect() -> None:
+    """Six of the seven flags are correct code. Saying otherwise would be a false drift claim."""
+    triage = escape.triage_table()
+    defects = [entry for entry in triage if entry.is_a_defect]
+    assert len(defects) == 1
+    assert defects[0].name == "implied_marked_fraction"
+    verdicts = [entry.verdict for entry in triage]
+    assert verdicts.count("LEGITIMATE") == 4
+    assert verdicts.count("INTENTIONAL CLAMP") == 1
+    assert verdicts.count("LATENT RISK") == 1
+    for entry in triage:
+        assert entry.because, "a triage verdict without a reason is an assertion, not a finding"
+
+
+def test_report_145_the_domain_guard_fix_is_visible_in_the_scan() -> None:
+    """``tpot_closure_ceiling_days`` dropped off the flagged list because the guard works."""
+    fix = escape.report_145_fixed_a_missing_domain_guard()
+    assert fix["still_flagged_by_the_scan"] is False
+    assert fix["approaches_the_bracket_top_in_domain"] is False
+    low, high = fix["in_domain_range_days"]
+    assert low < high < fix["bracket_top"]
+    assert "tpot_closure_ceiling_days" not in {f.name for f in escape.saturation_scan()}
+
+
+def test_report_145_the_guarded_function_rejects_what_it_cannot_answer() -> None:
+    """The guard is a real domain check, not a docstring: out-of-domain inputs raise."""
+    # in domain: the previously verified values are preserved exactly
+    assert round(escape.tpot_closure_ceiling_days(0.6), 4) == 4.5271
+    assert round(escape.tpot_closure_ceiling_days(0.8), 4) == 5.2074
+    assert round(escape.tpot_closure_ceiling_days(1.0), 4) == 6.1281
+    # below the domain: the combination holds nothing, and the error says so with the numbers
+    with pytest.raises(ValueError, match="undefined for a steroid fraction this low"):
+        escape.tpot_closure_ceiling_days(0.4)
+    # outside [0, 1] at all
+    with pytest.raises(ValueError):
+        escape.tpot_closure_ceiling_days(1.5)
+
+
+def test_report_145_the_latent_risk_is_recorded_as_risk_not_drift() -> None:
+    """``required_compartment_rate`` returns a bracket endpoint on failure but never in domain."""
+    risk = escape.the_latent_bisection_endpoint_risk()
+    assert risk["verdict"] == "RISK, NOT DRIFT"
+    assert risk["touches_the_endpoint_in_domain"] is False
+    lo_seed, hi_seed = risk["real_seeding_domain"]
+    bracket_top = risk["bracket"][1]
+    for seeding in (lo_seed, 1e-6, hi_seed):
+        rate = escape.required_compartment_rate(seeding)
+        assert rate < bracket_top, (
+            "if a real seeding rate ever returned the bracket top, this would be active drift "
+            "and would have to be fixed rather than recorded"
+        )
+    reported_lo, reported_hi = risk["returns_across_that_domain"]
+    assert reported_lo <= escape.required_compartment_rate(lo_seed) <= reported_hi * 1.0001
+
+
+def test_report_145_the_probe_grid_spans_the_unit_interval_and_six_decades() -> None:
+    """The grid's width is what makes a domain mismatch distinguishable from a censoring."""
+    grid = escape.probe_grid()
+    assert len(grid) == escape.PROBE_GRID_SIZE
+    assert list(grid) == sorted(grid)
+    assert min(grid) == pytest.approx(1e-3)
+    assert max(grid) == pytest.approx(1e6)
+    # the unit interval is sampled finely, because most fractions in this package live there
+    in_unit = [point for point in grid if 0.0 < point <= 1.0]
+    assert len(in_unit) >= 24
+
+
+def test_report_145_a_constant_function_is_not_reported_as_censored() -> None:
+    """Flat everywhere is a domain mismatch; the detector requires variation before a plateau."""
+    source = inspect.getsource(escape.saturation_scan)
+    assert "max(outputs) - min(outputs)" in source
+    assert "constant everywhere" in source
+    # and every reported plateau is strictly narrower than the whole probed range
+    for finding in escape.saturation_scan():
+        assert finding.plateau_fraction < 1.0
+        assert finding.plateau_fraction >= escape.PLATEAU_FRACTION_THRESHOLD
+
+
+def test_report_145_records_that_the_probe_repeated_the_error_it_hunted() -> None:
+    """Report 141's error, committed four times inside the detector built to catch it."""
+    note = escape.THE_PROBE_KEPT_COMMITTING_THE_ERROR_IT_HUNTED
+    assert "outside the domain" in note
+    assert "141" in note
+    assert "four times" in note
+    # and it is carried into the graded claim, not left only in a docstring
+    claim = escape.estimator_saturation_claim()
+    assert claim.provenance.note == note
+    assert claim.load_bearing is False, "an estimator audit grades code, not biology"
+    assert claim.provenance.grade is Grade.DERIVED
+
+
+def test_report_145_coverage_rises_to_five_of_nine_and_no_route_moves() -> None:
+    """The seventh form is now covered numerically. L6 does not move."""
+    coverage = escape.coverage_after_the_saturation_detector()
+    assert coverage["forms_enumerated"] == 9
+    assert coverage["forms_covered"] == 5
+    assert coverage["still_on_review"] == 4
+    assert coverage["forms_covered"] + coverage["still_on_review"] == coverage["forms_enumerated"]
+    decision = escape.decide_estimator_saturation()
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["validation"] is True
+    # the earlier syntactic detector covered four; this one adds the fifth numerically, and
+    # the two counts must agree rather than each claiming the whole class
+    syntactic = escape.coverage_after_this_detector()
+    assert syntactic["forms_covered_syntactically"] == 4
+    assert syntactic["still_on_review"] == 5
+    assert coverage["forms_covered_syntactically"] == 4
+    assert coverage["forms_covered_numerically"] == 1
+    assert syntactic["still_on_review"] - coverage["still_on_review"] == 1

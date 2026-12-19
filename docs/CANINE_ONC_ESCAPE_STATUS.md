@@ -4371,3 +4371,39 @@ published a false drift claim and changed a correct constant — the same shape 
 appears once, at its definition. Not a wrong number — the apoptotic indices were measured at that
 fluence — but it bounds a *single* exposure, and no cumulative-fluence check exists anywhere, which
 became live when reports 141 and 143 made repetition central. Left in place, gap recorded.
+
+## Report 145 — numerical detector for censored estimators (`estimator_saturation_audit`)
+
+`src/canine_onc/escape/estimator_saturation_audit.py` closes the seventh defect form by running the
+package's own estimators rather than parsing them. 111 public single-numeric-argument functions are
+probed over a 51-point grid; 7 hold a contiguous plateau over at least a quarter of their finite
+outputs while varying somewhere.
+
+**Validation.** The scan independently rediscovers report 137's censored estimator:
+`implied_marked_fraction` plateaus at exactly **0.5** across **94.4%** of its probed range, which is
+the censoring point report 137 derived by bisecting the mixture CDF. Two routes, same number;
+asserted in the suite.
+
+**Triage (by hand, not by the detector).** 1 known defect (the validation above); 4 legitimate
+saturations (`max_sensitive_count` — an integer count; `required_depth_logs` — floors at zero below
+one fold; `largest_interval_that_shrinks` — a true asymptote, report 141; `coverage_required_for_logs`
+— a coverage cap); 1 intentional `log(0)` clamp outside its swept domain
+(`implied_rate_from_apoptotic_index`, binding only below ~42.5 cells/field against a swept 150–1500);
+1 **latent risk** (`required_compartment_rate` returns its bracket top of 3.0/day on failure, but
+returns 0.192–0.213/day across its real seeding domain of 1e-8 to 1e-4 and never reaches the
+endpoint — recorded as RISK, NOT DRIFT, with a test that fails if it ever does).
+
+**One active defect found and fixed.** `tpot_closure_ceiling_days` (`l6_sphase_ceiling`) had no
+domain guard and raised `a compartment arm at or below the bar holds nothing` from
+`l6_combined_arm_audit` for every steroid fraction below ~0.56. It now validates `[0, 1]` and
+re-raises naming the trial Tpot and combined rate. In-domain values preserved exactly: 0.6 → 4.5271 d,
+0.8 → 5.2074 d, 1.0 → 6.1281 d, against a bracket top of 40. **The fix is visible in the scan** — the
+function dropped off the flagged list because the out-of-domain probes now raise.
+
+**Recorded against the author.** Three drafts of the probe, and the first draft of that fix, each
+acted on a quantity without consulting the bound that governs it — report 141's error, four times,
+inside the detector built to catch it. Kept in `THE_PROBE_KEPT_COMMITTING_THE_ERROR_IT_HUNTED`.
+
+**Defect-class coverage: 4 → 5 of 9** (four syntactic, one numerical). Blind to estimators with more
+than one numeric argument and to plateaus narrower than a quarter of the grid. **No route moves; L6
+remains PARTIAL; the programme verdict stays NOT DURABLE.**
