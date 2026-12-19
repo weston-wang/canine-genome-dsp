@@ -3162,3 +3162,35 @@ from depth as a shell volume fraction moves the binding threshold from `psi >= 0
   folded into `psi`.
 - **The defect was checked for propagation and does not propagate**: the only reach-gate-times-
   coverage conjunction in the package is report 128's own decider.
+
+## Report 130 — report 129 retracted (L6, lymphoma)
+
+`canine_onc.escape.l6_conjunction_rule_restored` **retracts report 129**. Report 129 claimed
+report 128 had double-counted penetration depth and relaxed the binding threshold from
+`psi >= 0.9656` to `psi >= 0.1086`. That claim rested on averaging a *spatial* reach fraction
+into the kill rate, which report 120's conjunction rule forbids -- and which report 125 had
+already used to refuse an arm whose reach of 0.3333 "refuses closure at any kill rate".
+
+- **Report 128 was not double-counting.** Its reach gate IS the conjunction rule; its coverage
+  fraction was *temporal* ("each target cuff spends some fraction of its time perfused"), and a
+  temporal exposure legitimately averages into a rate for a cuff that is reachable. Report 129
+  conflated the two readings.
+- **The retraction strengthens the refusal.** With full spatial reach required, report 129's own
+  Murray's-law resolution gives affordable branching of 0.152 generations (calibre-scaled
+  annulus) and 0.076 (constant gap): the agent cannot pass one bifurcation. The sweep returns
+  ROBUSTLY_OPEN at 0/2002 under both exponents, where 128 and 129 were PARAMETER_SENSITIVE.
+- **Report 126's corollary was never broken.** Continuity gives convection a penetration front,
+  and a process with a front is a geometry. The corollary ("only an arm whose reach is not a
+  geometry") stands, and the perivascular arm is refused by it.
+- **The retraction does not depend on report 129's apparatus.** The shell geometry, the tissue
+  radius and the uniform cuff-density premise all become moot once full reach is the requirement.
+- **Murray's law is still extended from luminal flow to the perivascular annulus** on an
+  unmeasured area exponent; both bounding cases refuse the arm, which is why this refusal is
+  robust where report 129's was sensitive.
+- **The rule would not bind a non-viable sub-population.** If perivascular cuffs beyond the front
+  were shown unable to re-seed, the conjunction would not apply to them. Nothing in the canine
+  record suggests that.
+- **Nothing was deleted.** Report 129's module, report and ledger entry remain; CP-104 is marked
+  `retracted` with a pointer to report 130. A platform that deletes its errors cannot be audited
+  for them.
+- **No route status changed** across reports 128-130. L6 was PARTIAL throughout.

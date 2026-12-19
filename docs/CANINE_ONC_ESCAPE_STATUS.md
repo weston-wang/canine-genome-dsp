@@ -3823,3 +3823,48 @@ its threshold stands in the record as what the double-counted model gave.
 **Inventory.** No numbers ported from another branch. One source retrieved this session (PMID
 31467332), cited only as the reason to sweep rather than state the radius. All other quantities
 are the platform's own.
+
+## Report 130 — retraction of report 129 (L6, lymphoma): ROBUSTLY_OPEN, route unchanged
+
+**Module:** `canine_onc.escape.l6_conjunction_rule_restored` (14 exports)
+**Retracts:** report 129 / CP-104
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+Report 129 claimed report 128 double-counted penetration depth and relaxed the binding threshold
+8.9-fold. The claim is withdrawn: it averaged a **spatial** reach fraction into the kill rate,
+which report 120's conjunction rule forbids ("the least accessible sub-population sets the
+requirement") and which report 125 had already applied to refuse an arm whose reach of 0.3333
+"refuses closure at any kill rate".
+
+**Report 128 vindicated.** Its two conditions are two quantities, not one twice: the reach gate
+is the conjunction rule, and its coverage fraction is *temporal* -- "each target cuff spends some
+fraction of its time perfused" -- which legitimately averages for a reachable cuff. Temporal
+decorrelation does not move the penetration front.
+
+**Consequence: a stronger refusal.** Full spatial reach reinstates `psi >= 0.9656`, and report
+129's own Murray's-law resolution then refuses the arm outright:
+
+| PVS area scaling | velocity/generation | affordable generations |
+|---|---|---|
+| ~ d**2 (calibre-scaled annulus) | x0.7937 | **0.152** |
+| ~ d**1 (constant gap) | x0.6300 | **0.076** |
+
+The agent cannot pass one bifurcation. Sweep over generation count: **ROBUSTLY_OPEN 0/2002**
+under both exponents -- the verdict class of reports 125 and 126, not the parameter sensitivity
+of 128 and 129. Report 129 over-credited the arm 8.9-fold in psi, 9.5 generations too many.
+
+**Report 126's corollary was never broken.** It asked for "an arm whose reach is not a geometry
+-- one carried to every cell by a process without a boundary". Continuity gives convection a
+front, and a process with a front is a geometry. The corollary stands; the perivascular arm is
+refused by it like the fifteen before it.
+
+**Three iterations on one arm:** 128 priced it (PARAMETER_SENSITIVE), 129 mis-corrected it
+(PARAMETER_SENSITIVE, looser threshold), 130 restored the rule (ROBUSTLY_OPEN). The verdict never
+moved off OPEN; only the third reading refuses it for the right reason.
+
+**Nothing deleted.** Report 129's module, report and ledger entry remain in the tree; CP-104 is
+marked retracted with a pointer to report 130.
+
+**Inventory.** No new measurement. Derived from report 120's rule, report 125's application of
+it, report 126's corollary, report 128's measured inputs and report 129's Murray's-law resolution.

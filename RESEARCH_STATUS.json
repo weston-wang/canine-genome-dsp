@@ -600,7 +600,24 @@
         "load_bearing": false,
         "negative_result": true,
         "route_status_change": "none -- L6 remains PARTIAL, lymphoma conjunction remains NOT DURABLE",
-        "falsified_by": "a canine count of arterial generations from pial surface to perivascular lymphoma cuffs exceeding the affordable bracket, or a measured perivascular annulus area exponent at the constant-gap end, either of which would make the arm robustly open; or evidence that perivascular lymphoma seeds deep structures preferentially, which would invalidate the uniform-cuff-density premise of the shell model"
+        "falsified_by": "a canine count of arterial generations from pial surface to perivascular lymphoma cuffs exceeding the affordable bracket, or a measured perivascular annulus area exponent at the constant-gap end, either of which would make the arm robustly open; or evidence that perivascular lymphoma seeds deep structures preferentially, which would invalidate the uniform-cuff-density premise of the shell model",
+        "retracted": true,
+        "retracted_by_report": 130,
+        "retraction_reason": "averaged a spatial reach fraction into the kill rate, which report 120's conjunction rule forbids and report 125 had already refused an arm for needing. Report 128's reach gate was not a double count: it was the conjunction rule, and report 128's coverage fraction was temporal, not spatial. Kept in the ledger rather than deleted."
+      },
+      {
+        "id": "CP-105",
+        "report": 130,
+        "module": "canine_onc.escape.l6_conjunction_rule_restored",
+        "claim": "Report 129 is retracted. Its central claim -- that report 128 double-counted penetration depth, and that the binding threshold is psi >= 0.1086 rather than psi >= 0.9656 -- rested on averaging a spatial reach fraction into the kill rate, which report 120's conjunction rule forbids and which report 125 had already used to refuse an arm whose reach of 0.3333 'refuses closure at any kill rate'. Report 128's two conditions were two quantities, not one twice: the reach gate IS the conjunction rule, and its coverage fraction was temporal, which legitimately averages for a reachable cuff. Restoring the rule reinstates full spatial reach, and report 129's own Murray's-law resolution then refuses the arm outright -- affordable branching is 0.152 generations for a calibre-scaled perivascular annulus and 0.076 for a constant gap, so the agent cannot pass even one bifurcation. The sweep returns ROBUSTLY_OPEN at 0/2002 under both exponents, the verdict class of reports 125 and 126. Report 126's corollary is therefore unbroken: continuity gives convection a penetration front, and a process with a front is a geometry.",
+        "method": "application of the platform's own established composition rule; Murray's law with both bounding perivascular-annulus area exponents; single-parameter sweep over the generation count with endpoint inclusion",
+        "evidence": "report 120's conjunction rule as stated in l6_site_resolution and applied in report 125; report 126's corollary in l6_spatial_coverage_ceiling; report 128's measured inputs (PMID 36989300 murine pial PVS velocities, canine CSF residence, PMID 23651736 canine CD163+ perivascular effector, CD47/SIRPalpha arm rate); report 129's Murray's-law resolution. No new measurement is introduced.",
+        "grade": "DERIVED",
+        "load_bearing": false,
+        "negative_result": true,
+        "retracts": "CP-104",
+        "route_status_change": "none -- L6 was PARTIAL and remains PARTIAL, conjunction NOT DURABLE",
+        "falsified_by": "evidence that perivascular cuffs beyond the penetration front are non-viable and cannot re-seed, which would exempt them from the conjunction rule; or a measured perivascular flow regime in which bulk velocity does not decay with branching, which would remove the front and restore report 128's reading"
       }
     ],
     "proposed": [

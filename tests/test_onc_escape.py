@@ -16635,3 +16635,99 @@ def test_report_129_refusal_sentence_cannot_be_read_as_closure() -> None:
     assert "does not close" in s
     assert "remains PARTIAL" in s
     assert "NOT DURABLE" in s
+
+
+# ---------------------------------------------------------------------------
+# Report 130: report 129 retracted; the conjunction rule restored
+# ---------------------------------------------------------------------------
+
+
+def test_report_130_the_two_readings_of_coverage_are_distinguished() -> None:
+    d = escape.the_two_readings_of_coverage()
+    assert d["report_128_meant"] == "temporal"
+    assert "averaged it anyway" in d["report_129_treated_it_as"]
+    assert "does not move the penetration front" in d["why_the_distinction_is_not_pedantic"]
+    assert "least accessible" in d["the_rule_that_settles_it"]
+
+
+def test_report_130_affordable_generations_is_under_one() -> None:
+    """The agent cannot pass even one arterial bifurcation under the rule."""
+    d2 = escape.affordable_generations_under_the_rule(2.0)
+    d1 = escape.affordable_generations_under_the_rule(1.0)
+    assert d2 == pytest.approx(0.152, abs=0.005)
+    assert d1 == pytest.approx(0.076, abs=0.005)
+    assert d2 < 1.0
+    assert d1 < 1.0
+
+
+def test_report_130_convection_has_a_front_so_report_126_stands() -> None:
+    g = escape.convection_has_a_front_so_it_is_a_geometry()
+    assert g["cannot_pass_one_bifurcation"] is True
+    assert g["corollary_stands"] is True
+    assert "without a boundary" in g["report_126_asked_for"]
+    assert "process with a front is a geometry" in g["why_it_is_not"]
+    assert len(g["affordable_generations"]) == 2
+
+
+def test_report_130_sweep_is_robustly_open_not_parameter_sensitive() -> None:
+    """The headline: the refusal is now robust, matching reports 125 and 126."""
+    for exponent in (2.0, 1.0):
+        r = escape.sweep_generations_under_the_rule(exponent)
+        assert r.verdict.name == "ROBUSTLY_OPEN"
+        assert r.n_closed == 0
+    # reports 128 and 129 were both merely parameter-sensitive
+    assert escape.sweep_penetrating_discount().verdict.name == "PARAMETER_SENSITIVE"
+    assert escape.sweep_generation_count().verdict.name == "PARAMETER_SENSITIVE"
+
+
+def test_report_130_retraction_record_is_explicit_and_keeps_the_evidence() -> None:
+    r = escape.retraction_record()
+    assert r["retracted_report"] == 129
+    assert r["retracted_claim_id"] == "CP-104"
+    assert r["over_credit_fold"] == pytest.approx(8.9, abs=0.1)
+    assert r["over_credit_generations"] == pytest.approx(9.5, abs=0.1)
+    assert r["module_and_report_remain_in_tree"] is True
+    assert "cannot be audited" in r["deleted_nothing"]
+    assert "three" in r["three_iterations_on_one_arm"].lower() or "128" in r["three_iterations_on_one_arm"]
+
+
+def test_report_130_report_128_is_vindicated_not_merely_superseded() -> None:
+    assert "two quantities" in escape.REPORT_128_WAS_NOT_DOUBLE_COUNTING
+    assert "temporal" in escape.REPORT_128_WAS_NOT_DOUBLE_COUNTING.lower()
+    assert "withdrawn" in escape.REPORT_129_IS_RETRACTED
+    assert "retracted rather than deleted" in escape.REPORT_129_IS_RETRACTED
+
+
+def test_report_130_measured_inputs_survive_the_retraction() -> None:
+    s = escape.WHAT_SURVIVES_FROM_128_AND_129
+    assert "Every measured input survives" in s
+    assert "Murray" in s
+    assert "does not survive is report 129's averaging" in s
+
+
+def test_report_130_decision_is_robustly_open_route_unchanged() -> None:
+    d = escape.decide_under_the_conjunction_rule()
+    assert d["route"] == "L6"
+    assert d["status"] == "OPEN"
+    assert d["verdict"] == "ROBUSTLY_OPEN"
+    assert d["cannot_pass_one_bifurcation"] is True
+    assert d["verdict_class_matches_reports_125_and_126"] is True
+    assert d["route_status_change"].startswith("none")
+    assert "front" in d["what_would_close_it"]
+
+
+def test_report_130_claim_is_derived_and_introduces_no_measurement() -> None:
+    c = escape.conjunction_claim()
+    assert c.provenance.grade is escape.Grade.DERIVED
+    assert c.load_bearing is False
+    assert c.is_open is False
+    assert "No new measurement is introduced" in c.provenance.source
+    assert "retraction of the platform's own" in c.provenance.note
+
+
+def test_report_130_refusal_sentence_cannot_be_read_as_progress() -> None:
+    s = escape.the_arm_is_robustly_open()
+    assert "retracted" in s
+    assert "ROBUSTLY_OPEN" in s
+    assert "remains PARTIAL" in s
+    assert "NOT DURABLE" in s
