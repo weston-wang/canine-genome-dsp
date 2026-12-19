@@ -3868,3 +3868,50 @@ marked retracted with a pointer to report 130.
 
 **Inventory.** No new measurement. Derived from report 120's rule, report 125's application of
 it, report 126's corollary, report 128's measured inputs and report 129's Murray's-law resolution.
+
+## Report 131 — effector-modifying term (L6, lymphoma): new machinery, route unchanged
+
+**Module:** `canine_onc.escape.effector_modifier_term` (24 exports)
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+`cd47_phagocytic_arm` recorded that "the program model cannot express effector-modifying therapy
+of any kind... Every such agent is currently invisible to the simulator." Report 130 narrowed L6
+to exactly that class: with convection shown to have a penetration front, the only arms left are
+those needing no transport to the target -- a resident effector acted on by an agent that reaches
+the effector. This module supplies the missing term.
+
+**Form.** `k_modified = k_base * M`, multiplicative because the agent kills nothing. `k_base` is
+imported from report 122; `M` is measured.
+
+**M, from canine data.** PMID 34438760 (25 dogs, nodal lymphoma, 5 markers, 10 HPF/sample,
+Poisson GLMs; all 11 B-cell cases DLBCL). Published post-hoc estimates are on the log link, so
+within B-cell disease high vs low grade: CD163+ (M2) exp(+0.557) = 1.745x more, iNOS+ (M1)
+exp(-0.383) = 0.682x. M1:M2 ratio in high-grade DLBCL is 0.391 of low-grade, so restoring the
+low-grade profile multiplies it by **2.560x** -- the span the disease itself exhibits, not an
+assumed drug effect. Spearman CD204 vs iNOS = -0.449 (p<0.05), the matrix's only negative
+correlation, supports polarisation being a shift rather than independent growth.
+
+**Agent.** Liposomal MP-LPS (PMID 37223101): detoxified TLR4 agonist, 200-fold reduced cytokine
+induction, 10-fold lower pyrogenicity, in vitro M2-to-M1 reversal, enhancement of anti-CD20
+activity in murine xenograft (the platform's own L9-closing arm), and phase 1 tolerance in
+HEALTHY dogs to 10 ug/kg.
+
+**Result.** Base bracket 0.0275-0.3492/day x 2.560 = 0.0705-0.894/day against the 0.0990 bar:
+clears at the top, short at the floor, which needs 3.596x. Sweep over M (1-25x):
+**PARAMETER_SENSITIVE 1222/2002**.
+
+**What is different.** First L6 arm with **no penetration front** -- uptake of a blood-borne
+particle at the vessel wall is not transport along a conduit, so report 126's corollary does not
+refuse it structurally. The effector is resident at every cuff and canine-measured, so report
+120's conjunction rule has no unreached sub-population to point at, provided uptake holds. The
+binding unknown is whether a systemic liposome reaches a perivascular macrophage: unmeasured in
+any species, mechanistically plausible, not priced.
+
+**Deliverable regardless of verdict.** Repolarisation, effector-directed checkpoint relief and
+cytokine support are now expressible and priceable. The combination census that ran before this
+term existed could not see them and can now be re-run against them -- separate work this module
+makes possible rather than performs.
+
+**Inventory.** No numbers ported from another branch. Sources retrieved this session: PMID
+34438760, 37223101. Base rate and bracket imported from report 122.

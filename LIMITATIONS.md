@@ -3194,3 +3194,31 @@ already used to refuse an arm whose reach of 0.3333 "refuses closure at any kill
   `retracted` with a pointer to report 130. A platform that deletes its errors cannot be audited
   for them.
 - **No route status changed** across reports 128-130. L6 was PARTIAL throughout.
+
+## Report 131 — the effector-modifying term (L6, lymphoma)
+
+`canine_onc.escape.effector_modifier_term` supplies the multiplicative term the program
+simulator lacked (`k_modified = k_base * M`), closing a gap `cd47_phagocytic_arm` had recorded
+and left open: effector-modifying therapy of any kind was invisible to the simulator.
+
+- **`M` is a count ratio, not a throughput ratio.** It is derived from CD163+ and iNOS+ cell
+  counts by marker (PMID 34438760), and treating that as a phagocytic-competence ratio assumes a
+  constant per-cell rate within each polarisation state. Unmeasured.
+- **The multiplier is bounded by the disease's own between-grade span (2.560x)** and is reported
+  as a bound, not as a drug effect. An agent could in principle exceed it; this is not assumed.
+- **A source inconsistency is recorded, not resolved.** PMID 34438760's Table 2 prints the CD204
+  interaction row with estimate -0.434 and Z value +11.439, signs that disagree. Only CD163 and
+  iNOS rows are used.
+- **The cohort is nodal, not CNS**: 25 dogs, retrospective, untreated, skewed to low grade
+  (18/25) and T-cell (14/25) against breed-level expectation, as its authors state. Transfer to
+  the perivascular CNS compartment is declared on the claim.
+- **MP-LPS canine evidence is tolerance in HEALTHY dogs** to 10 ug/kg. No canine lymphoma
+  efficacy exists and none is assumed; the anti-CD20 enhancement is murine xenograft.
+- **The binding unknown is unmeasured in every species**: whether a circulating ~100 nm liposome
+  is sampled by a perivascular macrophage behind the blood-brain barrier. It is mechanistically
+  plausible but not priced, and the arm is not credited for it.
+- **Composing several modifiers is not modelled.** Nothing here licenses stacking them, and the
+  census this term makes possible has not been re-run.
+- **The arm does not close L6.** The measured multiplier clears the guarded bar at the top of
+  report 122's resident phagocytic bracket and falls short at its floor, which needs 3.596x.
+  PARAMETER_SENSITIVE in the phagocytic cycle time.

@@ -618,6 +618,19 @@
         "retracts": "CP-104",
         "route_status_change": "none -- L6 was PARTIAL and remains PARTIAL, conjunction NOT DURABLE",
         "falsified_by": "evidence that perivascular cuffs beyond the penetration front are non-viable and cannot re-seed, which would exempt them from the conjunction rule; or a measured perivascular flow regime in which bulk velocity does not decay with branching, which would remove the front and restore report 128's reading"
+      },
+      {
+        "id": "CP-106",
+        "report": 131,
+        "module": "canine_onc.escape.effector_modifier_term",
+        "claim": "The program simulator could not express effector-modifying therapy of any kind -- a gap cd47_phagocytic_arm recorded and left open, and which report 130 showed contains the only arms L6 has left once convection is shown to have a penetration front. The missing form is multiplicative, k_modified = k_base * M, because such an agent kills nothing. For canine macrophage repolarisation M is measurable from published Poisson GLM log-link estimates in 25 dogs with nodal lymphoma (11 B-cell cases, all DLBCL): high-grade vs low-grade B-cell disease gives CD163+ M2 exp(+0.557) = 1.745x and iNOS+ M1 exp(-0.383) = 0.682x, so restoring the low-grade profile multiplies the M1:M2 ratio by 2.560x -- the span the disease itself exhibits, not an assumed drug effect. Applied to report 122's resident phagocytic bracket (0.0275-0.3492/day) this gives 0.0705-0.894/day against the 0.0990 guarded bar: clears at the top, short at the floor, which needs 3.596x. Sweep over M across 1-25x returns PARAMETER_SENSITIVE 1222/2002. The arm is the first L6 candidate with no penetration front -- uptake of a blood-borne particle at the vessel wall is not transport along a conduit -- but its binding unknown, whether a systemic liposome is sampled by a perivascular macrophage, is unmeasured in every species.",
+        "method": "multiplicative effector-modifier term composed on an imported arm rate; multiplier derived by exponentiating published GLM log-link coefficients; single-parameter sweep over the multiplier with endpoint inclusion",
+        "evidence": "PMID 34438760 (Vazquez et al., Animals 11(8), 2021: 25 dogs, canine nodal lymphoma, five macrophage markers by IHC, 10 HPF/sample, Poisson GLMs, all 11 B-cell cases DLBCL; Spearman CD204 vs iNOS -0.449 at p<0.05, the only negative correlation in its matrix); PMID 37223101 (Chettab et al., Front Immunol 14, 2023: liposomal MP-LPS, 200-fold reduced proinflammatory cytokine induction, 10-fold lower pyrogenicity, in vitro M2-to-M1 reversal, enhancement of anti-CD20 activity in murine xenograft, phase 1 tolerance in HEALTHY dogs to 10 ug/kg); report 122's resident phagocytic bracket and CD47/SIRPalpha arm rate, imported not restated",
+        "grade": "TRANSFERRED",
+        "load_bearing": false,
+        "negative_result": true,
+        "route_status_change": "none -- L6 remains PARTIAL, lymphoma conjunction remains NOT DURABLE",
+        "falsified_by": "a measured phagocytic cycle time for a canine perivascular macrophage at the slow end of report 122's bracket, which would put the arm below the bar at the measured multiplier; or evidence that a systemic liposome is NOT taken up by perivascular macrophages, which would restore a transport limitation and bring report 126's corollary back to bear; or a measured per-cell phagocytic throughput that differs between polarisation states, which would invalidate using a count ratio as a competence ratio"
       }
     ],
     "proposed": [

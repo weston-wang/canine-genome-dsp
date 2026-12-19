@@ -16731,3 +16731,116 @@ def test_report_130_refusal_sentence_cannot_be_read_as_progress() -> None:
     assert "ROBUSTLY_OPEN" in s
     assert "remains PARTIAL" in s
     assert "NOT DURABLE" in s
+
+
+# ---------------------------------------------------------------------------
+# Report 131: the effector-modifying term
+# ---------------------------------------------------------------------------
+
+
+def test_report_131_fills_the_simulators_self_identified_gap() -> None:
+    d = escape.the_class_is_now_visible_to_the_simulator()
+    assert "invisible to the simulator" in d["gap"]
+    assert d["form_supplied"].startswith("k_modified = k_base * M")
+    assert len(d["classes_now_expressible"]) == 3
+    assert d["route_status_change"] == "none"
+
+
+def test_report_131_multiplier_is_derived_from_published_log_estimates() -> None:
+    """M is exp() of the paper's own GLM log-link coefficients, not an invented number."""
+    m = escape.measured_repolarisation_multiplier()
+    assert m["m2_fold_high_over_low"] == pytest.approx(math.exp(0.557), abs=1e-6)
+    assert m["m1_fold_high_over_low"] == pytest.approx(math.exp(-0.383), abs=1e-6)
+    assert m["multiplier"] == pytest.approx(2.560, abs=0.005)
+    assert m["dogs"] == 25
+    assert m["b_cell_dogs_all_dlbcl"] == 11
+    assert "CD204" in m["marker_not_used"]
+
+
+def test_report_131_records_the_source_table_sign_discrepancy() -> None:
+    """Invariant 1 discipline: a source inconsistency is recorded, not silently resolved."""
+    assert "-0.434" in escape.CD204_TABLE_SIGN_DISCREPANCY
+    assert "+11.439" in escape.CD204_TABLE_SIGN_DISCREPANCY
+    assert "rather than depending on it" in escape.CD204_TABLE_SIGN_DISCREPANCY
+
+
+def test_report_131_polarisation_is_a_shift_in_canine_data() -> None:
+    d = escape.repolarisation_is_a_shift_not_independent_growth()
+    assert d["spearman_cd204_vs_inos"] == pytest.approx(-0.449)
+    assert d["only_negative_correlation_in_the_matrix"] is True
+    assert all(v > 0 for v in d["positive_correlations_for_contrast"].values())
+
+
+def test_report_131_modifier_validates_and_multiplies() -> None:
+    agent = escape.liposomal_mp_lps()
+    assert agent.kills_nothing is True
+    assert agent.applied_to(0.1) == pytest.approx(0.1 * agent.multiplier)
+    with pytest.raises(ValueError):
+        agent.applied_to(0.0)
+    for bad in (
+        {"name": "", "mechanism": "m", "multiplier": 2.0, "multiplier_basis": "b", "canine_evidence": "e"},
+        {"name": "n", "mechanism": "", "multiplier": 2.0, "multiplier_basis": "b", "canine_evidence": "e"},
+        {"name": "n", "mechanism": "m", "multiplier": 0.5, "multiplier_basis": "b", "canine_evidence": "e"},
+        {"name": "n", "mechanism": "m", "multiplier": 2.0, "multiplier_basis": " ", "canine_evidence": "e"},
+    ):
+        with pytest.raises(ValueError):
+            escape.EffectorModifier(**bad)
+
+
+def test_report_131_rate_helpers_validate() -> None:
+    assert escape.modified_rate(0.1, 2.0) == pytest.approx(0.2)
+    assert escape.multiplier_required_to_clear(0.0275) == pytest.approx(3.596, abs=0.005)
+    with pytest.raises(ValueError):
+        escape.modified_rate(0.0, 2.0)
+    with pytest.raises(ValueError):
+        escape.modified_rate(0.1, 0.5)
+    with pytest.raises(ValueError):
+        escape.multiplier_required_to_clear(0.0)
+
+
+def test_report_131_clears_the_top_but_not_the_floor() -> None:
+    d = escape.decide_repolarisation_arm()
+    assert d["clears_at_bracket_top"] is True
+    assert d["clears_at_bracket_floor"] is False
+    assert d["measured_span_is_sufficient_at_floor"] is False
+    assert d["multiplier_required_at_floor"] > d["measured_multiplier"]
+
+
+def test_report_131_binding_unknown_has_no_front() -> None:
+    """The one structural advantage: uptake at the wall is not transport along a conduit."""
+    s = escape.THE_BINDING_UNKNOWN_IS_PERIVASCULAR_UPTAKE_NOT_A_FRONT
+    assert "no penetration front" in s
+    assert "plausible is not priced" in s
+    assert "DIFFERENT unknown from report 128's psi" in s
+
+
+def test_report_131_canine_evidence_is_tolerance_not_efficacy() -> None:
+    agent = escape.liposomal_mp_lps()
+    assert "HEALTHY dogs" in agent.canine_evidence
+    assert "none is assumed" in agent.canine_evidence
+    assert escape.MP_LPS_DOG_TOLERANCE_UG_PER_KG == 10.0
+
+
+def test_report_131_sweep_is_parameter_sensitive_and_decision_is_open() -> None:
+    r = escape.sweep_modifier_multiplier()
+    assert r.verdict.name == "PARAMETER_SENSITIVE"
+    d = escape.decide_repolarisation_arm()
+    assert d["route"] == "L6"
+    assert d["status"] == "OPEN"
+    assert "no penetration front" in d["what_is_different_about_this_arm"]
+
+
+def test_report_131_claim_declares_transfer_and_is_not_load_bearing() -> None:
+    c = escape.modifier_claim()
+    assert c.provenance.grade is escape.Grade.TRANSFERRED
+    assert c.load_bearing is False
+    assert c.is_open is False
+    assert "nodal rather than CNS" in c.provenance.note
+    assert "none is assumed" in c.provenance.note
+
+
+def test_report_131_refusal_sentence_cannot_be_read_as_closure() -> None:
+    s = escape.the_modifier_does_not_close_l6()
+    assert "does not close L6" in s
+    assert "remains PARTIAL" in s
+    assert "NOT DURABLE" in s
