@@ -16040,3 +16040,162 @@ def test_report_125_reuses_the_bar_and_the_trial_constants() -> None:
     # the trial's measured constants come from the module that already owned them
     assert M.DCELYVIR_RESPONSES is TC.DCELYVIR_RESPONSES
     assert M.TRIAL_DAYS == TC.TRIAL_DAYS
+
+
+# --- report 126: the spatial coverage ceiling, and why fifteen L6 reports failed ---
+
+
+def test_coverage_to_logs_is_the_conversion_that_decides_l6() -> None:
+    assert escape.logs_removed_by_coverage(0.90) == pytest.approx(1.0, rel=1e-9)
+    assert escape.logs_removed_by_coverage(0.99) == pytest.approx(2.0, rel=1e-9)
+    assert escape.logs_removed_by_coverage(0.999) == pytest.approx(3.0, rel=1e-9)
+    assert escape.coverage_required_for_logs(3.0) == pytest.approx(0.999, rel=1e-9)
+    assert escape.coverage_required_for_logs(5.0) == pytest.approx(0.99999, rel=1e-9)
+    # the inverse pair must round-trip
+    for t in (0.5, 0.7, 0.94, 0.995):
+        assert escape.coverage_required_for_logs(
+            escape.logs_removed_by_coverage(t)
+        ) == pytest.approx(t, rel=1e-9)
+    with pytest.raises(ValueError):
+        escape.logs_removed_by_coverage(1.0)
+    with pytest.raises(ValueError):
+        escape.logs_removed_by_coverage(0.0)
+    with pytest.raises(ValueError):
+        escape.coverage_required_for_logs(0.0)
+
+
+def test_measured_canine_ced_coverage_is_far_better_than_report_125_and_still_short() -> None:
+    bracket = escape.measured_coverage_bracket()
+    assert bracket["n_infusions"] == 19.0
+    assert bracket["worst"] == pytest.approx(0.40)
+    assert bracket["median"] == pytest.approx(0.70)
+    assert bracket["best"] == pytest.approx(0.94)
+    # better reach than the trafficking agent of report 125
+    assert bracket["median"] > escape.measured_intraparenchymal_reach().phi
+    # and still not enough: best coverage delivers barely over one log
+    assert bracket["logs_at_best"] < 1.5
+    assert bracket["logs_at_median"] == pytest.approx(0.5229, abs=1e-3)
+
+
+def test_ced_infusion_validates() -> None:
+    ok = {"dog": "x", "target_coverage": 0.7, "vd_vi": 4.0,
+          "distribution_volume_cm3": 2.0, "catheters": 1,
+          "pfs_days": None, "os_days": None}
+    assert escape.CedInfusion(**ok).logs_removed > 0
+    for bad in ({"target_coverage": 0.0}, {"target_coverage": 1.5}, {"vd_vi": 0.0},
+                {"distribution_volume_cm3": 0.0}, {"catheters": 0}, {"dog": "  "}):
+        with pytest.raises(ValueError):
+            escape.CedInfusion(**{**ok, **bad})
+
+
+def test_advection_genuinely_breaks_report_124s_diffusion_ceiling() -> None:
+    a = escape.advection_breaks_the_diffusion_ceiling()
+    assert a["the_geometric_refusal_is_broken"] is True
+    assert a["transport_is_linear_in_infused_volume"] is True
+    assert a["advective_gain_over_diffusion_fold"] > 5.0
+    lo, med, hi = a["ced_equivalent_sphere_radius_mm"]
+    assert lo > 5.0 and hi > 10.0
+    assert lo <= med <= hi
+    assert med == pytest.approx(8.10, abs=0.05)
+    # honest: the median is still short of the organ depth scale, the largest is not
+    assert a["median_shortfall_vs_depth_scale_fold"] > 1.0
+    assert a["largest_infusion_reaches_depth_scale"] is True
+
+
+def test_equivalent_sphere_radius_is_the_right_geometry() -> None:
+    # a 4/3*pi cm^3 sphere has radius 1 cm = 10 mm
+    assert escape.equivalent_sphere_radius_mm(4.0 / 3.0 * math.pi) == pytest.approx(10.0, rel=1e-9)
+    with pytest.raises(ValueError):
+        escape.equivalent_sphere_radius_mm(0.0)
+
+
+def test_repeating_ced_does_not_stack_because_the_miss_is_fixed() -> None:
+    r = escape.repeats_do_not_stack()
+    assert r["the_miss_is_fixed"] is True
+    assert r["if_the_miss_is_fixed_3_procedures"] == pytest.approx(
+        r["logs_per_procedure_at_median_coverage"]
+    )
+    assert r["if_misses_were_independent_3_procedures"] == pytest.approx(
+        3.0 * r["logs_per_procedure_at_median_coverage"]
+    )
+
+
+def test_the_censored_survivor_is_reported_and_refused_with_a_reason() -> None:
+    c = escape.censored_survivor()
+    assert c["dog"] == "14"
+    assert c["target_coverage"] == pytest.approx(0.92)
+    assert c["days_at_last_follow_up"] == pytest.approx(767.0)
+    assert c["is_censored_not_an_event"] is True
+    assert c["satisfies_report_034_in_form"] is True
+    # three infusions clear the coverage threshold; the paper's group is a conjunction of two
+    assert c["n_infusions_at_high_coverage"] == 3
+    assert c["n_in_the_papers_longest_pfs_group"] == 2
+
+
+def test_coverage_survival_association_is_reported_as_underpowered() -> None:
+    a = escape.coverage_pfs_association()
+    assert a["n_paired"] == 16
+    assert 0.3 < a["pearson_r_coverage_vs_pfs"] < 0.5
+    assert a["n_high"] == 2
+    assert a["median_pfs_high_coverage"] > a["median_pfs_low_coverage"]
+    assert "none of the quantitative CED variables" in a["authors_own_finding"]
+
+
+def test_coverage_sweep_is_decisive_across_the_whole_measured_range() -> None:
+    result = escape.sweep_target_coverage(n=400, seed=7)
+    assert result.verdict is escape.RobustVerdict.ROBUSTLY_OPEN
+    assert result.n_closed == 0
+    assert result.is_decisive
+
+
+def test_ced_does_not_beat_radiotherapy_either() -> None:
+    b = escape.baseline_comparison_ced()
+    assert b["arm_beats_radiotherapy"] is False
+    lo, hi = b["radiotherapy_advantage_fold"]
+    assert lo == pytest.approx(225.0 / 224.0, rel=1e-9)
+    assert hi == pytest.approx(390.0 / 224.0, rel=1e-9)
+    # much closer than report 125's arm, and still a loss
+    assert lo < 1.1
+
+
+def test_ced_arm_is_open_on_geometry_while_crediting_what_it_clears() -> None:
+    d = escape.decide_ced_arm()
+    assert d["status"] == "OPEN"
+    assert len(d["refusals_this_arm_clears"]) == 3
+    excess_lo, excess_hi = d["surviving_cells_fold_excess"]
+    assert excess_lo == pytest.approx(60.0, rel=1e-6)
+    assert excess_hi == pytest.approx(6000.0, rel=1e-6)
+    assert "kills everything" in d["honest_credit"]
+    assert "cannot be closed by a delivery arm" in d["corollary"]
+
+
+def test_the_structural_finding_names_the_whole_arm_class() -> None:
+    assert "spatially bounded arm" in escape.WHY_FIFTEEN_REPORTS_FAILED
+    assert "not a geometry" in escape.L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM
+    assert "focal mass" in escape.THE_COMPARTMENT_IS_NOT_FOCAL_FOR_THE_INDEX_DISEASE
+    text = escape.the_spatial_coverage_ceiling_does_not_close_l6()
+    assert "L6 stays PARTIAL" in text
+    assert "no delivery arm will close it" in text
+
+
+def test_spatial_coverage_claim_is_derived_and_not_load_bearing() -> None:
+    claim = escape.spatial_coverage_claim()
+    assert claim.provenance.grade is escape.Grade.DERIVED
+    assert "32812637" in claim.provenance.source
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+    assert "coverage-ceiling" in claim.tags
+
+
+def test_report_126_reuses_the_bar_and_pins_its_sentinel() -> None:
+    from canine_onc.escape import l6_intrathecal_arm as OWNER
+    from canine_onc.escape import l6_spatial_coverage_ceiling as M
+
+    source = pathlib.Path(inspect.getfile(M)).read_text(encoding="utf-8")
+    assert "LYMPHOMA_BAR_PER_DAY: float =" not in source
+    assert "GUARDED_BAR_PER_DAY: float =" not in source
+    assert M.LYMPHOMA_BAR_PER_DAY == OWNER.LYMPHOMA_BAR_PER_DAY
+    assert (
+        escape.the_spatial_coverage_ceiling_does_not_close_l6
+        is M.the_spatial_coverage_ceiling_does_not_close_l6
+    )

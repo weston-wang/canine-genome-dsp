@@ -3024,3 +3024,38 @@ independent measured grounds, and the following limits bound that answer.
   caninized anti-CD20 depletion (PMID 38662527).
 - **The paper's dose–survival correlation (r = 0.8455) is immortal time** and is not used as
   evidence here; dosing continued until death, so longer survival produced more doses by design.
+
+## Report 126 — the spatial coverage ceiling refuses the whole delivery-arm class
+
+Convection-enhanced delivery is the strongest L6 arm this platform has priced: advective transport
+(`Vd:Vi` 1.5–7.9, linear in infused volume), median canine target coverage 0.70, and a kill inside
+the distribution volume that is histologically complete necrosis rather than a sub-bar rate (PMID
+32812637). It is still refused, and the refusal generalises. These limits bound that result.
+
+- **The conversion is the finding, and it rests on a uniformity assumption.** `logs = −log10(1 − T)`
+  assumes cells are uniformly distributed through the target volume. The necropsy indicates failure
+  concentrates at the infiltrative margin, so `1 − T` is a **bound favourable to the arm**, not a
+  best estimate. A margin-weighted distribution makes the arm worse, never better.
+- **The disease is a focal canine glioma.** Coverage and `Vd:Vi` transfer across disease within
+  species only for a focal deposit. Report 124 placed a **diffuse intravascular** form (PMID
+  36329600, twelve dogs) in the binding L6 sub-compartment, and no catheter array covers that
+  geometry. The 70% does not transfer to the compartment L6 names.
+- **The censored survivor is reported and is not closure.** Dog 14 was alive at >767 days with 92%
+  coverage, which satisfies report 034's form for the first time in this route's history. Three
+  infusions reach ≥92% coverage and the authors' longest-PFS group is two dogs. Two dogs is not a
+  population, and the authors found no quantitative CED variable significantly correlated with PFS
+  or OS. The recomputed `r(T, PFS) = 0.41` over n = 16 is consistent with both readings and settles
+  neither.
+- **Repeats are assumed not to stack, on histological grounds.** The necropsy shows the missed
+  region is anatomically fixed, so the same geography is missed each time. If a future series
+  showed the miss varies between procedures, repeated CED would accumulate logs and this refusal
+  would need revisiting.
+- **Unintended technical events in 13/19 infusions**, with subarachnoid, subependymal and
+  ventricular leakage each preventing target infusion in one case despite catheter revisions.
+- **Dose escalated across the series**, so coverage and dose are not independent and the
+  coverage–outcome association cannot be read as causal.
+- **Invariant 6 is not cleared**: OS 224 days against radiotherapy's 225–390 days is a tie at the
+  low end and a loss above it.
+- **The structural claim is about spatially bounded arms, not about all arms.** It says a delivery
+  arm cannot close L6. It does not say L6 is unclosable, and it is not evidence about any arm whose
+  reach is not a geometry.

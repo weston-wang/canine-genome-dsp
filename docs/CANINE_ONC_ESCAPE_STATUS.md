@@ -3622,3 +3622,54 @@ at every growth rate**, not because rate fails.
 (report 029). The bar is imported from `l6_intrathecal_arm`, never redefined — pinned by test.
 Sentinel `the_viroimmunotherapy_arm_does_not_close_l6()` is pinned to this module by test, keeping
 the `*_does_not_close_l6` namespace collision-free.
+
+## Report 126 — L6: the spatial coverage ceiling (structural result)
+
+**Module:** `canine_onc.escape.l6_spatial_coverage_ceiling` (32 exports). **Verdict: OPEN**, for the
+first time on **geometry rather than potency**. L6 stays PARTIAL; the programme stays **NOT
+DURABLE**.
+
+Convection-enhanced delivery (PMID 32812637: 17 dogs, spontaneous canine intracranial glioma, 19
+infusions, shape-fitting planning + reflux-preventing catheters + real-time intraoperative MRI)
+clears **every** refusal reports 122–125 raised:
+
+| refusal | how CED clears it |
+|---|---|
+| report 124's √(2Dt) diffusion ceiling | advective transport; `Vd:Vi` 1.5–**4.6**–7.9, linear in infused volume (PMID 22960522); equivalent sphere radius 5.6/**8.1**/11.8 mm vs 0.066–1.14 mm — a **7.1× gain**, taking the 8.74× depth shortfall to **1.23×** |
+| report 125's reach of 3/9 = 0.3333 | median target coverage **0.70** (range 0.40–0.94) |
+| every prior in-compartment **rate** refusal | kill inside `Vd` is histologically **complete necrosis**, mapped to the infusion mask, sharply bounded against viable untreated tumour |
+
+**And it is still refused, by a conversion rather than a deficiency:**
+
+```
+logs_removed = −log10(1 − T)
+```
+
+| T | logs | | T required | for |
+|---|---|---|---|---|
+| 0.40 | 0.22 | | 0.999 | 3 logs |
+| **0.70** | **0.52** | | 0.99999 | 5 logs |
+| 0.94 | 1.22 | | 1 − 4e−9 | a lethal burden (8.40–9.40 logs) |
+
+Measured best (0.94) leaves **60×** too many cells for 3 logs and **6000×** for 5.
+`sweep_target_coverage()` → `ROBUSTLY_OPEN` **0/2002** across the whole measured canine range.
+
+**The structural result.** Reports 111–125 each refused one spatially bounded arm and wrote the
+refusal as a fact about that arm. They are instances of one derivable fact: coverage saturates
+towards 1 while logs need `(1 − T)` to fall through 1e−3. **Corollary: L6 cannot be closed by a
+delivery arm at all** — only by an arm whose reach is not a geometry.
+
+**Reported in full and refused with reasons:** a censored survivor (Dog 14, 92% coverage, >767 d —
+report 034's form satisfied for the first time here) and a coverage signal (PFS 387/767 d at ≥92%
+vs median 153 d). Three infusions reach the threshold, the authors' group is two dogs, and they
+found no CED variable significantly correlated with survival; recomputed `r(T, PFS) = 0.41`, n=16.
+
+**Hard limits:** repeats do not stack (the missed region is anatomically fixed per necropsy);
+coverage is defined against a **focal mass** and does not transfer to report 124's diffuse
+intravascular sub-compartment; UTEs in 13/19 infusions; OS 224 d vs radiotherapy 225–390 d fails
+invariant 6.
+
+**Inventory:** the 10 mm depth scale and diffusion bracket are `l6_site_resolution`'s (report 124);
+the lethal-burden logs are `cd47_phagocytic_arm`'s. The bar is imported from `l6_intrathecal_arm`,
+never redefined — pinned by test. Sentinel `the_spatial_coverage_ceiling_does_not_close_l6()` pinned
+to its own module by test.
