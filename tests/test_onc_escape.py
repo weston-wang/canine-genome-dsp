@@ -21755,3 +21755,138 @@ def test_a_duty_cycle_outcome_refuses_a_window_longer_than_its_interval() -> Non
             interval_days=21.0,
             required_duty_cycle=0.0,
         )
+
+
+def test_report_161_is_the_memoryless_limit_of_the_activation_model() -> None:
+    """Report 162 must refine report 161, not compete with it."""
+    from canine_onc.escape.l6_effector_activation_memory import (
+        mean_activation,
+        report_161_is_the_memoryless_limit,
+    )
+    from canine_onc.escape.l6_priming_duty_cycle import (
+        MEASURED_DOSING_INTERVAL_DAYS,
+        duty_cycle,
+    )
+    from canine_onc.escape.l6_priming_term import CALRETICULIN_PEAK_HOURS
+
+    result = report_161_is_the_memoryless_limit()
+    assert result["converges"] is True
+    assert result["relative_error_at_the_tightest_limit"] < 0.01
+    window = CALRETICULIN_PEAK_HOURS / 24.0
+    assert result["report_161_duty_cycle"] == duty_cycle(window, MEASURED_DOSING_INTERVAL_DAYS)
+    # Convergence must be monotone toward the duty cycle as both constants shrink.
+    errors = [
+        abs(row["ratio_to_the_duty_cycle"] - 1.0) for row in result["rows"]
+    ]
+    assert errors == sorted(errors, reverse=True)
+    # Continuous exposure settles at u/(u+lam), never at full activation.
+    assert mean_activation(1.0, 1.0, 21.0, 21.0) == pytest.approx(0.5)
+    assert mean_activation(1.0, 7.0, 21.0, 21.0) == pytest.approx(7.0 / 8.0)
+
+
+def test_mean_activation_is_monotone_in_both_rate_constants() -> None:
+    """Report 162: longer persistence helps, slower induction hurts."""
+    from canine_onc.escape.l6_effector_activation_memory import mean_activation
+
+    by_decay = [mean_activation(0.5, half_life) for half_life in (0.5, 1, 2, 5, 10, 20, 50)]
+    assert by_decay == sorted(by_decay)
+    by_induction = [mean_activation(t, 7.0) for t in (0.1, 0.25, 0.5, 1.0, 2.0, 4.0)]
+    assert by_induction == sorted(by_induction, reverse=True)
+    for bad in ((0.0, 7.0), (1.0, 0.0), (-1.0, 7.0)):
+        with pytest.raises(ValueError):
+            mean_activation(*bad)
+
+
+def test_accumulation_by_recruitment_is_refused_and_by_activation_is_not() -> None:
+    """Report 162: the same measurement refuses one half and supports the other."""
+    from canine_onc.escape.l6_effector_activation_memory import (
+        ACCUMULATION_BY_RECRUITMENT_IS_REFUSED,
+        CALRETICULIN_IS_ON_THE_TARGET_ACTIVATION_IS_ON_THE_EFFECTOR,
+        decide_activation_memory,
+        sequential_beat_concurrent,
+    )
+
+    assert "F4/80" in ACCUMULATION_BY_RECRUITMENT_IS_REFUSED
+    assert "Iba1" in ACCUMULATION_BY_RECRUITMENT_IS_REFUSED
+    assert "effector" in CALRETICULIN_IS_ON_THE_TARGET_ACTIVATION_IS_ON_THE_EFFECTOR.lower()
+    decision = decide_activation_memory()
+    assert decision["accumulation_by_recruitment"] == "REFUSED BY MEASUREMENT"
+    assert "UNMEASURED" in decision["accumulation_by_activation"]
+    # The sequential-vs-concurrent result must carry its alternative explanation and not be decisive.
+    sequential = sequential_beat_concurrent()
+    assert sequential["treated_as_decisive"] is False
+    assert "toxicity" in sequential["the_alternative_explanation"].lower()
+
+
+def test_the_governing_stratum_needs_about_a_week_of_persistence() -> None:
+    """Report 162: the requirement surface, and the route still does not move."""
+    from canine_onc.escape.l6_effector_activation_memory import (
+        activation_memory_claim,
+        decide_activation_memory,
+        required_decay_half_life_days,
+        requirement_grid,
+        sweep_decay_half_life,
+        what_the_activation_memory_model_does_not_show,
+    )
+    from canine_onc.escape.l6_priming_term import ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET
+    from canine_onc.escape.robustness import RobustVerdict
+
+    grid = requirement_grid()
+    proficient = [r for r in grid if r.stratum == "MGMT-proficient"]
+    deficient = [r for r in grid if r.stratum == "MGMT-deficient"]
+    assert all(r.is_reachable for r in grid)
+    # The governing stratum needs roughly a week or more; the other needs days.
+    assert all(r.required_decay_half_life_days >= 6.0 for r in proficient)
+    assert all(r.required_decay_half_life_days < 3.0 for r in deficient)
+    # A slower induction must demand a longer persistence, not a shorter one.
+    ordered = [r.required_decay_half_life_days for r in proficient]
+    assert ordered == sorted(ordered)
+    assert all(r.required_ratio is not None and r.required_ratio > 1.0 for r in proficient)
+
+    # Monotone, so bisection is exact: the returned half-life must straddle the threshold.
+    increase = ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET[0]
+    threshold = required_decay_half_life_days(increase, 1.0)
+    assert threshold is not None and 6.0 < threshold < 20.0
+
+    result = sweep_decay_half_life()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+
+    decision = decide_activation_memory()
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+
+    claim = activation_memory_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) >= 4
+    limits = what_the_activation_memory_model_does_not_show()
+    assert len(limits) >= 7
+    # Report 159's spatial minimum must be named as untouched, not quietly absorbed.
+    assert any("159" in limit for limit in limits)
+
+
+def test_the_regimen_that_demonstrated_the_mechanism_was_near_continuous() -> None:
+    """Report 162: every schedule in the source experiment has a duty cycle at or near 1."""
+    from canine_onc.escape.l6_effector_activation_memory import (
+        the_demonstrating_regimen_was_near_continuous,
+        the_priming_dose_is_sub_apoptotic,
+    )
+    from canine_onc.escape.l6_priming_duty_cycle import MEASURED_DOSING_INTERVAL_DAYS
+
+    result = the_demonstrating_regimen_was_near_continuous()
+    rows = result["rows"]
+    experiment = [r for r in rows if r["interval_days"] < MEASURED_DOSING_INTERVAL_DAYS]
+    canine = [r for r in rows if r["interval_days"] == MEASURED_DOSING_INTERVAL_DAYS]
+    assert len(experiment) >= 3
+    assert all(r["duty_cycle_at_a_72_hour_window"] == 1.0 for r in experiment)
+    assert len(canine) == 1
+    assert canine[0]["duty_cycle_at_a_72_hour_window"] < 0.2
+
+    # The sub-apoptotic point must not be overread into a canine schedule that is not priced.
+    dose = the_priming_dose_is_sub_apoptotic()
+    assert dose["apoptosis_threshold_micromolar"] == 500.0
+    assert "nothing here prices" in dose["what_it_does_not_mean"].lower()
+    assert "penetration" in dose["what_it_does_not_mean"].lower()

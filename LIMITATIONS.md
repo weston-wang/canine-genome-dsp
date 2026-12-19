@@ -4305,3 +4305,45 @@ What this does **not** establish:
   resident effector bracket; only the mechanisms differ (pulsed marking versus pulsed efficiency).
 
 **No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**
+
+## Report 162 — the accumulating quantity is effector activation (L6, lymphoma)
+
+Report 161 named accumulation as the one unpriced term pointing toward closure. It decomposes into
+two halves, both measured in PMID 32198351:
+
+- **Recruitment: refused.** The combination raised Iba1+ activated mononuclear cells "but not the
+  total number of F4/80+ cells". The effector pool does not grow.
+- **Activation: supported in direction, unmeasured in time.** The activated fraction within that
+  fixed pool rose.
+
+Consequently the quantity carrying memory between cycles is on the **effector**, not the target:
+calreticulin marks a cell that takes its marking with it when eaten, so target marking cannot persist
+across cycles. The governing decay constant is the persistence of the activated state, not the
+72-hour translocation peak report 161 used.
+
+Modelling activation as saturating induction under exposure with first-order decay, whose memoryless
+limit reproduces report 161's duty cycle to within 0.35%, the governing MGMT-proficient stratum needs
+a decay half-life of **6.72 d** (fast induction) to **22.16 d** (3-day induction); the MGMT-deficient
+stratum is met across the grid.
+
+What this does **not** establish:
+
+- **That L6 is closed, or that the corner closes in the governing stratum.** The requirement is ~a
+  week of persistence and nothing here measures it. Route remains PARTIAL.
+- **Either rate constant.** Two unmeasured constants set the answer and the requirement on one depends
+  on the other.
+- **That `A = 1` is the right normalisation.** It assumes the in-vitro assay's effectors were fully
+  activated; if not, the requirement moves in a direction this report cannot sign.
+- **That the exposure window is 72 hours in the compartment.** That is a pharmacokinetic quantity,
+  borrowed here from an in-vitro calreticulin peak.
+- **That a canine schedule delivers it.** Report 161's toxicity objection does not transfer unchanged
+  to a low-dose frequent schedule, since calreticulin translocation is sub-apoptotic (no apoptosis
+  below 500 uM, no HMGB1 at 50-100 uM). But PMID 27767434's metronomic alkylator dogs come with no
+  schedule, are not lymphoma, and name neither a nitrosourea nor a CNS compartment; no canine
+  metronomic lomustine regimen is priced, and a metronomic substitute would have to re-establish the
+  nitrosourea arm's CNS penetration.
+- **That the spatial problem is gone.** Report 159's regional minimum still governs in space. This
+  model's mean activation is a time-average within one region, and time-averaging does not commute
+  with taking a minimum over space. The two are not combined here.
+
+**No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**

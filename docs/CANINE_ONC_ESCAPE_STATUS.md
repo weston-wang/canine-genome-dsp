@@ -5123,3 +5123,35 @@ measured interval.
 
 **Route status: L6 unchanged, PARTIAL. Programme verdict: NOT DURABLE.** No rate assigned, no route
 moved. `report-161` tag; claim graded DERIVED, scope stratum.
+
+### Report 162 — the accumulating quantity is effector activation, not target marking
+
+Prices the single term report 161 named as unpriced and pointing toward closure.
+
+**Inventory of ported quantities.** Nothing from another branch. Imported, not restated: report 161's
+duty-cycle operator, thresholds and the measured 21-day interval; report 160's magnitudes, mechanism
+and interruption tests; report 133's resident effector bracket; report 120's least-accessible rule.
+Report 159's regional minimum is explicitly left untouched and named as such in the limitations.
+
+**New figures**, from PMID 32198351: Iba1+ activated cells increased while F4/80+ total did not;
+sequential beat concurrent in two syngeneic models; priming days 7-9, combination days 11/13/15,
+antibody every 72 h; no apoptosis below 500 uM and no HMGB1 release at 50-100 uM. Plus PMID 27767434
+for metronomic alkylator use in dogs, recorded as schedule-free and non-load-bearing.
+
+**Structural content.** (a) Accumulation decomposes into recruitment (REFUSED by measurement) and
+activation (supported in direction). (b) Target marking cannot carry memory because an eaten cell
+takes its marking with it, so the governing decay constant is on the effector, which is a different
+number from report 161's 72-hour window. (c) The model `dA/dt = u(1-A)E - lam A` has report 161 as its
+**memoryless limit**, verified numerically to 0.35% -- making this a refinement rather than a
+competing calculation. (d) Under continuous exposure it settles at u/(u+lam), never at 1.
+
+**The requirement surface.** MGMT-proficient needs decay half-life 6.72 d at 0.25 d induction, 9.83 d
+at 1 d, 22.16 d at 3 d (ratios 26.9x down to 7.4x); MGMT-deficient needs 0.47-2.93 d and is met
+throughout. `sweep_decay_half_life` runs at the GOVERNING stratum over 0.1-90 d: PARAMETER_SENSITIVE
+at 0.3317.
+
+**Route status: L6 unchanged, PARTIAL. Programme verdict: NOT DURABLE.** No rate assigned, no route
+moved. What changed is the character of the residue: fifty-one reports treated it as a delivery or
+marking problem, and it is now neither -- it is the persistence of an activated state in a resident
+pool, with a computed threshold of roughly a week, measured in no species. `report-162` tag; claim
+graded TRANSFERRED with four stipulated inputs.
