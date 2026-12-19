@@ -169,3 +169,21 @@ and, carried forward from report 162, von Roemeling et al., *Nature Communicatio
 
 `src/canine_onc/escape/l6_effector_persistence_ceiling.py` — 24 exports, 6 tests in
 `tests/test_onc_escape.py`.
+
+---
+
+## Addendum — amended by report 164
+
+This report listed report 159's regional minimum in space as the first and governing remaining
+objection to the priming arm. **Report 164 withdraws that listing.**
+
+Report 157's surviving corner takes every measured bracket at its simultaneous pessimistic end, and
+the polyamine-IgG permeability multiplier is one of them, so the corner's multiplier is already
+111× — the same worst region report 159 identified. The spatial minimum was never standing outside
+this chain; it has been its base case since report 157, two reports before report 159 named it.
+`corner_pessimism_audit` in `canine_onc.escape.l6_space_time_composition` now checks that
+mechanically, against the brackets rather than against prose.
+
+Everything else in this report stands. The objections that remain are the readout mismatch — now the
+binding one — and site transfer inside the resident myeloid compartment. See report 164 for the
+composition itself and for the induction-half-time threshold it produces.

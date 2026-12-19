@@ -5195,3 +5195,45 @@ from a circulating one, separating them against this argument.
 Route L6 does **not** move: PARTIAL. Programme 9 closed / L6 partial / 0 open → **NOT DURABLE**. The
 governing objection becomes report 159's regional minimum in space, which no report has yet combined
 with a time average.
+
+### Report 164 — spatial minimum × time average, and a correction to report 163
+
+`canine_onc.escape.l6_space_time_composition` (19 exports, 6 tests). Discharges the composition
+report 162 item 7 deferred, and **corrects report 163**.
+
+**Correction.** Report 163 listed report 159's regional minimum as the first standing objection to
+the priming arm. Withdrawn: report 157's surviving corner takes every measured bracket at its
+pessimistic end and the permeability multiplier is one of them, so the corner's multiplier is already
+111× — report 159's worst region. `corner_pessimism_audit` verifies all four of the corner's brackets
+(permeability multiplier, resident phagocytic rate, nitrosourea penetration, backbone kill) sit at
+fraction 0.0000 of their range. Report 163's `what_the_persistence_ceiling_does_not_show` item 1 is
+amended in place to point here, following report 161's precedent with report 160.
+
+**The real coupling.** One permeability sets both the delivered kill and the rate at which the drug
+induces the effector's activated state, so the worst region's induction half-time is **3.1441×** the
+best region's and the penalties multiply in the same direction. Composed correctly, a one-day
+reference induction half-time gives worst-region mean activation **0.6015** against a requirement of
+**0.4997** — clears with 1.20× headroom at the cellular-ceiling persistence.
+
+**Threshold, replacing report 162 item 3's "unmeasured".** Max best-region induction half-time:
+1.54 d (cellular ceiling), 2.44 d (180-day observation at a 10% residual), 4.08 d (90 d), 8.18 d
+(180 d).
+
+**The caution was right about the shape.** Averaging the exposure and applying the result to the worst
+region overstates activation by 1.11× / 1.23× / 1.40× at 0.5 / 1.0 / 2.0 d reference induction —
+growing as induction slows, favouring closure every time.
+
+**Robustness.** `sweep_reference_induction_half_time` → PARAMETER_SENSITIVE, 0.5185 over 0.1–20 d at
+the worst region. `space_time_monte_carlo` → 0.3175 of 20 000 samples; 0.6788 of the sub-range above
+the cellular ceiling, which *does* refuse (unlike report 163's) because the induction prior extends
+past the threshold.
+
+**Verdict.** Route L6 does not move: PARTIAL. Programme 9 closed / L6 partial / 0 open → **NOT
+DURABLE**. Two objections stand where report 163 named three; the readout mismatch is now binding.
+
+**Platform fix.** `largest_reference_induction_half_time` is a bisection of the same shape report 145
+triages against `required_compartment_rate` as a LATENT RISK, but guarded at both endpoints (lower
+returns `None`, upper raises), so `saturation_scan` does not flag it — mirroring report 145's own
+domain-guard fix to `tpot_closure_ceiling_days`. The saturation census stays at 7 findings. The
+unguarded sibling is left alone, because changing it would alter a function another route's closure
+chain reads.

@@ -22004,3 +22004,161 @@ def test_report_163_decision_does_not_move_the_route() -> None:
     assert claim.provenance.transfer_direction
     assert len(claim.provenance.stipulated_inputs) == 4
     assert "phagocytic" in claim.provenance.stipulated_inputs[0]
+
+
+def test_report_164_the_corner_is_already_the_minimum_region() -> None:
+    """Report 163's first listed objection was already discharged by report 157's corner."""
+    correction = escape.the_corner_already_sits_at_the_minimum_region()
+    assert correction["they_are_the_same_region"] is True
+    corner = escape.the_surviving_corner()
+    assert math.isclose(
+        float(corner["multiplier"]), escape.POLYAMINE_IGG_MULTIPLIER_BRACKET[0], rel_tol=1e-9
+    )
+    # Report 159's own worst region must be that same multiplier, not a separate number.
+    assert math.isclose(
+        float(escape.the_minimum_region_governs()["worst_region_multiplier"]),
+        float(corner["multiplier"]),
+        rel_tol=1e-9,
+    )
+    # The withdrawal must name report 163 and say what report 159 still contributes.
+    assert "163" in escape.REPORT_163_NAMED_AN_OBJECTION_ALREADY_DISCHARGED
+    assert "withdrawn" in escape.REPORT_163_NAMED_AN_OBJECTION_ALREADY_DISCHARGED
+    assert correction["what_report_159_still_contributes"]
+
+
+def test_report_164_corner_pessimism_audit_compares_against_brackets() -> None:
+    """The detector must read each bracket, not restate endpoints, and must be able to fail."""
+    audit = escape.corner_pessimism_audit()
+    assert audit["n_brackets"] == 4
+    assert audit["every_value_is_at_the_pessimistic_end"] is True
+    assert audit["values_not_at_the_pessimistic_end"] == ()
+    owners = {u["owner"] for u in audit["uses"]}  # type: ignore[union-attr]
+    assert len(owners) == 4, "each bracket must name a distinct owning module"
+    # A BracketUse that is NOT at the pessimistic end must report so -- the detector can fail.
+    from canine_onc.escape.l6_space_time_composition import BracketUse
+
+    optimistic = BracketUse(
+        quantity="synthetic_check",
+        value=0.9,
+        bracket=(0.1, 0.9),
+        pessimistic_end="low",
+        owner="test",
+    )
+    assert optimistic.is_at_the_pessimistic_end is False
+    assert math.isclose(optimistic.fraction_of_the_bracket_used, 1.0)
+    assert math.isclose(optimistic.pessimistic_value, 0.1)
+    with pytest.raises(ValueError):
+        BracketUse(quantity="q", value=1.0, bracket=(2.0, 1.0), pessimistic_end="low", owner="o")
+    with pytest.raises(ValueError):
+        BracketUse(quantity="q", value=1.0, bracket=(1.0, 2.0), pessimistic_end="middle", owner="o")
+
+
+def test_report_164_the_two_penalties_multiply_in_the_same_direction() -> None:
+    """Lower penetration must give both a lower kill and a slower induction."""
+    lo, hi = escape.POLYAMINE_IGG_MULTIPLIER_BRACKET
+    slowdown = escape.induction_slowdown_in_the_worst_region()
+    assert slowdown > 1.0
+    assert math.isclose(
+        slowdown,
+        escape.delivered_penetration(hi) / escape.delivered_penetration(lo),
+        rel_tol=1e-12,
+    )
+    # The worst region is slower to induce and lower in activation than the best, at one reference.
+    decay = escape.worst_cellular_ceiling_days()
+    worst = escape.regional_activation(1.0, lo, decay)
+    best = escape.regional_activation(1.0, hi, decay)
+    assert worst.induction_half_time_days > best.induction_half_time_days
+    assert worst.achieved_mean_activation < best.achieved_mean_activation
+    assert worst.penetration < best.penetration
+    # The best region's reference half-time is the reference itself, by construction.
+    assert math.isclose(best.induction_half_time_days, 1.0, rel_tol=1e-12)
+    with pytest.raises(ValueError):
+        escape.regional_induction_half_time(0.0, lo)
+
+
+def test_report_164_averaging_the_exposure_always_favours_closure() -> None:
+    """The error report 162 item 7 warned of is priced and is one-signed."""
+    result = escape.averaging_the_exposure_manufactures_activation()
+    assert result["the_error_always_favours_closure"] is True
+    assert result["the_error_grows_as_induction_slows"] is True
+    rows = result["rows"]
+    assert all(
+        float(r["mean_region_mean_activation"]) > float(r["worst_region_mean_activation"])
+        for r in rows  # type: ignore[union-attr]
+    )
+    reading = str(result["report_162_item_7_was_right_about_the_shape"])
+    assert "correctly described the mistake" in reading and "report 157" in reading
+
+
+def test_report_164_the_composition_does_not_refuse_but_sets_a_threshold() -> None:
+    """The worst region clears at a one-day reference, and the grid is monotone in persistence."""
+    lo = escape.POLYAMINE_IGG_MULTIPLIER_BRACKET[0]
+    outcome = escape.regional_activation(1.0, lo, escape.worst_cellular_ceiling_days())
+    assert outcome.clears is True
+    assert outcome.headroom > 1.0
+    grid = escape.reference_induction_requirement_grid()
+    assert all(row["the_worst_region_can_clear"] for row in grid)
+    thresholds = [float(row["max_reference_induction_half_time_days"]) for row in grid]  # type: ignore[arg-type]
+    decays = [float(row["decay_half_life_days"]) for row in grid]
+    order = sorted(range(len(decays)), key=lambda i: decays[i])
+    assert [thresholds[i] for i in order] == sorted(thresholds), (
+        "a longer-lived state must tolerate slower induction"
+    )
+    # Every threshold must be strictly inside the sweep bracket, so the sweep can refuse.
+    swept_lo, swept_hi = escape.REFERENCE_INDUCTION_SWEEP_DAYS
+    assert swept_lo < thresholds[0] < swept_hi
+    assert escape.sweep_reference_induction_half_time().verdict.name == "PARAMETER_SENSITIVE"
+    monte = escape.space_time_monte_carlo(n=2000, seed=11)
+    assert 0.0 < float(monte["fraction_meeting_the_governing_stratum"]) < 1.0
+    assert monte["evaluated_at"] == "the worst region of the permeability bracket"
+
+
+def test_report_164_decision_corrects_163_without_moving_the_route() -> None:
+    """One objection is withdrawn as already discharged; the route and programme stand."""
+    decision = escape.decide_space_time_composition()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+    assert decision["corner_is_already_the_minimum_region"] is True
+    assert decision["every_corner_value_is_pessimistic"] is True
+    assert "163" in str(decision["corrects"])
+    # Report 163 named three objections; this report leaves two.
+    assert len(escape.decide_persistence_ceiling()["objections_remaining"]) == 3  # type: ignore[arg-type]
+    assert len(decision["objections_remaining"]) == 2  # type: ignore[arg-type]
+    assert not any("159" in o for o in decision["objections_remaining"])  # type: ignore[union-attr]
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+    claim = escape.space_time_composition_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert len(claim.provenance.stipulated_inputs) == 4
+    assert "proportional" in claim.provenance.stipulated_inputs[0]
+
+
+def test_report_164_the_guarded_bisection_never_returns_a_saturated_endpoint() -> None:
+    """Report 164's bisection carries the guard report 145 wants, so it stays off the flagged list."""
+    from canine_onc.escape.l6_space_time_composition import (
+        largest_reference_induction_half_time,
+    )
+
+    # Same shape as ``required_compartment_rate``, which report 145 triages as a LATENT RISK, but
+    # guarded at both ends -- so the scan does not flag it, exactly as report 145's own domain-guard
+    # fix removed ``tpot_closure_ceiling_days``.
+    flagged = {finding.name for finding in escape.saturation_scan()}
+    assert "largest_reference_induction_half_time" not in flagged
+    assert "required_compartment_rate" in flagged, "the unguarded sibling must still be flagged"
+    latent = [e for e in escape.triage_table() if e.verdict == "LATENT RISK"]
+    assert [e.name for e in latent] == ["required_compartment_rate"]
+
+    # The lower endpoint returns None rather than a number; a persistence this short cannot clear.
+    assert largest_reference_induction_half_time(0.5) is None
+    # In the real domain it returns a value strictly inside the search bracket.
+    value = largest_reference_induction_half_time(escape.worst_cellular_ceiling_days())
+    assert value is not None
+    assert 1e-4 < value < 1000.0
+    # And it refuses to answer when the bracket cannot locate the threshold, instead of
+    # returning the endpoint -- which is the defect its sibling carries.
+    with pytest.raises(RuntimeError, match="widen it"):
+        largest_reference_induction_half_time(1.0e9)

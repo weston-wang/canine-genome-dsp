@@ -4388,3 +4388,35 @@ requirement. That does not close route L6, and these are the reasons.
 - **The spatial problem is untouched and is now the governing objection.** Report 159's worst region
   still gives a net rate of −0.01665/day. A mean activation in time has not been combined with a
   minimum over space, and the two do not commute.
+
+## Report 164 — the composition is discharged, and one of report 163's objections was not real
+
+Report 164 corrects report 163. The listing of report 159's regional minimum as a standing objection
+is withdrawn: report 157's surviving corner already takes the permeability bracket at its low end,
+which is that minimum. The error was mine and it was avoidable; the detector that would have caught
+it, `corner_pessimism_audit`, is now part of the platform. Its limits:
+
+- **It answers one question only** — did this chain take the hardest value each bracket it draws from
+  permits. It cannot say whether a bracket is wide enough, cannot flag a quantity with no declared
+  bracket, and cannot find a bracket the chain should have drawn from and did not.
+- **It covers report 157's corner alone.** Other closure chains in the package are not yet audited
+  this way. Extending it is the obvious next piece of platform work and is not done here.
+
+The composition itself carries these limits:
+
+- **Induction rate proportional to delivered concentration is a stipulation.** It is the first-order
+  reading of a saturating induction term well below saturation and it is conservative against a
+  Hill-type response, which would compress the regional spread. The 3.1441× slowdown is its direct
+  consequence, so a different functional form moves the threshold.
+- **The reference induction half-time is still unmeasured.** It now carries a threshold (1.54 days at
+  the cellular-ceiling persistence, 8.18 days at the longest observed persistence), which is a
+  narrower statement than report 162 item 3 but not a measurement.
+- **The regional spread is rat, transferred.** Report 159's cross-regional polyamine-IgG bracket from
+  PMID 8627316, inherited whole.
+- **Two regions, not a partition.** The composition is priced at the bracket's endpoints. By report
+  159's rule a finer partition would not change which region governs, but it would change how much
+  burden sits there, and so the arm's whole-compartment effect.
+- **The decay half-life is assumed region-independent**, because report 163's bounds are
+  cell-intrinsic (turnover, epigenetic persistence) rather than exposure-dependent. If persistence
+  itself depends on local drug exposure, the worst region is worse still.
+- **Report 163's readout mismatch is untouched** and is now the binding objection to this arm.

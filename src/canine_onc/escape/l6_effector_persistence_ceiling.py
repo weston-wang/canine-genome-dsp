@@ -617,9 +617,12 @@ def what_the_persistence_ceiling_does_not_show() -> tuple[str, ...]:
     return (
         (
             "That L6 is closed. It lifts one of the three standing objections to the priming arm -- "
-            "report 161's schedule refusal of the governing stratum -- and leaves report 159's "
-            "regional minimum in space standing. The route remains PARTIAL and the programme NOT "
-            "DURABLE."
+            "report 161's schedule refusal of the governing stratum. The route remains PARTIAL and "
+            "the programme NOT DURABLE. AMENDED BY REPORT 164: this report also named report 159's "
+            "regional minimum as a standing objection and ranked it first. That is withdrawn. "
+            "Report 157's surviving corner already takes the permeability bracket at its low end, "
+            "which is the same worst region report 159 identified, so the minimum was never "
+            "standing outside this chain. See l6_space_time_composition."
         ),
         (
             "That the persisting readout is the killing readout. Six-month persistence in PMID "
