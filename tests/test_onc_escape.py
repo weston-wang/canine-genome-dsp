@@ -17425,3 +17425,206 @@ def test_report_134_the_term_is_wired_into_the_package() -> None:
     for name in mod.__all__:
         assert name in escape.__all__, name
         assert hasattr(escape, name), name
+
+
+# ---------------------------------------------------------------------------
+# Report 135: marking completeness
+# ---------------------------------------------------------------------------
+
+
+def test_report_135_the_median_statistic_bounds_the_marked_fraction() -> None:
+    """A median is a rank statistic, so a median shift constrains how much of the population moved."""
+    import pytest
+
+    from canine_onc.escape.l6_marking_completeness import implied_marked_fraction
+
+    # tighter distributions imply a larger marked fraction for the same shift
+    tight = implied_marked_fraction(1.5, geometric_spread=1.2)
+    broad = implied_marked_fraction(1.5, geometric_spread=2.5)
+    assert tight > broad
+    # a larger shift implies a larger marked fraction at fixed spread
+    assert implied_marked_fraction(2.4, geometric_spread=2.0) > implied_marked_fraction(
+        1.5, geometric_spread=2.0
+    )
+    # and it saturates at one half, because a median says nothing above that
+    assert implied_marked_fraction(2.4, geometric_spread=1.2) == pytest.approx(0.5)
+    assert all(
+        implied_marked_fraction(f, geometric_spread=s) <= 0.5
+        for f in (1.5, 2.0, 2.4, 50.0)
+        for s in (1.2, 1.5, 2.0, 2.5)
+    )
+    for bad_fold in (1.0, 0.5):
+        with pytest.raises(ValueError):
+            implied_marked_fraction(bad_fold)
+    with pytest.raises(ValueError):
+        implied_marked_fraction(1.5, geometric_spread=1.0)
+
+
+def test_report_135_the_implied_fraction_never_meets_the_requirement() -> None:
+    """The gap is quantified and in the wrong direction, at the arm's best corner."""
+    from canine_onc.escape.l6_marking_completeness import implied_versus_required
+
+    gap = implied_versus_required()
+    assert gap["implied_ever_meets_requirement"] is False
+    assert gap["best_implied"] <= 0.5
+    assert gap["most_forgiving_requirement"] > gap["best_implied"]
+    assert gap["gap"] > 0
+    assert gap["implied_bracket"][0] < gap["implied_bracket"][1] <= 0.5
+
+
+def test_report_135_the_spread_sweep_is_robustly_open() -> None:
+    """Evaluated at the best fold and the most forgiving burden, it fails at every spread."""
+    from canine_onc.escape.l6_marking_completeness import sweep_flow_spread
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_flow_spread()
+    assert result.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert result.n_closed == 0
+    assert any("best corner" in c for c in result.contingent_on)
+
+
+def test_report_135_the_disseminated_stratum_is_refuted_not_open() -> None:
+    """Canine total-body dose data decide this stratum rather than leaving it awaiting an assay."""
+    from canine_onc.escape.l6_marking_completeness import (
+        CANINE_TBI_BARELY_LETHAL_GY,
+        CANINE_TBI_UNIFORMLY_LETHAL_GY,
+        disseminated_stratum_is_refuted,
+        total_body_fraction_budget,
+    )
+
+    assert CANINE_TBI_BARELY_LETHAL_GY < CANINE_TBI_UNIFORMLY_LETHAL_GY
+    budget = total_body_fraction_budget()
+    assert budget["in_species"] is True
+    assert budget["fractions_available"] == 2
+    assert budget["required_probability_at_that_budget"] > 0.99
+
+    refutation = disseminated_stratum_is_refuted()
+    assert refutation["verdict"] == "REFUTED"
+    assert refutation["shortfall_fold"] > 1.0
+    assert refutation["canine_reports_covered"] == 3
+    assert "negative result" in refutation["not_a_measurement_gap"]
+    # a systemic marking agent is independently refuted in this compartment
+    assert "24419974" in refutation["corroborated_by"]
+
+
+def test_report_135_the_second_marking_route_is_recorded_as_negative() -> None:
+    """Phosphatidylserine is exposed by irradiation and is the tolerogenic ligand."""
+    from canine_onc.escape.l6_marking_completeness import (
+        the_second_marking_route_points_the_wrong_way,
+    )
+
+    route = the_second_marking_route_points_the_wrong_way()
+    assert route["is_exposed_by_irradiation"] is True
+    assert route["is_pro_phagocytic_in_the_useful_sense"] is False
+    assert "REFUSED" in route["verdict"]
+    assert "blocks it" in route["what_the_literature_does_with_it"]
+    # the L6-versus-L9 distinction is kept rather than discarded with the finding
+    assert "L9" in route["the_distinction_kept"]
+    assert "vasculature" in route["why_no_magnitude_is_taken"]
+
+
+def test_report_135_the_enclosable_stratum_reduces_to_one_unowned_number() -> None:
+    """Closure needs a sanctuary burden the platform does not measure and will not assign."""
+    from canine_onc.escape.cd47_phagocytic_arm import LETHAL_BURDEN_SWEEP
+    from canine_onc.escape.l6_marking_completeness import (
+        THE_SANCTUARY_BURDEN_IS_UNOWNED,
+        burden_threshold_for_completeness,
+        fractions_required_for_completeness,
+    )
+
+    threshold = burden_threshold_for_completeness()
+    # the threshold sits far below the systemic lethal burden, which is why it is not satisfied
+    assert threshold < LETHAL_BURDEN_SWEEP[0]
+    # a longer course lowers the demanded probability and so raises the tolerable burden
+    assert burden_threshold_for_completeness(fractions=40) > threshold
+    # assuming the full lethal burden puts the course over the canine ceiling
+    cost = fractions_required_for_completeness()
+    assert cost["within_tolerance"] is False
+    assert cost["overshoot_gy"] > 0
+    assert cost["verdict"] == "over the canine dose budget"
+    assert "report 129" in THE_SANCTUARY_BURDEN_IS_UNOWNED
+
+
+def test_report_135_strata_derive_their_scope_from_canine_reports() -> None:
+    """Scope fractions come from the evidence series, not from assertion."""
+    import pytest
+
+    from canine_onc.escape.l6_marking_completeness import MarkingStratum, marking_strata
+    from canine_onc.escape.l6_site_resolution import CANINE_NEUROLYMPHOMATOSIS_REPORTS
+
+    strata = marking_strata()
+    assert len(strata) == 2
+    assert sum(s.canine_reports for s in strata) == CANINE_NEUROLYMPHOMATOSIS_REPORTS
+    enclosable, disseminated = strata
+    assert enclosable.field_approximates_total_body is False
+    assert disseminated.field_approximates_total_body is True
+    assert enclosable.fractions_available > disseminated.fractions_available
+    assert enclosable.required_probability < disseminated.required_probability
+
+    with pytest.raises(ValueError):
+        MarkingStratum(name=" ", canine_reports=1, field_approximates_total_body=False,
+                       dose_budget_gy=10.0, budget_source="s")
+    with pytest.raises(ValueError):
+        MarkingStratum(name="x", canine_reports=1, field_approximates_total_body=False,
+                       dose_budget_gy=0.0, budget_source="s")
+    with pytest.raises(ValueError):
+        MarkingStratum(name="x", canine_reports=-1, field_approximates_total_body=False,
+                       dose_budget_gy=1.0, budget_source="s")
+
+
+def test_report_135_a_stratum_is_not_the_population() -> None:
+    """Closure on one of four presentations is not closure of L6, and the module says so."""
+    from canine_onc.escape.l6_marking_completeness import (
+        WHY_A_STRATUM_IS_NOT_THE_POPULATION,
+        completeness_claim,
+        decide_marking_completeness,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    decision = decide_marking_completeness()
+    assert decision["route_status"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["disseminated_stratum"]["verdict"] == "REFUTED"
+    assert decision["disseminated_stratum"]["scope_fraction"] == 0.75
+    assert decision["enclosable_stratum"]["scope_fraction"] == 0.25
+    assert "unowned number" in decision["enclosable_stratum"]["verdict"]
+    assert "Report 040" in WHY_A_STRATUM_IS_NOT_THE_POPULATION
+
+    claim = completeness_claim()
+    assert claim.load_bearing is False
+    assert claim.provenance.grade is Grade.DERIVED
+    assert len(claim.provenance.stipulated_inputs) == 2
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_135_fraction_counting_validates_its_inputs() -> None:
+    """The course model refuses impossible probabilities and vacuous burdens."""
+    import pytest
+
+    from canine_onc.escape.l6_marking_completeness import fractions_required_for_completeness
+
+    for bad_p in (0.0, 1.0, -0.2):
+        with pytest.raises(ValueError):
+            fractions_required_for_completeness(marking_probability=bad_p)
+    with pytest.raises(ValueError):
+        fractions_required_for_completeness(burden=1.0)
+    # a higher marking probability needs fewer fractions
+    assert (
+        fractions_required_for_completeness(marking_probability=0.9)["fractions_required"]
+        < fractions_required_for_completeness(marking_probability=0.3)["fractions_required"]
+    )
+
+
+def test_report_135_is_wired_into_the_package() -> None:
+    """Every export resolves on the package, with no duplicate names."""
+    from canine_onc import escape
+    from canine_onc.escape import l6_marking_completeness as mod
+
+    assert len(escape.__all__) == len(set(escape.__all__))
+    for name in mod.__all__:
+        assert name in escape.__all__, name
+        assert hasattr(escape, name), name

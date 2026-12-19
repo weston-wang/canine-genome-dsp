@@ -688,6 +688,15 @@
         "evidence_grade": "TRANSFERRED",
         "load_bearing": false,
         "falsifier": "A flow-cytometry per-cent-positive readout of ecto-calreticulin on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 closes the completeness condition, p < 0.58 refutes the arm. A canine series showing neurolymphomatosis is predominantly mononeuropathic would close the coverage condition; the four reports in hand point the other way."
+      },
+      {
+        "id": "CP-110",
+        "claim": "Report 134's 'unmeasured' marking completeness is bounded by the statistic already published: PMID 31807524 reports a MEDIAN fluorescence intensity, and a 1.5-2.4x median shift implies a marked fraction of at most 0.50 (saturating there, because a median carries no information above one half) against a requirement of 0.5386-0.5792. The sweep over instrument spread is ROBUSTLY_OPEN, 0/2002. The disseminated nerve stratum (3 of 4 canine reports) is REFUTED on canine total-body dose data: 450 cGy is the barely lethal canine dose and 10 Gy uniformly lethal, buying 2 marking fractions that demand p > 0.99998. The enclosable stratum (1 of 4) reduces to one unowned number: it closes only if the sanctuary burden is below 3.36e7 cells, which the platform does not measure and will not assign, that being report 129's retracted move. Phosphatidylserine, the candidate second marking route, is exposed by irradiation and is tolerogenic; the published working combination blocks it. L6 stays PARTIAL; the lymphoma programme stays NOT DURABLE.",
+        "module": "canine_onc.escape.l6_marking_completeness",
+        "report": "reports/135_marking_completeness_two_refutations_and_one_number.md",
+        "evidence_grade": "DERIVED",
+        "load_bearing": false,
+        "falsifier": "An ecto-calreticulin per-cent-positive readout (not MFI) on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 refutes the bound derived here and closes completeness; p < 0.58 confirms it and refutes the arm. A sanctuary-burden measurement below 3.36e7 cells closes the enclosable stratum; above it, that stratum is refuted too. No instrument-spread value can close the gap, because the implied fraction saturates at 0.5."
       }
     ],
     "proposed": [

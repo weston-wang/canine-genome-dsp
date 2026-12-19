@@ -4011,3 +4011,32 @@ Closes the enumeration gap report 132 named, and makes L6 worse by doing so.
   neurolymphomatosis reports, and the same parameter irradiates the marrow supplying the effector.
 - **Verdict: OPEN. L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.** The deficit moved from an
   unpriceable missing term to two falsifiable numbers — one of them a single flow-cytometry gate away.
+
+### Report 135 — marking completeness (`l6_marking_completeness`)
+
+- **Corrects report 134's own premise.** The marking completeness was called unmeasured because
+  studies report fluorescence intensity, not per-cent positive. But PMID 31807524 reports a
+  **median** fluorescence intensity, and a median is a rank statistic: a 1.5–2.4× median shift
+  constrains how much of the population moved. Computed instead of deferred.
+- **Result 1 — the implied marked fraction never meets the requirement.** Two-population log-normal
+  mixture, σ_g swept 1.2–2.5: implied **0.2548–0.5000**, saturating at 0.5 because a median says
+  nothing above one half. Required **0.5386–0.5792**. Gap at the arm's best corner: **0.0386**, in
+  the wrong direction. `sweep_flow_spread` → **ROBUSTLY_OPEN, 0/2002** — no spread value closes it,
+  so the falsifier cannot succeed.
+- **Result 2 — the disseminated stratum is REFUTED, not open.** Canine total-body tolerance is
+  measured in species: 450 cGy is the "barely 'lethal' dose" (n = 39, PMID 10360586), 10 Gy is
+  "uniformly lethal in dogs" (PMID 9039935). That budget buys **2 marking fractions**, demanding
+  **p > 0.99998** against a ceiling of 0.50. Covers **3 of 4** canine reports. Corroborated: dogs on
+  doxorubicin protocols still present with nerve disease, and the one canine in-compartment
+  irradiation experiment was "ineffective" (PMID 24419974).
+- **Result 3 — the enclosable stratum reduces to one unowned number.** At p = 0.50 and 25 × 2 Gy,
+  the compartment clears only if its burden is below **3.36 × 10⁷** cells. Assuming the full
+  systemic lethal burden instead needs **32 fractions = 64 Gy, 9 Gy over** the canine ceiling. The
+  sanctuary burden is **not assigned** — that is report 129's retracted move.
+- **Negative result:** phosphatidylserine, the candidate second eat-me route, is exposed by
+  irradiation **and is tolerogenic**; the published working combination blocks it (PMID 19887482).
+  The L6-vs-L9 distinction is kept (tolerogenic clearance still removes the cell) but no magnitude
+  is taken — that PS is on vasculature, not lymphoma cells.
+- **Verdict: L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.** A stratum claim is not a
+  population claim (report 040). Both of report 134's residues are now decided: one bounded against
+  itself, one refuted.

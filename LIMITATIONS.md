@@ -3310,3 +3310,36 @@ and left open: effector-modifying therapy of any kind was invisible to the simul
   disease irradiates the marrow that supplies the trafficking monocytes.
 - **No kill credit is taken.** Report 118's refusal of radiation as a kill arm stands; this
   module uses only the surface event in survivors, which neither MOMP- nor division-gating reaches.
+
+## Report 135 — marking completeness (`l6_marking_completeness`)
+
+- **Report 134's premise was wrong and is corrected here.** It called the per-fraction marking
+  probability "unmeasured in every species because all studies report fluorescence intensity
+  rather than per-cent positive". The reported statistic is a **median** (PMID 31807524 says so
+  explicitly), and a median is a rank statistic that constrains how much of the population moved.
+  Calling it a measurement gap was the easy move.
+- The implied marked fraction **saturates at 0.50**: above one half a median carries no
+  information about the marked fraction, however large the fold. So 0.50 is a ceiling, not an
+  estimate, and no instrument-spread value closes the gap to the 0.539–0.579 requirement. This is
+  why `sweep_flow_spread` is ROBUSTLY_OPEN (0/2002) rather than PARAMETER_SENSITIVE.
+- **σ_g, the geometric spread of the unmarked flow distribution, is a conventional instrument
+  parameter and is NOT reported by PMID 31807524.** It is swept 1.2–2.5 and declared a stipulated
+  input on the claim.
+- The mixture model assumes the marked population is cleanly separated from the unmarked one.
+  Overlap **lowers** the implied fraction and never raises it, so the bound is conservative in the
+  direction that matters — but it is still a model, not a measurement.
+- Canine total-body tolerance (450 cGy "barely lethal", PMID 10360586; 10 Gy "uniformly lethal",
+  PMID 9039935) comes from **marrow-transplant conditioning** studies whose endpoint is engraftment
+  and lethality, not marking. It is used only as a dose budget, which is the use it supports.
+- **The 3.36 × 10⁷ burden threshold inherits every assumption above it**, including independence of
+  marking across fractions. It is a threshold, not a prediction.
+- **The sanctuary burden is left unowned on purpose.** Assigning it — taking a fraction of the
+  systemic lethal burden and calling it the compartment's — is exactly what report 129 was
+  retracted for. The enclosable stratum therefore cannot be decided, in either direction.
+- **The phosphatidylserine route is refused in the direction it was wanted.** Irradiation exposes
+  PS, but PS is the canonical efferocytosis ligand and the published successful combination
+  *blocks* it (PMID 19887482). The distinction that tolerogenic clearance still removes the cell —
+  which is what L6 asks for, priming being L9's already-closed route — is kept, but no magnitude is
+  taken: that work's irradiation-induced PS is on tumour **vasculature**, not lymphoma cells.
+- **A stratum claim is not a population claim.** Closure available on 1 of 4 canine presentations
+  is not closure of L6 (report 040).
