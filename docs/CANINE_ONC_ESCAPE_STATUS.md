@@ -4806,3 +4806,36 @@ unenforced (`PENETRATION_COEFFICIENT_CAP` added and proved to bind).
 **Inventory / credit.** Sources of record: PMID 8202551 (both barriers, five molecules), PMID 8627316
 (polyamine modification of IgG), PMID 8028478 (glycation shortens plasma half-life), PMID 1549585
 (the method and normal-nerve albumin PS).
+
+### Report 156 — the anaemia is an occupancy, and the marrow can absorb it
+
+`canine_onc.escape.l6_erythroid_reserve` (19 exports, 11 tests). Lymphoma L6, delivered anti-CD47
+arm. **Route unchanged: PARTIAL. Programme verdict unchanged: NOT DURABLE.** No rate assigned.
+
+**Withdraws a prediction of report 155 (CP-130 → CP-131).** Report 155 claimed penetration
+engineering could not widen the anti-CD47 therapeutic index "because the dose and the anaemia are
+both set by erythrocyte CD47". The dose is set by the sink's molar quantity (747.24 nM); the anaemia
+is set by its fractional occupancy — the quantity report 153's `sink_occupancy_at_target` already
+named. Over the measured 1 → 349× permeability range the dose falls 4.789× while occupancy falls
+0.9953 → 0.6584 → 0.3800 (2.619×). Both axes improve.
+
+**Theorem:** with `free = c·K_D` and `c = 0.42783` (which reproduces report 151's blocked fraction
+0.29964), `total → c·sink = 319.69 nM`. Across a 500-fold K_D span the total dose moves 1.0953×, so
+affinity cannot lower the molar dose either — only the occupancy. Dose is sink-floored; toxicity is
+not.
+
+**Erythroid mass balance:** `M_ss/M_base = min(1, R/(1 + S·θ))`, no anaemia while `θ ≤ (R−1)/S`.
+`S` calibrated by inversion from PMID 27856424's "moderate anemia" at full blockade — a **stipulated
+quantitative reading of a cross-species adjective**, swept 0.65–0.85; reserve swept 2–6. Result:
+**2 of 4 corners fully compensate at the 111× floor, 4 of 4 at the 349× ceiling**; worst corner holds
+0.843. 20 000 interior draws → 92.47% fully compensated, median 1.000, p05 0.979, min 0.854; median
+clearance 0.0306/day, max 0.0669/day.
+
+**`sweep_occupancy_under_calibration()` → PARAMETER_SENSITIVE, closed fraction 0.4186** over 2002
+samples — the first informative sweep on this arm since report 153, and the thing report 155 lacked
+and said it lacked (both of report 155's sweeps were declared uninformative under report 150's rule).
+
+Report 153's second blocker on the delivered arm is removed **conditionally**.
+`blockers_remaining_on_the_delivered_route: 1` — report 155's binary, unresolved question of whether
+a polyamine-modified anti-CD47 Fc fusion still binds canine CD47. Report 126's corollary
+`L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM` stands untouched.

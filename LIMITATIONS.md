@@ -4099,3 +4099,25 @@ now uses eight significant figures. The platform had never held constants this s
 the bug survived fifteen reports of defect-class auditing.
 
 **L6 remains PARTIAL; the programme remains NOT DURABLE.** No rate is assigned.
+
+## Report 156 — erythroid reserve under partial CD47 blockade
+
+- **The severity calibration is a stipulation, and it is load-bearing.** `S`, the clearance
+  acceleration, is obtained by inverting the steady state against a nadir of 0.65–0.85 of baseline,
+  read from the phrase "moderate anemia … in mice and cynomolgus monkeys" (PMID 27856424). That is a
+  quantitative reading of an adjective, in two non-canine species. It is swept, not fixed, but no
+  canine haematocrit under CD47 blockade exists and this input drives the result.
+- **Erythropoietic reserve in a lymphoma-bearing dog is not measured.** It is swept over 2–6. Marrow
+  infiltration would lower it, and the 2.0 floor may be optimistic for a dog with marrow disease.
+- **Steady state, not nadir.** The model solves the equilibrium red-cell mass. The transient nadir in
+  the first weeks of dosing can be deeper, because reserve takes days to recruit. That trajectory is
+  not modelled.
+- **Linear acceleration is an assumption about shape.** `k(θ) = k_base·(1 + S·θ)` takes clearance as
+  linear in occupancy; the underlying "don't-eat-me" signalling is closer to a threshold. The
+  calibration absorbs the scale but not the shape, so the curvature is unconstrained.
+- **The result is conditional on report 155's unresolved blocker.** Everything here presupposes that
+  a polyamine-modified anti-CD47 Fc fusion still binds canine CD47. That question is binary and
+  open, and it is why the route does not move.
+- **Report 155's closing prediction is withdrawn by this report** (CP-130 → CP-131). The error was
+  not in a model: the occupancy that refutes it was already computed by report 153's
+  `sink_occupancy_at_target`, and report 155 did not read it.

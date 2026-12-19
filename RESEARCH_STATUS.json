@@ -1149,7 +1149,29 @@
         "has_no_informative_sweep": "both of this module's sweeps return ROBUSTLY_CLOSED against a stipulated 30 mg/kg ceiling. The clearance sweep was written as the informative one and is not: refusal requires a 487.8-fold plasma clearance penalty, and widening the bracket to reach it is the defect report 150 names. no_sweep_here_can_refuse() declares this rather than hiding it; what is informative is the refusal threshold of 4.551e-4 and the 4.39-fold margin the stored coefficient has over it.",
         "does_not_supply": "no rate is assigned. Both permeability papers are rat; the modified molecule was generic human IgG rather than a blocking antibody; neither antigen binding nor FcRn binding was assayed after conjugation; and the PS ratio is used as a multiplier on a steady-state concentration ratio, which assumes efflux is unchanged",
         "the_new_gap": "whether a polyamine-modified anti-CD47 Fc fusion still binds canine CD47 -- a named construct question, binary rather than continuous, and narrower than the coefficient it replaces",
-        "falsified_by": "loss of antigen binding after putrescine conjugation of a canine-active anti-CD47 agent; or a canine blood-nerve PS for IgG far below the rat value; or a therapeutic index that DOES widen when penetration is improved, which would refute the sink-limited claim"
+        "falsified_by": "loss of antigen binding after putrescine conjugation of a canine-active anti-CD47 agent; or a canine blood-nerve PS for IgG far below the rat value; or a therapeutic index that DOES widen when penetration is improved, which would refute the sink-limited claim",
+        "corrected_by": "CP-131"
+      },
+      {
+        "id": "CP-131",
+        "claim_level": "computationally_predicted",
+        "report": "reports/156_the_anaemia_is_an_occupancy_and_the_marrow_can_absorb_it.md",
+        "module": "canine_onc.escape.l6_erythroid_reserve",
+        "disease": "lymphoma",
+        "route": "L6",
+        "statement": "Report 155's closing prediction is withdrawn: the anti-CD47 dose is set by the erythrocyte sink's molar quantity (747.24 nM) while the anaemia is set by its fractional occupancy, so over the measured 1-349x permeability range the dose falls 4.789x AND occupancy falls 2.619x (0.9953 -> 0.3800); the therapeutic index widens on both axes. A 500-fold affinity span moves the molar dose only 1.0953x, so affinity cannot lower it either. Under an erythroid mass balance M_ss/M_base = min(1, R/(1 + S*theta)), with S calibrated by inversion from PMID 27856424's 'moderate anemia' at full blockade, the marrow fully compensates in 2 of 4 corners at the 111x floor and 4 of 4 at the 349x ceiling, and in 92.47% of 20 000 interior draws (worst case 0.854).",
+        "corrects": [
+          "CP-130"
+        ],
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "rate_assigned": null,
+        "informative_sweep": "sweep_occupancy_under_calibration -> PARAMETER_SENSITIVE, 0.4186",
+        "load_bearing_stipulation": "the 0.65-0.85 nadir bracket is a quantitative reading of the adjective 'moderate' in mice and cynomolgus monkeys, not a canine measurement",
+        "blockers_remaining_on_the_delivered_route": 1,
+        "remaining_blocker": "whether a polyamine-modified anti-CD47 Fc fusion still binds canine CD47 (report 155's gap, binary and unresolved)",
+        "falsified_by": "a canine haematocrit time-course under any CD47-blocking agent; a reticulocyte response in a lymphoma-bearing dog; loss of binding by a polyamine-modified anti-canine-CD47 construct"
       }
     ],
     "proposed": [

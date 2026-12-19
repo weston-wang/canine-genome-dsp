@@ -20848,3 +20848,155 @@ def test_report_155_the_duplicate_detector_keys_on_significant_figures() -> None
     audit = audit_dependent_quantities()
     assert len(audit["duplicate_ownership"]) == 13
     assert audit["no_drift_detected"] is True
+
+
+def test_report_156_withdraws_report_155_closing_prediction() -> None:
+    """Report 155 predicted penetration engineering could not widen the index. Wrong."""
+    verdict = escape.the_prediction_in_report_155_was_wrong()
+    assert verdict["therapeutic_index_widens"] is True
+    assert "will not widen" in str(verdict["withdrawn_prediction"])
+    # The dose falls because the molar sink is unchanged while the required free
+    # concentration falls; the occupancy falls because free/(free+Kd) is sub-linear.
+    assert verdict["dose_ratio"] == pytest.approx(4.789, abs=0.01)
+    assert verdict["occupancy_ratio"] == pytest.approx(2.619, abs=0.01)
+    assert verdict["dose_ratio"] > verdict["occupancy_ratio"]
+    assert len(verdict["rows"]) == 3
+
+
+def test_report_156_erythrocyte_occupancy_falls_with_penetration() -> None:
+    """The three occupancies report 153's sink model implies at the measured multipliers."""
+    at_one = escape.erythrocyte_occupancy_at_multiplier(1.0)
+    at_floor = escape.erythrocyte_occupancy_at_multiplier(111.0)
+    at_ceiling = escape.erythrocyte_occupancy_at_multiplier(349.0)
+    assert at_one == pytest.approx(0.9953, abs=5e-4)
+    assert at_floor == pytest.approx(0.6584, abs=5e-4)
+    assert at_ceiling == pytest.approx(0.3800, abs=5e-4)
+    assert at_one > at_floor > at_ceiling
+    with pytest.raises(ValueError):
+        escape.erythrocyte_occupancy_at_multiplier(0.0)
+
+
+def test_report_156_molar_dose_is_independent_of_affinity() -> None:
+    """total -> c * sink as Kd varies, so affinity cannot lower the molar dose either."""
+    result = escape.total_dose_is_independent_of_affinity()
+    assert result["affinity_cannot_reduce_the_molar_dose"] is True
+    assert result["kd_span_fold"] == pytest.approx(500.0, rel=1e-9)
+    # A 500-fold affinity span moves the total dose by under 10%.
+    assert result["total_span_fold"] == pytest.approx(1.0953, abs=5e-3)
+    assert result["total_span_fold"] < 1.1
+
+
+def test_report_156_free_coefficient_reproduces_report_151_blocked_fraction() -> None:
+    """c is not a new number: it is the one report 151's blocked fraction implies."""
+    result = escape.total_dose_is_independent_of_affinity()
+    assert result["occupancy_factor_c"] == pytest.approx(0.42783, abs=1e-4)
+    assert result["implied_blocked_fraction"] == pytest.approx(0.29964, abs=1e-4)
+
+
+def test_report_156_steady_state_and_tolerable_occupancy_agree() -> None:
+    """The closed form and the threshold it implies must be the same statement."""
+    reserve, accel = 3.0, 4.0
+    threshold = escape.maximum_tolerable_occupancy(reserve, accel)
+    assert threshold == pytest.approx((reserve - 1.0) / accel, rel=1e-12)
+    at_threshold = escape.steady_state_red_cell_fraction(threshold, reserve, accel)
+    assert at_threshold.red_cell_fraction == pytest.approx(1.0, rel=1e-12)
+    assert at_threshold.fully_compensated is True
+    # Just past the threshold the marrow no longer keeps up.
+    past = escape.steady_state_red_cell_fraction(threshold * 1.2, reserve, accel)
+    assert past.red_cell_fraction < 1.0
+    assert past.is_anemic is True
+    # The fraction is capped at one: production never exceeds demand.
+    assert escape.steady_state_red_cell_fraction(
+        0.0, reserve, accel
+    ).red_cell_fraction == pytest.approx(1.0)
+
+
+def test_report_156_calibration_inverts_the_published_severity() -> None:
+    """Acceleration is fixed by inversion from the reported nadir at full blockade."""
+    for reserve in escape.ERYTHROPOIETIC_RESERVE_SWEEP:
+        for nadir in escape.PUBLISHED_SEVERITY_NADIR_BRACKET:
+            accel = escape.acceleration_from_published_severity(reserve, nadir)
+            assert accel > 0.0
+            full = escape.erythrocyte_occupancy_at_multiplier(1.0)
+            # Round-trip: the calibrated acceleration must reproduce the nadir.
+            assert escape.steady_state_red_cell_fraction(
+                full, reserve, accel
+            ).red_cell_fraction == pytest.approx(nadir, abs=1e-9)
+
+
+def test_report_156_compensation_grid_is_four_corners_not_eight() -> None:
+    """Two swept parameters give four corners; the counts in prose must match the code."""
+    grid = escape.compensation_grid()
+    assert len(grid) == 4
+    # At the 111-fold permeability floor the marrow compensates in half the corners;
+    # at the 349-fold ceiling it compensates in all of them.
+    assert sum(1 for row in grid if row["compensated_at_111x"]) == 2
+    assert sum(1 for row in grid if row["compensated_at_349x"]) == 4
+    # Every corner is no worse at the ceiling than at the floor.
+    for row in grid:
+        assert row["nadir_at_349x"] >= row["nadir_at_111x"]
+
+
+def test_report_156_sweep_is_informative() -> None:
+    """The first sweep on this arm since report 153 that could have refused, and does."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_occupancy_under_calibration(n=400, seed=0)
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+
+
+def test_report_156_monte_carlo_mostly_compensates_but_not_always() -> None:
+    """20 000 interior draws: compensation is the rule, not a guarantee."""
+    mc = escape.anemia_monte_carlo(n=4000, seed=23)
+    assert 0.85 < mc["fraction_fully_compensated"] < 1.0
+    assert mc["median_red_cell_fraction"] == pytest.approx(1.0, abs=1e-9)
+    assert 0.5 < mc["min_red_cell_fraction"] < 1.0
+    assert mc["p05_red_cell_fraction"] >= mc["min_red_cell_fraction"]
+    # The sampled red-cell lifespan is used, not discarded.
+    assert mc["max_clearance_per_day"] > mc["median_clearance_per_day"] > 0.0
+
+
+def test_report_156_outcome_dataclass_validates() -> None:
+    """Frozen dataclass with __post_init__ validation, per repo convention."""
+    from canine_onc.escape.l6_erythroid_reserve import ErythroidOutcome
+
+    ok = ErythroidOutcome(
+        occupancy=0.6584,
+        reserve=3.0,
+        acceleration=4.0,
+        clearance_per_day=0.03,
+        red_cell_fraction=1.0,
+    )
+    assert ok.fully_compensated is True
+    assert ok.is_anemic is False
+    for bad in (
+        {"occupancy": 1.5},
+        {"reserve": 0.5},
+        {"acceleration": -1.0},
+        {"red_cell_fraction": 0.0},
+    ):
+        kwargs = {
+            "occupancy": 0.5,
+            "reserve": 3.0,
+            "acceleration": 4.0,
+            "clearance_per_day": 0.03,
+            "red_cell_fraction": 1.0,
+            **bad,
+        }
+        with pytest.raises(ValueError):
+            ErythroidOutcome(**kwargs)
+
+
+def test_report_156_assigns_no_rate_and_does_not_move_the_route() -> None:
+    """Removing a toxicity blocker is not closure: no rate, no verdict change."""
+    decision = escape.decide_erythroid_reserve()
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["blockers_remaining_on_the_delivered_route"] == 1
+    claim = escape.erythroid_reserve_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert len(claim.provenance.stipulated_inputs) >= 5
+    assert len(escape.what_the_simulation_does_not_show()) >= 5
