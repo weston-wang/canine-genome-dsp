@@ -3971,3 +3971,42 @@ Limits and corrections:
 Net effect: the term depends on **one** unmeasured quantity instead of two, against a measured canine
 constant. **L6 remains PARTIAL; the programme remains NOT DURABLE.** One unmeasured number is not
 zero.
+
+## Report 153 — The dose is routine, and the sink is the toxicity (CP-128)
+
+Report 152 declined to compute a dose on the ground that converting a murine dose into a canine
+exposure is forbidden. Converting a murine dose is forbidden; computing the dose a target
+concentration requires is not, because it needs a **distribution volume**, which physiology bounds
+(plasma volume to ~3× it for any IgG or Fc fusion). Swept over that range, the sink-free dose for
+report 152's 624.63 nM free-plasma target is **2.37–13.00 mg/kg** — ordinary for an Fc fusion.
+Nothing is scaled from the mouse.
+
+**The erythrocyte CD47 sink is 41.5–747.2 nM**, the same order as the target; it raises the loading
+dose **2.1907-fold** (28.48 mg/kg at the demanding corner) and then decays at 0.83–1.11%/day with
+red-cell turnover. Reaching the target entails **99.53% erythrocyte CD47 occupancy**, which is the
+mechanism of the anemia PMID 27856424 reports for this class. The dose that reaches the compartment
+and the dose that causes the anemia are **one binding event** and are not separable by schedule, route
+or formulation.
+
+Limits, all load-bearing:
+
+- **Everything is inverse-linear in the 0.002 penetration coefficient**, transferred from a ~150 kDa
+  monoclonal into a nerve compartment for a 76–139 kDa fusion and measured in neither. Ten-fold worse
+  penetration multiplies every dose by ten.
+- **Tolerability is not priced.** `TOLERATED_DOSE_CEILING_MG_PER_KG = 30.0` is **stipulated and
+  swept**, with no canine dose-limiting toxicity behind it; a test asserts the label travels with it.
+  Consequently `sweep_distribution_volume` and `sweep_sink_magnitude` both return ROBUSTLY_CLOSED and
+  are **declared uninformative in-module** — the whole sampled dose distribution (max 24.84 mg/kg)
+  lies below the stipulated ceiling, so they measure the stipulation. Only
+  `sweep_penetration_coefficient` can refuse (PARAMETER_SENSITIVE, 0.6893).
+- Erythrocyte count and CD47 copies per cell are **swept physiological ranges, not canine
+  measurements**; no canine copy-number determination is in hand. Red-cell lifespan likewise.
+- Tumour and tissue CD47 add an unmodelled sink, so these doses are lower bounds on that side.
+- **No schedule is computed** — no clearance, half-life or Vd function exists in the module, asserted
+  by test. It computes what a dose reaches, never what a schedule maintains.
+
+**A 1000-fold unit error** (g/L read as mg/L) inflated every dose in the first draft; both sweeps
+returned ROBUSTLY_OPEN and exposed it. The conversion is now pinned by a unit test.
+
+Net effect: the question changed category, from an absent pharmacokinetic number to a named safety
+constraint with a computed magnitude. **L6 remains PARTIAL; the programme remains NOT DURABLE.**

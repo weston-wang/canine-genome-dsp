@@ -4689,3 +4689,40 @@ canine plasma concentration of CV1-hIgG4 at a tolerated dose.
 **Inventory / credit.** `required_blocked_fraction` imported from `l6_carried_blockade`,
 `cns_access` via `l6_brake_not_signal.cd47_arm_cns_access()`. The four canine constants are declared
 here, newly, with the source quoted at each; they have no prior owner in the package.
+
+## Report 153 — The dose is routine, and the sink is the toxicity (CP-128)
+
+**Module:** `canine_onc.escape.l6_dose_to_compartment` (30 exports).
+**Route:** L6 (lymphoma), term 7. **Moved:** no — still PARTIAL.
+
+**Finding 1 (the PK objection falls).** Report 152's refusal to compute a dose was too broad: the
+quantity needed is a distribution volume, bounded by physiology (50–150 mL/kg for any IgG/Fc fusion),
+not scaled from the murine dose. Sink-free dose for the 624.63 nM target: **2.37–13.00 mg/kg**.
+
+**Finding 2 (the sink is the toxicity).** `sink_nM = RBC × copies / N_A` = **41.5–747.2 nM**, raising
+the loading dose **2.1907×** to 28.48 mg/kg at the demanding corner. Free drug 214× over the IC₅₀
+leaves erythrocyte CD47 at **99.53%** occupancy — the mechanism of the anemia PMID 27856424 reports.
+`separable_by_schedule/route/formulation: False` — one binding equilibrium, two readings.
+
+**Finding 3 (loading, not recurring).** Maintenance is 0.83–1.11%/day (6.2–8.3 nM/day against a
+743.77 nM loading component) at a swept 90–120 day red-cell lifespan — the pharmacology behind
+priming-then-maintenance schedules. No canine priming schedule exists.
+
+**Sweep honesty** (`the_only_sweep_that_can_refuse()`): volume and sink sweeps are **ROBUSTLY_CLOSED
+and declared uninformative** — the full dose distribution (p05 3.88, median 7.39, p95 14.20, max
+24.84 mg/kg) sits below the stipulated 30 mg/kg ceiling, so they measure the stipulation. Only
+`sweep_penetration_coefficient` can refuse: **PARAMETER_SENSITIVE, 0.6893**, over 1e-4 to 1e-2 with
+the transferred 0.002 inside the bracket.
+
+**Claim:** DERIVED, load-bearing, scope `population`, **4 stipulated inputs** (distribution volume as
+a physiological constraint; erythrocyte count and copy number; the 30 mg/kg ceiling; red-cell
+lifespan). Statement ends "does not close the route".
+
+**Self-reported error:** a 1000-fold unit mistake (g/L as mg/L) in the first draft, caught by both
+sweeps returning ROBUSTLY_OPEN, now pinned by a unit test.
+
+**Inventory / credit.** No number re-declared: the two-species quadratic `inhibitory_complexes` is
+imported from `l6_receptor_occupancy_equivalence`, the IC₅₀ and the concentration requirements from
+`l6_measured_blockade_constant`, and the molecular-weight bracket is computed via that module's
+`implied_molecular_weight_kda` rather than restated. Governance after this report: 21 findings, 13
+duplicate owners, 7 prose-only, 1 unowned, 17 bounds / 1 unenforced, guards True/True, sweeps 8.

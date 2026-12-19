@@ -1091,6 +1091,24 @@
         "does_not_supply": "no canine PK for CV1-hIgG4 exists -- the source reports a murine dose of 250 ug daily and no achieved plasma concentration in any species. The module deliberately contains no PK model. The 0.002 reach coefficient is transferred from a ~150 kDa monoclonal to a 76-139 kDa fusion, the rate bracket carries two scope caveats, and the rate-versus-blockade map is still stipulated.",
         "source_discrepancy_recorded": "the paper's two mass/molar pairs imply molecular weights of 76.019 and 138.767 kDa, a ratio of 1.8254. Recorded with resolved_here=False; the molar requirement carries the verdict and the mass bracket carries none.",
         "falsified_by": "canine plasma CV1-hIgG4 below 624.63 nM at a tolerated dose, which would refute the arm on measured constants rather than on absence; or a compartment penetration below 0.002; or a measured phagocytic threshold above the achieved blockade"
+      },
+      {
+        "id": "CP-128",
+        "capability": "L6 lymphoma, term 7: the dose reaching the compartment is computable without scaling anything from the mouse, because the quantity needed is a distribution volume bounded by physiology (50-150 mL/kg for an IgG or Fc fusion). Sink-free dose for the 624.63 nM free plasma target is 2.37-13.00 mg/kg. The erythrocyte CD47 sink is 41.5-747.2 nM, raising the loading dose 2.1907-fold to 28.48 mg/kg at the demanding corner, then decaying at about 1% per day with red-cell turnover. Reaching the target entails 99.53% erythrocyte CD47 occupancy, which is the mechanism of the anemia PMID 27856424 reports for this class: the dose that reaches the compartment and the dose that causes the anemia are one binding event, not separable by schedule, route or formulation.",
+        "module": "canine_onc.escape.l6_dose_to_compartment",
+        "report": "reports/153_the_dose_is_routine_and_the_sink_is_the_toxicity.md",
+        "evidence_grade": "DERIVED",
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "continues": [
+          "CP-127"
+        ],
+        "corrects_scope_of": "CP-127's refusal to compute a dose, which was stated too broadly: converting a murine dose is forbidden, computing the dose a concentration requires is not",
+        "self_reported_error": "the first draft overstated every dose 1000-fold by treating g/L as mg/L; both sweeps returned ROBUSTLY_OPEN and exposed it, and the conversion is now pinned by a unit test",
+        "sweep_honesty": "sweep_distribution_volume and sweep_sink_magnitude both return ROBUSTLY_CLOSED and are declared uninformative in-module, because the whole sampled dose distribution lies below the STIPULATED 30 mg/kg ceiling. Only sweep_penetration_coefficient can refuse: PARAMETER_SENSITIVE at 0.6893.",
+        "does_not_supply": "every dose is inverse-linear in the transferred 0.002 penetration coefficient, measured for neither this molecule nor this compartment; tolerability is named and quantified but not priced, with no canine dose-limiting toxicity, haematocrit trajectory or priming schedule; erythrocyte count and CD47 copy number are swept physiological ranges, not canine measurements; tumour and tissue CD47 are an unmodelled further sink; and no schedule is computed, since no clearance or half-life is modelled",
+        "falsified_by": "measured penetration below about 0.0019, which puts even the demanding corner past the stipulated ceiling; canine erythrocyte CD47 copy number above 5e4 per cell; or a canine dose-limiting anemia below the required exposure, which would refute the arm on a named mechanism rather than on absence"
       }
     ],
     "proposed": [

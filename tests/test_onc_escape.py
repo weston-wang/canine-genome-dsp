@@ -18944,11 +18944,11 @@ def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> N
     assert findings[0].module == "l6_sonodynamic_arm.py"
     assert findings[0].check == "bound_declared_but_never_enforced"
     census = enforcement_census()
-    # 16 at report 144; 17 after report 150 declared LINEAGE_FACTOR_FLOOR. The count is expected to
-    # grow as modules declare bounds -- what must not grow is the unenforced count, which is the
-    # drift this detector exists to catch. The new bound is enforced (compared in this suite and
-    # carried as a value by the_glioma_bracket_is_a_conservative_floor).
-    assert census["numeric_bounds_declared"] == 17
+    # 16 at report 144; 17 after report 150's LINEAGE_FACTOR_FLOOR; 18 after report 153's
+    # TOLERATED_DOSE_CEILING_MG_PER_KG. The count is expected to grow as modules declare bounds --
+    # what must not grow is the unenforced count, which is the drift this detector exists to catch.
+    # Both new bounds are enforced (each compared in its module and carried as a value).
+    assert census["numeric_bounds_declared"] == 18
     assert census["unenforced"] == 1
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19079,10 +19079,11 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     decision = decide_bound_enforcement()
     assert decision["route_moved"] is False
     assert decision["programme_verdict"] == "NOT DURABLE"
-    # 16/15/1 at report 144; 17/16/1 after report 150's LINEAGE_FACTOR_FLOOR, which the detector
-    # finds enforced. The unenforced count is the invariant; the declared count tracks the package.
-    assert decision["n_numeric_bounds"] == 17
-    assert decision["n_enforced"] == 16
+    # 16/15/1 at report 144; 17/16/1 after report 150's LINEAGE_FACTOR_FLOOR; 18/17/1 after report
+    # 153's TOLERATED_DOSE_CEILING_MG_PER_KG. Both are found enforced. The unenforced count is the
+    # invariant; the declared count tracks the package.
+    assert decision["n_numeric_bounds"] == 18
+    assert decision["n_enforced"] == 17
     assert decision["n_unenforced"] == 1
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -20304,3 +20305,193 @@ def test_report_152_the_constant_is_measured_but_the_route_does_not_move() -> No
     assert claim.load_bearing is True
     assert "That is not closure." in claim.statement
     assert "canine" in claim.provenance.note
+
+
+# ---------------------------------------------------------------------------
+# Report 153: the dose is routine, and the sink that raises it is the toxicity
+# ---------------------------------------------------------------------------
+
+
+def test_report_153_the_dose_units_are_right() -> None:
+    """Guard on the 1000-fold error an earlier draft made: g/L is numerically mg/mL."""
+    from canine_onc.escape.l6_dose_to_compartment import dose_required_mg_per_kg
+
+    # 1 uM of a 100 kDa protein is 0.1 g/L = 0.1 mg/mL; in 100 mL/kg that is 10 mg/kg.
+    assert dose_required_mg_per_kg(1000.0, 100.0, 100.0) == pytest.approx(10.0, rel=1e-9)
+    # Linear in all three arguments.
+    assert dose_required_mg_per_kg(2000.0, 100.0, 100.0) == pytest.approx(20.0, rel=1e-9)
+    assert dose_required_mg_per_kg(1000.0, 200.0, 100.0) == pytest.approx(20.0, rel=1e-9)
+    assert dose_required_mg_per_kg(1000.0, 100.0, 200.0) == pytest.approx(20.0, rel=1e-9)
+    for bad in ((0.0, 100.0, 100.0), (1000.0, 0.0, 100.0), (1000.0, 100.0, 0.0)):
+        with pytest.raises(ValueError):
+            dose_required_mg_per_kg(*bad)
+
+
+def test_report_153_the_sink_free_dose_is_routine() -> None:
+    """2.37-13.00 mg/kg across the molecular-weight and volume brackets."""
+    from canine_onc.escape.l6_dose_to_compartment import dose_table
+
+    rows = dose_table()
+    assert len(rows) == 6
+    doses = [r["sink_free_dose_mg_per_kg"] for r in rows]
+    assert min(doses) == pytest.approx(2.374, abs=0.01)
+    assert max(doses) == pytest.approx(13.002, abs=0.01)
+    # Ordinary for an Fc fusion: nothing in the bracket exceeds 20 mg/kg.
+    assert all(d < 20.0 for d in doses)
+
+
+def test_report_153_the_erythrocyte_sink_is_avogadro_arithmetic() -> None:
+    """sink_nM = count * copies / N_A, checked against a hand calculation."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        AVOGADRO_PER_MOL,
+        erythrocyte_cd47_sink_nm,
+    )
+
+    expected = 7.0e12 * 2.0e4 / AVOGADRO_PER_MOL * 1.0e9
+    assert erythrocyte_cd47_sink_nm(7.0e12, 2.0e4) == pytest.approx(expected, rel=1e-12)
+    assert erythrocyte_cd47_sink_nm(7.0e12, 2.0e4) == pytest.approx(232.5, abs=0.5)
+    # Linear in both, and positive-only.
+    assert erythrocyte_cd47_sink_nm(1.4e13, 2.0e4) == pytest.approx(2.0 * expected, rel=1e-12)
+    with pytest.raises(ValueError):
+        erythrocyte_cd47_sink_nm(0.0, 2.0e4)
+
+
+def test_report_153_free_drug_and_total_required_are_inverses() -> None:
+    """total_drug_required_nm() inverts free_drug_nm() at the target, via the shared quadratic."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        erythrocyte_cd47_sink_nm,
+        free_drug_nm,
+        total_drug_required_nm,
+    )
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        plasma_concentration_required_nm,
+    )
+
+    sink = erythrocyte_cd47_sink_nm(7.0e12, 2.0e4)
+    total = total_drug_required_nm(sink)
+    assert free_drug_nm(total, sink) == pytest.approx(
+        plasma_concentration_required_nm(), rel=1e-6
+    )
+    # With no sink, total is the free target exactly.
+    assert total_drug_required_nm(0.0) == pytest.approx(plasma_concentration_required_nm())
+    assert free_drug_nm(100.0, 0.0) == pytest.approx(100.0)
+
+
+def test_report_153_the_sink_is_the_published_toxicity() -> None:
+    """The structural finding: target occupancy and the anemia are one binding event."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        sink_occupancy_at_target,
+        the_sink_is_the_published_toxicity,
+    )
+
+    finding = the_sink_is_the_published_toxicity()
+    assert finding["separable_by_schedule"] is False
+    assert finding["separable_by_route"] is False
+    assert finding["separable_by_formulation"] is False
+    assert finding["this_is_a_constraint_not_an_absence"] is True
+    assert "Moderate anemia" in str(finding["published_toxicity"])
+    assert sink_occupancy_at_target() > 0.99
+    assert finding["sink_bracket_nm"][0] == pytest.approx(41.5, abs=0.5)
+    assert finding["sink_bracket_nm"][1] == pytest.approx(747.2, abs=0.5)
+
+
+def test_report_153_the_sink_is_a_loading_cost() -> None:
+    """Paid once, then replaced only as red cells turn over -- about 1% per day."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        maintenance_fraction_per_day,
+        the_sink_is_a_loading_cost_not_a_recurring_one,
+    )
+
+    loading = the_sink_is_a_loading_cost_not_a_recurring_one()
+    low, high = loading["maintenance_fraction_per_day_bracket"]
+    assert 0.005 < low < high < 0.02
+    assert loading["lifespan_is_stipulated_and_swept"] is True
+    assert loading["no_canine_priming_schedule_exists"] is True
+    assert maintenance_fraction_per_day(100.0) == pytest.approx(0.01)
+    with pytest.raises(ValueError):
+        maintenance_fraction_per_day(0.0)
+
+
+def test_report_153_dose_is_inverse_linear_in_penetration() -> None:
+    """The load-bearing dependency, stated as an exact relation."""
+    from canine_onc.escape.l6_dose_to_compartment import plasma_required_at_penetration
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        plasma_concentration_required_nm,
+    )
+
+    assert plasma_required_at_penetration(0.002) == pytest.approx(
+        plasma_concentration_required_nm(), rel=1e-9
+    )
+    # Ten-fold worse penetration, ten-fold more drug.
+    assert plasma_required_at_penetration(0.0002) == pytest.approx(
+        10.0 * plasma_required_at_penetration(0.002), rel=1e-9
+    )
+    for bad in (0.0, -0.1, 1.5):
+        with pytest.raises(ValueError):
+            plasma_required_at_penetration(bad)
+
+
+def test_report_153_only_the_penetration_sweep_can_refuse() -> None:
+    """Report 150's rule applied to this module: two sweeps measure a stipulation."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        PENETRATION_SWEEP,
+        sweep_distribution_volume,
+        sweep_penetration_coefficient,
+        sweep_sink_magnitude,
+        the_only_sweep_that_can_refuse,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    assert sweep_distribution_volume(n=200).verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert sweep_sink_magnitude(n=200).verdict is RobustVerdict.ROBUSTLY_CLOSED
+    informative = sweep_penetration_coefficient(n=200)
+    assert informative.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < informative.closed_fraction < 1.0
+    honesty = the_only_sweep_that_can_refuse()
+    assert len(honesty["uninformative_sweeps"]) == 2
+    assert honesty["informative_sweep"] == "sweep_penetration_coefficient"
+    assert honesty["transferred_value_inside_the_bracket"] is True
+    assert PENETRATION_SWEEP[0] < 0.002 < PENETRATION_SWEEP[1]
+
+
+def test_report_153_the_ceiling_is_labelled_stipulated_everywhere() -> None:
+    """A made-up ceiling must never read as a tolerability finding."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        TOLERATED_DOSE_CEILING_MG_PER_KG,
+        dose_monte_carlo,
+        dose_requirement,
+    )
+
+    assert TOLERATED_DOSE_CEILING_MG_PER_KG == 30.0
+    monte = dose_monte_carlo(n=2000, seed=3)
+    assert monte["ceiling_is_stipulated_not_measured"] is True
+    assert "not a canine tolerability finding" in str(monte["what_this_is"])
+    doc = inspect.getdoc(dose_requirement.__class__) or ""
+    within = inspect.getdoc(type(dose_requirement()).within_stipulated_ceiling) or ""
+    assert "STIPULATED" in within
+    assert doc is not None
+
+
+def test_report_153_the_pk_objection_falls_but_the_route_does_not_move() -> None:
+    """A computed routine dose is not a closure while penetration and safety are open."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        decide_dose_to_compartment,
+        dose_to_compartment_claim,
+        what_is_still_not_closed,
+    )
+
+    decision = decide_dose_to_compartment()
+    assert decision["pk_objection_answered"] is True
+    assert decision["nothing_scaled_from_the_mouse"] is True
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["sink_fold_penalty"] == pytest.approx(2.1907, abs=0.001)
+    residue = what_is_still_not_closed()
+    assert len(residue) == 5
+    assert any("inverse-linear" in r for r in residue)
+    assert any("not priced" in r for r in residue)
+    claim = dose_to_compartment_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert len(claim.provenance.stipulated_inputs) == 4
+    assert "does not close the route" in claim.statement
