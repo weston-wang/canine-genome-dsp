@@ -1666,6 +1666,82 @@
           "a hand-found kind error in a module this detector reports clean",
           "a seventh instance surfaced by interprocedural inference"
         ]
+      },
+      {
+        "id": "CP-150",
+        "title": "The relief depth converts to an 87-92% SHP2 engagement requirement, i.e. 10-17 nM free",
+        "report": "reports/174_the_relief_depth_is_an_engagement_requirement.md",
+        "module": "canine_onc.escape.l6_engagement_depth",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "extends": [
+          "CP-147"
+        ],
+        "capacity_floor_question": {
+          "hypothetical_floor_if_only_activation_driven": 3.8,
+          "would_refuse_the_arm": true,
+          "both_components_phosphatase_downstream": true,
+          "evidence_pmid": "39291933",
+          "asymptote": 1.0
+        },
+        "site_count_basis": "two essential MYH9 tyrosines, head and tail (PMID 41217108)",
+        "phosphatase_to_kinase_ratio_two_site": 2.4871,
+        "ratio_is_derived_from_the_measured_total_not_fitted": true,
+        "required_engagement_two_site": [
+          0.8710017322026159,
+          0.9183235997517317
+        ],
+        "required_engagement_single_site": [
+          0.9333,
+          0.9599
+        ],
+        "fold_over_ic50_two_site": [
+          6.75204207835323,
+          11.243438703962743
+        ],
+        "chembl_target": "CHEMBL3864",
+        "chembl_records_pchembl_6": 2064,
+        "chembl_records_pchembl_8": 454,
+        "most_potent_ic50_nm_returned": 1.5,
+        "required_free_concentration_nm_at_best_in_class": [
+          10.128063117529845,
+          16.865158055944114
+        ],
+        "required_free_concentration_nm_at_10nm_cut": [
+          67.52042078353232,
+          112.43438703962742
+        ],
+        "monte_carlo": {
+          "median_required_free_concentration_nm": 39.46865640530455,
+          "fraction_met_below_100_nm": 0.8951,
+          "fraction_met_below_1_micromolar": 1.0
+        },
+        "potency_data_are_human_transfer_input_not_canine": true,
+        "canine_cns_free_concentration_established": false,
+        "binding_question_now": "the free concentration a potent SHP2 inhibitor achieves in a canine CNS sanctuary compartment",
+        "arm_closes": false,
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "what_changed": "The ask moved from a fraction of a log-range of relief, which no experiment reports, to a free compartment concentration in nanomolar, which brain-penetration work does report.",
+        "evidence_sources": [
+          "ChEMBL CHEMBL3864 human PTPN11 IC50 records",
+          "PMID 39291933 (both components phosphatase-downstream)",
+          "PMID 41217108 (two essential MYH9 tyrosines)",
+          "report 166 (12.16-fold measured total)",
+          "report 171 (relief depth bracket)"
+        ],
+        "stipulated_inputs": [
+          "that surviving phosphatase activity scales as one minus fractional engagement",
+          "that site phospho fractions combine multiplicatively into the engulfment rate",
+          "that inhibitor binding follows a one-to-one isotherm at the allosteric site"
+        ],
+        "falsified_by": [
+          "a canine CNS free concentration below ~10 nM for a potent SHP2 inhibitor",
+          "evidence that only the activation component is phosphatase-driven (reinstates a 3.8 floor)",
+          "mutagenesis showing a single essential MYH9 tyrosine"
+        ]
       }
     ],
     "proposed": [

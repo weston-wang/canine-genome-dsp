@@ -4641,3 +4641,23 @@ Corrects report 166's placeholder. Limits:
    unique within `__all__` — only the module/attribute collision was the problem.
 5. **Nothing closes.** Report 171's relief-depth requirement is unchanged. L6 remains PARTIAL and the
    programme NOT DURABLE.
+
+## Report 174 — the engagement requirement, and what a concentration table does not prove
+
+1. **No compound is shown to reach the required concentration.** The table reports what the model
+   *requires* in free compartment concentration (10.1–16.9 nM at best-in-class potency, two-site model).
+   No canine CNS free concentration is established for any SHP2 inhibitor, and that is now the binding
+   question in place of "relief depth".
+2. **The potency data are human.** ChEMBL CHEMBL3864 is human PTPN11, so every potency is `TRANSFERRED`
+   input under the orthology discipline and never a canine value. The claim carries
+   `transferred_value` and `transferred_from` accordingly.
+3. **The site count is not established and sets the entire curve.** Two essential MYH9 tyrosines come
+   from one virology mutagenesis study. The single-site reading needs 93.3%–96.0% engagement instead of
+   87.1%–91.8%, roughly doubling the concentration. It is swept over 1–3 rather than assumed.
+4. **ρ is derived, not observed.** It is fixed by forcing the model through report 166's measured
+   12.16-fold total, which makes it consistent with that measurement rather than independently verified.
+5. **A one-to-one binding isotherm and steady state are stipulated.** Cooperative allosteric binding or
+   unequilibrated engagement would move the engagement→concentration step.
+6. **Selectivity and tolerability at these concentrations are not addressed**, which for a phosphatase
+   with SHP2's signalling breadth is a real question and is outside this report.
+7. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.

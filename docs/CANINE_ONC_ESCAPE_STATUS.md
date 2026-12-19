@@ -5505,3 +5505,29 @@ comparisons, cross-function comparisons (no interprocedural inference), generic-
 name-free comprehensions and chained comparisons, and undeclared kind pairs.
 
 Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Report 171's relief-depth requirement stands.
+
+### Report 174 — `l6_engagement_depth` (CP-150, extends CP-147)
+
+Answers the pharmacological question report 171 left open, by simulation rather than by naming an assay.
+
+**Capacity floor: settled, and absent.** If only the activation component (3.2×) of report 166's
+12.16-fold total were phosphatase-driven, residual suppression could not fall below the 3.8×
+localisation component — above the 1.4475 requirement, refusing the arm. PMID 39291933 reports SHP-1/-2
+stimulation inhibits "the accumulation **and** phosphorylation" of NMM IIA, so both components are
+phosphatase-downstream and the asymptote is 1.
+
+**Dose–response: a two-site product.** PMID 41217108 reports two MYH9 tyrosines (head and tail) are
+essential, so the pro-phagocytic state is a product of two occupancies. Model:
+`residual(θ) = (1 + ρ(1−θ))ⁿ`, with **ρ fixed by the measured total, not fitted** (ρ = 2.4871 at n = 2).
+
+**Requirement.** Two-site: θ = **0.8710–0.9183**, i.e. 6.75–11.24 × IC50. Single-site: 0.9333–0.9599
+(13.99–23.94×). Against ChEMBL CHEMBL3864 (human PTPN11; 2064 records at pChEMBL ≥ 6, **454 at ≥ 8**,
+most potent returned 1.5 nM): **10.1–16.9 nM** free compartment concentration at best-in-class, 67.5–112.4
+nM at the 10 nM cut. Monte Carlo (n = 20000) median 39.5 nM, 89.5% of draws below 100 nM, 100% below 1 µM.
+
+**What it buys:** the ask moves from a fraction of a log-range of relief, which no experiment reports, to
+a free concentration in nanomolar, which brain-penetration work does. **What it does not:** no canine CNS
+free concentration is established for any SHP2 inhibitor; potency is human transfer input; the site count
+rests on one study and is swept.
+
+Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Inventory: 20 exports, 6 tests.

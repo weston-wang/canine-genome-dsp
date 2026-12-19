@@ -23103,3 +23103,100 @@ def test_report_173_the_remaining_reach_is_named_not_implied_clean() -> None:
     assert any("function boundary" in item for item in reach)
     assert any("generic bound" in item for item in reach)
     assert any("declared judgement" in item for item in reach)
+
+
+def test_report_174_the_capacity_floor_question_is_settled_by_measurement() -> None:
+    """A localisation-only floor would refuse the arm; the measurement says there is none."""
+    floor = escape.the_floor_question_is_settled_by_measurement()
+    assert floor["a_localisation_floor_would_refuse_the_arm"] is True
+    assert floor["both_components_are_phosphatase_downstream"] is True
+    assert floor["evidence_pmid"] == "39291933"
+    assert "accumulation and phosphorylation" in floor["evidence_phrase"]
+    assert floor["asymptote_is_one_not_the_localisation_component"] is True
+    assert floor["hypothetical_floor_if_only_activation_were_driven"] > float(
+        floor["required_residual_at_the_easier_end"]
+    )
+
+
+def test_report_174_the_ratio_is_pinned_by_the_measured_total() -> None:
+    """rho is derived from the 12.16-fold total, so the model reproduces it exactly."""
+    for sites in escape.SITE_COUNT_SWEEP:
+        rho = escape.phosphatase_to_kinase_ratio(sites)
+        assert rho > 0.0
+        assert math.isclose(
+            escape.residual_suppression_at_engagement(0.0, sites),
+            escape.TOTAL_SUPPRESSION,
+            rel_tol=1e-12,
+        )
+        assert math.isclose(
+            escape.residual_suppression_at_engagement(1.0, sites), 1.0, rel_tol=1e-12
+        )
+    # More sites in series means a gentler per-site ratio.
+    ratios = [escape.phosphatase_to_kinase_ratio(n) for n in (1, 2, 3)]
+    assert ratios == sorted(ratios, reverse=True)
+    with pytest.raises(ValueError):
+        escape.phosphatase_to_kinase_ratio(0)
+    with pytest.raises(ValueError):
+        escape.residual_suppression_at_engagement(1.5, 2)
+
+
+def test_report_174_the_two_site_requirement_is_the_declared_one() -> None:
+    """The headline engagement requirement must be the two-site reading, and bracketed."""
+    requirements = escape.site_count_sensitivity()
+    assert len(requirements) == 3
+    two = next(r for r in requirements if r.site_count == escape.ESSENTIAL_TYROSINE_COUNT)
+    assert escape.ESSENTIAL_TYROSINE_COUNT == 2
+    assert math.isclose(two.engagement_low, 0.8710, abs_tol=5e-4)
+    assert math.isclose(two.engagement_high, 0.9183, abs_tol=5e-4)
+    assert math.isclose(two.fold_over_ic50_low, 6.7520, abs_tol=5e-4)
+    assert math.isclose(two.fold_over_ic50_high, 11.2434, abs_tol=5e-4)
+    # The single-site reading is strictly harder: that is why the site count is swept.
+    one = next(r for r in requirements if r.site_count == 1)
+    assert one.engagement_low > two.engagement_low
+    assert one.fold_over_ic50_high > two.fold_over_ic50_high
+
+
+def test_report_174_the_ask_is_expressed_as_a_free_concentration() -> None:
+    """The conversion's whole point is a concentration a penetration study could report."""
+    rows = escape.concentration_requirement_table()
+    assert len(rows) == 9
+    best = next(
+        r for r in rows
+        if r["site_count"] == 2 and math.isclose(r["ic50_nm"], 1.5, rel_tol=1e-12)
+    )
+    assert math.isclose(best["free_concentration_nm_low"], 10.128, abs_tol=5e-3)
+    assert math.isclose(best["free_concentration_nm_high"], 16.865, abs_tol=5e-3)
+    for row in rows:
+        assert row["free_concentration_nm_low"] < row["free_concentration_nm_high"]
+    assert escape.CHEMBL_SHP2_TARGET == "CHEMBL3864"
+    assert escape.CHEMBL_POTENT_RECORD_COUNT < escape.CHEMBL_RECORD_COUNT
+
+
+def test_report_174_monte_carlo_spans_potency_and_site_count() -> None:
+    """The sweep must vary both axes and report a concentration distribution."""
+    mc = escape.engagement_depth_monte_carlo(n=4000, seed=5)
+    assert mc["min_free_concentration_nm"] < mc["median_free_concentration_nm"]
+    assert mc["median_free_concentration_nm"] < mc["max_free_concentration_nm"]
+    assert 0.0 < mc["fraction_met_below_100_nm"] < 1.0
+    assert math.isclose(mc["fraction_met_below_1_micromolar"], 1.0, rel_tol=1e-12)
+    with pytest.raises(ValueError):
+        escape.engagement_depth_monte_carlo(n=0)
+
+
+def test_report_174_potency_is_transferred_and_nothing_closes() -> None:
+    """Human potency is transfer input, and the route must not move."""
+    claim = escape.engagement_depth_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert math.isclose(claim.provenance.transferred_value, 1.5, rel_tol=1e-12)
+    assert "CHEMBL3864" in claim.provenance.transferred_from
+    decision = escape.decide_engagement_depth()
+    assert decision["canine_free_concentration_established"] is False
+    assert decision["arm_closes"] is False
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    limits = escape.what_the_engagement_model_does_not_show()
+    assert len(limits) == 7
+    assert any("REQUIRES" in lim for lim in limits)
+    assert any("canine potency" in lim for lim in limits)
