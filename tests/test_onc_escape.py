@@ -20128,3 +20128,179 @@ def test_report_151_withdraws_a_refusal_without_moving_the_route() -> None:
     assert claim.load_bearing is True
     assert len(claim.provenance.stipulated_inputs) == 3
     assert "does not close the route" in claim.statement
+
+
+# ---------------------------------------------------------------------------
+# Report 152: the blockade constant is measured, in dog, in the platform's own source
+# ---------------------------------------------------------------------------
+
+
+def test_report_152_the_canine_constants_are_as_published() -> None:
+    """The two constants PMID 27856424 reports, carried at the values it reports."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        CANINE_BINDING_EC50_NM,
+        CANINE_BLOCKADE_IC50_NM,
+        COMPETITOR_TETRAMER_NM,
+        EC50_MASS_NG_PER_ML,
+        IC50_MASS_NG_PER_ML,
+        MURINE_DAILY_DOSE_UG,
+    )
+
+    assert CANINE_BLOCKADE_IC50_NM == 2.92
+    assert IC50_MASS_NG_PER_ML == 405.2
+    assert CANINE_BINDING_EC50_NM == 0.741
+    assert EC50_MASS_NG_PER_ML == 56.33
+    assert COMPETITOR_TETRAMER_NM == 50.0
+    assert MURINE_DAILY_DOSE_UG == 250.0
+
+
+def test_report_152_blockade_curve_inverts_consistently() -> None:
+    """blocked_fraction_at() and the required concentration are exact inverses."""
+    from canine_onc.escape.l6_carried_blockade import required_blocked_fraction
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        CANINE_BLOCKADE_IC50_NM,
+        blocked_fraction_at,
+        compartment_concentration_required_nm,
+    )
+
+    assert blocked_fraction_at(CANINE_BLOCKADE_IC50_NM) == pytest.approx(0.5)
+    assert blocked_fraction_at(0.0) == 0.0
+    needed = compartment_concentration_required_nm()
+    assert blocked_fraction_at(needed) == pytest.approx(required_blocked_fraction(), abs=1e-9)
+    assert needed == pytest.approx(1.24927, abs=1e-5)
+    with pytest.raises(ValueError):
+        blocked_fraction_at(-1.0)
+
+
+def test_report_152_the_requirement_is_a_concentration() -> None:
+    """624.63 nM in plasma, 213.9-fold over the functional IC50."""
+    from canine_onc.escape.l6_brake_not_signal import cd47_arm_cns_access
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        blockade_requirement,
+        plasma_concentration_required_nm,
+        plasma_requirement_mass_bracket_ug_per_ml,
+    )
+
+    requirement = blockade_requirement()
+    assert plasma_concentration_required_nm() == pytest.approx(624.63, abs=0.01)
+    assert requirement.compartment_nm == pytest.approx(
+        requirement.plasma_nm * cd47_arm_cns_access(), rel=1e-12
+    )
+    assert requirement.fold_over_the_ic50 == pytest.approx(213.9, abs=0.1)
+    low, high = plasma_requirement_mass_bracket_ug_per_ml()
+    assert low == pytest.approx(47.48, abs=0.02)
+    assert high == pytest.approx(86.68, abs=0.02)
+    assert low < high
+
+
+def test_report_152_the_sources_own_conversions_disagree() -> None:
+    """A discrepancy in the source, recorded and deliberately not resolved."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        implied_molecular_weight_kda,
+        the_source_conversions_disagree,
+    )
+
+    disagreement = the_source_conversions_disagree()
+    assert disagreement["kda_implied_by_the_ec50_pair"] == pytest.approx(76.019, abs=0.01)
+    assert disagreement["kda_implied_by_the_ic50_pair"] == pytest.approx(138.767, abs=0.01)
+    assert disagreement["ratio"] == pytest.approx(1.8254, abs=0.001)
+    assert disagreement["resolved_here"] is False
+    assert implied_molecular_weight_kda(405.2, 2.92) == pytest.approx(138.767, abs=0.01)
+    with pytest.raises(ValueError):
+        implied_molecular_weight_kda(0.0, 2.92)
+
+
+def test_report_152_ic50_is_used_and_is_the_conservative_choice() -> None:
+    """Cheng-Prusoff direction only; K_i is not computed, because K_L is not reported."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        ic50_is_the_conservative_constant,
+    )
+
+    conservative = ic50_is_the_conservative_constant()
+    assert conservative["k_l_reported"] is False
+    assert conservative["k_i_computed_here"] is False
+    assert conservative["direction_only"] is True
+    assert conservative["measured_in_competition_against_nm"] == 50.0
+    assert "upper bound" in str(conservative["consequence"])
+
+
+def test_report_152_corrects_report_151s_carried_route() -> None:
+    """CV1 binds target CD47, not effector SIRPalpha, so the carried route is withdrawn for it."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT,
+        decide_measured_blockade_constant,
+    )
+
+    assert "binds CD47 on the TARGET cell" in THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT
+    assert "withdrawn for CV1" in THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT
+    # The thing withdrawn was already measured as minor, so the arm does not depend on it.
+    assert "8.35%" in THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT
+    corrections = decide_measured_blockade_constant()["corrections_published"]
+    assert len(corrections) == 2
+    assert any("carried route is withdrawn" in c for c in corrections)
+
+
+def test_report_152_the_rate_brackets_reagent_is_inactive_in_dogs() -> None:
+    """Second correction: Hu5F9-G4 cannot antagonise canine CD47 at all."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        the_bracket_reagent_is_inactive_in_dogs,
+    )
+
+    finding = the_bracket_reagent_is_inactive_in_dogs()
+    assert finding["bracket_source"] == "PMID 30602457"
+    assert finding["bracket_reagent"] == "Hu5F9-G4"
+    assert finding["reagent_antagonises_canine_cd47"] is False
+    assert finding["highest_concentration_tested_ug_per_ml"] == 10.0
+    assert len(finding["caveats_now_on_the_bracket"]) == 2
+    assert finding["both_run_toward"] == "understatement"
+
+
+def test_report_152_records_that_the_absence_was_never_checked() -> None:
+    """The platform asserted the constant was missing across eighteen reports."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        THE_CONSTANT_WAS_IN_THE_SOURCE_ALL_ALONG,
+    )
+
+    assert "never checked" in THE_CONSTANT_WAS_IN_THE_SOURCE_ALL_ALONG
+    assert "PMID 27856424" in THE_CONSTANT_WAS_IN_THE_SOURCE_ALL_ALONG
+    assert "inherited language" in THE_CONSTANT_WAS_IN_THE_SOURCE_ALL_ALONG
+
+
+def test_report_152_contains_no_pk_model() -> None:
+    """Deliberate absence: fitting a murine dose and reading it as canine exposure is forbidden."""
+    import pathlib as _pathlib
+
+    source = _pathlib.Path(
+        "src/canine_onc/escape/l6_measured_blockade_constant.py"
+    ).read_text(encoding="utf-8")
+    for forbidden in ("clearance", "half_life", "volume_of_distribution", "bioavail"):
+        assert f"def {forbidden}" not in source
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        decide_measured_blockade_constant,
+        what_remains_after_the_constant,
+    )
+
+    residue = what_remains_after_the_constant()
+    assert len(residue) == 5
+    assert any("canine PK measurement" in r for r in residue)
+    assert decide_measured_blockade_constant()["unmeasured_quantities_remaining"] == 1
+
+
+def test_report_152_the_constant_is_measured_but_the_route_does_not_move() -> None:
+    """A measured constant plus one unmeasured number is not a closure."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        decide_measured_blockade_constant,
+        measured_blockade_constant_claim,
+    )
+
+    decision = decide_measured_blockade_constant()
+    assert decision["constant_found_in_the_platforms_own_source"] is True
+    assert decision["requirement_is_now_a_concentration_not_a_ratio"] is True
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    claim = measured_blockade_constant_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert claim.load_bearing is True
+    assert "That is not closure." in claim.statement
+    assert "canine" in claim.provenance.note

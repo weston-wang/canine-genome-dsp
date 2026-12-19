@@ -3932,3 +3932,42 @@ Limits, all load-bearing:
 Net effect: **a false refusal is withdrawn; the route is not moved.** The term becomes a requirement
 on three finite engineerable quantities rather than a category refusal. L6 remains PARTIAL and the
 programme remains NOT DURABLE; `ClosureLedger` would refuse this as closure, correctly.
+
+## Report 152 — The blockade constant was in the source all along (CP-127)
+
+Reports 134–151 asserted that no canine SIRPα/CD47 blockade constant was in hand; report 151 built
+its whole model in the dimensionless `R = C_plasma/K_D` to avoid naming a concentration. The
+constants are in PMID 27856424, the load-bearing source all those reports cite, open access as
+PMC5454476: **IC₅₀ 2.92 nM (405.2 ng/mL)** for antagonism of canine CD47 against 50 nM canine SIRPα
+tetramers, **EC₅₀ 741 pM (56.33 ng/mL)** for binding. The absence was inherited language, repeated
+eighteen times, never checked against the full text.
+
+With the constant, the required 0.299637 blockade fraction needs **1.24927 nM in the compartment**
+and **624.63 nM in plasma** (213.9× the IC₅₀, 47.48–86.68 µg/mL).
+
+Limits and corrections:
+
+- **No canine PK for CV1-hIgG4 exists.** The source reports the murine dose (250 µg daily) and no
+  achieved plasma concentration in any species. This module deliberately contains **no PK model**;
+  a test asserts the absence of clearance/half-life/Vd/bioavailability functions. Fitting one to a
+  murine dose and reading it as canine exposure is the substitution invariant 2 forbids.
+- **IC₅₀ is used rather than Kᵢ.** By Cheng-Prusoff `Kᵢ ≤ IC₅₀` with competitor present, so the
+  requirement is an upper bound. `K_L` is unreported and `Kᵢ` is not computed — direction only.
+- **The source's two mass/molar conversions disagree**, implying 76.019 kDa and 138.767 kDa (ratio
+  1.8254). Recorded with `resolved_here: False`; the molar requirement carries the verdict and the
+  mass bracket carries none.
+- **Correction to report 151 (CP-126).** The carried route — a monocyte loading its own SIRPα and
+  carrying the complex across — is **withdrawn for CV1**, which binds CD47 on the *target*, not
+  SIRPα on the effector. It survives only for an anti-SIRPα agent. It was already measured as the
+  minor contributor (8.35%), so a claim is lost, not the arm.
+- **Correction to the rate bracket (affects CP-125).** PMID 30602457 dosed Hu5F9-G4, which
+  PMID 27856424 reports cannot antagonise canine CD47 at all. The bracket now carries two scope
+  caveats — wrong lineage and an inactive reagent — both running toward understatement, but it can no
+  longer be read as the rate CV1 would produce in a dog.
+- The 0.002 reach coefficient is transferred from a ~150 kDa monoclonal to a 76–139 kDa fusion;
+  direction conservative, magnitude unmeasured. The linear rate-versus-blockade map is still
+  stipulated.
+
+Net effect: the term depends on **one** unmeasured quantity instead of two, against a measured canine
+constant. **L6 remains PARTIAL; the programme remains NOT DURABLE.** One unmeasured number is not
+zero.

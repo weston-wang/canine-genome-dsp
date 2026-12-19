@@ -1070,7 +1070,27 @@
         ],
         "negative_result": "the carried-blockade route, this report's own hypothesis, dominates only 8.35% of closures: complex decay (0.086-864/day) outruns pool replacement (0.01-1/day). The saturable conversion of the existing coefficient is what rescues the term.",
         "does_not_supply": "R, k_off and m are all swept and unmeasured; no canine SIRPalpha K_D or plasma Cmax is in hand; the linear rate-versus-blockade map is stipulated; the conservative corner refuses and all three sweeps are parameter-sensitive",
-        "falsified_by": "R below 214 with a slow off-rate and slow replacement; or a measured phagocytic threshold above the achieved blockade, which would make the linear map worthless rather than conservative"
+        "falsified_by": "R below 214 with a slow off-rate and slow replacement; or a measured phagocytic threshold above the achieved blockade, which would make the linear map worthless rather than conservative",
+        "corrected_by": "CP-127",
+        "correction": "the carried-blockade route is withdrawn for CV1-hIgG4, which binds CD47 on the target cell rather than SIRPalpha on the effector, so there is nothing for an engrafting monocyte to load. It survives only for an anti-SIRPalpha agent. CP-126 had already measured the route as the minor contributor (8.35% of closures), so the withdrawal removes a claim and not the arm."
+      },
+      {
+        "id": "CP-127",
+        "capability": "L6 lymphoma, term 7: the canine blockade constants were in the platform's own load-bearing source throughout. PMID 27856424 (PMC5454476) reports CV1-hIgG4 antagonising canine CD47 with IC50 2.92 nM (405.2 ng/mL) against 50 nM canine SIRPalpha tetramers, binding it with EC50 741 pM (56.33 ng/mL), and Hu5F9-G4 unable to antagonise canine CD47 at 10 ug/mL. The required 0.299637 blockade fraction therefore needs 1.24927 nM in the compartment and 624.63 nM in plasma, 213.9-fold over the IC50. The term now turns on ONE unmeasured quantity, canine plasma concentration at a tolerated dose, rather than on a ratio of two.",
+        "module": "canine_onc.escape.l6_measured_blockade_constant",
+        "report": "reports/152_the_blockade_constant_was_in_the_source_all_along.md",
+        "evidence_grade": "MEASURED",
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "corrects": [
+          "CP-126",
+          "CP-125"
+        ],
+        "self_criticism": "reports 134-151 asserted that no canine SIRPalpha/CD47 constant was in hand. The assertion was inherited language repeated eighteen times and never checked against the full text of the paper it was about; report 151 repeated it one turn before the check.",
+        "does_not_supply": "no canine PK for CV1-hIgG4 exists -- the source reports a murine dose of 250 ug daily and no achieved plasma concentration in any species. The module deliberately contains no PK model. The 0.002 reach coefficient is transferred from a ~150 kDa monoclonal to a 76-139 kDa fusion, the rate bracket carries two scope caveats, and the rate-versus-blockade map is still stipulated.",
+        "source_discrepancy_recorded": "the paper's two mass/molar pairs imply molecular weights of 76.019 and 138.767 kDa, a ratio of 1.8254. Recorded with resolved_here=False; the molar requirement carries the verdict and the mass bracket carries none.",
+        "falsified_by": "canine plasma CV1-hIgG4 below 624.63 nM at a tolerated dose, which would refute the arm on measured constants rather than on absence; or a compartment penetration below 0.002; or a measured phagocytic threshold above the achieved blockade"
       }
     ],
     "proposed": [

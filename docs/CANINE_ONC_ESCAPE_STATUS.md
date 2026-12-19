@@ -4651,3 +4651,41 @@ brackets). Statement contains "does not close the route".
 AST that this module owns neither 0.3304 nor 0.299637. Governance after this report is unchanged:
 21 dependent-quantity findings, 13 duplicate owners, 7 prose-only, 1 unowned, 17 bounds with 1
 unenforced, guards True/True, sweeps 8.
+
+## Report 152 — The blockade constant was in the source all along (CP-127)
+
+**Module:** `canine_onc.escape.l6_measured_blockade_constant` (22 exports).
+**Route:** L6 (lymphoma), term 7. **Moved:** no — still PARTIAL.
+**Corrects:** CP-126 (carried route) and a bracket caveat in CP-125.
+
+**Finding.** The canine blockade constants were in PMID 27856424 (PMC5454476) throughout: IC₅₀
+**2.92 nM** (405.2 ng/mL) against 50 nM canine SIRPα tetramers; EC₅₀ **741 pM** (56.33 ng/mL);
+Hu5F9-G4 unable to antagonise canine CD47 at 10 µg/mL; in vivo 250 µg CV1-hIgG4 daily per mouse.
+Reports 134–151 asserted the absence; it was inherited language, never checked.
+
+**Requirement, now a concentration:** 1.24927 nM in compartment → **624.63 nM plasma** = **213.9×**
+the IC₅₀ (the same threshold report 151 derived as `R`), 47.48–86.68 µg/mL. IC₅₀ used rather than Kᵢ,
+conservative by Cheng-Prusoff direction; `K_L` unreported so `Kᵢ` not computed.
+
+**Source discrepancy, recorded not resolved.** 56.33/0.741 → 76.019 kDa; 405.2/2.92 → 138.767 kDa;
+ratio 1.8254. `the_source_conversions_disagree()` returns `resolved_here: False`. The mass bracket
+carries no verdict.
+
+**Correction 1 (CP-126).** Report 151's carried route is withdrawn for CV1: it binds CD47 on the
+**target**, not SIRPα on the **effector**, so there is nothing for the monocyte to load. Survives for
+an anti-SIRPα agent. Already measured as the minor contributor (8.35% of closures).
+
+**Correction 2 (CP-125's bracket).** PMID 30602457 dosed Hu5F9-G4, inactive on canine CD47. The
+bracket now carries two scope caveats — lineage (report 150) and reagent (this report) — both toward
+understatement, but it is no longer readable as the rate CV1 would produce in a dog.
+
+**Claim:** MEASURED (the constants are canine measurements), load-bearing, scope `population`. The
+note separates the measured constants from the derived requirement, which rests on the transferred
+0.002 coefficient. Statement ends "That is not closure."
+
+**Deliberate absence:** no PK model, asserted by test. **Remaining unmeasured quantities: 1** —
+canine plasma concentration of CV1-hIgG4 at a tolerated dose.
+
+**Inventory / credit.** `required_blocked_fraction` imported from `l6_carried_blockade`,
+`cns_access` via `l6_brake_not_signal.cd47_arm_cns_access()`. The four canine constants are declared
+here, newly, with the source quoted at each; they have no prior owner in the package.
