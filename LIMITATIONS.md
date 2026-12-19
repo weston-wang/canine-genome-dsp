@@ -4683,3 +4683,40 @@ Corrects report 166's placeholder. Limits:
    closure needs bar-meeting evidence for a named mechanism. What remains missing is a canine `Kp,uu`
    for a potent SHP2 inhibitor and a canine measurement of the synaptic brake, whose 12.16-fold
    magnitude the whole chain inherits from human cells. L6 remains PARTIAL, programme NOT DURABLE.
+
+## Report 176 — which cross-species transfers are licensed (L6)
+
+- **Two transfers this chain had been making are now refused.** Report 174's
+  two-site Hill exponent `n = 2` cited a MYH9 residue pair ("Y277/1805") that does
+  not map: position 277 of human MYH9 (`P35579`) is phenylalanine, the cited
+  source names no MYH9 tyrosine, and UniProt annotates phosphotyrosines only at
+  Y11 and Y754. The refusal is of the **citation**, not of the biology — nothing
+  shows MYH9 lacks two essential tyrosines. `n` is now swept over {1, 2, 3}.
+- **The 12.16-fold brake magnitude is the least safe number in the chain.** Its
+  physical determinant is the CD47–SIRPα interface, and that interface is the most
+  divergent element of the whole axis (CD47 IgV 64.2 %, SIRPα IgV 79.2 % identical,
+  against ≥ 98 % for the intracellular machinery). Sequence gives no direction, so
+  the direction and size of any canine difference remain unknown. L6 therefore
+  cannot be closed by measuring the human brake more precisely.
+- **A granted licence is narrow.** All 17 SHP099 contact residues are identical in
+  every canine PTPN11 annotation, which removes a named falsifier for the potency
+  transfer. It does **not** prove equal potency: second-shell residues and
+  conformational dynamics are not read off sequence identity.
+- **The sensitivity band is stipulated and cannot refuse.** Applying report 150's
+  rule to this report's own band: at the p95 corner the requirement is 48.97 nM
+  against a 1000 nM ordinary-oral ceiling, so the band measures the width chosen
+  rather than a property of the biology. It is a sensitivity statement only.
+- **Canine annotations are mostly unreviewed.** PTPN11, SIRPA, CD47 and PTPN6
+  canine entries are automatic (TrEMBL). Conclusions are stated only where all
+  annotations of a gene agree; CD47 IgV identity is 64.2 % in all five, and the
+  varying global figure (60.7–68.4 %) reflects the spliced cytoplasmic tail only.
+- **Banding is an assumption.** `align_orthologues` refuses any alignment whose
+  optimal path reaches the band edge; the banded results were validated against a
+  full unbanded alignment of every pair.
+- **A defect introduced and removed inside this report.** The module first
+  redeclared five values owned elsewhere (12.16, 1.5 nM, 1000 nM, 11.24 and report
+  171's 0.8519 log-fraction). `audit_dependent_quantities()` caught the last as a
+  new unowned rate literal (census 21 → 22); all five now read from their owners
+  and the census is back to 21 / 13 / 7 / 1.
+- **Still missing, and unchanged by this report:** a canine `Kp,uu` for a potent
+  SHP2 inhibitor, and a canine measurement of the synaptic brake.

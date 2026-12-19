@@ -1832,6 +1832,115 @@
           "a measured canine synaptic brake materially above 12.16-fold",
           "efflux data showing the chemotype is not a P-gp substrate (collapses the sweep favourably)"
         ]
+      },
+      {
+        "id": "CP-152",
+        "title": "Canine sequence licenses the brake-relief arm's pharmacology and refuses the one number it is priced against",
+        "report": "reports/176_which_transfers_are_licensed.md",
+        "module": "canine_onc.escape.l6_brake_axis_conservation",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-150"
+        ],
+        "extends": [
+          "CP-151"
+        ],
+        "evidence_is_canine_not_transferred": true,
+        "structural_basis": {
+          "pdb_id": "5EHR",
+          "ligand_code": "5OD",
+          "cutoff_angstrom": 4.5,
+          "contact_residues": 17,
+          "independent_chains_agreeing": 2,
+          "canine_annotations_checked": 3,
+          "contacts_identical_in_every_annotation": true
+        },
+        "conservation_gradient_identity": {
+          "SHP2 (PTPN11) | SHP099 contact set, PDB 5EHR": 1.0,
+          "SHP2 (PTPN11) | whole protein": 0.9933,
+          "MYH9 (NM-IIA) | whole protein": 0.9827,
+          "SHP-1 (PTPN6) | whole protein": 0.9597,
+          "SIRPa (SIRPA) | cytoplasmic tail": 0.8909,
+          "SIRPa (SIRPA) | Ig-like V-type domain": 0.7925,
+          "CD47 | Ig-like V-type domain": 0.6422
+        },
+        "ligand_interface_is_the_least_conserved_element": true,
+        "sirpa_itims_conserved": 4,
+        "myh9": {
+          "global_identity": 0.982653,
+          "human_tyrosines": 34,
+          "conserved": 32,
+          "substitutions": [
+            [
+              193,
+              "Y",
+              "H"
+            ],
+            [
+              1861,
+              "Y",
+              "F"
+            ]
+          ]
+        },
+        "refutation_of_cp_150_exponent": {
+          "cited_positions": [
+            277,
+            1805
+          ],
+          "human_residue_at_277": "F",
+          "cited_source_names_no_myh9_tyrosine": true,
+          "uniprot_annotated_phosphotyrosines": [
+            11,
+            754
+          ],
+          "the_exponent_is_not_grounded": true,
+          "scope": "this refutes the citation offered for n = 2, not the underlying biology"
+        },
+        "transfer_licences": {
+          "SHP2 inhibitor potency (IC50)": "GRANTED",
+          "two-site Hill exponent n = 2": "REFUSED",
+          "12.16-fold total synaptic suppression": "REFUSED"
+        },
+        "requirement_after_refusing_two_licences": {
+          "n_samples": 4000,
+          "site_counts_sampled": [
+            1,
+            2,
+            3
+          ],
+          "stipulated_fold_band": [
+            0.5,
+            2.0
+          ],
+          "ic50_multiple_p05": 8.1457,
+          "ic50_multiple_median": 11.2678,
+          "ic50_multiple_p95": 32.6469,
+          "report_174_two_site_upper": 11.2434,
+          "median_unmoved": true,
+          "upper_tail_widening_factor": 2.9036
+        },
+        "report_150_self_check": {
+          "band_is_stipulated": true,
+          "worst_required_free_brain_nm_p95": 48.9703,
+          "ordinary_oral_free_ceiling_nm": 1000.0,
+          "the_band_can_refuse": false,
+          "the_band_measures_the_choice_of_range": true
+        },
+        "canine_brake_magnitude_established": false,
+        "arm_closes": false,
+        "route_moved": false,
+        "falsifier": "a canine measurement of CD47-SIRPa synaptic suppression that differs materially from 12.16-fold would re-price every relief-depth figure since report 171; a canine SHP2 IC50 differing materially from the human value despite the identical contact set would withdraw the granted licence",
+        "limitations": [
+          "equal potency: contact-surface identity removes a falsifier, it does not measure a canine IC50, because second-shell residues and conformational dynamics are not read off sequence identity",
+          "the canine brake magnitude: no alignment supplies the fold-suppression number that report 171 onward is expressed against",
+          "the direction of any species difference: percent identity has no sign and no quantitative map onto affinity",
+          "the canine Kp,uu that report 175 swept: transporter expression and function at the canine blood-brain barrier are not sequence questions",
+          "whether MYH9 truly has exactly two essential tyrosines: this module refutes the citation offered for that claim, not the claim itself",
+          "the two substituted MYH9 tyrosines: Y193His and Y1861Phe are reported because they exist, not because either is known to carry function"
+        ]
       }
     ],
     "proposed": [

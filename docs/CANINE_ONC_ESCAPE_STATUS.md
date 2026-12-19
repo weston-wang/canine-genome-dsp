@@ -5554,3 +5554,37 @@ What remains missing is named precisely: a canine `Kp,uu` for a potent SHP2 inhi
 measurement of the synaptic brake whose 12.16-fold magnitude is inherited from human cells.
 
 Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Inventory: 15 exports, 6 tests.
+
+## Report 176 — `l6_brake_axis_conservation` (CP-152)
+
+Audits the three human numbers the brake-relief arm is priced in, using canine
+sequence (canine data, not a transfer). Reuses `canine_onc.orthology`'s stated
+boundary — mapping is not interchangeability — and supplies the residue-level
+layer that note defers to.
+
+**Inputs and their provenance.** 17 UniProt sequences vendored at
+`data/raw/brake_axis_sequences/brake_axis.fasta` (human/canine PTPN11, MYH9,
+SIRPA, CD47, PTPN6; all canine annotations of each gene). SHP099 contact set
+computed from PDB `5EHR` ligand `5OD` at 4.5 Å, with chains A and B agreeing
+independently. SIRPα ITIMs from UniProt `P78324` feature annotations.
+
+**Conservation gradient (identity, canine vs human).** SHP099 contact set 17/17 =
+100 % · SHP2 whole protein 99.3 % · MYH9 98.3 % · SHP-1 96.0 % · SIRPα
+cytoplasmic tail 89.1 % · SIRPα IgV 79.2 % · CD47 IgV 64.2 %. Every
+ligand-binding row sits below every intracellular row.
+
+**Licences.** Potency (IC50) GRANTED; exponent `n = 2` REFUSED; 12.16-fold total
+suppression REFUSED. The last refusal is mechanistic, not an absence of data: the
+quantity's determinant is the least conserved element in the axis.
+
+**Effect of the refusals.** Sampling `n` ∈ {1,2,3} and a stipulated ×0.5–×2.0 band
+on the suppression, 4000 draws: × IC50 p05 8.14, median 11.27, p95 32.65, against
+report 174's two-site upper 11.24. The median is unmoved; the upper tail widens
+2.90×.
+
+**Self-check.** Report 150's rule applied to this report's own band: it cannot
+refuse (48.97 nM p95 vs a 1000 nM ceiling), so it measures the chosen range.
+Reported by `report_150_check_on_the_stipulated_band()`, not left to prose.
+
+**Route effect: none.** `decide_brake_axis_conservation()` returns
+`arm_closes: False`, `route_moved: False`. L6 stays PARTIAL.

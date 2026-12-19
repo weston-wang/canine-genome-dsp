@@ -23039,7 +23039,10 @@ def test_report_172_the_audit_changes_no_route_and_states_its_limits() -> None:
 def test_report_173_constant_resolution_finds_nothing_new() -> None:
     """Typing both operands against 238 named constants yields no further instance."""
     result = escape.the_blind_spot_hides_nothing()
-    assert result["constants_with_an_inferable_kind"] == 238
+    # 239 since report 176 declared BRAKE_MAGNITUDE_STIPULATED_FOLD_BAND, which the
+    # classifier correctly types as FOLD; the substantive invariant is below -- constant
+    # resolution must still surface no finding the base scan missed.
+    assert result["constants_with_an_inferable_kind"] == 239
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -23284,3 +23287,235 @@ def test_report_175_absence_of_a_ceiling_is_not_closure() -> None:
     assert any("OUT OF DOMAIN" in lim for lim in limits)
     assert any("not closure" in lim for lim in limits)
     assert "not closure" in escape.NO_STEP_IS_REFUSED_BUT_THAT_IS_NOT_CLOSURE
+
+
+# --------------------------------------------------------------------------
+# Report 176: which of the brake-axis cross-species transfers are licensed
+# --------------------------------------------------------------------------
+
+
+def test_report_176_vendored_sequences_match_their_pinned_lengths():
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    assert len(m.BRAKE_AXIS_SEQUENCES) == 17
+    for acc, (organism, gene, _reviewed, length) in m.BRAKE_AXIS_SEQUENCES.items():
+        seq = m.brake_axis_sequence(acc)
+        assert len(seq) == length, acc
+        assert organism in {"Homo sapiens", "Canis lupus familiaris"}
+        assert gene in {"PTPN11", "MYH9", "SIRPA", "CD47", "PTPN6"}
+    # the loader must refuse an accession it does not hold
+    with pytest.raises(KeyError):
+        m.brake_axis_sequence("NOT_AN_ACCESSION")
+
+
+def test_report_176_the_structural_contact_set_maps_onto_the_human_sequence():
+    """The 17 positions are from PDB 5EHR; their identities must match UniProt."""
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    human = m.brake_axis_sequence("Q06124")
+    assert len(m.SHP099_CONTACT_POSITIONS) == 17
+    for position, residue in m.SHP099_CONTACT_POSITIONS:
+        assert human[position - 1] == residue, position
+    pocket = m.allosteric_pocket_conservation()
+    assert pocket["pinned_identities_match_human_sequence"] is True
+    assert pocket["pdb_id"] == "5EHR"
+    assert pocket["ligand_code"] == "5OD"
+    assert pocket["cutoff_angstrom"] == 4.5
+
+
+def test_report_176_the_pocket_is_conserved_in_every_canine_annotation():
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    pocket = m.allosteric_pocket_conservation()
+    assert pocket["n_annotations"] == 3
+    for row in pocket["per_annotation"]:
+        assert row["contacts_identical"] == 17
+        assert row["substitutions"] == ()
+        assert row["global_identity"] > 0.99
+    assert pocket["every_annotation_fully_conserved"] is True
+
+
+def test_report_176_banded_alignment_never_trusts_a_truncated_optimum():
+    """Banding is an assumption; the guard must fire rather than return a path
+    that reached the band edge."""
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    pairs = [
+        ("Q06124", "A0A8I3PMT9"),
+        ("P35579", "Q258K2"),
+        ("P78324", "A0A8I3S2M3"),
+        ("Q08722", "A0A8I3S8N4"),
+        ("P29350", "A0A8I3PWC6"),
+    ]
+    for human, canine in pairs:
+        aln = m.align_orthologues(human, canine)
+        assert aln.touched_band_edge is False
+        assert len(aln.aligned_human) == len(aln.aligned_canine)
+    with pytest.raises(ValueError, match="band edge"):
+        m.Alignment(
+            human_accession="X",
+            canine_accession="Y",
+            aligned_human="AA",
+            aligned_canine="AA",
+            score=0,
+            touched_band_edge=True,
+        )
+
+
+def test_report_176_myh9_tyrosine_census_names_both_substitutions():
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    census = m.myh9_tyrosine_census()
+    assert census["n_human_tyrosines"] == 34
+    assert census["n_conserved"] == 32
+    assert census["substitutions"] == ((193, "Y", "H"), (1861, "Y", "F"))
+    assert census["canine_tyrosine_count"] == 33
+    assert 0.98 < census["global_identity"] < 0.99
+
+
+def test_report_176_the_cited_tyrosine_pair_does_not_map():
+    """Report 174's n = 2 rested on a residue pair that fails three checks."""
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    found = m.the_cited_tyrosine_pair_does_not_map()
+    assert found["cited_positions"] == (277, 1805)
+    assert dict(found["human_residues_there"])[277] == "F"
+    assert dict(found["human_residues_there"])[1805] == "Y"
+    assert found["positions_that_are_not_tyrosine"] == (277,)
+    assert dict(found["nearest_tyrosines"])[277] == (278, 279)
+    assert found["uniprot_annotated_phosphotyrosines"] == (11, 754)
+    assert found["the_exponent_is_not_grounded"] is True
+    # the mappable member of the pair is conserved in dog, and is reported as such
+    assert found["mappable_member_is_conserved_in_dog"] is True
+
+
+def test_report_176_sirpa_keeps_every_itim_in_both_annotations():
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    assert m.SIRPA_ITIM_TYROSINES == (429, 453, 470, 496)
+    itims = m.sirpa_itim_conservation()
+    assert len(itims["per_annotation"]) == 2
+    for row in itims["per_annotation"]:
+        assert row["itim_residues"] == ("Y", "Y", "Y", "Y")
+        assert row["itims_conserved"] == 4
+        # the wiring is better conserved than the ligand face, in every annotation
+        assert row["cytoplasmic_identity"] > row["igv_identity"]
+    assert itims["every_annotation_keeps_all_itims"] is True
+
+
+def test_report_176_the_gradient_puts_the_ligand_interface_last():
+    """The ordering is the finding: drug-contact surface first, ligand face last."""
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    rows = m.conservation_gradient()
+    assert len(rows) == 7
+    fractions = [r.identity_fraction for r in rows]
+    assert fractions == sorted(fractions, reverse=True)
+    assert rows[0].role == "drug binding"
+    assert rows[0].identity_fraction == 1.0
+    assert rows[-1].component == "CD47"
+    assert rows[-1].role == "ligand binding"
+    assert rows[-1].n_identical == 70
+    assert rows[-1].n_positions == 109
+    # every ligand-binding row is below every intracellular row
+    ligand = [r.identity_fraction for r in rows if r.role == "ligand binding"]
+    internal = [r.identity_fraction for r in rows if r.role in {"enzyme", "effector", "drug binding"}]
+    assert max(ligand) < min(internal)
+    with pytest.raises(ValueError, match="unexpected role"):
+        m.ConservationRow(
+            component="X",
+            role="not a role",
+            region="r",
+            human_span=(1, 2),
+            n_identical=1,
+            n_positions=2,
+            agrees_across_annotations=True,
+        )
+
+
+def test_report_176_one_transfer_is_licensed_and_two_are_refused():
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    licences = m.transfer_licences()
+    assert len(licences) == 3
+    granted = [lic for lic in licences if lic.is_licensed]
+    refused = [lic for lic in licences if not lic.is_licensed]
+    assert len(granted) == 1
+    assert len(refused) == 2
+    assert granted[0].quantity == "SHP2 inhibitor potency (IC50)"
+    assert {lic.quantity for lic in refused} == {
+        "two-site Hill exponent n = 2",
+        "12.16-fold total synaptic suppression",
+    }
+    for lic in licences:
+        assert lic.basis.strip()
+        assert lic.used_by.strip()
+    with pytest.raises(ValueError, match="GRANTED or REFUSED"):
+        m.TransferLicence(quantity="q", used_by="u", verdict="MAYBE", basis="b")
+    with pytest.raises(ValueError, match="basis must be stated"):
+        m.TransferLicence(quantity="q", used_by="u", verdict="GRANTED", basis="   ")
+
+
+def test_report_176_the_monte_carlo_widens_the_tail_without_moving_the_median():
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    mc = m.engagement_requirement_monte_carlo()
+    assert mc["n_samples"] == 4000
+    assert mc["site_counts_sampled"] == (1, 2, 3)
+    assert mc["stipulated_fold_band"] == (0.5, 2.0)
+    assert mc["engagement_p05"] < mc["engagement_median"] < mc["engagement_p95"]
+    assert mc["ic50_multiple_p05"] < mc["ic50_multiple_median"] < mc["ic50_multiple_p95"]
+    # report 174's central figure survives; it is the upper tail that was understated
+    assert mc["median_agrees_with_report_174_upper"] is True
+    assert mc["widening_factor_p95_over_report_174"] > 2.0
+    # determinism
+    assert m.engagement_requirement_monte_carlo(seed=0) == mc
+
+
+def test_report_176_the_stipulated_band_is_checked_against_report_150s_rule():
+    """A band that could not refuse measures the choice of range, and says so."""
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    depth = importlib.import_module("canine_onc.escape.l6_engagement_depth")
+    chemo = importlib.import_module("canine_onc.escape.l6_chemotype_penetration")
+    check = m.report_150_check_on_the_stipulated_band()
+    # both inputs are read from their owning modules, not redeclared here
+    assert check["best_in_class_ic50_nm"] == depth.SHP2_IC50_NM_BRACKET[0]
+    assert check["ordinary_oral_free_ceiling_nm"] == chemo.ORDINARY_ORAL_FREE_PLASMA_CEILING_NM
+    assert check["the_band_can_refuse"] is not check["the_band_measures_the_choice_of_range"]
+    # as configured the band cannot refuse, and the module reports that plainly
+    assert check["the_band_can_refuse"] is False
+    assert check["the_band_measures_the_choice_of_range"] is True
+    assert check["worst_required_free_brain_nm_p95"] < check["ordinary_oral_free_ceiling_nm"]
+
+
+def test_report_176_reproduces_report_171s_governing_residual():
+    """Cross-module check: the relief-depth target must match what 171 published."""
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    relief = importlib.import_module("canine_onc.escape.l6_relief_axis_equaliser")
+    total = relief.TOTAL_SUPPRESSION
+    assert math.isclose(total, 12.16, rel_tol=1e-9)
+    governing = relief.relief_depth_requirements()[0]
+    residual = total ** (1.0 - governing.relief_log_fraction)
+    assert math.isclose(residual, governing.max_residual_suppression, rel_tol=1e-9)
+    assert math.isclose(residual, 1.4475, abs_tol=5e-4)
+    # the Monte Carlo must take its target from that owner, not from a copy
+    mc = m.engagement_requirement_monte_carlo()
+    assert math.isclose(
+        mc["report_174_two_site_upper_multiple"], 11.24, abs_tol=5e-3
+    )
+    # and the module's own inverse is consistent with report 174's forward model
+    engagement = importlib.import_module("canine_onc.escape.l6_engagement_depth")
+    theta = m._required_engagement(residual, total, 2)
+    assert math.isclose(
+        engagement.residual_suppression_at_engagement(theta, 2), residual, rel_tol=1e-9
+    )
+
+
+def test_report_176_decision_does_not_move_the_route():
+    m = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    decision = m.decide_brake_axis_conservation()
+    assert decision["n_licences"] == 3
+    assert decision["the_drug_side_transfer_is_licensed"] is True
+    assert decision["the_magnitude_transfer_is_not"] is True
+    assert decision["canine_brake_magnitude_established"] is False
+    assert decision["arm_closes"] is False
+    assert decision["route_moved"] is False
+    limits = m.what_sequence_cannot_license()
+    assert len(limits) == 6
+    assert all(isinstance(x, str) and x.strip() for x in limits)
+    claim = m.brake_axis_conservation_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "L6" in claim.tags
+    assert "negative-result" in claim.tags
