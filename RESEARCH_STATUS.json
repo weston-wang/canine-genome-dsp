@@ -753,6 +753,30 @@
         ],
         "negative_result": true,
         "is_retraction": true
+      },
+      {
+        "id": "CP-113",
+        "title": "L6 Type II photodynamic class priced in species; limiting quantity is placement",
+        "report": "reports/138_the_photodynamic_class_priced_in_species.md",
+        "module": "canine_onc.escape.l6_photodynamic_arm",
+        "claim_level": "computationally_predicted",
+        "summary": "Prices the second arm class report 136 found unenumerated, completing the L6 enumeration against the named external taxonomy. This is the one L6 arm not short of canine data: five studies, four in dogs with spontaneously occurring tumours, 24 dogs. It escapes two prior refusals. The dose-budget cap does not apply, because photodynamic selectivity is a pharmacological retention ratio rather than an integral dose, and repeated illumination gave 3 complete remissions of 5 dogs. The surface-penetration refusal does not reach an interstitially placed source: a placed fibre in canine bone produced 21305 mm3 of necrosis against a 6108 mm3 tumour, an equivalent radius of 17.2 mm, 15 times the best refused penetration. Two refusals still bind. Report 126's corollary applies unchanged, because fifteen times a geometry is still a geometry, so the limiting quantity moves to placement; the binding sub-compartment is disseminated peripheral nerve, where a fibre cannot be placed, and that refusal is structural rather than quantitative. Report 137's identifiability finding also applies, so no marking credit and no kill rate are taken. The sonodynamic sub-class, which would dissolve the placement constraint, has zero canine in-species evidence and is named, left open and deliberately unpriced. Report 137's seventh defect form caught this module's own first draft, which contained a degenerate treated-volume sweep; it was removed rather than annotated.",
+        "route": "L6",
+        "disease": "lymphoma",
+        "route_status_after": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "evidence_grade": "TRANSFERRED",
+        "load_bearing": false,
+        "scope": "stratum",
+        "scope_fraction": 0.25,
+        "sources": [
+          "PMID 19159117",
+          "PMID 37715623",
+          "PMID 19379319",
+          "PMID 37211857",
+          "PMID 15150727"
+        ],
+        "negative_result": true
       }
     ],
     "proposed": [

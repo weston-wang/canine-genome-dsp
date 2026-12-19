@@ -4119,3 +4119,42 @@ quantity whose estimator is censored at the decision boundary. Enumerated, not d
 remains at 3 of 7 forms covered syntactically.
 
 Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 138 — the Type II photodynamic class, priced in species (L6, canine lymphoma)
+
+`canine_onc.escape.l6_photodynamic_arm`. Prices the second of the two classes report 136 found
+unenumerated; the L6 arm-class enumeration is now complete against the named external taxonomy.
+
+**In-species evidence** (`canine_photodynamic_series()`, 5 entries, each carrying its own limit):
+PMID 19159117 (7 dogs, spontaneous distal-radius OSA, interstitial fibre, necrotic volume
+21,305 mm³ vs tumour 6,108 mm³, MRI + histology); PMID 37715623 (5 dogs, spontaneous, G-chlorin e6
+vascular-targeted, 3 complete remissions, one fistula); PMID 19379319 (6 dogs, spontaneous TCC,
+5-ALA, PFI 4–34 wk in 5/6, vomiting 70%, one death); PMID 37211857 (4 dogs, orthotopic prostate,
+damage depth 1–2 mm — the constraining number); PMID 15150727 (porfimer sodium distribution varies
+markedly between species, so nothing is transferred).
+
+**Escapes** (`the_two_refusals_this_class_escapes()`): the dose-budget cap, because selectivity is
+pharmacological rather than dosimetric; and the surface-penetration refusal, because a placed
+source is not a surface — equivalent radius 17.2 mm, **15×** `penetration_bracket_mm()`'s upper
+bound.
+
+**Still binding:** report 126's corollary (`FIFTEEN_TIMES_A_GEOMETRY_IS_STILL_A_GEOMETRY`) and
+report 137's identifiability finding (`NO_MARKING_CREDIT_IS_TAKEN_HERE`; the marking floor is not
+identifiable, so no marking credit and no kill rate are taken).
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.**
+`placement_refuses_the_disseminated_stratum()` — the limiting quantity moves to placement; the
+binding sub-compartment is disseminated peripheral nerve (0.75 scope) where a fibre cannot be
+placed; the refusal is **structural**, `no_value_of_the_treated_volume_rescues_it=True`. Claim
+graded **TRANSFERRED**, `load_bearing=False`, scope `stratum` 0.25 with `scope_basis`.
+
+**Self-application of report 137's seventh form.** `why_this_refusal_is_not_sweepable()` records
+that this module's first draft contained a degenerate treated-volume sweep (inner function
+returning one value for all 2002 samples) that would have read as ROBUSTLY_OPEN. Removed, not
+annotated.
+
+**Remaining open sub-class:** sonodynamic activation by focused ultrasound with sonoluminescence —
+`what_the_sonodynamic_subclass_would_change()`, `canine_in_species_evidence = 0`, status OPEN,
+deliberately unpriced.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.

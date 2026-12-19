@@ -17939,3 +17939,162 @@ def test_report_137_claim_is_derived_and_not_load_bearing() -> None:
     assert len(claim.provenance.stipulated_inputs) == 2
     assert all("not assigned" in s for s in claim.provenance.stipulated_inputs)
     assert "unidentifiable quantity is not a closed one" in claim.statement
+
+
+# --- report 138: the Type II photodynamic class, priced in species --------------------------
+
+
+def test_report_138_module_is_registered_and_credits_its_canine_sources() -> None:
+    mod = importlib.import_module("canine_onc.escape.l6_photodynamic_arm")
+    doc = inspect.getdoc(mod) or ""
+    for pmid in ("19159117", "37715623", "19379319", "37211857", "15150727"):
+        assert pmid in doc, f"report 138 must credit PMID {pmid}"
+    for name in mod.__all__:
+        assert hasattr(escape, name), f"{name} is not re-exported"
+
+
+def test_report_138_the_canine_series_is_in_species_and_each_entry_carries_its_limit() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import canine_photodynamic_series
+
+    series = canine_photodynamic_series()
+    assert len(series) == 5
+    assert sum(1 for s in series if s.spontaneous_tumours) == 4
+    assert sum(s.dogs for s in series) == 24
+    for s in series:
+        assert s.establishes.strip() and s.does_not_establish.strip()
+        assert "PMID" in s.source
+
+
+def test_report_138_canine_study_validates() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import CanineStudy
+
+    base = {
+        "name": "x",
+        "dogs": 1,
+        "spontaneous_tumours": True,
+        "establishes": "a",
+        "does_not_establish": "b",
+        "source": "PMID 1",
+    }
+    for bad in ({"dogs": 0}, {"name": " "}, {"source": ""}, {"does_not_establish": " "}):
+        kwargs = dict(base)
+        kwargs.update(bad)
+        with pytest.raises(ValueError):
+            CanineStudy(**kwargs)  # type: ignore[arg-type]
+
+
+def test_report_138_the_placed_source_radius_exceeds_the_refused_penetration() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import (
+        CANINE_OSSEOUS_NECROTIC_VOLUME_MM3,
+        CANINE_OSSEOUS_TUMOUR_VOLUME_MM3,
+        equivalent_treated_radius_mm,
+        the_two_refusals_this_class_escapes,
+    )
+    from canine_onc.escape.l6_site_resolution import penetration_bracket_mm
+
+    assert CANINE_OSSEOUS_NECROTIC_VOLUME_MM3 > CANINE_OSSEOUS_TUMOUR_VOLUME_MM3
+    radius = equivalent_treated_radius_mm()
+    assert radius == pytest.approx(17.2, abs=0.1)
+    assert radius > penetration_bracket_mm()[1]
+    escapes = the_two_refusals_this_class_escapes()
+    assert escapes["surface_penetration_refusal"]["fold_over_the_refused_bracket"] > 10.0
+    with pytest.raises(ValueError):
+        equivalent_treated_radius_mm(0.0)
+
+
+def test_report_138_escapes_two_refusals_and_is_bound_by_two() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import the_two_refusals_this_class_escapes
+
+    e = the_two_refusals_this_class_escapes()
+    escaped = {k for k, v in e.items() if not v["reaches_this_class"]}
+    binding = {k for k, v in e.items() if v["reaches_this_class"]}
+    assert escaped == {"dose_budget_cap", "surface_penetration_refusal"}
+    assert binding == {"report_126_corollary", "report_137_identifiability"}
+    # No marking credit: report 137's censoring still applies to this class.
+    assert e["report_137_identifiability"]["marking_floor_is_identifiable"] is False
+    # The adverse canine counterpoint is recorded, not hidden.
+    counterpoint = str(e["surface_penetration_refusal"]["constraining_canine_counterpoint"])
+    assert "1.0-2.0 mm" in counterpoint
+    assert "37211857" in counterpoint
+
+
+def test_report_138_refuses_the_disseminated_stratum_structurally() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import (
+        placement_refuses_the_disseminated_stratum,
+    )
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    p = placement_refuses_the_disseminated_stratum()
+    assert p["binding_subcompartment"] == binding_subcompartment().name
+    assert p["refusal_is"] == "structural"
+    assert p["no_value_of_the_treated_volume_rescues_it"] is True
+    assert p["disseminated_scope_fraction"] + p["enclosable_scope_fraction"] == 1.0
+    assert "not a volume with a boundary" in p["why"]
+
+
+def test_report_138_runs_no_degenerate_sweep_and_says_why() -> None:
+    """Report 137's seventh defect form, applied to this module's own first draft."""
+    from canine_onc.escape.l6_photodynamic_arm import why_this_refusal_is_not_sweepable
+
+    w = why_this_refusal_is_not_sweepable()
+    assert w["sweep_run"] is False
+    assert w["distinct_values_the_inner_function_would_see"] == 1
+    assert "report 137" in w["the_standard_applied"]
+    assert "first draft of this module" in w["self_application"]
+    assert not hasattr(
+        importlib.import_module("canine_onc.escape.l6_photodynamic_arm"),
+        "sweep_treated_volume",
+    )
+
+
+def test_report_138_fibre_count_applies_only_to_a_bounded_mass() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import fibres_required_for_a_bounded_mass
+
+    small = fibres_required_for_a_bounded_mass(10_000.0)
+    assert small["fibres_required"] == 1
+    big = fibres_required_for_a_bounded_mass(100_000.0)
+    assert big["fibres_required"] > small["fibres_required"]
+    assert big["applies_only_to"] == "a mass with a boundary"
+    assert "floor on the fibre count" in big["packing_is_ignored"]
+    for bad in (0.0, -1.0):
+        with pytest.raises(ValueError):
+            fibres_required_for_a_bounded_mass(bad)
+
+
+def test_report_138_names_the_remaining_open_subclass_without_pricing_it() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import (
+        what_the_sonodynamic_subclass_would_change,
+    )
+
+    s = what_the_sonodynamic_subclass_would_change()
+    assert s["status"] == "OPEN"
+    assert s["canine_in_species_evidence"] == 0
+    assert "two transfers and no measurement" in s["why_it_is_not_priced_here"]
+    assert "percent-positive gate" in s["where_the_effort_should_go"]
+
+
+def test_report_138_decision_does_not_move_the_route() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import decide_photodynamic_arm
+
+    d = decide_photodynamic_arm()
+    assert d["route_status"] == "PARTIAL"
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert d["route_moved"] is False
+    assert len(d["refusals_escaped"]) == 2
+    assert len(d["refusals_still_binding"]) == 2
+    assert d["limiting_quantity_now"].startswith("placement")
+    assert "no kill rate is taken" in d["what_did_not"]
+
+
+def test_report_138_claim_is_a_stratum_claim_not_a_population_claim() -> None:
+    from canine_onc.escape.l6_photodynamic_arm import photodynamic_claim
+
+    claim = photodynamic_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is False
+    # Report 040's machinery: a stratum claim must declare its fraction and its basis.
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 0.25
+    assert claim.provenance.scope_basis.strip()
+    assert claim.provenance.transfer_direction.strip()
+    assert "19159117" in claim.provenance.source

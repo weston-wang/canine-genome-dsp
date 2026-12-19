@@ -3428,3 +3428,45 @@ source study does not report.
 quantity whose estimator is censored at the decision boundary. Signature: a unanimous sweep whose
 every sample sits at the estimator's saturation value. Cheap check: report the number of distinct
 values a sweep's inner function saw, not only the fraction that closed.
+
+## Report 138 — the Type II photodynamic class (L6, canine lymphoma)
+
+Prices the second class report 136 left unenumerated, completing the L6 arm-class enumeration
+against the named external taxonomy. **This is the one L6 arm not short of canine data**: five
+studies, four in dogs with spontaneously occurring tumours, 24 dogs.
+
+**Two refusals it escapes.** The dose-budget cap does not apply — photodynamic selectivity is a
+pharmacological retention ratio, not an integral dose, so nothing caps illumination count the way
+50–55 Gy caps fractions (3 of 5 canine complete remissions under repeated illumination,
+PMID 37715623). The surface-penetration refusal does not reach an interstitially placed source — a
+placed fibre in canine bone gave 21,305 mm³ of necrosis against a 6,108 mm³ tumour, an equivalent
+radius of 17.2 mm, 15× the best refused penetration (PMID 19159117).
+
+**Two that still bind.** Report 126's corollary: fifteen times a geometry is still a geometry. The
+limiting quantity moves to **placement**, and the binding sub-compartment is disseminated
+peripheral nerve (3 of 4 canine reports), where a fibre cannot be placed. That refusal is
+**structural** — no treated volume rescues it, because the compartment is not a volume with a
+boundary. And report 137's identifiability finding applies unchanged: the photodynamic
+calreticulin literature uses median folds, so **no marking credit and no kill rate are taken**.
+
+**Adverse and constraining findings recorded, not hidden.** Damage extended only 1–2 mm from an
+irradiated surface in the canine prostate model (PMID 37211857) — consistent with the refused
+bracket, and the reason the osseous result turns on placement rather than on any property of light.
+Vomiting in 70% of dogs and one death in a dog with pre-existing hydronephrosis (PMID 19379319).
+One fistula requiring debridement (PMID 37715623). Porfimer sodium distribution varies markedly
+between species (PMID 15150727), so no photosensitiser PK value is transferred. Necrosis is not
+eradication; the osseous volume is a mean over 7 dogs with no reported dispersion, in bone rather
+than nerve, and no log-kill is taken from it. Canine lymphoma was not treated in any of these
+studies.
+
+**Report 137's seventh defect form caught this module's own first draft.** It contained a treated-
+volume sweep whose closure test returned False for all 2002 samples and would have been reported
+as ROBUSTLY_OPEN — precisely the named form. It was removed rather than annotated and replaced by
+`why_this_refusal_is_not_sweepable()`.
+
+**Still open, named, unpriced:** the sonodynamic sub-class (focused-ultrasound activation,
+sonoluminescence generating light in situ) would dissolve the placement constraint but has **zero**
+canine in-species evidence; pricing it would need two transfers and no measurement.
+
+Claim graded TRANSFERRED, `load_bearing=False`, **scope `stratum` at 0.25** with basis stated. L6
+remains PARTIAL; the programme remains NOT DURABLE.
