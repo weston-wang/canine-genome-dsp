@@ -4169,3 +4169,20 @@ the bug survived fifteen reports of defect-class auditing.
   is the correct behaviour of the guard and it is also the whole of the remaining gap, so anyone
   reading this route's status should know the refusal rests on a 10% margin over an uncertain bar
   rather than on a shortfall against a confident one.
+
+## Report 158 — inverting a response rate
+
+- **A median is not a floor.** The 21-day median time to response bounds the *median* dog's backbone,
+  not the slowest responder's. It is used to show report 157's surviving corner is atypical, never to
+  raise `BACKBONE_KILL_SWEEP`'s floor, and the module says so in the function that computes it.
+- **Three agents are not one.** PMID 17338160's protocol is lomustine plus L-asparaginase plus
+  prednisone; `BACKBONE_KILL_SWEEP` prices the best single agent at its top. The inversion bounds a
+  combination.
+- **Non-response bounds from above, not exactly.** A non-responding dog has gross kill *at most* the
+  bar. The true floor for those four dogs may be lower, which widens report 157's corner.
+- **The response criterion is unstated.** The abstract does not say whether response meant a 50%
+  reduction in volume or in diameter. Three readings are carried and the conclusion holds under all
+  three, which is a robustness check and not a substitute for knowing the criterion.
+- **A nodal response is not a sanctuary response.** The inversion bounds the systemic rate, which is
+  what the sweep prices; the compartment rate is that multiplied by a penetration fraction, and
+  nothing in this report measures penetration.

@@ -4979,3 +4979,36 @@ two named exits that both lie inside measured ranges.
 
 Load-bearing assumption: **that the two arms' rates add**. If a nitrosourea-damaged cell is a worse
 phagocytic target, the sixteen-corner result is withdrawn and the four-corner one stands.
+
+### Report 158 — the backbone floor is a stratum, not a convention (negative result)
+
+`canine_onc.escape.l6_backbone_floor_is_a_stratum` (16 exports, 5 tests). Lymphoma L6.
+**Route unchanged: PARTIAL. Programme verdict unchanged: NOT DURABLE.** No rate assigned.
+
+**Hypothesis tested and REFUTED.** Report 157's surviving corner rests on a backbone floor of
+0.09/day that is *numerically equal to the growth bar* — the degenerate net-zero case — in a sweep
+documented as running "the bar to the best SINGLE agent" while the same arm table sums to
+0.635–1.030/day. That looked like a convention, and a gap resting on a convention is an artifact.
+
+**It is a measurement.** PMID 17338160: lomustine (a nitrosourea, this route's class) with
+L-asparaginase and prednisone in 31 relapsed/refractory dogs, 87% overall response — **4 of 31 did
+not respond**. A dog whose burden does not fall has net kill at most zero and so gross kill at most
+the bar. The floor is the **measured non-responder stratum, 12.90%**, and report 120's rule makes it
+decisive. Report 157's corner is a real sub-population.
+
+**The median dog is not in it.** From the same paper's 21-day median time to response, the implied
+gross backbone kill is **0.12301/day** (50% volume), **0.14095/day** (30% diameter) or
+**0.18902/day** (50% diameter) — all three clear the 0.11455/day the corner needs, which matters
+because the abstract does not state its criterion. A responder may take up to **28.2 days** on the
+most conservative reading before the corner reopens.
+`sweep_time_to_response()` → **PARAMETER_SENSITIVE 0.4701** over 7–120 days, a bracket set by the
+protocol's dosing interval and its 63-day median time to progression, guarded against going vacuous.
+
+**Net effect: nothing in the verdict, something in its standing.** The refusal now rests on a measured
+non-response rate rather than on the shape of a bracket. No simulation makes those four dogs respond.
+For a median-rate dog the combined arm closes at every corner; for the 12.9% it does not, and the
+programme grades on the latter.
+
+**The median-dog figure does not raise the floor** — it bounds a three-agent combination where the
+sweep prices one agent, and is used only to show the corner is atypical. Non-response means *at most*
+the bar, so the true floor may be lower, widening the corner rather than narrowing it.

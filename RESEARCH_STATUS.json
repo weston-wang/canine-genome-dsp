@@ -1213,6 +1213,27 @@
         "closing_fractions_are_not_probabilities": true,
         "falsified_by": "a cationized anti-canine-CD47 construct that fails to bind; a permeability multiplier below 149.82x for an Fc fusion; an endoneurial phagocytic rate below 0.3304/day; evidence that nitrosourea exposure reduces phagocytic susceptibility",
         "also_fixed": "l6_brake_not_signal held the figure as a hard-coded literal in a returned dict; it now calls required_penetration_fraction, and a test fails if any module in the package writes the figure down again. The new module states it as no literal at all, in prose or constant: the platform dependent-quantity detector caught the first draft doing so in three docstrings and the prose was rewritten rather than the pinned census loosened."
+      },
+      {
+        "id": "CP-134",
+        "claim_level": "computationally_predicted",
+        "report": "reports/158_the_backbone_floor_is_a_stratum_not_a_convention.md",
+        "module": "canine_onc.escape.l6_backbone_floor_is_a_stratum",
+        "disease": "lymphoma",
+        "route": "L6",
+        "negative_result": true,
+        "statement": "Hypothesis: report 157's surviving corner is an artifact of a conventional backbone floor numerically equal to the growth bar, in a sweep documented as running 'the bar to the best SINGLE agent'. REFUTED by canine data. PMID 17338160 treated 31 dogs with relapsed or refractory multicentric lymphoma with lomustine (a nitrosourea, this route's class) plus L-asparaginase and prednisone: 87% overall response, 4 of 31 non-responders. A dog whose burden does not fall has net kill at most zero and so gross kill at most the bar, so the 0.090/day floor is the measured non-responder stratum (12.90%), which report 120's rule makes decisive. Report 157's corner is a real sub-population. Separately, the same paper's 21-day median time to response inverts to a gross backbone kill of 0.12301/day (50% volume), 0.14095/day (30% diameter) or 0.18902/day (50% diameter), all of which clear the 0.11455/day the corner needs, so the corner is not the typical dog; a responder may take up to 28.2 days on the most conservative reading before it reopens.",
+        "confirms": [
+          "CP-133"
+        ],
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "rate_assigned": null,
+        "informative_sweep": "sweep_time_to_response -> PARAMETER_SENSITIVE, 0.4701 over 7-120 days",
+        "what_changed": "nothing in the verdict and something in its standing: the refusal now rests on a measured non-response rate rather than on the shape of a swept bracket. No simulation makes those four dogs respond.",
+        "load_bearing_limit": "the median-dog inversion bounds a three-agent combination where BACKBONE_KILL_SWEEP prices one agent, so it shows the corner is atypical and does NOT raise the floor; non-response bounds the rate from above, so the true floor may be lower and the corner wider",
+        "falsified_by": "a first-line canine cohort with a 100% response rate would empty the non-responder stratum; a measured single-agent nitrosourea kill above 0.11455/day in non-responding dogs would contradict the inference; a response criterion weaker than a 50% volume reduction could reopen the corner for the median dog too"
       }
     ],
     "proposed": [

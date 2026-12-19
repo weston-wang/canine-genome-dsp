@@ -21264,3 +21264,93 @@ def test_report_157_removed_the_fourth_hard_coded_copy() -> None:
         if "0.299637" in path.read_text() or "0.29964," in path.read_text()
     ]
     assert offenders == [], f"the figure is hard-coded again in {offenders}"
+
+
+def test_report_158_the_backbone_floor_is_a_measured_stratum() -> None:
+    """The hypothesis was that report 157's corner is an artifact. It was refuted."""
+    finding = escape.the_floor_is_not_a_convention()
+    assert finding["floor_equals_the_growth_bar"] is True
+    assert finding["non_responders"] == 4
+    assert finding["cohort"] == 31
+    assert finding["non_responder_fraction"] == pytest.approx(4 / 31)
+    assert finding["report_120_rule_applies"] is True
+    decision = escape.decide_backbone_floor()
+    assert decision["hypothesis_verdict"] == "REFUTED"
+    assert decision["floor_is_a_measured_stratum"] is True
+
+
+def test_report_158_median_dog_clears_under_every_response_criterion() -> None:
+    """The paper does not state its criterion, so the conclusion must hold under all three."""
+    median = escape.median_dog_clears_the_corner()
+    assert median["every_reading_clears"] is True
+    assert len(median["rows"]) == 3
+    assert median["needed_to_close_the_corner"] == pytest.approx(0.11455, abs=1e-4)
+    grosses = [row["gross_kill_per_day"] for row in median["rows"]]
+    assert grosses[0] == pytest.approx(0.12301, abs=1e-4)
+    assert grosses[-1] == pytest.approx(0.18902, abs=1e-4)
+    # A stricter criterion implies a faster kill, so the readings must be ordered.
+    assert grosses == sorted(grosses)
+
+
+def test_report_158_inversion_validates_and_is_monotone() -> None:
+    from canine_onc.escape.l6_backbone_floor_is_a_stratum import ResponseInversion
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY
+
+    fast = escape.backbone_rate_implied_by_response(0.5, 10.0, reading="fast")
+    slow = escape.backbone_rate_implied_by_response(0.5, 40.0, reading="slow")
+    assert fast.gross_kill_per_day > slow.gross_kill_per_day
+    # Gross is net plus the bar, per the programme's growth convention.
+    assert fast.gross_kill_per_day == pytest.approx(
+        fast.net_kill_per_day + LYMPHOMA_BAR_PER_DAY, rel=1e-12
+    )
+    for bad in ({"volume_ratio": 0.0}, {"volume_ratio": 1.0}, {"days": 0.0}):
+        kwargs = {"volume_ratio": 0.5, "days": 10.0, **bad}
+        with pytest.raises(ValueError):
+            escape.backbone_rate_implied_by_response(**kwargs)
+    with pytest.raises(ValueError):
+        ResponseInversion(
+            reading="",
+            volume_ratio=0.5,
+            days=10.0,
+            net_kill_per_day=0.03,
+            gross_kill_per_day=0.12,
+        )
+
+
+def test_report_158_sweep_is_informative_and_guarded() -> None:
+    """The critical response time sits inside a bracket set by the protocol, not by the verdict."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    lo, hi = escape.TIME_TO_RESPONSE_SWEEP_DAYS
+    critical = escape.days_until_the_corner_reopens(escape.RESPONSE_CRITERION_READINGS[0][1])
+    assert lo < critical < hi
+    assert critical == pytest.approx(28.23, abs=0.05)
+    result = escape.sweep_time_to_response(n=400)
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.3 < result.closed_fraction < 0.7
+    with pytest.raises(ValueError):
+        escape.days_until_the_corner_reopens(1.0)
+
+
+def test_report_158_confirms_the_gap_and_moves_nothing() -> None:
+    """A negative result: the refusal is better founded, and still a refusal."""
+    decision = escape.decide_backbone_floor()
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["surviving_corners"] == 1
+    assert "No simulation makes those four dogs respond" in decision["what_changed"]
+    claim = escape.backbone_floor_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    # Canine, first-hand: there is no transfer to declare.
+    assert claim.provenance.transferred_value is None
+    assert claim.provenance.transfer_direction == ""
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == pytest.approx(4 / 31)
+    limits = escape.what_the_backbone_inversion_does_not_show()
+    assert len(limits) == 5
+    assert any("three agents" in text for text in limits)
+    assert any("at most the" in text for text in limits)
+    # Report 157 owns the name what_this_does_not_show; this module must not shadow it.
+    assert escape.what_this_does_not_show() != limits
