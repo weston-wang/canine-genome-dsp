@@ -113,11 +113,15 @@ from canine_onc.escape.robustness import RobustnessResult, sweep
 __all__ = [
     "CANINE_IVL_COHORT_CENTRES",
     "CANINE_IVL_COHORT_DOGS",
+    "CANINE_NEUROLYMPHOMATOSIS_REPORTS",
     "DIFFUSION_COEFFICIENT_SWEEP_CM2_S",
     "L6_SUBCOMPARTMENTS",
+    "NEUROLYMPHOMATOSIS_IS_NOT_CONFINED_TO_ONE_LINEAGE",
     "PARENCHYMAL_DEPTH_SCALE_MM",
+    "SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_COMPARTMENT",
     "THE_DEPTH_IS_SET_BY_A_SQUARE_ROOT",
     "THE_INTRAVASCULAR_FRACTION_CUTS_THE_OTHER_WAY",
+    "THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART",
     "SubCompartment",
     "binding_subcompartment",
     "csf_residence_hours",
@@ -191,6 +195,50 @@ THE_INTRAVASCULAR_FRACTION_CUTS_THE_OTHER_WAY: str = (
     "growth-versus-kill bar may not be the right lethality model for it; flagged, not resolved."
 )
 
+#: Canine neurolymphomatosis case material establishing that the peripheral nerve
+#: sub-compartment exists in dogs. Four independent reports across both lineages, plus the
+#: named external taxonomy's own cohort.
+CANINE_NEUROLYMPHOMATOSIS_REPORTS: int = 4
+
+#: Of the named taxonomy's 37-dog cohort, the T-cell share; peripheral nerve involvement is
+#: "a frequent feature of" PTCL, the predominant T-cell subtype (PMID 27511313).
+NEUROLYMPHOMATOSIS_IS_NOT_CONFINED_TO_ONE_LINEAGE: str = (
+    "PTCL dominates it -- PMID 30129396 (CD3+/CD20+ PTCL, peripheral nerve bundles "
+    "infiltrated in various organs with normal-sized peripheral lymph nodes), PMID 40702997 "
+    "(CD3+ T-cell, spinal nerve roots and ganglia), PMID 24419974 (T-cell, radial nerves and "
+    "caudal brachial plexus) -- but it is not confined to T-cell: PMID 21900543 documents "
+    "B-cell neurolymphomatosis in a femoral nerve causing complete limb paralysis, CD79a+ "
+    "and Pax5+, with bone marrow spared. The compartment is therefore reachable by the "
+    "platform's index subtype as well as by the subtype the taxonomy associates with it."
+)
+
+#: The in-compartment evidence that matters for closure: systemic therapy was given and the
+#: nerve compartment did not clear. This is a measurement inside the compartment, not an
+#: absence of one.
+SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_COMPARTMENT: str = (
+    "Two canine cases record therapy given and the compartment not cleared. PMID 40702997: "
+    "'Chemotherapy ensued with no improvement of clinical signs. Cerebrospinal fluid "
+    "reanalysis still revealed a mild lymphocytic pleocytosis', with necropsy showing "
+    "intraneural and intra-ganglionic infiltration. PMID 24419974: lomustine -- a "
+    "CNS-penetrant nitrosourea -- 'coadministration of lomustine and irradiation was "
+    "started. However, this therapy was ineffective', with necropsy showing neoplastic "
+    "tissue extending into the subarachnoid space. Report 034's rule applies in the same "
+    "direction it always has: these are finite outcomes, not censored ones, so they refute "
+    "rather than close. The refusal here rests on experiments that were run."
+)
+
+#: The anatomy that makes this compartment a conjunction in its own right (PMID 40702997).
+THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART: str = (
+    "PMID 40702997 found infiltration that was 'intraspinal-subdural AND intraneural, as "
+    "well as intra-ganglionic'. Spinal nerve roots lie within the subarachnoid space and are "
+    "bathed in CSF, so the proximal root is CSF-facing; the endoneurium distal to it sits "
+    "behind the blood-nerve barrier, and PMID 30129396 found nerve bundles infiltrated 'in "
+    "various organs', which no intrathecal route reaches at all. Under report 120's rule the "
+    "sealed part sets the requirement, so the compartment is recorded as reached by neither "
+    "route even though part of it is CSF-facing. Crediting the CSF-facing part would be "
+    "exactly the averaging report 129 was retracted for."
+)
+
 #: The three sub-compartments, each with canine evidence.
 L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
     SubCompartment(
@@ -225,6 +273,21 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         reached_intraventricularly=False,
         reached_systemically=True,
         characteristic_depth_mm=PARENCHYMAL_DEPTH_SCALE_MM,
+    ),
+    SubCompartment(
+        name="peripheral nerve (neurolymphomatosis)",
+        canine_evidence=(
+            "PMID 27511313: peripheral nerve involvement 'a frequent feature of' PTCL in a "
+            "37-dog necropsy cohort, the named external taxonomy itself; plus four "
+            "independent canine reports across both lineages -- PMID 40702997 (spinal nerve "
+            "roots and ganglia, intraneural and intra-ganglionic infiltration, CD3+), "
+            "PMID 24419974 (radial nerves and caudal brachial plexus, C8 spinal nerve biopsy), "
+            "PMID 30129396 (peripheral nerve bundles in various organs, CD3+/CD20+ PTCL), "
+            "PMID 21900543 (femoral nerve, B-cell, CD79a+/Pax5+, complete limb paralysis)"
+        ),
+        reached_intraventricularly=False,
+        reached_systemically=False,
+        characteristic_depth_mm=None,
     ),
 )
 
@@ -309,7 +372,11 @@ def sweep_diffusion_coefficient(*, n: int = 2000, seed: int = 0) -> RobustnessRe
 
 
 def l6_is_not_one_compartment() -> dict[str, object]:
-    """The site resolution: three sub-compartments, each with canine evidence."""
+    """The site resolution: the sub-compartments of L6, each with canine evidence.
+
+    The count is derived, never stated, so that adding a compartment cannot leave a
+    stale number behind. Report 133 added the fourth.
+    """
     return {
         "subcompartments": tuple(sc.name for sc in L6_SUBCOMPARTMENTS),
         "each_carries_canine_evidence": all(
@@ -338,14 +405,28 @@ def l6_is_not_one_compartment() -> dict[str, object]:
 
 
 def binding_subcompartment() -> SubCompartment:
-    """The sub-compartment that sets L6's requirement: the one intraventricular cannot reach."""
+    """The sub-compartment that sets L6's requirement, by report 120's rule.
+
+    "Least accessible" is an ordering over *access*, not over depth. A compartment reached by
+    neither route strictly dominates one that is merely deep but systemically reached, so
+    accessibility is applied first and depth only breaks ties inside an accessibility class.
+
+    Before report 133 this ranked by ``characteristic_depth_mm`` alone, which was adequate
+    while every unreached compartment was depth-limited. It is not adequate once a
+    barrier-limited compartment with no characteristic depth is in the partition: ranking by
+    depth would score it 0.0 and let a 10 mm parenchymal compartment outrank a compartment
+    nothing reaches at all. That would have hidden the new compartment rather than reported
+    it, so the ordering is corrected here.
+    """
     unreached = [sc for sc in L6_SUBCOMPARTMENTS if not sc.reached_intraventricularly]
     if not unreached:
         raise ValueError(
             "no sub-compartment is out of intraventricular reach; the partition below would "
             "be vacuous and must be re-derived rather than reported"
         )
-    return max(unreached, key=lambda sc: sc.characteristic_depth_mm or 0.0)
+    reached_by_neither = [sc for sc in unreached if not sc.reached_systemically]
+    pool = reached_by_neither or unreached
+    return max(pool, key=lambda sc: sc.characteristic_depth_mm or 0.0)
 
 
 def the_binding_subcompartment_is_the_one_already_refused() -> dict[str, object]:

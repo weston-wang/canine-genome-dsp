@@ -15772,7 +15772,8 @@ def test_124_every_subcompartment_carries_canine_evidence() -> None:
         l6_is_not_one_compartment,
     )
 
-    assert len(L6_SUBCOMPARTMENTS) == 3
+    # report 133 added the fourth (peripheral nerve); the count is asserted, not the old 3
+    assert len(L6_SUBCOMPARTMENTS) == 4
     for sc in L6_SUBCOMPARTMENTS:
         assert "PMID" in sc.canine_evidence or "report" in sc.canine_evidence
     # a sub-compartment cannot be asserted without canine evidence
@@ -15794,20 +15795,33 @@ def test_124_every_subcompartment_carries_canine_evidence() -> None:
         )
     p = l6_is_not_one_compartment()
     assert p["each_carries_canine_evidence"] is True
-    assert p["reached_by_neither"] == ()  # every sub-compartment has some route to it
+    # report 133: the peripheral nerve compartment is reached by neither route, which is
+    # exactly why it became binding. Before 133 this tuple was empty.
+    assert p["reached_by_neither"] == ("peripheral nerve (neurolymphomatosis)",)
 
 
-def test_124_the_binding_subcompartment_is_the_parenchymal_one() -> None:
+def test_124_133_the_binding_subcompartment_is_now_the_nerve_one() -> None:
+    """Report 133 displaced the parenchymal compartment as binding.
+
+    Accessibility dominates depth under report 120's rule: a compartment reached by neither
+    route strictly dominates one that is merely deep but systemically reached.
+    """
     from canine_onc.escape.l6_site_resolution import (
+        L6_SUBCOMPARTMENTS,
         binding_subcompartment,
         the_binding_subcompartment_is_the_one_already_refused,
     )
 
     b = binding_subcompartment()
-    assert "parenchymal" in b.name
+    assert "nerve" in b.name
     assert b.reached_intraventricularly is False
-    assert b.reached_systemically is True
-    assert b.characteristic_depth_mm == 10.0
+    assert b.reached_systemically is False
+    # barrier-limited, so no characteristic depth is asserted -- and depth must not be what
+    # ranks it, or a 10 mm parenchymal compartment would outrank it
+    assert b.characteristic_depth_mm is None
+    parenchymal = next(sc for sc in L6_SUBCOMPARTMENTS if "parenchymal" in sc.name)
+    assert parenchymal.characteristic_depth_mm == 10.0
+    assert parenchymal.reached_systemically is True
 
     why = the_binding_subcompartment_is_the_one_already_refused()
     assert why["binding_subcompartment"] == b.name
@@ -15824,7 +15838,8 @@ def test_124_the_intraventricular_route_serves_two_and_misses_the_third() -> Non
 
     r = the_route_named_in_report_123_is_now_exhausted()
     assert r["what_it_does_serve"] == ("CSF-suspended", "leptomeningeal adherent")
-    assert "parenchymal" in r["what_it_cannot_serve"]
+    # report 133: the compartment the intraventricular route cannot serve is now the nerve one
+    assert "nerve" in r["what_it_cannot_serve"]
     assert r["shortfall_fold_at_the_generous_end"] == pytest.approx(8.74, abs=0.02)
     assert r["sweep_verdict"] == "ROBUSTLY_OPEN"
     # no rate was invented for an abstract that does not report one
@@ -16239,18 +16254,21 @@ def test_neuroanatomical_pattern_validates() -> None:
             escape.NeuroanatomicalPattern(**{**ok, **bad})
 
 
-def test_the_platform_l6_partition_is_short_against_the_taxonomy() -> None:
+def test_the_platform_l6_partition_gap_was_closed_by_report_133() -> None:
+    """The gap this finding recorded is closed, and closing it served nothing."""
     gap = escape.enumeration_gap()
-    assert gap["n_platform"] == 3
+    assert gap["n_platform"] == 4
     assert gap["n_taxonomy_patterns"] == 6
-    assert gap["n_platform"] < gap["n_taxonomy_patterns"]
-    assert gap["missing_from_platform"] == ("peripheral nerve (neurolymphomatosis)",)
+    assert gap["missing_from_platform"] == ()
+    assert gap["gap_is_closed"] is True
     assert gap["missing_subtype_share_of_cohort"] == pytest.approx(16.0 / 37.0, rel=1e-9)
     assert gap["the_barrier"] == "blood-nerve barrier"
-    # recorded, not silently patched
-    assert "recorded, not patched" in gap["action_taken"]
-    # and genuinely absent from the package
-    assert not any("nerve" in sc.name for sc in escape.L6_SUBCOMPARTMENTS)
+    assert "closed by report 133" in gap["action_taken"]
+    # the compartment is now in the package
+    assert any("nerve" in sc.name for sc in escape.L6_SUBCOMPARTMENTS)
+    # enumerating it is not serving it
+    assert "not serving it" in gap["closing_the_gap_did_not_close_the_route"]
+    assert any(p.name == "peripheral nerve" for p in escape.unserved_patterns())
 
 
 def test_the_residue_is_the_perivascular_compartment_of_the_index_subtype() -> None:
@@ -17033,6 +17051,156 @@ def test_report_132_does_not_promote_l6_or_the_programme():
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     assert "NOT DURABLE" in the_arm_does_not_close_l6()
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+# ---------------------------------------------------------------------------
+# Report 133: the L6 compartment the platform had never enumerated.
+# ---------------------------------------------------------------------------
+
+
+def test_report_133_module_is_exported_without_duplicates():
+    mod = importlib.import_module("canine_onc.escape.l6_peripheral_nerve_sanctuary")
+    assert len(mod.__all__) == len(set(mod.__all__))
+    for name in mod.__all__:
+        assert hasattr(escape, name), name
+
+
+def test_report_133_the_compartment_is_enumerated_and_binding():
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import (
+        the_compartment_is_enumerated_not_served,
+    )
+
+    state = the_compartment_is_enumerated_not_served()
+    assert state["n_subcompartments"] == 4
+    assert state["reached_intraventricularly"] is False
+    assert state["reached_systemically"] is False
+    assert state["is_now_binding"] is True
+    assert state["characteristic_depth_mm"] is None
+    assert "PMID 27511313" in state["canine_evidence"]
+
+
+def test_report_133_closing_the_gap_is_stated_not_to_be_progress():
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import closing_the_gap_made_l6_worse
+
+    said = closing_the_gap_made_l6_worse()
+    assert "no better served" in said
+    assert "no closer to closing" in said
+
+
+def test_report_133_requirements_split_effector_from_target():
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import the_effector_is_not_the_constraint
+
+    reqs = the_effector_is_not_the_constraint()
+    supplied = {r.term for r in reqs if r.is_supplied}
+    missing = {r.term for r in reqs if not r.is_supplied}
+    # the effector side is solved and the rate side is not the constraint
+    assert "effector presence" in supplied
+    assert "effector renewal across the barrier" in supplied
+    assert "clearance rate against the guarded bar" in supplied
+    # the deficit is on the target side, and there are exactly two missing terms
+    assert missing == {
+        "target surface signal to engage",
+        "opsonin delivery to the endoneurium of a nerve trunk",
+    }
+    for r in reqs:
+        assert r.evidence_or_gap.strip()
+
+
+def test_report_133_requirement_validates_its_inputs():
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import NerveArmRequirement
+
+    with pytest.raises(ValueError):
+        NerveArmRequirement(term="  ", is_supplied=True, evidence_or_gap="x")
+    with pytest.raises(ValueError):
+        NerveArmRequirement(term="t", is_supplied=True, evidence_or_gap="   ")
+
+
+def test_report_133_resident_rate_clears_the_bar_without_a_modifier():
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import resident_nerve_rate_bracket
+
+    bracket = resident_nerve_rate_bracket()
+    floor, ceiling = bracket["bracket_per_day"]
+    assert floor < ceiling
+    assert bracket["floor_clears_the_bar"] is True
+    assert bracket["modifier_is_needed"] is False
+    assert bracket["multiplier_required_at_the_worst_corner"] < 1.0
+    assert floor >= GUARDED_BAR_PER_DAY
+    # the bracket is transferred, and says so
+    assert "transferred" in bracket["transferred_from"]
+
+
+def test_report_133_replacement_model_is_consistent_and_validated():
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import (
+        TREATMENT_WINDOW_DAYS,
+        modified_fraction_after,
+        replacement_rate_for_fraction,
+    )
+
+    for fraction in (0.5, 0.9, 0.99):
+        rate = replacement_rate_for_fraction(fraction)
+        assert modified_fraction_after(rate) == pytest.approx(fraction, rel=1e-9)
+    # faster replacement reaches more of the pool
+    assert modified_fraction_after(0.2) > modified_fraction_after(0.05)
+    # and longer windows do too
+    assert modified_fraction_after(0.05, TREATMENT_WINDOW_DAYS * 2) > modified_fraction_after(0.05)
+    for bad in (0.0, -1.0):
+        with pytest.raises(ValueError):
+            modified_fraction_after(bad)
+    for bad_fraction in (0.0, 1.0, 1.5):
+        with pytest.raises(ValueError):
+            replacement_rate_for_fraction(bad_fraction)
+    with pytest.raises(ValueError):
+        replacement_rate_for_fraction(0.5, 0.0)
+
+
+def test_report_133_replacement_sweep_is_declared_not_load_bearing():
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import sweep_replacement_rate
+
+    swept = sweep_replacement_rate()
+    # it closes everywhere only because the base rate already clears the bar; the module must
+    # say so rather than bank it as a closure
+    assert any("not load-bearing" in c for c in swept.contingent_on)
+    assert any("no replacement rate is measured" in c for c in swept.contingent_on)
+
+
+def test_report_133_decision_is_open_and_localises_the_deficit():
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import (
+        decide_peripheral_nerve_compartment,
+    )
+
+    d = decide_peripheral_nerve_compartment()
+    assert d["route"] == "L6"
+    assert d["status"] == "OPEN"
+    assert d["is_the_binding_subcompartment"] is True
+    assert d["enumeration_gap_closed"] is True
+    assert d["canine_case_reports"] == 4
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert len(d["terms_missing"]) == 2
+    assert "target surface signal" in d["why_open"]
+    # the in-compartment failures are finite outcomes, so they refute
+    assert "refute rather than close" in d["in_compartment_therapy_failure"]
+
+
+def test_report_133_claim_is_transferred_and_not_load_bearing():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import nerve_claim
+
+    claim = nerve_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction == "murine and rat to canine"
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+
+
+def test_report_133_does_not_promote_the_route_or_the_programme():
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
     summary = program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()

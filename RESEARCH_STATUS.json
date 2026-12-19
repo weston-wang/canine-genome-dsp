@@ -656,6 +656,29 @@
         ],
         "route_status_changed": false,
         "programme_verdict": "NOT DURABLE"
+      },
+      {
+        "id": "CP-108",
+        "report": "reports/133_the_l6_compartment_the_platform_had_never_enumerated.md",
+        "module": "canine_onc.escape.l6_peripheral_nerve_sanctuary",
+        "claim": "The L6 enumeration gap report 132 named is closed: peripheral nerve (neurolymphomatosis) is added to the partition on five canine sources across both lineages. It is reached by neither the intraventricular nor the systemic route and is therefore the binding sub-compartment, displacing the merely-deep intraparenchymal one; binding_subcompartment() was corrected so accessibility dominates depth. The compartment's deficit is localised to the TARGET surface signal: its resident endoneurial effector is present, measured sufficient for antibody-directed phagocytosis under 95% depletion of circulating cells, and renewed from the circulation by monocytes that engraft efficiently, and the transferred rate bracket clears the guarded bar at its worst corner with the required multiplier at 0.2996, below one.",
+        "verdict": "OPEN",
+        "why_open": "no opsonin reaches the endoneurium of a nerve trunk on a subtype that carries one: the blood-nerve barrier is non-uniform but trunks and nerve bundles in other organs are sealed, and the associated subtype is PTCL against a CD20-only opsonin. Two canine cases record therapy given and the compartment not cleared, which under report 034's rule refutes rather than closes. Closing the enumeration gap served nothing: L6 is better characterised and no better served",
+        "grade": "TRANSFERRED",
+        "transfer_direction": "murine and rat to canine",
+        "pmids": [
+          27511313,
+          40702997,
+          24419974,
+          30129396,
+          21900543,
+          32284604,
+          32322888,
+          29153611,
+          1960538
+        ],
+        "route_status_changed": false,
+        "programme_verdict": "NOT DURABLE"
       }
     ],
     "proposed": [

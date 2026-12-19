@@ -3250,3 +3250,26 @@ and left open: effector-modifying therapy of any kind was invisible to the simul
 - **L6 is not closed by this report.** Independently of the arm, the L6 partition omits
   peripheral nerve involvement, a pattern the named external taxonomy lists (16/37 dogs,
   PTCL). Invariant 7 forbids a completeness claim while that is true.
+
+## Report 133 — peripheral nerve sub-compartment (L6)
+
+- The resident effector rate for this compartment is **transferred in** from the CNS values
+  `l6_effector_reach` owns (E:T bracket and phagocytic index increments). No nerve-specific
+  phagocytic index exists in any species, and the module reports this rather than implying a
+  compartment-specific measurement.
+- Effector biology is murine (PMID 32284604, 32322888) and rat (PMID 29153611, 1960538). Only
+  the compartment's existence and its two therapy failures are canine.
+- PMID 29153611's readout is demyelination, not tumour clearance. It is used only to evidence
+  the effector's competence for antibody-directed phagocytosis inside the nerve.
+- PMID 32284604's engraftment finding is reported in the context of nerve **injury**, not an
+  intact nerve infiltrated by lymphoma. The monocyte-replacement route is therefore recorded
+  as structure and is **not** a load-bearing step in the decision.
+- No monocyte-to-resident replacement rate is measured in any species. The sweep over it
+  returns ROBUSTLY_CLOSED only because the base resident rate already clears the bar
+  unmodified; the module declares it not load-bearing rather than banking it as a closure.
+- No `characteristic_depth_mm` is asserted for this compartment — it is barrier-limited, not
+  depth-limited — and `binding_subcompartment()` had to be corrected so that a compartment
+  with no depth is not outranked by a merely deep one.
+- **Closing the enumeration gap did not serve the compartment.** It is reached by neither
+  route and is now the binding sub-compartment. L6 is better characterised and no better
+  served.

@@ -355,19 +355,41 @@ def pattern_arm_mapping() -> tuple[dict[str, object], ...]:
 
 
 def enumeration_gap() -> dict[str, object]:
-    """Finding 1: the platform's L6 partition is short against the named taxonomy."""
+    """Finding 1, and whether it still holds: is the L6 partition short against the taxonomy?
+
+    The missing item is **derived** from the partition rather than restated, so that adding
+    the compartment closes this finding automatically and no stale literal can survive the
+    edit. Report 132 recorded that this gap blocked L6 closure independently of any arm;
+    report 133 closed it by adding the compartment with its own canine evidence.
+    """
     platform = tuple(sc.name for sc in L6_SUBCOMPARTMENTS)
+    nerve_is_enumerated = any("nerve" in name.lower() for name in platform)
+    missing = () if nerve_is_enumerated else ("peripheral nerve (neurolymphomatosis)",)
     return {
         "platform_subcompartments": platform,
         "n_platform": len(platform),
         "n_taxonomy_patterns": PATTERNS_IDENTIFIED,
-        "missing_from_platform": ("peripheral nerve (neurolymphomatosis)",),
+        "missing_from_platform": missing,
+        "gap_is_closed": nerve_is_enumerated,
         "missing_subtype_share_of_cohort": SISO_T_CELL_DOGS / SISO_COHORT_DOGS,
         "the_barrier": "blood-nerve barrier",
         "reading": THE_PLATFORM_ENUMERATION_IS_SHORT,
         "action_taken": (
-            "recorded, not patched. Editing report 124's load-bearing partition belongs in its "
-            "own report with its own canine evidence, not as a side effect of this one"
+            "closed by report 133, which added the compartment to report 124's partition with "
+            "four independent canine reports plus the taxonomy's own cohort, and corrected "
+            "binding_subcompartment() so that a barrier-limited compartment with no "
+            "characteristic depth cannot be outranked by a merely deep one"
+        )
+        if nerve_is_enumerated
+        else (
+            "recorded, not patched. Editing report 124's load-bearing partition belongs in "
+            "its own report with its own canine evidence, not as a side effect of this one"
+        ),
+        "closing_the_gap_did_not_close_the_route": (
+            "enumerating a compartment is not serving it. The compartment is now counted, is "
+            "reached by neither the intraventricular nor the systemic route, and is therefore "
+            "the binding sub-compartment under report 120's rule. L6 is worse-characterised "
+            "and no better served than before."
         ),
     }
 

@@ -3945,3 +3945,36 @@ Prices the two quantities report 131 called unpriceable, and corrects one wrong 
 - **Verdict: OPEN.** Sweeping the in-vitro-to-in-vivo gap leaves it PARAMETER_SENSITIVE, and
   the L6 enumeration gap (peripheral nerve, 16/37 dogs) blocks closure independently of any
   arm. **L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.**
+
+### Report 133 — `l6_peripheral_nerve_sanctuary` (and the L6 partition edit)
+
+Closes the enumeration gap report 132 named, and makes L6 worse by doing so.
+
+- **Partition now has four sub-compartments.** Peripheral nerve (neurolymphomatosis) added to
+  `l6_site_resolution.L6_SUBCOMPARTMENTS` on five canine sources: PMID 27511313 (the named
+  taxonomy's own 37-dog cohort, PTCL 16/37), plus PMID 40702997, 24419974, 30129396 and
+  21900543 across **both** lineages. `enumeration_gap()` now derives its missing item, so the
+  finding closes automatically and no stale literal survives.
+- **It is the binding sub-compartment.** Reached by neither the intraventricular nor the
+  systemic route, so under report 120's rule it displaced the merely-deep intraparenchymal
+  one. `binding_subcompartment()` was corrected: accessibility dominates depth, because
+  ranking by `characteristic_depth_mm` alone scores a barrier-limited compartment 0.0 and
+  would have hidden it.
+- **The refusal rests on experiments that were run.** Two canine cases record therapy given
+  and the compartment not cleared — chemotherapy with persistent CSF pleocytosis
+  (PMID 40702997) and lomustine plus irradiation "ineffective" (PMID 24419974). Report 034:
+  a finite outcome refutes.
+- **The deficit is the target surface signal, not the effector.** Resident endoneurial and
+  epineurial subsets exist (PMID 32284604, 32322888); the resident endoneurial population is
+  measured *sufficient* for antibody-directed phagocytosis under ≥95% depletion of circulating
+  cells (PMID 29153611); the pool is replaced from circulating monocytes that "engraft
+  efficiently" (PMID 32284604), so a modified effector crosses the barrier as a cell rather
+  than as an agent — report 126's requirement met by trafficking. And the transferred rate
+  bracket (0.3304–1.0477/day) clears the guarded bar at its worst corner with the required
+  multiplier at **0.2996, below one**. What is missing is an opsonin that reaches the
+  endoneurium of a nerve trunk, on a subtype that carries it: the barrier is non-uniform
+  (fenestrated ganglionic vessels, PMID 1960538) but trunks and nerve bundles in other organs
+  are sealed, and the associated subtype is PTCL against a CD20-only opsonin.
+- This is the **fourth** instance of the `ARM_TABLE` defect: it prices kill rates, and this
+  compartment needs an agent that marks a target and kills nothing. Not invented here.
+- **Verdict: OPEN. L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.**
