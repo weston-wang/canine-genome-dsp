@@ -4515,3 +4515,23 @@ Limits:
    remaining route to a closed arm on the governing stratum. The uncertainty was relocated, not
    reduced.
 7. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.
+
+## Report 168 — the trained axis is CD47-null, and that fixes both branches of σ
+
+Corrects report 166's placeholder. Limits:
+
+1. **The stage attribution is still unresolved, and it is now the whole of what remains.** Both
+   answers are quantified — myosin branch misses the governing stratum by 2.49–3.37×, basal branch
+   clears it with 1.37–3.26× headroom — and nothing retrieved chooses between them.
+2. **The trained axis is not measured.** The CD47-null bead arm stands in for bacteria and zymosan on
+   the argument that a microbial surface presents no mammalian CD47. That is a biological
+   identification carried as a stipulated input; a microbial ligand engaging canine SIRPα voids it.
+3. **The identity σ = f is exact only under single-stage enhancement.** If a trained enhancement
+   raises both stages, σ lies between the branches at a position set by the split, and neither the
+   identity nor the myosin arithmetic applies alone. No retrieved measurement excludes a mixed
+   enhancement.
+4. **Every number is transferred from human cells**, and PMID 18332220 reports that species differ in
+   SIRPα interaction strength.
+5. **Report 167's ceiling is untouched.** This correction raises the myosin branch's *ratio*, not the
+   myosin *share*, so the capacity refusal of a brake-relief arm stands.
+6. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.

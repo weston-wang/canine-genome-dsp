@@ -5349,3 +5349,36 @@ only remaining route to a closed arm on the governing stratum.
 **Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). Recorded as a
 first-class negative result (CP-143). Credit: PMID 18332220, 39291933, 41217108, 40128633; all values
 transferred from human and mouse systems to canine resident microglia.
+
+### Report 168 — the trained axis is CD47-null (L6, lymphoma)
+
+`canine_onc.escape.l6_axis_share_identity` (20 exports, 7 tests). Corrects report 166's placeholder.
+
+**A hypothesis refused in-system.** The geometric escape from report 167's ceiling — that small
+microbial targets are myosin-poor — is refused by PMID 18332220's own bead arm: against 2.1 µm rigid
+IgG-opsonised beads, "blebbistatin inhibited phagocytosis of CD47-null beads to a level similar as
+hCD47 beads", with a K_i consistent with NMM IIA ATPase inhibition. A small rigid particle is as
+myosin-dependent as a red cell.
+
+**The correction.** Microbial targets carry no mammalian CD47, so the trained axis is unbraked and its
+myosin share is the measured **0.5448–0.7264**, not report 166's placeholder 1.0. The myosin branch
+rises 1.38–1.84× to **0.1645–0.2467** — still 2.49× short of the governing stratum's easiest 0.6144,
+with **0 of 5** governing rows met (four of five permissive rows, up from three).
+
+**The identity.** The basal rate is myosin-independent, so the brake changes only the total; hence
+**σ_basal = f exactly**, the CD47-blockade fold. Verified to machine precision (worst error 8.9 × 10⁻¹⁶
+over 41 points). σ_basal = **2.0–3.0**, clearing every row of the grid including the **two governing
+rows report 165 called unreachable** by sweeping σ on (0, 1].
+
+**A bound already enforced.** `StageShares` refuses a fold at or above the total suppression — a brake
+cannot release more than it suppresses. Across that range σ_myosin → 1 (0.1645 at f=2, 0.6579 at f=8,
+0.9992 at f=12.15), reaching the governing requirement only near f=7.6. The deficit is attributable to
+the measured fold being small relative to the suppression. `sweep_the_blockade_fold()` →
+PARAMETER_SENSITIVE 0.2757.
+
+**Monte Carlo.** 20 000 draws: governing 0.4995, **myosin-branch 0.0000**, median σ 0.2466. Within each
+branch the fold barely moves the verdict — the answer is the branch, not the fold.
+
+**Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). CP-144 (corrects CP-142,
+extends CP-143). Credit: PMID 18332220, 34740960; transferred from human phagocytes to canine resident
+microglia.

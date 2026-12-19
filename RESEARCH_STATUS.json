@@ -1430,6 +1430,29 @@
           "PMID 41217108",
           "PMID 40128633"
         ]
+      },
+      {
+        "id": "CP-144",
+        "title": "The trained axis is CD47-null, which fixes both branches of the transfer fraction",
+        "claim_level": "computationally_predicted",
+        "report": "reports/168_the_trained_axis_is_cd47_null.md",
+        "module": "canine_onc.escape.l6_axis_share_identity",
+        "corrects": [
+          "CP-142"
+        ],
+        "extends": [
+          "CP-143"
+        ],
+        "statement": "Report 166 left the measured axis's engulfment-stage share as a placeholder of 1.0. A measurement fixes it. First, a geometric escape was tested and refused in the same system: against 2.1 um rigid IgG-opsonised beads, blebbistatin inhibited CD47-null bead phagocytosis to the hCD47-bead level with a K_i consistent with NMM IIA ATPase inhibition (PMID 18332220), so a small rigid particle is as myosin-dependent as a red cell and target size does not rescue the myosin branch. Second, bacteria and zymosan carry no mammalian CD47, so the trained axis is a CD47-null axis and its myosin share is the measured unbraked 0.5448-0.7264. Correcting it raises the myosin branch 1.38-1.84-fold to 0.1645-0.2467, still short of the governing stratum's easiest 0.6144 by 2.49-fold with 0 of 5 governing rows met, and converts the basal branch into the exact identity sigma_basal = f, the CD47 blockade fold, verified to machine precision (worst error 8.9e-16 over 41 points). On that branch sigma is 2.0-3.0 and clears every row of the grid, including the two governing rows report 165 called unreachable by sweeping sigma on (0, 1]. The route did not move.",
+        "the_identity": "The basal rate is myosin-independent, so the brake changes only the total; the basal share is basal over total, so the ratio of basal shares is the ratio of totals, which is the blockade fold by definition. The brake amplifies a basal-stage enhancement by precisely the factor by which it suppresses the total rate.",
+        "a_bound_already_enforced": "StageShares refuses a blockade fold at or above the total suppression: a brake cannot release more than it suppresses. Across that whole admissible range sigma_myosin rises to 1 (0.1645 at f=2, 0.6579 at f=8, 0.9992 at f=12.15), reaching the governing requirement only near f=7.6, far above the measured 2-3. The myosin branch's deficit is attributable to the measured fold being small relative to the suppression, which is a measured fact.",
+        "negative_result": "Both branches are now derived rather than placeheld and they still disagree: the myosin branch misses the governing stratum by 2.49-3.37-fold, the basal branch clears it with 1.37-3.26-fold headroom. The stage attribution is now the entire remaining question for this arm. A branch that clears every requirement is not a closed route while the attribution selecting it is unmeasured; invariant 7 forbids promoting the favourable branch.",
+        "falsification": "One comparison in the same cells: the fold enhancement of a trained phagocyte against a myosin-dependent target versus a myosin-independent one. PMID 18332220 supplies both reagents -- IgG-opsonised beads with and without 5 uM blebbistatin.",
+        "evidence_grade": "TRANSFERRED (human phagocytes to canine resident microglia)",
+        "sources": [
+          "PMID 18332220",
+          "PMID 34740960"
+        ]
       }
     ],
     "proposed": [

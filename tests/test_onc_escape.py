@@ -22552,3 +22552,116 @@ def test_report_167_does_not_move_the_route() -> None:
     assert claim.provenance.grade is Grade.TRANSFERRED
     assert claim.provenance.transferred_from
     assert len(escape.what_the_brake_relief_model_does_not_show()) == 7
+
+
+def test_report_168_the_size_hypothesis_is_refused_in_the_same_system() -> None:
+    """Target geometry does not make the trained axis myosin-poor."""
+    verdict = escape.the_size_hypothesis_is_refused()
+    assert verdict["tested_in_the_same_system"] is True
+    assert verdict["hypothesis_survives"] is False
+    assert verdict["rigid_small_targets_with_demonstrated_myosin_dependence"] >= 1
+    assert math.isclose(escape.BEAD_DIAMETER_MICRONS, 2.1)
+
+    # A small rigid CD47-null target with demonstrated myosin dependence is what refuses it.
+    beads = [
+        t
+        for t in escape.target_classes()
+        if t.is_rigid and t.myosin_dependence_demonstrated and not t.carries_mammalian_cd47
+    ]
+    assert len(beads) == 1
+    assert beads[0].is_on_the_trained_axis is True
+
+
+def test_report_168_the_basal_identity_is_exact() -> None:
+    """Sigma on the basal branch equals the blockade fold to machine precision."""
+    identity = escape.the_basal_identity()
+    assert identity["holds_to_machine_precision"] is True
+    assert identity["points_checked"] == 41
+    assert identity["worst_absolute_error"] < 1e-12
+    for sample in identity["sampled"]:
+        assert math.isclose(sample["sigma_basal"], sample["fold"], rel_tol=1e-12)
+
+    # The identity is why the basal branch exceeds 1: sigma is a ratio of shares, not a fraction.
+    basal = escape.sigma_basal_branch()
+    assert all(
+        math.isclose(got, want, rel_tol=1e-12)
+        for got, want in zip(basal, escape.CD47_BLOCKADE_FOLD_BRACKET, strict=True)
+    )
+    assert basal[0] > 1.0
+
+
+def test_report_168_corrects_report_166s_placeholder() -> None:
+    """The measured axis's share was measured all along; correcting it raises the myosin branch."""
+    correction = escape.report_166_correction()
+    assert correction["report_166_conclusions_withdrawn"] is False
+    assert correction["basal_branch_now_exceeds_unity"] is True
+    lo, hi = correction["myosin_correction_factor"]
+    assert 1.3 < hi < lo < 1.9
+
+    # A microbial target is CD47-null, so the trained axis is unbraked, not fully myosin-dependent.
+    measured = escape.measured_axis_myosin_share_bracket()
+    assert measured[1] < 1.0
+    assert math.isclose(measured[0], 0.5448028673835126, rel_tol=1e-9)
+    myosin = escape.sigma_myosin_branch()
+    assert math.isclose(myosin[0], 0.164474, rel_tol=1e-4)
+    assert math.isclose(myosin[1], 0.246711, rel_tol=1e-4)
+
+
+def test_report_168_the_branches_still_disagree_across_the_whole_grid() -> None:
+    """Both branches are now derived, and they still point opposite ways."""
+    grid = escape.corrected_requirement_grid()
+    governing = [r for r in grid if r["stratum"] == "MGMT-proficient"]
+    assert all(not r["myosin_branch_meets_at_best"] for r in governing)
+    assert all(r["basal_branch_meets_at_worst"] for r in governing)
+    # Two rows the predecessor chain called unreachable are met, because sigma can exceed 1.
+    unreachable = [r for r in grid if r["report_165_called_it_unreachable"]]
+    assert len(unreachable) == 2
+    assert all(r["basal_branch_meets_at_worst"] for r in unreachable)
+    # Shortfall is reported where the branch fails and is None where it does not.
+    assert all(
+        (r["myosin_shortfall_fold"] is None) == r["myosin_branch_meets_at_best"] for r in grid
+    )
+
+
+def test_report_168_the_sweep_spans_the_physically_admissible_fold_range() -> None:
+    """The fold is bounded above by the total suppression, and the sweep says so."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_the_blockade_fold(n=400, seed=9)
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+
+    # A brake cannot release more than it suppresses: the decomposition refuses such a fold.
+    with pytest.raises(ValueError):
+        escape.stage_shares(12.16, 12.16)
+    with pytest.raises(ValueError):
+        escape.myosin_share_at_relief(20.0, 12.16)
+
+
+def test_report_168_the_answer_is_the_branch_not_the_fold() -> None:
+    """Within each branch the fold barely matters; the branch coin is the whole result."""
+    result = escape.axis_share_monte_carlo(n=4000, seed=13)
+    assert result["the_prior_can_refuse"] is True
+    assert result["the_prior_can_accept"] is True
+    # Every myosin draw fails the governing requirement, so the fold uncertainty is not what matters.
+    assert result["myosin_branch_fraction_meeting"] == 0.0
+    assert 0.3 < result["governing_fraction_meeting"] < 0.7
+    assert "branch coin" in result["the_answer_is_the_branch_not_the_fold"]
+
+
+def test_report_168_does_not_move_the_route() -> None:
+    """A branch that clears every requirement is not a closed route while unattributed."""
+    decision = escape.decide_axis_share_identity()
+    assert decision["governing_rows_met_on_the_myosin_branch"] == 0
+    assert decision["governing_rows_met_on_the_basal_branch"] == 5
+    assert decision["rows_report_165_called_unreachable_that_the_basal_branch_meets"] == 2
+    assert decision["the_branches_still_disagree"] is True
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["partial_routes"] == ("L6",)
+
+    claim = escape.axis_share_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert len(escape.what_the_axis_share_identity_does_not_show()) == 6
