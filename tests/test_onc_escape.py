@@ -22444,3 +22444,111 @@ def test_report_166_does_not_move_the_route() -> None:
     assert claim.provenance.transfer_direction
     assert claim.provenance.transferred_from
     assert len(escape.what_the_engulfment_stage_model_does_not_show()) == 7
+
+
+def test_report_167_full_relief_is_a_ceiling_that_does_not_reach() -> None:
+    """The arm's own limit falls short at the corner the programme must evaluate."""
+    ceiling = escape.the_ceiling_at_the_governing_corner()
+    assert ceiling["ceiling_clears_the_easiest_requirement"] is False
+    assert ceiling["favourable_ceiling_clears_it"] is True
+    assert math.isclose(ceiling["ceiling_at_the_governing_corner"], 0.5448028673835126, rel_tol=1e-9)
+    assert math.isclose(ceiling["easiest_governing_requirement"], 0.6143625993492069, rel_tol=1e-9)
+    # The relief arm closes most of report 166's 3.4-6.9x shortfall and then stops, 13% short.
+    assert 1.1 < ceiling["shortfall_fold_at_the_ceiling"] < 1.2
+
+    # No relief arm exceeds full relief, so a requirement above the ceiling returns None.
+    assert escape.required_residual_suppression(0.95, 2.0) is None
+    assert escape.required_relief_fraction(0.95, 2.0) is None
+    assert escape.required_residual_suppression(0.30, 2.0) is not None
+
+
+def test_report_167_the_relief_ladder_is_graded_by_measured_components() -> None:
+    """Each rung is a measured suppression component, not an interpolation."""
+    ladder = escape.relief_ladder_table()
+    assert len(ladder) == 4
+    assert sum(1 for row in ladder if row["is_the_ceiling"]) == 1
+    # Monotone: more relief, larger myosin share, at both ends of the fold bracket.
+    lows = [row["myosin_share_bracket"][0] for row in ladder]
+    highs = [row["myosin_share_bracket"][1] for row in ladder]
+    assert lows == sorted(lows)
+    assert highs == sorted(highs)
+    # The rungs are the measured components, not round numbers chosen for convenience.
+    residuals = {row["residual_suppression"] for row in ladder}
+    assert escape.SYNAPTIC_MYOSIN_LOCALISATION_SUPPRESSION in residuals
+    assert escape.SYNAPTIC_PHOSPHOTYROSINE_SUPPRESSION in residuals
+    assert 1.0 in residuals
+
+    # The increment is derived once against the full suppression, not re-derived per rung.
+    assert math.isclose(escape.myosin_share_at_relief(3.0, 12.16), 0.17921146953405015, rel_tol=1e-9)
+    assert math.isclose(escape.myosin_share_at_relief(3.0, 1.0), 0.7264038231780168, rel_tol=1e-9)
+    with pytest.raises(ValueError):
+        escape.myosin_share_at_relief(3.0, 0.5)
+
+
+def test_report_167_access_is_not_the_obstacle_but_capacity_is() -> None:
+    """Report 166's missing arm was found and reaches the compartment; the residue stayed."""
+    refusal = escape.the_arm_is_refused_by_capacity_not_access()
+    assert refusal["access_obstacle"] is False
+    assert refusal["capacity_obstacle"] is True
+    assert refusal["governing_rows_possible_at_the_pessimistic_end"] == 0
+    assert refusal["governing_rows_possible_at_the_favourable_end"] == 2
+    assert refusal["permissive_rows_possible_at_the_pessimistic_end"] == 5
+
+    arm = escape.shp2_arm()
+    assert arm["access_is_the_obstacle"] is False
+    assert arm["reaches_the_full_relief_rung"] is False
+    # Pharmacokinetic transfer only: the orthotopic work targeted the tumour, not the phagocyte.
+    assert arm["target_cell_transfers"] is False
+
+    # Four sources put a phosphatase, not a receptor, at the brake's output.
+    pmids = {row["pmid"] for row in escape.phosphatase_axis_sources()}
+    assert {"18332220", "39291933", "41217108", "40128633"} <= pmids
+
+
+def test_report_167_the_sweep_spans_the_complete_physical_range() -> None:
+    """Unanimous refusal is informative here because the range is the whole of relief."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_residual_suppression(n=400, seed=5)
+    assert result.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert result.closed_fraction == 0.0
+    # Report 150's rule is satisfied in its mirror image: the sweep's favourable endpoint IS full
+    # relief, so a sweep that cannot accept is a statement about capacity, not about the range.
+    assert escape.RESIDUAL_SUPPRESSION_SWEEP[0] == 1.0
+    assert math.isclose(escape.RESIDUAL_SUPPRESSION_SWEEP[1], 12.16)
+
+
+def test_report_167_monte_carlo_separates_capacity_from_achieved_relief() -> None:
+    """The ceiling column isolates the capacity question from how much relief an arm achieves."""
+    result = escape.brake_relief_monte_carlo(n=4000, seed=11)
+    assert result["the_prior_can_refuse"] is True
+    assert result["the_prior_can_also_accept"] is True
+    # Capacity is the binding question: a draw whose ceiling fails cannot be rescued.
+    assert 0.0 < result["fraction_whose_ceiling_clears_the_governing_requirement"] < 1.0
+    assert (
+        result["governing_fraction_meeting"]
+        < result["fraction_whose_ceiling_clears_the_governing_requirement"]
+    )
+    assert result["permissive_fraction_meeting"] > result["governing_fraction_meeting"]
+    assert "capacity question" in result["what_the_ceiling_column_means"]
+
+
+def test_report_167_does_not_move_the_route() -> None:
+    """Finding the arm did not move the residue; only the kind of refusal changed."""
+    decision = escape.decide_brake_relief_ceiling()
+    assert decision["the_arm_was_found"] is True
+    assert decision["the_arm_reaches_the_compartment"] is True
+    assert decision["capacity_is_the_obstacle"] is True
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["partial_routes"] == ("L6",)
+    assert decision["open_routes"] == ()
+
+    # The basal branch is untouched, and is now the only route to a closed arm on the governing
+    # stratum -- a narrowing of where the uncertainty lives, not a reduction of it.
+    assert "basal" in decision["only_the_basal_branch_survives"]
+    claim = escape.brake_relief_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transferred_from
+    assert len(escape.what_the_brake_relief_model_does_not_show()) == 7

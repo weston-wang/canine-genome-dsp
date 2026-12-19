@@ -5314,3 +5314,38 @@ sub-additivity worry — but headroom in the motor is useless where the brake ke
 **Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). Recorded as a
 first-class negative result (CP-142). Credit: all engulfment numbers from PMID 18332220, transferred
 from human phagocytes to canine resident microglia.
+
+### Report 167 — brake relief has access but not capacity (L6, lymphoma)
+
+`canine_onc.escape.l6_brake_relief_ceiling` (22 exports, 6 tests). Supplies report 166's missing arm
+and finds the residue unmoved.
+
+**The arm exists and reaches the compartment.** The brake's output is a phosphatase — PMID 39291933
+(CHI3L1 → SHP-1/SHP-2 → inhibition of NMM IIa accumulation and phosphorylation, via CD47-SIRPα, in a
+tumour setting) and PMID 41217108 (SIRPA → SHP-1/-2 → MYH9 dephosphorylation) confirm the chain
+independently of PMID 18332220. Phosphatase inhibition is a small-molecule problem, and SHP099 has
+demonstrated *in vivo* activity in **orthotopic** glioma models (PMID 40128633). Report 126's
+delivery corollary does not apply: this is brake relief, not opsonin delivery.
+
+**Relief is graded by measured components.** Rungs at residual suppression 12.16 / 3.80 / 3.20 / 1.00
+give myosin shares 0.0896–0.1792, 0.2395–0.4113, 0.2722–0.4535, 0.5448–0.7264. The increment is
+derived once against the full suppression; partial relief divides the residual.
+
+**The ceiling refuses it.** Full relief is the ladder's limit, so its share is a ceiling no arm
+exceeds. At the governing corner it is **0.5448** against an easiest governing requirement of
+**0.6144** — short by **1.1277×**. Supplying the arm narrows report 166's 3.43–6.86× shortfall to
+1.13× and then stops. **Zero** governing rows possible at the pessimistic end; two at the favourable
+end (79.6% and 91.1% relief). This is a capacity refusal, which survives the arrival of the arm.
+
+**Robustness.** `sweep_residual_suppression()` → ROBUSTLY_OPEN at 0.0000 over the *complete physical
+range* of the intervention (residual 1.0–12.16), so unanimity is a statement about capacity, not range
+— report 150's rule in mirror image. Monte Carlo (20 000): governing 0.0679, permissive 0.9546,
+fraction whose *ceiling* reaches at all 0.6640.
+
+**What survives.** The permissive stratum (all five half-times at 17–61% relief). And the basal
+branch, untouched — the brake acts on the motor, not the actin stage. The stage attribution is now the
+only remaining route to a closed arm on the governing stratum.
+
+**Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). Recorded as a
+first-class negative result (CP-143). Credit: PMID 18332220, 39291933, 41217108, 40128633; all values
+transferred from human and mouse systems to canine resident microglia.

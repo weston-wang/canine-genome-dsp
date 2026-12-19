@@ -4488,3 +4488,30 @@ structure of engulfment (PMID 18332220), and the derivation refuses on its gover
    If any part of that measurement relieved the brake, the share here is too small.
 7. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE, read from
    `program_closure_summary()`. The contribution is that σ is derived rather than assayed.
+
+## Report 167 — the brake-relief arm is refused by capacity, not by access
+
+Report 166's missing arm was found, shown to reach the compartment, and the residue did not move.
+Limits:
+
+1. **A SHP2 inhibitor is not shown to relieve this brake in this cell.** PMID 40128633 establishes
+   that SHP099 reaches intracranial tumour and acts there on the *tumour's* PDGFRA-SHP2-ERK axis.
+   That is pharmacokinetic transfer. Whether it relieves a resident microglial SIRPα-SHP2 brake, and
+   by how much, is not established anywhere here.
+2. **The SHP2-only rung is not located.** SIRPα recruits SHP-1 and SHP-2, so a SHP2-selective agent
+   leaves the SHP-1 limb intact at a residual suppression no retrieved measurement fixes. The
+   phospho-arm rung is used as an upper bound, not a value.
+3. **The two suppression components are assumed multiplicative and separably relievable.** They were
+   measured in one experiment and may not be independent: if synaptic recruitment is itself
+   phospho-dependent, the ladder's middle rungs are too pessimistic.
+4. **Full relief is assumed to be a ceiling.** An agent that raised motor abundance or activation
+   *beyond* the unbraked state would break that assumption — and report 166's measured headroom
+   (+50% myosin → ~50% more phagocytosis) shows such a state is physically reachable. No enumerated
+   agent does it. This is the single most consequential assumption in the report.
+5. **No toxicity or selectivity cost is priced.** SHP2 sits in RAS-MAPK signalling; a brake-relief arm
+   that also disarms a tumour-suppressive or immune-regulatory node is not costless. Nothing here is a
+   dosing proposal.
+6. **The stage attribution is not resolved.** The basal branch is untouched and is now the only
+   remaining route to a closed arm on the governing stratum. The uncertainty was relocated, not
+   reduced.
+7. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.

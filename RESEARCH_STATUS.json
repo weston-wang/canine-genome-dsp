@@ -1408,6 +1408,28 @@
           "PMID 34740960",
           "PMID 29153611"
         ]
+      },
+      {
+        "id": "CP-143",
+        "title": "The CD47/SIRPalpha brake-relief arm has compartment access but not the required capacity",
+        "claim_level": "computationally_predicted",
+        "report": "reports/167_the_brake_relief_arm_is_refused_by_capacity.md",
+        "module": "canine_onc.escape.l6_brake_relief_ceiling",
+        "extends": [
+          "CP-142"
+        ],
+        "statement": "Report 166 named relief of the CD47/SIRPalpha brake as the missing mechanism and recorded that no arm supplied it. This report enumerates the arm and finds access is not the obstacle. The brake's output is a phosphatase (PMID 39291933: CHI3L1 inhibits phagocytosis by stimulating SHP-1 and SHP-2 and inhibiting accumulation and phosphorylation of NMM IIa, via CD47-SIRPalpha; PMID 41217108: SIRPA recruits SHP-1 and -2, which dephosphorylate MYH9), so relief is a small-molecule problem, and SHP099 has demonstrated activity in orthotopic brain tumour models (PMID 40128633). Relief is graded by the two measured suppression components (3.8-fold abundance, 3.2-fold phospho), giving rungs at residual suppression 12.16 / 3.80 / 3.20 / 1.00 with myosin shares 0.0896-0.1792, 0.2395-0.4113, 0.2722-0.4535 and 0.5448-0.7264. Full relief is the ladder's limit and therefore a CEILING: at the governing corner it is 0.5448 against an easiest governing requirement of 0.6144, short by 1.1277-fold. Zero governing rows are possible at the pessimistic end of the fold bracket; two are possible at the favourable end, needing 79.6% and 91.1% relief. The route did not move: L6 remains PARTIAL and the programme NOT DURABLE.",
+        "negative_result": "A capacity refusal, which is stronger than report 166's. Report 166 found a shortfall a relief arm could in principle have closed; supplying the arm narrows the shortfall from 3.43-6.86-fold to 1.1277-fold and then stops, because no relief arm exceeds the unbraked myosin share. A capacity refusal survives the arrival of the arm; an access refusal does not. sweep_residual_suppression returns ROBUSTLY_OPEN at 0.0 over the COMPLETE physical range of the intervention (residual 1.0 to 12.16), so the unanimity is a statement about capacity rather than about the choice of range -- report 150's rule in its mirror image.",
+        "what_survives": "The permissive MGMT-deficient stratum is met at all five induction half-times with 17-61% relief at the pessimistic end, and at the three fastest with no relief at the favourable end. The basal branch is untouched, because the brake acts on the motor and not on the actin stage. After this report the stage attribution is the ONLY remaining route to a closed arm on the governing stratum, the myosin branch being ceiling-refused.",
+        "scope_limits": "SHP099's orthotopic activity transfers as pharmacokinetics only: it targeted the tumour's PDGFRA-SHP2-ERK axis, not a resident microglial SIRPalpha-SHP2 brake. SIRPalpha recruits SHP-1 and SHP-2 and SHP099 is SHP2-selective, so the phospho-arm rung is an upper bound on a SHP2-only agent rather than its value. No toxicity, selectivity or systemic cost of phosphatase inhibition is priced.",
+        "falsification": "Measure the myosin-dependent share of antibody-directed engulfment in canine resident microglia with and without SIRPalpha-axis blockade. A share above 0.6144 at the pessimistic blockade fold would refute the ceiling. Alternatively, resolve the stage attribution of trained enhancement, which is now the only route left to the governing stratum.",
+        "evidence_grade": "TRANSFERRED (human and mouse systems to canine resident microglia)",
+        "sources": [
+          "PMID 18332220",
+          "PMID 39291933",
+          "PMID 41217108",
+          "PMID 40128633"
+        ]
       }
     ],
     "proposed": [
