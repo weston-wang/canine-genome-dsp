@@ -8,6 +8,7 @@ taxonomy, and the lymphoma worked example reports its OPEN routes faithfully.
 
 from __future__ import annotations
 
+import ast
 import importlib
 import inspect
 import itertools
@@ -21354,3 +21355,123 @@ def test_report_158_confirms_the_gap_and_moves_nothing() -> None:
     assert any("at most the" in text for text in limits)
     # Report 157 owns the name what_this_does_not_show; this module must not shadow it.
     assert escape.what_this_does_not_show() != limits
+
+
+def test_the_polyamine_bracket_is_cross_regional_not_an_uncertainty_interval() -> None:
+    """Report 159: the paper's own SOD figures show the spread is regional."""
+    from canine_onc.escape.l6_regional_minimum import (
+        PUT_SOD_BBB_REGIONAL_FOLD,
+        PUT_SOD_BNB_FOLD,
+        nerve_sits_inside_the_brain_regional_range,
+    )
+
+    low, high = PUT_SOD_BBB_REGIONAL_FOLD
+    assert low < PUT_SOD_BNB_FOLD < high
+    result = nerve_sits_inside_the_brain_regional_range()
+    assert result["nerve_is_inside_the_brain_range"] is True
+    assert result["the_igg_bracket_is_cross_regional"] is True
+    # The spread widens with molecular size: SOD is nearly uniform, IgG is not.
+    assert result["brain_regional_spread_fold"] < 1.5
+    assert result["igg_spread_fold"] > 3.0
+
+
+def test_the_worst_region_dominates_the_residual_burden() -> None:
+    """Report 159: the minimum region governs, and it governs absolutely."""
+    from canine_onc.escape.l6_regional_minimum import (
+        residual_share_of_the_worst_region,
+        the_minimum_region_governs,
+    )
+
+    result = the_minimum_region_governs()
+    assert result["worst_region_burden_grows"] is True
+    assert result["worst_region_net_rate_per_day"] < 0.0 < result["best_region_net_rate_per_day"]
+    shares = [row["worst_region_share"] for row in result["trajectory"]]
+    # Monotone toward total dominance, and already essentially total by three months.
+    assert shares == sorted(shares)
+    assert residual_share_of_the_worst_region(90.0) > 0.999
+    assert residual_share_of_the_worst_region(365.0) == pytest.approx(1.0, abs=1e-9)
+
+
+def test_averaging_the_penetration_would_have_manufactured_closure() -> None:
+    """Report 159: both means clear the bar in a compartment where the tumour expands."""
+    from canine_onc.escape.l6_regional_minimum import (
+        averaging_manufactures_closure,
+        weight_on_the_best_region_a_mean_would_need,
+    )
+
+    result = averaging_manufactures_closure()
+    assert result["both_means_clear_while_the_worst_region_grows"] is True
+    assert result["arithmetic_mean_clears"] is True
+    assert result["geometric_mean_clears"] is True
+    # The geometric mean is the more conservative of the two and still clears.
+    assert result["geometric_mean_penetration"] < result["arithmetic_mean_penetration"]
+    weight = weight_on_the_best_region_a_mean_would_need()
+    assert 0.0 < weight < 0.25
+
+
+def test_no_closure_predicate_in_the_package_averages_a_penetration() -> None:
+    """Report 159's detector: a published mean is not an averaging operation."""
+    from canine_onc.escape.l6_regional_minimum import regional_averaging_audit
+
+    audit = regional_averaging_audit()
+    assert audit["no_closure_predicate_averages_penetration"] is True
+    assert audit["n_undeclared"] == 0
+    # The detector must discriminate, not merely pass: it has to SEE the sites and classify them.
+    assert audit["n_sites"] >= 4
+    assert audit["n_read_from_a_source"] >= 3
+    assert audit["n_computed_here"] >= 1
+    computed = [s for s in audit["sites"] if s["computed_here"]]
+    assert all(s["declared_not_load_bearing"] for s in computed)
+
+
+def test_the_worst_region_sweep_is_informative_and_route_l6_does_not_move() -> None:
+    """Report 159: the sweep can refuse, and the verdict is unchanged."""
+    from canine_onc.escape.l6_regional_minimum import (
+        decide_regional_minimum,
+        regional_minimum_claim,
+        sweep_worst_region_multiplier,
+        what_the_regional_argument_does_not_show,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_worst_region_multiplier()
+    # Report 150's rule: a bracket that could not have refused measures the range, not the biology.
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+
+    decision = decide_regional_minimum()
+    assert decision["exit_verdict"] == "CLOSED BY THE OPERATOR"
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["package_averages_penetration_anywhere_load_bearing"] is False
+
+    claim = regional_minimum_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert len(what_the_regional_argument_does_not_show()) >= 5
+
+
+def test_report_159_does_not_restate_report_157s_exits_as_literals() -> None:
+    """The crossover, the corner and the requirement stay owned by the reports that computed them."""
+    import pathlib
+
+    path = pathlib.Path(escape.l6_regional_minimum.__file__)  # type: ignore[attr-defined]
+    source = path.read_text()
+    # No numeric literal anywhere in the code, and no mention anywhere in the prose either:
+    # report 157's correction established that a figure another module owns is not written down
+    # again, however it is spelled.
+    tree = ast.parse(source)
+    literals = {
+        float(node.value)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Constant) and isinstance(node.value, int | float)
+        and not isinstance(node.value, bool)
+    }
+    for owned in (149.818401937046, 0.11455, 0.299636803874092):
+        assert not any(abs(value - owned) < 1e-6 for value in literals), (
+            f"report 159 writes down {owned}, which another module owns"
+        )
+    for spelling in ("149.8", "0.11455", "0.299636", "0.299637"):
+        assert spelling not in source, f"report 159 restates {spelling} in prose"

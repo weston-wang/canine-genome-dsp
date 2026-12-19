@@ -1234,6 +1234,28 @@
         "what_changed": "nothing in the verdict and something in its standing: the refusal now rests on a measured non-response rate rather than on the shape of a swept bracket. No simulation makes those four dogs respond.",
         "load_bearing_limit": "the median-dog inversion bounds a three-agent combination where BACKBONE_KILL_SWEEP prices one agent, so it shows the corner is atypical and does NOT raise the floor; non-response bounds the rate from above, so the true floor may be lower and the corner wider",
         "falsified_by": "a first-line canine cohort with a 100% response rate would empty the non-responder stratum; a measured single-agent nitrosourea kill above 0.11455/day in non-responding dogs would contradict the inference; a response criterion weaker than a 50% volume reduction could reopen the corner for the median dog too"
+      },
+      {
+        "id": "CP-135",
+        "claim_level": "computationally_predicted",
+        "report": "reports/159_the_permeability_bracket_is_cross_regional.md",
+        "module": "canine_onc.escape.l6_regional_minimum",
+        "disease": "lymphoma",
+        "route": "L6",
+        "negative_result": false,
+        "statement": "The polyamine-IgG multiplier bracket is a range ACROSS ANATOMICAL REGIONS, not an uncertainty interval for one compartment: PMID 8627316 states it as '111- to 349-fold for nerve and different brain regions', and shows the structure for a smaller protein by reporting polyamine-SOD's blood-nerve barrier increase (21.1-fold) INSIDE its blood-brain regional range (17.6-fold thalamus to 23.6-fold caudate-putamen). The spread widens with molecular size: 1.34-fold across regions for SOD, 3.06-fold for albumin, 3.14-fold for IgG. Because residual burden is a sum of regional exponentials, the least permeable region dominates absolutely at long horizon, so a closure test over a spatially varying penetration must take the MINIMUM over regions and never a mean -- report 120's least-accessible rule in spatial form, operative here because report 124 established the canine CNS form is diffuse and intravascular (PMID 36329600) rather than focal. At report 133's pessimistic resident phagocytic rate the worst region's net rate is -0.01665/day, so the burden GROWS there, while the arithmetic mean penetration (0.4600) and the geometric mean (0.3936) both clear the guarded bar; a mean keeps clearing until more than 84% of the burden sits in the unreachable region. The 111-fold floor is therefore the correct floor, and the second of report 157's two named exits is closed by the same structure as the first: each required taking the favourable end of a range whose unfavourable end is populated -- report 158's by dogs that do not respond, this one's by brain regions that do not admit the molecule. A new mechanical detector, regional_averaging_audit(), confirms no closure predicate in the package averages a penetration: 4 sites, 3 of them a mean a source reports and the platform merely stores (PMID 28912896's 19 +/- 11%, which l6_barrier_modulation already refuses to treat as a reach), 1 computed here and explicitly labelled non-load-bearing, 0 undeclared. Existing practice is correct; the detector guards it against a future regression.",
+        "confirms": [
+          "CP-133",
+          "CP-134"
+        ],
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "rate_assigned": null,
+        "informative_sweep": "sweep_worst_region_multiplier -> PARAMETER_SENSITIVE, 0.7423 over 111-349x; informative under report 150's rule because report 157's crossover lies inside the measured bracket",
+        "what_changed": "both of report 157's named exits are now closed, and the operator a closure test takes over a spatially varying penetration is now fixed and mechanically checked rather than left to convention",
+        "load_bearing_limit": "the abstract gives no per-region IgG table, so this cannot say the L6 compartment IS the 111-fold region -- it argues the minimum governs whatever the assignment, which is weaker and safer; the multipliers are rat measurements and what transfers is the structural point that an antibody's permeability varies by region; the equal burden split is illustrative, though the dominance result needs only a non-zero share in the worst region",
+        "falsified_by": "a per-region canine antibody permeability table placing the L6 compartment at or above the crossover would close the route by measurement; a demonstration that cells cannot persist in the least permeable region would remove the minimum from the conjunction; an egress process carrying cells out of that region faster than they divide would, by report 120's corollary, lower rather than raise the requirement"
       }
     ],
     "proposed": [

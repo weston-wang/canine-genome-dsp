@@ -4186,3 +4186,38 @@ the bug survived fifteen reports of defect-class auditing.
 - **A nodal response is not a sanctuary response.** The inversion bounds the systemic rate, which is
   what the sweep prices; the compartment rate is that multiplied by a penetration fraction, and
   nothing in this report measures penetration.
+
+## Report 159 — the permeability bracket is cross-regional (L6, lymphoma)
+
+The polyamine-IgG multiplier bracket (111–349-fold, PMID 8627316) is a range **across anatomical
+regions** — the paper says "for nerve and different brain regions" — not an uncertainty interval for
+one compartment. Eight reports used it as though one end were the truth. Both ends are true, of
+different places.
+
+Because residual burden is a sum of regional exponentials, the least permeable region dominates
+absolutely at long horizon, so **eradication takes the minimum of penetration over regions, never a
+mean**. At the pessimistic resident phagocytic rate the worst region's net rate is −0.01665/day — the
+burden grows there — while both the arithmetic (0.4600) and geometric (0.3936) mean penetrations
+clear the guarded bar. A mean-based model would report closure of a compartment in which the tumour
+is expanding.
+
+What this does **not** establish:
+
+- **Which region the L6 compartment is.** The abstract gives no per-region IgG table. The argument is
+  that the minimum governs whatever the assignment, not that the compartment is the 111-fold region.
+- **That the regional pattern transfers from rat to dog.** The multipliers are rat measurements. What
+  transfers is the structural point that an antibody's permeability varies by region.
+- **That the equal burden split is real.** It is illustrative; the dominance result needs only a
+  non-zero share in the worst region, but the reported cell counts assume the split.
+- **That growth continues at the bar inside a sanctuary.** Slower growth there narrows the gap
+  without removing it.
+- **That this is the only spatial constraint.** Report 126's coverage ceiling (geometry) is untouched;
+  this concerns permeability heterogeneity within the covered volume.
+
+`regional_averaging_audit()` confirms no closure predicate in the package averages a penetration: four
+sites, three of them a published mean the platform stores (PMID 28912896's 19 ± 11%, which
+`l6_barrier_modulation` already refuses to treat as a reach), one computed here and explicitly labelled
+non-load-bearing. The report is therefore a confirmation of existing practice and a guard against a
+future regression, not a correction of a live error.
+
+**No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**

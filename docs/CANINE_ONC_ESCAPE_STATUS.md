@@ -5012,3 +5012,35 @@ programme grades on the latter.
 **The median-dog figure does not raise the floor** — it bounds a three-agent combination where the
 sweep prices one agent, and is used only to show the corner is atypical. Non-response means *at most*
 the bar, so the true floor may be lower, widening the corner rather than narrowing it.
+
+### Report 159 — the permeability bracket is cross-regional, and eradication takes its minimum
+
+Closes the second of the two exits report 157 named (report 158 closed the first).
+
+**Inventory of ported quantities.** Nothing is ported from another branch. Imported, not restated:
+the 111–349-fold multiplier bracket (report 155, `l6_molecular_penetration`), the penetration
+coefficient and the surviving corner (report 157, `l6_penetration_threshold`), the resident
+phagocytic bracket 0.3304–1.0477/day (report 133, `l6_receptor_carrying_effector`), the guarded bar
+(`l6_intrathecal_arm`), the growth bar (`lymphoma_closure_program`). Rules applied: report 120's
+least-accessible sub-population, report 124's distributed CNS geometry (PMID 36329600), report 150's
+uninformative-sweep test.
+
+**New measured figures**, read directly off PMID 8627316: polyamine-SOD raised the blood-**nerve**
+barrier's PS product 21.1-fold and the blood-**brain** barrier's 17.6-fold (thalamus) to 23.6-fold
+(caudate-putamen). The nerve figure sits *inside* the brain's regional range, which is the paper's own
+evidence that its spread is regional rather than barrier-type. Owned by
+`l6_regional_minimum.PUT_SOD_BNB_FOLD` and `PUT_SOD_BBB_REGIONAL_FOLD`.
+
+**Structural result.** Residual burden `Σᵢ Nᵢ·exp(−(φᵢk − g)t)` is dominated at long horizon by the
+smallest φᵢ, so a closure test over a spatially varying penetration must take the **minimum**, not a
+mean. Both means clear the guarded bar while the worst region's burden grows at 0.01665/day; a mean
+keeps clearing until more than 84% of the burden sits in the unreachable region.
+
+**New mechanical detector.** `regional_averaging_audit()` scans the package for a mean, midpoint or
+average of a penetration-like quantity, discriminating a mean the package *computes* from a mean a
+source *reports* (the latter is a measurement, not a defect), and treating silence as no disclaimer.
+Result: 4 sites, 3 read from a source, 1 computed here and declared non-load-bearing, **0 undeclared**.
+Existing practice is correct; the detector guards it.
+
+**Route status: L6 unchanged, PARTIAL. Programme verdict: NOT DURABLE.** No rate assigned, no route
+moved. `report-159` tag; claim graded DERIVED, scope stratum.
