@@ -18369,3 +18369,147 @@ def test_report_140_claim_is_derived_and_disclaims_the_transfer_it_does_not_make
     assert len(claim.provenance.stipulated_inputs) == 2
     assert "explicitly NOT claimed" in claim.provenance.stipulated_inputs[1]
     assert "stays PARTIAL" in claim.statement
+
+
+# --- report 141: the combination priced, and report 134's omission ---------------------------
+
+
+def test_report_141_module_is_registered() -> None:
+    mod = importlib.import_module("canine_onc.escape.l6_cycle_conjunction")
+    doc = inspect.getdoc(mod) or ""
+    for prior in ("report 133", "report 137", "report 138", "report 134"):
+        assert prior in doc, f"report 141 must credit {prior}"
+    for name in mod.__all__:
+        assert hasattr(escape, name), f"{name} is not re-exported"
+
+
+def test_report_141_cycle_multiplier_carries_both_terms_and_validates() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import cycle_multiplier
+
+    # Marking nobody leaves pure growth, which is above one.
+    assert cycle_multiplier(0.0, 0.5, 7.0) > 1.0
+    # Marking everybody with a fast effector drives it well below one.
+    assert cycle_multiplier(1.0, 5.0, 7.0) < 1.0
+    # Monotone decreasing in the marked fraction and in the effector rate.
+    by_fraction = [cycle_multiplier(p, 0.5, 7.0) for p in (0.2, 0.4, 0.6, 0.8)]
+    assert all(b < a for a, b in itertools.pairwise(by_fraction))
+    by_rate = [cycle_multiplier(0.5, r, 7.0) for r in (0.2, 0.5, 1.0, 2.0)]
+    assert all(b < a for a, b in itertools.pairwise(by_rate))
+    for bad in ((-0.1, 0.5, 7.0), (1.1, 0.5, 7.0), (0.5, 0.0, 7.0), (0.5, 0.5, 0.0)):
+        with pytest.raises(ValueError):
+            cycle_multiplier(*bad)
+
+
+def test_report_141_the_weekly_schedule_grows_the_burden() -> None:
+    """The finding: at the interval canine evidence demonstrates, the multiplier exceeds one."""
+    from canine_onc.escape.l6_cycle_conjunction import (
+        MARKING_FLOOR_FROM_REPORT_137,
+        WEEKLY_INTERVAL_DAYS,
+        cycle_multiplier,
+        cycles_to_eradication,
+    )
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import resident_nerve_rate_bracket
+
+    rate_lo = resident_nerve_rate_bracket()["bracket_per_day"][0]
+    multiplier = cycle_multiplier(
+        MARKING_FLOOR_FROM_REPORT_137, float(rate_lo), WEEKLY_INTERVAL_DAYS
+    )
+    assert multiplier > 1.0
+    assert multiplier == pytest.approx(1.0449, abs=0.001)
+    outcome = cycles_to_eradication(
+        MARKING_FLOOR_FROM_REPORT_137, float(rate_lo), WEEKLY_INTERVAL_DAYS
+    )
+    assert outcome["shrinks"] is False
+    assert outcome["cycles"] is None
+    assert "no number of cycles" in outcome["verdict"]
+
+
+def test_report_141_the_interval_threshold_is_quantified() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import largest_interval_that_shrinks
+    from canine_onc.escape.l6_peripheral_nerve_sanctuary import resident_nerve_rate_bracket
+
+    lo, hi = resident_nerve_rate_bracket()["bracket_per_day"]
+    floor_interval = largest_interval_that_shrinks(float(lo))
+    ceiling_interval = largest_interval_that_shrinks(float(hi))
+    assert floor_interval == pytest.approx(6.2, abs=0.2)
+    assert ceiling_interval == pytest.approx(7.5, abs=0.2)
+    assert ceiling_interval > floor_interval
+    with pytest.raises(ValueError):
+        largest_interval_that_shrinks(0.0)
+
+
+def test_report_141_the_cycle_count_exceeds_what_dogs_have_had() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import (
+        CANINE_DEMONSTRATED_WEEKLY_CYCLES,
+        decide_cycle_conjunction,
+    )
+
+    d = decide_cycle_conjunction()
+    assert CANINE_DEMONSTRATED_WEEKLY_CYCLES == 4
+    assert d["daily_schedule_cost"]["cycles"] > 300
+    assert d["best_corner_cost"]["cycles"] > 60
+    assert d["best_corner_cost"]["cycles"] > CANINE_DEMONSTRATED_WEEKLY_CYCLES * 10
+
+
+def test_report_141_the_required_fraction_lands_in_the_censored_region() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import (
+        MARKING_FLOOR_FROM_REPORT_137,
+        decide_cycle_conjunction,
+    )
+    from canine_onc.escape.l6_marking_identifiability import CENSORING_POINT
+
+    d = decide_cycle_conjunction()
+    minimum = float(d["minimum_marking_fraction_weekly"])
+    # Above report 137's floor, and above the censoring point: undecidable from a median.
+    assert minimum > MARKING_FLOOR_FROM_REPORT_137
+    assert minimum > CENSORING_POINT
+    assert d["that_minimum_is_inside_report_137s_censored_region"] is True
+
+
+def test_report_141_finds_report_134s_omission_running_towards_closure() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import (
+        report_134_understated_its_requirement,
+    )
+
+    c = report_134_understated_its_requirement()
+    assert c["required_with_regrowth"] > c["required_without_regrowth"]
+    assert c["understatement"] > 0.0
+    assert c["direction"] == "towards closure"
+    assert "unmarked_fraction_after_course" in c["function_at_fault"]
+    assert "short against the doubling time" in c["still_valid_when"]
+
+
+def test_report_141_sweep_is_genuine_and_declares_its_corner() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import (
+        sweep_marking_fraction_at_the_canine_schedule,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_marking_fraction_at_the_canine_schedule()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0 < result.n_closed < result.n_samples
+    assert any("conservative corner" in c for c in result.contingent_on)
+    assert any("censored region" in c for c in result.contingent_on)
+
+
+def test_report_141_decision_does_not_move_the_route() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import decide_cycle_conjunction
+
+    d = decide_cycle_conjunction()
+    assert d["route_status"] == "PARTIAL"
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert d["route_moved"] is False
+    assert d["weekly_shrinks"] is False
+    assert d["every_term_moves"] == "away from closure"
+
+
+def test_report_141_claim_is_derived_and_conservative_for_a_refusal() -> None:
+    from canine_onc.escape.l6_cycle_conjunction import cycle_conjunction_claim
+
+    claim = cycle_conjunction_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 2
+    # The independence assumption is declared conservative in the direction that matters.
+    assert "conservative for a refusal" in claim.provenance.stipulated_inputs[0]
+    assert "worse, never better" in claim.provenance.stipulated_inputs[0]

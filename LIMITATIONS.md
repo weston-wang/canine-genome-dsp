@@ -3550,3 +3550,36 @@ detected.
 claimed** to be the neurofibroma study's field — recorded as a stipulated input. The nominal area
 is optics. No cell density for cutaneous neurofibroma is asserted. Claim graded DERIVED,
 `load_bearing=False`. L6 remains PARTIAL; the programme remains NOT DURABLE.
+
+## Report 141 — the combination priced (L6, canine lymphoma)
+
+**The combination reports 134–140 never priced**, made available by this session's own findings:
+report 138 removed the dose-budget cap on cycle count, report 137 turned the marking ceiling into a
+floor (0.4922), and report 133 supplies a resident nerve effector rate already over the bar
+(0.3304–1.0477/day). A first pass says 32 cycles leave no cell unmarked. **That is wrong.**
+
+**Marking is not killing.** A marked cell is cleared at a finite rate while the population grows
+throughout, so the per-cycle operator is `[(1−p) + p·exp(−r·dt)]·exp(g·dt)`. At the **weekly**
+interval canine evidence demonstrates, and the floor effector rate, the multiplier is **1.0449 —
+above one**. The burden *grows*. Repetition cannot fix a multiplier above one.
+
+The combination shrinks only below **6.2 days** (floor rate) or **7.5 days** (ceiling), and then
+needs **64–367 cycles over 224–367 days** against the **4** weekly treatments dogs have actually
+had (PMID 28912896). The marking fraction that merely holds the burden level weekly, **0.5188**,
+sits above report 137's floor and **inside its censored region**, so it is not decidable from the
+published statistic. `sweep_marking_fraction_at_the_canine_schedule()` → PARAMETER_SENSITIVE, 0.3931.
+
+**A correction to report 134, in the unsafe direction.**
+`l6_target_marking_term.unmarked_fraction_after_course` computes `(1−p)ⁿ` and **omits interval
+regrowth**, valid only when a course is short against the doubling time. Over the 25 daily fractions
+report 134 priced, including the growth bar raises the required per-fraction marking probability
+from **0.5792 to 0.6154** — report 134 understated its own requirement by **0.0362**, and the
+omission **made closure look easier**.
+
+**Why this result is trustworthy where report 135's was not.** The independence assumption
+(uncorrelated marking between cycles) is conservative *for a refusal*: correlated marking would make
+it worse, never better. That is the opposite of report 135's error, where a conservative-for-closure
+assumption was used to support a refusal. Here the safety direction matches the use.
+
+Claim graded DERIVED, `load_bearing=False`, two stipulated inputs. Every term moves away from
+closure. L6 remains PARTIAL; the programme remains NOT DURABLE.

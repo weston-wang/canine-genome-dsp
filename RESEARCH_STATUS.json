@@ -687,7 +687,9 @@
         "report": "reports/134_the_target_marking_term.md",
         "evidence_grade": "TRANSFERRED",
         "load_bearing": false,
-        "falsifier": "A flow-cytometry per-cent-positive readout of ecto-calreticulin on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 closes the completeness condition, p < 0.58 refutes the arm. A canine series showing neurolymphomatosis is predominantly mononeuropathic would close the coverage condition; the four reports in hand point the other way."
+        "falsifier": "A flow-cytometry per-cent-positive readout of ecto-calreticulin on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 closes the completeness condition, p < 0.58 refutes the arm. A canine series showing neurolymphomatosis is predominantly mononeuropathic would close the coverage condition; the four reports in hand point the other way.",
+        "corrected_by": "CP-116 (reports/141_the_combination_priced_and_report_134s_omission.md)",
+        "correction": "unmarked_fraction_after_course omits interval regrowth, understating the required per-fraction marking probability from 0.5792 to 0.6154 over a 25-day course; the omission ran towards closure"
       },
       {
         "id": "CP-110",
@@ -825,6 +827,27 @@
           "PMID 33470897"
         ],
         "negative_result": true
+      },
+      {
+        "id": "CP-116",
+        "title": "L6 cycle conjunction priced; the interval hands back what the cycle removes",
+        "report": "reports/141_the_combination_priced_and_report_134s_omission.md",
+        "module": "canine_onc.escape.l6_cycle_conjunction",
+        "claim_level": "computationally_predicted",
+        "corrects": "CP-109 / report 134",
+        "summary": "The first combination pricing in the L6 sequence. Report 138 removed the dose-budget cap on cycle count, report 137 turned the marking ceiling into a floor near 0.4922, and report 133 supplies a resident nerve effector rate already over the bar, which together appeared to make completeness achievable by repetition. It is not. Marking is not killing: a marked cell is cleared at a finite rate while the population grows throughout, so the per-cycle operator carries both terms. At the weekly interval canine evidence demonstrates, and at the floor effector rate, the multiplier is 1.0449, above one, so the burden grows and no number of cycles eradicates. The combination shrinks only below about 6.2 to 7.5 days between cycles and then needs 64 to 367 cycles spanning 224 to 367 days, against the four weekly treatments dogs have actually had. The marking fraction that merely holds the burden level weekly, 0.5188, sits above report 137's floor and inside its censored region, so it is not decidable from the published statistic. The analysis also found that report 134's course arithmetic omits interval regrowth, understating its own required per-fraction marking probability from 0.5792 to 0.6154, an error running towards closure.",
+        "route": "L6",
+        "disease": "lymphoma",
+        "route_status_after": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "evidence_grade": "DERIVED",
+        "load_bearing": false,
+        "sweep_verdict": "PARAMETER_SENSITIVE",
+        "sources": [
+          "PMID 28912896"
+        ],
+        "negative_result": true,
+        "is_correction": true
       }
     ],
     "proposed": [

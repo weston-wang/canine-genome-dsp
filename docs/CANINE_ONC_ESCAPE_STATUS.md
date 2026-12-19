@@ -4220,3 +4220,36 @@ covered syntactically still 3; enumerated and not detected.
 two stipulated inputs, the second of which disclaims the transfer the module does not make.
 
 Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 141 — the combination priced, and report 134's omission (L6, canine lymphoma)
+
+`canine_onc.escape.l6_cycle_conjunction`. The first **combination** pricing in the L6 sequence, and
+a correction to a prior report.
+
+**The combination**: report 138's uncapped cycle count × report 137's marking floor (0.4922) ×
+report 133's resident nerve effector (0.3304–1.0477/day). `MARKING_IS_NOT_KILLING` — the naive pass
+(32 cycles leave no cell unmarked) conflates marking with clearance and ignores interval regrowth.
+
+**The operator**: `cycle_multiplier(p, r, dt)` = `[(1−p) + p·exp(−r·dt)]·exp(g·dt)`, with `g` the
+programme growth bar (cached; `program_closure_summary` recomputes the programme and cannot be
+called inside a sweep).
+
+**The finding** (`THE_INTERVAL_HANDS_BACK_WHAT_THE_CYCLE_REMOVES`): at the weekly interval canine
+evidence demonstrates and the floor effector rate, the multiplier is **1.0449 > 1** — the burden
+grows, and no cycle count eradicates. `largest_interval_that_shrinks()` → **6.2 d** at the floor
+rate, **7.5 d** at the ceiling. Cost where it does shrink: 367 cycles/367 d (daily, floor rate);
+64 cycles/224 d (3.5 d, ceiling rate) against `CANINE_DEMONSTRATED_WEEKLY_CYCLES = 4`.
+`minimum_marking_fraction_at_interval(7.0, r_lo)` → **0.5188**, above report 137's floor and inside
+its censored region. `sweep_marking_fraction_at_the_canine_schedule()` → **PARAMETER_SENSITIVE**,
+0.3931.
+
+**The correction** (`report_134_understated_its_requirement()`,
+`THE_OMISSION_RAN_TOWARDS_CLOSURE`): `unmarked_fraction_after_course` omits interval regrowth, so
+report 134's required per-fraction marking probability rises **0.5792 → 0.6154** once the growth bar
+over a 25-day course is included. Understatement 0.0362, direction **towards closure**.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** `every_term_moves = "away from closure"`. Claim
+graded **DERIVED**, `load_bearing=False`; the independence assumption is declared conservative *for a
+refusal*, which is the safety direction report 135 got backwards.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
