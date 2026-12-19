@@ -23025,10 +23025,81 @@ def test_report_172_the_audit_changes_no_route_and_states_its_limits() -> None:
     assert decision["route_verdict"] == "PARTIAL"
     assert decision["programme_verdict"] == "NOT DURABLE"
     assert decision["control_reproduced"] is True
-    audit = escape.kind_agreement_audit()
+    audit = escape.kind_agreement_summary()
     assert audit["detector_is_convention_driven_not_dimensional"] is True
     assert audit["interprocedural_inference"] is False
     limits = escape.what_the_kind_detector_does_not_show()
     assert len(limits) == 6
     assert any("NAMING" in lim for lim in limits)
     assert any("bare numeric literal" in lim for lim in limits)
+
+
+def test_report_173_constant_resolution_finds_nothing_new() -> None:
+    """Typing both operands against 238 named constants yields no further instance."""
+    result = escape.the_blind_spot_hides_nothing()
+    assert result["constants_with_an_inferable_kind"] == 238
+    assert result["findings_without_constant_resolution"] == 6
+    assert result["findings_with_constant_resolution"] == 6
+    assert result["new_findings_from_constant_resolution"] == ()
+    assert result["constant_resolution_found_nothing_new"] is True
+    base = {f.signature for f in escape.kind_agreement_scan()}
+    extended = {f.signature for f in escape.scan_with_constant_resolution()}
+    assert base == extended
+
+
+def test_report_173_the_literal_blind_spot_is_scanned_and_clean() -> None:
+    """The blind spot report 172 named holds three comparisons, none of the defect shape."""
+    result = escape.the_blind_spot_hides_nothing()
+    assert result["literal_comparisons_found"] == 3
+    assert result["literal_comparisons_of_the_defect_shape"] == 0
+    assert result["literal_comparisons_adjudicated_legitimate"] == 3
+    assert result["literal_comparisons_left_as_latent_risk"] == 0
+    assert result["the_defect_class_is_bounded_at_six"] is True
+    for comparison in escape.literal_comparison_scan():
+        assert comparison.verdict == "LEGITIMATE"
+        assert comparison.kind not in {"STAGE_SHARE", "AXIS_RATIO"}
+
+
+def test_report_173_generic_bounds_are_not_reportable_literals() -> None:
+    """A comparison against 0 or 1 carries no kind information and must be excluded."""
+    LiteralComparison = escape.LiteralComparison
+    for generic in (0.0, 1.0, -1.0, 2.0, 100.0):
+        assert generic in escape.UNTYPED_LITERALS
+        with pytest.raises(ValueError):
+            LiteralComparison(
+                module="m.py", function="f", line=1, quantity="q",
+                kind="POPULATION_FRACTION", literal=generic,
+                verdict="LEGITIMATE", why="x",
+            )
+    ok = LiteralComparison(
+        module="m.py", function="f", line=1, quantity="q",
+        kind="POPULATION_FRACTION", literal=0.5, verdict="LEGITIMATE", why="x",
+    )
+    assert ok.literal == 0.5
+    with pytest.raises(ValueError):
+        LiteralComparison(
+            module="m.py", function="f", line=1, quantity="q",
+            kind="POPULATION_FRACTION", literal=0.5, verdict="FINE", why="x",
+        )
+
+
+def test_report_173_the_module_is_not_shadowed_by_its_own_function() -> None:
+    """A function named after its module shadows the submodule in the package namespace."""
+    import canine_onc.escape.kind_agreement_audit as module
+
+    assert hasattr(module, "kind_agreement_summary")
+    assert not hasattr(escape, "kind_agreement_audit") or not callable(
+        getattr(escape, "kind_agreement_audit", None)
+    )
+    assert callable(escape.kind_agreement_summary)
+    assert escape.kind_agreement_summary()["interprocedural_inference"] is False
+
+
+def test_report_173_the_remaining_reach_is_named_not_implied_clean() -> None:
+    """A bounded search must say what it could not reach, or the bound is misread."""
+    reach = escape.what_reach_remains_unverified()
+    assert len(reach) == 5
+    assert any("both untyped" in item for item in reach)
+    assert any("function boundary" in item for item in reach)
+    assert any("generic bound" in item for item in reach)
+    assert any("declared judgement" in item for item in reach)

@@ -63,15 +63,22 @@ __all__ = [
     "ALLOWED_KIND_VERDICTS",
     "INCOMPATIBLE_KIND_PAIRS",
     "KIND_PATTERNS",
+    "UNTYPED_LITERALS",
     "KindFinding",
     "KindTriage",
+    "LiteralComparison",
     "classify_name",
+    "constant_kinds",
     "decide_kind_agreement",
-    "kind_agreement_audit",
     "kind_agreement_census",
     "kind_agreement_scan",
+    "kind_agreement_summary",
     "kind_triage_table",
+    "literal_comparison_scan",
+    "scan_with_constant_resolution",
+    "the_blind_spot_hides_nothing",
     "the_detector_reproduces_the_known_defect",
+    "what_reach_remains_unverified",
     "what_the_kind_detector_does_not_show",
 ]
 
@@ -350,7 +357,7 @@ def kind_agreement_census() -> dict[str, object]:
 
 
 @lru_cache(maxsize=1)
-def kind_agreement_audit() -> dict[str, object]:
+def kind_agreement_summary() -> dict[str, object]:
     """The audit's own summary, including the control."""
     census = kind_agreement_census()
     control = the_detector_reproduces_the_known_defect()
@@ -423,5 +430,265 @@ def what_the_kind_detector_does_not_show() -> tuple[str, ...]:
         (
             "It changes no route verdict and closes no escape route. L6 stays PARTIAL and the "
             "programme NOT DURABLE, read from program_closure_summary."
+        ),
+    )
+
+
+#: Numeric literals too generic to carry a kind: bounds, counts and percentages.
+UNTYPED_LITERALS: frozenset[float] = frozenset({-1.0, 0.0, 1.0, 2.0, 100.0})
+
+
+@dataclass(frozen=True)
+class LiteralComparison:
+    """A kind-bearing quantity compared against a bare numeric literal."""
+
+    module: str
+    function: str
+    line: int
+    quantity: str
+    kind: str
+    literal: float
+    verdict: str
+    why: str
+
+    def __post_init__(self) -> None:
+        if self.verdict not in ALLOWED_KIND_VERDICTS:
+            raise ValueError(f"unknown triage verdict: {self.verdict}")
+        if not self.why:
+            raise ValueError("a literal comparison states its adjudication")
+        if self.literal in UNTYPED_LITERALS:
+            raise ValueError("a generic bound is not a reportable literal")
+
+
+@lru_cache(maxsize=1)
+def constant_kinds() -> dict[str, str]:
+    """Module-level constants whose names carry a kind, so both operands can be typed."""
+    out: dict[str, str] = {}
+    for _module, tree in _parsed_modules():
+        for node in tree.body:
+            target: str | None = None
+            if (
+                isinstance(node, ast.Assign)
+                and len(node.targets) == 1
+                and isinstance(node.targets[0], ast.Name)
+            ):
+                target = node.targets[0].id
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                target = node.target.id
+            if target and target.isupper():
+                kind = classify_name(target)
+                if kind is not None:
+                    out[target] = kind
+    return out
+
+
+def _kind_with_constants(node: ast.expr, env: dict[str, str]) -> tuple[str | None, str]:
+    """Kind of an expression, resolving module-level constants that locals do not shadow."""
+    constants = constant_kinds()
+    if isinstance(node, ast.Name) and node.id not in env and node.id in constants:
+        return constants[node.id], node.id
+    if (
+        isinstance(node, ast.Subscript)
+        and isinstance(node.value, ast.Name)
+        and node.value.id in constants
+    ):
+        return constants[node.value.id], node.value.id
+    return _kind_of_expr(node, env)
+
+
+def _function_environments() -> list[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef, dict[str, str]]]:
+    """Every function in the package with the local kind environment its body builds."""
+    out: list[tuple[str, ast.FunctionDef | ast.AsyncFunctionDef, dict[str, str]]] = []
+    for module, tree in _parsed_modules():
+        for func in ast.walk(tree):
+            if not isinstance(func, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            env: dict[str, str] = {}
+            for node in ast.walk(func):
+                if isinstance(node, ast.Assign) and len(node.targets) == 1:
+                    target = node.targets[0]
+                    kind = _kind_of_assigned(node.value, env)
+                    if kind is None:
+                        continue
+                    if isinstance(target, ast.Name):
+                        env[target.id] = kind
+                    elif isinstance(target, ast.Tuple):
+                        for elt in target.elts:
+                            if isinstance(elt, ast.Name):
+                                env[elt.id] = kind
+            out.append((module, func, env))
+    return out
+
+
+@lru_cache(maxsize=1)
+def scan_with_constant_resolution() -> tuple[KindFinding, ...]:
+    """Rescan with module-level constants resolved, so comparisons against them are typed."""
+    findings: list[KindFinding] = []
+    for module, func, env in _function_environments():
+        for node in ast.walk(func):
+            if not isinstance(node, ast.Compare) or len(node.ops) != 1:
+                continue
+            if not isinstance(
+                node.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq)
+            ):
+                continue
+            left_kind, left_name = _kind_with_constants(node.left, env)
+            right_kind, right_name = _kind_with_constants(node.comparators[0], env)
+            if left_kind is None or right_kind is None or left_kind == right_kind:
+                continue
+            if frozenset({left_kind, right_kind}) not in INCOMPATIBLE_KIND_PAIRS:
+                continue
+            findings.append(
+                KindFinding(
+                    module=module,
+                    function=func.name,
+                    line=node.lineno,
+                    left_name=left_name,
+                    left_kind=left_kind,
+                    right_name=right_name,
+                    right_kind=right_kind,
+                )
+            )
+    findings.sort(key=lambda f: (f.module, f.line))
+    return tuple(findings)
+
+
+@lru_cache(maxsize=1)
+def literal_comparison_scan() -> tuple[LiteralComparison, ...]:
+    """Kind-bearing quantities compared against bare numeric literals, each adjudicated.
+
+    This is the blind spot report 172 named: a share compared against a literal is the report 167
+    defect with the name removed. Generic bounds are excluded by UNTYPED_LITERALS.
+    """
+    adjudications: dict[str, tuple[str, str]] = {
+        "POPULATION_FRACTION": (
+            "LEGITIMATE",
+            (
+                "A population fraction compared against a threshold fraction: both operands are "
+                "fractions of the same thing, so the literal carries the same kind."
+            ),
+        ),
+        "RATE_PER_DAY": (
+            "LEGITIMATE",
+            (
+                "A per-day rate compared against a per-day threshold written as a literal: same "
+                "kind, expressed inline rather than named."
+            ),
+        ),
+    }
+    out: list[LiteralComparison] = []
+    for module, func, env in _function_environments():
+        for node in ast.walk(func):
+            if not isinstance(node, ast.Compare) or len(node.ops) != 1:
+                continue
+            if not isinstance(
+                node.ops[0], (ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Eq, ast.NotEq)
+            ):
+                continue
+            pairs = (
+                (node.left, node.comparators[0]),
+                (node.comparators[0], node.left),
+            )
+            for typed_side, literal_side in pairs:
+                if not (
+                    isinstance(literal_side, ast.Constant)
+                    and isinstance(literal_side.value, (int, float))
+                    and not isinstance(literal_side.value, bool)
+                ):
+                    continue
+                value = float(literal_side.value)
+                if value in UNTYPED_LITERALS:
+                    continue
+                kind, name = _kind_with_constants(typed_side, env)
+                if kind is None:
+                    continue
+                verdict, why = adjudications.get(
+                    kind,
+                    (
+                        "LATENT RISK",
+                        (
+                            "A kind-bearing quantity compared against a bare literal whose kind is "
+                            "not adjudicated here. Recorded as seen, not as wrong."
+                        ),
+                    ),
+                )
+                out.append(
+                    LiteralComparison(
+                        module=module,
+                        function=func.name,
+                        line=node.lineno,
+                        quantity=name,
+                        kind=kind,
+                        literal=value,
+                        verdict=verdict,
+                        why=why,
+                    )
+                )
+                break
+    out.sort(key=lambda c: (c.module, c.line))
+    return tuple(out)
+
+
+@lru_cache(maxsize=1)
+def the_blind_spot_hides_nothing() -> dict[str, object]:
+    """The negative result: extending the detector's reach finds no further instance.
+
+    Report 172 named two gaps -- comparisons against named constants, and comparisons against bare
+    literals. Both are now scanned. Neither yields a new instance of the defect class, which bounds
+    the damage: the six findings in l6_brake_relief_ceiling.py are the complete set within reach.
+    """
+    base = {f.signature for f in kind_agreement_scan()}
+    extended = {f.signature for f in scan_with_constant_resolution()}
+    literals = literal_comparison_scan()
+    defect_shaped = tuple(
+        c for c in literals if c.kind in {"STAGE_SHARE", "AXIS_RATIO"}
+    )
+    return {
+        "constants_with_an_inferable_kind": len(constant_kinds()),
+        "findings_without_constant_resolution": len(base),
+        "findings_with_constant_resolution": len(extended),
+        "new_findings_from_constant_resolution": tuple(sorted(extended - base)),
+        "constant_resolution_found_nothing_new": extended == base,
+        "literal_comparisons_found": len(literals),
+        "literal_comparisons_of_the_defect_shape": len(defect_shaped),
+        "literal_comparisons_adjudicated_legitimate": sum(
+            1 for c in literals if c.verdict == "LEGITIMATE"
+        ),
+        "literal_comparisons_left_as_latent_risk": sum(
+            1 for c in literals if c.verdict == "LATENT RISK"
+        ),
+        "the_defect_class_is_bounded_at_six": extended == base and not defect_shaped,
+        "what_this_is": (
+            "A negative result, and a first-class one: the search for this defect class is "
+            "complete within the detector's reach, so the six instances in one module are the whole "
+            "set rather than the ones that happened to be visible."
+        ),
+    }
+
+
+@lru_cache(maxsize=1)
+def what_reach_remains_unverified() -> tuple[str, ...]:
+    """Exactly which comparisons this detector still cannot type, after the extension."""
+    return (
+        (
+            "Comparisons whose operands are both untyped: a quantity whose name follows no "
+            "convention compared against another such quantity is invisible, and no count of clean "
+            "scans changes that."
+        ),
+        (
+            "Comparisons across a function boundary: a kind entering as a parameter or returned by "
+            "a conventionless helper is still untyped. Interprocedural inference is not built."
+        ),
+        (
+            "Comparisons against a generic bound. UNTYPED_LITERALS excludes -1, 0, 1, 2 and 100, so "
+            "a genuine kind error expressed as a comparison against one of those is not reported."
+        ),
+        (
+            "Comparisons inside comprehensions whose target binds no name, and chained comparisons "
+            "with more than one operator, which this scan skips."
+        ),
+        (
+            "Kind pairs absent from INCOMPATIBLE_KIND_PAIRS. The table is a declared judgement, so a "
+            "pair nobody thought to declare incompatible is passed without inspection."
         ),
     )

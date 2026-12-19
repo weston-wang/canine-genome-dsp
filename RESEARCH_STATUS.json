@@ -1628,6 +1628,44 @@
           "a flagged comparison that is correct on inspection (table too coarse)",
           "a hand-found defect in a module this detector reports clean (mapping gap)"
         ]
+      },
+      {
+        "id": "CP-149",
+        "title": "The kind-agreement defect class is bounded at six: a negative result",
+        "report": "reports/173_the_defect_class_is_bounded_at_six.md",
+        "module": "canine_onc.escape.kind_agreement_audit",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "extends": [
+          "CP-148"
+        ],
+        "result_type": "negative",
+        "hypothesis_refuted": "That L6's decision predicate _phi_closes was a bare-literal comparison phi >= 0.3333 and might rest on a kind mismatch. It reads phi >= required_penetration(BACKBONE_KILL_SWEEP[1]); 0.3333 is the value that call returns, not a source literal. Both operands are penetration quantities, so the decision point is same-kind and clean.",
+        "constants_with_an_inferable_kind": 238,
+        "findings_without_constant_resolution": 6,
+        "findings_with_constant_resolution": 6,
+        "constant_resolution_found_nothing_new": true,
+        "literal_comparisons_found": 3,
+        "literal_comparisons_of_the_defect_shape": 0,
+        "literal_comparisons_adjudicated_legitimate": 3,
+        "the_defect_class_is_bounded_at_six": true,
+        "footgun_fixed": "Report 172 named its summary function kind_agreement_audit, identical to its module, which shadowed the submodule in the package namespace once re-exported. Renamed to kind_agreement_summary with a regression test.",
+        "reach_still_unverified": [
+          "comparisons with both operands untyped",
+          "comparisons across a function boundary (no interprocedural inference)",
+          "comparisons against generic bounds (-1, 0, 1, 2, 100)",
+          "comprehensions binding no name, and chained comparisons",
+          "kind pairs absent from INCOMPATIBLE_KIND_PAIRS"
+        ],
+        "relief_depth_requirement_unchanged": true,
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "falsified_by": [
+          "a hand-found kind error in a module this detector reports clean",
+          "a seventh instance surfaced by interprocedural inference"
+        ]
       }
     ],
     "proposed": [

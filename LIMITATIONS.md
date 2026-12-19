@@ -4621,3 +4621,23 @@ Corrects report 166's placeholder. Limits:
 5. **Its incompatible-pair table and its triage are declared judgements**, not derivations.
 6. **Nothing closes.** The relief-depth requirement from report 171 is unchanged; the corrected numbers
    are more favourable than report 167's and still short. L6 remains PARTIAL, programme NOT DURABLE.
+
+## Report 173 — the defect class is bounded at six, and what the bound does not cover
+
+1. **A hypothesis of mine was refuted.** I expected L6's decision predicate to be a bare-literal
+   comparison (`phi >= 0.3333`) that the detector could not type. It is
+   `phi >= required_penetration(BACKBONE_KILL_SWEEP[1])`; the 0.3333 is that call's value, not a source
+   literal, and both operands are penetration quantities. The decision point is clean.
+2. **The bound is only as good as the detector's reach**, and the reach is named rather than implied:
+   comparisons with both operands untyped, comparisons across a function boundary (no interprocedural
+   inference), comparisons against generic bounds (−1, 0, 1, 2, 100), comprehensions binding no name,
+   chained comparisons, and kind pairs absent from `INCOMPATIBLE_KIND_PAIRS`. A clean scan over these
+   is not a correctness proof.
+3. **Interprocedural inference is still not built.** It is the one extension that could plausibly
+   surface a seventh instance, and it is named here and not done.
+4. **A footgun of report 172's was fixed.** Its summary function was named identically to its module and
+   shadowed the submodule in the package namespace once re-exported. Renamed to
+   `kind_agreement_summary`; the collision guard on `__all__` did not catch it because the name was
+   unique within `__all__` — only the module/attribute collision was the problem.
+5. **Nothing closes.** Report 171's relief-depth requirement is unchanged. L6 remains PARTIAL and the
+   programme NOT DURABLE.

@@ -5483,3 +5483,25 @@ Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Limits: convention-driv
 interprocedural inference, blind to bare-literal comparisons.
 
 Inventory: 13 exports, 7 tests, plus 3 corrected companions added to `l6_relief_axis_equaliser`.
+
+### Report 173 — `kind_agreement_audit` extended (CP-149, extends CP-148)
+
+Closes the two reach gaps report 172 named, and reports a **negative result**. Constant resolution now
+types both operands of comparisons against the **238** module-level constants whose names carry a kind:
+findings go 6 → **6**, nothing new. Literal scanning now reports kind-bearing quantities compared against
+bare numeric literals, excluding generic bounds: **3** comparisons package-wide, **0** of the defect
+shape, all three adjudicated LEGITIMATE (a rate against a per-day threshold, two fractions against
+threshold fractions). **The defect class is bounded at six** — the instances in
+`l6_brake_relief_ceiling.py` are the complete set within reach, not the visible ones.
+
+A hypothesis was refuted in the process: L6's decision predicate is
+`phi >= required_penetration(BACKBONE_KILL_SWEEP[1])`, not a hard-coded `phi >= 0.3333`, so the decision
+point is same-kind and clean. A footgun was also fixed: report 172's summary function was named
+identically to its module and shadowed the submodule once re-exported; it is now
+`kind_agreement_summary`.
+
+Reach still unverified and named in `what_reach_remains_unverified()`: both-operands-untyped
+comparisons, cross-function comparisons (no interprocedural inference), generic-bound comparisons,
+name-free comprehensions and chained comparisons, and undeclared kind pairs.
+
+Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Report 171's relief-depth requirement stands.
