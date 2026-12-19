@@ -16,6 +16,7 @@ import pathlib
 
 import pytest
 
+from canine_onc import escape
 from canine_onc.escape import (
     Claim,
     ClosureLedger,
@@ -15886,3 +15887,156 @@ def test_124_nothing_is_promoted_and_the_programme_verdict_is_unchanged() -> Non
     assert summary["verdict"] == "NOT DURABLE"
     assert summary["conjunction_holds"] is False
     assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
+
+
+# --- report 125: the measured canine trafficking + replicating arm, asked the L6 question ---
+
+
+def test_measured_intraparenchymal_reach_is_three_of_nine() -> None:
+    reach = escape.measured_intraparenchymal_reach()
+    assert (reach.positive, reach.assayed) == (3, 9)
+    assert reach.phi == pytest.approx(1.0 / 3.0, rel=1e-9)
+    assert reach.unserved_fraction == pytest.approx(2.0 / 3.0, rel=1e-9)
+    # SanctuaryReach would have granted a trafficking effector phi = 1 by construction.
+    assert reach.phi < 1.0
+
+
+def test_reach_fraction_validates() -> None:
+    with pytest.raises(ValueError):
+        escape.ReachFraction(positive=3, assayed=0, compartment="x", assay="y")
+    with pytest.raises(ValueError):
+        escape.ReachFraction(positive=10, assayed=9, compartment="x", assay="y")
+    with pytest.raises(ValueError):
+        escape.ReachFraction(positive=3, assayed=9, compartment="  ", assay="y")
+    with pytest.raises(ValueError):
+        escape.ReachFraction(positive=3, assayed=9, compartment="x", assay="")
+
+
+def test_the_dogs_that_were_reached_are_not_the_dogs_that_responded() -> None:
+    overlap = escape.delivery_response_overlap()
+    assert overlap["sets_are_disjoint"] is True
+    assert overlap["overlap"] == ()
+    assert set(escape.VIRUS_POSITIVE_PATIENTS) == {1, 6, 10}
+    assert set(escape.PARTIAL_RESPONDER_PATIENTS) == {3, 9}
+
+
+def test_area_to_volume_correction_makes_the_arm_look_better() -> None:
+    assert escape.volume_fraction_from_area_fraction(1.0) == pytest.approx(1.0)
+    assert escape.volume_fraction_from_area_fraction(0.25) == pytest.approx(0.125, rel=1e-9)
+    for published, corrected in escape.corrected_net_rates():
+        assert published < 0 and corrected < 0
+        # a bidimensional reduction read volumetrically is a larger kill
+        assert corrected < published
+        assert abs(corrected) == pytest.approx(1.5 * abs(published), rel=1e-9)
+    with pytest.raises(ValueError):
+        escape.volume_fraction_from_area_fraction(0.0)
+    with pytest.raises(ValueError):
+        escape.volume_fraction_from_area_fraction(1.5)
+
+
+def test_corrected_rates_still_cannot_clear_a_burden_in_the_window() -> None:
+    shortfall = escape.eradication_shortfall()
+    assert shortfall["observed_window_days"] == pytest.approx(56.0)
+    assert shortfall["every_row_is_short"] is True
+    for row in shortfall["rows"]:
+        assert row["shortfall_fold_best"] > 1.0
+        assert row["days_to_clear_best"] > shortfall["observed_window_days"]
+
+
+def test_the_kill_rate_inversion_is_bounded_below_not_above() -> None:
+    # A faster tumour implies a LARGER kill rate, so this trial cannot refuse on potency.
+    slow = escape.implied_kill_rate(0.01)
+    fast = escape.implied_kill_rate(0.50)
+    assert all(f > s for f, s in zip(fast, slow, strict=True))
+    assert all(k > 0.5 for k in fast)
+    required = escape.growth_required_to_clear_bar()
+    doublings = [row["doubling_time_days"] for row in required["rows"]]
+    assert all(5.0 < d < 20.0 for d in doublings)
+    with pytest.raises(ValueError):
+        escape.implied_kill_rate(0.0)
+    with pytest.raises(ValueError):
+        escape.growth_required_to_clear_bar(0.0)
+
+
+def test_growth_sweep_is_decisive_because_reach_fails_at_every_growth_rate() -> None:
+    result = escape.sweep_glioma_growth(n=400, seed=3)
+    assert result.verdict is escape.RobustVerdict.ROBUSTLY_OPEN
+    assert result.n_closed == 0
+    assert result.is_decisive
+    assert result.decades_swept > 2.0
+
+
+def test_the_conventional_baseline_beats_the_arm() -> None:
+    baseline = escape.baseline_comparison()
+    assert baseline["arm_beats_radiotherapy"] is False
+    assert baseline["arm_beats_lomustine"] is False
+    lo, hi = baseline["radiotherapy_advantage_fold"]
+    assert lo == pytest.approx(255.0 / 90.0, rel=1e-9)
+    assert hi == pytest.approx(282.0 / 90.0, rel=1e-9)
+    assert lo > 2.8
+
+
+def test_survival_is_a_finite_median_with_no_censored_survivors() -> None:
+    survival = escape.survival_is_a_finite_median()
+    assert survival["censored_survivors"] == 0
+    assert survival["complete_responses"] == 0
+    assert survival["median_is_finite"] is True
+    assert survival["refutes_under_report_034"] is True
+    assert escape.NATURAL_DEATHS + escape.EUTHANASIAS == escape.DOGS_ENROLLED
+
+
+def test_attribution_discrepancy_is_recorded_without_regrading_anything() -> None:
+    disc = escape.attribution_discrepancy()
+    assert disc["module"] == "canine_onc.escape.trafficking_checkpoint"
+    assert disc["lymphoma_l9_is_unaffected"] is True
+    assert "38662527" in disc["lymphoma_l9_basis"]
+    assert "no route promoted or demoted" in disc["action_taken"]
+
+
+def test_viroimmunotherapy_arm_is_open_on_four_independent_grounds() -> None:
+    decision = escape.decide_viroimmunotherapy_arm()
+    assert decision["status"] == "OPEN"
+    assert decision["arm_is_both_classes_report_124_named"] is True
+    assert len(decision["independent_grounds"]) == 4
+    assert decision["measured_reach_phi"] == pytest.approx(1.0 / 3.0, rel=1e-9)
+    assert decision["sanctuary_reach_would_have_granted"] == 1.0
+    joined = " ".join(decision["independent_grounds"])
+    for ground in ("delivery", "attribution", "survival", "baseline"):
+        assert ground in joined
+
+
+def test_viroimmunotherapy_claim_is_measured_and_not_load_bearing() -> None:
+    claim = escape.viroimmunotherapy_claim()
+    assert claim.provenance.grade is escape.Grade.MEASURED
+    assert "36600663" in claim.provenance.source
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+    assert "L6" in claim.tags and "negative-result" in claim.tags
+
+
+def test_report_125_sentinel_is_pinned_to_its_own_module() -> None:
+    from canine_onc.escape import l6_viroimmunotherapy_arm
+
+    assert (
+        escape.the_viroimmunotherapy_arm_does_not_close_l6
+        is l6_viroimmunotherapy_arm.the_viroimmunotherapy_arm_does_not_close_l6
+    )
+    text = escape.the_viroimmunotherapy_arm_does_not_close_l6()
+    assert "L6 stays PARTIAL" in text
+    assert "refuted" in text
+
+
+def test_report_125_reuses_the_bar_and_the_trial_constants() -> None:
+    from canine_onc.escape import l6_intrathecal_arm as OWNER
+    from canine_onc.escape import l6_viroimmunotherapy_arm as M
+    from canine_onc.escape import trafficking_checkpoint as TC
+
+    # the bar is imported from its owner, never redefined here
+    source = pathlib.Path(inspect.getfile(M)).read_text(encoding="utf-8")
+    assert "LYMPHOMA_BAR_PER_DAY: float =" not in source
+    assert "GUARDED_BAR_PER_DAY: float =" not in source
+    assert M.LYMPHOMA_BAR_PER_DAY == OWNER.LYMPHOMA_BAR_PER_DAY
+    assert M.GUARDED_BAR_PER_DAY == OWNER.GUARDED_BAR_PER_DAY
+    # the trial's measured constants come from the module that already owned them
+    assert M.DCELYVIR_RESPONSES is TC.DCELYVIR_RESPONSES
+    assert M.TRIAL_DAYS == TC.TRIAL_DAYS

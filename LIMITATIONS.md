@@ -2989,3 +2989,38 @@ half-life**. Everything beyond that requirement carries limits.
 * **A per-sub-compartment route status is new in this platform** and is not expressible in the
   ten-cell ledger, which carries one status per route. The decision is reported in the module's
   own return value and deliberately changes nothing in `lymphoma_closure_program`.
+
+## Report 125 — the measured canine trafficking/replicating arm does not close L6
+
+dCelyvir (canine MSC + oncolytic adenovirus ICOCAV17, PMID 36600663) is simultaneously both arm
+classes report 124 named as evading its diffusion refusal, and it is the only arm in this platform
+with **measured canine intraparenchymal delivery**. Asked the L6 question it answers OPEN on four
+independent measured grounds, and the following limits bound that answer.
+
+- **The reach is a count, not an estimate.** ICOCAV17 was detected inside gliomas in 3 of 9 dogs
+  assayed, so φ = 0.3333. Nine dogs is not a population; `trafficking_checkpoint`'s own guard
+  applies unchanged — Monte Carlo resolves parameter uncertainty, never sampling uncertainty. Two
+  dogs (4 and 9) had no necropsy, so the denominator is dogs assayed, not dogs treated.
+- **Species matches, disease does not.** The cohort is canine high-grade glioma. The reach fraction
+  transfers across disease within species; the kill rate does **not** transfer across cell lineage,
+  because ICOCAV17 replication depends on the target cell's E2F/pRB state. No lymphoma rate is
+  claimed from it.
+- **The area-to-volume correction is geometric, not measured.** RAVNO scores bidimensionally, so
+  the published 76%/86% are area reductions; read volumetrically under isotropic shrinkage they
+  give −0.0382 and −0.0527/day rather than −0.0255 and −0.0351/day. The exponent 1.5 is an
+  assumption, and it is applied in the direction that favours the arm being refused.
+- **The glioma growth rate is ASSUMED.** It is swept over two decades of doubling time (1–120 d).
+  The verdict does not turn on it, because the conjunction fails on reach at every growth rate.
+- **The kill-rate inversion is bounded below, not above.** `k = g + |net|` with `g` unmeasured, so
+  this trial cannot refuse the arm on potency. This report's working hypothesis — that the
+  trafficking effector was too weak in compartment — was refuted by its own arithmetic and is
+  recorded as a negative result.
+- **Prednisone confounds the immune component.** All ten dogs received it for 73% of treatment
+  time; it is the agent this platform prices under L6 glucocorticoid access.
+- **An unresolved discrepancy is recorded, not acted on.** The two net rates
+  `trafficking_checkpoint` uses to grade CNS-tumour L9 PARTIAL come from the two dogs in which
+  virus was never demonstrated at the tumour, while all three dogs in which it was demonstrated
+  failed to respond. That module owns the resolution. Lymphoma L9 is unaffected — it closes on
+  caninized anti-CD20 depletion (PMID 38662527).
+- **The paper's dose–survival correlation (r = 0.8455) is immortal time** and is not used as
+  evidence here; dosing continued until death, so longer survival produced more doses by design.

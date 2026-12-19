@@ -536,6 +536,19 @@
         "route_status_change": "none; L6 remains PARTIAL and the programme NOT DURABLE",
         "falsified_by": "a measurement showing perivascular convective transport carries an intraventricularly delivered antibody centimetres into canine parenchyma; or canine evidence that CNS lymphoma burden is confined to the CSF and leptomeningeal sub-compartments, which would remove the binding sub-compartment rather than reach it",
         "negative_result": true
+      },
+      {
+        "id": "CP-100",
+        "report": "reports/125_the_platform_already_owned_the_arm_and_the_three_dogs_it_reached_are_the_three_that_failed.md",
+        "module": "canine_onc.escape.l6_viroimmunotherapy_arm",
+        "claim": "dCelyvir (canine MSC + oncolytic adenovirus ICOCAV17) is simultaneously the trafficking effector and the replicating agent report 124 named as the two arm classes evading its diffusion refusal, and its measured canine intraparenchymal reach is 3/9 = 0.3333, not the 1 that SanctuaryReach grants a trafficking effector by construction. It does not close L6.",
+        "method": "Reused trafficking_checkpoint's enumeration and rate functions; counted the necropsy delivery assay against the response table; corrected the bidimensional RAVNO percentages to volume under isotropic shrinkage; inverted net = g - k to bound the implied kill rate below; swept the unmeasured glioma doubling time over two decades (1-120 d, 2002 samples, ROBUSTLY_OPEN 0/2002); compared against the authors' own radiotherapy and lomustine comparators.",
+        "evidence": "PMID 36600663 (10 dogs, spontaneous canine high-grade rostrotentorial glioma, weekly systemic dCelyvir 8 weeks; ICOCAV17 in 3/9 tumours at necropsy in patients 1, 6, 10; partial responders patients 3 and 9; MST 90 d from treatment, 0 complete responses, 4 natural deaths + 6 euthanasias; radiotherapy comparator 255-282 d; prednisone 73% of treatment time; dose-survival r=0.8455); PMID 6410857 (transplantable canine glioma, intracranial doubling 1-2 d)",
+        "grade": "MEASURED (reach); DERIVED (corrected rates, growth inversion)",
+        "load_bearing": false,
+        "route_status_change": "none -- L6 remains PARTIAL, programme remains NOT DURABLE",
+        "negative_result": "The report's working hypothesis -- that the trafficking effector fails L6 for want of in-compartment potency -- was refuted by its own arithmetic. k = g + |net| with g unmeasured is bounded below, so the trial cannot refuse the arm on potency; the implied kill clears the guarded bar for any doubling under 11.4-15.0 d. The refusal rests instead on four measured grounds: reach 3/9, delivery disjoint from response (the three reached dogs all failed), a finite median with zero censored survivors, and radiotherapy beating the arm 2.83-3.13x in the same disease. Two corrections to this platform's own arithmetic are recorded, both favouring the arm: RAVNO percentages are areas, so the responder rates are -0.0382/-0.0527/day not -0.0255/-0.0351; and the two rates grading CNS-tumour L9 PARTIAL come from dogs with no demonstrated virus at the target. The latter is recorded as a discrepancy for the owning module; no route was promoted or demoted. Lymphoma L9 is unaffected (anti-CD20 depletion, PMID 38662527).",
+        "falsified_by": "A delivery assay positive in the dogs that respond, with censored survivors rather than a longer finite median, compared against radiotherapy rather than palliative care. The trial design that would produce it already exists -- this one -- with the necropsy assay read against response rather than reported separately. A measured spontaneous canine high-grade glioma growth rate would also convert the implied kill rate from a lower bound into a value, though it cannot repair the reach."
       }
     ],
     "proposed": [

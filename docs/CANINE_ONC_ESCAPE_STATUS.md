@@ -3571,3 +3571,54 @@ decided OPEN *per sub-compartment*, a status shape the ten-cell ledger cannot ex
 therefore changes nothing in it.
 
 Module: `canine_onc.escape.l6_site_resolution` (20 exports).
+
+## Report 125 — L6: the trafficking + replicating arm the platform already owned
+
+**Module:** `canine_onc.escape.l6_viroimmunotherapy_arm` (40 exports). **Verdict: OPEN.** L6 stays
+PARTIAL; the lymphoma programme stays **NOT DURABLE**.
+
+Report 124 named a trafficking effector and a replicating oncolytic as the two arm classes evading
+its √(2Dt) refusal. They are one agent — **dCelyvir** (canine MSCs carrying ICOCAV17, systemic
+weekly, PMID 36600663) — already enumerated in `trafficking_checkpoint` since report 029 and never
+asked the L6 question. This module asks it, reusing that module's constants and
+`net_on_therapy_rate` / `eradication_rate_required` / `days_to_clear`.
+
+**Measured, canine, intraparenchymal — the platform's first:**
+
+| quantity | value | source |
+|---|---|---|
+| intraparenchymal reach φ | **3/9 = 0.3333** | anti-Ad5 IHC at necropsy, Fig. 3D |
+| what `SanctuaryReach` grants a trafficking effector | 1.0 (by construction) | type-level |
+| virus-positive patients | 1, 6, 10 | Fig. 3D |
+| partial responders | 3, 9 | Table 1 |
+| overlap | **∅ (disjoint)** | — |
+| median survival from treatment | 90 d | — |
+| complete responses / censored survivors | 0 / 0 | 4 natural deaths, 6 euthanasias |
+| radiotherapy MST, same disease | 255–282 d | authors' own comparator |
+
+**Four independent grounds for OPEN:** delivery (two thirds of the compartment unserved, which
+under report 120's conjunction rule sets the requirement at any kill rate); attribution (the three
+reached dogs all failed, the assayable responder was virus-negative); survival (finite median, zero
+censored — report 034's rule); baseline (radiotherapy wins 2.83–3.13× — invariant 6).
+
+**Two corrections to this platform's own arithmetic, both recorded:**
+
+1. RAVNO scores bidimensionally, so 76%/86% are *area* reductions. Read volumetrically the
+   responder rates are **−0.0382 and −0.0527/day**, not −0.0255 and −0.0351 — the kill was
+   understated by 1.5× in the log. Shortfall narrows from 3.51–8.07× to **2.34–5.38×** and does not
+   close.
+2. The two rates grading CNS-tumour L9 PARTIAL come from dogs with no demonstrated virus at the
+   target. Recorded via `attribution_discrepancy()` for the owning module; **no route promoted or
+   demoted from here**. Lymphoma L9 is unaffected (anti-CD20 depletion, PMID 38662527).
+
+**Negative result, recorded as required.** The report's working hypothesis — that the trafficking
+effector was too weak in compartment — was refuted. `k = g + |net|` with `g` unmeasured is bounded
+*below*, so this trial cannot refuse the arm on potency; the implied kill clears the guarded bar
+for any doubling under 11.4–15.0 d, and a transplantable canine glioma doubles in 1–2 d (PMID
+6410857). `sweep_glioma_growth()` is `ROBUSTLY_OPEN` 0/2002 over two decades **because reach fails
+at every growth rate**, not because rate fails.
+
+**Inventory:** dCelyvir enumeration and the three rate functions are `trafficking_checkpoint`'s
+(report 029). The bar is imported from `l6_intrathecal_arm`, never redefined — pinned by test.
+Sentinel `the_viroimmunotherapy_arm_does_not_close_l6()` is pinned to this module by test, keeping
+the `*_does_not_close_l6` namespace collision-free.
