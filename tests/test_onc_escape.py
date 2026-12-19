@@ -22162,3 +22162,142 @@ def test_report_164_the_guarded_bisection_never_returns_a_saturated_endpoint() -
     # returning the endpoint -- which is the defect its sibling carries.
     with pytest.raises(RuntimeError, match="widen it"):
         largest_reference_induction_half_time(1.0e9)
+
+
+def test_report_165_the_required_axis_is_a_field_not_a_substring_test() -> None:
+    """A prose match would read 'not antibody-opsonised' as a positive. None of the four qualify."""
+    from canine_onc.escape.l6_opsonin_axis_transfer import PhagocyticObservation
+
+    assert all(not o.is_the_required_axis for o in escape.TRAINED_PHAGOCYTIC_OBSERVATIONS)
+    assert escape.decide_opsonin_axis_transfer()["observations_on_the_required_axis"] == 0
+    # The negated phrase is present in the prose of at least one record, which is what a substring
+    # test would have tripped on.
+    assert any(
+        "not antibody-opsonised" in o.receptor_axis for o in escape.TRAINED_PHAGOCYTIC_OBSERVATIONS
+    )
+    on_axis = PhagocyticObservation(
+        compartment="synthetic_check",
+        species="synthetic",
+        observed_days=1.0,
+        target="synthetic antibody-opsonised target",
+        receptor_axis="FcgR with CD47 blockade",
+        pmid="1",
+        is_resident_pool=True,
+        carries_an_epigenetic_measurement=False,
+        target_is_antibody_opsonised=True,
+    )
+    assert on_axis.is_the_required_axis is True
+    with pytest.raises(ValueError):
+        PhagocyticObservation(
+            compartment="c",
+            species="s",
+            observed_days=1.0,
+            target="t",
+            receptor_axis="r",
+            pmid="not-digits",
+            is_resident_pool=False,
+            carries_an_epigenetic_measurement=False,
+            target_is_antibody_opsonised=False,
+        )
+
+
+def test_report_165_report_164_is_recovered_as_the_fully_shared_limit() -> None:
+    """At sigma = 1 this report must reproduce report 164's threshold exactly."""
+    check = escape.report_164_is_the_fully_shared_limit()
+    assert check["they_agree"] is True
+    assert float(check["relative_difference"]) < 1e-6
+    assert math.isclose(
+        float(check["this_report_at_sigma_one_days"]),
+        float(check["report_164_threshold_days"]),
+        rel_tol=1e-9,
+    )
+    # And it must be the same number report 164's own grid publishes.
+    grid_row = escape.reference_induction_requirement_grid()[0]
+    assert math.isclose(
+        float(check["report_164_threshold_days"]),
+        float(grid_row["max_reference_induction_half_time_days"]),  # type: ignore[arg-type]
+        rel_tol=1e-9,
+    )
+
+
+def test_report_165_the_threshold_makes_the_requirement_harder_not_easier() -> None:
+    """A narrowed objection that tightens the requirement must be reported as tightening."""
+    grid = escape.shared_fraction_grid()
+    governing = [r for r in grid if r.stratum == "MGMT-proficient"]
+    permissive = [r for r in grid if r.stratum == "MGMT-deficient"]
+    # Slower induction must demand a larger shared fraction, and past some point demand more than 1.
+    by_speed = sorted(governing, key=lambda r: r.reference_induction_half_time_days)
+    fractions = [r.required_shared_fraction for r in by_speed]
+    assert fractions == sorted(fractions), "a slower induction must demand more sharing"
+    assert any(not r.is_reachable for r in governing), "the governing stratum must have a dead zone"
+    assert all(r.is_reachable for r in permissive), "the permissive stratum must not"
+    # The governing requirement is strictly harder than report 164's implicit sigma = 1.
+    assert min(fractions) > 0.5
+    with pytest.raises(ValueError):
+        escape.required_shared_fraction(0.15, 0.0)
+    with pytest.raises(ValueError):
+        escape.required_shared_fraction(0.0, 0.5)
+
+
+def test_report_165_the_frontier_is_monotone_and_has_an_infeasible_floor() -> None:
+    """Less sharing must tolerate less delay, and below a floor nothing works."""
+    frontier = escape.the_joint_feasible_region()
+    feasible = [r for r in frontier if r["feasible"]]
+    infeasible = [r for r in frontier if not r["feasible"]]
+    assert infeasible, "the frontier must contain an infeasible corner or it cannot refuse"
+    assert all(
+        float(r["shared_fraction"]) < min(float(f["shared_fraction"]) for f in feasible)
+        for r in infeasible
+    )
+    thresholds = [float(r["max_reference_induction_half_time_days"]) for r in feasible]  # type: ignore[arg-type]
+    assert thresholds == sorted(thresholds), "more sharing must tolerate slower induction"
+    assert escape.largest_reference_induction_half_time_at(0.5) is None
+    with pytest.raises(ValueError):
+        escape.largest_reference_induction_half_time_at(0.0)
+    with pytest.raises(ValueError):
+        escape.largest_reference_induction_half_time_at(1.5)
+
+
+def test_report_165_both_objections_narrow_without_discharging() -> None:
+    """Report 163's two objections are reported as narrowed, and neither as closed."""
+    readout = escape.the_readout_mismatch_is_narrower_than_report_163_stated()
+    site = escape.the_site_objection_is_narrower_too()
+    assert site["status"] == "NARROWED, NOT DISCHARGED"
+    assert site["why_not_discharged"]
+    assert readout["what_survives_of_the_objection"]
+    assert readout["what_does_not_survive"]
+    assert readout["n_observations_with_a_phagocytic_readout"] == 4
+    assert readout["observations_also_carrying_an_epigenetic_measurement"] == (
+        "36297197",
+        "38279580",
+    )
+    # The residual must name the axis difference and must not assign a number to sigma.
+    residual = escape.what_still_separates_the_axes()
+    assert len(residual["arguments_that_sigma_is_substantial"]) == 3  # type: ignore[arg-type]
+    why = str(residual["why_none_of_them_is_a_number"])
+    assert "None partitions" in why and "rather than assigning it" in why
+    assert "CD47 blockade" in str(residual["what_would_measure_it"])
+
+
+def test_report_165_decision_does_not_move_the_route() -> None:
+    """The route and the programme stand; the Monte Carlo is labelled as prior-dependent."""
+    decision = escape.decide_opsonin_axis_transfer()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+    assert decision["readout_mismatch_status"] == "NARROWED, NOT DISCHARGED"
+    assert decision["report_164_recovered_at_sigma_one"] is True
+    assert float(decision["governing_stratum_is_unreachable_beyond"]) == 2.0  # type: ignore[arg-type]
+    assert escape.sweep_shared_machinery_fraction().verdict.name == "PARAMETER_SENSITIVE"
+    monte = escape.axis_transfer_monte_carlo(n=2000, seed=3)
+    assert 0.0 < float(monte["fraction_meeting_the_governing_stratum"]) < 1.0
+    assert monte["the_governing_stratum_is_the_minority_outcome"] is True
+    disclaimer = str(monte["what_this_is_not"])
+    assert "probability" in disclaimer and "stipulations" in disclaimer
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    claim = escape.opsonin_axis_transfer_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert len(claim.provenance.stipulated_inputs) == 4
+    assert "partitions" in claim.provenance.stipulated_inputs[0]

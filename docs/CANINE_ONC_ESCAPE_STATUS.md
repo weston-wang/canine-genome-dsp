@@ -5237,3 +5237,39 @@ returns `None`, upper raises), so `saturation_scan` does not flag it — mirrori
 domain-guard fix to `tpot_closure_ceiling_days`. The saturation census stays at 7 findings. The
 unguarded sibling is left alone, because changing it would alter a function another route's closure
 chain reads.
+
+### Report 165 — the trained readout is phagocytosis; the opsonin axis is the residual
+
+`canine_onc.escape.l6_opsonin_axis_transfer` (22 exports, 6 tests). Attacks the objection report 164
+left binding.
+
+**Report 163's readout objection narrows.** Four studies measure engulfment rather than cytokines:
+PMID 34740960 (murine BMDM, agonist washed out, rested 3 d, enhanced phagocytosis, protection ≥7 d,
+**adoptive transfer** into naive mice reproduces it, Dectin-1/TLR-2 independent, and the paper argues
+phagocytosis is a *better* metric than cytokine output); PMID 36297197 (channel catfish, H3K4/H3K27
+redistribution mapped by KEGG to phagocytosis and **phagosome** gene sets, phagocytosis raised,
+protection at one month — the epigenetic-to-phagocytic bridge in one experiment); PMID 31883447
+(caprine monocytes, enhanced phagocytic ability); PMID 38279580 (systemic β-glucan, histone
+modification in **alveolar macrophages** plus enhanced efferocytosis). Status: **NARROWED, NOT
+DISCHARGED** — the phagocytic observations run 7–30 d against report 163's six months.
+
+**Report 163's site objection narrows too.** PMID 38279580 trains the same resident mucosal pool
+PMID 30794653 found untrained, removing the reading that resident pools cannot be trained. Different
+species, agonist and readout, so neither refutes the other. **NARROWED, NOT DISCHARGED**.
+
+**The replacement question is harder.** 0 of 4 observations are on the required axis
+(CD47-blockade-licensed, calreticulin/LRP1-driven engulfment of an antibody-opsonised tumour cell).
+With σ the receptor-independent fraction of the enhancement, the governing stratum needs σ ≥ 0.6144
+(0.25 d induction), 0.6800 (0.5 d), **0.8308** (1.0 d), and is **unreachable** at 2.0 d or slower;
+the permissive stratum needs 0.1316–0.3128. Joint frontier: infeasible at σ 0.5, 0.178 d at 0.6,
+0.569 d at 0.7, 0.900 d at 0.8, 1.223 d at 0.9, **1.5425 d at 1.0** — report 164's threshold
+recovered exactly as the σ = 1 corner (relative difference 0.0).
+
+**Robustness.** `sweep_shared_machinery_fraction` → PARAMETER_SENSITIVE, 0.0869 over 0.1–1.0.
+`axis_transfer_monte_carlo` → governing stratum met in 0.1731, permissive in 0.7207; the governing
+stratum is the minority outcome and the module declines to call the fraction a probability.
+
+**Verdict.** Route L6: PARTIAL. Programme 9 closed / L6 partial / 0 open → **NOT DURABLE**. The
+residue is two coupled unmeasured quantities with a joint feasible region whose edge the governing
+stratum sits near. One assay would settle σ: the same trained preparation against an
+antibody-opsonised target ± CD47 blockade, compared against its microbial-target enhancement.

@@ -4420,3 +4420,38 @@ The composition itself carries these limits:
   cell-intrinsic (turnover, epigenetic persistence) rather than exposure-dependent. If persistence
   itself depends on local drug exposure, the worst region is worse still.
 - **Report 163's readout mismatch is untouched** and is now the binding objection to this arm.
+
+## Report 165 — the readout objection narrows, and the replacement question is harder
+
+Report 165 narrows both of report 163's remaining objections and discharges neither. What it adds is
+a second unmeasured quantity, so the net effect on the route's residue is a tightening.
+
+- **Zero of four observations are on the required opsonin axis.** Every trained-phagocytosis
+  measurement here engages pattern-recognition, complement or apoptotic-cell receptors against a
+  microbial or apoptotic target. None involves an antibody-opsonised target and none involves CD47
+  blockade — which is precisely the axis the requirement is on.
+- **The long persistence and the right readout have not been shown together.** The phagocytic-readout
+  observations run 7 days to one month; report 163's six-month figure is for an epigenetic and
+  inflammatory readout. No experiment has both.
+- **σ is unmeasured in every species, and the partition it presumes is itself a stipulation.** Writing
+  the trained enhancement as a receptor-specific part plus a receptor-independent part assumes such a
+  decomposition exists and that a single fraction describes it. The mechanistic arguments for a
+  substantial σ — receptor-independent metabolic and mitochondrial capacity, Dectin-1/TLR-2
+  independence of the training itself, phagosome gene sets named by KEGG — each show that *part* of
+  the enhancement is downstream of recognition. None partitions it.
+- **PMID 38279580 does not refute PMID 30794653.** Different species, agonist and readout. It removes
+  one reading of the bovine negative and does not overturn it.
+- **Taxonomic breadth is not transfer narrowing.** Mouse, caprine and teleost here; mouse, human and
+  bovine in report 163. Breadth across species is not a canine measurement.
+- **The Monte Carlo fraction is not a probability.** Both priors are stipulations over unmeasured
+  quantities. The thresholds and the frontier are the publishable quantities.
+
+### A defect found and fixed in this report
+
+`PhagocyticObservation.is_the_required_axis` was first written as a substring test on prose. One
+record's axis reads *"apoptotic-cell recognition, not antibody-opsonised"*, so the test returned
+`True` for a record that says the opposite, and the decision dict reported 1 observation on the
+required axis where the answer is 0. It is now a declared boolean field; a test pins both that no
+record qualifies and that the negated phrase is present in the prose, so the regression cannot
+return silently. The lesson generalises: a boolean about evidence should be a field, not a
+pattern-match on the sentence describing it.
