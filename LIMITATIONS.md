@@ -3222,3 +3222,31 @@ and left open: effector-modifying therapy of any kind was invisible to the simul
 - **The arm does not close L6.** The measured multiplier clears the guarded bar at the top of
   report 122's resident phagocytic bracket and falls short at its floor, which needs 3.596x.
   PARAMETER_SENSITIVE in the phagocytic cycle time.
+
+## Report 132 — perivascular effector composition (L6)
+
+- The phagocytic cycle bound comes from an assay **duration** (2 h, PMID 36389667) used as an
+  upper bound on an engulf-to-next-engulf interval. That is the sound direction in which to
+  use a bound, but it is a bound and not a point estimate.
+- That assay is in vitro, human macrophages with human B-NHL targets, saturating antibody
+  (10 µg/mL) and forced proximity. The platform's `PHAGOCYTIC_CYCLE_DAYS_SWEEP` denotes
+  intrinsic processing (engulf → degrade → re-arm), which is the quantity measured, but
+  in-vivo re-arming under the nutrient and oxygen constraints of a perivascular cuff is not
+  measured. **This is the single surviving uncertainty on the arm**, and sweeping it leaves
+  the arm PARAMETER_SENSITIVE (1718/2002 with the modifier, 969/2002 without).
+- The resident rate composes a human-measured cycle bound with a murine-measured phagocytic
+  index increment (PMID 30602457) and canine-measured CSF volume and tolerance ceiling. The
+  increment and the assumed cycle were already composed this way by `l6_effector_reach`;
+  adding a human-measured cycle is a new cross-species composition, graded TRANSFERRED.
+- The co-extension claim — that the perivascular compartment and the perivascular macrophage
+  domain are the same set, both delimited by a tunica media and two separable basement
+  membranes — is **load-bearing**. One PVM-negative perivascular space occupied by tumour
+  refutes it and refuses the arm at any rate.
+- No multiplier is taken from PMID 36389667: its serial-phagocytosis magnitudes are reported
+  as proportions of phagocytic index in figures, not as numeric folds in text. Only the
+  duration is used.
+- Report 131's original question — uptake of a **blood-borne** liposome across the barrier —
+  remains unmeasured. This arm sidesteps it by using the CSF route rather than answering it.
+- **L6 is not closed by this report.** Independently of the arm, the L6 partition omits
+  peripheral nerve involvement, a pattern the named external taxonomy lists (16/37 dogs,
+  PTCL). Invariant 7 forbids a completeness claim while that is true.

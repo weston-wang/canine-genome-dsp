@@ -631,6 +631,31 @@
         "negative_result": true,
         "route_status_change": "none -- L6 remains PARTIAL, lymphoma conjunction remains NOT DURABLE",
         "falsified_by": "a measured phagocytic cycle time for a canine perivascular macrophage at the slow end of report 122's bracket, which would put the arm below the bar at the measured multiplier; or evidence that a systemic liposome is NOT taken up by perivascular macrophages, which would restore a transport limitation and bring report 126's corollary back to bear; or a measured per-cell phagocytic throughput that differs between polarisation states, which would invalidate using a count ratio as a competence ratio"
+      },
+      {
+        "id": "CP-107",
+        "report": "reports/132_the_perivascular_residue_is_delivered_and_the_cycle_time_was_a_wrong_model.md",
+        "module": "canine_onc.escape.l6_perivascular_effector_composition",
+        "claim": "Report 131's two unpriceable quantities are priced. Intraventricular delivery of liposomal MP-LPS to perivascular macrophages costs 0.084-1.079 ug to reach the MPLA macrophage EC50 in canine ventricular CSF, against a 75-350 ug systemically tolerated total (69.5x margin at the worst corner). The phagocytic cycle time the platform recorded as ASSUMED is bounded at <=2 h in the arm's own target class, 12x tighter, and the strict serialisation that parameter encodes is refuted by macrophages observed containing three targets at once. The resident perivascular bracket becomes 0.3304-1.0477/day and its floor clears the guarded bar by 3.34x with no modifier applied.",
+        "verdict": "OPEN",
+        "why_open": "sweeping the in-vitro-to-in-vivo transfer of the cycle bound leaves the arm PARAMETER_SENSITIVE (1718/2002 with the modifier, 969/2002 without); and independently of any arm the L6 partition omits peripheral nerve involvement, a pattern the named external taxonomy lists at 16/37 dogs, which invariant 7 makes disqualifying for a completeness claim",
+        "grade": "TRANSFERRED",
+        "transfer_direction": "human and murine to canine",
+        "pmids": [
+          36389667,
+          41653941,
+          32654560,
+          36644619,
+          38611644,
+          32245674,
+          31541222,
+          20142564,
+          23651736,
+          30602457,
+          37223101
+        ],
+        "route_status_changed": false,
+        "programme_verdict": "NOT DURABLE"
       }
     ],
     "proposed": [

@@ -3915,3 +3915,33 @@ makes possible rather than performs.
 
 **Inventory.** No numbers ported from another branch. Sources retrieved this session: PMID
 34438760, 37223101. Base rate and bracket imported from report 122.
+
+### Report 132 — `l6_perivascular_effector_composition`
+
+Prices the two quantities report 131 called unpriceable, and corrects one wrong parameter.
+
+- **Delivery priced.** Liposome uptake by perivascular macrophages is the mechanism of the
+  standard depletion method (PMID 32245674, 31541222, 20142564); PVMs take up glymphatic
+  tracer (PMID 38611644) and carry functional TLR4/MyD88. Against the MPLA macrophage EC₅₀
+  (87 ng/mL formulated, 367 ng/mL unformulated; PMID 41653941) and the canine ventricular CSF
+  volume the platform already owns, the intraventricular dose is 0.084–1.079 µg against a
+  75–350 µg systemically tolerated total: **69.5× margin at the worst corner**.
+- **Cycle time corrected.** `l6_effector_reach` records its cycle parameter as ASSUMED with
+  "no canine or murine measurement of this interval in hand". PMID 36389667 bounds it at
+  ≤2 h in the arm's own target class (human macrophages, B-NHL targets, CD20 antibody, CD47
+  blocked) — 12× tighter — and *refutes the serialisation the parameter encodes*, showing
+  single macrophages containing three targets at once. Resident bracket becomes
+  **0.3304–1.0477/day**; the floor clears the guarded bar by **3.34× with no modifier**.
+- **Not a transport arm.** A perivascular space exists only where a vessel has a tunica media
+  and two separable basement membranes, and PVMs are bounded by the same anatomy — arterioles
+  and venules >10 µm, not capillaries (PMID 32654560, 36644619; canine PMID 23651736). The
+  compartment and the effector domain are co-extensive, so report 126's corollary does not
+  refuse it. The claim is load-bearing with a single-counterexample falsifier.
+- **Composition is measured.** PMID 36389667 polarised to M1 with LPS+IFN-γ+GM-CSF and found
+  LILRB1/LILRB2 expressed at M0-like levels on M1/M2c with LILRB1 blockade still enhancing
+  ADCP — so the Δf lever (TLR4) and the τ lever (LILRB1) are independent by measurement. It
+  is a strict conjunction: LILRB1 blockade requires CD47 blockade *and* a CD20 antibody, both
+  of which the platform already holds. 12 CLL + 2 MCL patients.
+- **Verdict: OPEN.** Sweeping the in-vitro-to-in-vivo gap leaves it PARAMETER_SENSITIVE, and
+  the L6 enumeration gap (peripheral nerve, 16/37 dogs) blocks closure independently of any
+  arm. **L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.**

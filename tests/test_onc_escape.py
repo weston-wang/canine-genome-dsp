@@ -16844,3 +16844,197 @@ def test_report_131_refusal_sentence_cannot_be_read_as_closure() -> None:
     assert "does not close L6" in s
     assert "remains PARTIAL" in s
     assert "NOT DURABLE" in s
+
+
+# ---------------------------------------------------------------------------
+# Report 132: the perivascular residue's delivery is priced and its cycle time
+# was never measured.
+# ---------------------------------------------------------------------------
+
+
+def test_report_132_module_is_exported_without_duplicates():
+    mod = importlib.import_module("canine_onc.escape.l6_perivascular_effector_composition")
+    assert len(mod.__all__) == len(set(mod.__all__))
+    for name in mod.__all__:
+        assert hasattr(escape, name), name
+
+
+def test_report_132_cycle_bound_validates_its_inputs():
+    from canine_onc.escape.l6_perivascular_effector_composition import CycleBound
+
+    with pytest.raises(ValueError):
+        CycleBound(assay_hours=0.0, events_observed=3, source="x")
+    with pytest.raises(ValueError):
+        CycleBound(assay_hours=2.0, events_observed=1, source="x")
+    with pytest.raises(ValueError):
+        CycleBound(assay_hours=2.0, events_observed=3, source="   ")
+
+
+def test_report_132_cycle_bound_is_twelve_fold_tighter_than_the_assumed_slow_end():
+    from canine_onc.escape.l6_effector_reach import PHAGOCYTIC_CYCLE_DAYS_SWEEP
+    from canine_onc.escape.l6_perivascular_effector_composition import measured_cycle_bound_days
+
+    bound = measured_cycle_bound_days()
+    assert bound.conservative_days == pytest.approx(2.0 / 24.0)
+    assert bound.sequential_days == pytest.approx(1.0 / 24.0)
+    # the conservative reading is the weaker one, and it is the one the decision uses
+    assert bound.conservative_days > bound.sequential_days
+    assert PHAGOCYTIC_CYCLE_DAYS_SWEEP[1] / bound.conservative_days == pytest.approx(12.0)
+
+
+def test_report_132_increments_are_derived_from_the_owning_table_not_restated():
+    from canine_onc.escape.l6_effector_reach import MICROGLIAL_PHAGOCYTIC_INDEX
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        phagocytic_index_increments,
+    )
+
+    lo, hi = phagocytic_index_increments()
+    ctrl_null, treat_null = MICROGLIAL_PHAGOCYTIC_INDEX["microglia, Ccr2 null"]
+    ctrl_het, treat_het = MICROGLIAL_PHAGOCYTIC_INDEX["microglia, Ccr2 heterozygous"]
+    assert lo == pytest.approx(treat_null - ctrl_null)
+    assert hi == pytest.approx(treat_het - ctrl_het)
+    assert lo < hi
+
+
+def test_report_132_intraventricular_dose_uses_the_owned_canine_csf_volume():
+    from canine_onc.escape.l6_migration_resolution import CANINE_VENTRICULAR_CSF_ML
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        MPLA_EC50_FORMULATED_NG_PER_ML,
+        intraventricular_dose_required_ug,
+    )
+
+    lo, hi = intraventricular_dose_required_ug(MPLA_EC50_FORMULATED_NG_PER_ML)
+    v_lo, v_hi = CANINE_VENTRICULAR_CSF_ML
+    assert lo == pytest.approx(MPLA_EC50_FORMULATED_NG_PER_ML * v_lo / 1000.0)
+    assert hi == pytest.approx(MPLA_EC50_FORMULATED_NG_PER_ML * v_hi / 1000.0)
+    with pytest.raises(ValueError):
+        intraventricular_dose_required_ug(0.0)
+
+
+def test_report_132_delivery_margin_is_large_at_every_ec50_including_unformulated():
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        the_unpriceable_quantities_are_now_priced,
+    )
+
+    priced = the_unpriceable_quantities_are_now_priced()
+    assert priced["worst_case_margin_fold"] > 50.0
+    for label in ("formulated", "one-factor-at-a-time", "unformulated"):
+        margin_lo, margin_hi = priced["quantity_1_dose"][label]["margin_fold"]
+        assert margin_lo > 50.0
+        assert margin_hi > margin_lo
+    # the unformulated comparator must be the worst of the three
+    worst = min(
+        priced["quantity_1_dose"][k]["margin_fold"][0]
+        for k in ("formulated", "one-factor-at-a-time", "unformulated")
+    )
+    assert worst == priced["quantity_1_dose"]["unformulated"]["margin_fold"][0]
+
+
+def test_report_132_floor_clears_the_bar_without_any_modifier():
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        resident_rate_bracket_under_the_measured_bound,
+    )
+
+    bracket = resident_rate_bracket_under_the_measured_bound()
+    floor, ceiling = bracket["bracket_per_day"]
+    assert floor < ceiling
+    assert bracket["floor_clears_the_bar"] is True
+    assert bracket["the_modifier_is_not_needed_here"] is True
+    assert floor >= GUARDED_BAR_PER_DAY
+    assert bracket["floor_margin_fold"] > 3.0
+
+
+def test_report_132_surviving_uncertainty_is_parameter_sensitive_either_way():
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        surviving_uncertainty_sweep,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    with_mod = surviving_uncertainty_sweep()
+    without = surviving_uncertainty_sweep(apply_modifier=False)
+    # the arm is NOT robustly closed across the in-vitro-to-in-vivo gap, and saying so is
+    # the point: invariant 7 forbids promoting it.
+    assert with_mod.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert without.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert with_mod.n_closed > without.n_closed
+    assert with_mod.contingent_on
+
+
+def test_report_132_joint_monte_carlo_is_unanimous_on_the_measured_side_only():
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        composed_arm_monte_carlo,
+    )
+
+    measured = composed_arm_monte_carlo(draws=4000)
+    assert measured["unanimous"] is True
+    assert measured["modifier_applied"] is False
+    assert all(f == 1.0 for f in measured["closed_fraction_by_seed"])
+    # pushed out to the platform's assumed slow end it must stop being unanimous
+    assumed = composed_arm_monte_carlo(draws=4000, cycle_days=1.0)
+    assert assumed["unanimous"] is False
+    with pytest.raises(ValueError):
+        composed_arm_monte_carlo(draws=0)
+
+
+def test_report_132_co_extension_claim_is_load_bearing_and_has_a_falsifier():
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        PVM_SEGMENT_THRESHOLD_UM,
+        coverage_of_the_perivascular_compartment,
+    )
+
+    cover = coverage_of_the_perivascular_compartment()
+    assert cover["load_bearing"] is True
+    assert cover["segment_threshold_um"] == PVM_SEGMENT_THRESHOLD_UM
+    assert "refutes" in cover["falsifier"]
+    assert "SAME SET" in cover["why_it_is_not_report_129s_error"]
+
+
+def test_report_132_composition_independence_is_measured_and_a_strict_conjunction():
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        composition_is_measured_not_assumed,
+    )
+
+    comp = composition_is_measured_not_assumed()
+    assert set(comp["levers"]) == {"delta_f", "tau"}
+    assert comp["lilrb2_was_not_effective"] is True
+    assert comp["patients"]["CLL"] == 12
+    assert "strictly required" in comp["strict_conjunction"]
+    # no multiplier may be taken from a figure-only magnitude
+    assert "not" in comp["magnitude_is_not_in_hand"]
+
+
+def test_report_132_decision_is_open_and_names_the_enumeration_gap():
+    from canine_onc.escape.l6_perivascular_effector_composition import (
+        decide_composed_perivascular_arm,
+    )
+
+    decision = decide_composed_perivascular_arm()
+    assert decision["route"] == "L6"
+    assert decision["status"] == "OPEN"
+    assert decision["delivery_is_priced"] is True
+    assert "peripheral nerve" in decision["enumeration_gap"]
+    assert "PARAMETER_SENSITIVE" in decision["sweep_with_modifier"]
+
+
+def test_report_132_claim_is_transferred_and_not_load_bearing():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_perivascular_effector_composition import composition_claim
+
+    claim = composition_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction == "human and murine to canine"
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+
+
+def test_report_132_does_not_promote_l6_or_the_programme():
+    from canine_onc.escape.l6_perivascular_effector_composition import the_arm_does_not_close_l6
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    assert "NOT DURABLE" in the_arm_does_not_close_l6()
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+    assert summary["verdict"] == "NOT DURABLE"
