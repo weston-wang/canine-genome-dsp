@@ -5044,3 +5044,47 @@ Existing practice is correct; the detector guards it.
 
 **Route status: L6 unchanged, PARTIAL. Programme verdict: NOT DURABLE.** No rate assigned, no route
 moved. `report-159` tag; claim graded DERIVED, scope stratum.
+
+### Report 160 — the chemotherapy arm is also a priming arm
+
+Attacks report 157's surviving corner from a direction reports 158 and 159 share nothing with, and is
+the first L6 result that holds at the **unfavourable end of every measured bracket it uses**.
+
+**Inventory of ported quantities.** Nothing ported from another branch. Imported, not restated: the
+corner and its additivity assumption (report 157, `l6_penetration_threshold`), the resident phagocytic
+bracket (report 133), the polyamine multiplier bracket (report 155), the measured penetration bracket
+(report 068 via `l6_measured_population`), the guarded bar (`l6_intrathecal_arm`). Report 152 priced
+the radiotherapy priming partner (PMID 40912739) and refused it on its derived kill; report 122
+identified the missing pro-phagocytic signal and named the partner class.
+
+**New measured figures**, read off PMID 32198351 (von Roemeling et al., Nat Commun 11:1508, 2020):
+alkylator-induced phagocytosis increase of ~15% in MGMT-proficient U138 and 70% in MGMT-deficient
+U251 (`ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET`); 10-20% for CD47 blockade alone
+(`CD47_MONOTHERAPY_PHAGOCYTOSIS_INCREASE_BRACKET`); calreticulin translocation peaking at 72 h
+(`CALRETICULIN_PEAK_HOURS`). The mechanism chain and its three interruption tests are inventoried in
+`PRIMING_MECHANISM_CHAIN`.
+
+**Structural content.** (a) Bliss independence sums kills and cannot represent one arm raising
+another's per-cell efficiency, so the quantity was absent from the model rather than small in it.
+(b) Both source papers' "greater than either monotherapy" comparison is what additivity itself
+predicts, so **no Bliss excess is claimed** and the additive convention stands. (c) The index-to-rate
+transfer coefficient is bounded below at 1 by the kinetics of a fixed-time index
+(`index_to_rate_elasticity`), so τ = 1 is the harshest value the evidence permits.
+
+**Report 150's rule applied reflexively.** Once priming is admitted, every measured bracket lies
+wholly above its threshold, so no sweep over a measurement could refuse. The sweep is therefore over
+the stipulation — the primed fraction of the compartment — whose threshold is **0.4997** at the
+MGMT-proficient end and **0.1071** at the MGMT-deficient end. Its log-uniform sweep is
+PARAMETER_SENSITIVE at 0.1543 while the uniform Monte Carlo clears 0.99955;
+`the_result_is_prior_sensitive_in_one_quantity()` records that the disagreement is wholly the prior
+and that the threshold is what gets published.
+
+**The predicate mismatch, named and not acted on.** L6 is decided by `sweep_measured_penetration`,
+whose `_phi_closes` is a single-arm test (chemotherapy alone, bare bar, no guard). Report 157's
+sixteen-corner enumeration now has no refusing corner while the route's status is set by a predicate
+no combination result can reach. `the_deciding_predicate_is_a_single_arm_test()` states this and
+states what a justified change would require — respecting report 126's corollary and report 135's
+marking ceiling, and applying `MARGIN_GUARD`, which the present predicate does not.
+
+**Route status: L6 unchanged, PARTIAL. Programme verdict: NOT DURABLE.** No rate assigned, no route
+moved. `report-160` tag; claim graded TRANSFERRED with four stipulated inputs.

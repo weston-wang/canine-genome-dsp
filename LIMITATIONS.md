@@ -4221,3 +4221,45 @@ non-load-bearing. The report is therefore a confirmation of existing practice an
 future regression, not a correction of a live error.
 
 **No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**
+
+## Report 160 — the chemotherapy arm as a priming arm (L6, lymphoma)
+
+The platform's Bliss-independent convention sums arms' kills and has no slot for one arm changing
+another arm's per-cell efficiency. An alkylator does exactly that to a phagocytic arm: it induces an
+ER stress response that translocates calreticulin to the tumour cell surface, where LRP1/CD91 reads
+it as an eat-me signal (PMID 32198351, established by three independent interruptions — ER-stress
+inhibition, calreticulin blockade, MGMT overexpression — and demonstrated in primary microglia).
+
+Report 157's surviving corner needs **7.4953%** on its phagocytic term. The measured alkylator-induced
+increase in phagocytosis is **15%** (MGMT-proficient) to **70%** (MGMT-deficient), so both ends of the
+measured bracket close it. **This is the first L6 result that does not require the favourable end of
+a range.**
+
+What this does **not** establish:
+
+- **That L6 is closed.** The route is decided by `sweep_measured_penetration`, a SINGLE-ARM test of
+  whether chemotherapy alone clears the bare bar at its measured penetration. No priming term and no
+  phagocytic term enter it. The corner closes; the route stays PARTIAL. What now blocks L6 is a
+  predicate choice, not a biological quantity — named in
+  `the_deciding_predicate_is_a_single_arm_test()` and deliberately NOT acted on, because changing
+  which sweep decides a route is a structural act that must clear its own evidence bar against report
+  126's corollary and report 135's marking ceiling.
+- **A Bliss excess.** Both source papers compare the combination against each monotherapy, which is
+  exactly what additivity predicts. The claimed Bliss excess is zero and the additive convention
+  stands.
+- **That an index is a rate.** The transfer coefficient is bounded below at 1 by the kinetics of a
+  fixed-time index (`index_to_rate_elasticity`), but is unmeasured in any species.
+- **That lomustine primes as temozolomide does**, that a monocytic line's magnitude transfers to
+  microglia, or that the alkylator reaches an ER-stress-inducing concentration in the compartment.
+  The last is the largest unquantified optimism: the priming effect is priced at full magnitude
+  against a chemotherapy kill already reduced by penetration.
+- **A prior-independent probability.** Once the priming term is admitted, no sweep over any measured
+  bracket can refuse (report 150's rule), so the swept quantity is the primed fraction of the
+  compartment. Its log-uniform sweep closes 15.4% and its uniform Monte Carlo clears 99.96% — a
+  six-fold disagreement that is entirely the prior. The published quantity is therefore the
+  **threshold**: the alkylator must prime at least **49.97%** of the compartment at the
+  MGMT-proficient end, or **10.71%** at the MGMT-deficient end. Neither fraction may be quoted alone.
+- **That timing works.** Surface calreticulin is transient with a 72-hour peak and the source paper
+  found a sequential regimen beat a concurrent one; scheduling is not modelled.
+
+**No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**

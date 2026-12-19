@@ -18999,12 +18999,14 @@ def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> N
     assert findings[0].check == "bound_declared_but_never_enforced"
     census = enforcement_census()
     # 16 at report 144; 17 after report 150's LINEAGE_FACTOR_FLOOR; 18 after report 153's
-    # TOLERATED_DOSE_CEILING_MG_PER_KG; 19 after report 155's PENETRATION_COEFFICIENT_CAP. The
-    # count is expected to grow as modules declare bounds -- what must not grow is the unenforced
-    # count, which is the drift this detector exists to catch. All three new bounds are enforced
-    # (each compared in its module and carried as a value); report 155's cap is additionally proved
-    # to bind by test_report_155_the_penetration_cap_is_enforced_not_merely_declared.
-    assert census["numeric_bounds_declared"] == 19
+    # TOLERATED_DOSE_CEILING_MG_PER_KG; 19 after report 155's PENETRATION_COEFFICIENT_CAP; 20 after
+    # report 160's KINETIC_TRANSFER_FLOOR. The count is expected to grow as modules declare bounds
+    # -- what must not grow is the unenforced count, which is the drift this detector exists to
+    # catch. All four new bounds are enforced (each compared in its module and carried as a value);
+    # report 155's cap is additionally proved to bind by
+    # test_report_155_the_penetration_cap_is_enforced_not_merely_declared, and report 160's floor by
+    # test_the_transfer_coefficient_cannot_fall_below_one_on_the_kinetics.
+    assert census["numeric_bounds_declared"] == 20
     assert census["unenforced"] == 1
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19137,10 +19139,10 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     assert decision["programme_verdict"] == "NOT DURABLE"
     # 16/15/1 at report 144; 17/16/1 after report 150's LINEAGE_FACTOR_FLOOR; 18/17/1 after report
     # 153's TOLERATED_DOSE_CEILING_MG_PER_KG; 19/18/1 after report 155's
-    # PENETRATION_COEFFICIENT_CAP. All three are found enforced. The unenforced count is the
-    # invariant; the declared count tracks the package.
-    assert decision["n_numeric_bounds"] == 19
-    assert decision["n_enforced"] == 18
+    # PENETRATION_COEFFICIENT_CAP; 20/19/1 after report 160's KINETIC_TRANSFER_FLOOR. All four are
+    # found enforced. The unenforced count is the invariant; the declared count tracks the package.
+    assert decision["n_numeric_bounds"] == 20
+    assert decision["n_enforced"] == 19
     assert decision["n_unenforced"] == 1
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -21475,3 +21477,150 @@ def test_report_159_does_not_restate_report_157s_exits_as_literals() -> None:
         )
     for spelling in ("149.8", "0.11455", "0.299636", "0.299637"):
         assert spelling not in source, f"report 159 restates {spelling} in prose"
+
+
+def test_the_priming_requirement_is_met_at_the_unfavourable_measured_end() -> None:
+    """Report 160: unlike reports 158 and 159, this closure needs no favourable end."""
+    from canine_onc.escape.l6_priming_term import (
+        ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET,
+        both_mgmt_strata_clear_the_requirement,
+        required_priming_fraction,
+    )
+
+    required = required_priming_fraction()
+    assert 0.0 < required < ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET[0]
+    result = both_mgmt_strata_clear_the_requirement()
+    assert result["both_strata_exceed_the_requirement"] is True
+    assert result["the_unfavourable_end_suffices"] is True
+    rows = result["rows"]
+    assert len(rows) == 2
+    assert all(row["clears_at_unit_transfer"] for row in rows)
+    # The unfavourable stratum must have the TIGHTER headroom; if not, the brackets are mislabelled.
+    assert rows[0]["headroom_at_unit_transfer"] < rows[1]["headroom_at_unit_transfer"]
+
+
+def test_the_transfer_coefficient_cannot_fall_below_one_on_the_kinetics() -> None:
+    """Report 160: a fixed-time index never overstates the rate increase."""
+    from canine_onc.escape.l6_priming_term import (
+        KINETIC_TRANSFER_FLOOR,
+        index_to_rate_elasticity,
+    )
+
+    assert KINETIC_TRANSFER_FLOOR == 1.0
+    previous = 1.0
+    for index in (0.01, 0.1, 0.3, 0.5, 0.7, 0.9):
+        elasticity = index_to_rate_elasticity(index)
+        assert 0.0 < elasticity <= 1.0
+        assert elasticity < previous  # monotone decreasing, so the transfer coefficient is >= 1
+        previous = elasticity
+    assert index_to_rate_elasticity(1e-9) == pytest.approx(1.0, abs=1e-6)
+    with pytest.raises(ValueError):
+        index_to_rate_elasticity(1.0)
+
+
+def test_report_160_claims_no_bliss_excess() -> None:
+    """Report 160: 'greater than either monotherapy' is what additivity itself predicts."""
+    from canine_onc.escape.l6_priming_term import (
+        decide_priming_term,
+        the_synergy_language_establishes_no_bliss_excess,
+    )
+
+    correction = the_synergy_language_establishes_no_bliss_excess()
+    assert correction["bliss_excess_claimed_here"] == 0.0
+    assert decide_priming_term()["bliss_excess_claimed"] == 0.0
+
+
+def test_no_measured_bracket_in_the_priming_arm_could_have_refused() -> None:
+    """Report 160 applies report 150's rule to itself and sweeps the stipulation instead."""
+    from canine_onc.escape.l6_priming_term import (
+        no_measured_bracket_can_refuse,
+        required_primed_fraction,
+        sweep_primed_compartment_fraction,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    audit = no_measured_bracket_can_refuse()
+    assert audit["every_measured_bracket_closes_unanimously"] is True
+    assert audit["index_increase_floor_exceeds_requirement"] is True
+    assert audit["multiplier_floor_suffices"] is True
+    assert audit["rate_floor_suffices"] is True
+
+    # The swept quantity is the one whose threshold lies strictly inside (0, 1).
+    threshold = required_primed_fraction(0.15, 1.0)
+    assert 0.0 < threshold < 1.0
+    result = sweep_primed_compartment_fraction()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+
+
+def test_the_priming_result_is_prior_sensitive_and_says_so() -> None:
+    """Report 160 publishes the threshold because its two headline fractions disagree."""
+    from canine_onc.escape.l6_priming_term import the_result_is_prior_sensitive_in_one_quantity
+
+    result = the_result_is_prior_sensitive_in_one_quantity()
+    assert result["the_disagreement_is_the_prior"] is True
+    # The two fractions must genuinely disagree, or the honesty note is decoration.
+    assert result["uniform_cleared_fraction"] > 4.0 * result["log_uniform_closed_fraction"]
+    worst = result["threshold_at_the_mgmt_proficient_end"]
+    best = result["threshold_at_the_mgmt_deficient_end"]
+    assert 0.0 < best < worst < 1.0
+
+
+def test_l6_does_not_move_and_the_predicate_mismatch_is_named_not_acted_on() -> None:
+    """Report 160: the corner closes, the route does not, and the reason is stated."""
+    from canine_onc.escape.l6_priming_term import (
+        decide_priming_term,
+        priming_term_claim,
+        the_deciding_predicate_is_a_single_arm_test,
+        what_the_priming_term_does_not_show,
+    )
+
+    decision = decide_priming_term()
+    assert decision["corner_verdict"] == "CLOSES UNDER THE PRIMING TERM"
+    assert decision["does_not_require_the_favourable_end"] is True
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+
+    mismatch = the_deciding_predicate_is_a_single_arm_test()
+    assert mismatch["arms_entering_the_predicate"] == 1
+    assert mismatch["priming_term_enters_the_predicate"] is False
+    assert mismatch["phagocytic_term_enters_the_predicate"] is False
+    # The predicate must NOT have been changed by this report.
+    from canine_onc.escape.l6_measured_population import sweep_measured_penetration
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    assert sweep_measured_penetration().verdict is not None
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+
+    claim = priming_term_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) >= 4
+    assert len(what_the_priming_term_does_not_show()) >= 7
+
+
+def test_report_160_the_kinetic_floor_is_enforced_not_merely_declared() -> None:
+    """The 20th declared bound must bind, like report 155's cap before it."""
+    from canine_onc.escape.bound_enforcement_audit import (
+        bounds_carried_as_values,
+        bounds_compared_anywhere,
+        unenforced_bounds,
+    )
+    from canine_onc.escape.l6_priming_term import (
+        KINETIC_TRANSFER_FLOOR,
+        required_primed_fraction,
+    )
+
+    assert "KINETIC_TRANSFER_FLOOR" not in {f.name for f in unenforced_bounds()}
+    assert "KINETIC_TRANSFER_FLOOR" in (
+        bounds_compared_anywhere() | bounds_carried_as_values()
+    )
+    # It binds in the direction claimed: a coefficient at the floor gives the HARDEST requirement,
+    # so any larger coefficient relaxes it. If this inverted, the floor would be a ceiling.
+    at_floor = required_primed_fraction(0.15, KINETIC_TRANSFER_FLOOR)
+    above_floor = required_primed_fraction(0.15, KINETIC_TRANSFER_FLOOR * 2.0)
+    assert at_floor > above_floor

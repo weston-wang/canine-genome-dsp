@@ -1256,6 +1256,28 @@
         "what_changed": "both of report 157's named exits are now closed, and the operator a closure test takes over a spatially varying penetration is now fixed and mechanically checked rather than left to convention",
         "load_bearing_limit": "the abstract gives no per-region IgG table, so this cannot say the L6 compartment IS the 111-fold region -- it argues the minimum governs whatever the assignment, which is weaker and safer; the multipliers are rat measurements and what transfers is the structural point that an antibody's permeability varies by region; the equal burden split is illustrative, though the dominance result needs only a non-zero share in the worst region",
         "falsified_by": "a per-region canine antibody permeability table placing the L6 compartment at or above the crossover would close the route by measurement; a demonstration that cells cannot persist in the least permeable region would remove the minimum from the conjunction; an egress process carrying cells out of that region faster than they divide would, by report 120's corollary, lower rather than raise the requirement"
+      },
+      {
+        "id": "CP-136",
+        "claim_level": "computationally_predicted",
+        "report": "reports/160_the_chemotherapy_arm_is_also_a_priming_arm.md",
+        "module": "canine_onc.escape.l6_priming_term",
+        "disease": "lymphoma",
+        "route": "L6",
+        "negative_result": false,
+        "statement": "The platform's Bliss-independent convention sums arms' kills and has no slot for one arm changing another arm's PER-CELL EFFICIENCY, so that quantity was absent from the L6 model rather than small in it. An alkylator induces an ER stress response (BiP, phospho-eIF2alpha Ser51, CHOP; DDIT3/HERPUD1/GADD45alpha) that translocates calreticulin to the tumour cell surface, where LRP1/CD91 on the phagocyte reads it as an eat-me signal, raising phagocytic efficiency against the same cell the alkylator is killing. PMID 32198351 establishes the chain by three independent interruptions -- 4-phenylbutyrate, a calreticulin-blocking antibody, and MGMT overexpression each abolish it -- and demonstrates it in PRIMARY MICROGLIA as well as bone-marrow and monocytic phagocytes. The measured increase in phagocytosis is ~15% in MGMT-proficient U138 and 70% in MGMT-deficient U251. Report 157's surviving corner needs 7.4953% on its phagocytic term, so BOTH ends of the measured bracket close it: this is the first L6 result in fifty reports that does not require the favourable end of a range, which is the structure that defeated reports 158 and 159. NO BLISS EXCESS IS CLAIMED -- both source papers compare the combination against each monotherapy, which is exactly what additivity predicts, so the additive convention stands and the quantity used is a change in the target's surface instead. The index-to-rate transfer coefficient is bounded below at 1 by the kinetics of a fixed-time index, since the elasticity (1-I)(-ln(1-I))/I is at most 1, so tau = 1 is the harshest value the evidence permits. Applying report 150's rule reflexively: once priming is admitted every measured bracket lies wholly above its threshold and no sweep over a measurement could refuse, so the swept quantity is the stipulation -- the primed fraction of the compartment -- whose threshold is 0.4997 at the MGMT-proficient end and 0.1071 at the MGMT-deficient end. THE ROUTE DOES NOT MOVE: L6 is decided by sweep_measured_penetration, whose _phi_closes is a single-arm test of whether chemotherapy ALONE clears the bare bar at its measured penetration, and no priming or phagocytic term enters it. Report 157's sixteen-corner enumeration now has no refusing corner while the route's status is set by a predicate no combination result can reach, so what blocks L6 is a predicate choice rather than a biological quantity. That mismatch is named and deliberately not acted on.",
+        "extends": [
+          "CP-133"
+        ],
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "rate_assigned": null,
+        "bliss_excess_claimed": 0.0,
+        "informative_sweep": "sweep_primed_compartment_fraction -> PARAMETER_SENSITIVE, 0.1543 over 0.01-1.0; the companion uniform-prior Monte Carlo clears 0.99955, and the six-fold disagreement is wholly the prior, so the THRESHOLD is published rather than either fraction",
+        "what_changed": "the chemotherapy arm is now priced for what it does to the target's surface and not only for what it kills; on that pricing report 157's last refusing corner closes at the unfavourable end of every measured bracket",
+        "load_bearing_limit": "the priming effect is priced at full magnitude against a chemotherapy kill already reduced by penetration, which is internally inconsistent in the arm's favour and is why the primed fraction is swept; the magnitude is temozolomide's in human glioma lines phagocytosed by THP-1, transferred to a chloroethylating nitrosourea and to CNS-resident microglia; calreticulin is transient with a 72-hour peak and the source paper found sequential beat concurrent, so scheduling is unmodelled; reports 126 and 135 stand untouched",
+        "falsified_by": "a measurement showing surface calreticulin unchanged by a nitrosourea in canine lymphoma cells would remove the mechanism; an alkylator concentration in the compartment below the ER-stress threshold over more than half the volume would refuse the MGMT-proficient stratum; a demonstration that the combination exceeds both monotherapies WITHOUT calreticulin translocation would make the effect a Bliss excess after all and contradict this report's mechanism"
       }
     ],
     "proposed": [
