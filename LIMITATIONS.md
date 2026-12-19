@@ -2852,3 +2852,36 @@ corners. The limits on reading more into that:
 **Discharged:** the canine CSF volume debt recorded by reports 107 and 117 after failed searches.
 Both sides of the turnover are canine and the formation cohort (12–17 kg) lies inside the volume
 cohort (7.5–35.0 kg); a test enforces that containment, so the figure carries no species transfer.
+
+## Report 121 — the mobilisation arm's margin is transferred, not measured
+
+The arm's *requirement* is derived and solid: against report 117's 0.19000/day supply, report 120's
+three-compartment chain closes once adherent detachment reaches **0.01955/day — a 35.4-day adherent
+half-life**. Everything beyond that requirement carries limits.
+
+- **No measured detachment rate for CNS lymphoma exists in any species.** The canine evidence (PMID
+  16105977, PMID 30221450; 18 dogs) is CD34+ haematopoietic stem cells leaving the **marrow** niche.
+  Applying its magnitude to lymphoma cells leaving a **CNS** niche transfers across cell type and
+  compartment. `the_margin_is_transferred_not_measured()` names all three transfers and returns
+  `None` for the measured rate; a test asserts that `None`.
+- **The 35×–213× nominal margin is not spent.** Mobilisation half-lives of 4–24 h are stated as
+  *scale*, inferred from the fact that canine apheresis follows dosing within hours. They are not a
+  measured parameter of this model. Spending a transferred magnitude as a grant is the defect class
+  reports 114–119 recorded eight times.
+- **Only one of four findings is canine.** The CNS CXCR4/CXCL12 axis evidence (PMID 17641901, PMID
+  15967804), the PCNSL-versus-DLBCL genomic comparison (PMID 36342081) and the antagonist potency
+  (PMID 25504752) are human or human cell line.
+- **The threshold inherits two stipulations**: report 117's supply figure and report 036's assumed
+  adherent access `a = 0.40`. Both are carried for comparability with the existing pivot; neither is
+  endorsed here, and `cns_kinetics` exists to replace the second.
+- **The model credits full kill to mobilised cells.** A mobiliser moves cells into the systemic
+  compartment; if they seeded a different protected site instead, the benefit would not follow.
+  Nothing here measures where mobilised cells go.
+- **The dichotomy relocates rather than resolves.** Its slow branch (residence > 35.4 days) makes the
+  sub-population a dormant pool in a sanctuary — the L5×L6 coupling. L5 is CLOSED for the *systemic*
+  population only; `coupled_escape.coupled_closure` returns OPEN whenever the dormancy wake rate `β`
+  is unmeasured in dogs, which is why it was never wired into the lymphoma ledger.
+- **This arm is not a kill rate.** Every `ARM_TABLE` entry is a kill rate per day; this one changes a
+  transport coefficient and kills nothing. The programme's arithmetic has no slot for it, so it is
+  priced as a requirement rather than registered as an arm. Its claim is graded TRANSFERRED with a
+  declared direction and is **not load-bearing**; it changes no verdict.

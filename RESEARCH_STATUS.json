@@ -1,6 +1,6 @@
 {
   "version": "0.1.0",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "mission": "Canine computational oncology and therapeutic combination discovery",
   "reference_species": "dog (Canis lupus familiaris)",
   "status_legend": {
@@ -466,6 +466,20 @@
         "withdrawn": "none",
         "falsifier": "A measured canine adherent detachment rate below ~0.003/day makes the relief negligible and confirms sealed-box pricing as effectively exact; one above ~0.1/day cuts the requirement by nearly half and makes L6 turn on supply rather than access. The sweep is pinned at 93/202, so either finding moves a test.",
         "negative_result": "Two of three results need no measurement and both favour the route, and the third removes a candidate sub-population by canine measurement -- yet L6 is NOT closed. Eradication is a conjunction over sub-populations and the least mobile one sets the requirement; adhesion exempts a cell from bulk flow, and at detachment zero the sealed requirement stands exactly. this_does_not_close_l6() states this in the module so favourable arithmetic cannot be read as a verdict. A self-caught error is also recorded: the first iteration check compared against the 2x2 block with attachment zero and disagreed by 0.47/day, because an unreachable compartment is isolated, not absent."
+      },
+      {
+        "id": "CP-096",
+        "report": "reports/121_the_first_l6_arm_that_is_not_a_kill_rate_and_the_residue_relocates_a_third_time.md",
+        "claim": "Report 120's migration analysis makes an entry blocker (VLA-4 / natalizumab type) worth zero at the margin against an established CNS sanctuary and asks instead for a mobiliser. Against report 117's 0.19000/day supply the three-compartment chain closes once adherent detachment reaches 0.01955/day, a 35.4-day adherent half-life. CXCR4 antagonism mobilises niche-adherent cells in dogs same-day and dose-quantified over 18 dogs (PMID 16105977, PMID 30221450); PCNSL cells consistently express CXCR4 with CXCL12 presented by cerebral endothelium and astrocytes (PMID 17641901, PMID 15967804); CXCR4 is among the alterations separating 69 PCNSL from 969 DLBCL (PMID 36342081); and the axis is druggable at sub-nanomolar IC50 on CXCR4-expressing lymphoma cells (PMID 25504752). This is the first L6 arm that is not a kill rate: it changes a transport coefficient and kills nothing.",
+        "status": "computationally_predicted",
+        "route": "L6 (with L5 coupling)",
+        "disease": "lymphoma",
+        "verdict_effect": "NONE. L6 stays PARTIAL, conjunction_holds False, NOT DURABLE, n_swept_parameters 8. The claim is graded TRANSFERRED with a declared direction and is explicitly not load-bearing.",
+        "deciding_sweep": "sweep_candidate_detachment: PARAMETER_SENSITIVE, 1089/2002 (54.4%) across five decades of candidate mobilised detachment rate",
+        "corrects": "Identifies that no ARM_TABLE slot exists for an arm that is not a kill rate, which is one reason eleven reports of L6 work never priced a mobiliser.",
+        "withdrawn": "none",
+        "falsifier": "A measured canine adherent detachment rate below 0.01955/day falsifies the arm's sufficiency; one above it makes the mobiliser unnecessary because the dichotomy's fast branch already holds. Either moves the sweep pinned at 1089/2002. A bar-meeting canine dormancy wake rate beta would let coupled_closure decide the L5 x L6 coupling and remove the slow branch's escape.",
+        "negative_result": "The nominal margin to canine same-day mobilisation is 35x to 213x and is NOT spent: no detachment rate for CNS lymphoma is measured in any species, so the magnitude transfers across cell type (CD34+ HSC to lymphoma) and compartment (marrow to CNS). Spending it would be the defect class reports 114-119 recorded eight times. The dichotomy that needs no transfer does not close the route either: its slow branch relocates the residue to the L5 x L6 coupling, which returns OPEN on an unmeasured beta. STRUCTURAL FINDING: this is the third independent relocation of L6's residue into a cross-route coupling (118: L7 in L6; 120: a migration coefficient; 121: L5 in L6). L6 is not a single route and will not close as one; closing it is a change to the ledger's shape, not another arm."
       }
     ],
     "proposed": [

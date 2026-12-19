@@ -845,6 +845,23 @@ from canine_onc.escape.l6_migration_resolution import (
     ventricular_turnover_per_day,
     what_this_changes_about_l6,
 )
+from canine_onc.escape.l6_mobilisation_arm import (
+    CANINE_MOBILISATION_DOG_COUNT,
+    CANINE_MOBILISATION_YIELDS,
+    CXCR4_ANTAGONIST_IC50_NM,
+    MOBILISATION_HALF_LIFE_HOURS,
+    PCNSL_GENOMIC_COHORT,
+    THE_ENTRY_BLOCKER_BUYS_NOTHING,
+    THIS_ARM_IS_NOT_A_KILL_RATE,
+    MobilisationRequirement,
+    detachment_from_half_life,
+    mobilisation_claim,
+    required_detachment_per_day,
+    sweep_candidate_detachment,
+    the_dichotomy,
+    the_margin_is_transferred_not_measured,
+    the_residue_keeps_relocating,
+)
 from canine_onc.escape.l6_pivot_bracket import (
     ASSUMED_POINT_PENETRATION,
     GLUCOCORTICOID_ARM,
@@ -1592,6 +1609,21 @@ from canine_onc.escape.valency_closure import (
 )
 
 __all__ = [  # noqa: RUF022 -- grouped by layer for readability, not isort-sorted
+    "CANINE_MOBILISATION_DOG_COUNT",
+    "CANINE_MOBILISATION_YIELDS",
+    "CXCR4_ANTAGONIST_IC50_NM",
+    "MOBILISATION_HALF_LIFE_HOURS",
+    "PCNSL_GENOMIC_COHORT",
+    "THE_ENTRY_BLOCKER_BUYS_NOTHING",
+    "THIS_ARM_IS_NOT_A_KILL_RATE",
+    "MobilisationRequirement",
+    "detachment_from_half_life",
+    "mobilisation_claim",
+    "required_detachment_per_day",
+    "sweep_candidate_detachment",
+    "the_dichotomy",
+    "the_margin_is_transferred_not_measured",
+    "the_residue_keeps_relocating",
     "CANINE_CSF_VOLUME_COHORT_KG",
     "CANINE_CSF_VOLUME_COHORT_N",
     "CANINE_VENTRICULAR_CSF_ML",

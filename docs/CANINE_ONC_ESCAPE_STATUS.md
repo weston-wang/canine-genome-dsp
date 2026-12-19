@@ -3411,3 +3411,47 @@ over δ across four decades is **PARAMETER_SENSITIVE, 93/202 (46.0%)**.
 **What moved:** L6's deciding parameter changes from an assumed penetration φ to the detachment rate
 of adherent CNS lymphoma cells — the first time this route's open quantity has been a physical rate
 rather than a stipulated share.
+
+## Report 121 — adhesion-directed mobilisation, and L6's residue relocating a third time
+
+**Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / 1 PARTIAL / 0 OPEN).**
+
+Report 120 made L6 turn on the detachment rate of adherent CNS lymphoma cells and showed that only
+egress relieves the requirement. Report 121 prices the arm that follows — and records why the obvious
+one does not work.
+
+### The arm
+
+| Item | Value |
+| --- | --- |
+| Requirement (derived) | **δ ≥ 0.01955/day**, a **35.4-day** adherent half-life, against report 117's 0.19000/day supply |
+| Canine mechanism evidence | CXCR4 antagonism mobilises niche-adherent cells same-day, dose-quantified, **18 dogs** (PMID 16105977, PMID 30221450) |
+| CNS axis evidence | PCNSL tumour cells consistently express CXCR4 with CXCL12 presented by cerebral endothelium and astrocytes (PMID 17641901, PMID 15967804) |
+| Compartment specificity | CXCR4 among alterations separating **69 PCNSL from 969 DLBCL** (PMID 36342081) |
+| Druggability | LY2510924, IC₅₀ 0.079 nM binding / 0.26 nM migration on CXCR4⁺ lymphoma cells (PMID 25504752) |
+| Deciding sweep | `sweep_candidate_detachment`: **PARAMETER_SENSITIVE, 1089/2002 (54.4%)** over five decades |
+| Claim grade | **TRANSFERRED**, declared direction, **not load-bearing** |
+
+**An entry blocker buys nothing.** Report 120's result 2 prices ingress at zero at the margin, so a
+VLA-4 / natalizumab-type agent — the first drug anyone would reach for — is worth nothing against an
+established sanctuary. The model asks for the opposite sign of intervention.
+
+**This is the first L6 arm that is not a kill rate.** Every `ARM_TABLE` entry is a kill rate per day;
+this one changes a transport coefficient. The programme's arithmetic has no slot for that, which is
+one reason eleven reports never reached it.
+
+**The margin is not spent.** No detachment rate for CNS lymphoma is measured in any species; the
+35×–213× margin transfers across cell type and compartment and is declared as such.
+
+### The structural finding
+
+| Report | Pressure applied | Where L6's residue went |
+| --- | --- | --- |
+| 118 | radiotherapy refused on measured in-field failure | L7 inside L6 |
+| 120 | sealed-box pricing shown to be an upper bound | a migration coefficient |
+| 121 | the detachment dichotomy | L5 inside L6 |
+
+Three times, pressing L6 has moved its residue into a cross-route coupling the ten-cell conjunction
+cannot express. **L6 is not a single route and will not close as one.** Closing it means deciding the
+L5×L6 and L7×L6 couplings — which `coupled_escape` can already express but the lymphoma ledger has
+never invoked — or measuring the adherent detachment rate directly.

@@ -15057,3 +15057,162 @@ def test_report_120_leaves_every_route_and_the_verdict_where_they_were() -> None
     assert summary["conjunction_holds"] is False
     assert "NOT DURABLE" in summary["verdict"]
     assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
+
+
+# ---------------------------------------------------------------------------------------------
+# Report 121: the first L6 arm that is not a kill rate. A derived requirement, a transferred
+# margin that is declared rather than spent, and a residue that relocates for the third time.
+# ---------------------------------------------------------------------------------------------
+
+
+def test_report_121_the_requirement_is_derived_and_undemanding() -> None:
+    from canine_onc.escape.l6_csf_clearance_identity import route_free_supply_per_day
+    from canine_onc.escape.l6_migration_resolution import required_kill_at_detachment
+    from canine_onc.escape.l6_mobilisation_arm import required_detachment_per_day
+
+    requirement = required_detachment_per_day()
+    assert requirement.threshold_per_day == pytest.approx(0.01955, abs=5e-5)
+    assert requirement.adherent_half_life_days == pytest.approx(35.4, abs=0.2)
+    assert requirement.supply_per_day == pytest.approx(route_free_supply_per_day())
+    # At the threshold the requirement is exactly met; just below it, it is not.
+    assert required_kill_at_detachment(requirement.threshold_per_day) <= requirement.supply_per_day
+    assert required_kill_at_detachment(requirement.threshold_per_day * 0.5) > requirement.supply_per_day
+
+
+def test_report_121_entry_blockade_is_worth_nothing_here() -> None:
+    """Report 120's result 2 makes the obvious drug the wrong one; that must be stated."""
+    from canine_onc.escape.l6_mobilisation_arm import (
+        THE_ENTRY_BLOCKER_BUYS_NOTHING,
+        THIS_ARM_IS_NOT_A_KILL_RATE,
+    )
+
+    assert "natalizumab" in THE_ENTRY_BLOCKER_BUYS_NOTHING
+    assert "worth zero" in THE_ENTRY_BLOCKER_BUYS_NOTHING
+    assert "kills nothing" in THIS_ARM_IS_NOT_A_KILL_RATE
+
+
+def test_report_121_canine_mobilisation_evidence_is_inventoried() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import (
+        CANINE_MOBILISATION_DOG_COUNT,
+        CANINE_MOBILISATION_YIELDS,
+    )
+
+    assert len(CANINE_MOBILISATION_YIELDS) == 5
+    assert sum(int(entry["n_dogs"]) for entry in CANINE_MOBILISATION_YIELDS) == (
+        CANINE_MOBILISATION_DOG_COUNT
+    )
+    # Every entry must name its source and say whether engraftment was actually assessed.
+    for entry in CANINE_MOBILISATION_YIELDS:
+        assert str(entry["source"]).startswith("PMID ")
+        assert entry["engraftment"]
+    # The combination beat either single agent in the three-arm canine comparison.
+    yields = {
+        str(e["regimen"]): float(e["cd34_per_kg_1e6"])
+        for e in CANINE_MOBILISATION_YIELDS
+        if e["source"] == "PMID 30221450"
+    }
+    assert yields["low-dose plerixafor + G-CSF"] > yields["G-CSF alone"]
+    assert yields["low-dose plerixafor + G-CSF"] > yields["high-dose plerixafor alone"]
+
+
+def test_report_121_the_margin_is_declared_as_transferred() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import the_margin_is_transferred_not_measured
+
+    result = the_margin_is_transferred_not_measured()
+    # The single most important assertion in this report: no such rate is measured.
+    assert result["measured_detachment_rate_for_cns_lymphoma"] is None
+    assert len(result["transfers_required"]) == 3
+    assert any("cell type" in t for t in result["transfers_required"])
+    assert any("compartment" in t for t in result["transfers_required"])
+    folds = [fold for _, _, fold in result["transferred_scale"]]
+    assert min(folds) == pytest.approx(35.0, abs=1.0)
+    assert max(folds) == pytest.approx(213.0, abs=2.0)
+    assert "not measured" in result["reading"]
+    assert "rather than spent" in result["reading"]
+
+
+def test_report_121_half_life_conversion_round_trips() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import detachment_from_half_life
+
+    assert detachment_from_half_life(24.0) == pytest.approx(math.log(2.0))
+    assert detachment_from_half_life(12.0) == pytest.approx(2.0 * math.log(2.0))
+    with pytest.raises(ValueError, match="half-life must be positive"):
+        detachment_from_half_life(0.0)
+
+
+def test_report_121_the_dichotomy_needs_no_transfer_and_closes_nothing() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import the_dichotomy
+
+    result = the_dichotomy()
+    assert result["needs_no_transfer"] is True
+    assert result["closes_l6"] is False
+    assert "L5 x L6" in result["branch_slow"]
+    assert "OPEN" in result["why_the_slow_branch_is_not_closed_by_l5"]
+    assert "dormancy wake rate beta" in result["why_the_slow_branch_is_not_closed_by_l5"]
+
+
+def test_report_121_the_residue_has_relocated_three_times() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import the_residue_keeps_relocating
+
+    result = the_residue_keeps_relocating()
+    assert result["count"] == 3
+    assert len(result["relocations"]) == 3
+    destinations = [destination for _, _, destination in result["relocations"]]
+    assert "L7 inside L6" in destinations
+    assert "L5 inside L6" in destinations
+    assert "will not close as one" in result["reading"]
+    assert "coupled_escape" in result["what_would_close_it"]
+
+
+def test_report_121_the_sweep_is_parameter_sensitive() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import sweep_candidate_detachment
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_candidate_detachment()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert result.n_closed == 1089
+    assert result.n_samples == 2002
+    assert result.decades_swept == pytest.approx(5.0)
+    assert any("no measured detachment rate" in reason for reason in result.contingent_on)
+
+
+def test_report_121_claim_is_transferred_and_not_load_bearing() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import mobilisation_claim, this_does_not_close_l6
+
+    claim = mobilisation_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction  # TRANSFERRED requires a declared direction
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+    assert "Does NOT close L6" in claim.provenance.note
+    assert len(claim.provenance.stipulated_inputs) == 3
+    text = this_does_not_close_l6()
+    assert text.startswith("NOT CLOSED")
+    assert "NOT DURABLE" in text
+
+
+def test_report_121_rejects_impossible_requirements() -> None:
+    from canine_onc.escape.l6_mobilisation_arm import MobilisationRequirement
+
+    with pytest.raises(ValueError, match="threshold must be positive"):
+        MobilisationRequirement(threshold_per_day=0.0, adherent_half_life_days=1.0, supply_per_day=0.19)
+    with pytest.raises(ValueError, match="supply must be positive"):
+        MobilisationRequirement(threshold_per_day=0.02, adherent_half_life_days=35.0, supply_per_day=0.0)
+    requirement = MobilisationRequirement(
+        threshold_per_day=0.02, adherent_half_life_days=34.7, supply_per_day=0.19
+    )
+    with pytest.raises(ValueError, match="detachment must be non-negative"):
+        requirement.fold_above_threshold(-1.0)
+
+
+def test_report_121_changes_no_route_and_no_verdict() -> None:
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.sweep_resolution_audit import audit_route_sweeps
+
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["conjunction_holds"] is False
+    assert "NOT DURABLE" in summary["verdict"]
+    assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
