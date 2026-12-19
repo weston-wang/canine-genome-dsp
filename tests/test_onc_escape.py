@@ -22757,3 +22757,98 @@ def test_report_169_does_not_move_the_route() -> None:
     assert len(limits) == 7
     # The throughput-versus-localisation gap must be stated first, as the governing limit.
     assert "THROUGHPUT" in limits[0]
+
+
+def test_report_170_the_conjunction_contains_the_attribution_binary() -> None:
+    """Report 169's claim that the margin conjunction was smaller is withdrawn, not buried."""
+    correction = escape.the_conjunction_contains_the_attribution_binary()
+    assert correction["first_term_is_the_attribution_binary"] is True
+    assert correction["the_conjunction_is_smaller"] is False
+    assert correction["the_claim_is_withdrawn"] is True
+    assert correction["terms_in_the_conjunction"] == 3
+    assert correction["terms_met"] == 1
+    assert correction["terms_unresolved"] == 2
+    assert correction["terms_unmet"] == 0
+    assert math.isclose(correction["scaffold_sigma"], 1.0, rel_tol=1e-12)
+    # The withdrawal must name what was claimed, so the record is readable without report 169.
+    assert "much smaller" in escape.REPORT_169_CALLED_THE_CONJUNCTION_SMALLER_AND_IT_IS_NOT
+
+
+def test_report_170_the_spatial_composition_binds_before_the_requirement_grid() -> None:
+    """The binding kinetic constraint comes from report 164, not from the grid crossing."""
+    binding = escape.binding_kinetic_constraint()
+    spatial = binding["largest_reference_induction_half_time_days"]
+    assert binding["the_spatial_composition_binds_first"] is True
+    assert spatial < binding["requirement_grid_crosses_unity_at_days"]
+    assert math.isclose(spatial, 1.5425, abs_tol=5e-4)
+    assert math.isclose(
+        binding["decay_half_life_at_the_cellular_ceiling_days"], 34.6574, abs_tol=5e-4
+    )
+
+
+def test_report_170_the_kinetic_term_is_satisfied_over_most_of_its_range() -> None:
+    """Most of the declared induction sweep satisfies the constraint, so it is not the obstacle."""
+    fraction = escape.kinetic_range_fraction()
+    assert 0.0 < fraction < 1.0
+    assert math.isclose(fraction, 0.741688, abs_tol=1e-6)
+    lo, hi = escape.INDUCTION_HALF_TIME_SWEEP_DAYS
+    binding = escape.binding_kinetic_constraint()["largest_reference_induction_half_time_days"]
+    assert lo < binding < hi
+
+
+def test_report_170_the_priming_exposure_is_consistent_without_pinning_the_rate() -> None:
+    """A 24-hour exposure is submaximal at the binding half-time, so it cannot establish the term."""
+    assert math.isclose(escape.PRIMING_EXPOSURE_HOURS, 24.0, rel_tol=1e-12)
+    binding = escape.binding_kinetic_constraint()["largest_reference_induction_half_time_days"]
+    at_binding = escape.state_after_the_priming_exposure(binding)
+    assert math.isclose(at_binding, 0.3620, abs_tol=5e-4)
+    # A one-day half-time reaches exactly half, which is the model's anchor point.
+    assert math.isclose(escape.state_after_the_priming_exposure(1.0), 0.5, rel_tol=1e-12)
+    # Faster induction reaches more of the maximum: the model must be monotone decreasing in t_half.
+    states = [escape.state_after_the_priming_exposure(t) for t in (0.25, 0.5, 1.0, 2.0, 4.0)]
+    assert states == sorted(states, reverse=True)
+    with pytest.raises(ValueError):
+        escape.state_after_the_priming_exposure(0.0)
+
+
+def test_report_170_term_statuses_are_graded_and_unresolved_does_not_close() -> None:
+    """An unresolved term must not read as closing, and the statuses must be constrained."""
+    ConjunctionTerm = escape.ConjunctionTerm
+    unresolved = ConjunctionTerm(
+        name="n", requirement="r", status="UNRESOLVED", basis="b"
+    )
+    assert unresolved.closes is False
+    assert ConjunctionTerm(name="n", requirement="r", status="MET", basis="b").closes is True
+    assert ConjunctionTerm(name="n", requirement="r", status="UNMET", basis="b").closes is False
+    with pytest.raises(ValueError):
+        ConjunctionTerm(name="n", requirement="r", status="PROBABLE", basis="b")
+    with pytest.raises(ValueError):
+        ConjunctionTerm(name="", requirement="r", status="MET", basis="b")
+
+
+def test_report_170_the_headroom_is_quoted_against_the_binding_row() -> None:
+    """Term 3's headroom must come from the strictest row, not a comfortable non-binding one."""
+    headroom = escape.decay_headroom()
+    assert math.isclose(headroom["headroom_at_the_binding_row"], 1.5643, abs_tol=5e-4)
+    assert headroom["headroom_at_the_binding_row"] < headroom["headroom_at_the_most_permissive_row"]
+    assert headroom["cellular_ceiling_days"] > headroom["strictest_requirement_days"]
+
+
+def test_report_170_the_route_does_not_move_and_the_limits_are_stated() -> None:
+    """The conjunction does not close, the route verdict is read, and the limits are published."""
+    decision = escape.decide_margin_conjunction()
+    assert decision["conjunction_closes"] is False
+    assert decision["kinetic_term_is_binding"] is False
+    assert decision["binding_term"] == "the scaffold attribution holds"
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert "L6" in decision["partial_routes"]
+    assert decision["open_routes"] == ()
+    limits = escape.what_the_margin_conjunction_does_not_show()
+    assert len(limits) == 5
+    assert any("EXPOSURE" in lim for lim in limits)
+    assert any("odds" in lim for lim in limits)
+    claim = escape.margin_conjunction_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is True

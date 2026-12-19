@@ -4557,3 +4557,23 @@ Corrects report 166's placeholder. Limits:
 6. **Everything is transferred from human phagocytes**, and PMID 18332220 reports species differences
    in SIRPα interaction strength.
 7. **Nothing closes and nothing opens.** L6 stays PARTIAL, programme NOT DURABLE.
+
+## Report 170 — the margin conjunction is bound by the attribution, and a framing is withdrawn
+
+1. **A claim of this chain's own is withdrawn.** Report 169 proposed attacking the 5.55% margin
+   shortfall directly and called that conjunction "a much smaller thing to establish than the
+   attribution binary". It is not smaller: its first term *is* the attribution binary, and the
+   conjunction adds a kinetic condition on top. Recorded in CP-146 as a correction to CP-145.
+2. **The induction time constant is not pinned.** The 24-hour figure taken from the canonical
+   beta-glucan priming protocol (PMID 34740960) is an *exposure window*, not a measured rate, and the
+   conversion to a state fraction assumes saturating exponential induction. At the binding half-time
+   of 1.5425 d a 24-hour exposure reaches only 0.3620 of maximum, so a robust phenotype from that
+   protocol is consistent with the condition without establishing it.
+3. **Term 3's headroom is modest and is quoted against the binding row.** The cellular ceiling of
+   34.6574 d clears the strictest requirement row (22.1553 d) by 1.5643-fold, not by the 3.5261-fold
+   available at the median MGMT-proficient row or the 11.8–73.7-fold at the MGMT-deficient strata.
+   An earlier draft of this report quoted a non-binding figure and was corrected before commit.
+4. **The 5.55% shortfall is not exhaustively attacked.** Only the route report 169 proposed is
+   evaluated. Another arm, or a term this programme has not priced, is not excluded by anything here.
+5. **Nothing closes.** The conjunction has an unresolved term, so it is not a closed conjunction.
+   L6 remains PARTIAL and the programme NOT DURABLE, read from `program_closure_summary()`.

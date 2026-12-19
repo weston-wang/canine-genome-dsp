@@ -1474,6 +1474,54 @@
           "PMID 18332220",
           "PMID 34740960"
         ]
+      },
+      {
+        "id": "CP-146",
+        "title": "The margin conjunction contains the attribution binary and is bound by it",
+        "report": "reports/170_the_margin_conjunction_is_bound_by_the_attribution.md",
+        "module": "canine_onc.escape.l6_margin_conjunction",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-145"
+        ],
+        "withdrawn_claim": "Report 169 called the margin conjunction 'a much smaller thing to establish than the attribution binary'. Its first term IS the attribution binary, so the conjunction contains that binary rather than replacing it. The framing is withdrawn.",
+        "terms": {
+          "scaffold_attribution_holds": "UNRESOLVED",
+          "reference_induction_half_time_at_most_1.5425_days": "UNRESOLVED",
+          "decay_half_life_reaches_the_cellular_ceiling": "MET"
+        },
+        "binding_kinetic_constraint_days": 1.5425,
+        "requirement_grid_crosses_unity_at_days": 2.0,
+        "the_spatial_composition_binds_first": true,
+        "kinetic_range_fraction_satisfying_the_constraint": 0.741688,
+        "state_after_a_24_hour_exposure_at_the_binding_half_time": 0.362,
+        "the_24_hour_protocol_is_consistent_not_proving": true,
+        "decay_headroom_at_the_binding_row": 1.5643,
+        "decay_headroom_quoted_against_the_strictest_row_not_a_comfortable_one": true,
+        "binding_term": "the scaffold attribution holds",
+        "kinetic_term_is_binding": false,
+        "conjunction_closes": false,
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "contribution": "negative: a line of inquiry eliminated and a framing withdrawn",
+        "evidence_sources": [
+          "report 162 requirement grid and induction sweep",
+          "report 163 cellular erasure ceiling",
+          "report 164 space-time composition",
+          "report 169 attributions and declared weighting",
+          "PMID 34740960 (24 h beta-glucan priming exposure window)"
+        ],
+        "stipulated_inputs": [
+          "that induction of the activation state saturates exponentially",
+          "that the canonical priming exposure window bounds the induction time constant"
+        ],
+        "falsified_by": [
+          "a measured induction time constant above 1.5425 days",
+          "a titration selecting either the myosin or the scaffold attribution"
+        ]
       }
     ],
     "proposed": [

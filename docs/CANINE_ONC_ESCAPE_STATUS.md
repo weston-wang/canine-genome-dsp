@@ -5410,3 +5410,24 @@ recruitment was measured.
 
 **Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). CP-145 (corrects CP-144).
 Credit: PMID 18332220, 34740960; transferred from human phagocytes to canine resident microglia.
+
+### Report 170 — `l6_margin_conjunction` (CP-146, corrects CP-145)
+
+Evaluates the route report 169 proposed instead of leaving it proposed, and withdraws report 169's
+framing of it. Closure of the 5.55% margin shortfall by the trained-priming arm requires three terms
+together: the scaffold attribution (σ = 1) **UNRESOLVED**, a reference induction half-time of at most
+**1.5425 d** **UNRESOLVED**, and a decay half-life at report 163's cellular ceiling **MET** with
+1.5643-fold headroom over the binding row. The first term *is* the attribution binary, so the
+conjunction contains it rather than replacing it, and report 169's "much smaller" claim is withdrawn.
+
+Findings: report 164's space-time composition (1.5425 d) binds before the requirement grid's σ = 1
+crossing (2.0 d); **0.741688** of report 162's declared (0.1, 4.0) d log-range satisfies the
+constraint; the canonical 24-hour priming exposure (PMID 34740960) reaches 0.3620 of maximum at the
+binding half-time, which is consistent with the condition without pinning the rate. Therefore the
+kinetic term is **not** binding, and the conjunction reduces to the attribution binary.
+
+Contribution is **negative by design**: a line of inquiry is eliminated — no further narrowing of the
+priming arm can come from the kinetic side. Route unchanged: **PARTIAL**; programme **NOT DURABLE**.
+
+Inventory: 14 exports, 7 tests. Sources credited — reports 162, 163, 164, 169 of this branch, and
+PMID 34740960 for the priming exposure window.
