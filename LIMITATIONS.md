@@ -4661,3 +4661,25 @@ Corrects report 166's placeholder. Limits:
 6. **Selectivity and tolerability at these concentrations are not addressed**, which for a phosphatase
    with SHP2's signalling breadth is a real question and is outside this report.
 7. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.
+
+## Report 175 — a read-across is not a PK result, and no ceiling is not closure
+
+1. **Every physical-chemistry value is flagged OUT OF DOMAIN by the model that produced it**, and two
+   of eight also carry a low-confidence flag. The claim is graded `ASSUMED` for that reason. A
+   clean-looking cluster of eight does not make a read-across correct, and no conclusion rests on an
+   individual value.
+2. **`Kp,uu` is swept, not predicted.** Active efflux sets it and no combination of logD and pKa
+   determines it. No efflux measurement exists for this chemotype in any species, and dog's BBB
+   transporter complement differs from human.
+3. **The analysis stops at free plasma on purpose.** Converting to total plasma needs a plasma free
+   fraction that is not in hand.
+4. **A weak base avoids the passive-flux penalty, not efflux.** P-glycoprotein recognises the primary
+   amine on this scaffold regardless of how weakly basic it is, which is why the sweep reaches 0.02.
+5. **The table hides a nuance the joint sweep exposes.** Fixing potency at best-in-class makes every
+   `Kp,uu` corner an ordinary exposure; sampling potency and efflux together puts **14%** of draws above
+   1 µM. Both are reported so the favourable framing cannot stand alone.
+6. **Selectivity and tolerability of sustained 87–92% SHP2 engagement are untouched.**
+7. **"No step is refused by a ceiling" is not closure.** It asserts the absence of a blocking ceiling;
+   closure needs bar-meeting evidence for a named mechanism. What remains missing is a canine `Kp,uu`
+   for a potent SHP2 inhibitor and a canine measurement of the synaptic brake, whose 12.16-fold
+   magnitude the whole chain inherits from human cells. L6 remains PARTIAL, programme NOT DURABLE.

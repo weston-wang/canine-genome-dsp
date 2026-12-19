@@ -1742,6 +1742,96 @@
           "evidence that only the activation component is phosphatase-driven (reinstates a 3.8 floor)",
           "mutagenesis showing a single essential MYH9 tyrosine"
         ]
+      },
+      {
+        "id": "CP-151",
+        "title": "The SHP2 chemotype does not refuse the arm on penetration, but absence of a ceiling is not closure",
+        "report": "reports/175_the_chemotype_does_not_refuse_the_arm.md",
+        "module": "canine_onc.escape.l6_chemotype_penetration",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "extends": [
+          "CP-150"
+        ],
+        "prediction_confidence": {
+          "n_molecules": 8,
+          "flagged_out_of_domain": 8,
+          "flagged_low_confidence": 2,
+          "grade_assigned": "ASSUMED",
+          "note": "the predicting model flags all eight as outside its training distribution"
+        },
+        "logd_ph74_bracket": [
+          0.9922,
+          2.8749
+        ],
+        "most_basic_pka_bracket": [
+          7.4076,
+          8.3007
+        ],
+        "neutral_fraction_bracket": [
+          0.1116557962560025,
+          0.495625199966776
+        ],
+        "fold_more_neutral_than_a_strong_base": 141.74928531629493,
+        "chemotype_is_a_weak_base": true,
+        "kpuu_is_swept_not_predicted": true,
+        "required_free_plasma_nm_by_kpuu": {
+          "0.02": [
+            506.40315587649224,
+            843.2579027972057
+          ],
+          "0.05": [
+            202.5612623505969,
+            337.3031611188823
+          ],
+          "0.10": [
+            101.28063117529845,
+            168.65158055944113
+          ],
+          "0.30": [
+            33.760210391766144,
+            56.21719351981371
+          ],
+          "1.00": [
+            10.128063117529845,
+            16.865158055944114
+          ]
+        },
+        "every_table_corner_within_ordinary_oral_exposure": true,
+        "joint_sweep_nuance": {
+          "median_free_plasma_nm": 233.3757752636653,
+          "max_free_plasma_nm": 5037.88,
+          "fraction_within_1_micromolar": 0.86,
+          "note": "the table fixes potency at best-in-class; sampling potency and efflux jointly puts 14% of draws above 1 micromolar, which the table alone would have hidden"
+        },
+        "no_step_is_refused_by_a_ceiling": true,
+        "absence_of_a_ceiling_is_not_closure": true,
+        "canine_kpuu_established": false,
+        "canine_brake_magnitude_established": false,
+        "what_remains_missing": [
+          "a canine Kp,uu for a potent SHP2 inhibitor",
+          "a canine measurement of the synaptic brake whose 12.16-fold magnitude is inherited from human cells"
+        ],
+        "arm_closes": false,
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "evidence_sources": [
+          "Inductive Bio logD v1.8.0 and basic pKa v1.4.0 predictions (8 ChEMBL CHEMBL3864 inhibitors)",
+          "report 174 engagement requirement",
+          "literature-spanning sweep of unbound brain-to-plasma partitioning"
+        ],
+        "stipulated_inputs": [
+          "that unbound brain-to-plasma partitioning spans 0.02 to 1.0 for CNS compounds",
+          "that free plasma up to 1 micromolar is an ordinary oral exposure",
+          "that the inhibitors behave as monobasic compounds at physiological pH"
+        ],
+        "falsified_by": [
+          "a canine Kp,uu below ~0.012 for a 1.5 nM SHP2 inhibitor",
+          "a measured canine synaptic brake materially above 12.16-fold",
+          "efflux data showing the chemotype is not a P-gp substrate (collapses the sweep favourably)"
+        ]
       }
     ],
     "proposed": [

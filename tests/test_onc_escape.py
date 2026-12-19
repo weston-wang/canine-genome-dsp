@@ -19006,7 +19006,9 @@ def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> N
     # report 155's cap is additionally proved to bind by
     # test_report_155_the_penetration_cap_is_enforced_not_merely_declared, and report 160's floor by
     # test_the_transfer_coefficient_cannot_fall_below_one_on_the_kinetics.
-    assert census["numeric_bounds_declared"] == 20
+    # 21 since report 175 declared ORDINARY_ORAL_FREE_PLASMA_CEILING_NM, which IS enforced;
+    # the substantive invariant is the unenforced count above, still exactly report 139's one.
+    assert census["numeric_bounds_declared"] == 21
     assert census["unenforced"] == 1
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19141,8 +19143,8 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     # 153's TOLERATED_DOSE_CEILING_MG_PER_KG; 19/18/1 after report 155's
     # PENETRATION_COEFFICIENT_CAP; 20/19/1 after report 160's KINETIC_TRANSFER_FLOOR. All four are
     # found enforced. The unenforced count is the invariant; the declared count tracks the package.
-    assert decision["n_numeric_bounds"] == 20
-    assert decision["n_enforced"] == 19
+    assert decision["n_numeric_bounds"] == 21
+    assert decision["n_enforced"] == 20
     assert decision["n_unenforced"] == 1
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -23200,3 +23202,85 @@ def test_report_174_potency_is_transferred_and_nothing_closes() -> None:
     assert len(limits) == 7
     assert any("REQUIRES" in lim for lim in limits)
     assert any("canine potency" in lim for lim in limits)
+
+
+def test_report_175_every_prediction_is_flagged_out_of_domain() -> None:
+    """The predicting model's own flags must be carried, not quietly dropped."""
+    domain = escape.the_predictions_are_out_of_domain()
+    assert domain["n_molecules"] == 8
+    assert domain["flagged_out_of_domain"] == 8
+    assert domain["flagged_low_confidence"] == 2
+    assert domain["every_prediction_is_out_of_domain"] is True
+    assert domain["grade_assigned"] == "ASSUMED"
+    for prop in escape.chemotype_properties():
+        assert prop.out_of_domain is True
+    assert escape.chemotype_penetration_claim().provenance.grade is Grade.ASSUMED
+
+
+def test_report_175_the_chemotype_is_a_weak_base() -> None:
+    """pKa within one unit of physiological pH is the finding; it must be checked, not asserted."""
+    summary = escape.ionisation_summary()
+    assert summary["every_pka_within_one_unit_of_physiological_ph"] is True
+    lo, hi = summary["basic_pka_bracket"]
+    assert math.isclose(lo, 7.4076, abs_tol=5e-4)
+    assert math.isclose(hi, 8.3007, abs_tol=5e-4)
+    assert math.isclose(summary["fold_more_neutral_than_a_strong_base"], 141.75, abs_tol=0.05)
+    # Neutral fraction must fall as basicity rises, and a strong base must be far lower.
+    assert escape.neutral_fraction(7.4) > escape.neutral_fraction(8.3)
+    assert escape.neutral_fraction(8.3) > escape.neutral_fraction(10.0)
+    assert math.isclose(escape.neutral_fraction(7.4), 0.5, rel_tol=1e-9)
+    with pytest.raises(ValueError):
+        escape.neutral_fraction(0.0)
+
+
+def test_report_175_implied_logp_exceeds_logd_for_a_base() -> None:
+    """The ionisation correction must raise logP above logD for every basic compound here."""
+    for prop in escape.chemotype_properties():
+        assert prop.implied_logp > prop.logd_ph74
+        assert 0.0 < prop.neutral_fraction_at_ph_74 < 1.0
+    with pytest.raises(ValueError):
+        escape.ChemotypeProperty("NOTCHEMBL", 1.0, 2.0, 8.0, True, False)
+    with pytest.raises(ValueError):
+        escape.ChemotypeProperty("CHEMBL1", 0.0, 2.0, 8.0, True, False)
+
+
+def test_report_175_the_free_plasma_table_spans_the_efflux_range() -> None:
+    """Every swept corner must be reported, and the worst must still be an ordinary exposure."""
+    table = escape.free_plasma_requirement_table()
+    assert len(table) == len(escape.KPUU_SWEEP) == 5
+    worst = max(table, key=lambda r: r["free_plasma_nm_high"])
+    assert math.isclose(worst["kpuu"], 0.02, rel_tol=1e-12)
+    assert math.isclose(worst["free_plasma_nm_low"], 506.40, abs_tol=0.05)
+    assert math.isclose(worst["free_plasma_nm_high"], 843.26, abs_tol=0.05)
+    assert all(row["within_ordinary_oral_exposure"] for row in table)
+    # Lower partitioning must demand more plasma, monotonically.
+    ordered = sorted(table, key=lambda r: r["kpuu"])
+    highs = [r["free_plasma_nm_high"] for r in ordered]
+    assert highs == sorted(highs, reverse=True)
+
+
+def test_report_175_the_joint_sweep_is_harder_than_the_table() -> None:
+    """Sampling potency and efflux together must refuse some draws the table does not."""
+    mc = escape.chemotype_penetration_monte_carlo(n=6000, seed=9)
+    assert mc["min_free_plasma_nm"] < mc["median_free_plasma_nm"] < mc["max_free_plasma_nm"]
+    assert mc["max_free_plasma_nm"] > escape.ORDINARY_ORAL_FREE_PLASMA_CEILING_NM
+    assert 0.0 < mc["fraction_within_ordinary_oral_exposure"] < 1.0
+    with pytest.raises(ValueError):
+        escape.chemotype_penetration_monte_carlo(n=0)
+
+
+def test_report_175_absence_of_a_ceiling_is_not_closure() -> None:
+    """The distinction this report turns on must be explicit in the decision and the limits."""
+    decision = escape.decide_chemotype_penetration()
+    assert decision["no_step_is_refused_by_a_ceiling"] is True
+    assert decision["canine_kpuu_established"] is False
+    assert decision["canine_brake_magnitude_established"] is False
+    assert decision["arm_closes"] is False
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    limits = escape.what_the_penetration_read_across_does_not_show()
+    assert len(limits) == 7
+    assert any("OUT OF DOMAIN" in lim for lim in limits)
+    assert any("not closure" in lim for lim in limits)
+    assert "not closure" in escape.NO_STEP_IS_REFUSED_BUT_THAT_IS_NOT_CLOSURE

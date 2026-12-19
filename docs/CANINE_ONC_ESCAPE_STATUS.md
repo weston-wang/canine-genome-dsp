@@ -5531,3 +5531,26 @@ free concentration is established for any SHP2 inhibitor; potency is human trans
 rests on one study and is swept.
 
 Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Inventory: 20 exports, 6 tests.
+
+### Report 175 — `l6_chemotype_penetration` (CP-151, extends CP-150)
+
+Carries report 174's free-brain requirement back to free plasma via the chemotype's own physical
+chemistry. **Caveat first: all eight ChEMBL CHEMBL3864 inhibitors are flagged `out_of_domain` by the
+predicting model, two also low-confidence; the claim is graded `ASSUMED`.**
+
+Finding: the allosteric SHP2 spiro-amines are **weak** bases — logD 0.99–2.87 (median 2.23), most-basic
+pKa 7.41–8.30 (median 7.66), every pKa within one unit of physiological pH. Neutral fraction at pH 7.4
+is 0.112–0.496 versus 0.0025 for a strong base at pKa 10, about **142-fold** more membrane-crossing
+species, so the classic strong-base penalty on passive flux does not apply.
+
+`Kp,uu` cannot be predicted from structure and is swept 0.02–1.0. Required **free plasma**: 506–843 nM at
+the strong-efflux corner down to 10–17 nM at no net efflux — every corner an ordinary oral exposure. The
+analysis stops at free plasma deliberately. **A nuance the table hides:** sampling potency (1.5–10 nM)
+and efflux jointly gives median 233 nM but **14% of draws above 1 µM**.
+
+Conclusion: with report 171's refusal withdrawn and report 174's floor absent, **no step from inhibitor
+to brake relief is refused by a ceiling** — which is the absence of a blocking ceiling, **not** closure.
+What remains missing is named precisely: a canine `Kp,uu` for a potent SHP2 inhibitor, and a canine
+measurement of the synaptic brake whose 12.16-fold magnitude is inherited from human cells.
+
+Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Inventory: 15 exports, 6 tests.
