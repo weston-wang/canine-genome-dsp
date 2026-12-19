@@ -5431,3 +5431,29 @@ priming arm can come from the kinetic side. Route unchanged: **PARTIAL**; progra
 
 Inventory: 14 exports, 7 tests. Sources credited — reports 162, 163, 164, 169 of this branch, and
 PMID 34740960 for the priming exposure window.
+
+### Report 171 — `l6_relief_axis_equaliser` (CP-147, corrects CP-143)
+
+Asked whether the attribution binary could be made irrelevant rather than resolved, and found a defect
+in report 167 that reports 168–170 were written on top of. Report 167 compared
+`myosin_share_at_relief(f, 1.0)` — a **stage share** — against `required_shared_fraction`, the grid slot
+for **σ**, a *ratio* of stage shares between axes. That divides by an implicit denominator of 1.0, the
+fully-myosin-dependent trained axis report 168 withdrew one report later and propagated forward but not
+backward. Numerator and correct denominator are bit-identical (0.5448028674), so corrected σ = 1.0 and
+report 167's 1.127679-fold shortfall and "refused by capacity not access" verdict do not survive.
+
+The corrected ceiling is **σ = 1 by identity** — full relief *is* the unbraked state — which is the
+finding: a capacity ceiling cannot be read off a quantity that is 1 by construction. A withdrawal marker
+now sits on `the_ceiling_at_the_governing_corner()` with report 167's numbers preserved.
+
+At full relief every attribution gives σ = 1, so the myosin (0.1645–0.2467) and scaffold (1.0) readings
+agree and the binary stops mattering; σ = 1 meets exactly the three rows report 170's kinetic term
+permits (arithmetic, not corroboration). The arm is re-priced in **depth**: residual suppression
+≤ **1.4475–1.7446** of 12.16, i.e. **77.7–85.2%** of the log-range. No named single arm reaches it
+(deepest single-arm σ = 0.6243 vs 0.8308 required). Monte Carlo clears 0.1811 over the full relief
+range, 0.3977 beyond both single arms, **0.0000** at the single-arm rungs.
+
+Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Binding question is now pharmacological depth.
+
+Inventory: 15 exports, 6 tests. Sources credited — reports 167, 168, 169, 170 of this branch, and
+PMID 18332220 for the stage suppression measurements.

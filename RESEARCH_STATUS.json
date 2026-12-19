@@ -1522,6 +1522,61 @@
           "a measured induction time constant above 1.5425 days",
           "a titration selecting either the myosin or the scaffold attribution"
         ]
+      },
+      {
+        "id": "CP-147",
+        "title": "Report 167's capacity refusal was a dimensional artefact; the relief arm is priced in depth",
+        "report": "reports/171_the_relief_refusal_was_a_dimensional_artefact.md",
+        "module": "canine_onc.escape.l6_relief_axis_equaliser",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-143"
+        ],
+        "defect": "Report 167 compared myosin_share_at_relief(f, 1.0), a stage share, against the shared-fraction grid's required_shared_fraction, which is the slot for sigma, a ratio of stage shares between axes. That divides by an implicit denominator of 1.0 -- the fully-myosin-dependent trained axis that report 168 withdrew one report later and propagated forward but not backward.",
+        "report_167_published_shortfall_fold": 1.127679,
+        "numerator_and_correct_denominator_are_identical": true,
+        "corrected_ceiling_sigma": 1.0,
+        "ceiling_is_one_by_identity": true,
+        "a_capacity_ceiling_cannot_be_read_off_an_identity": true,
+        "refusal_withdrawn_as_an_artefact_not_overturned_by_evidence": true,
+        "withdrawal_marked_in_place_on_report_167_function": true,
+        "attributions_agree_at_full_relief": true,
+        "interlock_with_report_170_is_arithmetic_not_corroboration": true,
+        "binding_required_sigma": 0.8307576864944267,
+        "max_residual_suppression_bracket": [
+          1.4475433078741007,
+          1.7446026213975212
+        ],
+        "relief_log_fraction_bracket": [
+          0.7772245911785544,
+          0.8519434096160629
+        ],
+        "any_single_arm_reaches_it": false,
+        "deepest_single_arm_sigma": 0.6242537313432835,
+        "monte_carlo_clearing_fraction_full_range": 0.1811,
+        "monte_carlo_clearing_fraction_single_arm_rungs": 0.0,
+        "arm_closes": false,
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "binding_question_now": "whether a phosphatase inhibitor drives residual synaptic suppression to 1.4475-1.7446 of 12.16 inside the sanctuary compartment",
+        "evidence_sources": [
+          "report 167 relief ladder and phosphatase axis",
+          "report 168 axis-share identity",
+          "report 169 attributions and shared-fraction grid",
+          "report 170 kinetic constraint",
+          "PMID 18332220 (stage suppression measurements)"
+        ],
+        "stipulated_inputs": [
+          "that partial relief divides the residual suppression of the measured total",
+          "that the trained axis is the target axis with the brake removed"
+        ],
+        "falsified_by": [
+          "evidence that partial relief does not divide the residual suppression",
+          "evidence that the trained axis is fully myosin-dependent, reinstating report 167's denominator"
+        ]
       }
     ],
     "proposed": [

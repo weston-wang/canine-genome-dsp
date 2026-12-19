@@ -337,6 +337,14 @@ def the_ceiling_at_the_governing_corner() -> dict[str, object]:
         "favourable_ceiling_clears_it": favourable_ceiling >= easiest,
         "shortfall_fold_at_the_ceiling": easiest / ceiling,
         "finding": THE_ARM_IS_REFUSED_BY_CAPACITY_NOT_ACCESS,
+        # Report 171 withdrew this comparison: the ceiling here is a stage SHARE, while
+        # required_shared_fraction is the slot for sigma, a ratio of stage shares between axes.
+        # The values below are kept as report 167 computed them, so the record stays readable.
+        "withdrawn_by": "report 171 (canine_onc.escape.l6_relief_axis_equaliser)",
+        "withdrawal_reason": (
+            "compared a stage share against the grid slot for a ratio of shares, i.e. divided by an "
+            "implicit denominator of 1.0 that report 168 withdrew one report later"
+        ),
     }
 
 

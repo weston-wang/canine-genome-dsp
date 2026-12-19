@@ -22852,3 +22852,85 @@ def test_report_170_the_route_does_not_move_and_the_limits_are_stated() -> None:
     claim = escape.margin_conjunction_claim()
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.load_bearing is True
+
+
+def test_report_171_the_defect_is_a_share_compared_against_a_ratio() -> None:
+    """Report 167 divided by an implicit 1.0 where report 168's denominator belongs."""
+    defect = escape.report_167_dimensional_defect()
+    assert defect["report_167_implicit_denominator"] == 1.0
+    assert defect["numerator_and_correct_denominator_are_identical"] is True
+    assert math.isclose(defect["sigma_with_the_corrected_denominator"], 1.0, rel_tol=1e-12)
+    assert defect["report_167_verdict"] == "REFUSED"
+    assert defect["corrected_verdict_at_the_ceiling"] == "CLEARS"
+    assert defect["the_refusal_is_withdrawn_as_an_artefact"] is True
+    # The shortfall report 167 published is preserved, not quietly deleted.
+    assert math.isclose(defect["report_167_shortfall_fold"], 1.127679, abs_tol=1e-6)
+
+
+def test_report_171_the_withdrawal_is_marked_at_the_source() -> None:
+    """Report 167's own function carries the withdrawal so the record cannot mislead."""
+    ceiling = escape.the_ceiling_at_the_governing_corner()
+    assert "report 171" in ceiling["withdrawn_by"]
+    assert "implicit denominator" in ceiling["withdrawal_reason"]
+    # The original numbers stay exactly as report 167 computed them.
+    assert ceiling["ceiling_clears_the_easiest_requirement"] is False
+    assert math.isclose(ceiling["shortfall_fold_at_the_ceiling"], 1.127679, abs_tol=1e-6)
+
+
+def test_report_171_the_ceiling_is_one_by_identity_at_every_fold() -> None:
+    """Full relief is the unbraked state, so sigma is 1 by construction, not by luck."""
+    collapse = escape.attribution_collapse_at_full_relief()
+    assert collapse["sigma_is_one_at_every_fold"] is True
+    assert collapse["this_is_an_identity_not_a_discovery"] is True
+    assert collapse["the_attributions_agree_at_full_relief"] is True
+    for sigma in collapse["sigma_at_full_relief"]:
+        assert math.isclose(sigma, 1.0, rel_tol=1e-12)
+    # With the brake intact the myosin reading is far below the scaffold reading.
+    lo, hi = collapse["myosin_sigma_with_the_brake_intact"]
+    assert hi < collapse["scaffold_sigma"]
+    assert lo < hi
+
+
+def test_report_171_the_permitted_rows_are_exactly_the_rows_sigma_one_meets() -> None:
+    """The interlock with report 170's kinetic term is arithmetic and must be shown as such."""
+    rows = escape.permitted_governing_rows()
+    assert len(rows) == 5
+    for row in rows:
+        assert row["kinetically_permitted"] == row["met_at_the_relief_ceiling"]
+    assert sum(1 for r in rows if r["kinetically_permitted"]) == 3
+
+
+def test_report_171_the_depth_requirement_is_not_an_identity() -> None:
+    """Relief depth is a real requirement: deeper than either named single-component arm."""
+    depths = escape.relief_depth_requirements()
+    assert len(depths) == 3
+    for d in depths:
+        assert d.is_reachable is True
+        assert 1.0 < d.max_residual_suppression < escape.TOTAL_SUPPRESSION
+        assert 0.77 < d.relief_log_fraction < 0.86
+    # A deeper blockade fold tolerates shallower relief.
+    assert depths[0].max_residual_suppression < depths[-1].max_residual_suppression
+    single = escape.single_arm_rungs_fall_short()
+    assert single["any_single_arm_reaches_it"] is False
+    assert single["deepest_single_arm_sigma"] < single["binding_required_sigma"]
+    with pytest.raises(ValueError):
+        escape.equalised_sigma(2.0, 0.5)
+
+
+def test_report_171_monte_carlo_prices_the_depth_and_the_route_holds() -> None:
+    """The sweep must be able to both accept and refuse, and the route must not move."""
+    mc = escape.margin_relief_monte_carlo(n=4000, seed=1)
+    assert 0.0 < mc["clearing_fraction"] < 1.0
+    assert mc["min_sigma"] < mc["binding_required_sigma"] <= mc["max_sigma"]
+    shallow = escape.margin_relief_monte_carlo(n=2000, seed=1, residual_lo=3.2, residual_hi=3.8)
+    assert shallow["clearing_fraction"] == 0.0
+    decision = escape.decide_relief_axis_equaliser()
+    assert decision["arm_closes"] is False
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["any_single_arm_reaches_it"] is False
+    limits = escape.what_the_relief_equaliser_does_not_show()
+    assert len(limits) == 6
+    assert any("identity" in lim for lim in limits)
+    assert escape.relief_axis_equaliser_claim().provenance.grade is Grade.DERIVED

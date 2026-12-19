@@ -4577,3 +4577,27 @@ Corrects report 166's placeholder. Limits:
    evaluated. Another arm, or a term this programme has not priced, is not excluded by anything here.
 5. **Nothing closes.** The conjunction has an unresolved term, so it is not a closed conjunction.
    L6 remains PARTIAL and the programme NOT DURABLE, read from `program_closure_summary()`.
+
+## Report 171 — a refusal three reports built on was a dimensional artefact
+
+1. **Report 167's capacity refusal is withdrawn.** It compared a stage share against the
+   shared-fraction grid's slot for σ, a ratio of stage shares between axes — a division by an implicit
+   denominator of 1.0, which is the fully-myosin-dependent trained axis that report 168 withdrew one
+   report later and propagated forward but not backward. Recorded in CP-147 as a correction to CP-143,
+   with a withdrawal marker placed on `the_ceiling_at_the_governing_corner()` itself so the function
+   cannot mislead a future reader; report 167's published numbers are preserved unaltered.
+2. **This class of defect is not mechanically detected.** The detectors in `defect_class_audit` catch
+   duplicated ownership, prose-only values and unowned rate literals. They do not catch a *dimensionally
+   wrong comparison* — two dimensionless quantities of different kinds compared against each other.
+   Nothing in the platform would have flagged this, and nothing added here flags the next one. A
+   detector for grid-slot type agreement is the obvious next piece of platform work and is not done.
+3. **The corrected ceiling is an identity and is reported as one.** σ = 1 at full relief holds by
+   construction, since full relief *is* the unbraked state. No capacity conclusion may be drawn from it
+   in either direction.
+4. **The interlock with report 170's kinetic term is arithmetic.** σ = 1 meeting exactly the
+   kinetically permitted rows follows from the grid's indexing and where the 1.5425 d cutoff falls. It
+   is not independent corroboration of either term and must not be read as such.
+5. **The relief depth is unestablished.** Residual suppression ≤ 1.4475–1.7446 of 12.16 is required and
+   neither named single-component arm delivers it. Whether a phosphatase inhibitor reaches that depth
+   in the sanctuary compartment is unanswered and is now the binding question.
+6. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.
