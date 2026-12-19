@@ -1577,6 +1577,57 @@
           "evidence that partial relief does not divide the residual suppression",
           "evidence that the trained axis is fully myosin-dependent, reinstating report 167's denominator"
         ]
+      },
+      {
+        "id": "CP-148",
+        "title": "A mechanical detector for the kind-agreement defect class, and the five live instances it found",
+        "report": "reports/172_a_detector_for_the_defect_class_and_what_it_found.md",
+        "module": "canine_onc.escape.kind_agreement_audit",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-147",
+          "CP-143"
+        ],
+        "built_what_report_171_named_and_did_not_do": true,
+        "control_reproduces_the_hand_found_defect": true,
+        "n_findings": 6,
+        "known_defects": 6,
+        "latent_risks": 0,
+        "report_171_fixed_only_one_of_six": true,
+        "kind_pair": "AXIS_RATIO vs STAGE_SHARE",
+        "report_167_numbers_that_do_not_survive": {
+          "residual_suppression_sweep_published": "ROBUSTLY_OPEN at 0.0",
+          "residual_suppression_sweep_corrected": "PARAMETER_SENSITIVE at 0.3347",
+          "monte_carlo_governing_published": 0.0679,
+          "monte_carlo_governing_corrected": 0.40895,
+          "monte_carlo_permissive_published": 0.95455,
+          "monte_carlo_permissive_corrected": 1.0
+        },
+        "report_150_mirror_rule_was_applied_to_the_wrong_quantity": true,
+        "corrected_companions": [
+          "canine_onc.escape.l6_relief_axis_equaliser.corrected_relief_robustness",
+          "canine_onc.escape.l6_relief_axis_equaliser.corrected_relief_monte_carlo"
+        ],
+        "report_167_functions_preserved_with_withdrawal_markers": true,
+        "relief_depth_requirement_unchanged_by_this_report": true,
+        "detector_is_convention_driven_not_dimensional": true,
+        "interprocedural_inference": false,
+        "cannot_type_comparisons_against_bare_literals": true,
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "lesson": "A hand fix to a defect found by reading is partial by default, because reading does not scale. Report 171 found one of six.",
+        "evidence_sources": [
+          "static analysis of canine_onc.escape",
+          "report 167 published sweep and Monte Carlo",
+          "report 171 corrected axis ratio"
+        ],
+        "falsified_by": [
+          "a flagged comparison that is correct on inspection (table too coarse)",
+          "a hand-found defect in a module this detector reports clean (mapping gap)"
+        ]
       }
     ],
     "proposed": [

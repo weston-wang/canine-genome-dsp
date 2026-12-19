@@ -469,7 +469,12 @@ def the_arm_is_refused_by_capacity_not_access() -> dict[str, object]:
 
 
 def sweep_residual_suppression(*, n: int = 2000, seed: int = 0) -> RobustnessResult:
-    """Sweep the residual suppression at the governing corner, against the easiest requirement."""
+    """Sweep the residual suppression at the governing corner, against the easiest requirement.
+
+    WITHDRAWN by report 172: the predicate compares a stage share against the shared-fraction
+    grid's slot for an axis ratio. Preserved as report 167 computed it; the corrected sweep is
+    canine_onc.escape.l6_relief_axis_equaliser.corrected_relief_robustness.
+    """
     pessimistic, _ = CD47_BLOCKADE_FOLD_BRACKET
     need = min(
         row.required_shared_fraction
@@ -491,7 +496,13 @@ def sweep_residual_suppression(*, n: int = 2000, seed: int = 0) -> RobustnessRes
 
 
 def brake_relief_monte_carlo(*, n: int = 20000, seed: int = 167) -> dict[str, object]:
-    """Monte Carlo over the blockade fold and the residual suppression achieved."""
+    """Monte Carlo over the blockade fold and the residual suppression achieved.
+
+    WITHDRAWN by report 172 for the same reason as sweep_residual_suppression: the hit tests
+    compare stage shares against the grid's slot for an axis ratio. Preserved as report 167
+    computed it; the corrected sampler is
+    canine_onc.escape.l6_relief_axis_equaliser.corrected_relief_monte_carlo.
+    """
     rng = random.Random(seed)
     lo_f, hi_f = CD47_BLOCKADE_FOLD_BRACKET
     lo_s, hi_s = RESIDUAL_SUPPRESSION_SWEEP

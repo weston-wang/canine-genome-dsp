@@ -75,7 +75,11 @@ from functools import lru_cache
 
 from canine_onc.escape.evidence import Claim, Grade, Provenance
 from canine_onc.escape.l6_attribution_by_saturation import attributions, shared_fraction_grid
-from canine_onc.escape.l6_brake_relief_ceiling import myosin_share_at_relief, relief_ladder
+from canine_onc.escape.l6_brake_relief_ceiling import (
+    RESIDUAL_SUPPRESSION_SWEEP,
+    myosin_share_at_relief,
+    relief_ladder,
+)
 from canine_onc.escape.l6_engulfment_stage_model import (
     CD47_BLOCKADE_FOLD_BRACKET,
     SYNAPTIC_MYOSIN_LOCALISATION_SUPPRESSION,
@@ -83,6 +87,7 @@ from canine_onc.escape.l6_engulfment_stage_model import (
     StageShares,
 )
 from canine_onc.escape.l6_margin_conjunction import binding_kinetic_constraint
+from canine_onc.escape.robustness import RobustnessResult, sweep
 
 __all__ = [
     "REPORT_167_COMPARED_A_SHARE_AGAINST_A_RATIO",
@@ -91,6 +96,8 @@ __all__ = [
     "TOTAL_SUPPRESSION",
     "ReliefDepthRequirement",
     "attribution_collapse_at_full_relief",
+    "corrected_relief_monte_carlo",
+    "corrected_relief_robustness",
     "decide_relief_axis_equaliser",
     "equalised_sigma",
     "margin_relief_monte_carlo",
@@ -98,6 +105,7 @@ __all__ = [
     "relief_axis_equaliser_claim",
     "relief_depth_requirements",
     "report_167_dimensional_defect",
+    "report_167_published_numbers_that_do_not_survive",
     "single_arm_rungs_fall_short",
     "what_the_relief_equaliser_does_not_show",
 ]
@@ -469,4 +477,119 @@ def what_the_relief_equaliser_does_not_show() -> tuple[str, ...]:
             "It does not close anything. L6 stays PARTIAL and the programme NOT DURABLE, read from "
             "program_closure_summary rather than asserted here."
         ),
+    )
+
+
+def corrected_relief_robustness(*, n: int = 2000, seed: int = 0) -> RobustnessResult:
+    """Report 167's residual-suppression sweep, with the corrected ratio in the predicate.
+
+    Report 167 published ROBUSTLY_OPEN at 0.0 and read it under report 150's rule in mirror image --
+    a sweep that cannot accept over an intervention's complete physical range is a statement about
+    capacity. The predicate compared a stage share against the grid's slot for an axis ratio, so that
+    reading rested on the wrong quantity. Report 172's detector found this instance; report 171 had
+    marked only the ceiling comparison.
+    """
+    pessimistic, _ = CD47_BLOCKADE_FOLD_BRACKET
+    need = min(
+        row.required_shared_fraction
+        for row in shared_fraction_grid()
+        if row.stratum == "MGMT-proficient"
+    )
+
+    def closes(residual: float) -> bool:
+        return equalised_sigma(pessimistic, residual) >= need
+
+    return sweep(
+        "residual suppression at the governing corner, corrected ratio",
+        RESIDUAL_SUPPRESSION_SWEEP[0],
+        RESIDUAL_SUPPRESSION_SWEEP[1],
+        closes,
+        n=n,
+        seed=seed,
+    )
+
+
+def corrected_relief_monte_carlo(*, n: int = 20000, seed: int = 167) -> dict[str, object]:
+    """Report 167's relief Monte Carlo, with the corrected ratio in every hit test."""
+    if n <= 0:
+        raise ValueError("a sample count is positive")
+    rng = random.Random(seed)
+    lo_f, hi_f = CD47_BLOCKADE_FOLD_BRACKET
+    lo_s, hi_s = RESIDUAL_SUPPRESSION_SWEEP
+    governing = min(
+        row.required_shared_fraction
+        for row in shared_fraction_grid()
+        if row.stratum == "MGMT-proficient"
+    )
+    permissive = min(
+        row.required_shared_fraction
+        for row in shared_fraction_grid()
+        if row.stratum == "MGMT-deficient"
+    )
+    governing_hits = permissive_hits = full_relief_hits = 0
+    sigmas: list[float] = []
+    for _ in range(n):
+        fold = math.exp(rng.uniform(math.log(lo_f), math.log(hi_f)))
+        residual = math.exp(rng.uniform(math.log(lo_s), math.log(hi_s)))
+        sigma = equalised_sigma(fold, residual)
+        sigmas.append(sigma)
+        if sigma >= governing:
+            governing_hits += 1
+        if sigma >= permissive:
+            permissive_hits += 1
+        if equalised_sigma(fold, 1.0) >= governing:
+            full_relief_hits += 1
+    sigmas.sort()
+    return {
+        "n_samples": n,
+        "governing_requirement": governing,
+        "permissive_requirement": permissive,
+        "governing_fraction_meeting": governing_hits / n,
+        "permissive_fraction_meeting": permissive_hits / n,
+        "full_relief_clearing_fraction": full_relief_hits / n,
+        "median_sigma": sigmas[n // 2],
+    }
+
+
+@lru_cache(maxsize=1)
+def report_167_published_numbers_that_do_not_survive() -> tuple[dict[str, object], ...]:
+    """Side by side: what report 167 published, and what the corrected ratio gives."""
+    from canine_onc.escape.l6_brake_relief_ceiling import (
+        brake_relief_monte_carlo,
+        sweep_residual_suppression,
+    )
+
+    published_sweep = sweep_residual_suppression()
+    corrected_sweep = corrected_relief_robustness()
+    published_mc = brake_relief_monte_carlo()
+    corrected_mc = corrected_relief_monte_carlo()
+    return (
+        {
+            "quantity": "residual-suppression sweep verdict",
+            "published": published_sweep.verdict.name,
+            "corrected": corrected_sweep.verdict.name,
+            "published_fraction": published_sweep.closed_fraction,
+            "corrected_fraction": corrected_sweep.closed_fraction,
+            "survives": published_sweep.verdict is corrected_sweep.verdict,
+        },
+        {
+            "quantity": "Monte Carlo governing fraction",
+            "published": published_mc["governing_fraction_meeting"],
+            "corrected": corrected_mc["governing_fraction_meeting"],
+            "survives": math.isclose(
+                float(published_mc["governing_fraction_meeting"]),
+                float(corrected_mc["governing_fraction_meeting"]),
+                abs_tol=1e-9,
+            ),
+        },
+        {
+            "quantity": "Monte Carlo permissive fraction",
+            "published": published_mc["permissive_fraction_meeting"],
+            "corrected": corrected_mc["permissive_fraction_meeting"],
+            "survives": math.isclose(
+                float(published_mc["permissive_fraction_meeting"]),
+                float(corrected_mc["permissive_fraction_meeting"]),
+                abs_tol=1e-9,
+            ),
+        },
     )

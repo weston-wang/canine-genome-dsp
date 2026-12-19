@@ -22934,3 +22934,101 @@ def test_report_171_monte_carlo_prices_the_depth_and_the_route_holds() -> None:
     assert len(limits) == 6
     assert any("identity" in lim for lim in limits)
     assert escape.relief_axis_equaliser_claim().provenance.grade is Grade.DERIVED
+
+
+def test_report_172_the_detector_reproduces_the_hand_found_defect() -> None:
+    """A detector that cannot find the known case is not evidence about the unknown ones."""
+    control = escape.the_detector_reproduces_the_known_defect()
+    assert control["reproduced"] is True
+    assert control["left_kind"] == "STAGE_SHARE"
+    assert control["right_kind"] == "AXIS_RATIO"
+    assert control["a_detector_that_cannot_reproduce_the_known_case_is_not_evidence"] is True
+
+
+def test_report_172_the_hand_fix_was_partial() -> None:
+    """Report 171 marked one instance; the scan finds six, all the same kind pair."""
+    census = escape.kind_agreement_census()
+    assert census["n_findings"] == 6
+    assert census["known_defects"] == 6
+    assert census["latent_risks"] == 0
+    assert census["every_finding_is_triaged"] is True
+    assert census["kind_pairs"] == (("AXIS_RATIO vs STAGE_SHARE", 6),)
+    assert len(escape.kind_triage_table()) == 6
+    assert all(t.is_a_defect for t in escape.kind_triage_table())
+
+
+def test_report_172_classification_follows_the_declared_conventions() -> None:
+    """Kinds come from naming conventions, and the mapping must be the declared one."""
+    assert escape.classify_name("required_shared_fraction") == "AXIS_RATIO"
+    assert escape.classify_name("sigma_myosin_branch") == "AXIS_RATIO"
+    assert escape.classify_name("myosin_share_when_relieved") == "STAGE_SHARE"
+    assert escape.classify_name("residual_suppression") == "FOLD"
+    assert escape.classify_name("induction_half_time_days") == "TIME_DAYS"
+    assert escape.classify_name("growth_bar_per_day") == "RATE_PER_DAY"
+    assert escape.classify_name("nothing_recognisable_here") is None
+    # The incompatible pair that caught report 167 must be declared.
+    assert frozenset({"STAGE_SHARE", "AXIS_RATIO"}) in escape.INCOMPATIBLE_KIND_PAIRS
+
+
+def test_report_172_findings_and_triage_validate_their_own_inputs() -> None:
+    """A finding must name a declared-incompatible pair; a triage must use the vocabulary."""
+    KindFinding = escape.KindFinding
+    KindTriage = escape.KindTriage
+    with pytest.raises(ValueError):
+        KindFinding(
+            module="m.py", function="f", line=1,
+            left_name="a", left_kind="STAGE_SHARE",
+            right_name="b", right_kind="STAGE_SHARE",
+        )
+    with pytest.raises(ValueError):
+        KindFinding(
+            module="m.py", function="f", line=1,
+            left_name="a", left_kind="FOLD",
+            right_name="b", right_kind="TIME_DAYS",
+        )
+    with pytest.raises(ValueError):
+        KindTriage(signature="s", verdict="PROBABLY FINE", why="x")
+    with pytest.raises(ValueError):
+        KindTriage(signature="s", verdict="LEGITIMATE", why="")
+    assert KindTriage(signature="s", verdict="KNOWN DEFECT", why="x").is_a_defect is True
+
+
+def test_report_172_report_167_published_numbers_do_not_survive() -> None:
+    """The corrected companions must differ from what report 167 published, and say so."""
+    rows = escape.report_167_published_numbers_that_do_not_survive()
+    assert len(rows) == 3
+    assert all(row["survives"] is False for row in rows)
+    verdicts = rows[0]
+    assert verdicts["published"] == "ROBUSTLY_OPEN"
+    assert verdicts["corrected"] == "PARAMETER_SENSITIVE"
+    assert math.isclose(verdicts["published_fraction"], 0.0, abs_tol=1e-12)
+    assert math.isclose(verdicts["corrected_fraction"], 0.334665, abs_tol=1e-5)
+
+
+def test_report_172_corrected_companions_can_accept_and_refuse() -> None:
+    """The corrected sweep must be able to do both, or it measures the bracket not the biology."""
+    RobustVerdict = escape.RobustVerdict
+    result = escape.corrected_relief_robustness(n=500, seed=3)
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+    mc = escape.corrected_relief_monte_carlo(n=3000, seed=2)
+    assert 0.0 < mc["governing_fraction_meeting"] < 1.0
+    assert math.isclose(mc["full_relief_clearing_fraction"], 1.0, rel_tol=1e-12)
+    with pytest.raises(ValueError):
+        escape.corrected_relief_monte_carlo(n=0)
+
+
+def test_report_172_the_audit_changes_no_route_and_states_its_limits() -> None:
+    """Platform work does not move a route, and a clean scan is not a correctness proof."""
+    decision = escape.decide_kind_agreement()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["control_reproduced"] is True
+    audit = escape.kind_agreement_audit()
+    assert audit["detector_is_convention_driven_not_dimensional"] is True
+    assert audit["interprocedural_inference"] is False
+    limits = escape.what_the_kind_detector_does_not_show()
+    assert len(limits) == 6
+    assert any("NAMING" in lim for lim in limits)
+    assert any("bare numeric literal" in lim for lim in limits)

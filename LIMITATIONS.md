@@ -4601,3 +4601,23 @@ Corrects report 166's placeholder. Limits:
    neither named single-component arm delivers it. Whether a phosphatase inhibitor reaches that depth
    in the sanctuary compartment is unanswered and is now the binding question.
 6. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.
+
+## Report 172 — the detector report 171 named, and the five instances it found
+
+1. **Report 171's fix was partial.** The detector built here finds **six** instances of the
+   kind-agreement defect, all `AXIS_RATIO vs STAGE_SHARE`, all in `l6_brake_relief_ceiling.py`. Report
+   171 marked one. The other five were live and producing published numbers, including report 167's
+   headline `ROBUSTLY_OPEN at 0.0` robustness verdict, which corrects to `PARAMETER_SENSITIVE at
+   0.3347`. Recorded in CP-148 as a correction to CP-147 and CP-143.
+2. **Report 167 applied report 150's mirror rule to the wrong quantity.** Its reading — a sweep that
+   cannot accept over an intervention's complete physical range is a statement about capacity — rested
+   on the defective predicate and does not hold.
+3. **The detector is convention-driven, not dimensional.** Kinds are read off naming conventions, so a
+   badly named quantity is invisible and a clean scan is not a proof of correctness.
+4. **It does no interprocedural inference** and **cannot type a comparison against a bare numeric
+   literal**. A share compared against `0.6144` written as a literal is the same defect with the name
+   removed, and this detector passes it. Extending it to resolve module-level constants to their kinds
+   is named here and **not done**.
+5. **Its incompatible-pair table and its triage are declared judgements**, not derivations.
+6. **Nothing closes.** The relief-depth requirement from report 171 is unchanged; the corrected numbers
+   are more favourable than report 167's and still short. L6 remains PARTIAL, programme NOT DURABLE.

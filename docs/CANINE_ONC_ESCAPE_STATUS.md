@@ -5457,3 +5457,29 @@ Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Binding question is now
 
 Inventory: 15 exports, 6 tests. Sources credited — reports 167, 168, 169, 170 of this branch, and
 PMID 18332220 for the stage suppression measurements.
+
+### Report 172 — `kind_agreement_audit` (CP-148, corrects CP-147 and CP-143)
+
+Builds the grid-slot type-agreement detector report 171 named and did not do, and the detector
+immediately showed report 171's own fix was partial. Kinds (`STAGE_SHARE`, `AXIS_RATIO`, `FOLD`,
+`TIME_DAYS`, `RATE_PER_DAY`, `POPULATION_FRACTION`) are assigned from this package's naming conventions,
+since every quantity here is a dimensionless float or a per-day rate and dimensional analysis cannot
+separate a stage share from a ratio of stage shares. The detector parses each escape module, tracks the
+kind of locally bound names through `min`/`max`/`sorted` over generators, and types both operands of
+every comparison.
+
+Control: it reproduces the hand-found defect (`the_ceiling_at_the_governing_corner`, STAGE_SHARE vs
+AXIS_RATIO). Scan: **6 findings, all AXIS_RATIO vs STAGE_SHARE, all in `l6_brake_relief_ceiling.py`,
+all adjudicated KNOWN DEFECT**. Report 171 marked one; five were live.
+
+Consequences: report 167's `sweep_residual_suppression` published **ROBUSTLY_OPEN at 0.0** and corrects
+to **PARAMETER_SENSITIVE at 0.3347**; its Monte Carlo governing fraction 0.0679 → 0.4089 and permissive
+0.9546 → 1.0000. Report 167's reading of report 150's mirror rule rested on the defective predicate.
+Corrected companions are `corrected_relief_robustness` and `corrected_relief_monte_carlo` in
+`l6_relief_axis_equaliser`; report 167's functions are preserved with withdrawal markers.
+
+The relief-depth requirement from report 171 (residual ≤ 1.4475–1.7446 of 12.16) is **unchanged**.
+Route unchanged: **PARTIAL**; programme **NOT DURABLE**. Limits: convention-driven not dimensional, no
+interprocedural inference, blind to bare-literal comparisons.
+
+Inventory: 13 exports, 7 tests, plus 3 corrected companions added to `l6_relief_axis_equaliser`.
