@@ -22301,3 +22301,146 @@ def test_report_165_decision_does_not_move_the_route() -> None:
     assert claim.provenance.grade is Grade.TRANSFERRED
     assert len(claim.provenance.stipulated_inputs) == 4
     assert "partitions" in claim.provenance.stipulated_inputs[0]
+
+
+def test_report_166_sigma_is_derived_from_a_measured_stage_share() -> None:
+    """Sigma is a ratio of engulfment-stage shares, not a swept transfer coefficient."""
+    lo, hi = escape.governing_myosin_share_bracket()
+    assert 0.0 < lo < hi < 1.0
+    assert math.isclose(lo, 0.08960573476702509, rel_tol=1e-9)
+    assert math.isclose(hi, 0.17921146953405015, rel_tol=1e-9)
+
+    # The governing reading is the one the blebbistatin equivalence selects: localisation times
+    # activation. The abundance-only reading is explicitly refused, and the intercept reading is
+    # carried as an uncomposable limit.
+    readings = escape.suppression_readings()
+    governing = [r for r in readings if r.governs]
+    assert len(governing) == 1
+    assert math.isclose(
+        governing[0].suppression_factor,
+        escape.SYNAPTIC_MYOSIN_LOCALISATION_SUPPRESSION
+        * escape.SYNAPTIC_PHOSPHOTYROSINE_SUPPRESSION,
+    )
+    assert math.isinf(next(r for r in readings if r.name == "intercept").suppression_factor)
+
+    # Sigma is exactly 1 when the two axes share the stage's share, which is report 165's
+    # fully-shared limit expressed in this model's terms.
+    assert math.isclose(escape.derived_sigma(0.42, 0.42), 1.0)
+    assert math.isclose(escape.derived_sigma(0.2, 0.4), 0.5)
+
+
+def test_report_166_the_brake_is_distal_and_sirpa_enrichment_counts_as_evidence() -> None:
+    """The brake spares recognition; the brake receptor's own enrichment supports the model."""
+    audit = escape.distal_brake_audit()
+    assert audit["actin_is_unchanged"] is True
+    assert audit["every_measurement_supports_a_distal_brake"] is True
+    assert audit["separation"] >= 2.0
+    # Receptor-proximal phospho-changes are small; distal effector suppression is large.
+    assert audit["largest_proximal_fold_change"] <= escape.RECEPTOR_PROXIMAL_PHOSPHO_CHANGE_BRACKET[1]
+    assert audit["smallest_distal_suppression"] >= 2.0
+
+    # Regression guard: SIRPalpha is enriched, not suppressed, and must still count. An earlier
+    # predicate required suppression and so scored the brake receptor as counter-evidence.
+    sirpa = next(m for m in escape.synaptic_measurements() if m.quantity == "SIRPalpha")
+    assert sirpa.direction == "up"
+    assert sirpa.is_suppressed is False
+    assert sirpa.supports_a_distal_brake is True
+
+
+def test_report_166_the_stage_attribution_flips_the_sign() -> None:
+    """The two branches disagree in direction, so the result is reported per branch."""
+    comparison = escape.sigma_branch_comparison()
+    assert comparison["the_branches_disagree_in_direction"] is True
+    myosin = comparison["branches"]["myosin"]
+    basal = comparison["branches"]["basal"]
+    assert myosin["sigma_high"] < basal["sigma_low"]
+    # The shares partition the rate, so the branches are complements at a fixed measured axis.
+    assert math.isclose(myosin["sigma_low"] + basal["sigma_high"], 1.0)
+    assert math.isclose(myosin["sigma_high"] + basal["sigma_low"], 1.0)
+
+    decision = escape.decide_engulfment_stage_model()
+    assert decision["myosin_branch_verdict"].startswith("REFUSES")
+    assert "UNATTRIBUTED" in decision["basal_branch_verdict"]
+    lo_fold, hi_fold = decision["shortfall_fold_at_the_governing_stratum"]
+    assert 3.0 < lo_fold < hi_fold < 7.0
+
+
+def test_report_166_report_165_swept_a_range_that_could_not_see_the_governing_branch() -> None:
+    """Report 165's sweep floor sat above the myosin branch's value in this compartment."""
+    verdict = escape.report_165_swept_the_wrong_range()
+    assert verdict["report_165_swept"] == escape.SHARED_MACHINERY_SWEEP
+    assert verdict["floor_is_below_the_swept_floor"] is True
+    # Honest about what is NOT shown: at the conservative measured-axis assumption the ceiling
+    # is not exceeded. It is only exceeded once the trained axis uses the motor.
+    assert verdict["ceiling_is_above_the_swept_ceiling_at_the_conservative_assumption"] is False
+    assert verdict["ceiling_is_exceeded_once_the_measured_axis_uses_the_motor"] is True
+    assert verdict["basal_branch_at_a_myosin_dependent_measured_axis"] > 1.0
+
+
+def test_report_166_the_execution_stage_is_not_saturated_but_that_does_not_rescue_it() -> None:
+    """Measured linearity refuses the sub-additivity worry without closing anything."""
+    headroom = escape.execution_headroom_is_measured()
+    assert headroom["stage_is_saturated"] is False
+    assert math.isclose(headroom["linear_fit_r_squared"], 0.99)
+    assert math.isclose(headroom["myosin_increase_tested"], headroom["phagocytosis_response"])
+    assert "sub-additive" in headroom["what_this_refuses"]
+    assert "brake" in headroom["why_it_does_not_rescue_the_arm"]
+
+    # The relief the compartment does not have is quantified, and the access that would supply it
+    # is the 0.002 this programme already priced.
+    relief = escape.the_compartment_has_no_relief_arm()
+    assert relief["access_is_negligible"] is True
+    assert math.isclose(relief["cd47_arm_cns_access"], 0.002)
+    assert all(f > 1.0 for f in relief["fold_the_relief_would_buy"])
+
+
+def test_report_166_the_monte_carlo_prior_can_refuse_and_says_so() -> None:
+    """Report 150's rule: a prior whose floor clears the requirement measures the range."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.engulfment_stage_monte_carlo(n=4000, seed=7)
+    assert result["the_prior_can_refuse"] is True
+    assert result["min_sigma"] < result["governing_requirement"]
+    assert 0.0 < result["governing_fraction_meeting"] < 1.0
+    # The branch coin is declared as the dominant term rather than presented as a probability.
+    caveat = result["the_prior_dominates_the_answer"]
+    assert "coin" in caveat
+    assert "not be read as" in caveat
+
+    sweep_result = escape.sweep_measured_axis_stage_share(n=400, seed=3)
+    assert sweep_result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < sweep_result.closed_fraction < 1.0
+
+
+def test_report_166_stage_shares_reject_an_inconsistent_decomposition() -> None:
+    """A suppression factor at or below the blockade fold implies a negative myosin increment."""
+    with pytest.raises(ValueError):
+        escape.stage_shares(2.0, 2.0)
+    with pytest.raises(ValueError):
+        escape.stage_shares(1.0, 12.16)
+    with pytest.raises(ValueError):
+        escape.derived_sigma(0.5, 0.0)
+    with pytest.raises(ValueError):
+        escape.derived_sigma(0.5, 1.5)
+
+    # The decomposition is internally consistent: the two shares partition the rate.
+    shares = escape.stage_shares(3.0, 12.16)
+    assert math.isclose(shares.myosin_share_when_intact + shares.basal_share_when_intact, 1.0)
+    assert shares.myosin_share_when_relieved > shares.myosin_share_when_intact
+
+
+def test_report_166_does_not_move_the_route() -> None:
+    """The route verdict is read from the programme summary, never asserted."""
+    decision = escape.decide_engulfment_stage_model()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["partial_routes"] == ("L6",)
+    assert decision["open_routes"] == ()
+    assert len(decision["closed_routes"]) == 9
+
+    claim = escape.engulfment_stage_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert claim.provenance.transferred_from
+    assert len(escape.what_the_engulfment_stage_model_does_not_show()) == 7

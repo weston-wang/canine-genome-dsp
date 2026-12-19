@@ -5273,3 +5273,44 @@ stratum is the minority outcome and the module declines to call the fraction a p
 residue is two coupled unmeasured quantities with a joint feasible region whose edge the governing
 stratum sits near. One assay would settle σ: the same trained preparation against an
 antibody-opsonised target ± CD47 blockade, compared against its microbial-target enhancement.
+
+### Report 166 — engulfment stage structure derives σ (L6, lymphoma)
+
+`canine_onc.escape.l6_engulfment_stage_model` (35 exports, 8 tests). Replaces report 165's named
+assay with a derivation.
+
+**Mechanism.** Engulfment resolves into a basal actin-driven stage and a myosin-IIA execution stage
+(PMID 18332220, human phagocytes against IgG-opsonised targets — the required axis, not a microbial
+transfer). CD47 brakes only the second: synaptic NMM IIA 3.8-fold down, phosphotyrosine 3.2-fold
+down, phospho-paxillin 3.0-fold down, **F-actin statistically unchanged**, receptor-proximal
+phosphorylation moved only 1.1-fold (FcγR) to 1.5-fold (Cbl). `distal_brake_audit()` verifies the
+separation mechanically.
+
+**Derivation.** Under a single-stage enhancement model `f_a = 1 + ε·s_a`, so ε cancels in report
+165's definition and **σ = s_required / s_measured** — a ratio of stage shares, not a free
+coefficient on (0, 1]. The blebbistatin equivalence (CD47 and blebbistatin suppress synaptic NMM IIA
+and phagocytosis to the same extent; blebbistatin acts on the ATPase, K_i ≈ 5 µM matching
+K_i-ATPase) selects the localisation × activation reading, suppression **12.16**.
+
+**Result.** Brake-intact myosin share **0.0896–0.1792** against a governing-stratum requirement of
+0.6144–0.8308 — short by **3.43–6.86×**. Permissive stratum met at 3 of 5 induction half-times, at
+the favourable end only. The compartment has no relief arm: CD47-axis CNS access **0.002**, and
+report 133's bracket was measured with the brake intact (PMID 29153611). Relief would buy
+**4.05–6.08×**.
+
+**Bimodality, reported not averaged.** The basal branch gives σ 0.8208–0.9104 and would meet the
+requirement; the branches are exact complements and disagree in direction. The discriminating
+quantity is named: the fold enhancement of a trained phagocyte against a myosin-dependent versus a
+myosin-independent target, in the same cells.
+
+**Effect on report 165.** Its sweep floor (0.1) sat *above* the governing branch, so the sweep could
+not see it; its ceiling (1.0) is wrong in principle because a ratio of shares reaches **3.0** once
+the trained axis uses the motor. The PARAMETER_SENSITIVE verdict stands; the range does not.
+
+**A point for the arm.** The execution stage is **not saturated** (+50% myosin → ~50% more
+phagocytosis, R² = 0.99 across knockdown and overexpression), refusing the shared-stage
+sub-additivity worry — but headroom in the motor is useless where the brake keeps the motor off.
+
+**Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). Recorded as a
+first-class negative result (CP-142). Credit: all engulfment numbers from PMID 18332220, transferred
+from human phagocytes to canine resident microglia.

@@ -4455,3 +4455,36 @@ required axis where the answer is 0. It is now a declared boolean field; a test 
 record qualifies and that the negated phrase is present in the prose, so the regression cannot
 return silently. The lesson generalises: a boolean about evidence should be a field, not a
 pattern-match on the sentence describing it.
+
+## Report 166 — σ is derived from engulfment stage structure, and the derivation refuses
+
+Report 165 ended by naming an assay. This report derives the quantity instead, from the two-stage
+structure of engulfment (PMID 18332220), and the derivation refuses on its governing branch. Limits:
+
+1. **The stage attribution of trained enhancement is unmeasured, and it flips the sign.** On the
+   myosin branch σ is 0.0896–0.1792 and refuses the governing stratum; on the basal branch σ is
+   0.8208–0.9104 and would meet it. The branches are exact complements. Nothing retrieved attributes
+   trained enhancement to a stage — PMID 34740960's sustained glycolytic and oxidative enhancement
+   supplies ATP to actin polymerisation and the myosin ATPase alike. Every number is therefore
+   reported per branch, and the Monte Carlo's branch coin is declared prior-dominant rather than
+   presented as a probability of closure.
+2. **Every engulfment number is transferred from human cells.** PMID 18332220 itself reports that
+   species differ in SIRPα interaction strength, with human RBCs binding human SIRPα most strongly of
+   those tested, so the canine microglia–lymphoma pair may brake harder or more weakly.
+3. **Additive stage composition is assumed.** The R² = 0.99 linear fit supports it over the range
+   tested, but that fit is against myosin abundance in one cell line against one target; additivity
+   outside ±50% of wild-type motor abundance is an extrapolation.
+4. **The blockade fold and the suppression factor are treated as independent** when they are measured
+   in the same system and are arithmetically linked through the intercept. The product reading was
+   chosen because the blebbistatin equivalence selects it, not because the two were independently
+   established.
+5. **No brake-relief arm with compartment access is priced.** This report establishes that the
+   programme has none (CD47-axis CNS access 0.002) and that relief would buy a 4.05–6.08× larger
+   myosin share, but a SIRPα-axis or SHP-phosphatase agent with compartment access is not enumerated,
+   dosed or priced anywhere in this package. That is the obvious next piece of mechanism work and is
+   not done here.
+6. **Report 133's bracket is not revisited.** It is taken as the antibody-directed clearance rate
+   measured with the brake intact, which is what makes the brake-intact share the right one to use.
+   If any part of that measurement relieved the brake, the share here is too small.
+7. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE, read from
+   `program_closure_summary()`. The contribution is that σ is derived rather than assayed.
