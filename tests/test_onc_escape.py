@@ -19623,3 +19623,137 @@ def test_report_148_does_not_redefine_the_bar() -> None:
     assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in source
     assert "\nLYMPHOMA_BAR_PER_DAY" not in source
     assert "\nGUARDED_BAR_PER_DAY =" not in source
+
+
+def test_report_149_the_closed_form_solves_its_own_quadratic() -> None:
+    """The model is the exact 1:1 equilibrium, not a fitted relation. Verify it algebraically."""
+    for cd47, sirpa, kd in ((0.5, 3.0, 1.0), (10.0, 10.0, 0.1), (1000.0, 2.0, 7.5)):
+        c = escape.inhibitory_complexes(cd47, sirpa, kd)
+        # C^2 - (T+S+Kd)C + T*S == 0
+        residual = c * c - (cd47 + sirpa + kd) * c + cd47 * sirpa
+        assert abs(residual) < 1e-6 * max(1.0, cd47 * sirpa), (
+            "if this fails the closed form is not the solution it claims to be"
+        )
+        # and the physical root is below both totals
+        assert 0.0 <= c <= min(cd47, sirpa) + 1e-9
+    with pytest.raises(ValueError):
+        escape.inhibitory_complexes(-1.0, 1.0, 1.0)
+    with pytest.raises(ValueError):
+        escape.inhibitory_complexes(1.0, 1.0, 0.0)
+
+
+def test_report_149_the_complex_count_is_symmetric_in_the_two_densities() -> None:
+    """The identity report 148's substitution rests on."""
+    symmetry = escape.the_complex_count_is_symmetric()
+    assert symmetry["is_symmetric"] is True
+    assert symmetry["violations"] == 0
+    assert symmetry["combinations_checked"] == 108
+    # and the module is explicit that symmetry does not mean equal fractions are equivalent
+    assert "equal FRACTIONAL removals" in str(symmetry["what_it_does_not_imply"])
+
+
+def test_report_149_equal_densities_give_a_one_for_one_substitution() -> None:
+    """At ratio 1 the knockdown equals the blockade exactly. This checks the inversion."""
+    crossover = escape.the_crossover_is_at_equal_densities()
+    assert crossover["exact"] is True
+    for blockade in escape.REFERENCE_BLOCKADE_FRACTIONS:
+        assert escape.equivalent_sirpa_knockdown(1.0, blockade) == pytest.approx(
+            blockade, abs=1e-6
+        )
+
+
+def test_report_149_the_scarcer_partner_limits_the_count() -> None:
+    """CD47 in excess makes a small knockdown reproduce a large blockade, and the reverse below 1."""
+    # monotone in the ratio: more CD47 excess, less knockdown needed
+    knockdowns = [
+        escape.equivalent_sirpa_knockdown(ratio, 0.9)
+        for ratio in (0.1, 0.3, 1.0, 3.0, 10.0, 100.0)
+    ]
+    for earlier, later in itertools.pairwise(knockdowns):
+        assert later < earlier, "the requirement must fall as CD47 excess grows"
+    assert escape.equivalent_sirpa_knockdown(10.0, 0.9) == pytest.approx(0.2623, abs=1e-3)
+    assert escape.equivalent_sirpa_knockdown(0.1, 0.9) > 0.9, (
+        "below equal densities the substitution is unfavourable, and that is reported"
+    )
+
+
+def test_report_149_favourability_is_exactly_the_sign_of_one_comparison() -> None:
+    """Every favourable cell has ratio > 1; every unfavourable one has ratio <= 1."""
+    table = escape.equivalence_table()
+    assert len(table) == len(escape.DENSITY_RATIOS) * len(escape.REFERENCE_BLOCKADE_FRACTIONS)
+    for point in table:
+        assert point.substitution_is_favourable == (point.density_ratio > 1.0), (
+            "if favourability ever depended on the blockade fraction too, the decision would not "
+            "be a single sign test and the report's central claim would be wrong"
+        )
+    decision = escape.decide_receptor_occupancy_equivalence()
+    assert decision["favourable_iff"] == (
+        "CD47 density exceeds SIRPalpha density at the contact"
+    )
+
+
+def test_report_149_the_sweep_reports_its_own_bracket_and_says_so() -> None:
+    """A log-uniform sweep of a sign test returns the bracket's measure, not biology."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_density_ratio()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    # the bracket 0.01-100 is log-symmetric about 1, so about half the samples lie above it
+    assert result.closed_fraction == pytest.approx(0.5, abs=0.02)
+    joined = " ".join(result.contingent_on)
+    assert "close to uninformative" in joined
+    assert "1:1 binding" in joined
+    decision = escape.decide_receptor_occupancy_equivalence()
+    assert "sign test, not a magnitude" in str(decision["sweep_is_uninformative_because"])
+
+
+def test_report_149_states_what_the_decision_does_not_need() -> None:
+    """Neither absolute density nor Kd enters the direction of the effect."""
+    cheap = escape.the_sign_needs_one_comparison_not_two_measurements()
+    assert "sign of one comparison" in str(cheap["what_the_decision_needs"])
+    assert "dissociation constant" in str(cheap["what_it_does_not_need"])
+    assert "27856424" in str(cheap["measurable_on_cells_already_in_hand"])
+    assert "does not answer it" in str(cheap["this_does_not_close_anything"])
+    # demonstrate the Kd-independence rather than only asserting it
+    for kd in (0.01, 1.0, 100.0):
+        knockdown = escape.equivalent_sirpa_knockdown(10.0, 0.9, dissociation_constant=kd)
+        assert knockdown < 0.9, "favourability at a tenfold excess must not depend on Kd"
+
+
+def test_report_149_lists_every_way_the_model_could_be_the_wrong_model() -> None:
+    """Six named failure modes, including the one assumption beyond 1:1 binding."""
+    breaks = escape.what_breaks_the_model()
+    assert len(breaks) == 6
+    joined = " ".join(breaks)
+    for term in ("cis CD47", "avidity", "cooperativity", "surfactant", "turnover", "threshold"):
+        assert term in joined, f"{term} must be named as a failure mode"
+    # the specificity cost of a knockdown is admitted, not hidden
+    assert "not conservative on specificity" in joined
+
+
+def test_report_149_invents_no_constitutive_law() -> None:
+    """The only physical input is 1:1 binding, which is what the receptor pair is."""
+    claim = escape.receptor_occupancy_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is True
+    assert "No constitutive relation is fitted or assumed beyond 1:1 binding" in (
+        claim.provenance.note
+    )
+    assert "uninformative rather than quoted as evidence" in claim.provenance.note
+    assert len(claim.provenance.stipulated_inputs) == 4
+    decision = escape.decide_receptor_occupancy_equivalence()
+    assert decision["model"] == "1:1 mass-action equilibrium, closed form, nothing fitted"
+
+
+def test_report_149_moves_no_route_and_leaves_epsilon_open() -> None:
+    """Making one question cheap is not answering it."""
+    decision = escape.decide_receptor_occupancy_equivalence()
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["epsilon_still_unmeasured"] is True
+    assert decision["guarded_bar_per_day"] == 0.099
+    source = pathlib.Path(
+        "src/canine_onc/escape/l6_receptor_occupancy_equivalence.py"
+    ).read_text()
+    assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in source
+    assert "\nLYMPHOMA_BAR_PER_DAY" not in source

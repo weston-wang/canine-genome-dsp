@@ -4529,3 +4529,39 @@ to read it — the duplicate-ownership defect `defect_class_audit` tracks. It no
 constructed arm and verifies rate-invariance across four rates.
 
 **No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 149 — receptor-occupancy check on report 148's substitution (`l6_receptor_occupancy_equivalence`)
+
+`src/canine_onc/escape/l6_receptor_occupancy_equivalence.py`. Checks the assertion report 148 made,
+that SIRPα disruption and CD47 blockade are "two sides of one receptor–ligand pair".
+
+**The model invents nothing.** CD47–SIRPα binds 1:1, so the inhibitory complex count has the closed
+form `C = ((T+S+Kd) − sqrt((T+S+Kd)² − 4TS))/2`, the exact root of its quadratic — verified
+algebraically in the suite. The only physical input is 1:1 stoichiometry.
+
+**The identity holds.** `C` is symmetric in the two densities (108 combinations, 0 violations), so the
+inhibitory signal depends on how many complexes remain and not on which partner was removed. Report
+148's substitution is coherent.
+
+**And the asymmetry is favourable.** Inverting the model, equal fractional removals are equivalent only
+at equal densities (exactly one-for-one at ratio 1: 50/50, 90/90, 99/99). Away from that the scarcer
+partner limits the count, so with CD47 in excess — the regime tumour CD47 overexpression puts the arm
+in — a small knockdown reproduces a large blockade: at tenfold excess **26.2% knockdown matches a 90%
+blockade**, at hundredfold **1.0%**.
+
+**It is a sign test, not a magnitude.** All 18 table cells are favourable iff ratio > 1 (asserted in
+the suite). The direction needs **neither absolute density nor Kd** — both cancel, demonstrated across
+Kd spanning four orders of magnitude — only the sign of one comparison, measurable on canine CLBL-1 and
+canine monocyte-derived macrophages, the cells PMID 27856424 already used. That is a far weaker
+requirement than ε, the gap report 148 left.
+
+**The sweep is published as uninformative.** `sweep_density_ratio()` → PARAMETER_SENSITIVE at **0.5005**,
+which is the measure of the chosen log-symmetric bracket above 1. Reported with that label rather than
+quoted as evidence, because a correct number computed against the wrong question is the defect class
+report 148 corrected.
+
+**Six named failure modes:** cis interaction, clustering avidity, cooperativity, SIRPα's other ligands
+(the substitution is *not* conservative on specificity), receptor turnover, and phagocytic commitment
+being a threshold rather than a linear readout.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**

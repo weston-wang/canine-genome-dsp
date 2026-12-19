@@ -3825,3 +3825,32 @@ What the correction does not fix:
 claiming to read it — a second owner for a number `cd47_phagocytic_arm` already holds, the exact
 duplicate-ownership defect `defect_class_audit` tracks. It now reads the value from the constructed
 arm, and verifies the trait is rate-invariant rather than assuming it. **L6 remains PARTIAL.**
+
+## Report 149 — what a 1:1 occupancy model can and cannot settle
+
+The model behind report 148's SIRPα-for-CD47 substitution is mass-action equilibrium for 1:1 binding,
+solved in closed form and verified against its own quadratic. **Nothing is fitted**, and the only
+physical input is the pair's 1:1 stoichiometry. Its limits:
+
+- **One assumption beyond 1:1 binding:** that the downstream transfer function is shared, so equal
+  complex counts mean equal signalling. It holds because it is the same receptor, but it is an
+  assumption and phagocytic commitment is a **threshold** on signalling rather than a linear readout.
+- **Six named failure modes**, each of which would invalidate the inversion while leaving the symmetry
+  identity intact: cis CD47–SIRPα interaction on one membrane; avidity from SIRPα clustering making
+  effective affinity density-dependent; cooperativity, excluded by construction; SIRPα's other ligands
+  (surfactant proteins among them), which a knockdown removes and a blockade does not — **the
+  substitution is not conservative on specificity**; receptor turnover over the days the arm acts; and
+  the threshold point above.
+- **The density ratio is unmeasured in this pairing.** The result is therefore reported as a *sign
+  condition* — favourable iff CD47 density exceeds SIRPα density — and not as a number.
+- **The Monte Carlo is labelled uninformative, deliberately.** `sweep_density_ratio()` returns
+  PARAMETER_SENSITIVE at 0.5005, which is approximately the measure of the chosen 0.01–100 log-uniform
+  bracket lying above 1. Because the answer is a sign test, the sweep reports the bracket rather than
+  the biology. It is published with that label rather than quoted as robustness evidence, since a
+  correct number computed against the wrong question is the same defect class report 148 corrected.
+- **It settles nothing about ε**, builds no construct, and leaves report 147's spatial term untouched.
+
+**L6 remains PARTIAL.** What the report buys is that one of the route's open questions — the direction
+of the substitution — needs the sign of a single comparison between two surface densities on canine
+CLBL-1 and canine monocyte-derived macrophages, the cells PMID 27856424 already used, and needs neither
+absolute density nor Kd.

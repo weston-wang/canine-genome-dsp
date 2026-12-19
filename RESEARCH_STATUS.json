@@ -1012,6 +1012,28 @@
           "a demonstration that SIRPalpha disruption on the effector does not reproduce the engulfment that CD47 blockade on the target produces -- testable in vitro on canine cells with the assay PMID 27856424 already ran -- would break the substitution",
           "an upward revision of cd47_phagocytic_arm's cns_access on measured canine CNS or endoneurial exposure would weaken the delivery term without needing an engineered effector at all"
         ]
+      },
+      {
+        "id": "CP-124",
+        "report": "reports/149_receptor_occupancy_the_substitution_is_coherent_and_its_sign_is_cheap.md",
+        "module": "canine_onc.escape.l6_receptor_occupancy_equivalence",
+        "claim": "Report 148 asserted that SIRPalpha disruption and CD47 blockade are two sides of one receptor-ligand pair. Mass action confirms it and sharpens it. CD47-SIRPalpha binds 1:1, so the inhibitory complex count has the closed form C = ((T+S+Kd) - sqrt((T+S+Kd)^2 - 4TS))/2, the exact root of its quadratic, with no fitted or assumed constitutive relation. That form is symmetric in the two densities (108 combinations, 0 violations), so the inhibitory signal depends on how many complexes remain and not on which partner was removed. Inverting it, equal fractional removals are equivalent only at equal densities -- exactly one-for-one at ratio 1 -- and away from that the scarcer partner limits the count, so with CD47 in excess (the regime tumour CD47 overexpression puts the arm in) a small knockdown reproduces a large blockade: 26.2% knockdown matches a 90% blockade at tenfold excess, 1.0% at hundredfold.",
+        "claim_level": "computationally_predicted",
+        "route": "L6",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "DERIVED",
+        "load_bearing": true,
+        "checks": "CP-123",
+        "the_result_is_a_sign_test": "all 18 table cells are favourable iff the CD47:SIRPalpha density ratio exceeds 1, asserted in the suite because if favourability depended on the blockade fraction too the central claim would be wrong. The direction needs neither absolute density nor Kd -- both cancel, demonstrated across Kd spanning four orders of magnitude -- only the sign of one comparison, measurable on canine CLBL-1 and canine monocyte-derived macrophages, the cells PMID 27856424 already used. That is a far weaker requirement than the epsilon CP-123 left open.",
+        "own_monte_carlo_labelled_uninformative": "sweep_density_ratio() returns PARAMETER_SENSITIVE at 0.5005, which is approximately the measure of the chosen 0.01-100 log-uniform bracket lying above 1. Because the answer is a sign test the sweep reports the bracket rather than the biology, and it is published with that label rather than quoted as robustness evidence -- a correct number computed against the wrong question is the defect class CP-123 corrected.",
+        "six_named_failure_modes": "cis CD47-SIRPalpha interaction on one membrane; avidity from SIRPalpha clustering making effective affinity density-dependent; cooperativity, excluded by 1:1 binding; SIRPalpha's other ligands including the surfactant proteins, which a knockdown removes and a blockade does not, so the substitution is NOT conservative on specificity; receptor turnover over the days the arm acts; and phagocytic commitment being a threshold on signalling rather than a linear readout, which is the single assumption beyond 1:1 binding",
+        "what_it_does_not_do": "it supplies no epsilon, builds no construct, and leaves report 147's spatial term untouched",
+        "falsifiers": [
+          "a measured CD47:SIRPalpha density ratio below 1 on the canine pairing would make the substitution unfavourable and send CP-123's arm back to needing a delivered antagonist",
+          "evidence that SIRPalpha clustering avidity makes effective affinity strongly density-dependent would invalidate the inversion while leaving the symmetry identity intact",
+          "different phagocytic indices from SIRPalpha knockdown versus CD47 blockade at matched complex counts would falsify the shared-transfer-function assumption directly, on the assay PMID 27856424 already ran"
+        ]
       }
     ],
     "proposed": [
