@@ -181,9 +181,13 @@ def _constant_assignments(tree: ast.Module) -> list[tuple[str, ast.expr]]:
             target = node.targets[0]
             if isinstance(target, ast.Name) and target.id.isupper():
                 out.append((target.id, node.value))
-        elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
-            if node.target.id.isupper() and node.value is not None:
-                out.append((node.target.id, node.value))
+        elif (
+            isinstance(node, ast.AnnAssign)
+            and isinstance(node.target, ast.Name)
+            and node.target.id.isupper()
+            and node.value is not None
+        ):
+            out.append((node.target.id, node.value))
     return out
 
 
