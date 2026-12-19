@@ -2957,3 +2957,35 @@ half-life**. Everything beyond that requirement carries limits.
 * **An extended finite median is still a finite median.** Nothing in this report weakens report
   034's criterion, and the module states explicitly that a larger median extension would not
   close the route.
+
+## Report 124 — site-resolving L6: what the geometry argument assumes
+
+* **The diffusion coefficient is ASSUMED.** It is swept over two decades (1e-8 to 1e-6 cm^2/s)
+  rather than chosen, and because depth enters as a square root the verdict does not turn on
+  it. That is why an assumed parameter is admissible here; it would not be if the answer moved
+  with it. The claim is `load_bearing=False` regardless.
+* **The penetration model is one-dimensional diffusion with a hard clearance cutoff.** Real
+  CSF-to-parenchyma transport includes perivascular convection along penetrating vessels, which
+  can carry solute further than free diffusion. If that term is large the depth is
+  under-estimated; the report does not model it and says so. Equally, the model credits the
+  agent with the *whole* residence time at full surface concentration, which over-states depth.
+  The two errors are in opposite directions and neither is quantified.
+* **The 10 mm parenchymal depth scale is the organ's, not a lesion measurement.** It is used
+  only as the comparison against which a sub-millimetre penetration is judged. No canine CNS
+  lymphoma lesion depth distribution is in hand.
+* **The three sub-compartments are an enumeration, not a partition with measured fractions.**
+  Each carries canine evidence that it exists; none carries a measured fraction of total
+  burden. The conjunction rule (report 120) makes fractions unnecessary for a refusal -- any
+  non-zero binding fraction binds -- but it does mean this report cannot say how much of a
+  given dog's disease is in each.
+* **The intravascular fraction is excluded from the binding claim and that exclusion is an
+  argument, not a measurement.** A cell in a vessel lumen is reasoned to see plasma-level
+  antibody and circulating phagocytes; no canine measurement of antibody access to an
+  intravascular lymphoma plug exists. The exclusion is conservative for the refusal (it removes
+  a fraction from the binding set) and is recorded rather than assumed silently.
+* **Whether the growth-versus-kill bar is the right lethality model for intravascular lymphoma
+  is open.** That disease kills by infarction and haemorrhage, not by burden. This is a question
+  about the bar rather than the arm, and reports 122-124 do not answer it.
+* **A per-sub-compartment route status is new in this platform** and is not expressible in the
+  ten-cell ledger, which carries one status per route. The decision is reported in the module's
+  own return value and deliberately changes nothing in `lymphoma_closure_program`.

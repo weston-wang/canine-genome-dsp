@@ -3534,3 +3534,40 @@ combination in the right compartment.
 
 Module: `canine_onc.escape.l6_primed_combination` (19 exports). The lethal-burden bracket and
 implant count are reused from `cd47_phagocytic_arm`; no new constant was introduced.
+
+## Report 124 — L6 site-resolved; the intraventricular route priced and exhausted
+
+Report 123 named intraventricular delivery as the last unexhausted route: the one route for
+which reach is vacuous, since an agent injected into the ventricle is at full CSF concentration
+by construction (PMID 28298418 reports intraventricular Hu5F9-G4 enhancing activity against
+disseminated leptomeningeal disease). This report prices it, and the answer partitions.
+
+**L6 is three sub-compartments, each with canine evidence**: CSF-suspended (PMID 37732143,
+1900/uL against a 5/uL ceiling), leptomeningeal adherent (same material plus report 121's
+detachment dichotomy), and intravascular/intraparenchymal (PMID 36329600: 12 dogs, 7 centres,
+histologically confirmed CNS intravascular lymphoma with meningeal AND parenchymal vessels
+plugged by neoplastic lymphocytes and intraparenchymal lesions). This discharges the standing
+platform item "site-resolve escape universes by anatomical compartment" for lymphoma L6.
+
+**Penetration is derived, not asserted.** Residence time inverts the platform's own measured
+ventricular turnover (0.60-1.82 h); depth is `x = sqrt(2*D*t_res)`. Sweeping D over two decades
+gives **0.066-1.14 mm**, ROBUSTLY_OPEN against a centimetre-scale organ (0/2002 samples). The
+square-root dependence is what makes the assumed D safe: ten-fold more diffusivity buys 3.2-fold
+more depth. Inverted, 1 cm takes 44.5 days against a bolus lasting under two hours.
+
+**The partition**: intraventricular delivery serves the CSF-suspended and leptomeningeal
+sub-compartments at phi = 1, and misses the intraparenchymal one by 8.7x at the generous end.
+Under report 120's conjunction rule that missed sub-compartment sets the requirement -- and it
+is reached by the systemic route, which is exactly the configuration reports 122 and 123
+measured sub-bar and 1.5-10.3x short. Dose does not help: depth is set by diffusivity and
+residence time, not concentration.
+
+Recorded as cutting the other way: a cell in a vessel **lumen** sees plasma-level antibody and
+circulating phagocytes, so for that fraction phi = 1 by location and L6 may not apply at all.
+Only the extravascular parenchymal deposit is in the binding claim.
+
+**Ledger effect: none.** L6 stays PARTIAL, nine routes stay CLOSED, NOT DURABLE. The arm is
+decided OPEN *per sub-compartment*, a status shape the ten-cell ledger cannot express and which
+therefore changes nothing in it.
+
+Module: `canine_onc.escape.l6_site_resolution` (20 exports).

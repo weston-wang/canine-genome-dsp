@@ -518,6 +518,24 @@
         "route_status_change": "none; L6 remains PARTIAL and the programme NOT DURABLE",
         "falsified_by": "a censored-survival result -- survivors, not a longer finite median -- for the primed combination in a model where the CD47 axis is isolated from adaptive immunity; or a radiation dose-response separating the priming effect from the kill effect that shows 6 Gy rather than the host explains the gap between the refusing and clearing models",
         "negative_result": true
+      },
+      {
+        "id": "CP-099",
+        "claim": "Lymphoma route L6 resolves into at least three anatomical sub-compartments, each with canine evidence: CSF-suspended, leptomeningeal adherent, and intravascular/intraparenchymal. An intraventricularly delivered antibody reaches only 0.066-1.14 mm into parenchyma before the CSF bolus is cleared -- derived from the platform's own measured ventricular turnover and robust across two decades of the diffusion coefficient -- so it serves the first two sub-compartments at phi = 1 and cannot reach the third. Under report 120's conjunction rule the third binds, and it is the sub-compartment reports 122 and 123 already measured sub-bar.",
+        "method": "diffusion length x = sqrt(2*D*t_res) with t_res inverted from the measured ventricular turnover, D swept log-uniformly over two decades; anatomical sub-compartments enumerated from canine histopathology and CSF cytology",
+        "module": "canine_onc.escape.l6_site_resolution",
+        "report": "reports/124_l6_is_three_compartments_and_the_last_delivery_route_serves_the_two_that_do_not_bind.md",
+        "evidence": [
+          "PMID 36329600",
+          "PMID 37732143",
+          "PMID 28244335",
+          "PMID 28298418"
+        ],
+        "grade": "DERIVED",
+        "load_bearing": false,
+        "route_status_change": "none; L6 remains PARTIAL and the programme NOT DURABLE",
+        "falsified_by": "a measurement showing perivascular convective transport carries an intraventricularly delivered antibody centimetres into canine parenchyma; or canine evidence that CNS lymphoma burden is confined to the CSF and leptomeningeal sub-compartments, which would remove the binding sub-compartment rather than reach it",
+        "negative_result": true
       }
     ],
     "proposed": [

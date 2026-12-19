@@ -15695,3 +15695,194 @@ def test_123_nothing_is_promoted_and_the_sweep_count_is_unchanged() -> None:
     assert len(summary["closed"]) == 9
     assert summary["verdict"] == "NOT DURABLE"
     assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
+
+
+# ---------------------------------------------------------------------------
+# Report 124: site-resolving L6 and exhausting the intraventricular route
+# ---------------------------------------------------------------------------
+
+
+def test_124_csf_residence_is_the_inverse_of_the_measured_turnover() -> None:
+    from canine_onc.escape.l6_migration_resolution import ventricular_turnover_per_day
+    from canine_onc.escape.l6_site_resolution import csf_residence_hours
+
+    lo_turnover, hi_turnover = ventricular_turnover_per_day()
+    slow_res, fast_res = csf_residence_hours()
+    assert slow_res == pytest.approx(24.0 / lo_turnover)
+    assert fast_res == pytest.approx(24.0 / hi_turnover)
+    # returned longest-first, so the generous end of the bracket is explicit
+    assert slow_res > fast_res
+    assert slow_res == pytest.approx(1.816, abs=0.01)
+    assert fast_res == pytest.approx(0.599, abs=0.01)
+
+
+def test_124_penetration_is_a_square_root_of_diffusivity_and_time() -> None:
+    import math
+
+    from canine_onc.escape.l6_site_resolution import (
+        diffusion_time_days,
+        intraventricular_penetration_mm,
+    )
+
+    d, hours = 1.3e-7, 1.816
+    x = intraventricular_penetration_mm(d, residence_hours=hours)
+    assert x == pytest.approx(math.sqrt(2.0 * d * hours * 3600.0) * 10.0)
+    # a hundredfold increase in D buys only a tenfold increase in depth
+    assert intraventricular_penetration_mm(d * 100.0, residence_hours=hours) == pytest.approx(
+        10.0 * x
+    )
+    # the inverse statement must be consistent with the forward one
+    assert diffusion_time_days(x, d) == pytest.approx(hours / 24.0, rel=1e-9)
+    assert diffusion_time_days(10.0, d) == pytest.approx(44.52, abs=0.05)
+    for bad in ((0.0, 1.0), (1.0, 0.0), (-1.0, 1.0)):
+        with pytest.raises(ValueError):
+            diffusion_time_days(*bad)
+    with pytest.raises(ValueError):
+        intraventricular_penetration_mm(0.0)
+    with pytest.raises(ValueError):
+        intraventricular_penetration_mm(1e-7, residence_hours=0.0)
+
+
+def test_124_the_depth_stays_millimetric_across_two_decades_of_diffusivity() -> None:
+    from canine_onc.escape.l6_site_resolution import (
+        DIFFUSION_COEFFICIENT_SWEEP_CM2_S,
+        PARENCHYMAL_DEPTH_SCALE_MM,
+        penetration_bracket_mm,
+        sweep_diffusion_coefficient,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    lo_d, hi_d = DIFFUSION_COEFFICIENT_SWEEP_CM2_S
+    assert hi_d / lo_d == pytest.approx(100.0)  # two decades
+    lo, hi = penetration_bracket_mm()
+    assert lo == pytest.approx(0.0657, abs=5e-4)
+    assert hi == pytest.approx(1.1436, abs=5e-4)
+    assert hi < PARENCHYMAL_DEPTH_SCALE_MM  # short even at the most generous corner
+    sw = sweep_diffusion_coefficient()
+    assert sw.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert sw.n_closed == 0
+    assert sw.contingent_on  # the ASSUMED parameter is named
+
+
+def test_124_every_subcompartment_carries_canine_evidence() -> None:
+    from canine_onc.escape.l6_site_resolution import (
+        L6_SUBCOMPARTMENTS,
+        SubCompartment,
+        l6_is_not_one_compartment,
+    )
+
+    assert len(L6_SUBCOMPARTMENTS) == 3
+    for sc in L6_SUBCOMPARTMENTS:
+        assert "PMID" in sc.canine_evidence or "report" in sc.canine_evidence
+    # a sub-compartment cannot be asserted without canine evidence
+    with pytest.raises(ValueError):
+        SubCompartment(
+            name="inferred",
+            canine_evidence="   ",
+            reached_intraventricularly=True,
+            reached_systemically=True,
+            characteristic_depth_mm=None,
+        )
+    with pytest.raises(ValueError):
+        SubCompartment(
+            name="  ",
+            canine_evidence="PMID 1",
+            reached_intraventricularly=True,
+            reached_systemically=True,
+            characteristic_depth_mm=None,
+        )
+    p = l6_is_not_one_compartment()
+    assert p["each_carries_canine_evidence"] is True
+    assert p["reached_by_neither"] == ()  # every sub-compartment has some route to it
+
+
+def test_124_the_binding_subcompartment_is_the_parenchymal_one() -> None:
+    from canine_onc.escape.l6_site_resolution import (
+        binding_subcompartment,
+        the_binding_subcompartment_is_the_one_already_refused,
+    )
+
+    b = binding_subcompartment()
+    assert "parenchymal" in b.name
+    assert b.reached_intraventricularly is False
+    assert b.reached_systemically is True
+    assert b.characteristic_depth_mm == 10.0
+
+    why = the_binding_subcompartment_is_the_one_already_refused()
+    assert why["binding_subcompartment"] == b.name
+    assert why["the_systemic_configuration_was_measured_in"] == ("report 122", "report 123")
+    assert "finite median" in why["report_122_found"]
+    assert "1.5-10.3x" in why["report_123_found"]
+
+
+def test_124_the_intraventricular_route_serves_two_and_misses_the_third() -> None:
+    from canine_onc.escape.l6_site_resolution import (
+        decide_intraventricular_arm,
+        the_route_named_in_report_123_is_now_exhausted,
+    )
+
+    r = the_route_named_in_report_123_is_now_exhausted()
+    assert r["what_it_does_serve"] == ("CSF-suspended", "leptomeningeal adherent")
+    assert "parenchymal" in r["what_it_cannot_serve"]
+    assert r["shortfall_fold_at_the_generous_end"] == pytest.approx(8.74, abs=0.02)
+    assert r["sweep_verdict"] == "ROBUSTLY_OPEN"
+    # no rate was invented for an abstract that does not report one
+    assert "no PMC full text" in r["no_rate_was_derivable"]
+
+    d = decide_intraventricular_arm()
+    assert d["status"] == "OPEN"
+    assert d["status_is_per_subcompartment"] is True
+    assert len(d["served"]) == 2
+    # dose is explicitly not what would close it
+    assert "not by concentration" in d["and_what_would_not"]
+    assert "convection" in d["what_would_close_it"]
+
+
+def test_124_the_intravascular_fraction_is_recorded_as_cutting_the_other_way() -> None:
+    from canine_onc.escape.l6_site_resolution import (
+        THE_INTRAVASCULAR_FRACTION_CUTS_THE_OTHER_WAY,
+        decide_intraventricular_arm,
+    )
+
+    note = THE_INTRAVASCULAR_FRACTION_CUTS_THE_OTHER_WAY
+    # a cell in a vessel lumen is not in a sanctuary, and the module must say so
+    assert "phi = 1 by location" in note
+    assert "EXTRAVASCULAR" in note
+    assert "flagged, not resolved" in note
+    assert decide_intraventricular_arm()["honest_complication"] == note
+
+
+def test_124_the_claim_is_derived_and_the_assumed_parameter_is_not_load_bearing() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_site_resolution import site_resolution_claim
+
+    c = site_resolution_claim()
+    assert c.provenance.grade is Grade.DERIVED
+    assert c.load_bearing is False
+    assert "negative_result" in c.tags
+    assert "36329600" in c.provenance.source
+    assert "37732143" in c.provenance.source
+    # the module must say the ASSUMED diffusivity cannot change the verdict
+    assert "square root" in c.provenance.note
+    # and must exclude the intravascular fraction from the binding claim
+    assert "intravascular fraction proper is NOT in a sanctuary" in c.provenance.note
+
+
+def test_124_nothing_is_promoted_and_the_programme_verdict_is_unchanged() -> None:
+    from canine_onc.escape.l6_site_resolution import the_site_resolution_does_not_close_l6
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.sweep_resolution_audit import audit_route_sweeps
+
+    note = the_site_resolution_does_not_close_l6()
+    assert note["l6_status_after_this_module"] == "PARTIAL"
+    assert note["routes_promoted"] == 0
+    assert note["routes_demoted"] == 0
+    assert note["programme_verdict"] == "NOT DURABLE"
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+    assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
