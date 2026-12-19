@@ -54,8 +54,11 @@ carrying the correction to report 070.
 from __future__ import annotations
 
 import ast
+import inspect
 import io
 import pathlib
+import sys
+import textwrap
 import tokenize
 from dataclasses import dataclass
 
@@ -65,7 +68,9 @@ from canine_onc.escape.lymphoma_closure_program import (
 )
 
 __all__ = [
+    "GUARD_CALL_DEPTH",
     "GUARD_TOKENS",
+    "ROUTES_APPLYING_THE_GUARD_ONLY_THROUGH_A_CALLEE",
     "ROUTES_EXPECTED_TO_APPLY_THE_GUARD",
     "RouteGuardUse",
     "guard_consistency_audit",
@@ -83,6 +88,14 @@ GUARD_TOKENS: tuple[str, ...] = ("MARGIN_GUARD", "_clears_with_margin")
 #: than the bare one, which partly answers report 070's criticism below instead of repeating it.
 ROUTES_EXPECTED_TO_APPLY_THE_GUARD: tuple[str, ...] = ("L4", "L5", "L7", "L8", "L10")
 
+#: Routes whose guard is applied by a helper rather than on a line of their own decision
+#: function. L4 is the only one, and it was the route whose classification flipped between
+#: CI's Python 3.10 and 3.12 jobs: on 3.12+ the detector mistook the MARGIN_GUARD text inside
+#: _decide_l4's f-strings for executable code and reached the right answer for the wrong
+#: reason, while 3.10 read that text as prose and reached the wrong answer. Both defects are
+#: fixed; this pin records that L4's guard is real but indirect.
+ROUTES_APPLYING_THE_GUARD_ONLY_THROUGH_A_CALLEE: tuple[str, ...] = ("L4",)
+
 
 @dataclass(frozen=True)
 class RouteGuardUse:
@@ -92,17 +105,185 @@ class RouteGuardUse:
     applies_guard: bool
     code_lines: tuple[tuple[int, str], ...]
     prose_mentions: int
+    transitive_via: tuple[tuple[str, str, int], ...] = ()
 
     def __post_init__(self) -> None:
-        if self.applies_guard != bool(self.code_lines):
+        if self.applies_guard != (bool(self.code_lines) or bool(self.transitive_via)):
             raise ValueError(
-                f"{self.route}: applies_guard must follow from the code lines found"
+                f"{self.route}: applies_guard must follow from the code found, directly or "
+                "through a named callee"
             )
+
+    @property
+    def applies_guard_only_through_a_callee(self) -> bool:
+        """The guard is applied, but not on any line of this route's own decision function."""
+        return bool(self.transitive_via) and not self.code_lines
 
     @property
     def discusses_but_does_not_apply(self) -> bool:
         """The trap report 070 fell into: prose about margins, no margin in the test."""
         return self.prose_mentions > 0 and not self.applies_guard
+
+
+#: Token types that carry string text. Python 3.12 (PEP 701) stopped emitting a single STRING
+#: token for an f-string and split it into FSTRING_START / FSTRING_MIDDLE / FSTRING_END, so a
+#: detector that looked only for STRING classified f-string prose as EXECUTABLE CODE on 3.12+
+#: and as prose on 3.10/3.11. That made this audit's answer depend on the interpreter: CI's
+#: 3.10 job and 3.12 job disagreed about L4. Named here so the fix cannot silently regress.
+_STRING_TOKEN_TYPES: tuple[int, ...] = tuple(
+    t
+    for t in (
+        tokenize.STRING,
+        getattr(tokenize, "FSTRING_START", None),
+        getattr(tokenize, "FSTRING_MIDDLE", None),
+        getattr(tokenize, "FSTRING_END", None),
+    )
+    if t is not None
+)
+
+
+def _string_lines(source: str) -> set[int]:
+    """Line numbers any part of a string literal occupies, on every supported interpreter."""
+    lines: set[int] = set()
+    for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+        if tok.type in _STRING_TOKEN_TYPES:
+            lines.update(range(tok.start[0], tok.end[0] + 1))
+    return lines
+
+
+#: How many calls deep the guard is followed FROM THE DECIDING EXPRESSION. L4's guard sits two
+#: calls from its decision function (_decide_l4 -> sweep_phagocytic_l4_closure -> l4_closes_at),
+#: so neither a line-local nor a one-level search finds it. Bounded, and the bound is reported.
+#:
+#: The search deliberately starts from the ``status=`` argument of the route's RouteDecision and
+#: follows only the calls that produce it. Searching the whole call graph instead answers "is a
+#: guard token reachable from here", which SATURATES -- at depth 4 it marks six of ten routes
+#: guarded, L6 included, contradicting the finding recorded in ``the_correction_to_report_070``.
+#: Reachability is not application; what decides the route is what must carry the guard.
+GUARD_CALL_DEPTH: int = 3
+
+
+def _guard_site_in_own_code(function: object) -> tuple[str, int] | None:
+    """Where a callee's own source applies a guard token outside a string literal."""
+    try:
+        source = textwrap.dedent(inspect.getsource(function))  # type: ignore[arg-type]
+        strings = _string_lines(source)
+    except (OSError, TypeError, SyntaxError, tokenize.TokenError, IndentationError):
+        return None
+    start = getattr(getattr(function, "__code__", None), "co_firstlineno", 1)
+    for offset, text in enumerate(source.split("\n"), start=1):
+        if offset not in strings and any(token in text for token in GUARD_TOKENS):
+            module = getattr(function, "__module__", "?").rsplit(".", 1)[-1]
+            return (module, start + offset - 1)
+    return None
+
+
+def _callees(function: object) -> tuple[object, ...]:
+    """Functions called by this one, resolved in its own module and kept inside the package."""
+    module_name = getattr(function, "__module__", "")
+    if not module_name.startswith("canine_onc.escape"):
+        return ()
+    namespace = vars(sys.modules[module_name])
+    try:
+        tree = ast.parse(textwrap.dedent(inspect.getsource(function)))  # type: ignore[arg-type]
+    except (OSError, TypeError, SyntaxError, IndentationError):
+        return ()
+    # Both called functions AND functions passed as values. The closure predicates in this
+    # package are handed to ``sweep(parameter, lo, hi, closes=...)`` as arguments rather than
+    # called in place, so a search that followed only call targets could never reach them --
+    # which is why L4's guard, applied inside l4_closes_at, stayed invisible.
+    names: list[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            func = node.func
+            name = func.id if isinstance(func, ast.Name) else getattr(func, "attr", None)
+            if name:
+                names.append(name)
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
+            names.append(node.id)
+    found: list[object] = []
+    for name in dict.fromkeys(names):
+        target = namespace.get(name)
+        if (
+            callable(target)
+            and getattr(target, "__module__", "").startswith("canine_onc.escape")
+            and target not in found
+        ):
+            found.append(target)
+    return tuple(found)
+
+
+def _guard_path(function: object, depth: int) -> tuple[tuple[str, str, int], ...] | None:
+    """Shortest call path from this function to a line that applies the guard, if any.
+
+    Breadth-first so the path reported is the shortest one, bounded by GUARD_CALL_DEPTH and
+    cycle-safe. The bound is a real limit: a guard reached by a longer chain is not seen, and
+    the audit says so rather than implying the search is exhaustive.
+    """
+    frontier: list[tuple[object, tuple[str, ...]]] = [(function, ())]
+    seen: set[int] = {id(function)}
+    for _ in range(max(0, depth)):
+        nxt: list[tuple[object, tuple[str, ...]]] = []
+        for current, names in frontier:
+            for callee in _callees(current):
+                if id(callee) in seen:
+                    continue
+                seen.add(id(callee))
+                label = getattr(callee, "__name__", "?")
+                site = _guard_site_in_own_code(callee)
+                if site is not None:
+                    return tuple(
+                        (step, "", 0) for step in names
+                    ) + ((label, site[0], site[1]),)
+                nxt.append((callee, (*names, label)))
+        if not nxt:
+            return None
+        frontier = nxt
+    return None
+
+
+def _calls_producing_the_status(node: ast.FunctionDef) -> tuple[str, ...]:
+    """Names of functions whose result reaches the route's ``status=`` argument.
+
+    Dataflow, not reachability: the guard must be carried by the quantity that DECIDES the
+    route, so the search starts at the status expression and walks back through local
+    assignments within the same function. One assignment hop, which is all these decision
+    functions use.
+    """
+    status_expr: ast.expr | None = None
+    for inner in ast.walk(node):
+        if isinstance(inner, ast.Call) and getattr(inner.func, "id", None) == "RouteDecision":
+            for keyword in inner.keywords:
+                if keyword.arg == "status":
+                    status_expr = keyword.value
+    if status_expr is None:
+        return ()
+
+    direct = {
+        sub.func.id
+        for sub in ast.walk(status_expr)
+        if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name)
+    }
+    referenced = {
+        sub.id for sub in ast.walk(status_expr) if isinstance(sub, ast.Name)
+    }
+    for stmt in node.body:
+        if not isinstance(stmt, ast.Assign) or not isinstance(stmt.value, ast.Call):
+            continue
+        bound = {
+            target.id
+            for target in stmt.targets
+            if isinstance(target, ast.Name)
+        } | {
+            element.id
+            for target in stmt.targets
+            if isinstance(target, ast.Tuple)
+            for element in target.elts
+            if isinstance(element, ast.Name)
+        }
+        if bound & referenced and isinstance(stmt.value.func, ast.Name):
+            direct.add(stmt.value.func.id)
+    return tuple(sorted(direct))
 
 
 def _source_path() -> pathlib.Path:
@@ -113,13 +294,12 @@ def _source_path() -> pathlib.Path:
 
 def route_guard_use() -> tuple[RouteGuardUse, ...]:
     """Parse the decision functions and report guard use in code, excluding strings."""
+    from canine_onc.escape import lymphoma_closure_program
+
     source = _source_path().read_text()
     lines = source.split("\n")
-
-    string_lines: set[int] = set()
-    for tok in tokenize.generate_tokens(io.StringIO(source).readline):
-        if tok.type == tokenize.STRING:
-            string_lines.update(range(tok.start[0], tok.end[0] + 1))
+    string_lines = _string_lines(source)
+    namespace = vars(lymphoma_closure_program)
 
     uses: list[RouteGuardUse] = []
     for node in ast.parse(source).body:
@@ -135,12 +315,29 @@ def route_guard_use() -> tuple[RouteGuardUse, ...]:
                 prose += 1
             else:
                 code_hits.append((n, text.strip()))
+        # A route can apply the guard through a helper instead of on its own lines. L4 does:
+        # status=_status_from_sweep(res), res = sweep_phagocytic_l4_closure(), and the guard is
+        # applied in l4_closes_at, the sweep's closure predicate -- TWO calls deep. Only the
+        # calls that produce the DECIDING value are followed; see GUARD_CALL_DEPTH.
+        transitive: list[tuple[str, str, int]] = []
+        for name in _calls_producing_the_status(node):
+            target = namespace.get(name)
+            if target is None or not callable(target):
+                continue
+            site = _guard_site_in_own_code(target)
+            if site is not None:
+                transitive.append((name, site[0], site[1]))
+                continue
+            path = _guard_path(target, GUARD_CALL_DEPTH - 1)
+            if path is not None:
+                transitive.append((name, path[-1][1], path[-1][2]))
         uses.append(
             RouteGuardUse(
                 route=node.name.replace("_decide_", "").upper(),
-                applies_guard=bool(code_hits),
+                applies_guard=bool(code_hits) or bool(transitive),
                 code_lines=tuple(code_hits),
                 prose_mentions=prose,
+                transitive_via=tuple(sorted(transitive)),
             )
         )
     return tuple(sorted(uses, key=lambda u: int(u.route[1:])))
@@ -227,6 +424,16 @@ def guard_consistency_audit() -> dict:
     return {
         "n_routes": len(uses),
         "routes_applying_the_guard": applying,
+        "routes_applying_the_guard_directly": tuple(
+            u.route for u in uses if u.code_lines
+        ),
+        "routes_applying_the_guard_only_through_a_callee": tuple(
+            u.route for u in uses if u.applies_guard_only_through_a_callee
+        ),
+        "guard_call_depth_searched": GUARD_CALL_DEPTH,
+        "how_each_transitive_route_reaches_the_guard": {
+            u.route: u.transitive_via for u in uses if u.transitive_via
+        },
         "routes_testing_against_the_bare_bar": omitting,
         "matches_the_pinned_expectation": applying == ROUTES_EXPECTED_TO_APPLY_THE_GUARD,
         "routes_that_discuss_the_guard_without_applying_it": trap,

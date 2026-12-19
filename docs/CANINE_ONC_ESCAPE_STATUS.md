@@ -4839,3 +4839,86 @@ Report 153's second blocker on the delivered arm is removed **conditionally**.
 `blockers_remaining_on_the_delivered_route: 1` — report 155's binary, unresolved question of whether
 a polyamine-modified anti-CD47 Fc fusion still binds canine CD47. Report 126's corollary
 `L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM` stands untouched.
+
+### Detector fix — the guard audit gave different answers on different interpreters
+
+Found by CI, not by a report: the `test (3.10)` job failed while `test (3.12)` passed on the same
+commit, with seven assertions disagreeing about whether **L4 applies the margin guard**.
+
+`guard_consistency.route_guard_use()` classifies a line as prose if it falls inside a string
+literal, by tokenising the source and collecting `tokenize.STRING` spans. **PEP 701 (Python 3.12)
+stopped emitting a single `STRING` token for an f-string and split it into
+`FSTRING_START` / `FSTRING_MIDDLE` / `FSTRING_END`.** The two `MARGIN_GUARD` mentions in
+`_decide_l4` are both f-string text, so on 3.12+ they were counted as **executable code** and on
+3.10/3.11 as prose. The audit's answer depended on the interpreter — and so, transitively, did
+`closed_routes_decided_without_the_guard`, a governance output.
+
+Both of the interpreters were wrong, for different reasons:
+
+- 3.12+ said L4 applies the guard, for the wrong reason — it was reading prose.
+- 3.10 said L4 does not apply the guard, which is also false: `_decide_l4` sets
+  `status=_status_from_sweep(res)` with `res = sweep_phagocytic_l4_closure()`, whose closure
+  predicate `l4_closes_at` applies `LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)` at
+  `l4_phagocytic_closure.py:175`. The detector was **line-local**, so a guard applied through a
+  helper was invisible.
+
+Three fixes, all pinned by tests:
+
+1. `_string_lines()` collects every string-bearing token type, with `getattr` fallbacks so the set
+   is correct on interpreters that predate PEP 701. Verified **byte-identical audit output on
+   Python 3.11 and 3.13**.
+2. The search follows the **deciding expression** — the `status=` argument of the route's
+   `RouteDecision` and the local assignments feeding it — to `GUARD_CALL_DEPTH = 3`, and resolves
+   functions **passed as arguments** as well as called, because closure predicates reach `sweep()`
+   as the `closes=` argument. L4 now resolves to its real guard site.
+3. It does **not** search the whole call graph. Doing so answers "is a guard token reachable from
+   here", which **saturates**: at depth 4 it marks six of ten routes guarded, **L6 included**, which
+   would have silently reversed the finding recorded in `the_correction_to_report_070()`.
+   Reachability is not application. A test pins L6 unguarded.
+
+Net effect on the ledger: **none.** `routes_applying_the_guard` is `("L4","L5","L7","L8","L10")` and
+`closed_routes_decided_without_the_guard` is `("L1","L2","L3","L9")` on both interpreters, which is
+what the tests already pinned. The defect was in the detector's reliability, not in its verdict —
+but it had been giving a version-dependent answer for the fifty-odd reports since report 071, and
+nothing in the suite could see it because every local run used one interpreter.
+
+New: `GUARD_CALL_DEPTH`, `ROUTES_APPLYING_THE_GUARD_ONLY_THROUGH_A_CALLEE`,
+`RouteGuardUse.transitive_via`, `RouteGuardUse.applies_guard_only_through_a_callee`,
+`guard_consistency_audit()["routes_applying_the_guard_directly"]`,
+`["routes_applying_the_guard_only_through_a_callee"]`, `["guard_call_depth_searched"]`,
+`["how_each_transitive_route_reaches_the_guard"]`.
+
+### Withdrawn claim — "the chemo arms matter without antigen re-expression"
+
+The second half of the same CI divergence, and a separate defect. `horizon_attenuation`
+claimed, in a docstring, a returned string and a test, that attenuating the five
+chemo-resistance-dependent arms changes the closing fraction when report 080's transition
+modifiers are off — "the two columns differ (0.1000 vs 0.1083 at 120 draws)" — and therefore that
+the chemo arms' irrelevance is *bought* by the modifiers rather than being a property of the arm
+table.
+
+`identical` was computed as **float equality between two Monte Carlo fractions**, so the test
+`assert not bare["identical"]` was pinning the last draw of one seed. Reseeded over 20 seeds at
+2000 draws, the paired difference is **−0.000250 ± 0.001058**, negative in 9 seeds and exactly
+zero in 4. **The sign is not consistent.** The quoted pair no longer reproduces on either
+interpreter the package is tested on (3.11 gives 0.1000/0.1000, 3.13 gives 0.1083/0.1167), because
+the comparison also moves with the linear-algebra backend version — numpy 2.4.6 / scipy 1.17.1
+versus 2.5.3 / 1.18.1 is enough to flip it.
+
+**The claim is withdrawn.** What replaces it:
+
+- `identical` now means *indistinguishable at this sweep's resolution*, which is one draw
+  (`resolution_one_draw`), with the raw comparison kept as `exactly_equal` and the signed gap as
+  `difference`.
+- `chemo_arm_irrelevance_across_seeds()` reports the paired, reseeded statistic:
+  `mean_paired_difference`, `stdev_paired_difference`, `n_seeds_exactly_zero`,
+  `n_seeds_negative`, `sign_is_consistent`, `indistinguishable_from_zero` and
+  `effect_bounded_below`.
+- The test now asserts indistinguishability and sign inconsistency, and that the withdrawn claim
+  is recorded in the module rather than deleted.
+
+**This does not establish the converse.** The mechanism argument — that in the antigen-negative
+state the antigen-independent chemo arms should deliver — may well be right. What is now on record
+is that this sweep cannot resolve a difference, which bounds any real effect below its resolution
+rather than setting it to zero. Separating the two would need a deterministic evaluation at the
+deciding state, not more draws.

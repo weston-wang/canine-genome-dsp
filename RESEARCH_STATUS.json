@@ -1172,6 +1172,24 @@
         "blockers_remaining_on_the_delivered_route": 1,
         "remaining_blocker": "whether a polyamine-modified anti-CD47 Fc fusion still binds canine CD47 (report 155's gap, binary and unresolved)",
         "falsified_by": "a canine haematocrit time-course under any CD47-blocking agent; a reticulocyte response in a lymphoma-bearing dog; loss of binding by a polyamine-modified anti-canine-CD47 construct"
+      },
+      {
+        "id": "CP-132",
+        "claim_level": "completed",
+        "report": "docs/CANINE_ONC_ESCAPE_STATUS.md (detector fix and withdrawn claim; no numbered report)",
+        "module": "canine_onc.escape.guard_consistency, canine_onc.escape.horizon_attenuation",
+        "disease": "lymphoma",
+        "route": "cross-cutting",
+        "statement": "Two reproducibility defects found by CI rather than by a report, after the 3.10 job failed while the 3.12 job passed on the same commit. (1) The guard-consistency detector classified prose by collecting tokenize.STRING spans only; PEP 701 (Python 3.12) split f-strings into FSTRING_* tokens, so the two MARGIN_GUARD mentions inside _decide_l4's f-strings counted as executable code on 3.12+ and as prose on 3.10/3.11, making a governance output interpreter-dependent since report 071. Both interpreters were wrong: L4 does apply the guard, but through sweep_phagocytic_l4_closure -> l4_closes_at (l4_phagocytic_closure.py:175), two calls away and via a predicate passed as an argument, which a line-local detector cannot see. Fixed by collecting every string-bearing token type and by following the deciding expression (the status= argument and the local assignments feeding it) to GUARD_CALL_DEPTH = 3, resolving functions passed as values. Deliberately NOT a whole-call-graph search, which saturates: at depth 4 it marks six of ten routes guarded, L6 included, reversing the finding in the_correction_to_report_070. Audit output is now byte-identical on Python 3.11 and 3.13, and the verdict is unchanged: applying ('L4','L5','L7','L8','L10'), bare ('L1','L2','L3','L9'). (2) chemo_arms_are_irrelevant_to_the_verdict computed 'identical' as float equality between two Monte Carlo fractions, and a test pinned it, so the claim that the chemo arms matter without report 080's modifiers rested on one draw of one seed. Reseeded over 20 seeds at 2000 draws the paired difference is -0.000250 +/- 0.001058, negative in 9 and exactly zero in 4, and the quoted pair (0.1000 vs 0.1083) reproduces on neither interpreter, partly because closing fractions move with the scipy/numpy version. That claim is WITHDRAWN.",
+        "corrects": [
+          "CP-071"
+        ],
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "rate_assigned": null,
+        "net_effect_on_the_ledger": "none; both verdicts are unchanged. The defects were in the detectors' reliability, not in their conclusions, and neither was visible to a local run on a single interpreter.",
+        "what_is_not_established": "that the chemo arms are mechanistically irrelevant in the antigen-negative state. The sweep cannot resolve a difference, which bounds any real effect below its resolution rather than setting it to zero; separating the two needs a deterministic evaluation at the deciding state, not more draws.",
+        "falsified_by": "a guard applied beyond GUARD_CALL_DEPTH or by arithmetic naming neither guard token would still be missed; a deterministic evaluation showing a chemo-arm effect above the sweep's resolution would reinstate the withdrawn claim"
       }
     ],
     "proposed": [

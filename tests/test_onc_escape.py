@@ -7360,8 +7360,26 @@ def test_guard_audit_excludes_prose_from_code() -> None:
 def test_guard_use_invariant_is_enforced() -> None:
     from canine_onc.escape.guard_consistency import RouteGuardUse
 
-    with pytest.raises(ValueError, match="must follow from the code lines"):
+    # The invariant now admits a guard applied through a named callee, so a claim of
+    # application with NEITHER direct lines nor a transitive path is still refused.
+    with pytest.raises(ValueError, match="must follow from the code found"):
         RouteGuardUse(route="L1", applies_guard=True, code_lines=(), prose_mentions=0)
+    with pytest.raises(ValueError, match="must follow from the code found"):
+        RouteGuardUse(
+            route="L1",
+            applies_guard=False,
+            code_lines=(),
+            prose_mentions=0,
+            transitive_via=(("helper", "some_module", 1),),
+        )
+    # And a transitive path alone is sufficient, as it is for L4.
+    assert RouteGuardUse(
+        route="L4",
+        applies_guard=True,
+        code_lines=(),
+        prose_mentions=2,
+        transitive_via=(("sweep_phagocytic_l4_closure", "l4_phagocytic_closure", 175),),
+    ).applies_guard_only_through_a_callee is True
 
 
 def test_closed_cells_are_split_between_the_bare_and_the_guarded_bar() -> None:
@@ -8850,8 +8868,14 @@ def test_the_chemo_arms_do_not_decide_the_verdict() -> None:
     assert "rabacfosadine" not in c["carrier_arms"]
 
 
-def test_the_chemo_arms_do_matter_without_antigen_reexpression() -> None:
-    """The irrelevance is bought by the modifiers; it is not a property of the arm table."""
+def test_the_chemo_arms_matter_claim_is_withdrawn_as_sampling_noise() -> None:
+    """WITHDRAWN: this test used to assert that the chemo arms matter without the modifiers.
+
+    It asserted ``not bare["identical"]`` where ``identical`` was float equality between two
+    Monte Carlo fractions, so it was pinning the last draw of one seed. Reseeded, the paired
+    difference has no consistent sign. The honest statement is that the sweep cannot resolve a
+    difference, which bounds any real effect rather than denying it.
+    """
     from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
     from canine_onc.escape.horizon_attenuation import chemo_arms_are_irrelevant_to_the_verdict
     from canine_onc.escape.reversible_antigen_loss import ModifierConfiguration
@@ -8860,7 +8884,36 @@ def test_the_chemo_arms_do_matter_without_antigen_reexpression() -> None:
         EXTENDED_ARM_TABLE, configuration=ModifierConfiguration(), draws=120
     )
     assert not bare["modifiers_active"]
-    assert not bare["identical"]
+    # Indistinguishable at this sweep's resolution, which is one draw.
+    assert bare["identical"] is True
+    assert abs(bare["difference"]) <= bare["resolution_one_draw"]
+    assert bare["resolution_one_draw"] == pytest.approx(1.0 / 120)
+    # The withdrawn claim is recorded in the module, not deleted.
+    assert "NOT DEMONSTRATED" in bare["only_with_the_modifiers"]
+
+
+def test_chemo_arm_irrelevance_is_indistinguishable_across_seeds() -> None:
+    """The negative result that replaced the single-seed claim."""
+    from canine_onc.escape.combination_closure_search import EXTENDED_ARM_TABLE
+    from canine_onc.escape.horizon_attenuation import chemo_arm_irrelevance_across_seeds
+    from canine_onc.escape.reversible_antigen_loss import ModifierConfiguration
+
+    across = chemo_arm_irrelevance_across_seeds(
+        EXTENDED_ARM_TABLE,
+        configuration=ModifierConfiguration(),
+        draws=200,
+        seeds=tuple(range(21, 29)),
+    )
+    assert across["n_seeds"] == 8
+    assert across["indistinguishable_from_zero"] is True
+    # The environment-independent invariant. Sign consistency is deliberately NOT pinned: when
+    # every paired difference is exactly zero the sign is trivially consistent, and whether
+    # that happens moves with the scipy/numpy version -- pinning it would repeat the defect
+    # this test exists to correct.
+    assert across["effect_is_unresolvable"] is True
+    assert across["effect_bounded_below"] > 0.0
+    assert across["n_seeds_exactly_zero"] + across["n_seeds_negative"] <= across["n_seeds"]
+    assert "mechanistically irrelevant" in across["what_this_does_not_show"]
 
 
 def test_the_delivery_window_is_necessary_not_sufficient() -> None:
@@ -21000,3 +21053,60 @@ def test_report_156_assigns_no_rate_and_does_not_move_the_route() -> None:
     assert claim.provenance.grade is Grade.DERIVED
     assert len(claim.provenance.stipulated_inputs) >= 5
     assert len(escape.what_the_simulation_does_not_show()) >= 5
+
+
+def test_guard_detector_is_interpreter_independent() -> None:
+    """PEP 701 split f-strings into FSTRING_* tokens, so STRING alone misses their lines.
+
+    This is why CI's Python 3.10 and 3.12 jobs disagreed about whether L4 applies the guard:
+    on 3.12+ the MARGIN_GUARD text inside _decide_l4's f-strings was read as executable code.
+    """
+    import io
+    import tokenize
+
+    from canine_onc.escape import guard_consistency as gc
+
+    source = pathlib.Path(gc._source_path()).read_text()
+    string_only = set()
+    for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+        if tok.type == tokenize.STRING:
+            string_only.update(range(tok.start[0], tok.end[0] + 1))
+    fixed = gc._string_lines(source)
+    # Every line the narrow rule caught is still caught, and f-string lines are added.
+    assert string_only <= fixed
+    if hasattr(tokenize, "FSTRING_START"):
+        assert len(fixed) > len(string_only)
+        assert tokenize.FSTRING_START in gc._STRING_TOKEN_TYPES
+    # The two lines in _decide_l4 that carry the guard token are f-string TEXT, not code.
+    for guard_prose_line in (592, 802):
+        assert guard_prose_line in fixed
+
+
+def test_guard_detector_follows_the_deciding_expression_only() -> None:
+    """L4's guard is two calls deep and reached through a predicate passed as an argument."""
+    uses = {u.route: u for u in escape.route_guard_use()}
+    l4 = uses["L4"]
+    assert l4.applies_guard is True
+    assert l4.applies_guard_only_through_a_callee is True
+    assert l4.code_lines == ()  # no guard token on any executable line of _decide_l4
+    assert l4.prose_mentions == 2  # both hits are f-string text
+    callee, module, _line = l4.transitive_via[0]
+    assert callee == "sweep_phagocytic_l4_closure"
+    assert module == "l4_phagocytic_closure"
+    assert escape.ROUTES_APPLYING_THE_GUARD_ONLY_THROUGH_A_CALLEE == ("L4",)
+
+
+def test_guard_detector_does_not_saturate() -> None:
+    """Reachability is not application: L6 must stay unguarded, per report 070's correction.
+
+    Searching the whole call graph instead of the deciding expression marks six of ten routes
+    guarded, L6 included, which would silently reverse a recorded governance finding.
+    """
+    audit = escape.guard_consistency_audit()
+    assert audit["matches_the_pinned_expectation"] is True
+    assert audit["routes_applying_the_guard"] == escape.ROUTES_EXPECTED_TO_APPLY_THE_GUARD
+    assert escape.the_correction_to_report_070()["l6_applies_guard"] is False
+    assert "L6" not in audit["routes_applying_the_guard"]
+    assert audit["guard_call_depth_searched"] == escape.GUARD_CALL_DEPTH
+    # The bound is a real limit, so it must be small enough to be meaningful.
+    assert 1 <= escape.GUARD_CALL_DEPTH <= 4

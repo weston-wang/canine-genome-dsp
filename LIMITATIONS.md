@@ -4121,3 +4121,32 @@ the bug survived fifteen reports of defect-class auditing.
 - **Report 155's closing prediction is withdrawn by this report** (CP-130 → CP-131). The error was
   not in a model: the occupancy that refutes it was already computed by report 153's
   `sink_occupancy_at_target`, and report 155 did not read it.
+
+## Guard-consistency detector — what it still cannot see
+
+- **The call-graph search is bounded at `GUARD_CALL_DEPTH = 3` and starts from the deciding
+  expression.** A guard applied further away, or reached other than through the `status=` argument
+  and the local assignments feeding it, is not detected. The bound is reported in the audit output
+  rather than implied away.
+- **It is syntactic, not semantic.** It finds the token `MARGIN_GUARD` or `_clears_with_margin` on
+  an executable line. A guard applied by arithmetic that never names either token would be missed,
+  and a line that names one without applying it would be counted.
+- **One assignment hop.** Dataflow into `status=` is followed through direct local assignments
+  only; a value passed through two intermediate locals is not traced.
+- **It was interpreter-dependent until this fix** (PEP 701 f-string tokenisation), and the suite
+  could not detect that because local runs use a single interpreter. Agreement is now verified on
+  Python 3.11 and 3.13, but that is two points, not a guarantee across all supported versions.
+
+## Monte Carlo comparisons in `horizon_attenuation`
+
+- **Two sampled fractions must never be compared with `==`.** `chemo_arms_are_irrelevant_to_the_verdict`
+  did exactly that, and a test pinned the result, so a governance claim rested on one draw of one
+  seed. `identical` now means indistinguishable at one draw's resolution; `exactly_equal` keeps the
+  raw comparison for inspection only.
+- **Closing fractions move with the linear-algebra backend.** The propagation step uses
+  `scipy.linalg.expm`, and numpy 2.4.6 / scipy 1.17.1 versus 2.5.3 / 1.18.1 is enough to shift
+  borderline draws. No closing fraction should be quoted to more precision than the sweep's
+  resolution, and none should be compared for equality across environments.
+- **Indistinguishable is not zero.** `chemo_arm_irrelevance_across_seeds` bounds the chemo-arm
+  effect below the sweep's resolution. It does not show the arms are mechanistically irrelevant in
+  the antigen-negative state, and the module says so.

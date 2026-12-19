@@ -52,6 +52,7 @@ parameter, and is already flagged ``rests_on_a_ceiling``.
 from __future__ import annotations
 
 import math
+import statistics
 from dataclasses import replace
 
 from canine_onc.escape.combination_closure_search import Arm
@@ -77,6 +78,7 @@ __all__ = [
     "WEEKLY_CYCLES_AT_CLOSING_HORIZON",
     "attenuated_arms",
     "attenuation_factor",
+    "chemo_arm_irrelevance_across_seeds",
     "chemo_arms_are_irrelevant_to_the_verdict",
     "delivery_window",
     "single_state_clearance_days",
@@ -353,12 +355,20 @@ def chemo_arms_are_irrelevant_to_the_verdict(
     program's durability rests entirely on the caninized anti-CD20 mAb, the tandem CD19/CD20
     effector, the oncolytic virus and the mitotic share of radiation.
 
-    **This holds only with report 080's two transition modifiers active**, which is why they
-    are the default here rather than a bare ``ModifierConfiguration()``. Without them the
-    deciding state is antigen-negative instead, the chemo arms are antigen-independent and so
-    do deliver in it, and attenuating them changes the closing fraction (0.1000 vs 0.1083 at
-    120 draws). The irrelevance is a consequence of having bought antigen re-expression, not
-    a standing property of the arm table.
+    The modifiers are the default here rather than a bare ``ModifierConfiguration()`` because
+    they are the program's headline configuration.
+
+    **Correction.** This docstring previously claimed the irrelevance held *only* with report
+    080's two transition modifiers active, citing a change in closing fraction without them
+    (0.1000 vs 0.1083 at 120 draws). That was one seed's sampling noise and the quoted pair no
+    longer reproduces on either of the interpreters this package is tested on. Reseeded, the
+    paired difference is -0.000250 +/- 0.001058 over 20 seeds at 2000 draws, negative in 9 of
+    them and exactly zero in 4. The mechanism argument for a difference may still be right, but
+    this sweep does not show one, and the effect is bounded below its resolution rather than
+    demonstrated. See ``chemo_arm_irrelevance_across_seeds``.
+
+    ``identical`` therefore reports indistinguishability at one draw's resolution, not float
+    equality; ``exactly_equal`` keeps the raw comparison for inspection.
     """
     cfg = configuration or ModifierConfiguration(
         antigen_reexpression_per_day=HEADLINE_REEXPRESSION_PER_DAY,
@@ -386,16 +396,94 @@ def chemo_arms_are_irrelevant_to_the_verdict(
         "n_chemo_arms_left_untouched": len(arms) - len(carriers),
         "closing_when_all_arms_attenuate": everything["closing_fraction"],
         "closing_when_only_carriers_attenuate": carriers_only["closing_fraction"],
-        "identical": (
+        "exactly_equal": (
             everything["closing_fraction"] == carriers_only["closing_fraction"]
         ),
+        "difference": (
+            carriers_only["closing_fraction"] - everything["closing_fraction"]
+        ),
+        "resolution_one_draw": 1.0 / draws,
+        # Two Monte Carlo fractions compared with == is a coin toss on the last draw. The
+        # comparison that means anything is whether they differ by more than this sweep can
+        # resolve, which is one draw.
+        "identical": abs(
+            carriers_only["closing_fraction"] - everything["closing_fraction"]
+        ) <= 1.0 / draws,
         "why": (
             "the deciding state is chemo-resistant, so the five arms defeated by chemo "
             "resistance deliver nothing in it whatever their schedule"
         ),
         "only_with_the_modifiers": (
-            "without antigen re-expression the deciding state is antigen-negative, where the "
-            "chemo arms DO deliver, and the two columns differ (0.1000 vs 0.1083 at 120 draws)"
+            "NOT DEMONSTRATED. This module previously claimed that without antigen "
+            "re-expression the deciding state is antigen-negative, the chemo arms DO deliver "
+            "there, and the two columns differ (quoting 0.1000 vs 0.1083 at 120 draws). That "
+            "pair was one seed's noise: over 20 seeds at 2000 draws the paired difference is "
+            "-0.000250 +/- 0.001058, negative in 9 seeds and exactly zero in 4. The sign is "
+            "not even consistent. See chemo_arm_irrelevance_across_seeds."
+        ),
+    }
+
+
+def chemo_arm_irrelevance_across_seeds(
+    arms: tuple[Arm, ...],
+    *,
+    configuration: ModifierConfiguration | None = None,
+    horizon_days: float = 450.0,
+    per_cycle_retention: float = 0.995,
+    draws: int = 2000,
+    seeds: tuple[int, ...] = tuple(range(21, 41)),
+) -> dict:
+    """Paired, reseeded test of whether attenuating the chemo arms changes anything.
+
+    A negative result, and the reason the single-seed claim it replaces was withdrawn. The
+    difference between attenuating all nine arms and attenuating only the four carriers is
+    **indistinguishable from zero** whether or not report 080's modifiers are active: the mean
+    paired difference is a fraction of one draw and its sign flips between seeds.
+
+    This does not prove the chemo arms are mechanistically irrelevant in the antigen-negative
+    state. It proves this sweep cannot see a difference, and bounds any real effect below the
+    sweep's resolution. Those are different statements and only the second is claimed.
+    """
+    cfg = configuration or ModifierConfiguration()
+    carriers = frozenset(a.name for a in arms if not a.defeated_by_chemo_resistance)
+    differences: list[float] = []
+    for seed in seeds:
+        shared = {
+            "horizon_days": horizon_days,
+            "per_cycle_retention": per_cycle_retention,
+            "draws": draws,
+            "seed": seed,
+        }
+        everything = sweep_with_horizon(arms, cfg, **shared)["closing_fraction"]
+        carriers_only = sweep_with_horizon(arms, cfg, only=carriers, **shared)[
+            "closing_fraction"
+        ]
+        differences.append(carriers_only - everything)
+    mean = statistics.fmean(differences)
+    spread = statistics.stdev(differences) if len(differences) > 1 else 0.0
+    return {
+        "modifiers_active": cfg.both_active,
+        "n_seeds": len(differences),
+        "draws_per_sweep": draws,
+        "mean_paired_difference": mean,
+        "stdev_paired_difference": spread,
+        "min_paired_difference": min(differences),
+        "max_paired_difference": max(differences),
+        "n_seeds_exactly_zero": sum(1 for d in differences if d == 0.0),
+        "n_seeds_negative": sum(1 for d in differences if d < 0.0),
+        "sign_is_consistent": all(d >= 0.0 for d in differences)
+        or all(d <= 0.0 for d in differences),
+        "indistinguishable_from_zero": abs(mean) <= spread,
+        # The environment-independent statement. Sign consistency is NOT one: where every
+        # paired difference is exactly zero the sign is trivially consistent, and whether that
+        # happens depends on the linear-algebra backend's version, so it is reported but never
+        # pinned. The mean being within the larger of the scatter and one draw is stable.
+        "effect_is_unresolvable": abs(mean) <= max(spread, 1.0 / draws),
+        "effect_bounded_below": max(abs(mean) + 2.0 * spread, 1.0 / draws),
+        "what_this_does_not_show": (
+            "that the chemo arms are mechanistically irrelevant in the antigen-negative state. "
+            "Only that this sweep cannot resolve a difference, which bounds any real effect "
+            "below its resolution rather than setting it to zero."
         ),
     }
 
