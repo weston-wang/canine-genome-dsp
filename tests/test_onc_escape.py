@@ -23519,3 +23519,170 @@ def test_report_176_decision_does_not_move_the_route():
     assert len(claim.provenance.stipulated_inputs) == 2
     assert "L6" in claim.tags
     assert "negative-result" in claim.tags
+
+
+# --------------------------------------------------------------------------
+# Report 177: resolving report 176's refusal to the binding interface
+# --------------------------------------------------------------------------
+
+
+def test_report_177_interface_positions_are_consistent_with_the_structures():
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    assert len(m.CD47_SIRPA_PDB_FORMS) == 3
+    assert {pdb for pdb, _r, _n in m.CD47_SIRPA_PDB_FORMS} == {"2JJS", "2JJT", "4CMM"}
+    assert all(res < 2.5 for _p, res, _n in m.CD47_SIRPA_PDB_FORMS)
+    assert len(m.CD47_SIRPA_INTERFACE_POSITIONS["CD47"]) == 21
+    assert len(m.CD47_SIRPA_INTERFACE_POSITIONS["SIRPA"]) == 22
+    # every salt-bridge partner must be an interface residue on its own side
+    for s_pos, c_pos in m.SALT_BRIDGES:
+        assert s_pos in m.CD47_SIRPA_INTERFACE_POSITIONS["SIRPA"], s_pos
+        assert c_pos in m.CD47_SIRPA_INTERFACE_POSITIONS["CD47"], c_pos
+    # the crystal fragment must sit at the declared offset in the human protein
+    brake = importlib.import_module("canine_onc.escape.l6_brake_axis_conservation")
+    human = brake.brake_axis_sequence("P78324")
+    off = m.SIRPA_CHAIN_TO_UNIPROT_OFFSET
+    matches = sum(
+        1
+        for i, aa in enumerate(m.SIRPA_CRYSTAL_IGV_FRAGMENT)
+        if off + i < len(human) and human[off + i] == aa
+    )
+    assert matches / len(m.SIRPA_CRYSTAL_IGV_FRAGMENT) > 0.7
+
+
+def test_report_177_interface_conservation_agrees_across_annotations():
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    cons = m.interface_conservation()
+    for side in ("CD47", "SIRPA"):
+        assert cons[side]["all_annotations_agree"] is True
+        rows = cons[side]["per_annotation"]
+        assert len({r["interface_identical"] for r in rows}) == 1
+    assert cons["CD47"]["per_annotation"][0]["interface_identical"] == 16
+    assert cons["SIRPA"]["per_annotation"][0]["interface_identical"] == 14
+
+
+def test_report_177_report_176s_domain_proxy_erred_in_both_directions():
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    found = m.report_176_used_the_wrong_statistic()
+    # CD47: interface better conserved than its domain; SIRPa: worse
+    assert found["cd47_interface_fraction"] > found["cd47_domain_fraction"]
+    assert found["sirpa_interface_fraction"] < found["sirpa_domain_fraction"]
+    assert found["the_proxy_erred_in_both_directions"] is True
+    # and the errors relocate rather than cancel: the divergent side flips
+    assert found["domain_figures_said_cd47_was_the_divergent_side"] is True
+    assert found["the_interface_says_sirpa_is"] is True
+    # correcting the statistic does not undo the refusal
+    assert found["report_176_refusal_still_stands"] is True
+
+
+def test_report_177_human_allotype_variation_is_the_calibration():
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    allo = m.human_allotype_variation_at_the_interface()
+    assert allo["interface_positions_examined"] == 22
+    # humans themselves differ at the CD47-binding face
+    assert allo["positions_where_human_alleles_differ"] == (96, 100)
+    assert 0.0 < allo["human_allelic_divergence_at_the_interface"] < 0.2
+    # and dog matches the crystal allele rather than the reference at one of them
+    assert allo["positions_where_dog_matches_the_crystal_allele_only"] == (96,)
+    # canine divergence is larger than the intra-human figure, and both are reported
+    assert (
+        allo["dog_differs_from_both_fraction"]
+        > allo["human_allelic_divergence_at_the_interface"]
+    )
+
+
+def test_report_177_salt_bridges_are_scored_on_both_sides():
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    survival = m.salt_bridge_survival()
+    assert survival["n_bridges"] == 8
+    assert survival["n_preserved"] == 6
+    assert survival["n_lost"] == 1
+    assert survival["n_ambiguous"] == 1
+    assert survival["n_preserved"] + survival["n_lost"] + survival["n_ambiguous"] == 8
+    # the one clear loss is symmetric: both partners substituted
+    assert survival["every_loss_is_symmetric"] is True
+    assert survival["symmetric_losses"] == ((84, "E", "G", 24, "K", "I"),)
+    # the homopolymer-contraction bridge is never scored as lost
+    ambiguous = [v for v in survival["verdicts"] if v.verdict == "AMBIGUOUS"]
+    assert len(ambiguous) == 1
+    assert ambiguous[0].sirpa_position == 130
+    assert ambiguous[0].cd47_canine == "K"
+    with pytest.raises(ValueError, match="PRESERVED, LOST or AMBIGUOUS"):
+        m.SaltBridgeVerdict(
+            sirpa_position=1,
+            cd47_position=1,
+            sirpa_human="E",
+            sirpa_canine="E",
+            cd47_human="K",
+            cd47_canine="K",
+            verdict="MAYBE",
+        )
+
+
+def test_report_177_affinity_and_occupancy_model_behaves():
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    # losing nothing costs nothing
+    assert math.isclose(m.affinity_shift_from_lost_bridges(0.0, 1.0), 1.0, rel_tol=1e-12)
+    # losing more, or paying more per bridge, always raises Kd
+    assert m.affinity_shift_from_lost_bridges(2.0, 1.0) > m.affinity_shift_from_lost_bridges(1.0, 1.0)
+    assert m.affinity_shift_from_lost_bridges(1.0, 2.0) > m.affinity_shift_from_lost_bridges(1.0, 0.5)
+    # no Kd change leaves the brake unchanged at any occupancy
+    for occupancy in (0.1, 0.5, 0.95):
+        assert math.isclose(m.brake_magnitude_shift(1.0, occupancy), 1.0, rel_tol=1e-12)
+    # near saturation the brake is insensitive; far below it tracks 1 / kd_ratio
+    assert m.brake_magnitude_shift(10.0, 0.95) > m.brake_magnitude_shift(10.0, 0.10)
+    assert m.brake_magnitude_shift(10.0, 0.001) == pytest.approx(0.1, rel=0.02)
+    with pytest.raises(ValueError, match="strictly in"):
+        m.brake_magnitude_shift(2.0, 1.0)
+    with pytest.raises(ValueError, match="strictly in"):
+        m.brake_magnitude_shift(2.0, 0.0)
+
+
+def test_report_177_the_model_reports_its_own_one_directionality():
+    """The model prices losses only, so its direction is partly structural."""
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    one_way = m.the_model_can_only_move_one_way()
+    assert one_way["interface_residues_total"] == 43
+    assert one_way["residues_making_a_salt_bridge"] == 12
+    assert one_way["residues_the_model_cannot_see"] == 31
+    assert one_way["model_has_an_affinity_gain_term"] is False
+    assert one_way["every_draw_predicts_a_weaker_brake"] is True
+    assert one_way["the_direction_is_partly_structural"] is True
+    assert one_way["arm_pessimistic_corner_is_outside_the_model"] is True
+
+
+def test_report_177_the_consequence_is_not_bounded_by_report_176s_band():
+    """The Monte Carlo refused the comfortable answer, and the module says so."""
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    mc = m.interface_resolution_monte_carlo()
+    assert mc["n_samples"] == 4000
+    assert mc["n_lost_certain"] == 1
+    assert mc["n_ambiguous_sampled"] == 1
+    assert mc["brake_fold_p05"] < mc["brake_fold_median"] < mc["brake_fold_p95"]
+    assert mc["predicted_direction_is_weaker"] is True
+    # most draws fall OUTSIDE the band over which the requirement is insensitive
+    assert mc["fraction_inside_report_176_band"] < 0.5
+    check = m.report_150_check_on_the_interface_model()
+    assert check["the_model_can_refuse"] is True
+    assert check["the_model_measures_the_choice_of_range"] is False
+    assert m.interface_resolution_monte_carlo(seed=0) == mc
+
+
+def test_report_177_decision_does_not_move_the_route():
+    m = importlib.import_module("canine_onc.escape.l6_interface_resolution")
+    decision = m.decide_interface_resolution()
+    assert decision["report_176_statistic_corrected"] is True
+    assert decision["salt_bridges_preserved"] == 6
+    assert decision["consequence_is_bounded_by_report_176s_band"] is False
+    assert decision["canine_brake_magnitude_established"] is False
+    assert decision["transfer_now_licensed"] is False
+    assert decision["arm_closes"] is False
+    assert decision["route_moved"] is False
+    # the verdict must not claim the consequence is bounded
+    assert "does NOT bound the consequence" in decision["verdict"]
+    limits = m.what_the_interface_does_not_settle()
+    assert len(limits) == 6
+    assert all(isinstance(x, str) and x.strip() for x in limits)
+    claim = m.interface_resolution_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert "L6" in claim.tags

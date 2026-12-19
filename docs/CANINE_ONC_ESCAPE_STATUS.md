@@ -5588,3 +5588,33 @@ Reported by `report_150_check_on_the_stipulated_band()`, not left to prose.
 
 **Route effect: none.** `decide_brake_axis_conservation()` returns
 `arm_closes: False`, `route_moved: False`. L6 stays PARTIAL.
+
+## Report 177 — `l6_interface_resolution` (CP-153)
+
+Corrects CP-152's statistic. Interface residues and salt bridges computed from
+three crystal forms of the human CD47–SIRPα complex (`2JJS` 1.85 Å, `2JJT` 2.3 Å,
+`4CMM` 1.92 Å) at 4.5 Å / 4.0 Å, reusing `l6_brake_axis_conservation`'s vendored
+sequences and banded aligner.
+
+**Interface vs domain.** CD47 76.2 % vs 64.2 %; SIRPα 63.6 % vs 79.2 %. The
+domain proxy erred in both directions and relocates the divergent partner from
+CD47 to SIRPα. Both figures agree across every canine annotation.
+
+**Human calibration.** SIRPα's binding face is polymorphic: the crystal allele
+differs from the reference at 2/22 interface positions, and dog matches the
+crystal allele at position 96. Dog differs from both human alleles at 7/22.
+
+**Salt bridges.** 8 total — 6 preserved, 1 lost symmetrically (SIRPα E84→G with
+CD47 K24→I), 1 AMBIGUOUS (Asp-Asp → Asp contraction, sampled both ways).
+
+**Predicted shift, and what it refuses.** Brake fold p05 0.005 / median 0.144 /
+p95 0.639; only 11.5 % of draws fall inside report 176's ±2× band, so
+`the_model_can_refuse` is true and the consequence is **not** bounded. A verdict
+written before the model ran was contradicted and rewritten.
+
+**Self-reported model defect.** `the_model_can_only_move_one_way()` — losses are
+priced, gains are not, and 31 of 43 interface residues are invisible to the
+model; the predicted direction is partly structural, and the bias favours the arm.
+
+**Route effect: none.** `transfer_now_licensed: False`, `arm_closes: False`,
+`route_moved: False`. L6 stays PARTIAL.

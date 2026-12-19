@@ -4720,3 +4720,39 @@ Corrects report 166's placeholder. Limits:
   and the census is back to 21 / 13 / 7 / 1.
 - **Still missing, and unchanged by this report:** a canine `Kp,uu` for a potent
   SHP2 inhibitor, and a canine measurement of the synaptic brake.
+
+## Report 177 — the interface, not the domain (L6)
+
+- **Report 176 used the wrong statistic, and I should have caught it there.** It
+  refused the brake-magnitude transfer on whole-domain identity. Computed at the
+  interface, the proxy erred **in both directions**: CD47's interface is better
+  conserved than its domain (76.2 % vs 64.2 %), SIRPα's is worse (63.6 % vs
+  79.2 %). The errors relocate rather than cancel — the divergent partner is
+  SIRPα, not CD47, the opposite of report 176's reading. The refusal stands;
+  only its attribution changes.
+- **A pre-written verdict was contradicted by its own model.** I expected the
+  predicted brake shift to sit inside the ±2× band over which the engagement
+  requirement is insensitive. Only **11.5 %** of draws do, so the consequence of
+  the refused transfer is **not** bounded. The verdict was rewritten to match the
+  computation.
+- **This report's affinity model can only move one way.** It prices lost salt
+  bridges and nothing else; **31 of 43 interface residues make no salt bridge** and
+  are invisible to it, and it has no affinity-gain term. Every draw therefore
+  predicts a weaker canine brake, so the predicted *direction* is partly an
+  artefact of what was modelled.
+- **The bias runs toward the arm, not away from it.** A weaker canine brake needs
+  less relief, so charging the symmetric salt-bridge loss full price is the
+  arm-**favourable** choice. The arm-pessimistic reading (fold = 1) lies outside
+  the model's entire range.
+- **One salt bridge cannot be scored.** Human SIRPα carries a tandem Asp-Asp that
+  dog contracts to a single Asp; gap placement inside a homopolymer run is
+  arbitrary, so the aspartate is present at an undetermined index. Scored
+  AMBIGUOUS and sampled both ways; never counted as lost.
+- **Two numbering traps were caught, not assumed away.** A strict global alignment
+  scattered the SIRPα IgV fragment's C-terminal residues (chain 93→147, 96→186,
+  100→238); and a single-residue indel sits just past the interface. The first
+  pass at the SIRPα interface substitutions contained those artefacts.
+- **Humans vary at this face too.** The crystal allele differs from the UniProt
+  reference at 2 of 22 interface positions, and dog matches the crystal allele at
+  one of them. The canine figure must be read against ~9 % intra-human variation,
+  not against zero.

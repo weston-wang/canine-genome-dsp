@@ -1941,6 +1941,124 @@
           "whether MYH9 truly has exactly two essential tyrosines: this module refutes the citation offered for that claim, not the claim itself",
           "the two substituted MYH9 tyrosines: Y193His and Y1861Phe are reported because they exist, not because either is known to carry function"
         ]
+      },
+      {
+        "id": "CP-153",
+        "title": "The CD47-SIRPa interface, not the domain, is the right statistic; it relocates the divergence to SIRPa and leaves the brake-magnitude consequence open",
+        "report": "reports/177_the_interface_not_the_domain.md",
+        "module": "canine_onc.escape.l6_interface_resolution",
+        "route": "L6",
+        "disease": "canine lymphoma",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-152"
+        ],
+        "structural_basis": {
+          "pdb_forms": [
+            {
+              "id": "2JJS",
+              "resolution_angstrom": 1.85,
+              "copies": 2
+            },
+            {
+              "id": "2JJT",
+              "resolution_angstrom": 2.3,
+              "copies": 2
+            },
+            {
+              "id": "4CMM",
+              "resolution_angstrom": 1.92,
+              "copies": 1
+            }
+          ],
+          "cutoff_angstrom": 4.5,
+          "cd47_interface_residues": 21,
+          "sirpa_interface_residues": 22,
+          "numbering_traps_caught": [
+            "global alignment of the 115-residue SIRPa IgV fragment scattered its C-terminal residues (chain 93->147, 96->186, 100->238); those were artefacts",
+            "a single-residue indel sits just past the interface, so chain 1-100 map at +30 and chain 102-116 at +31"
+          ]
+        },
+        "interface_vs_domain": {
+          "cd47_interface": 0.761905,
+          "cd47_domain": 0.642202,
+          "sirpa_interface": 0.636364,
+          "sirpa_domain": 0.792453,
+          "proxy_erred_in_both_directions": true,
+          "divergence_relocated_to_sirpa": true,
+          "all_annotations_agree": {
+            "CD47": true,
+            "SIRPA": true
+          }
+        },
+        "human_allotype_calibration": {
+          "interface_positions": 22,
+          "human_alleles_differ_at": [
+            96,
+            100
+          ],
+          "human_allelic_divergence": 0.090909,
+          "dog_matches_crystal_allele_only_at": [
+            96
+          ],
+          "dog_differs_from_both_fraction": 0.318182
+        },
+        "salt_bridges": {
+          "total": 8,
+          "preserved": 6,
+          "lost": 1,
+          "ambiguous": 1,
+          "every_loss_is_symmetric": true,
+          "symmetric_losses": [
+            [
+              84,
+              "E",
+              "G",
+              24,
+              "K",
+              "I"
+            ]
+          ],
+          "ambiguous_reason": "human SIRPa carries a tandem Asp-Asp that dog contracts to a single Asp; gap placement inside a homopolymer run is arbitrary, so the aspartate is present in dog at an undetermined index and the bridge is never counted as lost"
+        },
+        "predicted_brake_shift": {
+          "n_samples": 4000,
+          "stipulated_kcal_per_bridge": [
+            0.5,
+            2.0
+          ],
+          "stipulated_occupancy_regime": [
+            0.1,
+            0.95
+          ],
+          "brake_fold_p05": 0.005459,
+          "brake_fold_median": 0.143554,
+          "brake_fold_p95": 0.638591,
+          "fraction_inside_report_176_band": 0.115,
+          "consequence_is_bounded": false
+        },
+        "self_reported_model_defect": {
+          "prices_losses_only": true,
+          "interface_residues_total": 43,
+          "residues_the_model_cannot_see": 31,
+          "direction_is_partly_structural": true,
+          "arm_pessimistic_corner_is_outside_the_model": true,
+          "note": "a weaker canine brake needs less relief, so charging the symmetric loss full price is the arm-favourable choice and not a conservative one"
+        },
+        "a_prewritten_verdict_was_contradicted_by_the_computation": true,
+        "canine_brake_magnitude_established": false,
+        "transfer_now_licensed": false,
+        "arm_closes": false,
+        "route_moved": false,
+        "falsifier": "a canine CD47-SIRPa binding measurement showing affinity within ~2x of human would bound the consequence of the refused transfer; one showing a large shift would re-price every relief-depth figure since report 171",
+        "limitations": [
+          "a canine Kd: salt-bridge counting and percent identity give a direction and an order of magnitude, never a dissociation constant",
+          "a canine brake magnitude: the prediction here is a fold-change applied to a human measurement, so the human number is still load-bearing",
+          "the ambiguous bridge: human SIRPa carries a tandem Asp-Asp that dog contracts to a single Asp, and gap placement inside a homopolymer run is arbitrary",
+          "surface densities: the occupancy regime is stipulated and swept, not measured at a canine phagocytic synapse",
+          "whether the brake scales linearly with engaged SIRPa: this is an assumption consistent with report 171's two-component decomposition, not a measurement",
+          "the non-electrostatic interface: 13 of 22 SIRPa and 16 of 21 CD47 interface residues make no salt bridge, and their contribution is not modelled here"
+        ]
       }
     ],
     "proposed": [
