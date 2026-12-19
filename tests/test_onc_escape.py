@@ -17206,3 +17206,222 @@ def test_report_133_does_not_promote_the_route_or_the_programme():
     assert summary["open"] == ()
     assert len(summary["closed"]) == 9
     assert summary["verdict"] == "NOT DURABLE"
+
+
+# ---------------------------------------------------------------------------
+# Report 134: the target-marking term
+# ---------------------------------------------------------------------------
+
+
+def test_report_134_the_marking_course_is_deliverable_to_a_dog() -> None:
+    """The marking course clears both canine normal-tissue anchors, with a stated margin."""
+    from canine_onc.escape.l6_target_marking_term import (
+        CANINE_BRAIN_FRACTION_RANGE_GY,
+        LYMPHOMA_MARKING_FRACTION_GY,
+        canine_deliverability_margin,
+    )
+
+    margin = canine_deliverability_margin()
+    assert margin["clears_the_nerve_endpoint"] is True
+    assert margin["within_brain_tolerance"] is True
+    assert margin["nerve_margin_fold"] > 3.0
+    assert margin["fraction_size_inside_demonstrated_canine_band"] is True
+    lo, hi = CANINE_BRAIN_FRACTION_RANGE_GY
+    assert lo <= LYMPHOMA_MARKING_FRACTION_GY <= hi
+    # a per-site dose margin is explicitly not coverage
+    assert "not coverage" in margin["what_this_does_not_establish"]
+
+
+def test_report_134_the_bed_comparison_holds_across_alpha_beta() -> None:
+    """The only thing licensing a fractionated-vs-single-dose comparison is swept."""
+    from canine_onc.escape.l6_target_marking_term import sweep_alpha_beta_margin
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_alpha_beta_margin()
+    assert result.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert result.n_closed == result.n_samples
+
+
+def test_report_134_the_fold_is_declared_not_load_bearing() -> None:
+    """The rate clears at a fold of 1.0, so the measured magnitude cannot carry closure."""
+    from canine_onc.escape.l6_target_marking_term import (
+        marked_rate_bracket,
+        sweep_marking_multiplier,
+    )
+
+    rates = marked_rate_bracket()
+    assert rates["the_fold_is_not_load_bearing"] is True
+    assert rates["unmarked_floor_margin_fold"] > 1.0
+    assert rates["marked_floor_margin_fold"] > rates["unmarked_floor_margin_fold"]
+    # the sweep closes unanimously, and says in its own contingency that this proves nothing
+    result = sweep_marking_multiplier()
+    assert result.n_closed == result.n_samples
+    assert result.closes_independently is False
+    assert any("not load-bearing" in c for c in result.contingent_on)
+
+
+def test_report_134_completeness_is_the_load_bearing_sweep_and_is_undecided() -> None:
+    """The quantity the arm turns on is unmeasured, and the sweep reports that faithfully."""
+    from canine_onc.escape.l6_target_marking_term import (
+        required_per_fraction_marking_probability,
+        sweep_per_fraction_marking_probability,
+        unmarked_fraction_after_course,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_per_fraction_marking_probability()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0 < result.n_closed < result.n_samples
+    assert any("per-cent positive" in c for c in result.contingent_on)
+
+    threshold = required_per_fraction_marking_probability()
+    assert 0.5 < threshold < 0.65
+    # at the threshold, fewer than one cell of the conservative burden stays unmarked
+    from canine_onc.escape.cd47_phagocytic_arm import LETHAL_BURDEN_SWEEP
+    from canine_onc.escape.l6_target_marking_term import MAX_TOLERATED_CANINE_FRACTIONS
+
+    residual = unmarked_fraction_after_course(threshold, MAX_TOLERATED_CANINE_FRACTIONS)
+    assert residual * LETHAL_BURDEN_SWEEP[1] <= 1.0
+    # a shorter course demands a higher per-fraction probability
+    assert required_per_fraction_marking_probability(fractions=10) > threshold
+
+
+def test_report_134_unmarked_fraction_rejects_impossible_probabilities() -> None:
+    """The completeness model validates its inputs rather than returning nonsense."""
+    import pytest
+
+    from canine_onc.escape.l6_target_marking_term import unmarked_fraction_after_course
+
+    for bad in (0.0, 1.0, -0.1, 1.5):
+        with pytest.raises(ValueError):
+            unmarked_fraction_after_course(bad)
+    with pytest.raises(ValueError):
+        unmarked_fraction_after_course(0.5, 0)
+
+
+def test_report_134_the_brake_side_asymmetry_is_stated_both_ways() -> None:
+    """Target-side blockade pays the radiation penalty; effector-side does not."""
+    from canine_onc.escape.l6_target_marking_term import (
+        the_brake_side_decides_whether_the_penalty_binds,
+    )
+
+    sides = the_brake_side_decides_whether_the_penalty_binds()
+    target = sides["target_side"]
+    effector = sides["effector_side"]
+    assert target["pays_the_radiation_penalty"] is True
+    assert target["crosses_a_barrier"] is True
+    assert effector["pays_the_radiation_penalty"] is False
+    assert effector["crosses_a_barrier"] is False
+    assert sides["which_the_arm_uses"] == "effector_side"
+    # the canine reagent that exists is the one on the penalised side -- say so
+    assert "27856424" in target["canine_status"]
+    assert "engineering step and not a mechanism gap" in effector["canine_status"]
+    assert "CD47 and PD-L1" in sides["penalty"]
+
+
+def test_report_134_field_enclosability_is_the_residue_and_fails_in_dogs() -> None:
+    """Marking has no front but it has a field, and the canine series is mostly multifocal."""
+    from canine_onc.escape.l6_site_resolution import CANINE_NEUROLYMPHOMATOSIS_REPORTS
+    from canine_onc.escape.l6_target_marking_term import (
+        field_enclosability_of_the_canine_series,
+    )
+
+    coverage = field_enclosability_of_the_canine_series()
+    assert coverage["canine_reports"] == CANINE_NEUROLYMPHOMATOSIS_REPORTS
+    assert coverage["not_field_enclosable"] > coverage["field_enclosable"]
+    assert coverage["verdict"] == "OPEN"
+    assert coverage["cranial_subcompartments_are_enclosable"] is True
+    assert len(coverage["not_enclosable_cases"]) == coverage["not_field_enclosable"]
+    # multifocality breaks coverage and effector renewal by the same parameter
+    assert "trafficking monocytes" in coverage["the_same_parameter_breaks_the_effector"]
+
+
+def test_report_134_the_kill_refusal_is_not_reopened() -> None:
+    """Report 118 refused radiation as a kill arm; this module takes no kill credit."""
+    from canine_onc.escape.l6_target_marking_term import (
+        THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS,
+        decide_target_marking_term,
+    )
+
+    assert "no kill credit is taken here" in THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS
+    assert "MOMP-dependent" in THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS
+    decision = decide_target_marking_term()
+    assert "surface calreticulin" in decision["term"]
+    assert "kill" not in decision["supplies_the_requirement"]
+
+
+def test_report_134_marking_anchors_separate_lineage_from_magnitude() -> None:
+    """A study reporting marking qualitatively can anchor lineage but never a fold."""
+    import pytest
+
+    from canine_onc.escape.l6_target_marking_term import (
+        MarkingAnchor,
+        lineage_anchors,
+        marking_multiplier_bracket,
+    )
+
+    anchors = lineage_anchors()
+    assert len(anchors) == 4
+    with_fold = [a for a in anchors if a.fold is not None]
+    assert len(with_fold) == 1
+    assert "carcinoma" in with_fold[0].lineage
+    # the lymphoma anchors carry no fold, so no magnitude can be read off them
+    lymphoma = [a for a in anchors if "lymphoma" in a.lineage.lower() or "NHL" in a.lineage]
+    assert len(lymphoma) == 3
+    assert all(a.fold is None for a in lymphoma)
+    # and none of them is canine, which the bracket reports rather than hides
+    assert not any(a.is_canine for a in anchors)
+    assert marking_multiplier_bracket()["canine_anchors"] == ()
+    assert "says nothing about how many cells" in marking_multiplier_bracket()["what_it_is_not"]
+
+    anchor = anchors[1]
+    assert anchor.dose_per_fraction_gy == pytest.approx(3.0)
+    with pytest.raises(ValueError):
+        MarkingAnchor(system="x", lineage="y", dose_gy=1.0, fractions=1, fold=1.0, source="s")
+    with pytest.raises(ValueError):
+        MarkingAnchor(system="x", lineage="y", dose_gy=0.0, fractions=1, fold=None, source="s")
+    with pytest.raises(ValueError):
+        MarkingAnchor(system="x", lineage="y", dose_gy=1.0, fractions=1, fold=None, source=" ")
+
+
+def test_report_134_does_not_promote_l6() -> None:
+    """The term exists and the route is still PARTIAL; the module says so in one sentence."""
+    from canine_onc.escape.l6_target_marking_term import (
+        decide_target_marking_term,
+        target_marking_claim,
+        the_term_exists_and_l6_is_still_partial,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    decision = decide_target_marking_term()
+    assert decision["route_status"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert len(decision["what_is_still_missing"]) == 2
+
+    sentence = the_term_exists_and_l6_is_still_partial()
+    assert "remains PARTIAL" in sentence
+    assert "NOT DURABLE" in sentence
+    assert "promotes nothing" in sentence
+
+    claim = target_marking_claim()
+    assert claim.load_bearing is False
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert claim.provenance.transferred_from
+    assert len(claim.provenance.stipulated_inputs) == 2
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_134_the_term_is_wired_into_the_package() -> None:
+    """Every export resolves on the package, with no duplicate names."""
+    from canine_onc import escape
+    from canine_onc.escape import l6_target_marking_term as mod
+
+    assert len(escape.__all__) == len(set(escape.__all__))
+    for name in mod.__all__:
+        assert name in escape.__all__, name
+        assert hasattr(escape, name), name

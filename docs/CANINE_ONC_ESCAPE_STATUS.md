@@ -3978,3 +3978,36 @@ Closes the enumeration gap report 132 named, and makes L6 worse by doing so.
 - This is the **fourth** instance of the `ARM_TABLE` defect: it prices kill rates, and this
   compartment needs an agent that marks a target and kills nothing. Not invented here.
 - **Verdict: OPEN. L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.**
+
+### Report 134 — the target-marking term (`l6_target_marking_term`)
+
+- Supplies the term **both** unserved L6 patterns failed on in report 133: a pro-phagocytic
+  **surface marking on the target**, which the `ARM_TABLE` has never been able to express. Fourth
+  instance of that defect; this one is paid rather than inventoried.
+- **Mechanism:** surface calreticulin translocation is an ER-stress event in cells that *do not
+  die* (PMID 24480782, 27893426), so report 118's refusal of radiation as a kill arm — MOMP
+  dependence, division gating — does not reach it. `l6_effector_reach` predicted exactly this;
+  no kill credit is taken.
+- **Why it is not a delivery arm:** a photon beam's reach is a geometry but not a *transport*
+  geometry — no penetration front, no diffusion length, no convective boundary. The barriers that
+  stop every delivered agent in this route are transparent to it. This is how report 126's
+  corollary is answered without a transport claim.
+- **Priced against canine data.** 10 × 3 Gy = 30 Gy → 75 Gy₂ BED versus the beagle sciatic-nerve
+  paresis ED₅₀ of 22 Gy single dose → 264 Gy₂ (PMID 12118540): a **3.52× margin**, ROBUSTLY_CLOSED
+  across α/β 1.5–4. The 3 Gy fraction sits inside the 2.5–4 Gy band demonstrated in **46 dogs**
+  (PMID 16355679), and the 2 and 4 Gy points where ecto-CRT was measured bracket it — **no dose
+  extrapolation**.
+- **Adverse finding, recorded:** radiation up-regulates CD47 and PD-L1 via ATR across human solid
+  tumour cells and that rise *prevents* phagocytosis (PMID 35687697). The arm survives only
+  effector-side (anti-SIRPα on trafficking monocytes), where a rising ligand has no receptor to
+  signal through. The canine reagent class that exists — high-affinity SIRPα variants antagonising
+  canine CD47, axis "conserved biochemically and functionally", 100% cures with canine anti-CD20
+  (PMID 27856424) — is on the **penalised**, barrier-crossing side.
+- **Advance:** the cranial sub-compartments' marking requirement is now **met** — one field, and
+  34 of 46 dogs have planned dose-volume coverage of exactly it.
+- **Residue, two named numbers.** (1) Per-fraction marking probability must exceed **0.5792** over
+  25 × 2 Gy; unmeasured in every species because all studies report MFI, not per-cent positive →
+  PARAMETER_SENSITIVE 336/2002. (2) Field enclosability fails on **3 of 4** canine
+  neurolymphomatosis reports, and the same parameter irradiates the marrow supplying the effector.
+- **Verdict: OPEN. L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.** The deficit moved from an
+  unpriceable missing term to two falsifiable numbers — one of them a single flow-cytometry gate away.

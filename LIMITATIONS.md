@@ -3273,3 +3273,40 @@ and left open: effector-modifying therapy of any kind was invisible to the simul
 - **Closing the enumeration gap did not serve the compartment.** It is reached by neither
   route and is now the binding sub-compartment. L6 is better characterised and no better
   served.
+
+## Report 134 — the target-marking term (`l6_target_marking_term`)
+
+- **No canine measurement of ecto-calreticulin exists in any lineage.** The 1.5–2.4× fold is
+  four human carcinoma lines (PMID 31807524); the lymphoma anchors (PMID 30301812, 26537405,
+  20884630) are murine and human and carry **no fold at all**, so none of them licenses a
+  magnitude.
+- The fold is a **median fluorescence intensity**, not a per-cent positive. It prices how
+  brightly a marked cell is marked and says nothing about how many cells are marked — which is
+  the quantity the arm actually turns on.
+- **The load-bearing quantity is unmeasured in every species.** The per-fraction marking
+  probability must exceed **0.5792** over the maximum tolerated canine course (25 × 2 Gy) for no
+  unmarked cell to remain against the conservative burden corner. The sweep returns
+  PARAMETER_SENSITIVE, 336/2002, and is reported as such.
+- The marking-magnitude sweep closes 2002/2002 and is **declared not load-bearing in its own
+  `contingent_on`**, because the resident rate already clears the guarded bar at a fold of 1.0.
+  Marking supplies a *licence* for the `Δf` transfer, not a boost; banking the unanimity would
+  be banking the wrong sweep.
+- The **α/β ratio** (2 Gy, swept 1.5–4) used to compare a fractionated course with the canine
+  single-dose sciatic endpoint is a conventional radiobiological parameter, **not a canine
+  measurement**. It is declared as a stipulated input on the claim.
+- Independence of marking **across** fractions is an upper bound on completeness. Correlated
+  resistance to endoplasmic-reticulum stress would make completeness worse, never better.
+- **Radiation raises the brake along with the signal** (CD47 and PD-L1 via ATR, PMID 35687697).
+  The arm survives only on the effector side of the brake; a target-side CD47 decoy is penalised
+  by the arm's own marking step. The canine reagent class that exists (PMID 27856424) is on the
+  **penalised** side, and the side that answers report 126 has no canine reagent.
+- PMID 35397421 carries a published correction (PMID 39492324). Cited as corroborating only; no
+  number is taken from it.
+- The 46-dog planning envelope (PMID 16355679) is **intracranial** and does not transfer to a
+  nerve trunk. A per-site dose margin is not coverage.
+- **Field enclosability is a second, independent residue.** Three of the four canine
+  neurolymphomatosis reports describe involvement no single tolerable field encloses. The same
+  parameter breaks effector renewal, because a field wide enough to cover disseminated nerve
+  disease irradiates the marrow that supplies the trafficking monocytes.
+- **No kill credit is taken.** Report 118's refusal of radiation as a kill arm stands; this
+  module uses only the surface event in survivors, which neither MOMP- nor division-gating reaches.

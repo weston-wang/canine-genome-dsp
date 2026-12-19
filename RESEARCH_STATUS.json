@@ -679,6 +679,15 @@
         ],
         "route_status_changed": false,
         "programme_verdict": "NOT DURABLE"
+      },
+      {
+        "id": "CP-109",
+        "claim": "Fractionated irradiation supplies the L6 target-marking term the ARM_TABLE could not express: 10 x 3 Gy raises surface calreticulin on B-cell lymphoma, at a fraction size inside the band demonstrated in 46 dogs and 3.52x below the canine sciatic-nerve paresis endpoint in biologically effective dose. Closure now turns on two named numbers, not a missing term: a per-fraction marking probability above 0.5792 over 25 x 2 Gy (unmeasured in every species -- all studies report fluorescence intensity, not per-cent positive) and field enclosability of the peripheral nerve compartment, which fails on 3 of 4 canine reports. The cranial sub-compartments' marking requirement is met. L6 stays PARTIAL; the lymphoma programme stays NOT DURABLE.",
+        "module": "canine_onc.escape.l6_target_marking_term",
+        "report": "reports/134_the_target_marking_term.md",
+        "evidence_grade": "TRANSFERRED",
+        "load_bearing": false,
+        "falsifier": "A flow-cytometry per-cent-positive readout of ecto-calreticulin on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 closes the completeness condition, p < 0.58 refutes the arm. A canine series showing neurolymphomatosis is predominantly mononeuropathic would close the coverage condition; the four reports in hand point the other way."
       }
     ],
     "proposed": [
