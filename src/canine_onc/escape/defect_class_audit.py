@@ -59,6 +59,7 @@ proof of error -- the first run's own result is that every finding was risk rath
 from __future__ import annotations
 
 import ast
+import math
 import pathlib
 from dataclasses import dataclass
 from functools import lru_cache
@@ -194,6 +195,21 @@ def _numbers_in(node: ast.expr) -> list[float]:
     return out
 
 
+def _key(number: float) -> float:
+    """Collapse a value to a comparison key at EIGHT SIGNIFICANT FIGURES, not eight decimals.
+
+    ``round(x, 8)`` is absolute precision: below about 1e-6 it destroys every significant digit and
+    conflates unrelated quantities. Report 155 hit this with published blood-nerve barrier
+    permeabilities of order 1e-7, where ``round(0.101e-6, 8)`` and ``round(1e-7, 8)`` are both
+    ``1e-07`` -- a permeability-surface area product and an antigen-loss rate per division reported
+    as one duplicated quantity. Significant-figure keying is magnitude-independent and removes that
+    class of false positive without loosening the check anywhere else.
+    """
+    if number == 0.0 or not math.isfinite(number):
+        return number
+    return float(f"{number:.8e}")
+
+
 @lru_cache(maxsize=1)
 def _ownership() -> dict[float, tuple[tuple[str, str], ...]]:
     """Value -> the (module, CONSTANT) pairs that hold it."""
@@ -201,7 +217,7 @@ def _ownership() -> dict[float, tuple[tuple[str, str], ...]]:
     for module, tree in _parsed_modules():
         for name, value_node in _constant_assignments(tree):
             for number in _numbers_in(value_node):
-                owners.setdefault(round(number, 8), []).append((module, name))
+                owners.setdefault(_key(number), []).append((module, name))
     return {value: tuple(pairs) for value, pairs in owners.items()}
 
 
@@ -225,7 +241,7 @@ def unowned_rate_literals() -> tuple[QuantityFinding, ...]:
                         continue
                     if value in GENERIC_VALUES or not _is_rate_name(arg.arg):
                         continue
-                    if round(float(value), 8) in owned:
+                    if _key(float(value)) in owned:
                         continue
                     findings.append(
                         QuantityFinding(
@@ -247,7 +263,7 @@ def unowned_rate_literals() -> tuple[QuantityFinding, ...]:
                         continue
                     if value in GENERIC_VALUES or not _is_rate_name(key.value):
                         continue
-                    if round(float(value), 8) in owned:
+                    if _key(float(value)) in owned:
                         continue
                     findings.append(
                         QuantityFinding(
@@ -308,13 +324,13 @@ def prose_only_values() -> tuple[QuantityFinding, ...]:
                 and isinstance(node.value, (int, float))
                 and not isinstance(node.value, bool)
             ):
-                literal_users.setdefault(round(float(node.value), 8), set()).add(module)
+                literal_users.setdefault(_key(float(node.value)), set()).add(module)
 
     findings: list[QuantityFinding] = []
     seen: set[tuple[str, float]] = set()
     for module, doc in docstrings.items():
         for token in _numeric_tokens(doc):
-            value = round(token, 8)
+            value = _key(token)
             if not is_distinctive(value) or value in owned or (module, value) in seen:
                 continue
             elsewhere = sorted(literal_users.get(value, set()) - {module})

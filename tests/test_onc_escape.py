@@ -18945,10 +18945,12 @@ def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> N
     assert findings[0].check == "bound_declared_but_never_enforced"
     census = enforcement_census()
     # 16 at report 144; 17 after report 150's LINEAGE_FACTOR_FLOOR; 18 after report 153's
-    # TOLERATED_DOSE_CEILING_MG_PER_KG. The count is expected to grow as modules declare bounds --
-    # what must not grow is the unenforced count, which is the drift this detector exists to catch.
-    # Both new bounds are enforced (each compared in its module and carried as a value).
-    assert census["numeric_bounds_declared"] == 18
+    # TOLERATED_DOSE_CEILING_MG_PER_KG; 19 after report 155's PENETRATION_COEFFICIENT_CAP. The
+    # count is expected to grow as modules declare bounds -- what must not grow is the unenforced
+    # count, which is the drift this detector exists to catch. All three new bounds are enforced
+    # (each compared in its module and carried as a value); report 155's cap is additionally proved
+    # to bind by test_report_155_the_penetration_cap_is_enforced_not_merely_declared.
+    assert census["numeric_bounds_declared"] == 19
     assert census["unenforced"] == 1
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19080,10 +19082,11 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     assert decision["route_moved"] is False
     assert decision["programme_verdict"] == "NOT DURABLE"
     # 16/15/1 at report 144; 17/16/1 after report 150's LINEAGE_FACTOR_FLOOR; 18/17/1 after report
-    # 153's TOLERATED_DOSE_CEILING_MG_PER_KG. Both are found enforced. The unenforced count is the
+    # 153's TOLERATED_DOSE_CEILING_MG_PER_KG; 19/18/1 after report 155's
+    # PENETRATION_COEFFICIENT_CAP. All three are found enforced. The unenforced count is the
     # invariant; the declared count tracks the package.
-    assert decision["n_numeric_bounds"] == 18
-    assert decision["n_enforced"] == 17
+    assert decision["n_numeric_bounds"] == 19
+    assert decision["n_enforced"] == 18
     assert decision["n_unenforced"] == 1
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -20656,3 +20659,192 @@ def test_report_154_refutes_and_corrects_without_moving_the_route() -> None:
     assert decision["route_moved"] is False
     assert decision["programme_verdict"] == "NOT DURABLE"
     assert "lacks a translational vehicle" in THE_MECHANISM_IS_DEMONSTRATED_AND_LACKS_A_VEHICLE
+
+
+def test_report_155_the_nerve_barrier_hypothesis_is_refuted_by_computation() -> None:
+    """The containment of the nerve PS inside the brain range is computed, not asserted."""
+    from canine_onc.escape.l6_molecular_penetration import (
+        BBB_PROTEIN_PS_RANGE,
+        BNB_IGG_PS,
+        the_nerve_is_not_leakier_than_the_brain,
+    )
+
+    result = the_nerve_is_not_leakier_than_the_brain()
+    assert result["verdict"] == "HYPOTHESIS REFUTED"
+    assert result["nerve_value_lies_inside_the_brain_range"] is True
+    assert BBB_PROTEIN_PS_RANGE[0] <= BNB_IGG_PS <= BBB_PROTEIN_PS_RANGE[1]
+    # The module must not overclaim: these sources settle the ratio, not the magnitude.
+    assert "do not confirm that value" in result["what_is_not_settled"]
+
+
+def test_report_155_sink_amplification_agrees_with_report_153() -> None:
+    """The factorisation is proven equal to report 153's identity, not a second copy of it."""
+    from canine_onc.escape.l6_dose_to_compartment import (
+        erythrocyte_cd47_sink_nm,
+        plasma_required_at_penetration,
+        total_drug_required_nm,
+    )
+    from canine_onc.escape.l6_molecular_penetration import (
+        sink_amplification,
+        stored_penetration_coefficient,
+    )
+
+    sink = erythrocyte_cd47_sink_nm(9.0e12, 5.0e4)
+    free = plasma_required_at_penetration(stored_penetration_coefficient())
+    assert free * sink_amplification(free, sink) == pytest.approx(
+        total_drug_required_nm(sink), rel=1e-12
+    )
+
+
+def test_report_155_the_sink_absorbs_most_of_the_measured_benefit() -> None:
+    """The headline: a 111-349x permeability gain buys only 2.75-4.79x on dose."""
+    from canine_onc.escape.l6_molecular_penetration import (
+        POLYAMINE_IGG_MULTIPLIER_BRACKET,
+        the_sink_absorbs_most_of_the_benefit,
+    )
+
+    found = the_sink_absorbs_most_of_the_benefit()
+    low, high = found["dose_reduction_delivered"]
+    assert 2.7 < low < 2.8
+    assert 4.7 < high < 4.9
+    absorbed_low, absorbed_high = found["benefit_absorbed_by_the_sink"]
+    assert 40.0 < absorbed_low < 41.0
+    assert 72.0 < absorbed_high < 73.0
+    # Every row's reduction must be far below the multiplier that produced it.
+    assert absorbed_low > 1.0 and absorbed_high > absorbed_low
+    assert low < POLYAMINE_IGG_MULTIPLIER_BRACKET[0]
+    assert found["the_arm_is"] == "sink-limited, not barrier-limited"
+
+
+def test_report_155_the_low_free_amplifier_is_the_mechanism() -> None:
+    """The amplifier is largest exactly where a good penetration agent puts the system."""
+    from canine_onc.escape.l6_molecular_penetration import the_low_free_amplifier
+
+    amp = the_low_free_amplifier()
+    assert amp["amplifier_as_free_goes_to_zero"] == pytest.approx(256.905, rel=1e-4)
+    # At the stored coefficient the sink is nearly saturated, so the amplifier is small.
+    assert amp["amplifier_at_the_stored_coefficient"] < 3.0
+    assert amp["amplifier_as_free_goes_to_zero"] > 80.0 * amp[
+        "amplifier_at_the_stored_coefficient"
+    ]
+
+
+def test_report_155_the_refusal_threshold_explains_report_153s_sweep() -> None:
+    """0.002 clears by 4.39x; report 153's bracket refused only because it reaches below."""
+    from canine_onc.escape.l6_dose_to_compartment import PENETRATION_SWEEP
+    from canine_onc.escape.l6_molecular_penetration import (
+        minimum_penetration_that_clears_the_ceiling,
+    )
+
+    threshold = minimum_penetration_that_clears_the_ceiling()
+    assert PENETRATION_SWEEP[0] < threshold < PENETRATION_SWEEP[1]
+    assert 0.002 / threshold == pytest.approx(4.3945, rel=1e-3)
+
+
+def test_report_155_the_penetration_cap_is_enforced_not_merely_declared() -> None:
+    """A concentration ratio above unity would need active concentration; the cap binds."""
+    from canine_onc.escape.l6_molecular_penetration import (
+        PENETRATION_COEFFICIENT_CAP,
+        modified_penetration_coefficient,
+    )
+
+    assert modified_penetration_coefficient(1.0e6) == PENETRATION_COEFFICIENT_CAP
+    assert modified_penetration_coefficient(111.0) < PENETRATION_COEFFICIENT_CAP
+    with pytest.raises(ValueError):
+        modified_penetration_coefficient(111.0, 0.5)
+    with pytest.raises(ValueError):
+        modified_penetration_coefficient(0.0)
+
+
+def test_report_155_the_bisection_guards_its_endpoints() -> None:
+    """The guard report 153's required_compartment_rate was noted as lacking."""
+    from canine_onc.escape.l6_molecular_penetration import (
+        minimum_penetration_that_clears_the_ceiling,
+    )
+
+    source = inspect.getsource(minimum_penetration_that_clears_the_ceiling)
+    assert "the bracket is wrong" in source
+    assert source.count("raise ValueError") == 2
+
+
+def test_report_155_declares_that_it_has_no_informative_sweep() -> None:
+    """Report 150's rule applied against this module's own best result, and against itself."""
+    from canine_onc.escape.l6_molecular_penetration import (
+        no_sweep_here_can_refuse,
+        sweep_clearance_penalty,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    honesty = no_sweep_here_can_refuse()
+    assert honesty["informative_sweep_here"] is None
+    assert "sweep_clearance_penalty" in honesty["uninformative_sweeps"]
+    assert honesty["modified_bracket_lies_entirely_above_the_threshold"] is True
+    # The declaration must match what the sweep actually returns.
+    verdict = sweep_clearance_penalty(n=200)
+    assert verdict.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert verdict.closed_fraction == 1.0
+    # And the bracket was not widened to manufacture a refusal.
+    assert honesty["clearance_penalty_that_would_refuse"] == pytest.approx(487.79, rel=1e-3)
+
+
+def test_report_155_assigns_no_rate_and_moves_no_route() -> None:
+    """The module prices a dose, never a kill rate, and the conjunction is untouched."""
+    from canine_onc.escape import l6_molecular_penetration as module
+    from canine_onc.escape.l6_molecular_penetration import decide_molecular_penetration
+
+    decision = decide_molecular_penetration()
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert not [n for n in module.__all__ if n.endswith("_per_day")]
+
+
+def test_report_155_claim_names_both_transfer_legs_and_its_stipulations() -> None:
+    """Rat to dog and influx clearance to concentration ratio are both named."""
+    from canine_onc.escape.l6_molecular_penetration import molecular_penetration_claim
+
+    claim = molecular_penetration_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is True
+    assert claim.provenance.scope == "population"
+    direction = claim.provenance.transfer_direction
+    assert "rat" in direction and "canine" in direction
+    assert "influx clearance" in direction or "concentration ratio" in direction
+    assert len(claim.provenance.stipulated_inputs) == 4
+    assert "The route does not move." in claim.statement
+    # The construct question must be stated, not buried.
+    gaps = module_gaps = __import__(
+        "canine_onc.escape.l6_molecular_penetration", fromlist=["x"]
+    ).what_the_permeability_measurements_do_not_show()
+    assert len(gaps) == 5
+    assert any("ntigen binding" in g for g in gaps)
+    assert any("FcRn" in g for g in gaps)
+    assert module_gaps is not None
+
+
+def test_report_155_the_duplicate_detector_keys_on_significant_figures() -> None:
+    """A real bug in a defect detector, found by a module whose constants are of order 1e-7.
+
+    ``round(x, 8)`` is absolute precision: below about 1e-6 it destroys every significant digit.
+    Report 155's published blood-nerve permeability of ``0.101e-6`` and ``mutation_supply``'s
+    ``1e-7`` antigen-loss rate per division were keyed identically and reported as one duplicated
+    quantity -- a permeability-surface area product and a per-division rate. Keying on significant
+    figures is magnitude-independent and does not loosen the check.
+    """
+    from canine_onc.escape.defect_class_audit import _key
+    from canine_onc.escape.l6_molecular_penetration import BNB_ALBUMIN_PS
+
+    assert round(BNB_ALBUMIN_PS, 8) == round(1.0e-7, 8)  # the old key collided
+    assert _key(BNB_ALBUMIN_PS) != _key(1.0e-7)  # the new key does not
+    # Values that really are equal still key together, at every magnitude.
+    assert _key(0.002) == _key(2.0e-3)
+    assert _key(1.0e-12) == _key(1.0e-12)
+    assert _key(0.0) == 0.0
+    assert _key(float("nan")) != _key(float("nan"))  # NaN is returned unchanged
+    # And the census is unchanged by the fix apart from losing the false positive.
+    from canine_onc.escape import audit_dependent_quantities
+
+    audit = audit_dependent_quantities()
+    assert len(audit["duplicate_ownership"]) == 13
+    assert audit["no_drift_detected"] is True

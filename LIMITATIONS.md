@@ -4049,3 +4049,53 @@ What this changes: the effector-side route is subject to **neither** of report 1
 delivery, so no penetration coefficient; no systemic CD47 blockade, so no erythrocyte sink and no
 anemia). Its single blocker and the delivered route's two are **disjoint**, so neither refutes the
 other. The gap narrows from non-existence to a missing vehicle. **L6 remains PARTIAL; NOT DURABLE.**
+
+## Report 155 — Penetration is a molecular property, and the sink caps it (CP-130)
+
+**Hypothesis refuted.** That the blood-nerve barrier is materially leakier than the blood-brain
+barrier, so the nerve arm's CNS-derived penetration coefficient prices it too pessimistically.
+PMID 8202551 measured both barriers in the same rats by the same method: blood-nerve IgG PS
+0.079 ± 0.029 × 10⁻⁶ mL·g⁻¹·s⁻¹ lies **inside** the blood-brain range for IgG and albumin
+(0.028 ± 0.017 to 0.151 ± 0.035 × 10⁻⁶). For an antibody the barriers are equivalent, so the import
+is not a scope error. Recorded as a negative result that **vindicates** an existing platform choice
+whose justification had never been stated.
+
+**What is not claimed:** that 0.002 is the right value. A PS is an influx clearance and the
+platform's coefficient is a steady-state concentration ratio. These sources settle the ratio between
+the two barriers, not the magnitude of either. That distinction is stated in the module and on the
+claim.
+
+**What was found instead.** Penetration is a property of the molecule: in the same rats, insulin
+crosses the blood-nerve barrier 329-fold faster than albumin by receptor-mediated transport, and
+PMID 8627316 raises the PS of **IgG itself** 111- to 349-fold by putrescine conjugation, at nerve and
+brain. Report 153's coefficient is therefore a design variable, not a property of the sanctuary.
+
+**The limit on that, and it is the point.** Applied to report 153's dose model the measured 111–349×
+gain delivers only a **2.75–4.79×** dose reduction: 40–73× of the benefit is absorbed by the
+erythrocyte CD47 sink, because the required total is `free × (1 + sink/(free + IC50))` and lowering
+free moves the system into the regime where that amplifier approaches 256.9. The arm is
+**sink-limited, not barrier-limited**, and no delivery improvement changes that.
+
+Limits that remain, all load-bearing:
+
+- **Rat, both permeability papers.** No canine PS at either barrier, for any molecule.
+- **Generic human IgG was modified, not a blocking antibody.** Nothing shows a polyamine-modified
+  CV1-hIgG4 still binds canine CD47 — and covalent amine modification can destroy the paratope.
+  **This is the route's new gap and it is binary, not continuous.**
+- **FcRn binding was not assayed.** PMID 8028478 reports glycated proteins had significantly
+  decreased plasma half-lives; whether polyamine conjugation does the same is unreported, so the
+  clearance penalty is swept (1–100×) rather than assigned.
+- **The PS ratio is used as a multiplier on a steady-state concentration ratio**, which assumes
+  efflux from the compartment is unchanged by the modification. Unmeasured.
+- **This module has no informative sweep, and says so.** Both its sweeps return ROBUSTLY_CLOSED
+  against a stipulated 30 mg/kg ceiling. The clearance sweep was written as the informative one and
+  is not: refusal needs a 487.8-fold penalty, and widening the bracket to reach it is the defect
+  report 150 names. What is informative is the threshold (4.551 × 10⁻⁴) and the 4.39× margin on it.
+
+**Detector bug fixed.** `defect_class_audit` keyed values with `round(x, 8)` — absolute precision,
+which below ~1e-6 destroys every significant digit. A published permeability of 0.101e-6 and an
+antigen-loss rate of 1e-7 keyed identically and were reported as one duplicated quantity. `_key()`
+now uses eight significant figures. The platform had never held constants this small, which is why
+the bug survived fifteen reports of defect-class auditing.
+
+**L6 remains PARTIAL; the programme remains NOT DURABLE.** No rate is assigned.

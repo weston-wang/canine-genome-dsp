@@ -4762,3 +4762,47 @@ macrophage → canine endoneurial macrophage; myelin-debris clearance → lympho
 **Inventory / credit.** Sources of record: PMID 31883525 (in-vivo knockout phenotype), PMID 21401967
 (expression and antibody blockade), PMID 37872624 (additional CD47-dependent layers). The module
 computes nothing and declares no numeric constant, so it adds no defect-class finding.
+
+## Report 155 — Penetration is a molecular property, and the sink caps it (CP-130)
+
+**Module:** `canine_onc.escape.l6_molecular_penetration` (31 exports).
+**Route:** L6 (lymphoma), delivered-antagonist route. **Moved:** no — still PARTIAL.
+**Fixes:** a precision bug in `defect_class_audit`.
+
+**Negative result that vindicates an existing choice.** Hypothesis: the blood-nerve barrier is
+leakier than the blood-brain barrier, so the nerve arm's CNS-derived coefficient is a report-150-class
+scope error. **Refuted** — PMID 8202551 measured both barriers in the same rats by the same method,
+and blood-nerve IgG PS (0.079 × 10⁻⁶ mL·g⁻¹·s⁻¹) lies inside the blood-brain range for IgG and
+albumin (0.028–0.151 × 10⁻⁶). The import is sound; its justification is now on the record. The module
+states explicitly that this settles the **ratio** between barriers, not the magnitude of either.
+
+**Penetration is a design variable.** Same rats: insulin 329× albumin at the blood-nerve barrier by
+receptor-mediated transport, NGF 16.1×, transferrin 25.5×. PMID 8627316: putrescine-conjugated **IgG**
+111–349× native IgG at nerve and brain.
+
+**The structural finding.** Applying that multiplier to report 153's dose model yields only a
+2.75–4.79× dose reduction — 40–73× of the benefit absorbed by the erythrocyte CD47 sink, because the
+required total is `free × (1 + sink/(free + IC50))` and the amplifier approaches 256.9 as free falls.
+**The arm is sink-limited, not barrier-limited.** Report 153 showed sink and anemia are one binding
+event; that identity also caps what delivery engineering can buy. Falsifiable: if improving
+penetration widens the therapeutic index, this is wrong.
+
+**Threshold, not sweep.** `minimum_penetration_that_clears_the_ceiling()` = 4.551 × 10⁻⁴ (endpoints
+guarded); stored 0.002 clears by 4.39×, which is why report 153's sweep refused only in its low tail.
+`no_sweep_here_can_refuse()` declares **both** of this module's sweeps uninformative — the clearance
+sweep needs a 487.8-fold penalty to refuse, and widening its bracket to reach that is report 150's
+own named defect. MC: median 3.17, p95 8.52, max 17.35 mg/kg.
+
+**Claim:** TRANSFERRED, load-bearing, scope `population`, **both transfer legs named** (rat blood-nerve
+PS for generic IgG → canine endoneurial penetration of a CD47-blocking Fc fusion; influx clearance →
+steady-state concentration ratio), 4 stipulated inputs. `rate_assigned: None`.
+
+**Detector repair.** `round(x, 8)` is absolute precision and collided 0.101e-6 with 1e-7, reporting a
+permeability and a per-division rate as one quantity. `_key()` now keys on eight significant figures.
+Also fixed a duplicate `0.002` this module introduced; it reads `cd47_arm_cns_access()` instead.
+Census back to 21 findings / 13 duplicate owners / 7 prose-only / 1 unowned; bounds 19 with 1
+unenforced (`PENETRATION_COEFFICIENT_CAP` added and proved to bind).
+
+**Inventory / credit.** Sources of record: PMID 8202551 (both barriers, five molecules), PMID 8627316
+(polyamine modification of IgG), PMID 8028478 (glycation shortens plasma half-life), PMID 1549585
+(the method and normal-nerve albumin PS).
