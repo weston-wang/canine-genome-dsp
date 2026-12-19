@@ -18513,3 +18513,205 @@ def test_report_141_claim_is_derived_and_conservative_for_a_refusal() -> None:
     # The independence assumption is declared conservative in the direction that matters.
     assert "conservative for a refusal" in claim.provenance.stipulated_inputs[0]
     assert "worse, never better" in claim.provenance.stipulated_inputs[0]
+
+
+# ---------------------------------------------------------------------------
+# Report 142: the marking stack refused on a shared node, and report 141's cap
+# ---------------------------------------------------------------------------
+
+
+def test_report_142_fraction_cap_is_the_one_the_platform_already_carries() -> None:
+    from canine_onc.escape.l6_marking_independence import required_cycle_multiplier
+    from canine_onc.escape.l6_target_marking_term import MAX_TOLERATED_CANINE_FRACTIONS
+
+    assert MAX_TOLERATED_CANINE_FRACTIONS == 25
+    cap = required_cycle_multiplier()
+    assert 0.42 < cap < 0.422
+    # The cap is a per-cycle multiplier: applied that many times it clears the burden.
+    assert cap**MAX_TOLERATED_CANINE_FRACTIONS * 2.5e9 < 1.0 + 1e-6
+    # A smaller burden tolerates a looser multiplier.
+    assert required_cycle_multiplier(burden=2.5e8) > cap
+    with pytest.raises(ValueError):
+        required_cycle_multiplier(burden=0.5)
+    with pytest.raises(ValueError):
+        required_cycle_multiplier(fractions=0)
+
+
+def test_report_142_report_141_reported_an_infeasible_corner_as_shrinking() -> None:
+    from canine_onc.escape.l6_marking_independence import report_141_omitted_the_fraction_cap
+
+    found = report_141_omitted_the_fraction_cap()
+    assert found["shrinks"] is True
+    assert found["feasible"] is False
+    assert found["report_141_reported"]["cycles"] == 367
+    assert found["platform_cap_on_fractions"] == 25
+    assert found["fold_over_the_cap"] > 14.0
+    assert "already imports" in str(found["cap_lives_in"])
+    # Corrected, not deleted -- the report 129 and 137 precedent.
+    assert "corrected rather than deleted" in str(found["correction_status"])
+
+
+def test_report_142_short_intervals_are_infeasible_at_any_marked_fraction() -> None:
+    from canine_onc.escape.l6_marking_independence import schedule_feasibility
+
+    for interval in (1.0, 2.0, 3.5):
+        assert schedule_feasibility(interval)["marked_fraction_needed_at_floor"] is None
+    weekly = schedule_feasibility(7.0)
+    assert weekly["marked_fraction_needed_at_floor"] == 0.8611
+    assert weekly["marked_fraction_needed_at_ceiling"] == 0.7764
+    # The ceiling effector rate is the easier corner, as it must be.
+    assert (
+        weekly["marked_fraction_needed_at_ceiling"] < weekly["marked_fraction_needed_at_floor"]
+    )
+    with pytest.raises(ValueError):
+        schedule_feasibility(0.0)
+
+
+def test_report_142_the_cap_selects_a_longer_interval_than_report_141_did() -> None:
+    from canine_onc.escape.l6_marking_independence import schedule_optimum
+
+    optimum = schedule_optimum()
+    floor = optimum["optimum_at_floor"]
+    ceiling = optimum["optimum_at_ceiling"]
+    assert floor["interval_days"] == 9.6
+    assert floor["fractions"] == 14
+    assert ceiling["fractions"] == 9
+    # Both optima fit inside the tolerated course; report 141's 6.2 day answer pointed the
+    # other way, towards compression.
+    assert floor["fractions"] <= 25 and ceiling["fractions"] <= 25
+    assert floor["interval_days"] > 6.2
+    assert "longer interval" in str(optimum["the_cap_selects"])
+    with pytest.raises(ValueError):
+        schedule_optimum(marked_fraction=0.0)
+
+
+def test_report_142_requirement_rose_above_report_141s() -> None:
+    from canine_onc.escape.l6_marking_independence import binding_marking_requirement
+
+    requirement = binding_marking_requirement()
+    assert requirement["required_at_floor_rate"] == 0.8611
+    assert requirement["report_141_requirement_for_comparison"] == 0.6154
+    assert requirement["required_at_floor_rate"] > requirement["report_141_requirement_for_comparison"]
+    assert list(requirement["infeasible_intervals"]) == [1.0, 2.0, 3.5]
+    assert "strictly stronger" in str(requirement["why_it_rose"])
+
+
+def test_report_142_independence_would_close_it_in_three_arms() -> None:
+    from canine_onc.escape.l6_marking_independence import independent_mechanisms_required
+
+    stack = independent_mechanisms_required(0.5)
+    assert stack["independent_mechanisms_required"] == 3
+    assert stack["achieved_by_that_many"] >= stack["required_marked_fraction"]
+    # The arithmetic is reported and the premise is denied in the same breath.
+    assert stack["premise_holds"] is False
+    assert "do not" in str(stack["why_not"])
+    # A weaker per-arm probability needs more arms.
+    assert independent_mechanisms_required(0.3)["independent_mechanisms_required"] > 3
+    with pytest.raises(ValueError):
+        independent_mechanisms_required(0.0)
+    with pytest.raises(ValueError):
+        independent_mechanisms_required(1.0)
+
+
+def test_report_142_no_mechanism_is_both_node_independent_and_in_situ() -> None:
+    from canine_onc.escape.l6_marking_independence import (
+        MarkingMechanism,
+        named_marking_mechanisms,
+        the_stack_is_not_independent,
+    )
+
+    mechanisms = named_marking_mechanisms()
+    assert len(mechanisms) == 7
+    assert all(m.source for m in mechanisms)
+    # The whole refusal: the two properties never co-occur.
+    assert not any(m.is_usable_here for m in mechanisms)
+    assert any(m.routes_through_eif2a for m in mechanisms)
+    assert any(not m.routes_through_eif2a for m in mechanisms)
+    stack = the_stack_is_not_independent()
+    assert stack["verdict"] == "REFUSED"
+    assert stack["refusal_is"] == "structural"
+    assert stack["both_independent_and_reaching"] == ()
+    assert "required" in str(stack["the_node_is_required_not_correlated"])
+    assert "25749194" in str(stack["the_node_is_required_not_correlated"])
+    assert "32938586" in str(stack["the_node_is_suppressible_at_one_point"])
+    with pytest.raises(ValueError):
+        MarkingMechanism(
+            name="",
+            how_it_marks="x",
+            routes_through_eif2a=True,
+            reaches_endoneurium_in_situ=True,
+            source="s",
+        )
+
+
+def test_report_142_the_bypass_marks_cells_in_culture_only() -> None:
+    from canine_onc.escape.l6_marking_independence import the_bypass_requires_the_cells_in_a_dish
+
+    bypass = the_bypass_requires_the_cells_in_a_dish()
+    # The steelman is granted, then located.
+    assert bypass["bypass_exists"] is True
+    assert bypass["marks_a_cell_already_resident_in_a_tissue"] is False
+    assert "culture" in str(bypass["marking_happens"])
+    assert set(bypass["sources"]) == {"PMID 21270533", "PMID 23166014"}
+
+
+def test_report_142_requirement_collapses_onto_one_shared_parameter() -> None:
+    from canine_onc.escape.l6_marking_independence import (
+        the_requirement_collapses_onto_one_parameter,
+    )
+
+    collapse = the_requirement_collapses_onto_one_parameter()
+    assert collapse["is_a_count_of_arms_a_lever"] is False
+    assert collapse["holds_for_every_value_of_the_competent_fraction"] is True
+    assert "eIF2alpha-competent fraction" in str(collapse["requirement_after"])
+    # Reports 139 and 140 each left a denominator unowned; this one declines to add a third.
+    assert "no third unowned denominator" in str(collapse["so_the_fraction_need_not_be_swept"])
+
+
+def test_report_142_sweep_varies_and_declares_its_dead_premise() -> None:
+    from canine_onc.escape.l6_marking_independence import sweep_per_arm_marking_probability
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_per_arm_marking_probability()
+    # Not report 138's degenerate sweep: the inner test genuinely varies across the range.
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0 < result.n_closed < result.n_samples
+    assert any("refuses on mechanism" in c for c in result.contingent_on)
+    # More arms make the independent stack easier, so the closed fraction must not fall.
+    assert (
+        sweep_per_arm_marking_probability(n_arms=5).closed_fraction >= result.closed_fraction
+    )
+    with pytest.raises(ValueError):
+        sweep_per_arm_marking_probability(n_arms=0)
+
+
+def test_report_142_ninth_defect_form_without_claiming_new_coverage() -> None:
+    from canine_onc.escape.l6_marking_independence import the_ninth_form_of_the_defect_class
+
+    form = the_ninth_form_of_the_defect_class()
+    assert form["forms_now_enumerated"] == 9
+    assert form["forms_covered_syntactically"] == 3
+    assert "report 141" in str(form["found_in"])
+    assert "not encoded" in str(form["why_coverage_did_not_rise"])
+
+
+def test_report_142_decision_does_not_move_the_route() -> None:
+    from canine_onc.escape.l6_marking_independence import (
+        decide_marking_independence,
+        marking_independence_claim,
+    )
+
+    decision = decide_marking_independence()
+    assert decision["route_status"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["route_moved"] is False
+    assert decision["stack_verdict"] == "REFUSED"
+    assert decision["usable_mechanisms"] == ()
+    claim = marking_independence_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is False
+    assert claim.provenance.transfer_direction
+    assert "never to close a route" in claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) == 2
+    # The second input declines to invent a bracket rather than leaving one unowned.
+    assert "not assigned or swept" in claim.provenance.stipulated_inputs[1]

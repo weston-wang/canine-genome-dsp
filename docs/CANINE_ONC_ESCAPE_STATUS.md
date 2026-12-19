@@ -4253,3 +4253,39 @@ graded **DERIVED**, `load_bearing=False`; the independence assumption is declare
 refusal*, which is the safety direction report 135 got backwards.
 
 Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 142 — the marking stack refused on a shared node; report 141's cap omission
+
+**Module:** `canine_onc.escape.l6_marking_independence` (19 exports). **Route moved:** no.
+**Programme:** 9 closed / 1 partial (L6) / 0 open → NOT DURABLE.
+
+Two findings, both self-correcting the sequence:
+
+1. **The fraction cap report 141 omitted.** `MAX_TOLERATED_CANINE_FRACTIONS = 25`
+   (`l6_target_marking_term`, a module report 141 already imports) bounds the course. Report 141
+   reported the daily corner as `{'shrinks': True, 'cycles': 367}` — **14.68×** the cap. Applying
+   the cap requires a per-cycle multiplier ≤ **0.4208** and raises the weekly marked-fraction
+   requirement from report 141's 0.6154 to **0.8611** at the floor effector rate (0.7764 at the
+   ceiling). The 1, 2 and 3.5 day intervals become infeasible at any marked fraction. This
+   **inverts report 141's schedule reading**: it searched for the largest interval that still
+   shrinks (6.2 d, pointing at compression); the cap selects a *longer* interval —
+   **9.6 d / 14 fractions** at the floor rate, 4.2 d / 9 at the ceiling. Ninth form of the defect
+   class; coverage stays 3 of 9.
+2. **The combination search over marking arms is closed by mechanism.** Under independence the
+   requirement needs three mechanisms at 0.5 each (0.875 ≥ 0.8611); sweeping per-arm probability
+   over (0.05, 0.95) for a three-arm stack gives PARAMETER_SENSITIVE 469/2002. The premise fails:
+   eIF2α phosphorylation is *required* for ecto-calreticulin exposure (PMID 25749194) and is
+   suppressible at that single node (PMID 32938586, B7-H4 on doxorubicin). Radiation,
+   photodynamic and sonodynamic ER stress, proteasome inhibition and anthracyclines all sit
+   upstream of it, so the stack's marked fraction is bounded by the eIF2α-competent fraction
+   regardless of arm count. The only demonstrated bypass — a calreticulin–vGPCR fusion carried to
+   the surface (PMID 21270533, PMID 23166014) — requires stable transfection **in culture**, and
+   the other node-independent marking is an exogenous opsonin, report 133's unmet term.
+
+**The dilemma (`THE_DILEMMA`).** In-situ marking that reaches the endoneurium shares a single
+suppressible node; marking independent of that node has no in-situ route to a nerve trunk. Of
+**7** mechanisms enumerated, **0** are both. Neither horn is a missing measurement.
+
+**Sources credited:** PMID 25749194, PMID 32938586, PMID 33243969 (ICD marker methodology),
+PMID 21270533, PMID 23166014. Composed with the platform's own fraction cap
+(`l6_target_marking_term`), report 133's resident nerve effector bracket and report 141's operator.

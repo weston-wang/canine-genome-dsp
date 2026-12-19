@@ -3583,3 +3583,33 @@ assumption was used to support a refusal. Here the safety direction matches the 
 
 Claim graded DERIVED, `load_bearing=False`, two stipulated inputs. Every term moves away from
 closure. L6 remains PARTIAL; the programme remains NOT DURABLE.
+
+## Report 142 — the marking stack is refused on a shared node, and report 141 omitted a cap
+
+`canine_onc.escape.l6_marking_independence` corrects report 141 and closes the combination search
+over L6 marking arms. Limits of both findings:
+
+- **The cap correction is arithmetic, not new evidence.** `MAX_TOLERATED_CANINE_FRACTIONS = 25`
+  was already in the platform; report 141 simply did not apply it to the counts it returned.
+  Applying it raises the weekly marked-fraction requirement from 0.6154 to **0.8611** at the floor
+  effector rate and makes the 1, 2 and 3.5 day intervals infeasible at *any* marked fraction.
+  Report 141's own arithmetic is unchanged and is retained; it is marked corrected, not deleted.
+- **The schedule optimum is a model result, not a demonstrated schedule.** 9.6 days / 14 fractions
+  at the floor rate and 4.2 days / 9 at the ceiling come from the composed operator, not from any
+  canine course. The weekly interval remains the only interval with canine evidence behind it.
+- **The eIF2α requirement is a transfer.** It was established in murine and human cell systems
+  ([PMID 25749194](https://doi.org/10.1016/j.semcancer.2015.02.004),
+  [PMID 32938586](https://doi.org/10.1158/2159-8290.CD-20-0402)), not in canine peripheral nerve.
+  If it does not hold there, the independence arithmetic reopens. The claim is graded TRANSFERRED
+  and is not load-bearing.
+- **The eIF2α-competent fraction is deliberately unassigned.** Reports 139 and 140 each left a
+  denominator unowned; this report declines to add a third. The ceiling argument holds for every
+  value of the fraction, so no bracket is stipulated and none is swept.
+- **The three-arm sweep describes a stack that cannot be built.** It is reported because the
+  directive asks for the combination arithmetic, and its `contingent_on` names the dead premise.
+  PARAMETER_SENSITIVE at 469/2002.
+- **Defect-class coverage did not rise.** The ninth form is enumerated; syntactic coverage stays
+  at 3 of 9, because the mapping from a returned quantity to the bound that governs it is not
+  encoded anywhere in the platform.
+- **The route did not move.** L6 remains PARTIAL and the lymphoma programme remains NOT DURABLE.
+  The report makes the refusal sharper, not weaker.

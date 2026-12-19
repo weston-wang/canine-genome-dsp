@@ -847,7 +847,35 @@
           "PMID 28912896"
         ],
         "negative_result": true,
-        "is_correction": true
+        "is_correction": true,
+        "corrected_by": "CP-117 (report 142): report 141 reported cycles_to_eradication as 'shrinks: True, cycles: 367' without applying the platform's own MAX_TOLERATED_CANINE_FRACTIONS = 25, which it already imports",
+        "correction": "the daily corner is infeasible at 14.68x the cap, not merely slow; the weekly marked-fraction requirement rises 0.6154 -> 0.8611 at the floor effector rate, and the optimal interval is longer, not shorter"
+      },
+      {
+        "id": "CP-117",
+        "report": "reports/142_the_marking_stack_and_the_cap_report_141_omitted.md",
+        "module": "canine_onc.escape.l6_marking_independence",
+        "claim": "The L6 combination search over marking arms is closed by mechanism rather than exhausted by enumeration: applying the platform's own 25-fraction cap raises the weekly marked-fraction requirement to 0.8611 at the floor effector rate and makes 1, 2 and 3.5 day intervals infeasible at any marked fraction, and the stack that would meet the requirement under independence is refused because every in-situ marking modality reaching the endoneurium requires eIF2alpha phosphorylation for ecto-calreticulin exposure, a single suppressible node.",
+        "claim_level": "computationally_predicted",
+        "route": "L6",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "TRANSFERRED",
+        "load_bearing": false,
+        "sources": [
+          "PMID 25749194",
+          "PMID 32938586",
+          "PMID 33243969",
+          "PMID 21270533",
+          "PMID 23166014"
+        ],
+        "corrects": "CP-116 (report 141): the fraction cap was not applied, so shrinkage was reported as feasibility and the schedule search pointed at compression",
+        "defect_class_form": "ninth: a quantity reported as a verdict while a cap on it sits in an imported module; syntactic coverage stays 3 of 9",
+        "falsifiers": [
+          "evidence that canine lymphoma ecto-calreticulin exposure does not require eIF2alpha phosphorylation",
+          "an in-situ marking mechanism independent of that node",
+          "a canine course tolerating substantially more than 25 fractions"
+        ]
       }
     ],
     "proposed": [
