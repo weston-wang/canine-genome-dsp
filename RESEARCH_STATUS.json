@@ -963,7 +963,9 @@
           "a demonstration that transduced monocytes engraft into epineurium but not endoneurium would relocate the residue back to report 133's spatial term",
           "loss of CD20 on quiescent sanctuary-resident cells would surface L2 inside L6",
           "any change making beta enter the coupled cap with a negative sign would break the monotonicity finding, which is why the suite asserts it over all 405 combinations"
-        ]
+        ],
+        "corrected_by": "CP-123",
+        "correction": "Report 148 retires this entry's 29.96% retained-efficiency requirement as MISCONCEIVED. It priced an opsonin-to-CAR substitution against a reference rate measured with no opsonin: the bracket's increments come from PMID 30602457, anti-CD47 (Hu5F9-G4) monotherapy, as l6_effector_reach.MICROGLIAL_PHAGOCYTIC_INDEX records. The arithmetic was correct; the reference mechanism was wrong. The structural move -- put the modification on the effector, because the cell crosses and the agent does not -- survives, with SIRPalpha disruption replacing the chimeric antigen receptor as its payload."
       },
       {
         "id": "CP-122",
@@ -987,6 +989,28 @@
           "a contrast-enhanced MRI in a canine neurolymphomatosis case showing nerve enhancement would reopen the hypothesis, and it is a study done in ordinary work-up rather than a purpose-built experiment",
           "any canine report of a systemically administered antibody with a measurable effect on an intraneural lymphoma deposit",
           "a canine case series with contrast-enhanced imaging and no enhancement would convert this from 'not shown' to 'shown not'"
+        ]
+      },
+      {
+        "id": "CP-123",
+        "report": "reports/148_the_deficit_is_the_brake_not_the_signal.md",
+        "module": "canine_onc.escape.l6_brake_not_signal",
+        "claim": "A SELF-CORRECTION of CP-121. The compartment's phagocytic bracket of 0.3304-1.0477/day was measured under anti-CD47 monotherapy with no opsonin (PMID 30602457, stored in l6_effector_reach.MICROGLIAL_PHAGOCYTIC_INDEX), so report 146's 29.96% retained-efficiency requirement priced a substitution that does not occur and is retired as misconceived. The platform's own canine evidence refutes report 133's fifth term: PMID 27856424 engulfed viable canine CLBL-1 DLBCL with canine macrophages, no opsonin and no phosphatidylserine exposure, leaving 50% of treated animals with no evidence of disease at 200 days (P = 0.002) while every control progressed -- a censored shape, the only one report 034 permits to close. The deficit is therefore the brake-release agent, which the arm's own stored cns_access of 0.002 says does not reach the compartment. Report 146's structural move survives with its payload replaced: what belongs on the effector is disruption of SIRPalpha, not a chimeric antigen receptor, and because the bracket already measures brake release with endogenous signals there is no efficiency transfer left to price.",
+        "claim_level": "computationally_predicted",
+        "route": "L6",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "DERIVED",
+        "load_bearing": true,
+        "corrects": "CP-121",
+        "the_error_was_not_arithmetic": "report 146's 29.96% followed correctly from the bracket it used; the error was reading that bracket as antibody-directed when the module storing it records anti-CD47 monotherapy, which made the whole substitution it priced the wrong one. The package already carried the fact: cd47_phagocytic_arm's docstring states the load-bearing experiment gave no opsonising antibody.",
+        "what_remains": "epsilon, the relative engulfability of a viable versus an apoptotic cell, required 0.0769 at a 16 h cycle to 0.2727 at 48 h and owned by l8_clearance_mass_balance -- demonstrably above zero and unmeasured in magnitude; and that no engrafting SIRPalpha-disrupted effector has been demonstrated in ANY species, which is distinguished from 'not demonstrated in dogs'.",
+        "refuses_to_fabricate": "a 50%-disease-free fraction in an NSG host is an endpoint of a different kind from a relative engulfability; this report declines to convert one into the other",
+        "method_note": "this module's first draft declared CD47_ARM_CNS_ACCESS = 0.002 while claiming to read it, which is the duplicate-ownership defect defect_class_audit tracks. It now reads the value from the constructed arm and verifies the trait is rate-invariant across four rates rather than assuming it.",
+        "falsifiers": [
+          "a measured epsilon below 0.0769 would refute the corrected arm outright",
+          "a demonstration that SIRPalpha disruption on the effector does not reproduce the engulfment that CD47 blockade on the target produces -- testable in vitro on canine cells with the assay PMID 27856424 already ran -- would break the substitution",
+          "an upward revision of cd47_phagocytic_arm's cns_access on measured canine CNS or endoneurial exposure would weaken the delivery term without needing an engineered effector at all"
         ]
       }
     ],

@@ -4487,3 +4487,45 @@ effector is promoted from one option to **the only remaining route**, raising th
 requirement without meeting it.
 
 **No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 148 — the deficit is the brake, not the signal (`l6_brake_not_signal`)
+
+`src/canine_onc/escape/l6_brake_not_signal.py`. **A self-correction of CP-121 (report 146).**
+
+**The error.** Report 146 described the 0.3304–1.0477/day phagocytic bracket as "the antibody-directed
+rate" and asked a receptor-carrying effector to retain 29.96% of it. But
+`l6_effector_reach.MICROGLIAL_PHAGOCYTIC_INDEX` records its own provenance as *"PMID 30602457,
+orthotopic T387 glioma, 250 ug Hu5F9-G4 i.p. three times weekly"* — **anti-CD47 monotherapy, no
+opsonin**. The substitution report 146 priced does not occur, so **the 29.96% requirement is retired
+as misconceived, not revised.** The package already carried the fact: `cd47_phagocytic_arm`'s
+docstring states the load-bearing experiment "gave **no** opsonising antibody."
+
+**Report 133's term 5 is refuted by the platform's own canine data.** PMID 27856424 — recorded there
+as *"not a transfer candidate looking for a canine analogue. It is canine work"* — used high-affinity
+SIRPα variants against **canine** CD47, with **canine** macrophages from three dogs phagocytosing
+**canine** CLBL-1 DLBCL, and in vivo left **50% of treated animals with no evidence of disease at 200
+days (P = 0.002)** while every control progressed. Viable canine lymphoma, **no opsonin, no PS
+exposure**, censored survival shape. The target surface signal is not the deficit.
+
+**The deficit is the agent.** `cd47_phagocytic_arm` carries **`cns_access = 0.002`** — CV1-hIgG4 is an
+Fc fusion and reaches the compartment at the antibody ratio. Report 133's terms 5 and 6 both say
+"opsonin"; read against the arm's actual reference condition they collapse into one term about a
+**CD47/SIRPα antagonist** that does not arrive.
+
+**The corrected third horn.** Report 146's structure survives with its payload replaced: what belongs
+on the effector is **disruption of SIRPα** (brake release, which is the deficit), not a CAR
+(recognition, which is not). Because the bracket already measures brake release with endogenous
+signals, an effector whose brake is released genetically operates under **the same mechanism the
+bracket measures** — so **no efficiency transfer remains to price**.
+
+**What remains:** ε, the relative engulfability of a viable versus an apoptotic cell (required
+**0.0769–0.2727**, owned by `l8_clearance_mass_balance`, "demonstrably above zero", magnitude
+unmeasured — and this report refuses to manufacture it from a disease-free fraction in an NSG host);
+and that **no engrafting SIRPα-disrupted effector has been demonstrated in any species**, which is
+distinguished from "not demonstrated in dogs".
+
+**Method note:** this module's own first draft declared `CD47_ARM_CNS_ACCESS = 0.002` while claiming
+to read it — the duplicate-ownership defect `defect_class_audit` tracks. It now reads from the
+constructed arm and verifies rate-invariance across four rates.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**

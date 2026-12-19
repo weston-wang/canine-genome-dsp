@@ -3791,3 +3791,37 @@ a second canine therapeutic failure in this compartment (PMID 24419974, lomustin
 ineffective) is inventoried alongside PMID 41495378; and report 146's receptor-carrying effector is
 promoted from one option to the only remaining one, which raises the value of its 29.96%
 retained-efficiency requirement without meeting it. **L6 remains PARTIAL.**
+
+## Report 148 — a self-correction, and what it does not fix
+
+**Report 146's 29.96% retained-efficiency requirement is retired as misconceived.** It priced an
+opsonin→CAR substitution against a reference rate measured with **no opsonin**: the bracket's
+increments come from PMID 30602457, anti-CD47 (Hu5F9-G4) monotherapy, as the module storing them
+records. The arithmetic was correct; the reference mechanism was not, which voids the number. The
+package already said so — `cd47_phagocytic_arm`'s docstring states the load-bearing experiment "gave
+**no** opsonising antibody" — and report 146 did not consult it. **Recorded as an error of mine, not
+as a refinement.**
+
+What the correction does not fix:
+
+- **ε is still unmeasured.** The replacement requirement (0.0769 at a 16 h cycle to 0.2727 at 48 h,
+  owned by `l8_clearance_mass_balance`) is "demonstrably above zero" on PMID 27856424's in-vivo arm
+  and has no measured magnitude. This report explicitly refuses to convert a 50%-disease-free fraction
+  in an NSG host into a numeric ε: that is an endpoint of a different kind.
+- **The construct does not exist anywhere.** No engrafting SIRPα-disrupted effector has been
+  demonstrated in any species. Invariant 7's "not demonstrated in dogs is not itself a gap" does not
+  cover "not demonstrated anywhere", and the distinction is made rather than blurred.
+- **PMID 27856424's in-vivo host is NSG and its in-vivo effector murine**, even though its in-vitro
+  effector is canine. The 50%/200-day figure is used to refute the opsonin premise, not to grant a
+  rate.
+- **PMID 30602457 is glioma.** Report 133 already recorded the bracket as transferred from CNS
+  increments into nerve; correcting what the increments *measure* does not undo that transfer.
+- **Report 147's spatial term still stands.** Whether an engrafting cell reaches the endoneurium of a
+  nerve *trunk*, as opposed to the resident PNS pool, is unchanged by this correction.
+- **Tolerability is not priced.** SIRPα disruption removes a brake that normal cells also rely on;
+  this module prices eradication only.
+
+**A defect caught in this module's own first draft:** it declared `CD47_ARM_CNS_ACCESS = 0.002` while
+claiming to read it — a second owner for a number `cd47_phagocytic_arm` already holds, the exact
+duplicate-ownership defect `defect_class_audit` tracks. It now reads the value from the constructed
+arm, and verifies the trait is rate-invariant rather than assuming it. **L6 remains PARTIAL.**

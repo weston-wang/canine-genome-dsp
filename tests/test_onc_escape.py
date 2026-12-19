@@ -19496,3 +19496,130 @@ def test_report_147_moves_no_route_and_redefines_no_bar() -> None:
     assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in source
     assert "\nLYMPHOMA_BAR_PER_DAY" not in source
     assert "\nGUARDED_BAR_PER_DAY =" not in source
+
+
+def test_report_148_the_bracket_was_measured_without_an_opsonin() -> None:
+    """The reference condition for the phagocytic bracket is anti-CD47 monotherapy."""
+    ref = escape.the_bracket_was_measured_under_brake_release()
+    assert ref["opsonin_present"] is False
+    assert ref["source"] == "PMID 30602457"
+    assert "Hu5F9-G4" in str(ref["regimen"])
+    assert "brake release" in str(ref["agent_class"])
+    assert ref["so_report_146_mischaracterised_it"] is True
+    # the provenance really is recorded where this claims it is
+    owner = pathlib.Path("src/canine_onc/escape/l6_effector_reach.py").read_text()
+    marker = owner.index("MICROGLIAL_PHAGOCYTIC_INDEX: dict")
+    assert "Hu5F9-G4" in owner[marker - 500 : marker]
+    assert "30602457" in owner[marker - 500 : marker]
+
+
+def test_report_148_retires_report_146s_requirement_rather_than_revising_it() -> None:
+    """A number computed against the wrong reference mechanism is void, not adjustable."""
+    retirement = escape.no_efficiency_transfer_remains()
+    assert retirement["status"] == "RETIRED AS MISCONCEIVED"
+    assert retirement["corrects"] == "CP-121 (report 146)"
+    assert retirement["this_is_a_self_correction"] is True
+    # it names the figure it retires, and that figure is still what report 146 computes
+    assert retirement["report_146_requirement"] == pytest.approx(0.299637, abs=1e-6)
+    assert escape.required_receptor_efficiency()[
+        "required_fraction_at_the_floor"
+    ] == pytest.approx(retirement["report_146_requirement"], abs=1e-6)
+
+
+def test_report_148_the_canine_arm_refutes_the_opsonin_premise() -> None:
+    """Viable canine lymphoma engulfed with no opsonin and no PS, to a censored endpoint."""
+    arm = escape.the_canine_arm_refutes_the_opsonin_premise()
+    assert arm["opsonin_present"] is False
+    assert arm["phosphatidylserine_exposed"] is False
+    assert "27856424" in str(arm["source"])
+    assert "censored" in str(arm["survival_shape"])
+    assert "200 days" in str(arm["in_vivo"])
+    # the host caveat is carried, not omitted
+    assert "NSG" in str(arm["host_caveat"])
+    assert "not to grant a rate" in str(arm["host_caveat"])
+
+
+def test_report_148_both_unmet_terms_collapse_onto_the_agent() -> None:
+    """Report 133's terms 5 and 6 both say 'opsonin'; corrected, both say 'antagonist'."""
+    terms = escape.report_133_terms_5_and_6_collapse_into_one()
+    assert len(terms) == 2
+    assert all("opsonin" in t.as_written for t in terms)
+    signal, delivery = terms
+    assert "not missing" in signal.as_corrected
+    assert "CD47/SIRPalpha antagonist" in delivery.as_corrected
+    assert "cns_access" in delivery.as_corrected
+
+
+def test_report_148_reads_cns_access_from_the_arm_that_owns_it() -> None:
+    """Declaring the coefficient here would be the duplicate-ownership defect."""
+    assert escape.cd47_arm_cns_access() == 0.002
+    invariance = escape.cns_access_does_not_depend_on_the_rate()
+    assert invariance["is_invariant"] is True
+    assert invariance["value"] == 0.002
+    assert len(invariance["rates_probed"]) >= 4
+    # and the module does not carry the number as its own module-level constant
+    source = pathlib.Path("src/canine_onc/escape/l6_brake_not_signal.py").read_text()
+    assert "CD47_ARM_CNS_ACCESS" not in source
+    assert "cd47_arm(net_rate_per_day=" in source
+
+
+def test_report_148_the_corrected_third_horn_swaps_payload_not_structure() -> None:
+    """Report 146's move survives; what rides on the effector changes."""
+    horn = escape.the_corrected_third_horn()
+    assert horn["report_146_structure_retained"] is True
+    assert horn["report_146_payload_replaced"] is True
+    assert "chimeric antigen receptor" in str(horn["report_146_put_on_the_effector"])
+    assert "SIRPalpha" in str(horn["what_belongs_on_the_effector"])
+    assert "brake release" in str(horn["what_belongs_on_the_effector"])
+    # it still rests on the measured premise that the cell crosses
+    assert "32284604" in str(horn["why_it_works_structurally"])
+
+
+def test_report_148_epsilon_is_read_from_the_module_that_owns_it() -> None:
+    """The replacement requirement is the platform's own, not a new number."""
+    epsilon = escape.epsilon_is_what_remains()
+    assert epsilon["owned_by"] == "l8_clearance_mass_balance"
+    required = epsilon["required_at_cycle_hours"]
+    assert set(required) == {16.0, 48.0}
+    assert required[16.0] == pytest.approx(0.0769, abs=1e-4)
+    assert required[48.0] == pytest.approx(0.2727, abs=1e-4)
+    # and it refuses to manufacture a value from a different kind of endpoint
+    assert "would be fabricating a value" in str(
+        epsilon["this_module_does_not_convert_that_into_a_number"]
+    )
+
+
+def test_report_148_distinguishes_not_in_dogs_from_not_anywhere() -> None:
+    """Invariant 7's exemption is applied to the right statement, not stretched."""
+    missing = escape.what_is_not_demonstrated_anywhere()
+    assert len(missing) == 3
+    joined = " ".join(missing)
+    assert "not demonstrated in dogs' is not itself a gap" in joined
+    assert "not demonstrated anywhere" in joined
+    assert "SIRPalpha-disrupted effector" in joined
+    # report 147's surviving spatial term is carried forward, not quietly dropped
+    assert "report 147 left" in joined
+
+
+def test_report_148_is_a_self_correction_that_moves_no_route() -> None:
+    """A correction is not a closure."""
+    decision = escape.decide_brake_not_signal()
+    assert decision["is_a_self_correction"] is True
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["epsilon_measured"] is False
+    assert decision["construct_demonstrated_anywhere"] is False
+    assert decision["terms_corrected"] == 2
+    claim = escape.brake_not_signal_claim()
+    assert claim.load_bearing is True, "it corrects a load-bearing claim, so it is one"
+    assert claim.provenance.grade is Grade.DERIVED
+    assert "self-correction of CP-121" in claim.provenance.note
+    assert "was not arithmetic" in claim.provenance.note
+
+
+def test_report_148_does_not_redefine_the_bar() -> None:
+    """Still thirteen definitions, and this module imports rather than adding a fourteenth."""
+    source = pathlib.Path("src/canine_onc/escape/l6_brake_not_signal.py").read_text()
+    assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in source
+    assert "\nLYMPHOMA_BAR_PER_DAY" not in source
+    assert "\nGUARDED_BAR_PER_DAY =" not in source
