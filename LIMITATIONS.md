@@ -4347,3 +4347,44 @@ What this does **not** establish:
   with taking a minimum over space. The two are not combined here.
 
 **No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**
+
+## Report 163 — effector persistence is bounded, and what that still leaves open
+
+Report 163 bounds the quantity report 162 declared unmeasured, and the bounds come out above the
+requirement. That does not close route L6, and these are the reasons.
+
+- **Every figure is transferred.** Mouse two-photon microglial imaging (PMID 28076784), mouse
+  brain-resident macrophage epigenetics (PMID 29643512), murine and human tissue-macrophage states
+  (PMID 39043180), human monocytes (PMID 24192057), bovine mononuclear cells (PMID 30794653). There
+  is no canine microglial proliferation index and no canine innate-memory duration anywhere in this
+  report.
+- **The readout that persists is not the readout that kills.** What persists for at least six months
+  is epigenetic reprogramming and an inflammatory transcriptional phenotype. What report 162's `A`
+  must be is the fraction of effectors at which a measured phagocytic-index increase against an
+  opsonised target is realised. These are different assays on the same cells, and no published work
+  connects their decay constants. This is the binding limitation of the report and it is a mismatch,
+  not a missing number.
+- **Site does not transfer freely inside the resident myeloid compartment.** PMID 30794653 found
+  circulating bovine mononuclear cells trained for at least three months while alveolar macrophages
+  — the resident pool at the exposed site — were **not** trained. It is the only large-animal study
+  here that separated the two, and it separated them against this argument. It is carried as an open
+  counter-finding. The argument offered on the other side (aerosol BCG trains blood via bone-marrow
+  progenitors, a route remote from the resident cell, whereas report 162's stimulus is local) is an
+  argument and not a measurement.
+- **The induction half-time is still unmeasured.** Bounding the decay constant does not pin the
+  induction one, and the requirement on decay depends on induction. What is published is a
+  requirement surface over two constants, one bounded and one not.
+- **None of the four persistence papers fits a decay constant.** Each reports the state still present
+  at a time. The implied half-lives in `observation_audit` rest on an assumed residual fraction (10%
+  by default), which is a stipulation; `residual_fraction_that_would_refuse` publishes the residual
+  at which the observation would be compatible with failing, so the reader can substitute their own.
+- **Replacement neutrality is mean-field.** It holds in expectation over the pool, not cell by cell,
+  and it assumes the dividing neighbour carries the pool's average activated fraction. PMID 28076784's
+  spatial coupling of death to a nearby division supports that and does not prove it.
+- **The Monte Carlo's unanimous sub-range is a restatement, not evidence.** Every draw above the
+  cellular ceiling meets the requirement because the ceiling exceeds the requirement by construction.
+  That figure is published labelled as a restatement of `no_cellular_channel_refuses`; the
+  informative content is the 50.4% over the full refusing range.
+- **The spatial problem is untouched and is now the governing objection.** Report 159's worst region
+  still gives a net rate of −0.01665/day. A mean activation in time has not been combined with a
+  minimum over space, and the two do not commute.

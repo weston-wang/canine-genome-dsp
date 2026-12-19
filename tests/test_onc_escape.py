@@ -21890,3 +21890,117 @@ def test_the_regimen_that_demonstrated_the_mechanism_was_near_continuous() -> No
     assert dose["apoptosis_threshold_micromolar"] == 500.0
     assert "nothing here prices" in dose["what_it_does_not_mean"].lower()
     assert "penetration" in dose["what_it_does_not_mean"].lower()
+
+
+def test_report_163_no_cellular_channel_refuses_and_the_ceiling_is_the_human_index() -> None:
+    """The binding cellular ceiling clears report 162's worst-case requirement."""
+    result = escape.no_cellular_channel_refuses()
+    assert result["every_channel_clears"] is True
+    assert float(result["smallest_headroom"]) > 1.0
+    # The binding channel must be the fastest rate, i.e. the human proliferation index.
+    channels = escape.cellular_channels()
+    fastest = max(channels, key=lambda c: c.rate_per_day)
+    assert fastest.rate_per_day == escape.HUMAN_MICROGLIAL_PROLIFERATION_INDEX
+    assert math.isclose(
+        float(result["binding_ceiling_days"]), fastest.half_life_days, rel_tol=1e-12
+    )
+    # And it must be read from report 162, not restated.
+    best, worst = escape.requirement_bracket_days()
+    grid = [
+        r.required_decay_half_life_days
+        for r in escape.requirement_grid()
+        if r.stratum == "MGMT-proficient" and r.required_decay_half_life_days is not None
+    ]
+    assert math.isclose(best, min(grid), rel_tol=1e-12)
+    assert math.isclose(worst, max(grid), rel_tol=1e-12)
+    assert float(result["binding_ceiling_days"]) >= worst
+
+
+def test_report_163_does_not_restate_report_162s_requirement_as_a_literal() -> None:
+    """Report 162's requirement figures must not appear as numeric literals here."""
+    source = pathlib.Path(
+        inspect.getsourcefile(escape.l6_effector_persistence_ceiling)  # type: ignore[arg-type]
+    ).read_text()
+    owned = {
+        round(float(r.required_decay_half_life_days), 2)
+        for r in escape.requirement_grid()
+        if r.required_decay_half_life_days is not None
+    }
+    tree = ast.parse(source)
+    literals = {
+        round(float(node.value), 2)
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float))
+        and not isinstance(node.value, bool)
+    }
+    assert not (owned & literals), f"restated as literals: {sorted(owned & literals)}"
+
+
+def test_report_163_replacement_is_neutral_only_without_influx() -> None:
+    """The dilution term vanishes under local self-renewal and returns under influx."""
+    result = escape.replacement_does_not_dilute_a_self_renewing_pool()
+    assert result["replacement_is_neutral"] is True
+    assert math.isclose(float(result["net_change_in_activated_fraction_per_day"]), 0.0, abs_tol=1e-15)
+    assert "recruitment" in str(result["what_would_make_it_dilute"])
+    caveat = str(result["this_is_a_mean_field_argument"])
+    assert "in expectation" in caveat and "does not prove" in caveat
+    # The neutrality claim is tied to report 162's recruitment refusal, not asserted freely.
+    assert "F4/80" in str(result["what_would_make_it_dilute"])
+    assert escape.decide_activation_memory()["accumulation_by_recruitment"] == (
+        "REFUSED BY MEASUREMENT"
+    )
+
+
+def test_report_163_carries_the_bovine_resident_pool_refusal_as_open() -> None:
+    """The one counter-finding is reported as a refusal and is not explained away."""
+    counter = escape.the_only_resident_pool_tested_at_another_site_was_not_trained()
+    assert counter["pmid"] == "30794653"
+    assert "not trained" in str(counter["resident_pool_at_the_exposed_site"])
+    assert "trained" in str(counter["circulating_pool"])
+    assert "OPEN" in str(counter["how_it_is_carried"])
+    # Both directions must be stated: why it matters and why it is not decisive.
+    assert counter["why_it_matters_here"]
+    assert counter["why_it_is_not_decisive_either"]
+    # And the limitation list must repeat it rather than leave it only in that one function.
+    limits = escape.what_the_persistence_ceiling_does_not_show()
+    assert any("30794653" in item for item in limits)
+    assert any("canine" in item.lower() for item in limits)
+
+
+def test_report_163_the_monte_carlo_prior_can_refuse() -> None:
+    """Report 150's rule: a draw whose floor already clears measures the range, not the biology."""
+    monte = escape.persistence_monte_carlo(n=2000, seed=7)
+    best, _ = escape.requirement_bracket_days()
+    assert float(monte["half_life_prior_floor_days"]) < best
+    assert monte["the_prior_floor_is_below_the_requirement_so_the_draw_can_refuse"] is True
+    governing = float(monte["fraction_meeting_the_governing_stratum"])
+    assert 0.0 < governing < 1.0, "a draw that cannot refuse must not be reported as evidence"
+    # The sub-range above the cellular ceiling is unanimous by construction and must say so.
+    assert math.isclose(float(monte["fraction_of_those_meeting_the_governing_stratum"]), 1.0)
+    assert "restates" in str(monte["that_sub_range_is_unanimous_by_construction"])
+    # The sweep must also span a refusing range.
+    assert escape.sweep_state_half_life().verdict.name == "PARAMETER_SENSITIVE"
+
+
+def test_report_163_decision_does_not_move_the_route() -> None:
+    """One objection is lifted; the route and the programme stand."""
+    decision = escape.decide_persistence_ceiling()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+    assert decision["every_cellular_channel_clears"] is True
+    assert "report 161" in str(decision["objection_lifted"])
+    assert len(decision["objections_remaining"]) == 3  # type: ignore[arg-type]
+    assert any("159" in o for o in decision["objections_remaining"])  # type: ignore[union-attr]
+    assert decision["report_133_is_unaffected"] is True
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+    # The claim grades as transferred, scoped to the governing stratum, and names its stipulations.
+    claim = escape.persistence_ceiling_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) == 4
+    assert "phagocytic" in claim.provenance.stipulated_inputs[0]

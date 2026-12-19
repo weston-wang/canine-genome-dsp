@@ -5155,3 +5155,43 @@ moved. What changed is the character of the residue: fifty-one reports treated i
 marking problem, and it is now neither -- it is the persistence of an activated state in a resident
 pool, with a computed threshold of roughly a week, measured in no species. `report-162` tag; claim
 graded TRANSFERRED with four stipulated inputs.
+
+### Report 163 — the persistence residue is bounded by resident-myeloid biology
+
+`canine_onc.escape.l6_effector_persistence_ceiling` (24 exports, 6 tests). Prices the single quantity
+report 162 reduced route L6's residue to.
+
+**Cellular ceiling.** PMID 28076784 (Askew et al., *Cell Rep* 18:391–405, 2017; mouse two-photon
+imaging of identified microglia): resident death 1.23%/day, division 0.79%/day, population renewal
+~96 days, human proliferation index ~2%. Implied half-lives 56.35 d, 87.74 d, 34.66 d against report
+162's worst-case requirement of 22.16 d. **No cellular channel refuses**; smallest headroom 1.56×.
+
+**Observational floor.** PMID 29643512 (microglial epigenetic reprogramming ≥180 d in vivo), PMID
+39043180 (transplantable tissue-macrophage states to 90 d), PMID 24192057 (human monocytes to 90 d,
+less pronounced at 1 y), PMID 30794653 (bovine circulating cells to 90 d). For the nearest
+observation to be compatible with failing, its 180-day residual would have to be below 0.36% of the
+initial increment.
+
+**The dilution term is removed by report 162's own refusal.** A pool held at constant number by local
+coupled proliferation and apoptosis replaces a dying cell from its own activated fraction, so
+replacement is neutral in expectation; dilution needs influx, and influx is what the unchanged F4/80+
+count refuses. This also reconciles a ≥180-day state with a ~96-day population renewal without
+requiring mitotic inheritance.
+
+**Robustness.** `sweep_state_half_life` → PARAMETER_SENSITIVE, 0.6254 over 1–365 days (a bracket that
+can refuse at the floor). `persistence_monte_carlo` → 0.5042 of 20 000 samples meet the governing
+stratum over a prior whose floor is below the requirement; the unanimous sub-range above the cellular
+ceiling is published as an explicit restatement of `no_cellular_channel_refuses`.
+
+**Clean check.** `the_steady_state_pool_size_leaves_report_133_untouched`: turnover at 0.0123/day is
+3.7% of the slowest rate in report 133's `RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY`, and the pool's number
+is steady, so that bracket is unaffected.
+
+**Counter-finding, carried open.** PMID 30794653 found resident bovine alveolar macrophages **not**
+trained while circulating cells were — the only large-animal study here separating a resident pool
+from a circulating one, separating them against this argument.
+
+**Verdict.** Report 161's schedule refusal of the governing MGMT-proficient stratum no longer binds.
+Route L6 does **not** move: PARTIAL. Programme 9 closed / L6 partial / 0 open → **NOT DURABLE**. The
+governing objection becomes report 159's regional minimum in space, which no report has yet combined
+with a time average.
