@@ -3613,3 +3613,43 @@ over L6 marking arms. Limits of both findings:
   encoded anywhere in the platform.
 - **The route did not move.** L6 remains PARTIAL and the lymphoma programme remains NOT DURABLE.
   The report makes the refusal sharper, not weaker.
+
+## Report 143 — every axis of the L6 marking operator priced to its limit
+
+`canine_onc.escape.l6_axis_exhaustion` bounds the operator's search space in all four axes. Limits:
+
+- **The limits are counterfactual, not achievable states.** A perfect effector and complete arrest
+  of net growth are used to bound the search from the *favourable* side. The residue they leave is
+  a floor on the requirement, never a prediction of what any arm delivers. No arm in the platform
+  supplies either.
+- **The exhaustion is of one operator, not of L6.** It covers marking followed by resident
+  endoneurial phagocytosis. A cytotoxic reaching the endoneurium at lethal concentration does not
+  route through marking and is outside it; reports 111–132 refused that separately on delivery
+  grounds.
+- **Every number inherits the fraction cap.** `MAX_TOLERATED_CANINE_FRACTIONS = 25` is a platform
+  constant, not a measured canine tolerance for this schedule. A course tolerating substantially
+  more fractions loosens the cap and lowers every figure here, including the 0.5792 floor.
+- **The burden axis is reported as circular, not as refuted.** Debulking does lower the
+  requirement; it is dismissed because the 6.29–8.88 logs required must be achieved inside the
+  compartment whose clearance is the question. If an arm outside this operator were to supply that
+  debulking, the axis would become live.
+- **The agreement with report 137 is a consistency check, not independent evidence.** Both
+  derivations use the same lethal-burden sweep. What is independent is the *route*: one comes from
+  the mixture estimator, the other from the fraction cap. That makes the operator more credible; it
+  does not add biological evidence.
+- **0.5792 is not shown to be unmet.** It lies above report 137's censoring point, so the published
+  statistic cannot resolve whether the true marked fraction reaches it. The verdict recorded is
+  UNDECIDABLE, and the module explicitly declines to read the censoring point as a cap on truth.
+- **The route did not move.** L6 remains PARTIAL and the lymphoma programme remains NOT DURABLE.
+- **Report 143 turns three audit findings from genuine into spurious, and they still report.**
+  `audit_dependent_quantities()` rose from 18 findings to 21: `prose_only_values` now flags 0.5792
+  (in `l6_cycle_conjunction`) and 0.5386 / 0.5792 (in `l6_marking_identifiability`). Before this
+  report those flags were correct — no code could produce the pair. They are now computable as
+  `1 - required_cycle_multiplier(burden=b)` over the owned `LETHAL_BURDEN_SWEEP`. The flags persist
+  because `_ownership()` is AST-based: it reads literal numbers out of module-level constant
+  assignments and cannot see a value produced by a function. Owning the pair would mean hard-coding
+  literals that are also computed — two sources that can drift apart, which is the
+  `duplicate_ownership` defect the same audit tracks. **The code is therefore left as it is and the
+  residue is recorded rather than suppressed.** This is a limitation of the detector, not of the
+  modules: it cannot distinguish "no code produces this" from "a function produces this".
+  `no_drift_detected` remains True and every flagged value is numerically consistent.

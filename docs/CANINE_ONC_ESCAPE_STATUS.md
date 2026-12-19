@@ -4289,3 +4289,49 @@ suppressible node; marking independent of that node has no in-situ route to a ne
 **Sources credited:** PMID 25749194, PMID 32938586, PMID 33243969 (ICD marker methodology),
 PMID 21270533, PMID 23166014. Composed with the platform's own fraction cap
 (`l6_target_marking_term`), report 133's resident nerve effector bracket and report 141's operator.
+
+### Report 143 — every axis of the L6 marking operator priced to its limit
+
+**Module:** `canine_onc.escape.l6_axis_exhaustion` (17 exports). **Route moved:** no.
+**Programme:** 9 closed / 1 partial (L6) / 0 open → NOT DURABLE.
+
+Prices all four free quantities of the operator
+`[(1 − p) + p·exp(−r·dt)]·exp(g·dt)` against `multiplier^25 · B0 < 1`, at the weekly interval and
+the larger lethal burden:
+
+| axis | headroom | why it stops |
+|---|---:|---|
+| marking arms `p` | **0.0000** | report 142: shared eIF2α node |
+| effector rate `r` | **0.0852** | finite asymptote; bracket ceiling captures **99.4%** |
+| growth suppression `g` | **0.1967** | largest axis, only at complete arrest |
+| sanctuary burden `B0` | **circular** | 6.29–8.88 logs of in-sanctuary debulk |
+
+- **The effector axis is nearly spent.** A perfect effector still requires 0.7759; report 133's
+  bracket ceiling already delivers 0.7764. Boosting the effector buys **0.0005**. This settles the
+  question left open since report 131 — the effector was never the binding term and cannot be made
+  into one, and narrowing the 3.17× bracket is not worth doing for closure.
+- **Growth is the largest axis and sub-linear.** A 50% cut buys 0.0830 of the 0.1967 total, because
+  the term is exponential in the interval. At `g = 0` the requirement is `1 − cap` at every
+  interval.
+- **Consistency check that validates the operator.** The `g = 0` limit gives **(0.5386, 0.5792)**
+  over the burden sweep — *exactly* the bracket report 137 derived independently from the mixture
+  estimator (`requirement_sits_inside_the_blind_spot`). Two routes agreeing on the same pair is
+  evidence the operator is right. It also shows report 134's original 0.5792 was the correct limit
+  of the right calculation, not an error; reports 141/142 raised it by adding regrowth and the cap,
+  which the limit excludes by construction. Report 134 is retained unchanged.
+- **The residue.** Every axis at its limit simultaneously leaves **0.5792**, 0.0792 above report
+  137's censoring point, so the verdict is **UNDECIDABLE ON THE AVAILABLE STATISTIC** — reached
+  from a second direction — and explicitly *not* impossibility. `sweep_sanctuary_burden` is
+  PARAMETER_SENSITIVE at 136/2002.
+
+**Scope limit (`what_this_exhaustion_does_not_cover`).** This exhausts the marking-plus-phagocytosis
+operator only. A cytotoxic reaching the endoneurium at lethal concentration is outside it and was
+refused separately by reports 111–132 on delivery grounds.
+
+**Audit side-effect worth recording.** `audit_dependent_quantities()` went 18 → 21 findings:
+`prose_only_values` now flags the (0.5386, 0.5792) pair in `l6_cycle_conjunction` and
+`l6_marking_identifiability`. Report 143 makes that pair computable from owned constants
+(`1 - required_cycle_multiplier(burden=b)` over `LETHAL_BURDEN_SWEEP`), so the findings became
+spurious — but `_ownership()` is AST-based and cannot see computed ownership. Hard-coding the pair
+to silence it would create `duplicate_ownership` drift risk, so the code is unchanged and the
+residue is recorded. `no_drift_detected` stays True.

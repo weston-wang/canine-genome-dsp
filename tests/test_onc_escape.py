@@ -14705,7 +14705,20 @@ def test_report_119_finding_requires_its_provenance() -> None:
 
 
 def test_report_119_finding_counts_are_pinned() -> None:
-    """A NEW instance of the defect class moves one of these and fails this test on purpose."""
+    """A NEW instance of the defect class moves one of these and fails this test on purpose.
+
+    ``prose_only_values`` was pinned at 4 through report 142 and rose to 7 at report 143. The
+    three that moved it are the (0.5386, 0.5792) requirement pair in ``l6_cycle_conjunction`` and
+    ``l6_marking_identifiability``. That rise is a detector blind spot, not a new defect instance:
+    report 143 made the pair computable from owned constants as
+    ``1 - required_cycle_multiplier(burden=b)`` over ``LETHAL_BURDEN_SWEEP``, but ``_ownership`` is
+    AST-based and reads literals out of constant assignments, so it cannot see a value a function
+    produces. Hard-coding the pair into a constant to silence the check would put a literal
+    alongside a computed value -- the ``duplicate_ownership`` defect this same audit tracks -- so
+    the code is left alone and the pin is raised with the reason recorded here. The other two
+    counts are unchanged, which is what says no new unowned literal and no new duplicate owner
+    were introduced.
+    """
     from canine_onc.escape.defect_class_audit import (
         duplicate_ownership,
         prose_only_values,
@@ -14714,7 +14727,21 @@ def test_report_119_finding_counts_are_pinned() -> None:
 
     assert len(unowned_rate_literals()) == 1
     assert len(duplicate_ownership()) == 13
-    assert len(prose_only_values()) == 4
+    prose = prose_only_values()
+    assert len(prose) == 7
+    # Pin which values are involved, so a different value appearing still trips this test.
+    assert {round(f.value, 4) for f in prose} == {0.4598, 0.717, 0.333, 0.5386, 0.5792}
+    moved_it = {(f.module, round(f.value, 4)) for f in prose} - {
+        ("antibody_pharmacodynamics.py", 0.4598),
+        ("glucocorticoid_p53_independence.py", 0.717),
+        ("l7_stratification.py", 0.333),
+        ("orthogonal_arm_closure.py", 0.333),
+    }
+    assert moved_it == {
+        ("l6_cycle_conjunction.py", 0.5792),
+        ("l6_marking_identifiability.py", 0.5386),
+        ("l6_marking_identifiability.py", 0.5792),
+    }
 
 
 def test_report_119_the_audit_found_risk_not_drift() -> None:
@@ -18715,3 +18742,176 @@ def test_report_142_decision_does_not_move_the_route() -> None:
     assert len(claim.provenance.stipulated_inputs) == 2
     # The second input declines to invent a bracket rather than leaving one unowned.
     assert "not assigned or swept" in claim.provenance.stipulated_inputs[1]
+
+
+# ---------------------------------------------------------------------------
+# Report 143: every axis of the marking operator priced to its limit
+# ---------------------------------------------------------------------------
+
+
+def test_report_143_perfect_effector_still_leaves_a_requirement() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import requirement_at_perfect_effector
+
+    weekly = requirement_at_perfect_effector()
+    assert round(weekly, 4) == 0.7759
+    # Arresting growth removes the interval dependence entirely.
+    arrested = [
+        requirement_at_perfect_effector(dt, growth_per_day=0.0) for dt in (1.0, 7.0, 30.0)
+    ]
+    assert all(round(v, 4) == 0.5792 for v in arrested)
+    # A smaller starting burden loosens the cap and lowers the requirement.
+    assert requirement_at_perfect_effector(burden=2.5e8) < weekly
+    with pytest.raises(ValueError):
+        requirement_at_perfect_effector(0.0)
+    with pytest.raises(ValueError):
+        requirement_at_perfect_effector(growth_per_day=-1.0)
+
+
+def test_report_143_effector_axis_is_nearly_spent_before_it_starts() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import effector_axis_headroom
+
+    headroom = effector_axis_headroom()
+    assert headroom["required_at_bracket_floor"] == 0.8611
+    assert headroom["required_at_bracket_ceiling"] == 0.7764
+    assert headroom["required_at_perfect_effector"] == 0.7759
+    assert headroom["total_headroom"] == 0.0852
+    # The published bracket's ceiling already realises almost all of the axis.
+    assert headroom["fraction_already_captured_by_bracket_ceiling"] > 0.99
+    assert headroom["what_boosting_the_effector_buys"] < 0.001
+    # Longer intervals leave even less on the table.
+    assert effector_axis_headroom(14.0)["total_headroom"] < headroom["total_headroom"]
+
+
+def test_report_143_growth_is_the_largest_axis_and_still_bounded() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import growth_axis_headroom
+
+    growth = growth_axis_headroom()
+    ladder = growth["requirement_by_fractional_cut"]
+    assert ladder["cut_0_percent"] == 0.7759
+    assert ladder["cut_100_percent"] == 0.5792
+    # Monotone in the cut, and sub-linear: a 50% cut buys well under half the headroom.
+    values = [ladder[f"cut_{pct}_percent"] for pct in (0, 25, 50, 75, 100)]
+    assert all(b < a for a, b in itertools.pairwise(values))
+    half = ladder["cut_0_percent"] - ladder["cut_50_percent"]
+    assert half < 0.5 * growth["total_headroom"] + 1e-9
+    assert growth["total_headroom"] == 0.1967
+    assert growth["full_arrest_is_interval_independent"] is True
+
+
+def test_report_143_burden_axis_is_circular() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import (
+        burden_required_for_target,
+        the_burden_axis_is_circular,
+    )
+
+    circular = the_burden_axis_is_circular()
+    assert circular["verdict"] == "CIRCULAR"
+    assert circular["is_a_lever"] is False
+    # Reaching the censoring point needs the compartment essentially already cleared.
+    assert circular["debulk_required"]["to_reach_0.4922"] > 8.0
+    assert circular["debulk_required"]["to_reach_0.6000"] > 6.0
+    cheap = burden_required_for_target(0.70)
+    assert cheap["reachable_by_debulking"] is True
+    assert cheap["sanctuary_burden_required_cells"] > 1.0
+    assert "whose clearance is the question" in str(cheap["must_happen_in"])
+    # An easier target needs less debulking than a harder one.
+    assert (
+        burden_required_for_target(0.70)["debulk_logs_required"]
+        < burden_required_for_target(0.60)["debulk_logs_required"]
+    )
+    with pytest.raises(ValueError):
+        burden_required_for_target(0.0)
+
+
+def test_report_143_zero_growth_limit_reproduces_report_137s_bracket() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import (
+        report_134s_number_is_the_limit_not_an_error,
+    )
+    from canine_onc.escape.l6_marking_identifiability import (
+        requirement_sits_inside_the_blind_spot,
+    )
+
+    agreement = report_134s_number_is_the_limit_not_an_error()
+    assert agreement["they_agree"] is True
+    assert agreement["limit_at_zero_growth"] == (0.5386, 0.5792)
+    # The agreement is with a bracket report 137 derived by a different route.
+    independent = requirement_sits_inside_the_blind_spot()["required_bracket"]
+    assert tuple(round(v, 4) for v in independent) == agreement["limit_at_zero_growth"]
+    assert "not an error" in str(agreement["what_it_means_for_report_134"])
+
+
+def test_report_143_irreducible_requirement_is_undecidable_not_impossible() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import the_irreducible_requirement
+    from canine_onc.escape.l6_marking_identifiability import CENSORING_POINT
+
+    residue = the_irreducible_requirement()
+    assert residue["irreducible_requirement"] == 0.5792
+    assert residue["lies_inside_report_137s_censored_region"] is True
+    assert residue["margin_above_the_censoring_point"] == round(0.5792 - CENSORING_POINT, 4)
+    # The distinction that matters: the censoring point bounds the estimator, not the truth.
+    assert residue["verdict"] == "UNDECIDABLE ON THE AVAILABLE STATISTIC"
+    assert "not the truth" in str(residue["not_verdict"])
+
+
+def test_report_143_axis_table_names_four_axes_with_one_spent() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import Axis, axis_exhaustion_table
+
+    axes = axis_exhaustion_table()
+    assert len(axes) == 4
+    assert {a.symbol for a in axes} == {"p", "r", "g", "B0"}
+    assert [a.symbol for a in axes if a.is_spent] == ["p"]
+    assert [a.symbol for a in axes if a.headroom is None] == ["B0"]
+    # Growth is the largest finite axis.
+    finite = [a for a in axes if a.headroom is not None]
+    assert max(finite, key=lambda a: a.headroom).symbol == "g"
+    assert all(a.why_it_stops for a in axes)
+    with pytest.raises(ValueError):
+        Axis(name="", symbol="x", limit="l", headroom=0.0, why_it_stops="w")
+    with pytest.raises(ValueError):
+        Axis(name="n", symbol="x", limit="l", headroom=-1.0, why_it_stops="w")
+
+
+def test_report_143_burden_sweep_varies_and_declares_its_counterfactual() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import sweep_sanctuary_burden
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_sanctuary_burden()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0 < result.n_closed < result.n_samples
+    # Only the very bottom of the burden range qualifies.
+    assert result.closed_fraction < 0.10
+    assert any("perfect effector" in c for c in result.contingent_on)
+    assert any("circular" in c for c in result.contingent_on)
+
+
+def test_report_143_scope_limit_is_stated() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import what_this_exhaustion_does_not_cover
+
+    scope = what_this_exhaustion_does_not_cover()
+    assert "marking followed by resident" in str(scope["operator_exhausted"])
+    assert any("cytotoxic" in s for s in scope["outside_this_operator"])
+    assert "111-132" in str(scope["that_was_refused_separately_by"])
+    assert any("25" in s for s in scope["assumptions_this_exhaustion_inherits"])
+
+
+def test_report_143_decision_does_not_move_the_route() -> None:
+    from canine_onc.escape.l6_axis_exhaustion import (
+        axis_exhaustion_claim,
+        decide_axis_exhaustion,
+    )
+
+    decision = decide_axis_exhaustion()
+    assert decision["route_status"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["route_moved"] is False
+    assert decision["n_axes"] == 4
+    assert decision["largest_axis"] == "g"
+    assert decision["irreducible_requirement"] == 0.5792
+    claim = axis_exhaustion_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 2
+    # The limits are declared counterfactual, and the scope limit is carried on the claim.
+    assert "counterfactual limits" in claim.provenance.stipulated_inputs[0]
+    assert "never a prediction" in claim.provenance.stipulated_inputs[0]
+    assert "reports 111-132" in claim.provenance.stipulated_inputs[1]

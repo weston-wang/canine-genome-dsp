@@ -876,6 +876,26 @@
           "an in-situ marking mechanism independent of that node",
           "a canine course tolerating substantially more than 25 fractions"
         ]
+      },
+      {
+        "id": "CP-118",
+        "report": "reports/143_every_axis_priced_to_its_limit.md",
+        "module": "canine_onc.escape.l6_axis_exhaustion",
+        "claim": "All four free quantities of the L6 marking operator are bounded. At the weekly interval the effector axis is worth 0.0852 with 99.4% already captured by report 133's bracket ceiling, growth suppression is worth 0.1967 only at complete arrest, the marking-arm axis is spent (report 142), and the burden axis is circular at 6.29-8.88 logs of in-sanctuary debulk. Every axis at its limit simultaneously leaves a required marked fraction of 0.5792, set by the starting burden and the 25-fraction cap alone, which lies 0.0792 above report 137's censoring point and is therefore undecidable on the available statistic rather than shown unmet.",
+        "claim_level": "computationally_predicted",
+        "route": "L6",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "DERIVED",
+        "load_bearing": false,
+        "validates": "CP-112 (report 137): the zero-growth limit reproduces report 137's independently derived requirement bracket (0.5386, 0.5792) exactly, from the fraction cap rather than from the mixture estimator",
+        "corrects_the_reading_of": "report 134: its 0.5792 is the correct limit of the right calculation, not an error; reports 141 and 142 raised it by adding finite regrowth and the fraction cap",
+        "scope_limit": "exhausts the marking-plus-phagocytosis operator only; a cytotoxic reaching the endoneurium at lethal concentration is outside it and was refused separately by reports 111-132 on delivery grounds",
+        "falsifiers": [
+          "a canine course tolerating substantially more than 25 fractions",
+          "a percent-positive ecto-calreticulin gate in the compartment",
+          "an arm supplying complete arrest of net growth in the endoneurium"
+        ]
       }
     ],
     "proposed": [
