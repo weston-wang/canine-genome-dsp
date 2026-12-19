@@ -15216,3 +15216,263 @@ def test_report_121_changes_no_route_and_no_verdict() -> None:
     assert summary["conjunction_holds"] is False
     assert "NOT DURABLE" in summary["verdict"]
     assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
+
+
+# ---------------------------------------------------------------------------
+# Report 122: the CD47 arm inside the L6 compartment
+# ---------------------------------------------------------------------------
+
+
+def test_122_required_linear_reach_is_the_coupled_cap_quotient() -> None:
+    from canine_onc.escape.l6_effector_reach import arm_rate_per_day, required_linear_reach
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+
+    r = required_linear_reach(0.0)
+    assert r.required_phi == pytest.approx(GUARDED_BAR_PER_DAY / arm_rate_per_day())
+    assert r.required_phi == pytest.approx(0.30097, abs=5e-5)
+    # a generous dormancy wake rate lowers it, and it must fall linearly in beta
+    generous = required_linear_reach(0.05)
+    assert generous.required_phi == pytest.approx(0.14896, abs=5e-5)
+    assert generous.required_phi < r.required_phi
+    # beta past the bar is not a reach requirement at all
+    with pytest.raises(ValueError):
+        required_linear_reach(GUARDED_BAR_PER_DAY + 1e-9)
+
+
+def test_122_arm_rate_is_taken_from_the_owning_function_not_restated() -> None:
+    import inspect
+
+    from canine_onc.escape import l6_effector_reach as mod
+    from canine_onc.escape.cd47_phagocytic_arm import net_rate_bracket
+
+    assert mod.arm_rate_per_day() == net_rate_bracket()[-1].net_rate_per_day
+    # report 119's defect class: the 0.3289/day figure must not be re-entered as a literal
+    src = inspect.getsource(mod)
+    assert "0.3289 =" not in src
+    assert "= 0.3289" not in src
+
+
+def test_122_measured_reach_refuses_the_linear_model_but_only_as_an_artefact() -> None:
+    from canine_onc.escape.l6_effector_reach import (
+        best_measured_reach,
+        linear_shortfall_fold,
+        the_linear_reach_model_is_the_wrong_model,
+    )
+
+    label, best = best_measured_reach()
+    # the most permissive measured case is the barrier at its most disrupted
+    assert "meningeal carcinomatosis" in label
+    assert best == pytest.approx(1.0 / 49.0)
+    assert linear_shortfall_fold(0.0) == pytest.approx(14.75, abs=0.05)
+    assert linear_shortfall_fold(0.05) == pytest.approx(7.30, abs=0.05)
+
+    verdict = the_linear_reach_model_is_the_wrong_model()
+    # the shortfall is reported, and reported as not reportable as the refusal
+    assert verdict["linear_shortfall_fold_beta_zero"] > 10.0
+    assert "not of the biology" in verdict["reading"]
+    # no K_D is granted to the canine construct
+    assert verdict["measured_kd_for_the_canine_construct"] is None
+
+
+def test_122_occupancy_saturates_and_is_not_a_concentration_ratio() -> None:
+    from canine_onc.escape.l6_effector_reach import occupancy
+
+    assert occupancy(1.0, 1.0) == pytest.approx(0.5)
+    # a hundredfold dilution does not cost a hundredfold occupancy once below K_D
+    assert occupancy(1.0, 0.01) > 0.99
+    assert occupancy(0.01, 0.01) == pytest.approx(0.5)
+    # monotone and bounded
+    assert occupancy(10.0, 1.0) > occupancy(1.0, 1.0) > occupancy(0.1, 1.0)
+    assert occupancy(1e9, 1.0) < 1.0
+    with pytest.raises(ValueError):
+        occupancy(-1.0, 1.0)
+    with pytest.raises(ValueError):
+        occupancy(1.0, 0.0)
+
+
+def test_122_the_effector_is_resident_and_sufficient_without_macrophages() -> None:
+    from canine_onc.escape.l6_effector_reach import (
+        MICROGLIAL_PHAGOCYTIC_INDEX,
+        effector_to_target_bracket,
+        microglial_share_of_tam_pool,
+        the_effector_is_resident_and_measured,
+    )
+
+    e = the_effector_is_resident_and_measured()
+    ctrl, treat = MICROGLIAL_PHAGOCYTIC_INDEX["microglia, Ccr2 null"]
+    assert e["microglia_only_increment"] == pytest.approx(treat - ctrl)
+    assert e["microglia_only_increment"] > 0.0
+    assert e["macrophage_recruitment_genetically_ablated"] is True
+    assert e["held_in_immunocompetent_syngeneic_model"] is True
+
+    share = microglial_share_of_tam_pool()
+    assert 0.5 < share < 1.0  # microglia dominate, but are not the whole pool
+    lo, hi = effector_to_target_bracket()
+    assert 0.0 < lo < hi
+    assert lo == pytest.approx(0.35299, abs=5e-5)
+    assert hi == pytest.approx(0.82363, abs=5e-5)
+
+
+def test_122_phagocytic_clearance_rate_is_dimensionally_a_rate() -> None:
+    from canine_onc.escape.l6_effector_reach import phagocytic_clearance_rate
+
+    r = phagocytic_clearance_rate(
+        effector_to_target=0.5, phagocytic_index_increment=0.1, cycle_days=0.5
+    )
+    assert r.clearance_per_day == pytest.approx(0.5 * 0.1 / 0.5)
+    # halving the cycle time doubles the rate; doubling E:T doubles the rate
+    faster = phagocytic_clearance_rate(
+        effector_to_target=0.5, phagocytic_index_increment=0.1, cycle_days=0.25
+    )
+    assert faster.clearance_per_day == pytest.approx(2.0 * r.clearance_per_day)
+    for bad in (
+        {"effector_to_target": 0.0, "phagocytic_index_increment": 0.1, "cycle_days": 0.5},
+        {"effector_to_target": 0.5, "phagocytic_index_increment": 0.0, "cycle_days": 0.5},
+        {"effector_to_target": 0.5, "phagocytic_index_increment": 1.5, "cycle_days": 0.5},
+        {"effector_to_target": 0.5, "phagocytic_index_increment": 0.1, "cycle_days": 0.0},
+    ):
+        with pytest.raises(ValueError):
+            phagocytic_clearance_rate(**bad)
+
+
+def test_122_the_derived_rate_straddles_the_bar() -> None:
+    from canine_onc.escape.l6_effector_reach import phagocytic_rate_bracket
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+
+    worst, best = phagocytic_rate_bracket()
+    assert worst.clearance_per_day < GUARDED_BAR_PER_DAY < best.clearance_per_day
+    assert worst.clears_guarded_bar is False
+    assert best.clears_guarded_bar is True
+    # a straddle, not a closure: the sweep must say so
+    from canine_onc.escape.l6_effector_reach import sweep_phagocytic_cycle
+    from canine_onc.escape.robustness import RobustVerdict
+
+    sw = sweep_phagocytic_cycle()
+    assert sw.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert sw.is_decisive is False
+    assert sw.contingent_on  # the unmeasured cycle time is named
+
+
+def test_122_monte_carlo_reports_a_region_not_a_probability() -> None:
+    from canine_onc.escape.l6_effector_reach import phagocytic_rate_monte_carlo
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+
+    mc = phagocytic_rate_monte_carlo(draws=4000, seed=7)
+    assert mc["this_fraction_is_not_a_probability_of_closure"] is True
+    assert mc["deciding_quantity"] == "phagocytic_cycle_days"
+    assert mc["rate_min_per_day"] < GUARDED_BAR_PER_DAY < mc["rate_max_per_day"]
+    assert mc["rate_p05_per_day"] <= mc["rate_median_per_day"] <= mc["rate_p95_per_day"]
+    assert 0.0 < mc["fraction_above_guarded_bar"] < 1.0
+    with pytest.raises(ValueError):
+        phagocytic_rate_monte_carlo(draws=10)
+
+
+def test_122_the_refusal_is_a_measurement_not_a_gap() -> None:
+    from canine_onc.escape.l6_effector_reach import the_orthotopic_median_is_finite
+
+    f = the_orthotopic_median_is_finite()
+    assert f["censored_survivors_in_any_arm"] == 0
+    assert f["systemic_canine_result_was_censored"] is True
+    assert f["in_compartment_result_was_censored"] is False
+    assert f["so_the_shortfall_is"] == "measured in the compartment"
+    assert "absence" in f["not"]
+    assert f["this_is_new_at_report"] == 122
+
+
+def test_122_the_deficit_is_a_surface_signal_and_no_partner_is_priced() -> None:
+    from canine_onc.escape.l6_effector_reach import (
+        PROPHAGOCYTIC_PARTNERS,
+        report_118_refused_the_kill_use_not_the_priming_use,
+        the_deficit_is_a_prophagocytic_signal_not_a_concentration,
+    )
+
+    d = the_deficit_is_a_prophagocytic_signal_not_a_concentration()
+    assert d["none_is_priced"] is True
+    assert len(PROPHAGOCYTIC_PARTNERS) >= 3
+    for partner in PROPHAGOCYTIC_PARTNERS:
+        assert partner["why_unpriced"].strip()
+        assert "rate" not in partner  # a priming partner is never given a kill rate
+
+    r118 = report_118_refused_the_kill_use_not_the_priming_use()
+    assert r118["so_report_118_still_stands"] is True
+    assert r118["but_its_scope_is_narrower_than_assumed"] is True
+
+
+def test_122_both_couplings_are_open_for_the_surviving_reason() -> None:
+    from canine_onc.escape.l6_effector_reach import (
+        decide_clonal_sanctuary,
+        decide_persister_sanctuary,
+    )
+
+    for decision in (decide_persister_sanctuary(), decide_clonal_sanctuary()):
+        assert decision["status"] == "OPEN"
+        assert decision["the_arm_does_operate_in_the_compartment"] is True
+        # the refusal must cite the measurement, not the linear reach artefact
+        assert "sub-bar" in decision["open_reason"]
+        assert "morbidity" in decision["open_reason"]
+        assert "phi" not in decision["open_reason"]
+    assert decide_persister_sanctuary()["coupling"] == "L5 x L6"
+    assert decide_clonal_sanctuary()["coupling"] == "L7 x L6"
+    # the shared single point of failure is stated only on the clonal decision
+    assert "shared_single_point_of_failure" in decide_clonal_sanctuary()
+    assert "shared_single_point_of_failure" not in decide_persister_sanctuary()
+
+
+def test_122_the_refuted_hypothesis_is_recorded_as_a_negative_result() -> None:
+    from canine_onc.escape.l6_effector_reach import the_hypothesis_was_refuted
+
+    h = the_hypothesis_was_refuted()
+    assert h["the_penetration_figure_was_right"] is True
+    assert h["the_inference_from_it_was_wrong"] is True
+    assert h["first_error"].strip()
+    assert h["second_error"].strip()
+
+
+def test_122_the_claim_is_graded_transferred_and_carries_no_closure_weight() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_effector_reach import reach_claim
+
+    c = reach_claim()
+    assert c.provenance.grade is Grade.TRANSFERRED
+    assert c.provenance.transfer_direction.strip()
+    assert c.load_bearing is False  # it closes nothing; it refuses
+    assert c.is_open is False  # non-load-bearing claims are not open either
+    assert "negative_result" in c.tags
+    for pmid in ("30602457", "28298418", "11697503", "17159499", "27856424"):
+        assert pmid in c.provenance.source
+
+
+def test_122_nothing_is_promoted_and_the_programme_verdict_is_unchanged() -> None:
+    from canine_onc.escape.l6_effector_reach import the_effector_reach_does_not_close_l6
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    note = the_effector_reach_does_not_close_l6()
+    assert note["l6_status_after_this_module"] == "PARTIAL"
+    assert note["routes_promoted"] == 0
+    assert note["routes_demoted"] == 0
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+
+def test_122_each_l6_sentinel_resolves_to_its_own_module() -> None:
+    import canine_onc.escape as pkg
+    from canine_onc.escape import (
+        l6_effector_reach,
+        l6_migration_resolution,
+        l6_mobilisation_arm,
+    )
+
+    # three sibling modules each carry a "this does not close L6" note; the package
+    # namespace must not silently resolve one of them to another's answer
+    assert pkg.this_does_not_close_l6 is l6_migration_resolution.this_does_not_close_l6
+    assert (
+        pkg.the_effector_reach_does_not_close_l6
+        is l6_effector_reach.the_effector_reach_does_not_close_l6
+    )
+    assert hasattr(l6_mobilisation_arm, "this_does_not_close_l6")
+    assert len(pkg.__all__) == len(set(pkg.__all__))

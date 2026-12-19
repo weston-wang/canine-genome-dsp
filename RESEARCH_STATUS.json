@@ -480,6 +480,28 @@
         "withdrawn": "none",
         "falsifier": "A measured canine adherent detachment rate below 0.01955/day falsifies the arm's sufficiency; one above it makes the mobiliser unnecessary because the dichotomy's fast branch already holds. Either moves the sweep pinned at 1089/2002. A bar-meeting canine dormancy wake rate beta would let coupled_closure decide the L5 x L6 coupling and remove the slow branch's escape.",
         "negative_result": "The nominal margin to canine same-day mobilisation is 35x to 213x and is NOT spent: no detachment rate for CNS lymphoma is measured in any species, so the magnitude transfers across cell type (CD34+ HSC to lymphoma) and compartment (marrow to CNS). Spending it would be the defect class reports 114-119 recorded eight times. The dichotomy that needs no transfer does not close the route either: its slow branch relocates the residue to the L5 x L6 coupling, which returns OPEN on an unmeasured beta. STRUCTURAL FINDING: this is the third independent relocation of L6's residue into a cross-route coupling (118: L7 in L6; 120: a migration coefficient; 121: L5 in L6). L6 is not a single route and will not close as one; closing it is a change to the ledger's shape, not another arm."
+      },
+      {
+        "id": "CP-097",
+        "claim": "The CD47/SIRPalpha arm that closes lymphoma routes L5 and L7 does operate inside the L6 CNS compartment -- resident microglia are a measured, sufficient effector and a blockade arm's effect saturates in concentration despite a 0.14-2.04% antibody CSF:serum ratio -- but its in-compartment monotherapy rate is measured sub-bar (finite median in every arm, no censored survivor). L5 x L6 and L7 x L6 are therefore decided OPEN for a measured reason rather than a missing one. The deficit is a pro-phagocytic surface signal, not concentration or effector density.",
+        "method": "coupled cap beta + phi*kp against the guarded bar to derive the required reach (0.30097 at beta=0); an in-compartment clearance rate (E:T)*delta_f/tau derived from the measured phagocytic index and TAM composition, swept over the unmeasured phagocytic cycle time and Monte-Carloed over all three inputs",
+        "module": "canine_onc.escape.l6_effector_reach",
+        "report": "reports/122_the_arm_does_reach_the_sanctuary_and_is_refused_there_by_an_experiment_that_was_run.md",
+        "evidence": [
+          "PMID 30602457",
+          "PMID 28298418",
+          "PMID 11697503",
+          "PMID 15678918",
+          "PMID 17159499",
+          "PMID 27856424",
+          "PMID 37732143",
+          "PMID 16511805"
+        ],
+        "grade": "TRANSFERRED",
+        "load_bearing": false,
+        "route_status_change": "none; L6 remains PARTIAL and the programme NOT DURABLE",
+        "falsified_by": "a censored-survival result for CD47/SIRPalpha blockade plus a calreticulin-exposing partner in an orthotopic or canine CNS setting would move the coupling toward closure; a measured phagocytic cycle time at the fast end would raise the derived rate above the bar but could not overturn the finite median that refuses",
+        "negative_result": true
       }
     ],
     "proposed": [

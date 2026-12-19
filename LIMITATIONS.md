@@ -2885,3 +2885,43 @@ half-life**. Everything beyond that requirement carries limits.
   transport coefficient and kills nothing. The programme's arithmetic has no slot for it, so it is
   priced as a requirement rather than registered as an arm. Its claim is graded TRANSFERRED with a
   declared direction and is **not load-bearing**; it changes no verdict.
+
+## Report 122 — the CD47 arm inside L6: what is and is not established
+
+* **The in-compartment rate is derived, not measured.** `(E:T)·Δf/τ` uses a measured
+  effector:target bracket and a measured phagocytic index, but the phagocytic cycle time `τ` is
+  **ASSUMED** and swept over 0.25–1.0 d with no canine or murine measurement behind it. The
+  sweep is PARAMETER_SENSITIVE (1809/2002) and the Monte Carlo fraction (54.1 % above the
+  guarded bar) is a region, not a probability of closure.
+* **The compartment evidence is a four-axis transfer.** PMID 30602457 and PMID 28298418 are
+  murine host, human and murine tumours, humanized anti-CD47 — not the canine CV1-hIgG4
+  construct, and not lymphoma. The canine 0.3289/day is canine cells with canine macrophage
+  effectors but out of compartment. Neither is an in-compartment canine lymphoma rate, and the
+  module does not combine them into one; `reach_claim()` is TRANSFERRED, `load_bearing=False`.
+* **The antibody CSF:serum ratios are human.** Four measurements across two agents and at most
+  eight patients. They are transfer inputs, and the report's conclusion deliberately does *not*
+  rest on them: the linear reach model they would feed is the wrong model for a blockade arm.
+* **One source figure does not recompute.** PMID 17159499 states a post-radiotherapy ratio of
+  76:1, but its own medians (226 / 20 185 ng·mL⁻¹) give 89.3:1 — a median-of-ratios versus
+  ratio-of-medians difference. The authors' stated value is kept and the discrepancy recorded.
+* **Two biases inflate the derived rate**, so the refusal is conservative but the rate itself is
+  an upper estimate: a tumour-positive effector may be scoring trogocytosis or debris rather
+  than whole-cell engulfment, and the treated index is not corrected for effectors that acquired
+  signal without completing a cycle.
+* **`occupancy()` grants nothing.** It is stated so the saturation argument is checkable. No
+  `K_D` for the canine construct is in hand, so no reach is granted on it; the function is used
+  to refuse a false refusal, not to license a closure.
+* **The coupling decisions bypass `coupled_escape.coupled_closure` deliberately.** That function
+  gates on a linear `reach.phi`, which this report shows is the wrong variable for a blockade
+  arm; feeding it φ = 0.0204 would return OPEN for an artefactual reason. The couplings are
+  decided OPEN for the reason that survives. **The underlying type is not patched** —
+  `SanctuaryReach` still cannot express "the drug arrives dilute but the target is occupied",
+  and that gap is now load-bearing for any future antibody arm in any sanctuary.
+* **Three sibling L6 modules define a same-named `this_does_not_close_l6` note and two return
+  different types** (dict in `l6_migration_resolution`, str in `l6_mobilisation_arm`). Only one
+  is exported at package level; report 122's is named distinctly and pinned by test. The
+  inconsistency is cosmetic, but `defect_class_audit` checks duplicate *values* and not
+  duplicate *symbols*, so this class is still uncovered mechanically.
+* **No priming partner is priced.** Low-dose radiation, the nitrosourea already in L6's PARTIAL
+  cell, and a PS-exposing agent are named as candidates with reasons; none is given a rate, and
+  report 118's radiation kill rate is not reused for the priming use.

@@ -3455,3 +3455,48 @@ Three times, pressing L6 has moved its residue into a cross-route coupling the t
 cannot express. **L6 is not a single route and will not close as one.** Closing it means deciding the
 L5×L6 and L7×L6 couplings — which `coupled_escape` can already express but the lymphoma ledger has
 never invoked — or measuring the adherent detachment rate directly.
+
+## Report 122 — L5 × L6 and L7 × L6 decided for the first time
+
+The lymphoma ledger had never invoked `coupled_escape`, although it has been able to express
+persister-in-sanctuary and clonal-in-sanctuary couplings since report 059. Both are now decided,
+and both are **OPEN**.
+
+**Why they reduce to one question.** L5 and L7 are closed by *the same arm* — CD47/SIRPα
+blockade at 0.3289/day from `cd47_phagocytic_arm.net_rate_bracket()`. Against the guarded bar
+the coupled cap `beta + phi·kp` demands a compartment reach of **φ ≥ 0.30097** (β = 0), or
+0.14896 at a generous β = 0.05/day.
+
+**The arm does operate in the compartment.** Resident microglia are a measured, sufficient
+effector: in-vivo tumour-cell phagocytosis rose 0.9 % → 8.7 % under anti-CD47 with peripheral
+macrophage recruitment genetically ablated, with a significant survival benefit (P = 0.049)
+(PMID 30602457). The axis is efficacious in patient-derived orthotopic xenografts of five brain
+tumour types, and intraventricular delivery enhances activity against disseminated leptomeningeal
+disease (PMID 28298418). Measured antibody CSF:serum ratios are 0.14–2.04 % (PMIDs 11697503,
+15678918, 17159499) — a 14.7–126× linear shortfall that this report shows must **not** be
+reported as the refusal, because a blockade arm's effect saturates in concentration.
+
+**The refusal is a measurement.** Every arm of the orthotopic experiment reached morbidity with
+no censored survivor, and the authors state the modest efficacy of the arm alone. Report 034's
+rule — a finite median refutes, only censored survival closes — therefore puts the
+in-compartment monotherapy rate below the bar. **This is the first of eleven consecutive L6
+reports whose shortfall rests on an experiment rather than on the absence of one.** An
+independently derived rate `(E:T)·Δf/τ` straddles the bar with a median of 0.1049/day against a
+guarded bar of 0.0990/day, which is the arithmetic signature of a benefit without cures.
+
+**Where the deficit is.** Not delivery and not effector density: a missing pro-phagocytic
+surface signal (calreticulin / phosphatidylserine). That makes in-compartment closure a
+*combination* requirement whose partner changes a surface signal and kills nothing — the fourth
+thing the kill-rate-only `ARM_TABLE` cannot hold, after radiation-as-kill (118), a transport
+coefficient (121) and a detachment rate (121). Report 118's radiotherapy refusal still stands
+and is narrower in scope than the ledger has been treating it: calreticulin translocation needs
+neither MOMP nor division.
+
+**Ledger effect: none.** L6 stays PARTIAL, nine routes stay CLOSED, the programme stays NOT
+DURABLE. What changed is the *reason*, and a stated structural consequence the ten-cell
+conjunction cannot express: two of the nine CLOSED cells rest on one arm, and inside the one
+compartment that is not closed, that arm is measured sub-bar.
+
+Module: `canine_onc.escape.l6_effector_reach` (33 exports). Credit: the enumeration and the
+0.3289/day rate are this platform's own (reports 098, 101); the compartment evidence is external
+and transferred, with the direction declared.
