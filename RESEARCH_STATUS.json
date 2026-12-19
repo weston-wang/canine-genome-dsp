@@ -964,6 +964,30 @@
           "loss of CD20 on quiescent sanctuary-resident cells would surface L2 inside L6",
           "any change making beta enter the coupled cap with a negative sign would break the monotonicity finding, which is why the suite asserts it over all 405 combinations"
         ]
+      },
+      {
+        "id": "CP-122",
+        "report": "reports/147_a_refuted_hypothesis_the_diseased_nerve_is_not_shown_permeable.md",
+        "module": "canine_onc.escape.l6_diseased_nerve_permeability",
+        "claim": "A NEGATIVE RESULT. The hypothesis that report 133's term 6 (an opsonin cannot reach the endoneurium of a nerve trunk) was evaluated on a healthy nerve, and that a lymphoma-infiltrated nerve is permeable to a systemically delivered opsonin, is refuted on the canine evidence. The internal contradiction that motivated it is real: PMID 29153611's antibody was given by passive transfer and did reach endoneurial targets to functional effect. Human neurolymphomatosis supports the hypothesis (PMID 32492544: involved nerves 'usually' contrast-enhance; PMID 30741017: gadolinium-enhanced diagnosis). The canine evidence does not: PMID 40702997 reports 'CT and MRI revealed no relevant abnormalities' in an animal whose necropsy showed marked intraneural and intra-ganglionic infiltration, and PMID 24419974 reports swollen nerves with no enhancement and a failed lomustine-plus-irradiation course. Human 2/2 supporting, canine 0/2. Invariant 2 makes canine the reference, so the transfer is refused.",
+        "claim_level": "computationally_predicted",
+        "route": "L6",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "CONTRADICTED",
+        "load_bearing": false,
+        "negative_result": true,
+        "scope": "stratum, scope_fraction 1.0 of the EVIDENCE BASE and explicitly not of the canine neurolymphomatosis population; the two published canine cases with an imaging work-up are the whole canine evidence base and n = 2 cannot characterise a population (report 040's rule)",
+        "what_is_not_claimed": "Neither canine report states that gadolinium was administered and produced no enhancement, so this is absence of reported enhancement rather than a negative contrast study. The hypothesis is refuted on the available canine evidence; it is not proven false.",
+        "confirms": "report 133's sixth term, now on a stronger basis: it previously rested on PMID 1960538's fenestrated ganglionic versus non-fenestrated trunk vasculature, and now also rests on canine in-life imaging of the disease itself",
+        "new_canine_failure_inventoried": "PMID 24419974, lomustine plus irradiation, ineffective, with necropsy extension into the subarachnoid space, liver, pancreas, kidneys and a thoracic mass. Two independent canine failures in this compartment (with PMID 41495378) and no canine success.",
+        "effect_on_CP_121": "report 146's receptor-carrying effector is promoted from one option to the only remaining route, which raises the value of its 29.96% retained-efficiency requirement and does not meet it",
+        "extrusion_note": "PMID 32492544's three-phase theory has malignant cells extrude at a weak spot of the nerve into the subparaneurial space. That is egress, and report 120 proved egress can only lower the requirement -- but it relocates part of the burden, and report 120's own rule is that the least accessible sub-population sets the requirement. Recorded as structure, not priced.",
+        "falsifiers": [
+          "a contrast-enhanced MRI in a canine neurolymphomatosis case showing nerve enhancement would reopen the hypothesis, and it is a study done in ordinary work-up rather than a purpose-built experiment",
+          "any canine report of a systemically administered antibody with a measurable effect on an intraneural lymphoma deposit",
+          "a canine case series with contrast-enhanced imaging and no enhancement would convert this from 'not shown' to 'shown not'"
+        ]
       }
     ],
     "proposed": [

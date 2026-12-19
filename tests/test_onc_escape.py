@@ -19372,3 +19372,127 @@ def test_report_146_states_that_no_canine_car_macrophage_exists() -> None:
     assert "not demonstrated" in joined and "is not itself a gap" in joined
     # the spatial sub-compartment distinction survives the move from molecule to cell
     assert "endoneurium of a nerve trunk" in joined
+
+
+def test_report_147_the_internal_contradiction_was_real() -> None:
+    """Report 133's term 2 credits a systemically transferred antibody; term 6 says none arrives."""
+    finding = escape.the_systemic_antibody_did_reach_the_endoneurium()
+    assert finding["so_an_opsonin_reached_the_endoneurium"] is True
+    assert "passive transfer" in str(finding["administration"])
+    assert "Immunization, Passive" in finding["mesh_confirms"]
+    assert "Blood-Nerve Barrier" in finding["mesh_confirms"]
+    # but the barrier was disrupted by autoimmunity, which is the transfer at issue
+    assert "autoimmunity, not tumour" in str(finding["but_the_barrier_was_disrupted_by"])
+
+
+def test_report_147_the_hypothesis_is_refuted_on_canine_evidence() -> None:
+    """Human imaging supports it; canine imaging does not. Canine is the reference."""
+    refusal = escape.why_the_transfer_is_refused()
+    assert refusal["verdict"] == "HYPOTHESIS REFUTED ON THE CANINE EVIDENCE"
+    assert refusal["human_observations_supporting"] == 2
+    assert refusal["canine_observations_supporting"] == 0
+    assert refusal["canine_observations_total"] == 2
+    assert "canine is the reference" in str(refusal["invariant_2"])
+    decision = escape.decide_diseased_nerve_permeability()
+    assert decision["human_evidence_supports_it"] is True
+    assert decision["canine_evidence_supports_it"] is False
+    assert decision["negative_result"] is True
+
+
+def test_report_147_the_decisive_case_is_the_one_the_platform_already_cites() -> None:
+    """PMID 40702997: a nerve full of lymphoma at necropsy that imaged as normal in life."""
+    canine = escape.canine_neurolymphomatosis_imaging()
+    decisive = [o for o in canine if o.source == "PMID 40702997"]
+    assert len(decisive) == 1
+    assert decisive[0].enhancement_reported is False
+    assert decisive[0].infiltration_confirmed_at_necropsy is True
+    assert "no relevant abnormalities" in decisive[0].finding
+    # every canine observation has necropsy-confirmed infiltration and no reported enhancement
+    assert all(o.infiltration_confirmed_at_necropsy for o in canine)
+    assert not any(o.supports_the_hypothesis for o in canine)
+
+
+def test_report_147_does_not_overclaim_a_negative_contrast_study() -> None:
+    """Absence of reported enhancement is weaker than contrast given and no enhancement seen."""
+    refusal = escape.why_the_transfer_is_refused()
+    disclaimer = str(refusal["what_is_not_claimed"])
+    assert "neither canine report states that gadolinium was administered" in disclaimer
+    assert "weaker than a negative contrast study" in disclaimer
+    assert "n = 2 cannot establish an enhancing fraction" in disclaimer
+    # and the same disclaimer is carried in the claim's provenance, not only in a dict
+    claim = escape.diseased_nerve_permeability_claim()
+    assert "not proven false" in claim.provenance.note
+
+
+def test_report_147_is_scoped_as_a_stratum_not_a_population() -> None:
+    """Report 040's rule: two case reports are not a population claim."""
+    claim = escape.diseased_nerve_permeability_claim()
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1.0
+    basis = claim.provenance.scope_basis
+    # the fraction is of the evidence base, NOT of the canine population
+    assert "entire canine evidence base" in basis
+    assert "not one of the canine neurolymphomatosis" in basis
+    assert claim.provenance.grade is Grade.CONTRADICTED
+    assert claim.provenance.grade.closes is False
+    # a refutation is a settled negative, not an open gap, so it is not load-bearing
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+
+
+def test_report_147_confirms_report_133s_sixth_term() -> None:
+    """A refuted hypothesis leaves the blocking term standing on a better basis."""
+    confirmation = escape.report_133_term_6_is_confirmed()
+    assert confirmation["status"] == "CONFIRMED, on a stronger basis"
+    assert "1960538" in str(confirmation["previously_rested_on"])
+    assert "40702997" in str(confirmation["now_also_rests_on"])
+    assert confirmation["useful_product_of_a_refuted_hypothesis"] is True
+    assert confirmation["guarded_bar_per_day"] == 0.099
+
+
+def test_report_147_extrusion_helps_but_does_not_empty_the_nerve() -> None:
+    """Egress lowers the requirement (report 120) but the least accessible fraction still sets it."""
+    extrusion = escape.extrusion_relocates_part_of_the_burden()
+    assert extrusion["this_is_egress"] is True
+    assert "only lower the requirement" in str(extrusion["report_120_result"])
+    assert "least accessible sub-population" in str(extrusion["but"])
+    assert "not a reason it is empty" in str(extrusion["net"])
+    # the extrusion pattern is human; no canine version is claimed
+    assert "no canine extrusion pattern" in str(extrusion["species"])
+
+
+def test_report_147_inventories_a_second_canine_failure() -> None:
+    """Two independent canine failures in this compartment, no canine success."""
+    failures = escape.canine_therapeutic_failures_in_this_compartment()
+    assert len(failures) == 2
+    sources = {f["source"] for f in failures}
+    assert sources == {"PMID 24419974", "PMID 41495378"}
+    new = [f for f in failures if f["new_in_this_report"] == "yes"]
+    assert len(new) == 1
+    assert new[0]["source"] == "PMID 24419974"
+    assert "lomustine plus irradiation" in new[0]["regimen"]
+    # the one report 105 already carries is marked as not new, so it is not double-counted
+    old = [f for f in failures if f["new_in_this_report"].startswith("no")]
+    assert len(old) == 1
+    assert "report 105 already carries it" in old[0]["new_in_this_report"]
+
+
+def test_report_147_promotes_report_146s_third_horn_to_the_only_route() -> None:
+    """The negative result makes the receptor-carrying effector the sole remaining way."""
+    leaves = escape.what_this_leaves_for_report_146()
+    assert "sole remaining way" in str(leaves["after"])
+    assert "raises the value" in str(leaves["effect_on_the_requirement"])
+    assert "does not meet it" in str(leaves["effect_on_the_requirement"])
+    assert leaves["route_moved"] is False
+    assert leaves["programme_verdict"] == "NOT DURABLE"
+
+
+def test_report_147_moves_no_route_and_redefines_no_bar() -> None:
+    """A refutation changes no verdict, and adds no fourteenth definition of the bar."""
+    decision = escape.decide_diseased_nerve_permeability()
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    source = pathlib.Path("src/canine_onc/escape/l6_diseased_nerve_permeability.py").read_text()
+    assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in source
+    assert "\nLYMPHOMA_BAR_PER_DAY" not in source
+    assert "\nGUARDED_BAR_PER_DAY =" not in source

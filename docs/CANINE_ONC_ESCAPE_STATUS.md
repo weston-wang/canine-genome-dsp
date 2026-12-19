@@ -4450,3 +4450,40 @@ effector lineage) are named in the provenance.
 **No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.** The binding gap is
 that no receptor-directed phagocytic rate has been measured on this platform's footing in any
 species, so 29.96% is a requirement and not a value.
+
+## Report 147 — the diseased-nerve permeability hypothesis, refuted (`l6_diseased_nerve_permeability`)
+
+`src/canine_onc/escape/l6_diseased_nerve_permeability.py`. A negative result, grade **CONTRADICTED**.
+
+**The hypothesis.** Report 133's term 2 credits a *systemically transferred* antibody for
+antibody-initiated endoneurial demyelination (PMID 29153611, *Immunization, Passive*,
+*Blood-Nerve Barrier*), while term 6 says an opsonin cannot reach the endoneurium. If term 6 was
+evaluated on a healthy nerve, an anti-CD20 opsonin would reach a lymphoma-infiltrated one, the
+antibody-directed bracket 0.3304–1.0477/day would apply to its own mechanism with **no efficiency
+transfer**, and the arm would close on existing numbers.
+
+**The contradiction is real and the human evidence supports the hypothesis**: PMID 32492544 reports
+that involved nerves "usually" show contrast enhancement, PMID 30741017 a gadolinium-enhanced
+diagnosis.
+
+**The canine evidence refutes it. PMID 40702997 — the canine case this platform already cites —
+reports "CT and MRI revealed no relevant abnormalities" in an animal whose necropsy showed "marked
+intraspinal-subdural and intraneural, as well as intra-ganglionic, infiltration by large
+lymphocytes".** PMID 24419974 reports swollen nerves, no enhancement, and an ineffective
+lomustine-plus-irradiation course. Human 2/2 supporting; **canine 0/2**. Invariant 2 makes canine the
+reference, so the transfer is refused.
+
+**Not overclaimed:** neither canine report states gadolinium was given and failed to enhance, so this
+is absence of reported enhancement rather than a negative contrast study; scoped as a **stratum** of
+the evidence base, not of the population (report 040).
+
+**Products of the refutation.** (1) Report 133's term 6 is **CONFIRMED on a stronger basis** — it now
+rests on canine in-life imaging of the disease as well as on PMID 1960538's vascular anatomy. (2) A
+**second canine therapeutic failure** in this compartment is inventoried (PMID 24419974) alongside
+PMID 41495378: two independent canine failures, no canine success. (3) PMID 32492544's three-phase
+extrusion is egress, which report 120 proved can only lower the requirement — but it relocates part of
+the burden, and the least accessible sub-population still sets it. (4) Report 146's receptor-carrying
+effector is promoted from one option to **the only remaining route**, raising the value of its 29.96%
+requirement without meeting it.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**

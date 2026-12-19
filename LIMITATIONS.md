@@ -3761,3 +3761,33 @@ pool — the cell crosses where the agent cannot. But:
 `sweep_receptor_efficiency()` is **PARAMETER_SENSITIVE at 31.17%** over 0.02–1.0. **L6 remains
 PARTIAL.** The requirement got much weaker — an undeliverable molecule became a measurable rate ratio
 — and it did not get met.
+
+## Report 147 — a refuted hypothesis, and what it does not establish
+
+The hypothesis that report 133's term 6 was evaluated on a healthy nerve — and that a
+lymphoma-infiltrated nerve is permeable to a systemically delivered opsonin — is **refuted on the
+canine evidence** and graded CONTRADICTED. The limitations of that refutation matter as much as the
+refutation:
+
+- **It is absence of reported enhancement, not a negative contrast study.** Neither canine case
+  (PMID 40702997, PMID 24419974) states that gadolinium was administered and produced no enhancement.
+  A nerve lesion can be missed on a study not targeted at it.
+- **n = 2.** The two published canine neurolymphomatosis cases with an imaging work-up are the entire
+  canine evidence base for this question. The claim is scoped as a **stratum** with
+  `scope_fraction = 1.0` of *that evidence base*, and explicitly not of the canine neurolymphomatosis
+  population, which two cases cannot characterise (report 040's rule).
+- **The human evidence points the other way** (PMID 32492544: involved nerves "usually" enhance;
+  PMID 30741017: gadolinium-enhanced diagnosis). The refusal rests on invariant 2 making canine the
+  reference, not on the human data being weak.
+- **The rat result is real and is not transferred.** PMID 29153611's passive antibody transfer did
+  reach the endoneurium to functional effect, but the barrier there was disrupted by autoimmunity
+  rather than by tumour. That transfer is the thing this report tested and could not support.
+- **Extrusion is not quantified.** PMID 32492544's three-phase extrusion is egress and report 120
+  proved egress can only lower the requirement, but no fraction is attached to it and no canine
+  extrusion pattern is described, so it is recorded as structure and not priced.
+
+**Consequences recorded rather than smoothed:** report 133's term 6 is confirmed on a stronger basis;
+a second canine therapeutic failure in this compartment (PMID 24419974, lomustine plus irradiation,
+ineffective) is inventoried alongside PMID 41495378; and report 146's receptor-carrying effector is
+promoted from one option to the only remaining one, which raises the value of its 29.96%
+retained-efficiency requirement without meeting it. **L6 remains PARTIAL.**
