@@ -44,6 +44,101 @@ canine-dsp analyze --fasta data/raw/region.fa --vcf data/raw/region.vcf \
 The command writes `summary.json`, numeric CSV tracks, and PNG plots. Large inputs remain ignored.
 For a whole genome, split work by chromosome/contig and compare only like-for-like windows.
 
+## Canine oncology: therapeutic combination discovery (`canine_onc`)
+
+A sibling package to `canine_dsp` implementing the mission's combination-
+discovery platform. It generates **unvalidated research hypotheses** for canine
+cancer therapeutic combinations — not clinical recommendations. Phase 1 targets
+canine lymphoma (rationale in [`reports/001_phase0_epidemiology.md`](reports/001_phase0_epidemiology.md)).
+
+What it does:
+
+- **Synergy metrics** (`canine_onc.synergy`): Bliss, HSA, Loewe, Chou–Talalay CI,
+  and ZIP, with median-effect Hill fitting. Their differing null models are
+  explicit and tested (a self-combination is Loewe-additive but Bliss-apparent-
+  synergistic — the textbook discriminator).
+- **Combination engine** (`canine_onc.combination`): ranks pairwise combinations
+  on five **non-collapsed** objectives (mechanistic complementarity, pathway
+  coverage, canine-evidence quality, overlapping toxicity, uncertainty) by
+  Pareto dominance (`canine_onc.pareto`), and flags pairs that merely reproduce
+  a known protocol (e.g. CHOP) vs novel hypotheses.
+- **Network propagation** (`canine_onc.propagation`): RWR + Laplacian heat
+  diffusion for complementary-pathway reasoning.
+- **Orthology** (`canine_onc.orthology`): canine↔human mapping that never
+  silently substitutes human data for missing canine measurements.
+- **Versioned catalogs**: [`DATA_CATALOG.json`](DATA_CATALOG.json) (real
+  accessions, access tiers, licenses) and [`THERAPY_CATALOG.json`](THERAPY_CATALOG.json)
+  (real ChEMBL IDs, mechanisms, toxicity), with validators that refuse to label
+  controlled data as open.
+
+- **Cancer registry** (`canine_onc.cancers`, [`CANCER_CATALOG.json`](CANCER_CATALOG.json)):
+  22 curated **common and uncommon** canine cancers (lymphoma, mast cell tumour,
+  hemangiosarcoma, osteosarcoma, mammary, melanoma, soft-tissue sarcoma,
+  urothelial carcinoma — plus histiocytic sarcoma, multiple myeloma, leukemia,
+  anal-sac adenocarcinoma, insulinoma, thyroid carcinoma, CTVT, nasal/pulmonary/
+  hepatocellular/GI carcinomas, pheochromocytoma, CNS tumours, oral SCC). Each
+  carries subtypes, recurrent drivers with per-fact provenance (PMIDs where
+  experimental), standard of care, and candidate therapies. Canine-specific
+  drivers are captured faithfully (e.g. urothelial **BRAF V595E**, histiocytic
+  **PTPN11**, CTVT **LINE-1/MYC**, and the *rarity* of BRAF in canine melanoma).
+- **Escape-closure** (`canine_onc.escape`, [`docs/ESCAPE_METHODOLOGY.md`](docs/ESCAPE_METHODOLOGY.md)):
+  turns "does this program achieve durable response?" into a **decidable boolean
+  conjunction** over a complete, externally-audited escape universe — *never
+  odds*. Evidence is graded to a "real data OR rigorous model" bar; a route
+  cannot be graded CLOSED on sub-bar evidence (it raises). An independent audit
+  rebuilds the universe from an EXTERNAL taxonomy (Hanahan-2022 hallmarks +
+  Holohan-2013/Vasan-2019 resistance axes), and a methodological self-audit holds
+  the platform's own spurious-success hatches to the same standard. Worked across
+  the **entire `CANCER_CATALOG` (22/22 cancers)** via `canine_onc.escape.registry`
+  — ten in dedicated modules (spanning both tiers, including a **positive
+  control**) and the twelve uncommon cancers in `uncommon_escapes.py`, every one
+  honestly OPEN and complete against the named taxonomy, with closures either
+  PMID-verified or labelled consensus (never fabricated). The six
+  systemically-aggressive **common** cancers are all honestly **OPEN** and
+  PMID-grounded: **lymphoma** (CNS sanctuary open at every grade, persister
+  unclosed), **mast cell tumour** (canine-registered KIT inhibitors give only a
+  MEASURED *partial, transient* closure), **urothelial carcinoma** (signature BRAF
+  V595E driver OPEN for want of an obtainable canine inhibitor), **osteosarcoma**
+  (carboplatin delays but the pulmonary micrometastatic reservoir is OPEN), **oral
+  melanoma** (the Oncept vaccine's immune route is PARTIAL and *contested*, not
+  promoted to closed), and **hemangiosarcoma** (doxorubicin only modestly
+  life-extending; early metastasis OPEN). The two surgical **common** cancers —
+  **mammary carcinoma** and **soft-tissue sarcoma** — are OPEN with a single
+  consensus-grounded local-control PARTIAL (surgery ± radiotherapy controls the
+  local disease; systemic/high-grade metastasis stays open). **Histiocytic
+  sarcoma**, the escape-method-reference cancer, is OPEN with lomustine the only
+  MEASURED partial. And **CTVT is the positive control**: because vincristine
+  cures it (complete remission in ~100% of immunocompetent dogs, PMID 19109042),
+  the method **closes 7/10 routes on MEASURED remission data** — the verdict stays
+  honestly OPEN on three documented rare-failure routes, but the 7/10 vs 0–1/10
+  closure gap proves the method is *not* rigged to always return OPEN; it closes
+  routes when the measured biology supports it. The twelve **uncommon** cancers
+  (multiple myeloma, leukaemia, AGASACA, insulinoma, thyroid, nasal, pulmonary,
+  hepatocellular, gastric/intestinal, pheochromocytoma, CNS, oral SCC) complete
+  the catalogue, all OPEN, with PMID-verified MEASURED closures for myeloma, nasal
+  carcinoma and hepatocellular carcinoma (where liver lobectomy *closes* the local
+  route — a surgical near-cure) and consensus-graded local-control partials for the
+  rest. A durable **systemic** response is **not established** in any disease target
+  (every non-CTVT verdict is OPEN) — the honest negative result, with the open
+  routes as the testable next targets.
+  Method ported and credited from the repository's durable-response branches; see
+  [`docs/CANINE_ONC_ESCAPE_STATUS.md`](docs/CANINE_ONC_ESCAPE_STATUS.md).
+
+```bash
+pip install -e '.[dev]'            # or: pip install numpy scipy scikit-learn pytest
+canine-onc catalog                 # validate DATA + THERAPY catalogs
+canine-onc cancers                 # list common+uncommon cancers; therapy-coverage audit
+canine-onc synergy-demo            # synthetic synergy-metric recovery
+canine-onc combos --top 15         # Pareto-rank lymphoma combinations
+canine-onc escape --cancer all     # escape-closure conjunction (never odds) for every worked cancer
+PYTHONPATH=src python3 scripts/run_phase1_lymphoma.py   # reproducible experiments → results/
+```
+
+Program governance: [`RESEARCH_STATUS.json`](RESEARCH_STATUS.json),
+[`ROADMAP.md`](ROADMAP.md), [`BENCHMARKS.md`](BENCHMARKS.md),
+[`VALIDATION.md`](VALIDATION.md), [`LIMITATIONS.md`](LIMITATIONS.md),
+[`ARCHITECTURE.md`](ARCHITECTURE.md), [`AGENTS.md`](AGENTS.md).
+
 ## Nonlinear Volterra modeling
 
 Fit a basis-reduced causal spatial Volterra model to a CSV of aligned genomic windows. The example

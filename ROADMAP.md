@@ -1,0 +1,99 @@
+# ROADMAP
+
+Phase gates with **measurable** acceptance criteria. A phase advances only when
+its criteria are met — not because code was written. Status is mirrored in
+`RESEARCH_STATUS.json`.
+
+## Phase 0 — Epidemiology, data discovery, architecture — ✅ completed
+- [x] Multi-axis canine-cancer ranking; lymphoma chosen from evidence.
+- [x] Public resources catalogued with honest access tiers (`DATA_CATALOG.json`).
+- [x] Architecture recorded (`ARCHITECTURE.md`), report `reports/001`.
+
+## Phase 1 — Lymphoma infrastructure + network — 🔶 in progress
+- [x] Curated molecular knowledge with provenance (`canine_onc.lymphoma`).
+- [x] Therapy catalog with real ChEMBL IDs/mechanisms/toxicity.
+- [x] Combination engine; recovers CHOP pairs on Pareto frontier.
+- [ ] STRING/Reactome interaction network mapped to canine via orthology.
+- [ ] Ingest ≥1 verified canine lymphoma transcriptome **with checksum**.
+- **Gate to Phase 2:** real dataset ingested + expression-informed targets.
+
+## Phase 2 — Single-agent response modelling + retrospective validation — ⬜ proposed
+- [ ] Fit monotherapy dose-response from ingested canine data.
+- [ ] Patient-level train/test separation; leave-one-study-out.
+- **Gate:** beat differential-expression / ssGSEA baselines on a held-out cohort.
+
+## Phase 3 — Pairwise synergy benchmarking — 🔶 math complete, biology blocked
+- [x] Bliss/HSA/Loewe/ZIP/Chou-Talalay implemented and software-validated.
+- [ ] Benchmark against measured canine combination response.
+- **Gate:** metrics computed on real canine dose matrices with CIs; honest
+  report that clinical CHOP efficacy need not equal formal synergy.
+
+## Phase 4 — DSP biological signal extraction — ⬜ proposed
+- [ ] Apply SVD/NMF/ICA/graph-spectral methods to ingested lymphoma omics.
+- **Gate:** beat PCA/plain-NMF/limma baselines on a defined task (BENCHMARKS B3).
+
+## Phase 5 — AI-assisted prediction + uncertainty-aware optimization — ⬜ proposed
+- [ ] GNN/knowledge-graph or GP models with calibrated uncertainty.
+- [ ] Bayesian/active-learning search over the combinatorial space.
+- **Gate:** beat mechanistic + simple-ML baselines; calibration verified; no
+  leakage/memorisation; human→canine transfer confirmed on independent canine data.
+
+## Phase 6 — Higher-order combinations + resistance — ⬜ proposed
+- [ ] ≥3-agent combinations once pairwise methods are validated.
+- [ ] Evolutionary resistance modelling; sequence-dependent effects.
+- **Gate:** higher-order predictions outperform best pairwise on held-out data.
+
+## Phase 7 — Next cancer(s) — 🔶 breadth scaffolded, depth proposed
+- [x] **Breadth:** 22 common + uncommon canine cancers curated with provenance
+      in `CANCER_CATALOG.json` (`canine-onc cancers`, `reports/003`); 100%
+      therapy-coverage audit against `THERAPY_CATALOG.json`.
+- [ ] **Depth:** promote each cancer from registry knowledge to a full engine
+      run — build its interaction network (STRING/Reactome via orthology) and
+      ingest a canine dataset. Priority order by data availability: mast cell
+      tumour (KIT), urothelial (BRAF V595E), hemangiosarcoma; osteosarcoma &
+      melanoma already scaffolded in `canine_dsp`.
+- **Gate (per cancer):** Phase-1 criteria met without regressing lymphoma.
+
+## Escape-closure methodology — ✅ completed (method), 🔶 depth outstanding
+- [x] Durability as a decidable boolean conjunction over a complete,
+      externally-audited escape universe, never odds (`canine_onc.escape`,
+      `docs/ESCAPE_METHODOLOGY.md`, `reports/004`). Method ported/credited from
+      `claude/canine-hs-analysis-graft`; lymphoma enumeration credited to
+      `claude/duplicate-codex-prefix-branch-lt1qh6`.
+- [x] Evidence grading to a "real data OR rigorous model" bar; structural refusal
+      to grade a route CLOSED on sub-bar evidence; independent external-taxonomy
+      audit; methodological self-audit of the platform's own spurious-success
+      hatches.
+- [x] Worked for canine B-cell multicentric lymphoma: CHOP and a candidate
+      anchored program are **both OPEN** (CNS sanctuary + persister not closed
+      with obtainable agents) — the honest negative result.
+- [ ] Port the derived-margin PK/PD clock into `canine_onc` so grades are
+      recomputed here rather than cited from the branch.
+- [x] Generalise beyond lymphoma to the six systemically-aggressive common
+      cancers, dispatched via `canine_onc.escape.registry`: mast cell tumour
+      (KIT MEASURED-partial, PMID 19470739/18823406), urothelial carcinoma (BRAF
+      V595E driver OPEN, PMID 38659202), osteosarcoma (carboplatin partial,
+      pulmonary metastasis OPEN, PMID 21488959/23663234), oral melanoma (Oncept
+      immune PARTIAL/contested, PMID 36356074), and hemangiosarcoma (doxorubicin
+      modest partial; credits `codex-branch-audit-clfeiz`).
+- [x] Enumerate escape universes for the remaining 16 catalogued cancers
+      (mammary + soft-tissue sarcoma, then the 14 uncommon) — all 22 enumerated and
+      taxonomy-complete; interactive layman artifact built from the live ledgers
+      (`scripts/build_disease_explorer.py`).
+- [x] Combination / creative re-examination of every OPEN route (report 006):
+      treat each OPEN route as a possible wrong combination and look again, within
+      the bar. Four measured non-durable OPEN→PARTIAL upgrades (OSA L8
+      losartan+toceranib; HSA L9 doxorubicin+eVim; mammary L6 desmopressin; thyroid
+      L6 I-131); frontier routes (L5/L10) actively tested — sirolimus 324-dog RCT
+      and HCQ phase I both target-engaged-but-no-durable-closure — and reported
+      OPEN; no route forced closed.
+- [ ] Close the platform's own methodological routes: leakage holdouts (M1),
+      multiple-hypothesis correction (M6), biological ranking baseline (M3),
+      drug-universe-vs-ATC-L01 audit (M7).
+- **Gate (per cancer):** every enumerated route CLOSED with bar-meeting evidence
+  and the universe complete against a named external taxonomy, or the OPEN routes
+  reported faithfully. A probability is never the verdict.
+
+## Continuous (every cycle)
+Review new literature/datasets; record negative results; challenge prior
+assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

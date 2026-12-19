@@ -1,0 +1,4764 @@
+# `canine_onc` escape-closure: status, credit, and HS-reference inventory
+
+State of the escape-closure layer (`canine_onc.escape`) ported into the
+combination-discovery platform. Read this before answering any "did we cover X /
+what's still open" question about the escape layer. Update it in the same session
+as any new result.
+
+## Reconciliation against the reference branch (read directly, not from memory)
+
+The method here was reconciled against the reference branch
+`claude/canine-hs-analysis-graft` by reading its source directly
+(`src/canine_dsp/deterministic_closure.py`, `escape_audit.py`), not from the
+earlier port notes. The correspondence, element by element:
+
+| Reference (`canine_dsp`) | Here (`canine_onc.escape`) | Status |
+|---|---|---|
+| decade as a CONJUNCTION, never odds (`conjunction()`; "I don't want odds") | `ClosureLedger.is_closed()` ANDs routes; `forbid_odds()` guard | **reproduced** |
+| `ClosureKind.MARGIN` = computed kill-rate exceeds the growth bar | `margin.py`: Emax/Hill `KillModel` vs `GrowthBar`; `margin_closure()` refuses CLOSED on a non-positive margin | **reproduced** (kill-vs-bar) |
+| independent `escape_audit.py` from Holohan 2013 (PMID 24060863) + Vasan 2019 (PMID 31723286), outcomes ALREADY_IN_LIST / SUBSUMED / NEW_GAP | `audit.py` rebuilds from the SAME two reviews (+ Hanahan 2022 hallmarks); reports `new_gaps` / `complete_against_taxonomy` | **reproduced** |
+| evidence graded by `core.evidence.Provenance`; no closure on a bare assumption | `evidence.py` `Grade`/`Provenance`/`Claim`; CLOSED on sub-bar evidence raises | **reproduced** |
+| `ClosureKind.STRUCTURAL` / `GATED` (closure by drug choice/schedule, or a genotype gate) | folded into the evidence `note`/`sites_open` rather than a separate enum | **equivalent, typed differently** |
+| quantitative `margin_ledger` / `access_shortfall` over a PRICED agent catalogue with access + duty and a best-tolerable-regimen deterministic search | the ENGINE is ported (`regimen_margin.py`: `PricedAgent` requiring provenance, `PricedRegimen.margin_against`, `best_tolerable_regimen`, `access_shortfall`, `quantitative_margin_ledger`); it runs on the grounded lymphoma compartments and **abstains (`UNPRICED`) for ungrounded cancers rather than fabricating PK** | **engine ported; coverage bounded by grounded data** |
+
+**Conclusion of the reconciliation:** the *method core* — conjunction-not-odds,
+the external-taxonomy independent audit (identical source reviews), the
+evidence-grading bar, and the computed kill-vs-growth MARGIN closure — is
+faithfully reproduced. The one honest shortfall is quantitative, not
+methodological: the reference's priced regimen-search / access-shortfall
+machinery is ported only for lymphoma's derived kill rates; the other cancers'
+quantitative margins would need grounded IC50/exposure inputs and are left as
+qualitative-ledger verdicts rather than invented (invariant 1). This is the same
+gap already recorded under "Known gaps".
+
+## Cross-branch closure consolidation (see `reports/007`)
+
+The HS reference is one of three branches with a closure layer. All three were read
+directly and consolidated in `reports/007_cross_branch_closure_consolidation.md`:
+
+| Branch (tip) | Scope | Closure method | Verdict (as read) |
+|---|---|---|---|
+| `canine-hs-analysis-graft` (`9b8501a`) | histiocytic sarcoma | deterministic margin, conjunction-not-odds | **all 10 routes OPEN** under obtainable systemic agents (neg. margin both brain sites); every route CLOSES only under local delivery + continuous dosing |
+| `codex-branch-audit-clfeiz` (`4bab896`) | hemangiosarcoma | construction + rigorous model + competing hazard | routes 1–3 CLOSED by construction; 4 closed conditional on anthracycline-sensitivity (+ NK missing-self supplier); rupture a managed competing hazard; **two untested gaps remain** (trametinib engagement in a canine tumour; systemic NK for HSA) |
+| `duplicate-codex-prefix-branch-lt1qh6` (`492114a`) | lymphoma | construction + two-compartment model + take-rate + competing hazard; independent SWEEP adds E1–E19 | every route closed by data/model/both **except** apoptosis-evasion (partial) and the late drug-resistant tail (managed); TRM subtracts; reality 40% DFI/2y in 10 dogs; T-cell below the bar |
+
+**The consolidated verdict (report 007 §5):** every enumerated escape has a *named*
+closing mechanism — by construction, rigorous model, transfer, or canine data — or is
+reported open with the exact governing condition. The drug-resistance/driver/sanctuary/
+antigen-loss axes close **by construction/model (DERIVED), conditional on one real
+dog-specific gap: an obtainable canine effector reaching the potency bar and delivered to
+the compartment.** L5 (persister) and L8 (niche/CAM-DR) are genuinely open — construction
+does not rescue them. Three residuals are *managed, never eliminated*: the unattributed
+cross-resistant pool (lymphoma E12), therapy-induced second neoplasia (E14), and competing
+mortality hazards (rupture, TRM). This is the branches' "every escape closed" stated
+without the smear: it is **not** a blanket 220/220, and the branches' own best work shows
+why.
+
+**Per-route PARTIAL promotions — encoded (`escape/construction_closure.py`, report 007 §6).**
+The licensed ledger change is now applied, not merely described: the three drug-resistance
+routes **L1 (efflux), L3 (parallel-pathway bypass), L7 (drug-resistant subclone)** move
+**OPEN→PARTIAL by construction** (graded **DERIVED** — a model, never a fabricated canine
+number) for every disease whose ledger already cites a non-pharmacologic local modality
+(surgery/radiotherapy), each naming the uniform open site *distant/unresectable disease the
+modality does not reach, plus its own non-durability*. This is deliberately **not** promotion
+to CLOSED, and it deliberately leaves OPEN: **L5 (persister)** and **L8/L9 (niche/immune)**;
+routes held OPEN on a measured negative (OSA L3/L10 sirolimus; HSA L1/L3 PRO-DOX/eBAT; STS L4);
+melanoma L7 (antigen-loss, not drug-resistance); and the excluded systemic cancers (leukaemia,
+multiple myeloma, histiocytic sarcoma, hemangiosarcoma), the CTVT positive control and the
+hand-graded lymphoma example. Net effect: **+41 DERIVED construction PARTIALs across 15
+diseases**, no verdict changed (**22/22 still OPEN**), no route made CLOSED. Registry-wide tally
+**240 routes · 10 closed · 90 partial · 140 open**; the explorer's representative-program view
+reads **220 · 9 closed**.
+
+**Higher-fidelity route models — ALL TEN routes (reports 008/009/014/015/016/017/018).** Every
+escape route now carries a kinetic/threshold model that *derives* the governing condition and
+caps what any dose can achieve, each refusing to close on illustrative/in-vitro canine inputs:
+
+- **L1 efflux/MDR** (`escape/efflux_kinetics.py`) — pump-vs-influx steady state; intracellular
+  fraction `1/(1+ρ·P·(1-q))`, floored below the cytotoxic threshold at high MDR, minimum
+  efflux inhibition `q_min`; grounded in the tariquidar reversal PMID 37175843.
+- **L3 bypass** (`escape/bypass_kinetics.py`) — two-node compensatory flux; primary-inhibition
+  floor `(1-p)+c·p`, minimum co-suppression `s_min = 1-θ/floor`; grounded in the canine-melanoma
+  cyclin D1→D2 finding PMID 40723239.
+- **L4 apoptosis** (`escape/apoptotic_priming.py`) — mitochondrial priming; kill = 0 when the
+  anti-apoptotic buffer ≥ tolerable exposure, minimum added neutralisation `buffer − x_available`;
+  grounded in the ~4-log canine B-vs-T venetoclax EC50 split PMID 36433867.
+- **L5 persister** (`escape/persister.py`) — two-state `P⇌Q`; eradication rate capped at `β+kp`.
+- **L6 sanctuary** (`escape/sanctuary.py`) — two-compartment delivered-kill `φ·systemic`; access
+  shortfall `bar/delivered`.
+- **L7 heterogeneity** (`escape/clonal_coverage.py`) — a **boolean conjunction over subclones**
+  (`population_rate = max_i r_i`, never a probability-of-resistance — invariant 7); covered only
+  if every subclone declines past the bar; grounded in the ~4% BRAF-V595E clonality PMID 38659202.
+- **L9 immune** (`escape/immune_dynamics.py`) — saturating-kill ceiling `kmax·E/(E+E½)`; if the
+  immunosuppressive ceiling `kmax·(1+r)` is below growth no effector dose controls the tumour,
+  minimum microenvironment relief `r_min = (g+bar)/kmax − 1`; grounded in the modest canine
+  anti-PD-1 signal (gilvetmab ORR ~20%, PMID 42247661). Antigen-loss escape is the separate L7
+  conjunction.
+- **L2 driver** (`escape/driver_addiction.py`) — oncogene-addiction depth; growth floored at
+  `g0·(1-δ)` under full inhibition, so a non-addictive (tumour-suppressor-loss) landscape cannot
+  be closed even by a perfect inhibitor; needs `δ ≥ δ_min` *and* an obtainable canine inhibitor.
+- **L8 niche/CAM-DR** (`escape/niche_protection.py`) — adhesion protection; effective kill
+  `k·(1 − f·π·(1−d))` capped at `k·(1−f·π)` without a disruptor, minimum niche disruption `d_min`;
+  distinct from dormancy (L5) in parameters and intervention.
+- **L10 metabolic** (`escape/metabolic_dependency.py`) — primary-vs-compensatory flux; growth
+  floored at `g0·(1 − p·(1−φ))` under primary starvation (metabolic plasticity), minimum
+  compensatory co-inhibition `s_min`; grounded in the glutaminase/CB-839 in-vitro candidate.
+
+All ten keep their routes OPEN under current canine evidence; each refuses CLOSED/PARTIAL on an
+uncalibrated/in-vitro basis and hands a trial designer an explicit quantified target. (L8 and L10
+share the floor *structure* of the persister and bypass models respectively but carry distinct
+parameters, grounding and interventions, so each is its own module rather than an alias.)
+
+**Quantitative extension (`survival_margin.py`).** The reference's defining
+move — refuse odds, *compute a margin*, and show that a finite survival is a
+positive net growth rate (a slowing, structurally OPEN, not a bet) — is now
+reproduced for cancers whose grounded quantity is a measured median survival time
+rather than a PK-derived kill rate. Using only the RATIO of measured MSTs (an
+exponential-burden-to-fixed-lethal-threshold model, so no absolute kill rate or PK
+is invented), it computes the fold reduction in net growth rate a program buys:
+e.g. massive HCC lobectomy grows ~5.4x net-slower than the non-surgical arm
+(1460 vs 270 d; Liptak 2004), myeloma melphalan/prednisolone a conservative
+≥9x slower than untreated (540 vs ~60 d; Matus 1986), and — from a clean
+within-study two-arm ratio with no asserted baseline — adding firocoxib to nasal
+radiotherapy buys only ~1.37x net slowing (335 vs 244 d; Cancedda 2015), and — from
+a placebo-controlled RCT (Hahn 2008, PMID 18823406) — masitinib buys ~1.57x on MCT
+time-to-progression (118 vs 75 d; 3.37x as first-line), quantifying why that KIT
+route is PARTIAL not CLOSED. Entries are added only where the numbers are
+PubMed-verified; cancers without a defensible measured baseline are deliberately
+left out rather than given an invented one. Osteosarcoma (amputation + carboplatin MST
+321 d; Bergman 1996, PMID 8683484, significantly longer than amputation alone
+P<.001; ~2.4x lower-bound slowing), urothelial carcinoma (vinblastine +/- piroxicam
+PFI 199 vs 143 d; Knapp 2016, PMID 27376143; ~1.39x) and histiocytic sarcoma
+(lomustine MST 106 d; Skorupski 2007, PMID 17338159; ~3.5x lower-bound vs a
+conservative untreated baseline) extend the set further. Together with the lymphoma
+priced engine, **eight cancers now carry a computed quantitative margin** (lymphoma
+kill-vs-bar; HCC, myeloma, nasal, MCT, OSA, urothelial, HS
+net-rate-from-time-to-event); all others are qualitative-ledger OPEN until grounded
+inputs exist. The guard
+(`survival_margin_status`) **refuses to upgrade any finite-MST slowing to CLOSED**
+without independent no-regrowth/cure evidence — so survival data quantitatively
+*vindicates* the qualitative ledger (every finite-MST PARTIAL is correctly not
+closed) and only the cure-grade signals (CTVT complete remission; HCC resection
+with no local recurrence) are consistent with a closed route. This narrows the
+quantitative gap from "lymphoma only" to "lymphoma (kill-vs-bar) + the
+PMID-anchored survival cancers (net-rate-from-MST)"; the full priced regimen
+search across all 22 cancers remains unported for want of grounded PK inputs.
+
+## Settled (do not re-raise as new)
+
+- **The verdict is a conjunction, never odds.** `ClosureLedger.is_closed()` ANDs
+  the routes; `forbid_odds()` raises if a probability is passed as a verdict.
+- **The bar is "real data OR a rigorous model."** "Not demonstrated in dogs" is
+  not, by itself, a gap. A justified transfer closes a route, graded
+  `TRANSFERRED` with a written direction. See `ESCAPE_METHODOLOGY.md` §2.
+- **Both lymphoma programs are `OPEN`.** CHOP closes 1/10 routes; the candidate
+  (doxorubicin + caninized anti-CD20 + verdinexor) closes NF-κB and partials
+  efflux/apoptosis/immune/heterogeneity, but the **CNS sanctuary (L6) is open at
+  every evidence grade** and the **drug-tolerant persister (L5)** is not closed
+  by obtainable agents. A decade-durable response is **not established**. This is
+  the lymphoma branch's settled finding, carried faithfully.
+- **Ten cancers are now worked** (registry `canine_onc.escape.registry`), spanning
+  both tiers and including a positive control. The six systemically-aggressive
+  **common** canine cancers — lymphoma, cutaneous **mast cell tumour** (MCT),
+  **urothelial carcinoma** (UC), **appendicular osteosarcoma** (OSA), **oral
+  melanoma**, visceral **hemangiosarcoma** (HSA) — plus the two surgical **common**
+  cancers **mammary carcinoma** and **soft-tissue sarcoma** (STS); the uncommon
+  **histiocytic sarcoma** (HS, the escape-method-reference cancer); and **CTVT** as
+  a positive control. All verdicts are `OPEN` (CTVT included, on rare-failure
+  PARTIALs), each grounded by PMID or labelled consensus:
+  - CTVT (positive control): vincristine → complete remission in ~100% of
+    immunocompetent dogs (Scarpelli 2010, PMID 19109042; ocular Komnenou 2015,
+    PMID 25888603), so **7/10 routes CLOSE on MEASURED remission** (two more DERIVED
+    from the cure); 3 PARTIALs remain (P-gp resistance, rare/immunocompromised
+    metastasis, MHC-low evasion). The 7/10-vs-0–1/10 closure gap is the proof the
+    method discriminates.
+  - HS (method reference, ported from `claude/canine-hs-analysis-graft`): lomustine
+    is the one MEASURED PARTIAL (ORR ~46%, MST ~106 d; Skorupski 2007, PMID 17338159);
+    all other routes OPEN.
+  - Mammary / STS (surgical): a local-control PARTIAL each (ovariohysterectomy/early
+    excision; wide excision ± radiotherapy of the tumour bed), both now **MEASURED**.
+    Mammary L8 (hormonal axis) is anchored on two RCTs: ovariohysterectomy at excision
+    cut new-tumour risk ~50% (HR 0.47, p=0.022; Kristiansen 2013, PMID 23701181) but
+    gave **no** overall benefit for established carcinoma (relapse HR 0.64, p=0.18) —
+    only a hormone-defined subset benefited (high peri-surgical E2 HR 0.22, p=0.012;
+    grade-2 HR 0.26, p=0.02; Kristiansen 2016, PMID 26687731). STS L6 is a **MEASURED
+    PARTIAL** — a controlled cohort (surgery + adjuvant electrochemotherapy vs surgery
+    alone, n=43) cut local recurrence 68.2%→33.3% with longer time-to-recurrence
+    (median not reached vs 534 d, p=0.044; Ramos 2026, PMID 42421602). Systemic and
+    high-grade metastatic routes stay OPEN for both.
+  - OSA: adjuvant carboplatin is a **MEASURED PARTIAL** (MST ~279 d, 2-yr survival
+    11.3%; McMahon 2011, PMID 21488959); the pulmonary micrometastatic reservoir
+    (L6) is OPEN, and the pamidronate bone-microenvironment attempt added no
+    benefit (Kozicki 2015, PMID 23663234) so L8 is OPEN.
+  - Oral melanoma: the Oncept vaccine immune route (L9) is **PARTIAL and
+    contested** — USDA-licensed, engages anti-tyrosinase immunity, but survival
+    benefit is mixed (Pellin 2022, PMID 36356074); not promoted to CLOSED. BRAF is
+    rare in canine melanoma, so the target route (L2) is OPEN for want of a driver.
+  - HSA: doxorubicin is a modest MEASURED PARTIAL; early haematogenous metastasis
+    (L6) is OPEN. Enumeration credits the HSA analysis on
+    `origin/claude/codex-branch-audit-clfeiz` (cited, not reproduced).
+  The first three verdicts, unchanged:
+  - MCT: the KIT route (L2) is a **MEASURED PARTIAL** closure — toceranib
+    (ORR ~37–43%, median duration ~12 wk; London 2009, PMID 19470739) and
+    masitinib (TTP 75→118 d, mutant-and-WT KIT; Hahn 2008, PMID 18823406) are
+    *canine-registered* yet only partial and transient. Even the flagship canine
+    targeted therapy does not close the conjunction.
+  - UC: the signature **BRAF V595E driver (L2) is OPEN** — a druggable lesion
+    (59% of UC, PMID 38659202) with **no obtainable, canine-corroborated
+    inhibitor**; only the COX-2 microenvironment (L8, piroxicam) is partially
+    closed. A sharp comparative-oncology negative result. A **second, candidate
+    program** (`urothelial_sorafenib_ledger`) ports the latest 2026 evidence:
+    sorafenib + piroxicam, first-line in 43 dogs, ORR 62.8% / OS 407 d (Maeda
+    2026, PMID 42680778). It PARTIALs three routes (L4 cytoreduction, L8
+    angiogenic/COX-2 microenvironment — the dominant, VEGFR-attributed benefit, L9
+    immune/CX3CL1 association) and is the explorer's surfaced primary program, yet
+    **the verdict stays OPEN**: the benefit is VEGFR/immune-attributed, not BRAF
+    (the dedicated BRAF inhibitor CEP32496 is called "limited," PMID 42775191), so
+    L2/L3 stay OPEN and finite OS = positive net rate. Searching the latest
+    research improved the program without manufacturing a closure.
+- **Completeness is only against the named taxonomy.** The lymphoma universe is
+  complete against Hanahan-2022 hallmarks + Holohan-2013/Vasan-2019 resistance
+  axes; a different taxonomy may add axes. The audit says so.
+- **The platform's methodological self-audit is `OPEN`.** Leakage (M1) and
+  multiplicity (M6) controls are named but unmet; baseline (M3) and selection
+  (M7) are `PARTIAL`. The software does not claim to be clean.
+
+## Inventory of the HS method reference (HS-branch `CLAUDE.md` rule 3)
+
+Every escape/closure component of `origin/claude/canine-hs-analysis-graft` (the
+method reference), listed before the port. Scope for this port: bring the
+escape-closure *rigour* into `canine_onc` combined with the platform mission. An
+item is **skipped** only where it does not bear on that, with the reason. Skips
+are flagged for the user's confirmation and were not confirmed interactively.
+
+| HS component | what it does | status here |
+|---|---|---|
+| `core/evidence.py` `Measurement`/`Population`/`ProvenanceError`, provenance-as-structure | a value cannot be read for a population that did not produce it | **Adapted** (`escape/evidence.py`): `Grade`/`Provenance`/`Claim` with the same intent — provenance is required structure; a `TRANSFERRED` claim must state its direction; `MEASURED` is reserved for the case under analysis. The per-`(species,disease,agent)` triple `value_for()` guard is **not** reproduced (no numeric potency store in `canine_onc` yet); folded into grading. Revisit when `canine_onc` stores potencies. |
+| `deterministic_closure.py` | the decade as a conjunction of closed routes, not a probability; names a successor agent per route | **Ported** (`escape/routes.py`): `ClosureLedger.conjunction()` + `is_closed()`; `forbid_odds()` guard. The HS "successor agent per reroute → switch, not terminal" is represented by `closing_mechanism` per route. The margin/growth-bar arithmetic is HS-specific and **skipped** here (no canine-lymphoma PK/PD clock in `canine_onc`; it lives on the lymphoma branch). |
+| `escape_audit.py` | independent universe rebuilt from the literature (Holohan/Vasan + per-class + case biology), diffed by mechanism; ALREADY_IN_LIST / SUBSUMED / NEW_GAP | **Ported** (`escape/audit.py`): same three outcomes, diffed by axis against Hanahan-2022 + Holohan-2013 + Vasan-2019. The **per-drug-class** and **case-specific** enumeration arms are **partly adapted** — the methodological self-audit (M7) records the drug-universe-vs-ATC-L01 diff as still `PARTIAL`. Revisit when the drug universe is audited against ATC L01. |
+| `standard_audit.py` | grades live inputs against the stated bar; separates genuine gaps from "not shown in a dog" | **Ported** (`escape/standard_audit.py`): `failing()`, `wrongly_reported_as_gaps()`, `audit_claims()`. |
+| `core/mgmt_escape.py` | HS/brain-specific MGMT repair escape | **Skipped**: no lymphoma analogue (the P-gp efflux route plays the equivalent "resistance mechanism measured present" role, L1). Flagged. |
+| `docs/AUDIT_TRAIL.md`, HS write-ups | HS narrative outputs | **Skipped** as outputs; this layer's write-up is `ESCAPE_METHODOLOGY.md` + this file + report 004. |
+| HS growth-bar derivation (`pkpd.GROWTH_PER_DAY` → derived, conservative) | the single most load-bearing number, made `DERIVED` | **Skipped here, inherited on the lymphoma branch** (bar ~0.090/day set by P-gp, chemo moves it ~2%). `canine_onc` references the branch's bar as provenance; it does not recompute it. |
+
+## Inventory of the lymphoma-branch enumeration (credit)
+
+The ten-route lymphoma escape universe and every grounded number are ported from
+`origin/claude/duplicate-codex-prefix-branch-lt1qh6`
+(`docs/LYMPHOMA_STATUS.md`, `LYMPHOMA_COVERAGE_LEDGER.md`,
+`LYMPHOMA_DURABLE_RESPONSE.md`). Mapping:
+
+| `canine_onc` route | axis | branch source |
+|---|---|---|
+| L1 P-gp/ABCB1 efflux | pharmacokinetic | bar ~0.090/day; valspodar RCT negative (PMID 28357033) |
+| L2 CD20 antigen loss | target | exons 4–5 absent (PMID 32002286) |
+| L3 NF-κB via TRAF3 loss | bypass | TRAF3 58.1% founder (PMID 39922874) |
+| L4 TP53 apoptosis resistance | apoptosis | TP53 25.6% founder (PMID 39922874) |
+| L5 drug-tolerant persister | phenotypic | two-state dormancy; short ~1.16× |
+| L6 CNS sanctuary | sanctuary | open at every grade; closes only with trial-stage CD20 CAR-T + RT |
+| L7 clonal heterogeneity | heterogeneity | ~3% late drug-resistant tail |
+| L8 microenvironment/niche | microenvironment | unscoped in dogs (flagged) |
+| L9 immune evasion/checkpoint | immune | anti-PD-1 potency ASSUMED; caninized anti-CD20 established (PMID 38662527) |
+| L10 asparagine dependency | metabolic | ASNS-low subset (L-asparaginase compartment) |
+
+Candidate anchored set and its margins (branch): doxorubicin + caninized
+anti-CD20 + verdinexor, +0.101/day, clears by day 51, TP53 closes on strict
+potency at only +0.009; CAR-T persistence ~14–50 d (PMID 32002286, 35898541);
+half-body irradiation durability (PMID 42525883).
+
+## Known gaps (factual)
+
+- **L8 microenvironment is thin.** It is OPEN in both ledgers and backed only by
+  the branch's "no canine mechanistic data found" note. It is honestly a weak
+  axis, not a closed one.
+- **The derived kill-vs-bar margin is now ported** (`escape/margin.py`): an
+  Emax/Hill `KillModel`, a provenance-carrying `GrowthBar`, and
+  `margin_closure()` that decides CLOSED/PARTIAL/OPEN by the arithmetic and
+  **refuses to assert CLOSED on a non-positive margin**. `candidate_margin_checks()`
+  recomputes verdinexor's kill-vs-bar margin here (+0.180/day) from the
+  branch-DERIVED kill rate (0.27/day), rather than citing a verdict. **Still
+  partial:** only kill rates the branch actually derived are ported (others would
+  be ASSUMED without grounded IC50/exposure inputs, so they are omitted, not
+  invented); the full population-PK/IC50 catalogue is not reproduced. The margin
+  layer confirms the kill side of the grades; the qualitative ledger remains the
+  verdict.
+- **Drug-universe audit (M7) is `PARTIAL`.** The escape universe is diffed vs an
+  external taxonomy; the *drug* universe is not yet diffed vs ATC L01.
+- **Methodological M1/M6 are OPEN.** No ML model (leakage control) and no emitted
+  hypothesis tests (multiplicity control) exist in `canine_onc` yet; the
+  requirements are named, not met.
+- **All 22 catalogue cancers are now enumerated.** Ten are worked in dedicated
+  modules (below), spanning both tiers and including a positive control; the
+  remaining twelve uncommon cancers are enumerated together in
+  `uncommon_escapes.py` (see the paragraph after this list):
+  - *common, systemically aggressive* — lymphoma, MCT, urothelial, osteosarcoma,
+    oral melanoma, hemangiosarcoma (all OPEN, each with its one grounded PARTIAL);
+  - *common, surgical-local-control* — mammary carcinoma and soft-tissue sarcoma.
+    These are candidly a weaker fit for the durable-*systemic*-response frame:
+    wide excision (± radiotherapy / ovariohysterectomy) achieves durable **local**
+    control. Mammary's local PARTIAL (L8 hormonal axis) is now **MEASURED** on two
+    ovariohysterectomy RCTs (PMID 23701181, 26687731 — new-tumour risk reduced, no
+    overall benefit for established carcinoma beyond a high-E2/grade-2 subset); STS's
+    local PARTIAL (L6 tumour bed) is **MEASURED** on a controlled adjuvant-
+    electrochemotherapy cohort (PMID 42421602). Every systemic route and the
+    high-grade distant-metastatic route stay OPEN. The thinness is itself the
+    honest finding — these diseases offer little for pharmacological escape-closure
+    to close.
+  - *uncommon, method reference* — **histiocytic sarcoma**, the cancer the
+    escape-closure method was first worked on (ported from
+    `claude/canine-hs-analysis-graft`): lomustine is a MEASURED PARTIAL (ORR ~46 %,
+    MST ~106 d; PMID 17338159), every other route OPEN.
+  - *positive control* — **CTVT**. Vincristine monotherapy achieves complete
+    remission in ~100 % of immunocompetent dogs (PMID 19109042; extragenital/ocular
+    PMID 25888603), so the method **CLOSES 7/10 routes on MEASURED remission data**
+    (two further closures are `DERIVED` from that cure) and leaves 3 genuine
+    PARTIALs (rare P-gp vincristine resistance, rare/immunocompromised-host
+    metastasis, MHC-low immune evasion in immunosuppressed hosts). The verdict is
+    therefore honestly OPEN, but the closure fraction (7/10 vs 0–1/10 for the
+    aggressive cancers) is the point: the method is **not rigged to always return
+    OPEN** — it closes routes when the biology, measured, supports it.
+
+  The remaining **12 uncommon cancers are now enumerated too**
+  (`canine_onc.escape.uncommon_escapes`), completing full `CANCER_CATALOG`
+  coverage (**22/22**): multiple myeloma, leukaemia, AGASACA, insulinoma, thyroid
+  carcinoma, nasal carcinoma, pulmonary carcinoma, hepatocellular carcinoma,
+  gastric/intestinal carcinoma, pheochromocytoma, CNS (glioma/meningioma) and oral
+  SCC. Each is built from the same external-taxonomy axis skeleton (one route per
+  axis, so complete by construction) and is honestly OPEN. Closures are grounded
+  one of two ways, never fabricated:
+  - **PMID-verified MEASURED** closures/PARTIALs — multiple myeloma (melphalan/
+    prednisolone, MST 540 d; Matus 1986, PMID 3721983), nasal carcinoma (RT
+    standard-of-care with high local recurrence, COX-2/firocoxib QoL-only; Cancedda
+    2015, PMID 25703137); **hepatocellular carcinoma**, a surgical discriminator
+    where curative-intent liver lobectomy CLOSES the local tumour-bed route on
+    measured data (no local recurrence, MST >1460 d; Liptak 2004, PMID 15521445)
+    while the verdict stays OPEN on the metastatic minority; **insulinoma** (L2
+    toceranib MEASURED PARTIAL — PFI 561 d/OS 656 d, PMID 35079406, with an
+    independent controlled series beating palliative care 399 vs 67 d, p=0.042, PMID
+    33944682); and **pheochromocytoma** (L8 adrenalectomy upgraded consensus→MEASURED
+    on two cohorts, MST 3.2 y n=53 / 3.96 y n=302, PMID 35141905 + 37652746, carrying
+    a measured negative that peri-operative phenoxybenzamine is not survival-
+    associated). All stay OPEN overall on systemic/metastatic routes.
+  - **Qualitative consensus** local-control/medical closures for the rest, graded
+    `DERIVED` with a named `consensus:…` source and **no invented ORR/MST numbers**.
+    These state exactly what surgery/RT/medical management close (the local primary)
+    and what they leave open (systemic/metastatic disease).
+
+  `canine-onc escape --cancer X` still returns an explicit "not enumerated" for any
+  cancer outside the catalogue (never silent, never fabricated). Adding one remains
+  a data-gated drop-in: enumerate routes against the external taxonomy, grade each
+  closure to the bar, register the ledger factory. The method does not change.
+
+## Leverage from other branches + latest-research check (2026-12)
+
+Three further pieces of work were pulled in after a direct re-reading of the other
+branches (addressing the standing goal to *leverage work already done* and to
+*search the latest research*):
+
+1. **Grounded lymphoma priced catalogue, ported with credit.** `regimen_margin.py`
+   no longer carries a verdinexor-only stub; it carries the PMID-anchored canine
+   agent catalogue from `claude/duplicate-codex-prefix-branch-lt1qh6`
+   (`LYMPHOMA_COVERAGE_LEDGER.md` + `core/lymphoma_catalogue.py`), re-verified
+   against PubMed: verdinexor (DERIVED, PMID 40872651 × 30143046), canine anti-CD20
+   mAb (MEASURED 0.099/day, PMID 38662527), venetoclax (PARTIAL/T-only, PMID
+   36433867), hydroxychloroquine (HINGE, PMID 24991836), the CHOP cytotoxics
+   (REGIMEN-CALIBRATED) and prednisolone (BRACKET), with compartment-specific access.
+   Each `PricedAgent` carries an evidence `grade` + honest `caveat`. The computed
+   headline reproduces the branch's **final** position after its full-universe
+   sweep: systemic margin **+0.18/day (CLOSED)**, CNS sanctuary **−0.029/day
+   (OPEN, 1.48× short)** → verdict **OPEN**. The derived-vs-clinical mismatch for
+   verdinexor and the "every agent load-bearing / CNS agent is buildable-not-existing"
+   conditions are surfaced in the ledger, never smoothed over.
+
+2. **Interactive layman-readable explorer** (`scripts/build_disease_explorer.py` →
+   `docs/disease_explorer.html`). A single self-contained page, generated from the
+   live ledgers, showing every disease's escape routes in plain English with their
+   CLOSED/PARTIAL/OPEN status, evidence grade, taxonomy-completeness, and computed
+   margins. Honest headline across the catalogue: **22 diseases, 220 routes, 9
+   closed, every disease OPEN overall** — no disease has all routes closed.
+
+3. **Latest-research check (2024–2026, PubMed-verified; a first-class negative
+   result).** No new finding closes a currently-open route; all are
+   preclinical/pilot or non-durable, so no verdict changed:
+   - OSA eVim vaccine: OS 300 vs 90 d surgery-only, P=0.0004 (van Renssen 2026,
+     PMID 43131762) — a MEASURED but finite-MST immunotherapy benefit → OSA immune
+     route (L9) gains an effector *direction* but stays OPEN (slows, does not close).
+   - OSA T-DM1: HER2+ in 4/4 lines, T-DM1 > trastuzumab in vitro/xenograft (Sakai
+     2025, PMID 40128930) — preclinical antigen-directed effector, not a closure.
+   - Lymphoma PD-1/CD28 chimeric switch-receptor CAR-T (Yoshimoto 2024, PMID
+     39314237) and bendamustine lymphodepletion for CAR-T preconditioning (Lenz
+     2026, PMID 42969556) — the exact CAR-T-persistence direction the branch flagged;
+     both preclinical/pilot, immune route stays OPEN.
+
+4. **HS-branch priced catalogue reviewed and deliberately NOT ported (negative
+   result).** `claude/canine-hs-analysis-graft`'s `core/catalogue.py` prices every
+   agent with an **ASSUMED** potency (trametinib, lomustine, clodronate, anti-PD-1,
+   …; its own header says so, and clodronate is "no kill rate measured in any
+   species") — only the *access* numbers are MEASURED (chlorambucil brain
+   penetration, PMC6128565) and the growth bar 0.055/day is DERIVED (Skorupski,
+   PMID 19453368). Seeding `PRICED_CATALOGUE` from assumed potencies is exactly the
+   fabrication the `UNPRICED` abstention exists to refuse (invariant 1), so
+   histiocytic sarcoma **stays UNPRICED** in the priced engine. Its grounded
+   closure evidence remains the qualitative ledger (lomustine L4 MEASURED PARTIAL,
+   PMID 17338159) and the survival-margin anchor (lomustine 106 d vs 30 d → 3.53×,
+   OPEN). The abstention is the correct output, not a gap to fill with assumptions.
+
+5. **Deep per-disease OPEN-route sweep (report 019; 2025–2026, PubMed-verified).**
+   Where report 013 gave each disease one currency query, this sweep enumerated
+   each disease's OPEN routes and ran mechanism-specific queries against them.
+   L5 (persister/MRD) and L10 (metabolic) are OPEN in ~all 24 program-ledgers, so a
+   universal-route closure would move many diseases — none was found. Five findings
+   encoded, all graded **sub-closure** (no verdict changed): canine-lymphoma MRD
+   molecular-relapse lead-time 42–168 d (Kang 2026, PMID 42847792) + ctDNA/MRD review
+   (PMID 42794612) → L5 stays OPEN (detection, not eradication; now *bounds* the
+   persister model's falsification window); bendamustine CAR-T preconditioning
+   (Lenz 2026, PMID 42969556) → lymphoma L9 route text wired to match this list;
+   duvelisib (PI3Kγ) selective for the Akt-addicted canine-HS "Group A" subgroup
+   in vitro, IC50 287 nM (Sakuma 2026, PMID 42129963) → HS L2 gains a *different*
+   candidate beyond the trametinib MEK probe, L2/L3 stay OPEN; ¹⁸F-FDG PET/CT
+   glycolytic-flux readout in canine OSA (Martin 2024, PMID 38655687) → OSA L10
+   stays OPEN (imaging, not a metabolic agent); canine-mammary metabolic-
+   reprogramming candidates (Tamarindo 2023, PMID 37685021) → mammary L10 stays
+   OPEN. **Discarded on verification:** PMID 42320588 (vodobatinib) is a rat/human
+   ADME study using MDCK canine-kidney cells, not canine oncology — encoding it
+   would have been a misattribution. **Key finding:** the 2026 canine literature on
+   these routes is detection/monitoring, descriptive, or in-vitro/early-phase — not
+   bar-meeting eradication. The OPEN verdict is therefore current, not stale, and
+   the missing evidence is specifically *in-vivo canine durability* of persister-,
+   metabolic-, and driver-directed combinations. **Round 2** (report 019) covered the
+   remaining diseases (agasaca, CNS, gastric/intestinal, hepatocellular, insulinoma,
+   nasal, oral SCC, pheochromocytoma, pulmonary, STS, thyroid) and the L6 sanctuary
+   axis: one new grounded-OPEN encoding — pulmonary L2 gains NAMED candidate drivers
+   (recurrent SDC4::NRG1 fusions converging on HER2, PTEN-axis disruptions; Sakthikumar
+   2026, PMID 41914575), genomic target ID only, route stays OPEN. A second "canine"
+   hit was discarded on verification: PMID 42096576 (Science STING "CRYSTAL") used dogs
+   only as a safety species, not canine-tumor efficacy. **Round 3** probed the specific
+   L9/L10/L6 cells across the uncommon diseases and returned almost entirely negatives
+   (a strong first-class negative: no new metabolic/immune/sanctuary closure-grade canine
+   literature for them). One grounded-OPEN encoding — hepatocellular L2/L9 names a
+   genomics-guided multimodal candidate (olaparib + cytoreductive surgery + canine IL-15;
+   n=1, non-durable; Dan 2026, PMID 42904074), both routes stay OPEN; one discard
+   (PMID 40165710, a Roux-en-Y reconstruction series, not a cancer therapy).
+
+## Tests and entry point
+
+- `tests/test_onc_escape.py` + `tests/test_onc_disease_explorer.py` (46 tests):
+  grading, the sub-bar-closure refusal,
+  the odds guard, the independent audit (incl. a deliberately incomplete ledger
+  flagged with NEW_GAPs), the kill-vs-bar margin decision, the methodological
+  self-audit, the registry/aliases, taxonomy completeness across every worked
+  cancer, the OPEN-but-grounded verdicts for the aggressive and surgical cancers,
+  the HS reference (lomustine the only PARTIAL), and the CTVT positive control
+  (≥7/10 CLOSED on bar-meeting evidence, ≥5 on MEASURED remission, verdict still
+  OPEN).
+- CLI: `PYTHONPATH=src python -m canine_onc.cli escape --cancer {lymphoma|mct|urothelial|osteosarcoma|melanoma|hemangiosarcoma|mammary|soft_tissue_sarcoma|histiocytic_sarcoma|ctvt|all|list} --verbose`.
+
+## Trafficking effector + checkpoint blockade (report 030)
+
+L9 is load-bearing: 53 cells across L1/L4/L5 couple to it (report 029). The one combination
+with a mechanistic rationale in dogs pairs a *trafficking* effector (φ = 1 by construction,
+`escape.sanctuary`) against checkpoint relief of the kill ceiling (`escape.immune_dynamics`).
+
+**Status: L9 NOT closed anywhere. Tally unchanged at 144 OPEN / 83 PARTIAL / 23 CLOSED.**
+
+Three findings, encoded in `canine_onc.escape.trafficking_checkpoint`:
+
+1. **Kill exceeded growth by direct measurement** in 2/7 dCelyvir responders — net −0.0255
+   and −0.0351/day over 8 weeks (PMID:36600663), derived from measured size change and
+   duration with `g` unknown. Strongest immune result in the platform.
+2. **The unmeasured ceiling cancels.** A non-responder needs `r ≥ bar/g`; `kmax` drops out,
+   so no measurement of the immunosuppressive ceiling could sharpen the bound. At `bar ≈ g`
+   checkpoint blockade must at least **double** the kill ceiling.
+3. **The measured rate misses an eradication bar by 3.5–8×** inside its own observation
+   window. This refuted the analysis's advance expectation of PARTIAL-on-eradication, which
+   is recorded as refuted rather than quietly dropped.
+
+Monte Carlo (`escape.robustness`) relocates the decisive unknown from `kmax` and `r` to
+**durability**, boundary ≈ 361 days of sustained response against 56 days observed.
+
+Deciding measurement: net on-therapy rate under the combination in effector non-responders,
+by serial MRI volume on the PMID:36600663 schedule — no new assay or endpoint.
+
+No canine combination data exists; PMID:33005623 is a protocol, not results.
+
+## Personalized medicine (report 031)
+
+**Status: nothing closed. Tally unchanged at 144 OPEN / 83 PARTIAL / 23 CLOSED.**
+
+Unlike the immunotherapy gap (report 029, a *coverage* gap), personalization adds no agent.
+The deployed canine platform's five-agent ex vivo panel — doxorubicin, vincristine,
+cyclophosphamide, lomustine, rabacfosadine (PMID:33025640, n=261) — is already catalogued in
+full.
+
+- **Selection invariance:** personalization is a selection operator on an existing agent set,
+  so axis coverage is invariant under it. L1 and L5 stay ABSENT.
+- **The real gap is scope:** `Provenance` has no scope field, so all 250 cells read "the case
+  under analysis" as the disease. `escape.personalization.PatientScope` names
+  POPULATION / STRATUM / INDIVIDUAL; a test asserts the gap and fails when it is fixed.
+- **Response ≠ durability:** assay-guided rescue gave a second complete remission, then
+  relapse at 38 days and death (PMID:41929729).
+- **Honest discrimination:** test-set ROC-AUC > 0.65, not the in-sample > 0.95.
+- **Summary statistics underdetermine personalization:** the venetoclax B-cell figure
+  288 ± 700 μM admits 0–85.5% of dogs being sensitive (distribution-free, Cauchy–Schwarz).
+  An upper bound only — it settles nothing, and closes nothing.
+
+## Three-branch reconciliation re-checked after reports 030–031 (2026-12)
+
+Reports 030 (trafficking + checkpoint) and 031 (personalization) were **not** driven by the
+three branch diseases. 030 started from **CNS tumour**, because that is where the canine
+trafficking-effector data lives (PMID:36600663); 031 started from **lymphoma**, because that
+is where the ex vivo platform lives (PMID:33025640). Only one of the three was touched, and
+incidentally. Re-checked against `reports/007`:
+
+| Disease | Branch verdict (as read) | This platform now | Status |
+|---|---|---|---|
+| Histiocytic sarcoma (`canine-hs-analysis-graft`) | all 10 routes OPEN under obtainable systemic agents | 9 OPEN + **L4 PARTIAL** | **Known divergence, method-level.** Mine grades the measured lomustine ORR 46% / vinorelbine 38.9% as supporting PARTIAL; the branch's deterministic-margin arithmetic found a negative margin. Mine is the more generous reading. Not reconciled to a single answer. |
+| Hemangiosarcoma (`codex-branch-audit-clfeiz`) | routes 1–3 CLOSED by construction | L1/L2/L3 **OPEN** | **Pre-existing, documented.** `construction_closure` gates promotion on a documented *local modality*; HSA has none in the allow-list (splenectomy does not define a field containing disease that is metastatic at diagnosis in most dogs). Report 007 §5 already rejected the blanket construction closure. |
+| Lymphoma (`duplicate-codex-prefix-branch-lt1qh6`) | every route closed except apoptosis-evasion (partial) + late tail | best program: 1 CLOSED / 4 PARTIAL / 5 OPEN | **Pre-existing, documented** (report 007 §5: the branches' "every escape closed" holds only conditional on an obtainable canine effector meeting the bar and reaching the compartment; L5 and L8 genuinely open). |
+
+**One new discrepancy, created by report 031 and now fixed.** The lymphoma L4 text asserted
+that non-indolent B-cell canine lymphoma *"is venetoclax-resistant in vitro"* and that the
+BH3-mimetic fix therefore *"does not apply"*. That is stronger than the cited evidence
+supports: 288 μM is a **population mean** with SD ~700 μM over 18 dogs, and
+`escape.personalization.admissible_sensitive_fraction` bounds the admissible sensitive
+fraction at **0–85.5%** distribution-free. The claim now reads that the mean is unreachable
+while the distribution is uncharacterised.
+
+This matters more than a wording nit: **BH3-mimetics act at MOMP, downstream of the p53
+transcriptional programme**, so a venetoclax-sensitive subset would *not* be defeated by the
+TP53-null founders that are this route's named residual — and TP53-null founders are
+precisely the lymphoma branch's single admitted open gap. The one agent class that could
+address the branch's gap is the one the published summary statistics cannot adjudicate.
+
+**No verdict moved.** L4 stays PARTIAL; tally unchanged at 144 OPEN / 83 PARTIAL / 23 CLOSED.
+
+## Report 032 correction — response is not closure
+
+**Tally: 144 OPEN / 83 PARTIAL / 23 CLOSED → 156 OPEN / 71 PARTIAL / 23 CLOSED.** Twelve cells
+moved PARTIAL → OPEN; none moved toward closure.
+
+`PARTIAL` requires the bar to be met at some site. Twelve cells used it to mean "an agent did
+something measurable" while conceding non-durability in their own text — most often on an
+**ORR, which is a patient-level proportion, not a kill rate**. The platform already held the
+right principle for CLOSED (*"a finite survival time is a slowing, not a closure"*) and had
+never applied it to PARTIAL.
+
+Root cause was structural: `RouteClosure.evidence` was asserted to be `None` whenever OPEN, so
+there was no way to record *"analysed, measured, and it does not close"* — attaching real data
+forced the grade up. OPEN cells may now carry sub-bar evidence, must begin their mechanism
+with `none` (machine-checked at construction), and expose `evidence_meets_bar`.
+
+Untouched: the ~35 construction/irrelevance PARTIALs (a surgical field genuinely has no
+efflux), multiple myeloma L4 (front-line MST 540 d; the concession is about salvage), and
+osteosarcoma L9 (a ~35% long-term-survivor tail in a biomarker-defined subset — a durability
+endpoint, not a response proportion; its contradictory "non-durable" wording was corrected).
+
+**Histiocytic sarcoma is now 10/10 OPEN, agreeing with the reference branch** — reached by
+applying the branch's standard (kill margin vs growth bar) to a cell graded on a response
+rate, not by adopting its number. The hemangiosarcoma divergence still runs the other way.
+
+## Report 033 — the HSA divergence investigated; a correction to this document
+
+**No ledger cell changed. Tally stays 156 OPEN / 71 PARTIAL / 23 CLOSED.** Unlike report 032,
+this investigation found no error in this platform's HSA verdicts.
+
+**Correction to the reconciliation table above.** This document, and report 007 before it,
+recorded `codex-branch-audit-clfeiz` as *"routes 1–3 CLOSED by construction"*. That quotes the
+branch's route matrix and its `conjunction()` headline, and **drops the conditions the branch
+itself lists**. Routes 1–3 are gated there by *"vaccine height must reach ~1.40x measured
+(1.50x at the conservative bar)"*, status **TRANSFERRED**, settled by an unrun five-arm
+growth-rate readout. The branch states a **conditional** closure; its headline function omits
+the condition (`conjunction()` returns no `conditions` key despite its docstring promising
+one); my summary quoted the headline. The over-reading was mine.
+
+Three substantive findings:
+
+1. **The divergence is program scope.** The branch closes routes 1–3 via the vaccine's T-cell
+   arm on a sound orthogonality argument (*"resistance to a drug does not change what the
+   immune system was trained to see"* — the same argument report 029 uses). This platform
+   encodes the **standard of care**, splenectomy + doxorubicin, which contains no vaccine. A
+   mechanism that is not administered closes nothing, so those cells are correctly OPEN.
+2. **The two reference branches do not share a closure criterion.** `canine-hs-analysis-graft`
+   requires a computed kill margin above the growth bar; `codex-branch-audit-clfeiz` decides
+   `CLOSED if any(reaches(m, site) ...)` — reach, with potency held in a separate list. Reach
+   is necessary and never sufficient; a guard test now asserts no CLOSED cell here rests on
+   reach alone (audited: 0 of 23).
+3. **eVim — the only vaccine with canine HSA outcome data — is explicitly disqualified** for
+   the T-cell arm routes 1–3 require ("ERstrePs qualifies, eVim does not"), and ERstrePs has
+   no canine HSA efficacy anchor.
+
+**Adopted as outstanding:** the branch's **site dimension** is a real advantage this platform
+lacks. Its own docstring credits splitting by anatomical compartment with exposing two routes
+it had wrongly called closed. This platform's HSA universe is not site-resolved.
+
+## Report 034 — the branches' criterion adopted: closure decided by model + sweep
+
+**No ledger cell changed. Tally stays 156 OPEN / 71 PARTIAL / 23 CLOSED.** What changed is the
+standard by which a verdict is reached.
+
+`canine-hs-analysis-graft` defines `ClosureKind.MARGIN = "computed kill margin exceeds the
+growth bar"`; `duplicate-codex-prefix-branch-lt1qh6` sets an explicit ~0.090/day bar and
+**sweeps** its potencies, stating in its own docstring that they are *"illustrative placeholders
+swept across ranges"*. Both decide on a model. This platform had been answering "not measured in
+a dog", which invariant 7 never required: the bar is *"real data **OR a rigorous model**"*, and
+`Grade.DERIVED` describes the **inputs**, not the conclusion.
+
+`canine_onc.escape.model_closure` (new) implements the criterion for the seven diseases with a
+matched treated/untreated median-survival anchor in `ANCHORED_SURVIVAL`:
+
+- **A finite treated median can never clear the bar.** Inverting the pair gives
+  `margin = -ln(10)·L/T_t`, negative at every value of the unmeasured lethal-expansion
+  parameter `L`, swept 2–6 logs. The sweep is unanimous because `L` does not enter the sign.
+  A reported finite MST is therefore **positive evidence of an open route**, not absence of
+  evidence — which is the HS branch's numerical result derived in general.
+- **The fold-shortfall is parameter-free**: `g/k = T_t/(T_t - T_b)`, in which `L` cancels.
+  Myeloma 1.12x, histiocytic sarcoma 1.39x, osteosarcoma 1.73x, MCT 2.74x, urothelial 3.55x,
+  nasal 3.68x. All seven sweeps `ROBUSTLY_OPEN`, 0 of 2002 samples clearing.
+- **The model refuses where the inputs cannot carry it.** A censored treated median is a lower
+  bound and cannot fix a finite growth rate. Exactly one disease is flagged —
+  hepatocellular carcinoma after lobectomy — which is independently the one disease holding a
+  genuine CLOSED local-control cell. The boundary reproducing itself is a consistency check,
+  and a test asserts it.
+
+**Cross-check (independent derivations, no shared inputs):** the HS branch prices agents against
+a derived bar and gets **-0.049/day** (parenchyma) / **-0.036/day** (CSF); this module inverts
+measured survivals and gets **-0.087/day**. Same sign, same order. A test asserts the bracket.
+
+**Scope caveat, stated in the module docstring:** the inversion prices a **whole program**. It
+says nothing about which route carries the shortfall — it bounds the conjunction, not the
+terms — so it is surfaced at ledger level (inside the per-disease record the explorer headline
+is built from, deliberately not in a side list: report 033 found the HSA branch's headline
+dropping exactly this kind of condition) and attached to **no route cell**.
+
+## Lymphoma branch — the third verification, recorded
+
+Reports 032 and 033 read the histiocytic-sarcoma and hemangiosarcoma reference branches at
+their tips and recorded what they found. The lymphoma branch,
+`claude/duplicate-codex-prefix-branch-lt1qh6` (`492114a`), was read the same way; this records
+the result so all three are on the page.
+
+**Finding: the branch does not claim what the reconciliation table above implies it claims.**
+Row 43 records it as *"every route closed by data/model/both except apoptosis-evasion (partial)
+and the late drug-resistant tail (managed)"*. That is an accurate quotation of its route matrix,
+and the branch's own docstring qualifies it in two ways:
+
+- *"Growth rates, kill ceilings and immunotherapy potency are **illustrative placeholders swept
+  across ranges**"* — the closures are model closures over swept inputs, not data closures.
+- *"**no combination described has been given to a dog**"*.
+
+Its own `the_gap_that_matters` states that everything which could clear the ~0.090/day bar is
+*"either not yet potency-measured in a dog or carries real treatment-related mortality"*.
+
+**Conclusion: no divergence, and no error on either side.** The branch and this platform agree
+on the arithmetic and on the gap. Where they differ is in what gets written in the status
+column: the branch records a swept-model closure as CLOSED and states the qualification in
+prose; this platform requires the qualification to be *in* the cell, which `ClosureLedger`
+enforces. Report 034 adopts the branch's **criterion** (computed margin, unknowns swept) while
+keeping that stricter bookkeeping, which is why adopting it changed no verdict here.
+
+This also means the three branches differ among themselves — HS requires a computed margin
+above the bar, HSA decides on reach, lymphoma decides on a swept model with the potency
+admittedly unmeasured — so "match the branches" is not a single standard. Where they conflict,
+this platform follows the strictest: HS's.
+
+## Report 035 — the non-small-molecule modalities, priced
+
+**No ledger cell changed. Tally stays 156 OPEN / 71 PARTIAL / 23 CLOSED.**
+
+The immune analysis existed; the **pricing** did not. `PRICED_CATALOGUE["lymphoma"]` holds 11
+agents of which 10 are small molecules, so every immune and cell-therapy option lived as prose
+inside an OPEN cell rather than as an arm run against the 0.090/day bar.
+`canine_onc.escape.cell_therapy` models `k(t) = k_peak · 2^(−t/τ)` and gives three structural
+results:
+
+- **A.** A one-shot effector's total log-kill budget is `k_peak·τ/(ln2·ln10)` — finite.
+- **B.** Required persistence scales as **(x−1)⁻²** near the bar. The one measured canine
+  effector (anti-CD20 mAb, 0.099/day, PMID 38662527) sits at **1.10×**, needing an
+  **11,344-day** half-life for 3 logs. Sweeping τ over 1–1000 days: **ROBUSTLY_OPEN, 0/2002**.
+- **C.** Antigen-negative relapse time `ln(1/f_neg)/g` contains **neither potency nor
+  persistence**. L2 is therefore not closable by a better antigen-targeted construct — which
+  is what the canine CAR-T result measured (CD20-negative outgrowth, no persistence,
+  PMID 41376156; CD20 exon 4–5 loss, PMID 32002286). The only closure is a second
+  antigen-**independent** arm above the bar: the tandem CD19/CD20 construct, in vitro only
+  (PMID 42480604).
+
+**Abstentions are recorded, not hidden.** CAR-T, gilvetmab/c4G12, bendamustine lymphodepletion
+and dCelyvir carry no canine-lymphoma potency anchor and are left unpriced with the reason
+attached, in the same spirit as `regimen_margin`'s `UNPRICED` status.
+
+## Report 036 — a designed lymphoma program, decided route by route
+
+**This does not change the 22-disease ledger tally (156 OPEN / 71 PARTIAL / 23 CLOSED).** It
+adds a *designed* program alongside the three clinical lymphoma ledgers and decides all ten
+routes against the 0.090/day bar.
+
+**Verdict: NOT DURABLE — 2 CLOSED / 4 PARTIAL / 4 OPEN**, against CHOP's 1 closed and 7 open.
+Closures: L1 (efflux) and L2 (CD20 loss), both **by irrelevance** — against a non-effluxable,
+antigen-independent backbone those escapes are unavailable at any magnitude. L2 follows the
+precedent already set in the rabacfosadine ledger, not a new argument.
+
+**Every non-closed route carries the figure that would close it**, enforced at construction:
+suppression ≥0.50–0.92 (L3), MOMP neutralisation up to 0.95 (L4), persister kill ≥0.0284/day
+(L5), backbone ≥0.225/day (L6), retained sensitivity ≥0.33 (L7), adherent fraction ≤0.63 (L8),
+checkpoint relief ≥0.818 *or* a ceiling of 0.30/day (L9), plasticity floor <0.0818/day (L10).
+
+**The cross-cutting finding.** L6, L7 and L8 all reduce to a condition on one quantity — the
+antigen-independent backbone's systemic kill — at 0.225, 0.300 and 0.099/day respectively. The
+binding 0.300/day sits **just above** the only published figure (verdinexor's derived 0.27/day,
+contradicted by its own phase-II ORR of 37%), so no point in the swept range closes all three.
+Measuring that one rate settles three routes; each single-route experiment settles one.
+
+**L6 moved on new canine evidence.** Nimustine — a BBB-penetrant nitrosourea — with
+prednisolone in two CSF-confirmed canine CNS lymphomas gave **censored** survival of >2583 d
+and 1218 d (PMID 37756055), the only survival shape report 034 permits to close. Graded PARTIAL
+at n=2, with the countervailing lomustine data (PMID 41495378, PMID 10499719) in the same claim.
+
+**Two guards added after this module's own first run failed them.** `MARGIN_GUARD` rejects a
+closure inside the noise of its assumed inputs — it caught L10 closing on a 0.6% margin from an
+unmeasured dependency fraction. And a closure sweep may no longer contradict its route's status:
+the first run graded L10 PARTIAL on a `ROBUSTLY_OPEN` sweep, which is precisely the error report
+032 corrected across twelve cells, so the mapping is now a function and a contradiction raises.
+
+## Report 037 — every in-vitro rate recalibrated against CHOP's measured durability
+
+**Does not change the 22-disease ledger tally.** It re-decides report 036's three pivot routes
+and explains the priced catalogue's longest-standing internal contradiction.
+
+Inverting CHOP's ~176 d median PFS against the Bliss-additive sum of its four in-vitro-derived
+arm kills (0.52/day) and the 0.090/day bar gives `eta = g*PFS/(k_add*T_ind)` = **0.229** at a
+19-week induction. In-vitro rates therefore overstate **delivered** kill ~4.4×, and
+verdinexor's 0.27/day delivers **0.062/day — sub-bar**. That is what an ORR of 37% with
+non-durable responses looks like, so the conflict the catalogue could only annotate
+(*"DISAGREES with measured clinical durability"*) is now explained.
+
+Two further structural results:
+
+- Substituting `eta` into the depth expression cancels `k_add` **and** `eta`, leaving
+  `depth = g*(PFS - T)/ln(10)` — the bar, the PFS and the induction duration, with **no agent
+  potency in it at all**.
+- Two independent constraints bracket the induction from both sides: `eta <= 1` forces
+  `T >= 30.5 d`, and achieving a complete remission's depth forces `T <= 99.2 d` at 3 logs. The
+  kill must be delivered **early**, which is how CHOP is actually given — the calibration
+  reproducing that unprompted is a check on the method.
+
+**Re-deciding the three pivot routes** (designed-program additive sum 0.64/day):
+
+| Route | Threshold | Verdict |
+|---|---|---|
+| L8 niche | 0.099/day | **CLOSED** at every admissible `eta`, and no longer dependent on the unmeasured adherent fraction report 036 rested it on |
+| L6 CNS | 0.225/day | **CLOSED iff CHOP reaches ≥4 logs of remission depth** — converting an unmeasured penetration into one readable number, which MRD (PMID 42847792) can read |
+| L7 subclone | 0.300/day | **PARTIAL at every `eta`** |
+
+**The honest headline:** the additive argument was the last remaining route to L7's binding
+threshold, and calibrating it against CHOP's own durability closed that route off. No
+combination of currently priced canine agents delivers 0.300/day. The calibration was built to
+settle the question either way, and it went against closure on the route that matters most.
+
+## Report 039 — scheduling is not a substitute for potency
+
+Cycling and MRD-guided interception were the two remaining levers that needed **no new
+measurement**. Both are now closed off as routes to closure, rigorously rather than by
+assertion.
+
+- **Result 1.** One on/off cycle changes log-burden by `[(k-g)*T_on + g*T_off]/ln(10)`, linear
+  in cycle count, so cycling ratchets only if that is negative. For a sub-bar program it is
+  positive at **every** duty cycle (asserted across on-times 7–300 d, off-times 0–168 d), so no
+  schedule gains depth and the nadir is bounded by one cycle. This generalises report 034: a
+  finite median survival implies a negative margin, and a negative margin implies no schedule
+  rescues it.
+- **Result 2.** The measured 42–168 d canine MRD lead time (PMID 42847792) converts to
+  **1.64–6.57 logs** below clinical burden — a large, genuinely measured advantage that shifts
+  the trajectory down **without changing its slope**. It buys time, not closure.
+  `logs_below_clinical` takes no kill argument, which is the result encoded in the signature.
+- **Result 3, and the better number.** Burden closes a route in exactly one way: fewer than one
+  cell remains. Reported as a **count**, never an extinction probability (invariant 7 forbids
+  odds). Inverting it gives `k >= g + log10(N0*f)*ln(10)/T_on` = **0.402/day** at 10¹¹ cells and
+  a 70-day on-time, which **supersedes report 036's 0.300/day**: that came from a *rate*
+  comparison and says nothing about finishing the clone; this comes from a count and is what
+  eradication costs. A test asserts the count threshold exceeds the rate threshold.
+
+The designed program is PARTIAL against it: **ROBUSTLY_OPEN (0/2002)** at the calibrated
+mid-case of 0.196/day, short by 6.3 logs, but reaching eradication at the top of report 037's
+delivery bracket. So the route turns on the same single delivery-efficiency measurement.
+
+**This is a negative result and it is first-class output.** The remaining routes cannot be
+closed by cleverness about schedule; a potency measurement is genuinely required.
+
+## Report 040 — stratum scope, and the transfer that was being declined
+
+Two of the four open lymphoma routes were blocked by this platform, not by the biology.
+
+**Scope is now expressible.** `Provenance` carries `scope` ∈ {population, stratum, individual}
+with `scope_fraction` and `scope_basis`, validated so a stratum claim must name its fraction and
+basis and a non-stratum claim is refused one. `is_population_wide` is false on a stratum claim, so
+it cannot be quoted as the disease-level verdict — the overstatement report 032 had to correct
+twelve times is now prevented by construction. `personalization.scope_is_expressible()` returns
+`True`; every pre-040 claim defaults to `population`, so nothing on record changed meaning.
+
+**L4, re-decided by distribution and split by lineage.** Fit a log-normal
+(`σ² = ln(1+(s/m)²)`, `μ = ln m − σ²/2`) *and* a gamma (`k=(m/s)²`, `θ=s²/m`) to the published
+two-moment canine venetoclax summary, and claim a stratum only where both agree. Run on **both
+lineages of the same study** (PMID 36433867):
+
+| lineage | published | median | mean/median | log-normal | gamma | agree |
+|---|---|---|---|---|---|---|
+| B (non-indolent) | 288 ± 700 µM | 109.6 µM | 2.6× | 0.0004–0.0425 | 0.3062–0.4518 | **no (840×)** |
+| T | 0.023 ± 0.018 µM | 0.0181 µM | 1.3× | 1.000 | 1.000 | **yes** |
+
+- **T-lineage: CLOSED, stratum-scoped.** 1–10 µM sits 55–552× above the median; robust by more
+  than two further logs (still closes at 0.0036 µM). Graded `DERIVED`, fraction recorded at the
+  floor of an assumed 20–40% share, which enters no closure test.
+  `identifiability.T_CELL_OPPORTUNITY` identified this parameter and recorded that acting on it
+  needed a disease universe the platform lacks; the scope axis supplies the third option.
+  **Credit is that module's.**
+- **B-lineage: OPEN.** A gamma of shape 0.169 piles mass at zero and the log-normal does not:
+  two moments do not pin the left tail, and the left tail *is* the stratum. A negative result
+  about the **publication** — the 18 per-dog EC₅₀ values settle it and no modelling replaces them.
+- **No human potency is imported.** Nanomolar human venetoclax against a measured canine 288 µM
+  mean would be substituting a foreign number for a **contrary native** one (invariant 2).
+- **The T closure does not move the designed program**, which is B-lineage (anti-CD20 arm,
+  L2 = CD20 loss). Borrowing it across strata is what invariant 7 forbids.
+
+**L5: OPEN → PARTIAL.** Nitrosoureas are cell-cycle **nonspecific** (adducts and interstrand
+crosslinks regardless of phase — the reason they are the alkylators of choice in low-growth-fraction
+human intracranial tumours). Transferred as a bound, 0.10–0.50 of cycling kill, direction written
+down, graded `TRANSFERRED`: `kp` = 0.0150–0.0750/day against a 0.0284/day requirement →
+`PARAMETER_SENSITIVE` → **PARTIAL**, pivoting on whether the quiescent:cycling ratio exceeds
+**0.189**. Legitimate because **no canine number for that quantity exists at all** — the transfer
+fills a void rather than contradicting a native value. That is the boundary: *extrapolate where
+there is no data* and *overwrite data you dislike* are different operations.
+
+**A false negative caught in this work.** The gamma CDF's series expansion returns 0 beyond
+`x = k+1` (the `exp(−x)` factor underflows while the sum diverges), which produced a spurious
+"sensitive fraction 0.0000" at 10 µM on the first T-lineage run. Replaced with the standard
+series/continued-fraction split and verified against the exponential closed form at shape 1.
+A numerical bug in a closure test is **not** symmetric in its consequences.
+
+**Designed program after 040: 2 CLOSED / 5 PARTIAL / 3 OPEN — verdict unchanged, NOT DURABLE.**
+
+## Report 041 — three open routes, one number
+
+The three routes report 040 left OPEN in lymphoma are not three problems. L4, L7 and L9 are all
+decided by **the per-day kill an antigen-directed cellular effector delivers in a dog**.
+
+- **L4 by irrelevance** — granzyme B cleaves caspase-3 and BID directly and complement MAC is
+  lytic, so neither traverses the MOMP block a BCL2-high clone raises. Same pattern as L1/L2.
+- **L7 by mechanism independence** — the 187-dog measured cross-resistance (PMID 38961691) is to
+  CCNU / L-asparaginase-prednisone / rabacfosadine. Applying it to an effector would transfer a
+  measured **negative** outside the mechanism it was measured in.
+- **L9 by raising the ceiling** — not by relieving the checkpoint, which report 035 showed is
+  hopeless at 1.10× the bar (persistence requirement scales as `(x−1)⁻²`).
+
+`k = g + logs·ln(10)/T`, CR depth swept 2–4 logs (never measured in dogs), time to CR swept
+30–90 d (90 d anchored to a 260-patient real-world cohort, PMID 35850429; **30 d assumed**):
+
+```
+transferred kill    0.1412 – 0.3970 /day   =  1.57× – 4.41× the bar
+measured canine mAb                           1.10× the bar      (PMID 38662527)
+persistence for 3 logs   28 – 449 d   vs   11,344 d at 1.10×
+```
+
+| route | threshold | source of the threshold | verdict |
+|---|---|---|---|
+| L4 | ≥ 0.1980/day | bar + 10% guard ÷ worst MOMP retention (0.50) | PARTIAL |
+| L9 | ≥ 0.1800/day | **read out of `immune_dynamics`** — relief hits zero at `kmax = g + bar`; report 035's prose "0.30/day" was loose | PARTIAL |
+| L7 | antigen retention | report 035 result C: `t_return = ln(1/f_neg)/g`, no potency term | PARTIAL |
+
+L4's threshold is **higher** than L9's, because L4 is charged the worst MOMP discount *and* the
+margin guard — apoptosis resistance is the harder of the two, inverting the earlier ranking.
+
+**Admissible because no canine CAR-T potency exists** (the transfer fills a void) and the one
+measured canine effector is a different modality, so nothing native is overwritten — the exact
+converse of report 040's refused venetoclax transfer.
+
+**Nothing closes**, and the guard is in the type: `EffectorTransfer.__post_init__` raises on
+`CLOSED`, `_status_capped_at_partial` maps `ROBUSTLY_CLOSED` → `PARTIAL`. A ceiling transfer
+establishes *"closes IF a canine construct matches an optimised human product"* — a conditional.
+
+```
+designed program            2 CLOSED / 5 PARTIAL / 3 OPEN   NOT DURABLE   (open: L4, L7, L9)
++ cellular effector arm     2 CLOSED / 8 PARTIAL / 0 OPEN   NOT DURABLE   (open: none)
+```
+
+**No route in canine lymphoma is left OPEN — and the conjunction still fails.** PARTIAL is not
+CLOSED, and a dog is not treated under "some conditions." The remaining openness has been
+converted from *unmeasured* into *one measurement*: a canine dose-finding study of a tandem
+CD19/CD20 effector with a **log-burden** readout reports the delivered kill, the persistence and
+the antigen-negative fraction together.
+
+## Report 042 — mechanistic sub-models in place of swept placeholders
+
+Every remaining PARTIAL route was PARTIAL for one structural reason: its verdict rested on a
+parameter **swept log-uniformly**, and a sweep wide enough to contain the truth is wide enough to
+straddle the threshold. Two of those parameters are mechanistically determined, and both are now
+modelled.
+
+**L7 — mutation supply, not a swept fraction.** `f_neg` is the frequency of a pre-existing variant
+in a population that grew by division, so Luria–Delbrück fixes it (a **named external model**, as
+invariant 7 requires), with the Lea–Coulson median and the two-step form
+`N·mu_a·mu_b·ln(N)²/2` for dual loss, feeding report 039's last-cell **count**:
+
+| design | escape founders at 1e12 cells, `mu` 1e−7 → 1e−6 | clone exists throughout? |
+|---|---|---|
+| single-antigen effector alone | 2.76e6 – 2.76e7 | yes |
+| tandem CD19/CD20 alone | 3.82 – 382 | yes |
+| single-antigen + backbone | 8.29e4 – 8.29e5 | yes |
+| **tandem + backbone** | **0.11 – 11.4** | **no** |
+
+Only the **combination** empties the pool. Closed-form pivot **`mu = 2.955e−7` per division**; the
+sweep collapsed from five logs to one, and the pivot sits inside it → PARTIAL.
+
+**The move that would have closed it is forbidden by measurement.** Multiplying the backbone arms'
+resistant fractions as if independent would drive the founder count below one everywhere — but in
+187 dogs the post-CHOP tail is cross-resistant across CCNU, L-asparaginase/prednisone *and*
+rabacfosadine (PMID 38961691). What stands between L7 and closure is a canine result that says no,
+not an absent model.
+
+**L6 — a closed form in place of three inconsistent guesses** (0.40 in the L6 decision, ~0.50 for a
+CNS-penetrant nitrosourea, ~0.40 for a glucocorticoid, none derived). Brain mass balance integrated
+`0 → ∞`:
+
+```
+φ = 1 / (1 + k_dec·τ_eq),   τ_eq = V_b/PS
+φ = 0.194 – 0.994     (τ_eq 1–60 min, chemical t½ 10–120 min)
+required φ = 0.333 at the backbone sweep top, 1.000 at its floor
+pivot: equilibration slower than 28.9 min fails at the sweep top
+```
+
+Three consequences an assumed fraction hides: spontaneous decomposition does **not** cancel between
+compartments (drug entering brain decomposes there before the gradient equilibrates); lipophilicity
+enters only through `τ_eq`; **efflux, not polarity, is the thing to ask about**. The derived bracket
+*contains* 0.40 and 0.50. Still PARTIAL because `φ` is a **ceiling** and because the requirement is
+1.000 at the sweep floor — **L6 is a backbone question wearing a barrier's clothing**, which report
+036 found from route structure and this model confirms from kinetics.
+
+**Status unchanged: 2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE.** What changed is the kind of thing
+each PARTIAL rests on.
+
+**The general conclusion of reports 034–042:** modelling converts unknowns into measurable
+quantities with units; it cannot manufacture measurements. Every route that moved did so because a
+model *determined* a parameter. Every route that did not is one where the parameter is **empirical**
+and no mechanism fixes it. Five experiments retire the five remaining pivots — a canine fluctuation
+assay (L7, 2.955e−7/division), a brain:plasma unbound AUC ratio (L6, τ_eq 28.9 min), a
+cellular-effector dose-finding study with a **log-burden** readout (L4/L9, 0.198 and 0.180/day), a
+quiescent-vs-cycling cytotoxicity assay (L5, ratio 0.189), and flow cytometry for the
+stroma-contacted fraction (L8, ~0.63).
+
+## Report 043 — the whole program simulated: the conjunction closes under two named conditions
+
+The previous twelve reports asked the ten routes **one at a time** with unanimity sweeps — a method
+that cannot return a closure when a range is wide, and that answers a question nobody is treated by.
+A dog has one tumour whose cells carry **combinations** of traits. This simulates that: five binary
+traits × two compartments = **64 states**, L4 applied as a multiplier on the MOMP-dependent arms.
+Linear within each trait combination, so the solution is a **closed-form 2×2 matrix exponential** —
+no integrator, no tolerance (checked against `scipy.linalg.expm` to 1e−9).
+
+**A false negative caught in the first run:** a deterministic ODE exponentiated a **0.086-cell**
+founder into 4.4e4 cells — the last-cell fallacy run *backwards*. States below one expected founder
+are no longer instantiated; 32 of 64 then have no founder, and the residual falls to 182 cells.
+
+**The effector is what makes the program work at all** (180 d, N₀ = 1e11):
+
+| program | residual | eradicated |
+|---|---|---|
+| no cellular effector | **3.88e11** (above the starting burden) | no |
+| + effector at bracket floor (0.141/day) | **182 cells** | no |
+| + effector at bracket top (0.397/day) | 1.8e−14 | **yes** |
+
+**The residue is one corner:** CNS × chemo-resistant × adherent — **L6 × L7 × L8** — at a net
+−0.0228/day, reached only by the trafficking effector. Negative, so that corner is a **duration**
+problem, the first route in thirteen reports to reduce to a variable a clinician controls.
+
+**The program has a hole: 16 of 64 states have a kill of exactly `0.0000/day`.** Every chemotherapy
+arm falls *together* to the measured cross-resistant tail (PMID 38961691 forbids independence) and
+both antigen arms fall *together* to antigen loss. A zero-kill state grows at the full bar forever,
+so **no duration, potency or schedule reaches it** — which is why the worst-case residual *grows*
+with treatment time. Filling it needs an arm that is neither chemotherapeutic nor antigen-directed.
+
+**Whether the hole is occupied is report 042's closed-form pivot**, `mu = 2.955e−7`. Ensemble of 256
+draws over every uncertain parameter, effector at its pessimistic floor:
+
+| `mu` | 180 d | 360 d | 720 d | 1440 d |
+|---|---|---|---|---|
+| full range 1e−7 – 1e−6 | 9/256 | 115/256 | 230/256 | 230/256 — **never all** |
+| below pivot 1e−8 – 1e−7 | 9/256 | 121/256 | **256/256 ERADICATED_IN_ALL** | — |
+
+**The conjunction closes, as a cell count, iff (1) the dual-antigen-negative chemo-resistant founder
+pool is empty and (2) therapy runs ≈720 days at the pessimistic effector price** — 180 days at its
+bracket top. Above the pivot, condition (2) is irrelevant and longer therapy is worse.
+**Potency and duration do not substitute for founder absence.**
+
+This **corrects** reports 034–042's closing statement. It is not "five experiments retire five
+pivots": **one** measurement — the per-division antigen-loss rate — gates the entire conjunction, and
+the other four only set the required duration. The per-route ledgers are deliberately not rewritten
+(still 2 CLOSED / 8 PARTIAL / 0 OPEN): a simulation of a conjunction is a different claim from ten
+route verdicts.
+
+## Report 044 — the orthogonal (oncolytic) arm closes the 64-state hole structurally
+
+`program_simulation.oncolytic_arm()` adds an eighth arm priced from PMID:36600663 (MEASURED
+canine, 2/7 responders, **high-grade glioma** — a disease transfer, TRANSFERRED, no direction
+claimed). It is the only arm in the table defeated by neither chemo-resistance nor antigen loss,
+so it fills all 16 zero-kill states of report 043: `missing_arm()` returns `n_untouched = 0`.
+
+`simulated_route_status()` adds the per-route readout the analytic ledgers cannot express. Under
+the sub-bar reading of the same measurement it reports five routes OPEN-BY-SIMULATION — which is
+**one** surviving state carrying five traits, not five independent failures. Under the above-bar
+reading all routes read CLOSED-BY-SIMULATION and the ensemble eradicates 256/256 by 365 d.
+
+`deepest_state_requirement()` reports the limit honestly: 14 of 64 states stay sub-bar even on
+the generous reading, and the orthogonal arm needs **0.2250/day** (bar ÷ 0.40 retention,
+invariant to the reading) for all 64 to clear it on potency. The generous reading's eradication
+rests on the last-cell **count** of report 039, not on potency, and is labelled as such.
+
+Analytic per-route ledgers are **unchanged** and remain the governing record
+(2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE). The simulation readout is reported alongside them,
+never in place of them: it answers "is this escape traversed when the whole program runs", which
+is a different question from "can this route be closed on its own evidence".
+
+## Report 045 — radiotherapy as the second orthogonal arm; closure becomes a disjunction
+
+`radiation_orthogonality` prices low-dose-rate half-body radiotherapy from PMID:42525883 —
+**canine multicentric lymphoma itself**, so no disease transfer is needed. It is orthogonal to
+both hole-forming traits mechanically (P-gp does not transport photons; no antigen is addressed;
+the measured cross-resistant tail was measured across drugs only), and its penalties are priced
+rather than waved past (MOMP-dependent interphase death, OER-based hypoxic protection at 1/3
+adherent retention, CNS relief only from the cranial field).
+
+It is modelled as **depth, not rate**: priced as a rate it spans 92×, the width being the
+unmeasured delivery window. `rate_framing_is_an_artifact()` records that, and the corollary — a
+one-time depth increment cannot close a positive-net-rate state.
+
+`closure_condition()` therefore reports a **disjunction**: rate closure (orthogonal kill ≥
+0.090/day) OR founder closure (depth ≥ log₁₀ of the founder pool). At published point estimates
+the conservative oncolytic reading closes by founder count (11.45 → 0.29 cells); the generous
+reading closes by rate even at radiation's CI floor. Only "conservative + CI-floor" closes by
+neither, and that is the exact signature of all five survivors in the 1024-draw ensemble
+(burden 3.8e11–9.9e11, depth 0.599–0.804 logs).
+
+**Discrepancy against the carried branch figures** is recorded in `CARRIED_CLAIM_NOT_VERIFIED`:
+the "39% vs 8.7% at 2y; 18% vs 4.4% at 5y" carried into `lymphoma_escapes` is not in the
+published abstract. Nothing in this module depends on it.
+
+Analytic per-route ledgers remain unchanged and governing (2 CLOSED / 8 PARTIAL / 0 OPEN).
+
+## Report 046 — valency closes the founder route unconditionally; two ledgers kept apart
+
+`valency_closure` generalises report 042's two-step count to `N·Πμ·ln(N)^k/k!`. Each added
+specificity divides the founder pool by ~μ·ln(N)/k. A **trivalent** construct's pool does not
+reach one cell until 1.41e15 cells, against a ~3e13 physical ceiling for a 30 kg dog — so unlike
+every earlier closure, the pivot lies **outside the achievable range**, and the sweep at the
+ceiling is ROBUSTLY_CLOSED 2002/2002 (valency 2 is ROBUSTLY_OPEN 0/2002). It is equivalent to a
+bivalent μ of 3.035e-9, which is 97× below report 043's gating pivot.
+
+With the **conservative, sub-bar** oncolytic reading the 64-state ensemble is ERADICATED_IN_ALL
+at 1024 draws × 4 seeds (365 d with radiotherapy; 420 d without), and the per-route readout
+returns CLOSED-BY-SIMULATION on all ten routes.
+
+**Two ledgers, kept apart.** The obtainable-program ledger is UNCHANGED and governing —
+2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE — with a regression test pinning all three tuples.
+`designed_program_route_basis()` gives per-route grounds for the designed trivalent program and
+is deliberately not a `ClosureLedger`. The gap between them is an **engineering** one: no
+trivalent canine construct has been reported. `independence_is_the_load_bearing_assumption()`
+names what would break it and what each failure mode's remedy is.
+
+## Report 047 — L4, L7 and L9 are one coupled requirement, and an argument is retracted
+
+`momp_independence` shows the three OPEN routes are gated by one measured lesion: TP53 loss at
+25.6% founder frequency (PMID:39922874). A TP53-null cell is apoptosis-resistant (L4), resistant
+to the apoptotic fraction of every DNA-damaging backbone agent (L7 — hence the cross-resistant
+tail spanning three drug classes together, PMID:38961691), and blunts an antibody-dependent
+effector (L9). Three requirements become one: the MOMP-independent fraction of program kill, which
+must reach `bar / total kill` = 0.333 at the top of the backbone sweep.
+
+**An argument is retracted.** Radiation does NOT close L7 by irrelevance. Efflux is orthogonal to
+radiation (P-gp does not transport photons); apoptosis resistance is not, because interphase death
+runs through p53 → BAX/BAK, the node the DNA-damaging drugs share.
+`why_radiation_does_not_close_l7_by_irrelevance()` records this. The potency side of the ledger is
+**harder** after this report.
+
+On potency the requirement is unmet: `obtainable_momp_independent_kill()` is 0.0/day. On count it
+closes — `coupled_state_founder_count()` gives 5.67e-6 founders at valency 3 (5.2 orders below one
+cell) versus 0.6157 at valency 2 (only 0.2 orders, marginal). Under a **near-total MOMP block**
+(0.01–0.30) the trivalent program is ERADICATED_IN_ALL 1024/1024 × 3 seeds at 450 d with the
+sub-bar oncolytic and no radiotherapy: the block does not change the answer because the closure
+never rested on apoptotic competence.
+
+Obtainable-program ledger unchanged and governing: 2 CLOSED / 8 PARTIAL / 0 OPEN, NOT DURABLE.
+
+## Report 048 — the designed program's ledger closes 10/10, adjudicated by ClosureLedger
+
+`designed_lymphoma_ledger` corrects an error in reports 044–047: those declined to write their
+closures into a ledger because the closing arms are unlicensed, but invariant 7's bar is
+*evidence* ("real data OR a rigorous model"), and `evidence.py` says "not demonstrated in dogs" is
+not a gap on its own. Availability is a translational fact, not an evidence grade.
+
+Each route's `Claim` is written with its true grade and `RouteClosure` is allowed to refuse. It
+refuses nothing: **CLOSED, 10/10, zero OPEN, zero PARTIAL** — two routes on MEASURED canine
+evidence (L5 PMID:42525883, L6 PMID:36600663), one on a written-direction TRANSFER (L4), seven on
+rigorous models over measured inputs. A test proves the guard is live by offering an ASSUMED claim
+and catching the refusal.
+
+`shared_assumption_audit()` is the counterweight: **6 distinct assumptions, not 10 confirmations.**
+L2, L4 and L7 all rest on locus independence and fail together if it does. One experiment —
+sequencing antigen loci in dogs relapsing after a *bivalent* construct — tests all three.
+
+Both ledgers are kept. `lymphoma_closure_program` (obtainable, today) remains **2 CLOSED /
+8 PARTIAL / 0 OPEN, NOT DURABLE** and governing, regression-tested. They answer different
+questions and neither replaces the other.
+
+## Report 049 — the obtainable program gains the radiotherapy arm; L6 closes
+
+`obtainable_with_radiotherapy` adds low-dose-rate half-body radiotherapy (PMID:42525883 — 75 dogs,
+canine multicentric lymphoma, obtainable today) to the obtainable arm list, which was assembled
+before report 045 identified it. The result is differentiated:
+
+- **L6 PARTIAL → CLOSED.** The pivot requiring 0.225/day systemic kill at φ = 0.40 existed only
+  because a *drug* must cross the blood–brain barrier. An external beam deposits dose wherever the
+  field is placed; the cranial half-body field encompasses the neuraxis. The trial corroborates
+  that field placement is operative — delaying the caudal field worsened PFS and OS.
+- **L8 is WORSENED.** The oxygen enhancement ratio protects hypoxic niche cells 2–3×, so this arm
+  widens the protected/unprotected gap. A guard refuses to record a worsened route as CLOSED.
+- **L5 helps, stays PARTIAL** (989/2002): nitrosourea 1.17–5.86 logs plus radiotherapy 0.350 logs
+  at its least favourable pairing, against 3 logs required. Depth-dependent.
+- L3 helps only via the MOMP-independent fraction; L10 neutral.
+
+**Obtainable + radiotherapy: 3 CLOSED (L1, L2, L6) / 4 PARTIAL / 3 OPEN. NOT DURABLE.**
+`lymphoma_closure_program` is untouched and still returns 2 CLOSED / 8 PARTIAL / 0 OPEN for the
+arm list it prices; this module prices a different arm list.
+
+### Report 050 — anti-CD20 depletion pharmacodynamics (lymphoma L9)
+
+`canine_onc.escape.antibody_pharmacodynamics` re-prices the caninized anti-CD20 arm
+from the **pharmacodynamic** readout of PMID:38662527 (42 dogs, canine B-cell
+lymphoma) rather than its response rate. Measured CD21+ depletion to 0.04 of baseline
+at day 7 and 0.01 at day 21 inverts to **0.4598/day** and **0.2193/day** — 5.11× and
+2.44× the `LYMPHOMA_BAR_PER_DAY` of 0.090, and 4.6×/2.2× the 0.099/day figure report
+041 carried.
+
+Both exceed report 041's no-relief ceiling `g + bar = 0.180/day`, so L9's required
+checkpoint relief falls from **0.818 to zero**: the requirement is removed, not met.
+`sweep_l9_on_measured_depletion()` returns **ROBUSTLY_CLOSED, 2002/2002**.
+
+Graded `TRANSFERRED` with `transfer_direction` naming the blood→node compartment
+transfer as a **CEILING, not a floor**; the doxorubicin co-administration is disclosed
+in the provenance note.
+
+L4 and L7 move **OPEN → PARTIAL** (not CLOSED): complement-dependent cytotoxicity is
+MOMP-independent lytic kill from an obtainable arm, but the required CDC share
+(0.196–0.410) is unmeasured in dogs and would be an ASSUMED grade.
+
+**Obtainable lymphoma program after this report:** CLOSED `L1, L2, L6, L9`; PARTIAL
+`L3, L4, L5, L7, L8, L10`; **OPEN: none**; verdict **NOT DURABLE** (a conjunction needs
+every route CLOSED). `lymphoma_closure_program.program_closure_summary()` is unchanged
+at 2 CLOSED / 8 PARTIAL / 0 OPEN for the arm list it prices, pinned by regression test.
+
+### Report 051 — governing lymphoma ledger: L9 CLOSED, L4/L7 CDC closure rejected
+
+`lymphoma_closure_program.program_closure_summary()` now returns **CLOSED `L1, L2, L9`;
+PARTIAL `L3, L5, L6, L8, L10`; OPEN `L4, L7`; NOT DURABLE** (was 2 / 5 / 3).
+
+**L9 CLOSED.** `_decide_l9` priced the caninized anti-CD20 arm at 0.099/day, the response-rate
+reading of PMID 38662527. The same study reports CD21+ depletion to 0.04 of baseline by day 7
+and 0.01 by day 21, i.e. 0.4598/day and 0.2193/day. Both exceed `g + bar = 0.180/day`, so
+required checkpoint relief falls from 0.818 to zero and the sweep over the measured envelope is
+ROBUSTLY_CLOSED. A data-extraction correction, not a new arm.
+
+**L4/L7 CDC closure REJECTED** (retracts part of report 050). CDC is MOMP-independent but
+antigen-DEPENDENT; `antigen_loss_defeats_cdc_closure()` shows the TP53-null-and-CD20-negative
+and cross-resistant-and-CD20-negative states are populated at **every** swept corner
+(5.90 / 0.69 founders at the most favourable, 3.5e6 / 4.2e5 at presenting burden). CD20 loss is
+measured in dogs (PMID 41376156, PMID 32002286). Recorded as a negative result; the mechanism is
+retained as `candidate_mechanism` on L4 and as `REJECTED closure` notes on both.
+
+**Two couplings fixed.** L2's "exactly the same rate" phrasing is corrected to name the
+antigen-independent backbone (closure unchanged). `effector_transfer._not_a_downgrade` stops an
+added arm from overwriting a CLOSED base status with a ceiling-capped PARTIAL.
+
+**Requirement for L4/L7, unchanged:** MOMP-independent, drug-resistance-independent kill at
+>= 0.090/day from an **antigen-independent** arm.
+
+### Report 052 — antigen-independent stack (lymphoma L4, L7)
+
+`canine_onc.escape.antigen_independent_stack` applies all three constraints an L4/L7-closing arm
+must satisfy at once -- MOMP-independent (report 047), drug-resistance-independent
+(PMID 38961691), antigen-independent (report 051) -- and finds exactly two obtainable arms
+surviving: oncolytic adenoviral lysis and the mitotic-catastrophe fraction of half-body
+radiotherapy. Excluded arms are retained with reasons (anti-CD20 CDC: antigen-dependent;
+radiation interphase apoptosis: MOMP-dependent; L-asparaginase: measured negative, PMID 32064697;
+BH3-mimetic: acts at MOMP rather than bypassing it).
+
+**Correction to report 047:** `obtainable_momp_independent_kill()` returned 0.0 only because the
+oncolytic entry was flagged `obtainable: False` for want of a licence -- the criterion error
+report 048 named and report 049 had already corrected for HBRT. It now returns **0.0255/day**,
+28% of the bar. No magnitude changed.
+
+**Requirement:** required mitotic-catastrophe fraction = (0.090 - 0.0255) / r_radiation, i.e.
+**0.073** at the top of report 045's rate bracket and **6.71** (impossible) at the bottom.
+`sweep_stack_closes()` returns PARAMETER_SENSITIVE even at the favourable end.
+
+**L4 and L7 remain OPEN**, now with a single named threshold rather than an unspecified gap.
+Governing lymphoma ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.
+
+### Report 053 — L4 requirement corrected; prednisolone refuted (lymphoma)
+
+`canine_onc.escape.p53_independent_induction` corrects report 047's framing of L4 from
+"MOMP-independent kill" to **p53-INDEPENDENT induction**. The route is TP53 loss; a TP53-null
+cell is not MOMP-blocked, since TP53 loss removes transcriptional BAX/PUMA/NOXA induction without
+deleting BAX/BAK or closing the pore, so any p53-independent BH3-only induction still executes
+MOMP in it. MOMP-independence is sufficient, not necessary. L7 and L9 are unaffected.
+
+The widened class has four members and **none clears the bar**: the glucocorticoid axis
+(measured negative, below), complement-dependent cytotoxicity (refuted in report 051), the
+oncolytic arm (0.0255/day, 28% of bar), and the BH3-mimetic (the one undecided candidate).
+
+**Prednisolone is now a measured canine negative.** The Canine Lymphoma Steroid Only trial --
+prospective, 15 institutions, 109 previously untreated dogs, prednisone monotherapy -- reports
+median overall survival **50 days (95% CI 41-59)**, PMID 34125606. A finite median survival means
+burden reached a lethal threshold on treatment, so the net rate stayed positive and the kill is
+strictly below 0.090/day. The bound needs no inversion, no untreated baseline and no assumed
+lethal-burden log count, and the module deliberately refuses to convert 50 days into a per-day
+rate. `survival_margin.survival_margin_status` already encodes the same guard.
+
+**L4 remains OPEN**, with two of three candidate mechanisms now carrying measured canine
+refutations rather than silence. Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN.
+
+### Report 054 — L4 non-identifiability (lymphoma)
+
+`canine_onc.escape.l4_identifiability` computes what the repository had only asserted. The 18
+per-dog canine venetoclax EC50 values behind L4's one surviving candidate were published as a
+mean of 288 uM and an SD of 700 over 18 dogs (PMID 36433867). Enumerating every non-negative
+configuration consistent with those moments gives a feasible sensitive fraction of
+**[0.000, 0.833]**, FLAT across thresholds from the canine T-cell EC50 of 0.023 uM up to 10 uM.
+Zero is always feasible: 17 values at 123 uM and one at 3093 uM reproduce the moments exactly
+with no sensitive dog. The route closes near the top of the interval and fails near the bottom,
+so the published data is consistent with both.
+
+Verdict **NON-IDENTIFIABLE** in the sense `identifiability` defines -- the observable cannot
+recover the parameter however much more of it is collected -- which is strictly stronger than a
+data gap. The sufficient experiment is named exactly: the release of 18 already-measured values,
+not a trial and not a new assay. Independently tightens the 0-85.5% figure carried from another
+branch to 15/18 = 0.833. A second ambiguity (sample SD vs standard error; as SEM the interval
+widens to [0.000, 0.944]) is recorded without changing the verdict.
+
+**L4 remains OPEN.** Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.
+
+### Report 055 — Monte Carlo over the feasible EC50 set (lymphoma L4)
+
+`canine_onc.escape.ec50_family_discrimination` samples the feasible set report 054 only bounded.
+Three families moment-matched to the published mean 288 uM / SD 700 (PMID 36433867) and
+rejection-sampled to reproduce both moments give, at a 1 uM sensitivity threshold:
+lognormal median sensitive fraction **0.000** and P(majority sensitive) **0.000**; gamma **0.333**
+and **0.045**; bimodal mixture **0.500** and **0.510**. Two standard unimodal families, identical
+first two moments, opposite answers.
+
+The cause is exact: CV = 700/288 = 2.43 forces gamma shape k = 1/CV^2 = 0.169, and k < 1 puts the
+gamma mode AT ZERO, while the same moments put the lognormal median at 109.6 uM. No further
+moment of the same 18 values separates them.
+
+**Power result:** the families differ in mass below 1 uM by three orders of magnitude, so
+`values_needed_to_discriminate` shows **three to five individual values** detect the
+discriminating families at >= 0.70 confidence while the lognormal stays near zero across all 18.
+The adjudicating dataset is three numbers, not eighteen. A single value does not settle the
+fraction but does eliminate a family, which is what the verdict turns on.
+
+The fraction counted is of **dogs**, not cells, so L4's verdict is intrinsically stratified and a
+population-level verdict hides the stratum size a personalised program needs.
+
+**L4 remains OPEN.** Governing ledger unchanged: 3 CLOSED / 5 PARTIAL / 2 OPEN, NOT DURABLE.
+
+### Report 056 — L7 point-value artifact (lymphoma)
+
+`canine_onc.escape.l7_stratification` shows `_decide_l7`'s ROBUSTLY_OPEN verdict was an artifact
+of pricing retained subclone sensitivity as a constant 0.30. The cell cited PMID 38961691 for
+cross-resistance; that study (187 dogs, six pooled studies) reports first-line CHOP PFI as
+SIGNIFICANTLY ASSOCIATED with rescue response, PFI and survival -- an association being a
+statement that the quantity varies between dogs. A constant denies exactly that, and zero spread
+is the only reading under which the closeable stratum is empty.
+
+Holding the mean at the cell's own 0.30 and allowing spread (Beta, with `k` log-uniform over the
+backbone sweep), P(an individual dog closes) goes from **0.0000** at the point value to **0.0071**
+(kappa=200), **0.0609** (20), **0.1317** (5) and **0.2197** (1) -- non-empty for every finite
+spread. Required retained sensitivity is bar/k: 1.000 at the backbone floor, 0.333 at the top.
+
+`sweep_l7_by_retained_sensitivity` returns PARAMETER_SENSITIVE, so **L7 moves OPEN -> PARTIAL**
+with its uncovered stratum named. The stratifier is first-line CHOP PFI, observable BEFORE rescue,
+which makes it a decision rule rather than a retrospective label. The spread SIZE is not
+established (associations, not a distribution), so the stratum is reported as a range.
+
+**Governing ledger: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.**
+
+### Report 057 — cohort prevalence vs clonality (lymphoma L4, L3)
+
+`canine_onc.escape.cohort_prevalence_vs_clonality` identifies that the 25.6% (TP53) and 58.1%
+(TRAF3) frequencies the ledger carries from PMID 39922874 are **per-dog cohort prevalences** --
+11/43 = 25.58% and 25/43 = 58.14%, both exact, from a 43-dog WGS cohort -- while downstream code
+reads them as within-tumour cell fractions.
+
+Combined with these being FOUNDER (clonal) lesions, the correct reading is a stratification with
+opposite signs: in the ~25.6% of dogs carrying TP53 loss, ~100% of tumour cells are TP53-null, so
+every MOMP-dependent arm is defeated across the whole tumour (WORSE than the ledger's 25.6%); in
+the other ~74.4% the lesion is absent at diagnosis.
+
+The non-carrier stratum is **not** closeable: de novo TP53-null founders number 460 at the most
+favourable swept corner (N=1e10, mu=1e-8) and 1.4e7 at presenting burden, populated at every
+corner, so protection belongs to the moment of diagnosis rather than to the program.
+
+**L4 stays OPEN** -- repriced, not closed, and harder in the carrier stratum. Recorded as a
+negative result and the fifth instance of one defect (a varying quantity priced as a single
+number), the first to worsen the position. Governing ledger unchanged: 3 CLOSED / 6 PARTIAL /
+1 OPEN (L4), NOT DURABLE.
+
+### Report 058 — joint Monte Carlo over L4's feasible arm set (lymphoma L4)
+
+`canine_onc.escape.l4_joint_feasible_set` samples the four arms that pass BOTH of L4's filters
+-- p53-independent AND antigen-independent, which excludes complement-dependent cytotoxicity on
+report 051's grounds -- jointly rather than one at a time, with arms sharing the mitochondrial
+pore contributing their maximum rather than their sum, under three priors and both readings of
+whether mitotic catastrophe shares that pore.
+
+Between 87.4% and 99.99% of the feasible set clears the 0.090/day bar, and the conjunction fails
+in all six cells. The set's floor is 0.0255/day (28% of the bar) under every prior, because the
+oncolytic point is the only non-zero lower bound: the glucocorticoid's measured bound is an UPPER
+one, and the BH3-mimetic and catastrophe brackets are magnitude ranges open at the bottom.
+
+Three of the four arms have ceilings that alone exceed the 0.0645/day deficit while exactly one
+has a floor, so a conjunction decided by its worst corner is not moved by finding further
+high-ceilinged arms -- which explains why reports 047, 050, 052, 053 and 054 each found a
+plausible arm and none changed the verdict. What closes L4 is a LOWER bound at or above
+0.0645/day on any single eligible arm.
+
+A first version of the sampler omitted the corners and an optimistic prior returned exactly
+1.000; corners are now included, as robustness.sweep includes its endpoints, and no cell reaches
+unanimity. The high closing share is explicitly NOT grounds for PARTIAL, which requires the bar
+be met on bar-meeting evidence; the module refuses that promotion in code and in test.
+
+**L4 stays OPEN.** Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4),
+NOT DURABLE.
+
+### Report 059 — L4's closure region from canine survival inversion (lymphoma L4)
+
+`canine_onc.escape.l4_closure_region` reprices L4's arms by inverting measured canine medians
+instead of sampling brackets open at the bottom, and SUPERSEDES report 058's optimistic share:
+the closing fraction falls from 87-99.99% to about 6%. Report 058's structural finding -- that a
+conjunction is decided by its worst corner, so ceilings are the wrong statistic -- survives and is
+what this report acts on.
+
+Requiring only that a glucocorticoid cannot kill at a negative rate bounds the lethal-burden depth
+outright at L <= 1.954 logs, from PMID 34125606 and the bar alone, with no untreated arm and no
+assumed lethal count. A fifth arm passes BOTH L4 filters: cytotoxic T cells raised by the
+autologous HSPPC vaccine of PMID 24300788 (randomized, placebo-controlled, double-blinded, 19 dogs
+with DLBCL, median lymphoma-specific survival 505 d vs 159 d) kill via granzyme B, which cleaves
+caspase-3 directly and bypasses the pore, and the polyclonal multi-antigen response is not evaded
+by the single-antigen loss that forced report 051 to exclude complement-dependent cytotoxicity.
+Its magnitude is small -- a 3.18-fold survival extension is at most 0.0194/day, 22% of the bar --
+because survival inverts as 1/r.
+
+L4 closes IF AND ONLY IF the depth is at most 0.706 logs (a 5.08-fold burden rise to death) AND at
+least 71.7% of glucocorticoid killing survives TP53 loss, rising to 100% at that crossover. Both
+axes are bounded and the region is 6.0% of the admissible box.
+
+**L4 stays OPEN**, now characterised by two bounded numbers with a computed boundary rather than
+by an absent lower bound. Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL /
+1 OPEN (L4), NOT DURABLE.
+
+### Report 060 — phi resolved by topology transfer (lymphoma L4)
+
+`canine_onc.escape.glucocorticoid_p53_independence` resolves the second of the two coordinates
+report 059 left on L4. The share of glucocorticoid killing that survives TP53 loss is fixed at 1.0
+on a TRANSFERRED claim: dexamethasone-induced thymocyte apoptosis is undiminished in p53-deficient
+mice while irradiated thymocytes from the same animals are resistant (PMID 8353276), and
+glucocorticoid-induced apoptosis is considerably INCREASED in p53-nullizygous mice while
+radiation-induced apoptosis is reduced (PMID 10435642). So 1.0 is the conservative reading, and
+the route's 0.717 requirement is met. Graded TRANSFERRED, never MEASURED, direction mouse
+thymocyte -> canine B-cell lymphoma, justified in writing as a TOPOLOGY rather than a magnitude
+transfer: NR3C1 and BCL2L11 are conserved in the dog, the receptor is itself the transcription
+factor inducing BIM, and the finding is the ABSENCE of a p53 requirement.
+
+The same two papers cut against the radiation arm. Radiation-induced apoptosis IS p53-dependent,
+so in a TP53-null cell only mitotic catastrophe survives, giving the catastrophe fraction a derived
+floor of 0.1667 from the linear-quadratic beta share at 2 Gy with alpha/beta = 10 Gy. This changes
+nothing: at the bottom of report 045's rate bracket it is 0.0016/day, 1.8% of the bar. Recorded as
+an honest negative and as report 058's asymmetry appearing a second time.
+
+L4 now turns on ONE bounded number -- it closes if and only if the lethal-burden depth is at most
+0.7058 logs, 36.1% of the derived 1.9543-log ceiling -- which is a measurable property of canine
+lymphoma geometry rather than of any drug. **L4 stays OPEN**: a requirement that would be met if an
+unpinned parameter fell in the right part of its range is not a closure. Governing ledger
+unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Reports 061-062 — effector completeness and the canine NK arm (lymphoma L4)
+
+`canine_onc.escape.l4_effector_completeness` checks reports 058-060's ad-hoc arm list against a
+NAMED taxonomy, as invariant 7 requires: cell_therapy.LYMPHOMA_EFFECTORS plus its documented
+absences. The catalogue holds exactly ONE canine-lymphoma effector with a measured potency and it
+is antigen-targeted, so none of its members passes L4's antigen-independence filter, and
+immune_coupling grades canine lymphoma DISEASE_REFUTED on exactly that axis. Closing L4 without
+determining the lethal-burden depth would take depth-INDEPENDENT eligible arms totalling
+0.0451/day; the only candidate class passing both filters on mechanism was natural-killer
+effectors, absent from the repository entirely.
+
+`canine_onc.escape.nk_effector_arm` fills that hole with canine evidence. NK killing is via
+granzyme B, which cleaves caspase-3 directly, and missing-self recognition is non-MHC-restricted,
+so antigen_negative_takeover_days -- the result that kills every CAR arm here -- cannot be applied
+to it. The arm is obtainable in dogs on first-in-dog trial evidence with no serious adverse events
+(PMID 38631708), and canine cytotoxicity is measured at 72% at 20:1 and 98% at 40:1
+(PMID 41761154), with canine CIK cells at 61.5% at 10:1 (PMID 42526683). No study reports the
+assay duration, so it is swept across 1-24 h; potency is not the binding constraint at any point,
+reaching 14x the bar at the least favourable reading.
+
+The arm still does not close L4. logs_delivered is a log BUDGET while L4 requires a SUSTAINED rate,
+so the arm counts only under repeat dosing, and the required canine NK persistence half-life --
+0.695 days, 16.7 hours, at 21-day dosing -- is reported by no study. The persistence sweep returns
+ROBUSTLY_CLOSED across 1-1000 days and is explicitly REFUSED as a closure, because the requirement
+sits below that interval's floor, which is a convention rather than a canine measurement: a sweep
+cannot test a bound it inherits. This is report 058's asymmetry a third time. PMID 41761154's own
+metabolomics further identifies tryptophan metabolism as a mechanism of canine NK inhibition in
+tumour interaction, so repeat dosing recovering the budget is contradicted by the source supplying
+the potency.
+
+**L4 stays OPEN**, with the reason shifted from "no such arm exists" to "this arm's persistence is
+unmeasured and a log budget is not a sustained rate". Governing ledger unchanged: 3 CLOSED (L1, L2,
+L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Report 063 — the canine NK trial's actual protocol (lymphoma L4)
+
+Report 062 priced the NK arm at a 21-day interval borrowed from the CHOP cycle. The full text of
+PMID 38631708 (PMC11029326) shows the trial infused on days 0 and 7 -- a 7-day interval -- with
+3 ug/kg rhIL-15 after each infusion and again at 20-30 h, plus a two-week twice-daily inhaled
+IL-15 regimen. Correcting it lowers L4's requirement from a 0.695-day (16.7 h) persistence
+half-life to 0.232 days (5.6 h).
+
+The trial enrolled 9 dogs autologously (melanoma n=4, OSA n=5) with no treatment-related serious
+adverse events, plus a 5-dog allogeneic melanoma cohort after palliative RT, with one partial
+response, one stable disease, cohort median survival 145 d and a 445-d longest survivor. That
+activity is recorded and NOT used: 9 dogs, no control arm, wrong disease. The IL-15 redosing at
+20-30 h is labelled design intent rather than a persistence measurement.
+
+Decisively, no persistence half-life is reported and the authors themselves state that ongoing
+knowledge gaps in canine NK immunobiology require further characterization of factors impacting in
+vivo efficacy and PERSISTENCE. The gap is therefore documented by the trial that would have
+measured it rather than asserted by this repository.
+
+**L4 stays OPEN**, with its requirement now a canine NK persistence half-life of at least 5.6 hours
+under the trial's own schedule. Governing ledger unchanged: 3 CLOSED (L1, L2, L9) / 6 PARTIAL /
+1 OPEN (L4), NOT DURABLE.
+
+### Report 064 — L4's residual is identifiable and unmeasured (lymphoma L4, terminal)
+
+`canine_onc.escape.l4_residual_identifiability` performs the last available check and then
+classifies L4's residuals. PMID 38631708's full text (PMC11029326) shows the trial isolated PBMCs
+at SIX post-infusion timepoints for 3'-Tag-RNA-seq and reported clustering by patient rather than
+by treatment timepoint, so it supplies no positive evidence of NK persistence. That is read
+narrowly as absence of a detectable bulk-blood transcriptome signal rather than as evidence the
+cells did not persist, since transferred NK cells traffic into tissue.
+
+Both of L4's closure routes are then classified DIRECT on identifiability.ObservableStatus, with
+empty blocking_unknowns and closure_is_computable True: the lethal-burden depth (<= 0.7058 logs,
+bounded above at 1.9543) and the canine NK persistence half-life (>= 5.6 h at the trial's 7-day
+schedule). This is the OPPOSITE class from report 054's venetoclax residual, which no further
+collection could recover. L4 is identifiable and UNMEASURED, twice, independently; either number
+alone closes it and neither is measured.
+
+Computation on this route is finished. A simulated verdict over a single directly-measurable
+parameter with no canine value equals the assumption fed to it, which invariant 1 forbids. Eight
+models across reports 050-063 each narrowed the route; what remains is two numbers. **L4 stays
+OPEN, reported as a negative result rather than a pending one.** Governing ledger: 3 CLOSED (L1,
+L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Report 065 — L3's flux fraction is a per-dog prevalence (lymphoma L3)
+
+`canine_onc.escape.l3_flux_fraction_audit` finishes report 057's correction. That report found the
+ledger reading PMID 39922874's TP53 (11/43) and TRAF3 (25/43) frequencies as cell fractions and
+corrected only the TP53 case on L4. The TRAF3 case belongs to L3, and the error there is worse:
+0.581 is passed to BypassKinetics.primary_frac, which is the share of baseline effector FLUX
+carried by the inhibitor-sensitive node, so a count of dogs stands in for a fraction of signalling
+flux -- three levels with no conversion between them.
+
+Reading the lesion correctly as clonal, since it is a founder lesion, raises the required bypass
+suppression from 0.9197 to 0.9500 at the worst swept gain, further above the 0.90 the closure test
+allows: as in report 057 the correction makes the carrier stratum HARDER. And no point value for
+this parameter is conservative, because the monotherapy floor is (1 - p) + c*p = 1 + (c - 1)*p, so
+the sign of p's effect is the sign of (c - 1) -- above unit gain a larger primary share is worse,
+below it better, at unit gain irrelevant. L3's existing sweep varies the gain at a FIXED p,
+exploring a line through a two-dimensional space; sampled jointly, 95.2% of the (p, c) box closes
+and the conjunction still fails, which is report 058's shape for report 058's reason.
+
+**L3 stays PARTIAL** -- status unchanged, foundation corrected. The module does not claim to know
+the true flux fraction, only that 0.581 has no title to be it. Governing ledger unchanged: 3 CLOSED
+(L1, L2, L9) / 6 PARTIAL / 1 OPEN (L4), NOT DURABLE.
+
+### Report 066 — the guards executed (software verification; no ledger change)
+
+`canine_onc.escape.closure_guard_audit` constructs eight false closures and
+records what the code does. 6 refused / 2 accepted; all six named guarantees hold
+(`GUARD_PROBES_EXPECTED_TO_REFUSE`, regression-tested).
+
+Refused: CLOSED with `evidence=None`; CLOSED on `ASSUMED`; CLOSED on
+`CONTRADICTED`; PARTIAL with no named open site; OPEN whose `closing_mechanism`
+does not begin "none"; `RouteDecision` CLOSED against a `PARAMETER_SENSITIVE`
+closure sweep.
+
+Accepted (known holes, documented not closed): `sweep_is_closure_test=False`
+disarms the cross-check; a `TRANSFERRED` claim asserting an unmeasured number
+meets the bar. Corrected claim: the structural guards refuse the *lazy* false
+closure; the *articulate* one is refused only by invariant 1.
+
+Ledger unchanged and asserted unchanged in tests: lymphoma 3 CLOSED (L1, L2, L9)
+/ 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 067 — L10 audited (no ledger change)
+
+`canine_onc.escape.l10_dependency_product`. The L10 closure test collapses to one
+product once `g0` and the bar cancel: `p*(1-phi) > MARGIN_GUARD/(1+MARGIN_GUARD) =
+1/11 = 0.090909`, checked against `plasticity_floor` at 35 grid points. Necessary
+bounds: `phi < 10/11` whatever `p` (the live sweep's 0.99 endpoint is above it, so
+the PARAMETER_SENSITIVE verdict is set by a corner `p` cannot rescue), and
+`p > 1/11` even at zero plasticity. With the glutaminase arm the composite is
+`p*(1 - phi*(1-s)) > 1/11`; at the assumed (0.60, 0.99) only `s > 0.1429` is
+needed. Joint MC over (p, phi, s), 20,002 draws with both corners: closing fraction
+0.68833 / 0.81522 / 0.85341 at `s` ceilings 0.0 / 0.5 / 1.0, PARAMETER_SENSITIVE
+throughout, infimum 0.
+
+Structural: `s` multiplies only re-routed asparagine flux, so at `p -> 0` both arms
+are useless by construction (growth = 0.090000/day = the bar) and CB-839's observed
+MONOTHERAPY effect (PMID 40988645) cannot be represented. Corrected model needs an
+independent glutamine fraction `q`; identifiable, unreported, deliberately not
+fabricated. `p` is also an ASNS stratum, not a per-cell flux share — the third
+instance after reports 057 (L4) and 065 (L3).
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
+L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 068 — L6 audited (no ledger change)
+
+`canine_onc.escape.l6_pivot_bracket`. (1) `lymphoma_closure_program` imports nothing
+from `cns_kinetics`, so L6's verdict reads an assumed `phi = 0.40` while the platform
+holds a DERIVED bracket 0.19384–0.99426; a test asserts the import is still absent.
+(2) The reported 0.225/day pivot is a point artifact — under the bracket it spans
+0.0905–0.4643/day and the pessimistic corner exceeds the 0.270/day sweep top, with
+17.43% of the bracket failing at that top. (3) Closure at the sweep top is exactly
+`k_dec*tau_eq <= 2`, i.e. `tau_eq <= 2.8854*t_half`, so the whole swept range clears
+iff `t_half >= 20.794` min — a buffer hydrolysis measurement. Joint MC over
+(tau_eq, t_half, kill), 20,002 log-uniform draws with corners: 0.76787 closing,
+PARAMETER_SENSITIVE, worst corner open. (4) Structural: the derivation applies
+`k_dec` symmetrically because nitrosoureas decompose spontaneously, so it cannot
+price prednisolone (metabolically cleared), the second agent the closing mechanism
+names; corrected form `phi = (PS/V_b)/(PS/V_b + k_brain)` specified, `k_brain`
+unreported in dogs, not fabricated.
+
+Same shape as report 067: in both routes the model cannot represent one of the two
+arms the closing mechanism names.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
+L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 069 — L8 audited (no ledger change)
+
+`canine_onc.escape.l8_shielded_compartment`. Closure collapses to
+`f*pi <= 1 - (1+G)/kappa`, `kappa = k/bar`. But `k*(1 - f*pi)` averages a shielded
+stratum killed at `k*(1-pi)` with a free stratum killed at `k`; resolving them, the
+shielded stratum clears iff `pi <= 1 - (1+G)/kappa = 0.6333` at the sweep top, a
+condition independent of `f`. The sweep pins `pi = 0.99`, where the shielded stratum
+is killed at 0.0027/day against 0.099/day — short by 36.7×. So the live decision froze
+the governing parameter and swept the one that drops out. Joint MC over (f, pi, k),
+20,002 draws with corners: averaged 0.62359 closing vs compartment-resolved 0.33292,
+disagreeing in 0.29067 of draws, shielded verified never more optimistic. Takeover
+(credited to `cell_therapy.antigen_negative_takeover_days`): the shielded stratum
+reaches 99% of burden in 15.2 d from the quoted pivot, 34.4 d from f=0.01 — the pivot
+is an initial condition, not a requirement. Also: the requirement quotes the pivot at
+an implicit `pi = 1` (0.633333) while the sweep uses 0.99 (0.639731); the reported
+figure is the stricter one.
+
+L8 neither promoted (compartment reading is worse) nor demoted (`pi` unmeasured in
+either direction). Third variant of the 067/068 pattern.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8,
+L10) / 1 OPEN (L4) → NOT DURABLE.
+
+### Report 070 — L5 audited (no ledger change)
+
+`canine_onc.escape.l5_burden_scale`. The requirement `max(0, ln(10)*L/T - beta)` reads
+only `beta`, `T` and `L` — `alpha` and `tau` never appear (nine combinations verified
+identical at 0.028376/day). Fourth collapse: it depends on `L/T` and is linear in
+`beta` with slope −1, retiring the route entirely at `beta >= 0.038376/day`. Two burden
+scales for one disease: L4's DERIVED 1.9543-log ceiling (PMID 34125606) versus L5's
+unjustified 3.0 logs, a 1.8918x overstatement — not corrected here, because the rival
+reading (absolute burden at presentation) points the opposite way. At the derived
+burden the requirement and the transferred range's bottom coincide to 1.735e-18 by
+independent chains, and the sweep then closes 2001/2002 with the one failure being the
+endpoint at that margin — a floating-point artifact, not a sensitivity. L5 is also the
+one route omitting `MARGIN_GUARD`: with it the pivot moves 0.1000 → 0.1100 and failures
+go 1 → 142 of 2002. Joint MC over (L, T, beta, ratio) with the guard, 20,002 draws with
+corners: 0.68068 closing, PARAMETER_SENSITIVE, 0.12594 of the box needing no persister
+agent at all.
+
+Status right, reasoning not. Fourth variant of the 067–069 pattern.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10)
+/ 1 OPEN (L4) → NOT DURABLE.
+
+### Report 071 — guard consistency across all ten routes (no ledger change)
+
+`canine_onc.escape.guard_consistency` parses `lymphoma_closure_program` with string
+literals excluded and reports guard use in executable code. **Only L8
+(`_clears_with_margin`) and L10 (`bar/(1+G)`) apply `MARGIN_GUARD`; eight routes test
+against the bare bar**, and every CLOSED cell (L1, L2, L9) was decided against the bare
+bar — the weaker standard. Bars in use: bare 0.090000, L8-guarded 0.099000,
+L10-discounted 0.081818 per day; the two guarded forms differ but are each conservative
+in the direction appropriate to their quantity.
+
+**Corrects report 070**, which said L6 applies the guard. It does not (`_bar()` carries
+no guard; `min_penetration` is `bar/systemic`). The error came from reading the
+requirement text instead of the predicate; the module now derives the answer from the
+AST and a test pins it, so it cannot go stale silently. L2 and L5 are flagged as
+discussing the guard without applying it.
+
+Not claimed: that the eight are wrongly decided. `MARGIN_GUARD` is an assumed 10%, and a
+per-route policy is as defensible as a uniform one — but the split is undocumented, so
+two routes' CLOSED verdicts mean different things.
+
+This closes the lymphoma route sweep: all ten audited (057–065 L3/L4, 067 L10, 068 L6,
+069 L8, 070 L5, 071 cross-route). L7, already repriced distributionally by report 056,
+is the one route the lens found nothing new in.
+
+Ledger unchanged: lymphoma 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10)
+/ 1 OPEN (L4) → NOT DURABLE.
+
+### Report 072 — exhaustive combination search over the arm table
+
+**Module:** `canine_onc.escape.combination_closure_search`. **Ledger effect: none.**
+3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT DURABLE.
+
+First enumeration of `program_simulation`'s arm subsets. Three arms priced in earlier
+reports but never added to `ARM_TABLE` are added here as `NEW_ARMS`: the canine-measured
+oncolytic (0.0255/day, PMID 36600663, rate measured intracranially in canine high-grade
+glioma), radiation's mitotic-catastrophe share only (0.0096/day — report 060 established
+radiation apoptosis is p53-dependent, so only the LQ beta component survives the TP53-null
+escapee), and the NK effector as a parametric constructor (`nk_arm_at_persistence`) rather
+than a table entry, because its persistence is unmeasured.
+
+| finding | value |
+|---|---|
+| subsets enumerated | 511 (all non-empty subsets of nine arms) |
+| subsets that eradicate | **0** |
+| seven-arm residual | 182.329 cells (99.357% in CNS) |
+| nine-arm residual | 8.0518 cells (99.350% in CNS) |
+| delivered-rate pivot | **0.00799478/day** into the CNS adherent compartment |
+| invariance of that pivot | relative spread 0.0 across five trait profiles |
+| MOMP-dependence penalty | exactly 2.0 (= 1 / `momp_retention`); exactly 4.0 at 0.25 |
+| oncolytic adherent-retention pivot | **0.81850** (assumed 0.50) |
+| joint MC, nine arms | 0.48595 eradicating, PARAMETER_SENSITIVE |
+| joint MC, + NK @ 0.141/day | 0.91920 eradicating, PARAMETER_SENSITIVE |
+| best conditioned cell | 0.99975, PARAMETER_SENSITIVE |
+| dominant blocking quantity | `cns_seeding_fraction` (failure median 9.03× overall) |
+
+Two things the search established that the route audits had not:
+
+1. **The combination question has a definite negative answer, and the obstruction is not
+   an arm.** Adding every priced arm, including a full-strength antigen-independent
+   CNS-competent effector, leaves 8% of the joint parameter space un-eradicated, and the
+   quantity that separates those draws is the CNS-seeded share of the starting burden —
+   a staging variable no therapy can change.
+2. **Unanimity at n = 2000 is not closure.** The tightest conditioned cell is unanimous at
+   the draw count `escape.robustness.sweep` uses as its convention, and that unanimity
+   dissolves at 20,000 draws (0.99995). The rule-of-three bound at n = 2000 is 1.5 × 10⁻³,
+   thirty times looser than the cell's measured failure rate. `the_obstruction_is_cns_seeding`
+   re-draws any unanimous cell at `RESOLUTION_MULTIPLE = 10×`; `escape.robustness` does not.
+
+The falsifiable target: the oncolytic's adhesion-versus-suspension cytotoxicity ratio on
+canine B-lymphoma cells. Above 0.8185 the designed program eradicates in this model at
+default parameters; below it the CNS adherent state persists.
+
+Also fixed here: six names were in `canine_onc.escape.__all__` without being imported, so
+`from canine_onc.escape import *` raised. Pre-existing at HEAD; pinned by a test.
+
+### Report 073 — corner audit over the complete escape space
+
+**Module:** `canine_onc.escape.combination_closure_search` (extended). **Ledger effect: none.**
+3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT DURABLE.
+
+Report 072 enumerated arm *subsets*; this enumerates the *escape space* — 2⁵ traits × 2
+compartments = 64 corners — and tests the combination's delivered kill at each against the
+guarded bar (0.099/day).
+
+| finding | value |
+|---|---|
+| corners enumerated | 64 |
+| corners below the guarded bar | **26** |
+| trait shared by all 26 | **`antigen_negative`** (only one) |
+| worst corner | `systemic:chemo_resistant+antigen_negative+quiescent+adherent`, 0.006227/day, short 15.9× |
+| single-trait margin floor | `CNS:chemo_resistant`, 0.171501/day = 1.7323× guarded bar |
+| single-trait margin ceiling | `systemic:wildtype`, 0.715303/day = 7.2253× |
+| arms independent of both antigen loss and resistance | 2 of 9 (oncolytic, radiation mitotic share) |
+| their combined kill on the double escape | 0.030303/day vs 0.090/day bar → grows at +0.059697/day |
+| rate that lifts **every** corner | **0.115967/day** for one antigen- and resistance-independent arm |
+| NK at its priced 0.141/day | suffices; worst corner then 0.119027/day |
+| oncolytic (right independences, measured rate) | short by **4.55×** |
+
+Two things this settles:
+
+1. **Every route taken singly is closed by the combination** (1.73×–7.23× margin). The
+   seven requirements reports 066–071 priced separately against single arms — L3 bypass,
+   L4 NK persistence, L5 quiescent ratio, L6 half-life, L7 retained sensitivity, L8 niche
+   protection, L10 co-inhibition — are each satisfied once the arms act together. Priced
+   per-arm they looked like seven problems; they are one.
+2. **The conjunction breaks on a pair that includes a CLOSED route.** Antigen loss is L2,
+   graded CLOSED. The combination holds at every single-trait corner and fails at 26
+   corners that all carry it. This is the concrete case for invariant 7's insistence that
+   durability is a conjunction, never a per-route tally.
+
+Corrects report 072: `JOINT_DRAW_RANGES` had omitted `mu_antigen`, pinning it at 3e-7
+where dual-antigen loss founds below one cell, so the double-escape state was never
+instantiated; and report 072's "the residual is a CNS delivery problem" holds only at
+default parameters. Both corrected in place; report 072's two pivots stand but are not the
+binding constraint.
+
+Second resolution finding: report 072's 10x re-check of a unanimous Monte Carlo cell is
+itself insufficient. With `mu_antigen` swept the tightest cell is unanimous at 300 draws
+and again at 3,000 (the 10x re-check), failing only at 20,000. The re-check now runs at
+`max(draws * RESOLUTION_MULTIPLE, RESOLUTION_FLOOR_DRAWS = 20_000)`.
+
+### Report 074 — the conjunction requirement vs canine-measured effectors
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+| finding | value |
+|---|---|
+| requirement (report 073) | 0.115967/day sustained, antigen- and resistance-independent |
+| measured peak rates (24-h assay floor) | 0.9545 / 1.2730 / 3.9120 per day = 8.2x / 11.0x / 33.7x |
+| binding quantity | **per-cycle retention `r`** — unreported in dogs, previously prose not parameter |
+| structural result | total logs → `per_cycle/(1−r)`, independent of cycle count |
+| spread across 7–21 d intervals at r = 0.50 | **0.000041/day** — no schedule rescues attenuation |
+| ceiling at perfect retention, 7 d | 0.130641/day — reachable |
+| ceilings at 10 / 14 / 21 d | 0.0941 / 0.0627 / 0.0418 per day — unreachable at **any** r |
+| required retention on a 7-day schedule | **r ≥ 0.989899** over 25 infusions |
+| best conditioned cell (r ≥ 0.99) | 0.9965, PARAMETER_SENSITIVE |
+
+Falsifier: serial cytotoxicity on blood drawn before each of several NK infusions in the
+same dog (gives `r` directly), plus the assay duration the three published fractions omit.
+
+Also lands `rechecked_verdict`, a shared helper applying the rule-of-three multiple and the
+20,000-draw absolute floor — the third site that needed it.
+
+### Report 075 — why the combination search cannot close a route
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Reports 072–074 searched for a closing combination three ways (arm subsets, escape corners,
+measured effector rates) and each returned a sharper requirement instead of a closure. This
+identifies why.
+
+| finding | value |
+|---|---|
+| off-diagonal fluxes in `simulate_program` | **1** — quiescence exchange (`alpha`/`beta`) only |
+| traits with no dynamics | `chemo_resistant`, `antigen_negative`, `adherent`, `plastic` |
+| double-escape founder threshold | `mu_antigen = 7.034550e-07`, inside the swept (1e-7, 1e-6) |
+| residual just below / above | 79.77 / 12,708.53 cells |
+| step factor on a 0.2% parameter change | **159×** |
+
+The simulator represents the outgrowth of pre-existing subclones, not escape under
+treatment pressure. A combination that suppresses the *emergence* of antigen loss — what
+closing L2 under pressure means — is not expressible in it. Reports 072–074's requirements
+are therefore correct statements about eradicating pre-existing escapees and are **not**
+statements about durability under pressure; that distinction was not drawn there.
+
+What a closure would need first: per-day trait-state transition rates under treatment, so
+an arm can be credited with suppressing a transition rather than only killing its product.
+A model extension, not a parameter sweep.
+
+### Report 076 — flux-bearing escape simulator (`canine_onc.escape.escape_flux`)
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Builds the trait-state flux report 075 named as missing. 64 states solved at once;
+mutational transitions replication-coupled so **killing suppresses escape**; adherence and
+plasticity reversible, genetic traits not; all 64 states reachable where the static model
+seeds 32.
+
+| configuration | static | flux | agree |
+|---|---|---|---|
+| nine priced arms | 8.0518, not eradicated | 10.076, not closed | yes |
+| + NK at 0.141/day | 1.223e-8, eradicated | 2.747e-9, closed | yes |
+
+| sweep over the 12 unmeasured rates | draws | closing | verdict |
+|---|---|---|---|
+| nine arms | 1,000 | 0.30800 | PARAMETER_SENSITIVE |
+| + NK at 0.141/day | 20,000 | 1.000000 | **ROBUSTLY_CLOSED** |
+| + NK, protected states permanent (off-rate 1e-6/day) | 1,000 | 1.00000 | ROBUSTLY_CLOSED |
+
+Worst residual over 20,000 draws: 0.00267 cells in
+`systemic:chemo_resistant+antigen_negative+adherent+plastic` — the same double escape
+reports 073–074 found.
+
+**The extension did not change the verdict**, which is the honest headline: it removes
+report 075's objection that the closure question was unanswerable, and cross-validates the
+static result under a model built very differently. No route goes CLOSED because report
+074's gating quantity stands — the NK arm reaches 0.141/day only on a 7-day schedule with
+per-cycle retention ≥ 0.9899, which no canine study reports.
+
+Self-caught: the first draft started the tumour wild-type, dropping the measured 3%
+cross-resistant tail, and would have manufactured a closure (0.043 cells against the static
+model's 182.3). Initial conditions now match `program_simulation`'s seeding.
+
+### Report 077 — what the escape-suppression feedback buys
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+| quantity | static (073/074) | flux (077) |
+|---|---|---|
+| closure requirement | 0.115967/day | **0.101484/day** (87.5%, −12.5%) |
+| required per-cycle retention, 7-day schedule | 0.989899 | **0.978141** |
+| permitted loss per infusion | 1.01% | **2.19%** (×2.16) |
+| intervals that reach the requirement | 7 d only | 7 d only |
+
+Verified at 20,000 draws per bisection probe. A **400-draw bisection gave 0.094020/day,
+7.9% low** — the same rule-of-three defect reports 072–074 found three times, here in this
+module's own first estimate. The error mattered: a 10-day schedule caps at 0.094062/day,
+agreeing with the bad pivot to four figures, so acting on it would have concluded that
+10-day dosing works. It does not.
+
+The gating quantity is unchanged — canine NK repeat-infusion retention, unreported — but
+its threshold is now about twice as easy to hit.
+
+### Report 078 — the effector arm was priced at an unreachable effector-to-target ratio
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE. This report makes the
+L4 closure *harder*, not easier.
+
+The added antigen- and resistance-independent arm of reports 072–077 was a constant
+per-capita rate from assays at 40:1 / 20:1 / 10:1. The measured canine manufacturing yield
+(258.9 ± 76.1 × 10⁶ cells, PMID 29254507) affords **0.00259 : 1** against a 10¹¹ burden —
+**3,862-fold below the lowest measured ratio.**
+
+| | reports 074 / 077 | report 078 |
+|---|---|---|
+| arm pricing | constant per-capita rate | `capacity × E`, two regimes |
+| sweep verdict | ROBUSTLY_CLOSED (20,000/20,000) | **PARAMETER_SENSITIVE (0.94050)** |
+| gating quantity | per-cycle retention ≥ 0.978141 | dose **count** and in-vivo **half-life** |
+| arm's role | induction | **consolidation**, after 1.22–3.59 logs of debulking |
+| worst residual | 0.00267 cells | 9.34e5 cells (`systemic:chemo_resistant+antigen_negative+adherent`) |
+
+Dose SIZE barely discriminates (median 2.566e8 closing vs 2.518e8 failing, ratio 0.98);
+dose COUNT and persistence do (0.272 and 0.322).
+
+**No condition tested closes at verified resolution.** The best case — all 26 weekly doses
+plus a 7-day in-vivo half-life, everything else swept — reads 2,000/2,000 at 2,000 draws but
+**19,997/20,000 at 20,000**, leaving 67,808 cells in `CNS:chemo_resistant+adherent+plastic`.
+That is the rule-of-three failure of reports 072–074 and 077, caught a fourth time by the
+discipline built for it. Full temporal coverage converts an escape failure into a compartment
+failure rather than removing it. Effector exhaustion is still not modelled — the clearest
+remaining optimism.
+
+### Report 079 — which arm properties are necessary
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Enumerating the five reach-deciding arm properties at one fixed rate gives **2 closing
+profiles of 32**, sharing four necessary properties — antigen independence, quiescence
+retention 1.0, adherent retention 1.0, CNS access 1.0 — with MOMP dependence free.
+
+> **Zero of the nine priced arms has all four.**
+
+In the binding state `systemic:chemo_resistant+antigen_negative+quiescent+adherent+plastic`
+only two arms contribute: oncolytic 0.003825 + radiation 0.002402 = **0.006227/day** against
+the 0.090/day bar — **6.92%, short 14.45×**, reproducing report 073's worst corner exactly.
+That is why report 072's exhaustive subset search found 0 of 511: the four properties are a
+conjunction **on one arm in the state where it is needed**, not a union across the table.
+
+| | figure |
+|---|---|
+| rate a qualifying arm needs | **0.175/day** (1.944× bar), 3 seeds × 20,000 draws |
+| single-seed bisection (refuted) | 0.162500/day → 19,999/20,000 on a second seed |
+| scaling in adherent retention | exactly 1/retention (12 cells within 1.2%) |
+| cost of CNS access 1.00 → 0.05 | 11.93× in rate |
+| CXCR4 mobilisation benefit | empties the niche, then **saturates at 5.03×** |
+| windowed intrathecal CNS arm | **0.13%** |
+
+Corrects report 078's framing: the "CNS adherent compartment" constraint holds for the
+burden-coupled model's worst draws, where the effector's reach was limiting; under adverse
+flux rates the binding state is the five-trait systemic one.
+
+### Report 080 — buying back two of the four necessary properties
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Two of report 079's four necessary properties are features of the tumour STATE, not the arm,
+so a transition-modifying arm can buy them: antigen loss is reversible where it is epigenetic
+(new `FluxRates.antigen_reexpression_per_day`, default 0.0, so reports 072–079 are unchanged),
+and niche retention is an off-rate (report 079's CXCR4 mobilisation).
+
+| | report 079 | report 080 |
+|---|---|---|
+| rate a qualifying arm needs | 0.175/day (1.944× bar) | **0.110/day (1.22× bar)**, 3 seeds × 20,000 |
+| closing fraction, no new arm | 0.3510 | **0.8475** |
+| binding state | `systemic:` four traits | `CNS:chemo_resistant` |
+| verdict | OPEN | **OPEN** |
+
+**Super-additive:** re-expression alone buys 15.3%, mobilisation alone 9.1% (sum 24.4%),
+together **48.9%** — twice the sum, because mobilisation moves a cell to where the
+antigen-directed arms reach it and re-expression is what makes them work when it arrives.
+
+The 2,000-draw bisection gave 0.0774/day, **29% low** — the fifth resolution catch here.
+
+The windowed intrathecal arm is now worth **exactly nothing** (identical to four decimals
+across a ten-fold rate range): it IS chemotherapy, and the binding state is chemo-resistant.
+That supersedes report 079's explanation, which held only before the modifiers.
+
+### Report 081 — the two CNS terms, and the end of the parameter line
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+| configuration (both report 080 modifiers active) | closing fraction |
+|---|---|
+| neither CNS term | 0.8475 |
+| baseline CNS burden ≤1e−6, seeding realistic | **0.8715** (saturates) |
+| ongoing seeding abolished, baseline ≤1e−3 | **0.9665** (saturates past ÷1000) |
+| both, 2,000 draws | 1.0000 — *false* |
+| **both, 20,000 draws × 3 seeds** | **19,997 / 19,995 / 19,997 → PARAMETER_SENSITIVE** |
+
+Prophylaxis addresses only `cns_seeding_per_day`; only cytoreduction touches
+`cns_seeding_fraction`. Neither alone suffices and nor does the conjunction. Sixth resolution
+catch. Progression 079 → 080 → 081: need 0.175/day → 0.110/day → 0.99985 closing but still
+sensitive, worst residual 2.4–4.6 cells in `CNS:chemo_resistant+adherent`.
+
+Reproduce with `canine_onc.escape.sweep_with_cns_terms` on `CNS_SWEEP_SEED = 21`; its defaults
+(fold 1.0, no cap) reproduce report 080's `sweep_with_modifiers` cell exactly, so the
+zero-intervention corner is the same calculation rather than a separate one.
+
+**The residual needs an arm, not a parameter.** The highest-value experiment identified: the
+fraction of canine multicentric lymphoma burden in the CNS at diagnosis (threshold ≤1e−6) —
+unperformed, not unmeasurable, since fluid flow cytometry with PARR is demonstrated in dogs
+(PMID 32128847).
+
+### Report 082 — the binding constraint is duration, not an arm
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE.
+
+Report 081's arm specification was **wrong**. The 11 failing draws of 60,000 occupy one corner
+(near-maximal `adherence_on_per_day`, near-minimal `adherence_off_per_day`, a standing
+resistant fraction near 0.24), and in the surviving state `CNS:chemo_resistant+adherent` the
+arms already deliver **0.130512/day against a 0.090/day bar — 1.45×**. Clearing that state's
+2.85e4 cells at the resulting 0.040512/day takes **253 days**; the conjunction was scored at 180.
+The state was under-timed, not under-killed.
+
+| perfect retention | 180 d | 270 d | 365 d | **408 d** | 540 d |
+|---|---|---|---|---|---|
+| closing (2,000 draws) | 0.8475 | 0.9975 | 1.0000 | 1.0000 | 1.0000 |
+| 20,000 × 3 seeds | — | — | 19,999/20,000/19,999 | **20,000 ×3** | 20,000 ×3 |
+
+So reports 079–081's CNS manipulations bought nothing that time does not buy. But an
+*attenuating* program cannot buy time: report 072's log ceiling `per_cycle/(1−r)` divided by a
+longer horizon falls as 1/T, exactly as the required rate does, making the feasible set an
+interior window. Every attenuated cell tested — down to 0.999 per cycle — is
+PARAMETER_SENSITIVE at 20,000 × 3 seeds (three more resolution catches).
+
+408 days is **58 weekly cycles at zero attenuation**, and each of the four carrier arms (the
+only ones that deliver in a chemo-resistant state, once the modifiers are bought — without
+antigen re-expression the chemo arms do matter) has a named mechanism against it: anti-drug
+antibody, engraftment decay (0.75/dose, ≤26 doses, report 078), neutralising antiviral
+immunity, and cumulative normal-tissue tolerance — the last a physical ceiling, not a
+parameter. Evidence *against* a mechanism does not close a route.
+
+Reproduce with `canine_onc.escape.sweep_with_horizon`; `the_binding_constraint_is_duration()`
+and `the_gap_is_one_quantity_with_four_mechanisms_against_it()` carry the figures.
+
+### Report 083 — the sweep that decides the verdicts is exact (null result)
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE, every verdict exact.
+
+The standing worry since report 072 — that `robustness.sweep` applies none of the resolution
+discipline that caught nine errors in the flux sweeps — does not bite. `sweep` samples one
+parameter and always evaluates both endpoints, so a monotone decision function is decided
+exactly, for any n and any seed. The only dangerous shape is an interior band, which report 082
+proved possible, so it is checked: **0 interior bands out of 8 swept route parameters** (L3–L8
+and L10 one transition each, L9 nought — it closes everywhere; L1 and L2 use no Monte Carlo).
+`every_route_sweep_is_monotone` keeps it that way.
+
+### Report 084 — L6's barrier priced against a combination; the open site moves
+
+**Ledger effect: none.** 3 CLOSED / 6 PARTIAL / 1 OPEN → NOT DURABLE; L6 stays PARTIAL.
+
+L6 has the narrowest closing margin in the ledger (0.079 of 0.477 decades; threshold 0.225/day).
+Bisecting it exposed that `cns_kinetics.BACKBONE_KILL_SWEEP` (0.090, 0.270) prices only the best
+**single** agent while the flux model prices the same designed program at 0.7153/day — 2.649×
+apart. Neither is adopted; the question is priced at the mechanism's own dose instead.
+
+| pricing | result |
+|---|---|
+| nitrosourea + prednisolone = 0.2500/day | requires φ ≥ 0.3600 → **79.24%** of bracket → sensitive |
+| whole φ bracket closes at | 0.4643/day — **3 arms** suffice (15 subsets) |
+| CNS-delivered, **no φ at all** | 0.3333/day (3.70×); **0.2033/day (2.26×) excluding φ-dependent arms** |
+
+So the hardcoded φ=0.40, the point-artifact pivot and the unpriceable glucocorticoid all stop
+being load-bearing — removed from the critical path rather than corrected. The route stays
+PARTIAL because arithmetic was never its reason: n=2 censored case reports, real countervailing
+data (PMIDs 41495378, 10499719), and the φ-independent rate is carried by exactly report 082's
+four unsustainable carrier arms. **The open site moves** from the barrier to the population
+evidence and arm deliverability — the same residual report 082 reached independently.
+
+## Report 085 — single-agent pricing across four routes (2026-12-18)
+
+`canine_onc.escape.single_agent_pricing` inventories a substitution that decides **four of the
+eight Monte-Carlo lymphoma routes**: the decision function prices one agent, or pins a second
+agent's effect to zero, while the route's own `mechanism` text describes a combination.
+
+| Route | Substitution | Combination result |
+|---|---|---|
+| L3 | one suppressor's 0.90 allowance | per-agent target 0.9500 → **0.7764** at n=2 |
+| L6 | `BACKBONE_KILL_SWEEP[1]` (report 084) | barrier settled; open site moved to evidence |
+| L8 | `BACKBONE_KILL_SWEEP[1]` | depth reduction 55.88% → **20.47%** at 408 d |
+| L10 | `plasticity_floor` at `s = 0` | whole range closes at **s ≥ 0.142945** |
+
+Designed-program kill: 0.270/day priced as a single agent versus 0.7153/day summed
+(`momp_retention = 0.50`), a fold of **2.6493**.
+
+Two corrections are inventoried against earlier readings of these routes. CXCR4 mobilisation
+(report 079) was proposed for L8 and is the wrong agent class: report 069's compartment-resolved
+condition `π ≤ 1 − bar(1+G)/k` has no adherent fraction in it, so share-reducing agents cannot
+move the decision and depth-reducing ones (integrin/VLA-4, β1-integrin signalling) must. And L10
+was read as requiring a third metabolic dependency the platform does not supply; it requires the
+second one, CB-839, already priced at 0.1200/day, un-zeroed.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE. Single-agent pricing is conservative for a closure claim, so no recorded
+status was over-claimed by it; the correction lands on each route's named experiment, whose
+threshold was set against a program nobody would give. L10 is the exception worth flagging: its
+corrected arithmetic widens, rather than narrows, the disagreement with PMID 32064697's measured
+canine negative on this program's own backbone pairing.
+
+## Report 086 — L4's escape conjunction and a corrected MOMP flag (2026-12-18)
+
+`canine_onc.escape.l4_conjunction_pricing`. L4 is a fifth instance of report 085's single-agent
+pricing (`min_added_neutralisation(p, 0.0)` pins existing neutralisation to zero), but its
+residual is a **conjunction** — TP53-null AND CD20-negative — because the program's
+MOMP-independent killing is Fc/complement-mediated and so antigen-dependent (report 050). An arm
+survives only if `momp_dependent=False` *and* `defeated_by_antigen_loss=False`.
+
+**Flag corrected.** Prednisolone was priced `momp_dependent=False`, justified as "NR3C1 -> BIM
+induction is substantially p53-independent" — a claim about p53, not about MOMP. BIM activates
+BAX/BAK at the mitochondrion, which *is* MOMP. Corrected to `True`.
+
+| reading | arms surviving the conjunction | delivered (`momp_retention -> 0`) |
+|---|---|---|
+| as priced | 2 (prednisolone, oncolytic) | 0.1325/day, **1.47×** bar |
+| corrected | 1 (oncolytic only) | 0.0335/day, **0.37×** bar |
+
+Even granting the old flag, the arm's priced 0.1000/day exceeds the bar and is contradicted by
+report 053's measured canine negative (PMID 34125606, prednisone monotherapy MOS 50 d, 109 dogs).
+L4's closure then reduces to one scalar: prednisolone ≥ 0.0645/day, bounded above at < 0.090/day
+by measurement and below only through an assumed lethal-burden headroom — flipping at 0.5537 logs
+and incoherent beyond 1.9543 logs.
+
+**Deltas, all pessimistic, no verdict flipped:** program rate 0.7153 → 0.6653/day at
+`momp_retention = 0.50` (unchanged at 1.00); weakest single-trait corner `CNS:chemo_resistant`
+0.171501 → `CNS:adherent` 0.167662/day; `SINGLE_TRAIT_MARGIN_FLOOR` 1.7323 → 1.6936; nine-arm
+residual ~8.05 → 8.41; report 085's L8 blockade 20.47% → 22.08% (still ~2.5× better than the
+single agent). The tandem CD19/CD20 effector's unjustified `momp_dependent=False` is recorded and
+left standing.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE. L4 stays OPEN with a stronger reason: exactly one arm survives its
+conjunction, delivering 0.283× the bar, and in that reading the route's entire surviving kill
+rests on a single cross-disease, cross-site transfer (PMID 36600663, canine glioma, intracranial).
+
+## Report 087 — L4's candidate arm class and the coverage ceiling (2026-12-18)
+
+`canine_onc.escape.l4_ferroptosis_candidate`. Report 086 left L4 with one surviving arm; the
+nine-arm table is the program, not the universe, so this report enumerated beyond it for an arm
+that is MOMP-independent AND antigen-independent.
+
+**Found.** Ferroptosis is non-apoptotic (PMID 24439385), bypassing BAX/BAK and so not blocked by
+L4's anti-apoptotic buffer at MOMP; a small molecule needs no antigen. DLBCL is among the most
+GPX4-ferroptosis-susceptible lineages in a 177-cell-line panel. Altretamine (ChEMBL CHEMBL1455,
+approved 1990, oral, 0 Ro5 violations, QED 0.70) depletes GPX4 by DNMT3A-mediated silencing plus
+HSC70-dependent lysosomal degradation (PMID 42393460) — a dosable agent, not a tool compound.
+
+**And it fails, on coverage rather than potency.** GPX4 is expressed in 33/93 DLBCL cases (35.5%,
+Wilson 95% CI 0.265–0.456; PMID 29463878); the rest rely on FSP1–CoQ10 or GCH1–BH4, where the arm
+has no leverage.
+
+| arm rate | covered | uncovered | closes for all |
+|---|---|---|---|
+| 0.0645/day | 1.00× bar | 0.283× bar | no |
+| 0.5000/day | 5.84× bar | 0.283× bar | no |
+| 5.0000/day | **55.8×** bar | 0.283× bar | **no** |
+
+Required coverage 1.0000, transferred coverage 0.3548, shortfall **64.5 points**. The verdict is
+rate-independent: no potency closes a coverage gap. The complement is tested — at coverage 1.0,
+0.0645/day closes and 0.0644/day does not — so this is a statement about coverage, not a model
+that never closes. **L2 and L7 fail by the same structure**, making this a general platform
+property: a dependency-limited arm cannot close a route whose verdict quantifies over every dog.
+
+**Canine gaps named, not filled:** no *Canis familiaris* GPX4 target in ChEMBL (human/mouse only);
+one PubMed record for canine lymphoma ferroptosis, a doxorubicin-cardiotoxicity review (PMID
+42893846); canine lymphoma necroptosis returns zero; the 35.5% is carried as grade `TRANSFERRED`
+with `canine_value` explicitly `None` per invariant 2.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE. L4's open site moved from "no agent class has the required profile" to "an
+approved, orally dosable agent has it and the dependency is a minority of cases", and the
+experiment it names changed from a kill-rate assay to a prevalence measurement: the GPX4-dependent
+fraction of canine multicentric B-cell lymphoma, by immunohistochemistry on archived nodes.
+
+## Report 088 — coverage union across the named ferroptosis taxonomy (2026-12-18)
+
+`canine_onc.escape.ferroptosis_defence_union`. Report 087 named coverage union as L4's only
+closing construction and did not compute it; this report does, against the **named external
+taxonomy** invariant 7 requires: PMID 42510591 (Sinha, Antioxidants 2026) — the
+cysteine-glutathione-GPX4 axis plus parallel FSP1-CoQ10, DHODH-CoQ10, GCH1-BH4 and NQO1-NADPH
+systems.
+
+**Model.** A cell survives if ANY intact defence axis is uninhibited, so
+`coverage(S) = Π_{i∉S}(1−p_i)`. Closure needs coverage exactly 1, which holds **iff S contains
+every axis**. Partial stacking never closes it.
+
+| axis | approved agent |
+|---|---|
+| GPX4 | altretamine (CHEMBL1455, 1990) |
+| DHODH-CoQ10 | leflunomide (CHEMBL960, 1998) / teriflunomide (CHEMBL973, 2012) |
+| FSP1-CoQ10 | **none** (iFSP1/viFSP1 tool compounds) |
+| GCH1-BH4 | **none** |
+| NQO1-NADPH | **none** |
+
+Coverage from both approved agents: 0.7290 / 0.5120 / 0.2685 / 0.1250 / 0.0080 at `p_intact`
+0.10 / 0.20 / 0.3548 / 0.50 / 0.80. **Never 1.0.** The obstruction to L4 is neither potency nor a
+canine measurement but **three axes with no approved inhibitor** — countable and falsifiable.
+
+**Report 087 corrected.** Its 0.3548 was a single-axis coverage; the union model gives 0.6561 /
+0.4096 / 0.1732 / 0.0625 at `p_other` 0.10 / 0.20 / 0.3548 / 0.50 — above 087's figure at low
+prevalence, below it at high, so neither conservative nor central. 087's rate-independent
+conclusion survives and is now countable.
+
+**Not claimed exhaustive.** The same review names NRF2 transcriptional programmes, iron
+sequestration, PUFA-reducing lipid remodelling and ABC transporters outside the five redox axes;
+covering all five is an upper bound on a larger problem. Independence across axes is optimistic,
+since the review calls the network coordinated and NRF2-driven.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN
+(L4) → NOT DURABLE.
+
+## Report 089 — L5 and L7 under combination pricing (2026-12-18)
+
+`canine_onc.escape.l5_l7_combination_pricing`. The two lymphoma routes reports 085–088 had not
+examined. Both are instances of the single-agent pricing defect, bringing the count to **six of
+eight Monte-Carlo routes** (L3, L5, L6, L7, L8, L10).
+
+**L5 — the route's text is factually wrong.** `_decide_l5` says it "rests on one arm" and that
+"every other arm priced here is division-gated". Three arms clear its own 0.0284/day requirement
+individually: the tandem CD19/CD20 effector (0.1410/day), the anti-CD20 mAb (0.0990/day) and the
+nitrosourea (0.0450/day). The two immune arms carry `quiescent_retention = 1.00` on the table's own
+justification ("ADCC/CDC do not require division") and out-deliver the priced nitrosourea 3.1× and
+2.2×. **Correcting the count makes L5 worse**: both are antigen-dependent and the nitrosourea is
+chemo-resistance-dependent, so the triple state (quiescent + antigen-negative + chemo-resistant)
+delivers 0.0101/day, **0.11× the bar**, failing even the persister requirement. Open site renamed
+to "no persister-directed mechanism that is also antigen-independent AND
+chemo-resistance-independent".
+
+**L7 — the artifact was the pricing.** Required retained sensitivity is `bar/k`: 0.3333 at the
+backbone top, **0.1353** at the nine-arm combination, 0.0845 at momp 1.00. Report 056 called the
+empty closeable stratum an artifact of the point-value form; in fact `0.30 × 0.270 = 0.0810/day`
+sits just under the bar while `0.30 × 0.6653 = 0.1996/day` is **2.22×** it. The constant needed no
+rescuing once multiplied by the program. Stratum by κ (200/20/5/1): 0.0070/0.0592/0.1316/0.2213
+under the sweep versus **1.0000/0.9630/0.7826/0.5241** under the combination.
+
+**The heterogeneity effect inverts.** Spread helped under single-agent pricing (requirement above
+the mean, only an upper tail reaches) and hurts under combination pricing (requirement below the
+mean, only a lower tail misses). Report 056's framing is pricing-specific and reverses — a
+correction to a recorded conclusion.
+
+**Ledger effect: none.** L7 needs a stratum of exactly 1.0000, which holds only at the most
+homogeneous κ, and κ is unmeasured (PMID 38961691 gives associations, not a distribution). Neither
+decider was re-priced: changing `BACKBONE_SWEEP` would move a recorded status, which belongs in a
+reported finding. 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4) → NOT
+DURABLE.
+
+## Report 090 — the simulator's own defect: MOMP as a scalar (2026-12-18)
+
+`canine_onc.escape.momp_heterogeneity`. Reports 085–089 priced routes *through*
+`program_simulation`; this audits the simulator.
+
+**The defect.** `program_simulation` resolves five traits as an explicit 32-state product, then
+applies apoptotic competence as a single population-wide multiplier identical in every state. Its
+docstring flags trait-frequency independence as "the only place independence is assumed"; the
+retention scalar is flagged nowhere, because it does not look distributional. It is.
+
+**Why it bites.** Survival is `exp((g − k(m))·t)`, convex in `k`, so `E[exp(−kt)] ≥ exp(−E[k]t)`.
+For `antigen_negative` the net exponent **changes sign**: +0.056504/day at `m = 0.01`,
+−0.335303/day at 0.50, −0.727110/day at 0.99. Any deficient fraction implies a growing
+subpopulation the scalar never instantiates.
+
+**How large.** Over all 128 state × compartment × horizon corners at fixed mean 0.50: **9 corners
+flip from cured to progressing at a deficient fraction of 0.001** (variance 0.00024), 11 at 0.020,
+13 at 0.500; worst gap 66.43 → 69.12 logs, monotone as convexity requires. Structural, not a
+variance artefact. Worst flip: `antigen_negative+adherent` at 408 days, 1.921e-04 → **1.318e+21**
+cells, ten orders beyond the presenting burden.
+
+**Scope.** **No decider reads `momp_retention`** — `lymphoma_closure_program.py` has no reference
+to it, so nothing is un-closed and no status moves, a claim held by a test that greps the decider
+source. Invalidated instead is the optimism of combination figures in **twelve** analysis modules,
+reports 085–089 included: 0.6653/day, L7's 2.22×, L5's 0.0101/day are mean-field rates.
+
+**Same error class as 089's L7 inversion**, one level down — both evaluate a nonlinear function at
+a mean. The arc's methodological result: **the platform's optimism lives in its averages, not its
+parameters.**
+
+**Founder occupancy (secondary).** L5's triple state holds under one cell across most of the
+sweep, crossing at `mu_antigen = 7.8963e-07` only with chemo-resistance at the top of its bracket
+(2.4970e-06 and 1.4417e-06 at 0.01 and 0.03, both above the sweep ceiling). Not relief: quiescence
+is entered dynamically so the reachable pool is the double state at 3.2076 cells, and one cell
+regrows to 1e11 in **316.8 days**, inside the 408-day horizon. L5's verdict depends on
+`mu_antigen`, unmeasured in dogs.
+
+**Ledger effect: none.** 3 CLOSED (L1, L2, L9) / 6 PARTIAL (L3, L5, L6, L7, L8, L10) / 1 OPEN (L4)
+→ NOT DURABLE.
+
+## Report 091 — the re-pricing, and the one route it closes (2026-12-18)
+
+`canine_onc.escape.combination_repricing`. Reports 085 and 089 found that six of eight
+Monte-Carlo routes price their condition against one agent while the program prices nine, and
+both declined to move a status. This acts on it.
+
+**Ledger: 3 CLOSED / 6 PARTIAL / 1 OPEN → 4 CLOSED / 5 PARTIAL / 1 OPEN. Verdict unchanged:
+NOT DURABLE.**
+
+**The deciding number.** At the conservative (MOMP-deficient) end the nine-arm program delivers
+**0.273496/day** against verdinexor's 0.270000 — **+1.3%**, not the +146% the mean-field
+0.665303/day suggests, because **six of nine arms are MOMP-dependent**. Routes needing a larger
+rate are not rescued.
+
+**L3 CLOSED.** Its test allowed *one* agent 0.90 fractional NF-κB suppression. Two mechanistically
+distinct suppressors are priced — verdinexor (XPO1 → IκBα nuclear retention) and prednisolone
+(GR tethering to p65) — composing to 0.99 against the worst swept requirement of 0.9500 and
+*lowering* the per-agent requirement to 0.7764. Zero transitions over a 401-point grid
+(`sweep_resolution_audit`), so not a boundary artefact. The **allowance** changed, not the range.
+Contingent on prednisolone's GR transrepression (class-level mechanism, not a canine measurement)
+and on redundancy **ρ ≤ 0.4444**.
+
+**L5 re-priced, NOT promoted** — the load-bearing negative result. Two division-independent arms
+deliver 0.2400/day against 0.0284 (**8.46×**, closing above 11.8% of the priced rate), but promotion
+needed either `sweep_is_closure_test=False` — the declarative hole report 066 listed as *accepted,
+not closed*, and the guard raised on the attempt — or a delivered-effector bracket that does not
+exist. Open site rewritten, not closed.
+
+**L6/L7/L8 not rescued.** Required φ and `bar/k` fall only 0.3333 → 0.3291; L8 is short by 36.2×
+and needs 9.90/day. **L7 is worse than report 089 said**: 0.3291 sits *above* the assumed 0.30 mean,
+so 089's 2.22× was a mean-field artefact — corrected here.
+
+**L10 not promoted on model structure**, not requirement size: the co-inhibition term has no
+glutamine component, and report 067 specified and refused to populate the missing `q`.
+
+## Report 092 — the exhaustion accounting (2026-12-18)
+
+`canine_onc.escape.closure_exhaustion`. Promotes nothing; a computed negative result.
+**4 CLOSED / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+**Two levers, both spent.** *Rate*: 0.273496/day conservative against one agent's 0.270000, +1.3%,
+six of nine arms being MOMP-dependent. *Depth*: 1.0588 logs from half-body radiotherapy (PMID
+42525883) empties the dual-resistant pool (1.059 logs needed) and **nothing else** — L6's CNS seed
+needs 7.000, L7's subclone 9.000–10.000, L8's adherent compartment 10.477, i.e. 6.6×–9.9× more.
+
+**By blocker:** L4 coverage (oncolytic, the only full-coverage MOMP-independent arm, is 2.53×
+short); L8 both levers (36.2× on rate, 9.4 logs on depth); L5 a missing bracket, not biology
+(closes 8.46×); L6/L7 straddling ranges missing by <10% (83.10% of bracket; 9.7%); L10 report 067's
+missing `q`.
+
+**Why simulation does not finish it.** The criterion is every point of the range, not a majority of
+draws. A Monte Carlo over a straddling range returns a fraction — 83.10%, 73%, 90.3% — and more
+draws return it more precisely. Simulation computes the fraction; shrinking the range is a
+measurement. `n_routes_blocked_by_a_modelling_gap: 0`, held to the live ledger by test.
+
+**What each needs:** L4 an FSP1/GCH1/NQO1 inhibitor existing at all; L5 a delivered-effector
+bracket; L6 the delivered CNS penetration; L7 the *distribution* of retained sensitivity; L8 a
+22.08% protection-depth reduction; L10 a CB-839 dose-response growth rate in canine multicentric
+disease.
+
+## Report 093 — the unpriced-arm census (2026-12-18)
+
+`canine_onc.escape.unpriced_arm_census`. Report 092 said its two-lever conclusion covered only
+*priced* arms and did not test that. This does. **Ledger unchanged: 4 CLOSED / 5 PARTIAL / 1 OPEN
+→ NOT DURABLE.**
+
+**The ask is small:** one MOMP-independent, coverage-complete arm at ~**0.04/day** would move L4
+(gap 0.0390/day over the oncolytic's 0.0255) and L6/L7 (gap 0.0265/day to reach 0.300/day).
+
+**Six of nine MOMP-independent modalities fail coverage first** — ferroptosis, necroptosis,
+pyroptosis, complement/MAC lysis, T-cell cytotoxicity, mitotic catastrophe — and a coverage gap is
+rate-independent (087/088). Survivors: hyperthermia, oncolytic lysis, LMP/cathepsin.
+
+**Hyperthermia is a measured negative.** Randomised phase III (PMID 1573308): DFS 239 vs 189 d,
+p = 0.17 (0.10 adjusted), with significantly greater myocyte degeneration (p = 0.012); 42 dogs in
+PMID 10598945 show no difference. **Its point-estimate depth is 1.0582 logs against radiation's
+1.0588 — within 0.06%**, so the two are redundant, not additive; even additive, 2.1170 logs is
+8.360 short of the deepest state. A null ratio yields no derivable depth at all.
+
+**The second oncolytic (VSV-IFNβ-NIS, PMID 29158470) gave two transient PTCL remissions in nine
+dogs** — depth, not rate — and a preprint (PMID 42779884, n = 1, newer version PMID 43122754
+pending) suggests the effect is an anti-viral T-cell response, which would make it not
+coverage-complete. Held loosely, not priced.
+
+**LMP/cathepsin: zero canine lymphoma records.**
+
+**Verdict:** no unpriced arm is available to price now. The census explicitly does **not** claim
+none can exist.
+
+## Report 094 — L4 depth coordinate measured; it refutes
+
+Report 064 left L4 as two identifiable, unmeasured numbers, either of which closes it, and held
+that no further simulation could supply either. Correct about simulation; wrong that the depth had
+no canine value.
+
+**Ingested (new to this repository):** PMID 9839202 — Kiupel, Bostock & Bergmann, *J Comp Pathol*
+1998 — median survival of **untreated** dogs with malignant lymphoma, 38.5 d for mean AgNOR > 5.5
+(none beyond 85 d) and 154 d for mean AgNOR < 4.0.
+
+An untreated arm has zero kill, so `L = g·T/ln(10)` is an **equality**. Derived depth
+**1.5048 logs**, consistent with the **1.9543-log** ceiling derived independently from PMID
+34125606 — two canine datasets twenty-three years apart agreeing on the geometry. The low-grade
+stratum returns 6.0193 logs, exceeding the ceiling, correctly flagging that the 0.090/day bar is a
+high-grade figure and that stratum out of scope.
+
+**Refutation:** L4 closes only if `L ≤ 0.7058` logs. Derived depth is 2.1321× too deep, and `φ` is
+a share bounded by 1.0, so testing it there tests the whole axis: at `φ = 1.0` (report 060's
+established value) the eligible conjunction reaches 0.0611/day, 67.9% of the bar, short by
+0.0289/day. Report 059's ~6% closing share was carried by the unphysical small-`L` end of a
+uniformly sampled box.
+
+**Adversarial self-check, passed:** the same inversion prices prednisolone at 0.0207/day
+time-averaged against the arm table's 0.100/day — 4.83× over-priced. At the deciding MOMP-deficient
+corner the nine-arm program moves 0.273496 → 0.272703/day, so no CLOSED route is at risk.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL (L5, L6, L7, L8, L10) / 1 OPEN (L4) →
+NOT DURABLE.** L4's reason moves from "identifiable and unmeasured, twice" to "one coordinate
+refuting, one still live" (canine NK persistence half-life ≥ 5.6 h, report 062).
+
+Module: `canine_onc.escape.l4_depth_resolution`. Report: `reports/094_*.md`.
+
+## Report 095 — L7's efflux axis measured; five routes share one corner
+
+**Ingested (new to this repository):** PMID 29958524 — Vajdovich et al., *Acta Vet Hung* 2018 —
+33 dogs, Pgp IHC, CHOP ± L-asparaginase; OST 240 d (Pgp ≥ 35%) vs 428 d, RFP 95 d vs 232 d.
+
+Report 094's pinned depth converts any canine median survival into a derived kill, so L7's retained
+sensitivity stops being assumed. Measured at **0.9226** (OST, the endpoint the depth is defined
+against), **2.80× the 0.3291 requirement**, against an assumed 0.30 that sat *below* it. Exact Beta
+tail: P(a dog fails) 6.33e-01 → **3.38e-10**.
+
+**Not promoted.** A Beta on (0, 1) never has an empty failing region; invariant 7 makes durability a
+conjunction, never odds. The blocker is model form, not biology.
+
+**Mechanistic floor:** three arms are not P-glycoprotein cargo on molecular grounds (≈150 kDa IgG,
+protein/cell effector, replicating virus) and deliver **0.2655/day = 2.950× the bar**,
+MOMP-independently. The efflux axis is met with a 2.95× margin — consistent with L1 CLOSED.
+
+**The larger result:** with antigen loss the non-effluxable set collapses to the oncolytic alone at
+0.283× the bar, and at the antigen-negative + quiescent + adherent corner the full nine-arm program
+delivers **0.004339/day, 4.8% of the bar**. **L4, L5, L6, L7 and L8 all fail at that one corner.**
+The remaining gap is a single requirement: one MOMP-independent, antigen-independent,
+division-independent arm at ≥ 0.090/day would move all five.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN (L4) → NOT DURABLE.**
+
+Module: `canine_onc.escape.l7_efflux_resolution`. Report: `reports/095_*.md`.
+
+## Report 096 — Closing report 066's "unfixable" hole 2
+
+Report 066 found two routes to a false CLOSED and recorded the second as having "no code fix that
+preserves the method". Its premise — that the check must apply to every TRANSFERRED number — has a
+gap: a legitimate transfer can name the measurement it came from, an asserted one cannot, and the
+check need only bind where a transfer is load-bearing for a closure.
+
+`Provenance` gains `transferred_value`, `transferred_from` and `stipulated_inputs` (all defaulting,
+per report 040's pattern for `scope`); `RouteClosure` refuses a CLOSED verdict on a TRANSFERRED
+claim supplying neither. **Guard probes: 6 refused / 2 accepted → 7 refused / 1 accepted**, no
+regressions. The remaining route (declarative `sweep_is_closure_test`) is correct by design and
+left alone.
+
+**Audit of this platform's own ledger:** 250 route cells, 23 CLOSED, **exactly one on TRANSFERRED
+evidence — lymphoma L3**, promoted in report 091 this session. Its ≥0.90 fractional NF-κB
+suppression is measured in no species (PMID 33975179 corroborates the mechanism and
+knockdown-validates IκB-dependency in neuroblastoma; no fractional value). **Not demoted:** the
+granted 0.90 is *below* the 0.95 requirement, so it cannot have been reverse-engineered from it;
+closure came from composing two independent suppressors to 0.99. Its two granted magnitudes are now
+declared and counted.
+
+The guard also caught a second TRANSFERRED closure outside the registry — the **designed** ledger's
+L4 on PMID 36600663 (measured canine oncolytic activity in high-grade glioma, transferred to
+lymphoma). That is precisely the case report 066 feared the fix would forbid, and it passed by
+naming what was already true of it: `transferred_value=0.0255/day`. Every TRANSFERRED closure in the
+repository now either names its source measurement or declares the magnitude it grants.
+
+**Honest limit:** the guard makes a false closure *visible and countable*, not impossible.
+`meets_bar` is unchanged.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.transfer_provenance_guard`. Report: `reports/096_*.md`.
+
+## Report 097 — L10's "missing rate" was an under-reading
+
+**Citation corrected.** `l10_dependency_product` recorded PMID 40988645 as supplying
+"quantitatively nothing". Section 3.2 reports three canine IC50s: **CLC 0.25 µM, Ema > 10 µM,
+Nody-1 0.030 µM**.
+
+**L10 still PARTIAL**, for two sharper reasons. An IC50 is a concentration and `s` is a fraction, so
+the numbers do not supply `s` and the module refuses the conversion. And **Ema is refractory** —
+IC50 above the highest tested concentration, no significant cycle or apoptosis change at 1 µM, with
+the authors calling it resistance. A conjunction is decided at its worst corner, and that corner is
+now **measured** rather than absent: a stronger OPEN than a missing number.
+
+**Transfer gap recorded, not made:** large-cell *alimentary* (T-cell-like, EATL analogue) lines vs
+this ledger's multicentric *B-cell* disease — crossing both anatomical form and lineage.
+
+**Metabolomics corroborates report 067's self-criticism:** glutamine accumulates and TCA
+intermediates deplete, so glutamine feeds the TCA cycle independently and needs its own term.
+2-oxoglutarate unchanged while downstream intermediates fall is anaplerosis at that node — support
+for the compensatory term `s` represents.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.l10_cb839_canine_potency`. Report: `reports/097_*.md`.
+
+## Report 098 — the arm the census could not see
+
+**Report 093's completeness claim is refuted.** It swept nine MOMP-independent *death* modalities
+and concluded "no unpriced arm class supplies the ~0.04/day ... that L4, L6 and L7 need".
+Phagocytosis **removes** the target rather than killing it, so it has no row in a taxonomy of
+death modalities and was never enumerated. Report 007 had already inventoried CD47/SIRPα as an
+*escape*; the escape list and the arm list were never cross-walked.
+
+**The arm is canine-measured in this ledger's disease.** PMID 27856424: engineered SIRPα variants
+against canine CD47; canine macrophages from three dogs phagocytose canine CLBL-1 B-cell lymphoma
+under blockade; **as a single agent, with no opsonising antibody**, CV1-hIgG4 left 50% of animals
+with no evidence of disease at 200 days while every control died. Inverting the eradication gives
+a net rate ≥ **0.329/day (3.66× the bar)** even at the most conservative seeding fraction — and the
+control cohort's 21-day time-to-morbidity places a kinetic **floor** on that fraction, so the rate
+cannot simply be talked down.
+
+**The NSG host is the control, not the flaw, for this claim:** with no T cells the measured effect
+cannot be the T-cell pathway that runs granzyme B through BID to MOMP. That is the mirror of the
+census's own downgrade of the second oncolytic.
+
+**The niche is measured and cuts both ways** (PMID 34438760, 25 dogs, canine nodal lymphoma,
+Poisson log-link contrasts): macrophages in all cases and densest in high-grade B-cell disease
+(1.490× low grade, 1.448× T-cell) — so the effector is resident where it must act, and CAM-DR,
+which `adherent_retention` encodes, is a resistance of apoptosis this arm does not use. **But** the
+high-grade excess is M2 (CD204⁺ 1.545×, CD163⁺ 1.745×) and M1 runs the other way (iNOS⁺ 1.467× in
+low grade), CD204 vs iNOS Spearman −0.449.
+
+**Blocker replaced, not removed.** From "no such arm is available to price" to one number in one
+named assay: *the fraction of an M2-polarised canine macrophage's phagocytic capacity that CD47
+blockade restores against canine B-cell lymphoma.* Bounded in [0,1], load-bearing, measured in no
+species for this pairing, so invariant 7 keeps the route open.
+
+**New model-form gap:** the program model has only additive kills with multiplicative retentions,
+so an effector-modifying agent (liposomal MP-LPS reverses M2→M1 in vitro; phase 1 tolerance in
+**healthy** dogs to 10 µg/kg) is named but cannot be priced.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.cd47_phagocytic_arm`. Report: `reports/098_*.md`.
+
+## Report 099 — the blocker was mis-specified; the gap is now a count
+
+**Report 098's remaining quantity is retired.** It asked what fraction of an M2-polarised canine
+macrophage's phagocytic capacity CD47 blockade restores — presupposing a suppressed capacity. Its
+own source (PMID 34438760) identifies M2 by **scavenger receptors** (CD204 = SR-A, CD163 = Hb-Hp
+receptor), attributes M2 polarisation **to** phagocytosis of apoptotic bodies, and reports
+**tingible body macrophages in large amounts** in the deciding high-grade stratum. Engulfment of
+this target in this compartment is histologically observed. The M2/outcome association is real —
+it is about anti-tumour immunity (no IL-12, no antigen presentation), not about engulfment.
+
+**What replaces it:** `k = ρ·λ·ε` — effector:target ratio × engulfment events per macrophage per
+day × engulfment efficiency. Inverting report 098's in-vivo rate against a *generous* 10% ceiling
+on the murine effector fraction floors `λ·ε` at **3.289/day**, which puts the canine requirement at
+**2.736 macrophages per hundred tumour cells** at the rate floor, and **0.378–2.736 across the
+entire admissible region** (median 1.346, zero unreachable draws).
+
+**The compartment argument is structural:** NSG carries `Il2rg`-null, and PMID 34261794 reports
+the same human lesion leaves lymphoid structure in thymus, spleen and appendix but "in neither
+lymph nodes nor Peyer patches". Canine multicentric lymphoma is a disease *of lymph nodes*. The
+rate was measured without the compartment it must apply in — a direction, not a magnitude (the
+mouse keeps splenic red pulp).
+
+**Still OPEN, with a precise blocker.** The deciding count *has been performed* — PMID 34438760
+counted immunolabelled cells in 10 HPF per slide in 25 dogs — but the absolute medians appear only
+in figures; the published numbers are Poisson log-link contrasts, i.e. ratios without densities.
+**"Measured, reported graphically, not extractable here"** is neither "no measured data" nor a
+closure. A tumour-cell denominator on the published counts, or the existing canine phagocytosis
+assay read as events per macrophage, would settle it.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.l8_effector_density_model`. Report: `reports/099_*.md`.
+
+## Report 100 — the effector count cancels
+
+**Report 099's blocker is removed by an identity, not by a measurement.** `ρ·λ` is engulfment
+events per tumour cell per day; at steady state that is the tumour's cell loss rate, so
+`ρ·λ = b − g` and the macrophage count cancels. Accounting on the tumour, not a model of the
+effector — its one premise (macrophages clear the loss) is what tingible body macrophages are.
+
+**Inputs, both canine:** `g = 0.090/day` (report 094 from PMID 9839202) and a growth fraction of
+**84%** — PMID 33816589's Ki-67 *"recalculated excluding macrophages"*, up from 32.8%. The size of
+that correction is itself a measure of how much of the counted field is effector and debris.
+
+**Capacity = 0.330–1.170/day = 3.67×–13.0× the bar** across a swept 16–48 h cycle time.
+
+**Cross-check from the same 13 dogs:** the measured apoptotic index (23.5–68.5%) divided by the
+mass-balance flux gives an apoptotic-material persistence of 4.8–50 h, centred near half a day —
+digestion inside a macrophage, not the few-hour lifetime of a free apoptotic cell. Two independent
+canine measurements agree on the starry-sky picture.
+
+**What is left:** `ε ≥ 0.077–0.273` — how engulfable CD47 blockade makes a *viable* lymphoma cell
+relative to an apoptotic one. Not opaque: an apoptotic cell carries two signals (phosphatidylserine
+exposure, CD47 loss) and blockade reproduces exactly the second. PMID 27856424's monotherapy
+eradication puts `ε > 0`; nothing measures the magnitude.
+
+**Scope declared, not widened:** the growth fraction is from Burkitt-like lymphoma, ~2% of nodal
+canine lymphoma, and the source proposes the high apoptotic index as a feature *differentiating*
+B-LL from DLBCL. Graded TRANSFERRED, `scope_fraction=0.02`. A macrophage-excluded Ki-67 in canine
+DLBCL — a recalculation, not a new experiment — would lift it.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.l8_clearance_mass_balance`. Report: `reports/100_*.md`.
+
+## Report 101 — the remaining ratio was in the other arm
+
+**The clean step needs no effector quantity.** PMID 27856424 ran two arms from one 100,000-cell
+injection: untreated to morbidity in ~21 days, treated to extinction within the 14 treated days.
+The added clearance is the difference of the two net rates, `g + r` = **1.0305–1.3046/day** across
+the whole admissible region (spread 26.6% of the floor; the terms trade off against the unknown
+seeding fraction). The floor alone is **11.4× the bar**.
+
+**A ratio transfers where a rate does not.** `response_ratio = (g + r)/(b − g)` normalises out
+effector abundance, throughput and compartment. Floor over the region **1.3465**; times the dog's
+slowest admissible spontaneous clearance (0.330/day) = **0.4443/day = 4.94× the bar**. The upper
+tail (to 39.5) comes from a vanishing denominator and is discarded, per the same
+unphysical-endpoint discipline reports 094 and 098 applied.
+
+**Report 100 corrected:** `b − g` is the clearance *performed*, not the capacity. Its conclusions
+stand; the distinction matters because a ratio above 1.0 means blockade recruits spare capacity.
+
+**At report 095's five-route corner:** 0.004339/day without the arm → **0.3598/day = 4.00× the
+bar** at this repository's own immune-effector stroma retention of 0.80 (the value both the
+anti-CD20 mAb and the tandem effector already carry). Clears at every retention down to 0.20;
+**threshold 0.1928**. No double-count: the *added* clearance is added, because the dog's
+spontaneous clearance is already inside the net growth rate that defines the bar.
+
+**Still OPEN.** One load-bearing ASSUMED claim remains: the stroma retention of a phagocytic arm.
+The corner fails only if a resident macrophage loses more than 80.7% of its engulfment to the
+niche it lives in. The mechanistic case against that is an argument, not a measurement, so the
+term stays swept and **no route status is changed**.
+
+**Ledger unchanged: 4 CLOSED (L1, L2, L3, L9) / 5 PARTIAL / 1 OPEN → NOT DURABLE.**
+
+Module: `canine_onc.escape.cd47_response_ratio`. Report: `reports/101_*.md`.
+
+## Report 102 — lymphoma L4: OPEN -> CLOSED (first route promotion since report 091)
+
+**Ledger: 5 CLOSED (L1, L2, L3, L4, L9) / 5 PARTIAL (L5, L6, L7, L8, L10) / 0 OPEN.
+Verdict: NOT DURABLE (unchanged).**
+
+L4 closes on macrophage phagocytosis under high-affinity SIRPalpha blockade of canine CD47
+(PMID 27856424), the arm derived in report 098 and narrowed by reports 099-101. It is the first
+candidate to pass BOTH of L4's filters:
+
+- **p53-independence, passed vacuously.** The target is engulfed and digested; it never
+  permeabilises its own mitochondria, so there is no pore for an anti-apoptotic buffer to hold
+  shut. The NSG host has no T cells, so the single-agent effect cannot be the
+  granzyme-B -> caspase-3 route the HSPPC arm uses.
+- **antigen-independence, passed with the escape operator's sign reversed.** CD47 is the
+  protective ligand the arm blocks, not a targeting ligand; a CD47-null cell is more
+  phagocytosed. The load-bearing experiment gave no opsonising antibody.
+
+Quantities: nine priced arms reach 0.0335/day at L4's corner (37.2% of bar); requirement with
+MARGIN_GUARD is 0.0655/day; admissible rate 0.3289-1.5754/day across two independent
+derivations; margin at the floor 5.02x; sweep ROBUSTLY_CLOSED at 2002/2002 with zero transitions
+over 401 grid points.
+
+Recorded against the closure: the grade is TRANSFERRED; PubMed holds one canine CD47 record and
+it is this arm's source; the closure imports a compensating-anti-phagocytic-ligand escape routed
+to L9 and L7. Report 101's stroma-retention claim stays ASSUMED and load-bearing for L8.
+
+Guard bookkeeping: L4 is the first CLOSED cell decided against bar*(1+MARGIN_GUARD), so
+`guard_consistency_audit` now splits closed cells into `closed_routes_decided_with_the_guard`
+and `..._without_the_guard`. `closure_guard_audit`'s contradiction probe now selects its route
+by sweep verdict rather than by the literal tag "L4", so a legitimate closure can no longer be
+misreported as a guard regression.
+
+**Scope of the promotion, so the two lymphoma objects are not confused.** This moves L4 in
+`lymphoma_closure_program`, the PRICED PROGRAM whose conjunction answers the durability
+question. It does NOT move L4 in `lymphoma_escapes`' per-regimen ledgers (`chop_ledger`,
+`candidate_ledger`, `rabacfosadine_ledger`), because those describe actual regimens and none of
+them carries a CD47 arm; the cross-disease census of 250 route cells is therefore unchanged at
+23 CLOSED. Adding the arm to a regimen ledger would be a claim about that regimen, which no
+source supports.
+
+## Report 103 — lymphoma L8: PARTIAL -> CLOSED
+
+**Ledger: 6 CLOSED (L1, L2, L3, L4, L8, L9) / 4 PARTIAL (L5, L6, L7, L10) / 0 OPEN.
+Verdict: NOT DURABLE (unchanged).**
+
+L8 closes on the compartment-resolved condition report 069 itself named: the SHIELDED stratum
+must clear bar*(1+G) = 0.099/day on its own, a condition in which the adherent fraction does not
+appear. Two facts from PMID 27856424's methods section do the work.
+
+1. **The priced experiment was a DISSEMINATED model** -- 100,000 cells intravenously, which the
+   source states engrafted and disseminated throughout the body, contrasted by the authors with
+   the subcutaneous model used for the anti-CD20 combination. The rate was therefore measured
+   against cells already in tissue, and discounting it again for being in a niche double-counts.
+2. **A second arm began at day 6**, once bioluminescence had CONFIRMED dissemination, and
+   significantly reduced burden. Its survival null -- which report 098 logged as a measured
+   negative -- is quantified here and has no power at the deciding effect size: at the required
+   retention and the rate floor, a 7-day course moves survival by 0.8-1.8 days on a 21-day
+   control course (4-9%) in cohorts of 7-10. It constrains only the top corner (34-74%).
+
+CAM-DR cannot discount the arm in any case: it raises the APOPTOTIC threshold (beta1-integrin to
+PI3K/AKT, BCL-2/BCL-XL, p27) and engulfment runs no apoptotic programme in the target -- report
+102's L4 argument applied unchanged, one mechanism answering both routes.
+
+Quantities: priced drug arms reach 0.0027/day in the shielded stratum, short by 36.7x (report
+069's figure, unchanged); with the phagocytic arm 0.3316/day = 3.35x the guarded requirement;
+sweep ROBUSTLY_CLOSED at 2002/2002 with zero transitions over 401 grid points; retention
+threshold if the double-count argument is rejected, 0.2928.
+
+Recorded against the closure: TRANSFERRED grade (murine disseminated niche, not a canine node);
+the day-6 effect size is in Fig. 4F and not extractable; report 100's canine in-node flux is a
+SCALE CHECK only, because spontaneous clearance is mostly of already-dead cells while blockade
+engulfs viable ones; the adherent fraction of canine nodal lymphoma is still unmeasured.
+
+The averaged-model sweep is retired, not kept alongside the deciding one, so exactly one sweep
+decides each route; its pivot arithmetic is preserved in the cell's requirement text.
+
+## Report 104 — nine routes were about the cell, one was about the map
+
+Reading all ten lymphoma routes by what each escape ACTS ON shows the taxonomy was never ten
+independent requirements. Nine are statements about the tumour cell's phenotype — efflux, antigen,
+a signalling node, the mitochondrial pore, the cell cycle, retained backbone sensitivity, the
+apoptotic threshold, effector availability, a metabolic dependency. **One is a statement about
+where the cell is: L6's blood-brain barrier.** An arm orthogonal to phenotype closes the nine and
+leaves the geographic route standing.
+
+L5, L7 and L10 move PARTIAL -> CLOSED against the phagocytic arm of reports 098-103. L6 does not
+move and is not claimed to: the arm carries `cns_access = 0.002`, and a sanctuary route is not
+answered by an agent that cannot enter the sanctuary. **The priced program now reads 9 CLOSED /
+1 PARTIAL / 0 OPEN -> NOT DURABLE.**
+
+- **L5** — engulfment has no cell-cycle gate; extinction of a two-state population requires the
+  SLOWER stratum to have been cleared, so the derived rate is already persister-inclusive and
+  discounting it again double-counts (report 103's error class); tingible-body macrophages engulf
+  APOPTOTIC, hence non-cycling, canine lymphocytes in node (PMID 34438760). Decided against the
+  GUARDED requirement 0.031214/day, paying one of report 070's two recorded corrections. Margin
+  11.59x.
+- **L7** — the arm is not the backbone, and the load-bearing experiment contained no backbone at
+  all (CV1-hIgG4 monotherapy, no chemotherapy, no opsonin), so retained backbone sensitivity
+  cannot be load-bearing for it. **Report 095 wrote the specification into this cell's own notes
+  before the arm was priced**: "one MOMP-independent, antigen-independent, division-independent
+  arm at >= 0.090/day". Margin 3.32x against the guarded bar.
+- **L10** — the arm imposes no metabolic dependency, so rerouting does not reduce it; it covers
+  the whole worst-case retained growth with 27.2% of its rate. Margin 3.68x. Report 067's missing
+  glutamine term and the measured L-asparaginase + rabacfosadine negative (PMID 32064697) both
+  SURVIVE the closure; the route stopped depending on the model rather than the model being fixed.
+
+Method: unlike reports 102 and 103, the deciding sweep here is the ROUTE's own parameter with the
+arm pinned at its rate FLOOR, which is the stricter test. L4 and L8 decide at a pinned corner and
+had no route parameter left to sweep, which is why they swept the arm instead. Each superseded
+sweep is retired, not demoted: `n_swept_parameters` stays at 8 and only `_decide_l6` still shows
+a transition on a 401-point grid.
+
+Recorded against the result: nine of ten cells now share one point of failure and the conjunction
+cannot express that; one falsifier (CD47 IHC on an archived canine nodal series) moves all nine;
+each closed route's own parameter is now inert, so the sweeps no longer show that it is unmeasured;
+and report 102's imported compensating-ligand escape loses the PARTIAL cell it was routed to, which
+`l4_phagocytic_closure.IMPORTED_ESCAPE` states as a weakening rather than absorbing.
+
+## Report 105 — the last route had a case report where a population exists
+
+After report 104 the conjunction fails on ONE route, so L6's evidence determines the verdict's
+quality. Three things change and the status does not.
+
+1. **A canine population replaces reliance on two dogs.** 18 dogs, seven institutions, 2001-2015,
+   median survival 171 d (range 1-1942), 15 of 18 treated beyond prednisone (PMID 30022475).
+   Inverted on report 094's pinned depth: 0.069737/day, 77.5% of the bar, deficit 0.020263/day.
+   The cohort's longest survival inverts to 98.0% -- **which is arithmetic, not a near miss**,
+   because `k = bar - ln(10)*depth/median` is below the bar for every finite median. The cohort is
+   better evidence about the compartment and worse evidence for closure, at once. L6's open
+   requirement sharpens to a QUANTITY and a SHAPE: 0.0203/day more compartment kill (0.0293/day
+   guarded), shown with a CENSORED distribution rather than a median.
+2. **Report 068's bench number is bounded from one side.** ACNU decomposes SPONTANEOUSLY at pH 7.4
+   by intramolecular cyclisation, the mechanism the symmetric k_dec rests on, with no rate reported
+   (PMID 3863922). A half-life exists in human CSF under perfusion, 12-66 min (PMID 9754986), and
+   is usable in one direction only: a disappearance half-life bounds chemical decomposition from
+   BELOW. `t_half >= 12 min` does not reach the 20.794-minute threshold. phi narrows from
+   (0.19384, 0.99426) to (0.22393, 0.98961) and still straddles the required 0.33333. The route
+   stays PARAMETER_SENSITIVE for a MEASURED reason rather than an unmeasured one.
+3. **The program's one wiring defect is paid.** `_decide_l6` now consumes the derived bracket
+   instead of a hardcoded point; the superseded systemic-kill sweep is retired. The status does
+   not change (1479/2002), which is what report 068 predicted -- the point was unrepresentative,
+   not wrong. What it concealed is now visible: at the bracket's pessimistic end L6's pivot is
+   0.4019/day against a backbone sweep topping out at 0.270/day, so that corner is OUTSIDE the
+   sweep, where the retired point put the pivot at 0.225/day. The test asserting the import's
+   absence is replaced by one asserting its presence, and the audit now reads the verdict module's
+   source rather than hardcoding the answer. Report 068's SECOND L6 finding -- that the derivation
+   cannot price prednisolone -- is not paid and survives the fix.
+
+Consequences elsewhere: L6 is now the only route pivoting on the backbone (L7 and L8 closed against
+an arm that is not the backbone), and the binding threshold ROSE from 0.300/day to 0.401916/day,
+landing within 0.04% of the eradication requirement -- recorded as a coincidence from unrelated
+chains, not as an ordering.
+
+Why it is still not closed: not because the deficit is large, but because no barrier-independent
+arm here has a canine rate. Radiotherapy is the strongest candidate precisely because its
+penetration is not a parameter; the cohort's authors decline to attribute outcome to modality, so
+it stays unpriced.
+
+### Report 106 — a second canine arm, priced from a controlled comparison
+
+**No route status changed.** Lymphoma remains **9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT
+DURABLE.**
+
+`canine_onc.escape.radiotherapy_arm` prices low-dose-rate sequential half-body radiotherapy
+(6 Gy) against report 104's recorded requirement for "a second antigen-independent,
+MOMP-independent arm with a canine rate". Sources, both canine and both controlled: PMID 42525883
+(75 treated vs 115 controls; median PFS 532 vs 296 d, median OS 752 vs 457 d, both P < .0001) and
+PMID 37700548 (9 vs 9 blind-matched; **medians not reached** at 730 d vs 261/286 d; HR 0.218 and
+0.173).
+
+| Quantity | Value |
+|---|---|
+| Increment bracket | 0.0030–0.0085/day (3.3–9.5% of bar) |
+| Course depth added | 0.97–2.70 logs |
+| α_eff (inverted, effective) | 0.233–0.649/Gy |
+| `sweep_effective_alpha()` | **ROBUSTLY_OPEN, 0/2002** |
+| Routes promoted / demoted | none / none |
+
+Orthogonality: **efflux and antigen YES by physics; the mitochondrial pore NO** (LDR lymphocyte
+selectivity attributed to apoptotic induction). So report 104's nine-cell correlation is reduced
+on two axes and unmoved on the one that matters most — L4 and L8 still share one mechanism.
+Recorded in `orthogonal_arm_closure.the_single_point_of_failure()` as
+`partially_decorrelated_in_report_106`, which does not retract the original requirement.
+
+**Cannot bear on L6**: PMID 42525883 excluded dogs with central nervous involvement by design, and
+neither paper states the cranial field border. The ceiling is marrow and is measured; no
+marrow-sparing variant is priced.
+
+### Report 107 — delivery into the compartment, and why it does not close L6
+
+**No route status changed.** Lymphoma remains **9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.**
+`n_swept_parameters` stays at 8; no deciding sweep was added.
+
+`canine_onc.escape.l6_intrathecal_arm` prices intrathecal cytarabine + methotrexate from PMID
+37732143 and the six-case series it reviews — seven canine dogs in all.
+
+| Quantity | Value |
+|---|---|
+| Compartment kill | 0.594–2.970/day (**6.6×–33× bar**), the largest rate in this program |
+| Measured compartment burden | 1,900/µL vs 0–5/µL reference = 2.580 logs |
+| Per-dose depth (derived from a 25-day relapse) | 0.977 logs = 64.9% of the pinned depth |
+| Doses for a 10⁶-cell compartment | 6.14 (the record reports a six-dose schedule) |
+| Dogs refused by the depth guard | **5 of 7** (courses shorter than 38.5 d) |
+| `sweep_backbone_rate()` (deciding, over the SYSTEMIC rate) | **PARAMETER_SENSITIVE, 1325/2002 (66.2%)** |
+| Threshold systemic rate k_sys\* | **0.1046–0.1438/day = 1.16×–1.60× bar** |
+| Routes promoted / demoted | none / none |
+
+**The finding.** Adding an ongoing systemic→CNS exchange term makes the two-compartment system
+**triangular**, with eigenvalues exactly `g − k_cns` and `g − k_sys`. While σ > 0 the compartment
+cannot decline faster than its source; a large compartment kill buys a lower quasi-steady floor
+`C* = σ·S/(k_cns − k_sys)`, not a faster decline. Emptying the compartment needs
+`S < (k_cns − g)/σ` — 2.54–9.30 logs of systemic depth, 650–2,379 days at the guarded bar, against
+a systemic reservoir lifetime of 2,814 days. No module modelled this before:
+`program_simulation.simulate_program` partitions the CNS **once at t=0**. Same mathematics as
+`l8_shielded_compartment` found across a phenotype boundary, now across a compartment boundary.
+
+**So the binding quantity is the systemic rate.** Solving the integrated system for the rate at
+which the compartment first reaches one cell gives k_sys\* = **0.1046–0.1438/day (1.16×–1.60× the
+bar)**. Four decades of the unmeasured seeding rate move that by under a third; the whole measured
+range of the compartment arm's own rate moves it by under 5%. **Neither arm's rate is binding and
+neither is the unmeasured parameter.** Every threshold exceeds the guarded bar (0.0990/day), so the
+margin guard alone does not close L6; every threshold sits below the backbone sweep top (0.270/day),
+so most of the program's documented range does.
+
+**Corrected in place.** This module's first version pinned the systemic rate at the guarded bar, got
+a 2,814-day reservoir lifetime, and reported ROBUSTLY_OPEN. Both were artifacts — an unrepresentative
+pin, and a quasi-steady floor evaluated at the initial burden used as a closure test. Withdrawn; the
+triangular-system argument stands and is what makes the systemic rate binding.
+
+**Consequences.** Report 105's L6 requirement (additional compartment kill) is **withdrawn as
+mis-specified**. The corrected requirement is a systemic rate above k_sys\*. And **L6 is not an
+independent route**: its closure is conditioned on the systemic program's
+depth, which the ten-cell ledger cannot express — the same class of defect report 104 recorded for
+correlated cells, in a different place. Both are carried in `_decide_l6`'s own notes.
+
+### Report 108 — L6's requirement reduced to 11% on one named arm
+
+**No route status changed.** Lymphoma remains **9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.**
+
+**The reconciliation report 107 left open is settled, and was never a disagreement.**
+`BACKBONE_KILL_SWEEP`'s top (0.270/day) is verdinexor **alone**, the best single agent; the same
+table's seven arms sum to 0.635/day (momp_retention 0.50) and 1.030/day (1.00). Report 084 named it;
+the docstring was never corrected, and now is. Neither figure had to be adopted: L6's systemic
+threshold sits below several individual arms, so the contested sum is not load-bearing.
+
+**Clearing the reservoir is only half of L6.** The compartment must also be held above the bar while
+the reservoir empties. Evaluating each arm on both halves at once (`k_sys = k`, `k_cns = φ·k`):
+
+| Arm | k_sys | φ | k_cns | holds? | closes? |
+|---|---|---|---|---|---|
+| tandem CD19/CD20 effector | 0.1410 | 1.000 | 0.1410 | **yes** | no (nadir 554) |
+| nitrosourea | 0.1500 | 0.600 | 0.0900 | no (**= bar**) | no |
+| verdinexor | 0.2700 | 0.050 | 0.0135 | no | no |
+| rabacfosadine / L-asn+CB-839 / prednisolone / anti-CD20 | ≤0.150 | ≤0.40 | ≤0.040 | no | no |
+
+**Zero of seven.** The high-access arms are the low-rate arms. L6's requirement is therefore **one
+arm at k_cns ≥ ~0.147/day and k_sys ≥ 0.157/day** — the tandem effector at **1.11× its priced rate,
+an 11% increase**. Not a rounding error: the nadir is 554 cells against a one-cell criterion, 2.74
+logs short, and report 086's unjustified `momp_dependent=False` flag sits on exactly this arm.
+
+**The two deliverable alternatives, each with a measured objection.** By procedure: 13–35 doses with
+verdinexor, 37–103 with a nitrosourea, i.e. **0.11–0.92 expected complications** at the measured
+1-in-112 rate with one herniation death on record. By summation: `l6_combination_pivot`'s 0.3333/day
+would hold the compartment, but PMID 32064697 measured **antagonism** (MPFS 63 d vs 108 d) in this
+program's own backbone pairing.
+
+Also fixed: a degenerate case in report 107's `cns_nadir_cells` (`k_cns − k_sys` vanishes at access
+1.0, the very arm this report turns on), resolved by taking the limit.
+
+## Report 109 — L6's closure rests on one steroid, and that steroid is a P-gp substrate
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_glucocorticoid_access` — prices prednisolone's fractional CNS access, the
+quantity L6's named closing mechanism turns on, from a measured P-glycoprotein efflux ratio.
+
+### What moved
+
+| Before report 109 | After report 109 |
+|---|---|
+| L6 blocked on an **unpriceable** parameter (report 068 finding 4) | L6 blocked on **one number with a measured bracket** and a named adverse mechanism |
+| prednisolone CNS access = **0.400, ASSUMED**, no derivation | **0.2222–0.3333, TRANSFERRED** from a measured efflux ratio of 4.5 (PMID 22464980) |
+| report 108: nearest arm **11.2–13.5% short** | **0.3–4.6% short** inside the declared seeding range; 108's σ default was 100× its own sweep top |
+| `BACKBONE_KILL_SWEEP` defined 3× (report 108) | `LYMPHOMA_BAR_PER_DAY` defined **13×**; count pinned by test |
+
+### The decision
+
+- `sweep_measured_access` — the access bracket itself, static: **ROBUSTLY_CLOSED, 2002/2002** at
+  the mechanism's shorter censored canine horizon (1218 d, PMID 37756055). The route is not
+  blocked on whether the steroid reaches the compartment.
+- `sweep_induction_factor` — **the deciding sweep.** P-gp induction as a divisor on access over
+  [1.0, 2.0]: **PARAMETER_SENSITIVE, 1146/2002 (57.2%)**. Tolerance is 1.488 at the raw efflux
+  edge and 2.233 at the P-gp-attributable edge; the measured class range 1.6–2.0 straddles it.
+
+### Inventory of evidence used
+
+| PMID | DOI | What it supplies | Species / system |
+|---|---|---|---|
+| 22464980 | [10.1016/j.taap.2012.03.008](https://doi.org/10.1016/j.taap.2012.03.008) | prednisolone efflux ratio 4.5, congener table, non-P-gp floor ≤1.5, induction 1.6–2.0× | human, Caco-2 |
+| 19101657 | [10.1016/j.intimp.2008.11.007](https://doi.org/10.1016/j.intimp.2008.11.007) | P-gp function rising with cumulative prednisolone dose (r = 0.55 CD3⁺, 0.48 CD4⁺) | human, T lymphocytes |
+| 10537053 | — | acute dexamethasone activation of P-gp at brain endothelium, PKC-dependent, no expression change | rat, GPNT line |
+| 15359572 | [10.1023/b:pham.0000036911.49191.da](https://doi.org/10.1023/b:pham.0000036911.49191.da) | quantitative BBB P-gp kinetics (vinblastine Km 16 µM, Jmax ≈ 8 pmol/s/g) | mouse, in-situ perfusion |
+| 37756055 | — | the two censored canine observations of the L6 mechanism (1218 d, 2583 d) | **canine** |
+| 32064697 | — | the canine combination antagonism that rules out in-compartment summation | **canine** |
+
+All sourced via PubMed.
+
+### Explicitly refused
+
+- Banking the 2583-day result, at which the worst corner of the joint bracket closes. A
+  conjunction is evaluated against its weakest support; picking the longer of two observations
+  because it yields the wanted verdict is refusal-grade.
+- Reading `ARM_TABLE`'s 0.400 as the access. It lies outside the measured bracket, and a test
+  (`test_report_109_does_not_fit_the_parameter_to_the_verdict`) pins that neither sweep touches it.
+
+### Coupling recorded, not resolved
+
+L6's binding parameter is set by P-glycoprotein — **L1's mechanism** — and canine ABCB1 carries a
+null allele (ABCB1-1Δ), so the parameter is genotype-dependent. Third coupling the ten-cell
+ledger cannot express, after L4/L8 (report 104) and L5/L9 (report 100).
+
+### Still owed
+
+- A canine prednisolone CSF:plasma ratio, before and after a course, stratified by ABCB1 genotype.
+  One number; collapses the deciding sweep.
+- Report 068 finding 4 against `l6_pivot_bracket` — routed around, not discharged.
+- Consolidation of the thirteen definitions of `LYMPHOMA_BAR_PER_DAY`.
+
+## Report 110 — The rate closes, the schedule does not
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_steroid_substitution` — substitutes L6's steroid for the congener the same
+assay measures as least effluxed, and prices the schedule the resulting rate must be held for.
+
+### What moved
+
+| Before report 110 | After report 110 |
+|---|---|
+| deciding sweep (P-gp induction) **PARAMETER_SENSITIVE 1146/2002** | **ROBUSTLY_CLOSED 2002/2002** on the substituted agent |
+| induction tolerance **1.488** vs measured ceiling 2.0 | **3.190**, clear of it |
+| steroid access **0.2222–0.3333** | **0.4762–0.7143** (non-overlapping) |
+| blocker: the priced parameter's drift | blocker: **one arm's canine persistence** |
+
+### Congener selection, on the measurement
+
+| Congener | ER | Status |
+|---|---|---|
+| hydrocortisone / aldosterone | ≤1.5 | at the non-P-gp floor; no priced lymphoid kill |
+| prednisone | 1.8 | prodrug — the brain sees prednisolone's 4.5 |
+| **dexamethasone** | **2.1** | **chosen: lowest of the high-potency systemic congeners** |
+| fluticasone / beclomethasone | 2.3 / 3.3 | inhaled; no systemic indication |
+| prednisolone | 4.5 | the route's current agent |
+| methylprednisolone | 5.1 | worse; 6α-methyl is the P-gp determinant (PMID 9452971) |
+
+### The schedule table
+
+| Mechanism | k_cns | days to <1 cell |
+|---|---|---|
+| nitrosourea + prednisolone, worst / best | 0.1011 / 0.1233 | 1635 / 550 |
+| nitrosourea + dexamethasone, worst / best | 0.1138 / 0.1614 | 766 / 261 |
+| + tandem CD19/CD20 effector, worst / best | 0.2548 / 0.3024 | **111 / 88** |
+
+Reservoir clearance at `k_sys = 0.250/day` is 158 days, so the compartment — not the reservoir —
+sets the schedule.
+
+### Inventory of new evidence
+
+| PMID | DOI | What it supplies | Species / system |
+|---|---|---|---|
+| 9452971 | [10.1021/js970163u](https://doi.org/10.1021/js970163u) | 6α-methyl as the P-gp substrate determinant; the apparent disagreement reconciled in this module | rat, intestine in situ |
+| 3343186 | — | measured canine chronic dexamethasone exposure: adrenal suppression from week 2, hepatic change at 8–16 weeks, topical ophthalmic | **canine** |
+
+Sourced via PubMed. Reused from earlier reports: 22464980, 10537053, 37756055, 42480604, 41376156.
+
+### Explicitly refused
+
+- Reading PMID 3343186's 112 days as a systemic tolerance ceiling. A topical study that reported
+  all dogs healthy bounds no systemic schedule numerically.
+- Banking the three-arm 111-day schedule against the 112-day window. A one-day margin on an
+  unmeasured canine seeding rate is a coincidence, not a closure.
+- Reading PMID 9452971 as evidence that P-gp is irrelevant to prednisolone's brain access. That
+  reading would void report 109's bracket and favour closure; it imports an intestinal result into
+  a tissue whose competing passive term differs.
+
+### Still owed
+
+- A canine in-vivo persistence and B-cell-depletion readout for the tandem CD19/CD20 construct.
+  This is now the binding blocker on L6.
+- A canine dexamethasone CSF:plasma ratio.
+- A measured canine glucocorticoid equipotency ratio (stipulated here, swept sixteen-fold).
+
+### Report 110 addendum — NK arm refused on a missing parameter (negative result)
+
+`nk_effector_arm` has the canine evidence the tandem CD19/CD20 construct lacks (PMID 38631708
+first-in-dog trials with no serious adverse events; PMID 41761154 72.00% ± 2.02 killing at 20:1)
+and non-MHC-restricted recognition immune to CD20-negative outgrowth. The arithmetic fits too:
+3.19 logs remain in the compartment at reservoir clearance under nitrosourea plus dexamethasone,
+needing a 0.12–3.68 day persistence half-life against a 1.273–30.551/day peak-kill bracket —
+inside the package's existing sweep range.
+
+**Refused anyway.** The arm is priced systemically and this package holds no canine measurement of
+NK trafficking into the CNS compartment. Assigning it full access would reproduce the defect
+report 086 flagged on the tandem construct. The substitution trades a persistence unknown for a
+trafficking unknown. Resolvable by one canine readout: NK or CIK cell recovery from CSF after
+systemic transfer.
+
+## Report 111 — L6 is not closable on this evidence; report 110 corrected
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_schedule_closure` — decides the schedule question against an internally
+derived reference, and withdraws report 110's rate closure as conditional on a bracket midpoint.
+
+### The withdrawal
+
+| | report 110 | report 111 |
+|---|---|---|
+| nitrosourea CNS access | held at `ARM_TABLE`'s 0.600 | swept across report 042's **0.194–0.994** |
+| rate verdict | ROBUSTLY_CLOSED 2002/2002 | **PARAMETER_SENSITIVE 891/2002** |
+| at the bracket floor | not examined | **sub-bar — never reaches one cell** |
+
+`0.600 × 0.150 = 0.090` is the growth bar to the digit, which is why every prior analysis read as
+"the steroid carries the whole decline".
+
+### The schedule criterion
+
+The systemic programme runs 158.3 days (`ln(1e11)/0.160`). A compartment arm finishing inside that
+adds no treatment duration. Internal to the model; no toxicity ceiling, no transferred number.
+
+| Steroid corner | required nitrosourea φ |
+|---|---|
+| dexamethasone, best | 0.9445 (top 6% of the bracket) |
+| dexamethasone, worst | **impossible (>1.0)** |
+| prednisolone, best | **impossible (>1.0)** |
+| prednisolone, worst | **impossible (>1.0)** |
+
+Joint space, 20,000 draws: reaches one cell **77.91%**, finishes inside the window **1.62%**,
+sub-bar **17.36%**.
+
+### Explicitly refused
+
+Closing L6 by taking three individually-permitted parameter choices together — nitrosourea
+penetration in the top 6% of its bracket, steroid efflux at the favourable assay edge, and no P-gp
+induction over four months — because they jointly produce a closure. Fifth refusal of this kind in
+the L6 line; the refusal is the result.
+
+### Still owed
+
+- **A canine CSF:plasma ratio for lomustine** — the single highest-leverage number in the chain.
+- A check that no analysis takes a bracketed `ARM_TABLE` constant as a point value.
+  `audit_route_sweeps` does not currently detect this, and it has now caused two consecutive
+  corrections.
+
+## Report 112 — The combination that closes L6, and the rate audit that stops it
+
+**Route status change: none.** Lymphoma stays 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → NOT DURABLE.
+
+### New module
+
+`canine_onc.escape.l6_combined_arm_audit` — runs the intrathecal arm together with the systemic
+backbone for the first time, then audits the rate it depends on.
+
+### The combination
+
+| k_cns | σ | days to <1 cell | ITC procedures |
+|---|---|---|---|
+| 0.5940 | 1e-8 / 1e-6 / **1e-4** | 50.0 / 79.0 / **107.5** | 15 / 23 / **31** |
+| 2.9701 | 1e-8 / 1e-6 / 1e-4 | 37.0 / 66.0 / 94.5 | 11 / 19 / 27 |
+
+Reservoir window: **158.3 days**. Every corner is inside it.
+`sweep_itc_rate_with_backbone` and `sweep_seeding_with_backbone`: both **ROBUSTLY_CLOSED
+2002/2002** — against report 111's steroid route at **1.62%**.
+
+### The three defects in the rate
+
+| # | Defect | Check |
+|---|---|---|
+| 1 | annotated "after ITC **+ CNS RT**"; 5 of 7 dogs had radiotherapy | `the_rate_cannot_carry_a_closure` |
+| 2 | **no tabulated case reports clearance as an endpoint** | `no_case_reports_cytologic_clearance` → True |
+| 3 | window's slow end (10 d) = survival of 3 dogs euthanised for neurological deterioration | `the_ten_days_is_also_a_euthanasia_interval` |
+
+Claim graded **CONTRADICTED**. The input is contradicted by the series that supplies it.
+
+### Explicitly refused
+
+- Bounding the radiotherapy confound with report 106's 0.0030–0.0085/day. That arm is 6 Gy
+  half-body LDR from a trial that *excluded* CNS involvement; the confound is CNS-directed therapy
+  at up to 44 Gy. Borrowing it because it is small would be using a number from the wrong target
+  volume.
+- Asserting that the dogs whose CSF cleared are the dogs euthanised at ten days. Not recoverable
+  from the review; the coincidence is reported, the identity is not claimed.
+
+### Correction to report 107
+
+Its arithmetic stands in full — triangular-system result, exact integrator, threshold systemic rate
+— and `cns_nadir_cells` is what report 112 integrates with, pinned by test. Qualified: the
+provenance of the compartment rate, graded as derived from measurement without auditing the
+measurement's endpoint.
+
+### Still owed
+
+- **Serial CSF cytology through a multi-dose canine intrathecal schedule, without concurrent CNS
+  radiotherapy, in dogs alive at the end of the window.** This is now the single binding blocker on
+  L6, and nothing in the programme substitutes for it.
+- A general detector for bracketed constants used as point values, and for module constants never
+  exported. Both defects were hit again while writing this report.
+
+## Report 113 — L6: a measured kinetic ceiling replaces a confounded clearance rate
+
+`canine_onc.escape.l6_sphase_ceiling`. **L6 stays PARTIAL; the programme stays NOT DURABLE.**
+
+**What the module adds.** Intrathecal cytarabine and methotrexate are both S-phase specific, so
+their kill rate is bounded by the rate at which cells enter S phase. That rate is measured in dogs:
+PMID 10598945 gives median Tpot 3.4 d, Ts 7.23 h, LI 12.49% in 42 dogs with untreated lymphoma, so
+`ln2/Tpot = 0.20387/day`, 2.27× the growth bar.
+
+**It convicts report 107's rate independently of report 112.** The 0.5940–2.9701/day clearance
+bracket is 2.91×–14.57× that ceiling. An S-phase-specific pair cannot produce it; something killing
+outside S contributed, and the one non-cycle-specific modality in those cases is the radiotherapy
+report 112 found by auditing the constant's annotation. Provenance and kinetics convict the same
+number by unrelated routes, which is the strongest corroboration this cell has had.
+
+**The third arm.** The ceiling alone closes up to σ = 2.54e-5/day and fails at 1e-4. A
+non-cycle-specific compartment agent needs supply only 0.00924/day (10.3% of the bar).
+Glucocorticoid apoptosis is transcriptional (NR3C1 → BIM), not cycle-gated, and human triple
+intrathecal chemotherapy already delivers it into the compartment (PMID 11354696). Access is 1.0 by
+construction. The three-arm rate is 0.30387/day and finishes in 76–119 d against the reservoir's
+158.3 d at every declared seeding decade, in 11–17 procedures rather than report 112's 31.
+
+**Reports 109–111's objections are dissolved, not overridden.** The nitrosourea penetration
+midpoint, the steroid efflux edge and the no-induction assumption are all barrier-penetration
+parameters. None applies to a drug placed in the CSF. This is a change of mechanism, not a
+re-reading of the same parameters.
+
+**Why it is still PARTIAL.** The deciding sweep is Tpot over its admissible range (Ts to ln2/bar,
+0.301–7.702 d) and returns PARAMETER_SENSITIVE. The combination closes for Tpot ≤ 6.128 d — a
+cell-loss factor ≥ 20.4% against 55.9% at the measured median — and the fraction of dogs above the
+ceiling is not in hand. `sweep_seeding_at_three_arm_rate` and `sweep_backbone_at_three_arm_rate` are
+both ROBUSTLY_CLOSED and are explicitly declared as *not* the deciding sweep, because electing a
+robust sweep as the deciding one is choosing the sweep that produces the verdict.
+
+**Inventory.** No enumeration or numbers were ported from another branch. The Tpot, Ts and LI
+medians are from PMID 10598945; the second cohort (PMID 8647231, 55 dogs) is cited for per-dog
+measurability and is not used as a value. `LYMPHOMA_BAR_PER_DAY` is imported, not redefined — the
+count of independent definitions stays at 13.
+
+**Blocking quantity, restated.** No longer a prospective trial. It is the fraction of canine
+high-grade lymphomas with Tpot above 6.128 d, and 97 dogs' worth of Tpot already exists in the
+literature (PMID 10598945 n=42, PMID 8647231 n=55). A retrieval, not an experiment.
+
+**A guard that bit.** The claim was first scoped `stratum` on the per-dog result;
+`Provenance.__post_init__` refused it for want of a population fraction, which is precisely what is
+missing. It is scoped `population` instead — the ceiling bounds a mechanism, not a subgroup — and a
+regression test pins that the guard still refuses a fraction-less stratum claim.
+
+**Addendum — where L6's residual gap sits.** `Tpot = lambda * Ts / LI` inverts the Tpot ceiling into
+a labelling-index floor: the combination fails below LI = 4.92% (λ=1), against a measured median of
+12.49% in the same 42-dog cohort. PMID 10598945's own LI ≥ 20% stratum sits at Tpot ≤ 1.506 d, deep
+inside the ceiling. The dogs this mechanism does not close are therefore the *slowly proliferating*
+ones — which that paper found to have longer remission duration on chemotherapy alone. The residual
+risk sits in the indolent tail rather than in the aggressive disease the programme targets. This
+locates the gap and does not close it. Both cohorts return a bare PMID with no PMCID, so the
+distributions are published but not reachable from this environment: a journal-access problem, not a
+new-animal problem.
+
+## Report 114 — L6: report 113's Tpot sweep corrected for self-consistency
+
+`canine_onc.escape.l6_self_consistent_kinetics`. **L6 stays PARTIAL; the programme stays NOT
+DURABLE.**
+
+Report 113 swept Tpot while the integrator pinned growth to `LYMPHOMA_BAR_PER_DAY`. Since
+`g = (ln2/Tpot)(1 - phi_L)`, that forces the cell-loss factor to absorb the variation, and report
+113 published the absorbed quantity ("closes iff cell loss >= 20.4%") as a finding. Withdrawn, along
+with the 4.92% labelling-index floor derived from it.
+
+**The identity.** With the S-phase ceiling as the compartment arm, `k_cns - g = b*phi_L + S`: the
+S-phase kill and the growth term cancel exactly. What clears the compartment is the cell-loss rate
+plus the non-cycle-specific arm, not the cycle speed — a sharper statement of why the S-phase arm
+alone could never carry the route.
+
+**Both directions.** Slower disease clears systemically faster, so the reservoir window shrinks while
+the compartment rate tends to the steroid term alone: report 111's criterion is *harder* for indolent
+disease. On a binary reading the plane closes at 28.7% against report 113's 92.46%. But only 7 of
+6,162 admissible points fail to clear the compartment at all; elsewhere the overshoot is a median of
+34.4 d and at most 65.8 d, with 97.8% inside 60 days. At the measured median Tpot the combination
+closes across the entire cell-loss range (ROBUSTLY_CLOSED 2002/2002). Both 92.46% and 28.7% were
+misleading — the first by pinning growth, the second by reading a near-miss as a failure.
+
+**Why still PARTIAL.** Whether a <=66-day overshoot defeats the closure needs a toxicity ceiling for
+extended intrathecal glucocorticoid. Report 110 refused the one canine candidate (PMID 3343186) as
+topical ophthalmic dosing, and none exists here. `sweep_tpot_self_consistent` is the corrected
+deciding sweep and returns PARAMETER_SENSITIVE.
+
+**What stands from report 113.** The S-phase ceiling from 42 dogs, its conviction of report 107's
+clearance bracket, the third-arm identification, and the dissolution of reports 109-111's
+penetration objections. None depends on how growth was wired.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.
+
+## Report 115 — the fourth agent eliminates the overshoot; one transfer stops the closure
+
+**The question report 114 left unasked.** Report 114 tolerated a bounded overshoot (median 34.4 d,
+max 65.8 d) and went PARTIAL for want of a toxicity ceiling to adjudicate it. The alternative is to
+*eliminate* the overshoot rather than tolerate it. Scanning the non-cycle-specific supply upward
+gives a requirement of **0.16265/day** — a deficit of 0.06265/day over prednisolone alone, which is
+0.696x the lymphoma bar. That number is derived before any agent is chosen.
+
+**The agent.** According to PubMed, thiotepa is one of only three or four agents in routine
+intrathecal use, named independently by PMID 12057097, PMID 15813508, PMID 9696379 (indexed under
+*Alkylating Agents*) and PMID 26827696; two of them state intra-CSF therapy is efficacious chiefly
+for haematopoietic neoplasms, with lymphoma among the best responders — the programme's own
+histology. An alkylator forms DNA adducts in any cell-cycle phase, so it is not bound by the
+`ln2/Tpot` ceiling of report 113.
+
+**Result.** At the repository's alkylator-class rate (0.1500/day) with access 1.0, **1552/1552
+in-scope points close with 0 overshoots**, against **432/1552 with glucocorticoid alone (1120
+overshoots)**. The in-scope sets are identical, so the fourth agent and not the scoping does the
+work. Unchanged at systemic-completion caps of 365/730/1000/3650 d. All four declared seeding
+decades close. The Tpot decomposition at the four-agent rate is 666 closing, **0 compartment
+overshoots**, 335 backbone failures, 0 quasi-steady floors.
+
+**Why still PARTIAL.** The deciding sweep is now the **site transfer**: both non-cycle-specific arms
+are priced from systemic canine rates and granted CSF access of 1.0. A common discount is tolerated
+only to 65.1% — a margin of **1.537x**, not the 2.39x the marginal agent suggests.
+`sweep_site_transfer_discount` returns PARAMETER_SENSITIVE (297/2002, 14.84%), `_status_from_sweep`
+maps that to PARTIAL, and `RouteDecision.__post_init__` would refuse a CLOSED status set against it.
+
+**The experiment that settles it.** A CSF lymphoid-kill rate for an intrathecal alkylator or
+glucocorticoid in the dog — serial CSF cytology through a quadruple intrathecal schedule, inverted
+the way report 107 inverted the 25-day relapse interval.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.
+
+## Report 116 — the index case was never unconfounded; the pricing survives its first out-of-sample test
+
+**Why.** Report 115 left the systemic-to-CSF site transfer of two compartment arms as its deciding
+sweep. Rather than model on top of it, this report reads the full text of the primary source the
+whole L6 arm rests on — PMID 37732143, PMC10507905 — instead of its abstract.
+
+**Correction.** Report 113 called the index case "the one unconfounded canine ITC datum" and credited
+its inverted depth (0.9772 logs, 0.6429/day, a 3.02x margin) to the *intrathecal* arm. Table 2 shows
+continuous systemic glucocorticoid for all 35 days before the ITC and across the 25 days after it,
+plus vincristine on day 44 and doxorubicin on day 51 — inside the interval. `had_radiotherapy = False`
+stands; the attribution does not. **The 3.02x margin is withdrawn.** Fifth instance of the defect
+class of report 114.
+
+**Upgrade.** Report 112 inferred that `CYTOLOGIC_CLEARANCE_DAYS = (2.0, 10.0)` is the radiotherapy
+cohort's. The source states it: the other five cases "received additional local treatment, including
+CNS radiotherapy, which led to ... clearance of CSF lymphoid neoplastic cells between 2 and 10 days
+later." All six prior cases had single-agent intrathecal cytarabine; LaRue's — cytarabine alone, no
+radiotherapy — had no response and was euthanised after 3 days. Report 107's bracket is
+radiotherapy-priced by the source's own words.
+
+**The new test.** Nine reports priced L6's arms without ever checking one against an observed canine
+CNS trajectory. Table 2 is one, and three predictions from constants fixed beforehand all hold:
+glucocorticoid alone priced sub-bar (0.04000 vs 0.09000/day) against day-35 CNS PD; nitrosourea alone
+priced at exactly the bar, which this repository says "closes nothing at any horizon", against CNS CR
+at days 14-28 — **favourable**, so `NITROSOUREA_ACCESS = 0.600` is conservative; and the combination
+clearing, against resolution within 24 h holding 25 days. Sign tests only: no post-ITC CSF sample
+exists, so no rate is measured.
+
+**Route resolution.** Pricing each arm on the route it is actually given by removes the
+glucocorticoid's site transfer entirely — the index case dosed it systemically q24h, exactly as
+`ARM_TABLE` prices it, access factor included. Injected alkylator 0.15000 + systemic glucocorticoid
+0.04000 = **0.19000/day** against 0.16265/day required (**1.168x**). The injected arm's compartment
+access is floored at **0.600** by `NITROSOUREA_ACCESS`, since an injection into the compartment
+cannot deliver less to it than the systemic route does.
+
+**Why still PARTIAL.** The deciding sweep is one number: injected-arm compartment access, floored at
+0.600 and needing **0.8176**. `sweep_intrathecal_access` returns PARAMETER_SENSITIVE (798/2002,
+39.86%); `sweep_steroid_access_at_full_injection` likewise (903/2002), and the 0.400 it varies is
+recorded as underived. Report 115's class transfer is unchanged.
+
+**Net movement.** From "a common discount on two arms, floor 65.1%" to "one arm's compartment access,
+floored at 60% by this repository's own systemic constant, needing 81.8%."
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both granted inputs are declared in `stipulated_inputs`.
+
+## Report 117 — the access was derivable, and the agent's own PK refutes the injection
+
+**The error corrected is this repository's own.** Reports 115 and 116 swept the injected alkylator's
+compartment access as a free scalar, report 116 flooring it by a delivery argument one section after
+withdrawing report 113's margin for the same class of error. Access is the ratio of achieved CSF
+exposure to the exposure that priced the systemic rate, and compartment pharmacokinetics derive it.
+Sixth instance of report 114's defect class, committed in the module that recorded the fifth.
+
+**The identity.** From the steady-state ratio `R = PS/(PS+Vf)` comes `PS = Vf·R/(1-R)`, so an
+intrathecal bolus is cleared at `Vf/(1-R)` and has exposure `Dose·(1-R)/Vf`. The barrier permeability
+and the CSF **volume** both cancel — discharging a debt carried since report 107, after two failed
+searches for a canine CSF volume. PMID 1119314 measured canine CSF formation at 0.065 mL/min in dogs
+of 12-17 kg, pressure-independent. Both identities verified against direct integration to 1e-12.
+
+**The consequence is not intuitive.** An injection's worth scales with `1-R`: an agent that crosses
+the barrier freely has no separate compartment to inject into. Intrathecal dosing pays for agents
+*excluded* from the CSF. The magnitude probe confirms the route is worth twofold or better across
+98.4% of ratios below 0.99 — where it applies.
+
+**Thiotepa is not such an agent.** PMID 2491958 measured CSF:plasma AUC ratios of 1.01 and 0.95 for
+thiotepa and tepa in a 19-child Phase I cohort, "nearly identical to simultaneous plasma
+concentrations". Reports 115 and 116 chose thiotepa *because* it is used intrathecally; its own PK
+says that route adds nothing. The injected arm is **contradicted, not unproven**, and
+`intrathecal_auc` refuses the calculation at a ratio >= 1 rather than returning a flattering number.
+
+**The replacement needs no grant.** At parity a *systemically* dosed thiotepa delivers full plasma
+exposure to the compartment: access measured at ~1.0, against `NITROSOUREA_ACCESS = 0.600` for the
+priced lomustine. Systemic thiotepa 0.15000 + systemic glucocorticoid 0.04000 = **0.19000/day**
+against 0.16265 required (**1.168x**) — the same total as report 116, reached with no access grant,
+no intrathecal procedure, and no 1-in-112 complication rate. Report 110's schedule question and
+report 112's radiotherapy-confounded bracket leave this arm's critical path: they are questions
+about injections.
+
+**Why still PARTIAL.** The deciding parameter changes meaning rather than disappearing: thiotepa must
+be at least **81.8%** as potent systemically as the priced canine lomustine.
+`sweep_relative_potency` returns PARAMETER_SENSITIVE (186/2002, 9.29%).
+
+**Net movement.** From a delivery assumption about a procedure to a potency comparison between two
+systemic alkylators. Better posed, cheaper to settle, still open.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13. Both stipulated inputs are declared in `stipulated_inputs`.
+
+## Report 118 — radiotherapy is refused by measurement, not by missing data
+
+**The omission.** Report 112 convicted the clearance bracket because five of six canine cases
+carried CNS radiotherapy; the repository then left radiotherapy as a confound and never priced it as
+an arm, despite its being barrier-independent by physics and received by the two longest-surviving
+dogs (286 d with 44 Gy, 84 d with six fractions). `radiotherapy_arm` prices low-dose-rate
+**half-body** RT at 6 Gy and rightly refuses it for L6 — a sound conclusion about a different
+modality. There is no canine CNS-lymphoma radiotherapy literature at all.
+
+**The refusal.** PMID 10563430: at 40 Gy plus a 20 Gy boost the RTOG measured local control of
+**39%** with **79% of recurrences inside the 60 Gy region**, against **75-90%** for the same
+histology outside the CNS at a lower dose — hold histology fixed, change only the compartment, and
+2.1x of the control disappears. The source also states the disease has **no classic dose response**
+but a threshold (30 to >50 Gy), which refuses the linear-quadratic form on its own terms.
+
+**The model is falsified by this repository's own numbers.** The alpha reproducing exactly the
+7.00-log compartment burden at 60 Gy in 2 Gy fractions is **0.2239/Gy**, which lies *below*
+`radiotherapy_arm`'s whole inverted range (0.233-0.288): every value in it predicts eradication,
+giving 7.29-9.00 logs. Measured, 39%. The range is read from `effective_alpha_bracket()` rather than
+hard-coded from that module's prose, where it is stated in a docstring and exported as no constant.
+
+**What the failure is.** Delivery is excluded (recurrences in-field), penetration and target by
+physics, cycle-gating by interphase apoptosis. What remains is a resistant subpopulation inside a
+fully dosed volume — **L7 surfacing inside L6**, a coupling the ten-cell conjunction cannot express
+(report 104's recorded cost). This also supplies the account report 112 lacked for the three
+irradiated dogs euthanised within ten days.
+
+**Not refused:** consolidative radiotherapy. PMID 17947720 reports 23.4 Gy after chemotherapy-induced
+CR with 2-year OS 67%. Consolidating a remission something else induced is a different claim.
+
+**Corroborated:** report 117's systemic thiotepa arm. PMID 27132696 (IELSG32/MATRix, n=227,
+randomised) raised complete remission from 23% to 49% by adding systemic thiotepa (HR 0.46) — the
+right compartment, contribution isolated by randomisation. A human CR proportion, not a canine kill
+rate, so report 117's deciding sweep is untouched.
+
+**Claim grade.** CONTRADICTED and non-load-bearing: a refusal closes an avenue, it does not create
+an open gap.
+
+**Inventory.** Nothing ported from another branch. `LYMPHOMA_BAR_PER_DAY` imported, not redefined;
+the count stays at 13.
+
+## Report 119 — a detector for the defect class, and the repair of eight instances
+
+**Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / 1 PARTIAL / 0 OPEN).**
+
+Reports 114–118 each recorded one instance of a single defect — a dependent, derivable or
+jointly-produced quantity used as though it were free — in six distinct forms, seven occurrences,
+two of them committed in the module that recorded the previous instance. `audit_route_sweeps`
+detects none of them. Report 119 builds `canine_onc.escape.defect_class_audit`, which parses the
+package's own source and runs three syntactic checks. It found 33 instances and an eighth occurrence
+of the defect class **inside report 117's code, committed the day before the detector existed**.
+
+### Inventory
+
+| Added | Purpose |
+| --- | --- |
+| `defect_class_audit.py` | `unowned_rate_literals`, `duplicate_ownership`, `prose_only_values`, `audit_dependent_quantities`, `the_audit_found_risk_not_drift`, `is_distinctive`, `QuantityFinding` |
+| `cns_kinetics.L6_PIVOT_PER_DAY` | the single owner of 0.225/day — four modules stated it in prose, three hard-coded it, one as `0.2250`, and no constant held it. With `REPORT_036_ASSUMED_PENETRATION` and `the_pivot_is_the_quotient()` recording that it is `bar / φ`. |
+| `l6_measured_population.L6_DEFICIT_PER_DAY` | the single owner of 0.020263/day, with `MEASURED_POPULATION_SUPPLY_PER_DAY` and `the_deficit_is_the_difference()` |
+| `unpriced_arm_census.ASSUMED_BAR_OVER_KILL_RATIO` | the 0.30 ratio, previously a bare literal in two places |
+
+### Repaired
+
+- **`0.0255/day`**, a canine-*measured* oncolytic rate, had **six competing owners** plus three bare
+  literals, and `l4_conjunction_pricing` states L4's whole closure as `p >= bar − 0.0255`. One of
+  the nine CLOSED routes therefore rested on a quantity with no single owner and no pinning test.
+  Consolidated onto `antigen_independent_stack.ONCOLYTIC_MEASURED_KILL_PER_DAY`.
+- **`L4_GAP_PER_DAY = 0.0645 - 0.0255`** and **`L6_L7_GAP_PER_DAY = … - 0.273496`** each hard-coded a
+  subtrahend another module owns. Both are now expressions over `L4_THRESHOLD_PER_DAY`,
+  `ONCOLYTIC_MEASURED_KILL_PER_DAY` and `CONSERVATIVE_PROGRAM_KILL_PER_DAY`. The values were already
+  right — this removes the drift risk, not an error.
+- **`l6_csf_clearance_identity`** no longer hard-codes report 116's `0.8176` into a narrative string;
+  it calls `required_relative_potency()`, which computes the identical arithmetic.
+
+### The result is negative, and that is the finding
+
+Every flagged value was numerically **consistent wherever it appeared**. The defect class produced
+drift *risk* across the package and **no actual drift**: the nine CLOSED routes and L6's PARTIAL do
+not rest on an arithmetic error. A fingerprint of all 402 module-level constants taken before and
+after the repair shows **no changed literal**; `program_closure_summary`, `audit_route_sweeps`
+(`n_swept_parameters` 8), `audit_closure_guards` and `guard_consistency_audit` are all unchanged.
+Findings fell 33 → 18, and the residue is pinned so the next instance fails a test.
+
+## Report 120 — migration resolution: the sealed box is an upper bound
+
+**Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / 1 PARTIAL / 0 OPEN).**
+
+Report 118 located L6's residual failure as a resistant subpopulation inside the sanctuary (L7
+surfacing inside L6) and recorded that the ten-cell conjunction cannot express it. The couplings in
+`coupled_escape` are scalar cap algebra with no spatial dynamics, so nothing in the package could
+price it. Report 120 adds the dynamics.
+
+### Inventory
+
+| Added | Purpose |
+| --- | --- |
+| `l6_migration_resolution.py` | `two_compartment_abscissa` (closed form), `two_compartment_requirement`, `MigrationChain` (3-compartment Metzler chain, Perron root by power iteration), `sealed_box_requirement`, `fully_mixed_requirement`, `required_kill_at_detachment`, `sweep_adherent_detachment`, plus the three results and `this_does_not_close_l6` |
+| `CANINE_VENTRICULAR_CSF_ML = (0.97, 2.94)` | canine ventricular CSF volume, 3D MRI, 12 dogs of 7.5–35.0 kg (PMID 28244335) — **discharges the volume debt of reports 107 and 117** |
+| `ventricular_turnover_per_day()` | 13.2–40.0/day, from canine volume × canine formation (PMID 1119314) with overlapping weight cohorts |
+
+### The three results
+
+1. **Conservative migration can only lower the requirement** (972-point grid, max excess 1.11e-16,
+   648 exact ties). `bar/(a·r)` — the form behind the 0.225/day pivot — is an **upper bound**. This
+   inverts the premise `coupled_escape` rests on: coupling that *adds* cells is harder, coupling
+   that *moves* them is not.
+2. **Egress relieves ~1:1; ingress is neutral at the margin.** At the sealed requirement the
+   sanctuary is at break-even and the systemic compartment in surplus, so leaving is gain and
+   entering is free.
+3. **Canine ventricular CSF turns over 13.2–40.0×/day** — 1300–4000× the egress at which relief
+   begins. At that turnover the requirement falls from 0.2250 to 0.0913–0.0940/day, within 1.5–4.4%
+   of the fully-mixed limit. **A CSF-suspended population is not a kinetic sanctuary.**
+
+### Why L6 stays PARTIAL
+
+Eradication is a conjunction over sub-populations and the **least mobile** one sets the requirement.
+Adhesion exempts a cell from bulk flow, so the adherent leptomeningeal/parenchymal fraction survives
+Result 3 untouched; its detachment rate δ is unmeasured and **at δ = 0 the sealed requirement stands
+exactly**. Relief is slow — δ ≈ 0.03/day (23-day adherent half-life) buys 22.7%. The deciding sweep
+over δ across four decades is **PARAMETER_SENSITIVE, 93/202 (46.0%)**.
+
+**What moved:** L6's deciding parameter changes from an assumed penetration φ to the detachment rate
+of adherent CNS lymphoma cells — the first time this route's open quantity has been a physical rate
+rather than a stipulated share.
+
+## Report 121 — adhesion-directed mobilisation, and L6's residue relocating a third time
+
+**Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / 1 PARTIAL / 0 OPEN).**
+
+Report 120 made L6 turn on the detachment rate of adherent CNS lymphoma cells and showed that only
+egress relieves the requirement. Report 121 prices the arm that follows — and records why the obvious
+one does not work.
+
+### The arm
+
+| Item | Value |
+| --- | --- |
+| Requirement (derived) | **δ ≥ 0.01955/day**, a **35.4-day** adherent half-life, against report 117's 0.19000/day supply |
+| Canine mechanism evidence | CXCR4 antagonism mobilises niche-adherent cells same-day, dose-quantified, **18 dogs** (PMID 16105977, PMID 30221450) |
+| CNS axis evidence | PCNSL tumour cells consistently express CXCR4 with CXCL12 presented by cerebral endothelium and astrocytes (PMID 17641901, PMID 15967804) |
+| Compartment specificity | CXCR4 among alterations separating **69 PCNSL from 969 DLBCL** (PMID 36342081) |
+| Druggability | LY2510924, IC₅₀ 0.079 nM binding / 0.26 nM migration on CXCR4⁺ lymphoma cells (PMID 25504752) |
+| Deciding sweep | `sweep_candidate_detachment`: **PARAMETER_SENSITIVE, 1089/2002 (54.4%)** over five decades |
+| Claim grade | **TRANSFERRED**, declared direction, **not load-bearing** |
+
+**An entry blocker buys nothing.** Report 120's result 2 prices ingress at zero at the margin, so a
+VLA-4 / natalizumab-type agent — the first drug anyone would reach for — is worth nothing against an
+established sanctuary. The model asks for the opposite sign of intervention.
+
+**This is the first L6 arm that is not a kill rate.** Every `ARM_TABLE` entry is a kill rate per day;
+this one changes a transport coefficient. The programme's arithmetic has no slot for that, which is
+one reason eleven reports never reached it.
+
+**The margin is not spent.** No detachment rate for CNS lymphoma is measured in any species; the
+35×–213× margin transfers across cell type and compartment and is declared as such.
+
+### The structural finding
+
+| Report | Pressure applied | Where L6's residue went |
+| --- | --- | --- |
+| 118 | radiotherapy refused on measured in-field failure | L7 inside L6 |
+| 120 | sealed-box pricing shown to be an upper bound | a migration coefficient |
+| 121 | the detachment dichotomy | L5 inside L6 |
+
+Three times, pressing L6 has moved its residue into a cross-route coupling the ten-cell conjunction
+cannot express. **L6 is not a single route and will not close as one.** Closing it means deciding the
+L5×L6 and L7×L6 couplings — which `coupled_escape` can already express but the lymphoma ledger has
+never invoked — or measuring the adherent detachment rate directly.
+
+## Report 122 — L5 × L6 and L7 × L6 decided for the first time
+
+The lymphoma ledger had never invoked `coupled_escape`, although it has been able to express
+persister-in-sanctuary and clonal-in-sanctuary couplings since report 059. Both are now decided,
+and both are **OPEN**.
+
+**Why they reduce to one question.** L5 and L7 are closed by *the same arm* — CD47/SIRPα
+blockade at 0.3289/day from `cd47_phagocytic_arm.net_rate_bracket()`. Against the guarded bar
+the coupled cap `beta + phi·kp` demands a compartment reach of **φ ≥ 0.30097** (β = 0), or
+0.14896 at a generous β = 0.05/day.
+
+**The arm does operate in the compartment.** Resident microglia are a measured, sufficient
+effector: in-vivo tumour-cell phagocytosis rose 0.9 % → 8.7 % under anti-CD47 with peripheral
+macrophage recruitment genetically ablated, with a significant survival benefit (P = 0.049)
+(PMID 30602457). The axis is efficacious in patient-derived orthotopic xenografts of five brain
+tumour types, and intraventricular delivery enhances activity against disseminated leptomeningeal
+disease (PMID 28298418). Measured antibody CSF:serum ratios are 0.14–2.04 % (PMIDs 11697503,
+15678918, 17159499) — a 14.7–126× linear shortfall that this report shows must **not** be
+reported as the refusal, because a blockade arm's effect saturates in concentration.
+
+**The refusal is a measurement.** Every arm of the orthotopic experiment reached morbidity with
+no censored survivor, and the authors state the modest efficacy of the arm alone. Report 034's
+rule — a finite median refutes, only censored survival closes — therefore puts the
+in-compartment monotherapy rate below the bar. **This is the first of eleven consecutive L6
+reports whose shortfall rests on an experiment rather than on the absence of one.** An
+independently derived rate `(E:T)·Δf/τ` straddles the bar with a median of 0.1049/day against a
+guarded bar of 0.0990/day, which is the arithmetic signature of a benefit without cures.
+
+**Where the deficit is.** Not delivery and not effector density: a missing pro-phagocytic
+surface signal (calreticulin / phosphatidylserine). That makes in-compartment closure a
+*combination* requirement whose partner changes a surface signal and kills nothing — the fourth
+thing the kill-rate-only `ARM_TABLE` cannot hold, after radiation-as-kill (118), a transport
+coefficient (121) and a detachment rate (121). Report 118's radiotherapy refusal still stands
+and is narrower in scope than the ledger has been treating it: calreticulin translocation needs
+neither MOMP nor division.
+
+**Ledger effect: none.** L6 stays PARTIAL, nine routes stay CLOSED, the programme stays NOT
+DURABLE. What changed is the *reason*, and a stated structural consequence the ten-cell
+conjunction cannot express: two of the nine CLOSED cells rest on one arm, and inside the one
+compartment that is not closed, that arm is measured sub-bar.
+
+Module: `canine_onc.escape.l6_effector_reach` (33 exports). Credit: the enumeration and the
+0.3289/day rate are this platform's own (reports 098, 101); the compartment evidence is external
+and transferred, with the direction declared.
+
+## Report 123 — the priming combination priced in-compartment, and short
+
+Report 122 located L6's in-compartment deficit in a missing pro-phagocytic surface signal and
+named fractionated radiation as the first candidate partner, unpriced. That experiment exists
+(PMID 40912739): fractionated RT plus anti-CD47 in orthotopic brain tumour models, with DAMP
+induction and survival both measured.
+
+**The mechanism held.** RT induced surface phosphatidylserine and calreticulin dose-dependently
+and synergised with anti-CD47 for macrophage phagocytosis in vitro. **The magnitude did not.**
+Inverting the measured median extensions (treatment from day 18; `k = g·[1 − (T_c − t0)/(T_t −
+t0)]`, `g = L·ln10/T_c`, with `L` swept over this platform's own lethal-burden bracket) gives,
+against the guarded bar of 0.0990/day:
+
+| model | derived kill (/day) | verdict |
+|---|---|---|
+| BT245 (DMG PDX) | 0.05103–0.06604 | 1.50–1.94× short, ROBUSTLY_OPEN |
+| SU-DIPGXVII (DMG PDX) | 0.00959–0.01241 | 7.98–10.33× short, ROBUSTLY_OPEN |
+| CT-2A (syngeneic GBM) | 0.14489–0.18753 | clears 1.46–1.89×, ROBUSTLY_CLOSED |
+
+Clearing would require 3.9e11 intracranial cells for BT245 and 1.2e40 for SU-DIPGXVII, so the
+refusal is invariant over the only unmeasured input. The single clearing model is the
+immunocompetent one, which also took 10 Gy rather than 6 and the weaker anti-mouse antibody —
+and in which, unlike both NSG models, **each monotherapy extended survival on its own**. That
+margin is most plausibly adaptive immunity, already priced under L9, and is not available to L6
+without double-counting.
+
+**Ledger effect: none.** L6 stays PARTIAL, nine routes stay CLOSED, the programme stays NOT
+DURABLE. Two consecutive reports have now refused L6 on experiments that were run rather than on
+absent data, and the deficit is now a quantified 1.5–10× rate gap in a named two-agent
+combination in the right compartment.
+
+Module: `canine_onc.escape.l6_primed_combination` (19 exports). The lethal-burden bracket and
+implant count are reused from `cd47_phagocytic_arm`; no new constant was introduced.
+
+## Report 124 — L6 site-resolved; the intraventricular route priced and exhausted
+
+Report 123 named intraventricular delivery as the last unexhausted route: the one route for
+which reach is vacuous, since an agent injected into the ventricle is at full CSF concentration
+by construction (PMID 28298418 reports intraventricular Hu5F9-G4 enhancing activity against
+disseminated leptomeningeal disease). This report prices it, and the answer partitions.
+
+**L6 is three sub-compartments, each with canine evidence**: CSF-suspended (PMID 37732143,
+1900/uL against a 5/uL ceiling), leptomeningeal adherent (same material plus report 121's
+detachment dichotomy), and intravascular/intraparenchymal (PMID 36329600: 12 dogs, 7 centres,
+histologically confirmed CNS intravascular lymphoma with meningeal AND parenchymal vessels
+plugged by neoplastic lymphocytes and intraparenchymal lesions). This discharges the standing
+platform item "site-resolve escape universes by anatomical compartment" for lymphoma L6.
+
+**Penetration is derived, not asserted.** Residence time inverts the platform's own measured
+ventricular turnover (0.60-1.82 h); depth is `x = sqrt(2*D*t_res)`. Sweeping D over two decades
+gives **0.066-1.14 mm**, ROBUSTLY_OPEN against a centimetre-scale organ (0/2002 samples). The
+square-root dependence is what makes the assumed D safe: ten-fold more diffusivity buys 3.2-fold
+more depth. Inverted, 1 cm takes 44.5 days against a bolus lasting under two hours.
+
+**The partition**: intraventricular delivery serves the CSF-suspended and leptomeningeal
+sub-compartments at phi = 1, and misses the intraparenchymal one by 8.7x at the generous end.
+Under report 120's conjunction rule that missed sub-compartment sets the requirement -- and it
+is reached by the systemic route, which is exactly the configuration reports 122 and 123
+measured sub-bar and 1.5-10.3x short. Dose does not help: depth is set by diffusivity and
+residence time, not concentration.
+
+Recorded as cutting the other way: a cell in a vessel **lumen** sees plasma-level antibody and
+circulating phagocytes, so for that fraction phi = 1 by location and L6 may not apply at all.
+Only the extravascular parenchymal deposit is in the binding claim.
+
+**Ledger effect: none.** L6 stays PARTIAL, nine routes stay CLOSED, NOT DURABLE. The arm is
+decided OPEN *per sub-compartment*, a status shape the ten-cell ledger cannot express and which
+therefore changes nothing in it.
+
+Module: `canine_onc.escape.l6_site_resolution` (20 exports).
+
+## Report 125 — L6: the trafficking + replicating arm the platform already owned
+
+**Module:** `canine_onc.escape.l6_viroimmunotherapy_arm` (40 exports). **Verdict: OPEN.** L6 stays
+PARTIAL; the lymphoma programme stays **NOT DURABLE**.
+
+Report 124 named a trafficking effector and a replicating oncolytic as the two arm classes evading
+its √(2Dt) refusal. They are one agent — **dCelyvir** (canine MSCs carrying ICOCAV17, systemic
+weekly, PMID 36600663) — already enumerated in `trafficking_checkpoint` since report 029 and never
+asked the L6 question. This module asks it, reusing that module's constants and
+`net_on_therapy_rate` / `eradication_rate_required` / `days_to_clear`.
+
+**Measured, canine, intraparenchymal — the platform's first:**
+
+| quantity | value | source |
+|---|---|---|
+| intraparenchymal reach φ | **3/9 = 0.3333** | anti-Ad5 IHC at necropsy, Fig. 3D |
+| what `SanctuaryReach` grants a trafficking effector | 1.0 (by construction) | type-level |
+| virus-positive patients | 1, 6, 10 | Fig. 3D |
+| partial responders | 3, 9 | Table 1 |
+| overlap | **∅ (disjoint)** | — |
+| median survival from treatment | 90 d | — |
+| complete responses / censored survivors | 0 / 0 | 4 natural deaths, 6 euthanasias |
+| radiotherapy MST, same disease | 255–282 d | authors' own comparator |
+
+**Four independent grounds for OPEN:** delivery (two thirds of the compartment unserved, which
+under report 120's conjunction rule sets the requirement at any kill rate); attribution (the three
+reached dogs all failed, the assayable responder was virus-negative); survival (finite median, zero
+censored — report 034's rule); baseline (radiotherapy wins 2.83–3.13× — invariant 6).
+
+**Two corrections to this platform's own arithmetic, both recorded:**
+
+1. RAVNO scores bidimensionally, so 76%/86% are *area* reductions. Read volumetrically the
+   responder rates are **−0.0382 and −0.0527/day**, not −0.0255 and −0.0351 — the kill was
+   understated by 1.5× in the log. Shortfall narrows from 3.51–8.07× to **2.34–5.38×** and does not
+   close.
+2. The two rates grading CNS-tumour L9 PARTIAL come from dogs with no demonstrated virus at the
+   target. Recorded via `attribution_discrepancy()` for the owning module; **no route promoted or
+   demoted from here**. Lymphoma L9 is unaffected (anti-CD20 depletion, PMID 38662527).
+
+**Negative result, recorded as required.** The report's working hypothesis — that the trafficking
+effector was too weak in compartment — was refuted. `k = g + |net|` with `g` unmeasured is bounded
+*below*, so this trial cannot refuse the arm on potency; the implied kill clears the guarded bar
+for any doubling under 11.4–15.0 d, and a transplantable canine glioma doubles in 1–2 d (PMID
+6410857). `sweep_glioma_growth()` is `ROBUSTLY_OPEN` 0/2002 over two decades **because reach fails
+at every growth rate**, not because rate fails.
+
+**Inventory:** dCelyvir enumeration and the three rate functions are `trafficking_checkpoint`'s
+(report 029). The bar is imported from `l6_intrathecal_arm`, never redefined — pinned by test.
+Sentinel `the_viroimmunotherapy_arm_does_not_close_l6()` is pinned to this module by test, keeping
+the `*_does_not_close_l6` namespace collision-free.
+
+## Report 126 — L6: the spatial coverage ceiling (structural result)
+
+**Module:** `canine_onc.escape.l6_spatial_coverage_ceiling` (32 exports). **Verdict: OPEN**, for the
+first time on **geometry rather than potency**. L6 stays PARTIAL; the programme stays **NOT
+DURABLE**.
+
+Convection-enhanced delivery (PMID 32812637: 17 dogs, spontaneous canine intracranial glioma, 19
+infusions, shape-fitting planning + reflux-preventing catheters + real-time intraoperative MRI)
+clears **every** refusal reports 122–125 raised:
+
+| refusal | how CED clears it |
+|---|---|
+| report 124's √(2Dt) diffusion ceiling | advective transport; `Vd:Vi` 1.5–**4.6**–7.9, linear in infused volume (PMID 22960522); equivalent sphere radius 5.6/**8.1**/11.8 mm vs 0.066–1.14 mm — a **7.1× gain**, taking the 8.74× depth shortfall to **1.23×** |
+| report 125's reach of 3/9 = 0.3333 | median target coverage **0.70** (range 0.40–0.94) |
+| every prior in-compartment **rate** refusal | kill inside `Vd` is histologically **complete necrosis**, mapped to the infusion mask, sharply bounded against viable untreated tumour |
+
+**And it is still refused, by a conversion rather than a deficiency:**
+
+```
+logs_removed = −log10(1 − T)
+```
+
+| T | logs | | T required | for |
+|---|---|---|---|---|
+| 0.40 | 0.22 | | 0.999 | 3 logs |
+| **0.70** | **0.52** | | 0.99999 | 5 logs |
+| 0.94 | 1.22 | | 1 − 4e−9 | a lethal burden (8.40–9.40 logs) |
+
+Measured best (0.94) leaves **60×** too many cells for 3 logs and **6000×** for 5.
+`sweep_target_coverage()` → `ROBUSTLY_OPEN` **0/2002** across the whole measured canine range.
+
+**The structural result.** Reports 111–125 each refused one spatially bounded arm and wrote the
+refusal as a fact about that arm. They are instances of one derivable fact: coverage saturates
+towards 1 while logs need `(1 − T)` to fall through 1e−3. **Corollary: L6 cannot be closed by a
+delivery arm at all** — only by an arm whose reach is not a geometry.
+
+**Reported in full and refused with reasons:** a censored survivor (Dog 14, 92% coverage, >767 d —
+report 034's form satisfied for the first time here) and a coverage signal (PFS 387/767 d at ≥92%
+vs median 153 d). Three infusions reach the threshold, the authors' group is two dogs, and they
+found no CED variable significantly correlated with survival; recomputed `r(T, PFS) = 0.41`, n=16.
+
+**Hard limits:** repeats do not stack (the missed region is anatomically fixed per necropsy);
+coverage is defined against a **focal mass** and does not transfer to report 124's diffuse
+intravascular sub-compartment; UTEs in 13/19 infusions; OS 224 d vs radiotherapy 225–390 d fails
+invariant 6.
+
+**Inventory:** the 10 mm depth scale and diffusion bracket are `l6_site_resolution`'s (report 124);
+the lethal-burden logs are `cd47_phagocytic_arm`'s. The bar is imported from `l6_intrathecal_arm`,
+never redefined — pinned by test. Sentinel `the_spatial_coverage_ceiling_does_not_close_l6()` pinned
+to its own module by test.
+
+## Report 127 — L6 against a named external taxonomy: enumeration gap + the named residue
+
+**Module:** `canine_onc.escape.l6_neuroanatomical_taxonomy` (29 exports). **Verdict: OPEN**, of a
+new kind — a named mechanism with **no number**, rather than an arm whose number is short. L6 stays
+PARTIAL; the programme stays **NOT DURABLE**.
+
+**The taxonomy** (invariant 7's requirement): PMID 27511313, Sisó et al., *Vet Pathol* 54(1), 2017 —
+37 dogs, necropsy, canine scheme **based on the human WHO classification**, 12 subtypes, **6**
+neuroanatomical infiltration patterns. No PMC record, so the abstract names **4 of 6**; the other two
+are counted and **not guessed**. Error direction: a larger residue, never smaller.
+
+**Finding 1 — the platform's partition was short.** Report 124's three sub-compartments omit
+**peripheral nerve involvement** (neurolymphomatosis), a frequent feature of PTCL — **16/37 dogs
+(43.2%)**. The blood-nerve barrier is a sanctuary on the same footing as the blood-brain barrier.
+**Recorded, not patched**: editing a load-bearing enumeration gets its own report.
+
+**Finding 2 — the discriminator is CSF-surface contact, not extravascularity.** All four named
+patterns are extravascular and non-focal, so those terms do not separate them:
+
+| pattern | subtype | CSF surface | served by |
+|---|---|---|---|
+| meningeal | DLBCL | yes | intraventricular, φ=1 (report 124) |
+| periventricular | DLBCL | yes | intraventricular, φ=1 (report 124) |
+| **perivascular** | **DLBCL** | **no** (behind the glia limitans) | **nothing priced** |
+| **peripheral nerve** | **PTCL** | **no** (blood-nerve barrier) | **not enumerated** |
+
+The **intravascular** pattern leaves the sanctuary entirely, now definitionally: canine cerebral IVL
+is *defined* by proliferation in vessel lumina "in the absence of a primary extravascular mass or
+leukemia" (PMID 30286705, 10 dogs) → **φ = 1 by location**. Report 124 raised this; the definition
+now carries it. CSF counts >64 cells/μL track the two *served* patterns — CSF cytology is not the
+assay for the residue.
+
+**Finding 3 — one candidate mechanism, canine, no rate.** PMID 29021222 (Dobson et al., *Clin Sci*
+131(22), 2017): convective glymphatic influx along **pial-glial arterial basement membranes**, dog,
+in vivo MRI/PET n=1 + EM n=1, authors' own framing "highly significant for the intrathecal drug
+delivery into the brain". It (a) **breaks report 124's √(2Dt) model for this compartment** — transport
+is convective; (b) is **coextensive with the target** — the influx route *is* the perivascular space,
+which is what report 126 meant by "a reach that is not a geometry"; and (c) **has no rate** — no flux,
+no depth in mm, no concentration at depth, no canine lymphoma clearance. Regional heterogeneity cuts
+against it (midbrain best-equipped; the DLBCL pattern is not midbrain-restricted), and **size
+selectivity for a therapeutic-sized agent is unestablished in any species**.
+
+**Inventory:** the three-sub-compartment partition and 10 mm depth scale are `l6_site_resolution`'s
+(report 124). The bar is imported from `l6_intrathecal_arm`, never redefined — pinned by test.
+Sentinel `the_perivascular_residue_does_not_close_l6()` pinned to its own module by test.
+
+## Report 128 — perivascular convection model (L6, lymphoma): PARAMETER_SENSITIVE, route unchanged
+
+**Module:** `canine_onc.escape.l6_perivascular_convection_model` (25 exports)
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+Report 127 named the L6 residue — the perivascular pattern, characteristic of DLBCL — and
+refused it for having no rate in any species. This report supplies the rate and the refusal
+survives, but changes kind.
+
+**Why report 126's ceiling does not bind.** The spatial coverage ceiling's fatal clause is "the
+missed region is fixed, so repeats do not stack," which holds for a catheter bolus. Periarterial
+influx is driven by arterial wall motion on the cardiac cycle (PMID 30451853) and is modulable
+1.6-fold, including by optogenetic smooth-muscle drive with no neural activation (PMID
+37264158). A pulsatile, drivable field does not miss a fixed set, so exposure is a time average
+`k_eff = f_cov * k` rather than a log-removal per pass. Report 126 itself asked for "an arm
+whose reach is not a geometry — one carried to every cell by a process without a boundary";
+this is that arm, so this report executes report 126's prescription rather than correcting it.
+The ceiling still refuses every catheter arm.
+
+**Transport leg.** Advective reach `x = v·t·psi` using per-animal murine pial PVS velocities
+(PMID 36989300: 4.80, 10.38, 20.15, 29.98 µm/s) and canine CSF residence. The module uses the
+slowest animal (4.80 µm/s), which is below mean−sigma and is a measurement rather than a
+construct. Worst-case reach **10.36 mm** against the 10 mm parenchymal depth scale — a 1.036×
+margin, and 9.06× over report 124's diffusive ceiling. Péclet at the slowest animal is 369, so
+advection genuinely dominates. The conduit outruns the interstitial convective ceiling
+(~50 µm/min, PMID 30836968) by 5.8-fold at the slowest animal.
+
+**Effector leg.** Canine-anchored presence: CD163+ macrophages/microglia in dog perivascular
+brain lesions at proportions not different from parenchymal lesions (PMID 23651736, 8 dogs).
+The same population regulates CSF influx in mouse (PMID 36352225) and is CD68-co-staining
+phagocytic in human (PMID 24528486). Arm rate imported from
+`l6_effector_reach.arm_rate_per_day()` = 0.3289/day.
+
+**Result.**
+
+| sweep | verdict | closed | threshold |
+|---|---|---|---|
+| penetrating-PVS discount `psi` | PARAMETER_SENSITIVE | 410/2002 | `psi >= 0.9656` |
+| time-averaged coverage `f_cov` | PARAMETER_SENSITIVE | 348/2002 | `f_cov >= 0.3010` |
+| joint Monte Carlo (20k × 3 seeds) | does not close | 25.5–25.9% | — |
+
+**The refusal changed kind.** Reports 125 and 126 returned ROBUSTLY_OPEN at 0/2002 — refused by
+structure at every parameter value. This arm returns PARAMETER_SENSITIVE: the structure permits
+closure, the evidence does not decide it. First L6 arm in eighteen reports whose gap is two
+unmeasured numbers with computed thresholds rather than a missing mechanism or a geometric
+ceiling.
+
+**Post-hoc tuning declared and excluded.** The favourable construction raises joint closure to
+61.7%; both of its choices were made after seeing the conservative result, so they are a
+sensitivity and decide nothing.
+
+**Discrepancy recorded, not patched.** Report 127's `csf_surface_accessible=False` for the
+perivascular pattern conflates surface contact with conduit continuity; the periarterial space
+is the CSF influx route in the dog (PMID 29021222).
+
+**Inventory.** No numbers ported from another branch. Sources retrieved this session: PMID
+36989300, 30836968, 30451853, 37264158, 36352225, 23651736, 24528486. PMID 29021222 and 27511313
+were already in the platform from report 127.
+
+## Report 129 — self-correction to report 128 (L6, lymphoma): threshold 8.9x too strict, route unchanged
+
+**Module:** `canine_onc.escape.l6_perivascular_coverage_correction` (25 exports)
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+Report 128 imposed a binary reach gate at the full parenchymal depth scale and then multiplied
+by an independently swept coverage fraction. Those are one quantity, not two: the perivascular
+target is distributed along a branching conduit, so penetration depth IS coverage. Report 128
+called the full-depth requirement "conservative by construction"; it was a double count.
+
+**Correction.** Coverage derived from depth as the shell volume fraction of a space-filling tree,
+`f_cov(x, R) = 1 - ((R-x)/R)**3`. At the unchanged kill threshold `f_cov >= 0.3010`, required
+penetration falls from 10.0 mm to **1.125 mm** and the binding threshold from `psi >= 0.9656` to
+**`psi >= 0.1086`** -- 8.9-fold, 0.95 decades, with no measurement changed.
+
+**psi resolved by continuity, not swept blindly.** Murray's law, symmetric bifurcation, exponent
+3 gives diameter ratio 0.7937, hence velocity x0.7937 per generation for a calibre-scaled PVS
+annulus (area ~ d**2) and x0.6300 for a constant gap (area ~ d**1). The arm affords **9.6** and
+**4.8** bifurcations respectively at the platform's depth scale.
+
+| sweep | verdict | closed |
+|---|---|---|
+| generation count (1-20) | PARAMETER_SENSITIVE | 1499/2002 |
+| tissue radius (10-40 mm) | PARAMETER_SENSITIVE | 1196/2002 |
+| closure grid (6 gen x 5 radii x 2 exponents) | mixed | 20/60 |
+
+Both sweeps moved from minority-closing (report 128: 410/2002, 348/2002) to majority-closing.
+Majority is not closure.
+
+**Defect propagation: checked, none.** Every escape module referencing a depth scale or
+penetration bracket was searched for a reach-gate-times-coverage conjunction. Only report 128's
+decider has it. `l6_spatial_coverage_ceiling` uses coverage but never conjoins it with a depth
+gate.
+
+**No canine brain radius asserted.** PMID 31467332 (286 canine MRI scans, body weight 1.2-97.0
+kg) measured brain dimensions but its numeric values were not retrievable as text; the radius is
+swept, lower bound anchored at the platform's own depth scale. Report 128 is not rewritten --
+its threshold stands in the record as what the double-counted model gave.
+
+**Inventory.** No numbers ported from another branch. One source retrieved this session (PMID
+31467332), cited only as the reason to sweep rather than state the radius. All other quantities
+are the platform's own.
+
+## Report 130 — retraction of report 129 (L6, lymphoma): ROBUSTLY_OPEN, route unchanged
+
+**Module:** `canine_onc.escape.l6_conjunction_rule_restored` (14 exports)
+**Retracts:** report 129 / CP-104
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+Report 129 claimed report 128 double-counted penetration depth and relaxed the binding threshold
+8.9-fold. The claim is withdrawn: it averaged a **spatial** reach fraction into the kill rate,
+which report 120's conjunction rule forbids ("the least accessible sub-population sets the
+requirement") and which report 125 had already applied to refuse an arm whose reach of 0.3333
+"refuses closure at any kill rate".
+
+**Report 128 vindicated.** Its two conditions are two quantities, not one twice: the reach gate
+is the conjunction rule, and its coverage fraction is *temporal* -- "each target cuff spends some
+fraction of its time perfused" -- which legitimately averages for a reachable cuff. Temporal
+decorrelation does not move the penetration front.
+
+**Consequence: a stronger refusal.** Full spatial reach reinstates `psi >= 0.9656`, and report
+129's own Murray's-law resolution then refuses the arm outright:
+
+| PVS area scaling | velocity/generation | affordable generations |
+|---|---|---|
+| ~ d**2 (calibre-scaled annulus) | x0.7937 | **0.152** |
+| ~ d**1 (constant gap) | x0.6300 | **0.076** |
+
+The agent cannot pass one bifurcation. Sweep over generation count: **ROBUSTLY_OPEN 0/2002**
+under both exponents -- the verdict class of reports 125 and 126, not the parameter sensitivity
+of 128 and 129. Report 129 over-credited the arm 8.9-fold in psi, 9.5 generations too many.
+
+**Report 126's corollary was never broken.** It asked for "an arm whose reach is not a geometry
+-- one carried to every cell by a process without a boundary". Continuity gives convection a
+front, and a process with a front is a geometry. The corollary stands; the perivascular arm is
+refused by it like the fifteen before it.
+
+**Three iterations on one arm:** 128 priced it (PARAMETER_SENSITIVE), 129 mis-corrected it
+(PARAMETER_SENSITIVE, looser threshold), 130 restored the rule (ROBUSTLY_OPEN). The verdict never
+moved off OPEN; only the third reading refuses it for the right reason.
+
+**Nothing deleted.** Report 129's module, report and ledger entry remain in the tree; CP-104 is
+marked retracted with a pointer to report 130.
+
+**Inventory.** No new measurement. Derived from report 120's rule, report 125's application of
+it, report 126's corollary, report 128's measured inputs and report 129's Murray's-law resolution.
+
+## Report 131 — effector-modifying term (L6, lymphoma): new machinery, route unchanged
+
+**Module:** `canine_onc.escape.effector_modifier_term` (24 exports)
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+`cd47_phagocytic_arm` recorded that "the program model cannot express effector-modifying therapy
+of any kind... Every such agent is currently invisible to the simulator." Report 130 narrowed L6
+to exactly that class: with convection shown to have a penetration front, the only arms left are
+those needing no transport to the target -- a resident effector acted on by an agent that reaches
+the effector. This module supplies the missing term.
+
+**Form.** `k_modified = k_base * M`, multiplicative because the agent kills nothing. `k_base` is
+imported from report 122; `M` is measured.
+
+**M, from canine data.** PMID 34438760 (25 dogs, nodal lymphoma, 5 markers, 10 HPF/sample,
+Poisson GLMs; all 11 B-cell cases DLBCL). Published post-hoc estimates are on the log link, so
+within B-cell disease high vs low grade: CD163+ (M2) exp(+0.557) = 1.745x more, iNOS+ (M1)
+exp(-0.383) = 0.682x. M1:M2 ratio in high-grade DLBCL is 0.391 of low-grade, so restoring the
+low-grade profile multiplies it by **2.560x** -- the span the disease itself exhibits, not an
+assumed drug effect. Spearman CD204 vs iNOS = -0.449 (p<0.05), the matrix's only negative
+correlation, supports polarisation being a shift rather than independent growth.
+
+**Agent.** Liposomal MP-LPS (PMID 37223101): detoxified TLR4 agonist, 200-fold reduced cytokine
+induction, 10-fold lower pyrogenicity, in vitro M2-to-M1 reversal, enhancement of anti-CD20
+activity in murine xenograft (the platform's own L9-closing arm), and phase 1 tolerance in
+HEALTHY dogs to 10 ug/kg.
+
+**Result.** Base bracket 0.0275-0.3492/day x 2.560 = 0.0705-0.894/day against the 0.0990 bar:
+clears at the top, short at the floor, which needs 3.596x. Sweep over M (1-25x):
+**PARAMETER_SENSITIVE 1222/2002**.
+
+**What is different.** First L6 arm with **no penetration front** -- uptake of a blood-borne
+particle at the vessel wall is not transport along a conduit, so report 126's corollary does not
+refuse it structurally. The effector is resident at every cuff and canine-measured, so report
+120's conjunction rule has no unreached sub-population to point at, provided uptake holds. The
+binding unknown is whether a systemic liposome reaches a perivascular macrophage: unmeasured in
+any species, mechanistically plausible, not priced.
+
+**Deliverable regardless of verdict.** Repolarisation, effector-directed checkpoint relief and
+cytokine support are now expressible and priceable. The combination census that ran before this
+term existed could not see them and can now be re-run against them -- separate work this module
+makes possible rather than performs.
+
+**Inventory.** No numbers ported from another branch. Sources retrieved this session: PMID
+34438760, 37223101. Base rate and bracket imported from report 122.
+
+### Report 132 — `l6_perivascular_effector_composition`
+
+Prices the two quantities report 131 called unpriceable, and corrects one wrong parameter.
+
+- **Delivery priced.** Liposome uptake by perivascular macrophages is the mechanism of the
+  standard depletion method (PMID 32245674, 31541222, 20142564); PVMs take up glymphatic
+  tracer (PMID 38611644) and carry functional TLR4/MyD88. Against the MPLA macrophage EC₅₀
+  (87 ng/mL formulated, 367 ng/mL unformulated; PMID 41653941) and the canine ventricular CSF
+  volume the platform already owns, the intraventricular dose is 0.084–1.079 µg against a
+  75–350 µg systemically tolerated total: **69.5× margin at the worst corner**.
+- **Cycle time corrected.** `l6_effector_reach` records its cycle parameter as ASSUMED with
+  "no canine or murine measurement of this interval in hand". PMID 36389667 bounds it at
+  ≤2 h in the arm's own target class (human macrophages, B-NHL targets, CD20 antibody, CD47
+  blocked) — 12× tighter — and *refutes the serialisation the parameter encodes*, showing
+  single macrophages containing three targets at once. Resident bracket becomes
+  **0.3304–1.0477/day**; the floor clears the guarded bar by **3.34× with no modifier**.
+- **Not a transport arm.** A perivascular space exists only where a vessel has a tunica media
+  and two separable basement membranes, and PVMs are bounded by the same anatomy — arterioles
+  and venules >10 µm, not capillaries (PMID 32654560, 36644619; canine PMID 23651736). The
+  compartment and the effector domain are co-extensive, so report 126's corollary does not
+  refuse it. The claim is load-bearing with a single-counterexample falsifier.
+- **Composition is measured.** PMID 36389667 polarised to M1 with LPS+IFN-γ+GM-CSF and found
+  LILRB1/LILRB2 expressed at M0-like levels on M1/M2c with LILRB1 blockade still enhancing
+  ADCP — so the Δf lever (TLR4) and the τ lever (LILRB1) are independent by measurement. It
+  is a strict conjunction: LILRB1 blockade requires CD47 blockade *and* a CD20 antibody, both
+  of which the platform already holds. 12 CLL + 2 MCL patients.
+- **Verdict: OPEN.** Sweeping the in-vitro-to-in-vivo gap leaves it PARAMETER_SENSITIVE, and
+  the L6 enumeration gap (peripheral nerve, 16/37 dogs) blocks closure independently of any
+  arm. **L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.**
+
+### Report 133 — `l6_peripheral_nerve_sanctuary` (and the L6 partition edit)
+
+Closes the enumeration gap report 132 named, and makes L6 worse by doing so.
+
+- **Partition now has four sub-compartments.** Peripheral nerve (neurolymphomatosis) added to
+  `l6_site_resolution.L6_SUBCOMPARTMENTS` on five canine sources: PMID 27511313 (the named
+  taxonomy's own 37-dog cohort, PTCL 16/37), plus PMID 40702997, 24419974, 30129396 and
+  21900543 across **both** lineages. `enumeration_gap()` now derives its missing item, so the
+  finding closes automatically and no stale literal survives.
+- **It is the binding sub-compartment.** Reached by neither the intraventricular nor the
+  systemic route, so under report 120's rule it displaced the merely-deep intraparenchymal
+  one. `binding_subcompartment()` was corrected: accessibility dominates depth, because
+  ranking by `characteristic_depth_mm` alone scores a barrier-limited compartment 0.0 and
+  would have hidden it.
+- **The refusal rests on experiments that were run.** Two canine cases record therapy given
+  and the compartment not cleared — chemotherapy with persistent CSF pleocytosis
+  (PMID 40702997) and lomustine plus irradiation "ineffective" (PMID 24419974). Report 034:
+  a finite outcome refutes.
+- **The deficit is the target surface signal, not the effector.** Resident endoneurial and
+  epineurial subsets exist (PMID 32284604, 32322888); the resident endoneurial population is
+  measured *sufficient* for antibody-directed phagocytosis under ≥95% depletion of circulating
+  cells (PMID 29153611); the pool is replaced from circulating monocytes that "engraft
+  efficiently" (PMID 32284604), so a modified effector crosses the barrier as a cell rather
+  than as an agent — report 126's requirement met by trafficking. And the transferred rate
+  bracket (0.3304–1.0477/day) clears the guarded bar at its worst corner with the required
+  multiplier at **0.2996, below one**. What is missing is an opsonin that reaches the
+  endoneurium of a nerve trunk, on a subtype that carries it: the barrier is non-uniform
+  (fenestrated ganglionic vessels, PMID 1960538) but trunks and nerve bundles in other organs
+  are sealed, and the associated subtype is PTCL against a CD20-only opsonin.
+- This is the **fourth** instance of the `ARM_TABLE` defect: it prices kill rates, and this
+  compartment needs an agent that marks a target and kills nothing. Not invented here.
+- **Verdict: OPEN. L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.**
+
+### Report 134 — the target-marking term (`l6_target_marking_term`)
+
+- Supplies the term **both** unserved L6 patterns failed on in report 133: a pro-phagocytic
+  **surface marking on the target**, which the `ARM_TABLE` has never been able to express. Fourth
+  instance of that defect; this one is paid rather than inventoried.
+- **Mechanism:** surface calreticulin translocation is an ER-stress event in cells that *do not
+  die* (PMID 24480782, 27893426), so report 118's refusal of radiation as a kill arm — MOMP
+  dependence, division gating — does not reach it. `l6_effector_reach` predicted exactly this;
+  no kill credit is taken.
+- **Why it is not a delivery arm:** a photon beam's reach is a geometry but not a *transport*
+  geometry — no penetration front, no diffusion length, no convective boundary. The barriers that
+  stop every delivered agent in this route are transparent to it. This is how report 126's
+  corollary is answered without a transport claim.
+- **Priced against canine data.** 10 × 3 Gy = 30 Gy → 75 Gy₂ BED versus the beagle sciatic-nerve
+  paresis ED₅₀ of 22 Gy single dose → 264 Gy₂ (PMID 12118540): a **3.52× margin**, ROBUSTLY_CLOSED
+  across α/β 1.5–4. The 3 Gy fraction sits inside the 2.5–4 Gy band demonstrated in **46 dogs**
+  (PMID 16355679), and the 2 and 4 Gy points where ecto-CRT was measured bracket it — **no dose
+  extrapolation**.
+- **Adverse finding, recorded:** radiation up-regulates CD47 and PD-L1 via ATR across human solid
+  tumour cells and that rise *prevents* phagocytosis (PMID 35687697). The arm survives only
+  effector-side (anti-SIRPα on trafficking monocytes), where a rising ligand has no receptor to
+  signal through. The canine reagent class that exists — high-affinity SIRPα variants antagonising
+  canine CD47, axis "conserved biochemically and functionally", 100% cures with canine anti-CD20
+  (PMID 27856424) — is on the **penalised**, barrier-crossing side.
+- **Advance:** the cranial sub-compartments' marking requirement is now **met** — one field, and
+  34 of 46 dogs have planned dose-volume coverage of exactly it.
+- **Residue, two named numbers.** (1) Per-fraction marking probability must exceed **0.5792** over
+  25 × 2 Gy; unmeasured in every species because all studies report MFI, not per-cent positive →
+  PARAMETER_SENSITIVE 336/2002. (2) Field enclosability fails on **3 of 4** canine
+  neurolymphomatosis reports, and the same parameter irradiates the marrow supplying the effector.
+- **Verdict: OPEN. L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.** The deficit moved from an
+  unpriceable missing term to two falsifiable numbers — one of them a single flow-cytometry gate away.
+
+### Report 135 — marking completeness (`l6_marking_completeness`)
+
+- **Corrects report 134's own premise.** The marking completeness was called unmeasured because
+  studies report fluorescence intensity, not per-cent positive. But PMID 31807524 reports a
+  **median** fluorescence intensity, and a median is a rank statistic: a 1.5–2.4× median shift
+  constrains how much of the population moved. Computed instead of deferred.
+- **Result 1 — the implied marked fraction never meets the requirement.** Two-population log-normal
+  mixture, σ_g swept 1.2–2.5: implied **0.2548–0.5000**, saturating at 0.5 because a median says
+  nothing above one half. Required **0.5386–0.5792**. Gap at the arm's best corner: **0.0386**, in
+  the wrong direction. `sweep_flow_spread` → **ROBUSTLY_OPEN, 0/2002** — no spread value closes it,
+  so the falsifier cannot succeed.
+- **Result 2 — the disseminated stratum is REFUTED, not open.** Canine total-body tolerance is
+  measured in species: 450 cGy is the "barely 'lethal' dose" (n = 39, PMID 10360586), 10 Gy is
+  "uniformly lethal in dogs" (PMID 9039935). That budget buys **2 marking fractions**, demanding
+  **p > 0.99998** against a ceiling of 0.50. Covers **3 of 4** canine reports. Corroborated: dogs on
+  doxorubicin protocols still present with nerve disease, and the one canine in-compartment
+  irradiation experiment was "ineffective" (PMID 24419974).
+- **Result 3 — the enclosable stratum reduces to one unowned number.** At p = 0.50 and 25 × 2 Gy,
+  the compartment clears only if its burden is below **3.36 × 10⁷** cells. Assuming the full
+  systemic lethal burden instead needs **32 fractions = 64 Gy, 9 Gy over** the canine ceiling. The
+  sanctuary burden is **not assigned** — that is report 129's retracted move.
+- **Negative result:** phosphatidylserine, the candidate second eat-me route, is exposed by
+  irradiation **and is tolerogenic**; the published working combination blocks it (PMID 19887482).
+  The L6-vs-L9 distinction is kept (tolerogenic clearance still removes the cell) but no magnitude
+  is taken — that PS is on vasculature, not lymphoma cells.
+- **Verdict: L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.** A stratum claim is not a
+  population claim (report 040). Both of report 134's residues are now decided: one bounded against
+  itself, one refuted.
+
+### Report 136 — the arm class the enumeration missed (L6, canine lymphoma)
+
+`canine_onc.escape.l6_barrier_modulation`. Inventoried here per the AGENTS.md porting rule.
+
+**Enumeration gap, against a NAMED external taxonomy** (invariant 7). Five arm classes, partitioned
+by how the effect reaches a cell behind the barrier. Three were priced and refused by this platform
+(field-deposited → reports 118/123/134/135; transported → 122–124; trafficking/replicating → 125).
+**Two had never been enumerated**: barrier-modulating, and Type II ER-targeted photodynamic.
+External sources for the taxonomy: PMID 41079658 (photoactivated type II ICD inducer), PMID 25140900 (the named list: Photofrin, hypericin, Foscan,
+5-ALA), PMID 25941621 (ICD detection consensus).
+
+**New canine evidence.** PMID 28912896 — low-frequency focused ultrasound + intravenous
+microbubbles, 10 aged beagles (9–11 y), MRI-guided whole-hemisphere BBB opening; permeability up in
+all 10 animals, mean 19 ± 11 % vs untreated hemisphere; single or 4 weekly treatments; 1 adverse
+event resolved in 24 h; barrier intact and no tissue damage on follow-up MRI; prefrontal
+microhaemorrhage comparable treated-vs-control. In-species, not tumour-bearing.
+
+**Platform statements qualified** (`the_platform_statements_this_qualifies()`, quoting both
+verbatim from `l6_spatial_coverage_ceiling`):
+`THE_MISSED_REGION_IS_FIXED_SO_REPEATS_DO_NOT_STACK` is correct for convection and does not
+transfer to a steered, repeatable focus; `L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM` is correct for an
+agent that traverses an intact barrier and does not reach one that modulates it.
+
+**Decision: PARTIAL, NOT DURABLE.** Four independent refusal grounds
+(`why_this_does_not_close_l6()`): delivery term not marking term (report 135's 0.50 ceiling
+stands); 19 ± 11 % is not a reach of one under report 120's rule; brain not the binding peripheral
+nerve compartment (report 133); cohort carries no tumour. Claim graded **TRANSFERRED**,
+`load_bearing=False`, transferred_value 0.19.
+
+**Second class recorded OPEN and unpriced.** `pdt_depth_versus_the_refused_geometries()` records
+that the photodynamic class **cannot be refused on depth**: measured effect depth 2 cm in rat brain
+(PMID 31441057) vs the platform's 10 mm parenchymal scale and 0.0657–1.1436 mm intraventricular
+bracket — 17.5× the best refused penetration. Measured 630 nm 1/e depths from 12 patients
+(PMID 15847585) are carried to show the platform would have compared the wrong quantity. Unpriced
+because PMID 22193987 carries Author Correction PMID 29737376; cited as corroborating, no number
+taken.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 137 — report 135's refutations are withdrawn (L6, canine lymphoma)
+
+`canine_onc.escape.l6_marking_identifiability`. **Corrects report 135 / CP-110**, marked corrected
+rather than deleted — the disposition report 130 used for report 129 / CP-104.
+
+**The error.** Report 135 inferred a marked *fraction* from a published **median** ecto-CRT fold
+using a two-population log-normal mixture. Its rank-statistic insight stands; the inference drawn
+from it does not, in two independent ways, both found by forward-simulating the platform's own
+estimator rather than by re-reading the argument.
+
+1. **Censoring.** `implied_marked_fraction` solves an equation derived under `p < 0.5`. Above that
+   the median sits inside the marked population and the fold is uninformative.
+   `identifiability_monte_carlo()` recovers every fraction below 0.5 and returns **1 distinct
+   value** for all true fractions 0.55–0.99. The requirement (0.5386–0.5792) lies **inside** the
+   censored region.
+2. **Inverted conservatism.** `overlap_raises_the_floor()` shows the implied fraction rising
+   monotonically with marked-population spread (0.5013 → 0.5291 → 0.6276 → 0.7065 → 0.7614),
+   against the docstring's "overlap would lower the implied fraction, never raise it". Clean
+   separation gives the lowest admissible fraction — conservative for closure, anti-conservative
+   for refutation.
+
+**Withdrawn** (`withdrawn_findings()`, 3 entries): `implied_ever_meets_requirement = False`;
+`sweep_flow_spread` ROBUSTLY_OPEN 0/2002 as a robustness verdict; `disseminated_stratum_is_refuted`
+REFUTED → **UNIDENTIFIED**. `l6_marking_completeness` is retained unchanged with `superseded_by`
+markers on the affected returns and an explicit withdrawal entry in the sweep's `contingent_on`.
+
+**Still standing:** the canine total-body dose arithmetic (PMID 10360586, PMID 9039935), the
+phosphatidylserine negative result, the rank-statistic insight.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** `restratified_decision()` — withdrawing a
+refutation returns a stratum to open, never to closed. Claim graded **DERIVED**,
+`load_bearing=False`, two stipulated-and-unassigned inputs (marked-cell fold; marked-population
+spread).
+
+**Seventh defect form** (`the_seventh_form_of_the_defect_class()`): a parameter swept against a
+quantity whose estimator is censored at the decision boundary. Enumerated, not detected — the audit
+remains at 3 of 7 forms covered syntactically.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 138 — the Type II photodynamic class, priced in species (L6, canine lymphoma)
+
+`canine_onc.escape.l6_photodynamic_arm`. Prices the second of the two classes report 136 found
+unenumerated; the L6 arm-class enumeration is now complete against the named external taxonomy.
+
+**In-species evidence** (`canine_photodynamic_series()`, 5 entries, each carrying its own limit):
+PMID 19159117 (7 dogs, spontaneous distal-radius OSA, interstitial fibre, necrotic volume
+21,305 mm³ vs tumour 6,108 mm³, MRI + histology); PMID 37715623 (5 dogs, spontaneous, G-chlorin e6
+vascular-targeted, 3 complete remissions, one fistula); PMID 19379319 (6 dogs, spontaneous TCC,
+5-ALA, PFI 4–34 wk in 5/6, vomiting 70%, one death); PMID 37211857 (4 dogs, orthotopic prostate,
+damage depth 1–2 mm — the constraining number); PMID 15150727 (porfimer sodium distribution varies
+markedly between species, so nothing is transferred).
+
+**Escapes** (`the_two_refusals_this_class_escapes()`): the dose-budget cap, because selectivity is
+pharmacological rather than dosimetric; and the surface-penetration refusal, because a placed
+source is not a surface — equivalent radius 17.2 mm, **15×** `penetration_bracket_mm()`'s upper
+bound.
+
+**Still binding:** report 126's corollary (`FIFTEEN_TIMES_A_GEOMETRY_IS_STILL_A_GEOMETRY`) and
+report 137's identifiability finding (`NO_MARKING_CREDIT_IS_TAKEN_HERE`; the marking floor is not
+identifiable, so no marking credit and no kill rate are taken).
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.**
+`placement_refuses_the_disseminated_stratum()` — the limiting quantity moves to placement; the
+binding sub-compartment is disseminated peripheral nerve (0.75 scope) where a fibre cannot be
+placed; the refusal is **structural**, `no_value_of_the_treated_volume_rescues_it=True`. Claim
+graded **TRANSFERRED**, `load_bearing=False`, scope `stratum` 0.25 with `scope_basis`.
+
+**Self-application of report 137's seventh form.** `why_this_refusal_is_not_sweepable()` records
+that this module's first draft contained a degenerate treated-volume sweep (inner function
+returning one value for all 2002 samples) that would have read as ROBUSTLY_OPEN. Removed, not
+annotated.
+
+**Remaining open sub-class:** sonodynamic activation by focused ultrasound with sonoluminescence —
+`what_the_sonodynamic_subclass_would_change()`, `canine_in_species_evidence = 0`, status OPEN,
+deliberately unpriced.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 139 — the sonodynamic arm, modelled (L6, canine lymphoma)
+
+`canine_onc.escape.l6_sonodynamic_arm`. Prices the sub-class report 138 left OPEN. Imports
+`GUARDED_BAR_PER_DAY` from `l6_intrathecal_arm`; defines no bar of its own.
+
+**Structural difference** (`THE_REACH_IS_A_PRODUCT_OF_TWO_NON_GEOMETRIES`): reach = pharmacological
+sonosensitiser accumulation × steerable acoustic field. Neither factor is a dose budget or a
+geometry, which every prior L6 refusal rested on. `THE_PERIFOCUS_EFFECT_IS_THE_STRUCTURAL_
+DIFFERENCE`: necrosis in the focus area, apoptosis in the **perifocus** area, normal brain intact
+(PMID 29350596) — first candidate for infiltrating cells rather than a mass. Mechanism ROS-
+dependent, established by edaravone scavenger ablation.
+
+**Evidence ladder** (`sonodynamic_evidence_ladder()`, 4 rungs, **no canine rung**): human phase I
+topical ALA on cutaneous neurofibroma, 4 transfers (PMID 33470897); mouse glioma SDT+HIFU, 3
+(PMID 29350596); rat 220 kHz transcranial MRgFUS, 3 (PMID 30522817); porcine safety, 4 brains per
+sensitiser, 2 transfers (PMID 34235081).
+
+**The model.** `apoptotic_index_ratio()` → 38.6×, denominator-free, **not** a median fold.
+`required_apoptotic_fraction(2.0)` → 0.1796 against the 0.099/day guarded bar.
+`cells_per_field_that_would_meet_the_bar()` → **237**.
+`sweep_cells_per_visual_field()` → **PARAMETER_SENSITIVE, 387/2002**; clears at 150 cells/field
+(1.68× margin), falls short at 1500 (6.89× shortfall). A genuine sweep — the inner test returns
+both outcomes — unlike the degenerate one report 138 removed.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** `the_denominator_is_unowned()` —
+`is_assigned_here=False`, `threshold_is_inside_the_bracket=True`, precedents named (reports 129 and
+137). `the_stratum_problem_survives_the_model()` — topical delivery does not reach a deep nerve
+trunk, report 120's rule binds, 4 transfers enumerated, porcine craniotomy caveat recorded. Claim
+graded **TRANSFERRED**, `load_bearing=False`, scope `stratum` 0.25, two stipulated-and-unassigned
+inputs.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 140 — the field denominator is not recoverable (L6, canine lymphoma)
+
+`canine_onc.escape.l6_field_denominator`. **Refutes report 139's own proposed avenue**, recorded
+rather than left standing.
+
+**The refutation** (`report_139s_proposed_avenue_is_refuted()`, verdict REFUTED): a high-power field
+is not a defined area, so a per-field count does not carry a density. Named sources: PMID 2626364
+(volume-corrected mitotic index, built because "[t]he microscope fields vary in size in different
+microscopes"), PMID 32150458 (restated for digital pathology). The denominator belongs to the
+source study's microscope, not the tissue; no other paper supplies it.
+
+**What the search established.** `derived_field_area_mm2()` → **0.0716 mm²** from paired indices on
+one material (42.6/mm², 30.5/10 HPF, PMID 12181262); `nominal_field_area_mm2()` → **0.2376 mm²**
+(optics: FN 22 at 40×). `field_area_bracket_mm2()` → spread **3.32×**, with
+`derived_value_is_the_neurofibroma_study_s_field = False`.
+`required_nuclear_density_bracket()` → **996–3305 /mm²**, `both_ends_inside_the_plausible_sweep =
+True`. `sweep_nuclear_density()` → **PARAMETER_SENSITIVE, 537/2002**, at the more favourable field
+area.
+
+**Eighth defect form** (`the_eighth_form_of_the_defect_class()`): a quantity derived from a count
+per unspecified field carries non-recoverable denominator uncertainty. Cheap check —
+`USE_IT_AS_A_RATIO_NEVER_AS_A_DENSITY`. Report 139 is held to it and passes. Forms enumerated 8,
+covered syntactically still 3; enumerated and not detected.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** Claim graded **DERIVED**, `load_bearing=False`,
+two stipulated inputs, the second of which disclaims the transfer the module does not make.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 141 — the combination priced, and report 134's omission (L6, canine lymphoma)
+
+`canine_onc.escape.l6_cycle_conjunction`. The first **combination** pricing in the L6 sequence, and
+a correction to a prior report.
+
+**The combination**: report 138's uncapped cycle count × report 137's marking floor (0.4922) ×
+report 133's resident nerve effector (0.3304–1.0477/day). `MARKING_IS_NOT_KILLING` — the naive pass
+(32 cycles leave no cell unmarked) conflates marking with clearance and ignores interval regrowth.
+
+**The operator**: `cycle_multiplier(p, r, dt)` = `[(1−p) + p·exp(−r·dt)]·exp(g·dt)`, with `g` the
+programme growth bar (cached; `program_closure_summary` recomputes the programme and cannot be
+called inside a sweep).
+
+**The finding** (`THE_INTERVAL_HANDS_BACK_WHAT_THE_CYCLE_REMOVES`): at the weekly interval canine
+evidence demonstrates and the floor effector rate, the multiplier is **1.0449 > 1** — the burden
+grows, and no cycle count eradicates. `largest_interval_that_shrinks()` → **6.2 d** at the floor
+rate, **7.5 d** at the ceiling. Cost where it does shrink: 367 cycles/367 d (daily, floor rate);
+64 cycles/224 d (3.5 d, ceiling rate) against `CANINE_DEMONSTRATED_WEEKLY_CYCLES = 4`.
+`minimum_marking_fraction_at_interval(7.0, r_lo)` → **0.5188**, above report 137's floor and inside
+its censored region. `sweep_marking_fraction_at_the_canine_schedule()` → **PARAMETER_SENSITIVE**,
+0.3931.
+
+**The correction** (`report_134_understated_its_requirement()`,
+`THE_OMISSION_RAN_TOWARDS_CLOSURE`): `unmarked_fraction_after_course` omits interval regrowth, so
+report 134's required per-fraction marking probability rises **0.5792 → 0.6154** once the growth bar
+over a 25-day course is included. Understatement 0.0362, direction **towards closure**.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** `every_term_moves = "away from closure"`. Claim
+graded **DERIVED**, `load_bearing=False`; the independence assumption is declared conservative *for a
+refusal*, which is the safety direction report 135 got backwards.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 142 — the marking stack refused on a shared node; report 141's cap omission
+
+**Module:** `canine_onc.escape.l6_marking_independence` (19 exports). **Route moved:** no.
+**Programme:** 9 closed / 1 partial (L6) / 0 open → NOT DURABLE.
+
+Two findings, both self-correcting the sequence:
+
+1. **The fraction cap report 141 omitted.** `MAX_TOLERATED_CANINE_FRACTIONS = 25`
+   (`l6_target_marking_term`, a module report 141 already imports) bounds the course. Report 141
+   reported the daily corner as `{'shrinks': True, 'cycles': 367}` — **14.68×** the cap. Applying
+   the cap requires a per-cycle multiplier ≤ **0.4208** and raises the weekly marked-fraction
+   requirement from report 141's 0.6154 to **0.8611** at the floor effector rate (0.7764 at the
+   ceiling). The 1, 2 and 3.5 day intervals become infeasible at any marked fraction. This
+   **inverts report 141's schedule reading**: it searched for the largest interval that still
+   shrinks (6.2 d, pointing at compression); the cap selects a *longer* interval —
+   **9.6 d / 14 fractions** at the floor rate, 4.2 d / 9 at the ceiling. Ninth form of the defect
+   class; coverage stays 3 of 9.
+2. **The combination search over marking arms is closed by mechanism.** Under independence the
+   requirement needs three mechanisms at 0.5 each (0.875 ≥ 0.8611); sweeping per-arm probability
+   over (0.05, 0.95) for a three-arm stack gives PARAMETER_SENSITIVE 469/2002. The premise fails:
+   eIF2α phosphorylation is *required* for ecto-calreticulin exposure (PMID 25749194) and is
+   suppressible at that single node (PMID 32938586, B7-H4 on doxorubicin). Radiation,
+   photodynamic and sonodynamic ER stress, proteasome inhibition and anthracyclines all sit
+   upstream of it, so the stack's marked fraction is bounded by the eIF2α-competent fraction
+   regardless of arm count. The only demonstrated bypass — a calreticulin–vGPCR fusion carried to
+   the surface (PMID 21270533, PMID 23166014) — requires stable transfection **in culture**, and
+   the other node-independent marking is an exogenous opsonin, report 133's unmet term.
+
+**The dilemma (`THE_DILEMMA`).** In-situ marking that reaches the endoneurium shares a single
+suppressible node; marking independent of that node has no in-situ route to a nerve trunk. Of
+**7** mechanisms enumerated, **0** are both. Neither horn is a missing measurement.
+
+**Sources credited:** PMID 25749194, PMID 32938586, PMID 33243969 (ICD marker methodology),
+PMID 21270533, PMID 23166014. Composed with the platform's own fraction cap
+(`l6_target_marking_term`), report 133's resident nerve effector bracket and report 141's operator.
+
+### Report 143 — every axis of the L6 marking operator priced to its limit
+
+**Module:** `canine_onc.escape.l6_axis_exhaustion` (17 exports). **Route moved:** no.
+**Programme:** 9 closed / 1 partial (L6) / 0 open → NOT DURABLE.
+
+Prices all four free quantities of the operator
+`[(1 − p) + p·exp(−r·dt)]·exp(g·dt)` against `multiplier^25 · B0 < 1`, at the weekly interval and
+the larger lethal burden:
+
+| axis | headroom | why it stops |
+|---|---:|---|
+| marking arms `p` | **0.0000** | report 142: shared eIF2α node |
+| effector rate `r` | **0.0852** | finite asymptote; bracket ceiling captures **99.4%** |
+| growth suppression `g` | **0.1967** | largest axis, only at complete arrest |
+| sanctuary burden `B0` | **circular** | 6.29–8.88 logs of in-sanctuary debulk |
+
+- **The effector axis is nearly spent.** A perfect effector still requires 0.7759; report 133's
+  bracket ceiling already delivers 0.7764. Boosting the effector buys **0.0005**. This settles the
+  question left open since report 131 — the effector was never the binding term and cannot be made
+  into one, and narrowing the 3.17× bracket is not worth doing for closure.
+- **Growth is the largest axis and sub-linear.** A 50% cut buys 0.0830 of the 0.1967 total, because
+  the term is exponential in the interval. At `g = 0` the requirement is `1 − cap` at every
+  interval.
+- **Consistency check that validates the operator.** The `g = 0` limit gives **(0.5386, 0.5792)**
+  over the burden sweep — *exactly* the bracket report 137 derived independently from the mixture
+  estimator (`requirement_sits_inside_the_blind_spot`). Two routes agreeing on the same pair is
+  evidence the operator is right. It also shows report 134's original 0.5792 was the correct limit
+  of the right calculation, not an error; reports 141/142 raised it by adding regrowth and the cap,
+  which the limit excludes by construction. Report 134 is retained unchanged.
+- **The residue.** Every axis at its limit simultaneously leaves **0.5792**, 0.0792 above report
+  137's censoring point, so the verdict is **UNDECIDABLE ON THE AVAILABLE STATISTIC** — reached
+  from a second direction — and explicitly *not* impossibility. `sweep_sanctuary_burden` is
+  PARAMETER_SENSITIVE at 136/2002.
+
+**Scope limit (`what_this_exhaustion_does_not_cover`).** This exhausts the marking-plus-phagocytosis
+operator only. A cytotoxic reaching the endoneurium at lethal concentration is outside it and was
+refused separately by reports 111–132 on delivery grounds.
+
+**Audit side-effect worth recording.** `audit_dependent_quantities()` went 18 → 21 findings:
+`prose_only_values` now flags the (0.5386, 0.5792) pair in `l6_cycle_conjunction` and
+`l6_marking_identifiability`. Report 143 makes that pair computable from owned constants
+(`1 - required_cycle_multiplier(burden=b)` over `LETHAL_BURDEN_SWEEP`), so the findings became
+spurious — but `_ownership()` is AST-based and cannot see computed ownership. Hard-coding the pair
+to silence it would create `duplicate_ownership` drift risk, so the code is unchanged and the
+residue is recorded. `no_drift_detected` stays True.
+
+### Report 144 — bound-enforcement detector, CLOSED-route re-audit, and a near miss
+
+**Module:** `canine_onc.escape.bound_enforcement_audit` (21 exports). **Route moved:** no.
+**Programme:** 9 closed / 1 partial (L6) / 0 open → NOT DURABLE.
+
+Builds the mechanically decidable sibling of report 142's ninth form: *a numeric bound declared and
+never compared, constructed with, passed as a bound, or carried as data* — searched across the
+package **and its test suite**. Syntactic coverage of the defect class rises **3 → 4 of 9**.
+
+Live census: **16** numeric bounds declared, **15** enforced, **1** not.
+
+**Five refinements, each forced by the detector flagging correct code:** numeric values only;
+package-wide search (`DISSEMINATION_DETECTION_FLOOR_CELLS` is declared in `cd47_phagocytic_arm`,
+tested in `cd47_response_ratio`); arithmetic as application by construction
+(`hi = s_hi * SINGLE_AGENT_KILL_CEILING_PER_DAY`); parameter aliasing plus unit-suffix stripping
+(`window > cap_days`; `_PER_MIN` is "per minute", which drops `HBRT_DOSE_RATE_CGY_PER_MIN` while
+keeping `INTERSTITIAL_VELOCITY_CEILING_UM_PER_MIN`); and **the test suite as part of the search**.
+
+**CLOSED-route re-audit: clean on this form.** The L4 ceiling is applied by construction, the L10
+constant is a reported answer, and the combination engine's `SINGLE_TRAIT_MARGIN_FLOOR` is
+recomputed and asserted in the suite every run. No CLOSED lymphoma route commits the ninth form.
+
+**The near miss (`THE_NEAR_MISS`).** `SINGLE_TRAIT_MARGIN_FLOOR = 1.6936` looked like the package's
+first real drift: over *every* single-trait corner the weakest is CNS:antigen_negative at 1.0990×,
+not CNS:adherent at 1.6936×. It is not drift — the suite recomputes the floor over a family that
+excludes antigen_negative (`not dict(c.traits)["antigen_negative"]`) and pins 0.167662/day.
+`systemic:antigen_negative` at 4.2960× confirms antigen loss is weak in the CNS specifically, which
+is why the antigen-independent stack handles it. Without refinement 5 this report would have
+published a false drift claim and changed a correct constant — the same shape of error as report
+141's, committed while building the detector for it. The constant's comment now carries its scope.
+
+**The one genuine finding is report 139's own.** `NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2 = 100.0`
+appears once, at its definition. Not a wrong number — the apoptotic indices were measured at that
+fluence — but it bounds a *single* exposure, and no cumulative-fluence check exists anywhere, which
+became live when reports 141 and 143 made repetition central. Left in place, gap recorded.
+
+## Report 145 — numerical detector for censored estimators (`estimator_saturation_audit`)
+
+`src/canine_onc/escape/estimator_saturation_audit.py` closes the seventh defect form by running the
+package's own estimators rather than parsing them. 111 public single-numeric-argument functions are
+probed over a 51-point grid; 7 hold a contiguous plateau over at least a quarter of their finite
+outputs while varying somewhere.
+
+**Validation.** The scan independently rediscovers report 137's censored estimator:
+`implied_marked_fraction` plateaus at exactly **0.5** across **94.4%** of its probed range, which is
+the censoring point report 137 derived by bisecting the mixture CDF. Two routes, same number;
+asserted in the suite.
+
+**Triage (by hand, not by the detector).** 1 known defect (the validation above); 4 legitimate
+saturations (`max_sensitive_count` — an integer count; `required_depth_logs` — floors at zero below
+one fold; `largest_interval_that_shrinks` — a true asymptote, report 141; `coverage_required_for_logs`
+— a coverage cap); 1 intentional `log(0)` clamp outside its swept domain
+(`implied_rate_from_apoptotic_index`, binding only below ~42.5 cells/field against a swept 150–1500);
+1 **latent risk** (`required_compartment_rate` returns its bracket top of 3.0/day on failure, but
+returns 0.192–0.213/day across its real seeding domain of 1e-8 to 1e-4 and never reaches the
+endpoint — recorded as RISK, NOT DRIFT, with a test that fails if it ever does).
+
+**One active defect found and fixed.** `tpot_closure_ceiling_days` (`l6_sphase_ceiling`) had no
+domain guard and raised `a compartment arm at or below the bar holds nothing` from
+`l6_combined_arm_audit` for every steroid fraction below ~0.56. It now validates `[0, 1]` and
+re-raises naming the trial Tpot and combined rate. In-domain values preserved exactly: 0.6 → 4.5271 d,
+0.8 → 5.2074 d, 1.0 → 6.1281 d, against a bracket top of 40. **The fix is visible in the scan** — the
+function dropped off the flagged list because the out-of-domain probes now raise.
+
+**Recorded against the author.** Three drafts of the probe, and the first draft of that fix, each
+acted on a quantity without consulting the bound that governs it — report 141's error, four times,
+inside the detector built to catch it. Kept in `THE_PROBE_KEPT_COMMITTING_THE_ERROR_IT_HUNTED`.
+
+**Defect-class coverage: 4 → 5 of 9** (four syntactic, one numerical). Blind to estimators with more
+than one numeric argument and to plateaus narrower than a quarter of the grid. **No route moves; L6
+remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 146 — receptor-carrying effector, the third horn (`l6_receptor_carrying_effector`)
+
+`src/canine_onc/escape/l6_receptor_carrying_effector.py`. Two findings.
+
+**1. The dormancy gate points the wrong way.** The coupled L5×L6 cap `beta + phi*kp` has
+`d(cap)/d(beta) = 1 > 0` — a larger wake rate makes closure *easier*, because a woken cell enters the
+compartment where the kill applies. Verified over **405 parameter combinations, 0 violations**. The
+conservative corner is `beta = 0`, and closure there is closure for every `beta >= 0`, so
+`coupled_closure`'s OPEN-because-`beta`-is-unmeasured gate withholds closure pending a bonus. Pricing
+the lower bound `phi*kp` costs nothing in rigour and removes one of the coupled route's two unmeasured
+bases **without measuring it**. This half rests on no transfer.
+
+**2. Report 142's dilemma has a third horn.** Both of report 142's horns (endogenous eIF2α-dependent
+marking; exogenous opsonin with no route to a nerve trunk) supply recognition **to the target**, as a
+molecule that must arrive. A genetically encoded receptor supplies the **effector** instead — and
+report 133's own third term already measures that monocyte-derived macrophages engraft into the
+resident PNS pool, so *the agent never crosses, the cell does*. It is therefore **not a delivery arm**
+and report 126's corollary does not refuse it. `named_recognition_routes()` → **1 route that is both
+node-independent and in situ, where report 142 counted 0**. No module in the package's 150 had
+mentioned a receptor-carrying phagocytic effector: the enumeration had a hole, not a refused entry.
+
+Phagocytosis is the matched kill for a dormant pool — `cd47_phagocytic_arm` already carries
+`momp_dependent=False` ("engulfed and destroyed in a phagolysosome"), and engulfment needs no S-phase,
+no MOMP and no caspase cascade, which is exactly why a division-gated cytotoxic cannot serve as `kp`
+against dormancy at all.
+
+**The requirement.** At `beta = 0` with a resident effector (`phi = 1.0`, the `trafficking` flag
+`SanctuaryReach` already carries) the cap is `kp` itself, so `kp >= 0.099/day`. Against the
+compartment's own 0.3304–1.0477/day bracket that is a **retained-efficiency requirement of 29.96% at
+the floor, 9.45% at the ceiling**. For contrast a non-trafficking small molecule needs 0.4421/day at
+report 105's pessimistic φ. `sweep_receptor_efficiency()` → **PARAMETER_SENSITIVE, 31.17%**.
+
+**Canine grounding and where it stops.** Canine CD20 CAR-T: >70% transduction, antigen-specific
+cytotoxicity against canine B-cell lymphoma, no activity on CD20-negative targets (PMID 32329214,
+PMID 34408098). Human CAR macrophages: antigen-specific phagocytosis, tumour clearance, survival
+benefit in two xenografts (PMID 32361713). **No canine CAR-macrophage exists** — the receptor is
+canine in a T cell, the macrophage platform is human, and both transfer directions (species, and
+effector lineage) are named in the provenance.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.** The binding gap is
+that no receptor-directed phagocytic rate has been measured on this platform's footing in any
+species, so 29.96% is a requirement and not a value.
+
+## Report 147 — the diseased-nerve permeability hypothesis, refuted (`l6_diseased_nerve_permeability`)
+
+`src/canine_onc/escape/l6_diseased_nerve_permeability.py`. A negative result, grade **CONTRADICTED**.
+
+**The hypothesis.** Report 133's term 2 credits a *systemically transferred* antibody for
+antibody-initiated endoneurial demyelination (PMID 29153611, *Immunization, Passive*,
+*Blood-Nerve Barrier*), while term 6 says an opsonin cannot reach the endoneurium. If term 6 was
+evaluated on a healthy nerve, an anti-CD20 opsonin would reach a lymphoma-infiltrated one, the
+antibody-directed bracket 0.3304–1.0477/day would apply to its own mechanism with **no efficiency
+transfer**, and the arm would close on existing numbers.
+
+**The contradiction is real and the human evidence supports the hypothesis**: PMID 32492544 reports
+that involved nerves "usually" show contrast enhancement, PMID 30741017 a gadolinium-enhanced
+diagnosis.
+
+**The canine evidence refutes it. PMID 40702997 — the canine case this platform already cites —
+reports "CT and MRI revealed no relevant abnormalities" in an animal whose necropsy showed "marked
+intraspinal-subdural and intraneural, as well as intra-ganglionic, infiltration by large
+lymphocytes".** PMID 24419974 reports swollen nerves, no enhancement, and an ineffective
+lomustine-plus-irradiation course. Human 2/2 supporting; **canine 0/2**. Invariant 2 makes canine the
+reference, so the transfer is refused.
+
+**Not overclaimed:** neither canine report states gadolinium was given and failed to enhance, so this
+is absence of reported enhancement rather than a negative contrast study; scoped as a **stratum** of
+the evidence base, not of the population (report 040).
+
+**Products of the refutation.** (1) Report 133's term 6 is **CONFIRMED on a stronger basis** — it now
+rests on canine in-life imaging of the disease as well as on PMID 1960538's vascular anatomy. (2) A
+**second canine therapeutic failure** in this compartment is inventoried (PMID 24419974) alongside
+PMID 41495378: two independent canine failures, no canine success. (3) PMID 32492544's three-phase
+extrusion is egress, which report 120 proved can only lower the requirement — but it relocates part of
+the burden, and the least accessible sub-population still sets it. (4) Report 146's receptor-carrying
+effector is promoted from one option to **the only remaining route**, raising the value of its 29.96%
+requirement without meeting it.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 148 — the deficit is the brake, not the signal (`l6_brake_not_signal`)
+
+`src/canine_onc/escape/l6_brake_not_signal.py`. **A self-correction of CP-121 (report 146).**
+
+**The error.** Report 146 described the 0.3304–1.0477/day phagocytic bracket as "the antibody-directed
+rate" and asked a receptor-carrying effector to retain 29.96% of it. But
+`l6_effector_reach.MICROGLIAL_PHAGOCYTIC_INDEX` records its own provenance as *"PMID 30602457,
+orthotopic T387 glioma, 250 ug Hu5F9-G4 i.p. three times weekly"* — **anti-CD47 monotherapy, no
+opsonin**. The substitution report 146 priced does not occur, so **the 29.96% requirement is retired
+as misconceived, not revised.** The package already carried the fact: `cd47_phagocytic_arm`'s
+docstring states the load-bearing experiment "gave **no** opsonising antibody."
+
+**Report 133's term 5 is refuted by the platform's own canine data.** PMID 27856424 — recorded there
+as *"not a transfer candidate looking for a canine analogue. It is canine work"* — used high-affinity
+SIRPα variants against **canine** CD47, with **canine** macrophages from three dogs phagocytosing
+**canine** CLBL-1 DLBCL, and in vivo left **50% of treated animals with no evidence of disease at 200
+days (P = 0.002)** while every control progressed. Viable canine lymphoma, **no opsonin, no PS
+exposure**, censored survival shape. The target surface signal is not the deficit.
+
+**The deficit is the agent.** `cd47_phagocytic_arm` carries **`cns_access = 0.002`** — CV1-hIgG4 is an
+Fc fusion and reaches the compartment at the antibody ratio. Report 133's terms 5 and 6 both say
+"opsonin"; read against the arm's actual reference condition they collapse into one term about a
+**CD47/SIRPα antagonist** that does not arrive.
+
+**The corrected third horn.** Report 146's structure survives with its payload replaced: what belongs
+on the effector is **disruption of SIRPα** (brake release, which is the deficit), not a CAR
+(recognition, which is not). Because the bracket already measures brake release with endogenous
+signals, an effector whose brake is released genetically operates under **the same mechanism the
+bracket measures** — so **no efficiency transfer remains to price**.
+
+**What remains:** ε, the relative engulfability of a viable versus an apoptotic cell (required
+**0.0769–0.2727**, owned by `l8_clearance_mass_balance`, "demonstrably above zero", magnitude
+unmeasured — and this report refuses to manufacture it from a disease-free fraction in an NSG host);
+and that **no engrafting SIRPα-disrupted effector has been demonstrated in any species**, which is
+distinguished from "not demonstrated in dogs".
+
+**Method note:** this module's own first draft declared `CD47_ARM_CNS_ACCESS = 0.002` while claiming
+to read it — the duplicate-ownership defect `defect_class_audit` tracks. It now reads from the
+constructed arm and verifies rate-invariance across four rates.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 149 — receptor-occupancy check on report 148's substitution (`l6_receptor_occupancy_equivalence`)
+
+`src/canine_onc/escape/l6_receptor_occupancy_equivalence.py`. Checks the assertion report 148 made,
+that SIRPα disruption and CD47 blockade are "two sides of one receptor–ligand pair".
+
+**The model invents nothing.** CD47–SIRPα binds 1:1, so the inhibitory complex count has the closed
+form `C = ((T+S+Kd) − sqrt((T+S+Kd)² − 4TS))/2`, the exact root of its quadratic — verified
+algebraically in the suite. The only physical input is 1:1 stoichiometry.
+
+**The identity holds.** `C` is symmetric in the two densities (108 combinations, 0 violations), so the
+inhibitory signal depends on how many complexes remain and not on which partner was removed. Report
+148's substitution is coherent.
+
+**And the asymmetry is favourable.** Inverting the model, equal fractional removals are equivalent only
+at equal densities (exactly one-for-one at ratio 1: 50/50, 90/90, 99/99). Away from that the scarcer
+partner limits the count, so with CD47 in excess — the regime tumour CD47 overexpression puts the arm
+in — a small knockdown reproduces a large blockade: at tenfold excess **26.2% knockdown matches a 90%
+blockade**, at hundredfold **1.0%**.
+
+**It is a sign test, not a magnitude.** All 18 table cells are favourable iff ratio > 1 (asserted in
+the suite). The direction needs **neither absolute density nor Kd** — both cancel, demonstrated across
+Kd spanning four orders of magnitude — only the sign of one comparison, measurable on canine CLBL-1 and
+canine monocyte-derived macrophages, the cells PMID 27856424 already used. That is a far weaker
+requirement than ε, the gap report 148 left.
+
+**The sweep is published as uninformative.** `sweep_density_ratio()` → PARAMETER_SENSITIVE at **0.5005**,
+which is the measure of the chosen log-symmetric bracket above 1. Reported with that label rather than
+quoted as evidence, because a correct number computed against the wrong question is the defect class
+report 148 corrected.
+
+**Six named failure modes:** cis interaction, clustering avidity, cooperativity, SIRPα's other ligands
+(the substitution is *not* conservative on specificity), receptor turnover, and phagocytic commitment
+being a threshold rather than a linear readout.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 150 — The activating ligand is lineage-restricted (CP-125)
+
+**Module:** `canine_onc.escape.l6_haematopoietic_activating_ligand` (21 exports).
+**Route:** L6 (lymphoma), in-compartment engulfment arm. **Moved:** no — still PARTIAL.
+
+**Finding (scope correction).** The premise blocking the arm,
+`l6_effector_reach.THE_DEFICIT_IS_A_SURFACE_SIGNAL`, is quoted from PMID 30602457 — orthotopic T387
+**glioma**, non-haematopoietic. PMID 28424516 (Chen et al., *Nature* 2017) reports the
+haematopoietic/non-haematopoietic efficiency difference under SIRPα-CD47 blockade and names its
+cause: **SLAMF7** (CRACC/CS1/CD319), constitutive, homotypic, on macrophage **and** target,
+signalling via integrin **Mac-1** and **ITAMs**, SAP-independent. The deficit is lineage-specific.
+
+**Verified, not asserted.** `slamf7_is_absent_from_the_platform()` word-boundary scans all **153**
+modules for four synonyms: **zero hits**. The platform had never named the receptor governing the
+route it was holding open.
+
+**Three consequences.**
+1. Recognition routes that are node-independent **and** in-situ: **1 → 2**
+   (`recognition_routes_after_slamf7()`, extending report 146's census 3 → 4). The new route is the
+   only one needing **no construct** — report 146's third horn needs a CAR-macrophage that does not
+   exist in dogs. Report 142's eIF2α shared-node refusal cannot reach a constitutive ligand.
+2. The 0.3304–1.0477/day resident bracket was measured on glioma — the *inefficient* lineage — so
+   its transfer into a lymphoma route runs toward **understatement**. Margin at the floor:
+   **3.3374×** the guarded bar at a lineage factor of 1.0, so the factor is a margin, not a
+   requirement. `sweep_lineage_factor()` → ROBUSTLY_CLOSED, 1.0, 2002 samples, **self-labelled
+   uninformative** (its worst corner already closes).
+3. Nerve-arm terms: **6 of 7 supplied, 1 open** — release of the SIRPα brake inside the compartment.
+   Terms 5 (target signal) and 6 (opsonin delivery, now moot) both resolve.
+
+**Claim:** TRANSFERRED, load-bearing, scope `population`, transfer direction named both ways
+(mouse/human haematopoietic → canine lymphoma at the level of *lineage assignment*; and glioma →
+lymphoma, the transfer this claim **withdraws**). The claim is deliberately narrow: it is about the
+**scope of a quoted deficit**, not about canine SLAMF7 expression, which is not established.
+
+**Not established / not supplied:** canine SLAMF7 (PMID 28424516 is mouse + human; no canine
+SLAMF7 literature exists); the lineage fold-change; Mac-1 on canine endoneurial macrophages; and
+**ε itself**. PMID 27856424's canine arm is consistent with a constitutive activating ligand and did
+not test SLAM family receptors.
+
+**Inventory / credit.** Sources of record for this module: PMID 28424516 (the lineage difference and
+SLAMF7), PMID 30602457 (the quoted deficit and its glioma reference — already owned by
+`l6_effector_reach`), PMID 27856424 (the canine arm — already owned by `cd47_phagocytic_arm`).
+No number is re-declared: `GUARDED_BAR_PER_DAY` is imported from `l6_intrathecal_arm`,
+`RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY` and `named_recognition_routes` from
+`l6_receptor_carrying_effector`, and `cns_access` is read through
+`l6_brake_not_signal.cd47_arm_cns_access()`.
+
+## Report 151 — The brake can be carried in (CP-126)
+
+**Module:** `canine_onc.escape.l6_carried_blockade` (28 exports).
+**Route:** L6 (lymphoma), term 7 — brake release in-compartment. **Moved:** no — still PARTIAL.
+
+**Finding (inadmissible refusal).** `cd47_arm.cns_access = 0.002` is a concentration ratio for a
+caninised anti-CD20 mAb, multiplied linearly into a phagocytic rate. The platform's own
+`THE_LINEAR_REACH_MODEL_IS_WRONG_FOR_A_BLOCKADE_ARM` forbids exactly this for a blockade agent and
+states "the refusal must not come from there". Saturable conversion gives `θ = aR/(1+aR)`;
+`required_blocked_fraction()` = `GUARDED_BAR_PER_DAY / 0.3304` = **0.299637**, met at **R ≥ 213.9**
+(half occupancy at R = 500, 90% at R = 4500).
+
+**Second mechanism (carried blockade).** `f_carried = θ_plasma · m/(m+λ)`, `λ = 86400·k_off` — the
+exact Laplace transform of exponential residence times, verified in test against a 400,000-step
+midpoint integral. The monocyte loads at full plasma concentration in circulation and engrafts
+(PMID 32284604): the agent does not cross, the cell does. Checked against report 126's corollary —
+`is_this_arm_a_delivery_geometry: False`, `does_it_improve_the_delivery_coefficient: False`,
+`construct_required: None`.
+
+**Negative result, recorded.** `the_carried_route_is_the_minor_contributor()`: the carried route
+dominates only **8.35%** of closures, because λ (0.086–864/day) outruns m (0.01–1/day). What rescues
+the term is the saturable conversion of the existing coefficient, not the new mechanism.
+
+**Sweeps, all PARAMETER_SENSITIVE:** R 0.6234, k_off 0.3457, m 0.2193; joint MC 0.6536 of 20,000.
+The two carried-route sweeps are held at `CARRIED_ROUTE_PROBE_RATIO = 150`, below the 213.9 at which
+the local route closes unaided, so they can refuse — report 150's rule applied to this module's own
+sweeps (an earlier draft at R = 1e4 returned ROBUSTLY_CLOSED and measured nothing).
+
+**Claim:** DERIVED, load-bearing, scope `population`, **3 stipulated inputs** (linear
+rate-versus-blockade map; `max()` composite rather than independent combination; three swept
+brackets). Statement contains "does not close the route".
+
+**Inventory / credit.** No number re-declared: `GUARDED_BAR_PER_DAY` from `l6_intrathecal_arm`,
+`RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY` from `l6_receptor_carrying_effector`, `occupancy()` from
+`l6_effector_reach`, `cns_access` via `l6_brake_not_signal.cd47_arm_cns_access()`. A test asserts by
+AST that this module owns neither 0.3304 nor 0.299637. Governance after this report is unchanged:
+21 dependent-quantity findings, 13 duplicate owners, 7 prose-only, 1 unowned, 17 bounds with 1
+unenforced, guards True/True, sweeps 8.
+
+## Report 152 — The blockade constant was in the source all along (CP-127)
+
+**Module:** `canine_onc.escape.l6_measured_blockade_constant` (22 exports).
+**Route:** L6 (lymphoma), term 7. **Moved:** no — still PARTIAL.
+**Corrects:** CP-126 (carried route) and a bracket caveat in CP-125.
+
+**Finding.** The canine blockade constants were in PMID 27856424 (PMC5454476) throughout: IC₅₀
+**2.92 nM** (405.2 ng/mL) against 50 nM canine SIRPα tetramers; EC₅₀ **741 pM** (56.33 ng/mL);
+Hu5F9-G4 unable to antagonise canine CD47 at 10 µg/mL; in vivo 250 µg CV1-hIgG4 daily per mouse.
+Reports 134–151 asserted the absence; it was inherited language, never checked.
+
+**Requirement, now a concentration:** 1.24927 nM in compartment → **624.63 nM plasma** = **213.9×**
+the IC₅₀ (the same threshold report 151 derived as `R`), 47.48–86.68 µg/mL. IC₅₀ used rather than Kᵢ,
+conservative by Cheng-Prusoff direction; `K_L` unreported so `Kᵢ` not computed.
+
+**Source discrepancy, recorded not resolved.** 56.33/0.741 → 76.019 kDa; 405.2/2.92 → 138.767 kDa;
+ratio 1.8254. `the_source_conversions_disagree()` returns `resolved_here: False`. The mass bracket
+carries no verdict.
+
+**Correction 1 (CP-126).** Report 151's carried route is withdrawn for CV1: it binds CD47 on the
+**target**, not SIRPα on the **effector**, so there is nothing for the monocyte to load. Survives for
+an anti-SIRPα agent. Already measured as the minor contributor (8.35% of closures).
+
+**Correction 2 (CP-125's bracket).** PMID 30602457 dosed Hu5F9-G4, inactive on canine CD47. The
+bracket now carries two scope caveats — lineage (report 150) and reagent (this report) — both toward
+understatement, but it is no longer readable as the rate CV1 would produce in a dog.
+
+**Claim:** MEASURED (the constants are canine measurements), load-bearing, scope `population`. The
+note separates the measured constants from the derived requirement, which rests on the transferred
+0.002 coefficient. Statement ends "That is not closure."
+
+**Deliberate absence:** no PK model, asserted by test. **Remaining unmeasured quantities: 1** —
+canine plasma concentration of CV1-hIgG4 at a tolerated dose.
+
+**Inventory / credit.** `required_blocked_fraction` imported from `l6_carried_blockade`,
+`cns_access` via `l6_brake_not_signal.cd47_arm_cns_access()`. The four canine constants are declared
+here, newly, with the source quoted at each; they have no prior owner in the package.
+
+## Report 153 — The dose is routine, and the sink is the toxicity (CP-128)
+
+**Module:** `canine_onc.escape.l6_dose_to_compartment` (30 exports).
+**Route:** L6 (lymphoma), term 7. **Moved:** no — still PARTIAL.
+
+**Finding 1 (the PK objection falls).** Report 152's refusal to compute a dose was too broad: the
+quantity needed is a distribution volume, bounded by physiology (50–150 mL/kg for any IgG/Fc fusion),
+not scaled from the murine dose. Sink-free dose for the 624.63 nM target: **2.37–13.00 mg/kg**.
+
+**Finding 2 (the sink is the toxicity).** `sink_nM = RBC × copies / N_A` = **41.5–747.2 nM**, raising
+the loading dose **2.1907×** to 28.48 mg/kg at the demanding corner. Free drug 214× over the IC₅₀
+leaves erythrocyte CD47 at **99.53%** occupancy — the mechanism of the anemia PMID 27856424 reports.
+`separable_by_schedule/route/formulation: False` — one binding equilibrium, two readings.
+
+**Finding 3 (loading, not recurring).** Maintenance is 0.83–1.11%/day (6.2–8.3 nM/day against a
+743.77 nM loading component) at a swept 90–120 day red-cell lifespan — the pharmacology behind
+priming-then-maintenance schedules. No canine priming schedule exists.
+
+**Sweep honesty** (`the_only_sweep_that_can_refuse()`): volume and sink sweeps are **ROBUSTLY_CLOSED
+and declared uninformative** — the full dose distribution (p05 3.88, median 7.39, p95 14.20, max
+24.84 mg/kg) sits below the stipulated 30 mg/kg ceiling, so they measure the stipulation. Only
+`sweep_penetration_coefficient` can refuse: **PARAMETER_SENSITIVE, 0.6893**, over 1e-4 to 1e-2 with
+the transferred 0.002 inside the bracket.
+
+**Claim:** DERIVED, load-bearing, scope `population`, **4 stipulated inputs** (distribution volume as
+a physiological constraint; erythrocyte count and copy number; the 30 mg/kg ceiling; red-cell
+lifespan). Statement ends "does not close the route".
+
+**Self-reported error:** a 1000-fold unit mistake (g/L as mg/L) in the first draft, caught by both
+sweeps returning ROBUSTLY_OPEN, now pinned by a unit test.
+
+**Inventory / credit.** No number re-declared: the two-species quadratic `inhibitory_complexes` is
+imported from `l6_receptor_occupancy_equivalence`, the IC₅₀ and the concentration requirements from
+`l6_measured_blockade_constant`, and the molecular-weight bracket is computed via that module's
+`implied_molecular_weight_kda` rather than restated. Governance after this report: 21 findings, 13
+duplicate owners, 7 prose-only, 1 unowned, 17 bounds / 1 unenforced, guards True/True, sweeps 8.
+
+## Report 154 — A refuted hypothesis, and a claim repeated three times (CP-129)
+
+**Module:** `canine_onc.escape.l6_effector_side_brake_release` (13 exports).
+**Route:** L6 (lymphoma), term 7. **Moved:** no — still PARTIAL.
+**Corrects:** CP-125, CP-126, CP-127 (the same false claim in all three).
+
+**Negative result.** Hypothesis: endoneurial macrophages lack SIRPα, so term 7 is constitutively
+satisfied as term 5 proved to be (report 150). **Refuted** — PMID 21401967 reports macrophages and
+microglia express both CD47 and SIRPα and that antibody blockade augments myelin phagocytosis;
+PMID 31883525 confirms macrophages but not Schwann cells express it in vivo. Three brake layers
+enumerated in `BRAKE_LAYERS_IN_NERVE` (PMID 21401967, PMID 37872624).
+
+**Factual correction.** Reports 148, 151 and 152 asserted "no construct in any species" for the
+effector-side route. PMID 31883525 — *Deletion of SIRPα promotes phagocytic clearance of myelin debris
+in Wallerian degeneration, axon regeneration, and recovery from nerve injury* — demonstrates it
+**in vivo, in the peripheral nerve, with a functional readout**. Written once in report 148 and
+copied forward twice without checking; the same failure mode report 152 found for the blockade
+constant. **`defect_class_audit` tracks duplicated numbers; nothing tracks duplicated assertions.**
+
+**Corrected in place.** Four live instances across `l6_haematopoietic_activating_ligand` and
+`l6_carried_blockade` now carry pointers; `the_remaining_term_is_the_brake()` returns
+`effector_side_mechanism_demonstrated_in_vivo: True`, `effector_side_vehicle_exists: False` in place
+of the false `effector_side_construct_exists: False`, and the test pins the new keys.
+
+**Disjoint blockers.** Delivered route: penetration coefficient + erythrocyte-sink tolerability
+(report 153). Effector route: a vehicle for canine monocytes. `blockers_are_disjoint: True` — neither
+refutes the other, which is the reason to hold the arm open.
+
+**Claim:** TRANSFERRED, load-bearing, scope `population`, **both transfer legs named** (murine nerve
+macrophage → canine endoneurial macrophage; myelin-debris clearance → lymphoma-cell engulfment).
+`rate_assigned: None`. Statement ends "The route does not move."
+
+**Inventory / credit.** Sources of record: PMID 31883525 (in-vivo knockout phenotype), PMID 21401967
+(expression and antibody blockade), PMID 37872624 (additional CD47-dependent layers). The module
+computes nothing and declares no numeric constant, so it adds no defect-class finding.
