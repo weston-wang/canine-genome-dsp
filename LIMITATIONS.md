@@ -3653,3 +3653,35 @@ over L6 marking arms. Limits of both findings:
   residue is recorded rather than suppressed.** This is a limitation of the detector, not of the
   modules: it cannot distinguish "no code produces this" from "a function produces this".
   `no_drift_detected` remains True and every flagged value is numerically consistent.
+
+## Report 144 — the bound-enforcement detector, the CLOSED-route re-audit, and a near miss
+
+`canine_onc.escape.bound_enforcement_audit` adds a fourth syntactic check to the defect class.
+Limits:
+
+- **It decides enforcement, never correctness.** A bound compared against the *wrong* quantity
+  passes, and so does a bound whose value is wrong. The check answers "is anything held to this?",
+  not "is this right?".
+- **Bound detection is a name heuristic.** Only constants whose names carry MAX / MIN / CAP /
+  CEILING / LIMIT / FLOOR / TOLERATED / BUDGET are seen, so the census of **16** numeric bounds is a
+  *lower* bound on how many the package has. A bound named without one of those words is invisible.
+- **It cannot see the general ninth form.** Report 142's form — a returned count tested against a cap
+  on that count — still needs the mapping from quantity to governing bound, which is encoded
+  nowhere. Five of nine forms remain on review.
+- **The near miss is the important limitation.** The detector flagged `SINGLE_TRAIT_MARGIN_FLOOR =
+  1.6936` and a first reading made it look like the package's first real drift: recomputed over
+  every single-trait corner, the weakest is CNS:antigen_negative at 1.0990×, not CNS:adherent at
+  1.6936×. It is **not** drift — the suite recomputes that floor every run over a family that
+  excludes antigen_negative and pins CNS:adherent at 0.167662/day. Without refinement 5 (parsing the
+  test suite) this report would have published a false drift claim and changed a correct constant.
+  The only real residue was that the constant did not carry its own scope; one clause has been added
+  to its comment. **Several of this package's recomputation guarantees live in the test suite rather
+  than in `src`, and any future static audit of this repository must parse the suite or it will
+  mis-call them.**
+- **The one genuine finding is not a wrong number.** Report 139's
+  `NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2` is an accurate per-exposure figure whose response was
+  measured at that fluence. What is missing is a *cumulative*-fluence check across a course, which
+  became live only when reports 141 and 143 made repetition central. The constant is left in place
+  and the gap recorded; inventing a cumulative tolerance would stipulate a quantity no study
+  supplies.
+- **The route did not move.** L6 remains PARTIAL and the lymphoma programme remains NOT DURABLE.

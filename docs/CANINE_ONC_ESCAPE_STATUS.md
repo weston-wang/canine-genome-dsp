@@ -4335,3 +4335,39 @@ refused separately by reports 111–132 on delivery grounds.
 spurious — but `_ownership()` is AST-based and cannot see computed ownership. Hard-coding the pair
 to silence it would create `duplicate_ownership` drift risk, so the code is unchanged and the
 residue is recorded. `no_drift_detected` stays True.
+
+### Report 144 — bound-enforcement detector, CLOSED-route re-audit, and a near miss
+
+**Module:** `canine_onc.escape.bound_enforcement_audit` (21 exports). **Route moved:** no.
+**Programme:** 9 closed / 1 partial (L6) / 0 open → NOT DURABLE.
+
+Builds the mechanically decidable sibling of report 142's ninth form: *a numeric bound declared and
+never compared, constructed with, passed as a bound, or carried as data* — searched across the
+package **and its test suite**. Syntactic coverage of the defect class rises **3 → 4 of 9**.
+
+Live census: **16** numeric bounds declared, **15** enforced, **1** not.
+
+**Five refinements, each forced by the detector flagging correct code:** numeric values only;
+package-wide search (`DISSEMINATION_DETECTION_FLOOR_CELLS` is declared in `cd47_phagocytic_arm`,
+tested in `cd47_response_ratio`); arithmetic as application by construction
+(`hi = s_hi * SINGLE_AGENT_KILL_CEILING_PER_DAY`); parameter aliasing plus unit-suffix stripping
+(`window > cap_days`; `_PER_MIN` is "per minute", which drops `HBRT_DOSE_RATE_CGY_PER_MIN` while
+keeping `INTERSTITIAL_VELOCITY_CEILING_UM_PER_MIN`); and **the test suite as part of the search**.
+
+**CLOSED-route re-audit: clean on this form.** The L4 ceiling is applied by construction, the L10
+constant is a reported answer, and the combination engine's `SINGLE_TRAIT_MARGIN_FLOOR` is
+recomputed and asserted in the suite every run. No CLOSED lymphoma route commits the ninth form.
+
+**The near miss (`THE_NEAR_MISS`).** `SINGLE_TRAIT_MARGIN_FLOOR = 1.6936` looked like the package's
+first real drift: over *every* single-trait corner the weakest is CNS:antigen_negative at 1.0990×,
+not CNS:adherent at 1.6936×. It is not drift — the suite recomputes the floor over a family that
+excludes antigen_negative (`not dict(c.traits)["antigen_negative"]`) and pins 0.167662/day.
+`systemic:antigen_negative` at 4.2960× confirms antigen loss is weak in the CNS specifically, which
+is why the antigen-independent stack handles it. Without refinement 5 this report would have
+published a false drift claim and changed a correct constant — the same shape of error as report
+141's, committed while building the detector for it. The constant's comment now carries its scope.
+
+**The one genuine finding is report 139's own.** `NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2 = 100.0`
+appears once, at its definition. Not a wrong number — the apoptotic indices were measured at that
+fluence — but it bounds a *single* exposure, and no cumulative-fluence check exists anywhere, which
+became live when reports 141 and 143 made repetition central. Left in place, gap recorded.

@@ -979,7 +979,11 @@ def why_no_combination_closes_a_route(*, draws: int = 2000) -> dict:
 #: margin guard that reports 070-071 found only two of the ten routes apply.
 GUARDED_BAR_PER_DAY: float = LYMPHOMA_BAR_PER_DAY * 1.10
 
-#: The weakest single-trait corner's margin over the guarded bar, as a multiple of it.
+#: The weakest single-trait corner's margin over the guarded bar, as a multiple of it,
+#: over the single-trait family that EXCLUDES antigen_negative -- the exclusion the test
+#: applies and which report 144 found this comment did not state. Without it the weakest
+#: single-trait corner is CNS:antigen_negative at 1.0990x, which is why antigen loss is
+#: handled by the antigen-independent stack rather than by this margin.
 #: Measured, not assumed: CNS:adherent receives 0.167662/day, which is 1.6936x the guarded
 #: bar and 1.8629x the bare one. Three earlier drafts of this figure quoted 3.0x, 2.7x and
 #: 2.696x -- the first was computed against the bare bar on systemic corners only, and the

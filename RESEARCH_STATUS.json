@@ -896,6 +896,26 @@
           "a percent-positive ecto-calreticulin gate in the compartment",
           "an arm supplying complete arrest of net growth in the endoneurium"
         ]
+      },
+      {
+        "id": "CP-119",
+        "report": "reports/144_the_bound_enforcement_detector_and_a_near_miss.md",
+        "module": "canine_onc.escape.bound_enforcement_audit",
+        "claim": "A mechanically decidable sibling of report 142's ninth defect form -- a numeric bound declared and never compared, constructed with, passed as a bound, or carried as data, searched across the package and its test suite -- raises syntactic coverage of the defect class from 3 to 4 of 9. Of 16 numeric bounds declared, 15 are enforced and 1 is not. The nine CLOSED lymphoma routes come through this form clean.",
+        "claim_level": "computationally_predicted",
+        "route": "all lymphoma routes (audit)",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "DERIVED",
+        "load_bearing": false,
+        "closed_route_reaudit": "clean on this form: the L4 ceiling is applied by construction, the L10 constant is a reported answer, and SINGLE_TRAIT_MARGIN_FLOOR is recomputed and asserted in the test suite every run",
+        "self_finding": "CP-114 (report 139): NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2 is declared and never used. Not a wrong number -- the apoptotic indices were measured at that fluence -- but it bounds a single exposure and no cumulative-fluence check exists, which became live when CP-116 and CP-118 made repetition central. Left in place, gap recorded.",
+        "near_miss": "the detector flagged SINGLE_TRAIT_MARGIN_FLOOR = 1.6936 and a first reading made it look like the package's first real drift (the weakest single-trait corner overall is CNS:antigen_negative at 1.0990x). It is not drift: the suite recomputes the floor over a family excluding antigen_negative. Refinement 5 -- parsing the test suite -- prevented a false drift claim and a change to a correct constant. Recorded, not suppressed.",
+        "falsifiers": [
+          "a numeric bound named without a matched bound word, which the heuristic cannot see, so 16 is a lower bound",
+          "a bound compared against the wrong quantity, which passes this check",
+          "a cumulative-fluence tolerance for sonodynamic therapy at a nerve sheath"
+        ]
       }
     ],
     "proposed": [

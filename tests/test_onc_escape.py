@@ -18915,3 +18915,172 @@ def test_report_143_decision_does_not_move_the_route() -> None:
     assert "counterfactual limits" in claim.provenance.stipulated_inputs[0]
     assert "never a prediction" in claim.provenance.stipulated_inputs[0]
     assert "reports 111-132" in claim.provenance.stipulated_inputs[1]
+
+
+# ---------------------------------------------------------------------------
+# Report 144: the bound-enforcement detector and the CLOSED-route re-audit
+# ---------------------------------------------------------------------------
+
+
+def test_report_144_bound_name_heuristic_strips_unit_suffixes() -> None:
+    from canine_onc.escape.bound_enforcement_audit import is_bound_name
+
+    assert is_bound_name("MAX_TOLERATED_CANINE_FRACTIONS")
+    assert is_bound_name("SINGLE_AGENT_KILL_CEILING_PER_DAY")
+    # A real ceiling keeps its unit suffix and still matches.
+    assert is_bound_name("INTERSTITIAL_VELOCITY_CEILING_UM_PER_MIN")
+    # "per minute" is a unit, not the bound word MIN. This was refinement 4.
+    assert not is_bound_name("HBRT_DOSE_RATE_CGY_PER_MIN")
+    assert not is_bound_name("CANINE_CSF_FORMATION_ML_PER_MIN")
+    assert not is_bound_name("lowercase_max_thing")
+
+
+def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> None:
+    from canine_onc.escape.bound_enforcement_audit import enforcement_census, unenforced_bounds
+
+    findings = unenforced_bounds()
+    assert len(findings) == 1
+    assert findings[0].name == "NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2"
+    assert findings[0].module == "l6_sonodynamic_arm.py"
+    assert findings[0].check == "bound_declared_but_never_enforced"
+    census = enforcement_census()
+    assert census["numeric_bounds_declared"] == 16
+    assert census["unenforced"] == 1
+    # Categories overlap, so they need not sum to the total.
+    assert census["compared_somewhere"] > 0
+    assert census["applied_by_construction"] > 0
+    assert census["carried_as_a_value"] > 0
+
+
+def test_report_144_the_test_suite_is_part_of_the_search() -> None:
+    from canine_onc.escape.bound_enforcement_audit import (
+        _parsed_tests,
+        bounds_compared_anywhere,
+    )
+
+    # Refinement 5. Without parsing the suite the detector would have reported a false drift.
+    assert len(_parsed_tests()) >= 1
+    # SINGLE_TRAIT_MARGIN_FLOOR is enforced only in the suite, so it must be found there.
+    assert "SINGLE_TRAIT_MARGIN_FLOOR" in bounds_compared_anywhere()
+
+
+def test_report_144_the_near_miss_is_recorded_not_a_drift() -> None:
+    from canine_onc.escape.bound_enforcement_audit import (
+        the_near_miss_refinement_5_prevented,
+    )
+
+    near = the_near_miss_refinement_5_prevented()
+    assert near["constant"] == "SINGLE_TRAIT_MARGIN_FLOOR"
+    assert near["is_drift"] is False
+    assert near["value"] == 1.6936
+    assert "antigen_negative" in str(near["why_not"])
+    assert "refinement 5" in str(near["caught_by"])
+    # The residual imperfection is documentation, not arithmetic.
+    assert "comment" in str(near["what_is_actually_imperfect"])
+
+
+def test_report_144_the_margin_floor_is_still_correct_in_its_own_scope() -> None:
+    """Recompute the thing report 144 nearly mis-called, from both sides of the exclusion."""
+    from canine_onc.escape.combination_closure_search import (
+        GUARDED_BAR_PER_DAY,
+        SINGLE_TRAIT_MARGIN_FLOOR,
+        enumerate_corners,
+    )
+
+    corners = enumerate_corners()
+
+    def active(corner: object) -> list[str]:
+        return [name for name, on in corner.traits if on]
+
+    singles = [c for c in corners if len(active(c)) <= 1]
+    excluding = [c for c in singles if not dict(c.traits)["antigen_negative"]]
+    # In the scope the constant means, it is right.
+    weakest = min(excluding, key=lambda c: c.combined_kill_per_day)
+    assert weakest.label == "CNS:adherent"
+    assert weakest.combined_kill_per_day / GUARDED_BAR_PER_DAY == pytest.approx(
+        SINGLE_TRAIT_MARGIN_FLOOR, abs=1e-4
+    )
+    # Outside that scope a tighter corner exists, which is why the scope had to be recorded.
+    including = min(singles, key=lambda c: c.combined_kill_per_day)
+    assert including.label == "CNS:antigen_negative"
+    assert including.combined_kill_per_day / GUARDED_BAR_PER_DAY < SINGLE_TRAIT_MARGIN_FLOOR
+    # And the constant's comment now carries the exclusion.
+    source = pathlib.Path("src/canine_onc/escape/combination_closure_search.py").read_text()
+    marker = source.index("SINGLE_TRAIT_MARGIN_FLOOR: float")
+    assert "EXCLUDES antigen_negative" in source[marker - 1400 : marker]
+
+
+def test_report_144_closed_routes_come_through_clean() -> None:
+    from canine_onc.escape.bound_enforcement_audit import closed_lymphoma_routes_are_clean
+
+    clean = closed_lymphoma_routes_are_clean()
+    assert clean["verdict"] == "CLEAN ON THIS FORM"
+    assert clean["closed_route_findings"] == ()
+    assert len(clean["routes_audited"]) == 9
+    assert "L6" not in clean["routes_audited"]
+    assert clean["both_are_correct_code"] is True
+    assert "construction" in str(clean["l4_ceiling_is"])
+    assert "test suite" in str(clean["margin_floor_is"])
+    # The scope limit is stated rather than glossed.
+    assert "never correctness" in str(clean["scope"])
+
+
+def test_report_144_report_139s_cap_is_unapplied_not_wrong() -> None:
+    from canine_onc.escape.bound_enforcement_audit import (
+        report_139_declared_a_cap_it_never_applied,
+    )
+
+    found = report_139_declared_a_cap_it_never_applied()
+    assert found["n_unenforced"] == 1
+    assert found["finding"] == "NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2"
+    assert found["is_a_wrong_number"] is False
+    assert "at-tolerance" in str(found["why_not"])
+    assert "cumulative-fluence" in str(found["what_is_actually_missing"])
+    assert "141" in str(found["became_live_when"])
+    # It declines to invent the missing tolerance.
+    assert "stipulate a quantity no study in hand supplies" in str(found["why_not_fixed"])
+
+
+def test_report_144_refinements_each_name_the_code_that_forced_them() -> None:
+    from canine_onc.escape.bound_enforcement_audit import Refinement, the_refinements
+
+    refinements = the_refinements()
+    assert len(refinements) == 5
+    assert [r.number for r in refinements] == [1, 2, 3, 4, 5]
+    assert all(r.forced_by and r.example for r in refinements)
+    # The fifth is the one that prevented the false claim.
+    assert "test suite" in refinements[4].rule
+    assert "SINGLE_TRAIT_MARGIN_FLOOR" in refinements[4].forced_by
+    with pytest.raises(ValueError):
+        Refinement(number=1, rule="", forced_by="x", example="y")
+
+
+def test_report_144_coverage_rises_to_four_of_nine() -> None:
+    from canine_onc.escape.bound_enforcement_audit import coverage_after_this_detector
+
+    coverage = coverage_after_this_detector()
+    assert coverage["forms_enumerated"] == 9
+    assert coverage["forms_covered_syntactically"] == 4
+    assert coverage["still_on_review"] == 5
+    # It does not claim to cover the general form report 142 named.
+    assert "mapping from quantity to governing bound" in str(coverage["what_this_one_cannot_see"])
+
+
+def test_report_144_decision_does_not_move_the_route() -> None:
+    from canine_onc.escape.bound_enforcement_audit import (
+        bound_enforcement_claim,
+        decide_bound_enforcement,
+    )
+
+    decision = decide_bound_enforcement()
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["n_numeric_bounds"] == 16
+    assert decision["n_enforced"] == 15
+    assert decision["n_unenforced"] == 1
+    claim = bound_enforcement_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "never correctness" in claim.provenance.stipulated_inputs[0]
+    assert "lower bound" in claim.provenance.stipulated_inputs[1]
