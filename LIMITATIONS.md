@@ -3719,3 +3719,45 @@ in `THE_PROBE_KEPT_COMMITTING_THE_ERROR_IT_HUNTED` and in the claim's provenance
 
 Defect-class coverage: **five of nine** forms (four syntactic, one numerical). The eighth form
 (instrument-dependent denominators) still has no detector.
+
+## Report 146 — the third horn weakens L6's requirement without meeting it
+
+Two findings, with very different standing.
+
+**The monotonicity finding rests on no transfer.** The coupled L5×L6 eradication cap is
+`beta + phi*kp`, so `d(cap)/d(beta) = 1 > 0`: a larger dormancy wake rate makes closure easier. The
+conservative corner is `beta = 0`, verified over 405 parameter combinations with zero violations, so
+closure there is closure for every `beta >= 0`. `coupled_closure`'s gate returning OPEN because
+`beta` "is not measured in dogs" therefore withholds closure pending a **bonus**. This limitation
+section records the gate rather than silently bypassing it: the gate is still in the code, and report
+146 prices the lower bound `phi*kp` alongside it rather than editing a decision function that other
+routes rely on.
+
+**The mechanism finding is a transfer in two directions, and both are named.** A genetically encoded
+receptor on the effector supplies report 133's two unmet nerve-arm terms without delivering anything,
+because the platform already measures that monocyte-derived macrophages engraft into the resident PNS
+pool — the cell crosses where the agent cannot. But:
+
+- **No receptor-directed phagocytic rate has been measured on this platform's footing (E:T ×
+  phagocytic-index increment / measured cycle bound) in any species.** The 29.96% efficiency threshold
+  at the bracket floor is a requirement, not a value. This is the binding gap and the arm does not
+  close without it.
+- The argument that the ratio is of order 1 (both routes cluster an ITAM-bearing receptor and
+  converge on the same actin machinery and phagolysosome) is **mechanism, not measurement**, and is
+  graded as such. It is not converted into a rate anywhere.
+- The 0.3304/day bracket floor the threshold is computed against is itself transferred from CNS
+  phagocytic-index increments, because no nerve-specific index exists in any species.
+- Engraftment is measured into the resident PNS macrophage pool, **not** specifically into the
+  endoneurium of a nerve trunk. The fenestrated ganglionic window is accessible and the trunk is not,
+  so report 133's spatial distinction survives the move from molecule to cell.
+- CD20 retention on a quiescent sanctuary-resident cell follows from CD20 being a lineage rather than
+  a proliferation marker and is not measured in this compartment. Antigen loss here is L2 inside L6.
+- **No canine CAR-macrophage exists.** The receptor is canine in a T cell (PMID 32329214); the
+  macrophage platform is human (PMID 32361713). Crossing effector lineages is a transfer, and it is
+  named in the provenance rather than left implicit.
+- The module prices eradication only. On-target off-tumour phagocytosis of normal B cells is a
+  tolerability question it says nothing about.
+
+`sweep_receptor_efficiency()` is **PARAMETER_SENSITIVE at 31.17%** over 0.02–1.0. **L6 remains
+PARTIAL.** The requirement got much weaker — an undeliverable molecule became a measurable rate ratio
+— and it did not get met.

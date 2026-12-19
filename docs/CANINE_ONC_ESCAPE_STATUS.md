@@ -4407,3 +4407,46 @@ inside the detector built to catch it. Kept in `THE_PROBE_KEPT_COMMITTING_THE_ER
 **Defect-class coverage: 4 → 5 of 9** (four syntactic, one numerical). Blind to estimators with more
 than one numeric argument and to plateaus narrower than a quarter of the grid. **No route moves; L6
 remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 146 — receptor-carrying effector, the third horn (`l6_receptor_carrying_effector`)
+
+`src/canine_onc/escape/l6_receptor_carrying_effector.py`. Two findings.
+
+**1. The dormancy gate points the wrong way.** The coupled L5×L6 cap `beta + phi*kp` has
+`d(cap)/d(beta) = 1 > 0` — a larger wake rate makes closure *easier*, because a woken cell enters the
+compartment where the kill applies. Verified over **405 parameter combinations, 0 violations**. The
+conservative corner is `beta = 0`, and closure there is closure for every `beta >= 0`, so
+`coupled_closure`'s OPEN-because-`beta`-is-unmeasured gate withholds closure pending a bonus. Pricing
+the lower bound `phi*kp` costs nothing in rigour and removes one of the coupled route's two unmeasured
+bases **without measuring it**. This half rests on no transfer.
+
+**2. Report 142's dilemma has a third horn.** Both of report 142's horns (endogenous eIF2α-dependent
+marking; exogenous opsonin with no route to a nerve trunk) supply recognition **to the target**, as a
+molecule that must arrive. A genetically encoded receptor supplies the **effector** instead — and
+report 133's own third term already measures that monocyte-derived macrophages engraft into the
+resident PNS pool, so *the agent never crosses, the cell does*. It is therefore **not a delivery arm**
+and report 126's corollary does not refuse it. `named_recognition_routes()` → **1 route that is both
+node-independent and in situ, where report 142 counted 0**. No module in the package's 150 had
+mentioned a receptor-carrying phagocytic effector: the enumeration had a hole, not a refused entry.
+
+Phagocytosis is the matched kill for a dormant pool — `cd47_phagocytic_arm` already carries
+`momp_dependent=False` ("engulfed and destroyed in a phagolysosome"), and engulfment needs no S-phase,
+no MOMP and no caspase cascade, which is exactly why a division-gated cytotoxic cannot serve as `kp`
+against dormancy at all.
+
+**The requirement.** At `beta = 0` with a resident effector (`phi = 1.0`, the `trafficking` flag
+`SanctuaryReach` already carries) the cap is `kp` itself, so `kp >= 0.099/day`. Against the
+compartment's own 0.3304–1.0477/day bracket that is a **retained-efficiency requirement of 29.96% at
+the floor, 9.45% at the ceiling**. For contrast a non-trafficking small molecule needs 0.4421/day at
+report 105's pessimistic φ. `sweep_receptor_efficiency()` → **PARAMETER_SENSITIVE, 31.17%**.
+
+**Canine grounding and where it stops.** Canine CD20 CAR-T: >70% transduction, antigen-specific
+cytotoxicity against canine B-cell lymphoma, no activity on CD20-negative targets (PMID 32329214,
+PMID 34408098). Human CAR macrophages: antigen-specific phagocytosis, tumour clearance, survival
+benefit in two xenografts (PMID 32361713). **No canine CAR-macrophage exists** — the receptor is
+canine in a T cell, the macrophage platform is human, and both transfer directions (species, and
+effector lineage) are named in the provenance.
+
+**No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.** The binding gap is
+that no receptor-directed phagocytic rate has been measured on this platform's footing in any
+species, so 29.96% is a requirement and not a value.

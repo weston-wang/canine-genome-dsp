@@ -939,6 +939,31 @@
           "a two-argument censored estimator anywhere in the package would show the arity restriction, not the threshold, is the binding limit",
           "any of the four LEGITIMATE triage verdicts turning out to be a censoring would falsify a hand judgement the suite does not mechanically check"
         ]
+      },
+      {
+        "id": "CP-121",
+        "report": "reports/146_the_third_horn_a_receptor_that_rides_on_the_effector.md",
+        "module": "canine_onc.escape.l6_receptor_carrying_effector",
+        "claim": "Two findings. (1) The coupled L5xL6 eradication cap beta + phi*kp is monotone non-decreasing in the dormancy wake rate -- d(cap)/d(beta) = 1 > 0, verified over 405 parameter combinations with zero violations -- so beta = 0 is the conservative corner and closure there is closure for every beta >= 0. A gate returning OPEN because beta is unmeasured withholds closure pending a bonus. (2) Report 142's dilemma omits a third horn: a genetically encoded receptor on the EFFECTOR, which is neither an endogenous stress signal nor a delivered molecule. It supplies report 133's two unmet nerve-arm terms without delivering anything, because the platform already measures that monocyte-derived macrophages engraft into the resident PNS pool. At beta = 0 with a resident effector (phi = 1.0) the requirement collapses to kp >= 0.099/day, which against the compartment's 0.3304-1.0477/day bracket is a retained-efficiency requirement of 29.96% at the floor and 9.45% at the ceiling.",
+        "claim_level": "computationally_predicted",
+        "route": "L6 (and the L5xL6 coupling)",
+        "route_moved": false,
+        "programme_verdict": "NOT DURABLE",
+        "grade": "TRANSFERRED",
+        "load_bearing": true,
+        "transfer_direction": "human CAR-macrophage phagocytosis -> canine; and canine CD20 CAR from the T-cell lineage -> the macrophage lineage. Both named because neither is a canine CAR-macrophage, which does not exist.",
+        "the_monotonicity_half_needs_no_transfer": "It is a property of the cap's own algebra and removes an unmeasured basis without measuring it. The gate is left in the code; report 146 prices the lower bound phi*kp alongside it rather than editing a decision function other routes rely on.",
+        "why_phagocytosis_is_the_matched_arm": "cd47_phagocytic_arm carries momp_dependent=False because the target is engulfed and destroyed in a phagolysosome. Engulfment is effector-driven and needs no S-phase, no MOMP and no caspase cascade, which is exactly why a division-gated cytotoxic cannot serve as kp against a dormant pool and phagocytosis can.",
+        "why_it_is_not_refused_by_report_126": "Report 126's corollary refuses closure by a DELIVERY arm. Nothing is delivered here: the recognition event rides on a cell that report 133's own third term measures crossing the blood-nerve barrier (PMID 32284604).",
+        "enumeration_gap_not_refused_entry": "No module in this package's 150 mentions a receptor-carrying phagocytic effector, and report 142's census of 7 marking mechanisms found 0 both node-independent and in situ. named_recognition_routes() now finds 1.",
+        "sweep": "sweep_receptor_efficiency() -> PARAMETER_SENSITIVE, 31.17% closing over 0.02-1.0",
+        "binding_gap": "No receptor-directed phagocytic rate has been measured on this platform's footing (E:T times phagocytic-index increment over a measured cycle bound) in any species, so the 29.96% threshold is a requirement and not a value. The argument that the ratio is of order 1 -- both routes cluster an ITAM-bearing receptor and converge on the same actin machinery and phagolysosome -- is mechanism, not measurement, and is graded as such.",
+        "falsifiers": [
+          "a measured receptor-directed phagocytic index below 29.96% of the antibody-directed index, on matched E:T and cycle bound, would refute the arm outright",
+          "a demonstration that transduced monocytes engraft into epineurium but not endoneurium would relocate the residue back to report 133's spatial term",
+          "loss of CD20 on quiescent sanctuary-resident cells would surface L2 inside L6",
+          "any change making beta enter the coupled cap with a negative sign would break the monotonicity finding, which is why the suite asserts it over all 405 combinations"
+        ]
       }
     ],
     "proposed": [

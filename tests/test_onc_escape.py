@@ -19226,3 +19226,149 @@ def test_report_145_coverage_rises_to_five_of_nine_and_no_route_moves() -> None:
     assert coverage["forms_covered_syntactically"] == 4
     assert coverage["forms_covered_numerically"] == 1
     assert syntactic["still_on_review"] - coverage["still_on_review"] == 1
+
+
+def test_report_146_the_coupled_cap_is_monotone_in_the_wake_rate() -> None:
+    """d(cap)/d(beta) = 1, so beta = 0 is the conservative corner and needs no measurement.
+
+    This is the half of report 146 that rests on no transfer at all: it is a property of the
+    coupled cap's own algebra. If it holds, a gate returning OPEN because beta is unmeasured is
+    withholding closure pending a bonus.
+    """
+    result = escape.beta_enters_the_cap_with_a_positive_sign()
+    assert result["monotone_non_decreasing"] is True
+    assert result["monotonicity_violations"] == 0
+    assert result["parameter_combinations_checked"] == 405
+    assert result["analytic_derivative_of_cap_wrt_beta"] == 1.0
+    assert result["conservative_corner"] == "beta = 0"
+
+
+def test_report_146_at_the_conservative_corner_the_cap_is_the_kill_itself() -> None:
+    """beta = 0 and a resident effector (phi = 1) reduce the cap to kp."""
+    corner = escape.the_conservative_corner_needs_no_wake_rate()
+    assert corner["beta"] == 0.0
+    assert corner["phi"] == 1.0
+    assert corner["cap_equals_kp"] is True
+    floor, ceiling = escape.RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY
+    assert corner["cap_at_the_bracket_floor"] == floor
+    assert corner["cap_at_the_bracket_ceiling"] == ceiling
+    assert corner["floor_clears_the_guarded_bar"] is True
+    assert corner["guarded_bar_per_day"] == 0.099
+
+
+def test_report_146_the_bar_is_imported_and_never_redefined() -> None:
+    """A fourteenth definition of the bar would be the duplicate-ownership defect, not a module."""
+    source = pathlib.Path("src/canine_onc/escape/l6_receptor_carrying_effector.py").read_text()
+    assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in source
+    assert "\nLYMPHOMA_BAR_PER_DAY" not in source
+    assert "\nGUARDED_BAR_PER_DAY =" not in source
+
+
+def test_report_146_the_third_horn_is_outside_report_142s_enumeration() -> None:
+    """Both of report 142's horns supply recognition to the target; this one supplies the effector."""
+    horn = escape.the_dilemma_has_a_third_horn()
+    assert "TO THE TARGET" in str(horn["what_both_horns_share"])
+    assert "effector" in str(horn["the_third_horn"]).lower()
+    # it is not a delivery arm, which report 126's corollary refuses
+    assert "Nothing is delivered" in str(horn["why_it_is_not_a_delivery_arm"])
+    routes = escape.named_recognition_routes()
+    both = [r for r in routes if r["node_independent"] and r["in_situ"]]
+    assert len(both) == 1, (
+        "report 142 counted zero recognition routes that are both node-independent and in situ; "
+        "this is the one it did not enumerate"
+    )
+    assert "receptor" in str(both[0]["route"]).lower()
+    # and the two horns report 142 did enumerate are each missing exactly one property
+    assert sorted((r["node_independent"], r["in_situ"]) for r in routes) == [
+        (False, True),
+        (True, False),
+        (True, True),
+    ]
+
+
+def test_report_146_all_six_terms_of_the_nerve_arm_are_addressed() -> None:
+    """Four were already supplied; the third horn addresses the two that were not."""
+    terms = escape.the_cell_crosses_and_the_agent_does_not()
+    assert len(terms) == 6
+    assert all(term.supplied_by_the_third_horn for term in terms)
+    # the load-bearing one is the effector's own route across the barrier
+    renewal = [t for t in terms if "renewal" in t.term]
+    assert len(renewal) == 1
+    assert "32284604" in renewal[0].basis
+    # the opsonin term is dissolved, not met
+    opsonin = [t for t in terms if "opsonin delivery" in t.term]
+    assert len(opsonin) == 1
+    assert "dissolved rather than met" in opsonin[0].basis
+
+
+def test_report_146_the_efficiency_requirement_is_derived_from_the_bracket() -> None:
+    """bar / rate, at both ends of the compartment's own bracket."""
+    req = escape.required_receptor_efficiency()
+    floor, ceiling = escape.RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY
+    assert req["required_fraction_at_the_floor"] == pytest.approx(0.099 / floor, rel=1e-5)
+    assert req["required_fraction_at_the_ceiling"] == pytest.approx(0.099 / ceiling, rel=1e-5)
+    assert req["required_fraction_at_the_floor"] == pytest.approx(0.299637, abs=1e-6)
+    assert req["required_fraction_at_the_ceiling"] == pytest.approx(0.094493, abs=1e-6)
+    # the pessimistic corner is the floor, and the requirement there is below one
+    assert req["required_fraction_at_the_floor"] < 1.0
+    # the mechanistic expectation is recorded AND marked as not a measurement
+    assert req["that_expectation_is_not_a_measurement"] is True
+    assert req["measured_on_this_footing_in_any_species"] is False
+
+
+def test_report_146_the_efficiency_sweep_is_reported_faithfully() -> None:
+    """The requirement is not met across the whole plausible range, and that is reported."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_receptor_efficiency()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+    # the sweep's contingencies are named, including the one that makes beta irrelevant
+    joined = " ".join(result.contingent_on)
+    assert "beta = 0" in joined
+    assert "0.3304" in joined
+    assert "phi = 1.0" in joined
+
+
+def test_report_146_does_not_move_the_route_or_the_verdict() -> None:
+    """A weaker requirement is not a closure. Invariant 7 forbids promoting an open route."""
+    decision = escape.decide_receptor_carrying_effector()
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_measured_on_this_footing"] is False
+    assert decision["terms_of_report_133_addressed"] == decision["terms_total"] == 6
+    assert decision["recognition_routes_node_independent_and_in_situ"] == 1
+
+
+def test_report_146_the_transfer_directions_are_named_not_silent() -> None:
+    """Two transfers: across species, and across effector lineage. Both must be stated."""
+    claim = escape.receptor_carrying_effector_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is True
+    direction = claim.provenance.transfer_direction
+    assert direction, "a TRANSFERRED claim with no direction is the silent-substitution defect"
+    assert "canine" in direction
+    assert "lineage" in direction
+    # the canine evidence and the human evidence are both cited, and distinguished
+    assert "32329214" in claim.provenance.source  # canine CD20 CAR
+    assert "32361713" in claim.provenance.source  # human CAR macrophage
+    # the monotonicity half is marked as needing no transfer
+    assert "needs no transfer at all" in claim.provenance.note
+    # and the stipulated inputs name the three things that are not measured
+    assert len(claim.provenance.stipulated_inputs) == 3
+
+
+def test_report_146_states_that_no_canine_car_macrophage_exists() -> None:
+    """The residue says what is missing instead of transferring the human result silently."""
+    residue = escape.what_remains_after_this_arm()
+    assert len(residue) == 4
+    joined = " ".join(residue)
+    assert "No canine CAR-macrophage exists" in joined
+    # the rate, not the species, is named as the binding gap
+    assert "has not been measured on this platform's footing" in joined or (
+        "no receptor-directed phagocytic rate has been measured" in joined.lower()
+    )
+    # invariant 7 is applied correctly: absence in dogs is not itself the gap
+    assert "not demonstrated" in joined and "is not itself a gap" in joined
+    # the spatial sub-compartment distinction survives the move from molecule to cell
+    assert "endoneurium of a nerve trunk" in joined
