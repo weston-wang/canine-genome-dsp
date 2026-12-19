@@ -3095,3 +3095,45 @@ These limits bound both.
   the same path is the first question that would have to be settled, and nothing here answers it.
 - **L6 is a minority route**: 4% of canine non-Hodgkin lymphomas primary, 5–12% secondary. That
   bears on its weight in the conjunction, not on whether it is closed.
+
+## Report 128 — the perivascular convection model (L6, lymphoma)
+
+`canine_onc.escape.l6_perivascular_convection_model` prices the residue report 127 named and
+still refuses it. The limits of that pricing:
+
+- **The velocities are murine and pial.** PMID 36989300 states that no penetrating vessels
+  branch from the pial vessels in the subdomains it analysed, so velocity in the *penetrating*
+  perivascular space — where a parenchymal cuff actually sits — is an extrapolation. That
+  extrapolation is the parameter `psi`, and it is the binding one: the transport sweep is
+  PARAMETER_SENSITIVE (410/2002) against a threshold of `psi >= 0.9656`.
+- **Size selectivity is unestablished in any species.** Whether a 150 kDa IgG crosses the
+  pial-glial basement membrane is not known. It is folded into `psi` rather than modelled as a
+  separate free term, so `psi >= 0.9656` must be met by transport *and* permeation together.
+  This is deliberately unfavourable to the arm: a separate permeation term would have been a
+  second knob capable of rescuing it.
+- **The effector-to-target ratio inside a lymphomatous perivascular cuff is unmeasured in every
+  species.** The coverage sweep is PARAMETER_SENSITIVE (348/2002) against `f_cov >= 0.3010`.
+- **The canine effector evidence is presence, not function against lymphoma.** CD163+
+  macrophages/microglia are measured in canine perivascular brain lesions (PMID 23651736, 8
+  dogs) in *inflammatory* disease; phagocytic competence is shown by CD68 co-stain in human
+  (PMID 24528486) and CSF-flow regulation in mouse (PMID 36352225).
+- **The ergodic argument has an unmeasured premise.** Replacing report 126's log-per-pass
+  bookkeeping with a time average `k_eff = f_cov * k` requires the flow field to decorrelate
+  within the therapy window. Vasomotion and neurovascular coupling do so on seconds-to-minutes
+  in mouse; the decorrelation time has not been measured in dog. A long canine decorrelation
+  time would restore report 126's fixed-miss premise and re-impose its ceiling.
+- **Post-hoc tuning is present and quarantined.** The favourable construction (psi to 3.0, plus
+  the 1.6x neurovascular-coupling lever) raises joint closure from 25.5% to 61.7% and was
+  chosen after seeing the conservative result. It is reported by
+  `declared_sensitivity_after_the_fact()` and excluded from the verdict.
+- **A spread label is ambiguous in the source.** PMID 36989300's abstract says "mean +/- SE"
+  where its Table 1 says sigma — a two-fold difference. The module uses the four per-animal
+  values so that nothing depends on the reading.
+- **The module's Monte Carlo is under-resolved at low draw counts.** Seed spread exceeds 1% at
+  4,000 draws and falls below it at 20,000; `is_resolved` reports this rather than being
+  trusted.
+- **Report 127's partition is not patched.** This report records that
+  `csf_surface_accessible=False` conflates surface contact with conduit continuity — the
+  periarterial space is itself the CSF influx route in the dog (PMID 29021222) — but does not
+  change the field. The peripheral-nerve sub-compartment report 127 found missing is still
+  missing.

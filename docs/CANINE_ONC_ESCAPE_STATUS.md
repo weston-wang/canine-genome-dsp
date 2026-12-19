@@ -3719,3 +3719,63 @@ selectivity for a therapeutic-sized agent is unestablished in any species**.
 **Inventory:** the three-sub-compartment partition and 10 mm depth scale are `l6_site_resolution`'s
 (report 124). The bar is imported from `l6_intrathecal_arm`, never redefined — pinned by test.
 Sentinel `the_perivascular_residue_does_not_close_l6()` pinned to its own module by test.
+
+## Report 128 — perivascular convection model (L6, lymphoma): PARAMETER_SENSITIVE, route unchanged
+
+**Module:** `canine_onc.escape.l6_perivascular_convection_model` (25 exports)
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+Report 127 named the L6 residue — the perivascular pattern, characteristic of DLBCL — and
+refused it for having no rate in any species. This report supplies the rate and the refusal
+survives, but changes kind.
+
+**Why report 126's ceiling does not bind.** The spatial coverage ceiling's fatal clause is "the
+missed region is fixed, so repeats do not stack," which holds for a catheter bolus. Periarterial
+influx is driven by arterial wall motion on the cardiac cycle (PMID 30451853) and is modulable
+1.6-fold, including by optogenetic smooth-muscle drive with no neural activation (PMID
+37264158). A pulsatile, drivable field does not miss a fixed set, so exposure is a time average
+`k_eff = f_cov * k` rather than a log-removal per pass. Report 126 itself asked for "an arm
+whose reach is not a geometry — one carried to every cell by a process without a boundary";
+this is that arm, so this report executes report 126's prescription rather than correcting it.
+The ceiling still refuses every catheter arm.
+
+**Transport leg.** Advective reach `x = v·t·psi` using per-animal murine pial PVS velocities
+(PMID 36989300: 4.80, 10.38, 20.15, 29.98 µm/s) and canine CSF residence. The module uses the
+slowest animal (4.80 µm/s), which is below mean−sigma and is a measurement rather than a
+construct. Worst-case reach **10.36 mm** against the 10 mm parenchymal depth scale — a 1.036×
+margin, and 9.06× over report 124's diffusive ceiling. Péclet at the slowest animal is 369, so
+advection genuinely dominates. The conduit outruns the interstitial convective ceiling
+(~50 µm/min, PMID 30836968) by 5.8-fold at the slowest animal.
+
+**Effector leg.** Canine-anchored presence: CD163+ macrophages/microglia in dog perivascular
+brain lesions at proportions not different from parenchymal lesions (PMID 23651736, 8 dogs).
+The same population regulates CSF influx in mouse (PMID 36352225) and is CD68-co-staining
+phagocytic in human (PMID 24528486). Arm rate imported from
+`l6_effector_reach.arm_rate_per_day()` = 0.3289/day.
+
+**Result.**
+
+| sweep | verdict | closed | threshold |
+|---|---|---|---|
+| penetrating-PVS discount `psi` | PARAMETER_SENSITIVE | 410/2002 | `psi >= 0.9656` |
+| time-averaged coverage `f_cov` | PARAMETER_SENSITIVE | 348/2002 | `f_cov >= 0.3010` |
+| joint Monte Carlo (20k × 3 seeds) | does not close | 25.5–25.9% | — |
+
+**The refusal changed kind.** Reports 125 and 126 returned ROBUSTLY_OPEN at 0/2002 — refused by
+structure at every parameter value. This arm returns PARAMETER_SENSITIVE: the structure permits
+closure, the evidence does not decide it. First L6 arm in eighteen reports whose gap is two
+unmeasured numbers with computed thresholds rather than a missing mechanism or a geometric
+ceiling.
+
+**Post-hoc tuning declared and excluded.** The favourable construction raises joint closure to
+61.7%; both of its choices were made after seeing the conservative result, so they are a
+sensitivity and decide nothing.
+
+**Discrepancy recorded, not patched.** Report 127's `csf_surface_accessible=False` for the
+perivascular pattern conflates surface contact with conduit continuity; the periarterial space
+is the CSF influx route in the dog (PMID 29021222).
+
+**Inventory.** No numbers ported from another branch. Sources retrieved this session: PMID
+36989300, 30836968, 30451853, 37264158, 36352225, 23651736, 24528486. PMID 29021222 and 27511313
+were already in the platform from report 127.

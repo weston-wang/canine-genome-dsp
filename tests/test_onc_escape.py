@@ -16317,3 +16317,174 @@ def test_report_127_sentinel_is_pinned_and_reports_both_findings() -> None:
     assert "perivascular" in text
     assert "peripheral nerve" in text
     assert "missing measurement" in text
+
+
+# ---------------------------------------------------------------------------
+# Report 128: the perivascular convection model
+# ---------------------------------------------------------------------------
+
+
+def test_report_128_advective_reach_is_velocity_times_time() -> None:
+    """The transport model is x = v*t*psi*gain, dimensionally exact."""
+    # 10 um/s for 1 h = 36000 um = 36 mm
+    assert escape.advective_reach_mm(10.0, 1.0) == pytest.approx(36.0)
+    assert escape.advective_reach_mm(10.0, 1.0, penetrating_discount=0.5) == pytest.approx(18.0)
+    assert escape.advective_reach_mm(10.0, 1.0, coupling_gain=2.0) == pytest.approx(72.0)
+
+
+def test_report_128_conduit_transport_validates() -> None:
+    M = escape.ConduitTransport
+    for bad in (
+        {"velocity_um_per_s": 0.0, "residence_hours": 1.0, "penetrating_discount": 1.0, "coupling_gain": 1.0},
+        {"velocity_um_per_s": 1.0, "residence_hours": 0.0, "penetrating_discount": 1.0, "coupling_gain": 1.0},
+        {"velocity_um_per_s": 1.0, "residence_hours": 1.0, "penetrating_discount": 0.0, "coupling_gain": 1.0},
+        {"velocity_um_per_s": 1.0, "residence_hours": 1.0, "penetrating_discount": 1.0, "coupling_gain": 0.5},
+    ):
+        with pytest.raises(ValueError):
+            M(**bad)
+
+
+def test_report_128_velocities_are_the_four_measured_animals() -> None:
+    """Per-animal measurements, not a mean minus a spread."""
+    v = escape.PERIVASCULAR_VELOCITIES_UM_PER_S
+    assert len(v) == 4
+    assert min(v) == pytest.approx(4.80)
+    assert max(v) == pytest.approx(29.98)
+    # the slowest animal is below mean-minus-sigma (16.33 - 11.09 = 5.24)
+    assert min(v) < 16.33 - 11.09
+
+
+def test_report_128_peclet_confirms_advection_dominates() -> None:
+    """Advective reach is only the right model if advection carries the solute."""
+    pe = escape.peclet_number(4.80, 1.0, 1.3e-7)
+    assert pe > 1.0
+    assert pe == pytest.approx(369.23, abs=1.0)
+    for bad in ((0.0, 1.0, 1e-7), (1.0, 0.0, 1e-7), (1.0, 1.0, 0.0)):
+        with pytest.raises(ValueError):
+            escape.peclet_number(*bad)
+
+
+def test_report_128_worst_case_clears_the_depth_scale_but_barely() -> None:
+    t = escape.transport_bracket_mm()
+    assert t["worst_case_clears_depth_scale"] is True
+    assert t["worst_case_margin_fold"] == pytest.approx(1.0356, abs=0.01)
+    # and it is an order of magnitude over report 124's diffusive ceiling
+    assert t["gain_over_diffusion_at_worst_fold"] == pytest.approx(9.06, abs=0.1)
+
+
+def test_report_128_ergodic_rate_is_coverage_times_rate() -> None:
+    assert escape.effective_ergodic_rate(0.5, 0.4) == pytest.approx(0.2)
+    with pytest.raises(ValueError):
+        escape.effective_ergodic_rate(1.5, 0.4)
+    with pytest.raises(ValueError):
+        escape.effective_ergodic_rate(0.5, 0.0)
+
+
+def test_report_128_thresholds_are_computed_not_stated() -> None:
+    """Both thresholds derive from the imported bar and arm rate."""
+    assert escape.coverage_threshold_for_bar() == pytest.approx(0.3010, abs=0.001)
+    assert escape.discount_threshold_for_depth() == pytest.approx(0.9656, abs=0.001)
+    # f* is exactly bar / rate
+    from canine_onc.escape.l6_effector_reach import arm_rate_per_day
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+
+    assert escape.coverage_threshold_for_bar() == pytest.approx(GUARDED_BAR_PER_DAY / arm_rate_per_day())
+
+
+def test_report_128_both_legs_are_parameter_sensitive_not_robustly_open() -> None:
+    """The headline: this arm differs in KIND from reports 125 and 126."""
+    psi = escape.sweep_penetrating_discount()
+    cov = escape.sweep_coverage_fraction()
+    assert psi.verdict.name == "PARAMETER_SENSITIVE"
+    assert cov.verdict.name == "PARAMETER_SENSITIVE"
+    assert psi.n_closed == 410
+    assert cov.n_closed == 348
+    # reports 125 and 126 both returned 0/2002
+    assert escape.sweep_glioma_growth().n_closed == 0
+    assert escape.sweep_target_coverage().n_closed == 0
+
+
+def test_report_128_monte_carlo_is_resolved_and_does_not_close() -> None:
+    """Resolved at the documented 20,000 draws; honestly flagged as not resolved at 4,000.
+
+    This is reports 072-082's resolution discipline applied to the module's own Monte Carlo:
+    the flag is draw-count dependent and says so, rather than reading stable at a few
+    thousand draws and being trusted.
+    """
+    coarse = escape.joint_monte_carlo(draws=4000)
+    assert coarse["is_resolved"] is False
+    assert coarse["seed_spread"] >= 0.01
+
+    mc = escape.joint_monte_carlo(draws=20000)
+    assert mc["is_resolved"] is True
+    assert mc["closes"] is False
+    assert 0.2 < mc["closed_fraction_min"] < 0.35
+    with pytest.raises(ValueError):
+        escape.joint_monte_carlo(draws=0)
+
+
+def test_report_128_post_hoc_tuning_is_declared_and_excluded() -> None:
+    s = escape.declared_sensitivity_after_the_fact()
+    assert s["when_it_was_chosen"] == "after seeing the conservative result"
+    assert s["neither_construction_closes"] is True
+    assert s["favourable_closed_fraction"] > s["conservative_closed_fraction"]
+
+
+def test_report_128_ceiling_premise_failure_is_scoped_not_a_retraction() -> None:
+    d = escape.report_126_ceiling_premise_fails_here()
+    assert d["the_ceiling_still_binds_every_catheter_arm"] is True
+    assert "not a correction to it" in d["this_is_not_a_retraction_of_report_126"]
+    assert "decorrelation time" in d["what_would_falsify_the_ergodic_argument"]
+
+
+def test_report_128_effector_evidence_is_canine() -> None:
+    """Unusually for this program the effector's presence is species-matched."""
+    assert escape.CANINE_CD163_DOGS == 8
+    assert "dog brain" in escape.THE_EFFECTOR_IS_CANINE_AND_IN_THE_RIGHT_COMPARTMENT
+    assert "effector-to-target ratio" in escape.THE_EFFECTOR_IS_CANINE_AND_IN_THE_RIGHT_COMPARTMENT
+
+
+def test_report_128_records_the_spread_label_discrepancy() -> None:
+    assert "SE" in escape.PVS_SPREAD_LABEL_DISCREPANCY
+    assert "sigma" in escape.PVS_SPREAD_LABEL_DISCREPANCY
+
+
+def test_report_128_decision_is_open_and_route_unchanged() -> None:
+    d = escape.decide_perivascular_convection_arm()
+    assert d["route"] == "L6"
+    assert d["status"] == "OPEN"
+    assert d["but_the_arm_still_does_not_close"] is True
+    assert d["report_127_gap_is_now_priced"] is True
+    assert d["advection_dominates"] is True
+    assert "0.9656" in d["how_this_open_differs_from_report_127"]
+    assert "0/2002" in d["how_this_open_differs_from_reports_125_and_126"]
+
+
+def test_report_128_claim_is_not_load_bearing_and_declares_transfer() -> None:
+    c = escape.perivascular_claim()
+    assert c.load_bearing is False
+    assert c.is_open is False
+    assert c.provenance.grade is escape.Grade.TRANSFERRED
+    assert "murine" in c.provenance.transfer_direction
+    assert "chosen after seeing the conservative one" in c.provenance.note
+
+
+def test_report_128_does_not_redefine_the_bar() -> None:
+    """The bar must be imported, not restated (thirteen definitions is already too many)."""
+    import inspect
+
+    src = pathlib.Path(
+        inspect.getfile(
+            importlib.import_module("canine_onc.escape.l6_perivascular_convection_model")
+        )
+    ).read_text()
+    assert "LYMPHOMA_BAR_PER_DAY: float =" not in src
+    assert "GUARDED_BAR_PER_DAY: float =" not in src
+    assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in src
+
+
+def test_report_128_refusal_sentence_cannot_be_read_as_closure() -> None:
+    s = escape.the_convection_model_does_not_close_l6()
+    assert "still OPEN" in s
+    assert "remains PARTIAL" in s
+    assert "NOT DURABLE" in s
