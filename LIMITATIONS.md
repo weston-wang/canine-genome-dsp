@@ -4010,3 +4010,42 @@ returned ROBUSTLY_OPEN and exposed it. The conversion is now pinned by a unit te
 
 Net effect: the question changed category, from an absent pharmacokinetic number to a named safety
 constraint with a computed magnitude. **L6 remains PARTIAL; the programme remains NOT DURABLE.**
+
+## Report 154 — A refuted hypothesis, and a claim repeated three times (CP-129)
+
+**Hypothesis refuted.** That endoneurial macrophages might lack SIRPα, making term 7 constitutively
+satisfied as term 5 was. PMID 21401967: *"microglia and macrophages express both CD47 and SIRPα"*, and
+antibody blockade **augments** myelin phagocytosis — the brake is actively restraining engulfment in
+nerve. PMID 31883525 confirms macrophages, not Schwann cells, carry it in vivo. Recorded as a
+negative result.
+
+**False claim corrected.** Reports 148, 151 and 152 each stated the effector-side route has "no
+construct in any species". PMID 31883525 demonstrates effector-side SIRPα disruption **in vivo in the
+peripheral nerve**: SIRPα−/− macrophages phagocytose significantly more, with faster debris removal,
+axon regeneration and functional recovery. The claim was written once and copied forward twice
+without being checked — the same failure mode report 152 found for the blockade constant, two reports
+later and in the same arm. `defect_class_audit` tracks duplicated **numbers**; nothing tracks
+duplicated **assertions**, and that is a gap in the detector suite.
+
+All four live instances across two modules are corrected in place with pointers, because a returned
+value that is false must stop being returned; the test that pinned the false key now pins the true
+ones.
+
+Limits that remain, all load-bearing:
+
+- **No rate is assigned.** The readout was **myelin debris, not a lymphoma cell**, and none of these
+  papers reports a phagocytic index on this platform's footing. The module computes nothing; a test
+  asserts there is no `sweep` and no `per_day` quantity in it.
+- **A germline knockout is not a therapy** — null from conception, in every tissue, in a mouse.
+  Nothing establishes that a transduced or edited monocyte would engraft into the endoneurium with the
+  same phenotype.
+- **All three sources are murine.** The transfer has two legs — species and readout — and both are
+  named on the claim; neither is measured. No canine SIRPα-disrupted phagocyte exists.
+- The only knockdown in this literature (PMID 21401967's SIRPα-shRNA) was primary culture, **not
+  engrafted**.
+- **No vehicle exists** for disrupting SIRPα in a dog's monocytes.
+
+What this changes: the effector-side route is subject to **neither** of report 153's blockers (no
+delivery, so no penetration coefficient; no systemic CD47 blockade, so no erythrocyte sink and no
+anemia). Its single blocker and the delivered route's two are **disjoint**, so neither refutes the
+other. The gap narrows from non-existence to a missing vehicle. **L6 remains PARTIAL; NOT DURABLE.**

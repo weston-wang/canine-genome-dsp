@@ -1051,7 +1051,9 @@
           "CP-124"
         ],
         "does_not_supply": "epsilon has no value; canine SLAMF7 expression is not established (PMID 28424516 is mouse and human, and no canine SLAMF7 literature exists); the lineage fold-change is not quoted; Mac-1 on canine endoneurial macrophages is not established",
-        "falsified_by": "absence of SLAMF7 on canine B-cell lymphoma, or unaffected engulfment in PMID 27856424's assay with SLAMF7 blocked, or a haematopoietic phagocytic-index increment below the glioma-derived 0.3304/day floor"
+        "falsified_by": "absence of SLAMF7 on canine B-cell lymphoma, or unaffected engulfment in PMID 27856424's assay with SLAMF7 blocked, or a haematopoietic phagocytic-index increment below the glioma-derived 0.3304/day floor",
+        "corrected_by": "CP-129",
+        "correction_129": "the statement that the effector-side route has 'no construct in any species' is false. PMID 31883525 demonstrates effector-side SIRPalpha disruption in vivo in the peripheral nerve: SIRPalpha-/- macrophages phagocytose significantly more, with faster myelin debris removal, axon regeneration and functional recovery. Corrected in place and superseded by CP-129."
       },
       {
         "id": "CP-126",
@@ -1071,8 +1073,9 @@
         "negative_result": "the carried-blockade route, this report's own hypothesis, dominates only 8.35% of closures: complex decay (0.086-864/day) outruns pool replacement (0.01-1/day). The saturable conversion of the existing coefficient is what rescues the term.",
         "does_not_supply": "R, k_off and m are all swept and unmeasured; no canine SIRPalpha K_D or plasma Cmax is in hand; the linear rate-versus-blockade map is stipulated; the conservative corner refuses and all three sweeps are parameter-sensitive",
         "falsified_by": "R below 214 with a slow off-rate and slow replacement; or a measured phagocytic threshold above the achieved blockade, which would make the linear map worthless rather than conservative",
-        "corrected_by": "CP-127",
-        "correction": "the carried-blockade route is withdrawn for CV1-hIgG4, which binds CD47 on the target cell rather than SIRPalpha on the effector, so there is nothing for an engrafting monocyte to load. It survives only for an anti-SIRPalpha agent. CP-126 had already measured the route as the minor contributor (8.35% of closures), so the withdrawal removes a claim and not the arm."
+        "corrected_by": "CP-129",
+        "correction": "the carried-blockade route is withdrawn for CV1-hIgG4, which binds CD47 on the target cell rather than SIRPalpha on the effector, so there is nothing for an engrafting monocyte to load. It survives only for an anti-SIRPalpha agent. CP-126 had already measured the route as the minor contributor (8.35% of closures), so the withdrawal removes a claim and not the arm.",
+        "correction_129": "the statement that the effector-side route has 'no construct in any species' is false. PMID 31883525 demonstrates effector-side SIRPalpha disruption in vivo in the peripheral nerve: SIRPalpha-/- macrophages phagocytose significantly more, with faster myelin debris removal, axon regeneration and functional recovery. Corrected in place and superseded by CP-129."
       },
       {
         "id": "CP-127",
@@ -1090,7 +1093,9 @@
         "self_criticism": "reports 134-151 asserted that no canine SIRPalpha/CD47 constant was in hand. The assertion was inherited language repeated eighteen times and never checked against the full text of the paper it was about; report 151 repeated it one turn before the check.",
         "does_not_supply": "no canine PK for CV1-hIgG4 exists -- the source reports a murine dose of 250 ug daily and no achieved plasma concentration in any species. The module deliberately contains no PK model. The 0.002 reach coefficient is transferred from a ~150 kDa monoclonal to a 76-139 kDa fusion, the rate bracket carries two scope caveats, and the rate-versus-blockade map is still stipulated.",
         "source_discrepancy_recorded": "the paper's two mass/molar pairs imply molecular weights of 76.019 and 138.767 kDa, a ratio of 1.8254. Recorded with resolved_here=False; the molar requirement carries the verdict and the mass bracket carries none.",
-        "falsified_by": "canine plasma CV1-hIgG4 below 624.63 nM at a tolerated dose, which would refute the arm on measured constants rather than on absence; or a compartment penetration below 0.002; or a measured phagocytic threshold above the achieved blockade"
+        "falsified_by": "canine plasma CV1-hIgG4 below 624.63 nM at a tolerated dose, which would refute the arm on measured constants rather than on absence; or a compartment penetration below 0.002; or a measured phagocytic threshold above the achieved blockade",
+        "corrected_by": "CP-129",
+        "correction_129": "the statement that the effector-side route has 'no construct in any species' is false. PMID 31883525 demonstrates effector-side SIRPalpha disruption in vivo in the peripheral nerve: SIRPalpha-/- macrophages phagocytose significantly more, with faster myelin debris removal, axon regeneration and functional recovery. Corrected in place and superseded by CP-129."
       },
       {
         "id": "CP-128",
@@ -1109,6 +1114,25 @@
         "sweep_honesty": "sweep_distribution_volume and sweep_sink_magnitude both return ROBUSTLY_CLOSED and are declared uninformative in-module, because the whole sampled dose distribution lies below the STIPULATED 30 mg/kg ceiling. Only sweep_penetration_coefficient can refuse: PARAMETER_SENSITIVE at 0.6893.",
         "does_not_supply": "every dose is inverse-linear in the transferred 0.002 penetration coefficient, measured for neither this molecule nor this compartment; tolerability is named and quantified but not priced, with no canine dose-limiting toxicity, haematocrit trajectory or priming schedule; erythrocyte count and CD47 copy number are swept physiological ranges, not canine measurements; tumour and tissue CD47 are an unmodelled further sink; and no schedule is computed, since no clearance or half-life is modelled",
         "falsified_by": "measured penetration below about 0.0019, which puts even the demanding corner past the stipulated ceiling; canine erythrocyte CD47 copy number above 5e4 per cell; or a canine dose-limiting anemia below the required exposure, which would refute the arm on a named mechanism rather than on absence"
+      },
+      {
+        "id": "CP-129",
+        "capability": "L6 lymphoma, term 7: effector-side SIRPalpha disruption is DEMONSTRATED in vivo in the peripheral nerve (PMID 31883525) -- SIRPalpha-/- macrophages phagocytose significantly more, with faster myelin debris removal, axon regeneration and functional recovery. Reports 148, 151 and 152 asserted it had no construct in any species; the claim was written once and copied forward twice without being checked. The effector-side route is subject to NEITHER of report 153's blockers (no delivery, so no penetration coefficient; no systemic CD47 blockade, so no erythrocyte sink and no anemia), so its single blocker -- a vehicle for canine monocytes -- and the delivered route's two are disjoint.",
+        "module": "canine_onc.escape.l6_effector_side_brake_release",
+        "report": "reports/154_a_refuted_hypothesis_and_a_claim_repeated_three_times.md",
+        "evidence_grade": "TRANSFERRED",
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "corrects": [
+          "CP-125",
+          "CP-126",
+          "CP-127"
+        ],
+        "negative_result": "the hypothesis this report set out to test -- that endoneurial macrophages lack SIRPalpha, making term 7 constitutively satisfied as term 5 proved to be -- is REFUTED. PMID 21401967 reports macrophages and microglia express both CD47 and SIRPalpha, and antibody blockade augments myelin phagocytosis, so the brake is actively restraining engulfment in nerve. PMID 37872624 adds two further CD47-dependent layers: the brake is layered, not single.",
+        "detector_gap_identified": "defect_class_audit tracks duplicated NUMBERS across modules; nothing tracks duplicated ASSERTIONS. This false claim propagated through three reports because no detector looks at repeated prose claims, which is the eighth defect form's neighbour and is not yet covered.",
+        "does_not_supply": "no rate is assigned: the readout was myelin debris rather than a lymphoma cell, the deletion was germline in every tissue of a mouse, all three sources are murine, the one shRNA knockdown was primary culture and not engrafted, and no vehicle exists for disrupting SIRPalpha in a dog's monocytes",
+        "falsified_by": "failure of edited canine monocytes to engraft into nerve; or a phagocytic index for a SIRPalpha-null phagocyte against a lymphoma target below 0.099/day on this platform's footing; or no increase when SIRPalpha is depleted in a canine macrophage repeating PMID 27856424's assay"
       }
     ],
     "proposed": [

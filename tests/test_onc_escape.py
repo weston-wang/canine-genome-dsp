@@ -19913,7 +19913,10 @@ def test_exactly_one_nerve_arm_term_remains_and_it_is_the_brake() -> None:
     assert decision["terms_supplied"] == 6
     brake = the_remaining_term_is_the_brake()
     assert brake["delivered_antagonist_suffices"] is False
-    assert brake["effector_side_construct_exists"] is False
+    # Corrected by report 154: the mechanism is demonstrated in vivo (PMID 31883525); the vehicle
+    # is what is missing. The earlier key asserted non-existence and was false.
+    assert brake["effector_side_mechanism_demonstrated_in_vivo"] is True
+    assert brake["effector_side_vehicle_exists"] is False
     assert brake["delivered_antagonist_access"] == pytest.approx(0.002)
 
 
@@ -20495,3 +20498,161 @@ def test_report_153_the_pk_objection_falls_but_the_route_does_not_move() -> None
     assert claim.provenance.grade is Grade.DERIVED
     assert len(claim.provenance.stipulated_inputs) == 4
     assert "does not close the route" in claim.statement
+
+
+# ---------------------------------------------------------------------------
+# Report 154: a hypothesis refuted, and a false claim corrected
+# ---------------------------------------------------------------------------
+
+
+def test_report_154_the_hypothesis_was_refuted_not_quietly_dropped() -> None:
+    """The symmetric question to report 150's, and its refutation, recorded as a negative result."""
+    from canine_onc.escape.l6_effector_side_brake_release import (
+        THE_HYPOTHESIS_IS_REFUTED,
+        the_hypothesis_that_was_tested,
+    )
+
+    tested = the_hypothesis_that_was_tested()
+    assert tested["refuted"] is True
+    assert tested["recorded_as_a_negative_result"] is True
+    assert tested["motivated_by"].startswith("report 150")
+    assert set(tested["refuting_sources"]) == {"PMID 21401967", "PMID 31883525"}
+    assert "AUGMENTS myelin" in THE_HYPOTHESIS_IS_REFUTED
+
+
+def test_report_154_the_brake_is_engaged_on_this_effector() -> None:
+    """Macrophages and microglia carry SIRPalpha; Schwann cells and myelin do not."""
+    from canine_onc.escape.l6_effector_side_brake_release import (
+        BRAKE_LAYERS_IN_NERVE,
+        sirpa_is_expressed_on_nerve_macrophages,
+    )
+
+    expression = sirpa_is_expressed_on_nerve_macrophages()
+    assert "macrophages" in expression["expresses_sirpa"]
+    assert "microglia" in expression["expresses_sirpa"]
+    assert "Schwann cells" in expression["does_not_express_sirpa"]
+    assert expression["brake_is_actively_restraining_not_merely_present"] is True
+    assert len(BRAKE_LAYERS_IN_NERVE) == 3
+    assert {layer.source for layer in BRAKE_LAYERS_IN_NERVE} == {
+        "PMID 21401967",
+        "PMID 37872624",
+    }
+
+
+def test_report_154_the_knockout_exists_and_is_in_the_right_compartment() -> None:
+    """The experiment reports 148, 151 and 152 said did not exist."""
+    from canine_onc.escape.l6_effector_side_brake_release import what_the_knockout_shows
+
+    shown = what_the_knockout_shows()
+    assert shown["source"] == "PMID 31883525"
+    assert shown["in_vivo"] is True
+    assert shown["phagocytosis_increased"] is True
+    assert shown["this_is_effector_side_brake_release"] is True
+    assert shown["in_the_compartment_the_route_is_about"] is True
+    assert "peripheral nerve" in shown["compartment"]
+    assert "significantly more than wild-type" in shown["quote_phagocytosis"]
+    assert len(shown["functional_readout"]) == 3
+
+
+def test_report_154_names_every_module_that_carried_the_false_claim() -> None:
+    """Three reports asserted non-existence; the claim was copied, not checked."""
+    from canine_onc.escape.l6_effector_side_brake_release import (
+        THE_CLAIM_WAS_COPIED_FORWARD_NOT_CHECKED,
+        modules_that_carried_the_false_claim,
+    )
+
+    carried = modules_that_carried_the_false_claim()
+    assert len(carried) == 3
+    assert {c["report"] for c in carried} == {"148", "151", "152"}
+    assert "copied forward twice without being checked" in THE_CLAIM_WAS_COPIED_FORWARD_NOT_CHECKED
+    # The same failure mode report 152 found, two reports later in the same arm.
+    assert "report 152 found for the blockade constant" in THE_CLAIM_WAS_COPIED_FORWARD_NOT_CHECKED
+
+
+def test_report_154_corrected_the_false_claim_in_place() -> None:
+    """A returned value that is false must stop being returned, not merely be superseded."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        the_remaining_term_is_the_brake,
+    )
+
+    brake = the_remaining_term_is_the_brake()
+    assert "effector_side_construct_exists" not in brake
+    assert brake["effector_side_mechanism_demonstrated_in_vivo"] is True
+    assert brake["effector_side_vehicle_exists"] is False
+    assert "PMID 31883525" in str(brake["effector_side_mechanism_source"])
+
+
+def test_report_154_the_two_routes_fail_for_disjoint_reasons() -> None:
+    """Why the arm is worth holding open: neither route's blockers refute the other."""
+    from canine_onc.escape.l6_effector_side_brake_release import (
+        the_effector_side_route_avoids_both_report_153_blockers,
+    )
+
+    disjoint = the_effector_side_route_avoids_both_report_153_blockers()
+    assert len(disjoint["report_153_blockers"]) == 2
+    assert disjoint["penetration_applies_to_the_effector_route"] is False
+    assert disjoint["erythrocyte_sink_applies_to_the_effector_route"] is False
+    assert disjoint["the_two_routes_fail_differently"] is True
+    assert "vehicle" in str(disjoint["the_effector_routes_own_blocker"])
+
+
+def test_report_154_assigns_no_rate() -> None:
+    """The readout was myelin debris in a germline-null mouse; no rate follows from that."""
+    from canine_onc.escape.l6_effector_side_brake_release import (
+        decide_effector_side_brake_release,
+        what_the_knockout_does_not_show,
+    )
+
+    decision = decide_effector_side_brake_release()
+    assert decision["rate_assigned"] is None
+    residue = what_the_knockout_does_not_show()
+    assert len(residue) == 5
+    assert any("MYELIN DEBRIS, not a lymphoma cell" in r for r in residue)
+    assert any("germline knockout is not a therapy" in r for r in residue)
+    assert any("murine" in r for r in residue)
+
+
+def test_report_154_the_module_computes_nothing() -> None:
+    """Deliberate: it records literature and corrects statements; it prices no rate."""
+    import pathlib as _pathlib
+
+    source = _pathlib.Path(
+        "src/canine_onc/escape/l6_effector_side_brake_release.py"
+    ).read_text(encoding="utf-8")
+    assert "def sweep" not in source
+    assert "per_day" not in source
+    assert "Mathematical assumptions\n------------------------\nNone." in source
+
+
+def test_report_154_the_claim_names_both_transfer_legs() -> None:
+    """Species and readout are both transfers, and both are named."""
+    from canine_onc.escape.l6_effector_side_brake_release import (
+        effector_side_brake_release_claim,
+    )
+
+    claim = effector_side_brake_release_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    direction = claim.provenance.transfer_direction
+    assert "murine nerve macrophage" in direction
+    assert "myelin-debris" in direction
+    assert "corrects a factual error the platform repeated three times" in claim.provenance.note
+    assert "The route does not move." in claim.statement
+
+
+def test_report_154_refutes_and_corrects_without_moving_the_route() -> None:
+    """One refutation, one correction, no closure."""
+    from canine_onc.escape.l6_effector_side_brake_release import (
+        THE_MECHANISM_IS_DEMONSTRATED_AND_LACKS_A_VEHICLE,
+        decide_effector_side_brake_release,
+    )
+
+    decision = decide_effector_side_brake_release()
+    assert decision["hypothesis_refuted"] is True
+    assert decision["modules_that_carried_it"] == 3
+    assert decision["effector_route_blockers"] == 1
+    assert decision["delivered_route_blockers"] == 2
+    assert decision["blockers_are_disjoint"] is True
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert "lacks a translational vehicle" in THE_MECHANISM_IS_DEMONSTRATED_AND_LACKS_A_VEHICLE

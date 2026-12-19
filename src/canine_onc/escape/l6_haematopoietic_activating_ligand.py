@@ -341,7 +341,14 @@ def the_remaining_term_is_the_brake() -> dict[str, object]:
             "cross (PMID 32284604). Report 149 verified the substitution is coherent by mass "
             "action and favourable wherever CD47 is in excess of SIRPalpha"
         ),
-        "effector_side_construct_exists": False,
+        # CORRECTED by report 154. This read False across reports 150-152 and was never checked.
+        # PMID 31883525 demonstrates effector-side SIRPalpha disruption in vivo in the peripheral
+        # nerve: SIRPalpha-/- macrophages phagocytose significantly more, with faster debris
+        # removal, axon regeneration and functional recovery. A germline murine knockout is not a
+        # canine therapy, so what is missing is a translational VEHICLE, not the mechanism.
+        "effector_side_mechanism_demonstrated_in_vivo": True,
+        "effector_side_mechanism_source": "PMID 31883525 (see l6_effector_side_brake_release)",
+        "effector_side_vehicle_exists": False,
         "this_is_the_only_open_term": True,
     }
 
@@ -533,8 +540,9 @@ def nerve_arm_terms_after_this_report() -> tuple[NerveArmTerm, ...]:
             supplied=False,
             basis=f"cd47_arm.cns_access = {access} refuses a delivered antagonist, and report "
             "126's corollary forbids closing L6 by a delivery arm. The effector-side route "
-            "(report 148's corrected third horn, verified coherent by report 149) has no "
-            "construct in any species",
+            "(report 148's corrected third horn, verified coherent by report 149) is DEMONSTRATED "
+            "in vivo in nerve by PMID 31883525 and lacks a translational vehicle -- report 154 "
+            "corrects this module's earlier statement that it had no construct in any species",
         ),
     )
 
@@ -571,7 +579,9 @@ def decide_haematopoietic_activating_ligand() -> dict[str, object]:
         ),
         "what_did_not_move": (
             "epsilon has no value, canine SLAMF7 expression is not established, and brake release "
-            "inside the compartment remains the single open term with no construct in any species."
+            "inside the compartment remains the single open term. Report 154 corrects the clause "
+            "that stood here: the effector-side mechanism IS demonstrated in vivo in nerve "
+            "(PMID 31883525); what it lacks is a translational vehicle."
         ),
     }
 

@@ -4726,3 +4726,39 @@ imported from `l6_receptor_occupancy_equivalence`, the IC₅₀ and the concentr
 `l6_measured_blockade_constant`, and the molecular-weight bracket is computed via that module's
 `implied_molecular_weight_kda` rather than restated. Governance after this report: 21 findings, 13
 duplicate owners, 7 prose-only, 1 unowned, 17 bounds / 1 unenforced, guards True/True, sweeps 8.
+
+## Report 154 — A refuted hypothesis, and a claim repeated three times (CP-129)
+
+**Module:** `canine_onc.escape.l6_effector_side_brake_release` (13 exports).
+**Route:** L6 (lymphoma), term 7. **Moved:** no — still PARTIAL.
+**Corrects:** CP-125, CP-126, CP-127 (the same false claim in all three).
+
+**Negative result.** Hypothesis: endoneurial macrophages lack SIRPα, so term 7 is constitutively
+satisfied as term 5 proved to be (report 150). **Refuted** — PMID 21401967 reports macrophages and
+microglia express both CD47 and SIRPα and that antibody blockade augments myelin phagocytosis;
+PMID 31883525 confirms macrophages but not Schwann cells express it in vivo. Three brake layers
+enumerated in `BRAKE_LAYERS_IN_NERVE` (PMID 21401967, PMID 37872624).
+
+**Factual correction.** Reports 148, 151 and 152 asserted "no construct in any species" for the
+effector-side route. PMID 31883525 — *Deletion of SIRPα promotes phagocytic clearance of myelin debris
+in Wallerian degeneration, axon regeneration, and recovery from nerve injury* — demonstrates it
+**in vivo, in the peripheral nerve, with a functional readout**. Written once in report 148 and
+copied forward twice without checking; the same failure mode report 152 found for the blockade
+constant. **`defect_class_audit` tracks duplicated numbers; nothing tracks duplicated assertions.**
+
+**Corrected in place.** Four live instances across `l6_haematopoietic_activating_ligand` and
+`l6_carried_blockade` now carry pointers; `the_remaining_term_is_the_brake()` returns
+`effector_side_mechanism_demonstrated_in_vivo: True`, `effector_side_vehicle_exists: False` in place
+of the false `effector_side_construct_exists: False`, and the test pins the new keys.
+
+**Disjoint blockers.** Delivered route: penetration coefficient + erythrocyte-sink tolerability
+(report 153). Effector route: a vehicle for canine monocytes. `blockers_are_disjoint: True` — neither
+refutes the other, which is the reason to hold the arm open.
+
+**Claim:** TRANSFERRED, load-bearing, scope `population`, **both transfer legs named** (murine nerve
+macrophage → canine endoneurial macrophage; myelin-debris clearance → lymphoma-cell engulfment).
+`rate_assigned: None`. Statement ends "The route does not move."
+
+**Inventory / credit.** Sources of record: PMID 31883525 (in-vivo knockout phenotype), PMID 21401967
+(expression and antibody blockade), PMID 37872624 (additional CD47-dependent layers). The module
+computes nothing and declares no numeric constant, so it adds no defect-class finding.

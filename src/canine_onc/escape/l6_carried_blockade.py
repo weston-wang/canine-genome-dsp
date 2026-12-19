@@ -539,9 +539,12 @@ def report_126_asked_for_a_process_without_a_boundary() -> dict[str, object]:
         ),
         "construct_required": None,
         "contrast_with_report_148s_third_horn": (
-            "that arm needs an engrafting effector with its SIRPalpha genetically disrupted, which "
-            "exists in no species. This arm needs an antagonist in the circulation, which is the "
-            "agent PMID 27856424 already used"
+            "that arm needs an engrafting effector with its SIRPalpha genetically disrupted. "
+            "Report 154 corrects what stood here: the mechanism is demonstrated in vivo in nerve "
+            "(PMID 31883525, SIRPalpha-/- macrophages phagocytose significantly more, with faster "
+            "debris removal and functional recovery); what it lacks is a translational vehicle. "
+            "This arm needs an antagonist in the circulation, which is the agent PMID 27856424 "
+            "already used"
         ),
     }
 
