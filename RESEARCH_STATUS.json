@@ -697,6 +697,32 @@
         "evidence_grade": "DERIVED",
         "load_bearing": false,
         "falsifier": "An ecto-calreticulin per-cent-positive readout (not MFI) on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 refutes the bound derived here and closes completeness; p < 0.58 confirms it and refutes the arm. A sanctuary-burden measurement below 3.36e7 cells closes the enclosable stratum; above it, that stratum is refuted too. No instrument-spread value can close the gap, because the implied fraction saturates at 0.5."
+      },
+      {
+        "id": "CP-111",
+        "title": "L6 arm-class enumeration gap: barrier modulation and Type II photodynamic",
+        "report": "reports/136_the_barrier_is_not_a_constant.md",
+        "module": "canine_onc.escape.l6_barrier_modulation",
+        "claim_level": "computationally_predicted",
+        "summary": "Checked against a named external arm-class taxonomy, the L6 enumeration was short by two of five classes. Focused ultrasound with microbubbles opened the canine blood-brain barrier across half a brain in 10 aged beagles, permeability up in every animal by 19 +/- 11 percent, 4 weekly treatments tolerated, no tissue damage on follow-up MRI (PMID 28912896). This qualifies two load-bearing platform statements -- that the missed region is anatomically fixed so repeats do not stack, and that L6 cannot be closed by a delivery arm -- neither of which holds for an arm that modulates the barrier rather than traversing it. L6 nevertheless stays PARTIAL on four independent grounds: delivery term not marking term, 19 +/- 11 percent is not a reach of one, brain rather than the binding peripheral nerve compartment, and a cohort with no tumour. The Type II ER-targeted photodynamic class is recorded OPEN and unpriced; it cannot be refused on depth, since the measured effect depth in rat brain is 2 cm against the platform's 10 mm parenchymal scale.",
+        "route": "L6",
+        "disease": "lymphoma",
+        "route_status_after": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "evidence_grade": "TRANSFERRED",
+        "load_bearing": false,
+        "sources": [
+          "PMID 28912896",
+          "PMID 35265192",
+          "PMID 41079658",
+          "PMID 25140900",
+          "PMID 31441057",
+          "PMID 15847585",
+          "PMID 22193987 (+ correction PMID 29737376)",
+          "PMID 23800749",
+          "PMID 31074968"
+        ],
+        "negative_result": true
       }
     ],
     "proposed": [

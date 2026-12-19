@@ -3343,3 +3343,45 @@ and left open: effector-modifying therapy of any kind was invisible to the simul
   taken: that work's irradiation-induced PS is on tumour **vasculature**, not lymphoma cells.
 - **A stratum claim is not a population claim.** Closure available on 1 of 4 canine presentations
   is not closure of L6 (report 040).
+
+## Report 136 — the barrier-modulating arm class (L6, canine lymphoma)
+
+The L6 arm enumeration was short by **two of five classes** against a named external taxonomy
+(PMID 41079658 for the Type I/II ICD-inducer classes; PMID 25140900 for the named photosensitiser
+list). Reports 111–135 priced every arm against a barrier taken as **fixed**. Focused ultrasound
+with microbubbles makes permeability a controllable, transient, steerable variable, and the
+evidence is canine and in-species: ten aged beagles, whole-hemisphere opening, permeability up in
+every animal by 19 ± 11 %, four weekly treatments tolerated, no tissue damage on follow-up MRI
+(PMID 28912896).
+
+Two load-bearing platform statements are **qualified** by this, and `l6_barrier_modulation.
+the_platform_statements_this_qualifies()` says so rather than routing around them:
+
+- `THE_MISSED_REGION_IS_FIXED_SO_REPEATS_DO_NOT_STACK` holds for convection, where the geometry is
+  set by catheter placement. It does **not** hold for a steered focus under image guidance, where
+  a later treatment can be aimed at what an earlier one missed. Report 125's arithmetic is correct
+  for convection and does not transfer to this class.
+- `L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM` holds for an agent that must traverse an intact barrier.
+  It does not reach an arm that modulates the barrier instead. For twelve reports the corollary's
+  instruction was read only as "find a trafficking or replicating agent".
+
+**L6 does not close, on four independent grounds**: it is a delivery term and not a marking term,
+so report 135's 0.50 ceiling on the marked fraction is untouched; 19 ± 11 % (relative SD 0.58) is
+not a reach of one, and report 120's rule makes the least accessible sub-population binding; the
+result is in **brain**, while report 133 made peripheral nerve binding and no barrier-modulation
+result in nerve is reported here in any species; and the cohort carries no tumour.
+
+**Limits of the new evidence.** The canine cohort is ten aged beagles without tumours, assayed for
+safety and permeability rather than for delivery to a target; 19 ± 11 % is a hemispheric mean and
+says nothing about distribution within the hemisphere. The claudin-5 potentiation result
+(PMID 35265192) is an in vitro monolayer on a canine-derived cell line — an orthology convenience,
+not an in vivo canine result.
+
+**A correction to this platform's own reasoning.** Photodynamic marking had been dismissed
+implicitly on depth. That comparison was wrong: the 1/e penetration depth (3–5 mm in human tissues,
+PMID 15847585) is not the effect depth, which reaches **2 cm in rat brain** (PMID 31441057) —
+17.5× the best refused intraventricular penetration and twice the parenchymal depth scale. The
+Type II ER-targeted photodynamic class is therefore recorded **OPEN and unpriced**, not refused.
+It is unpriced because the paper establishing hypericin-PDT calreticulin exposure (PMID 22193987)
+carries a published Author Correction about placeholder images in two immunoblot figures
+(PMID 29737376); it is cited as corroborating and no number is taken from it.

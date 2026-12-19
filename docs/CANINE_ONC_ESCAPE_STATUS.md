@@ -4040,3 +4040,42 @@ Closes the enumeration gap report 132 named, and makes L6 worse by doing so.
 - **Verdict: L6 stays PARTIAL; lymphoma stays 9/1/0 NOT DURABLE.** A stratum claim is not a
   population claim (report 040). Both of report 134's residues are now decided: one bounded against
   itself, one refuted.
+
+### Report 136 — the arm class the enumeration missed (L6, canine lymphoma)
+
+`canine_onc.escape.l6_barrier_modulation`. Inventoried here per the AGENTS.md porting rule.
+
+**Enumeration gap, against a NAMED external taxonomy** (invariant 7). Five arm classes, partitioned
+by how the effect reaches a cell behind the barrier. Three were priced and refused by this platform
+(field-deposited → reports 118/123/134/135; transported → 122–124; trafficking/replicating → 125).
+**Two had never been enumerated**: barrier-modulating, and Type II ER-targeted photodynamic.
+External sources for the taxonomy: PMID 41079658 (photoactivated type II ICD inducer), PMID 25140900 (the named list: Photofrin, hypericin, Foscan,
+5-ALA), PMID 25941621 (ICD detection consensus).
+
+**New canine evidence.** PMID 28912896 — low-frequency focused ultrasound + intravenous
+microbubbles, 10 aged beagles (9–11 y), MRI-guided whole-hemisphere BBB opening; permeability up in
+all 10 animals, mean 19 ± 11 % vs untreated hemisphere; single or 4 weekly treatments; 1 adverse
+event resolved in 24 h; barrier intact and no tissue damage on follow-up MRI; prefrontal
+microhaemorrhage comparable treated-vs-control. In-species, not tumour-bearing.
+
+**Platform statements qualified** (`the_platform_statements_this_qualifies()`, quoting both
+verbatim from `l6_spatial_coverage_ceiling`):
+`THE_MISSED_REGION_IS_FIXED_SO_REPEATS_DO_NOT_STACK` is correct for convection and does not
+transfer to a steered, repeatable focus; `L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM` is correct for an
+agent that traverses an intact barrier and does not reach one that modulates it.
+
+**Decision: PARTIAL, NOT DURABLE.** Four independent refusal grounds
+(`why_this_does_not_close_l6()`): delivery term not marking term (report 135's 0.50 ceiling
+stands); 19 ± 11 % is not a reach of one under report 120's rule; brain not the binding peripheral
+nerve compartment (report 133); cohort carries no tumour. Claim graded **TRANSFERRED**,
+`load_bearing=False`, transferred_value 0.19.
+
+**Second class recorded OPEN and unpriced.** `pdt_depth_versus_the_refused_geometries()` records
+that the photodynamic class **cannot be refused on depth**: measured effect depth 2 cm in rat brain
+(PMID 31441057) vs the platform's 10 mm parenchymal scale and 0.0657–1.1436 mm intraventricular
+bracket — 17.5× the best refused penetration. Measured 630 nm 1/e depths from 12 patients
+(PMID 15847585) are carried to show the platform would have compared the wrong quantity. Unpriced
+because PMID 22193987 carries Author Correction PMID 29737376; cited as corroborating, no number
+taken.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.

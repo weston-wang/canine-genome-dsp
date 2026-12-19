@@ -17628,3 +17628,159 @@ def test_report_135_is_wired_into_the_package() -> None:
     for name in mod.__all__:
         assert name in escape.__all__, name
         assert hasattr(escape, name), name
+
+
+# --- report 136: barrier modulation, the arm class the platform never enumerated -------------
+
+
+def test_report_136_module_is_registered_and_credits_its_sources() -> None:
+    mod = importlib.import_module("canine_onc.escape.l6_barrier_modulation")
+    doc = inspect.getdoc(mod) or ""
+    for pmid in ("28912896", "41079658", "25140900", "31441057", "29737376"):
+        assert pmid in doc, f"report 136 must credit PMID {pmid}"
+    for name in mod.__all__:
+        assert hasattr(escape, name), f"{name} is not re-exported"
+
+
+def test_report_136_arm_class_taxonomy_is_named_and_external() -> None:
+    from canine_onc.escape.l6_barrier_modulation import platform_arm_class_gap
+
+    gap = platform_arm_class_gap()
+    assert gap["taxonomy_is_named_and_external"] is True
+    assert "PMID" in str(gap["named_sources"])
+    # Invariant 7: completeness is claimed only against a NAMED external taxonomy.
+    assert gap["n_classes"] == 5
+    assert gap["n_never_enumerated"] == 2
+    assert "barrier-modulating" in gap["never_enumerated"]
+    assert len(gap["priced_and_refused"]) == 3
+    assert gap["photosensitiser_list"] == ("Photofrin", "hypericin", "Foscan", "5-ALA")
+
+
+def test_report_136_every_priced_class_carries_its_refusal() -> None:
+    from canine_onc.escape.l6_barrier_modulation import named_external_arm_classes
+
+    for cls in named_external_arm_classes():
+        if cls.platform_has:
+            assert cls.is_refused, f"{cls.name} is priced but not refused"
+            assert "report" in cls.platform_verdict.lower()
+        else:
+            assert cls.platform_verdict == ""
+            assert not cls.is_refused
+
+
+def test_report_136_arm_class_validates() -> None:
+    from canine_onc.escape.l6_barrier_modulation import ArmClass
+
+    for bad in (
+        {"name": " "},
+        {"source": ""},
+        {"limiting_quantity": "  "},
+        {"platform_has": True, "platform_verdict": ""},
+    ):
+        kwargs = {
+            "name": "x",
+            "how_it_reaches": "y",
+            "limiting_quantity": "z",
+            "platform_has": False,
+            "platform_verdict": "",
+            "source": "s",
+        }
+        kwargs.update(bad)
+        try:
+            ArmClass(**kwargs)
+        except ValueError:
+            continue
+        raise AssertionError(f"ArmClass accepted {bad}")
+
+
+def test_report_136_canine_fus_result_is_in_species_and_bounded() -> None:
+    from canine_onc.escape.l6_barrier_modulation import fus_canine_result
+
+    r = fus_canine_result()
+    assert r["in_species"] is True
+    assert r["dogs"] == 10
+    assert r["opened_in_every_animal"] is True
+    assert r["weekly_treatments_tolerated"] == 4
+    assert r["tissue_damage_on_follow_up_mri"] is False
+    # The limits that keep it from closing anything.
+    assert r["cohort_is_tumour_bearing"] is False
+    assert r["compartment"] == "brain"
+    assert r["serves_the_binding_subcompartment"] is False
+    assert r["permeability_enhancement_mean"] == 0.19
+    assert r["enhancement_relative_sd"] > 0.5
+
+
+def test_report_136_qualifies_rather_than_works_around_the_platform_statements() -> None:
+    from canine_onc.escape.l6_barrier_modulation import (
+        the_platform_statements_this_qualifies,
+    )
+    from canine_onc.escape.l6_spatial_coverage_ceiling import (
+        L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM,
+        THE_MISSED_REGION_IS_FIXED_SO_REPEATS_DO_NOT_STACK,
+    )
+
+    q = the_platform_statements_this_qualifies()
+    # The statements are quoted verbatim from their owning module, not paraphrased.
+    assert q["missed_region_is_fixed"]["statement"] == (
+        THE_MISSED_REGION_IS_FIXED_SO_REPEATS_DO_NOT_STACK
+    )
+    assert q["delivery_arm_corollary"]["statement"] == L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM
+    assert "convection" in q["missed_region_is_fixed"]["holds_for"]
+    assert "correct for convection" in q["missed_region_is_fixed"]["report_125_arithmetic_is"]
+    assert q["neither_qualification_closes_l6"] is True
+
+
+def test_report_136_pdt_class_is_not_refused_on_depth() -> None:
+    from canine_onc.escape.l6_barrier_modulation import (
+        pdt_depth_versus_the_refused_geometries,
+    )
+    from canine_onc.escape.l6_site_resolution import PARENCHYMAL_DEPTH_SCALE_MM
+
+    d = pdt_depth_versus_the_refused_geometries()
+    assert d["exceeds_parenchymal_scale"] is True
+    assert d["pdt_effect_depth_mm"] > PARENCHYMAL_DEPTH_SCALE_MM
+    assert d["fold_over_best_refused_penetration"] > 10.0
+    assert d["verdict"].startswith("OPEN")
+    # The correction notice is recorded, and no number is taken from the corrected paper.
+    assert "Author Correction" in d["why_unpriced"]
+    assert "no number taken" in d["why_unpriced"]
+
+
+def test_report_136_refuses_on_four_independent_grounds() -> None:
+    from canine_onc.escape.l6_barrier_modulation import why_this_does_not_close_l6
+
+    reasons = why_this_does_not_close_l6()
+    assert len(reasons) == 4
+    joined = " ".join(reasons).lower()
+    for token in ("marking term", "reach of one", "brain, not nerve", "without tumours"):
+        assert token in joined, f"missing refusal ground: {token}"
+
+
+def test_report_136_decision_does_not_move_the_route() -> None:
+    from canine_onc.escape.l6_barrier_modulation import decide_barrier_modulation_arm
+
+    d = decide_barrier_modulation_arm()
+    assert d["route_status"] == "PARTIAL"
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert d["class_was_enumerated_before_this_report"] is False
+    assert d["n_independent_refusals"] == 4
+    assert d["qualifies_platform_statements"] == 2
+    assert "no route status moved" in d["what_did_not"]
+
+
+def test_report_136_claim_is_transferred_and_not_load_bearing() -> None:
+    from canine_onc.escape.l6_barrier_modulation import barrier_modulation_claim
+
+    claim = barrier_modulation_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is False
+    assert claim.provenance.transfer_direction.strip()
+    assert "28912896" in claim.provenance.source
+    assert claim.provenance.transferred_value == 0.19
+    assert "aged beagles" in claim.provenance.transferred_from
+
+
+def test_report_136_does_not_restate_owned_quantities() -> None:
+    src = pathlib.Path("src/canine_onc/escape/l6_barrier_modulation.py").read_text()
+    for owned in ("LYMPHOMA_BAR_PER_DAY =", "PARENCHYMAL_DEPTH_SCALE_MM =", "MARGIN_GUARD ="):
+        assert owned not in src, f"report 136 restates {owned} instead of importing it"
