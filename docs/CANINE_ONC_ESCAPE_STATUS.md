@@ -5088,3 +5088,38 @@ marking ceiling, and applying `MARGIN_GUARD`, which the present predicate does n
 
 **Route status: L6 unchanged, PARTIAL. Programme verdict: NOT DURABLE.** No rate assigned, no route
 moved. `report-160` tag; claim graded TRANSFERRED with four stipulated inputs.
+
+### Report 161 — the priming term is a duty cycle, and it stratifies
+
+A correction to report 160 from the platform's own prior work, not new evidence.
+
+**Inventory of ported quantities.** Nothing from another branch. Imported, not restated: report 160's
+thresholds, magnitudes and kinetic floor; report 158's three-week interval from PMID 17338160; report
+141's cycle operator, weekly multiplier (1.0449) and shrinking-interval bracket (6.2-7.5 days); report
+120's least-accessible rule; report 137's floor-not-ceiling correction; report 126's corollary. New
+constants: `MEASURED_DOSING_INTERVAL_DAYS` (21.0), `REPORT_141_SHRINKING_INTERVAL_DAYS`,
+`PRIMED_WINDOW_SWEEP_DAYS`.
+
+**The result.** A 72-hour calreticulin window in the measured 21-day interval is a duty cycle of
+0.142857. MGMT-deficient needs 0.1071 and clears (1.33x); MGMT-proficient needs 0.4997 and refuses
+(short 3.50x, requiring 6.00 days). Report 120's rule makes the MGMT-proficient stratum governing, so
+report 160's corner closure is **stratified, not general**.
+
+**Two corrections to report 160.** (a) Its conclusion that only a predicate choice stood between L6
+and closure is WITHDRAWN -- the binding constraint is biological again. (b) Its citation of report
+135's marking ceiling is corrected: reports 137 and 141 had already inverted it to a floor. Report
+160's module text and its report file are both amended; `l6_barrier_modulation`'s surviving citation
+is inventoried rather than rewritten, since its conclusion is indifferent to the inference's
+direction.
+
+**A near-coincidence, deliberately not inflated.** Report 141's pulsed-MARKING interval floor (6.2 d)
+and this module's pulsed-EFFICIENCY interval (6.004 d) agree within 3.17%, but both use the same bar
+and effector bracket, so `the_two_mechanisms_land_on_one_interval()` records that the agreement is
+NOT independent corroboration while noting that the mechanisms priced differ.
+
+**Sweeps.** `sweep_dosing_interval` runs at the GOVERNING stratum over 3-60 days: PARAMETER_SENSITIVE
+at 0.2238. `schedule_monte_carlo` over 20,000 joint draws: 0.6071 overall, 0.4481 at or beyond the
+measured interval.
+
+**Route status: L6 unchanged, PARTIAL. Programme verdict: NOT DURABLE.** No rate assigned, no route
+moved. `report-161` tag; claim graded DERIVED, scope stratum.

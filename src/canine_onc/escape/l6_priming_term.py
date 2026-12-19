@@ -619,9 +619,14 @@ def what_the_priming_term_does_not_show() -> tuple[str, ...]:
             "model."
         ),
         (
-            "That report 126's corollary or report 135's marking ceiling have been overcome. "
-            "Priming changes the phagocytic arm's per-cell efficiency, not its reach or the "
-            "fraction of cells it marks. Both constraints stand untouched."
+            "That report 126's corollary has been overcome. Priming changes the phagocytic arm's "
+            "per-cell efficiency, not its reach, so the corollary stands untouched -- though it is "
+            "worth noting that the corollary invites an arm of this kind rather than refusing one. "
+            "An earlier wording of this item also cited 'report 135's marking ceiling' as standing; "
+            "report 137 had already inverted that inference to a FLOOR near 0.49 and report 141 "
+            "records that report 135 'had the inference the wrong way round', so the citation was "
+            "to a retired reading and report 161 corrects it. What does stand from report 137 is an "
+            "identifiability limit, which neither permits nor refuses closure."
         ),
     )
 

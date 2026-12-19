@@ -4263,3 +4263,45 @@ What this does **not** establish:
   found a sequential regimen beat a concurrent one; scheduling is not modelled.
 
 **No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**
+
+## Report 161 — the priming term is a duty cycle (L6, lymphoma); corrects report 160
+
+Report 160 priced the alkylator's priming of the phagocytic arm as a continuous effect. PMID 32198351
+measured the calreticulin translocation as transient with a 72-hour peak, and report 158 records from
+PMID 17338160 that lomustine was given at three-week intervals. A fraction of the interval enters the
+time-averaged kill exactly as a fraction of the compartment enters the space-averaged kill, so report
+160's own thresholds apply to the duty cycle unchanged.
+
+A 72-hour window in 21 days is a duty cycle of **0.142857**. The MGMT-deficient stratum needs 0.1071
+and **clears** with 1.33x headroom; the MGMT-proficient stratum needs 0.4997 and **refuses**, short by
+3.50x, requiring a **6.00-day** interval. By report 120's rule the MGMT-proficient stratum governs.
+
+**Two things are therefore withdrawn or corrected in report 160:**
+
+1. Its conclusion that "what stands between L6 and closure is a predicate choice, not a biological
+   quantity" is **withdrawn**. The governing stratum refuses on biology. The predicate mismatch is
+   real and unresolved but was never binding.
+2. Its citation of "report 135's marking ceiling" as standing is **corrected**. Report 137 inverted
+   that inference to a floor near 0.49 and report 141 records that report 135 "had the inference the
+   wrong way round". What stands from report 137 is an identifiability limit, which neither permits
+   nor refuses closure. A retired reading also survives in `l6_barrier_modulation`; it is inventoried
+   rather than rewritten, because its own conclusion does not depend on the inference's direction.
+
+What this does **not** establish:
+
+- **That the MGMT-deficient closure is secure.** 1.33x margin on a square-window idealisation of a
+  rise-and-decay profile.
+- **That a six-day alkylator interval is impossible.** Only that the platform prices no such schedule
+  and that it is 3.5x the measured frequency. Myelosuppression and cumulative hepatotoxicity are the
+  reasons to doubt it and neither is priced, so the refusal is "not shown to be available".
+- **That the 72-hour peak transfers** from glioma cells in vitro to the concentration the compartment
+  sees.
+- **That priming does not accumulate across cycles.** A persistent change in the effector population
+  would raise the time-average above the duty cycle. This is the one unpriced term pointing toward
+  closure.
+- **What fraction of canine lymphoma is MGMT-proficient.** Unmeasured; under report 120's rule any
+  non-zero fraction governs, so a measurement showing the stratum empty would remove this refusal.
+- **That report 141's interval and this one's are independent.** Both use the same guarded bar and
+  resident effector bracket; only the mechanisms differ (pulsed marking versus pulsed efficiency).
+
+**No rate assigned. L6 remains PARTIAL. Programme verdict: NOT DURABLE.**

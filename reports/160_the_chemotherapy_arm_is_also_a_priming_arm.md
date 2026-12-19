@@ -159,8 +159,12 @@ See `what_the_priming_term_does_not_show()` — seven items. The ones that bind:
 6. **Timing.** Surface calreticulin is transient with a 72-hour peak, and the same paper found a
    *sequential* regimen beat a concurrent one. A standing phagocytic arm against a pulsed priming
    signal is a scheduling problem not modelled here.
-7. **Reports 126 and 135 stand untouched.** Priming changes per-cell efficiency, not reach or the
-   marked fraction.
+7. **Report 126's corollary stands untouched** — and in fact *invites* an arm of this kind, since
+   it asks for "an arm whose reach is not a geometry". **Correction (report 161):** an earlier
+   version of this item also cited "report 135's marking ceiling" as standing. Report 137 had
+   already inverted that inference to a **floor** near 0.49, and report 141 records that "report 135
+   had the inference the wrong way round". What stands from report 137 is an *identifiability*
+   limit, which neither permits nor refuses closure.
 
 ## Credit
 
@@ -169,3 +173,21 @@ bracket is report 133's; the measured penetration bracket is report 068's via `l
 report 152 priced the radiotherapy priming partner and refused it on its derived kill; report 122
 identified the missing pro-phagocytic signal and named the partner class. All are imported, not
 restated. New here are the four figures read off PMID 32198351 and the elasticity bound.
+
+
+---
+
+## Addendum — superseded in part by report 161
+
+Report 160 priced the priming effect **as though it were continuous**. It is not: PMID 32198351
+measured the calreticulin translocation as transient with a 72-hour peak. Priced as the duty cycle it
+is — a 72-hour window in the measured three-week lomustine interval, i.e. **0.1429** — report 160's
+own thresholds give a **stratified** result: the MGMT-deficient stratum clears (needs 0.1071) and the
+**MGMT-proficient stratum refuses** (needs 0.4997, short by 3.50×, requiring a 6.00-day interval).
+
+By report 120's rule the MGMT-proficient stratum governs, so **this report's conclusion that "what
+stands between L6 and closure is a predicate choice, not a biological quantity" is withdrawn.** The
+binding constraint is biological again. What survives: the mechanism, its magnitudes, the three
+interruption tests, the demonstration in primary microglia, the kinetic floor on the index-to-rate
+transfer, the refusal to claim a Bliss excess, and the corner's closure in the MGMT-deficient
+stratum. See `reports/161_the_priming_term_is_a_duty_cycle.md`.

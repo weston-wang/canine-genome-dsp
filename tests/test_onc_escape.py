@@ -21624,3 +21624,134 @@ def test_report_160_the_kinetic_floor_is_enforced_not_merely_declared() -> None:
     at_floor = required_primed_fraction(0.15, KINETIC_TRANSFER_FLOOR)
     above_floor = required_primed_fraction(0.15, KINETIC_TRANSFER_FLOOR * 2.0)
     assert at_floor > above_floor
+
+
+def test_the_priming_fraction_is_a_duty_cycle_and_the_strata_split() -> None:
+    """Report 161: one stratum clears the measured schedule and the governing one refuses."""
+    from canine_onc.escape.l6_priming_duty_cycle import (
+        MEASURED_DOSING_INTERVAL_DAYS,
+        duty_cycle,
+        duty_cycle_at_the_measured_interval,
+    )
+    from canine_onc.escape.l6_priming_term import CALRETICULIN_PEAK_HOURS
+
+    window = CALRETICULIN_PEAK_HOURS / 24.0
+    assert duty_cycle(window, MEASURED_DOSING_INTERVAL_DAYS) == pytest.approx(3.0 / 21.0)
+
+    result = duty_cycle_at_the_measured_interval()
+    assert result["one_stratum_clears_and_one_refuses"] is True
+    proficient, deficient = result["rows"]
+    assert proficient["stratum"] == "MGMT-proficient"
+    assert proficient["meets_the_threshold"] is False
+    assert deficient["meets_the_threshold"] is True
+    # The governing stratum's shortfall must be a real factor, not a rounding margin.
+    assert proficient["shortfall_factor"] > 3.0
+    assert deficient["shortfall_factor"] < 1.0
+    # A duty cycle cannot exceed 1 however short the interval.
+    assert duty_cycle(30.0, 1.0) == 1.0
+
+
+def test_the_longest_tolerable_interval_brackets_report_141s_independently_derived_one() -> None:
+    """Report 161: two different pulsed mechanisms land near one interval, and say they share inputs."""
+    from canine_onc.escape.l6_cycle_conjunction import decide_cycle_conjunction
+    from canine_onc.escape.l6_priming_duty_cycle import (
+        report_141_shrinking_interval_days,
+        the_two_mechanisms_land_on_one_interval,
+    )
+
+    result = the_two_mechanisms_land_on_one_interval()
+    assert result["they_agree_within_five_percent"] is True
+    assert result["a_weekly_schedule_grows_under_report_141"] is True
+    lo, hi = report_141_shrinking_interval_days()
+    assert lo < hi
+    # The figures must be READ from report 141, not restated: the dependent-quantity detector
+    # flagged an earlier draft for copying the weekly multiplier as a bare literal.
+    own = decide_cycle_conjunction()
+    assert result["report_141_weekly_multiplier"] == own["weekly_multiplier"]
+    interval = own["largest_interval_that_shrinks_days"]
+    assert (lo, hi) == (interval["at_the_floor_rate"], interval["at_the_ceiling_rate"])
+    # The honesty note must be present: the agreement is NOT independent corroboration.
+    assert "not" in result["the_agreement_is_not_fully_independent"].lower()
+    assert "mechanism" in result["the_agreement_is_not_fully_independent"].lower()
+
+
+def test_report_160_cited_a_ceiling_two_reports_had_already_retired() -> None:
+    """Report 161: the correction is recorded, and report 160's own limitation is fixed."""
+    from canine_onc.escape.l6_priming_duty_cycle import report_160_cited_a_retired_ceiling
+    from canine_onc.escape.l6_priming_term import what_the_priming_term_does_not_show
+
+    correction = report_160_cited_a_retired_ceiling()
+    assert "floor" in correction["why_that_is_wrong"].lower()
+    assert "wrong way round" in correction["why_that_is_wrong"]
+    # Report 160's own text must no longer assert the retired ceiling stands.
+    limits = what_the_priming_term_does_not_show()
+    joined = " ".join(limits).lower()
+    assert "retired reading" in joined
+    assert not any(
+        "marking ceiling have been overcome" in limit.lower() for limit in limits
+    )
+
+
+def test_report_160s_predicate_framing_is_withdrawn_and_the_route_still_does_not_move() -> None:
+    """Report 161: the binding constraint is biological again, and L6 is still PARTIAL."""
+    from canine_onc.escape.l6_priming_duty_cycle import (
+        decide_priming_duty_cycle,
+        priming_duty_cycle_claim,
+        report_160s_predicate_framing_is_withdrawn,
+        sweep_dosing_interval,
+        what_the_duty_cycle_argument_does_not_show,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    withdrawal = report_160s_predicate_framing_is_withdrawn()
+    assert "predicate choice" in withdrawal["withdrawn_conclusion"]
+    assert withdrawal["one_stratum_clears_and_one_refuses"] is True
+    # Invariant 7: a mechanism meeting the bar in one stratum leaves the route open in the other.
+    assert "invariant 7" in withdrawal["a_stratified_closure_is_not_a_route_closure"].lower()
+    assert "report 158" in withdrawal["a_stratified_closure_is_not_a_route_closure"]
+    assert "biological quantity" in withdrawal["why_it_is_withdrawn"]
+
+    result = sweep_dosing_interval()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+
+    decision = decide_priming_duty_cycle()
+    assert decision["governing_stratum"] == "MGMT-proficient"
+    assert decision["mgmt_proficient_meets_it"] is False
+    assert decision["mgmt_deficient_meets_it"] is True
+    assert decision["report_160_framing_withdrawn"] is True
+    assert decision["rate_assigned"] is None
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    # The MGMT-proficient interval requirement must be far shorter than the measured protocol.
+    assert decision["longest_tolerable_interval_days_mgmt_proficient"] < 7.0
+    assert decision["longest_tolerable_interval_days_mgmt_deficient"] > 21.0
+
+    claim = priming_duty_cycle_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert len(claim.provenance.stipulated_inputs) >= 3
+    assert len(what_the_duty_cycle_argument_does_not_show()) >= 6
+
+
+def test_a_duty_cycle_outcome_refuses_a_window_longer_than_its_interval() -> None:
+    """Report 161: continuous priming is not a duty cycle and the dataclass says so."""
+    from canine_onc.escape.l6_priming_duty_cycle import DutyCycleOutcome
+
+    with pytest.raises(ValueError, match="continuous priming"):
+        DutyCycleOutcome(
+            stratum="test",
+            index_increase=0.15,
+            primed_window_days=30.0,
+            interval_days=21.0,
+            required_duty_cycle=0.5,
+        )
+    with pytest.raises(ValueError):
+        DutyCycleOutcome(
+            stratum="test",
+            index_increase=0.15,
+            primed_window_days=3.0,
+            interval_days=21.0,
+            required_duty_cycle=0.0,
+        )
