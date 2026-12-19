@@ -3385,3 +3385,46 @@ Type II ER-targeted photodynamic class is therefore recorded **OPEN and unpriced
 It is unpriced because the paper establishing hypericin-PDT calreticulin exposure (PMID 22193987)
 carries a published Author Correction about placeholder images in two immunoblot figures
 (PMID 29737376); it is cited as corroborating and no number is taken from it.
+
+## Report 137 — report 135's refutations are withdrawn (L6, canine lymphoma)
+
+**Report 135 drew its inference the wrong way round.** It inferred a marked *fraction* from a
+published **median** ecto-calreticulin fold (1.5–2.4, PMID 31807524) using a two-population
+log-normal mixture, and reported an implied ceiling of 0.5 against a requirement of 0.5386–0.5792.
+Two independent errors, both established by forward-simulating the platform's own estimator:
+
+1. **The estimator is censored at 0.5, not bounded by it.** `implied_marked_fraction` solves an
+   equation derived under the assumption that the marked fraction is below one half; above that
+   the population median lies inside the marked population and the fold carries no information
+   about the fraction. Forward-solving at known fractions and inverting returns **one distinct
+   value (0.5000) for every true fraction from 0.55 to 0.99**. The requirement lies **inside** that
+   censored region, so no value of the published statistic decides it either way.
+2. **Overlap raises the implied fraction, not lowers it.** The docstring's stated direction of
+   conservatism is inverted. Implied fraction at an observed fold of 2.4, as the marked
+   population's spread widens: 0.5013, 0.5291, 0.6276, 0.7065, 0.7614 — monotonically increasing,
+   because a marked cell overlapping the unmarked distribution carries little extra signal, so
+   more marked cells are needed to shift the median equally. Clean separation therefore gives the
+   **lowest** admissible fraction: conservative for a closure claim, anti-conservative for the
+   refutation it was used to make.
+
+**Withdrawn:** `implied_ever_meets_requirement = False`; `sweep_flow_spread`'s ROBUSTLY_OPEN
+0/2002 as a robustness verdict (all 2002 samples sat at the censoring point); and
+`disseminated_stratum_is_refuted`'s REFUTED verdict, whose shortfall fold divides the requirement
+by the censoring point. That stratum is now **UNIDENTIFIED**, not refuted. CP-110 is marked
+corrected rather than deleted, and `l6_marking_completeness` is retained unchanged as an audit
+trail with supersession markers, in the manner of report 129.
+
+**Untouched and still standing:** report 135's canine total-body dose arithmetic (PMID 10360586,
+PMID 9039935), its phosphatidylserine negative result, and its rank-statistic insight, which this
+report builds on rather than overturns.
+
+**This is not a closure.** Withdrawing a refutation returns a stratum to open, never to closed. An
+unidentifiable quantity is not a closed one. L6 remains PARTIAL; the programme remains NOT DURABLE.
+Read correctly the floor is 0.5013 at a four-fold marked-cell signal and clean separation — below
+the requirement — crossing it at a marked-population spread between 1.3 and 1.8, a spread the
+source study does not report.
+
+**New defect form (seventh, semantic, undetected automatically):** a parameter swept against a
+quantity whose estimator is censored at the decision boundary. Signature: a unanimous sweep whose
+every sample sits at the estimator's saturation value. Cheap check: report the number of distinct
+values a sweep's inner function saw, not only the fraction that closed.

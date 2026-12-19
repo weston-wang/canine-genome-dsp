@@ -696,7 +696,15 @@
         "report": "reports/135_marking_completeness_two_refutations_and_one_number.md",
         "evidence_grade": "DERIVED",
         "load_bearing": false,
-        "falsifier": "An ecto-calreticulin per-cent-positive readout (not MFI) on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 refutes the bound derived here and closes completeness; p < 0.58 confirms it and refutes the arm. A sanctuary-burden measurement below 3.36e7 cells closes the enclosable stratum; above it, that stratum is refuted too. No instrument-spread value can close the gap, because the implied fraction saturates at 0.5."
+        "falsifier": "An ecto-calreticulin per-cent-positive readout (not MFI) on canine B-cell lymphoma after 2-4 Gy: sustained p > 0.58 refutes the bound derived here and closes completeness; p < 0.58 confirms it and refutes the arm. A sanctuary-burden measurement below 3.36e7 cells closes the enclosable stratum; above it, that stratum is refuted too. No instrument-spread value can close the gap, because the implied fraction saturates at 0.5.",
+        "corrected_by": "CP-112 (reports/137_report_135s_refutations_are_withdrawn.md)",
+        "correction_status": "CORRECTED -- two refutations withdrawn, not deleted",
+        "what_was_withdrawn": [
+          "implied_ever_meets_requirement = False (censored estimate vs a requirement inside the censored region)",
+          "sweep_flow_spread ROBUSTLY_OPEN 0/2002 as a robustness verdict (all samples at the censoring point)",
+          "disseminated_stratum_is_refuted REFUTED -> UNIDENTIFIED (shortfall divided by the censoring point)"
+        ],
+        "what_still_stands": "the canine total-body dose arithmetic, the phosphatidylserine negative result, and the rank-statistic insight"
       },
       {
         "id": "CP-111",
@@ -723,6 +731,28 @@
           "PMID 31074968"
         ],
         "negative_result": true
+      },
+      {
+        "id": "CP-112",
+        "title": "L6 marking-fraction identifiability: report 135's refutations are withdrawn",
+        "report": "reports/137_report_135s_refutations_are_withdrawn.md",
+        "module": "canine_onc.escape.l6_marking_identifiability",
+        "claim_level": "computationally_predicted",
+        "corrects": "CP-110",
+        "summary": "Report 135 inferred a marked fraction from a published median ecto-calreticulin fold and read the result as a ceiling. Forward-simulating the platform's own estimator shows two independent errors. The estimator is censored at 0.5: it recovers every fraction below that point and returns one distinct value, 0.5000, for every true fraction from 0.55 to 0.99, so the requirement of 0.5386-0.5792 lies inside the censored region and cannot be decided from a median. And overlap between the marked and unmarked populations raises the implied fraction monotonically (0.5013 to 0.7614), inverting the docstring's stated direction of conservatism: clean separation yields the lowest admissible fraction, which is conservative for a closure claim and anti-conservative for the refutation it was used to make. Three findings are withdrawn and the disseminated stratum drops from REFUTED to UNIDENTIFIED. The canine total-body dose arithmetic, the phosphatidylserine negative result and the rank-statistic insight are untouched. Withdrawing a refutation returns a stratum to open, never to closed: L6 stays PARTIAL and the programme stays NOT DURABLE. A seventh form is added to the dependent-quantity defect class -- a parameter swept against a quantity whose estimator is censored at the decision boundary -- enumerated but not automatically detected.",
+        "route": "L6",
+        "disease": "lymphoma",
+        "route_status_after": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "evidence_grade": "DERIVED",
+        "load_bearing": false,
+        "sources": [
+          "PMID 31807524",
+          "PMID 10360586",
+          "PMID 9039935"
+        ],
+        "negative_result": true,
+        "is_retraction": true
       }
     ],
     "proposed": [

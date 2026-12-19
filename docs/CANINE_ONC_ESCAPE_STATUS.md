@@ -4079,3 +4079,43 @@ because PMID 22193987 carries Author Correction PMID 29737376; cited as corrobor
 taken.
 
 Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.
+
+### Report 137 — report 135's refutations are withdrawn (L6, canine lymphoma)
+
+`canine_onc.escape.l6_marking_identifiability`. **Corrects report 135 / CP-110**, marked corrected
+rather than deleted — the disposition report 130 used for report 129 / CP-104.
+
+**The error.** Report 135 inferred a marked *fraction* from a published **median** ecto-CRT fold
+using a two-population log-normal mixture. Its rank-statistic insight stands; the inference drawn
+from it does not, in two independent ways, both found by forward-simulating the platform's own
+estimator rather than by re-reading the argument.
+
+1. **Censoring.** `implied_marked_fraction` solves an equation derived under `p < 0.5`. Above that
+   the median sits inside the marked population and the fold is uninformative.
+   `identifiability_monte_carlo()` recovers every fraction below 0.5 and returns **1 distinct
+   value** for all true fractions 0.55–0.99. The requirement (0.5386–0.5792) lies **inside** the
+   censored region.
+2. **Inverted conservatism.** `overlap_raises_the_floor()` shows the implied fraction rising
+   monotonically with marked-population spread (0.5013 → 0.5291 → 0.6276 → 0.7065 → 0.7614),
+   against the docstring's "overlap would lower the implied fraction, never raise it". Clean
+   separation gives the lowest admissible fraction — conservative for closure, anti-conservative
+   for refutation.
+
+**Withdrawn** (`withdrawn_findings()`, 3 entries): `implied_ever_meets_requirement = False`;
+`sweep_flow_spread` ROBUSTLY_OPEN 0/2002 as a robustness verdict; `disseminated_stratum_is_refuted`
+REFUTED → **UNIDENTIFIED**. `l6_marking_completeness` is retained unchanged with `superseded_by`
+markers on the affected returns and an explicit withdrawal entry in the sweep's `contingent_on`.
+
+**Still standing:** the canine total-body dose arithmetic (PMID 10360586, PMID 9039935), the
+phosphatidylserine negative result, the rank-statistic insight.
+
+**Decision: PARTIAL, NOT DURABLE, route unmoved.** `restratified_decision()` — withdrawing a
+refutation returns a stratum to open, never to closed. Claim graded **DERIVED**,
+`load_bearing=False`, two stipulated-and-unassigned inputs (marked-cell fold; marked-population
+spread).
+
+**Seventh defect form** (`the_seventh_form_of_the_defect_class()`): a parameter swept against a
+quantity whose estimator is censored at the decision boundary. Enumerated, not detected — the audit
+remains at 3 of 7 forms covered syntactically.
+
+Route cell unchanged: lymphoma 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN.

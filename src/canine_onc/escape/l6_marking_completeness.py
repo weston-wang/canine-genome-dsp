@@ -1,4 +1,12 @@
-"""Completeness of target marking: the number report 134 called unmeasured, now bounded.
+"""**SUPERSEDED IN PART BY REPORT 137.** The inference this module draws from the median
+ecto-calreticulin fold is withdrawn: the estimator is a floor censored at 0.5, not a
+ceiling, so ``implied_ever_meets_requirement``, ``sweep_flow_spread`` and
+``disseminated_stratum_is_refuted`` no longer carry the weight they claim. The module is
+retained unchanged as an audit trail, in the manner of report 129. The canine total-body
+dose arithmetic and the phosphatidylserine negative result are untouched and still stand.
+See ``canine_onc.escape.l6_marking_identifiability``.
+
+Completeness of target marking: the number report 134 called unmeasured, now bounded.
 
 Report 134 supplied the target-marking term and left closure resting on two quantities it
 declined to price: the per-fraction probability that a compartment cell exposes calreticulin,
@@ -280,6 +288,9 @@ def implied_versus_required() -> dict[str, object]:
             "so the implied value saturates there however large the fold"
         ),
         "note": THE_MEDIAN_IS_A_RANK_STATISTIC,
+        "superseded_by": (
+            "report 137: this reading is WITHDRAWN. implied_marked_fraction returns a floor, not a ceiling, and is censored at 0.5; see l6_marking_identifiability. Retained unchanged as an audit trail, as report 129's module was."
+        ),
     }
 
 
@@ -345,6 +356,11 @@ def sweep_flow_spread() -> RobustnessResult:
                 "evaluated at the top of the measured fold bracket and the most forgiving "
                 "burden corner, so a failure here is a failure at the arm's best corner"
             ),
+            (
+                "WITHDRAWN by report 137: the estimator this sweep evaluates is censored at "
+                "0.5 and every sample sits at that censoring point, so the unanimity reports "
+                "the estimator's blind spot rather than the parameter's influence"
+            ),
         ),
     )
 
@@ -395,6 +411,9 @@ def disseminated_stratum_is_refuted() -> dict[str, object]:
         "not_a_measurement_gap": (
             "this is a refutation on in-species dose data, so it is a negative result rather "
             "than an open route awaiting an assay"
+        ),
+        "superseded_by": (
+            "report 137: this reading is WITHDRAWN. implied_marked_fraction returns a floor, not a ceiling, and is censored at 0.5; see l6_marking_identifiability. Retained unchanged as an audit trail, as report 129's module was."
         ),
         "corroborated_by": (
             "dogs on doxorubicin-containing protocols still present with nerve-compartment "

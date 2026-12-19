@@ -17465,6 +17465,9 @@ def test_report_135_the_implied_fraction_never_meets_the_requirement() -> None:
     from canine_onc.escape.l6_marking_completeness import implied_versus_required
 
     gap = implied_versus_required()
+    # Report 137 WITHDREW this reading; the values are pinned as an audit trail only.
+    assert "report 137" in gap["superseded_by"]
+    assert "WITHDRAWN" in gap["superseded_by"]
     assert gap["implied_ever_meets_requirement"] is False
     assert gap["best_implied"] <= 0.5
     assert gap["most_forgiving_requirement"] > gap["best_implied"]
@@ -17478,6 +17481,8 @@ def test_report_135_the_spread_sweep_is_robustly_open() -> None:
     from canine_onc.escape.robustness import RobustVerdict
 
     result = sweep_flow_spread()
+    # Report 137 WITHDREW this as a robustness verdict: every sample sat at the censoring point.
+    assert any("WITHDRAWN by report 137" in c for c in result.contingent_on)
     assert result.verdict is RobustVerdict.ROBUSTLY_OPEN
     assert result.n_closed == 0
     assert any("best corner" in c for c in result.contingent_on)
@@ -17499,6 +17504,8 @@ def test_report_135_the_disseminated_stratum_is_refuted_not_open() -> None:
     assert budget["required_probability_at_that_budget"] > 0.99
 
     refutation = disseminated_stratum_is_refuted()
+    # Report 137 WITHDREW the refutation: its shortfall divides by the censoring point.
+    assert "report 137" in refutation["superseded_by"]
     assert refutation["verdict"] == "REFUTED"
     assert refutation["shortfall_fold"] > 1.0
     assert refutation["canine_reports_covered"] == 3
@@ -17784,3 +17791,151 @@ def test_report_136_does_not_restate_owned_quantities() -> None:
     src = pathlib.Path("src/canine_onc/escape/l6_barrier_modulation.py").read_text()
     for owned in ("LYMPHOMA_BAR_PER_DAY =", "PARENCHYMAL_DEPTH_SCALE_MM =", "MARGIN_GUARD ="):
         assert owned not in src, f"report 136 restates {owned} instead of importing it"
+
+
+# --- report 137: report 135's refutations are withdrawn; the estimator is censored ------------
+
+
+def test_report_137_module_is_registered_and_names_what_it_corrects() -> None:
+    mod = importlib.import_module("canine_onc.escape.l6_marking_identifiability")
+    doc = inspect.getdoc(mod) or ""
+    assert "report 135" in doc.lower()
+    assert "withdraw" in doc.lower()
+    for name in mod.__all__:
+        assert hasattr(escape, name), f"{name} is not re-exported"
+
+
+def test_report_137_mixture_median_is_exact_and_validates() -> None:
+    from canine_onc.escape.l6_marking_identifiability import mixture_median_fold
+
+    # With nobody marked the median is the unmarked median, by construction.
+    assert mixture_median_fold(0.0, 4.0) == pytest.approx(1.0, abs=1e-6)
+    # With everybody marked it is the marked-cell fold.
+    assert mixture_median_fold(1.0, 4.0) == pytest.approx(4.0, rel=1e-4)
+    # Monotone in the marked fraction.
+    vals = [mixture_median_fold(p, 4.0) for p in (0.1, 0.3, 0.5, 0.7, 0.9)]
+    assert all(b > a for a, b in itertools.pairwise(vals))
+    for bad in ((-0.1, 4.0), (1.1, 4.0), (0.5, 0.9)):
+        with pytest.raises(ValueError):
+            mixture_median_fold(*bad)
+
+
+def test_report_137_the_estimator_is_censored_not_bounded() -> None:
+    """The load-bearing finding: 0.5 is a blind spot, not a ceiling on the biology."""
+    from canine_onc.escape.l6_marking_identifiability import (
+        CENSORING_POINT,
+        identifiability_monte_carlo,
+    )
+
+    mc = identifiability_monte_carlo()
+    assert mc["recovers_every_fraction_below_the_censoring_point"] is True
+    assert mc["saturates_at_every_fraction_above_it"] is True
+    # A true 0.55 and a true 0.99 are indistinguishable: one value for all of them.
+    assert mc["distinct_values_returned_above_the_point"] == 1
+    above = [r for r in mc["rows"] if r["true_marked_fraction"] > CENSORING_POINT]
+    assert len(above) >= 4
+    assert all(r["estimator_returns"] == pytest.approx(CENSORING_POINT) for r in above)
+
+
+def test_report_137_overlap_raises_the_floor_against_report_135s_claim() -> None:
+    from canine_onc.escape.l6_marking_identifiability import overlap_raises_the_floor
+
+    o = overlap_raises_the_floor()
+    assert o["rises_with_overlap"] is True
+    assert float(o["widest_overlap_floor"]) > float(o["clean_separation_floor"])
+    assert "never raise it" in o["report_135_asserted"]
+    assert "raises it" in o["what_the_mixture_does"]
+
+
+def test_report_137_the_floor_carries_its_identifiability_flag() -> None:
+    from canine_onc.escape.l6_marking_identifiability import marked_fraction_floor
+
+    censored = marked_fraction_floor(2.4, geometric_spread=1.2)
+    assert censored["is_identifiable"] is False
+    assert "blind spot" in censored["semantics"]
+    identifiable = marked_fraction_floor(1.5, geometric_spread=2.0)
+    assert identifiable["is_identifiable"] is True
+    assert identifiable["semantics"] == "floor"
+    assert "1.0]" in identifiable["true_fraction_may_be"]
+
+
+def test_report_137_the_requirement_lies_inside_the_blind_spot() -> None:
+    from canine_onc.escape.l6_marking_identifiability import (
+        requirement_sits_inside_the_blind_spot,
+    )
+
+    b = requirement_sits_inside_the_blind_spot()
+    assert b["requirement_is_above_the_censoring_point"] is True
+    assert b["requirement_is_decidable_from_a_median"] is False
+    # Honest about which way the residual evidence leans, without overclaiming.
+    assert b["clean_separation_floor_meets_the_requirement"] is False
+    assert b["requirement_is_crossed_once_marked_spread_exceeds"] is not None
+    assert "not decisive either way" in b["so_the_evidence_leans"]
+    assert "not evidence that it is met" in str(b["but_this_is_not_closure"])
+
+
+def test_report_137_withdraws_exactly_the_three_findings_that_leaned_on_it() -> None:
+    from canine_onc.escape.l6_marking_identifiability import withdrawn_findings
+
+    found = withdrawn_findings()
+    assert len(found) == 3
+    assert all(f["status"] == "WITHDRAWN" for f in found)
+    joined = " ".join(str(f["finding"]) for f in found)
+    for token in ("implied_ever_meets_requirement", "sweep_flow_spread", "REFUTED"):
+        assert token in joined
+    # The dose arithmetic is explicitly preserved, not swept away with the inference.
+    assert any("still stands" in str(f["defect"]) for f in found)
+
+
+def test_report_137_adds_a_seventh_defect_form_without_claiming_to_detect_it() -> None:
+    from canine_onc.escape import audit_dependent_quantities
+    from canine_onc.escape.l6_marking_identifiability import (
+        the_seventh_form_of_the_defect_class,
+    )
+
+    form = the_seventh_form_of_the_defect_class()
+    assert form["forms_now_enumerated"] == 7
+    audit = audit_dependent_quantities()
+    assert form["forms_now_enumerated"] > audit["forms_in_the_defect_class"]
+    assert form["forms_covered_syntactically"] == audit["forms_covered"]
+    assert "does not detect it" in form["honest_note"]
+    assert "sweep_flow_spread" in form["instance_found"]
+
+
+def test_report_137_withdrawing_a_refutation_returns_a_stratum_to_open_not_closed() -> None:
+    from canine_onc.escape.l6_marking_identifiability import restratified_decision
+
+    d = restratified_decision()
+    assert d["route_status"] == "PARTIAL"
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert d["route_moved"] is False
+    assert d["disseminated_stratum"]["status_before"] == "REFUTED"
+    assert d["disseminated_stratum"]["status_after"] == "UNIDENTIFIED"
+    assert d["enclosable_stratum"]["changed"] is False
+    assert "never to closed" in d["why_this_is_not_a_closure"]
+
+
+def test_report_137_retraction_record_follows_the_report_130_pattern() -> None:
+    from canine_onc.escape.l6_conjunction_rule_restored import retraction_record
+    from canine_onc.escape.l6_marking_identifiability import retraction_record_137
+
+    prior, now = retraction_record(), retraction_record_137()
+    # Same disposition: marked, not deleted.
+    assert now["corrected_claim_id"] == "CP-110"
+    assert "rather than deleted" in now["disposition"]
+    assert prior["retracted_claim_id"] == "CP-104"
+    assert len(now["what_is_withdrawn"]) == 3
+    assert "rather than overturns" in str(now["what_still_stands"])
+    assert now["route_status_after"] == "PARTIAL"
+
+
+def test_report_137_claim_is_derived_and_not_load_bearing() -> None:
+    from canine_onc.escape.l6_marking_identifiability import identifiability_claim
+
+    claim = identifiability_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    # Both unreported quantities are stipulated, not assigned.
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert all("not assigned" in s for s in claim.provenance.stipulated_inputs)
+    assert "unidentifiable quantity is not a closed one" in claim.statement
