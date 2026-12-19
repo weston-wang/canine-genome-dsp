@@ -502,6 +502,22 @@
         "route_status_change": "none; L6 remains PARTIAL and the programme NOT DURABLE",
         "falsified_by": "a censored-survival result for CD47/SIRPalpha blockade plus a calreticulin-exposing partner in an orthotopic or canine CNS setting would move the coupling toward closure; a measured phagocytic cycle time at the fast end would raise the derived rate above the bar but could not overturn the finite median that refuses",
         "negative_result": true
+      },
+      {
+        "id": "CP-098",
+        "claim": "The pro-phagocytic priming combination report 122 named -- CD47/SIRPalpha blockade plus fractionated radiotherapy -- has been run in orthotopic brain tumour models. The mechanism held (dose-dependent surface phosphatidylserine and calreticulin, in-vitro phagocytic synergy) but the magnitude did not: inverting the measured median extensions gives a delivered kill of 0.0096-0.0660/day in the two models where the CD47 axis is isolated from adaptive immunity, 1.5x to 10.3x below the guarded bar of 0.0990/day, robustly across the lethal-burden bracket. The only model that clears is immunocompetent, took a higher radiation dose, and had both monotherapies work on their own; that margin belongs to L9.",
+        "method": "inversion of a median survival extension into a net-rate reduction with the treatment start day credited (k = g*[1 - (T_c - t0)/(T_t - t0)], g = L*ln10/T_c), with the log distance to the lethal burden swept over the platform's own LETHAL_BURDEN_SWEEP over CD47_ENGRAFTED_CELLS; plus the logs that would be required to clear the bar, checked against physical intracranial burdens",
+        "module": "canine_onc.escape.l6_primed_combination",
+        "report": "reports/123_the_priming_combination_had_already_been_run_and_it_is_one_and_a_half_to_ten_fold_short.md",
+        "evidence": [
+          "PMID 40912739",
+          "PMID 30602457"
+        ],
+        "grade": "DERIVED",
+        "load_bearing": false,
+        "route_status_change": "none; L6 remains PARTIAL and the programme NOT DURABLE",
+        "falsified_by": "a censored-survival result -- survivors, not a longer finite median -- for the primed combination in a model where the CD47 axis is isolated from adaptive immunity; or a radiation dose-response separating the priming effect from the kill effect that shows 6 Gy rather than the host explains the gap between the refusing and clearing models",
+        "negative_result": true
       }
     ],
     "proposed": [

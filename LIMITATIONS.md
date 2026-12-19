@@ -2925,3 +2925,35 @@ half-life**. Everything beyond that requirement carries limits.
 * **No priming partner is priced.** Low-dose radiation, the nitrosourea already in L6's PARTIAL
   cell, and a PS-exposing agent are named as candidates with reasons; none is given a rate, and
   report 118's radiation kill rate is not reused for the priming use.
+
+## Report 123 — pricing the primed combination: what the inversion assumes
+
+* **The rate is inverted from a median, not measured.** `k = g·[1 − (T_c − t0)/(T_t − t0)]`
+  assumes exponential net growth from the implant to a fixed lethal burden, a single net rate
+  per arm, and a step change in that rate at day 18. Real tumour growth is not exponential
+  throughout, the lethal burden varies between animals, and fractionated RT delivers its effect
+  over two weeks rather than at a step. Each of these is a simplification of the same kind the
+  platform already makes elsewhere, and none is newly justified here.
+* **The log distance to the lethal burden is not measured.** It is swept over this platform's
+  own disseminated-lymphoma bracket (3.398–4.398 logs). That bracket over-states an
+  intracranial lethal burden, so it over-states every derived kill — generous to the arm, and
+  the refusals survive it. The refusals are additionally shown invariant over the whole bracket
+  and would need non-physical burdens (3.9e11 and 1.2e40 cells) to flip; the CT-2A clearance is
+  *not* similarly invariant to a lower, more realistic intracranial burden.
+* **The disease is glioma, not canine lymphoma.** This prices the *arm* in the *compartment*.
+  The guarded bar it is compared against is a canine lymphoma bar. A kill rate transfers more
+  defensibly than a growth rate, but this is still a cross-disease comparison and the claim is
+  graded DERIVED with `load_bearing=False`.
+* **The attribution of CT-2A's margin to adaptive immunity is an inference, not a measurement.**
+  It rests on the monotherapy pattern (no effect in either NSG model, both monotherapies
+  significant in CT-2A) plus the host difference. CT-2A also received 10 Gy against 6 Gy and
+  used the weaker anti-mouse antibody, so dose and host are confounded with each other and with
+  affinity. Three models differing on three axes cannot separate them, and the report says so
+  rather than picking one.
+* **SB28 is excluded, deliberately and visibly.** No control-versus-combination median pair is
+  quoted for it and its monotherapies did not significantly extend survival, so there is nothing
+  to invert. `CombinationModel` raises on a non-extension so that such a model cannot be
+  silently turned into a kill rate of zero or worse.
+* **An extended finite median is still a finite median.** Nothing in this report weakens report
+  034's criterion, and the module states explicitly that a larger median extension would not
+  close the route.

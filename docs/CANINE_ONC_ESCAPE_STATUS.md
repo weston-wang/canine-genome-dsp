@@ -3500,3 +3500,37 @@ compartment that is not closed, that arm is measured sub-bar.
 Module: `canine_onc.escape.l6_effector_reach` (33 exports). Credit: the enumeration and the
 0.3289/day rate are this platform's own (reports 098, 101); the compartment evidence is external
 and transferred, with the direction declared.
+
+## Report 123 — the priming combination priced in-compartment, and short
+
+Report 122 located L6's in-compartment deficit in a missing pro-phagocytic surface signal and
+named fractionated radiation as the first candidate partner, unpriced. That experiment exists
+(PMID 40912739): fractionated RT plus anti-CD47 in orthotopic brain tumour models, with DAMP
+induction and survival both measured.
+
+**The mechanism held.** RT induced surface phosphatidylserine and calreticulin dose-dependently
+and synergised with anti-CD47 for macrophage phagocytosis in vitro. **The magnitude did not.**
+Inverting the measured median extensions (treatment from day 18; `k = g·[1 − (T_c − t0)/(T_t −
+t0)]`, `g = L·ln10/T_c`, with `L` swept over this platform's own lethal-burden bracket) gives,
+against the guarded bar of 0.0990/day:
+
+| model | derived kill (/day) | verdict |
+|---|---|---|
+| BT245 (DMG PDX) | 0.05103–0.06604 | 1.50–1.94× short, ROBUSTLY_OPEN |
+| SU-DIPGXVII (DMG PDX) | 0.00959–0.01241 | 7.98–10.33× short, ROBUSTLY_OPEN |
+| CT-2A (syngeneic GBM) | 0.14489–0.18753 | clears 1.46–1.89×, ROBUSTLY_CLOSED |
+
+Clearing would require 3.9e11 intracranial cells for BT245 and 1.2e40 for SU-DIPGXVII, so the
+refusal is invariant over the only unmeasured input. The single clearing model is the
+immunocompetent one, which also took 10 Gy rather than 6 and the weaker anti-mouse antibody —
+and in which, unlike both NSG models, **each monotherapy extended survival on its own**. That
+margin is most plausibly adaptive immunity, already priced under L9, and is not available to L6
+without double-counting.
+
+**Ledger effect: none.** L6 stays PARTIAL, nine routes stay CLOSED, the programme stays NOT
+DURABLE. Two consecutive reports have now refused L6 on experiments that were run rather than on
+absent data, and the deficit is now a quantified 1.5–10× rate gap in a named two-agent
+combination in the right compartment.
+
+Module: `canine_onc.escape.l6_primed_combination` (19 exports). The lethal-burden bracket and
+implant count are reused from `cd47_phagocytic_arm`; no new constant was introduced.

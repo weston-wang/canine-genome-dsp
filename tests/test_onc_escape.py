@@ -15476,3 +15476,222 @@ def test_122_each_l6_sentinel_resolves_to_its_own_module() -> None:
     )
     assert hasattr(l6_mobilisation_arm, "this_does_not_close_l6")
     assert len(pkg.__all__) == len(set(pkg.__all__))
+
+
+# ---------------------------------------------------------------------------
+# Report 123: pricing the primed combination inside L6
+# ---------------------------------------------------------------------------
+
+
+def test_123_median_extension_inverts_to_a_rate_with_the_start_day_credited() -> None:
+    import math
+
+    from canine_onc.escape.l6_primed_combination import (
+        COMBINATION_TREATMENT_START_DAY,
+        CombinationModel,
+        delivered_kill_per_day,
+    )
+
+    m = CombinationModel(
+        name="probe",
+        control_median_days=36.0,
+        combination_median_days=72.0,
+        host="probe",
+        radiotherapy_total_gy=10.0,
+        monotherapy_effect="probe",
+        adaptive_immunity=False,
+    )
+    logs = 3.0
+    d = delivered_kill_per_day(m, logs)
+    g = logs * math.log(10.0) / 36.0
+    assert d.control_net_per_day == pytest.approx(g)
+    assert d.kill_per_day == pytest.approx(g * (1.0 - 18.0 / 54.0))
+    # crediting only from day 18 must RAISE the implied kill over the naive form
+    naive = logs * math.log(10.0) * (1.0 / 36.0 - 1.0 / 72.0)
+    assert d.kill_per_day > naive
+    # with no delay the two forms must agree exactly
+    from_zero = delivered_kill_per_day(m, logs, treatment_start_day=0.0)
+    assert from_zero.kill_per_day == pytest.approx(naive)
+    assert COMBINATION_TREATMENT_START_DAY == 18.0
+
+
+def test_123_the_inversion_refuses_degenerate_inputs() -> None:
+    from canine_onc.escape.l6_primed_combination import (
+        CombinationModel,
+        delivered_kill_per_day,
+    )
+
+    # a non-extension is not a treatment effect and must not become a kill rate
+    with pytest.raises(ValueError):
+        CombinationModel(
+            name="no extension",
+            control_median_days=50.0,
+            combination_median_days=50.0,
+            host="h",
+            radiotherapy_total_gy=1.0,
+            monotherapy_effect="x",
+            adaptive_immunity=False,
+        )
+    # the monotherapy effect must be recorded even when it is "no effect"
+    with pytest.raises(ValueError):
+        CombinationModel(
+            name="blank mono",
+            control_median_days=50.0,
+            combination_median_days=60.0,
+            host="h",
+            radiotherapy_total_gy=1.0,
+            monotherapy_effect="  ",
+            adaptive_immunity=False,
+        )
+    good = CombinationModel(
+        name="g",
+        control_median_days=46.0,
+        combination_median_days=58.0,
+        host="h",
+        radiotherapy_total_gy=6.0,
+        monotherapy_effect="no effect",
+        adaptive_immunity=False,
+    )
+    with pytest.raises(ValueError):
+        delivered_kill_per_day(good, 0.0)
+    with pytest.raises(ValueError):
+        delivered_kill_per_day(good, 3.0, treatment_start_day=46.0)
+
+
+def test_123_the_log_bracket_is_the_platforms_own_not_a_new_constant() -> None:
+    import math
+
+    from canine_onc.escape.cd47_phagocytic_arm import (
+        CD47_ENGRAFTED_CELLS,
+        LETHAL_BURDEN_SWEEP,
+    )
+    from canine_onc.escape.l6_primed_combination import logs_bracket
+
+    lo, hi = logs_bracket()
+    assert lo == pytest.approx(math.log10(LETHAL_BURDEN_SWEEP[0] / CD47_ENGRAFTED_CELLS))
+    assert hi == pytest.approx(math.log10(LETHAL_BURDEN_SWEEP[1] / CD47_ENGRAFTED_CELLS))
+    assert lo == pytest.approx(3.3979, abs=5e-4)
+    assert hi == pytest.approx(4.3979, abs=5e-4)
+    # the implant count is the same 1e5 the paper used, which is why reuse is legitimate
+    assert CD47_ENGRAFTED_CELLS == 1e5
+
+
+def test_123_both_patient_derived_models_refuse_robustly() -> None:
+    from canine_onc.escape.l6_primed_combination import (
+        PRIMED_COMBINATION_MODELS,
+        derived_kill_bracket,
+        implied_lethal_burden_to_clear,
+        logs_required_to_clear_bar,
+        sweep_logs_to_lethal_burden,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    isolated = [m for m in PRIMED_COMBINATION_MODELS if not m.adaptive_immunity]
+    assert len(isolated) == 2
+    for m in isolated:
+        lo, hi = derived_kill_bracket(m)
+        assert hi.clears_guarded_bar is False  # short at the generous end too
+        assert lo.kill_per_day < hi.kill_per_day
+        assert hi.shortfall_fold > 1.0
+        assert sweep_logs_to_lethal_burden(m).verdict is RobustVerdict.ROBUSTLY_OPEN
+        # clearing would need a non-physical intracranial burden
+        assert logs_required_to_clear_bar(m) > 6.0
+        assert implied_lethal_burden_to_clear(m) > 1e11
+    by_name = {m.name: m for m in isolated}
+    bt245 = next(n for n in by_name if n.startswith("BT245"))
+    dipg = next(n for n in by_name if n.startswith("SU-DIPGXVII"))
+    assert logs_required_to_clear_bar(by_name[bt245]) == pytest.approx(6.59, abs=0.01)
+    assert logs_required_to_clear_bar(by_name[dipg]) == pytest.approx(35.08, abs=0.02)
+
+
+def test_123_the_only_clearing_model_is_the_immunocompetent_one() -> None:
+    from canine_onc.escape.l6_primed_combination import (
+        PRIMED_COMBINATION_MODELS,
+        derived_kill_bracket,
+        sweep_logs_to_lethal_burden,
+        the_monotherapy_pattern_locates_the_effect,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    clearing = [m for m in PRIMED_COMBINATION_MODELS if m.adaptive_immunity]
+    assert len(clearing) == 1
+    ct2a = clearing[0]
+    lo, _ = derived_kill_bracket(ct2a)
+    assert lo.clears_guarded_bar is True
+    assert sweep_logs_to_lethal_burden(ct2a).verdict is RobustVerdict.ROBUSTLY_CLOSED
+    # it also carries a higher radiation dose than the models that refuse
+    for m in PRIMED_COMBINATION_MODELS:
+        if not m.adaptive_immunity:
+            assert ct2a.radiotherapy_total_gy > m.radiotherapy_total_gy
+
+    pattern = the_monotherapy_pattern_locates_the_effect()
+    # the tell: no monotherapy worked in either NSG model, both worked in CT-2A
+    assert all("no effect" in e for e in pattern["nsg_models_monotherapy_effect"])
+    assert all("significant" in e for e in pattern["immunocompetent_model_monotherapy_effect"])
+    assert pattern["already_priced_elsewhere_as"] == "L9 (immune evasion)"
+
+
+def test_123_report_122s_mechanism_held_and_its_magnitude_did_not() -> None:
+    from canine_onc.escape.l6_primed_combination import (
+        DAMPS_INDUCED_BY_FRACTIONATED_RT,
+        the_combination_report_122_named_has_been_run,
+    )
+
+    r = the_combination_report_122_named_has_been_run()
+    assert r["the_mechanism_held"] is True
+    assert r["in_vitro_synergy_measured"] is True
+    assert r["the_magnitude_did_not_hold"] is True
+    # the two signals report 122 named must be among those measured induced
+    assert "calreticulin" in DAMPS_INDUCED_BY_FRACTIONATED_RT
+    assert "phosphatidylserine" in DAMPS_INDUCED_BY_FRACTIONATED_RT
+
+
+def test_123_the_decision_is_open_on_the_isolated_models_only() -> None:
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+    from canine_onc.escape.l6_primed_combination import decide_primed_combination
+
+    d = decide_primed_combination()
+    assert d["status"] == "OPEN"
+    assert len(d["models_where_the_axis_is_isolated"]) == 2
+    worst, best = d["derived_kill_span_per_day"]
+    assert worst < best < GUARDED_BAR_PER_DAY
+    lo_fold, hi_fold = d["shortfall_fold_span"]
+    assert 1.0 < lo_fold < hi_fold
+    assert lo_fold == pytest.approx(1.50, abs=0.02)
+    assert hi_fold == pytest.approx(10.33, abs=0.05)
+    # a longer median is explicitly not what would close it
+    assert "Extension is not eradication" in d["and_what_would_not"]
+    assert "censored" in d["what_would_close_it"]
+
+
+def test_123_the_claim_is_derived_and_carries_no_closure_weight() -> None:
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_primed_combination import primed_combination_claim
+
+    c = primed_combination_claim()
+    assert c.provenance.grade is Grade.DERIVED
+    assert c.provenance.transfer_direction.strip()
+    assert c.load_bearing is False
+    assert "negative_result" in c.tags
+    assert "40912739" in c.provenance.source
+    # the module must say plainly that it prices the arm in the compartment, not the disease
+    assert "not the disease" in c.provenance.note
+
+
+def test_123_nothing_is_promoted_and_the_sweep_count_is_unchanged() -> None:
+    from canine_onc.escape.l6_primed_combination import the_primed_combination_does_not_close_l6
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.sweep_resolution_audit import audit_route_sweeps
+
+    note = the_primed_combination_does_not_close_l6()
+    assert note["l6_status_after_this_module"] == "PARTIAL"
+    assert note["routes_promoted"] == 0
+    assert note["routes_demoted"] == 0
+    assert note["programme_verdict"] == "NOT DURABLE"
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+    assert summary["verdict"] == "NOT DURABLE"
+    assert audit_route_sweeps(grid_points=401)["n_swept_parameters"] == 8
