@@ -4535,3 +4535,25 @@ Corrects report 166's placeholder. Limits:
 5. **Report 167's ceiling is untouched.** This correction raises the myosin branch's *ratio*, not the
    myosin *share*, so the capacity refusal of a brake-relief arm stands.
 6. **Nothing closes.** L6 remains PARTIAL and the programme NOT DURABLE.
+
+## Report 169 — attribution by saturation structure
+
+1. **F-actin *localisation* invariance is not actin *throughput* invariance.** This governs everything
+   in the report. The basal rate is a composite of recruitment, polymerisation and membrane delivery,
+   and only recruitment was measured. A trained cell could raise basal throughput with unchanged
+   synaptic F-actin intensity, restoring the scaffold and basal attributions and reversing the
+   narrowing.
+2. **No convertibility was measured in a trained cell.** The two myosin titrations are abundance and
+   pharmacological inhibition in *untrained* phagocytes. That a trained cell's extra metabolic
+   capacity reaches the motor is an inference.
+3. **The weighting rule is declared, not derived**, and it *ties* myosin with scaffold rather than
+   selecting either. The uniform prior is published alongside; the 0.159 gap between the two governing
+   fractions measures how much the rule is doing. An earlier draft resolved the tie with `max()` and
+   reported myosin alone as favoured — a tie-break artefact, caught in verification and now pinned by
+   test.
+4. **The three attributions are not exhaustive.** A mixed enhancement gives a σ between the branches
+   at a position set by the split; nothing retrieved excludes one.
+5. **Neither Monte Carlo fraction is a probability of closure.**
+6. **Everything is transferred from human phagocytes**, and PMID 18332220 reports species differences
+   in SIRPα interaction strength.
+7. **Nothing closes and nothing opens.** L6 stays PARTIAL, programme NOT DURABLE.

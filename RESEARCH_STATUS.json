@@ -1453,6 +1453,27 @@
           "PMID 18332220",
           "PMID 34740960"
         ]
+      },
+      {
+        "id": "CP-145",
+        "title": "Saturation structure narrows the stage attribution and removes its most favourable branch",
+        "claim_level": "computationally_predicted",
+        "report": "reports/169_attribution_by_saturation_structure.md",
+        "module": "canine_onc.escape.l6_attribution_by_saturation",
+        "corrects": [
+          "CP-144"
+        ],
+        "statement": "Report 168 priced two stage attributions by assuming the stages are an additive decomposition enhanceable separately. Untested. Because the actin network is the substrate myosin contracts, a scaffold enhancement scales both components and gives sigma = 1 exactly -- a third attribution meeting three of five governing rows, sitting strictly between report 168's two. Report 168's identity sigma = f is the additive limit of a family, not the general answer. Which attribution holds turns on which stage can absorb a capacity increase (PMID 34740960: sustained glycolytic and oxidative flux, increased mitochondrial mass), and PMID 18332220 measured that in opposite directions: synaptic F-actin enrichment tracks initial contact rather than phagocytic outcome and is unchanged across a two- to threefold change in output, while myosin titrates twice -- abundance over 0.5-1.5x wild type at R^2 = 0.99 with no plateau, and ATPase activity via blebbistatin at a matching K_i. A metabolic capacity increase is an activity input, making the second titration the relevant one. The absorbing stage is therefore the braked one.",
+        "the_weighting_ties_and_is_reported_as_a_tie": "Weighting by counted convertibility titrations is a DECLARED RULE, not a measurement. Applied mechanically it does NOT select one attribution: it ties myosin and scaffold at 0.4918 each -- the scaffold attribution needs only that one of the two stages converts, so it inherits myosin's titrations -- and reduces basal to 0.0164. What the structure does is eliminate the MOST FAVOURABLE branch (sigma 2.0-3.0, the only one meeting all five governing rows) and leave the arm between refusal (myosin, zero rows) and bare sufficiency (scaffold, three rows). The two leaders disagree about the governing stratum. An earlier draft resolved the tie with max() and reported myosin alone as favoured; that was a tie-break artefact, was caught in verification, and the module now reports the tie explicitly and pins it by test.",
+        "governing_limit": "F-actin LOCALISATION invariance is not actin THROUGHPUT invariance. The basal rate is a composite of recruitment, polymerisation and membrane delivery, and only recruitment was measured. A trained cell could raise basal throughput with unchanged synaptic F-actin intensity, which would move weight back to the scaffold and basal attributions and change this report's conclusion. Stated as limitation 1 and pinned by test.",
+        "monte_carlo": "Governing fraction 0.6672 under the uniform prior and 0.5080 under the evidence-weighted one; both can refuse and accept; median sigma 1.0 under both. Neither is a probability of closure. Both are published so the declared rule's effect (a gap of 0.159) is visible.",
+        "negative_result": "The attribution is no longer a uniform coin over three equal hypotheses, and its most favourable answer is all but removed by measurement. The route does not move: L6 remains PARTIAL and the programme NOT DURABLE.",
+        "falsification": "Measure actin THROUGHPUT, not localisation, in a trained phagocyte: basal engulfment rate against a myosin-inhibited target, trained versus naive. A trained increase there restores the scaffold and basal attributions and reverses this report's narrowing.",
+        "evidence_grade": "TRANSFERRED (human phagocytes to canine resident microglia)",
+        "sources": [
+          "PMID 18332220",
+          "PMID 34740960"
+        ]
       }
     ],
     "proposed": [

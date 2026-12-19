@@ -22665,3 +22665,95 @@ def test_report_168_does_not_move_the_route() -> None:
     assert claim.provenance.grade is Grade.TRANSFERRED
     assert len(claim.provenance.stipulated_inputs) == 2
     assert len(escape.what_the_axis_share_identity_does_not_show()) == 6
+
+
+def test_report_169_prices_a_third_attribution_report_168_hid() -> None:
+    """The scaffold attribution follows if actin is the substrate myosin contracts."""
+    rows = escape.attributions()
+    assert len(rows) == 3
+    scaffold = next(a for a in rows if a.key == "scaffold")
+    assert scaffold.is_exact is True
+    assert math.isclose(scaffold.sigma_low, 1.0) and math.isclose(scaffold.sigma_high, 1.0)
+    # It sits strictly between report 168's two, which is why the additive assumption mattered.
+    myosin = next(a for a in rows if a.key == "myosin")
+    basal = next(a for a in rows if a.key == "basal")
+    assert myosin.sigma_high < scaffold.sigma_low < basal.sigma_low
+
+    met = {r["key"]: r["governing_rows_met"] for r in escape.governing_rows_met()}
+    assert met == {"myosin": 0, "scaffold": 3, "basal": 5}
+
+    with pytest.raises(ValueError):
+        escape.Attribution("x", "y", 1.0, 2.0, True, "an exact attribution has a single sigma")
+
+
+def test_report_169_the_saturation_structure_is_counted_not_asserted() -> None:
+    """Two myosin titrations against one actin invariance observation, counted mechanically."""
+    audit = escape.saturation_structure_audit()
+    assert audit["myosin_titrations"] == 2
+    assert audit["actin_titrations"] == 0
+    assert audit["stage_that_can_absorb_capacity"] == "myosin"
+    assert audit["the_absorbing_stage_is_the_braked_one"] is True
+
+    evidence = escape.convertibility_evidence()
+    assert all(e.pmid for e in evidence)
+    # The actin observation is an invariance, not a titration, and counts against convertibility.
+    actin = [e for e in evidence if e.stage == "actin"]
+    assert len(actin) == 1
+    assert actin[0].is_a_titration is False
+    assert actin[0].supports_convertibility is False
+
+
+def test_report_169_the_weighting_ties_rather_than_selecting() -> None:
+    """A tie must be reported as a tie, not resolved by dictionary order."""
+    verdict = escape.the_measured_structure_eliminates_the_favourable_branch()
+    assert verdict["the_weighting_ties"] is True
+    assert verdict["a_single_attribution_is_selected"] is False
+    assert verdict["most_weighted_attributions"] == ("myosin", "scaffold")
+    # The two leaders disagree about the governing stratum: 0 rows versus 3.
+    assert verdict["leaders_disagree_about_the_governing_stratum"] is True
+    assert verdict["governing_rows_met_by_each_leader"] == {"myosin": 0, "scaffold": 3}
+    # What the structure actually does is remove the most favourable branch.
+    assert verdict["least_weighted_attribution"] == "basal"
+    assert verdict["the_eliminated_branch_was_the_most_favourable"] is True
+
+    weights = escape.evidence_weighted_prior()
+    assert math.isclose(sum(weights.values()), 1.0)
+    assert weights["basal"] < 0.05
+    assert all(v > 0.0 for v in weights.values())
+
+
+def test_report_169_both_priors_are_reported_and_the_prior_matters() -> None:
+    """The declared rule's effect is shown, not buried."""
+    weighted = escape.attribution_monte_carlo(n=4000, seed=3)
+    uniform = escape.attribution_monte_carlo(n=4000, seed=3, use_evidence_weights=False)
+    assert weighted["prior"] == "evidence-weighted"
+    assert uniform["prior"] == "uniform"
+    assert math.isclose(sum(uniform["weights"].values()), 1.0)
+    # The weighted prior is strictly less favourable, because it removes the favourable branch.
+    assert weighted["governing_fraction_meeting"] < uniform["governing_fraction_meeting"]
+    for result in (weighted, uniform):
+        assert result["the_prior_can_refuse"] is True
+        assert result["the_prior_can_accept"] is True
+        assert "declares" in result["this_is_not_a_probability_of_closure"]
+
+
+def test_report_169_does_not_move_the_route() -> None:
+    """Resolving the attribution partially does not close or open the route."""
+    decision = escape.decide_attribution_by_saturation()
+    assert decision["attributions_priced"] == 3
+    assert decision["report_168_priced"] == 2
+    assert decision["the_weighting_ties"] is True
+    assert decision["eliminated_branch_was_the_most_favourable"] is True
+    assert decision["the_prior_matters"] is True
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["partial_routes"] == ("L6",)
+
+    claim = escape.saturation_attribution_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert len(claim.provenance.stipulated_inputs) == 2
+    limits = escape.what_the_saturation_attribution_does_not_show()
+    assert len(limits) == 7
+    # The throughput-versus-localisation gap must be stated first, as the governing limit.
+    assert "THROUGHPUT" in limits[0]

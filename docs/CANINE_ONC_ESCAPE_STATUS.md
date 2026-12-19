@@ -5382,3 +5382,31 @@ branch the fold barely moves the verdict — the answer is the branch, not the f
 **Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). CP-144 (corrects CP-142,
 extends CP-143). Credit: PMID 18332220, 34740960; transferred from human phagocytes to canine resident
 microglia.
+
+### Report 169 — attribution by saturation structure (L6, lymphoma)
+
+`canine_onc.escape.l6_attribution_by_saturation` (18 exports, 5 tests). Corrects report 168.
+
+**A third attribution.** Report 168 assumed the stages are additive and separately enhanceable. Since
+actin is the substrate myosin contracts, a scaffold enhancement scales both and gives **σ = 1 exactly**
+— 3 of 5 governing rows, strictly between report 168's two. σ = f is the *additive limit*, not the
+general answer. Attributions: myosin 0.1645–0.2467 (0/5), scaffold 1.0 (3/5), basal 2.0–3.0 (5/5).
+
+**The discriminator is measured.** A trained enhancement is a capacity increase (PMID 34740960), and
+capacity accelerates the *unsaturated* stage. PMID 18332220 measured both: F-actin enrichment tracks
+initial contact rather than outcome and is unchanged across a 2–3× output change (**saturated**);
+myosin titrates twice — abundance 0.5–1.5× at R² = 0.99 with no plateau, and ATPase activity via
+blebbistatin at a matching K_i (**unsaturated**). A metabolic increase is an *activity* input, so the
+second titration governs. **The absorbing stage is the braked one.**
+
+**The weighting ties.** The declared counting rule gives myosin 0.4918, scaffold 0.4918, basal 0.0164
+— it does *not* select one. The scaffold attribution inherits myosin's titrations because it needs only
+one stage to convert. So the structure **eliminates the most favourable branch** and leaves the arm
+between refusal (0 rows) and bare sufficiency (3 rows), with the leaders disagreeing about the
+governing stratum. Governing fraction falls 0.6672 → 0.5080.
+
+**Governing limit.** F-actin *localisation* invariance is not actin *throughput* invariance; only
+recruitment was measured.
+
+**Verdict.** Route not moved. L6 PARTIAL; programme NOT DURABLE (9 / L6 / 0). CP-145 (corrects CP-144).
+Credit: PMID 18332220, 34740960; transferred from human phagocytes to canine resident microglia.
