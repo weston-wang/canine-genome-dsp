@@ -3854,3 +3854,43 @@ physical input is the pair's 1:1 stoichiometry. Its limits:
 of the substitution — needs the sign of a single comparison between two surface densities on canine
 CLBL-1 and canine monocyte-derived macrophages, the cells PMID 27856424 already used, and needs neither
 absolute density nor Kd.
+
+## Report 150 — The activating ligand is lineage-restricted (CP-125)
+
+L6's in-compartment engulfment arm was refused for seventeen reports on
+`l6_effector_reach.THE_DEFICIT_IS_A_SURFACE_SIGNAL`, quoted from PMID 30602457 — **orthotopic T387
+glioma**, a non-haematopoietic tumour. PMID 28424516 reports that macrophages are "much more
+efficient at phagocytosis of haematopoietic tumour cells, compared with non-haematopoietic tumour
+cells, in response to SIRPα-CD47 blockade", that the difference is "strictly dependent on SLAM
+family receptors", and that it requires SLAMF7, expressed on macrophages **and tumour cell targets**
+and signalling through integrin Mac-1 and ITAMs independently of SAP. The quoted deficit therefore
+holds in its own lineage and is **not established for a haematopoietic route**. `SLAMF7`, `CRACC`,
+`CS1` and `CD319` had **zero mentions across all 153 modules** before this one, verified
+mechanically by `slamf7_is_absent_from_the_platform()`.
+
+This is a scope error across **tumour lineage**, an axis on which `canine_onc.orthology` — which
+enforces invariant 2 across *species* — does not look.
+
+Limits that remain, and are load-bearing:
+
+- **Canine SLAMF7 is not established.** PMID 28424516 is mouse and human; a PubMed query for canine
+  SLAMF7/CD319 returned no articles (absence of literature, not a negative result). The
+  load-bearing claim registered is therefore the narrow, directly-sourced one — that a deficit
+  measured in a non-haematopoietic tumour does not establish one in a haematopoietic tumour — and
+  **not** that canine lymphoma expresses SLAMF7.
+- **PMID 27856424 is consistent, not identifying.** Its canine arm (canine SIRPα variants, canine
+  macrophages, canine CLBL-1, no opsonin, 50% disease-free at 200 d) shows ε > 0 in this lineage as
+  an observation. SLAM family receptors were not tested there.
+- **No fold-change is quoted** for the lineage difference. `LINEAGE_FACTOR_SWEEP = (1.0, 10.0)` is a
+  chosen bracket; `sweep_lineage_factor()` returns ROBUSTLY_CLOSED at 1.0 and **its own docstring
+  labels that uninformative**, because the bracket's worst corner already closes. A sweep is
+  evidence only when its bracket could have refused.
+- **Mac-1 on canine endoneurial macrophages is not established**; presence and renewal still rest on
+  PMID 32284604's murine sciatic-nerve populations.
+- **ε still has no value.** `required_relative_engulfability` demands 0.0769 (16 h cycle) and 0.2727
+  (48 h). A named mechanism is not a measurement.
+
+Net effect: the nerve arm goes from two open terms to **one of seven** — release of the SIRPα brake
+inside the compartment, refused for a delivered antagonist by `cns_access = 0.002` and by report
+126's corollary, and unavailable on the effector side because no SIRPα-disrupted engrafting effector
+exists in any species. **L6 remains PARTIAL; the programme remains NOT DURABLE.**

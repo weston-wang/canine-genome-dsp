@@ -18944,7 +18944,11 @@ def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> N
     assert findings[0].module == "l6_sonodynamic_arm.py"
     assert findings[0].check == "bound_declared_but_never_enforced"
     census = enforcement_census()
-    assert census["numeric_bounds_declared"] == 16
+    # 16 at report 144; 17 after report 150 declared LINEAGE_FACTOR_FLOOR. The count is expected to
+    # grow as modules declare bounds -- what must not grow is the unenforced count, which is the
+    # drift this detector exists to catch. The new bound is enforced (compared in this suite and
+    # carried as a value by the_glioma_bracket_is_a_conservative_floor).
+    assert census["numeric_bounds_declared"] == 17
     assert census["unenforced"] == 1
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19075,8 +19079,10 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     decision = decide_bound_enforcement()
     assert decision["route_moved"] is False
     assert decision["programme_verdict"] == "NOT DURABLE"
-    assert decision["n_numeric_bounds"] == 16
-    assert decision["n_enforced"] == 15
+    # 16/15/1 at report 144; 17/16/1 after report 150's LINEAGE_FACTOR_FLOOR, which the detector
+    # finds enforced. The unenforced count is the invariant; the declared count tracks the package.
+    assert decision["n_numeric_bounds"] == 17
+    assert decision["n_enforced"] == 16
     assert decision["n_unenforced"] == 1
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -19757,3 +19763,177 @@ def test_report_149_moves_no_route_and_leaves_epsilon_open() -> None:
     ).read_text()
     assert "from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY" in source
     assert "\nLYMPHOMA_BAR_PER_DAY" not in source
+
+
+# ---------------------------------------------------------------------------
+# Report 150: the activating ligand is lineage-restricted
+# ---------------------------------------------------------------------------
+
+
+def test_slamf7_was_absent_from_the_platform_before_report_150() -> None:
+    """The 'never considered' claim is verified mechanically, under every synonym."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        SLAMF7_SYNONYMS,
+        slamf7_is_absent_from_the_platform,
+    )
+
+    absence = slamf7_is_absent_from_the_platform()
+    assert absence["absent_from_every_module"] is True
+    assert absence["modules_with_a_hit"] == {}
+    assert absence["modules_scanned"] > 100
+    assert set(absence["names_searched"]) == set(SLAMF7_SYNONYMS)
+    assert "SLAMF7" in SLAMF7_SYNONYMS
+
+
+def test_the_blocking_premise_is_sourced_from_a_non_haematopoietic_tumour() -> None:
+    """The scope error: the deficit was quoted from glioma and applied to lymphoma."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        the_quoted_deficit_is_lineage_specific,
+    )
+
+    finding = the_quoted_deficit_is_lineage_specific()
+    assert finding["premise_source"] == "PMID 30602457"
+    assert "non-haematopoietic" in str(finding["premise_lineage"])
+    assert "haematopoietic" in str(finding["route_lineage"])
+    assert finding["premise_holds_in_its_own_lineage"] is True
+    assert finding["premise_established_for_this_route"] is False
+    assert "SLAMF7" in str(finding["the_difference_is_named"])
+
+
+def test_the_two_lineages_differ_in_whether_blockade_alone_sufficed() -> None:
+    """Glioma needed a partner and every arm died; canine lymphoma did not and was censored."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import lineage_comparison
+
+    comparisons = lineage_comparison()
+    assert len(comparisons) == 2
+    by_ligand = {c.carries_slamf7: c for c in comparisons}
+    assert by_ligand[False].blockade_alone_sufficient is False
+    assert by_ligand[True].blockade_alone_sufficient is True
+    assert by_ligand[True].source == "PMID 27856424"
+    assert by_ligand[False].source == "PMID 30602457"
+
+
+def test_the_activating_signal_needs_neither_the_node_nor_a_delivery() -> None:
+    """Report 142's shared-node refusal cannot reach a constitutive homotypic ligand."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        the_signal_is_constitutive_not_induced,
+    )
+
+    signal = the_signal_is_constitutive_not_induced()
+    assert signal["slamf7_requires_eif2alpha"] is False
+    assert signal["slamf7_requires_er_stress"] is False
+    assert signal["slamf7_requires_apoptosis_entry"] is False
+    assert "Mac-1" in str(signal["mechanism_after_engagement"])
+    assert "ITAM" in str(signal["mechanism_after_engagement"])
+
+
+def test_the_recognition_census_gains_a_route_needing_no_construct() -> None:
+    """Report 146 found one node-independent in-situ route; this is the second, and it is free."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        recognition_routes_after_slamf7,
+    )
+    from canine_onc.escape.l6_receptor_carrying_effector import named_recognition_routes
+
+    before = named_recognition_routes()
+    after = recognition_routes_after_slamf7()
+    assert len(after) == len(before) + 1
+    qualifying_before = [r for r in before if r["node_independent"] and r["in_situ"]]
+    qualifying_after = [r for r in after if r["node_independent"] and r["in_situ"]]
+    assert len(qualifying_before) == 1
+    assert len(qualifying_after) == 2
+    assert any("SLAMF7" in str(r["route"]) for r in qualifying_after)
+
+
+def test_the_bracket_floor_clears_the_bar_before_any_lineage_advantage() -> None:
+    """The lineage factor is a margin, not a requirement: the floor already closes at 1.0."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        LINEAGE_FACTOR_FLOOR,
+        margin_at_the_bracket_floor,
+        the_glioma_bracket_is_a_conservative_floor,
+    )
+
+    margin = margin_at_the_bracket_floor()
+    assert margin["floor_clears_the_bar_with_no_lineage_advantage"] is True
+    assert margin["margin_at_the_floor"] == pytest.approx(3.3374, abs=1e-4)
+    assert margin["margin_at_the_ceiling"] == pytest.approx(10.5828, abs=1e-4)
+    transfer = the_glioma_bracket_is_a_conservative_floor()
+    assert transfer["transfer_runs_toward"] == "understatement"
+    assert transfer["fold_change_quoted_in_the_source"] is False
+    assert transfer["lineage_factor_floor"] == LINEAGE_FACTOR_FLOOR == 1.0
+
+
+def test_the_lineage_sweep_is_unanimous_and_labelled_uninformative() -> None:
+    """A sweep whose worst corner already closes measures its bracket, not the biology."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        LINEAGE_FACTOR_SWEEP,
+        sweep_lineage_factor,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_lineage_factor(n=200)
+    assert result.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert result.closed_fraction == 1.0
+    assert LINEAGE_FACTOR_SWEEP[0] == 1.0
+    doc = inspect.getdoc(sweep_lineage_factor) or ""
+    assert "Uninformative" in doc
+    assert "measures the choice of range" in doc
+
+
+def test_the_canine_arm_is_consistent_but_does_not_identify_the_receptor() -> None:
+    """Honesty check: PMID 27856424 did not test SLAM family receptors."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        what_the_canine_arm_shows_and_does_not_identify,
+    )
+
+    canine = what_the_canine_arm_shows_and_does_not_identify()
+    assert canine["slamf7_identified_in_canine_cells"] is False
+    assert canine["opsonising_antibody_given"] is False
+    assert canine["phosphatidylserine_agent_given"] is False
+    assert "SLAM family receptors were not tested" in str(canine["does_not_show"])
+    assert "mouse and human" in str(canine["does_not_show"])
+    assert "epsilon > 0 in this lineage" in str(canine["shows"])
+
+
+def test_exactly_one_nerve_arm_term_remains_and_it_is_the_brake() -> None:
+    """Six of seven terms supplied; the open one is brake release, with no construct anywhere."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        decide_haematopoietic_activating_ligand,
+        nerve_arm_terms_after_this_report,
+        the_remaining_term_is_the_brake,
+    )
+
+    terms = nerve_arm_terms_after_this_report()
+    assert len(terms) == 7
+    unsupplied = [t for t in terms if not t.supplied]
+    assert len(unsupplied) == 1
+    assert "brake" in unsupplied[0].term
+    decision = decide_haematopoietic_activating_ligand()
+    assert decision["exactly_one_term_open"] is True
+    assert decision["terms_supplied"] == 6
+    brake = the_remaining_term_is_the_brake()
+    assert brake["delivered_antagonist_suffices"] is False
+    assert brake["effector_side_construct_exists"] is False
+    assert brake["delivered_antagonist_access"] == pytest.approx(0.002)
+
+
+def test_report_150_does_not_move_the_route_or_supply_epsilon() -> None:
+    """Invariant 7: a named mechanism is not a closure, and the claim's scope is the narrow one."""
+    from canine_onc.escape.l6_haematopoietic_activating_ligand import (
+        decide_haematopoietic_activating_ligand,
+        haematopoietic_activating_ligand_claim,
+        what_is_not_established,
+    )
+
+    decision = decide_haematopoietic_activating_ligand()
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    residue = what_is_not_established()
+    assert len(residue) >= 4
+    assert any("does not supply a value for epsilon" in r for r in residue)
+    assert any("not established" in r for r in residue)
+    claim = haematopoietic_activating_ligand_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert claim.load_bearing is True
+    assert "not about canine SLAMF7 expression" in claim.statement

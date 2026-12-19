@@ -4565,3 +4565,50 @@ report 148 corrected.
 being a threshold rather than a linear readout.
 
 **No route moves. L6 remains PARTIAL; the programme verdict stays NOT DURABLE.**
+
+## Report 150 — The activating ligand is lineage-restricted (CP-125)
+
+**Module:** `canine_onc.escape.l6_haematopoietic_activating_ligand` (21 exports).
+**Route:** L6 (lymphoma), in-compartment engulfment arm. **Moved:** no — still PARTIAL.
+
+**Finding (scope correction).** The premise blocking the arm,
+`l6_effector_reach.THE_DEFICIT_IS_A_SURFACE_SIGNAL`, is quoted from PMID 30602457 — orthotopic T387
+**glioma**, non-haematopoietic. PMID 28424516 (Chen et al., *Nature* 2017) reports the
+haematopoietic/non-haematopoietic efficiency difference under SIRPα-CD47 blockade and names its
+cause: **SLAMF7** (CRACC/CS1/CD319), constitutive, homotypic, on macrophage **and** target,
+signalling via integrin **Mac-1** and **ITAMs**, SAP-independent. The deficit is lineage-specific.
+
+**Verified, not asserted.** `slamf7_is_absent_from_the_platform()` word-boundary scans all **153**
+modules for four synonyms: **zero hits**. The platform had never named the receptor governing the
+route it was holding open.
+
+**Three consequences.**
+1. Recognition routes that are node-independent **and** in-situ: **1 → 2**
+   (`recognition_routes_after_slamf7()`, extending report 146's census 3 → 4). The new route is the
+   only one needing **no construct** — report 146's third horn needs a CAR-macrophage that does not
+   exist in dogs. Report 142's eIF2α shared-node refusal cannot reach a constitutive ligand.
+2. The 0.3304–1.0477/day resident bracket was measured on glioma — the *inefficient* lineage — so
+   its transfer into a lymphoma route runs toward **understatement**. Margin at the floor:
+   **3.3374×** the guarded bar at a lineage factor of 1.0, so the factor is a margin, not a
+   requirement. `sweep_lineage_factor()` → ROBUSTLY_CLOSED, 1.0, 2002 samples, **self-labelled
+   uninformative** (its worst corner already closes).
+3. Nerve-arm terms: **6 of 7 supplied, 1 open** — release of the SIRPα brake inside the compartment.
+   Terms 5 (target signal) and 6 (opsonin delivery, now moot) both resolve.
+
+**Claim:** TRANSFERRED, load-bearing, scope `population`, transfer direction named both ways
+(mouse/human haematopoietic → canine lymphoma at the level of *lineage assignment*; and glioma →
+lymphoma, the transfer this claim **withdraws**). The claim is deliberately narrow: it is about the
+**scope of a quoted deficit**, not about canine SLAMF7 expression, which is not established.
+
+**Not established / not supplied:** canine SLAMF7 (PMID 28424516 is mouse + human; no canine
+SLAMF7 literature exists); the lineage fold-change; Mac-1 on canine endoneurial macrophages; and
+**ε itself**. PMID 27856424's canine arm is consistent with a constitutive activating ligand and did
+not test SLAM family receptors.
+
+**Inventory / credit.** Sources of record for this module: PMID 28424516 (the lineage difference and
+SLAMF7), PMID 30602457 (the quoted deficit and its glioma reference — already owned by
+`l6_effector_reach`), PMID 27856424 (the canine arm — already owned by `cd47_phagocytic_arm`).
+No number is re-declared: `GUARDED_BAR_PER_DAY` is imported from `l6_intrathecal_arm`,
+`RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY` and `named_recognition_routes` from
+`l6_receptor_carrying_effector`, and `cns_access` is read through
+`l6_brake_not_signal.cd47_arm_cns_access()`.

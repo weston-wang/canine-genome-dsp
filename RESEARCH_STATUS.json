@@ -1034,6 +1034,24 @@
           "evidence that SIRPalpha clustering avidity makes effective affinity strongly density-dependent would invalidate the inversion while leaving the symmetry identity intact",
           "different phagocytic indices from SIRPalpha knockdown versus CD47 blockade at matched complex counts would falsify the shared-transfer-function assumption directly, on the assay PMID 27856424 already ran"
         ]
+      },
+      {
+        "id": "CP-125",
+        "capability": "L6 lymphoma, in-compartment engulfment arm: the prophagocytic-signal deficit that held the arm open is lineage-specific. It is quoted from PMID 30602457 (orthotopic T387 glioma, non-haematopoietic); PMID 28424516 reports that macrophages are much more efficient at phagocytosis of haematopoietic than non-haematopoietic tumour cells under SIRPalpha-CD47 blockade, strictly dependent on SLAM family receptors, requiring SLAMF7 on macrophages and tumour targets via integrin Mac-1 and ITAMs. SLAMF7 had zero mentions across all 153 package modules, verified mechanically. Nerve-arm terms 5 and 6 are supplied; 1 of 7 remains (brake release inside the compartment).",
+        "module": "canine_onc.escape.l6_haematopoietic_activating_ligand",
+        "report": "reports/150_the_activating_ligand_is_lineage_restricted.md",
+        "evidence_grade": "TRANSFERRED",
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "corrects_scope_of": "l6_effector_reach.THE_DEFICIT_IS_A_SURFACE_SIGNAL",
+        "continues": [
+          "CP-121",
+          "CP-123",
+          "CP-124"
+        ],
+        "does_not_supply": "epsilon has no value; canine SLAMF7 expression is not established (PMID 28424516 is mouse and human, and no canine SLAMF7 literature exists); the lineage fold-change is not quoted; Mac-1 on canine endoneurial macrophages is not established",
+        "falsified_by": "absence of SLAMF7 on canine B-cell lymphoma, or unaffected engulfment in PMID 27856424's assay with SLAMF7 blocked, or a haematopoietic phagocytic-index increment below the glioma-derived 0.3304/day floor"
       }
     ],
     "proposed": [
