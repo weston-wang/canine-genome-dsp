@@ -16488,3 +16488,150 @@ def test_report_128_refusal_sentence_cannot_be_read_as_closure() -> None:
     assert "still OPEN" in s
     assert "remains PARTIAL" in s
     assert "NOT DURABLE" in s
+
+
+# ---------------------------------------------------------------------------
+# Report 129: the double-count correction
+# ---------------------------------------------------------------------------
+
+
+def test_report_129_shell_coverage_is_the_volume_fraction() -> None:
+    """f_cov(x, R) = 1 - ((R-x)/R)^3, with the degenerate ends handled."""
+    assert escape.shell_coverage_fraction(0.0, 10.0) == 0.0
+    assert escape.shell_coverage_fraction(10.0, 10.0) == 1.0
+    assert escape.shell_coverage_fraction(20.0, 10.0) == 1.0
+    # half-depth into a sphere reaches 1 - 0.5^3 = 0.875
+    assert escape.shell_coverage_fraction(5.0, 10.0) == pytest.approx(0.875)
+    with pytest.raises(ValueError):
+        escape.shell_coverage_fraction(1.0, 0.0)
+
+
+def test_report_129_depth_inversion_round_trips() -> None:
+    for radius in (10.0, 25.0):
+        for f in (0.1, 0.3010, 0.9):
+            x = escape.depth_required_for_coverage(f, radius)
+            assert escape.shell_coverage_fraction(x, radius) == pytest.approx(f)
+    with pytest.raises(ValueError):
+        escape.depth_required_for_coverage(1.0, 10.0)
+    with pytest.raises(ValueError):
+        escape.depth_required_for_coverage(0.5, 0.0)
+
+
+def test_report_129_murray_ratio_is_derived_from_the_exponent() -> None:
+    assert escape.MURRAY_DIAMETER_RATIO == pytest.approx(2.0 ** (-1.0 / 3.0))
+    assert escape.MURRAY_DIAMETER_RATIO == pytest.approx(0.7937, abs=1e-4)
+    # calibre-scaled annulus loses less per generation than a constant gap
+    assert escape.murray_velocity_ratio_per_generation(2.0) == pytest.approx(0.7937, abs=1e-4)
+    assert escape.murray_velocity_ratio_per_generation(1.0) == pytest.approx(0.6300, abs=1e-4)
+    assert escape.murray_velocity_ratio_per_generation(
+        2.0
+    ) > escape.murray_velocity_ratio_per_generation(1.0)
+    with pytest.raises(ValueError):
+        escape.murray_velocity_ratio_per_generation(0.0)
+
+
+def test_report_129_psi_decays_geometrically_with_generations() -> None:
+    assert escape.psi_from_generations(0.0, 2.0) == pytest.approx(1.0)
+    assert escape.psi_from_generations(2.0, 2.0) == pytest.approx(0.7937**2, abs=1e-4)
+    assert escape.psi_from_generations(10.0, 2.0) < escape.psi_from_generations(5.0, 2.0)
+    with pytest.raises(ValueError):
+        escape.psi_from_generations(-1.0, 2.0)
+
+
+def test_report_129_the_correction_is_nine_fold_and_changes_no_measurement() -> None:
+    """The headline: an 8.9x threshold error from the platform's own arithmetic."""
+    c = escape.report_128_transport_leg_was_double_counted()
+    assert c["report_128_threshold_psi"] == pytest.approx(0.9656, abs=0.001)
+    assert c["corrected_threshold_psi"] == pytest.approx(0.1086, abs=0.001)
+    assert c["relief_fold"] == pytest.approx(8.9, abs=0.1)
+    assert c["relief_decades"] == pytest.approx(0.95, abs=0.01)
+    assert c["no_measurement_changed"] is True
+
+
+def test_report_129_defect_does_not_propagate_and_that_was_checked() -> None:
+    c = escape.report_128_transport_leg_was_double_counted()
+    assert "checked rather than assumed" in c["does_the_defect_propagate"]
+    assert "confined to the" in c["does_the_defect_propagate"]
+
+
+def test_report_129_generations_affordable_bracket() -> None:
+    d2 = escape.generations_affordable(2.0)
+    d1 = escape.generations_affordable(1.0)
+    assert d2 == pytest.approx(9.61, abs=0.05)
+    assert d1 == pytest.approx(4.80, abs=0.05)
+    assert d2 > d1  # a calibre-scaled annulus affords more branching
+
+
+def test_report_129_closure_grid_is_mixed_not_uniform() -> None:
+    g = escape.closure_grid()
+    assert g["n_cells"] == 60
+    assert g["the_grid_is_mixed"] is True
+    assert g["closes_everywhere"] is False
+    assert g["closes_nowhere"] is False
+    assert 0.0 < g["closing_fraction"] < 1.0
+
+
+def test_report_129_coverage_cell_validates() -> None:
+    ok = {
+        "generations": 4.0,
+        "tissue_radius_mm": 10.0,
+        "area_exponent": 2.0,
+        "penetration_mm": 4.0,
+        "coverage_fraction": 0.78,
+        "effective_rate_per_day": 0.25,
+    }
+    assert escape.CoverageCell(**ok).meets_bar is True
+    for field in ("generations", "tissue_radius_mm", "area_exponent"):
+        bad = dict(ok)
+        bad[field] = 0.0
+        with pytest.raises(ValueError):
+            escape.CoverageCell(**bad)
+
+
+def test_report_129_sweeps_are_parameter_sensitive_and_majority_closing() -> None:
+    """Correcting the double count moves both sweeps into the majority-closing regime."""
+    gen = escape.sweep_generation_count()
+    rad = escape.sweep_tissue_radius()
+    assert gen.verdict.name == "PARAMETER_SENSITIVE"
+    assert rad.verdict.name == "PARAMETER_SENSITIVE"
+    # report 128's uncorrected sweeps closed a minority; these close a majority
+    assert gen.closed_fraction > 0.5
+    assert rad.closed_fraction > 0.5
+    assert escape.sweep_penetrating_discount().closed_fraction < 0.5
+
+
+def test_report_129_asserts_no_canine_brain_radius() -> None:
+    """Invariant 1: a dimension that was not retrievable is swept, not invented."""
+    assert escape.RZECHORZEK_SCANS == 286
+    assert escape.RZECHORZEK_BODY_WEIGHT_RANGE_KG == (1.2, 97.0)
+    assert "asserts" in escape.NO_CANINE_BRAIN_RADIUS_IS_ASSERTED
+    assert "not retrievable" in escape.NO_CANINE_BRAIN_RADIUS_IS_ASSERTED
+    # the sweep's lower bound is the platform's own depth scale, not a guessed anatomy
+    from canine_onc.escape.l6_site_resolution import PARENCHYMAL_DEPTH_SCALE_MM
+
+    assert escape.TISSUE_RADIUS_SWEEP_MM[0] == PARENCHYMAL_DEPTH_SCALE_MM
+
+
+def test_report_129_decision_is_open_and_route_unchanged() -> None:
+    d = escape.decide_corrected_perivascular_arm()
+    assert d["route"] == "L6"
+    assert d["status"] == "OPEN"
+    assert d["grid_is_mixed"] is True
+    assert d["corrected_threshold_psi"] < d["superseded_threshold_psi"]
+    assert "geometric" in d["and_what_would_not"]
+
+
+def test_report_129_claim_is_derived_not_measured() -> None:
+    c = escape.corrected_claim()
+    assert c.provenance.grade is escape.Grade.DERIVED
+    assert c.load_bearing is False
+    assert c.is_open is False
+    assert "own arithmetic" in c.provenance.note
+    assert "none is asserted" in c.provenance.source
+
+
+def test_report_129_refusal_sentence_cannot_be_read_as_closure() -> None:
+    s = escape.the_corrected_model_does_not_close_l6()
+    assert "does not close" in s
+    assert "remains PARTIAL" in s
+    assert "NOT DURABLE" in s

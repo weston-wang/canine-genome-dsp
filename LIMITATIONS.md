@@ -3137,3 +3137,28 @@ still refuses it. The limits of that pricing:
   periarterial space is itself the CSF influx route in the dog (PMID 29021222) — but does not
   change the field. The peripheral-nerve sub-compartment report 127 found missing is still
   missing.
+
+## Report 129 — the double-count correction (L6, lymphoma)
+
+`canine_onc.escape.l6_perivascular_coverage_correction` corrects report 128's own arithmetic:
+that module imposed a binary reach gate at the full parenchymal depth scale AND multiplied by an
+independently swept coverage fraction, which counts penetration depth twice. Deriving coverage
+from depth as a shell volume fraction moves the binding threshold from `psi >= 0.9656` to
+`psi >= 0.1086` -- 8.9-fold, 0.95 decades -- with no measurement changed.
+
+- **The correction does not close the route.** Both sweeps move from minority-closing to
+  majority-closing (1499/2002 and 1196/2002) and stay PARAMETER_SENSITIVE; the closure grid is
+  20/60. L6 remains PARTIAL.
+- **Uniform cuff density per unit tissue volume is unverified in canine perivascular lymphoma.**
+  Deep-seeded disease would make the shell model over-credit the arm.
+- **Murray's law is extended from luminal blood flow to the perivascular annulus** on an
+  unmeasured area-scaling exponent. Both bounding cases (d**2 and d**1) are carried rather than
+  one being chosen, which is why a grid is reported instead of a single threshold.
+- **No canine brain radius is asserted.** PMID 31467332's dimensions were not retrievable as
+  text; the tissue radius is swept with its lower bound at the platform's own depth scale.
+- **Bifurcation is idealised as symmetric.**
+- **The kill threshold is unchanged** and still rests on an unmeasured effector-to-target ratio
+  inside a lymphomatous cuff; basement-membrane size selectivity for a 150 kDa IgG is still
+  folded into `psi`.
+- **The defect was checked for propagation and does not propagate**: the only reach-gate-times-
+  coverage conjunction in the package is report 128's own decider.

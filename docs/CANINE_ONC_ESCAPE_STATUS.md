@@ -3779,3 +3779,47 @@ is the CSF influx route in the dog (PMID 29021222).
 **Inventory.** No numbers ported from another branch. Sources retrieved this session: PMID
 36989300, 30836968, 30451853, 37264158, 36352225, 23651736, 24528486. PMID 29021222 and 27511313
 were already in the platform from report 127.
+
+## Report 129 — self-correction to report 128 (L6, lymphoma): threshold 8.9x too strict, route unchanged
+
+**Module:** `canine_onc.escape.l6_perivascular_coverage_correction` (25 exports)
+**Route effect:** none. L6 remains PARTIAL; lymphoma conjunction remains NOT DURABLE
+(9 CLOSED / 1 PARTIAL / 0 OPEN).
+
+Report 128 imposed a binary reach gate at the full parenchymal depth scale and then multiplied
+by an independently swept coverage fraction. Those are one quantity, not two: the perivascular
+target is distributed along a branching conduit, so penetration depth IS coverage. Report 128
+called the full-depth requirement "conservative by construction"; it was a double count.
+
+**Correction.** Coverage derived from depth as the shell volume fraction of a space-filling tree,
+`f_cov(x, R) = 1 - ((R-x)/R)**3`. At the unchanged kill threshold `f_cov >= 0.3010`, required
+penetration falls from 10.0 mm to **1.125 mm** and the binding threshold from `psi >= 0.9656` to
+**`psi >= 0.1086`** -- 8.9-fold, 0.95 decades, with no measurement changed.
+
+**psi resolved by continuity, not swept blindly.** Murray's law, symmetric bifurcation, exponent
+3 gives diameter ratio 0.7937, hence velocity x0.7937 per generation for a calibre-scaled PVS
+annulus (area ~ d**2) and x0.6300 for a constant gap (area ~ d**1). The arm affords **9.6** and
+**4.8** bifurcations respectively at the platform's depth scale.
+
+| sweep | verdict | closed |
+|---|---|---|
+| generation count (1-20) | PARAMETER_SENSITIVE | 1499/2002 |
+| tissue radius (10-40 mm) | PARAMETER_SENSITIVE | 1196/2002 |
+| closure grid (6 gen x 5 radii x 2 exponents) | mixed | 20/60 |
+
+Both sweeps moved from minority-closing (report 128: 410/2002, 348/2002) to majority-closing.
+Majority is not closure.
+
+**Defect propagation: checked, none.** Every escape module referencing a depth scale or
+penetration bracket was searched for a reach-gate-times-coverage conjunction. Only report 128's
+decider has it. `l6_spatial_coverage_ceiling` uses coverage but never conjoins it with a depth
+gate.
+
+**No canine brain radius asserted.** PMID 31467332 (286 canine MRI scans, body weight 1.2-97.0
+kg) measured brain dimensions but its numeric values were not retrievable as text; the radius is
+swept, lower bound anchored at the platform's own depth scale. Report 128 is not rewritten --
+its threshold stands in the record as what the double-counted model gave.
+
+**Inventory.** No numbers ported from another branch. One source retrieved this session (PMID
+31467332), cited only as the reason to sweep rather than state the radius. All other quantities
+are the platform's own.

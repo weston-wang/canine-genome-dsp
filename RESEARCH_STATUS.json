@@ -588,6 +588,19 @@
         "negative_result": true,
         "route_status_change": "none -- L6 remains PARTIAL, lymphoma conjunction remains NOT DURABLE",
         "falsified_by": "a measured penetrating-PVS velocity or flux for a 150 kDa agent below psi = 0.9656, or a measured effector-to-target ratio in a lymphomatous perivascular cuff below f_cov = 0.3010, either of which would make the arm robustly open; or a canine periarterial flow decorrelation time long compared with the therapy window, which would restore report 126's fixed-miss premise and re-impose its coverage ceiling"
+      },
+      {
+        "id": "CP-104",
+        "report": 129,
+        "module": "canine_onc.escape.l6_perivascular_coverage_correction",
+        "claim": "Report 128's transport leg double-counted penetration depth: it imposed a binary reach gate at the full parenchymal depth scale AND multiplied by an independently swept coverage fraction, when for a target distributed along a branching conduit penetration depth IS coverage. Deriving coverage from depth as the shell volume fraction of a space-filling tree, f_cov(x,R) = 1 - ((R-x)/R)**3, moves the required penetration from 10.0 mm to 1.125 mm and the binding threshold from psi >= 0.9656 to psi >= 0.1086 -- 8.9-fold, 0.95 decades -- with no measurement changed. Resolving psi by continuity and Murray's law rather than blind sweep gives velocity x0.7937 per generation for a calibre-scaled perivascular annulus and x0.6300 for a constant gap, affording 9.6 and 4.8 bifurcations. Both sweeps move from minority-closing to majority-closing (1499/2002 and 1196/2002) and remain PARAMETER_SENSITIVE; the closure grid is 20/60. The defect was audited for propagation and is confined to report 128's own decider.",
+        "method": "geometric derivation of coverage from penetration depth; Murray's law with both bounding perivascular-annulus area exponents; two single-parameter sweeps over the generation count and tissue radius; a 60-cell closure grid",
+        "evidence": "derived entirely from platform-owned quantities (report 128's measured murine pial PVS velocities, report 124's canine CSF residence and parenchymal depth scale, report 122's CD47/SIRPalpha arm rate, the guarded bar) plus Murray's law. PMID 31467332 (Rzechorzek et al., Sci Rep 9, 2019: 286 canine brain MRI scans, body weight 1.2-97.0 kg) is cited only as the reason the tissue radius is swept rather than stated; its numeric dimensions were not retrievable as text and none is asserted",
+        "grade": "DERIVED",
+        "load_bearing": false,
+        "negative_result": true,
+        "route_status_change": "none -- L6 remains PARTIAL, lymphoma conjunction remains NOT DURABLE",
+        "falsified_by": "a canine count of arterial generations from pial surface to perivascular lymphoma cuffs exceeding the affordable bracket, or a measured perivascular annulus area exponent at the constant-gap end, either of which would make the arm robustly open; or evidence that perivascular lymphoma seeds deep structures preferentially, which would invalidate the uniform-cuff-density premise of the shell model"
       }
     ],
     "proposed": [
