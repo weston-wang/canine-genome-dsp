@@ -4612,3 +4612,42 @@ No number is re-declared: `GUARDED_BAR_PER_DAY` is imported from `l6_intrathecal
 `RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY` and `named_recognition_routes` from
 `l6_receptor_carrying_effector`, and `cns_access` is read through
 `l6_brake_not_signal.cd47_arm_cns_access()`.
+
+## Report 151 — The brake can be carried in (CP-126)
+
+**Module:** `canine_onc.escape.l6_carried_blockade` (28 exports).
+**Route:** L6 (lymphoma), term 7 — brake release in-compartment. **Moved:** no — still PARTIAL.
+
+**Finding (inadmissible refusal).** `cd47_arm.cns_access = 0.002` is a concentration ratio for a
+caninised anti-CD20 mAb, multiplied linearly into a phagocytic rate. The platform's own
+`THE_LINEAR_REACH_MODEL_IS_WRONG_FOR_A_BLOCKADE_ARM` forbids exactly this for a blockade agent and
+states "the refusal must not come from there". Saturable conversion gives `θ = aR/(1+aR)`;
+`required_blocked_fraction()` = `GUARDED_BAR_PER_DAY / 0.3304` = **0.299637**, met at **R ≥ 213.9**
+(half occupancy at R = 500, 90% at R = 4500).
+
+**Second mechanism (carried blockade).** `f_carried = θ_plasma · m/(m+λ)`, `λ = 86400·k_off` — the
+exact Laplace transform of exponential residence times, verified in test against a 400,000-step
+midpoint integral. The monocyte loads at full plasma concentration in circulation and engrafts
+(PMID 32284604): the agent does not cross, the cell does. Checked against report 126's corollary —
+`is_this_arm_a_delivery_geometry: False`, `does_it_improve_the_delivery_coefficient: False`,
+`construct_required: None`.
+
+**Negative result, recorded.** `the_carried_route_is_the_minor_contributor()`: the carried route
+dominates only **8.35%** of closures, because λ (0.086–864/day) outruns m (0.01–1/day). What rescues
+the term is the saturable conversion of the existing coefficient, not the new mechanism.
+
+**Sweeps, all PARAMETER_SENSITIVE:** R 0.6234, k_off 0.3457, m 0.2193; joint MC 0.6536 of 20,000.
+The two carried-route sweeps are held at `CARRIED_ROUTE_PROBE_RATIO = 150`, below the 213.9 at which
+the local route closes unaided, so they can refuse — report 150's rule applied to this module's own
+sweeps (an earlier draft at R = 1e4 returned ROBUSTLY_CLOSED and measured nothing).
+
+**Claim:** DERIVED, load-bearing, scope `population`, **3 stipulated inputs** (linear
+rate-versus-blockade map; `max()` composite rather than independent combination; three swept
+brackets). Statement contains "does not close the route".
+
+**Inventory / credit.** No number re-declared: `GUARDED_BAR_PER_DAY` from `l6_intrathecal_arm`,
+`RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY` from `l6_receptor_carrying_effector`, `occupancy()` from
+`l6_effector_reach`, `cns_access` via `l6_brake_not_signal.cd47_arm_cns_access()`. A test asserts by
+AST that this module owns neither 0.3304 nor 0.299637. Governance after this report is unchanged:
+21 dependent-quantity findings, 13 duplicate owners, 7 prose-only, 1 unowned, 17 bounds with 1
+unenforced, guards True/True, sweeps 8.

@@ -3894,3 +3894,41 @@ Net effect: the nerve arm goes from two open terms to **one of seven** — relea
 inside the compartment, refused for a delivered antagonist by `cns_access = 0.002` and by report
 126's corollary, and unavailable on the effector side because no SIRPα-disrupted engrafting effector
 exists in any species. **L6 remains PARTIAL; the programme remains NOT DURABLE.**
+
+## Report 151 — The brake can be carried in (CP-126)
+
+L6's last term was refused on `cd47_arm.cns_access = 0.002`, a **concentration ratio** measured for a
+caninised anti-CD20 monoclonal, multiplied linearly into a rate.
+`l6_effector_reach.THE_LINEAR_REACH_MODEL_IS_WRONG_FOR_A_BLOCKADE_ARM` already rules that conversion
+inadmissible for a blockade agent and says "the refusal must not come from there"; it has come from
+there for eighteen reports, in a module that defines `occupancy()` and declines to use it. Converted
+saturably, `θ = aR/(1+aR)` with `R = C_plasma/K_D`, and the required 0.2996 blockade fraction is met
+at **R ≥ 213.9**.
+
+A second route is built and then **reported as the minor one**: a monocyte loads its own SIRPα at
+full plasma concentration and engrafts into the endoneurium (PMID 32284604), carrying the complex
+across, with pool-mean blockade `θ_plasma·m/(m+λ)` — exact for exponential residence times.
+
+Limits, all load-bearing:
+
+- **R, k_off and m are all swept, never measured.** No K_D for a canine SIRPα construct is in hand
+  (the same absence `l6_effector_reach` recorded) and no canine plasma Cmax for such an agent is in
+  hand, which is why the model is written in R and never in nanomolar. The monocyte replacement rate
+  for canine endoneurial macrophages is unmeasured; PMID 32284604 establishes that engraftment
+  happens, not how fast.
+- **The conservative corner refuses.** All three sweeps are PARAMETER_SENSITIVE (0.6234, 0.3457,
+  0.2193) and the joint Monte Carlo closes 0.6536 of 20,000 samples — labelled in-module as a measure
+  of the chosen brackets, not a probability the arm works.
+- **The rate-versus-blockade map is stipulated as linear.** ITAM/ITIM ultrasensitivity can only make
+  partial release more effective, so this is conservative — but a phagocytic threshold *above* the
+  achieved blockade would make it worthless rather than conservative, and no threshold is measured.
+- **The carried route is a negative result about this report's own hypothesis.** It dominates only
+  **8.35%** of closures: complex decay (λ = 0.086–864/day) outruns pool replacement (m = 0.01–1/day)
+  over most of the space. Recorded in `the_carried_route_is_the_minor_contributor()` rather than
+  dropped, per the standing requirement that negative results are first-class.
+- **Composite is `max(θ_local, f_carried)`**, so the better single route must meet the bar unaided.
+  The independent combination is computed and never used for a verdict.
+
+Net effect: **a false refusal is withdrawn; the route is not moved.** The term becomes a requirement
+on three finite engineerable quantities rather than a category refusal. L6 remains PARTIAL and the
+programme remains NOT DURABLE; `ClosureLedger` would refuse this as closure, correctly.

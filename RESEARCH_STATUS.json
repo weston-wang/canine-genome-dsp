@@ -1052,6 +1052,25 @@
         ],
         "does_not_supply": "epsilon has no value; canine SLAMF7 expression is not established (PMID 28424516 is mouse and human, and no canine SLAMF7 literature exists); the lineage fold-change is not quoted; Mac-1 on canine endoneurial macrophages is not established",
         "falsified_by": "absence of SLAMF7 on canine B-cell lymphoma, or unaffected engulfment in PMID 27856424's assay with SLAMF7 blocked, or a haematopoietic phagocytic-index increment below the glioma-derived 0.3304/day floor"
+      },
+      {
+        "id": "CP-126",
+        "capability": "L6 lymphoma, term 7 (brake release in-compartment): the refusal resting on cd47_arm.cns_access = 0.002 is inadmissible by the platform's own rule, which forbids a linear reach coefficient for a blockade agent. Converted saturably, theta = aR/(1+aR) and the required 0.299637 blockade fraction is met at R = C_plasma/K_D >= 213.9. A second route is modelled exactly -- a monocyte loads SIRPalpha at full plasma concentration and engrafts carrying the complex, pool-mean blockade theta_plasma*m/(m+lambda) -- and is reported as the MINOR contributor (8.35% of closures). A false refusal is withdrawn; the route is not moved.",
+        "module": "canine_onc.escape.l6_carried_blockade",
+        "report": "reports/151_the_brake_can_be_carried_in.md",
+        "evidence_grade": "DERIVED",
+        "route_moved": false,
+        "route_verdict": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "withdraws_refusal_from": "cd47_arm.cns_access applied linearly to a blockade arm",
+        "continues": [
+          "CP-123",
+          "CP-124",
+          "CP-125"
+        ],
+        "negative_result": "the carried-blockade route, this report's own hypothesis, dominates only 8.35% of closures: complex decay (0.086-864/day) outruns pool replacement (0.01-1/day). The saturable conversion of the existing coefficient is what rescues the term.",
+        "does_not_supply": "R, k_off and m are all swept and unmeasured; no canine SIRPalpha K_D or plasma Cmax is in hand; the linear rate-versus-blockade map is stipulated; the conservative corner refuses and all three sweeps are parameter-sensitive",
+        "falsified_by": "R below 214 with a slow off-rate and slow replacement; or a measured phagocytic threshold above the achieved blockade, which would make the linear map worthless rather than conservative"
       }
     ],
     "proposed": [

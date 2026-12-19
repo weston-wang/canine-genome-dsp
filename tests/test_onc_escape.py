@@ -19937,3 +19937,194 @@ def test_report_150_does_not_move_the_route_or_supply_epsilon() -> None:
     assert claim.provenance.transfer_direction
     assert claim.load_bearing is True
     assert "not about canine SLAMF7 expression" in claim.statement
+
+
+# ---------------------------------------------------------------------------
+# Report 151: the brake can be carried in
+# ---------------------------------------------------------------------------
+
+
+def test_report_151_the_required_blockade_fraction_is_not_redeclared() -> None:
+    """0.2996 is imported from its two owners, not restated as a literal."""
+    from canine_onc.escape.l6_carried_blockade import required_blocked_fraction
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+    from canine_onc.escape.l6_receptor_carrying_effector import (
+        RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY,
+    )
+
+    expected = GUARDED_BAR_PER_DAY / RESIDENT_PHAGOCYTIC_BRACKET_PER_DAY[0]
+    assert required_blocked_fraction() == pytest.approx(expected)
+    assert required_blocked_fraction() == pytest.approx(0.299637, abs=1e-6)
+    # The tracked defect is a second OWNER -- a module-level constant assignment carrying the
+    # same number -- not a mention in prose. Checked by AST, the way defect_class_audit checks it.
+    import ast
+
+    tree = ast.parse(
+        pathlib.Path("src/canine_onc/escape/l6_carried_blockade.py").read_text(encoding="utf-8")
+    )
+    owned: list[float] = []
+    for node in tree.body:
+        if (
+            isinstance(node, ast.AnnAssign | ast.Assign)
+            and isinstance(node.value, ast.Constant)
+            and isinstance(node.value.value, int | float)
+            and not isinstance(node.value.value, bool)
+        ):
+            owned.append(float(node.value.value))
+    assert not any(abs(v - 0.3304) < 1e-9 for v in owned)
+    assert not any(abs(v - expected) < 1e-9 for v in owned)
+
+
+def test_report_151_occupancy_is_saturable_not_linear() -> None:
+    """The whole point: 0.002 of plasma is not 0.2% of effect."""
+    from canine_onc.escape.l6_brake_not_signal import cd47_arm_cns_access
+    from canine_onc.escape.l6_carried_blockade import (
+        local_occupancy,
+        required_plasma_to_kd_ratio,
+    )
+
+    access = cd47_arm_cns_access()
+    # At R = 1 the linear and saturable readings agree; that is the only place they do.
+    assert local_occupancy(1.0) == pytest.approx(access / (1.0 + access), abs=1e-9)
+    # Half occupancy at R = 1/a = 500, not at R = 1.
+    assert required_plasma_to_kd_ratio(0.5) == pytest.approx(1.0 / access, abs=1e-6)
+    assert local_occupancy(500.0) == pytest.approx(0.5, abs=1e-9)
+    # Monotone and bounded.
+    assert local_occupancy(1e6) > local_occupancy(1e3) > local_occupancy(1.0)
+    assert local_occupancy(1e12) < 1.0
+
+
+def test_report_151_the_carried_fraction_is_the_exact_laplace_transform() -> None:
+    """f = theta_plasma * m/(m+lambda), checked against a direct numerical integral."""
+    from canine_onc.escape.l6_carried_blockade import (
+        SECONDS_PER_DAY,
+        carried_fraction,
+        plasma_loading,
+    )
+
+    ratio, koff, repl = 1.0e4, 1.0e-5, 0.3
+    decay = SECONDS_PER_DAY * koff
+    # Numerically integrate theta * exp(-lambda t) * m exp(-m t) dt over t, by the midpoint rule.
+    steps, horizon = 400000, 200.0
+    dt = horizon / steps
+    total = 0.0
+    for i in range(steps):
+        t = (i + 0.5) * dt
+        total += math.exp(-decay * t) * repl * math.exp(-repl * t) * dt
+    expected = plasma_loading(ratio) * total
+    assert carried_fraction(ratio, koff, repl) == pytest.approx(expected, rel=1e-6)
+    # And the closed form itself.
+    assert carried_fraction(ratio, koff, repl) == pytest.approx(
+        plasma_loading(ratio) * repl / (repl + decay), rel=1e-12
+    )
+
+
+def test_report_151_the_composite_is_conservative_not_additive() -> None:
+    """max(), never the independent combination, decides any verdict."""
+    from canine_onc.escape.l6_carried_blockade import blockade_state, composite_blocked_fraction
+
+    state = blockade_state(plasma_to_kd=1.0e3, dissociation_per_s=1.0e-5, replacement_per_day=0.5)
+    assert state.composite_fraction == max(state.local_fraction, state.carried_fraction)
+    assert state.composite_fraction <= state.independent_combination_fraction
+    assert composite_blocked_fraction(1.0e3, 1.0e-5, 0.5) == state.composite_fraction
+    # Loading always dominates local occupancy, because a < 1.
+    assert state.loading_fraction > state.local_fraction
+
+
+def test_report_151_the_half_life_conversion_is_right() -> None:
+    """ln2/(86400 k_off), in days; 1e-5/s is a 19.25 h complex."""
+    from canine_onc.escape.l6_carried_blockade import (
+        SECONDS_PER_DAY,
+        residence_half_life_days,
+    )
+
+    assert SECONDS_PER_DAY == 86400.0
+    assert residence_half_life_days(1.0e-5) * 24.0 == pytest.approx(19.25, abs=0.01)
+    assert residence_half_life_days(1.0e-2) < residence_half_life_days(1.0e-6)
+    with pytest.raises(ValueError):
+        residence_half_life_days(0.0)
+
+
+def test_report_151_every_sweep_could_have_refused() -> None:
+    """The rule report 150 stated, applied to this module: no sweep is held where it is moot."""
+    from canine_onc.escape.l6_carried_blockade import (
+        CARRIED_ROUTE_PROBE_RATIO,
+        required_blocked_fraction,
+        required_plasma_to_kd_ratio,
+        sweep_dissociation_rate,
+        sweep_monocyte_replacement_rate,
+        sweep_plasma_to_kd_ratio,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    for result in (
+        sweep_plasma_to_kd_ratio(n=200),
+        sweep_dissociation_rate(n=200),
+        sweep_monocyte_replacement_rate(n=200),
+    ):
+        assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+        assert 0.0 < result.closed_fraction < 1.0
+    # The probe ratio must sit BELOW where the local route closes unaided, or the two
+    # carried-route sweeps would be measuring nothing.
+    assert CARRIED_ROUTE_PROBE_RATIO < required_plasma_to_kd_ratio(required_blocked_fraction())
+
+
+def test_report_151_the_carried_route_is_recorded_as_the_minor_contributor() -> None:
+    """A negative result about this report's own hypothesis, reported as one."""
+    from canine_onc.escape.l6_carried_blockade import (
+        the_carried_route_is_the_minor_contributor,
+    )
+
+    negative = the_carried_route_is_the_minor_contributor()
+    assert negative["mechanistically_sound"] is True
+    assert negative["recorded_as_a_negative_result"] is True
+    assert negative["share_of_closures_where_it_dominates"] < 0.25
+    assert "saturable conversion" in str(negative["what_actually_rescues_the_term"])
+
+
+def test_report_151_this_is_not_a_delivery_arm() -> None:
+    """Report 126's corollary forbids closing L6 by delivery; this arm is checked against it."""
+    from canine_onc.escape.l6_carried_blockade import (
+        report_126_asked_for_a_process_without_a_boundary,
+    )
+
+    check = report_126_asked_for_a_process_without_a_boundary()
+    assert check["is_this_arm_a_delivery_geometry"] is False
+    assert check["does_it_improve_the_delivery_coefficient"] is False
+    assert check["construct_required"] is None
+    assert "saturably" in str(check["what_it_changes_instead"])
+
+
+def test_report_151_the_monte_carlo_labels_itself() -> None:
+    """A log-uniform fraction over chosen brackets is not a probability, and says so."""
+    from canine_onc.escape.l6_carried_blockade import carried_blockade_monte_carlo
+
+    mc = carried_blockade_monte_carlo(n=4000, seed=1)
+    assert 0.0 < float(mc["closed_fraction"]) < 1.0
+    assert mc["samples"] == 4000
+    assert "not a probability that the arm works" in str(mc["this_is_a_measure_of_the_brackets"])
+    # Deterministic for a given seed.
+    assert carried_blockade_monte_carlo(n=4000, seed=1) == mc
+
+
+def test_report_151_withdraws_a_refusal_without_moving_the_route() -> None:
+    """Invariant 7: removing a false negative is not a closure."""
+    from canine_onc.escape.l6_carried_blockade import (
+        decide_carried_blockade,
+        the_carried_blockade_claim,
+        what_breaks_the_blockade_model,
+    )
+
+    decision = decide_carried_blockade()
+    assert decision["the_linear_refusal_is_withdrawn"] is True
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["route_moved"] is False
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["conservative_corner_closes"] is False
+    assert decision["favourable_corner_closes"] is True
+    assert len(what_breaks_the_blockade_model()) == 6
+    claim = the_carried_blockade_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert "does not close the route" in claim.statement
