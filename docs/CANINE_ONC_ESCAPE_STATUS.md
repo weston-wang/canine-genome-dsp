@@ -3673,3 +3673,49 @@ invariant 6.
 the lethal-burden logs are `cd47_phagocytic_arm`'s. The bar is imported from `l6_intrathecal_arm`,
 never redefined — pinned by test. Sentinel `the_spatial_coverage_ceiling_does_not_close_l6()` pinned
 to its own module by test.
+
+## Report 127 — L6 against a named external taxonomy: enumeration gap + the named residue
+
+**Module:** `canine_onc.escape.l6_neuroanatomical_taxonomy` (29 exports). **Verdict: OPEN**, of a
+new kind — a named mechanism with **no number**, rather than an arm whose number is short. L6 stays
+PARTIAL; the programme stays **NOT DURABLE**.
+
+**The taxonomy** (invariant 7's requirement): PMID 27511313, Sisó et al., *Vet Pathol* 54(1), 2017 —
+37 dogs, necropsy, canine scheme **based on the human WHO classification**, 12 subtypes, **6**
+neuroanatomical infiltration patterns. No PMC record, so the abstract names **4 of 6**; the other two
+are counted and **not guessed**. Error direction: a larger residue, never smaller.
+
+**Finding 1 — the platform's partition was short.** Report 124's three sub-compartments omit
+**peripheral nerve involvement** (neurolymphomatosis), a frequent feature of PTCL — **16/37 dogs
+(43.2%)**. The blood-nerve barrier is a sanctuary on the same footing as the blood-brain barrier.
+**Recorded, not patched**: editing a load-bearing enumeration gets its own report.
+
+**Finding 2 — the discriminator is CSF-surface contact, not extravascularity.** All four named
+patterns are extravascular and non-focal, so those terms do not separate them:
+
+| pattern | subtype | CSF surface | served by |
+|---|---|---|---|
+| meningeal | DLBCL | yes | intraventricular, φ=1 (report 124) |
+| periventricular | DLBCL | yes | intraventricular, φ=1 (report 124) |
+| **perivascular** | **DLBCL** | **no** (behind the glia limitans) | **nothing priced** |
+| **peripheral nerve** | **PTCL** | **no** (blood-nerve barrier) | **not enumerated** |
+
+The **intravascular** pattern leaves the sanctuary entirely, now definitionally: canine cerebral IVL
+is *defined* by proliferation in vessel lumina "in the absence of a primary extravascular mass or
+leukemia" (PMID 30286705, 10 dogs) → **φ = 1 by location**. Report 124 raised this; the definition
+now carries it. CSF counts >64 cells/μL track the two *served* patterns — CSF cytology is not the
+assay for the residue.
+
+**Finding 3 — one candidate mechanism, canine, no rate.** PMID 29021222 (Dobson et al., *Clin Sci*
+131(22), 2017): convective glymphatic influx along **pial-glial arterial basement membranes**, dog,
+in vivo MRI/PET n=1 + EM n=1, authors' own framing "highly significant for the intrathecal drug
+delivery into the brain". It (a) **breaks report 124's √(2Dt) model for this compartment** — transport
+is convective; (b) is **coextensive with the target** — the influx route *is* the perivascular space,
+which is what report 126 meant by "a reach that is not a geometry"; and (c) **has no rate** — no flux,
+no depth in mm, no concentration at depth, no canine lymphoma clearance. Regional heterogeneity cuts
+against it (midbrain best-equipped; the DLBCL pattern is not midbrain-restricted), and **size
+selectivity for a therapeutic-sized agent is unestablished in any species**.
+
+**Inventory:** the three-sub-compartment partition and 10 mm depth scale are `l6_site_resolution`'s
+(report 124). The bar is imported from `l6_intrathecal_arm`, never redefined — pinned by test.
+Sentinel `the_perivascular_residue_does_not_close_l6()` pinned to its own module by test.

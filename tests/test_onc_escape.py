@@ -16199,3 +16199,121 @@ def test_report_126_reuses_the_bar_and_pins_its_sentinel() -> None:
         escape.the_spatial_coverage_ceiling_does_not_close_l6
         is M.the_spatial_coverage_ceiling_does_not_close_l6
     )
+
+
+# --- report 127: L6 against a named external taxonomy; the residue and the enumeration gap ---
+
+
+def test_the_taxonomy_is_external_named_and_honestly_incomplete() -> None:
+    t = escape.named_external_taxonomy()
+    assert t["is_external"] is True
+    assert "27511313" in t["source"]
+    assert "World Health Organization" in t["built_on"] or "WHO" in t["built_on"]
+    assert t["cohort_dogs"] == 37
+    assert t["patterns_identified"] == 6
+    # four named, two counted but not named -- and not guessed
+    assert t["patterns_named_here"] == 4
+    assert t["patterns_unnamed"] == 2
+    assert t["patterns_named_here"] + t["patterns_unnamed"] == t["patterns_identified"]
+    assert "not guessed" in t["why_incomplete"]
+    assert "LARGER" in t["direction_of_the_error"]
+
+
+def test_csf_surface_contact_is_what_discriminates_the_residue() -> None:
+    # all four named patterns are extravascular and non-focal, so those do not separate them
+    assert all(p.extravascular and not p.focal for p in escape.NAMED_PATTERNS)
+    served = [p for p in escape.NAMED_PATTERNS if p.csf_surface_accessible]
+    unserved = escape.unserved_patterns()
+    assert {p.name for p in served} == {"meningeal", "periventricular"}
+    assert {p.name for p in unserved} == {"perivascular", "peripheral nerve"}
+    assert all(not p.is_the_residue for p in served)
+    assert all(p.is_the_residue for p in unserved)
+
+
+def test_neuroanatomical_pattern_validates() -> None:
+    ok = {"name": "x", "associated_subtype": "y", "extravascular": True, "focal": False,
+          "csf_surface_accessible": False, "serving_arm_class": "z", "a_rate_exists": False}
+    assert escape.NeuroanatomicalPattern(**ok).is_the_residue is True
+    for bad in ({"name": " "}, {"associated_subtype": ""}, {"serving_arm_class": "  "}):
+        with pytest.raises(ValueError):
+            escape.NeuroanatomicalPattern(**{**ok, **bad})
+
+
+def test_the_platform_l6_partition_is_short_against_the_taxonomy() -> None:
+    gap = escape.enumeration_gap()
+    assert gap["n_platform"] == 3
+    assert gap["n_taxonomy_patterns"] == 6
+    assert gap["n_platform"] < gap["n_taxonomy_patterns"]
+    assert gap["missing_from_platform"] == ("peripheral nerve (neurolymphomatosis)",)
+    assert gap["missing_subtype_share_of_cohort"] == pytest.approx(16.0 / 37.0, rel=1e-9)
+    assert gap["the_barrier"] == "blood-nerve barrier"
+    # recorded, not silently patched
+    assert "recorded, not patched" in gap["action_taken"]
+    # and genuinely absent from the package
+    assert not any("nerve" in sc.name for sc in escape.L6_SUBCOMPARTMENTS)
+
+
+def test_the_residue_is_the_perivascular_compartment_of_the_index_subtype() -> None:
+    residue = escape.the_unserved_pattern()
+    assert residue.name == "perivascular"
+    assert residue.associated_subtype == "DLBCL"
+    assert residue.extravascular is True
+    assert residue.focal is False
+    assert residue.csf_surface_accessible is False
+    assert residue.a_rate_exists is False
+
+
+def test_the_intravascular_pattern_is_explicitly_not_a_sanctuary() -> None:
+    note = escape.THE_INTRAVASCULAR_PATTERN_IS_NOT_A_SANCTUARY
+    assert "absence of a primary extravascular mass" in note
+    assert "phi = 1 by location" in note
+    assert escape.IVL_COHORT_DOGS == 10
+
+
+def test_the_glymphatic_candidate_is_canine_convective_and_has_no_rate() -> None:
+    c = escape.glymphatic_candidate()
+    assert c["species"] == "dog"
+    assert "29021222" in c["source"]
+    assert c["transport_is_convective_not_diffusive"] is True
+    assert c["breaks_report_124_model_for_this_compartment"] is True
+    assert c["coextensive_with_the_target"] is True
+    # the decisive honesty: no rate, and the module says what is missing
+    assert c["a_rate_exists"] is False
+    assert "per-day kill" in c["what_is_missing"]
+    assert "size selectivity" in c["first_question_to_settle"].lower()
+    assert c["in_vivo_animals"] == 1 and c["post_mortem_animals"] == 1
+
+
+def test_perivascular_residue_is_open_with_a_mechanism_and_no_number() -> None:
+    d = escape.decide_perivascular_residue()
+    assert d["route"] == "L6"
+    assert d["status"] == "OPEN"
+    assert d["candidate_is_canine_and_measured_to_exist"] is True
+    assert d["candidate_has_a_rate"] is False
+    assert "needs a measurement" in d["this_open_is_a_different_kind"]
+    assert "2 of 6" in d["enumeration_caveat"] or "unnamed" in d["enumeration_caveat"]
+
+
+def test_taxonomy_claim_is_transferred_and_not_load_bearing() -> None:
+    claim = escape.taxonomy_claim()
+    assert claim.provenance.grade is escape.Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction is not None
+    for pmid in ("27511313", "30286705", "29021222"):
+        assert pmid in claim.provenance.source
+    assert claim.load_bearing is False
+    assert claim.is_open is False
+    assert "enumeration-gap" in claim.tags and "glymphatic" in claim.tags
+
+
+def test_report_127_sentinel_is_pinned_and_reports_both_findings() -> None:
+    from canine_onc.escape import l6_neuroanatomical_taxonomy as M
+
+    assert (
+        escape.the_perivascular_residue_does_not_close_l6
+        is M.the_perivascular_residue_does_not_close_l6
+    )
+    text = escape.the_perivascular_residue_does_not_close_l6()
+    assert "L6 stays PARTIAL" in text
+    assert "perivascular" in text
+    assert "peripheral nerve" in text
+    assert "missing measurement" in text

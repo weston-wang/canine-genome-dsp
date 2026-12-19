@@ -3059,3 +3059,39 @@ the distribution volume that is histologically complete necrosis rather than a s
 - **The structural claim is about spatially bounded arms, not about all arms.** It says a delivery
   arm cannot close L6. It does not say L6 is unclosable, and it is not evidence about any arm whose
   reach is not a geometry.
+
+## Report 127 — the L6 universe was short, and the residue has a name but no rate
+
+Asked against a named external taxonomy of canine nervous-system lymphoma (PMID 27511313: 37 dogs,
+WHO-based classification, 12 subtypes, 6 neuroanatomical patterns), L6 yields two findings — an
+enumeration gap in the platform's own partition, and the naming of the residue report 126 predicted.
+These limits bound both.
+
+- **The completeness claim covers four of six patterns.** PMID 27511313 has no PubMed Central
+  record, so only its abstract is retrievable. It states the count and names meningeal,
+  perivascular, periventricular and peripheral nerve. The other two are counted but not named, and
+  are **not guessed**. If either is also extravascular and non-CSF-facing, the residue is **larger**
+  than recorded, never smaller.
+- **The enumeration gap is recorded, not patched.** Report 124's three-sub-compartment partition
+  omits peripheral nerve involvement, which is a frequent feature of PTCL — 16 of 37 dogs (43.2%).
+  The blood-nerve barrier is a sanctuary on the same footing as the blood-brain barrier. Editing a
+  load-bearing enumeration belongs in its own report with its own canine evidence, so every L6
+  decision to date still rests on the three-compartment partition and should be read as scoped to it.
+- **The cohort is necropsy-selected** and 36/37 secondary, so it describes the anatomy of neural
+  involvement and not its incidence in living treated dogs. The pattern frequencies cannot be read
+  as prevalences.
+- **The candidate mechanism has no rate.** Convective glymphatic influx along pial-glial arterial
+  basement membranes is measured to exist in the dog (PMID 29021222), is convective rather than
+  diffusive, and is anatomically coextensive with the perivascular target. But the canine work
+  reports basement-membrane thickness and a qualitative increase in influx in **n = 1 animal in
+  vivo and n = 1 post mortem**, in normal dogs. There is no flux, no penetration depth, no
+  concentration at depth, and no canine lymphoma clearance experiment. Nothing converts into a
+  per-day kill, and L6 is not promoted.
+- **The glymphatic finding is regional heterogeneity**, which cuts against the arm: the midbrain is
+  best equipped because its pial-glial basement membrane is thickest, so other regions are worse,
+  and the perivascular DLBCL pattern is not midbrain-restricted.
+- **Size selectivity is unestablished in any species.** Perivascular basement-membrane influx is
+  characterised for solutes and tracers. Whether a 150 kDa antibody, a liposome or a cell traverses
+  the same path is the first question that would have to be settled, and nothing here answers it.
+- **L6 is a minority route**: 4% of canine non-Hodgkin lymphomas primary, 5–12% secondary. That
+  bears on its weight in the conjunction, not on whether it is closed.
