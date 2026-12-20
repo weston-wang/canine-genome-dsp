@@ -2215,6 +2215,41 @@
         "status_unchanged": "L6 PARTIAL; programme NOT DURABLE",
         "limitations": "Does not close L6. No canine measurement of an ultrasound-induced marked fraction exists in any compartment, so the fraction is swept, not assigned; the pessimistic corner is unreachable at any fraction and binds under report 120's rule. Fluence feasibility UNDETERMINED -- no figure exists for a mechanical, non-sensitised modality and none is invented. Surface PS is reversible, so the duty cycle is a real unmeasured discount. The SIRPalpha brake release is not credited (no vehicle, no rate). All evidence is human or murine; canine orthology of the TMEM16F route is not demonstrated. Bound enforcement improved 1 unenforced -> 0; defect census re-pinned 21 -> 22 findings, prose-only 7 -> 8, from this module's own docstring. A first draft of this module cited an INVENTED PMID (39116422, actually an unrelated hepatocellular-carcinoma paper) for the eIF2alpha node; it was caught by checking a citation that had not been retrieved, and MarkingNode now separates retrieved evidence_pmids from platform_source and validates PMIDs as numeric. The correct citations (PMID 25749194, 32938586) were already carried by l6_marking_independence, so this was a reuse failure as much as a fabrication; the node now cites them. Their evidence is for CALRETICULIN exposure, not phosphatidylserine, so the inference that PS routes escape the node rests on the absence of such a requirement rather than on a direct test under eIF2alpha blockade. Recorded because nothing in the suite would have caught the fabrication.",
         "process_failure_recorded": "fabricated citation introduced and removed within report 188"
+      },
+      {
+        "id": "CP-163",
+        "title": "Report 188's refusal of the mechanoptotic marking arm was an arithmetic artefact; corrected, the obstruction is a named duty-cycle threshold",
+        "module": "canine_onc.escape.l6_marking_window_correction",
+        "report": "reports/189_the_refusal_was_my_own_arithmetic.md",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-162"
+        ],
+        "route": "L6",
+        "disease": "lymphoma",
+        "subcompartment": "peripheral nerve (neurolymphomatosis)",
+        "errors_corrected": [
+          "an engagement factor multiplied onto a requirement whose denominator (1 - exp(-r*dt)) already is the effector's clearance fraction",
+          "a duty cycle applied as a multiplier on the marked fraction instead of inside the clearance exponent as r*d*dt"
+        ],
+        "withdrawn_verdict": "ROBUSTLY_OPEN at the binding corner",
+        "named_thresholds": {
+          "minimum_feasible_duty_cycle_at_the_binding_floor_rate": 0.3075,
+          "required_scrambled_fraction_at_the_floor_rate": 0.8558,
+          "best_interval_days_at_the_floor_rate": 8.4,
+          "minimum_feasible_duty_cycle_at_the_ceiling_rate": 0.097,
+          "required_scrambled_fraction_at_the_ceiling_rate": 0.7093,
+          "best_interval_days_at_the_ceiling_rate": 3.2
+        },
+        "monte_carlo": "four corners, 2002 log-uniform samples each, all PARAMETER_SENSITIVE (0.0355 / 0.0090 / 0.0794 / 0.0544); unanimity_anywhere False",
+        "consistency_check": "reproduces l6_marking_independence's 9.6-day interval optimum at the floor rate; a check on the correction, not a finding",
+        "falsification": "a duty cycle below 0.31 at the binding rate refutes the arm outright, whatever the scrambled fraction",
+        "canine_evidence_for_this_arm": 0,
+        "fluence_feasibility": "UNDETERMINED",
+        "route_moved": false,
+        "route_status": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "process_failure_recorded": "report 150's defect committed in the refusing direction: an unsourced duty floor of 0.05 made a bracket that could not have admitted. No detector in reports 119-187 would have caught either error; both were found by re-reading the module."
       }
     ],
     "proposed": [

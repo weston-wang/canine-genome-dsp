@@ -6088,3 +6088,44 @@ SIRPalpha brake release is not credited; fluence feasibility is UNDETERMINED.
 **Defect fixed:** `NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2` is now enforced as a refusal
 condition -- bound enforcement unenforced **1 -> 0**. **Defect recorded:** census
 21 -> 22, prose-only 7 -> 8, this module's own docstring value.
+
+### Report 189 — the refusal was my own arithmetic (`l6_marking_window_correction`)
+
+**Report 188's `ROBUSTLY_OPEN` verdict is withdrawn.** Two errors in its pricing:
+
+1. `effective_marked_fraction = scrambled x duty x engagement` multiplied an engagement
+   factor onto `0.8611`, but `l6_axis_exhaustion`'s operator
+   `needed(r) = (1 - cap*exp(-g*dt)) / (1 - exp(-r*dt))` has the effector's clearance
+   fraction as its denominator -- engagement is already inside. `0.5792` is the `r -> inf`
+   limit, so discounting *it* by engagement is incoherent.
+2. The duty cycle belongs inside the clearance exponent, `(1 - exp(-r*d*dt))`: reversible
+   surface PS shortens the window the effector can act in. Growth runs the whole interval;
+   clearance only `d*dt`.
+
+The corrected operator makes the obstruction a **named threshold**:
+
+| Corner | feasible above duty | required scrambled fraction | best interval |
+|---|---|---|---|
+| floor rate 0.3304/day (**binding**) | **0.3075** | **0.8558** | 8.4 d |
+| ceiling rate 1.0477/day | 0.0970 | 0.7093 | 3.2 d |
+
+All four Monte Carlo corners PARAMETER_SENSITIVE (0.0355 / 0.0090 / 0.0794 / 0.0544),
+`unanimity_anywhere: False`. **A duty cycle below 0.31 refutes the arm outright at the
+binding rate** -- a falsification test report 188's pricing had destroyed by making the arm
+unreachable at every fraction.
+
+The 9.6-day interval optimum reproduces `l6_marking_independence`'s already-reported value:
+a check on the correction, not a finding.
+
+**It does not close L6.** `route_moved: False`, `route_status: PARTIAL`,
+`programme_verdict: NOT DURABLE`. Fluence feasibility UNDETERMINED; canine evidence 0.
+Report 188's mechanistic finding (three nodes, two eIF2alpha-independent, one
+field-delivered) survives untouched, and report 142's `usable_mechanisms = ()` stays
+withdrawn as a mechanistic claim.
+
+**Detector drift recorded, not dodged:** census 22 -> 23 and prose-only 8 -> 9 (this module's
+docstring quotes 0.5792 while explaining why discounting it by engagement is incoherent --
+quoting a value to correct its use is still quoting it); saturation scan 7 -> 8 with a matching
+hand triage of `minimum_feasible_duty_cycle` as an **INTENTIONAL CLAMP** (a 1/2000 duty grid,
+binding two orders of magnitude above the resident bracket); typed constants 243 -> 244
+(`INTERVAL_SEARCH_DAYS`). No detector was retuned to make a count match.

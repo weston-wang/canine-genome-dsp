@@ -14777,6 +14777,10 @@ def test_report_119_finding_counts_are_pinned() -> None:
     irreducible requirement it reads live from ``the_irreducible_requirement()``. That is the same
     blind spot, for the same reason -- a value a function produces, quoted in prose -- and the
     docstring is left alone rather than reworded to dodge the detector.
+
+    Raised to 9 at report 189: ``l6_marking_window_correction``'s docstring quotes the same 0.5792
+    while explaining why discounting it by engagement is incoherent. Quoting a value in order to
+    correct its use is still quoting it, and the detector is right to count it.
     """
     from canine_onc.escape.defect_class_audit import (
         duplicate_ownership,
@@ -14787,7 +14791,7 @@ def test_report_119_finding_counts_are_pinned() -> None:
     assert len(unowned_rate_literals()) == 1
     assert len(duplicate_ownership()) == 13
     prose = prose_only_values()
-    assert len(prose) == 8
+    assert len(prose) == 9
     # Pin which values are involved, so a different value appearing still trips this test.
     assert {round(f.value, 4) for f in prose} == {0.4598, 0.717, 0.333, 0.5386, 0.5792}
     moved_it = {(f.module, round(f.value, 4)) for f in prose} - {
@@ -14797,6 +14801,7 @@ def test_report_119_finding_counts_are_pinned() -> None:
         ("orthogonal_arm_closure.py", 0.333),
     }
     assert moved_it == {
+        ("l6_marking_window_correction.py", 0.5792),
         ("l6_cycle_conjunction.py", 0.5792),
         ("l6_marking_identifiability.py", 0.5386),
         ("l6_marking_identifiability.py", 0.5792),
@@ -19195,7 +19200,7 @@ def test_report_145_every_flagged_function_is_triaged() -> None:
         "a flagged function with no triage is an unexamined finding, and a triage entry with no "
         "flag is a stale claim about code that no longer saturates"
     )
-    assert len(flagged) == 7
+    assert len(flagged) == 8
 
 
 def test_report_145_exactly_one_flag_is_a_defect() -> None:
@@ -19206,7 +19211,9 @@ def test_report_145_exactly_one_flag_is_a_defect() -> None:
     assert defects[0].name == "implied_marked_fraction"
     verdicts = [entry.verdict for entry in triage]
     assert verdicts.count("LEGITIMATE") == 4
-    assert verdicts.count("INTENTIONAL CLAMP") == 1
+    # Raised to 2 at report 189: ``minimum_feasible_duty_cycle`` searches a 1/2000 duty grid and
+    # returns that step once any duty suffices, which is grid resolution and not a censoring.
+    assert verdicts.count("INTENTIONAL CLAMP") == 2
     assert verdicts.count("LATENT RISK") == 1
     for entry in triage:
         assert entry.because, "a triage verdict without a reason is an assertion, not a finding"
@@ -23058,7 +23065,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 239 report 176's FOLD band; 243 since report 188 declared
     # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed. The substantive
     # invariant is below -- constant resolution must surface no finding the base scan missed.
-    assert result["constants_with_an_inferable_kind"] == 243
+    assert result["constants_with_an_inferable_kind"] == 244
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -24634,3 +24641,73 @@ def test_mechanoptotic_arm_enforces_the_nerve_sheath_fluence_bound() -> None:
     assert claim.provenance.grade is Grade.TRANSFERRED
     assert claim.provenance.transfer_direction
     assert claim.load_bearing is True
+
+
+def test_report_189_withdraws_report_188s_double_counted_verdict() -> None:
+    """Report 189: engagement was charged twice and the duty cycle sat in the wrong place."""
+    correction = escape.report_188_double_counted_the_effector()
+    assert "already contains it" in correction["error_1"]
+    assert "multiplier" in correction["error_2"]
+    assert correction["report_188_verdict_withdrawn"] == "ROBUSTLY_OPEN at the binding corner"
+    # The mechanistic finding is explicitly preserved, not swept away with the arithmetic.
+    assert "usable_mechanisms = () stays withdrawn" in correction["what_survives_from_report_188"]
+    decided = escape.decide_marking_window_correction()
+    assert decided["errors_corrected"] == 2
+    assert decided["structurally_refused"] is False
+    assert decided["route_moved"] is False
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["programme_verdict"] == "NOT DURABLE"
+    assert decided["status"] == "OPEN"
+    assert decided["fluence_feasibility"] == "UNDETERMINED"
+
+
+def test_report_189_duty_cycle_enters_the_clearance_window() -> None:
+    """Report 189: growth runs over the whole interval, clearance only over the marked part."""
+    required = escape.required_scrambled_fraction
+    # Raising the duty cycle at a fixed interval can only lower the requirement.
+    ladder = [required(0.5, duty, 8.0) for duty in (0.2, 0.4, 0.6, 0.8, 1.0)]
+    assert ladder == sorted(ladder, reverse=True)
+    # A multiplicative duty factor would instead scale the achievable fraction; this does not.
+    assert required(0.5, 1.0, 8.0) < required(0.5, 0.5, 8.0)
+    for bad in ((0.0, 0.5, 8.0), (0.5, 0.0, 8.0), (0.5, 1.5, 8.0), (0.5, 0.5, 0.0)):
+        with pytest.raises(ValueError):
+            required(*bad)
+    with pytest.raises(ValueError):
+        required(0.5, 0.5, 8.0, growth_per_day=-1.0)
+
+
+def test_report_189_names_a_feasibility_threshold_on_the_duty_cycle() -> None:
+    """Report 189: below the threshold the arm is refuted whatever the marking achieves."""
+    decided = escape.decide_marking_window_correction()
+    floor_threshold = decided["minimum_feasible_duty_cycle_at_the_floor_rate"]
+    ceiling_threshold = decided["minimum_feasible_duty_cycle_at_the_ceiling_rate"]
+    assert 0.0 < ceiling_threshold < floor_threshold < 1.0
+    assert decided["the_obstruction_is_now_a_named_threshold"] is True
+    # Report 120's least-accessible rule: the floor rate binds, so its threshold is the one.
+    from canine_onc.escape.l6_marking_window_correction import _resident_rate_bracket
+
+    floor_rate, ceiling_rate = _resident_rate_bracket()
+    assert escape.best_interval(floor_rate, floor_threshold).is_feasible is True
+    assert escape.best_interval(floor_rate, floor_threshold / 2).is_feasible is False
+    assert escape.best_interval(ceiling_rate, 1.0).required_scrambled_fraction < (
+        escape.best_interval(floor_rate, 1.0).required_scrambled_fraction
+    )
+
+
+def test_report_189_corrected_corners_are_sensitive_not_refused_and_close_nothing() -> None:
+    """Report 189: PARAMETER_SENSITIVE everywhere, unanimous nowhere. L6 does not move."""
+    monte = escape.monte_carlo_the_corrected_corner()
+    corners = {k: v for k, v in monte.items() if isinstance(v, dict) and "closed_fraction" in v}
+    assert len(corners) == 4
+    for corner in corners.values():
+        assert corner["verdict"] == "PARAMETER_SENSITIVE"
+        assert 0.0 < corner["closed_fraction"] < 1.0
+    assert monte["unanimity_anywhere"] is False
+    with pytest.raises(ValueError):
+        escape.WindowRequirement(0.5, 0.5, 8.0, 1.5, True)
+    with pytest.raises(ValueError):
+        escape.WindowRequirement(0.5, 0.5, 8.0, 0.5, False)
+    claim = escape.marking_window_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is True
+    assert len(escape.what_the_window_correction_does_not_establish()) == 7

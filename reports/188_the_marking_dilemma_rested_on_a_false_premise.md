@@ -1,5 +1,11 @@
 # Report 188 — The marking dilemma rested on a false premise
 
+> **Corrected by report 189.** The `ROBUSTLY_OPEN` verdict below is **withdrawn**:
+> it was produced by charging the effector's engagement twice (the requirement
+> already contains it) and by applying the duty cycle as a multiplier on the marked
+> fraction instead of inside the clearance window. The **mechanistic** finding — three
+> distinct marking nodes, two independent of eIF2α, one field-delivered — is untouched.
+
 **Status:** computationally_predicted. **Route moved:** no. **Corrects:** report 142's
 mechanistic premise. **L6 remains PARTIAL; the programme remains NOT DURABLE.**
 

@@ -5069,3 +5069,34 @@ Corrects report 166's placeholder. Limits:
   for surface phosphatidylserine. The inference that PS routes escape the node rests on the
   absence of such a requirement in those sources, which is weaker than a demonstration that
   PS exposure proceeds under eIF2alpha blockade. No source retrieved tests that directly.
+
+## Report 189 — the marking window correction (`l6_marking_window_correction`)
+
+- **Report 188's `ROBUSTLY_OPEN` verdict is withdrawn as an arithmetic artefact of mine.**
+  Two errors: an engagement factor multiplied onto a requirement whose denominator
+  `(1 - exp(-r*dt))` already *is* the effector's clearance fraction, and a duty cycle
+  applied as a multiplier on the marked fraction when reversible surface
+  phosphatidylserine shortens the clearance *window* (`r*d*dt`) rather than scaling how
+  many cells are marked. Compounded by a duty floor of 0.05 I stipulated with no source --
+  **report 150's defect in the refusing direction**, committed eleven reports after I
+  recorded the rule.
+- Nothing in the test suite, and none of the detectors built in reports 119-187, would
+  have caught either error. Both were found by re-reading my own module.
+- **The route does not move.** `route_moved: False`, `route_status: PARTIAL`,
+  `programme_verdict: NOT DURABLE`. Not refused is weaker than closed.
+- Both operative numbers remain unmeasured in **any** species for this compartment: the
+  duty cycle of reversible surface PS after a field pulse, and the scrambled fraction in a
+  **treated population** rather than a sorted subline. Both are swept; all four corners are
+  PARAMETER_SENSITIVE and none is unanimous.
+- `canine_evidence_for_this_arm: 0`.
+- **Fluence feasibility is UNDETERMINED.** Sustaining a duty cycle above 0.31 implies a
+  cumulative exposure, and no fluence figure exists for a mechanical, non-sensitised
+  modality. The 100 mJ/cm2 nerve-sheath ceiling is enforced as a refusal condition but no
+  fluence is assigned to this arm, and none is invented.
+- The resident rate bracket (0.3304-1.0477/day) is **transferred**, not canine-measured in
+  nerve; it sets both named thresholds, so both inherit that transfer.
+- The 9.6-day interval optimum reproduced here is a **consistency check** against
+  `l6_marking_independence`, not an independent finding, and is not counted as one.
+- Detector census moved and is re-pinned rather than suppressed: findings 22 -> 23,
+  prose-only 8 -> 9, saturation 7 -> 8 (triaged by hand as an INTENTIONAL CLAMP: a 1/2000
+  duty grid that binds only far above the resident bracket), typed constants 243 -> 244.

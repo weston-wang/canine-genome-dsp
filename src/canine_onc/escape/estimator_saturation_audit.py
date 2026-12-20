@@ -284,6 +284,16 @@ def triage_table() -> tuple[Triage, ...]:
             because="a coverage fraction caps at one, which is a bound and not a censoring",
         ),
         Triage(
+            name="minimum_feasible_duty_cycle",
+            verdict="INTENTIONAL CLAMP",
+            because=(
+                "report 189: a search over a duty grid of 1/2000 steps, so above about 20/day "
+                "the smallest step already suffices and the function returns that step; the "
+                "clamp binds two orders of magnitude above the resident bracket of "
+                "0.3304-1.0477/day, where it answers 0.3075 and 0.097"
+            ),
+        ),
+        Triage(
             name="implied_rate_from_apoptotic_index",
             verdict="INTENTIONAL CLAMP",
             because=(
