@@ -1,5 +1,14 @@
 # Report 215 — The premise report 210 refuted was the tumour's; the immune cells are measured
 
+> **EXTENDED by report 216.** This report asked for a canine, quantitative, graded
+> barrier-opening intervention with a readout of what crosses. Three canine tracer studies
+> supply one (PMID 8235811, PMID 12168661, PMID 14656677) and all three run against the route:
+> intravenous protein tracer DID NOT APPEAR in canine endoneurium at baseline while subarachnoid
+> tracer crossed, the perineurium stayed intact to tracer at four times the leakage threshold, and
+> the only demonstrated opening is graded nerve-root compression whose readout at one to three
+> weeks is Wallerian degeneration. This report's conditional broadens from autoimmune
+> inflammation to barrier breach of any cause, and its direction -- HARDER -- is unchanged.
+
 **Status:** computationally_predicted (conditional existence in the target species);
 **negative result** (the condition is unmet in the actual disease, no magnitude anywhere).
 **L6 stays PARTIAL. `binding_stratum_served` stays UNMET. The programme stays NOT DURABLE.**

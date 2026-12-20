@@ -2983,6 +2983,35 @@
           "Whether a CD19/CD20-directed engineered construct traffics into inflamed canine nerve at all -- the shortened cell-class transfer is declined, not resolved"
         ],
         "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. A narrowed reason for an unmet conjunct is not a met conjunct (invariant 7); program_closure_summary() remains the only statement of the verdict."
+      },
+      {
+        "id": "CP-190",
+        "capability": "The systemic route into L6's binding stratum is canine-measured at nil rather than merely unmeasured; the canine blood-nerve barrier is two seals in series with only the first opened by the strongest insult tested; and the only canine-measured opening intervention is a nerve lesion",
+        "report": "reports/216_the_systemic_route_into_the_binding_stratum_is_measured_and_the_only_opening_is_a_lesion.md",
+        "module": "canine_onc.escape.l6_tracer_route_asymmetry",
+        "claim_level": "computationally_predicted",
+        "grade": "TRANSFERRED",
+        "what_was_shown": [
+          "PMID 8235811 (dog spinal nerve root): protein tracers injected into the subarachnoid space crossed the root sheath into the endoneurial space; tracers injected INTRAVENOUSLY did not appear there. Both directions in one canine experiment",
+          "binding_subcompartment().reached_systemically was already False, on absence of evidence plus report 208's predicate-versus-field contradiction. It now rests on a canine measurement. THE BOOLEAN IS UNCHANGED; its grounds are not",
+          "The measurement is at the nerve root, which PMID 12168661 records as lacking a blood-nerve barrier and as more permeable than other nerve tissue. The step to the sealed distal endoneurium is a compartment-class transfer (report 209's class) made deliberately because it runs A FORTIORI and adverse",
+          "PMID 12168661 (dog L7 DRG, one hour, four clip strengths): endoneurial tracer leakage markedly increased from 15 gram-force through interendothelial gap junctions and fenestrae -- AND THE THICK PERINEURIUM HELD, tracer not entering the epineurium even at 60 gram-force, four times the leakage threshold. That bounds the INTERSTITIAL route inward from the freely permeable epineurium, which a systemic small molecule or antibody takes",
+          "A CORRECTION RECORDED IN THE MODULE, THE REPORT AND A TEST PIN: this module's first draft read the two seals as IN SERIES for a circulating cellular effector. PMID 32142802 (Ubogu, Exp Neurol 328:113272, 2020) refutes that -- leukocyte influx and efflux are governed by the tight-junction-forming endoneurial microvessels, the innermost perineurial layers govern interstitial flux from the FREELY PERMEABLE epineurium, and 'strictly speaking, endoneurial microvascular endothelium should be considered the blood-nerve barrier due to direct communication with circulating blood'. The vasa nervorum pierce the perineurium, so a blood-borne cell meets one seal. The series claim is WITHDRAWN and kept as limit 6. It cuts both ways: the same anatomy strengthens the baseline finding, because that one seal is the endothelium PMID 8235811 measured impermeable to intravenous protein tracer. PMID 32142802 is human and a review, cited for ANATOMY and not for a rate",
+          "PMID 14656677 (dog L7 nerve root, 7.5 gram-force for one and three weeks): barrier breakdown, oedema beyond the compressed segment, active Wallerian degeneration, macrophage and mast cell infiltration. The only canine-measured opening intervention is a LESION, and its readout over report 207's 3-to-109-day effector window is nerve degeneration",
+          "The barrier is measured ASYMMETRIC, so report 208's finding that _decide_l6 prices a systemic penetration sweep for a peripheral-nerve stratum now has a canine measurement behind it: the predicate faces the direction the data refuse",
+          "The CSF direction is NOT credited: the subarachnoid result is at the CSF-facing proximal root, and l6_site_resolution itself states that crediting that part is the averaging report 129 was retracted for. Reports 107 and 126 independently bar an intrathecal and a delivery arm from this route's other two conjuncts",
+          "sweep_systemic_baseline_engagement() is ROBUSTLY_OPEN at closed_fraction 0.0 over 2002 log-uniform samples (1e-6 to 1e-1), with two stipulations declared. It tests the BASELINE only: no fold-change for barrier opening is measured in any series ('markedly increased' is the published word) and none is invented",
+          "PMID 14656677's breach is NON-AUTOIMMUNE, so report 215's conditional broadens from autoimmune inflammation to barrier breach of any cause -- generality, not magnitude. Net direction HARDER",
+          "A CORRECTION: the first draft of the sweep's docstring called its ROBUSTLY_OPEN result the only robust refusal among this route's sweeps. A scan of L6's zero-argument sweeps refutes that (52 PARAMETER_SENSITIVE, 19 ROBUSTLY_CLOSED, 8 ROBUSTLY_OPEN). The claim is withdrawn in the docstring"
+        ],
+        "left_unowned": [
+          "The detection limit behind 'did not appear': none of the three papers states one, so the baseline is bounded, not zero",
+          "Any fold-change for barrier opening, in any species, for any intervention",
+          "cns_access per stratum AND per direction -- report 210's repair, which this report shows needs a direction as well as a stratum",
+          "The two requirement figures the conjunct carries in different units: report 210's 0.702128 engagement fraction and report 203's 1.33%-17.60% per-cycle reach floor",
+          "The inward interstitial direction across the perineurium: no experiment here tests it, for either a solute or a cell. A gap, not a result"
+        ],
+        "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. An unmet conjunct whose grounds move from silence to an adverse measurement is still an unmet conjunct (invariant 7); program_closure_summary() remains the only statement of the verdict."
       }
     ],
     "proposed": [

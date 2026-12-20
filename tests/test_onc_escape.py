@@ -28923,3 +28923,179 @@ def test_report_215_the_conjunct_does_not_move_and_l6_stays_partial():
     assert claim.provenance.transferred_value is None
     assert not claim.provenance.transferred_from
     assert "ADVERSE" in claim.provenance.transfer_direction
+
+
+def test_report_216_the_canine_tracer_series_are_recorded_as_reported():
+    from canine_onc.escape.l6_tracer_route_asymmetry import (
+        CANINE_COMPRESSION_THRESHOLDS_GF,
+        canine_tracer_evidence,
+    )
+
+    evidence = canine_tracer_evidence()
+    assert tuple(e.pmid for e in evidence) == ("8235811", "12168661", "14656677")
+    assert CANINE_COMPRESSION_THRESHOLDS_GF == (7.5, 15.0, 30.0, 60.0)
+
+    by_pmid = {e.pmid: e for e in evidence}
+    # The directional result that carries the finding: IV tracer did NOT reach the endoneurium,
+    # subarachnoid tracer DID, in the same canine experiment.
+    assert by_pmid["8235811"].endoneurial_entry_from_blood is False
+    assert by_pmid["8235811"].endoneurial_entry_from_csf is True
+    # The second seal: the perineurium held at the strongest insult tested.
+    assert by_pmid["12168661"].perineurium_crossed is False
+    assert 60.0 in by_pmid["12168661"].insult_gram_force
+    # None means "this experiment did not test that direction" and is never read as an answer.
+    assert by_pmid["12168661"].endoneurial_entry_from_csf is None
+    assert by_pmid["14656677"].endoneurial_entry_from_csf is None
+
+
+def test_report_216_the_evidence_record_refuses_an_invented_input():
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_tracer_route_asymmetry import TracerRouteEvidence
+
+    good = {
+        "pmid": "8235811",
+        "preparation": "dog spinal nerve root",
+        "insult_gram_force": (30.0,),
+        "endoneurial_entry_from_blood": False,
+        "endoneurial_entry_from_csf": True,
+        "perineurium_crossed": None,
+        "finding": "x",
+    }
+    TracerRouteEvidence(**good)
+    with _pytest.raises(ValueError):
+        TracerRouteEvidence(**{**good, "pmid": "PMID 8235811"})
+    with _pytest.raises(ValueError):
+        TracerRouteEvidence(**{**good, "preparation": ""})
+    with _pytest.raises(ValueError):
+        TracerRouteEvidence(**{**good, "insult_gram_force": (0.0,)})
+    # There is deliberately no engagement_fraction field: none of the three papers reports one.
+    assert "engagement_fraction" not in TracerRouteEvidence.__slots__
+
+
+def test_report_216_the_requirement_has_exactly_one_owner_here_too():
+    """216 imports 0.702128 rather than redeclaring it, as 215 did."""
+    import inspect
+    import re
+
+    from canine_onc.escape import l6_tracer_route_asymmetry as m
+
+    src = inspect.getsource(m)
+    assert "from canine_onc.escape.l6_arm_access_resolution import REQUIRED_NERVE_ENGAGEMENT" in src
+    assert re.findall(r"(?m)^[A-Z_]+\s*:\s*float\s*=\s*0\.70", src) == []
+
+
+def test_report_216_the_grounds_change_and_the_boolean_does_not():
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_tracer_route_asymmetry import (
+        the_grounds_change_and_the_boolean_does_not,
+    )
+
+    g = the_grounds_change_and_the_boolean_does_not()
+    stratum = binding_subcompartment()
+    assert g["reached_systemically_before"] is stratum.reached_systemically
+    assert g["reached_systemically_after"] is stratum.reached_systemically
+    assert stratum.reached_systemically is False
+    assert g["the_value_is_unchanged"] is True
+    assert "a canine measurement" in g["what_changed"]
+    # The detection floor is stated, so "did not appear" is never read as exactly zero.
+    assert "not 'exactly zero'" in g["the_detection_floor_is_unstated"]
+    assert "A FORTIORI" in g["the_compartment_step"]
+
+
+def test_report_216_the_opening_is_a_lesion_and_the_direction_is_harder():
+    from canine_onc.escape.l6_tracer_route_asymmetry import (
+        report_215s_conditional_broadens,
+        the_opening_is_a_lesion_not_an_arm,
+    )
+
+    o = the_opening_is_a_lesion_not_an_arm()
+    assert o["the_direction_of_the_finding"] == "HARDER"
+    assert o["the_leakage_threshold_gf"] == 15.0
+    assert o["the_chronic_insult_gf"] == 7.5
+    assert "Wallerian degeneration" in o["what_the_chronic_insult_produced"]
+    assert "60 gram-force" in o["the_second_seal"]
+    # The first draft read the two seals as in series for a cell. PMID 32142802 refutes that:
+    # leukocyte influx is governed by the endoneurial microvessels, the perineurium governs
+    # interstitial flux from the freely permeable epineurium, and the vasa nervorum pierce the
+    # perineurium. The withdrawal is pinned so the series claim cannot come back.
+    assert "NOT a blood-borne cell" in o["the_second_seal"]
+    assert "endoneurial microvascular endothelium alone" in o["the_seal_that_governs_a_cell"]
+    # The module must not be read as proving no opening is possible.
+    assert "that no obtainable opening exists" in o["what_this_does_not_say"]
+
+    b = report_215s_conditional_broadens()
+    assert b["net_direction"] == "HARDER"
+    assert "NON-AUTOIMMUNE" in b["what_broadens_it"]
+    assert "magnitude" in b["what_does_not_broaden"]
+
+
+def test_report_216_the_systemic_baseline_sweep_is_a_robust_refusal():
+    from canine_onc.escape.l6_tracer_route_asymmetry import sweep_systemic_baseline_engagement
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_systemic_baseline_engagement()
+    assert res.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert res.closed_fraction == 0.0
+    assert res.n_samples == 2002
+    # Both stipulations are declared, so the refusal is not read as unconditional.
+    assert len(res.contingent_on) == 2
+    assert any("detection limit" in c for c in res.contingent_on)
+    assert any("a fortiori" in c for c in res.contingent_on)
+
+
+def test_report_216_nothing_moves_and_the_csf_route_is_not_credited():
+    from canine_onc.escape.l6_tracer_route_asymmetry import (
+        decide_tracer_route_asymmetry,
+        tracer_route_asymmetry_claim,
+        what_the_tracer_evidence_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+    d = decide_tracer_route_asymmetry()
+    assert d["n_canine_series"] == 3
+    assert d["sweep"] == "ROBUSTLY_OPEN"
+    assert d["conjunct"]["status"] == "UNMET"
+    assert d["conjunct"]["route_status"] == "PARTIAL"
+    assert d["conjunct"]["programme_verdict"] == "NOT DURABLE"
+    assert d["conjunct"]["reached_systemically"] is False
+    assert d["conjunct"]["reached_intraventricularly"] is False
+    assert "Invariant 7" in d["conjunct"]["nothing_here_promotes_an_open_route"]
+    # The CSF-facing root is explicitly not credited: that is report 129's retraction.
+    assert "report 129 was retracted for" in (
+        d["crediting_the_csf_facing_part_is_the_retracted_averaging"]
+    )
+
+    limits = what_the_tracer_evidence_does_not_establish()
+    assert len(limits) == 12
+    assert any("THAT THE SYSTEMIC BASELINE IS ZERO" in limit for limit in limits)
+    assert any("THAT A PROTEIN TRACER PREDICTS A CELL" in limit for limit in limits)
+    assert any("six canine series deep and zero" in limit for limit in limits)
+    # The withdrawn series claim is recorded as a limit, not quietly deleted.
+    assert any("THAT THE PERINEURIUM IS IN SERIES FOR A CELL" in limit for limit in limits)
+    assert any("WITHDRAWN" in limit for limit in limits)
+
+    assert "CORRECTION TO THIS MODULE'S FIRST DRAFT" in (
+        d["the_two_seals_are_not_in_series_for_a_blood_borne_cell"]
+    )
+    # The correction must be recorded as cutting both ways: it withdraws finding 2's series claim
+    # and strengthens finding 1, because the endothelium PMID 8235811 measured is the seal that
+    # governs a cell's entry.
+    assert "ON THE OPERATIVE BARRIER" in (
+        d["the_two_seals_are_not_in_series_for_a_blood_borne_cell"]
+    )
+
+    claim = tracer_route_asymmetry_claim()
+    assert claim.is_open is False
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1.0
+    assert claim.provenance.transferred_value is None
+    assert "ADVERSE" in claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) == 2

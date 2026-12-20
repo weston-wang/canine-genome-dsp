@@ -6249,3 +6249,60 @@ cells). Limits:
   `transferred_from` without a `transferred_value`, and the refusal was correct: nothing numeric
   transfers. `scope_fraction=1.0` follows `l6_diseased_nerve_permeability`'s convention — the
   fraction is of the *evidence base*, not of any population.
+
+### Report 216 — the canine tracer evidence (`l6_tracer_route_asymmetry`)
+
+- **The systemic baseline into L6's binding stratum is now refused on a MEASUREMENT, not on a
+  silence — and the boolean does not move.** PMID 8235811 injected protein tracers intravenously
+  in dogs and they did not appear in the endoneurial space of the spinal nerve root, while
+  subarachnoid tracer in the same study crossed into it. `reached_systemically` was already
+  `False`; only its grounds change.
+- **"Did not appear" is NOT zero.** It is bounded by the method's detection limit — Evans blue
+  albumin fluorescence and horseradish peroxidase electron microscopy — which none of the three
+  papers states. `sweep_systemic_baseline_engagement()` starts at 1e-6, not at 0, and declares the
+  bound as a stipulation.
+- **A protein tracer does not predict a cell.** Evans blue albumin (~67 kDa) and horseradish
+  peroxidase (~44 kDa) move by diffusion and vesicular transport; a lymphocyte crosses an
+  endothelium by adhesion and diapedesis. The tracer result bounds the solute routes, not the
+  diapedesis route, and report 215's canine series show cells do cross an inflamed barrier. **The
+  two results are consistent and neither substitutes for the other.**
+- **THE TWO SEALS ARE NOT IN SERIES FOR A CELL — A CLAIM THIS MODULE'S FIRST DRAFT MADE AND
+  WITHDREW.** PMID 32142802 assigns leukocyte influx and efflux to the tight-junction-forming
+  endoneurial microvessels, and interstitial flux from the *freely permeable* epineurium to the
+  innermost perineurial layers, and states that "strictly speaking, endoneurial microvascular
+  endothelium should be considered the blood-nerve barrier due to direct communication with
+  circulating blood". The vasa nervorum pierce the perineurium, so a blood-borne cell meets the
+  endothelial seal alone. PMID 12168661's 60 gram-force result bounds the **interstitial** route,
+  which a systemic small molecule or antibody takes. The series claim is withdrawn and kept as
+  limit 6. **It cuts both ways:** the same anatomy strengthens the baseline finding, because the
+  endothelium PMID 8235811 measured is the seal that governs a cell's entry. PMID 32142802 is
+  human and a review, cited for anatomy and not for a rate. No experiment here tests the inward
+  interstitial direction — a gap, not a result.
+- **Compression radiculopathy is not a tumour-infiltrated nerve.** One is mechanical with
+  Wallerian degeneration downstream; the other is a neoplastic infiltrate, and report 147 found
+  the canine neurolymphomatous nerve imaged as normal in life while massively infiltrated at
+  necropsy.
+- **No dose–response curve for barrier opening is fitted.** The four gram-force settings (7.5,
+  15, 30, 60) are the experiments' own and nothing is interpolated between them. "Markedly
+  increased" is the published word and is not a fold-change.
+- **The CSF route is NOT credited.** The subarachnoid-to-endoneurial result is at the CSF-facing
+  proximal root; crediting it for this compartment is the averaging report 129 was retracted for,
+  as `l6_site_resolution` itself states. Reports 107 and 126 independently bar an intrathecal arm
+  and a delivery arm from this route's other two conjuncts.
+- **THE CONJUNCT CARRIES TWO REQUIREMENT FIGURES IN DIFFERENT UNITS.** Report 210's engagement
+  fraction of 0.702128 and report 203's per-cycle endoneurial reach floor of 1.33% to 17.60% are
+  different quantities for the same conjunct. A measured-nil baseline fails both, so nothing
+  turns on it today. **Not fixed**, and recorded as limit 9.
+- **A CORRECTION RECORDED IN THE MODULE.** The first draft of `sweep_systemic_baseline_engagement`'s
+  docstring called its ROBUSTLY_OPEN result the only robust refusal among this route's sweeps. A
+  scan of L6's zero-argument sweeps refutes that: 52 PARAMETER_SENSITIVE, 19 ROBUSTLY_CLOSED, 8
+  ROBUSTLY_OPEN, this one included. The claim is withdrawn in the docstring rather than softened.
+- **Nothing in `_decide_l6` changes.** The deciding predicate still prices systemic penetration,
+  report 180's prescription still cannot be performed for report 208's reason, and report 210's
+  per-stratum `cns_access` repair is still named and not built. This report adds only that the
+  repair needs a **direction** as well as a stratum.
+- **The evidence base for this stratum is six canine series deep and zero numbers wide.** Three
+  from report 215 and three here measure presence, localisation and tracer crossing. Not one
+  reports cells per unit area, a flux, a kinetic constant or an engaged-fibre fraction.
+- **No conjunct, route or verdict moves.** `binding_stratum_served` stays **UNMET**, L6 stays
+  **PARTIAL**, the programme stays **NOT DURABLE**.

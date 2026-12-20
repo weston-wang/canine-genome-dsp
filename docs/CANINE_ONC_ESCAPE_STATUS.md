@@ -7168,3 +7168,43 @@ engineered-construct — and still declined, now on the merits rather than for a
 
 `binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the programme stays **NOT DURABLE**.
 Eighteen exports; limits in `what_the_traversal_evidence_does_not_establish()` (twelve).
+
+### Report 216 — the tracer route asymmetry (`l6_tracer_route_asymmetry`)
+
+Report 215 named what to look for: a canine, quantitative, graded blood–nerve barrier opening with
+a readout of what crosses. Three canine tracer studies supply one, all new to the package, and all
+three run **against** the route.
+
+**PMID 8235811** (dog spinal nerve root, intravenous *and* subarachnoid protein tracers):
+subarachnoid tracer crossed the root sheath into the endoneurial space; **intravenous tracer did
+not appear there**. **PMID 12168661** (dog L7 dorsal root ganglion, one-hour clip at four
+strengths): endoneurial leakage rose markedly from 15 gram-force through gap junctions and
+fenestrae, **and the thick perineurium held at 60 gram-force**. **PMID 14656677** (dog L7 nerve
+root, 7.5 gram-force for one and three weeks): barrier breakdown, oedema beyond the compressed
+segment, active Wallerian degeneration, macrophage and mast cell infiltration.
+
+Three findings. (1) `binding_subcompartment().reached_systemically` was `False` on absence of
+evidence plus report 208's predicate-versus-field contradiction; it is now `False` on a canine
+measurement, read at the part of the compartment with the **weakest** barrier, so the step to the
+sealed distal endoneurium is a compartment-class transfer that runs **a fortiori**. The value is
+unchanged; the grounds are not. (2) The only canine-measured opening is a **lesion** — its
+therapeutic-timescale readout is Wallerian degeneration, over exactly report 207's 3-to-109-day
+window. The perineurium stayed intact to tracer at four times the leakage threshold, **but this
+module's first draft wrongly read the two seals as in series for a cell and withdrew the claim**:
+PMID 32142802 assigns leukocyte influx to the endoneurial microvessels and interstitial flux to
+the perineurium, and the vasa nervorum pierce the perineurium, so a blood-borne cell meets one
+seal. The withdrawal *strengthens* finding (1), because that one seal is the endothelium PMID
+8235811 measured impermeable to intravenous tracer. (3) The barrier is measured
+**asymmetric**, so report 208's finding that `_decide_l6` prices the systemic direction now has a
+canine measurement behind it: the predicate faces the direction the data refuse. The CSF direction
+is **not** credited — that is the averaging report 129 was retracted for, and reports 107 and 126
+bar the arms that would use it.
+
+`sweep_systemic_baseline_engagement()` is **ROBUSTLY_OPEN at closed fraction 0.0** over 2002
+log-uniform samples, with both stipulations declared. The one thing running the other way is
+generality: PMID 14656677's breach is **non-autoimmune**, so report 215's conditional broadens from
+autoimmune inflammation to barrier breach of any cause — a wider conditional on an unchanged,
+unmeasured magnitude. Net direction: **HARDER**.
+
+`binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the programme stays **NOT
+DURABLE**. Seventeen exports; limits in `what_the_tracer_evidence_does_not_establish()` (twelve).
