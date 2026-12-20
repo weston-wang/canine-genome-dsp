@@ -4846,6 +4846,14 @@ Corrects report 166's placeholder. Limits:
 
 ## Report 181 — the finite-course eradication
 
+> **Corrected by report 182.** The 36.8% floor below rested on a denominator that
+> report 181 never stated: it counted PMID 37756055's two successes and no treated
+> failure from any other report. Treated failures exist, including a same-class
+> nitrosourea (lomustine, PMID 41495378). Across defensible inclusion rules the
+> floor runs **0.368 → 0.249 → 0.153**. Read every "36.8%" below as "0.153–0.368,
+> depending on an inclusion rule report 181 did not state". The *eradication
+> deduction* is unaffected — it depends on no denominator.
+
 - **A stratum is not a population, and L6 is not closed.** Two eradications in two
   attempts bound the eradicated fraction below at 36.8% (Beta(3,1), 95%
   credibility). Report 120's rule gives the requirement to the complement, so up to
@@ -4865,3 +4873,33 @@ Corrects report 166's placeholder. Limits:
 - **Pulsed alkylator kinetics are approximated by a continuous rate throughout**,
   the approximation report 180 flagged. A schedule-resolved model could move the
   reproduction check in either direction.
+
+## Report 182 — the denominator was never stated
+
+- **Report 181's 36.8% floor used a selected, unstated denominator.** It counted one
+  paper's two successes and no other paper's failures. A same-class nitrosourea
+  failure is on record (lomustine, PMID 41495378). Across defensible inclusion rules
+  the floor runs **0.368 (2/2) → 0.249 (2/3) → 0.153 (2/5)** — a **2.4-fold span**.
+  Which rule is right is arguable; that the choice exists and was never stated is not.
+- **The enumeration here is NOT exhaustive.** A PubMed sweep is not a systematic
+  review. The denominators are *cases found*, not *cases existing*, so even 0.153 may
+  be optimistic. A systematic review would be needed to bound the denominator itself.
+- **L6's enumeration is not complete against the one named external taxonomy.** Fonti
+  et al. classify 45 canine nervous-system lymphomas into **nine pathological
+  patterns** (PMID 36899719). L6 carries one cell decided by one penetration
+  parameter. Intravascular lymphoma puts neoplastic cells *inside the vessel lumen*
+  (PMID 36329600); neurolymphomatosis sits behind a blood-nerve barrier (PMID
+  40702997); extradural spinal masses are not behind the blood-brain barrier at all.
+- **The mismatch cannot be signed.** Some patterns need *less* penetration than L6
+  models and some sit behind a *different* barrier, so the direction of the error is
+  not uniform and cannot be resolved without re-enumerating the route — not done here.
+- **Only the patterns the abstract names are listed.** The abstract gives some of the
+  nine; the rest are deliberately not named rather than invented.
+- **Barrier efflux is treatment-INDUCED and L6 treats penetration as a constant.**
+  P-gp and BCRP were negative before chemotherapy and positive after, at brain
+  capillary endothelium, in three recurrent canine lymphomas (PMID 33518631). A
+  four-infusion course therefore may not deliver four equal pulses. **No rate is
+  available**, so the direction is recorded and the magnitude is not.
+- **Nothing was rewired.** The route was not re-enumerated, efflux induction was not
+  priced, and `route_moved` is False. All three findings move L6 *further* from
+  closure.

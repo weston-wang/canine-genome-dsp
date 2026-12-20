@@ -5749,6 +5749,12 @@ Nothing is rewired. **L6 remains PARTIAL; the programme remains NOT DURABLE.**
 Module: `canine_onc.escape.l6_finite_course_eradication` (18 exports, 8 tests).
 Ledger entry CP-157.
 
+> **Corrected by report 182 (CP-158).** The Beta(3, 1) posterior and its 36.8% floor
+> used a denominator this report never stated — PMID 37756055's successes, and no
+> treated failure from any other report. Across defensible inclusion rules the floor
+> is **0.153–0.368**. The eradication *deduction* below is unaffected: it depends on
+> no denominator.
+
 Prices what report 180 named and left. A single surviving cell reaches lethal burden
 in **215–240 days** at the programme's bar; both dogs went **~2430** and **~1100**
 days off all therapy with no CNS relapse. A residual cell would need compartment
@@ -5778,3 +5784,50 @@ for. **L6 remains PARTIAL; the programme remains NOT DURABLE.** What changed is 
 character of the gap — from "no barrier-independent arm has a canine rate" to a
 canine mechanism with the censored shape report 034 demands, a bounded stratum, and
 one swept parameter carrying the remaining sensitivity.
+
+### Report 182 — the denominator was never stated (L6, correction to CP-157)
+
+Module: `canine_onc.escape.l6_denominator_and_taxonomy` (15 exports, 7 tests).
+Ledger entry CP-158, correcting CP-157.
+
+Report 181's eradication deduction stands — it is canine on both sides and no
+denominator enters it. Its *posterior* does not. "Two eradications in two attempts"
+counted one paper and no other paper's treated failures. Four treated case reports
+are enumerated here (PMID 37756055 ×2 eradicated; 41495378, 40702997, 37265807
+failures, five dogs in all), and the 95% lower bound on the eradicated stratum runs:
+
+| inclusion rule | s/n | posterior | 5th pct |
+|---|---|---|---|
+| nimustine, primary intent (report 181's) | 2/2 | Beta(3, 1) | **0.368** |
+| + same-class nitrosourea salvage failure (lomustine) | 2/3 | Beta(3, 2) | **0.249** |
+| + every treated failure found | 2/5 | Beta(3, 4) | **0.153** |
+
+A **2.4-fold span** on a rule report 181 never stated, having silently taken the most
+favourable one. Report 150's rule in another guise: a denominator that counted only
+the successes could not have produced a low floor. **No rule closes the complement**,
+so L6's status does not turn on the choice. The enumeration is explicitly *cases
+found*, not *cases existing* — a PubMed sweep, not a systematic review.
+
+Two further findings, both adverse:
+
+**A named external taxonomy now exists and L6 does not resolve it.** Invariant 7
+allows a completeness claim only against such a taxonomy; Fonti et al. give one — 45
+canine nervous-system lymphomas in **nine pathological patterns** (PMID 36899719),
+among them extradural spinal, forebrain meningeal and lymphomatosis cerebri. L6
+carries **one cell** decided by **one penetration parameter**. Intravascular lymphoma
+puts the cells *inside the lumen*, on the blood side of the barrier (PMID 36329600,
+twelve dogs); neurolymphomatosis sits behind a blood-nerve barrier (PMID 40702997);
+extradural masses are outside the blood-brain barrier entirely. Some patterns need
+*less* penetration than L6 models and some need a *different* barrier, so the error is
+unsigned and cannot be resolved without re-enumeration — not done here.
+
+**Barrier efflux is treatment-induced.** P-gp and BCRP were negative before
+anticancer drug administration and positive after, in capillary endothelium "such as
+in brain capillaries acting as the blood-brain barrier", in three recurrent canine
+lymphomas (PMID 33518631). L6 holds penetration constant, so a four-infusion course
+may not deliver four equal pulses — the same direction as report 178's falling CSF
+half-lives across repeated perfusion. No rate exists; the direction is recorded,
+the magnitude is not.
+
+`route_moved: False`. **L6 remains PARTIAL; the programme remains NOT DURABLE.** All
+three findings move L6 further from closure, which is the honest direction.

@@ -24041,3 +24041,117 @@ def test_finite_course_wires_nothing_and_l6_stands() -> None:
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_182_report_181_selected_its_denominator():
+    """Report 181 counted one paper's successes and no other paper's failures."""
+    found = escape.the_denominator_was_selected()
+    assert found["report_181_numerator"] == 2
+    assert found["report_181_denominator"] == 2
+    assert found["report_181_counted_only"] == "37756055"
+    assert found["the_denominator_was_never_stated"] is True
+    assert found["the_numerator_is_unaffected"] is True
+    # A same-class nitrosourea failure is on record and was not counted.
+    assert found["same_class_nitrosourea_failures"] == ("41495378",)
+    assert set(found["treated_failures_found"]) == {"41495378", "40702997", "37265807"}
+
+
+def test_report_182_the_floor_moves_with_the_inclusion_rule():
+    """0.368 -> 0.249 -> 0.153 across three defensible denominators."""
+    rows = escape.posterior_under_each_denominator()
+    assert len(rows) == 3
+    assert [(row.successes, row.trials) for row in rows] == [(2, 2), (2, 3), (2, 5)]
+    assert [row.posterior for row in rows] == ["Beta(3, 1)", "Beta(3, 2)", "Beta(3, 4)"]
+    assert rows[0].lower_bound == pytest.approx(0.36840314986403877)
+    assert rows[1].lower_bound == pytest.approx(0.24860462573018155)
+    assert rows[2].lower_bound == pytest.approx(0.15316111797522325)
+    # Monotone in the denominator: more unsuccessful attempts can only lower the floor.
+    assert rows[0].lower_bound > rows[1].lower_bound > rows[2].lower_bound
+    span = escape.the_floor_depends_on_an_unstated_choice()
+    assert span["fold_span"] == pytest.approx(2.405330770200013)
+    assert span["report_181_took_the_most_favourable_rule"] is True
+    # The decisive point: no inclusion rule closes the route's complement.
+    assert span["every_rule_still_leaves_the_complement_open"] is True
+
+
+def test_report_182_the_beta_bound_agrees_with_the_closed_form():
+    """For s == n the 5th percentile is (1 - credibility) ** (1 / (n + 1))."""
+    for trials in (1, 2, 3, 5, 8):
+        closed_form = 0.05 ** (1.0 / (trials + 1))
+        assert escape.beta_lower_bound(trials, trials) == pytest.approx(closed_form, rel=1e-9)
+    # A proportion bound is strictly inside the unit interval, and credibility is a probability.
+    assert 0.0 < escape.beta_lower_bound(0, 4) < 1.0
+    with pytest.raises(ValueError):
+        escape.beta_lower_bound(3, 2)
+    with pytest.raises(ValueError):
+        escape.beta_lower_bound(2, 2, credibility=1.0)
+
+
+def test_report_182_the_case_enumeration_is_validated():
+    """Every enumerated case names its source, regimen and outcome."""
+    cases = escape.enumerated_treated_cases()
+    assert len(cases) == 4
+    assert sum(case.dogs for case in cases) == 5
+    assert sum(case.dogs for case in cases if case.eradicated) == 2
+    assert all(case.pmid and case.regimen_class and case.outcome for case in cases)
+    TreatedCase = type(cases[0])
+    with pytest.raises(ValueError):
+        TreatedCase(
+            pmid="0",
+            dogs=0,
+            regimen_class="x",
+            eradicated=False,
+            primary_intent=True,
+            same_class_nitrosourea=False,
+            outcome="x",
+        )
+
+
+def test_report_182_l6_does_not_resolve_the_named_taxonomy():
+    """Invariant 7 needs a named taxonomy; one exists, and L6's single cell misses it."""
+    taxonomy = escape.the_named_external_taxonomy()
+    assert taxonomy["patterns"] == escape.PATTERNS_IN_THE_NAMED_TAXONOMY == 9
+    assert taxonomy["canine_cases"] == escape.CANINE_CASES_IN_THE_NAMED_TAXONOMY == 45
+    assert "36899719" in taxonomy["source"]
+    # Only the patterns the abstract names are listed; the rest are deliberately not invented.
+    assert taxonomy["the_remaining_patterns_are_not_named_here"] is True
+    assert len(taxonomy["patterns_named_in_the_abstract"]) < taxonomy["patterns"]
+    mismatch = escape.l6_does_not_resolve_the_taxonomy()
+    assert mismatch["l6_cells"] == 1
+    assert mismatch["enumeration_is_complete_against_the_named_taxonomy"] is False
+    assert mismatch["the_error_is_not_uniform_in_direction"] is True
+    assert len(mismatch["patterns_that_are_not_a_barrier_problem"]) == 3
+    assert mismatch["this_module_re_enumerates_nothing"] is True
+
+
+def test_report_182_the_barrier_is_treatment_induced_and_unpriced():
+    """P-gp and BCRP appear at the barrier after chemotherapy; L6 holds penetration fixed."""
+    induced = escape.the_barrier_is_treatment_induced()
+    assert "33518631" in induced["source"]
+    assert induced["dogs"] == 3
+    assert induced["l6_treats_penetration_as"] == "a constant"
+    assert induced["a_rate_is_available"] is False
+    assert induced["priced_here"] is False
+
+
+def test_report_182_the_route_is_not_moved_and_the_limits_are_stated():
+    """Every finding here moves L6 further from closure; none of it rewires anything."""
+    decided = escape.decide_denominator_and_taxonomy()
+    assert decided["route_moved"] is False
+    assert decided["route_re_enumerated"] is False
+    assert decided["efflux_induction_priced"] is False
+    assert decided["enumeration_complete_against_the_named_taxonomy"] is False
+    assert decided["floor_under_the_widest_rule"] < decided["report_181_floor"]
+    claim = escape.denominator_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is True
+    limits = escape.what_this_enumeration_does_not_establish()
+    assert len(limits) == 5
+    assert any("systematic review" in limit for limit in limits)
+    # Report 181's eradication deduction does not depend on any denominator.
+    assert any("independent of any" in limit for limit in limits)
+    # The live programme is read, never asserted.
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()

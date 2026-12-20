@@ -2130,6 +2130,26 @@
         "scope_fraction": 0.3684031498640387,
         "falsifier": "a canine CNS lymphoma series showing relapse after a completed nimustine course at a rate inconsistent with a 36.8% floor, or a canine CNS measurement of compartment growth below 0.0203/day, which would reopen the residual-cell branch",
         "deliberately_not_done": "FLUX_SWEEP_RANGES is NOT narrowed in code, no predicate is rewired, and L6 is NOT moved. The pinned depth and lethal-burden sweep were set for systemic lymphoma and are not canine CNS measurements; the continuous-rate approximation stands in for pulsed alkylator kinetics, inherited from report 180 and not fixed."
+      },
+      {
+        "id": "CP-158",
+        "title": "Report 181's stratum floor used a selected, unstated denominator; and L6's single cell does not resolve the one named canine CNS taxonomy",
+        "report": "reports/182_the_denominator_was_never_stated.md",
+        "module": "canine_onc.escape.l6_denominator_and_taxonomy",
+        "claim_level": "computationally_predicted",
+        "grade": "MEASURED",
+        "scope": "population",
+        "corrects": [
+          "CP-157"
+        ],
+        "what_cp_157_got_wrong": "CP-157 wrote 'two eradications in two attempts' and formed Beta(3, 1) for a 36.8% floor on the eradicated stratum. The numerator is right; the denominator was a selection and was never stated. It counted PMID 37756055 and no other canine CNS lymphoma treated to a recorded outcome. Treated failures exist, including a same-class nitrosourea (lomustine, PMID 41495378). CP-157's eradication DEDUCTION is unaffected: it rests on the two dogs' off-therapy survival against the cohort's growth floor and no denominator enters it.",
+        "summary": "Four treated canine CNS lymphoma case reports are enumerated (PMID 37756055 two dogs eradicated; 41495378, 40702997, 37265807 failures; five dogs in all). The 95% lower bound on the eradicated stratum under a uniform prior runs 0.368 (2/2, Beta(3,1)) -> 0.249 (2/3, Beta(3,2)) -> 0.153 (2/5, Beta(3,4)) across defensible inclusion rules: a 2.4-fold span on a choice report 181 never stated, having silently taken the most favourable one. No rule closes the complement, so L6's status does not turn on the choice.",
+        "second_finding": "Invariant 7 permits a completeness claim only against a NAMED external taxonomy. One is now available: Fonti et al. classify 45 canine nervous-system lymphomas into nine pathological patterns (PMID 36899719). L6 carries one cell decided by one penetration parameter, and the mismatch is unsigned: intravascular lymphoma puts neoplastic cells inside the vessel lumen on the blood side of the barrier (PMID 36329600, twelve dogs), neurolymphomatosis sits behind a blood-nerve barrier (PMID 40702997), and extradural spinal masses are outside the blood-brain barrier entirely. Enumeration is therefore NOT complete against the named taxonomy.",
+        "third_finding": "Barrier efflux is treatment-INDUCED, not static: P-gp and BCRP were negative before anticancer drug administration and positive after, in capillary endothelium 'such as in brain capillaries acting as the blood-brain barrier', in three recurrent canine lymphomas (PMID 33518631). L6 holds penetration constant, so a four-infusion course may not deliver four equal pulses. No rate is available; the direction is recorded and the magnitude is not.",
+        "enumeration_is_not_exhaustive": "A PubMed sweep is not a systematic review. The denominators are cases FOUND, not cases EXISTING, so even the 0.153 floor may be optimistic.",
+        "does_not_close_the_route": "Every finding moves L6 further from closure. route_moved: False; route_re_enumerated: False; efflux_induction_priced: False. L6 remains PARTIAL and the programme remains NOT DURABLE.",
+        "deliberately_not_done": "The route was not re-enumerated against the nine patterns, efflux induction was not priced, no sweep range was narrowed, and the remaining taxonomy patterns were not named (the abstract gives only some, and inventing the rest would be fabrication).",
+        "falsifier": "A systematic review of canine CNS lymphoma that enumerates treated outcomes completely would fix the denominator and replace the 0.153-0.368 span with a single floor; a canine CNS lymphoma cohort in which barrier-pattern stratification showed no outcome difference would refute the taxonomy mismatch's relevance; and a quantitative canine measurement of P-gp/BCRP induction kinetics at brain capillary endothelium would price the third finding."
       }
     ],
     "proposed": [
