@@ -2785,6 +2785,17 @@
         "left_unowned": "the endoneurial engagement fraction, unmeasured in any species, swept over 1e-3 to 1.0. The 3-fold trafficking increase is a fold on a baseline the source does not state as a fraction and is not used as a reach.",
         "agrees_with": "report 142's axis exhaustion, which priced the growth axis as 0.1967 of marked-fraction headroom. This result sits inside that headroom and reopens no axis report 142 closed.",
         "claim_level": "computationally_predicted"
+      },
+      {
+        "id": "CP-178",
+        "report": 204,
+        "module": "canine_onc.escape.l6_barrier_model_disambiguation",
+        "capability": "Shows that l6_glucocorticoid_access's access 'bracket' reported a multiplicative factor of a product as a bracket end on that product: raw_access and attributable_access multiply to the access rather than bracketing it, so the two 'edges' are two barrier models reading one assay, not two values. Propagates report 200's corrected nitrosourea access into that consumer, raising L6's induction tolerance at the governing 1218-day censored canine horizon from 1.4885 to 1.7210 -- above the measured induction floor of 1.6, still below the measured ceiling of 2.0. Prices the canine ABCB1-1Delta personalised-medicine lever and refuses it at population scope as a negative result.",
+        "claim_level": "computationally_predicted",
+        "grounds": "Access bracket, efflux ratios, induction range and censored horizons from l6_glucocorticoid_access (PMIDs 22464980, 19101657, 10537053, 15359572, 37756055); report 107's exchange kinetics via l6_intrathecal_arm, reused through a new nitrosourea_access parameter rather than reimplemented; report 200's corrected nitrosourea bracket via l6_measured_population.corrected_phi_bracket; canine ABCB1-1Delta genotype frequencies from PMIDs 36037240 (599 referral samples at 21.6%, 286 general clinic dogs at 0.2%, phenotype autosomal recessive), 18795852 (5,368 North American dogs, HPA-axis suppression association) and 31743433 (4,842 Australian dogs).",
+        "effect_on_the_verdict": "None. L6 stays PARTIAL with two unmet conjuncts and program_closure_summary() is unchanged at 9 closed / ('L6',) partial / () open / NOT DURABLE. The conservative barrier model moves from determinately failing the measured induction floor to straddling the measured range, so what the route is PARTIAL on changes from a modelling choice to a measured range, but nothing closes. The ABCB1 lever is removed from the board rather than used.",
+        "left_unowned": "Whether the non-P-gp asymmetry exists at canine brain endothelium at all, which is what would decide between the two barrier models; no constant owns a prednisolone-specific induction fold, and MEASURED_INDUCTION_FACTOR remains an arm-class transfer from the inhaled congeners that PMID 10537053 makes a lower bound on functional drift.",
+        "agrees_with": "Report 200 (the corrected nitrosourea bracket, whose pessimistic end is used here), report 197 (arm-class transfer, now in a third place), report 150's bracket family (this is its fifth form, and form two is recorded against this module's own sweep span) and report 109's own observation that the nitrosourea arm sits exactly at the growth bar so the whole mechanism rests on the steroid."
       }
     ],
     "proposed": [

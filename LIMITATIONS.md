@@ -5705,3 +5705,38 @@ cells). Limits:
   semantically correct — a negative value means the phagocytic arm closes the operator unaided — and
   is now triaged in `estimator_saturation_audit` as `INTENTIONAL CLAMP`, but a reader must not read
   a zero as "no requirement measured".
+
+## Report 204 — the access bracket was two barrier models
+
+- **`AccessBracket`'s two "edges" are not two values of one quantity.** `raw_access` and
+  `attributable_access` multiply to the access; the second is a *factor of* the first, not an
+  upper bound on it. Any consumer that reads `attributable_access` as an access fraction is
+  asserting the non-P-gp transmission factor is 1, which the same assay denies for its own
+  non-transported controls. The dataclass is left as written and the defect is recorded here and
+  in `l6_barrier_model_disambiguation`; `arm_table_is_optimistic` in `l6_glucocorticoid_access`
+  reads the bracket the same way and has **not** been rewritten. Its *conclusion* survives the
+  correction — the arm table's assumed 0.400 exceeds the un-induced access under both barrier
+  models — but it reaches that conclusion by treating `attributable_access` as an upper edge, so
+  a future change to either number must not assume the comparison is still sound.
+- **`induction_tolerance_table`'s second column is a different barrier model, not an upper edge.**
+  It is retained as written, because under the assay-artefact reading it is the right number;
+  what is corrected is the owner's description of the verdict as turning on "which edge of one
+  assay you read".
+- **`NITROSOUREA_ACCESS = 0.600` is still the pinned point** in `l6_glucocorticoid_access`.
+  Report 204 passes report 200's corrected bracket end through a new parameter rather than
+  changing the constant, so every existing pin and the published `induction_tolerance_table`
+  hold. A reader must check whether a caller passes `nitrosourea_access` before assuming which
+  access a result was computed at — the same live hazard report 202 left on `_phi_closes`.
+- **`sweep_induction_under_the_composite_model` spans a narrower range than the owner's
+  `sweep_induction_factor`** (1.6–2.0 against 1.0–2.0) and therefore cannot admit the
+  no-induction case the owner included on purpose. Declared in the module, in
+  `the_two_sweeps_ask_different_questions`, and in the limits; both spans are reported and
+  neither is unanimous.
+- **`MEASURED_INDUCTION_FACTOR = (1.6, 2.0)` remains an arm-class transfer** from the inhaled
+  congeners to prednisolone — report 197's defect class in a third place. It is not removed,
+  because removing it yields an unmeasured factor that must be swept over a wider span, not a
+  closure. It is also a *lower* bound on functional drift (PMID 10537053), so the true factor may
+  exceed the measured ceiling.
+- **The ABCB1-1Δ homozygote fraction assumes Hardy-Weinberg equilibrium**, which breed structure
+  violates in both directions. The 4×10⁻⁶ figure is an order-of-magnitude statement, not a
+  measured prevalence, and neither genotyped cohort is a lymphoma cohort.

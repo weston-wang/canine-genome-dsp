@@ -1,5 +1,16 @@
 # Report 109 — L6's closure rests on one steroid, and that steroid is a P-gp substrate
 
+> **Superseded in part by report 204.** This report's access bracket presents `raw_access` and
+> `attributable_access` as the low and high ends of one bracket on the CNS access fraction. They
+> are not two values of one quantity: they *multiply* to the access, so `attributable_access` is a
+> factor of `raw_access` rather than an upper edge on it. Report 204 names the two readings as two
+> barrier models and reports the verdict against the conservative one. Its statement that "the
+> verdict is set by which edge of one assay you read" is withdrawn: the dependence is on which
+> *model of the barrier* is adopted, both models reading the same single assay. Report 204 also
+> recomputes the induction tolerance at the governing 1218-day horizon with report 200's corrected
+> nitrosourea access, raising it from 1.4885 to 1.7210 — above the measured induction floor, still
+> below the measured ceiling. **L6 remains PARTIAL.**
+
 **Status:** computationally_predicted. **Route status changed: none.** Lymphoma remains
 9 CLOSED / 1 PARTIAL (L6) / 0 OPEN → **NOT DURABLE**.
 

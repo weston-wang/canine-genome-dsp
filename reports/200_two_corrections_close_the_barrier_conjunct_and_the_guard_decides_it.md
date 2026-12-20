@@ -1,5 +1,10 @@
 # Report 200 — Two corrections close the barrier conjunct, and the guard decides it
 
+> **Extended by report 204.** Report 200's corrected nitrosourea access bracket had not reached
+> `l6_glucocorticoid_access`, which still pins the superseded `0.600` point. Report 204 carries the
+> pessimistic end of this report's bracket into that consumer, raising L6's induction tolerance at
+> the governing horizon from 1.4885 to 1.7210. **L6 remains PARTIAL.**
+
 > **Superseding note (report 202).** The caveat this report stated inside L6's barrier
 > conjunct -- that the margin-guarded requirement of 0.660 is failed at 0.9295x -- is now the
 > decision. Report 202 brought L6 into the margin-guard set, so the deciding sweep is

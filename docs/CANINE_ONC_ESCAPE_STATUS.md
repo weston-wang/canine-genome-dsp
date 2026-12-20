@@ -6677,3 +6677,60 @@ unmeasured in any species and swept across its whole range. **The fraction is le
 arm that cannot be a delivery arm, which nothing supplies" to "between 1.33% and 17.60% per-cycle
 endoneurial engagement by an effector whose canine in-vitro cytotoxicity is already 61.5–98.0%". One
 experiment rather than a programme. The barrier conjunct report 202 withdrew is untouched.
+
+## Report 204 — the access "bracket" was two barrier models, and the genotype lever priced
+
+**Route:** L6 (sanctuary), lymphoma. **Verdict unchanged: PARTIAL, two unmet conjuncts, the
+program is NOT DURABLE.** `program_closure_summary()` read live: 9 closed, `partial = ('L6',)`,
+`open = ()`.
+
+**Inventory.** New module `l6_barrier_model_disambiguation` (17 exports). Sources credited: the
+access bracket, efflux ratios, induction range and censored canine horizons are
+`l6_glucocorticoid_access`'s (PMIDs 22464980, 19101657, 10537053, 15359572, 37756055); the
+corrected nitrosourea access is report 200's, via `l6_measured_population.corrected_phi_bracket`;
+the kinetics are report 107's exchange model via `l6_intrathecal_arm`; the ABCB1-1Δ genotype
+frequencies are PMIDs 36037240, 18795852 and 31743433, newly cited.
+
+**Finding 1.** `AccessBracket`'s `raw_access` and `attributable_access` were reported as the low
+and high ends of one bracket. They multiply to the access instead: writing the measured asymmetry
+as `A_total = A_nonpgp * A_pgp` makes `attributable_access` exactly `1/A_pgp`, a *factor of* the
+raw access. Using it as the access asserts `A_nonpgp = 1`, which the assay's own non-transported
+controls deny. The one coherent reading on which it is right — that the non-P-gp asymmetry is a
+monolayer artefact — is a declared transfer assumption about the assay, now named as the second
+barrier model. So the verdict turns on **which model of the barrier is adopted**, not on which
+edge of one assay is read. **New defect form:** *a multiplicative factor of a product reported as
+a bracket end on that product* — the fifth in the report-150 family.
+
+**Finding 2.** Report 200's corrected nitrosourea access had not reached this consumer. Passing
+its pessimistic end through the owner's own bisection (extended with a `nitrosourea_access`
+parameter rather than reimplemented) raises the tolerance at the governing 1218-day horizon from
+**1.4885** to **1.7210**: from 0.9303× the measured induction floor to 1.0756×. The owner's
+`raw_edge_fails` key flips from `True` to `False`. The tolerance still fails the measured ceiling
+at 0.8605×, so the conservative model moved from **determinately failing** to **straddling** —
+the kind of uncertainty changed, the verdict did not.
+
+**Finding 3, recorded against the temptation.** `MEASURED_INDUCTION_FACTOR` is the inhaled
+congeners' range transferred to prednisolone (report 197's arm-class defect, third occurrence).
+Removing the transfer does not close the route: it replaces a measured range with an unmeasured
+factor that must then be swept over a wider span, and the sweep fails above 1.7210. And PMID
+10537053 makes a protein-fitted factor a *lower* bound on functional drift, so the true factor
+may exceed the measured ceiling. Both cut against closure.
+
+**Finding 4 — negative result.** The ABCB1-1Δ null allele was recorded by
+`l6_glucocorticoid_access` as "recorded, not resolved": a dog with no functional P-gp has no
+efflux to induce. Priced here and **refused at population scope**. The phenotype is autosomal
+recessive, so the stratum is homozygotes: under Hardy-Weinberg about **4×10⁻⁶** of a general
+clinical population (allele frequency 0.2%, 286 dogs) against 4.67% of a breed-ascertained
+testing population (21.6%, 599 samples). The referral denominator is not canine lymphoma, and
+the allele's reported association with HPA-axis suppression cuts against a
+glucocorticoid-containing regimen. Closed off and flagged so it is not re-attempted.
+
+**Self-audit.** This report's own `sweep_induction_under_the_composite_model` spans 1.6–2.0 where
+the owner's spans 1.0–2.0, so it cannot admit the no-induction case the owner included on
+purpose — report 150's family, form two, recorded against this module's own sweep. Both spans and
+both fractions (0.3082 and 0.5724) are reported; neither is unanimous, so the narrowing changes
+no verdict.
+
+**What moved.** L6's remaining barrier evidence stops resting on a bracket that was never a
+bracket, and the conservative model stops failing the measured induction floor outright. One
+personalised-medicine lever is priced and removed from the board. Nothing closes.

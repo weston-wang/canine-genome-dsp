@@ -297,12 +297,22 @@ def the_arm_table_was_optimistic() -> dict[str, object]:
 # --------------------------------------------------------------------------------------
 
 
-def l6_compartment_rate_per_day(prednisolone_access: float) -> float:
-    """``k_cns`` for the route's own named two-agent mechanism at a given steroid access."""
+def l6_compartment_rate_per_day(
+    prednisolone_access: float,
+    *,
+    nitrosourea_access: float = NITROSOUREA_ACCESS,
+) -> float:
+    """``k_cns`` for the route's own named two-agent mechanism at a given steroid access.
+
+    ``nitrosourea_access`` defaults to the pinned point this module was written against. Report
+    204 passes report 200's corrected bracket end through it; no default changes.
+    """
     if not 0.0 <= prednisolone_access <= 1.0:
         raise ValueError("an access fraction must lie in [0, 1]")
+    if not 0.0 <= nitrosourea_access <= 1.0:
+        raise ValueError("an access fraction must lie in [0, 1]")
     return (
-        NITROSOUREA_ACCESS * NITROSOUREA_RATE_PER_DAY
+        nitrosourea_access * NITROSOUREA_RATE_PER_DAY
         + prednisolone_access * PREDNISOLONE_RATE_PER_DAY
     )
 
@@ -312,6 +322,7 @@ def l6_mechanism_closes(
     *,
     horizon_days: float,
     seeding_rate_per_day: float = SEEDING_RATE_SWEEP_PER_DAY[1],
+    nitrosourea_access: float = NITROSOUREA_ACCESS,
 ) -> bool:
     """Whether the mechanism drives the compartment below one cell inside the horizon.
 
@@ -319,7 +330,9 @@ def l6_mechanism_closes(
     not a quasi-steady floor. The seeding rate defaults to the TOP of the declared sweep, which
     is the worst case inside the declared range -- not, as report 108 did, 100x above it.
     """
-    k_cns = l6_compartment_rate_per_day(prednisolone_access)
+    k_cns = l6_compartment_rate_per_day(
+        prednisolone_access, nitrosourea_access=nitrosourea_access
+    )
     if k_cns <= LYMPHOMA_BAR_PER_DAY:
         return False
     nadir = cns_nadir_cells(
@@ -352,6 +365,7 @@ def largest_tolerable_induction(
     *,
     efflux_ratio: float = PREDNISOLONE_EFFLUX_RATIO,
     seeding_rate_per_day: float = SEEDING_RATE_SWEEP_PER_DAY[1],
+    nitrosourea_access: float = NITROSOUREA_ACCESS,
 ) -> float | None:
     """Largest divisor on the access at which the mechanism still closes, or None if none does.
 
@@ -359,13 +373,21 @@ def largest_tolerable_induction(
     is a higher nadir, so the predicate flips exactly once.
     """
     base = 1.0 / efflux_ratio
-    if not l6_mechanism_closes(base, horizon_days=horizon_days, seeding_rate_per_day=seeding_rate_per_day):
+    if not l6_mechanism_closes(
+        base,
+        horizon_days=horizon_days,
+        seeding_rate_per_day=seeding_rate_per_day,
+        nitrosourea_access=nitrosourea_access,
+    ):
         return None
     lo, hi = 1.0, 20.0
     for _ in range(60):
         mid = (lo + hi) / 2.0
         if l6_mechanism_closes(
-            base / mid, horizon_days=horizon_days, seeding_rate_per_day=seeding_rate_per_day
+            base / mid,
+            horizon_days=horizon_days,
+            seeding_rate_per_day=seeding_rate_per_day,
+            nitrosourea_access=nitrosourea_access,
         ):
             lo = mid
         else:

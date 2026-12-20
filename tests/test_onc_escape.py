@@ -26425,3 +26425,279 @@ def test_report_203_the_corner_table_and_the_canine_fractions_are_read_not_retyp
     assert claim.provenance.scope == "population"
     assert len(claim.provenance.stipulated_inputs) == 5
     assert "not unanimity" in claim.statement
+
+
+# ======================================================================================
+# Report 204: the glucocorticoid access "bracket" was two barrier models
+# ======================================================================================
+
+
+def test_report_204_the_owner_extension_changed_no_default() -> None:
+    """The nitrosourea_access parameter added to the owner must leave every default intact."""
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        NITROSOUREA_ACCESS,
+        NITROSOUREA_RATE_PER_DAY,
+        PREDNISOLONE_RATE_PER_DAY,
+        induction_tolerance_table,
+        l6_compartment_rate_per_day,
+    )
+
+    phi = 0.25
+    assert math.isclose(
+        l6_compartment_rate_per_day(phi),
+        NITROSOUREA_ACCESS * NITROSOUREA_RATE_PER_DAY + phi * PREDNISOLONE_RATE_PER_DAY,
+        rel_tol=1e-12,
+    )
+    assert math.isclose(
+        l6_compartment_rate_per_day(phi),
+        l6_compartment_rate_per_day(phi, nitrosourea_access=NITROSOUREA_ACCESS),
+        rel_tol=1e-12,
+    )
+    # The owner's published table is unchanged by the extension.
+    table = induction_tolerance_table()
+    assert table[0][1] is None, "the 730 d horizon still does not close at the raw efflux ratio"
+    assert math.isclose(table[2][0], 1218.0)
+    assert math.isclose(table[2][1], 1.488480096667987, rel_tol=1e-9)
+    assert math.isclose(table[2][2], 2.2327201450019807, rel_tol=1e-9)
+    # An access fraction is still validated.
+    with pytest.raises(ValueError, match="must lie in"):
+        l6_compartment_rate_per_day(phi, nitrosourea_access=1.4)
+
+
+def test_report_204_the_attributable_access_is_a_factor_not_a_bracket_end() -> None:
+    """Finding 1: the two reported edges multiply to the access rather than bracketing it."""
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        NON_PGP_EFFLUX_FLOOR,
+        PREDNISOLONE_EFFLUX_RATIO,
+    )
+
+    found = escape.the_attributable_access_is_a_factor_not_an_edge()
+    assert found["the_product_is_the_raw_access"] is True
+    assert found["so_the_upper_edge_is_a_factor_of_the_lower"] is True
+    assert found["the_dependence_is_on_the_model_not_the_edge"] is True
+    assert math.isclose(
+        float(found["non_pgp_transmission_factor"]), 1.0 / NON_PGP_EFFLUX_FLOOR, rel_tol=1e-12
+    )
+    # The claimed upper edge is exactly the reciprocal of the P-gp-attributable asymmetry.
+    assert math.isclose(
+        float(found["attributable_access"]),
+        NON_PGP_EFFLUX_FLOOR / PREDNISOLONE_EFFLUX_RATIO,
+        rel_tol=1e-12,
+    )
+    assert "non-P-gp transmission factor is 1" in str(found["what_using_it_as_the_access_asserts"])
+    assert "not P-gp-transported" in str(found["what_using_it_as_the_access_asserts"])
+    assert found["defect_form"] == (
+        "a multiplicative factor of a product reported as a bracket end on that product"
+    )
+
+
+def test_report_204_the_two_models_and_their_validation() -> None:
+    """The composite model is conservative; both read the same single assay."""
+    from canine_onc.escape.l6_barrier_model_disambiguation import BarrierModel
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        NON_PGP_EFFLUX_FLOOR,
+        PREDNISOLONE_EFFLUX_RATIO,
+    )
+
+    composite, artefact = escape.the_two_barrier_models()
+    assert composite.name == "composite"
+    assert artefact.name == "assay_artefact"
+    # The composite model's total asymmetry is the measured ratio itself.
+    assert math.isclose(composite.total_asymmetry, PREDNISOLONE_EFFLUX_RATIO, rel_tol=1e-12)
+    # Both share the same P-gp factor; they differ only on the non-P-gp one.
+    assert math.isclose(composite.pgp_asymmetry, artefact.pgp_asymmetry, rel_tol=1e-12)
+    assert math.isclose(composite.non_pgp_asymmetry, NON_PGP_EFFLUX_FLOOR, rel_tol=1e-12)
+    assert math.isclose(artefact.non_pgp_asymmetry, 1.0, rel_tol=1e-12)
+    # The conservative model admits strictly less access.
+    assert composite.uninduced_access < artefact.uninduced_access
+    # Induction divides the access by the fold.
+    assert math.isclose(
+        composite.access_at(2.0), composite.uninduced_access / 2.0, rel_tol=1e-12
+    )
+    with pytest.raises(ValueError, match="at least 1"):
+        composite.access_at(0.9)
+    with pytest.raises(ValueError, match="cannot favour the brain"):
+        BarrierModel(
+            name="bad", non_pgp_asymmetry=0.5, pgp_asymmetry=3.0, what_it_asserts="x"
+        )
+    with pytest.raises(ValueError, match="say what it asserts"):
+        BarrierModel(
+            name="bad", non_pgp_asymmetry=1.5, pgp_asymmetry=3.0, what_it_asserts=""
+        )
+
+
+def test_report_204_tolerance_under_model_reproduces_the_owners_table() -> None:
+    """Reuse check: the model-parameterised tolerance must be the owner's own bisection."""
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        NITROSOUREA_ACCESS,
+        induction_tolerance_table,
+    )
+
+    composite, artefact = escape.the_two_barrier_models()
+    for horizon, raw_col, attrib_col in induction_tolerance_table():
+        mine_raw = escape.tolerance_under_model(
+            composite, horizon_days=horizon, nitrosourea_access=NITROSOUREA_ACCESS
+        )
+        mine_attrib = escape.tolerance_under_model(
+            artefact, horizon_days=horizon, nitrosourea_access=NITROSOUREA_ACCESS
+        )
+        if raw_col is None:
+            assert mine_raw is None
+        else:
+            assert math.isclose(mine_raw, raw_col, rel_tol=1e-12)
+        assert math.isclose(mine_attrib, attrib_col, rel_tol=1e-12)
+
+
+def test_report_204_report_200s_correction_moved_the_conservative_model() -> None:
+    """Finding 2: determinate failure becomes a straddle. Nothing closes."""
+    from canine_onc.escape.l6_glucocorticoid_access import (
+        CENSORED_CANINE_HORIZONS_DAYS,
+        MEASURED_INDUCTION_FACTOR,
+    )
+    from canine_onc.escape.l6_measured_population import corrected_phi_bracket
+
+    moved = escape.report_200s_correction_moved_the_conservative_model()
+    assert math.isclose(
+        float(moved["governing_horizon_days"]), CENSORED_CANINE_HORIZONS_DAYS[0]
+    )
+    assert math.isclose(
+        float(moved["corrected_pessimistic_access"]), corrected_phi_bracket()[0], rel_tol=1e-12
+    )
+    assert math.isclose(float(moved["tolerance_before"]), 1.488480096667987, rel_tol=1e-9)
+    assert math.isclose(float(moved["tolerance_after"]), 1.7209871770680596, rel_tol=1e-9)
+    # The correction raises the tolerance, because more nitrosourea access is more kill.
+    assert float(moved["tolerance_after"]) > float(moved["tolerance_before"])
+    assert moved["before_cleared_the_floor"] is False
+    assert moved["after_clears_the_floor"] is True
+    assert moved["after_clears_the_ceiling"] is False
+    assert moved["the_owners_raw_edge_fails_key_flips"] is True
+    assert math.isclose(float(moved["fold_against_the_floor"]), 1.0756169856675373, rel_tol=1e-9)
+    assert math.isclose(float(moved["fold_against_the_ceiling"]), 0.8604935885340298, rel_tol=1e-9)
+    # The tolerance lands strictly inside the measured range: a straddle, not a closure.
+    assert (
+        MEASURED_INDUCTION_FACTOR[0]
+        <= float(moved["tolerance_after"])
+        < MEASURED_INDUCTION_FACTOR[1]
+    )
+    assert "nothing closes" in str(moved["what_did_not_change"])
+
+
+def test_report_204_the_corrected_tolerance_table_is_monotone_in_both_directions() -> None:
+    """Longer horizon and more nitrosourea access each raise the tolerance."""
+    rows = escape.corrected_tolerance_table()
+    assert len(rows) == 6
+    for row in rows:
+        pinned = row["composite_at_the_pinned_access"]
+        corrected = row["composite_at_the_corrected_access"]
+        if pinned is not None and corrected is not None:
+            assert float(corrected) > float(pinned), "the corrected access is the larger one"
+        # The artefact model always tolerates more than the composite one.
+        assert row["artefact_at_the_corrected_access"] is not None
+        if corrected is not None:
+            assert float(row["artefact_at_the_corrected_access"]) > float(corrected)
+    finite = [
+        float(r["composite_at_the_corrected_access"])
+        for r in rows
+        if r["composite_at_the_corrected_access"] is not None
+    ]
+    assert finite == sorted(finite), "a longer horizon tolerates more induction"
+
+
+def test_report_204_the_induction_range_is_an_arm_class_transfer() -> None:
+    """Finding 3: naming the transfer does not license removing it."""
+    found = escape.the_induction_range_is_an_arm_class_transfer()
+    assert found["defect_class"] == "arm-class transfer (report 197), in a third place"
+    assert found["prednisolone_specific_evidence_is_correlative_only"] is True
+    assert found["both_cut_against_closure"] is True
+    assert "cannot help" in str(found["removing_the_transfer_would_not_close_the_route"])
+    assert "unmeasured factor" in str(found["removing_the_transfer_would_not_close_the_route"])
+    assert "understates the functional drift" in str(
+        found["and_the_measured_factor_is_a_lower_bound"]
+    )
+    assert "may exceed the measured ceiling" in str(
+        found["and_the_measured_factor_is_a_lower_bound"]
+    )
+
+
+def test_report_204_the_abcb1_lever_is_a_negative_result() -> None:
+    """Finding 4: recessive, so the stratum is homozygotes, and that stratum is tiny."""
+    found = escape.the_abcb1_stratum_does_not_rescue_the_route()
+    assert "recessive" in str(found["inheritance"])
+    clinic = float(escape.ABCB1_ALLELE_FREQUENCIES["general_veterinary_clinic"])
+    assert math.isclose(
+        float(found["homozygote_fraction__general_veterinary_clinic"]),
+        clinic * clinic,
+        rel_tol=1e-12,
+    )
+    assert float(found["homozygote_fraction__general_veterinary_clinic"]) < 1e-5
+    # The referral cohort is ascertained, so its higher frequency is not a prevalence.
+    assert (
+        escape.ABCB1_ALLELE_FREQUENCIES["submitted_for_genetic_testing"]
+        > escape.ABCB1_ALLELE_FREQUENCIES["general_veterinary_clinic"]
+    )
+    assert "breed-ascertained" in str(found["verdict"])
+    assert "refused at population scope" in str(found["verdict"])
+    assert "hypothalamic-pituitary-adrenal" in str(found["countervailing_finding"])
+    assert "random mating" in str(found["hardy_weinberg_is_an_assumption"])
+    assert found["recorded_so_it_is_not_reattempted"] is True
+    # None of the cited cohorts is a lymphoma cohort, and the module says so.
+    assert "none a lymphoma cohort" in escape.ABCB1_GENOTYPED_COHORTS
+
+
+def test_report_204_the_sweep_is_parameter_sensitive_and_its_span_is_declared() -> None:
+    """The narrowing of this module's own sweep span is recorded, not hidden."""
+    from canine_onc.escape.l6_glucocorticoid_access import MEASURED_INDUCTION_FACTOR
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_induction_under_the_composite_model()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+    assert any("composite barrier model" in c for c in result.contingent_on)
+    assert any("report 200's pessimistic" in c for c in result.contingent_on)
+
+    both = escape.the_two_sweeps_ask_different_questions()
+    assert tuple(both["this_modules_span"]) == MEASURED_INDUCTION_FACTOR
+    assert tuple(both["owners_span"]) == (1.0, MEASURED_INDUCTION_FACTOR[1])
+    assert both["the_narrowing_removes_a_case_the_owner_included_on_purpose"] is True
+    assert both["neither_is_unanimous"] is True
+    assert both["so_the_narrowing_changes_no_verdict"] is True
+    assert "could not admit" in str(both["defect_family"])
+    # The owner's wider span closes a larger fraction precisely because it admits no induction.
+    assert float(both["owners_closed_fraction"]) > float(both["this_modules_closed_fraction"])
+
+
+def test_report_204_the_decision_refuses_to_close_l6() -> None:
+    """The headline must still read PARTIAL, and the program summary must be unchanged."""
+    decided = escape.decide_barrier_model_disambiguation()
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["finding_1_the_edges_were_two_models"] is True
+    assert decided["finding_2_clears_the_measured_floor"] is True
+    assert decided["finding_2_clears_the_measured_ceiling"] is False
+    assert decided["finding_4_the_genotype_lever_is_refused_at_population_scope"] is True
+    assert decided["sweep_verdict"] == "PARAMETER_SENSITIVE"
+    assert "L6 stays PARTIAL" in str(decided["status"])
+    assert "which edge of one assay" in str(decided["status"])
+
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_204_claim_and_limits() -> None:
+    """The claim is DERIVED, not load-bearing, and states its stipulations."""
+    limits = escape.what_the_disambiguation_does_not_establish()
+    assert len(limits) == 10
+    assert any("does not close L6" in text for text in limits)
+    assert any("does not decide between the two barrier models" in text for text in limits)
+    assert any("cannot admit" in text for text in limits)
+
+    claim = escape.barrier_model_disambiguation_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is False
+    assert "negative_result" in claim.tags
+    assert len(claim.provenance.stipulated_inputs) == 5
+    assert any("Hardy-Weinberg" in s for s in claim.provenance.stipulated_inputs)
+    assert "does not close the route" in claim.provenance.note
