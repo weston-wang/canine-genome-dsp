@@ -5923,3 +5923,50 @@ verification, not biological evidence.
 
 `program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT
 DURABLE**.
+
+### Report 185 — L6 models one pattern of nine (L6, enumeration against a named taxonomy)
+
+Module: `canine_onc.escape.l6_pattern_resolved_sanctuary` (14 exports, 4 tests).
+Ledger entry CP-159, completing CP-158's open item. `route_moved: False`.
+
+Report 182 found the named external taxonomy invariant 7 requires and showed L6's single
+cell does not resolve it, naming the re-enumeration without doing it. This does it, from
+the full text (PMID 36899719, PMC10000237) rather than the abstract's three patterns.
+
+The nine patterns, verbatim: intraparenchymal mass, lymphomatosis cerebri, intravascular
+lymphoma, meningeal mass, leptomeningeal lymphomatosis, extradural,
+intradural-extramedullary, intramedullary, neurolymphomatosis.
+
+| pattern | canine n | denominator | share | barrier to cross |
+|---|---:|---:|---:|---|
+| intraparenchymal mass | 6 | 22 intracranial | 27.3% | **blood-brain barrier** |
+| lymphomatosis cerebri | 1 | 22 intracranial | 4.5% | **blood-brain barrier** |
+| **intravascular lymphoma** | **10** | 22 intracranial | **45.5%** | none: vessel lumen |
+| meningeal mass | — | — | — | blood-CSF |
+| leptomeningeal lymphomatosis | — | — | — | blood-CSF |
+| extradural | — | — | — | none: outside the dura |
+| intradural-extramedullary | — | — | — | blood-CSF |
+| intramedullary | — | — | — | blood-spinal cord |
+| **neurolymphomatosis** | **13** | 45 canine NSL | **28.9%** | blood-nerve |
+
+**L6's deciding parameter applies to 7 of 22 canine intracranial cases — 31.8%.** The
+largest single intracranial pattern and the largest pattern overall both have delivery
+physics the programme has never modelled. Five patterns have no separate canine count in
+the source and none is invented.
+
+**This is not closure for the 45%, and the code refuses to let it be read as one.**
+Report 120's rule gives the requirement to the least accessible sub-population, so
+`splitting_the_cell_can_close_the_route` is `False` and a test enforces it; six of nine
+patterns have an unresolved requirement. And intravascular lymphoma trades a permeability
+barrier for a *perfusion* barrier: the source reports progressive occlusion with
+thrombosis, hemorrhage and infarction consistently associated with the canine cases, and
+a thrombosed vessel delivers no drug to the cells occluding it. `which_dominates` is
+`"unknown"` and `the_favourable_side_is_not_taken` is `True` — the discipline report 182
+imposed on report 181's denominator, applied here.
+
+**What changed:** the programme spent seventy-odd reports tuning a blood-brain-barrier
+penetration fraction, and against the one named taxonomy available that parameter was
+never the binding constraint for most canine cases. More useful than another decimal
+place on phi, and worse news for the programme, which is the honest direction.
+
+`program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT DURABLE**.

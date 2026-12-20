@@ -2150,6 +2150,24 @@
         "does_not_close_the_route": "Every finding moves L6 further from closure. route_moved: False; route_re_enumerated: False; efflux_induction_priced: False. L6 remains PARTIAL and the programme remains NOT DURABLE.",
         "deliberately_not_done": "The route was not re-enumerated against the nine patterns, efflux induction was not priced, no sweep range was narrowed, and the remaining taxonomy patterns were not named (the abstract gives only some, and inventing the rest would be fabrication).",
         "falsifier": "A systematic review of canine CNS lymphoma that enumerates treated outcomes completely would fix the denominator and replace the 0.153-0.368 span with a single floor; a canine CNS lymphoma cohort in which barrier-pattern stratification showed no outcome difference would refute the taxonomy mismatch's relevance; and a quantitative canine measurement of P-gp/BCRP induction kinetics at brain capillary endothelium would price the third finding."
+      },
+      {
+        "id": "CP-159",
+        "title": "L6 decides on a blood-brain-barrier penetration fraction that applies to under a third of canine intracranial lymphoma cases",
+        "report": "reports/185_l6_models_one_pattern_of_nine.md",
+        "module": "canine_onc.escape.l6_pattern_resolved_sanctuary",
+        "claim_level": "computationally_predicted",
+        "grade": "MEASURED",
+        "scope": "population",
+        "completes": [
+          "CP-158"
+        ],
+        "summary": "Fonti et al.'s named external taxonomy (PMID 36899719) classifies 45 canine nervous-system lymphomas into nine pathological patterns, enumerated here verbatim from the full text. L6 decides on one number, the blood-brain-barrier penetration fraction, which presumes cells in the brain parenchyma. The patterns that actually sit there (intraparenchymal mass 6/22, lymphomatosis cerebri 1/22) account for 7 of 22 canine intracranial cases, 31.8%. The largest single intracranial pattern is intravascular lymphoma at 10/22 (45.5%), where cells grow within the vessel lumen and no barrier crossing is required; the largest pattern overall is neurolymphomatosis at 13/45 (28.9%), behind a blood-nerve barrier. The programme models neither.",
+        "why_this_is_not_closure": "Two reasons, both enforced in code. Report 120's rule: the least accessible sub-population sets the requirement, so splitting one cell into nine can only locate the binding constraint, never close a route; six of nine patterns have an unresolved requirement. And intravascular lymphoma trades a permeability barrier for a perfusion barrier -- the source reports progressive vessel occlusion with thrombosis, hemorrhage and infarction, and a thrombosed vessel delivers no drug to the cells occluding it -- so the direction is ambiguous and the favourable side is explicitly refused.",
+        "what_changed": "The programme spent seventy-odd reports tuning a blood-brain-barrier penetration fraction. Against the one named taxonomy available, that parameter was never the binding constraint for most canine cases.",
+        "does_not_close_the_route": "route_moved: False; no pattern is priced; enumeration_complete_against_the_named_taxonomy: False. L6 remains PARTIAL and the programme remains NOT DURABLE.",
+        "deliberately_not_done": "No pattern is priced against a pattern-specific requirement, no arm is scored per pattern, and the five patterns the source does not count separately were left uncounted rather than estimated.",
+        "falsifier": "A canine CNS lymphoma series that reports treatment response stratified by pathological pattern would test whether the pattern mix predicts outcome; a canine measurement of drug delivery to occluded versus patent vessels in intravascular lymphoma would resolve the ambiguous direction; and a prospective series of dogs presenting for treatment (rather than referral pathology) could show a different pattern mix from this one."
       }
     ],
     "proposed": [

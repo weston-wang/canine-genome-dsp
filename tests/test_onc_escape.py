@@ -24291,3 +24291,87 @@ def test_report_184_no_known_defect_remains_and_the_route_is_untouched():
 
     # The live programme is read, never asserted.
     assert escape.program_closure_summary()["partial"] == ("L6",)
+
+
+def test_report_185_the_taxonomy_is_enumerated_verbatim():
+    """Nine patterns, named as the source names them, with no count invented."""
+    assert len(escape.NINE_PATTERNS) == 9
+    cells = escape.pattern_cells()
+    assert len(cells) == 9
+    assert {cell.pattern for cell in cells} == set(escape.NINE_PATTERNS)
+    # Five patterns have no separate canine count in the source. None is fabricated.
+    assert len(escape.patterns_without_a_canine_count()) == 5
+    for cell in cells:
+        if cell.canine_count is None:
+            assert cell.denominator is None
+            assert cell.canine_share is None
+        else:
+            assert cell.denominator in (escape.CANINE_NSL_TOTAL, escape.CANINE_INTRACRANIAL_TOTAL)
+            assert 0 <= cell.canine_count <= cell.denominator
+
+
+def test_report_185_l6s_parameter_is_wrong_for_the_majority():
+    """L6's blood-brain-barrier phi covers 7 of 22 canine intracranial cases."""
+    coverage = escape.l6_models_one_of_nine()
+    assert coverage["l6_cells"] == 1
+    assert coverage["patterns_behind_the_blood_brain_barrier"] == ("IP", "LC")
+    assert coverage["intracranial_cases_in_those_patterns"] == 7
+    assert coverage["canine_intracranial_total"] == 22
+    assert coverage["share_of_intracranial_cases_l6_models"] == pytest.approx(7 / 22)
+    assert coverage["the_parameter_is_wrong_for_the_majority"] is True
+    assert coverage["enumeration_is_complete_against_the_named_taxonomy"] is False
+
+    largest = escape.the_largest_intracranial_pattern_is_not_a_permeability_problem()
+    assert largest["pattern"] == "intravascular lymphoma"
+    assert largest["canine_intracranial_count"] == 10
+    assert largest["canine_intracranial_share"] == pytest.approx(10 / 22)
+    assert largest["the_largest_pattern_exceeds_the_modelled_one"] is True
+    assert largest["l6_has_a_delivery_model_for_it"] is False
+
+
+def test_report_185_the_ambiguous_direction_is_not_resolved_favourably():
+    """Luminal exposure and occluded perfusion run opposite ways; neither side is taken."""
+    swap = escape.intravascular_swaps_permeability_for_perfusion()
+    assert swap["which_dominates"] == "unknown"
+    assert swap["direction_is_ambiguous"] is True
+    assert swap["a_canine_measurement_separates_them"] is False
+    assert swap["the_favourable_side_is_not_taken"] is True
+    assert swap["priced_here"] is False
+    ivl = next(cell for cell in escape.pattern_cells() if cell.abbreviation == "IVL")
+    assert ivl.requirement_direction == "ambiguous"
+    assert ivl.is_behind_the_blood_brain_barrier is False
+
+
+def test_report_185_a_split_cannot_close_the_route():
+    """Report 120's rule: the worst sub-population sets the requirement."""
+    binding = escape.the_binding_pattern_sets_the_requirement()
+    assert binding["splitting_the_cell_can_close_the_route"] is False
+    assert binding["a_route_with_an_open_worst_pattern_is_open"] is True
+    assert binding["l6_status_after_this_report"] == "PARTIAL, unchanged"
+    # Six of nine patterns have an unresolved requirement, so none can be called closed.
+    assert len(binding["patterns_whose_requirement_is_unresolved"]) == 6
+
+    decided = escape.decide_pattern_resolved_sanctuary()
+    assert decided["route_moved"] is False
+    assert decided["largest_pattern_is_priced"] is False
+    assert decided["enumeration_complete_against_the_named_taxonomy"] is False
+
+    claim = escape.pattern_resolved_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert "36899719" in claim.provenance.source
+    assert len(escape.what_the_pattern_resolution_does_not_establish()) == 6
+
+    PatternCell = type(escape.pattern_cells()[0])
+    with pytest.raises(ValueError):
+        PatternCell(
+            pattern="not in the taxonomy",
+            abbreviation="X",
+            canine_count=None,
+            denominator=None,
+            barrier="blood-brain barrier",
+            requirement_direction="unknown",
+            why="x",
+        )
+
+    # The live programme is read, never asserted.
+    assert escape.program_closure_summary()["partial"] == ("L6",)

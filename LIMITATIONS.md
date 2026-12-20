@@ -4954,3 +4954,28 @@ Corrects report 166's placeholder. Limits:
   skipped.
 - **The claim is `load_bearing=False` and a test enforces it.** This is software
   verification, not biological evidence, and must never become load-bearing for a route.
+
+## Report 185 — L6 models one pattern of nine
+
+- **L6's deciding parameter covers 7 of 22 canine intracranial cases (31.8%).** It is a
+  blood-brain-barrier penetration fraction, which presumes cells in the brain
+  parenchyma. Against Fonti et al.'s named taxonomy (PMID 36899719), the patterns that
+  sit there are intraparenchymal mass (6/22) and lymphomatosis cerebri (1/22). The
+  largest intracranial pattern is intravascular lymphoma (10/22, 45.5%), cells inside
+  the vessel lumen; the largest overall is neurolymphomatosis (13/45, 28.9%), behind a
+  blood-nerve barrier. **The programme models neither.**
+- **A split cannot close a route.** Report 120's rule gives the requirement to the least
+  accessible sub-population, so pattern-resolving L6 locates the binding constraint and
+  nothing more. Six of nine patterns have an unresolved requirement.
+- **Intravascular lymphoma's direction is ambiguous and the favourable side is refused.**
+  Luminal cells need no barrier crossing, but the source reports progressive vessel
+  occlusion with thrombosis, hemorrhage and infarction, and a thrombosed vessel delivers
+  no drug to the cells occluding it. No canine measurement separates the two.
+- **No pattern is priced.** Assigning a barrier class is not deriving a penetration
+  fraction; no arm is scored against a pattern-specific requirement.
+- **The counts are histopathological, not therapeutic.** A 45-dog referral-pathology
+  series reports where lymphoma was found, not how it responded, and may not reflect the
+  pattern mix of dogs presenting for treatment.
+- **Five of nine patterns have no separate canine count** in the source. None was
+  invented; shares are computed only over the patterns it counts. Nine is the taxonomy's
+  number, not a proof that nine is right.
