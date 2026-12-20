@@ -5100,3 +5100,35 @@ Corrects report 166's placeholder. Limits:
 - Detector census moved and is re-pinned rather than suppressed: findings 22 -> 23,
   prose-only 8 -> 9, saturation 7 -> 8 (triaged by hand as an INTENTIONAL CLAMP: a 1/2000
   duty grid that binds only far above the resident bracket), typed constants 243 -> 244.
+
+## Report 190 — the measured marking fraction (`l6_measured_marking_fraction`)
+
+- **Reports 188 and 189 swept a measured quantity.** The achievable Annexin V-positive
+  fraction is reported for seven conditions in two human tumour cell lines (PMID 34589605).
+  Report 150's defect in a third form: a bracket laid over a number already on the page.
+- **The arm is REFUTED ON MEASURED DATA**, not open for want of measurement. Maximum 0.52,
+  and that corner needs a RhoA V14 transfection with no in-situ route to a nerve trunk;
+  maximum without a transfection 0.24. The requirement is 0.8558 at the binding rate and
+  0.7093 at the easier one -- shortfalls of 1.65x and 1.36x, or 3.57x and 2.96x without the
+  transfection.
+- **Report 188's bound enforcement was a defect INTRODUCED, not fixed.**
+  `NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2` is a maximum tolerated **light** fluence from a
+  photodynamic trial (PMID 33470897), enforced on a mechanical, non-sensitised acoustic arm.
+  An optical energy density cannot bound an acoustic exposure. The census entry recording
+  "bound enforcement 1 -> 0" at report 188 stands as the record of the error.
+- **Report 178 named this blind spot and no detector was built.**
+  `kind_agreement_audit`'s vocabulary is dimensional, so optical `MJ_CM2` against an acoustic
+  exposure reads as kind-agreeing. A named, unbuilt detector let a false enforcement through
+  and it was recorded in `RESEARCH_STATUS.json` as progress. The general unit-within-dimension
+  detector is still not built.
+- The Annexin V readout ran **12 h after insonation**, so the fractions are endpoint apoptotic
+  fractions, not a transient surface-exposure duty: report 189's duty framing is the wrong
+  shape for this readout.
+- **No canine evidence; no lymphoma cell line.** Breast carcinoma and melanoma only.
+- The nerve envelope is **rat** sciatic nerve at 1 MHz (PMID 27511313 is a different study;
+  this is PMID 27102358), transferred to 33 kHz on the mechanical index. The index is correct
+  for a non-thermal mechanism but the 30-fold frequency transfer is not itself validated, and
+  **no nerve study retrieved tests a 2 h continuous session**.
+- `l6_mechanoptotic_marking_arm` still enforces the optical ceiling in code. Withdrawn in the
+  record only; the code is left as evidence of the error.
+- **The route does not move.** Refuting an arm removes a candidate rather than supplying one.

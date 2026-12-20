@@ -1,5 +1,10 @@
 # Report 188 — The marking dilemma rested on a false premise
 
+> **Further corrected by report 190.** The fluence bound this report enforced is an
+> **optical** ceiling from a photodynamic trial, applied to a mechanical acoustic arm.
+> Recording that enforcement as a defect *fixed* was itself the defect. The arm's dose,
+> priced on the mechanical index, sits level with the lowest beneficial nerve exposure.
+
 > **Corrected by report 189.** The `ROBUSTLY_OPEN` verdict below is **withdrawn**:
 > it was produced by charging the effector's engagement twice (the requirement
 > already contains it) and by applying the duty cycle as a multiplier on the marked

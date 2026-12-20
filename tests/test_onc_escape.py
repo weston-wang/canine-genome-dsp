@@ -24711,3 +24711,91 @@ def test_report_189_corrected_corners_are_sensitive_not_refused_and_close_nothin
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.load_bearing is True
     assert len(escape.what_the_window_correction_does_not_establish()) == 7
+
+
+def test_report_190_the_marked_fraction_was_measured_not_unmeasured() -> None:
+    """Report 190: reports 188 and 189 swept a quantity the mechanism's own source reports."""
+    found = escape.the_fraction_was_measured_all_along()
+    assert found["conditions_reported"] == 7
+    assert found["cell_lines"] == 2
+    assert found["reports_that_swept_it"] == ("188", "189")
+    # The highest fraction needs a transfection; the best deliverable corner is far lower.
+    assert found["highest_fraction_any_condition"] == 0.52
+    assert found["highest_fraction_reached_without_transfection"] == 0.24
+    assert found["the_best_corner_needs_a_transfection"] is True
+    # Every measurement carries a real PMID and is a genuine fraction.
+    for measurement in escape.measured_marking_fractions():
+        assert measurement.pmid.isdigit()
+        assert 0.0 <= measurement.marked_fraction <= 1.0
+        assert measurement.species == "human"
+    with pytest.raises(ValueError):
+        escape.MarkingMeasurement("X", "dog", "y", 1.5, 0.1, False, "1")
+    with pytest.raises(ValueError):
+        escape.MarkingMeasurement("X", "dog", "y", 0.5, 0.1, False, "not-a-pmid")
+
+
+def test_report_190_the_measured_maximum_clears_neither_requirement() -> None:
+    """Report 190: the arm is refuted on the measurement, not open for want of one."""
+    decided = escape.decide_measured_marking_fraction()
+    assert decided["status"] == "REFUTED ON MEASURED DATA"
+    assert decided["measured_maximum_clears_neither"] is True
+    best = decided["highest_measured_marked_fraction"]
+    assert best < decided["requirement_at_the_ceiling_rate"]
+    assert best < decided["requirement_at_the_binding_rate"]
+    # Shortfalls are folds, so every one must exceed unity, and the binding one must be worst.
+    folds = decided["shortfall_fold"]
+    assert all(f > 1.0 for f in folds.values())
+    assert folds["binding_requirement"] > folds["easiest_requirement"]
+    assert folds["binding_without_transfection"] > folds["binding_requirement"]
+    # Refuting an arm is not moving a route.
+    assert decided["route_moved"] is False
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["programme_verdict"] == "NOT DURABLE"
+    assert decided["canine_evidence_for_this_arm"] == 0
+
+
+def test_report_190_the_ceiling_report_188_enforced_was_an_optical_one() -> None:
+    """Report 190: an optical fluence cannot bound an acoustic exposure."""
+    error = escape.the_ceiling_was_in_the_wrong_unit_class()
+    assert error["value_mj_cm2"] == escape.NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2
+    assert "LIGHT fluence" in error["what_it_actually_is"]
+    assert "33470897" in error["what_it_actually_is"]
+    assert error["recorded_as"].startswith("a defect fixed")
+    assert error["actually_was"].startswith("a defect introduced")
+    # The constant itself is fine where it lives; only its application here is withdrawn.
+    assert error["the_constant_is_legitimate_where_it_lives"] is True
+    assert "application" in error["withdrawn_here"]
+    # Report 178 named this blind spot and no detector was ever built for it.
+    assert "unit-within-dimension" in error["the_detector_that_would_have_caught_it"]
+    named = escape.the_chain_is_unit_consistent()
+    assert named["detector_types_durations_by_dimension_only"] is True
+    assert "unit-within-dimension" in named["detector_cannot_see_this_class"]
+
+
+def test_report_190_the_acoustic_dose_is_priced_on_the_mechanical_index() -> None:
+    """Report 190: the right metric for a non-thermal mechanism, and the transfer direction."""
+    acoustic = escape.the_acoustic_dose_is_inside_the_nerve_envelope()
+    assert acoustic["nerve_envelope_is_non_thermal"] is True
+    assert acoustic["nerve_envelope_pmid"] == "27102358"
+    # Intensity alone makes the arm look 32-fold safe; the index says it is not.
+    assert acoustic["intensity_fold_below_the_lowest_beneficial_nerve_dose"] > 30.0
+    assert 0.9 < acoustic["mechanical_index_ratio_to_the_lowest_beneficial_dose"] < 1.1
+    assert acoustic["mechanical_index_ratio_to_the_highest_tolerated_dose"] < 1.0
+    assert acoustic["cumulative_time_fold_longer_than_any_nerve_session"] == 24.0
+    assert "UNTESTED ON DURATION" in acoustic["verdict"]
+    # The index must scale with the square root of intensity and inversely with sqrt(frequency).
+    assert math.isclose(escape.mechanical_index_ratio(400.0, 1.0, 100.0, 1.0), 2.0)
+    assert math.isclose(escape.mechanical_index_ratio(100.0, 0.25, 100.0, 1.0), 2.0)
+    assert math.isclose(escape.mechanical_index_ratio(50.0, 2.0, 50.0, 2.0), 1.0)
+    for bad in ((0.0, 1.0, 1.0, 1.0), (1.0, 0.0, 1.0, 1.0), (1.0, 1.0, -1.0, 1.0)):
+        with pytest.raises(ValueError):
+            escape.mechanical_index_ratio(*bad)
+    # Acoustic energy density is intensity x time x duty, and each argument is validated.
+    assert math.isclose(escape.acoustic_energy_density_j_cm2(1000.0, 10.0, 0.5), 5.0)
+    for bad_energy in ((0.0, 10.0, 0.5), (10.0, 0.0, 0.5), (10.0, 10.0, 0.0), (10.0, 10.0, 1.5)):
+        with pytest.raises(ValueError):
+            escape.acoustic_energy_density_j_cm2(*bad_energy)
+    claim = escape.measured_marking_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is True
+    assert len(escape.what_the_measurement_does_not_establish()) == 9

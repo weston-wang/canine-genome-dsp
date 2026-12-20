@@ -2250,6 +2250,61 @@
         "route_status": "PARTIAL",
         "programme_verdict": "NOT DURABLE",
         "process_failure_recorded": "report 150's defect committed in the refusing direction: an unsourced duty floor of 0.05 made a bracket that could not have admitted. No detector in reports 119-187 would have caught either error; both were found by re-reading the module."
+      },
+      {
+        "id": "CP-164",
+        "title": "The mechanoptotic marking fraction is measured in seven conditions and caps at 0.52, refuting the arm; report 188's enforced fluence ceiling was an optical one",
+        "module": "canine_onc.escape.l6_measured_marking_fraction",
+        "report": "reports/190_the_number_was_on_the_page.md",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-162",
+          "CP-163"
+        ],
+        "route": "L6",
+        "disease": "lymphoma",
+        "subcompartment": "peripheral nerve (neurolymphomatosis)",
+        "arm_status": "REFUTED ON MEASURED DATA",
+        "measured_marking_fractions": {
+          "source_pmid": "34589605",
+          "conditions_reported": 7,
+          "cell_lines": [
+            "MDA-MB-231 (human breast carcinoma)",
+            "A375p (human melanoma)"
+          ],
+          "highest_any_condition": 0.52,
+          "highest_any_condition_requires_transfection": true,
+          "highest_without_transfection": 0.24,
+          "requirement_at_the_binding_rate": 0.8558,
+          "requirement_at_the_ceiling_rate": 0.7093,
+          "shortfall_fold_binding": 1.646,
+          "shortfall_fold_easiest": 1.364,
+          "shortfall_fold_binding_without_transfection": 3.566,
+          "shortfall_fold_easiest_without_transfection": 2.955
+        },
+        "unit_class_error_found": {
+          "constant": "NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2",
+          "what_it_is": "maximum tolerated LIGHT fluence, topical aminolevulinic acid photodynamic trial, PMID 33470897",
+          "what_report_188_applied_it_to": "a mechanical, non-sensitised 33 kHz acoustic exposure",
+          "recorded_at_report_188_as": "a defect fixed, bound enforcement 1 -> 0",
+          "actually_was": "a defect introduced; the verdict was arbitrary",
+          "named_but_unbuilt_detector": "unit-within-dimension, named by l6_one_sided_bound_estimator at report 178"
+        },
+        "acoustic_dosimetry": {
+          "arm": "33 kHz, 7.7 mW/cm2, 50% duty, 2 h (PMID 34589605)",
+          "nerve_envelope": "1 MHz, 20% duty, 250/500/750 mW/cm2 SATA, 5 min every other day, 12 weeks, non-thermal by needle thermometry (PMID 27102358)",
+          "mechanical_index_ratio_to_lowest_beneficial": 0.966,
+          "mechanical_index_ratio_to_highest_tolerated": 0.558,
+          "cumulative_time_fold_longer": 24.0,
+          "verdict": "PLAUSIBLE ON THE MECHANICAL INDEX, UNTESTED ON DURATION",
+          "previously": "UNDETERMINED"
+        },
+        "canine_evidence_for_this_arm": 0,
+        "route_moved": false,
+        "route_status": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "negative_result": "The arm is refuted rather than closed or open. Recorded as a first-class output per AGENTS.md.",
+        "remaining_lead": "the RhoA V14 corner shows the ceiling is contractility-limited, not intrinsic; no contractility agonist with endoneurial access is priced, and none is invented"
       }
     ],
     "proposed": [

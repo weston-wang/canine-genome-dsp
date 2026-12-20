@@ -1,5 +1,11 @@
 # 189 — The refusal was my own arithmetic
 
+> **Corrected by report 190.** The scrambled fraction swept here is **measured** in the
+> mechanism's own source: seven conditions, two cell lines, maximum 0.52 (0.24 without a
+> transfection) against the 0.8558 requirement derived below. Sweeping it was report 150's
+> defect in a third form, and the arm is **refuted on measured data**. The corrected
+> operator and its thresholds stand; only the treatment of the fraction as unmeasured goes.
+
 **Route:** L6 (sanctuary), lymphoma. **Sub-compartment:** peripheral nerve
 (neurolymphomatosis) — the binding one, per report 187.
 **Module:** `canine_onc.escape.l6_marking_window_correction`

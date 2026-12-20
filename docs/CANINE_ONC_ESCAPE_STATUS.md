@@ -6129,3 +6129,44 @@ quoting a value to correct its use is still quoting it); saturation scan 7 -> 8 
 hand triage of `minimum_feasible_duty_cycle` as an **INTENTIONAL CLAMP** (a 1/2000 duty grid,
 binding two orders of magnitude above the resident bracket); typed constants 243 -> 244
 (`INTERVAL_SEARCH_DAYS`). No detector was retuned to make a count match.
+
+### Report 190 — the number was on the page (`l6_measured_marking_fraction`)
+
+**Reports 188 and 189 swept a quantity their own source measures.** PMID 34589605 reports the
+Annexin V-positive fraction for seven conditions in two human tumour cell lines:
+
+| Condition | Annexin V+ | control |
+|---|---|---|
+| MDA-MB-231, 33 kHz US alone | 0.13 | 0.06 |
+| MDA-MB-231, paclitaxel 10 nM + US | 0.17 | 0.13 |
+| MDA-MB-231, nocodazole 50 nM + US | 0.20 | 0.10 |
+| A375p melanoma, US alone | 0.14 | 0.06 |
+| **A375p, nocodazole 50 nM + US** | **0.24** | 0.12 |
+| **MDA-MB-231, RhoA V14 transfection + US** | **0.52** | 0.18 |
+| MDA-MB-231, Piezo1 KD + US (control) | 0.10 | 0.10 |
+
+Against report 189's requirement of 0.8558 (binding rate) and 0.7093 (ceiling rate), the
+measured maximum clears **neither**: short by 1.65x and 1.36x, and the 0.52 corner needs a
+transfection with no in-situ route to a nerve trunk. Without one the maximum is 0.24, short by
+3.57x and 2.96x. **Arm status: REFUTED ON MEASURED DATA.**
+
+**Report 188's "defect fixed" was a defect introduced.** The enforced ceiling,
+`NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2 = 100.0`, is a maximum tolerated **light** fluence
+from a photodynamic trial (PMID 33470897), applied to a mechanical, non-sensitised 33 kHz
+acoustic arm. This is the unit-within-dimension blind spot `l6_one_sided_bound_estimator` named
+at report 178; no detector was ever built for it, and `kind_agreement_audit`'s dimensional
+vocabulary cannot see it.
+
+Priced in the right unit class against a measured non-thermal rat sciatic nerve envelope
+(PMID 27102358: 1 MHz, 20% duty, 250/500/750 mW/cm2 SATA, 5 min every other day, 12 weeks,
+needle thermometry showing no temperature change at any intensity), the arm's 7.7 mW/cm2 at
+33 kHz sits at a **mechanical index ratio of 0.97 to the lowest beneficial nerve dose** and
+0.56 to the highest tolerated one, with sessions 24x longer. Intensity alone would have called
+it 32-fold safe; the index says otherwise, because MI goes as sqrt(I)/sqrt(f) and this arm is
+30-fold lower in frequency. **Fluence feasibility: PLAUSIBLE ON THE MECHANICAL INDEX, UNTESTED
+ON DURATION** -- settled by fixing a unit error, not by acquiring data.
+
+**It does not close L6.** `route_moved: False`, `route_status: PARTIAL`,
+`programme_verdict: NOT DURABLE`. The one remaining lead is that the RhoA corner shows the
+ceiling is contractility-limited rather than intrinsic; no contractility agonist with
+endoneurial access is priced, and none is invented.
