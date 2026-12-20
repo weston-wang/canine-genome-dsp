@@ -5413,3 +5413,53 @@ A second, distinct finding: **a product of independently bracketed factors read 
 corner.** `corner_pessimism_audit` checks that values sit at the pessimistic end of their own
 brackets; nothing checks whether a *product* is being read at a joint corner whose constituent
 conditions never co-occur. `r`'s floor was such a corner for 86 reports.
+
+## Report 198 — the faster cycle reading and canine LILRB1 orthology
+
+Report 198 opened the third factor of report 133's resident effector rate, the cycle bound `tau`, and
+found that the reading which clears every corner is licensed by a combination whose third member has
+no canine target. Eight limits, from
+`canine_onc.escape.l6_tau_lever_orthology.what_the_orthology_check_does_not_establish()`:
+
+1. **The orthology finding is a database absence, not a demonstrated absence in the animal.** Ensembl
+   reporting no canid in the LILRB1 homology table is the absence of an assignable ortholog in one
+   comparative-genomics pipeline. NCBI's ortholog table could not be read — its pages refused
+   automated fetching — so a second database has not been consulted. This is the governing limit.
+2. The four dog candidate genes were identified only by homology to mouse `Pirb` and mouse `Lilrb3`.
+   Their expression on canine macrophages, their ligands and their signalling are all unexamined.
+3. No canine LILR-family expression datum was sought in the literature, only in genome annotations. A
+   functional study could exist that these queries would not find.
+4. The sequential cycle reading is itself an in vitro human reading. Even with the triple available
+   it would remain a transfer into canine peripheral nerve, and report 132's own surviving question —
+   whether an in-vitro engulf-to-re-arm interval transfers to a macrophage in vivo — is untouched.
+5. `events_observed = 3` is read off a static fluorescence micrograph with no kinetics. The 2 h is
+   the co-culture duration from Methods, not a measured inter-engulfment interval, so **both**
+   readings are bounds on a quantity that was never timed.
+6. The provenance correction changes no published number, because report 133 used the conservative
+   reading. A reader should not take report 198 as revising any arithmetic.
+7. **The perivascular arm is not rewritten.** Report 132's published text still names LILRB1
+   co-blockade as a member of a strict conjunction, and report 198 records the problem rather than
+   fixing it, so the two can be read inconsistently until that arm is revisited.
+8. Everything report 197 listed as unestablished remains so: both other rate factors are still
+   transfers, L6 still does not apply the margin guard, and report 120's spatial rule still applies
+   independently.
+
+### Two errors in one provenance string
+
+`measured_cycle_bound_days()`'s source string misdescribes PMID 36389667 Figure 3A twice. The figure
+shows three macrophages that engulfed **one, three, or none**, not three macrophages each having
+engulfed three — an error in the programme's favour, since `events_observed = 3` is one macrophage's
+count. And the condition is the **triple** (rituximab + CD47-IgGσ + **LILRB1-IgGσ**) cited as the
+double. The second error is load-bearing: LILRB1 blockade is the antibody producing the serial
+engulfment the faster reading depends on. **The string itself has not been corrected in place** —
+report 198 records the correction in its own module and in the banner on report 132, which is a live
+inconsistency of the same kind as `l6_barrier_modulation.py:412`'s citation of report 135's retired
+ceiling.
+
+### Target orthology — a fourth defect class, named and not detected
+
+After composition/arm class (197), endpoint class (193) and unit-within-dimension (178): **an arm
+whose mechanism requires a molecular target whose canine counterpart is unestablished.** It is what
+invariant 2 and `canine_onc.orthology` exist to catch, and it was not caught, because the arm was
+priced on an effect size rather than on a target. A candidate detector — every arm naming an antibody
+target, resolved against canine orthology — is **named here and not built**.

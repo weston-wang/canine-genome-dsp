@@ -25513,3 +25513,120 @@ def test_report_197_the_floor_moves_and_the_route_does_not() -> None:
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["verdict"] != "DURABLE"
+
+
+def test_report_198_the_two_cycle_readings_differ_by_exactly_two_fold() -> None:
+    """The gap the whole route turns on is a factor of two, and both readings are the repo's own."""
+    from canine_onc.escape.l6_perivascular_effector_composition import measured_cycle_bound_days
+    from canine_onc.escape.l6_tau_lever_orthology import (
+        the_sequential_reading_belongs_to_the_triple,
+    )
+
+    bound = measured_cycle_bound_days()
+    assert bound.assay_hours == 2.0
+    assert bound.events_observed == 3
+    # conservative = assay / 1 cycle; sequential = assay / (events - 1). 2 h vs 1 h.
+    assert bound.conservative_days == pytest.approx(2.0 / 24.0)
+    assert bound.sequential_days == pytest.approx(1.0 / 24.0)
+
+    reading = the_sequential_reading_belongs_to_the_triple()
+    assert reading["they_differ_by_fold"] == pytest.approx(2.0)
+    assert "LILRB1" in str(reading["what_licenses_the_faster_reading"])
+
+
+def test_report_198_the_faster_reading_clears_every_corner_and_the_slower_one_does_not() -> None:
+    """The finding that makes the orthology question load-bearing rather than incidental."""
+    from canine_onc.escape.l6_tau_lever_orthology import tau_reading_corner_table
+
+    corners = tau_reading_corner_table()
+    # 2 readings x 2 arms x 2 E:T ends x 2 bars.
+    assert len(corners) == 16
+
+    sequential = [c for c in corners if c.tau_reading == "sequential"]
+    conservative = [c for c in corners if c.tau_reading == "conservative"]
+    assert len(sequential) == len(conservative) == 8
+
+    # Every sequential corner clears, including the double-worst under the margin guard.
+    assert all(c.clears for c in sequential)
+    double_worst = min(sequential, key=lambda c: c.margin_fold)
+    assert double_worst.arm == "microglia, Ccr2 null"
+    assert double_worst.bar_label == "guarded"
+    assert double_worst.margin_fold == pytest.approx(1.3248, abs=1e-4)
+
+    # The conservative reading does not: three corners fail, report 197's best sits at 1.011x.
+    assert sum(1 for c in conservative if c.clears) == 5
+    assert min(c.margin_fold for c in conservative) == pytest.approx(0.6624, abs=1e-4)
+    best_unguarded_het = next(
+        c
+        for c in conservative
+        if c.arm == "microglia, Ccr2 heterozygous"
+        and c.bar_label == "unguarded"
+        and c.margin_fold < 1.5
+    )
+    assert best_unguarded_het.margin_fold == pytest.approx(1.0110, abs=1e-4)
+
+
+def test_report_198_the_third_antibody_has_no_assignable_canine_ortholog() -> None:
+    """Invariant 2 applied to a target rather than to a value."""
+    from canine_onc.escape.l6_tau_lever_orthology import (
+        DOG_LILR_FAMILY_CANDIDATES,
+        FIGURE_3A_ANTIBODIES,
+        LILRB1_ONE_TO_ONE_ORTHOLOGS,
+        the_cycle_bound_cites_the_wrong_condition,
+        the_dog_has_the_family_not_the_gene,
+        the_third_member_has_no_canine_target,
+    )
+
+    # The figure is the triple; the platform's provenance string names two of the three.
+    assert len(FIGURE_3A_ANTIBODIES) == 3
+    assert any("LILRB1" in a for a in FIGURE_3A_ANTIBODIES)
+    correction = the_cycle_bound_cites_the_wrong_condition()
+    assert "LILRB1" not in correction["platform_string_says"]
+    assert "LILRB1" in correction["figure_legend_says"]
+    # No published number moves: report 133 used the conservative reading.
+    assert correction["arithmetic_affected"] is False
+
+    orthology = the_third_member_has_no_canine_target()
+    assert LILRB1_ONE_TO_ONE_ORTHOLOGS == 0
+    assert orthology["one_to_one_orthologs_in_any_species"] == 0
+    assert orthology["canidae_in_the_table"] == ()
+    # Four other carnivores are present, so the dog's absence is not a pipeline gap.
+    assert len(orthology["carnivores_in_the_table"]) == 4
+
+    family = the_dog_has_the_family_not_the_gene()
+    assert len(DOG_LILR_FAMILY_CANDIDATES) == 4
+    assert all(g.startswith("ENSCAFG") for g in DOG_LILR_FAMILY_CANDIDATES)
+    assert family["all_relations_are"] == "ortholog_many2many"
+    assert family["the_same_four_answer_both_queries"] is True
+
+
+def test_report_198_decision_vindicates_report_133_and_does_not_move_the_route() -> None:
+    """A refusal of a published arm's third member. The route does not move."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_tau_lever_orthology import (
+        decide_tau_lever_orthology,
+        report_133s_conservative_choice_is_vindicated,
+        tau_lever_orthology_claim,
+        what_the_orthology_check_does_not_establish,
+    )
+
+    vindication = report_133s_conservative_choice_is_vindicated()
+    assert vindication["report_133_used"] == "conservative_days"
+    assert vindication["published_arithmetic_unchanged"] is True
+    assert vindication["fold_discarded"] == pytest.approx(2.0)
+
+    decision = decide_tau_lever_orthology()
+    assert decision["route_moved"] is False
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert "L6" in decision["program_partial"]
+    assert decision["on_the_sequential_reading"]["corners_clearing"] == 8
+    assert decision["on_the_conservative_reading"]["corners_clearing"] == 5
+    # Report 197's margin is restated unchanged; this report does not improve it.
+    assert decision["report_197_margin_unchanged"]["unguarded"] == pytest.approx(1.0110)
+    assert "NO CANINE TARGET" in decision["status"]
+
+    # The orthology finding is a database absence, and the claim says so.
+    claim = tau_lever_orthology_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert "database absence" in claim.provenance.note
+    assert len(what_the_orthology_check_does_not_establish()) == 8

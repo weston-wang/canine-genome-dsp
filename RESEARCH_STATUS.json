@@ -2614,6 +2614,34 @@
         "named_combination": "marking at the measured 0.24 (report 190, MEASURED) + the recruitment-competent phagocytic index increment 0.1060 (cd47_phagocytic_arm; Hu5F9-G4 is PMID 30602457's own agent) + an effector-to-target ratio above 0.3921 under the guarded bar (l6_mobilisation_arm, AMD3100 in 18 dogs); 91.7% of the measured E:T bracket already lies above that threshold",
         "falsification": "a phagocytic index increment and an effector-to-target ratio measured in peripheral nerve, in any species, under an opsonising arm with monocyte recruitment intact; failing that, a canine E:T in nerve above 0.3921 closes the route's arithmetic at the guarded bar while leaving the increment transferred",
         "status": "THE FLOOR WAS A KNOCKOUT TIMES A WORST CASE; THE MEASURED MARKING FRACTION SUFFICES OVER THE CORRECTED BRACKET; THE TRANSFER AND THE MARGIN KEEP THE ROUTE OPEN"
+      },
+      {
+        "id": "CP-172",
+        "title": "The faster cycle reading belongs to an antibody the dog has no target for",
+        "report": "reports/198_the_faster_cycle_reading_belongs_to_an_antibody_the_dog_has_no_target_for.md",
+        "module": "canine_onc.escape.l6_tau_lever_orthology",
+        "corrects": [
+          "CP-171"
+        ],
+        "claim_level": "computationally_predicted",
+        "grade": "MEASURED",
+        "scope": "population",
+        "route": "L6",
+        "disease": "lymphoma",
+        "finding": "Report 133's cycle bound has two defensible readings exactly two-fold apart, and the route turns on which applies: at the sequential reading all 8 corners of recruitment arm by effector-to-target by bar clear, the double-worst corner clearing even the margin-guarded bar at 1.3248x, while at the conservative reading 5 of 8 clear and report 197's best sits at 1.0110x. The faster reading is licensed by serial engulfment, which PMID 36389667 reports occurred in particular under rituximab plus CD47 plus anti-LILRB1 antibodies. The platform's provenance string for that bound names only the first two antibodies, citing a triple-combination figure as a double-combination result.",
+        "orthology_finding": "Ensembl returns 134 homology relations for human LILRB1 (ENSG00000104972) across 43 species with zero ortholog_one2one and 20 human within-species paralogs; no canid appears in a table containing giant panda, American black bear, polar bear and American mink; the four dog genes homologous to mouse Pirb are the same four homologous to mouse Lilrb3, a family-level and not a gene-level correspondence.",
+        "defect_class": "target orthology (new; named here, detector not built)",
+        "route_moved": false,
+        "program_verdict": "NOT DURABLE",
+        "published_arithmetic_unchanged": true,
+        "vindicates": "report 133's choice of the conservative cycle reading, and supplies its reason",
+        "withdraws": "the LILRB1 co-blockade member of report 132's perivascular arm, pending identification of which of four dog LILR/PIR-family genes carries the function",
+        "falsification": "identify which of ENSCAFG00845002074, ENSCAFG00845002278, ENSCAFG00845002306 and ENSCAFG00845002346 encodes an MHC class I-binding inhibitory receptor on canine macrophages, and whether blocking it promotes serial phagocytosis of canine lymphoma cells under anti-CD20 plus CD47 blockade",
+        "limits": 8,
+        "evidence": [
+          "PMID 36389667 Figure 3A legend and Results (full text, PMC9647079)",
+          "Ensembl REST homology endpoint, ENSG00000104972 and mouse Pirb/Lilrb3/Lilrb4 against canis_lupus_familiaris, queried for this report"
+        ]
       }
     ],
     "proposed": [

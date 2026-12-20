@@ -1,5 +1,7 @@
 # 197 — The effector rate was a product, and its floor described no patient
 
+> **Follow-up (report 198).** The third factor, the cycle bound `tau`, has two defensible readings two-fold apart. On the faster one every corner here clears, including the double-worst under the margin guard at 1.3248×. The faster reading is licensed only by a triple combination whose third member, LILRB1 blockade, has no assignable canine target, so this report's 1.0110× / 0.9002× margins stand unchanged. See `reports/198_the_faster_cycle_reading_belongs_to_an_antibody_the_dog_has_no_target_for.md`.
+
 **Status:** the most consequential correction in the L6 sequence. The route is **not** promoted.
 L6 remains PARTIAL and the programme remains NOT DURABLE. But for the first time in 87 reports the
 **measured** marking fraction suffices, and the requirement has moved off the marking term.

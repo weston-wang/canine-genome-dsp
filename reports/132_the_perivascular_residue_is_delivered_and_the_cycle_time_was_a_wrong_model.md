@@ -1,5 +1,7 @@
 # Report 132 — The perivascular residue is delivered, and its cycle time was a wrong model, not a missing measurement
 
+> **Correction (report 198).** The provenance string for this report's cycle bound names rituximab and CD47 blockade; PMID 36389667's Figure 3A is the **triple**, adding LILRB1-IgGσ, and the serial engulfment behind `sequential_days` is a property of that triple. The arm proposed here names LILRB1 co-blockade as a member of a strict conjunction; Ensembl assigns no canine ortholog of human LILRB1, so that member has no named canine target. The conservative reading this report chose is unaffected and is vindicated by that finding. See `reports/198_the_faster_cycle_reading_belongs_to_an_antibody_the_dog_has_no_target_for.md`.
+
 **Status:** computationally_predicted. **Route verdict: L6 remains PARTIAL. Lymphoma remains
 9 CLOSED / 1 PARTIAL / 0 OPEN → NOT DURABLE.** Nothing here promotes a route.
 

@@ -6460,3 +6460,34 @@ constituent conditions never co-occur, which `corner_pessimism_audit` does not c
 
 **Route status.** `route_moved: False`. L6 remains **PARTIAL**; `program_closure_summary()` returns
 9 closed, `('L6',)` partial, `()` open, verdict **NOT DURABLE**.
+
+## Report 198 — `l6_tau_lever_orthology`
+
+**Inventory.** `CycleBound` and both its readings (`conservative_days`, `sequential_days`) are report
+132's (`l6_perivascular_effector_composition`), which also identified LILRB1 as the `tau` lever and
+stated the strict conjunction of its proposed arm. The effector-to-target bracket and
+`MICROGLIAL_PHAGOCYTIC_INDEX` are report 129's (`l6_effector_reach`). `required_resident_rate` and the
+recruitment-arm correction are report 197's (`l6_effector_rate_factorisation`). The measured marked
+fraction is report 190's. `GUARDED_BAR_PER_DAY` is read from `l6_peripheral_nerve_sanctuary`. Nothing
+is retyped and no numbers are ported from another branch; the Ensembl queries were made for this
+report.
+
+**Result.** The two cycle readings differ by exactly 2.0000×. Across the full 16-corner grid (reading
+× recruitment arm × E:T end × bar), **all 8 sequential corners clear** — the double-worst (CCR2-null
+arm, worst E:T, margin-guarded bar) at **1.3248×** — while only 5 of 8 conservative corners clear and
+report 197's best sits at 1.0110×. The faster reading is licensed by serial engulfment, which PMID
+36389667 reports "occurred in particular when rituximab was combined with CD47 and anti-LILRB1
+antibodies". The platform's provenance string for that bound names only rituximab and CD47 blockade:
+a triple-combination figure cited as a double-combination result. Ensembl returns 134 homology
+relations for human LILRB1 across 43 species with **zero one-to-one orthologs** and 20 human
+within-species paralogs; **no canid appears** in a table containing giant panda, American black bear,
+polar bear and American mink; and the four dog genes homologous to mouse `Pirb` are the same four
+homologous to mouse `Lilrb3` — family-level, not gene-level. Sweeping `tau` across the gap:
+`heterozygous__unguarded` ROBUSTLY_CLOSED, the other three PARAMETER_SENSITIVE.
+
+**Route status.** **L6 remains OPEN**; `route_moved: False`; `program_closure_summary()` unchanged at
+9 closed / `('L6',)` partial / `()` open → NOT DURABLE. Report 133's conservative choice is
+**vindicated**, and now for a stated reason: it discards exactly the advantage a canine programme
+cannot have. Report 132's perivascular arm must drop its LILRB1 member or name which of four dog
+genes carries the function — recorded, not rewritten. Report 197's margins stand unchanged. New
+defect class **target orthology**, named and not detected.
