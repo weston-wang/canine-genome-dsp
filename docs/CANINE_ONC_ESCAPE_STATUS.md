@@ -6203,3 +6203,39 @@ with the transfection-only 0.52 is also 0/2002; only ceiling rate with 0.52 move
 
 Report 190's refutation survives with the margin reduced from 1.65x to 1.50x at the binding
 corner. **`route_moved: False`, `route_status: PARTIAL`, `programme_verdict: NOT DURABLE`.**
+
+### Report 192 — the composition is sufficient where the disease is focal (`l6_marking_composition`)
+
+The combination reports 188-191 never computed. Of report 188's three marking nodes, two are
+field-delivered: radiation via eIF2alpha/calreticulin, and 33 kHz ultrasound via Ca2+/TMEM16F.
+CD47 engagement is excluded -- it needs an antibody across a blood-nerve barrier
+`l6_diseased_nerve_permeability` found intact on the canine evidence.
+
+Report 137 established the radiation node's ecto-calreticulin statistic yields a **floor**, not a
+ceiling, rising with overlap. Report 190 measured the ultrasound node at **0.24** deliverable.
+
+| spread | radiation floor | worst correlation | independent |
+|---|---|---|---|
+| 1.0 | 0.5013 | 0.5013 | **0.6210** |
+| 1.8 | 0.6276 | 0.6276 | **0.7170** |
+| 3.5 | 0.7614 | 0.7614 | **0.8187** |
+
+Monte Carlo over the declared seeding range (log-uniform, 2002 samples per corner) gives **three
+ROBUSTLY_CLOSED corners** -- the first robust closure of any corner in this sequence. Every one is
+at the **ceiling** effector rate and in the **field-enclosable** stratum. The binding corner
+(floor rate, non-enclosable) is **ROBUSTLY_OPEN 0/2002**.
+
+**Why it does not close the route.** Radiation reach is a field, and a field is focal.
+`FIELD_ENCLOSABLE_CANINE_REPORTS = 1`: of four canine neurolymphomatosis reports exactly one
+describes involvement a single field could enclose (PMID 21900543, femoral nerve alone); the
+others are spinal nerve roots and ganglia (PMID 40702997), radial nerves with caudal brachial
+plexus and C8 spinal nerve (PMID 24419974), and "peripheral nerve bundles infiltrated in various
+organs" (PMID 30129396). In the non-enclosable stratum the composition collapses to the
+ultrasound node alone at 0.24, which report 190 refuted. Report 120's least-accessible rule makes
+that stratum binding; its share is Beta(4, 2), mean 0.667, 95th percentile 0.924.
+
+This is a **named structural reason** for L6's standing PARTIAL status rather than a missing
+measurement: the one node that marks enough is focal, and the disease is characteristically not.
+Report 126's `L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM` predicted exactly this.
+
+**`route_moved: False`, `route_status: PARTIAL`, `programme_verdict: NOT DURABLE`.**

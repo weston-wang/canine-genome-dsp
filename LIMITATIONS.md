@@ -5169,3 +5169,32 @@ Corrects report 166's placeholder. Limits:
   rate literals; they are now computed. Census 30/14/3 before the fix, 24/10/1 after. One
   prose-only value remains (0.5792 in the docstring), the same class reports 188 and 189
   recorded, and is re-pinned rather than reworded. Typed constants 244 -> 245.
+
+## Report 192 — the marking composition (`l6_marking_composition`)
+
+- **Independence across nodes is an UPPER bound on completeness**, exactly as
+  `l6_target_marking_term` states for independence across fractions. Cells both radioresistant
+  and mechanically shielded push the composition toward `max(p1, p2)`, where the second node
+  contributes nothing. Both ends are reported; neither is measured.
+- **No canine ecto-calreticulin measurement exists in any lineage.** The radiation node's floor
+  is derived from a human carcinoma statistic (PMID 31807524).
+- **The floor depends on a marked-population geometric spread the source study does not
+  report.** Whether the composition clears the binding corner turns on that unreported spread:
+  report 137's finding restated, not resolved.
+- **The ultrasound fraction is human breast carcinoma and melanoma in vitro**, no lymphoma line,
+  no canine data.
+- **The field-enclosable count is 1 of 4 case reports, not a cohort.** The Beta(2, 4) posterior
+  quantifies that ignorance rather than reducing it, and case reports are a biased sample of
+  presentations.
+- **No radiation dose to a nerve trunk is priced.** Whether the enclosable stratum could receive
+  a marking course within peripheral-nerve tolerance is a separate question this module assumes
+  away rather than answers.
+- **The 33 kHz field's reach to a nerve trunk is not demonstrated in any species.** It is treated
+  as reaching the compartment in the enclosable stratum only because the radiation field defines
+  that stratum.
+- **Every robustly closed corner is conditional on two things at once**: the effector rate at its
+  ceiling rather than its floor (against report 120's least-accessible rule), and the disease
+  being focal (1 in 4 canine reports). Neither holds at the binding corner, which is
+  ROBUSTLY_OPEN 0/2002.
+- **The route does not move.** A composition sufficient in a minority stratum is not a closure,
+  and invariant 7 forbids promoting it to one.

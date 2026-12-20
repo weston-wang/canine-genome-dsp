@@ -24903,3 +24903,96 @@ def test_report_191_the_arm_stays_refuted_across_the_whole_declared_range() -> N
     assert claim.provenance.scope_fraction == 1e-3
     assert claim.provenance.scope_basis
     assert len(escape.what_the_scope_correction_does_not_establish()) == 7
+
+
+def test_report_192_composes_the_two_field_delivered_nodes() -> None:
+    """Report 192: the composition the directive asked for, computed for the first time."""
+    table = escape.composition_table()
+    assert len(table) == 5
+    for row in table:
+        # Independence is always the optimistic end; worst correlation is just the larger node.
+        assert row.worst_correlation <= row.independent
+        assert row.the_second_node_adds_nothing_at_worst_correlation is True
+        assert row.ultrasound_fraction == 0.24
+    # The radiation node is a FLOOR that rises with overlap, per report 137.
+    floors = [row.radiation_floor for row in table]
+    assert floors == sorted(floors)
+    assert floors[0] == 0.5013
+    assert floors[-1] == 0.7614
+    # max for worst correlation, product of complements for independence.
+    assert escape.composed_marked_fraction(0.5, 0.24) == (0.5, 1.0 - 0.5 * 0.76)
+    assert escape.composed_marked_fraction(0.0, 0.24) == (0.24, 0.24)
+    for bad in ((1.5, 0.2), (0.2, -0.1)):
+        with pytest.raises(ValueError):
+            escape.composed_marked_fraction(*bad)
+    with pytest.raises(ValueError):
+        escape.ComposedFraction(0.5, 0.24, 1.0, 0.9, 0.6)
+
+
+def test_report_192_the_composition_clears_a_floor_rate_corner_for_the_first_time() -> None:
+    """Report 192: no earlier arm or composition in this sequence cleared one."""
+    clears = escape.the_composition_clears_where_the_disease_is_focal()
+    assert clears["first_composition_to_clear_a_floor_rate_corner"] is True
+    # The single node alone clears nothing -- that is report 190's refutation.
+    assert clears["the_ultrasound_node_alone_clears"] == ()
+    assert clears["composition_range_independent"] == (0.621, 0.8187)
+    assert clears["composition_range_worst_correlation"] == (0.5013, 0.7614)
+    # The binding corner needs the widest overlap, and only under independence.
+    assert clears["binding_corner_cleared_under_independence_at_spreads"] == (3.5,)
+    assert clears["binding_corner_cleared_under_worst_correlation_at_spreads"] == ()
+    # Ceiling-rate corners are cleared at every spread, including clean separation.
+    for spread, names in clears["corners_cleared_under_independence"].items():
+        assert "ceiling_rate_optimistic_share" in names, spread
+
+
+def test_report_192_the_binding_stratum_has_no_radiation_field() -> None:
+    """Report 192: a field is focal and three of four canine reports are not enclosable."""
+    from canine_onc.escape.l6_target_marking_term import FIELD_ENCLOSABLE_CANINE_REPORTS
+
+    stratum = escape.the_binding_stratum_has_no_radiation_field()
+    assert stratum["radiation_floor_in_this_stratum"] == 0.0
+    assert stratum["collapses_to_the_single_node"] is True
+    assert stratum["composition_collapses_to"] == 0.24
+    assert stratum["corners_cleared_in_this_stratum"] == ()
+    assert stratum["report_190_already_refuted_this"] is True
+    posterior = escape.enclosable_fraction_posterior()
+    assert posterior["field_enclosable"] == FIELD_ENCLOSABLE_CANINE_REPORTS == 1
+    assert posterior["canine_reports"] == escape.CANINE_NEUROLYMPHOMATOSIS_REPORTS == 4
+    assert posterior["posterior"] == "Beta(2, 4)"
+    assert posterior["which_stratum_binds"] == "non-enclosable"
+    # A Beta(2,4) posterior: mean 1/3, and the interval must bracket it.
+    assert math.isclose(posterior["enclosable_share_mean"], 1.0 / 3.0, abs_tol=1e-4)
+    assert (
+        posterior["enclosable_share_p05"]
+        < posterior["enclosable_share_p50"]
+        < posterior["enclosable_share_p95"]
+    )
+    assert posterior["non_enclosable_share_mean"] > 0.5
+
+
+def test_report_192_robust_closure_is_stratum_and_rate_conditional() -> None:
+    """Report 192: closed at the ceiling rate in the focal stratum, open where it binds."""
+    monte = escape.monte_carlo_the_composition()
+    corners = {k: v for k, v in monte.items() if isinstance(v, dict) and "verdict" in v}
+    assert len(corners) == 10
+    closed = {k for k, v in corners.items() if v["verdict"] == "ROBUSTLY_CLOSED"}
+    # Every robustly closed corner is at the ceiling rate AND in the enclosable stratum.
+    assert closed
+    for name in closed:
+        assert name.startswith("ceiling_rate__")
+        assert "enclosable" in name and "non_enclosable" not in name
+    # The non-enclosable stratum is robustly open at BOTH rates.
+    for rate in ("floor_rate", "ceiling_rate"):
+        assert corners[f"{rate}__non_enclosable_any_correlation"]["verdict"] == "ROBUSTLY_OPEN"
+    assert monte["binding_corner_verdict"] == "ROBUSTLY_OPEN"
+    decided = escape.decide_marking_composition()
+    assert decided["status"] == "SUFFICIENT IN THE FOCAL STRATUM, REFUTED IN THE STRATUM THAT BINDS"
+    assert decided["route_moved"] is False
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["programme_verdict"] == "NOT DURABLE"
+    assert decided["canine_evidence_for_the_composition"] == 0
+    claim = escape.marking_composition_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert math.isclose(claim.provenance.scope_fraction, 1.0 / 3.0, abs_tol=1e-4)
+    assert len(escape.what_the_marking_composition_does_not_establish()) == 8

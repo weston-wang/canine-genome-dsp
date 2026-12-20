@@ -2406,6 +2406,98 @@
           "residual_drift": "one prose-only value (0.5792 in this module's docstring), the same class reports 188 and 189 recorded; re-pinned",
           "typed_constants": "244 -> 245 (INTERVAL_GRID_DAYS)"
         }
+      },
+      {
+        "id": "CP-166",
+        "title": "Composing the two field-delivered marking nodes robustly closes three corners in the focal stratum, but the stratum that binds has no radiation field",
+        "module": "canine_onc.escape.l6_marking_composition",
+        "report": "reports/192_the_composition_is_sufficient_where_the_disease_is_focal.md",
+        "claim_level": "computationally_predicted",
+        "builds_on": [
+          "CP-164",
+          "CP-165"
+        ],
+        "route": "L6",
+        "disease": "lymphoma",
+        "subcompartment": "peripheral nerve (neurolymphomatosis)",
+        "nodes_composed": [
+          {
+            "node": "eIF2alpha/calreticulin via radiation",
+            "quantity": "floor, not ceiling",
+            "range": [
+              0.5013,
+              0.7614
+            ],
+            "source_pmid": "31807524",
+            "delivery": "field"
+          },
+          {
+            "node": "Ca2+/TMEM16F via 33 kHz ultrasound",
+            "quantity": "measured maximum deliverable",
+            "value": 0.24,
+            "source_pmid": "34589605",
+            "delivery": "field"
+          }
+        ],
+        "node_excluded": "CD47 engagement: needs an antibody across a blood-nerve barrier l6_diseased_nerve_permeability found intact on the canine evidence",
+        "composition": {
+          "worst_correlation_is_max_of_the_two": true,
+          "independent_is_one_minus_product_of_complements": true,
+          "independence_is_an_upper_bound_on_completeness": true,
+          "range_independent": [
+            0.621,
+            0.8187
+          ],
+          "range_worst_correlation": [
+            0.5013,
+            0.7614
+          ]
+        },
+        "monte_carlo": {
+          "parameter": "cns_seeding_fraction",
+          "range": [
+            1e-06,
+            0.001
+          ],
+          "scale": "log-uniform, endpoints included",
+          "n_samples_per_corner": 2002,
+          "corners": 10,
+          "robustly_closed_corners": 3,
+          "every_closed_corner_is_ceiling_rate_and_enclosable_stratum": true,
+          "binding_corner": "floor_rate, non-enclosable stratum",
+          "binding_corner_verdict": "ROBUSTLY_OPEN",
+          "first_robust_closure_of_any_corner_in_this_sequence": true
+        },
+        "stratum_split": {
+          "canine_reports": 4,
+          "field_enclosable": 1,
+          "enclosable_pmid": "21900543 (femoral nerve alone)",
+          "non_enclosable_pmids": [
+            "40702997",
+            "24419974",
+            "30129396"
+          ],
+          "posterior": "Beta(2, 4) on the enclosable share",
+          "enclosable_share": {
+            "mean": 0.3333,
+            "p05": 0.0764,
+            "p50": 0.3138,
+            "p95": 0.6574
+          },
+          "non_enclosable_share": {
+            "mean": 0.6667,
+            "p95": 0.9236
+          },
+          "which_binds": "non-enclosable",
+          "rule": "report 120: the least accessible sub-population sets the requirement"
+        },
+        "structural_reason_named": "the one node that marks enough is focal, and the disease is characteristically not; report 126's L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM predicted the residue is extravascular and non-focal",
+        "canine_evidence_for_the_composition": 0,
+        "status": "SUFFICIENT IN THE FOCAL STRATUM, REFUTED IN THE STRATUM THAT BINDS",
+        "route_moved": false,
+        "route_status": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "not_a_closure": "A composition sufficient in a minority stratum is not a closure. Every robustly closed corner is conditional on the effector rate at its ceiling (against report 120) AND the disease being focal (1 in 4). Invariant 7 forbids promoting it."
       }
     ],
     "proposed": [
