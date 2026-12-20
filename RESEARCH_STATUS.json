@@ -2524,6 +2524,28 @@
         "route_moved": false,
         "falsification": "per-cent surface-calreticulin-positive canine lymphoma cells after a 2 Gy fraction: above 0.975 closes the disseminated stratum at 4 fractions and a seeding share of 1e-3; below 0.94 refutes it at 5",
         "status": "BUDGET CORRECTED, OBSTRUCTION RELOCATED, ROUTE STILL OPEN"
+      },
+      {
+        "id": "CP-168",
+        "report": "reports/194_the_composition_rescues_the_operator_and_the_dose_cap_takes_it_back.md",
+        "module": "canine_onc.escape.l6_marking_schedule",
+        "claim": "Report 193 priced the disseminated stratum against the eradication product (1-p)**n*burden<1, which report 141 had already rejected as conflating marking with killing. On report 141's per-cycle operator the threshold is 0.3059 at a daily interval, not 0.9749: a 3.19-fold difference favouring the arm. Report 192's composition reverses report 141's central refusal, taking the weekly multiplier at the floor effector rate from 1.0449 (grows) to 0.4926 independent and 0.5895 at worst correlation (shrinks). Report 193's corrected dose budget then caps the composition at 4-5 cycles, after which the uncapped ultrasound node alone has a multiplier above one at the binding floor rate and the compartment recovers after 0.26-1.54 logs. The marked fraction an uncapped node must exceed is 0.3059 daily against a measured 0.24, a shortfall of 1.27-fold, the smallest in the sequence. Piezo1 agonism is the acoustically uncapped candidate, and it carries a pre-existing L2 escape route: PIEZO1 is recurrently mutated in 17% of 53 peripheral T-cell lymphomas, where the node contributes nothing and the daily multiplier is 1.0942.",
+        "grade": "DERIVED",
+        "scope": "stratum",
+        "scope_fraction": 0.17,
+        "corrects": [
+          "CP-167"
+        ],
+        "builds_on": [
+          "CP-166",
+          "CP-167"
+        ],
+        "monte_carlo": "8 corners x 2002 samples over the uncapped node fraction 0.24-0.52: 2 ROBUSTLY_CLOSED (ceiling rate, daily and 2-day), 6 PARAMETER_SENSITIVE, none at the floor rate; 0.7013 at the floor rate and a daily interval is the sequence's best result there",
+        "candidate_node": "Piezo1 agonism (Yoda1 class), PMID 38311578; PMID 39107572; PMID 37214705",
+        "candidate_node_escape": "PIEZO1 recurrently mutated in 17% of PTCL, PMID 33546774; PMID 37969960",
+        "route_moved": false,
+        "falsification": "an uncapped marking node above 0.3059 at a daily interval in the stratum that binds, which requires both a marked fraction above the measured 0.24 and evidence the mechanism survives in PIEZO1-mutated disease",
+        "status": "SHRINKS WHILE THE DOSE BUDGET LASTS, RECOVERS AFTERWARDS, ROUTE STILL OPEN"
       }
     ],
     "proposed": [

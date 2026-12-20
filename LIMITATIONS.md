@@ -5236,3 +5236,39 @@ geometry without reading either.
 - **`CANINE_TBI_BARELY_LETHAL_GY` is left as written.** `l6_marking_completeness` declares itself
   an audit trail; the reading is corrected in a new module, not the file, as in reports 129, 161
   and 190.
+
+## Report 194 — the schedule under composition, and a candidate node with its own escape route
+
+`l6_marking_schedule` corrects report 193's framing: that report priced the disseminated stratum
+against the eradication product `(1-p)^n·burden < 1`, which report 141 had already rejected as
+conflating marking with killing. On report 141's per-cycle operator the threshold is 0.3059 at a
+daily interval, not 0.9749.
+
+- **Nothing here closes the route.** The composition reverses report 141's refusal and shrinks the
+  compartment by 0.26 to 1.54 logs, then report 193's dose cap ends the capped phase and the
+  compartment recovers at the binding floor effector rate.
+- **No canine pharmacokinetics exists for any Piezo1 agonist, and no blood-nerve-barrier
+  penetration is demonstrated for one in any species.** This is the same unpriced delivery term
+  that refused the antibody and opsonin nodes in this compartment. It is the single largest reason
+  the Piezo1 node is a lead rather than a result, and it is unpaid.
+- **The agonist's marked fraction in lymphoma is not measured in any species.** It is swept from
+  the measured pharmacological 0.24 to the transfection-assisted 0.52 of PMID 34589605, and that
+  sweep is the load-bearing step. Two of eight corners are ROBUSTLY_CLOSED and neither is at the
+  binding floor effector rate.
+- **The PIEZO1 mutation fraction transfers across species and lineage.** It is human T-lineage
+  (PMID 33546774, 53 PTCL; PMID 37969960, AITL), while canine neurolymphomatosis in this
+  platform's series is predominantly B-lineage. It is carried as a stratum, never as a canine rate.
+- **The PIEZO1-mutated stratum is priced at zero node contribution**, the pessimistic end. PMID
+  34589605's Piezo1-knockdown arm would bound the residue properly; the percentage is not in hand.
+- **Report 141's growth bar is a whole-animal rate.** Report 191 rescoped the sanctuary burden but
+  not the growth term, so whether the compartment's own doubling time differs is still unpriced,
+  and it enters this operator through `exp(g·dt)` at every cycle.
+- **A daily interval is an assumption about tolerability, not a measurement.** It means a daily
+  two-hour acoustic exposure or daily systemic dosing for the length of the uncapped phase, and no
+  canine tolerability for either is cited. Report 193's immunosuppression coupling remains
+  uncomputed and would apply to the whole schedule.
+- **Two requirement formalisms now coexist in the codebase.** `required_per_fraction_marking_
+  probability` (the eradication product) and `cycle_multiplier` (report 141's operator) answer the
+  same question differently, and report 193 shows the first can be reached for by mistake. The
+  superseded function is left in place because `l6_marking_completeness` is an audit trail, but
+  nothing marks it as superseded at the call site.

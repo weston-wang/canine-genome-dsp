@@ -6289,3 +6289,51 @@ Inventory: imports `CANINE_TBI_BARELY_LETHAL_GY`, `CANINE_TBI_CONDITIONING_GY`,
 `composed_marked_fraction` from `l6_marking_composition`; the measured node from
 `l6_measured_marking_fraction`; `FLUX_SWEEP_RANGES` from `reversible_antigen_loss`;
 `LETHAL_BURDEN_SWEEP` from `cd47_phagocytic_arm`. Nothing is re-derived.
+
+## Report 194 — `l6_marking_schedule`
+
+**L6 remains PARTIAL. Nothing is promoted. Report 193's framing is corrected.**
+
+**The criterion.** Report 193 priced everything against `(1-p)^n·burden < 1`. Report 141's docstring
+had already rejected that: "A first pass at this treats a marked cell as a dead cell … That
+conflates two steps." On report 141's operator `N -> N·[(1-p) + p·exp(-r·dt)]·exp(g·dt)` the
+threshold is **0.3059** at a daily interval and the floor effector rate, not 0.9749 — a 3.19-fold
+difference favouring the arm. Report 193's endpoint-class defect and corrected 9.2–10 Gy budget
+stand; its headline does not.
+
+**The composition reverses report 141's refusal.** Report 141 found the weekly multiplier at the
+floor rate to be 1.0449 (grows) for a single node at report 137's 0.49 floor. With report 192's
+composition: **0.5895** at worst correlation, **0.4926** independent. The weekly schedule shrinks.
+
+**The dose cap reinstates it.** The composition needs radiation, capped by report 193 at 4–5
+fractions. Two phases follow. At the binding floor rate the capped phase removes 0.26–1.54 logs and
+the uncapped phase — ultrasound alone at its measured 0.24 — has a multiplier above one at every
+interval (1.0203 daily, 1.4716 weekly). The compartment recovers. At the ceiling rate a daily
+interval finishes, which is why the rate is load-bearing.
+
+**The requirement, by interval, at the floor rate:** 0.3059 (1 d), 0.3407 (2 d), 0.3763 (3 d),
+0.5188 (7 d), against a measured 0.24 — a **1.27-fold** shortfall at best, the smallest in the
+sequence.
+
+**The candidate uncapped node.** Report 190 showed the acoustic node is saturated (MI ratio 0.966 to
+the lowest beneficial nerve dose). Piezo1 agonism substitutes pharmacologically: PMID 38311578
+reports the sonophoresis effect imitated by Yoda1, abolished by GsMTx-4 and by Piezo1 knockdown,
+with a patient-derived xenograft in vivo; PMID 39107572 systemic Yoda1 in ApoE-null mice; PMID
+37214705 Yoda1 + TRAIL in glioblastoma, with TMZ-resistant lines *more* susceptible. No acoustic
+cap, no field geometry, no illumination depth.
+
+**Its own escape route, priced.** PIEZO1 is recurrently mutated in **17% of 53 PTCL** (PMID
+33546774) and in AITL (PMID 37969960). In that stratum the node contributes nothing and the daily
+multiplier is **1.0942** — pure growth at the bar. Report 120's rule makes it the stratum that sets
+the requirement. Human T-lineage transferred to canine B-lineage disease; carried as a stratum.
+
+**Monte Carlo**, 2002 samples per corner over the node fraction 0.24–0.52: floor rate 0.7013 /
+0.5500 / 0.4216 / 0.0035 (all PARAMETER_SENSITIVE), ceiling rate 1.0000 / 1.0000 (ROBUSTLY_CLOSED) /
+0.9530 / 0.1429. Nothing closes at the binding rate; 0.7013 is the sequence's best result there.
+
+Inventory: imports `cycle_multiplier`, `_growth_bar_per_day`, `_resident_rate_bracket` and
+`decide_cycle_conjunction` from `l6_cycle_conjunction`; `available_per_fraction`,
+`SEEDING_SHARE_GRID` and `required_at_compartment_burden` from `l6_nonfocal_field`;
+`decide_measured_marking_fraction` from `l6_measured_marking_fraction`; `LETHAL_BURDEN_SWEEP` from
+`cd47_phagocytic_arm`. Report 141's 1.0449 and report 193's 0.9749 are read from their owning
+functions, never retyped, which kept the defect census at its pinned 24/13/10/1.

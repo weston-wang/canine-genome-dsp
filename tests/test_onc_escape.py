@@ -23070,11 +23070,12 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # genuinely in days and correctly typed TIME_DAYS; 240 was report 178's hours constant,
     # 239 report 176's FOLD band; 243 since report 188 declared
     # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed; 251 since report 193
-    # declared the canine total-body rescue constants, all correctly typed by dimension. The
+    # declared the canine total-body rescue constants and 253 since report 194 declared the
+    # Piezo1 cohort constants, all correctly typed by dimension. The
     # substantive invariant is below -- constant resolution must surface no finding the base
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
-    assert result["constants_with_an_inferable_kind"] == 251
+    assert result["constants_with_an_inferable_kind"] == 253
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -25113,6 +25114,113 @@ def test_report_193_the_route_does_not_move() -> None:
     assert len(escape.what_the_nonfocal_field_does_not_establish()) == 9
 
     # L6 is not promoted by any of this.
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] != "DURABLE"
+
+
+def test_report_194_report_193_priced_the_superseded_criterion() -> None:
+    """Report 141's operator supersedes the eradication product report 193 used."""
+    finding = escape.report_193_used_the_superseded_criterion()
+    assert "conflates two steps" in str(finding["what_report_141_said_about_it"])
+    assert finding["direction"] == "the arm is CLOSER than report 193 said, not further"
+    # Both thresholds are computed from their owning modules, never retyped here.
+    assert math.isclose(float(finding["report_193_threshold"]), 0.9749, abs_tol=1e-4)
+    assert math.isclose(
+        float(finding["operator_threshold_at_a_daily_interval"]), 0.3059, abs_tol=1e-4
+    )
+    assert math.isclose(float(finding["fold_difference"]), 3.19, abs_tol=1e-2)
+    assert len(finding["report_193_findings_that_stand"]) == 2
+
+
+def test_report_194_the_composition_reverses_report_141s_refusal() -> None:
+    """A weekly multiplier of 1.0449 at one node becomes 0.49-0.59 composed."""
+    from canine_onc.escape.l6_cycle_conjunction import (
+        _resident_rate_bracket,
+        decide_cycle_conjunction,
+    )
+
+    low, _high = _resident_rate_bracket()
+    weekly = escape.cycle_multiplier_under_composition(7.0, low)
+    # Report 141's own figure, read from its decision rather than pinned twice.
+    assert weekly["report_141_single_node_weekly"] == decide_cycle_conjunction()[
+        "weekly_multiplier"
+    ]
+    assert float(weekly["report_141_single_node_weekly"]) > 1.0
+    assert math.isclose(float(weekly["independent"]), 0.4926, abs_tol=1e-4)
+    assert math.isclose(float(weekly["worst_correlation"]), 0.5895, abs_tol=1e-4)
+    assert weekly["shrinks_at_worst_correlation"] is True
+    assert escape.decide_marking_schedule()["report_141_refusal_is_reversed"] is True
+
+
+def test_report_194_the_dose_cap_reinstates_it() -> None:
+    """Phase one shrinks the compartment; phase two regrows at the binding rate."""
+    from canine_onc.escape.l6_cycle_conjunction import _resident_rate_bracket
+
+    low, high = _resident_rate_bracket()
+    schedules = escape.two_phase_schedule()
+    assert len(schedules) == 16
+    binding = [s for s in schedules if s.effector_rate_per_day == low]
+    assert len(binding) == 8
+    # Every capped phase removes burden, and every uncapped phase at the floor rate gives it back.
+    assert all(s.capped_multiplier < 1.0 for s in binding)
+    assert all(s.logs_removed > 0.0 for s in binding)
+    assert not any(s.uncapped_phase_finishes for s in binding)
+    assert all(s.cycles_to_finish is None for s in binding)
+    # At the ceiling rate a daily interval does finish, which is why the rate is load-bearing.
+    assert any(
+        s.uncapped_phase_finishes
+        for s in schedules
+        if s.effector_rate_per_day == high and s.interval_days == 1.0
+    )
+    with pytest.raises(ValueError):
+        escape.PhaseSchedule(
+            label="x",
+            interval_days=1.0,
+            effector_rate_per_day=low,
+            capped_fraction=0.8,
+            capped_cycles=0,
+            uncapped_fraction=0.24,
+            burden_at_start=1e6,
+        )
+
+
+def test_report_194_the_candidate_node_carries_its_own_escape_route() -> None:
+    """Piezo1 agonism is uncapped, and PIEZO1 is recurrently mutated in lymphoma."""
+    from canine_onc.escape.l6_cycle_conjunction import _resident_rate_bracket
+
+    low, _high = _resident_rate_bracket()
+    node = escape.the_piezo1_node_has_its_own_escape_route()
+    assert node["mutated_fraction"] == escape.PIEZO1_MUTATED_PTCL_FRACTION == 0.17
+    assert node["cohort"] == escape.PIEZO1_PTCL_COHORT == 53
+    assert escape.PIEZO1_AGONIST_IN_VIVO_MODELS == 2
+    # In the mutated stratum the node contributes nothing, so the compartment grows at the bar.
+    assert node["mutated_stratum_holds_the_compartment"] is False
+    assert float(node["multiplier_in_the_mutated_stratum_daily"]) > 1.0
+    assert "species AND lineage" in str(node["lineage_caveat"])
+
+    # The threshold bracket can refuse and can admit: report 150's requirement.
+    thresholds = [
+        escape.uncapped_node_threshold(dt, low).required_fraction
+        for dt in escape.UNCAPPED_NODE_INTERVALS_DAYS
+    ]
+    assert all(0.24 < t < 0.52 for t in thresholds[:3])
+    verdicts = escape.decide_marking_schedule()["sweep_verdicts"]
+    assert len(verdicts) == 8
+    assert sum(1 for v in verdicts.values() if v == "ROBUSTLY_CLOSED") == 2
+    assert all(
+        v != "ROBUSTLY_CLOSED"
+        for k, v in verdicts.items()
+        if k.startswith("floor_rate")
+    )
+    with pytest.raises(ValueError):
+        escape.uncapped_node_threshold(0.0, low)
+
+    claim = escape.marking_schedule_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert math.isclose(claim.provenance.scope_fraction, 0.17, abs_tol=1e-9)
+    assert len(escape.what_the_schedule_does_not_establish()) == 8
+
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["verdict"] != "DURABLE"

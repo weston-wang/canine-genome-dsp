@@ -1,5 +1,10 @@
 # Report 193 — The non-focal field exists, and the dose budget was never the constraint
 
+**Corrected by report 194: the per-fraction requirement below is computed on the eradication
+product, which report 141 had already superseded. On report 141's per-cycle operator the
+threshold is 0.3059 at a daily interval, not 0.9749. The endpoint-class defect and the corrected
+9.2-10 Gy budget stand.**
+
 **Status: computationally_predicted. L6 remains PARTIAL. The lymphoma programme remains NOT
 DURABLE. Report 192's structural refusal is withdrawn. Nothing is promoted.**
 
