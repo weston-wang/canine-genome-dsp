@@ -1,5 +1,7 @@
 # 197 — The effector rate was a product, and its floor described no patient
 
+> **Escalated (report 200).** This report's recommendation to apply the margin guard to L6 is now decisive rather than cosmetic: the barrier conjunct closes at 1.0224x unguarded and 0.9295x guarded, so both of L6's priced sub-requirements clear unguarded by under 2.3% and both fail guarded. Applying the guard would withdraw both at once. Still not performed. See `reports/200_two_corrections_close_the_barrier_conjunct_and_the_guard_decides_it.md`.
+
 > **Follow-up (report 198).** The third factor, the cycle bound `tau`, has two defensible readings two-fold apart. On the faster one every corner here clears, including the double-worst under the margin guard at 1.3248×. The faster reading is licensed only by a triple combination whose third member, LILRB1 blockade, has no assignable canine target, so this report's 1.0110× / 0.9002× margins stand unchanged. See `reports/198_the_faster_cycle_reading_belongs_to_an_antibody_the_dog_has_no_target_for.md`.
 
 **Status:** the most consequential correction in the L6 sequence. The route is **not** promoted.

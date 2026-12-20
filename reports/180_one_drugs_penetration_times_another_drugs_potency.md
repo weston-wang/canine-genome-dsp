@@ -1,5 +1,7 @@
 # 180 — One drug's penetration times another drug's potency
 
+> **WIRED (report 200).** The arm match is now live: `_phi_closes` compares the nitrosourea's penetration against its own 0.150/day, a requirement of 0.600. The remaining finding of this report -- that L6's status is decided on a CNS sweep while the binding sub-compartment is peripheral nerve -- is NOT fixed. See `reports/200_two_corrections_close_the_barrier_conjunct_and_the_guard_decides_it.md`.
+
 **Status:** computationally_predicted (CP-156). **Route L6 remains PARTIAL. The
 programme verdict remains NOT DURABLE.** Nothing here is wired.
 

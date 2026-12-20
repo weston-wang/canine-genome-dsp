@@ -229,10 +229,22 @@ def probe_route_decision_guards() -> tuple[GuardProbe, ...]:
         ),
         None,
     )
-    if live is None:  # pragma: no cover - every route closing robustly would be a different repo
+    if live is None:
+        # Report 200 made this the live case: L6's barrier sweep was the last non-unanimous
+        # closure sweep in the programme, and correcting its estimator took it to
+        # ROBUSTLY_CLOSED. The contradiction the probe needs has not disappeared, it has moved:
+        # a route whose status is held below its sweep by an UNMET CONJUNCT is now the live
+        # contradiction, and asserting CLOSED on it contradicts the route's own stated
+        # requirement rather than its sweep.
+        live = next(
+            (d for d in decisions if any(not c.met for c in d.closure_conjuncts)),
+            None,
+        )
+    if live is None:  # pragma: no cover - no sweep and no conjunction left to contradict
         raise RuntimeError(
-            "no route carries a non-ROBUSTLY_CLOSED sweep, so the contradiction probe has "
-            "nothing to contradict; the guard is untested rather than broken"
+            "no route carries a non-ROBUSTLY_CLOSED sweep or an unmet conjunct, so the "
+            "contradiction probe has nothing to contradict; the guard is untested rather "
+            "than broken"
         )
     probes: list[GuardProbe] = []
 
@@ -254,6 +266,11 @@ def probe_route_decision_guards() -> tuple[GuardProbe, ...]:
                 requirement="",
                 sweep_result=live.sweep_result,
                 sweep_is_closure_test=flag,
+                # Report 200: a probe that drops the live decision's declared conjunction is not
+                # probing the live decision. Carrying it is what lets the second probe -- which
+                # re-labels the sweep so the sweep cross-check does not apply -- still meet
+                # report 199's conjunct guard, which does not depend on that label.
+                closure_conjuncts=live.closure_conjuncts,
             )
         except (ValueError, TypeError) as exc:
             probes.append(GuardProbe(name=name, layer="RouteDecision", attempt=attempt,

@@ -3886,20 +3886,31 @@ def test_every_non_closed_route_carries_the_number_that_would_close_it():
 
 def test_a_closure_sweep_can_never_contradict_its_status():
     """Report 032's error, made structurally impossible."""
+    # UPDATED by report 199. The invariant is now the sweep verdict GATED BY the route's declared
+    # conjunction, which is strictly stronger: a route may not be better than its sweep says, and
+    # may not be CLOSED at all while any conjunct of its own stated requirement is unmet. With no
+    # conjuncts declared the gate is the identity and this is the original check.
     from canine_onc.escape.lymphoma_closure_program import (
         RouteDecision,
+        _status_from_conjunction,
         decide_all_routes,
     )
     from canine_onc.escape.robustness import sweep
 
     for d in decide_all_routes():
         if d.sweep_result is not None and d.sweep_is_closure_test:
-            expected = {
+            from_sweep = {
                 "ROBUSTLY_CLOSED": "CLOSED",
                 "ROBUSTLY_OPEN": "OPEN",
                 "PARAMETER_SENSITIVE": "PARTIAL",
             }[d.sweep_result.verdict.name]
+            expected = _status_from_conjunction(from_sweep, d.closure_conjuncts)
             assert d.status == expected, f"{d.route}: {d.status} vs {d.sweep_verdict}"
+            # The gate only ever costs standing.
+            order = ("OPEN", "PARTIAL", "CLOSED")
+            assert order.index(d.status) <= order.index(from_sweep)
+            if any(not c.met for c in d.closure_conjuncts):
+                assert d.status != "CLOSED"
 
     # And the guard actually fires: PARTIAL on a nowhere-met sweep is refused.
     never = sweep("x", 1.0, 10.0, lambda v: False)
@@ -6631,8 +6642,14 @@ def test_one_route_to_a_false_closed_remains_open() -> None:
     )
 
     audit = audit_closure_guards()
-    assert audit["n_accepted"] == 1
-    assert audit["accepted"] == ("CLOSED after declaring the sweep a magnitude probe",)
+    # Report 200: the last accepted probe is now REFUSED. Report 199's guard -- CLOSED with any
+    # unmet conjunct raises -- does not depend on sweep_is_closure_test, so re-labelling the sweep
+    # as a magnitude probe no longer evades it. This holds only for a route that DECLARES a
+    # conjunction; the seven routes with none would still accept the relabel, which is report
+    # 199's limit 6 and is named there.
+    assert audit["n_accepted"] == 0
+    assert audit["accepted"] == ()
+    assert "CLOSED after declaring the sweep a magnitude probe" in audit["refused"]
     # Report 096 moved this one from accepted to refused.
     assert "CLOSED on an asserted TRANSFERRED claim" in audit["refused"]
     # The accepted probe is not one of the guarantees -- it is a known hole.
@@ -10088,8 +10105,15 @@ def test_promotion_is_structurally_refused_by_the_guard() -> None:
 
     This test was pinned to L5 until report 104 closed it. A probe aimed at a route that is
     legitimately ROBUSTLY_CLOSED contradicts nothing and would pass vacuously, so the route is
-    now chosen by sweep verdict: the first decision whose sweep is NOT robustly closed. If no
-    such route exists the test fails loudly rather than silently proving nothing.
+    chosen by verdict rather than by name. If no such route exists the test fails loudly rather
+    than silently proving nothing.
+
+    REPORT 200 moved the target. Correcting L6's estimator took the last non-unanimous closure
+    sweep in the programme to ROBUSTLY_CLOSED, so no route contradicts its sweep any more. The
+    contradiction has not vanished, it has relocated: a route whose status is held below its
+    sweep by an UNMET CONJUNCT of its own stated requirement is the live promotion target now,
+    and report 199's guard refuses it on the conjunction instead of on the sweep. The test
+    exercises whichever target is live and asserts which guard fired.
     """
     from canine_onc.escape.lymphoma_closure_program import (
         RouteDecision,
@@ -10097,18 +10121,28 @@ def test_promotion_is_structurally_refused_by_the_guard() -> None:
     )
     from canine_onc.escape.robustness import RobustVerdict
 
-    live = [
+    decisions = decide_all_routes()
+    by_sweep = [
         d
-        for d in decide_all_routes()
+        for d in decisions
         if d.sweep_result is not None
         and d.sweep_is_closure_test
         and d.sweep_result.verdict is not RobustVerdict.ROBUSTLY_CLOSED
     ]
-    assert live, "no route has a live non-closing sweep, so this guard cannot be exercised"
-    probe = live[0]
+    by_conjunct = [d for d in decisions if any(not c.met for c in d.closure_conjuncts)]
+    assert by_sweep or by_conjunct, (
+        "no route has a live non-closing sweep or an unmet conjunct, so this guard cannot be "
+        "exercised"
+    )
+    probe = (by_sweep or by_conjunct)[0]
     assert probe.status != ClosureStatus.CLOSED.name
-    # Asserting it as CLOSED against its own live sweep must raise.
-    with pytest.raises(ValueError, match="contradicts its closure sweep"):
+    expected = (
+        "contradicts its closure sweep"
+        if by_sweep
+        else "gated by its stated conjunction"
+    )
+    # Asserting it as CLOSED against its own live sweep or its own conjunction must raise.
+    with pytest.raises(ValueError, match=expected):
         RouteDecision(
             route=probe.route,
             name=probe.name,
@@ -10118,7 +10152,23 @@ def test_promotion_is_structurally_refused_by_the_guard() -> None:
             requirement=probe.requirement,
             sweep_result=probe.sweep_result,
             sweep_is_closure_test=True,
+            closure_conjuncts=probe.closure_conjuncts,
         )
+    if not by_sweep:
+        # And with the sweep re-labelled so its cross-check does not apply, report 199's
+        # independent invariant-7 guard is what refuses the promotion.
+        with pytest.raises(ValueError, match="invariant 7"):
+            RouteDecision(
+                route=probe.route,
+                name=probe.name,
+                status="CLOSED",
+                mechanism=probe.mechanism,
+                model=probe.model,
+                requirement=probe.requirement,
+                sweep_result=probe.sweep_result,
+                sweep_is_closure_test=False,
+                closure_conjuncts=probe.closure_conjuncts,
+            )
 
 
 def test_the_repriced_ledger_moves_l3_only_and_the_verdict_does_not_change() -> None:
@@ -10638,11 +10688,17 @@ def test_report_096_closed_on_asserted_transfer_is_now_refused() -> None:
 
     assert "CLOSED on an asserted TRANSFERRED claim" in GUARD_PROBES_EXPECTED_TO_REFUSE
     audit = audit_closure_guards()
-    assert audit["n_refused"] == 7
+    # Report 200: 7 -> 8. The magnitude-probe relabel is refused now that report 199's
+    # conjunct guard is carried into the probe, so every probe is refused.
+    assert audit["n_refused"] == 8
     assert audit["regressions"] == ()
     assert audit["all_guarantees_hold"] is True
-    # Exactly one route to a false CLOSED remains, and it is correct by design.
-    assert audit["accepted"] == ("CLOSED after declaring the sweep a magnitude probe",)
+    # Report 200: no route to a false CLOSED remains at this layer. The relabel is "correct by
+    # design" for the SWEEP cross-check (report 062 needed that expressiveness), but report
+    # 199's conjunct guard is independent of the label, so a route that declares its
+    # conjunction is protected anyway. CONDITIONAL: the seven routes that declare none are
+    # still unprotected -- report 199's limit 6.
+    assert audit["accepted"] == ()
 
 
 def test_report_096_cross_species_transfer_is_not_forbidden() -> None:
@@ -11833,7 +11889,11 @@ def test_exactly_one_sweep_decides_each_route_after_the_promotions() -> None:
     assert r["interior_bands"] == ()
     assert r["transitions"] == dict(ROUTE_SWEEP_TRANSITIONS)
     # Only L6 still has a verdict that changes anywhere in its range.
-    assert tuple(k for k, v in r["transitions"].items() if v == 1) == ("_decide_l6",)
+    # Report 200: L6's barrier sweep closes at every point of its swept parameter now, so NO
+    # route carries an interior transition. L6 is held PARTIAL by its conjunction, not its
+    # sweep.
+    assert tuple(k for k, v in r["transitions"].items() if v == 1) == ()
+    assert all(v == 0 for v in r["transitions"].values())
 
 
 def test_the_specification_for_the_missing_arm_predates_the_arm() -> None:
@@ -12019,14 +12079,23 @@ def test_the_measured_half_life_is_used_in_one_direction_only() -> None:
     assert MEASURED_CSF_HALF_LIFE_MINUTES == (12.0, 66.0)
     assert REQUIRED_HALF_LIFE_MINUTES == pytest.approx(20.7944, abs=1e-4)
     assert "bounds the chemical half-life FROM BELOW" in h["why_one_sided"]
-    # The usable end of the bracket does NOT reach report 068's threshold.
-    assert h["bound_reaches_the_threshold"] is False
-    # The bracket narrows but still straddles the requirement, so the verdict cannot move.
+    # UPDATED by report 200, which wired report 178's correction. The direction of use is the
+    # invariant this test is named for, and it now holds more strictly: a set of lower bounds on
+    # one quantity intersects at its LARGEST member, so the usable figure is 66 min, not 12.
+    assert h["usable_inference"] == "chemical t_half >= 66 min"
+    assert "discards two thirds" in h["retired_inference"]
+    # On the corrected bound, report 068's threshold IS reached -- the old flag read the retired
+    # estimator and reported it unreached.
+    assert h["bound_reaches_the_threshold"] is True
     swept_lo, swept_hi = h["phi_bracket_swept"]
     meas_lo, meas_hi = measured_phi_bracket()
     assert meas_lo > swept_lo and meas_hi < swept_hi
-    assert h["still_straddles_the_requirement"] is True
-    assert "MEASURED reason rather than an unmeasured one" in h["what_changed"]
+    # And the bracket no longer straddles the MATCHED requirement (report 180's arm match).
+    assert h["required_phi_matched_to_the_nitrosourea"] == pytest.approx(0.600)
+    assert h["still_straddles_the_requirement"] is False
+    assert "CORRECTED in report 200" in h["what_changed"]
+    assert "0.9295x" in h["what_changed"]  # the guarded shortfall is stated, not buried
+    assert "not usable at all" in h["the_previously_stated_gain_is_withdrawn"]
     # And the bench number report 068 asked for is still explicitly unmeasured.
     assert "SPONTANEOUS" in h["what_is_not_claimed"]
     assert "reports no rate" in h["what_is_not_claimed"]
@@ -23093,7 +23162,8 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # substantive invariant is below -- constant resolution must surface no finding the base
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
-    assert result["constants_with_an_inferable_kind"] == 259
+    # 259 -> 260 at report 200 (l6_barrier_conjunct_closure's typed constants).
+    assert result["constants_with_an_inferable_kind"] == 260
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -23796,19 +23866,26 @@ def test_one_sided_bound_transfer_is_physicochemical_not_physiological() -> None
     assert claim.provenance.scope == "population"
 
 
-def test_one_sided_bound_consequence_is_computed_but_not_wired() -> None:
+def test_one_sided_bound_consequence_is_now_wired_by_report_200() -> None:
     """The correction WOULD move the barrier side; this report deliberately does not wire it."""
     from canine_onc.escape.robustness import RobustVerdict
 
     what = escape.what_the_live_decision_would_become()
     assert what["live_verdict"] == RobustVerdict.PARAMETER_SENSITIVE.name
-    assert what["live_closed_fraction"] == pytest.approx(0.7387612387612388)
+    # Report 200: the retired bracket is now scored against the MATCHED requirement of 0.600
+    # (report 180), not the backbone top of 0.333, so its closing share falls to 0.3407.
+    assert what["live_closed_fraction"] == pytest.approx(0.34065934065934067)
     assert what["corrected_verdict"] == RobustVerdict.ROBUSTLY_CLOSED.name
     assert what["corrected_closed_fraction"] == pytest.approx(1.0)
     assert what["the_correction_would_move_the_barrier_side"] is True
-    assert what["rewiring_is_deliberately_not_done_here"] is True
+    # Report 200 performed the rewiring, scoped to L6's deciding sweep.
+    assert what["rewiring_is_deliberately_not_done_here"] is False
+    assert what["wired_by_report"] == 200
     decision = escape.decide_one_sided_bound()
-    assert decision["route_rewired"] is False
+    assert decision["route_rewired"] is True
+    assert decision["rewired_by_report"] == 200
+    assert "96 test-pinned conclusions" in decision["rewiring_is_scoped"]
+    # The route still does not move: the gate holds it on magnitude and shape.
     assert decision["route_moved"] is False
 
 
@@ -23896,7 +23973,10 @@ def test_status_under_determination_corrects_report_178() -> None:
     assert correction["the_correction_strengthens_the_refusal_to_wire"] is True
     # Report 178's estimator arithmetic is untouched by the correction.
     assert escape.tightest_lower_bound_minutes() == pytest.approx(66.0)
-    assert escape.decide_one_sided_bound()["route_rewired"] is False
+    # Report 200 performed the wiring report 179 refused to perform, once report 199's gate had
+    # made it safe; the refusal was correct for as long as it stood.
+    assert escape.decide_one_sided_bound()["route_rewired"] is True
+    assert escape.decide_one_sided_bound()["rewired_by_report"] == 200
 
 
 def test_status_under_determination_wires_nothing_and_l6_stands() -> None:
@@ -25740,7 +25820,8 @@ def test_report_199_l6_is_unchanged_and_seven_routes_are_exposed_not_adjudicated
     assert len(rows) == 10
     l6 = next(r for r in rows if r.route == "L6")
     assert l6.status == "PARTIAL"
-    assert l6.n_conjuncts == 2
+    # Report 200 added the barrier conjunct, which it met; magnitude and shape remain unmet.
+    assert l6.n_conjuncts == 3
     assert l6.is_exposed is False  # it declares its conjunction now
 
     exposed = tuple(r.route for r in rows if r.is_exposed)
@@ -25765,3 +25846,137 @@ def test_report_199_l6_is_unchanged_and_seven_routes_are_exposed_not_adjudicated
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
+
+
+
+def test_report_200_neither_correction_is_safe_without_the_other() -> None:
+    """The estimator alone closes a refuted predicate; the arm match alone raises the bar."""
+    from canine_onc.escape.l6_barrier_conjunct_closure import both_corrections_are_needed
+
+    both = both_corrections_are_needed()
+    assert both["retired_bracket"][0] == pytest.approx(0.223927, abs=1e-5)
+    assert both["corrected_bracket"][0] == pytest.approx(0.613447, abs=1e-5)
+    # Matching the arm makes the requirement HARDER, from 0.333 to 0.600.
+    assert both["mismatched_requirement"] == pytest.approx(0.333333, abs=1e-5)
+    assert both["matched_requirement"] == pytest.approx(0.600)
+
+    # Estimator alone: closes, but the predicate it closes is the one report 180 refuted.
+    assert both["estimator_alone"]["closes"] is True
+    assert "no agent achieves" in both["estimator_alone"]["why_unsafe"]
+    # Arm match alone: does not close, because the retired estimator cannot reach 0.600.
+    assert both["arm_match_alone"]["closes"] is False
+    assert "further out of reach" in both["arm_match_alone"]["why_unsafe"]
+    # Together: closes across the whole bracket, by 2.24% at the pessimistic end.
+    assert both["both_together"]["closes"] is True
+    assert both["both_together"]["pessimistic_end_margin_fold"] == pytest.approx(1.0224, abs=1e-4)
+    assert both["neither_is_safe_without_the_other"] is True
+
+
+def test_report_200_the_barrier_conjunct_is_met_only_without_the_guard() -> None:
+    """The caveat that decides the conjunct, and the shape it shares with report 197."""
+    from canine_onc.escape.l6_barrier_conjunct_closure import (
+        the_guard_decides_this_conjunct,
+        the_two_margins_are_the_same_shape,
+    )
+
+    guard = the_guard_decides_this_conjunct()
+    assert guard["unguarded_requirement"] == pytest.approx(0.600)
+    assert guard["guarded_requirement"] == pytest.approx(0.660)
+    assert guard["met_unguarded"] is True
+    assert guard["met_guarded"] is False
+    assert guard["pessimistic_end_margin_unguarded"] == pytest.approx(1.0224, abs=1e-4)
+    assert guard["pessimistic_end_margin_guarded"] == pytest.approx(0.9295, abs=1e-4)
+    assert guard["l6_applies_the_guard"] is False
+    assert guard["routes_that_do"] == ("L4", "L5", "L7", "L8", "L10")
+
+    # Both of L6's priced sub-requirements clear unguarded by under 2.3% and fail guarded.
+    shape = the_two_margins_are_the_same_shape()
+    assert shape["both_clear_unguarded"] is True
+    assert shape["both_fail_guarded"] is True
+    assert shape["effector_rate"]["unguarded_margin_fold"] == pytest.approx(1.0110)
+    assert shape["recommended_not_performed"] is True
+
+
+def test_report_200_the_gate_held_and_the_route_did_not_move() -> None:
+    """Report 199 was written one report before the commit it was a precaution against."""
+    from canine_onc.escape.l6_barrier_conjunct_closure import (
+        decide_barrier_conjunct_closure,
+        report_199_is_what_makes_this_safe,
+        what_the_barrier_closure_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    safe = report_199_is_what_makes_this_safe()
+    assert safe["barrier_sweep_now"] == "ROBUSTLY_CLOSED"
+    assert safe["closed_fraction"] == pytest.approx(1.0)
+    # The sweep alone says CLOSED; the conjunction says PARTIAL.
+    assert safe["status_from_the_sweep_alone"] == "CLOSED"
+    assert safe["status_with_the_conjunction"] == "PARTIAL"
+    assert safe["programme_verdict_without_the_gate"] == "DURABLE"
+    assert safe["programme_verdict_with_the_gate"] == "NOT DURABLE"
+    assert safe["the_gate_held"] is True
+
+    decision = decide_barrier_conjunct_closure()
+    assert decision["conjuncts_met"] == ("barrier",)
+    assert set(decision["conjuncts_unmet"]) == {"magnitude", "shape"}
+    assert decision["first_l6_conjunct_ever_met"] is True
+    assert decision["l6_status"] == "PARTIAL"
+    assert decision["route_moved"] is False
+    assert len(what_the_barrier_closure_does_not_establish()) == 9
+
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_200_l6_conjuncts_are_the_complete_stated_requirement() -> None:
+    """All three conjuncts are declared now, and the barrier one names its own caveat."""
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6
+
+    conjuncts = {c.name: c for c in _decide_l6().closure_conjuncts}
+    assert set(conjuncts) == {"barrier", "magnitude", "shape"}
+    barrier = conjuncts["barrier"]
+    assert barrier.met is True
+    # The guarded shortfall is inside the conjunct, because it decides the conjunct.
+    assert "0.9295x" in barrier.evidence
+    assert "does not apply the guard" in barrier.evidence
+    # The two unmet conjuncts each carry a remedy, as ClosureConjunct requires.
+    for name in ("magnitude", "shape"):
+        assert conjuncts[name].met is False
+        assert conjuncts[name].what_would_meet_it.strip()
+
+
+
+def test_report_200_the_correction_is_scoped_to_l6s_sweep_not_the_shared_bracket() -> None:
+    """Propagating it moved 96 pinned conclusions, which is the defect report 199 guards against."""
+    from canine_onc.escape.l6_barrier_conjunct_closure import (
+        PINNED_CONCLUSIONS_MOVED_BY_PROPAGATION,
+        SHARED_BRACKET_CONSUMERS,
+        the_correction_is_scoped_and_why,
+    )
+    from canine_onc.escape.l6_measured_population import (
+        corrected_phi_bracket,
+        measured_phi_bracket,
+    )
+
+    # The shared bracket deliberately still returns the retired reading.
+    assert measured_phi_bracket()[0] == pytest.approx(0.223927, abs=1e-5)
+    # L6's deciding sweep uses the corrected one.
+    assert corrected_phi_bracket()[0] == pytest.approx(0.613447, abs=1e-5)
+    # Both share a high end: the correction only ever moved the low one.
+    assert measured_phi_bracket()[1] == pytest.approx(corrected_phi_bracket()[1])
+
+    scoping = the_correction_is_scoped_and_why()
+    assert scoping["pessimistic_end_rises_by_fold"] == pytest.approx(2.7395, abs=1e-4)
+    assert scoping["shared_bracket_consumers"] == SHARED_BRACKET_CONSUMERS == 9
+    assert PINNED_CONCLUSIONS_MOVED_BY_PROPAGATION == 96
+    assert scoping["propagation_was_tried_and_reverted"] is True
+    assert "report 199" in scoping["why"]
+
+    # Report 105's convention: exactly one sweep decides L6, and it is the corrected one.
+    from canine_onc.escape.l6_measured_population import sweep_measured_penetration
+
+    result = sweep_measured_penetration()
+    assert result.verdict.name == "ROBUSTLY_CLOSED"
+    assert float(result.closed_fraction) == pytest.approx(1.0)

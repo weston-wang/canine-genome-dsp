@@ -5508,3 +5508,93 @@ own requirement names more, and it is why reports 178 and 179 were right to defe
 unwired means the live barrier sweep uses an estimator the repository has stated is wrong. The
 remaining per-route conjunct adjudications (L3, L4, L5, L7, L8, L9, L10) are each their own act and
 are named here and not performed.
+
+## Report 200 — the barrier conjunct, and the convention that decides it
+
+Report 200 wired report 178's estimator correction together with report 180's arm match and met L6's
+barrier conjunct — the first of its three met in ninety reports. Nine limits, from
+`canine_onc.escape.l6_barrier_conjunct_closure.what_the_barrier_closure_does_not_establish()`:
+
+1. **The conjunct is met by 2.24% and is NOT met against the margin-guarded bar**, which L4, L5, L7,
+   L8 and L10 apply and L6 does not. "Met" here is conditional on a convention report 197 already
+   recommended changing. This is the governing limit.
+2. The 66-minute bound is the largest of three observations in three human patients, with no
+   confidence interval on any. Report 178 quantified the exposure — the 1.1 h figure would have to be
+   an overestimate by more than 3.17-fold for the inference to fail — and that margin is unmeasured.
+3. The matrix is perfused human CSF, not buffer and not dog. Protein binding could inflate an
+   observed half-life; the effect is expected to be small and is named rather than excluded.
+4. Nothing measures the nitrosourea's chemical hydrolysis half-life at pH 7.4 and 37 °C. Report 068's
+   bench number remains the cheapest unresolved number in the programme.
+5. The corrected bracket's remaining width is the brain equilibration time, a derived quantity and not
+   a canine measurement. Both ends now rest on one human half-life, so **the sweep's unanimity
+   reflects a narrowed input rather than accumulated evidence**.
+6. The matched requirement uses the nitrosourea's 0.150/day from the arm table, which that table
+   labels **"alkylator class pricing"** — a class figure, not a measured canine rate for this agent.
+7. This is the **CNS** compartment. Reports 120, 126 and 133 put L6's binding sub-compartment in
+   peripheral nerve, extravascular and non-focal, and report 126's corollary holds that no delivery
+   arm can close the route at all. A met CNS barrier conjunct does not address that sub-compartment,
+   and the status machinery still decides L6 on a CNS sweep — report 180's remaining finding, not
+   fixed here.
+8. Two of three conjuncts remain unmet and neither is near.
+9. The seven routes report 199 found closed on a single sweep each with no declared conjunct are
+   still unadjudicated. If any carries the defect corrected here for L6, its closure rests on the
+   same kind of wiring.
+
+### Both priced sub-requirements are decided by the guard, not by biology
+
+| sub-requirement | unguarded | guarded | report |
+|---|---|---|---|
+| barrier penetration | 1.0224× | **0.9295×** | 200 |
+| resident effector rate | 1.0110× | **0.9002×** | 197 |
+
+Both clear the unguarded bar by under 2.3% and both fail the guarded one. **Applying the margin guard
+to L6 would withdraw both at once.** Report 197 recommended it as a consistency fix; report 200
+escalates it to a decisive act and still does not perform it, because it moves the published
+arithmetic of the five routes that already apply it. This is now the most consequential unperformed
+act in the repository.
+
+### Retired, and what that cost
+
+The minimum-of-lower-bounds reading of the CSF half-life and the verdinexor-top predicate are both
+**retired, not kept alongside**, per report 105's one-sweep convention. Two statements in
+`the_measured_half_life_is_a_one_sided_bound()` were withdrawn with them: that the bracket "narrows
+and the verdict does not move", and that the 66 min upper end "is not usable at all" — which was
+exactly backwards, since it is the only usable end.
+
+### Report 200 — the correction is scoped, and nine consumers still read the retired bracket
+
+Wiring report 178's estimator correction into the **shared** `measured_phi_bracket()` was tried and
+reverted. The pessimistic end rises from 0.2239 to 0.6134 — **2.74-fold** — and **nine modules read
+that bracket as a pessimistic corner**. Propagating it moved **96 test-pinned conclusions**, clearing
+corners that reports 157 through 176 published as *failing*.
+
+That is the defect report 199 built its gate against, arriving one report later from my own hand. The
+correction is therefore wired into `corrected_phi_bracket()` and **L6's deciding sweep alone**, and
+`measured_phi_bracket()` deliberately still returns the retired reading, marked superseded.
+
+**Consequence to state plainly:** nine modules currently compute pessimistic corners from a bracket
+this repository has stated applies the wrong estimator. Their published findings stand only on that
+retired reading. Per-consumer adjudication is **named and not performed**, and it is the second most
+consequential unperformed act here, after applying the margin guard to L6.
+
+The two acts interact: applying the guard would withdraw both of L6's priced sub-requirements, and
+adjudicating the nine consumers could clear corners that reports 157–176 rest on. Neither should be
+done in the same report as the other.
+
+### Report 200 — what the cascade revealed
+
+Three facts surfaced when L6's barrier sweep closed, each found by a test failing loudly rather than
+passing vacuously:
+
+1. **L6's barrier sweep was the last non-unanimous closure sweep in the programme.**
+   `ROUTE_SWEEP_TRANSITIONS` is now zero for every route. **The programme is NOT DURABLE solely
+   because of report 199's conjunctive gate** — no sweep holds it open any more. That concentrates
+   the whole headline verdict on one piece of decision-core wiring written one report earlier, which
+   should be read as a concentration of risk, not as reassurance.
+2. **The last structural route to a false CLOSED is refused.** Report 066 found two and judged the
+   magnitude-probe relabel unfixable by design. Report 199's conjunct guard is independent of that
+   label, so `audit_closure_guards()` now reports 8 refused / 0 accepted, from 7 / 1. **Conditional:**
+   it protects routes that *declare* a conjunction; the seven that declare none are still unprotected.
+3. **Two guard probes were selecting their target from live state** and so were testing the repository
+   as much as the guard. They now fall back to the live contradiction — a status held below its sweep
+   by an unmet conjunct — and assert which guard fired.

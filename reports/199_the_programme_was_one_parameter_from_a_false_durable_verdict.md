@@ -1,5 +1,7 @@
 # Report 199 — The programme was one parameter from a false DURABLE verdict
 
+> **Exercised (report 200).** The gate built here held against the very commit it was a precaution against: the barrier sweep went to ROBUSTLY_CLOSED at 1.0000 one report later, and L6 stayed PARTIAL on its magnitude and shape conjuncts. Without this wiring that commit would have reported DURABLE. See `reports/200_two_corrections_close_the_barrier_conjunct_and_the_guard_decides_it.md`.
+
 **Status:** computationally_predicted (CP-173). Route L6 remains **PARTIAL**, unchanged.
 `program_closure_summary()` returns 9 closed / `('L6',)` partial / `()` open → **NOT DURABLE**.
 This report moves no route. It changes what the status machinery is allowed to conclude.

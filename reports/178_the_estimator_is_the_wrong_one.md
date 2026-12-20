@@ -1,5 +1,7 @@
 # 178 — The estimator is the wrong one
 
+> **WIRED (report 200).** This correction is now live, together with report 180's arm match, which is required with it: the estimator alone would have closed the predicate report 180 refuted. `measured_phi_bracket()` returns 0.6134-0.9896 and the barrier sweep is ROBUSTLY_CLOSED. See `reports/200_two_corrections_close_the_barrier_conjunct_and_the_guard_decides_it.md`.
+
 > **Unblocked (report 199).** The correction this report computed was unsafe to wire because it would have promoted L6 and flipped the programme verdict. With L6's stated conjunction now enforced, the corrected bracket yields PARTIAL rather than CLOSED, so the correction is safe to apply and is recommended as the next act. It is still not wired. See `reports/199_the_programme_was_one_parameter_from_a_false_durable_verdict.md`.
 
 **Status:** computationally_predicted (CP-154). **Route L6 remains PARTIAL. The

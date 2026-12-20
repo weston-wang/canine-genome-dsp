@@ -1129,6 +1129,25 @@ def _decide_l6() -> RouteDecision:
     # the two requirements it does not address.
     l6_conjuncts = (
         ClosureConjunct(
+            name="barrier",
+            statement=(
+                "the nitrosourea's compartment penetration must reach the fraction its OWN "
+                "systemic rate requires against the growth bar"
+            ),
+            met=True,
+            evidence=(
+                "MET in report 200, on two corrections wired together. Report 178's estimator "
+                "correction -- a set of one-sided lower bounds intersects at its largest member, "
+                "66 min and not 12 -- gives a bracket of 0.6134-0.9896, and report 180's arm match "
+                "sets the requirement at 0.600 (the nitrosourea's own 0.150/day, not verdinexor's "
+                "0.270/day). The sweep is ROBUSTLY_CLOSED across the whole bracket. CAVEAT, stated "
+                "in the conjunct because it decides it: the pessimistic-end margin is 1.0224x, and "
+                "against the margin-guarded bar the requirement is 0.660 and the pessimistic end "
+                "FAILS at 0.9295x. This conjunct is met on L6's own convention, which does not "
+                "apply the guard that L4, L5, L7, L8 and L10 apply"
+            ),
+        ),
+        ClosureConjunct(
             name="magnitude",
             statement=(
                 f"{cohort_median.deficit_per_day:.4f}/day of ADDITIONAL compartment kill "

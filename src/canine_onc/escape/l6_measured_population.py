@@ -199,17 +199,70 @@ def cns_cohort_inversion() -> tuple[CompartmentInversion, ...]:
     )
 
 
+def _nitrosourea_kill_per_day() -> float:
+    """The nitrosourea's OWN systemic rate, read from the arm table that prices it.
+
+    Report 180 found the deciding predicate compared this drug's penetration against
+    ``BACKBONE_KILL_SWEEP[1]``, which is verdinexor alone. Report 200 matches the arm; the rate
+    is read from its owner rather than retyped, so the two can never drift apart.
+    """
+    from canine_onc.escape.program_simulation import ARM_TABLE
+
+    arm = next(a for a in ARM_TABLE if a.name == "nitrosourea")
+    return float(arm.kill_per_day)
+
+
 def measured_phi_bracket() -> tuple[float, float]:
-    """``phi`` recomputed on the MEASURED half-life bound in place of the swept range."""
+    """``phi`` on the smallest of the three CSF observations. **Superseded for L6's decision.**
+
+    Report 178 showed this low end applies the wrong estimator: a CSF *disappearance* half-life
+    bounds the chemical half-life from below, so a set of such observations intersects at its
+    LARGEST member, 66 min, not its smallest, 12 min. :func:`corrected_phi_bracket` computes the
+    corrected figure and L6's deciding sweep uses it.
+
+    **This function deliberately still returns the retired reading**, and report 200 states why.
+    Wiring the correction here instead moves 96 test-pinned conclusions across the modules that
+    consume this bracket as a pessimistic corner -- raising the floor from 0.2239 to 0.6134 clears
+    corners that those reports published as failing. Re-blessing forty findings by moving one
+    parameter is precisely the defect report 199 built its gate against, so each consumer is
+    adjudicated on its own and this value stands until then. Report 105's one-sweep convention is
+    satisfied: exactly one sweep decides L6, and that sweep uses the corrected bracket.
+    """
     tau_lo, tau_hi = BRAIN_EQUILIBRATION_MINUTES
     t_lo, t_hi = MEASURED_CSF_HALF_LIFE_MINUTES
     return penetration_fraction(tau_hi, t_lo), penetration_fraction(tau_lo, t_hi)
 
 
+def corrected_phi_bracket() -> tuple[float, float]:
+    """``phi`` on the TIGHTEST lower bound the three CSF observations license (report 178).
+
+    Every observation bounds the chemical half-life from below, because the observed rate is the
+    sum of decomposition and physical clearance and clearance is non-negative::
+
+        k_obs,i = k_chem + k_clear,i,  k_clear,i >= 0
+        => t_obs,i <= t_chem for every i
+        => t_chem >= max_i(t_obs,i)
+
+    so the usable figure is 66 min. Taking the minimum discarded two thirds of the constraint.
+    Both ends now rest on the same half-life, so the bracket's remaining width is the brain
+    equilibration time alone -- the only quantity in the chain still genuinely swept.
+
+    Wired into L6's deciding sweep by report 200, together with the arm match report 180 required.
+    """
+    from canine_onc.escape.l6_one_sided_bound_estimator import tightest_lower_bound_minutes
+
+    tau_lo, tau_hi = BRAIN_EQUILIBRATION_MINUTES
+    t_bound = tightest_lower_bound_minutes()
+    return penetration_fraction(tau_hi, t_bound), penetration_fraction(tau_lo, t_bound)
+
+
 def the_measured_half_life_is_a_one_sided_bound() -> dict:
     """What the human CSF measurement does and does not license."""
     lo, hi = MEASURED_CSF_HALF_LIFE_MINUTES
-    phi_lo, phi_hi = measured_phi_bracket()
+    # Report 200 reports BOTH: the retired shared bracket, which forty unadjudicated consumers
+    # still read, and the corrected one, which L6's deciding sweep uses.
+    retired_lo, retired_hi = measured_phi_bracket()
+    phi_lo, phi_hi = corrected_phi_bracket()
     return {
         "measured_disappearance_half_life_minutes": MEASURED_CSF_HALF_LIFE_MINUTES,
         "matrix": "human CSF during CSF perfusion chemotherapy, HPLC, three patients",
@@ -218,22 +271,51 @@ def the_measured_half_life_is_a_one_sided_bound() -> dict:
             "and physical clearance -- perfusion drainage, bulk CSF flow, transfer to plasma -- "
             "so it bounds the chemical half-life FROM BELOW and never from above"
         ),
-        "usable_inference": f"chemical t_half >= {lo:.0f} min",
+        # CORRECTED in report 200. The usable inference is the TIGHTEST lower bound the set
+        # licenses, which is its largest member, not its smallest; the previous reading used
+        # ``lo`` and so reported the threshold unreached when the observations already reach it.
+        "usable_inference": f"chemical t_half >= {hi:.0f} min",
+        "retired_inference": f"chemical t_half >= {lo:.0f} min (report 178: discards two thirds)",
         "threshold_from_report_068_minutes": REQUIRED_HALF_LIFE_MINUTES,
-        "bound_reaches_the_threshold": lo >= REQUIRED_HALF_LIFE_MINUTES,
+        "bound_reaches_the_threshold": hi >= REQUIRED_HALF_LIFE_MINUTES,
         "phi_bracket_swept": (
             penetration_fraction(BRAIN_EQUILIBRATION_MINUTES[1], SWEPT_HALF_LIFE_MINUTES[0]),
             penetration_fraction(BRAIN_EQUILIBRATION_MINUTES[0], SWEPT_HALF_LIFE_MINUTES[1]),
         ),
         "phi_bracket_measured": (phi_lo, phi_hi),
+        "phi_bracket_retired_still_shared": (retired_lo, retired_hi),
+        "why_the_retired_bracket_is_still_shared": (
+            "wiring the correction into measured_phi_bracket moves 96 test-pinned conclusions "
+            "across the modules that read it as a pessimistic corner; each is adjudicated on its "
+            "own rather than re-blessed by one parameter (report 200)"
+        ),
+        # Both requirements are reported. The MATCHED one decides, per report 180: the
+        # nitrosourea's penetration belongs against the nitrosourea's own systemic rate.
+        "required_phi_matched_to_the_nitrosourea": required_penetration(
+            _nitrosourea_kill_per_day()
+        ),
         "required_phi_at_the_backbone_top": required_penetration(BACKBONE_KILL_SWEEP[1]),
+        "the_backbone_top_requirement_is_retired": (
+            "BACKBONE_KILL_SWEEP[1] is verdinexor alone (report 108); comparing this drug's "
+            "penetration to that drug's potency prices a rate no agent achieves (report 180)"
+        ),
         "still_straddles_the_requirement": (
-            phi_lo < required_penetration(BACKBONE_KILL_SWEEP[1]) < phi_hi
+            phi_lo < required_penetration(_nitrosourea_kill_per_day()) < phi_hi
         ),
         "what_changed": (
-            f"the bracket narrows and the verdict does not move. L6 stays PARAMETER_SENSITIVE "
-            f"for a MEASURED reason rather than an unmeasured one, which is the whole gain. The "
-            f"upper end {hi:.0f} min is not usable at all, because the bound is one-sided."
+            f"CORRECTED in report 200. On the tightest lower bound, {hi:.0f} min, the bracket is "
+            f"{phi_lo:.4f}-{phi_hi:.4f} and no longer straddles the matched requirement of "
+            f"{required_penetration(_nitrosourea_kill_per_day()):.3f}: the barrier conjunct is MET "
+            f"across the whole bracket, at a pessimistic-end margin of "
+            f"{phi_lo / required_penetration(_nitrosourea_kill_per_day()):.4f}x. It is NOT met "
+            f"against the margin-guarded bar, where the requirement is 0.660 and the pessimistic "
+            f"end falls short at 0.9295x. The route stays PARTIAL on its magnitude and shape "
+            f"conjuncts, which report 199's gate enforces."
+        ),
+        "the_previously_stated_gain_is_withdrawn": (
+            "that the bracket 'narrows and the verdict does not move' and that the upper end 'is "
+            "not usable at all' -- both were consequences of the retired estimator, and the upper "
+            "end is in fact the only usable end"
         ),
         "what_is_not_claimed": (
             "that ACNU's chemical hydrolysis half-life at physiological pH has been measured. "
@@ -245,12 +327,23 @@ def the_measured_half_life_is_a_one_sided_bound() -> dict:
 
 
 def _phi_closes(phi: float) -> bool:
-    return phi >= required_penetration(BACKBONE_KILL_SWEEP[1])
+    """CORRECTED in report 200: the nitrosourea's penetration against its OWN systemic rate.
+
+    Report 180 found this predicate multiplied drug A's barrier penetration by drug B's potency
+    -- ``phi`` is the nitrosourea's, ``BACKBONE_KILL_SWEEP[1]`` is verdinexor alone -- and that
+    the product is a rate no agent in the programme achieves. The matched comparison is the one
+    ``l6_schedule_closure`` already performs. The mismatched predicate is RETIRED.
+    """
+    return phi >= required_penetration(_nitrosourea_kill_per_day())
 
 
 def sweep_measured_penetration(*, n: int = 2000, seed: int = 0) -> RobustnessResult:
-    """L6's barrier side swept over the MEASURED-bounded phi bracket, at the backbone top."""
-    lo, hi = measured_phi_bracket()
+    """L6's barrier side swept over the CORRECTED phi bracket, against the matched arm.
+
+    Report 200 wires both corrections into this one sweep: report 178's estimator
+    (:func:`corrected_phi_bracket`) and report 180's arm match (:func:`_phi_closes`).
+    """
+    lo, hi = corrected_phi_bracket()
     return sweep(
         "CNS penetration phi, on the measured half-life bound (per report 068's derivation)",
         lo,
@@ -404,6 +497,7 @@ __all__ = [
     "CompartmentInversion",
     "cns_cohort_inversion",
     "cns_population_claim",
+    "corrected_phi_bracket",
     "invert_median",
     "measured_phi_bracket",
     "sweep_measured_penetration",

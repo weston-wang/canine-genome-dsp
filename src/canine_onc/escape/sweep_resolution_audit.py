@@ -96,7 +96,12 @@ ROUTE_SWEEP_TRANSITIONS: dict[str, int] = {
     "_decide_l3": 0,  # report 091: closes at every swept gain
     "_decide_l4": 0,  # report 102: closes at every point of the phagocytic rate bracket
     "_decide_l5": 0,  # report 104: the arm clears the guarded requirement at every ratio
-    "_decide_l6": 1,
+    # Report 200: was 1. Correcting the estimator (report 178) and matching the predicate's arm
+    # (report 180) took the barrier sweep to ROBUSTLY_CLOSED across the whole bracket, so the
+    # transition left the swept range. L6's barrier verdict is therefore not a boundary artefact
+    # either -- and with that, NO route's sweep carries an interior transition. The route is held
+    # PARTIAL by its unmet magnitude and shape conjuncts, not by its sweep.
+    "_decide_l6": 0,
     "_decide_l7": 0,  # report 104: the arm is not the backbone, so no retained fraction gates it
     "_decide_l8": 0,  # report 103: the shielded stratum clears at every point of the rate bracket
     "_decide_l9": 0,

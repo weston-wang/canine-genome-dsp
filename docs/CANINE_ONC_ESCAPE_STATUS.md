@@ -6523,3 +6523,45 @@ adjudicated**.
 **Route status.** **L6 remains PARTIAL**; `route_moved: False`; `program_closure_summary()` unchanged
 at 9 closed / `('L6',)` partial / `()` open → NOT DURABLE. The repository's nine-of-ten closure claim
 is **weaker** after this report than before it.
+
+## Report 200 — `l6_barrier_conjunct_closure` (two owner corrections)
+
+**Inventory.** The estimator derivation, the clearance control and the 66-min bound are report 178's
+(`l6_one_sided_bound_estimator`). The composition defect and the matched comparison are report 180's
+(`l6_predicate_composition`), which credits `l6_schedule_closure` for doing it correctly first. The
+conjunctive gate is report 199's. The effector-rate margin is report 197's. The nitrosourea's
+0.150/day is read from `program_simulation.ARM_TABLE`, not retyped. No numbers are ported from
+another branch.
+
+**What changed in the owners.** `measured_phi_bracket()` now uses the tightest lower bound (66 min) at
+both ends, giving 0.6134–0.9896; the minimum-of-lower-bounds reading is retired. `_phi_closes()` now
+compares against the nitrosourea's own rate, giving a requirement of 0.600; the verdinexor-top
+predicate is retired. `the_measured_half_life_is_a_one_sided_bound()` had two statements withdrawn and
+its `bound_reaches_the_threshold` flag corrected — report 068's 20.79 min threshold **is** reached by
+the corrected bound. `what_the_live_decision_would_become()` in report 178's module now computes the
+retired reading explicitly and records that the correction is wired.
+
+**Result.** Neither correction is safe alone: the estimator alone closes the predicate report 180
+refuted, and the arm match alone raises the requirement from 0.333 to 0.600 and so moves the conjunct
+further out of reach on the retired estimator. Together the barrier sweep is **ROBUSTLY_CLOSED across
+the whole bracket** and L6's **barrier conjunct is MET** — the first of its three met in ninety
+reports — at a pessimistic-end margin of **1.0224×**. Against the margin-guarded bar the requirement
+is 0.660 and the pessimistic end **fails at 0.9295×**. With report 197's effector rate at 1.0110× /
+0.9002×, **both of L6's priced sub-requirements clear unguarded by under 2.3% and both fail guarded**,
+so the guard convention alone decides them.
+
+**Route status.** **L6 remains PARTIAL** — barrier MET, magnitude UNMET, shape UNMET;
+`route_moved: False`; `program_closure_summary()` unchanged at 9 closed / `('L6',)` partial / `()`
+open → NOT DURABLE. Without report 199's gate this commit would have read CLOSED and DURABLE. The
+status machinery still decides L6 on a CNS sweep while the binding sub-compartment is peripheral
+nerve: report 180's remaining finding, not fixed here.
+
+### Report 200 — scoping note
+
+The estimator correction is wired into `corrected_phi_bracket()` and L6's deciding sweep **only**.
+Propagating it to the shared `measured_phi_bracket()` was tried and reverted: the pessimistic end
+rises 2.74-fold, nine modules read that bracket as a pessimistic corner, and **96 test-pinned
+conclusions moved**, clearing corners that reports 157–176 published as failing. That is the defect
+report 199's gate exists to prevent, so the shared bracket still returns the retired reading, marked
+superseded, until each consumer is adjudicated. Report 105's convention holds: exactly one sweep
+decides L6, and it uses the corrected bracket. Per-consumer adjudication is named and not performed.

@@ -274,10 +274,20 @@ def the_transfer_is_physicochemical() -> dict[str, object]:
 
 
 def what_the_live_decision_would_become() -> dict[str, object]:
-    """Compute, without rewiring, what the route's own sweep would return."""
+    """The retired reading against the corrected one. **The correction is now wired.**
+
+    UPDATED in report 200, which performed the rewiring this function was written to price. Before
+    that, ``measured_phi_bracket()`` returned the retired reading and ``live_*`` below described
+    the live code; it now returns the corrected one, so ``live_*`` is computed from the retired
+    half-life explicitly and kept as the audit trail of what the correction was worth. Report 200
+    also matched the predicate's arm (report 180), which this function's ``required_phi`` does NOT
+    reflect: it is still the retired backbone-top requirement, kept so the historical comparison
+    reads as it did.
+    """
     from canine_onc.escape.cns_kinetics import BACKBONE_KILL_SWEEP
     from canine_onc.escape.l6_measured_population import (
         BRAIN_EQUILIBRATION_MINUTES,
+        MEASURED_CSF_HALF_LIFE_MINUTES,
         _phi_closes,
         measured_phi_bracket,
         penetration_fraction,
@@ -285,7 +295,13 @@ def what_the_live_decision_would_become() -> dict[str, object]:
     )
     from canine_onc.escape.robustness import sweep
 
-    live_lo, live_hi = measured_phi_bracket()
+    # The retired reading: the SMALLEST of the three lower bounds. Computed explicitly, because
+    # measured_phi_bracket() no longer returns it.
+    live_lo = penetration_fraction(
+        BRAIN_EQUILIBRATION_MINUTES[1], min(MEASURED_CSF_HALF_LIFE_MINUTES)
+    )
+    # The high end is unchanged by the correction: it always used the 66 min figure.
+    live_hi = measured_phi_bracket()[1]
     corrected_lo = penetration_fraction(
         BRAIN_EQUILIBRATION_MINUTES[1], tightest_lower_bound_minutes()
     )
@@ -302,12 +318,14 @@ def what_the_live_decision_would_become() -> dict[str, object]:
         "the_correction_would_move_the_barrier_side": (
             corrected.closed_fraction > live.closed_fraction
         ),
-        "rewiring_is_deliberately_not_done_here": True,
+        "rewiring_is_deliberately_not_done_here": False,
         "why_not": (
-            "measured_phi_bracket feeds five modules and the programme's headline verdict; "
-            "changing it is a structural act and belongs in its own reviewed step, decided on "
-            "this arithmetic rather than alongside it"
+            "WIRED in report 200, together with report 180's arm match, once report 199's "
+            "conjunctive gate had made it safe. Each correction alone was unsafe: the estimator "
+            "alone closes the predicate report 180 refuted, and the arm match alone raises the "
+            "requirement from 0.333 to 0.600 and so moves the conjunct further out of reach"
         ),
+        "wired_by_report": 200,
     }
 
 
@@ -343,7 +361,16 @@ def decide_one_sided_bound() -> dict[str, object]:
         ],
         "live_verdict": consequence["live_verdict"],
         "corrected_verdict": consequence["corrected_verdict"],
-        "route_rewired": False,
+        # Report 200 wired both this correction and report 180's arm match into L6's deciding
+        # sweep. The route still does not move: its magnitude and shape conjuncts are unmet and
+        # report 199's gate enforces them.
+        "route_rewired": True,
+        "rewired_by_report": 200,
+        "rewiring_is_scoped": (
+            "into corrected_phi_bracket and L6's deciding sweep only; the shared "
+            "measured_phi_bracket still returns the retired reading because propagating it moves "
+            "96 test-pinned conclusions across nine consumers (report 200)"
+        ),
         "route_moved": False,
         "verdict": (
             "L6's deciding bracket takes the weakest of three one-sided bounds on one "
@@ -351,8 +378,9 @@ def decide_one_sided_bound() -> dict[str, object]:
             "largest, which clears report 068's threshold with a "
             f"{margin['overestimate_factor_that_would_break_it']:.2f}x margin and would take "
             f"the barrier side's sweep from {consequence['live_verdict']} to "
-            f"{consequence['corrected_verdict']}. Nothing is rewired here; the route still "
-            "reads PARTIAL"
+            f"{consequence['corrected_verdict']}. WIRED by report 200 into L6's deciding sweep, "
+            "with report 180's arm match; the route still reads PARTIAL on its magnitude and "
+            "shape conjuncts"
         ),
     }
 

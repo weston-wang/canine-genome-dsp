@@ -2691,6 +2691,53 @@
           "report 179's specification of what enforcement would require",
           "report 178's corrected bracket (0.6134-0.9896 against a required 0.3333)"
         ]
+      },
+      {
+        "id": "CP-174",
+        "title": "Two corrections close L6's barrier conjunct; the margin guard decides it",
+        "report": "reports/200_two_corrections_close_the_barrier_conjunct_and_the_guard_decides_it.md",
+        "module": "canine_onc.escape.l6_barrier_conjunct_closure",
+        "performs": "the act report 199 made safe, plus report 180's arm match, which is required with it",
+        "corrects": [
+          "CP-173"
+        ],
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED",
+        "scope": "population",
+        "route": "L6",
+        "disease": "lymphoma",
+        "corrections_wired": [
+          "report 178 estimator: a set of one-sided lower bounds intersects at its largest member, so the usable CSF half-life is 66 min and not 12; bracket 0.2239-0.9896 -> 0.6134-0.9896",
+          "report 180 arm match: the nitrosourea's penetration against the nitrosourea's own 0.150/day rather than verdinexor's 0.270/day; requirement 0.333 -> 0.600"
+        ],
+        "neither_correction_is_safe_alone": "the estimator alone closes the predicate report 180 refuted; the arm match alone raises the requirement and moves the conjunct further out of reach on the retired estimator",
+        "finding": "Together the barrier sweep is ROBUSTLY_CLOSED across the whole bracket and L6's barrier conjunct is MET -- the first of its three conjuncts met in ninety reports. The pessimistic-end margin is 1.0224x unguarded and 0.9295x guarded, and L6 does not apply the margin guard that L4, L5, L7, L8 and L10 apply.",
+        "guard_dependence": "with report 197's effector rate at 1.0110x/0.9002x, both of L6's priced sub-requirements clear unguarded by under 2.3% and both fail guarded, so the guard convention alone decides whether either is met; applying the guard to L6 is escalated to a decisive act and is still not performed",
+        "conjuncts": {
+          "barrier": "MET",
+          "magnitude": "UNMET",
+          "shape": "UNMET"
+        },
+        "gate_counterfactual": "without report 199's conjunctive gate this commit would have read L6 CLOSED and the programme DURABLE",
+        "also_corrected": "bound_reaches_the_threshold reported report 068's 20.79 min threshold unreached while reading the retired estimator; the corrected 66 min bound reaches it",
+        "route_moved": false,
+        "program_verdict": "NOT DURABLE",
+        "unresolved": "the status machinery still decides L6 on a CNS sweep while reports 120, 126 and 133 put the binding sub-compartment in peripheral nerve (report 180's remaining finding, not fixed here)",
+        "limits": 9,
+        "evidence": [
+          "PMID 9754986 CSF half-lives in three patients, via report 178's intersection argument",
+          "program_simulation.ARM_TABLE nitrosourea rate, via report 180's arm match",
+          "canine_onc.escape.l6_measured_population as corrected here"
+        ],
+        "scoping": {
+          "propagation_tried_and_reverted": true,
+          "shared_bracket_consumers": 9,
+          "pinned_conclusions_moved_by_propagation": 96,
+          "pessimistic_end_rises_by_fold": 2.7395,
+          "why": "raising the pessimistic corner 2.74-fold clears corners reports 157-176 published as failing; re-blessing forty findings by moving one parameter is the defect report 199 built its gate against",
+          "resolution": "the estimator correction is wired into corrected_phi_bracket and L6's deciding sweep alone; measured_phi_bracket still returns the retired reading, marked superseded, until each consumer is adjudicated",
+          "per_consumer_adjudication": "named and not performed"
+        }
       }
     ],
     "proposed": [
