@@ -1,5 +1,7 @@
 # Report 121 — The first L6 arm that is not a kill rate, and the residue relocates a third time
 
+> **Combination question answered by report 209.** This report derived the detachment rate at which mobilisation closes the compartment ALONE (0.019554/day). Report 209 asks the combination question it did not: the rate that merely SUPPLIES the magnitude conjunct's 0.0293/day deficit is 0.016142/day, 82.5% of the standalone threshold, because this chain's relief is concave. The margin grew to 43x-258x only because the threshold fell, and it is still transferred across cell type and compartment, so it is still not spent.
+
 **Status:** completed. **Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / L6 PARTIAL / 0 OPEN).**
 
 ## The prediction the model made

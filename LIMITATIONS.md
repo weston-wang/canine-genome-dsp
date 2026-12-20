@@ -5875,3 +5875,45 @@ cells). Limits:
 - **The eight stale predicates are now the largest outstanding act in the programme**, and the
   scan makes that a measurement rather than an opinion. Nothing in report 208 adjudicates any of
   them.
+
+## Report 209 — the combination space, and what its headline number is not
+
+- **0.0586 is not a probability that L6 closes.** It is the fraction of this repository's own
+  DECLARED parameter space in which all three unmet conjuncts are simultaneously met. Two of the
+  three spaces sampled are declared sweeps: report 203's engagement bracket, and the spontaneous
+  detachment range, which is declared **in report 209's own module** and measured nowhere for
+  lymphoma in any species or compartment. Only the penetration bracket derives from measurement.
+  A share computed over declared spaces measures the declarations. Invariant 7 forbids reporting
+  durability as odds, and this number must not be read as one.
+- **The favourable finding is not spent.** δ* = 0.016142/day supplies the whole magnitude deficit
+  by egress, and the nominal margin to canine measured mobilisation *grew* to 43×–258× purely
+  because the threshold fell. The margin remains transferred across cell type (CD34+ HSC →
+  lymphoma cell) and compartment (marrow niche → CNS adherent niche). **A larger margin does not
+  repair a transfer-class defect** — report 204's lesson, applied here to this report's own most
+  favourable result.
+- **The combination is worth about one sixth, not an order of magnitude.** The chain's relief is
+  concave: four decades of detachment buy a 1.91-fold reduction in the required kill. Readers
+  should not expect further arms stacked onto a mobiliser to help materially.
+- **The chain is confined to the same-compartment conjunct.** Report 121's chain models the CNS
+  adherent niche; it is applied only to `magnitude`, whose deficit is inverted from the same CNS
+  cohort. Applying it to the peripheral-nerve stratum would be a **compartment-class transfer**,
+  sixth in the family, and is refused. No detector is built for it, as with the five before it.
+- **The independence result is a property of the sampling model.** The three parameters are drawn
+  independently by construction, so the agreement between the joint share and the product of
+  marginals establishes that report 209 introduces no correlation — not that none exists in
+  biology. A real correlation between penetration, detachment and engagement would not be visible
+  to this model.
+- **Exhaustiveness is claimed over nine arm classes, not over therapeutics.** Nothing here prices
+  a combination of three or more arms, nor any arm outside the classes reports 111–208 enumerated.
+  The claim is bounded by that enumeration and by the named external taxonomy of PMID 27511313,
+  two of whose six patterns remain unnamed in what is retrievable.
+- **Every figure inherits report 205's regimen-class baseline.** The 0.0293/day deficit rests on
+  PMID 30022475's 18-dog mixed-modality cohort, and δ* is derived from that deficit.
+- **Report 209 exposed a false-positive mode in report 208's `conjunct_staleness_scan`.** The
+  scan's "newest report naming the route" signal matches any module docstring mentioning the route
+  label, so adding any new L6 module re-stales every L6 predicate by construction. It cannot
+  distinguish a report that relocated a requirement from one that merely mentioned the route. Its
+  absolute `reports_behind` figures are **upper bounds on genuine staleness, not measurements**;
+  report 208's eight large figures remain candidates for review and its L6 comparison survives.
+  The test now pins the structural comparison rather than the absolute value. Recorded, not
+  repaired.

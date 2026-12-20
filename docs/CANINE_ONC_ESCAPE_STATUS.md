@@ -6927,3 +6927,38 @@ unserved stratum, so L6's openness is not an artefact of a small sub-population.
 from `l6_site_resolution` and the named external taxonomy (PMID 27511313) from
 `l6_neuroanatomical_taxonomy` (126). `lymphoma_closure_program` now imports
 `binding_subcompartment`; no import cycle (`l6_site_resolution` does not import the program).
+
+## Report 209 — `l6_combination_space` (the joint space)
+
+**Route:** L6 (sanctuary), lymphoma. **Verdict unchanged: L6 PARTIAL, program NOT DURABLE.**
+Answers the standing exhaustive-combination question with numbers.
+
+**Result 1 — egress substitutes for kill, and saturates.** The `magnitude` conjunct's 0.0293/day
+deficit is supplied by no arm class as kill (report 126's corollary; resident effector at
+0.9002×). Bisecting report 121's own chain gives the detachment rate that supplies the whole
+deficit: **δ\* = 0.016142/day, a 42.9-day adherent half-life — 82.5% of report 121's standalone
+threshold**, because the relief is concave (four decades of detachment buy a 1.91-fold reduction).
+So the combination buys about one sixth. The margin to canine measured mobilisation *grew* to
+43×–258× only because the threshold fell; it is still transferred across cell type (CD34+ HSC →
+lymphoma cell) and compartment (marrow → CNS adherent niche), and **a larger margin does not
+repair a transfer**. Priced, not spent. The chain is applied only to the same-compartment
+conjunct; extending it to the nerve stratum would be a **compartment-class transfer**, sixth in
+the family.
+
+**Result 2 — joint Monte Carlo, 200,000 draws.** `barrier` met in 0.8477, `magnitude` by
+additional kill in **0.0000** (structural), by spontaneous egress in 0.1580,
+`binding_stratum_served` in 0.4392, **all three jointly 0.0586** against a product of marginals of
+0.0588 — so the conjuncts are **independent to within sampling error** and no correlation rescues
+or worsens the route. **`magnitude` binds**, and it is the only conjunct met through no named
+mechanism. The deciding sweep prices `barrier`, which closes in the *largest* share of its space —
+**report 208's finding arriving from a second direction**, from the parameter space rather than
+the stratum table.
+
+**0.0586 is NOT a probability that L6 closes** (invariant 7): two of three sampled spaces are
+declared sweeps, one declared in this very module, so the share measures the declarations.
+
+**Inventory.** 16 exports, 7 tests. Credits `l6_mobilisation_arm` (report 121: chain, standalone
+threshold, canine mobilisation half-lives), report 120 (egress-relief rule),
+`l6_barrier_conjunct_closure` (200) as guarded by 202, `l6_second_effector_composition` (203:
+engagement bracket and requirement), report 126 (delivery-arm corollary). Kind census 265 → 267
+for two new per-day constants.

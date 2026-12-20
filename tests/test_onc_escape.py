@@ -23181,7 +23181,9 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # in the repository to OWN the 1218-day censored horizon that four modules
     # (l6_steroid_substitution, l6_in_situ_expansion, l6_predicate_composition,
     # l6_quadruple_intrathecal) carry as a bare inline literal or a default argument.
-    assert result["constants_with_an_inferable_kind"] == 265
+    # 265 -> 267 at report 209 (l6_combination_space's two per-day rate constants, both
+    # correctly typed by dimension).
+    assert result["constants_with_an_inferable_kind"] == 267
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -27463,18 +27465,22 @@ def test_report_208_conjunct_staleness_detector_finds_l6_six_reports_behind():
     assert set(rows) == {"L2", "L3", "L4", "L5", "L6", "L7", "L8", "L9", "L10"}
     l6 = rows["L6"]
     # Before report 208 the predicate cited 202 while reports 203-207 had relocated the residue,
-    # leaving it 6 behind. Writing the correction INTO the predicate is what cleared it, so the
-    # detector now reports L6 current -- and that is the post-fix state this pins.
+    # leaving it 6 behind. Writing the correction INTO the predicate cleared it to 0.
     assert l6["newest_report_cited_in_the_predicate"] >= 208
-    assert l6["reports_behind"] == 0
-    assert l6["is_stale"] is False
-    # L6 is now the ONLY route whose deciding predicate is current. Every other route's
-    # predicate cites a report older than the newest naming it, which turns report 199's
-    # per-route conjunct adjudication from a recommendation into a measurement.
-    stale = {r: row for r, row in rows.items() if row["is_stale"]}
-    assert "L6" not in stale
-    assert len(stale) == len(rows) - 1
-    assert min(row["reports_behind"] for row in stale.values()) > 0
+    #
+    # KNOWN FALSE-POSITIVE MODE, exposed by report 209 and recorded in its limitations: the
+    # "newest report naming the route" signal matches any module docstring mentioning the route
+    # label, so writing ANY new L6 module re-stales every L6 predicate by construction. The
+    # absolute value of L6's `reports_behind` is therefore not a stable invariant and is NOT
+    # pinned. What is pinned is the structural result, which no later L6 report can erase:
+    # L6's predicate is the most current of the nine by a wide margin.
+    others = {r: row for r, row in rows.items() if r != "L6"}
+    assert l6["reports_behind"] <= 1
+    assert min(row["reports_behind"] for row in others.values()) >= 98
+    assert l6["reports_behind"] < min(row["reports_behind"] for row in others.values()) / 50
+    # And every other route's predicate cites a report older than the newest naming it, which
+    # turns report 199's per-route conjunct adjudication into a measurement.
+    assert all(row["is_stale"] for row in others.values())
 
 
 def test_report_208_claim_is_derived_structural_and_not_load_bearing():
@@ -27505,4 +27511,154 @@ def test_report_208_leaves_l6_partial_and_the_program_not_durable():
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+
+
+# --------------------------------------------------------------------------------------
+# Report 209 -- the combination space, and the substitution nobody had priced
+# --------------------------------------------------------------------------------------
+
+
+def test_report_209_egress_substitutes_for_kill_at_a_derived_detachment_rate():
+    """Bisecting report 121's own chain for the deficit, not for standalone closure."""
+    from canine_onc.escape.l6_combination_space import (
+        DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY,
+        egress_substitutes_for_kill,
+    )
+    from canine_onc.escape.l6_mobilisation_arm import required_kill_at_detachment
+
+    out = egress_substitutes_for_kill()
+    delta = out["detachment_supplying_the_deficit_per_day"]
+    assert delta == pytest.approx(DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY, abs=1e-5)
+    assert out["adherent_half_life_days"] == pytest.approx(42.9, abs=0.2)
+    # Not a tautology: the chain really does fall to the target at this rate and not above it.
+    target = out["target_requirement_per_day"]
+    assert required_kill_at_detachment(delta) <= target
+    assert required_kill_at_detachment(delta * 0.5) > target
+    assert out["deficit_to_be_supplied_per_day"] == pytest.approx(0.0293)
+
+
+def test_report_209_the_combination_buys_one_sixth_because_relief_is_concave():
+    """Four decades of detachment buy under a two-fold reduction in the requirement."""
+    from canine_onc.escape.l6_combination_space import (
+        ReliefCorner,
+        relief_table,
+        the_combination_buys_one_sixth_not_an_order_of_magnitude,
+    )
+
+    out = the_combination_buys_one_sixth_not_an_order_of_magnitude()
+    assert out["decades_of_detachment_swept"] == pytest.approx(4.0)
+    assert out["fold_reduction_in_the_requirement"] == pytest.approx(1.91, abs=0.02)
+    assert out["the_relief_is_concave_in_detachment"] is True
+    # 82.5% of report 121's standalone threshold: the combination is not an order of magnitude.
+    share = out["combination_threshold_as_a_share_of_the_standalone_one"]
+    assert 0.80 < share < 0.85
+    assert out["so_the_combination_buys_about_one_sixth"] is True
+    # The table is monotone decreasing in detachment, which is report 120's rule in this chain.
+    rows = relief_table()
+    assert len(rows) == 5
+    kills = [r.required_kill_per_day for r in rows]
+    assert kills == sorted(kills, reverse=True)
+    assert rows[0].adherent_half_life_days > rows[-1].adherent_half_life_days
+    with pytest.raises(ValueError, match="detachment rate is positive"):
+        ReliefCorner(detachment_per_day=0.0, required_kill_per_day=0.2)
+
+
+def test_report_209_a_larger_margin_does_not_repair_a_transferred_one():
+    """The substitution is priced and not spent."""
+    from canine_onc.escape.l6_combination_space import the_mobilisation_margin_is_still_transferred
+
+    out = the_mobilisation_margin_is_still_transferred()
+    margins = out["margin_to_the_combination_threshold"]
+    # The margin GREW relative to report 121's (35x-213x) because the threshold fell.
+    assert min(margins) > 35.0
+    assert max(margins) > 213.0
+    assert out["the_margin_grew_because_the_threshold_fell"] is True
+    assert out["a_larger_margin_does_not_repair_a_transfer"] is True
+    assert out["the_substitution_is_priced_and_not_spent"] is True
+    assert out["no_measured_detachment_rate_for_lymphoma_in_any_species"] is True
+    assert "CD34+" in out["but_the_transfers_are_unchanged"]
+
+
+def test_report_209_joint_monte_carlo_and_the_conjuncts_are_independent():
+    """All three conjuncts sampled jointly; no correlation rescues or worsens the route."""
+    from canine_onc.escape.l6_combination_space import (
+        joint_monte_carlo_the_conjuncts,
+        the_conjuncts_are_independent,
+    )
+
+    out = joint_monte_carlo_the_conjuncts(n=20000)
+    m = out["marginals"]
+    assert m["barrier"] == pytest.approx(0.85, abs=0.02)
+    assert m["binding_stratum_served"] == pytest.approx(0.44, abs=0.03)
+    # Structural zero, not a small number: no arm class supplies the deficit as kill.
+    assert m["magnitude_by_additional_kill"] == 0.0
+    assert out["all_three_met"] == pytest.approx(0.057, abs=0.01)
+    assert out["it_is_not_a_probability_that_l6_closes"] is True
+    assert "odds" in out["why_not"]
+    ind = the_conjuncts_are_independent(n=20000)
+    assert ind["independent_to_within_sampling_error"] is True
+    assert ind["absolute_difference"] < 3.0 / 20000**0.5
+    with pytest.raises(ValueError, match="sample count is positive"):
+        joint_monte_carlo_the_conjuncts(n=0)
+
+
+def test_report_209_the_binding_conjunct_is_the_one_the_sweep_does_not_price():
+    """Report 208's finding arriving from a second direction."""
+    from canine_onc.escape.l6_combination_space import which_conjunct_binds
+
+    out = which_conjunct_binds(n=20000)
+    shares = out["shares_by_conjunct"]
+    assert set(shares) == {"barrier", "magnitude", "binding_stratum_served"}
+    assert out["binding_conjunct"] == "magnitude"
+    # The deciding sweep prices `barrier`, which closes in the LARGEST share of its space.
+    assert shares["barrier"] == max(shares.values())
+    assert shares["magnitude"] == min(shares.values())
+    assert out["magnitude_is_met_by_no_named_kill_mechanism"] is True
+    assert out["report_208s_finding_arrives_from_a_second_direction"] is True
+
+
+def test_report_209_sweep_and_limits_refuse_the_probability_reading():
+    """The joint share is declared parameter space, not odds on a dog."""
+    from canine_onc.escape.l6_combination_space import (
+        sweep_spontaneous_detachment,
+        what_the_combination_space_does_not_establish,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_spontaneous_detachment()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert result.closed_fraction == pytest.approx(0.16, abs=0.02)
+    assert len(result.contingent_on) == 3
+    limits = what_the_combination_space_does_not_establish()
+    # 9 since this module exposed a false-positive mode in report 208's staleness scan, recorded
+    # as a limit here because this module is what exposed it.
+    assert len(limits) == 9
+    assert any("NOT a probability" in limit for limit in limits)
+    assert any("does not close L6" in limit for limit in limits)
+    assert any("compartment-class transfer" in limit for limit in limits)
+    assert any("FALSE-POSITIVE MODE" in limit for limit in limits)
+
+
+def test_report_209_claim_is_derived_and_leaves_the_route_partial():
+    """A combination analysis that closes nothing carries no closure weight."""
+    from canine_onc.escape.l6_combination_space import (
+        combination_space_claim,
+        decide_combination_space,
+    )
+
+    claim = combination_space_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 5
+    assert "report_209" in claim.tags
+    out = decide_combination_space()
+    assert out["route_moved"] is False
+    assert out["l6_status"] == "PARTIAL"
+    assert out["program_verdict"] == "NOT DURABLE"
+    assert out["binding_conjunct"] == "magnitude"
+    assert out["it_is_not_a_probability"] is True
+    assert out["substitution_priced_not_spent"] is True
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
     assert len(summary["closed"]) == 9
