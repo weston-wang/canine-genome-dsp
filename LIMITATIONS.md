@@ -6400,3 +6400,53 @@ cells). Limits:
   which is why the reconciliation lives in a module. An `arm` field remains named and not built.
 - **BOTH SWEEPS STAY PARAMETER_SENSITIVE.** The closed fraction rises from 0.053447 to 0.707293 and
   the verdict does not flip, because the swept quantity is unmeasured in every species.
+
+## Report 219 — L6 access resolved onto three axes; the boolean was ill-typed, not false
+
+- **`cns_access` IS NOW MODE-RESOLVED, AND `ARM_TABLE` IS NOT.** `l6_access_is_mode_resolved`
+  supplies a sixteen-cell table indexed by (stratum, direction, transport mode) beside the scalar.
+  `program_simulation` still reads the scalar. Wiring the simulator onto the table is a further act
+  and nothing here does it.
+- **A BOOLEAN HOLDS TWO STATES; THE TABLE NEEDS FIVE.** The binding stratum's
+  `reached_systemically = False` resolves into a **canine-MEASURED nil** for a solute
+  (PMID 8235811: intravenous tracer absent from dog endoneurial space at the compartment's thinnest
+  point) and **`EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED`** for a trafficking leukocyte (reports 215
+  and 217 put the lineages inside and show the mechanism; no source in any species states the rate).
+  **The boolean reports an unpriced route as a measured nil — a stronger claim than the evidence
+  makes, in the adverse direction.**
+- **REPORT 218'S CONTRADICTION DISSOLVES AND SUPPLIES NOTHING.** `cns_access = 1.0` is true of the
+  CSF-facing cells; `reached_systemically = False` is true of the nerve/from-blood/**solute** cell.
+  Different cells of one table. **Neither number was ever about the cell that decides.**
+- **THE REMAINING GAP IS ONE CELL OF SIXTEEN, AND IT IS 0.83%.** (peripheral nerve, from blood,
+  cellular diapedesis). Report 218's governing figure, read from its owner, is
+  **0.008315266882387626** per cycle. The deciding sweep re-run on the resolved cell returns
+  **PARAMETER_SENSITIVE at 0.707293** — identical to report 218's, by construction.
+- **THE ARRIVAL-RATE MODEL FOR THAT CELL CANNOT BE BUILT TO CLOSURE STANDARD — a first-class
+  negative result.** `lambda = Q_nerve * C_effector * E_extraction / N_target` has **three unowned
+  inputs**: canine endoneurial blood flow (the literature reports morphometry and qualitative
+  regulation, not a rate), an extraction fraction (unmeasured in nerve in any species; report 197's
+  3.0-fold factor multiplies it and does not supply it), and the target population — **the
+  denominator report 140 searched for and REFUSED**, because a per-field count is a property of the
+  microscope rather than the tissue. A product of three swept unknowns at a joint corner is report
+  197's named defect class. **The avenue closes; the cell does not.** A single measured engagement
+  fraction, in any species, with a stated direction, serves it without any of the three.
+- **AN EARLIER ABSENCE CLAIM IS CORRECTED AND WEAKENED.** "Zero PubMed hits for canine peripheral
+  nerve blood flow" was one narrow query's outcome. Records exist (PMIDs 7884244, 17969427) and none
+  carries a flow rate. **The absence is of a quantity, not of a literature.** No figure changes.
+- **ONE CELL IS `UNTESTED` IN ANY SPECIES** — intrathecal cellular effector migrating along roots
+  into distal endoneurium — and **four are `UNOWNED_HERE`**, meaning absent from this package, not
+  absent from the literature. No search is claimed for the four.
+- **TWO CELLS ARE TRUE BY CONSTRUCTION.** A cell placed in the CSF is in the CSF; those cells carry
+  no measurement of retention, viability or persistence there.
+- **THE THREE NON-BINDING STRATA'S SOLUTE CELLS ARE STIPULATED, NOT DERIVED.** Their booleans were
+  never explicitly typed as solute statements; reading them as such is declared in the claim's
+  `stipulated_inputs`.
+- **NOTHING MOVES.** `met` reads the two booleans and this report does not change them. `barrier`
+  and `magnitude` are untouched. L6 stays **PARTIAL**; the programme stays **NOT DURABLE**.
+  Direction of the finding: **NEITHER**.
+- **THIS MODULE TRIPPED REPORT 187'S STALE-CLAIM SCAN, AND THE CANDIDATES WERE TRIAGED, NOT
+  EDITED AWAY.** Two new candidates (*peripheral nerve*, *blood–nerve barrier*) are hand-triaged
+  as SIBLING ON THE SAME OPEN PROBLEM and INCIDENTAL MENTION in `stale_claim_audit._TRIAGE`.
+  Coverage returns to 13 candidates / 13 entries, none unmatched, 0 assertions rewritten.
+  **Rewording the docstring to dodge the detector would have been the defect the audit exists
+  to catch.**

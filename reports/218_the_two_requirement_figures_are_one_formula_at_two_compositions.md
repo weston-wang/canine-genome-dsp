@@ -1,5 +1,13 @@
 # 218 — The conjunct's two requirement figures are one formula at two compositions, and under a disjunction the minimum governs
 
+> **CONTRADICTION DISSOLVED by report 219.** This report's fourth finding — `cns_access = 1.0`
+> against `reached_systemically = False`, called the route's largest contradiction — is resolved
+> by `l6_access_is_mode_resolved`: the 1.0 is true of the CSF-facing cells and the `False` of the
+> nerve/from-blood/**solute** cell. Two true statements about different cells of one table. The
+> contradiction was an artefact of collapsing sixteen cells to a scalar. **Neither number was
+> ever about the cell that decides**, so nothing in this report's arithmetic changes and the
+> governing figure (0.008315266882387626) stands as the requirement on that one cell.
+
 **Status:** computationally_predicted (CP-192). **Verdict effect: none.**
 `binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the lymphoma programme stays
 **NOT DURABLE**. Read `program_closure_summary()`; do not assert it.

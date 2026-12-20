@@ -23222,7 +23222,8 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 277 -> 279 at report 214: BACKBONE_ONLY_FOLD_OVER_THE_GUARDED_BAR and
     # SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES. 279 -> 280 at report 215:
     # CANINE_BBB_ENHANCEMENT, held only to show it is the WRONG QUANTITY for L6's requirement.
-    assert result["constants_with_an_inferable_kind"] == 280
+    # 280 -> 281 at report 219: the mode-resolved access table's axis constant.
+    assert result["constants_with_an_inferable_kind"] == 281
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -29447,3 +29448,189 @@ def test_report_218_the_reconciliation_moves_the_sweep_and_not_the_conjunct():
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.provenance.scope == "stratum"
     assert len(claim.provenance.stipulated_inputs) == 2
+
+
+def test_access_table_has_three_axes_and_sixteen_cells() -> None:
+    """Report 219: cns_access resolves onto stratum x direction x transport mode."""
+    from canine_onc.escape.l6_access_is_mode_resolved import (
+        DIRECTIONS,
+        MODES,
+        access_cells,
+        cell_state_census,
+    )
+    from canine_onc.escape.l6_site_resolution import L6_SUBCOMPARTMENTS
+
+    cells = access_cells()
+    assert len(cells) == len(L6_SUBCOMPARTMENTS) * len(DIRECTIONS) * len(MODES) == 16
+    keys = {(c.stratum, c.direction, c.mode) for c in cells}
+    assert len(keys) == 16, "every (stratum, direction, mode) triple appears exactly once"
+    census = cell_state_census()
+    assert census["n_cells"] == 16
+    assert census["n_directions"] == 2
+    assert census["n_modes"] == 2
+    # every cell names an owner
+    assert all(c.owner for c in cells)
+
+
+def test_the_boolean_cannot_hold_the_states_the_table_needs() -> None:
+    """Report 219's typing finding: five states, two slots."""
+    from canine_onc.escape.l6_access_is_mode_resolved import ReachState, cell_state_census
+
+    census = cell_state_census()
+    assert census["n_states_used"] == 5
+    assert census["n_states_a_boolean_holds"] == 2
+    assert census["n_states_used"] > census["n_states_a_boolean_holds"]
+    assert ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED.name in census["states_used"]
+    assert census["counts"][ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED.name] == 1
+
+
+def test_the_binding_stratum_resolves_into_a_measured_nil_and_an_unowned_magnitude() -> None:
+    """The solute cell is canine-measured absent; the cellular cell is present with no rate."""
+    from canine_onc.escape.l6_access_is_mode_resolved import ReachState, binding_stratum_cells
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    cells = binding_stratum_cells()
+    assert len(cells) == 4
+    solute = next(c for c in cells if c.direction == "from blood" and c.mode.startswith("solute"))
+    cellular = next(
+        c for c in cells if c.direction == "from blood" and c.mode == "cellular diapedesis"
+    )
+    assert solute.state is ReachState.NOT_REACHED
+    assert solute.grade is Grade.MEASURED
+    assert "8235811" in solute.owner
+    assert cellular.state is ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED
+    assert cellular.grade is None, "an unowned magnitude carries no grade"
+    assert cellular.existence_grade is Grade.MEASURED
+    assert cellular.decides_the_conjunct is True
+    # and the single boolean it replaces is still False, unchanged
+    assert binding_subcompartment().reached_systemically is False
+
+
+def test_an_unowned_magnitude_cell_refuses_a_grade() -> None:
+    """AccessCell validation: the third state cannot be smuggled a magnitude grade."""
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_access_is_mode_resolved import AccessCell, ReachState
+
+    with _pytest.raises(ValueError, match="unowned magnitude cannot carry a grade"):
+        AccessCell(
+            stratum="x",
+            direction="from blood",
+            mode="cellular diapedesis",
+            state=ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED,
+            owner="o",
+            note="n",
+            grade=Grade.TRANSFERRED,
+        )
+    with _pytest.raises(ValueError, match="must state existence_grade"):
+        AccessCell(
+            stratum="x",
+            direction="from blood",
+            mode="cellular diapedesis",
+            state=ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED,
+            owner="o",
+            note="n",
+        )
+    with _pytest.raises(ValueError, match="cannot carry a grade"):
+        AccessCell(
+            stratum="x",
+            direction="from CSF",
+            mode="cellular diapedesis",
+            state=ReachState.UNTESTED,
+            owner="o",
+            note="n",
+            grade=Grade.MEASURED,
+        )
+    with _pytest.raises(ValueError, match="direction must be one of"):
+        AccessCell(
+            stratum="x",
+            direction="sideways",
+            mode="cellular diapedesis",
+            state=ReachState.UNTESTED,
+            owner="o",
+            note="n",
+        )
+
+
+def test_report_218s_contradiction_dissolves_into_two_different_cells() -> None:
+    """1.0 and False are true of different cells, and neither is the deciding one."""
+    from canine_onc.escape.l6_access_is_mode_resolved import the_cns_access_contradiction_dissolved
+    from canine_onc.escape.program_simulation import ARM_TABLE
+
+    d = the_cns_access_contradiction_dissolved()
+    tandem = next(a for a in ARM_TABLE if "tandem" in a.name)
+    assert d["cns_access_in_arm_table"] == tandem.cns_access == 1.0
+    assert d["reached_systemically_in_site_record"] is False
+    assert d["what_the_false_is_true_of"][2].startswith("solute")
+    assert d["neither_is_about"][2] == "cellular diapedesis"
+    assert d["what_the_false_is_true_of"][:2] == d["neither_is_about"][:2], (
+        "same stratum and direction; the modes differ, which is the whole point"
+    )
+    assert "no closer to met" in d["what_the_dissolution_does_not_do"]
+
+
+def test_the_arrival_rate_model_is_refused_with_three_unowned_inputs() -> None:
+    """Report 219's negative result, including report 140's formal refusal of the denominator."""
+    from canine_onc.escape.l6_access_is_mode_resolved import (
+        the_arrival_rate_model_inputs,
+        why_the_arrival_rate_model_cannot_be_built,
+    )
+    from canine_onc.escape.l6_field_denominator import USE_IT_AS_A_RATIO_NEVER_AS_A_DENSITY
+
+    inputs = the_arrival_rate_model_inputs()
+    assert len(inputs) == 4
+    assert [i["owned"] for i in inputs].count(False) == 3
+    assert all(i["why_not"] for i in inputs if not i["owned"])
+    assert all(i["why_not"] is None for i in inputs if i["owned"])
+
+    w = why_the_arrival_rate_model_cannot_be_built()
+    assert w["n_unowned"] == 3
+    assert w["unowned"] == ("Q_nerve", "E_extraction", "N_target")
+    assert w["one_of_them_is_formally_refused"] == "N_target"
+    assert "report 140" in w["the_refusing_report"]
+    assert "report 197" in w["the_defect_if_built_anyway"]
+    # the refusal this leans on really is report 140's standing rule
+    assert "never as a density" in USE_IT_AS_A_RATIO_NEVER_AS_A_DENSITY.lower()
+    # and the cell itself is not declared unreachable, only the decomposition
+    assert "not a product" in w["what_remains_reachable"]
+
+
+def test_mode_resolution_agrees_with_report_218_and_moves_nothing() -> None:
+    """The consistency check, and the ledger invariant."""
+    from canine_onc.escape.l6_access_is_mode_resolved import (
+        access_is_mode_resolved_claim,
+        mode_resolution_does_not_meet_the_conjunct,
+        sweep_the_deciding_cell_against_the_governing_requirement,
+        the_deciding_cell,
+        what_the_mode_resolution_does_not_establish,
+    )
+    from canine_onc.escape.l6_requirement_reconciliation import (
+        sweep_engagement_against_the_governing_requirement,
+        the_governing_requirement,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    mine = sweep_the_deciding_cell_against_the_governing_requirement()
+    theirs = sweep_engagement_against_the_governing_requirement()
+    assert mine.closed_fraction == theirs.closed_fraction
+    assert mine.verdict is theirs.verdict
+
+    cell = the_deciding_cell()
+    assert cell["governing_requirement_per_cycle"] == the_governing_requirement()["governing_figure"]
+    assert cell["magnitude_grade"] is None
+    assert cell["existence_grade"] == "MEASURED"
+
+    claim = access_is_mode_resolved_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1.0
+    assert len(claim.provenance.stipulated_inputs) == 2
+
+    effect = mode_resolution_does_not_meet_the_conjunct()
+    assert effect["the_honest_direction_of_this_finding"].startswith("NEITHER")
+    assert len(what_the_mode_resolution_does_not_establish()) == 12
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False

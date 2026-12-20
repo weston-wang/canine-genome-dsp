@@ -3066,6 +3066,16 @@
           "An arm field on ClosureConjunct, which is why this reconciliation lives in a module rather than in the conjunct"
         ],
         "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. The conjunct's met is computed from l6_site_resolution's structured booleans and not from any requirement comparison, so the reconciliation changes WHAT WOULD MEET the conjunct and never WHETHER IT IS MET (invariant 7)."
+      },
+      {
+        "id": "CP-193",
+        "claim": "L6 access is resolved onto (stratum x direction x transport mode) -- sixteen cells -- which shows the binding stratum's reached_systemically=False is canine-MEASURED for a solute and ILL-TYPED for a trafficking leukocyte, whose state is existence established with the magnitude unowned. Report 218's cns_access 1.0-vs-False contradiction dissolves into two different cells, neither of which is the deciding one. Fifteen cells are settled; the conjunct turns on one, served at 0.83% per cycle at report 218's governing composition. The physiological decomposition of that magnitude cannot be built to closure standard: three of its four inputs are unowned and one is the denominator report 140 formally refused.",
+        "module": "canine_onc.escape.l6_access_is_mode_resolved",
+        "report": "reports/219_the_binding_strata_boolean_is_not_false_it_is_ill_typed.md",
+        "grade": "DERIVED",
+        "verdict_effect": "none. binding_stratum_served stays UNMET because met is computed from structured booleans; L6 stays PARTIAL; the lymphoma programme stays NOT DURABLE. Direction of the finding: NEITHER",
+        "falsification": "a canine or transferable measurement of endoneurial leukocyte engagement at or above 0.008315266882387626 per cycle, graded at least TRANSFERRED with a stated direction, serves the deciding cell; the same measurement below it closes the route's last avenue",
+        "note": "report 187's stale-claim scan fired on this module's own docstring (subjects 'peripheral nerve' and 'blood-nerve barrier'); both candidates are hand-triaged in stale_claim_audit._TRIAGE as SIBLING ON THE SAME OPEN PROBLEM and INCIDENTAL MENTION rather than edited out of the docstring, because tuning a candidate away is the defect that audit exists to catch. Coverage returns to 13 candidates / 13 entries, 0 unmatched, 0 assertions rewritten"
       }
     ],
     "proposed": [

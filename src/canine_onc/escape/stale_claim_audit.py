@@ -389,6 +389,33 @@ _TRIAGE: tuple[StaleTriage, ...] = (
             "triaged separately, and is itself wrong for a different reason"
         ),
     ),
+    StaleTriage(
+        module="l6_access_is_mode_resolved",
+        subject="peripheral nerve",
+        text_contains="once the mode axis exists",
+        verdict="SIBLING ON THE SAME OPEN PROBLEM",
+        why=(
+            "report 219 is the live work on this stratum, not an echo of the superseded claim. "
+            "l6_neuroanatomical_taxonomy's stale text said peripheral nerve was absent from the "
+            "L6 partition entirely; report 219 says the opposite -- it is IN the partition, it is "
+            "the BINDING stratum, and its from-blood SOLUTE cell is canine-measured NOT_REACHED "
+            "while its from-blood CELLULAR cell is present with the magnitude unowned. The scan "
+            "raises it because a negative token sits beside the subject, which is what a current "
+            "negative finding looks like"
+        ),
+    ),
+    StaleTriage(
+        module="l6_access_is_mode_resolved",
+        subject="blood-nerve barrier",
+        text_contains="direction (two, because report 216 measured",
+        verdict="INCIDENTAL MENTION",
+        why=(
+            "the barrier is named only to say why DIRECTION is one of the table's three axes -- "
+            "report 216 measured it asymmetric. No claim is made here about whether the barrier "
+            "is penetrable, which is the barrier conjunct's question and is untouched by "
+            "report 219"
+        ),
+    ),
 )
 
 

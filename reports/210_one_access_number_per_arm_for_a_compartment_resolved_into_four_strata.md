@@ -1,5 +1,15 @@
 # Report 210 — One access number per arm, for a compartment resolved into four strata
 
+> **REPAIR BUILT by report 219.** The per-stratum `cns_access` this report named as owed is
+> built in `l6_access_is_mode_resolved`, with the two further axes reports 216 and 217 showed
+> it needs: a **direction** (the canine blood–nerve barrier is measured asymmetric) and a
+> **transport mode** (a solute partitions, a leukocyte transmigrates across intact junctions).
+> Sixteen cells. The repair's finding is that this report's
+> `INEXPRESSIBLE_SHARE_OF_THE_AGGREGATE` understated the problem: the binding stratum's boolean
+> is not merely unable to express the trafficking arm's reach, it reports an **unpriced route as
+> a measured nil**. This report's `REQUIRED_NERVE_ENGAGEMENT` (0.702128) remains correct for its
+> own question — a single arm acting alone — and is not the governing figure (report 218).
+
 > **NARROWED by report 215.** This report's
 > `the_endoneurium_is_not_reached_by_trafficking_evidence` refuted the inference from the
 > TUMOUR's presence in canine nerve, on the ground that the documented pathomechanism is

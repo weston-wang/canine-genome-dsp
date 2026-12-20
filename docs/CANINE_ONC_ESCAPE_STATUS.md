@@ -7279,3 +7279,52 @@ The deciding sweep's closed fraction rises **0.0534 → 0.7073**, both still PAR
 conjunct stays **UNMET** because its `met` is computed from structured booleans, not from this
 comparison. L6 stays **PARTIAL**, the programme stays **NOT DURABLE**. Grade **DERIVED**; 21
 exports; limits in `what_the_requirement_reconciliation_does_not_establish()` (eleven).
+
+### Report 219 — the binding stratum's boolean is ill-typed, and the gap is one cell of sixteen
+
+`l6_access_is_mode_resolved` builds report 210's named-not-built repair with the two axes reports
+216 and 217 added: reach into L6 is a **sixteen-cell** function of **(stratum × direction ×
+transport mode)** — four strata read from `L6_SUBCOMPARTMENTS`, two directions (because report 216
+measured the canine blood–nerve barrier **asymmetric**, PMID 8235811), two modes (because report 217
+showed a solute partitions and a leukocyte transmigrates across **intact** junctions, PMID 27460017).
+Every cell names an owner; no cell carries a numeric value.
+
+**The typing finding.** A boolean holds two states; the table needs **five**. The binding stratum's
+`reached_systemically = False` resolves into a canine-**MEASURED** nil for a solute and
+**`EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED`** for a trafficking leukocyte — existence from report
+215's three canine series (PMIDs 27743643, 12102209, 12243475), mechanism from report 217, magnitude
+from nobody. The boolean was reporting an **unpriced** route as a **measured nil**.
+
+**Report 218's contradiction dissolves.** `cns_access = 1.0` is true of the CSF-facing cells; the
+`False` is true of the nerve/from-blood/**solute** cell. Two true statements about different cells,
+read as two answers because the table had been collapsed to a scalar. Report 208's
+predicate-versus-field defect at its maximum, with the general form of its repair. **Neither number
+was about the deciding cell.**
+
+**The gap, named.** Fifteen cells are settled; the conjunct turns on (peripheral nerve, from blood,
+cellular diapedesis), which report 218's governing composition would serve at **0.83% per cycle**
+(0.008315266882387626, read from its owner). The deciding sweep re-run on the resolved cell is
+**PARAMETER_SENSITIVE at 0.707293**, identical to report 218's — a consistency check, not new
+evidence.
+
+**Negative result (first-class).** The physiological decomposition of that magnitude —
+`Q_nerve × C_effector × E_extraction / N_target` — has **three unowned inputs**, one of them the
+denominator **report 140 searched for and formally refused** (a per-field count is a property of the
+microscope, not the tissue; `USE_IT_AS_A_RATIO_NEVER_AS_A_DENSITY`). A product of three swept
+unknowns at a joint corner is report 197's named defect class, so the model **can be written and
+cannot be believed**. The *avenue* closes, not the cell: one measured engagement fraction, in any
+species, with a stated direction, serves it without any of the three.
+
+**A correction carried.** An earlier "zero PubMed hits" statement about canine peripheral-nerve blood
+flow is withdrawn and weakened: records exist (PMIDs 7884244, 17969427) and none carries a flow rate.
+The absence is of a **quantity**, not a literature.
+
+Report 187's stale-claim scan fired on this module's own docstring (two candidates: *peripheral
+nerve*, *blood–nerve barrier*). Both are **hand-triaged** — SIBLING ON THE SAME OPEN PROBLEM and
+INCIDENTAL MENTION — rather than edited out, since tuning a candidate away is what that audit
+exists to prevent. Coverage: 13 candidates, 13 entries, 0 unmatched, 0 assertions rewritten.
+
+Grade **DERIVED**; 20 exports; limits in `what_the_mode_resolution_does_not_establish()` (twelve).
+`binding_stratum_served` stays **UNMET** — `met` reads structured booleans and resolving what they
+mean does not change what they return. L6 stays **PARTIAL**; the programme stays **NOT DURABLE**.
+Direction of the finding: **NEITHER**.
