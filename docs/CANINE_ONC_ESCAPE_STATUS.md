@@ -6962,3 +6962,28 @@ threshold, canine mobilisation half-lives), report 120 (egress-relief rule),
 `l6_barrier_conjunct_closure` (200) as guarded by 202, `l6_second_effector_composition` (203:
 engagement bracket and requirement), report 126 (delivery-arm corollary). Kind census 265 → 267
 for two new per-day constants.
+
+### Report 210 — `l6_arm_access_resolution`
+
+Resolves `program_simulation.ARM_TABLE`'s per-arm `cns_access` **scalar** against
+`l6_site_resolution.L6_SUBCOMPARTMENTS`'s **four strata**. The 0.298198/day compartment aggregate
+that clears the bar 3.3133× resolves to **0.000000/day of representable delivered kill** in the
+binding stratum (peripheral nerve), with **47.28%** of it carried by the one arm whose transport
+mode — cellular trafficking — the stratum table has no column for. `ArmAccess` refuses to store a
+number in that slot: a priced zero and an unstatable quantity are structurally distinct.
+
+Also finds that `l6_regional_minimum.regional_averaging_audit()` is **name-based** and therefore
+blind to this aggregation; its `True` is narrowed, not withdrawn. In the binding stratum the
+requirement `0.141 * r + delta >= 0.099` makes engagement and egress **super-additive by 1.40×**
+(0.0732 joint against a 0.0522 union of marginals, 200,000 draws) — the first super-additivity in
+this programme, against report 209's independence in the aggregate — and still leaves 92.68% of
+the swept space short.
+
+**L6 unchanged: PARTIAL, three unmet conjuncts, `route_moved = False`.**
+
+**Credit.** The four-stratum table and the binding-stratum ranking are report 132's
+(`l6_peripheral_nerve_sanctuary`); the minimum-region rule is reports 120 and 159's; the
+substituting detachment rate and the compartment-class defect form are report 209's
+(`l6_combination_space`); the delivered-rate predicate is `l6_combination_pivot`'s; the arm table
+is `program_simulation`'s. Report 203's refusal of the single endoneurial-trafficking paper is
+why the engagement fraction has no bracket.

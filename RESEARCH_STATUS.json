@@ -2861,6 +2861,20 @@
           "reports/121_the_first_l6_arm_that_is_not_a_kill_rate_and_the_residue_relocates_a_third_time.md"
         ],
         "left_unowned": "The spontaneous adherent detachment rate, declared across five decades in this module and measured nowhere for lymphoma in any species or compartment -- the single quantity the route now turns on. The 0.0586 joint share is a fraction of DECLARED parameter space and is not a probability of closure. The compartment-class transfer is the sixth named transfer defect with no detector built. No combination of three or more arms is priced, and exhaustiveness is claimed only over the nine enumerated arm classes."
+      },
+      {
+        "id": "CP-184",
+        "capability": "L6's per-arm CNS access is a single compartment scalar laid over a four-stratum obstruction: the 0.298198/day aggregate that clears the bar 3.3133x resolves to 0.000000/day of representable delivered kill in the binding stratum, with 47.28% of it carried by an arm whose transport mode the stratum table has no column for. In that stratum engagement and egress are super-additive by 1.40x and 92.68% of the swept space still leaves it short.",
+        "claim_level": "computationally_predicted",
+        "module": "canine_onc.escape.l6_arm_access_resolution",
+        "report": "reports/210_one_access_number_per_arm_for_a_compartment_resolved_into_four_strata.md",
+        "grounds": "program_simulation.ARM_TABLE's seven priced arms and their recorded bases; l6_site_resolution.L6_SUBCOMPARTMENTS and binding_subcompartment (report 132, PMID 27511313's 37-dog necropsy cohort); l6_combination_pivot.cns_delivered_rate; l6_regional_minimum.regional_averaging_audit; report 120's least-accessible rule and report 159's minimum-region form; report 209's substituting detachment rate. Derived arithmetic only -- no measurement is introduced. The endoneurial engagement fraction has no canine bracket (report 203 refused the one paper bearing on it) and its sweep range is this module's choice, declared as such; the Monte Carlo shares are fractions of that chosen space, not probabilities of closure.",
+        "agrees_with": [
+          "reports/209_the_combination_space_monte_carlod_and_the_substitution_nobody_priced.md",
+          "reports/159_the_permeability_bracket_is_cross_regional.md"
+        ],
+        "effect_on_the_verdict": "None. L6 stays PARTIAL with barrier, magnitude and binding_stratum_served all unmet; route_moved is False; the programme verdict stays NOT DURABLE.",
+        "left_unowned": "regional_averaging_audit stays name-based and is not widened; ARM_TABLE's cns_access is not resolved per stratum, which would change every arm-pricing predicate in the package; the endoneurial engagement fraction remains unmeasured and report 209's leptomeningeal detachment rate is refused as a substitute for it."
       }
     ],
     "proposed": [

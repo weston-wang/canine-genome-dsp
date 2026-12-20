@@ -1,5 +1,8 @@
 # Report 159 — The permeability bracket is a range across regions, and eradication takes its minimum
 
+> **Report 210 narrows this report's averaging audit.** `regional_averaging_audit()` still returns `no_closure_predicate_averages_penetration = True` and is NOT withdrawn. Report 210 found it is name-based — it matches assignment targets containing `mean`, `midpoint` or `average` near `phi`, `penetration` or `permeab` — and so cannot see an unnamed aggregation. `l6_combination_pivot` sums `kill_per_day * cns_access` over arms into a variable called `delivered`, which aggregates over the four L6 strata and carries none of those tokens. The audit's True is sound on its own scope and silent on that form.
+
+
 **Claim level:** computationally_predicted (structural result, derived from measured inputs)
 **Route:** L6 (sanctuary), lymphoma. **Route status: unchanged, PARTIAL. Programme verdict: NOT DURABLE.**
 

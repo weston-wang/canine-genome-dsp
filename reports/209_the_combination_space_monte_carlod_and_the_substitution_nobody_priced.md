@@ -1,5 +1,8 @@
 # Report 209 — The combination space, Monte Carlo'd, and the substitution nobody had priced
 
+> **Report 210 qualifies this report's substitution.** The 0.016142/day detachment rate is leptomeningeal — detachment from the pia-arachnoid. Report 210 resolved the arm table against the four-stratum compartment and found the BINDING stratum is peripheral nerve, behind a different barrier. Spending this rate there would be the compartment-class transfer this report itself named, so report 210 refuses it against this report's own number. Report 210 also finds that the independence reported here holds in the *aggregate* and does NOT hold inside the binding stratum, where engagement and egress are two terms of one additive requirement and are super-additive by 1.40x. Both results are correct; they answer different questions.
+
+
 **Claim level:** computationally_predicted. **Route verdict unchanged: L6 PARTIAL; program NOT
 DURABLE.** This report closes nothing. It answers the standing question — *have the arms been
 exhaustively combined?* — with numbers instead of prose.

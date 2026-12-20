@@ -23183,7 +23183,12 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # l6_quadruple_intrathecal) carry as a bare inline literal or a default argument.
     # 265 -> 267 at report 209 (l6_combination_space's two per-day rate constants, both
     # correctly typed by dimension).
-    assert result["constants_with_an_inferable_kind"] == 267
+    # 267 -> 268 at report 210. l6_arm_access_resolution declares REQUIRED_NERVE_ENGAGEMENT,
+    # INEXPRESSIBLE_SHARE_OF_THE_AGGREGATE and NERVE_ENGAGEMENT_SWEEP; its first draft also
+    # declared a private guarded bar, which audit_dependent_quantities immediately reported as
+    # a SIXTH constant holding 0.099. That literal was removed and the value is imported from
+    # l6_intrathecal_arm instead, which is the net +1 rather than +4.
+    assert result["constants_with_an_inferable_kind"] == 268
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -27662,3 +27667,217 @@ def test_report_209_claim_is_derived_and_leaves_the_route_partial():
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert len(summary["closed"]) == 9
+
+
+def test_report_210_the_arm_access_scalar_cannot_express_the_stratum_table() -> None:
+    """The 3.31x compartment clearance is 0.000000/day of representable kill where it binds."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        the_scalar_cannot_express_the_stratum_table,
+    )
+
+    result = the_scalar_cannot_express_the_stratum_table()
+    # Four strata, one access number per arm: the shape mismatch is the finding.
+    assert result["n_strata"] == 4
+    assert result["n_access_numbers_per_arm"] == 1
+    assert result["binding_stratum"] == "peripheral nerve (neurolymphomatosis)"
+    assert result["binding_reached_intraventricularly"] is False
+    assert result["binding_reached_systemically"] is False
+    # The aggregate clears comfortably.
+    assert result["compartment_aggregate_per_day"] == pytest.approx(0.298198, abs=1e-6)
+    assert result["multiple_of_the_unguarded_bar"] == pytest.approx(3.3133, abs=1e-4)
+    # And resolves to nothing statable in the stratum that governs.
+    assert result["representable_in_the_binding_stratum_per_day"] == 0.0
+    assert result["n_arms_delivering_zero_there"] == 6
+    assert result["n_arms_inexpressible_there"] == 1
+    assert result["inexpressible_arms"] == ("tandem CD19/CD20 effector",)
+    assert result["share_of_the_aggregate_carried_by_them"] == pytest.approx(0.47284, abs=1e-5)
+    assert "priced 0.000000/day" in result["a_none_is_not_a_zero"]
+    assert "no column for its route" in result["a_none_is_not_a_zero"]
+
+
+def test_report_210_a_none_is_structurally_distinct_from_a_zero() -> None:
+    """ArmAccess refuses to state a binding-stratum rate for an unrepresentable transport mode."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        TRANSPORT_MODES,
+        ArmAccess,
+        arm_access_table,
+    )
+
+    # Cellular trafficking maps to NEITHER boolean column, which is the expressiveness gap.
+    assert TRANSPORT_MODES["cellular trafficking"] is None
+    assert TRANSPORT_MODES["partition from blood"] == "reached_systemically"
+    assert TRANSPORT_MODES["diffusion from CSF"] == "reached_intraventricularly"
+
+    rows = arm_access_table()
+    trafficking = [r for r in rows if r.maps_to_column is None]
+    assert len(trafficking) == 1
+    assert trafficking[0].binding_stratum_delivered_per_day is None
+    # Every representable arm carries a priced zero there, not a None.
+    assert all(
+        r.binding_stratum_delivered_per_day == 0.0 for r in rows if r.maps_to_column is not None
+    )
+
+    # Writing a number into the unrepresentable slot is structurally refused.
+    with pytest.raises(ValueError, match="must leave"):
+        ArmAccess(
+            arm="a trafficking arm with a fabricated nerve rate",
+            kill_per_day=0.141,
+            cns_access=1.0,
+            transport_mode="cellular trafficking",
+            maps_to_column=None,
+            compartment_delivered_per_day=0.141,
+            binding_stratum_delivered_per_day=0.141,
+        )
+    # So is mislabelling which column a mode maps to.
+    with pytest.raises(ValueError, match="maps to"):
+        ArmAccess(
+            arm="a systemic arm claiming the intraventricular column",
+            kill_per_day=0.150,
+            cns_access=0.60,
+            transport_mode="partition from blood",
+            maps_to_column="reached_intraventricularly",
+            compartment_delivered_per_day=0.090,
+            binding_stratum_delivered_per_day=0.0,
+        )
+
+
+def test_report_210_the_averaging_audit_is_narrow_not_wrong() -> None:
+    """regional_averaging_audit's True is sound on its scope and blind to this aggregation."""
+    from canine_onc.escape.l6_arm_access_resolution import the_averaging_audit_misses_this_form
+
+    result = the_averaging_audit_misses_this_form()
+    # The audit still passes -- this report does not withdraw it.
+    assert result["audit_verdict"] is True
+    assert result["audit_n_undeclared"] == 0
+    # It is name-based, and the aggregation found here carries none of its tokens.
+    assert result["the_audit_is_name_based"] is True
+    assert "mean" in result["tokens_it_matches_on_targets"]
+    assert result["the_aggregation_found_here_is_bound_to"] == "delivered"
+    assert result["it_carries_none_of_those_tokens"] is True
+    assert result["so_the_true_is_not_wrong_it_is_narrow"] is True
+    # Recorded, not repaired -- and it says so rather than claiming a ninth naming is a build.
+    assert "interprocedural" in result["this_is_recorded_not_repaired"]
+    assert "does not build it either" in result["this_is_recorded_not_repaired"]
+
+
+def test_report_210_the_required_nerve_engagement_and_its_table() -> None:
+    """r* = (guarded_bar - delta) / kill, and report 209's rate barely moves it."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        REQUIRED_NERVE_ENGAGEMENT,
+        nerve_engagement_table,
+        required_nerve_engagement,
+    )
+
+    assert required_nerve_engagement() == pytest.approx(REQUIRED_NERVE_ENGAGEMENT, abs=1e-6)
+    assert REQUIRED_NERVE_ENGAGEMENT == pytest.approx(0.702128, abs=1e-6)
+    # Report 209's substituting detachment rate lowers it by a sixth, not an order of magnitude.
+    assert required_nerve_engagement(0.016142) == pytest.approx(0.587645, abs=1e-6)
+    with pytest.raises(ValueError, match="non-negative"):
+        required_nerve_engagement(-1.0)
+
+    table = nerve_engagement_table()
+    assert len(table) == 7
+    # Monotone decreasing in the egress rate, and only the top probe makes it free.
+    requirements = [r for _, r in table]
+    assert requirements == sorted(requirements, reverse=True)
+    assert all(r > 0.0 for r in requirements[:-1])
+    assert requirements[-1] < 0.0
+
+
+def test_report_210_the_combination_is_super_additive_in_the_binding_stratum() -> None:
+    """Engagement and egress are two terms of one requirement, so they interact."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        joint_monte_carlo_the_binding_stratum,
+        the_combination_is_super_additive_here,
+    )
+
+    joint = joint_monte_carlo_the_binding_stratum(n=50_000, seed=7)
+    assert joint["super_additive"] is True
+    assert joint["both_together"] > joint["union_of_marginals"]
+    assert joint["lift_over_the_union"] > 1.0
+    # Most of the swept space still leaves the stratum short.
+    assert joint["share_still_open"] > 0.85
+    assert "fractions of a space" in joint["it_is_not_a_probability_that_l6_closes"]
+    assert "additive shape" in joint["what_survives_rescaling"]
+
+    lift = the_combination_is_super_additive_here()
+    # Report 209 found independence in the aggregate; both answers are correct.
+    assert lift["report_209_found_independence_in_the_aggregate"] is True
+    assert lift["this_report_finds_super_additivity_in_the_stratum"] is True
+    assert lift["lift"] == pytest.approx(1.4019, abs=1e-3)
+    assert "ONE requirement" in lift["why_the_two_answers_differ"]
+    assert "92.68%" in lift["it_still_does_not_close"]
+    assert "compartment-class transfer" in lift["it_still_does_not_close"]
+
+
+def test_report_210_the_egress_is_refused_in_this_stratum() -> None:
+    """Report 209's leptomeningeal rate is not spent in the endoneurial stratum."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        SPENDING_THE_EGRESS_HERE_IS_A_COMPARTMENT_CLASS_TRANSFER,
+        arm_access_resolution_claim,
+        decide_arm_access_resolution,
+    )
+
+    text = SPENDING_THE_EGRESS_HERE_IS_A_COMPARTMENT_CLASS_TRANSFER
+    assert "compartment-class transfer" in text
+    assert "pia-arachnoid" in text and "blood-nerve barrier" in text
+    assert "refused here too" in text
+
+    decision = decide_arm_access_resolution()
+    assert decision["the_egress_is_refused_here"] == text
+
+    claim = arm_access_resolution_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert "report-210" in claim.tags and "negative-result" in claim.tags
+    # The claim's note refuses the transfer in its own words, not only in the constant.
+    assert "NOT spent here" in claim.provenance.note
+    assert "not probabilities of closure" in claim.provenance.note
+
+
+def test_report_210_sweeps_an_undeclared_range_and_says_so() -> None:
+    """The engagement sweep is PARAMETER_SENSITIVE and declares that its range was chosen."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        NERVE_ENGAGEMENT_SWEEP,
+        sweep_nerve_engagement,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    assert NERVE_ENGAGEMENT_SWEEP == (1e-3, 1.0)
+    result = sweep_nerve_engagement()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+    assert result.closed_fraction == pytest.approx(0.0534, abs=1e-3)
+    # The sweep carries its contingencies, one of which is that the range is a choice.
+    assert len(result.contingent_on) == 4
+    joined = " ".join(result.contingent_on)
+    assert "no canine measurement" in joined
+    assert "module's choice, not a declared bracket" in joined
+    assert "cannot be supplied" in joined
+
+
+def test_report_210_does_not_move_l6_and_states_its_limits() -> None:
+    """The route stays PARTIAL with the same three unmet conjuncts."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        decide_arm_access_resolution,
+        what_the_access_resolution_does_not_establish,
+    )
+
+    decision = decide_arm_access_resolution()
+    assert decision["l6_status"] == ClosureStatus.PARTIAL.name == "PARTIAL"
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["program_partial"] == ("L6",)
+    assert decision["route_moved"] is False
+    assert set(decision["conjuncts_unmet"]) == {
+        "barrier",
+        "magnitude",
+        "binding_stratum_served",
+    }
+
+    limits = what_the_access_resolution_does_not_establish()
+    assert len(limits) == 9
+    assert any("does not close L6" in limit for limit in limits)
+    # The weakest-reading guard: 'not representable' is not evidence of reach.
+    assert any("weaker than 'reaches'" in limit for limit in limits)
+    # And the detector it leaves unrepaired is named as unrepaired.
+    assert any("does not widen regional_averaging_audit" in limit for limit in limits)

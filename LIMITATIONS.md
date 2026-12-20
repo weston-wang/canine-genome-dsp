@@ -5917,3 +5917,49 @@ cells). Limits:
   report 208's eight large figures remain candidates for review and its L6 comparison survives.
   The test now pins the structural comparison rather than the absolute value. Recorded, not
   repaired.
+
+## Report 210 — one access number per arm, for a compartment resolved into four strata
+
+- `program_simulation.ARM_TABLE` prices each arm's CNS reach with a **single `cns_access`
+  scalar**, while `l6_site_resolution.L6_SUBCOMPARTMENTS` resolves that compartment into **four
+  strata** with their own transport booleans. The scalar is a compartment aggregate laid over a
+  stratum-resolved obstruction. `l6_combination_pivot.cns_delivered_rate` sums
+  `kill_per_day * cns_access` across arms to 0.298198/day, 3.3133× the bar; resolved against the
+  binding stratum that is **0.000000/day of representable delivered kill**.
+- **47.28%** of that aggregate is carried by one arm — the tandem CD19/CD20 effector — whose
+  transport mode (cellular trafficking) maps to **neither** of the stratum table's two boolean
+  columns. Its reach into the binding stratum is therefore **not representable**, which is
+  weaker than zero and weaker than "reaches": the table cannot state the quantity, which is not
+  evidence that the quantity is favourable.
+- `l6_regional_minimum.regional_averaging_audit()` is **name-based** and cannot see this
+  aggregation. It matches assignment targets containing `mean`, `midpoint` or `average` within
+  two lines of `phi`, `penetration` or `permeab`; the aggregation is bound to `delivered`. Its
+  `no_closure_predicate_averages_penetration = True` is **not withdrawn** — it is sound on its
+  own scope and silent on this form. Widening it needs the interprocedural kind inference
+  reports 178, 193, 197, 198, 205, 207, 208 and 209 have each named and none has built.
+  **Recorded, not repaired.**
+- The binding-stratum requirement is `0.141 * r + delta >= 0.099`. `r` — the trafficking arm's
+  endoneurial engagement fraction — has **no canine bracket**; report 203 refused the single
+  paper bearing on it. `NERVE_ENGAGEMENT_SWEEP = (1e-3, 1.0)` is **this module's choice**, stated
+  as such at the constant, in all four of the sweep's contingencies and in the limits.
+  `sweep_nerve_engagement()` returns PARAMETER_SENSITIVE at 0.0534.
+- Report 209's 0.016142/day substituting detachment rate is **NOT spent in this stratum**.
+  Transferring a leptomeningeal detachment rate into the endoneurial stratum is the
+  compartment-class defect report 209 itself named; it is refused here against report 209's own
+  number.
+- The Monte Carlo shares (engagement alone 0.0513, egress alone 0.0009, both 0.0732, lift 1.40×)
+  are **fractions of a space this module chose**, not probabilities of closure. The
+  super-additivity is a property of an additive requirement, not evidence of pharmacological
+  synergy in a dog; what survives rescaling either axis is the *sign* of (joint − union), not the
+  magnitudes.
+- Report 209's finding that the three L6 conjuncts are **independent** holds in the aggregate and
+  does **not** hold inside the binding stratum. Both are correct and answer different questions:
+  three separate requirements cannot interact near a threshold; two terms of one requirement can.
+- This report **committed** a defect of the class it audits and the detector caught it: its first
+  draft declared a private `_GUARDED_BAR_PER_DAY = 0.099`, which `audit_dependent_quantities()`
+  reported as a sixth constant holding that value across five modules. The literal was removed
+  and the value is imported from `l6_intrathecal_arm`. Recorded because an audit report that
+  introduces the defect it audits is worth recording.
+- L6 remains **PARTIAL** with all three conjuncts (`barrier`, `magnitude`,
+  `binding_stratum_served`) unmet. `route_moved` is `False`. The programme verdict remains **NOT
+  DURABLE**.
