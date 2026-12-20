@@ -1,5 +1,16 @@
 # Report 147 — a refuted hypothesis: the diseased canine nerve is not shown to be permeable
 
+> **EXTENDED by report 215.** This report refused, on canine grounds, the transfer that a
+> lymphoma-infiltrated nerve has a disrupted barrier. Report 215 adds the complementary canine
+> evidence: under immune-mediated inflammation (coonhound paralysis, polyradiculoneuritis,
+> ganglioradiculitis) T, B and macrophage lineages ARE measured inside canine endoneurium with
+> intra-fibre targets. Conjoined, the two say the route is traversable in the dog when
+> inflammation opens it and the disease does not supply the inflammation -- so an induced
+> opening is a PRECONDITION for a trafficking arm. Report 215 also upgrades the species of this
+> module's conditional-access datum: report 133's PMID 29153611 is a RAT autoimmune-neuritis
+> passive-transfer model, and the canine series now carry the same conditional claim. The
+> magnitude is unmeasured in rat and dog alike, and no route status moves.
+
 **Claim level:** computationally_predicted (negative result). **Route moved:** none. **Programme
 verdict:** NOT DURABLE (9 closed / 1 partial (L6) / 0 open). **Grade: CONTRADICTED.**
 

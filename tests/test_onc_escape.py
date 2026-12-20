@@ -23220,8 +23220,9 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # value is not the invariant -- it grows with every module -- but a FALL would mean a
     # constant lost its inferable kind, which is what this pin is for.
     # 277 -> 279 at report 214: BACKBONE_ONLY_FOLD_OVER_THE_GUARDED_BAR and
-    # SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES.
-    assert result["constants_with_an_inferable_kind"] == 279
+    # SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES. 279 -> 280 at report 215:
+    # CANINE_BBB_ENHANCEMENT, held only to show it is the WRONG QUANTITY for L6's requirement.
+    assert result["constants_with_an_inferable_kind"] == 280
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -28766,3 +28767,159 @@ def test_report_214_the_effluxed_share_sweep_does_not_decide_the_route():
     assert res.closed_fraction > 0.95
     # The sweep is explicitly declared coarse: the per-arm table is the real resolution.
     assert any("per-arm table is the right resolution" in c for c in res.contingent_on)
+
+
+# ---------------------------------------------------------------------------
+# Report 215: the premise report 210 refuted was the tumour's; the immune cells
+# ---------------------------------------------------------------------------
+
+
+def test_report_215_the_canine_series_are_recorded_with_their_phenotypes():
+    from canine_onc.escape.l6_blood_nerve_barrier_traversal import canine_endoneurial_evidence
+
+    ev = canine_endoneurial_evidence()
+    assert len(ev) == 3
+    assert tuple(e.pmid for e in ev) == ("27743643", "12102209", "12243475")
+    # At least one series localises the infiltrate to intra-fibre structures, which is the
+    # distinction report 210's refutation turned on (sheath versus inside the endoneurium).
+    assert any(e.intra_fibre_target for e in ev)
+    classes = {c for e in ev for c in e.cell_classes}
+    assert "T lymphocytes" in classes
+    assert "B lymphocytes" in classes
+    assert "macrophages" in classes
+    # No series carries an engagement fraction, structurally.
+    assert all(e.engagement_fraction is None for e in ev)
+
+
+def test_report_215_an_invented_engagement_fraction_is_refused():
+    from canine_onc.escape.l6_blood_nerve_barrier_traversal import EndoneurialEvidence
+
+    with pytest.raises(ValueError, match="would be invented"):
+        EndoneurialEvidence(pmid="x", cell_classes=("T lymphocytes",), intra_fibre_target=True,
+                            what_it_shows="y", engagement_fraction=0.8)
+    with pytest.raises(ValueError, match="no lineage"):
+        EndoneurialEvidence(pmid="x", cell_classes=(), intra_fibre_target=True, what_it_shows="y")
+
+
+def test_report_215_report_210s_refutation_is_undisturbed():
+    """The tumour-arrival inference stays REFUTED; a different premise is tested."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        the_endoneurium_is_not_reached_by_trafficking_evidence,
+    )
+    from canine_onc.escape.l6_blood_nerve_barrier_traversal import (
+        THE_PREMISE_REPORT_210_DID_NOT_TEST,
+        what_changes_is_why_it_is_unmet,
+    )
+
+    r210 = the_endoneurium_is_not_reached_by_trafficking_evidence()
+    assert r210["verdict"] == "REFUTED"
+    assert r210["the_route_it_would_have_opened_stays_shut"] is True
+    # Report 210's ground was the tumour's pathomechanism, which says nothing about an immune
+    # cell's journey.
+    assert "32468322" in r210["refuted_by_literature"]
+    assert "perineural" in r210["refuted_by_literature"]
+    assert "TUMOUR" in THE_PREMISE_REPORT_210_DID_NOT_TEST
+    changed = what_changes_is_why_it_is_unmet()
+    assert "undisturbed" in " ".join(changed.keys())
+    assert "32468322" in changed["report_210s_refutation_is_undisturbed"]
+
+
+def test_report_215_the_finding_runs_harder_not_softer():
+    from canine_onc.escape.l6_blood_nerve_barrier_traversal import (
+        REPORT_147_SHOWS_THE_CONDITION_IS_UNMET_IN_THE_ACTUAL_DISEASE,
+        the_combination_is_a_precondition_not_an_enhancement,
+    )
+
+    pc = the_combination_is_a_precondition_not_an_enhancement()
+    assert pc["the_direction_of_the_finding"] == "HARDER"
+    assert "PRECONDITION" in pc["what_follows"]
+    assert len(pc["the_three_results_conjoined"]) == 3
+    # The species upgrade is for the conditional claim only.
+    assert "29153611" in pc["the_species_upgrade_this_does_supply"]
+    assert "RAT" in pc["the_species_upgrade_this_does_supply"]
+    assert "magnitude" in pc["what_it_does_not_upgrade"]
+    # Report 147's canine refutation is what makes the condition unmet in the real disease.
+    assert "40702997" in REPORT_147_SHOWS_THE_CONDITION_IS_UNMET_IN_THE_ACTUAL_DISEASE
+    assert "imaged as normal in life" in REPORT_147_SHOWS_THE_CONDITION_IS_UNMET_IN_THE_ACTUAL_DISEASE
+
+
+def test_report_215_the_brain_result_is_not_spent_on_the_nerve():
+    from canine_onc.escape.l6_arm_access_resolution import REQUIRED_NERVE_ENGAGEMENT
+    from canine_onc.escape.l6_blood_nerve_barrier_traversal import (
+        CANINE_BBB_ENHANCEMENT,
+        the_bbb_result_is_a_different_barrier,
+    )
+
+    b = the_bbb_result_is_a_different_barrier()
+    mean, sd = CANINE_BBB_ENHANCEMENT
+    assert (mean, sd) == (0.19, 0.11)
+    assert b["required_engagement"] == pytest.approx(REQUIRED_NERVE_ENGAGEMENT)
+    assert b["shortfall_at_the_mean"] == pytest.approx(REQUIRED_NERVE_ENGAGEMENT / mean)
+    assert b["shortfall_at_the_mean"] == pytest.approx(3.6954, abs=1e-3)
+    assert b["shortfall_at_one_sd_above"] == pytest.approx(2.3404, abs=1e-3)
+    # Short even if the compartment-class objection were waived.
+    assert b["short_even_on_a_refused_transfer"] is True
+    assert "compartment-class" in b["why_it_is_not_this_barrier"]
+
+
+def test_report_215_the_requirement_is_imported_not_redeclared():
+    """0.702128 has one owner. A second declaration is the defect report 210 caught itself at."""
+    import inspect
+    import re
+
+    from canine_onc.escape import l6_blood_nerve_barrier_traversal as m
+
+    src = inspect.getsource(m)
+    assert "from canine_onc.escape.l6_arm_access_resolution import REQUIRED_NERVE_ENGAGEMENT" in src
+    # No module-level constant may re-declare the literal: that is the defect report 210 caught
+    # itself committing with the guarded bar, and report 213 avoided with the no-relief ceiling.
+    declarations = re.findall(r"(?m)^[A-Z_]+\s*:\s*float\s*=\s*0\.70", src)
+    assert declarations == [], declarations
+    assert m.REQUIRED_NERVE_ENGAGEMENT == pytest.approx(0.7021276595744682)
+
+
+def test_report_215_the_conjunct_does_not_move_and_l6_stays_partial():
+    from canine_onc.escape.l6_blood_nerve_barrier_traversal import (
+        blood_nerve_barrier_traversal_claim,
+        decide_blood_nerve_barrier_traversal,
+        sweep_induced_engagement,
+        the_conjunct_stays_unmet,
+        what_the_traversal_evidence_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.robustness import RobustVerdict
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+
+    c = the_conjunct_stays_unmet()
+    assert c["conjunct"] == "binding_stratum_served"
+    assert c["status"] == "UNMET"
+    assert c["route_status"] == "PARTIAL"
+    assert c["the_first_is_fatal_alone"] is True
+    assert len(c["the_three_reasons_in_order"]) == 3
+    assert "Invariant 7" in c["nothing_here_promotes_an_open_route"]
+
+    assert sweep_induced_engagement().verdict is RobustVerdict.PARAMETER_SENSITIVE
+
+    d = decide_blood_nerve_barrier_traversal()
+    assert d["existence_in_the_target_species"] == "ESTABLISHED, conditionally"
+    assert d["magnitude"].startswith("UNMEASURED")
+    assert d["no_series_supplies_an_engagement_fraction"] is True
+
+    limits = what_the_traversal_evidence_does_not_establish()
+    assert len(limits) == 12
+    assert any("open at baseline" in limit for limit in limits)
+    assert any("HARDER" in limit for limit in limits)
+
+    claim = blood_nerve_barrier_traversal_claim()
+    assert claim.is_open is False
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1.0
+    # Nothing numeric transfers, so no transferred_value is recorded.
+    assert claim.provenance.transferred_value is None
+    assert not claim.provenance.transferred_from
+    assert "ADVERSE" in claim.provenance.transfer_direction

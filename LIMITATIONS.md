@@ -6196,3 +6196,56 @@ cells). Limits:
 - **`_decide_l1` is untouched**, including its notes, and no lymphoma entry was added to the
   allow-list: `close_efflux_by_irrelevance` would then mutate a cell another code path already
   sets.
+
+### Report 215 — the canine endoneurial-traversal evidence (`l6_blood_nerve_barrier_traversal`)
+
+- **THE FINDING RUNS HARDER, NOT SOFTER, AND IS WRITTEN TO BLOCK THE OPPOSITE READING.** Three
+  canine series place T and B lymphocytes and macrophages inside canine endoneurium, nerve roots
+  and ganglia with intra-fibre targets (PMID 27743643, PMID 12102209, PMID 12243475). Read alone
+  they invite "the compartment is reachable". Conjoined with report 147's canine refutation they
+  say the opposite: reachable **under inflammation**, and the disease is not shown to supply the
+  inflammation. `the_combination_is_a_precondition_not_an_enhancement()["the_direction_of_the_finding"]`
+  is `"HARDER"` for that reason.
+- **The access is inflammation-conditional, and the condition is fatal on its own.** All three
+  series are immune-mediated neuropathy — coonhound paralysis, polyradiculoneuritis,
+  ganglioradiculitis — in which the blood–nerve barrier is breached by the autoimmune process
+  itself. An effector given to a dog with lymphoma faces an intact barrier unless something opens
+  it, and the evidence therefore transfers in the direction that **over-states** baseline access.
+- **No engagement fraction exists, in any species, for any intervention.** Report 210's requirement
+  is a fraction of 0.702128 of the binding stratum's fibres. Histology supplies no cells per square
+  millimetre, no kinetics and no engaged-fibre fraction. `EndoneurialEvidence.engagement_fraction`
+  is typed `None` and `__post_init__` refuses a non-None value, so the module cannot carry an
+  invented one.
+- **The package's only quantitative canine barrier-opening result is a different barrier.** PMID
+  28912896 (focused ultrasound plus microbubbles, ten aged beagles, mean enhancement 19 ± 11%) is
+  the **blood–brain** barrier in brain parenchyma. Spending it on peripheral nerve is report 209's
+  compartment-class transfer, refused here. Even if waived, 19% falls **3.6954× short** of the
+  requirement at the mean and **2.3404× short** at +1 SD — a percentage enhancement and an
+  engagement fraction are not the same quantity in any case.
+- **No arm in the package modulates the blood–nerve barrier.** `l6_barrier_modulation` is the only
+  barrier-modulation arm class and its canine anchor is the brain result above.
+- **The combination is NAMED and NOT PRICED.** Induce an endoneurial opening, then traffic the
+  effector. Pricing it needs an engagement fraction in canine peripheral nerve under a named,
+  obtainable opening intervention — not a permeability ratio, not a contrast enhancement, not a
+  brain measurement. Naming is not pricing, and the honest reading is that the combination is not
+  obviously sufficient.
+- **What is upgraded is the SPECIES OF A CONDITIONAL CLAIM, nothing else.** Report 133's
+  endoneurial-access datum (PMID 29153611) is a **rat** autoimmune-neuritis passive-transfer model;
+  these three series carry the same conditional claim in the target species. The magnitude is
+  unmeasured in rat and dog alike, and the disease is autoimmune neuropathy in both.
+- **The cell-class transfer is SHORTENED, not eliminated, and still not committed.** Report 210
+  named a transfer from the malignant clone to a therapeutic effector and declined it because its
+  premise failed. Here the step runs from a polyclonal autoreactive T/B/macrophage infiltrate to a
+  CD19/CD20-directed engineered construct — much shorter, both being immune effectors on lymphocyte
+  trafficking machinery — but a step all the same. The construct's own adhesion and chemokine
+  repertoire is unmeasured in nerve, so the transfer is declined **on the merits**.
+- **Report 210's refutation is undisturbed.** Its subject was the tumour's arrival and its ground
+  the perineural/circumdural pathomechanism (PMID 32468322). Nothing here touches either.
+- **No conjunct, route or verdict moves.** `binding_stratum_served` stays **UNMET**, L6 stays
+  **PARTIAL**, the lymphoma programme stays **NOT DURABLE**. A narrowed reason for an unmet
+  conjunct is not a met conjunct (invariant 7). The induced-engagement sweep is
+  PARAMETER_SENSITIVE at a closed fraction of 0.0534466 over 2002 log-uniform samples.
+- **The claim is graded TRANSFERRED with `transferred_value=None`.** `Provenance` refused
+  `transferred_from` without a `transferred_value`, and the refusal was correct: nothing numeric
+  transfers. `scope_fraction=1.0` follows `l6_diseased_nerve_permeability`'s convention — the
+  fraction is of the *evidence base*, not of any population.

@@ -1,5 +1,18 @@
 # Report 210 — One access number per arm, for a compartment resolved into four strata
 
+> **NARROWED by report 215.** This report's
+> `the_endoneurium_is_not_reached_by_trafficking_evidence` refuted the inference from the
+> TUMOUR's presence in canine nerve, on the ground that the documented pathomechanism is
+> perineural and circumdural contiguous spread (PMID 32468322). That refutation stands
+> entirely. It is about the tumour's route and leaves an immune cell's untested: report 215
+> reaches that premise and finds macrophages and B and T lymphocytes measured inside canine
+> endoneurium, nerve roots and ganglia, phenotyped by immunostaining, with intra-fibre targets
+> (PMID 27743643, PMID 12102209, PMID 12243475). The route is INFLAMMATION-CONDITIONAL, no
+> series supplies an engagement fraction against this report's 0.702128 requirement, and
+> conjoined with report 147 the requirement gets HARDER, not softer: an induced opening is a
+> precondition for the trafficking arm rather than an enhancement of it. `binding_stratum_served`
+> stays UNMET.
+
 **Claim level: computationally_predicted.** Derived from quantities the package already owns.
 This report measures nothing and closes nothing. **L6 remains PARTIAL and the programme verdict
 remains NOT DURABLE.**

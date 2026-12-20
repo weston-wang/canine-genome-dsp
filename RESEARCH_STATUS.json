@@ -2957,6 +2957,32 @@
           "All rates are gross and undiscounted, and the effluxed-share sweep assumes a uniform share, which efflux does not have -- the per-arm table is the real resolution"
         ],
         "verdict_effect": "NONE. L1 stays CLOSED. program_closure_summary() still reads closed = (L1, L2, L3, L4, L5, L7, L8, L9, L10), partial = (L6,), open = (), NOT DURABLE."
+      },
+      {
+        "id": "CP-189",
+        "capability": "The premise report 210 refuted was the tumour's; the immune cell's is measured. Three canine series place B, T and macrophage lineages inside canine endoneurium with intra-fibre targets -- and conjoined with report 147 the L6 binding-stratum requirement gets HARDER, not softer",
+        "report": "reports/215_the_premise_report_210_refuted_was_the_tumours_and_the_immune_cells_are_measured.md",
+        "module": "canine_onc.escape.l6_blood_nerve_barrier_traversal",
+        "claim_level": "computationally_predicted",
+        "grade": "TRANSFERRED",
+        "what_was_shown": [
+          "Report 210's the_endoneurium_is_not_reached_by_trafficking_evidence refuted the inference from the TUMOUR's presence in nerve, on the perineural/circumdural pathomechanism (PMID 32468322). That refutation stands and is about the tumour's route; an immune cell's route was never tested",
+          "Three canine series, all new to the package (0 prior hits across src/, reports/, docs/): PMID 27743643, PMID 12102209, PMID 12243475 -- B lymphocytes, T lymphocytes and macrophages immunophenotyped inside canine endoneurium, nerve roots and dorsal root ganglia, with intra-fibre targets",
+          "Existence in the target species: ESTABLISHED, conditionally. Magnitude: UNMEASURED in any species, for any intervention",
+          "THE DIRECTION OF THE FINDING IS 'HARDER'. All three series are immune-mediated neuropathy, in which the blood-nerve barrier is breached BY the autoimmune process. Report 147 already refused, on canine grounds, the transfer that a lymphoma-infiltrated nerve has a disrupted barrier. Conjoined: the route opens under inflammation and the disease does not supply the inflammation, so an induced opening is a PRECONDITION for a trafficking arm, not an enhancement of it",
+          "No arm in the package modulates the blood-nerve barrier. l6_barrier_modulation's only quantitative canine anchor is PMID 28912896 -- the BLOOD-BRAIN barrier, ten aged beagles, mean enhancement 19 +/- 11%. Spending it on peripheral nerve is report 209's compartment-class transfer, refused here; and even waived it is 3.6954x short of the 0.702128 requirement at the mean and 2.3404x short at +1 SD, besides being a different quantity",
+          "The species of a CONDITIONAL claim is upgraded and nothing else: report 133's endoneurial-access datum, PMID 29153611, is a RAT autoimmune-neuritis passive-transfer model. The magnitude is unmeasured in rat and dog alike",
+          "Report 210's seventh (cell-class) transfer is SHORTENED -- malignant-clone-to-effector becomes autoreactive-infiltrate-to-engineered-construct -- and still declined, now on the merits rather than for a failed premise. The construct's own adhesion and chemokine repertoire is unmeasured in nerve",
+          "The combination is NAMED and NOT PRICED: induce an endoneurial opening, then traffic the effector. Pricing it requires an engagement fraction in canine peripheral nerve under a named opening intervention -- not a permeability ratio, not a contrast enhancement, not a brain measurement",
+          "sweep_induced_engagement() is PARAMETER_SENSITIVE at closed_fraction 0.05344655344655345 over 2002 log-uniform samples"
+        ],
+        "left_unowned": [
+          "The engagement fraction itself, in any species, for any intervention. EndoneurialEvidence.engagement_fraction is typed None and __post_init__ refuses a non-None value so the module cannot carry an invented one",
+          "cns_access per stratum -- report 210's named-not-built repair, which this report's evidence shows must represent a value conditional on an opening the package cannot supply",
+          "Any blood-nerve-barrier modulating arm: none exists in ARM_TABLE or in l6_barrier_modulation",
+          "Whether a CD19/CD20-directed engineered construct traffics into inflamed canine nerve at all -- the shortened cell-class transfer is declined, not resolved"
+        ],
+        "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. A narrowed reason for an unmet conjunct is not a met conjunct (invariant 7); program_closure_summary() remains the only statement of the verdict."
       }
     ],
     "proposed": [

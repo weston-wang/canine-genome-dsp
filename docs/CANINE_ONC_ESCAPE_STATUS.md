@@ -7137,3 +7137,34 @@ PMEG-DP is exported by MRP/ABCC or BCRP/ABCG2 is addressed nowhere, and a charge
 nucleotide is the substrate class MRP transporters carry.
 
 Seventeen exports; limits in `what_the_scope_resolution_does_not_establish()` (eleven).
+
+### Report 215 — the premise report 210 did not test (`l6_blood_nerve_barrier_traversal`)
+
+Report 210 refuted "lymphoma cells are inside the canine endoneurium, therefore a lymphoid
+trafficking route exists" on the ground that the documented pathomechanism is perineural and
+circumdural contiguous spread (PMID 32468322). That refutation is about **the tumour's** route and
+leaves **an immune cell's** untested. This module reaches that premise.
+
+Three canine series, all new to the package, place **B lymphocytes, T lymphocytes and macrophages**
+inside canine endoneurium, nerve roots and dorsal root ganglia, immunophenotyped, with intra-fibre
+targets: **PMID 27743643, PMID 12102209, PMID 12243475**. Existence in the target species is
+`ESTABLISHED, conditionally`; magnitude is `UNMEASURED in any species, for any intervention`.
+
+**Conjoined with report 147 the requirement gets HARDER.** Report 147 already refused, on canine
+grounds, the transfer that a lymphoma-infiltrated nerve has a disrupted barrier — PMID 40702997's
+nerve imaged as normal in life while massively infiltrated at necropsy. All three new series are
+immune-mediated neuropathy, in which the barrier is breached **by the autoimmune process**. So the
+route is traversable in the dog *when inflammation opens it*, and the disease does not supply the
+inflammation: **an induced opening is a precondition for a trafficking arm, not an enhancement of
+it**, and `l6_barrier_modulation`'s canine anchor is a **brain** result (PMID 28912896, ten aged
+beagles, 19 ± 11%) — a different barrier, a different site and a different quantity, short of the
+0.702128 requirement by **3.6954×** at the mean and **2.3404×** at +1 SD even on a transfer this
+module refuses.
+
+What is upgraded is the **species of a conditional claim**: report 133's endoneurial-access datum
+(PMID 29153611) is a rat autoimmune-neuritis passive-transfer model. The cell-class transfer report
+210 named is **shortened** — malignant-clone-to-effector becomes autoreactive-infiltrate-to-
+engineered-construct — and still declined, now on the merits rather than for a failed premise.
+
+`binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the programme stays **NOT DURABLE**.
+Eighteen exports; limits in `what_the_traversal_evidence_does_not_establish()` (twelve).
