@@ -268,6 +268,66 @@ PROGRAM_ARMS: tuple[ProgramArm, ...] = (
 
 
 @dataclass(frozen=True)
+class ClosureConjunct:
+    """One conjunct of a route's stated requirement, with whether it is met.
+
+    Report 179 found that L6 states three requirements and its status machinery tests one.
+    A route whose ``requirement`` prose names conjuncts that no predicate evaluates is
+    **status under-determined**: a single swept parameter can promote it past requirements
+    nobody checked. Report 199 wires the conjunction; this is the unit it is wired from.
+
+    An unmet conjunct must say what would meet it, for the same reason report 032 made an
+    OPEN route carry its number: an unmet requirement without a stated remedy is a shrug.
+    """
+
+    name: str
+    statement: str
+    met: bool
+    evidence: str = ""
+    what_would_meet_it: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.name.strip() or not self.statement.strip():
+            raise ValueError("a conjunct names itself and states its requirement")
+        if self.met and not self.evidence.strip():
+            raise ValueError(
+                f"{self.name}: a conjunct recorded as MET must name its evidence -- an "
+                f"unevidenced 'met' is how a requirement gets dropped silently"
+            )
+        if not self.met and not self.what_would_meet_it.strip():
+            raise ValueError(
+                f"{self.name}: an UNMET conjunct must state what would meet it -- an unmet "
+                f"requirement without a remedy is a shrug, not a result"
+            )
+
+
+#: Statuses from worst to best. The conjunctive gate may move a status DOWN this order and
+#: never up, which is what makes declaring conjuncts incapable of promoting a route.
+STATUS_ORDER: tuple[str, ...] = ("OPEN", "PARTIAL", "CLOSED")
+
+
+def _status_from_conjunction(sweep_status: str, conjuncts: tuple[ClosureConjunct, ...]) -> str:
+    """Downgrade a sweep-derived status by the conjuncts the sweep does not test.
+
+    **Monotone downward only.** The result is never better than ``sweep_status``, whatever the
+    conjuncts say, so declaring a conjunct can only ever cost a route standing. Invariant 7
+    forbids promoting an open route, and this function makes the promotion unrepresentable
+    rather than merely discouraged: with any conjunct unmet, a ROBUSTLY_CLOSED closure sweep
+    yields PARTIAL and not CLOSED, and an OPEN sweep stays OPEN because a bar met nowhere is
+    not rescued by a requirement met elsewhere.
+    """
+    if sweep_status not in STATUS_ORDER:
+        raise ValueError(f"unknown status {sweep_status!r}")
+    if not conjuncts:
+        return sweep_status
+    if all(c.met for c in conjuncts):
+        return sweep_status
+    # At least one conjunct is unmet: the route cannot be CLOSED. It keeps PARTIAL only if the
+    # sweep itself met the bar somewhere, per report 032's rule.
+    return STATUS_ORDER[min(STATUS_ORDER.index(sweep_status), STATUS_ORDER.index("PARTIAL"))]
+
+
+@dataclass(frozen=True)
 class RouteDecision:
     """One route's decision: closed by a named mechanism, or open with a number attached.
 
@@ -289,6 +349,7 @@ class RouteDecision:
     sweep_result: RobustnessResult | None = None
     sweep_is_closure_test: bool = True
     candidate_mechanism: str = ""
+    closure_conjuncts: tuple[ClosureConjunct, ...] = field(default_factory=tuple)
     notes: tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
@@ -303,15 +364,28 @@ class RouteDecision:
         # the route, so its verdict may not contradict the status. A MAGNITUDE sweep only
         # measures how large the unmet requirement is -- used where the program carries no
         # arm for the route at all, so no parameter value could close it.
-        if (
-            self.sweep_result is not None
-            and self.sweep_is_closure_test
-            and _status_from_sweep(self.sweep_result) != self.status
-        ):
+        if self.sweep_result is not None and self.sweep_is_closure_test:
+            # Report 199. A closure sweep tests ONE conjunct. Where a route declares the rest
+            # of its stated requirement, the status must equal the sweep's verdict downgraded
+            # by the unmet conjuncts -- never the sweep's verdict alone, which is how a single
+            # swept parameter could promote a route past requirements nobody evaluated. With no
+            # conjuncts declared the gate is the identity and the original check is unchanged.
+            expected = _status_from_conjunction(
+                _status_from_sweep(self.sweep_result), self.closure_conjuncts
+            )
+            if expected != self.status:
+                unmet = tuple(c.name for c in self.closure_conjuncts if not c.met)
+                raise ValueError(
+                    f"{self.route}: status {self.status} contradicts its closure sweep "
+                    f"({self.sweep_result.verdict.name}) gated by its stated conjunction "
+                    f"(unmet: {unmet or 'none'}); expected {expected}. Either the sweep is a "
+                    f"magnitude probe (set sweep_is_closure_test=False) or the status is wrong"
+                )
+        if self.status == "CLOSED" and any(not c.met for c in self.closure_conjuncts):
             raise ValueError(
-                f"{self.route}: status {self.status} contradicts its closure sweep "
-                f"({self.sweep_result.verdict.name}); either the sweep is a magnitude probe "
-                f"(set sweep_is_closure_test=False) or the status is wrong"
+                f"{self.route}: CLOSED with unmet conjuncts "
+                f"{tuple(c.name for c in self.closure_conjuncts if not c.met)} -- invariant 7 "
+                f"refuses a closure that its own stated requirement contradicts"
             )
 
     @property
@@ -1047,10 +1121,51 @@ def _decide_l6() -> RouteDecision:
     _itc_slow, _itc_fast = compartment_kill_bracket()
     _itc_k_star = the_seeding_rate_barely_matters()["span"]
     res = sweep_measured_penetration()
+    # Report 199 wires the conjunction report 179 found unenforced. The barrier sweep below
+    # tests conjunct 1 only; conjuncts 2 and 3 are the rest of this cell's OWN stated
+    # requirement and were carried as prose that nothing evaluated. Declaring them here means
+    # a correction to the barrier estimator -- which report 178 computed would take the sweep
+    # to ROBUSTLY_CLOSED at a closed fraction of 1.0 -- can no longer promote this route past
+    # the two requirements it does not address.
+    l6_conjuncts = (
+        ClosureConjunct(
+            name="magnitude",
+            statement=(
+                f"{cohort_median.deficit_per_day:.4f}/day of ADDITIONAL compartment kill "
+                f"({cohort_median.guarded_deficit_per_day:.4f}/day under the margin guard), "
+                f"supplied by a named arm carrying a canine rate"
+            ),
+            met=False,
+            what_would_meet_it=(
+                "a named arm with a canine rate in this compartment. The intrathecal arm "
+                "exceeds the bar and cannot close it (report 107: the two-compartment system "
+                "is triangular while seeding is nonzero), a delivery arm cannot close it at "
+                "any magnitude (report 126's corollary), and the resident-effector arm's best "
+                "corner stands at 1.0110x unguarded and 0.9002x guarded (reports 197, 198)"
+            ),
+        ),
+        ClosureConjunct(
+            name="shape",
+            statement=(
+                "a CENSORED survival distribution, not a median: by the inversion's own form "
+                "k = bar - ln(10)*depth/median, no finite median reaches the bar however long "
+                "it is (report 034)"
+            ),
+            met=False,
+            what_would_meet_it=(
+                "a canine cohort on the modelled regimen reported with censored survival. The "
+                "two censored dogs at >2583 d and 1218 d (PMID 37756055) are individuals, not "
+                "a distribution, and the only population anchor in the compartment is the "
+                "18-dog cohort's finite median (PMID 30022475), which report 034's rule "
+                "refuses"
+            ),
+        ),
+    )
     return RouteDecision(
         route="L6",
         name="CNS pharmacological sanctuary",
-        status=_status_from_sweep(res),
+        status=_status_from_conjunction(_status_from_sweep(res), l6_conjuncts),
+        closure_conjuncts=l6_conjuncts,
         mechanism=(
             "a lipophilic nitrosourea (nimustine) given WITH prednisolone, which itself "
             "crosses at phi ~0.40; two dogs with CSF-confirmed CNS lymphoma reached complete "

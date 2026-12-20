@@ -6491,3 +6491,35 @@ homologous to mouse `Lilrb3` — family-level, not gene-level. Sweeping `tau` ac
 cannot have. Report 132's perivascular arm must drop its LILRB1 member or name which of four dog
 genes carries the function — recorded, not rewritten. Report 197's margins stand unchanged. New
 defect class **target orthology**, named and not detected.
+
+## Report 199 — `l6_conjunctive_enforcement` (decision-core change)
+
+**Inventory.** The under-determination, the two-path analysis and the specification of what
+enforcement would require are report 179's (`l6_status_under_determination`). The estimator defect and
+the corrected bracket are report 178's (`l6_one_sided_bound_estimator`); nothing here rewires it. The
+magnitude conjunct's value is report 105's cohort inversion, its unavailability by delivery report
+126's corollary and by reports 197 and 198; the shape conjunct is report 034's rule. No numbers are
+ported from another branch.
+
+**What changed in the core.** Three units in `lymphoma_closure_program`: `ClosureConjunct` (a conjunct
+of a stated requirement — met requires named evidence, unmet requires a stated remedy);
+`_status_from_conjunction` (a **monotone-downward** gate — any unmet conjunct turns ROBUSTLY_CLOSED
+into PARTIAL, an OPEN sweep stays OPEN, and with no conjuncts the gate is the identity); and
+`RouteDecision.closure_conjuncts` (the status must equal the sweep gated by the conjunction, and a
+CLOSED status with any unmet conjunct raises). Monotonicity is verified exhaustively in the suite over
+every conjunct pattern and all three statuses.
+
+**Result.** L6 declares its magnitude and shape conjuncts, both UNMET, and its status is **unchanged
+at PARTIAL** on the same sweep at the same closed fraction of 0.7388 — now earned rather than
+assumed. The counterfactual is the finding: report 178's estimator correction takes the barrier sweep
+to ROBUSTLY_CLOSED at 1.0000, which under the old wiring mapped to CLOSED and **would have flipped the
+programme verdict from NOT DURABLE to DURABLE**; with the conjunction wired it yields PARTIAL and the
+verdict does not move. That correction is now safe to wire and is recommended as the next act.
+`per_route_conjunct_exposure()` finds **seven routes CLOSED on a single closure sweep each with zero
+declared conjuncts** (L3, L4, L5, L7, L8, L9, L10); L1 and L2 close by irrelevance with no sweep,
+which report 179 ruled out as an instance. Those seven are **recorded and deliberately not
+adjudicated**.
+
+**Route status.** **L6 remains PARTIAL**; `route_moved: False`; `program_closure_summary()` unchanged
+at 9 closed / `('L6',)` partial / `()` open → NOT DURABLE. The repository's nine-of-ten closure claim
+is **weaker** after this report than before it.

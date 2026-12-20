@@ -1,5 +1,7 @@
 # 178 — The estimator is the wrong one
 
+> **Unblocked (report 199).** The correction this report computed was unsafe to wire because it would have promoted L6 and flipped the programme verdict. With L6's stated conjunction now enforced, the corrected bracket yields PARTIAL rather than CLOSED, so the correction is safe to apply and is recommended as the next act. It is still not wired. See `reports/199_the_programme_was_one_parameter_from_a_false_durable_verdict.md`.
+
 **Status:** computationally_predicted (CP-154). **Route L6 remains PARTIAL. The
 programme verdict remains NOT DURABLE.** Nothing here is wired into the live
 decision.

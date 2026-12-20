@@ -21114,7 +21114,18 @@ def test_guard_detector_is_interpreter_independent() -> None:
         assert len(fixed) > len(string_only)
         assert tokenize.FSTRING_START in gc._STRING_TOKEN_TYPES
     # The two lines in _decide_l4 that carry the guard token are f-string TEXT, not code.
-    for guard_prose_line in (592, 802):
+    # Located rather than hardcoded: report 199 inserted units above _decide_l4 and the previous
+    # absolute pins (592, 802) moved, which breaks on any edit earlier in the file and says nothing
+    # about the detector. The invariant is "every guard-token line inside _decide_l4 is string
+    # text", and that is what is asserted.
+    lines = source.split("\n")
+    l4_start = next(i for i, ln in enumerate(lines, 1) if ln.startswith("def _decide_l4"))
+    l4_end = next(i for i, ln in enumerate(lines, 1) if i > l4_start and ln.startswith("def "))
+    guard_prose_lines = [
+        i for i, ln in enumerate(lines, 1) if l4_start <= i <= l4_end and "MARGIN_GUARD" in ln
+    ]
+    assert len(guard_prose_lines) == 2
+    for guard_prose_line in guard_prose_lines:
         assert guard_prose_line in fixed
 
 
@@ -25630,3 +25641,127 @@ def test_report_198_decision_vindicates_report_133_and_does_not_move_the_route()
     assert claim.provenance.grade is Grade.MEASURED
     assert "database absence" in claim.provenance.note
     assert len(what_the_orthology_check_does_not_establish()) == 8
+
+
+def test_report_199_the_conjunctive_gate_can_never_promote_a_status() -> None:
+    """Exhaustive over every conjunct pattern. Invariant 7 made structural, not advisory."""
+    from canine_onc.escape.lymphoma_closure_program import (
+        STATUS_ORDER,
+        ClosureConjunct,
+        _status_from_conjunction,
+    )
+
+    assert STATUS_ORDER == ("OPEN", "PARTIAL", "CLOSED")
+
+    for size in range(4):
+        for pattern in itertools.product([True, False], repeat=size):
+            conjuncts = tuple(
+                ClosureConjunct(
+                    name=f"c{i}",
+                    statement="s",
+                    met=met,
+                    evidence="e" if met else "",
+                    what_would_meet_it="" if met else "w",
+                )
+                for i, met in enumerate(pattern)
+            )
+            for status in STATUS_ORDER:
+                gated = _status_from_conjunction(status, conjuncts)
+                # Never higher in the order than the sweep's own status.
+                assert STATUS_ORDER.index(gated) <= STATUS_ORDER.index(status)
+                if not pattern or all(pattern):
+                    assert gated == status  # the gate is the identity
+                else:
+                    assert gated != "CLOSED"  # any unmet conjunct forbids closure
+
+    # A conjunct must be honest in both directions.
+    with pytest.raises(ValueError):
+        ClosureConjunct(name="c", statement="s", met=True)  # met without evidence
+    with pytest.raises(ValueError):
+        ClosureConjunct(name="c", statement="s", met=False)  # unmet without a remedy
+
+
+def test_report_199_a_closed_status_with_an_unmet_conjunct_raises() -> None:
+    """The second guard: the decision core refuses the closure outright."""
+    from canine_onc.escape.lymphoma_closure_program import ClosureConjunct, RouteDecision
+
+    unmet = (
+        ClosureConjunct(
+            name="magnitude", statement="s", met=False, what_would_meet_it="a named canine rate"
+        ),
+    )
+    with pytest.raises(ValueError, match="invariant 7"):
+        RouteDecision(
+            route="X",
+            name="n",
+            status="CLOSED",
+            mechanism="m",
+            model="m",
+            requirement="r",
+            closure_conjuncts=unmet,
+        )
+    # With no conjuncts the original behaviour is unchanged.
+    ok = RouteDecision(
+        route="X", name="n", status="CLOSED", mechanism="m", model="m", requirement="r"
+    )
+    assert ok.closure_conjuncts == ()
+
+
+def test_report_199_closes_the_one_parameter_path_to_a_false_durable_verdict() -> None:
+    """The reason the wiring mattered: a real estimator fix would have flipped the headline."""
+    from canine_onc.escape.l6_conjunctive_enforcement import the_counterfactual
+
+    cf = the_counterfactual()
+    # Report 178's correction takes the barrier sweep to unanimity.
+    assert cf["live_verdict"] == "PARAMETER_SENSITIVE"
+    assert cf["corrected_verdict"] == "ROBUSTLY_CLOSED"
+    assert cf["corrected_closed_fraction"] == pytest.approx(1.0)
+    # Under the old wiring that promoted L6 and flipped the programme.
+    assert cf["status_under_the_old_wiring"] == "CLOSED"
+    assert cf["programme_verdict_under_the_old_wiring"] == "DURABLE"
+    # With the conjunction wired it does not.
+    assert cf["status_with_the_conjunction_wired"] == "PARTIAL"
+    assert cf["the_hole_is_closed"] is True
+    assert set(cf["unmet_conjuncts"]) == {"magnitude", "shape"}
+
+
+def test_report_199_l6_is_unchanged_and_seven_routes_are_exposed_not_adjudicated() -> None:
+    """The status does not move; the 9-of-10 claim is reported weaker, and nothing is demoted."""
+    from canine_onc.escape.l6_conjunctive_enforcement import (
+        CONJUNCT_FREE_CLOSED_ROUTES,
+        ROUTES_CLOSED_BY_IRRELEVANCE,
+        decide_conjunctive_enforcement,
+        per_route_conjunct_exposure,
+        what_the_enforcement_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    rows = per_route_conjunct_exposure()
+    assert len(rows) == 10
+    l6 = next(r for r in rows if r.route == "L6")
+    assert l6.status == "PARTIAL"
+    assert l6.n_conjuncts == 2
+    assert l6.is_exposed is False  # it declares its conjunction now
+
+    exposed = tuple(r.route for r in rows if r.is_exposed)
+    assert exposed == CONJUNCT_FREE_CLOSED_ROUTES
+    assert len(exposed) == 7
+    # L1 and L2 close by irrelevance with no sweep, which report 179 ruled out as an instance.
+    for route in ROUTES_CLOSED_BY_IRRELEVANCE:
+        row = next(r for r in rows if r.route == route)
+        assert row.has_closure_sweep is False
+        assert row.is_exposed is False
+
+    decision = decide_conjunctive_enforcement()
+    assert decision["route_moved"] is False
+    assert decision["l6_status_moved"] is False
+    assert decision["the_nine_closed_claim_is_weaker_after_this"] is True
+    assert decision["their_conjuncts_are_not_declared_here"] is True
+    assert len(what_the_enforcement_does_not_establish()) == 7
+
+    # The programme summary itself must not have moved.
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"

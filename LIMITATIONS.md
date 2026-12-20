@@ -5463,3 +5463,48 @@ whose mechanism requires a molecular target whose canine counterpart is unestabl
 invariant 2 and `canine_onc.orthology` exist to catch, and it was not caught, because the arm was
 priced on an effect size rather than on a target. A candidate detector — every arm naming an antibody
 target, resolved against canine orthology — is **named here and not built**.
+
+## Report 199 — the conjunctive enforcement, and what it leaves inconsistent
+
+Report 199 wired the conjunction report 179 found unenforced. Seven limits, from
+`canine_onc.escape.l6_conjunctive_enforcement.what_the_enforcement_does_not_establish()`:
+
+1. **Nothing here is biology.** It is decision-core wiring. It moves no route, closes no mechanism
+   and measures nothing in a dog. A programme can be perfectly wired and still wrong about the
+   animal. This is the governing limit.
+2. The two conjuncts declared for L6 are the two report 179 named. Whether L6's stated requirement
+   has a fourth or fifth conjunct nobody has written down is not settled by enforcing the three that
+   are written down — reports 120, 126 and 133 each added a requirement to this route after the fact.
+3. The seven exposed routes are identified by a **surface test** (CLOSED, with a closure sweep, with
+   zero declared conjuncts). That identifies candidates, not defects. Some of those requirement
+   strings may be genuinely single-conjunct, and only a per-route reading can tell.
+4. **A deliberate inconsistency.** Because those seven are not adjudicated, `program_closure_summary()`
+   still reports 9 closed while report 199 argues the 9 should be read as weaker than it looks. The
+   alternative — declaring conjuncts for seven routes without adjudication — would be an unearned
+   demotion, the mirror of the error being fixed. The number and the prose disagree on purpose.
+5. Report 178's estimator correction is made **safe** here and is still **not applied**, so the
+   barrier sweep continues to run on an estimator this repository has itself stated is the wrong one.
+   The closed fraction of 0.7388 should be read with that in mind.
+6. The gate's monotonicity is exhaustive for the gate's own logic, not a proof that every call site
+   passes the conjuncts it should. **A route that simply declares none is invisible to the gate** —
+   which is precisely the exposure the seven routes represent.
+7. The magnitude conjunct cites 0.0203/day from report 105's cohort inversion, which rests on the
+   pinned lethal-burden depth and on a cohort whose dogs received a mixture of therapies the modelled
+   regimen does not describe. Report 179's own finding — that the two paths to the compartment rate
+   cannot adjudicate each other — applies to the number this conjunct is stated in.
+
+### The one-parameter path to a false verdict
+
+Before report 199, correcting report 178's estimator defect would have taken the L6 barrier sweep to
+ROBUSTLY_CLOSED at a closed fraction of 1.0000, which mapped to `CLOSED`, which flipped the
+programme's headline to **DURABLE** — through a predicate evaluating one of three stated
+requirements. The conservative act would have bought a false verdict. This is recorded as the clearest
+instance so far of why a status must not be computed from a single swept parameter when the route's
+own requirement names more, and it is why reports 178 and 179 were right to defer.
+
+### Recommended next act
+
+**Wire report 178's estimator correction.** It is a real defect, it is now safe to fix, and leaving it
+unwired means the live barrier sweep uses an estimator the repository has stated is wrong. The
+remaining per-route conjunct adjudications (L3, L4, L5, L7, L8, L9, L10) are each their own act and
+are named here and not performed.

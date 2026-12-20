@@ -2642,6 +2642,55 @@
           "PMID 36389667 Figure 3A legend and Results (full text, PMC9647079)",
           "Ensembl REST homology endpoint, ENSG00000104972 and mouse Pirb/Lilrb3/Lilrb4 against canis_lupus_familiaris, queried for this report"
         ]
+      },
+      {
+        "id": "CP-173",
+        "title": "The programme was one parameter from a false DURABLE verdict; the conjunction is now enforced",
+        "report": "reports/199_the_programme_was_one_parameter_from_a_false_durable_verdict.md",
+        "module": "canine_onc.escape.l6_conjunctive_enforcement",
+        "performs": "the act report 179 specified and deferred",
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED",
+        "scope": "population",
+        "route": "L6",
+        "disease": "lymphoma",
+        "decision_core_change": [
+          "ClosureConjunct: a conjunct of a stated requirement; met requires evidence, unmet requires a remedy",
+          "_status_from_conjunction: monotone-downward gate; any unmet conjunct turns ROBUSTLY_CLOSED into PARTIAL",
+          "RouteDecision.closure_conjuncts: status must equal the sweep gated by the conjunction; CLOSED with an unmet conjunct raises"
+        ],
+        "finding": "L6's status rested on one swept parameter while its requirement stated three conjuncts. Report 178's estimator correction takes the barrier sweep from PARAMETER_SENSITIVE at a closed fraction of 0.7388 to ROBUSTLY_CLOSED at 1.0000, which under the old wiring mapped to CLOSED and would have flipped the programme verdict from NOT DURABLE to DURABLE. With the conjunction wired the corrected estimator yields PARTIAL and the verdict does not move.",
+        "l6_status_before": "PARTIAL",
+        "l6_status_after": "PARTIAL",
+        "route_moved": false,
+        "program_verdict": "NOT DURABLE",
+        "safety_property": "the gate is monotone downward over every conjunct pattern and all three statuses, verified exhaustively in the suite; declaring a conjunct can only cost a route standing, so invariant 7's prohibition is structural rather than advisory",
+        "exposure_found": {
+          "routes_closed_on_one_sweep_with_no_declared_conjunct": [
+            "L3",
+            "L4",
+            "L5",
+            "L7",
+            "L8",
+            "L9",
+            "L10"
+          ],
+          "count": 7,
+          "routes_closed_by_irrelevance_not_an_instance": [
+            "L1",
+            "L2"
+          ],
+          "adjudicated": false,
+          "why_not": "demoting seven routes without per-route adjudication is the mirror of the error fixed here"
+        },
+        "weakens": "this repository's nine-of-ten closure claim, which should be read with that caveat",
+        "unblocks": "report 178's estimator correction, which was unsafe to wire while the status rested on that one sweep and is now safe; still not wired, and recommended as the next act",
+        "limits": 7,
+        "evidence": [
+          "canine_onc.escape.lymphoma_closure_program decision core",
+          "report 179's specification of what enforcement would require",
+          "report 178's corrected bracket (0.6134-0.9896 against a required 0.3333)"
+        ]
       }
     ],
     "proposed": [

@@ -1,5 +1,7 @@
 # 179 — The status states more than it enforces
 
+> **Performed (report 199).** The enforcement this report specified and deferred is now wired: `ClosureConjunct`, a monotone-downward `_status_from_conjunction` gate, and `RouteDecision.closure_conjuncts`. L6 declares its magnitude and shape conjuncts, both unmet, and its status is unchanged at PARTIAL. The counterfactual this report warned of is closed: report 178's corrected estimator now yields PARTIAL rather than CLOSED, so it no longer flips the programme verdict. See `reports/199_the_programme_was_one_parameter_from_a_false_durable_verdict.md`.
+
 **Status:** computationally_predicted (CP-155), correcting CP-154.
 **Route L6 remains PARTIAL. The programme verdict remains NOT DURABLE.** Nothing
 here is wired.
