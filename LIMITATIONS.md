@@ -4765,10 +4765,13 @@ Corrects report 166's placeholder. Limits:
   PARAMETER_SENSITIVE to ROBUSTLY_CLOSED, but deliberately does not rewire: the
   bracket feeds five source modules and sets the programme's headline verdict.
   `decide_one_sided_bound()` returns `route_rewired: False`.
-- **Correcting the barrier conjunct is not shown to close L6.** The barrier sweep
-  is one conjunct of several. Report 034's censored-survival requirement and the
-  0.0203/day compartment deficit are untouched by report 178. L6 remains PARTIAL
-  and the programme verdict remains NOT DURABLE.
+- **Correcting the barrier conjunct is not shown to close L6.** Report 034's
+  censored-survival requirement and the 0.0203/day compartment deficit are
+  untouched by report 178. L6 remains PARTIAL and the programme verdict remains
+  NOT DURABLE. **Corrected by report 179:** those two are separate *requirements*
+  but not *conjuncts of the status*, which derives from the barrier sweep alone —
+  so wired as the code stands, the correction WOULD close the route and flip the
+  programme verdict. That is why enforcement must precede the estimator.
 - **Three patients, no interval.** The underlying figure (PMID 9754986) comes from
   three patients under CSF perfusion and no confidence interval is reported. The
   3.17-fold margin to report 068's threshold is the only robustness statement
@@ -4790,3 +4793,30 @@ Corrects report 166's placeholder. Limits:
   Report 178 states its own hours→minutes conversion explicitly
   (`the_chain_is_unit_consistent()`) rather than relying on the detector; the
   general detector is not built.
+
+## Report 179 — status under-determination
+
+- **The defect is in the decision wiring, and it is recorded, not fixed.** L6's
+  status is `_status_from_sweep(sweep_measured_penetration())` and nothing else.
+  The route's own requirement string names two further conditions — 0.0203/day of
+  additional compartment kill and a censored survival distribution — that the
+  status computation does not test. Report 179 wires no enforcement.
+- **Report 178's estimator correction is still not wired, and now for a stronger
+  reason.** Wired as the code stands it would close L6 and flip the programme
+  verdict to DURABLE through one swept parameter whose bracket derives from three
+  human patients. Under a conjunctive status the route would read PARTIAL even on
+  the corrected estimator.
+- **The two compartment-rate estimates cannot adjudicate each other.** The canine
+  cohort's dogs did not receive the modelled regimen, so the near-agreement at the
+  live estimator is not corroboration and the 2.38× gap at the corrected estimator
+  is not refutation. Neither number tests φ.
+- **No canine dog is on the closing regimen.** At the corrected estimator the model
+  predicts 1.84× the bar inside the CNS, better CNS control than the only canine
+  cohort achieved. The repository's bar permits a rigorous model to close a route;
+  the objection is to doing so through a predicate that omits two thirds of the
+  stated requirement.
+- **The other nine routes are not audited for this defect.** Eight close on a
+  unanimous single-parameter sweep. Whether their requirement strings also state
+  untested conditions is raised and not answered. L1 and L2 close with no sweep,
+  which is *not* an instance of the defect — both close by irrelevance, and a
+  structural argument has no parameter to sweep.

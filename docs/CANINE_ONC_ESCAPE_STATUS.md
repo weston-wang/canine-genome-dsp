@@ -5650,11 +5650,56 @@ conclusion changed.
 and `escape/__init__`, and sets the programme's headline verdict. Rewiring is a
 structural act and is not folded into the report that found the defect.
 `decide_one_sided_bound()` returns `route_rewired: False`, `route_moved: False`.
-**L6 remains PARTIAL; the programme remains NOT DURABLE.** Correcting the barrier
-conjunct is *not* shown to close the route — report 034's censored-survival
-requirement and the 0.0203/day compartment deficit are separate conjuncts.
+**L6 remains PARTIAL; the programme remains NOT DURABLE.** *(Corrected by report
+179: the censored-survival requirement and the 0.0203/day deficit are separate
+requirements but NOT conjuncts of the status, which derives from the barrier sweep
+alone. Wired as the code stands, the correction WOULD close the route.)*
 
 Also recorded: `kind_agreement_audit` types durations by dimension only, so it is
 blind to unit mismatches within the time dimension (6 of 77 duration constants
 carry a non-day suffix). `the_chain_is_unit_consistent()` states this module's
 hours→minutes conversion explicitly rather than relying on that detector.
+
+### Report 179 — the status states more than it enforces (L6, decision wiring)
+
+Module: `canine_onc.escape.l6_status_under_determination` (11 exports, 7 tests).
+Ledger entry CP-155, correcting CP-154.
+
+**Corrects report 178.** That report called the censored-survival requirement and
+the 0.0203/day deficit "separate conjuncts". They are separate *requirements* but
+not *conjuncts of the status*. `_decide_l6` sets
+`status=_status_from_sweep(sweep_measured_penetration())`, and
+`RouteDecision.__post_init__` enforces that a closure sweep agrees with the
+status. There is no second predicate. Wired as the code stands, report 178's
+estimator correction would flip L6 to CLOSED and the programme verdict to DURABLE
+through one swept parameter. The estimator finding itself stands; the correction
+makes the refusal to wire **stronger**.
+
+| L6 requirement | enforced by the status? |
+|---|---|
+| barrier: φ ≥ required penetration at the backbone top | **yes — it is the status** |
+| 0.0203/day of additional compartment kill from a named arm | no |
+| a censored survival distribution rather than a median | no |
+
+Two independent estimates of the CNS compartment kill rate:
+
+| path | /day | × bar | evidence class |
+|---|---|---|---|
+| empirical, 18-dog canine cohort | 0.069737 | 0.775 | MEASURED canine |
+| model, live estimator | 0.060460 | 0.672 | TRANSFERRED human + model |
+| model, corrected estimator | 0.165631 | **1.840** | TRANSFERRED human + model |
+
+**They cannot adjudicate each other.** The cohort's dogs did not receive the
+modelled regimen (15 of 18 treated beyond prednisone across surgery, chemotherapy
+and radiotherapy; the authors decline to attribute outcome to modality), so a
+comparison across two regimens cannot test φ. The near-agreement at the live
+estimator is not corroboration and the 2.38× gap at the corrected estimator is not
+refutation — report 150's rule applied to a comparison rather than a bracket.
+
+Under a conjunctive status L6 would read **PARTIAL even on the corrected
+estimator**, because the magnitude and shape conjuncts are unmet. Enforcement is
+not wired, the estimator correction is not wired, and **L6 remains PARTIAL with
+the programme NOT DURABLE**.
+
+L1 and L2 close with no sweep; this is *not* an instance of the defect. Both close
+by irrelevance, and a structural argument has no parameter to sweep.

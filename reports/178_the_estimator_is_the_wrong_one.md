@@ -110,9 +110,17 @@ L6 at PARTIAL.
 
 It is also **not established** that correcting the barrier side closes L6. The
 barrier sweep is one conjunct. Report 034's censored-survival requirement and the
-0.0203/day compartment deficit are separate conjuncts and are untouched by this
+0.0203/day compartment deficit are separate requirements and are untouched by this
 report. Whether the route closes is a question about the whole conjunction, and
 it is the next report's job, not this one's conclusion.
+
+> **Corrected by report 179.** The sentence above originally called those two
+> requirements "separate conjuncts". They are separate *requirements* but **not
+> conjuncts of the status**: `_decide_l6` derives L6's status from the barrier
+> sweep alone, and `RouteDecision` enforces that the two agree. Wired as the code
+> stands, the correction computed here WOULD close the route and flip the
+> programme verdict to DURABLE. See `reports/179_the_status_states_more_than_it_enforces.md`.
+> The estimator finding itself is unaffected.
 
 ## Transfer basis
 

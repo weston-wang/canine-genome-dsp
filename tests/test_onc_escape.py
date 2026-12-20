@@ -23783,3 +23783,83 @@ def test_one_sided_bound_route_l6_is_not_promoted() -> None:
     assert summary["open"] == ()
     assert summary["verdict"] == "NOT DURABLE"
     assert len(escape.what_this_does_not_establish()) == 6
+
+
+def test_status_under_determination_status_rests_on_one_sweep() -> None:
+    """L6's status is a function of the barrier sweep; two stated requirements go untested."""
+    one = escape.the_status_rests_on_one_sweep()
+    assert one["the_status_states_more_than_it_enforces"] is True
+    assert len(one["requirements_stated_in_prose_only"]) == 2
+    assert one["requirements_tested_by_the_status"] == ()
+    # The agreement is not incidental -- RouteDecision raises if sweep and status diverge.
+    assert one["agreement_is_enforced"] is True
+
+
+def test_status_under_determination_both_paths_to_the_compartment_rate() -> None:
+    """Two independent estimates, one canine-measured and one human-transferred."""
+    rows = {r.path: r for r in escape.both_paths_to_the_compartment_rate()}
+    assert len(rows) == 3
+    empirical = rows["B: empirical, canine cohort"]
+    assert empirical.evidence_class == "MEASURED canine"
+    assert empirical.kill_per_day == pytest.approx(0.06973684210526315)
+    assert empirical.fraction_of_bar == pytest.approx(0.7748538011695906)
+    corrected = rows["A: model, corrected estimator"]
+    assert corrected.evidence_class == "TRANSFERRED human + model"
+    assert corrected.fraction_of_bar == pytest.approx(1.8403397310473482)
+
+
+def test_status_under_determination_paths_cannot_adjudicate() -> None:
+    """Neither the near-agreement nor the 2.38x gap is informative: the regimens differ."""
+    cannot = escape.the_paths_cannot_adjudicate()
+    assert cannot["the_regimens_differ"] is True
+    assert cannot["corrected_ratio_to_empirical"] == pytest.approx(2.3750799547856345)
+    assert cannot["live_ratio_to_empirical"] == pytest.approx(0.8669787460517413)
+    # Report 150's rule, applied to a comparison rather than to a bracket.
+    assert cannot["agreement_at_the_live_estimator_is_corroboration"] is False
+    assert cannot["disagreement_at_the_corrected_estimator_is_refutation"] is False
+
+
+def test_status_under_determination_what_the_correction_would_rest_on() -> None:
+    """Closure on the corrected estimator holds no canine dog on the closing regimen."""
+    rests = escape.what_the_correction_would_rest_on()
+    assert rests["canine_dogs_on_the_closing_regimen"] == 0
+    assert rests["extrapolates_past_every_canine_observation_in_the_compartment"] is True
+    assert rests["the_bar_permits_a_rigorous_model"] is True
+    assert rests["but_the_predicate_drops_two_thirds_of_the_stated_requirement"] is True
+
+
+def test_status_under_determination_no_sweep_routes_are_not_the_defect() -> None:
+    """L1 and L2 close by irrelevance; a structural argument has no parameter to sweep."""
+    no_sweep = escape.routes_closing_without_a_sweep()
+    assert no_sweep["routes"] == ("L1", "L2")
+    assert no_sweep["is_an_instance_of_the_defect"] is False
+    from canine_onc.escape.lymphoma_closure_program import decide_all_routes
+
+    unswept = tuple(d.route for d in decide_all_routes() if d.sweep_result is None)
+    assert unswept == no_sweep["routes"]
+
+
+def test_status_under_determination_corrects_report_178() -> None:
+    """Report 178's claim about the other conjuncts was wrong about the code."""
+    correction = escape.report_178_overstated_the_conjunction()
+    assert correction["the_substantive_finding_is_unaffected"] is True
+    assert correction["the_correction_strengthens_the_refusal_to_wire"] is True
+    # Report 178's estimator arithmetic is untouched by the correction.
+    assert escape.tightest_lower_bound_minutes() == pytest.approx(66.0)
+    assert escape.decide_one_sided_bound()["route_rewired"] is False
+
+
+def test_status_under_determination_wires_nothing_and_l6_stands() -> None:
+    """Nothing is rewired and L6 remains PARTIAL."""
+    decision = escape.decide_status_under_determination()
+    assert decision["unenforced_requirements"] == 2
+    assert decision["paths_can_adjudicate"] is False
+    assert decision["enforcement_wired"] is False
+    assert decision["estimator_correction_wired"] is False
+    assert decision["route_moved"] is False
+    assert escape.what_enforcement_would_require()["conjunction_is_wired"] is False
+    assert escape.status_under_determination_claim().provenance.grade is Grade.DERIVED
+    assert len(escape.what_the_under_determination_does_not_establish()) == 5
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"

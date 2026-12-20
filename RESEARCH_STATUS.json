@@ -2075,6 +2075,24 @@
         "corrects": [
           "CP-105"
         ]
+      },
+      {
+        "id": "CP-155",
+        "title": "L6's status is set by one sweep while the route states two further requirements",
+        "report": "reports/179_the_status_states_more_than_it_enforces.md",
+        "module": "canine_onc.escape.l6_status_under_determination",
+        "claim_level": "computationally_predicted",
+        "summary": "_decide_l6 sets status=_status_from_sweep(sweep_measured_penetration()), and RouteDecision.__post_init__ enforces that a closure sweep agrees with the status. No second predicate exists. The censored-survival shape and the 0.0203/day compartment deficit appear only in the requirement string. So CP-154's estimator correction, wired as the code stands, would flip L6 to CLOSED and the programme verdict to DURABLE through one swept parameter.",
+        "corrects": [
+          "CP-154"
+        ],
+        "what_cp_154_got_wrong": "it called the censored-survival requirement and the compartment deficit 'separate conjuncts'. They are separate REQUIREMENTS but not conjuncts of the status. The estimator finding itself -- max-of-lower-bounds, the cross-drug clearance control, the 3.17-fold margin -- is unaffected, and the correction makes the refusal to wire stronger rather than weaker.",
+        "two_paths": "L6 holds two independent estimates of the CNS compartment kill rate: an 18-dog canine cohort inversion at 0.069737/day (0.775x bar, MEASURED canine) and the model at backbone*phi. At the live estimator the model reads 0.060460/day (0.672x bar), nearly concurring; at the corrected estimator 0.165631/day (1.840x bar), 2.38x the cohort. NEITHER is informative: the cohort's dogs did not receive the modelled regimen (15 of 18 treated beyond prednisone across surgery, chemotherapy and radiotherapy, with the authors declining to attribute outcome to modality), so a comparison across two regimens cannot test phi in either direction -- report 150's rule.",
+        "consequence": "Closure on the corrected estimator would rest on a model predicting 1.84x the bar in a compartment where the only canine cohort achieved 0.775x under different therapy, with zero canine dogs on the closing regimen. Under a conjunctive status the route would read PARTIAL even on the corrected estimator, because the magnitude and shape conjuncts are unmet.",
+        "deliberately_not_done": "Enforcement is NOT wired, the estimator correction is NOT wired, and L6 is NOT moved. Building a conjunctive status changes the decision core and is left as its own reviewed act. L1 and L2 close with no sweep and are NOT instances of this defect: both close by irrelevance, and a structural argument has no parameter to sweep.",
+        "grade": "DERIVED",
+        "falsifier": "a second predicate in _decide_l6's status path that tests the compartment deficit or the survival shape; none exists as read",
+        "not_examined": "whether the other nine routes' requirement strings also state conditions their statuses do not enforce"
       }
     ],
     "proposed": [
