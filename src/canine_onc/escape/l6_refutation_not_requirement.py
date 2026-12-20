@@ -250,8 +250,10 @@ def decide_refutation_not_requirement() -> dict[str, object]:
         "unmet_conjuncts_live": sum(1 for c in decision.closure_conjuncts if not c.met),
         "why_the_live_count_differs": (
             "report 202 brought L6 into the margin-guard set and withdrew the barrier conjunct "
-            "report 200 had met. That is a separate act on a separate conjunct; this report's "
-            "effect on the count is unchanged"
+            "report 200 had met, and report 208 added binding_stratum_served -- the route's one "
+            "arm-agnostic requirement, unmet on l6_site_resolution's structured reached_* "
+            "fields. Both are separate acts on separate conjuncts; this report's effect on the "
+            "count is unchanged"
         ),
         "the_remaining_conjunct_is_a_rate": True,
         "converse_citation_sites": len(sites),

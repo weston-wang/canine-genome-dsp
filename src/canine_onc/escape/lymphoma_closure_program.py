@@ -100,6 +100,7 @@ from canine_onc.escape.l6_measured_population import (
     measured_phi_bracket,
     sweep_measured_penetration,
 )
+from canine_onc.escape.l6_site_resolution import binding_subcompartment
 from canine_onc.escape.l7_stratification import (
     point_value_is_the_artifact,
 )
@@ -1185,6 +1186,9 @@ def _decide_l6() -> RouteDecision:
     # recommendation -- 'apply the guard to L6' -- had stood unperformed for five reports
     # while the barrier conjunct was nonetheless refused for a margin the guard would reject.
     _l6_guarded_bar = LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)
+    # Report 208: read once, used by the arm-agnostic conjunct below. This is a structured-field
+    # read and runs no sweep, so the one-sweep-per-route invariant the audit pins is preserved.
+    _l6_binding = binding_subcompartment()
     res = sweep_measured_penetration(bar=_l6_guarded_bar)
     # Report 199 wires the conjunction report 179 found unenforced. The barrier sweep below
     # tests conjunct 1 only; conjuncts 2 and 3 are the rest of this cell's OWN stated
@@ -1212,7 +1216,12 @@ def _decide_l6() -> RouteDecision:
                 "a closed fraction of 0.8447 and the pessimistic end does not clear"
             ),
             what_would_meet_it=(
-                "compartment penetration whose PESSIMISTIC end reaches 0.660 -- the guarded "
+                "REPORT 208 RESTATES THE SCOPE OF THIS CONJUNCT. The penetration it names is "
+                "systemic-to-CNS, which serves the intravascular/intraparenchymal stratum and "
+                "NOT the binding peripheral-nerve stratum; meeting it would therefore close this "
+                "arm's barrier requirement for a stratum that is not the one that governs. The "
+                "figure below is unchanged and still correct for what it measures. "
+                "Compartment penetration whose PESSIMISTIC end reaches 0.660 -- the guarded "
                 "requirement at the nitrosourea's own systemic rate. The corrected bracket's "
                 "pessimistic end is 0.6134, short by 0.0466 absolute and 7.05% relative. The "
                 "bracket's width is now the brain equilibration time alone, so narrowing it from "
@@ -1230,7 +1239,17 @@ def _decide_l6() -> RouteDecision:
             ),
             met=False,
             what_would_meet_it=(
-                "a named arm reaching the guarded deficit in this compartment. The intrathecal "
+                "REPORT 205'S BASELINE DEFECT APPLIES TO THE DEFICIT THIS CONJUNCT NAMES. The "
+                "deficit is the bar minus the rate inverted from PMID 30022475's cohort, and "
+                "that cohort is a REGIMEN-CLASS transfer: 18 dogs, two untreated, one on "
+                "prednisone alone, five modality combinations, with its authors declining to "
+                "attribute outcome to modality. So the deficit is measured from a baseline the "
+                "barrier conjunct above does not describe, and the two conjuncts are two "
+                "estimators of one quantity 31.9% apart rather than two independent "
+                "requirements. Report 208 does not merge them, because report 205's finding is "
+                "that their PAIRING is wrong and not that either is wrong for its own question. "
+                "What would meet it: a named arm reaching the guarded deficit in this "
+                "compartment. The intrathecal "
                 "arm exceeds the bar and cannot close it (report 107: the two-compartment system "
                 "is triangular while seeding is nonzero), a delivery arm cannot close it at "
                 "any magnitude (report 126's corollary), and the resident-effector arm's worst "
@@ -1244,6 +1263,52 @@ def _decide_l6() -> RouteDecision:
                 "canine target and canine macrophages in vitro, murine host in vivo), so "
                 "demanding a canine-measured rate here would hold L6 to a standard five of the "
                 "nine closed routes do not meet"
+            ),
+        ),
+        # Report 208 adds the one requirement of this route that is ARM-AGNOSTIC, and therefore
+        # the one that is genuinely conjunctive. Reports 120, 126, 133, 180 and 205 each named
+        # the same defect -- this cell decides on a SYSTEMIC penetration sweep while the route's
+        # binding sub-compartment is peripheral nerve -- and none fixed it, because the
+        # contradiction lives between a STRUCTURED FIELD and a deciding predicate and no detector
+        # compared those two objects. `met` below is computed from l6_site_resolution's own
+        # booleans rather than asserted, so supplying an arm that reaches the endoneurium is what
+        # meets it and nothing else is. Report 180's prescription -- decide the route on
+        # endoneurial reach INSTEAD of CNS penetration -- is NOT performed, because it cannot be:
+        # no stratum-resolved nitrosourea penetration exists for the endoneurium, and the one
+        # same-experiment cross-barrier comparison the repository owns (PMID 8627316) puts the
+        # blood-nerve barrier's 21.1-fold INSIDE the blood-brain barrier's 17.6-23.6-fold
+        # regional range, for a 32 kDa protein whose transfer to a small lipophilic nitrosourea
+        # would be a molecule-class defect. See l6_deciding_predicate_audit.
+        ClosureConjunct(
+            name="binding_stratum_served",
+            statement=(
+                f"the route's binding sub-compartment -- {_l6_binding.name} -- must be served by "
+                f"SOME arm. This conjunct is arm-agnostic: it is a requirement on whichever arm "
+                f"closes L6, not on a particular one, which is why it is a conjunct while the "
+                f"chemotherapeutic and cellular-effector requirements are two arms of a "
+                f"DISJUNCTION that ClosureConjunct cannot express"
+            ),
+            met=_l6_binding.reached_intraventricularly or _l6_binding.reached_systemically,
+            evidence=(
+                f"l6_site_resolution records this stratum as reached_intraventricularly="
+                f"{_l6_binding.reached_intraventricularly} and reached_systemically="
+                f"{_l6_binding.reached_systemically}: it is the only one of the four L6 strata "
+                f"reached by NEITHER transport route the platform models. The deciding sweep "
+                f"above prices the systemic route, which serves the intravascular/intraparenchymal "
+                f"stratum -- and report 126 showed the intravascular part of that stratum is not "
+                f"a sanctuary at all, since a cell in a vessel lumen sees plasma-level drug at "
+                f"phi = 1 by location (PMID 30286705). Canine evidence for the stratum itself is "
+                f"the named external taxonomy (PMID 27511313, 37 dogs) plus four independent "
+                f"canine reports across both lineages"
+            ),
+            what_would_meet_it=(
+                "an arm with a demonstrated reach into the endoneurium. Report 203 reduced that "
+                "to an engagement fraction of 1.33% to 17.60% per cycle for a MOMP-independent "
+                "cellular effector and left it unowned; report 207 added that such an effector "
+                "must sustain expansion for 3 to 109 days and left that unowned too. A delivery "
+                "arm cannot meet it at any magnitude (report 126's corollary: the residue is "
+                "extravascular and non-focal), and a systemic small molecule cannot be shown to "
+                "meet it from any figure in this repository, which is report 208's finding"
             ),
         ),
     )

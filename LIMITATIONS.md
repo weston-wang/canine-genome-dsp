@@ -5837,3 +5837,41 @@ cells). Limits:
 - **The overdue act is still overdue.** `_decide_l6` decides on a CNS sweep while four reports put
   the binding sub-compartment in peripheral nerve. Report 207 is the third consecutive report to
   name this and not perform it.
+
+## Report 208 — the deciding predicate, and the one act of it that cannot be performed
+
+- **The predicate change costs the route standing and gains it nothing.** `binding_stratum_served`
+  is a third unmet conjunct. L6 stays PARTIAL only because `_status_from_conjunction` is monotone
+  downward and two unmet conjuncts already held it there. Readers should not mistake a predicate
+  correction for progress: this one makes the requirement harder to misread, not easier to meet.
+- **The `reached_*` fields the new conjunct reads are assertions, not measurements.**
+  `l6_site_resolution` records them as statements about which arm classes serve which stratum. A
+  measured endoneurial penetration for the nitrosourea would override them, and none exists. The
+  conjunct is therefore only as good as that module's arm-class reasoning.
+- **Half of report 180's prescription is unexecutable, which is weaker than fixing it.** Deciding
+  L6 on endoneurial reach requires a stratum-resolved penetration that does not exist. Report 208
+  establishes the absence rather than supplying the number, and an absence established is not a
+  defect repaired.
+- **The one cross-barrier figure available cuts both ways and is declined.** PMID 8627316 puts the
+  blood-nerve barrier's 21.1-fold inside the blood-brain barrier's 17.6–23.6-fold regional range,
+  for polyamine-conjugated SOD. Using it for a small lipophilic nitrosourea would be a
+  **molecule-class transfer**, fifth in the family after endpoint (193), arm (197), regimen (205)
+  and quantity (207). Named, not made, and **no detector is built for it** — as with the four
+  before it.
+- **The arm-disjunction defect is recorded and not repaired.** `ClosureConjunct` has no arm field,
+  so a route whose closure can be reached by either of two arms is read as requiring both.
+  Declaring all four of L6's live requirements as conjuncts would overstate the requirement, which
+  is why report 208 declares only the arm-agnostic one. **The defect is latent purely because
+  every disjunct currently fails**; it becomes live the moment one arm's requirements are all
+  owned. Repairing it touches every route in every disease and is named here.
+- **The share sweep is ROBUSTLY_OPEN by construction, not by measurement.** Its predicate ignores
+  its own argument, deliberately, so that report 120's least-accessible-sub-population rule is
+  machine-checked rather than argued. It is evidence about the platform's logic and says nothing
+  about a dog. A reader who counts it as a route-level finding has miscounted.
+- **`conjunct_staleness_scan` reports and does not decide, and its precision is low.** The
+  "newest report naming the route" signal matches any module docstring mentioning the route label,
+  so the eight figures between 98 and 152 reports behind are candidates for review, not confirmed
+  defects. Only L6's was verified by hand. Its recall is bounded by a report-number regex.
+- **The eight stale predicates are now the largest outstanding act in the programme**, and the
+  scan makes that a measurement rather than an opinion. Nothing in report 208 adjudicates any of
+  them.

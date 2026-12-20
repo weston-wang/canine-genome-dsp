@@ -1,5 +1,7 @@
 # Report 207 — The duration requirement report 206 assumed and never stated
 
+> **Superseded in part by report 208.** The duration requirement priced here is shown to be one of FOUR requirements that form a disjunction over two arms rather than a single conjunction: it and report 203's engagement fraction belong to the cellular-effector arm, while `barrier` and `magnitude` belong to the chemotherapeutic one. All four are unowned, so both arms fail and the verdict is unaffected.
+
 **Claim level:** computationally_predicted. **Route verdict unchanged: L6 PARTIAL; program NOT
 DURABLE.** This report closes nothing. It is a two-sided self-correction to report 206, and the
 two sides run in opposite directions.

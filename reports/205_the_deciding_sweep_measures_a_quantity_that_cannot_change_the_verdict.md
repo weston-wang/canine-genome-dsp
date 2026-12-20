@@ -1,5 +1,7 @@
 # 205. L6's deciding sweep measures a quantity that cannot change the verdict
 
+> **Next step performed by report 208.** The deliberate action this report named -- restate L6's conjuncts about the binding stratum -- is done. One arm-agnostic conjunct was added and the two existing conjuncts were restated rather than merged, because this report's finding is that their PAIRING is wrong, not that either is wrong for its own question. L6 stays PARTIAL.
+
 > **Lever priced by report 206.** This report relocated L6's openness to the peripheral-nerve
 > stratum. Report 206 shows a delivery arm cannot close it — reaching the lowest measured canine
 > effector-to-target ratio needs 3.50%–38.6% of the infused dose in the endoneurium, which at

@@ -6873,3 +6873,57 @@ capacity is not the deciding quantity; the transferred expansion fold is.
 `GOVERNING_HORIZON_DAYS = 1218.0`, the repository's first owner of that horizon (PMID 37756055);
 four modules carry it as a bare literal and the consolidation is named, not performed (report 207
 imports report 206, so the reverse import would cycle). 11 tests.
+
+## Report 208 — `l6_deciding_predicate_audit` (predicate correction)
+
+**Route:** L6 (sanctuary), lymphoma. **Verdict unchanged: L6 PARTIAL, program NOT DURABLE**
+(read live: 9 closed, `partial = ('L6',)`, `open = ()`). **The deciding predicate of
+`_decide_l6` is changed by this report.**
+
+Reports 120, 126, 133, 180 and 205 each found that `_decide_l6` decides on a systemic-to-CNS
+penetration sweep while the binding sub-compartment is peripheral nerve. None fixed it. Report 208
+performs what can be performed and establishes that the rest cannot be.
+
+**Finding 1.** The contradiction is between a *structured field* and a deciding predicate, which
+is why five reports of prose did not fail a test. `L6_SUBCOMPARTMENTS` records the peripheral-nerve
+stratum as `reached_intraventricularly=False` **and** `reached_systemically=False` — the only one
+of the four strata reached by neither — while the deciding sweep prices the systemic route, which
+serves the one stratum whose systemic flag is True and whose intravascular part report 126 showed
+is not a sanctuary at all (φ = 1 by location, PMID 30286705).
+
+**Finding 2.** Report 180's prescription is **unexecutable**: no stratum-resolved nitrosourea
+penetration exists for the endoneurium, and PMID 8627316's blood-nerve 21.1-fold sits *strictly
+inside* the blood-brain 17.6–23.6-fold regional range, so substituting one for the other licenses
+neither a harder nor an easier requirement. Transferring it would be a **molecule-class transfer**
+(32 kDa polyamine-SOD, paracellular → small lipophilic nitrosourea, transcellular), fifth in the
+family after endpoint (193), arm (197), regimen (205), quantity (207). Named, declined.
+
+**Finding 3.** L6's four live requirements form a **disjunction over two arms**, not one
+conjunction: chemotherapeutic (`barrier`, `magnitude`) versus cellular effector (report 203's
+1.33%–17.60% engagement fraction, report 207's 3–109 day duration). `ClosureConjunct` has no arm
+field, so declaring all four would demand both arms work. The defect is **latent, not live**, only
+because all four requirements are unowned and both arms fail.
+
+**Predicate change.** One conjunct added — `binding_stratum_served`, the route's only arm-agnostic
+requirement, with `met` **computed from `l6_site_resolution`'s booleans** rather than asserted
+(reads False). `barrier` restated to record that it prices the systemically-reached stratum, not
+the binding one. `magnitude` restated to carry report 205's regimen-class baseline defect. Neither
+merged: report 205's finding is that their *pairing* is wrong. Conjuncts now
+`('barrier', 'magnitude', 'binding_stratum_served')`, all three unmet, status PARTIAL.
+
+**Detector.** `conjunct_staleness_scan()` extends `stale_claim_audit` from negative-existence
+strings to conjuncts. L6 now reads 0 behind — **the only route whose deciding predicate is
+current**. The other nine cite reports 98 to 152 behind, which turns report 199's per-route
+conjunct adjudication into a measurement. The scan reports and does not decide; its precision is
+low and only L6's finding was verified by hand.
+
+**Sweep.** `sweep_the_binding_stratum_share()` is ROBUSTLY_OPEN at 0.0000 across four decades of
+burden share — **by construction**, to make report 120's rule machine-checked. No share closes an
+unserved stratum, so L6's openness is not an artefact of a small sub-population.
+
+**Inventory.** 18 exports, 9 tests. Nothing numeric is new: figures imported from
+`l6_regional_minimum` (159, PMID 8627316), `l6_second_effector_composition` (203),
+`l6_non_binding_sweep` (205), `l6_expansion_duration_requirement` (207), with the stratum table
+from `l6_site_resolution` and the named external taxonomy (PMID 27511313) from
+`l6_neuroanatomical_taxonomy` (126). `lymphoma_closure_program` now imports
+`binding_subcompartment`; no import cycle (`l6_site_resolution` does not import the program).

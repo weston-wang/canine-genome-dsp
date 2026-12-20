@@ -2832,6 +2832,21 @@
           "reports/205_the_deciding_sweep_measures_a_quantity_that_cannot_change_the_verdict.md"
         ],
         "left_unowned": "No canine measurement of an infused product's sustained in-vivo expansion or persistence. The model carries no contraction term, so it prices how long expansion must last and never what ends it. Report 206's sweep span is annotated rather than repaired, because removing it leaves the in-vivo rate with no owned dispersion at all. GOVERNING_HORIZON_DAYS is the first owner of the 1218-day horizon that four modules carry as a bare literal; the consolidation is named and not performed. _decide_l6 still decides on a CNS sweep while four reports put the binding sub-compartment in peripheral nerve."
+      },
+      {
+        "id": "CP-182",
+        "report": "reports/208_the_deciding_sweep_prices_a_transport_route_the_binding_stratum_refuses.md",
+        "module": "canine_onc.escape.l6_deciding_predicate_audit",
+        "capability": "Performs the predicate correction five reports named and none performed. Adds binding_stratum_served -- L6's only arm-agnostic conjunct, with met computed from l6_site_resolution's structured reached_* fields rather than asserted -- and restates the barrier and magnitude conjuncts to record, respectively, that the barrier prices the systemically-reached stratum rather than the binding one and that the magnitude deficit rests on report 205's regimen-class baseline. Establishes that report 180's prescription to decide L6 on endoneurial reach cannot be executed, and that L6's four live requirements form a disjunction over two arms that ClosureConjunct cannot express.",
+        "claim_level": "computationally_predicted",
+        "grounds": "l6_site_resolution.L6_SUBCOMPARTMENTS's structured booleans, read mechanically; PMID 8627316 via l6_regional_minimum (blood-nerve 21.1-fold strictly inside blood-brain 17.6-23.6-fold); report 203's endoneurial engagement fraction and report 207's duration requirement, both unowned; report 126's CSF-contact discriminator over the named external taxonomy of PMID 27511313. Nothing numeric is new.",
+        "effect_on_the_verdict": "None, and it moves the route AWAY from closure rather than toward it: a third unmet conjunct is added. L6 stays PARTIAL because _status_from_conjunction is monotone downward and two unmet conjuncts already held it. Program stays NOT DURABLE. The share sweep is ROBUSTLY_OPEN at 0.0000 by construction and is explicitly not a route-level finding.",
+        "agrees_with": [
+          "reports/205_the_deciding_sweep_measures_a_quantity_that_cannot_change_the_verdict.md",
+          "reports/207_the_duration_requirement_report_206_assumed_and_never_stated.md",
+          "reports/159_the_permeability_bracket_is_cross_regional.md"
+        ],
+        "left_unowned": "No stratum-resolved nitrosourea penetration for the endoneurium, so half of report 180's prescription is established as unexecutable rather than repaired. The molecule-class transfer is the fifth named transfer defect with no detector built. The arm-disjunction defect in ClosureConjunct is recorded and not repaired, and is latent only because every disjunct currently fails. conjunct_staleness_scan puts eight other route predicates 98 to 152 reports behind; none is adjudicated here, and the scan's precision is low."
       }
     ],
     "proposed": [

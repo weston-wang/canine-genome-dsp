@@ -1,5 +1,7 @@
 # 180 — One drug's penetration times another drug's potency
 
+> **Prescription settled by report 208.** This report's recommendation -- decide L6 on endoneurial reach rather than CNS penetration -- cannot be executed as stated: no stratum-resolved nitrosourea penetration exists for the endoneurium, and PMID 8627316's blood-nerve 21.1-fold sits INSIDE the blood-brain 17.6-23.6-fold regional range, so the swap licenses neither a harder nor an easier requirement. Report 208 performs what can be performed: an arm-agnostic `binding_stratum_served` conjunct, unmet on l6_site_resolution's structured fields.
+
 > **Quantified by report 205, still unfixed.** This report found that `_decide_l6` decides L6 on a
 > CNS sweep while reports 120, 126 and 133 put the binding sub-compartment in peripheral nerve.
 > Report 205 shows what that cost: in the CNS compartment the requirement is already met by an arm
