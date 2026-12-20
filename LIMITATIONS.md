@@ -4924,3 +4924,33 @@ Corrects report 166's placeholder. Limits:
   computed on real, verified UniProt inputs (two re-fetched and compared byte-for-byte).
   The defect was in distribution, not in the science, and
   `program_closure_summary()` is unchanged.
+
+## Report 184 — a detector must not be its own evidence (infrastructure detector)
+
+- **A literal-only detector would have called report 183's defect class closed.** The
+  original defect was a string literal; report 183's own fix rewrote it as a tuple of
+  path components, which a slash-matching scan cannot see. `path_tracking_audit`
+  therefore covers both forms, and reports
+  `a_literal_only_scan_would_report_the_class_closed: True` alongside
+  `but_a_gitignored_reference_remains: True`.
+- **The first working version reported itself, and that inverted its own finding.** The
+  audit module necessarily writes the gitignored path it audits; scanning itself made
+  the central result come out backwards. `_source_files()` excludes this module. The
+  same trap caught the refusal test one level out, fixed by excluding `synthetic_*`
+  fixtures per invariant 1.
+- **Thirteen of sixteen initial findings were not paths** — pytest node ids, glob
+  patterns and cross-branch provenance tags. They are excluded because noise is how a
+  detector stops being read, not for neatness.
+- **The detector was checked for refusal**, not assumed to work: reordering the loader's
+  candidates so the gitignored path comes first yields `KNOWN DEFECT: 1` and
+  `no_known_defect_remains: False`. Reverted, with the tree verified clean against HEAD.
+- **Static analysis only.** A path assembled at runtime from a variable, an f-string or
+  a catalog entry is invisible, as is any file fetched over the network. The ignore test
+  interprets only the `dir/*` and `!negation` forms this repository uses, not general
+  `.gitignore` semantics, so a different pattern could hide a file from CI undetected.
+- **It verifies visibility, never content.** That CI can see a file says nothing about
+  whether the file is right; report 183 verified the sequences separately against
+  UniProt. `scripts/` is not covered, and a real data file named `synthetic_*` would be
+  skipped.
+- **The claim is `load_bearing=False` and a test enforces it.** This is software
+  verification, not biological evidence, and must never become load-bearing for a route.

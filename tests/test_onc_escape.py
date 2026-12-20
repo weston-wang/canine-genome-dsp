@@ -24197,3 +24197,97 @@ def test_report_183_vendored_sequences_are_tracked_in_the_repository():
     assert len(escape.BRAKE_AXIS_SEQUENCES) == 17
     assert len(escape.brake_axis_sequence("P78324")) == 504
     assert len(escape.brake_axis_sequence("Q08722")) == 323
+
+
+def test_report_184_the_path_detector_covers_both_forms():
+    """A literal-only scan would have called report 183's defect class closed."""
+    blind = escape.the_component_tuple_form_is_the_blind_spot()
+    assert blind["component_tuple_references"] >= 1
+    # The honest finding: literals alone show nothing, yet a gitignored reference remains.
+    assert blind["ignored_among_literals"] == 0
+    assert blind["a_literal_only_scan_would_report_the_class_closed"] is True
+    assert blind["but_a_gitignored_reference_remains"] is True
+    assert blind["the_remaining_reference_was_introduced_by_report_183s_own_fix"] is True
+    forms = {ref.form for ref in escape.path_references()}
+    assert forms == {"string literal", "component tuple"}
+
+
+def test_report_184_the_detector_can_refuse():
+    """A guard that cannot refuse is report 150's defect. This one refuses."""
+    PathReference = type(escape.path_references()[0])
+    # A gitignored path that is nothing's fallback is a finding, and a defect.
+    offender = PathReference(
+        module="src/canine_onc/escape/synthetic_offender.py",
+        line=1,
+        path="data/raw/synthetic_not_vendored.fasta",
+        form="string literal",
+        exists=False,
+        ignored=True,
+    )
+    assert offender.is_a_finding is True
+    # A tracked, present path is not a finding.
+    innocent = PathReference(
+        module="src/canine_onc/escape/synthetic_offender.py",
+        line=2,
+        path="data/vendored/brake_axis_sequences/brake_axis.fasta",
+        form="string literal",
+        exists=True,
+        ignored=False,
+    )
+    assert innocent.is_a_finding is False
+    with pytest.raises(ValueError):
+        PathReference(
+            module="m",
+            line=1,
+            path="p",
+            form="not a form",
+            exists=True,
+            ignored=False,
+        )
+
+
+def test_report_184_gitignore_prefixes_are_read_from_the_repository():
+    """The ignore test is computed, not hard-coded, and needs no git subprocess."""
+    prefixes = escape.gitignore_directory_prefixes()
+    assert "data/raw/" in prefixes
+    assert "data/vendored/" not in prefixes
+    # Every prefix really is a dir/* entry of the repository's own .gitignore.
+    root = pathlib.Path(escape.__file__).resolve().parents[3]
+    entries = {
+        line.strip() for line in (root / ".gitignore").read_text().splitlines() if line.strip()
+    }
+    for prefix in prefixes:
+        assert f"{prefix}*" in entries
+
+
+def test_report_184_no_known_defect_remains_and_the_route_is_untouched():
+    """Report 183's instance is fixed and the audit asserts nothing biological."""
+    fixed = escape.the_report_183_instance_is_fixed()
+    assert fixed["primary_candidate"] == "data/vendored/brake_axis_sequences/brake_axis.fasta"
+    assert fixed["primary_is_tracked"] is True
+    assert fixed["primary_exists"] is True
+    # The old path stays gitignored; what changed is that it is no longer the only source.
+    assert fixed["that_path_is_still_gitignored"] is True
+    assert fixed["but_it_is_no_longer_the_only_source"] is True
+    assert fixed["defects_remaining"] == 0
+
+    census = escape.path_tracking_census()
+    assert census["no_known_defect_remains"] is True
+    assert census["every_finding_is_triaged"] is True
+    assert census["verdicts"]["KNOWN DEFECT"] == 0
+
+    decided = escape.decide_path_tracking()
+    assert decided["route_moved"] is False
+    assert decided["component_tuple_form_is_covered"] is True
+
+    claim = escape.path_tracking_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    # Infrastructure, not biology: this claim must not be load-bearing for any route.
+    assert claim.load_bearing is False
+    assert len(escape.what_the_path_audit_does_not_establish()) == 6
+
+    # The audit does not scan itself: a detector must not be its own evidence.
+    assert not any(ref.module.endswith("path_tracking_audit.py") for ref in escape.path_references())
+
+    # The live programme is read, never asserted.
+    assert escape.program_closure_summary()["partial"] == ("L6",)

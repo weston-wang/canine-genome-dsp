@@ -5878,3 +5878,48 @@ No biological finding changed. Reports 176 and 177 computed what they said they
 computed on real, verified inputs; the defect was in distribution, not in the science.
 `program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT
 DURABLE**.
+
+### Report 184 — a detector must not be its own evidence (infrastructure detector)
+
+Module: `canine_onc.escape.path_tracking_audit` (15 exports, 4 tests). No ledger entry:
+a defect detector is not a computational prediction. No route touched;
+`route_moved: False`.
+
+Report 183 named the general detector for its defect class and did not build it. This
+is that detector, and building it found two things report 183 did not say.
+
+**A literal-only scan would have called the class closed.** The original defect was a
+string literal (`"data/raw/brake_axis_sequences/brake_axis.fasta"`). Report 183's own
+fix rewrote it as a component tuple, `("data", "raw", ...)` joined by `Path(*parts)`,
+kept deliberately as a secondary fallback — a form a slash-matching scan cannot see.
+The audit reports `ignored_among_literals: 0`,
+`a_literal_only_scan_would_report_the_class_closed: True`, and
+`but_a_gitignored_reference_remains: True`. The reference a literal-only detector would
+have missed was introduced by the fix it was built to verify. Both forms are now
+scanned, and findings are triaged: a gitignored path is a **KNOWN DEFECT** when it is
+the only source and a **LEGITIMATE FALLBACK** when a tracked candidate precedes it.
+
+**The detector was reporting itself.** The first working version scanned 49 references
+and flagged 16; two flagged literals were in the audit module, which necessarily writes
+the path it audits. That inverted the central finding rather than merely adding noise.
+`_source_files()` now excludes this module. The same trap caught the refusal test one
+level out — its synthetic offender path read as a live defect until `synthetic_*`
+fixtures were excluded under invariant 1's naming convention.
+
+**Thirteen of the sixteen initial findings were not paths**: pytest node ids, glob
+patterns, cross-branch provenance tags. After tightening: **26 references scanned, 1
+finding (the legitimate fallback), 0 known defects.**
+
+**Checked for refusal, not assumed.** Reordering the loader's candidates to put the
+gitignored path first gives `KNOWN DEFECT: 1` and `no_known_defect_remains: False`;
+as shipped, 0 and True. Reverted and the tree verified clean against HEAD.
+
+The ignore test is computed from `.gitignore` directly rather than shelled out to
+`git`, because an audit that cannot run without a working `git` is one that silently
+stops running; only the `dir/*` and `!negation` forms this repository uses are
+interpreted. The claim is `Grade.DERIVED` and **`load_bearing=False`**, with a test
+enforcing that it can never become load-bearing for a route: this is software
+verification, not biological evidence.
+
+`program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT
+DURABLE**.
