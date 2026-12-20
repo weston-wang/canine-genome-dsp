@@ -5989,3 +5989,39 @@ cells). Limits:
   engagement fraction and a demonstrated route supplies none — and carrying the malignant clone's
   trafficking over to a therapeutic effector would have been a transfer between **cell classes**,
   a seventh transfer class. Not committed, because the premise fails first.
+
+## Report 211 — the triangular two-compartment assumption, declared and tested
+
+- `l6_intrathecal_arm`'s central structural conclusion — that a large compartment kill buys a
+  quasi-steady floor and not a faster decline — rests on the system matrix being **triangular**,
+  i.e. on the assumption that **the sanctuary cannot re-export**. Nothing in `canine_onc` declared,
+  tested or swept that assumption, and no module anywhere carried a back-seeding term. Reports 113
+  through 209 took the conclusion as given.
+- Relaxing it, the critical back-seeding rate factorises **exactly** as
+  `σ·ρ* = (k_cns − g)(k_sys − g)` — verified against the analytic eigenvalue and against
+  `program_simulation.two_by_two_expm`. Eradication under two-way coupling is governed by the
+  *product* of the two seeding rates against the *product* of the two kill margins, so neither
+  compartment's margin can be read alone; the triangular form hides this by making the systemic
+  margin the whole answer.
+- Over every declared corner above the bar, `ρ*` runs **453.6 to 5.18e7/day**, leaving a
+  **109.07-fold** margin at the worst corner over the fastest egress rate the package owns
+  (report 121's 4-hour drugged half-life, 4.1589/day). 453.6/day is a 3.17-minute residence time.
+  **The assumption holds and no closure is disturbed.**
+- At `k_sys = g = 0.090/day` — the declared bottom of `BACKBONE_KILL_SWEEP` — `ρ* = 0`, so any
+  back-seeding breaks eradication. That corner is not a hidden failure: the triangular model
+  already returns zero decline there for an independent reason. An assumption can only hide a
+  failure where the model otherwise succeeds.
+- **ρ is unmeasured in every species and this report supplies no value for it.** It bounds the
+  critical rate, which is a different quantity. Report 121's detachment rates are used as a
+  **scale** for comparison, never transferred into ρ. PMID 32468322 describes contiguous
+  perineural tissue extension in humans, not cellular egress into blood, and licenses the question
+  rather than any value.
+- `sweep_back_seeding_rate()` returns ROBUSTLY_CLOSED at 1.0. That verdict means **the triangular
+  assumption survives the swept range, NOT that the sanctuary compartment closes** — guarded in
+  the docstring, in all four contingencies, in the claim's note and in a dedicated test.
+- The check is of a **2×2** system; report 210 resolves L6 into four strata, and a
+  four-compartment model could couple in ways a 2×2 cannot express. Named, not built. The
+  eigenvalue test is asymptotic and says nothing about time to clearance.
+- A negative result on a structural assumption is weaker than a positive result on a mechanism.
+  L6 remains **PARTIAL** with all three conjuncts unmet; `route_moved` is `False`; the programme
+  verdict remains **NOT DURABLE**.

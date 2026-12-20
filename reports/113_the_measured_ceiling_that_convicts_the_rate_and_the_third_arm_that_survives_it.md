@@ -1,5 +1,8 @@
 # Report 113 — The measured ceiling that convicts the rate, and the third arm that survives it
 
+> **Report 211 declares and tests this report's triangularity assumption.** The conclusion that a large compartment kill buys a quasi-steady floor and not a faster decline rests on the system matrix being triangular -- that is, on the sanctuary being unable to re-export. Nothing had declared, tested or swept that. Relaxing it, the critical back-seeding rate factorises exactly as `sigma*rho* = (k_cns - g)(k_sys - g)`, which over every declared corner above the bar runs 453.6 to 5.18e7/day -- a 109.07-fold margin at the worst corner over the fastest egress rate the package owns. **The assumption holds and this report's conclusion stands.** At `k_sys = g` the critical rate is zero, but this report already returns zero decline there, so the relaxation adds nothing.
+
+
 **Status:** computationally_predicted. L6 remains **PARTIAL**; the lymphoma programme remains
 **NOT DURABLE**. What changes is the quantity the route depends on and the cost of settling it.
 

@@ -23188,7 +23188,10 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declared a private guarded bar, which audit_dependent_quantities immediately reported as
     # a SIXTH constant holding 0.099. That literal was removed and the value is imported from
     # l6_intrathecal_arm instead, which is the net +1 rather than +4.
-    assert result["constants_with_an_inferable_kind"] == 268
+    # 268 -> 272 at report 211 (l6_bidirectional_seeding declares _GROWTH_PER_DAY,
+    # BACKBONE_RATES_ABOVE_THE_BAR, FASTEST_OWNED_EGRESS_PER_DAY and
+    # WORST_CORNER_MARGIN_FOLD; all four are correctly typed by dimension).
+    assert result["constants_with_an_inferable_kind"] == 272
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -27930,3 +27933,151 @@ def test_report_210_the_trafficking_inference_is_recorded_as_refuted() -> None:
     assert binding.reached_intraventricularly is False
     assert binding.reached_systemically is False
     assert result["the_route_it_would_have_opened_stays_shut"] is True
+
+
+def test_report_211_the_critical_back_seeding_product_factorises_exactly() -> None:
+    """sigma * rho* = (k_cns - g)(k_sys - g), checked against the matrix exponential."""
+    from canine_onc.escape.l6_bidirectional_seeding import (
+        critical_back_seeding_product,
+        dominant_eigenvalue,
+        the_product_factorises,
+    )
+
+    result = the_product_factorises()
+    assert result["identity"] == "sigma * rho* = (k_cns - g) * (k_sys - g)"
+    assert result["it_is_exact_not_approximate"] is True
+    assert result["n_probes"] == 8
+    # The analytic eigenvalue is zero at the critical rate, to machine precision.
+    assert result["max_abs_analytic_eigenvalue"] < 1e-12
+    # And program_simulation's own closed-form exponential agrees: neither growth nor decay.
+    assert result["all_spectral_radii_are_one"] is True
+    assert "PRODUCT" in result["what_it_says"]
+    assert "cross terms cancel" in result["and_why_it_is_a_difference_of_squares"]
+
+    # At rho = 0 the generalisation reduces to the triangular result it generalises.
+    for k_cns, k_sys in ((0.594, 0.270), (2.970, 0.180), (1.000, 0.250)):
+        assert dominant_eigenvalue(k_cns, k_sys, 1e-4, 0.0) == pytest.approx(
+            0.090 - min(k_cns, k_sys), abs=1e-12
+        )
+    # The product is symmetric in the two margins, which is why neither can be read alone.
+    assert critical_back_seeding_product(0.6, 0.2) == pytest.approx(
+        critical_back_seeding_product(0.2, 0.6), abs=1e-15
+    )
+    with pytest.raises(ValueError, match="non-negative"):
+        dominant_eigenvalue(0.6, 0.2, 1e-4, -1.0)
+
+
+def test_report_211_the_triangular_assumption_holds_by_at_least_a_hundredfold() -> None:
+    """Every declared corner above the bar leaves a margin over the fastest owned egress rate."""
+    from canine_onc.escape.l6_bidirectional_seeding import (
+        FASTEST_OWNED_EGRESS_PER_DAY,
+        WORST_CORNER_MARGIN_FOLD,
+        fastest_owned_egress_per_day,
+        margin_table,
+        the_triangular_assumption_holds,
+    )
+
+    # The scale is report 121's 4-hour drugged half-life, recomputed not hardcoded.
+    assert fastest_owned_egress_per_day() == pytest.approx(FASTEST_OWNED_EGRESS_PER_DAY, abs=1e-4)
+
+    result = the_triangular_assumption_holds()
+    assert result["n_corners"] == 8
+    lo_rho, hi_rho = result["critical_rho_range_per_day"]
+    assert lo_rho == pytest.approx(453.6, abs=0.1)
+    assert hi_rho == pytest.approx(5.1842e7, rel=1e-3)
+    lo_margin, hi_margin = result["margin_range_fold"]
+    assert lo_margin == pytest.approx(WORST_CORNER_MARGIN_FOLD, abs=0.01)
+    assert lo_margin > 100.0
+    assert hi_margin > 1e6
+    assert result["every_corner_is_safe"] is True
+    residence = result["the_slowest_critical_rate_is_a_three_minute_residence"]
+    assert "3.17 minutes" in residence
+    assert "under a mobilising drug" in residence
+    assert "not a claim about where rho sits" in result["the_margin_is_a_scale_not_a_value"]
+
+    table = margin_table()
+    assert len(table) == 8
+    assert all(c.k_sys_per_day > 0.090 for c in table)
+    assert all(c.margin_over_fastest_owned > 1.0 for c in table)
+
+
+def test_report_211_a_corner_at_the_bar_is_structurally_refused_in_the_table() -> None:
+    """A rho* = 0 corner belongs to its own function, not to the margin table."""
+    from canine_onc.escape.l6_bidirectional_seeding import (
+        BackSeedingCorner,
+        the_bar_matching_corner_already_failed,
+    )
+
+    with pytest.raises(ValueError, match="at or below the growth bar"):
+        BackSeedingCorner(
+            k_sys_per_day=0.090,
+            k_cns_per_day=0.594,
+            sigma_per_day=1e-4,
+            critical_rho_per_day=0.0,
+            margin_over_fastest_owned=0.0,
+        )
+
+    result = the_bar_matching_corner_already_failed()
+    assert result["critical_rho_is_zero_there"] is True
+    # But the triangular model already said no decline there, so nothing was hidden.
+    assert result["but_the_triangular_model_already_returns_zero_decline"] is True
+    assert result["so_the_relaxation_adds_nothing_there"] is True
+    assert "only hide a failure where the model otherwise succeeds" in result["why"]
+    assert "report 113's finding, not this report's" in result["and_it_is_the_declared_bottom_of_the_sweep"]
+
+
+def test_report_211_the_sweep_verdict_is_not_a_closure_and_says_so() -> None:
+    """ROBUSTLY_CLOSED here means the assumption survives, not that the compartment closes."""
+    from canine_onc.escape.l6_bidirectional_seeding import (
+        THE_ASSUMPTION_NOBODY_DECLARED,
+        bidirectional_seeding_claim,
+        sweep_back_seeding_rate,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_back_seeding_rate()
+    assert result.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert result.closed_fraction == 1.0
+    assert len(result.contingent_on) == 4
+    joined = " ".join(result.contingent_on)
+    assert "NOT that the sanctuary compartment closes" in joined
+    assert "never transferred into rho" in joined
+    assert "unmeasured in any species" in joined
+
+    assert "wearing the clothes of a matrix shape" in THE_ASSUMPTION_NOBODY_DECLARED
+    claim = bidirectional_seeding_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert "report-211" in claim.tags and "negative-result" in claim.tags
+    assert "NOT that the sanctuary compartment closes" in claim.provenance.note
+    assert "bounds the CRITICAL rate, which is a different quantity" in claim.provenance.note
+
+
+def test_report_211_does_not_move_l6_or_disturb_any_closure() -> None:
+    """A negative result on a structural assumption removes a doubt and closes nothing."""
+    from canine_onc.escape.l6_bidirectional_seeding import (
+        decide_bidirectional_seeding,
+        what_the_bidirectional_check_does_not_establish,
+    )
+
+    decision = decide_bidirectional_seeding()
+    assert decision["the_assumption_holds"] is True
+    assert decision["no_closure_is_disturbed"] is True
+    assert decision["l6_status"] == ClosureStatus.PARTIAL.name == "PARTIAL"
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["program_partial"] == ("L6",)
+    assert decision["route_moved"] is False
+    assert set(decision["conjuncts_unmet"]) == {
+        "barrier",
+        "magnitude",
+        "binding_stratum_served",
+    }
+
+    limits = what_the_bidirectional_check_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in limit for limit in limits)
+    assert any("does not measure rho, or bound it" in limit for limit in limits)
+    # It names its own weakness as a class of result.
+    assert any("weaker than a positive result on" in limit for limit in limits)
+    # And names the four-stratum generalisation it did not build.
+    assert any("four-compartment model" in limit for limit in limits)

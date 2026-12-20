@@ -6996,3 +6996,24 @@ records a **refuted** hypothesis — that canine necropsy evidence of intraneura
 transbarrier trafficking route — refuted by PMID 32468322's perineural/circumdural pathomechanism
 and, independently, by `l6_site_resolution`'s own
 `THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART`.
+
+### Report 211 — `l6_bidirectional_seeding`
+
+Declares and tests the **triangularity assumption** that carries `l6_intrathecal_arm`'s central
+structural conclusion: that the sanctuary cannot re-export. No constant, sweep or test in
+`canine_onc` had declared it and no module carried a back-seeding term. Relaxing it gives an exact
+factorisation, `σ·ρ* = (k_cns − g)(k_sys − g)`, checked against `program_simulation.two_by_two_expm`.
+Over every declared corner above the bar `ρ*` runs 453.6 to 5.18e7/day — a **109.07-fold** margin at
+the worst corner over report 121's fastest owned egress rate (4.1589/day), a 3.17-minute residence
+time. At `k_sys = g` the critical rate is zero, but the triangular model already returns zero
+decline there, so the relaxation adds nothing. **The assumption holds; no closure is disturbed.**
+`sweep_back_seeding_rate()` is ROBUSTLY_CLOSED at 1.0, meaning the *assumption* survives — not the
+compartment.
+
+**L6 unchanged: PARTIAL, three unmet conjuncts, `route_moved = False`.**
+
+**Credit.** The two-compartment system, its triangularity, `SEEDING_RATE_SWEEP_PER_DAY`,
+`compartment_kill_bracket` and `A_LARGE_RATE_BUYS_A_FLOOR_NOT_A_DECLINE` are report 113's
+(`l6_intrathecal_arm`); the closed-form 2×2 exponential is `program_simulation`'s; the drugged
+egress scale is report 121's (`l6_mobilisation_arm`); the directional reading of PMID 32468322
+comes from report 210's refutation, read for what it asks rather than what it answers.

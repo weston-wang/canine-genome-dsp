@@ -2875,6 +2875,19 @@
         ],
         "effect_on_the_verdict": "None. L6 stays PARTIAL with barrier, magnitude and binding_stratum_served all unmet; route_moved is False; the programme verdict stays NOT DURABLE.",
         "left_unowned": "regional_averaging_audit stays name-based and is not widened; ARM_TABLE's cns_access is not resolved per stratum, which would change every arm-pricing predicate in the package; the endoneurial engagement fraction remains unmeasured and report 209's leptomeningeal detachment rate is refused as a substitute for it."
+      },
+      {
+        "id": "CP-185",
+        "capability": "l6_intrathecal_arm's central structural conclusion rests on an undeclared triangularity assumption -- that the sanctuary cannot re-export. Relaxed, the critical back-seeding rate factorises exactly as sigma*rho* = (k_cns - g)(k_sys - g); over every declared corner above the bar rho* runs 453.6 to 5.18e7/day, a 109.07-fold margin at the worst corner over the fastest egress rate the package owns. The assumption holds and no closure is disturbed. At k_sys = g the critical rate is zero, but the triangular model already returns zero decline there.",
+        "claim_level": "computationally_predicted",
+        "module": "canine_onc.escape.l6_bidirectional_seeding",
+        "report": "reports/211_the_two_compartment_model_is_triangular_and_nobody_declared_it.md",
+        "grounds": "l6_intrathecal_arm's two-compartment system, SEEDING_RATE_SWEEP_PER_DAY and compartment_kill_bracket (report 113); BACKBONE_KILL_SWEEP; program_simulation.two_by_two_expm, against which the factorisation is checked (30-day spectral radius 1.0 at all eight probes); l6_mobilisation_arm's drugged half-lives (report 121) used as an egress SCALE and never transferred into rho; PMID 32468322 via report 210, for the direction of the question only -- it describes contiguous perineural tissue extension in humans, not cellular egress into blood, and licenses no value. Derived arithmetic only; rho is unmeasured in every species and this report bounds the critical rate, a different quantity.",
+        "agrees_with": [
+          "reports/210_one_access_number_per_arm_for_a_compartment_resolved_into_four_strata.md"
+        ],
+        "effect_on_the_verdict": "None. The check could have unseated closures -- every closed route is priced on a systemic decline rate -- and does not. L6 stays PARTIAL with barrier, magnitude and binding_stratum_served all unmet; route_moved is False; the programme verdict stays NOT DURABLE.",
+        "left_unowned": "rho itself, unmeasured in every species. The four-stratum generalisation of the coupling (report 210 resolves L6 into four sub-compartments; this check is of a 2x2 system) is named and not built. The eigenvalue test is asymptotic and says nothing about time to clearance."
       }
     ],
     "proposed": [
