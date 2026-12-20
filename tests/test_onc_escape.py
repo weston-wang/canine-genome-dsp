@@ -14772,6 +14772,11 @@ def test_report_119_finding_counts_are_pinned() -> None:
     the code is left alone and the pin is raised with the reason recorded here. The other two
     counts are unchanged, which is what says no new unowned literal and no new duplicate owner
     were introduced.
+
+    Raised to 8 at report 188: ``l6_mechanoptotic_marking_arm``'s docstring quotes 0.5792, the
+    irreducible requirement it reads live from ``the_irreducible_requirement()``. That is the same
+    blind spot, for the same reason -- a value a function produces, quoted in prose -- and the
+    docstring is left alone rather than reworded to dodge the detector.
     """
     from canine_onc.escape.defect_class_audit import (
         duplicate_ownership,
@@ -14782,7 +14787,7 @@ def test_report_119_finding_counts_are_pinned() -> None:
     assert len(unowned_rate_literals()) == 1
     assert len(duplicate_ownership()) == 13
     prose = prose_only_values()
-    assert len(prose) == 7
+    assert len(prose) == 8
     # Pin which values are involved, so a different value appearing still trips this test.
     assert {round(f.value, 4) for f in prose} == {0.4598, 0.717, 0.333, 0.5386, 0.5792}
     moved_it = {(f.module, round(f.value, 4)) for f in prose} - {
@@ -14795,6 +14800,7 @@ def test_report_119_finding_counts_are_pinned() -> None:
         ("l6_cycle_conjunction.py", 0.5792),
         ("l6_marking_identifiability.py", 0.5386),
         ("l6_marking_identifiability.py", 0.5792),
+        ("l6_mechanoptotic_marking_arm.py", 0.5792),
     }
 
 
@@ -18989,14 +18995,18 @@ def test_report_144_bound_name_heuristic_strips_unit_suffixes() -> None:
     assert not is_bound_name("lowercase_max_thing")
 
 
-def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> None:
+def test_report_144s_last_unenforced_bound_was_closed_by_report_188() -> None:
+    """Report 188 enforced report 139's cap, so the unenforced count fell from 1 to 0.
+
+    This test pinned the defect at 1 from report 144 to report 187. Fixing the defect made the
+    suite read the fix as a regression -- exactly the mechanism report 187 named, confirmed here
+    from the other side. The pin is lowered rather than removed: the detector's stated invariant
+    is that the unenforced count must not GROW, and 0 honours it strictly.
+    """
     from canine_onc.escape.bound_enforcement_audit import enforcement_census, unenforced_bounds
 
     findings = unenforced_bounds()
-    assert len(findings) == 1
-    assert findings[0].name == "NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2"
-    assert findings[0].module == "l6_sonodynamic_arm.py"
-    assert findings[0].check == "bound_declared_but_never_enforced"
+    assert len(findings) == 0
     census = enforcement_census()
     # 16 at report 144; 17 after report 150's LINEAGE_FACTOR_FLOOR; 18 after report 153's
     # TOLERATED_DOSE_CEILING_MG_PER_KG; 19 after report 155's PENETRATION_COEFFICIENT_CAP; 20 after
@@ -19006,10 +19016,11 @@ def test_report_144_exactly_one_bound_is_unenforced_and_it_is_report_139s() -> N
     # report 155's cap is additionally proved to bind by
     # test_report_155_the_penetration_cap_is_enforced_not_merely_declared, and report 160's floor by
     # test_the_transfer_coefficient_cannot_fall_below_one_on_the_kinetics.
-    # 21 since report 175 declared ORDINARY_ORAL_FREE_PLASMA_CEILING_NM, which IS enforced;
-    # the substantive invariant is the unenforced count above, still exactly report 139's one.
+    # 21 since report 175 declared ORDINARY_ORAL_FREE_PLASMA_CEILING_NM, which IS enforced.
+    # Report 188 enforced report 139's nerve-sheath fluence cap as a refusal condition, taking
+    # the unenforced count to 0. The invariant was "must not grow"; it now holds at zero.
     assert census["numeric_bounds_declared"] == 21
-    assert census["unenforced"] == 1
+    assert census["unenforced"] == 0
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
     assert census["applied_by_construction"] > 0
@@ -19095,8 +19106,10 @@ def test_report_144_report_139s_cap_is_unapplied_not_wrong() -> None:
     )
 
     found = report_139_declared_a_cap_it_never_applied()
-    assert found["n_unenforced"] == 1
-    assert found["finding"] == "NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2"
+    # Report 188 enforced the cap, so there is no finding left to name; the reasoning about WHY
+    # it was unapplied rather than wrong is unchanged and still asserted below.
+    assert found["n_unenforced"] == 0
+    assert found["finding"] is None
     assert found["is_a_wrong_number"] is False
     assert "at-tolerance" in str(found["why_not"])
     assert "cumulative-fluence" in str(found["what_is_actually_missing"])
@@ -19143,9 +19156,10 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     # 153's TOLERATED_DOSE_CEILING_MG_PER_KG; 19/18/1 after report 155's
     # PENETRATION_COEFFICIENT_CAP; 20/19/1 after report 160's KINETIC_TRANSFER_FLOOR. All four are
     # found enforced. The unenforced count is the invariant; the declared count tracks the package.
+    # Report 188 enforced report 139's cap: 21/21/0.
     assert decision["n_numeric_bounds"] == 21
-    assert decision["n_enforced"] == 20
-    assert decision["n_unenforced"] == 1
+    assert decision["n_enforced"] == 21
+    assert decision["n_unenforced"] == 0
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.load_bearing is False
@@ -23041,9 +23055,10 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     result = escape.the_blind_spot_hides_nothing()
     # 242 since report 181 declared CASE_COURSE_SPAN_DAYS and CASE_OFF_THERAPY_DAYS, both
     # genuinely in days and correctly typed TIME_DAYS; 240 was report 178's hours constant,
-    # 239 report 176's FOLD band. The substantive invariant is below -- constant resolution
-    # must surface no finding the base scan missed.
-    assert result["constants_with_an_inferable_kind"] == 242
+    # 239 report 176's FOLD band; 243 since report 188 declared
+    # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed. The substantive
+    # invariant is below -- constant resolution must surface no finding the base scan missed.
+    assert result["constants_with_an_inferable_kind"] == 243
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -24540,3 +24555,82 @@ def test_the_stale_field_propagated_into_a_later_module_and_a_test() -> None:
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.load_bearing is False
     assert "correction" in claim.tags
+
+
+def test_marking_does_not_route_through_a_single_suppressible_node() -> None:
+    """Report 188: report 142's horn-1 premise is false on the mechanism."""
+    premise = escape.the_dilemma_premise_is_false()
+    assert premise["the_premise_holds"] is False
+    assert premise["distinct_nodes_found"] == 3
+    assert len(premise["nodes_independent_of_eif2alpha"]) == 2
+    nodes = escape.marking_nodes()
+    assert len(nodes) == 3
+    assert sum(1 for n in nodes if n.is_node_independent) == 2
+    assert sum(1 for n in nodes if n.escapes_both_horns) == 1
+    # Each node states EITHER retrieved PMIDs OR the platform module that asserts it. All
+    # three now carry verified PMIDs: a first draft cited an invented one for the eIF2alpha
+    # node, whose correct citations l6_marking_independence already held.
+    for node in nodes:
+        assert node.evidence_pmids or node.platform_source.strip()
+        assert all(p.isdigit() for p in node.evidence_pmids)
+    assert all(n.evidence_pmids for n in nodes)
+    assert sum(1 for n in nodes if n.platform_source.strip()) == 1
+    # A node with neither basis is refused, and a non-numeric PMID is refused.
+    with pytest.raises(ValueError):
+        escape.MarkingNode("n", "s", False, False, True, "r", False, (), "sp")
+    with pytest.raises(ValueError):
+        escape.MarkingNode("n", "s", False, False, True, "r", False, ("not-a-pmid",), "sp")
+
+
+def test_the_third_corner_escapes_both_horns_without_crediting_the_brake() -> None:
+    """Report 188: field-delivered, eIF2alpha-independent, and the brake is not credited."""
+    corner = escape.the_third_corner_satisfies_both_reach_tests()
+    assert corner["n_escaping"] == 1
+    assert "Piezo1" in corner["mechanism"]
+    assert "left out of the pricing" in corner["brake_release_is_not_credited"]
+    estimator = escape.the_censored_estimator_belongs_to_one_readout()
+    assert estimator["censoring_point"] == 0.5
+    assert estimator["so_the_undecidability_is_not_a_property_of_the_route"] is True
+    assert len(estimator["nodes_with_an_uncensored_readout"]) == 2
+
+
+def test_mechanoptotic_arm_does_not_close_l6_and_says_so() -> None:
+    """Report 188: the sweep refuses at the binding corner. Reported, not softened."""
+    monte = escape.monte_carlo_the_marked_fraction()
+    assert monte["binding_pessimistic"]["closed_fraction"] == 0.0
+    assert monte["binding_pessimistic"]["verdict"] == "ROBUSTLY_OPEN"
+    assert monte["irreducible_pessimistic"]["verdict"] == "ROBUSTLY_OPEN"
+    assert monte["the_pessimistic_corner_is_unreachable_at_any_fraction"] is True
+    assert monte["unanimity_anywhere"] is False
+    decided = escape.decide_mechanoptotic_marking_arm()
+    assert decided["status"] == "OPEN"
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["route_moved"] is False
+    assert decided["programme_verdict"] == "NOT DURABLE"
+    assert decided["canine_evidence_for_this_arm"] == 0
+    assert decided["fluence_feasibility"] == "UNDETERMINED"
+    assert len(escape.what_the_mechanoptotic_arm_does_not_establish()) == 10
+
+
+def test_mechanoptotic_arm_enforces_the_nerve_sheath_fluence_bound() -> None:
+    """Report 188: the package's one unenforced numeric bound now refuses."""
+    enforced = escape.the_fluence_bound_is_enforced()
+    assert enforced["previously_unenforced"] is True
+    assert enforced["refuses_above_ceiling"] is True
+    assert enforced["admits_at_ceiling"] is True
+    assert enforced["a_fluence_is_assigned_to_this_arm"] is False
+    assert enforced["ceiling_mj_cm2"] == escape.NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2
+    frac = escape.effective_marked_fraction(0.8, duty_cycle=0.5, engagement=0.5)
+    assert math.isclose(frac, 0.2)
+    for bad in ({"scrambled_fraction": 0.0}, {"duty_cycle": 1.5}, {"engagement": -0.1}):
+        kwargs = {"scrambled_fraction": 0.5, "duty_cycle": 0.5, "engagement": 0.5} | bad
+        with pytest.raises(ValueError):
+            escape.effective_marked_fraction(
+                kwargs["scrambled_fraction"],
+                duty_cycle=kwargs["duty_cycle"],
+                engagement=kwargs["engagement"],
+            )
+    claim = escape.mechanoptotic_marking_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert claim.load_bearing is True

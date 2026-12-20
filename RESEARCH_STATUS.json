@@ -2201,6 +2201,20 @@
         "route_moved": false,
         "status_unchanged": "L6 PARTIAL; programme NOT DURABLE",
         "limitations": "Subjects matched by name, so a module superseding a claim without shared vocabulary is invisible; reads text, not behaviour, so refutation is not distinguished from discussion; coverage bounded by a named six-subject list. Nothing rewritten: the stale field, the module that copied it and the test that pins it are left in place."
+      },
+      {
+        "id": "CP-162",
+        "claim": "Report 142's premise that every ICD modality routes through a single suppressible node (eIF2alpha) is false on the mechanism: three mechanistically distinct routes to a surface eat-me signal exist, two independent of eIF2alpha and demonstrated with caspase 3/7 unactivated. One of those -- Ca2+-activated TMEM16F scrambling, reachable by a field via mechanosensitive Piezo1 -- escapes both horns of report 142's dilemma, so usable_mechanisms = () is withdrawn as a mechanistic claim. The arm nonetheless does NOT close L6: swept across the whole physical range of the achievable scrambled fraction it is ROBUSTLY_OPEN at the pessimistic corner of duty cycle and engagement, where the requirement is unreachable at any fraction, and PARAMETER_SENSITIVE at the favourable corner. Also corrects report 187's stale claim that the platform has no target-marking term.",
+        "module": "canine_onc.escape.l6_mechanoptotic_marking_arm",
+        "report": "reports/188_the_marking_dilemma_rested_on_a_false_premise.md",
+        "evidence": "PMID 21107324 (Nature 2010, TMEM16F essential for Ca2+-dependent PtdSer exposure, mouse B-cell line, exposure reversible), PMID 26417084 (PNAS 2015, PtdSer exposure without compromising membrane integrity), PMID 31995754 (Cell Rep 2020, scrambling with preserved integrity and increased viability), PMID 34589605 (Bioeng Transl Med 2021, low-frequency ultrasound -> Piezo1 -> Ca2+ -> calpain mechanoptosis, tumour-selective microtubule disruption, nanomolar depolymeriser synergy), PMID 12351399 (Blood 2002, CD47-engagement caspase-independent death with phagocytosis absent caspase 3/7/8/9), PMID 35477179 (Hematol Oncol 2022, PS as an eat-me signal with synergistic anti-CD47 phagocytosis in B-cell lymphoma). Sweeps: 2002 samples per corner, binding 0.8611 and irreducible 0.5792.",
+        "corrects": [
+          "CP-161"
+        ],
+        "route_moved": false,
+        "status_unchanged": "L6 PARTIAL; programme NOT DURABLE",
+        "limitations": "Does not close L6. No canine measurement of an ultrasound-induced marked fraction exists in any compartment, so the fraction is swept, not assigned; the pessimistic corner is unreachable at any fraction and binds under report 120's rule. Fluence feasibility UNDETERMINED -- no figure exists for a mechanical, non-sensitised modality and none is invented. Surface PS is reversible, so the duty cycle is a real unmeasured discount. The SIRPalpha brake release is not credited (no vehicle, no rate). All evidence is human or murine; canine orthology of the TMEM16F route is not demonstrated. Bound enforcement improved 1 unenforced -> 0; defect census re-pinned 21 -> 22 findings, prose-only 7 -> 8, from this module's own docstring. A first draft of this module cited an INVENTED PMID (39116422, actually an unrelated hepatocellular-carcinoma paper) for the eIF2alpha node; it was caught by checking a citation that had not been retrieved, and MarkingNode now separates retrieved evidence_pmids from platform_source and validates PMIDs as numeric. The correct citations (PMID 25749194, 32938586) were already carried by l6_marking_independence, so this was a reuse failure as much as a fabrication; the node now cites them. Their evidence is for CALRETICULIN exposure, not phosphatidylserine, so the inference that PS routes escape the node rests on the absence of such a requirement rather than on a direct test under eIF2alpha blockade. Recorded because nothing in the suite would have caught the fabrication.",
+        "process_failure_recorded": "fabricated citation introduced and removed within report 188"
       }
     ],
     "proposed": [

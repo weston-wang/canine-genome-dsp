@@ -6056,3 +6056,35 @@ necropsy, no abnormality on imaging in life). L6 remains PARTIAL; programme NOT 
 
 **Inventory note:** `l6_neuroanatomical_taxonomy` carries Siso et al., *Vet Pathol*
 54(1):53–60, 2017 (PMID 27511313). Nothing is rewritten here.
+
+## Report 188 — the marking dilemma rested on a false premise
+
+**Module:** `canine_onc.escape.l6_mechanoptotic_marking_arm` (12 exports, 4 tests).
+**Route moved:** no. **Corrects:** report 142's mechanistic premise, and report 187's stale
+claim that no marking term exists.
+
+Report 142 refused the L6 marking stack (`usable_mechanisms = ()`) because every ICD
+modality was said to route through one suppressible node, eIF2alpha. Three mechanistically
+distinct routes to a surface eat-me signal exist:
+
+| Node | Signal | eIF2alpha | Caspases | Reach | Evidence |
+|---|---|---|---|---|---|
+| ER stress / ICD | ecto-calreticulin | yes | no | field | horn 1's node |
+| Ca2+/TMEM16F scrambling | surface PS | **no** | **no** | **field** | PMID 21107324, 26417084, 31995754, 34589605 |
+| CD47-engagement (Cdc42/WASP) | surface PS | **no** | **no** | delivered | PMID 12351399 |
+
+The second escapes **both horns**: field-delivered (horn 1's own reach test) and
+node-independent, needing nothing across the blood-nerve barrier. Low-frequency ultrasound
+drives Ca2+ entry via Piezo1 and is tumour-selective for microtubule disruption
+(PMID 34589605). Its readout, Annexin V flow cytometry, is **uncensored**, unlike the
+ecto-calreticulin median that made 0.5792 undecidable.
+
+**It does not close L6.** The achievable scrambled fraction is swept across its whole
+physical range: ROBUSTLY_OPEN at the pessimistic corner for both the binding requirement
+(0.8611) and the irreducible one (0.5792) -- unreachable at any fraction -- and
+PARAMETER_SENSITIVE at the favourable corner (0.034 / 0.1224). No unanimity anywhere. The
+SIRPalpha brake release is not credited; fluence feasibility is UNDETERMINED.
+
+**Defect fixed:** `NERVE_SHEATH_MAX_TOLERATED_FLUENCE_MJ_CM2` is now enforced as a refusal
+condition -- bound enforcement unenforced **1 -> 0**. **Defect recorded:** census
+21 -> 22, prose-only 7 -> 8, this module's own docstring value.

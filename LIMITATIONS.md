@@ -5032,3 +5032,40 @@ Corrects report 166's placeholder. Limits:
   list — so a finding is a candidate, not a defect.
 - **Nothing is rewritten.** The stale field, the module that copied it and the test that
   pins it are left in place and recorded, as report 161 left report 135's retired ceiling.
+
+## Report 188 — the marking dilemma's premise, and what still blocks L6
+
+- Report 142's horn-1 premise -- "a single suppressible node shared by every ICD modality"
+  -- is **false on the mechanism**. Three distinct routes to a surface eat-me signal are
+  named with evidence; two are independent of eIF2alpha and demonstrated with caspase 3/7
+  unactivated. `usable_mechanisms = ()` is withdrawn as a mechanistic claim.
+- Report 187's statement that the platform "has no term for such an agent" was **itself
+  stale**: `l6_target_marking_term` exists and reports 134-142 priced the operator.
+- A third corner exists -- field-delivered Ca2+/TMEM16F marking -- which escapes both
+  horns. **It does not close L6.** Swept across the whole physical range of the achievable
+  scrambled fraction, closure is ROBUSTLY_OPEN at the pessimistic corner of duty cycle and
+  engagement (unreachable at any fraction) and PARAMETER_SENSITIVE at the favourable one.
+  No unanimity anywhere. Report 120's least-accessible rule makes the pessimistic corner
+  binding.
+- Dose feasibility is **UNDETERMINED**: no fluence is assigned, because the platform holds
+  no figure for a mechanical, non-sensitised modality.
+- Surface phosphatidylserine is **reversible**, so the duty cycle is a real unmeasured
+  discount. The SIRPalpha brake release is **not credited** (no vehicle, no rate).
+- Every element is transferred from human or murine material; canine orthology of the
+  TMEM16F route is not demonstrated here.
+- Census re-pinned 21 -> 22 findings, prose-only 7 -> 8: this module's docstring quotes
+  0.5792, the same prose-only class two existing modules carry. Recorded, not reworded.
+- Bound enforcement **1 unenforced -> 0**: the nerve-sheath fluence ceiling now refuses.
+- **A fabricated citation was introduced and removed in this same report.** The first draft
+  of `l6_mechanoptotic_marking_arm` cited PMID 39116422 for the eIF2alpha node; that PMID is
+  an unrelated hepatocellular-carcinoma paper and the identifier was invented. `MarkingNode`
+  now separates `evidence_pmids` (retrieved) from `platform_source` (where each node's
+  evidence came from), requires one of the two, and validates PMIDs as numeric. The correct
+  citations -- PMID 25749194 and 32938586 -- were **already carried by
+  `l6_marking_independence`**, so this was a reuse failure as much as a fabrication: the
+  third such instance in this session. Recorded here because a breach of invariant 1 is a
+  first-class negative result, and because nothing in the test suite would have caught it.
+- The eIF2alpha node's evidence establishes a requirement for **calreticulin** exposure, not
+  for surface phosphatidylserine. The inference that PS routes escape the node rests on the
+  absence of such a requirement in those sources, which is weaker than a demonstration that
+  PS exposure proceeds under eIF2alpha blockade. No source retrieved tests that directly.
