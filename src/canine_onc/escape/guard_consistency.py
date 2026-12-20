@@ -20,8 +20,8 @@ rather than inherit a stale claim.
 
 The finding
 -----------
-**Five of the ten routes apply the guard in executable code: L4, L5, L7, L8 and L10.** The other
-seven test against the bare bar. The conjunction is therefore graded against two
+**Six of the ten routes apply the guard in executable code: L4, L5, L6, L7, L8 and L10.** The
+other four test against the bare bar. The conjunction is therefore graded against two
 different bars depending on the route, with no stated reason for the split.
 
 Direction of the inconsistency: a route tested bare is held to a *weaker* standard than
@@ -86,7 +86,7 @@ GUARD_TOKENS: tuple[str, ...] = ("MARGIN_GUARD", "_clears_with_margin")
 #: updated and report 071's finding retired -- it must not go stale silently.
 #: Report 102 added L4. It is the FIRST closed cell decided against the guarded bar rather
 #: than the bare one, which partly answers report 070's criticism below instead of repeating it.
-ROUTES_EXPECTED_TO_APPLY_THE_GUARD: tuple[str, ...] = ("L4", "L5", "L7", "L8", "L10")
+ROUTES_EXPECTED_TO_APPLY_THE_GUARD: tuple[str, ...] = ("L4", "L5", "L6", "L7", "L8", "L10")
 
 #: Routes whose guard is applied by a helper rather than on a line of their own decision
 #: function. L4 is the only one, and it was the route whose classification flipped between
@@ -373,7 +373,7 @@ def what_the_guard_costs() -> dict:
 
 
 def the_correction_to_report_070() -> dict:
-    """Report 070 said L6 applies the guard. It does not. Recorded, not buried."""
+    """Report 070 said L6 applies the guard. It did not, until report 202 made it true."""
     uses = {u.route: u for u in route_guard_use()}
     l6 = uses["L6"]
     return {
@@ -381,11 +381,20 @@ def the_correction_to_report_070() -> dict:
             "report 070: 'L6, L8 and L10 all test against bar*(1+MARGIN_GUARD) or "
             "discount the bar by it'"
         ),
-        "what_is_true": (
-            "only L8 and L10 do. _decide_l6's closure test is "
+        "what_was_true_when_report_070_was_written": (
+            "only L8 and L10 did. _decide_l6's closure test was "
             "min_penetration(k, _bar()) <= phi_delivered; _bar() carries no guard and "
-            "min_penetration returns bar/systemic, so L6 tests against the bare bar."
+            "min_penetration returns bar/systemic, so L6 tested against the bare bar."
         ),
+        "what_is_true_now": (
+            "report 202 performed the act report 197 recommended and brought L6 into the guard "
+            "set. _decide_l6 computes LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD) in its own code "
+            "and passes it to the deciding sweep, which this module detects from the predicate. "
+            "Report 070's claim about L6 is therefore TRUE AS OF REPORT 202 and was false when "
+            "made -- a claim made right by a later act is still a claim that was wrong, and the "
+            "correction stands as the record of how it was wrong."
+        ),
+        "made_true_by_report": 202,
         "l6_applies_guard": l6.applies_guard,
         "l6_prose_mentions": l6.prose_mentions,
         "how_the_error_was_made": (

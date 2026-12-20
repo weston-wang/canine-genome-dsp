@@ -2753,6 +2753,22 @@
         "what_remains": "0.0203/day of additional compartment kill from a named arm with a canine rate, which report 126's corollary forbids a delivery arm from supplying",
         "inventoried_not_corrected": "16 converse-citation sites across 8 modules, left as written; the frames_a_requirement classifier flagged all 16 and discriminates nothing, recorded as a failed detector",
         "claim_level": "computationally_predicted"
+      },
+      {
+        "id": "CP-176",
+        "report": "reports/202_the_guard_the_route_was_refused_by_but_not_judged_against.md",
+        "module": "canine_onc.escape.l6_margin_guard_application",
+        "capability": "L6 is brought into the margin-guard set that L4, L5, L7, L8 and L10 were already in. _decide_l6 computes LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD) in its own code and passes it to the deciding sweep, which gained a bar parameter. The guard set read from the predicates is now ('L4','L5','L6','L7','L8','L10') and the bare-bar set is ('L1','L2','L3','L9').",
+        "grounds": [
+          "the package declares two margin standards -- sweep unanimity and MARGIN_GUARD = 0.10 -- and report 197 refused L6's effector arm at 1.0110x, which is neither: no constant holds 1.1%, no predicate tests it, no audit pins it",
+          "report 200 met L6's barrier conjunct against the BARE bar while recording inside the conjunct that the guarded requirement of 0.660 is failed at 0.9295x, so one route was choosing its bar per sub-requirement",
+          "report 197 recommended the act and deferred it on the ground that it moves five other routes' arithmetic; recomputing all ten route decisions shows it does not"
+        ],
+        "effect_on_the_verdict": "none on the headline, and L6 moves AWAY from closure. The deciding sweep falls from ROBUSTLY_CLOSED (closed fraction 1.0000) to PARAMETER_SENSITIVE (0.8447), report 200's barrier conjunct is withdrawn at 0.9295x, and L6 carries two unmet conjuncts where it carried one. The programme remains NOT DURABLE with partial = ('L6',).",
+        "second_finding": "L6's magnitude conjunct demanded 'a named arm carrying a canine rate' while the CD47 arm closing L4, L5, L7, L8 and L10 is Grade.TRANSFERRED (PMID 27856424: canine target, canine macrophages in vitro, murine host in vivo). The conjunct is restated as 'graded at or above TRANSFERRED' and remains unmet on magnitude at 0.9002x. Same shape as report 201's finding: a route-level requirement stricter than invariant 7.",
+        "what_remains": "0.0293/day of additional compartment kill, up from 0.0203/day, from an arm graded at or above TRANSFERRED; and a barrier bracket whose pessimistic end reaches 0.660",
+        "not_settled_here": "whether L1, L2, L3 and L9 should also apply the guard, and the value of MARGIN_GUARD itself, which is assumed at 10% and not derived",
+        "claim_level": "computationally_predicted"
       }
     ],
     "proposed": [

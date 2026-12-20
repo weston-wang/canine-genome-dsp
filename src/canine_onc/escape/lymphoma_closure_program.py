@@ -1178,7 +1178,14 @@ def _decide_l6() -> RouteDecision:
     # own, so the one-sweep-per-route invariant the audit pins is preserved.
     _itc_slow, _itc_fast = compartment_kill_bracket()
     _itc_k_star = the_seeding_rate_barely_matters()["span"]
-    res = sweep_measured_penetration()
+    # Report 202 brings L6 into the margin-guard set. ``guard_consistency_audit`` reads the
+    # PREDICATE and not the prose, so the bar is chosen here, in the route's own code, and
+    # passed to the sweep. Before this report L6 was judged against the bare growth bar while
+    # L4, L5, L7, L8 and L10 were judged against bar*(1+MARGIN_GUARD), and report 197's own
+    # recommendation -- 'apply the guard to L6' -- had stood unperformed for five reports
+    # while the barrier conjunct was nonetheless refused for a margin the guard would reject.
+    _l6_guarded_bar = LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)
+    res = sweep_measured_penetration(bar=_l6_guarded_bar)
     # Report 199 wires the conjunction report 179 found unenforced. The barrier sweep below
     # tests conjunct 1 only; conjuncts 2 and 3 are the rest of this cell's OWN stated
     # requirement and were carried as prose that nothing evaluated. Declaring them here means
@@ -1192,33 +1199,51 @@ def _decide_l6() -> RouteDecision:
                 "the nitrosourea's compartment penetration must reach the fraction its OWN "
                 "systemic rate requires against the growth bar"
             ),
-            met=True,
+            met=False,
             evidence=(
-                "MET in report 200, on two corrections wired together. Report 178's estimator "
-                "correction -- a set of one-sided lower bounds intersects at its largest member, "
-                "66 min and not 12 -- gives a bracket of 0.6134-0.9896, and report 180's arm match "
-                "sets the requirement at 0.600 (the nitrosourea's own 0.150/day, not verdinexor's "
-                "0.270/day). The sweep is ROBUSTLY_CLOSED across the whole bracket. CAVEAT, stated "
-                "in the conjunct because it decides it: the pessimistic-end margin is 1.0224x, and "
-                "against the margin-guarded bar the requirement is 0.660 and the pessimistic end "
-                "FAILS at 0.9295x. This conjunct is met on L6's own convention, which does not "
-                "apply the guard that L4, L5, L7, L8 and L10 apply"
+                "WITHDRAWN in report 202. Report 200 met this conjunct on two corrections wired "
+                "together -- report 178's estimator (a set of one-sided lower bounds intersects "
+                "at its largest member, 66 min and not 12) giving a bracket of 0.6134-0.9896, and "
+                "report 180's arm match setting the requirement at 0.600 from the nitrosourea's "
+                "own 0.150/day rather than verdinexor's 0.270/day -- and recorded in this very "
+                "conjunct that the pessimistic end FAILS the margin-guarded requirement of 0.660 "
+                "at 0.9295x. Report 202 applied the guard that L4, L5, L7, L8 and L10 already "
+                "applied, so the caveat is now the decision: the sweep is PARAMETER_SENSITIVE at "
+                "a closed fraction of 0.8447 and the pessimistic end does not clear"
+            ),
+            what_would_meet_it=(
+                "compartment penetration whose PESSIMISTIC end reaches 0.660 -- the guarded "
+                "requirement at the nitrosourea's own systemic rate. The corrected bracket's "
+                "pessimistic end is 0.6134, short by 0.0466 absolute and 7.05% relative. The "
+                "bracket's width is now the brain equilibration time alone, so narrowing it from "
+                "below is the one remaining lever: a tighter equilibration bound, or a systemic "
+                "rate above 0.150/day for an agent whose penetration is this bracket's"
             ),
         ),
         ClosureConjunct(
             name="magnitude",
             statement=(
-                f"{cohort_median.deficit_per_day:.4f}/day of ADDITIONAL compartment kill "
-                f"({cohort_median.guarded_deficit_per_day:.4f}/day under the margin guard), "
-                f"supplied by a named arm carrying a canine rate"
+                f"{cohort_median.guarded_deficit_per_day:.4f}/day of ADDITIONAL compartment kill "
+                f"-- the MARGIN-GUARDED requirement, operative since report 202 brought L6 into "
+                f"the guard set; {cohort_median.deficit_per_day:.4f}/day against the bare growth "
+                f"bar -- supplied by a named arm whose rate is graded at or above TRANSFERRED"
             ),
             met=False,
             what_would_meet_it=(
-                "a named arm with a canine rate in this compartment. The intrathecal arm "
-                "exceeds the bar and cannot close it (report 107: the two-compartment system "
+                "a named arm reaching the guarded deficit in this compartment. The intrathecal "
+                "arm exceeds the bar and cannot close it (report 107: the two-compartment system "
                 "is triangular while seeding is nonzero), a delivery arm cannot close it at "
-                "any magnitude (report 126's corollary), and the resident-effector arm's best "
-                "corner stands at 1.0110x unguarded and 0.9002x guarded (reports 197, 198)"
+                "any magnitude (report 126's corollary), and the resident-effector arm's worst "
+                "E:T corner on the recruitment-competent genotype stands at 1.0110x unguarded and "
+                "0.9002x guarded (reports 197, 198). Report 202 is what makes that refusal a "
+                "DECLARED one: before it, the arm cleared this route's own bar across the whole "
+                "measured E:T bracket and was refused for a margin -- 1.1% -- that was neither "
+                "MARGIN_GUARD nor any other bound stated anywhere in the repository. The grade "
+                "bar is stated as TRANSFERRED rather than canine-measured because the arm that "
+                "closed L4, L5, L7, L8 and L10 is itself Grade.TRANSFERRED (PMID 27856424: "
+                "canine target and canine macrophages in vitro, murine host in vivo), so "
+                "demanding a canine-measured rate here would hold L6 to a standard five of the "
+                "nine closed routes do not meet"
             ),
         ),
     )

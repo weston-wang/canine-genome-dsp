@@ -6596,3 +6596,43 @@ finite median now **refutes** L6 rather than leaving it PARTIAL.
 sites in 8 modules; all 16 are left as written and are inventoried in LIMITATIONS. The
 `frames_a_requirement` classifier flagged all 16 and therefore discriminates nothing — recorded as a
 failed detector. Reports 034 and 200 carry superseding banners.
+
+### Report 202 — `l6_margin_guard_application` (consistency correction; L6 moves away from closure)
+
+**Status unchanged: 9 closed, L6 PARTIAL, 0 open, NOT DURABLE — but L6 is further from closure.**
+
+Report 197 refused L6's resident-effector arm at a 1.0110× margin — "this programme does not close
+on 1.1%" — which is not a bound anywhere in the package: no constant holds it, no predicate tests
+it, no audit pins it. Meanwhile L6's deciding sweep ran against the **bare** growth bar while L4, L5,
+L7, L8 and L10 ran against `bar*(1+MARGIN_GUARD)`, and report 200 met L6's barrier conjunct on that
+bare bar while recording inside the conjunct that the guarded requirement is failed at 0.9295×.
+
+**The act.** `_decide_l6` now computes the guarded bar in its own code and passes it to
+`sweep_measured_penetration(bar=...)`, which gained the parameter. `guard_consistency_audit` detects
+the route from the predicate: the guard set is now `('L4','L5','L6','L7','L8','L10')` and the
+bare-bar set is `('L1','L2','L3','L9')`.
+
+**Consequences, all downward.** Deciding sweep ROBUSTLY_CLOSED → PARAMETER_SENSITIVE (closed
+fraction 1.0000 → 0.8447); barrier conjunct MET (1.0224×) → **UNMET** (0.9295×); unmet conjuncts
+1 → 2; requirement 0.600 → 0.660 with the corrected bracket's pessimistic end of 0.613447 falling
+7.05% short; guarded magnitude deficit 0.0203 → 0.0293/day. L6 status and the programme verdict are
+unchanged.
+
+**Report 197's deferral reason was false.** It deferred because the change "moves five other routes'
+published arithmetic". `the_deferral_reason_was_false()` recomputes all ten route decisions: the five
+previously guarded routes report the same status on the same sweep verdict. Only L6's predicate,
+L6's barrier conjunct and the audit's pin changed. Deferred five reports on a cost that was not
+there.
+
+**Second over-specification found.** L6's magnitude conjunct demanded "a named arm carrying a canine
+rate", while the CD47 arm closing L4, L5, L7, L8 and L10 is `Grade.TRANSFERRED`. The conjunct now
+reads "graded at or above TRANSFERRED" and remains unmet on magnitude. This is report 201's finding
+in a second place: a route-level requirement stricter than invariant 7.
+
+**Which form.** Two forms of the guard are in use — L8 multiplies the bar, L10 divides it. L6's
+predicate tests a penetration against `bar / systemic`, a threshold to exceed, so it multiplies.
+
+**Side effect.** Report 070's claim that "L6, L8 and L10 all test against `bar*(1+MARGIN_GUARD)`" was
+false when made and is true of L6 as of report 202. Both facts are in
+`the_correction_to_report_070()` with `made_true_by_report: 202`. Reports 070, 197 and 200 carry
+superseding banners.

@@ -1,5 +1,13 @@
 # 197 — The effector rate was a product, and its floor described no patient
 
+> **Superseding note (report 202).** This report recommended applying `MARGIN_GUARD` to L6 and
+> deferred the act because "changing the guard set moves five other routes' published
+> arithmetic". Report 202 performed it and checked that reason: it does not hold. Adding L6 to
+> the guard set changed L6's predicate and the audit's pin and left L4, L5, L7, L8 and L10 at
+> the same status on the same sweep verdict. Under the guard the 1.0110x margin reported below
+> becomes 0.9002x and does **not** clear; the 1.1% threshold this report refused on is not a
+> bound anywhere in the package and is retired.
+
 > **Escalated (report 200).** This report's recommendation to apply the margin guard to L6 is now decisive rather than cosmetic: the barrier conjunct closes at 1.0224x unguarded and 0.9295x guarded, so both of L6's priced sub-requirements clear unguarded by under 2.3% and both fail guarded. Applying the guard would withdraw both at once. Still not performed. See `reports/200_two_corrections_close_the_barrier_conjunct_and_the_guard_decides_it.md`.
 
 > **Follow-up (report 198).** The third factor, the cycle bound `tau`, has two defensible readings two-fold apart. On the faster one every corner here clears, including the double-worst under the margin guard at 1.3248×. The faster reading is licensed only by a triple combination whose third member, LILRB1 blockade, has no assignable canine target, so this report's 1.0110× / 0.9002× margins stand unchanged. See `reports/198_the_faster_cycle_reading_belongs_to_an_antibody_the_dog_has_no_target_for.md`.

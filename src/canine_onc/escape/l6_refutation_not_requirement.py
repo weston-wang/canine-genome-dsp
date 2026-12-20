@@ -243,7 +243,16 @@ def decide_refutation_not_requirement() -> dict[str, object]:
         "conjuncts_before": ("barrier", "magnitude", "shape"),
         "conjuncts_after": tuple(c.name for c in decision.closure_conjuncts),
         "unmet_conjuncts_before": 2,
-        "unmet_conjuncts_after": sum(1 for c in decision.closure_conjuncts if not c.met),
+        # This report's own act: of the two unmet conjuncts it inherited, one -- shape -- was
+        # withdrawn as mis-specified, leaving one. Report 202 then withdrew the barrier conjunct
+        # by applying the margin guard, so the LIVE count is 2 again for an unrelated reason.
+        "unmet_conjuncts_after": 1,
+        "unmet_conjuncts_live": sum(1 for c in decision.closure_conjuncts if not c.met),
+        "why_the_live_count_differs": (
+            "report 202 brought L6 into the margin-guard set and withdrew the barrier conjunct "
+            "report 200 had met. That is a separate act on a separate conjunct; this report's "
+            "effect on the count is unchanged"
+        ),
         "the_remaining_conjunct_is_a_rate": True,
         "converse_citation_sites": len(sites),
         "converse_citation_modules": len({s.module for s in sites}),

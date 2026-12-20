@@ -78,6 +78,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass
+from functools import partial
 
 from canine_onc.escape.cns_kinetics import penetration_fraction, required_penetration
 from canine_onc.escape.evidence import Claim, Grade, Provenance
@@ -326,6 +327,16 @@ def the_measured_half_life_is_a_one_sided_bound() -> dict:
     }
 
 
+def _phi_closes_at(phi: float, bar: float) -> bool:
+    """The barrier predicate against an EXPLICIT bar, so the caller declares which bar it uses.
+
+    Added in report 202, which applied the margin guard to L6. The guard-consistency audit reads
+    the *predicate*, never the prose, so the bar a route is judged against has to be chosen at
+    the route and passed in rather than baked in here.
+    """
+    return phi >= required_penetration(_nitrosourea_kill_per_day(), bar)
+
+
 def _phi_closes(phi: float) -> bool:
     """CORRECTED in report 200: the nitrosourea's penetration against its OWN systemic rate.
 
@@ -333,25 +344,47 @@ def _phi_closes(phi: float) -> bool:
     -- ``phi`` is the nitrosourea's, ``BACKBONE_KILL_SWEEP[1]`` is verdinexor alone -- and that
     the product is a rate no agent in the programme achieves. The matched comparison is the one
     ``l6_schedule_closure`` already performs. The mismatched predicate is RETIRED.
+
+    This is the BARE-bar form. Report 202 made L6 test against the guarded bar, so the live route
+    no longer uses this function; it is kept because report 199's counterfactual and report 178's
+    estimator comparison both need the unguarded predicate to state what the guard costs.
     """
-    return phi >= required_penetration(_nitrosourea_kill_per_day())
+    return _phi_closes_at(phi, LYMPHOMA_BAR_PER_DAY)
 
 
-def sweep_measured_penetration(*, n: int = 2000, seed: int = 0) -> RobustnessResult:
+def sweep_measured_penetration(
+    *, n: int = 2000, seed: int = 0, bar: float | None = None
+) -> RobustnessResult:
     """L6's barrier side swept over the CORRECTED phi bracket, against the matched arm.
 
     Report 200 wires both corrections into this one sweep: report 178's estimator
     (:func:`corrected_phi_bracket`) and report 180's arm match (:func:`_phi_closes`).
+
+    ``bar`` was added in report 202. Passing one makes the caller state which bar decides the
+    route; the default is the bare growth bar, which is what every consumer other than
+    ``_decide_l6`` still wants. ``_decide_l6`` now passes the margin-guarded bar.
     """
     lo, hi = corrected_phi_bracket()
+    closes = _phi_closes if bar is None else partial(_phi_closes_at, bar=bar)
+    guard_note = (
+        (
+            (
+                f"the MARGIN-GUARDED bar of {bar:.4f}/day, not the bare growth bar: report 202 "
+                f"brought L6 into the guard set that L4, L5, L7, L8 and L10 were already in"
+            ),
+        )
+        if bar is not None
+        else ()
+    )
     return sweep(
         "CNS penetration phi, on the measured half-life bound (per report 068's derivation)",
         lo,
         hi,
-        _phi_closes,
+        closes,
         n=n,
         seed=seed,
-        contingent_on=(
+        contingent_on=guard_note
+        + (
             (
                 "the backbone delivering the top of its swept range, 0.270/day; below the pivot "
                 "no penetration short of 1.00 suffices"

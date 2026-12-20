@@ -1,5 +1,11 @@
 # Report 070 — L5 audited: two burden scales, an exact tie, and a missing guard
 
+> **Superseding note (report 202).** This report's claim that "L6, L8 and L10 all test against
+> bar*(1+MARGIN_GUARD)" was false when made -- `guard_consistency` exists partly as that
+> correction -- and is **true of L6 as of report 202**, which brought the route into the guard
+> set. A claim made right by a later act is still a claim that was wrong; both facts are
+> recorded in `the_correction_to_report_070()`.
+
 **Status:** completed (model audit; the status is right, the reasoning is not)
 **Module:** `canine_onc.escape.l5_burden_scale`
 **Date:** 2026-12-18

@@ -415,9 +415,21 @@ def the_guard_should_apply_to_l6() -> dict[str, object]:
         "the_guard_flips_the_corner": unguarded_margin >= 1.0 > guarded_margin,
         "recommendation": (
             "apply the guard to L6. It is a conservative act and it is the honest one here, because "
-            "a 1.0110x margin is inside the 10% the other five guarded routes discount. It is "
-            "recommended and not performed, because changing the guard set moves five other routes' "
-            "published arithmetic and that belongs in its own report"
+            "a 1.0110x margin is inside the 10% the other five guarded routes discount."
+        ),
+        # PERFORMED in report 202. The deferral reason stated here was checked there and does not
+        # hold: adding L6 to the guard set changed L6's predicate and this audit's pin, and left
+        # L4, L5, L7, L8 and L10 at the same status on the same sweep verdict.
+        "performed_in_report": 202,
+        "the_deferral_reason_this_report_gave": (
+            "changing the guard set moves five other routes' published arithmetic and that "
+            "belongs in its own report"
+        ),
+        "that_reason_held": False,
+        "what_applying_it_cost": (
+            "L6's barrier conjunct, met in report 200 at 1.0224x unguarded, is withdrawn at "
+            "0.9295x guarded, and the deciding sweep falls from ROBUSTLY_CLOSED to "
+            "PARAMETER_SENSITIVE. Nothing outside L6 moved"
         ),
     }
 

@@ -5629,3 +5629,38 @@ for a censored canine survival distribution — on the ground that report 034's 
 - **The other nine routes' requirements are still unexamined.** Report 199 found seven closed routes
   declare no conjunction whatsoever; this report did not adjudicate them, and did not check whether
   any of them carries a mis-specified requirement of the same kind.
+
+## Report 202 — L6 is now guarded, which makes it worse off, and the guard's value is still assumed
+
+`canine_onc.escape.l6_margin_guard_application` performed the act report 197 recommended and
+deferred for five reports: L6 now tests against `LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)`.
+Limits:
+
+- **The route moved away from closure, not toward it.** L6's deciding sweep falls from
+  ROBUSTLY_CLOSED to PARAMETER_SENSITIVE at a closed fraction of 0.8447, report 200's barrier
+  conjunct is **withdrawn** at 0.9295× of the guarded requirement, and the route carries two unmet
+  conjuncts where it carried one. `program_closure_summary()` is unchanged: 9 closed, `('L6',)`
+  partial, **NOT DURABLE**.
+- **`MARGIN_GUARD = 0.10` is assumed, not derived.** Nothing in this report justifies the value,
+  only its uniform application to a route that was being refused at an undeclared 1.1% while being
+  credited against the bare bar. A different guard value moves both of L6's margins.
+- **Four routes still test against the bare bar: L1, L2, L3, L9.** Two close by irrelevance and
+  carry no sweep, one composes two NF-κB suppressors, one closes on a canine-measured depletion rate
+  with large headroom. None was examined here, so the conjunction is still graded against two bars —
+  now 6 routes against one and 4 against the other.
+- **The guarded closed fraction of 0.8447 is a bracket fraction**, not a probability that the route
+  is closed. The log-uniform sweep measures how much of the φ bracket clears, nothing more.
+- **The grade bar relaxation supplies nothing.** L6's magnitude conjunct demanded "a canine rate"
+  where the arm closing L4, L5, L7, L8 and L10 is `Grade.TRANSFERRED` (PMID 27856424: canine target,
+  canine macrophages in vitro, murine host in vivo). The conjunct now reads "graded at or above
+  TRANSFERRED" and is **still unmet**: the resident-effector arm fails on magnitude at 0.9002×, not
+  on grade.
+- **Report 199's gate is no longer load-bearing for L6**, because the sweep it gates no longer
+  closes. It was the only thing holding the programme headline for exactly two reports, 200 and 201.
+  The gate stays wired; `report_199_is_what_makes_this_safe()` now recomputes that counterfactual
+  from the unguarded predicate and reports
+  `the_gate_is_still_the_only_thing_holding_the_headline: False`.
+- **`_phi_closes` is kept as the unguarded form** and is no longer the live route's predicate. It is
+  retained because report 178's estimator comparison and report 199's counterfactual both need it;
+  a reader who finds it must check whether a caller passes `bar` before assuming which bar decided a
+  result. This is a live hazard of the same family as the superseded marking helpers.

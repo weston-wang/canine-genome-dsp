@@ -7346,9 +7346,10 @@ def test_guard_use_matches_the_pinned_route_list() -> None:
     a = guard_consistency_audit()
     assert a["n_routes"] == 10
     assert a["routes_applying_the_guard"] == ROUTES_EXPECTED_TO_APPLY_THE_GUARD
-    assert a["routes_applying_the_guard"] == ("L4", "L5", "L7", "L8", "L10")
+    assert a["routes_applying_the_guard"] == ("L4", "L5", "L6", "L7", "L8", "L10")
     assert a["matches_the_pinned_expectation"] is True
-    assert len(a["routes_testing_against_the_bare_bar"]) == 5  # report 104 moved L5 and L7
+    # Report 104 moved L5 and L7; report 202 moved L6, leaving L1, L2, L3 and L9 bare.
+    assert a["routes_testing_against_the_bare_bar"] == ("L1", "L2", "L3", "L9")
 
 
 def test_guard_audit_excludes_prose_from_code() -> None:
@@ -7445,9 +7446,15 @@ def test_report_070s_l6_claim_is_corrected_in_place() -> None:
     from canine_onc.escape.l5_burden_scale import l5_omits_the_margin_guard
 
     c = the_correction_to_report_070()
-    assert c["l6_applies_guard"] is False
-    assert c["l6_prose_mentions"] == 0
-    assert "only L8 and L10 do" in c["what_is_true"]
+    # Report 202 performed report 197's recommendation, so report 070's claim about L6 is
+    # true now and was false when it was made. Both facts are recorded.
+    assert c["l6_applies_guard"] is True
+    assert c["made_true_by_report"] == 202
+    assert "was false when" in c["what_is_true_now"]
+    # Report 202: the magnitude conjunct now names MARGIN_GUARD in prose as well as applying
+    # it in the predicate, which is the distinction this audit exists to keep separate.
+    assert c["l6_prose_mentions"] == 1
+    assert "only L8 and L10 did" in c["what_was_true_when_report_070_was_written"]
     assert "reading the requirement text" in c["how_the_error_was_made"]
     # And the module that made the claim now reports the corrected list.
     assert l5_omits_the_margin_guard()["routes_that_apply_it"] == ("L4", "L5", "L7", "L8", "L10")
@@ -11862,7 +11869,7 @@ def test_report_070s_margin_guard_correction_is_paid_on_l5() -> None:
         l5_guarded_requirement_per_day,
     )
 
-    assert ROUTES_EXPECTED_TO_APPLY_THE_GUARD == ("L4", "L5", "L7", "L8", "L10")
+    assert ROUTES_EXPECTED_TO_APPLY_THE_GUARD == ("L4", "L5", "L6", "L7", "L8", "L10")
     a = guard_consistency_audit()
     assert a["matches_the_pinned_expectation"] is True
     assert set(a["closed_routes_decided_with_the_guard"]) == {"L4", "L5", "L7", "L8", "L10"}
@@ -11892,8 +11899,11 @@ def test_exactly_one_sweep_decides_each_route_after_the_promotions() -> None:
     # Report 200: L6's barrier sweep closes at every point of its swept parameter now, so NO
     # route carries an interior transition. L6 is held PARTIAL by its conjunction, not its
     # sweep.
-    assert tuple(k for k, v in r["transitions"].items() if v == 1) == ()
-    assert all(v == 0 for v in r["transitions"].values())
+    # Report 202 restored L6's interior transition by raising its bar to the guarded one.
+    assert tuple(k for k, v in r["transitions"].items() if v == 1) == ("_decide_l6",)
+    # Report 202 restored L6's interior transition; every other route stays at zero.
+    assert all(v == 0 for k, v in r["transitions"].items() if k != "_decide_l6")
+    assert r["transitions"]["_decide_l6"] == 1
 
 
 def test_the_specification_for_the_missing_arm_predates_the_arm() -> None:
@@ -21221,8 +21231,8 @@ def test_guard_detector_does_not_saturate() -> None:
     audit = escape.guard_consistency_audit()
     assert audit["matches_the_pinned_expectation"] is True
     assert audit["routes_applying_the_guard"] == escape.ROUTES_EXPECTED_TO_APPLY_THE_GUARD
-    assert escape.the_correction_to_report_070()["l6_applies_guard"] is False
-    assert "L6" not in audit["routes_applying_the_guard"]
+    assert escape.the_correction_to_report_070()["l6_applies_guard"] is True
+    assert "L6" in audit["routes_applying_the_guard"]  # since report 202
     assert audit["guard_call_depth_searched"] == escape.GUARD_CALL_DEPTH
     # The bound is a real limit, so it must be small enough to be meaningful.
     assert 1 <= escape.GUARD_CALL_DEPTH <= 4
@@ -25575,9 +25585,12 @@ def test_report_197_the_floor_moves_and_the_route_does_not() -> None:
     )
 
     guard = escape.the_guard_should_apply_to_l6()
-    assert guard["l6_applies_it"] is False
+    # PERFORMED in report 202; this test now pins that the recommendation was carried out.
+    assert guard["l6_applies_it"] is True
+    assert guard["performed_in_report"] == 202
+    assert guard["that_reason_held"] is False
     assert guard["the_guard_flips_the_corner"] is True
-    assert "recommended and not performed" in str(guard["recommendation"])
+    assert "apply the guard to L6" in str(guard["recommendation"])
 
     combination = escape.the_closing_combination()
     assert len(combination) == 3
@@ -25802,8 +25815,9 @@ def test_report_199_closes_the_one_parameter_path_to_a_false_durable_verdict() -
     # With the conjunction wired it does not.
     assert cf["status_with_the_conjunction_wired"] == "PARTIAL"
     assert cf["the_hole_is_closed"] is True
-    # Report 201 withdrew the shape conjunct; this reads live state, so one remains.
-    assert set(cf["unmet_conjuncts"]) == {"magnitude"}
+    # Report 201 withdrew the shape conjunct and report 202 withdrew the barrier one by
+    # applying the margin guard; this reads live state, so both remaining conjuncts are unmet.
+    assert set(cf["unmet_conjuncts"]) == {"barrier", "magnitude"}
 
 
 def test_report_199_l6_is_unchanged_and_seven_routes_are_exposed_not_adjudicated() -> None:
@@ -25909,8 +25923,12 @@ def test_report_200_the_gate_held_and_the_route_did_not_move() -> None:
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     safe = report_199_is_what_makes_this_safe()
-    assert safe["barrier_sweep_now"] == "ROBUSTLY_CLOSED"
-    assert safe["closed_fraction"] == pytest.approx(1.0)
+    # Report 202 applied the guard, so the counterfactual is preserved as of report 200 and
+    # recomputed from the unguarded predicate rather than quoted.
+    assert safe["barrier_sweep_as_of_report_200"] == "ROBUSTLY_CLOSED"
+    assert safe["closed_fraction_as_of_report_200"] == pytest.approx(1.0)
+    assert safe["barrier_sweep_now"] == "PARAMETER_SENSITIVE"
+    assert safe["the_gate_is_still_the_only_thing_holding_the_headline"] is False
     # The sweep alone says CLOSED; the conjunction says PARTIAL.
     assert safe["status_from_the_sweep_alone"] == "CLOSED"
     assert safe["status_with_the_conjunction"] == "PARTIAL"
@@ -25919,10 +25937,13 @@ def test_report_200_the_gate_held_and_the_route_did_not_move() -> None:
     assert safe["the_gate_held"] is True
 
     decision = decide_barrier_conjunct_closure()
-    assert decision["conjuncts_met"] == ("barrier",)
-    # Report 201 withdrew the shape conjunct; this reads live state, so it is one, not two.
-    assert set(decision["conjuncts_unmet"]) == {"magnitude"}
+    # Report 202 withdrew the barrier conjunct by applying the guard this report named as the
+    # caveat that decides it; report 201 withdrew the shape conjunct. Both read live state.
+    assert decision["conjuncts_met"] == ()
+    assert set(decision["conjuncts_unmet"]) == {"barrier", "magnitude"}
     assert decision["first_l6_conjunct_ever_met"] is True
+    assert decision["still_met"] is False
+    assert decision["withdrawn_by_report"] == 202
     assert decision["l6_status"] == "PARTIAL"
     assert decision["route_moved"] is False
     assert len(what_the_barrier_closure_does_not_establish()) == 9
@@ -25945,12 +25966,15 @@ def test_report_200_l6_conjuncts_are_the_complete_stated_requirement() -> None:
     conjuncts = {c.name: c for c in _decide_l6().closure_conjuncts}
     assert set(conjuncts) == {"barrier", "magnitude"}
     barrier = conjuncts["barrier"]
-    assert barrier.met is True
+    # Report 202 withdrew it: the guarded shortfall the conjunct itself recorded now decides it.
+    assert barrier.met is False
     # The guarded shortfall is inside the conjunct, because it decides the conjunct.
     assert "0.9295x" in barrier.evidence
-    assert "does not apply the guard" in barrier.evidence
+    # Report 202 applied that guard, so the evidence string now records the withdrawal.
+    assert "WITHDRAWN in report 202" in barrier.evidence
+    assert "L4, L5, L7, L8 and L10 already" in barrier.evidence
     # Every unmet conjunct carries a remedy, as ClosureConjunct requires.
-    for name in ("magnitude",):
+    for name in ("barrier", "magnitude"):
         assert conjuncts[name].met is False
         assert conjuncts[name].what_would_meet_it.strip()
 
@@ -26104,7 +26128,8 @@ def test_report_201_l6_carries_one_unmet_conjunct_and_does_not_move() -> None:
 
     decision = _decide_l6()
     assert tuple(c.name for c in decision.closure_conjuncts) == ("barrier", "magnitude")
-    assert sum(1 for c in decision.closure_conjuncts if not c.met) == 1
+    # Two unmet since report 202 applied the margin guard and withdrew the barrier conjunct.
+    assert sum(1 for c in decision.closure_conjuncts if not c.met) == 2
     assert len(decision.refutation_tests) == 1
     test = decision.refutation_tests[0]
     assert test.triggered is False
@@ -26113,7 +26138,8 @@ def test_report_201_l6_carries_one_unmet_conjunct_and_does_not_move() -> None:
 
     d = decide_refutation_not_requirement()
     assert d["unmet_conjuncts_before"] == 2
-    assert d["unmet_conjuncts_after"] == 1
+    assert d["unmet_conjuncts_after"] == 1  # this report's own act
+    assert d["unmet_conjuncts_live"] == 2  # report 202 withdrew the barrier conjunct too
     assert d["the_remaining_conjunct_is_a_rate"] is True
     assert d["got_easier"] is False
     assert d["route_moved"] is False
@@ -26125,3 +26151,124 @@ def test_report_201_l6_carries_one_unmet_conjunct_and_does_not_move() -> None:
     assert len(summary["closed"]) == 9
     assert summary["partial"] == ("L6",)
     assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_202_the_guard_is_applied_and_the_route_moves_away_from_closure() -> None:
+    """The act report 197 recommended, performed; every consequence of it is downward."""
+    from canine_onc.escape.guard_consistency import guard_consistency_audit
+    from canine_onc.escape.l6_margin_guard_application import (
+        decide_margin_guard_application,
+        what_the_guard_application_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6, program_closure_summary
+
+    audit = guard_consistency_audit()
+    assert audit["routes_applying_the_guard"] == ("L4", "L5", "L6", "L7", "L8", "L10")
+    assert audit["matches_the_pinned_expectation"] is True
+
+    decision = _decide_l6()
+    assert decision.sweep_verdict == "PARAMETER_SENSITIVE"
+    assert decision.sweep_result.closed_fraction == pytest.approx(0.8447, abs=1e-3)
+    assert tuple(c.name for c in decision.closure_conjuncts) == ("barrier", "magnitude")
+    assert all(not c.met for c in decision.closure_conjuncts)
+    assert decision.status == "PARTIAL"
+
+    d = decide_margin_guard_application()
+    assert d["l6_sweep_before"] == "ROBUSTLY_CLOSED"
+    assert d["l6_sweep_after"] == "PARAMETER_SENSITIVE"
+    assert d["unmet_before"] == 1
+    assert d["unmet_after"] == 2
+    assert d["conjuncts_met"] == ()
+    assert d["both_priced_sub_requirements_fail_guarded"] is True
+    assert d["the_guard_flips_both"] is True
+    assert d["route_moved"] is False
+    assert "AWAY from closure" in d["direction"]
+    assert len(what_the_guard_application_does_not_establish()) == 8
+
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_202_the_deferral_reason_did_not_hold() -> None:
+    """Five reports of deferral on a cost that was not there."""
+    from canine_onc.escape.l6_margin_guard_application import (
+        GUARD_SET_BEFORE_THIS_REPORT,
+        the_deferral_reason_was_false,
+    )
+
+    f = the_deferral_reason_was_false()
+    assert GUARD_SET_BEFORE_THIS_REPORT == ("L4", "L5", "L7", "L8", "L10")
+    assert f["the_only_route_added"] == ("L6",)
+    assert f["the_reason_held"] is False
+    assert f["reports_the_act_was_deferred_for"] == 5
+    # The five that already applied it are untouched: same status, same sweep verdict.
+    unchanged = f["the_five_still_closed_on_the_same_sweep"]
+    assert set(unchanged) == set(GUARD_SET_BEFORE_THIS_REPORT)
+    for status, verdict in unchanged.values():
+        assert status == "CLOSED"
+        assert verdict == "ROBUSTLY_CLOSED"
+    assert f["all_five_unchanged"] is True
+
+
+def test_report_202_the_margin_pair_and_the_form_of_the_guard() -> None:
+    """Both priced sub-requirements, and why L6 multiplies the bar rather than dividing it."""
+    from canine_onc.escape.l6_margin_guard_application import (
+        THE_UNDECLARED_THRESHOLD,
+        GuardedMargin,
+        the_two_priced_sub_requirements,
+        which_form_of_the_guard_l6_takes,
+    )
+
+    margins = the_two_priced_sub_requirements()
+    assert len(margins) == 2
+    assert {m.report for m in margins} == {197, 200}
+    for m in margins:
+        assert m.clears_unguarded is True
+        assert m.clears_guarded is False
+        assert m.the_guard_flips_it is True
+    # The threshold report 197 refused on is not a bound; it is retired, not pinned as one.
+    assert THE_UNDECLARED_THRESHOLD == pytest.approx(1.0110)
+    assert min(m.unguarded_fold for m in margins) == pytest.approx(THE_UNDECLARED_THRESHOLD)
+
+    # A margin that grew under the guard is a contradiction and is refused.
+    with pytest.raises(ValueError, match="the smaller one"):
+        GuardedMargin(name="x", report=1, unguarded_fold=0.9, guarded_fold=1.1)
+
+    form = which_form_of_the_guard_l6_takes()
+    assert form["l6_takes"] == "multiplying"
+    assert form["multiplying_bar_per_day"] == pytest.approx(0.099)
+    assert form["dividing_bar_per_day"] == pytest.approx(0.0818, abs=1e-4)
+    assert form["requirement_before"] == pytest.approx(0.600)
+    assert form["requirement_after"] == pytest.approx(0.660)
+    assert form["pessimistic_end_of_the_corrected_bracket"] == pytest.approx(0.613447, abs=1e-5)
+    assert form["shortfall_relative"] == pytest.approx(0.0705, abs=1e-4)
+
+
+def test_report_202_the_grade_bar_was_over_specified_like_the_shape_conjunct() -> None:
+    """L6 demanded a canine rate; five closed routes rest on a Grade.TRANSFERRED arm."""
+    from canine_onc.escape.l6_margin_guard_application import (
+        margin_guard_application_claim,
+        the_grade_bar_was_over_specified_too,
+    )
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6
+
+    g = the_grade_bar_was_over_specified_too()
+    assert g["that_arms_grade"] == "TRANSFERRED"
+    assert g["routes_closed_by_the_cd47_arm"] == ("L4", "L5", "L7", "L8", "L10")
+    assert g["the_demand_was_stricter_than_the_programme"] is True
+    assert set(g["closing_grades"]) == {"MEASURED", "TRANSFERRED", "DERIVED"}
+    # Relaxing the grade bar does not supply a rate, so the conjunct stays unmet.
+    assert g["the_conjunct_is_still_unmet"] is True
+    magnitude = next(c for c in _decide_l6().closure_conjuncts if c.name == "magnitude")
+    assert magnitude.met is False
+    assert "TRANSFERRED" in magnitude.statement
+    assert "27856424" in magnitude.what_would_meet_it
+
+    claim = margin_guard_application_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert "0.9295x" in claim.statement

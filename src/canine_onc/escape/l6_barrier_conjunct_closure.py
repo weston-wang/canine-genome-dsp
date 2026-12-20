@@ -301,6 +301,7 @@ def the_two_margins_are_the_same_shape() -> dict[str, object]:
 
 def report_199_is_what_makes_this_safe() -> dict[str, object]:
     """The counterfactual. Without the gate this commit would have reported DURABLE."""
+    from canine_onc.escape.l6_measured_population import sweep_measured_penetration
     from canine_onc.escape.lymphoma_closure_program import (
         _decide_l6,
         _status_from_conjunction,
@@ -308,13 +309,17 @@ def report_199_is_what_makes_this_safe() -> dict[str, object]:
     )
 
     decision = _decide_l6()
-    sweep_status = _status_from_sweep(decision.sweep_result)
+    # The counterfactual as this report made it: the UNGUARDED sweep, which is what decided L6
+    # between reports 200 and 202. Recomputed rather than quoted, so it cannot go stale silently.
+    as_of_200 = sweep_measured_penetration()
+    status_200 = _status_from_sweep(as_of_200)
+    live_status = _status_from_sweep(decision.sweep_result)
     return {
-        "barrier_sweep_now": decision.sweep_verdict,
-        "closed_fraction": round(float(decision.sweep_result.closed_fraction), 6),
-        "status_from_the_sweep_alone": sweep_status,
+        "barrier_sweep_as_of_report_200": as_of_200.verdict.name,
+        "closed_fraction_as_of_report_200": round(float(as_of_200.closed_fraction), 6),
+        "status_from_the_sweep_alone": status_200,
         "status_with_the_conjunction": _status_from_conjunction(
-            sweep_status, decision.closure_conjuncts
+            status_200, decision.closure_conjuncts
         ),
         "programme_verdict_without_the_gate": "DURABLE",
         "programme_verdict_with_the_gate": "NOT DURABLE",
@@ -325,6 +330,21 @@ def report_199_is_what_makes_this_safe() -> dict[str, object]:
             "before it was made. Without it the barrier correction would have promoted L6 and "
             "flipped the programme headline, on a conjunct whose own margin dies under a guard "
             "five sibling routes apply"
+        ),
+        # SUPERSEDED in report 202, which applied that guard. The live sweep no longer closes at
+        # all, so the gate is no longer the only thing holding the headline -- it was the only
+        # thing for exactly two reports, 200 and 201.
+        "barrier_sweep_now": decision.sweep_verdict,
+        "closed_fraction_now": round(float(decision.sweep_result.closed_fraction), 6),
+        "status_from_the_live_sweep_alone": live_status,
+        "the_gate_is_still_the_only_thing_holding_the_headline": status_200 != live_status
+        and live_status == "CLOSED",
+        "what_report_202_changed_about_this_counterfactual": (
+            "report 202 brought L6 into the margin-guard set, so the deciding sweep is now "
+            "PARAMETER_SENSITIVE and maps to PARTIAL on its own. The gate stays wired and stays "
+            "right; it is simply no longer load-bearing for this route, because the sweep it "
+            "gates does not close any more. The counterfactual above is preserved as the state of "
+            "reports 200 and 201 and is recomputed from the unguarded predicate"
         ),
     }
 
@@ -344,6 +364,10 @@ def decide_barrier_conjunct_closure() -> dict[str, object]:
         "conjuncts_met": met,
         "conjuncts_unmet": unmet,
         "first_l6_conjunct_ever_met": True,
+        # WITHDRAWN in report 202, which applied the margin guard this report recorded as
+        # the caveat deciding the conjunct. It was met for two reports, 200 and 201.
+        "still_met": bool(met),
+        "withdrawn_by_report": 202,
         "reports_without_one": 90,
         "guard_caveat": the_guard_decides_this_conjunct(),
         "margins_are_the_same_shape": the_two_margins_are_the_same_shape()[
@@ -356,11 +380,12 @@ def decide_barrier_conjunct_closure() -> dict[str, object]:
         "program_verdict": summary["verdict"],
         "program_partial": summary["partial"],
         "status": (
-            "L6'S BARRIER CONJUNCT IS MET ON TWO CORRECTIONS WIRED TOGETHER, UNGUARDED AND AT A "
-            "PESSIMISTIC MARGIN OF 1.0224x THAT THE MARGIN GUARD WOULD WITHDRAW; THE MAGNITUDE "
-            "CONJUNCT IS UNMET AND THE ROUTE STAYS PARTIAL (report 201 withdrew the shape "
-            "conjunct as mis-specified and re-stated it as a refutation test, so this report's "
-            "original wording -- 'the magnitude and shape conjuncts are unmet' -- is superseded)"
+            "L6'S BARRIER CONJUNCT WAS MET ON TWO CORRECTIONS WIRED TOGETHER, UNGUARDED AND AT "
+            "A PESSIMISTIC MARGIN OF 1.0224x THAT THE MARGIN GUARD WOULD WITHDRAW -- AND REPORT "
+            "202 APPLIED THAT GUARD, SO IT IS WITHDRAWN. THE ROUTE STAYS PARTIAL, NOW WITH TWO "
+            "UNMET CONJUNCTS (report 201 withdrew the shape conjunct as mis-specified and "
+            "re-stated it as a refutation test, so this report's original wording -- 'the "
+            "magnitude and shape conjuncts are unmet' -- is superseded as well)"
         ),
         "what_would_close_the_route": (
             "the magnitude conjunct -- additional compartment kill from a named arm with a canine "

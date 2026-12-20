@@ -1,5 +1,13 @@
 # Report 200 — Two corrections close the barrier conjunct, and the guard decides it
 
+> **Superseding note (report 202).** The caveat this report stated inside L6's barrier
+> conjunct -- that the margin-guarded requirement of 0.660 is failed at 0.9295x -- is now the
+> decision. Report 202 brought L6 into the margin-guard set, so the deciding sweep is
+> PARAMETER_SENSITIVE at a closed fraction of 0.8447 and the barrier conjunct met here is
+> **withdrawn**. L6 carries two unmet conjuncts. The counterfactual below is preserved and is
+> now recomputed from the unguarded predicate; the gate it depended on was the only thing
+> holding the headline for exactly two reports, 200 and 201.
+
 > **Superseding note (report 201).** This report names three L6 conjuncts -- barrier (met),
 > magnitude and shape (unmet). Report 201 found the shape conjunct mis-specified: it was report
 > 034's refutation rule read backwards. It was withdrawn and re-stated as an untriggered
