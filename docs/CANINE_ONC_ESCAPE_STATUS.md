@@ -7104,3 +7104,36 @@ clear)**, spanning **0.129568–1.152506** over the grid, clearing at **6 of 12*
 with attachment ≥ 1.0/day. The pin sits in the half where the substitution does not cover the
 threshold. No route status moves — `the_dichotomy()["closes_l6"]` is False at the pin and off it —
 and the licence to read the 0.8255 share as a near miss is withdrawn.
+
+### Report 214 — the efflux closure is an argument over seven arms (`l1_efflux_scope_resolution`)
+
+`_decide_l1` closes L1 by irrelevance on rabacfosadine, stating the requirement as "met: the
+program's backbone arm is not effluxable at all". The rule that licenses an irrelevance closure
+lives in `efflux_irrelevance` and is a claim over **every** agent — "no P-glycoprotein substrate at
+all" — under explicit allow-list discipline. **Lymphoma is not in that allow-list** (seven
+diseases, zero mentions, the predicate returns False), so the one disease whose L1 the programme
+closes is decided by hand, outside the module for the question.
+
+Resolved per arm: **5 of 7 covered, 2 absent** (nitrosourea, L-asparaginase + CB-839, carrying
+26.21% of gross kill). Two rows are canine MEASURED — rabacfosadine (PMID 19417014) and
+**prednisolone (PMID 24975508, GL-40 canine lymphoid: P-gp overexpression conferred doxorubicin
+and vincristine resistance but not prednisolone)**, a datum already in `efflux_irrelevance`'s prose
+for *multiple myeloma's* exclusion and **uncited by lymphoma's own L1**. The XPO1 row is
+TRANSFERRED on two citations new to the package (PMID 42130064, PMID 29340049), both running in the
+direction that the arm survives efflux. Two rows are DERIVED by class (an IgG and a cell are not
+substrates of a small-molecule pump).
+
+**Nothing is withdrawn.** Rabacfosadine alone is 1.5152× the guarded bar, so L1 closes on magnitude
+even where irrelevance cannot be claimed; efflux may remove up to 90.3883% of gross kill before the
+remainder stops clearing it. What is withdrawn is reading a one-arm statement as a program
+statement.
+
+Two structural findings: **L1 and L2 are the only deciders with a hardcoded status** and no
+`sweep_result`; and **`conjunct_staleness_scan` covers nine of ten routes**, dropping L1 because its
+predicate cites no report — the unscanned set is exactly the uncited set.
+
+The residue, stated as limit 11: **the route is named MDR and is decided on one pump.** Whether
+PMEG-DP is exported by MRP/ABCC or BCRP/ABCG2 is addressed nowhere, and a charged phosphorylated
+nucleotide is the substrate class MRP transporters carry.
+
+Seventeen exports; limits in `what_the_scope_resolution_does_not_establish()` (eleven).

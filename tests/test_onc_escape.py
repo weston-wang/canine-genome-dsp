@@ -23219,7 +23219,9 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # ENGAGEABLE_FRACTION_SWEEP each carry a kind inferable from their name. The absolute
     # value is not the invariant -- it grows with every module -- but a FALL would mean a
     # constant lost its inferable kind, which is what this pin is for.
-    assert result["constants_with_an_inferable_kind"] == 277
+    # 277 -> 279 at report 214: BACKBONE_ONLY_FOLD_OVER_THE_GUARDED_BAR and
+    # SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES.
+    assert result["constants_with_an_inferable_kind"] == 279
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -28602,3 +28604,165 @@ def test_report_213_the_substitution_does_not_change_l9s_ledger_status():
     assert claim.provenance.grade is Grade.TRANSFERRED
     assert claim.provenance.transfer_direction
     assert "L9" in claim.tags and "objection-class" in claim.tags
+
+
+# ---------------------------------------------------------------------------
+# Report 214: L1 closes by an argument over seven arms, established for one
+# ---------------------------------------------------------------------------
+
+
+def test_report_214_the_efflux_allow_list_has_no_lymphoma_entry():
+    """The module built to decide efflux irrelevance does not cover the disease that uses it."""
+    from canine_onc.escape.l1_efflux_scope_resolution import efflux_irrelevance_allow_list_audit
+
+    a = efflux_irrelevance_allow_list_audit()
+    assert a["n_diseases_in_the_allow_list"] == 7
+    assert a["lymphoma_in_the_allow_list"] is False
+    assert a["lymphoma_mentions_in_the_module"] == 0
+    assert a["the_predicate_rejects_lymphoma"] is True
+    assert "no P-glycoprotein substrate AT ALL" in a["the_rule_the_module_enforces"]
+    assert "_decide_l1" in a["where_lymphoma_l1_is_decided_instead"]
+
+
+def test_report_214_l1_and_l2_are_the_only_hardcoded_statuses():
+    """Checked against the source, not asserted."""
+    import inspect
+    import re
+
+    from canine_onc.escape import lymphoma_closure_program as lcp
+
+    hardcoded, derived = [], []
+    for n in range(1, 11):
+        fn = getattr(lcp, f"_decide_l{n}", None)
+        if fn is None:
+            continue
+        src = inspect.getsource(fn)
+        if re.search(r'status\s*=\s*"(?:CLOSED|PARTIAL|OPEN)"', src):
+            hardcoded.append(f"L{n}")
+        if "_status_from_" in src:
+            derived.append(f"L{n}")
+    assert hardcoded == ["L1", "L2"]
+    assert len(derived) == 8
+    assert set(hardcoded).isdisjoint(derived)
+
+
+def test_report_214_the_staleness_detector_cannot_see_an_uncited_predicate():
+    from canine_onc.escape.l1_efflux_scope_resolution import (
+        the_staleness_detector_covers_nine_of_ten_routes,
+    )
+
+    s = the_staleness_detector_covers_nine_of_ten_routes()
+    assert s["n_routes"] == 10
+    assert s["n_scanned"] == 9
+    assert s["routes_citing_no_report"] == ("L1",)
+    assert s["the_unscanned_routes_are_exactly_the_uncited_ones"] is True
+    # L2's predicate does cite reports, which is why the scan can see it.
+    assert s["report_citations_per_route"]["L2"] == (35, 50)
+    assert "blind spot" in s["what_this_is"]
+
+
+def test_report_214_five_of_seven_arms_are_resolved_and_two_have_no_basis():
+    from canine_onc.escape.l1_efflux_scope_resolution import (
+        ARMS_WITH_NO_BASIS,
+        arm_substrate_table,
+        the_irrelevance_claim_is_over_every_arm,
+    )
+
+    table = arm_substrate_table()
+    assert len(table) == 7
+    resolved = [a for a in table if a.is_resolved]
+    absent = [a for a in table if not a.is_resolved]
+    assert len(resolved) == 5
+    assert tuple(a.arm for a in absent) == ARMS_WITH_NO_BASIS
+    c = the_irrelevance_claim_is_over_every_arm()
+    assert c["share_of_gross_kill_carried_by_unresolved_arms"] == pytest.approx(0.262136, abs=1e-5)
+    # The two canine-measured rows are the backbone and prednisolone.
+    measured = {a.arm for a in resolved if a.grade is Grade.MEASURED}
+    assert measured == {"rabacfosadine", "prednisolone"}
+    # Prednisolone's basis is the canine lymphoid datum the L1 cell does not cite.
+    pred = next(a for a in table if a.arm == "prednisolone")
+    assert "GL-40" in pred.basis and "24975508" in pred.basis
+    assert "not cited by lymphoma's own L1" in pred.basis
+
+
+def test_report_214_an_arm_cannot_carry_a_grade_without_a_basis():
+    from canine_onc.escape.l1_efflux_scope_resolution import ArmSubstrateStatus
+
+    with pytest.raises(ValueError, match="refuse"):
+        ArmSubstrateStatus(arm="X", kill_per_day=0.1, grade=Grade.MEASURED, basis="")
+    with pytest.raises(ValueError, match="refuse"):
+        ArmSubstrateStatus(arm="X", kill_per_day=0.1, grade=None, basis="a stated basis")
+    with pytest.raises(ValueError, match="positive kill rate"):
+        ArmSubstrateStatus(arm="X", kill_per_day=0.0, grade=None, basis="")
+    ok = ArmSubstrateStatus(arm="X", kill_per_day=0.1, grade=None, basis="")
+    assert ok.is_resolved is False
+
+
+def test_report_214_the_closure_survives_the_pessimistic_extreme():
+    from canine_onc.escape.l1_efflux_scope_resolution import (
+        BACKBONE_ONLY_FOLD_OVER_THE_GUARDED_BAR,
+        SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES,
+        the_closure_survives_either_argument,
+        the_magnitude_fallback,
+    )
+
+    f = the_magnitude_fallback()
+    assert f["backbone_rate_per_day"] == pytest.approx(0.150)
+    assert f["guarded_bar_per_day"] == pytest.approx(0.099)
+    assert f["fold_over_the_guarded_bar"] == pytest.approx(
+        BACKBONE_ONLY_FOLD_OVER_THE_GUARDED_BAR
+    )
+    assert f["gross_program_kill_per_day"] == pytest.approx(1.030)
+    assert f["the_pessimistic_extreme_still_closes"] is True
+    # The two shares are different quantities and the only-backbone case sits inside the ceiling.
+    assert f["share_lost_if_only_the_backbone_survives"] == pytest.approx(
+        SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES
+    )
+    assert (
+        SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES
+        < f["tolerable_effluxed_share_of_gross_kill"]
+    )
+    both = the_closure_survives_either_argument()
+    assert both["both_hold"] is True
+    assert "No status and no number changes" in both["nothing_is_withdrawn"]
+
+
+def test_report_214_nothing_is_withdrawn_and_l1_stays_closed():
+    from canine_onc.escape.l1_efflux_scope_resolution import (
+        decide_l1_efflux_scope_resolution,
+        l1_efflux_scope_resolution_claim,
+        what_the_scope_resolution_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert "L1" in summary["closed"]
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+
+    d = decide_l1_efflux_scope_resolution()
+    assert "NOT DURABLE" in d["read_the_program_summary_do_not_assert_it"]
+    limits = what_the_scope_resolution_does_not_establish()
+    assert len(limits) == 11
+    assert any("does not change L1's status" in limit for limit in limits)
+    assert any("IS a substrate" in limit for limit in limits)
+    # The honest residue: the route is named MDR and every argument in the package is P-gp only.
+    assert any("DECIDED ON ONE PUMP" in limit for limit in limits)
+    assert any("MRP/ABCC" in limit for limit in limits)
+
+    claim = l1_efflux_scope_resolution_claim()
+    assert claim.is_open is False
+    assert claim.provenance.grade is Grade.DERIVED
+    assert "L1" in claim.tags and "negative-result" in claim.tags
+
+
+def test_report_214_the_effluxed_share_sweep_does_not_decide_the_route():
+    from canine_onc.escape.l1_efflux_scope_resolution import sweep_effluxed_share_of_the_program
+    from canine_onc.escape.robustness import RobustVerdict
+
+    res = sweep_effluxed_share_of_the_program()
+    # Sensitive only at the very top of the range, where efflux removes essentially everything.
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert res.closed_fraction > 0.95
+    # The sweep is explicitly declared coarse: the per-arm table is the real resolution.
+    assert any("per-arm table is the right resolution" in c for c in res.contingent_on)

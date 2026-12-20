@@ -6150,3 +6150,49 @@ cells). Limits:
 - The pin therefore sits in the half of the grid where that substitution does not cover the
   threshold. `the_dichotomy()["closes_l6"]` is False at the pin and off it, so no route status
   moves; what is withdrawn is the licence to read the 0.8255 share as a near miss.
+
+## Report 214 — the efflux closure is an argument over seven arms, established for one
+
+- **`efflux_irrelevance`'s allow-list has no lymphoma entry.** That module decides L1 by
+  irrelevance under the rule that a program administers *no P-glycoprotein substrate at all* — a
+  claim over every agent — with explicit scope discipline ("Every entry names the program and why
+  no substrate is present"). `_NO_SUBSTRATE_PROGRAM` holds seven diseases, lymphoma is not one,
+  the module mentions lymphoma zero times, and `efflux_irrelevance_applies("lymphoma")` is False.
+  Lymphoma's L1 is decided by hand in `_decide_l1`, outside that discipline, with a mechanism
+  naming one of seven arms. **Third instance of the pattern**: `coupled_closure` (121),
+  `clonal_immune_closure` (213), `efflux_irrelevance` (214).
+- **Two of the ten deciders hardcode their status.** L1 and L2 set `status="CLOSED"` as a literal
+  with no `sweep_result`; the other eight derive it. Coherent for a categorical irrelevance claim,
+  but two of the nine closures are strings nothing re-derives.
+- **`conjunct_staleness_scan` covers nine of ten routes.** It reads each predicate for the newest
+  report it cites, and `_decide_l1` cites none, so the route is dropped rather than reported as
+  maximally stale. The unscanned set is exactly the uncited set. The detector's blind spot, not a
+  defect in L1 — recorded because the scan has been read as though it covered the ledger. **Not
+  fixed:** doing so changes the scan for every consumer and repins report 208's test a third time.
+- **Two arms have no basis at all.** Nitrosourea and L-asparaginase + CB-839, carrying 26.21% of
+  the program's gross kill, are addressed nowhere in the package. **This does not show either IS a
+  substrate** — a lipophilic alkylator crossing membranes by diffusion is the mechanistic
+  expectation for the first, and nothing is cited for either, deliberately.
+- **The XPO1 row is TRANSFERRED from human data.** PMID 42130064 (ABC-DLBCL U2932, ABCB1
+  overexpression, selinexor retained activity) and PMID 29340049 (SINE compounds reduce ABCB1 via
+  Foxo3a) are human; no canine efflux measurement exists for the arm carrying the program's
+  largest single rate.
+- **The closure survives either argument, so nothing is withdrawn.** Rabacfosadine alone is
+  0.150/day against a 0.099/day guarded bar (1.5152×), so L1 closes on magnitude even where
+  irrelevance cannot be claimed. Efflux may remove up to 90.3883% of gross kill before the
+  remainder stops clearing the guarded bar; the only-the-backbone case removes 85.4369%. Those two
+  shares are different quantities and are named apart for that reason. What *is* withdrawn is the
+  licence to read "the program's backbone arm is not effluxable at all" as a statement about the
+  program.
+- **The effluxed-share sweep is coarse by construction.** It assumes efflux removes a uniform
+  share, which it does not — P-gp acts per agent, and the per-arm table is the real resolution.
+  All rates used are gross and undiscounted: no state, compartment or MOMP discount is applied.
+- **THE ROUTE IS NAMED MDR AND IS DECIDED ON ONE PUMP.** The taxonomy says "Efflux/MDR lowers
+  intracellular exposure of substrate drugs" and every argument in the package is about
+  P-glycoprotein/ABCB1 alone. Whether PMEG-diphosphate is exported by MRP/ABCC or BCRP/ABCG2 is
+  addressed nowhere, and a charged phosphorylated nucleotide is exactly the substrate class MRP
+  transporters carry. The backbone's non-substrate status — the strongest row in the table — is
+  established against one transporter family out of the three the route's own name covers.
+- **`_decide_l1` is untouched**, including its notes, and no lymphoma entry was added to the
+  allow-list: `close_efflux_by_irrelevance` would then mutate a cell another code path already
+  sets.

@@ -2931,6 +2931,32 @@
           "Nothing here is measured in a dog. CD47 immunohistochemistry on an archived canine nodal series, stratified by CD20 status, remains the single named falsifier -- now for six routes rather than five."
         ],
         "verdict_effect": "NONE. program_closure_summary() still reads closed = (L1, L2, L3, L4, L5, L7, L8, L9, L10), partial = (L6,), open = (), NOT DURABLE."
+      },
+      {
+        "id": "CP-188",
+        "capability": "L1's efflux closure is an argument over all seven arms of the program, stated in efflux_irrelevance whose allow-list has no lymphoma entry, and established in _decide_l1 for one arm; resolved per arm here, with the closure holding either way",
+        "report": "reports/214_the_efflux_closure_is_an_argument_over_seven_arms_established_for_one.md",
+        "module": "canine_onc.escape.l1_efflux_scope_resolution",
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED",
+        "what_was_shown": [
+          "efflux_irrelevance._NO_SUBSTRATE_PROGRAM holds 7 diseases, lymphoma is not among them, the module mentions lymphoma 0 times and efflux_irrelevance_applies('lymphoma') is False -- while lymphoma's L1 closes by exactly that module's rule, decided by hand",
+          "Third instance of the build-it-then-decide-elsewhere pattern: coupled_closure (121), clonal_immune_closure (213), efflux_irrelevance (214)",
+          "L1 and L2 are the only two of ten deciders with a hardcoded status=\"CLOSED\" and no sweep_result; the other eight derive it",
+          "conjunct_staleness_scan covers 9 of 10 routes: _decide_l1 cites no report, so the scan has nothing to read and drops it. The unscanned set is exactly the uncited set.",
+          "Per-arm resolution: 5 of 7 covered, 2 absent (nitrosourea, L-asparaginase + CB-839) carrying 26.2136% of gross kill. Two canine MEASURED rows: rabacfosadine (PMID 19417014) and prednisolone (PMID 24975508, GL-40 canine lymphoid), the latter already in the package for multiple myeloma's exclusion and uncited by lymphoma's own L1",
+          "Two citations new to the package support the XPO1 arm: PMID 42130064 (ABCB1-overexpressing ABC-DLBCL clones showed increased XPO1-inhibitor sensitivity; selinexor retained activity) and PMID 29340049 (SINE compounds reduce ABCB1 via Foxo3a sequestration)",
+          "The closure holds either way: rabacfosadine alone 0.150/day is 1.5152x the 0.099/day guarded bar, and efflux may remove up to 90.3883% of the 1.030/day gross kill before the remainder stops clearing it (the only-backbone case removes 85.4369%)"
+        ],
+        "left_unowned": [
+          "Nitrosourea and CB-839 have no basis anywhere. This does NOT show either IS a substrate; nothing is cited for either, deliberately.",
+          "THE ROUTE IS NAMED MDR AND IS DECIDED ON ONE PUMP: every argument in the package is about P-glycoprotein/ABCB1 alone, and whether PMEG-diphosphate is exported by MRP/ABCC or BCRP/ABCG2 is addressed nowhere -- a charged phosphorylated nucleotide is exactly the substrate class MRP transporters carry",
+          "No canine efflux measurement exists for verdinexor, the arm carrying the program's largest single rate; its row is TRANSFERRED from human DLBCL and human prostate",
+          "_decide_l1 is untouched and no lymphoma entry was added to the allow-list, because close_efflux_by_irrelevance would then mutate a cell another code path already sets",
+          "The staleness blind spot is named and not fixed: fixing it changes the scan for every consumer and repins report 208's test a third time",
+          "All rates are gross and undiscounted, and the effluxed-share sweep assumes a uniform share, which efflux does not have -- the per-arm table is the real resolution"
+        ],
+        "verdict_effect": "NONE. L1 stays CLOSED. program_closure_summary() still reads closed = (L1, L2, L3, L4, L5, L7, L8, L9, L10), partial = (L6,), open = (), NOT DURABLE."
       }
     ],
     "proposed": [

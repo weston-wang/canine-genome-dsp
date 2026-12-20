@@ -1,5 +1,17 @@
 # 026 — Model-based closure, implemented: derive the parameter, let the data decide
 
+> **NARROWED by report 214.** This report introduced `efflux_irrelevance`'s explicit allow-list
+> and the rule that a program administering **no P-glycoprotein substrate at all** closes L1 by
+> irrelevance. `_NO_SUBSTRATE_PROGRAM` holds seven diseases and **lymphoma is not among them**,
+> yet lymphoma's L1 closes by exactly this argument -- decided by hand in `_decide_l1` as a
+> hardcoded `status="CLOSED"` whose mechanism names one of seven arms. Report 214 resolves the
+> status per arm (five covered, two addressed nowhere, carrying 26.21% of gross kill), finds
+> that the canine lymphoid prednisolone datum this report cites for *multiple myeloma's*
+> exclusion is uncited by lymphoma's own L1, and shows the closure holds either way
+> (rabacfosadine alone is 1.5152x the guarded bar). Nothing here is withdrawn. The residue
+> report 214 names: the route is called MDR and every argument in the package, this one
+> included, is about P-glycoprotein alone.
+
 ## The error this corrects
 
 `Grade.DERIVED` is defined as *"derived from measured/transferred inputs,
