@@ -2769,6 +2769,22 @@
         "what_remains": "0.0293/day of additional compartment kill, up from 0.0203/day, from an arm graded at or above TRANSFERRED; and a barrier bracket whose pessimistic end reaches 0.660",
         "not_settled_here": "whether L1, L2, L3 and L9 should also apply the guard, and the value of MARGIN_GUARD itself, which is assumed at 10% and not derived",
         "claim_level": "computationally_predicted"
+      },
+      {
+        "id": "CP-177",
+        "report": "reports/203_a_second_cellular_effector_and_the_reach_floor_it_leaves.md",
+        "module": "canine_onc.escape.l6_second_effector_composition",
+        "capability": "L6's residual magnitude requirement is reduced from a compartment kill rate to a per-cycle endoneurial engagement fraction, by composing report 197's recruitment-competent phagocytic arm with a marking-independent canine cellular effector. Because NK and CIK recognition is missing-self and non-MHC-restricted, the second effector enters report 141's operator as a growth offset exp(-q*dt) rather than as a larger resident rate. At the measured marked fraction of 0.24, report 197's worst-corner r of 0.448998/day and the guarded bar, q = 0.008182/day (8.26% of the bar, 5.57% kill per weekly cycle). Against the lowest canine cytotoxicity figure of 61.5% the required engagement is 1.33% daily, 9.05% weekly and 17.60% fortnightly.",
+        "grounds": [
+          "report 141's cycle operator, inverted for a marking-independent rate at the measured marked fraction rather than for the marked fraction",
+          "canine in-vitro cytotoxicity used as fractions and never as rates: 61.5% CIK at 10:1 (PMID 42526683), 72.0% and 98.0% NK at 20:1 and 40:1 (PMID 41761154)",
+          "the canine clinical trial's own weekly dosing interval (PMID 38631708)",
+          "PMID 22552879's receptor-driven mononuclear traffic across cytokine-activated endoneurial endothelium, which makes the joint corner one physiological state read twice rather than two unrelated worst cases"
+        ],
+        "effect_on_the_verdict": "none. sweep_endoneurial_reach() is PARAMETER_SENSITIVE at a closed fraction of 0.2572 and the Monte Carlo closes 96.17% of the jointly swept space, which is not unanimity. L6 stays PARTIAL with two unmet conjuncts and the programme remains NOT DURABLE. The barrier conjunct report 202 withdrew is untouched.",
+        "left_unowned": "the endoneurial engagement fraction, unmeasured in any species, swept over 1e-3 to 1.0. The 3-fold trafficking increase is a fold on a baseline the source does not state as a fraction and is not used as a reach.",
+        "agrees_with": "report 142's axis exhaustion, which priced the growth axis as 0.1967 of marked-fraction headroom. This result sits inside that headroom and reopens no axis report 142 closed.",
+        "claim_level": "computationally_predicted"
       }
     ],
     "proposed": [

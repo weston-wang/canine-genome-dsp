@@ -284,6 +284,17 @@ def triage_table() -> tuple[Triage, ...]:
             because="a coverage fraction caps at one, which is a bound and not a censoring",
         ),
         Triage(
+            name="marking_independent_rate_required",
+            verdict="INTENTIONAL CLAMP",
+            because=(
+                "report 203 clamps it at zero with max(0.0, ...). A negative value means the "
+                "phagocytic arm closes the operator unaided, so zero is the correct answer and not "
+                "a lost one; the 60.8% plateau is the share of the E:T bracket that needs no "
+                "second effector, which the module reports separately as "
+                "share_needing_no_second_effector"
+            ),
+        ),
+        Triage(
             name="minimum_feasible_duty_cycle",
             verdict="INTENTIONAL CLAMP",
             because=(

@@ -5664,3 +5664,44 @@ Limits:
   retained because report 178's estimator comparison and report 199's counterfactual both need it;
   a reader who finds it must check whether a caller passes `bar` before assuming which bar decided a
   result. This is a live hazard of the same family as the superseded marking helpers.
+
+## Report 203 — the composed second effector reduces a requirement; it does not close a route
+
+`canine_onc.escape.l6_second_effector_composition` composes report 197's recruitment-competent
+phagocytic arm with a marking-independent canine cellular effector (NK / cytokine-induced killer
+cells). Limits:
+
+- **L6 is not closed.** `sweep_endoneurial_reach()` is PARAMETER_SENSITIVE at a closed fraction of
+  0.2572 and the Monte Carlo closes 96.17% of the jointly swept space, which is not unanimity.
+  `program_closure_summary()` is unchanged: 9 closed, `('L6',)` partial, **NOT DURABLE**.
+- **The endoneurial engagement fraction is unmeasured in any species** and is swept across its whole
+  physical range (1e-3 to 1.0). It is deliberately **not assigned**: report 129 was retracted for
+  supplying an unowned number to complete a closure. The 3-fold trafficking increase of
+  PMID 22552879 is a fold on a baseline the paper does not state as a fraction, so it does not meet
+  the floor and is not applied as a multiplier anywhere in the module.
+- **The barrier conjunct is untouched.** Report 202 withdrew it at 0.9295× of the guarded
+  requirement. Even a met magnitude conjunct would leave L6 with one unmet conjunct.
+- **No canine evidence places NK or CIK cells in the endoneurium.** The three cytotoxicity figures
+  (61.5% CIK at 10:1, PMID 42526683; 72.0% and 98.0% NK at 20:1 and 40:1, PMID 41761154) are in
+  vitro, none is in lymphoma, and none reports an assay duration — which is why only the *fractions*
+  are used and never a rate derived from them.
+- **The canine clinical trial (PMID 38631708) is melanoma and osteosarcoma**, reports no persistence
+  half-life, and its authors name that gap. The nearest canine datum for an adoptively transferred
+  lymphoid effector in lymphoma is a **negative** (anti-CD20 CAR-T, PMID 41376156). Nothing here
+  claims NK cells escape whatever caused it.
+- **The independence of the two kill mechanisms is argued, not measured.** Perforin/granzyme versus
+  engulfment, missing-self versus ecto-calreticulin. No study measures the combination in any
+  species.
+- **The delivery-arm exemption is an argument.** A circulating cellular effector is held to have no
+  geometry and therefore to fall outside report 126's corollary. This is the same exemption report
+  197's correction relies on; if it fails, report 197 fails with it and L6's effector arm reverts to
+  the Ccr2-null floor. `why_this_is_not_a_delivery_arm()` records that dependency and what would
+  withdraw the exemption.
+- **Every input but the cytotoxicity fractions is transferred**: marked fraction (report 190),
+  phagocytic index (mouse CNS microglia), effector-to-target bracket (human glioma), barrier
+  trafficking (human in-vitro endoneurial endothelium). Composing two arms does not make either
+  canine.
+- **`marking_independent_rate_required` is clamped at zero** with `max(0.0, ...)`. The clamp is
+  semantically correct — a negative value means the phagocytic arm closes the operator unaided — and
+  is now triaged in `estimator_saturation_audit` as `INTENTIONAL CLAMP`, but a reader must not read
+  a zero as "no requirement measured".

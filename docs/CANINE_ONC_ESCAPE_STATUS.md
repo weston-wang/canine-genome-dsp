@@ -6636,3 +6636,44 @@ predicate tests a penetration against `bar / systemic`, a threshold to exceed, s
 false when made and is true of L6 as of report 202. Both facts are in
 `the_correction_to_report_070()` with `made_true_by_report: 202`. Reports 070, 197 and 200 carry
 superseding banners.
+
+### Report 203 — `l6_second_effector_composition` (requirement reduced; route unchanged)
+
+**Status unchanged: 9 closed, L6 PARTIAL, 0 open, NOT DURABLE.**
+
+Report 202 left L6's magnitude conjunct short by a margin small enough to compose against. This
+report composes report 197's recruitment-competent phagocytic arm with the one arm class that is both
+mechanistically independent of it and not a delivery arm: a marking-independent canine cellular
+effector.
+
+**The shape of the composition.** NK and CIK recognition is missing-self and non-MHC-restricted, so
+the second effector acts on the whole compartment population rather than on the marked fraction.
+Report 141's operator gains a factor rather than a larger `r`:
+`[(1-p) + p*exp(-r*dt)] * exp(-q*dt) * exp(g*dt)`. A marking-independent rate `q` is algebraically a
+reduction in net growth. Report 142 priced that axis as marked-fraction headroom (0.1967); this
+result sits inside that headroom and agrees with it.
+
+**The number.** At the measured marked fraction of 0.24, report 197's worst-corner `r` of
+0.448998/day and the guarded bar, `q = 0.008182/day` — 8.26% of the guarded bar, or 5.57% kill per
+weekly cycle. Against the lowest canine cytotoxicity figure (61.5%, CIK at 10:1, PMID 42526683) the
+required endoneurial engagement is **1.33%** at a daily infusion, **9.05%** at the canine trial's own
+weekly interval (PMID 38631708) and **17.60%** fortnightly. A longer interval is the harder end, so
+the fortnightly corner is the pessimistic one and decides the sweep.
+
+**Two named hazards answered.** Report 197's joint-corner hazard does not apply: both arms are
+mononuclear leukocytes crossing the same cytokine-activated blood-nerve barrier, so pricing the reach
+floor at the phagocytic arm's worst E:T reads one physiological state twice rather than multiplying
+unrelated worst cases (PMID 22552879; traffic shown receptor-driven by 59.0% anti-αM-integrin and
+64.2% anti-ICAM-1 reductions). Report 126's corollary does not reach a circulating cellular effector,
+which has no geometry — the same exemption report 197's own correction depends on.
+
+**Where it lands.** The Monte Carlo closes 96.17% of the jointly swept space with a median required
+reach of zero (91.7% of samples need no second effector). That is not unanimity:
+`sweep_endoneurial_reach()` is PARAMETER_SENSITIVE at 0.2572 because the engagement fraction is
+unmeasured in any species and swept across its whole range. **The fraction is left unowned**; the
+3-fold trafficking increase is a fold on an unstated baseline and is not used as a reach.
+
+**What moved.** The residual requirement goes from "0.0293/day of additional compartment kill from an
+arm that cannot be a delivery arm, which nothing supplies" to "between 1.33% and 17.60% per-cycle
+endoneurial engagement by an effector whose canine in-vitro cytotoxicity is already 61.5–98.0%". One
+experiment rather than a programme. The barrier conjunct report 202 withdrew is untouched.

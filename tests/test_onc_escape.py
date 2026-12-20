@@ -19289,11 +19289,11 @@ def test_report_145_every_flagged_function_is_triaged() -> None:
         "a flagged function with no triage is an unexamined finding, and a triage entry with no "
         "flag is a stale claim about code that no longer saturates"
     )
-    assert len(flagged) == 8
+    assert len(flagged) == 9  # report 203 added marking_independent_rate_required
 
 
 def test_report_145_exactly_one_flag_is_a_defect() -> None:
-    """Six of the seven flags are correct code. Saying otherwise would be a false drift claim."""
+    """Eight of the nine flags are correct code. Saying otherwise would be a false drift claim."""
     triage = escape.triage_table()
     defects = [entry for entry in triage if entry.is_a_defect]
     assert len(defects) == 1
@@ -19302,7 +19302,9 @@ def test_report_145_exactly_one_flag_is_a_defect() -> None:
     assert verdicts.count("LEGITIMATE") == 4
     # Raised to 2 at report 189: ``minimum_feasible_duty_cycle`` searches a 1/2000 duty grid and
     # returns that step once any duty suffices, which is grid resolution and not a censoring.
-    assert verdicts.count("INTENTIONAL CLAMP") == 2
+    # Raised to 3 at report 203: ``marking_independent_rate_required`` clamps at zero, where a
+    # negative value means the phagocytic arm closes the operator with no second effector.
+    assert verdicts.count("INTENTIONAL CLAMP") == 3
     assert verdicts.count("LATENT RISK") == 1
     for entry in triage:
         assert entry.because, "a triage verdict without a reason is an assertion, not a finding"
@@ -23173,7 +23175,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
     # 259 -> 260 at report 200 (l6_barrier_conjunct_closure's typed constants).
-    assert result["constants_with_an_inferable_kind"] == 260
+    assert result["constants_with_an_inferable_kind"] == 262
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -26272,3 +26274,154 @@ def test_report_202_the_grade_bar_was_over_specified_like_the_shape_conjunct() -
     assert claim.provenance.scope == "population"
     assert len(claim.provenance.stipulated_inputs) == 3
     assert "0.9295x" in claim.statement
+
+
+def test_report_203_the_second_effector_enters_as_a_growth_offset() -> None:
+    """A marking-independent effector multiplies the operator; it does not raise r."""
+    import math
+
+    from canine_onc.escape.l6_second_effector_composition import (
+        MARKING_INTERVAL_DAYS,
+        marking_independent_rate_required,
+        reach_required,
+    )
+
+    # Report 197's corrected arm: short in r, and the shortfall inverted into q.
+    q = marking_independent_rate_required(0.448998)
+    assert q == pytest.approx(0.008182, abs=1e-6)
+    # The operator closes exactly at q: [(1-p) + p*exp(-r*dt)] * exp(-q*dt) * exp(g*dt) == 1.
+    p, r, g, dt = 0.24, 0.448998, 0.099, MARKING_INTERVAL_DAYS
+    survival = (1.0 - p) + p * math.exp(-r * dt)
+    assert survival * math.exp(-q * dt) * math.exp(g * dt) == pytest.approx(1.0, abs=1e-9)
+    # An arm that already clears needs no second effector, and says so with zero rather than a
+    # negative rate.
+    assert marking_independent_rate_required(1.0477) == 0.0
+    assert reach_required(1.0477, 0.615, 7.0) == 0.0
+
+    # A longer dosing interval is the HARDER end: more regrowth per cycle to cover.
+    short = reach_required(0.448998, 0.615, 1.0)
+    trial = reach_required(0.448998, 0.615, 7.0)
+    long = reach_required(0.448998, 0.615, 14.0)
+    assert short < trial < long
+    assert short == pytest.approx(0.01325, abs=1e-5)
+    assert trial == pytest.approx(0.090515, abs=1e-5)
+    assert long == pytest.approx(0.175992, abs=1e-5)
+    # A better canine cytotoxicity figure lowers the floor.
+    assert reach_required(0.448998, 0.98, 7.0) < trial
+
+    for bad in ((0.0, 0.615, 7.0), (0.448998, 0.0, 7.0), (0.448998, 0.615, 0.0)):
+        with pytest.raises(ValueError):
+            reach_required(*bad)
+
+
+def test_report_203_the_joint_corner_is_legitimate_and_the_arm_is_not_a_delivery_arm() -> None:
+    """Report 197's hazard and report 126's corollary, both answered explicitly."""
+    from canine_onc.escape.l6_second_effector_composition import (
+        the_joint_corner_conditions_co_occur,
+        why_this_is_not_a_delivery_arm,
+    )
+
+    joint = the_joint_corner_conditions_co_occur()
+    assert joint["trafficking_fold_on_activation"] == pytest.approx(3.0)
+    assert joint["receptor_driven_not_leak"]["anti_alpha_m_integrin_reduction"] == pytest.approx(
+        0.590
+    )
+    assert joint["receptor_driven_not_leak"]["anti_icam1_reduction"] == pytest.approx(0.642)
+    # The fold is recorded and explicitly NOT used as a reach fraction.
+    assert "not applied as a multiplier" in joint["the_fold_is_not_used_as_a_reach"]
+    assert "not a canine measurement" in joint["where_this_is_still_a_transfer"]
+
+    delivery = why_this_is_not_a_delivery_arm()
+    assert "no geometry" in delivery["why_a_cellular_effector_is_outside_it"]
+    # The exemption is shared with report 197's own correction, so it cannot be claimed selectively.
+    assert "report 197" in delivery["the_same_exemption_report_197_relies_on"]
+    assert delivery["this_is_an_argument_not_a_measurement"] is True
+
+
+def test_report_203_the_composition_reduces_the_requirement_and_does_not_close_it() -> None:
+    """96% of the swept space closes, which is not unanimity, so the route does not move."""
+    from canine_onc.escape.l6_second_effector_composition import (
+        ENDONEURIAL_REACH_SWEEP,
+        decide_second_effector_composition,
+        monte_carlo_the_second_effector,
+        sweep_endoneurial_reach,
+        what_the_second_effector_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    mc = monte_carlo_the_second_effector(n=4000, seed=1)
+    assert 0.90 < mc["closed_fraction"] < 1.0
+    assert mc["unanimous"] is False
+    # Across most of the measured E:T bracket the phagocytic arm needs no help at all.
+    assert mc["share_needing_no_second_effector"] > 0.85
+    assert mc["required_reach_median"] == 0.0
+
+    result = sweep_endoneurial_reach()
+    assert result.verdict.name == "PARAMETER_SENSITIVE"
+    assert 0.0 < result.closed_fraction < 1.0
+    assert ENDONEURIAL_REACH_SWEEP == (1.0e-3, 1.0)
+
+    d = decide_second_effector_composition()
+    assert d["required_marking_independent_rate_per_day"] == pytest.approx(0.008182, abs=1e-6)
+    assert d["as_a_share_of_the_guarded_bar"] == pytest.approx(0.0826, abs=1e-3)
+    assert d["required_fraction_per_trial_cycle"] == pytest.approx(0.055667, abs=1e-5)
+    assert d["trial_dosing_interval_days"] == pytest.approx(7.0)
+    assert d["unanimous"] is False
+    assert d["the_reach_is_left_unowned"] is True
+    assert "report 129" in d["why_it_is_left_unowned"]
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert len(what_the_second_effector_does_not_establish()) == 9
+
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_203_the_corner_table_and_the_canine_fractions_are_read_not_retyped() -> None:
+    """Every canine number comes from its owner, and a reach above 1.0 is refused as a fraction."""
+    from canine_onc.escape.l6_second_effector_composition import (
+        CompositionCorner,
+        composition_corner_table,
+        second_effector_composition_claim,
+    )
+    from canine_onc.escape.nk_effector_arm import (
+        CANINE_NK_KILL_FRACTIONS,
+        CANINE_NK_TRIAL_PROTOCOL,
+    )
+
+    table = composition_corner_table()
+    assert len(table) == 36
+    assert {c.arm for c in table} == {"microglia, Ccr2 heterozygous", "microglia, Ccr2 null"}
+    # The canine cytotoxicity figures are the owner's, not retyped here.
+    assert {c.kill_fraction for c in table} == set(CANINE_NK_KILL_FRACTIONS.values())
+    assert float(CANINE_NK_TRIAL_PROTOCOL["dosing_interval_days"]) in {
+        c.dosing_interval_days for c in table
+    }
+    # Half the corners need no second effector at all: the better E:T end clears unaided.
+    assert sum(1 for c in table if c.needs_a_second_effector) == 18
+    for corner in table:
+        assert 0.0 <= corner.required_reach <= 1.0
+        if not corner.needs_a_second_effector:
+            assert corner.required_reach == 0.0
+
+    # A required reach above 1.0 is not storable as a fraction: no reach suffices, and saying so
+    # is the point of the guard.
+    with pytest.raises(ValueError, match="no reach suffices"):
+        CompositionCorner(
+            arm="x",
+            effector_to_target=0.5,
+            kill_fraction_label="y",
+            kill_fraction=0.6,
+            dosing_interval_days=7.0,
+            resident_rate_per_day=0.1,
+            required_q_per_day=0.05,
+            required_reach=1.4,
+        )
+
+    claim = second_effector_composition_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert len(claim.provenance.stipulated_inputs) == 5
+    assert "not unanimity" in claim.statement
