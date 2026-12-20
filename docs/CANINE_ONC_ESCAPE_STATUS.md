@@ -5926,6 +5926,11 @@ DURABLE**.
 
 ### Report 185 — L6 models one pattern of nine (L6, enumeration against a named taxonomy)
 
+> **Corrected by report 186 (CP-160).** This report called Fonti the only named taxonomy
+> available. `l6_neuroanatomical_taxonomy` already carried Siso et al. (PMID 27511313),
+> and already held two of this report's other claims. The per-pattern counts and the
+> occlusion correction survive; the novelty framing does not.
+
 Module: `canine_onc.escape.l6_pattern_resolved_sanctuary` (14 exports, 4 tests).
 Ledger entry CP-159, completing CP-158's open item. `route_moved: False`.
 
@@ -5968,5 +5973,49 @@ imposed on report 181's denominator, applied here.
 penetration fraction, and against the one named taxonomy available that parameter was
 never the binding constraint for most canine cases. More useful than another decimal
 place on phi, and worse news for the programme, which is the honest direction.
+
+`program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT DURABLE**.
+
+### Report 186 — the taxonomy was already there (L6, correction to CP-159)
+
+Module: `canine_onc.escape.l6_taxonomy_reconciliation` (10 exports, 3 tests). Ledger entry
+CP-160, correcting CP-159. `route_moved: False`.
+
+Reports 182 and 185 said a named external taxonomy for canine nervous-system lymphoma
+"is now available" and called Fonti "the one named taxonomy available". Both are false.
+`l6_neuroanatomical_taxonomy` has carried Siso et al., *Vet Pathol* 54(1):53-60, 2017
+(PMID 27511313) — 37 dogs, 12 lymphoma subtypes, six anatomically based patterns, four
+named in the retrievable abstract: meningeal, perivascular, periventricular and
+**peripheral nerve**. I did not check for an existing taxonomy module before building a
+second one, which is the reuse rule AGENTS.md states.
+
+Audit of report 185's five claims:
+
+| claim | status |
+|---|---|
+| a named external taxonomy now exists | **already held** (Siso) |
+| intravascular cells are outside the barrier | **already held** (`THE_INTRAVASCULAR_PATTERN_IS_NOT_A_SANCTUARY`) |
+| peripheral nerve is unmodelled by L6 | **already held**, verbatim |
+| per-pattern canine counts | **new** |
+| occlusion undercuts phi = 1 | **new, and corrects the existing claim** |
+
+**The surviving correction.** The existing claim reasons "a cell in a vessel lumen sees
+plasma-level drug, so phi = 1 by location". The location premise holds; the delivery
+conclusion does not follow. Fonti reports that progressive occlusion of those vessels
+"leads to thrombosis, hemorrhage, and infarction", consistently associated with the canine
+cases, and **a thrombosed vessel is not perfused**. Against the guarded bar 0.099/day, the
+case regimen's plasma-side rate of 0.250/day requires at least **39.6%** of affected
+vessels to remain patent. No canine measurement of that fraction exists, so the largest
+canine intracranial pattern is no longer safely outside the sanctuary either — the open
+set grew rather than shrank.
+
+**The binding pattern was already located and report 185 did not move it:** the
+**perivascular** residue report 126 predicted — extravascular, non-focal, behind the glia
+limitans, serving arm class "none priced", characteristic of DLBCL, with the glymphatic
+route coextensive with it and measured in the dog (PMID 29021222) but **no rate attached**.
+
+Fonti's nine and Siso's six are mapped only where the sources' own wording supports it
+(meningeal↔meningeal+leptomeningeal, peripheral nerve↔neurolymphomatosis); six Fonti
+patterns and two Siso patterns are left **unmapped rather than forced**.
 
 `program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT DURABLE**.

@@ -24375,3 +24375,73 @@ def test_report_185_a_split_cannot_close_the_route():
 
     # The live programme is read, never asserted.
     assert escape.program_closure_summary()["partial"] == ("L6",)
+
+
+def test_report_186_report_185_overstated_its_novelty():
+    """Three of report 185's five claims were already in the package."""
+    rows = escape.report_185_claimed_a_novelty_the_repo_already_held()
+    assert len(rows) == 5
+    assert sum(1 for row in rows if row.was_already_held) == 3
+    held = {row.claim for row in rows if row.was_already_held}
+    assert any("named external taxonomy" in claim for claim in held)
+    assert any("intravascular" in claim for claim in held)
+    assert any("peripheral nerve" in claim for claim in held)
+    new = escape.what_is_genuinely_new()
+    assert new["report_185_overstated_its_novelty"] is True
+    assert new["share_already_held"] == pytest.approx(0.6)
+    assert len(new["genuinely_new"]) == 2
+    # The prior taxonomy module really does exist and really does name peripheral nerve.
+    from canine_onc.escape import l6_neuroanatomical_taxonomy as prior
+
+    assert prior.PATTERNS_IDENTIFIED == 6
+    assert prior.SISO_COHORT_DOGS == 37
+    assert "peripheral nerve" in {pattern.name for pattern in prior.NAMED_PATTERNS}
+
+
+def test_report_186_phi_one_by_location_is_not_phi_one_by_delivery():
+    """Occlusion breaks the step from luminal position to drug delivery."""
+    patency = escape.the_patency_requirement()
+    assert patency["regimen"] == ("nitrosourea", "prednisolone")
+    assert patency["plasma_side_rate_per_day"] == pytest.approx(0.25)
+    assert patency["guarded_bar_per_day"] == pytest.approx(0.099)
+    assert patency["required_patent_fraction"] == pytest.approx(0.396)
+    assert patency["phi_is_one_by_location"] is True
+    assert patency["phi_is_one_by_delivery"] is False
+    assert patency["a_canine_patency_measurement_exists"] is False
+    assert patency["the_requirement_is_not_a_measurement"] is True
+    # The requirement must be a real constraint: strictly inside (0, 1).
+    assert 0.0 < patency["required_patent_fraction"] < 1.0
+
+
+def test_report_186_the_binding_pattern_was_already_named():
+    """L6's binding constraint is the perivascular residue, located before report 185."""
+    binding = escape.the_binding_pattern_was_already_named()
+    assert binding["binding_pattern"] == "perivascular"
+    assert binding["serving_arm_class"] == "none priced"
+    assert binding["glymphatic_route_is_coextensive"] is True
+    assert binding["glymphatic_rate_exists"] is False
+    assert binding["report_185_moved_the_binding_pattern"] is False
+
+    corr = escape.pattern_correspondence()
+    assert corr["fonti_patterns"] == 9
+    assert corr["siso_patterns"] == 6
+    assert corr["a_one_to_one_map_is_not_claimed"] is True
+    # Only correspondences the sources' own wording supports; the rest stay unmapped.
+    assert len(corr["supported_correspondences"]) == 2
+    assert len(corr["unmapped_fonti_patterns"]) == 6
+
+    decided = escape.decide_taxonomy_reconciliation()
+    assert decided["route_moved"] is False
+    assert decided["claims_already_held"] == 3
+    assert decided["binding_pattern_moved_by_report_185"] is False
+
+    claim = escape.taxonomy_reconciliation_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert len(escape.what_the_reconciliation_does_not_establish()) == 5
+
+    ReconciliationRow = type(rows_first := escape.report_185_claimed_a_novelty_the_repo_already_held()[0])
+    assert rows_first.claim
+    with pytest.raises(ValueError):
+        ReconciliationRow(claim="x", was_already_held=True, where="new in report 185", detail="d")
+
+    assert escape.program_closure_summary()["partial"] == ("L6",)

@@ -4957,6 +4957,13 @@ Corrects report 166's placeholder. Limits:
 
 ## Report 185 — L6 models one pattern of nine
 
+> **Corrected by report 186.** Report 185 called Fonti the only named taxonomy available.
+> The package already held one (Siso et al., PMID 27511313), and already recorded the
+> intravascular pattern's position outside the barrier and peripheral nerve's absence from
+> L6's partition. Three of five claims were already held; the per-pattern counts and the
+> occlusion correction are what survive. The binding pattern is the **perivascular**
+> residue, named before report 185.
+
 - **L6's deciding parameter covers 7 of 22 canine intracranial cases (31.8%).** It is a
   blood-brain-barrier penetration fraction, which presumes cells in the brain
   parenchyma. Against Fonti et al.'s named taxonomy (PMID 36899719), the patterns that
@@ -4979,3 +4986,29 @@ Corrects report 166's placeholder. Limits:
 - **Five of nine patterns have no separate canine count** in the source. None was
   invented; shares are computed only over the patterns it counts. Nine is the taxonomy's
   number, not a proof that nine is right.
+
+## Report 186 — the taxonomy was already there
+
+- **I built a second taxonomy module without checking for the first.** AGENTS.md requires
+  reuse before rebuilding; `l6_neuroanatomical_taxonomy` has carried Siso et al. (PMID
+  27511313, 37 dogs, 12 subtypes, six patterns, four named) all along. Three of report
+  185's five claims were already in the package, including the intravascular pattern's
+  luminal position and peripheral nerve's absence from L6's partition, the latter recorded
+  verbatim.
+- **What survives is narrower:** Fonti's per-pattern canine counts, which Siso's
+  retrievable abstract lacks, and one correction.
+- **The correction: phi = 1 by LOCATION is not phi = 1 by DELIVERY.** The existing claim
+  reasons that luminal cells see plasma-level drug. Fonti reports progressive occlusion of
+  those vessels with thrombosis, hemorrhage and infarction; a thrombosed vessel is not
+  perfused. Against the guarded bar the case regimen needs **at least 39.6% of affected
+  vessels still patent**, and no canine measurement of that fraction exists.
+- **The requirement is not a measurement.** 39.6% is what would have to hold, not what
+  does, and it assumes the two arms' plasma-side rates add — the additivity assumption used
+  throughout, not separately verified for this pair.
+- **The open set grew.** The intravascular pattern is no longer safely *outside* the
+  sanctuary either, and it is the largest canine intracranial pattern.
+- **The binding pattern is unchanged and was already named:** the perivascular residue,
+  extravascular, non-focal, behind the glia limitans, serving arm class "none priced", with
+  the glymphatic route coextensive but **no rate attached**.
+- **The rest of the package was not audited for the same duplication**, so other modules
+  may also rebuild what already exists.

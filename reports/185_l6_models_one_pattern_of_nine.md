@@ -4,6 +4,15 @@
 **Route touched:** L6 (lymphoma). **Route moved:** no.
 **Module:** `canine_onc.escape.l6_pattern_resolved_sanctuary` (14 exports, 4 tests).
 
+> **Corrected by report 186.** This report called Fonti "the one named taxonomy
+> available". That is false: `canine_onc.escape.l6_neuroanatomical_taxonomy` already
+> carried one (Siso et al., PMID 27511313, 37 dogs, six patterns), and already recorded
+> both the intravascular pattern's position outside the barrier and peripheral nerve's
+> absence from L6's partition. Three of this report's five claims were already held. What
+> survives is the per-pattern canine counts and one correction to the existing
+> intravascular claim. L6's binding pattern remains the **perivascular** residue named
+> before this report.
+
 Report 182 found that a named external taxonomy exists and that L6's single cell does
 not resolve it. It named the re-enumeration and did not do it. This is that
 re-enumeration, and the result is adverse.
@@ -66,7 +75,7 @@ it applies here to me.
 ## What actually changed
 
 The programme spent seventy-odd reports tuning a blood-brain-barrier penetration
-fraction. Against the one named taxonomy available, **that parameter was never the
+fraction. Against a named taxonomy (see report 186's correction), **that parameter was never the
 binding constraint for most canine cases.** That is a more useful finding than another
 decimal place on φ, and it is worse news for the programme, which is the honest
 direction.

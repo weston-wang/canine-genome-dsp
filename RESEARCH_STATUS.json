@@ -2168,6 +2168,26 @@
         "does_not_close_the_route": "route_moved: False; no pattern is priced; enumeration_complete_against_the_named_taxonomy: False. L6 remains PARTIAL and the programme remains NOT DURABLE.",
         "deliberately_not_done": "No pattern is priced against a pattern-specific requirement, no arm is scored per pattern, and the five patterns the source does not count separately were left uncounted rather than estimated.",
         "falsifier": "A canine CNS lymphoma series that reports treatment response stratified by pathological pattern would test whether the pattern mix predicts outcome; a canine measurement of drug delivery to occluded versus patent vessels in intravascular lymphoma would resolve the ambiguous direction; and a prospective series of dogs presenting for treatment (rather than referral pathology) could show a different pattern mix from this one."
+      },
+      {
+        "id": "CP-160",
+        "title": "Report 185's taxonomy was already in the package; what survives is the per-pattern counts and one correction to the intravascular claim",
+        "report": "reports/186_the_taxonomy_was_already_there.md",
+        "module": "canine_onc.escape.l6_taxonomy_reconciliation",
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED",
+        "scope": "population",
+        "corrects": [
+          "CP-159",
+          "CP-158"
+        ],
+        "what_cp_159_got_wrong": "CP-158 and CP-159 said a named external taxonomy for canine nervous-system lymphoma 'is now available' and called Fonti et al. 'the one named taxonomy available'. canine_onc.escape.l6_neuroanatomical_taxonomy had carried one all along: Siso et al., Vet Pathol 54(1):53-60, 2017 (PMID 27511313), 37 dogs, 12 lymphoma subtypes, six anatomically based patterns, four named in the retrievable abstract including peripheral nerve. That module also already held the intravascular pattern's position outside the barrier (THE_INTRAVASCULAR_PATTERN_IS_NOT_A_SANCTUARY) and recorded peripheral nerve as 'absent from the platform's L6 partition entirely'. Three of report 185's five claims were already in the package. No check for an existing taxonomy module was made, which is the reuse rule AGENTS.md states.",
+        "what_survives": "Fonti's per-pattern canine counts (IVL 10/22 intracranial, IP 6/22, LC 1/22, NL 13/45), which Siso's retrievable abstract does not give, and one correction to a load-bearing statement.",
+        "the_correction": "phi = 1 by LOCATION is not phi = 1 by DELIVERY. The existing claim reasons that luminal cells see plasma-level drug. Fonti reports progressive occlusion of those vessels with thrombosis, hemorrhage and infarction, consistently associated with the canine cases, and a thrombosed vessel is not perfused. Against the guarded bar 0.099/day the case regimen's plasma-side rate of 0.250/day requires at least 39.6% of affected vessels to remain patent. No canine measurement of that fraction exists, so the largest canine intracranial pattern is no longer safely outside the sanctuary either.",
+        "binding_pattern_unchanged": "The perivascular residue report 126 predicted, named in l6_neuroanatomical_taxonomy before report 185: extravascular, non-focal, behind the glia limitans, serving arm class 'none priced', with the glymphatic route coextensive with it and measured in the dog (PMID 29021222) but no rate attached. Report 185 did not move it.",
+        "does_not_close_the_route": "route_moved: False. The open set grew rather than shrank. L6 remains PARTIAL and the programme remains NOT DURABLE.",
+        "deliberately_not_done": "The patency fraction was not measured, the perivascular residue was not priced, Fonti's nine and Siso's six were mapped only where the sources' wording supports it, and the rest of the package was not audited for the same duplication.",
+        "falsifier": "A canine imaging or perfusion study quantifying the patent vessel fraction in cerebral intravascular lymphoma would settle whether that pattern is inside or outside the sanctuary; a measured glymphatic delivery rate in the dog would price the perivascular residue."
       }
     ],
     "proposed": [
