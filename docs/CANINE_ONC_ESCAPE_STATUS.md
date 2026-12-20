@@ -6418,3 +6418,45 @@ own transporter expression is unmeasured.
 
 **Route status.** `route_moved: False`. L6 remains **PARTIAL**; `program_closure_summary()` returns
 9 closed, `('L6',)` partial, `()` open, verdict **NOT DURABLE**.
+
+## Report 197 — `l6_effector_rate_factorisation` (L6, lymphoma)
+
+**Inventory.** New module, 18 exports, 4 tests. Every value is read from its owner — report 133's
+product and cycle bound, report 129's E:T bracket and phagocytic-index table, report 141's operator
+and growth bar, report 190's measured marked fraction. None is retyped; nothing is ported from
+another branch.
+
+**Result.** Report 133's resident effector rate is a **product**, not a rate, and its floor is the
+joint-worst corner of two factors of different kinds: an inter-tumour worst case (E:T, from a 30–50%
+TAM fraction) multiplied by a **genetic knockout** (the Ccr2-null arm of PMID 30602457, peripheral
+monocyte recruitment ablated). That product describes a low-TAM tumour in a CCR2-null host, and all
+86 prior L6 reports quoted their refusals at it.
+
+The compartment has been measured and does the opposite: the cytokine-activated human blood–nerve
+barrier induces **de novo CCL2 — the CCR2 ligand** — plus CXCL9/11, CCL20, ICAM-1, E- and
+P-selectin and VCAM-1, and supports a **>3-fold** rise in mononuclear leukocyte adhesion and
+migration under capillary-mimicking flow in healthy controls as well as patients, cut 59% by
+anti-αM-integrin and 64.2% by anti-ICAM-1 (PMID 22552879).
+
+Inverting report 141's operator for `r` instead of `p`: report 190's **measured** marked fraction of
+0.24 requires **0.4441/day**, the 13.5% point of report 133's bracket. At the recruitment-competent
+arm that is met across **100%** of the measured E:T bracket (**ROBUSTLY_CLOSED**, the first
+robustly-closed result at a *floor-relevant* corner in the sequence — report 194's were at the
+ceiling rate), and even the uncorrected arm meets it across 74.2%.
+
+**Not promoted.** The margin at the corrected arm's worst E:T is 1.0110×, falling to **0.9002×**
+under the margin guard — which **L6 does not apply**. A result that flips on a 10% guard is not a
+closure, and both factors remain transferred into a compartment where report 133 states no
+phagocytic index exists in any species.
+
+**Recommended, not performed:** apply the margin guard to L6. It is the conservative act, and it
+moves five other routes' published arithmetic, so it belongs in its own report.
+
+**New defect class — arm class.** One arm of a multi-arm experiment enforced as a bound when the arm
+encodes a manipulation the subject does not have. Sibling to report 190's unit class and report
+193's endpoint class; invisible to all three dimensional censuses. No detector built. Recorded
+beside it: a product of independently bracketed factors read at a joint worst corner whose
+constituent conditions never co-occur, which `corner_pessimism_audit` does not check for.
+
+**Route status.** `route_moved: False`. L6 remains **PARTIAL**; `program_closure_summary()` returns
+9 closed, `('L6',)` partial, `()` open, verdict **NOT DURABLE**.

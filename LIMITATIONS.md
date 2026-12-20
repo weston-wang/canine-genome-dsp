@@ -5373,3 +5373,43 @@ cap, plasma exposure, barrier efflux — while the fourth term, a measured marke
 been measured for any pharmacological candidate at all. Testing one term per report is why
 eighty-six reports produced refutations and no closure. A future report proposing a marking node
 should state all four terms up front and say which it can satisfy.
+
+## Report 197 — the effector-rate factorisation (`l6_effector_rate_factorisation`)
+
+1. **The phagocytic index increment remains a transfer.** Both arms are mouse CNS microglia in
+   orthotopic glioma (PMID 30602457). Report 133 states that no nerve-specific phagocytic index
+   exists in any species. Correcting which *arm* is read does not make the value canine, or nerve.
+2. **The effector-to-target ratio is human glioma**, derived from a tumour-associated macrophage
+   fraction, not a measured effector density in nerve.
+3. **The trafficking evidence is in vitro.** PMID 22552879 is a cytokine-activated human blood–nerve
+   barrier model. It establishes the compartment is recruitment-competent; it is not an in vivo E:T,
+   and the >3-fold figure is **deliberately not multiplied into E:T anywhere** in the module.
+4. **The 3-fold figure is the paper's own lower bound** on a "> 3-fold" statement, at experimental
+   cytokine doses, not the inflammation a marking schedule would actually cause.
+5. **The margin is 1.0110× unguarded and 0.9002× guarded.** A result that flips on a 10% guard is
+   not a closure.
+6. **L6 does not apply the margin guard** (`routes_applying_the_guard` = L4, L5, L7, L8, L10), and
+   this report *recommends* applying it rather than doing so. Until that is settled, L6's arithmetic
+   is quoted against a bar five other routes would not accept. **This is now a live inconsistency,
+   not a dormant one.**
+7. **Report 120's spatial rule applies independently.** If E:T varies within the endoneurium, the
+   least accessible sub-region sets the requirement and the bracket's low end is not its floor.
+8. **The marking term is untouched.** The 0.24 is report 190's measurement in its own system;
+   whether it holds in canine lymphoma in nerve is unmeasured.
+9. **Reports 141, 194 and 196 all quote the uncorrected floor** and are *not* rewritten. Their
+   arithmetic stands as published and the dependency is recorded here instead. A reader comparing
+   reports will find the floor quoted two ways; this is the reason.
+
+### Arm class — a third defect class, named and not detected
+
+Report 190 found a **unit**-class defect, report 193 an **endpoint**-class defect, and this is an
+**arm**-class defect: one arm of a multi-arm experiment enforced as a bound when that arm encodes an
+experimental manipulation the subject does not have. All three are invisible to
+`defect_class_audit`, `bound_enforcement_audit` and `kind_agreement_audit`, because the value, its
+units and its dimension are all correct — only the arm it was drawn from is wrong. No detector
+exists for any of the three.
+
+A second, distinct finding: **a product of independently bracketed factors read at its joint worst
+corner.** `corner_pessimism_audit` checks that values sit at the pessimistic end of their own
+brackets; nothing checks whether a *product* is being read at a joint corner whose constituent
+conditions never co-occur. `r`'s floor was such a corner for 86 reports.

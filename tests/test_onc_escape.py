@@ -23076,12 +23076,13 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed; 251 since report 193
     # declared the canine total-body rescue constants and 253 since report 194 declared the
     # Piezo1 cohort constants, 256 since report 195 declared the measured ChEMBL ADMET
-    # constants and 258 since report 196 declared the canine serum and barrier-cohort
+    # constants, 258 since report 196 declared the canine serum and barrier-cohort
+    # constants and 259 since report 197 declared the barrier trafficking fold
     # constants, all correctly typed by dimension. The
     # substantive invariant is below -- constant resolution must surface no finding the base
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
-    assert result["constants_with_an_inferable_kind"] == 258
+    assert result["constants_with_an_inferable_kind"] == 259
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -25403,6 +25404,111 @@ def test_report_196_the_barrier_is_measured_and_the_route_does_not_move() -> Non
     assert claim.provenance.scope_fraction == 0.75
     assert len(claim.provenance.stipulated_inputs) == 3
     assert len(escape.what_the_taxonomy_check_does_not_establish()) == 8
+
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] != "DURABLE"
+
+
+def test_report_197_the_effector_rate_is_a_product_not_a_rate() -> None:
+    """Report 133's floor is built from the low end of two factors of different kinds."""
+    factors = escape.the_floor_multiplies_a_knockout_by_a_worst_case()
+    assert "r = (E:T) x" in str(factors["the_rate_is_a_product"])
+    assert math.isclose(float(factors["per_day_factor"]), 12.0, abs_tol=1e-6)
+    arms = factors["dpi_arms"]
+    assert math.isclose(arms["Ccr2 null"], 0.078, abs_tol=1e-9)
+    assert math.isclose(arms["Ccr2 heterozygous"], 0.106, abs_tol=1e-9)
+    assert math.isclose(float(factors["arm_ratio"]), 1.3590, abs_tol=1e-3)
+    # The low ends are different kinds of quantity, and the module says which is which.
+    assert "inter-tumour worst case" in str(factors["et_low_end_is"])
+    assert "genetically ablated" in str(factors["dpi_low_end_is"])
+    assert "no patient" in str(factors["what_the_joint_corner_describes"])
+    # Report 133's reason is quoted, not ignored.
+    assert "microglia-only" in str(factors["report_133_stated_its_reason"])
+
+    assert math.isclose(escape.effector_rate_per_day(0.35299, 0.078), 0.33039, abs_tol=1e-4)
+    for bad in ((0.0, 0.078), (0.35, 0.0), (-1.0, 0.078)):
+        with pytest.raises(ValueError):
+            escape.effector_rate_per_day(*bad)
+
+
+def test_report_197_the_operator_is_inverted_for_the_rate() -> None:
+    """``required_resident_rate`` solves report 141's multiplier for r, and reports impossibility."""
+    assert math.isclose(escape.required_resident_rate(0.24, 0.090), 0.44413, abs_tol=1e-4)
+    assert math.isclose(escape.required_resident_rate(0.24, 0.099), 0.49880, abs_tol=1e-4)
+    # A larger marked fraction needs a smaller rate, and vice versa.
+    assert escape.required_resident_rate(0.50, 0.090) < escape.required_resident_rate(0.24, 0.090)
+    # Below p = 1 - exp(-g) no finite rate suffices; that is reported as None, not clamped.
+    assert escape.required_resident_rate(0.080, 0.090) is None
+    assert escape.required_resident_rate(0.090, 0.090) is not None
+    for bad in ((0.0, 0.090), (1.5, 0.090), (0.24, 0.0)):
+        with pytest.raises(ValueError):
+            escape.required_resident_rate(*bad)
+
+
+def test_report_197_the_compartment_is_recruitment_competent() -> None:
+    """The barrier induces the ligand of the receptor the floor arm deletes."""
+    barrier = escape.the_barrier_induces_the_ligand_the_floor_arm_deletes()
+    assert "CCL2" in barrier["de_novo_chemokines"]
+    assert "CCR2 ligand" in str(barrier["ccl2_is"])
+    assert barrier["mononuclear_trafficking_fold"] == escape.BNB_TRAFFICKING_FOLD_ON_ACTIVATION == 3.0
+    assert barrier["in_healthy_controls_too"] is True
+    blockade = barrier["traffic_is_receptor_driven_not_leak"]
+    assert blockade["anti_alpha_m_integrin_reduction"] == escape.BNB_ALPHA_M_BLOCKADE_REDUCTION
+    assert math.isclose(escape.BNB_ICAM1_BLOCKADE_REDUCTION, 0.642, abs_tol=1e-9)
+    # The three-fold figure acts on E:T and is deliberately not multiplied into it.
+    assert "not used as one here" in str(barrier["what_it_is_not"])
+
+    assert dict(escape.RECRUITMENT_ARMS)["microglia, Ccr2 heterozygous"].startswith("recruitment")
+    corner = escape.effector_rate_corner("microglia, Ccr2 heterozygous", 0.35299, 0.090)
+    assert corner is not None and corner.clears
+    assert math.isclose(corner.margin_fold, 1.0110, abs_tol=1e-3)
+    with pytest.raises(ValueError):
+        escape.EffectorRateCorner(
+            arm="a", arm_meaning="b", effector_to_target=0.0,
+            phagocytic_index_increment=0.1, required_per_day=0.4,
+        )
+
+
+def test_report_197_the_floor_moves_and_the_route_does_not() -> None:
+    """The measured marking fraction suffices over the corrected bracket; L6 stays PARTIAL."""
+    shares = escape.corrected_versus_current_floor()
+    assert math.isclose(
+        shares["unguarded"]["share_clearing"]["microglia, Ccr2 heterozygous"], 1.0, abs_tol=1e-6
+    )
+    assert math.isclose(
+        shares["unguarded"]["share_clearing"]["microglia, Ccr2 null"], 0.7418, abs_tol=1e-3
+    )
+    assert math.isclose(
+        shares["guarded"]["share_clearing"]["microglia, Ccr2 heterozygous"], 0.9170, abs_tol=1e-3
+    )
+
+    guard = escape.the_guard_should_apply_to_l6()
+    assert guard["l6_applies_it"] is False
+    assert guard["the_guard_flips_the_corner"] is True
+    assert "recommended and not performed" in str(guard["recommendation"])
+
+    combination = escape.the_closing_combination()
+    assert len(combination) == 3
+    assert combination[0]["status"] == "MEASURED"
+    assert "cd47_phagocytic_arm" in str(combination[1]["arm_the_platform_owns"])
+    assert "l6_mobilisation_arm" in str(combination[2]["arm_the_platform_owns"])
+
+    decision = escape.decide_effector_rate_factorisation()
+    assert decision["route_moved"] is False
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["program_partial"] == ("L6",)
+    verdicts = decision["sweep_verdicts"]
+    # The corrected arm is robustly closed on the unguarded bar; nothing else is.
+    assert verdicts["effector_to_target__heterozygous__unguarded"] == "ROBUSTLY_CLOSED"
+    assert verdicts["effector_to_target__null__unguarded"] == "PARAMETER_SENSITIVE"
+    assert verdicts["effector_to_target__heterozygous__guarded"] == "PARAMETER_SENSITIVE"
+
+    claim = escape.effector_rate_factorisation_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert len(escape.what_the_factorisation_does_not_establish()) == 9
 
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)

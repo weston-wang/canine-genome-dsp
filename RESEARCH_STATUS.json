@@ -2591,6 +2591,29 @@
         "endpoint_class_hazard_flagged": "the canine 12.5 ng/mL ceiling is an ACUTE electrocardiographic observation over ten minutes after graded d.c. shocks, repeated at 2 and 24 h; it is not a chronic tolerated exposure, and report 194's schedule asks for months. Named before it is relied on, unlike report 193's TBI budget which was found after the fact",
         "falsification": "a cardiac glycoside congener that is not a P-glycoprotein substrate, since the non-small-molecule route is already priced and open by CP-124 (report 125, dCelyvir), together with the one number no member of the class has in any species: a measured ecto-calreticulin-positive fraction at a concentration the compartment actually sees",
         "status": "THE CLASS IS WIDER THAN CLAIMED, THE SECOND MEMBER IS REFUTED AT THE BARRIER, ROUTE STILL OPEN"
+      },
+      {
+        "id": "CP-171",
+        "report": "reports/197_the_effector_rate_was_a_product_and_its_floor_described_no_patient.md",
+        "module": "canine_onc.escape.l6_effector_rate_factorisation",
+        "claim": "Report 133's resident effector rate is not a measured rate but a product, E:T x phagocytic-index-increment / cycle-bound, whose floor is built from the low end of each factor. The two low ends are different kinds of quantity: the E:T low end is an inter-tumour worst case from a 30-50% tumour-associated macrophage fraction, while the increment's low end is the CCR2-null arm of PMID 30602457, in which peripheral monocyte recruitment is genetically ablated. Their product describes a low-TAM tumour in a CCR2-null host, and all 86 prior L6 reports quoted their refusals at it. The compartment itself has been measured and does the opposite: the cytokine-activated human blood-nerve barrier induces de novo CCL2, the CCR2 ligand, plus CXCL9, CXCL11, CCL20, ICAM-1, E- and P-selectin and VCAM-1, and supports a more than three-fold increase in mononuclear leukocyte adhesion and migration under capillary-mimicking flow in healthy controls as well as patients, reduced 59% by anti-alphaM-integrin and 64.2% by anti-ICAM-1 (PMID 22552879). Inverting report 141's operator for r rather than p, report 190's measured marked fraction of 0.24 requires 0.4441/day at a daily interval - the 13.5% point of report 133's bracket, not its ceiling. At the recruitment-competent arm that is met across 100% of the measured E:T bracket (ROBUSTLY_CLOSED), and even the uncorrected arm meets it across 74.2%.",
+        "grade": "TRANSFERRED",
+        "scope": "stratum",
+        "scope_fraction": 0.75,
+        "corrects": [
+          "CP-170"
+        ],
+        "builds_on": [
+          "CP-170"
+        ],
+        "defect_class": "arm class (new; named here, detector not built): one arm of a multi-arm experiment enforced as a bound when the arm encodes an experimental manipulation the subject does not have. Sibling to CP-164's unit class and CP-167's endpoint class, and invisible to all three dimensional censuses because the value, its units and its dimension are all correct. A second finding beside it: a product of independently bracketed factors read at a joint worst corner whose constituent conditions never co-occur, which report 157's corner-pessimism audit does not check for",
+        "monte_carlo": "4 sweeps x 2002 samples over report 129's measured E:T bracket, two arms x two bars: the recruitment-competent arm on the unguarded bar is ROBUSTLY_CLOSED at 1.0000, the first robustly-closed result at a floor-relevant corner in the sequence (CP-168's were at the ceiling rate); the other three are PARAMETER_SENSITIVE",
+        "route_moved": false,
+        "why_not_promoted": "the margin at the corrected arm's worst E:T is 1.0110x and falls to 0.9002x under the margin guard, which L6 does not apply (routes_applying_the_guard is L4, L5, L7, L8, L10); a result that flips on a 10% guard is not a closure. Both factors also remain transferred from mouse CNS microglia and human glioma into canine peripheral nerve, where report 133 states no phagocytic index exists in any species. Report 120's spatial rule applies independently",
+        "recommendation_not_performed": "apply the margin guard to L6. Conservative and honest, but it moves five other routes' published arithmetic and belongs in its own report",
+        "named_combination": "marking at the measured 0.24 (report 190, MEASURED) + the recruitment-competent phagocytic index increment 0.1060 (cd47_phagocytic_arm; Hu5F9-G4 is PMID 30602457's own agent) + an effector-to-target ratio above 0.3921 under the guarded bar (l6_mobilisation_arm, AMD3100 in 18 dogs); 91.7% of the measured E:T bracket already lies above that threshold",
+        "falsification": "a phagocytic index increment and an effector-to-target ratio measured in peripheral nerve, in any species, under an opsonising arm with monocyte recruitment intact; failing that, a canine E:T in nerve above 0.3921 closes the route's arithmetic at the guarded bar while leaving the increment transferred",
+        "status": "THE FLOOR WAS A KNOCKOUT TIMES A WORST CASE; THE MEASURED MARKING FRACTION SUFFICES OVER THE CORRECTED BRACKET; THE TRANSFER AND THE MARGIN KEEP THE ROUTE OPEN"
       }
     ],
     "proposed": [
