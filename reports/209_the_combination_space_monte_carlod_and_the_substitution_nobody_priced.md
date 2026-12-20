@@ -1,5 +1,8 @@
 # Report 209 — The combination space, Monte Carlo'd, and the substitution nobody had priced
 
+> **Report 212 widens this report's substituting rate.** The 0.016142/day detachment rate and its '82.5% of report 121's standalone threshold' both descend from `l6_migration_resolution`'s chain with ingress and attachment pinned at 1.0/day, neither of which is swept anywhere. The threshold they are measured against itself spans 0.716x to 6.371x across those coefficients, with one corner unmeetable. Not withdrawn; widened.
+
+
 > **Report 210 qualifies this report's substitution.** The 0.016142/day detachment rate is leptomeningeal — detachment from the pia-arachnoid. Report 210 resolved the arm table against the four-stratum compartment and found the BINDING stratum is peripheral nerve, behind a different barrier. Spending this rate there would be the compartment-class transfer this report itself named, so report 210 refuses it against this report's own number. Report 210 also finds that the independence reported here holds in the *aggregate* and does NOT hold inside the binding stratum, where engagement and egress are two terms of one additive requirement and are super-additive by 1.40x. Both results are correct; they answer different questions.
 
 

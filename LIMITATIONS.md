@@ -6025,3 +6025,63 @@ cells). Limits:
 - A negative result on a structural assumption is weaker than a positive result on a mechanism.
   L6 remains **PARTIAL** with all three conjuncts unmet; `route_moved` is `False`; the programme
   verdict remains **NOT DURABLE**.
+
+## Report 212 — two transport coefficients pinned where a sweep was promised
+
+- `l6_migration_resolution`'s limitations list states that "`delta`, `sigma` and the attachment
+  rate are not measured in dogs; **they are swept**." Its `_measured_chain` **pins**
+  `ingress_per_day = 1.0` and `attachment_per_day = 1.0`, and `required_kill_at_detachment`'s
+  docstring calls the result "everything else measured". **No sweep over either exists anywhere in
+  `canine_onc`**; no module outside `l6_migration_resolution` mentions attachment at all. The
+  prose and the code disagree, and three reports' numbers descend from the code.
+- The ingress pin is **5× above the top of the range** report 120's neutrality result
+  (`egress_relieves_and_ingress_is_neutral`, ingress 0.001–0.2/day) was computed over — and that
+  result was computed with `two_compartment_abscissa`, a **two**-compartment system with **no
+  adherent compartment and therefore no attachment term**, while the pin is used in a
+  **three**-compartment generator. The model neutrality was shown in is exactly the model that
+  cannot exhibit the interaction found here. **Report 120's result is not withdrawn** — it is
+  correct in its own model and over its own range.
+- Re-solving report 121's threshold across four decades of ingress and three of attachment gives
+  **0.014006/day (0.716×) to 0.124583/day (6.371×)**, with the pinned 0.019554/day mid-range, and
+  at `(ingress 100, attachment 10)` **no detachment rate up to 1/day meets the requirement at all**.
+  `GridCorner` structurally refuses to report a fold against a threshold that does not exist.
+- **Neither coefficient is neutral jointly.** The fold four decades of ingress buys rises
+  monotonically with attachment: 1.0785× → 1.7825× → **8.5471× at the pin** → unbounded. An
+  interaction is invisible to any sweep that moves one coefficient at a time, and every sweep in
+  this package moves one coefficient at a time. Among attachment values whose corners are all
+  meetable, the pin is the one **least favourable to its own neutrality result**.
+- **Nothing is withdrawn.** A pinned point in an unmeasured range is as defensible as any other
+  point in it. What is withdrawn is the licence to read report 121's 35.4-day half-life, report
+  209's 0.016142/day substituting rate and its "82.5% of the standalone threshold", and report
+  210's relief table, as though the range behind them were narrow. They are corner values of a
+  two-coefficient family, and any margin quoted against them inherits the same spread.
+- **The grid's decades are this module's choice, not a bracket** — the same defect form report 150
+  opened, stated rather than hidden. The grid is twelve corners, not a Monte Carlo: each meetable
+  corner costs a 60-step bisection over a power iteration (~35 s), so the recorded grid is
+  reproduced by `threshold_at()` on demand and a test pays for two corners, including the pinned
+  one, which must agree with report 121's own solver.
+- **Not checked:** the egress rate, the third coefficient in the same chain (it at least descends
+  from a measurement). **Not built:** any detector for the general form — a module whose prose
+  promises a sweep its code does not run. Finding one instance says nothing about how many exist.
+- No closed route is affected: the chain is reached by `l6_migration_resolution`,
+  `l6_mobilisation_arm` and `l6_combination_space` only. L6 remains **PARTIAL** with all three
+  conjuncts unmet; `route_moved` is `False`; the verdict remains **NOT DURABLE**.
+
+### Report 212, addendum — two detector defects exposed, one in this programme's own fix
+
+- **Second false-positive mode in the duplicate detector.** `audit_dependent_quantities` keys on
+  **value**, so the first element of `INGRESS_NEUTRALITY_WAS_SHOWN_OVER = (0.001, 0.01, 0.05, 0.2)`
+  — a faithful record of the range report 120 swept, read off that module's own source — is
+  reported as duplicate ownership against `identifiability._BETA_GRID`. An element of a recorded
+  range is not an owned quantity. **The constant is not changed**: editing a record to dodge a
+  detector would falsify the record. The count is repinned 13 → 14 with the reason at the pin.
+  Recorded, not repaired.
+- **Third bite of report 208's staleness false-positive mode, on its own fix.** Report 209 repinned
+  that test to `reports_behind <= 1` — an **absolute** pin sitting directly beneath a comment
+  stating the absolute value is "NOT pinned" — plus a `/ 50` ratio pin that is no more stable,
+  since both routes' counts grow and no ratio of them is invariant. Adding reports 211 and 212 took
+  L6 to 2 and broke both. That is the same prose-versus-code defect report 212 documents in
+  `l6_migration_resolution`, committed two reports earlier in the fix for a false positive, and
+  exposed only by adding two more modules. Repinned to the **ordinal** invariant — a predicate's
+  cited report only moves forward when someone edits it, so L6's stays the most current of the nine
+  whatever is added next. Recorded, not excused.

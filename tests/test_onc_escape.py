@@ -14873,7 +14873,14 @@ def test_report_119_finding_counts_are_pinned() -> None:
     )
 
     assert len(unowned_rate_literals()) == 1
-    assert len(duplicate_ownership()) == 13
+    # 13 -> 14 at report 212. l6_pinned_transport_coefficients records report 120's tested
+    # ingress range INGRESS_NEUTRALITY_WAS_SHOWN_OVER = (0.001, 0.01, 0.05, 0.2), read off
+    # that module's own source, and its first element collides with identifiability._BETA_GRID.
+    # This is a SECOND FALSE-POSITIVE MODE of the duplicate detector, found the way report 209
+    # found report 208's: it keys on VALUE, so an element of a recorded range is read as an
+    # owned quantity. The constant is not changed -- it is a faithful record of what report 120
+    # swept, and editing it to dodge a detector would falsify the record. Recorded, not repaired.
+    assert len(duplicate_ownership()) == 14
     prose = prose_only_values()
     assert len(prose) == 10
     # Pin which values are involved, so a different value appearing still trips this test.
@@ -21018,7 +21025,14 @@ def test_report_155_the_duplicate_detector_keys_on_significant_figures() -> None
     from canine_onc.escape import audit_dependent_quantities
 
     audit = audit_dependent_quantities()
-    assert len(audit["duplicate_ownership"]) == 13
+    # 13 -> 14 at report 212. l6_pinned_transport_coefficients records report 120's tested
+    # ingress range INGRESS_NEUTRALITY_WAS_SHOWN_OVER = (0.001, 0.01, 0.05, 0.2), read off
+    # that module's own source, and its first element collides with identifiability._BETA_GRID.
+    # This is a SECOND FALSE-POSITIVE MODE of the duplicate detector, found the way report 209
+    # found report 208's: it keys on VALUE, so an element of a recorded range is read as an
+    # owned quantity. The constant is not changed -- it is a faithful record of what report 120
+    # swept, and editing it to dodge a detector would falsify the record. Recorded, not repaired.
+    assert len(audit["duplicate_ownership"]) == 14
     assert audit["no_drift_detected"] is True
 
 
@@ -23191,7 +23205,9 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 268 -> 272 at report 211 (l6_bidirectional_seeding declares _GROWTH_PER_DAY,
     # BACKBONE_RATES_ABOVE_THE_BAR, FASTEST_OWNED_EGRESS_PER_DAY and
     # WORST_CORNER_MARGIN_FOLD; all four are correctly typed by dimension).
-    assert result["constants_with_an_inferable_kind"] == 272
+    # 272 -> 274 at report 212 (l6_pinned_transport_coefficients declares
+    # PINNED_INGRESS_PER_DAY and PINNED_ATTACHMENT_PER_DAY, both per-day rates).
+    assert result["constants_with_an_inferable_kind"] == 274
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -27482,10 +27498,21 @@ def test_report_208_conjunct_staleness_detector_finds_l6_six_reports_behind():
     # absolute value of L6's `reports_behind` is therefore not a stable invariant and is NOT
     # pinned. What is pinned is the structural result, which no later L6 report can erase:
     # L6's predicate is the most current of the nine by a wide margin.
+    # REPORT 212: report 209's repin was ITSELF an absolute pin (`<= 1`) sitting directly under a
+    # comment saying the absolute value is "NOT pinned", and a ratio pin (`/ 50`) that is no more
+    # stable -- both routes' counts grow, so no ratio of them is invariant either. Adding reports
+    # 211 and 212 took L6 to 2 and broke both. The same false-positive mode, biting its own fix.
+    # What is genuinely invariant is ORDINAL and monotone: a predicate's cited report only moves
+    # forward when someone edits it, so L6's predicate stays the most current of the nine and
+    # every other route stays stale, whatever gets added next.
     others = {r: row for r, row in rows.items() if r != "L6"}
-    assert l6["reports_behind"] <= 1
+    assert all(
+        l6["newest_report_cited_in_the_predicate"]
+        > row["newest_report_cited_in_the_predicate"]
+        for row in others.values()
+    )
+    assert l6["reports_behind"] < min(row["reports_behind"] for row in others.values())
     assert min(row["reports_behind"] for row in others.values()) >= 98
-    assert l6["reports_behind"] < min(row["reports_behind"] for row in others.values()) / 50
     # And every other route's predicate cites a report older than the newest naming it, which
     # turns report 199's per-route conjunct adjudication into a measurement.
     assert all(row["is_stale"] for row in others.values())
@@ -28081,3 +28108,170 @@ def test_report_211_does_not_move_l6_or_disturb_any_closure() -> None:
     assert any("weaker than a positive result on" in limit for limit in limits)
     # And names the four-stratum generalisation it did not build.
     assert any("four-compartment model" in limit for limit in limits)
+
+
+def test_report_212_two_coefficients_are_pinned_where_a_sweep_was_promised() -> None:
+    """The module's own limitations list says swept; _measured_chain pins at 1.0."""
+    import inspect
+
+    from canine_onc.escape import l6_migration_resolution
+    from canine_onc.escape.l6_pinned_transport_coefficients import (
+        PINNED_ATTACHMENT_PER_DAY,
+        PINNED_INGRESS_PER_DAY,
+        THE_PROMISE_AND_THE_PIN,
+        the_pin_is_not_swept_anywhere,
+    )
+
+    # The promise is in the owner's docstring, verbatim.
+    assert "they are swept" in l6_migration_resolution.__doc__
+    assert "attachment rate are not measured in dogs" in l6_migration_resolution.__doc__
+    # The pin is in the owner's code, verbatim.
+    source = inspect.getsource(l6_migration_resolution._measured_chain)
+    assert "ingress_per_day=1.0" in source
+    assert "attachment_per_day=1.0" in source
+    assert PINNED_INGRESS_PER_DAY == 1.0
+    assert PINNED_ATTACHMENT_PER_DAY == 1.0
+    # And required_kill_at_detachment calls the result "everything else measured".
+    assert "everything else measured" in l6_migration_resolution.required_kill_at_detachment.__doc__
+
+    result = the_pin_is_not_swept_anywhere()
+    assert result["no_sweep_exists"] is True
+    assert result["modules_sweeping_attachment"] == ()
+    assert result["only_its_owner_mentions_it"] is True
+    assert "promise and the code disagree" in THE_PROMISE_AND_THE_PIN
+
+
+def test_report_212_the_neutrality_result_does_not_reach_the_pin() -> None:
+    """Report 120's neutrality was shown over ingress <= 0.2, in a two-compartment model."""
+    import inspect
+
+    from canine_onc.escape import l6_migration_resolution
+    from canine_onc.escape.l6_pinned_transport_coefficients import (
+        INGRESS_NEUTRALITY_WAS_SHOWN_OVER,
+        the_neutrality_result_does_not_reach_the_pin,
+    )
+
+    # The range is read off report 120's own result, not restated.
+    source = inspect.getsource(l6_migration_resolution.egress_relieves_and_ingress_is_neutral)
+    assert "two_compartment_abscissa" in source
+    assert "attachment" not in source
+    for rate in INGRESS_NEUTRALITY_WAS_SHOWN_OVER:
+        assert repr(rate) in source or f"{rate}" in source
+
+    result = the_neutrality_result_does_not_reach_the_pin()
+    assert result["top_of_that_range_per_day"] == 0.2
+    assert result["fold_above_the_tested_top"] == pytest.approx(5.0, abs=1e-12)
+    assert result["the_model_differs_not_only_the_range"] is True
+    assert "cannot exhibit it" in result["and_the_missing_compartment_is_the_interacting_one"]
+    # Report 120 is narrowed, not withdrawn, and the record says so.
+    assert "report_120s_result_is_not_withdrawn" in result
+    assert "correct where it was computed" in result["report_120s_result_is_not_withdrawn"]
+    assert "Nothing here contradicts that" in result["report_120s_result_is_not_withdrawn"]
+
+
+def test_report_212_the_coefficients_interact_and_one_corner_is_unmeetable() -> None:
+    """The fold ingress buys rises with attachment; at the top corner no rate suffices."""
+    from canine_onc.escape.l6_pinned_transport_coefficients import (
+        THRESHOLD_GRID,
+        UNMEETABLE_CORNER,
+        GridCorner,
+        grid_corners,
+        the_coefficients_interact,
+    )
+
+    assert len(THRESHOLD_GRID) == 12
+    corners = grid_corners()
+    assert len(corners) == 12
+    unmeetable = [c for c in corners if c.is_unmeetable]
+    assert len(unmeetable) == 1
+    assert (unmeetable[0].ingress_per_day, unmeetable[0].attachment_per_day) == UNMEETABLE_CORNER
+    assert unmeetable[0].fold_vs_pinned is None
+
+    result = the_coefficients_interact()
+    assert result["ingress_fold_rises_with_attachment"] is True
+    assert result["fold_at_the_lowest_attachment"] == pytest.approx(1.0785, abs=1e-3)
+    assert result["fold_at_the_pinned_attachment"] == pytest.approx(8.5471, abs=1e-3)
+    assert result["neither_is_neutral_jointly"] is True
+    assert "one coefficient at a time" in result["why_a_one_at_a_time_sweep_cannot_see_it"]
+    assert "least favourable to its own neutrality" in result[
+        "and_neutrality_fails_hardest_at_the_pin"
+    ]
+
+    # Reporting a fold against a threshold that does not exist is structurally refused.
+    with pytest.raises(ValueError, match="unmeetable corner has no threshold"):
+        GridCorner(
+            ingress_per_day=100.0,
+            attachment_per_day=10.0,
+            threshold_per_day=None,
+            fold_vs_pinned=99.0,
+        )
+
+
+def test_report_212_the_recorded_grid_reproduces_from_the_solver() -> None:
+    """A recorded grid must be reproducible, and the pinned corner must match its owner.
+
+    Only two corners are checked. Each meetable corner costs a 60-step bisection over a power
+    iteration (~35 s), so the cheap unmeetable corner and the one corner that matters -- the pin,
+    which must agree with report 121's own solver -- are the ones paid for.
+    """
+    from canine_onc.escape.l6_mobilisation_arm import required_detachment_per_day
+    from canine_onc.escape.l6_pinned_transport_coefficients import (
+        PINNED_ATTACHMENT_PER_DAY,
+        PINNED_INGRESS_PER_DAY,
+        UNMEETABLE_CORNER,
+        threshold_at,
+    )
+
+    # The unmeetable corner is instant: the requirement fails at the bracket's top.
+    assert threshold_at(*UNMEETABLE_CORNER) is None
+
+    # The pinned corner must reproduce report 121's published threshold.
+    reproduced = threshold_at(PINNED_INGRESS_PER_DAY, PINNED_ATTACHMENT_PER_DAY)
+    assert reproduced is not None
+    assert reproduced == pytest.approx(required_detachment_per_day().threshold_per_day, rel=1e-6)
+    assert reproduced == pytest.approx(0.019554, abs=1e-6)
+
+    with pytest.raises(ValueError, match="must be positive"):
+        threshold_at(0.0, 1.0)
+
+
+def test_report_212_widens_three_numbers_without_withdrawing_them() -> None:
+    """Reports 121, 209 and 210 inherit the pin; the route does not move."""
+    from canine_onc.escape.l6_pinned_transport_coefficients import (
+        decide_pinned_transport_coefficients,
+        the_downstream_numbers_inherit_the_pin,
+        what_the_pin_audit_does_not_establish,
+    )
+
+    downstream = the_downstream_numbers_inherit_the_pin()
+    assert downstream["report_121_threshold_per_day"] == pytest.approx(0.019554, abs=1e-6)
+    assert downstream["report_121_adherent_half_life_days"] == pytest.approx(35.448, abs=1e-3)
+    assert downstream["report_209_share_of_the_threshold"] == pytest.approx(0.825, abs=5e-3)
+    lo, hi = downstream["fold_range_over_the_grid"]
+    assert lo == pytest.approx(0.7163, abs=1e-3)
+    assert hi == pytest.approx(6.3713, abs=1e-3)
+    assert downstream["n_unmeetable_corners"] == 1
+    assert "as defensible as any other point" in downstream["the_numbers_are_not_withdrawn"]
+    assert "confined to L6" in downstream["no_closed_route_is_affected"]
+
+    decision = decide_pinned_transport_coefficients()
+    assert decision["nothing_is_withdrawn"] is True
+    assert decision["l6_status"] == ClosureStatus.PARTIAL.name == "PARTIAL"
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["route_moved"] is False
+    assert set(decision["conjuncts_unmet"]) == {
+        "barrier",
+        "magnitude",
+        "binding_stratum_served",
+    }
+
+    limits = what_the_pin_audit_does_not_establish()
+    assert len(limits) == 10
+    # The two detector defects this report exposed, one of them in its own programme's fix.
+    assert any("SECOND FALSE-POSITIVE MODE" in limit for limit in limits)
+    assert any("THIRD BITE" in limit for limit in limits)
+    assert any("does not close L6" in limit for limit in limits)
+    # It names its own grid as a choice, which is the defect form it is reporting.
+    assert any("this module's choice" in limit for limit in limits)
+    # And declines to generalise from one module to the package.
+    assert any("says nothing about how many other modules" in limit for limit in limits)

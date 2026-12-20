@@ -2888,6 +2888,19 @@
         ],
         "effect_on_the_verdict": "None. The check could have unseated closures -- every closed route is priced on a systemic decline rate -- and does not. L6 stays PARTIAL with barrier, magnitude and binding_stratum_served all unmet; route_moved is False; the programme verdict stays NOT DURABLE.",
         "left_unowned": "rho itself, unmeasured in every species. The four-stratum generalisation of the coupling (report 210 resolves L6 into four sub-compartments; this check is of a 2x2 system) is named and not built. The eigenvalue test is asymptotic and says nothing about time to clearance."
+      },
+      {
+        "id": "CP-186",
+        "capability": "Two unmeasured transport coefficients in l6_migration_resolution's chain -- ingress and attachment -- are pinned at 1.0/day where that module's own limitations list says they are swept, and no sweep over either exists anywhere in canine_onc. The ingress pin is 5x above the top of the range report 120's neutrality result was computed over, and is used in a three-compartment generator where that two-compartment result cannot apply. Re-solved jointly, report 121's threshold runs 0.716x to 6.371x the pinned value with one corner unmeetable, and the fold ingress buys rises monotonically with attachment from 1.0785x to 8.5471x, so the two interact and neither is neutral jointly. Reports 121, 209 and 210's numbers inherit the pin and are widened, not withdrawn.",
+        "claim_level": "computationally_predicted",
+        "module": "canine_onc.escape.l6_pinned_transport_coefficients",
+        "report": "reports/212_two_transport_coefficients_pinned_where_a_sweep_was_promised.md",
+        "grounds": "l6_migration_resolution's MigrationChain, _measured_chain, egress_relieves_and_ingress_is_neutral and its own limitations list (report 120); l6_mobilisation_arm's threshold solver, reproduced here and checked to agree at the pinned corner (report 121); l6_combination_space's substituting rate (report 209). Derived arithmetic only -- neither coefficient is measured in dogs, which is what report 120's limitations list itself says. The grid's decades are THIS MODULE'S CHOICE, not a bracket: the same defect form report 150 opened, stated rather than hidden. The grid is twelve corners, not a Monte Carlo.",
+        "agrees_with": [
+          "reports/211_the_two_compartment_model_is_triangular_and_nobody_declared_it.md"
+        ],
+        "effect_on_the_verdict": "None on the conjunction. L6 stays PARTIAL with barrier, magnitude and binding_stratum_served all unmet; route_moved is False; the programme verdict stays NOT DURABLE. No closed route is affected -- the chain is reached by three L6 modules only and no non-L6 route decider names any of them. The effect is on the STANDING of three downstream numbers, which are widened rather than withdrawn.",
+        "left_unowned": "Brackets for ingress and attachment, neither of which is measured in any species. The egress rate, the third coefficient in the same chain, is not checked here (it at least descends from a measurement). No detector was built for the general form -- a module whose prose promises a sweep its code does not run. Two detector defects were exposed and recorded rather than repaired: a second false-positive mode in audit_dependent_quantities, which keys on value and so reads an element of a recorded range as an owned quantity (count repinned 13 -> 14, constant unchanged); and a third bite of report 208's staleness false-positive mode, this time on report 209's own fix, which repinned an absolute value directly beneath a comment saying the absolute value was not pinned."
       }
     ],
     "proposed": [

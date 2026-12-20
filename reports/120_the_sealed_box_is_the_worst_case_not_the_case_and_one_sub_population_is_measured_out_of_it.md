@@ -1,5 +1,8 @@
 # Report 120 — The sealed box is the worst case, not the case, and one sub-population is measured out of it
 
+> **Report 212 finds that this report's swept coefficients are pinned downstream.** This report's limitations list says `delta`, `sigma` and the attachment rate 'are swept'. `_measured_chain` pins `ingress_per_day = 1.0` and `attachment_per_day = 1.0`, and no sweep over either exists anywhere in `canine_onc`. The ingress pin is **5x above the top of the range result 2's neutrality was computed over** (0.001-0.2/day), and is used in the three-compartment chain rather than the two-compartment `two_compartment_abscissa` that result was evaluated in -- a model with no attachment term, which is precisely the coefficient ingress interacts with. **Result 2 is not withdrawn**: it is correct in its own model and over its own range. What is withdrawn is the licence to carry it to the pin.
+
+
 **Status:** completed. **Route status changed: none. Verdict unchanged: NOT DURABLE (9 CLOSED / L6 PARTIAL / 0 OPEN).**
 
 ## The form nobody checked

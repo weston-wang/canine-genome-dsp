@@ -7017,3 +7017,34 @@ compartment.
 (`l6_intrathecal_arm`); the closed-form 2×2 exponential is `program_simulation`'s; the drugged
 egress scale is report 121's (`l6_mobilisation_arm`); the directional reading of PMID 32468322
 comes from report 210's refutation, read for what it asks rather than what it answers.
+
+### Report 212 — `l6_pinned_transport_coefficients`
+
+Finds that `l6_migration_resolution`'s chain **pins** two coefficients its own limitations list says
+are swept — `ingress_per_day = 1.0` and `attachment_per_day = 1.0` — and that no sweep over either
+exists anywhere in the package. The ingress pin is 5× above the top of the range report 120's
+neutrality result was computed over, and that result was computed in a **two**-compartment model with
+no attachment term, while the pin is used in a **three**-compartment generator. Re-solving report
+121's threshold jointly gives **0.716× to 6.371×** the pinned value with **one corner unmeetable**,
+and the fold ingress buys rises monotonically with attachment (1.0785× → 8.5471× at the pin →
+unbounded) — so the two **interact**, which no one-at-a-time sweep can see, and the pin is the
+meetable attachment value least favourable to its own neutrality result.
+
+Reports 121, 209 and 210's numbers inherit the pin and are **widened, not withdrawn**. Report 120's
+neutrality result is **not withdrawn** either. Sixth form of report 150's defect family: no bracket
+at all, where the module's own prose promises one. Confined to L6; no closed route affected.
+
+**L6 unchanged: PARTIAL, three unmet conjuncts, `route_moved = False`.**
+
+**Credit.** `MigrationChain`, `_measured_chain`, the neutrality result, the least-mobile rule and the
+honest limitations list that made this finding possible are report 120's; the threshold solver is
+report 121's (reproduced here and checked to agree at the pinned corner); the substituting rate is
+report 209's.
+
+**Report 212, addendum.** Exposed two detector defects, both recorded rather than repaired: (a) a
+second false-positive mode in `audit_dependent_quantities`, which keys on value and so reads an
+element of a recorded range (`INGRESS_NEUTRALITY_WAS_SHOWN_OVER`'s 0.001) as duplicate ownership —
+count repinned 13 → 14, constant unchanged, since editing a record to dodge a detector would falsify
+the record; and (b) a third bite of report 208's staleness false-positive mode, this time on report
+209's own fix, which repinned `reports_behind <= 1` directly beneath a comment stating the absolute
+value was not pinned. Repinned to the ordinal invariant.
