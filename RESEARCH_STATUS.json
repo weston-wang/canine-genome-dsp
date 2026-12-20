@@ -2113,6 +2113,23 @@
         "grade": "DERIVED",
         "falsifier": "a statement in the programme that BACKBONE_KILL_SWEEP's top is intended as a hypothetical BBB-penetrant agent rather than verdinexor, or a canine measurement of the nitrosourea's systemic kill rate differing from 0.150/day",
         "not_examined": "whether the other routes BACKBONE_KILL_SWEEP decides pair it with a matching penetration"
+      },
+      {
+        "id": "CP-157",
+        "title": "L6's finite four-infusion course was an eradication, forced by two canine sources",
+        "report": "reports/181_the_finite_course_was_an_eradication.md",
+        "module": "canine_onc.escape.l6_finite_course_eradication",
+        "claim_level": "computationally_predicted",
+        "summary": "A single surviving cell reaches lethal burden in 215-240 days at the programme's bar, and both dogs went ~2430 and ~1100 days OFF ALL THERAPY with no CNS relapse (PMID 37756055). A residual cell would therefore require compartment growth of at most 0.007958-0.008905/day (Case 1) or 0.017579-0.019672/day (Case 2), while the 18-dog cohort's 171-day median on the pinned 1.5048-log depth requires at least 0.020263/day (PMID 30022475) -- below which the inversion returns a NEGATIVE kill. All four corners are incompatible, so the burden was driven below one cell.",
+        "first_step_with_no_transfer": "Both sources are canine; this deduction needs no cross-species transfer, unlike CP-154's human CSF half-life. It is also a COUNT claim rather than a rate claim, which is the form report 039's criterion takes and the shape report 034 permits.",
+        "reproduction_check": "Separate and weaker. The two priced arms give compartment kill 0.130/day, net +0.040/day, so the observed courses deliver +2.293 and +1.807 logs. The requirement depends on FLUX_SWEEP_RANGES['cns_seeding_fraction'] = (1e-6, 1e-3), giving 0.89-4.89 logs. The priced course reproduces eradication only where the share is <= 2.51e-05, and at the least favourable corner (104-day course, 2.5e9 lethal burden) only below 8.20e-07, which is BENEATH the sweep floor. So the two dogs constrain a parameter the programme sweeps blindly, and report 150's check passes: the test can refuse, and across the upper two decades it does.",
+        "stratum": "Two eradications in two attempts give a Beta(3, 1) posterior under a uniform prior, whose 5th percentile is 0.05^(1/3) = 0.3684. Licensed statement: at least 36.8% of dogs are eradicated, at 95% credibility -- a lower bound, not a response rate. Graded MEASURED with scope='stratum' and scope_fraction=0.3684.",
+        "does_not_close_the_route": "Report 120's rule gives the requirement to the least accessible sub-population, so a stratum bounded below at 36.8% leaves up to 63% unaccounted for. L6 remains PARTIAL and the programme remains NOT DURABLE. What changed is the character of the gap: from 'no barrier-independent arm has a canine rate' to a canine mechanism with a censored shape, a bounded stratum, and one swept parameter carrying the sensitivity.",
+        "grade": "MEASURED",
+        "scope": "stratum",
+        "scope_fraction": 0.3684031498640387,
+        "falsifier": "a canine CNS lymphoma series showing relapse after a completed nimustine course at a rate inconsistent with a 36.8% floor, or a canine CNS measurement of compartment growth below 0.0203/day, which would reopen the residual-cell branch",
+        "deliberately_not_done": "FLUX_SWEEP_RANGES is NOT narrowed in code, no predicate is rewired, and L6 is NOT moved. The pinned depth and lethal-burden sweep were set for systemic lymphoma and are not canine CNS measurements; the continuous-rate approximation stands in for pulsed alkylator kinetics, inherited from report 180 and not fixed."
       }
     ],
     "proposed": [

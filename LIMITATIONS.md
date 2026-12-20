@@ -4843,3 +4843,25 @@ Corrects report 166's placeholder. Limits:
   eradication statement, not a steady-state rate, and report 180 does not price it.
 - **The other routes are not audited for the same defect**, although
   `BACKBONE_KILL_SWEEP` decides several of them.
+
+## Report 181 — the finite-course eradication
+
+- **A stratum is not a population, and L6 is not closed.** Two eradications in two
+  attempts bound the eradicated fraction below at 36.8% (Beta(3,1), 95%
+  credibility). Report 120's rule gives the requirement to the complement, so up to
+  63% of dogs are unaccounted for and the route stays PARTIAL.
+- **The posterior is a lower bound from a uniform prior**, not a measured response
+  rate. Two dogs is two dogs.
+- **The eradication deduction and the reproduction check are different strengths.**
+  The deduction is canine on both sides and needs no transfer. Whether the
+  programme's *priced arms* achieved it is weaker: they reproduce the outcome only
+  where the CNS seeding share is ≤ 2.51e-05, and at the least favourable corner only
+  below 8.20e-07, beneath the programme's own sweep floor.
+- **`FLUX_SWEEP_RANGES` is not narrowed in code**, although the two dogs place a
+  one-sided constraint on the CNS seeding share.
+- **The pinned depth and `LETHAL_BURDEN_SWEEP` were set for systemic lymphoma.**
+  Neither is a canine CNS measurement, and the deduction rests on both being
+  appropriate to a CNS compartment.
+- **Pulsed alkylator kinetics are approximated by a continuous rate throughout**,
+  the approximation report 180 flagged. A schedule-resolved model could move the
+  reproduction check in either direction.

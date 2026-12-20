@@ -5743,3 +5743,38 @@ infusions then no chemotherapy for years**, which is an eradication statement
 rather than a rate statement; pricing it is named and not attempted.
 
 Nothing is rewired. **L6 remains PARTIAL; the programme remains NOT DURABLE.**
+
+### Report 181 — the finite course was an eradication (L6, canine deduction)
+
+Module: `canine_onc.escape.l6_finite_course_eradication` (18 exports, 8 tests).
+Ledger entry CP-157.
+
+Prices what report 180 named and left. A single surviving cell reaches lethal burden
+in **215–240 days** at the programme's bar; both dogs went **~2430** and **~1100**
+days off all therapy with no CNS relapse. A residual cell would need compartment
+growth of at most 0.0080–0.0197/day, while the 18-dog cohort's 171-day median on the
+pinned 1.5048-log depth requires **at least 0.020263/day** — below which the
+inversion returns a negative kill. **All four corners are incompatible**, so the
+burden was driven below one cell.
+
+This is the first step in the chain resting on two canine datasets with **no
+cross-species transfer**, and it is a *count* claim rather than a rate claim.
+
+The reproduction check is separate and weaker. The priced arms give compartment kill
+0.130/day (net +0.040/day), delivering +2.293 and +1.807 logs over the observed
+courses. Against `FLUX_SWEEP_RANGES["cns_seeding_fraction"] = (1e-6, 1e-3)` the
+requirement runs 0.89–4.89 logs, so the priced course reproduces eradication only
+where the share is ≤ 2.51e-05 — and at the least favourable corner only below
+8.20e-07, **beneath the sweep floor**. The two dogs therefore constrain a parameter
+the programme sweeps blindly. Report 150's check passes: the test can refuse, and
+across the upper two decades it does.
+
+Two eradications in two attempts give **Beta(3, 1)**, 5th percentile **0.368**:
+at least 36.8% of dogs eradicated at 95% credibility, graded `MEASURED` with
+`scope="stratum"`, `scope_fraction=0.3684`.
+
+**A stratum is not a population.** Report 120's rule leaves up to 63% unaccounted
+for. **L6 remains PARTIAL; the programme remains NOT DURABLE.** What changed is the
+character of the gap — from "no barrier-independent arm has a canine rate" to a
+canine mechanism with the censored shape report 034 demands, a bounded stratum, and
+one swept parameter carrying the remaining sensitivity.

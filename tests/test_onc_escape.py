@@ -23039,11 +23039,11 @@ def test_report_172_the_audit_changes_no_route_and_states_its_limits() -> None:
 def test_report_173_constant_resolution_finds_nothing_new() -> None:
     """Typing both operands against the named constants yields no further instance."""
     result = escape.the_blind_spot_hides_nothing()
-    # 240 since report 178 declared OBSERVED_ACNU_CSF_HALF_LIFE_HOURS, which the
-    # classifier types TIME_DAYS -- correct about the DIMENSION, silent about the unit
-    # (see the_chain_is_unit_consistent); 239 was report 176's FOLD band. The substantive
-    # invariant is below -- constant resolution must surface no finding the base scan missed.
-    assert result["constants_with_an_inferable_kind"] == 240
+    # 242 since report 181 declared CASE_COURSE_SPAN_DAYS and CASE_OFF_THERAPY_DAYS, both
+    # genuinely in days and correctly typed TIME_DAYS; 240 was report 178's hours constant,
+    # 239 report 176's FOLD band. The substantive invariant is below -- constant resolution
+    # must surface no finding the base scan missed.
+    assert result["constants_with_an_inferable_kind"] == 242
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -23949,6 +23949,95 @@ def test_predicate_composition_wires_nothing_and_l6_stands() -> None:
     assert decision["route_moved"] is False
     assert escape.predicate_composition_claim().provenance.grade is Grade.DERIVED
     assert len(escape.what_the_composition_does_not_establish()) == 5
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_finite_course_single_cell_regrowth_is_fast() -> None:
+    """One surviving cell reaches lethal burden in well under a year at the bar."""
+    regrowth = escape.single_cell_regrowth_days()
+    assert len(regrowth) == 2
+    assert min(regrowth.values()) == pytest.approx(214.86, abs=0.05)
+    assert max(regrowth.values()) == pytest.approx(240.44, abs=0.05)
+    # Both dogs went far longer than that off all therapy.
+    assert min(escape.CASE_OFF_THERAPY_DAYS) > max(regrowth.values()) * 4.0
+
+
+def test_finite_course_cohort_sets_a_growth_floor() -> None:
+    """Below this floor the cohort's implied kill is negative, which nothing supports."""
+    floor = escape.the_cohort_refuses_slow_growth()
+    assert floor["growth_floor_per_day"] == pytest.approx(0.020263, abs=1e-6)
+    assert floor["fraction_of_bar"] == pytest.approx(0.2251, abs=1e-3)
+
+
+def test_finite_course_eradication_is_forced_by_two_canine_sources() -> None:
+    """Every residual-cell corner demands growth the cohort's own median refuses."""
+    forced = escape.eradication_is_forced()
+    assert forced["corners_checked"] == 4
+    assert forced["corners_incompatible_with_the_cohort"] == 4
+    assert forced["every_corner_is_incompatible"] is True
+    # This is the first step in the chain needing no cross-species transfer.
+    assert forced["rests_on_a_cross_species_transfer"] is False
+    assert forced["both_sources_are_canine"] is True
+
+
+def test_finite_course_priced_arms_reproduce_only_at_low_seeding() -> None:
+    """The priced course delivers ~1.8-2.3 logs; the requirement depends on the seeding share."""
+    delivered = escape.logs_delivered_by_the_priced_course()
+    assert delivered["compartment_kill_per_day"] == pytest.approx(0.130)
+    assert delivered["net_per_day"] == pytest.approx(0.040)
+    corners = escape.the_priced_course_reproduces_only_at_low_seeding()
+    assert len(corners) == 4
+    thresholds = sorted(c.threshold_seeding_share for c in corners)
+    assert thresholds[-1] == pytest.approx(2.512e-05, rel=1e-3)
+    assert thresholds[0] == pytest.approx(8.195e-07, rel=1e-3)
+    # The least favourable corner sits BELOW the programme's own sweep floor.
+    assert sum(1 for c in corners if c.is_inside_the_swept_range) == 3
+
+
+def test_finite_course_the_reproduction_test_can_refuse() -> None:
+    """Report 150's check: the test refuses across the upper decades of the sweep."""
+    refuse = escape.the_test_can_refuse()
+    assert refuse["the_test_can_refuse"] is True
+    assert refuse["refuses_at_the_top_of_the_sweep"] is True
+    assert refuse["worst_corner_is_below_the_sweep_floor"] is True
+
+
+def test_finite_course_posterior_bounds_the_stratum_from_below() -> None:
+    """Two eradications in two attempts give Beta(3, 1); its 5th percentile is 0.368."""
+    posterior = escape.eradication_posterior()
+    assert posterior["posterior"] == "Beta(3, 1)"
+    assert posterior["posterior_mean"] == pytest.approx(0.75)
+    assert posterior["lower_bound_on_the_stratum_fraction"] == pytest.approx(
+        0.05 ** (1.0 / 3.0)
+    )
+    assert posterior["lower_bound_on_the_stratum_fraction"] == pytest.approx(0.36840, abs=1e-4)
+    assert posterior["is_a_lower_bound_not_a_point_estimate"] is True
+    with pytest.raises(ValueError):
+        escape.eradication_posterior(credibility=1.0)
+
+
+def test_finite_course_a_stratum_is_not_a_population() -> None:
+    """Report 120's rule: the complement sets the requirement, so L6 stays PARTIAL."""
+    stratum = escape.what_a_stratum_closure_does_not_do()
+    assert stratum["closes_the_route_for_the_population"] is False
+    assert stratum["complement_upper_bound"] == pytest.approx(1.0 - 0.05 ** (1.0 / 3.0))
+    claim = escape.finite_course_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == pytest.approx(0.36840, abs=1e-4)
+    assert claim.provenance.scope_basis
+
+
+def test_finite_course_wires_nothing_and_l6_stands() -> None:
+    """Nothing is narrowed or rewired and L6 remains PARTIAL."""
+    decision = escape.decide_finite_course_eradication()
+    assert decision["eradication_is_forced_by_two_canine_sources"] is True
+    assert decision["closes_the_route_for_the_population"] is False
+    assert decision["seeding_range_narrowed_in_code"] is False
+    assert decision["route_moved"] is False
+    assert len(escape.what_the_finite_course_does_not_establish()) == 6
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["verdict"] == "NOT DURABLE"
