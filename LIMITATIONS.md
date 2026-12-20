@@ -5963,3 +5963,29 @@ cells). Limits:
 - L6 remains **PARTIAL** with all three conjuncts (`barrier`, `magnitude`,
   `binding_stratum_served`) unmet. `route_moved` is `False`. The programme verdict remains **NOT
   DURABLE**.
+
+### Report 210, addendum — blast radius and one refuted hypothesis
+
+- **The scalar-over-strata defect is confined to L6, and unseats no closure.** All nine closed
+  lymphoma route deciders were checked (over-broadly: any reference to `cns_access`, or to any of
+  the nine non-L6 modules that mention it). None touches it. The reason is structural — L6 is the
+  only route whose closure predicate crosses a compartment boundary; L1–L5 and L7–L10 are decided
+  in the systemic compartment, where access is 1.0 by definition and there is no stratum for a
+  scalar to average over. Had a closed route rested on the aggregate, report 210 would have
+  *opened* it.
+- **A hypothesis tested and refused.** That the package's own canine necropsy evidence settles the
+  trafficking column by entailment — cells are inside the endoneurium, cells are lymphocytes,
+  therefore a transbarrier lymphoid route exists in dogs — is **REFUTED**. According to PubMed,
+  PMID 32468322 ([DOI](https://doi.org/10.1007/s00701-020-04417-3)) found 8 of 22 tumefactive
+  neurolymphomatosis cases spread by **perineural extension toward the spinal canal and
+  circumdural extension** to the contralateral nerve: contiguous spread along sheaths, not
+  transbarrier traffic. A cell that travels the perineurium never crosses the blood–nerve barrier
+  and so measures no trafficking rate. (Human cohort; direction-only; used only to refuse an
+  inference.) Independently, `l6_site_resolution` already owns the correct reading in
+  `THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART`, which records that the sealed
+  distal endoneurium sets the requirement and that crediting the CSF-facing part is the averaging
+  report 129 was retracted for.
+- Had the route held it would have settled **existence, not magnitude** — the requirement is an
+  engagement fraction and a demonstrated route supplies none — and carrying the malignant clone's
+  trafficking over to a therapeutic effector would have been a transfer between **cell classes**,
+  a seventh transfer class. Not committed, because the premise fails first.

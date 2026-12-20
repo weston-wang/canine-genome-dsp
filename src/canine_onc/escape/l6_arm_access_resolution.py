@@ -100,6 +100,8 @@ __all__ = [
     "sweep_nerve_engagement",
     "the_averaging_audit_misses_this_form",
     "the_combination_is_super_additive_here",
+    "the_defect_is_confined_to_l6",
+    "the_endoneurium_is_not_reached_by_trafficking_evidence",
     "the_scalar_cannot_express_the_stratum_table",
     "what_the_access_resolution_does_not_establish",
 ]
@@ -457,6 +459,130 @@ def sweep_nerve_engagement() -> RobustnessResult:
     )
 
 
+def the_defect_is_confined_to_l6() -> dict[str, object]:
+    """Does result 1 unseat any of the nine closed routes? Mechanically: no.
+
+    An audit finding is only as interesting as its blast radius. If a closed route rested on a
+    compartment-aggregate access, result 1 would **open** it and the programme verdict would get
+    worse, not merely stay the same. This checks.
+
+    The check is syntactic and deliberately over-broad: it asks whether each non-L6 route
+    decider references ``cns_access`` at all, or names any module that does. Over-broad because
+    a module that merely *mentions* the attribute need not depend on it -- so a clean result
+    here is strong and a dirty one would have needed reading.
+    """
+    import pathlib
+    import re
+
+    root = pathlib.Path(__file__).parent
+    tainted = {
+        path.stem
+        for path in root.glob("*.py")
+        if "cns_access" in path.read_text() and not path.stem.startswith("l6_")
+    }
+    tainted.discard("__init__")
+    text = (root / "lymphoma_closure_program.py").read_text()
+    per_route: dict[str, dict[str, object]] = {}
+    for n in (1, 2, 3, 4, 5, 7, 8, 9, 10):
+        match = re.search(rf"def _decide_l{n}\b.*?(?=\ndef |\nclass |\Z)", text, re.DOTALL)
+        body = match.group(0) if match else ""
+        per_route[f"L{n}"] = {
+            "found": bool(match),
+            "references_cns_access": "cns_access" in body,
+            "names_a_tainted_module": tuple(sorted(t for t in tainted if t in body)),
+        }
+    clean = all(
+        row["found"]
+        and not row["references_cns_access"]
+        and not row["names_a_tainted_module"]
+        for row in per_route.values()
+    )
+    return {
+        "non_l6_modules_touching_cns_access": tuple(sorted(tainted)),
+        "per_route": per_route,
+        "no_closed_route_depends_on_a_compartment_aggregate": clean,
+        "the_nine_closures_are_robust_to_result_1": clean,
+        "why_structurally": (
+            "L6 is the only route in the universe whose closure predicate crosses a compartment "
+            "boundary. L1-L5 and L7-L10 are decided in the systemic compartment, where access "
+            "is 1.0 by definition and there is no stratum for a scalar to average over. The "
+            "defect needs a barrier to hide behind, and only the sanctuary route has one."
+        ),
+        "so_the_finding_does_not_make_the_verdict_worse": (
+            "Result 1 would have been a more serious finding if a closed route had rested on "
+            "the aggregate: it would have unseated a closure. It does not. The verdict is NOT "
+            "DURABLE for the reason it was already NOT DURABLE."
+        ),
+    }
+
+
+def the_endoneurium_is_not_reached_by_trafficking_evidence() -> dict[str, object]:
+    """A negative result: the tumour's presence in nerve is NOT evidence of a trafficking route.
+
+    The tempting inference, and the one this report set out to make, is that
+    ``L6_SUBCOMPARTMENTS``'s own canine necropsy evidence settles the trafficking column by
+    entailment: lymphoma cells are *inside* the canine endoneurium (PMID 27511313 at 16 of 37
+    dogs, PMID 40702997 intraneural and intra-ganglionic, PMID 21900543 femoral nerve), those
+    cells are lymphocytes, and a lymphocyte that is inside the endoneurium got there. On that
+    reading the third transport column is canine-MEASURED, not merely unrepresentable, and
+    ``binding_stratum_served`` would become met.
+
+    **The inference is refuted, and by two independent things.**
+
+    First, the documented pathomechanism is not transbarrier trafficking. PMID 32468322 reviewed
+    22 tumefactive neurolymphomatosis cases and found bilateral disease in 8, every one of them
+    by **perineural spread along a dominant nerve toward the spinal canal and circumdural
+    extension** to the contralateral nerve. That is contiguous anatomical spread along and
+    around existing sheaths. A cell that travels the perineurium from the spinal canal never
+    crosses the blood-nerve barrier, so its arrival measures no trafficking rate. (Human
+    cohort; direction-only, and used here only to refuse an inference, never to license one.)
+
+    Second, ``l6_site_resolution`` already owns the correct reading and already refuses the
+    weaker version of this move. Its
+    ``THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART`` records that the proximal
+    root is CSF-facing while the distal endoneurium is sealed, that PMID 30129396 found nerve
+    bundles infiltrated "in various organs" which no intrathecal route reaches at all, and that
+    under report 120's rule the sealed part sets the requirement -- "crediting the CSF-facing
+    part would be exactly the averaging report 129 was retracted for."
+
+    Even had the route been established, it would have settled existence and not magnitude, and
+    carrying the tumour's trafficking over to a therapeutic effector would be a transfer between
+    cell classes: the malignant clone's adhesion and chemokine repertoire is not the effector's.
+    That would be a seventh transfer class, and it is not committed here because the premise
+    fails first.
+    """
+    return {
+        "the_inference_tested": (
+            "lymphoma cells are inside the canine endoneurium, therefore a lymphoid trafficking "
+            "route across the blood-nerve barrier exists in dogs"
+        ),
+        "verdict": "REFUTED",
+        "refuted_by_literature": (
+            "PMID 32468322: 8 of 22 tumefactive neurolymphomatosis cases spread by perineural "
+            "extension along a dominant nerve toward the spinal canal and circumdurally to the "
+            "contralateral nerve -- contiguous spread along sheaths, not transbarrier traffic"
+        ),
+        "refuted_by_the_package_itself": (
+            "l6_site_resolution.THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART "
+            "already records that the sealed distal endoneurium sets the requirement and that "
+            "crediting the CSF-facing part is the averaging report 129 was retracted for"
+        ),
+        "the_route_it_would_have_opened_stays_shut": True,
+        "and_it_would_not_have_been_enough_anyway": (
+            "Existence is not magnitude. Report 210's requirement is an engagement FRACTION "
+            "(r >= 0.702128), and a demonstrated route supplies no fraction. Carrying the "
+            "malignant clone's trafficking over to a therapeutic effector would additionally be "
+            "a transfer between cell classes -- a seventh transfer class, not committed here "
+            "because the premise fails before it is reached."
+        ),
+        "recorded_because": (
+            "AGENTS.md makes negative results first-class. A hypothesis that would have moved a "
+            "conjunct, tested and refused, is worth more on the page than off it -- not least "
+            "so that the next report does not spend itself making the same move."
+        ),
+    }
+
+
 def what_the_access_resolution_does_not_establish() -> tuple[str, ...]:
     """Everything this report leaves open. The list is the deliverable."""
     return (
@@ -508,6 +634,8 @@ def decide_arm_access_resolution() -> dict[str, object]:
     audit = the_averaging_audit_misses_this_form()
     joint = joint_monte_carlo_the_binding_stratum()
     lift = the_combination_is_super_additive_here()
+    confinement = the_defect_is_confined_to_l6()
+    refuted = the_endoneurium_is_not_reached_by_trafficking_evidence()
     result = sweep_nerve_engagement()
     decision = _decide_l6()
     summary = program_closure_summary()
@@ -519,6 +647,10 @@ def decide_arm_access_resolution() -> dict[str, object]:
         ),
         "share_carried_by_an_inexpressible_arm": scalar["share_of_the_aggregate_carried_by_them"],
         "averaging_audit_is_narrow_not_wrong": audit["so_the_true_is_not_wrong_it_is_narrow"],
+        "the_nine_closures_are_robust_to_this": confinement[
+            "the_nine_closures_are_robust_to_result_1"
+        ],
+        "the_trafficking_inference_was_refuted": refuted["verdict"],
         "required_engagement_alone": required_nerve_engagement(),
         "required_engagement_with_report_209s_rate": required_nerve_engagement(
             DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY

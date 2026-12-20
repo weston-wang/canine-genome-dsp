@@ -130,6 +130,56 @@ it already take it from. The 0.099 duplicate group is back to its pre-existing s
 Two tautological assertions in this report's own tests were caught the same way, by `ruff`
 (SIM222) rather than by review.
 
+## Result 4 — the defect unseats no closure, and the structural reason
+
+An audit finding is only as interesting as its blast radius. If a **closed** route rested on a
+compartment-aggregate access, result 1 would have *opened* it and the verdict would have got
+worse. `the_defect_is_confined_to_l6()` checks, over-broadly on purpose: it asks whether each
+non-L6 route decider references `cns_access` at all, or names any of the nine non-L6 modules that
+do.
+
+All nine deciders found. **None references the attribute; none names a tainted module.** The nine
+closures are robust to result 1.
+
+The reason is structural, not luck: **L6 is the only route whose closure predicate crosses a
+compartment boundary.** L1–L5 and L7–L10 are decided in the systemic compartment, where access is
+1.0 by definition and there is no stratum for a scalar to average over. The defect needs a barrier
+to hide behind, and only the sanctuary route has one.
+
+## Result 5 — a hypothesis this report tested and the literature refuted
+
+The tempting move, and the one this report set out to make, was that the package's own canine
+necropsy evidence settles the trafficking column **by entailment**: lymphoma cells are inside the
+canine endoneurium (PMID 27511313 at 16 of 37 dogs; PMID 40702997 intraneural and
+intra-ganglionic; PMID 21900543 femoral nerve), those cells are lymphocytes, and a lymphocyte
+inside the endoneurium got there. On that reading the third transport column is canine-**measured**
+rather than unrepresentable, and `binding_stratum_served` becomes met.
+
+**It is refuted, twice over.**
+
+According to PubMed, PMID 32468322 ([DOI](https://doi.org/10.1007/s00701-020-04417-3), Murthy,
+Amrami & Spinner, *Acta Neurochir* 2020) reviewed 22 tumefactive neurolymphomatosis cases and found
+bilateral disease in 8 — **every one of them by perineural spread along a dominant nerve toward the
+spinal canal and circumdural extension to the contralateral nerve.** That is contiguous spread
+along and around existing sheaths. A cell that travels the perineurium from the spinal canal never
+crosses the blood–nerve barrier, so its arrival measures no trafficking rate. (Human cohort,
+direction-only, and used here solely to *refuse* an inference, never to license one.)
+
+And `l6_site_resolution` already owned the correct reading.
+`THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART` records that the proximal root is
+CSF-facing while the distal endoneurium is sealed, that PMID 30129396 found nerve bundles
+infiltrated "in various organs" which no intrathecal route reaches at all, and that under report
+120's rule the sealed part sets the requirement — "crediting the CSF-facing part would be exactly
+the averaging report 129 was retracted for."
+
+Even had the route held, it would have settled **existence, not magnitude**: the requirement is an
+engagement *fraction*, and a demonstrated route supplies no fraction. Carrying the malignant
+clone's trafficking over to a therapeutic effector would additionally be a transfer between **cell
+classes** — a seventh transfer class — which is not committed here because the premise fails first.
+
+Recorded because AGENTS.md makes negative results first-class, and so the next report does not
+spend itself making the same move.
+
 ## Limits
 
 Nine, enumerated in `what_the_access_resolution_does_not_establish()`. The load-bearing ones:

@@ -6987,3 +6987,12 @@ substituting detachment rate and the compartment-class defect form are report 20
 (`l6_combination_space`); the delivered-rate predicate is `l6_combination_pivot`'s; the arm table
 is `program_simulation`'s. Report 203's refusal of the single endoneurial-trafficking paper is
 why the engagement fraction has no bracket.
+
+**Report 210, addendum.** `the_defect_is_confined_to_l6()` checks all nine closed lymphoma route
+deciders for any dependence on `cns_access` or on the nine non-L6 modules that mention it: none
+has one, so the defect unseats no closure. Structurally, L6 is the only route whose closure
+predicate crosses a compartment boundary. `the_endoneurium_is_not_reached_by_trafficking_evidence()`
+records a **refuted** hypothesis — that canine necropsy evidence of intraneural lymphoma entails a
+transbarrier trafficking route — refuted by PMID 32468322's perineural/circumdural pathomechanism
+and, independently, by `l6_site_resolution`'s own
+`THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART`.

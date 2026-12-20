@@ -27881,3 +27881,52 @@ def test_report_210_does_not_move_l6_and_states_its_limits() -> None:
     assert any("weaker than 'reaches'" in limit for limit in limits)
     # And the detector it leaves unrepaired is named as unrepaired.
     assert any("does not widen regional_averaging_audit" in limit for limit in limits)
+
+
+def test_report_210_the_defect_is_confined_to_l6_and_unseats_no_closure() -> None:
+    """Result 1 would have been worse news if a closed route rested on the aggregate."""
+    from canine_onc.escape.l6_arm_access_resolution import the_defect_is_confined_to_l6
+
+    result = the_defect_is_confined_to_l6()
+    # Nine non-L6 modules mention cns_access, so the check is not vacuous.
+    assert len(result["non_l6_modules_touching_cns_access"]) >= 5
+    assert "program_simulation" in result["non_l6_modules_touching_cns_access"]
+    # Every closed route's decider was found and none of them touches the attribute.
+    per_route = result["per_route"]
+    assert set(per_route) == {"L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10"}
+    assert all(row["found"] for row in per_route.values())
+    assert not any(row["references_cns_access"] for row in per_route.values())
+    assert not any(row["names_a_tainted_module"] for row in per_route.values())
+    assert result["no_closed_route_depends_on_a_compartment_aggregate"] is True
+    assert result["the_nine_closures_are_robust_to_result_1"] is True
+    # And it says why structurally, not just that it checked.
+    assert "crosses a compartment boundary" in result["why_structurally"]
+    assert "only the sanctuary route has one" in result["why_structurally"]
+
+
+def test_report_210_the_trafficking_inference_is_recorded_as_refuted() -> None:
+    """The tumour's presence in nerve is not evidence of a transbarrier trafficking route."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        the_endoneurium_is_not_reached_by_trafficking_evidence,
+    )
+    from canine_onc.escape.l6_site_resolution import (
+        THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART,
+        binding_subcompartment,
+    )
+
+    result = the_endoneurium_is_not_reached_by_trafficking_evidence()
+    assert result["verdict"] == "REFUTED"
+    assert "perineural" in result["refuted_by_literature"]
+    assert "32468322" in result["refuted_by_literature"]
+    # The package already owned the correct reading, and the record says so.
+    assert "report 129" in result["refuted_by_the_package_itself"]
+    assert "report 129" in THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART
+    # Existence would not have been magnitude in any case.
+    assert "Existence is not magnitude" in result["and_it_would_not_have_been_enough_anyway"]
+    assert "cell classes" in result["and_it_would_not_have_been_enough_anyway"]
+
+    # The structured boolean the inference would have moved is untouched.
+    binding = binding_subcompartment()
+    assert binding.reached_intraventricularly is False
+    assert binding.reached_systemically is False
+    assert result["the_route_it_would_have_opened_stays_shut"] is True
