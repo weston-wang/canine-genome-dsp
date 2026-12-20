@@ -1,5 +1,14 @@
 # Report 102 — The route closed by an arm that kills nothing
 
+> **NARROWED by report 213.** The correlated-failure cost this report records -- that if CD47
+> is not expressed on canine nodal lymphoma "nine cells move together" -- is stated as a
+> binary and is not one. Each route needs a different SHARE of the arm, so each falls at a
+> different engageable fraction phi* = requirement / arm rate, and the routes fall in a known
+> order: L9 (0.547211) then L7 (0.300966) then L10 (0.271964) then L5 (0.086266), at the arm's
+> rate floor. That ORDER is invariant to the arm's rate. Report 213 adds L9 to the set this
+> arm carries, raising it from five routes to six, and sweeps the engageable fraction for the
+> first time: PARAMETER_SENSITIVE, and unswept for all six closures.
+
 **Status: computationally_predicted.** L4 moves from OPEN to CLOSED. The lymphoma ledger
 becomes **5 CLOSED / 5 PARTIAL / 0 OPEN**, and the program verdict stays **NOT DURABLE**.
 

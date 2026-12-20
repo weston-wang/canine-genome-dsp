@@ -129,3 +129,25 @@ Eight, in `what_the_pin_audit_does_not_establish()`. The load-bearing ones:
 
 `program_closure_summary()` reads **closed = 9, partial = ('L6',), open = (), verdict NOT
 DURABLE**, unchanged. `route_moved` is `False`.
+
+## Addendum — report 209's substituting rate clears the threshold at exactly half the grid
+
+`the_substitution_is_complete_at_half_the_corners()` prices report 209's leptomeningeal
+detachment rate, 0.016142/day, against the detachment threshold at each of the twelve grid
+corners, as a share of the threshold there.
+
+- At the **pinned corner** (ingress 1.0, attachment 1.0) the share is **0.825518** — it does
+  **not** clear.
+- Over the grid the share spans **0.129568 to 1.152506**, a 8.90× range.
+- It clears at **6 of 12 corners (50%)** — every corner with attachment ≤ 0.1 except the fastest
+  ingress at attachment 0.1, and no corner with attachment ≥ 1.0.
+
+So the pin does not merely narrow a bracket the module's prose promised would be swept: **it sits
+in the half of the grid where report 209's substitution does not cover the threshold at all.**
+Whether that arm closes anything is decided by the choice of pin, and `the_dichotomy()["closes_l6"]`
+is False either way — the arm did not close L6 at the pin and does not close it anywhere on the
+grid. What the grid withdraws is the licence to read the 0.8255 share as a near miss: at a third
+of the corners it is not near.
+
+This is recorded as limits 9 and 10 of `what_the_pin_audit_does_not_establish()` and does not change
+any route status.

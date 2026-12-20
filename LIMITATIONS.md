@@ -6085,3 +6085,68 @@ cells). Limits:
   exposed only by adding two more modules. Repinned to the **ordinal** invariant — a predicate's
   cited report only moves forward when someone edits it, so L6's stays the most current of the nine
   whatever is added next. Recorded, not excused.
+
+## Report 213 — the antigen-independence rule was stated and L9 was exempted from it
+
+- **An OBJECTION-CLASS transfer, the seventh of the family.** Report 051 stated "An
+  antigen-dependent arm cannot close a route whose escaping cell can simply drop the antigen",
+  convicted L4 and L7 with it, and exempted L9 on the ground that its closure "does not depend on
+  how the killing is apportioned between ADCC and CDC". Apportionment is about *how* the antibody
+  kills; the rule is about *whether the target is present*. The same report states four paragraphs
+  later that "a CD20-negative cell forfeits that arm's contribution". A refutation was answered by
+  rebutting a different objection, and the rebuttal — which is itself true — was booked against the
+  objection actually raised.
+- **The exemption propagated through a gate keyed on the status it produced.**
+  `sweep_orthogonal_closure` refuses routes outside `_ROUTE_SWEEPS` with "L1–L4, L8 and L9 are
+  already closed", so the module that exists to close routes with an antigen-agnostic arm declined
+  to consider the one route the rule convicts.
+- **L9's ledger status is NOT changed, and `_decide_l9` is deliberately untouched.** Adding a
+  report-213 citation to its notes without rewiring its mechanism would make the predicate look
+  current while its mechanism string still names only the antibody — the defect report 212 named —
+  and would move L9's staleness ordinal for a change that repairs nothing. The rewiring re-prices a
+  closed route and must be done where every consumer can be re-run. **It is not done.**
+- **The substitution is TRANSFERRED and the transfer runs adverse to the result.** The CD47/SIRPα
+  arm's whole bracket comes from a disseminated NSG xenograft of canine cells. A xenograft lacks
+  the intact myeloid compartment the arm recruits, and the transfer assumes an engageable fraction
+  of 1.0. Nothing here is measured in a dog.
+- **That a CD20-negative canine lymphoma cell expresses CD47 is an argument, not an observation.**
+  It rests on CD47 and CD20 being independent genes with no mechanism coupling loss of one to loss
+  of the other.
+- **The engageable fraction is unswept for all six phagocytic closures.**
+  `sweep_orthogonal_closure` sweeps the route's parameter with the arm pinned;
+  `sweep_arm_rate_against` sweeps the arm's rate with the route pinned. The engageable fraction is
+  a third axis. Swept here for L9 only: PARAMETER_SENSITIVE at both ends of the arm's bracket. It
+  is reported as a shared gap across six routes, not as an L9-specific deficiency, because holding
+  L9 to a sweep the other five were not asked to pass is the same inconsistency reversed.
+- **Both sweeps are one-at-a-time.** Each pins one axis and moves the other — the standing
+  limitation report 212 named for the whole package.
+- **The ladder covers four of six routes.** L4 and L8 closed at pinned corners in reports 102 and
+  103 and expose no requirement rate, so they have no threshold row.
+- **The correlated-failure set grew from five routes to six.** CD47 immunohistochemistry on an
+  archived canine nodal series was already the single named falsifier for five route closures; it
+  now falsifies six, with L9 at the top of the threshold ladder at φ* = 0.547211.
+- **`clonal_immune_closure` cannot express a removed requirement, and is still unwired.** Its
+  bar-meeting checkpoint-relief check is unconditional and fires before the antigen-loss coverage
+  test, so run as written it would report L9 OPEN on a relief datum the route does not need.
+  Recorded, not repaired: the guard is shared by five couplings.
+- **`program_simulation` has no CD47/SIRPα arm.** Seven arms, zero mentions of the arm six route
+  closures rest on. Meanwhile `state_kill_per_day` already drops antigen-dependent arms for an
+  antigen-negative cell, so the two halves of the programme disagree about which arms exist. Adding
+  the arm re-prices every simulation result; named, not done.
+- **`ARM_TABLE` collapses CD20 loss and CD19 loss into one boolean**, so the tandem CD19/CD20
+  effector is priced as defeated by an escape it was engineered against. The error runs
+  pessimistic, so it inflates no closure, and the arm's 0.141/day is below L9's 0.180/day ceiling
+  regardless.
+- **0.4598 is owned by no constant anywhere in the package.** This module's docstring made prose its
+  third home (after `antibody_pharmacodynamics`, with `l4_joint_feasible_set` holding it as a bare
+  literal). No constant was added: a fourth owner of an unowned quantity is not a repair.
+
+## Report 212 addendum — the substituting rate clears at half the grid, and not at the pin
+
+- `the_substitution_is_complete_at_half_the_corners()` prices report 209's 0.016142/day
+  leptomeningeal detachment rate against the detachment threshold at each of the twelve grid
+  corners. At the **pinned corner it does not clear** (share 0.825518). Over the grid the share
+  spans 0.129568–1.152506 and it clears at **6 of 12 corners**, none with attachment ≥ 1.0/day.
+- The pin therefore sits in the half of the grid where that substitution does not cover the
+  threshold. `the_dichotomy()["closes_l6"]` is False at the pin and off it, so no route status
+  moves; what is withdrawn is the licence to read the 0.8255 share as a near miss.

@@ -1,5 +1,11 @@
 # Report 103 — The experiment was already run in the niche
 
+> **NARROWED by report 213.** See report 102's banner: the correlated-failure warning this
+> argument shares is a threshold ladder rather than a binary, and the set of routes resting on
+> CD47 engagement is now six rather than five. This report's own L8 argument is unaffected,
+> but L8 closed at a pinned corner and exposes no requirement rate, so it has no row in the
+> ladder -- which report 213 records as a gap.
+
 **Status: computationally_predicted.** L8 moves from PARTIAL to CLOSED. The lymphoma ledger
 becomes **6 CLOSED / 4 PARTIAL / 0 OPEN**, and the program verdict stays **NOT DURABLE**.
 

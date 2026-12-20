@@ -14882,11 +14882,19 @@ def test_report_119_finding_counts_are_pinned() -> None:
     # swept, and editing it to dodge a detector would falsify the record. Recorded, not repaired.
     assert len(duplicate_ownership()) == 14
     prose = prose_only_values()
-    assert len(prose) == 10
+    # 10 -> 11 at report 213. l9_antigen_independent_substitution's docstring quotes the mAb
+    # depletion bracket 0.2193-0.4598/day, faithfully reproducing _decide_l9's own mechanism
+    # string. 0.4598 is owned by NO constant anywhere -- antibody_pharmacodynamics already
+    # reports it as prose-only, and l4_joint_feasible_set copies it as a bare literal -- so the
+    # detector is RIGHT and report 213 made prose its third home. No constant was added: a
+    # fourth owner of a quantity the detector says has none is not a repair. Giving it one owner
+    # in antibody_pharmacodynamics re-prices its consumers and belongs in its own report.
+    assert len(prose) == 11
     # Pin which values are involved, so a different value appearing still trips this test.
     assert {round(f.value, 4) for f in prose} == {0.4598, 0.717, 0.333, 0.5386, 0.5792}
     moved_it = {(f.module, round(f.value, 4)) for f in prose} - {
         ("antibody_pharmacodynamics.py", 0.4598),
+        ("l9_antigen_independent_substitution.py", 0.4598),
         ("glucocorticoid_p53_independence.py", 0.717),
         ("l7_stratification.py", 0.333),
         ("orthogonal_arm_closure.py", 0.333),
@@ -23207,7 +23215,11 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # WORST_CORNER_MARGIN_FOLD; all four are correctly typed by dimension).
     # 272 -> 274 at report 212 (l6_pinned_transport_coefficients declares
     # PINNED_INGRESS_PER_DAY and PINNED_ATTACHMENT_PER_DAY, both per-day rates).
-    assert result["constants_with_an_inferable_kind"] == 274
+    # 274 -> 277 at report 213: L9_REQUIREMENT_PER_DAY, SUBSTITUTION_MARGIN_PER_DAY and
+    # ENGAGEABLE_FRACTION_SWEEP each carry a kind inferable from their name. The absolute
+    # value is not the invariant -- it grows with every module -- but a FALL would mean a
+    # constant lost its inferable kind, which is what this pin is for.
+    assert result["constants_with_an_inferable_kind"] == 277
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -23218,11 +23230,15 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
 
 
 def test_report_173_the_literal_blind_spot_is_scanned_and_clean() -> None:
-    """The blind spot report 172 named holds three comparisons, none of the defect shape."""
+    """The blind spot report 172 named holds the comparisons, none of the defect shape."""
     result = escape.the_blind_spot_hides_nothing()
-    assert result["literal_comparisons_found"] == 3
+    # 3 -> 4 at report 213: RouteEngagement.needs_a_majority compares an engageable fraction
+    # against 0.5. The scan typed it POPULATION_FRACTION, which is the right kind for it, and
+    # adjudicated it LEGITIMATE. What this pin protects is the next two lines -- a comparison of
+    # the DEFECT shape must stay at zero and every comparison must stay adjudicated.
+    assert result["literal_comparisons_found"] == 4
     assert result["literal_comparisons_of_the_defect_shape"] == 0
-    assert result["literal_comparisons_adjudicated_legitimate"] == 3
+    assert result["literal_comparisons_adjudicated_legitimate"] == 4
     assert result["literal_comparisons_left_as_latent_risk"] == 0
     assert result["the_defect_class_is_bounded_at_six"] is True
     for comparison in escape.literal_comparison_scan():
@@ -28275,3 +28291,314 @@ def test_report_212_widens_three_numbers_without_withdrawing_them() -> None:
     assert any("this module's choice" in limit for limit in limits)
     # And declines to generalise from one module to the package.
     assert any("says nothing about how many other modules" in limit for limit in limits)
+
+
+def test_report_212_report_209s_share_spans_the_grid_and_still_closes_nothing() -> None:
+    """The substitution clears at half the corners; report 209 reported only the pinned share."""
+    from canine_onc.escape.l6_combination_space import DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY
+    from canine_onc.escape.l6_mobilisation_arm import the_dichotomy
+    from canine_onc.escape.l6_pinned_transport_coefficients import (
+        the_substitution_is_complete_at_half_the_corners,
+    )
+
+    result = the_substitution_is_complete_at_half_the_corners()
+    assert result["substituting_rate_per_day"] == DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY
+    # Report 209's published share is the pinned corner's, and it is mid-range.
+    assert result["share_at_the_pinned_corner"] == pytest.approx(0.8255, abs=1e-3)
+    lo, hi = result["share_range_over_the_grid"]
+    assert lo == pytest.approx(0.1296, abs=1e-3)
+    assert hi == pytest.approx(1.1525, abs=1e-3)
+    assert lo < result["share_at_the_pinned_corner"] < hi
+    # It clears outright at exactly half the corners -- more complete than report 209 said there.
+    assert result["n_corners_where_it_clears"] == 6
+    assert result["n_corners"] == 12
+    assert result["fraction_of_the_grid_where_it_clears"] == 0.5
+    # The unmeetable corner never counts as clearing.
+    unmeetable = [r for r in result["rows"] if r["share_of_the_threshold"] is None]
+    assert len(unmeetable) == 1
+    assert unmeetable[0]["clears_it"] is False
+
+    # And clearing closes nothing: report 121's own dichotomy still returns closes_l6 False.
+    assert result["report_121_still_says_it_closes_nothing"] is False
+    assert the_dichotomy()["closes_l6"] is False
+    assert "relocates the residue" in result["and_it_closes_nothing_even_where_it_clears"]
+    assert "turns on supply rather than on access" in result[
+        "and_it_closes_nothing_even_where_it_clears"
+    ]
+    # Both sides of the comparison are soft, and the record says so rather than claiming 115%.
+    assert "transferred" in result["both_sides_of_the_comparison_are_soft"]
+    assert "not an achievement at any corner" in result["both_sides_of_the_comparison_are_soft"]
+
+
+# ---------------------------------------------------------------------------
+# Report 213: report 051 stated the antigen-independence rule and exempted L9
+# ---------------------------------------------------------------------------
+
+
+def test_report_213_l9_is_the_only_route_resting_on_an_antigen_directed_arm_alone():
+    """The scan that motivates the report: L9 is unique among the ten."""
+    import inspect
+
+    from canine_onc.escape import lymphoma_closure_program as lcp
+
+    dependent = ("measured_ceiling_claim", "depletion_rate_per_day", "anti-CD20")
+    agnostic = ("CD47", "SIRP", "phagocyt", "engulf", "orthogonal")
+    lonely = []
+    for n in range(1, 11):
+        fn = getattr(lcp, f"_decide_l{n}", None)
+        if fn is None:
+            continue
+        src = inspect.getsource(fn)
+        if any(t in src for t in dependent) and not any(t in src for t in agnostic):
+            lonely.append(f"L{n}")
+    # L2 mentions the antibody only to say the backbone does not need it, so it carries no
+    # closing dependence; the deciders that CLOSE on an antigen-directed arm and nothing else
+    # are what this asserts.
+    assert "L9" in lonely, lonely
+    assert len(lonely) <= 2, lonely
+
+
+def test_report_213_the_rule_and_the_exemption_are_both_quoted():
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        OBJECTION_CLASS_TRANSFER,
+        THE_GATE_IS_KEYED_ON_THE_EXEMPTION,
+        THE_RULE_AND_THE_EXEMPTION,
+    )
+
+    assert "cannot close a route whose escaping cell can simply drop the antigen" in (
+        THE_RULE_AND_THE_EXEMPTION
+    )
+    assert "apportioned between ADCC and CDC" in THE_RULE_AND_THE_EXEMPTION
+    assert "forfeits that arm's contribution" in THE_RULE_AND_THE_EXEMPTION
+    assert "OBJECTION-CLASS" in OBJECTION_CLASS_TRANSFER
+    # The seventh member of the transfer-class family, and the first about an argument.
+    for prior in ("193", "197", "205", "207", "208", "209"):
+        assert prior in OBJECTION_CLASS_TRANSFER
+    assert "already closed" in THE_GATE_IS_KEYED_ON_THE_EXEMPTION
+
+
+def test_report_213_the_gate_quote_is_really_in_the_source():
+    """The propagation claim is checked against orthogonal_arm_closure, not asserted."""
+    import inspect
+
+    from canine_onc.escape import orthogonal_arm_closure as oac
+
+    src = inspect.getsource(oac.sweep_orthogonal_closure)
+    assert "are already closed" in src
+    assert "L9" in src
+    with pytest.raises(ValueError, match="already closed"):
+        oac.sweep_orthogonal_closure("L9")
+
+
+def test_report_213_the_substitution_clears_the_no_relief_ceiling():
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        L9_REQUIREMENT_PER_DAY,
+        SUBSTITUTION_MARGIN_PER_DAY,
+        subclone_ceilings,
+    )
+
+    assert L9_REQUIREMENT_PER_DAY == pytest.approx(0.180)
+    c = subclone_ceilings()
+    # The agnostic arm alone serves the CD20-negative subclone, which is the binding one.
+    assert c["binding subclone"] == pytest.approx(c["CD20-negative (phagocytic alone)"])
+    assert c["binding subclone"] == pytest.approx(0.32894072757057796)
+    assert c["margin of the binding subclone"] == pytest.approx(SUBSTITUTION_MARGIN_PER_DAY)
+    assert c["margin of the binding subclone"] > 0.0
+    # Additivity is the programme's own Bliss convention, not a new assumption.
+    assert c["CD20-positive (mAb + phagocytic, Bliss-additive)"] == pytest.approx(
+        0.5482345459509633
+    )
+
+
+def test_report_213_the_ladder_puts_l9_first_and_alone_in_needing_a_majority():
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        engagement_threshold_table,
+        the_cells_move_in_a_known_order,
+    )
+
+    table = engagement_threshold_table()
+    assert tuple(r.route for r in table) == ("L5", "L10", "L7", "L9")
+    assert [r.needs_a_majority for r in table] == [False, False, False, True]
+    assert table[-1].phi_star_at_floor == pytest.approx(0.5472110471980973)
+    order = the_cells_move_in_a_known_order()
+    assert order["first_to_fall"] == "L9"
+    assert order["next_to_fall"] == "L7"
+    # 0.180 / 0.099 exactly, because both thresholds divide by the same arm rate.
+    assert order["ratio_to_the_next_hardest_route"] == pytest.approx(0.180 / 0.099)
+    assert order["routes_needing_a_majority_engageable"] == ("L9",)
+    assert "move together" in order["the_header_states_it_as_a_binary"]
+
+
+def test_report_213_the_order_is_invariant_to_the_arm_rate():
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        the_order_is_invariant_to_the_arm_rate,
+    )
+
+    r = the_order_is_invariant_to_the_arm_rate()
+    assert r["every_ratio_agrees"] is True
+    assert r["the_order_is_the_same_at_both_ends"] is True
+    assert r["order_at_the_arm_floor"] == ("L5", "L10", "L7", "L9")
+    for phi_ratio, req_ratio in r["ratios_phi_star_vs_requirement"].values():
+        assert phi_ratio == pytest.approx(req_ratio, abs=1e-12)
+
+
+def test_report_213_route_engagement_refuses_an_impossible_threshold():
+    from canine_onc.escape.l9_antigen_independent_substitution import RouteEngagement
+
+    with pytest.raises(ValueError, match="above 1.0"):
+        RouteEngagement(route="LX", requirement_per_day=1.0,
+                        phi_star_at_floor=3.04, phi_star_at_top=1.22)
+    with pytest.raises(ValueError, match="at least the threshold at its top"):
+        RouteEngagement(route="LX", requirement_per_day=0.1,
+                        phi_star_at_floor=0.2, phi_star_at_top=0.9)
+    with pytest.raises(ValueError, match="positive rate"):
+        RouteEngagement(route="LX", requirement_per_day=0.0,
+                        phi_star_at_floor=0.2, phi_star_at_top=0.1)
+
+
+def test_report_213_the_engageable_fraction_sweep_is_sensitive_and_is_not_odds():
+    import math
+
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        ENGAGEABLE_FRACTION_SWEEP,
+        decide_l9_antigen_independent_substitution,
+        sweep_engageable_fraction,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    lo, hi = ENGAGEABLE_FRACTION_SWEEP
+    res = sweep_engageable_fraction(at_the_floor=True)
+    assert res.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    # The sweep is log-uniform, so the closed fraction is a share of log-uniform draws and
+    # nothing else. Check it against the analytic share above the threshold.
+    phi_star = 0.5472110471980973
+    analytic = (math.log10(hi) - math.log10(phi_star)) / (math.log10(hi) - math.log10(lo))
+    assert res.closed_fraction == pytest.approx(analytic, abs=0.01)
+    d = decide_l9_antigen_independent_substitution()
+    note = d["the_closed_fraction_is_not_a_probability"]
+    assert "LOG-UNIFORMLY" in note
+    assert "never reported as odds" in note
+    assert "0.087282" in note
+    # A faster arm needs a smaller share, so more of the range closes.
+    faster = sweep_engageable_fraction(at_the_floor=False)
+    assert faster.closed_fraction > res.closed_fraction
+
+
+def test_report_213_the_coupled_decider_fires_its_relief_guard_before_the_coupling():
+    """End-to-end on coupled_escape: OPEN for a reason unrelated to antigen loss."""
+    import dataclasses
+
+    from canine_onc.escape.coupled_escape import ImmuneSubclone, clonal_immune_closure
+    from canine_onc.escape.evidence import Claim, Grade, Provenance
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        the_coupled_decider_cannot_express_a_removed_requirement,
+    )
+    from canine_onc.escape.margin import GrowthBar
+    from canine_onc.escape.routes import EscapeRoute
+
+    def _claim(name, grade, src, **kw):
+        return Claim(name=name, statement=f"{name} (test fixture)",
+                     provenance=Provenance(grade=grade, source=src, **kw))
+
+    bar = GrowthBar(rate_per_day=0.090,
+                    basis=_claim("bar", Grade.DERIVED, "LYMPHOMA_BAR_PER_DAY"))
+    pos = ImmuneSubclone(
+        "CD20-positive", 0.999, 0.21929381838038534,
+        _claim("mab", Grade.TRANSFERRED, "PMID 38662527",
+               transfer_direction="blood CD21+ -> nodal, a ceiling",
+               transferred_value=0.2193, transferred_from="circulating CD21+ B cells"))
+    neg0 = ImmuneSubclone(
+        "CD20-negative", 0.001, 0.0,
+        _claim("forfeited", Grade.MEASURED, "PMID 41376156; PMID 32002286"))
+    route = EscapeRoute(tag="L9", name="Immune evasion", mechanism="anti-CD20 depletion",
+                        axis="immune", source="_decide_l9")
+
+    # Without relief evidence the decider never reaches the coupling.
+    res = clonal_immune_closure(route, subclones=(pos, neg0), g=0.090, relief=0.0, bar=bar)
+    assert res.status is ClosureStatus.OPEN
+    assert "checkpoint-relief evidence" in res.closing_mechanism
+    assert "antigen" not in res.closing_mechanism
+
+    # With relief evidence supplied, the coupling is reached and antigen loss is what decides.
+    relief_ev = _claim("removed", Grade.DERIVED, "report 050")
+    res2 = clonal_immune_closure(route, subclones=(pos, neg0), g=0.090, relief=0.0, bar=bar,
+                                 relief_evidence=relief_ev)
+    assert res2.status is ClosureStatus.OPEN
+    assert "antigen-loss: CD20-negative" in res2.closing_mechanism
+
+    # Substituting the agnostic arm for the forfeited one closes it.
+    neg_phago = dataclasses.replace(
+        neg0, kmax=0.32894072757057796,
+        basis=_claim("phago", Grade.TRANSFERRED, "cd47_phagocytic_arm.net_rate_bracket",
+                     transfer_direction="xenograft clearance -> canine nodal burden",
+                     transferred_value=0.32894072757057796,
+                     transferred_from="CV1-hIgG4 monotherapy clearance"))
+    res3 = clonal_immune_closure(route, subclones=(pos, neg_phago), g=0.090, relief=0.0, bar=bar,
+                                 relief_evidence=relief_ev)
+    assert res3.status is ClosureStatus.CLOSED
+
+    guards = the_coupled_decider_cannot_express_a_removed_requirement()
+    assert "UNCONDITIONAL" in guards["guard_order"][1]
+    assert len(guards["guard_order"]) == 3
+
+
+def test_report_213_the_simulator_cannot_see_the_arm_six_closures_rest_on():
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        the_simulator_cannot_see_the_closing_arm,
+    )
+
+    s = the_simulator_cannot_see_the_closing_arm()
+    assert s["cd47_mentions_in_program_simulation"] == 0
+    assert s["arms_in_arm_table"] == 7
+    assert "L9" in s["routes_resting_on_an_arm_the_simulator_cannot_see"]
+    assert len(s["routes_resting_on_an_arm_the_simulator_cannot_see"]) == 6
+    assert not any(
+        t in " ".join(s["arm_names"]).lower() for t in ("cd47", "sirp", "phagocyt")
+    )
+
+
+def test_report_213_the_tandem_binder_is_priced_as_defeated_by_half_its_target():
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        L9_REQUIREMENT_PER_DAY,
+        the_tandem_binder_is_priced_as_defeated_by_half_its_target,
+    )
+
+    t = the_tandem_binder_is_priced_as_defeated_by_half_its_target()
+    assert t["the_tandem_arm_is_among_them"] is True
+    assert t["tandem_kill_per_day"] == pytest.approx(0.141)
+    assert t["tandem_kill_per_day"] < L9_REQUIREMENT_PER_DAY
+    assert "PESSIMISTIC" in t["which_direction_the_error_runs"]
+    assert len(t["arms_flagged_defeated_by_antigen_loss"]) == 2
+
+
+def test_report_213_the_substitution_does_not_change_l9s_ledger_status():
+    """The verdict is READ, never asserted, and nothing here moves it."""
+    from canine_onc.escape.l9_antigen_independent_substitution import (
+        decide_l9_antigen_independent_substitution,
+        l9_antigen_independent_substitution_claim,
+        what_the_substitution_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert "L9" in summary["closed"]
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+    d = decide_l9_antigen_independent_substitution()
+    assert "does not alter" in d["l9_ledger_status_is_unchanged_here"]
+    assert "NOT DURABLE" in d["read_the_program_summary_do_not_assert_it"]
+    assert d["l9_is_the_first_route_to_need_a_majority"] is True
+
+    limits = what_the_substitution_does_not_establish()
+    assert len(limits) == 10
+    assert any("does not change L9's status" in limit for limit in limits)
+    assert any("does not repair _decide_l9" in limit for limit in limits)
+
+    claim = l9_antigen_independent_substitution_claim()
+    assert claim.is_open is False
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction
+    assert "L9" in claim.tags and "objection-class" in claim.tags

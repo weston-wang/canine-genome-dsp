@@ -7048,3 +7048,59 @@ count repinned 13 → 14, constant unchanged, since editing a record to dodge a 
 the record; and (b) a third bite of report 208's staleness false-positive mode, this time on report
 209's own fix, which repinned `reports_behind <= 1` directly beneath a comment stating the absolute
 value was not pinned. Repinned to the ordinal invariant.
+
+### Report 213 — the antigen-independence rule was stated and L9 was exempted (`l9_antigen_independent_substitution`)
+
+The first module in the package for a route other than L3, L4, L5, L6, L7, L8 or L10, and the
+first finding this programme has made about an L9 closure.
+
+Report 051 ("The governing ledger closes L9; the CDC closure of L4/L7 is tested and rejected")
+stated the rule *"An antigen-dependent arm cannot close a route whose escaping cell can simply
+drop the antigen"*, convicted L4 and L7, and exempted L9 four paragraphs later on the ground that
+its closure *"does not depend on how the killing is apportioned between ADCC and CDC"* — an
+**OBJECTION-CLASS transfer**, the seventh of the transfer-class family and the first about an
+argument rather than a quantity: apportionment is about *how* the antibody kills, the rule is
+about *whether the target is present*, and the same report says *"a CD20-negative cell forfeits
+that arm's contribution"*.
+
+A scan of all ten deciders: **L9 is the only route citing antigen-dependent machinery and no
+antigen-agnostic arm.** The exemption then propagated through `sweep_orthogonal_closure`'s gate,
+which refuses routes with *"L1–L4, L8 and L9 are already closed"*.
+
+**The substitution.** The CD47/SIRPα phagocytic arm asks nothing of CD20 and supplies
+0.328941–0.822352/day against the 0.180/day no-relief ceiling (1.8274×–4.5686×). Under the
+programme's own Bliss additivity the CD20-negative subclone is the binding one at 0.328941/day,
+clearing by **+0.148941/day**. The precedent is exact: L4 was convicted by this rule in report 051
+and re-closed phagocytically in report 102.
+
+**The ladder.** `orthogonal_arm_closure` records the correlated-failure cost as a binary — "nine
+cells move together". It is not one. φ* = requirement / arm rate gives L5 0.086266, L10 0.271964,
+L7 0.300966, **L9 0.547211** at the arm's rate floor, so the routes fall in a known order and L9
+falls first, as the only route needing a **majority** engageable. Because every threshold divides
+by the same arm rate, `φ*ᵢ/φ*ⱼ = reqᵢ/reqⱼ` identically, so **the order is invariant to the arm's
+rate** (verified to machine precision, identical at both ends of the bracket).
+
+**Swept for the first time:** the engageable fraction, a third axis unswept for all six phagocytic
+closures. PARAMETER_SENSITIVE at both ends. Reported as a shared gap, not an L9 deficiency.
+
+**L9's ledger status is unchanged and `_decide_l9` is untouched.** What changes is the mechanism
+L9 is honestly priced on and the correlated-failure set, now six routes rather than five.
+`program_closure_summary()` still reads 9 closed / L6 PARTIAL / 0 open, **NOT DURABLE**.
+
+Three defects recorded and not repaired: `clonal_immune_closure`'s unconditional relief guard fires
+before the coupling it exists to test (which is why it is still unwired); `program_simulation` has
+no CD47/SIRPα arm at all, while `state_kill_per_day` already drops antigen-dependent arms for an
+antigen-negative cell; and `ARM_TABLE` collapses CD20 and CD19 loss into one boolean, pricing the
+tandem binder as defeated by an escape it was engineered against (pessimistic, so no closure is
+inflated).
+
+Twenty exports; limits in `what_the_substitution_does_not_establish()` (ten).
+
+### Report 212 addendum — `the_substitution_is_complete_at_half_the_corners`
+
+Report 209's 0.016142/day leptomeningeal detachment rate, priced against the detachment threshold
+at all twelve corners of report 212's grid: share **0.825518 at the pinned corner (does not
+clear)**, spanning **0.129568–1.152506** over the grid, clearing at **6 of 12** corners and at none
+with attachment ≥ 1.0/day. The pin sits in the half where the substitution does not cover the
+threshold. No route status moves — `the_dichotomy()["closes_l6"]` is False at the pin and off it —
+and the licence to read the 0.8255 share as a near miss is withdrawn.

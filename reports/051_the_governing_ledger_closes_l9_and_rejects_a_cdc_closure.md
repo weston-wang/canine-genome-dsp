@@ -1,5 +1,16 @@
 # Report 051 — The governing ledger closes L9; the CDC closure of L4/L7 is tested and rejected
 
+> **NARROWED by report 213.** This report stated the rule "An antigen-dependent arm cannot
+> close a route whose escaping cell can simply drop the antigen", convicted L4 and L7 with it,
+> and exempted L9 on the ground that its closure "does not depend on how the killing is
+> apportioned between ADCC and CDC". That exemption answers a different objection than the
+> rule raises -- apportionment is about HOW the antibody kills, the rule is about WHETHER the
+> target is present -- and this same report states four paragraphs later that "a CD20-negative
+> cell forfeits that arm's contribution". Report 213 names this an OBJECTION-CLASS transfer,
+> performs the substitution the rule requires using the antigen-agnostic CD47/SIRPalpha arm
+> (0.328941/day floor, +0.148941/day over the no-relief ceiling), and leaves L9's ledger status
+> unchanged. The L4/L7 rejection in this report stands entirely.
+
 **Status:** computationally_predicted (L9 closure); **negative result** (L4/L7 CDC closure)
 **Modules:** `lymphoma_closure_program`, `antibody_pharmacodynamics`, `effector_transfer`
 **Retracts:** part of report 050

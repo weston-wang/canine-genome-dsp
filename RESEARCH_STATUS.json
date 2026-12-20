@@ -2900,7 +2900,37 @@
           "reports/211_the_two_compartment_model_is_triangular_and_nobody_declared_it.md"
         ],
         "effect_on_the_verdict": "None on the conjunction. L6 stays PARTIAL with barrier, magnitude and binding_stratum_served all unmet; route_moved is False; the programme verdict stays NOT DURABLE. No closed route is affected -- the chain is reached by three L6 modules only and no non-L6 route decider names any of them. The effect is on the STANDING of three downstream numbers, which are widened rather than withdrawn.",
-        "left_unowned": "Brackets for ingress and attachment, neither of which is measured in any species. The egress rate, the third coefficient in the same chain, is not checked here (it at least descends from a measurement). No detector was built for the general form -- a module whose prose promises a sweep its code does not run. Two detector defects were exposed and recorded rather than repaired: a second false-positive mode in audit_dependent_quantities, which keys on value and so reads an element of a recorded range as an owned quantity (count repinned 13 -> 14, constant unchanged); and a third bite of report 208's staleness false-positive mode, this time on report 209's own fix, which repinned an absolute value directly beneath a comment saying the absolute value was not pinned."
+        "left_unowned": "Brackets for ingress and attachment, neither of which is measured in any species. The egress rate, the third coefficient in the same chain, is not checked here (it at least descends from a measurement). No detector was built for the general form -- a module whose prose promises a sweep its code does not run. Two detector defects were exposed and recorded rather than repaired: a second false-positive mode in audit_dependent_quantities, which keys on value and so reads an element of a recorded range as an owned quantity (count repinned 13 -> 14, constant unchanged); and a third bite of report 208's staleness false-positive mode, this time on report 209's own fix, which repinned an absolute value directly beneath a comment saying the absolute value was not pinned.",
+        "what_was_shown": [
+          "ADDENDUM: report 209's 0.016142/day substituting rate covers 0.825518 of the detachment threshold AT THE PIN (does not clear), spans 0.129568-1.152506 over the grid, and clears at 6 of 12 corners and none with attachment >= 1.0/day -- the pin sits in the half of the grid where that substitution does not cover the threshold"
+        ]
+      },
+      {
+        "id": "CP-187",
+        "capability": "L9's closure rests entirely on an antigen-directed arm that the escape report 051 records as measured in dogs forfeits; the antigen-agnostic CD47/SIRPalpha arm substitutes for it and the correlated-failure warning resolves into a threshold ladder",
+        "report": "reports/213_the_antigen_independence_rule_was_stated_and_the_one_route_it_convicts_was_exempted.md",
+        "module": "canine_onc.escape.l9_antigen_independent_substitution",
+        "claim_level": "computationally_predicted",
+        "grade": "TRANSFERRED",
+        "what_was_shown": [
+          "Report 051 stated 'An antigen-dependent arm cannot close a route whose escaping cell can simply drop the antigen', convicted L4 and L7, and exempted L9 four paragraphs later on ADCC/CDC apportionment -- an OBJECTION-CLASS transfer, the 7th of the family and the first about an argument rather than a quantity",
+          "L9 is the only one of the ten deciders citing antigen-dependent machinery and no antigen-agnostic arm (scan over all ten _decide_lN sources)",
+          "The exemption propagated through sweep_orthogonal_closure's gate, which refuses routes with 'L1-L4, L8 and L9 are already closed' -- the module for closing routes with an agnostic arm declined the one route the rule convicts",
+          "Substitution: CD47/SIRPalpha floor 0.328941/day vs the 0.180/day no-relief ceiling (1.8274x), binding subclone margin +0.148941/day under the programme's own Bliss additivity; precedent is L4, convicted by this rule in 051 and re-closed in 102",
+          "The 'nine cells move together' binary resolves into a ladder: phi* = 0.086266 (L5), 0.271964 (L10), 0.300966 (L7), 0.547211 (L9) at the arm's rate floor; L9 falls first and is the only route needing a majority engageable",
+          "phi*_i/phi*_j == req_i/req_j identically, so the ORDER is invariant to the arm's rate (verified to machine precision, identical at both ends of the bracket)",
+          "The engageable fraction swept for the first time (a third axis, unswept for all six phagocytic closures): PARAMETER_SENSITIVE, closed fraction 0.092907 at the arm floor and 0.225275 at its top, log-uniform shares and not probabilities"
+        ],
+        "left_unowned": [
+          "L9's ledger status is NOT changed and _decide_l9 is deliberately untouched: adding a report-213 citation without rewiring the mechanism would make the predicate look current while its mechanism string still names only the antibody. The rewiring is the next act.",
+          "clonal_immune_closure's bar-meeting relief check is unconditional and fires before the antigen-loss coverage test, so it cannot express a REMOVED requirement and would report L9 OPEN on a relief datum the route does not need. Still unwired; guard shared by five couplings.",
+          "program_simulation has no CD47/SIRPalpha arm (7 arms, 0 mentions), so the simulator has never run the arm six route closures rest on, while state_kill_per_day already drops antigen-dependent arms for an antigen-negative cell",
+          "ARM_TABLE collapses CD20 loss and CD19 loss into one boolean, pricing the tandem CD19/CD20 effector as defeated by an escape it was engineered against; pessimistic, so no closure is inflated, and 0.141/day is below L9's ceiling regardless",
+          "The ladder has no rows for L4 and L8, which closed at pinned corners and expose no requirement rate",
+          "0.4598 is owned by no constant anywhere; this module's docstring made prose its third home and no constant was added, because a fourth owner of an unowned quantity is not a repair",
+          "Nothing here is measured in a dog. CD47 immunohistochemistry on an archived canine nodal series, stratified by CD20 status, remains the single named falsifier -- now for six routes rather than five."
+        ],
+        "verdict_effect": "NONE. program_closure_summary() still reads closed = (L1, L2, L3, L4, L5, L7, L8, L9, L10), partial = (L6,), open = (), NOT DURABLE."
       }
     ],
     "proposed": [

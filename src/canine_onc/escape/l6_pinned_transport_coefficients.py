@@ -98,6 +98,7 @@ __all__ = [
     "the_downstream_numbers_inherit_the_pin",
     "the_neutrality_result_does_not_reach_the_pin",
     "the_pin_is_not_swept_anywhere",
+    "the_substitution_is_complete_at_half_the_corners",
     "threshold_at",
     "what_the_pin_audit_does_not_establish",
 ]
@@ -370,6 +371,76 @@ def the_downstream_numbers_inherit_the_pin() -> dict[str, object]:
     }
 
 
+def the_substitution_is_complete_at_half_the_corners() -> dict[str, object]:
+    """Report 209's share runs 13.0% to 115.3% across the grid, and it reported only 82.6%.
+
+    Report 209 derived a detachment rate of 0.016142/day as "82.5% of report 121's standalone
+    threshold" and presented the substitution as partial: it supplies most of the deficit but not
+    all of it. That share is computed at the pinned corner. Across the grid the same rate runs
+    from **13.0%** of the threshold to **115.3%** of it, and **clears it outright at 6 of the 12
+    corners**.
+
+    This cuts both ways and neither way closes anything. The substitution is *more* complete than
+    report 209 said at half the space and *far less* complete at the other half, including a
+    corner where no detachment rate works at all. What the finding is actually about is the
+    **reporting**: a single share quoted against a threshold that spans a factor of 8.9 across two
+    unswept coefficients understates the spread in both directions.
+
+    And clearing report 121's threshold does not close L6 even where it happens. Report 121's own
+    ``the_dichotomy`` records that the fast branch -- requirement met with no mobiliser -- means
+    "L6 turns on supply rather than on access", and returns ``closes_l6: False``. Meeting the
+    mobilisation requirement relocates the residue; it does not discharge it. That was report
+    121's finding and nothing here changes it.
+    """
+    from canine_onc.escape.l6_combination_space import DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY
+    from canine_onc.escape.l6_mobilisation_arm import the_dichotomy
+
+    rate = DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY
+    rows: list[dict[str, object]] = []
+    for corner in grid_corners():
+        threshold = corner.threshold_per_day
+        rows.append(
+            {
+                "ingress_per_day": corner.ingress_per_day,
+                "attachment_per_day": corner.attachment_per_day,
+                "share_of_the_threshold": None if threshold is None else rate / threshold,
+                "clears_it": threshold is not None and rate >= threshold,
+            }
+        )
+    shares = [r["share_of_the_threshold"] for r in rows if r["share_of_the_threshold"] is not None]
+    clearing = sum(1 for r in rows if r["clears_it"])
+    return {
+        "substituting_rate_per_day": rate,
+        "share_at_the_pinned_corner": rate / _pinned_threshold(),
+        "share_range_over_the_grid": (min(shares), max(shares)),
+        "n_corners_where_it_clears": clearing,
+        "n_corners": len(rows),
+        "fraction_of_the_grid_where_it_clears": clearing / len(rows),
+        "rows": tuple(rows),
+        "report_209_reported_only_the_pinned_share": True,
+        "the_finding_is_about_the_reporting": (
+            "A single share quoted against a threshold that spans a factor of 8.9 across two "
+            "unswept coefficients understates the spread in BOTH directions. The substitution is "
+            "more complete than report 209 said at half the grid and far less complete at the "
+            "other half, including one corner where no detachment rate works at all."
+        ),
+        "and_it_closes_nothing_even_where_it_clears": (
+            "Report 121's the_dichotomy records that the fast branch -- requirement met with no "
+            "mobiliser -- means 'L6 turns on supply rather than on access', and returns "
+            "closes_l6 = False. Meeting the mobilisation requirement relocates the residue "
+            "rather than discharging it. That was report 121's finding and nothing here changes "
+            "it."
+        ),
+        "report_121_still_says_it_closes_nothing": the_dichotomy()["closes_l6"],
+        "both_sides_of_the_comparison_are_soft": (
+            "The rate is report 209's, still transferred CD34+ to lymphoma and marrow to CNS "
+            "niche; the threshold is solved at coefficients this module chose. A share computed "
+            "from a transferred numerator and a chosen denominator is not an achievement at any "
+            "corner, and 115.3% is not evidence that the arm works."
+        ),
+    }
+
+
 def what_the_pin_audit_does_not_establish() -> tuple[str, ...]:
     """Everything this report leaves open."""
     return (
@@ -437,6 +508,7 @@ def decide_pinned_transport_coefficients() -> dict[str, object]:
     scope = the_neutrality_result_does_not_reach_the_pin()
     interaction = the_coefficients_interact()
     downstream = the_downstream_numbers_inherit_the_pin()
+    substitution = the_substitution_is_complete_at_half_the_corners()
     decision = _decide_l6()
     summary = program_closure_summary()
     return {
@@ -448,6 +520,12 @@ def decide_pinned_transport_coefficients() -> dict[str, object]:
         "fold_at_the_pinned_attachment": interaction["fold_at_the_pinned_attachment"],
         "threshold_fold_range": downstream["fold_range_over_the_grid"],
         "n_unmeetable_corners": downstream["n_unmeetable_corners"],
+        "report_209_share_range": substitution["share_range_over_the_grid"],
+        "corners_where_the_substitution_clears": substitution["n_corners_where_it_clears"],
+        "but_it_closes_nothing_even_there": substitution[
+            "report_121_still_says_it_closes_nothing"
+        ]
+        is False,
         "l6_status": decision.status,
         "program_verdict": summary["verdict"],
         "program_partial": summary["partial"],
