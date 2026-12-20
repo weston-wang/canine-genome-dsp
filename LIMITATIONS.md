@@ -4756,3 +4756,37 @@ Corrects report 166's placeholder. Limits:
   reference at 2 of 22 interface positions, and dog matches the crystal allele at
   one of them. The canine figure must be read against ~9 % intra-human variation,
   not against zero.
+
+## Report 178 — the one-sided bound estimator
+
+- **The correction is computed, not applied.** `measured_phi_bracket()` still
+  takes the minimum of the observed CSF half-lives. Report 178 shows the licensed
+  estimator is the maximum and that using it moves the barrier sweep from
+  PARAMETER_SENSITIVE to ROBUSTLY_CLOSED, but deliberately does not rewire: the
+  bracket feeds five source modules and sets the programme's headline verdict.
+  `decide_one_sided_bound()` returns `route_rewired: False`.
+- **Correcting the barrier conjunct is not shown to close L6.** The barrier sweep
+  is one conjunct of several. Report 034's censored-survival requirement and the
+  0.0203/day compartment deficit are untouched by report 178. L6 remains PARTIAL
+  and the programme verdict remains NOT DURABLE.
+- **Three patients, no interval.** The underlying figure (PMID 9754986) comes from
+  three patients under CSF perfusion and no confidence interval is reported. The
+  3.17-fold margin to report 068's threshold is the only robustness statement
+  available; there is no distribution to sample.
+- **The deduction is only as strong as its model.** `t_chem >= max(t_obs)` follows
+  from `k_obs = k_chem + k_clear` with `k_clear >= 0`. That additive decomposition
+  is the model `l6_measured_population` already states; it is not itself measured.
+  Saturable or non-additive clearance would weaken the inference.
+- **Human matrix.** Nothing in report 178 measures canine CSF. The transfer is
+  licensed on physicochemical grounds (spontaneous cyclisation at fixed pH and
+  temperature, PMID 3863922), which is stronger than an interface transfer and
+  weaker than a canine measurement. The same source reports species-variable
+  hepatic enzymatic routes; the licence holds only because the compartment in
+  question is acellular CSF rather than liver.
+- **A detector blind spot is named, not fixed.** `kind_agreement_audit` types all
+  durations as the single dimension `TIME_DAYS` and is therefore blind to unit
+  mismatches within the time dimension (an `_HOURS` constant reads as agreeing
+  with a `_DAYS` constant). Six of 77 duration constants carry a non-day suffix.
+  Report 178 states its own hours→minutes conversion explicitly
+  (`the_chain_is_unit_consistent()`) rather than relying on the detector; the
+  general detector is not built.

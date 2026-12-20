@@ -5618,3 +5618,43 @@ model; the predicted direction is partly structural, and the bias favours the ar
 
 **Route effect: none.** `transfer_now_licensed: False`, `arm_closes: False`,
 `route_moved: False`. L6 stays PARTIAL.
+
+### Report 178 — the estimator is the wrong one (L6, barrier side)
+
+Module: `canine_onc.escape.l6_one_sided_bound_estimator` (15 exports, 8 tests).
+Ledger entry CP-154, correcting CP-105.
+
+L6 is PARTIAL for one reason: `measured_phi_bracket()` straddles
+`required_penetration(BACKBONE_KILL_SWEEP[1])` = 0.3333. Its low end comes from a
+single number — a 12-minute CSF half-life, which is the **minimum** of the 0.2–1.1 h
+range reported in PMID 9754986.
+
+`l6_measured_population` states the correct semantics ("bounds the chemical
+half-life FROM BELOW and never from above", line 216) and then reports
+`chemical t_half >= 12 min` (line 221). Under the stated additive model every
+observation is an independent lower bound on one quantity, so the constraints
+intersect at the **maximum**, 66 min. Taking the minimum discards two thirds of
+the constraint. `MEASURED_CSF_HALF_LIFE_MINUTES` already holds both endpoints, so
+the defect is the selection rule, not a missing number or a unit slip.
+
+| bracket | φ low end | verdict | closed fraction |
+|---|---|---|---|
+| live (minimum estimator) | 0.2239 | PARAMETER_SENSITIVE | 0.7388 |
+| licensed (maximum estimator) | 0.6134 | ROBUSTLY_CLOSED | 1.0000 |
+
+Margin: the largest observation would have to be overstated **3.17×** before the
+conclusion changed.
+
+**Not wired, deliberately.** The bracket feeds `l6_penetration_threshold`,
+`l6_measured_population`, `l6_space_time_composition`, `lymphoma_closure_program`
+and `escape/__init__`, and sets the programme's headline verdict. Rewiring is a
+structural act and is not folded into the report that found the defect.
+`decide_one_sided_bound()` returns `route_rewired: False`, `route_moved: False`.
+**L6 remains PARTIAL; the programme remains NOT DURABLE.** Correcting the barrier
+conjunct is *not* shown to close the route — report 034's censored-survival
+requirement and the 0.0203/day compartment deficit are separate conjuncts.
+
+Also recorded: `kind_agreement_audit` types durations by dimension only, so it is
+blind to unit mismatches within the time dimension (6 of 77 duration constants
+carry a non-day suffix). `the_chain_is_unit_consistent()` states this module's
+hours→minutes conversion explicitly rather than relying on that detector.

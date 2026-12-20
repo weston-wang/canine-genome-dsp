@@ -23037,12 +23037,13 @@ def test_report_172_the_audit_changes_no_route_and_states_its_limits() -> None:
 
 
 def test_report_173_constant_resolution_finds_nothing_new() -> None:
-    """Typing both operands against 238 named constants yields no further instance."""
+    """Typing both operands against the named constants yields no further instance."""
     result = escape.the_blind_spot_hides_nothing()
-    # 239 since report 176 declared BRAKE_MAGNITUDE_STIPULATED_FOLD_BAND, which the
-    # classifier correctly types as FOLD; the substantive invariant is below -- constant
-    # resolution must still surface no finding the base scan missed.
-    assert result["constants_with_an_inferable_kind"] == 239
+    # 240 since report 178 declared OBSERVED_ACNU_CSF_HALF_LIFE_HOURS, which the
+    # classifier types TIME_DAYS -- correct about the DIMENSION, silent about the unit
+    # (see the_chain_is_unit_consistent); 239 was report 176's FOLD band. The substantive
+    # invariant is below -- constant resolution must surface no finding the base scan missed.
+    assert result["constants_with_an_inferable_kind"] == 240
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -23686,3 +23687,99 @@ def test_report_177_decision_does_not_move_the_route():
     assert claim.provenance.grade is Grade.DERIVED
     assert len(claim.provenance.stipulated_inputs) == 3
     assert "L6" in claim.tags
+
+
+def test_one_sided_bound_tightest_is_the_largest_observation() -> None:
+    """Three one-sided LOWER bounds intersect at their maximum, not their minimum."""
+    lo, hi = escape.OBSERVED_ACNU_CSF_HALF_LIFE_HOURS
+    assert lo < hi
+    assert escape.tightest_lower_bound_minutes() == pytest.approx(hi * 60.0)
+    assert escape.tightest_lower_bound_minutes() == pytest.approx(66.0)
+    assert escape.OBSERVED_PATIENT_COUNT == 3
+
+
+def test_one_sided_bound_cross_drug_control_places_the_spread_in_clearance() -> None:
+    """Comparable fold-ranges across unrelated chemotypes point at a shared physical cause."""
+    spread = escape.clearance_drives_the_spread()
+    assert spread["fold_ranges_are_comparable"] is True
+    assert spread["the_spread_is_clearance"] is True
+    folds = spread["fold_ranges"]
+    assert len(folds) == 3
+    # Drug-specific chemistry would not give unrelated molecules similar fold-ranges.
+    assert max(folds.values()) / min(folds.values()) < 2.0
+
+
+def test_one_sided_bound_estimator_rows_flip_the_verdict() -> None:
+    """The minimum estimator fails the requirement; the licensed maximum clears it."""
+    rows = {r.estimator: r for r in escape.phi_under_each_estimator()}
+    assert len(rows) == 3
+    minimum = next(r for r in rows.values() if r.half_life_minutes == pytest.approx(12.0))
+    maximum = next(r for r in rows.values() if r.half_life_minutes == pytest.approx(66.0))
+    assert minimum.phi_low_end == pytest.approx(0.22392725897047897)
+    assert minimum.clears_the_requirement is False
+    assert minimum.is_logically_licensed is False
+    assert maximum.phi_low_end == pytest.approx(0.6134465770157826)
+    assert maximum.clears_the_requirement is True
+    assert maximum.is_logically_licensed is True
+    assert escape.the_estimator_is_the_wrong_one()["verdict_flips_between_the_two_estimators"]
+
+
+def test_one_sided_bound_margin_is_stated_not_assumed() -> None:
+    """The correction survives a 3.17-fold overestimate of the largest observation."""
+    margin = escape.margin_to_the_threshold()
+    assert margin["overestimate_factor_that_would_break_it"] == pytest.approx(
+        3.1739290899557195
+    )
+    # Three patients and no interval: the margin IS the robustness statement.
+    assert margin["no_confidence_interval_reported"] is True
+
+
+def test_one_sided_bound_transfer_is_physicochemical_not_physiological() -> None:
+    """A spontaneous cyclisation rate at fixed pH and temperature is not a species property."""
+    transfer = escape.the_transfer_is_physicochemical()
+    assert transfer["is_a_species_property"] is False
+    claim = escape.one_sided_bound_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transferred_value == pytest.approx(66.0)
+    assert "1.1 h" in claim.provenance.transferred_from
+    assert claim.provenance.transfer_direction == "human CSF -> canine CSF"
+    assert claim.provenance.scope == "population"
+
+
+def test_one_sided_bound_consequence_is_computed_but_not_wired() -> None:
+    """The correction WOULD move the barrier side; this report deliberately does not wire it."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    what = escape.what_the_live_decision_would_become()
+    assert what["live_verdict"] == RobustVerdict.PARAMETER_SENSITIVE.name
+    assert what["live_closed_fraction"] == pytest.approx(0.7387612387612388)
+    assert what["corrected_verdict"] == RobustVerdict.ROBUSTLY_CLOSED.name
+    assert what["corrected_closed_fraction"] == pytest.approx(1.0)
+    assert what["the_correction_would_move_the_barrier_side"] is True
+    assert what["rewiring_is_deliberately_not_done_here"] is True
+    decision = escape.decide_one_sided_bound()
+    assert decision["route_rewired"] is False
+    assert decision["route_moved"] is False
+
+
+def test_one_sided_bound_defect_is_the_selection_rule_not_the_unit() -> None:
+    """The owning module already holds both endpoints in minutes."""
+    from canine_onc.escape.l6_measured_population import MEASURED_CSF_HALF_LIFE_MINUTES
+
+    unit = escape.the_chain_is_unit_consistent()
+    assert unit["both_endpoints_already_present_in_the_owner"] is True
+    assert unit["observed_minutes"] == MEASURED_CSF_HALF_LIFE_MINUTES
+    assert unit["the_defect_is_the_selection_rule_not_the_unit"] is True
+    # The kind detector types all durations as one dimension, so it cannot see
+    # a unit mismatch within that dimension; this is NOT one of its six findings.
+    assert unit["detector_types_durations_by_dimension_only"] is True
+    assert len(escape.kind_agreement_scan()) == 6
+
+
+def test_one_sided_bound_route_l6_is_not_promoted() -> None:
+    """Report 178 is a finding, not a closure: L6 must still read PARTIAL."""
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert len(escape.what_this_does_not_establish()) == 6

@@ -2059,6 +2059,22 @@
           "whether the brake scales linearly with engaged SIRPa: this is an assumption consistent with report 171's two-component decomposition, not a measurement",
           "the non-electrostatic interface: 13 of 22 SIRPa and 16 of 21 CD47 interface residues make no salt bridge, and their contribution is not modelled here"
         ]
+      },
+      {
+        "id": "CP-154",
+        "title": "L6's deciding bracket applies the wrong estimator to a set of one-sided bounds",
+        "report": "reports/178_the_estimator_is_the_wrong_one.md",
+        "module": "canine_onc.escape.l6_one_sided_bound_estimator",
+        "claim_level": "computationally_predicted",
+        "summary": "l6_measured_population states that the ACNU CSF half-life (PMID 9754986) bounds the chemical half-life FROM BELOW and never from above, then takes the MINIMUM of three such bounds (12 min) as the pessimistic value. Given the stated additive model k_obs = k_chem + k_clear with k_clear >= 0, every observation is a lower bound on one quantity, so the constraints intersect at the MAXIMUM (66 min). The paper supplies an internal control for the model: three chemically unrelated co-administered drugs show comparable fold-ranges (5.50x, 4.80x, 3.40x), and half-lives fell with repeated perfusion, both placing the spread in clearance rather than chemistry.",
+        "consequence_if_wired": "phi low end 0.2239 -> 0.6134; the barrier sweep moves from PARAMETER_SENSITIVE (closed_fraction 0.7388) to ROBUSTLY_CLOSED (1.0). The licensed bound clears report 068's 20.794-minute threshold with a 3.17-fold margin.",
+        "deliberately_not_done": "NOT wired. measured_phi_bracket() feeds five source modules and the programme's headline verdict; changing the deciding predicate of a 250-cell conjunction is a structural act and is not folded into the report that found it. L6 remains PARTIAL, the programme remains NOT DURABLE, and correcting the barrier conjunct is NOT shown to close the route -- report 034's censored-survival requirement and the 0.0203/day compartment deficit are separate conjuncts and are untouched.",
+        "grade": "TRANSFERRED",
+        "transfer_basis": "physicochemical rather than physiological: ACNU decomposition in CSF is a spontaneous intramolecular cyclisation set by pH and temperature (PMID 3863922). The same source also reports species-variable hepatic enzymatic routes; the licence rests on the compartment being acellular CSF, not liver.",
+        "falsifier": "a canine CSF stability assay of ACNU at 37 C returning a chemical half-life below 20.794 min, or evidence that the additive decomposition k_obs = k_chem + k_clear does not hold in perfused CSF",
+        "corrects": [
+          "CP-105"
+        ]
       }
     ],
     "proposed": [
