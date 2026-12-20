@@ -5767,3 +5767,33 @@ cells). Limits:
 - **The cross-route constraint of finding 4 is an argument against summing L6's two named arms,
   not an argument that any other arm closes the route.** Nothing in report 205 owns an endoneurial
   reach fraction, which is the quantity that would actually move L6.
+
+## Report 206 — in-situ expansion priced, not demonstrated
+
+- **The arm is priced, not demonstrated.** Nothing in report 206 identifies a canine product that
+  expands in vivo at the measured ex-vivo rate. The module prices what such a product would
+  deliver; it does not establish that one exists.
+- **The load-bearing quantity is an ex-vivo fold applied in vivo.** The 19.0 ± 8.6 fold of PMID
+  29254507 was measured ex vivo under optimised cytokine and feeder conditions over 14 days and is
+  applied to expansion in the endoneurium. In-vivo expansion is plausibly slower, so the transfer
+  is optimistic in magnitude. The claim is graded `TRANSFERRED` with the direction declared.
+- **The lognormal reparameterisation is reported and NOT used as the sweep span.** Matched to the
+  same mean and SD it puts the whole central 95% interval (from 7.43) above the tie of 4.00 and
+  clears 99.97%. Adopting it would make the sweep unanimous by the choice of span — reports 150
+  and 189's defect. The span used is `effector_burden_coupling`'s own mean ± 2 SD convention for
+  this same measurement. A test asserts the refused span clears everywhere while the used span
+  does not, so the refusal is machine-checked.
+- **Expansion is a pure exponential.** No contraction phase, exhaustion term or carrying capacity.
+  Real kinetics contract and this module does not model when. Killing is mass-action with no
+  saturation; `immune_dynamics` models a suppressive ceiling this ignores.
+- **Reaching stoichiometry is not clearing the compartment.** The times reported are times to
+  reach the lowest effector-to-target ratio at which canine cytotoxicity has been measured, not
+  times to eradication.
+- **The compartment burden is the program's partition**, not a measurement of endoneurial burden,
+  and the delivery-fraction range (10⁻⁶–10⁻¹) is a plausible span for a small barrier-protected
+  tissue, not a measured biodistribution.
+- **A mis-specified denominator was caught inside this report and is recorded rather than quietly
+  fixed.** Dividing the whole manufactured dose by the *sanctuary* burden gives 25.89:1 and makes
+  every delivery corner clear; that compares a whole dose against a sub-compartment holding one
+  ten-thousandth of the tumour. 25.89:1 is a ceiling if the entire dose localises, not an
+  achievement. The same class of error as report 205's.

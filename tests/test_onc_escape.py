@@ -19289,11 +19289,11 @@ def test_report_145_every_flagged_function_is_triaged() -> None:
         "a flagged function with no triage is an unexamined finding, and a triage entry with no "
         "flag is a stale claim about code that no longer saturates"
     )
-    assert len(flagged) == 9  # report 203 added marking_independent_rate_required
+    assert len(flagged) == 10  # report 206 added days_to_stoichiometry
 
 
 def test_report_145_exactly_one_flag_is_a_defect() -> None:
-    """Eight of the nine flags are correct code. Saying otherwise would be a false drift claim."""
+    """Nine of the ten flags are correct code. Saying otherwise would be a false drift claim."""
     triage = escape.triage_table()
     defects = [entry for entry in triage if entry.is_a_defect]
     assert len(defects) == 1
@@ -19304,7 +19304,9 @@ def test_report_145_exactly_one_flag_is_a_defect() -> None:
     # returns that step once any duty suffices, which is grid resolution and not a censoring.
     # Raised to 3 at report 203: ``marking_independent_rate_required`` clamps at zero, where a
     # negative value means the phagocytic arm closes the operator with no second effector.
-    assert verdicts.count("INTENTIONAL CLAMP") == 3
+    # Raised to 4 at report 206: ``days_to_stoichiometry`` returns zero when the delivered seed is
+    # already at stoichiometry, and None when the effector loses the race outright.
+    assert verdicts.count("INTENTIONAL CLAMP") == 4
     assert verdicts.count("LATENT RISK") == 1
     for entry in triage:
         assert entry.because, "a triage verdict without a reason is an assertion, not a finding"
@@ -23175,7 +23177,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
     # 259 -> 260 at report 200 (l6_barrier_conjunct_closure's typed constants).
-    assert result["constants_with_an_inferable_kind"] == 262
+    assert result["constants_with_an_inferable_kind"] == 264
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -26889,3 +26891,185 @@ def test_report_205_claim_and_limits() -> None:
     assert len(claim.provenance.stipulated_inputs) == 4
     assert "does not close the route" in claim.provenance.note
     assert "must not be read as a closure" in claim.provenance.note
+
+
+# ======================================================================================
+# Report 206: in-situ effector expansion, the gap two modules declared
+# ======================================================================================
+
+
+def test_report_206_the_gap_was_declared_by_two_modules() -> None:
+    """The module discharges a declared gap, it does not invent a favourable mechanism."""
+    assert "effector_burden_coupling" in escape.TWO_MODULES_DECLARED_THIS_GAP
+    assert "cell_therapy" in escape.TWO_MODULES_DECLARED_THIS_GAP
+    assert "under-priced here" in escape.TWO_MODULES_DECLARED_THIS_GAP
+    assert "l6_axis_exhaustion" in escape.TWO_MODULES_DECLARED_THIS_GAP
+    # Both quotes must actually be in the modules they are attributed to.
+    import inspect
+
+    from canine_onc.escape import cell_therapy, effector_burden_coupling
+
+    assert "a product that expands in the host would be under-priced here" in " ".join(
+        inspect.getdoc(effector_burden_coupling).split()
+    )
+    assert "adding it would RAISE early kill and shorten the window" in " ".join(
+        inspect.getdoc(cell_therapy).split()
+    )
+
+
+def test_report_206_the_expansion_rate_beats_the_guarded_bar() -> None:
+    """The rate comparison, on the measured canine fold."""
+    mean, sd = escape.MEASURED_CANINE_EXPANSION_FOLD
+    assert (mean, sd) == (19.0, 8.6)
+    assert escape.EXPANSION_WINDOW_DAYS == 14.0
+    rate = escape.expansion_rate_per_day(mean)
+    assert math.isclose(rate, math.log(mean) / 14.0, rel_tol=1e-12)
+    assert math.isclose(rate, 0.210317, abs_tol=1e-6)
+    assert rate > escape.guarded_bar_per_day()
+    # The tie fold is where expansion exactly matches guarded compartment growth.
+    tie = escape.tie_fold()
+    assert math.isclose(tie, 3.998822728800373, rel_tol=1e-9)
+    assert math.isclose(escape.expansion_rate_per_day(tie), escape.guarded_bar_per_day(), rel_tol=1e-9)
+    assert tie < mean, "the measured mean wins the race"
+    with pytest.raises(ValueError, match="positive"):
+        escape.expansion_rate_per_day(0.0)
+
+
+def test_report_206_the_seed_enters_logarithmically() -> None:
+    """The structural result: a worse delivery costs days, not the outcome."""
+    found = escape.the_seed_enters_logarithmically()
+    assert found["the_delivery_fraction_enters_inside_a_logarithm"] is True
+    rows = found["table"]
+    assert len(rows) == 5
+    # Every delivered fraction down to 1e-6 reaches stoichiometry inside the governing horizon.
+    for row in rows:
+        assert row["inside_the_governing_censored_horizon"] is True
+        assert row["days_to_stoichiometry"] is not None
+    # Each decade of worse delivery costs the SAME number of days: that is the logarithm.
+    gaps = [
+        float(rows[i + 1]["days_to_stoichiometry"]) - float(rows[i]["days_to_stoichiometry"])
+        for i in range(len(rows) - 1)
+    ]
+    for gap in gaps[1:]:
+        assert math.isclose(gap, gaps[0], rel_tol=1e-9), "a decade must cost a constant number of days"
+    assert math.isclose(
+        float(found["cost_of_a_hundredfold_worse_delivery_days"]), 2.0 * gaps[0], rel_tol=1e-9
+    )
+    assert "3,863-fold" in str(found["what_the_failed_delivery_arithmetic_required"])
+    assert "rate comparison, not a geometric intersection" in str(
+        found["why_this_is_not_a_delivery_arm"]
+    )
+
+
+def test_report_206_the_race_and_its_validation() -> None:
+    """ExpansionRace refuses an absent effector and reports a losing race as None."""
+    from canine_onc.escape.l6_in_situ_expansion import ExpansionRace
+
+    winning = ExpansionRace(fold=19.0, seed_cells=1e4, burden_cells=1e7, window_days=14.0)
+    assert winning.effector_wins_the_race is True
+    assert winning.days_to_stoichiometry() is not None
+    losing = ExpansionRace(fold=2.0, seed_cells=1e4, burden_cells=1e7, window_days=14.0)
+    assert losing.effector_wins_the_race is False
+    assert losing.days_to_stoichiometry() is None, "a losing race has no finite time"
+    # Already at stoichiometry means no waiting, not a negative time.
+    already = ExpansionRace(fold=19.0, seed_cells=1e9, burden_cells=1e7, window_days=14.0)
+    assert already.days_to_stoichiometry() == 0.0
+    with pytest.raises(ValueError, match="an absent effector is not a slow one"):
+        ExpansionRace(fold=19.0, seed_cells=0.0, burden_cells=1e7, window_days=14.0)
+    with pytest.raises(ValueError, match="positive"):
+        ExpansionRace(fold=0.0, seed_cells=1e4, burden_cells=1e7, window_days=14.0)
+    with pytest.raises(ValueError, match="lies in"):
+        escape.days_to_stoichiometry(0.0)
+
+
+def test_report_206_the_favourable_span_is_reported_and_not_used() -> None:
+    """The lognormal clears, is reported, and is deliberately NOT the sweep span."""
+    shares = escape.lognormal_share_clearing()
+    assert math.isclose(
+        float(shares["normal_parameterisation_share_clearing"]), 0.959448603010593, rel_tol=1e-9
+    )
+    assert math.isclose(
+        float(shares["lognormal_parameterisation_share_clearing"]), 0.9996556510534746, rel_tol=1e-9
+    )
+    # The lognormal is the better model AND is refused as the span.
+    assert "impossible" in str(shares["the_lognormal_is_the_better_model"])
+    refusal = str(shares["and_it_is_deliberately_not_used_as_the_sweep_span"])
+    assert "150" in refusal and "189" in refusal
+    assert "unanimous by the choice of span" in refusal
+    # The span actually used is the repository's own convention for this measurement.
+    assert "mean +/- 2 SD" in escape.THE_SPAN_CONVENTION
+    mean, sd = escape.MEASURED_CANINE_EXPANSION_FOLD
+    result = escape.sweep_expansion_fold()
+    assert math.isclose(result.hi, mean + 2.0 * sd, rel_tol=1e-9)
+    assert math.isclose(result.lo, mean - 2.0 * sd, rel_tol=1e-9)
+    # The lognormal central interval would have started ABOVE the tie: that is why it is refused.
+    lognormal_lo = math.exp(
+        float(shares["lognormal_matched_mu"]) - 1.96 * float(shares["lognormal_matched_sigma"])
+    )
+    assert lognormal_lo > float(shares["tie_fold"]) > result.lo, (
+        "the refused span clears everywhere while the span actually used does not"
+    )
+    assert any("not a span chosen because it clears" in c for c in result.contingent_on)
+
+
+def test_report_206_the_sweep_is_not_unanimous_so_nothing_closes() -> None:
+    """The deciding sweep must be PARAMETER_SENSITIVE and the route must stay PARTIAL."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_expansion_fold()
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.0 < result.closed_fraction < 1.0
+    assert any("declared transfer" in c for c in result.contingent_on)
+    assert any("no contraction phase" in c for c in result.contingent_on)
+
+    decided = escape.decide_in_situ_expansion()
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["unanimous"] is False
+    assert "L6 stays PARTIAL" in str(decided["status"])
+    assert "NOT closed" in str(decided["status"])
+
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_206_monte_carlo_reports_its_own_non_unanimity() -> None:
+    """The joint sampling must report the losing tail rather than hide it."""
+    mc = escape.monte_carlo_the_race()
+    assert mc["n_samples"] == 20000
+    assert 0.9 < float(mc["share_where_the_effector_wins_the_race"]) < 1.0
+    assert mc["unanimous"] is False
+    assert "lower tail falls" in str(mc["why_it_is_not_unanimous"])
+    assert float(mc["median_days_to_stoichiometry"]) > 0.0
+    assert set(mc["swept_over"]) == {"fold", "delivered_fraction", "compartment_burden"}
+
+
+def test_report_206_the_load_bearing_transfer_is_named() -> None:
+    """The single assumption must be stated, with the direction of its likely error."""
+    found = escape.the_load_bearing_transfer()
+    assert found["this_is_a_declared_transfer"] is True
+    assert found["measured_where"] == "ex vivo, under optimised cytokine and feeder conditions"
+    assert found["applied_where"] == "in vivo, in the endoneurium"
+    assert "plausibly slower" in str(found["direction_of_the_likely_error"])
+    assert "mechanistic argument, not a measurement" in str(
+        found["the_one_respect_in_which_it_is_favourable"]
+    )
+    assert found["nothing_cited_measures_it"] is True
+
+
+def test_report_206_claim_and_limits() -> None:
+    """The claim is TRANSFERRED with its direction declared, and not load-bearing."""
+    limits = escape.what_the_expansion_does_not_establish()
+    assert len(limits) == 9
+    assert any("does not close L6" in text for text in limits)
+    assert any("NOT used as the sweep span" in text for text in limits)
+    assert any("priced, not demonstrated" in text for text in limits)
+
+    claim = escape.in_situ_expansion_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.transfer_direction == "ex vivo canine to in vivo canine"
+    assert claim.provenance.transferred_value == 19.0
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 5
+    assert "does not close the route" in claim.provenance.note

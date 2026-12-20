@@ -284,6 +284,18 @@ def triage_table() -> tuple[Triage, ...]:
             because="a coverage fraction caps at one, which is a bound and not a censoring",
         ),
         Triage(
+            name="days_to_stoichiometry",
+            verdict="INTENTIONAL CLAMP",
+            because=(
+                "report 206 returns 0.0 when the delivered seed already exceeds the target "
+                "effector-to-target ratio, and None when the effector loses the race outright. "
+                "Zero means no waiting is required, which is the correct answer and not a lost "
+                "one, and None is reported rather than a number because a losing race has no "
+                "finite time. The plateau is the share of the probe grid already at or above "
+                "stoichiometry on delivery"
+            ),
+        ),
+        Triage(
             name="marking_independent_rate_required",
             verdict="INTENTIONAL CLAMP",
             because=(

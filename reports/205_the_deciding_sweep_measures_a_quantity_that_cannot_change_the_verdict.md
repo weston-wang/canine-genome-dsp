@@ -1,5 +1,15 @@
 # 205. L6's deciding sweep measures a quantity that cannot change the verdict
 
+> **Lever priced by report 206.** This report relocated L6's openness to the peripheral-nerve
+> stratum. Report 206 shows a delivery arm cannot close it — reaching the lowest measured canine
+> effector-to-target ratio needs 3.50%–38.6% of the infused dose in the endoneurium, which at
+> realistic localisation is 39-fold to 3,863-fold the measured manufacturing yield — and prices the
+> mechanism that is not a delivery arm. For an expanding effector the seed enters inside a
+> logarithm, so a hundred-fold worse delivery costs 41.4 days and nothing else. The measured
+> 14-day canine NK expansion beats the margin-guarded compartment growth by 2.1×, but the sweep
+> over the repository's own mean ± 2 SD span is PARAMETER_SENSITIVE at 0.7388. **L6 remains
+> PARTIAL.**
+
 **Status:** computationally_predicted. **Route:** L6 (sanctuary), lymphoma. **Verdict
 unchanged — L6 stays PARTIAL, the program is NOT DURABLE.** `program_closure_summary()` read
 live: 9 closed, `partial = ('L6',)`, `open = ()`.

@@ -6782,3 +6782,51 @@ sweep prices, the requirement is already met by an arm in the table; the route's
 openness lives entirely in the peripheral-nerve stratum, where report 203 left the reach fraction
 unowned. Report 180's finding — a CNS sweep deciding a route that binds elsewhere — is shown to
 have cost ninety-five reports of work on a non-binding quantity, and is still unfixed.
+
+## Report 206 — in-situ expansion, the gap two modules declared and neither priced
+
+**Route:** L6 (sanctuary), lymphoma. **Verdict unchanged: PARTIAL, the program is NOT DURABLE.**
+`program_closure_summary()` read live: 9 closed, `partial = ('L6',)`, `open = ()`.
+
+**Inventory.** New module `l6_in_situ_expansion` (17 exports), reusing report 205's
+`guarded_bar_per_day` rather than restating the guarded bar. Sources credited: the expansion fold
+and manufactured dose are PMID 29254507 (Canter et al., J Immunother Cancer 2017) via
+`effector_burden_coupling`; the compartment burden and growth bar are `l6_intrathecal_arm`'s; the
+lowest measured canine effector-to-target ratio and the reach factorisation are report 203's
+(PMID 42526683); the delivery-arm exemption extends report 203's.
+
+**Why a delivery arm cannot close the stratum.** Reaching the lowest measured canine E:T requires
+3.50%–38.6% of the infused dose to be present in the endoneurium. At realistic localisation
+fractions (10⁻²–10⁻⁴) that is **39-fold to 3,863-fold the measured manufacturing yield**. An
+earlier pass of the derivation got the opposite answer from a mis-specified denominator (dividing
+the whole dose by the sanctuary burden, giving 25.89:1); that is recorded in LIMITATIONS as the
+same error class report 205 is about.
+
+**The declared gap.** `effector_burden_coupling`: "a product that expands in the host would be
+under-priced here." `cell_therapy`: "adding it would RAISE early kill and shorten the window."
+Neither prices it; `l6_axis_exhaustion`'s four operator axes do not include one. Both quotations
+are asserted against the live docstrings by test.
+
+**The structural result.** For an expanding effector the delivered seed enters inside a logarithm:
+`t = ln(ET·B/seed)/(rho_e - g)`. Each decade of worse delivery costs a constant **20.7 days**; a
+hundred-fold worse delivery costs **41.4 days and nothing else**. A 10⁻⁶ delivery fraction — 259
+seeded cells — still reaches 10:1 in **115.6 days**, inside the 1218-day governing horizon. This
+is why the arm is not a delivery arm under report 126's corollary: its requirement is a rate
+comparison, not a geometric intersection, so no fixed region is missed on every pass.
+
+**The rate comparison.** Measured 14-day canine NK expansion 19.0 ± 8.6 fold → **0.210317/day**
+against a margin-guarded compartment growth of **0.099000/day**, net **0.111317/day**. The race
+ties at a fold of **3.9988**, which is 1.74 SD below the measured mean. The fold had been carried
+in `effector_burden_coupling`'s prose and owned by no constant; this module owns it.
+
+**Why nothing closes.** On the repository's own mean ± 2 SD span the bottom of the range (fold
+1.8) loses the race at any seed, so `sweep_expansion_fold()` is **PARAMETER_SENSITIVE at 0.7388**
+and the joint Monte Carlo reaches stoichiometry in **95.5%** of samples — neither unanimous. The
+lognormal matched to the same mean and SD clears 99.97% with its whole central interval above the
+tie, and is reported but **deliberately not used as the span**, because choosing the span that
+clears is reports 150 and 189's defect.
+
+**What moved.** L6's peripheral-nerve stratum goes from "a delivery requirement 39–3,863× beyond
+manufacture" to "a rate comparison the measured canine expansion wins by 2.1×, resting on one
+declared ex-vivo-to-in-vivo transfer". The arm is **priced, not demonstrated**: no canine product
+is shown to expand in vivo at that rate.
