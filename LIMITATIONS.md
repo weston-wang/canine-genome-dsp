@@ -4903,3 +4903,24 @@ Corrects report 166's placeholder. Limits:
 - **Nothing was rewired.** The route was not re-enumerated, efflux induction was not
   priced, and `route_moved` is False. All three findings move L6 *further* from
   closure.
+
+## Report 183 — the file was never vendored (infrastructure defect)
+
+- **CI failed on eight consecutive commits and the local suite never showed it.**
+  Reports 176 and 177 loaded their sequences from `data/raw/`, which `.gitignore`
+  excludes, so the FASTA was present locally, described as "vendored" in the module
+  docstring and the report, and never committed. 18 tests failed on both Python 3.10
+  and 3.12 from `8a662fb` through `89a7f50`.
+- **Present on disk and tracked in the repository are different predicates.** Every
+  local check tested the first; CI tests the second. A test that reads a file it
+  assumes is there cannot detect that the file is untracked — the same shape as the
+  "check that could not have refused" defects of reports 150 and 182.
+- **No general detector exists.** The new guard covers this one file via
+  `git ls-files`. A sweep of every path literal in `src/` and `tests/` against
+  `git check-ignore` is **named and not built**.
+- **The guard was confirmed to refuse** — it failed while the moved file was unstaged
+  and passed once staged. An unrefused guard is no guard.
+- **No biological finding changed.** Reports 176 and 177 computed what they said they
+  computed on real, verified UniProt inputs (two re-fetched and compared byte-for-byte).
+  The defect was in distribution, not in the science, and
+  `program_closure_summary()` is unchanged.

@@ -563,7 +563,7 @@ def interface_resolution_claim():  # type: ignore[no-untyped-def]
                 "interface and salt bridges computed from PDB "
                 + ", ".join(f"{pdb} ({res} A)" for pdb, res, _n in CD47_SIRPA_PDB_FORMS)
                 + f" at {CD47_SIRPA_INTERFACE_CUTOFF_ANGSTROM} A; canine sequences vendored at "
-                "data/raw/brake_axis_sequences/brake_axis.fasta"
+                "data/vendored/brake_axis_sequences/brake_axis.fasta"
             ),
             note=(
                 "The conservation half is computed from canine sequence and is not a transfer. "

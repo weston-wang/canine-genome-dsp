@@ -22,7 +22,7 @@ transfer.
 
 Method
 ------
-Sequences are vendored (``data/raw/brake_axis_sequences/brake_axis.fasta``) so
+Sequences are vendored (``data/vendored/brake_axis_sequences/brake_axis.fasta``) so
 the analysis runs offline and in CI; accessions, organisms and lengths are
 pinned in ``BRAKE_AXIS_SEQUENCES``. Human/canine pairs are aligned with a banded
 global Needleman-Wunsch (BLOSUM62, linear gap ``-11``). Banding is an
@@ -193,12 +193,29 @@ def _score(a: str, b: str) -> int:
     return -4 if hit is None else hit
 
 
+#: Where the vendored FASTA lives, in preference order. The first is tracked in the
+#: repository (``data/raw`` is gitignored, so a file left there is invisible to CI --
+#: the defect report 183 fixed); the second is kept so an existing local download of
+#: the same sequences still resolves.
+_SEQUENCE_FILE_CANDIDATES: tuple[tuple[str, ...], ...] = (
+    ("data", "vendored", "brake_axis_sequences", "brake_axis.fasta"),
+    ("data", "raw", "brake_axis_sequences", "brake_axis.fasta"),
+)
+
+
 def _sequence_file() -> Path:
-    here = Path(__file__).resolve()
-    candidate = here.parents[3] / "data" / "raw" / "brake_axis_sequences" / "brake_axis.fasta"
-    if candidate.exists():
-        return candidate
-    return Path("data/raw/brake_axis_sequences/brake_axis.fasta")
+    """Resolve the vendored FASTA, trying the repository root then the cwd."""
+    root = Path(__file__).resolve().parents[3]
+    for parts in _SEQUENCE_FILE_CANDIDATES:
+        for candidate in (root.joinpath(*parts), Path(*parts)):
+            if candidate.exists():
+                return candidate
+    searched = ", ".join("/".join(parts) for parts in _SEQUENCE_FILE_CANDIDATES)
+    raise FileNotFoundError(
+        "the vendored brake-axis sequences are missing; expected one of: "
+        f"{searched} (relative to the repository root or the working directory). "
+        "They are UniProt entries tracked in the repository, not a download step."
+    )
 
 
 @lru_cache(maxsize=1)
@@ -835,7 +852,7 @@ def brake_axis_conservation_claim():  # type: ignore[no-untyped-def]
         provenance=Provenance(
             grade=Grade.DERIVED,
             source=(
-                "UniProt sequences vendored at data/raw/brake_axis_sequences/brake_axis.fasta "
+                "UniProt sequences vendored at data/vendored/brake_axis_sequences/brake_axis.fasta "
                 f"({len(BRAKE_AXIS_SEQUENCES)} accessions); SHP099 contact set computed from PDB "
                 f"{SHP099_PDB_ID} ligand {SHP099_LIGAND_CODE} at "
                 f"{SHP099_CONTACT_CUTOFF_ANGSTROM} A; SIRPa ITIMs from UniProt P78324 features"

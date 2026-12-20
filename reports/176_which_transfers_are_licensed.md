@@ -34,7 +34,7 @@ is **canine data, not a transfer**.
   same 17 residues — the control that this is the binding site and not a packing
   artefact. All 17 identities match UniProt `Q06124` at the same numbering, so
   no offset correction is involved.
-- **Sequences are vendored** at `data/raw/brake_axis_sequences/brake_axis.fasta`
+- **Sequences are vendored** at `data/vendored/brake_axis_sequences/brake_axis.fasta`
   (17 accessions, 11 kB) so the analysis runs offline and in CI.
 - **Alignment is banded** global Needleman-Wunsch (BLOSUM62, linear gap −11).
   Banding is an assumption, so `align_orthologues` **refuses** any alignment whose

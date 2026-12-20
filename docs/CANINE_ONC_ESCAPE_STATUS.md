@@ -5563,7 +5563,7 @@ boundary — mapping is not interchangeability — and supplies the residue-leve
 layer that note defers to.
 
 **Inputs and their provenance.** 17 UniProt sequences vendored at
-`data/raw/brake_axis_sequences/brake_axis.fasta` (human/canine PTPN11, MYH9,
+`data/vendored/brake_axis_sequences/brake_axis.fasta` (human/canine PTPN11, MYH9,
 SIRPA, CD47, PTPN6; all canine annotations of each gene). SHP099 contact set
 computed from PDB `5EHR` ligand `5OD` at 4.5 Å, with chains A and B agreeing
 independently. SIRPα ITIMs from UniProt `P78324` feature annotations.
@@ -5831,3 +5831,50 @@ the magnitude is not.
 
 `route_moved: False`. **L6 remains PARTIAL; the programme remains NOT DURABLE.** All
 three findings move L6 further from closure, which is the honest direction.
+
+### Report 183 — the file was never vendored (infrastructure defect, fixed)
+
+No route touched; `route_moved` not applicable. Report
+`reports/183_the_file_was_never_vendored.md`. No ledger entry: this is a defect fix,
+not a computational prediction.
+
+CI failed on **eight consecutive commits** (`8a662fb` … `89a7f50`) on both Python 3.10
+and 3.12, with **18 failures** — ten from report 176, eight from report 177 — all
+`FileNotFoundError: data/raw/brake_axis_sequences/brake_axis.fasta`. The local suite
+was green on all five runs in that window (1503, 1510, 1517, 1525, 1532 passed, 0
+FAILED). Ruff passed throughout; nothing else failed.
+
+Report 176's module docstring said the sequences were "vendored" at `data/raw/...`.
+`.gitignore` line 7 is `data/raw/*`, so they never were: downloaded into the working
+tree, read by the tests, called vendored, never committed. One failing test is named
+`test_report_176_vendored_sequences_match_their_pinned_lengths`.
+
+**Why five green runs missed it.** *Present on disk* and *tracked in the repository*
+are different predicates. Every local check tested the first; CI builds its checkout
+from tracked files and tests the second. A test that reads a file it assumes is there
+cannot detect that the file is untracked — structurally the same defect as reports
+150 and 182 found in the biology: **a check that could not have refused**.
+
+**Fix.** The FASTA now lives at `data/vendored/brake_axis_sequences/brake_axis.fasta`,
+outside the three gitignored `data/` subdirectories and tracked, following the
+`data/clinical/*.csv` precedent. Before committing, the 17 entries were verified:
+lengths match UniProt for every human anchor (PTPN11 593, MYH9 1960, SIRPA 504, CD47
+323, PTPN6 595), and P78324 and Q08722 were re-fetched from `rest.uniprot.org` and
+compared **byte-for-byte** — identical. `_sequence_file()` prefers the tracked path,
+keeps the download path as a fallback, and raises an explanatory error naming both
+candidates. Provenance recorded in `data/sources.csv` as
+`brake_axis_uniprot_sequences`, access `open` (UniProt is openly licensed, so
+invariant 5 is satisfied).
+
+**Guard.** `test_report_183_vendored_sequences_are_tracked_in_the_repository` asserts
+the file is tracked via `git ls-files`, not merely present, and pins the loader's
+first candidate path. It was confirmed to **refuse**: it failed while the moved file
+was unstaged and passed once staged.
+
+**Named and not built:** a general detector sweeping every path literal in `src/` and
+`tests/` against `git check-ignore`.
+
+No biological finding changed. Reports 176 and 177 computed what they said they
+computed on real, verified inputs; the defect was in distribution, not in the science.
+`program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT
+DURABLE**.

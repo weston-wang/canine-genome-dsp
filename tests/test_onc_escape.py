@@ -24155,3 +24155,45 @@ def test_report_182_the_route_is_not_moved_and_the_limits_are_stated():
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()
+
+
+def test_report_183_vendored_sequences_are_tracked_in_the_repository():
+    """Presence on disk is not the same as tracked in git.
+
+    Reports 176 and 177 loaded their sequences from ``data/raw/``, which
+    ``.gitignore`` excludes. Locally the file was present and the 18 tests passed;
+    CI checked out a tree without it and every one of them failed. Existence alone
+    cannot catch that, so this asserts the file is *tracked*.
+    """
+    import subprocess
+
+    root = pathlib.Path(escape.__file__).resolve().parents[3]
+    vendored = pathlib.Path("data/vendored/brake_axis_sequences/brake_axis.fasta")
+    assert (root / vendored).exists(), "the vendored FASTA is missing from the working tree"
+
+    listed = subprocess.run(
+        ["git", "ls-files", "--", str(vendored)],
+        cwd=root,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if listed.returncode == 0:
+        assert listed.stdout.strip() == str(vendored), (
+            f"{vendored} is present on disk but not tracked by git; CI will not see it"
+        )
+
+    # No loader may point back into a gitignored data directory as its only source.
+    from canine_onc.escape import l6_brake_axis_conservation as mod
+
+    assert mod._SEQUENCE_FILE_CANDIDATES[0] == (
+        "data",
+        "vendored",
+        "brake_axis_sequences",
+        "brake_axis.fasta",
+    )
+    assert mod._sequence_file().exists()
+    # Every accession the pinned census expects resolves from the tracked copy.
+    assert len(escape.BRAKE_AXIS_SEQUENCES) == 17
+    assert len(escape.brake_axis_sequence("P78324")) == 504
+    assert len(escape.brake_axis_sequence("Q08722")) == 323
