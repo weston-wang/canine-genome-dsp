@@ -29099,3 +29099,163 @@ def test_report_216_nothing_moves_and_the_csf_route_is_not_credited():
     assert claim.provenance.transferred_value is None
     assert "ADVERSE" in claim.provenance.transfer_direction
     assert len(claim.provenance.stipulated_inputs) == 2
+
+
+def test_report_217_the_mechanism_evidence_is_recorded_and_none_of_it_is_canine():
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_trafficking_is_not_permeability import (
+        MechanismEvidence,
+        mechanism_evidence,
+    )
+
+    evidence = mechanism_evidence()
+    assert tuple(e.pmid for e in evidence) == ("27460017", "22552879", "42851660")
+    # The module's largest limit, pinned: the mechanism of entry is transferred, not canine.
+    assert all("canine" not in e.species for e in evidence)
+    assert all(e.supplies_a_rate is False for e in evidence)
+
+    good = {
+        "pmid": "27460017",
+        "species": "human",
+        "preparation": "electron microscopy",
+        "result": "x",
+        "supplies_a_rate": False,
+    }
+    MechanismEvidence(**good)
+    with _pytest.raises(ValueError):
+        MechanismEvidence(**{**good, "pmid": "PMID 27460017"})
+    # Setting supplies_a_rate True would invent a rate for the binding stratum.
+    with _pytest.raises(ValueError):
+        MechanismEvidence(**{**good, "supplies_a_rate": True})
+
+
+def test_report_217_the_owned_quantities_are_imported_not_redeclared():
+    import inspect
+    import re
+
+    from canine_onc.escape import l6_trafficking_is_not_permeability as m
+
+    src = inspect.getsource(m)
+    assert "from canine_onc.escape.l6_arm_access_resolution import REQUIRED_NERVE_ENGAGEMENT" in src
+    assert "BNB_TRAFFICKING_FOLD_ON_ACTIVATION" in src
+    # Report 197 owns the fold and both blockade reductions; report 210 owns the engagement
+    # fraction. None may be re-declared here.
+    assert re.findall(r"(?m)^[A-Z_]+\s*:\s*float\s*=\s*0\.70", src) == []
+    assert re.findall(r"(?m)^BNB_[A-Z_]+\s*:\s*float\s*=", src) == []
+    assert m.BNB_TRAFFICKING_FOLD_ON_ACTIVATION == 3.0
+    assert m.BNB_ALPHA_M_BLOCKADE_REDUCTION == pytest.approx(0.590)
+    assert m.BNB_ICAM1_BLOCKADE_REDUCTION == pytest.approx(0.642)
+
+
+def test_report_217_trafficking_crosses_intact_junctions():
+    from canine_onc.escape.l6_trafficking_is_not_permeability import (
+        AN_INDUCED_OPENING_IS_NOT_THE_PRECONDITION,
+        THE_ACTIVATION_DID_NOT_ALTER_JAM_A,
+        TRAFFICKING_CROSSES_INTACT_JUNCTIONS,
+    )
+
+    assert "INTACT" in TRAFFICKING_CROSSES_INTACT_JUNCTIONS
+    assert "PMID 27460017" in TRAFFICKING_CROSSES_INTACT_JUNCTIONS
+    # The same paper the package already cites for its fold-change refutes the opening model.
+    assert "JUNCTIONAL ADHESION MOLECULE-A" in THE_ACTIVATION_DID_NOT_ALTER_JAM_A
+    assert "PMID 22552879" in THE_ACTIVATION_DID_NOT_ALTER_JAM_A
+    assert "CORRECTION TO REPORTS 215 AND 216" in AN_INDUCED_OPENING_IS_NOT_THE_PRECONDITION
+    assert "is NOT the binding obstacle" in AN_INDUCED_OPENING_IS_NOT_THE_PRECONDITION
+
+
+def test_report_217_the_inversion_runs_on_owned_quantities():
+    from canine_onc.escape.l6_second_effector_composition import monte_carlo_the_second_effector
+    from canine_onc.escape.l6_trafficking_is_not_permeability import required_baseline_engagement
+
+    inv = required_baseline_engagement()
+    mc = monte_carlo_the_second_effector()
+    assert inv["required_reach_p95"] == pytest.approx(mc["required_reach_p95"])
+    assert inv["required_reach_worst_sampled"] == pytest.approx(mc["required_reach_max"])
+    assert inv["activation_fold"] == 3.0
+    assert inv["baseline_needed_at_p95"] == pytest.approx(0.007332646002714508)
+    assert inv["baseline_needed_at_the_worst_corner"] == pytest.approx(0.056779696679761876)
+    assert inv["against_report_210s_figure"] == pytest.approx(0.23404266666666665)
+    assert "does not supply either" in inv["why_it_is_not_a_closure"]
+
+
+def test_report_217_the_conjuncts_two_requirement_figures_give_opposite_verdicts():
+    from canine_onc.escape.l6_trafficking_is_not_permeability import (
+        sweep_baseline_against_report_203,
+        sweep_baseline_against_report_210,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    r203 = sweep_baseline_against_report_203()
+    r210 = sweep_baseline_against_report_210()
+    # This is the point of the pair: the same sweep, two requirement figures, opposite verdicts.
+    assert r203.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert r210.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert r203.verdict is not r210.verdict
+    assert r203.closed_fraction == pytest.approx(0.28771228771228774)
+    assert r210.closed_fraction == 0.0
+    assert r203.n_samples == 2002
+    assert len(r203.contingent_on) == 3
+    assert len(r210.contingent_on) == 1
+
+
+def test_report_217_the_car_cue_problem_is_recorded_as_two_transfers():
+    from canine_onc.escape.l6_trafficking_is_not_permeability import (
+        THE_MHC_CLASS_II_DIRECTIONAL_CUE,
+        a_car_construct_does_not_obviously_satisfy_the_cue,
+    )
+
+    assert "essential for disease onset" in THE_MHC_CLASS_II_DIRECTIONAL_CUE.lower()
+    assert "PMID 42851660" in THE_MHC_CLASS_II_DIRECTIONAL_CUE
+
+    c = a_car_construct_does_not_obviously_satisfy_the_cue()
+    assert "HARDER for a CAR-type construct" in c["which_direction_this_runs"]
+    assert "not one transfer but two" in c["which_direction_this_runs"]
+    assert "neither" in c["what_the_package_prices"]
+
+
+def test_report_217_the_correction_is_stated_and_nothing_moves():
+    from canine_onc.escape.l6_trafficking_is_not_permeability import (
+        decide_trafficking_is_not_permeability,
+        the_correction_to_reports_215_and_216,
+        trafficking_is_not_permeability_claim,
+        what_the_mechanism_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+    corr = the_correction_to_reports_215_and_216()
+    # This one runs EASIER, and that is the first in the 213-217 sequence that does.
+    assert corr["the_direction_of_the_finding"].startswith("EASIER")
+    assert "governing statement, not the evidence" in corr["what_is_withdrawn"]
+    assert "remain correct for what they measure" in corr["what_stands"]
+    assert "binding_stratum_served stays UNMET" in corr["and_it_still_closes_nothing"]
+
+    d = decide_trafficking_is_not_permeability()
+    assert d["none_is_canine"] is True
+    assert d["no_result_supplies_a_rate"] is True
+    assert d["conjunct"]["status"] == "UNMET"
+    assert d["conjunct"]["route_status"] == "PARTIAL"
+    assert d["conjunct"]["programme_verdict"] == "NOT DURABLE"
+    assert "no opening is required" in d["conjunct"]["what_is_no_longer_missing"]
+    assert "Invariant 7" in d["conjunct"]["nothing_here_promotes_an_open_route"]
+
+    limits = what_the_mechanism_does_not_establish()
+    assert len(limits) == 13
+    assert any("NONE OF THE THREE MECHANISM RESULTS IS CANINE" in limit for limit in limits)
+    assert any("THE CONJUNCT DISAGREES WITH ITSELF" in limit for limit in limits)
+    assert any("REPORTS 215 AND 216 WERE WRONG" in limit for limit in limits)
+
+    claim = trafficking_is_not_permeability_claim()
+    assert claim.is_open is False
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    # A favourable-direction transfer is flagged as such and is deliberately not load-bearing.
+    assert claim.load_bearing is False
+    assert "FAVOURABLE to the route" in claim.provenance.transfer_direction
+    assert claim.provenance.transferred_value is None
+    assert len(claim.provenance.stipulated_inputs) == 3

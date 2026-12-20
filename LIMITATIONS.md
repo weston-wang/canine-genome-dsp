@@ -6306,3 +6306,52 @@ cells). Limits:
   reports cells per unit area, a flux, a kinetic constant or an engaged-fibre fraction.
 - **No conjunct, route or verdict moves.** `binding_stratum_served` stays **UNMET**, L6 stays
   **PARTIAL**, the programme stays **NOT DURABLE**.
+
+### Report 217 — the trafficking mechanism (`l6_trafficking_is_not_permeability`)
+
+- **THE GOVERNING STATEMENT OF REPORTS 215 AND 216 IS WITHDRAWN.** Both ended on "an induced
+  barrier opening is a precondition for a trafficking arm". Mononuclear leukocytes cross the
+  blood–nerve barrier paracellularly through **intact** endoneurial microvascular junctions
+  (PMID 27460017, electron microscopy of AIDP patient sural nerve), and the cytokine activation
+  that raises that traffic >3-fold leaves **junctional adhesion molecule-A unchanged**
+  (PMID 22552879 — a paper this package has cited since report 197 for everything except this).
+  Entry is adhesion-receptor-driven, not permeability-driven. **The evidence in both reports
+  stands; the conclusion does not.**
+- **NONE OF THE THREE MECHANISM RESULTS IS CANINE, AND THE TRANSFER RUNS FAVOURABLE.** PMID
+  27460017 is human sural nerve plus a murine model, PMID 22552879 human cells in vitro, PMID
+  42851660 murine. A favourable-direction transfer across three species and two preparations is
+  the kind this package refuses when load-bearing, so
+  `trafficking_is_not_permeability_claim()` is declared **`load_bearing=False`**.
+- **A SECOND REQUIREMENT ARRIVES AND NOTHING PRICES IT.** PMID 42851660 reports MHC class II on
+  endoneurial endothelial cells as *essential for disease onset* in sm-EAN (conditional knockout),
+  implying a T-cell-receptor-driven directional cue. A CD19/CD20-directed construct's receptor is
+  aimed at the tumour, so report 215's "shortened cell-class transfer" is **two transfers of
+  unequal cost** — harder for a CAR-type construct, easier for an engineered memory-CD4 platform.
+  The package contains neither arm.
+- **THE INVERSION SUPPLIES NOTHING IT DOES NOT ALREADY OWN.** Report 203's p95 required reach
+  (2.20%) divided by report 197's activation fold (3.0) gives a required **baseline** per-cycle
+  engagement of 0.73%; the worst sampled corner needs 5.68%; report 210's figure needs 23.40%. The
+  baseline is unmeasured in every species, so one unmeasured quantity becomes a smaller unmeasured
+  quantity.
+- **THE UNIT COMPOSITION IS STIPULATED, NOT DEMONSTRATED.** The inversion composes a multiplier on
+  in vitro adhesion-and-migration counts with a per-cycle engagement fraction of an in vivo target
+  population. Declared on both sweeps as a stipulation.
+- **THE CONJUNCT DISAGREES WITH ITSELF, AND THIS MODULE MAKES THAT EXECUTABLE.** The same sweep is
+  **PARAMETER_SENSITIVE (0.2877)** against report 203's requirement and **ROBUSTLY_OPEN (0.0)**
+  against report 210's. Report 216 recorded the two-figures defect as its limit 9; report 217 shows
+  it changes the verdict. **Neither figure is chosen here, and until the reconciliation is paid no
+  sweep against `binding_stratum_served` reports biology rather than the choice of figure.**
+- **THE CANINE ENDOTHELIUM'S ACTIVATION IS UNCONFIRMED.** Report 197 argues a marking schedule
+  supplies the activated state. No dog has a measured endoneurial endothelial ICAM-1 or selectin
+  induction.
+- **3.0 IS A LOWER BOUND.** PMID 22552879 reports "> 3-fold"; report 197 uses 3.0 as the paper's own
+  floor and nothing here raises it. A larger true fold would lower the required baseline.
+- **THE BLOCKADE REDUCTIONS BOUND GBS PATIENT LEUKOCYTES.** 59% (anti-αM-integrin) and 64.2%
+  (anti-ICAM-1) show the *mode* of entry, not a magnitude for any therapeutic cell.
+- **`_decide_l6` AND `ARM_TABLE` ARE UNTOUCHED.** No arm added, no rate repriced. Report 210's
+  `cns_access` repair now needs a stratum, a direction (report 216) **and** an activation state.
+- **REPORT 216'S COMPRESSION SERIES STILL BOUND THE INTERSTITIAL ROUTE**, which a systemic small
+  molecule or antibody takes. The chemotherapeutic arm's **barrier** conjunct is untouched by any
+  of this.
+- **No conjunct, route or verdict moves.** `binding_stratum_served` stays **UNMET**, L6 stays
+  **PARTIAL**, the programme stays **NOT DURABLE**.

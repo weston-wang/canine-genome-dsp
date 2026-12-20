@@ -3012,6 +3012,32 @@
           "The inward interstitial direction across the perineurium: no experiment here tests it, for either a solute or a cell. A gap, not a result"
         ],
         "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. An unmet conjunct whose grounds move from silence to an adverse measurement is still an unmet conjunct (invariant 7); program_closure_summary() remains the only statement of the verdict."
+      },
+      {
+        "id": "CP-191",
+        "capability": "Leukocytes cross the blood-nerve barrier through INTACT endoneurial microvascular junctions, so the 'induced opening as precondition' governing statement of reports 215 and 216 is withdrawn; entry is adhesion-receptor-driven, and the conjunct's two requirement figures are shown to give opposite robustness verdicts",
+        "report": "reports/217_leukocytes_cross_intact_junctions_so_the_precondition_was_the_wrong_object.md",
+        "module": "canine_onc.escape.l6_trafficking_is_not_permeability",
+        "claim_level": "computationally_predicted",
+        "grade": "TRANSFERRED",
+        "what_was_shown": [
+          "PMID 27460017: electron micrographs of Guillain-Barre (AIDP) patient sural nerve show INTACT electron-dense endoneurial microvascular intercellular junctions DURING paracellular mononuclear leukocyte transmigration. Plus large clusters of endoneurial CD11b+ leukocytes on demyelinating axons, and in vivo validation -- 5 mg/kg function-neutralising anti-CD11b after disease onset in sm-EAN improved severity, electrophysiology and histopathology against vehicle and isotype controls",
+          "PMID 22552879, a paper this package has cited since report 197 for its >3-fold trafficking increase and its 59% / 64.2% blockade reductions, also reports that TNF-alpha plus IFN-gamma induced ICAM-1, E- and P-selectin, VCAM-1 and fibronectin connecting segment-1 'without alterations in junctional adhesion molecule-A expression'. The package has been reading its own fold-change alongside a barrier-opening model the same paper refutes",
+          "THE GOVERNING STATEMENT OF REPORTS 215 AND 216 IS WITHDRAWN -- not their evidence. Entry is adhesion-receptor-driven and not permeability-driven, so the absent blood-nerve-barrier-modulation arm is NOT the binding obstacle, and report 216's tracer asymmetry is explained rather than contradicted: a 67 kDa solute needs an open junction and a cell does not",
+          "Direction of the finding: EASIER -- the first of the 213-217 sequence that runs that way, and it is stated explicitly because the previous four ran harder",
+          "PMID 42851660: MHC class II expression on endoneurial endothelial cells is ESSENTIAL FOR DISEASE ONSET in sm-EAN, shown with conditional knockout transgenic mice, implying a T-cell-receptor-driven directional cue for antigen-specific effector-memory CD4+ T-cell transmigration during immunosurveillance. A CD19/CD20-directed construct's receptor is aimed at the tumour, so report 215's shortened cell-class transfer splits into TWO transfers of unequal cost -- harder for a CAR-type construct, easier for an engineered memory-CD4 platform. The package contains neither arm and prices neither requirement",
+          "The inversion, entirely on owned quantities: report 203's Monte Carlo p95 required per-cycle endoneurial reach of 0.021997938008143526 divided by report 197's activation fold of 3.0 leaves a required BASELINE per-cycle engagement of 0.007332646002714508; the worst sampled corner needs 0.056779696679761876 and report 210's figure needs 0.23404266666666665. All unmeasured in every species, so one unmeasured quantity becomes a smaller unmeasured quantity",
+          "THE CONJUNCT DISAGREES WITH ITSELF, MADE EXECUTABLE: the same sweep over the baseline is PARAMETER_SENSITIVE at closed_fraction 0.28771228771228774 against report 203's requirement and ROBUSTLY_OPEN at 0.0 against report 210's. Report 216 recorded the two-figures defect as its limit 9; this shows it changes the verdict. Neither figure is chosen here",
+          "None of the three mechanism results is canine and the transfer runs FAVOURABLE to the route, which is the kind this package refuses when load-bearing, so trafficking_is_not_permeability_claim() is declared load_bearing=False"
+        ],
+        "left_unowned": [
+          "The baseline per-cycle endoneurial engagement rate for a circulating mononuclear cell under immunosurveillance, in any species. One quantity, one compartment; 0.73% would do at report 203's p95",
+          "A reconciliation of binding_stratum_served's two requirement figures. Until it is paid, no sweep against the conjunct reports biology rather than the choice of figure",
+          "Any canine measurement of endoneurial endothelial ICAM-1 or selectin induction -- report 197's activated-state argument is unconfirmed in dogs",
+          "A price for the MHC class II directional cue, and any arm that satisfies it: no engineered memory-CD4 platform exists in ARM_TABLE",
+          "cns_access per stratum, per direction (report 216) and per activation state -- report 210's repair, now with three qualifiers"
+        ],
+        "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. A requirement that becomes smaller and better-specified is not a requirement that is met (invariant 7); program_closure_summary() remains the only statement of the verdict."
       }
     ],
     "proposed": [

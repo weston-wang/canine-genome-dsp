@@ -1,5 +1,16 @@
 # 216 — The systemic route into L6's binding stratum is canine-measured at nil, and the only canine-measured opening is a nerve lesion
 
+> **GOVERNING STATEMENT CORRECTED by report 217.** This report's evidence stands. Its conclusion
+> that *an induced barrier opening is a precondition for a trafficking arm* does not: mononuclear
+> leukocytes cross the blood-nerve barrier paracellularly through INTACT endoneurial microvascular
+> junctions (PMID 27460017, electron microscopy of AIDP patient sural nerve), and the cytokine
+> activation that raises that traffic more than three-fold leaves junctional adhesion molecule-A
+> unchanged (PMID 22552879, already owned by report 197). Entry is adhesion-receptor-driven, not
+> permeability-driven, so the absent blood-nerve-barrier-modulation arm is NOT the binding
+> obstacle. What replaces the precondition is the endothelium's activation state plus the
+> effector's own adhesion repertoire -- and, per PMID 42851660, possibly an MHC class II cue this
+> package does not price. `binding_stratum_served` still stays UNMET.
+
 **Status:** computationally_predicted (CP-190). **Verdict effect: none.**
 `binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the lymphoma programme stays
 **NOT DURABLE**. Read `program_closure_summary()`; do not assert it.

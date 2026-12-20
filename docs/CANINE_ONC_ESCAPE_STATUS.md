@@ -7208,3 +7208,36 @@ unmeasured magnitude. Net direction: **HARDER**.
 
 `binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the programme stays **NOT
 DURABLE**. Seventeen exports; limits in `what_the_tracer_evidence_does_not_establish()` (twelve).
+
+### Report 217 — trafficking is not permeability (`l6_trafficking_is_not_permeability`)
+
+Reports 215 and 216 both ended on *an induced barrier opening is a precondition for a trafficking
+arm*, with report 216 adding that the only canine-measured opening is a nerve lesion. **That
+governing statement is withdrawn here.** Mononuclear leukocytes cross the blood–nerve barrier
+paracellularly through **intact** electron-dense endoneurial microvascular junctions
+(**PMID 27460017**, electron microscopy of AIDP patient sural nerve, plus in vivo CD11b blockade at
+5 mg/kg after onset in sm-EAN), and the cytokine activation that raises that traffic more than
+three-fold leaves **junctional adhesion molecule-A unchanged** (**PMID 22552879** — owned by report
+197 since for its fold-change and its 59% / 64.2% blockade reductions, and unread for this). Entry
+is **adhesion-receptor-driven**, so the absent barrier-modulation arm is **not** the binding
+obstacle, and report 216's tracer asymmetry is explained rather than contradicted: a 67 kDa solute
+needs an open junction and a cell does not.
+
+**PMID 42851660** adds a requirement nothing prices: MHC class II on endoneurial endothelial cells
+is *essential for disease onset* in sm-EAN (conditional knockout), implying a TCR-driven directional
+cue. A CD19/CD20-directed construct does not obviously carry it, so report 215's shortened
+cell-class transfer splits into **two transfers of unequal cost**.
+
+Inverting report 203's p95 required reach (2.20%) through report 197's fold (3.0) leaves a required
+**baseline** per-cycle engagement of **0.73%** (worst sampled corner 5.68%; report 210's figure
+23.40%) — all unmeasured in every species. And the route's own defect decides the sweep: against
+report 203's requirement it is **PARAMETER_SENSITIVE at 0.2877**, against report 210's it is
+**ROBUSTLY_OPEN at 0.0**. *The conjunct's robustness depends on which of its own two requirement
+figures is used*, which report 216 recorded as limit 9 and this module makes executable.
+
+Direction of the finding: **EASIER** — the first of the 213–217 sequence that runs that way. None of
+the three mechanism results is canine and the transfer runs favourable, so the claim is declared
+`load_bearing=False`.
+
+`binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the programme stays **NOT DURABLE**.
+Seventeen exports; limits in `what_the_mechanism_does_not_establish()` (thirteen).
