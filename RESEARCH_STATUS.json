@@ -2568,6 +2568,29 @@
         "falsification": "solubility, microsomal stability and an in vivo exposure for one optimised analogue of the 22, then a marked fraction in canine lymphoma cells at a concentration that analogue actually reaches; exposure first, because the parent shows a potent agonist of this scaffold can be undoseable",
         "status": "CANDIDATE NODE REFUTED AS A MOLECULE, OPEN AS A CLASS, ROUTE STILL OPEN",
         "detector_change": "declaring the two measured half-lives took report 144's enforcement_census from 21 to 23 numeric bounds, because a bare trailing _MIN (minutes) was read as the bound word MIN; refinement 6 strips it, _PER_MIN matched first so rates are unaffected, and the census returns to 21 declared / 0 unenforced. Cost stated: a floor spelled X_MIN is no longer audited, and no such constant exists in the package"
+      },
+      {
+        "id": "CP-170",
+        "report": "reports/196_the_uncapped_class_has_two_members_and_the_second_one_is_effluxed.md",
+        "module": "canine_onc.escape.l6_uncapped_class_taxonomy",
+        "claim": "Report 194 claimed a Piezo1 agonist is the uncapped marking node the operator requires and named no external taxonomy, so under invariant 7 its exhaustiveness carried no weight. Against the named immunogenic-cell-death consensus (PMID 32209603) the class has at least a second member: cardiac glycosides, identified as exceptionally efficient inducers of immunogenic cell death through Na+/K+-ATPase inhibition (PMID 22814852). Digoxin (CHEMBL1751) passes the plasma exposure gate that refuted Yoda1 - fourteen dogs tolerated serum to 12.5 ng/mL, 16.01 nM, with no electrocardiographic toxicity (PMID 7241379), against a 28.2 nM K562 IC50, a 1.76-fold total margin where Yoda1 was 41- to 410-fold out - and then fails at the barrier. The blood-nerve barrier holding L6's residue expresses P-glycoprotein restrictedly in at least 90% of endoneurial microvessels of four normal human sural nerves (PMID 31119823), and digoxin's penetration is P-glycoprotein-limited by genetic demonstration (PMID 9108099). Across 15 corners of plasma free fraction and report 175's Kp,uu bracket none meets the requirement: 1.76-fold short with every axis at its favourable end, 88.09-fold at the corner the measured barrier supports. The requirement on an uncapped node is therefore a four-term conjunction - uncapped mechanism, plasma exposure, not a P-gp substrate, and a measured marked fraction - and no candidate the sequence has priced satisfies more than two.",
+        "grade": "TRANSFERRED",
+        "scope": "stratum",
+        "scope_fraction": 0.75,
+        "corrects": [
+          "CP-168"
+        ],
+        "builds_on": [
+          "CP-168",
+          "CP-169"
+        ],
+        "named_external_taxonomy": "Galluzzi et al., Consensus guidelines for the definition, detection and interpretation of immunogenic cell death, J Immunother Cancer 2020, PMID 32209603",
+        "monte_carlo": "3 sweeps x 2002 samples over report 175's Kp,uu bracket 0.02-1.0 at plasma free fractions 0.1, 0.5 and 1.0: all 3 ROBUSTLY_OPEN at 0.0000. The free-fraction grid runs to the unphysical 1.0 so the bracket can admit",
+        "refuted_node": "digoxin as a systemically dosed uncapped marking agent, CHEMBL1751",
+        "route_moved": false,
+        "endpoint_class_hazard_flagged": "the canine 12.5 ng/mL ceiling is an ACUTE electrocardiographic observation over ten minutes after graded d.c. shocks, repeated at 2 and 24 h; it is not a chronic tolerated exposure, and report 194's schedule asks for months. Named before it is relied on, unlike report 193's TBI budget which was found after the fact",
+        "falsification": "a cardiac glycoside congener that is not a P-glycoprotein substrate, since the non-small-molecule route is already priced and open by CP-124 (report 125, dCelyvir), together with the one number no member of the class has in any species: a measured ecto-calreticulin-positive fraction at a concentration the compartment actually sees",
+        "status": "THE CLASS IS WIDER THAN CLAIMED, THE SECOND MEMBER IS REFUTED AT THE BARRIER, ROUTE STILL OPEN"
       }
     ],
     "proposed": [

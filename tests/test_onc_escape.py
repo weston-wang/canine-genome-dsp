@@ -23075,12 +23075,13 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 239 report 176's FOLD band; 243 since report 188 declared
     # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed; 251 since report 193
     # declared the canine total-body rescue constants and 253 since report 194 declared the
-    # Piezo1 cohort constants and 256 since report 195 declared the measured ChEMBL ADMET
+    # Piezo1 cohort constants, 256 since report 195 declared the measured ChEMBL ADMET
+    # constants and 258 since report 196 declared the canine serum and barrier-cohort
     # constants, all correctly typed by dimension. The
     # substantive invariant is below -- constant resolution must surface no finding the base
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
-    assert result["constants_with_an_inferable_kind"] == 256
+    assert result["constants_with_an_inferable_kind"] == 258
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -25299,6 +25300,109 @@ def test_report_195_the_route_does_not_move() -> None:
     assert claim.provenance.scope == "individual"
     assert len(claim.provenance.stipulated_inputs) == 3
     assert len(escape.what_the_exposure_calculation_does_not_establish()) == 8
+
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] != "DURABLE"
+
+
+def test_report_196_the_uncapped_class_has_a_second_member() -> None:
+    """Report 194 named no taxonomy, so its implicit exhaustiveness carried no weight."""
+    check = escape.report_194_named_no_taxonomy()
+    assert "PMID 32209603" in escape.ICD_TAXONOMY
+    assert check["named_external_taxonomy"] == escape.ICD_TAXONOMY
+    assert check["the_claim_was_not_exhaustive"] is True
+    assert "22814852" in str(check["a_second_member"])
+    # Invariant 7: completeness only against a named external taxonomy.
+    assert "NAMED external taxonomy" in str(check["invariant_7"])
+
+    record = escape.digoxin_measured_record()
+    assert record["chembl_id"] == escape.DIGOXIN_CHEMBL_ID == "CHEMBL1751"
+    assert record["canine_dogs"] == escape.CANINE_DIGOXIN_DOG_COUNT == 14
+    assert math.isclose(float(record["canine_serum_total_nm"]), 16.0061, abs_tol=1e-3)
+    assert record["best_lymphoid_ic50_nm"] == 28.2
+    # Within single-digit fold before binding or efflux, where Yoda1 was 41- to 410-fold out.
+    assert math.isclose(
+        float(record["total_margin_before_binding_or_efflux_fold"]), 1.7618, abs_tol=1e-3
+    )
+
+
+def test_report_196_the_unit_conversion_is_declared_not_inlined() -> None:
+    """A ng/mL serum assay read in nM, with its inputs validated."""
+    assert math.isclose(escape.ng_per_ml_to_nanomolar(12.5, 780.95), 16.0061, abs_tol=1e-3)
+    assert escape.ng_per_ml_to_nanomolar(0.0, 780.95) == 0.0
+    with pytest.raises(ValueError):
+        escape.ng_per_ml_to_nanomolar(-1.0, 780.95)
+    with pytest.raises(ValueError):
+        escape.ng_per_ml_to_nanomolar(1.0, 0.0)
+    # The free ceiling scales the measured canine top of range, and rejects an impossible fraction.
+    assert math.isclose(escape.canine_free_ceiling_nm(1.0), 16.0061, abs_tol=1e-3)
+    assert math.isclose(escape.canine_free_ceiling_nm(0.5), 8.0031, abs_tol=1e-3)
+    for bad in (0.0, 1.5, -0.1):
+        with pytest.raises(ValueError):
+            escape.canine_free_ceiling_nm(bad)
+
+
+def test_report_196_every_corner_is_short_including_the_favourable_one() -> None:
+    """Fifteen corners of free fraction x Kp,uu, none of which meets the requirement."""
+    from canine_onc.escape.l6_chemotype_penetration import KPUU_SWEEP
+
+    corners = escape.compartment_corner_table()
+    assert len(corners) == len(escape.FREE_FRACTION_GRID) * len(KPUU_SWEEP) == 15
+    assert not any(c.requirement_is_met for c in corners)
+
+    best = max(corners, key=lambda c: c.compartment_nm)
+    assert best.free_fraction == 1.0 and best.kpuu == 1.0
+    assert math.isclose(best.shortfall_fold, 1.7618, abs_tol=1e-3)
+    worst = min(corners, key=lambda c: c.compartment_nm)
+    assert math.isclose(worst.shortfall_fold, 880.91, rel_tol=1e-3)
+
+    # The Kp,uu bracket is report 175's, reused rather than retyped.
+    assert KPUU_SWEEP[0] == (0.02, "strong P-gp substrate")
+    assert {c.kpuu for c in corners} == {k for k, _label in KPUU_SWEEP}
+
+    exposure = escape.compartment_exposure(0.5, 0.1, "weak P-gp substrate", 28.2)
+    assert math.isclose(exposure.compartment_nm, 0.8003, abs_tol=1e-3)
+    with pytest.raises(ValueError):
+        escape.compartment_exposure(0.5, 0.1, "", 28.2)
+    with pytest.raises(ValueError):
+        escape.compartment_exposure(0.5, 1.5, "label", 28.2)
+
+
+def test_report_196_the_barrier_is_measured_and_the_route_does_not_move() -> None:
+    """The sanctuary barrier expresses the transporter; the conjunction has four terms."""
+    barrier = escape.the_barrier_is_defined_by_the_transporter()
+    assert barrier["nerves"] == escape.BNB_NERVE_COHORT == 4
+    assert barrier["proteins_screened"] == escape.BNB_PROTEINS_SCREENED == 25
+    assert escape.BNB_MICROVESSEL_PRESENCE_FRACTION == 0.90
+    assert "31119823" in str(barrier["finding"])
+    assert "9108099" in str(barrier["digoxin_is_its_substrate_genetically"])
+    # No canine barrier measurement, so nothing is transferred silently.
+    assert "nothing is transferred silently" in str(barrier["species_note"])
+
+    terms = escape.the_four_term_conjunction()
+    assert len(terms) == 4
+    assert [t["term"] for t in terms] == [1, 2, 3, 4]
+    verdict = escape.no_member_satisfies_all_four()
+    assert verdict["any_candidate_satisfies_all"] is False
+    assert verdict["best_candidate_satisfies"] == 2
+    assert verdict["satisfied"]["piezo1_agonist"] == 1
+    assert verdict["satisfied"]["cardiac_glycoside"] == 2
+
+    decision = escape.decide_uncapped_class()
+    assert decision["the_class_has_more_than_one_member"] is True
+    assert decision["route_moved"] is False
+    assert decision["corners_that_meet_the_requirement"] == 0
+    assert all(v == "ROBUSTLY_OPEN" for v in decision["sweep_verdicts"].values())
+    # The biologic route is already priced and open, so widening the class opens no new arm.
+    assert "report 125" in str(decision["the_non_small_molecule_escape_is_already_priced"])
+
+    claim = escape.uncapped_class_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 0.75
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert len(escape.what_the_taxonomy_check_does_not_establish()) == 8
 
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)

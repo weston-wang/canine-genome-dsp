@@ -5340,3 +5340,36 @@ such constant exists in `canine_onc` today — bound words appear as prefixes
 `_CEILING`, `_CAP`) — so the refinement enforces the naming convention already
 in use rather than imposing a new one. A later report that declares a floor
 named `X_MIN` will not be audited for enforcement.
+
+## Report 196 — the uncapped-class taxonomy check (`l6_uncapped_class_taxonomy`)
+
+1. **The taxonomy is named but not exhausted.** PMID 32209603 defines immunogenic cell death and
+   its hallmarks; it is not a catalogue of every inducer. "The uncapped class has at least two
+   members" is established. "The class has exactly these members" is not, and no report should
+   cite this one for that.
+2. **The canine ceiling is an acute endpoint.** PMID 7241379 observed electrocardiograms for ten
+   minutes after graded d.c. shocks, repeated at two and twenty-four hours. No ECG toxicity over
+   that window is not a chronic tolerated exposure, and report 194's schedule asks for months.
+   This is report 193's endpoint-class defect, named here *before* being relied on rather than
+   found afterwards.
+3. **The plasma free fraction is swept, not measured** for digoxin, and the grid deliberately runs
+   to the unphysical 1.0 so the bracket can admit.
+4. **Kp,uu at the blood–nerve barrier is not measured** for digoxin in any species. The evidence is
+   a genetic demonstration of substrate status (PMID 9108099) plus an in situ demonstration that
+   the barrier expresses the transporter (PMID 31119823). Neither is a partition coefficient.
+5. **The barrier characterisation is human sural nerve.** Canine blood–nerve-barrier transporter
+   expression is unmeasured, and no value is transferred to stand in for it.
+6. **The requirement is a human cytotoxic IC50**, not a canine lymphoma IC50 and not a marked
+   fraction. It is the wrong endpoint in the conservative direction.
+7. **No congener was priced.** Digitoxin, ouabain, oleandrin and bufalin differ in potency and in
+   transporter handling; this report prices the one that has the canine exposure datum.
+8. **Nothing here measures ecto-calreticulin.** Term 4 of the conjunction is absent for every
+   candidate in every species.
+
+### The four-term conjunction is a finding about this sequence, not only about the biology
+
+Reports 194, 195 and 196 each refuted an uncapped marking candidate at a *different* step — mechanism
+cap, plasma exposure, barrier efflux — while the fourth term, a measured marked fraction, has never
+been measured for any pharmacological candidate at all. Testing one term per report is why
+eighty-six reports produced refutations and no closure. A future report proposing a marking node
+should state all four terms up front and say which it can satisfy.

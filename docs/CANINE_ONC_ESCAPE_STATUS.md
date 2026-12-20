@@ -6383,3 +6383,38 @@ recorded as missing that was already measured and not looked up (after report
 0 unenforced**, and `the_refinements()` now returns 6. The narrowing's cost — a
 floor spelled `X_MIN` is no longer audited — is stated in report 195 and
 `LIMITATIONS.md`; no such constant exists in the package.
+
+## Report 196 — `l6_uncapped_class_taxonomy` (L6, lymphoma)
+
+**Inventory.** New module, 25 exports, 4 tests. No enumeration or numbers ported from another
+branch. Report 175's `KPUU_SWEEP` is imported unchanged; report 194's threshold and report 190's
+measured marked fraction are read from their own functions, not retyped.
+
+**Completeness.** This is the first module in the L6 marking sequence to claim anything against a
+**named external taxonomy**, as invariant 7 requires: *Galluzzi et al., Consensus guidelines for
+the definition, detection and interpretation of immunogenic cell death, J Immunother Cancer 2020,
+PMID 32209603*. Report 194's implicit claim that Piezo1 agonism is *the* uncapped node named no
+taxonomy and is withdrawn.
+
+**Result.** The class has at least a second member — cardiac glycosides (PMID 22814852) — and it
+fails at a different step. Digoxin (`CHEMBL1751`) **passes** the plasma exposure gate that refuted
+Yoda1: 14 dogs tolerated serum to 12.5 ng/mL (16.01 nM) with no ECG toxicity (PMID 7241379),
+against a 28.2 nM K562 IC50 — a **1.76-fold** total margin where Yoda1 was 41–410-fold out. It then
+fails at the barrier: the blood–nerve barrier expresses **P-glycoprotein restrictedly in ≥90% of
+endoneurial microvessels** of four normal human sural nerves (PMID 31119823), and digoxin's
+penetration is P-gp-limited by genetic demonstration (PMID 9108099). Across **15 corners** of free
+fraction × Kp,uu, **none** meets the requirement; three sweeps are **ROBUSTLY_OPEN at 0.0000**.
+
+**The structural gain.** The requirement on an uncapped marking node is a **four-term conjunction**
+(uncapped mechanism / plasma exposure / not a P-gp substrate / a measured marked fraction). No
+candidate the sequence has priced satisfies more than two, and term 4 is unmeasured for every
+pharmacological candidate in any species. The obvious exit from term 3 — a biologic, which is not
+effluxed — was already priced and found OPEN on four grounds by report 125 (dCelyvir), and term 4
+binds it too.
+
+**Claim grade TRANSFERRED, scope `stratum` 0.75.** Transfer direction stated: human and mouse
+potency, human barrier composition and mouse transporter genetics into a canine compartment whose
+own transporter expression is unmeasured.
+
+**Route status.** `route_moved: False`. L6 remains **PARTIAL**; `program_closure_summary()` returns
+9 closed, `('L6',)` partial, `()` open, verdict **NOT DURABLE**.
