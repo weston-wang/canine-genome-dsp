@@ -124,7 +124,16 @@ BOUND_WORDS: tuple[str, ...] = (
 #: Trailing unit suffixes stripped before matching, so "per minute" is not read as the bound
 #: word MIN. Refinement 4: this keeps INTERSTITIAL_VELOCITY_CEILING_UM_PER_MIN, a real ceiling,
 #: while dropping HBRT_DOSE_RATE_CGY_PER_MIN, a dose rate.
-UNIT_SUFFIXES: tuple[str, ...] = ("_PER_MIN", "_PER_SEC", "_PER_HOUR", "_PER_UL", "_PER_ML")
+UNIT_SUFFIXES: tuple[str, ...] = (
+    "_PER_MIN",
+    "_PER_SEC",
+    "_PER_HOUR",
+    "_PER_UL",
+    "_PER_ML",
+    # Refinement 6: a bare trailing "_MIN" is minutes, not the bound word MIN. Order matters --
+    # "_PER_MIN" is matched first, so a rate keeps being read as a rate.
+    "_MIN",
+)
 
 _BOUND_PATTERN = re.compile(r"(^|_)(" + "|".join(BOUND_WORDS) + r")(_|$)")
 
@@ -364,6 +373,24 @@ def the_refinements() -> tuple[Refinement, ...]:
             example=(
                 "L10_MIN_COMPENSATORY_INHIBITION is returned in a dict; "
                 "_RADIATION_RATE_FLOOR_PER_DAY is an Arm's rate"
+            ),
+        ),
+        Refinement(
+            number=6,
+            rule=(
+                "a bare trailing unit suffix is stripped as well as a '_PER_' one: 'MIN' at the "
+                "end of a name is minutes, and a floor in this package is spelled MIN_X or "
+                "X_FLOOR, never X_MIN"
+            ),
+            forced_by=(
+                "report 195's measured microsomal half-lives, YODA1_HLM_HALF_LIFE_MIN and "
+                "YODA1_MLM_HALF_LIFE_MIN, which the detector read as bounds and which are "
+                "durations in minutes"
+            ),
+            example=(
+                "YODA1_HLM_HALF_LIFE_MIN = 5.55 strips to YODA1_HLM_HALF_LIFE, which names no "
+                "bound; the residual risk is stated in report 195 -- a floor spelled X_MIN would "
+                "now be invisible, and no such constant exists in the package"
             ),
         ),
     )

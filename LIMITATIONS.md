@@ -5272,3 +5272,71 @@ daily interval, not 0.9749.
   same question differently, and report 193 shows the first can be reached for by mistake. The
   superseded function is left in place because `l6_marking_completeness` is an audit trail, but
   nothing marks it as superseded at the call site.
+
+## Report 195 — the Piezo1 agonist exposure calculation (`l6_piezo1_exposure`)
+
+The refutation of report 194's candidate node rests on measured ChEMBL v34
+records, but its arithmetic is bounded in eight ways.
+
+1. The plasma free fraction is **swept (0.001–0.01), not measured**. No protein
+   binding datum exists for Yoda1 in any species. The sweep is chosen from the
+   descriptor set (alogp 4.59, neutral, 0 HBD) and could admit — any fu above
+   0.41 clears the best EC50 — but it is a bracket, not a measurement.
+2. **Kinetic solubility is not thermodynamic solubility.** 1220 nM
+   (CHEMBL5510519) is a DMSO-precipitation readout. A formulation, a prodrug or
+   a solubilising excipient can exceed it, and the refutation is of the molecule
+   as dosed, not of every presentation of the molecule.
+3. **Microsomal half-life is not clearance.** 5.55 min in human liver
+   microsomes bounds hepatic oxidative metabolism; it says nothing about
+   extrahepatic metabolism, biliary clearance or the plasma half-life, and the
+   implied 7.49 per hour is an elimination *rate constant* from that assay
+   alone.
+4. **No canine PIEZO1 assay exists at all.** The EC50s are human and mouse
+   channel. Canine PIEZO1 orthology is entirely unperformed, and no transfer was
+   claimed — the arithmetic is run against the human and mouse numbers as such.
+5. **Local delivery is not priced.** Intratumoural, intranodal or intrathecal
+   administration bypasses the plasma free-concentration ceiling. The
+   calculation refutes a systemic dose only.
+6. **The 0.3059 requirement is itself derived**, from report 194's reading of
+   report 141's per-cycle operator. Every assumption of that operator — the
+   growth bar, the resident-rate bracket, the interval — is inherited here
+   unchanged.
+7. **The 22-analogue count is a ChEMBL count, not a chemotype census.** The
+   series may be larger in the patent and preprint literature, and an analogue
+   with exposure data may exist outside ChEMBL v34.
+8. **A negative exposure margin does not refute the mechanism.** Piezo1
+   mechanoptosis as a marking mechanism is untouched by this result; only one
+   molecule's ability to deliver it systemically is.
+
+### A live hazard this report leaves in place
+
+`required_per_fraction_marking_probability` (`l6_target_marking_term.py:503`)
+remains in the codebase, superseded by report 141's per-cycle operator, with
+**nothing at the call site marking it as such**. Report 193 priced against it
+in error and report 194 corrected that; a third report could repeat the mistake.
+Consolidating or deprecating it is not done.
+
+### A method defect, recorded as a finding
+
+Report 194 stated, as its largest limit, that no pharmacokinetic data existed
+for any Piezo1 agonist. The data existed and were measured. This is the
+**second occurrence in four reports** — report 190 found a marked fraction
+recorded as absent that was present in the literature. The sequence's
+limitation sections have been asserting the absence of data without checking.
+A stated limit of the form "no data exist for X" is a claim about the world and
+carries the same evidentiary burden as a numeric claim.
+
+### Refinement 6 narrows the bound-enforcement detector
+
+Report 195's measured microsomal half-lives (`YODA1_HLM_HALF_LIFE_MIN`,
+`YODA1_MLM_HALF_LIFE_MIN`) were read as numeric bounds by
+`bound_enforcement_audit`, because its unit-suffix list stripped `_PER_MIN` but
+not a bare trailing `_MIN`. Refinement 6 strips it. The census returns to 21
+declared / 0 unenforced.
+
+**The cost:** a floor spelled `X_MIN` is now invisible to that detector. No
+such constant exists in `canine_onc` today — bound words appear as prefixes
+(`L10_MIN_COMPENSATORY_INHIBITION`) or as distinct words (`_FLOOR`,
+`_CEILING`, `_CAP`) — so the refinement enforces the naming convention already
+in use rather than imposing a new one. A later report that declares a floor
+named `X_MIN` will not be audited for enforcement.

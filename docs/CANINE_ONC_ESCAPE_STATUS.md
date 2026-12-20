@@ -6337,3 +6337,49 @@ Inventory: imports `cycle_multiplier`, `_growth_bar_per_day`, `_resident_rate_br
 `decide_measured_marking_fraction` from `l6_measured_marking_fraction`; `LETHAL_BURDEN_SWEEP` from
 `cd47_phagocytic_arm`. Report 141's 1.0449 and report 193's 0.9749 are read from their owning
 functions, never retyped, which kept the defect census at its pinned 24/13/10/1.
+
+## Report 195 — `l6_piezo1_exposure` (L6, lymphoma)
+
+**Inventory.** New module, 21 exports, 4 tests. No enumeration or numbers
+ported from another branch; every value is a ChEMBL v34 record retrieved in
+this session, cited by ChEMBL activity id in the module's constants.
+
+**Result.** Report 194's candidate uncapped marking node — systemic Piezo1
+agonism with Yoda1 (CHEMBL4303374) — is **refuted on measured
+physicochemistry**. Kinetic solubility 1220 nM (CHEMBL5510519) against a best
+EC50 of 500 nM gives a 2.44-fold total margin before protein binding; across a
+swept plasma free fraction of 0.001–0.01 the free ceiling is 1.22–12.2 nM,
+short by **41.0–409.8×**. Three sweeps of 2002 samples are all
+**ROBUSTLY_OPEN at 0.0000**. Liver-microsome half-lives are 5.55 min (human)
+and under 5 min (mouse).
+
+Because the molecule cannot reach its own EC50 free in plasma, the blood–nerve
+barrier — the unknown report 194 named — **never becomes the binding step**.
+
+**Claim grade MEASURED, scope `individual`.** The first MEASURED claim in the
+L6 marking sequence: the refusal rests on recorded assay values, not on a
+model.
+
+**What survives.** The chemotype. 22 scaffold analogues in ChEMBL, one
+(CHEMBL6102677) at 77.3% calcium influx against the parent's 30.7% in the same
+2 h mouse assay, a deuterated analogue (CHEMBL6151272) blocking the metabolic
+soft spot, and polar analogues spanning alogp 4.59→3.14 and TPSA 51.56→95.26.
+ChEMBL holds no solubility, stability, in vivo exposure, barrier or canine
+datum for any of them.
+
+**Route status.** `route_moved: False`. L6 remains **PARTIAL**;
+`program_closure_summary()` returns 9 closed, `('L6',)` partial, `()` open,
+verdict **NOT DURABLE**. Report 194's 0.3059 requirement is unchanged — only
+its stated limit is corrected.
+
+**Method defect recorded.** Second occurrence in four reports of a quantity
+recorded as missing that was already measured and not looked up (after report
+190). Noted in `LIMITATIONS.md`; no detector built.
+
+**Detector change.** Declaring the two measured half-lives took report 144's
+`enforcement_census()` from 21 to 23 numeric bounds: a bare trailing `_MIN`
+(minutes) was read as the bound word MIN. **Refinement 6** strips it, matching
+`_PER_MIN` first so rates are unaffected; the census returns to **21 declared,
+0 unenforced**, and `the_refinements()` now returns 6. The narrowing's cost — a
+floor spelled `X_MIN` is no longer audited — is stated in report 195 and
+`LIMITATIONS.md`; no such constant exists in the package.

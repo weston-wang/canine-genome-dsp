@@ -19133,12 +19133,16 @@ def test_report_144_refinements_each_name_the_code_that_forced_them() -> None:
     from canine_onc.escape.bound_enforcement_audit import Refinement, the_refinements
 
     refinements = the_refinements()
-    assert len(refinements) == 5
-    assert [r.number for r in refinements] == [1, 2, 3, 4, 5]
+    # Six since report 195, whose measured microsomal half-lives in minutes forced the sixth.
+    assert len(refinements) == 6
+    assert [r.number for r in refinements] == [1, 2, 3, 4, 5, 6]
     assert all(r.forced_by and r.example for r in refinements)
     # The fifth is the one that prevented the false claim.
     assert "test suite" in refinements[4].rule
     assert "SINGLE_TRAIT_MARGIN_FLOOR" in refinements[4].forced_by
+    # The sixth narrows the detector, so it must say what it can no longer see.
+    assert "YODA1_HLM_HALF_LIFE_MIN" in refinements[5].forced_by
+    assert "invisible" in refinements[5].example
     with pytest.raises(ValueError):
         Refinement(number=1, rule="", forced_by="x", example="y")
 
@@ -23071,11 +23075,12 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 239 report 176's FOLD band; 243 since report 188 declared
     # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed; 251 since report 193
     # declared the canine total-body rescue constants and 253 since report 194 declared the
-    # Piezo1 cohort constants, all correctly typed by dimension. The
+    # Piezo1 cohort constants and 256 since report 195 declared the measured ChEMBL ADMET
+    # constants, all correctly typed by dimension. The
     # substantive invariant is below -- constant resolution must surface no finding the base
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
-    assert result["constants_with_an_inferable_kind"] == 253
+    assert result["constants_with_an_inferable_kind"] == 256
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -25220,6 +25225,80 @@ def test_report_194_the_candidate_node_carries_its_own_escape_route() -> None:
     assert claim.provenance.grade is Grade.DERIVED
     assert math.isclose(claim.provenance.scope_fraction, 0.17, abs_tol=1e-9)
     assert len(escape.what_the_schedule_does_not_establish()) == 8
+
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] != "DURABLE"
+
+
+def test_report_195_the_agonist_is_refuted_on_measured_physicochemistry() -> None:
+    """Solubility sits at the EC50; the free-concentration margin is negative throughout."""
+    admet = escape.yoda1_measured_admet()
+    assert admet["chembl_id"] == escape.YODA1_CHEMBL_ID == "CHEMBL4303374"
+    assert admet["best_ec50_nm"] == 500.0
+    assert admet["kinetic_solubility_nm"] == escape.YODA1_KINETIC_SOLUBILITY_NM == 1220.0
+    assert math.isclose(float(admet["solubility_over_best_ec50"]), 2.44, abs_tol=1e-2)
+    assert escape.YODA1_HLM_HALF_LIFE_MIN == 5.55
+    # The descriptors say the molecule is permeable, so the refusal is about exposure.
+    assert admet["hydrogen_bond_donors"] == 0
+    assert escape.YODA1_TPSA < 70.0
+    assert admet["no_canine_assay"] is True
+
+    margin = escape.the_margin_is_negative_on_measured_data()
+    assert margin["verdict"] == "REFUTED ON MEASURED PHYSICOCHEMISTRY"
+    assert margin["margin_positive_anywhere_in_the_sweep"] is False
+    assert math.isclose(float(margin["shortfall_at_fu_0_01_fold"]), 41.0, abs_tol=0.1)
+    assert math.isclose(float(margin["shortfall_at_fu_0_001_fold"]), 409.8, abs_tol=0.1)
+    # The requirement is an ordinary free exposure, so potency is not what refuses it.
+    assert margin["the_requirement_is_below_that_ceiling"] is True
+
+
+def test_report_195_the_exposure_margin_is_arithmetic_not_assertion() -> None:
+    """``ExposureMargin`` derives the ceiling and validates its inputs."""
+    low, high = escape.FREE_FRACTION_SWEEP
+    at_low = escape.free_concentration_ceiling_nm(low)
+    at_high = escape.free_concentration_ceiling_nm(high)
+    assert math.isclose(at_low.free_ceiling_nm, 1220.0 * low, rel_tol=1e-12)
+    assert at_high.free_ceiling_nm > at_low.free_ceiling_nm
+    assert not at_low.margin_is_positive and not at_high.margin_is_positive
+    # The bracket could admit: a free fraction above 0.41 clears the best EC50.
+    assert escape.free_concentration_ceiling_nm(0.5).margin_is_positive
+    for bad in (0.0, 1.5, -0.1):
+        with pytest.raises(ValueError):
+            escape.free_concentration_ceiling_nm(bad)
+
+
+def test_report_195_the_chemotype_is_not_refuted() -> None:
+    """Twenty-two analogues, one 2.5-fold better, and no exposure data for any of them."""
+    series = escape.the_series_improves_efficacy_not_exposure()
+    assert series["analogues_in_chembl"] == escape.ANALOGUE_SERIES_SIZE == 22
+    assert escape.YODA1_EFFICACY_PERCENT == 30.7
+    assert escape.BEST_ANALOGUE_EFFICACY_PERCENT == 77.3
+    assert math.isclose(float(series["efficacy_fold_over_parent"]), 2.52, abs_tol=1e-2)
+    assert series["exposure_duration_matches_the_mechanoptosis_readout"] is True
+    assert len(series["what_chembl_does_not_hold_for_any_analogue"]) == 5
+    assert "refuted and the chemotype is not" in str(series["consequence"])
+
+
+def test_report_195_the_route_does_not_move() -> None:
+    """Every sweep is robustly open, and L6 is not promoted."""
+    decision = escape.decide_piezo1_agonist_exposure()
+    assert decision["molecule_verdict"] == "REFUTED ON MEASURED PHYSICOCHEMISTRY"
+    assert decision["chemotype_verdict"] == "NOT REFUTED, AND NOT CHARACTERISED"
+    assert decision["route_moved"] is False
+    assert decision["unanimous_in_the_closing_direction"] is False
+    verdicts = decision["sweep_verdicts"]
+    assert len(verdicts) == 3
+    assert all(v == "ROBUSTLY_OPEN" for v in verdicts.values())
+    # Report 194's requirement is unchanged by any of this.
+    assert math.isclose(float(decision["marked_fraction_still_required"]), 0.3059, abs_tol=1e-4)
+    assert decision["marked_fraction_measured_for_the_acoustic_node"] == 0.24
+
+    claim = escape.piezo1_exposure_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert claim.provenance.scope == "individual"
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert len(escape.what_the_exposure_calculation_does_not_establish()) == 8
 
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)

@@ -1,5 +1,7 @@
 # Report 194 — The composition rescues report 141's operator, and the dose cap takes it back
 
+**Corrected by report 195: the stated limit "no canine pharmacokinetics for any Piezo1 agonist" was wrong in kind — the exposure data are measured and were not looked up. Yoda1's kinetic solubility (1220 nM) sits 2.44-fold above its best EC50 (500 nM), so across a swept plasma free fraction the molecule is 41–410× short of its own EC50 and the blood–nerve barrier never becomes the binding step. The 0.3059 requirement below is unchanged; the proposed molecule is refuted, the chemotype is not.**
+
 **Status: computationally_predicted. L6 remains PARTIAL. The lymphoma programme remains NOT
 DURABLE. Report 193's framing is corrected. Nothing is promoted.**
 

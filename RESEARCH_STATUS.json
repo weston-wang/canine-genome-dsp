@@ -2546,6 +2546,28 @@
         "route_moved": false,
         "falsification": "an uncapped marking node above 0.3059 at a daily interval in the stratum that binds, which requires both a marked fraction above the measured 0.24 and evidence the mechanism survives in PIEZO1-mutated disease",
         "status": "SHRINKS WHILE THE DOSE BUDGET LASTS, RECOVERS AFTERWARDS, ROUTE STILL OPEN"
+      },
+      {
+        "id": "CP-169",
+        "report": "reports/195_the_candidate_node_was_undoseable_and_the_data_already_said_so.md",
+        "module": "canine_onc.escape.l6_piezo1_exposure",
+        "claim": "Report 194's largest stated limit, that no pharmacokinetics exist for any Piezo1 agonist, was wrong in kind: the exposure data are measured. Yoda1 is ChEMBL4303374 (identity confirmed by exact-structure search, not by synonym) with a kinetic solubility of 1220 nM against a best EC50 of 500 nM, a total margin of 2.44-fold before any protein binding, and liver-microsome half-lives of 5.55 min (human, CHEMBL6075983) and under 5 min (mouse, CHEMBL6075982). Across a swept plasma free fraction of 0.001-0.01 the achievable free concentration is 1.22-12.2 nM, short of the best EC50 by 41.0 to 409.8-fold, so the molecule cannot reach its own EC50 free in plasma and the blood-nerve barrier that report 194 named as the unknown never becomes the binding step. The chemotype is not refuted: ChEMBL holds 22 scaffold analogues, one reaching 77.3% calcium influx against the parent's 30.7% in the same 2 h mouse assay (2.52-fold), plus a deuterated analogue blocking the metabolic soft spot and polar analogues taking alogp 4.59 to 3.14, but no solubility, stability, in vivo exposure, barrier or canine datum for any of them.",
+        "grade": "MEASURED",
+        "scope": "individual",
+        "corrects": [
+          "CP-168"
+        ],
+        "builds_on": [
+          "CP-168"
+        ],
+        "monte_carlo": "3 sweeps x 2002 samples over the plasma free fraction 0.001-0.01 against the human 500 nM, mouse 600 nM and mouse 2210 nM EC50s: all 3 ROBUSTLY_OPEN at 0.0000. The bracket could admit - any free fraction above 0.41 clears the best EC50 - so the unanimity measures the molecule, not the choice of range",
+        "refuted_node": "Yoda1 as a systemically dosed Piezo1 agonist, CHEMBL4303374",
+        "surviving_class": "the Yoda1 chemotype, 22 analogues in ChEMBL v34 with an active medicinal-chemistry programme and no reported exposure data",
+        "route_moved": false,
+        "method_note": "second time in four reports that a quantity recorded as missing was already measured and not looked up, after CP-164; a stated limit of the form 'no data exist for X' is a claim about the world and must be checked against the databases before it is written, exactly as a numeric claim is",
+        "falsification": "solubility, microsomal stability and an in vivo exposure for one optimised analogue of the 22, then a marked fraction in canine lymphoma cells at a concentration that analogue actually reaches; exposure first, because the parent shows a potent agonist of this scaffold can be undoseable",
+        "status": "CANDIDATE NODE REFUTED AS A MOLECULE, OPEN AS A CLASS, ROUTE STILL OPEN",
+        "detector_change": "declaring the two measured half-lives took report 144's enforcement_census from 21 to 23 numeric bounds, because a bare trailing _MIN (minutes) was read as the bound word MIN; refinement 6 strips it, _PER_MIN matched first so rates are unaffected, and the census returns to 21 declared / 0 unenforced. Cost stated: a floor spelled X_MIN is no longer audited, and no such constant exists in the package"
       }
     ],
     "proposed": [
