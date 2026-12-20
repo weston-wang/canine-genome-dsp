@@ -1,5 +1,15 @@
 # Report 186 — The taxonomy was already there
 
+> **Corrected by report 187.** This report quoted three of
+> `l6_neuroanatomical_taxonomy`'s conclusions as current and all three were stale:
+> peripheral nerve is enumerated (`l6_peripheral_nerve_sanctuary`) and is the **binding**
+> sub-compartment, a transferred rate bracket exists for it, and the perivascular arm's
+> delivery **is** priced (`l6_perivascular_effector_composition`, 69.5-fold worst-case
+> margin). **L6's binding sub-compartment is peripheral nerve, not the perivascular
+> residue.** Report 186 checked whether a module existed, found one, and trusted what it
+> said — the same error class it diagnosed, one level deeper.
+
+
 **Status:** computationally_predicted (CP-160). **Corrects CP-159 and CP-158.**
 **Route touched:** L6 (lymphoma). **Route moved:** no.
 **Module:** `canine_onc.escape.l6_taxonomy_reconciliation` (10 exports, 3 tests).

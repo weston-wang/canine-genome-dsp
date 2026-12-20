@@ -5012,3 +5012,23 @@ Corrects report 166's placeholder. Limits:
   the glymphatic route coextensive but **no rate attached**.
 - **The rest of the package was not audited for the same duplication**, so other modules
   may also rebuild what already exists.
+
+## Report 187 — stale assertions, including structured ones
+
+- Report 186's conclusion that L6's binding pattern is the perivascular residue is
+  **wrong**. The binding sub-compartment is **peripheral nerve**. Report 186 quoted three
+  of `l6_neuroanatomical_taxonomy`'s conclusions as current and all three had been
+  superseded by `l6_peripheral_nerve_sanctuary` and
+  `l6_perivascular_effector_composition`.
+- The package has **no mechanism that revises an earlier module's assertions** when later
+  work supplies what they said was missing. Negative-existence assertions are the class
+  that rots.
+- Two of the stale assertions are **dataclass fields**, not prose: `serving_arm_class` and
+  `a_rate_exists`. One propagated into `l6_taxonomy_reconciliation` and is **pinned by a
+  test**, so the suite now defends a dated claim. A prose-only scan would have missed it.
+- `stale_claim_audit` detects the class mechanically (187 modules, 6 subjects, 13
+  findings, 11 stale candidates, **6 confirmed stale** after hand triage). It matches
+  subjects by name, reads text rather than behaviour, and is bounded by a named subject
+  list — so a finding is a candidate, not a defect.
+- **Nothing is rewritten.** The stale field, the module that copied it and the test that
+  pins it are left in place and recorded, as report 161 left report 135's retired ceiling.

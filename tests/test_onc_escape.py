@@ -24445,3 +24445,98 @@ def test_report_186_the_binding_pattern_was_already_named():
         ReconciliationRow(claim="x", was_already_held=True, where="new in report 185", detail="d")
 
     assert escape.program_closure_summary()["partial"] == ("L6",)
+
+
+def test_stale_claim_audit_triage_covers_every_candidate() -> None:
+    """Report 187: every candidate the scan raises is hand-triaged, none tuned away."""
+    census = escape.stale_claim_census()
+    coverage = census["hand_triage"]
+    assert coverage["every_candidate_matched_exactly_once"] is True
+    assert coverage["unmatched"] == ()
+    assert coverage["ambiguous"] == ()
+    assert coverage["stale_candidates"] == coverage["triage_entries"]
+    assert coverage["confirmed_stale"] + coverage["dismissed"] == coverage["triage_entries"]
+    assert census["every_finding_is_triaged"] is True
+    verdicts = {entry.verdict for entry in escape.stale_triage_table()}
+    assert verdicts <= {
+        "CONFIRMED STALE",
+        "INCIDENTAL MENTION",
+        "SIBLING ON THE SAME OPEN PROBLEM",
+        "HEADING ARTEFACT",
+    }
+
+
+def test_stale_claim_audit_does_not_collect_negated_negatives() -> None:
+    """Report 187: 'not absent from every species' asserts presence, not absence."""
+    collect = escape.negative_existence_claims
+    assert collect('X = "the effect is absent from every species."') != ()
+    assert collect('X = "the effect is not absent from every species."') == ()
+    assert collect('X = "the arm is never priced."') != ()
+    assert collect('X = "the arm is a perfectly ordinary arm."') == ()
+    refusal = escape.the_detector_can_refuse()
+    assert refusal["a_negated_negative_is_not_collected"] is True
+    assert refusal["the_scan_excludes_itself"] is True
+    assert refusal["more_than_one_verdict"] is True
+    assert refusal["a_citing_module_is_never_flagged_stale"] is True
+
+
+def test_stale_claim_finding_refuses_contradictory_verdicts() -> None:
+    """Report 187: the finding dataclass cannot record an incoherent triage."""
+    StaleClaimFinding = escape.StaleClaimFinding
+    good = StaleClaimFinding(
+        module="m",
+        subject="peripheral nerve",
+        claim_text="appears nowhere",
+        answering_modules=("l6_peripheral_nerve_sanctuary",),
+        cites_an_answer=False,
+        verdict="STALE",
+    )
+    assert good.verdict == "STALE"
+    with pytest.raises(ValueError):
+        StaleClaimFinding("m", "s", "t", (), False, "STALE")
+    with pytest.raises(ValueError):
+        StaleClaimFinding("m", "s", "t", ("other",), True, "STALE")
+    with pytest.raises(ValueError):
+        StaleClaimFinding("m", "s", "t", ("other",), False, "STILL TRUE")
+    with pytest.raises(ValueError):
+        StaleClaimFinding("m", "s", "t", ("other",), False, "CROSS-REFERENCED")
+    with pytest.raises(ValueError):
+        StaleClaimFinding("m", "s", "t", ("other",), False, "NOT A VERDICT")
+    with pytest.raises(ValueError):
+        StaleClaimFinding(" ", "s", "t", (), False, "STILL TRUE")
+    with pytest.raises(ValueError):
+        escape.StaleTriage("m", "s", "t", "NOT A VERDICT", "why")
+    with pytest.raises(ValueError):
+        escape.StaleTriage("m", "s", "t", "CONFIRMED STALE", "  ")
+
+
+def test_stale_claim_audit_names_peripheral_nerve_as_the_binding_subcompartment() -> None:
+    """Report 187: report 186 named the perivascular residue; the binding one is nerve."""
+    binding = escape.the_binding_subcompartment_is_peripheral_nerve()
+    assert binding["subcompartment"] == "peripheral nerve (neurolymphomatosis)"
+    assert binding["status"] == "OPEN"
+    assert binding["is_the_binding_subcompartment"] is True
+    assert binding["enumeration_gap_closed"] is True
+    assert binding["report_186_named_the_wrong_pattern"] is True
+    assert len(binding["terms_missing"]) == 2
+    decided = escape.decide_stale_claim_audit()
+    assert decided["route_moved"] is False
+    assert decided["assertions_rewritten_here"] == 0
+    assert decided["confirmed_stale"] >= 1
+    assert decided["every_candidate_triaged"] is True
+    assert "NOT DURABLE" in decided["verdict"]
+    assert len(escape.what_the_stale_claim_audit_does_not_establish()) == 7
+
+
+def test_the_stale_field_propagated_into_a_later_module_and_a_test() -> None:
+    """Report 187: the stale assertion is structured, and it did not stay put."""
+    propagation = escape.the_stale_field_propagated()
+    assert propagation["the_field_is_structured_not_prose"] is True
+    assert propagation["copied_into_a_later_module"] is True
+    assert propagation["pinned_by_a_test"] is True
+    assert propagation["a_prose_only_scan_would_have_missed_this"] is True
+    assert propagation["fixed_here"] is False
+    claim = escape.stale_claim_audit_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert "correction" in claim.tags

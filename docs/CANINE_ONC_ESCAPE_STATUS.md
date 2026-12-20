@@ -5978,6 +5978,8 @@ place on phi, and worse news for the programme, which is the honest direction.
 
 ### Report 186 — the taxonomy was already there (L6, correction to CP-159)
 
+> **Corrected by report 187.** The binding sub-compartment is **peripheral nerve**, not the perivascular residue; report 186 quoted three superseded conclusions from `l6_neuroanatomical_taxonomy`.
+
 Module: `canine_onc.escape.l6_taxonomy_reconciliation` (10 exports, 3 tests). Ledger entry
 CP-160, correcting CP-159. `route_moved: False`.
 
@@ -6019,3 +6021,38 @@ Fonti's nine and Siso's six are mapped only where the sources' own wording suppo
 patterns and two Siso patterns are left **unmapped rather than forced**.
 
 `program_closure_summary()` is unchanged: **9 closed, L6 partial, 0 open, NOT DURABLE**.
+
+## Report 187 — a stale claim acquires the authority of a passing test
+
+**Module:** `canine_onc.escape.stale_claim_audit` (15 exports, 5 tests). **Route moved:** no.
+
+Corrects report 186. Three of `l6_neuroanatomical_taxonomy`'s conclusions were quoted as
+current and all three were stale:
+
+| Quoted | Superseded by | Actually true |
+|---|---|---|
+| peripheral nerve "absent from the platform's L6 partition entirely" | `l6_peripheral_nerve_sanctuary` | enumerated; **the binding sub-compartment**, having displaced the intraparenchymal one |
+| peripheral nerve `a_rate_exists=False` | `l6_peripheral_nerve_sanctuary` | transferred bracket 0.3304–1.0477/day, clears the guarded bar at its worst corner |
+| perivascular "none priced" | `l6_perivascular_effector_composition` | priced; 69.5-fold worst-case delivery margin, Monte Carlo unanimous across three seeds |
+
+**The structural cause:** nothing revises an earlier module's assertions when later work
+supplies what they said was missing. Two of the three are **dataclass fields**, and
+`serving_arm_class="none priced"` propagated into `l6_taxonomy_reconciliation` and is
+**pinned by a test** — a dated claim with the authority of a passing suite.
+
+**Detector:** `ast` scan of string constants across 187 modules, 6 tracked L6 subjects, 13
+findings (11 STALE candidates, 2 STILL TRUE). Verdict vocabulary `STALE` /
+`CROSS-REFERENCED` / `CORROBORATED` / `STILL TRUE`. Two exclusions fire: a negated negative
+asserts presence (`l6_effector_side_brake_release`), and a sibling sharing a conclusion
+does not supersede it. All 11 candidates carry hand verdicts from a fixed vocabulary
+(`CONFIRMED STALE` 6, `SIBLING ON THE SAME OPEN PROBLEM` 2, `HEADING ARTEFACT` 2,
+`INCIDENTAL MENTION` 1); coverage asserts each matches exactly one entry.
+
+**Where L6 stands:** binding sub-compartment **peripheral nerve (neurolymphomatosis)**,
+OPEN, and not on the rate side. Two terms missing — a target surface signal to engage, and
+opsonin delivery to the endoneurium. The second was **tested and confirmed blocked** by
+`l6_diseased_nerve_permeability` (PMID 40702997: marked intraneural infiltration at
+necropsy, no abnormality on imaging in life). L6 remains PARTIAL; programme NOT DURABLE.
+
+**Inventory note:** `l6_neuroanatomical_taxonomy` carries Siso et al., *Vet Pathol*
+54(1):53–60, 2017 (PMID 27511313). Nothing is rewritten here.

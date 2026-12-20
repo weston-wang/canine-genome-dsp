@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-20",
  "n_diseases": 22,
  "axis_plain": {
   "pharmacokinetic": "Getting the drug to the cell (absorption, efflux, clearance)",
@@ -60,16 +60,16 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 0,
-   "n_partial": 5,
-   "n_open": 5,
+   "n_closed": 1,
+   "n_partial": 2,
+   "n_open": 7,
    "primary_program": "amputation + adjuvant carboplatin (standard of care)",
    "programs": [
     {
      "program": "amputation + adjuvant carboplatin (standard of care)",
      "verdict": "OPEN",
      "n_routes": 10,
-     "n_closed": 0
+     "n_closed": 1
     }
    ],
    "routes": [
@@ -77,15 +77,13 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Efflux/MDR lowers intracellular exposure of substrate drugs.",
-     "closing_mechanism": "neutralised by construction under limb amputation (+/- limb-sparing radiotherapy): drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
+     "closing_mechanism": "not engaged: this program administers no P-glycoprotein substrate, so efflux has no drug exposure to lower and cannot mediate escape from it",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:construction/orthogonal-to-osteosarcoma-local-modality",
-     "sites_open": [
-      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-      "the-local-modality-is-not-itself-durable-systemically"
-     ]
+     "evidence_source": "derivation:no-p-gp-substrate-in-program+PMID:24062304",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
@@ -96,6 +94,7 @@
      "closing_mechanism": "none (tumour-suppressor-loss driver landscape is not druggable)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -107,17 +106,19 @@
      "closing_mechanism": "none effective (adjuvant mTOR inhibition with sirolimus, the obvious survival-pathway combination, gave no DFI/OS benefit in a 324-dog RCT, PMID 33753454)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Chemoresistant clones survive platinum-induced apoptosis.",
-     "closing_mechanism": "adjuvant carboplatin clears the chemo-sensitive compartment; most dogs relapse",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- adjuvant carboplatin clears the chemo-sensitive compartment; most dogs relapse",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:21488959",
+     "evidence_meets_bar": false,
      "sites_open": [
       "chemoresistant-and-metastatic-clones"
      ]
@@ -131,6 +132,7 @@
      "closing_mechanism": "none (dormant micrometastatic cells survive division-gated agents; a subset of canine OSA lines is autophagy-dependent and HCQ-sensitive in vitro, PMID 37724007, but this is preclinical and untested in dogs)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -142,6 +144,7 @@
      "closing_mechanism": "none (pulmonary micrometastases present at diagnosis are not eradicated; metastatic death is the norm). A creative inhaled-delivery route to the lung was probed in both settings and does not close it: inhaled rhIL-15 was statistically inferior as ADJUVANT (halted for futility, PMID 41209004), and in MACROSCOPIC pulmonary metastases gave 1 durable complete response of 10 dogs but only 10% ORR / 30% clinical-benefit rate, with doxorubicin lymphodepletion preconditioning adding no improvement (PMID 41041167)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -153,6 +156,7 @@
      "closing_mechanism": "neutralised by construction under limb amputation (+/- limb-sparing radiotherapy): drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-osteosarcoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -162,11 +166,12 @@
      "tag": "L8",
      "name": "Tumour microenvironment (bone osteoclast + metastatic myeloid)",
      "axis": "microenvironment",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Osteoclast-driven bone remodelling and CCL2-CCR2-recruited myeloid cells support tumour growth and metastasis; the osteoclast-directed bisphosphonate attempt failed, but a myeloid-directed losartan+toceranib combination has measured activity.",
-     "closing_mechanism": "myeloid axis partially addressed: losartan (CCL2-CCR2 monocyte-recruitment blockade) + toceranib gives a 50% clinical-benefit rate in lung-metastatic OSA; the bone/osteoclast axis (pamidronate) remains unclosed and the benefit is not durable",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- myeloid axis partially addressed: losartan (CCL2-CCR2 monocyte-recruitment blockade) + toceranib gives a 50% clinical-benefit rate in lung-metastatic OSA; the bone/osteoclast axis (pamidronate) remains unclosed and the benefit is not durable",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:34580111",
+     "evidence_meets_bar": false,
      "sites_open": [
       "bone-osteoclast-axis",
       "durable-metastatic-control"
@@ -178,9 +183,10 @@
      "axis": "immune",
      "status": "PARTIAL",
      "mechanism": "The standard program engages no tumour-directed immune effector; the best-powered vaccine trial (118-dog HER2-Listeria) did not move survival, but neoadjuvant oncolytic VSV-IFNbeta-NIS produced a measured long-term-survivor tail above contemporary SoC in the pre-immune subset.",
-     "closing_mechanism": "partially addressed by a creative modality: neoadjuvant systemic oncolytic VSV-IFNbeta-NIS gives a ~35% long-term-survivor tail above contemporary SoC via virus-induced T-cell immunity; the vaccine/cytokine route is unclosed (118-dog HER2-Listeria no DFI/OS benefit, PMID 39955616; inhaled IL-15 inferior/halted, PMID 41209004; eVim beat only surgery-alone, PMID 43131762) and the virotherapy benefit is non-durable and restricted to the pre-immune subset",
+     "closing_mechanism": "partially addressed by a creative modality: neoadjuvant systemic oncolytic VSV-IFNbeta-NIS gives a ~35% long-term-survivor tail above contemporary SoC via virus-induced T-cell immunity; the vaccine/cytokine route is unclosed (118-dog HER2-Listeria no DFI/OS benefit, PMID 39955616; inhaled IL-15 inferior/halted, PMID 41209004; eVim beat only surgery-alone, PMID 43131762) and the virotherapy benefit is restricted to the pre-immune subset (durable IN that subset -- a long-term-survivor tail, not a response proportion -- but metastatic control outside it is unclosed)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:37965295",
+     "evidence_meets_bar": true,
      "sites_open": [
       "non-pre-immune-majority",
       "durable-metastatic-control"
@@ -192,17 +198,14 @@
      "axis": "metabolic",
      "status": "OPEN",
      "mechanism": "No metabolic dependency is targeted by this program.",
-     "closing_mechanism": "none (no metabolic dependency targeted; mTOR/metabolic inhibition with adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454)",
+     "closing_mechanism": "none (no metabolic dependency targeted; mTOR/metabolic inhibition with adjuvant sirolimus failed to improve DFI/OS in a 324-dog RCT, PMID 33753454). The glycolytic phenotype is now MEASURED in canine OSA -- serial 18F-FDG PET/CT quantifies total-lesion-glycolysis and metabolic-tumour-volume (both fell ~99.8% after SBRT+carboplatin), PMID 38655687 -- but that is a flux READOUT (imaging/monitoring), not an agent that closes a metabolic dependency, so L10 stays OPEN; see canine_onc.escape.metabolic_dependency for the primary-vs-compensatory-flux model this readout can calibrate",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
-    "L1": [
-     "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-     "the-local-modality-is-not-itself-durable-systemically"
-    ],
     "L4": [
      "chemoresistant-and-metastatic-clones"
     ],
@@ -226,7 +229,25 @@
     "detail": "OSA amputation + carboplatin (median survival 321 d) grows net 2.38x slower than OSA amputation alone (conservative) (median survival 135 d); the finite treated value means the net growth rate is still POSITIVE, so this slows but does not close the disease.",
     "grade": "DERIVED"
    },
-   "priced": null
+   "priced": null,
+   "model_margin": {
+    "disease": "osteosarcoma",
+    "baseline_mst_days": 135.0,
+    "treated_mst_days": 321.0,
+    "bar_per_day": 0.06822474349611987,
+    "kill_per_day": 0.03953209436223769,
+    "margin_per_day": -0.028692649133882184,
+    "fold_kill_required": 1.7258064516129032,
+    "sweep_verdict": "closes at no point in the plausible range; no measurement needed",
+    "sweep_is_unanimous": true,
+    "decades_swept": 0.47712125471966244,
+    "censored_refusal": false,
+    "verdict": "ROBUSTLY_OPEN by model: margin -0.0287/day at the midpoint and negative at every swept value (0/2002 clear the bar). Needs 1.73x the achieved kill to close.",
+    "claim_statement": "Model-derived margin for the whole program: the measured untreated/treated median survivals (135 d vs 321 d) imply a kill rate below the regrowth bar at EVERY value of the swept lethal-expansion parameter (2-6 logs, 2002 samples, 0 clearing the bar). Closing the conjunction requires 1.73x the achieved kill rate, a figure in which the swept parameter cancels. This is a demonstrated negative margin, not an absence of evidence.",
+    "claim_grade": "DERIVED",
+    "claim_source": "derivation:survival-inversion+PMID:8683484+consensus:OSA-amputation-alone",
+    "claim_assumption": "assumes exponential net growth and a fixed lethal burden threshold; Gompertzian slowing would make closure easier, so this is conservative"
+   }
   },
   {
    "key": "hemangiosarcoma",
@@ -239,8 +260,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 2,
-   "n_open": 8,
+   "n_partial": 0,
+   "n_open": 10,
    "primary_program": "splenectomy + doxorubicin-based chemotherapy (standard of care)",
    "programs": [
     {
@@ -260,6 +281,7 @@
      "closing_mechanism": "none at the clinical bar (doxorubicin is a P-gp substrate; MDR not addressed). The creative repurposing probe failed: propranolol disrupts lysosomal doxorubicin sequestration and efflux in canine HSA cells in vitro (b-AR-independent, R-(+) enantiomer; PMID 33598432), but the 20-dog PRO-DOX phase I trial of propranolol + doxorubicin showed NO outcome benefit (the apparent long-term survival was age-related tumour biology, not drug effect; PMID 40386412)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -271,6 +293,7 @@
      "closing_mechanism": "none (no obtainable targeted agent reliably closes an HSA driver)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -279,20 +302,22 @@
      "axis": "bypass",
      "status": "OPEN",
      "mechanism": "As a vascular tumour, HSA sustains angiogenic survival signalling; anti-angiogenics are not a standard-effective closure.",
-     "closing_mechanism": "none (anti-angiogenic strategies are not a standard-effective closure; the eBAT EGF/uPAR angiotoxin gave a promising single-cycle phase I-II signal [6-mo survival 40->70%, PMID 28193671] that the prospective intensification follow-up FAILED to replicate, PMID 32187827 -- a non-confirmed signal, not a closure)",
+     "closing_mechanism": "none (anti-angiogenic strategies are not a standard-effective closure; the eBAT EGF/uPAR angiotoxin gave a promising single-cycle phase I-II signal [6-mo survival 40->70%, PMID 28193671] that the prospective intensification follow-up FAILED to replicate, PMID 32187827 -- a non-confirmed signal, not a closure. A multimodal angiogenesis-directed combination (toceranib + propranolol + piroxicam) produced sustained remission in ONE unresectable presumptive-HSA dog (PMID 42319213) -- a single, histologically-unconfirmed case, a named candidate combination well below the closure bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Chemoresistant clones survive doxorubicin-induced apoptosis.",
-     "closing_mechanism": "doxorubicin clears some chemo-sensitive disease; benefit is modest and non-durable",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- doxorubicin clears some chemo-sensitive disease; benefit is modest and non-durable",
      "evidence_grade": "MEASURED",
      "evidence_source": "consensus:ACVIM-hemangiosarcoma",
+     "evidence_meets_bar": false,
      "sites_open": [
       "chemoresistant-and-disseminated-disease"
      ]
@@ -306,6 +331,7 @@
      "closing_mechanism": "none (dormant disseminated cells survive division-gated agents)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -317,6 +343,7 @@
      "closing_mechanism": "none (widespread haematogenous metastasis at diagnosis is not cleared; the promising single-cycle eBAT signal [PMID 28193671] was not replicated on intensification, PMID 32187827; parthenolide is preclinical only, PMID 38135509)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -328,6 +355,7 @@
      "closing_mechanism": "none (resistant subclones unaddressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -339,17 +367,19 @@
      "closing_mechanism": "none (angiogenic microenvironment not closed by standard care)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "The standard program engages no tumour-directed immune effector, but an added anti-extracellular-vimentin vaccine beats chemo-alone on 1-year survival.",
-     "closing_mechanism": "anti-eVim vaccine added to doxorubicin engages a tumour/endothelial-directed immune effector and raises 1-year survival to 44% (vs 14% chemo-alone); median OS gain was not significant and most dogs still die within a year",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- anti-eVim vaccine added to doxorubicin engages a tumour/endothelial-directed immune effector and raises 1-year survival to 44% (vs 14% chemo-alone); median OS gain was not significant and most dogs still die within a year",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:41009669",
+     "evidence_meets_bar": false,
      "sites_open": [
       "durable-metastatic-control",
       "median-OS"
@@ -364,6 +394,7 @@
      "closing_mechanism": "none (no metabolic dependency targeted)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -379,7 +410,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "mammary",
@@ -391,16 +423,16 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 0,
-   "n_partial": 6,
-   "n_open": 4,
+   "n_closed": 2,
+   "n_partial": 5,
+   "n_open": 3,
    "primary_program": "mastectomy +/- ovariohysterectomy (surgical standard; chemo benefit unproven)",
    "programs": [
     {
      "program": "mastectomy +/- ovariohysterectomy (surgical standard; chemo benefit unproven)",
      "verdict": "OPEN",
      "n_routes": 10,
-     "n_closed": 0
+     "n_closed": 2
     }
    ],
    "routes": [
@@ -408,15 +440,13 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Efflux limits any cytotoxic arm.",
-     "closing_mechanism": "neutralised by construction under mastectomy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
+     "closing_mechanism": "not engaged: this program administers no P-glycoprotein substrate, so efflux has no drug exposure to lower and cannot mediate escape from it",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:construction/orthogonal-to-mammary-local-modality",
-     "sites_open": [
-      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-      "the-local-modality-is-not-itself-durable-systemically"
-     ]
+     "evidence_source": "derivation:no-p-gp-substrate-in-program",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
@@ -427,6 +457,7 @@
      "closing_mechanism": "off-label lapatinib (HER2/EGFR TKI) gives measured clinical benefit in a subset (7/9 non-IMC macroscopic; median TSS 100 d); retrospective, small, unregistered",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:43118148",
+     "evidence_meets_bar": true,
      "sites_open": [
       "inflammatory-mammary-carcinoma",
       "HER2-negative-tumours",
@@ -442,6 +473,7 @@
      "closing_mechanism": "neutralised by construction under mastectomy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-mammary-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -451,11 +483,12 @@
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "OPEN",
+     "status": "CLOSED",
      "mechanism": "Chemoresistance in malignant disease (chemo benefit unproven).",
-     "closing_mechanism": "none (adjuvant chemo has no proven survival benefit in dogs)",
-     "evidence_grade": null,
-     "evidence_source": null,
+     "closing_mechanism": "not engaged: this program administers no apoptosis-inducing agent and no radiotherapy, and surgical excision does not depend on apoptotic competence",
+     "evidence_grade": "DERIVED",
+     "evidence_source": "derivation:no-apoptosis-inducing-agent-in-program",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -467,6 +500,7 @@
      "closing_mechanism": "none (dormant disseminated cells unaddressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -478,6 +512,7 @@
      "closing_mechanism": "perioperative desmopressin (DDAVP) added to mastectomy significantly prolongs disease-free and overall survival in grade 2/3 carcinoma by limiting surgical-window tumour-cell dissemination; established macrometastasis is not cleared",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:21164169",
+     "evidence_meets_bar": true,
      "sites_open": [
       "established-macrometastatic-reservoir",
       "grade-1-no-benefit",
@@ -493,6 +528,7 @@
      "closing_mechanism": "neutralised by construction under mastectomy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-mammary-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -507,6 +543,7 @@
      "closing_mechanism": "ovariohysterectomy at excision (randomized): cuts new-tumour risk and benefits a hormone-defined subset of established carcinomas, not the whole",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:23701181+PMID:26687731",
+     "evidence_meets_bar": true,
      "sites_open": [
       "established-carcinoma-outside-the-high-E2/grade-2-subset",
       "high-grade-and-metastatic-disease"
@@ -518,9 +555,10 @@
      "axis": "immune",
      "status": "OPEN",
      "mechanism": "No tumour-directed immune effector engaged.",
-     "closing_mechanism": "none (no tumour-directed immune effector engaged)",
+     "closing_mechanism": "none (no tumour-directed immune effector engaged). Checkpoint evaluation in canine mammary tumours is expression/prognostic only (PMID 41033595); a 2026 mRNA-LNP vaccine against mutation-derived canine BRCA2/p53 raised antigen-specific T-cell responses in beagles but did NOT assess anticancer efficacy (PMID 43019901) -- a named, efficacy-untested candidate effector, so L9 stays OPEN",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -529,17 +567,14 @@
      "axis": "metabolic",
      "status": "OPEN",
      "mechanism": "No metabolic dependency targeted.",
-     "closing_mechanism": "none (no metabolic dependency targeted)",
+     "closing_mechanism": "none (no metabolic dependency targeted). Candidate vulnerabilities are now catalogued for canine mammary carcinoma -- glutaminase and glycolytic-enzyme up-regulation and increased fatty-acid oxidation (review, PMID 37685021) -- but these are NAMED targets with no canine-tested inhibitor, so the route stays OPEN (see canine_onc.escape.metabolic_dependency)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
-    "L1": [
-     "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-     "the-local-modality-is-not-itself-durable-systemically"
-    ],
     "L2": [
      "inflammatory-mammary-carcinoma",
      "HER2-negative-tumours",
@@ -566,7 +601,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "mct",
@@ -579,8 +615,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 6,
-   "n_open": 4,
+   "n_partial": 3,
+   "n_open": 7,
    "primary_program": "toceranib + vinblastine + prednisolone (best obtainable medical program)",
    "programs": [
     {
@@ -600,6 +636,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision +/- radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-mct-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -609,11 +646,12 @@
      "tag": "L2",
      "name": "KIT target escape",
      "axis": "target",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "KIT-independent disease, secondary KIT mutations, or loss of KIT dependence removes the target the TKIs act on.",
-     "closing_mechanism": "toceranib/masitinib inhibit KIT (canine-registered); response is partial and transient",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- toceranib/masitinib inhibit KIT (canine-registered); response is partial and transient",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19470739",
+     "evidence_meets_bar": false,
      "sites_open": [
       "KIT-independent-disease",
       "secondary-resistance",
@@ -629,6 +667,7 @@
      "closing_mechanism": "toceranib covers KIT/VEGFR2/PDGFRb; downstream MAPK/PI3K reactivation not closed",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19470739",
+     "evidence_meets_bar": true,
      "sites_open": [
       "downstream-MAPK/PI3K-reactivation"
      ]
@@ -637,11 +676,12 @@
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Dysregulated apoptosis blunts glucocorticoid- and cytotoxic-induced death.",
-     "closing_mechanism": "prednisolone induces mast-cell apoptosis; transient and not universal",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- prednisolone induces mast-cell apoptosis; transient and not universal",
      "evidence_grade": "MEASURED",
      "evidence_source": "consensus:ACVIM-MCT",
+     "evidence_meets_bar": false,
      "sites_open": [
       "non-responding/relapsing-clones"
      ]
@@ -655,6 +695,7 @@
      "closing_mechanism": "none (division-gated agents do not kill the non-dividing persister pool)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -666,6 +707,7 @@
      "closing_mechanism": "none (disseminated visceral/marrow mast cell disease not reliably reached; local electrochemotherapy cures low-grade cutaneous MCT -- CR 100%, MST 1198 d -- but for high-grade MCT, the grade that disseminates, ECT managed only CR 45% and MST 210 d, benefit confined to small-volume disease, PMID 41742563)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -677,6 +719,7 @@
      "closing_mechanism": "masitinib delays progression regardless of KIT mutation status",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:18823406",
+     "evidence_meets_bar": true,
      "sites_open": [
       "high-grade-clonal-escape"
      ]
@@ -690,17 +733,19 @@
      "closing_mechanism": "none (degranulation microenvironment not addressed therapeutically)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "The standard cytotoxic/KIT program engages no tumour-directed immune effector; an obtainable anti-PD-1 antibody (gilvetmab) now engages the conserved PD-1 axis.",
-     "closing_mechanism": "gilvetmab (conditionally-licensed anti-PD-1) engages the PD-1 axis (MEASURED MCT ORR 46%); modest and non-durable (72% progress, PFI ~116 d)",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- gilvetmab (conditionally-licensed anti-PD-1) engages the PD-1 axis (MEASURED MCT ORR 46%); modest and non-durable (72% progress, PFI ~116 d)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:42247661+PMID:42680555",
+     "evidence_meets_bar": false,
      "sites_open": [
       "non-responders",
       "progression-after-~116d",
@@ -716,6 +761,7 @@
      "closing_mechanism": "none (no metabolic dependency targeted)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -751,7 +797,25 @@
     "detail": "MCT masitinib (time-to-progression 118 d) grows net 1.57x slower than MCT placebo (time-to-progression 75 d); the finite treated value means the net growth rate is still POSITIVE, so this slows but does not close the disease.",
     "grade": "DERIVED"
    },
-   "priced": null
+   "priced": null,
+   "model_margin": {
+    "disease": "mct",
+    "baseline_mst_days": 75.0,
+    "treated_mst_days": 118.0,
+    "bar_per_day": 0.12280453829301578,
+    "kill_per_day": 0.04475080632711593,
+    "margin_per_day": -0.07805373196589985,
+    "fold_kill_required": 2.744186046511628,
+    "sweep_verdict": "closes at no point in the plausible range; no measurement needed",
+    "sweep_is_unanimous": true,
+    "decades_swept": 0.47712125471966244,
+    "censored_refusal": false,
+    "verdict": "ROBUSTLY_OPEN by model: margin -0.0781/day at the midpoint and negative at every swept value (0/2002 clear the bar). Needs 2.74x the achieved kill to close.",
+    "claim_statement": "Model-derived margin for the whole program: the measured untreated/treated median survivals (75 d vs 118 d) imply a kill rate below the regrowth bar at EVERY value of the swept lethal-expansion parameter (2-6 logs, 2002 samples, 0 clearing the bar). Closing the conjunction requires 2.74x the achieved kill rate, a figure in which the swept parameter cancels. This is a demonstrated negative margin, not an absence of evidence.",
+    "claim_grade": "DERIVED",
+    "claim_source": "derivation:survival-inversion+PMID:18823406+PMID:18823406",
+    "claim_assumption": "assumes exponential net growth and a fixed lethal burden threshold; Gompertzian slowing would make closure easier, so this is conservative"
+   }
   },
   {
    "key": "lymphoma",
@@ -763,10 +827,10 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 1,
-   "n_partial": 4,
-   "n_open": 5,
-   "primary_program": "doxorubicin + caninized anti-CD20 antibody + verdinexor (XPO1) -- smallest anchored B-cell set",
+   "n_closed": 2,
+   "n_partial": 0,
+   "n_open": 8,
+   "primary_program": "rabacfosadine monotherapy (Tanovea; canine-licensed relapse program, 1.0 mg/kg IV q21d)",
    "programs": [
     {
      "program": "CHOP (cyclophosphamide, doxorubicin, vincristine, prednisolone)",
@@ -779,6 +843,12 @@
      "verdict": "OPEN",
      "n_routes": 10,
      "n_closed": 1
+    },
+    {
+     "program": "rabacfosadine monotherapy (Tanovea; canine-licensed relapse program, 1.0 mg/kg IV q21d)",
+     "verdict": "OPEN",
+     "n_routes": 10,
+     "n_closed": 2
     }
    ],
    "routes": [
@@ -786,49 +856,49 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Membrane efflux lowers intracellular exposure of substrate drugs; sets the ~0.090/day growth bar the program must beat.",
-     "closing_mechanism": "verdinexor (non-substrate) and antibody bypass efflux; doxorubicin arm remains a substrate",
-     "evidence_grade": "TRANSFERRED",
-     "evidence_source": "consensus:XPO1-inhibitor-efflux+branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
-     "sites_open": [
-      "doxorubicin-arm-efflux"
-     ]
+     "closing_mechanism": "not effluxable: the active moiety PMEG-diphosphate is charged and membrane-impermeant once phosphorylated intracellularly, and no arm of this program is a P-gp substrate",
+     "evidence_grade": "DERIVED",
+     "evidence_source": "derivation:trapped-charged-metabolite+PMID:19417014",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
      "name": "CD20 antigen loss",
      "axis": "target",
-     "status": "OPEN",
+     "status": "CLOSED",
      "mechanism": "Loss/truncation of CD20 (exons 4-5 absent, PMID 32002286) removes the epitope that antigen-targeted agents depend on.",
-     "closing_mechanism": "none in this set (anti-CD20 is vulnerable to CD20 loss; tandem CD19/CD20 not included). The 2026 latest-research check confirms the escape: first-in-canine anti-CD20 CAR-T drove CD20-NEGATIVE outgrowth and did not persist (PMID 41376156). The creative fix aimed squarely at this escape -- a tandem CD19/CD20 CAR that kills CD19- and/or CD20-positive canine DLBCL (PMID 42480604) -- is in-vitro only with no canine-patient data, as is XPO1-inhibitor (verdinexor) + CHOP-agent synergy (PMID 41285475); antigen loss is measured, not hypothetical, and remains unclosed. Even the enabling step for a durable cell therapy is still being built: bendamustine lymphodepletion preconditioning was tolerable in an 11-dog pilot with a short-term nodal decrease in 8/11 but no efficacy or persistence endpoint (PMID 42969556)",
-     "evidence_grade": null,
-     "evidence_source": null,
+     "closing_mechanism": "not engaged: rabacfosadine is not antigen-targeted, so CD20 loss cannot mediate escape from it",
+     "evidence_grade": "DERIVED",
+     "evidence_source": "derivation:no-antigen-targeted-agent-in-rabacfosadine",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
      "tag": "L3",
      "name": "Constitutive NF-kB survival via TRAF3 loss",
      "axis": "bypass",
-     "status": "CLOSED",
+     "status": "OPEN",
      "mechanism": "TRAF3 loss-of-function (58.1% founder, PMID 39922874) drives constitutive NF-kB pro-survival signalling independent of the targeted node.",
-     "closing_mechanism": "verdinexor (XPO1 inhibition) nuclear-retains IkB, suppressing constitutive NF-kB",
-     "evidence_grade": "TRANSFERRED",
-     "evidence_source": "consensus:XPO1-IkB-mechanism+branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
+     "closing_mechanism": "none (monotherapy carries no NF-kB- or survival-pathway-directed arm; DNA damage alone does not suppress the bypass)",
+     "evidence_grade": null,
+     "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L4",
      "name": "Apoptosis resistance via TP53 loss",
      "axis": "apoptosis",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "TP53 loss-of-function (25.6% founder, PMID 39922874) blunts the intrinsic apoptotic response that cytotoxics rely on.",
-     "closing_mechanism": "XPO1 inhibition restores nuclear TP53 in TP53-wt cells; TP53-null persists (+0.009 margin)",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
-     "sites_open": [
-      "TP53-null-founder-subclones"
-     ]
+     "closing_mechanism": "none (no glucocorticoid and no BH3-mimetic arm; apoptotic threshold untouched)",
+     "evidence_grade": null,
+     "evidence_source": null,
+     "evidence_meets_bar": null,
+     "sites_open": []
     },
     {
      "tag": "L5",
@@ -836,9 +906,10 @@
      "axis": "phenotypic",
      "status": "OPEN",
      "mechanism": "A non-dividing (duty-cycled) sub-population survives division-gated agents; the two-state persister wall (f=1, r=1).",
-     "closing_mechanism": "none obtainable (B-cell persister short by ~1.16x; no licensed/off-label agent closes it)",
+     "closing_mechanism": "none, and disfavoured by design: rabacfosadine is preferentially cytotoxic to cells with a HIGH proliferation index (19417014), so a non-dividing persister pool is inherently less targeted; the finite median PFI of 108 d in relapsed disease (28891260) is consistent with regrowth from that pool",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -847,23 +918,23 @@
      "axis": "sanctuary",
      "status": "OPEN",
      "mechanism": "The blood-brain barrier shields CNS-resident disease from agents that do not penetrate; relapse seeds from the privileged site.",
-     "closing_mechanism": "none in this set (CNS closes only with trial-stage CD20 CAR-T + craniospinal RT on assumed potencies; 2026 canine CAR-T did not persist, PMID 41376156, and lymphodepleting preconditioning is still a pilot, PMID 42969556)",
+     "closing_mechanism": "none (no canine CNS-penetration data for rabacfosadine; delivered fraction at the sanctuary site is unmeasured)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L7",
      "name": "Clonal heterogeneity / resistant subclone",
      "axis": "heterogeneity",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Pre-existing or acquired resistant subclones form a late drug-resistant tail (~3% at the bar) not removed by clearing the bulk.",
-     "closing_mechanism": "early detection removes rare mutational escapes; phenotypic late tail remains",
-     "evidence_grade": "DERIVED",
-     "evidence_source": "branch:duplicate-codex-prefix-branch-lt1qh6/docs/LYMPHOMA_STATUS.md",
-     "sites_open": [
-      "phenotypic-late-tail"
-     ]
+     "closing_mechanism": "none: only 45% of relapsed dogs achieve a complete response (28891260), so a majority retain residual disease and the worst-covered subclone is uncovered by a single genotype-independent agent",
+     "evidence_grade": null,
+     "evidence_source": null,
+     "evidence_meets_bar": null,
+     "sites_open": []
     },
     {
      "tag": "L8",
@@ -871,23 +942,23 @@
      "axis": "microenvironment",
      "status": "OPEN",
      "mechanism": "Stromal and marrow-niche signalling can shelter residual cells; unscoped in dogs (no canine mechanistic data found).",
-     "closing_mechanism": "none (niche protection unscoped; no canine mechanistic data)",
+     "closing_mechanism": "none (no niche-disruptor arm; stromal protection at residual sites untouched)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L9",
      "name": "Immune evasion / checkpoint",
      "axis": "immune",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Downregulated antigen presentation and checkpoint engagement let cells evade immune effectors not recruited by the program.",
-     "closing_mechanism": "caninized anti-CD20 recruits Fc effector killing; checkpoint/MHC evasion not addressed",
-     "evidence_grade": "TRANSFERRED",
-     "evidence_source": "PMID:38662527",
-     "sites_open": [
-      "checkpoint-and-MHC-evasion"
-     ]
+     "closing_mechanism": "none (no immune-directed arm; the agent preferentially targets lymphoid cells, so it does not recruit host immunity against the tumour)",
+     "evidence_grade": null,
+     "evidence_source": null,
+     "evidence_meets_bar": null,
+     "sites_open": []
     },
     {
      "tag": "L10",
@@ -895,26 +966,14 @@
      "axis": "metabolic",
      "status": "OPEN",
      "mechanism": "Tumour asparagine-synthetase status governs dependence on exogenous asparagine; the ASNS-low subset is the asparaginase-sensitive compartment.",
-     "closing_mechanism": "none in this set (no asparaginase; ASNS-low subset uncovered)",
+     "closing_mechanism": "none, and the obvious metabolic addition is a measured negative: concurrent L-asparaginase gave MPFS 63 d (32064697), shorter than rabacfosadine alone in relapse (108 d, 28891260), so asparagine depletion does not close the metabolic route here",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
-   "partial_sites": {
-    "L1": [
-     "doxorubicin-arm-efflux"
-    ],
-    "L4": [
-     "TP53-null-founder-subclones"
-    ],
-    "L7": [
-     "phenotypic-late-tail"
-    ],
-    "L9": [
-     "checkpoint-and-MHC-evasion"
-    ]
-   },
+   "partial_sites": {},
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
@@ -965,7 +1024,8 @@
      }
     },
     "closure_conditions": "A positive systemic margin is NOT a closed conjunction. The CNS sanctuary stays sub-bar on every existing agent (only buildable options — a chronic intrathecal pump or a CD7 CAR-T — would lift it above the bar), and in the branch's full-universe sweep every agent was load-bearing (no fault tolerance). Verdinexor's derived kill also disagrees with its measured clinical durability. Route stays OPEN until a CNS-delivered agent exists and a fault-tolerant combination is shown."
-   }
+   },
+   "model_margin": null
   },
   {
    "key": "melanoma",
@@ -978,8 +1038,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 3,
-   "n_open": 7,
+   "n_partial": 2,
+   "n_open": 8,
    "primary_program": "surgery/radiotherapy + Oncept (xenogeneic tyrosinase DNA vaccine)",
    "programs": [
     {
@@ -999,6 +1059,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision + hypofractionated radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-melanoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1013,6 +1074,7 @@
      "closing_mechanism": "none (no recurrent druggable driver; BRAF is rare in canine oral melanoma)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1024,6 +1086,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision + hypofractionated radiotherapy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-melanoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1038,6 +1101,7 @@
      "closing_mechanism": "none (resistant clones survive; no durable apoptotic closure)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1049,6 +1113,7 @@
      "closing_mechanism": "none (dormant disseminated cells unaddressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1060,6 +1125,7 @@
      "closing_mechanism": "none (distant metastasis not reliably prevented; local control != systemic cure; widening the local field with elective nodal irradiation gave no outcome benefit, PMID 40677085)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1071,6 +1137,7 @@
      "closing_mechanism": "none (single-antigen immune pressure invites antigen-loss escape)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1082,17 +1149,19 @@
      "closing_mechanism": "none (immunosuppressive microenvironment not addressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Tumour escapes immune control; the vaccine targets a single lineage antigen (tyrosinase).",
-     "closing_mechanism": "Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested); gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis (MEASURED melanoma ORR 20%, TTP 56 d); and ECT + IL-12/IL-2 gene electrotransfer adds a measured locoregional immune PFS benefit; all modest, non-durable -- not a closure",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- Oncept engages anti-tyrosinase immunity (USDA-licensed, benefit contested); gilvetmab (conditionally-licensed anti-PD-1) engages the conserved PD-1 axis (MEASURED melanoma ORR 20%, TTP 56 d); and ECT + IL-12/IL-2 gene electrotransfer adds a measured locoregional immune PFS benefit; all modest, non-durable -- not a closure. The saturating-ceiling model (canine_onc.escape.immune_dynamics) formalises why: the immunosuppressive ceiling kmax holds the modest ORR, so closure needs microenvironment relief r>=r_min, not more effector; antigen-loss escape is the separate L7 conjunction",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:42247661+PMID:36356074+PMID:37376422+PMID:30453179",
+     "evidence_meets_bar": false,
      "sites_open": [
       "durable-survival-benefit-not-shown",
       "80%-non-responders",
@@ -1109,6 +1178,7 @@
      "closing_mechanism": "none (no metabolic dependency targeted; a triple metabolic-modulator combination -- metformin [OXPHOS] potentiated by both 2-deoxyglucose [hexokinase] and 6-aminonicotinamide [G6PDH/pentose-phosphate] -- reduced canine melanoma cell viability and arrested the cell cycle in vitro, PMID 40373651, but this is preclinical cell-line work untested in dogs)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -1131,7 +1201,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "soft_tissue_sarcoma",
@@ -1143,8 +1214,8 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 0,
-   "n_partial": 4,
+   "n_closed": 1,
+   "n_partial": 3,
    "n_open": 6,
    "primary_program": "wide surgical excision +/- adjuvant radiotherapy (local-control standard)",
    "programs": [
@@ -1152,7 +1223,7 @@
      "program": "wide surgical excision +/- adjuvant radiotherapy (local-control standard)",
      "verdict": "OPEN",
      "n_routes": 10,
-     "n_closed": 0
+     "n_closed": 1
     }
    ],
    "routes": [
@@ -1160,15 +1231,13 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Efflux limits any cytotoxic arm.",
-     "closing_mechanism": "neutralised by construction under wide surgical excision +/- adjuvant radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
+     "closing_mechanism": "not engaged: this program administers no P-glycoprotein substrate, so efflux has no drug exposure to lower and cannot mediate escape from it",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:construction/orthogonal-to-soft_tissue_sarcoma-local-modality",
-     "sites_open": [
-      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-      "the-local-modality-is-not-itself-durable-systemically"
-     ]
+     "evidence_source": "derivation:no-p-gp-substrate-in-program",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
@@ -1179,6 +1248,7 @@
      "closing_mechanism": "none (no actionable canine driver target)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1190,6 +1260,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision +/- adjuvant radiotherapy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-soft_tissue_sarcoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1204,6 +1275,7 @@
      "closing_mechanism": "none (STS chemoresistant; adjuvant chemo MEASURED not to help -- 115-dog splenic stromal sarcoma study: neither doxorubicin nor metronomic improved survival, PMID 41139476)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1215,6 +1287,7 @@
      "closing_mechanism": "none (dormant cells unaddressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1226,6 +1299,7 @@
      "closing_mechanism": "wide excision +/- adjuvant radiotherapy controls the tumour bed; for incompletely excised STS, adjuvant electrochemotherapy measurably beats surgery alone",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:42421602",
+     "evidence_meets_bar": true,
      "sites_open": [
       "high-grade-grade-III-distant-metastasis",
       "one-third-still-recur-after-adjuvant-ECT"
@@ -1240,6 +1314,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision +/- adjuvant radiotherapy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-soft_tissue_sarcoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1254,6 +1329,7 @@
      "closing_mechanism": "none (grade-III distant metastasis is not closed by local therapy; the 2024-2026 literature adds only local-control case reports, PMID 43027183/43020466)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1265,6 +1341,7 @@
      "closing_mechanism": "none (no tumour-directed immune effector engaged)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1276,14 +1353,11 @@
      "closing_mechanism": "none (no metabolic dependency targeted)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
-    "L1": [
-     "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-     "the-local-modality-is-not-itself-durable-systemically"
-    ],
     "L3": [
      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
      "the-local-modality-is-not-itself-durable-systemically"
@@ -1300,7 +1374,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "urothelial",
@@ -1315,7 +1390,7 @@
    "n_closed": 0,
    "n_partial": 3,
    "n_open": 7,
-   "primary_program": "piroxicam (COX-2) + vinblastine (established medical standard)",
+   "primary_program": "sorafenib (VEGFR/PDGFRβ/BRAF multi-kinase) + piroxicam (candidate, PMID 42680778)",
    "programs": [
     {
      "program": "piroxicam (COX-2) + vinblastine (established medical standard)",
@@ -1337,9 +1412,10 @@
      "axis": "pharmacokinetic",
      "status": "OPEN",
      "mechanism": "Efflux lowers intracellular vinblastine exposure; MDR limits the cytotoxic arm.",
-     "closing_mechanism": "none (vinblastine is a P-gp substrate; MDR not addressed)",
+     "closing_mechanism": "none at the clinical bar (sorafenib/piroxicam do not address ABCB1 efflux of the cytotoxic arm; the tariquidar in-vitro MDR1-reversal probe stays below the bar, no in-dog corroboration; PMID 37175843)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1348,9 +1424,10 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "The defining BRAF V595E oncogenic driver has no obtainable, canine-corroborated inhibitor in the standard program.",
-     "closing_mechanism": "none obtainable (BRAF V595E has no canine-registered/corroborated inhibitor; human BRAF inhibitors' canine V595E response is unestablished)",
+     "closing_mechanism": "none corroborated (sorafenib benefit is VEGFR/immune-attributed, not BRAF; dedicated BRAF-inhibitor (CEP32496) efficacy for V595E UC reported 'limited')",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1359,9 +1436,10 @@
      "axis": "bypass",
      "status": "OPEN",
      "mechanism": "RAF-inhibitor resistance via RAF dimerization and paradoxical MAPK reactivation -- the known escape even where a BRAF inhibitor is applied.",
-     "closing_mechanism": "none (paradoxical MAPK reactivation is the known RAF-inhibitor escape; not addressed with obtainable agents)",
+     "closing_mechanism": "none (paradoxical MAPK reactivation unaddressed; sorafenib is a VEGFR/PDGFR-led multi-kinase agent, not a corroborated canine BRAF-pathway closure)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1370,11 +1448,13 @@
      "axis": "apoptosis",
      "status": "PARTIAL",
      "mechanism": "Apoptosis dysregulation blunts cytotoxic-induced death.",
-     "closing_mechanism": "cytotoxic (vinblastine) induces some apoptosis; transient and incomplete",
+     "closing_mechanism": "measured cytoreduction (ORR 62.8%) under the sorafenib+piroxicam combination",
      "evidence_grade": "MEASURED",
-     "evidence_source": "consensus:ACVIM-urothelial",
+     "evidence_source": "PMID:42680778",
+     "evidence_meets_bar": true,
      "sites_open": [
-      "chemoresistant-clones"
+      "residual-non-responders",
+      "progression-after-PFS-175d"
      ]
     },
     {
@@ -1383,24 +1463,23 @@
      "axis": "phenotypic",
      "status": "OPEN",
      "mechanism": "A non-dividing sub-population survives division-gated cytotoxics.",
-     "closing_mechanism": "none (division-gated agents do not kill the non-dividing persister pool)",
+     "closing_mechanism": "none (no agent in the combination kills the non-dividing persister pool)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L6",
      "name": "Local trigonal invasion / obstructive sanctuary",
      "axis": "sanctuary",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Trigonal/urethral invasion and obstruction create a locally protected, poorly-perfused compartment.",
-     "closing_mechanism": "two independent local modalities measurably reduce the locally protected trigonal/obstructive compartment above the medical standard -- hypofractionated radiotherapy (25 Gy/5 fx) and transarterial chemoembolization; both non-durable, urethral involvement does worse, and distant metastasis is not addressed",
-     "evidence_grade": "MEASURED",
-     "evidence_source": "PMID:42216724+PMID:42216429",
-     "sites_open": [
-      "urethral-involvement",
-      "distant-metastasis"
-     ]
+     "closing_mechanism": "none (trigonal invasion/obstruction remains a locally protected compartment)",
+     "evidence_grade": null,
+     "evidence_source": null,
+     "evidence_meets_bar": null,
+     "sites_open": []
     },
     {
      "tag": "L7",
@@ -1408,9 +1487,10 @@
      "axis": "heterogeneity",
      "status": "OPEN",
      "mechanism": "Subclonal escape; note BRAF V595E itself is highly clonal (rare heterogeneity).",
-     "closing_mechanism": "none (subclonal escape unaddressed; the clonal BRAF driver itself is unclosed)",
+     "closing_mechanism": "none (subclonal/driver escape unaddressed; the BRAF driver itself stays unclosed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1419,10 +1499,12 @@
      "axis": "microenvironment",
      "status": "PARTIAL",
      "mechanism": "COX-2-driven prostaglandin signalling supports proliferation, angiogenesis and immune suppression in the tumour microenvironment.",
-     "closing_mechanism": "piroxicam targets the overexpressed COX-2/prostaglandin axis",
+     "closing_mechanism": "piroxicam targets COX-2 AND sorafenib targets the VEGFR/PDGFR angiogenic axis (treatment-induced hypertension tracked response -- the dominant measured benefit)",
      "evidence_grade": "MEASURED",
-     "evidence_source": "consensus:ACVIM-urothelial",
+     "evidence_source": "PMID:42680778",
+     "evidence_meets_bar": true,
      "sites_open": [
+      "VEGFR-independent-angiogenesis",
       "COX-independent-signalling"
      ]
     },
@@ -1430,12 +1512,16 @@
      "tag": "L9",
      "name": "Immune evasion",
      "axis": "immune",
-     "status": "OPEN",
+     "status": "PARTIAL",
      "mechanism": "No tumour-directed immune effector is engaged beyond COX-2-mediated effects.",
-     "closing_mechanism": "none (no tumour-directed immune effector engaged)",
-     "evidence_grade": null,
-     "evidence_source": null,
-     "sites_open": []
+     "closing_mechanism": "sorafenib+piroxicam is associated with immune-microenvironment modulation (tumour CX3CL1); association only, no tumour-directed effector engaged to bar",
+     "evidence_grade": "MEASURED",
+     "evidence_source": "PMID:42680778",
+     "evidence_meets_bar": true,
+     "sites_open": [
+      "no-engaged-cytotoxic-effector",
+      "CX3CL1-low-tumours"
+     ]
     },
     {
      "tag": "L10",
@@ -1446,19 +1532,22 @@
      "closing_mechanism": "none (no metabolic dependency targeted)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
     "L4": [
-     "chemoresistant-clones"
-    ],
-    "L6": [
-     "urethral-involvement",
-     "distant-metastasis"
+     "residual-non-responders",
+     "progression-after-PFS-175d"
     ],
     "L8": [
+     "VEGFR-independent-angiogenesis",
      "COX-independent-signalling"
+    ],
+    "L9": [
+     "no-engaged-cytotoxic-effector",
+     "CX3CL1-low-tumours"
     ]
    },
    "taxonomy_complete": true,
@@ -1468,7 +1557,25 @@
     "detail": "UC vinblastine + piroxicam (progression-free interval 199 d) grows net 1.39x slower than UC vinblastine alone (progression-free interval 143 d); the finite treated value means the net growth rate is still POSITIVE, so this slows but does not close the disease.",
     "grade": "DERIVED"
    },
-   "priced": null
+   "priced": null,
+   "model_margin": {
+    "disease": "urothelial",
+    "baseline_mst_days": 143.0,
+    "treated_mst_days": 199.0,
+    "bar_per_day": 0.06440797462920408,
+    "kill_per_day": 0.01812485718208758,
+    "margin_per_day": -0.04628311744711651,
+    "fold_kill_required": 3.5535714285714284,
+    "sweep_verdict": "closes at no point in the plausible range; no measurement needed",
+    "sweep_is_unanimous": true,
+    "decades_swept": 0.47712125471966244,
+    "censored_refusal": false,
+    "verdict": "ROBUSTLY_OPEN by model: margin -0.0463/day at the midpoint and negative at every swept value (0/2002 clear the bar). Needs 3.55x the achieved kill to close.",
+    "claim_statement": "Model-derived margin for the whole program: the measured untreated/treated median survivals (143 d vs 199 d) imply a kill rate below the regrowth bar at EVERY value of the swept lethal-expansion parameter (2-6 logs, 2002 samples, 0 clearing the bar). Closing the conjunction requires 3.55x the achieved kill rate, a figure in which the swept parameter cancels. This is a demonstrated negative margin, not an absence of evidence.",
+    "claim_grade": "DERIVED",
+    "claim_source": "derivation:survival-inversion+PMID:27376143+PMID:27376143",
+    "claim_assumption": "assumes exponential net growth and a fixed lethal burden threshold; Gompertzian slowing would make closure easier, so this is conservative"
+   }
   },
   {
    "key": "agasaca",
@@ -1502,6 +1609,7 @@
      "closing_mechanism": "neutralised by construction under surgical excision + dose-escalated radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-agasaca-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1516,6 +1624,7 @@
      "closing_mechanism": "toceranib phosphate (multi-RTK inhibition) gives MEASURED clinical benefit in AGASACA, with PDGFRb target expression and case-level durable paraneoplastic control",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:22236194+PMID:41472102+PMID:40234196",
+     "evidence_meets_bar": true,
      "sites_open": [
       "no-durable-response-established",
       "metastatic-disease"
@@ -1530,6 +1639,7 @@
      "closing_mechanism": "neutralised by construction under surgical excision + dose-escalated radiotherapy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-agasaca-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1544,6 +1654,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1555,6 +1666,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1566,6 +1678,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1577,6 +1690,7 @@
      "closing_mechanism": "neutralised by construction under surgical excision + dose-escalated radiotherapy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-agasaca-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1591,6 +1705,7 @@
      "closing_mechanism": "surgery + dose-escalated radiotherapy (10 x 4.0 Gy) long-term locoregional control",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:42754359+PMID:40110661",
+     "evidence_meets_bar": true,
      "sites_open": [
       "sublumbar-nodal-metastasis-(SBRT-controls-but-non-durable)",
       "distant-metastasis"
@@ -1605,6 +1720,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1616,6 +1732,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -1644,7 +1761,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "cns_tumour",
@@ -1656,8 +1774,8 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 0,
-   "n_partial": 4,
+   "n_closed": 1,
+   "n_partial": 3,
    "n_open": 6,
    "primary_program": "surgical resection +/- radiotherapy (meningioma); radiotherapy (glioma)",
    "programs": [
@@ -1665,7 +1783,7 @@
      "program": "surgical resection +/- radiotherapy (meningioma); radiotherapy (glioma)",
      "verdict": "OPEN",
      "n_routes": 10,
-     "n_closed": 0
+     "n_closed": 1
     }
    ],
    "routes": [
@@ -1673,15 +1791,13 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Efflux of any cytotoxic arm below the lethal intratumoural exposure.",
-     "closing_mechanism": "neutralised by construction under surgical resection / radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
+     "closing_mechanism": "not engaged: this program administers no P-glycoprotein substrate, so efflux has no drug exposure to lower and cannot mediate escape from it",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:construction/orthogonal-to-cns_tumour-local-modality",
-     "sites_open": [
-      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-      "the-local-modality-is-not-itself-durable-systemically"
-     ]
+     "evidence_source": "derivation:no-p-gp-substrate-in-program",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
@@ -1692,6 +1808,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1703,6 +1820,7 @@
      "closing_mechanism": "neutralised by construction under surgical resection / radiotherapy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-cns_tumour-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1717,6 +1835,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1728,6 +1847,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1739,6 +1859,7 @@
      "closing_mechanism": "none (the CNS behind the blood-brain barrier is itself an unaddressed sanctuary)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1750,6 +1871,7 @@
      "closing_mechanism": "neutralised by construction under surgical resection / radiotherapy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-cns_tumour-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -1764,6 +1886,7 @@
      "closing_mechanism": "surgery +/- radiotherapy durably controls meningioma; RT measurably shrinks glioma",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:42304866+PMID:42379561+PMID:43088234+PMID:42043980",
+     "evidence_meets_bar": true,
      "sites_open": [
       "glioma-progressive-disease-by-6-9-months",
       "post-treatment-recurrence"
@@ -1778,6 +1901,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -1789,14 +1913,11 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
-    "L1": [
-     "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-     "the-local-modality-is-not-itself-durable-systemically"
-    ],
     "L3": [
      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
      "the-local-modality-is-not-itself-durable-systemically"
@@ -1813,7 +1934,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "ctvt",
@@ -1847,6 +1969,7 @@
      "closing_mechanism": "vincristine clears typical CTVT; rare P-gp-mediated resistance (doxorubicin salvage); resistant tumours upregulate XPO1/GNG4/KCNJ3 (PMID:42001618)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19109042",
+     "evidence_meets_bar": true,
      "sites_open": [
       "rare-P-gp-vincristine-resistant-cases",
       "XPO1/GNG4/KCNJ3-high-resistant-transcriptome"
@@ -1861,6 +1984,7 @@
      "closing_mechanism": "vincristine mitotic arrest clears highly-proliferative CTVT (complete remission)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19109042",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -1872,6 +1996,7 @@
      "closing_mechanism": "no effective bypass in sensitive disease (complete remission achieved)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19109042",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -1883,6 +2008,7 @@
      "closing_mechanism": "vincristine-induced death is not resisted in typical CTVT (complete remission)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19109042",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -1894,6 +2020,7 @@
      "closing_mechanism": "remission is typically durable/curative (no persister relapse in the usual case)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19109042",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -1905,6 +2032,7 @@
      "closing_mechanism": "primary (incl. extragenital/ocular) clears; metastasis is rare but real",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:25888603",
+     "evidence_meets_bar": true,
      "sites_open": [
       "rare-metastatic-and-immunocompromised-hosts"
      ]
@@ -1918,6 +2046,7 @@
      "closing_mechanism": "clonal, genetically stable allograft; uniform vincristine response",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:19109042",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -1929,6 +2058,7 @@
      "closing_mechanism": "host immunity drives regression rather than sheltering the tumour",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:CTVT-biology",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -1940,6 +2070,7 @@
      "closing_mechanism": "vincristine clears disease and immunity regresses it; MHC-low evasion persists in immunosuppressed hosts",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:CTVT-biology",
+     "evidence_meets_bar": true,
      "sites_open": [
       "immunosuppressed-host-progression"
      ]
@@ -1953,6 +2084,7 @@
      "closing_mechanism": "no metabolic escape is a documented CTVT failure mode (cure achieved regardless)",
      "evidence_grade": "DERIVED",
      "evidence_source": "PMID:19109042",
+     "evidence_meets_bar": true,
      "sites_open": []
     }
    ],
@@ -1971,7 +2103,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "gastric_intestinal_carcinoma",
@@ -2005,6 +2138,7 @@
      "closing_mechanism": "neutralised by construction under surgical resection: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-gastric_intestinal_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2019,6 +2153,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2030,6 +2165,7 @@
      "closing_mechanism": "neutralised by construction under surgical resection: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-gastric_intestinal_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2044,6 +2180,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2055,6 +2192,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2066,6 +2204,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2077,6 +2216,7 @@
      "closing_mechanism": "neutralised by construction under surgical resection: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-gastric_intestinal_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2091,6 +2231,7 @@
      "closing_mechanism": "surgical resection local control (intestinal more favourable than gastric)",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:ACVIM-GI-carcinoma",
+     "evidence_meets_bar": true,
      "sites_open": [
       "gastric-location",
       "carcinomatosis/metastasis"
@@ -2105,6 +2246,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2116,6 +2258,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -2140,7 +2283,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "hepatocellular_carcinoma",
@@ -2152,16 +2296,16 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 1,
-   "n_partial": 4,
-   "n_open": 5,
+   "n_closed": 3,
+   "n_partial": 3,
+   "n_open": 4,
    "primary_program": "curative-intent liver lobectomy",
    "programs": [
     {
      "program": "curative-intent liver lobectomy",
      "verdict": "OPEN",
      "n_routes": 10,
-     "n_closed": 1
+     "n_closed": 3
     }
    ],
    "routes": [
@@ -2169,15 +2313,13 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Efflux of any cytotoxic arm below the lethal intratumoural exposure.",
-     "closing_mechanism": "neutralised by construction under curative-intent liver lobectomy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
+     "closing_mechanism": "not engaged: this program administers no P-glycoprotein substrate, so efflux has no drug exposure to lower and cannot mediate escape from it",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:construction/orthogonal-to-hepatocellular_carcinoma-local-modality",
-     "sites_open": [
-      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-      "the-local-modality-is-not-itself-durable-systemically"
-     ]
+     "evidence_source": "derivation:no-p-gp-substrate-in-program",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
@@ -2185,9 +2327,10 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
+     "closing_mechanism": "none meets the bar. Molecular-targeted options for unresectable canine HCC are case-level and in-vitro: a genomics-guided multimodal case gave the PARP inhibitor olaparib with cytoreductive surgery and canine IL-15, reaching 10-month clinical/radiographic stability with a serum-AFP drop, but the tumour recurred when cIL-15 was stopped and olaparib reduced, and the dog died at 20 months (n=1, PMID 42904074); toceranib is only in-vitro-active on canine HCC lines (PMID 38840628). A named, DDR-/genomics-guided candidate combination, not a canine-corroborated closure",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2199,6 +2342,7 @@
      "closing_mechanism": "neutralised by construction under curative-intent liver lobectomy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-hepatocellular_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2208,11 +2352,12 @@
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "OPEN",
+     "status": "CLOSED",
      "mechanism": "The tumour resists drug-induced apoptosis.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
+     "closing_mechanism": "not engaged: this program administers no apoptosis-inducing agent and no radiotherapy, and surgical excision does not depend on apoptotic competence",
+     "evidence_grade": "DERIVED",
+     "evidence_source": "derivation:no-apoptosis-inducing-agent-in-program",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -2224,6 +2369,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2235,6 +2381,7 @@
      "closing_mechanism": "resection with a low measured metastatic rate",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:15521445",
+     "evidence_meets_bar": true,
      "sites_open": [
       "the-~5%-metastatic-cases",
       "nodular/diffuse-(non-massive)-forms"
@@ -2249,6 +2396,7 @@
      "closing_mechanism": "neutralised by construction under curative-intent liver lobectomy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-hepatocellular_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2263,6 +2411,7 @@
      "closing_mechanism": "curative-intent liver lobectomy (no local recurrence after resection)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:15521445",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -2271,9 +2420,10 @@
      "axis": "immune",
      "status": "OPEN",
      "mechanism": "The tumour evades host immune clearance.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
+     "closing_mechanism": "none meets the bar. Canine IL-15 immunotherapy was used as the micrometastasis-control arm of the olaparib multimodal HCC case and its withdrawal coincided with AFP rebound and recurrence (n=1, PMID 42904074) -- a named immune effector direction, single-case and not durable, so L9 stays OPEN",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2285,14 +2435,11 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
-    "L1": [
-     "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-     "the-local-modality-is-not-itself-durable-systemically"
-    ],
     "L3": [
      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
      "the-local-modality-is-not-itself-durable-systemically"
@@ -2313,7 +2460,25 @@
     "detail": "HCC lobectomy (median survival 1460 d) grows net 5.41x slower than HCC non-surgical (median survival 270 d); the finite treated value means the net growth rate is still POSITIVE, so this slows but does not close the disease.",
     "grade": "DERIVED"
    },
-   "priced": null
+   "priced": null,
+   "model_margin": {
+    "disease": "hepatocellular_carcinoma",
+    "baseline_mst_days": 270.0,
+    "treated_mst_days": 1460.0,
+    "bar_per_day": 0.034112371748059936,
+    "kill_per_day": 0.027803919438487215,
+    "margin_per_day": -0.006308452309572721,
+    "fold_kill_required": 1.226890756302521,
+    "sweep_verdict": "closes at no point in the plausible range; no measurement needed",
+    "sweep_is_unanimous": true,
+    "decades_swept": 0.47712125471966244,
+    "censored_refusal": true,
+    "verdict": "REFUSED: the treated arm's median is censored with a long tail, so it is a LOWER BOUND on survival and cannot establish a finite net growth rate. The finite-survival argument does not apply; this is the one disease whose local modality is independently graded CLOSED.",
+    "claim_statement": "Model-derived margin for the whole program: the measured untreated/treated median survivals (270 d vs 1460 d) imply a kill rate below the regrowth bar at EVERY value of the swept lethal-expansion parameter (2-6 logs, 2002 samples, 0 clearing the bar). Closing the conjunction requires 1.23x the achieved kill rate, a figure in which the swept parameter cancels. This is a demonstrated negative margin, not an absence of evidence.",
+    "claim_grade": "DERIVED",
+    "claim_source": "derivation:survival-inversion+PMID:15521445+PMID:15521445",
+    "claim_assumption": "assumes exponential net growth and a fixed lethal burden threshold; Gompertzian slowing would make closure easier, so this is conservative"
+   }
   },
   {
    "key": "histiocytic_sarcoma",
@@ -2326,8 +2491,8 @@
    "decidable": true,
    "n_routes": 10,
    "n_closed": 0,
-   "n_partial": 1,
-   "n_open": 9,
+   "n_partial": 0,
+   "n_open": 10,
    "primary_program": "lomustine (CCNU)-based chemotherapy (best obtainable program)",
    "programs": [
     {
@@ -2347,6 +2512,7 @@
      "closing_mechanism": "none (ABCB1/ABCG2 over-expression lowers exposure; MDR not addressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2355,9 +2521,10 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "Activating MAPK/PI3K lesions with no obtainable, canine-corroborated targeted agent.",
-     "closing_mechanism": "none: the on-target MEK inhibitor trametinib has only a phase-I canine dose/safety result (PMID 38889903) with no efficacy endpoint and no day-7 target engagement -- a named candidate, not a canine-corroborated closure of the MAPK/PI3K driver",
+     "closing_mechanism": "none: two on-target candidates for the MAPK/PI3K driver, neither a canine-corroborated closure. (1) MEK arm -- trametinib has only a phase-I canine dose/safety result (PMID 38889903) with no efficacy endpoint and no day-7 target engagement. (2) PI3K arm (a DIFFERENT COMBINATION, drawing-board) -- a 2026 high-throughput screen of 1824 compounds across 10 canine HS lines found the PI3Kgamma inhibitor duvelisib selective for the Akt-addicted 'Group A' molecular subgroup (median IC50 287 nM, Akt dephosphorylation, cell-cycle arrest) with minimal normal-cell toxicity (PMID 42129963). This is in-vitro cell-line data only (no in-vivo canine efficacy or durability), so the driver route stays OPEN; see canine_onc.escape.driver_addiction for the addiction-depth model the subgroup split illustrates",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2366,20 +2533,22 @@
      "axis": "bypass",
      "status": "OPEN",
      "mechanism": "MEK/PI3K-inhibitor resistance via pathway reactivation (the reference branch's A-series gaps).",
-     "closing_mechanism": "none (pathway reactivation / parallel bypass not closed with obtainable agents)",
+     "closing_mechanism": "none (pathway reactivation / parallel bypass not closed with obtainable agents; the duvelisib screen showed the Group-B subgroup has NO effective compound at all, PMID 42129963 -- an in-vitro signal that a bypass/insensitive compartment exists)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Chemoresistant clones survive lomustine-induced apoptosis.",
-     "closing_mechanism": "lomustine (ORR 46%) and second-line vinorelbine (ORR 38.9%) clear the chemo-sensitive compartment; survival remains ~106 d first-line, ~75 d post-vinorelbine",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- lomustine (ORR 46%) and second-line vinorelbine (ORR 38.9%) clear the chemo-sensitive compartment; survival remains ~106 d first-line, ~75 d post-vinorelbine",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:17338159+PMID:40260858",
+     "evidence_meets_bar": false,
      "sites_open": [
       "chemoresistant-and-metastatic-clones"
      ]
@@ -2393,6 +2562,7 @@
      "closing_mechanism": "none (dormant/persister cells survive division-gated agents)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2404,6 +2574,7 @@
      "closing_mechanism": "none (CNS/disseminated sites not reached at systemic exposure; reference branch found a negative margin at both brain sites)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2415,6 +2586,7 @@
      "closing_mechanism": "none (resistant subclones unaddressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2426,6 +2598,7 @@
      "closing_mechanism": "none (lineage microenvironment not addressed)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2437,6 +2610,7 @@
      "closing_mechanism": "none (no tumour-directed immune effector engaged)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2448,6 +2622,7 @@
      "closing_mechanism": "none (no metabolic dependency targeted)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -2463,7 +2638,25 @@
     "detail": "HS lomustine (median survival 106 d) grows net 3.53x slower than HS untreated (conservative) (median survival 30 d); the finite treated value means the net growth rate is still POSITIVE, so this slows but does not close the disease.",
     "grade": "DERIVED"
    },
-   "priced": null
+   "priced": null,
+   "model_margin": {
+    "disease": "histiocytic_sarcoma",
+    "baseline_mst_days": 30.0,
+    "treated_mst_days": 106.0,
+    "bar_per_day": 0.30701134573253946,
+    "kill_per_day": 0.22012134222333019,
+    "margin_per_day": -0.08689000350920928,
+    "fold_kill_required": 1.394736842105263,
+    "sweep_verdict": "closes at no point in the plausible range; no measurement needed",
+    "sweep_is_unanimous": true,
+    "decades_swept": 0.47712125471966244,
+    "censored_refusal": false,
+    "verdict": "ROBUSTLY_OPEN by model: margin -0.0869/day at the midpoint and negative at every swept value (0/2002 clear the bar). Needs 1.39x the achieved kill to close.",
+    "claim_statement": "Model-derived margin for the whole program: the measured untreated/treated median survivals (30 d vs 106 d) imply a kill rate below the regrowth bar at EVERY value of the swept lethal-expansion parameter (2-6 logs, 2002 samples, 0 clearing the bar). Closing the conjunction requires 1.39x the achieved kill rate, a figure in which the swept parameter cancels. This is a demonstrated negative margin, not an absence of evidence.",
+    "claim_grade": "DERIVED",
+    "claim_source": "derivation:survival-inversion+PMID:17338159+consensus:HS-untreated",
+    "claim_assumption": "assumes exponential net growth and a fixed lethal burden threshold; Gompertzian slowing would make closure easier, so this is conservative"
+   }
   },
   {
    "key": "insulinoma",
@@ -2497,6 +2690,7 @@
      "closing_mechanism": "neutralised by construction under partial pancreatectomy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-insulinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2511,6 +2705,7 @@
      "closing_mechanism": "toceranib phosphate (multi-RTK inhibition) measurably controls insulinoma",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:35079406+PMID:33944682",
+     "evidence_meets_bar": true,
      "sites_open": [
       "relapsed/progressive-disease",
       "no-prospective-RCT-confirmation"
@@ -2525,6 +2720,7 @@
      "closing_mechanism": "neutralised by construction under partial pancreatectomy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-insulinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2539,6 +2735,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2550,6 +2747,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2561,6 +2759,7 @@
      "closing_mechanism": "toceranib delays progression of metastatic insulinoma (does not clear it)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:35079406",
+     "evidence_meets_bar": true,
      "sites_open": [
       "eventual-metastatic-progression",
       "hepatic/nodal-bulk-disease"
@@ -2575,6 +2774,7 @@
      "closing_mechanism": "neutralised by construction under partial pancreatectomy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-insulinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2589,6 +2789,7 @@
      "closing_mechanism": "partial pancreatectomy removes the primary, prolonging the euglycaemic interval",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:ACVIM-insulinoma",
+     "evidence_meets_bar": true,
      "sites_open": [
       "nodal/hepatic-metastasis-at-diagnosis",
       "post-surgical-recurrent-hypoglycaemia"
@@ -2603,6 +2804,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2614,6 +2816,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -2646,7 +2849,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "leukemia",
@@ -2680,6 +2884,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2691,6 +2896,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2702,6 +2908,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2713,6 +2920,7 @@
      "closing_mechanism": "chlorambucil control of indolent B-cell CLL (measured, heterogeneous course)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:33998726",
+     "evidence_meets_bar": true,
      "sites_open": [
       "aggressive-BCLL-(Boxer/high-Ki67/high-count)",
       "acute-lymphoid/myeloid-leukaemia",
@@ -2728,6 +2936,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2739,6 +2948,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2750,6 +2960,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2761,6 +2972,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2769,9 +2981,10 @@
      "axis": "immune",
      "status": "OPEN",
      "mechanism": "The tumour evades host immune clearance.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
+     "closing_mechanism": "none meets the bar. The rational cellular effector -- anti-CD20 CAR-T -- has a first-in-canine result that is explicitly a negative: canine 4-1BB-CD3zeta CAR-T induced CD20-negative lymphoma/leukaemia outgrowth and did NOT persist or deplete B cells; a human-4-1BB-CD3zeta design was superior via an FcER-gamma-I/Syk-NF-kB innate-like axis in a canine B-cell leukaemia xenograft (PMID 41376156). Mechanistic/xenograft progress on the known persistence gap, not a durable canine response, so L9 stays OPEN",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2783,6 +2996,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -2796,7 +3010,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "multiple_myeloma",
@@ -2830,6 +3045,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2841,6 +3057,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2852,6 +3069,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2863,6 +3081,7 @@
      "closing_mechanism": "alkylator-induced apoptosis (melphalan/cyclophosphamide + prednisolone)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:3721983",
+     "evidence_meets_bar": true,
      "sites_open": [
       "relapsed/refractory-disease",
       "hypercalcaemic/high-burden-cases"
@@ -2877,6 +3096,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2888,6 +3108,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2899,6 +3120,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2910,6 +3132,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2921,6 +3144,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -2932,6 +3156,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -2948,7 +3173,25 @@
     "detail": "myeloma melphalan/prednisolone (median survival 540 d) grows net 9.00x slower than myeloma untreated (conservative) (median survival 60 d); the finite treated value means the net growth rate is still POSITIVE, so this slows but does not close the disease.",
     "grade": "DERIVED"
    },
-   "priced": null
+   "priced": null,
+   "model_margin": {
+    "disease": "multiple_myeloma",
+    "baseline_mst_days": 60.0,
+    "treated_mst_days": 540.0,
+    "bar_per_day": 0.15350567286626973,
+    "kill_per_day": 0.13644948699223977,
+    "margin_per_day": -0.01705618587402996,
+    "fold_kill_required": 1.125,
+    "sweep_verdict": "closes at no point in the plausible range; no measurement needed",
+    "sweep_is_unanimous": true,
+    "decades_swept": 0.47712125471966244,
+    "censored_refusal": false,
+    "verdict": "ROBUSTLY_OPEN by model: margin -0.0171/day at the midpoint and negative at every swept value (0/2002 clear the bar). Needs 1.12x the achieved kill to close.",
+    "claim_statement": "Model-derived margin for the whole program: the measured untreated/treated median survivals (60 d vs 540 d) imply a kill rate below the regrowth bar at EVERY value of the swept lethal-expansion parameter (2-6 logs, 2002 samples, 0 clearing the bar). Closing the conjunction requires 1.12x the achieved kill rate, a figure in which the swept parameter cancels. This is a demonstrated negative margin, not an absence of evidence.",
+    "claim_grade": "DERIVED",
+    "claim_source": "derivation:survival-inversion+PMID:3721983+consensus:myeloma-untreated",
+    "claim_assumption": "assumes exponential net growth and a fixed lethal burden threshold; Gompertzian slowing would make closure easier, so this is conservative"
+   }
   },
   {
    "key": "nasal_carcinoma",
@@ -2982,6 +3225,7 @@
      "closing_mechanism": "neutralised by construction under definitive-intent radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-nasal_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -2996,6 +3240,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3007,6 +3252,7 @@
      "closing_mechanism": "neutralised by construction under definitive-intent radiotherapy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-nasal_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3021,6 +3267,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3032,6 +3279,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3043,6 +3291,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3054,6 +3303,7 @@
      "closing_mechanism": "neutralised by construction under definitive-intent radiotherapy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-nasal_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3068,6 +3318,7 @@
      "closing_mechanism": "radiotherapy local control (COX-2 inhibition adds quality of life, not survival)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:25703137",
+     "evidence_meets_bar": true,
      "sites_open": [
       "high-post-radiotherapy-local-recurrence",
       "nodal-involvement",
@@ -3083,6 +3334,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3094,6 +3346,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -3123,7 +3376,25 @@
     "detail": "nasal RT + firocoxib (median survival 335 d) grows net 1.37x slower than nasal RT + placebo (median survival 244 d); the finite treated value means the net growth rate is still POSITIVE, so this slows but does not close the disease.",
     "grade": "DERIVED"
    },
-   "priced": null
+   "priced": null,
+   "model_margin": {
+    "disease": "nasal_carcinoma",
+    "baseline_mst_days": 244.0,
+    "treated_mst_days": 335.0,
+    "bar_per_day": 0.03774729660645977,
+    "kill_per_day": 0.010253743257277133,
+    "margin_per_day": -0.027493553349182638,
+    "fold_kill_required": 3.681318681318681,
+    "sweep_verdict": "closes at no point in the plausible range; no measurement needed",
+    "sweep_is_unanimous": true,
+    "decades_swept": 0.47712125471966244,
+    "censored_refusal": false,
+    "verdict": "ROBUSTLY_OPEN by model: margin -0.0275/day at the midpoint and negative at every swept value (0/2002 clear the bar). Needs 3.68x the achieved kill to close.",
+    "claim_statement": "Model-derived margin for the whole program: the measured untreated/treated median survivals (244 d vs 335 d) imply a kill rate below the regrowth bar at EVERY value of the swept lethal-expansion parameter (2-6 logs, 2002 samples, 0 clearing the bar). Closing the conjunction requires 3.68x the achieved kill rate, a figure in which the swept parameter cancels. This is a demonstrated negative margin, not an absence of evidence.",
+    "claim_grade": "DERIVED",
+    "claim_source": "derivation:survival-inversion+PMID:25703137+PMID:25703137",
+    "claim_assumption": "assumes exponential net growth and a fixed lethal burden threshold; Gompertzian slowing would make closure easier, so this is conservative"
+   }
   },
   {
    "key": "oral_scc",
@@ -3157,6 +3428,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision +/- radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-oral_scc-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3171,6 +3443,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3182,6 +3455,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision +/- radiotherapy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-oral_scc-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3196,6 +3470,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3207,6 +3482,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3218,6 +3494,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3229,6 +3506,7 @@
      "closing_mechanism": "neutralised by construction under wide surgical excision +/- radiotherapy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-oral_scc-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3243,6 +3521,7 @@
      "closing_mechanism": "wide excision / radiotherapy / electrochemotherapy local control (rostral/lingual)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:42785358",
+     "evidence_meets_bar": true,
      "sites_open": [
       "tonsillar/caudal-location",
       "nodal/pulmonary-metastasis"
@@ -3257,6 +3536,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3268,6 +3548,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -3292,7 +3573,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "pheochromocytoma",
@@ -3304,8 +3586,8 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 0,
-   "n_partial": 5,
+   "n_closed": 2,
+   "n_partial": 3,
    "n_open": 5,
    "primary_program": "adrenalectomy + peri-operative phenoxybenzamine",
    "programs": [
@@ -3313,7 +3595,7 @@
      "program": "adrenalectomy + peri-operative phenoxybenzamine",
      "verdict": "OPEN",
      "n_routes": 10,
-     "n_closed": 0
+     "n_closed": 2
     }
    ],
    "routes": [
@@ -3321,25 +3603,24 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Efflux of any cytotoxic arm below the lethal intratumoural exposure.",
-     "closing_mechanism": "neutralised by construction under adrenalectomy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
+     "closing_mechanism": "not engaged: this program administers no P-glycoprotein substrate, so efflux has no drug exposure to lower and cannot mediate escape from it",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:construction/orthogonal-to-pheochromocytoma-local-modality",
-     "sites_open": [
-      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-      "the-local-modality-is-not-itself-durable-systemically"
-     ]
+     "evidence_source": "derivation:no-p-gp-substrate-in-program",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
      "name": "Driver-target escape",
      "axis": "target",
-     "status": "PARTIAL",
+     "status": "OPEN",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "receptor-tyrosine-kinase inhibition (toceranib) gives clinical benefit in 80% of dogs with inoperable/macroscopic pheochromocytoma, but control is short (median progression-free survival ~112 d)",
+     "closing_mechanism": "none meeting the bar (measured engagement, no site where it is met) -- receptor-tyrosine-kinase inhibition (toceranib) gives clinical benefit in 80% of dogs with inoperable/macroscopic pheochromocytoma, but control is short (median progression-free survival ~112 d)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:39973216",
+     "evidence_meets_bar": false,
      "sites_open": [
       "durable-control-not-shown",
       "distant-metastasis"
@@ -3354,6 +3635,7 @@
      "closing_mechanism": "neutralised by construction under adrenalectomy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-pheochromocytoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3363,11 +3645,12 @@
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "OPEN",
+     "status": "CLOSED",
      "mechanism": "The tumour resists drug-induced apoptosis.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
+     "closing_mechanism": "not engaged: this program administers no apoptosis-inducing agent and no radiotherapy, and surgical excision does not depend on apoptotic competence",
+     "evidence_grade": "DERIVED",
+     "evidence_source": "derivation:no-apoptosis-inducing-agent-in-program",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -3379,6 +3662,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3390,6 +3674,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3401,6 +3686,7 @@
      "closing_mechanism": "neutralised by construction under adrenalectomy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-pheochromocytoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3415,6 +3701,7 @@
      "closing_mechanism": "adrenalectomy gives measured multi-year survival for non-invasive pheochromocytoma",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:35141905+PMID:37652746",
+     "evidence_meets_bar": true,
      "sites_open": [
       "vena-caval-invasion",
       "metastasis",
@@ -3430,6 +3717,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3441,14 +3729,11 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
-    "L1": [
-     "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-     "the-local-modality-is-not-itself-durable-systemically"
-    ],
     "L2": [
      "durable-control-not-shown",
      "distant-metastasis"
@@ -3470,7 +3755,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "pulmonary_carcinoma",
@@ -3482,16 +3768,16 @@
    "verdict": "OPEN",
    "decidable": true,
    "n_routes": 10,
-   "n_closed": 0,
-   "n_partial": 4,
-   "n_open": 6,
+   "n_closed": 2,
+   "n_partial": 3,
+   "n_open": 5,
    "primary_program": "lung lobectomy (solitary primary)",
    "programs": [
     {
      "program": "lung lobectomy (solitary primary)",
      "verdict": "OPEN",
      "n_routes": 10,
-     "n_closed": 0
+     "n_closed": 2
     }
    ],
    "routes": [
@@ -3499,15 +3785,13 @@
      "tag": "L1",
      "name": "P-glycoprotein / ABCB1 drug efflux",
      "axis": "pharmacokinetic",
-     "status": "PARTIAL",
+     "status": "CLOSED",
      "mechanism": "Efflux of any cytotoxic arm below the lethal intratumoural exposure.",
-     "closing_mechanism": "neutralised by construction under lung lobectomy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
+     "closing_mechanism": "not engaged: this program administers no P-glycoprotein substrate, so efflux has no drug exposure to lower and cannot mediate escape from it",
      "evidence_grade": "DERIVED",
-     "evidence_source": "consensus:construction/orthogonal-to-pulmonary_carcinoma-local-modality",
-     "sites_open": [
-      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-      "the-local-modality-is-not-itself-durable-systemically"
-     ]
+     "evidence_source": "derivation:no-p-gp-substrate-in-program",
+     "evidence_meets_bar": true,
+     "sites_open": []
     },
     {
      "tag": "L2",
@@ -3515,9 +3799,10 @@
      "axis": "target",
      "status": "OPEN",
      "mechanism": "Loss/bypass of the targeted driver, or absence of an actionable canine target.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
+     "closing_mechanism": "none meets the bar, but candidate targetable drivers are now NAMED: RNA-seq of 36 canine pulmonary adenocarcinomas found recurrent SDC4::NRG1 fusions (mutually exclusive with HER2 alterations and converging on HER2 signalling) and PTEN-axis disruptions (PMID 41914575), implicating HER2/tyrosine-kinase inhibition as a rational targeted approach. This is genomic target identification only -- no canine in-vivo efficacy or durability -- so L2 stays OPEN",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3529,6 +3814,7 @@
      "closing_mechanism": "neutralised by construction under lung lobectomy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-pulmonary_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3538,11 +3824,12 @@
      "tag": "L4",
      "name": "Apoptosis resistance",
      "axis": "apoptosis",
-     "status": "OPEN",
+     "status": "CLOSED",
      "mechanism": "The tumour resists drug-induced apoptosis.",
-     "closing_mechanism": "none (no closing mechanism meets the bar)",
-     "evidence_grade": null,
-     "evidence_source": null,
+     "closing_mechanism": "not engaged: this program administers no apoptosis-inducing agent and no radiotherapy, and surgical excision does not depend on apoptotic competence",
+     "evidence_grade": "DERIVED",
+     "evidence_source": "derivation:no-apoptosis-inducing-agent-in-program",
+     "evidence_meets_bar": true,
      "sites_open": []
     },
     {
@@ -3554,6 +3841,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3565,6 +3853,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3576,6 +3865,7 @@
      "closing_mechanism": "neutralised by construction under lung lobectomy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-pulmonary_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3590,6 +3880,7 @@
      "closing_mechanism": "lobectomy of a solitary primary (measured longest survival)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:41960352",
+     "evidence_meets_bar": true,
      "sites_open": [
       "nodal-involvement",
       "multifocal/metastatic-disease"
@@ -3604,6 +3895,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3615,14 +3907,11 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
    "partial_sites": {
-    "L1": [
-     "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
-     "the-local-modality-is-not-itself-durable-systemically"
-    ],
     "L3": [
      "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
      "the-local-modality-is-not-itself-durable-systemically"
@@ -3639,7 +3928,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   },
   {
    "key": "thyroid_carcinoma",
@@ -3673,6 +3963,7 @@
      "closing_mechanism": "neutralised by construction under thyroidectomy +/- radiotherapy: drug efflux (P-glycoprotein/ABCB1) cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-thyroid_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3687,6 +3978,7 @@
      "closing_mechanism": "receptor-tyrosine-kinase inhibition (toceranib) gives MEASURED clinical benefit",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:22236194+PMID:36583463",
+     "evidence_meets_bar": true,
      "sites_open": [
       "no-durable-canine-response-established",
       "medullary-subtype-in-vitro-non-response"
@@ -3701,6 +3993,7 @@
      "closing_mechanism": "neutralised by construction under thyroidectomy +/- radiotherapy: parallel survival-pathway bypass cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-thyroid_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3715,6 +4008,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3726,6 +4020,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3737,6 +4032,7 @@
      "closing_mechanism": "radioiodine (I-131) targets iodine-avid tumour including distant metastases; higher administered activity improves response (OR 10.28)",
      "evidence_grade": "MEASURED",
      "evidence_source": "PMID:40467525",
+     "evidence_meets_bar": true,
      "sites_open": [
       "non-iodine-avid/poorly-differentiated-tumours",
       "bulky-metastatic-burden",
@@ -3752,6 +4048,7 @@
      "closing_mechanism": "neutralised by construction under thyroidectomy +/- radiotherapy: drug-resistant subclone / clonal heterogeneity cannot act on a non-pharmacologic modality, so it cannot rescue the treated tumour; disease outside the treated field is not reached",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:construction/orthogonal-to-thyroid_carcinoma-local-modality",
+     "evidence_meets_bar": true,
      "sites_open": [
       "distant/micrometastatic/unresectable-disease-outside-the-treated-field",
       "the-local-modality-is-not-itself-durable-systemically"
@@ -3766,6 +4063,7 @@
      "closing_mechanism": "surgery +/- radiotherapy local control of mobile tumours",
      "evidence_grade": "DERIVED",
      "evidence_source": "consensus:ACVIM-thyroid",
+     "evidence_meets_bar": true,
      "sites_open": [
       "fixed/invasive-tumours",
       "pulmonary-metastasis"
@@ -3780,6 +4078,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     },
     {
@@ -3791,6 +4090,7 @@
      "closing_mechanism": "none (no closing mechanism meets the bar)",
      "evidence_grade": null,
      "evidence_source": null,
+     "evidence_meets_bar": null,
      "sites_open": []
     }
    ],
@@ -3824,7 +4124,8 @@
    "taxonomy_complete": true,
    "new_gaps": [],
    "survival": null,
-   "priced": null
+   "priced": null,
+   "model_margin": null
   }
  ]
 }

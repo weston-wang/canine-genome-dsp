@@ -2188,6 +2188,19 @@
         "does_not_close_the_route": "route_moved: False. The open set grew rather than shrank. L6 remains PARTIAL and the programme remains NOT DURABLE.",
         "deliberately_not_done": "The patency fraction was not measured, the perivascular residue was not priced, Fonti's nine and Siso's six were mapped only where the sources' wording supports it, and the rest of the package was not audited for the same duplication.",
         "falsifier": "A canine imaging or perfusion study quantifying the patent vessel fraction in cerebral intravascular lymphoma would settle whether that pattern is inside or outside the sanctuary; a measured glymphatic delivery rate in the dog would price the perivascular residue."
+      },
+      {
+        "id": "CP-161",
+        "claim": "Report 186's conclusion that L6's binding pattern is the perivascular residue is wrong; the binding sub-compartment is peripheral nerve. Report 186 quoted three of l6_neuroanatomical_taxonomy's conclusions as current and all three had been superseded by l6_peripheral_nerve_sanctuary (enumeration gap closed; peripheral nerve displaced the intraparenchymal sub-compartment; transferred rate bracket 0.3304-1.0477/day) and l6_perivascular_effector_composition (delivery priced, 69.5-fold worst-case margin). Two of the stale assertions are dataclass fields rather than prose, and one propagated into report 186's own output and is pinned by a test.",
+        "module": "canine_onc.escape.stale_claim_audit",
+        "report": "reports/187_a_stale_claim_acquires_the_authority_of_a_passing_test.md",
+        "evidence": "ast scan of string constants across 187 escape modules against 6 tracked L6 subjects: 13 findings, 11 STALE candidates, 2 STILL TRUE; all 11 candidates hand triaged with coverage asserted (6 CONFIRMED STALE, 2 SIBLING ON THE SAME OPEN PROBLEM, 2 HEADING ARTEFACT, 1 INCIDENTAL MENTION). Detector refusal shown by construction: a negated negative is not collected, a citing module is never flagged stale, and the scan excludes itself.",
+        "corrects": [
+          "CP-160"
+        ],
+        "route_moved": false,
+        "status_unchanged": "L6 PARTIAL; programme NOT DURABLE",
+        "limitations": "Subjects matched by name, so a module superseding a claim without shared vocabulary is invisible; reads text, not behaviour, so refutation is not distinguished from discussion; coverage bounded by a named six-subject list. Nothing rewritten: the stale field, the module that copied it and the test that pins it are left in place."
       }
     ],
     "proposed": [
