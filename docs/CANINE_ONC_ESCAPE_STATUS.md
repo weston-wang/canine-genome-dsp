@@ -6734,3 +6734,51 @@ no verdict.
 **What moved.** L6's remaining barrier evidence stops resting on a bracket that was never a
 bracket, and the conservative model stops failing the measured induction floor outright. One
 personalised-medicine lever is priced and removed from the board. Nothing closes.
+
+## Report 205 — the deciding sweep measures a quantity that cannot change the verdict
+
+**Route:** L6 (sanctuary), lymphoma. **Verdict unchanged: PARTIAL, the program is NOT DURABLE.**
+`program_closure_summary()` read live: 9 closed, `partial = ('L6',)`, `open = ()`. A negative
+result about the program's own history.
+
+**Inventory.** New module `l6_non_binding_sweep` (14 exports). Sources credited: the arm table and
+its flags are `program_simulation`'s (report 041 for the tandem effector's pessimistic floor,
+report 037 for the glucocorticoid allocation, report 042 for the nitrosourea's CNS phi); the
+corrected penetration bracket is report 200's via `l6_measured_population`; the cohort inversion
+and its anchor are `cns_kinetics`'s (PMID 30022475); the delivery-arm exemption for a circulating
+cellular effector is report 203's; the MOMP-independence predicate is `l4_conjunction_pricing`'s.
+
+**Finding 1 — regimen-class transfer (new defect form).** The magnitude conjunct inverts PMID
+30022475, a seven-institution retrospective of 18 dogs in which **two received no treatment at
+all** and one received prednisone alone, across five modality combinations, whose authors state
+the modalities cannot be disentangled. Inverting its median gives that mixture's achieved kill,
+imported as the program's modelled regimen's deficit. Sits beside report 197's arm-class transfer
+and report 193's endpoint-class error. The cohort is NOT discarded — it is the route's only canine
+anchor — and report 201's refutation still applies to it for its own regimen.
+
+**Finding 2 — two estimators of one quantity.** Mass balance (pessimistic φ × the arm's own rate)
+gives **0.092017/day**; cohort inversion gives **0.069737/day**. They disagree by **31.9%**, in
+the direction the cohort's composition predicts. The conjunction treats them as two independent
+requirements, so one shortfall is counted twice.
+
+**Finding 3 — the deciding sweep is non-binding (headline).** Of the 7 arms in the program's
+table, exactly **one** clears the margin-guarded bar of 0.0990/day in the CNS compartment AND is
+admissible where apoptosis resistance is live: the **tandem CD19/CD20 effector at 0.1410/day,
+1.4242× the bar**, from a figure the table already records as a pessimistic floor. With it
+admitted the swept quantity can be set to **zero** and the compartment still clears. The sweep
+returns ROBUSTLY_CLOSED at 1.0 — which is evidence it measures the wrong quantity, **not** a
+closure, and is guarded as such in five places.
+
+**Finding 4 — cross-route conjunction constraint.** Summing L6's two named arms would clear the
+guarded bar (0.1142/day at measured steroid access, 0.1031/day at the measured induction ceiling).
+It is inadmissible: both arms are `momp_dependent` and `defeated_by_chemo_resistance`, and
+`l4_conjunction_pricing` prices L4 only on MOMP-independent arms. The intersection of L6's
+mechanism with L4's admissible set is **empty**, so the two closures could not hold in the same
+animal. This is why L6 cannot be closed by adding chemotherapy, and why report 203 sought a
+MOMP-independent cellular effector.
+
+**What moved.** L6's openness is **relocated, not discharged**. In the compartment the deciding
+sweep prices, the requirement is already met by an arm in the table; the route's remaining
+openness lives entirely in the peripheral-nerve stratum, where report 203 left the reach fraction
+unowned. Report 180's finding — a CNS sweep deciding a route that binds elsewhere — is shown to
+have cost ninety-five reports of work on a non-binding quantity, and is still unfixed.

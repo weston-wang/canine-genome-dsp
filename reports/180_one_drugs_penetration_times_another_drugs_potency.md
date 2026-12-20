@@ -1,5 +1,15 @@
 # 180 — One drug's penetration times another drug's potency
 
+> **Quantified by report 205, still unfixed.** This report found that `_decide_l6` decides L6 on a
+> CNS sweep while reports 120, 126 and 133 put the binding sub-compartment in peripheral nerve.
+> Report 205 shows what that cost: in the CNS compartment the requirement is already met by an arm
+> in the program's own table (the tandem CD19/CD20 effector, 0.1410/day against a margin-guarded
+> bar of 0.0990/day, MOMP-independent, from a figure recorded as a pessimistic floor), so the
+> quantity this route's sweep varies is **non-binding** — the nitrosourea's penetration can be set
+> to zero and the compartment still clears. Ninety-five reports refined a quantity that cannot
+> change the CNS verdict. The predicate is **not** changed by report 205; the fix belongs with a
+> deliberate restatement of L6's conjuncts about endoneurial reach. **L6 remains PARTIAL.**
+
 > **WIRED (report 200).** The arm match is now live: `_phi_closes` compares the nitrosourea's penetration against its own 0.150/day, a requirement of 0.600. The remaining finding of this report -- that L6's status is decided on a CNS sweep while the binding sub-compartment is peripheral nerve -- is NOT fixed. See `reports/200_two_corrections_close_the_barrier_conjunct_and_the_guard_decides_it.md`.
 
 **Status:** computationally_predicted (CP-156). **Route L6 remains PARTIAL. The

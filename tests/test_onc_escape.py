@@ -26701,3 +26701,191 @@ def test_report_204_claim_and_limits() -> None:
     assert len(claim.provenance.stipulated_inputs) == 5
     assert any("Hardy-Weinberg" in s for s in claim.provenance.stipulated_inputs)
     assert "does not close the route" in claim.provenance.note
+
+
+# ======================================================================================
+# Report 205: the deciding sweep measures a non-binding quantity
+# ======================================================================================
+
+
+def test_report_205_the_magnitude_anchor_is_a_regimen_class_transfer() -> None:
+    """Finding 1: the inverted cohort includes untreated dogs and five modality combinations."""
+    found = escape.the_magnitude_anchor_is_a_regimen_class_transfer()
+    assert found["n_dogs"] == 18
+    assert found["n_untreated"] == 2
+    assert found["n_prednisone_alone"] == 1
+    assert found["n_modality_combinations"] == 5
+    assert found["the_cohort_is_not_on_the_modelled_regimen"] is True
+    assert "30022475" in escape.COHORT_COMPOSITION_30022475
+    assert "no treatment at all" in escape.COHORT_COMPOSITION_30022475
+    assert "regimen class" in escape.REGIMEN_CLASS_TRANSFER
+    # The defect is named beside the two it sits with, not invented free-standing.
+    assert "arm-class" in escape.REGIMEN_CLASS_TRANSFER
+    assert "endpoint-class" in escape.REGIMEN_CLASS_TRANSFER
+    # The cohort is not discarded: report 034's rule still applies to its own regimen.
+    assert "only canine anchor" in str(found["what_it_does_not_mean"])
+    assert "report 201" in str(found["what_it_does_not_mean"]).lower() or "Report 201" in str(
+        found["what_it_does_not_mean"]
+    )
+
+
+def test_report_205_the_two_estimators_disagree_in_the_predicted_direction() -> None:
+    """Finding 2: mass balance exceeds the mixed cohort's inverted rate, as composition implies."""
+    from canine_onc.escape.l6_measured_population import (
+        _nitrosourea_kill_per_day,
+        corrected_phi_bracket,
+    )
+    from canine_onc.escape.lymphoma_closure_program import cns_cohort_inversion
+
+    found = escape.the_two_estimators_disagree()
+    phi_lo, phi_hi = corrected_phi_bracket()
+    rate = _nitrosourea_kill_per_day()
+    median, longest = cns_cohort_inversion()
+    assert math.isclose(
+        float(found["estimator_a_pessimistic_per_day"]), phi_lo * rate, rel_tol=1e-12
+    )
+    assert math.isclose(
+        float(found["estimator_a_optimistic_per_day"]), phi_hi * rate, rel_tol=1e-12
+    )
+    assert math.isclose(float(found["estimator_b_per_day"]), median.kill_per_day, rel_tol=1e-12)
+    assert math.isclose(
+        float(found["estimator_b_longest_survivor_per_day"]), longest.kill_per_day, rel_tol=1e-12
+    )
+    assert found["the_modelled_agent_outperforms_the_mixture"] is True
+    assert math.isclose(float(found["relative_disagreement"]), 0.3194888637697968, rel_tol=1e-9)
+    assert found["but_they_are_two_readings_of_one_quantity"] is True
+    assert "Only the pairing is wrong" in str(found["neither_is_wrong_for_its_own_question"])
+
+
+def test_report_205_the_arm_enumeration_is_read_from_the_table() -> None:
+    """The enumeration must mirror program_simulation.ARM_TABLE, never retype it."""
+    from canine_onc.escape.l6_non_binding_sweep import ArmCompartmentKill
+    from canine_onc.escape.program_simulation import ARM_TABLE
+
+    table = escape.cns_compartment_kill_table()
+    assert len(table) == len(ARM_TABLE)
+    by_name = {a.name: a for a in table}
+    for arm in ARM_TABLE:
+        mine = by_name[arm.name]
+        assert math.isclose(mine.systemic_kill_per_day, arm.kill_per_day, rel_tol=1e-12)
+        assert math.isclose(mine.cns_access, arm.cns_access, rel_tol=1e-12)
+        assert mine.momp_dependent is bool(arm.momp_dependent)
+        assert math.isclose(
+            mine.compartment_kill_per_day, arm.cns_access * arm.kill_per_day, rel_tol=1e-12
+        )
+    with pytest.raises(ValueError, match="must lie in"):
+        ArmCompartmentKill(
+            name="bad",
+            systemic_kill_per_day=0.1,
+            cns_access=1.5,
+            momp_dependent=False,
+            defeated_by_chemo_resistance=False,
+        )
+    with pytest.raises(ValueError, match="must be positive"):
+        ArmCompartmentKill(
+            name="bad",
+            systemic_kill_per_day=0.0,
+            cns_access=0.5,
+            momp_dependent=False,
+            defeated_by_chemo_resistance=False,
+        )
+
+
+def test_report_205_the_deciding_sweep_is_non_binding() -> None:
+    """Finding 3, the headline: phi can be zero and the CNS compartment still clears."""
+    from canine_onc.escape.l6_intrathecal_arm import LYMPHOMA_BAR_PER_DAY
+    from canine_onc.escape.lymphoma_closure_program import MARGIN_GUARD
+
+    found = escape.the_deciding_sweep_is_non_binding()
+    assert math.isclose(
+        float(found["guarded_bar_per_day"]),
+        LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD),
+        rel_tol=1e-12,
+    )
+    assert found["n_arms_in_the_table"] == 7
+    assert tuple(found["arms_clearing_the_bar_and_admissible"]) == ("tandem CD19/CD20 effector",)
+    assert math.isclose(float(found["best_admissible_compartment_kill_per_day"]), 0.141, rel_tol=1e-12)
+    assert math.isclose(float(found["best_as_a_multiple_of_the_bar"]), 1.4242424242424243, rel_tol=1e-9)
+    assert found["still_clears_the_guarded_bar"] is True
+    assert found["so_the_sweep_is_non_binding"] is True
+    # The admitted arm's figure is a floor, so this is not an optimistic reading.
+    assert "FLOOR" in str(found["that_figure_is_already_a_pessimistic_floor"])
+    # The exemption used is the program's own, named.
+    assert "report 203" in str(found["why_the_arm_is_admissible_here"])
+    assert "L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM" in str(found["why_the_arm_is_admissible_here"])
+    # The nitrosourea's own pessimistic end does NOT clear, which is why the route was refused.
+    lo_kill, _hi_kill = found["its_compartment_kill_spans_per_day"]
+    assert float(lo_kill) < float(found["guarded_bar_per_day"])
+
+
+def test_report_205_l6s_mechanism_is_disjoint_from_l4s_admissible_set() -> None:
+    """Finding 4: both of L6's named arms are the kind L4's closure excludes."""
+    found = escape.l6_mechanism_is_disjoint_from_l4_admissible_set()
+    assert set(found["l6_named_mechanism"]) == {"nitrosourea", "prednisolone"}
+    assert found["both_momp_dependent"] is True
+    assert found["both_defeated_by_chemo_resistance"] is True
+    assert found["overlap"] == ()
+    assert found["the_intersection_is_empty"] is True
+    assert found["this_is_a_cross_route_conjunction_constraint"] is True
+    assert "could not hold in the same animal" in str(found["why_that_forbids_the_obvious_move"])
+    # Only MOMP-independent, chemo-resistance-immune arms are admissible.
+    for name in found["arms_admissible_where_apoptosis_resistance_is_live"]:
+        arm = next(a for a in escape.cns_compartment_kill_table() if a.name == name)
+        assert arm.admissible_where_apoptosis_resistance_is_live is True
+
+
+def test_report_205_a_unanimous_sweep_here_is_not_a_closure() -> None:
+    """The sweep must be unanimous AND must be guarded against being read as a closure."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_phi_with_the_tandem_arm_admitted()
+    assert result.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert result.closed_fraction == 1.0
+    # The contingency list must itself say a unanimous verdict closes nothing.
+    assert any("closes nothing" in c for c in result.contingent_on)
+    assert any("binding sub-compartment" in c for c in result.contingent_on)
+
+    decided = escape.decide_non_binding_sweep()
+    assert decided["a_unanimous_sweep_here_is_not_a_closure"] is True
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["sweep_verdict"] == "ROBUSTLY_CLOSED"
+    # And the program verdict must be untouched.
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_report_205_the_binding_stratum_is_not_the_one_decided() -> None:
+    """The ceiling: clearing the CNS relocates the requirement to peripheral nerve."""
+    found = escape.the_binding_stratum_is_not_the_one_decided()
+    assert found["what_the_deciding_sweep_prices"] == "the CNS compartment"
+    assert found["where_reports_120_126_133_180_put_the_binding_sub_compartment"] == (
+        "peripheral nerve"
+    )
+    assert found["so_this_module_relocates_the_openness_rather_than_discharging_it"] is True
+    assert found["l6_remains"] == "PARTIAL"
+    assert found["report_180s_finding_is_still_unfixed"] is True
+    assert "endoneurial reach" in str(found["cns_access_is_not_endoneurial_reach"])
+    assert "unowned" in str(found["cns_access_is_not_endoneurial_reach"])
+    assert "least accessible" in str(found["report_120s_rule"])
+
+
+def test_report_205_claim_and_limits() -> None:
+    """The claim is DERIVED, not load-bearing, and refuses to read its sweep as a closure."""
+    limits = escape.what_the_non_binding_finding_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in text for text in limits)
+    assert any("NOT evidence that the route closes" in text for text in limits)
+    assert any("no canine tether at all" in text for text in limits)
+    assert any("not fixed" in text for text in limits)
+
+    claim = escape.non_binding_sweep_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is False
+    assert "negative_result" in claim.tags
+    assert "L4" in claim.tags
+    assert len(claim.provenance.stipulated_inputs) == 4
+    assert "does not close the route" in claim.provenance.note
+    assert "must not be read as a closure" in claim.provenance.note

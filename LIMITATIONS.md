@@ -5740,3 +5740,30 @@ cells). Limits:
 - **The ABCB1-1Δ homozygote fraction assumes Hardy-Weinberg equilibrium**, which breed structure
   violates in both directions. The 4×10⁻⁶ figure is an order-of-magnitude statement, not a
   measured prevalence, and neither genotyped cohort is a lymphoma cohort.
+
+## Report 205 — the deciding sweep measures a non-binding quantity
+
+- **`sweep_phi_with_the_tandem_arm_admitted()` returns ROBUSTLY_CLOSED at 1.0 and this must never
+  be read as a closed route.** It is unanimous because the admitted arm alone clears the guarded
+  bar, which is the *point* — a unanimous verdict there is evidence the sweep measures the wrong
+  quantity. The module docstring, the sweep's `contingent_on`, the limits tuple, the claim's
+  `note` and a dedicated test all state this. Any future consumer that reads its verdict without
+  reading those is misusing it.
+- **The magnitude conjunct's anchor remains a regimen-class transfer and has NOT been replaced.**
+  Report 205 names the defect; it does not supply a correctly-scoped anchor, because no canine
+  cohort on the modelled regimen exists. Removing the cohort would leave L6 with no canine tether
+  at all, so it is left in place with the defect recorded.
+- **`_decide_l6` still decides on a CNS sweep.** Report 180's finding — that the binding
+  sub-compartment is peripheral nerve — is restated and quantified here, not fixed. The tests
+  pinning the current bracket (`tests/test_onc_escape.py:12014`, `:12026`, `:21203`, `:21217`)
+  are untouched.
+- **The two conjuncts still double-count one shortfall.** Report 205 shows the barrier and
+  magnitude conjuncts are two estimators of one quantity disagreeing by 31.9%; it does not merge
+  them, because merging them is a change to the route's deciding predicate and belongs with the
+  report-180 fix.
+- **The tandem effector's `cns_access` of unity is a modelled transfer (report 041), not a canine
+  measurement.** Report 205 does not improve it; it shows the swept quantity is dominated by it.
+  A reader must not take unit access as measured.
+- **The cross-route constraint of finding 4 is an argument against summing L6's two named arms,
+  not an argument that any other arm closes the route.** Nothing in report 205 owns an endoneurial
+  reach fraction, which is the quantity that would actually move L6.

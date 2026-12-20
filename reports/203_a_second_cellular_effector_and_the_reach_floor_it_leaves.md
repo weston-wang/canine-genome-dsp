@@ -1,5 +1,13 @@
 # Report 203 — A second cellular effector, composed, and the reach floor it leaves
 
+> **Explained by report 205.** This report sought a MOMP-independent cellular effector rather than
+> more chemotherapy, and report 205 states the constraint that makes that the only available move:
+> L6's named two-agent mechanism is `momp_dependent` on both arms, and `l4_conjunction_pricing`
+> prices L4 only on MOMP-independent arms, so the intersection of L6's mechanism with L4's
+> admissible set is empty and the two closures could not hold in the same animal. Report 205 also
+> confirms that this report's endoneurial reach fraction is the quantity that actually binds L6:
+> in the CNS compartment the requirement is already met. **L6 remains PARTIAL.**
+
 **Claim level:** computationally_predicted. **L6 is not closed.** `program_closure_summary()` returns
 9 closed, `partial = ('L6',)`, `open = ()`, **NOT DURABLE**.
 
