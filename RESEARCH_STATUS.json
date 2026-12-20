@@ -2498,6 +2498,32 @@
         "route_status": "PARTIAL",
         "programme_verdict": "NOT DURABLE",
         "not_a_closure": "A composition sufficient in a minority stratum is not a closure. Every robustly closed corner is conditional on the effector rate at its ceiling (against report 120) AND the disease being focal (1 in 4). Invariant 7 forbids promoting it."
+      },
+      {
+        "id": "CP-167",
+        "report": "reports/193_the_non_focal_field_exists_and_the_budget_was_never_binding.md",
+        "module": "canine_onc.escape.l6_nonfocal_field",
+        "claim": "A non-focal marking field for disseminated canine peripheral-nerve lymphoma exists -- total-body irradiation at 9.2 Gy, survived with normal marrow function for a year by nine dogs given a mobilised graft (PMID 16105977) -- so report 192's refusal of L6 on field focality is withdrawn. The 4.5 Gy budget it relied on is a graft-rejection threshold called 'relatively nontoxic' by its own source (PMID 10360586), not a host tolerance ceiling: an ENDPOINT-class defect, sibling to report 190's unit-class defect, invisible to all three dimensional censuses. Correcting it carries the disseminated stratum from 2 marking fractions to 4 and relieves the required per-fraction marking probability by 0.00445, which does not move the route: 1 of 27 corners closes, at the favourable end of every axis at once, and no corner closes at worst correlation. The obstruction is the per-fraction marking probability itself.",
+        "grade": "TRANSFERRED",
+        "scope": "stratum",
+        "scope_fraction": 0.75,
+        "corrects": [
+          "CP-166"
+        ],
+        "builds_on": [
+          "CP-164",
+          "CP-165"
+        ],
+        "monte_carlo": "8 corners x 2002 samples: 7 ROBUSTLY_OPEN, 1 PARAMETER_SENSITIVE, 0 closed",
+        "defect_class": "endpoint class (new; named here, detector not built)",
+        "detectors_blind_to_it": [
+          "kind_agreement_audit",
+          "bound_enforcement_audit",
+          "defect_class_audit"
+        ],
+        "route_moved": false,
+        "falsification": "per-cent surface-calreticulin-positive canine lymphoma cells after a 2 Gy fraction: above 0.975 closes the disseminated stratum at 4 fractions and a seeding share of 1e-3; below 0.94 refutes it at 5",
+        "status": "BUDGET CORRECTED, OBSTRUCTION RELOCATED, ROUTE STILL OPEN"
       }
     ],
     "proposed": [

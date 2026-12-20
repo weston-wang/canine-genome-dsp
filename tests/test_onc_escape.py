@@ -23069,9 +23069,12 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 242 since report 181 declared CASE_COURSE_SPAN_DAYS and CASE_OFF_THERAPY_DAYS, both
     # genuinely in days and correctly typed TIME_DAYS; 240 was report 178's hours constant,
     # 239 report 176's FOLD band; 243 since report 188 declared
-    # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed. The substantive
-    # invariant is below -- constant resolution must surface no finding the base scan missed.
-    assert result["constants_with_an_inferable_kind"] == 245
+    # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed; 251 since report 193
+    # declared the canine total-body rescue constants, all correctly typed by dimension. The
+    # substantive invariant is below -- constant resolution must surface no finding the base
+    # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
+    # the same dimension and unit, which this scan cannot see by construction.
+    assert result["constants_with_an_inferable_kind"] == 251
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -24996,3 +24999,120 @@ def test_report_192_robust_closure_is_stratum_and_rate_conditional() -> None:
     assert claim.provenance.scope == "stratum"
     assert math.isclose(claim.provenance.scope_fraction, 1.0 / 3.0, abs_tol=1e-4)
     assert len(escape.what_the_marking_composition_does_not_establish()) == 8
+
+
+def test_report_193_the_barely_lethal_dose_is_a_graft_rejection_threshold() -> None:
+    """The 4.5 Gy budget measures graft rejection, not host lethality."""
+    defect = escape.endpoint_class_of_the_barely_lethal_dose()
+    assert defect["constant"] == "CANINE_TBI_BARELY_LETHAL_GY"
+    assert defect["failing_party"] == "the graft, not the dog"
+    assert defect["defect_class"] == "endpoint class"
+    assert defect["in_species"] is True
+    # The correction is upward, and both numbers are doses in Gy -- which is exactly why no
+    # dimensional detector can see the error.
+    assert float(defect["corrected_value_gy"]) > float(defect["value_gy"])
+    assert defect["fractions_before"] == 2
+    assert defect["fractions_after"] == 4
+    assert len(defect["detectors_that_cannot_see_it"]) == 3
+
+    budgets = escape.rescued_field_budget()
+    assert len(budgets) == 3
+    assert [b.requires_graft for b in budgets] == [False, True, True]
+    assert [b.fractions_available for b in budgets] == [2, 4, 5]
+    with pytest.raises(ValueError):
+        escape.RescuedBudget(
+            name="x", dose_gy=0.0, endpoint="e", requires_graft=True, source="s"
+        )
+
+
+def test_report_193_the_budget_correction_buys_almost_nothing() -> None:
+    """Doubling a two-fraction course relieves the requirement by 0.004."""
+    finding = escape.the_budget_is_not_the_binding_constraint()
+    assert finding["fractions_before"] == 2
+    assert finding["fractions_after"] == 4
+    assert math.isclose(float(finding["required_before"]), 0.99998, abs_tol=1e-5)
+    assert math.isclose(float(finding["required_after"]), 0.99553, abs_tol=1e-5)
+    assert math.isclose(float(finding["relief_bought_by_doubling_the_course"]), 0.00445, abs_tol=1e-5)
+
+    # The seeding shares are imported from the platform's declared range, not retyped here.
+    from canine_onc.escape.reversible_antigen_loss import FLUX_SWEEP_RANGES
+
+    declared = FLUX_SWEEP_RANGES["cns_seeding_fraction"]
+    assert escape.SEEDING_SHARE_GRID == (1.0, float(declared[1]), float(declared[0]))
+
+    # The eradication criterion is the platform's, reused unchanged at a rescoped burden.
+    from canine_onc.escape.cd47_phagocytic_arm import LETHAL_BURDEN_SWEEP
+    from canine_onc.escape.l6_target_marking_term import (
+        required_per_fraction_marking_probability,
+    )
+
+    for share in (1e-3, 1e-6):
+        assert math.isclose(
+            escape.required_at_compartment_burden(share, 4),
+            required_per_fraction_marking_probability(
+                fractions=4, burden=LETHAL_BURDEN_SWEEP[1] * share
+            ),
+            rel_tol=1e-12,
+        )
+    with pytest.raises(ValueError):
+        escape.required_at_compartment_burden(0.0, 4)
+
+
+def test_report_193_exactly_one_corner_closes_and_it_is_favourable_everywhere() -> None:
+    """One of twenty-seven corners closes, at the good end of every axis at once."""
+    grid = escape.nonfocal_closure_grid()
+    assert len(grid) == 27
+    closing = [row for row in grid if row["closes_at_independence"]]
+    assert len(closing) == 1
+    only = closing[0]
+    # Largest budget, smallest seeding share, widest overlap, independence -- and report 120's
+    # rule puts the binding corner at the other end of all four.
+    assert only["dose_gy"] == 10.0
+    assert only["fractions"] == 5
+    assert only["seeding_share"] == min(escape.SEEDING_SHARE_GRID)
+    assert only["marked_spread"] == 3.5
+    assert only["closes_at_worst_correlation"] is False
+    assert not any(row["closes_at_worst_correlation"] for row in grid)
+    assert escape.the_budget_is_not_the_binding_constraint()[
+        "every_axis_at_its_favourable_end"
+    ] is True
+
+    # The radiation floor is report 137's, read as a floor, and the ultrasound node is the
+    # measured one from report 190.
+    radiation, worst, independent = escape.available_per_fraction(1.0)
+    assert math.isclose(radiation, 0.5013, abs_tol=1e-4)
+    assert math.isclose(worst, radiation, abs_tol=1e-9)
+    assert math.isclose(independent, 0.6210, abs_tol=1e-4)
+    with pytest.raises(ValueError):
+        escape.available_per_fraction(9.9)
+
+
+def test_report_193_the_route_does_not_move() -> None:
+    """Seven of eight corners are robustly open; the obstruction relocates, nothing closes."""
+    decision = escape.decide_nonfocal_field()
+    assert decision["that_is_withdrawn"] is True
+    assert decision["route_moved"] is False
+    assert decision["unanimous_in_the_closing_direction"] is False
+    assert decision["status"] == "BUDGET CORRECTED, OBSTRUCTION RELOCATED, ROUTE STILL OPEN"
+    verdicts = decision["sweep_verdicts"]
+    assert len(verdicts) == 8
+    assert sum(1 for v in verdicts.values() if v == "ROBUSTLY_OPEN") == 7
+    assert sum(1 for v in verdicts.values() if v == "PARAMETER_SENSITIVE") == 1
+    assert not any(v == "ROBUSTLY_CLOSED" for v in verdicts.values())
+
+    nodes = escape.additional_nodes_required()
+    assert nodes["extra_nodes_required"] == 10
+    assert nodes["is_a_programme"] is False
+    assert float(nodes["residue_fold_too_large"]) > 10.0
+
+    claim = escape.nonfocal_field_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.provenance.scope == "stratum"
+    assert math.isclose(claim.provenance.scope_fraction, 0.75, abs_tol=1e-9)
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert len(escape.what_the_nonfocal_field_does_not_establish()) == 9
+
+    # L6 is not promoted by any of this.
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] != "DURABLE"

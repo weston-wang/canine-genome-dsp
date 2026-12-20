@@ -5198,3 +5198,41 @@ Corrects report 166's placeholder. Limits:
   ROBUSTLY_OPEN 0/2002.
 - **The route does not move.** A composition sufficient in a minority stratum is not a closure,
   and invariant 7 forbids promoting it to one.
+
+## Report 193 — the non-focal field, and an endpoint-class defect
+
+`l6_nonfocal_field` withdraws report 192's refusal of L6 on field focality. Total-body irradiation
+is a field that encloses the peripheral nervous system by construction, and the canine evidence
+that dogs survive it with haematopoietic rescue was already in this repository
+(`l6_marking_completeness`, `l6_mobilisation_arm`) when report 192 reasoned about radiation
+geometry without reading either.
+
+- **The corrected budget is transferred across health state.** The nine dogs of PMID 16105977 were
+  healthy transplant models. Marrow reserve, prior cytotoxic exposure and tumour burden all differ
+  in a lymphoma-bearing dog and none of them is priced.
+- **Autologous rescue risks reinfusing disease.** Four of the nine dogs were autologous. Only the
+  five allogeneic DLA-identical dogs are clean on that point, and that arm requires a littermate
+  donor.
+- **The 2 Gy fraction size is imported from canine brain tolerance.** With marrow rescue the
+  limiting organ of a total-body course is lung, not brain, and no canine total-body fractionation
+  schedule at 2 Gy is cited. The fraction count is a budget division, not a delivered schedule.
+  Shrinking the fraction size to buy more fractions is deliberately not done, because a smaller
+  dose per fraction delivers less surface calreticulin per fraction.
+- **Total-body irradiation is immunosuppressive and the coupling is not computed.** Every closed L6
+  route that depends on a resident effector population would need re-pricing against a conditioned
+  animal. This is the most likely place report 193's correction creates a new debt, and it is
+  unpaid.
+- **Graft-versus-host disease is not priced.** PMID 9039935 records dogs transfused with donor
+  lymphocytes on days 1-2 or 21-22 developing GVHD and dying.
+- **The marked fraction is still a floor.** It is inverted from a median fluorescence shift in four
+  human carcinoma lines (PMID 31807524) and censored at 0.5 by report 137's estimator. No study in
+  hand reports per-cent positive, in any species.
+- **A new defect class is named and no detector is built for it.** An ENDPOINT-class error — a
+  graft-rejection threshold enforced as a host-tolerance ceiling — is invisible to
+  `kind_agreement_audit` (dimensional only), `bound_enforcement_audit` (counts enforcement, not its
+  target) and `defect_class_audit` (ownership and drift, not semantics). All three censuses pass
+  clean over it. This joins report 178's named-and-unbuilt unit-within-dimension detector as
+  acknowledged debt.
+- **`CANINE_TBI_BARELY_LETHAL_GY` is left as written.** `l6_marking_completeness` declares itself
+  an audit trail; the reading is corrected in a new module, not the file, as in reports 129, 161
+  and 190.

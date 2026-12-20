@@ -1,5 +1,9 @@
 # 192 — The composition is sufficient where the disease is focal
 
+**Corrected by report 193: the structural claim that a marking field must be focal is
+withdrawn. Total-body irradiation is a non-focal field, and the 4.5 Gy budget this report
+relied on is a graft-rejection threshold, not a tolerance ceiling.**
+
 **Route:** L6 (sanctuary), lymphoma. **Sub-compartment:** peripheral nerve (neurolymphomatosis).
 **Module:** `canine_onc.escape.l6_marking_composition`
 **Claim level:** computationally_predicted (CP-166).

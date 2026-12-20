@@ -6239,3 +6239,53 @@ measurement: the one node that marks enough is focal, and the disease is charact
 Report 126's `L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM` predicted exactly this.
 
 **`route_moved: False`, `route_status: PARTIAL`, `programme_verdict: NOT DURABLE`.**
+
+## Report 193 — `l6_nonfocal_field`
+
+**L6 remains PARTIAL. Nothing is promoted. Report 192's structural refusal is withdrawn.**
+
+Report 192 refused L6 because "radiation reach is a field and a field is focal". A non-focal field
+exists: total-body irradiation. The dose constants were already owned by `l6_marking_completeness`
+(report 134) and the graft that makes them survivable by `l6_mobilisation_arm` (report 121).
+
+**The defect.** `CANINE_TBI_BARELY_LETHAL_GY = 4.5` is enforced as the ceiling on any whole-body
+field. PMID 10360586 reports it as the dose at which almost 60% of DLA-identical marrow grafts were
+*rejected* in 39 dogs, and calls it "a relatively nontoxic but otherwise suboptimal dose"; the same
+abstract gives 920 cGy as the dose needed for comparable engraftment without antibody. A
+graft-rejection threshold was enforced as a host-tolerance ceiling — an **endpoint-class** defect,
+sibling to report 190's unit-class defect, and invisible to all three dimensional censuses.
+
+**The corrected budget, in species.** PMID 16105977: nine dogs at 920 cGy TBI with AMD3100-mobilised
+grafts (4 autologous, 5 DLA-identical allogeneic); neutrophils at a median of 9 and 8 days,
+platelets at 25 and 26, normal marrow function at one year, 97-100% donor chimerism at a median of
+53 weeks. PMID 9039935: 10 Gy, uniformly lethal without rescue, survived with marrow by 6 of 9.
+
+| budget | dose | fractions | endpoint |
+|---|---|---|---|
+| no graft | 4.5 Gy | 2 | 60% of 39 grafts rejected; dose called nontoxic |
+| with graft | 9.2 Gy | 4 | engraftment, normal marrow at 1 y, 9 dogs |
+| lethal unrescued | 10.0 Gy | 5 | survived with marrow, 6/9 persistent chimeras |
+
+**And it does not move the route.** The eradication criterion inverts to `p = 1 - burden^(-1/n)`.
+Going from 2 to 4 fractions relieves the required per-fraction marking probability from 0.99998 to
+0.99553 — 0.00445. Of 27 corners (3 budgets x 3 seeding shares x 3 overlaps), **1 closes**, at the
+10 Gy budget, 5 fractions, seeding share 1e-6, widest overlap and independence — the favourable end
+of every axis, where report 120's rule puts the binding corner at the other end of all five. **No
+corner closes at worst correlation.** Monte Carlo, 8 corners x 2002 samples: 7 ROBUSTLY_OPEN, 1
+PARAMETER_SENSITIVE, 0 ROBUSTLY_CLOSED.
+
+**Where the obstruction is now.** The per-fraction marking probability itself. At the binding corner
+the composed nodes leave a residue of 0.379 where 0.0252 is tolerable — 15.1-fold too large, about
+ten further nodes at the measured ultrasound strength, which is not a programme.
+
+**Falsification.** Per-cent surface-calreticulin-positive canine lymphoma cells after a 2 Gy
+fraction: above 0.975 closes the disseminated stratum at 4 fractions and a seeding share of 1e-3;
+below 0.94 refutes it at 5. Report 192's structural framing had foreclosed this test.
+
+Inventory: imports `CANINE_TBI_BARELY_LETHAL_GY`, `CANINE_TBI_CONDITIONING_GY`,
+`CANINE_TBI_UNIFORMLY_LETHAL_GY`, `CANINE_TBI_GRAFT_FAILURE_COHORT` from `l6_marking_completeness`;
+`MAX_TOLERATED_CANINE_FRACTION_GY` and `required_per_fraction_marking_probability` from
+`l6_target_marking_term`; `overlap_raises_the_floor` from `l6_marking_identifiability`;
+`composed_marked_fraction` from `l6_marking_composition`; the measured node from
+`l6_measured_marking_fraction`; `FLUX_SWEEP_RANGES` from `reversible_antigen_loss`;
+`LETHAL_BURDEN_SWEEP` from `cd47_phagocytic_arm`. Nothing is re-derived.
