@@ -1,5 +1,7 @@
 # 206. In-situ expansion: the gap two modules declared and neither priced
 
+> **Superseded in part by report 207.** Report 206 assumed continuous expansion throughout the time to stoichiometry and never stated it as a requirement; report 207 states it (3 to 109 days of sustained expansion) and shows report 206 OVERSTATED it by crediting no killing during expansion. Report 207 also annotates report 206's sweep span as a quantity-class transfer: the dispersion swept belongs to the manufactured dose, not to the in-vivo expansion rate. The span is annotated, not withdrawn, and neither correction closes anything.
+
 **Status:** computationally_predicted. **Route:** L6 (sanctuary), lymphoma. **Verdict
 unchanged — L6 stays PARTIAL, the program is NOT DURABLE.** `program_closure_summary()` read
 live: 9 closed, `partial = ('L6',)`, `open = ()`.

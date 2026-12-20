@@ -2818,6 +2818,20 @@
         "effect_on_the_verdict": "None. L6 stays PARTIAL and program_closure_summary() is unchanged at 9 closed / ('L6',) partial / () open / NOT DURABLE. sweep_expansion_fold() is PARAMETER_SENSITIVE at 0.7388 on the repository's own mean +/- 2 SD span for this measurement, because the bottom of that span loses the race at any seed; the joint Monte Carlo reaches stoichiometry in 95.5% of samples. A lognormal matched to the same mean and SD clears 99.97% with its whole central interval above the tie and is reported but deliberately NOT used as the span, since choosing the span that clears is reports 150 and 189's defect.",
         "left_unowned": "Any in-vivo canine expansion rate for an infused effector product -- the single load-bearing quantity is an ex-vivo fold applied in vivo, graded TRANSFERRED with the direction declared. Also unowned: when expansion contracts (no exhaustion term or carrying capacity is modelled), the endoneurial burden as a measurement rather than the program's partition, and a measured biodistribution for the delivery-fraction span.",
         "agrees_with": "effector_burden_coupling and cell_therapy, whose own limitations predicted both the existence and the direction of this effect; report 205 (a delivery arm cannot close the stratum); report 203 (which sought a cellular effector and left the reach unowned); and report 126, whose delivery-arm corollary this arm escapes because a rate comparison is not a geometric intersection."
+      },
+      {
+        "id": "CP-181",
+        "report": "reports/207_the_duration_requirement_report_206_assumed_and_never_stated.md",
+        "module": "canine_onc.escape.l6_expansion_duration_requirement",
+        "capability": "States the duration requirement report 206 assumed and never stated: an expanding effector must sustain expansion for 3 to 109 days for the peripheral-nerve compartment to clear, every corner inside the governing 1218-day censored canine horizon. Shows report 206 OVERSTATED it by crediting no killing during expansion, and annotates report 206's sweep span as a quantity-class transfer whose dispersion belongs to the manufactured dose.",
+        "claim_level": "computationally_predicted",
+        "grounds": "The repository's own effector-limited rate law dT/dt = g*T - c*E0*exp(rho_e*t) solved exactly, over effector_burden_coupling's derived CAPACITY_SWEEP_PER_DAY = (0.0245, 1.476) and report 206's MEASURED_CANINE_EXPANSION_FOLD. Countervailing evidence from PMID 42905522 (limited in vivo persistence of CAR NK products; murine, different platform, no canine number) recorded as direction-only.",
+        "effect_on_the_verdict": "None. L6 stays PARTIAL and the program stays NOT DURABLE. The capacity sweep is ROBUSTLY_CLOSED at 1.0000 and is explicitly NOT used as a closure: it shows only that the serial capacity is not the deciding quantity, the transferred expansion fold is.",
+        "agrees_with": [
+          "reports/206_in_situ_expansion_the_gap_two_modules_declared_and_neither_priced.md",
+          "reports/205_the_deciding_sweep_measures_a_quantity_that_cannot_change_the_verdict.md"
+        ],
+        "left_unowned": "No canine measurement of an infused product's sustained in-vivo expansion or persistence. The model carries no contraction term, so it prices how long expansion must last and never what ends it. Report 206's sweep span is annotated rather than repaired, because removing it leaves the in-vivo rate with no owned dispersion at all. GOVERNING_HORIZON_DAYS is the first owner of the 1218-day horizon that four modules carry as a bare literal; the consolidation is named and not performed. _decide_l6 still decides on a CNS sweep while four reports put the binding sub-compartment in peripheral nerve."
       }
     ],
     "proposed": [

@@ -5797,3 +5797,43 @@ cells). Limits:
   every delivery corner clear; that compares a whole dose against a sub-compartment holding one
   ten-thousandth of the tumour. 25.89:1 is a ceiling if the entire dose localises, not an
   achievement. The same class of error as report 205's.
+
+## Report 207 — the duration requirement, and a second defect in report 206
+
+- **The requirement is computed, not owned.** Report 207 states what report 206 assumed: an
+  expanding effector must sustain its expansion for **3 to 109 days** (the ten-corner table over
+  delivery fraction and `effector_burden_coupling`'s derived capacity sweep). Every corner is
+  inside the governing 1218-day censored canine horizon. **No canine measurement of an infused
+  product's sustained in-vivo expansion is cited**, so the requirement is priced and unowned.
+  This is the most directly measurable form the L6 residue has taken; it remains a residue.
+- **The clearance times are upper bounds, not estimates.** `effector_burden_coupling` *derives*
+  the serial killing capacity and declares it a **lower bound** (idle effectors deflate the
+  quotient). A lower-bound capacity yields an upper-bound clearance time. The table should not be
+  read as a prediction of how long clearance takes.
+- **The model has no contraction term at all.** It prices how long expansion must *last*, never
+  what ends it. That omission is exactly where PMID 42905522's limited-in-vivo-persistence finding
+  for CAR NK products bears, and exactly the quantity nobody has measured in a dog. The arm's
+  weakest point is therefore outside the model that prices it.
+- **Report 206's sweep span is a quantity-class transfer, and it is annotated rather than
+  repaired.** Report 206 swept the in-vivo expansion *rate* over a mean ± 2 SD bracket belonging
+  to the manufactured *dose*. The low end (1.8-fold over 14 days) describes a manufacturing
+  failure, not slow in-vivo growth. The span is **not withdrawn**, because removing it leaves the
+  rate with no owned dispersion at all — a worse position than a mis-specified one, as report
+  204's third finding already established. Readers must treat report 206's
+  `sweep_expansion_fold()` PARAMETER_SENSITIVE verdict (0.7388) as a sweep over the wrong
+  dispersion.
+- **A unanimous sweep that is not a closure.** `sweep_expansion_duration()` returns
+  ROBUSTLY_CLOSED at 1.0000. It is guarded in five places and by a dedicated test, because what it
+  shows is narrow: *given* the transferred expansion fold, the serial capacity is not what decides
+  the arm. The expansion fold is, and it is transferred ex vivo to in vivo.
+- **Fourth transfer-class defect, and the family is now a pattern rather than a list.** Endpoint
+  (193), arm (197), regimen (205), quantity (207). None of the four was caught by a detector; all
+  four were caught by reading. The interprocedural detectors named for this family remain unbuilt.
+- **A consolidation named and not performed.** `GOVERNING_HORIZON_DAYS` is the repository's first
+  owner of the 1218-day horizon, which four modules carry as a bare literal. Report 207 imports
+  report 206, so report 206 cannot import the constant back without a cycle. This joins the
+  thirteen `LYMPHOMA_BAR_PER_DAY` definitions and the three `BACKBONE_KILL_SWEEP` definitions as
+  named, undone consolidations.
+- **The overdue act is still overdue.** `_decide_l6` decides on a CNS sweep while four reports put
+  the binding sub-compartment in peripheral nerve. Report 207 is the third consecutive report to
+  name this and not perform it.

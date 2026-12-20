@@ -23177,7 +23177,11 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # scan missed. Report 193's own defect is an ENDPOINT-class error between two constants of
     # the same dimension and unit, which this scan cannot see by construction.
     # 259 -> 260 at report 200 (l6_barrier_conjunct_closure's typed constants).
-    assert result["constants_with_an_inferable_kind"] == 264
+    # 264 -> 265 at report 207, which declares GOVERNING_HORIZON_DAYS -- the first constant
+    # in the repository to OWN the 1218-day censored horizon that four modules
+    # (l6_steroid_substitution, l6_in_situ_expansion, l6_predicate_composition,
+    # l6_quadruple_intrathecal) carry as a bare inline literal or a default argument.
+    assert result["constants_with_an_inferable_kind"] == 265
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -27073,3 +27077,221 @@ def test_report_206_claim_and_limits() -> None:
     assert claim.load_bearing is False
     assert len(claim.provenance.stipulated_inputs) == 5
     assert "does not close the route" in claim.provenance.note
+
+
+# --------------------------------------------------------------------------------------
+# Report 207 -- the duration requirement report 206 assumed and never stated
+# --------------------------------------------------------------------------------------
+
+
+def test_report_207_requirement_is_a_duration_and_every_corner_is_inside_the_horizon():
+    """The residue is now a number of days, and no corner exceeds the governing horizon."""
+    from canine_onc.escape.l6_expansion_duration_requirement import (
+        GOVERNING_HORIZON_DAYS,
+        duration_requirement_table,
+        report_206_stated_no_duration_requirement,
+    )
+
+    gap = report_206_stated_no_duration_requirement()
+    lo, hi = gap["the_requirement_in_days"]
+    assert (lo, hi) == (3.0, 109.0)
+    assert gap["all_corners_inside_the_governing_horizon"] is True
+    assert gap["governing_horizon_days"] == GOVERNING_HORIZON_DAYS == 1218.0
+    assert gap["it_is_not_owned_here"] is True
+    rows = duration_requirement_table()
+    assert len(rows) == 10
+    assert all(r.clearance_days is not None for r in rows)
+    assert max(r.clearance_days for r in rows) < GOVERNING_HORIZON_DAYS
+
+
+def test_report_207_integrating_the_kill_shortens_the_requirement_at_every_corner():
+    """Correction one runs in report 206's favour, and is checked corner by corner."""
+    from canine_onc.escape.l6_expansion_duration_requirement import (
+        duration_requirement_table,
+        report_206_was_conservative_about_kill_during_expansion,
+    )
+
+    result = report_206_was_conservative_about_kill_during_expansion()
+    assert result["n_corners"] == 10
+    assert result["n_corners_where_integrating_the_kill_shortens_it"] == 10
+    assert result["it_shortens_it_everywhere"] is True
+    assert result["direction"] == "report 206 OVERSTATED the requirement"
+    # Not a tautology: each clearance day is strictly below report 206's own stoichiometry day.
+    for row in duration_requirement_table():
+        assert row.clearance_days < row.stoichiometry_days
+
+
+def test_report_207_clearance_days_are_pinned_at_both_ends_of_the_capacity_sweep():
+    """The exact table, so a change to the rate law or the sweep cannot pass silently."""
+    from canine_onc.escape.l6_expansion_duration_requirement import (
+        CAPACITY_SWEEP_PER_DAY,
+        duration_requirement_table,
+    )
+
+    lo_cap, hi_cap = CAPACITY_SWEEP_PER_DAY
+    assert (lo_cap, hi_cap) == (0.0245, 1.476)
+    by_corner = {
+        (r.delivered_fraction, r.capacity_per_day): r.clearance_days
+        for r in duration_requirement_table()
+    }
+    assert [by_corner[(f, lo_cap)] for f in (1e-2, 1e-3, 1e-4, 1e-5, 1e-6)] == [
+        27.0,
+        47.0,
+        68.0,
+        88.0,
+        109.0,
+    ]
+    assert [by_corner[(f, hi_cap)] for f in (1e-2, 1e-3, 1e-4, 1e-5, 1e-6)] == [
+        3.0,
+        13.0,
+        31.0,
+        52.0,
+        72.0,
+    ]
+
+
+def test_report_207_names_the_fourth_transfer_class_defect_and_closes_nothing_by_naming_it():
+    """Correction two is a quantity-class transfer; naming it is not a repair."""
+    from canine_onc.escape.l6_expansion_duration_requirement import (
+        MEASURED_CANINE_EXPANSION_FOLD,
+        the_span_was_a_quantity_class_transfer,
+    )
+
+    span = the_span_was_a_quantity_class_transfer()
+    mean, sd = MEASURED_CANINE_EXPANSION_FOLD
+    assert span["span_low_end_fold"] == pytest.approx(mean - 2.0 * sd)
+    assert span["span_low_end_fold"] == pytest.approx(1.8)
+    assert span["the_two_are_different_random_variables"] is True
+    # The three earlier members of the transfer family are named, so the sequence is checked.
+    form = span["defect_form"]
+    assert "endpoint-class" in form
+    assert "arm-class" in form
+    assert "regimen-class" in form
+    # And naming it is explicitly not a closure.
+    assert "not a closure" in span["naming_it_does_not_close_anything"]
+    assert "annotated" in span["report_206s_sweep_is_therefore_not_withdrawn"]
+
+
+def test_report_207_persistence_finding_cuts_against_the_arm_and_cannot_decide_it():
+    """A finding against this session's own arm is recorded, with its trigger stated."""
+    from canine_onc.escape.l6_expansion_duration_requirement import the_persistence_refutation
+
+    r = the_persistence_refutation()
+    assert r["pmid"] == "42905522"
+    assert r["reports_a_canine_number"] is False
+    assert r["triggered"] is False
+    assert r["species"] == "mouse xenograft"
+    assert "canine measurement" in r["what_would_trigger_it"]
+    assert "does not meet the" in r["it_cannot_decide_the_route"]
+
+
+def test_report_207_sweep_is_unanimous_and_is_not_a_closure():
+    """ROBUSTLY_CLOSED on the capacity sweep, with the route still PARTIAL."""
+    from canine_onc.escape.l6_expansion_duration_requirement import (
+        decide_expansion_duration_requirement,
+        sweep_expansion_duration,
+        what_the_duration_requirement_does_not_establish,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_expansion_duration()
+    assert result.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert result.closed_fraction == 1.0
+    assert len(result.contingent_on) == 4
+    decision = decide_expansion_duration_requirement()
+    assert decision["route_status"] == "PARTIAL"
+    assert decision["sweep_verdict"] == "ROBUSTLY_CLOSED"
+    assert "L6 stays PARTIAL" in decision["status"]
+    limits = what_the_duration_requirement_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in limit for limit in limits)
+
+
+def test_report_207_duration_requirement_refuses_impossible_inputs():
+    """The dataclass and the solver both validate rather than return a number."""
+    from canine_onc.escape.l6_expansion_duration_requirement import (
+        DurationRequirement,
+        clearance_day_under_expansion,
+    )
+
+    with pytest.raises(ValueError, match="delivered fraction"):
+        DurationRequirement(
+            delivered_fraction=0.0,
+            capacity_per_day=0.0245,
+            clearance_days=10.0,
+            stoichiometry_days=20.0,
+        )
+    with pytest.raises(ValueError, match="serial killing capacity"):
+        DurationRequirement(
+            delivered_fraction=1e-3,
+            capacity_per_day=0.0,
+            clearance_days=10.0,
+            stoichiometry_days=20.0,
+        )
+    with pytest.raises(ValueError, match="delivered fraction"):
+        clearance_day_under_expansion(1.5, 0.0245)
+    with pytest.raises(ValueError, match="serial killing capacity"):
+        clearance_day_under_expansion(1e-3, -1.0)
+
+
+def test_report_207_an_effector_that_does_not_outgrow_the_bar_never_clears():
+    """The structural condition: expansion slower than the guarded bar returns no day at all."""
+    from canine_onc.escape.l6_expansion_duration_requirement import (
+        clearance_day_under_expansion,
+    )
+    from canine_onc.escape.l6_in_situ_expansion import expansion_rate_per_day
+    from canine_onc.escape.l6_non_binding_sweep import guarded_bar_per_day
+
+    bar = guarded_bar_per_day()
+    # A fold whose 14-day rate sits below the guarded bar: no capacity rescues it.
+    assert expansion_rate_per_day(1.05) < bar
+    assert clearance_day_under_expansion(1.0, 1.476, fold=1.05) is None
+    # And one whose rate sits above it clears even at the pessimistic capacity.
+    assert expansion_rate_per_day(19.0) > bar
+    assert clearance_day_under_expansion(1e-6, 0.0245, fold=19.0) == 109.0
+
+
+def test_report_207_claim_is_derived_and_not_load_bearing():
+    """A self-correction carries no closure weight."""
+    from canine_onc.escape.l6_expansion_duration_requirement import expansion_duration_claim
+
+    claim = expansion_duration_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False
+    assert claim.provenance.scope == "population"
+    assert len(claim.provenance.stipulated_inputs) == 5
+    assert "report_207" in claim.tags
+    assert "self_correction" in claim.tags
+
+
+def test_report_207_is_the_first_constant_to_own_the_governing_horizon():
+    """Four modules carry 1218 as a bare literal; report 207 declares the first owner."""
+    import pathlib
+    import re
+
+    from canine_onc.escape.l6_expansion_duration_requirement import GOVERNING_HORIZON_DAYS
+
+    assert GOVERNING_HORIZON_DAYS == 1218.0
+    root = pathlib.Path(escape.__file__).parent
+    owners: list[str] = []
+    literal_carriers: list[str] = []
+    for path in sorted(root.glob("*.py")):
+        text = path.read_text()
+        if re.search(r"(?m)^[A-Z][A-Z0-9_]*(?:\s*:[^=\n]+)?\s*=\s*1218(?:\.0)?\s*$", text):
+            owners.append(path.name)
+        elif "1218" in text:
+            literal_carriers.append(path.name)
+    assert owners == ["l6_expansion_duration_requirement.py"]
+    # The consolidation is NAMED and not performed: report 207 imports report 206, so report
+    # 206 cannot import this constant back without a cycle.
+    assert "l6_in_situ_expansion.py" in literal_carriers
+    assert "l6_steroid_substitution.py" in literal_carriers
+    assert "l6_predicate_composition.py" in literal_carriers
+
+
+def test_report_207_leaves_l6_partial_and_the_program_not_durable():
+    """The route is read, never asserted."""
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9

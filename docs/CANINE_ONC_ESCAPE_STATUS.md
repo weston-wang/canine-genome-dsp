@@ -6830,3 +6830,46 @@ clears is reports 150 and 189's defect.
 manufacture" to "a rate comparison the measured canine expansion wins by 2.1×, resting on one
 declared ex-vivo-to-in-vivo transfer". The arm is **priced, not demonstrated**: no canine product
 is shown to expand in vivo at that rate.
+
+## Report 207 — `l6_expansion_duration_requirement` (self-correction to report 206)
+
+**Route:** L6 (sanctuary), lymphoma. **Verdict unchanged: L6 PARTIAL, program NOT DURABLE**
+(read live from `program_closure_summary()`: 9 closed, `partial = ('L6',)`, `open = ()`).
+
+A two-sided self-correction to report 206, whose sides run in opposite directions.
+
+**Correction 1 (favours the arm).** Report 206 computed the time to reach the lowest canine-
+measured effector-to-target ratio while crediting no killing during expansion. Re-priced with the
+repository's own effector-limited law `dT/dt = g·T − c·E₀·exp(ρ_e·t)` and
+`effector_burden_coupling`'s derived `CAPACITY_SWEEP_PER_DAY = (0.0245, 1.476)`, clearance falls
+on days 27/47/68/88/109 (pessimistic capacity) and 3/13/31/52/72 (optimistic) at delivered
+fractions 10⁻²…10⁻⁶, against report 206's 32.8/53.5/74.2/94.9/115.6. Shorter at **all ten**
+corners. The duration requirement is **3–109 days of sustained expansion**, every corner inside
+the governing 1218-day horizon. Because the capacity is a declared lower bound, these are
+**upper** bounds on the requirement.
+
+**Correction 2 (against the arm).** Report 206 swept the in-vivo expansion *rate* over a
+dispersion belonging to the manufactured *dose* — a **quantity-class transfer**, fourth in the
+family after endpoint-class (193), arm-class (197) and regimen-class (205). The span's low end
+(1.8-fold) describes a manufacturing failure. The span is **annotated, not withdrawn**: removing
+it leaves the rate with no owned dispersion at all.
+
+**Countervailing finding.** According to PubMed, PMID 42905522
+([DOI](https://doi.org/10.1172/JCI193053), Lupo et al., *J Clin Invest* 2026) reports that CAR NK
+therapeutics have limited in vivo persistence. Murine xenograft, different platform, no canine
+number: direction-only evidence that bears on the one requirement report 206 left unstated and
+**cannot decide the route**. Recorded because it cuts against this session's own arm.
+`PERSISTENCE_SWEEP_DAYS = (1.0, 1000.0)` is confirmed a declared sweep, not a measured bracket —
+the repository owns no cellular-product persistence figure.
+
+**Sweep.** `sweep_expansion_duration()` is ROBUSTLY_CLOSED at 1.0000 over the capacity bracket at
+the 10⁻⁶ delivery corner. **Explicitly not a closure**, guarded in the docstring, four
+`contingent_on` entries, the limits, the claim note and a dedicated test. It shows only that the
+capacity is not the deciding quantity; the transferred expansion fold is.
+
+**Inventory.** 14 exports. Credits `effector_burden_coupling` (capacity sweep, manufactured dose),
+`l6_in_situ_expansion` (report 206: expansion fold, rate, stoichiometry), `l6_non_binding_sweep`
+(report 205: `guarded_bar_per_day`), `l6_intrathecal_arm` (`CNS_BURDEN_CELLS`). Declares
+`GOVERNING_HORIZON_DAYS = 1218.0`, the repository's first owner of that horizon (PMID 37756055);
+four modules carry it as a bare literal and the consolidation is named, not performed (report 207
+imports report 206, so the reverse import would cycle). 11 tests.
