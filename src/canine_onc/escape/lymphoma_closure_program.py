@@ -301,12 +301,56 @@ class ClosureConjunct:
             )
 
 
+@dataclass(frozen=True)
+class RefutationTest:
+    """A falsification test on a route: if TRIGGERED, the route is refuted, not merely unproven.
+
+    Report 034 established a rule that reports 105 onward restated as its converse. The rule is
+    that a finite median survival on the modelled regimen is **positive evidence of an open
+    route** -- because if kill exceeded growth the burden would fall without bound and survival
+    would not be finite. Report 105 turned that into "only a censored shape can close", which is
+    a different and much stronger claim: it demands real data of one specific shape before a
+    route may close at all.
+
+    Invariant 7 permits closure on "real data OR a rigorous model", and not one of this
+    programme's nine closed routes rests on canine survival data -- they close on rates and on
+    structural arguments. Report 201 therefore restores the rule to its stated form: a refutation
+    test, which can drive a status to OPEN when triggered and which says nothing when it is not.
+
+    An untriggered test must state what would trigger it, so it stays falsifiable rather than
+    becoming a formality.
+    """
+
+    name: str
+    statement: str
+    triggered: bool
+    evidence: str = ""
+    what_would_trigger_it: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.name.strip() or not self.statement.strip():
+            raise ValueError("a refutation test names itself and states its rule")
+        if self.triggered and not self.evidence.strip():
+            raise ValueError(
+                f"{self.name}: a TRIGGERED refutation must name the observation that fired it"
+            )
+        if not self.triggered and not self.what_would_trigger_it.strip():
+            raise ValueError(
+                f"{self.name}: an untriggered refutation must state what would trigger it, or it "
+                f"is a formality rather than a falsification test"
+            )
+
+
 #: Statuses from worst to best. The conjunctive gate may move a status DOWN this order and
 #: never up, which is what makes declaring conjuncts incapable of promoting a route.
 STATUS_ORDER: tuple[str, ...] = ("OPEN", "PARTIAL", "CLOSED")
 
 
-def _status_from_conjunction(sweep_status: str, conjuncts: tuple[ClosureConjunct, ...]) -> str:
+def _status_from_conjunction(
+    sweep_status: str,
+    conjuncts: tuple[ClosureConjunct, ...],
+    refutations: tuple[RefutationTest, ...] = (),
+) -> str:
     """Downgrade a sweep-derived status by the conjuncts the sweep does not test.
 
     **Monotone downward only.** The result is never better than ``sweep_status``, whatever the
@@ -318,6 +362,11 @@ def _status_from_conjunction(sweep_status: str, conjuncts: tuple[ClosureConjunct
     """
     if sweep_status not in STATUS_ORDER:
         raise ValueError(f"unknown status {sweep_status!r}")
+    # Report 201: a triggered refutation is decisive and drives the status to OPEN. This keeps the
+    # gate monotone downward -- OPEN is the bottom of STATUS_ORDER -- while making falsification
+    # expressible, which the conjunct vocabulary alone could not do.
+    if any(r.triggered for r in refutations):
+        return "OPEN"
     if not conjuncts:
         return sweep_status
     if all(c.met for c in conjuncts):
@@ -350,6 +399,7 @@ class RouteDecision:
     sweep_is_closure_test: bool = True
     candidate_mechanism: str = ""
     closure_conjuncts: tuple[ClosureConjunct, ...] = field(default_factory=tuple)
+    refutation_tests: tuple[RefutationTest, ...] = field(default_factory=tuple)
     notes: tuple[str, ...] = field(default_factory=tuple)
 
     def __post_init__(self) -> None:
@@ -371,7 +421,9 @@ class RouteDecision:
             # swept parameter could promote a route past requirements nobody evaluated. With no
             # conjuncts declared the gate is the identity and the original check is unchanged.
             expected = _status_from_conjunction(
-                _status_from_sweep(self.sweep_result), self.closure_conjuncts
+                _status_from_sweep(self.sweep_result),
+                self.closure_conjuncts,
+                self.refutation_tests,
             )
             if expected != self.status:
                 unmet = tuple(c.name for c in self.closure_conjuncts if not c.met)
@@ -381,6 +433,12 @@ class RouteDecision:
                     f"(unmet: {unmet or 'none'}); expected {expected}. Either the sweep is a "
                     f"magnitude probe (set sweep_is_closure_test=False) or the status is wrong"
                 )
+        if self.status != "OPEN" and any(r.triggered for r in self.refutation_tests):
+            raise ValueError(
+                f"{self.route}: status {self.status} with a TRIGGERED refutation "
+                f"{tuple(r.name for r in self.refutation_tests if r.triggered)} -- a refuted "
+                f"route is OPEN, not partially closed"
+            )
         if self.status == "CLOSED" and any(not c.met for c in self.closure_conjuncts):
             raise ValueError(
                 f"{self.route}: CLOSED with unmet conjuncts "
@@ -1163,28 +1221,42 @@ def _decide_l6() -> RouteDecision:
                 "corner stands at 1.0110x unguarded and 0.9002x guarded (reports 197, 198)"
             ),
         ),
-        ClosureConjunct(
-            name="shape",
+    )
+    # Report 201. The "shape" requirement was a CONJUNCT until this report and is now a
+    # REFUTATION TEST, which is what report 034 established. Its rule is that a finite median on
+    # the modelled regimen is positive evidence of an open route; report 105 restated that as
+    # "only a censored shape can close", which demands real data of one shape before the route
+    # may close at all. Invariant 7 permits "real data OR a rigorous model", and not one of this
+    # programme's nine closed routes rests on canine survival data. The test is untriggered: the
+    # only canine CNS population anchor did not receive the modelled regimen.
+    l6_refutations = (
+        RefutationTest(
+            name="finite_median_on_the_modelled_regimen",
             statement=(
-                "a CENSORED survival distribution, not a median: by the inversion's own form "
-                "k = bar - ln(10)*depth/median, no finite median reaches the bar however long "
-                "it is (report 034)"
+                "a finite median survival in a canine cohort ON THE MODELLED REGIMEN refutes "
+                "this route: by the inversion's own form k = bar - ln(10)*depth/median, a finite "
+                "median entails k < bar, because if kill exceeded growth the burden would fall "
+                "without bound and survival would not be finite (report 034, Result 1)"
             ),
-            met=False,
-            what_would_meet_it=(
-                "a canine cohort on the modelled regimen reported with censored survival. The "
-                "two censored dogs at >2583 d and 1218 d (PMID 37756055) are individuals, not "
-                "a distribution, and the only population anchor in the compartment is the "
-                "18-dog cohort's finite median (PMID 30022475), which report 034's rule "
-                "refuses"
+            triggered=False,
+            what_would_trigger_it=(
+                "a canine cohort treated with the modelled nitrosourea-plus-prednisolone backbone "
+                "reporting a finite median survival. The 18-dog, seven-institution cohort "
+                "(PMID 30022475) has a finite median but did NOT receive that regimen -- 15 of 18 "
+                "were treated beyond prednisone across surgery, chemotherapy and radiotherapy and "
+                "its authors decline to attribute outcome to modality -- so by report 179's "
+                "finding the two regimens cannot adjudicate each other and this test does not "
+                "fire. The two censored dogs at >2583 d and 1218 d (PMID 37756055) are "
+                "individuals rather than a distribution and cannot fire it either"
             ),
         ),
     )
     return RouteDecision(
         route="L6",
         name="CNS pharmacological sanctuary",
-        status=_status_from_conjunction(_status_from_sweep(res), l6_conjuncts),
+        status=_status_from_conjunction(_status_from_sweep(res), l6_conjuncts, l6_refutations),
         closure_conjuncts=l6_conjuncts,
+        refutation_tests=l6_refutations,
         mechanism=(
             "a lipophilic nitrosourea (nimustine) given WITH prednisolone, which itself "
             "crosses at phi ~0.40; two dogs with CSF-confirmed CNS lymphoma reached complete "

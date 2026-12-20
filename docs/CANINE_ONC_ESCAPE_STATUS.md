@@ -6565,3 +6565,34 @@ conclusions moved**, clearing corners that reports 157–176 published as failin
 report 199's gate exists to prevent, so the shared bracket still returns the retired reading, marked
 superseded, until each consumer is adjudicated. Report 105's convention holds: exactly one sweep
 decides L6, and it uses the corrected bracket. Per-consumer adjudication is named and not performed.
+
+### Report 201 — `l6_refutation_not_requirement` (restatement of a decision rule)
+
+**Status unchanged: 9 closed, L6 PARTIAL, 0 open, NOT DURABLE.**
+
+Report 034's Result 1 is a refutation rule — *a reported finite MST is positive evidence of an open
+route, not an absence of evidence*. Report 105 wrote it into L6's closure requirement as its converse
+("report 034 permits only a censored shape to close"), a demand for canine survival data as a
+condition of closure. Two independent grounds show the converse cannot stand: invariant 7 permits
+real data **or** a rigorous model, and **not one of the nine closed routes rests on canine survival
+data** (L1/L2 structural irrelevance, L3 composed NF-κB suppression, L4/L5/L7/L8/L9 rates under the
+margin guard, L10 no metabolic dependency).
+
+**Decision-core change.** `RefutationTest` added to `lymphoma_closure_program` beside
+`ClosureConjunct`; `_status_from_conjunction` gained a `refutations` argument and returns `"OPEN"`
+when any is triggered, before conjunct logic; `RouteDecision.refutation_tests` added with a guard
+raising on any non-OPEN status while a refutation is triggered. The gate stays monotone downward.
+
+**L6.** The `shape` conjunct was removed and re-stated as the untriggered refutation test
+`finite_median_on_the_modelled_regimen`. It is untriggered because the only canine CNS population
+anchor did not receive the modelled regimen (report 179's non-adjudication finding;
+`the_paths_cannot_adjudicate()` gives `the_regimens_differ = True`). L6 now carries two conjuncts —
+`barrier` (met, report 200) and `magnitude` (unmet) — and one untriggered refutation test.
+
+**The bar became stricter in one direction.** A canine cohort on the modelled regimen reporting a
+finite median now **refutes** L6 rather than leaving it PARTIAL.
+
+**Inventory.** `the_converse_propagated()` scans the escape package and reports 16 converse-citation
+sites in 8 modules; all 16 are left as written and are inventoried in LIMITATIONS. The
+`frames_a_requirement` classifier flagged all 16 and therefore discriminates nothing — recorded as a
+failed detector. Reports 034 and 200 carry superseding banners.

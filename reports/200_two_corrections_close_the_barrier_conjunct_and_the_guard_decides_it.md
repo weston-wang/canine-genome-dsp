@@ -1,5 +1,11 @@
 # Report 200 — Two corrections close the barrier conjunct, and the guard decides it
 
+> **Superseding note (report 201).** This report names three L6 conjuncts -- barrier (met),
+> magnitude and shape (unmet). Report 201 found the shape conjunct mis-specified: it was report
+> 034's refutation rule read backwards. It was withdrawn and re-stated as an untriggered
+> `RefutationTest`, so L6 now carries two conjuncts, one of them unmet. The route did not move;
+> the barrier arithmetic and the guard caveat below are unaffected.
+
 **Status:** computationally_predicted (CP-174). Route L6 remains **PARTIAL**.
 `program_closure_summary()` returns 9 closed / `('L6',)` partial / `()` open → **NOT DURABLE**.
 **One conjunct of three is now met — the first in ninety reports.** The route did not move.

@@ -25802,7 +25802,8 @@ def test_report_199_closes_the_one_parameter_path_to_a_false_durable_verdict() -
     # With the conjunction wired it does not.
     assert cf["status_with_the_conjunction_wired"] == "PARTIAL"
     assert cf["the_hole_is_closed"] is True
-    assert set(cf["unmet_conjuncts"]) == {"magnitude", "shape"}
+    # Report 201 withdrew the shape conjunct; this reads live state, so one remains.
+    assert set(cf["unmet_conjuncts"]) == {"magnitude"}
 
 
 def test_report_199_l6_is_unchanged_and_seven_routes_are_exposed_not_adjudicated() -> None:
@@ -25820,8 +25821,9 @@ def test_report_199_l6_is_unchanged_and_seven_routes_are_exposed_not_adjudicated
     assert len(rows) == 10
     l6 = next(r for r in rows if r.route == "L6")
     assert l6.status == "PARTIAL"
-    # Report 200 added the barrier conjunct, which it met; magnitude and shape remain unmet.
-    assert l6.n_conjuncts == 3
+    # Report 200 added the barrier conjunct, which it met; report 201 withdrew the shape one
+    # as mis-specified, leaving the met barrier conjunct and the unmet magnitude conjunct.
+    assert l6.n_conjuncts == 2
     assert l6.is_exposed is False  # it declares its conjunction now
 
     exposed = tuple(r.route for r in rows if r.is_exposed)
@@ -25918,7 +25920,8 @@ def test_report_200_the_gate_held_and_the_route_did_not_move() -> None:
 
     decision = decide_barrier_conjunct_closure()
     assert decision["conjuncts_met"] == ("barrier",)
-    assert set(decision["conjuncts_unmet"]) == {"magnitude", "shape"}
+    # Report 201 withdrew the shape conjunct; this reads live state, so it is one, not two.
+    assert set(decision["conjuncts_unmet"]) == {"magnitude"}
     assert decision["first_l6_conjunct_ever_met"] is True
     assert decision["l6_status"] == "PARTIAL"
     assert decision["route_moved"] is False
@@ -25931,18 +25934,23 @@ def test_report_200_the_gate_held_and_the_route_did_not_move() -> None:
 
 
 def test_report_200_l6_conjuncts_are_the_complete_stated_requirement() -> None:
-    """All three conjuncts are declared now, and the barrier one names its own caveat."""
+    """The declared conjuncts, and the barrier one names its own caveat.
+
+    Report 200 declared three; report 201 withdrew the shape conjunct as mis-specified and
+    re-stated it as a refutation test, so two remain here and the third is asserted in
+    ``test_report_201_l6_carries_one_unmet_conjunct_and_does_not_move``.
+    """
     from canine_onc.escape.lymphoma_closure_program import _decide_l6
 
     conjuncts = {c.name: c for c in _decide_l6().closure_conjuncts}
-    assert set(conjuncts) == {"barrier", "magnitude", "shape"}
+    assert set(conjuncts) == {"barrier", "magnitude"}
     barrier = conjuncts["barrier"]
     assert barrier.met is True
     # The guarded shortfall is inside the conjunct, because it decides the conjunct.
     assert "0.9295x" in barrier.evidence
     assert "does not apply the guard" in barrier.evidence
-    # The two unmet conjuncts each carry a remedy, as ClosureConjunct requires.
-    for name in ("magnitude", "shape"):
+    # Every unmet conjunct carries a remedy, as ClosureConjunct requires.
+    for name in ("magnitude",):
         assert conjuncts[name].met is False
         assert conjuncts[name].what_would_meet_it.strip()
 
@@ -25980,3 +25988,140 @@ def test_report_200_the_correction_is_scoped_to_l6s_sweep_not_the_shared_bracket
     result = sweep_measured_penetration()
     assert result.verdict.name == "ROBUSTLY_CLOSED"
     assert float(result.closed_fraction) == pytest.approx(1.0)
+
+
+def test_report_201_a_triggered_refutation_drives_the_status_to_open() -> None:
+    """Falsification made expressible, and still monotone downward."""
+    from canine_onc.escape.lymphoma_closure_program import (
+        STATUS_ORDER,
+        ClosureConjunct,
+        RefutationTest,
+        _status_from_conjunction,
+    )
+
+    fired = (
+        RefutationTest(
+            name="r", statement="s", triggered=True, evidence="a cohort reported a finite median"
+        ),
+    )
+    quiet = (
+        RefutationTest(
+            name="r", statement="s", triggered=False, what_would_trigger_it="such a cohort"
+        ),
+    )
+    met = (ClosureConjunct(name="c", statement="s", met=True, evidence="e"),)
+
+    # A triggered refutation is decisive from any starting status.
+    for status in STATUS_ORDER:
+        assert _status_from_conjunction(status, met, fired) == "OPEN"
+        assert _status_from_conjunction(status, (), fired) == "OPEN"
+        # An untriggered one says nothing.
+        assert _status_from_conjunction(status, (), quiet) == status
+        # Still monotone: never above the sweep's own status.
+        for conj in ((), met):
+            for refs in ((), quiet, fired):
+                out = _status_from_conjunction(status, conj, refs)
+                assert STATUS_ORDER.index(out) <= STATUS_ORDER.index(status)
+
+    # A refutation test must be honest in both directions.
+    with pytest.raises(ValueError):
+        RefutationTest(name="r", statement="s", triggered=True)
+    with pytest.raises(ValueError):
+        RefutationTest(name="r", statement="s", triggered=False)
+
+
+def test_report_201_a_refuted_route_cannot_be_partial() -> None:
+    """The second guard: a refuted route is OPEN, not partially closed."""
+    from canine_onc.escape.lymphoma_closure_program import RefutationTest, RouteDecision
+
+    fired = (
+        RefutationTest(
+            name="finite_median", statement="s", triggered=True, evidence="finite median observed"
+        ),
+    )
+    for status in ("CLOSED", "PARTIAL"):
+        with pytest.raises(ValueError, match="a refuted route is OPEN"):
+            RouteDecision(
+                route="X",
+                name="n",
+                status=status,
+                mechanism="m",
+                model="m",
+                requirement="r",
+                refutation_tests=fired,
+            )
+    # OPEN with a triggered refutation is accepted.
+    ok = RouteDecision(
+        route="X",
+        name="n",
+        status="OPEN",
+        mechanism="none: refuted",
+        model="m",
+        requirement="1.0/day",
+        refutation_tests=fired,
+    )
+    assert ok.status == "OPEN"
+
+
+def test_report_201_the_rule_was_carried_as_its_converse() -> None:
+    """Report 034 established a refutation; report 105 restated it as a data demand."""
+    from canine_onc.escape.l6_refutation_not_requirement import (
+        how_the_closed_routes_closed,
+        the_converse_propagated,
+        the_rule_and_its_converse,
+        why_the_stronger_reading_cannot_be_right,
+    )
+
+    pair = the_rule_and_its_converse()
+    assert "positive evidence of an open route" in pair["report_034_result_1"]
+    assert pair["what_the_rule_is"].startswith("a refutation test")
+    assert pair["what_the_restatement_is"].startswith("a data demand")
+    assert pair["the_second_does_not_follow_from_the_first"] is True
+
+    # Two independent grounds, the second from the programme's own practice.
+    grounds = why_the_stronger_reading_cannot_be_right()
+    assert grounds["n_closed"] == 9
+    assert grounds["n_resting_on_survival_data"] == 0
+    assert grounds["l6_was_alone_in_carrying_it"] is True
+    closed = dict(how_the_closed_routes_closed())
+    assert set(closed) == {"L1", "L2", "L3", "L4", "L5", "L7", "L8", "L9", "L10"}
+    assert "RATE" in closed["L4"] and "RATE" in closed["L9"]
+
+    # The converse is found in the source, not listed by hand.
+    sites = the_converse_propagated()
+    assert len(sites) == 16
+    assert len({s.module for s in sites}) == 8
+    assert all(s.line >= 1 for s in sites)
+
+
+def test_report_201_l6_carries_one_unmet_conjunct_and_does_not_move() -> None:
+    """A mis-specified requirement withdrawn, not a requirement met."""
+    from canine_onc.escape.l6_refutation_not_requirement import (
+        decide_refutation_not_requirement,
+        what_the_restatement_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6, program_closure_summary
+
+    decision = _decide_l6()
+    assert tuple(c.name for c in decision.closure_conjuncts) == ("barrier", "magnitude")
+    assert sum(1 for c in decision.closure_conjuncts if not c.met) == 1
+    assert len(decision.refutation_tests) == 1
+    test = decision.refutation_tests[0]
+    assert test.triggered is False
+    assert "did NOT receive that regimen" in test.what_would_trigger_it
+    assert decision.status == "PARTIAL"
+
+    d = decide_refutation_not_requirement()
+    assert d["unmet_conjuncts_before"] == 2
+    assert d["unmet_conjuncts_after"] == 1
+    assert d["the_remaining_conjunct_is_a_rate"] is True
+    assert d["got_easier"] is False
+    assert d["route_moved"] is False
+    assert d["sites_rewritten_here"] == 0
+    assert "REFUTE" in d["got_stricter_in_one_direction"]
+    assert len(what_the_restatement_does_not_establish()) == 8
+
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"

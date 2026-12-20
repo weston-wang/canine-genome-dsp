@@ -1,5 +1,13 @@
 # 034 — Adopting the branches' criterion: closure decided by model + sweep
 
+> **Superseding note (report 201).** Result 1 below is a *refutation* rule: a reported finite
+> MST is positive evidence of an open route. Report 105 restated it in L6's closure requirement
+> as its converse -- "report 034 permits only a censored shape to close" -- which does not
+> follow from it and which no other route in the programme is held to. Report 201 withdrew that
+> converse and re-stated Result 1 as the `RefutationTest` it always was. Sixteen prose sites
+> across eight modules still carry the converse framing; they are counted in report 201 and
+> deliberately left as written.
+
 **Claim level:** computationally_predicted. **Verdict tally unchanged: 156 OPEN / 71 PARTIAL / 23 CLOSED.**
 No cell changed status. What changed is the *basis*: seven diseases move from "open for want of a
 measurement" to **"open, demonstrated by model, and here is the fold-shortfall."**

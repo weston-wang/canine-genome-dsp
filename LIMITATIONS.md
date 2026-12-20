@@ -5598,3 +5598,34 @@ passing vacuously:
 3. **Two guard probes were selecting their target from live state** and so were testing the repository
    as much as the guard. They now fall back to the live contradiction — a status held below its sweep
    by an unmet conjunct — and assert which guard fired.
+
+## Report 201 — the shape conjunct was a converse, and the classifier that found it does not work
+
+`canine_onc.escape.l6_refutation_not_requirement` withdrew L6's `shape` closure conjunct — a demand
+for a censored canine survival distribution — on the ground that report 034's Result 1 is a
+*refutation* rule ("a reported finite MST is positive evidence of an open route") and that report
+105 wrote it into the requirement in its converse form. Limits of that act:
+
+- **The route did not move.** L6 remains PARTIAL with one unmet conjunct (`magnitude`, a rate of
+  0.0203/day of additional compartment kill from a named arm). `program_closure_summary()` still
+  returns 9 closed, `('L6',)` partial, **NOT DURABLE**.
+- **The bar is stricter in one direction, not looser.** A triggered `RefutationTest` drives a route
+  to OPEN; an unmet conjunct only withholds closure. A canine cohort on the modelled regimen
+  reporting a finite median would now refute L6 outright.
+- **The converse is still in the prose.** `the_converse_propagated()` finds 16 citation sites across
+  8 modules (`l6_brake_not_signal`, `l6_effector_reach`, `l6_finite_course_eradication`,
+  `l6_peripheral_nerve_sanctuary`, `l6_spatial_coverage_ceiling`, `l6_viroimmunotherapy_arm`,
+  `lymphoma_closure_program`, `radiotherapy_arm`). They are counted and deliberately not rewritten;
+  rewriting prose in the same act that changes the decision core is the propagation hazard report
+  200 established. **`l6_effector_reach.py:611` still carries rule and converse joined in one
+  string.**
+- **The `frames_a_requirement` classifier does not discriminate.** It flagged all 16 sites,
+  including `l6_brake_not_signal.py:38`, which merely reports an observed censored shape. Only the
+  site count is usable; each site needs a per-site reading. This is a failed detector, recorded as
+  one.
+- **The refutation test is not claimed to be complete.** `finite_median_on_the_modelled_regimen` is
+  the one refutation test L6 carries. Nothing establishes it is the only one it should carry, and
+  no other route in the programme declares any refutation test at all.
+- **The other nine routes' requirements are still unexamined.** Report 199 found seven closed routes
+  declare no conjunction whatsoever; this report did not adjudicate them, and did not check whether
+  any of them carries a mis-specified requirement of the same kind.

@@ -358,13 +358,17 @@ def decide_barrier_conjunct_closure() -> dict[str, object]:
         "status": (
             "L6'S BARRIER CONJUNCT IS MET ON TWO CORRECTIONS WIRED TOGETHER, UNGUARDED AND AT A "
             "PESSIMISTIC MARGIN OF 1.0224x THAT THE MARGIN GUARD WOULD WITHDRAW; THE MAGNITUDE "
-            "AND SHAPE CONJUNCTS ARE UNMET AND THE ROUTE STAYS PARTIAL"
+            "CONJUNCT IS UNMET AND THE ROUTE STAYS PARTIAL (report 201 withdrew the shape "
+            "conjunct as mis-specified and re-stated it as a refutation test, so this report's "
+            "original wording -- 'the magnitude and shape conjuncts are unmet' -- is superseded)"
         ),
         "what_would_close_the_route": (
             "the magnitude conjunct -- additional compartment kill from a named arm with a canine "
-            "rate -- and the shape conjunct, a censored canine survival distribution on the "
-            "modelled regimen. Neither is supplied by anything in this repository, and report 126's "
-            "corollary forbids closing the magnitude one with a delivery arm"
+            "rate. This report also named a shape conjunct, a censored canine survival "
+            "distribution on the modelled regimen; report 201 withdrew it as mis-specified and "
+            "re-stated report 034's Result 1 as the refutation test it actually is. Nothing in "
+            "this repository supplies the magnitude rate, and report 126's corollary forbids "
+            "closing it with a delivery arm"
         ),
     }
 

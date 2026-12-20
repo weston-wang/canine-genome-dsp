@@ -2738,6 +2738,21 @@
           "resolution": "the estimator correction is wired into corrected_phi_bracket and L6's deciding sweep alone; measured_phi_bracket still returns the retired reading, marked superseded, until each consumer is adjudicated",
           "per_consumer_adjudication": "named and not performed"
         }
+      },
+      {
+        "id": "CP-175",
+        "report": "reports/201_the_shape_requirement_was_report_034s_rule_read_backwards.md",
+        "module": "canine_onc.escape.l6_refutation_not_requirement",
+        "capability": "L6's shape closure conjunct -- a demand for a censored canine survival distribution -- is withdrawn as mis-specified: it was report 034's refutation rule ('a reported finite MST is positive evidence of an open route') written into the requirement in its converse form. It is re-stated as the untriggered RefutationTest 'finite_median_on_the_modelled_regimen'. RefutationTest is added to the decision core beside ClosureConjunct, with a monotone-downward gate that returns OPEN when any refutation is triggered and a guard refusing any non-OPEN status on a refuted route.",
+        "grounds": [
+          "invariant 7 permits real data OR a rigorous model; the converse converts that disjunction into a data conjunction for one route only",
+          "none of the nine closed routes rests on canine survival data: L1/L2 structural irrelevance, L3 composed NF-kB suppression, L4/L5/L7/L8/L9 rates under the margin guard, L10 no metabolic dependency",
+          "report 179's non-adjudication finding: the only canine CNS population anchor did not receive the modelled regimen, so the refutation test is untriggered"
+        ],
+        "effect_on_the_verdict": "none. L6 carries one unmet conjunct instead of two and remains PARTIAL; the programme remains NOT DURABLE with partial = ('L6',). In one direction the bar is stricter: a canine cohort on the modelled regimen reporting a finite median would now refute L6 outright, which an unmet conjunct could not do.",
+        "what_remains": "0.0203/day of additional compartment kill from a named arm with a canine rate, which report 126's corollary forbids a delivery arm from supplying",
+        "inventoried_not_corrected": "16 converse-citation sites across 8 modules, left as written; the frames_a_requirement classifier flagged all 16 and discriminates nothing, recorded as a failed detector",
+        "claim_level": "computationally_predicted"
       }
     ],
     "proposed": [
