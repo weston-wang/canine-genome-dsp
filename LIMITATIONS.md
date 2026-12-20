@@ -6355,3 +6355,48 @@ cells). Limits:
   of this.
 - **No conjunct, route or verdict moves.** `binding_stratum_served` stays **UNMET**, L6 stays
   **PARTIAL**, the programme stays **NOT DURABLE**.
+
+### Report 218 — the requirement reconciliation (`l6_requirement_reconciliation`)
+
+- **GRADE: DERIVED, AND THAT IS A LIMIT.** Every input is read from an owner inside this package.
+  No measurement, no transfer, no new biology. A reader looking for evidence about canine nerve
+  should read reports 215 to 217 instead.
+- **THE RECONCILIATION CHANGES WHAT WOULD MEET THE CONJUNCT, NEVER WHETHER IT IS MET.**
+  `binding_stratum_served.met` is computed from `l6_site_resolution`'s structured booleans —
+  `reached_intraventricularly or reached_systemically`, both `False` — and not from any comparison
+  of an engagement fraction against a requirement. The conjunct stays **UNMET** on the same two
+  booleans.
+- **NO ENGAGEMENT FRACTION IS SUPPLIED.** Reports 203, 207, 210, 215, 216 and 217 each left it
+  unowned, and so does this one. The governing figure is what an arm would have to deliver.
+- **THE SMALLEST REQUIREMENT RESTS ON AN ARM THE PACKAGE REFUSES AT ITS WORST CORNER.** The
+  governing figure of 0.008315 exists only because report 197's recruitment-competent phagocytic
+  arm supplies most of the rate, and report 202 recorded that arm at **0.9002×** of the guarded
+  requirement at its worst measured E:T. Not circular — the composition lowers the residual rather
+  than meeting its own requirement — but declared, because a reader taking 0.83% without the
+  contingency is reading a number out of its basis.
+- **NEITHER OF THE OTHER TWO FIGURES IS WITHDRAWN.** Report 210's 0.702128 is correct for "what
+  does a trafficking arm need to clear the guarded bar unaided"; report 203's pessimistic corner of
+  0.543883 is correct for "does *this* composition close". Three figures, three questions. What was
+  wrong was comparing the first two as though they estimated one quantity.
+- **THE DECOMPOSITION IS NOT EXACT.** A composition factor of 12.0992 on the rate and a currency
+  factor (report 210's figure on report 203's basis is 0.153264) do not multiply to the 84.44× full
+  ratio, because `1 - exp(-q*dt)` is nonlinear. The residual factor of 18.43 is reported rather
+  than absorbed.
+- **THE CONJUNCT STILL HAS NO NATIVE UNIT.** Converting report 210's figure to report 203's basis
+  requires a dosing interval and an in vitro cytotoxicity that report 210's figure does not carry.
+  Both are passed as arguments and neither is intrinsic to the conjunct.
+- **THE `cns_access` CONTRADICTION IS NAMED AND NOT REPAIRED.** `ARM_TABLE` gives the tandem
+  CD19/CD20 effector `cns_access = 1.0` while `binding_subcompartment()` records
+  `reached_systemically = False` — the **maximum possible** disagreement about one arm and one
+  compartment, and report 208's predicate-versus-field finding at its extreme. The site record is
+  the load-bearing half, so no verdict changes today. Repairing it is report 210's named-not-built
+  per-stratum `cns_access`, now also needing a direction (report 216) and a transport mode
+  (report 217). Setting the number by hand would invent the quantity.
+- **REPORT 120'S RULE IS NOT WEAKENED.** It still governs the choice of **stratum** — the sealed
+  distal endoneurium sets the requirement, the CSF-facing proximal root is not credited. What is
+  refused is applying a **target**-side rule to the **arm** side, which would make every route's
+  requirement the worst arm's.
+- **`ClosureConjunct` IS UNCHANGED.** The disjunction still cannot be expressed in the structure,
+  which is why the reconciliation lives in a module. An `arm` field remains named and not built.
+- **BOTH SWEEPS STAY PARAMETER_SENSITIVE.** The closed fraction rises from 0.053447 to 0.707293 and
+  the verdict does not flip, because the swept quantity is unmeasured in every species.

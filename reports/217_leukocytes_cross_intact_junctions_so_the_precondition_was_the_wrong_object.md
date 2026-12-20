@@ -1,5 +1,13 @@
 # 217 — Leukocytes cross intact junctions, so the precondition reports 215 and 216 named was the wrong object
 
+> **RECONCILIATION PAID by report 218.** This report showed the conjunct's two requirement
+> figures give opposite robustness verdicts and declined to choose between them. Report 218
+> chooses, from the conjunct's own disjunction language: report 210's figure is an ALONE
+> requirement, report 203's a COMPOSED one, the composed bracket lies entirely below the alone
+> figure, and a disjunction is satisfied by its easiest disjunct -- so the minimum, 0.008315,
+> governs. This report's inverted baseline requirement of 0.73% should be read against that
+> governing figure rather than against report 210's.
+
 **Status:** computationally_predicted (CP-191). **Verdict effect: none.**
 `binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the lymphoma programme stays
 **NOT DURABLE**. Read `program_closure_summary()`; do not assert it.

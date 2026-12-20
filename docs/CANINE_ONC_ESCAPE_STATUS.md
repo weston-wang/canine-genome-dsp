@@ -7241,3 +7241,41 @@ the three mechanism results is canine and the transfer runs favourable, so the c
 
 `binding_stratum_served` stays **UNMET**, L6 stays **PARTIAL**, the programme stays **NOT DURABLE**.
 Seventeen exports; limits in `what_the_mechanism_does_not_establish()` (thirteen).
+
+### Report 218 — the requirement reconciliation (`l6_requirement_reconciliation`)
+
+Report 216 recorded, as its limit 9, that `binding_stratum_served` carries two requirement figures
+in different units; report 217 showed the choice between them flips the robustness verdict and
+declined to choose. **This report pays that debt.**
+
+The figures are **one formula at two compositions**. Report 210's `REQUIRED_NERVE_ENGAGEMENT` is,
+by its own comment, `guarded_bar / kill_per_day` for the tandem CD19/CD20 effector acting **alone**
+— a continuous rate-scaling fraction with no cycle conversion and no cytotoxicity divisor. Report
+203's `reach_required` is the **per-cycle** fraction a *second* effector must engage so that,
+composed with report 197's arm, only the **residual** is covered. Three differences: composition,
+currency, arm.
+
+**Report 203's 36 composition corners run from 0.008315266882387626 to 0.5438826274373161 — the
+whole bracket lies below report 210's 0.7021276595744682.** They are not in tension; they are
+ordered, exactly as composition predicts. The 84.44× gap decomposes into a composition factor of
+12.0992 and a currency factor (report 210's figure on report 203's daily, CIK-10:1 basis is
+0.153264), with a residual of 18.43 reported rather than absorbed because the cycle conversion is
+nonlinear.
+
+**Which governs: the minimum.** The conjunct's own statement names the chemotherapeutic and
+cellular-effector requirements as "two arms of a DISJUNCTION that ClosureConjunct cannot express",
+and a disjunction is satisfied by its easiest disjunct. **Report 120's rule does not say otherwise:
+it is a rule about the TARGET (the least accessible sub-population), and applying it across ARMS
+would make every route's requirement the worst arm's.** Report 120 still governs the choice of
+stratum.
+
+Declared cost: the governing figure rests on report 197's arm, itself at **0.9002×** of the guarded
+requirement at its worst E:T. Fourth finding: **`ARM_TABLE` gives the tandem effector `cns_access`
+= 1.0 while the site record says `reached_systemically = False`** — report 208's contradiction at
+its maximum, for the exact arm report 210 called inexpressible. Not repaired; repairing it is report
+210's per-stratum `cns_access`, now needing a direction and a transport mode too.
+
+The deciding sweep's closed fraction rises **0.0534 → 0.7073**, both still PARAMETER_SENSITIVE. The
+conjunct stays **UNMET** because its `met` is computed from structured booleans, not from this
+comparison. L6 stays **PARTIAL**, the programme stays **NOT DURABLE**. Grade **DERIVED**; 21
+exports; limits in `what_the_requirement_reconciliation_does_not_establish()` (eleven).

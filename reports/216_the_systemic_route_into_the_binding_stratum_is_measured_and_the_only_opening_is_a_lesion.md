@@ -1,5 +1,13 @@
 # 216 — The systemic route into L6's binding stratum is canine-measured at nil, and the only canine-measured opening is a nerve lesion
 
+> **DEBT PAID by report 218.** This report's limit 9 recorded that `binding_stratum_served`
+> carries two requirement figures in different units. Report 218 reconciles them: they are one
+> formula at two compositions, in two currencies, for two arms, and report 203's whole composed
+> bracket (0.008315 to 0.543883) lies ENTIRELY BELOW report 210's 0.702128. Since the conjunct is
+> arm-agnostic and its own statement names the arms as a disjunction, the MINIMUM governs. The
+> deciding sweep's closed fraction rises from 0.0534 to 0.7073, both still PARAMETER_SENSITIVE,
+> and the conjunct stays UNMET because its `met` is computed from structured booleans.
+
 > **GOVERNING STATEMENT CORRECTED by report 217.** This report's evidence stands. Its conclusion
 > that *an induced barrier opening is a precondition for a trafficking arm* does not: mononuclear
 > leukocytes cross the blood-nerve barrier paracellularly through INTACT endoneurial microvascular

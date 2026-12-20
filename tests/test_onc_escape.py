@@ -29259,3 +29259,191 @@ def test_report_217_the_correction_is_stated_and_nothing_moves():
     assert "FAVOURABLE to the route" in claim.provenance.transfer_direction
     assert claim.provenance.transferred_value is None
     assert len(claim.provenance.stipulated_inputs) == 3
+
+
+def test_report_218_both_requirement_figures_carry_their_basis():
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_requirement_reconciliation import (
+        RequirementBasis,
+        requirement_bases,
+    )
+
+    bases = requirement_bases()
+    assert len(bases) == 3
+    assert {b.report for b in bases} == {203, 210}
+    alone = next(b for b in bases if b.report == 210)
+    assert "ALONE" in alone.composition
+    assert "no cytotoxicity divisor" in alone.currency
+    composed = [b for b in bases if b.report == 203]
+    assert all("COMPOSED" in b.composition for b in composed)
+
+    good = {
+        "owner": "x",
+        "report": 210,
+        "figure": 0.5,
+        "currency": "a rate",
+        "composition": "ALONE",
+        "arm": "an arm",
+    }
+    RequirementBasis(**good)
+    # A figure without a currency and a composition is the defect this module is about.
+    with _pytest.raises(ValueError):
+        RequirementBasis(**{**good, "currency": ""})
+    with _pytest.raises(ValueError):
+        RequirementBasis(**{**good, "composition": ""})
+    with _pytest.raises(ValueError):
+        RequirementBasis(**{**good, "figure": 0.0})
+    with _pytest.raises(ValueError):
+        RequirementBasis(**{**good, "figure": 1.5})
+
+
+def test_report_218_the_composed_bracket_lies_entirely_below_the_alone_figure():
+    from canine_onc.escape.l6_arm_access_resolution import REQUIRED_NERVE_ENGAGEMENT
+    from canine_onc.escape.l6_requirement_reconciliation import (
+        alone_requirement,
+        composed_requirement_bracket,
+        the_bridge_between_the_two_figures,
+    )
+
+    # Report 210's figure is guarded_bar / tandem kill rate; recomputing it from its own inputs
+    # is a check that the stored constant has not drifted from its derivation.
+    assert alone_requirement() == pytest.approx(REQUIRED_NERVE_ENGAGEMENT, abs=1e-6)
+    lo, hi = composed_requirement_bracket()
+    assert lo == pytest.approx(0.008315266882387626)
+    assert hi == pytest.approx(0.5438826274373161)
+    # The two figures do not overlap: they are ordered, which is what composition predicts.
+    assert hi < alone_requirement()
+
+    bridge = the_bridge_between_the_two_figures()
+    assert bridge["recomputation_agrees"] is True
+    assert bridge["the_whole_composed_bracket_lies_below_the_alone_figure"] is True
+    assert bridge["full_ratio_alone_over_composed_low"] == pytest.approx(84.43837936959407)
+    assert bridge["composition_ratio_on_the_rate"] == pytest.approx(12.0992197315516)
+    assert bridge["alone_requirement_on_the_composed_basis"] == pytest.approx(0.15326388939260407)
+    # The nonlinear cycle conversion means the factors do not multiply to the full ratio; the
+    # residual is reported rather than absorbed.
+    assert "nonlinear" in bridge["why_the_decomposition_is_not_exact"]
+
+
+def test_report_218_the_currency_conversion_demands_its_two_missing_inputs():
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_requirement_reconciliation import (
+        alone_requirement_on_the_composed_basis,
+    )
+
+    # Converting report 210's figure needs an interval and a cytotoxicity it does not carry.
+    assert alone_requirement_on_the_composed_basis() == pytest.approx(0.15326388939260407)
+    assert alone_requirement_on_the_composed_basis(kill_fraction=0.98) < (
+        alone_requirement_on_the_composed_basis(kill_fraction=0.615)
+    )
+    with _pytest.raises(ValueError):
+        alone_requirement_on_the_composed_basis(interval_days=0.0)
+    with _pytest.raises(ValueError):
+        alone_requirement_on_the_composed_basis(kill_fraction=0.0)
+
+
+def test_report_218_the_minimum_governs_and_its_contingency_is_declared():
+    from canine_onc.escape.l6_requirement_reconciliation import (
+        THE_CONJUNCT_IS_A_DISJUNCTION_SO_THE_MINIMUM_GOVERNS,
+        composed_requirement_bracket,
+        report_120s_rule_is_about_the_target_not_the_arm,
+        the_governing_requirement,
+        the_minimum_rests_on_an_arm_that_fails_the_guard,
+    )
+
+    lo, _hi = composed_requirement_bracket()
+    gov = the_governing_requirement()
+    assert gov["governing_figure"] == pytest.approx(lo)
+    assert "DISJUNCTION" in THE_CONJUNCT_IS_A_DISJUNCTION_SO_THE_MINIMUM_GOVERNS
+    # Neither of the other two figures is withdrawn; three figures, three questions.
+    assert "remains correct for report 210's question" in gov["the_alone_figure_is_not_withdrawn"]
+    assert "right for" in gov["report_203s_pessimistic_corner_is_not_withdrawn_either"]
+
+    cont = the_minimum_rests_on_an_arm_that_fails_the_guard()
+    assert "0.9002x" in cont["the_arm_does_not_clear_alone"]
+    assert "lower the residual" in cont["why_that_is_not_circular"]
+    assert "two sub-bar arms can clear a bar" in cont["why_that_is_not_circular"]
+    assert "reading a number out of its basis" in cont["why_it_is_declared_anyway"]
+
+    # Report 120's rule is about the target, not the arm; conflating them is its own defect.
+    r120 = report_120s_rule_is_about_the_target_not_the_arm()
+    assert r120["what_it_is_about"].startswith("the TARGET")
+    assert r120["what_it_is_not_about"].startswith("the ARM")
+    assert "still governs the choice of STRATUM" in r120["what_is_unchanged"]
+
+
+def test_report_218_the_cns_access_contradiction_is_the_maximum_possible():
+    from canine_onc.escape.l6_requirement_reconciliation import the_cns_access_contradiction
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.program_simulation import ARM_TABLE
+
+    tandem = next(a for a in ARM_TABLE if "tandem" in a.name)
+    stratum = binding_subcompartment()
+    # 1.0 against False, about the same arm and the same compartment.
+    assert tandem.cns_access == 1.0
+    assert stratum.reached_systemically is False
+
+    c = the_cns_access_contradiction()
+    assert c["arm_table_cns_access"] == 1.0
+    assert c["reached_systemically"] is False
+    assert c["it_is_the_maximum_possible"] is True
+    assert "the site record" in c["which_one_is_load_bearing"]
+    assert "named-not-built per-stratum cns_access" in c["not_repaired_here"]
+
+
+def test_report_218_the_reconciliation_moves_the_sweep_and_not_the_conjunct():
+    from canine_onc.escape.l6_requirement_reconciliation import (
+        RECONCILING_THE_REQUIREMENT_DOES_NOT_MEET_IT,
+        decide_requirement_reconciliation,
+        reconciling_the_requirement_does_not_meet_it,
+        requirement_reconciliation_claim,
+        sweep_engagement_against_report_210,
+        sweep_engagement_against_the_governing_requirement,
+        what_the_requirement_reconciliation_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.robustness import RobustVerdict
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+    gov = sweep_engagement_against_the_governing_requirement()
+    old = sweep_engagement_against_report_210()
+    # Both PARAMETER_SENSITIVE; the reconciliation raises the closed fraction, it does not flip
+    # the verdict, because the quantity swept is still unmeasured.
+    assert gov.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert old.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert gov.closed_fraction == pytest.approx(0.7072927072927073)
+    assert old.closed_fraction == pytest.approx(0.05344655344655345)
+    assert gov.closed_fraction > old.closed_fraction
+    assert len(gov.contingent_on) == 3
+
+    nm = reconciling_the_requirement_does_not_meet_it()
+    assert nm["reached_intraventricularly"] is False
+    assert nm["reached_systemically"] is False
+    assert nm["so_the_conjunct_is"].startswith("UNMET")
+    assert "not whether it is met" in nm["what_the_reconciliation_changes"]
+    assert "structured booleans" in RECONCILING_THE_REQUIREMENT_DOES_NOT_MEET_IT
+
+    d = decide_requirement_reconciliation()
+    assert d["conjunct"]["status"] == "UNMET"
+    assert d["conjunct"]["route_status"] == "PARTIAL"
+    assert d["conjunct"]["programme_verdict"] == "NOT DURABLE"
+
+    limits = what_the_requirement_reconciliation_does_not_establish()
+    assert len(limits) == 11
+    assert any("THAT THE CONJUNCT MOVES" in limit for limit in limits)
+    assert any("THAT REPORT 210'S FIGURE WAS WRONG" in limit for limit in limits)
+    assert any("A BIOLOGICAL RESULT OF ANY KIND" in limit for limit in limits)
+
+    claim = requirement_reconciliation_claim()
+    assert claim.is_open is False
+    # DERIVED, not TRANSFERRED: every input is read from an owner inside the package.
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert len(claim.provenance.stipulated_inputs) == 2

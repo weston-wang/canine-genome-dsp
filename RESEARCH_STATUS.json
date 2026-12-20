@@ -3038,6 +3038,34 @@
           "cns_access per stratum, per direction (report 216) and per activation state -- report 210's repair, now with three qualifiers"
         ],
         "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. A requirement that becomes smaller and better-specified is not a requirement that is met (invariant 7); program_closure_summary() remains the only statement of the verdict."
+      },
+      {
+        "id": "CP-192",
+        "capability": "binding_stratum_served's two requirement figures are one formula at two compositions, report 203's whole composed bracket lies entirely below report 210's alone-figure, and under the conjunct's own disjunction language the minimum governs -- raising the deciding sweep's closed fraction 13.2-fold without moving the conjunct",
+        "report": "reports/218_the_two_requirement_figures_are_one_formula_at_two_compositions.md",
+        "module": "canine_onc.escape.l6_requirement_reconciliation",
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED",
+        "what_was_shown": [
+          "Report 210's REQUIRED_NERVE_ENGAGEMENT is, by its own comment, guarded_bar / kill_per_day for the tandem CD19/CD20 effector acting ALONE -- a continuous rate-scaling fraction with no cycle conversion and no cytotoxicity divisor. Recomputed from its inputs here as 0.7021276595744682, agreeing with the stored constant",
+          "Report 203's reach_required is the PER-CYCLE fraction a SECOND effector must engage so that, composed with report 197's recruitment-competent phagocytic arm, only the RESIDUAL is covered: (1 - exp(-q*dt)) / in-vitro cytotoxicity",
+          "Three named differences: composition (whole bar vs residual), currency (per-day rate vs per-cycle fraction divided by cytotoxicity), arm (tandem effector vs NK/CIK)",
+          "Report 203's 36 composition corners give required reaches from 0.008315266882387626 to 0.5438826274373161 -- THE WHOLE COMPOSED BRACKET LIES BELOW report 210's figure. The two are not competing estimates; they are ordered, exactly as composition predicts",
+          "The 84.43837936959407-fold gap decomposes into a composition factor of 12.0992197315516 on the rate and a currency factor (report 210's figure on report 203's daily CIK-10:1 basis is 0.15326388939260407), leaving a residual factor of 18.43162601518284 that is reported rather than absorbed because 1 - exp(-q*dt) is nonlinear",
+          "THE MINIMUM GOVERNS. binding_stratum_served's own statement names the chemotherapeutic and cellular-effector requirements as 'two arms of a DISJUNCTION that ClosureConjunct cannot express', and a disjunction is satisfied by its easiest disjunct. Deciding the conjunct against report 210's figure prices the hardest arm acting alone while an easier composed one is on the table",
+          "REPORT 120'S RULE IS ABOUT THE TARGET, NOT THE ARM, and conflating them is its own defect: applying a sub-population rule across arms would make every route's requirement the worst arm's, which is the opposite of what a therapeutic disjunction means. Report 120 still governs the choice of stratum",
+          "Declared contingency: the governing figure rests on report 197's arm, which report 202 recorded at 0.9002x of the guarded requirement at its worst measured E:T. Not circular -- the composition lowers the residual -- but declared",
+          "FOURTH FINDING: program_simulation.ARM_TABLE gives the tandem CD19/CD20 effector a cns_access of 1.0 while l6_site_resolution.binding_subcompartment() records reached_systemically=False. One says all of it, the other none of it, about the same arm and compartment -- report 208's predicate-versus-field contradiction at its MAXIMUM, for the exact arm report 210 called inexpressible. The site record is the load-bearing half, so no verdict changes today",
+          "The deciding sweep's closed fraction rises from 0.05344655344655345 to 0.7072927072927073; BOTH remain PARAMETER_SENSITIVE, because the swept quantity is unmeasured in every species",
+          "The collision guard caught its 14th real collision: what_the_reconciliation_does_not_establish is already owned by l6_taxonomy_reconciliation, and the new export was renamed rather than shadowing it"
+        ],
+        "left_unowned": [
+          "The engagement fraction itself. The governing figure is what an arm would have to deliver, not what any arm delivers",
+          "A native unit for the conjunct: converting report 210's figure needs a dosing interval and an in vitro cytotoxicity it does not carry, both passed as arguments here",
+          "The cns_access contradiction. Repairing it is report 210's per-stratum cns_access, now also needing a direction (report 216) and a transport mode (report 217)",
+          "An arm field on ClosureConjunct, which is why this reconciliation lives in a module rather than in the conjunct"
+        ],
+        "verdict_effect": "NONE. binding_stratum_served stays UNMET, L6 stays PARTIAL, the lymphoma programme stays NOT DURABLE. The conjunct's met is computed from l6_site_resolution's structured booleans and not from any requirement comparison, so the reconciliation changes WHAT WOULD MEET the conjunct and never WHETHER IT IS MET (invariant 7)."
       }
     ],
     "proposed": [
