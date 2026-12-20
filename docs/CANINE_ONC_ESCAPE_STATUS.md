@@ -5703,3 +5703,43 @@ the programme NOT DURABLE**.
 
 L1 and L2 close with no sweep; this is *not* an instance of the defect. Both close
 by irrelevance, and a structural argument has no parameter to sweep.
+
+### Report 180 — one drug's penetration times another drug's potency (L6, predicate)
+
+Module: `canine_onc.escape.l6_predicate_composition` (18 exports, 7 tests).
+Ledger entry CP-156, correcting CP-154 and CP-155.
+
+Answers the question report 179 deferred: is the predicate that would close L6 a
+coherent quantity? **No.** `_phi_closes` tests the *nitrosourea's* CNS penetration
+against `bar / 0.270`, where 0.270/day is *verdinexor* alone (that constant's own
+docstring, since report 108). The nitrosourea is priced at 0.150/day in the same
+table; verdinexor's `cns_access` is 0.05. `l6_schedule_closure` already pairs the
+nitrosourea's penetration with its own 0.150/day.
+
+| pairing | k_sys | required φ | corrected φ = 0.613447 |
+|---|---|---|---|
+| × verdinexor's rate — **as wired** | 0.270 | 0.3333 | clears by 84.0% |
+| × the nitrosourea's own rate | 0.150 | 0.6000 | clears by **2.2%** |
+| matched pair, guarded bar | 0.150 | 0.6600 | **fails by 7.1%** |
+| matched pair, duration criterion | 0.150 | **1.280–1.421** | **impossible** |
+
+**The more coherent the predicate, the further L6 sits from closure.** Report 178's
+correction closes the route only under the mispaired predicate: the estimator gain
+(2.74×) and the requirement increase (1.80×) nearly cancel, leaving the same shape
+as report 157's surviving corner — over the bare bar, under the guard.
+
+`ARM_TABLE`'s nitrosourea `cns_access = 0.60` sits close to 0.613447 but is
+**explicitly refused as corroboration**: it is a midpoint pick inside report 042's
+five-fold bracket, so its closeness measures the choice of bracket (report 150's
+rule).
+
+The two-dog evidence (PMID 37756055) was re-checked against the full text, since
+the abstract's `>` attaches only to the first figure. The repo's "censored" label
+**holds**: Case 1 censored at 2583 d without neurological symptoms; Case 2 died at
+1218 d of bladder transitional cell carcinoma and end-stage renal disease with no
+neurological relapse to day 1107 — a competing-risk death. Two dogs, zero
+CNS-lymphoma events, 3801 dog-days. The regimen was **four toxicity-limited
+infusions then no chemotherapy for years**, which is an eradication statement
+rather than a rate statement; pricing it is named and not attempted.
+
+Nothing is rewired. **L6 remains PARTIAL; the programme remains NOT DURABLE.**

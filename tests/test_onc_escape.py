@@ -23863,3 +23863,92 @@ def test_status_under_determination_wires_nothing_and_l6_stands() -> None:
     summary = escape.program_closure_summary()
     assert summary["partial"] == ("L6",)
     assert summary["verdict"] == "NOT DURABLE"
+
+
+def test_predicate_composition_pairs_two_different_drugs() -> None:
+    """phi is the nitrosourea's; the rate it is tested against is verdinexor's."""
+    rates = escape.arm_rates()
+    assert rates["predicate_uses_verdinexor"] is True
+    assert rates["verdinexor_kill_per_day"] == pytest.approx(0.27)
+    assert rates["nitrosourea_kill_per_day"] == pytest.approx(0.15)
+    # Verdinexor barely reaches the compartment at all, which is the point.
+    assert rates["verdinexor_cns_access"] == pytest.approx(0.05)
+    assert escape.the_predicate_pairs_two_drugs()[
+        "the_product_describes_no_agent_in_the_programme"
+    ] is True
+
+
+def test_predicate_composition_matched_pair_raises_the_threshold() -> None:
+    """Naming the right arm moves required phi from 0.3333 to 0.600."""
+    rows = {r.pairing: r for r in escape.required_phi_under_each_pairing()}
+    assert len(rows) == 3
+    wired = rows["phi(nitrosourea) x verdinexor's rate -- AS WIRED"]
+    matched = rows["phi(nitrosourea) x the nitrosourea's own rate"]
+    guarded = rows["the matched pair, against the guarded bar"]
+    assert wired.required_phi == pytest.approx(1.0 / 3.0)
+    assert matched.required_phi == pytest.approx(0.600)
+    assert guarded.required_phi == pytest.approx(0.660)
+    assert wired.clears is True
+    assert matched.clears is True
+    assert guarded.clears is False
+
+
+def test_predicate_composition_the_two_corrections_nearly_cancel() -> None:
+    """Report 178's gain is almost exactly undone by naming the right drug."""
+    cancel = escape.the_corrections_nearly_cancel()
+    assert cancel["margin_as_wired"] == pytest.approx(1.840339731047348)
+    assert cancel["margin_on_the_matched_pair"] == pytest.approx(1.022410961692971)
+    assert cancel["clears_the_guarded_bar"] is False
+    assert cancel["guarded_shortfall_fraction"] == pytest.approx(0.0705354893700263)
+    # Under the duration criterion no penetration at all suffices for this arm.
+    assert cancel["duration_criterion_is_satisfiable"] is False
+    assert all(v > 1.0 for v in cancel["required_phi_under_the_duration_criterion"].values())
+    assert cancel["the_more_coherent_the_predicate_the_further_from_closure"] is True
+
+
+def test_predicate_composition_two_dogs_are_censored_on_a_competing_risk() -> None:
+    """Case 2 died of bladder TCC, so both dogs are censored for the CNS endpoint."""
+    dogs = escape.the_two_dogs_are_censored_for_the_disease_specific_endpoint()
+    assert dogs["dogs"] == 2
+    assert dogs["cns_lymphoma_events"] == 0
+    assert dogs["dog_days_of_follow_up"] == pytest.approx(3801.0)
+    assert dogs["case_1_censored"] is True
+    assert dogs["case_2_censored"] is True
+    assert "COMPETING-RISK" in dogs["case_2_basis"]
+    assert dogs["the_repo_label_holds"] is True
+
+
+def test_predicate_composition_regimen_is_a_finite_toxicity_limited_course() -> None:
+    """Four dose-reduced infusions, then no chemotherapy for years."""
+    regimen = escape.the_regimen_is_a_finite_course()
+    assert regimen["infusions_per_course"] == 4
+    assert len(escape.CASE_1_NIMUSTINE_DOSES_MG_M2) == 4
+    assert len(escape.CASE_2_NIMUSTINE_DOSES_MG_M2) == 4
+    assert regimen["every_course_was_dose_reduced"] is True
+    assert regimen["case_1_opening_dose_exceeded_the_phase_i_dose"] == pytest.approx(2.0)
+    assert regimen["is_a_steady_state_kill"] is False
+    assert regimen["pricing_the_finite_course_is_not_attempted_here"] is True
+
+
+def test_predicate_composition_arm_table_access_cannot_corroborate() -> None:
+    """0.60 is a midpoint pick inside a five-fold bracket -- report 150's rule."""
+    access = escape.the_arm_table_access_cannot_corroborate()
+    assert access["arm_table_access"] == pytest.approx(0.60)
+    assert access["is_a_midpoint_pick_inside_a_bracket"] is True
+    assert access["can_corroborate_report_178s_corrected_phi"] is False
+
+
+def test_predicate_composition_wires_nothing_and_l6_stands() -> None:
+    """Nothing is rewired and L6 remains PARTIAL."""
+    decision = escape.decide_predicate_composition()
+    assert decision["predicate_pairs_two_drugs"] is True
+    assert decision["clears_the_bare_bar_on_the_matched_pair"] is True
+    assert decision["clears_the_guarded_bar"] is False
+    assert decision["predicate_rewired"] is False
+    assert decision["estimator_correction_wired"] is False
+    assert decision["route_moved"] is False
+    assert escape.predicate_composition_claim().provenance.grade is Grade.DERIVED
+    assert len(escape.what_the_composition_does_not_establish()) == 5
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"

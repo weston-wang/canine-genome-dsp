@@ -4820,3 +4820,26 @@ Corrects report 166's placeholder. Limits:
   untested conditions is raised and not answered. L1 and L2 close with no sweep,
   which is *not* an instance of the defect — both close by irrelevance, and a
   structural argument has no parameter to sweep.
+
+## Report 180 — the predicate composition defect
+
+- **L6's deciding predicate is not a coherent quantity, and it is not rewired.**
+  `_phi_closes` attenuates verdinexor's 0.270/day by the nitrosourea's CNS
+  penetration. The nitrosourea is priced at 0.150/day in the same table and
+  verdinexor's `cns_access` is 0.05. Report 180 records the defect and changes
+  nothing.
+- **Report 178's correction survives only under the mispaired predicate.** On the
+  matched pair the corrected φ clears the bare bar by 2.2% and fails the guarded
+  bar by 7.1%; under `l6_sphase_ceiling`'s duration criterion the required φ exceeds
+  1.0 and no penetration suffices. The estimator correction and the composition
+  defect very nearly cancel.
+- **The arm table's `cns_access = 0.60` is not corroboration.** It is a midpoint
+  pick inside report 042's five-fold bracket (0.194–0.994), as `l6_schedule_closure`
+  established first. Its closeness to 0.613447 measures the choice of bracket.
+- **The nitrosourea's 0.150/day is class pricing, not a canine measurement.** A
+  different rate moves the threshold again, in either direction.
+- **The evidence regimen is not the modelled regimen.** The two dogs received four
+  toxicity-limited infusions and then no chemotherapy for years. That is an
+  eradication statement, not a steady-state rate, and report 180 does not price it.
+- **The other routes are not audited for the same defect**, although
+  `BACKBONE_KILL_SWEEP` decides several of them.

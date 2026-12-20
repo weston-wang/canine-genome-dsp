@@ -2093,6 +2093,26 @@
         "grade": "DERIVED",
         "falsifier": "a second predicate in _decide_l6's status path that tests the compartment deficit or the survival shape; none exists as read",
         "not_examined": "whether the other nine routes' requirement strings also state conditions their statuses do not enforce"
+      },
+      {
+        "id": "CP-156",
+        "title": "L6's deciding predicate multiplies one drug's penetration by another drug's potency",
+        "report": "reports/180_one_drugs_penetration_times_another_drugs_potency.md",
+        "module": "canine_onc.escape.l6_predicate_composition",
+        "claim_level": "computationally_predicted",
+        "summary": "_phi_closes tests phi >= bar/0.270, where phi is the NITROSOUREA's CNS penetration (derived from ACNU's CSF half-life, PMID 9754986) and 0.270/day is VERDINEXOR alone, as BACKBONE_KILL_SWEEP's docstring has said since report 108. ARM_TABLE prices the nitrosourea at 0.150/day and verdinexor's cns_access at 0.05. The product therefore describes no agent in the programme. l6_schedule_closure already performs the same computation with the matched pair and notes that 0.600 x 0.150 lands on the bar to the digit.",
+        "corrects": [
+          "CP-154",
+          "CP-155"
+        ],
+        "consequence": "Naming the right arm raises required phi from 0.3333 to 0.600. Report 178's corrected phi low end of 0.613447 then clears the BARE bar by 2.2% and FAILS the guarded bar (0.660) by 7.1%. Under l6_sphase_ceiling's duration criterion the required phi is 1.280 at the seeding floor and 1.421 at its top -- above 1.0, so no penetration suffices for this arm at all. The more coherent the predicate, the further L6 sits from closure, and report 178's correction closes the route ONLY under the mispaired predicate. The surviving shape -- over the bare bar, under the guard -- matches report 157's surviving corner, recorded as a coincidence of shape and not as mutual confirmation.",
+        "corroboration_explicitly_refused": "ARM_TABLE's nitrosourea cns_access = 0.60 sits close to 0.613447 but is annotated in source as 'within report 042's derived phi bracket 0.194-0.994' -- a midpoint pick inside a five-fold bracket, which cannot corroborate another value in that bracket (report 150's rule). l6_schedule_closure named the midpoint problem first.",
+        "two_dog_evidence_verified": "PMID 37756055 full text checked because the abstract's '>' attaches only to the first figure. Case 1 censored at 2583 d without neurological symptoms; Case 2 died day 1218 of bladder transitional cell carcinoma and end-stage renal disease with no neurological relapse to day 1107 -- a COMPETING-RISK death, so censored for the disease-specific endpoint. Two dogs, zero CNS-lymphoma events, 3801 dog-days. The repo's 'censored' label holds, for a reason the abstract does not give.",
+        "regimen_reality": "Four toxicity-limited infusions (Case 1: 50/45/40/35 mg/m^2; Case 2: 35/35/32/30), dose-reduced for grade 2-3 myelosuppression, then NO chemotherapy for the remaining ~2430 and ~1100 days. Case 1's opening dose was 2.0x the phase-I dose. The model prices a continuous rate while the evidence regimen is a finite course, so the survival is an eradication statement rather than a rate statement. Pricing the finite course is named as the right question and NOT attempted.",
+        "deliberately_not_done": "The predicate is NOT rewired, report 178's estimator correction is NOT wired, and L6 is NOT moved. Changing which arm's rate _decide_l6 names alters the deciding predicate of a 250-cell conjunction and is left as its own reviewed act.",
+        "grade": "DERIVED",
+        "falsifier": "a statement in the programme that BACKBONE_KILL_SWEEP's top is intended as a hypothetical BBB-penetrant agent rather than verdinexor, or a canine measurement of the nitrosourea's systemic kill rate differing from 0.150/day",
+        "not_examined": "whether the other routes BACKBONE_KILL_SWEEP decides pair it with a matching penetration"
       }
     ],
     "proposed": [
