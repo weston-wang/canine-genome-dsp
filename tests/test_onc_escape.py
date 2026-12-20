@@ -14781,6 +14781,11 @@ def test_report_119_finding_counts_are_pinned() -> None:
     Raised to 9 at report 189: ``l6_marking_window_correction``'s docstring quotes the same 0.5792
     while explaining why discounting it by engagement is incoherent. Quoting a value in order to
     correct its use is still quoting it, and the detector is right to count it.
+
+    Raised to 10 at report 191, the same value again, for the same reason. Report 191 also had two
+    GENUINE unowned literals caught by this detector -- 0.8558 and 0.7093 hardcoded as a
+    ``requirement_before`` pair when ``requirement_at_share`` computes both -- and those were
+    fixed rather than pinned, which took the census from 30 findings back to 24.
     """
     from canine_onc.escape.defect_class_audit import (
         duplicate_ownership,
@@ -14791,7 +14796,7 @@ def test_report_119_finding_counts_are_pinned() -> None:
     assert len(unowned_rate_literals()) == 1
     assert len(duplicate_ownership()) == 13
     prose = prose_only_values()
-    assert len(prose) == 9
+    assert len(prose) == 10
     # Pin which values are involved, so a different value appearing still trips this test.
     assert {round(f.value, 4) for f in prose} == {0.4598, 0.717, 0.333, 0.5386, 0.5792}
     moved_it = {(f.module, round(f.value, 4)) for f in prose} - {
@@ -14801,6 +14806,7 @@ def test_report_119_finding_counts_are_pinned() -> None:
         ("orthogonal_arm_closure.py", 0.333),
     }
     assert moved_it == {
+        ("l6_sanctuary_burden_scope.py", 0.5792),
         ("l6_marking_window_correction.py", 0.5792),
         ("l6_cycle_conjunction.py", 0.5792),
         ("l6_marking_identifiability.py", 0.5386),
@@ -23065,7 +23071,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 239 report 176's FOLD band; 243 since report 188 declared
     # MECHANOPTOSIS_FREQUENCY_KHZ, genuinely in kHz and correctly typed. The substantive
     # invariant is below -- constant resolution must surface no finding the base scan missed.
-    assert result["constants_with_an_inferable_kind"] == 244
+    assert result["constants_with_an_inferable_kind"] == 245
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -24799,3 +24805,101 @@ def test_report_190_the_acoustic_dose_is_priced_on_the_mechanical_index() -> Non
     assert claim.provenance.grade is Grade.TRANSFERRED
     assert claim.load_bearing is True
     assert len(escape.what_the_measurement_does_not_establish()) == 9
+
+
+def test_report_191_the_requirement_was_scoped_to_the_whole_animal() -> None:
+    """Report 191: the cap is computed at a seeding share of 1.0, which the platform excludes."""
+    implied = escape.implied_seeding_share()
+    assert implied["share_the_requirement_uses"] == 1.0
+    low, high = implied["declared_range"]
+    assert 0.0 < low < high < 1.0
+    assert implied["the_two_beliefs_are_incompatible"] is True
+    # Three orders of magnitude at the pessimistic end, six at the other.
+    assert implied["orders_of_magnitude_pessimistic_end"] == 3.0
+    assert implied["orders_of_magnitude_optimistic_end"] == 6.0
+    # The sweep's top IS the whole-animal top; the defect is the default, not the sweep.
+    top = escape.the_sweep_top_assumes_the_whole_animal()
+    assert top["the_sweep_top_equals_the_whole_animal_top"] is True
+    assert top["the_sweep_itself_covers_the_compartment_range"] is True
+    assert "load-bearing default" in top["the_defect_is_the_reported_default_not_the_sweep"]
+    # The circularity verdict stands; only its scope is narrowed.
+    scope = escape.the_circularity_argument_does_not_cover_presentation()
+    assert scope["so_the_dismissal_does_not_transfer"] is True
+    assert "stands as written" in scope["neither_module_is_withdrawn"]
+    assert escape.the_burden_axis_is_circular()["verdict"] == "CIRCULAR"
+
+
+def test_report_191_rescoping_lowers_the_requirement_monotonically() -> None:
+    """Report 191: less burden in the compartment loosens the cap and lowers the requirement."""
+    from canine_onc.escape.cd47_phagocytic_arm import LETHAL_BURDEN_SWEEP
+    from canine_onc.escape.l6_marking_independence import _resident_rate_bracket
+
+    floor_rate, ceiling_rate = _resident_rate_bracket()
+    shares = (1e-6, 1e-5, 1e-4, 1e-3, 1.0)
+    ladder = [escape.requirement_at_share(s, floor_rate).required_marked_fraction for s in shares]
+    assert ladder == sorted(ladder), "a larger compartment burden must not lower the requirement"
+    # The whole-animal corner is the one every marking report quoted.
+    assert ladder[-1] == 0.8558
+    low, high = escape.declared_seeding_range()
+    assert escape.requirement_at_share(high, floor_rate).required_marked_fraction == 0.7819
+    assert escape.requirement_at_share(low, floor_rate).required_marked_fraction == 0.6603
+    # Two modules computing the same quantity must agree exactly, not to within a grid step.
+    assert (
+        escape.best_interval(floor_rate, 1.0).required_scrambled_fraction
+        == escape.requirement_at_share(1.0, floor_rate).required_marked_fraction
+    )
+    # A faster effector always needs less marking at the same share.
+    for share in shares:
+        fast = escape.requirement_at_share(share, ceiling_rate).required_marked_fraction
+        slow = escape.requirement_at_share(share, floor_rate).required_marked_fraction
+        assert fast < slow
+    assert escape.compartment_burden(1.0) == LETHAL_BURDEN_SWEEP[1]
+    for bad in (0.0, -0.1, 1.5):
+        with pytest.raises(ValueError):
+            escape.compartment_burden(bad)
+    with pytest.raises(ValueError):
+        escape.requirement_at_share(1e-4, 0.0)
+
+
+def test_report_191_the_irreducible_requirement_becomes_decidable() -> None:
+    """Report 191: report 177's UNDECIDABLE was an artefact of the seeding share."""
+    left = escape.the_irreducible_requirement_leaves_the_censored_region()
+    assert left["censoring_point"] == escape.CENSORING_POINT == 0.5
+    assert left["irreducible_at_a_seeding_share_of_one"] == 0.5792
+    assert left["inside_the_censored_region_at_a_share_of_one"] is True
+    # Below the censoring point at BOTH ends of the declared range, so throughout it.
+    assert left["below_the_censoring_point_throughout_the_declared_range"] is True
+    assert all(v < 0.5 for v in left["irreducible_across_the_declared_range"].values())
+    assert left["the_verdict_this_overturns"] == "UNDECIDABLE ON THE AVAILABLE STATISTIC"
+    # The overturned verdict is still what the owning module reports; it is not rewritten.
+    assert (
+        escape.decide_axis_exhaustion()["verdict_on_the_requirement"]
+        == "UNDECIDABLE ON THE AVAILABLE STATISTIC"
+    )
+    # Decidable is not closed: the irreducible corner grants a perfect effector outright.
+    assert "not an achievable state" in left["this_is_not_a_closure"]
+
+
+def test_report_191_the_arm_stays_refuted_across_the_whole_declared_range() -> None:
+    """Report 191: a correction that favoured the arm and still did not rescue it."""
+    monte = escape.monte_carlo_the_requirement_over_seeding()
+    # The binding corner -- floor rate, deliverable fraction -- is unanimous against.
+    binding = monte[monte["the_binding_corner"]]
+    assert binding["closed_fraction"] == 0.0
+    assert binding["verdict"] == "ROBUSTLY_OPEN"
+    assert binding["achieved_fraction"] == 0.24
+    assert monte["unanimous_in_the_closing_direction"] is False
+    assert monte["unanimous_in_the_refusing_direction"] is True
+    decided = escape.decide_sanctuary_burden_scope()
+    assert decided["measured_maximum_clears_the_binding_requirement_anywhere_in_range"] is False
+    assert decided["deliverable_maximum_clears_it_anywhere_in_range"] is False
+    assert decided["arm_status"] == "REFUTED ON MEASURED DATA"
+    assert decided["route_moved"] is False
+    assert decided["route_status"] == "PARTIAL"
+    assert decided["programme_verdict"] == "NOT DURABLE"
+    claim = escape.sanctuary_burden_scope_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1e-3
+    assert claim.provenance.scope_basis
+    assert len(escape.what_the_scope_correction_does_not_establish()) == 7

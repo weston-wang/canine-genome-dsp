@@ -2305,6 +2305,107 @@
         "programme_verdict": "NOT DURABLE",
         "negative_result": "The arm is refuted rather than closed or open. Recorded as a first-class output per AGENTS.md.",
         "remaining_lead": "the RhoA V14 corner shows the ceiling is contractility-limited, not intrinsic; no contractility agonist with endoneurial access is priced, and none is invented"
+      },
+      {
+        "id": "CP-165",
+        "title": "The L6 marking requirement is computed at a seeding share of 1.0, three to six orders of magnitude above the platform's own declared range; rescoping it overturns an UNDECIDABLE verdict but does not rescue the arm",
+        "module": "canine_onc.escape.l6_sanctuary_burden_scope",
+        "report": "reports/191_the_requirement_was_charging_the_compartment_for_the_whole_animal.md",
+        "claim_level": "computationally_predicted",
+        "corrects": [
+          "CP-164"
+        ],
+        "scope_of_correction": "the burden scope of the requirement quoted by every marking report from 134 to 190",
+        "route": "L6",
+        "disease": "lymphoma",
+        "subcompartment": "peripheral nerve (neurolymphomatosis)",
+        "the_defect": {
+          "requirement_computed_at_seeding_share": 1.0,
+          "source_of_that_share": "required_cycle_multiplier() defaults to LETHAL_BURDEN_SWEEP[1], the whole-animal presenting burden; SANCTUARY_BURDEN_SWEEP's top is the same figure",
+          "platform_declared_range": [
+            1e-06,
+            0.001
+          ],
+          "declared_range_owner": "reversible_antigen_loss.FLUX_SWEEP_RANGES['cns_seeding_fraction']",
+          "also_consumed_by": "l6_finite_course_eradication.cns_burden_at_presentation",
+          "orders_of_magnitude_overstated": [
+            3.0,
+            6.0
+          ],
+          "the_defect_is_the_load_bearing_default_not_the_sweep": true
+        },
+        "circularity_argument_not_withdrawn": "THE_BURDEN_AXIS_IS_CIRCULAR dismisses debulking by treatment, which requires the answer as its input. The burden at presentation is natural history, needs no arm, and is declared by the platform. The scope is narrowed, not contradicted.",
+        "requirement_rescoped": {
+          "floor_rate_binding": {
+            "share_1.0": 0.8558,
+            "share_1e-3": 0.7819,
+            "share_1e-6": 0.6603
+          },
+          "ceiling_rate": {
+            "share_1.0": 0.7093,
+            "share_1e-3": 0.6004,
+            "share_1e-6": 0.4438
+          },
+          "irreducible_one_minus_cap": {
+            "share_1.0": 0.5792,
+            "share_1e-3": 0.4453,
+            "share_1e-6": 0.2687
+          },
+          "whole_animal_corner_reproduces_l6_marking_window_correction_exactly": true
+        },
+        "verdict_overturned": {
+          "verdict": "UNDECIDABLE ON THE AVAILABLE STATISTIC",
+          "owner": "l6_axis_exhaustion.decide_axis_exhaustion",
+          "why_it_was_reached": "the irreducible requirement 0.5792 sits inside report 137's censored region above 0.5",
+          "what_is_true_instead": "below the censoring point at every share in the declared range; the undecidability was a property of the seeding share, not the statistic",
+          "decidable_is_not_closed": "that corner grants a perfect effector and complete growth arrest at once, which no arm supplies",
+          "owning_module_left_as_written": true
+        },
+        "monte_carlo": {
+          "parameter": "cns_seeding_fraction",
+          "range": [
+            1e-06,
+            0.001
+          ],
+          "scale": "log-uniform, endpoints included",
+          "n_samples": 2002,
+          "floor_rate_deliverable_0.24": {
+            "closed_fraction": 0.0,
+            "verdict": "ROBUSTLY_OPEN"
+          },
+          "floor_rate_measured_0.52": {
+            "closed_fraction": 0.0,
+            "verdict": "ROBUSTLY_OPEN"
+          },
+          "ceiling_rate_deliverable_0.24": {
+            "closed_fraction": 0.0,
+            "verdict": "ROBUSTLY_OPEN"
+          },
+          "ceiling_rate_measured_0.52": {
+            "closed_fraction": 0.4341,
+            "verdict": "PARAMETER_SENSITIVE"
+          },
+          "unanimous_in_the_closing_direction": false,
+          "binding_corner": "floor_rate, deliverable maximum"
+        },
+        "arm_status": "REFUTED ON MEASURED DATA",
+        "shortfall_after_correction": {
+          "binding": 1.504,
+          "binding_deliverable": 3.258
+        },
+        "canine_evidence_for_this_arm": 0,
+        "route_moved": false,
+        "route_status": "PARTIAL",
+        "programme_verdict": "NOT DURABLE",
+        "negative_result": "A correction that moved the governing requirement in the arm's favour and still did not rescue it. Recorded as a first-class output.",
+        "detector_caught_this_report": {
+          "finding": "two unowned rate literals: 0.8558 and 0.7093 hardcoded as a requirement_before pair",
+          "why_it_mattered": "requirement_at_share computes both exactly; typing them duplicated a value another module owns",
+          "fixed_not_pinned": true,
+          "census_effect": "30 findings / 14 prose / 3 unowned before the fix, 24 / 10 / 1 after",
+          "residual_drift": "one prose-only value (0.5792 in this module's docstring), the same class reports 188 and 189 recorded; re-pinned",
+          "typed_constants": "244 -> 245 (INTERVAL_GRID_DAYS)"
+        }
       }
     ],
     "proposed": [

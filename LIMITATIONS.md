@@ -5132,3 +5132,40 @@ Corrects report 166's placeholder. Limits:
 - `l6_mechanoptotic_marking_arm` still enforces the optical ceiling in code. Withdrawn in the
   record only; the code is left as evidence of the error.
 - **The route does not move.** Refuting an arm removes a candidate rather than supplying one.
+
+## Report 191 — the sanctuary burden scope (`l6_sanctuary_burden_scope`)
+
+- **The requirement every marking report from 134 to 190 quoted is computed at a seeding share
+  of 1.0.** `required_cycle_multiplier()` defaults to `LETHAL_BURDEN_SWEEP[1]`, the whole-animal
+  presenting burden, and `SANCTUARY_BURDEN_SWEEP`'s top is the same figure -- the state in which
+  every cell in the animal is inside the sanctuary. The platform declares the share separately
+  as (1e-6, 1e-3). Two parts of the same package hold incompatible beliefs, and the one setting
+  the requirement is the one with no seeding model.
+- **The defect is the load-bearing default, not the sweep.** The sweep spans one cell to the
+  whole animal, so the compartment range is inside it; what is mis-scoped is the value quoted.
+- **`THE_BURDEN_AXIS_IS_CIRCULAR` is NOT withdrawn.** Its argument is about debulking by
+  treatment, which is circular. The burden at presentation is natural history: no arm, no answer
+  as input. This narrows that argument's scope; it does not contradict it.
+- **An UNDECIDABLE verdict was an artefact.** `l6_axis_exhaustion` returned UNDECIDABLE ON THE
+  AVAILABLE STATISTIC because the irreducible requirement 0.5792 sits inside report 137's
+  censored region above 0.5. Rescoped, the irreducible requirement is 0.4453 at the pessimistic
+  end of the declared range and 0.2687 at the other -- below the censoring point throughout.
+  **Decidable is not closed**: that corner grants a perfect effector and complete growth arrest
+  at once, which no arm supplies.
+- **No canine measurement of peripheral-nerve seeding share exists.** The declared range is the
+  platform's CNS range, reused for a nerve compartment; the reuse is itself a transfer.
+- **Re-seeding during the course is not modelled.** If the compartment re-seeds systemically,
+  the effective burden rises and the requirement moves back up.
+- **No backbone reduction is credited** before marking starts -- the pessimistic choice.
+- **The arm stays refuted and the route does not move.** Across the declared range the binding
+  floor-rate requirement runs 0.6603 to 0.7819; report 190's 0.52 (transfection-only) and 0.24
+  (deliverable) clear none of it. The binding Monte Carlo corner is ROBUSTLY_OPEN 0/2002.
+- `l6_axis_exhaustion` and `l6_marking_independence` still report the uncorrected 0.8611 and
+  0.8558, deliberately left as written so the record of what was priced at which scope stays
+  legible.
+- **This report's own defect, caught by the report-119 detector and fixed rather than pinned.**
+  `decide_sanctuary_burden_scope` hardcoded `requirement_before = {0.8558, 0.7093}` when
+  `requirement_at_share(1.0, rate)` computes both exactly. The detector flagged them as unowned
+  rate literals; they are now computed. Census 30/14/3 before the fix, 24/10/1 after. One
+  prose-only value remains (0.5792 in the docstring), the same class reports 188 and 189
+  recorded, and is re-pinned rather than reworded. Typed constants 244 -> 245.

@@ -6170,3 +6170,36 @@ ON DURATION** -- settled by fixing a unit error, not by acquiring data.
 `programme_verdict: NOT DURABLE`. The one remaining lead is that the RhoA corner shows the
 ceiling is contractility-limited rather than intrinsic; no contractility agonist with
 endoneurial access is priced, and none is invented.
+
+### Report 191 — the requirement was charging the compartment for the whole animal (`l6_sanctuary_burden_scope`)
+
+`required_cycle_multiplier()` defaults to `LETHAL_BURDEN_SWEEP[1]` = 2.5e9, the **whole-animal**
+presenting burden, so the governing marking requirement is computed at a **seeding share of
+1.0**. The platform declares that share elsewhere as
+`FLUX_SWEEP_RANGES["cns_seeding_fraction"] = (1e-6, 1e-3)` -- three to six orders of magnitude
+lower -- and `l6_finite_course_eradication.cns_burden_at_presentation` consumes it.
+
+| Quantity | share 1.0 | share 1e-3 | share 1e-6 |
+|---|---|---|---|
+| compartment burden (cells) | 2.5e9 | 2.5e6 | 2.5e3 |
+| per-cycle cap | 0.4208 | 0.5547 | 0.7313 |
+| requirement, floor rate (**binding**) | **0.8558** @ 8.4 d | **0.7819** @ 6.8 d | 0.6603 @ 5.0 d |
+| requirement, ceiling rate | 0.7093 @ 3.2 d | 0.6004 @ 2.6 d | 0.4438 @ 2.0 d |
+| irreducible `1 - cap` | **0.5792** | **0.4453** | 0.2687 |
+
+`THE_BURDEN_AXIS_IS_CIRCULAR` is not withdrawn: it dismisses **debulking by treatment**, which
+needs the answer as its input. The burden at presentation is natural history and needs no arm.
+
+**An UNDECIDABLE verdict was an artefact.** `l6_axis_exhaustion` returned UNDECIDABLE ON THE
+AVAILABLE STATISTIC because 0.5792 sits inside report 137's censored region above 0.5. Rescoped,
+the irreducible requirement is below the censoring point at every share in the declared range.
+Decidable is not closed -- that corner grants a perfect effector and complete growth arrest at
+once.
+
+**The arm stays refuted.** Monte Carlo over the declared range, log-uniform, 2002 samples: the
+binding corner (floor rate, deliverable fraction 0.24) is **ROBUSTLY_OPEN 0/2002**; floor rate
+with the transfection-only 0.52 is also 0/2002; only ceiling rate with 0.52 moves
+(PARAMETER_SENSITIVE, 0.4341). `unanimous_in_the_closing_direction: False`.
+
+Report 190's refutation survives with the margin reduced from 1.65x to 1.50x at the binding
+corner. **`route_moved: False`, `route_status: PARTIAL`, `programme_verdict: NOT DURABLE`.**
