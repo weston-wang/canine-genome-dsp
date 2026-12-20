@@ -3076,6 +3076,16 @@
         "verdict_effect": "none. binding_stratum_served stays UNMET because met is computed from structured booleans; L6 stays PARTIAL; the lymphoma programme stays NOT DURABLE. Direction of the finding: NEITHER",
         "falsification": "a canine or transferable measurement of endoneurial leukocyte engagement at or above 0.008315266882387626 per cycle, graded at least TRANSFERRED with a stated direction, serves the deciding cell; the same measurement below it closes the route's last avenue",
         "note": "report 187's stale-claim scan fired on this module's own docstring (subjects 'peripheral nerve' and 'blood-nerve barrier'); both candidates are hand-triaged in stale_claim_audit._TRIAGE as SIBLING ON THE SAME OPEN PROBLEM and INCIDENTAL MENTION rather than edited out of the docstring, because tuning a candidate away is the defect that audit exists to catch. Coverage returns to 13 candidates / 13 entries, 0 unmatched, 0 assertions rewritten"
+      },
+      {
+        "id": "CP-194",
+        "claim": "L6's barrier conjunct reported a 7.05% shortfall because cns_kinetics' brain equilibration ceiling of 60 min is ASSUMED. Inverting the requirement gives an allowance of 49.05 min, and PMID 810575 measured BCNU's brain ECF-transcapillary exchange half-time at 0.8 min in rhesus caudate nucleus -- a time constant of 1.154 min in the package's own units, 42.5x below the allowance. A declared tenfold adverse penalty still gives a bracket of 0.8919-0.9880 whose pessimistic end clears the 0.660 requirement, and the sweep is ROBUSTLY_CLOSED at 1.0. Three transfers are named, one of them (efflux bounding influx) potentially adverse.",
+        "module": "canine_onc.escape.l6_measured_brain_equilibration",
+        "report": "reports/220_the_barrier_shortfall_was_an_assumed_ceiling_and_the_quantity_is_measured.md",
+        "grade": "TRANSFERRED",
+        "verdict_effect": "none today, and NOT WIRED on purpose. Report 208 scoped this conjunct to the intravascular/intraparenchymal stratum and not the binding peripheral-nerve stratum, so meeting it takes L6's unmet conjuncts from three to two; _status_from_conjunction is monotone downward so no barrier sweep can promote the route. L6 stays PARTIAL and the lymphoma programme stays NOT DURABLE. Direction of the finding: EASIER",
+        "note": "wiring would move 6 test assertions and 21 recorded conclusions across the 33 modules naming an unmet conjunct, which is the one-parameter re-blessing report 199's gate exists to stop; it is inventoried in what_wiring_this_would_touch() and is the next act. The figure is read from PMID 810575's indexed abstract (not in PubMed Central, not retrieved), so no error bounds are asserted and the tenfold inflation is a declared penalty, not a confidence interval",
+        "falsification": "a measured brain equilibration time constant for a chloroethylnitrosourea above 49.05 min in any species; or a demonstrated ~40-fold efflux/influx asymmetry at the brain capillary; or a measurement showing lomustine less permeable than carmustine"
       }
     ],
     "proposed": [

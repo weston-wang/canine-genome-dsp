@@ -23223,7 +23223,9 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # SHARE_LOST_IF_ONLY_THE_BACKBONE_SURVIVES. 279 -> 280 at report 215:
     # CANINE_BBB_ENHANCEMENT, held only to show it is the WRONG QUANTITY for L6's requirement.
     # 280 -> 281 at report 219: the mode-resolved access table's axis constant.
-    assert result["constants_with_an_inferable_kind"] == 281
+    # 281 -> 284 at report 220: PMID 810575's two exchange half-times, its slow-control
+    # bound and the declared adverse-transfer inflation.
+    assert result["constants_with_an_inferable_kind"] == 284
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -29629,6 +29631,175 @@ def test_mode_resolution_agrees_with_report_218_and_moves_nothing() -> None:
     effect = mode_resolution_does_not_meet_the_conjunct()
     assert effect["the_honest_direction_of_this_finding"].startswith("NEITHER")
     assert len(what_the_mode_resolution_does_not_establish()) == 12
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+
+def test_the_barrier_shortfall_is_the_assumed_equilibration_ceiling() -> None:
+    """Report 220: the 7.05% shortfall is a property of an ASSUMED bound, stated as a time."""
+    from canine_onc.escape.cns_kinetics import BRAIN_EQUILIBRATION_MINUTES
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        the_allowed_equilibration_minutes,
+        the_assumed_bound_is_contradicted,
+    )
+
+    c = the_assumed_bound_is_contradicted()
+    assert c["chemical_half_life_bound_minutes"] == 66.0
+    assert c["required_phi"] == pytest.approx(0.660, abs=1e-9)
+    assert c["assumed_phi_pessimistic"] == pytest.approx(0.613447, abs=1e-5)
+    # the conjunct's own stated shortfall, reproduced from the owners rather than quoted
+    assert c["shortfall_relative"] == pytest.approx(0.0705, abs=1e-4)
+    assert c["shortfall_absolute"] == pytest.approx(0.0466, abs=1e-4)
+    # and the same requirement inverted into a time
+    allowed = the_allowed_equilibration_minutes()
+    assert allowed == pytest.approx(49.0516, abs=1e-3)
+    assert BRAIN_EQUILIBRATION_MINUTES[1] > allowed, "the assumed ceiling exceeds the allowance"
+    assert c["assumed_ceiling_exceeds_the_allowance_by"] == pytest.approx(1.2232, abs=1e-3)
+
+
+def test_the_measured_equilibration_is_in_the_packages_own_units() -> None:
+    """tau = t_half / ln2 on PMID 810575's BCNU exchange half-time."""
+    import math
+
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        BCNU_TRANSCAPILLARY_HALF_TIME_MINUTES,
+        measured_equilibration_bracket_minutes,
+        measured_equilibration_time_constant_minutes,
+    )
+
+    assert BCNU_TRANSCAPILLARY_HALF_TIME_MINUTES == 0.8
+    tau = measured_equilibration_time_constant_minutes()
+    assert tau == pytest.approx(0.8 / math.log(2.0))
+    assert tau == pytest.approx(1.15416, abs=1e-5)
+    lo, hi = measured_equilibration_bracket_minutes()
+    assert lo == tau
+    assert hi == pytest.approx(tau * 10.0), "the declared tenfold adverse penalty"
+
+
+def test_the_measured_equilibration_meets_the_barrier_requirement_robustly() -> None:
+    """The sweep is ROBUSTLY_CLOSED across the penalised band, not just at the point value."""
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        corrected_phi_bracket_on_measured_equilibration,
+        sweep_penetration_on_the_measured_equilibration,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    lo, hi = corrected_phi_bracket_on_measured_equilibration()
+    assert lo == pytest.approx(0.891892, abs=1e-5), "pessimistic end AFTER the tenfold penalty"
+    assert hi == pytest.approx(0.988024, abs=1e-5)
+    assert lo >= 0.660, "the penalised pessimistic end still clears the guarded requirement"
+    res = sweep_penetration_on_the_measured_equilibration()
+    assert res.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert res.closed_fraction == 1.0
+    assert res.n_samples == 2002
+    # the sweep states what it is contingent on, including the one non-measured step
+    assert any("adverse penalty" in c for c in res.contingent_on)
+    assert any("symmetry" in c for c in res.contingent_on)
+
+
+def test_the_breaking_factor_is_reported_not_the_point_estimate() -> None:
+    """Report 220 argues by margin: the transfer would have to be wrong 42.5-fold."""
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        ADVERSE_TRANSFER_INFLATION,
+        the_breaking_inflation,
+    )
+
+    b = the_breaking_inflation()
+    assert b["breaking_factor"] == pytest.approx(42.5, abs=1e-6)
+    assert b["penalty_actually_applied"] == ADVERSE_TRANSFER_INFLATION == 10.0
+    assert b["margin_left_after_the_applied_penalty"] == pytest.approx(4.25, abs=1e-6)
+    assert b["breaking_factor"] > b["penalty_actually_applied"], (
+        "the applied penalty is smaller than the breaking factor, which is why the sweep closes"
+    )
+    assert "measured brain equilibration time constant" in b["what_would_actually_beat_it"]
+
+
+def test_the_slow_controls_rule_out_an_assay_floor() -> None:
+    """The same preparation resolved two-hour exchange, so 0.8 min is not a detection limit."""
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        BCNU_TRANSCAPILLARY_HALF_TIME_MINUTES,
+        SLOW_CONTROL_HALF_TIME_MINUTES_AT_LEAST,
+        THIOTEPA_TRANSCAPILLARY_HALF_TIME_MINUTES,
+        the_slow_controls_rule_out_an_assay_floor,
+    )
+
+    a = the_slow_controls_rule_out_an_assay_floor()
+    assert a["fast_compounds_minutes"] == (
+        BCNU_TRANSCAPILLARY_HALF_TIME_MINUTES,
+        THIOTEPA_TRANSCAPILLARY_HALF_TIME_MINUTES,
+    )
+    assert SLOW_CONTROL_HALF_TIME_MINUTES_AT_LEAST == 120.0
+    assert a["dynamic_range_demonstrated_fold"] == pytest.approx(150.0)
+    assert "detection floor" in a["the_control"]
+
+
+def test_the_favourable_transfer_names_all_three_axes_and_its_one_stipulation() -> None:
+    """A favourable move to a load-bearing bound must state its transfers and their directions."""
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        measured_brain_equilibration_claim,
+        the_symmetry_assumption,
+        the_three_transfers,
+    )
+
+    transfers = the_three_transfers()
+    assert len(transfers) == 3
+    assert {t["axis"] for t in transfers} == {"species", "agent", "direction of flux"}
+    agent = next(t for t in transfers if t["axis"] == "agent")
+    assert agent["direction"].startswith("CONSERVATIVE")
+    flux = next(t for t in transfers if t["axis"] == "direction of flux")
+    assert "ADVERSE" in flux["direction"], "the one transfer that could run against the finding"
+
+    sym = the_symmetry_assumption()
+    assert sym["status"].startswith("DECLARED, not measured")
+    assert "ATP-binding-cassette" in sym["how_it_could_fail"]
+
+    claim = measured_brain_equilibration_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is True
+    assert claim.provenance.transferred_value == 0.8
+    assert "810575" in claim.provenance.transferred_from
+    assert "FAVOURABLE" in claim.provenance.transfer_direction
+    assert "CONSERVATIVE" in claim.provenance.transfer_direction
+    assert "ADVERSE" in claim.provenance.transfer_direction
+    assert len(claim.provenance.stipulated_inputs) == 2
+    # the abstract-only provenance is declared, not hidden
+    assert "abstract" in claim.provenance.note
+
+
+def test_the_measured_equilibration_is_inventoried_and_not_wired() -> None:
+    """Report 220 does not move the route, and says exactly what wiring would cost."""
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        what_the_measured_equilibration_does_not_establish,
+        what_wiring_this_would_touch,
+        why_the_measured_equilibration_does_not_close_l6,
+    )
+    from canine_onc.escape.l6_measured_population import (
+        corrected_phi_bracket,
+        sweep_measured_penetration,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    # unwired: the route's own bracket and sweep are untouched
+    assert corrected_phi_bracket()[0] == pytest.approx(0.613447, abs=1e-5)
+    assert sweep_measured_penetration(bar=0.099).closed_fraction == pytest.approx(
+        0.8447, abs=1e-3
+    )
+
+    w = what_wiring_this_would_touch()
+    assert w["n_test_assertions_that_move"] == 6
+    assert w["n_prose_and_field_references_to_adjudicate"] == 21
+    assert "promote L6" in w["what_the_wiring_cannot_do"]
+    assert "report 199" in w["why_it_is_not_performed_here"]
+
+    r = why_the_measured_equilibration_does_not_close_l6()
+    assert r["conjuncts_unmet_before"] == ("barrier", "magnitude", "binding_stratum_served")
+    assert r["conjuncts_unmet_after_wiring"] == ("magnitude", "binding_stratum_served")
+    assert r["n_unmet_after"] == 2
+    assert r["the_honest_direction_of_this_finding"].startswith("EASIER")
+    assert len(what_the_measured_equilibration_does_not_establish()) == 13
 
     summary = program_closure_summary()
     assert summary["partial"] == ("L6",)

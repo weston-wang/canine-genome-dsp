@@ -7328,3 +7328,41 @@ Grade **DERIVED**; 20 exports; limits in `what_the_mode_resolution_does_not_esta
 `binding_stratum_served` stays **UNMET** — `met` reads structured booleans and resolving what they
 mean does not change what they return. L6 stays **PARTIAL**; the programme stays **NOT DURABLE**.
 Direction of the finding: **NEITHER**.
+
+### Report 220 — the barrier conjunct's 7.05% shortfall was an assumed ceiling, and the quantity is measured
+
+`l6_measured_brain_equilibration` answers the one lever L6's `barrier` conjunct names for itself.
+Inverting its requirement into a time: the conjunct is met **iff** the brain equilibration time
+constant is **≤ 49.05 min**. The owned bound is **60 min**, documented by `cns_kinetics` as
+**ASSUMED** — and after report 178 it was the bracket's only remaining width and the one quantity in
+the chain with no measurement behind it.
+
+**The measurement.** PMID 810575 (Blasberg, Patlak & Fenstermacher, 1975), ventriculocisternal
+perfusion in rhesus caudate nucleus: BCNU's brain **ECF–transcapillary exchange half-time is 0.8
+min** (thiotepa 1.0), against **> 2 h** for hydroxyurea and methotrexate in the same preparation.
+The slow controls rule out an assay floor (150-fold demonstrated range). The units are already the
+package's own: `t½ = ln2·V/PS` ⇒ `τ = 1.154 min`.
+
+**Argued by margin.** Breaking factor **42.5×**. A declared **tenfold adverse penalty** is applied
+before sweeping; the bracket becomes **0.8919–0.9880** and the penalised pessimistic end clears
+0.660 with 4.25× to spare. Sweep: **ROBUSTLY_CLOSED at 1.0** over 2002 samples. Three transfers are
+named — species (not argued tight), agent (**conservative**: BCNU's figure bounds the more
+lipophilic lomustine) and **direction of flux** (efflux measured, influx bounded; the one that could
+run adverse, needing ~40-fold asymmetry to decide, declared as the module's single non-measured
+load-bearing step).
+
+**It does not close L6.** Report 208 scoped this conjunct to the intravascular/intraparenchymal
+stratum, not the binding peripheral-nerve stratum whose barrier report 216 measured adversely.
+Meeting it takes the unmet count from three to two; `_status_from_conjunction` is monotone downward,
+so no barrier sweep can promote the route.
+
+**And it is not wired, on purpose.** The route's bracket still returns 0.613447 and its sweep is
+still PARAMETER_SENSITIVE at 0.8447. Wiring moves **6 test assertions** and **21 recorded
+conclusions** across the 33 modules naming an unmet conjunct — a one-parameter re-blessing of
+twenty-one findings, which is what report 199's gate exists to stop. Precedent: 178 found, 200 wired
+after the predicate was fixed. **The wiring is the next act and it is an adjudication.**
+
+Grade **TRANSFERRED** (favourable direction, all three transfers named, `transferred_value` 0.8,
+`transferred_from` PMID 810575); 24 exports; limits in
+`what_the_measured_equilibration_does_not_establish()` (thirteen). L6 stays **PARTIAL**; the
+programme stays **NOT DURABLE**. Direction of the finding: **EASIER** — the second in this sequence.

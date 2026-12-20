@@ -6450,3 +6450,48 @@ cells). Limits:
   Coverage returns to 13 candidates / 13 entries, none unmatched, 0 assertions rewritten.
   **Rewording the docstring to dodge the detector would have been the defect the audit exists
   to catch.**
+
+## Report 220 — the barrier shortfall was an assumed ceiling; the quantity is measured, and is NOT wired
+
+- **THE 7.05% SHORTFALL WAS A PROPERTY OF AN ASSUMPTION.** `cns_kinetics` documents
+  `BRAIN_EQUILIBRATION_MINUTES` as **ASSUMED** ("a highly permeable lipophilic small molecule
+  (minutes) to a sluggishly equilibrating one (an hour)"). Inverting the conjunct's requirement
+  through `pivot_equilibration_minutes` at report 178's 66-min bound gives an **allowance of 49.05
+  min**; the assumed ceiling of 60 exceeds it by exactly the 7.05% the conjunct reports. After
+  report 178 the bracket's only remaining width was the equilibration time — the one quantity in
+  the chain carrying no measurement at all.
+- **THE QUANTITY IS MEASURED.** PMID 810575 (Blasberg, Patlak & Fenstermacher, *J Pharmacol Exp
+  Ther* 195(1):73–83, 1975) measured BCNU's brain **extracellular-fluid–transcapillary exchange
+  half-time at 0.8 min** in rhesus caudate nucleus by ventriculocisternal perfusion — a time
+  constant of **1.154 min**, in the package's own units (`t½ = ln2·V/PS` ⇒ `τ = t½/ln2 = V/PS`).
+- **THE SLOW CONTROLS MAKE IT USABLE.** Hydroxyurea and methotrexate in the same preparation: **> 2
+  h**. A method that resolves two-hour exchange is not reporting 0.8 min as its floor; the
+  demonstrated range is **150-fold**.
+- **IT IS ARGUED BY MARGIN, NOT BY POINT ESTIMATE.** Breaking factor **42.5×**. A declared tenfold
+  adverse penalty is applied before sweeping, giving a bracket of **0.8919–0.9880**, whose
+  pessimistic end clears the 0.660 requirement with 4.25× to spare. The sweep is **ROBUSTLY_CLOSED
+  at 1.0**. **The number to argue with is 42.5**, not the imperfection of the transfer.
+- **THREE TRANSFERS, ONE OF THEM POTENTIALLY ADVERSE.** Species (rhesus→dog, not argued tight);
+  agent (BCNU→lomustine, **conservative** because lomustine is more lipophilic, so BCNU's figure is
+  an upper bound on τ); **direction of flux (efflux measured, influx bounded)** — holds for passive
+  diffusion, could fail with an ABC efflux transporter, and would need ~40-fold asymmetry to decide.
+  The flux symmetry is the **single load-bearing step here that is not a measurement** and is
+  carried in the claim's `stipulated_inputs`.
+- **IT DOES NOT CLOSE L6, AND NOT EVEN THE GOVERNING STRATUM'S BARRIER.** Report 208 scoped this
+  conjunct to the intravascular/intraparenchymal stratum; the binding peripheral-nerve stratum's
+  barrier was measured separately and adversely by report 216. Meeting `barrier` takes the unmet
+  count from **three to two**. `_status_from_conjunction` is monotone downward, so there is no path
+  to a CLOSED L6 **by construction**.
+- **IT IS DELIBERATELY NOT WIRED.** The route's bracket still returns 0.613447 and its sweep is
+  still PARAMETER_SENSITIVE at 0.8447. Wiring would move **6 test assertions** and **21 recorded
+  conclusions** naming `barrier` among L6's unmet conjuncts, across the 33 modules that mention an
+  unmet conjunct. **Re-blessing twenty-one findings by moving one parameter is the defect report
+  199 built its gate against**, and `measured_phi_bracket()` still returns its retired reading for
+  exactly that reason. Precedent: report 178 found, report 200 wired — after the predicate defect
+  was separately fixed. **The wiring is the next act and it is an adjudication, not an edit.**
+- **THE FIGURE IS READ FROM AN INDEXED ABSTRACT.** PMID 810575 is not in PubMed Central and was not
+  retrieved. Any error bounds the primary article states are not in hand and none is asserted. The
+  tenfold inflation is a **declared penalty, not a confidence interval.**
+- **THIS IS THE SECOND EASIER FINDING IN A MOSTLY HARDER SEQUENCE**, and the asymmetry is itself
+  worth suspicion. It is recorded with its breaking factor so a reader can attack the number rather
+  than the direction.
