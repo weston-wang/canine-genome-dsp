@@ -18,14 +18,23 @@ one route the prohibition governs is the one route that is not closed. That is t
 report establishes, and it is the same class as report 232's registry split, one layer deeper:
 a stated rule with no enforcement.
 
-The flagged None is in the arm's own paper
--------------------------------------------
-``the_linear_reach_model_is_the_wrong_model()`` returns
-``measured_kd_for_the_canine_construct: None`` and ``occupancy()`` says it is "not used to
-grant the arm any reach, because no K_D for the canine construct in hand has been measured
-here". It has been measured, in the paper the arm is already built from. **PMID 27856424**
-(Weiskopf, Anderson, Ito et al., *Cancer Immunol Res* 2016), the source
-``cd47_phagocytic_arm`` names for the arm's rate, reports:
+The constant is owned, and the prohibition's own diagnostic cannot see it
+------------------------------------------------------------------------
+**Report 152 already owns this constant.** ``l6_measured_blockade_constant`` declares
+``CANINE_BLOCKADE_IC50_NM``, ``IC50_MASS_NG_PER_ML``, ``CANINE_BINDING_EC50_NM``,
+``EC50_MASS_NG_PER_ML`` and ``MURINE_DAILY_DOSE_UG``, records the molar-mass discrepancy, gives
+the Cheng-Prusoff reason why the IC50 is the conservative choice, and opens with "Eighteen
+reports asserted the absence of a number that was in the paper they all cite." **This module's
+first draft was the nineteenth, and the constants below are now ALIASES that read from report
+152's owner rather than second declarations** (see :func:`the_constant_was_already_owned`).
+
+What survives, and it is a different defect: ``the_linear_reach_model_is_the_wrong_model()``
+still returns ``measured_kd_for_the_canine_construct: None``, and ``occupancy()`` still says it
+grants the arm no reach "because no K_D for the canine construct in hand has been measured
+here", **while a sibling module in the same package owns the number**. The prohibition's own
+diagnostic is blind to its own fix -- report 220's unwired-quantity class, not an absent
+measurement. The figures, from **PMID 27856424** (Weiskopf, Anderson, Ito et al., *Cancer
+Immunol Res* 2016), the source ``cd47_phagocytic_arm`` names for the arm's rate, are:
 
 * CV1-hIgG4 binds yeast-displayed **canine** CD47 with an **EC50 of 741 pM (56.33 ng/mL)**;
 * CV1-hIgG4 antagonises **canine** CD47 against labelled **canine** SIRPalpha tetramers with
@@ -34,7 +43,7 @@ here". It has been measured, in the paper the arm is already built from. **PMID 
   not Hu5F9-G4 is the arm.
 
 Canine target, canine competitor, the same construct, the same paper. This is not a transfer
-and it needs no orthology argument.
+and it needs no orthology argument -- and report 152 established that, not this report.
 
 The saturating model, instantiated
 -----------------------------------
@@ -69,12 +78,16 @@ in the arm's favour; the construct's canine half-life is unowned, so that direct
 and **not banked** -- sweeping an unowned quantity to find a clearing corner is report 197's
 defect and this report does not have that shape.
 
-An inconsistency in the source
--------------------------------
+An inconsistency in the source, recorded by report 152
+-------------------------------------------------------
 The two unit pairs imply different molar masses: 405.2/2.92 = **138.77 kDa** from the IC50,
-56.33/0.741 = **76.02 kDa** from the EC50, a **1.825-fold** disagreement most likely from a
-monomer-versus-bivalent convention the source does not state. Every figure here is computed in
-**mass units**, which the inconsistency does not touch. It is recorded rather than resolved.
+56.33/0.741 = **76.02 kDa** from the EC50, a **1.825-fold** disagreement.
+``l6_measured_blockade_constant.the_source_conversions_disagree`` already records this, lists
+monomer-versus-bivalent species, glycosylation and an arithmetic slip as causes it declines to
+adjudicate, and declines to resolve it. :func:`the_implied_molar_masses_disagree` here
+**delegates to that owner** rather than restating it, and this module's first draft named one
+cause as "most likely" where the owner correctly names three and adjudicates none. Every figure
+here is computed in **mass units**, which the inconsistency does not touch.
 
 What this does not do, and the three reasons are all admissible
 ----------------------------------------------------------------
@@ -116,6 +129,14 @@ from canine_onc.escape.l6_effector_reach import (
     occupancy,
     required_linear_reach,
 )
+from canine_onc.escape.l6_measured_blockade_constant import (
+    CANINE_BINDING_EC50_NM,
+    CANINE_BLOCKADE_IC50_NM,
+    EC50_MASS_NG_PER_ML,
+    IC50_MASS_NG_PER_ML,
+    MURINE_DAILY_DOSE_UG,
+    the_source_conversions_disagree,
+)
 from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 from canine_onc.escape.orthogonal_arm_closure import L6_IS_NOT_CLOSED
 from canine_onc.escape.robustness import sweep
@@ -136,6 +157,7 @@ __all__ = [
     "occupancy_profile",
     "sweep_the_distribution_volume",
     "the_blocking_quantity_was_misidentified",
+    "the_constant_was_already_owned",
     "the_forbidden_model_claim",
     "the_implied_molar_masses_disagree",
     "the_linear_model_verdict_at_the_nerve",
@@ -153,23 +175,28 @@ __all__ = [
 # finding (see the_implied_molar_masses_disagree).
 # ---------------------------------------------------------------------------
 
-#: CV1-hIgG4 antagonism of canine CD47 against labelled canine SIRPalpha tetramers (nmol/L).
-CANINE_CD47_ANTAGONISM_IC50_NM: float = 2.92
+#: ALIAS of ``l6_measured_blockade_constant.CANINE_BLOCKADE_IC50_NM`` (report 152), not a second
+#: owner: CV1-hIgG4 antagonism of canine CD47 against labelled canine SIRPalpha tetramers
+#: (nmol/L). Declared as a literal in this module's first draft, which was a duplicate-ownership
+#: defect against AGENTS.md's reuse rule; rewired to the owner.
+CANINE_CD47_ANTAGONISM_IC50_NM: float = CANINE_BLOCKADE_IC50_NM
 
-#: The same IC50 as the source also reports it, in ng/mL. Mass units are used throughout.
-CANINE_CD47_ANTAGONISM_IC50_NG_ML: float = 405.2
+#: ALIAS of ``l6_measured_blockade_constant.IC50_MASS_NG_PER_ML``. Mass units are used
+#: throughout this module.
+CANINE_CD47_ANTAGONISM_IC50_NG_ML: float = IC50_MASS_NG_PER_ML
 
-#: CV1-hIgG4 binding to yeast-displayed canine CD47 (pmol/L).
-CANINE_CD47_BINDING_EC50_PM: float = 741.0
+#: ALIAS of ``l6_measured_blockade_constant.CANINE_BINDING_EC50_NM``, converted to pmol/L.
+CANINE_CD47_BINDING_EC50_PM: float = round(CANINE_BINDING_EC50_NM * 1000.0, 6)
 
-#: The same EC50 as the source also reports it, in ng/mL.
-CANINE_CD47_BINDING_EC50_NG_ML: float = 56.33
+#: ALIAS of ``l6_measured_blockade_constant.EC50_MASS_NG_PER_ML``.
+CANINE_CD47_BINDING_EC50_NG_ML: float = EC50_MASS_NG_PER_ML
 
-#: The load-bearing in-vivo dose: 250 ug of CV1-hIgG4 per mouse, DAILY, PMID 27856424.
-#: This is the arm whose censored survival (50% disease-free at 200 days) licenses the rate
+#: ALIAS of ``l6_measured_blockade_constant.MURINE_DAILY_DOSE_UG``: the load-bearing in-vivo
+#: dose, 250 ug of CV1-hIgG4 per mouse, DAILY, PMID 27856424. This is the arm whose censored
+#: survival (50% disease-free at 200 days) licenses the rate
 #: ``cd47_phagocytic_arm.net_rate_bracket`` derives, so it is the dose the requirement is
 #: tested against rather than a dose chosen here.
-CV1_DOSE_PER_MOUSE_UG: float = 250.0
+CV1_DOSE_PER_MOUSE_UG: float = MURINE_DAILY_DOSE_UG
 
 #: Volume-of-distribution span for a ~76-139 kDa Fc fusion in a mouse, mL: plasma volume to
 #: extracellular fluid. **STIPULATED, not measured, and swept.** A protein of this size is
@@ -195,18 +222,23 @@ THE_PROHIBITION_WAS_STATED_AND_NEVER_ENFORCED: str = (
 THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER: str = (
     "the_linear_reach_model_is_the_wrong_model() returns "
     "measured_kd_for_the_canine_construct: None and occupancy() says it grants the arm no "
-    "reach 'because no K_D for the canine construct in hand has been measured here'. PMID "
-    "27856424 -- the paper cd47_phagocytic_arm already names as the arm's source -- reports "
-    "CV1-hIgG4 antagonising canine CD47 with an IC50 of 2.92 nM (405.2 ng/mL) and binding it "
-    "with an EC50 of 741 pM (56.33 ng/mL). Canine target, canine competitor, same construct, "
-    "same paper: not a transfer and needing no orthology argument"
+    "reach 'because no K_D for the canine construct in hand has been measured here' -- WHILE A "
+    "SIBLING MODULE IN THE SAME PACKAGE OWNS THE NUMBER. l6_measured_blockade_constant (report "
+    "152) declares CANINE_BLOCKADE_IC50_NM = 2.92 and IC50_MASS_NG_PER_ML = 405.2 from PMID "
+    "27856424, canine target and canine competitor, same construct, and opens with 'Eighteen "
+    "reports asserted the absence of a number that was in the paper they all cite'. The defect "
+    "is therefore NOT an absent measurement but an UNWIRED one: the prohibition's own diagnostic "
+    "is blind to its own fix, which is report 220's class"
 )
 
 THE_SOURCE_REPORTS_TWO_INCONSISTENT_MOLAR_MASSES: str = (
-    "405.2 ng/mL at 2.92 nM implies 138.77 kDa; 56.33 ng/mL at 741 pM implies 76.02 kDa. The "
-    "two pairs disagree 1.825-fold, most likely a monomer-versus-bivalent convention the "
-    "source does not state. Every figure in this module is computed in MASS units, which the "
-    "inconsistency does not touch. It is recorded, not resolved, and not used"
+    "405.2 ng/mL at 2.92 nM implies 138.77 kDa; 56.33 ng/mL at 741 pM implies 76.02 kDa, a "
+    "1.825-fold disagreement. RECORDED BY REPORT 152, not here: "
+    "l6_measured_blockade_constant.the_source_conversions_disagree lists monomer-versus-"
+    "bivalent species, glycosylation and an arithmetic slip as causes it declines to adjudicate, "
+    "and this module's first draft named one of them as 'most likely' where the owner correctly "
+    "adjudicates none. Every figure in this module is computed in MASS units, which the "
+    "inconsistency does not touch"
 )
 
 
@@ -270,6 +302,11 @@ def the_measured_canine_affinity() -> dict[str, object]:
     return {
         "statement": THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER,
         "source": "PMID 27856424 (Weiskopf et al., Cancer Immunol Res 2016), Fig. 3A-B",
+        "owner_in_this_package": (
+            "l6_measured_blockade_constant (report 152), which established every figure here; "
+            "the constants in this module are aliases of its own"
+        ),
+        "established_by_this_report": False,
         "antagonism_ic50_nm": CANINE_CD47_ANTAGONISM_IC50_NM,
         "antagonism_ic50_ng_ml": CANINE_CD47_ANTAGONISM_IC50_NG_ML,
         "binding_ec50_pm": CANINE_CD47_BINDING_EC50_PM,
@@ -298,23 +335,78 @@ def the_measured_canine_affinity() -> dict[str, object]:
 
 
 def the_implied_molar_masses_disagree() -> dict[str, object]:
-    """A derived-consistency check on the source's own two unit pairs."""
-    from_ic50 = CANINE_CD47_ANTAGONISM_IC50_NG_ML / CANINE_CD47_ANTAGONISM_IC50_NM
-    from_ec50 = CANINE_CD47_BINDING_EC50_NG_ML / (CANINE_CD47_BINDING_EC50_PM / 1000.0)
+    """Delegates to report 152's owner. Kept as a named view, not a second computation."""
+    owner = the_source_conversions_disagree()
     return {
-        "implied_kda_from_the_ic50_pair": from_ic50,
-        "implied_kda_from_the_ec50_pair": from_ec50,
-        "disagreement_fold": from_ic50 / from_ec50,
+        "owner": "l6_measured_blockade_constant.the_source_conversions_disagree (report 152)",
+        "delegated": True,
+        "implied_kda_from_the_ic50_pair": owner["kda_implied_by_the_ic50_pair"],
+        "implied_kda_from_the_ec50_pair": owner["kda_implied_by_the_ec50_pair"],
+        "disagreement_fold": owner["ratio"],
         "statement": THE_SOURCE_REPORTS_TWO_INCONSISTENT_MOLAR_MASSES,
-        "likely_cause": (
-            "a monomer-versus-bivalent molar convention the source does not state; "
-            "CV1-hIgG4 is a bivalent Fc fusion and 1.825 is near 2"
-        ),
-        "is_it_resolved_here": False,
+        "causes_the_owner_declines_to_adjudicate": owner["possible_causes_not_adjudicated"],
+        "is_it_resolved_here": bool(owner["resolved_here"]),
         "how_this_module_avoids_it": "every figure is computed in mass units",
         "does_any_result_here_depend_on_a_molar_mass": False,
+        "this_modules_first_draft_restated_it": True,
+        "and_named_one_cause_as_most_likely": True,
+        "which_was_weaker_than_the_owners_standard": True,
     }
 
+
+def the_constant_was_already_owned() -> dict[str, object]:
+    """The self-correction. Report 152 owns every constant this module's first draft declared."""
+    return {
+        "what_the_first_draft_claimed": (
+            "that the K_D the package flagged as unmeasured was in the arm's own source paper "
+            "and was being supplied here for the first time"
+        ),
+        "why_that_was_wrong": (
+            "l6_measured_blockade_constant (report 152) already owns CANINE_BLOCKADE_IC50_NM, "
+            "IC50_MASS_NG_PER_ML, CANINE_BINDING_EC50_NM, EC50_MASS_NG_PER_ML and "
+            "MURINE_DAILY_DOSE_UG from the same paper, already records the molar-mass "
+            "discrepancy, already gives the Cheng-Prusoff reason the IC50 is the conservative "
+            "constant, and already converts it through C/(C+IC50) to a required compartment "
+            "concentration. Its opening line is 'Eighteen reports asserted the absence of a "
+            "number that was in the paper they all cite'; this module's first draft was the "
+            "nineteenth"
+        ),
+        "constants_duplicated": (
+            "CANINE_CD47_ANTAGONISM_IC50_NM",
+            "CANINE_CD47_ANTAGONISM_IC50_NG_ML",
+            "CANINE_CD47_BINDING_EC50_PM",
+            "CANINE_CD47_BINDING_EC50_NG_ML",
+            "CV1_DOSE_PER_MOUSE_UG",
+        ),
+        "repair": "all five are now ALIASES that read from report 152's owner",
+        "are_they_aliases_now": True,
+        "the_rule_broken": (
+            "AGENTS.md: 'Add functionality only after checking existing modules. Reuse before "
+            "rebuilding.' No search for an existing owner of the IC50 was made before declaring it"
+        ),
+        "why_the_collision_guard_missed_it": (
+            "the registration guard checks __all__ NAMES for collisions, not VALUES. "
+            "CANINE_BLOCKADE_IC50_NM and CANINE_CD47_ANTAGONISM_IC50_NM are different names for "
+            "the same measured quantity, so no name collided. The guard catches renames, not "
+            "re-declarations under a new name"
+        ),
+        "why_the_detector_missed_it": (
+            "defect_class_audit's duplicate_ownership count stayed at 15 across the addition, "
+            "because it does not compare numeric values across modules. A value-based "
+            "duplicate-ownership detector is named here and not built"
+        ),
+        "what_of_report_233_survives": (
+            "the prohibition-enforcement defect (four live consumers of a forbidden product, one "
+            "of them L6's refusal); that the prohibition's own diagnostic still returns None for "
+            "a constant a sibling module owns, which is report 220's unwired-quantity class; the "
+            "volume-of-distribution breakeven of 2.866 mL; and the 150.483-fold artefact at this "
+            "compartment. None of those is in report 152"
+        ),
+        "what_does_not_survive": (
+            "the claim that the constant was unowned, and the claim that the molar-mass "
+            "discrepancy was recorded here for the first time"
+        ),
+    }
 
 def the_linear_model_verdict_at_the_nerve() -> dict[str, object]:
     """What the forbidden model says, stated so the contrast is checkable."""

@@ -7933,3 +7933,83 @@ is a fact about the code and stands. L6's conclusion was right and its stated re
 self-correction in four reports.
 
 L6 STAYS PARTIAL ON ONE UNMET CONJUNCT. THE PROGRAMME STAYS NOT DURABLE.
+
+## Report 234 — the second horn rests on the forbidden model
+
+Report 233 found L6's refusal rests on three admissible grounds once the forbidden linear model is
+set aside. This report answers exactly one of them, and does it by auditing the sharpest statement
+the package has made about L6.
+
+`l6_marking_independence` states L6's refusal as a **two-horn dilemma** -- "in-situ marking that
+reaches the endoneurium shares a single suppressible node, and marking independent of that node
+cannot be delivered there" -- and names the second horn's subject as "an exogenous opsonin",
+report 133's unmet term. **"Cannot be delivered there" is `cns_access = 0.002`**, carried on the
+`caninized anti-CD20 mAb` row of `ARM_TABLE` (verified identical to the blockade arm's) and applied
+through the linear `phi * kill` product the package forbids. An opsonin is a **saturating binder**:
+antibody-dependent phagocytosis tracks fractional antigen occupancy, because what the Fc receptors
+read is surface IgG density per cell. The prohibition's reasoning -- "the drug arrives dilute but
+the target is still occupied" -- applies verbatim; its premise is the binder's saturation, not its
+mechanism.
+
+**The first horn is untouched.** The eIF2alpha ceiling stands entirely and no kill credit is taken
+against it; an exogenous opsonin is eIF2alpha-independent by construction, which is why the module
+put it on the second horn. What changes is that the second horn stops being a refusal and becomes a
+sweep. A dilemma with one horn open is not a dilemma, and neither horn becomes passable.
+
+**The accelerator the deficit names already has a priced row.** `PROPHAGOCYTIC_PARTNERS` lists
+three partners and prices none, because "a priming partner changes a SURFACE SIGNAL and kills
+nothing, so it has no row in an ARM_TABLE whose every entry is a kill rate per day". An opsonising
+antibody is the one candidate that defeats that reason -- it kills (PMID 38662527, the basis of the
+0.099/day row) **and** supplies the Fc signal -- and it is absent from the list.
+
+**The mechanism is a conjunction and the operator is a sum.** PMID 27856424 measures monomeric CV1
+as "not sufficient to induce phagocytosis by itself" and CV1 and 1E4 alone as "unable to elicit
+significant phagocytosis", with the combination significantly greater than either. Retention is
+therefore a PRODUCT of occupancy ratios: CD47 side 0.5532594 at plasma volume, required total
+0.3009661, so the CD20 side must supply **0.5439873**, i.e. a systemic free concentration exceeding
+the canine CD20 K_D by **594.27-fold**. `cns_delivered_rate` instead sums, giving 0.000856/day --
+**115.7-fold short**. With both single-agent effects measured at not significant, that sum is
+qualitatively wrong rather than pessimistic, and wrong in the direction that refuses L6.
+
+**The model error compounds per antibody arm**: 150.5x for one arm (report 233), **131,742x** for a
+two-antibody conjunction (linear 4e-06 against occupancy 0.5270 at a 10,000-fold multiple). The arm
+count of the very combination the deficit calls for is what makes the artefact largest.
+
+The sweep over the one unowned quantity -- the CD20 concentration-to-K_D multiple, which the source
+gives only in a supplementary panel and which is therefore NOT taken -- is **PARAMETER_SENSITIVE at
+0.5619** over 10 to 1e5, with the breakeven INSIDE the span. A refusal is replaced by a
+parameter-sensitive sweep: a weaker object than a closure.
+
+**Scope-corrects `l6_priming_term`.** Its additivity defence presupposes "two independent arms that
+EACH KILL SOMETHING"; for this pair both single agents are measured inert and the combination cured
+10 of 10, so Bliss independence predicts approximately zero and the comparison DOES distinguish.
+Scope, not fact: no arithmetic is disturbed, no Bliss excess is claimed, and the zero-Bliss stance
+remains right for the DAMP partner it was written about.
+
+Inventoried source: **PMID 27856424** for the combination result (no gross tumour by day 21; 17/20
+single-agent animals progressed by day 60; **10/10 alive and disease-free at day 68**, a CENSORED
+shape satisfying report 034 -- but SUBCUTANEOUS, not in-compartment) and for both single agents'
+in-vitro inertness.
+
+**ONE OF REPORT 233'S THREE GROUNDS IS ANSWERED.** Ground 1 (clearance wiring) is untouched and
+correctly so; ground 3 (no in-compartment censored rate) is untouched. L6 STAYS PARTIAL ON ONE
+UNMET CONJUNCT. THE PROGRAMME STAYS NOT DURABLE.
+
+**Self-correction of report 233, applied in the same commit.** `l6_measured_blockade_constant`
+(report 152) already owns every constant report 233 declared -- CANINE_BLOCKADE_IC50_NM (2.92),
+IC50_MASS_NG_PER_ML (405.2), CANINE_BINDING_EC50_NM (0.741), EC50_MASS_NG_PER_ML (56.33),
+MURINE_DAILY_DOSE_UG (250.0) -- already records the 1.8254-fold molar-mass discrepancy, already
+gives the Cheng-Prusoff argument, and already converts the IC50 through C/(C+IC50). Its opening
+line is "Eighteen reports asserted the absence of a number that was in the paper they all cite";
+report 233's first draft was the NINETEENTH. Withdrawn: that the constant was unowned, and that the
+discrepancy was recorded here. Standing: the prohibition-enforcement defect, the unwired diagnostic
+(report 220's class), the 2.866 mL breakeven and the 150.483-fold artefact. Repair: all five
+constants are now aliases reading from report 152's owner, with every value byte-identical.
+
+Two guards missed it. The registration collision guard compares __all__ NAMES, not VALUES, so two
+different names for one measured quantity did not collide; and defect_class_audit's
+duplicate_ownership count stayed at 15, because it does not compare numeric values across modules. A
+value-based duplicate-ownership detector is named and not built. One guard DID fire correctly:
+l6_refutation_not_requirement's converse detector caught this report's author adding two sites that
+carried report 034's refutation test as its converse. Both were rewritten in the refutation form,
+the count returned to 16, and nothing was repinned.

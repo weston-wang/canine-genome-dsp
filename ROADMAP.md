@@ -196,6 +196,16 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **Split report 226's peripheral-nerve partition into ganglion and distal trunk**, recording
       that the split relocates the binding sub-site rather than removing it (report 233).
 
+- [ ] **Change `l6_combination_pivot.cns_delivered_rate` from a sum to a conjunction** where the
+      mechanism is one. Report 234 showed the CD47/anti-CD20 pair has both single agents measured
+      inert, so the sum is qualitatively wrong and wrong in the direction that refuses L6.
+- [ ] **Add an opsonising antibody to `PROPHAGOCYTIC_PARTNERS`.** It is the one candidate that
+      defeats the list's stated reason for pricing no partner, and it already has an `ARM_TABLE` row.
+- [ ] **Own 1E4's canine CD20 affinity** from PMID 27856424's supplementary panel, which would
+      settle report 234's sweep.
+- [ ] **Reprice `ARM_TABLE`'s antibody arms under the occupancy model**, where the forbidden linear
+      product currently understates retention by 150x per arm and compounds multiplicatively.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

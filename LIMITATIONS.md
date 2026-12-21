@@ -7010,3 +7010,39 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   finite median, and `binding_stratum_served` reads clearance. The arm is also not repriced in
   `ARM_TABLE`, so report 232's registry split stands unrepaired and the figure computed here sits
   in no table any route reads.
+
+## Report 234 — the second horn rests on the forbidden model
+
+- It does not close L6 and does not meet `binding_stratum_served`. The conjunct reads clearance
+  booleans by report 225's deliberate design, and this is a delivery and mechanism finding.
+- It supplies no in-compartment censored survival shape. The 10-of-10 combination result is
+  **subcutaneous**. Report 034's rule is satisfied by that experiment for the systemic claim and by
+  nothing for the in-compartment one, which is report 233's third ground and stays untouched.
+- It does not reopen or weaken the first horn. The eIF2alpha ceiling stands entirely and no kill
+  credit is taken against it. The pair is no longer a dilemma; neither horn becomes passable.
+- The sweep is **PARAMETER_SENSITIVE (0.5619)** and the breakeven lies INSIDE the swept span. The
+  CD20 concentration-to-K_D multiple is stipulated: PMID 27856424 gives 1E4's canine CD20 affinity
+  only in a supplementary panel and no number is taken.
+- It assumes antibody-dependent phagocytosis tracks fractional antigen occupancy and that the
+  conjunction's retention is the **product** of the two occupancy ratios. Both are model forms. A
+  cooperative dependence on surface IgG density, or a mechanism in which one arm gates the other
+  rather than multiplying it, would move the breakeven.
+- It changes nothing it names. `cns_delivered_rate` still sums, `PROPHAGOCYTIC_PARTNERS` still
+  omits the opsonin, and `ARM_TABLE` is still priced linearly. Each repair reprices every
+  combination in every disease, so all three are named and left undone — as report 232's registry
+  unification was, which also remains undone.
+- It claims **no Bliss excess**. The correction to `l6_priming_term` is one of scope — its premise
+  that both arms kill something fails for this pair — and none of its arithmetic is disturbed.
+- It applies the same CSF:serum ratio to the endoneurium that report 233 flagged as report 209's
+  compartment-class transfer, now on a second arm. The detector still does not exist, the magnitude
+  is still unowned, and only the direction is argued.
+- `COMBINATION_TREATMENT_DAYS` is typed `TIME_DAYS` while holding a two-tuple — the third instance
+  of report 227's latent gap, after report 228's two population fractions. Correct typing, known
+  gap, still unrepaired.
+- Report 233 duplicated five constants report 152 already owned and restated a discrepancy report
+  152 already recorded. Repaired in this commit by rewiring to aliases; the withdrawal is stated in
+  report 234 section 8b and in CP-208. The **value-based duplicate-ownership detector that would
+  have caught it does not exist** and is named rather than built, so the same mistake is still
+  available to the next report.
+- The registration procedure's collision guard checks `__all__` names, not values. It has caught 20
+  real name collisions historically and cannot catch a re-declaration under a new name.

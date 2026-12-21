@@ -23281,7 +23281,12 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # than a scalar, which the inference does not notice -- the same unbuilt check report 227
     # named (the inference does not verify that a constant holds a number), met here by a
     # constant whose kind is right anyway, so it is a latent gap and not a mistype.
-    assert result["constants_with_an_inferable_kind"] == 292
+    # Repinned 292 -> 293 at report 234. The one new typed constant is
+    # COMBINATION_TREATMENT_DAYS -> TIME_DAYS, which is CORRECT: it holds (24, 36), the two
+    # arms' treatment durations in days. It is the third instance of report 227's latent gap
+    # -- a two-tuple typed with a scalar kind -- after report 228's two population fractions.
+    # The gap is recorded on the roadmap and is not a mistype.
+    assert result["constants_with_an_inferable_kind"] == 293
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -32082,15 +32087,53 @@ def test_report_233_the_canine_affinity_is_in_the_arms_own_paper() -> None:
 
 
 def test_report_233_the_implied_molar_masses_disagree() -> None:
-    """The source's two unit pairs imply different molar masses; mass units avoid it."""
+    """Delegated to report 152's owner after the report-234 self-correction."""
     m = escape.the_implied_molar_masses_disagree()
+    assert m["delegated"] is True
+    assert "report 152" in m["owner"]
     assert m["implied_kda_from_the_ic50_pair"] == pytest.approx(138.767, rel=1e-4)
     assert m["implied_kda_from_the_ec50_pair"] == pytest.approx(76.019, rel=1e-4)
     assert m["disagreement_fold"] == pytest.approx(1.8254, rel=1e-3)
     assert m["is_it_resolved_here"] is False
     assert m["how_this_module_avoids_it"] == "every figure is computed in mass units"
     assert m["does_any_result_here_depend_on_a_molar_mass"] is False
-    assert "not used" in escape.THE_SOURCE_REPORTS_TWO_INCONSISTENT_MOLAR_MASSES
+    assert m["this_modules_first_draft_restated_it"] is True
+    assert m["and_named_one_cause_as_most_likely"] is True
+    assert "RECORDED BY REPORT 152" in escape.THE_SOURCE_REPORTS_TWO_INCONSISTENT_MOLAR_MASSES
+
+
+def test_report_234_the_constant_was_already_owned() -> None:
+    """Self-correction: report 152 owns every constant report 233's first draft declared."""
+    from canine_onc.escape.l6_measured_blockade_constant import (
+        CANINE_BINDING_EC50_NM,
+        CANINE_BLOCKADE_IC50_NM,
+        EC50_MASS_NG_PER_ML,
+        IC50_MASS_NG_PER_ML,
+        MURINE_DAILY_DOSE_UG,
+    )
+
+    # The aliases read from the owner and preserve every value exactly.
+    assert escape.CANINE_CD47_ANTAGONISM_IC50_NM == CANINE_BLOCKADE_IC50_NM
+    assert escape.CANINE_CD47_ANTAGONISM_IC50_NG_ML == IC50_MASS_NG_PER_ML
+    assert escape.CANINE_CD47_BINDING_EC50_NG_ML == EC50_MASS_NG_PER_ML
+    assert escape.CANINE_CD47_BINDING_EC50_PM == pytest.approx(CANINE_BINDING_EC50_NM * 1000.0)
+    assert escape.CV1_DOSE_PER_MOUSE_UG == MURINE_DAILY_DOSE_UG
+
+    o = escape.the_constant_was_already_owned()
+    assert len(o["constants_duplicated"]) == 5
+    assert o["are_they_aliases_now"] is True
+    assert "Reuse before" in o["the_rule_broken"]
+    assert "NAMES for collisions, not VALUES" in o["why_the_collision_guard_missed_it"]
+    assert "does not compare numeric values" in o["why_the_detector_missed_it"]
+    assert "nineteenth" in o["why_that_was_wrong"]
+    assert "2.866 mL" in o["what_of_report_233_survives"]
+    assert "unowned" in o["what_does_not_survive"]
+
+    a = escape.the_measured_canine_affinity()
+    assert a["established_by_this_report"] is False
+    assert "report 152" in a["owner_in_this_package"]
+    assert "UNWIRED" in escape.THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER
+    assert "report 220" in escape.THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER
 
 
 def test_report_233_the_saturating_model_breakeven() -> None:
@@ -32191,3 +32234,161 @@ def test_report_233_corrects_report_232_without_retracting_its_count() -> None:
     assert any("STIPULATED, not measured" in x for x in limits)
     assert any("compartment-class transfer" in x for x in limits)
     assert any("registry split" in x for x in limits)
+
+
+def test_report_234_the_accelerator_is_already_an_arm_table_row() -> None:
+    """The surface signal the deficit names has a priced row and no partner-list entry."""
+    a = escape.the_accelerator_the_deficit_names()
+    assert a["n_partners_listed"] == 3
+    assert a["an_opsonising_antibody_is_listed"] is False
+    assert a["the_opsonin_arm_name"] == "caninized anti-CD20 mAb"
+    assert a["the_opsonin_arm_kill_per_day"] == pytest.approx(0.099)
+    assert a["the_opsonin_arm_cns_access"] == 0.002
+    assert a["it_carries_the_same_coefficient_as_the_blockade_arm"] is True
+    assert "kills nothing" in a["why_the_partner_lists_stated_reason_does_not_cover_it"]
+    assert "ALREADY an ARM_TABLE row" in escape.THE_OPSONIN_IS_ALREADY_AN_ARM_TABLE_ROW
+
+
+def test_report_234_the_second_horn_is_the_forbidden_model() -> None:
+    """l6_marking_independence's second horn is cns_access applied linearly."""
+    import inspect
+
+    from canine_onc.escape import l6_marking_independence
+
+    src = inspect.getsource(l6_marking_independence)
+    assert "cannot be delivered there" in src
+    assert "exogenous opsonin" in src
+
+    h = escape.the_first_horn_is_untouched()
+    assert h["is_it_reopened_here"] is False
+    assert h["credit_taken_against_it"] == 0.0
+    assert h["is_the_dilemma_dissolved"] is False
+    assert h["is_it_still_a_dilemma"] is False
+    assert "eIF2alpha-INDEPENDENT" in h["why_it_is_untouched"]
+    assert "saturating binder" in escape.THE_SECOND_HORN_IS_THE_FORBIDDEN_MODEL
+    assert "not its mechanism" in escape.THE_SECOND_HORN_IS_THE_FORBIDDEN_MODEL
+
+
+def test_report_234_the_conjunction_is_a_product_not_a_sum() -> None:
+    """ConjunctiveRetention multiplies; l6_combination_pivot adds."""
+    c = escape.the_conjunctive_retention()
+    assert c.cd47_factor == pytest.approx(0.5532594, rel=1e-6)
+    assert c.cd20_factor == pytest.approx(0.5439873, rel=1e-6)
+    assert c.product == pytest.approx(0.3009661, rel=1e-6)
+    assert c.meets_the_requirement is True
+    with pytest.raises(ValueError, match="retention fraction"):
+        escape.ConjunctiveRetention(cd47_factor=1.5, cd20_factor=0.5, required=0.3)
+
+    s = escape.the_sum_operator_is_wrong_for_a_conjunction()
+    assert s["linear_sum_per_day"] == pytest.approx(0.00085588, rel=1e-4)
+    assert s["fold_short_under_the_sum"] == pytest.approx(115.67, rel=1e-3)
+    assert "qualitatively wrong, not pessimistic" in s["why_the_sum_is_not_merely_conservative"]
+    assert s["is_the_operator_changed_here"] is False
+
+
+def test_report_234_the_breakeven_affinity_multiple_and_its_sweep() -> None:
+    """One unowned affinity, swept, reported as it comes out."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    bk = escape.the_breakeven_affinity_multiple()
+    assert bk["breakeven_concentration_over_kd"] == pytest.approx(594.2677, rel=1e-5)
+    assert bk["breakeven_lies_inside_the_span"] is True
+    assert bk["the_requirement_is_dimensionless"] is True
+    assert "No number is taken" in bk["the_affinity_is_not_taken"]
+    assert escape.CD20_AFFINITY_MULTIPLE_SPAN == (10.0, 1.0e5)
+
+    assert escape.cd20_retention_at_multiple(594.2677436627409) == pytest.approx(
+        bk["required_cd20_retention"], rel=1e-6
+    )
+    assert escape.cd20_retention_at_multiple(1.0e6) > escape.cd20_retention_at_multiple(1.0e3)
+    with pytest.raises(ValueError, match="must be positive"):
+        escape.cd20_retention_at_multiple(0.0)
+
+    sw = escape.sweep_the_cd20_affinity_multiple()
+    assert sw["verdict"] is RobustVerdict.PARAMETER_SENSITIVE
+    assert sw["closed_fraction"] == pytest.approx(0.56194, rel=1e-4)
+    assert sw["n_samples"] == 2002
+    assert sw["robustly_closed"] is False
+    assert sw["closes_the_route"] is False
+    assert "a weaker one than a closure" in sw["what_it_closes"]
+
+
+def test_report_234_the_model_error_compounds_per_antibody_arm() -> None:
+    """One arm 150.5x; two antibody arms 131,742x."""
+    g = escape.the_model_error_compounds_per_antibody_arm()
+    assert g["linear_two_antibody_retention"] == pytest.approx(4e-06, rel=1e-6)
+    assert g["occupancy_two_antibody_retention_at_multiple_1e4"] == pytest.approx(
+        0.526966, rel=1e-5
+    )
+    assert g["gap_fold"] == pytest.approx(131741.6, rel=1e-5)
+    assert g["is_the_gap_a_closure"] is False
+    assert "multiplicative" in escape.THE_MODEL_ERROR_COMPOUNDS_PER_ANTIBODY_ARM
+
+
+def test_report_234_the_additivity_correction_is_scope_not_fact() -> None:
+    """l6_priming_term's premise fails for a pair whose single agents are measured inert."""
+    from canine_onc.escape.l6_priming_term import the_synergy_language_establishes_no_bliss_excess
+
+    defence = the_synergy_language_establishes_no_bliss_excess()
+    assert "each kill something" in defence["why_that_is_not_a_bliss_excess"]
+    assert defence["bliss_excess_claimed_here"] == 0.0
+
+    a = escape.the_additivity_defence_does_not_reach_this_pair()
+    assert a["does_the_premise_hold_for_this_pair"] is False
+    assert a["bliss_prediction_when_both_singles_are_zero"] == 0.0
+    assert a["so_the_comparison_does_distinguish"] is True
+    assert a["is_l6_priming_terms_arithmetic_wrong"] is False
+    assert a["what_kind_of_correction_this_is"] == "scope, not fact"
+    assert a["is_a_bliss_excess_claimed_here"] is False
+    assert "not sufficient to induce phagocytosis by itself" in a["what_the_source_measured"]
+
+
+def test_report_234_answers_one_of_report_233s_three_grounds() -> None:
+    """Censored but subcutaneous: the second ground, not the third."""
+    c = escape.the_measured_combination()
+    assert escape.COMBINATION_ALIVE_AT_DAY_68 == (10, 10)
+    assert escape.MONOTHERAPY_PROGRESSED_BY_DAY_60 == (17, 20)
+    assert escape.COMBINATION_TREATMENT_DAYS == (24, 36)
+    assert c["combination_survival_fraction"] == 1.0
+    assert c["monotherapy_progression_fraction"] == pytest.approx(0.85)
+    assert c["is_the_shape_censored"] is True
+    assert c["report_034_refutation_fires_against_it"] is False
+    assert c["is_the_absence_of_a_refutation_a_closure"] is False
+    assert "positive evidence of an open route" in c["report_034_result_1"]
+    assert "carried as its converse" in c["why_not"]
+    assert c["but_is_it_in_compartment"] is False
+
+    w = escape.which_of_report_233s_grounds_this_answers()
+    assert w["ground_2_accelerator_unsupplied"] == "ANSWERED"
+    assert w["ground_1_clearance_wiring"].startswith("UNTOUCHED")
+    assert w["ground_3_finite_in_compartment_median"].startswith("UNTOUCHED")
+    assert w["grounds_answered"] == 1
+    assert w["grounds_remaining"] == 2
+    assert w["non_structural_grounds_remaining"] == 1
+    assert w["route_status_unchanged"] is True
+
+    claim = escape.the_accelerator_claim()
+    assert claim.load_bearing is False
+    assert claim.provenance.grade is Grade.DERIVED
+    assert len(claim.provenance.stipulated_inputs) == 3
+
+    d = escape.decide_second_horn()
+    assert d["the_second_horn_is_the_forbidden_model"] is True
+    assert d["is_it_still_a_dilemma"] is False
+    assert d["operator_changed"] is False
+    assert d["arm_table_repriced"] is False
+    assert d["conjunct_moved"] is False
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["conjunction_holds"] is False
+    assert "ONE OF" in d["status"]
+
+    limits = escape.what_the_accelerator_does_not_establish()
+    assert len(limits) == 8
+    assert any("SUBCUTANEOUS" in x for x in limits)
+    assert any("first horn" in x for x in limits)
+    assert any("claims no Bliss excess" in x for x in limits)
+    assert any("compartment-class transfer" in x for x in limits)
