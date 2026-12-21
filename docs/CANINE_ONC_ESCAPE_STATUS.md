@@ -8080,3 +8080,52 @@ characterised; ADCP -- the function this route spends the antibody for -- is rep
 
 **L6 STAYS PARTIAL ON ONE UNMET CONJUNCT, `binding_stratum_served`, WHICH REPORT 225 WIRED TO THE
 CLEARANCE BOOLEANS DELIBERATELY. THE PROGRAMME STAYS NOT DURABLE.**
+
+---
+
+## Report 236 — the schedule report 153 could not compute, and the Fc that forbids spending it
+
+`canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it` supplies report 153's **fifth and
+last named residue**: *"No schedule is computed. Sustaining a concentration needs a dosing interval
+set by the half-life, which is unmeasured in dog for this agent."* Report 235's measured 14-day
+canine antibody half-life (1E4-cIgGB, PMID 25764941) is the input that was missing.
+
+**The reuse check paid for itself.** Report 235's first named next act — "own a canine
+pharmacokinetic profile for CV1-hIgG4" — was **already performed 82 reports earlier** by
+`l6_dose_to_compartment`, which owns the free-drug target, the erythrocyte CD47 sink, the molar-mass
+bracket and a physiological volume sweep. That act is **withdrawn as worded**; the corrected act is
+to own a half-life for a construct whose Fc is *canine*. This is report 233's duplication class,
+caught before any code was written by the check AGENTS.md requires.
+
+**The schedule does not break.** Loading 2.531 (favourable) to 28.483 (unfavourable) mg/kg;
+maintenance 0.993 / 6.590 at 7 d, 2.393 / 15.410 at 14 d, 4.369 / 27.385 at 21 d. **Every figure is
+under report 153's stipulated 30 mg/kg ceiling, at every interval, in both corners.** The interval
+sweep over 1–60 d is `closed_fraction` 0.9266, **PARAMETER_SENSITIVE** (n = 2002).
+
+**Elimination, not the erythrocyte sink, dominates the recurring burden** — ratio 4.47× to 157.9×,
+minimum over all six cells 4.47×. Report 153 predicted this qualitatively; the interval supplies the
+magnitude. The toxicity argument (loading-phase erythrocyte occupancy) is untouched.
+
+**What breaks is the construct.** An Fc fusion's half-life is set by FcRn recycling, which is
+species-matched. The 14-day figure is 1E4-cIgGB's (**canine IgGB** Fc). The blockade arm is priced
+from CV1-hIgG4 (**human IgG4** Fc). Three of three canine therapeutic anti-CD20s caninised the
+constant region (1E4-cIgGB, 4E1-7-B, 4E1-7-B_f); zero of one SIRPα constructs did. PMID 38662527
+states the reason: *"its use would be limited in dogs given the likely rapid generation of
+neutralizing antibodies as has been observed when humanized antibodies are used in dogs."* So the
+schedule prices **a caninised-Fc SIRPα variant that has not been built** — a named engineering act
+with three same-species precedents. This scopes the CONSTRUCT, not the mechanism; CD47/SIRPα
+blockade in a dog is untouched. A PubMed search for canine SIRPα/CD47 fusion proteins returns
+**exactly one** record (27856424): the canine literature for this arm is one paper.
+
+**A second-estimator discrepancy is recorded and deliberately not adjudicated.** The required free
+plasma concentration is priced at **624.63 nM** by reports 151–153 (blocked-fraction space, via the
+0.002 reach coefficient) and at **1421.20 nM** by reports 233–235 (occupancy-retention space) — a
+**2.275-fold** disagreement, report 222's defect class. Both are internally consistent; they answer
+different questions. Every dose in this report uses the **owner's** figure.
+
+**Detector drift:** `constants_with_an_inferable_kind` 295 → 296, from
+`BLOCKADE_DOSING_INTERVALS_DAYS → TIME_DAYS` holding `(7, 14, 21)` — the **fifth** instance of
+report 227's latent gap and the first three-tuple. All other pins unchanged.
+
+**L6 STAYS PARTIAL ON THE SAME UNMET CONJUNCT, `binding_stratum_served`. THE PROGRAMME STAYS NOT
+DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**

@@ -23293,7 +23293,14 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # report 227's latent gap -- a two-tuple typed with a scalar kind -- after report 228's two
     # population fractions and report 234's COMBINATION_TREATMENT_DAYS. Four instances now, one
     # unbuilt check; the kind is right in every one of them, so the gap stays latent.
-    assert result["constants_with_an_inferable_kind"] == 295
+    # Repinned 295 -> 296 at report 236. The one new typed constant is
+    # BLOCKADE_DOSING_INTERVALS_DAYS -> TIME_DAYS, which holds (7, 14, 21), the three dosing
+    # intervals the blockade schedule is priced at. It is the FIFTH instance of report 227's
+    # latent gap, and the first that is a THREE-tuple rather than a two-tuple: the inference
+    # still does not verify that a constant holds a number, and the kind is still right. Five
+    # instances across five reports is the evidence that the check should be built; it is on
+    # the roadmap and is still not built.
+    assert result["constants_with_an_inferable_kind"] == 296
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -32664,3 +32671,222 @@ def test_report_235_changes_no_verdict_and_states_its_limits() -> None:
     assert any("does not close L6" in limit for limit in limits)
     assert any("distribution volume" in limit for limit in limits)
     assert any("antigen sink" in limit for limit in limits)
+
+
+# ---------------------------------------------------------------------------
+# Report 236: the schedule report 153 could not compute, and the Fc that forbids
+# spending it on the agent the measurement came from.
+# ---------------------------------------------------------------------------
+
+
+def test_236_the_module_is_registered_and_prices_three_intervals():
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        BLOCKADE_DOSING_INTERVALS_DAYS,
+        blockade_schedule_table,
+    )
+
+    assert BLOCKADE_DOSING_INTERVALS_DAYS == (7.0, 14.0, 21.0)
+    rows = blockade_schedule_table()
+    # three intervals x two corners of the dose model report 153 owns
+    assert len(rows) == 6
+    assert {row["corner"] for row in rows} == {"favourable", "unfavourable"}
+    assert {row["interval_days"] for row in rows} == {7.0, 14.0, 21.0}
+
+
+def test_236_report_153s_fifth_residue_is_the_one_being_answered():
+    from canine_onc.escape.l6_dose_to_compartment import what_is_still_not_closed
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        THE_SCHEDULE_PRICES_A_CONSTRUCT_THAT_HAS_NOT_BEEN_BUILT,
+    )
+
+    residues = what_is_still_not_closed()
+    assert len(residues) == 5
+    # the fifth residue is the schedule, verbatim from report 153
+    assert residues[4].startswith("No schedule is computed.")
+    assert "dosing interval set by the half-life" in residues[4]
+    # and report 153 named the half-life as the missing input, which report 235 supplied
+    assert "unmeasured in dog for this agent" in residues[4]
+    # the schedule this module supplies is spent on a construct that does not exist, which
+    # is weaker than a requirement for a real agent and stronger than report 153's absence
+    assert "would have to be made" in THE_SCHEDULE_PRICES_A_CONSTRUCT_THAT_HAS_NOT_BEEN_BUILT
+    assert "It closes nothing." in THE_SCHEDULE_PRICES_A_CONSTRUCT_THAT_HAS_NOT_BEEN_BUILT
+
+
+def test_236_every_loading_and_maintenance_dose_is_under_the_stipulated_ceiling():
+    from canine_onc.escape.l6_dose_to_compartment import TOLERATED_DOSE_CEILING_MG_PER_KG
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        blockade_schedule_table,
+    )
+
+    assert TOLERATED_DOSE_CEILING_MG_PER_KG == 30.0
+    for row in blockade_schedule_table():
+        assert row["loading_mg_per_kg"] <= TOLERATED_DOSE_CEILING_MG_PER_KG
+        assert row["maintenance_mg_per_kg"] <= TOLERATED_DOSE_CEILING_MG_PER_KG
+        assert row["loading_under_ceiling"] is True
+        assert row["maintenance_under_ceiling"] is True
+
+
+def test_236_the_maintenance_dose_is_pinned_at_every_interval_and_corner():
+    import math
+
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        blockade_schedule_table,
+    )
+
+    expected = {
+        (7.0, "favourable"): (2.5312, 0.9926, 0.3921),
+        (7.0, "unfavourable"): (28.4833, 6.5896, 0.2314),
+        (14.0, "favourable"): (2.5312, 2.3925, 0.9452),
+        (14.0, "unfavourable"): (28.4833, 15.4100, 0.5410),
+        (21.0, "favourable"): (2.5312, 4.3685, 1.7258),
+        (21.0, "unfavourable"): (28.4833, 27.3852, 0.9614),
+    }
+    for row in blockade_schedule_table():
+        key = (row["interval_days"], row["corner"])
+        load, maint, ratio = expected[key]
+        assert math.isclose(row["loading_mg_per_kg"], load, rel_tol=1e-3)
+        assert math.isclose(row["maintenance_mg_per_kg"], maint, rel_tol=1e-3)
+        assert math.isclose(row["maintenance_over_loading"], ratio, rel_tol=1e-3)
+
+
+def test_236_elimination_not_the_erythrocyte_sink_dominates_the_recurring_burden():
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        the_sink_is_not_the_recurring_burden,
+    )
+
+    verdict = the_sink_is_not_the_recurring_burden()
+    assert verdict["elimination_dominates_at_every_interval_and_corner"] is True
+    ratios = [row["elimination_over_turnover"] for row in verdict["rows"].values()]
+    assert len(ratios) == 6
+    # the ratio never falls below 4x, so the conclusion does not depend on the corner
+    assert min(ratios) > 4.0
+    assert max(ratios) > 100.0
+    # report 153 predicted this qualitatively; this module supplies the magnitude
+    assert "LOADING dose" in verdict["what_report_153_said"]
+    assert "magnitude" in verdict["what_the_interval_adds"]
+
+
+def test_236_the_fc_species_forbids_spending_the_half_life_on_cv1_higg4():
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        THE_FC_SPECIES_SETS_THE_QUANTITY,
+        the_canine_fc_constructs,
+        the_fc_species_forbids_the_transfer,
+    )
+
+    registry = the_canine_fc_constructs()
+    # the three canine therapeutic anti-CD20s caninised the constant region; the blockade
+    # arm's construct did not, and they are not the same construct
+    assert registry["n_constructs"] == 4
+    assert registry["with_a_canine_constant_region"] == ("1E4-cIgGB", "4E1-7-B", "4E1-7-B_f")
+    assert registry["with_a_human_constant_region"] == ("CV1-hIgG4",)
+    # the construct with the measured half-life is not the construct the ledger prices
+    assert registry["the_one_with_a_measured_canine_half_life"] == "1E4-cIgGB"
+    assert registry["the_arm_the_ledger_prices"] == "CV1-hIgG4"
+    assert registry["they_are_not_the_same_construct"] is True
+
+    verdict = the_fc_species_forbids_the_transfer()
+    assert verdict["is_this_a_measurement"] is False
+    assert verdict["does_it_refute_the_mechanism"] is False
+    assert "FcRn" in verdict["mechanism"]
+    assert "caninised-Fc" in verdict["the_named_buildable_construct"]
+    assert "FcRn" in THE_FC_SPECIES_SETS_THE_QUANTITY
+
+
+def test_236_the_interval_sweep_is_parameter_sensitive_not_robustly_closed():
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        sweep_the_dosing_interval,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = sweep_the_dosing_interval()
+    assert result.n_samples == 2002
+    assert result.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.92 < result.closed_fraction < 0.93
+    assert result.closes_independently is False
+
+
+def test_236_two_live_estimators_of_one_plasma_requirement_are_recorded_not_adjudicated():
+    import math
+
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        two_live_estimators_of_the_plasma_requirement,
+    )
+
+    verdict = two_live_estimators_of_the_plasma_requirement()
+    assert math.isclose(verdict["blocked_fraction_space_nm"], 624.6326707000864)
+    assert math.isclose(verdict["retention_space_nm"], 1421.20)
+    assert math.isclose(verdict["ratio"], 2.275257229832573)
+    assert verdict["defect_class"] == "two estimators of one quantity (report 222)"
+    # the discrepancy is recorded and deliberately left open
+    assert verdict["adjudicated_here"] is False
+    assert verdict["both_are_internally_consistent"] is True
+    # and this module's own arithmetic uses the owner's figure
+    assert "624.63" in verdict["which_figure_this_modules_doses_use"]
+
+
+def test_236_report_235s_first_next_act_was_already_done_by_report_153():
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        report_235s_first_next_act_was_already_done,
+    )
+
+    verdict = report_235s_first_next_act_was_already_done()
+    assert verdict["report_235_named"] == "own a canine pharmacokinetic profile for CV1-hIgG4"
+    assert "l6_dose_to_compartment (report 153)" in verdict["already_owned_by"]
+    assert verdict["reports_earlier"] == 82
+    assert "reuse-before-rebuilding" in verdict["caught_by"]
+    # the withdrawal is scoped: report 235's finding 5 survives it
+    assert "as worded" in verdict["withdrawn"]
+    assert "finding 5 is unaffected" in verdict["standing"]
+
+
+def test_236_the_claim_is_graded_and_carries_its_transfer_direction():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import schedule_claim
+
+    claim = schedule_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    # NOT load-bearing: a schedule computed for a construct that has not been built cannot
+    # carry any part of L6's closure, and the claim says so rather than counting itself in
+    assert claim.load_bearing is False
+    assert claim.provenance.scope == "population"
+    assert claim.provenance.stipulated_inputs
+
+
+def test_236_the_schedule_does_not_close_l6_and_says_why():
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import decide_schedule
+
+    decision = decide_schedule()
+    assert decision["every_loading_dose_under_the_stipulated_ceiling"] is True
+    assert decision["report_153_residue_5_is_answered_for_a_canine_fc_construct"] is True
+    assert decision["report_153_residue_5_is_unanswerable_for_cv1_higg4"] is True
+    assert decision["closes_l6"] is False
+    assert decision["the_route_decision_is_unchanged"] == "PARTIAL"
+    assert "binding_stratum_served" in decision["why"]
+
+
+def test_236_the_limits_are_stated_and_name_the_unbuilt_construct():
+    from canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it import (
+        what_the_blockade_schedule_does_not_establish,
+    )
+
+    limits = what_the_blockade_schedule_does_not_establish()
+    assert len(limits) == 7
+    blob = " ".join(limits)
+    # the first limit refuses the transfer and asserts nothing in its place
+    assert limits[0].startswith("It does not establish a canine half-life for CV1-hIgG4.")
+    # the 0.002 reach coefficient is still the dominant unowned input
+    assert "0.002 reach coefficient" in blob
+    # and the report does not touch the verdict
+    assert "does not close L6" in blob
+    assert "NOT DURABLE" in blob
+
+
+def test_236_the_programme_verdict_is_unchanged_by_this_report():
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9

@@ -3418,6 +3418,94 @@
           "27856424",
           "30602457"
         ]
+      },
+      {
+        "id": "CP-210",
+        "capability": "Supply report 153's fifth and last named residue -- a dosing schedule for the CD47/SIRPalpha blockade arm -- from report 235's measured canine antibody half-life, and establish that the half-life cannot be spent on the construct the arm is priced from, because an Fc fusion's half-life is set by species-matched FcRn recycling.",
+        "module": "canine_onc.escape.l6_the_schedule_and_the_fc_that_forbids_it",
+        "report": "reports/236_the_schedule_report_153_could_not_compute.md",
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED (not load-bearing: a schedule for an unbuilt construct carries no closure)",
+        "the_residue_answered": "report 153 residue 5, verbatim: 'No schedule is computed. Sustaining a concentration needs a dosing interval set by the half-life, which is unmeasured in dog for this agent.'",
+        "the_reuse_check_withdrew_a_next_act": "report 235's next act 1 ('own a canine pharmacokinetic profile for CV1-hIgG4') was already performed 82 reports earlier by l6_dose_to_compartment; withdrawn as worded, corrected to 'own a canine half-life for a construct whose Fc is CANINE'. Caught by the reuse-before-rebuilding check AGENTS.md requires, before any code was written.",
+        "the_schedule": {
+          "half_life_days": 14.0,
+          "elimination_rate_per_day": 0.049510512897138946,
+          "loading_mg_per_kg": {
+            "favourable": 2.5312,
+            "unfavourable": 28.4833
+          },
+          "maintenance_mg_per_kg": {
+            "7d": {
+              "favourable": 0.9926,
+              "unfavourable": 6.5896
+            },
+            "14d": {
+              "favourable": 2.3925,
+              "unfavourable": 15.41
+            },
+            "21d": {
+              "favourable": 4.3685,
+              "unfavourable": 27.3852
+            }
+          },
+          "stipulated_ceiling_mg_per_kg": 30.0,
+          "every_figure_under_the_ceiling": true
+        },
+        "elimination_dominates_the_recurring_burden": {
+          "ratio_elimination_over_red_cell_turnover": [
+            107.34,
+            4.47,
+            129.57,
+            5.4,
+            157.94,
+            6.58
+          ],
+          "minimum_over_all_six_cells": 4.47,
+          "what_it_makes_quantitative": "report 153's qualitative 'loading cost, not a recurring one'"
+        },
+        "sweeps": {
+          "dosing_interval_1_to_60_days": {
+            "closed_fraction": 0.9265734265734266,
+            "verdict": "PARAMETER_SENSITIVE",
+            "n_samples": 2002
+          }
+        },
+        "the_fc_species_forbids_the_transfer": {
+          "mechanism": "FcRn-mediated recycling, a property of the Fc and species-matched",
+          "measured_on": "1E4-cIgGB, canine IgGB constant region (PMID 25764941)",
+          "arm_is_priced_from": "CV1-hIgG4, human IgG4 Fc (PMID 27856424)",
+          "canine_anti_cd20_constructs_that_caninised_the_fc": 3,
+          "sirpalpha_constructs_that_caninised_the_fc": 0,
+          "the_named_buildable_construct": "a caninised-Fc high-affinity SIRPalpha variant",
+          "what_it_scopes": "the CONSTRUCT, not the mechanism",
+          "is_this_a_measurement": false,
+          "the_canine_literature_for_this_arm_is_one_paper": "PMID 27856424"
+        },
+        "named_defect_class_two_estimators_of_one_quantity": {
+          "blocked_fraction_space_nm": 624.6326707000864,
+          "retention_space_nm": 1421.2,
+          "ratio": 2.275257229832573,
+          "defect_class": "report 222",
+          "adjudicated": false,
+          "which_figure_the_doses_use": "the owner's, 624.63 nM"
+        },
+        "detector_drift": "constants_with_an_inferable_kind 295 -> 296, from BLOCKADE_DOSING_INTERVALS_DAYS -> TIME_DAYS holding (7, 14, 21): the FIFTH instance of report 227's latent gap and the first three-tuple. All other pins unchanged.",
+        "verdict_unchanged": "program_closure_summary() read live: 9 closed, L6 PARTIAL on binding_stratum_served, 0 open, NOT DURABLE. This report closes nothing and promotes nothing.",
+        "what_it_does_not_establish": [
+          "a canine half-life for CV1-hIgG4 -- the transfer is refused and nothing asserted in its place",
+          "that a caninised-Fc SIRPalpha variant would share 1E4-cIgGB's half-life",
+          "a repriced toxicity -- erythrocyte CD47 occupancy is reports 153's and 156's quantity",
+          "an adjudication of the 2.275-fold estimator disagreement",
+          "anything about report 153's first residue: every dose is inverse-linear in the 0.002 reach coefficient, which no canine measurement owns",
+          "a measured tolerated dose -- the 30 mg/kg ceiling is report 153's stipulation, swept"
+        ],
+        "pmids": [
+          25764941,
+          27856424,
+          38662527,
+          40577406
+        ]
       }
     ],
     "proposed": [

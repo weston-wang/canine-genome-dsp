@@ -7074,3 +7074,16 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - `CANINE_HALF_LIFE_DAYS` and `MEASURED_DOSING_INTERVALS_DAYS` are both typed `TIME_DAYS`; the
   second holds a two-tuple, the **fourth** instance of report 227's latent gap (a two-tuple typed
   with a scalar kind). Correct typing, known gap, still unrepaired.
+- The blockade-arm **schedule** (report 236) is computed at a half-life measured on a **canine-Fc**
+  construct and is therefore a requirement for a **caninised-Fc SIRPα variant that has not been
+  built**, not for CV1-hIgG4. An Fc fusion's half-life is set by FcRn recycling, which is
+  species-matched; the transfer is refused and nothing is asserted in its place.
+- The package holds **two live estimators** of the blockade arm's required free plasma
+  concentration — 624.63 nM (blocked-fraction space, reports 151–153) and 1421.20 nM
+  (occupancy-retention space, reports 233–235) — differing **2.275-fold**. Report 222's defect
+  class. Recorded, not adjudicated; report 236's doses use the owner's figure.
+- Every blockade dose in the package remains **inverse-linear in the 0.002 reach coefficient**,
+  which no canine measurement in the binding compartment owns (report 153's first residue).
+- `BLOCKADE_DOSING_INTERVALS_DAYS` is typed `TIME_DAYS` and holds a **three**-tuple: the **fifth**
+  instance of report 227's latent gap, and the first that is not a two-tuple. Correct typing, known
+  gap, still unrepaired after five reports.

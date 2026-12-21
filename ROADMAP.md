@@ -220,6 +220,14 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **Price the 6C8 clone**, the other anti-canine CD20 antibody reported to have ADCP activity,
       against the five-clone taxonomy PMID 40577406 names.
 
+- [ ] **Own a canine half-life for a canine-Fc SIRPalpha construct.** This is the corrected form of
+      report 235's next act 1, which report 236 withdrew as worded after finding report 153 had
+      already owned the dose model 82 reports earlier.
+- [ ] **Adjudicate the two plasma-requirement estimators** — 624.63 nM (blocked-fraction space) vs
+      1421.20 nM (occupancy-retention space), a measured 2.275-fold disagreement (report 236).
+- [ ] **Build the scalar check report 227 named**: kind inference should verify a constant holds a
+      number. Five instances of evidence now, across reports 228, 234, 235 and 236.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.
