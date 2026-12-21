@@ -7566,3 +7566,24 @@ into the_fourth_detector_keys_on_an_absolute_scale_too itself. The figure is now
 scan and the count is back to 1. Of five findings this module drew, four were about the detectors'
 keys and one was about the code, and the one was fixed rather than triaged.
 
+Report 225 (l6_served_is_not_reached, 12 exports, 6 limits) is a SAFETY FIX and is inventoried here
+as one. binding_stratum_served, L6's one unmet conjunct, asked whether the binding stratum was SERVED
+and computed `reached_intraventricularly or reached_systemically` -- delivery, not clearance. Report
+224's measured canine nerve perfusion (PMID 7899983) makes the recorded delivery value false as a
+delivery claim, and a probe verified that correcting that single boolean flipped binding_stratum_served
+to met, L6 to CLOSED, the unmet set to empty and program_closure_summary() to DURABLE, with no guard,
+audit or test in the way. The evidence cited for the boolean -- SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_
+COMPARTMENT, two canine cases of therapy given and the compartment not cleared (PMIDs 40702997,
+24419974, both with necropsy confirmation of residual disease) -- was always evidence about CLEARING.
+SubCompartment now carries cleared_intraventricularly and cleared_systemically (True = evidence of
+clearance, False = evidence against, None = no evidence held, which is an admission and not a weaker
+False), __post_init__ refuses a compartment cleared by a route that does not reach it, is_served reads
+the clearance booleans, and _decide_l6 reads is_served. The guarantee is structural: no change to any
+delivery boolean can reach the conjunct, and a regression test patches each and both. The conjunct is
+UNMET before and after, on better grounds -- not cleared rather than not reached, resting on two
+experiments that were run. Deliberately NOT done: correcting reached_systemically itself (nine modules
+and thirty-two test assertions read it), assigning clearance to the other three strata, widening the
+two-case refutation to cellular effectors, building the arm dimension (fifth naming, first time it
+costs a correctness guarantee), and adding the gate-semantics audit that would have caught this class.
+No verdict moves: L6 stays PARTIAL, the programme stays NOT DURABLE.
+

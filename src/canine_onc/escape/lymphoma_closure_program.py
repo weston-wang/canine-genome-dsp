@@ -1374,12 +1374,27 @@ def _decide_l6() -> RouteDecision:
                 f"chemotherapeutic and cellular-effector requirements are two arms of a "
                 f"DISJUNCTION that ClosureConjunct cannot express"
             ),
-            met=_l6_binding.reached_intraventricularly or _l6_binding.reached_systemically,
+            # REWIRED AT REPORT 225, and this is a safety fix rather than a refinement. This read
+            # `reached_intraventricularly or reached_systemically` -- DELIVERY -- while the
+            # conjunct's own statement asks for the stratum to be SERVED. Report 224 measured
+            # canine nerve perfusion (PMID 7899983, microspheres, 4.4 mL/min/100 g), so the
+            # delivery claim as recorded is factually wrong; and report 225 verified that
+            # correcting that one boolean alone flipped this conjunct to met, L6 to CLOSED and the
+            # whole programme to DURABLE. A correction of fact would have manufactured a durability
+            # verdict, which invariant 7 forbids. `met` now reads the CLEARANCE booleans through
+            # SubCompartment.is_served, so no delivery correction can move the verdict.
+            met=_l6_binding.is_served,
             evidence=(
-                f"l6_site_resolution records this stratum as reached_intraventricularly="
-                f"{_l6_binding.reached_intraventricularly} and reached_systemically="
-                f"{_l6_binding.reached_systemically}: it is the only one of the four L6 strata "
-                f"reached by NEITHER transport route the platform models. The deciding sweep "
+                f"l6_site_resolution records this stratum as cleared_intraventricularly="
+                f"{_l6_binding.cleared_intraventricularly} and cleared_systemically="
+                f"{_l6_binding.cleared_systemically}, which is what SERVED means. Delivery is a "
+                f"separate question and a necessary condition only: reached_intraventricularly="
+                f"{_l6_binding.reached_intraventricularly}, reached_systemically="
+                f"{_l6_binding.reached_systemically}, the latter contradicted as a delivery claim "
+                f"by report 224's measured canine nerve perfusion. The systemic clearance value "
+                f"rests on two canine cases in which therapy was given and the compartment was not "
+                f"cleared (PMIDs 40702997, 24419974) -- evidence about CLEARING that this model "
+                f"carried in a boolean named `reached` until report 225. The deciding sweep "
                 f"above prices the systemic route, which serves the intravascular/intraparenchymal "
                 f"stratum -- and report 126 showed the intravascular part of that stratum is not "
                 f"a sanctuary at all, since a cell in a vessel lumen sees plasma-level drug at "

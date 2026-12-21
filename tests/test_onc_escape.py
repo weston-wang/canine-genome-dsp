@@ -30780,3 +30780,144 @@ def test_report_224_the_fifth_finding_was_a_true_positive() -> None:
     assert sum(1 for *_, mode, _ in pattern["the_four"] if mode == "false positive") == 2
     # The literal the detector caught is gone: the count is back where report 223 left it.
     assert len(escape.unowned_rate_literals()) == 1
+
+
+def test_report_225_the_gate_asked_served_and_computed_reached() -> None:
+    """The defect: delivery is necessary for clearance and was standing in for it."""
+    import inspect
+
+    from canine_onc.escape import lymphoma_closure_program as lcp
+
+    decision = lcp._decide_l6()
+    conjunct = next(
+        c for c in decision.closure_conjuncts if c.name == "binding_stratum_served"
+    )
+    # The statement asks for served; met must no longer be the delivery disjunction.
+    assert "served by SOME arm" in conjunct.statement
+    source = inspect.getsource(lcp._decide_l6)
+    assert "met=_l6_binding.is_served," in source
+    assert (
+        "met=_l6_binding.reached_intraventricularly or _l6_binding.reached_systemically"
+        not in source
+    )
+    # The evidence reports clearance as the grounds and delivery separately.
+    assert "cleared_intraventricularly" in conjunct.evidence
+    assert "reached_systemically" in conjunct.evidence
+    assert "report 224" in conjunct.evidence
+    gate = escape.the_gate_now_reads_clearance()
+    assert gate["met"] is False
+    assert gate["evidence_now_names_clearance"] is True
+    assert gate["the_verdict_did_not_move"] is True
+    assert gate["grounds_before"] == "not reached by either transport route"
+    assert gate["grounds_after"] == "not cleared by either transport route"
+
+
+def test_report_225_a_delivery_correction_cannot_move_the_verdict() -> None:
+    """The guarantee. This test is the regression lock on a closure hazard, not a pin."""
+    import dataclasses
+
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    binding = binding_subcompartment()
+    assert binding.is_served is False
+    # Correcting EITHER delivery boolean, or both, must leave is_served False.
+    for patch in (
+        {"reached_systemically": True},
+        {"reached_intraventricularly": True},
+        {"reached_systemically": True, "reached_intraventricularly": True},
+    ):
+        assert dataclasses.replace(binding, **patch).is_served is False
+    # Only a clearance value moves it, and only upward with delivery already true.
+    assert dataclasses.replace(
+        binding, reached_systemically=True, cleared_systemically=True
+    ).is_served is True
+    hazard = escape.the_hazard_this_report_closed()
+    assert hazard["the_correction_moves_the_gate"] is False
+    assert hazard["binding_stratum_met_now"] is False
+    assert hazard["met_reads"] == "SubCompartment.is_served, i.e. the clearance booleans"
+    # And what the probe found before the fix is recorded, not softened.
+    probe = escape.the_probe_that_found_it()
+    assert probe["what_it_returned_before_the_fix"]["program_verdict"] == "DURABLE"
+    assert probe["what_it_returned_before_the_fix"]["l6_status"] == "CLOSED"
+    assert probe["what_it_returned_before_the_fix"]["unmet_conjuncts"] == ()
+    assert "No guard, no audit and no test" in probe["what_that_means"]
+
+
+def test_report_225_clearing_entails_reaching_and_never_the_reverse() -> None:
+    """The only direction of entailment there is, enforced in __post_init__."""
+    from canine_onc.escape.l6_site_resolution import SubCompartment
+
+    # Cleared by a route that does not reach it is refused, both ways round.
+    for reach_field, clear_field in (
+        ("reached_systemically", "cleared_systemically"),
+        ("reached_intraventricularly", "cleared_intraventricularly"),
+    ):
+        kwargs = {
+            "name": "probe",
+            "canine_evidence": "a probe",
+            "reached_intraventricularly": False,
+            "reached_systemically": False,
+            "characteristic_depth_mm": None,
+            clear_field: True,
+        }
+        with pytest.raises(ValueError):
+            SubCompartment(**kwargs)
+        kwargs[reach_field] = True
+        ok = SubCompartment(**kwargs)
+        assert ok.is_served is True
+    # Reached without cleared is fine and is the ordinary case.
+    reached_only = SubCompartment(
+        name="probe", canine_evidence="a probe", reached_intraventricularly=True,
+        reached_systemically=True, characteristic_depth_mm=None,
+    )
+    assert reached_only.is_served is False
+    assert reached_only.cleared_systemically is None
+    assert "never sufficient" in escape.CLEARING_ENTAILS_REACHING_AND_NEVER_THE_REVERSE
+
+
+def test_report_225_clearance_evidence_is_claimed_for_one_stratum_only() -> None:
+    """None is an admission, not a weaker False, and three strata carry it."""
+    rows = escape.which_strata_carry_clearance_evidence()
+    assert len(rows) == 4
+    held = [r for r in rows if r["clearance_evidence_held"]]
+    assert len(held) == 1
+    assert held[0]["name"] == "peripheral nerve (neurolymphomatosis)"
+    assert held[0]["cleared_systemically"] is False
+    assert held[0]["cleared_intraventricularly"] is False
+    assert held[0]["is_served"] is False
+    for row in rows:
+        if not row["clearance_evidence_held"]:
+            assert row["cleared_systemically"] is None
+            assert row["cleared_intraventricularly"] is None
+            assert row["is_served"] is False
+            assert "admission and not a weaker False" in row["note"]
+    # The evidence that set the one known value was always about clearing.
+    assert "not cleared" in escape.THE_EVIDENCE_WAS_ALWAYS_ABOUT_CLEARING
+    assert "40702997" in escape.THE_EVIDENCE_WAS_ALWAYS_ABOUT_CLEARING
+    assert "24419974" in escape.THE_EVIDENCE_WAS_ALWAYS_ABOUT_CLEARING
+    assert "named `reached`" in escape.THE_EVIDENCE_WAS_ALWAYS_ABOUT_CLEARING
+
+
+def test_report_225_the_route_does_not_move_and_the_acts_left_undone_are_named() -> None:
+    """A safety fix that moves no verdict, and does not smuggle a change of fact beside itself."""
+    decision = escape.decide_served_is_not_reached()
+    assert decision["hazard_closed"] is True
+    assert decision["route_moved"] is False
+    assert decision["l6_status"] == "PARTIAL"
+    assert decision["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["conjunction_holds"] is False
+    assert decision["probe_result_before_the_fix"] == "DURABLE"
+    undone = escape.what_this_report_deliberately_did_not_do()
+    assert len(undone) == 5
+    assert any("did NOT correct reached_systemically" in x for x in undone)
+    assert any("did NOT build the arm dimension" in x for x in undone)
+    assert any("audit for gate semantics" in x for x in undone)
+    # The arm dimension is named for the fifth time, and what is new is the cost.
+    assert "fifth naming" in escape.THE_FIFTH_NAMING_OF_THE_MISSING_ARM_DIMENSION
+    assert "correctness guarantee" in escape.THE_FIFTH_NAMING_OF_THE_MISSING_ARM_DIMENSION
+    claim = escape.served_is_not_reached_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.tags == ("l6", "self-correction", "safety-fix", "data-model")
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "no new measurement" in claim.provenance.note

@@ -6708,3 +6708,32 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   keys and the fifth was about the code; the fifth was fixed rather than triaged. The audits are not
   simply noisy, and the four triages above should be read in that light.
 
+- Report 225 found and removed a CLOSURE HAZARD in the package's own gate, and the finding is a
+  limitation of everything decided before it. binding_stratum_served -- L6's one unmet conjunct, and
+  so the only thing between this programme and a DURABLE verdict -- asked whether the binding
+  stratum was SERVED and computed `reached_intraventricularly or reached_systemically`, which is
+  DELIVERY. Delivery is necessary for clearance and never sufficient. Report 224's measured canine
+  nerve perfusion (PMID 7899983, microspheres, 4.4 mL/min/100 g, in roots that study measures to lie
+  outside the blood-brain barrier) makes the recorded delivery value false as a delivery claim, and
+  correcting that one boolean alone was VERIFIED to flip the conjunct to met, L6 to CLOSED, the
+  unmet set to empty and program_closure_summary() to DURABLE. A correction of fact would have
+  manufactured a durability verdict as a side effect, which invariant 7 forbids, and nothing in the
+  package objected: audit_closure_guards probes sub-bar CLAIMS, guard_consistency_audit checks which
+  routes apply the margin guard, conjunct_staleness_scan checks prose -- the package audits its
+  arithmetic, bounds, evidence grades, staleness and kind agreement exhaustively and audits NO
+  conjunct's met expression against its own statement. That audit is named and not built. Until it
+  exists, every other conjunct's met expression in this package is unverified against the question
+  its statement asks, and this report checked exactly one.
+- The repair's own limits: the clearance values are recorded for the binding stratum only, with None
+  on the other three recording that no clearance evidence is held (an admission, not a weaker False,
+  and any consumer reading None as False would reintroduce a defect of the same family).
+  cleared_systemically=False rests on two canine cases and two regimens -- an unspecified
+  chemotherapy protocol and lomustine with irradiation -- which under report 205's regimen-class
+  rule is evidence about those regimens and NOT evidence that a cellular effector fails; this report
+  does not widen it. One boolean per route still cannot express an arm-dependent answer, which is
+  the fifth naming of the missing arm dimension and the first where it costs a correctness guarantee
+  rather than clarity. reached_systemically itself is NOT corrected here: nine modules and
+  thirty-two test assertions read those booleans, several in prose asserting the stratum is reached
+  by neither route, and the correction is left to its own report rather than smuggled in beside a
+  safety fix.
+

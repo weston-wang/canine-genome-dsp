@@ -147,6 +147,14 @@ class SubCompartment:
     reached_intraventricularly: bool
     reached_systemically: bool
     characteristic_depth_mm: float | None
+    # Added at report 225. REACHING is delivery -- whether the transport route puts the agent in
+    # the compartment at all. CLEARING is efficacy -- whether the compartment is emptied. They are
+    # different questions and this model carried only the first, while binding_stratum_served's
+    # own statement asks for the stratum to be SERVED. True means the package holds evidence the
+    # compartment is cleared by that route, False means it holds evidence it is NOT, and None means
+    # it holds no clearance evidence either way. None is not a weaker False: it is an admission.
+    cleared_intraventricularly: bool | None = None
+    cleared_systemically: bool | None = None
 
     def __post_init__(self) -> None:
         if not self.name.strip():
@@ -158,6 +166,27 @@ class SubCompartment:
             )
         if self.characteristic_depth_mm is not None and self.characteristic_depth_mm <= 0.0:
             raise ValueError("characteristic depth must be positive when given")
+        if self.cleared_intraventricularly and not self.reached_intraventricularly:
+            raise ValueError(
+                "a compartment cannot be cleared by a route that does not reach it; clearing "
+                "entails reaching and never the reverse"
+            )
+        if self.cleared_systemically and not self.reached_systemically:
+            raise ValueError(
+                "a compartment cannot be cleared by a route that does not reach it; clearing "
+                "entails reaching and never the reverse"
+            )
+
+    @property
+    def is_served(self) -> bool:
+        """Whether SOME route is recorded as clearing this compartment. What `served` means.
+
+        Note what this is NOT: it is not ``reached_intraventricularly or reached_systemically``.
+        Delivery is necessary and not sufficient, and reading the reaching booleans as if they
+        answered this question is the defect report 225 found -- see
+        ``l6_served_is_not_reached``.
+        """
+        return bool(self.cleared_intraventricularly) or bool(self.cleared_systemically)
 
 
 #: Diffusion coefficient for a ~150 kDa globular protein in brain extracellular space,
@@ -288,6 +317,14 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         reached_intraventricularly=False,
         reached_systemically=False,
         characteristic_depth_mm=None,
+        # Report 225. These are the CLEARANCE values, and for this stratum the package holds
+        # evidence for both. Systemically: SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_COMPARTMENT, two
+        # canine cases where therapy was given and the compartment was not cleared (PMIDs 40702997,
+        # 24419974). Intraventricularly: report 223 refuted migration from CSF into distal
+        # endoneurium for diffusion and migration. Note that the systemic evidence was always
+        # evidence about CLEARING and was being read through a boolean named `reached`.
+        cleared_intraventricularly=False,
+        cleared_systemically=False,
     ),
 )
 
