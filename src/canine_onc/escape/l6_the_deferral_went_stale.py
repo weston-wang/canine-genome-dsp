@@ -80,6 +80,23 @@ closable. :func:`does_it_meet_the_bar` says so, and says in the same breath that
 reviewer should attack first, because report 129 was retracted for spatial averaging and report 208
 named molecule-class transfer as a defect class whose detector the package still has not built.
 
+CORRECTED AT REPORT 246
+-----------------------
+This report named the chain's weakest link a transfer "across species AND across barrier type, from
+a blood-brain-barrier model to the blood-nerve barrier". **That characterisation was wrong.** Report
+246 built report 208's molecule-class detector and found that ``l6_molecular_penetration`` carries
+both barriers measured in the same animals by the same method (PMID 8202551): blood-nerve PS for IgG
+is 0.079e-6 and for albumin 0.101e-6, both inside the blood-brain range of 0.028e-6 to 0.151e-6; and
+PMID 8627316's 111-349x enhancement is measured in **nerve and brain**, not brain alone. No
+barrier-class extrapolation is required.
+
+The real transfer is **molecule-class after all, but a different one**: the enhancement was measured
+on *generic human IgG* and is applied to a *functional blocking antibody* whose antigen binding after
+covalent amine modification was never assayed. Report 246 converts that into a pivot -- the chain
+needs at least 93.47% retained blocking activity, tolerating a 6.53% loss -- and refuses the closure
+on it. The statements below are left as this report made them, with this correction attached, so the
+history is legible; the arithmetic in this module is unaffected either way.
+
 WHAT THIS REPORT DOES NOT DO
 ----------------------------
 It does not set a clearance value, and it moves no route. Report 225 verified that correcting the
@@ -159,7 +176,11 @@ THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER: str = (
     "the package's answer -- cationized Fab'2 at 111-349x permeability -- is measured in a "
     "BLOOD-BRAIN-BARRIER model. That is a transfer across species AND across barrier type, on the "
     "one delivery step the chain depends on. Invariant 7 admits TRANSFERRED evidence, so the chain "
-    "is closable by the letter of the bar; this is nonetheless where it is weakest."
+    "is closable by the letter of the bar; this is nonetheless where it is weakest. "
+    "CORRECTED AT REPORT 246: the barrier half of this is wrong -- PMID 8202551 measured both "
+    "barriers in the same animals and the 111-349x enhancement is measured in nerve AND brain, so "
+    "no barrier transfer is required. The load-bearing transfer is molecule-class: generic IgG to "
+    "a functional blocking antibody whose binding after modification was never assayed."
 )
 
 #: Why the boolean is not set here.
@@ -344,8 +365,10 @@ def the_chain_against_the_conjunct_that_blocks() -> dict[str, object]:
             species="rat / in vitro model",
             crosses_a_barrier=True,
             note=(
-                "a transfer across species AND across barrier type, on the one delivery step the "
-                "chain depends on"
+                "report 245 called this a transfer across species AND across barrier type; report "
+                "246 corrected that -- both barriers were measured in the same animals and the "
+                "enhancement at nerve, so the load-bearing transfer is molecule-class, generic IgG "
+                "to a functional blocking antibody whose binding after modification was unassayed"
             ),
         ),
     )

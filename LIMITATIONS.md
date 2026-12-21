@@ -7283,3 +7283,21 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - **Canine lymphoma MGMT status is measured nowhere in this package**, so which end of report 160's
   +15 % to +70 % priming bracket a given dog sits at is unknown. Report 245's closure does not
   depend on it — the whole bracket closes — but any per-dog prediction would.
+- **Report 246 does not show that polyamine modification destroys CD47 blockade.** It shows the
+  property was never assayed after the modification that delivers the 111–349× permeability
+  enhancement, and that the chain's margin for it is 6.53 %. The refusal rests on the absence of the
+  assay, not on a predicted loss.
+- **Report 246's detector is applied to report 245's delivery step only.** The package holds other
+  molecule-class transfers — the 1E4 arm's half-life among them, declared at report 235 — and this
+  module does not sweep the package for them.
+- **Report 246 corrects report 245's own characterisation of its weakest link.** Report 245 named a
+  blood-brain-to-blood-nerve barrier transfer; PMID 8202551 measured both barriers in the same
+  animals by the same method and the 111–349× enhancement is measured in nerve and brain, so no
+  barrier transfer is required. A report in this session got its own load-bearing attribution wrong
+  and was corrected by the next one.
+- **No canine permeability-surface-area product exists at either barrier for any molecule.** Report
+  246's barrier adjudication is rat throughout; that species transfer is declared on the claim and
+  is explicitly not what refuses the closure.
+- **Report 246's 93.47 % retained-activity threshold is specific to the pessimistic corner** at the
+  unfavourable end of the priming bracket. At any other corner the tolerance is wider, so the figure
+  is the requirement and not a prediction.

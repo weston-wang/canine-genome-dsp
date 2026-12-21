@@ -34873,3 +34873,176 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
     assert the_typed_constant_census()["typed_constants"] == 301
     assert shape_census()["typed_definitions"] == 318
+
+
+# ---------------------------------------------------------------------------
+# Report 246: report 208's molecule-class detector, built, and used on report 245.
+# ---------------------------------------------------------------------------
+
+
+def test_246_the_detector_separates_a_barrier_change_from_a_class_change():
+    """A transfer must name both its molecule class and its barrier, or it hides itself."""
+    from canine_onc.escape.molecule_class_transfer_audit import (
+        BARRIER_NAMES,
+        MOLECULE_CLASS_NAMES,
+        ClassTransfer,
+    )
+
+    base = {
+        "quantity": "probe",
+        "measured_on": "whole immunoglobulin",
+        "applied_to": "whole immunoglobulin",
+        "measured_at": "blood-nerve (normal trunk)",
+        "applied_at": "blood-nerve (normal trunk)",
+        "source": "probe source",
+    }
+    clean = ClassTransfer(**base)
+    assert clean.verdict == "CLEAN"
+    assert clean.is_flagged is False
+    assert ClassTransfer(**{**base, "applied_at": "blood-brain"}).verdict == "BARRIER_CHANGED"
+    assert (
+        ClassTransfer(**{**base, "applied_to": "functional blocking antibody"}).verdict
+        == "CLASS_CHANGED"
+    )
+    both = ClassTransfer(
+        **{**base, "applied_to": "small molecule", "applied_at": "blood-CSF"}
+    )
+    assert both.verdict == "BOTH_CHANGED"
+    assert both.is_flagged is True
+    # An unnamed barrier or class is refused: that is the point of the detector.
+    with pytest.raises(ValueError, match="hides exactly the transfer"):
+        ClassTransfer(**{**base, "measured_at": "blood-spleen"})
+    with pytest.raises(ValueError, match="must name one of"):
+        ClassTransfer(**{**base, "applied_to": "nanobody"})
+    with pytest.raises(ValueError, match="needs a quantity"):
+        ClassTransfer(**{**base, "quantity": "  "})
+    assert "blood-nerve (normal trunk)" in BARRIER_NAMES
+    assert "functional blocking antibody" in MOLECULE_CLASS_NAMES
+
+
+def test_246_the_barrier_transfer_report_245_flagged_does_not_exist():
+    """Both barriers were measured in the same rats by the same method, so nothing transfers."""
+    from canine_onc.escape.l6_molecular_penetration import (
+        BBB_PROTEIN_PS_RANGE,
+        BNB_ALBUMIN_PS,
+        BNB_IGG_PS,
+    )
+
+    barrier = escape.the_barrier_transfer_is_admissible()
+    lo, hi = BBB_PROTEIN_PS_RANGE
+    assert barrier["bnb_igg_ps"] == BNB_IGG_PS
+    assert barrier["bnb_albumin_ps"] == BNB_ALBUMIN_PS
+    # The decisive containment: nerve protein PS sits inside the brain range.
+    assert lo <= BNB_IGG_PS <= hi
+    assert lo <= BNB_ALBUMIN_PS <= hi
+    assert barrier["bnb_igg_inside_the_bbb_range"] is True
+    assert barrier["bnb_albumin_inside_the_bbb_range"] is True
+    assert barrier["a_barrier_transfer_is_required"] is False
+    # Report 245 is corrected, by name.
+    assert barrier["report_245_was_wrong_about_this"] is True
+    assert "report 245" in barrier["statement"]
+    assert "was wrong" in barrier["statement"]
+
+
+def test_246_the_sub_site_minimum_does_not_arise():
+    """The PS is measured on normal nerve, so no trunk-versus-ganglion averaging happens."""
+    sub = escape.the_sub_site_minimum_does_not_arise()
+    assert "sealed trunk" in sub["the_ps_is_measured_on"]
+    assert sub["the_fenestrated_ganglion_is_credited"] is False
+    assert sub["spatial_averaging_is_performed"] is False
+    assert sub["report_129s_retraction_is_repeated"] is False
+    assert sub["report_120s_minimum_is_satisfied"] is True
+
+
+def test_246_exactly_one_transfer_is_flagged_and_it_is_molecule_class():
+    """The PS transfer is clean; the polyamine enhancement is not."""
+    transfers = escape.the_transfers_this_chain_rests_on()
+    assert len(transfers) == 2
+    assert [t.verdict for t in transfers] == ["CLEAN", "CLASS_CHANGED"]
+    # Neither transfer changes barrier: that is report 246's correction to report 245.
+    assert not any(t.barrier_changed for t in transfers)
+    real = escape.the_real_molecule_class_transfer()
+    assert real["n_transfers_examined"] == 2
+    assert real["n_flagged"] == 1
+    assert real["measured_on"] == "whole immunoglobulin"
+    assert real["applied_to"] == "functional blocking antibody"
+    assert real["the_defect_class"] == "molecule-class (report 208)"
+    assert "antigen binding" in real["what_was_not_assayed"]
+    # The source's own limits are read, not restated.
+    assert real["n_source_limits"] == 5
+
+
+def test_246_the_pivot_is_one_retained_activity_number():
+    """The requirement converts into a single measurable property of one molecule."""
+    from canine_onc.escape.l6_molecular_penetration import POLYAMINE_IGG_MULTIPLIER_BRACKET
+    from canine_onc.escape.l6_priming_term import ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET
+
+    pivot = escape.the_retained_activity_pivot()
+    assert pivot["measured_floor"] == POLYAMINE_IGG_MULTIPLIER_BRACKET[0] == 111.0
+    assert pivot["priming_used"] == 1.0 + ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET[0]
+    assert math.isclose(pivot["pivot_at"], 103.75637789853786, rel_tol=1e-9)
+    assert math.isclose(pivot["required_retained_activity"], 0.9347421432300709, rel_tol=1e-9)
+    assert math.isclose(pivot["tolerable_loss"], 0.06525785676992912, rel_tol=1e-9)
+    # The floor clears the pivot, but only just: that thinness is why the closure is refused.
+    assert pivot["the_floor_exceeds_the_pivot"] is True
+    assert pivot["the_margin_is_thin"] is True
+    assert pivot["required_retained_activity"] < 1.0
+
+
+def test_246_the_closure_is_refused_on_the_molecule_class_transfer():
+    """Both deferred questions are answered, and the refusal rests on neither of them."""
+    verdict = escape.adjudicate_report_245s_question()
+    assert verdict["the_question_was_misposed"] is True
+    # The two things report 245 deferred both come back admissible.
+    assert verdict["barrier_transfer_admissible"] is True
+    assert verdict["sub_site_minimum_satisfied"] is True
+    # And the closure is still refused, on a third thing.
+    assert verdict["closure_granted"] is False
+    assert verdict["the_blocking_transfer"] == "molecule-class (report 208)"
+    assert "never assayed" in verdict["why_refused"]
+    assert "6.53%" in verdict["why_refused"]
+    assert "93.47%" in verdict["what_would_grant_it"]
+    # The species transfer is explicitly NOT the reason.
+    assert "is not what refuses the closure here" in verdict["what_would_grant_it"]
+
+
+def test_246_sets_no_clearance_value_and_moves_no_route():
+    """Three reports running, the binding stratum's booleans are untouched."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    decision = escape.decide_molecule_class_transfers()
+    assert decision["detector_built"] is True
+    assert decision["report_245_corrected"] is True
+    assert decision["closure_granted"] is False
+    assert decision["a_clearance_value_was_set"] is False
+    assert decision["route_moved"] is False
+    nerve = binding_subcompartment()
+    assert nerve.cleared_intraventricularly is False
+    assert nerve.cleared_systemically is False
+    assert nerve.is_served_under_the_bar is False
+    summary = escape.program_closure_summary()
+    assert decision["program_verdict"] == summary["verdict"] == "NOT DURABLE"
+    assert decision["partial"] == summary["partial"] == ("L6",)
+    assert decision["n_closed"] == 9
+    assert decision["n_open"] == 0
+
+
+def test_246_the_claim_is_derived_and_the_limits_are_honest():
+    """A detector, a correction and a refusal -- graded as a derivation."""
+    claim = escape.molecule_class_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert any("linear" in s for s in claim.provenance.stipulated_inputs)
+    assert any("species transfer" in s for s in claim.provenance.stipulated_inputs)
+    assert "sets no clearance value" in claim.provenance.note
+
+    limits = escape.what_this_audit_does_not_establish()
+    assert len(limits) == 6
+    assert "sets no clearance value" in limits[0]
+    # It must not overclaim that modification destroys the blockade.
+    assert "does not show that polyamine modification destroys" in limits[1]
+    assert any("does not sweep the package" in limit for limit in limits)
+    assert any("No canine PS exists" in limit for limit in limits)
+    assert any("requirement and not a prediction" in limit for limit in limits)

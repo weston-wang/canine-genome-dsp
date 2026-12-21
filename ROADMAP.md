@@ -327,19 +327,28 @@ its criteria are met — not because code was written. Status is mirrored in
       grade mix (report 242, PMID 36899719). **A model built from those is the first thing in
       forty-three reports that could legitimately close L6** -- and it must be built in a report
       that states plainly whether it meets the bar, not one that assumes it does.
-- [ ] **Decide whether report 245's chain may set a clearance value on the binding stratum.**
-      Report 245 showed every one of report 211's sixteen corners clears the guarded bar once the
-      measured priming is applied at its unfavourable end, and that the chain meets the letter of
-      invariant 7's bar. It deliberately set no boolean, per the rule that a structural repair must
-      not come in the report supplying its motive. **This is now the decision that governs the
-      lymphoma programme**, and it turns on two questions: whether a protein's passage across the
-      canine blood-nerve barrier, evidenced only in a blood-brain-barrier model in another species,
-      is admissible for this step; and whether report 120's sub-site minimum permits treating the
-      sealed trunk and the fenestrated ganglion as one compartment. Report 225 verified this
-      boolean alone flips the programme to DURABLE, so the decision must be argued, not assumed.
-- [ ] **Build report 208's molecule-class transfer detector.** Report 245's weakest link is an
-      instance of exactly that class and the detector has been named and unbuilt since report 208.
-      It would adjudicate the blood-brain-to-blood-nerve transfer rather than leaving it to prose.
+- [x] **Decide whether report 245's chain may set a clearance value on the binding stratum.**
+      DONE at report 246, and refused. Both of report 245's deferred questions came back admissible
+      -- the barrier transfer does not exist (PMID 8202551 measured both barriers in the same
+      animals; the 111-349x enhancement is measured at nerve) and the sub-site minimum does not
+      arise (the PS is measured on normal nerve, the sealed trunk). The closure is refused on a
+      third ground: a molecule-class transfer, the enhancement measured on generic IgG and applied
+      to a functional blocking antibody whose binding after covalent modification was never assayed.
+- [ ] **Assay retained CD47-blocking activity of polyamine-modified CV1-hIgG4.** This is now the
+      whole of L6's residue. The chain closes if >= 93.47% of unmodified blocking activity survives
+      the modification, a tolerance of 6.53%; it fails below that. One binding or blockade assay, in
+      any species, settles the lymphoma programme's remaining route. **Nothing else in the package
+      is closer to deciding a verdict.**
+- [ ] **Sweep the package for the other molecule-class transfers report 246's detector can now
+      find.** The detector is built and applied to one step; report 235's 1E4 half-life is a known
+      instance and there are likely others.
+- [x] **Build report 208's molecule-class transfer detector.** DONE at report 246,
+      `molecule_class_transfer_audit`: a `ClassTransfer` must name its molecule class and its
+      barrier from closed vocabularies, and reports CLEAN / BARRIER_CHANGED / CLASS_CHANGED /
+      BOTH_CHANGED. Its first act was to refute report 245's own account of its weakest link --
+      the barrier transfer report 245 flagged does not exist -- and to find the real defect one
+      step along: the 111-349x enhancement was measured on generic IgG, not on a blocking antibody.
+      Named and unbuilt for 38 reports; three modules had recorded that it was missing.
 - [ ] **Read PMID 36899719's and PMID 27511313's archives for SPATIAL structure.** Report 244
       shows that intra-endoneurial transit is decided by the patch structure of fibre loss --
       whether loss is uniform rarefaction or focal -- and that nothing in the package owns it. A

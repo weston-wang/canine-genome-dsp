@@ -105,6 +105,21 @@ to be wrong. It touches two defect classes the package already names — report 
 transfer, whose detector has still not been built, and report 129's retraction for spatial
 averaging, which a trunk-versus-ganglion credit would repeat.
 
+## Corrected at report 246
+
+This report named the weakest link a transfer "across species **and** across barrier type, from a
+blood-brain-barrier model to the blood-nerve barrier". **That was wrong.** Report 246 built report
+208's molecule-class detector and found `l6_molecular_penetration` already carries both barriers
+measured in the same animals by the same method (PMID 8202551) — blood-nerve IgG PS 0.079e-6 and
+albumin 0.101e-6, both *inside* the blood-brain range 0.028e-6–0.151e-6 — and that PMID 8627316's
+111–349× enhancement is measured in **nerve and brain**. No barrier extrapolation is required.
+
+The real transfer is molecule-class after all, but a different one: the enhancement was measured on
+**generic human IgG** and applied to a **functional blocking antibody** whose antigen binding after
+covalent amine modification was never assayed. Report 246 refuses the closure on that, with a pivot
+of ≥ 93.47 % retained blocking activity (6.53 % tolerance). The arithmetic in this report is
+unaffected.
+
 ## What this report does not do
 
 **It sets no clearance value and moves no route.** Report 225 verified that correcting the delivery

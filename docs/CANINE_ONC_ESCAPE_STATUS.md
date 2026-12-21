@@ -8704,3 +8704,71 @@ report 155's.
 
 **NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
 STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 246 — report 208's molecule-class detector, built, settles report 245
+
+**The detector named and unbuilt since report 208 now exists, and its first act was to correct the
+report that motivated it.** Report 208 named molecule-class transfer as a defect class; three
+modules record that the package never built its detector, report 245's own module among them.
+`molecule_class_transfer_audit` builds it: a `ClassTransfer` must name its molecule class and its
+barrier from closed vocabularies (an unnamed barrier is refused, because it hides exactly the
+transfer the detector exists to find), and its verdict is CLEAN, BARRIER_CHANGED, CLASS_CHANGED or
+BOTH_CHANGED.
+
+**Report 245's named weak link does not exist.** Report 245 called it a transfer "across species AND
+across barrier type, from a blood-brain-barrier model to the blood-nerve barrier."
+`l6_molecular_penetration` already held the refutation: PMID 8202551 measured **both barriers in the
+same animals by the same method**, giving blood-nerve PS 0.079e-6 for IgG and 0.101e-6 for albumin
+against a blood-brain range of 0.028e-6 to 0.151e-6 — both nerve values sit **inside** the brain
+range — and PMID 8627316's 111–349× enhancement is measured in **nerve and brain**, not brain alone.
+That module's docstring already said the tighter-barrier assumption was "refuted, by a measurement
+of both barriers in the same animals by the same method". Report 245 flagged a transfer the package
+had retired. The correction is attached to report 245's module docstring, its
+`THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER` constant and its chain link's note, and to its
+markdown report, rather than overwriting any of them; report 245's tests still pass unchanged and
+its arithmetic is unaffected.
+
+**Report 245's second deferred question does not arise.** Whether report 120's sub-site minimum
+permits treating the sealed trunk and the fenestrated ganglion as one compartment needs no answer:
+PMID 8202551's PS is measured on **normal adult rat nerve**, which is the sealed trunk itself. The
+delivery figure is already a sealed-site figure, no spatial averaging is performed, and report 129's
+retraction is not repeated.
+
+**What the detector does find.** Of the two transfers the delivery step rests on, the protein PS is
+**CLEAN** (whole immunoglobulin to whole immunoglobulin, nerve to nerve) and the polyamine
+enhancement is **CLASS_CHANGED**: measured on *generic human IgG*, applied to a *functional blocking
+antibody*. `l6_molecular_penetration`'s own limits list — read rather than restated — says why that
+matters: "PMID 8627316 modified generic human IgG, not a blocking antibody" and "covalent amine
+modification can destroy what the molecule is for. Antigen binding was not assayed, and this route's
+whole value is a blockade." Report 211's evidence is two-sided by its own account (PMID 10537059
+retains affinity, PMID 11833458 can compromise it — "demonstrated and achievable, not guaranteed").
+So the 111× delivery the pessimistic corner spends was measured on a molecule whose **function was
+never checked after the modification that produces the delivery**.
+
+**The pivot.** Because the phagocytic term is linear in the enhancement below the cap, the
+requirement becomes one measurable property of one molecule: the primed chain clears the guarded bar
+down to **103.7564×** against a measured floor of **111×**, so it requires **≥ 93.47 % retained
+blocking activity** and tolerates a **6.53 %** loss. One binding or blockade assay on
+polyamine-modified CV1-hIgG4 settles it — a threshold derived from a conjunction of measured
+quantities, not a sweep between invented bounds, which report 197 named as a defect.
+
+**THE CLOSURE IS REFUSED**, on the molecule-class transfer and not on the barrier or the sub-site,
+both of which came back admissible. A 6.53 % tolerance on a functional property that was never
+assayed is not evidence meeting invariant 7's bar for the one decision that sets the programme
+verdict. The species transfer — rat barrier data to the dog — is explicitly **not** the reason; that
+is the ordinary transfer invariant 2 governs, declared on the claim.
+
+**What changed is L6's residue, not its status.** It was a chain resting on an unexamined transfer.
+It is now *one retained-activity measurement on one modified antibody, with a 6.53 % tolerance*.
+
+**Inventory.** `molecule_class_transfer_audit` (16 exports: 4 prose anchors, 2 closed vocabularies,
+`ClassTransfer`, 9 functions; no new numeric literal — the PS values, the multiplier bracket, the
+corner, the priming bracket and the guarded bar are all imported). Credit: the PS measurements and
+the multiplier bracket are report 155's; the corner report 211's; the priming bracket report 160's;
+the defect class report 208's; the five unassayed properties are `l6_molecular_penetration`'s own
+limits, read rather than restated.
+
+**Detector state: every pin at baseline, none repinned.** `escape.__all__` **3778**.
+
+**NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
+STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
