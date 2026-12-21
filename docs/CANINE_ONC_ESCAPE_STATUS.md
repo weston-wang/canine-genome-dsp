@@ -8968,3 +8968,44 @@ no pinned count moves.
 **Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No rate
 assigned, no clearance value set. First-class negative result about this session's own work. CP-224
 (corrects CP-223). Credit: reports 160, 162, 163, 164, 211 as inventoried in the module docstring.
+
+### Report 250 — the induction half-time is the fast end of one coupled timescale, not a measurement
+
+`canine_onc.escape.l6_induction_persistence_coupling` (16 exports, 8 tests). A model collapsing report
+164's parameter-sensitivity, from the platform's own work. Answers the standing flag that framed the
+induction half-time as a quantity an assay must supply: this is a computational project, so it is a
+modeling task, and invariant 7 closes on *real data OR a rigorous model*.
+
+**The two timescales are one state.** Report 162's induction rate `u` and decay rate `λ` are the
+switch-on and switch-off of one molecular state. A primed state switches on faster than it decays or
+it never accumulates, so induction and persistence are positively correlated across mechanisms.
+Report 164's worst corner — slow induction, short persistence — is the anti-correlated locus, which no
+mechanism occupies. The acute LRP1/calreticulin axis is fast-on (1–4 h surface-calreticulin
+appearance, report 160) and short-lived (7–30 d phagocytic persistence, report 165); the trained
+epigenetic axis is slow-on (days) and long-lived (≥180 d, report 163).
+
+**The residue is one bounded ratio.** Rewritten, the clearance condition is that the state switch on
+faster than it decays by `S(persistence) = persistence / threshold(persistence)`, with `threshold` =
+report 164's `largest_reference_induction_half_time`. `S` is bounded: **21.9993× at 180 d, rising to
+64.9613× only at the 7-day floor**. A priming/memory process beats this by one to two orders of
+magnitude.
+
+**Both axes clear the measured range.** report 164's threshold at report 165's 7-day persistence
+floor is 2.586 h; a 1-2 h acute induction clears the whole measured range (evaluated directly at the
+floor), a 4 h one does not. At ≥180 d persistence report 162's entire declared induction bracket (≤4.0 d) clears.
+`monte_carlo_the_coupled_locus` (sampling the two mechanistic axes): **cleared fraction 0.907** (acute
+0.99, trained 0.82) against report 164's uncoupled **0.3175**.
+
+**The single residual corner.** Persistence at the 7-day floor with an acute induction slower than
+**2.586 h** does not clear; surface calreticulin appears within 1–4 h, so the corner is marginal, not
+empty.
+
+**No new numeric bound.** `enforcement_census()` stays at 25 declared / 25 enforced / 0 unenforced;
+the module declares no module-level numeric constant.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). The induction
+sub-residue is closed by model. The **governing residue is now the stage attribution** of reports
+165–169 (myosin-execution, sub-bar, vs actin-scaffold, clears), and the binding stratum carries a
+standing **measured** canine refutation of the direct-penetration arm (PMID 40702997) that no arm
+whose evidence meets the bar yet overcomes. CP-225. Credit: reports 160, 162, 163, 164, 165 as
+inventoried in the module docstring.

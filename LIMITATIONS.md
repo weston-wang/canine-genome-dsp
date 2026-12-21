@@ -7369,3 +7369,29 @@ Limits that remain after this correction:
   sufficiency with the attributions disagreeing on the governing stratum.
 - **L6 is still PARTIAL on `binding_stratum_served`**, a clearance boolean this report does not set.
   The programme is **NOT DURABLE**.
+
+## Report 250 — the induction half-time is a coupled timescale, and the residue moves to the stage attribution
+
+Report 164's induction-by-persistence `PARAMETER_SENSITIVE` verdict was an artefact of sweeping two
+coupled timescales independently. Coupled — a primed state switches on faster than it decays — the
+clearance condition is one bounded dimensionless ratio (switch on 22–65× faster than decay), met by
+both mechanistic axes across the measured persistence ranges but for a single marginal corner
+(7-day persistence floor + acute induction slower than 2.59 h). The induction half-time is the fast
+end of a coupled timescale, not a free parameter and not a measurement gap.
+
+What this does **not** resolve, and now governs L6:
+
+- **The stage attribution (reports 165–169) is the governing residue.** Whether the trained
+  enhancement accelerates the braked myosin-execution stage (sub-bar on the governing MGMT-proficient
+  stratum — report 167 found it 1.13× short even at full brake relief) or the actin-scaffold stage
+  (clears) is unresolved, and report 169's own saturation-structure discriminator points to the
+  braked myosin stage. This is a modeling question, not a measurement one, and it is the next target.
+- **The binding stratum carries a measured canine refutation.** PMID 40702997: a BBB-penetrant
+  lomustine-containing regimen cleared the CSF 38-fold while the dog died with complete intraneural
+  infiltration. This refutes the direct-penetration arm (it carried lomustine). It does not refute the
+  CD47-primed arm, but no arm whose evidence meets the bar yet overcomes it, so `cleared_systemically`
+  stays False on evidence, not on deferral.
+- **The coupling is a mechanistic stipulation.** "Switches on faster than it decays" and the 1–4 h
+  acute / 1–7 d trained induction windows are grounded in ICD and trained-immunity kinetics but
+  transferred, not canine.
+- **L6 stays PARTIAL on `binding_stratum_served`.** Programme **NOT DURABLE**.

@@ -35547,3 +35547,129 @@ def test_249_sets_no_clearance_value_and_moves_no_route() -> None:
     assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     assert len(limits) >= 8
     assert penetration_charge_claim().provenance.grade is Grade.DERIVED
+
+
+def test_250_the_required_speed_up_is_bounded() -> None:
+    """The clearance condition is one dimensionless ratio, bounded to ~22-65x."""
+    from canine_onc.escape.l6_induction_persistence_coupling import (
+        required_speed_up,
+        the_speed_up_is_bounded,
+    )
+
+    out = the_speed_up_is_bounded()
+    assert out["the_requirement_is_bounded"] is True
+    assert float(out["asymptote_at_long_persistence"]) == pytest.approx(21.999300007395156)
+    assert float(out["peak_at_the_seven_day_floor"]) == pytest.approx(64.96128743545272)
+    # monotone decreasing in persistence (shorter persistence demands a faster switch-on)
+    assert required_speed_up(7.0) > required_speed_up(30.0) > required_speed_up(180.0)
+    with pytest.raises(ValueError):
+        required_speed_up(0.0)
+
+
+def test_250_the_acute_axis_clears_the_measured_phagocytic_range() -> None:
+    """An acute LRP1/calreticulin induction clears at report 165's 7-day floor, evaluated directly."""
+    from canine_onc.escape.l6_induction_persistence_coupling import (
+        the_acute_axis_meets_the_measured_range,
+    )
+
+    out = the_acute_axis_meets_the_measured_range()
+    assert out["measured_range_floor_days"] == 7.0
+    # the threshold at the 7-day floor is ~2.586 h, so a 1-2 h induction clears, a 4 h one does not
+    assert float(out["reference_induction_threshold_at_the_floor_hours"]) == pytest.approx(
+        2.586155641803271
+    )
+    assert out["the_axis_clears_the_measured_range_for_induction_at_or_under_hours"] == 2.0
+    by_hours = {r["acute_induction_hours"]: r["clears_across_the_whole_measured_range"] for r in out["rows"]}
+    assert by_hours[1.0] is True and by_hours[2.0] is True and by_hours[4.0] is False
+
+
+def test_250_the_trained_axis_clears_its_whole_bracket_at_long_persistence() -> None:
+    """At >=180 d persistence report 162's entire declared induction bracket clears."""
+    from canine_onc.escape.l6_effector_activation_memory import INDUCTION_HALF_TIME_SWEEP_DAYS
+    from canine_onc.escape.l6_induction_persistence_coupling import the_trained_axis_meets_its_range
+
+    out = the_trained_axis_meets_its_range()
+    assert out["the_whole_declared_bracket_clears_at_the_longest_persistence"] is True
+    assert out["report_162_induction_bracket_top_days"] == INDUCTION_HALF_TIME_SWEEP_DAYS[1]
+    assert 180.0 in out["resident_pool_persistence_days"]
+
+
+def test_250_the_residual_corner_is_one_thin_corner() -> None:
+    """The only survivor is the 7-day floor with an induction slower than ~2.6 h."""
+    from canine_onc.escape.l6_induction_persistence_coupling import the_residual_corner
+
+    out = the_residual_corner()
+    assert out["persistence_floor_days"] == 7.0
+    assert float(out["reference_induction_threshold_at_the_floor_hours"]) == pytest.approx(
+        2.586155641803271
+    )
+    assert out["the_corner_is_marginal_not_empty"] is True
+
+
+def test_250_coupling_raises_the_cleared_fraction_over_report_164() -> None:
+    """Report 164's independent sweep is the uncoupled limit; coupling clears far more."""
+    from canine_onc.escape.l6_induction_persistence_coupling import (
+        monte_carlo_the_coupled_locus,
+        report_164_is_the_uncoupled_limit,
+    )
+
+    mc = monte_carlo_the_coupled_locus(draws=3000)
+    assert mc["this_is_a_range_sweep_not_a_probability"] is True
+    assert mc["coupling_raises_the_cleared_fraction"] is True
+    # report 164's uncoupled fraction is READ LIVE from its own Monte Carlo, not transcribed
+    assert float(mc["report_164_uncoupled_cleared_fraction"]) == pytest.approx(0.3175)
+    assert float(mc["cleared_fraction"]) > float(mc["report_164_uncoupled_cleared_fraction"])
+    assert float(mc["acute_axis_cleared_fraction"]) > 0.95
+    assert report_164_is_the_uncoupled_limit()["report_164_verdict"] == "PARAMETER_SENSITIVE"
+    with pytest.raises(ValueError):
+        monte_carlo_the_coupled_locus(draws=0)
+
+
+def test_250_coupling_point_validates_and_computes_speed_ups() -> None:
+    """The dataclass refuses nonpositive inputs and reports achieved vs required speed-up."""
+    from canine_onc.escape.l6_induction_persistence_coupling import CouplingPoint
+
+    point = CouplingPoint(persistence_days=30.0, reference_induction_half_time_days=0.125)
+    assert point.clears is True
+    assert point.achieved_speed_up == pytest.approx(240.0)
+    assert point.required_speed_up == pytest.approx(22.636732699185238)
+    with pytest.raises(ValueError):
+        CouplingPoint(0.0, 1.0)
+    with pytest.raises(ValueError):
+        CouplingPoint(1.0, 0.0)
+
+
+def test_250_sets_no_clearance_value_and_moves_no_route() -> None:
+    """L6 stays PARTIAL and the binding sub-compartment's booleans are untouched."""
+    from canine_onc.escape.l6_induction_persistence_coupling import (
+        coupling_claim,
+        decide_the_coupling,
+        what_this_coupling_does_not_establish,
+    )
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    decision = decide_the_coupling()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+
+    binding = binding_subcompartment()
+    assert binding.cleared_systemically is False
+    assert binding.is_served_under_the_bar is False
+
+    limits = what_this_coupling_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    assert coupling_claim().provenance.grade is Grade.DERIVED
+
+
+def test_250_the_programme_verdict_is_unchanged() -> None:
+    """The whole-programme summary still reads NOT DURABLE with L6 the only partial."""
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+
+    summary = program_closure_summary()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9

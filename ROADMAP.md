@@ -353,15 +353,31 @@ its criteria are met — not because code was written. Status is mirrored in
       composed worst-region mean activation 0.6014867787 clears the same 0.4996897648 requirement
       with 1.2037 x headroom; it fails (0.1346892857, short by 3.7099444271 x) only once the same
       dependence is charged a second time on the index magnitude. Report 245 is restored.
-- [ ] **Measure the effector induction half-time, or narrow report 162's declared bracket.** This is
-      what L6's priming-arm residue reduces to after report 249. Report 164 bounds it by a threshold
-      rather than a value: 1.5425104034 d at the cellular-ceiling persistence, 8.1820785179 d at the
-      longest observed. Report 249 inverts that into a stated ratio requirement -- the compartment
-      must deliver at least t_ref/T of the concentration the half-time was characterised at, which
-      over report 162's declared 0.1-4.0 d bracket is 0.064829-2.593175 at the cellular ceiling and
-      0.012222-0.488873 at 180 days, with 0.906 of the swept range met by a compartment poorer than
-      the characterising condition (median required ratio 0.1844). Narrowing the 1.6-decade induction
-      bracket would decide it without any absolute concentration.
+- [x] **Model the effector induction half-time.** DONE at report 250. It is not a free parameter
+      and not a measurement gap: it is the fast end of ONE coupled timescale. Report 162's induction
+      rate u and decay rate lam are the switch-on and switch-off of one state, and a primed state
+      switches on faster than it decays, so report 164's dangerous corner (slow induction + short
+      persistence) is anti-correlated and empty. Rewritten, the clearance condition is one bounded
+      dimensionless ratio -- switch on 21.9993x faster than decay at long persistence, 64.9613x at
+      the 7-day floor -- met by the acute LRP1/calreticulin axis (1-4 h induction clears persistence
+      >= 6.34-7.65 d, below report 165's 7-30 d measured floor) and the trained axis (whole declared
+      bracket clears at >=180 d). Coupled cleared fraction 0.907 vs report 164's uncoupled 0.3175.
+      Single residual corner: 7-day persistence + acute induction slower than 2.586 h (marginal).
+- [ ] **Resolve the stage attribution (reports 165-169) -- NOW THE GOVERNING L6 RESIDUE.** Whether the
+      trained enhancement accelerates the braked myosin-IIA execution stage (sub-bar: report 167
+      found it 1.13x short on the governing MGMT-proficient stratum even at full brake relief) or the
+      actin-scaffold assembly stage (clears, sigma=1, 3/5 governing rows). Report 169's saturation
+      discriminator points to the braked myosin stage because a metabolic/capacity increase
+      accelerates the ATP-dependent (unsaturated) step, but its own limit flags that F-actin
+      LOCALISATION invariance is not actin THROUGHPUT invariance -- only localisation was measured. A
+      rigorous model of what a trained-immunity metabolic increase does to actin throughput (not just
+      recruitment) would decide myosin vs scaffold. This is a modeling question, not a measurement.
+- [ ] **The binding stratum carries a MEASURED canine refutation of the direct arm (PMID 40702997).**
+      A BBB-penetrant lomustine-containing regimen cleared the CSF 38-fold while the dog died with
+      complete intraneural infiltration. This is real data that the direct-penetration arm does not
+      serve the compartment; it does NOT bind the CD47-primed arm (that regimen lacked CD47 blockade).
+      Closing the stratum requires an immunophagocytic arm whose rigorous model clears the governing
+      stratum -- which, per the stage-attribution item above, it does not yet do.
 - [ ] **Read report 160's limit 4: the THP-1-to-microglia magnitude transfer.** Report 248 mis-cited
       the exposure objection as limit 4 and so never read the real one. PMID 32198351 shows the
       effect EXISTS in primary microglia but gives its magnitude for differentiated THP-1 against
