@@ -23300,7 +23300,19 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # still does not verify that a constant holds a number, and the kind is still right. Five
     # instances across five reports is the evidence that the check should be built; it is on
     # the roadmap and is still not built.
-    assert result["constants_with_an_inferable_kind"] == 296
+    # Repinned 296 -> 297 at report 237, and this one is DIFFERENT IN KIND from the five above.
+    # The new typed constant is HEXAGONAL_MONOLAYER_PACKING_FRACTION -> POPULATION_FRACTION, and
+    # that kind is WRONG: it holds pi/(2*sqrt(3)) = 0.9069, the densest packing of equal circles
+    # in a plane, which is a dimensionless GEOMETRIC fraction and not a fraction of any
+    # population. Reports 228, 234, 235 and 236 each added a constant whose kind was RIGHT and
+    # whose shape (a tuple) the inference did not check. This is the first constant in the
+    # package whose inferred kind is simply false, and the cause is different: KIND_PATTERNS has
+    # no dimensionless-geometry kind to assign, so `_fraction` falls through to
+    # POPULATION_FRACTION. That is the dimensionless-kind table extension reports 224 and 229
+    # named and left unbuilt, and this is its first WRONG-KIND instance rather than another
+    # unverified-shape one. The constant is correctly named -- "packing fraction" is the term of
+    # art -- so it is not renamed to dodge the heuristic; the heuristic's gap is recorded instead.
+    assert result["constants_with_an_inferable_kind"] == 297
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -32890,3 +32902,236 @@ def test_236_the_programme_verdict_is_unchanged_by_this_report():
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()
     assert len(summary["closed"]) == 9
+
+
+# ---------------------------------------------------------------------------
+# Report 237: the assay that would own L6's extraction fraction saturates below
+# the requirement, and the target diameter was swept where it is measured.
+# ---------------------------------------------------------------------------
+
+
+def test_237_the_assay_parameters_are_internally_consistent():
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        the_assay_parameters_are_consistent,
+    )
+
+    check = the_assay_parameters_are_consistent()
+    # 1 mm/s through a 5.0 x 0.25 mm channel is 1.25 uL/s, which is 4.5 mL/hour exactly.
+    # Three independently stated numbers that did not have to cohere do cohere.
+    assert check["cross_section_mm2"] == 1.25
+    assert check["volumetric_from_velocity_ul_per_s"] == 1.25
+    assert check["implied_ml_per_hour"] == check["stated_ml_per_hour"] == 4.5
+    assert check["they_agree"] is True
+
+
+def test_237_the_missing_denominator_is_derived_from_the_stated_geometry():
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        cells_delivered_over_one_field,
+    )
+
+    d = cells_delivered_over_one_field()
+    # 500,000 cells/mL x 2.25 mL = 1.125e6 cells delivered in 30 minutes
+    assert d["volume_perfused_ml"] == 2.25
+    assert d["cells_delivered_total"] == 1_125_000.0
+    # every cell traverses the full channel length, so one field sees its lateral strip
+    assert d["lateral_fraction_of_the_channel"] == 0.87 / 5.0
+    assert d["cells_over_one_field"] == 195_750.0
+
+
+def test_237_the_monolayer_uses_the_two_dimensional_packing_bound():
+    import math
+
+    from canine_onc.escape.l6_perfusion_owned_arrival import KEPLER_PACKING_FRACTION
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        HEXAGONAL_MONOLAYER_PACKING_FRACTION,
+    )
+
+    # a monolayer is a 2-D packing; report 224's constant is the 3-D sphere bound
+    assert math.isclose(HEXAGONAL_MONOLAYER_PACKING_FRACTION, math.pi / (2.0 * math.sqrt(3.0)))
+    assert math.isclose(HEXAGONAL_MONOLAYER_PACKING_FRACTION, 0.9068996821171089)
+    assert math.isclose(KEPLER_PACKING_FRACTION, math.pi / (3.0 * math.sqrt(2.0)), rel_tol=1e-9)
+    # using the 3-D number for a 2-D bound would understate the field's capacity
+    assert HEXAGONAL_MONOLAYER_PACKING_FRACTION > KEPLER_PACKING_FRACTION
+
+
+def test_237_the_canine_target_diameter_is_measured_and_narrows_the_sweep():
+    import math
+
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        the_measured_canine_target_diameter,
+    )
+
+    t = the_measured_canine_target_diameter()
+    lo, hi = t["measured_bracket_um"]
+    assert math.isclose(lo, 7.1543, rel_tol=1e-4)   # nuclear area 40.2 um^2
+    assert math.isclose(hi, 10.1114, rel_tol=1e-4)  # cell area 80.3 um^2
+    assert t["swept_bracket_um"] == (6.0, 20.0)
+    assert t["measured_lies_inside_the_swept"] is True
+    assert math.isclose(t["narrowing_fold"], 4.7343, rel_tol=1e-4)
+    assert t["cohort"] == (6, 5)
+
+
+def test_237_the_swept_adverse_end_is_below_every_canine_nucleus():
+    import math
+
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        the_sweeps_adverse_end_is_unphysical,
+    )
+
+    v = the_sweeps_adverse_end_is_unphysical()
+    assert v["swept_adverse_end_um"] == 6.0
+    # 6.0 um is smaller than the NUCLEUS of the mean canine lymphocyte in either cohort
+    assert v["the_swept_end_is_below_every_canine_nucleus"] is True
+    assert v["smallest_measured_canine_nucleus_um"] > 6.0
+    # and the sweep's deciding end inflates the requirement nearly fivefold
+    assert math.isclose(v["fold_the_sweep_inflates_the_requirement"], 4.7861, rel_tol=1e-4)
+    assert math.isclose(v["required_extraction_at_the_swept_end"], 0.542913, rel_tol=1e-5)
+    assert math.isclose(v["required_extraction_at_the_measured_cell"], 0.113434, rel_tol=1e-5)
+
+
+def test_237_the_assay_saturates_below_the_requirement():
+    import math
+
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        the_assay_saturates_before_the_requirement,
+    )
+
+    s = the_assay_saturates_before_the_requirement()
+    assert math.isclose(s.required_extraction, 0.113434, rel_tol=1e-5)
+    assert math.isclose(s.expressible_ceiling, 0.032627, rel_tol=1e-4)
+    assert s.the_assay_saturates_first is True
+    assert math.isclose(s.shortfall_fold, 3.4767, rel_tol=1e-4)
+    # an extraction at the requirement would put down 3.5x more cells than the field holds
+    assert math.isclose(s.monolayer_ceiling_cells, 6386.7, rel_tol=1e-4)
+    assert math.isclose(s.cells_the_requirement_would_need_per_field, 22204.8, rel_tol=1e-4)
+    assert s.cells_the_requirement_would_need_per_field > s.monolayer_ceiling_cells
+
+
+def test_237_the_basal_barrier_is_the_disease_relevant_condition():
+    import math
+
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        the_basal_bound_is_the_disease_relevant_one,
+    )
+
+    b = the_basal_bound_is_the_disease_relevant_one()
+    # report 215: the disease does not supply the cytokine activation the traffic depends on
+    assert b["cytokine_fold_floor"] == 3.0
+    assert math.isclose(b["activated_ceiling"], 0.032627, rel_tol=1e-4)
+    assert math.isclose(b["basal_ceiling"], 0.010876, rel_tol=1e-4)
+    assert math.isclose(b["shortfall_fold_on_a_basal_barrier"], 10.4302, rel_tol=1e-4)
+    # the fold is reported as "> 3-fold", so dividing by it keeps the result an upper bound
+    assert b["the_fold_is_a_floor_so_the_quotient_is_an_upper_bound"] is True
+    assert "report 215" in b["why_basal_is_the_disease_relevant_condition"]
+
+
+def test_237_the_blockade_figures_are_not_redeclared_here():
+    from canine_onc.escape.l6_effector_rate_factorisation import (
+        BNB_ALPHA_M_BLOCKADE_REDUCTION,
+        BNB_ICAM1_BLOCKADE_REDUCTION,
+        BNB_TRAFFICKING_FOLD_ON_ACTIVATION,
+    )
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        the_blockade_figures_are_owned_elsewhere,
+    )
+
+    o = the_blockade_figures_are_owned_elsewhere()
+    # one quantity, one owner: these come from report 199's module, not from this one
+    assert o["anti_alpha_m_integrin_reduction"] is BNB_ALPHA_M_BLOCKADE_REDUCTION
+    assert o["anti_icam1_reduction"] is BNB_ICAM1_BLOCKADE_REDUCTION
+    assert o["activation_fold_floor"] is BNB_TRAFFICKING_FOLD_ON_ACTIVATION
+    assert "l6_effector_rate_factorisation" in o["owner"]
+
+
+def test_237_the_deciding_unknown_moves_to_the_target_density():
+    import math
+
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        the_crossover_density_fraction,
+    )
+
+    c = the_crossover_density_fraction()
+    # the requirement is linear in the density fraction, so the crossover is exact
+    assert math.isclose(
+        c["crossover_density_fraction_of_the_packing_ceiling"], 0.287627, rel_tol=1e-5
+    )
+    assert math.isclose(c["requirement_at_full_density"], 0.113434, rel_tol=1e-5)
+    assert math.isclose(c["assay_expressible_ceiling"], 0.032627, rel_tol=1e-4)
+    assert c["targets_per_gram_at_the_crossover"] > 0.0
+
+
+def test_237_the_density_sweep_is_parameter_sensitive():
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        sweep_the_density_fraction,
+    )
+    from canine_onc.escape.robustness import RobustVerdict
+
+    r = sweep_the_density_fraction()
+    assert r.n_samples == 2002
+    assert r.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.85 < r.closed_fraction < 0.87
+    # it is contingent on an upper bound, so it cannot close independently
+    assert r.closes_independently is False
+    assert len(r.contingent_on) == 2
+
+
+def test_237_the_monte_carlo_does_not_draw_the_extraction_fraction():
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        monte_carlo_the_measured_bracket,
+    )
+
+    mc = monte_carlo_the_measured_bracket()
+    assert mc["n"] == 20000
+    assert 0.85 < mc["fraction_the_assay_could_display"] < 0.88
+    assert mc["required_extraction_p05"] < mc["required_extraction_median"]
+    assert mc["required_extraction_median"] < mc["required_extraction_p95"]
+    # report 224 refused to sweep the extraction fraction; this module does not undo that
+    assert "inventing it" in mc["the_extraction_fraction_is_not_drawn"]
+    assert "density fraction" in mc["what_the_spread_is_dominated_by"]
+
+
+def test_237_the_claim_is_an_upper_bound_and_not_load_bearing():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        assay_saturation_claim,
+    )
+
+    claim = assay_saturation_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.transfer_direction == "human -> dog"
+    assert claim.provenance.scope == "stratum"
+    # an upper bound on an extraction fraction is the wrong sign to close anything
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 3
+
+
+def test_237_it_closes_nothing_and_says_why():
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        decide_assay_saturation,
+    )
+
+    d = decide_assay_saturation()
+    assert d["closes_l6"] is False
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["conjunction_holds"] is False
+    assert "clearance booleans" in d["why_it_cannot_close"]
+    assert "TARGET DENSITY" in d["what_remains"]
+
+
+def test_237_the_limits_name_the_figure_panel_and_the_transfer():
+    from canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first import (
+        what_the_saturation_bound_does_not_establish,
+    )
+
+    limits = what_the_saturation_bound_does_not_establish()
+    assert len(limits) == 7
+    blob = " ".join(limits)
+    assert "figure panel" in blob
+    assert "Guillain-Barre" in blob
+    assert "human -> dog" in blob
+    assert "does not close L6" in blob
+    assert "NOT " in blob and "DURABLE" in blob

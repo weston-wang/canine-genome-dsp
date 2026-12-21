@@ -8129,3 +8129,62 @@ report 227's latent gap and the first three-tuple. All other pins unchanged.
 
 **L6 STAYS PARTIAL ON THE SAME UNMET CONJUNCT, `binding_stratum_served`. THE PROGRAMME STAYS NOT
 DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+---
+
+## Report 237 — the assay that would own L6's extraction fraction saturates below the requirement
+
+`canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first` attacks the **single** remaining
+degree of freedom in L6's from-blood cellular cell. Report 224 reduced that cell to one composite,
+`E_extraction × τ_eff / N_target`, and left the extraction fraction unowned — recorded as
+"unmeasured in nerve in any species" and, correctly, **refused as un-sweepable** after reports 129
+and 137 were retracted for supplying unowned numbers. The package's record of the one candidate
+datum (PMID 22552879's >3-fold traffic rise) said it was "a fold on a baseline the paper does not
+state as a fraction." That reading is right; the paper states something else that suffices.
+
+**The assay's geometry is fully stated and internally consistent.** 500,000 cells/mL, a
+5.0 × 0.25 mm gasket, 4.5 mL/hour, 1 mm/s ("an estimated flow rate in capillaries"), 30 minutes, a
+650 × 870 µm frame, three fields averaged. Those did not have to cohere and do: 1 mm/s through
+1.25 mm² is 1.25 µL/s = 4.5 mL/hour exactly. **The conversion the package lacked:** 1.125 × 10⁶
+cells are delivered, and one field sees its lateral strip — **195,750 cells** — so a count per field
+divided by 195,750 is the per-pass extraction. The absolute counts are in **Figure 14D** and not in
+the retrievable text, so **no value is asserted**; the geometry bounds it instead.
+
+**The target diameter was swept where it is measured.** PMID 25044888 (high content imaging, **6
+lymphoma-free and 5 lymphomatous dogs**) reports cell area **80.3 µm²** and nuclear area
+**40.2 µm²** in lymphoma, i.e. equivalent diameters **10.11** and **7.15 µm**. Report 224 sweeps
+(6.0, 20.0) µm and density goes as d⁻³, so that sweep moves the requirement **37-fold**. **6.0 µm
+is below the nucleus of the mean canine lymphocyte in either cohort.** Reading the measurement cuts
+the required extraction **4.79-fold**, from 54.29% to **11.34%**.
+
+**The two bounds meet.** Closure requires **11.34%** per-pass extraction at the measured diameter
+and the packing-density ceiling; a monolayer of cells of that footprint caps what the assay can
+display at **3.26%** (6,387 cells in a field over which 195,750 pass). The experiment that would own
+the quantity **saturates 3.48-fold below the requirement**. On the **basal** barrier the disease
+actually presents — report 215 established it does not supply the assay's cytokine activation — the
+ceiling is at most 3.26%/3 = **1.09%** and the shortfall widens to **10.43-fold**. The fold is
+reported as a floor, so the quotient stays an upper bound.
+
+**The deciding unknown moves.** Requirement and ceiling cross at **28.76%** of the sphere-packing
+ceiling, so the quantity that now decides this cell is the **endoneurial target density** — report
+140's refusal, bounded by report 224 only by geometry. Density sweep: `closed_fraction` **0.8601**,
+PARAMETER_SENSITIVE (n = 2002). A 20,000-draw Monte Carlo over the *measured* cell-area distribution
+crossed with the density: **86.3%** displayable, median required extraction 0.116%. **The extraction
+fraction is not drawn** — it is held at the geometric ceiling, because drawing it would be inventing
+it.
+
+**Three defects found in this report's own construction**, all repaired: a **3-D** Kepler constant
+used for a **2-D** monolayer bound (report 178's unbuilt detector, 22.5% error); a declared floor
+that was never enforced, repaired by *using* it, which produced the basal bound above; and three
+constants (0.590, 0.642, 3.0) duplicating ones `l6_effector_rate_factorisation` already owns, now
+imported. `duplicate_ownership` is back to 15 and `unenforced` back to 0.
+
+**Detector drift:** `constants_with_an_inferable_kind` 296 → 297, from
+`HEXAGONAL_MONOLAYER_PACKING_FRACTION → POPULATION_FRACTION`. Unlike reports 228, 234, 235 and 236
+— each a right kind on an unchecked tuple — **this inferred kind is false**: a dimensionless
+geometric fraction is not a population fraction. First wrong-kind instance in the package; the cause
+is that `KIND_PATTERNS` has no dimensionless-geometry kind, the extension reports 224 and 229 named.
+The constant is correctly named and is **not** renamed to dodge the heuristic.
+
+**L6 STAYS PARTIAL ON THE SAME UNMET CONJUNCT, `binding_stratum_served`, WHICH REPORT 225 WIRED TO
+THE CLEARANCE BOOLEANS. THE PROGRAMME STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**

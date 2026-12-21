@@ -7087,3 +7087,22 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - `BLOCKADE_DOSING_INTERVALS_DAYS` is typed `TIME_DAYS` and holds a **three**-tuple: the **fifth**
   instance of report 227's latent gap, and the first that is not a two-tuple. Correct typing, known
   gap, still unrepaired after five reports.
+- L6's per-pass extraction fraction (report 237) now has a **DERIVED upper bound** — about **3.26%**
+  on a cytokine-activated barrier and **1.09%** on the basal barrier the disease presents — from the
+  stated geometry of PMID 22552879's flow assay. It is still **not measured**: the assay's absolute
+  counts are in a figure panel, not in the retrievable text, and no value is asserted. The bound is
+  a **human → dog** transfer used only in the direction that cannot manufacture a closure.
+- The deciding quantity for L6's from-blood cellular cell has moved from the extraction fraction to
+  the **endoneurial target density**, which report 140 refused to estimate and report 224 bounds only
+  by sphere packing. Requirement and assay ceiling cross at **28.76%** of that packing ceiling.
+- Report 224's target-diameter sweep (6.0, 20.0) µm has an adverse end **below the nucleus of the
+  mean canine lymphocyte in either cohort** of PMID 25044888. The measured bracket is 7.15–10.11 µm.
+  The sweep is not yet replaced in `l6_perfusion_owned_arrival`; report 237 reads the measurement
+  alongside it rather than rewriting report 224's arithmetic.
+- The canine morphometry (PMID 25044888) is of **seeded, adherent lymph-node** lymphocytes, so its
+  projected area is an upper bound on the equivalent sphere and the derived diameter is generous —
+  which *lowers* the requirement. The direction is flagged; the nuclear area is used as the adverse
+  end for that reason.
+- `HEXAGONAL_MONOLAYER_PACKING_FRACTION` is typed `POPULATION_FRACTION` by the kind inference, which
+  is **wrong** — it is a dimensionless geometric fraction. The **first wrong-kind** instance in the
+  package, as against the four right-kind/unchecked-shape instances of reports 228, 234, 235 and 236.

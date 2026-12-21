@@ -228,6 +228,18 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **Build the scalar check report 227 named**: kind inference should verify a constant holds a
       number. Five instances of evidence now, across reports 228, 234, 235 and 236.
 
+- [ ] **Measure the endoneurial target density** — cells per unit mass of infiltrated canine
+      endoneurium, obtainable from existing necropsy material (PMID 27511313's 37-dog cohort). This
+      is now the deciding quantity for L6's from-blood cellular cell (report 237).
+- [ ] **Extend `KIND_PATTERNS` with a dimensionless-geometry kind.** Reports 224 and 229 named the
+      extension; report 237 supplies its first WRONG-KIND instance rather than another
+      unchecked-shape one.
+- [ ] **Build the unit-within-dimension detector** report 178 named. It would have caught report
+      237's use of the 3-D Kepler constant for a 2-D monolayer bound before the arithmetic ran.
+- [ ] **Replace report 224's target-diameter sweep with PMID 25044888's measured bracket** in
+      `l6_perfusion_owned_arrival` itself. Report 237 reads the measurement alongside the sweep
+      rather than rewriting report 224's arithmetic, which is a deliberate act for its own report.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

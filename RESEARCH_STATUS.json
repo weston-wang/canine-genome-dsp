@@ -3506,6 +3506,112 @@
           38662527,
           40577406
         ]
+      },
+      {
+        "id": "CP-211",
+        "capability": "Bound L6's last unowned degree of freedom -- the per-pass extraction fraction of a circulating cellular effector at the blood-nerve barrier -- from the stated geometry of the only published mononuclear-trafficking assay at that barrier, and replace report 224's swept target diameter with a canine measurement. The experiment that would own the quantity saturates below the value closure requires, which moves the deciding unknown to the endoneurial target density.",
+        "module": "canine_onc.escape.l6_the_assay_that_would_own_it_saturates_first",
+        "report": "reports/237_the_assay_that_would_own_it_saturates_first.md",
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED, an UPPER bound, not load-bearing (the wrong sign to close anything)",
+        "the_residue_attacked": "report 224's named residue: 'the extraction fraction and the residence time remain unowned, and an attainable requirement is not an attained one'",
+        "the_assay_geometry_is_stated_and_consistent": {
+          "infused_per_ml": 500000.0,
+          "gasket_mm": [
+            5.0,
+            0.25
+          ],
+          "pump_ml_per_hour": 4.5,
+          "linear_velocity_mm_per_s": 1.0,
+          "duration_minutes": 30.0,
+          "field_um": [
+            870.0,
+            650.0
+          ],
+          "consistency_check": "1 mm/s x 1.25 mm^2 = 1.25 uL/s = 4.5 mL/hour, to machine precision",
+          "source": "PMID 22552879 methods"
+        },
+        "the_conversion": {
+          "cells_delivered_total": 1125000.0,
+          "cells_over_one_field": 195750.0,
+          "basis": "every cell traverses the channel's full length, so one field sees its lateral strip",
+          "the_absolute_counts_are_in_figure_14d_not_the_text": true,
+          "no_value_is_asserted_for_the_extraction_fraction": true
+        },
+        "the_canine_target_diameter_is_measured": {
+          "lymphoma_cell_area_um2": 80.3,
+          "lymphoma_cell_area_median_um2": 75.5,
+          "lymphoma_cell_area_sd_um2": 8.7,
+          "lymphoma_nuclear_area_um2": 40.2,
+          "control_cell_area_um2": 55.5,
+          "control_nuclear_area_um2": 33.4,
+          "cohort_lymphoma_free_and_lymphomatous": [
+            6,
+            5
+          ],
+          "measured_diameter_bracket_um": [
+            7.1543,
+            10.1114
+          ],
+          "report_224_swept_bracket_um": [
+            6.0,
+            20.0
+          ],
+          "narrowing_fold": 4.7343,
+          "the_swept_adverse_end_is_below_every_canine_nucleus": true,
+          "fold_the_sweep_inflated_the_requirement": 4.7861,
+          "source": "PMID 25044888, high content imaging"
+        },
+        "the_two_bounds_meet": {
+          "required_extraction_at_the_adverse_density_corner": 0.113434,
+          "assay_ceiling_activated": 0.032627,
+          "assay_ceiling_basal": 0.010876,
+          "shortfall_fold_activated": 3.4767,
+          "shortfall_fold_basal": 10.4302,
+          "monolayer_ceiling_cells_per_field": 6386.7,
+          "cells_the_requirement_would_need_per_field": 22204.8,
+          "basal_is_disease_relevant_because": "report 215: the disease does not supply the activation",
+          "the_fold_is_a_floor_so_the_quotient_stays_an_upper_bound": true
+        },
+        "the_deciding_unknown_moves": {
+          "to": "the endoneurial target density",
+          "crossover_density_fraction_of_the_packing_ceiling": 0.287627,
+          "whose_refusal_stands": "report 140's",
+          "how_to_get_it": "cells per unit mass of infiltrated endoneurium, from existing necropsy material"
+        },
+        "sweeps": {
+          "density_fraction_four_decades": {
+            "closed_fraction": 0.8601398601398601,
+            "verdict": "PARAMETER_SENSITIVE",
+            "n_samples": 2002
+          },
+          "monte_carlo_measured_cell_area_crossed_with_density": {
+            "n": 20000,
+            "fraction_the_assay_could_display": 0.86275,
+            "required_extraction_median": 0.001162,
+            "the_extraction_fraction_is_not_drawn": "held at the geometric ceiling; drawing it would invent it"
+          }
+        },
+        "defects_found_in_this_reports_own_construction_and_repaired": [
+          "the 3-D Kepler sphere constant used for a 2-D monolayer bound, a 22.5% error -- report 178's unbuilt unit-within-dimension detector",
+          "a declared bound (the cytokine fold floor) never enforced, caught by bound_enforcement_audit one report after it was repinned at zero; repaired by USING it, which produced the basal bound",
+          "three constants (0.590, 0.642, 3.0) duplicating ones l6_effector_rate_factorisation already owns; mine removed, the owner's imported"
+        ],
+        "detector_drift": "constants_with_an_inferable_kind 296 -> 297, from HEXAGONAL_MONOLAYER_PACKING_FRACTION -> POPULATION_FRACTION. The FIRST WRONG-KIND instance in the package, as against the four right-kind/unchecked-shape instances of reports 228, 234, 235 and 236: a dimensionless geometric fraction is not a population fraction. KIND_PATTERNS has no dimensionless-geometry kind. The constant is correctly named and is not renamed to dodge the heuristic. All other pins unchanged, duplicate_ownership and unenforced restored to 15 and 0.",
+        "verdict_unchanged": "program_closure_summary() read live: 9 closed, L6 PARTIAL on binding_stratum_served, 0 open, NOT DURABLE. An upper bound on an extraction fraction is the wrong sign to close anything, and binding_stratum_served.met reads SubCompartment's clearance booleans in any case.",
+        "what_it_does_not_establish": [
+          "a measured extraction fraction -- only an upper bound, with no value asserted",
+          "a canine extraction fraction -- the assay is human endoneurial endothelium with Guillain-Barre patient leukocytes, transferred human -> dog in the safe direction only",
+          "the cytokine activation the traffic depends on, which report 215 showed the disease does not supply",
+          "the endoneurial target density, which it shows to be the deciding quantity",
+          "a canine lymphoma cell measured in nerve -- PMID 25044888 imaged seeded lymph-node lymphocytes",
+          "that cells cannot stack in the field; the paper's aggregation foci suggest they sometimes do, which would raise the ceiling"
+        ],
+        "pmids": [
+          22552879,
+          25044888,
+          27511313
+        ]
       }
     ],
     "proposed": [
