@@ -32039,3 +32039,155 @@ def test_report_232_the_gap_hides_the_parameter_and_nothing_moves() -> None:
     assert any("bookkeeping defect" in x for x in limits)
     assert any("other 21 diseases" in x for x in limits)
     assert any("how both of the errors it corrects arose" in x for x in limits)
+
+
+def test_report_233_the_prohibition_was_stated_and_never_enforced() -> None:
+    """l6_effector_reach forbids the linear model for this arm; the refusal uses it anyway."""
+    from canine_onc.escape.orthogonal_arm_closure import L6_IS_NOT_CLOSED
+
+    p = escape.the_prohibition_and_its_enforcement()
+    assert "must not come from there" in p["the_prohibition"]
+    assert "does not patch the type" in p["the_prohibition"]
+    assert p["what_it_declines_to_do"] == "patch the type"
+    assert p["the_refusal_cites_the_coefficient"] is True
+    assert "cns_access = 0.002" in L6_IS_NOT_CLOSED
+    assert len(p["live_consumers_of_the_forbidden_product"]) == 4
+    assert any("cns_delivered_rate" in c for c in p["live_consumers_of_the_forbidden_product"])
+    assert any("L6_IS_NOT_CLOSED" in c for c in p["live_consumers_of_the_forbidden_product"])
+    assert p["report_232_pinned_it_as_the_blocking_quantity"] is True
+    assert p["the_route_it_governs"] == "L6"
+    assert p["is_that_the_one_non_closed_route"] is True
+    assert "no enforcement" in escape.THE_PROHIBITION_WAS_STATED_AND_NEVER_ENFORCED
+
+
+def test_report_233_the_canine_affinity_is_in_the_arms_own_paper() -> None:
+    """The K_D the package flagged as unmeasured is measured in PMID 27856424."""
+    from canine_onc.escape.l6_effector_reach import the_linear_reach_model_is_the_wrong_model
+
+    assert the_linear_reach_model_is_the_wrong_model()["measured_kd_for_the_canine_construct"] is None
+
+    a = escape.the_measured_canine_affinity()
+    assert escape.CANINE_CD47_ANTAGONISM_IC50_NM == 2.92
+    assert escape.CANINE_CD47_ANTAGONISM_IC50_NG_ML == 405.2
+    assert escape.CANINE_CD47_BINDING_EC50_PM == 741.0
+    assert escape.CANINE_CD47_BINDING_EC50_NG_ML == 56.33
+    assert a["target_species"] == "dog"
+    assert a["competitor_species"] == "dog"
+    assert a["is_a_transfer"] is False
+    assert "Invariant 2 is not" in a["why_not"]
+    assert a["which_figure_is_used"] == "the antagonism IC50 in ng/mL"
+    assert "conservative" in a["why_the_antagonism_and_not_the_binding"]
+    assert "Hu5F9-G4" in a["the_arm_exists_because_the_alternative_failed"]
+    assert "27856424" in a["source"]
+
+
+def test_report_233_the_implied_molar_masses_disagree() -> None:
+    """The source's two unit pairs imply different molar masses; mass units avoid it."""
+    m = escape.the_implied_molar_masses_disagree()
+    assert m["implied_kda_from_the_ic50_pair"] == pytest.approx(138.767, rel=1e-4)
+    assert m["implied_kda_from_the_ec50_pair"] == pytest.approx(76.019, rel=1e-4)
+    assert m["disagreement_fold"] == pytest.approx(1.8254, rel=1e-3)
+    assert m["is_it_resolved_here"] is False
+    assert m["how_this_module_avoids_it"] == "every figure is computed in mass units"
+    assert m["does_any_result_here_depend_on_a_molar_mass"] is False
+    assert "not used" in escape.THE_SOURCE_REPORTS_TWO_INCONSISTENT_MOLAR_MASSES
+
+
+def test_report_233_the_saturating_model_breakeven() -> None:
+    """The 150-fold linear shortfall becomes a sub-2-fold volume-of-distribution question."""
+    lin = escape.the_linear_model_verdict_at_the_nerve()
+    assert lin["cns_access"] == 0.002
+    assert lin["guarded_bar_per_day"] == pytest.approx(0.099)
+    assert lin["linear_delivered_rate_per_day"] == pytest.approx(0.00065788, rel=1e-4)
+    assert lin["fold_short_of_the_guarded_bar"] == pytest.approx(150.483, rel=1e-4)
+    assert lin["the_prohibitions_own_estimate_of_the_artefact"] == "60-130x"
+    assert lin["is_the_artefact_larger_than_the_prohibition_stated"] is True
+    assert "CONCENTRATION ratio" in lin["what_cns_access_actually_is"]
+
+    sat = escape.the_saturating_model_requirement()
+    assert sat["required_fractional_occupancy"] == pytest.approx(0.3009661, rel=1e-6)
+    assert sat["required_compartment_ng_ml"] == pytest.approx(174.457, rel=1e-5)
+    assert sat["required_systemic_ug_ml"] == pytest.approx(87.2286, rel=1e-5)
+    assert sat["dose_per_mouse_ug"] == 250.0
+    assert sat["breakeven_volume_of_distribution_ml"] == pytest.approx(2.86603, rel=1e-5)
+    assert sat["breakeven_lies_inside_the_admissible_span"] is True
+
+    profile = escape.occupancy_profile()
+    assert len(profile) == 5
+    at_plasma = profile[0]
+    assert at_plasma.volume_of_distribution_ml == 1.0
+    assert at_plasma.theta_nerve == pytest.approx(0.55236, rel=1e-4)
+    assert at_plasma.meets_the_requirement is True
+    assert profile[-1].meets_the_requirement is False
+    assert all(p.compartment_ng_ml < p.systemic_ng_ml for p in profile)
+
+
+def test_report_233_reference_occupancy_is_a_consequence_not_an_assumption() -> None:
+    """theta_ref >= 0.976 across the whole adversarial span, so the ratio collapses."""
+    r = escape.the_reference_occupancy_is_near_unity()
+    assert r["worst_case_reference_occupancy"] == pytest.approx(0.976265, rel=1e-5)
+    assert r["is_it_above_0_97_everywhere"] is True
+    assert r["is_an_assumption"] is False
+    assert r["span_probed_ml"] == (1.0, 15.0)
+    assert set(r["theta_reference_by_volume_ml"]) == {1.0, 2.0, 5.0, 15.0}
+
+
+def test_report_233_the_sweep_is_parameter_sensitive_and_closes_nothing() -> None:
+    """Monte Carlo over the one unowned quantity, reported as it comes out."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    s = escape.sweep_the_distribution_volume()
+    assert s["parameter"] == "cv1_volume_of_distribution_ml"
+    assert s["span_ml"] == (1.0, 5.0)
+    assert "STIPULATED, not measured" in s["span_basis"]
+    assert s["verdict"] is RobustVerdict.PARAMETER_SENSITIVE
+    assert s["closed_fraction"] == pytest.approx(0.65335, rel=1e-4)
+    assert s["n_samples"] == 2002
+    assert s["robustly_closed"] is False
+    assert s["closes_the_route"] is False
+    assert "report 197's defect" in s["what_would_move_it_favourably_and_is_not_banked"]
+
+    adv = escape.sweep_the_distribution_volume(escape.DISTRIBUTION_VOLUME_ADVERSARIAL_SPAN_ML)
+    assert adv["closed_fraction"] == pytest.approx(0.38162, rel=1e-4)
+    assert adv["closed_fraction"] < s["closed_fraction"]
+
+
+def test_report_233_corrects_report_232_without_retracting_its_count() -> None:
+    """The blocker is not access; report 232's structural finding still stands."""
+    b = escape.the_blocking_quantity_was_misidentified()
+    assert "cns_access = 0.002" in b["what_report_232_said"]
+    assert "forbids for this arm class" in b["why_that_is_wrong"]
+    assert b["is_report_232s_structural_finding_retracted"] is False
+    assert "disjoint" in b["what_survives_from_report_232"]
+    assert len(b["where_the_refusal_properly_rests"]) == 3
+    assert b["the_conclusion_was_right_and_the_reason_was_not"] is True
+    assert "prophagocytic signals" in b["the_surface_signal_text"]
+    assert "FINITE MEDIAN REFUTES" in b["the_finite_median_text"]
+
+    claim = escape.the_forbidden_model_claim()
+    assert claim.load_bearing is False
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert len(claim.provenance.stipulated_inputs) == 3
+
+    d = escape.decide_forbidden_model()
+    assert d["kd_flagged_none_is_now_owned"] is True
+    assert d["report_232_blocking_quantity_corrected"] is True
+    assert d["conjunct_moved"] is False
+    assert "CLEARANCE booleans" in d["why_the_conjunct_did_not_move"]
+    assert d["robustly_closed"] is False
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["conjunction_holds"] is False
+    assert "THE BLOCKER IS NOT ACCESS" in d["status"]
+
+    limits = escape.what_the_corrected_model_does_not_establish()
+    assert len(limits) == 8
+    assert any("prophagocytic accelerator" in x for x in limits)
+    assert any("PARAMETER_SENSITIVE, not ROBUSTLY_CLOSED" in x for x in limits)
+    assert any("STIPULATED, not measured" in x for x in limits)
+    assert any("compartment-class transfer" in x for x in limits)
+    assert any("registry split" in x for x in limits)

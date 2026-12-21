@@ -184,6 +184,18 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **Check the other 21 disease universes for the same registry split**; they consume the same
       `ARM_TABLE`.
 
+- [ ] **Patch `SanctuaryReach` so the type can express saturating reach.** Report 233 showed the
+      linear `phi * kill` product L6's refusal is computed from is forbidden for a blockade arm by
+      the package's own `THE_LINEAR_REACH_MODEL_IS_WRONG_FOR_A_BLOCKADE_ARM`, which declined to
+      patch the type. Four consumers still compute it.
+- [ ] **Own a canine pharmacokinetic profile for CV1-hIgG4.** Report 233's sweep is
+      PARAMETER_SENSITIVE only because the volume of distribution is stipulated; a measured V_d
+      would settle the occupancy argument in one direction or the other.
+- [ ] **Build the report 209 compartment-class detector.** Report 233 applies a CSF:serum ratio to
+      the endoneurium, the instance the class names, and no detector exists.
+- [ ] **Split report 226's peripheral-nerve partition into ganglion and distal trunk**, recording
+      that the split relocates the binding sub-site rather than removing it (report 233).
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

@@ -7876,3 +7876,60 @@ reprice every route and every disease and is named rather than done.
 
 NO ROUTE MOVES AND NONE OPENS. An arm missing from a simulation table is bookkeeping; the three
 closures rest on the arm's own bracket. L6 stays PARTIAL, the programme stays NOT DURABLE.
+
+## Report 233 — the refusal is sourced to a forbidden model
+
+Report 232 named the next act: find an arm whose reach is not a geometry. The anatomical lead was
+run first and **recorded as a negative**. The blood-nerve barrier is not uniform within report
+226's "peripheral nerve" stratum -- ganglionic endoneurial capillaries are fenestrated with open
+interendothelial junctions while nerve-trunk capillaries are not (PMID 1960538, rat; corroborated
+by PMIDs 1755289, 1802126, 7310468). It cannot close L6 for a structural reason: report 120's
+least-accessible-sub-population rule and report 159's minimum-region form mean that splitting the
+stratum RELOCATES the binding sub-site, and `binding_subcompartment()` selects the worst
+`access_rank`, so the split preserves `access_limit="barrier"` at the new minimum. Finding one open
+site does not answer a minimum-over-sites requirement.
+
+The audit then turned on the MODEL the refusal is computed in.
+`l6_effector_reach.THE_LINEAR_REACH_MODEL_IS_WRONG_FOR_A_BLOCKADE_ARM` forbids `phi * kill` for a
+blockade arm, estimates the artefact at 60-130x, and ends "this module does not patch the type --
+it records that **the refusal must not come from there**". Four live consumers compute that product
+anyway, the last of them being `orthogonal_arm_closure.L6_IS_NOT_CLOSED`, which refuses the route on
+`cns_access = 0.002`, and report 232 pinned that coefficient as THE blocking quantity. A stated
+prohibition with no enforcement, governing the one route that is not closed -- report 232's defect
+class one layer deeper.
+
+**The K_D the package flagged as unmeasured is in the arm's own source paper.** PMID 27856424 --
+already named by `cd47_phagocytic_arm` as the arm's source -- reports CV1-hIgG4 antagonising
+**canine** CD47 against labelled **canine** SIRPalpha with an **IC50 of 2.92 nM (405.2 ng/mL)** and
+binding it with an **EC50 of 741 pM (56.33 ng/mL)**, Hu5F9-G4 giving no appreciable blockade at
+10 ug/mL. Canine target, canine competitor, same construct, same paper: not a transfer, invariant 2
+not engaged. Inventoried here as the source of every affinity and dose figure in the new module.
+
+Instantiating the sanctioned occupancy model: the required retention of 0.30097 inverts to
+**174.457 ng/mL in the endoneurium**, i.e. **87.229 ug/mL systemically**, met at the paper's own
+**250 ug/mouse/day** dose for any volume of distribution below a breakeven of **2.866 mL**. The
+reference occupancy is >= 0.9763 across the whole adversarial span, so treating it as saturated is
+a consequence rather than an assumption. The linear model prices the arm at 0.000658/day,
+**150.483-fold short**; the occupancy model gives **0.5524 at plasma volume, 1.8-fold ABOVE the
+requirement**. The prohibition's own "60-130x" is confirmed and sharpened to 150.5x here.
+
+The sweep over the one unowned quantity is reported as it came out: **PARAMETER_SENSITIVE at
+0.6533** over plasma-volume-to-extracellular-fluid, **0.3816** over an adversarial span reaching
+total body water. The breakeven lies INSIDE the admissible span. Daily dosing accumulates above
+single-dose exposure and would help; the canine half-life is unowned, so that direction is named
+and NOT banked (report 197's defect). The source's two unit pairs imply 138.767 and 76.019 kDa, a
+1.825-fold disagreement; every figure is computed in mass units, which the inconsistency does not
+touch.
+
+**IT DOES NOT CLOSE L6, AND ALL THREE REASONS ARE ADMISSIBLE.** `binding_stratum_served` reads the
+CLEARANCE booleans by report 225's deliberate wiring and this is a delivery finding;
+`THE_DEFICIT_IS_A_SURFACE_SIGNAL` records that blockade still needs a prophagocytic accelerator,
+which nothing here supplies; and `ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY` records a finite median
+with no censored survivor, refused by report 034's rule.
+
+Report 232's blocking quantity is **corrected**: the blocker is not access. Its structural count --
+the two registries are disjoint and the arm closing L5, L7 and L10 is absent from `ARM_TABLE` --
+is a fact about the code and stands. L6's conclusion was right and its stated reason was not. Third
+self-correction in four reports.
+
+L6 STAYS PARTIAL ON ONE UNMET CONJUNCT. THE PROGRAMME STAYS NOT DURABLE.

@@ -6973,3 +6973,40 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   the three closures rest on the arm's own bracket rather than on ARM_TABLE. L4 and L8 mention the
   arm without closing on it and were not traced. The other 21 diseases consume the same ARM_TABLE
   and were not checked for the same split.
+
+## Report 233 — the refusal is sourced to a forbidden model
+
+- The anatomical lead was run and is a **negative**. Ganglionic endoneurial capillaries are
+  fenestrated with open interendothelial junctions while nerve-trunk capillaries are not (PMID
+  1960538, rat), so report 226's "peripheral nerve" stratum is not internally uniform. Splitting it
+  cannot close L6: report 120's least-accessible-sub-population rule and report 159's minimum-region
+  form relocate the binding sub-site, and `binding_subcompartment()` selects the worst
+  `access_rank`, so `access_limit="barrier"` survives at the new minimum. Finding one open site does
+  not answer a minimum-over-sites requirement. Recorded with its search strategy rather than left
+  out.
+- L6's refusal is computed in a model the package forbids for this arm class.
+  `THE_LINEAR_REACH_MODEL_IS_WRONG_FOR_A_BLOCKADE_ARM` says `phi * kill` understates a blockade arm
+  by 60-130x and that "the refusal must not come from there"; four live consumers compute it anyway,
+  the last being `L6_IS_NOT_CLOSED`. The prohibition was stated and the type was never patched.
+  **This report does not patch the type either** -- it audits the consequence and leaves the repair
+  named, so the defect is still live.
+- The sweep is **PARAMETER_SENSITIVE (0.6533), not ROBUSTLY_CLOSED**, and the breakeven volume of
+  distribution lies INSIDE the admissible span. The result therefore depends on where in that span
+  the true value sits, and that value is unowned in every species.
+- The volume-of-distribution span is **stipulated, not measured**. No canine or murine PK study of
+  CV1-hIgG4 is in hand. The endpoints are physiological bounds for a cell-excluded protein,
+  declared as `stipulated_inputs` on the claim rather than cited, and a measured V_d could fall
+  outside them.
+- The model assumes the arm's rate is **proportional** to fractional occupancy. The package asserts
+  the functional form; proportionality within it is this report's assumption. A threshold or
+  steeply cooperative dependence would move the breakeven in either direction.
+- A **CSF:serum** concentration ratio is applied to the **endoneurium**. That is report 209's
+  compartment-class transfer and its detector has never been built. The direction is favourable to
+  the arm (PMID 38331886 measures the blood-nerve barrier as far more permeable than the
+  blood-brain barrier) but a direction is an argument and the magnitude is not owned.
+- The source reports two unit pairs implying **138.767 and 76.019 kDa**, a 1.825-fold disagreement
+  the source does not explain. Mass units route around it; it is not resolved.
+- It closes nothing. The surface-signal deficit is unsupplied, the only in-compartment rate has a
+  finite median, and `binding_stratum_served` reads clearance. The arm is also not repriced in
+  `ARM_TABLE`, so report 232's registry split stands unrepaired and the figure computed here sits
+  in no table any route reads.
