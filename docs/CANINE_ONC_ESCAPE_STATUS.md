@@ -7463,3 +7463,61 @@ Grade **DERIVED**, scope `stratum` 1.0, two stipulated inputs, tags `negative-re
 `monte-carlo`. L6 conjuncts now **barrier True / magnitude True / binding_stratum_served False**;
 route **PARTIAL**; programme **NOT DURABLE**. After this report the whole of L6's openness sits on
 **one cell of report 219's sixteen**. Direction: **EASIER on one conjunct, NEITHER on the route.**
+
+### Report 223 — `l6_endoneurial_migration_refutation` (21 exports, 11 limits)
+
+**Report 219's strongest unexplored avenue, tested and refuted.** The `UNTESTED` cell — a
+CSF-delivered cellular effector migrating into *distal* endoneurium — fails, and not for want of
+data.
+
+**The mechanism is the finding: a fascicle is a guide, not a compass.** Contact guidance makes the
+walk one-dimensional, which this model *grants* because confinement raises arrival along the axis.
+It does not supply **polarity**. Only a gradient does, and a diffusive chemokine gradient spans
+`√(D/k)` = **0.36–3.53 mm** across half-lives from 15 min to 24 h, against a path of **150–250 mm**
+— short by **42-fold**. The walk is undirected over more than 98% of its length.
+
+**The arithmetic, at the corner favourable to the route.** The most generous *measured* leucocyte
+motility (12 µm/min, 5 min persistence — lymph node, not dense connective tissue) gives
+D = 0.5184 mm²/day and a 21-day RMS displacement of **4.67 mm**. Against 150 mm that is 32.1 σ and
+ln(arrival) ≈ **−517**, against the **−4.79** report 218's governing 0.8315%/cycle demands: short by
+**108× in the logarithm**, 300× at 250 mm. Meeting it needs D = 93.4 mm²/day — 180× — i.e. a cell
+speed of **46.5 µm/min even granting an unbroken hour of persistence**, above any leucocyte ever
+measured (neutrophils peak ~20–30). The sweep over the owned path-length bracket is **ROBUSTLY_OPEN
+at 0.0**: the route fails at every point of its own parameter.
+
+**Why the long path governs — the target, not the arm.** Report 120's rule applied as report 218
+established it must be. The canine anatomy is heterogeneous: root-and-ganglion predominant in PMID
+40702997 (reachable), but a single **femoral nerve** in PMID 21900543 and **nerve bundles in various
+organs** in PMID 30129396 (not). The named taxonomy (PMID 27511313, 37 dogs, six patterns) records
+peripheral nerve involvement as frequent without resolving proximal from distal, so **no
+`stratum_fraction` is claimed**. A route that serves the proximal pattern and not the distal ones
+does not serve the stratum.
+
+**The pivot, named not hidden.** The refutation covers migration and diffusion, **not convection**.
+A proximo-distal endoneurial bulk flow above **0.298 mm/h** carries a delivered cell the whole way
+within one cycle and withdraws the refutation. That velocity is **unowned**, no value is asserted,
+and it is deliberately not swept between invented bounds (report 197's defect class).
+
+**Two side findings recorded rather than smoothed.** (i) The access table is **not** rewired, because
+`ReachState` has no state for *refuted for two of three transport terms with the third unowned* —
+report 219's own five-states-against-two lesson, one state short. (ii) The module caused
+`duplicate_ownership` to go **14 → 15**, a **false positive** pairing a cm²/s diffusivity with a
+per-division probability on a shared `1e-06` literal: the unit-within-dimension blindness report 178
+named. The constant was **not** rewritten to hide it.
+
+Grade **DERIVED**, scope `stratum` 1.0, three stipulated inputs (the last being convective flow
+below the pivot, *not established*), tags `negative-result`, `avenue-closed`, `mechanism`. L6 stays
+**PARTIAL** on `binding_stratum_served`; the programme stays **NOT DURABLE**. What remains of L6 is
+now exactly two named things: the from-blood cellular cell's unowned magnitude, and this convective
+velocity. Direction: **HARDER**.
+
+Report 223's second side finding, added after the full suite ran: `kind_agreement_audit.constant_kinds`
+types three of `l6_endoneurial_migration_refutation`'s constants and gets two of them wrong —
+`CHEMOKINE_HALF_LIFE_HOURS` as `TIME_DAYS` (a time in HOURS: right dimension, wrong unit, which is
+report 178's class exactly) and `CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY` as `RATE_PER_DAY` (an area per
+time is not a rate; the pattern table matches the `_PER_DAY` suffix and cannot see the `mm^2`
+numerator). The pinned count moves 284 -> 287. Unlike the `duplicate_ownership` false positive, this
+one fails SILENTLY: `TIME_DAYS` and `RATE_PER_DAY` are a declared incompatible pair, so the mistype
+suppresses a finding rather than adding one, and a future comparison of the diffusivity against a
+genuine per-day rate would be reported as clean. Neither constant was renamed; the gap is in the
+pattern table. Inventoried in `the_kind_inference_mistypes_two_of_these_constants()`.

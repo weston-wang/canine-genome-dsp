@@ -6599,3 +6599,64 @@ estimators governs. Limits, twelve in `what_the_adjudication_does_not_establish(
   not recover the cohort's individual survivals, which are not published. A heavier-tailed family
   would widen every corner without changing the finding. The three placements are **corners, not a
   posterior** — no probability is assigned to them.
+
+## Report 223 — an avenue refuted by a model, and the one term it does not cover
+
+Report 219's `UNTESTED` cell — a CSF-delivered cellular effector migrating into **distal**
+endoneurium, which report 219 named as its own strongest unexplored avenue — is **refuted for
+migration and diffusion**. Eleven limits; the load-bearing ones:
+
+- **IT DOES NOT CLOSE L6.** `binding_stratum_served` stays unmet and the programme stays **NOT
+  DURABLE**. It refutes **one of the two routes** by which that conjunct could have been met. The
+  open space shrinks; it is not discharged.
+- **IT DOES NOT COVER CONVECTION, AND THAT IS NOT A TECHNICALITY.** If endoneurial fluid moves
+  proximo-distally as bulk flow, a delivered cell is carried rather than crawling. The pivot is
+  **0.298 mm/h at 150 mm** and 0.496 mm/h at 250 mm; above it the cell reopens and the refutation is
+  withdrawn. **Canine endoneurial bulk flow velocity is not owned by this package and no value is
+  asserted for it.** It is deliberately *not* swept: a sweep over an unowned quantity between
+  invented bounds manufactures a `closed_fraction` with no content, which is report 197's named
+  defect class. One pivot number is what a reader can act on.
+- **THE MOTILITY IS NOT CANINE AND NOT ENDONEURIAL.** 12 µm/min with 5 min persistence is a T cell
+  in lymph-node parenchyma, granted at the end **favourable to the route under test**, so the
+  computed shortfall is a *lower bound* on the shortfall rather than an estimate of it. The
+  one-dimensional walk is likewise granted as the generous case — if endoneurial tubes do not
+  confine the cell, arrival is rarer still.
+- **IT DOES NOT ESTABLISH WHAT FRACTION OF CANINE NEUROLYMPHOMATOSIS IS DISTAL.** One published
+  pattern is root-and-ganglion predominant and would be reached (PMID 40702997); the others include
+  a named distal limb nerve (PMID 21900543) and nerve bundles in various organs (PMID 30129396). The
+  named taxonomy (PMID 27511313, 37 dogs) records peripheral nerve involvement as frequent without
+  resolving proximal from distal, so **no `stratum_fraction` is claimed** — report 120's minimum rule
+  is what makes the unresolved fraction not change the verdict.
+- **IT DOES NOT RULE OUT A CUE THIS MODEL DOES NOT REPRESENT** — haptotaxis, an electric field, a
+  chemokine source distributed along the whole path. Each would still have to supply polarity over
+  150 mm, and none is owned; the diffusive bound covers the only mechanism with a length scale this
+  package can compute.
+- **IT DOES NOT REWIRE REPORT 219'S ACCESS TABLE, AND THE REASON IS A VOCABULARY GAP.** `ReachState`
+  offers REACHED, NOT_REACHED, EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED, UNTESTED and UNOWNED_HERE,
+  and this finding is none of them: the cell is refuted for two of its three transport terms with the
+  third unowned. NOT_REACHED overstates it and UNTESTED understates it, so the cell **stays
+  UNTESTED** and the module carries the finding. Report 219's own lesson, recurring one state short.
+- **A DETECTOR FALSE POSITIVE WAS CAUSED AND INVENTORIED, NOT TUNED AWAY.**
+  `duplicate_ownership` went **14 → 15**: `CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY`'s
+  `1e-6 * 86400.0 * 100.0` shares the bare literal `1e-06` with the upper end of
+  `mutation_supply.ANTIGEN_LOSS_RATE_PER_DIVISION`, a probability per cell division. A diffusivity
+  and a per-division probability share a magnitude and nothing else. The detector keys on magnitude
+  with **no notion of dimension** — the unit-within-dimension detector report 178 named and nothing
+  built. **The constant was not rewritten to hide the literal**; the count is repinned at 15 with
+  the reason recorded.
+- It leaves the **from-blood cellular cell** where report 219 left it: existence established,
+  magnitude unowned, physiological decomposition formally refused.
+
+- Report 223 left two detector defects in place rather than tuning source around them, and the
+  second is the more serious. `defect_class_audit.duplicate_ownership` now carries a fifteenth
+  finding that is a FALSE POSITIVE (a chemokine diffusivity and a per-division mutation
+  probability sharing the bare literal `1e-06`), and `kind_agreement_audit.constant_kinds`
+  MISTYPES two of the module's three matched constants — `CHEMOKINE_HALF_LIFE_HOURS` as
+  `TIME_DAYS` (right dimension, wrong unit) and `CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY` as
+  `RATE_PER_DAY` (wrong dimension outright). The second defect is a latent FALSE NEGATIVE:
+  `TIME_DAYS` and `RATE_PER_DAY` are a declared incompatible pair, so a later comparison of that
+  diffusivity against a real per-day rate would be typed as agreeing and reported as clean. No
+  such comparison exists today, which is luck rather than design. Both defects want the same
+  unbuilt detector — unit-within-dimension, named by report 178 — and until it exists, the kind
+  table's name matching cannot be trusted on a constant whose name states a unit the table does
+  not know.

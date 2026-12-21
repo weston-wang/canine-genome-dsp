@@ -14884,7 +14884,12 @@ def test_report_119_finding_counts_are_pinned() -> None:
     # found report 208's: it keys on VALUE, so an element of a recorded range is read as an
     # owned quantity. The constant is not changed -- it is a faithful record of what report 120
     # swept, and editing it to dodge a detector would falsify the record. Recorded, not repaired.
-    assert len(duplicate_ownership()) == 14
+    # Report 223: 14 -> 15. The fifteenth is a FALSE POSITIVE from dimensional blindness --
+    # CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY's `1e-6 * 86400.0 * 100.0` shares the bare literal 1e-06
+    # with mutation_supply.ANTIGEN_LOSS_RATE_PER_DIVISION, a probability per cell division. The
+    # constant was NOT rewritten to hide the literal; see
+    # l6_endoneurial_migration_refutation.this_module_exposed_a_detector_false_positive.
+    assert len(duplicate_ownership()) == 15
     prose = prose_only_values()
     # 10 -> 11 at report 213. l9_antigen_independent_substitution's docstring quotes the mAb
     # depletion bracket 0.2193-0.4598/day, faithfully reproducing _decide_l9's own mechanism
@@ -21044,7 +21049,12 @@ def test_report_155_the_duplicate_detector_keys_on_significant_figures() -> None
     # found report 208's: it keys on VALUE, so an element of a recorded range is read as an
     # owned quantity. The constant is not changed -- it is a faithful record of what report 120
     # swept, and editing it to dodge a detector would falsify the record. Recorded, not repaired.
-    assert len(audit["duplicate_ownership"]) == 14
+    # Report 223: 14 -> 15. The fifteenth is a FALSE POSITIVE from dimensional blindness --
+    # CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY's `1e-6 * 86400.0 * 100.0` shares the bare literal 1e-06
+    # with mutation_supply.ANTIGEN_LOSS_RATE_PER_DIVISION, a probability per cell division. The
+    # constant was NOT rewritten to hide the literal; see
+    # l6_endoneurial_migration_refutation.this_module_exposed_a_detector_false_positive.
+    assert len(audit["duplicate_ownership"]) == 15
     assert audit["no_drift_detected"] is True
 
 
@@ -23229,7 +23239,16 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # 280 -> 281 at report 219: the mode-resolved access table's axis constant.
     # 281 -> 284 at report 220: PMID 810575's two exchange half-times, its slow-control
     # bound and the declared adverse-transfer inflation.
-    assert result["constants_with_an_inferable_kind"] == 284
+    # 284 -> 287 at report 223, and NOT cleanly: l6_endoneurial_migration_refutation declares
+    # three constants the pattern table matches, of which CYCLE_DAYS is typed correctly and TWO
+    # ARE MISTYPED. CHEMOKINE_HALF_LIFE_HOURS matches "half_life" and is typed TIME_DAYS -- right
+    # dimension, wrong unit, report 178's class exactly. CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY matches
+    # "per_day" and is typed RATE_PER_DAY -- wrong dimension outright, because an area per time is
+    # not a rate. The mistypes are inventoried in
+    # the_kind_inference_mistypes_two_of_these_constants rather than renamed away, and the
+    # substantive invariant below still holds because no comparison in that module puts a mistyped
+    # constant on either side of an operator this scan inspects.
+    assert result["constants_with_an_inferable_kind"] == 287
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -30267,3 +30286,229 @@ def test_report_222_meets_magnitude_and_the_route_still_does_not_move() -> None:
     assert any("does not supply an arm" in x for x in limits)
     assert any("does not show report 205 or report 208 wrong" in x for x in limits)
     assert any("does not fix the duplication it names" in x for x in limits)
+
+
+def test_report_223_a_fascicle_is_a_guide_not_a_compass() -> None:
+    """The mechanism is the finding: contact guidance gives an axis, not a direction."""
+    from canine_onc.escape.l6_endoneurial_migration_refutation import (
+        PATH_LENGTH_MM,
+        gradient_length_scales_mm,
+        motility_coefficient_mm2_per_day,
+        the_undirected_walk_falls_short,
+    )
+
+    # A diffusive chemokine gradient spans millimetres, over every half-life considered.
+    scales = gradient_length_scales_mm()
+    assert len(scales) == 4
+    assert max(scales.values()) == pytest.approx(3.5306, abs=1e-3)
+    assert min(scales.values()) == pytest.approx(0.3601, abs=1e-3)
+    assert max(scales.values()) < min(PATH_LENGTH_MM) / 40.0
+
+    # The one-dimensional walk is GRANTED as the generous case.
+    assert motility_coefficient_mm2_per_day() == pytest.approx(0.5184, abs=1e-4)
+
+    s = the_undirected_walk_falls_short()
+    assert s["the_cue_cannot_span_the_path"] is True
+    assert s["cue_shortfall_fold"] > 40.0
+    assert s["rms_displacement_mm"] == pytest.approx(4.6661, abs=1e-3)
+    assert s["every_path_length_falls_short"] is True
+    # Short by two orders of magnitude IN THE LOGARITHM, which is why no parameter closes it.
+    assert s["by_path_length"][150.0]["sigmas"] == pytest.approx(32.15, abs=0.05)
+    assert s["by_path_length"][150.0]["shortfall_factor_in_the_log"] == pytest.approx(107.9, abs=1)
+    assert s["by_path_length"][250.0]["shortfall_factor_in_the_log"] == pytest.approx(299.7, abs=1)
+    assert "guide constrains the axis, a compass supplies the sign" in s["mechanism"]
+
+
+def test_report_223_no_measured_leucocyte_is_fast_enough() -> None:
+    """The refutation is by margin: the required cell is not a cell anyone has measured."""
+    from canine_onc.escape.l6_endoneurial_migration_refutation import (
+        GENEROUS_SPEED_UM_PER_MIN,
+        the_motility_the_requirement_would_need,
+    )
+
+    n = the_motility_the_requirement_would_need()
+    assert n["at_path_length_mm"] == 150.0
+    assert n["motility_coefficient_needed_mm2_per_day"] == pytest.approx(93.412, abs=1e-2)
+    assert n["fold_over_the_generous_coefficient"] == pytest.approx(180.2, abs=0.5)
+    # Even granting an hour of unbroken persistence, the speed needed exceeds any leucocyte.
+    assert n["the_slowest_sufficient_speed_um_per_min"] == pytest.approx(46.5, abs=0.5)
+    assert n["the_slowest_sufficient_speed_um_per_min"] > 3.0 * GENEROUS_SPEED_UM_PER_MIN
+    assert n["even_that_exceeds_any_measured_leucocyte"] is True
+    assert "Neutrophils" in n["why"]
+    for tau_p, row in n["speed_needed_by_persistence"].items():
+        assert row["fold_over_the_most_generous_measured"] > 3.0, tau_p
+
+
+def test_report_223_the_convective_pivot_is_named_and_not_invented() -> None:
+    """The one term the refutation does not cover is priced, not swept between invented bounds."""
+    from canine_onc.escape.l6_endoneurial_migration_refutation import the_convective_pivot
+
+    p = the_convective_pivot()
+    assert p["pivot_mm_per_hour"][150.0] == pytest.approx(0.2976, abs=1e-4)
+    assert p["pivot_mm_per_hour"][250.0] == pytest.approx(0.4960, abs=1e-4)
+    assert p["pivot_mm_per_day"][150.0] == pytest.approx(7.143, abs=1e-3)
+    assert p["owned_by_this_package"] is False
+    assert p["value_asserted_here"] is None, "no value is invented for an unowned quantity"
+    assert "report 197's named defect class" in p["why_it_is_not_swept_here"]
+
+
+def test_report_223_the_minimum_rule_is_applied_to_the_target() -> None:
+    """Report 120's rule, about the TARGET as report 218 established -- grounded in canine cases."""
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_endoneurial_migration_refutation import (
+        AnatomicSite,
+        anatomic_sites,
+        why_the_governing_path_is_the_long_one,
+    )
+
+    sites = anatomic_sites()
+    assert len(sites) == 4
+    assert all(s.pmid.isdigit() for s in sites)
+    # One proximal pattern would be reached; three are distal and are not.
+    w = why_the_governing_path_is_the_long_one()
+    assert w["n_proximal"] == 1
+    assert w["n_distal"] == 3
+    assert w["n_reachable_from_csf"] == 1
+    assert "40702997" not in w["distal_pmids"], "the root-and-ganglion case is the proximal one"
+    assert "21900543" in w["distal_pmids"], "femoral nerve: a named distal limb nerve"
+    assert "30129396" in w["distal_pmids"], "nerve bundles in various organs"
+    assert w["the_stratum_is_anatomically_heterogeneous"] is True
+    assert "does not serve the stratum" in w["the_minimum_governs"]
+    # No stratum fraction is claimed, because the taxonomy does not resolve proximal from distal.
+    assert "unowned" in w["what_would_narrow_this"]
+
+    # The structure refuses the claim under test being smuggled in as an input.
+    with _pytest.raises(ValueError, match="distal site cannot be marked reachable"):
+        AnatomicSite(
+            pmid="1",
+            description="d",
+            proximal=False,
+            reachable_from_csf=True,
+            note="n",
+        )
+
+
+def test_report_223_refutes_an_avenue_and_the_route_does_not_move() -> None:
+    """An avenue closed is not a conjunct met: L6 stays PARTIAL on binding_stratum_served."""
+    from canine_onc.escape.l6_endoneurial_migration_refutation import (
+        decide_endoneurial_migration,
+        endoneurial_migration_claim,
+        sweep_arrival_on_the_path_length,
+        what_the_refutation_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import program_closure_summary
+    from canine_onc.escape.robustness import RobustVerdict
+
+    # The sweep fails at EVERY point of its own owned bracket.
+    sw = sweep_arrival_on_the_path_length()
+    assert sw.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert sw.closed_fraction == 0.0
+    assert sw.n_samples == 2002
+
+    d = decide_endoneurial_migration()
+    assert d["cell"] == (
+        "peripheral nerve (neurolymphomatosis)",
+        "from CSF",
+        "cellular diapedesis",
+    )
+    assert d["state_before"] == "UNTESTED"
+    assert "NOT_REACHED for migration and diffusion" in d["state_after"]
+    assert "convection unowned" in d["state_after"]
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["n_unmet"] == 1
+    assert d["l6_status"] == "PARTIAL"
+    assert d["route_moved"] is False
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["conjunction_holds"] is False
+
+    summary = program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert len(summary["closed"]) == 9
+
+    claim = endoneurial_migration_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert len(claim.provenance.stipulated_inputs) == 3
+    # The convective term is carried as a stipulated input, not buried.
+    assert any("0.298 mm/h" in x for x in claim.provenance.stipulated_inputs)
+    assert "avenue-closed" in claim.tags
+    assert "does not close binding_stratum_served" in claim.statement
+
+    limits = what_the_refutation_does_not_establish()
+    assert len(limits) == 11
+    assert any("does not close L6" in x for x in limits)
+    assert any("does not cover convection" in x for x in limits)
+    # It says why it does not rewire report 219's table, which is a vocabulary gap.
+    assert any("gap in that" in x and "vocabulary" in x for x in limits)
+    assert any("one-dimensional walk is granted as the generous case" in x for x in limits)
+
+
+def test_report_223_inventories_the_detector_false_positive_it_caused() -> None:
+    """A detector's first dimensional false positive, recorded rather than tuned away."""
+    from canine_onc.escape.l6_endoneurial_migration_refutation import (
+        CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY,
+        this_module_exposed_a_detector_false_positive,
+    )
+    from canine_onc.escape.mutation_supply import ANTIGEN_LOSS_RATE_PER_DIVISION
+
+    f = this_module_exposed_a_detector_false_positive()
+    assert f["count_before"] == 14
+    assert f["count_after"] == 15
+    assert f["is_a_real_duplicate"] is False
+    assert f["shared_literal"] == 1e-6
+    # The other side of the collision is a BRACKET, and its upper end holds the shared literal.
+    assert ANTIGEN_LOSS_RATE_PER_DIVISION == (1e-7, 1e-6)
+    assert 1e-6 in ANTIGEN_LOSS_RATE_PER_DIVISION
+    # The two quantities are not the same quantity, and the shared magnitude is incidental.
+    assert CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY == pytest.approx(8.64, abs=1e-9)
+    assert "unit-within-dimension" in f["the_detector_this_wants"]
+    assert "report 178" in f["the_detector_this_wants"]
+    assert "not rewritten to hide the literal" in f["what_was_not_done"]
+
+
+def test_report_223_the_kind_inference_mistypes_two_of_the_new_constants() -> None:
+    """The second side finding: the same missing dimension notion, failing silently."""
+    from canine_onc.escape.kind_agreement_audit import KIND_PATTERNS, classify_name
+
+    finding = escape.the_kind_inference_mistypes_two_of_these_constants()
+    assert finding["detector"] == "kind_agreement_audit.constant_kinds"
+    assert (finding["count_before"], finding["count_after"]) == (284, 287)
+    assert len(finding["typed_correctly"]) == 1
+    assert len(finding["mistyped"]) == 2
+    # The mistypes are what the live inference actually produces, not an assertion about it.
+    kinds = escape.constant_kinds()
+    assert kinds["CYCLE_DAYS"] == "TIME_DAYS"
+    assert kinds["CHEMOKINE_HALF_LIFE_HOURS"] == "TIME_DAYS"
+    assert kinds["CHEMOKINE_DIFFUSIVITY_MM2_PER_DAY"] == "RATE_PER_DAY"
+    for name, kind, _why in finding["mistyped"]:
+        assert kinds[name] == kind
+    # And the mechanism: first match wins, so "half_life" beats "_days" and "per_day" is read
+    # without any sight of the mm^2 numerator.
+    assert classify_name("CHEMOKINE_HALF_LIFE_HOURS") == "TIME_DAYS"
+    patterns = [pattern for pattern, _kind in KIND_PATTERNS]
+    assert patterns.index("half_life") < patterns.index("_days")
+    assert "per_day" in patterns
+
+
+def test_report_223_the_mistype_is_a_false_negative_not_a_false_positive() -> None:
+    """Why the second finding is the sharper one: it suppresses findings rather than adding them."""
+    from canine_onc.escape.kind_agreement_audit import INCOMPATIBLE_KIND_PAIRS
+
+    finding = escape.the_kind_inference_mistypes_two_of_these_constants()
+    assert finding["the_failure_mode_here_is_a_false_negative"] is True
+    assert finding["no_finding_is_raised_today"] is True
+    # The suppression is real: the two kinds the mistypes collapse into each other are a declared
+    # incompatible pair, so a comparison that SHOULD be reported would be typed as agreeing.
+    assert frozenset({"TIME_DAYS", "RATE_PER_DAY"}) in INCOMPATIBLE_KIND_PAIRS
+    # The other side finding, by contrast, fires visibly.
+    other = escape.this_module_exposed_a_detector_false_positive()
+    assert other["is_a_real_duplicate"] is False
+    assert other["count_after"] == other["count_before"] + 1
+    # Both want the same unbuilt detector.
+    assert "unit-within-dimension" in finding["the_detector_this_wants"]
+    assert "unit-within-dimension" in other["the_detector_this_wants"]
+    # Neither was tuned away.
+    assert "neither constant was renamed" in finding["what_was_not_done"]
+    assert "not rewritten" in other["what_was_not_done"]
