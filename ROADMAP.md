@@ -327,6 +327,19 @@ its criteria are met — not because code was written. Status is mirrored in
       grade mix (report 242, PMID 36899719). **A model built from those is the first thing in
       forty-three reports that could legitimately close L6** -- and it must be built in a report
       that states plainly whether it meets the bar, not one that assumes it does.
+- [ ] **Decide whether report 245's chain may set a clearance value on the binding stratum.**
+      Report 245 showed every one of report 211's sixteen corners clears the guarded bar once the
+      measured priming is applied at its unfavourable end, and that the chain meets the letter of
+      invariant 7's bar. It deliberately set no boolean, per the rule that a structural repair must
+      not come in the report supplying its motive. **This is now the decision that governs the
+      lymphoma programme**, and it turns on two questions: whether a protein's passage across the
+      canine blood-nerve barrier, evidenced only in a blood-brain-barrier model in another species,
+      is admissible for this step; and whether report 120's sub-site minimum permits treating the
+      sealed trunk and the fenestrated ganglion as one compartment. Report 225 verified this
+      boolean alone flips the programme to DURABLE, so the decision must be argued, not assumed.
+- [ ] **Build report 208's molecule-class transfer detector.** Report 245's weakest link is an
+      instance of exactly that class and the detector has been named and unbuilt since report 208.
+      It would adjudicate the blood-brain-to-blood-nerve transfer rather than leaving it to prose.
 - [ ] **Read PMID 36899719's and PMID 27511313's archives for SPATIAL structure.** Report 244
       shows that intra-endoneurial transit is decided by the patch structure of fibre loss --
       whether loss is uniform rarefaction or focal -- and that nothing in the package owns it. A

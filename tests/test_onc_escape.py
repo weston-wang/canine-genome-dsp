@@ -34676,3 +34676,200 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
         if name.isupper():
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
+
+
+# ---------------------------------------------------------------------------
+# Report 245: report 160 deferred on a blocker that no longer exists.
+# ---------------------------------------------------------------------------
+
+
+def test_245_the_corner_decomposes_into_report_160s_own_phagocytic_term():
+    """The phagocytic term is recovered by subtraction, so it cannot drift from its corner."""
+    from canine_onc.escape.l6_penetration_threshold import the_surviving_corner
+
+    parts = escape.the_corner_decomposition()
+    corner = the_surviving_corner()
+    assert parts["terms_sum_to_the_corner"] is True
+    assert parts["compartment_kill_per_day"] == corner["compartment_kill_per_day"]
+    # Report 160's figure, recovered rather than re-declared.
+    assert math.isclose(parts["phagocytic_term_per_day"], 0.0733488, rel_tol=1e-9)
+    assert math.isclose(parts["nitrosourea_term_per_day"], 0.020153453307343108, rel_tol=1e-12)
+    assert parts["phagocytic_term_dominates"] is True
+    # Unprimed, the corner fails the guarded bar: that is what report 211 found.
+    assert parts["clears_the_guarded_bar_unprimed"] is False
+    assert math.isclose(parts["ratio_to_the_guarded_bar"], 0.9444672051246779, rel_tol=1e-12)
+
+
+def test_245_the_whole_measured_priming_bracket_closes_the_corner():
+    """The crossover sits BELOW the unfavourable end, so nothing rests on a favourable corner."""
+    from canine_onc.escape.l6_priming_term import ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET
+
+    cross = escape.the_priming_crossover()
+    lo, hi = ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET
+    assert math.isclose(cross["crossover_at"], 1.0749534647145813, rel_tol=1e-12)
+    assert math.isclose(cross["crossover_as_an_increase"], 0.07495346471458131, rel_tol=1e-9)
+    assert cross["measured_increase_low"] == lo
+    assert cross["measured_increase_high"] == hi
+    # The decisive inequality: the crossover is below the UNFAVOURABLE end.
+    assert cross["crossover_at"] < 1.0 + lo
+    assert cross["the_whole_measured_bracket_closes"] is True
+    assert cross["closes_only_on_the_favourable_end"] is False
+    assert math.isclose(cross["kill_at_the_unfavourable_end"], 0.10450457330734311, rel_tol=1e-12)
+    assert cross["kill_at_the_unfavourable_end"] < cross["kill_at_the_favourable_end"]
+
+
+def test_245_every_corner_clears_the_guarded_bar_with_the_margin_applied():
+    """Report 211's one refusing corner does not refuse the primed chain."""
+    from canine_onc.escape.l6_intrathecal_arm import GUARDED_BAR_PER_DAY
+
+    corners = escape.every_corner_clears_the_guarded_bar()
+    assert corners["guarded_bar"] == GUARDED_BAR_PER_DAY == 0.099
+    assert corners["margin_guard_applied"] is True
+    assert corners["unprimed_ratio_to_the_guarded_bar"] < 1.0
+    assert corners["primed_unfavourable_ratio_to_the_guarded_bar"] > 1.0
+    assert math.isclose(
+        corners["primed_unfavourable_ratio_to_the_guarded_bar"], 1.0556017505792232, rel_tol=1e-12
+    )
+    assert corners["nothing_credited_to_a_favourable_end"] is True
+    assert corners["every_corner_closes"] is True
+
+
+def test_245_report_160s_stated_blocker_is_read_live_and_has_expired():
+    """The staleness claim reads L6's sweep and conjuncts live; it asserts neither."""
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6
+
+    expired = escape.report_160s_stated_blocker_has_expired()
+    route = _decide_l6()
+    assert expired["l6_status"] == route.status == "PARTIAL"
+    # Report 160 named the sweep; the sweep now closes, so it is not what sets the status.
+    assert expired["sweep_verdict"] == "ROBUSTLY_CLOSED"
+    assert expired["sweep_n_closed"] == expired["sweep_n_samples"] == 2002
+    assert expired["the_sweep_refuses"] is False
+    assert expired["report_160_named_the_sweep"] is True
+    assert expired["the_sweep_is_what_sets_it_now"] is False
+    assert expired["unmet_conjuncts"] == ("binding_stratum_served",)
+    assert expired["what_sets_the_status_now"] == "binding_stratum_served"
+    assert expired["the_deferral_is_stale"] is True
+
+
+def test_245_the_chain_is_graded_link_by_link_and_names_its_weakest():
+    """Every link carries an admitted grade, and exactly one is a double transfer."""
+    from canine_onc.escape.l6_the_deferral_went_stale import ChainLink
+
+    chain = escape.the_chain_against_the_conjunct_that_blocks()
+    assert chain["n_links"] == 5
+    assert chain["every_link_meets_the_bar"] is True
+    assert chain["n_meeting_the_bar"] == 5
+    # Only the reach link is canine-measured; the rest transfer.
+    assert chain["n_canine"] == 1
+    links = chain["links"]
+    assert links[0].grade is Grade.MEASURED
+    assert links[0].is_canine is True
+    assert all(link.grade is Grade.TRANSFERRED for link in links[1:])
+    # The weakest link is the one that both transfers and crosses a barrier.
+    assert chain["the_weakest_link"] == links[-1].step
+    assert links[-1].crosses_a_barrier is True
+    assert "BLOOD-BRAIN-BARRIER" in chain["statement"]
+    # A link must cite evidence and name a species.
+    with pytest.raises(ValueError, match="cites no evidence"):
+        ChainLink(step="probe", evidence="  ", grade=Grade.DERIVED, species="dog",
+                  crosses_a_barrier=False)
+    with pytest.raises(ValueError, match="names no species"):
+        ChainLink(step="probe", evidence="something", grade=Grade.DERIVED, species="",
+                  crosses_a_barrier=False)
+    with pytest.raises(ValueError, match="a chain link is named"):
+        ChainLink(step=" ", evidence="something", grade=Grade.DERIVED, species="dog",
+                  crosses_a_barrier=False)
+
+
+def test_245_neither_canine_failure_was_on_the_modelled_regimen():
+    """The refutation test is not triggered, and the claim made is the narrow one."""
+    failures = escape.the_two_canine_failures_lack_the_active_element()
+    assert failures["n_cases"] == 2
+    assert failures["n_on_the_modelled_regimen"] == 0
+    assert failures["the_refutation_test_is_triggered"] is False
+    assert failures["the_model_predicts_these_outcomes"] is True
+    # The module must not overclaim from the absence of a counterexample.
+    assert failures["this_is_not_a_claim_the_regimen_works"] is True
+    assert "do not bear on" in failures["what_it_is"]
+    pmids = {c["pmid"] for c in failures["cases"]}
+    assert pmids == {"40702997", "24419974"}
+    for case in failures["cases"]:
+        assert case["cd47_brake_released"] is False
+        assert case["is_the_modelled_regimen"] is False
+
+
+def test_245_states_plainly_whether_it_meets_the_bar():
+    """The roadmap asked for a report that says so rather than assuming it."""
+    bar = escape.does_it_meet_the_bar()
+    assert bar["magnitude_is_met_by_a_model"] is True
+    assert bar["every_link_carries_an_admitted_grade"] is True
+    assert bar["the_refutation_test_is_triggered"] is False
+    assert bar["the_stated_blocker_has_expired"] is True
+    assert bar["meets_the_letter_of_the_bar"] is True
+    # It must name the weak link in the same breath as the verdict.
+    assert bar["the_one_link_to_attack"] == "brake release, delivered to a nerve trunk"
+    assert len(bar["known_defect_classes_it_touches"]) == 2
+    verdict = bar["the_honest_verdict"]
+    assert "closable" in verdict
+    assert "most likely to be wrong" in verdict
+    assert "does not act on it" in verdict
+
+
+def test_245_sets_no_clearance_value_and_moves_no_route():
+    """Report 225 showed this boolean flips the programme; report 245 does not touch it."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    decision = escape.decide_the_stale_deferral()
+    assert decision["anything_closed_here"] is False
+    assert decision["a_clearance_value_was_set"] is False
+    assert decision["route_moved"] is False
+    # The binding stratum's clearance values are untouched.
+    nerve = binding_subcompartment()
+    assert nerve.cleared_intraventricularly is False
+    assert nerve.cleared_systemically is False
+    assert nerve.is_served is False
+    assert nerve.is_served_under_the_bar is False
+    # And the programme verdict is reported, not revised.
+    summary = escape.program_closure_summary()
+    assert decision["program_verdict"] == summary["verdict"] == "NOT DURABLE"
+    assert decision["partial"] == summary["partial"] == ("L6",)
+    assert decision["n_closed"] == 9
+    assert decision["n_open"] == 0
+    assert "must not be performed in the report that supplies its motive" in decision["why_not_here"]
+
+
+def test_245_the_claim_is_derived_and_the_limits_lead_with_the_honest_one():
+    """A DERIVED claim about a deferral, not about a closure."""
+    claim = escape.deferral_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert any("additively" in s for s in claim.provenance.stipulated_inputs)
+    assert any("blood-brain-barrier model" in s for s in claim.provenance.stipulated_inputs)
+    assert "sets no clearance value" in claim.provenance.note
+
+    limits = escape.what_this_report_does_not_do()
+    assert len(limits) == 7
+    assert "sets no clearance value" in limits[0]
+    assert "does not show the modelled regimen works in a dog" in limits[1]
+    assert any("double transfer" in limit for limit in limits)
+    assert any("report 120's sub-site minimum" in limit for limit in limits)
+    assert any("MGMT" in limit for limit in limits)
+
+
+def test_245_moved_no_detector_pin_and_added_no_new_literal():
+    """Every number in the module is recomputed from an import, not declared."""
+    import canine_onc.escape.l6_the_deferral_went_stale as mod
+    from canine_onc.escape.kind_agreement_audit import classify_name
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import the_typed_constant_census
+    from canine_onc.escape.typed_constant_shape_audit import shape_census
+
+    # No module-level constant carries a numeric value at all: all are prose anchors.
+    for name in mod.__all__:
+        if name.isupper():
+            assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
+            assert classify_name(name) is None, f"{name} acquired a numeric kind"
+    assert the_typed_constant_census()["typed_constants"] == 301
+    assert shape_census()["typed_definitions"] == 318

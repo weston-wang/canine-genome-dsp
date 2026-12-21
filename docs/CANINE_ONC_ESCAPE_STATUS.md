@@ -8631,3 +8631,76 @@ mechanism the focality argument hands off to.
 
 **NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
 STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 245 — report 160 deferred on a blocker that no longer exists
+
+**A stale deferral, found by reading the live programme rather than the prose.** Report 160
+composed the alkylator priming term with report 211's surviving corner, found the corner closes,
+and declined to move the route because "L6 is decided by `sweep_measured_penetration`, whose
+predicate `_phi_closes` is a SINGLE-ARM test ... what now stands between this route and closure is
+a predicate choice rather than a biological quantity." That was right when written. Read live
+today: L6's sweep returns **ROBUSTLY_CLOSED on 2002 of 2002 samples** and the status is set by the
+unmet conjunct **`binding_stratum_served`** — not by the sweep predicate at all. Report 160's
+stated obstacle is gone, its arithmetic stands, and eighty-four reports passed without the question
+being re-posed. `report_160s_stated_blocker_has_expired()` reads the sweep verdict and the
+unmet-conjunct list live rather than asserting either.
+
+**The arithmetic, recomputed from imports with no new literal.** Report 211's surviving corner —
+all four measured quantities at their simultaneous pessimistic ends — gives 0.0935023/day, which is
+0.9445× the guarded bar. Decomposed by subtraction: nitrosourea term 0.09 × 0.2239 = 0.0201535/day,
+phagocytic term the remainder, **0.0733488/day**, which is report 160's own figure recovered rather
+than re-declared. Applying the measured alkylator-induced phagocytosis increase to the phagocytic
+term alone, the guarded bar is crossed at **m\* = 1.074953 (+7.4953 %)** against a measured bracket
+of **+15 % to +70 %** (PMID 32198351). The **unfavourable** end gives 0.1045046/day, **1.0556× the
+guarded bar**. The crossover sits below the unfavourable end, so the whole measured bracket closes
+and with it **every one of report 211's sixteen corners**, with `MARGIN_GUARD` applied and nothing
+credited to the favourable end of anything.
+
+**Why the two canine non-clearances do not refute it.** PMID 40702997 (chemotherapy, "no
+improvement of clinical signs", CSF still showing pleocytosis) and PMID 24419974 (lomustine, a
+CNS-penetrant nitrosourea, with irradiation, "however, this therapy was ineffective") are both on
+regimens **without release of the CD47 brake**. Report 166 established from PMID 18332220 that
+CD47-intact is the zero-effective-myosin state, so engulfment in those dogs ran at the basal
+actin-only rate rather than the rate this corner uses — the model *predicts* those dogs fail. Under
+report 034's rule, restored to a refutation test by report 201, a finite outcome on the **modelled
+regimen** refutes, and the modelled regimen has never been given to a dog. The module asserts
+exactly this and no more: `this_is_not_a_claim_the_regimen_works` is True.
+
+**The chain, graded link by link.** Reach for a small molecule is canine **MEASURED** (PMID 1850399:
+a dog on vincristine with a common peroneal biopsy showing severe fibre degeneration, reversible on
+withdrawal — a distal nerve behind the barrier, reached at pharmacodynamically active concentration;
+PMID 38331886 adds Kp,uu ≈ 4.4, influx not exclusion). Effector resident (PMID 32284604), eat-me
+mark (PMID 32198351) and phagocytic rate (report 133) are TRANSFERRED and cross no barrier. **Brake
+release delivered to a nerve trunk** is TRANSFERRED and is the one that carries the weight: the agent
+is a protein, the compartment's typing rests on a protein tracer (PMID 8235811), and the package's
+answer — cationized Fab'2 at 111–349× permeability (PMID 10537059, PMID 8627316) — is measured in a
+**blood-brain-barrier** model. That is a transfer across species *and* across barrier type, on the
+single delivery step the chain depends on.
+
+**It states plainly whether it meets the bar, because the roadmap asked for that.**
+`does_it_meet_the_bar()` returns **True on the letter of invariant 7**: every link carries MEASURED
+or TRANSFERRED evidence, every corner clears the guarded bar with the margin applied, the refutation
+test is not triggered. And in the same breath it names the double transfer as the link most likely
+to be wrong, touching two defect classes the package already names — report 208's molecule-class
+transfer, detector still unbuilt, and report 129's retraction for spatial averaging, which a
+trunk-versus-ganglion credit would repeat.
+
+**IT SETS NO CLEARANCE VALUE.** Report 225 verified that correcting the delivery boolean alone flips
+the whole programme to DURABLE, making it the most consequential edit available, and the programme's
+own rule — set by report 241, honoured by report 243 — is that a structural repair must not be
+performed in the report that supplies its motive. This report supplies the motive. The binding
+stratum's clearance values are asserted untouched by test
+(`cleared_intraventricularly`/`cleared_systemically` both False, both `is_served` properties False).
+
+**Inventory.** `l6_the_deferral_went_stale` (16 exports, 5 prose anchors, **zero typed numeric
+constants** — every number is recomputed from an import, which the test suite asserts by requiring
+each upper-case export to be a `str`). Credit: the corner and its four brackets are report 211's;
+the priming bracket and the 7.4953 % figure report 160's; the refutation-test reading report 201's;
+the zero-myosin reading report 166's; the resident pool report 133's; the cationization bracket
+report 155's.
+
+**Detector state: every pin at baseline, none repinned.** Typed-constant census 301, shape census
+318. `escape.__all__` **3762**.
+
+**NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
+STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**

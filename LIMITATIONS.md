@@ -7266,3 +7266,20 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - **Report 244's Monte Carlo draws only the fibre diameter.** The canine lymphoma cell and nuclear
   dimensions are held at their measured central values because their dispersion is not owned;
   inventing one would be fabrication.
+- **Report 245 shows a chain that meets the letter of the bar and does not act on it.** Every link
+  carries MEASURED or TRANSFERRED evidence and every corner clears the guarded bar, but the
+  delivery step — a protein crossing the canine blood-nerve barrier — is evidenced only in a
+  blood-brain-barrier model in another species. That double transfer carries the whole chain and is
+  the link most likely to be wrong.
+- **Report 245 does not show the modelled regimen works in a dog.** It shows only that the two
+  canine non-clearances on record (PMID 40702997, PMID 24419974) do not bear on it, because both
+  lacked release of the CD47 brake, which report 166 established is the element that makes the
+  phagocytic rate available at all.
+- **Report 245 inherits report 211's additivity assumption untested.** Adding a phagocytic and a
+  chemotherapeutic rate assumes they act on the same cells in the same compartment.
+- **Report 245 does not revisit report 120's sub-site minimum.** Whether the binding stratum's
+  sealed nerve trunk and its fenestrated ganglion may be treated as one compartment is the question
+  report 129 was retracted over.
+- **Canine lymphoma MGMT status is measured nowhere in this package**, so which end of report 160's
+  +15 % to +70 % priming bracket a given dog sits at is unknown. Report 245's closure does not
+  depend on it — the whole bracket closes — but any per-dog prediction would.
