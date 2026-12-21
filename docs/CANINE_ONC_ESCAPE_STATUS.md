@@ -7771,3 +7771,42 @@ instead the intracellular factor, owned for the wrong cell type and owned in no 
 right one. What would own it is an unbound intracellular-to-interstitial ratio for a taxane in
 a canine lymphoma cell -- CLBL-1 or CL-1. binding_stratum_served stays unmet, L6 stays PARTIAL,
 the programme stays NOT DURABLE.
+
+## Report 230 — access is robustly sufficient, and that is the problem
+
+This report attempted to CLOSE binding_stratum_served by simulation over the quantities report
+229 found unowned, and failed. No exposure-response model was fitted: all seven ARM_TABLE arms are
+priced by class allocation, measured depletion rate or bracketed transfer, never from an IC50
+through a PD model, and the package already calls reading a potency as a rate "a units error
+dressed as evidence". What was used is a PARAMETER-FREE inequality -- for any monotone
+non-decreasing exposure-response, phi_nerve >= 1 implies k_nerve >= k_systemic -- which removes all
+three unowned quantities from the argument and assumes less than the linearity
+required_penetration already makes. required_penetration is deliberately not used to scale a
+SURPLUS, because linear scaling is conservative only in the deficit regime it was written for.
+
+Sweeping the unowned intracellular factor over the full cross-cell-type span PMID 38331886 measures
+(0.41 to 11.0) returns ROBUSTLY_CLOSED at closed_fraction 1.0, with a breakeven of 0.2273 lying
+1.8-fold below the lowest value that source measured for any drug in any tissue. **Access to the
+binding stratum is robust.** That inverts the route's explanation: a sanctuary reading requires
+that the arm not reach the compartment, and it reaches it with a surplus, so PMID 24419974's
+failure is likelier pharmacodynamic or niche-mediated -- L5 or L8 -- than geometric. Weight moves
+off the first branch of report 228's three-way onto the other two, on an owned quantity rather than
+on an absence. The three-way is not resolved, and relocating the stratum would not close it: L5 and
+L8 are closed WITH SCOPE and neither scope has been shown to reach the endoneurium.
+
+NO ROUTE CLOSES, AND THE ARCHITECTURE IS WHY. binding_stratum_served reads the CLEARANCE booleans
+because report 225 rewired it there after verifying that correcting one DELIVERY boolean would flip
+L6 to CLOSED and the whole programme to DURABLE -- "a correction of fact would have manufactured a
+durability verdict, which invariant 7 forbids". Everything this report establishes is delivery and
+exposure, so the conjunct is wired so that exactly this class of finding cannot move it. That
+wiring is correct: access being sufficient is not evidence the compartment was cleared. The
+attempt's refusal is recorded rather than worked around.
+
+Two arithmetic findings fall out. required_penetration at the backbone floor is exactly 1.0 because
+the floor and the UNGUARDED bar are the same number; against the GUARDED bar it is 1.1, so no
+penetration suffices there. And the two helpers disagree on which bar applies -- required_penetration
+defaults to 0.090/day while guard_consistency_audit lists L6 as applying the 10% guard -- which
+nothing in the package compares. Over the backbone sweep the nerve clears the guarded bar on 90.16%
+of samples and fails only where the systemic programme fails everywhere, so the nerve is not the
+binding constraint; the systemic floor is. The 90.16% is a sensitivity and NOT a probability of
+durability. L6 stays PARTIAL, the programme stays NOT DURABLE.

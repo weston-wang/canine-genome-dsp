@@ -155,6 +155,16 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **Extend the kind table to dimensionless ratios.** Report 224 named this; report 229 added
       six more untyped ratio constants.
 
+- [ ] **Reconcile the two bars.** Report 230 found `required_penetration` defaults to
+      `cns_kinetics._BAR` = 0.090/day while `guard_consistency_audit` lists L6 among the routes
+      applying the 10% guard (0.099/day). Two helpers price the same route against different
+      thresholds and no detector compares them.
+- [ ] **Decide report 228's three-way with an owned quantity.** Report 230 moved weight off the
+      sanctuary branch but resolved nothing. The discriminating observation is still a
+      prospective canine cohort with per-compartment response assessment.
+- [ ] **A detector for a conservative helper used outside its regime.** `required_penetration`
+      is conservative for φ < 1 and anti-conservative for φ > 1, and nothing marks the domain.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

@@ -6863,3 +6863,46 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - The six ratio constants report 229 adds are all UNTYPED by the kind inference, because a
   dimensionless ratio matches no pattern. That is report 224's named and unbuilt
   dimensionless-kind table extension, now with six more instances.
+- Report 230 ATTEMPTED to close binding_stratum_served by simulation over the quantities report
+  229 found unowned, and FAILED. The attempt is recorded because its failure is informative and
+  because the architecture, not the author, refused it.
+- No exposure-response model was fitted, on the package's own precedent: all seven ARM_TABLE arms
+  are priced by class allocation, measured depletion rate or bracketed transfer, none from an
+  IC50 through a PD model, and l10_cb839_canine_potency already calls reading a potency as a rate
+  "a units error dressed as evidence". The 0.099/day bar is itself a measured depletion rate, so a
+  Hill-derived rate would not be commensurable with it.
+- What was used instead is a PARAMETER-FREE inequality: for any monotone non-decreasing
+  exposure-response, phi_nerve >= 1 implies k_nerve >= k_systemic with no fitted parameter. That
+  removes all three unowned quantities -- canine lymphoma taxane potency, lymphoma-cell partition
+  ratio, canine free fraction -- from the argument. It is a WEAKER assumption than the linearity
+  required_penetration already makes, and required_penetration is deliberately not used to scale
+  here: linear scaling is conservative for phi < 1, the deficit regime it was written for, but
+  OVERSTATES the kill for phi > 1.
+- Sweeping the unowned intracellular factor over the full span PMID 38331886 measures across cell
+  types (0.41 to 11.0) returns ROBUSTLY_CLOSED, closed_fraction 1.0: **access to the binding
+  stratum is robust, not marginal.** The breakeven partition factor is 1/4.4 = 0.2273, 1.8-fold
+  below the LOWEST value that source measured for any drug in any tissue. The cell-type-class
+  transfer report 229 named is thereby propagated rather than committed.
+- Which INVERTS the route's explanation. The sanctuary reading requires that the arm does not
+  reach the compartment; it reaches it with a surplus. So the reason PMID 24419974's dog went
+  uncleared is likelier pharmacodynamic or niche-mediated -- L5 or L8 -- than geometric. Weight
+  moves off the first branch of report 228's three-way onto the other two, on an owned quantity
+  rather than on an absence. The three-way is NOT resolved, and relocating the stratum would not
+  close it either: L5 and L8 are closed WITH SCOPE and neither scope has been shown to reach the
+  endoneurium.
+- None of this moved the conjunct, BY DESIGN. binding_stratum_served reads the CLEARANCE booleans
+  because report 225 rewired it there after verifying that correcting one DELIVERY boolean would
+  flip L6 to CLOSED and the programme to DURABLE -- "a correction of fact would have manufactured
+  a durability verdict". Everything report 230 establishes is delivery and exposure. The wiring is
+  CORRECT and the refusal is recorded rather than worked around.
+- An inconsistency found while pinning the arithmetic: `required_penetration` defaults to
+  cns_kinetics._BAR = 0.090/day, the UNGUARDED bar, while `guard_consistency_audit` lists L6 among
+  the routes applying the 10% guard (0.099/day). Two helpers price this route against different
+  thresholds and nothing in the package compares them. At the backbone floor required penetration
+  is exactly 1.0 against the unguarded bar and 1.1 against the guarded one -- i.e. no penetration
+  whatever suffices there. Both figures are reported; neither is silently preferred.
+- Over the backbone sweep the nerve clears the guarded bar on 90.16% of samples and fails only
+  where the systemic programme fails in EVERY compartment, so **the nerve is not the binding
+  constraint on that sweep; the systemic floor is.** That 90.16% is a sensitivity, NOT a
+  probability of durability: invariant 7 forbids reporting durability as odds, and the route's
+  verdict remains the boolean conjunction.

@@ -31622,3 +31622,140 @@ def test_report_229_nothing_closes_and_the_reason_the_route_is_unpriced_changed(
     assert any("would FAIL in the endoneurium" in x for x in limits)
     assert any("eight named classes and zero enforcement" in x for x in limits)
     assert any("DRG rather than the sciatic nerve" in x for x in limits)
+
+
+def test_report_230_no_exposure_response_model_is_fitted() -> None:
+    """The method decision, grounded in the package's own pricing convention."""
+    from canine_onc.escape.program_simulation import ARM_TABLE
+
+    w = escape.why_no_hill_model_is_fitted()
+    assert w["model_fitted"] is False
+    assert w["arms_priced_from_an_ic50_via_a_pd_model"] == 0
+    assert "an_ic50_is_not_a_flux_suppression_fraction" in w["the_existing_refusal"]
+    assert "units error dressed as evidence" in escape.NO_EXPOSURE_RESPONSE_MODEL_IS_FITTED
+    # the claim about ARM_TABLE is checked against ARM_TABLE, not asserted
+    assert len(ARM_TABLE) == 7
+    for arm in ARM_TABLE:
+        assert "IC50" not in arm.source and "EC50" not in arm.source
+    # and the existing refusal really does say that
+    assert escape.an_ic50_is_not_a_flux_suppression_fraction()["conversion_performed"] is False
+
+
+def test_report_230_the_inequality_is_parameter_free() -> None:
+    """Monotonicity alone signs it; all three unowned quantities drop out."""
+    i = escape.the_parameter_free_inequality()
+    assert i["is_that_assumption_restrictive"] is False
+    assert "Hill at any cooperativity" in i["why_not"]
+    assert len(i["quantities_it_removes_from_the_argument"]) == 3
+    assert i["quantities_it_still_needs"] == ("phi_nerve >= 1",)
+    assert "NO fitted parameter" in escape.THE_INEQUALITY_NEEDS_NO_PARAMETER
+    # and it says why required_penetration is not used to scale a surplus
+    assert "OVERSTATES the kill" in i["why_required_penetration_is_not_used_to_scale"]
+    assert "outside the regime" in i["why_required_penetration_is_not_used_to_scale"]
+
+
+def test_report_230_access_is_robustly_sufficient_over_the_measured_span() -> None:
+    """The sweep, and how far the unowned factor would have to fall to flip it."""
+    import math
+
+    from canine_onc.escape.robustness import RobustVerdict
+
+    s = escape.sweep_the_cell_partition_factor()
+    assert s["verdict"] is RobustVerdict.ROBUSTLY_CLOSED
+    assert s["closed_fraction"] == 1.0
+    assert s["n_samples"] == 2002
+    assert s["robustly_closed"] is True
+    assert s["the_transfer_is_propagated_not_committed"] is True
+    assert "not the conjunct" in s["what_closes_here"]
+    # the span is the source's own measured values, lowest to highest
+    assert escape.MEASURED_CELL_PARTITION_SPAN == (
+        escape.VINCRISTINE_KPUU_CELL_SN,
+        escape.PACLITAXEL_KPUU_CELL_BRAIN,
+    )
+    assert escape.MEASURED_CELL_PARTITION_SPAN == (0.41, 11.0)
+
+    b = escape.the_breakeven_partition_factor()
+    assert math.isclose(b["breakeven"], 1.0 / 4.4)
+    assert b["is_the_access_claim_marginal"] is False
+    # the breakeven sits below every measured value, by the margin the module states
+    assert b["breakeven"] < b["lowest_measured_across_any_drug_and_tissue"]
+    assert math.isclose(b["margin_below_the_lowest_measured_value"], 0.41 * 4.4)
+    assert b["margin_below_the_lowest_measured_value"] > 1.8
+
+
+def test_report_230_the_backbone_floor_leaves_no_penetration_margin() -> None:
+    """An owned identity: required penetration is exactly 1.0 at the sweep floor."""
+    import math
+
+    m = escape.the_backbone_floor_leaves_no_penetration_margin()
+    assert m["backbone_sweep"] == (0.090, 0.270)
+    assert math.isclose(m["unguarded_bar"], 0.090)
+    assert math.isclose(m["guarded_bar"], 0.099)
+    assert math.isclose(m["required_penetration_at_floor"], 1.0)
+    assert m["no_penetration_suffices_at_the_floor_against_the_guarded_bar"] is True
+    # required_penetration defaults to the UNGUARDED bar, so the top figure is 0.090/0.270
+    assert math.isclose(m["required_penetration_at_top"], 0.090 / 0.270)
+    assert m["required_penetration_at_top"] < 0.34
+    # and the two thresholds really do differ, which the module reports rather than hides
+    assert m["required_penetration_uses_the_unguarded_bar"] is True
+    assert math.isclose(m["required_penetration_at_floor_against_the_guarded_bar"], 1.1)
+    assert "neither is silently preferred" in m["the_two_thresholds_differ"]
+    assert "L6" in escape.guard_consistency_audit()["routes_applying_the_guard"]
+
+
+def test_report_230_the_nerve_is_not_the_binding_constraint() -> None:
+    """PARAMETER_SENSITIVE, and the failing part is where everything fails."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    b = escape.the_binding_constraint_is_not_the_nerve()
+    assert b["verdict"] is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.90 < b["closed_fraction"] < 0.91
+    assert b["the_nerve_is_the_binding_constraint"] is False
+    assert "systemic floor" in b["what_is"]
+    assert "not an L6 quantity" in b["what_is"]
+    assert "asks about clearance" in b["why_this_is_not_a_closure"]
+
+
+def test_report_230_the_architecture_refused_the_attempt_and_the_refusal_is_correct() -> None:
+    """Report 225's wiring blocks exactly this class of finding, deliberately."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    d = escape.decide_access_sufficiency()
+    assert d["the_attempt_failed"] is True
+    assert d["conjunct_moved"] is False
+    assert d["route_moved"] is False
+    assert d["clearance_booleans_unchanged"] is True
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["conjunction_holds"] is False
+    assert "report 225" in d["why_the_conjunct_did_not_move"].lower()
+    assert "manufactured a durability verdict" in escape.THE_ARCHITECTURE_REFUSED_THIS_REPORT
+    assert "wiring is CORRECT" in escape.THE_ARCHITECTURE_REFUSED_THIS_REPORT
+    # the booleans really are untouched
+    nerve = binding_subcompartment()
+    assert nerve.cleared_systemically is False
+    assert nerve.is_served is False
+
+    # the explanation is inverted, not resolved
+    e = escape.the_explanation_is_inverted()
+    assert e["is_the_three_way_resolved"] is False
+    assert e["weight_moves_off"] == "a true sanctuary"
+    assert len(e["report_228s_three_way"]) == 3
+    assert "relocates an open problem" in e["why_relocating_would_not_close_it_either"]
+    assert "not a demonstration" in e["this_is_evidence_not_proof"]
+
+    claim = escape.the_access_sufficiency_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is False, "an access claim must not be load-bearing on closure"
+    assert "does-not-close-the-conjunct" in claim.tags
+    assert "SWEPT, not transferred" in claim.provenance.transfer_direction
+    assert claim.provenance.stipulated_inputs == ("monotone non-decreasing exposure-response",)
+
+    limits = escape.what_the_sufficiency_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in x for x in limits)
+    assert any("non-monotone" in x for x in limits)
+    assert any("not a probability of durability" in x for x in limits)
+    assert any("invariant 7 forbids" in x for x in limits)
