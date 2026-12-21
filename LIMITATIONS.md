@@ -6764,3 +6764,32 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   arm-dependent answer -- the sixth naming of the missing arm dimension -- and the gate-semantics
   audit report 225 named is still not built, so every conjunct's met expression but one remains
   unverified against the question its statement asks.
+- Report 227 retyped a load-bearing access-table cell and the retyping bounds what the package's
+  other canine-MEASURED typings can be trusted to mean. (peripheral nerve, from blood, solute
+  partition/diffusion) read NOT_REACHED on an intravenous PROTEIN tracer (PMID 8235811) while the
+  mode it types is a solute's; PMID 1850399 refutes it in dog by common peroneal nerve biopsy. This
+  is report 208's molecule-class transfer, instanced for the first time on a cell that types a
+  route, and the detector for the class is still not built -- one instance is demonstrated and no
+  audit would find the next. PMID 8235811 is re-scoped to macromolecules, NOT retracted, and
+  remains load-bearing for every antibody and protein arm.
+- What report 227 owns is ARRIVAL, not clearance, and arrival of one molecule class only. The
+  4.4-fold unbound enrichment at the blood-nerve barrier is rat-measured (PMID 38331886) and
+  transferred as a dimensionless ratio with the direction stated; the canine blood-nerve barrier's
+  transporter complement is not measured and a canine value could be below unity. Canine taxane
+  ADMINISTRABILITY is owned (PMIDs 22072863, 40010801) and canine lymphoma ACTIVITY is not: neither
+  study has an efficacy endpoint in lymphoma, and no kill rate is derived from a dose ceiling, so
+  the solute route is priceable and unpriced. Two numbers in the rat source (0.55, 0.41) are
+  label-ambiguous between the tissue and intracellular ratios and are recorded unused.
+- The most informative thing report 227 did NOT pursue: PMID 24419974 gave lomustine with
+  irradiation to a dog with neurolymphomatosis and it was ineffective. A nitrosourea is the most
+  brain-penetrant class the package carries, and if nerve admits small molecules at least as well
+  as brain -- which PMID 38331886 states -- then that failure points at PHARMACODYNAMICS rather
+  than access, which would move the nerve stratum's refusal out of L6 and into L5 or L8. Until that
+  is resolved, the package carries a stratum whose refusal may be filed under the wrong route.
+- Both constants report 227 adds to the kind table are mistyped, and one is of a shape no planned
+  detector would fix: THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION is a PROSE STRING typed
+  POPULATION_FRACTION because `_fraction` matched the last word of a sentence used as a constant
+  name. Report 224's gap was that `_fraction` need not mean a population's; this constant is not
+  dimensionless but not a number at all, so the inference must check that a constant holds a value
+  before assigning it a kind. CANINE_TAXANE_HALF_LIFE_HOURS -> TIME_DAYS is the fourth instance of
+  report 178's unit-within-dimension gap. Neither constant was renamed.

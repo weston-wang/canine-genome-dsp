@@ -7634,3 +7634,60 @@ than a None on absence. which_strata_carry_clearance_evidence() now reads each s
 instead of restating it, which is why its "the only one" wording could go stale. NO ROUTE MOVES: L6
 stays PARTIAL on the same unmet conjunct, the programme stays NOT DURABLE, and L6's two unowned
 quantities are still exactly the two reports 223 and 224 named.
+
+Report 227 (l6_a_protein_tracer_is_not_a_solute, 21 exports, 8 limits) retypes a LOAD-BEARING cell
+of the sixteen-cell access table on NEW CANINE EVIDENCE. The cell (peripheral nerve, from blood,
+solute partition/diffusion) read NOT_REACHED, canine-MEASURED, on PMID 8235811 -- an intravenous
+PROTEIN tracer absent from dog endoneurial space -- and the module stated it as "For a solute it is
+canine-MEASURED". A 40-70 kDa protein crosses an endothelium paracellularly or not at all; a tight
+junction that excludes it does not type an 854 Da lipophilic transcellular permeant. This is the
+FIRST DEMONSTRATED INSTANCE of report 208's molecule-class transfer on a cell that types a route.
+
+The refutation is canine and histological, not transferred: PMID 1850399 (Hamilton et al., J Am Vet
+Med Assoc 198(4):635-8, 1991) reports that a Golden Retriever with mycosis fungoides -- a cutaneous
+T-cell lymphoma, so a lymphoid malignancy on a vincristine-containing protocol -- given 16 weekly
+vincristine injections developed peripheral neuropathy with EMG denervation, depressed motor nerve
+conduction velocity and SEVERE NERVE FIBRE DEGENERATION on COMMON PERONEAL NERVE BIOPSY, reversing
+after 2.5 months off drug. The common peroneal is a distal limb nerve behind the blood-nerve
+barrier -- the sub-compartment report 223 computed unreachable from CSF and report 224 priced at
+1.22 effector-days. A drug cannot degenerate axons it does not reach.
+
+The magnitude at the same barrier is measured in rat (PMID 38331886, Hu et al., Fluids Barriers CNS
+21(1):13, 2024): paclitaxel Kp,uu at sciatic nerve and DRG is approximately 4.4, read by its source
+as ACTIVE INFLUX at the blood-nerve and blood-DRG barriers, against 0.00074-0.12 at the blood-brain
+and blood-spinal-cord barriers for paclitaxel, vincristine, methotrexate and nilotinib -- a
+peripheral-to-central exposure ratio of 37 to 5946 fold. Vincristine remains efflux-dominated at
+the blood-nerve barrier but with PNS exposure "substantially higher" than CNS. Because Kp,uu is a
+ratio of UNBOUND concentrations on both sides, the unowned canine plasma free fraction cancels and
+NO FACTOR IS SWEPT -- deliberately, since a sweep over an unowned free fraction until a corner
+cleared would be report 197's defect. Two numbers in that source (0.55, 0.41) are label-ambiguous
+between the tissue and intracellular ratios and are recorded UNUSED rather than read in the
+direction that would suit.
+
+Report 126's corollary L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM requires an arm "whose reach is not a
+geometry". A carrier-mediated influx transporter on the compartment's own capillary endothelium is
+exactly that -- a perfusion-limited process at every capillary of a compartment whose perfusion
+report 224 owns. The corollary is NOT refuted in general; this is its third scoped exemption, after
+report 203's circulating cellular effector and 206's self-amplifying one, and the first for a
+solute. Canine taxane administrability is owned (MTD 120 mg/m^2 IV nanoparticulate in 3 normal dogs,
+PMID 22072863, with C_max 319-4531 ng/mL, AUC 285-1316 ng*h/mL, t1/2 9.9-203.4 h carried as ranges;
+MTD 90 mg/m^2 oral with the P-gp inhibitor encequidar in 19 tumour-bearing dogs, PMID 40010801).
+ACTIVITY IS NOT OWNED: neither study reports lymphoma response, and no kill rate is derived from a
+dose ceiling.
+
+The direction of the error is recorded plainly: the mistyping made L6 look MORE sealed than the
+evidence supports -- conservatism in the wrong direction. Both constants this report adds to the
+kind table are typed WRONG: CANINE_TAXANE_HALF_LIFE_HOURS -> TIME_DAYS (right dimension, wrong
+unit; report 178's gap, fourth instance; a false NEGATIVE because TIME_DAYS/RATE_PER_DAY are a
+declared incompatible pair) and THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION -> POPULATION_FRACTION, a new
+shape in which a PROSE STRING is given a kind because `_fraction` matched the last word of a
+sentence used as a constant name -- no dimensionless-kind table fixes that; the inference must
+check that a constant holds a number. Neither was renamed. The staleness triage gained the verdict
+QUOTED TO BE REFUTED, because a module written to refute a superseded claim must quote it and the
+scan cannot tell an assertion from its quotation; coverage is restored at 14/14.
+
+NO ROUTE CLOSES. The deciding cell is the CELLULAR one and is untouched; the conjunct asks for
+CLEARANCE and arrival is not clearance. What changed: the solute route into the binding stratum is
+PRICEABLE FOR THE FIRST TIME, having been barred a priori by a mistyped cell and by report 126's
+corollary. The one quantity now needed is a canine lymphoma kill rate for a taxane arm against the
+0.099/day guarded bar. L6 stays PARTIAL, the programme stays NOT DURABLE.

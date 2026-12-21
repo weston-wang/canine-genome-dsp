@@ -3212,6 +3212,25 @@
         "does_not_establish": "that reached_systemically=False is TRUE for the stratum -- only that report 224 does not falsify it and that no boolean value is correct; that three limit kinds are complete; or any progress at all toward closing L6",
         "verdict_movement": "none. closed 9, partial ('L6',), open (), verdict NOT DURABLE, conjunction_holds False, before and after. L6's unowned quantities are still exactly reports 223's convective endoneurial velocity and 224's extraction-days composite",
         "direction_of_finding": "self-correction; a withdrawn premise and a repaired ordering"
+      },
+      {
+        "id": "CP-201",
+        "capability": "Retyped a LOAD-BEARING cell of L6's sixteen-cell access table on new canine evidence: (peripheral nerve, from blood, solute partition/diffusion) was typed NOT_REACHED, canine-MEASURED, by an intravenous PROTEIN tracer, and is refuted in dog by histology",
+        "module": "canine_onc.escape.l6_a_protein_tracer_is_not_a_solute",
+        "report": "reports/227_a_protein_tracer_is_not_a_solute.md",
+        "claim_level": "computationally_predicted",
+        "grade": "MEASURED (dog) for the refutation; TRANSFERRED (rat -> dog, as a ratio) for the magnitude",
+        "the_mistyping": "PMID 8235811's intravenous tracer was a 40-70 kDa PROTEIN, which crosses an endothelium paracellularly or not at all. A tight junction that excludes it does not type an 854 Da lipophilic transcellular permeant. First demonstrated instance of report 208's molecule-class transfer on a cell that types a route",
+        "the_canine_refutation": "PMID 1850399 (Hamilton et al., J Am Vet Med Assoc 198(4):635-8, 1991): a Golden Retriever with mycosis fungoides -- a cutaneous T-cell lymphoma -- given 16 weekly vincristine injections developed EMG denervation, depressed motor nerve conduction velocity and SEVERE NERVE FIBRE DEGENERATION on COMMON PERONEAL NERVE BIOPSY, reversing after 2.5 months off drug. The common peroneal is a distal limb nerve behind the blood-nerve barrier. A drug cannot degenerate axons it does not reach",
+        "the_magnitude": "PMID 38331886 (Hu et al., Fluids Barriers CNS 21(1):13, 2024): paclitaxel Kp,uu at rat sciatic nerve and DRG approximately 4.4 -- ACTIVE INFLUX at the blood-nerve and blood-DRG barriers -- against 0.00074-0.12 at the blood-brain and blood-spinal-cord barriers, a peripheral-to-central exposure ratio of 37 to 5946 fold. Kp,uu is a ratio of UNBOUND concentrations, so the unowned canine plasma free fraction cancels and no factor is swept",
+        "canine_administrability_owned": "MTD 120 mg/m^2 IV nanoparticulate paclitaxel in 3 normal dogs (PMID 22072863; C_max 319-4531 ng/mL, AUC 285-1316 ng*h/mL, t1/2 9.9-203.4 h, all carried as ranges), and MTD 90 mg/m^2 oral paclitaxel with the P-gp inhibitor encequidar in 19 tumour-bearing dogs (PMID 40010801). ACTIVITY IS NOT OWNED: no lymphoma efficacy endpoint in either",
+        "corollary_exemption": "report 126's L6_CANNOT_BE_CLOSED_BY_A_DELIVERY_ARM requires a reach that is not a geometry; a carrier-mediated influx transporter on the compartment's own capillary endothelium is a perfusion-limited process at every capillary, with report 224's owned perfusion. Third scoped exemption (after 203 and 206) and the first for a solute; the corollary is not refuted in general",
+        "error_direction": "the mistyping made L6 look MORE sealed than the evidence supports -- conservatism in the wrong direction, recorded as an error rather than as caution",
+        "detector_findings": "both new kind-table entries are mistyped: CANINE_TAXANE_HALF_LIFE_HOURS -> TIME_DAYS (report 178's unit-within-dimension gap, fourth instance, a false NEGATIVE because TIME_DAYS/RATE_PER_DAY are a declared incompatible pair) and THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION -> POPULATION_FRACTION, a NEW SHAPE in which a prose string is given a kind; the inference must check that a constant holds a number. Neither renamed. Staleness triage gained the verdict QUOTED TO BE REFUTED and coverage is restored at 14/14",
+        "deliberately_not_done": "pricing a taxane arm (no canine lymphoma activity is owned); resolving the two label-ambiguous numbers (recorded unused); building report 208's molecule-class detector; and investigating whether PMID 24419974's lomustine-plus-irradiation failure means the nerve stratum's refusal belongs under L5/L8 rather than L6 -- the single most informative thing left about this stratum",
+        "does_not_establish": "that the stratum is CLEARED. Arrival, however well quantified, is not clearance, and the deciding cell -- cellular diapedesis -- is untouched",
+        "verdict_movement": "none. closed 9, partial ('L6',), open (), verdict NOT DURABLE, conjunction_holds False. Access-table census moves NOT_REACHED 5->4 and EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED 1->2",
+        "direction_of_finding": "new evidence; a route barred a priori becomes priceable and remains unpriced"
       }
     ],
     "proposed": [

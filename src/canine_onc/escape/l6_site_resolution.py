@@ -168,6 +168,13 @@ class SubCompartment:
     # corrected: see ``l6_stratum_identity_is_declared``. The limit is a property of the
     # compartment's anatomy, not of what any one arm currently achieves, so it is declared.
     access_limit: str
+    #: Added at report 227. WHICH transport mode the declared limit is for. Report 226 declared a
+    #: single limit per compartment; report 227 found the nerve stratum's limit to be mode-
+    #: dependent -- a barrier to cells and macromolecules, and for a taxane an inward pump at
+    #: 4.4x free plasma (PMID 38331886), with canine histological arrival of a small molecule
+    #: (PMID 1850399). The ordering must rank on the GOVERNING mode, so the declared limit is the
+    #: governing one and this field says which that is.
+    access_limit_mode: str = "cellular diapedesis"
     # Added at report 225. REACHING is delivery -- whether the transport route puts the agent in
     # the compartment at all. CLEARING is efficacy -- whether the compartment is emptied. They are
     # different questions and this model carried only the first, while binding_stratum_served's
@@ -409,7 +416,11 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
             "route at all. Report 224 strengthens rather than weakens this: the compartment is "
             "measurably PERFUSED (4.4 mL/min/100 g, PMID 7899983) and still not cleared, so what "
             "limits access here is the barrier and not the supply. More delivery to the blood "
-            "that bounds it does not help -- that is what makes the limit a barrier"
+            "that bounds it does not help -- that is what makes the limit a barrier. Report 227 "
+            "scoped this to the GOVERNING mode: for a small molecule the same compartment is not "
+            "barrier-limited at all (PMID 1850399, canine nerve-fibre degeneration under systemic "
+            "vincristine; PMID 38331886, paclitaxel Kp,uu 4.4 at the blood-nerve barrier), and the "
+            "barrier limit holds for cells and macromolecules, which is the mode that governs"
         ),
         # Report 225. These are the CLEARANCE values, and for this stratum the package holds
         # evidence for both. Systemically: SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_COMPARTMENT, two

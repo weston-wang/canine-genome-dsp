@@ -275,6 +275,12 @@ class StaleTriage:
             "INCIDENTAL MENTION",
             "SIBLING ON THE SAME OPEN PROBLEM",
             "HEADING ARTEFACT",
+            # Added at report 227. A module that exists to refute a superseded claim must QUOTE
+            # that claim, and the scan keys on a negative token beside the subject, which cannot
+            # distinguish an assertion from its quotation. INCIDENTAL MENTION would be the wrong
+            # label -- the quoted claim is the module's subject, not an aside -- so the kind is
+            # named rather than an existing one stretched to fit.
+            "QUOTED TO BE REFUTED",
         }
         if self.verdict not in allowed:
             raise ValueError(f"verdict must be one of {sorted(allowed)}")
@@ -398,10 +404,27 @@ _TRIAGE: tuple[StaleTriage, ...] = (
             "report 219 is the live work on this stratum, not an echo of the superseded claim. "
             "l6_neuroanatomical_taxonomy's stale text said peripheral nerve was absent from the "
             "L6 partition entirely; report 219 says the opposite -- it is IN the partition, it is "
-            "the BINDING stratum, and its from-blood SOLUTE cell is canine-measured NOT_REACHED "
-            "while its from-blood CELLULAR cell is present with the magnitude unowned. The scan "
-            "raises it because a negative token sits beside the subject, which is what a current "
-            "negative finding looks like"
+            "the BINDING stratum, and both of its from-blood cells now read "
+            "EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED. (Report 227 retyped the SOLUTE cell, which "
+            "this entry described as canine-measured NOT_REACHED until then: that reading was "
+            "decided by an intravenous PROTEIN tracer and is refuted in dog by PMID 1850399.) The "
+            "scan raises it because a negative token sits beside the subject, which is what a "
+            "current negative finding looks like"
+        ),
+    ),
+    StaleTriage(
+        module="l6_a_protein_tracer_is_not_a_solute",
+        subject="peripheral nerve",
+        text_contains="as ``NOT_REACHED``, canine-MEASURED, on the authority of PMID 8235811",
+        verdict="QUOTED TO BE REFUTED",
+        why=(
+            "report 227's opening sentence quotes the superseded typing in order to refute it in "
+            "the next paragraph, and the module's own the_cell_that_was_decided_by_the_wrong_"
+            "molecule reads the live state rather than restating it. A scan that keys on a "
+            "negative token beside the subject cannot distinguish a claim from its quotation; "
+            "this is the first candidate of that shape and the scan has no way to tell them "
+            "apart. Naming that gap is the honest treatment -- renaming the sentence to dodge the "
+            "scan would hide it"
         ),
     ),
     StaleTriage(

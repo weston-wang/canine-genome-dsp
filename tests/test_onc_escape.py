@@ -23268,7 +23268,14 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # dimension check would fix -- a packing fraction and a population fraction are both
     # dimensionless, so the error is semantic. Inventoried in
     # the_third_mistype_is_of_a_different_kind; the constant was not renamed.
-    assert result["constants_with_an_inferable_kind"] == 288
+    # 288 -> 290 at report 227, and BOTH new types are wrong. CANINE_TAXANE_HALF_LIFE_HOURS
+    # matches "half_life" and is typed TIME_DAYS -- right dimension, wrong unit, the fourth
+    # instance of report 178's gap. THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION matches "_fraction" on
+    # the last word of a SENTENCE used as a constant name and is typed POPULATION_FRACTION -- a
+    # prose string given a kind, which is a new shape: the inference does not check that a
+    # constant holds a number. Inventoried in the_two_constants_this_module_mistypes; neither
+    # constant was renamed.
+    assert result["constants_with_an_inferable_kind"] == 290
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -24702,6 +24709,9 @@ def test_stale_claim_audit_triage_covers_every_candidate() -> None:
         "INCIDENTAL MENTION",
         "SIBLING ON THE SAME OPEN PROBLEM",
         "HEADING ARTEFACT",
+        # report 227: a module written to refute a superseded claim must quote it, and the scan
+        # cannot tell an assertion from its quotation
+        "QUOTED TO BE REFUTED",
     }
 
 
@@ -29565,11 +29575,18 @@ def test_the_boolean_cannot_hold_the_states_the_table_needs() -> None:
     assert census["n_states_a_boolean_holds"] == 2
     assert census["n_states_used"] > census["n_states_a_boolean_holds"]
     assert ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED.name in census["states_used"]
-    assert census["counts"][ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED.name] == 1
+    # report 227 retyped the from-blood solute cell of the nerve stratum into this state as well,
+    # on a canine histological refutation of the protein tracer that had typed it NOT_REACHED
+    assert census["counts"][ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED.name] == 2
+    assert census["counts"][ReachState.NOT_REACHED.name] == 4
 
 
-def test_the_binding_stratum_resolves_into_a_measured_nil_and_an_unowned_magnitude() -> None:
-    """The solute cell is canine-measured absent; the cellular cell is present with no rate."""
+def test_227_the_binding_stratum_has_two_unowned_magnitudes_and_no_measured_nil() -> None:
+    """Report 227: the solute cell was typed by a protein tracer and a dog refutes it.
+
+    It read NOT_REACHED / MEASURED on PMID 8235811 until report 227. The cellular cell, which
+    decides the conjunct, is untouched.
+    """
     from canine_onc.escape.l6_access_is_mode_resolved import ReachState, binding_stratum_cells
     from canine_onc.escape.l6_site_resolution import binding_subcompartment
 
@@ -29579,9 +29596,12 @@ def test_the_binding_stratum_resolves_into_a_measured_nil_and_an_unowned_magnitu
     cellular = next(
         c for c in cells if c.direction == "from blood" and c.mode == "cellular diapedesis"
     )
-    assert solute.state is ReachState.NOT_REACHED
-    assert solute.grade is Grade.MEASURED
-    assert "8235811" in solute.owner
+    assert solute.state is ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED
+    assert solute.grade is None, "an unowned magnitude carries no grade"
+    assert solute.existence_grade is Grade.MEASURED
+    assert "1850399" in solute.owner, "the canine refutation owns the existence"
+    assert "8235811" in solute.owner, "the protein tracer is re-scoped, not retracted"
+    assert solute.decides_the_conjunct is False
     assert cellular.state is ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED
     assert cellular.grade is None, "an unowned magnitude carries no grade"
     assert cellular.existence_grade is Grade.MEASURED
@@ -31121,3 +31141,187 @@ def test_report_226_the_decision_refuses_a_correction_and_moves_no_route() -> No
     assert any("does not close L6" in lim for lim in limits)
     assert any("sixth time" in lim or "arm dimension" in lim for lim in limits)
     assert "218, 221, 222, 224, 225" in escape.THE_SIXTH_NAMING_OF_THE_MISSING_ARM_DIMENSION
+
+
+def test_report_227_the_solute_cell_was_typed_by_a_protein_tracer() -> None:
+    """A ~40-70 kDa tracer's exclusion was standing in for a small molecule's."""
+    cell = escape.the_cell_that_was_decided_by_the_wrong_molecule()
+    assert cell["cell"][2].startswith("solute")
+    assert "nerve" in cell["cell"][0]
+    assert cell["state_before_report_227"] == "NOT_REACHED"
+    assert cell["state_now"] == "EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED"
+    assert "8235811" in cell["the_evidence_it_rested_on"]
+    assert "PROTEIN" in cell["the_evidence_it_rested_on"]
+    # the deciding cell is elsewhere and this report does not touch it
+    assert cell["decides_the_conjunct"] is False
+    # report 208's class, instanced for the first time on a load-bearing cell
+    assert "molecule-class" in escape.THE_FIRST_DEMONSTRATED_MOLECULE_CLASS_INSTANCE
+    assert "report 208" in escape.THE_FIRST_DEMONSTRATED_MOLECULE_CLASS_INSTANCE
+    # the error ran the wrong way and is recorded as an error
+    assert "MORE sealed" in escape.THE_ERROR_RAN_ADVERSE_TO_THE_CONCLUSION
+    assert "conservatism in the wrong direction" in escape.THE_ERROR_RAN_ADVERSE_TO_THE_CONCLUSION
+
+
+def test_report_227_the_refutation_is_canine_and_histological() -> None:
+    """Not a transfer and not an absence: a dog, a distal nerve, a biopsy."""
+    r = escape.the_canine_refutation()
+    assert r["pmid"] == 1850399
+    assert r["species"] == "dog"
+    assert r["grade"] == Grade.MEASURED.name
+    assert "common peroneal" in r["nerve_examined"]
+    assert "DISTAL" in r["nerve_examined"]
+    assert "degeneration" in r["histology"]
+    assert "T-cell lymphoma" in r["subject"]
+    # and it is honest about the quantity it does not give
+    assert "no numeric lower bound" in r["what_it_does_not_give"]
+    assert "concentration" in r["what_it_does_not_give"]
+
+
+def test_report_227_the_barrier_is_quantified_as_a_ratio_needing_no_free_fraction() -> None:
+    """Kp,uu is unbound on both sides, so the unowned canine free fraction cancels."""
+    import math
+
+    r = escape.the_peripheral_to_central_exposure_ratio()
+    assert r["pmid"] == 38331886
+    assert r["species_measured"] == "rat"
+    assert "rat -> dog" in r["transfer_direction"]
+    assert escape.RAT_PACLITAXEL_KPUU_PERIPHERAL_NERVE == 4.4
+    lo, hi = escape.RAT_CNS_KPUU_RANGE
+    assert (lo, hi) == (0.00074, 0.12)
+    # the nerve exceeds unity; the CNS is two to four orders below it
+    assert escape.RAT_PACLITAXEL_KPUU_PERIPHERAL_NERVE > 1.0 > hi > lo
+    span_lo, span_hi = r["pns_to_cns_ratio_span"]
+    assert math.isclose(span_lo, 4.4 / 0.12)
+    assert math.isclose(span_hi, 4.4 / 0.00074)
+    assert span_lo > 36.0 and span_hi > 5000.0
+    assert "cancels" in escape.THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION
+    assert "report 197" in escape.THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION
+
+    # two label-ambiguous numbers are recorded and used nowhere
+    amb = escape.the_label_ambiguity_this_report_declines_to_resolve()
+    assert amb["the_numbers"] == (0.55, 0.41)
+    assert "neither number is used" in amb["what_was_done"]
+    assert "invariant 1" in amb["why_that_matters"]
+
+
+def test_report_227_canine_taxane_administrability_is_owned_and_activity_is_not() -> None:
+    """A dose ceiling is not a kill rate, and the module says so."""
+    a = escape.canine_taxane_administrability()
+    assert a["intravenous"]["pmid"] == 22072863
+    assert a["intravenous"]["mtd_mg_per_m2"] == escape.CANINE_TAXANE_MTD_IV_MG_PER_M2 == 120.0
+    assert a["intravenous"]["cohort"].startswith("3 normal")
+    assert a["oral"]["pmid"] == 40010801
+    assert a["oral"]["mtd_mg_per_m2"] == 90.0
+    assert "19 client-owned dogs" in a["oral"]["cohort"]
+    assert "encequidar" in a["oral"]["formulation"]
+    # PK carried as ranges, never as a central value
+    assert escape.CANINE_TAXANE_CMAX_NG_PER_ML == (319.0, 4531.0)
+    assert escape.CANINE_TAXANE_AUC_NG_H_PER_ML == (285.0, 1316.0)
+    assert escape.CANINE_TAXANE_HALF_LIFE_HOURS == (9.9, 203.4)
+    for name in (
+        "CANINE_TAXANE_CMAX_NG_PER_ML",
+        "CANINE_TAXANE_AUC_NG_H_PER_ML",
+        "CANINE_TAXANE_HALF_LIFE_HOURS",
+    ):
+        lo, hi = getattr(escape, name)
+        assert lo < hi, name
+    assert "Administrability is not activity" in a["what_is_not_owned"]
+    assert "no kill rate" in a["what_is_not_owned"]
+
+
+def test_report_227_the_corollary_exemption_is_scoped_and_is_not_permission_to_close() -> None:
+    """Report 126's corollary is exempted for one molecule class, not refuted."""
+    c = escape.the_corollary_does_not_bind_to_a_carrier()
+    assert c["the_corollary_is_not_refuted_in_general"] is True
+    assert "not a geometry" in c["what_it_requires_of_a_closing_arm"]
+    assert "perfusion-limited" in c["why_a_carrier_qualifies"]
+    assert "7899983" in c["why_a_carrier_qualifies"], "the perfusion it leans on is owned"
+    assert "third exemption" in c["scope_of_the_exemption"]
+    assert c["what_the_exemption_is_not"].startswith("permission to close")
+    assert "still unpriced" in c["what_the_exemption_is_not"]
+
+    d = escape.decide_solute_mode_retyping()
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["conjunction_holds"] is False
+    assert "taxane" in d["the_one_quantity_now_needed"]
+
+    claim = escape.a_protein_tracer_is_not_a_solute_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert "rat -> dog" in (claim.provenance.transfer_direction or "")
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "molecule-class" in claim.tags
+
+    limits = escape.what_the_retyping_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in x for x in limits)
+    assert any("8235811" in x for x in limits), "the re-scoped source is credited, not retracted"
+    assert any("24419974" in x for x in limits), "the lomustine failure is named as unexplained"
+
+
+def test_report_227_the_access_limit_records_which_mode_it_is_for() -> None:
+    """Report 226 declared one limit per compartment; 227 found it mode-dependent."""
+    from canine_onc.escape.l6_site_resolution import L6_SUBCOMPARTMENTS, binding_subcompartment
+
+    for sc in L6_SUBCOMPARTMENTS:
+        assert sc.access_limit_mode == "cellular diapedesis"
+    nerve = binding_subcompartment()
+    assert nerve.access_limit == "barrier"
+    assert "GOVERNING mode" in nerve.access_limit_basis
+    assert "1850399" in nerve.access_limit_basis
+    assert "38331886" in nerve.access_limit_basis
+    # the ordering still holds, and still holds under a delivery correction
+    assert escape.the_binding_stratum_is_stable_under_the_correction()["stable"] is True
+
+
+def test_report_227_both_new_kind_types_are_misfires_and_one_is_a_new_shape() -> None:
+    """Two constants, two wrong types, and the second is of a kind no table would fix."""
+    m = escape.the_two_constants_this_module_mistypes()
+    assert m["n_new_types_and_n_correct"] == (2, 0)
+
+    unit = m["the_unit_mistype"]
+    assert unit["constant"] == "CANINE_TAXANE_HALF_LIFE_HOURS"
+    assert unit["inferred_kind"] == "TIME_DAYS"
+    assert "HOURS" in unit["the_quantity"]
+    assert "report 178" in unit["the_defect"]
+    assert "fourth" in unit["which_instance"]
+    assert "false negative" in unit["consequence"]
+
+    shape = m["the_new_shape"]
+    assert shape["constant"] == "THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION"
+    assert shape["inferred_kind"] == "POPULATION_FRACTION"
+    assert "prose string" in shape["the_quantity"]
+    assert "not a number" in shape["why_it_is_a_new_shape"]
+    assert "holds a number" in shape["why_it_is_a_new_shape"]
+    assert "Renaming to dodge a detector" in m["neither_constant_was_renamed"]
+
+    # the constant really is a string with no numeric value
+    assert isinstance(escape.THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION, str)
+    assert isinstance(escape.CANINE_TAXANE_HALF_LIFE_HOURS, tuple)
+
+
+def test_report_227_a_quoted_claim_needed_a_verdict_of_its_own() -> None:
+    """The triage vocabulary gained a kind rather than stretching one."""
+    from canine_onc.escape.stale_claim_audit import StaleTriage, stale_triage_table
+
+    table = stale_triage_table()
+    quoted = [e for e in table if e.verdict == "QUOTED TO BE REFUTED"]
+    assert len(quoted) == 1
+    assert quoted[0].module == "l6_a_protein_tracer_is_not_a_solute"
+    assert "cannot distinguish a claim from its quotation" in quoted[0].why
+    assert "renaming the sentence to dodge the scan would hide it" in quoted[0].why
+
+    # the vocabulary is closed and the new kind is in it
+    with pytest.raises(ValueError, match="verdict must be one of"):
+        StaleTriage(module="m", subject="s", text_contains="t", verdict="WHATEVER", why="w")
+
+    # coverage is restored: report 227's own prose had broken it
+    census = escape.stale_claim_census()["hand_triage"]
+    assert census["stale_candidates"] == 14
+    assert census["triage_entries"] == 14
+    assert census["every_candidate_matched_exactly_once"] is True
+    assert census["unmatched"] == ()
+    assert census["confirmed_stale"] == 6
+    assert census["dismissed"] == 8

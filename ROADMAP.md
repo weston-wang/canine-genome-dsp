@@ -110,6 +110,21 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **A fifth `ReachState`** for "refuted for two of three transport terms, the third unowned"
       (report 223's gap). The access table's peripheral-nerve-from-CSF cell stays `UNTESTED` until
       it exists.
+- [ ] **Report 208's molecule-class detector.** Report 227 demonstrated the class on a cell that
+      types a route: a protein tracer's exclusion was standing in for a small molecule's. One
+      instance is inventoried; no audit would find the next.
+- [ ] **A kind inference that checks a constant holds a number** before assigning it a kind.
+      Report 227 found a prose string typed `POPULATION_FRACTION` because `_fraction` matched the
+      last word of a sentence used as a constant name — a shape no dimensionless-kind table fixes.
+- [ ] **Price the solute arm into L6's binding stratum.** Report 227 lifted both a priori bars on
+      this route for small lipophilic permeants. The one quantity needed is a canine lymphoma kill
+      rate for a taxane arm against the 0.099/day guarded bar; administrability is already owned
+      (MTD 120 mg/m² IV, 90 mg/m² oral with encequidar).
+- [ ] **Resolve whether the nerve stratum belongs under L6 at all.** PMID 24419974 gave lomustine
+      with irradiation and it was ineffective. A nitrosourea is the most brain-penetrant class the
+      package carries and PMID 38331886 says nerve admits small molecules at least as well as
+      brain, so that failure points at pharmacodynamics rather than access — i.e. at L5 or L8,
+      both of which are closed, with the scope question that raises.
 
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior

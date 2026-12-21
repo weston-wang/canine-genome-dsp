@@ -357,14 +357,30 @@ def access_cells() -> tuple[AccessCell, ...]:
             stratum=nerve,
             direction="from blood",
             mode="solute partition/diffusion",
-            state=ReachState.NOT_REACHED,
-            owner="l6_tracer_route_asymmetry (report 216), PMID 8235811",
-            note=(
-                "intravenous protein tracer was measured ABSENT from dog endoneurial space of the "
-                "spinal nerve root -- the compartment's thinnest point -- in the same experiment "
-                "in which subarachnoid tracer crossed. Adverse a fortiori for the distal nerve"
+            # RETYPED AT REPORT 227. This cell was NOT_REACHED, canine-MEASURED, on PMID 8235811 --
+            # an intravenous PROTEIN tracer absent from dog endoneurial space. A protein's
+            # exclusion by a tight junction does not type a small lipophilic permeant: report 208's
+            # molecule-class transfer, instanced here for the first time on a load-bearing cell.
+            # PMID 1850399 refutes it in dog and by histology, and PMID 38331886 quantifies the
+            # same barrier in rat. See l6_a_protein_tracer_is_not_a_solute.
+            state=ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED,
+            owner=(
+                "l6_a_protein_tracer_is_not_a_solute (report 227), PMID 1850399 for existence; "
+                "PMID 8235811 (report 216) re-scoped to macromolecules; PMID 38331886 for the "
+                "transferred ratio"
             ),
-            grade=Grade.MEASURED,
+            note=(
+                "PMID 1850399: 16 weekly vincristine doses in a dog with cutaneous T-cell "
+                "lymphoma produced SEVERE NERVE FIBRE DEGENERATION on common peroneal nerve "
+                "biopsy, with depressed motor nerve conduction velocity, reversing on withdrawal "
+                "-- a small molecule reaching DISTAL canine endoneurium at pharmacodynamically "
+                "active concentration. PMID 8235811's intravenous tracer was a PROTEIN and types "
+                "the macromolecule column, not this one. No source states a canine endoneurial "
+                "concentration; PMID 38331886 measures paclitaxel Kp,uu at rat sciatic nerve at "
+                "approximately 4.4 (active influx) against 0.00074-0.12 in the CNS, transferred "
+                "as a ratio and not as a canine magnitude"
+            ),
+            existence_grade=Grade.MEASURED,
         )
     )
     cells.append(
