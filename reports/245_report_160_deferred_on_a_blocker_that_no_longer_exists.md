@@ -120,6 +120,23 @@ covalent amine modification was never assayed. Report 246 refuses the closure on
 of ≥ 93.47 % retained blocking activity (6.53 % tolerance). The arithmetic in this report is
 unaffected.
 
+## Withdrawn at report 248
+
+**The "letter of the bar" statement in this report is withdrawn.** The corner pricing above runs
+`l6_priming_term.primed_corner` at `transfer_coefficient = 1.0`. Report 248 found that the single
+slot carries **two** multiplying physical factors — the index-to-rate conversion, which
+`l6_priming_term` sweeps down to 0.5, and the compartment's attenuation of the priming signal, which
+the same module's limit 4 calls "the largest single unquantified optimism here" and which had never
+been entered. With the second factor at the compartment's own penetrated fraction (0.2239), the
+unfavourable end of the measured priming bracket **fails** the guarded bar at a ratio of **0.9694**,
+where this report reported 1.0556. The corner clears iff the **product** of the two factors reaches
+**0.4997** at that end, or 0.1071 at the favourable end.
+
+Everything else in this report stands: the arithmetic, the finding that report 160's deferral was
+stale, and the identification of `binding_stratum_served` rather than the sweep predicate as the
+deciding conjunct. See `l6_the_transfer_slot_carries_two_factors` and
+`reports/248_one_slot_was_carrying_two_factors.md`.
+
 ## What this report does not do
 
 **It sets no clearance value and moves no route.** Report 225 verified that correcting the delivery

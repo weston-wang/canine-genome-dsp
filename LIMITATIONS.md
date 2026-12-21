@@ -7317,3 +7317,20 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - **Report 247's engineered-interface census comes from a sibling variant (FD6, PDB 4KJY), not from
   the administered agent.** The one-bond bound holds for wild-type SIRPalpha too, so the transfer is
   declared but does not carry the count.
+- **Report 245's "letter of the bar" statement is withdrawn by report 248.** Report 245 reported that
+  every one of report 211's sixteen corners clears the guarded bar once the measured priming is
+  applied. That holds only with `l6_priming_term`'s transfer coefficient pinned at 1.0. With the
+  compartment's own penetrated fraction entered as the second factor the slot carries, the
+  unfavourable end of the measured priming bracket fails at a ratio of 0.9694.
+- **Report 248 measures neither transfer factor.** It shows that one slot carries two multiplying
+  physical quantities, that only the index-to-rate factor was ever entered, and that the corner
+  requires their product to reach 0.4997 at the unfavourable end of the priming bracket.
+- **Proportional attenuation of the priming signal is an anchor, not a measurement.** The measured
+  quantity is a dose-response for calreticulin translocation; a saturating response attenuates less
+  than proportionally, a threshold response more. Neither the curve nor the compartment's absolute
+  alkylator concentration is owned anywhere in this package, so report 248's Monte Carlo count is
+  conditional on its two anchors and is not a probability.
+- **Retiring report 211's additivity limit does not make the combination measured.** It removes a
+  formalism objection (competing risks make hazard addition exact) and settles the interaction's
+  sign (PMID 32198351, positive); the magnitudes are unchanged, and report 211's limit 3 -- that the
+  resident phagocytic bracket may not apply in the endoneurium of a nerve trunk -- is untouched.

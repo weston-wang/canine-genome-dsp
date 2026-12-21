@@ -343,6 +343,20 @@ its criteria are met — not because code was written. Status is mirrored in
       does not form against canine CD47. Complete loss of the single reachable bond at the top of
       the package's own 0.5-2.0 kcal/mol stipulation moves the dose from 15.6710 to 18.5598 mg/kg
       against a 30 mg/kg ceiling. No modification extent and no assay were needed.
+- [ ] **Measure the calreticulin dose-response against compartment-achievable alkylator
+      concentration.** This is now the whole of L6's residue, and it is one in-vitro titration.
+      Report 248 found that l6_priming_term's single transfer_coefficient carries TWO multiplying
+      factors -- the index-to-rate conversion and the compartment's attenuation of the priming
+      signal -- and that only the first was ever entered. The pessimistic delivery corner clears iff
+      their product reaches 0.4996897648 at the unfavourable end of the measured priming bracket, or
+      0.1070763782 at its favourable end. A saturating dose-response puts the exposure factor near
+      1.0 and the corner clears; a proportional one puts it at 0.2239 and the unfavourable end fails
+      at a ratio of 0.9694. **Nothing else in the package is closer to deciding a verdict.**
+- [x] **Examine report 211's load-bearing additivity assumption.** DONE at report 248 and retired.
+      The addition is competing risks, where hazards add exactly, not an independence assumption;
+      and the interaction's sign is measured positive (PMID 32198351, calreticulin translocation
+      raising phagocytosis), the opposite of the "worse phagocytic target" report 211 feared. Open
+      for 37 reports.
 - [ ] **Own a measured per-ion-pair free energy, or narrow the stipulation.** Report 247's
       conclusion survives to 2.9675 kcal/mol total, 1.4838x the top of l6_interface_resolution's
       stipulated 0.5-2.0 kcal/mol, and its two-bond corner fails at 4.0. The stipulation is now

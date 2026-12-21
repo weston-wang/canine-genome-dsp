@@ -110,6 +110,21 @@ the 7.4953% figure are report 160's; the refutation-test reading is report 201's
 reading of CD47 is report 166's; the resident-pool argument is report 133's; the cationization
 bracket is report 155's. No quantity in this module is a new literal -- every number is recomputed
 from an import.
+
+CORRECTED AT REPORT 248
+-----------------------
+**The "letter of the bar" statement below is withdrawn.** This report priced the measured
+priming bracket through :func:`l6_priming_term.primed_corner` at ``transfer_coefficient = 1.0``.
+Report 248 found that the single slot carries TWO multiplying physical factors -- the
+index-to-rate conversion, which ``l6_priming_term`` sweeps down to 0.5, and the compartment's
+attenuation of the priming signal, which the same module's limit 4 calls "the largest single
+unquantified optimism here" and which had never been entered. With the second factor at the
+compartment's own penetrated fraction the unfavourable end of the bracket FAILS the guarded bar
+at a ratio of 0.9694, where this report reported 1.0556. The corner clears iff the PRODUCT of
+the two factors reaches 0.4997 at that end. Everything else in this report stands: the
+arithmetic, the finding that report 160's deferral was stale, and the identification of
+``binding_stratum_served`` rather than the sweep predicate as the deciding conjunct. See
+:mod:`l6_the_transfer_slot_carries_two_factors`.
 """
 
 from __future__ import annotations
@@ -439,6 +454,20 @@ def does_it_meet_the_bar() -> dict[str, object]:
         "the_refutation_test_is_triggered": failures["the_refutation_test_is_triggered"],
         "the_stated_blocker_has_expired": expired["the_deferral_is_stale"],
         "meets_the_letter_of_the_bar": meets,
+        # WITHDRAWN AT REPORT 248. The value above is what it is at transfer_coefficient = 1.0,
+        # which is where every_corner_clears_the_guarded_bar prices the priming bracket. Report
+        # 248 entered the second factor that slot carries and the unfavourable end fails.
+        "the_corner_pricing_assumes_a_transfer_coefficient_of": 1.0,
+        "withdrawn_at_report_248": True,
+        "what_report_248_withdrew": (
+            "the statement that the chain meets the letter of invariant 7's bar. The slot "
+            "l6_priming_term.primed_corner applies the priming effect through carries two "
+            "multiplying factors -- an index-to-rate conversion swept to 0.5 by its owner and "
+            "the compartment's attenuation of the priming signal, never entered -- and with "
+            "the second at the compartment's penetrated fraction the unfavourable end of the "
+            "measured bracket reaches 0.9694 of the guarded bar, not 1.0556. The corner clears "
+            "iff the product of the two factors reaches 0.4997 at that end."
+        ),
         "the_one_link_to_attack": chain["the_weakest_link"],
         "why_that_link_is_weak": THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER,
         "known_defect_classes_it_touches": (
@@ -453,8 +482,11 @@ def does_it_meet_the_bar() -> dict[str, object]:
             "the modelled regimen has never been given to a dog. The weight rests on one double "
             "transfer -- a protein crossing the blood-nerve barrier, evidenced in a blood-brain "
             "barrier model in another species. That is admitted evidence and it is also the thing "
-            "most likely to be wrong. This report states that it meets the bar and does not act on "
-            "it."
+            "most likely to be wrong. This report states that it meets the bar and does not act "
+            "on it. WITHDRAWN AT REPORT 248: the corner pricing behind "
+            "every_corner_clears_the_guarded_bar pins a transfer coefficient that carries two "
+            "physical factors at 1.0, and with the second entered the unfavourable end of the "
+            "measured priming bracket fails at 0.9694 of the guarded bar."
         ),
     }
 

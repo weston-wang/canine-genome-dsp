@@ -19141,7 +19141,12 @@ def test_report_144s_last_unenforced_bound_was_closed_by_report_188() -> None:
     # It is now returned from the_measured_root_is_outside_the_barrier(), which is a structural fix
     # rather than a renaming: a recorded measurement no function exposes is dead weight. The
     # unenforced count is back to zero, which is the invariant this detector exists to hold.
-    assert census["numeric_bounds_declared"] == 24
+    # 25 since report 248 declared INDEX_FACTOR_SWEEP_FLOOR, the floor l6_priming_term's own
+    # sweep runs the index-to-rate transfer factor down to. The detector caught the new bound on
+    # the first full run, as it is meant to: the declared count grows, the unenforced count does
+    # not. The bound is enforced -- it is compared against the product the corner requires in
+    # the_product_requirement() and is the lower limit of monte_carlo_the_product()'s index span.
+    assert census["numeric_bounds_declared"] == 25
     assert census["unenforced"] == 0
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19284,8 +19289,9 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     # found enforced. The unenforced count is the invariant; the declared count tracks the package.
     # Report 188 enforced report 139's cap: 21/21/0. Report 224 declared three more and the
     # detector caught one of them unenforced on the first full run; it is now carried, so 24/24/0.
-    assert decision["n_numeric_bounds"] == 24
-    assert decision["n_enforced"] == 24
+    # 25 since report 248's INDEX_FACTOR_SWEEP_FLOOR; enforced, so 25/25/0.
+    assert decision["n_numeric_bounds"] == 25
+    assert decision["n_enforced"] == 25
     assert decision["n_unenforced"] == 0
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -35211,3 +35217,169 @@ def test_247_sets_no_clearance_value_and_moves_no_route() -> None:
     assert stratum.cleared_systemically is False
     assert stratum.is_served_under_the_bar is False
     assert any("NO CLEARANCE VALUE" in limit for limit in what_the_structures_do_not_establish())
+
+
+# ---------------------------------------------------------------------------
+# Report 248: one transfer slot has been carrying two physical factors.
+# ---------------------------------------------------------------------------
+
+
+def test_248_report_211s_additivity_limit_is_read_from_its_own_list() -> None:
+    """The limit is not paraphrased: it is report 211's first stated limit, verbatim."""
+    from canine_onc.escape.l6_penetration_threshold import what_this_does_not_show
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import (
+        report_211s_additivity_limit_is_retired,
+    )
+
+    retired = report_211s_additivity_limit_is_retired()
+    assert retired["the_limit_as_report_211_wrote_it"] == what_this_does_not_show()[0]
+    assert retired["it_is_the_first_limit_in_its_own_list"] is True
+    assert retired["retired"] is True
+    assert retired["reports_between_the_limit_and_this_audit"] == 37
+
+
+def test_248_the_measured_interaction_sign_is_the_opposite_of_the_feared_one() -> None:
+    """Report 211 feared a worse phagocytic target; the package measured a better one."""
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import (
+        REPORT_211S_ADDITIVITY_LIMIT_IS_RETIRED,
+        report_211s_additivity_limit_is_retired,
+    )
+
+    retired = report_211s_additivity_limit_is_retired()
+    assert "WORSE" in str(retired["the_feared_sign"]).upper()
+    assert "BETTER" in str(retired["the_measured_sign"]).upper()
+    assert "32198351" in REPORT_211S_ADDITIVITY_LIMIT_IS_RETIRED
+
+
+def test_248_the_slot_carries_two_factors_and_only_one_was_entered() -> None:
+    """The second factor has no declared range anywhere in the package."""
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import the_two_factors
+
+    factors = the_two_factors()
+    assert factors["they_multiply"] is True
+    assert factors["only_the_first_was_ever_entered"] is True
+    assert factors["second_factor_declared_range"] is None
+    assert factors["first_factor_sweep_floor"] == 0.5
+    assert factors["second_factor_proportional_value"] == pytest.approx(0.22392725897047897)
+
+
+def test_248_the_product_requirement_is_one_number_at_each_end() -> None:
+    """The requirement comes from l6_priming_term's own critical_transfer_coefficient."""
+    from canine_onc.escape.l6_priming_term import (
+        ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET,
+        critical_transfer_coefficient,
+    )
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import the_product_requirement
+
+    low, high = ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET
+    requirement = the_product_requirement()
+    assert requirement["product_needed_at_the_unfavourable_end"] == pytest.approx(
+        critical_transfer_coefficient(low)
+    )
+    assert requirement["product_needed_at_the_favourable_end"] == pytest.approx(
+        critical_transfer_coefficient(high)
+    )
+    assert requirement["product_needed_at_the_unfavourable_end"] == pytest.approx(
+        0.4996897647638754
+    )
+    assert requirement["product_needed_at_the_favourable_end"] == pytest.approx(
+        0.10707637816368759
+    )
+
+
+def test_248_the_unfavourable_end_fails_once_the_second_factor_is_entered() -> None:
+    """This is the correction to report 245, and it is reported as a failure."""
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import the_product_requirement
+
+    requirement = the_product_requirement()
+    assert requirement["unfavourable_end_clears"] is False
+    assert requirement["unfavourable_end_ratio_to_the_guarded_bar"] == pytest.approx(
+        0.9693532592652444
+    )
+    assert requirement["favourable_end_clears"] is True
+    assert requirement["favourable_end_ratio_to_the_guarded_bar"] == pytest.approx(
+        1.0606021244473214
+    )
+
+
+def test_248_report_245s_letter_of_the_bar_statement_is_withdrawn() -> None:
+    """What is withdrawn is named, and what survives of report 245 is named too."""
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import (
+        report_245_pinned_both_factors_at_one,
+    )
+
+    correction = report_245_pinned_both_factors_at_one()
+    assert correction["it_holds_at_transfer_coefficient"] == 1.0
+    assert correction["ratio_at_one"] == pytest.approx(1.0556017505792232)
+    assert correction["the_unfavourable_end_still_clears"] is False
+    assert correction["report_245s_letter_of_the_bar_statement_is_withdrawn"] is True
+    assert "stale deferral" in str(correction["what_survives_of_report_245"])
+
+
+def test_248_most_of_the_delivery_bracket_needs_no_priming_at_all() -> None:
+    """Above report 211's own crossover the phagocytic arm clears the bar unaided."""
+    from canine_onc.escape.l6_penetration_threshold import crossover_multiplier
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import (
+        the_portion_of_the_delivery_bracket_that_needs_no_priming,
+    )
+
+    portion = the_portion_of_the_delivery_bracket_that_needs_no_priming()
+    assert portion["crossover"] == pytest.approx(crossover_multiplier())
+    assert portion["crossover_is_inside_the_measured_bracket"] is True
+    assert portion["portion_at_or_above_the_crossover"] == pytest.approx(0.8368974708527479)
+    assert portion["ratio_at_the_bracket_top"] == pytest.approx(2.3294868686868693)
+    assert portion["portion_at_or_above_the_crossover"] + portion[
+        "portion_below_the_crossover"
+    ] == pytest.approx(1.0)
+
+
+def test_248_the_monte_carlo_does_not_clear_every_draw() -> None:
+    """Both factors swept between their anchors: clearance is partial, and not a probability."""
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import monte_carlo_the_product
+
+    out = monte_carlo_the_product(draws=3000)
+    assert out["every_draw_clears"] is False
+    assert 0.5 < float(out["clearing_portion_of_draws"]) < 1.0
+    assert out["index_factor_span"] == (0.5, 1.0)
+    assert "not a probability" in str(out["this_is_not_a_probability"]).lower() or (
+        "no measured range" in str(out["this_is_not_a_probability"])
+    )
+
+
+def test_248_the_claim_names_the_undeclared_factor_as_a_stipulation() -> None:
+    """A DERIVED claim that does not hide the factor with no measured range."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import two_factor_claim
+
+    claim = two_factor_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert "no measured range" in claim.provenance.note
+    assert "0.4997" in claim.statement
+
+
+def test_248_sets_no_clearance_value_and_moves_no_route() -> None:
+    """L6 stays PARTIAL and the binding sub-compartment's booleans are untouched."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import (
+        decide_the_two_factors,
+        what_this_reconciliation_does_not_establish,
+    )
+
+    decided = decide_the_two_factors()
+    assert decided["program_verdict"] == "NOT DURABLE"
+    assert decided["conjunction_holds"] is False
+    assert decided["partial"] == ("L6",)
+    assert decided["open"] == ()
+    assert decided["n_closed"] == 9
+    assert decided["a_clearance_value_was_set"] is False
+    assert decided["route_moved"] is False
+    assert decided["unfavourable_end_clears_with_proportional_attenuation"] is False
+    stratum = binding_subcompartment()
+    assert stratum.cleared_systemically is False
+    assert stratum.is_served_under_the_bar is False
+    assert any(
+        "NO CLEARANCE VALUE" in limit for limit in what_this_reconciliation_does_not_establish()
+    )

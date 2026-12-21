@@ -8840,3 +8840,69 @@ survival and the energy stipulation to `l6_interface_resolution`; the constant t
 
 **NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
 STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 248 — one slot was carrying two factors, and report 245 is corrected
+
+**Report 211's load-bearing limit is retired, on two grounds.** Report 211 ended its own limits list
+with "that the two arms' rates add ... is an assumption, not a measurement, and it is this module's
+load-bearing one. If the arms compete -- for example if a nitrosourea-damaged cell is a worse
+phagocytic target -- the combination overstates the kill." Thirty-seven reports passed with nothing
+examining it. (1) **The addition is not an independence assumption; it is what competing risks
+give.** The two terms are per-day RATES on one cell population: a cell removed by either route is
+removed once, and the hazards add exactly, survival being exp(-(k_phagocytic +
+k_chemotherapeutic)*t). No double count is available to find. (2) **The interaction's sign is
+measured, and it is the opposite of the feared one.** `l6_priming_term` prices PMID 32198351:
+alkylator exposure translocates calreticulin to the target surface and RAISES phagocytosis,
+dose-dependently, abolished by a calreticulin-blocking antibody and by 4-PBA. For the direction
+report 211 feared, addition is a floor.
+
+**What stands in its place is a defect in the slot itself.** `primed_corner` applies priming as
+`1 + index_increase * transfer_coefficient`. `l6_priming_term`'s own limits describe that coefficient
+as the INDEX-TO-RATE conversion and sweep it to 0.5; the same module's limit 4 names a SECOND factor
+-- the compartment sees only the penetrated fraction of plasma exposure while the priming effect is
+priced at full in-vitro magnitude -- and calls it "the largest single unquantified optimism here".
+Two physical factors, one slot, only the first ever entered. **They multiply.**
+
+**REPORT 245 IS CORRECTED, AND THE CORRECTION GOES AGAINST THE ARM.** Report 245's finding that
+every one of report 211's sixteen corners clears the guarded bar holds at
+`transfer_coefficient = 1.0`, i.e. a perfect index-to-rate conversion AND no attenuation. Entering
+the compartment's own penetrated fraction (0.22392725897047897) as the second factor, the
+unfavourable end of the measured priming bracket **FAILS**: 0.0959660 per day against a guarded bar
+of 0.099, a ratio of **0.9694**, where report 245 reported 1.0556. **Report 245's statement that the
+chain "meets the letter of invariant 7's bar" is withdrawn.** What survives of report 245 is its
+arithmetic, its correction of report 160's stale deferral, and its finding that the deciding
+conjunct is `binding_stratum_served` rather than the sweep predicate.
+
+**The requirement is one product.** From `l6_priming_term`'s own `critical_transfer_coefficient`, the
+pessimistic delivery corner clears iff the product of the two factors is at least **0.4996897648** at
+the unfavourable end of the priming bracket and **0.1070763782** at its favourable end. The index
+factor alone is swept to 0.5 by its owner, so at the unfavourable end BOTH factors must sit
+essentially at 1.0 simultaneously. Monte Carlo over the index factor on [0.5, 1.0], the exposure
+factor on [0.2239, 1.0] and the priming increase across its measured bracket: **2679 of 3000** draws
+clear -- not all, and explicitly not a probability, because the exposure factor has no measured
+range and its span is bounded by two anchors.
+
+**Most of the delivery bracket needs none of it.** Report 211 already owns
+`crossover_multiplier() = 149.818401937046`, above which the phagocytic arm ALONE clears the guarded
+bar with no priming, no chemotherapy term and no addition of any kind. Against the measured 111-349x
+permeability bracket, **83.6897 %** sits at or above that crossover, and at the bracket top the
+phagocytic arm alone reaches **2.3295x** the guarded bar. Priming is load-bearing only in the bottom
+**16.31 %** -- which is exactly where MARGIN_GUARD makes the programme decide, so this is not a
+closure.
+
+**The one measurement that would settle it** is the shape of the calreticulin dose-response against
+compartment-achievable alkylator concentration: a single in-vitro titration deciding whether the
+exposure factor sits near 1.0 (saturating) or near 0.2239 (proportional).
+
+**Inventory.** `l6_the_transfer_slot_carries_two_factors` (15 exports: 5 prose anchors, 1 numeric
+constant -- the index factor's sweep floor, read from `l6_priming_term`'s own limit text -- and 9
+functions). Everything else is imported: the corner, crossover and limit list from
+`l6_penetration_threshold`; the bracket, slot, `critical_transfer_coefficient` and declared
+inconsistency from `l6_priming_term`; the permeability bracket from `l6_molecular_penetration`; the
+guarded bar from `l6_intrathecal_arm`. One export was renamed at registration because the collision
+guard caught `what_this_audit_does_not_establish` already belonging to report 246's module.
+
+**Detector state: ONE PIN MOVED, and it moved because a detector fired on this report's own constant.** `INDEX_FACTOR_SWEEP_FLOOR = 0.5` is the only numeric constant this module declares, and `bound_enforcement_audit` caught it on the first full run: the declared bound count moved 24 -> 25 and two pinned assertions failed. The detector's stated invariant is that the UNENFORCED count must not grow, and it did not -- the bound is compared against the product the corner requires in `the_product_requirement()` and is the lower limit of `monte_carlo_the_product()`'s index-factor span. The census reads **25 declared, 25 enforced, 0 unenforced**; the pins are lowered with the reason recorded beside them, and the constant is not renamed out of the detector's reach. `escape.__all__` **3818**.
+
+**NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
+STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
