@@ -8556,3 +8556,78 @@ affected.
 **NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served` — BUT NOW
 UNMET ON EVIDENCE RATHER THAN ON ARCHITECTURE. THE PROGRAMME STAYS NOT DURABLE: 9 CLOSED, 1
 PARTIAL, 0 OPEN.**
+
+## Report 244 — the crossover does not open a channel a cell could use
+
+**The roadmap's first item, built.** Report 243 left the deciding gate able to read a grade and
+the roadmap named one thing first: build a rigorous model from the measured canine inputs the
+package already holds, now that a DERIVED model could legitimately close L6. Report 244 is that
+model. **It does not close L6.** It makes L6 harder, for the fourth consecutive report.
+
+**The gap it fills, inside report 238's own module.** Report 238 owned the interstice between
+intact hexagonally packed canine fibres (0.999 µm peroneal, 1.044 µm tibial, from PMID 26254046)
+and the canine lymphoma cell and nucleus (10.11 / 7.15 µm, from PMID 25044888), and separately
+carried report 237's 28.76 % crossover. It evaluated the interstice **only at zero displacement**
+and never joined the two. `l6_the_interstice_refuses_a_cell` joins them.
+
+**The licence.** `pore(φ) = d·(2/(√3·√(1−φ)) − 1)` reduces at `φ = 0` to report 238's own
+`HEXAGONAL_INTERSTICE_FACTOR · d`. The reduction is algebraically exact; the numerical residual is
+8.88 × 10⁻¹⁶ µm — one unit in the last place, since the two expressions are evaluated differently —
+against morphometry reported to 0.01 µm. `the_pore_function_is_continuous_with_report_238()` checks
+it against `PORE_CONTINUITY_TOLERANCE_UM` and records that the agreement is **not** bit-exact, so
+the claim cannot be restated more strongly later. The pore function is therefore not a new
+assumption; it is a figure the package already owns, evaluated off zero.
+
+**The figures.** Uniform fibre loss must reach **78.63–79.74 %** to admit the whole cell and
+**68.58–69.98 %** to admit the bare nucleus — the latter being the assumption most favourable to
+the route, since a migrating leukocyte deforms its cytoplasm and not its nucleus. At the 28.76 %
+crossover the pore is **2.378–2.485 µm**: the nucleus is short by **2.88–3.01×**, the whole cell by
+**4.07–4.25×**, and uniform loss must go **2.38–2.43×** further than the crossover. The largest
+admissible body is **0.3681 fibre diameters**, identical in both nerves — sub-cellular, below the
+measured canine lymphoma nucleus by 2.88–3.01×, in the size class of a virion or an antibody, which
+is the class the molecular-penetration modules already bound. Across 20,000 Monte Carlo draws over the measured SD bracket (0.07, 0.28) **no draw admits
+a nucleus or a cell**; the largest pore drawn is 2.830 µm, and a three-SD-up worst case on the
+larger nerve (7.59 µm) still leaves the nucleus short by 2.56×.
+
+**It narrows report 223 without withdrawing it.** Report 223 refuted the from-CSF axial route and
+named one unowned quantity as the only thing standing between that cell and a closed refutation:
+proximo-distal endoneurial bulk flow, pivoting at 0.298 mm/h over 150 mm. A steric bound acts on
+convection and crawling alike — no velocity carries a 7.15 µm nucleus through a 2.4 µm aperture. So
+**report 223's single pivot becomes a conjunction of two terms**, and report 244 bounds the second.
+Report 223's own refutation stands on its own legs and its cell is not closed here.
+
+**The limit that runs the other way, and it is decisive.** The thresholds hold only under
+spatially **uniform** rarefaction. Under maximal focality a mean of 28.76 % means 28.76 % of the
+cross-section is wholly cleared and trivially transitable — the two ends differ by 2.43×. The
+package does not own the spatial statistics of endoneurial fibre loss in canine
+neurolymphomatosis, **so report 244 refutes no sub-route and closes no route.** It names the
+quantity that decides the matter: the patch structure of fibre loss. The partial counter-argument
+is recorded as partial — displaced area is occupied by the displacing tumour, not void, so
+focality relocates the barrier to tumour packing (report 240's suspension-versus-packed-sheet
+mechanism) rather than abolishing it, by an amount nothing owns.
+
+**Why the disease does not refute the geometry.** A proliferating infiltrate makes its own room
+over days to weeks and the displaced fraction *is* its own occupancy; an infused effector must
+cross pre-existing space within a circulating lifetime. The asymmetry is kinetic, not geometric.
+This is the mechanistic reason reports 203 and 207 could never own their quantities: both price a
+mechanism whose feasibility turns on a geometric quantity neither measured.
+
+**Two faults of mine, found and recorded.** The first draft claimed the report-238 reduction was
+"exact to the bit with zero residual"; running the check disproved it and the claim was corrected
+rather than the function special-cased. And `displaced_fraction_required` returned a *negative*
+fraction for any object smaller than the intact interstice (−14.9 % for a 0.5 µm agent) — a sign
+error reachable by any caller, found by a test asserting `0 ≤ φ < 1`, now clamped and documented.
+
+**Inventory.** `l6_the_interstice_refuses_a_cell` (26 exports, 1 typed scalar, 9 prose constants —
+none matching a `KIND_PATTERNS` substring, so report 239's prose-typing defect class is not
+extended). Credit: report 238 for the morphometry, the interstice factor and the cell dimensions;
+report 237 for the crossover; report 223 for the pivot this narrows; report 240 for the packing
+mechanism the focality argument hands off to.
+
+**Detector state: every pin at baseline, none repinned.** Typed-constant census 301, shape census
+318/301/124, duplicate ownership 15, prose-only 11, unowned rate literals 1, converse propagated
+16, citation PMIDs 392/392 with 0 defects (sites 856 → 860, anchored 261 → 262, neither pinned).
+`escape.__all__` **3746**.
+
+**NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
+STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**

@@ -34371,3 +34371,308 @@ def test_243_is_served_is_kept_so_report_225s_finding_is_not_erased():
     assert any("still exported" in limit for limit in limits)
     # ClosureConjunct's half of report 235's defect is explicitly left unpaid.
     assert any("ClosureConjunct still has no field" in limit for limit in limits)
+
+
+# ---------------------------------------------------------------------------
+# Report 244: what fibre loss must reach before a cell-sized channel exists.
+# ---------------------------------------------------------------------------
+
+
+def test_244_the_pore_function_reduces_to_report_238s_interstice():
+    """The licence for this module: at zero displacement it IS report 238's own figure."""
+    from canine_onc.escape.l6_the_interstice_refuses_a_cell import (
+        PORE_CONTINUITY_TOLERANCE_UM,
+        interstitial_pore_um,
+    )
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        CANINE_PERONEAL_FIBRE_DIAMETER_UM,
+        CANINE_TIBIAL_FIBRE_DIAMETER_UM,
+        largest_interstitial_circle_um,
+    )
+
+    check = escape.the_pore_function_is_continuous_with_report_238()
+    assert check["n_rows"] == 2
+    assert check["every_row_agrees"] is True
+    assert check["largest_residual_um"] <= PORE_CONTINUITY_TOLERANCE_UM
+    # The honest fact, pinned so it cannot be quietly overclaimed again: the two
+    # expressions are algebraically identical but NOT equal bit-for-bit.
+    assert check["every_row_is_identical_to_the_bit"] is False
+    assert 0.0 < check["largest_residual_um"] < 1e-14
+    for diameter in (CANINE_PERONEAL_FIBRE_DIAMETER_UM, CANINE_TIBIAL_FIBRE_DIAMETER_UM):
+        assert math.isclose(
+            interstitial_pore_um(0.0, diameter),
+            largest_interstitial_circle_um(diameter),
+            abs_tol=PORE_CONTINUITY_TOLERANCE_UM,
+        )
+
+
+def test_244_the_pore_function_refuses_impossible_arguments():
+    """A displaced fraction lies in [0, 1), a diameter is positive, and the pore is monotone."""
+    from canine_onc.escape.l6_the_interstice_refuses_a_cell import (
+        displaced_fraction_required,
+        interstitial_pore_um,
+    )
+
+    with pytest.raises(ValueError, match="positive"):
+        interstitial_pore_um(0.5, 0.0)
+    with pytest.raises(ValueError, match=r"\[0, 1\)"):
+        interstitial_pore_um(1.0, 6.46)
+    with pytest.raises(ValueError, match=r"\[0, 1\)"):
+        interstitial_pore_um(-0.01, 6.46)
+    with pytest.raises(ValueError, match="positive"):
+        displaced_fraction_required(0.0, 6.46)
+    previous = interstitial_pore_um(0.0, 6.46)
+    for phi in (0.1, 0.3, 0.5, 0.7, 0.9, 0.99):
+        here = interstitial_pore_um(phi, 6.46)
+        assert here > previous
+        previous = here
+
+
+def test_244_the_pore_and_the_threshold_are_mutual_inverses():
+    """displaced_fraction_required inverts interstitial_pore_um, which is what makes it a bound."""
+    from canine_onc.escape.l6_the_interstice_refuses_a_cell import (
+        displaced_fraction_required,
+        interstitial_pore_um,
+    )
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        largest_interstitial_circle_um,
+    )
+
+    for fibre in (6.46, 6.75, 4.0, 12.0):
+        intact = largest_interstitial_circle_um(fibre)
+        # Above the intact interstice the two functions invert one another exactly.
+        for obj in (intact * 1.01, 2.5, 7.15, 10.11, 30.0):
+            phi = displaced_fraction_required(obj, fibre)
+            assert 0.0 < phi < 1.0
+            assert math.isclose(interstitial_pore_um(phi, fibre), obj, rel_tol=1e-12)
+        # Strictly below it the object already fits, so the clamp gives exactly zero
+        # rather than the negative number the unclamped expression would give.
+        for obj in (intact * 0.5, 0.01, 1e-6):
+            assert displaced_fraction_required(obj, fibre) == 0.0
+        # Exactly AT the interstice the object just fits; the analytic answer is zero and
+        # the numerical one is one unit in the last place above it, not a negative number.
+        at_the_boundary = displaced_fraction_required(intact, fibre)
+        assert 0.0 <= at_the_boundary < 1e-15
+
+
+def test_244_the_crossover_admits_neither_a_nucleus_nor_a_cell():
+    """The central finding, in both measured canine nerves."""
+    finding = escape.the_crossover_does_not_open_a_cell_sized_channel()
+    assert finding["nerves"] == ("peroneal", "tibial")
+    assert finding["any_nerve_admits_a_nucleus_at_the_crossover"] is False
+    assert finding["any_nerve_admits_a_cell_at_the_crossover"] is False
+    assert math.isclose(float(finding["crossover_displaced"]), 0.28762683903244207, rel_tol=1e-12)
+    nucleus_lo, nucleus_hi = finding["displaced_for_nucleus_bracket"]
+    cell_lo, cell_hi = finding["displaced_for_cell_bracket"]
+    # The nucleus is the smaller body, so it demands the smaller displacement everywhere.
+    assert nucleus_hi < cell_lo
+    assert 0.68 < nucleus_lo < nucleus_hi < 0.70
+    assert 0.78 < cell_lo < cell_hi < 0.80
+    pore_lo, pore_hi = finding["pore_at_crossover_um_bracket"]
+    assert 2.37 < pore_lo < pore_hi < 2.49
+    short_lo, short_hi = finding["nucleus_short_by_bracket"]
+    assert 2.87 < short_lo < short_hi < 3.01
+    # The threshold sits well above the crossover, not marginally above it.
+    further_lo, further_hi = finding["how_much_further_than_the_crossover_bracket"]
+    assert 2.38 < further_lo < further_hi < 2.44
+
+
+def test_244_the_transit_threshold_refuses_an_incoherent_record():
+    """A nucleus cannot exceed its cell, and cannot demand the larger displacement."""
+    from canine_onc.escape.l6_the_interstice_refuses_a_cell import TransitThreshold
+
+    good = {
+        "nerve": "probe",
+        "fibre_diameter_um": 6.46,
+        "cell_diameter_um": 10.11,
+        "nuclear_diameter_um": 7.15,
+        "displaced_for_cell": 0.797,
+        "displaced_for_nucleus": 0.699,
+        "crossover_displaced": 0.2876,
+        "pore_at_crossover_um": 2.378,
+    }
+    TransitThreshold(**good)
+    with pytest.raises(ValueError, match="a nerve is named"):
+        TransitThreshold(**{**good, "nerve": "  "})
+    with pytest.raises(ValueError, match="cannot exceed its own cell"):
+        TransitThreshold(**{**good, "nuclear_diameter_um": 11.0})
+    with pytest.raises(ValueError, match="smaller displacement"):
+        TransitThreshold(
+            **{**good, "displaced_for_nucleus": 0.9, "displaced_for_cell": 0.8}
+        )
+    with pytest.raises(ValueError, match="positive"):
+        TransitThreshold(**{**good, "fibre_diameter_um": 0.0})
+
+
+def test_244_the_admissible_object_is_sub_cellular_and_nerve_independent():
+    """The pore at the crossover scales with the fibre, so the ratio is a pure number."""
+    from canine_onc.escape.l6_the_interstice_refuses_a_cell import transit_threshold
+
+    largest = escape.the_largest_object_that_transits_at_the_crossover()
+    assert largest["the_ratio_is_nerve_independent"] is True
+    ratio = largest["pore_in_fibre_diameters"][0]
+    assert math.isclose(ratio, 0.3680929152750713, rel_tol=1e-12)
+    # Sub-cellular by a wide margin in both nerves.
+    for nerve in ("peroneal", "tibial"):
+        t = transit_threshold(nerve)
+        assert t.pore_at_crossover_um < t.nuclear_diameter_um < t.cell_diameter_um
+        assert t.the_crossover_admits_a_nucleus is False
+        assert t.the_crossover_admits_a_cell is False
+        assert t.nucleus_short_by < t.cell_short_by
+
+
+def test_244_no_draw_in_the_measured_spread_opens_a_channel():
+    """Monte Carlo over the measured fibre-diameter SD, plus a three-SD worst case."""
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        CANINE_FIBRE_DIAMETER_SD_UM,
+    )
+
+    mc = escape.monte_carlo_the_transit_threshold(n=20_000, seed=0)
+    assert mc["n_samples"] == 20_000
+    assert mc["fraction_admitting_a_nucleus"] == 0.0
+    assert mc["fraction_admitting_a_cell"] == 0.0
+    assert mc["pore_um_max"] < mc["nuclear_diameter_um"]
+    # The worst case pushes the LARGER nerve three SD up, which is the tail that
+    # favours the route, and it still falls short.
+    assert mc["worst_case_fibre_diameter_um"] == 6.75 + 3.0 * CANINE_FIBRE_DIAMETER_SD_UM[1]
+    assert mc["worst_case_admits_a_nucleus"] is False
+    assert mc["worst_case_nucleus_short_by"] > 2.5
+    assert mc["the_finding_is_invariant"] is True
+    # Determinism: the same seed gives the same answer.
+    again = escape.monte_carlo_the_transit_threshold(n=20_000, seed=0)
+    assert again["pore_um_median"] == mc["pore_um_median"]
+    with pytest.raises(ValueError, match="n is positive"):
+        escape.monte_carlo_the_transit_threshold(n=0)
+
+
+def test_244_the_focal_loss_dependency_is_reported_as_unowned():
+    """The limit that runs against the finding is quantified at both ends, not waved at."""
+    focal = escape.focal_loss_is_the_unowned_dependency()
+    assert focal["the_package_owns_the_spatial_statistic"] is False
+    assert focal["the_counter_argument_is_not_decisive"] is True
+    # Both ends are given: uniform requires ~70%, maximal focality clears the mean.
+    uniform_lo, uniform_hi = focal["uniform_requirement_bracket"]
+    assert 0.68 < uniform_lo < uniform_hi < 0.70
+    assert math.isclose(
+        float(focal["cleared_cross_section_at_maximal_focality"]),
+        float(focal["mean_displaced_at_the_crossover"]),
+        rel_tol=1e-12,
+    )
+    assert 2.4 < focal["the_two_ends_differ_by"] < 2.5
+    assert "not owned" in focal["statement"] or "never measured" in focal["statement"]
+    assert "36899719" in focal["what_would_own_it"]
+    assert "27511313" in focal["what_would_own_it"]
+
+
+def test_244_the_route_table_spares_resident_phagocytes_and_small_agents():
+    """The geometry sorts cellular arms by whether they must cross the lattice at all."""
+    survivors = escape.which_cellular_routes_survive_the_geometry()
+    assert survivors["n_routes"] == 4
+    assert survivors["n_excluded_under_uniform_rarefaction"] == 2
+    assert survivors["the_exclusion_is_conditional"] is True
+    for row in survivors["rows"]:
+        # Exclusion follows exactly from having to migrate intra-endoneurially.
+        assert row["excluded_under_uniform_rarefaction"] == row[
+            "must_migrate_intra_endoneurially"
+        ]
+    joined = " ".join(survivors["survivors"])
+    assert "resident endoneurial macrophage" in joined
+    assert "CD47/SIRPa" in " ".join(str(r["why"]) for r in survivors["rows"])
+
+
+def test_244_report_223s_single_pivot_becomes_a_conjunction():
+    """Convection cannot carry a 7.15 um nucleus through a 2.4 um pore at any velocity."""
+    from canine_onc.escape.l6_endoneurial_migration_refutation import PATH_LENGTH_MM
+
+    narrowed = escape.the_convective_pivot_is_narrowed()
+    assert narrowed["report_223_owned_by_this_package"] is False
+    assert narrowed["path_length_mm"] == PATH_LENGTH_MM
+    assert narrowed["convection_requires_a_patent_channel"] is True
+    assert narrowed["the_channel_is_patent_at_the_crossover"] is False
+    assert narrowed["velocity_sufficient_alone"] is False
+    assert narrowed["the_pivot_is_now_a_conjunction"] is True
+    # Report 223 is narrowed, not withdrawn: its own refutation still stands on its own legs.
+    assert narrowed["this_does_not_withdraw_report_223"] is True
+    assert escape.decide_endoneurial_migration() is not None
+
+
+def test_244_arrival_is_not_migration_and_report_224_is_untouched():
+    """The scope limit that keeps a transit bound off the arrival model."""
+    arrival = escape.arrival_is_not_migration()
+    assert arrival["report_224_is_revised"] is False
+    assert "extravasation" in arrival["what_is_not_bounded"]
+    assert "transit along the endoneurium" in arrival["what_is_bounded"]
+    # The obvious rescue is named and answered rather than ignored.
+    assert "203" in arrival["why_that_is_not_a_rescue"]
+
+
+def test_244_the_claim_is_a_derived_bound_and_closes_nothing():
+    """A DERIVED claim that meets the bar, and a decision that moves no route."""
+    claim = escape.interstice_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.grade.closes is True
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert any("uniform rarefaction" in s for s in claim.provenance.stipulated_inputs)
+    assert "26254046" in claim.provenance.source
+    assert "25044888" in claim.provenance.source
+
+    decision = escape.decide_transit_geometry()
+    assert decision["anything_closed_here"] is False
+    assert decision["l6_is_harder_not_easier"] is True
+    assert decision["the_pore_function_is_sound"] is True
+    assert decision["the_crossover_admits_a_nucleus"] is False
+    assert decision["the_bound_is_conditional"] is True
+    assert decision["report_223_pivot_is_now_a_conjunction"] is True
+    # The programme verdict is reported, not revised.
+    summary = escape.program_closure_summary()
+    assert decision["program_verdict"] == summary["verdict"] == "NOT DURABLE"
+    assert decision["partial"] == summary["partial"] == ("L6",)
+    assert decision["n_closed"] == 9
+    assert decision["n_open"] == 0
+
+
+def test_244_the_limits_name_the_assumption_that_could_undo_the_finding():
+    """A bound whose governing assumption is buried is not an honest bound."""
+    limits = escape.what_the_transit_geometry_does_not_establish()
+    assert len(limits) == 7
+    assert any("does not close L6" in limit for limit in limits)
+    # The focal-loss limit is the second entry, i.e. not buried at the bottom.
+    assert "focal" in limits[1]
+    assert "28.76%" in limits[1]
+    assert any("polydisperse" in limit for limit in limits)
+    assert any("incompressible sphere" in limit for limit in limits)
+    assert any("extravasation" in limit for limit in limits)
+
+
+def test_244_the_kinetic_asymmetry_reconciles_the_bound_with_the_disease():
+    """Neurolymphomatosis existing is not evidence that an effector can reach it."""
+    why = escape.why_a_tumour_is_there_and_an_effector_cannot_follow()
+    assert why["the_displaced_fraction_is_the_tumour_occupancy"] is True
+    assert why["the_asymmetry_is_kinetic_not_geometric"] is True
+    assert "divide" in why["statement"] or "division" in why["statement"]
+    assert "days" in why["tumour_timescale"]
+    assert "hours" in why["effector_timescale"]
+
+
+def test_244_added_no_new_citation_and_moved_no_detector_pin():
+    """Report 244 cites only PMIDs the fixture already holds, and types no new constant kind."""
+    from canine_onc.escape.citation_fidelity_audit import citation_fidelity_census
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import the_typed_constant_census
+    from canine_onc.escape.typed_constant_shape_audit import shape_census
+
+    census = citation_fidelity_census()
+    assert census["distinct_pmids_cited"] == 392
+    assert census["records_committed"] == 392
+    assert census["every_cited_pmid_resolves"] is True
+    assert census["pmids_without_a_record"] == ()
+    # The new module's constant names deliberately match no KIND_PATTERNS substring,
+    # so report 239's prose-typing defect class is not extended.
+    assert the_typed_constant_census()["typed_constants"] == 301
+    assert shape_census()["typed_definitions"] == 318
+    from canine_onc.escape.kind_agreement_audit import classify_name
+
+    for name in escape.l6_the_interstice_refuses_a_cell.__all__:
+        if name.isupper():
+            assert classify_name(name) is None, f"{name} acquired a numeric kind"

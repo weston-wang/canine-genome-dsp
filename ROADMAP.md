@@ -327,6 +327,15 @@ its criteria are met — not because code was written. Status is mirrored in
       grade mix (report 242, PMID 36899719). **A model built from those is the first thing in
       forty-three reports that could legitimately close L6** -- and it must be built in a report
       that states plainly whether it meets the bar, not one that assumes it does.
+- [ ] **Read PMID 36899719's and PMID 27511313's archives for SPATIAL structure.** Report 244
+      shows that intra-endoneurial transit is decided by the patch structure of fibre loss --
+      whether loss is uniform rarefaction or focal -- and that nothing in the package owns it. A
+      nearest-neighbour or pair-correlation analysis of residual myelinated fibres in canine
+      neurolymphomatosis sections is now **the single measurement that decides whether report
+      244's bound means anything**, and neither archive was collected for it.
+- [ ] **Own a canine endoneurial bulk-flow velocity.** Report 223 named it; report 244 showed it
+      is necessary but no longer sufficient, since convection cannot carry a 7.15 um nucleus
+      through a 2.4 um pore. Settling it would close the first of report 223's two conjuncts.
 - [ ] **Give `ClosureConjunct` a grade field too.** Report 235 named it, report 243 paid only the
       `SubCompartment` half, and a conjunct's own evidence is still ungraded prose.
 - [ ] **Re-grade the three transcribed clearance grades against their primary sources.** Report

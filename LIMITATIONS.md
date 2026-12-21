@@ -7247,3 +7247,22 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - `ClosureConjunct` still has no field that can hold a grade, so a conjunct's own evidence
   remains ungraded prose. Report 235 named that defect and report 243 pays only the
   `SubCompartment` half of it.
+- **Report 244's geometric bound is conditional on an assumption it cannot test.** The 68.6–70.0 %
+  (nucleus) and 78.6–79.7 % (whole cell) fibre-displacement thresholds for intra-endoneurial
+  transit hold only under spatially *uniform* rarefaction. Under maximally focal loss a mean
+  displaced fraction of 28.76 % leaves 28.76 % of the cross-section wholly cleared and trivially
+  transitable. The package does not own the spatial statistics of endoneurial fibre loss in canine
+  neurolymphomatosis, so report 244 refutes no sub-route; it names that statistic as the deciding
+  quantity.
+- **Report 244 models fibres as a perfect hexagonal lattice of identical cylinders.** A real nerve
+  is polydisperse and fascicular, and polydispersity alone opens larger pores at a given mean
+  displaced fraction than the model allows.
+- **Report 244 treats the migrating cell as an incompressible sphere.** Confined migration through
+  sub-nuclear pores is documented in other tissues at the cost of nuclear envelope rupture; whether
+  a canine lymphoma cell can do so, and at what cost, is not addressed.
+- **Report 244 bounds migration, not arrival.** Report 224's perfusion-owned arrival model is
+  untouched, and an effector that extravasates adjacent to its target is outside the bound. The
+  frequency of that coincidence is report 203's still-unowned engagement fraction.
+- **Report 244's Monte Carlo draws only the fibre diameter.** The canine lymphoma cell and nuclear
+  dimensions are held at their measured central values because their dispersion is not owned;
+  inventing one would be fabrication.
