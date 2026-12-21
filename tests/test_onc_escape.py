@@ -23321,8 +23321,11 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # not unchecked shapes. See test_238_the_typed_constant_census_shows_the_gap_is_not_latent:
     # across the package only 155 of 268 resolvable typed constants hold a scalar at all, so the
     # gap five reports called latent covers 42.2% of them and 20 hold prose. The census is the
-    # argument for building report 227's check; the check itself is still unbuilt.
-    assert result["constants_with_an_inferable_kind"] == 300
+    # argument for building report 227's check; the check was then built at report 239.
+    # Repinned 300 -> 301 at report 240, whose INTERVAL_DAYS (21.0, the days between the two CSF
+    # samples of PMID 40702997) is typed TIME_DAYS. Correct kind on a scalar -- the first addition
+    # since report 227 that exercises no part of the gap.
+    assert result["constants_with_an_inferable_kind"] == 301
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -31379,17 +31382,26 @@ def test_report_227_a_quoted_claim_needed_a_verdict_of_its_own() -> None:
     assert census["dismissed"] == 8
 
 
-def test_report_228_no_dog_in_the_literature_failed_only_in_the_nerve() -> None:
-    """The census. Five canine reports, two treated dogs, zero sanctuary observations."""
+def test_report_228_corrected_at_240_one_dog_failed_only_in_the_nerve() -> None:
+    """The census, CORRECTED AT REPORT 240.
+
+    Report 228's headline was a zero, resting on PMID 40702997's regimen being unnamed. Its own
+    docstring claimed the cases were read in full; that one was read from its abstract, which names
+    no agent. The full text names four agents with doses, states they were chosen for documented
+    canine blood-brain-barrier penetration, and gives CSF cell count and protein before and after.
+    The case meets the shape this module itself defines, so the zero becomes a one. The finding cuts
+    AGAINST closure: it is evidence the stratum is a sanctuary, which is harder to serve, not easier.
+    """
     c = escape.the_case_census()
     assert c["n_reports"] == 5
     assert c["n_treated"] == 2
-    assert c["n_with_compartment_specific_failure"] == 0
-    assert c["no_dog_failed_only_in_the_nerve"] is True
+    assert c["n_with_compartment_specific_failure"] == 1
+    assert c["no_dog_failed_only_in_the_nerve"] is False
     assert set(c["pmids"]) == {24419974, 40702997, 21900543, 30129396, 27511313}
     assert c["the_one_that_failed_everywhere"] == 24419974
-    assert c["the_one_that_improved_where_it_was_measured"] == 40702997
-    assert "MARKED to MILD" in c["what_the_improvement_was"]
+    assert c["the_one_that_separated_two_compartments"] == 40702997
+    assert "38.0-fold" in c["what_the_separation_was"]
+    assert "CORRECTED AT REPORT 240" in c["what_the_separation_was"]
     # the two excluded papers are named with reasons rather than silently dropped
     assert set(c["excluded_from_the_census"]) == {22964430, 168723}
     assert "feline" in c["excluded_from_the_census"][22964430]
@@ -31478,15 +31490,22 @@ def test_report_228_the_boolean_stays_false_and_only_its_grounds_narrow() -> Non
     w = escape.what_the_false_actually_records()
     assert w["it_stays_false"] is True
     assert "24419974" in w["why_it_stays"]
-    assert "ADEQUATE systemic arm" in w["what_it_does_not_record"]
+    # CORRECTED AT REPORT 240: one canine case now DOES show an adequate systemic arm failing in
+    # this compartment specifically, so the claim that none does is withdrawn. What a single case
+    # still does not record is the compartment's character as established.
+    assert "NARROWED AT REPORT 240" in w["what_it_does_not_record"]
+    assert "n = 1" in w["what_it_does_not_record"]
+    assert "38.0-fold" in w["what_it_does_record"]
     assert "report 034" in w["why_this_is_not_a_promotion"]
 
     nerve = binding_subcompartment()
+    # the boolean does not move, and that is the point: a better-grounded False is still a False
     assert nerve.cleared_systemically is False
     assert nerve.is_served is False
     assert "NARROWED AT REPORT 228" in nerve.clearance_evidence
     assert "failed" in nerve.clearance_evidence and "EVERYWHERE" in nerve.clearance_evidence
-    assert "NOT NAMED" in nerve.clearance_evidence
+    assert "CORRECTED AT REPORT 240" in nerve.clearance_evidence
+    assert "IS named by its report" in nerve.clearance_evidence
     assert "l6_no_dog_failed_only_in_the_nerve" in nerve.clearance_evidence
 
 
@@ -33287,16 +33306,19 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     )
 
     c = the_typed_constant_census()
-    assert c["typed_constants"] == 300
-    assert c["resolvable"] == 268
+    # Repinned at report 240, which added one typed constant holding a scalar: 300 -> 301 typed,
+    # 268 -> 269 resolvable, scalar 155 -> 156. The non-numeric count is unchanged at 113, so the
+    # share the census exists to report falls from 42.16% to 42.01% and the finding is untouched.
+    assert c["typed_constants"] == 301
+    assert c["resolvable"] == 269
     assert c["buckets"] == {
-        "scalar": 155,
+        "scalar": 156,
         "tuple_or_list": 85,
         "dict": 8,
         "prose_string": 20,
         "other": 0,
     }
-    # 113 of 268 resolvable typed constants hold no number at all, 20 of them prose
+    # 113 of 269 resolvable typed constants hold no number at all, 20 of them prose
     assert c["non_numeric"] == 113
     assert 0.42 < c["non_numeric_fraction_of_resolvable"] < 0.43
     assert len(c["prose_constants"]) == 20
@@ -33362,14 +33384,17 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     c = shape_census()
     # 317 module-level typed definitions under 300 distinct names: constant_kinds() keys by bare
     # name, so 17 definitions are collapsed and one of the two is silently chosen.
-    assert c["typed_definitions"] == 317
-    assert c["typed_constants"] == 300
+    # Repinned at report 240, which added one typed constant holding a scalar: 317 -> 318
+    # definitions, 300 -> 301 names, SCALAR 176 -> 177. The non-scalar count is unchanged at 124,
+    # so the share falls slightly and the defect count stays zero.
+    assert c["typed_definitions"] == 318
+    assert c["typed_constants"] == 301
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
-        "SCALAR": 176,
+        "SCALAR": 177,
         "SEQUENCE": 95,
         "UNRESOLVED": 0,
     }
@@ -33403,7 +33428,7 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
 
     k = the_check_report_227_deferred()
     assert k["the_check_exists"] is True
-    assert k["typed_constants_examined"] == 300
+    assert k["typed_constants_examined"] == 301
     assert k["non_scalar"] == 124
     assert k["bare_references_flagged"] == 2
     assert k["defects"] == 0
@@ -33574,4 +33599,212 @@ def test_239_the_limits_concede_the_detector_is_not_the_fix():
     assert "does not fix the inference" in blob
     assert "interprocedural" in blob
     assert "not a theorem" in blob
+    assert "does not close L6" in blob
+
+
+# ---------------------------------------------------------------------------
+# Report 240: the regimen report 228 called unnamed is named, and in one dog it
+# cleared the CSF 38-fold while the nerve compartment progressed to euthanasia.
+# ---------------------------------------------------------------------------
+
+
+def test_240_the_regimen_is_named_and_two_of_four_agents_are_priced():
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        THE_NAMED_REGIMEN,
+        the_named_regimen_table,
+    )
+
+    assert len(THE_NAMED_REGIMEN) == 4
+    t = the_named_regimen_table()
+    assert set(t["agents"]) == {"cytarabine", "prednisolone", "vincristine", "lomustine"}
+    assert "blood-brain barrier" in t["chosen_for"]
+    # the package prices lomustine (as nitrosourea) and prednisolone, and nothing else here
+    assert t["priced_in_arm_table"] == ("lomustine", "prednisolone")
+    assert t["not_priced_anywhere"] == ("cytarabine", "vincristine")
+    assert t["l_asparaginase_was_unavailable_and_not_given"] is True
+    # dose intensity was not compromised, so this is not an under-dosed regimen
+    assert "no neutropenic" in t["delivered_as_planned"]
+
+
+def test_240_the_csf_compartment_rate_is_measured_and_the_gross_is_derived():
+    import math
+
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        the_csf_compartment_rate,
+    )
+
+    r = the_csf_compartment_rate()
+    assert math.isclose(r["tncc_fold"], 38.0455, rel_tol=1e-4)
+    assert math.isclose(r["net_decline_per_day"], 0.17327531510148378, rel_tol=1e-12)
+    assert math.isclose(r["gross_kill_per_day_lower_bound"], 0.2632753151014838, rel_tol=1e-12)
+    assert math.isclose(r["multiple_of_the_guarded_bar"], 2.6593466171867046, rel_tol=1e-9)
+    # the gross figure lands within 2.5% of BACKBONE_KILL_SWEEP's upper end, which until now had
+    # no canine CSF measurement behind it at all
+    assert 0.97 < r["fraction_of_the_backbone_sweep_upper_end"] < 0.98
+    assert math.isclose(r["protein_fold"], 8.066, rel_tol=1e-4)
+    assert r["net_is_measured_gross_is_derived"] is True
+    assert "adds back the lymphoma growth bar" in r["the_gross_figure_is_a_lower_bound_because"]
+
+
+def test_240_only_one_of_the_two_compartments_carries_a_rate():
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        the_compartment_outcomes,
+    )
+
+    outcomes = the_compartment_outcomes()
+    assert len(outcomes) == 2
+    csf, nerve = outcomes
+    assert csf.measured is True
+    assert csf.net_rate_per_day is not None and csf.net_rate_per_day < 0
+    # the nerve compartment has no quantitative readout; clinical progression is not a rate
+    assert nerve.measured is False
+    assert nerve.net_rate_per_day is None
+    assert "necropsy" in nerve.readout
+    assert "brachial plexus" in nerve.outcome
+
+
+def test_240_an_unmeasured_compartment_may_not_carry_a_rate():
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        CompartmentOutcome,
+    )
+
+    with _pytest.raises(ValueError):
+        CompartmentOutcome(
+            compartment="nerve",
+            readout="necropsy",
+            measured=False,
+            net_rate_per_day=0.0,
+            outcome="progressed",
+        )
+    with _pytest.raises(ValueError):
+        CompartmentOutcome(
+            compartment="csf",
+            readout="TNCC",
+            measured=True,
+            net_rate_per_day=None,
+            outcome="cleared",
+        )
+
+
+def test_240_the_differential_is_a_bound_at_both_ends():
+    import math
+
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        the_differential_between_compartments,
+    )
+
+    d = the_differential_between_compartments()
+    assert d["nerve_net_rate_per_day"] is None
+    assert math.isclose(d["differential_per_day_lower_bound"], 0.17327531510148378, rel_tol=1e-12)
+    # 1.75x the guarded bar: that is the magnitude of the separation, measured in one animal
+    assert math.isclose(d["differential_as_a_multiple_of_the_guarded_bar"], 1.7502557, rel_tol=1e-6)
+    assert "at least zero" in d["nerve_rate_is_bounded_not_measured"]
+    assert "not a rate measurement" in d["nerve_rate_is_bounded_not_measured"]
+    assert "larger than this in both directions" in d["why_it_is_a_bound_and_not_an_estimate"]
+
+
+def test_240_the_additive_cns_model_under_predicts_the_one_measurement():
+    import math
+
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        the_additive_model_under_predicts_the_measurement,
+    )
+
+    m = the_additive_model_under_predicts_the_measurement()
+    # nitrosourea 0.150 * 0.6 + prednisolone 0.100 * 0.4
+    assert math.isclose(m["predicted_cns_delivered_per_day"], 0.130, rel_tol=1e-12)
+    assert m["the_model_under_predicts"] is True
+    assert math.isclose(m["measurement_over_prediction_net"], 1.3329, rel_tol=1e-4)
+    assert math.isclose(m["measurement_over_prediction_gross"], 2.0252, rel_tol=1e-4)
+    # report 234 named making this a conjunction, which is smaller than a sum
+    assert "further below the only canine measurement" in m["what_it_means_for_report_234s_named_act"]
+    assert m["this_is_one_animal"] is True
+
+
+def test_240_the_barrier_does_not_explain_it_and_the_deficit_moves():
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        the_deficit_moves_from_delivery_to_rate,
+    )
+
+    d = the_deficit_moves_from_delivery_to_rate()
+    # the DRG has no blood-nerve barrier and was infiltrated anyway
+    assert "12168661" in d["the_ganglion_lacks_a_barrier"]
+    assert d["the_ganglion_was_infiltrated_at_death"] is True
+    assert d["so_a_barrier_alone_does_not_explain_it"] is True
+    assert set(d["the_reports_that_already_pointed_here"]) == {126, 133, 238}
+    assert "suspension" in d["the_mechanistic_reading"]
+    assert "consistency is not demonstration" in d["the_mechanistic_reading"]
+    assert "in vitro" in d["what_would_test_it"]
+
+
+def test_240_the_correction_names_what_report_228_keeps():
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        the_correction_to_report_228,
+    )
+
+    c = the_correction_to_report_228()
+    assert c["module"] == "l6_no_dog_failed_only_in_the_nerve"
+    assert c["flag_corrected"] == "compartment_specific_failure: False -> True"
+    assert c["headline_consequence"] == "no_dog_failed_only_in_the_nerve True -> False"
+    # PMID 24419974's reading stands untouched -- that finding was right
+    assert "24419974 discriminates nothing" in c["what_report_228_got_right_and_keeps"]
+    assert "does not lift one" in c["what_does_not_change"]
+    assert "defect is not in its reasoning but in its source" in c["why_it_was_missed"]
+
+
+def test_240_the_claim_is_measured_scoped_to_one_animal_and_load_bearing():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        the_separation_claim,
+    )
+
+    claim = the_separation_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert claim.provenance.scope == "individual"
+    assert claim.load_bearing is True
+    assert "40702997" in claim.provenance.source
+    assert "full text" in claim.provenance.source
+    assert len(claim.provenance.stipulated_inputs) == 3
+    blob = " ".join(claim.provenance.stipulated_inputs)
+    assert "bound runs one way" in blob
+    assert "lympholytic" in blob
+    assert "38.0-fold" in claim.statement
+
+
+def test_240_it_strengthens_a_refusal_and_closes_nothing():
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        decide_the_separation,
+    )
+
+    d = decide_the_separation()
+    assert d["closes_l6"] is False
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["program_closed"] == 9
+    assert d["program_open"] == 0
+    assert d["the_refusal_is_now_discriminating"] is True
+    assert "harder to serve, not easier" in d["direction"]
+    assert "a better-grounded False is still a False" in d["why_it_cannot_close"]
+    # it also costs the programme the cheaper L5/L8 reading report 228 had left open
+    assert "less available than it was" in d["what_it_costs_the_programme"]
+
+
+def test_240_the_limits_lead_with_n_equals_one():
+    from canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments import (
+        what_the_separation_does_not_establish,
+    )
+
+    limits = what_the_separation_does_not_establish()
+    assert len(limits) == 8
+    assert limits[0].startswith("n = 1.")
+    blob = " ".join(limits)
+    assert "concentration" in blob
+    assert "steroid-sensitive lineage" in blob
+    assert "Twenty-one days is a short observation" in blob
+    assert "share an author is not independent corroboration" in blob
     assert "does not close L6" in blob

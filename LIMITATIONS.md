@@ -7161,3 +7161,31 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   silently collapsed**. For `REQUIRED_HALF_LIFE_MINUTES` the two definitions differ in value at the
   fifteenth figure (1.7e-16 relative). Nothing in the package is sensitive to that difference, and
   the report says so rather than dressing a floating-point artefact as a bug.
+- **Report 228's case table contained a factual error, corrected at report 240.** PMID 40702997's
+  regimen was recorded as "NOT NAMED by the report" and was read from the abstract; the full text
+  names four agents with doses. The module's own docstring claimed its cases were "read in full
+  rather than by abstract fragment". The defect was in the source, not the reasoning, and it inverted
+  that report's headline from `no_dog_failed_only_in_the_nerve = True` to False.
+- Report 240's separation is **n = 1**. One dog does not establish a compartment's character; it
+  establishes that the observation report 228 called absent exists.
+- The CSF readout is a **concentration, not a burden**. CSF volume was unmeasured at both time
+  points, so a 38.0-fold fall in cells/µL is a fall in burden only if volume did not rise. The
+  8.1-fold fall in protein corroborates but does not measure volume.
+- **Prednisolone is directly lympholytic** against a steroid-sensitive lineage, so 0.17328/day is not
+  a general cytotoxic kill rate. It reached both compartments in the same animal, so it does not
+  weaken the contrast, but it does limit what the number can be reused for.
+- The **nerve compartment has no quantitative readout at all.** Its net rate is bounded below by zero
+  by clinical progression and necropsy; clinical progression is not a rate measurement, so report
+  240's differential is a bound at both ends and never an estimate.
+- Twenty-one days is a short observation and the owner then declined further therapy. **The report
+  itself speculates that a longer course might have produced clinical improvement**, which report 240
+  records rather than dismisses.
+- Two of the four named agents, **cytarabine and vincristine, are priced nowhere in this package**,
+  so the comparison against `ARM_TABLE`'s additive CNS-delivered sum is a comparison against a subset
+  of the regimen actually given, and the subset under-states it.
+- The suspension-versus-packed-sheet mechanism report 240 proposes is **consistent with reports 126,
+  133 and 238 and demonstrated by none of them.** Four reports that share an author are not
+  independent corroboration.
+- `cns_delivered_rate` **under-predicts** the one canine CSF measurement available, by 1.33× on the
+  measured net rate and 2.02× on the derived gross, counting two of four agents. Report 234's named
+  act of making it a conjunction would lower it further, away from the data. Recorded, unadjudicated.

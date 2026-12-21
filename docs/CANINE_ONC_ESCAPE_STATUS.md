@@ -8309,3 +8309,66 @@ duplicates, 0 unresolved.
 **THIS REPORT CLOSES NOTHING AND TOUCHES NO ROUTE. NO AUDIT OF NAMING CONVENTIONS TOUCHES A
 CLEARANCE BOOLEAN. L6 STAYS PARTIAL ON `binding_stratum_served`; THE PROGRAMME STAYS NOT DURABLE:
 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 240 — the regimen report 228 called unnamed is named, and it separated two compartments
+
+Module: `canine_onc.escape.l6_the_regimen_was_named_and_it_separated_two_compartments` (22 exports).
+Inventoried here per AGENTS.md. **This report CORRECTS report 228's case table** and the
+`clearance_evidence` of `l6_site_resolution`'s binding stratum. Source read in full:
+**PMID 40702997** (Müller et al., *J Vet Intern Med* 39(4):e70189, 2025, PMC12287653).
+
+**The correction.** Report 228 recorded that case's regimen as "chemotherapy, agent and schedule NOT
+NAMED by the report", which under report 205's regimen-class rule made it evidence about no
+identifiable arm, and on that basis reported `no_dog_failed_only_in_the_nerve = True`. Its own
+docstring says the cases were "read in full rather than by abstract fragment". That one was read from
+the abstract, which names no agent. The full text names four — cytarabine 150 mg/m² SC q12h × 48 h;
+prednisolone 40 → 30 → 20 mg/m² PO q24h; vincristine 0.7 mg/m² IV at day 7; lomustine 60 mg/m² at day
+14 — and states they "were chosen based on their documented ability of crossing the blood-brain
+barrier in dogs". Toxicity was VCOG grade II then I diarrhoea with no cytopenic event, so dose
+intensity held.
+
+**The separation, within one animal, over 21 days.** CSF: **837 → 22** nucleated cells/µL (38.0-fold)
+and **14 843.8 → 1840.3** mg/L protein (8.1-fold). Nerve, concurrently: new facial paralysis, new
+Horner's syndrome, segmental reflexes lost in three limbs, euthanasia, and severe-to-complete
+subdural, intraneural and intra-ganglionic infiltration at C6, C7, L2, L3, L6 plus diffuse left
+brachial plexus at necropsy. The lymphoma was **primary to the PNS** — spleen and abdominal nodes
+histologically free of neoplastic cells — so there was **no systemic disease to confound it**. That
+meets `THE_SANCTUARY_OBSERVATION_HAS_A_SHAPE`, which report 228 itself stated before reading its
+census. `compartment_specific_failure` False → **True**;
+`n_with_compartment_specific_failure` 0 → **1**; `no_dog_failed_only_in_the_nerve` True → **False**.
+**Report 228's reading of PMID 24419974 — failed everywhere, discriminates nothing — stands untouched
+and is why a second case was needed at all.**
+
+**Arithmetic.** CSF net decline **0.17328/day**; gross **≥0.26328/day** adding back the 0.090 growth
+bar (a one-way bound); **2.659×** the guarded bar and **97.5%** of `BACKBONE_KILL_SWEEP`'s upper end,
+which had no canine CSF measurement behind it until now. Nerve net rate **≥0, bounded not measured** —
+clinical progression is not a rate. Differential **≥0.17328/day = 1.750× the guarded bar**, a bound at
+both ends.
+
+**A check the package gains.** `ARM_TABLE` prices two of the four agents (nitrosourea 0.150/0.6,
+prednisolone 0.100/0.4); the additive CNS-delivered model predicts **0.130/day** against a measured
+net of 0.173 and a derived gross of ≥0.263 — **under-predicting by 1.33× and 2.02× on two of four
+agents**. Report 234's named act of making `cns_delivered_rate` a conjunction would lower the
+prediction further, i.e. **away from the only canine measurement there is**. Recorded, not adjudicated.
+
+**Where the deficit moves.** The dorsal root ganglion — which per PMID 12168661 has fenestrated
+vessels and **no blood-nerve barrier**, the sub-compartment a barrier argument predicts should have
+been served — was severely infiltrated at death. **A barrier alone does not explain the failure**, so
+the deficit moves from delivery to the kill rate achievable in situ (report 133's quantity, which
+exists in no species). Reports 126 (extravascular, non-focal) and 238 (packed between fibres) point
+the same way: a CSF cell is in suspension, an endoneurial cell is in a solid sheet, and the same
+plasma concentration does not buy the same per-cell exposure. Consistent with, not demonstrated by.
+
+**Detector drift:** `constants_with_an_inferable_kind` 300 → **301** (`INTERVAL_DAYS` → TIME_DAYS, a
+correct kind on a scalar — the first addition since report 227 that exercises no part of that gap);
+report 239's shape census 317 → 318 definitions, 300 → 301 names, SCALAR 176 → 177, non-scalar
+unchanged at 124, defects still **0**; and report 238's namespace census 300 → 301 typed, 268 → 269
+resolvable, scalar 155 → 156, with **non_numeric unchanged at 113**, so the share it exists to report
+moves 42.16% → 42.01% and its finding is untouched. Every other pin at baseline. `escape.__all__` 3654, 0
+duplicates, 0 unresolved.
+
+**THIS CUTS AGAINST CLOSURE. It is evidence the stratum IS a sanctuary, and a real sanctuary is
+harder to serve, not easier. It also costs the programme report 228's open reading that this might be
+an L5 or L8 route in a particular anatomy, both of which are CLOSED here. `cleared_systemically`
+STAYS FALSE, `binding_stratum_served` STAYS UNMET, L6 STAYS PARTIAL, THE PROGRAMME STAYS NOT DURABLE:
+9 CLOSED, 1 PARTIAL, 0 OPEN. A better-grounded False is still a False.**

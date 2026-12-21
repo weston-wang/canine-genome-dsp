@@ -1,4 +1,16 @@
-"""The observation that would make this stratum a sanctuary has never been made in a dog.
+"""The observation that would make this stratum a sanctuary, and the one case that now speaks to it.
+
+CORRECTED AT REPORT 240. This module's original title was "the observation that would make this
+stratum a sanctuary has never been made in a dog", and its case table claimed to have been "read in
+full rather than by abstract fragment". For PMID 40702997 it was read by abstract fragment: the
+abstract names no agent, the full text names four, with doses, and reports CSF cell count and protein
+before and after as numbers. That case meets the shape this module itself defines in
+``THE_SANCTUARY_OBSERVATION_HAS_A_SHAPE``, so ``compartment_specific_failure`` is corrected to True
+and ``no_dog_failed_only_in_the_nerve`` is now False. See
+``l6_the_regimen_was_named_and_it_separated_two_compartments``. The finding cuts AGAINST closure --
+it is evidence the stratum is a sanctuary -- and nothing below moves a boolean or a verdict. What
+this module got right and keeps is its reading of PMID 24419974, which failed everywhere and
+discriminates nothing.
 
 Report 227 ended by naming the one thing left worth pursuing: PMID 24419974 gave lomustine with
 irradiation to a dog with neurolymphomatosis and it was ineffective, yet a nitrosourea is the most
@@ -163,17 +175,31 @@ NEUROLYMPHOMATOSIS_CASES: tuple[CaseRecord, ...] = (
         pmid=40702997,
         source="Muller et al., J Vet Intern Med 39(4):e70189, 2025",
         treated=True,
-        regimen="chemotherapy, agent and schedule NOT NAMED by the report",
-        systemic_disease_at_death=(
-            "marked intraspinal-subdural, intraneural and intra-ganglionic infiltration by CD3+ "
-            "lymphoblasts; thickened spinal nerve roots and ganglia"
+        regimen=(
+            "CORRECTED AT REPORT 240 from 'NOT NAMED by the report', which was read from the "
+            "abstract: cytarabine 150 mg/m^2 SC q12h for 48 h from day 0; prednisolone 40 mg/m^2 PO "
+            "q24h reduced to 30 at day 7 and 20 at day 14; vincristine 0.7 mg/m^2 IV at day 7; "
+            "lomustine 60 mg/m^2 at day 14. The report states the agents were chosen for their "
+            "documented ability to cross the blood-brain barrier in dogs"
         ),
-        compartment_specific_failure=False,
+        systemic_disease_at_death=(
+            "NONE outside the nervous system -- the lymphoma was primary to the peripheral nervous "
+            "system, with spleen and abdominal lymph nodes histologically free of neoplastic cells. "
+            "Severe to complete subdural, intraneural and intra-ganglionic infiltration by CD3+ "
+            "lymphoblasts at C6, C7, L2, L3 and L6, diffuse intraneural infiltration of the left "
+            "brachial plexus, thickened spinal nerve roots and ganglia"
+        ),
+        compartment_specific_failure=True,
         why=(
-            "clinical signs did not improve, but the CSF went from MARKED to MILD lymphocytic "
-            "pleocytosis on reanalysis -- a measurable reduction in the one compartment with a "
-            "quantitative readout. Under report 205's regimen-class rule an unnamed regimen is "
-            "evidence about no identifiable arm"
+            "CORRECTED AT REPORT 240. Over the same 21 days the CSF fell from 837 to 22 "
+            "nucleated cells/uL and from 14 843.8 to 1840.3 mg/L protein -- 38.0-fold and 8.1-fold "
+            "-- while the dog developed NEW facial paralysis and Horner's syndrome, lost segmental "
+            "reflexes in three limbs and was euthanised with severe to complete intraneural and "
+            "intra-ganglionic infiltration. A named, multi-agent, deliberately CNS-penetrant "
+            "regimen therefore cleared one compartment and failed in the adjacent one IN THE SAME "
+            "ANIMAL, with no systemic disease to confound it. That is the compartment-specific "
+            "failure this census was built to look for, and it cuts AGAINST closure: it is evidence "
+            "the stratum is a sanctuary. See l6_the_regimen_was_named_and_it_separated_two_compartments"
         ),
     ),
     CaseRecord(
@@ -244,7 +270,13 @@ THE_STRATUM_EXISTS_AND_ITS_CHARACTER_IS_UNDETERMINED: str = (
     "that lymphoma infiltrates canine peripheral nerve is established by five independent reports "
     "across both lineages and a 37-dog necropsy cohort, and nothing here touches that. Whether the "
     "compartment is a SANCTUARY -- whether an adequate arm fails there while working elsewhere -- "
-    "has never been observed in a dog, and the package had been treating it as settled"
+    "was addressed for the first time by PMID 40702997 read in full (report 240): a named "
+    "four-agent CNS-penetrant regimen cut that dog's CSF 38.0-fold over 21 days while its "
+    "intraneural and intra-ganglionic compartment progressed to euthanasia, with no systemic "
+    "disease to confound it. One case is evidence and not determination, so the character stays "
+    "UNDETERMINED -- but it is no longer unaddressed, and the one observation there is points "
+    "toward a sanctuary rather than away from it, which makes the route harder to close and not "
+    "easier"
 )
 
 
@@ -267,6 +299,13 @@ def the_decisive_observation() -> dict[str, object]:
             "a treated dog whose nerve compartment cleared -- which, by the ascertainment argument, "
             "this literature structurally cannot contain"
         ),
+        "one_case_now_meets_the_shape": (
+            "CORRECTED AT REPORT 240. PMID 40702997 read in full is one dog in documented "
+            "CSF-compartment response with concurrently progressive neurolymphomatosis and no "
+            "systemic disease to confound it. It meets THE_SANCTUARY_OBSERVATION_HAS_A_SHAPE at "
+            "n = 1, which is why the prospective cohort below is still the study that would settle "
+            "it"
+        ),
         "the_prospective_study_its_own_taxonomy_calls_for": (
             "PMID 27511313 ends by saying 'prospective studies are needed'. A prospective cohort "
             "with per-compartment response is exactly what would resolve this, and it is the study "
@@ -287,10 +326,13 @@ def the_case_census() -> dict[str, object]:
         "n_with_compartment_specific_failure": len(specific),
         "no_dog_failed_only_in_the_nerve": len(specific) == 0,
         "the_one_that_failed_everywhere": 24419974,
-        "the_one_that_improved_where_it_was_measured": 40702997,
-        "what_the_improvement_was": (
-            "CSF lymphocytic pleocytosis went from MARKED to MILD on reanalysis, under a regimen "
-            "the report does not name"
+        "the_one_that_separated_two_compartments": 40702997,
+        "what_the_separation_was": (
+            "CORRECTED AT REPORT 240: CSF 837 -> 22 nucleated cells/uL and 14 843.8 -> 1840.3 mg/L "
+            "protein over 21 days, a 38.0-fold and 8.1-fold fall, under a NAMED four-agent regimen "
+            "chosen for documented canine blood-brain-barrier penetration, while the intraneural "
+            "and intra-ganglionic compartment progressed to euthanasia. Report 228 recorded this "
+            "case from its abstract, which names no agent"
         ),
         "excluded_from_the_census": {
             22964430: "feline, not canine",
@@ -367,14 +409,19 @@ def what_the_false_actually_records() -> dict[str, object]:
             "cleared BY THAT REGIMEN, and False is the honest record of it"
         ),
         "what_it_does_record": (
-            "that two dogs were given therapy and died with intraneural disease, one of them with "
-            "uncontrolled bulk disease in four organs and a thoracic mass, and one under a regimen "
-            "the report does not name"
+            "CORRECTED AT REPORT 240: that two dogs were given therapy and died with intraneural "
+            "disease, one of them with uncontrolled bulk disease in four organs and a thoracic mass "
+            "and so discriminating nothing, and one under a NAMED four-agent CNS-penetrant regimen "
+            "that reduced its CSF 38.0-fold over the same 21 days in which its nerve compartment "
+            "progressed to euthanasia"
         ),
         "what_it_does_not_record": (
-            "that an ADEQUATE systemic arm failed in this compartment specifically. No canine case "
-            "shows that, and the package's prose has been reading the boolean as if one did since "
-            "report 225"
+            "NARROWED AT REPORT 240. One canine case now does show an adequate systemic arm failing "
+            "in this compartment specifically, so the refusal is discriminating where report 228 "
+            "correctly showed it was not. What a single case still does not record is the "
+            "compartment's character as established: n = 1, the nerve compartment has no "
+            "quantitative readout, and the observation is consistent with a sanctuary rather than "
+            "demonstrative of one"
         ),
         "why_this_is_not_a_promotion": (
             "absence of a sanctuary demonstration is not a demonstration of service. The asymmetry "
@@ -395,9 +442,11 @@ def sanctuary_character_is_undetermined() -> dict[str, object]:
         ),
         "the_sanctuary_character": "UNDETERMINED",
         "what_undetermined_means_here": (
-            "not that the compartment is served, and not that it is a sanctuary. The observation "
-            "that would discriminate has never been made in a dog, and the literature that would "
-            "carry it is conditioned on death"
+            "CORRECTED AT REPORT 240: not that the compartment is served, and not that it is a "
+            "sanctuary established. The discriminating observation has now been made in exactly one "
+            "dog, PMID 40702997 read in full, and it points toward a sanctuary. n = 1 with no "
+            "quantitative readout in the nerve compartment determines nothing, and the literature "
+            "that would carry more of them is still conditioned on death"
         ),
         "the_alternative_classification": (
             "an L5 (persister / dormancy) or L8 (niche / CAM-DR) route expressed in a particular "

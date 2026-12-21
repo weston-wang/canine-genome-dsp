@@ -270,6 +270,26 @@ its criteria are met — not because code was written. Status is mirrored in
       `HEXAGONAL_INTERSTICE_FACTOR` and `HEXAGONAL_MONOLAYER_PACKING_FRACTION` are both geometry, not
       population fractions.
 
+- [ ] **Decide whether `cns_delivered_rate` should become a conjunction, now that there is data.**
+      Report 234 named the change; report 240 shows the current additive sum already under-predicts
+      the one canine CSF measurement (0.130/day predicted against 0.173 measured net and >=0.263
+      derived gross, on two of four agents). A conjunction is smaller than a sum, so the named
+      correction moves further from the data. Either the arms are under-priced, or the sum is
+      compensating for a missing arm, or both; this is now decidable rather than a matter of taste.
+- [ ] **Price cytarabine and vincristine.** Report 240 found that two of the four agents in the only
+      canine regimen with a per-compartment readout are priced nowhere in this package, which makes
+      every comparison against that regimen a comparison against a subset.
+- [ ] **Test the suspension-versus-packed-sheet mechanism in vitro.** Report 240's reading of why a
+      regimen clears CSF and fails in nerve -- a CSF cell is in suspension and fully exposed, an
+      endoneurial cell is one of a packed sheet displacing 2.24-2.45 fibre profiles (report 238) --
+      is consistent with reports 126, 133 and 238 and demonstrated by none. The test is the same
+      canine line, suspended and packed, at equal bulk concentration. Not a dog study.
+- [ ] **Audit every CaseRecord and every cited case against its full text, not its abstract.** Report
+      240 found that report 228 recorded PMID 40702997 from its abstract while claiming to have read
+      it in full, and that the error inverted that report's headline. This is the sixth time a
+      systematic citation audit has been named and the first time one is known to have changed a
+      finding. The 365+ distinct PMIDs in `canine_onc` are the scope.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.
