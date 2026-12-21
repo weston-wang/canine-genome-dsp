@@ -142,6 +142,19 @@ its criteria are met — not because code was written. Status is mirrored in
       than the citations implied. 360+ distinct PMIDs in `canine_onc` have never been checked this
       way.
 
+- [ ] **Own the intracellular step for a lymphoma cell.** Report 229 showed the factor that
+      would price L6's solute route (`K_p,uu,cell,SN` = 0.55) was measured on nerve parenchymal
+      cells. The quantity needed is an unbound intracellular-to-interstitial ratio for a taxane
+      in a canine lymphoma cell — CLBL-1 or CL-1 — against a canine lymphoma potency.
+- [ ] **A cell-type-class transfer detector**, the eighth named class and the eighth with no
+      enforcement. A quantity measured in one cell type must not price an arm acting on
+      another, even in the same anatomical compartment.
+- [ ] **Split report 226's "peripheral nerve" partition into DRG and distal nerve.** Report 229
+      found the two differ 2.5-fold in composite taxane enrichment (6.16 vs 2.42), and the
+      partition names neither.
+- [ ] **Extend the kind table to dimensionless ratios.** Report 224 named this; report 229 added
+      six more untyped ratio constants.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

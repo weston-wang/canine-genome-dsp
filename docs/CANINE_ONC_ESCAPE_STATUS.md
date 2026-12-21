@@ -7727,3 +7727,47 @@ not a demonstration of service. `binding_stratum_served` stays unmet, L6 stays P
 programme stays NOT DURABLE. The study the route needs is the one PMID 27511313 asks for in its own
 last line -- a prospective cohort with per-compartment response assessment in treated dogs. Nothing
 computational substitutes for it: the missing thing is an observation, not a magnitude.
+
+## Report 229 — the intracellular step is owned for the wrong cell
+
+Report 227 recorded 0.55 and 0.41 from PMID 38331886 as label-ambiguous, declined to use them,
+and said only the source's figures or an author correction could settle the reading. **That is
+withdrawn.** The same paper settles it in prose one paragraph earlier: "the entry of these two
+drugs into SN parenchymal cells was limited, reflected by K_p,uu,cell,SN < 1". The reading is
+INTRACELLULAR; report 227 had the full text and did not read far enough. The caution was right,
+only the stated resolution condition was wrong, and report 227's field is kept verbatim and
+labelled rather than edited away.
+
+Resolving it runs ADVERSE to the route, twice. First, tubulin is intracellular, so the
+enrichment is the PRODUCT of two barriers in series: 4.4 (active influx at the blood-nerve
+barrier) x 0.55 (a 1.8-fold loss at the parenchymal cell membrane) = **2.42**, not the 4.4
+report 227 reported. At the dorsal root ganglion the product is 6.16 -- a 2.5-fold spread
+between two PNS sub-sites that report 226's partition does not distinguish, because it names
+"peripheral nerve". Second, and decisively, K_p,uu,cell,SN was measured on NERVE PARENCHYMAL
+CELLS, and the source itself attributes the between-tissue spread to neuron number and
+beta-tubulin expression. The target of a lymphoma arm in the endoneurium is an infiltrating
+lymphoma cell, which shares the interstitium with Schwann cells and nothing else. That is
+**cell-type class**, the EIGHTH transfer class (endpoint 193, arm 197, regimen 205, quantity
+207, molecule 208, compartment 209, objection 213, cell type 229) -- report 227's instance was
+molecule-class on a cell that TYPES a route; this is the same failure on the quantity that
+would PRICE one. All eight were found by reading and none has a detector.
+
+A third finding from the same reading, independent of both: the source states that active
+efflux dominated vincristine's transport at the blood-DRG and blood-nerve barriers, with
+K_p,uu,cell,SN = 0.41. **Vincristine is in the CHOP backbone this programme prices.** The two
+microtubule agents behave oppositely at the same barrier despite a shared target. That is a
+named mechanism for why the backbone's own microtubule arm does not serve this stratum, and it
+is a statement about the ARM and not the anatomy -- it neither makes the stratum a sanctuary
+nor resolves report 228's UNDETERMINED. It does say the agent worth pricing here is the
+influx-dominated one, which is not the one in the protocol.
+
+Report 228's limit 5 is answered negatively: reports 122 and 123 are prospective murine
+orthotopic experiments with a planned endpoint, not a death-conditioned case series, so the
+ascertainment weakness does not transfer. Run and found nothing; recorded as a negative result.
+
+NO ROUTE CLOSES AND NONE OPENS. The solute route is still unpriced and the REASON CHANGED:
+report 227 said the missing quantity was a canine lymphoma kill rate for a taxane arm; it is
+instead the intracellular factor, owned for the wrong cell type and owned in no species for the
+right one. What would own it is an unbound intracellular-to-interstitial ratio for a taxane in
+a canine lymphoma cell -- CLBL-1 or CL-1. binding_stratum_served stays unmet, L6 stays PARTIAL,
+the programme stays NOT DURABLE.

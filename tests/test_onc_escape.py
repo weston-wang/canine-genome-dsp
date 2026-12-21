@@ -31203,11 +31203,16 @@ def test_report_227_the_barrier_is_quantified_as_a_ratio_needing_no_free_fractio
     assert "cancels" in escape.THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION
     assert "report 197" in escape.THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION
 
-    # two label-ambiguous numbers are recorded and used nowhere
+    # two label-ambiguous numbers are recorded; report 229 resolved the reading and uses
+    # them, so this pin follows the supersession rather than asserting the stale text
     amb = escape.the_label_ambiguity_this_report_declines_to_resolve()
     assert amb["the_numbers"] == (0.55, 0.41)
-    assert "neither number is used" in amb["what_was_done"]
+    assert "at report 227" in amb["what_was_done"]
+    assert "SUPERSEDED AT REPORT 229" in amb["what_was_done"]
     assert "invariant 1" in amb["why_that_matters"]
+    # the wrong field is kept verbatim and labelled, not edited away
+    assert amb["what_would_resolve_it"].startswith("AS WRITTEN AT REPORT 227")
+    assert "WITHDRAWN AT REPORT 229" in amb["what_actually_resolved_it"]
 
 
 def test_report_227_canine_taxane_administrability_is_owned_and_activity_is_not() -> None:
@@ -31480,3 +31485,140 @@ def test_report_228_the_sanctuary_character_is_undetermined_and_the_verdict_hold
     assert any("does not close L6" in x for x in limits)
     assert any("is NOT a sanctuary" in x for x in limits)
     assert any("122 and 123" in x for x in limits), "the sibling evidence is flagged for checking"
+
+
+def test_report_229_the_ambiguity_is_resolved_from_the_same_paper() -> None:
+    """Report 227's resolution condition was wrong; one more paragraph settled it."""
+    a = escape.the_ambiguity_report_227_declined_to_resolve()
+    assert a["the_numbers"] == (0.55, 0.41)
+    assert a["the_reading"] == "intracellular"
+    assert a["no_figure_was_transcribed"] is True
+    assert a["report_227s_resolution_condition_was_wrong"] is True
+    assert "K_p,uu,cell,SN < 1" in a["what_settles_it"]
+    assert "one paragraph earlier" in a["what_it_actually_took"]
+    assert "already in hand" in a["what_it_actually_took"]
+    assert "cost nothing" in a["the_caution_itself_was_right"]
+    assert "WITHDRAWN" in escape.THE_AMBIGUITY_WAS_RESOLVED_ONE_PARAGRAPH_AWAY
+    assert "did not read far enough" in escape.THE_AMBIGUITY_WAS_RESOLVED_ONE_PARAGRAPH_AWAY
+
+
+def test_report_229_the_composite_is_the_product_and_the_correction_is_adverse() -> None:
+    """Two barriers in series; the product, not the first factor, acts on tubulin."""
+    import math
+
+    c = escape.the_composite_enrichment_at_the_nerve()
+    assert c["interstitial_step"] == escape.RAT_PACLITAXEL_KPUU_PERIPHERAL_NERVE
+    assert c["intracellular_step_sciatic_nerve"] == escape.PACLITAXEL_KPUU_CELL_SN
+    assert math.isclose(c["composite_sciatic_nerve"], 4.4 * 0.55)
+    assert math.isclose(c["composite_dorsal_root_ganglion"], 4.4 * 1.4)
+    # the correction runs against the route and the module says so
+    assert c["composite_sciatic_nerve"] < escape.RAT_PACLITAXEL_KPUU_PERIPHERAL_NERVE
+    assert c["the_direction_of_the_correction"] == "adverse to the route, by a factor of 1.8"
+    assert c["still_above_unity"] is True
+    assert "not a kill rate" in c["what_above_unity_buys"]
+    # the DRG and the sciatic nerve are not interchangeable
+    assert c["composite_dorsal_root_ganglion"] > 2.0 * c["composite_sciatic_nerve"]
+    assert "2.5-fold spread" in c["the_two_pns_sites_are_not_interchangeable"]
+    # the brain comparison is the opposite direction and is recorded
+    assert escape.PACLITAXEL_KPUU_CELL_BRAIN > escape.PACLITAXEL_KPUU_CELL_DRG
+    assert escape.PACLITAXEL_KPUU_CELL_DRG > escape.PACLITAXEL_KPUU_CELL_SN
+    assert escape.VINCRISTINE_KPUU_CELL_BRAIN > escape.VINCRISTINE_KPUU_CELL_DRG
+    assert escape.VINCRISTINE_KPUU_CELL_DRG > escape.VINCRISTINE_KPUU_CELL_SN
+
+
+def test_report_229_the_second_factor_is_owned_for_the_wrong_cell_type() -> None:
+    """The blocking finding, and the eighth transfer class."""
+    w = escape.the_intracellular_step_is_owned_for_the_wrong_cell()
+    assert "Schwann" in w["what_was_measured_on"]
+    assert "lymphoma cell" in w["what_the_arm_must_act_on"]
+    assert "beta-tubulin" in w["the_sources_own_explanation_of_the_spread"]
+    assert w["the_transfer_class"] == "cell-type class"
+    assert w["is_this_the_eighth"] is True
+    assert w["owned_in_no_species"] is True
+    assert "CLBL-1" in w["what_would_own_it"]
+
+    f = escape.the_eighth_transfer_class()
+    assert f["n_classes"] == 8
+    assert len(escape.TRANSFER_CLASS_FAMILY) == 8
+    assert f["the_new_one"] == "cell-type-class (report 229, here)"
+    assert f["none_of_the_eight_has_a_detector"] is True
+    # every earlier class names its report, and the numbers are the documented ones
+    for n in (193, 197, 205, 207, 208, 209, 213):
+        assert any(f"report {n}" in x for x in escape.TRANSFER_CLASS_FAMILY), n
+    assert "orthogonal axes" in f["what_distinguishes_it_from_molecule_class"]
+    assert "SUBSTANCE" in f["what_distinguishes_it_from_molecule_class"]
+
+
+def test_report_229_the_backbone_vinca_is_effluxed_at_the_blood_nerve_barrier() -> None:
+    """A fact about the arm, not the anatomy. It must not be read as a sanctuary."""
+    v = escape.the_backbone_vinca_is_the_wrong_microtubule_agent()
+    assert "CHOP" in v["the_agent"]
+    assert "active efflux dominated" in v["at_the_barrier"]
+    assert v["into_the_cell"] == escape.VINCRISTINE_KPUU_CELL_SN
+    assert v["into_the_cell"] < 1.0
+    assert "behave oppositely" in v["the_contrast"]
+    assert "not the anatomy" in escape.THE_BACKBONE_VINCA_IS_EFFLUX_DOMINATED_AT_THE_NERVE
+    assert "neither makes the stratum a sanctuary" in (
+        escape.THE_BACKBONE_VINCA_IS_EFFLUX_DOMINATED_AT_THE_NERVE
+    )
+    assert "UNDETERMINED" in v["what_this_does_not_establish"]
+    # the barrier statement survives the cell-type caveat; the cell statement does not
+    assert "independent of cell type" in v["the_cell_type_caveat_applies_here_too"]
+    assert "Schwann cells and not into lymphoma cells" in (
+        v["the_cell_type_caveat_applies_here_too"]
+    )
+
+
+def test_report_229_report_228_limit_5_is_answered_and_found_nothing() -> None:
+    """A negative check, recorded as one."""
+    q = escape.what_report_228s_limit_5_asked()
+    assert q["the_answer"] == "no"
+    assert "122 and 123" in q["the_question"]
+    assert "prospective" in q["why"] and "planned endpoint" in q["why"]
+    assert "report 034" in q["why"]
+    assert q["the_check_was_run_and_found_nothing"] is True
+    assert q["recorded_as_a_negative_result"] is True
+    assert "mouse to dog" in q["what_weakness_those_reports_do_carry"]
+    assert "1.5-10.3" in q["what_weakness_those_reports_do_carry"]
+    # and it really is the stratum those reports ground
+    from canine_onc.escape.l6_site_resolution import L6_SUBCOMPARTMENTS
+
+    para = [sc for sc in L6_SUBCOMPARTMENTS if sc.access_limit == "depth"]
+    assert len(para) == 1
+    assert "reports 122 and 123" in para[0].clearance_evidence
+    assert para[0].cleared_systemically is False
+
+
+def test_report_229_nothing_closes_and_the_reason_the_route_is_unpriced_changed() -> None:
+    """The route is still unpriced -- now for a named reason, not for want of a rate."""
+    d = escape.decide_intracellular_step()
+    assert d["solute_route_priced"] is False
+    assert "not for want of a kill rate" in d["why_not_priced"]
+    assert "wrong cell type" in d["why_not_priced"]
+    assert d["the_correction_is_adverse"] is True
+    assert d["report_227s_resolution_condition_withdrawn"] is True
+    assert d["report_228_limit_5_answered"] is True
+    assert "does not transfer" in d["report_228_limit_5_verdict"]
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["conjunction_holds"] is False
+    assert "2.42" in d["status"] and "NOT 4.4" in d["status"]
+
+    claim = escape.the_intracellular_step_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert "38331886" in claim.provenance.source
+    assert "REFUSED" in claim.provenance.transfer_direction
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1.0
+    assert claim.provenance.transferred_value == escape.PACLITAXEL_KPUU_CELL_SN
+    assert "self-correction" in claim.tags
+
+    limits = escape.what_the_resolved_ambiguity_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in x for x in limits)
+    assert any("would FAIL in the endoneurium" in x for x in limits)
+    assert any("eight named classes and zero enforcement" in x for x in limits)
+    assert any("DRG rather than the sciatic nerve" in x for x in limits)

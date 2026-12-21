@@ -285,15 +285,33 @@ def the_label_ambiguity_this_report_declines_to_resolve() -> dict[str, object]:
             "ratio. The source's figures would settle it and this package does not transcribe "
             "numbers off figures"
         ),
-        "what_was_done": "neither number is used anywhere in this package",
+        "what_was_done": (
+            "neither number was used anywhere in this package at report 227. SUPERSEDED AT "
+            "REPORT 229: both are now used, as the INTRACELLULAR ratios, by "
+            "l6_the_intracellular_step_is_owned_for_the_wrong_cell"
+        ),
         "why_that_matters": (
             "if 0.55 and 0.41 were the TISSUE ratios they would contradict the explicitly stated "
             "4.4, and picking whichever reading suited the argument is exactly the failure mode "
             "AGENTS.md invariant 1 forbids. The argument here rests only on the figure the source "
             "states in prose"
         ),
+        # Report 227 wrote this field, and it was WRONG. Report 229 resolved the reading
+        # from the same paper's results section -- "the entry of these two drugs into SN
+        # parenchymal cells was limited, reflected by K_p,uu,cell,SN < 1" -- one paragraph
+        # before the sentence quoted above, in prose, with no figure transcribed. The
+        # original text is kept so the error stays legible rather than being edited away;
+        # the correction is stated beside it.
         "what_would_resolve_it": (
-            "the source's Fig. 3A/3B values, or a correction from its authors"
+            "AS WRITTEN AT REPORT 227: the source's Fig. 3A/3B values, or a correction from "
+            "its authors"
+        ),
+        "what_actually_resolved_it": (
+            "WITHDRAWN AT REPORT 229. The source resolves it itself, in prose, one paragraph "
+            "earlier: 'the entry of these two drugs into SN parenchymal cells was limited, "
+            "reflected by K_p,uu,cell,SN < 1'. The reading is INTRACELLULAR. Report 227 had "
+            "the full text in hand and did not read far enough. See "
+            "l6_the_intracellular_step_is_owned_for_the_wrong_cell"
         ),
     }
 

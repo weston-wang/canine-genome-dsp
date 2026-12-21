@@ -6822,3 +6822,44 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - Five papers that a hundred reports cited by abstract fragment turned out, on being read in full,
   to say materially less than the citations implied. The systematic citation audit across the 360+
   distinct PMIDs in `canine_onc` has now been offered four times and is still not done.
+- Report 227's claim about what would resolve its own label ambiguity was WRONG and is
+  withdrawn at report 229. It said only PMID 38331886's figures or an author correction could
+  settle whether 0.55 and 0.41 were tissue or intracellular ratios; the paper settles it in
+  prose one paragraph earlier ("the entry of these two drugs into SN parenchymal cells was
+  limited, reflected by K_p,uu,cell,SN < 1"). Report 227 had the full text in hand and did not
+  read far enough. The caution itself was right -- using an ambiguous number is the failure
+  mode invariant 1 forbids -- and report 227's field is kept verbatim and labelled rather than
+  edited away.
+- Resolving it runs ADVERSE to the route. Tubulin is intracellular, so the enrichment a taxane
+  gets at the sciatic nerve is the product of two steps in series: 4.4 (influx at the
+  blood-nerve barrier) x 0.55 (a 1.8-fold LOSS at the parenchymal cell membrane) = **2.42**,
+  not 4.4. Report 227 priced the interstitial step alone. At the dorsal root ganglion the
+  product is 6.16, a 2.5-fold spread between two PNS sub-sites that report 226's partition
+  does not distinguish -- it names "peripheral nerve".
+- The second factor is owned for the WRONG CELL TYPE. K_p,uu,cell,SN was measured on nerve
+  parenchymal cells, and PMID 38331886 attributes the between-tissue spread to neuron number
+  and beta-tubulin expression -- i.e. to properties of the resident neural cells. The target
+  of a lymphoma arm in the endoneurium is an infiltrating lymphoma cell. This is **cell-type
+  class**, the EIGHTH member of the transfer-class family (endpoint 193, arm 197, regimen 205,
+  quantity 207, molecule 208, compartment 209, objection 213, cell type 229). All eight were
+  found by reading; none has a detector.
+- So the solute route is still unpriced, and the REASON HAS CHANGED. Report 227 said the one
+  quantity needed was a canine lymphoma kill rate for a taxane arm. It is not: the
+  intracellular factor is owned for the wrong cell type and, for the right one, is owned in no
+  species. What would own it is an unbound intracellular-to-interstitial ratio for a taxane in
+  a canine lymphoma cell, measurable in CLBL-1 or CL-1.
+- Independently: the vinca in the CHOP backbone this programme prices is EFFLUX-DOMINATED at
+  the blood-nerve barrier (PMID 38331886) with K_p,uu,cell,SN = 0.41. That is a named mechanism
+  for why the backbone's own microtubule arm does not serve this stratum. It is a fact about
+  the ARM and not the anatomy: it neither makes the stratum a sanctuary nor resolves report
+  228's UNDETERMINED. The barrier-level statement survives the cell-type caveat; the 0.41 does
+  not, because it prices entry into Schwann cells.
+- Report 228's limit 5 is answered NEGATIVELY: reports 122 and 123 do not carry the
+  necropsy-ascertainment weakness. They are prospective murine orthotopic experiments in which
+  every arm reached morbidity -- a finite median under a planned endpoint, which report 034's
+  rule refuses on its own terms -- not a death-conditioned case series. They do carry a
+  declared mouse-to-dog transfer and a recorded 1.5-10.3x rate gap; neither is an ascertainment
+  problem.
+- The six ratio constants report 229 adds are all UNTYPED by the kind inference, because a
+  dimensionless ratio matches no pattern. That is report 224's named and unbuilt
+  dimensionless-kind table extension, now with six more instances.
