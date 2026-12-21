@@ -7207,3 +7207,25 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - Report 241 says nothing about report 231's **seven ungated lymphoma routes**, whose closures have
   never been examined at conjunct resolution and might not survive a gate. That is the direction that
   would cost the programme rather than help it, and it remains unexamined.
+- **A bibliographic record is not a paper.** Report 242's citation audit checks that every cited
+  PMID resolves and that the author, journal and year beside it match. Report 240's defect
+  satisfied every one of those checks and was still wrong about what the paper said. The audit
+  narrows where that class can hide — from anywhere in 855 citation sites to a site whose
+  bibliographic surface is correct — and it cannot find it.
+- The PubMed record fixture is a snapshot taken at report 242. A record corrected or retracted
+  afterwards would not be noticed, and refreshing it is a network act and therefore not a CI act.
+- Report 242's anchored-form parser only reads a parenthetical immediately after a PMID. The
+  package also attributes sources in prose several sentences away; those sites are counted as
+  citations but their author, journal and year are not checked.
+- **PMID 36899719 is a neuropathology archive and reports no treatment for any case.** Report
+  242's grade distribution for the binding stratum therefore supplies no clearance evidence
+  whatsoever, and none of its thirteen canine cases can be scored as a compartment-specific
+  therapeutic failure. It characterises the stratum; it does not serve it.
+- Thirteen cases is a small denominator, and WHO grade is a morphological grading rather than a
+  rate. Treating grade as a proliferative proxy is stipulated, and the mapping to a net growth
+  rate is swept over two decades precisely because no canine measurement of it exists in this
+  compartment.
+- Every proportion in report 242's stratum distribution is conditioned on a necropsy archive's
+  selection for dogs that died with neurological disease. Its 8/13 primary fraction is **not**
+  comparable with report 228's 0.04, which is primary neural involvement among canine lymphoma
+  at large.

@@ -33964,3 +33964,232 @@ def test_241_the_limits_decline_to_condemn_the_gate():
     # and the direction that would cost the programme is named rather than avoided
     assert "cost the programme rather than" in blob
     assert "closes nothing" in blob
+
+
+# ---------------------------------------------------------------------------
+# Report 242: the citations say what the records say, and the binding stratum
+# is not indolent
+# ---------------------------------------------------------------------------
+
+
+def test_242_every_cited_pmid_resolves_to_a_committed_record():
+    """The main result is negative: no cited accession number points at nothing."""
+    census = escape.citation_fidelity_census()
+    assert census["distinct_pmids_cited"] == 392
+    assert census["records_committed"] == 392
+    assert census["every_cited_pmid_resolves"] is True
+    assert census["pmids_without_a_record"] == ()
+    # A PMID cited without a record is the finding this detector exists to make loud.
+    assert census["findings_by_kind"]["MISSING_FROM_FIXTURE"] == 0
+
+
+def test_242_the_anchored_form_agrees_with_the_records_on_year_and_journal():
+    census = escape.citation_fidelity_census()
+    assert census["anchored_sites"] >= 259
+    assert census["findings_by_kind"]["YEAR_DISAGREEMENT"] == 0
+    assert census["findings_by_kind"]["JOURNAL_DISAGREEMENT"] == 0
+    assert census["citation_sites"] > census["anchored_sites"]
+
+
+def test_242_the_misattribution_was_found_and_is_already_corrected():
+    """Report 242 corrected it in this tree, so the live defect count must be zero."""
+    found = escape.the_misattribution_that_was_corrected()
+    assert found["pmid"] == "36600663"
+    assert found["written_before"] == "Rodriguez et al."
+    assert found["the_record"]["first_author"] == "Cloquell"
+    assert found["the_record"]["year"] == 2022
+    assert found["n_author_defects_now"] == 0
+    assert found["the_correction_is_in_this_tree"] is True
+    assert found["live_author_defects"] == ()
+    assert escape.citation_fidelity_census()["defects"] == 0
+
+
+def test_242_the_corrected_name_is_in_the_module_that_carried_it():
+    import inspect
+
+    from canine_onc.escape import l6_viroimmunotherapy_arm
+
+    source = inspect.getsource(l6_viroimmunotherapy_arm)
+    # No citation attributes the PMID to the wrong author any more. The old name survives
+    # only inside the correction note, which is what makes the correction legible.
+    assert "PMID 36600663 (Rodriguez" not in source
+    assert source.count("Cloquell et al.") >= 2
+    assert "CORRECTED AT REPORT 242" in source
+    assert source.count("Rodriguez et al.") == 1
+
+
+def test_242_an_orthographic_variant_is_not_counted_as_a_defect():
+    """Stripping combining marks is not enough: o-with-stroke has no decomposition."""
+    variants = {written: recorded for recorded, written, _ in escape.orthographic_variants()}
+    assert variants["Hoy"] == "H\u00f8y"
+    assert variants["Muller"] == "M\u00fcller"
+    assert variants["Siso"] == "Sis\u00f3"
+    assert variants["Vazquez"] == "V\u00e1zquez"
+    # LaRue differs by capitalisation, not by a diacritic, which is why the verdict
+    # is named ORTHOGRAPHIC_VARIANT rather than DIACRITIC_FOLDING.
+    assert variants["LaRue"] == "Larue"
+    verdicts = {f.verdict for f in escape.citation_fidelity_scan()}
+    assert "DIACRITIC_FOLDING" not in verdicts
+
+
+def test_242_the_citation_finding_refuses_an_unjustified_defect():
+    import pytest as _pytest
+
+    site = escape.PmidCitationSite(module="x.py", line=1, pmid="12345")
+    with _pytest.raises(ValueError, match="DEFECT must name"):
+        escape.CitationFinding(
+            kind="AUTHOR_DISAGREEMENT", site=site, recorded="  ", written="Who",
+            verdict="DEFECT",
+        )
+    with _pytest.raises(ValueError, match="kind must be one of"):
+        escape.CitationFinding(
+            kind="SOMETHING_ELSE", site=site, recorded="a", written="b", verdict="BENIGN",
+        )
+    with _pytest.raises(ValueError, match="1-based"):
+        escape.PmidCitationSite(module="x.py", line=0, pmid="12345")
+    with _pytest.raises(ValueError, match="digits"):
+        escape.PmidCitationSite(module="x.py", line=1, pmid="not-a-pmid")
+
+
+def test_242_the_citation_audit_does_not_claim_to_read_papers():
+    claim = escape.citation_fidelity_audit_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 3
+    limits = escape.what_the_citation_audit_does_not_establish()
+    assert len(limits) == 6
+    # The leading limit must be the one that matters: report 240's defect passed every check.
+    assert "report 240" in limits[0].lower() or "report 240's" in limits[0]
+    decision = escape.decide_citation_fidelity()
+    assert decision["closes_l6"] is False
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["program_partial"] == ("L6",)
+
+
+def test_242_the_binding_stratum_grade_distribution_is_transcribed_from_table_2():
+    assert len(escape.CANINE_NL_CASES) == 13
+    assert escape.CANINE_NL_COUNT == 13
+    assert escape.CANINE_NSL_DENOMINATOR == 45
+    assert escape.grade_distribution() == {"low": 6, "medium": 1, "high": 6}
+    assert escape.nuclear_size_distribution() == {"small": 2, "intermed.": 2, "large": 9}
+
+
+def test_242_the_transcription_reconciles_five_ways_against_the_papers_own_prose():
+    """The two distributions the report adds are table-only; the five that are not must agree."""
+    recon = escape.the_five_way_reconciliation()
+    assert recon["all_agree"] is True
+    assert recon["disagreements"] == ()
+    assert recon["recomputed"]["primary_type"] == 8
+    assert recon["recomputed"]["b_cell"] == 7
+    assert recon["recomputed"]["t_cell"] == 6
+    assert recon["recomputed"]["sciatic_plexus_and_branches"] == 7
+    assert recon["recomputed"]["spinal_roots_nerves_ganglia"] == 4
+    assert recon["recomputed"]["trigeminal"] == 2
+    assert recon["what_the_prose_does_not_state"] == ("grade", "nuclear size")
+
+
+def test_242_the_grade_mix_cannot_lower_the_bar_at_any_swept_ratio():
+    result = escape.the_mix_cannot_lower_the_bar(n=5000, seed=7)
+    assert result["n_samples"] == 5000
+    assert result["worst_case_fraction_of_the_bar"] == 1.0
+    assert result["worst_case_is_invariant"] is True
+    assert result["the_mix_is_irrelevant_to_the_requirement"] is True
+    # The weighted average moves but can never fall below the high-grade share.
+    floor = result["mix_weighted_floor"]
+    assert abs(floor - 6.0 / 13.0) < 1e-12
+    assert result["mix_weighted_fraction_of_the_bar"]["min"] >= floor
+    assert result["mix_weighted_fraction_of_the_bar"]["max"] <= 1.0
+
+
+def test_242_the_stratum_is_not_indolent_and_that_cuts_against_closure():
+    decision = escape.decide_the_grade_distribution()
+    assert decision["high_grade_cases"] == 6
+    assert decision["stratum_is_indolent"] is False
+    assert decision["supplies_clearance_evidence"] is False
+    assert decision["closes_l6"] is False
+    assert decision["route_moved"] is False
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["program_partial"] == ("L6",)
+    assert decision["program_closed"] == 9
+    assert decision["program_open"] == 0
+    assert "against closure" in decision["the_direction_it_cuts"]
+
+
+def test_242_the_archive_carries_no_treatment_so_report_228_still_refuses_these_cases():
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_no_dog_failed_only_in_the_nerve import CaseRecord
+
+    assert "no case in it carries a regimen" in escape.THE_ARCHIVE_CARRIES_NO_TREATMENT.lower()
+    # An untreated case cannot be scored as a compartment-specific therapeutic failure.
+    with _pytest.raises(ValueError):
+        CaseRecord(
+            pmid="36899719",
+            source="Fonti et al., Animals 2023",
+            treated=False,
+            regimen="none reported",
+            systemic_disease_at_death="not reported",
+            compartment_specific_failure=True,
+            why="a neuropathology archive reports no therapy",
+        )
+
+
+def test_242_the_two_primary_fractions_are_not_comparable():
+    """8/13 here and report 228's 0.04 are different numerators over different populations."""
+    verdict = escape.the_two_fractions_are_not_comparable()
+    assert verdict["comparable"] is False
+    assert abs(verdict["this_report"]["value"] - 8.0 / 13.0) < 1e-12
+    assert verdict["report_228"]["value"] == 0.04
+    assert verdict["this_report"]["denominator"] != verdict["report_228"]["denominator"]
+    from canine_onc.escape.l6_no_dog_failed_only_in_the_nerve import (
+        CANINE_NEURAL_INVOLVEMENT_PRIMARY_FRACTION,
+    )
+
+    assert CANINE_NEURAL_INVOLVEMENT_PRIMARY_FRACTION == verdict["report_228"]["value"]
+
+
+def test_242_report_226s_partition_debt_is_reduced_and_not_paid():
+    split = escape.report_226_partition_split()
+    assert split["split"] == {
+        "sciatic plexus and/or branches": 7,
+        "spinal roots, spinal nerves, spinal ganglia": 4,
+        "trigeminal": 2,
+    }
+    assert sum(split["split"].values()) == split["denominator"] == 13
+    assert split["debt_reduced_not_paid"] is True
+    assert "ganglion from root" in split["what_it_does_not_pay"]
+
+
+def test_242_the_grade_distribution_claim_is_measured_canine_and_load_bearing():
+    claim = escape.the_grade_distribution_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert claim.provenance.scope == "stratum"
+    assert abs(claim.provenance.scope_fraction - 13.0 / 45.0) < 1e-12
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert "36899719" in claim.provenance.source
+    limits = escape.what_the_grade_distribution_does_not_establish()
+    assert len(limits) == 6
+    assert "no case" in limits[0].lower()
+
+
+def test_242_the_nl_case_record_validates_its_source_vocabulary():
+    import pytest as _pytest
+
+    good = escape.NLCase(
+        99, "I", "sciatic nerve", "sciatic plexus and/or branches", "large", "high", "B",
+    )
+    assert good.grade == "high"
+    with _pytest.raises(ValueError, match="WHO grade"):
+        escape.NLCase(
+            99, "I", "x", "sciatic plexus and/or branches", "large", "grade 3", "B",
+        )
+    with _pytest.raises(ValueError, match="nuclear size"):
+        escape.NLCase(99, "I", "x", "sciatic plexus and/or branches", "huge", "high", "B")
+    with _pytest.raises(ValueError, match="compartment"):
+        escape.NLCase(99, "I", "x", "optic nerve", "large", "high", "B")
+    with _pytest.raises(ValueError, match="primary"):
+        escape.NLCase(99, "III", "x", "sciatic plexus and/or branches", "large", "high", "B")
+    with _pytest.raises(ValueError, match="anatomical location"):
+        escape.NLCase(99, "I", "   ", "sciatic plexus and/or branches", "large", "high", "B")

@@ -8425,3 +8425,63 @@ census 318 definitions / 301 names / 124 non-scalar / 0 defects. `escape.__all__
 
 **NOTHING WAS REWIRED AND NOTHING CLOSED. L6 STAYS PARTIAL ON `binding_stratum_served` UNDER EITHER
 READING OF IT. THE PROGRAMME STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 242 — the citations hold, and the binding stratum is not indolent
+
+Two modules, inventoried here per AGENTS.md, answering the question report 240 raised: was its
+abstract-only misreading a one-off, or the tip of a reading problem across 392 cited sources?
+
+**`canine_onc.escape.citation_fidelity_audit`** (19 exports, no typed constants). The cheap,
+complete half. **All 392 PMIDs cited in `canine_onc.escape` resolve to real records**; across
+the 261 sites written in the anchored form `PMID N (Author, Journal YEAR)` there are **zero**
+year disagreements and **zero** journal disagreements. That is the main result and it is
+negative: invariant 1's fabrication risk, for this class, is not realised. **One real defect**
+— `l6_viroimmunotherapy_arm` attributed PMID 36600663 to "Rodriguez et al."; the record's first
+author is **Cloquell**. Both sites corrected in the same report, so the live defect count is
+zero. Twelve further author differences are orthographic variants (Vázquez/Vazquez,
+Müller/Muller, Sisó/Siso, Høy/Hoy, LaRue/Larue) and are reported as non-defects. The check runs
+offline against `data/pubmed_record_fixture.json`; a cited PMID absent from the fixture is the
+`MISSING_FROM_FIXTURE` finding, which is the failure mode that will actually fire in future.
+Three faults in the detector's own first version are recorded in its docstring: `ø` has no NFKD
+decomposition so a correctly attributed name was flagged in a load-bearing module; the verdict
+was misnamed `DIACRITIC_FOLDING` when it also catches capitalisation; and its own first
+constant name tripped `kind_agreement_audit` into typing a prose string as a FOLD quantity.
+
+**`canine_onc.escape.l6_the_stratum_has_a_grade_distribution`** (19 exports). The expensive,
+targeted half: one source read in full. PMID 36899719 (Fonti et al., *Animals* 13(5):862, 2023)
+is already L6's **named external taxonomy** and its canine neurolymphomatosis count of 13/45 is
+carried correctly — the citation was sound, and **its Table 2 had never been read**. That table
+grades every one of the 13 canine neurolymphomatosis cases: **6/13 WHO high grade, 1 medium,
+6 low; 9/13 large-nucleated**. None of that is in the results prose. The transcription is
+checked **five ways** against the distributions the prose does state (n = 13, primary 8,
+phenotype 7 B / 6 T, compartment 7/4/2, denominator 45) — all agree, zero disagreements.
+
+**What it retires:** the untested hope that the binding stratum is an indolent compartment and
+therefore cheaper than systemic disease. It is not. And report 120's worst-case rule makes the
+mix irrelevant: with six high-grade cases present, the requirement stands at the **full**
+systemic bar. A 20 000-draw sweep of the unmeasured grade-to-rate ratio over two decades gives a
+mix-weighted fraction of the bar of 0.4670–0.9997 (floor 0.461538 = 6/13) and a worst-case
+fraction of **1.0 in every draw** — structural, not a simulation result.
+
+**Partial payment on report 226:** the measured canine compartment split is 7 sciatic plexus and
+branches / 4 spinal roots, nerves and ganglia / 2 trigeminal. The source bins roots, nerves and
+ganglia together, so it separates plexus from root-and-ganglion but **not ganglion from root** —
+report 240's distinction. Debt reduced, not paid.
+
+**What neither module does.** PMID 36899719 is a neuropathology archive: **no case carries a
+regimen, a dose or an outcome**, so none can be scored as a compartment-specific therapeutic
+failure (report 228's `CaseRecord` refuses that with `treated=False`, correctly, for all
+thirteen) and none supplies clearance evidence. Report 240's single case remains the only one.
+The 8/13 primary fraction here is **not** comparable with report 228's
+`CANINE_NEURAL_INVOLVEMENT_PRIMARY_FRACTION = 0.04`: different numerators over different
+denominators from differently selected populations, and
+`the_two_fractions_are_not_comparable()` records that in the package.
+
+**Detector state: every pin at baseline, none repinned.** `duplicate_ownership` 15,
+`prose_only_values` 11, `unowned_rate_literals` 1, `kind_agreement_scan` 6,
+`constants_with_an_inferable_kind` 301, `the_converse_propagated` 16, shape census
+318 / 301 / 124 / 0 defects, report 238 census 301 / 269 / 113. `escape.__all__` **3707**.
+
+**NOTHING CLOSED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME STAYS NOT
+DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN. THIS IS THE THIRD CONSECUTIVE REPORT IN WHICH NEW READING
+HAS MADE L6 HARDER RATHER THAN EASIER.**

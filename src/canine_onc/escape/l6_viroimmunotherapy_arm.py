@@ -13,7 +13,10 @@ They are the same agent, it is canine, and this platform has carried it since re
 
 ``canine_onc.escape.trafficking_checkpoint`` encodes dCelyvir -- canine mesenchymal stem cells
 infected with the canine oncolytic adenovirus ICOCAV17, dosed weekly by systemic endovenous
-infusion -- from PMID 36600663 (Rodriguez et al., *J Immunother Cancer* 10(12), 2022). It is
+infusion -- from PMID 36600663 (Cloquell et al., *J Immunother Cancer* 10(12), 2022). It is
+(CORRECTED AT REPORT 242: this module attributed that paper to "Rodriguez et al." at two
+sites. The record's first author is Cloquell. The quantities taken from it are unaffected;
+the name was wrong, and a wrong first-author name is how a reader fails to find the paper.)
 simultaneously a trafficking cellular effector and a replicating oncolytic agent, and it is the
 only arm anywhere in this platform with **measured canine intraparenchymal delivery**. It was
 used to grade CNS-tumour L9, and the L6 question -- which is the delivery question, and is
@@ -601,7 +604,7 @@ def viroimmunotherapy_claim() -> Claim:
         provenance=Provenance(
             grade=Grade.MEASURED,
             source=(
-                "PMID 36600663 (Rodriguez et al., J Immunother Cancer 10(12), 2022: ten dogs, "
+                "PMID 36600663 (Cloquell et al., J Immunother Cancer 10(12), 2022: ten dogs, "
                 "spontaneous high-grade rostrotentorial glioma, weekly systemic dCelyvir for 8 "
                 "weeks; ICOCAV17 detected in 3/9 tumour tissues at necropsy; 2 partial "
                 "responses at 76% and 86%; MST 90 days from treatment); PMID 6410857 "

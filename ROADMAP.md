@@ -302,6 +302,23 @@ its criteria are met — not because code was written. Status is mirrored in
       direction that would COST the programme standing rather than gain it, which is exactly why it
       should be done rather than left.
 
+- [ ] **Refresh the PubMed record fixture when citations are added, and extend the audit to
+      prose attributions.** Report 242's detector covers 261 anchored citation sites of 855.
+      The remaining sites attribute a source in prose several sentences from the PMID, where
+      author, journal and year are currently unchecked. The fixture also needs refreshing
+      whenever a new PMID is cited, which `MISSING_FROM_FIXTURE` will announce.
+- [ ] **Measure the endoneurial fibre areal fraction in PMID 36899719's archive, not only
+      PMID 27511313's.** Report 238 named the experiment and pointed at Sisó's 37 dogs; report
+      242 found a second, larger canine series with 13 neurolymphomatosis cases, 7 of them
+      sciatic, and a published micrograph of exactly the morphology (Figure 6C, H&E, bar =
+      100 µm). Two independent archives make the measurement more answerable and give it a
+      replication.
+- [ ] **Separate ganglion from root in the peripheral-nerve partition.** Report 242 pays part of
+      report 226's debt with a measured 7/4/2 canine split, but the source bins roots, spinal
+      nerves and ganglia together. Report 240 showed the dorsal root ganglion is the structure
+      that matters — no blood-nerve barrier, severely infiltrated anyway — so a partition that
+      cannot see it cannot carry report 240's finding.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.
