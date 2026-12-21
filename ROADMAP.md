@@ -165,6 +165,15 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **A detector for a conservative helper used outside its regime.** `required_penetration`
       is conservative for φ < 1 and anti-conservative for φ > 1, and nothing marks the domain.
 
+- [ ] **Adjudicate the seven ungated routes** against the candidate conjuncts report 231
+      proposes (L3 flux-vs-prevalence, L4 depth, L5 scope, L7 worst clone, L8 scope, L9 arm
+      identity, L10 `s`). The gate is monotone downward, so this can only lower statuses — which
+      is the point: it tests "nine closed" at the resolution that produced L6's PARTIAL.
+- [ ] **Audit gate parity across the other 21 disease universes.** They share this decision
+      structure and have never been checked.
+- [ ] **Decide whether L6's third conjunct is itself miscalibrated.** Report 231 explicitly does
+      not justify L6's gate, only observes that its siblings lack one.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

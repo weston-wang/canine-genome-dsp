@@ -31759,3 +31759,167 @@ def test_report_230_the_architecture_refused_the_attempt_and_the_refusal_is_corr
     assert any("non-monotone" in x for x in limits)
     assert any("not a probability of durability" in x for x in limits)
     assert any("invariant 7 forbids" in x for x in limits)
+
+
+def test_report_231_the_gate_has_been_applied_to_one_of_eight_magnitude_routes() -> None:
+    """The structural asymmetry, parsed from the source rather than asserted."""
+    a = escape.gate_parity_audit()
+    assert a["n_routes"] == 10
+    assert a["closed_by_irrelevance"] == ("L1", "L2")
+    assert a["routes_resting_on_a_magnitude_argument"] == (
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+    )
+    assert a["n_inviting_a_gate"] == 8
+    assert a["routes_passing_the_gate"] == ("L6",)
+    assert a["n_gated"] == 1
+    assert a["the_gate_has_been_applied_to_one_route"] is True
+    assert a["routes_inviting_a_gate_and_not_gated"] == (
+        "L3",
+        "L4",
+        "L5",
+        "L7",
+        "L8",
+        "L9",
+        "L10",
+    )
+    assert a["n_ungated"] == 7
+    # the one gated route is exactly the one that is not CLOSED
+    assert a["the_gated_route_is_the_only_non_closed_one"] is True
+    # and the profiles agree with decide_all_routes
+    statuses = {d.route: d.status for d in escape.decide_all_routes()}
+    for p in a["profiles"]:
+        assert p.status == statuses[p.route]
+        assert p.gated == (p.route == "L6")
+        if p.route == "L6":
+            assert p.n_conjunct_literals == 3
+
+
+def test_report_231_a_vacuous_gate_is_refused() -> None:
+    """A route cannot pass a conjunct gate while declaring no conjunct."""
+    from canine_onc.escape.gate_parity_audit import GateProfile
+
+    with pytest.raises(ValueError, match="would be vacuous"):
+        GateProfile(
+            route="LX",
+            status="CLOSED",
+            builds_conjuncts=False,
+            n_conjunct_literals=0,
+            passes_through_the_gate=True,
+            decided_by_sweep=True,
+            closed_by_irrelevance=False,
+        )
+    with pytest.raises(ValueError, match="must name its route"):
+        GateProfile(
+            route="",
+            status="CLOSED",
+            builds_conjuncts=False,
+            n_conjunct_literals=0,
+            passes_through_the_gate=False,
+            decided_by_sweep=True,
+            closed_by_irrelevance=False,
+        )
+    # an irrelevance closure does not invite a gate; a magnitude closure does
+    irrelevant = GateProfile(
+        route="L1",
+        status="CLOSED",
+        builds_conjuncts=False,
+        n_conjunct_literals=0,
+        passes_through_the_gate=False,
+        decided_by_sweep=False,
+        closed_by_irrelevance=True,
+    )
+    assert irrelevant.invites_a_gate is False
+
+
+def test_report_231_the_gate_is_monotone_downward_by_exercise() -> None:
+    """Verified by running the gate, not by quoting its docstring."""
+    m = escape.the_gate_is_monotone_downward()
+    assert m["closed_sweep_all_conjuncts_met"] == "CLOSED"
+    assert m["closed_sweep_one_conjunct_unmet"] == "PARTIAL"
+    assert m["open_sweep_all_conjuncts_met"] == "OPEN"
+    assert m["a_met_conjunct_never_promotes"] is True
+    assert m["an_unmet_conjunct_demotes"] is True
+    assert m["monotone_downward"] is True
+    assert m["verified_by_exercising_the_gate"] is True
+    assert m["the_synthetic_objects_are_named_synthetic"] is True
+    assert "cannot make it more" in m["why_it_matters_here"]
+
+
+def test_report_231_not_durable_is_robust_and_nine_closed_is_not() -> None:
+    """Which of the two headline claims survives the audit."""
+    i = escape.what_the_parity_audit_implies_for_the_verdict()
+    assert i["program_verdict"] == "NOT DURABLE"
+    assert i["conjunction_holds"] is False
+    assert i["not_durable_is_robust_under_this_audit"] is True
+    assert i["nine_closed_is_not_robust_under_this_audit"] is True
+    assert "raise the seven" in i["the_direction_of_the_correct_remedy"]
+    assert "never lower L6" in i["the_direction_of_the_correct_remedy"]
+    assert "promoting an open route" in i["lowering_l6_would_be"]
+    assert "invariant 7" in i["lowering_l6_would_be"]
+    assert "never to lower L6 to theirs" in escape.NOT_DURABLE_IS_ROBUST_AND_NINE_CLOSED_IS_NOT
+
+    # the claim is bounded in both directions, not overstated
+    v = escape.the_verdict_asymmetry_is_an_audit_artefact()
+    assert "UNTESTED at the resolution" in v["so_the_claim_is"]
+    assert "not that it is" in v["so_the_claim_is"]
+    assert "Nothing here shows that" in v["what_would_make_it_pure_artefact"]
+    assert "has not been run" in v["what_would_make_it_no_artefact_at_all"]
+    assert "standard five of the nine closed" in v["the_package_said_this_about_itself_first"]
+
+
+def test_report_231_no_conjunct_is_declared_and_nothing_moves() -> None:
+    """Seven proposals, zero declarations, zero movement."""
+    props = escape.candidate_conjuncts_for_the_ungated_routes()
+    assert len(props) == 7
+    ungated = escape.gate_parity_audit()["routes_inviting_a_gate_and_not_gated"]
+    assert tuple(p["route"] for p in props) == ungated
+    for p in props:
+        assert p["declared"] is False, p["route"]
+        assert p["what_would_adjudicate_it"]
+        assert p["why_it_is_a_candidate"]
+
+    d = escape.decide_gate_parity()
+    assert d["conjuncts_declared_by_this_report"] == 0
+    assert d["proposals_made"] == 7
+    assert d["l6_bar_lowered"] is False
+    assert d["route_moved"] is False
+    assert d["the_gate_is_monotone_downward"] is True
+    assert d["not_durable_is_robust"] is True
+    assert d["nine_closed_is_not_robust"] is True
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert len(d["program_closed"]) == 9
+    assert d["conjunction_holds"] is False
+    assert "RAISE THE SIBLINGS, NEVER TO LOWER" in d["status"]
+
+    # deliberately NOT a Claim: the evidence vocabulary is for biological evidence, and
+    # Provenance refused scope="program". The vocabulary was not widened to accommodate it.
+    rec = escape.the_gate_parity_claim()
+    assert rec["is_a_claim_object"] is False
+    assert rec["the_vocabulary_was_not_widened"] is True
+    assert rec["biological_assertions_made"] == 0
+    assert rec["routes_moved"] == 0
+    assert "category error" in rec["why_not"]
+    assert "does-not-close-any-route" in rec["tags"]
+    assert "meta" in rec["tags"]
+    # and Provenance really does still refuse it
+    from canine_onc.escape.evidence import Provenance
+
+    with pytest.raises(ValueError, match="scope must be"):
+        Provenance(grade=Grade.DERIVED, source="s", note="n", scope="program")
+
+    limits = escape.what_the_parity_audit_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in x for x in limits)
+    assert any("WOULD fail a conjunct" in x for x in limits)
+    assert any("does not justify L6's gate either" in x for x in limits)
+    assert any("other 21 diseases" in x for x in limits)

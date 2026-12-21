@@ -6906,3 +6906,38 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   constraint on that sweep; the systemic floor is.** That 90.16% is a sensitivity, NOT a
   probability of durability: invariant 7 forbids reporting durability as odds, and the route's
   verdict remains the boolean conjunction.
+- **The conjunct gate has been applied to one route out of eight that invite it, and it is the
+  one route that is not CLOSED.** An AST audit of lymphoma_closure_program's own _decide_*
+  functions (report 231) finds: L1 and L2 are closed by IRRELEVANCE with no magnitude, so a
+  magnitude gate is arguably inapplicable; L3, L4, L5, L7, L8, L9 and L10 are closed by a SWEEP --
+  the same kind of magnitude argument as L6 -- and carry ZERO ClosureConjunct objects between
+  them; L6 alone is passed through _status_from_conjunction, against three conjuncts of which one
+  is unmet, and that gate is what produces PARTIAL.
+- So the headline "nine closed, one partial" reports differential AUDIT RESOLUTION at least as
+  much as differential evidence. The claim is bounded in both directions: the split is UNTESTED
+  at the resolution that produced it, not shown to be wrong. An untested closure is an unaudited
+  one, not a false one, and nothing shows that any ungated route would fail a conjunct -- or
+  would pass.
+- _status_from_conjunction is MONOTONE DOWNWARD, verified by exercising it rather than by quoting
+  its docstring (CLOSED + one unmet -> PARTIAL; OPEN + all met -> OPEN). Two consequences, both
+  adverse to this programme: gating the other seven can only LOWER their statuses, so the audit
+  report 231 calls for can make the programme less durable and cannot make it more; and the
+  verdict is already NOT DURABLE on a conjunction containing one PARTIAL, which no adjudication of
+  other routes can lift. **NOT DURABLE is robust under this audit; nine closed is not.**
+- The remedy direction is therefore to RAISE the seven ungated routes to L6's standard, never to
+  lower L6 to theirs. Lowering L6's gate to match seven ungated routes would be promoting an open
+  route, which invariant 7 forbids and which report 225's clearance wiring exists to prevent.
+  Report 231 declares NO conjunct for any route: declaring a requirement without evidence would
+  invent a gap, and under a monotone-downward gate an invented conjunct silently costs a route
+  standing it may deserve. Seven candidates are proposed, each with its adjudicating evidence and
+  each marked declared=False.
+- Report 231 does NOT justify L6's gate either. The gate may be right and the siblings
+  under-audited, or L6's third conjunct may itself be miscalibrated; the audit cannot distinguish
+  those and does not try.
+- The evidence vocabulary has no scope for a claim about the package's own structure.
+  Provenance.scope admits population, stratum or individual and refused scope="program". That
+  refusal is correct and the vocabulary was NOT widened: Claim and Provenance grade biological
+  evidence, and giving a software-structure finding an evidence grade would be the same category
+  error these reports keep finding in cited numbers. The finding is returned as a plain record.
+- The other 21 disease universes share this decision structure and have never been audited for
+  gate parity at all.

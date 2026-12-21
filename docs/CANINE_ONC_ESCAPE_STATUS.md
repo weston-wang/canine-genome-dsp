@@ -7810,3 +7810,41 @@ nothing in the package compares. Over the backbone sweep the nerve clears the gu
 of samples and fails only where the systemic programme fails everywhere, so the nerve is not the
 binding constraint; the systemic floor is. The 90.16% is a sensitivity and NOT a probability of
 durability. L6 stays PARTIAL, the programme stays NOT DURABLE.
+
+## Report 231 — the gate has been applied once
+
+After five consecutive reports failed to close L6's last conjunct, this one stopped attacking the
+conjunct and audited the GATE. An AST pass over lymphoma_closure_program's own _decide_* functions,
+cross-checked against decide_all_routes(), finds three classes. L1 and L2 are closed by
+IRRELEVANCE -- L1's backbone moiety is not a P-gp substrate at all, L2 asks whether losing CD20
+confers any advantage against an antigen-independent kill -- so there is no magnitude to bound and
+no gate is proposed. L3, L4, L5, L7, L8, L9 and L10 are closed by a SWEEP, the same kind of
+magnitude argument L6 is subject to, and carry ZERO ClosureConjunct objects between them. L6 alone
+is passed through _status_from_conjunction, and that gate is what produces its PARTIAL.
+
+**Eight routes rest on a magnitude argument, exactly one has been gated, and it is precisely the
+one route that is not CLOSED.** The nine-closed headline therefore reports audit resolution at
+least as much as evidence. The claim is bounded both ways: the split is UNTESTED at the resolution
+that produced it, not shown to be wrong.
+
+_status_from_conjunction is monotone downward, verified by exercising it (CLOSED + one unmet ->
+PARTIAL; OPEN + all met -> OPEN) with objects named synthetic_*. So gating the other seven can only
+lower them: the audit this report calls for can make the programme LESS durable and cannot make it
+more, which is why proposing it is not an attempt to manufacture a verdict. And the verdict is
+already NOT DURABLE on a conjunction holding one PARTIAL, which no other adjudication can lift.
+**NOT DURABLE is robust under this audit; nine closed is not.**
+
+The package said a version of this about itself first: binding_stratum_served's own comment records
+that the evidence closing L4, L5, L7, L8 and L10 is Grade.TRANSFERRED and that demanding a
+canine-measured rate at L6 "would hold L6 to a standard five of the nine closed routes do not
+meet". Report 231 confirms that structurally and finds the asymmetry is WIDER: the issue is not
+grade, it is that no conjunct gate was ever applied to those routes at all.
+
+NO ROUTE MOVES AND NO CONJUNCT IS DECLARED. Seven candidates are proposed, one per ungated route,
+each with its adjudicating evidence and each marked declared=False -- declaring a requirement
+without evidence would invent a gap, and under a monotone-downward gate an invented conjunct
+silently costs a route standing it may deserve. The remedy direction is to RAISE the seven to L6's
+standard, never to lower L6 to theirs, which would be promoting an open route. Report 231 does not
+justify L6's gate either: the gate may be right and the siblings under-audited, or L6's third
+conjunct may itself be miscalibrated, and this audit cannot distinguish those. L6 stays PARTIAL,
+the programme stays NOT DURABLE.
