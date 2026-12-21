@@ -25879,8 +25879,9 @@ def test_report_199_closes_the_one_parameter_path_to_a_false_durable_verdict() -
     # applying the margin guard; this reads live state. Report 208 added
     # binding_stratum_served, the route's one ARM-AGNOSTIC requirement, whose `met` is computed
     # from l6_site_resolution's structured reached_* fields. Report 221 RE-MET the barrier
-    # conjunct on report 220's measured equilibration time, so two remain unmet.
-    assert set(cf["unmet_conjuncts"]) == {"magnitude", "binding_stratum_served"}
+    # conjunct on report 220's measured equilibration time and report 222 adjudicated the
+    # magnitude conjunct to MET on the estimator that governs, so ONE remains unmet.
+    assert set(cf["unmet_conjuncts"]) == {"binding_stratum_served"}
 
 
 def test_report_199_l6_is_unchanged_and_seven_routes_are_exposed_not_adjudicated() -> None:
@@ -26009,9 +26010,11 @@ def test_report_200_the_gate_held_and_the_route_did_not_move() -> None:
     # Report 221 RE-MET the barrier conjunct, against that same guarded bar, on report 220's
     # MEASURED equilibration time (PMID 810575) at a breaking factor of 42.5x -- so report 200's
     # conjunct is met again, on different and stronger evidence than its own.
-    assert decision["conjuncts_met"] == ("barrier",)
-    # Report 208 added binding_stratum_served; it and magnitude are the two still unmet.
-    assert set(decision["conjuncts_unmet"]) == {"magnitude", "binding_stratum_served"}
+    # Report 222 met the magnitude conjunct by adjudicating which of its two estimators governs.
+    assert decision["conjuncts_met"] == ("barrier", "magnitude")
+    # Report 208's binding_stratum_served is the one that remains, and the only one of the three
+    # that was ever arm-agnostic.
+    assert set(decision["conjuncts_unmet"]) == {"binding_stratum_served"}
     assert decision["first_l6_conjunct_ever_met"] is True
     assert decision["still_met"] is True
     assert decision["withdrawn_by_report"] == 202
@@ -26048,10 +26051,14 @@ def test_report_200_l6_conjuncts_are_the_complete_stated_requirement() -> None:
     assert "L4, L5, L7, L8 and L10 already" in barrier.evidence
     # Report 208's scope restriction survives the meeting and is carried in the conjunct.
     assert "NOT the binding peripheral-nerve" in barrier.evidence
-    # Every unmet conjunct carries a remedy, as ClosureConjunct requires.
-    for name in ("magnitude", "binding_stratum_served"):
+    # Every unmet conjunct carries a remedy, as ClosureConjunct requires. Report 222 met
+    # magnitude, so only one remains -- and a met conjunct must name evidence instead.
+    for name in ("binding_stratum_served",):
         assert conjuncts[name].met is False
         assert conjuncts[name].what_would_meet_it.strip()
+    for name in ("barrier", "magnitude"):
+        assert conjuncts[name].met is True
+        assert conjuncts[name].evidence.strip()
 
 
 
@@ -26209,9 +26216,10 @@ def test_report_201_l6_carries_one_unmet_conjunct_and_does_not_move() -> None:
     )
     # Two unmet since report 202 applied the margin guard and withdrew the barrier conjunct;
     # three since report 208 added the arm-agnostic binding-stratum requirement; two again
-    # since report 221 re-met the barrier conjunct against that same guarded bar. Report 201's
-    # own act -- withdrawing the mis-specified shape conjunct -- is untouched by either.
-    assert sum(1 for c in decision.closure_conjuncts if not c.met) == 2
+    # since report 221 re-met the barrier conjunct against that same guarded bar; ONE since
+    # report 222 adjudicated magnitude to met. Report 201's own act -- withdrawing the
+    # mis-specified shape conjunct -- is untouched by any of them.
+    assert sum(1 for c in decision.closure_conjuncts if not c.met) == 1
     assert len(decision.refutation_tests) == 1
     test = decision.refutation_tests[0]
     assert test.triggered is False
@@ -26223,9 +26231,10 @@ def test_report_201_l6_carries_one_unmet_conjunct_and_does_not_move() -> None:
     assert d["unmet_conjuncts_after"] == 1  # this report's own act
     # 1 after report 201's own act; 2 once report 202 withdrew the barrier conjunct; 3 once
     # report 208 added the arm-agnostic binding_stratum_served; 2 again once report 221 re-met
-    # that conjunct against report 202's guarded bar. The report's OWN effect on the count --
-    # recorded as unmet_conjuncts_after -- is unchanged at 1 and is not re-pinned here.
-    assert d["unmet_conjuncts_live"] == 2
+    # that conjunct against report 202's guarded bar; 1 once report 222 met magnitude. The
+    # report's OWN effect on the count -- recorded as unmet_conjuncts_after -- is unchanged at 1
+    # and is not re-pinned here.
+    assert d["unmet_conjuncts_live"] == 1
     assert d["the_remaining_conjunct_is_a_rate"] is True
     assert d["got_easier"] is False
     assert d["route_moved"] is False
@@ -26263,7 +26272,8 @@ def test_report_202_the_guard_is_applied_and_the_route_moves_away_from_closure()
         "magnitude",
         "binding_stratum_served",
     )
-    assert [c.met for c in decision.closure_conjuncts] == [True, False, False]
+    # Report 222 met the second: barrier and magnitude are one inequality at two estimators.
+    assert [c.met for c in decision.closure_conjuncts] == [True, True, False]
     assert decision.status == "PARTIAL"
 
     d = decide_margin_guard_application()
@@ -26275,10 +26285,11 @@ def test_report_202_the_guard_is_applied_and_the_route_moves_away_from_closure()
     assert d["unmet_before"] == 1
     # 2 at report 202's own act; 3 since report 208 added binding_stratum_served, which is read
     # live; 2 again since report 221 re-met the barrier conjunct AGAINST THIS REPORT'S GUARDED
-    # BAR. Report 202's own effect -- one conjunct withdrawn at the time -- is unchanged by
-    # either, and the guard it set is still the bar the conjunct is judged against.
-    assert d["unmet_after"] == 2
-    assert d["conjuncts_met"] == ("barrier",)
+    # BAR; 1 since report 222 met magnitude on the same guarded bar. Report 202's own effect --
+    # one conjunct withdrawn at the time -- is unchanged by any of them, and the guard it set is
+    # still the bar both met conjuncts are judged against.
+    assert d["unmet_after"] == 1
+    assert d["conjuncts_met"] == ("barrier", "magnitude")
     assert "BACK TOWARD closure on this conjunct only" in d["direction_since_report_221"]
     assert d["both_priced_sub_requirements_fail_guarded"] is True
     assert d["the_guard_flips_both"] is True
@@ -26361,10 +26372,15 @@ def test_report_202_the_grade_bar_was_over_specified_like_the_shape_conjunct() -
     assert g["routes_closed_by_the_cd47_arm"] == ("L4", "L5", "L7", "L8", "L10")
     assert g["the_demand_was_stricter_than_the_programme"] is True
     assert set(g["closing_grades"]) == {"MEASURED", "TRANSFERRED", "DERIVED"}
-    # Relaxing the grade bar does not supply a rate, so the conjunct stays unmet.
-    assert g["the_conjunct_is_still_unmet"] is True
+    # Relaxing the grade bar does not supply a rate, and report 202's finding that the conjunct
+    # stayed unmet is preserved as its as-of value. Report 222 then met the conjunct WITHOUT
+    # supplying that rate, by adjudicating which of its two estimators governs -- so the live key
+    # is now False and this report's own finding is unrevised beside it.
+    assert g["the_conjunct_was_still_unmet_as_of_report_202"] is True
+    assert g["the_conjunct_is_still_unmet"] is False
+    assert "REPORT 222 MET THE CONJUNCT WITHOUT SUPPLYING THAT RATE" in g["why_it_is_still_unmet"]
     magnitude = next(c for c in _decide_l6().closure_conjuncts if c.name == "magnitude")
-    assert magnitude.met is False
+    assert magnitude.met is True
     assert "TRANSFERRED" in magnitude.statement
     assert "27856424" in magnitude.what_would_meet_it
 
@@ -27589,7 +27605,8 @@ def test_report_208_leaves_l6_partial_and_the_program_not_durable():
     assert out["conjuncts_now"] == ("barrier", "magnitude", "binding_stratum_served")
     # Three declared, two unmet since report 221 met the barrier one. Report 208's own act --
     # adding binding_stratum_served -- still costs the route standing and gains it none.
-    assert out["n_conjuncts_unmet"] == 2
+    # 1 since report 222 met magnitude; the names tuple above is unchanged at three.
+    assert out["n_conjuncts_unmet"] == 1
     assert out["l6_status"] == "PARTIAL"
     assert out["program_verdict"] == "NOT DURABLE"
     assert out["program_partial"] == ("L6",)
@@ -27949,9 +27966,10 @@ def test_report_210_does_not_move_l6_and_states_its_limits() -> None:
     assert decision["program_verdict"] == "NOT DURABLE"
     assert decision["program_partial"] == ("L6",)
     assert decision["route_moved"] is False
-    # Report 221 re-met the barrier conjunct; this report's finding -- that the route does not
-    # move -- is unaffected, because two conjuncts are still unmet.
-    assert set(decision["conjuncts_unmet"]) == {"magnitude", "binding_stratum_served"}
+    # Report 221 re-met the barrier conjunct and report 222 met magnitude; this report's
+    # finding -- that the route does not move -- is unaffected, because binding_stratum_served
+    # is still unmet and _status_from_conjunction is monotone downward.
+    assert set(decision["conjuncts_unmet"]) == {"binding_stratum_served"}
 
     limits = what_the_access_resolution_does_not_establish()
     assert len(limits) == 9
@@ -28143,9 +28161,10 @@ def test_report_211_does_not_move_l6_or_disturb_any_closure() -> None:
     assert decision["program_verdict"] == "NOT DURABLE"
     assert decision["program_partial"] == ("L6",)
     assert decision["route_moved"] is False
-    # Report 221 re-met the barrier conjunct; this report's finding -- that the route does not
-    # move -- is unaffected, because two conjuncts are still unmet.
-    assert set(decision["conjuncts_unmet"]) == {"magnitude", "binding_stratum_served"}
+    # Report 221 re-met the barrier conjunct and report 222 met magnitude; this report's
+    # finding -- that the route does not move -- is unaffected, because binding_stratum_served
+    # is still unmet and _status_from_conjunction is monotone downward.
+    assert set(decision["conjuncts_unmet"]) == {"binding_stratum_served"}
 
     limits = what_the_bidirectional_check_does_not_establish()
     assert len(limits) == 8
@@ -28306,9 +28325,10 @@ def test_report_212_widens_three_numbers_without_withdrawing_them() -> None:
     assert decision["l6_status"] == ClosureStatus.PARTIAL.name == "PARTIAL"
     assert decision["program_verdict"] == "NOT DURABLE"
     assert decision["route_moved"] is False
-    # Report 221 re-met the barrier conjunct; this report's finding -- that the route does not
-    # move -- is unaffected, because two conjuncts are still unmet.
-    assert set(decision["conjuncts_unmet"]) == {"magnitude", "binding_stratum_served"}
+    # Report 221 re-met the barrier conjunct and report 222 met magnitude; this report's
+    # finding -- that the route does not move -- is unaffected, because binding_stratum_served
+    # is still unmet and _status_from_conjunction is monotone downward.
+    assert set(decision["conjuncts_unmet"]) == {"binding_stratum_served"}
 
     limits = what_the_pin_audit_does_not_establish()
     assert len(limits) == 10
@@ -29828,11 +29848,16 @@ def test_the_measured_equilibration_is_inventoried_and_then_wired() -> None:
     assert r["n_unmet_after"] == 2
     assert r["the_honest_direction_of_this_finding"].startswith("EASIER")
     assert len(what_the_measured_equilibration_does_not_establish()) == 13
-    # And report 221 made the "after" state the live one.
+    # Report 221 made the "after" state the live one; report 222 then moved past it, so report
+    # 220's recorded prediction is now HISTORY and is checked as a prefix of the live set rather
+    # than as equal to it. The recorded values above are not revised.
     from canine_onc.escape.lymphoma_closure_program import _decide_l6
 
     live_unmet = tuple(c.name for c in _decide_l6().closure_conjuncts if not c.met)
-    assert live_unmet == r["conjuncts_unmet_after_wiring"]
+    assert live_unmet == ("binding_stratum_served",)
+    assert set(live_unmet) < set(r["conjuncts_unmet_after_wiring"]), (
+        "report 222 met one of the two report 220 predicted would remain; it added none"
+    )
 
     summary = program_closure_summary()
     assert summary["partial"] == ("L6",)
@@ -29849,14 +29874,16 @@ def test_report_221_wires_the_barrier_conjunct_and_the_route_does_not_move() -> 
     from canine_onc.escape.lymphoma_closure_program import program_closure_summary
 
     w = the_wiring_performed()
+    # LIVE. Report 222 met magnitude, so this report's own act is no longer the whole of the
+    # state it reads -- the keys report the route now, not report 221's moment.
     assert w["conjuncts"] == {
         "barrier": True,
-        "magnitude": False,
+        "magnitude": True,
         "binding_stratum_served": False,
     }
-    assert w["n_met"] == 1
-    assert w["n_unmet"] == 2
-    assert w["unmet"] == ("magnitude", "binding_stratum_served")
+    assert w["n_met"] == 2
+    assert w["n_unmet"] == 1
+    assert w["unmet"] == ("binding_stratum_served",)
     assert w["live_sweep_verdict"] == "ROBUSTLY_CLOSED"
     assert w["live_sweep_closed_fraction"] == 1.0
     assert w["route_status"] == "PARTIAL"
@@ -29891,11 +29918,14 @@ def test_report_221_census_covers_every_barrier_status_claim() -> None:
     # 40, not the 39 this report first computed: adjudicating report 202's live-but-historically
     # named keys added one NO_STATUS_CLAIM line to l6_margin_guard_application. The census counts
     # the repository as it now stands, including this report's own corrections to it.
-    assert census["n_mentions"] == 40
-    assert census["n_modules"] == 11
+    # 45 in 12 modules after report 222 added its own module and wired the magnitude conjunct.
+    # The census is LIVE and tracks the repository: the status-claim count is what the hand table
+    # must cover, and it is unchanged at 13, so coverage holds without a new adjudication row.
+    assert census["n_mentions"] == 45
+    assert census["n_modules"] == 12
     assert census["counts"] == {
         "IDENTIFIER": 10,
-        "NO_STATUS_CLAIM": 17,
+        "NO_STATUS_CLAIM": 22,
         "STATUS_CLAIM": 13,
     }
     # the auditor is not in the audited set
@@ -29923,8 +29953,8 @@ def test_report_221_corrects_report_220s_inventory() -> None:
     inv = report_220s_inventory_was_wrong()
     assert inv["report_220_claimed_conclusions"] == 21
     assert inv["report_220_claimed_modules"] == 33
-    assert inv["actual_mentions"] == 40
-    assert inv["actual_modules"] == 11
+    assert inv["actual_mentions"] == 45
+    assert inv["actual_modules"] == 12
     assert inv["actual_status_claims"] == 13
     assert inv["actual_corrections_applied"] == 9
     assert "was not inspected" in inv["how_those_numbers_were_produced"]
@@ -30019,12 +30049,221 @@ def test_report_221_report_202s_act_is_recomputed_not_only_annotated() -> None:
     assert d["l6_sweep_after_as_of_report_202"] == "PARAMETER_SENSITIVE"
     assert d["l6_sweep_before"] == "ROBUSTLY_CLOSED"
     assert d["unmet_before"] == 1
-    assert d["unmet_after"] == 2
-    assert d["conjuncts_met"] == ("barrier",)
-    assert set(d["conjuncts_unmet"]) == {"magnitude", "binding_stratum_served"}
+    assert d["unmet_after"] == 1
+    assert d["conjuncts_met"] == ("barrier", "magnitude")
+    assert set(d["conjuncts_unmet"]) == {"binding_stratum_served"}
     # This report's own act and direction are preserved, not overwritten.
     assert "AWAY from closure" in d["direction"]
     assert "BACK TOWARD closure on this conjunct only" in d["direction_since_report_221"]
     assert d["route_moved"] is False
     assert d["l6_status"] == "PARTIAL"
     assert d["program_verdict"] == "NOT DURABLE"
+
+
+def test_report_222_the_two_priced_conjuncts_are_one_inequality() -> None:
+    """Not argued: both predicates are computed and compared to machine precision."""
+    from canine_onc.escape.l6_estimator_adjudication import (
+        the_two_predicates_are_one_inequality,
+    )
+
+    i = the_two_predicates_are_one_inequality()
+    assert i["barrier_predicate_threshold_phi"] == pytest.approx(0.66)
+    assert i["magnitude_predicate_threshold_phi"] == pytest.approx(0.66)
+    assert i["identical_to_machine_precision"] is True
+    assert i["arm_rate_per_day"] == pytest.approx(0.150)
+    assert i["guarded_bar_per_day"] == pytest.approx(0.099)
+    # The forward estimator clears the bar it is judged against, with the surplus exceeding the
+    # deficit the magnitude conjunct asked for -- which is the same event, by construction.
+    assert i["forward_delivered_pessimistic_per_day"] == pytest.approx(0.133784, abs=1e-6)
+    assert i["forward_margin_fold_over_the_guarded_bar"] == pytest.approx(1.35135, abs=1e-5)
+    assert i["forward_surplus_per_day"] == pytest.approx(0.034784, abs=1e-6)
+    assert i["forward_surplus_per_day"] > 0.029263
+
+
+def test_report_222_report_205s_disagreement_was_computed_on_a_retired_bracket() -> None:
+    """The staleness is demonstrated by reproducing 205's figure, not by asserting it."""
+    from canine_onc.escape.l6_estimator_adjudication import (
+        REPORT_205_PUBLISHED_DISAGREEMENT,
+        the_disagreement_recomputed,
+    )
+    from canine_onc.escape.l6_non_binding_sweep import the_two_estimators_disagree
+
+    d = the_disagreement_recomputed()
+    # 205's own module still publishes the figure, unchanged, from the assumed-span bracket.
+    assert the_two_estimators_disagree()["relative_disagreement"] == pytest.approx(
+        REPORT_205_PUBLISHED_DISAGREEMENT
+    )
+    assert d["report_205_is_reproduced"] is True, "the stale figure is reproducible from its inputs"
+    assert d["forward_on_the_assumed_span_per_day"] == pytest.approx(0.092017, abs=1e-6)
+    assert d["forward_on_the_measured_equilibration_per_day"] == pytest.approx(0.133784, abs=1e-6)
+    assert d["backward_per_day"] == pytest.approx(0.069737, abs=1e-6)
+    # Nearly a factor of two now, not a third.
+    assert d["disagreement_now"] == pytest.approx(0.918409, abs=1e-6)
+    assert d["ratio_now"] == pytest.approx(1.918409, abs=1e-6)
+    assert d["l6_non_binding_sweep_is_the_tenth_consumer"] is True
+    assert "ASSUMED" in d["why_205s_figure_is_stale"]
+
+
+def test_report_222_the_cohort_cannot_both_refute_and_require() -> None:
+    """The contradiction is read live from the route's own decision, both fields."""
+    from canine_onc.escape.l6_estimator_adjudication import (
+        the_cohort_cannot_both_refute_and_require,
+    )
+
+    c = the_cohort_cannot_both_refute_and_require()
+    assert c["the_cohort"] == "PMID 30022475"
+    assert c["refutation_tests_naming_it"] == ("finite_median_on_the_modelled_regimen",)
+    assert c["the_conjunct_names_it"] is True
+    assert c["the_same_cohort_in_both"] is True
+    assert c["the_two_uses_assume_opposite_things"] is True
+    assert c["which_use_goes"] == "the requirement"
+    # The reason the requirement goes rather than the test: the test is the route's only
+    # standing falsifier, and the requirement is a duplicate.
+    assert "only standing falsifier" in c["why_that_one"]
+    assert "RouteDecision" in c["the_defect_shape"]
+
+
+def test_report_222_the_composition_correction_is_a_negative_result() -> None:
+    """A Monte Carlo whose point is that it does NOT meet the conjunct."""
+    from canine_onc.escape.l6_estimator_adjudication import (
+        COHORT_NOT_TREATED_BEYOND_PREDNISONE,
+        PlacementCorner,
+        composition_corners,
+        fit_the_cohort_survival_family,
+        the_composition_correction_is_not_the_lever,
+    )
+
+    assert COHORT_NOT_TREATED_BEYOND_PREDNISONE == 3, "two untreated plus one on prednisone alone"
+
+    f = fit_the_cohort_survival_family()
+    assert f["n"] == 18
+    assert f["fitted_sigma"] == pytest.approx(1.500016, abs=1e-5)
+    assert f["expected_max_days"] == pytest.approx(f["published_max_days"])
+    # The leftover statistic is the check: the published one-day survival is ~15x below the
+    # expected minimum of eighteen draws, so it is not a draw from this family.
+    assert f["low_tail_misfit_fold"] == pytest.approx(15.057, abs=1e-2)
+    assert "not a draw from any log-normal" in f["what_the_misfit_licenses"]
+    assert "one of three, not three of three" in f["what_the_misfit_licenses"]
+
+    r = the_composition_correction_is_not_the_lever(n=2000)
+    assert r["n_corners"] == 3
+    assert r["every_corner_still_shows_a_deficit"] is True
+    lo, hi = r["guarded_deficit_span_per_day"]
+    assert lo == pytest.approx(0.0239, abs=1e-3)
+    assert hi == pytest.approx(0.0369, abs=1e-3)
+    assert lo > 0.0 and hi > lo
+    assert r["adverse_corner"] == "longest"
+    assert r["adverse_corner_widens_the_deficit_by"] > 0.2
+    assert r["favourable_corner_narrows_it_by"] < 0.2
+    # The simulation's own check: a random placement must recover the whole-cohort reading.
+    assert r["random_placement_reproduces_the_live_figure"] is True
+    assert r["the_mixture_defect_is_real_and_was_not_the_blocker"] is True
+    assert all(isinstance(c, PlacementCorner) for c in r["corners"])
+    assert {c.name for c in composition_corners(n=200)} == {"shortest", "random", "longest"}
+
+
+def test_report_222_the_inversion_refuses_a_member_of_its_own_cohort() -> None:
+    """The estimator is applied to a median of a population it rejects member-wise."""
+    from canine_onc.escape.l6_estimator_adjudication import (
+        the_inversion_is_inadmissible_on_its_own_cohort,
+    )
+
+    a = the_inversion_is_inadmissible_on_its_own_cohort()
+    assert a["admissibility_floor_days"] == pytest.approx(38.5, abs=1e-9)
+    assert a["cohort_shortest_survival_days"] == 1.0
+    assert a["the_shortest_survival_is_refused"] is True
+    # Scoped honestly: the median itself is well clear of the floor.
+    assert "does not say the median is inadmissible" in a["what_this_does_not_say"]
+
+
+def test_report_222_the_merge_is_licensed_by_a_fact_205_and_208_did_not_have() -> None:
+    """Overriding two declinations needs a new fact, not a better argument."""
+    from canine_onc.escape.l6_estimator_adjudication import (
+        what_licenses_the_merge_that_205_and_208_declined,
+    )
+
+    w = what_licenses_the_merge_that_205_and_208_declined()
+    assert w["reports_that_declined"] == (205, 208)
+    # The decisive asymmetry: the forward estimator was BELOW the bar when they declined.
+    assert w["the_forward_estimator_when_they_declined_per_day"] == pytest.approx(
+        0.092017, abs=1e-6
+    )
+    assert w["it_cleared_the_guarded_bar_then"] is False
+    assert w["the_forward_estimator_now_per_day"] == pytest.approx(0.133784, abs=1e-6)
+    assert w["it_clears_the_guarded_bar_now"] is True
+    assert w["the_burden_is_unchanged"] is True
+    assert "Nothing is relaxed" in w["what_has_not_changed"]
+    # The scope safety is declared as the weaker thing it is.
+    assert "INCLUSION CRITERION" in w["scope_safety"]
+    assert "reports NO anatomic site distribution" in w["scope_safety"]
+
+
+def test_report_222_meets_magnitude_and_the_route_still_does_not_move() -> None:
+    """One conjunct met, one requirement de-duplicated, and L6 is still PARTIAL."""
+    from canine_onc.escape.l6_estimator_adjudication import (
+        decide_estimator_adjudication,
+        estimator_adjudication_claim,
+        sweep_the_merged_predicate,
+        what_the_adjudication_does_not_establish,
+    )
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6, program_closure_summary
+    from canine_onc.escape.robustness import RobustVerdict
+
+    decision = _decide_l6()
+    assert [(c.name, c.met) for c in decision.closure_conjuncts] == [
+        ("barrier", True),
+        ("magnitude", True),
+        ("binding_stratum_served", False),
+    ]
+    magnitude = next(c for c in decision.closure_conjuncts if c.name == "magnitude")
+    assert "MET in report 222" in magnitude.evidence
+    assert "ADJUDICATION rather than by a new arm" in magnitude.evidence
+    assert "0.66" in magnitude.evidence, "the shared threshold the two predicates reduce to"
+    assert "1.3514x" in magnitude.evidence, "the margin on the governing estimator"
+    assert "EVERY corner still shows a deficit" in magnitude.evidence, "the negative result"
+    assert "38.5 days" in magnitude.evidence, "the admissibility floor"
+    assert "CENTRAL nervous system lymphoma" in magnitude.evidence, "the scope safety"
+    # The defect report 205 named is preserved, not dropped now that it is the reason it is met.
+    assert "REPORT 205'S BASELINE DEFECT, PRESERVED" in magnitude.what_would_meet_it
+    assert "WHAT WOULD UNMEET IT" in magnitude.what_would_meet_it
+
+    # The route does not move, and the gate is the reason.
+    assert decision.status == "PARTIAL"
+    assert decision.sweep_verdict == "ROBUSTLY_CLOSED"
+    summary = program_closure_summary()
+    assert len(summary["closed"]) == 9
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+
+    d = decide_estimator_adjudication()
+    assert d["deferred_by"] == (205, 208)
+    assert d["predicates_are_identical"] is True
+    assert d["conjuncts_met"] == ("barrier", "magnitude")
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["n_unmet"] == 1
+    assert d["route_moved"] is False
+    assert "one cell of report 219's sixteen" in d["what_now_carries_the_whole_openness"]
+
+    # A standalone sweep: the route still runs exactly one, and this is not it.
+    sw = sweep_the_merged_predicate()
+    assert sw.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert sw.closed_fraction == 1.0
+    assert sw.n_samples == 2002
+
+    claim = estimator_adjudication_claim()
+    assert claim.provenance.grade is Grade.DERIVED, "an adjudication, not a measurement"
+    assert claim.load_bearing is True
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1.0
+    assert len(claim.provenance.stipulated_inputs) == 2
+    assert "negative-result" in claim.tags
+    assert "NOT closed" in claim.statement
+    assert len(what_the_adjudication_does_not_establish()) == 12
+    # It must say what it did not remove.
+    limits = what_the_adjudication_does_not_establish()
+    assert any("does not close L6" in x for x in limits)
+    assert any("does not supply an arm" in x for x in limits)
+    assert any("does not show report 205 or report 208 wrong" in x for x in limits)
+    assert any("does not fix the duplication it names" in x for x in limits)

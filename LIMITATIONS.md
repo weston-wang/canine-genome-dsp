@@ -6543,3 +6543,59 @@ the route is **PARTIAL**. Limits, fourteen in
   equilibration inputs, deliberately**: consolidating means moving the shared
   `BRAIN_EQUILIBRATION_MINUTES` constant, which is report 201's outstanding debt. The nine
   consumers of the retired shared bracket remain unadjudicated.
+
+## Report 222 — the magnitude conjunct met by adjudication, and what that does not buy
+
+L6's `magnitude` conjunct is **MET**, not by supplying an arm but by deciding which of its two
+estimators governs. Limits, twelve in `what_the_adjudication_does_not_establish()`:
+
+- **IT DOES NOT CLOSE L6.** `binding_stratum_served` is unmet, `_status_from_conjunction` is
+  monotone downward, and the programme verdict is unchanged at **NOT DURABLE**. After this report
+  the whole of L6's openness sits on **one cell of report 219's sixteen** — peripheral nerve, from
+  blood, by cellular diapedesis — needing 0.8315%/cycle, whose physiological decomposition report
+  219 formally refused.
+- **IT SUPPLIES NO ARM.** The conjunct asked for 0.029263/day of additional compartment kill from a
+  named arm. None is supplied. The finding is that the *deficit* was computed by an estimator the
+  route's **own refutation test** disqualifies — the test states PMID 30022475's cohort "did NOT
+  receive that regimen … so by report 179's finding the two regimens cannot adjudicate each other",
+  while the conjunct priced the route from that same cohort's median. One cohort cannot be too
+  unlike the regimen to refute it and like enough to price it.
+- **THE MIXTURE CORRECTION WAS NOT THE LEVER, AND THAT IS A NEGATIVE RESULT.** A Monte Carlo over
+  the three dogs who received nothing beyond prednisone, placed at the shortest, at random and at
+  the longest ranks, gives guarded deficits of **0.0239 / 0.0292 / 0.0367 per day**. **Every corner
+  still shows a deficit**, and the adverse corner *widens* it by 26%. The random corner reproduces
+  the live figure to better than a part in five hundred, which is the simulation's own check.
+- **IT DOES NOT SHOW REPORTS 205 OR 208 WRONG.** Both diagnosed the pairing correctly and declined
+  to act for a reason that held: when they declined, the forward estimator's pessimistic end was
+  **0.0920/day, BELOW** the guarded bar of 0.099, so merging would have discarded a reading and left
+  the conjunct unmet anyway. Report 220's measurement (0.1338/day) is the new fact, not a better
+  argument.
+- **THE FORWARD ESTIMATOR IS A MODEL, NOT A MEASURED COMPARTMENT RATE.** It is the arm's systemic
+  rate times a penetration fraction, which assumes kill rate scales with exposure fraction —
+  defensible for an alkylator at sub-saturating exposure, and declared. Report 220's three
+  transfers (species not argued tight, agent conservative, **direction of flux could run adverse**)
+  all carry over, and the efflux-to-influx symmetry remains a stipulated input.
+- **THE MERGE'S SCOPE SAFETY RESTS ON AN INCLUSION CRITERION, NOT A REPORTED BREAKDOWN.** PMID
+  30022475 enrolled *central* nervous system lymphoma while L6's binding sub-compartment is
+  peripheral nerve, so no part of the binding stratum enters a met conjunct — but **the paper
+  reports no anatomic site distribution**, and mixed central-and-peripheral dogs, and proximal
+  nerve roots inside the dural sac, are not excluded by that criterion.
+- **IT DOES NOT FIX THE DUPLICATION IT NAMES.** `barrier` and `magnitude` remain two
+  `ClosureConjunct`s testing **one inequality** — both reduce to `φ ≥ 0.66` — now both met, because
+  collapsing them changes the conjunct tuple every consumer reads. `ClosureConjunct` still has no
+  `arm` field, so an arm **disjunction** is still expressed as a conjunction: named and not built
+  since report 218.
+- **REPORT 205'S PUBLISHED 31.9% IS STALE AND IS NOT WITHDRAWN HERE.** It rests on
+  `corrected_phi_bracket()`'s ASSUMED-span pessimistic end, which report 221 retired at this route.
+  Recomputed on the measured equilibration it is **91.8%** (a ratio of 1.9184).
+  `l6_non_binding_sweep` is the **tenth consumer** of the retired bracket, and the first found by
+  following a conjunct rather than by grepping for the bracket — adjudicating it is a separate act
+  on report 201's standing debt.
+- **THE ADMISSIBILITY FLOOR IS A PROPERTY OF THE PINNED DEPTH, NOT THE COHORT.** `invert_median`
+  refuses any survival below **38.5 days** and the published range begins at **1 day**, so the
+  estimator is applied to a median of a population it refuses member-wise. A different lethal-burden
+  depth moves the floor, and report 094's depth is itself derived rather than measured.
+- The log-normal is fitted to two published statistics with the third left as a residual; it does
+  not recover the cohort's individual survivals, which are not published. A heavier-tailed family
+  would widen every corner without changing the finding. The three placements are **corners, not a
+  posterior** — no probability is assigned to them.

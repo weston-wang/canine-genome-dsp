@@ -7413,3 +7413,53 @@ live key reading ROBUSTLY_CLOSED.
 Grade **DERIVED** (a wiring act, not a measurement), scope `stratum` 1.0, one stipulated input
 inherited from report 220's flux-symmetry stipulation, tagged `self-correction`. L6 stays
 **PARTIAL** on `magnitude` and `binding_stratum_served`. Direction of the finding: **NEITHER**.
+
+### Report 222 — `l6_estimator_adjudication` (20 exports, 12 limits)
+
+**The adjudication reports 205 and 208 declined.** L6's `barrier` and `magnitude` conjuncts are
+**one inequality at two estimators** — computed on both sides, both reduce to **φ ≥ 0.66**, equal to
+machine precision. The cohort rate plus the deficit `magnitude` asks for equals the guarded bar by
+construction, so "meeting magnitude" and "reaching the guarded bar" are the same event. The forward
+estimator (arm rate × report 220's measured penetration) reaches it at **1.3514×**, a surplus of
+0.034784/day against the 0.029263/day asked.
+
+**Why the backward estimator loses.** L6's own refutation test declares PMID 30022475's cohort
+unable to adjudicate the modelled regimen by report 179's finding — which is why that test does not
+fire on its finite median — and the `magnitude` conjunct then priced the route from that same
+median. One cohort, two uses, opposite assumptions. Which goes is not a free choice: report 179's
+reasoning is what keeps a finite median in a non-matching cohort from forcing L6 OPEN under report
+034's Result 1, so **the requirement goes and the falsifier stays**. The defect lives between a
+`refutation_test` and a `ClosureConjunct` of the *same* `RouteDecision` — one field pair over from
+report 208's defect, and no detector compares those two objects either.
+
+**A negative result, which is why the simulation was run.** Three of the eighteen dogs received
+nothing beyond prednisone and their ranks are unreported. A log-normal fitted to the published
+median and maximum, with the three placed at the shortest / at random / at the longest ranks, gives
+treated-only medians of 232 / 171 / 125 days and guarded deficits of **0.0239 / 0.0292 / 0.0367 per
+day**. **Every corner still shows a deficit**; the adverse corner widens it by 26%. The random
+corner reproduces the live figure to better than a part in five hundred — the simulation's own
+check. The fit's leftover statistic is a second result: the expected minimum of eighteen draws is
+15.06 days against a published 1 day, a **15-fold misfit**, so the one-day survival is not a draw
+from any family consistent with the other two statistics.
+
+**And the estimator refuses a member of its own cohort.** `invert_median` refuses any survival below
+**38.5 days** (`ln10·depth/bar`); the published range begins at **1 day**.
+
+**What licensed an act two reports refused.** When 205 and 208 declined, the forward estimator's
+pessimistic end was **0.0920/day, below** the guarded bar — merging would have discarded a reading
+and changed nothing. It is now **0.1338/day**. Report 220's measurement is the new fact. Nothing is
+relaxed: the inequality, the bar, `MARGIN_GUARD`, report 208's scope restriction and the refutation
+test are unchanged; a duplicate is removed. Scope safety rests on PMID 30022475's **central**-nervous-
+system inclusion criterion against a **peripheral** binding sub-compartment, declared as the weaker
+thing it is because the paper reports no site distribution.
+
+**Also corrected in place.** `l6_margin_guard_application.the_grade_bar_was_over_specified_too`
+carried `the_conjunct_is_still_unmet: True` as a **hardcoded literal** — report 202's own true
+finding, which became false with nothing reading it. It is now live, with
+`the_conjunct_was_still_unmet_as_of_report_202` preserving the finding beside it, the same treatment
+report 221 gave that module's sweep key.
+
+Grade **DERIVED**, scope `stratum` 1.0, two stipulated inputs, tags `negative-result` and
+`monte-carlo`. L6 conjuncts now **barrier True / magnitude True / binding_stratum_served False**;
+route **PARTIAL**; programme **NOT DURABLE**. After this report the whole of L6's openness sits on
+**one cell of report 219's sixteen**. Direction: **EASIER on one conjunct, NEITHER on the route.**

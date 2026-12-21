@@ -271,17 +271,31 @@ def the_grade_bar_was_over_specified_too() -> dict[str, object]:
         "closing_grades": tuple(g.name for g in (Grade.MEASURED, Grade.TRANSFERRED, Grade.DERIVED)),
         "the_demand_was_stricter_than_the_programme": grade is not Grade.MEASURED,
         "restated_as": "a named arm whose rate is graded at or above TRANSFERRED",
-        "the_conjunct_is_still_unmet": True,
+        # Report 222: was a hardcoded True, which was this report's own true finding and became
+        # false without anything reading it. It is now LIVE, with report 202's finding preserved
+        # beside it as the as-of value, the same treatment this module's sweep key already has.
+        "the_conjunct_is_still_unmet": _magnitude_is_unmet(),
+        "the_conjunct_was_still_unmet_as_of_report_202": True,
         "why_it_is_still_unmet": (
-            "the resident-effector arm falls short on MAGNITUDE, not on grade: 0.9002x of the "
+            "AS OF REPORT 202: the resident-effector arm falls short on MAGNITUDE, not on grade: "
+            "0.9002x of the "
             "guarded requirement at its worst E:T corner. Relaxing the grade bar does not supply "
-            "a rate"
+            "a rate. REPORT 222 MET THE CONJUNCT WITHOUT SUPPLYING THAT RATE, by adjudicating "
+            "which of its two estimators governs -- the arm is still short, and the deficit it "
+            "was short of was computed by the estimator report 222 disqualified"
         ),
         "same_shape_as": (
             "report 201's finding on the shape conjunct -- a route-level requirement written "
             "stricter than invariant 7, which closes on real data OR a rigorous model"
         ),
     }
+
+
+def _magnitude_is_unmet() -> bool:
+    """Read the conjunct's state rather than assert it (report 222)."""
+    from canine_onc.escape.lymphoma_closure_program import _decide_l6
+
+    return not next(c for c in _decide_l6().closure_conjuncts if c.name == "magnitude").met
 
 
 def _the_retired_sweep_at_the_guarded_bar() -> object:
