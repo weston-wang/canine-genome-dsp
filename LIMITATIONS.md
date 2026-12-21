@@ -7420,3 +7420,25 @@ Limits:
   this report, which concerns the immunophagocytic arm.
 - **The attributions are two end readings, not the mixed continuum** (report 169's limit 4).
 - **L6 stays PARTIAL on `binding_stratum_served`; programme NOT DURABLE.**
+
+## Report 252 — a flux model rules out the contact-limited leg; the lean is to scaffold, still sub-bar
+
+Module `l6_the_basal_stage_is_not_contact_limited`. Builds the actin-flux model report 251 named.
+
+- **The contact leg is ruled out, not the whole conservative reading.** Bond capture is faster than
+  pseudopod advance by one to two orders of magnitude at any opsonin density that yields a measurable
+  phagocytic index (crossover `4 D_R/v = 0.27–4.0 µm` vs opsonin spacing 10–100 nm). The conservative
+  reading now rests on the tension/stall leg alone.
+- **The lean is a lean, not closure.** Below stall, capacity raises velocity; but whether the leading
+  edge is barbed-end/membrane-crowding **saturated** is unmeasured and would flip the sign. The model
+  leans to the capacity-reachable (scaffold) reading and withholds closure on that one quantity.
+- **Every constant is transferred**, order-of-magnitude human/in-vitro phagocyte biophysics
+  (membrane-protein diffusion, pseudopod velocity, actin elongation), used only to a one-to-two-order
+  margin. None is canine. The governing stratum's canine opsonin density is unmeasured.
+- **Capture is modelled as diffusion-limited 2-D search.** A reaction-limited capture lengthens
+  `τ_bond` and narrows the margin; the dropped 2-D log factor runs the other, conservative, way.
+- **F-actin localisation invariance (PMID 18332220) is a stock, not a flow.** The model reads it that
+  way; if throughput tracked localisation after all, the lean would weaken.
+- **Concerns the immunophagocytic arm only.** The MEASURED canine refutation of the direct arm (PMID
+  40702997) is untouched.
+- **L6 stays PARTIAL on `binding_stratum_served`; programme NOT DURABLE.** No clearance value set.

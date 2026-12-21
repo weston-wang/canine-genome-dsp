@@ -9042,3 +9042,46 @@ required fractions read live from reports 169 and 165.
 **Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
 value set. The governing residue is now one named biophysical quantity. CP-226. Credit: reports 165,
 169, 250.
+
+---
+
+## Report 252 — a flux model rules out the contact-limited leg of L6's conservative reading
+
+Module `l6_the_basal_stage_is_not_contact_limited`. The modelling task report 251 named: decide
+whether the basal, myosin-independent engulfment **throughput** is contact-limited (report 169's
+conservative *myosin* reading → fails) or capacity-reachable (report 169's *scaffold* reading →
+clears).
+
+**Three candidate limits.** The basal stage is Arp2/3-branched-actin pseudopod zippering, limitable
+by contact (ligand density, receptor diffusion), polymerisation flux (G-actin, barbed-end density,
+ATP — the trained-capacity axis, PMID 34740960), or membrane tension/load. Only the flux limit is the
+scaffold reading; only it is reached by a capacity increase.
+
+**The contact leg does not survive.** Capture of the next ligand by 2-D receptor diffusion scales as
+`s²/(4 D_R)`; advance over that spacing scales as `s/v`. Crossover `s* = 4 D_R/v = 0.27–4.0 µm` for
+transferred membrane-protein diffusion (0.02–0.1 µm²/s) and measured cup velocity (0.1–0.3 µm/s).
+Physiological opsonin spacing (10–100 nm) is one to two orders below that; even the most
+contact-favouring corner (0.267 µm) exceeds the sparsest opsonin spacing. Mid-box, advance is 20×
+slower than capture. So bond capture is faster than advance everywhere a measurable phagocytic index
+exists — the basal stage is **not contact-limited**, and F-actin localisation invariance (a
+contact-set *stock*, PMID 18332220) places no ceiling on polymerisation *throughput* (a flow).
+
+**What is left.** The conservative reading now rests only on the tension/stall leg. The measured cup
+velocity (0.1–0.3 µm/s) sits below the single-filament free ceiling (~0.63 µm/s), so the edge runs
+under load but — engulfment completing — below stall; below stall, more barbed ends and G-actin raise
+velocity. The sole residual quantity: is the leading edge barbed-end/membrane-crowding **saturated**?
+Unmeasured.
+
+**Why PARTIAL.** The model **leans to the capacity-reachable (scaffold) reading** but on transferred,
+order-of-magnitude constants and one unresolved saturation quantity — sub-bar. Per invariant 7 a
+rigorous model that does not meet the bar is reported as it stands.
+
+**No new numeric bound; no new unowned rate literal.** `enforcement_census()` 25/25/0;
+`unowned_rate_literals()` 1; `prose_only_values()` 11 (the actin monomer increment 0.0027 µm is now
+owned by `ACTIN_MONOMER_INCREMENT_UM`, giving the l8 modules that cite 2.7 nm a constant to import);
+typed-constant census 301/318 unchanged.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set; `binding_subcompartment().cleared_systemically` and `.is_served_under_the_bar` stay
+`False`. CP-227. Credit: reports 165, 169, 251; transferred actin biophysics (Pollard 1986; Mogilner
+& Oster 1996; Herant, Heinrich & Dembo 2006).

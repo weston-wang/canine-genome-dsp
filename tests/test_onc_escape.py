@@ -35762,3 +35762,106 @@ def test_251_sets_no_clearance_value_and_moves_no_route() -> None:
     claim = biophysical_reduction_claim()
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.provenance.scope == "population"
+
+
+def test_252_the_three_candidate_limits_name_the_one_capacity_reaches() -> None:
+    """The basal stage has three candidate limits; only polymerisation flux is capacity-reached."""
+    from canine_onc.escape.l6_the_basal_stage_is_not_contact_limited import (
+        the_three_candidate_limits,
+    )
+
+    limits = the_three_candidate_limits()
+    assert limits["only_one_is_reached_by_capacity"] == "polymerisation_flux"
+    assert limits["contact"]["reached_by_a_capacity_increase"] is False
+    assert limits["polymerisation_flux"]["reached_by_a_capacity_increase"] is True
+    assert limits["membrane_tension"]["is_the_residual"] is True
+
+
+def test_252_the_crossover_exceeds_opsonin_spacing_at_every_corner() -> None:
+    """Across the transferred box the contact/flux crossover exceeds physiological opsonin spacing."""
+    from canine_onc.escape.l6_the_basal_stage_is_not_contact_limited import (
+        the_contact_flux_crossover_um,
+        the_crossover_exceeds_physiological_opsonin_spacing,
+    )
+
+    # d* = 4 D / v: the four corners of (v in {0.1,0.3}) x (D in {0.02,0.1}).
+    assert the_contact_flux_crossover_um(0.3, 0.02) == pytest.approx(0.26666666666666666)
+    assert the_contact_flux_crossover_um(0.1, 0.1) == pytest.approx(4.0)
+
+    grid = the_crossover_exceeds_physiological_opsonin_spacing()
+    # Even the worst (smallest) crossover exceeds the sparsest opsonin spacing.
+    assert grid["contact_leg_survives"] is False
+    assert grid["worst_corner_margin"] > 1.0
+    assert grid["smallest_crossover_um"] == pytest.approx(0.26666666666666666)
+    # Mid-box: advance is ~20x slower than capture, i.e. flux-limited.
+    assert grid["representative_advance_over_capture"] == pytest.approx(20.0)
+    assert grid["representative_advance_is_the_slow_step"] is True
+
+
+def test_252_the_timescales_cross_as_modelled() -> None:
+    """Capture scales as spacing^2/(4D); advance as spacing/v; they cross at 4D/v."""
+    from canine_onc.escape.l6_the_basal_stage_is_not_contact_limited import (
+        EdgeTimescales,
+        contact_capture_timescale_s,
+        polymerisation_advance_timescale_s,
+        the_contact_flux_crossover_um,
+    )
+
+    d_star = the_contact_flux_crossover_um(0.2, 0.05)
+    cap = contact_capture_timescale_s(d_star, 0.05)
+    adv = polymerisation_advance_timescale_s(d_star, 0.2)
+    assert cap == pytest.approx(adv)  # equal at the crossover
+    # Below the crossover, advance is the slow step (flux-limited).
+    below = EdgeTimescales(
+        ligand_spacing_um=d_star / 2.0,
+        contact_capture_s=contact_capture_timescale_s(d_star / 2.0, 0.05),
+        advance_s=polymerisation_advance_timescale_s(d_star / 2.0, 0.2),
+    )
+    assert below.advance_is_the_slow_step is True
+    assert below.advance_over_capture > 1.0
+
+
+def test_252_the_edge_runs_below_stall_so_capacity_raises_velocity() -> None:
+    """The cup runs under load (below the free ceiling) but below stall, so capacity raises v."""
+    from canine_onc.escape.l6_the_basal_stage_is_not_contact_limited import (
+        the_edge_runs_below_stall,
+    )
+
+    stall = the_edge_runs_below_stall()
+    assert stall["the_edge_runs_under_load"] is True
+    assert stall["the_edge_is_below_stall_because_engulfment_completes"] is True
+    assert stall["below_stall_capacity_raises_velocity"] is True
+    # Measured cup velocity is below the single-filament free ceiling.
+    assert all(r < 1.0 for r in stall["loaded_over_free_fraction_of_ceiling"])
+
+
+def test_252_leans_scaffold_but_sets_no_clearance_value_and_moves_no_route() -> None:
+    """Contact leg ruled out, residual narrowed, lean to scaffold, yet L6 stays PARTIAL."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_basal_stage_is_not_contact_limited import (
+        basal_regime_claim,
+        decide_the_basal_regime,
+        the_residual_is_edge_crowding,
+        what_this_model_does_not_establish,
+    )
+
+    decision = decide_the_basal_regime()
+    assert decision["contact_leg_ruled_out"] is True
+    assert decision["the_lean"] == "the capacity-reachable (scaffold) reading"
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+
+    residual = the_residual_is_edge_crowding()
+    assert residual["it_is_unmeasured"] is True
+
+    binding = binding_subcompartment()
+    assert binding.cleared_systemically is False
+    assert binding.is_served_under_the_bar is False
+
+    limits = what_this_model_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    claim = basal_regime_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"

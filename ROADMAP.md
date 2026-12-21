@@ -371,14 +371,21 @@ its criteria are met — not because code was written. Status is mirrored in
       0.16-0.25, 0/5 governing rows)? The scaffold branch clears the three governing rows at induction
       <= 1.0 d, exactly where report 250's acute induction (1-4 h) lands. Report 169's conservative
       reading (basal contact-limited, PMID 18332220) is the sub-bar one, so L6 stays PARTIAL.
-- [ ] **Model the basal myosin-independent engulfment throughput: capacity-limited or contact-limited?**
-      This single biophysical quantity now decides L6's priming arm. The basal route is actin-
-      polymerisation-driven (Arp2/3 branched-network zippering, not myosin contraction); its
-      internalisation rate is either limited by polymerisation FLUX (ATP/G-actin dependent -> a
-      trained metabolic increase speeds it -> scaffold -> clears) or by contact frequency (-> myosin
-      -> fails). Report 169 measured only synaptic F-actin LOCALISATION (contact-tracking), not flux.
-      A rigorous actin-flux model of the myosin-independent zippering rate under a metabolic capacity
-      increase would decide it. Modeling question, not measurement.
+- [x] **Model the basal myosin-independent engulfment throughput: capacity-limited or contact-limited?**
+      DONE at report 252. A flux model rules out the CONTACT leg: bond capture by 2-D receptor
+      diffusion (`s²/4D_R`) is faster than pseudopod advance (`s/v`) by one to two orders of magnitude
+      at any opsonin density yielding a measurable phagocytic index (crossover `4 D_R/v = 0.27-4.0 µm`
+      vs opsonin spacing 10-100 nm; 20x mid-box). F-actin localisation invariance (PMID 18332220) is a
+      stock, not a flow, so it set no throughput ceiling. The model LEANS to the capacity-reachable
+      (scaffold) reading but on transferred constants and one unresolved quantity, so it is sub-bar:
+      L6 stays PARTIAL, no clearance value set.
+- [ ] **Model the leading-edge barbed-end/membrane-crowding saturation.** Report 252 narrowed the
+      residual to one quantity: is the pseudopod leading edge already saturated for engaged barbed
+      ends per unit membrane? Below saturation a below-stall network gains velocity from more barbed
+      ends and G-actin (capacity reaches throughput -> scaffold -> clears); at saturation added
+      filaments cannot engage the membrane (capacity does not reach velocity -> fails). A branched-
+      network density/membrane-engagement model under a trained-capacity increase would decide it.
+      Modeling question, not measurement.
 - [ ] **The binding stratum carries a MEASURED canine refutation of the direct arm (PMID 40702997).**
       A BBB-penetrant lomustine-containing regimen cleared the CSF 38-fold while the dog died with
       complete intraneural infiltration. This is real data that the direct-penetration arm does not
