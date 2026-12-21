@@ -290,6 +290,18 @@ its criteria are met — not because code was written. Status is mirrored in
       systematic citation audit has been named and the first time one is known to have changed a
       finding. The 365+ distinct PMIDs in `canine_onc` are the scope.
 
+- [ ] **Add a provenance field to `SubCompartment` and `ClosureConjunct`.** Report 241 shows this is
+      a precondition for anything else: the predicate that decides the programme verdict is the only
+      closure decision in the package that does not run through `Grade`, so a rigorous model cannot
+      reach it at any quality. Report 235 named the field for `ClosureConjunct`; report 241 adds
+      `SubCompartment` and the reason it matters most there. **Do not rewire the gate in the same
+      report that adds the field, and not in a report that also claims a closure.**
+- [ ] **Gate the seven ungated lymphoma routes, or declare the asymmetry permanent.** Report 231 found
+      that L3, L4, L5, L7, L8, L9 and L10 close on a sweep and carry no `ClosureConjunct` at all, and
+      report 241 declines to examine whether their closures would survive a gate. That is the
+      direction that would COST the programme standing rather than gain it, which is exactly why it
+      should be done rather than left.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

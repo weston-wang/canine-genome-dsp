@@ -7189,3 +7189,21 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - `cns_delivered_rate` **under-predicts** the one canine CSF measurement available, by 1.33× on the
   measured net rate and 2.02× on the derived gross, counting two of four agents. Report 234's named
   act of making it a conjunction would lower it further, away from the data. Recorded, unadjudicated.
+- **The predicate that decides the lymphoma programme's verdict is ungraded.** `binding_stratum_served`
+  reads `SubCompartment.is_served`, which reads two bare `bool | None` fields on a dataclass with
+  eleven fields and **no grade field at all**. Every other closure decision in the package runs a
+  `Claim` through `evidence.meets_bar`, which admits MEASURED, TRANSFERRED and DERIVED. This one does
+  not, so a rigorous model — which invariant 7 says in terms is sufficient to close a route — cannot
+  reach it at any quality. Report 241 reports this and deliberately does not fix it.
+- Report 241's bar-conformant reading of that gate is **its own construction**. No one has implemented
+  a gate that accepts a graded claim for clearance, so the comparison's second column is an argument
+  and not a running alternative.
+- Report 241 reads "the gate admits no grade" off the **absence** of a grade-typed field. A grade
+  asserted inside the prose `clearance_evidence` string would be invisible to the audit — and would
+  still not be typed, which is the point.
+- **A gate stricter than the bar is not thereby wrong.** Report 225 made this one stricter on purpose,
+  after verifying that the looser wiring flipped L6 to CLOSED and the programme to DURABLE on a single
+  factual correction. Report 241 describes that choice and does not condemn it.
+- Report 241 says nothing about report 231's **seven ungated lymphoma routes**, whose closures have
+  never been examined at conjunct resolution and might not survive a gate. That is the direction that
+  would cost the programme rather than help it, and it remains unexamined.

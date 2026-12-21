@@ -33808,3 +33808,159 @@ def test_240_the_limits_lead_with_n_equals_one():
     assert "Twenty-one days is a short observation" in blob
     assert "share an author is not independent corroboration" in blob
     assert "does not close L6" in blob
+
+
+# ---------------------------------------------------------------------------
+# Report 241: the deciding predicate is stricter than invariant 7's own bar, and
+# loosening it to exactly what the bar permits closes nothing.
+# ---------------------------------------------------------------------------
+
+
+def test_241_the_bar_admits_a_rigorous_model():
+    from canine_onc.escape.gate_semantics_audit import (
+        GRADES_THE_BAR_ADMITS,
+        the_bar_the_package_states,
+    )
+
+    b = the_bar_the_package_states()
+    # invariant 7 says in terms that a rigorous model closes a route; DERIVED is in the set
+    assert b["grades_that_close"] == GRADES_THE_BAR_ADMITS
+    assert set(GRADES_THE_BAR_ADMITS) == {"MEASURED", "TRANSFERRED", "DERIVED"}
+    assert b["a_rigorous_model_closes"] is True
+    assert "ASSUMED" in b["grades_that_do_not"]
+    assert "CONTRADICTED" in b["grades_that_do_not"]
+
+
+def test_241_the_deciding_gate_is_the_one_decision_that_is_ungraded():
+    from canine_onc.escape.gate_semantics_audit import the_gate_admits_less_than_the_bar
+
+    g = the_gate_admits_less_than_the_bar()
+    assert g["the_predicate"] == "binding_stratum_served"
+    assert g["which_reads"] == ("cleared_intraventricularly", "cleared_systemically")
+    # SubCompartment carries eleven fields and not one of them can hold a grade
+    assert g["subcompartment_fields"] == 11
+    assert g["fields_that_can_hold_a_grade"] == 0
+    assert g["grades_the_gate_admits"] == ()
+    assert g["the_gate_is_strictly_stricter"] is True
+    assert g["a_derived_claim_cannot_reach_it"] is True
+    assert g["current_values"] == {
+        "cleared_intraventricularly": False,
+        "cleared_systemically": False,
+        "is_served": False,
+    }
+    assert "report 235" in g["this_is_report_235s_defect_class"]
+
+
+def test_241_the_loose_reading_would_still_lack_a_bar_meeting_claim():
+    from canine_onc.escape.gate_semantics_audit import (
+        the_loose_reading_still_lacks_a_bar_meeting_claim,
+    )
+
+    loose = the_loose_reading_still_lacks_a_bar_meeting_claim()
+    assert loose["n_quantities"] == 2
+    assert loose["n_owned"] == 0
+    reports = {r for _q, _d, r in loose["reduced_to"]}
+    assert reports == {203, 207}
+    assert "3.48" in loose["the_measurement_route_saturates"]
+    assert "28.76%" in loose["the_deciding_quantity_is_unmeasured"]
+    assert "38.0-fold" in loose["the_systemic_refusal_strengthened"]
+    assert loose["so_a_bar_conformant_gate_would_also_refuse"] is True
+
+
+def test_241_l6_is_partial_under_either_reading():
+    from canine_onc.escape.gate_semantics_audit import (
+        l6_is_partial_under_either_reading,
+        the_two_readings,
+    )
+
+    readings = the_two_readings()
+    assert len(readings) == 2
+    strict, loose = readings
+    assert strict.reading.startswith("strict")
+    assert "completed observation" in strict.what_it_demands
+    assert loose.reading.startswith("bar-conformant")
+    assert "MEASURED, TRANSFERRED or DERIVED" in loose.what_it_demands
+
+    # the load-bearing result: the status does not depend on which reading is used, so the
+    # architecture hypothesis is retired and the deficit is the mechanism
+    inv = l6_is_partial_under_either_reading()
+    assert inv["statuses"] == ("PARTIAL", "PARTIAL")
+    assert inv["the_status_is_invariant_to_the_reading"] is True
+    assert inv["the_status"] == "PARTIAL"
+    assert "is not an artefact" in inv["what_this_retires"] or "It is not." in inv["what_this_retires"]
+    assert "a field, not a flip" in inv["what_it_leaves"]
+
+
+def test_241_a_reading_must_carry_a_real_status_and_a_reason():
+    import pytest as _pytest
+
+    from canine_onc.escape.gate_semantics_audit import ReadingOutcome
+
+    with _pytest.raises(ValueError):
+        ReadingOutcome(
+            reading="r", what_it_demands="d", why_unmet="because", l6_status="MOSTLY CLOSED"
+        )
+    with _pytest.raises(ValueError):
+        ReadingOutcome(reading="r", what_it_demands="d", why_unmet="  ", l6_status="PARTIAL")
+
+
+def test_241_it_rewires_nothing_and_says_why_in_order_of_force():
+    from canine_onc.escape.gate_semantics_audit import why_this_report_rewires_nothing
+
+    w = why_this_report_rewires_nothing()
+    # the strongest reason is that it would change nothing, not that it is forbidden
+    assert "no verdict consequence" in w["first_it_would_change_nothing"]
+    # report 225 verified the hazard empirically
+    assert "DURABLE" in w["second_the_hazard_is_one_edit_away"]
+    assert "same author who" in w["second_the_hazard_is_one_edit_away"]
+    assert "graded field" in w["third_the_bar_needs_a_field_first"]
+    assert "not also the one claiming" in w["what_would_make_rewiring_legitimate"]
+
+
+def test_241_the_claim_declares_that_the_loose_reading_is_its_own_construction():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.gate_semantics_audit import gate_semantics_claim
+
+    claim = gate_semantics_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 3
+    blob = " ".join(claim.provenance.stipulated_inputs)
+    assert "is not a gate anyone has implemented" in blob
+    assert "would still not be typed" in blob
+    assert "PARTIAL under either reading" in claim.statement
+
+
+def test_241_it_explains_a_refusal_without_lifting_it():
+    from canine_onc.escape.gate_semantics_audit import decide_gate_semantics
+
+    d = decide_gate_semantics()
+    assert d["closes_l6"] is False
+    assert d["route_moved"] is False
+    assert d["nothing_was_rewired"] is True
+    assert d["the_gate_is_stricter_than_the_bar"] is True
+    assert d["the_status_is_invariant_to_the_reading"] is True
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["program_closed"] == 9
+    assert d["program_open"] == 0
+    assert "not about a dog" in d["why_it_cannot_close"]
+    assert "were not failing against an artefact" in d["what_it_tells_the_programme"]
+
+
+def test_241_the_limits_decline_to_condemn_the_gate():
+    from canine_onc.escape.gate_semantics_audit import what_the_semantics_audit_does_not_establish
+
+    limits = what_the_semantics_audit_does_not_establish()
+    assert len(limits) == 6
+    blob = " ".join(limits)
+    # a gate stricter than the bar is conservative, and report 225 made it so on purpose
+    assert "does not show the gate is wrong" in blob
+    assert "describes rather than condemns" in blob
+    assert "an argument and not a running alternative" in blob
+    # and the direction that would cost the programme is named rather than avoided
+    assert "cost the programme rather than" in blob
+    assert "closes nothing" in blob

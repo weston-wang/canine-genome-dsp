@@ -8372,3 +8372,56 @@ harder to serve, not easier. It also costs the programme report 228's open readi
 an L5 or L8 route in a particular anatomy, both of which are CLOSED here. `cleared_systemically`
 STAYS FALSE, `binding_stratum_served` STAYS UNMET, L6 STAYS PARTIAL, THE PROGRAMME STAYS NOT DURABLE:
 9 CLOSED, 1 PARTIAL, 0 OPEN. A better-grounded False is still a False.**
+
+## Report 241 — the deciding gate is stricter than the bar, and that is not what holds L6
+
+Module: `canine_onc.escape.gate_semantics_audit` (15 exports, no typed constants). Inventoried here
+per AGENTS.md. This is **report 225's named-and-unbuilt gate-semantics audit**, distinct from report
+231's gate-**parity** audit, which asked whether L6's requirements match its siblings'. This asks
+whether the gate asks for the same *kind* of thing invariant 7 asks for.
+
+**Half one: the gate is stricter than the bar.** Invariant 7's bar is *real data OR a rigorous
+model*, implemented in `evidence.meets_bar`; `Grade.closes` is true for MEASURED, TRANSFERRED **and
+DERIVED**. Every closure decision in the package runs a `Claim` through it except one.
+`binding_stratum_served` reads `SubCompartment.is_served`, i.e. two bare `bool | None` fields — and
+**`SubCompartment` has 11 fields, 0 of which can hold a grade**. Its only justification is
+`clearance_evidence`, a prose string nothing types. So the predicate that decides the programme
+verdict is **the one closure decision in the package that is ungraded**, a DERIVED claim cannot reach
+it at any quality, and only a completed clearance *outcome* sets it True. That is report 235's
+"ungraded refutation" class on the decisive gate, and it is the structural reason a computational
+programme has not moved this conjunct: **the conjunct does not accept computation as a kind of
+evidence.**
+
+**Half two, and the one that matters: loosening it would close nothing.** Under a bar-conformant
+reading the conjunct needs bar-meeting evidence for a demonstrated endoneurial reach, which reduces to
+two quantities the package owns **neither** of — report 203's engagement fraction (1.33%–17.60% per
+cycle) and report 207's sustained expansion (3–109 days). The routes to owning them are each closed
+off by this programme's own later work: report 237's assay saturates **3.48×–10.43×** short, report
+238's deciding fibre areal fraction (28.76% threshold) **has not been measured**, and report 240
+*strengthened* the systemic refusal. **L6 is PARTIAL under both readings.**
+
+**What it retires:** the reasonable suspicion — raised by report 231's parity finding and natural
+after forty reports — that L6's PARTIAL is an artefact of its wiring. It is not.
+**What it leaves:** a field, not a flip. `SubCompartment` and `ClosureConjunct` both need somewhere to
+put a grade before any gate here can tell a rigorous model from an assertion; that is report 235's
+named-and-unbuilt provenance field, a *precondition* for a bar-conformant gate rather than a route to
+one.
+
+**Why nothing was rewired,** in order of force: it would change no verdict; report 225 verified that
+correcting the delivery boolean alone flipped the programme to DURABLE, so any loosening sits one edit
+from that hazard and the edit would be made by the author who wants the route closed; and a gate that
+accepts DERIVED needs the graded field first. Legitimate rewiring requires the field, a bar-meeting
+claim, and a report that is **not also the one claiming the closure**.
+
+**It does not condemn the gate.** Stricter-than-necessary is conservative and report 225 made it so
+deliberately. The bar-conformant column is this report's construction, not a running alternative. And
+it says nothing about report 231's seven ungated lymphoma routes, whose closures might **not** survive
+a gate — the direction that would cost the programme rather than help it.
+
+**Detector state: every pin at baseline, none repinned.** `duplicate_ownership` 15,
+`prose_only_values` 11, `unowned_rate_literals` 1, `no_drift_detected` True, bounds 24 / unenforced 0,
+`kind_agreement_scan` 6, `constants_with_an_inferable_kind` 301, `the_converse_propagated` 16, shape
+census 318 definitions / 301 names / 124 non-scalar / 0 defects. `escape.__all__` 3669.
+
+**NOTHING WAS REWIRED AND NOTHING CLOSED. L6 STAYS PARTIAL ON `binding_stratum_served` UNDER EITHER
+READING OF IT. THE PROGRAMME STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
