@@ -126,6 +126,22 @@ its criteria are met — not because code was written. Status is mirrored in
       brain, so that failure points at pharmacodynamics rather than access — i.e. at L5 or L8,
       both of which are closed, with the scope question that raises.
 
+- [ ] **Re-read reports 122 and 123** and check whether the intraparenchymal stratum's clearance
+      evidence carries the same necropsy-ascertainment weakness report 228 found in the nerve
+      stratum's. If it does, a second stratum's clearance evidence is weaker than recorded.
+- [ ] **Show whether L5's and L8's closure scope reaches the endoneurium.** Report 228 left the
+      nerve stratum's character UNDETERMINED between a sanctuary, an inadequate regimen and an
+      L5/L8 route. If the classification resolves toward L5 or L8, each closure's `scope_fraction`
+      and `scope_basis` must be shown to cover that sub-population; neither was written with it in
+      mind.
+- [ ] **A kind inference that checks a constant holds a SCALAR**, not merely a number. Report 228
+      typed a two-tuple bracket with a scalar kind; the kind was right, so the gap is latent rather
+      than wrong, but the same shape with the wrong kind would pass unnoticed.
+- [ ] **The systematic citation audit**, now offered four times. Report 228 read five papers in
+      full that a hundred reports had cited by abstract fragment, and they said materially less
+      than the citations implied. 360+ distinct PMIDs in `canine_onc` have never been checked this
+      way.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

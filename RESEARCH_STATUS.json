@@ -3231,6 +3231,22 @@
         "does_not_establish": "that the stratum is CLEARED. Arrival, however well quantified, is not clearance, and the deciding cell -- cellular diapedesis -- is untouched",
         "verdict_movement": "none. closed 9, partial ('L6',), open (), verdict NOT DURABLE, conjunction_holds False. Access-table census moves NOT_REACHED 5->4 and EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED 1->2",
         "direction_of_finding": "new evidence; a route barred a priori becomes priceable and remains unpriced"
+      },
+      {
+        "id": "CP-202",
+        "capability": "Censused the WHOLE canine neurolymphomatosis literature in full and established a negative result: no dog in it failed only in the nerve, so the observation that would make L6's binding stratum a sanctuary has never been made in a dog",
+        "module": "canine_onc.escape.l6_no_dog_failed_only_in_the_nerve",
+        "report": "reports/228_no_dog_failed_only_in_the_nerve.md",
+        "claim_level": "computationally_predicted",
+        "grade": "MEASURED (dog) for the case census and cohort sizes; the compartment-failure rate in the power table is STIPULATED and swept, owned by nothing",
+        "the_census": "PubMed indexes seven papers for neurolymphomatosis in dogs; two are excluded with reasons (PMID 22964430 feline, PMID 168723 a 1975 avian/reticulum-cell review) and five are the canine case material plus a 37-dog necropsy cohort. Of those five, TWO dogs were treated and ZERO showed compartment-specific failure. PMID 24419974's lomustine with irradiation failed against bulk disease in liver, pancreas, kidneys and a large caudal thoracic mass -- it failed EVERYWHERE, so it carries no compartment-specific signal; PMID 40702997's regimen is NOT NAMED and its CSF pleocytosis went from marked to MILD",
+        "why_the_absence_is_uninformative": "twice over. Underpowered: at two treated dogs a sanctuary acting in half of treated animals is missed a quarter of the time, and 9/5/3/2 treated dogs are needed for 95% confidence at stipulated rates of 0.3/0.5/0.7/0.9. And ascertained on death: every report is necropsy-confirmed, so a dog whose nerve compartment CLEARED generates no report at all and the counter-example cannot appear whatever the truth is. More necropsy cases move the power and not the conditioning",
+        "what_moved": "only the recorded EVIDENCE behind the nerve stratum's cleared_systemically, narrowed to what the two cases support. The boolean stays False -- PMID 24419974 is a real negative outcome. Narrowing a refusal is not promoting it",
+        "what_did_not_move": "the stratum's existence (five independent canine reports across both lineages plus the 37-dog cohort) and the route. Its CHARACTER is now explicitly UNDETERMINED between a true sanctuary, an inadequate regimen, and an L5/L8 route expressed in a particular anatomy -- three readings the census cannot separate",
+        "route_status": "L6 PARTIAL; binding_stratum_served unmet; programme NOT DURABLE; conjunction_holds False. UNDETERMINED is not CLOSED: absence of a sanctuary demonstration is not a demonstration of service",
+        "falsification": "one treated dog in documented systemic remission with progressive neurolymphomatosis would establish the sanctuary; a treated dog whose nerve compartment cleared would refute it. By the ascertainment argument this literature structurally cannot contain the second. The study needed is the one PMID 27511313 asks for in its own last line -- a prospective cohort with per-compartment response assessment in treated dogs",
+        "detector_state": "constants_with_an_inferable_kind 290 -> 292; both new types CORRECT (first time in three reports). One is a two-tuple bracket typed with a scalar kind -- the latent gap report 227 named, not a new mistype. All other pins unchanged, including stale_claim_census 14/14 and audit_dependent_quantities no_drift_detected",
+        "limits": "does not close L6; does not establish the stratum is NOT a sanctuary; does not re-read reports 122/123, which ground the intraparenchymal stratum's clearance evidence and may carry the same ascertainment weakness; does not show L5's or L8's scope reaches the endoneurium; does not resolve why lomustine failed -- the answer is that the case cannot tell us; and performs no audit of whether the package's other 360+ PMIDs are read as fully as these five were"
       }
     ],
     "proposed": [

@@ -7691,3 +7691,39 @@ CLEARANCE and arrival is not clearance. What changed: the solute route into the 
 PRICEABLE FOR THE FIRST TIME, having been barred a priori by a mistyped cell and by report 126's
 corollary. The one quantity now needed is a canine lymphoma kill rate for a taxane arm against the
 0.099/day guarded bar. L6 stays PARTIAL, the programme stays NOT DURABLE.
+
+## Report 228 — no dog failed only in the nerve
+
+Report 227 left one question: why did lomustine with irradiation fail in PMID 24419974? Reading the
+whole canine neurolymphomatosis literature in full -- five canine papers, two excluded with reasons
+from the seven PubMed indexes -- answers it only in the negative. The literature holds **two treated
+dogs**. PMID 24419974's regimen failed against bulk disease in liver, pancreas, kidneys *and* a
+large caudal thoracic mass: it failed EVERYWHERE, and a regimen that fails everywhere discriminates
+nothing, because there is no compartment in which it worked. PMID 40702997's regimen is NOT NAMED by
+its report and its CSF pleocytosis went from marked to MILD -- an improvement in the one compartment
+measured. **Zero compartment-specific failures.** A sanctuary is DIFFERENTIAL failure, and the
+observation that would establish one here has never been made in a dog.
+
+The absence is uninformative twice over. Underpowered: at two treated dogs, a sanctuary acting in
+half of all treated animals is missed a quarter of the time; 9/5/3/2 treated dogs are needed for 95%
+confidence at stipulated per-dog rates of 0.3/0.5/0.7/0.9 (no rate is owned; the table spans the
+range to show the conclusion is rate-independent). And ascertained on death: every report is
+necropsy-confirmed, so a dog whose nerve compartment CLEARED generates no report at all. The
+literature is conditioned on the outcome. Underpowering is fixed by more cases; ascertainment is
+not.
+
+`cleared_systemically` stays False -- PMID 24419974 is a real negative outcome and the boolean
+records it -- and only the recorded EVIDENCE is narrowed, to what the two cases actually support.
+Narrowing a refusal is not promoting it. The stratum's existence is untouched (five independent
+canine reports across both lineages plus a 37-dog necropsy cohort); its CHARACTER is now explicitly
+**UNDETERMINED**, with three live readings the census cannot separate: a true sanctuary, an
+inadequate regimen, or an L5/L8 route expressed in a particular anatomy. `constants_with_an_
+inferable_kind` moved 290 -> 292 and for the first time in three reports both new types are CORRECT;
+one is a two-tuple bracket typed with a scalar kind, which is the latent gap report 227 named rather
+than a new mistype.
+
+NO ROUTE CLOSES, AND NONE OPENS. UNDETERMINED is not CLOSED: absence of a sanctuary demonstration is
+not a demonstration of service. `binding_stratum_served` stays unmet, L6 stays PARTIAL, the
+programme stays NOT DURABLE. The study the route needs is the one PMID 27511313 asks for in its own
+last line -- a prospective cohort with per-compartment response assessment in treated dogs. Nothing
+computational substitutes for it: the missing thing is an observation, not a magnitude.

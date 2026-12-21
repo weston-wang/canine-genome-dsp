@@ -6793,3 +6793,32 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   dimensionless but not a number at all, so the inference must check that a constant holds a value
   before assigning it a kind. CANINE_TAXANE_HALF_LIFE_HOURS -> TIME_DAYS is the fourth instance of
   report 178's unit-within-dimension gap. Neither constant was renamed.
+- Report 227's open question is answered only in the negative. The whole canine
+  neurolymphomatosis literature is five papers (two excluded with reasons from the seven PubMed
+  indexes), and it contains **two treated dogs**. One (PMID 24419974, lomustine with irradiation)
+  failed against bulk disease in liver, pancreas, kidneys and a large caudal thoracic mass -- it
+  failed EVERYWHERE, so it carries no compartment-specific signal. The other (PMID 40702997) was
+  given a regimen the report does not name and its CSF pleocytosis went from marked to MILD. So
+  **no dog in the literature failed only in the nerve** -- the observation that would establish a
+  sanctuary has never been made in a dog.
+- That absence is uninformative twice over, and the second reason is not fixable by more cases.
+  With two treated dogs, a sanctuary producing compartment-specific failure in half of all treated
+  animals would be missed a quarter of the time (9/5/3/2 treated dogs are needed for 95%
+  confidence at stipulated rates of 0.3/0.5/0.7/0.9; no rate is owned and the table spans the
+  range). More decisively, every report is necropsy-ascertained: a dog whose nerve compartment
+  CLEARED generates no neurolymphomatosis report at all, so the counter-example cannot appear in
+  this literature whatever the truth is.
+- Consequently the nerve stratum's `cleared_systemically` stays False -- PMID 24419974 is a real
+  negative outcome -- but its recorded evidence is NARROWED to what the two cases support: that no
+  case of clearance appears in a literature conditioned on death, NOT that an adequate systemic arm
+  failed here specifically. The stratum's EXISTENCE is untouched; its **sanctuary character is
+  UNDETERMINED**, with three live readings the census cannot separate (true sanctuary, inadequate
+  regimen, or an L5/L8 route in a particular anatomy). UNDETERMINED is not CLOSED:
+  `binding_stratum_served` stays unmet and the programme stays NOT DURABLE.
+- Reports 122 and 123 ground the INTRAPARENCHYMAL stratum's clearance evidence and were not
+  re-read at report 228. If they carry the same ascertainment weakness, a second stratum's
+  clearance evidence is weaker than recorded. This is now an obvious thing to check and it has not
+  been checked.
+- Five papers that a hundred reports cited by abstract fragment turned out, on being read in full,
+  to say materially less than the citations implied. The systematic citation audit across the 360+
+  distinct PMIDs in `canine_onc` has now been offered four times and is still not done.

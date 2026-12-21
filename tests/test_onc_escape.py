@@ -23275,7 +23275,13 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # prose string given a kind, which is a new shape: the inference does not check that a
     # constant holds a number. Inventoried in the_two_constants_this_module_mistypes; neither
     # constant was renamed.
-    assert result["constants_with_an_inferable_kind"] == 290
+    # 290 -> 292 at report 228, and both new types are CORRECT:
+    # CANINE_NEURAL_INVOLVEMENT_PRIMARY_FRACTION and ..._SECONDARY_FRACTION are both population
+    # fractions and are both typed POPULATION_FRACTION. The second is a two-tuple bracket rather
+    # than a scalar, which the inference does not notice -- the same unbuilt check report 227
+    # named (the inference does not verify that a constant holds a number), met here by a
+    # constant whose kind is right anyway, so it is a latent gap and not a mistype.
+    assert result["constants_with_an_inferable_kind"] == 292
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -31325,3 +31331,152 @@ def test_report_227_a_quoted_claim_needed_a_verdict_of_its_own() -> None:
     assert census["unmatched"] == ()
     assert census["confirmed_stale"] == 6
     assert census["dismissed"] == 8
+
+
+def test_report_228_no_dog_in_the_literature_failed_only_in_the_nerve() -> None:
+    """The census. Five canine reports, two treated dogs, zero sanctuary observations."""
+    c = escape.the_case_census()
+    assert c["n_reports"] == 5
+    assert c["n_treated"] == 2
+    assert c["n_with_compartment_specific_failure"] == 0
+    assert c["no_dog_failed_only_in_the_nerve"] is True
+    assert set(c["pmids"]) == {24419974, 40702997, 21900543, 30129396, 27511313}
+    assert c["the_one_that_failed_everywhere"] == 24419974
+    assert c["the_one_that_improved_where_it_was_measured"] == 40702997
+    assert "MARKED to MILD" in c["what_the_improvement_was"]
+    # the two excluded papers are named with reasons rather than silently dropped
+    assert set(c["excluded_from_the_census"]) == {22964430, 168723}
+    assert "feline" in c["excluded_from_the_census"][22964430]
+    assert "it is the literature" in c["the_search_is_complete"]
+
+    # the one that grounds the refusal hardest failed systemically
+    from canine_onc.escape.l6_no_dog_failed_only_in_the_nerve import NEUROLYMPHOMATOSIS_CASES
+
+    ueno = next(x for x in NEUROLYMPHOMATOSIS_CASES if x.pmid == 24419974)
+    assert ueno.treated is True
+    assert "lomustine" in ueno.regimen
+    assert "caudal thorax" in ueno.systemic_disease_at_death
+    assert ueno.compartment_specific_failure is False
+    assert "failed EVERYWHERE" in ueno.why or "ineffective EVERYWHERE" in ueno.why
+
+
+def test_report_228_an_untreated_dog_cannot_show_a_treatment_failure() -> None:
+    """The dataclass enforces the discrimination the census exists to make."""
+    from canine_onc.escape.l6_no_dog_failed_only_in_the_nerve import CaseRecord
+
+    with pytest.raises(ValueError, match="untreated dog cannot show"):
+        CaseRecord(
+            pmid=1,
+            source="s",
+            treated=False,
+            regimen="none",
+            systemic_disease_at_death="x",
+            compartment_specific_failure=True,
+            why="w",
+        )
+    with pytest.raises(ValueError, match="state the regimen"):
+        CaseRecord(
+            pmid=1,
+            source="s",
+            treated=True,
+            regimen="  ",
+            systemic_disease_at_death="x",
+            compartment_specific_failure=False,
+            why="w",
+        )
+
+
+def test_report_228_the_absence_is_uninformative_twice_over() -> None:
+    """Underpowered at two dogs, and ascertained on death. The second is not fixable."""
+    import math
+
+    from canine_onc.escape.l6_no_dog_failed_only_in_the_nerve import (
+        treated_dogs_needed_to_see_one,
+    )
+
+    p = escape.the_literature_is_conditioned_on_death()
+    assert p["n_treated_dogs_in_the_whole_literature"] == 2
+    assert p["the_absence_is_not_evidence_either_way"] is True
+    table = p["power_table"]
+    assert len(table) == 4
+    # a sanctuary acting in half of treated animals is missed a quarter of the time at n=2
+    half = next(r for r in table if r["stipulated_compartment_failure_rate"] == 0.5)
+    assert math.isclose(half["probability_of_seeing_none_in_the_treated_dogs"], 0.25)
+    assert math.isclose(half["treated_dogs_needed_to_see_one"], math.log(0.05) / math.log(0.5))
+    assert half["treated_dogs_needed_to_see_one"] > 2.0
+    # monotone: a rarer sanctuary needs more dogs and is missed more often
+    rates = [r["stipulated_compartment_failure_rate"] for r in table]
+    assert rates == sorted(rates)
+    misses = [r["probability_of_seeing_none_in_the_treated_dogs"] for r in table]
+    needed = [r["treated_dogs_needed_to_see_one"] for r in table]
+    assert misses == sorted(misses, reverse=True)
+    assert needed == sorted(needed, reverse=True)
+    # the rate is stipulated and swept, not owned
+    assert "no value of the rate is owned" in p["the_rate_is_stipulated_and_swept"]
+    with pytest.raises(ValueError):
+        treated_dogs_needed_to_see_one(0.0)
+    with pytest.raises(ValueError):
+        treated_dogs_needed_to_see_one(1.0)
+    # and ascertainment dominates power
+    assert "necropsy" in escape.THE_ABSENCE_IS_ASCERTAINED_ON_DEATH
+    assert "whatever the truth is" in escape.THE_ABSENCE_IS_ASCERTAINED_ON_DEATH
+    assert "more necropsy cases move the power and not the conditioning" in (
+        p["why_ascertainment_dominates_power"]
+    )
+
+
+def test_report_228_the_boolean_stays_false_and_only_its_grounds_narrow() -> None:
+    """Narrowing a refusal is not promoting it, and the module says which it did."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+
+    w = escape.what_the_false_actually_records()
+    assert w["it_stays_false"] is True
+    assert "24419974" in w["why_it_stays"]
+    assert "ADEQUATE systemic arm" in w["what_it_does_not_record"]
+    assert "report 034" in w["why_this_is_not_a_promotion"]
+
+    nerve = binding_subcompartment()
+    assert nerve.cleared_systemically is False
+    assert nerve.is_served is False
+    assert "NARROWED AT REPORT 228" in nerve.clearance_evidence
+    assert "failed" in nerve.clearance_evidence and "EVERYWHERE" in nerve.clearance_evidence
+    assert "NOT NAMED" in nerve.clearance_evidence
+    assert "l6_no_dog_failed_only_in_the_nerve" in nerve.clearance_evidence
+
+
+def test_report_228_the_sanctuary_character_is_undetermined_and_the_verdict_holds() -> None:
+    """Existence is settled; classification is not; and undetermined is not closed."""
+    u = escape.sanctuary_character_is_undetermined()
+    assert u["the_stratum_exists"] is True
+    assert u["the_sanctuary_character"] == "UNDETERMINED"
+    assert "not that the compartment is served" in u["what_undetermined_means_here"]
+    assert "L5" in u["the_alternative_classification"]
+    assert "L8" in u["the_alternative_classification"]
+    assert "not grounds to call it closed" in u["why_the_verdict_does_not_move"]
+
+    d = escape.decide_no_dog_failed_only_in_the_nerve()
+    assert d["clearance_boolean_moved"] is False
+    assert d["clearance_evidence_narrowed"] is True
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["conjunction_holds"] is False
+
+    # the decisive observation is named, finite, and explicitly not a number
+    obs = escape.the_decisive_observation()
+    assert "systemic remission" in obs["the_observation"]
+    assert "categorical, not quantitative" in obs["why_it_is_not_a_number"]
+    assert "prospective studies are needed" in obs["the_prospective_study_its_own_taxonomy_calls_for"]
+
+    claim = escape.no_dog_failed_only_in_the_nerve_claim()
+    assert claim.provenance.grade is Grade.MEASURED
+    assert "negative-result" in claim.tags
+    assert "ascertainment" in claim.tags
+    assert len(claim.provenance.stipulated_inputs) == 2
+
+    limits = escape.what_this_census_does_not_establish()
+    assert len(limits) == 8
+    assert any("does not close L6" in x for x in limits)
+    assert any("is NOT a sanctuary" in x for x in limits)
+    assert any("122 and 123" in x for x in limits), "the sibling evidence is flagged for checking"

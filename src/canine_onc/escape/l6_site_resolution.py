@@ -431,11 +431,18 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         cleared_intraventricularly=False,
         cleared_systemically=False,
         clearance_evidence=(
-            "systemically: SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_COMPARTMENT -- PMID 40702997 "
-            "(chemotherapy, no improvement, persistent pleocytosis) and PMID 24419974 (lomustine "
-            "plus irradiation, 'ineffective'), both necropsy-confirmed, both MEASURED in dogs. "
-            "Intraventricularly: report 223 refuted migration and diffusion from CSF into distal "
-            "endoneurium, DERIVED. Report 226 moved this out of a source comment"
+            "systemically: two dogs were given therapy and died with intraneural disease, both "
+            "necropsy-confirmed, both MEASURED. NARROWED AT REPORT 228 to what those two cases "
+            "support. PMID 24419974's lomustine with irradiation was ineffective against bulk "
+            "disease in liver, pancreas, kidneys and a large caudal thoracic mass -- it failed "
+            "EVERYWHERE, so it carries no compartment-specific signal. PMID 40702997's regimen is "
+            "NOT NAMED by its report and its CSF went from marked to MILD pleocytosis, an "
+            "improvement in the one compartment that was measured. So this records that no case of "
+            "clearance appears in a literature conditioned on death -- NOT that an adequate "
+            "systemic arm failed here specifically; no canine case shows that. See "
+            "l6_no_dog_failed_only_in_the_nerve. Intraventricularly: report 223 refuted migration "
+            "and diffusion from CSF into distal endoneurium, DERIVED. Report 226 moved this out of "
+            "a source comment"
         ),
     ),
 )
