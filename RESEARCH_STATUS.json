@@ -3740,6 +3740,14 @@
         "falsifier": "A measurement that the pseudopod leading edge is already barbed-end/membrane-crowding saturated (added barbed ends and G-actin do not raise advance velocity) would restore the contact/tension reading and refute the lean. A canine phagocytic-cup pseudopod velocity or receptor lateral diffusion far outside the transferred ranges would move the crossover.",
         "limits": "All constants transferred human/in-vitro, order-of-magnitude, used only to a one-to-two-order margin; none canine; governing-stratum canine opsonin density unmeasured. Capture modelled as diffusion-limited 2-D search. Below-stall assumption from engulfment completing, not quantified. Sets no clearance value, moves no route; concerns the immunophagocytic arm only (the direct arm carries a separate MEASURED canine refutation, PMID 40702997).",
         "report": "reports/252_the_basal_stage_is_not_contact_limited.md"
+      },
+      {
+        "id": "CP-228",
+        "claim": "L6 (lymphoma immunophagocytic priming arm): the first effector-cell-class transfer detector (sibling of report 246's molecule-class detector) run against report 160's limit 4 finds that the alkylator-induced phagocytosis increase's EXISTENCE is CLEAN (measured in primary microglia, PMID 32198351) but its MAGNITUDE bracket (0.15-0.70) is CLASS_CHANGED -- a differentiated-THP-1 number applied to microglia. Direction unmeasured. No route moved; L6 stays PARTIAL.",
+        "evidence": "l6_the_magnitude_is_a_cell_class_transfer.decide_the_cell_class_transfer(): existence CLEAN, magnitude CLASS_CHANGED, limit-4 retired, read live from l6_priming_term's ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET and what_the_priming_term_does_not_show()[3]. PMID 32198351 (von Roemeling et al., Nat Commun 11:1508, 2020). Defect class named by report 208; detector pattern from report 246.",
+        "falsifier": "A measured fractional phagocytosis-index increase in primary (or canine) microglia that differs materially from the THP-1 bracket would replace the stipulated magnitude; a measured microglial magnitude at or above the THP-1 value would remove the adverse-direction concern.",
+        "limits": "Direction unmeasured; the detector assigns none. Existence measured in primary microglia, not canine. Applied to report 160's bracket only, not swept across the package. A corrected magnitude would not by itself close the route (the binding-stratum conjunct is unmet for the separate reasons reports 169 and 252 give). Sets no clearance value, moves no route.",
+        "report": "reports/253_the_magnitude_is_a_cell_class_transfer.md"
       }
     ],
     "proposed": [

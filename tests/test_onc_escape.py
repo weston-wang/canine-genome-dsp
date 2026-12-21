@@ -35865,3 +35865,88 @@ def test_252_leans_scaffold_but_sets_no_clearance_value_and_moves_no_route() -> 
     claim = basal_regime_claim()
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.provenance.scope == "population"
+
+
+def test_253_the_existence_transfers_clean_and_the_magnitude_does_not() -> None:
+    """The phenomenon is measured in microglia (CLEAN); the magnitude is a monocytic-line number."""
+    from canine_onc.escape.l6_the_magnitude_is_a_cell_class_transfer import (
+        the_priming_magnitude_transfers,
+    )
+
+    transfers = {t.quantity.split()[0]: t for t in the_priming_magnitude_transfers()}
+    existence = next(t for t in the_priming_magnitude_transfers() if "existence" in t.quantity)
+    magnitude = next(t for t in the_priming_magnitude_transfers() if "magnitude" in t.quantity)
+    assert existence.verdict == "CLEAN"
+    assert existence.is_flagged is False
+    assert magnitude.verdict == "CLASS_CHANGED"
+    assert magnitude.is_flagged is True
+    assert magnitude.measured_on == "differentiated monocytic line"
+    assert magnitude.applied_to == "CNS-resident microglia"
+    assert "existence" in transfers and "magnitude" in transfers
+
+
+def test_253_an_unnamed_effector_class_is_refused() -> None:
+    """A transfer naming an effector class outside the controlled vocabulary is rejected."""
+    from canine_onc.escape.l6_the_magnitude_is_a_cell_class_transfer import CellClassTransfer
+
+    with pytest.raises(ValueError):
+        CellClassTransfer(
+            quantity="x",
+            measured_on="some unnamed cell",
+            applied_to="CNS-resident microglia",
+            source="nowhere",
+        )
+
+
+def test_253_it_is_report_160s_limit_4_read_live() -> None:
+    """The flagged transfer is exactly report 160's limit 4, and the bracket is read live."""
+    from canine_onc.escape.l6_priming_term import ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET
+    from canine_onc.escape.l6_the_magnitude_is_a_cell_class_transfer import (
+        report_160s_limit_4_is_this_transfer,
+    )
+
+    match = report_160s_limit_4_is_this_transfer()
+    assert match["limit_4_names_a_monocytic_to_microglia_transfer"] is True
+    assert match["limit_4_concedes_existence_in_microglia"] is True
+    assert match["the_bracket_it_prices_on"] == ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET
+    assert match["magnitude_verdict"] == "CLASS_CHANGED"
+    assert match["existence_verdict"] == "CLEAN"
+
+
+def test_253_the_direction_is_refused() -> None:
+    """The detector records both mechanism considerations and refuses to assign a direction."""
+    from canine_onc.escape.l6_the_magnitude_is_a_cell_class_transfer import (
+        the_direction_is_unmeasured,
+    )
+
+    direction = the_direction_is_unmeasured()
+    assert direction["direction_is_measured"] is False
+    assert direction["both_are_mechanism_based_inferences_not_measurements"] is True
+    assert direction["the_detector_refuses_to_assign_a_direction"] is True
+
+
+def test_253_sets_no_clearance_value_and_moves_no_route() -> None:
+    """L6 stays PARTIAL, the binding sub-compartment's booleans are untouched, claim is DERIVED."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_magnitude_is_a_cell_class_transfer import (
+        cell_class_claim,
+        decide_the_cell_class_transfer,
+        what_this_cell_class_audit_does_not_establish,
+    )
+
+    decision = decide_the_cell_class_transfer()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+    assert decision["report_160_limit_4_retired"] is True
+
+    binding = binding_subcompartment()
+    assert binding.cleared_systemically is False
+    assert binding.is_served_under_the_bar is False
+
+    limits = what_this_cell_class_audit_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    claim = cell_class_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"

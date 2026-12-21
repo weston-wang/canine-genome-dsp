@@ -392,12 +392,13 @@ its criteria are met — not because code was written. Status is mirrored in
       serve the compartment; it does NOT bind the CD47-primed arm (that regimen lacked CD47 blockade).
       Closing the stratum requires an immunophagocytic arm whose rigorous model clears the governing
       stratum -- which, per the stage-attribution item above, it does not yet do.
-- [ ] **Read report 160's limit 4: the THP-1-to-microglia magnitude transfer.** Report 248 mis-cited
-      the exposure objection as limit 4 and so never read the real one. PMID 32198351 shows the
-      effect EXISTS in primary microglia but gives its magnitude for differentiated THP-1 against
-      human glioma lines; the 0.15-0.70 bracket the whole priming arm rests on is the THP-1 number.
-      This is a cell-class transfer of the same shape report 246's detector was built for, and the
-      detector has never been run against it.
+- [x] **Read report 160's limit 4: the THP-1-to-microglia magnitude transfer.** DONE at report 253.
+      Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
+      ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
+      microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1
+      number applied to microglia). Direction unmeasured; a fractional-index framing mitigates while
+      microglia's high constitutive phagocytosis argues it could be adverse. No route moved; L6 stays
+      PARTIAL. The arm's numeric foundation is a cell-class transfer the PARTIAL status already carries.
 - [x] **Examine report 211's load-bearing additivity assumption.** DONE at report 248 and retired.
       The addition is competing risks, where hazards add exactly, not an independence assumption;
       and the interaction's sign is measured positive (PMID 32198351, calreticulin translocation

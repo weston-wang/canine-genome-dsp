@@ -7442,3 +7442,18 @@ Module `l6_the_basal_stage_is_not_contact_limited`. Builds the actin-flux model 
 - **Concerns the immunophagocytic arm only.** The MEASURED canine refutation of the direct arm (PMID
   40702997) is untouched.
 - **L6 stays PARTIAL on `binding_stratum_served`; programme NOT DURABLE.** No clearance value set.
+
+## Report 253 — the priming magnitude is an effector-cell-class transfer; direction unmeasured
+
+Module `l6_the_magnitude_is_a_cell_class_transfer`. First effector-cell-class detector in the package.
+
+- **The magnitude bracket (0.15–0.70) is a monocytic-line (THP-1) number applied to microglia.**
+  CLASS_CHANGED; it is the number report 160 priced the arm on, and report 160 declared the
+  stipulation as its own limit 4. The detector confirms and classifies it.
+- **The direction is unmeasured.** A fractional-index framing mitigates the transfer; microglia's
+  high constitutive phagocytosis argues the fractional increase could be smaller (adverse). Both are
+  mechanism-based inferences; no corrected number is assigned.
+- **The existence transfers cleanly, but not to the dog.** The phenomenon is measured in primary
+  microglia (PMID 32198351) — not canine microglia; the species transfer is the ordinary declared one.
+- **The detector is applied to report 160's bracket only**, not swept across the package.
+- **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.

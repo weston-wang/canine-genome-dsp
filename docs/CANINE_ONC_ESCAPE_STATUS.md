@@ -9085,3 +9085,35 @@ typed-constant census 301/318 unchanged.
 value set; `binding_subcompartment().cleared_systemically` and `.is_served_under_the_bar` stay
 `False`. CP-227. Credit: reports 165, 169, 251; transferred actin biophysics (Pollard 1986; Mogilner
 & Oster 1996; Herant, Heinrich & Dembo 2006).
+
+---
+
+## Report 253 — the first effector-cell-class detector, run against report 160's limit 4
+
+Module `l6_the_magnitude_is_a_cell_class_transfer`. Report 208 named *molecule-class transfer* as a
+defect class and report 246 built its detector; the sibling class **effector-cell-class transfer**
+was never built. Report 160's limit 4 names one and the package never ran a detector against it. This
+builds the detector and runs it.
+
+**What it finds.** The priming arm's requirement-clearing rests on one bracket,
+`ALKYLATOR_PHAGOCYTOSIS_INCREASE_BRACKET = (0.15, 0.70)` (read live). The detector decomposes it:
+
+- **Existence — CLEAN.** PMID 32198351 demonstrated the alkylator-induced, calreticulin/LRP1-mediated
+  phagocytosis increase *in primary microglia*, the CNS-resident effector this route uses. The
+  phenomenon is measured in the target effector class; the arm is not resting on a cross-class
+  extrapolation of a phenomenon.
+- **Magnitude — CLASS_CHANGED.** The bracket (0.15–0.70) is a differentiated-monocytic-line (THP-1)
+  number against human glioma lines, applied to microglia. This is report 160's own limit 4.
+
+**Direction unmeasured.** The measured quantity is a *fractional* index increase, which normalises to
+baseline (mitigating) — but a fractional increase shrinks near a cell's recognition ceiling, and
+microglia are high-constitutive phagocytes, so the microglial magnitude could be *smaller* than the
+monocytic one (aggravating). Both are mechanism-based inferences, not measurements; the detector
+refuses to assign a direction.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set. The audit confirms the arm's numeric foundation is an effector-cell-class transfer whose
+direction is unknown — a load-bearing optimism the arm's PARTIAL status already carries — and retires
+the roadmap's "read report 160's limit 4" item. Census 301/318, `unowned_rate_literals` 1,
+`prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — all unchanged.
+CP-228. Credit: reports 160 (PMID 32198351), 208, 246.
