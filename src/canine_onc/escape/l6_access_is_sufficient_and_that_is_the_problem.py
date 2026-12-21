@@ -50,7 +50,9 @@ roadmap item. Moving an unresolved stratum into a route whose closure may not co
 relocates an open problem rather than closing one.
 
 **Why none of this moves the conjunct, by design.** ``binding_stratum_served`` reads
-``SubCompartment.is_served``, which is the CLEARANCE booleans. Report 225 rewired it there
+``SubCompartment.is_served``, which is the CLEARANCE booleans (CORRECTED AT REPORT 243: it now
+reads ``is_served_under_the_bar``, those same booleans conjoined with a typed grade each; the
+reading below is unaffected, since the gate still reads clearance). Report 225 rewired it there
 deliberately, having verified that correcting a single DELIVERY boolean would flip the
 conjunct to met, L6 to CLOSED and the programme to DURABLE -- "a correction of fact would
 have manufactured a durability verdict, which invariant 7 forbids". Everything this report
@@ -147,7 +149,8 @@ NO_EXPOSURE_RESPONSE_MODEL_IS_FITTED: str = (
 )
 
 THE_ARCHITECTURE_REFUSED_THIS_REPORT: str = (
-    "binding_stratum_served reads SubCompartment.is_served -- the CLEARANCE booleans. "
+    "binding_stratum_served reads SubCompartment.is_served_under_the_bar (report 243; it read "
+    "is_served until then) -- the CLEARANCE booleans, each conjoined with its typed grade. "
     "Report 225 rewired it there after verifying that correcting one DELIVERY boolean "
     "would flip the conjunct to met, L6 to CLOSED and the programme to DURABLE, which "
     "would have manufactured a durability verdict invariant 7 forbids. Everything this "

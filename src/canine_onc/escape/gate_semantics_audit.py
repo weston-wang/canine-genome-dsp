@@ -16,7 +16,13 @@ Invariant 7's bar is *real data OR a rigorous model*, implemented in `evidence.m
 `Grade.closes` is true for MEASURED, TRANSFERRED **and DERIVED**. Every closure decision in this
 package runs a `Claim` through that bar -- except one.
 
-`binding_stratum_served` reads `SubCompartment.is_served`, which is
+(**CORRECTED AT REPORT 243: the defect described below was repaired. `SubCompartment` now
+carries a typed grade per clearance route and `binding_stratum_served` reads
+`is_served_under_the_bar`, so the gate admits exactly the bar. The repair moved no verdict,
+which is what this report's second half predicted. The description below is kept because it is
+what made the repair necessary.**)
+
+`binding_stratum_served` read `SubCompartment.is_served`, which is
 `bool(cleared_intraventricularly) or bool(cleared_systemically)`. Those two fields are bare
 ``bool | None``. **`SubCompartment` has no grade field at all**; the only justification it carries is
 a prose string, `clearance_evidence`, which nothing types and nothing grades.
@@ -153,7 +159,18 @@ def the_bar_the_package_states() -> dict[str, object]:
 
 
 def the_gate_admits_less_than_the_bar() -> dict[str, object]:
-    """What the deciding predicate will accept, against what the bar will accept."""
+    """What the deciding predicate will accept, against what the bar will accept.
+
+    CORRECTED AT REPORT 243, which repaired the defect this function reported. Report 241's
+    finding was true of the package as it stood: ``SubCompartment`` had eleven fields, none
+    could hold a grade, and ``binding_stratum_served`` read ``is_served``, so a DERIVED claim
+    could not reach the gate at any quality. Report 243 added a typed grade per clearance route
+    and repointed the conjunct at ``is_served_under_the_bar``. The historical finding is kept
+    under ``as_report_241_found_it`` because it is what made the repair necessary, and the live
+    figures now describe the repaired gate. **The repair moved no verdict**, which was report
+    241's own prediction: the second half of that report showed that loosening the gate closes
+    nothing while the two quantities stay unowned, and they do.
+    """
     import dataclasses
 
     from canine_onc.escape.l6_site_resolution import SubCompartment, binding_subcompartment
@@ -161,28 +178,50 @@ def the_gate_admits_less_than_the_bar() -> dict[str, object]:
     fields = tuple(f.name for f in dataclasses.fields(SubCompartment))
     graded = tuple(f for f in fields if "grade" in f.lower() or "provenance" in f.lower())
     nerve = binding_subcompartment()
+    admitted = GRADES_THE_BAR_ADMITS if graded else ()
     return {
         "the_predicate": "binding_stratum_served",
-        "it_reads": "SubCompartment.is_served",
+        "it_reads": "SubCompartment.is_served_under_the_bar",
         "which_reads": ("cleared_intraventricularly", "cleared_systemically"),
+        "and_their_grades": tuple(graded),
         "both_are": "bool | None",
         "subcompartment_fields": len(fields),
         "fields_that_can_hold_a_grade": len(graded),
-        "the_only_justification_it_carries": "clearance_evidence, a prose string",
-        "grades_the_gate_admits": (),
+        "the_only_justification_it_carries": (
+            "clearance_evidence, a prose string, PLUS a typed grade per route since report 243"
+        ),
+        "grades_the_gate_admits": admitted,
         "grades_the_bar_admits": GRADES_THE_BAR_ADMITS,
-        "the_gate_is_strictly_stricter": True,
-        "a_derived_claim_cannot_reach_it": True,
+        "the_gate_is_strictly_stricter": admitted != GRADES_THE_BAR_ADMITS,
+        "a_derived_claim_cannot_reach_it": "DERIVED" not in admitted,
+        "corrected_at_report_243": True,
+        "as_report_241_found_it": {
+            "it_read": "SubCompartment.is_served",
+            "subcompartment_fields": 11,
+            "fields_that_can_hold_a_grade": 0,
+            "grades_the_gate_admits": (),
+            "the_gate_is_strictly_stricter": True,
+            "a_derived_claim_cannot_reach_it": True,
+            "statement": THE_ONE_DECISION_THAT_DOES_NOT_RUN_THROUGH_GRADE,
+        },
+        "what_the_repair_did_not_do": (
+            "move a verdict. Report 241's second half showed that a bar-conformant gate still "
+            "lacks a bar-meeting claim for either of the two unowned quantities, so L6 is PARTIAL "
+            "under the repaired gate exactly as it was under the strict one -- which is the "
+            "finding this module's own the_two_readings() predicted"
+        ),
         "statement": THE_ONE_DECISION_THAT_DOES_NOT_RUN_THROUGH_GRADE,
         "current_values": {
             "cleared_intraventricularly": nerve.cleared_intraventricularly,
             "cleared_systemically": nerve.cleared_systemically,
             "is_served": nerve.is_served,
+            "is_served_under_the_bar": nerve.is_served_under_the_bar,
         },
         "this_is_report_235s_defect_class": (
             "report 235 named 'ungraded refutation' for ClosureConjunct, which has no field that "
-            "can hold a grade either. This report finds the same class on the decisive gate rather "
-            "than on a peripheral one"
+            "can hold a grade either. This report found the same class on the decisive gate "
+            "rather than on a peripheral one; report 243 paid the SubCompartment half and "
+            "ClosureConjunct's half is still unpaid"
         ),
     }
 

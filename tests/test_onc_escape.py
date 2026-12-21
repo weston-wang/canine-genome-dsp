@@ -30867,7 +30867,10 @@ def test_report_225_the_gate_asked_served_and_computed_reached() -> None:
     # The statement asks for served; met must no longer be the delivery disjunction.
     assert "served by SOME arm" in conjunct.statement
     source = inspect.getsource(lcp._decide_l6)
-    assert "met=_l6_binding.is_served," in source
+    # REWIRED AGAIN AT REPORT 243 to is_served_under_the_bar, which is is_served conjoined with
+    # the clearance grade. Report 225's finding is untouched: the gate still reads CLEARANCE and
+    # still cannot be moved by a delivery correction.
+    assert "met=_l6_binding.is_served_under_the_bar," in source
     assert (
         "met=_l6_binding.reached_intraventricularly or _l6_binding.reached_systemically"
         not in source
@@ -30906,7 +30909,12 @@ def test_report_225_a_delivery_correction_cannot_move_the_verdict() -> None:
     hazard = escape.the_hazard_this_report_closed()
     assert hazard["the_correction_moves_the_gate"] is False
     assert hazard["binding_stratum_met_now"] is False
-    assert hazard["met_reads"] == "SubCompartment.is_served, i.e. the clearance booleans"
+    # UPDATED AT REPORT 243: the conjunct now reads the graded property. Report 225's finding
+    # is unchanged -- it still reads CLEARANCE and no delivery correction can move it.
+    assert hazard["met_reads"] == (
+        "SubCompartment.is_served_under_the_bar, i.e. the clearance booleans conjoined with "
+        "their grades since report 243"
+    )
     # And what the probe found before the fix is recorded, not softened.
     probe = escape.the_probe_that_found_it()
     assert probe["what_it_returned_before_the_fix"]["program_verdict"] == "DURABLE"
@@ -30934,12 +30942,18 @@ def test_report_225_clearing_entails_reaching_and_never_the_reverse() -> None:
             "access_limit": "none",
             "clearance_evidence": "a probe",
             clear_field: True,
+            # report 243: a clearance value the deciding gate reads must carry a grade.
+            clear_field.replace("cleared_", "clearance_grade_").replace(
+                "intraventricularly", "intraventricular"
+            ).replace("systemically", "systemic"): Grade.MEASURED,
         }
         with pytest.raises(ValueError):
             SubCompartment(**kwargs)
         kwargs[reach_field] = True
         ok = SubCompartment(**kwargs)
         assert ok.is_served is True
+        # And, graded MEASURED, it serves under report 243's bar-conformant property too.
+        assert ok.is_served_under_the_bar is True
     # Reached without cleared is fine and is the ordinary case.
     reached_only = SubCompartment(
         name="probe", canine_evidence="a probe", reached_intraventricularly=True,
@@ -31148,12 +31162,20 @@ def test_report_226_a_new_subcompartment_must_declare_and_justify_its_limit() ->
     ok = SubCompartment(**base, access_limit="barrier", access_limit_basis="because")
     assert ok.access_rank == 0
     # a clearance value with no evidence behind it
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="must cite the evidence"):
         SubCompartment(**base, access_limit="none", cleared_systemically=False)
+    # report 243 added a second guard: a clearance value with evidence but no GRADE.
+    with pytest.raises(ValueError, match="without a grade"):
+        SubCompartment(
+            **base, access_limit="none", cleared_systemically=False,
+            clearance_evidence="a probe",
+        )
     cited = SubCompartment(
-        **base, access_limit="none", cleared_systemically=False, clearance_evidence="a probe"
+        **base, access_limit="none", cleared_systemically=False, clearance_evidence="a probe",
+        clearance_grade_systemic=Grade.MEASURED,
     )
     assert cited.is_served is False
+    assert cited.is_served_under_the_bar is False
 
     moved = escape.the_clearance_evidence_is_no_longer_a_comment()
     assert moved["n_carrying_a_clearance_value"] == 2
@@ -33831,22 +33853,33 @@ def test_241_the_bar_admits_a_rigorous_model():
     assert "CONTRADICTED" in b["grades_that_do_not"]
 
 
-def test_241_the_deciding_gate_is_the_one_decision_that_is_ungraded():
+def test_241_corrected_at_243_the_ungraded_gate_was_repaired():
+    """Report 241 found the deciding gate ungraded; report 243 graded it and moved no verdict."""
     from canine_onc.escape.gate_semantics_audit import the_gate_admits_less_than_the_bar
 
     g = the_gate_admits_less_than_the_bar()
     assert g["the_predicate"] == "binding_stratum_served"
     assert g["which_reads"] == ("cleared_intraventricularly", "cleared_systemically")
-    # SubCompartment carries eleven fields and not one of them can hold a grade
-    assert g["subcompartment_fields"] == 11
-    assert g["fields_that_can_hold_a_grade"] == 0
-    assert g["grades_the_gate_admits"] == ()
-    assert g["the_gate_is_strictly_stricter"] is True
-    assert g["a_derived_claim_cannot_reach_it"] is True
+    # What report 241 found, kept because it is what made the repair necessary.
+    was = g["as_report_241_found_it"]
+    assert was["subcompartment_fields"] == 11
+    assert was["fields_that_can_hold_a_grade"] == 0
+    assert was["grades_the_gate_admits"] == ()
+    assert was["a_derived_claim_cannot_reach_it"] is True
+    # The repaired gate: two grade fields, admitting exactly invariant 7's bar.
+    assert g["corrected_at_report_243"] is True
+    assert g["it_reads"] == "SubCompartment.is_served_under_the_bar"
+    assert g["subcompartment_fields"] == 13
+    assert g["fields_that_can_hold_a_grade"] == 2
+    assert g["grades_the_gate_admits"] == ("MEASURED", "TRANSFERRED", "DERIVED")
+    assert g["the_gate_is_strictly_stricter"] is False
+    assert g["a_derived_claim_cannot_reach_it"] is False
+    # And the repair moved nothing, which is what report 241's second half predicted.
     assert g["current_values"] == {
         "cleared_intraventricularly": False,
         "cleared_systemically": False,
         "is_served": False,
+        "is_served_under_the_bar": False,
     }
     assert "report 235" in g["this_is_report_235s_defect_class"]
 
@@ -34193,3 +34226,148 @@ def test_242_the_nl_case_record_validates_its_source_vocabulary():
         escape.NLCase(99, "III", "x", "sciatic plexus and/or branches", "large", "high", "B")
     with _pytest.raises(ValueError, match="anatomical location"):
         escape.NLCase(99, "I", "   ", "sciatic plexus and/or branches", "large", "high", "B")
+
+
+# ---------------------------------------------------------------------------
+# Report 243: the deciding gate now reads a grade, and it moved no verdict
+# ---------------------------------------------------------------------------
+
+
+def test_243_the_grades_were_transcribed_from_the_records_own_prose():
+    """A grade typed into the deciding record is honest only if the record already said it."""
+    found = escape.the_grades_were_already_in_the_prose()
+    assert found["n_typed"] == 3
+    assert found["n_found_verbatim_in_the_evidence"] == 3
+    assert found["every_grade_was_already_written"] is True
+    typed = {(name, route): grade for name, route, grade, _ in found["typed_grades"]}
+    assert typed[("intravascular / intraparenchymal", "systemic")] == "TRANSFERRED"
+    assert typed[("peripheral nerve (neurolymphomatosis)", "systemic")] == "MEASURED"
+    assert typed[("peripheral nerve (neurolymphomatosis)", "intraventricular")] == "DERIVED"
+
+
+def test_243_the_gate_now_admits_exactly_invariant_7s_bar():
+    conformant = escape.the_gate_is_now_bar_conformant()
+    assert conformant["the_gate_reads"] == "SubCompartment.is_served_under_the_bar"
+    assert conformant["before_report_243_it_read"] == "SubCompartment.is_served"
+    assert conformant["fields_that_can_hold_a_grade"] == 2
+    assert conformant["grades_the_gate_admits"] == conformant["grades_the_bar_admits"]
+    assert conformant["the_gate_admits_exactly_the_bar"] is True
+    assert conformant["a_rigorous_model_can_reach_it"] is True
+    # The binding stratum itself is unmoved.
+    assert conformant["is_served"] is False
+    assert conformant["is_served_under_the_bar"] is False
+    assert conformant["its_clearance_grades"] == ("DERIVED", "MEASURED")
+
+
+def test_243_an_ungraded_clearance_value_can_no_longer_exist():
+    refused = escape.an_ungraded_clearance_value_is_refused()
+    assert refused["n_refusals"] == 2
+    assert refused["both_directions_are_refused"] is True
+    # Both refusals must be about the grade, not about the older clearing-entails-reaching rule.
+    assert refused["the_refusal_is_about_the_grade"] is True
+    assert "without a grade" in refused["refusals"]["an ungraded True"]
+    assert "does not hold" in refused["refusals"]["a grade on an absent value"]
+
+
+def test_243_a_derived_model_would_now_serve_and_an_assumed_claim_would_not():
+    """The demonstration the report exists for, on constructed records only."""
+    shown = escape.a_derived_clearance_value_now_serves()
+    outcomes = shown["if_the_stratum_were_cleared_and_graded"]
+    assert outcomes["MEASURED"] is True
+    assert outcomes["TRANSFERRED"] is True
+    assert outcomes["DERIVED"] is True
+    assert outcomes["ASSUMED"] is False
+    assert outcomes["CONTRADICTED"] is False
+    assert shown["grades_that_would_serve"] == ("MEASURED", "TRANSFERRED", "DERIVED")
+    assert shown["a_derived_model_would_serve"] is True
+    assert shown["an_assumed_claim_would_not"] is True
+    # And nothing is asserted of the real stratum.
+    assert shown["the_real_stratum_is_unchanged"] is True
+
+
+def test_243_the_rewiring_only_narrows_what_serves():
+    """Report 225's hazard: the direction of any change to this gate is what matters."""
+    table = escape.the_rewiring_is_stricter_not_looser()
+    assert table["n_looser"] == 0
+    assert table["the_change_only_narrows_what_serves"] is True
+    assert table["n_stricter"] == 2
+    stricter = {row[1] for row in table["rows_where_the_new_gate_is_stricter"]}
+    assert stricter == {"ASSUMED", "CONTRADICTED"}
+    # Every stricter row is a True that used to serve and no longer does.
+    for row in table["rows_where_the_new_gate_is_stricter"]:
+        assert row[0] == "True"
+        assert row[2] is True and row[3] is False
+
+
+def test_243_the_verdict_did_not_move():
+    unchanged = escape.the_verdict_is_unchanged()
+    assert unchanged["the_two_properties_agree_on_every_real_record"] is True
+    assert unchanged["is_served_for_every_compartment"] == (False, False, False, False)
+    assert unchanged["is_served_under_the_bar_for_every_compartment"] == (
+        False, False, False, False,
+    )
+    assert unchanged["program_verdict"] == "NOT DURABLE"
+    assert unchanged["program_partial"] == ("L6",)
+    assert unchanged["program_closed"] == 9
+    assert unchanged["program_open"] == 0
+    assert unchanged["conjunction_holds"] is False
+    assert unchanged["nothing_closed"] is True
+
+
+def test_243_the_conjunct_reads_the_graded_property_and_says_what_meets_it():
+    from canine_onc.escape import lymphoma_closure_program as lcp
+
+    decision = lcp._decide_l6()
+    conjunct = next(
+        c for c in decision.closure_conjuncts if c.name == "binding_stratum_served"
+    )
+    assert conjunct.met is False
+    # The remedy must now name the bar, since the gate reads it.
+    assert "MEASURED, TRANSFERRED or DERIVED" in conjunct.what_would_meet_it
+    assert "report 243" in conjunct.what_would_meet_it
+    assert "neither quantity is owned" in conjunct.what_would_meet_it
+
+
+def test_243_neither_quantity_the_conjunct_wants_is_owned():
+    remaining = escape.what_remains_to_be_owned()
+    assert len(remaining) == 2
+    assert all(q["owned"] is False for q in remaining)
+    # What report 243 changed is admissibility, not ownership.
+    assert all(q["admissible_as_a_model_now"] is True for q in remaining)
+    brackets = {q["source_report"]: q["bracket"] for q in remaining}
+    assert brackets[203] == (0.0133, 0.1760)
+    assert brackets[207] == (3.0, 109.0)
+
+
+def test_243_the_claim_and_the_limits_refuse_to_overstate_the_repair():
+    claim = escape.the_graded_gate_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    limits = escape.what_the_graded_gate_does_not_establish()
+    assert len(limits) == 6
+    # The leading limit is the one a reader will most want to misread.
+    assert "not a gate that has read one" in limits[0]
+    decision = escape.decide_the_graded_gate()
+    assert decision["closes_l6"] is False
+    assert decision["route_moved"] is False
+    assert decision["a_rigorous_model_can_now_reach_it"] is True
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["program_partial"] == ("L6",)
+
+
+def test_243_is_served_is_kept_so_report_225s_finding_is_not_erased():
+    """Four modules reason about is_served; removing it would erase the defect's history."""
+    from canine_onc.escape.l6_site_resolution import SubCompartment, binding_subcompartment
+
+    assert hasattr(SubCompartment, "is_served")
+    assert hasattr(SubCompartment, "is_served_under_the_bar")
+    nerve = binding_subcompartment()
+    # A caller of the ungraded property still gets the ungraded answer.
+    assert nerve.is_served is False
+    assert escape.the_rewiring_is_stricter_not_looser()["n_looser"] == 0
+    limits = escape.what_the_graded_gate_does_not_establish()
+    assert any("still exported" in limit for limit in limits)
+    # ClosureConjunct's half of report 235's defect is explicitly left unpaid.
+    assert any("ClosureConjunct still has no field" in limit for limit in limits)

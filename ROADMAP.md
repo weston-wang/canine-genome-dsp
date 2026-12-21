@@ -319,6 +319,21 @@ its criteria are met — not because code was written. Status is mirrored in
       that matters — no blood-nerve barrier, severely infiltrated anyway — so a partition that
       cannot see it cannot carry report 240's finding.
 
+- [ ] **Own report 203's engagement fraction or report 207's expansion duration with a rigorous
+      model, now that one would count.** Report 243 made the deciding gate bar-conformant, so a
+      DERIVED clearance value reaches it. The measured canine inputs the package already holds
+      are the endoneurial geometry (reports 238, 237), nerve-root perfusion (report 224, PMID
+      7899983), the 21-day CSF clearance anchor (report 240, PMID 40702997) and the stratum's
+      grade mix (report 242, PMID 36899719). **A model built from those is the first thing in
+      forty-three reports that could legitimately close L6** -- and it must be built in a report
+      that states plainly whether it meets the bar, not one that assumes it does.
+- [ ] **Give `ClosureConjunct` a grade field too.** Report 235 named it, report 243 paid only the
+      `SubCompartment` half, and a conjunct's own evidence is still ungraded prose.
+- [ ] **Re-grade the three transcribed clearance grades against their primary sources.** Report
+      243 checked that each grade was written in its record's evidence, not that it was right.
+      The MEASURED on the nerve stratum's systemic route now rests on report 240's single
+      corrected case and deserves a direct re-read.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

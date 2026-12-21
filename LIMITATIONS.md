@@ -7229,3 +7229,21 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   selection for dogs that died with neurological disease. Its 8/13 primary fraction is **not**
   comparable with report 228's 0.04, which is primary neural involvement among canine lymphoma
   at large.
+- **A gate that can read a grade is not a gate that has read one.** Report 243 made
+  `binding_stratum_served` bar-conformant, so a rigorous model of endoneurial clearance is now
+  admissible evidence where before the architecture refused it at any quality. It closed nothing,
+  moved no verdict, and owns neither of the two quantities the conjunct wants. The route to
+  closure is shorter by one structural obstacle and no shorter.
+- Report 243's demonstration that a DERIVED clearance value would serve is made on records
+  constructed for the purpose. It shows what the architecture would do with such a value, not
+  that any exists. Every clearance value on the real binding stratum is still `False`.
+- **Report 243 propagates earlier reports' grading judgements into typed fields.** The three
+  grades were transcribed from prose those reports wrote. If one of them graded its own evidence
+  wrongly, the error is now in a typed field and is harder to notice, not easier. The check
+  performed is that the grade was written, not that it was right.
+- `SubCompartment.is_served` is deliberately kept and still exported after report 243, because
+  four modules reason about it and report 225's finding is about that property. A caller of
+  `is_served` still gets the ungraded answer; only `binding_stratum_served` reads the graded one.
+- `ClosureConjunct` still has no field that can hold a grade, so a conjunct's own evidence
+  remains ungraded prose. Report 235 named that defect and report 243 pays only the
+  `SubCompartment` half of it.

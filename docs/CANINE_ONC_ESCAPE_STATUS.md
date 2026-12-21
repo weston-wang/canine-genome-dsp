@@ -8485,3 +8485,74 @@ denominators from differently selected populations, and
 **NOTHING CLOSED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME STAYS NOT
 DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN. THIS IS THE THIRD CONSECUTIVE REPORT IN WHICH NEW READING
 HAS MADE L6 HARDER RATHER THAN EASIER.**
+
+## Report 243 — the deciding gate now reads a grade
+
+Module: `canine_onc.escape.l6_the_gate_now_reads_a_grade` (13 exports). Inventoried here per
+AGENTS.md. This **repairs the defect report 241 reported**, under the condition report 241 itself
+set: the field, a bar-meeting claim, and a report that is not also the one claiming the closure.
+Report 242 is the intervening report.
+
+**The defect.** `binding_stratum_served`, the single unmet conjunct holding the programme at NOT
+DURABLE, read `SubCompartment.is_served` — two bare `bool | None` fields on a dataclass with
+eleven fields and none that could hold a grade. Invariant 7's bar admits MEASURED, TRANSFERRED
+and DERIVED; this gate admitted none of them, so **a rigorous model could not reach the deciding
+gate at any quality** and only a completed clearance outcome could set it. That is the structural
+reason forty-two reports of computational work could not move this conjunct.
+
+**The repair.** `SubCompartment` gains `clearance_grade_intraventricular` and
+`clearance_grade_systemic` — one grade per route, because the routes are graded independently.
+`__post_init__` refuses a clearance value without a grade and refuses a grade on a value the
+record does not hold (`None` is an admission and an admission cannot carry a grade); both
+refusals are demonstrated. `is_served_under_the_bar` conjoins value with grade, and
+`binding_stratum_served` reads it from this report on.
+
+**The grades were transcribed, not judged.** All three were already named *in prose* in their
+own record's `clearance_evidence` — "TRANSFERRED from murine orthotopic models" on the
+intraparenchymal stratum, "both MEASURED" and "DERIVED" on the nerve stratum — and
+`the_grades_were_already_in_the_prose()` checks each grade's name occurs verbatim in the string
+it came from: 3 typed, 3 found. Report 235's prose-only-value class, resolved on the deciding
+record.
+
+**Why rewiring this gate is safe.** Report 225 verified that correcting one delivery boolean
+flipped L6 to CLOSED and the programme to DURABLE, so direction is the whole argument. The truth
+table over every (clearance value, grade) pair gives **2 rows stricter, 0 rows looser**: under
+`is_served` any `True` served, ungraded or assumed; under `is_served_under_the_bar` an ungraded
+`True` cannot be constructed and a sub-bar `True` does not serve. More admissible in exactly one
+direction — the one invariant 7 requires.
+
+**The demonstration.** On constructed records with the stratum hypothetically cleared: MEASURED,
+TRANSFERRED and **DERIVED** serve; ASSUMED and CONTRADICTED are refused. **A high-fidelity model
+of endoneurial clearance can now close this route**, where before the architecture refused it
+whatever its quality.
+
+**What it does not do.** It closes nothing and moved no verdict — every clearance value is still
+`False` or `None` and both properties agree on every real record. It owns neither of the two
+quantities (report 203's engagement fraction, report 207's expansion duration); what changed is
+admissibility, not ownership. It propagates earlier reports' grading judgements into typed
+fields, which makes a wrong grade harder to notice rather than easier — the check performed is
+that the grade was written, not that it was right. `is_served` is deliberately kept and still
+exported, because four modules reason about it and removing it would erase report 225's history.
+`ClosureConjunct` still has no grade field, so report 235's defect is paid on the
+`SubCompartment` half only.
+
+**Report 241's module was corrected, not superseded.** `gate_semantics_audit` carries a
+`CORRECTED AT REPORT 243` block: the historical finding is preserved under
+`as_report_241_found_it` (11 fields, 0 graded, gate admits `()`, DERIVED blocked) and the live
+figures describe the repaired gate (13 fields, 2 graded, admits the full bar). Its
+`the_two_readings()` still returns `('PARTIAL','PARTIAL')` — report 241's own prediction, now
+confirmed by construction: **the gate was never what held L6.** Four tests and four module
+statements were corrected rather than deleted or left stale — two report-225 tests, the report-226
+guard test (which now asserts both the evidence guard and the grade guard, matching on their
+messages), the report-241 finding test (renamed
+`test_241_corrected_at_243_the_ungraded_gate_was_repaired`), and the four places in
+`l6_served_is_not_reached`, `l6_access_is_sufficient_and_that_is_the_problem` and
+`l6_the_refusal_is_sourced_to_a_forbidden_model` that asserted the conjunct reads `is_served`.
+All four were found by grep rather than by a failing suite run. None of their findings is
+affected.
+
+**Detector state: every pin at baseline, none repinned.** `escape.__all__` **3720**.
+
+**NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served` — BUT NOW
+UNMET ON EVIDENCE RATHER THAN ON ARCHITECTURE. THE PROGRAMME STAYS NOT DURABLE: 9 CLOSED, 1
+PARTIAL, 0 OPEN.**

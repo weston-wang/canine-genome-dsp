@@ -183,7 +183,13 @@ def the_hazard_this_report_closed() -> dict[str, object]:
     )
     return {
         "gate": "binding_stratum_served",
-        "met_reads": "SubCompartment.is_served, i.e. the clearance booleans",
+        # CORRECTED AT REPORT 243: the conjunct now reads is_served_under_the_bar, which
+        # conjoins each clearance boolean with its typed grade. This report's finding is
+        # untouched -- the gate still reads CLEARANCE and no delivery correction can move it.
+        "met_reads": (
+            "SubCompartment.is_served_under_the_bar, i.e. the clearance booleans conjoined "
+            "with their grades since report 243"
+        ),
         "met_no_longer_reads": "reached_intraventricularly or reached_systemically",
         "binding_stratum_met_now": before_met,
         "same_stratum_with_delivery_corrected_is_served": corrected.is_served,

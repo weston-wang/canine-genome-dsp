@@ -1383,7 +1383,23 @@ def _decide_l6() -> RouteDecision:
             # whole programme to DURABLE. A correction of fact would have manufactured a durability
             # verdict, which invariant 7 forbids. `met` now reads the CLEARANCE booleans through
             # SubCompartment.is_served, so no delivery correction can move the verdict.
-            met=_l6_binding.is_served,
+            #
+            # REWIRED AGAIN AT REPORT 243, to `is_served_under_the_bar`. Report 241 found this to
+            # be the ONE closure decision in the package that ran through no `Grade` at all:
+            # `is_served` reads two bare booleans, so a rigorous model -- which invariant 7 states
+            # in terms is sufficient to close a route -- could not reach this gate at any quality,
+            # and only a completed clearance OUTCOME could set it. Report 243 gave SubCompartment
+            # a typed grade per clearance route (transcribing the grades its own evidence already
+            # named in prose) and this conjunct now reads the conjunction of the clearance value
+            # and its grade.
+            #
+            # This is STRICTER than report 225's wiring, not looser, which is why it is safe: an
+            # ungraded True cannot exist (SubCompartment.__post_init__ refuses it) and an ASSUMED
+            # or CONTRADICTED True does not serve, where before ANY True did. It is also
+            # bar-conformant: a DERIVED clearance value now reaches the gate. It changes nothing
+            # today -- every clearance value in L6_SUBCOMPARTMENTS is False or None, so this is
+            # False exactly as `is_served` was, and report 243 claims no closure.
+            met=_l6_binding.is_served_under_the_bar,
             evidence=(
                 f"l6_site_resolution records this stratum as cleared_intraventricularly="
                 f"{_l6_binding.cleared_intraventricularly} and cleared_systemically="
@@ -1403,13 +1419,19 @@ def _decide_l6() -> RouteDecision:
                 f"canine reports across both lineages"
             ),
             what_would_meet_it=(
-                "an arm with a demonstrated reach into the endoneurium. Report 203 reduced that "
-                "to an engagement fraction of 1.33% to 17.60% per cycle for a MOMP-independent "
+                "an arm with a demonstrated reach into the endoneurium, recorded as a clearance "
+                "value of True on this stratum and graded MEASURED, TRANSFERRED or DERIVED -- "
+                "invariant 7's bar of real data OR a rigorous model, which this conjunct reads "
+                "directly from report 243 on. Report 203 reduced the requirement to an "
+                "engagement fraction of 1.33% to 17.60% per cycle for a MOMP-independent "
                 "cellular effector and left it unowned; report 207 added that such an effector "
                 "must sustain expansion for 3 to 109 days and left that unowned too. A delivery "
                 "arm cannot meet it at any magnitude (report 126's corollary: the residue is "
                 "extravascular and non-focal), and a systemic small molecule cannot be shown to "
-                "meet it from any figure in this repository, which is report 208's finding"
+                "meet it from any figure in this repository, which is report 208's finding. What "
+                "changed at report 243 is that a rigorous model of either quantity can now reach "
+                "this gate; what did not change is that neither quantity is owned, by a model or "
+                "otherwise, so the conjunct is unmet"
             ),
         ),
     )

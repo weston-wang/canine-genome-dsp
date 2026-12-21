@@ -93,7 +93,9 @@ What this does not do, and the three reasons are all admissible
 ----------------------------------------------------------------
 It does not close L6.
 
-1. ``binding_stratum_served`` reads ``SubCompartment.is_served`` -- the CLEARANCE booleans.
+1. ``binding_stratum_served`` reads ``SubCompartment.is_served_under_the_bar`` -- the CLEARANCE
+   booleans, each conjoined with its typed grade since report 243; it read the ungraded
+   ``is_served`` when this report was written, and the reasoning here is unaffected.
    Report 225 wired it there deliberately so that a correction of fact could not manufacture a
    durability verdict. This is a correction of fact about delivery. It cannot move the conjunct
    and is not permitted to.

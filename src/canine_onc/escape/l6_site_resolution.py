@@ -191,6 +191,17 @@ class SubCompartment:
     #: in a source comment; a comment is not readable by a test or an audit, so report 226 moved
     #: it into the record and made it mandatory.
     clearance_evidence: str = ""
+    #: Added at report 243. The GRADE of each clearance value, one per boolean, because the two
+    #: routes are graded independently and a single field could not say so. Report 241 found this
+    #: record to be the one closure decision in the package that ran through no ``Grade`` at all,
+    #: so a rigorous model -- which invariant 7 states in terms is sufficient to close a route --
+    #: could not reach the deciding gate at any quality. These fields are not a new judgement:
+    #: every grade entered here is one ``clearance_evidence`` already named in prose
+    #: ("both MEASURED", "TRANSFERRED from murine orthotopic models", "DERIVED"), which report
+    #: 235's prose-only-value class is exactly about. Typing them makes them readable by
+    #: ``evidence.meets_bar``, by a test and by an audit.
+    clearance_grade_intraventricular: Grade | None = None
+    clearance_grade_systemic: Grade | None = None
 
     def __post_init__(self) -> None:
         if not self.name.strip():
@@ -231,6 +242,24 @@ class SubCompartment:
                 f"{self.name!r} records a clearance value and must cite the evidence for it; "
                 "a bare clearance boolean is the ad hoc grading AGENTS.md forbids"
             )
+        for route, value, grade in (
+            ("intraventricular", self.cleared_intraventricularly,
+             self.clearance_grade_intraventricular),
+            ("systemic", self.cleared_systemically, self.clearance_grade_systemic),
+        ):
+            if value is not None and grade is None:
+                raise ValueError(
+                    f"{self.name!r} records a {route} clearance value without a grade. Report "
+                    "243: the deciding gate reads these, so an ungraded clearance value is a "
+                    "closure decision that never meets invariant 7's bar -- the defect report "
+                    "241 reported"
+                )
+            if value is None and grade is not None:
+                raise ValueError(
+                    f"{self.name!r} grades a {route} clearance value it does not hold; None is "
+                    "an admission that there is no evidence either way, and an admission cannot "
+                    "carry a grade"
+                )
 
     @property
     def is_served(self) -> bool:
@@ -242,6 +271,45 @@ class SubCompartment:
         ``l6_served_is_not_reached``.
         """
         return bool(self.cleared_intraventricularly) or bool(self.cleared_systemically)
+
+    @property
+    def is_served_under_the_bar(self) -> bool:
+        """Whether some route is recorded as clearing this compartment ON EVIDENCE MEETING THE BAR.
+
+        Added at report 243 and read by ``binding_stratum_served`` from that report on. It is
+        :attr:`is_served` conjoined with the grade of whichever route is recorded as clearing:
+        a route serves only if its clearance value is ``True`` **and** that value's grade is one
+        ``Grade.closes`` admits -- MEASURED, TRANSFERRED or DERIVED, which is invariant 7's own
+        bar of *real data OR a rigorous model*.
+
+        It is **stricter than** :attr:`is_served` in the direction that matters: an ungraded
+        ``True`` cannot exist at all (``__post_init__`` refuses it) and an ASSUMED or
+        CONTRADICTED ``True`` does not serve, where before any ``True`` whatsoever did. It is
+        **more admissible** in the direction invariant 7 requires: a DERIVED clearance value --
+        a rigorous model -- now reaches the gate, where before only a completed clearance
+        outcome could. Report 241 found that no grade could reach it; this is that finding
+        repaired.
+
+        It changes nothing today. Every clearance value in ``L6_SUBCOMPARTMENTS`` is ``False``
+        or ``None``, so both this and :attr:`is_served` are ``False`` for every compartment, and
+        the programme verdict is untouched.
+        """
+        routes = (
+            (self.cleared_intraventricularly, self.clearance_grade_intraventricular),
+            (self.cleared_systemically, self.clearance_grade_systemic),
+        )
+        return any(
+            value is True and grade is not None and grade.closes for value, grade in routes
+        )
+
+    @property
+    def clearance_grades(self) -> tuple[Grade, ...]:
+        """The grades of whichever clearance values this compartment holds, in route order."""
+        return tuple(
+            grade
+            for grade in (self.clearance_grade_intraventricular, self.clearance_grade_systemic)
+            if grade is not None
+        )
 
     @property
     def access_rank(self) -> int:
@@ -393,6 +461,8 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
             "the named pro-phagocytic priming partner leaves a 1.5-10.3x rate gap in both models "
             "where the axis is isolated from adaptive immunity. Delivered and not cleared"
         ),
+        # Report 243: the grade this record's own evidence already names in prose.
+        clearance_grade_systemic=Grade.TRANSFERRED,
     ),
     SubCompartment(
         name="peripheral nerve (neurolymphomatosis)",
@@ -448,6 +518,11 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
             "and diffusion from CSF into distal endoneurium, DERIVED. Report 226 moved this out of "
             "a source comment"
         ),
+        # Report 243: both grades are the ones this record's own evidence already names in prose
+        # -- "both MEASURED" for the systemic route, "DERIVED" for the intraventricular one. The
+        # deciding gate reads these from report 243 on, so they are typed rather than asserted.
+        clearance_grade_systemic=Grade.MEASURED,
+        clearance_grade_intraventricular=Grade.DERIVED,
     ),
 )
 
