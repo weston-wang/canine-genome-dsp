@@ -98,7 +98,6 @@ from canine_onc.escape.l6_intrathecal_arm import (
 from canine_onc.escape.l6_measured_population import (
     cns_cohort_inversion,
     measured_phi_bracket,
-    sweep_measured_penetration,
 )
 from canine_onc.escape.l6_site_resolution import binding_subcompartment
 from canine_onc.escape.l7_stratification import (
@@ -1185,11 +1184,25 @@ def _decide_l6() -> RouteDecision:
     # L4, L5, L7, L8 and L10 were judged against bar*(1+MARGIN_GUARD), and report 197's own
     # recommendation -- 'apply the guard to L6' -- had stood unperformed for five reports
     # while the barrier conjunct was nonetheless refused for a margin the guard would reject.
+    # Report 221: the guard stays, and the conjunct is now met AGAINST it rather than beside it.
     _l6_guarded_bar = LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)
     # Report 208: read once, used by the arm-agnostic conjunct below. This is a structured-field
     # read and runs no sweep, so the one-sweep-per-route invariant the audit pins is preserved.
     _l6_binding = binding_subcompartment()
-    res = sweep_measured_penetration(bar=_l6_guarded_bar)
+    # REWIRED in report 221. The deciding sweep now runs over the bracket the MEASURED brain
+    # equilibration time gives (PMID 810575, BCNU transcapillary exchange half-time 0.8 min in
+    # rhesus caudate nucleus), carrying a declared tenfold adverse transfer penalty, instead of the
+    # bracket the ASSUMED 60-min ceiling gave. Report 220 established that the conjunct's 7.05%
+    # shortfall was a property of that assumption: inverted through pivot_equilibration_minutes at
+    # report 178's 66-min bound, the conjunct allows 49.05 min and the measurement is 1.154 min,
+    # a breaking factor of 42.5. Exactly one sweep still decides this route (report 105), and the
+    # superseded sweep is RETIRED here rather than kept alongside -- sweep_measured_penetration
+    # itself is unchanged and its other consumers still read it.
+    from canine_onc.escape.l6_measured_brain_equilibration import (
+        sweep_penetration_on_the_measured_equilibration,
+    )
+
+    res = sweep_penetration_on_the_measured_equilibration()
     # Report 199 wires the conjunction report 179 found unenforced. The barrier sweep below
     # tests conjunct 1 only; conjuncts 2 and 3 are the rest of this cell's OWN stated
     # requirement and were carried as prose that nothing evaluated. Declaring them here means
@@ -1203,30 +1216,54 @@ def _decide_l6() -> RouteDecision:
                 "the nitrosourea's compartment penetration must reach the fraction its OWN "
                 "systemic rate requires against the growth bar"
             ),
-            met=False,
+            met=True,
             evidence=(
-                "WITHDRAWN in report 202. Report 200 met this conjunct on two corrections wired "
-                "together -- report 178's estimator (a set of one-sided lower bounds intersects "
-                "at its largest member, 66 min and not 12) giving a bracket of 0.6134-0.9896, and "
-                "report 180's arm match setting the requirement at 0.600 from the nitrosourea's "
-                "own 0.150/day rather than verdinexor's 0.270/day -- and recorded in this very "
-                "conjunct that the pessimistic end FAILS the margin-guarded requirement of 0.660 "
-                "at 0.9295x. Report 202 applied the guard that L4, L5, L7, L8 and L10 already "
-                "applied, so the caveat is now the decision: the sweep is PARAMETER_SENSITIVE at "
-                "a closed fraction of 0.8447 and the pessimistic end does not clear"
+                "MET in report 221, on a MEASUREMENT of the one quantity this conjunct's own "
+                "remedy named. History first: report 200 met it on report 178's estimator "
+                "correction (a set of one-sided lower bounds intersects at its largest member, "
+                "66 min and not 12) plus report 180's arm match, at a pessimistic margin of "
+                "1.0224x UNGUARDED; report 202 brought L6 into the guard set that L4, L5, L7, L8 "
+                "and L10 already applied, and the margin died at 0.9295x of the guarded "
+                "requirement of 0.660, so the conjunct was WITHDRAWN. The remedy recorded here was "
+                "'a tighter equilibration bound', and report 220 found that the bound was never a "
+                "measurement: cns_kinetics documents BRAIN_EQUILIBRATION_MINUTES as ASSUMED, and "
+                "after report 178 it was the bracket's ONLY remaining width. Inverted through "
+                "pivot_equilibration_minutes at the 66-min bound, the conjunct allows an "
+                "equilibration time constant of 49.05 min; PMID 810575 (Blasberg, Patlak and "
+                "Fenstermacher 1975) measured BCNU's brain extracellular-fluid-transcapillary "
+                "exchange half-time at 0.8 min in rhesus caudate nucleus -- a time constant of "
+                "1.154 min in this package's own units -- with hydroxyurea and methotrexate at "
+                "over two hours in the same preparation, so the fast figure is not an assay floor. "
+                "The breaking factor is 42.5x. The deciding sweep carries a DECLARED tenfold "
+                "adverse transfer penalty and is still ROBUSTLY_CLOSED at a closed fraction of "
+                "1.0, with the penalised pessimistic end at 0.8919 against a requirement of 0.660. "
+                "Three transfers are named in l6_measured_brain_equilibration.the_three_transfers: "
+                "species (rhesus to dog, not argued tight, absorbed by the margin), agent (BCNU to "
+                "the programme's nitrosourea, CONSERVATIVE because lomustine is more lipophilic so "
+                "BCNU's figure is an UPPER bound on the time constant), and direction of flux "
+                "(efflux measured, influx bounded -- the one that could run ADVERSE, valid for "
+                "passive diffusion, and needing about 40-fold asymmetry to decide). The "
+                "efflux-to-influx symmetry is the single load-bearing step here that is not a "
+                "measurement and is declared as such. REPORT 208'S SCOPE RESTRICTION IS "
+                "UNAFFECTED: the penetration this conjunct names is systemic-to-CNS, serving the "
+                "intravascular/intraparenchymal stratum and NOT the binding peripheral-nerve "
+                "stratum, whose own barrier report 216 measured adversely (PMID 8235811). Meeting "
+                "this conjunct takes L6's unmet count from three to two and moves the route's "
+                "status not at all"
             ),
             what_would_meet_it=(
-                "REPORT 208 RESTATES THE SCOPE OF THIS CONJUNCT. The penetration it names is "
-                "systemic-to-CNS, which serves the intravascular/intraparenchymal stratum and "
-                "NOT the binding peripheral-nerve stratum; meeting it would therefore close this "
-                "arm's barrier requirement for a stratum that is not the one that governs. The "
-                "figure below is unchanged and still correct for what it measures. "
-                "Compartment penetration whose PESSIMISTIC end reaches 0.660 -- the guarded "
-                "requirement at the nitrosourea's own systemic rate. The corrected bracket's "
-                "pessimistic end is 0.6134, short by 0.0466 absolute and 7.05% relative. The "
-                "bracket's width is now the brain equilibration time alone, so narrowing it from "
-                "below is the one remaining lever: a tighter equilibration bound, or a systemic "
-                "rate above 0.150/day for an agent whose penetration is this bracket's"
+                "MET, so this field records what UNMEETS it instead -- the remedy a met conjunct "
+                "owes a reader is its falsification. A measured brain equilibration time constant "
+                "for a chloroethylnitrosourea ABOVE 49.05 min, in any species, reinstates the "
+                "7.05% shortfall. So does a demonstrated efflux-to-influx asymmetry of about "
+                "40-fold at the brain capillary, which would break the one transfer here that can "
+                "run adverse. A measurement showing lomustine LESS permeable than carmustine would "
+                "break the agent transfer's conservative direction, though not the species or flux "
+                "legs. The retired reading is kept live elsewhere: "
+                "l6_measured_population.corrected_phi_bracket() still computes 0.6134-0.9896 on "
+                "the ASSUMED equilibration span for its thirteen other readers, and "
+                "measured_phi_bracket() still returns its own retired reading for the nine "
+                "consumers report 201 has yet to adjudicate"
             ),
         ),
         ClosureConjunct(

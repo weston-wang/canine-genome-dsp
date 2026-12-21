@@ -580,7 +580,11 @@ def what_the_second_effector_does_not_establish() -> tuple[str, ...]:
         ),
         (
             "it does not touch L6's barrier conjunct, which report 202 withdrew at 0.9295x of the "
-            "guarded requirement. Even a met magnitude conjunct would leave that one unmet"
+            "guarded requirement and REPORT 221 RE-MET on a measurement of the equilibration time "
+            "(PMID 810575), at a breaking factor of 42.5x. This report's clause that 'even a met "
+            "magnitude conjunct would leave that one unmet' is therefore superseded: barrier is met "
+            "and the two still unmet are magnitude and binding_stratum_served. The substance is "
+            "unchanged -- this module does not meet either of them"
         ),
         (
             "report 142's axis exhaustion priced the growth axis as marked-fraction headroom and "

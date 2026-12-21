@@ -39,7 +39,7 @@ quantity                                before            after
 guarded routes                          5                 **6**
 L6 deciding sweep                       ROBUSTLY_CLOSED   PARAMETER_SENSITIVE
 L6 closed fraction                      1.0000            **0.8447**
-barrier conjunct                        MET (1.0224x)     **UNMET (0.9295x)**
+barrier conjunct                        MET (1.0224x)     **UNMET (0.9295x)**  [report 221: MET again, 42.5x]
 magnitude conjunct                      unmet (undeclared) unmet (**declared**)
 L6 status                               PARTIAL           PARTIAL
 programme verdict                       NOT DURABLE       NOT DURABLE
@@ -284,6 +284,21 @@ def the_grade_bar_was_over_specified_too() -> dict[str, object]:
     }
 
 
+def _the_retired_sweep_at_the_guarded_bar() -> object:
+    """Report 202's own deciding sweep, re-run rather than quoted.
+
+    Report 221 retired this estimator AT THIS ROUTE by moving ``_decide_l6`` onto the measured
+    equilibration time. The function is still callable, so report 202's act stays checkable:
+    the penetration bracket this report had, judged against the bar it raised, is still
+    PARAMETER_SENSITIVE. Retiring an estimator is not the same as deleting the evidence that a
+    past act had the effect it claimed.
+    """
+    from canine_onc.escape.l6_measured_population import sweep_measured_penetration
+    from canine_onc.escape.lymphoma_closure_program import LYMPHOMA_BAR_PER_DAY, MARGIN_GUARD
+
+    return sweep_measured_penetration(bar=LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD))
+
+
 def decide_margin_guard_application() -> dict[str, object]:
     """The decision. The route moves away from closure, and that is the point."""
     from canine_onc.escape.lymphoma_closure_program import _decide_l6, program_closure_summary
@@ -299,7 +314,12 @@ def decide_margin_guard_application() -> dict[str, object]:
             the_deferral_reason_was_false()["guard_set_after"]  # type: ignore[arg-type]
         ),
         "l6_sweep_before": "ROBUSTLY_CLOSED",
+        # LIVE. Report 221 moved the route's deciding sweep onto report 220's MEASURED
+        # equilibration time, so this key reports today's verdict, not this report's act. The
+        # act itself is preserved in ``l6_sweep_after_as_of_report_202``, which is RECOMPUTED
+        # from the estimator this report had rather than quoted.
         "l6_sweep_after": decision.sweep_verdict,
+        "l6_sweep_after_as_of_report_202": _the_retired_sweep_at_the_guarded_bar().verdict.name,
         "l6_closed_fraction_after": round(decision.sweep_result.closed_fraction, 4)
         if decision.sweep_result is not None
         else None,
@@ -314,13 +334,25 @@ def decide_margin_guard_application() -> dict[str, object]:
         "the_undeclared_threshold_is_retired": THE_UNDECLARED_THRESHOLD,
         "l6_status": decision.status,
         "route_moved": False,
+        # This report's own act, which is a fact about report 202 and is not revised: at the
+        # time, applying the guard took one met conjunct to unmet. Report 221 re-met it against
+        # this same guarded bar; see ``direction_since_report_221``.
         "direction": "AWAY from closure: one met conjunct and one unmet became two unmet",
+        "direction_since_report_221": (
+            "BACK TOWARD closure on this conjunct only: the barrier conjunct now clears the "
+            "guarded bar this report raised, on a measured equilibration time. The route does "
+            "not move -- magnitude and binding_stratum_served are still unmet"
+        ),
         "program_verdict": summary["verdict"],
         "program_partial": summary["partial"],
         "status": (
             "L6 IS NOW JUDGED AGAINST THE SAME BAR AS THE FIVE OTHER RATE-DECIDED ROUTES. BOTH OF "
             "ITS PRICED SUB-REQUIREMENTS FAIL IT, THE BARRIER CONJUNCT REPORT 200 MET IS "
-            "WITHDRAWN, AND THE ROUTE STAYS PARTIAL WITH TWO UNMET CONJUNCTS"
+            "WITHDRAWN, AND THE ROUTE STAYS PARTIAL WITH TWO UNMET CONJUNCTS. (REPORT 221 RE-MET "
+            "THE BARRIER CONJUNCT AGAINST THIS SAME GUARDED BAR, ON A MEASURED EQUILIBRATION TIME "
+            "AT A BREAKING FACTOR OF 42.5x. THIS REPORT'S ACT -- BRINGING L6 INTO THE GUARD SET -- "
+            "IS UNDISTURBED; WHAT CHANGED IS THAT THE CONJUNCT NOW CLEARS THE GUARDED BAR. THE "
+            "ROUTE STILL STAYS PARTIAL, ON MAGNITUDE AND binding_stratum_served.)"
         ),
         "what_would_close_the_route": (
             "0.0293/day of additional compartment kill from an arm graded at or above TRANSFERRED "

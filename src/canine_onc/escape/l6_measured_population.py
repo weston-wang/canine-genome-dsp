@@ -305,6 +305,10 @@ def the_measured_half_life_is_a_one_sided_bound() -> dict:
         ),
         "what_changed": (
             f"CORRECTED in report 200. On the tightest lower bound, {hi:.0f} min, the bracket is "
+            # NOTE (report 221): this string is computed from corrected_phi_bracket(), which still
+            # uses the ASSUMED equilibration span and is therefore NOT the bracket that decides L6
+            # any more. It remains correct for its own bracket; the live route is decided by
+            # l6_measured_brain_equilibration's sweep over the MEASURED equilibration time.
             f"{phi_lo:.4f}-{phi_hi:.4f} and no longer straddles the matched requirement of "
             f"{required_penetration(_nitrosourea_kill_per_day()):.3f}: the barrier conjunct is MET "
             f"across the whole bracket, at a pessimistic-end margin of "

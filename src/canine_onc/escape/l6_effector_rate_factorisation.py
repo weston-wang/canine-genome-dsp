@@ -429,7 +429,12 @@ def the_guard_should_apply_to_l6() -> dict[str, object]:
         "what_applying_it_cost": (
             "L6's barrier conjunct, met in report 200 at 1.0224x unguarded, is withdrawn at "
             "0.9295x guarded, and the deciding sweep falls from ROBUSTLY_CLOSED to "
-            "PARAMETER_SENSITIVE. Nothing outside L6 moved"
+            "PARAMETER_SENSITIVE. Nothing outside L6 moved. (SUPERSEDED AS A LIVE READING by "
+            "report 221: the conjunct is met again and the sweep is ROBUSTLY_CLOSED again, on a "
+            "MEASURED equilibration time carrying a declared tenfold adverse penalty, so the cost "
+            "report 202 recorded was real and is no longer the live state. What report 202 "
+            "established -- that L6 belongs in the guard set -- stands, and the conjunct is now met "
+            "AGAINST the guarded bar rather than beside it.)"
         ),
     }
 

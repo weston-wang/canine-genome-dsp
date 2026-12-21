@@ -467,7 +467,7 @@ def what_wiring_this_would_touch() -> dict[str, object]:
         "what_wiring_WOULD_touch": (
             (
                 "_decide_l6's barrier conjunct: met False -> True, with this module's evidence and "
-                "its three transfers cited"
+                "its three transfers cited. PERFORMED in report 221"
             ),
             (
                 "_decide_l6's deciding sweep: sweep_measured_penetration(bar=guarded), currently "

@@ -261,7 +261,10 @@ def the_guard_decides_this_conjunct() -> dict[str, object]:
         "routes_that_do": ("L4", "L5", "L7", "L8", "L10"),
         "consequence": (
             "the barrier conjunct is met on a convention five sibling routes do not share; under "
-            "theirs it is not met"
+            "theirs it is not met -- SUPERSEDED by report 221, which meets it under the sibling "
+            "routes' own guarded convention, on a measured equilibration time rather than on this "
+            "report's two corrections. The dependence on the convention was real when written and "
+            "is no longer load-bearing"
         ),
     }
 
@@ -382,7 +385,10 @@ def decide_barrier_conjunct_closure() -> dict[str, object]:
         "status": (
             "L6'S BARRIER CONJUNCT WAS MET ON TWO CORRECTIONS WIRED TOGETHER, UNGUARDED AND AT "
             "A PESSIMISTIC MARGIN OF 1.0224x THAT THE MARGIN GUARD WOULD WITHDRAW -- AND REPORT "
-            "202 APPLIED THAT GUARD, SO IT IS WITHDRAWN. THE ROUTE STAYS PARTIAL, NOW WITH TWO "
+            "202 APPLIED THAT GUARD, SO IT IS WITHDRAWN. (REPORT 221 RE-MET IT AGAINST THE GUARDED "
+            "BAR ON A MEASURED EQUILIBRATION TIME, PMID 810575, AT A BREAKING FACTOR OF 42.5x -- "
+            "SO THIS REPORT'S CONJUNCT IS MET AGAIN, ON DIFFERENT AND STRONGER EVIDENCE THAN ITS "
+            "OWN.) THE ROUTE STAYS PARTIAL, NOW WITH TWO "
             "UNMET CONJUNCTS (report 201 withdrew the shape conjunct as mis-specified and "
             "re-stated it as a refutation test, so this report's original wording -- 'the "
             "magnitude and shape conjuncts are unmet' -- is superseded as well)"

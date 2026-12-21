@@ -7366,3 +7366,50 @@ Grade **TRANSFERRED** (favourable direction, all three transfers named, `transfe
 `transferred_from` PMID 810575); 24 exports; limits in
 `what_the_measured_equilibration_does_not_establish()` (thirteen). L6 stays **PARTIAL**; the
 programme stays **NOT DURABLE**. Direction of the finding: **EASIER** — the second in this sequence.
+
+### Report 221 — `l6_barrier_conjunct_wiring` (18 + 4 exports, 14 limits)
+
+**The wiring, performed.** `_decide_l6`'s deciding sweep moved onto report 220's measured brain
+equilibration time and the `barrier` conjunct moved `False → True` — against report 202's
+**unchanged** guarded bar (0.099/day). Live state: sweep **ROBUSTLY_CLOSED at 1.0** (2002 samples),
+conjuncts `barrier` **True** / `magnitude` False / `binding_stratum_served` False, route
+**PARTIAL**, programme **NOT DURABLE**, `conjunction_holds` False.
+
+**The result worth having.** Until now, every demonstration that a robustly-closed sweep cannot
+promote a route with an unmet conjunct came from `audit_closure_guards`, which *constructs* a
+decision to probe the refusal. The package had never carried a ROBUSTLY_CLOSED L6 sweep in live
+code. It does now, and L6 is still PARTIAL: `_status_from_conjunction`'s monotone-downward gate
+operating on a **live** met conjunct. Invariant 7 is enforced by construction here, not by
+discipline.
+
+**The adjudication.** `barrier_conjunct_mentions()` classifies every mention in the package:
+**40 mentions, 11 modules** — 10 identifiers, 17 non-status, **13 status claims**. All 13 hand-
+adjudicated with computed coverage (13/13, 0 unmatched, 0 ambiguous): **9 CORRECTED IN PLACE,
+3 STANDS AS HISTORY, 1 STANDS AS CURRENT**. The collision guard fired once more during
+registration (`why_this_does_not_close_l6`, owned by `l6_barrier_modulation`) — its 15th real
+catch, in report 220.
+
+**Two self-corrections, both recorded rather than quietly fixed.**
+1. *Report 220's inventory* — "21 conclusions across 33 modules" was a grep's output, matching
+   any line holding both *unmet* and *barrier*, including every such line of a module whose
+   **name** contains "barrier". Neither figure counts anything;
+   `report_220s_inventory_was_wrong()` publishes the replacement. The measurement and the 42.5×
+   breaking factor are unaffected.
+2. *This report's own census* — its scope was source prose. The suite held **12 stale assertions
+   across 7 tests** plus **1 stale recorded constant** that **2 further tests** compare against;
+   nine failing tests, found by **running the suite and by nothing else**, one of them surfacing
+   only on a second run because a failed assertion masks those after it.
+   `the_census_did_not_cover_the_test_suite()` computes the gap, and states plainly that the
+   suite mentions the conjunct **less** often than the package (29 vs 40) — so the defect is
+   **scope, not volume** — and that widening the census to `tests/` would still miss 7 of the 9,
+   which never write the words on the stale line.
+
+**A cost booked as a cost.** `ROUTE_SWEEP_TRANSITIONS['_decide_l6']` 1 → 0. Every route now sits
+at zero, so `audit_route_sweeps` detects a boundary artefact **nowhere**. Report 202's act was
+made recomputable instead of merely annotated: `l6_sweep_after_as_of_report_202` re-runs the
+retired estimator against the bar report 202 raised and is still PARAMETER_SENSITIVE, beside a
+live key reading ROBUSTLY_CLOSED.
+
+Grade **DERIVED** (a wiring act, not a measurement), scope `stratum` 1.0, one stipulated input
+inherited from report 220's flux-symmetry stipulation, tagged `self-correction`. L6 stays
+**PARTIAL** on `magnitude` and `binding_stratum_served`. Direction of the finding: **NEITHER**.

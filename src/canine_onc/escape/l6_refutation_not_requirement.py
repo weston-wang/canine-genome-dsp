@@ -250,6 +250,8 @@ def decide_refutation_not_requirement() -> dict[str, object]:
         "unmet_conjuncts_live": sum(1 for c in decision.closure_conjuncts if not c.met),
         "why_the_live_count_differs": (
             "report 202 brought L6 into the margin-guard set and withdrew the barrier conjunct "
+            "(REPORT 221 RE-MET IT on a measured equilibration time, so the live count is 2 again "
+            "for yet another reason: barrier met, magnitude and binding_stratum_served unmet) "
             "report 200 had met, and report 208 added binding_stratum_served -- the route's one "
             "arm-agnostic requirement, unmet on l6_site_resolution's structured reached_* "
             "fields. Both are separate acts on separate conjuncts; this report's effect on the "
@@ -337,7 +339,12 @@ def what_the_restatement_does_not_establish() -> tuple[str, ...]:
         (
             "Report 200's limits all stand: the barrier conjunct is met by 2.24% on a convention "
             "five sibling routes reject, against a class-priced rate, in the CNS compartment while "
-            "the binding sub-compartment is peripheral nerve."
+            "the binding sub-compartment is peripheral nerve. (REPORT 221 REMOVED THE CONVENTION "
+            "DEPENDENCE by meeting the conjunct under the guarded convention itself, on a measured "
+            "equilibration time at a breaking factor of 42.5x. The other three limits -- the "
+            "class-priced rate, the CNS compartment and the peripheral-nerve binding "
+            "sub-compartment -- stand unchanged, and report 208 made the third of them "
+            "structural.)"
         ),
     )
 

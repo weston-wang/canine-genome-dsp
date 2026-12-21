@@ -6495,3 +6495,51 @@ cells). Limits:
 - **THIS IS THE SECOND EASIER FINDING IN A MOSTLY HARDER SEQUENCE**, and the asymmetry is itself
   worth suspicion. It is recorded with its breaking factor so a reader can attack the number rather
   than the direction.
+
+## Report 221 — the wiring performed, and the census that did not cover the pins
+
+Report 220's measured equilibration time is now wired into `_decide_l6`: the deciding sweep is
+`sweep_penetration_on_the_measured_equilibration()` and the `barrier` conjunct is **met** against
+report 202's **unchanged** guarded bar of 0.099/day. L6's sweep is **ROBUSTLY_CLOSED at 1.0** and
+the route is **PARTIAL**. Limits, fourteen in
+`what_the_wiring_does_not_establish()`; the load-bearing ones:
+
+- **IT DOES NOT CLOSE L6.** `magnitude` and `binding_stratum_served` are unmet, and
+  `_status_from_conjunction` is monotone downward. The programme verdict is unchanged at
+  **NOT DURABLE**, as it has been since report 111.
+- **THIS REPORT'S OWN CENSUS WAS INCOMPLETE, AND THAT IS ITS MAIN FINDING.** The 13-row
+  adjudication covered **source prose in the escape package**. The test suite is a second
+  population of recorded conclusions and was out of scope: **12 stale assertions across 7 tests**,
+  plus **1 stale recorded constant** (`ROUTE_SWEEP_TRANSITIONS['_decide_l6']`) that **2 further
+  tests** compare the live audit against — nine failing tests. **Nothing in this repository found
+  them; running the suite did.** Nine failed on the first run and **one further assertion
+  surfaced only on the second**, because a failed assertion ends its test and masks the ones
+  after it. The defect is **scope, not volume**: the suite mentions the conjunct *less* often
+  than the package (29 vs 40 mentions, 9 vs 13 status claims), but prose is the population least
+  able to hold a stale number and the pins are the population most able to. Widening the census
+  to `tests/` would still miss most of them — **7 of the 9 failing tests never write the words
+  "barrier conjunct" on the stale line**; they assert a set, a count or a verdict string. The
+  detector that would catch them is the interprocedural kind inference report 199 named and
+  nothing has built.
+- **REPORT 220'S OWN INVENTORY WAS WRONG AND IS RETRACTED.** Its "21 recorded conclusions across
+  33 modules" came from a grep counting any line holding both *unmet* and *barrier*, which
+  matched every such line of `l6_blood_nerve_barrier_traversal` — whose **module name** contains
+  "barrier" — plus report 220's own prose. **Neither figure counts anything.** The computed
+  census is **40 mentions in 11 modules, 13 status claims, 9 corrected in place**. Report 220's
+  measurement and its 42.5× breaking factor are unaffected.
+- **A DETECTOR LOST ITS RESOLUTION, AND THAT IS A COST, NOT A RESULT.**
+  `ROUTE_SWEEP_TRANSITIONS['_decide_l6']` goes 1 → 0, so **every route sits at zero transitions**
+  and `audit_route_sweeps` can now detect a boundary artefact **nowhere**. The constant's note
+  has warned of this per-route since report 104; it is now total. Only
+  `orthogonal_arm_closure.the_route_parameter_stops_mattering` reports the distinction.
+- **THE BARRIER EVIDENCE IS STILL NOT CANINE AND ITS FLUX SYMMETRY IS STILL STIPULATED.** Report
+  220's three transfers carry over unchanged — species (not argued tight), agent (conservative),
+  direction of flux (**could run adverse**, needing ~40-fold asymmetry to decide). The tenfold
+  penalty remains a declared choice, not a confidence interval, and PMID 810575 remains read
+  from an indexed abstract.
+- **THE RETIRED ESTIMATOR IS RETIRED AT THIS ROUTE ONLY.** `measured_phi_bracket()` still returns
+  0.2239–0.9896 and `corrected_phi_bracket()` still returns 0.613447–0.989607 on the **ASSUMED**
+  1–60 min span. `_decide_l6` and `corrected_phi_bracket()` therefore now rest on **different
+  equilibration inputs, deliberately**: consolidating means moving the shared
+  `BRAIN_EQUILIBRATION_MINUTES` constant, which is report 201's outstanding debt. The nine
+  consumers of the retired shared bracket remain unadjudicated.

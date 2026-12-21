@@ -3086,6 +3086,23 @@
         "verdict_effect": "none today, and NOT WIRED on purpose. Report 208 scoped this conjunct to the intravascular/intraparenchymal stratum and not the binding peripheral-nerve stratum, so meeting it takes L6's unmet conjuncts from three to two; _status_from_conjunction is monotone downward so no barrier sweep can promote the route. L6 stays PARTIAL and the lymphoma programme stays NOT DURABLE. Direction of the finding: EASIER",
         "note": "wiring would move 6 test assertions and 21 recorded conclusions across the 33 modules naming an unmet conjunct, which is the one-parameter re-blessing report 199's gate exists to stop; it is inventoried in what_wiring_this_would_touch() and is the next act. The figure is read from PMID 810575's indexed abstract (not in PubMed Central, not retrieved), so no error bounds are asserted and the tenfold inflation is a declared penalty, not a confidence interval",
         "falsification": "a measured brain equilibration time constant for a chloroethylnitrosourea above 49.05 min in any species; or a demonstrated ~40-fold efflux/influx asymmetry at the brain capillary; or a measurement showing lomustine less permeable than carmustine"
+      },
+      {
+        "id": "CP-195",
+        "capability": "L6's barrier conjunct wired to a measured equilibration time, every recorded conclusion about it adjudicated, and the wiring's own census found incomplete",
+        "module": "canine_onc.escape.l6_barrier_conjunct_wiring",
+        "report": "reports/221_the_wiring_as_an_adjudication_and_the_census_that_missed_the_pins.md",
+        "claim_level": "computationally_predicted",
+        "grade": "DERIVED",
+        "finding": "Report 220's measured brain equilibration time (PMID 810575) is wired into _decide_l6: the deciding sweep is sweep_penetration_on_the_measured_equilibration() and the barrier conjunct is MET against report 202's unchanged guarded bar of 0.099/day. L6's sweep is ROBUSTLY_CLOSED at a closed fraction of 1.0 over 2002 samples and the route is still PARTIAL -- the first time the package has carried a robustly-closed L6 sweep in live code, so _status_from_conjunction's monotone-downward gate is now observed on a live met conjunct rather than on an audit_closure_guards probe. 40 mentions of the conjunct across 11 modules were censused and all 13 status claims hand-adjudicated with computed coverage (9 corrected in place, 3 stand as history, 1 stands as current).",
+        "self_corrections": [
+          "Report 220's wiring inventory -- '21 recorded conclusions across 33 modules' -- was a line-oriented grep's output, matching any line holding both 'unmet' and 'barrier', including every such line of l6_blood_nerve_barrier_traversal, whose module NAME contains 'barrier'. Neither figure counts anything; the computed census replaces both. Report 220's measurement and its 42.5x breaking factor are unaffected.",
+          "This report's own census covered source prose in the escape package and NOT the test suite: 12 stale assertions across 7 tests, plus one stale recorded constant (ROUTE_SWEEP_TRANSITIONS['_decide_l6']) that 2 further tests compare the live audit against -- nine failing tests, found by running the suite and by no detector in this repository. One surfaced only on a second run, because a failed assertion ends its test and masks those after it. The defect is scope, not volume: the suite mentions the conjunct less often than the package (29 vs 40 mentions, 9 vs 13 status claims), and widening the census to tests/ would still miss 7 of the 9, which assert a set, a count or a verdict string without naming the conjunct on the stale line."
+        ],
+        "cost_recorded": "ROUTE_SWEEP_TRANSITIONS['_decide_l6'] goes 1 -> 0, so every route now sits at zero transitions and sweep_resolution_audit can detect a boundary artefact NOWHERE. Report 202's act was made recomputable rather than only annotated: l6_sweep_after_as_of_report_202 re-runs the retired estimator against the bar report 202 raised and is still PARAMETER_SENSITIVE.",
+        "does_not_establish": "It does not close L6. magnitude and binding_stratum_served remain unmet and the programme verdict is unchanged at NOT DURABLE. The barrier evidence is still rhesus monkey, its flux symmetry is still a stipulated input, and the tenfold adverse penalty is a declared choice rather than a confidence interval.",
+        "verdict_movement": "none -- L6 PARTIAL, programme NOT DURABLE",
+        "direction_of_finding": "NEITHER"
       }
     ],
     "proposed": [

@@ -101,7 +101,15 @@ ROUTE_SWEEP_TRANSITIONS: dict[str, int] = {
     # transition left the swept range. L6's barrier verdict is therefore not a boundary artefact
     # either -- and with that, NO route's sweep carries an interior transition. The route is held
     # PARTIAL by its unmet magnitude and shape conjuncts, not by its sweep.
-    "_decide_l6": 1,  # report 202: the guarded bar restores the interior transition
+    # Report 221: back to 0. The guarded bar report 202 raised is UNCHANGED; what changed is
+    # the estimator it is applied to. Report 220 measured the brain equilibration time (PMID
+    # 810575, 1.154 min against an allowance of 49.05 min) and report 221 wired it in, so the
+    # barrier sweep clears the GUARDED requirement at every point of its bracket and the
+    # transition left the swept range a second time. With that, NO route's sweep carries an
+    # interior transition again -- this audit can now detect a boundary artefact nowhere, which
+    # is the loss of resolution the note above describes, taken to its limit. L6 is held PARTIAL
+    # by its unmet magnitude and binding_stratum_served conjuncts, not by its sweep.
+    "_decide_l6": 0,
     "_decide_l7": 0,  # report 104: the arm is not the backbone, so no retained fraction gates it
     "_decide_l8": 0,  # report 103: the shielded stratum clears at every point of the rate bracket
     "_decide_l9": 0,
