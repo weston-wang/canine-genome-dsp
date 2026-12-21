@@ -206,6 +206,20 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **Reprice `ARM_TABLE`'s antibody arms under the occupancy model**, where the forbidden linear
       product currently understates retention by 150x per arm and compounds multiplicatively.
 
+- [ ] **Own a canine pharmacokinetic profile for CV1-hIgG4.** After report 235 it is the
+      conjunction's binding term: the opsonin side has a canine affinity, dose, interval, half-life
+      and pharmacodynamic readout, and the blockade side has a murine dose into an assumed volume.
+- [ ] **Own 1E4-cIgGB's own canine CD20 K_D** from PMID 25764941's flow-cytometric ranking, which
+      would remove the molecule-class transfer report 235 declares. (Supersedes the earlier item
+      pointing at PMID 27856424's supplementary panel -- that was the wrong paper.)
+- [ ] **Own a distribution volume for a caninised IgG in a dog.** One number decides report 235's
+      1.306x weekly margin, and the sweep over 1-3x plasma is what makes the result sensitive.
+- [ ] **Add a provenance field to `ClosureConjunct`** so a refusal can carry a grade, then build the
+      refutation-provenance census. Report 235's structural count is zero fields and zero graded
+      refusals across every universe; report 222 named the comparison.
+- [ ] **Price the 6C8 clone**, the other anti-canine CD20 antibody reported to have ADCP activity,
+      against the five-clone taxonomy PMID 40577406 names.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

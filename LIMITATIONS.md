@@ -7046,3 +7046,31 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   available to the next report.
 - The registration procedure's collision guard checks `__all__` names, not values. It has caught 20
   real name collisions historically and cannot catch a re-declaration under a new name.
+
+## Report 235 -- the opsonin affinity, and what the measurement does not buy
+
+- The affinity spent is **4E1-7-B_f's**, not the **1E4-cIgGB** clone the ledger prices: report
+  208's molecule-class transfer crossed with report 197's arm-class transfer, declared in the
+  claim's `transfer_direction` rather than absorbed. 4E1-7-B_f is the stronger depleter of the two
+  in healthy beagles, so the transfer runs toward **overstatement** of the priced arm.
+- Exposure is a **one-compartment model with a fixed 14-day half-life and no antigen sink**.
+  Target-mediated disposition consumes a CD20 antibody, most strongly at the first dose, so every
+  concentration here is an upper bound and every affinity threshold a lower bound.
+- The **distribution volume decides and is unowned.** At plasma volume the weekly margin is 1.306x,
+  and it is spent by a volume 1.306x plasma -- inside the range a therapeutic IgG ordinarily
+  occupies. No canine measurement pins it down for a caninised IgG.
+- The haematocrit (0.37-0.55), the distribution-volume multiple (1-3x) and the molar mass
+  (145-155 kDa) are **ASSUMED and swept**; only the affinity span has measured endpoints. The Monte
+  Carlo output is a sensitivity over that assumed space, never a probability of closure.
+- Occupancy at the binding stratum is **computed, not measured**: it rests on report 232's
+  `cns_access = 0.002`, which no canine experiment in the endoneurium supports.
+- The opsonin supplies a **surface signal, not a kill rate**. The rate that signal produces in the
+  endoneurium is report 133's quantity that exists in no species.
+- **Refutations carry no provenance, and this report does not fix that.** `ClosureConjunct` has no
+  field that can hold a grade, so no refusal in any universe is graded. The refutation-provenance
+  census is named and unbuildable until the field exists.
+- Withdrawing one of L6's refusal grounds supplies **no evidence**. The remaining ground,
+  `binding_stratum_served`, is architectural by design (report 225) and is untouched.
+- `CANINE_HALF_LIFE_DAYS` and `MEASURED_DOSING_INTERVALS_DAYS` are both typed `TIME_DAYS`; the
+  second holds a two-tuple, the **fourth** instance of report 227's latent gap (a two-tuple typed
+  with a scalar kind). Correct typing, known gap, still unrepaired.

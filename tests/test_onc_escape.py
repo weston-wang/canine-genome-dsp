@@ -23286,7 +23286,14 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # arms' treatment durations in days. It is the third instance of report 227's latent gap
     # -- a two-tuple typed with a scalar kind -- after report 228's two population fractions.
     # The gap is recorded on the roadmap and is not a mistype.
-    assert result["constants_with_an_inferable_kind"] == 293
+    # Repinned 293 -> 295 at report 235. Both new typed constants are CORRECT:
+    # CANINE_HALF_LIFE_DAYS -> TIME_DAYS holds 14.0, the measured canine in-vivo half-life of
+    # 1E4-cIgGB (PMID 25764941), and MEASURED_DOSING_INTERVALS_DAYS -> TIME_DAYS holds (7, 21),
+    # the two intervals administered in PMID 38662527. The second is the FOURTH instance of
+    # report 227's latent gap -- a two-tuple typed with a scalar kind -- after report 228's two
+    # population fractions and report 234's COMBINATION_TREATMENT_DAYS. Four instances now, one
+    # unbuilt check; the kind is right in every one of them, so the gap stays latent.
+    assert result["constants_with_an_inferable_kind"] == 295
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -32392,3 +32399,268 @@ def test_report_234_answers_one_of_report_233s_three_grounds() -> None:
     assert any("first horn" in x for x in limits)
     assert any("claims no Bliss excess" in x for x in limits)
     assert any("compartment-class transfer" in x for x in limits)
+
+
+# ---------------------------------------------------------------------------
+# Report 235 -- the opsonin's canine affinity is measured, and the schedule decides
+# ---------------------------------------------------------------------------
+
+
+def test_report_235_the_canine_affinity_constants_are_read_from_the_source() -> None:
+    """Every constant is PMID 40577406's, and the engineered mutants are kept out of the span."""
+    from canine_onc.escape import l6_the_opsonin_affinity_is_measured as opsonin
+
+    assert opsonin.CANINE_CD20_KD_NM == 4.2
+    assert opsonin.CANINE_CD20_KD_SD_NM == 2.6
+    assert opsonin.OBINUTUZUMAB_BIOSIMILAR_CANINE_CD20_KD_NM == 17.42
+    # the span is wild-type canine CD20 only; the substituted variants are not a canine target
+    assert opsonin.MEASURED_CANINE_CD20_KD_SPAN_NM == (4.2, 17.42)
+    assert len(opsonin.CANINE_CD20_MUTANT_KD_NM) == 4
+    for value in opsonin.CANINE_CD20_MUTANT_KD_NM.values():
+        assert value not in opsonin.MEASURED_CANINE_CD20_KD_SPAN_NM
+    # rituximab carries no constant, because the source could not calculate one
+    assert "could not be calculated" in opsonin.RITUXIMAB_CANINE_CD20_KD_IS_NOT_MEASURABLE
+    assert not hasattr(opsonin, "RITUXIMAB_CANINE_CD20_KD_NM")
+    # the dose, interval and half-life are the administered canine protocol
+    assert opsonin.LOADING_DOSE_MG_PER_KG == 20.0
+    assert opsonin.MAINTENANCE_DOSE_MG_PER_KG == 10.0
+    assert opsonin.MEASURED_DOSING_INTERVALS_DAYS == (7.0, 21.0)
+    assert opsonin.CANINE_HALF_LIFE_DAYS == 14.0
+    assert opsonin.HEALTHY_DOG_DEPLETING_DOSE_SPAN_MG_PER_KG == (5.0, 30.0)
+    assert opsonin.DOSES_ADMINISTERED == 160
+    assert opsonin.DOGS_DOSED == 42
+
+
+def test_report_235_the_weekly_requirement_is_met_and_the_three_weekly_is_not() -> None:
+    """The measured affinity clears one administered schedule and misses the other."""
+    import math
+
+    weekly = escape.the_affinity_requirement(7.0)
+    three_weekly = escape.the_affinity_requirement(21.0)
+
+    assert math.isclose(weekly.required_kd_nm, 5.483568113154587, rel_tol=1e-9)
+    assert math.isclose(three_weekly.required_kd_nm, 1.2422525633776997, rel_tol=1e-9)
+    assert weekly.meets_the_requirement is True
+    assert three_weekly.meets_the_requirement is False
+    assert math.isclose(weekly.fold, 1.305611455512997, rel_tol=1e-9)
+    # a tighter binder has a SMALLER constant, so the predicate must be <=, not >=
+    assert weekly.measured_kd_nm <= weekly.required_kd_nm
+    # the requirement is report 234's, read and not restated
+    assert math.isclose(
+        weekly.required_multiple,
+        float(escape.the_breakeven_affinity_multiple()["breakeven_concentration_over_kd"]),
+        rel_tol=1e-12,
+    )
+    # the trough, not the peak, is what the requirement is tested against
+    assert escape.steady_state_trough_nm(interval_days=7.0) < escape.steady_state_peak_nm(
+        interval_days=7.0
+    )
+    assert math.isclose(weekly.trough_nm, escape.steady_state_trough_nm(interval_days=7.0))
+
+
+def test_report_235_the_breakeven_distribution_volume_is_the_quantity_that_decides() -> None:
+    """The weekly margin is spent by a volume inside the range an IgG ordinarily occupies."""
+    import math
+
+    breakeven = escape.breakeven_distribution_volume_ml_per_kg(7.0)
+    plasma = escape.canine_plasma_volume_ml_per_kg()
+    assert math.isclose(breakeven, 64.48414978778692, rel_tol=1e-9)
+    assert math.isclose(breakeven / plasma, 1.305611455512997, rel_tol=1e-9)
+    # the multiple at breakeven lies inside the swept span, which is why the sweep is needed
+    lo, hi = escape.DISTRIBUTION_VOLUME_MULTIPLE_SPAN
+    assert lo < breakeven / plasma < hi
+    # the plasma volume is derived from the OWNED canine blood volume, not declared here
+    from canine_onc.escape.l6_perfusion_owned_arrival import CANINE_BLOOD_VOLUME_ML_PER_KG
+
+    assert math.isclose(plasma, CANINE_BLOOD_VOLUME_ML_PER_KG * 0.55)
+    # a higher haematocrit concentrates the dose, so the conservative corner is the low one
+    assert escape.canine_plasma_volume_ml_per_kg(0.55) < escape.canine_plasma_volume_ml_per_kg(0.37)
+
+
+def test_report_235_the_dose_lever_lies_inside_the_administered_span() -> None:
+    """Weekly dosing meets it within doses given to dogs; three-weekly leaves that span."""
+    table = escape.the_dose_requirement_lies_inside_the_administered_span()
+    assert table["weekly_requirement_inside_the_span_across_the_volume_sweep"] is True
+    assert table["three_weekly_requirement_inside_the_span_across_the_volume_sweep"] is False
+    weekly_rows = [k for k in table["rows"] if k.startswith("interval 7 d")]
+    assert len(weekly_rows) == 4
+    for key in weekly_rows:
+        assert table["rows"][key]["inside_the_measured_depleting_span"] is True
+    for key in (k for k in table["rows"] if k.startswith("interval 21 d")):
+        assert table["rows"][key]["inside_the_measured_depleting_span"] is False
+    # the requirement is linear in dose, so a larger volume needs proportionally more
+    one = escape.required_maintenance_dose_mg_per_kg(7.0, distribution_volume_multiple=1.0)
+    two = escape.required_maintenance_dose_mg_per_kg(7.0, distribution_volume_multiple=2.0)
+    assert abs(two - 2.0 * one) < 1e-9
+    assert table["this_is_a_requirement_not_a_closure"] is True
+
+
+def test_report_235_the_measured_span_is_harsher_than_report_234s_invented_one() -> None:
+    """Both endpoints of the swept span are canine measurements, and the verdict is worse."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    weekly = escape.sweep_the_measured_affinity_span(7.0)
+    three_weekly = escape.sweep_the_measured_affinity_span(21.0)
+    assert weekly.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert three_weekly.verdict is RobustVerdict.ROBUSTLY_OPEN
+    assert three_weekly.closed_fraction == 0.0
+    # report 234's span over an invented multiple was more flattering than the measured one
+    assert weekly.closed_fraction < float(
+        escape.sweep_the_cd20_affinity_multiple()["closed_fraction"]
+    )
+    # the sweep names every transfer it rests on rather than absorbing them
+    assert len(weekly.contingent_on) == 3
+    assert any("molecule-class" in c for c in weekly.contingent_on)
+    assert any("antigen sink" in c for c in weekly.contingent_on)
+
+
+def test_report_235_the_monte_carlo_is_a_sensitivity_and_says_so() -> None:
+    """Varying the unowned inputs reports a fraction, never a probability of closure."""
+    result = escape.monte_carlo_the_unowned_inputs(7.0, draws=4000, seed=1)
+    assert result["this_is_a_sensitivity_not_a_probability"] is True
+    assert 0.0 <= result["met_fraction_over_the_measured_affinity_span"] <= 1.0
+    # at the single measured affinity more of the space is met than across the whole span,
+    # because 4.2 nM is the tightest constant measured against wild-type canine CD20
+    assert (
+        result["met_fraction_at_the_single_measured_affinity"]
+        > result["met_fraction_over_the_measured_affinity_span"]
+    )
+    # the three-weekly interval is met nowhere in the space
+    three_weekly = escape.monte_carlo_the_unowned_inputs(21.0, draws=2000, seed=1)
+    assert three_weekly["met_fraction_at_the_single_measured_affinity"] == 0.0
+    assert "distribution volume" in str(result["what_decides"])
+
+
+def test_report_235_closure_conjunct_can_hold_no_grade() -> None:
+    """The structural census: the type that carries a refusal has no field for a provenance."""
+    census = escape.refutations_carry_no_provenance()
+    assert census["n_fields_that_can_hold_a_grade"] == 0
+    assert census["closure_conjunct_fields"] == (
+        "name",
+        "statement",
+        "met",
+        "evidence",
+        "what_would_meet_it",
+    )
+    assert census["defect_class"] == "ungraded refutation"
+    # the asymmetry is real: a TRANSFERRED CLAIM is refused unless it states its direction
+    import pytest as _pytest
+
+    from canine_onc.escape.evidence import Grade, Provenance
+
+    with _pytest.raises(ValueError):
+        Provenance(grade=Grade.TRANSFERRED, source="PMID:0")
+    # and the module does not patch the type behind the finding
+    assert "named here and left to a deliberate act" in str(
+        census["this_report_does_not_patch_the_type"]
+    )
+
+
+def test_report_235_two_grounds_are_one_and_the_withdrawal_is_not_a_closure() -> None:
+    """Two of report 233's three grounds cite one experiment, and it refused monotherapy."""
+    finding = escape.two_of_l6s_three_grounds_are_one_ground()
+    assert finding["grounds_as_report_233_listed_them"] == 3
+    assert finding["distinct_experiments_behind_them"] == 2
+    assert finding["shared_pmid"] == "30602457"
+    assert finding["is_the_withdrawal_of_a_refusal_a_closure"] is False
+    assert "alone" in str(finding["the_papers_own_scope"])
+    # both cited constants really are the same paper
+    from canine_onc.escape.l6_effector_reach import (
+        ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY,
+        THE_DEFICIT_IS_A_SURFACE_SIGNAL,
+    )
+
+    assert "30602457" in ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY
+    assert "30602457" in THE_DEFICIT_IS_A_SURFACE_SIGNAL
+    # report 201's converse detector must not fire on this module's text
+    assert len(escape.the_converse_propagated()) == 16
+
+
+def test_report_235_the_deficit_has_moved_to_the_blockade_arm() -> None:
+    """The opsonin side now has canine exposure and the blockade side still does not."""
+    moved = escape.the_deficit_has_moved_to_the_blockade_arm()
+    assert moved["opsonin_side"]["canine_exposure_owned"] is True
+    assert moved["blockade_side"]["canine_exposure_owned"] is False
+    assert moved["blockade_side"]["dose_species"] == "mouse"
+    assert moved["the_binding_term"] == "blockade exposure in a dog"
+    # the blockade constant is read from its owner, not restated
+    from canine_onc.escape.l6_measured_blockade_constant import CANINE_BLOCKADE_IC50_NM
+
+    assert moved["blockade_side"]["affinity_nm"] == CANINE_BLOCKADE_IC50_NM
+    # the arm-class taxonomy is named externally and only one member is priced
+    taxonomy = escape.the_arm_class_taxonomy_is_five_and_one_is_priced()
+    assert taxonomy["n_clones"] == 5
+    assert taxonomy["priced_in_this_repository"] == ("1E4",)
+    assert len(taxonomy["unpriced"]) == 4
+    assert "1E4" in taxonomy["reported_to_have_adcp_activity"]
+
+
+def test_report_235_the_second_lineage_is_recorded_as_a_negative_result() -> None:
+    """A finite median for the second canine opsonin lineage, scoped by report 205's rule."""
+    finding = escape.a_second_canine_opsonin_lineage_has_a_finite_median()
+    assert finding["censored"] is False
+    assert finding["median_progression_free_survival_days"] == 340.0
+    assert finding["median_overall_survival_days"] == 458.0
+    assert "REFUTES the regimen" in str(finding["report_034_result_1"])
+    assert "no CD47 arm" in str(finding["what_it_does_not_refute"])
+
+
+def test_report_235_the_claim_declares_its_transfer_and_bears_no_load() -> None:
+    """A cross-antibody transfer must say which way it pushes, and must not be load-bearing."""
+    from canine_onc.escape.evidence import Grade
+
+    claim = escape.opsonin_affinity_claim()
+    assert claim.provenance.grade is Grade.TRANSFERRED
+    assert claim.load_bearing is False
+    assert "molecule-class within species" in claim.provenance.transfer_direction
+    assert "OVERSTATES" in claim.provenance.transfer_direction
+    assert claim.provenance.transferred_value == escape.CANINE_CD20_KD_NM
+    assert "4E1-7-B_f" in claim.provenance.transferred_from
+    assert len(claim.provenance.stipulated_inputs) == 4
+    for pmid in ("40577406", "25764941", "38662527", "2607738"):
+        assert pmid in claim.provenance.source
+
+
+def test_report_235_validation_rejects_impossible_inputs() -> None:
+    """Every public entry point validates before it divides."""
+    import pytest as _pytest
+
+    from canine_onc.escape.l6_the_opsonin_affinity_is_measured import AffinityRequirement
+
+    with _pytest.raises(ValueError):
+        escape.canine_plasma_volume_ml_per_kg(1.0)
+    with _pytest.raises(ValueError):
+        escape.steady_state_trough_nm(dose_mg_per_kg=0.0)
+    with _pytest.raises(ValueError):
+        escape.steady_state_trough_nm(interval_days=0.0)
+    with _pytest.raises(ValueError):
+        escape.steady_state_trough_nm(distribution_volume_ml_per_kg=0.0)
+    with _pytest.raises(ValueError):
+        escape.required_maintenance_dose_mg_per_kg(7.0, distribution_volume_multiple=0.0)
+    with _pytest.raises(ValueError):
+        escape.monte_carlo_the_unowned_inputs(7.0, draws=0)
+    with _pytest.raises(ValueError):
+        AffinityRequirement(
+            interval_days=7.0,
+            trough_nm=1.0,
+            required_multiple=1.0,
+            required_kd_nm=-1.0,
+            measured_kd_nm=1.0,
+        )
+
+
+def test_report_235_changes_no_verdict_and_states_its_limits() -> None:
+    """The route decision is read live, not asserted, and the limits are stated."""
+    decision = escape.decide_opsonin_affinity()
+    assert decision["closes_l6"] is False
+    assert decision["the_route_decision_is_unchanged"] == "PARTIAL"
+    summary = escape.program_closure_summary()
+    assert summary["partial"] == ("L6",)
+    assert summary["open"] == ()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["conjunction_holds"] is False
+    limits = escape.what_the_measured_affinity_does_not_establish()
+    assert len(limits) == 6
+    assert any("does not close L6" in limit for limit in limits)
+    assert any("distribution volume" in limit for limit in limits)
+    assert any("antigen sink" in limit for limit in limits)

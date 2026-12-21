@@ -3357,6 +3357,67 @@
         "the_self_correction_of_report_233": "l6_measured_blockade_constant (report 152) already owns every constant report 233 declared: CANINE_BLOCKADE_IC50_NM (2.92), IC50_MASS_NG_PER_ML (405.2), CANINE_BINDING_EC50_NM (0.741), EC50_MASS_NG_PER_ML (56.33) and MURINE_DAILY_DOSE_UG (250.0). It already records the 1.8254-fold molar-mass discrepancy -- with three unadjudicated causes where report 233 named one as 'most likely' -- already gives the Cheng-Prusoff reason the IC50 is the conservative constant, and already converts it through C/(C+IC50) to a required compartment concentration of 1.24927 nM. Its opening line is 'Eighteen reports asserted the absence of a number that was in the paper they all cite'; report 233's first draft was the NINETEENTH. WITHDRAWN: that the constant was unowned, and that the discrepancy was recorded there. STANDING: the prohibition-enforcement defect (four live consumers, one of them L6's refusal); that the_linear_reach_model_is_the_wrong_model() still returns None for a constant a sibling module owns, which is report 220's unwired-quantity class and is the sharper statement; the 2.866 mL breakeven; and the 150.483-fold artefact at this compartment. REPAIRED in this commit: all five constants are now aliases reading from report 152's owner and the_implied_molar_masses_disagree delegates to the_source_conversions_disagree, with every value byte-identical and verified by test",
         "the_guards_that_missed_it": "two. The registration procedure's collision guard compares __all__ NAMES, not VALUES, so CANINE_BLOCKADE_IC50_NM and CANINE_CD47_ANTAGONISM_IC50_NM -- two names for one measured quantity -- did not collide; it catches renames, not re-declarations under a new name. And defect_class_audit's duplicate_ownership count stayed at 15 across the addition, because it does not compare numeric values across modules. A value-based duplicate-ownership detector is NAMED AND NOT BUILT, so the same mistake remains available to the next report. The rule broken is AGENTS.md's own: 'Add functionality only after checking existing modules. Reuse before rebuilding'",
         "the_guard_that_did_fire": "l6_refutation_not_requirement's converse detector found this report's module had added two citation sites carrying report 034's refutation test as its converse -- 'the only shape report 034 permits to close anything' -- which report 201 showed does not follow. Both sites were rewritten in the refutation form, the count returned to 16 from 18, and nothing was repinned. A detector caught the author rather than the code"
+      },
+      {
+        "id": "CP-209",
+        "capability": "Found the canine anti-CD20 dissociation constant report 234 swept because it read the wrong paper, and the arm's own characterisation paper, never cited in 234 reports; converted L6's CD20 occupancy requirement from a free multiple into a measurable affinity threshold at two dosing schedules that have both been administered to dogs; identified the distribution volume as the quantity that now decides, and the blockade arm as the conjunction's weaker factor",
+        "module": "canine_onc.escape.l6_the_opsonin_affinity_is_measured",
+        "report": "reports/235_the_opsonin_affinity_is_measured_and_the_schedule_decides.md",
+        "claim_level": "computationally_predicted",
+        "grade": "TRANSFERRED. The affinity (4.2 +/- 2.6 nM), dose (20 then 10 mg/kg), intervals (7 and 21 d), half-life (14 d), depletion trajectory and blood volume are all MEASURED in dogs; the affinity is a DIFFERENT anti-canine CD20 clone from the one the ledger prices, which is report 208's molecule-class transfer crossed with report 197's arm-class transfer, declared in the claim's transfer_direction. The distribution volume, haematocrit and molar mass are STIPULATED and swept. Both unmodelled errors -- the stronger-depleter transfer and the absent antigen sink -- run toward overstatement, so the result is a bounded requirement",
+        "the_constant_report_234_swept": "Report 234 swept the CD20 concentration-to-K_D multiple over 10 to 1e5 and wrote that the affinity 'is given only in a supplementary panel. No number is taken and the multiple is swept.' It was reading PMID 27856424, the CD47 paper. PMID 40577406 publishes a canine anti-CD20 K_D as a primary flow-cytometric result: 4E1-7-B_f at 4.2 +/- 2.6 nM against canine CD20, an obinutuzumab biosimilar at 17.42 +/- 1.76 nM in the same assay, and rituximab's K_D 'could not be calculated' because the binding is too weak -- which is the mechanistic content of the repository's standing categorical claim about rituximab and canine CD20. The swept span was not a bound on an unmeasurable quantity; it was a bound on an unread one",
+        "the_arms_own_paper_was_never_read": "PMID 25764941 is the paper that built 1E4-cIgGB, the arm the ledger prices from PMID 38662527. It reports a 14-day in-vivo half-life in a healthy dog and efficient B-cell depletion across 5-30 mg/kg, and it was absent from the repository. Report 233 recorded that daily dosing would help the blockade arm and that its half-life was unowned, so the direction was named and not banked; for the OPSONIN arm the half-life is owned, in a dog",
+        "the_schedule_decides": {
+          "required_cd20_retention": 0.5439872893175636,
+          "required_multiple_over_kd": 594.2677436627409,
+          "weekly_trough_nm": 3258.70764982533,
+          "weekly_required_kd_nm": 5.483568113154587,
+          "weekly_meets_at_measured_affinity": true,
+          "weekly_fold_margin": 1.305611455512997,
+          "three_weekly_trough_nm": 738.2306278977217,
+          "three_weekly_required_kd_nm": 1.2422525633776997,
+          "three_weekly_meets_at_measured_affinity": false,
+          "three_weekly_fold_shortfall": 3.3809549875913714,
+          "both_intervals_administered_in_pmid_38662527": "weekly in cohorts 3 and 6, three-weekly in 2, 4 and 5"
+        },
+        "the_quantity_that_now_decides": {
+          "breakeven_distribution_volume_ml_per_kg": 64.48414978778692,
+          "as_a_multiple_of_plasma_volume": 1.305611455512997,
+          "plasma_volume_basis": "canine blood volume 89.8 mL/kg (PMID 2607738) at a swept haematocrit",
+          "why_it_decides": "a therapeutic IgG ordinarily distributes into one to two times plasma volume, so the 1.306x margin sits inside the unowned range. The question report 234 could not answer because an affinity was unmeasured is now a question nobody can answer because a volume is unmeasured"
+        },
+        "sweeps": {
+          "weekly_over_the_measured_affinity_span": "PARAMETER_SENSITIVE at 0.1843",
+          "three_weekly_over_the_measured_affinity_span": "ROBUSTLY_OPEN at 0.0",
+          "monte_carlo_weekly_over_the_span": 0.0174,
+          "monte_carlo_weekly_at_the_measured_affinity": 0.1725,
+          "monte_carlo_three_weekly": 0.0,
+          "the_measured_span_is_harsher_than_report_234s_invented_one": "report 234's span over a multiple of 10 to 1e5 gave 0.5619; both endpoints of the span here are canine measurements and the weekly result is 0.1843. Replacing an invented bound with a measured one made the answer worse"
+        },
+        "the_dose_lever_is_bounded": "The requirement is linear in dose. Weekly: 7.66 mg/kg at plasma volume, 11.49 at 1.5x, 15.32 at 2.0x, 22.98 at 3.0x -- every figure inside the 5-30 mg/kg span over which PMID 25764941 measured efficient depletion in healthy beagles, with the top of it between the trial's 10 mg/kg maintenance and its own 20 mg/kg loading dose. Three-weekly: 33.81 to 101.43 mg/kg, outside that span at every volume. This is the first requirement in L6's sequence whose entire plausible span is covered by doses that have been administered to dogs",
+        "the_deficit_has_moved_arms": "After this report the opsonin has a canine affinity, dose, two intervals, half-life, pharmacodynamic readout and a 160-dose safety denominator in 42 dogs. CV1-hIgG4 still has a murine dose into an assumed murine volume and no canine pharmacokinetics of any kind -- report 233's named and unowned quantity. The conjunction's binding term is now the BLOCKADE side, and the next measurement to take is named by that move",
+        "two_of_l6s_three_grounds_are_one_ground": "THE_DEFICIT_IS_A_SURFACE_SIGNAL and ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY both cite PMID 30602457; the second is the first's survival readout, in the authors' own words 'the modest efficacy of anti-CD47 treatment ALONE'. They were counted twice. The second refuses blockade MONOTHERAPY and the programme now proposes the pair. This is the withdrawal of a reason, not the supply of evidence: the absence of a refutation is not a closure",
+        "named_defect_class_ungraded_refutation": "Provenance.__post_init__ refuses a TRANSFERRED claim that does not state which way the transfer pushes the quantity. ClosureConjunct has five fields -- name, statement, met, evidence, what_would_meet_it -- and none can hold a grade. A structural census, total, count zero. That is how a murine host carrying a human tumour in brain parenchyma survived 113 reports as an unexamined ground against a canine peripheral nerve. The type is NOT patched here and the refutation-provenance census is named and unbuildable until the field exists",
+        "negative_result_recorded": "PMID 41742528: 4E1-7-B_f plus CHOP in 13 dogs, 13/13 complete response, median PFS 340 days, median OS 458 days, 1- and 2-year survival 69.2% and 38.9%. FINITE medians, so under report 034's first result they refute the regimen they were measured on -- a systemic opsonin-plus-CHOP regimen the programme already prices as sub-bar. Under report 205's regimen-class rule they do not reach the in-compartment pair: no CD47 arm, no compartment",
+        "named_external_taxonomy": "PMID 40577406 counts the field: five anti-canine CD20 clones exist (1E4, 6C8, NCD1.2, 3N1, 4E1-7-B_f); three are functionally characterised; ADCP -- the function this route spends the antibody for -- is reported for 1E4 and 6C8. The repository prices one of the five, and it is one of the two with the function the route needs",
+        "verdict_unchanged": "L6 stays PARTIAL on one unmet conjunct, binding_stratum_served, which report 225 wired to the SubCompartment clearance booleans deliberately. program_closure_summary() returns 9 closed, partial ('L6',), open (), NOT DURABLE. This report closes nothing and promotes nothing",
+        "what_it_does_not_establish": [
+          "the affinity of the clone the ledger prices -- 1E4-cIgGB's own constant is in PMID 25764941's flow-cytometric ranking and not in the retrievable text",
+          "the distribution volume, which decides",
+          "the antigen sink; target-mediated disposition is unmodelled and its direction is unfavourable",
+          "occupancy in the endoneurium, which rests on report 232's cns_access = 0.002",
+          "a kill rate; an opsonin supplies a surface signal and report 133's endoneurial phagocytic rate exists in no species"
+        ],
+        "pmids": [
+          "40577406",
+          "25764941",
+          "38662527",
+          "41742528",
+          "32651429",
+          "2607738",
+          "27856424",
+          "30602457"
+        ]
       }
     ],
     "proposed": [

@@ -8013,3 +8013,70 @@ value-based duplicate-ownership detector is named and not built. One guard DID f
 l6_refutation_not_requirement's converse detector caught this report's author adding two sites that
 carried report 034's refutation test as its converse. Both were rewritten in the refutation form,
 the count returned to 16, and nothing was repinned.
+
+## Report 235 -- the opsonin's canine affinity is measured, and the schedule decides
+
+Report 234 left the CD20 factor of L6's conjunction swept over an invented span (a multiple of 10
+to 1e5, PARAMETER_SENSITIVE at 0.5619) and recorded that the affinity "is given only in a
+supplementary panel. No number is taken." It was reading PMID 27856424, the CD47 paper. **A canine
+anti-CD20 dissociation constant is published as a primary result**: PMID 40577406 measures
+4E1-7-B_f against canine CD20 at **4.2 +/- 2.6 nM** by flow cytometry, an obinutuzumab biosimilar
+at 17.42 +/- 1.76 nM in the same assay, and reports that rituximab's K_D **could not be
+calculated** because the binding is too weak -- which is the mechanistic content of the
+repository's standing categorical claim about rituximab and canine CD20.
+
+Two further canine quantities came from the arm's **own characterisation paper**, never cited in
+234 reports: PMID 25764941 built 1E4-cIgGB and reports a **14-day in-vivo half-life in a healthy
+dog** and efficient depletion across **5-30 mg/kg**.
+
+With the measured constants the requirement becomes a statement about SCHEDULE. At the administered
+canine protocol (PMID 38662527: 20 then 10 mg/kg, 160 doses in 42 dogs), the owned canine blood
+volume (PMID 2607738) and the owned half-life, the steady-state TROUGH requires a K_D of
+**5.4836 nM weekly** and **1.2423 nM three-weekly**. The measured 4.2 nM **meets the weekly
+requirement by 1.306x and misses the three-weekly one by 3.381x**, and both intervals have already
+been given to dogs (weekly in cohorts 3 and 6; three-weekly in cohorts 2, 4 and 5).
+
+The decision then moves to the **distribution volume, which nobody has measured**. The weekly
+requirement holds for any volume below 64.48 mL/kg = 1.306x plasma, which is inside the range a
+therapeutic IgG ordinarily occupies. Sweep over the MEASURED canine affinity span [4.2, 17.42] nM:
+weekly PARAMETER_SENSITIVE at 0.1843, three-weekly ROBUSTLY_OPEN at 0.0. Monte Carlo over affinity,
+haematocrit, distribution-volume multiple and molar mass: weekly 0.0174 across the span and 0.1725
+at the single measured affinity; three-weekly 0.0. **The measured span is harsher than report 234's
+invented one** -- replacing an invented bound with a measured one made the answer worse.
+
+The dose lever is bounded and its whole weekly span lies inside doses given to dogs: 7.66 mg/kg at
+plasma volume, 11.49 at 1.5x, 15.32 at 2.0x, 22.98 at 3.0x, all inside 5-30 mg/kg. The three-weekly
+column reads 33.81 to 101.43 mg/kg and leaves that span at once.
+
+**THE DEFICIT HAS MOVED ARMS.** The opsonin now has a canine affinity, dose, two intervals, a
+half-life, a pharmacodynamic readout and a 160-dose safety denominator. CV1-hIgG4 still has a
+murine dose into an assumed murine volume and **no canine pharmacokinetics of any kind** -- report
+233's named and unowned quantity. The conjunction's binding term is now the BLOCKADE side.
+
+**Two of report 233's three grounds are one ground.** `THE_DEFICIT_IS_A_SURFACE_SIGNAL` and
+`ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY` both cite PMID 30602457; the second is the first's survival
+readout, in the authors' own words "the modest efficacy of anti-CD47 treatment ALONE". They were
+counted twice. The second refuses blockade MONOTHERAPY, and the programme now proposes the pair.
+**That is the withdrawal of a reason, not the supply of evidence: the absence of a refutation is
+not a closure.**
+
+**Named defect class: ungraded refutation.** `Provenance.__post_init__` refuses a TRANSFERRED claim
+that does not state which way the transfer pushes the quantity. `ClosureConjunct` has five fields
+and **none can hold a grade** -- a structural census, total, count zero. That is how a murine host
+carrying a human tumour in brain parenchyma survived 113 reports as an unexamined ground against a
+canine peripheral nerve. The type is NOT patched here; the detector is named and not built, because
+the field that would make it answerable does not exist.
+
+**A negative result arrived with the favourable one.** PMID 41742528 reports 4E1-7-B_f plus CHOP in
+13 dogs: 13/13 complete response, median PFS 340 days, median OS 458 days. FINITE medians, so under
+report 034's first result they refute the regimen they were measured on -- a systemic
+opsonin-plus-CHOP regimen the programme already prices as sub-bar. Under report 205's regimen-class
+rule they do not reach the in-compartment pair: no CD47 arm, no compartment measured.
+
+**Completeness against a named external taxonomy.** PMID 40577406 counts the field: five
+anti-canine CD20 clones exist (1E4, 6C8, NCD1.2, 3N1, 4E1-7-B_f); three are functionally
+characterised; ADCP -- the function this route spends the antibody for -- is reported for 1E4 and
+6C8. The repository prices one of the five, and it is one of the two with the right function.
+
+**L6 STAYS PARTIAL ON ONE UNMET CONJUNCT, `binding_stratum_served`, WHICH REPORT 225 WIRED TO THE
+CLEARANCE BOOLEANS DELIBERATELY. THE PROGRAMME STAYS NOT DURABLE.**
