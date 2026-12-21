@@ -35673,3 +35673,92 @@ def test_250_the_programme_verdict_is_unchanged() -> None:
     assert summary["partial"] == ("L6",)
     assert summary["open"] == ()
     assert len(summary["closed"]) == 9
+
+
+def test_251_the_scaffold_branch_clears_the_fast_governing_rows_and_myosin_clears_none() -> None:
+    """The reduction composes report 169's shares with report 165's governing requirements."""
+    from canine_onc.escape.l6_the_residue_is_one_biophysical_question import (
+        the_governing_rows_under_each_reading,
+    )
+
+    outcomes = {o.key: o for o in the_governing_rows_under_each_reading()}
+    assert outcomes["myosin"].governing_rows_cleared == ()
+    assert outcomes["scaffold"].governing_rows_cleared == (0.25, 0.5, 1.0)
+    assert outcomes["scaffold"].governing_rows_missed == (2.0, 3.0)
+    assert outcomes["scaffold"].sigma_low == 1.0 and outcomes["scaffold"].sigma_high == 1.0
+    assert outcomes["basal"].governing_rows_cleared == (0.25, 0.5, 1.0, 2.0, 3.0)
+
+
+def test_251_report_250s_realised_induction_lands_on_the_cleared_rows() -> None:
+    """Report 250's sub-day acute induction sits on the three rows the scaffold branch clears."""
+    from canine_onc.escape.l6_the_residue_is_one_biophysical_question import (
+        the_realised_induction_lands_on_the_cleared_rows,
+    )
+
+    out = the_realised_induction_lands_on_the_cleared_rows()
+    assert out["scaffold_clears_the_realised_induction"] is True
+    assert out["myosin_clears_any_governing_row"] is False
+    assert out["realised_acute_induction_days_upper_bound"] == pytest.approx(4.0 / 24.0)
+    assert out["grid_rows_at_or_under_one_day"] == (0.25, 0.5, 1.0)
+    assert out["the_two_rows_the_scaffold_branch_misses_are_slower_than_realised"] == (2.0, 3.0)
+
+
+def test_251_the_residue_is_one_named_unmeasured_quantity() -> None:
+    """The quantity is read against report 169's limit 1, the gap that changes the sign."""
+    from canine_onc.escape.l6_attribution_by_saturation import (
+        what_the_saturation_attribution_does_not_show,
+    )
+    from canine_onc.escape.l6_the_residue_is_one_biophysical_question import (
+        decide_the_reduction,
+        the_single_unmeasured_quantity,
+    )
+
+    quantity = the_single_unmeasured_quantity()
+    assert quantity["it_is_unmeasured"] is True
+    assert quantity["the_conservative_reading"] == "contact-limited (myosin), which is sub-bar"
+    assert quantity["if_capacity_limited_basal_throughput"]["attribution"] == "scaffold"
+    assert quantity["if_contact_limited_basal_throughput"]["attribution"] == "myosin"
+    # the gap is report 169's own limit 1
+    limit_1 = what_the_saturation_attribution_does_not_show()[0]
+    assert "THROUGHPUT" in limit_1 and "LOCALISATION" in limit_1
+    assert decide_the_reduction()["named_by_report_169_limit_1"] is True
+
+
+def test_251_the_branch_outcome_validates() -> None:
+    """The dataclass refuses nonpositive or inverted shares."""
+    from canine_onc.escape.l6_the_residue_is_one_biophysical_question import BranchOutcome
+
+    ok = BranchOutcome("x", 1.0, 1.0, (0.25,), (2.0,))
+    assert ok.clears_the_governing_stratum_somewhere is True
+    empty = BranchOutcome("y", 0.2, 0.25, (), (0.25,))
+    assert empty.clears_the_governing_stratum_somewhere is False
+    with pytest.raises(ValueError):
+        BranchOutcome("z", 0.0, 1.0, (), ())
+    with pytest.raises(ValueError):
+        BranchOutcome("z", 2.0, 1.0, (), ())
+
+
+def test_251_sets_no_clearance_value_and_moves_no_route() -> None:
+    """L6 stays PARTIAL and the binding sub-compartment's booleans are untouched."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_residue_is_one_biophysical_question import (
+        biophysical_reduction_claim,
+        decide_the_reduction,
+        what_this_reduction_does_not_establish,
+    )
+
+    decision = decide_the_reduction()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+
+    binding = binding_subcompartment()
+    assert binding.cleared_systemically is False
+    assert binding.is_served_under_the_bar is False
+
+    limits = what_this_reduction_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    claim = biophysical_reduction_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"

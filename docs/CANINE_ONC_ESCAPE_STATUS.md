@@ -9009,3 +9009,36 @@ sub-residue is closed by model. The **governing residue is now the stage attribu
 standing **measured** canine refutation of the direct-penetration arm (PMID 40702997) that no arm
 whose evidence meets the bar yet overcomes. CP-225. Credit: reports 160, 162, 163, 164, 165 as
 inventoried in the module docstring.
+
+### Report 251 — the whole priming-arm residue is one unmeasured biophysical quantity
+
+`canine_onc.escape.l6_the_residue_is_one_biophysical_question` (10 exports, 5 tests). A reduction
+composing reports 169 and 250.
+
+**The composition.** Report 250 fixed the induction half-time (fast end of one coupled timescale,
+realised sub-day on the acute LRP1/calreticulin axis). Report 169 priced three attributions of the
+trained enhancement: myosin-execution only (σ 0.164–0.247, 0/5 governing rows), scaffold (σ=1 exactly,
+3/5), basal only (σ 2–3, 5/5). On the governing MGMT-proficient stratum the required shared fraction
+is 0.6144 at 0.25 d induction, 0.6800 at 0.5 d, 0.8308 at 1.0 d, passing 1 only at 2.0 d and slower.
+The scaffold branch clears the three rows at induction ≤ 1.0 d — and report 250's realised acute
+induction (1–4 h) lands on them. So **under the scaffold reading the governing stratum clears; under
+the myosin reading it fails**, and nothing else is free.
+
+**The residue.** L6's priming-arm durability reduces to one dimensionless, unmeasured biophysical
+quantity: does the trained metabolic capacity increase raise the basal, myosin-independent engulfment
+**throughput** (scaffold → clears) or only the braked myosin ATPase (myosin → fails)? This is the gap
+report 169's own limit 1 named (F-actin localisation invariance is not throughput invariance).
+
+**Why PARTIAL.** Report 169's myosin reading rests on a real measurement (synaptic F-actin tracks
+contact not output, PMID 18332220), read as the basal stage being contact-limited — sub-bar on the
+governing stratum. The scaffold reading needs basal throughput capacity-limited, which a localisation
+measurement cannot establish. Neither is proven; the conservative reading fails. This is a rigorous
+model coming out sub-bar on its conservative branch, not a measurement-deferral — reported OPEN
+faithfully per invariant 7.
+
+**No new numeric bound; no new unowned rate literal.** `enforcement_census()` 25/25/0; shares and
+required fractions read live from reports 169 and 165.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set. The governing residue is now one named biophysical quantity. CP-226. Credit: reports 165,
+169, 250.

@@ -363,15 +363,22 @@ its criteria are met — not because code was written. Status is mirrored in
       >= 6.34-7.65 d, below report 165's 7-30 d measured floor) and the trained axis (whole declared
       bracket clears at >=180 d). Coupled cleared fraction 0.907 vs report 164's uncoupled 0.3175.
       Single residual corner: 7-day persistence + acute induction slower than 2.586 h (marginal).
-- [ ] **Resolve the stage attribution (reports 165-169) -- NOW THE GOVERNING L6 RESIDUE.** Whether the
-      trained enhancement accelerates the braked myosin-IIA execution stage (sub-bar: report 167
-      found it 1.13x short on the governing MGMT-proficient stratum even at full brake relief) or the
-      actin-scaffold assembly stage (clears, sigma=1, 3/5 governing rows). Report 169's saturation
-      discriminator points to the braked myosin stage because a metabolic/capacity increase
-      accelerates the ATP-dependent (unsaturated) step, but its own limit flags that F-actin
-      LOCALISATION invariance is not actin THROUGHPUT invariance -- only localisation was measured. A
-      rigorous model of what a trained-immunity metabolic increase does to actin throughput (not just
-      recruitment) would decide myosin vs scaffold. This is a modeling question, not a measurement.
+- [x] **Reduce the stage attribution to one biophysical quantity.** DONE at report 251. Composing
+      report 250's induction resolution with report 169's attributions, the whole priming-arm residue
+      reduces to ONE dimensionless unmeasured quantity: does the trained capacity increase raise the
+      basal myosin-independent engulfment THROUGHPUT (scaffold, sigma=1, clears the governing stratum
+      at report 250's sub-day realised induction) or only the braked myosin ATPase (myosin, sigma
+      0.16-0.25, 0/5 governing rows)? The scaffold branch clears the three governing rows at induction
+      <= 1.0 d, exactly where report 250's acute induction (1-4 h) lands. Report 169's conservative
+      reading (basal contact-limited, PMID 18332220) is the sub-bar one, so L6 stays PARTIAL.
+- [ ] **Model the basal myosin-independent engulfment throughput: capacity-limited or contact-limited?**
+      This single biophysical quantity now decides L6's priming arm. The basal route is actin-
+      polymerisation-driven (Arp2/3 branched-network zippering, not myosin contraction); its
+      internalisation rate is either limited by polymerisation FLUX (ATP/G-actin dependent -> a
+      trained metabolic increase speeds it -> scaffold -> clears) or by contact frequency (-> myosin
+      -> fails). Report 169 measured only synaptic F-actin LOCALISATION (contact-tracking), not flux.
+      A rigorous actin-flux model of the myosin-independent zippering rate under a metabolic capacity
+      increase would decide it. Modeling question, not measurement.
 - [ ] **The binding stratum carries a MEASURED canine refutation of the direct arm (PMID 40702997).**
       A BBB-penetrant lomustine-containing regimen cleared the CSF 38-fold while the dog died with
       complete intraneural infiltration. This is real data that the direct-penetration arm does not

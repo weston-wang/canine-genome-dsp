@@ -7395,3 +7395,28 @@ What this does **not** resolve, and now governs L6:
   acute / 1–7 d trained induction windows are grounded in ICD and trained-immunity kinetics but
   transferred, not canine.
 - **L6 stays PARTIAL on `binding_stratum_served`.** Programme **NOT DURABLE**.
+
+## Report 251 — L6's priming-arm residue is one unmeasured biophysical quantity, conservatively sub-bar
+
+Composing report 250 (induction half-time = fast end of one coupled timescale, realised sub-day) with
+report 169 (stage attribution), the whole durability of L6's priming arm reduces to one dimensionless
+question: does the trained capacity increase raise the basal myosin-independent engulfment throughput
+(scaffold attribution, σ=1, clears the governing stratum at the realised induction) or only the
+braked myosin ATPase (myosin attribution, σ≈0.2, fails)? Report 169's conservative reading — basal
+stage contact-limited, grounded in synaptic F-actin tracking contact not output (PMID 18332220) — is
+sub-bar on the governing MGMT-proficient stratum, so L6 stays PARTIAL.
+
+Limits:
+
+- **The quantity is unmeasured and this report does not model it to a value.** It names the residue
+  and prices the two end readings; it does not settle whether basal engulfment throughput is
+  capacity-limited. A rigorous actin-flux model of the myosin-independent engulfment route — whether
+  its internalisation rate is limited by polymerisation flux (capacity, ATP/G-actin) or by contact
+  frequency — is the next modeling target, and it is a modeling question, not a measurement one.
+- **Resolving it favourably would not by itself close the route.** Clearing the governing stratum on
+  the priming arm would still be wired as a DERIVED clearance value through the ClosureLedger, and
+  would still face the barrier grading.
+- **The direct-penetration arm's measured canine refutation (PMID 40702997) stands**, untouched by
+  this report, which concerns the immunophagocytic arm.
+- **The attributions are two end readings, not the mixed continuum** (report 169's limit 4).
+- **L6 stays PARTIAL on `binding_stratum_served`; programme NOT DURABLE.**
