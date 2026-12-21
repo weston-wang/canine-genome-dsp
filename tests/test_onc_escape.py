@@ -35046,3 +35046,168 @@ def test_246_the_claim_is_derived_and_the_limits_are_honest():
     assert any("does not sweep the package" in limit for limit in limits)
     assert any("No canine PS exists" in limit for limit in limits)
     assert any("requirement and not a prediction" in limit for limit in limits)
+
+
+# ---------------------------------------------------------------------------
+# Report 247: the cationising chemistry and the load-bearing bonds are on
+# different molecules.
+# ---------------------------------------------------------------------------
+
+
+def test_247_six_of_eight_ion_pairs_are_out_of_the_chemistrys_reach() -> None:
+    """Cationisation modifies the drug, so a CD47-side carboxylate is unreachable."""
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import the_substrate_census
+
+    census = the_substrate_census()
+    assert census["n_ion_pairs"] == 8
+    assert census["n_carboxylate_on_cd47"] == 6
+    assert census["n_carboxylate_on_sirpa"] == 2
+    assert census["n_the_chemistry_can_reach"] == 1
+    assert census["reachable"] == ((130, 57),)
+    assert census["substrate_but_absent_in_dog"] == ((84, 24),)
+
+
+def test_247_the_census_is_derived_from_the_packages_own_bridges() -> None:
+    """No structural datum is re-typed: the split comes from salt_bridge_survival()."""
+    from canine_onc.escape.l6_interface_resolution import salt_bridge_survival
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import (
+        ACIDIC_ONE_LETTER_CODES,
+        the_bonds_the_chemistry_can_reach,
+    )
+
+    owned = salt_bridge_survival()
+    bonds = the_bonds_the_chemistry_can_reach()
+    assert len(bonds) == owned["n_bridges"]
+    on_sirpa = [b for b in bonds if b.sirpa_human in ACIDIC_ONE_LETTER_CODES]
+    assert len(on_sirpa) == 2
+    assert all(b.carboxylate_side == "SIRPalpha" for b in on_sirpa)
+    assert all(b.is_cationisation_substrate for b in on_sirpa)
+    # the pair canine CD47 refuses is the one the package already scored LOST
+    refused = [b for b in on_sirpa if not b.forms_against_canine_cd47]
+    assert len(refused) == 1
+    assert refused[0].survival_verdict == "LOST"
+
+
+def test_247_bond_reach_refuses_a_malformed_residue_code() -> None:
+    """A residue code must be one letter, so a whole sequence cannot be smuggled in."""
+    import pytest
+
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import BondReach
+
+    with pytest.raises(ValueError, match="single one-letter code"):
+        BondReach(
+            sirpa_position=130,
+            cd47_position=57,
+            sirpa_human="ASP",
+            cd47_human="K",
+            cd47_canine="K",
+            survival_verdict="AMBIGUOUS",
+        )
+
+
+def test_247_the_engineered_interface_is_the_favourable_case() -> None:
+    """Affinity maturation put basic residues on the administered side."""
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import (
+        the_engineered_interface_dropped_two_carboxylates,
+    )
+
+    census = the_engineered_interface_dropped_two_carboxylates()
+    assert census["carboxylates_dropped"] == 2
+    assert census["reachable_pairs_dropped"] == 1
+    assert census["engineered_is_the_favourable_case"] is True
+    assert dict(census["engineered_variant"])["SIRPalpha-side interface basic residues"] == 5
+    assert dict(census["engineered_variant"])["SIRPalpha-side interface carboxylates"] == 1
+    assert dict(census["wild_type"])["SIRPalpha-side interface carboxylates"] == 3
+
+
+def test_247_complete_loss_of_the_one_reachable_bond_clears_the_dose_ceiling() -> None:
+    """The worst case is priced without any modification extent."""
+    from canine_onc.escape.l6_dose_to_compartment import TOLERATED_DOSE_CEILING_MG_PER_KG
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import the_worst_case_corner
+
+    corner = the_worst_case_corner()
+    assert corner["n_bonds_the_chemistry_can_reach"] == 1
+    assert corner["complete_loss_clears_the_ceiling"] is True
+    assert corner["no_modification_extent_is_used"] is True
+    assert corner["dose_intact_mg_per_kg"] == pytest.approx(15.671038567941904)
+    assert corner["dose_at_the_top_mg_per_kg"] == pytest.approx(18.559783971548036)
+    assert corner["cost_of_the_loss_mg_per_kg"] == pytest.approx(2.8887454036061317)
+    assert corner["spare_under_the_ceiling_mg_per_kg"] == pytest.approx(11.440216028451964)
+    assert corner["dose_at_the_top_mg_per_kg"] < TOLERATED_DOSE_CEILING_MG_PER_KG
+
+
+def test_247_the_ceiling_is_reached_above_the_stipulations_top() -> None:
+    """The conclusion survives a 1.4838x overshoot of the package's own stipulation."""
+    from canine_onc.escape.l6_interface_resolution import KCAL_PER_SALT_BRIDGE_STIPULATED
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import (
+        the_energy_at_the_dose_ceiling,
+        the_worst_case_corner,
+    )
+
+    at_ceiling = the_energy_at_the_dose_ceiling()
+    assert at_ceiling == pytest.approx(2.967548387035126, rel=1e-9)
+    assert at_ceiling > KCAL_PER_SALT_BRIDGE_STIPULATED[1]
+    assert the_worst_case_corner()["headroom_over_the_stipulation"] == pytest.approx(
+        1.483774193517563, rel=1e-9
+    )
+
+
+def test_247_the_two_bond_corner_is_reported_and_fails() -> None:
+    """The corner this report does not clear is stated, not omitted."""
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import the_two_bond_corner_fails
+
+    corner = the_two_bond_corner_fails()
+    assert corner["clears_the_ceiling"] is False
+    assert corner["total_energy_kcal"] == pytest.approx(4.0)
+    assert corner["dose_mg_per_kg"] == pytest.approx(92.69100027237513)
+    assert corner["this_is_load_bearing"] is True
+
+
+def test_247_monte_carlo_clears_every_draw_of_the_stipulated_span() -> None:
+    """The one-bond case clears across the whole stipulated span, the two-bond case does not."""
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import (
+        monte_carlo_the_stipulated_bond_energy,
+    )
+
+    out = monte_carlo_the_stipulated_bond_energy(draws=2000)
+    assert out["one_bond_clearing"] == 2000
+    assert out["one_bond_clears_everywhere"] is True
+    assert 0.0 < float(out["two_bond_clearing_share_of_draws"]) < 1.0
+    assert out["worst_one_bond_dose_mg_per_kg"] < 30.0
+
+
+def test_247_the_claim_declares_its_grade_and_every_transfer() -> None:
+    """A DERIVED claim with its stipulations and its species transfer on the record."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import chemistry_reach_claim
+
+    claim = chemistry_reach_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is True
+    assert len(claim.provenance.stipulated_inputs) == 3
+    assert "canine" in claim.provenance.transfer_direction
+    assert "11833458" in claim.statement
+
+
+def test_247_sets_no_clearance_value_and_moves_no_route() -> None:
+    """L6 stays PARTIAL and the binding sub-compartment's booleans are untouched."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_chemistry_cannot_reach_the_bond import (
+        decide_the_chemistry_reach,
+        what_the_structures_do_not_establish,
+    )
+
+    decided = decide_the_chemistry_reach()
+    assert decided["program_verdict"] == "NOT DURABLE"
+    assert decided["conjunction_holds"] is False
+    assert decided["partial"] == ("L6",)
+    assert decided["open"] == ()
+    assert decided["n_closed"] == 9
+    assert decided["a_clearance_value_was_set"] is False
+    assert decided["route_moved"] is False
+    stratum = binding_subcompartment()
+    assert stratum.cleared_intraventricularly is False
+    assert stratum.cleared_systemically is False
+    assert stratum.is_served_under_the_bar is False
+    assert any("NO CLEARANCE VALUE" in limit for limit in what_the_structures_do_not_establish())

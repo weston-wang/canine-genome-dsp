@@ -8772,3 +8772,71 @@ limits, read rather than restated.
 
 **NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
 STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 247 — the chemistry and the load-bearing bonds are on different molecules
+
+**Report 246's pivot is answered from structure, and report 246's propagation is corrected.** Report
+246 treated retained blocking activity as a linear coefficient on delivered penetration, which is
+the model for OUTRIGHT INACTIVATION. Cationisation does not inactivate: it converts superficial
+carboxyl groups into extended primary amines (PMID 11833458), and at a binding interface that is an
+AFFINITY SHIFT, entering this arm through `blocked_fraction_at` and therefore saturating. Report
+246's 93.47 % threshold is a requirement on the wrong quantity; its arithmetic and its
+molecule-class refusal stand.
+
+**The stoichiometric question report 211 named is now counted.**
+`l6_penetration_threshold.THE_BLOCKER_WAS_NOT_BINARY` said that abolishing binding "requires
+modifying a carboxylate inside the contact interface -- a stoichiometric question" and did not
+count. The package already owns the eight cross-interface ion pairs, computed by
+`l6_interface_resolution` at a 4.5 A heavy-atom cutoff from three crystal forms and scored on both
+sides for canine survival. Split by WHICH MOLECULE CARRIES THE CARBOXYLATE: **six** are anchored on
+a CD47 carboxylate paired to a SIRPalpha Lys/Arg/His -- out of the chemistry's reach, because
+cationisation modifies the administered protein and that carboxylate is on the target cell -- and
+**two** on a SIRPalpha carboxylate. Of those two, **(84, 24) does not form against canine CD47**:
+the package's own `salt_bridge_survival()` records canine CD47 position 24 as isoleucine where human
+carries the lysine the pair needs, and already scores it LOST. **Against the canine target the
+administered protein presents exactly ONE cationisation-vulnerable ion pair out of seven that
+form.** Nothing structural is re-typed: `the_bonds_the_chemistry_can_reach()` reads
+`salt_bridge_survival()` and a test asserts the count matches its `n_bridges`.
+
+**The engineered agent is the favourable case.** The arm is CV1-hIgG4, an affinity-matured variant,
+not wild-type SIRPalpha. Reading `4KJY` ("Complex of high-affinity SIRPa variant FD6 with CD47"),
+both crystallographic copies: the SIRPalpha-side interface carries **one** acidic residue where
+wild-type `2JJS` carries three, makes **one** SIRPalpha-side ion pair where wild type makes two, and
+five of its six charged interface residues are arginine or lysine. Selection for complementarity to
+CD47's acidic face put basic residues on the administered side. The one-bond bound holds for wild
+type too, because wild type's second SIRPalpha-side pair is the one canine CD47 refuses -- so the
+FD6-to-CV1 transfer is declared but is not load-bearing for the count.
+`scripts/derive_interface_ion_pairs.py` regenerates the census from deposited coordinates; it needs
+network and is not run in CI.
+
+**The worst case needs no modification extent.** Report 246's framing needed the extent of
+modification, which nothing owns and which a sweep between invented bounds would have manufactured
+(report 197). Price instead the COMPLETE loss of the one reachable bond -- every molecule -- at the
+top of `l6_interface_resolution`'s own 0.5-2.0 kcal/mol stipulation, through this arm's own dose
+arithmetic at the 111x delivery report 211's corner spends, every other input imported at its
+owner's demanding corner. The antagonism constant degrades from a MEASURED CANINE 2.920 nM (PMID
+27856424) to 74.933 nM and the required dose moves from **15.6710 to 18.5598 mg/kg** against a
+**30 mg/kg** tolerated ceiling: a cost of **2.8887 mg/kg**, leaving **11.4402 mg/kg spare**. The
+ceiling is first reached at a total **2.9675 kcal/mol**, **1.4838x** the stipulation's top. Monte
+Carlo over the stipulated span: **2000 of 2000** draws clear. The cost is small because at 111x
+delivery the free-target term is 5.63 nM against a 747.24 nM erythrocyte CD47 sink -- the dose is
+sink-dominated and an affinity shift moves the smaller addend.
+
+**The corner that fails, reported not hidden.** TWO lost bonds at the top of the stipulation total
+4.0 kcal/mol, degrade the constant 658-fold to 1922.94 nM and require **92.69 mg/kg**, breaching the
+ceiling; the Monte Carlo clears it in only 64.7 % of draws. The structures put the second bond out of
+reach, but on ONE residue assignment in an unreviewed canine annotation. Stated as load-bearing.
+
+**Inventory.** `l6_the_chemistry_cannot_reach_the_bond` (25 exports: 5 prose anchors, 2 residue-code
+vocabularies, 4 structural constants, `BondReach`, 13 functions). New numeric literals: the 4.0 A
+ion-pair cutoff and the two census tables; the interface cutoff, per-bridge energy, antagonism
+constant, blocked share, sink, volume, ceiling and 111x delivery are all imported from their owners.
+`scripts/derive_interface_ion_pairs.py` is new. Credit: the interface, the eight pairs, their canine
+survival and the energy stipulation to `l6_interface_resolution`; the constant to
+`l6_measured_blockade_constant`; the dose arithmetic to `l6_dose_to_compartment`; the corner to
+`l6_penetration_threshold`; the defect class and the pivot to report 246.
+
+**Detector state: every pin at baseline, none repinned.** `escape.__all__` **3803**.
+
+**NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
+STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**

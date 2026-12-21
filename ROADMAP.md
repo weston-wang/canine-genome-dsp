@@ -334,11 +334,44 @@ its criteria are met — not because code was written. Status is mirrored in
       arise (the PS is measured on normal nerve, the sealed trunk). The closure is refused on a
       third ground: a molecule-class transfer, the enhancement measured on generic IgG and applied
       to a functional blocking antibody whose binding after covalent modification was never assayed.
-- [ ] **Assay retained CD47-blocking activity of polyamine-modified CV1-hIgG4.** This is now the
-      whole of L6's residue. The chain closes if >= 93.47% of unmodified blocking activity survives
-      the modification, a tolerance of 6.53%; it fails below that. One binding or blockade assay, in
-      any species, settles the lymphoma programme's remaining route. **Nothing else in the package
-      is closer to deciding a verdict.**
+- [x] **Assay retained CD47-blocking activity of polyamine-modified CV1-hIgG4.** ANSWERED at
+      report 247 from structure instead, and report 246's framing of it corrected. Cationisation
+      converts superficial carboxyl groups of the ADMINISTERED protein (PMID 11833458), so it is an
+      affinity shift that saturates through blocked_fraction_at, not an inactivation that scales
+      linearly. Of the eight cross-interface ion pairs the package owns, six are anchored on a CD47
+      carboxylate (on the target cell, out of reach) and of the two on a SIRPalpha carboxylate one
+      does not form against canine CD47. Complete loss of the single reachable bond at the top of
+      the package's own 0.5-2.0 kcal/mol stipulation moves the dose from 15.6710 to 18.5598 mg/kg
+      against a 30 mg/kg ceiling. No modification extent and no assay were needed.
+- [ ] **Own a measured per-ion-pair free energy, or narrow the stipulation.** Report 247's
+      conclusion survives to 2.9675 kcal/mol total, 1.4838x the top of l6_interface_resolution's
+      stipulated 0.5-2.0 kcal/mol, and its two-bond corner fails at 4.0. The stipulation is now
+      load-bearing for the blockade arm as well as for the brake magnitude, and it has never been
+      measured for this interface.
+- [ ] **Settle canine CD47 position 24 against a reviewed annotation or a canine sequence.** Report
+      247's one-bond bound rests on canine CD47 24 being isoleucine where human carries lysine --
+      one residue in an unreviewed automatic annotation. If it is in fact basic, the count is two
+      and report 247's adversarial corner becomes the operating one.
+- [ ] **Decide whether the polyamine delivery route is saturable at a therapeutic dose.** PMID
+      8627316's authors infer a POLYAMINE TRANSPORTER, not simple electrostatics, because the
+      permeability FELL as the polyamines' charge rose (putrescine > spermidine > spermine). A
+      carrier is saturable, and the 111x was measured at tracer dose with radioiodinated protein.
+      The only measured kinetics in hand are for FREE putrescine at the blood-brain barrier (PMID
+      3973604: Km 4-5 mM, Vmax 30 nmol/min/g, 66 % of influx passive at 1 mM), which is a
+      molecule-class transfer report 246's detector flags. At report 247's worst-case corner the
+      package's own total plasma concentration is 891.65 nM = 0.00089165 mM, which that Km exceeds
+      by 4486x to 5608x; and the required protein flux at the 111x permeability-surface-area product
+      is 0.00046913 nmol/min/g, so the putrescine-equivalent flux is 1066x to 6395x below that Vmax
+      at 10-60 polyamines per molecule. The objection is therefore not supported by the only
+      kinetics available. Owning a Km for a polyamine-PROTEIN conjugate would retire it properly.
+- [ ] **Price the delivery route that modifies nothing.** PMID 8202551 measures, at the blood-nerve
+      barrier in the same animals by the same method, an insulin permeability-surface-area product
+      of 33.190e-6 ml.g-1.s-1 against native IgG's 0.079e-6 -- 420.13x, where report 246's pivot
+      needs 103.76x, a 4.05x ceiling. Transferrin reaches 32.6x and NGF 20.6x, so only the
+      insulin-receptor route clears the requirement. Receptor-mediated transcytosis leaves the
+      paratope chemically untouched, so report 246's molecule-class defect does not arise for it at
+      all. What is unowned is the delivered product for a 150 kDa cargo on that carrier, which is
+      bounded below by 1x and above by 420.13x.
 - [ ] **Sweep the package for the other molecule-class transfers report 246's detector can now
       find.** The detector is built and applied to one step; report 235's 1E4 half-life is a known
       instance and there are likely others.

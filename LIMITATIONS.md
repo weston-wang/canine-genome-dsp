@@ -7301,3 +7301,19 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - **Report 246's 93.47 % retained-activity threshold is specific to the pessimistic corner** at the
   unfavourable end of the priming bracket. At any other corner the tolerance is wider, so the figure
   is the requirement and not a prediction.
+- **Report 247 measured no modified molecule.** It prices the affinity loss the deposited structures
+  permit; it is not an assay on polyamine-modified CV1-hIgG4, and it does not claim one was run.
+- **Report 247's per-ion-pair free energy is a stipulation, not a measurement.** It is
+  `l6_interface_resolution`'s own declared 0.5-2.0 kcal/mol. The conclusion survives a 1.4838x
+  overshoot of its top and no further.
+- **Report 247's two-bond corner breaches the dose ceiling** (92.69 mg/kg against 30 mg/kg). The
+  structures place the second bond out of the chemistry's reach against canine CD47, but that rests
+  on one residue assignment in an unreviewed canine annotation and is load-bearing.
+- **A third SIRPalpha-side interface carboxylate is priced at nothing** in report 247, because it
+  makes no ion pair in either deposited form read. If it contributes non-ionic binding energy the
+  count is two, which is the corner that fails.
+- **Cationisation also modifies non-interface carboxylates.** Folding, stability, aggregation and
+  immunogenicity of the modified protein are not modelled anywhere in this package.
+- **Report 247's engineered-interface census comes from a sibling variant (FD6, PDB 4KJY), not from
+  the administered agent.** The one-bond bound holds for wild-type SIRPalpha too, so the transfer is
+  declared but does not carry the count.
