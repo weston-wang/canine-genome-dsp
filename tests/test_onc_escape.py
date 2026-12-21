@@ -23312,7 +23312,17 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # named and left unbuilt, and this is its first WRONG-KIND instance rather than another
     # unverified-shape one. The constant is correctly named -- "packing fraction" is the term of
     # art -- so it is not renamed to dodge the heuristic; the heuristic's gap is recorded instead.
-    assert result["constants_with_an_inferable_kind"] == 297
+    # Repinned 297 -> 300 at report 238, which added three and in doing so found a THIRD failure
+    # mode. INTACT_DEGENERATED_FIBRE_FRACTION -> POPULATION_FRACTION is right in kind and holds a
+    # DICT, the first dict in the unchecked-shape family (reports 228, 234, 235, 236 were tuples).
+    # The other two, THE_DENSITY_FRACTION_IS_THE_FIBRE_AREA_DISPLACED and
+    # THE_READOUT_IS_AN_AREAL_FRACTION_NOT_A_DEGENERATION_COUNT, hold PROSE and were typed
+    # POPULATION_FRACTION only because their names contain "fraction". Those are category errors,
+    # not unchecked shapes. See test_238_the_typed_constant_census_shows_the_gap_is_not_latent:
+    # across the package only 155 of 268 resolvable typed constants hold a scalar at all, so the
+    # gap five reports called latent covers 42.2% of them and 20 hold prose. The census is the
+    # argument for building report 227's check; the check itself is still unbuilt.
+    assert result["constants_with_an_inferable_kind"] == 300
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33135,3 +33145,206 @@ def test_237_the_limits_name_the_figure_panel_and_the_transfer():
     assert "human -> dog" in blob
     assert "does not close L6" in blob
     assert "NOT " in blob and "DURABLE" in blob
+
+
+# ---------------------------------------------------------------------------
+# Report 238: the endoneurial target density is a fibre measurement, and the
+# canine lymphoma cell is larger than the fibre it must displace.
+# ---------------------------------------------------------------------------
+
+
+def test_238_the_three_canine_morphometric_columns_cohere():
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        the_three_measurements_cohere,
+    )
+
+    c = the_three_measurements_cohere()
+    # a myelinated fibre's outer diameter is its axon plus two myelin sheaths
+    assert c["they_cohere"] is True
+    assert c["worst_discrepancy_um"] <= 0.011
+    assert c["rows"]["tibial"]["discrepancy_um"] == 0.0
+    assert c["control_dogs"] == 5
+    assert c["fibres_per_site"] == 400
+    assert c["fields_per_nerve"] == 25
+
+
+def test_238_the_canine_cell_cannot_slot_between_canine_fibres():
+    import math
+
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        the_cell_cannot_slot_between_the_fibres,
+    )
+
+    d = the_cell_cannot_slot_between_the_fibres()
+    assert d["the_cell_fits_no_interstice"] is True
+    lo, hi = d["cell_over_fibre_bracket"]
+    assert math.isclose(lo, 1.4980, rel_tol=1e-4)
+    assert math.isclose(hi, 1.5652, rel_tol=1e-4)
+    # the largest interstitial gap is about a tenth of the cell
+    for nerve, expected_gap, expected_fold in (
+        ("peroneal", 0.9994, 10.1179),
+        ("tibial", 1.0442, 9.6832),
+    ):
+        row = d["rows"][nerve]
+        assert math.isclose(row["largest_interstice_um"], expected_gap, rel_tol=1e-4)
+        assert math.isclose(row["how_many_times_too_large"], expected_fold, rel_tol=1e-4)
+    # the arrangement assumed is the densest, hence the adverse one
+    assert "favours the route" in d["the_arrangement_assumed_is_the_adverse_one"]
+
+
+def test_238_the_nucleus_alone_exceeds_a_whole_fibre():
+    import math
+
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        the_nucleus_alone_exceeds_a_whole_fibre,
+    )
+
+    n = the_nucleus_alone_exceeds_a_whole_fibre()
+    assert math.isclose(n["nuclear_diameter_um"], 7.1543, rel_tol=1e-4)
+    # the argument does not rest on deformable cytoplasm
+    assert n["the_nucleus_exceeds_every_measured_fibre"] is True
+    assert all(v > 1.0 for v in n["nucleus_over_fibre"].values())
+    assert "confined migration" in n["why_it_matters"]
+
+
+def test_238_the_areal_ratio_is_not_a_volumetric_count():
+    import math
+
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        fibres_displaced_per_cell_by_area,
+    )
+
+    assert math.isclose(fibres_displaced_per_cell_by_area(6.46), 2.4500, rel_tol=1e-4)
+    assert math.isclose(fibres_displaced_per_cell_by_area(6.75), 2.2440, rel_tol=1e-4)
+    # the docstring warns this must not be multiplied by a volumetric density
+    assert "report 178" in fibres_displaced_per_cell_by_area.__doc__
+
+
+def test_238_the_crossover_reads_as_a_fibre_areal_fraction():
+    import math
+
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import the_fibre_loss_threshold
+
+    t = the_fibre_loss_threshold()
+    # the identity is dimensionless on both sides and needs no fibre count
+    assert math.isclose(t["required_fibre_areal_fraction_displaced"], 0.287627, rel_tol=1e-5)
+    assert t["intact_degenerated_fraction_bracket"] == (0.0164, 0.0192)
+    lo, hi = t["multiple_of_the_intact_baseline"]
+    assert math.isclose(lo, 14.981, rel_tol=1e-4)
+    assert math.isclose(hi, 17.538, rel_tol=1e-4)
+    # sub-ceiling tumour packing raises the real threshold, which favours the route
+    assert "favours the route" in t["the_direction_of_the_packing_stipulation"]
+
+
+def test_238_the_readout_must_be_areal_not_a_degeneration_count():
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        THE_READOUT_IS_AN_AREAL_FRACTION_NOT_A_DEGENERATION_COUNT,
+        the_prediction_is_a_count_on_existing_material,
+    )
+
+    # nerve enlargement lets tumour be added without fibres degenerating, so a degeneration
+    # count understates the tumour fraction -- and that error runs AGAINST the route
+    assert "UNDERSTATES" in THE_READOUT_IS_AN_AREAL_FRACTION_NOT_A_DEGENERATION_COUNT
+    assert "against the route" in THE_READOUT_IS_AN_AREAL_FRACTION_NOT_A_DEGENERATION_COUNT
+
+    p = the_prediction_is_a_count_on_existing_material()
+    assert p["no_new_animals_are_needed"] is True
+    assert "27511313" in p["the_material_already_exists"]
+    assert set(p["what_each_answer_would_mean"]) == {"below_the_threshold", "above_the_threshold"}
+
+
+def test_238_the_fibre_loss_sweep_is_parameter_sensitive():
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import sweep_the_fibre_areal_loss
+    from canine_onc.escape.robustness import RobustVerdict
+
+    r = sweep_the_fibre_areal_loss()
+    assert r.n_samples == 2002
+    assert r.verdict is RobustVerdict.PARAMETER_SENSITIVE
+    assert 0.81 < r.closed_fraction < 0.83
+    assert r.closes_independently is False
+    assert len(r.contingent_on) == 2
+
+
+def test_238_the_monte_carlo_draws_only_measured_distributions():
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        monte_carlo_the_fibre_geometry,
+    )
+
+    mc = monte_carlo_the_fibre_geometry()
+    assert mc["n"] == 20000
+    assert mc["every_draw_is_from_a_measured_distribution"] is True
+    # in no draw does the cell fit an interstice
+    assert mc["fraction_where_the_cell_fits_an_interstice"] == 0.0
+    # the nucleus exceeds the whole fibre in most but not all draws, because the tibial
+    # fibre diameter's measured SD is wide enough to overlap
+    assert 0.95 < mc["fraction_where_the_nucleus_exceeds_the_whole_fibre"] < 0.98
+    assert mc["cell_over_fibre_p05"] > 1.0
+
+
+def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        the_typed_constant_census,
+    )
+
+    c = the_typed_constant_census()
+    assert c["typed_constants"] == 300
+    assert c["resolvable"] == 268
+    assert c["buckets"] == {
+        "scalar": 155,
+        "tuple_or_list": 85,
+        "dict": 8,
+        "prose_string": 20,
+        "other": 0,
+    }
+    # 113 of 268 resolvable typed constants hold no number at all, 20 of them prose
+    assert c["non_numeric"] == 113
+    assert 0.42 < c["non_numeric_fraction_of_resolvable"] < 0.43
+    assert len(c["prose_constants"]) == 20
+    assert c["the_gap_is_not_latent"] is True
+    # counting the blast radius is not building the check
+    assert "still unbuilt" in c["this_is_not_the_detector"]
+
+
+def test_238_the_claim_is_graded_and_flags_its_stipulations_by_direction():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import target_density_claim
+
+    claim = target_density_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.transfer_direction.startswith("dog -> dog")
+    assert claim.provenance.scope == "stratum"
+    assert claim.load_bearing is False
+    assert len(claim.provenance.stipulated_inputs) == 3
+    blob = " ".join(claim.provenance.stipulated_inputs)
+    assert "against the route" in blob
+    assert "favours the route" in blob
+
+
+def test_238_it_closes_nothing_and_names_what_remains():
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import decide_target_density
+
+    d = decide_target_density()
+    assert d["closes_l6"] is False
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["the_measurement_has_not_been_made"] is True
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["conjunction_holds"] is False
+    assert "clearance booleans" in d["why_it_cannot_close"]
+    assert "naming a measurable quantity is not measuring it" in d["why_it_cannot_close"]
+
+
+def test_238_the_limits_name_both_transfers():
+    from canine_onc.escape.l6_the_target_density_is_a_fibre_count import (
+        what_the_fibre_geometry_does_not_establish,
+    )
+
+    limits = what_the_fibre_geometry_does_not_establish()
+    assert len(limits) == 7
+    blob = " ".join(limits)
+    assert "seeded lymph-node lymphocytes" in blob
+    assert "fracture model's control arm" in blob
+    assert "AGAINST the route" in blob
+    assert "does not close L6" in blob

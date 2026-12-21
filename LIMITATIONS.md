@@ -7106,3 +7106,36 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
 - `HEXAGONAL_MONOLAYER_PACKING_FRACTION` is typed `POPULATION_FRACTION` by the kind inference, which
   is **wrong** — it is a dimensionless geometric fraction. The **first wrong-kind** instance in the
   package, as against the four right-kind/unchecked-shape instances of reports 228, 234, 235 and 236.
+- The fibre morphometry L6's deciding density is now read against (report 238, PMID 26254046) is the
+  **control arm of a tibial-lengthening study**: healthy sciatic/peroneal/tibial **trunk** in 5 dogs.
+  Neurolymphomatous nerve is not healthy nerve and the root is not the trunk, so the claim is graded
+  `DERIVED` with `transfer_direction="dog -> dog (across nerve and across disease state)"`. A
+  within-species transfer is still a transfer.
+- The cell size crossed against those fibres is PMID 25044888's **seeded, adherent lymph-node**
+  lymphocyte, not a cell measured inside nerve. A cell infiltrating tissue is not the shape of a cell
+  in a cytometry preparation, and nothing here measures the infiltrating shape.
+- Report 238's interstitial bound assumes **hexagonal close packing** of the fibres. That is the
+  densest arrangement and so leaves the *smallest* gaps, which favours the report's own conclusion;
+  any looser real arrangement leaves larger interstices. The order-of-magnitude margin (9.7-10.1x)
+  is what makes the stipulation tolerable, not an argument that the packing is real.
+- The identity "density fraction of the packing ceiling = displaced fibre volume fraction" holds
+  because space is conserved, but it is stated at the **packing ceiling**. Real tumour packs below
+  that ceiling, which *raises* the real fibre-loss threshold above 28.76% and so favours the route.
+  The direction is declared in the claim's stipulated inputs.
+- `fibres_displaced_per_cell_by_area` returns an **areal** ratio (2.24-2.45 fibre profiles per cell)
+  and must not be multiplied by a volumetric density. The docstring says so because report 178
+  already named that error class and its detector is still unbuilt.
+- **The predicted measurement has not been made.** Report 238 names the endoneurial fibre areal
+  fraction as L6's deciding quantity and states where the material is (PMID 27511313's 37-dog
+  archival cohort); naming a measurable quantity is not measuring it, and `binding_stratum_served`
+  is untouched.
+- The obvious version of that experiment is **wrong in a direction that flatters the route**: because
+  neurolymphomatosis enlarges the nerve, tumour can be added without fibres degenerating, so a
+  *degeneration count* understates the tumour fraction. The readout must be the endoneurial area
+  fraction occupied by myelinated fibres.
+- The typed-constant gap reports 227, 228, 234, 235 and 236 each called "latent, one instance" is
+  **not latent**: of 300 typed constants, 268 resolve and only **155 hold a scalar** — 85 tuples, 8
+  dicts and **20 prose strings**, i.e. **42.2% hold no number at all**. Two of report 238's own new
+  typed constants are prose typed `POPULATION_FRACTION`, a **category error** distinct from the four
+  right-kind/unchecked-shape instances and from report 237's single wrong-kind one. The census
+  measures the gap; **it is not the detector**, and report 227's check is still unbuilt.

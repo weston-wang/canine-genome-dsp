@@ -240,6 +240,24 @@ its criteria are met — not because code was written. Status is mirrored in
       `l6_perfusion_owned_arrival` itself. Report 237 reads the measurement alongside the sweep
       rather than rewriting report 224's arithmetic, which is a deliberate act for its own report.
 
+- [ ] **Measure the endoneurial fibre areal fraction in infiltrated canine nerve.** Report 238
+      reduces L6's deciding unknown to one number on existing material: the fraction of endoneurial
+      area occupied by myelinated fibres in neurolymphomatous nerve (PMID 27511313's 37-dog archival
+      cohort) against intact controls (PMID 26254046: 1.64-1.92% degenerated). Threshold **28.76%**;
+      the multiple is 15.0x-17.5x. Below it, a cellular effector's required extraction falls under
+      report 237's assay ceiling and the route to `binding_stratum_served` reopens; at or above it,
+      no cellular effector can serve the stratum at any expressible extraction. **The readout must be
+      an areal fraction, not a degeneration count** — nerve enlargement makes a count understate the
+      tumour fraction, in the direction that flatters the route.
+- [ ] **Build report 227's scalar check — now with a measured blast radius.** Report 238's
+      `the_typed_constant_census()` shows the gap covers **42.2%** of resolvable typed constants
+      (113 of 268; 85 tuples, 8 dicts, 20 prose). Five reports deferred it as one latent instance.
+      The check must refuse to assign a numeric kind to a constant that holds no number, and the
+      20 prose constants are the acceptance test.
+- [ ] **Extend `KIND_PATTERNS` with a dimensionless-geometry kind** (reports 224, 229, 237, 238).
+      `HEXAGONAL_INTERSTICE_FACTOR` and `HEXAGONAL_MONOLAYER_PACKING_FRACTION` are both geometry, not
+      population fractions.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

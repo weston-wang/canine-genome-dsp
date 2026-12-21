@@ -8188,3 +8188,67 @@ The constant is correctly named and is **not** renamed to dodge the heuristic.
 
 **L6 STAYS PARTIAL ON THE SAME UNMET CONJUNCT, `binding_stratum_served`, WHICH REPORT 225 WIRED TO
 THE CLEARANCE BOOLEANS. THE PROGRAMME STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 238 — the endoneurial target density is a fibre measurement, not a cell count
+
+Module: `canine_onc.escape.l6_the_target_density_is_a_fibre_count` (32 exports). Inventoried here
+per AGENTS.md. Morphometry ported with credit from **PMID 26254046** (Varsegova et al.,
+*Strategies Trauma Limb Reconstr* 2015, PMC4570886) — the **control arm** of a canine
+tibial-lengthening study: 5 dogs, ~400 fibres per site, 25 endoneurial fields. Target size from
+report 237 (PMID 25044888). Blockade folds remain owned by `l6_effector_rate_factorisation`.
+
+Report 237 left L6's deciding unknown as a **density** — the endoneurial target density, stipulated
+at 28.76% of report 224's Kepler packing ceiling (the crossover at which the required extraction
+meets the BNB assay ceiling). This report asks what kind of quantity that is.
+
+**The identity.** The packing ceiling bounds cells in an *empty* box; the endoneurium is packed with
+myelinated fibres. Space is conserved, so a cell occupying endoneurial volume displaces fibre:
+
+> density fraction of the packing ceiling ≡ fraction of endoneurial fibre volume displaced
+
+Both sides dimensionless, same volume, **no fibre count required** — which matters because the
+source paper reports densities only as percentage differences.
+
+**The measured inputs cohere.** Fibre Ø = axon Ø + 2 × myelin to **0.01 µm** (peroneal 6.46 vs 6.47)
+and **exactly** (tibial 6.75). Three independently reported columns closing on an identity is the
+strongest available internal check on a transcribed table.
+
+**The geometry.** Canine lymphoma cell 10.11 µm against a 6.46-6.75 µm fibre: ratio **1.498-1.565**.
+Its **nucleus alone** (7.15 µm) is **1.06-1.11×** a whole fibre — the deformability objection does
+not reach the nucleus. Hexagonally close-packed fibres leave a largest interstice of 0.1547·d =
+**0.999-1.044 µm**, so the cell is **9.7×-10.1×** too large for the biggest gap and must displace
+**2.24-2.45** fibre profiles by area. Hexagonal packing is the densest arrangement and leaves the
+smallest gaps, so the stipulation is adverse to this report's own conclusion.
+
+**The prediction.** Required displaced fibre areal fraction **28.76%** against an intact baseline of
+**1.64-1.92%**: a **15.0×-17.5×** multiple, obtainable from PMID 27511313's 37-dog archival cohort
+with **no new animals**. Below the threshold the measurement route to `binding_stratum_served`
+reopens; at or above it, no cellular effector can serve the stratum at any expressible extraction.
+**One correction to the obvious experiment:** neurolymphomatosis *enlarges* the nerve, so tumour can
+be added without fibres degenerating and a degeneration *count* understates the tumour fraction. The
+readout must be the endoneurial **area fraction occupied by myelinated fibres**. That error runs
+**against** the route, which is why it is stated rather than left implicit.
+
+**Monte Carlo (20,000 draws, measured distributions only, nothing invented):** the cell fits an
+interstice in **0.0** of draws; the nucleus exceeds a whole fibre in **96.3%** (the 3.7% come from
+the tibial SD's upper tail and are reported, not suppressed); cell/fibre median 1.534, p05 1.359,
+p95 1.690. `sweep_the_fibre_areal_loss()` **PARAMETER_SENSITIVE** at **0.8182** (n = 2002),
+contingent on two stipulations; it does not close independently.
+
+**Negative result recorded alongside: the typed-constant gap is not latent.** Reports 227, 228, 234,
+235 and 236 each called it "latent, one instance". `the_typed_constant_census()` measures it: of
+**300** typed constants, **268** resolve, and only **155 hold a scalar** — 85 tuples, 8 dicts and
+**20 prose strings**. **113 of 268 (42.2%) hold no number at all.** Two of this report's own three
+new typed constants are prose typed `POPULATION_FRACTION` — a **category error**, distinct from the
+four right-kind/unchecked-shape instances and from report 237's single wrong-kind one; the third,
+`INTACT_DEGENERATED_FIBRE_FRACTION`, is right in kind and the first **dict** in that family. The
+census states that **it is not the detector**; report 227's check remains unbuilt.
+
+**Detector drift:** `constants_with_an_inferable_kind` 297 → **300** (the three above). Every other
+detector at baseline: `duplicate_ownership` 15, `prose_only_values` 11, `unowned_rate_literals` 1,
+`no_drift_detected` True, `numeric_bounds_declared` 24 / `unenforced` 0, `kind_agreement_scan` 6,
+`the_converse_propagated` 16. `escape.__all__` 3615, 0 duplicates, 0 unresolved.
+
+**L6 STAYS PARTIAL ON THE SAME UNMET CONJUNCT, `binding_stratum_served`, WHICH REPORT 225 WIRED TO
+THE CLEARANCE BOOLEANS. NAMING A MEASURABLE QUANTITY IS NOT MEASURING IT. THE PROGRAMME STAYS NOT
+DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
