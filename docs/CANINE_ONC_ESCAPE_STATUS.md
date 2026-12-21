@@ -7521,3 +7521,48 @@ one fails SILENTLY: `TIME_DAYS` and `RATE_PER_DAY` are a declared incompatible p
 suppresses a finding rather than adding one, and a future comparison of the diffusivity against a
 genuine per-day rate would be reported as clean. Neither constant was renamed; the gap is in the
 pattern table. Inventoried in `the_kind_inference_mistypes_two_of_these_constants()`.
+
+Report 224 (l6_perfusion_owned_arrival, 33 exports, 11 limits) revisits report 219's refusal of the
+physiological decomposition for L6's from-blood cellular cell. It is a CORRECTION OF FACT, inventoried
+here: report 219 recorded three of four inputs as unowned, and two of them are canine measurements it
+mislocated by searching for "canine endoneurial blood flow". PMID 7899983 (Hoy et al., Spine 1994)
+measured spinal nerve-root regional blood flow with radioactive microspheres in eight Labradors at
+4.4 +/- 0.5 mL/min/100 g (cord 10.4 +/- 1.0; root plasma volume 1.29 +/- 0.17 mL/100 g) and separately
+concluded, from significantly greater albumin permeability, that the spinal nerve roots lie OUTSIDE
+the blood-brain barrier. PMID 2607738 measured canine blood volume at 89.8 +/- 6.8 mL/kg (51Cr/59Fe
+ratio) and 98.9 +/- 10.6 mL/kg (Evans blue) in the same dogs. PMID 3380903's distal canine saphenous
+figure (0.06-0.16 mL/min/g DRY weight) is recorded and deliberately not converted, because its source
+states no dry-to-wet ratio. Report 219's input table is corrected in place, with the original reason
+preserved under why_it_was_recorded_unowned, and its refusal annotated superseded_at_report_224 while
+its STANDARD is explicitly not withdrawn. Ownership 1-of-4 -> 3-of-4; the nerve's mass cancels and the
+unowned degrees of freedom fall from three to ONE composite, E_extraction * tau_eff / N_target. At the
+sphere-packing ceiling on target density (geometry, not a per-field count, so report 140's refusal is
+not reopened), with distal perfusion taken two-fold adverse and diameter swept 6-20 um, the required
+E * tau_eff is a median of 1.22 effector-days per target (p05 0.24, p95 10.26) and is impossible at the
+identity ceiling in 0.70% of 20,000 draws -- so the refused denominator does not bind alone. Two guards
+are recorded rather than left implicit: the module's own ROBUSTLY_CLOSED sweep tests ATTAINABILITY and
+not closure and is wired into no RouteDecision, and KEPLER_PACKING_FRACTION is mistyped
+POPULATION_FRACTION (count 287 -> 288), the third mistype in two reports and the first that is
+semantic rather than dimensional, since both quantities are dimensionless. Nothing moves:
+binding_stratum_served stays UNMET, L6 stays PARTIAL, the programme stays NOT DURABLE.
+
+Report 224's full-suite run added two findings to its inventory. bound_enforcement_audit caught
+SAPHENOUS_DRY_WEIGHT_FLOW_ML_PER_MIN_PER_G declared and never carried -- the first unenforced bound
+since report 188 -- and it is fixed structurally by returning it from
+the_measured_root_is_outside_the_barrier(), not by a rename (census 21 -> 24 declared, unenforced back
+to 0). saturation_scan flagged required_extraction_days_per_target_cell at a plateau fraction of
+0.7059; the function does not plateau, being strictly linear in body mass from 9.1e-17 to 9.1e-05, and
+the flag is about the scan's ABSOLUTE 1e-9 plateau tolerance, beneath which that estimator's entire
+range lies. Triaged LEGITIMATE (saturation_scan and triage_table both 10 -> 11); the estimator was NOT
+rescaled to clear the detector. Across reports 223 and 224 this makes four detector misfires sharing
+one cause: duplicate_ownership keys on a bare value, constant_kinds on a bare name (twice), and
+saturation_scan on an absolute difference, and none carries the quantity's scale, dimension or
+meaning. Two are false positives and two are latent false negatives. Inventoried in
+the_four_misfires_share_one_cause(); nothing was tuned away.
+
+A fifth finding against report 224's module was a TRUE POSITIVE. defect_class_audit's
+unowned_rate_literals reported a bare 0.7059 -- the saturation scan's plateau fraction, transcribed
+into the_fourth_detector_keys_on_an_absolute_scale_too itself. The figure is now read from the live
+scan and the count is back to 1. Of five findings this module drew, four were about the detectors'
+keys and one was about the code, and the one was fixed rather than triaged.
+

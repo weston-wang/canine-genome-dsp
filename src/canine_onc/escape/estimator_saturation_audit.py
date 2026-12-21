@@ -325,6 +325,18 @@ def triage_table() -> tuple[Triage, ...]:
             ),
         ),
         Triage(
+            name="required_extraction_days_per_target_cell",
+            verdict="LEGITIMATE",
+            because=(
+                "report 224: not a plateau at all. The function is strictly linear in body mass "
+                "over the whole probe grid, varying from 9.1e-17 to 9.1e-05, but this scan's "
+                "plateau test compares consecutive outputs against an ABSOLUTE tolerance of 1e-9 "
+                "and the function's entire owned range lies beneath it. A relative tolerance, or "
+                "normalisation by the output's own scale, would not flag it. Recorded in "
+                "l6_perfusion_owned_arrival.the_fourth_detector_keys_on_an_absolute_scale_too"
+            ),
+        ),
+        Triage(
             name="required_compartment_rate",
             verdict="LATENT RISK",
             because=(

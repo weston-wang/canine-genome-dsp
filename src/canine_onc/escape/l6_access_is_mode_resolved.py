@@ -532,13 +532,26 @@ def the_arrival_rate_model_inputs() -> tuple[dict[str, object], ...]:
     return (
         {
             "symbol": "Q_nerve",
-            "quantity": "canine endoneurial blood flow per unit mass",
-            "owned": False,
-            "owner": None,
-            "why_not": (
+            "quantity": "canine nerve blood flow per unit mass",
+            # CORRECTED AT REPORT 224. This entry read owned=False until report 224 located the
+            # quantity: PMID 7899983 measured canine spinal nerve-root regional blood flow with
+            # microspheres in eight Labradors at 4.4 +/- 0.5 mL/min/100 g. This module's search was
+            # for "canine endoneurial blood flow"; the measurement is indexed under spinal nerve
+            # roots. The original record is preserved in "why_it_was_recorded_unowned" rather than
+            # deleted, because the error was a search and recording it is the point.
+            "owned": True,
+            "owner": "l6_perfusion_owned_arrival (report 224), from PMID 7899983",
+            "why_not": None,
+            "owned_since": "report 224",
+            "why_it_was_recorded_unowned": (
                 "not carried by any module here, and the canine endoneurial-circulation literature "
                 "reports morphometry and qualitative regulation, not a rate (PMIDs 7884244, "
                 "17969427)"
+            ),
+            "what_was_wrong_with_that": (
+                "the search term. A canine nerve perfusion rate exists, measured by microspheres, "
+                "and is indexed under spinal nerve roots rather than endoneurium. It is measured "
+                "in ROOTS, so a distal value still rests on a stipulated adverse factor"
             ),
         },
         {
@@ -547,6 +560,10 @@ def the_arrival_rate_model_inputs() -> tuple[dict[str, object], ...]:
             "owned": True,
             "owner": "a dose parameter, settable by the protocol",
             "why_not": None,
+            "what_it_still_needed": (
+                "the volume to divide the dose by. Canine blood volume is measured at 89.8 +/- 6.8 "
+                "mL/kg (PMID 2607738), located at report 224"
+            ),
         },
         {
             "symbol": "E_extraction",
@@ -603,6 +620,22 @@ def why_the_arrival_rate_model_cannot_be_built() -> dict[str, object]:
             "first-class negative result under AGENTS.md and is the honest terminus of the "
             "modelling avenue for this cell"
         ),
+        "n_unowned_as_of_report_219": 3,
+        "superseded_at_report_224": (
+            "this refusal was recorded with THREE unowned inputs. Two of them -- Q_nerve and the "
+            "systemic volume C_effector needed -- are measured in dogs (PMIDs 7899983, 2607738) "
+            "and were mislocated by this module's search term, not missing. Report 224 also shows "
+            "the four inputs enter the requirement only through ONE composite, "
+            "E_extraction * tau_eff / N_target, so the three-bracket product this entry feared is "
+            "not what the requirement asks for"
+        ),
+        "what_of_this_refusal_still_stands": (
+            "its STANDARD, in full: a product of swept unknowns read at a joint corner to "
+            "establish a number is report 197's defect, and report 224 does not do that -- it "
+            "inverts for the composite and asserts no value for any factor. What fell is the count "
+            "of unknowns, which was a fact about a literature search"
+        ),
+        "the_terminus_was_premature": True,
         "what_remains_reachable": (
             "the magnitude itself is a single transferable fraction, not a product: a measured "
             "endoneurial engagement fraction in any species, with a stated direction, would serve "

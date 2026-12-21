@@ -19133,7 +19133,13 @@ def test_report_144s_last_unenforced_bound_was_closed_by_report_188() -> None:
     # 21 since report 175 declared ORDINARY_ORAL_FREE_PLASMA_CEILING_NM, which IS enforced.
     # Report 188 enforced report 139's nerve-sheath fluence cap as a refusal condition, taking
     # the unenforced count to 0. The invariant was "must not grow"; it now holds at zero.
-    assert census["numeric_bounds_declared"] == 21
+    # 24 since report 224 declared SAPHENOUS_DRY_WEIGHT_FLOW_ML_PER_MIN_PER_G,
+    # LYMPHOBLAST_DIAMETER_SWEEP_UM and DISTAL_PERFUSION_ADVERSE_FACTOR. The saphenous bracket was
+    # the FIRST unenforced bound since report 188 -- declared, read only in prose, never carried.
+    # It is now returned from the_measured_root_is_outside_the_barrier(), which is a structural fix
+    # rather than a renaming: a recorded measurement no function exposes is dead weight. The
+    # unenforced count is back to zero, which is the invariant this detector exists to hold.
+    assert census["numeric_bounds_declared"] == 24
     assert census["unenforced"] == 0
     # Categories overlap, so they need not sum to the total.
     assert census["compared_somewhere"] > 0
@@ -19274,9 +19280,10 @@ def test_report_144_decision_does_not_move_the_route() -> None:
     # 153's TOLERATED_DOSE_CEILING_MG_PER_KG; 19/18/1 after report 155's
     # PENETRATION_COEFFICIENT_CAP; 20/19/1 after report 160's KINETIC_TRANSFER_FLOOR. All four are
     # found enforced. The unenforced count is the invariant; the declared count tracks the package.
-    # Report 188 enforced report 139's cap: 21/21/0.
-    assert decision["n_numeric_bounds"] == 21
-    assert decision["n_enforced"] == 21
+    # Report 188 enforced report 139's cap: 21/21/0. Report 224 declared three more and the
+    # detector caught one of them unenforced on the first full run; it is now carried, so 24/24/0.
+    assert decision["n_numeric_bounds"] == 24
+    assert decision["n_enforced"] == 24
     assert decision["n_unenforced"] == 0
     claim = bound_enforcement_claim()
     assert claim.provenance.grade is Grade.DERIVED
@@ -19313,7 +19320,11 @@ def test_report_145_every_flagged_function_is_triaged() -> None:
         "a flagged function with no triage is an unexamined finding, and a triage entry with no "
         "flag is a stale claim about code that no longer saturates"
     )
-    assert len(flagged) == 10  # report 206 added days_to_stoichiometry
+    # report 206 added days_to_stoichiometry; report 224 added
+    # required_extraction_days_per_target_cell, which does NOT plateau -- the scan's plateau test
+    # uses an ABSOLUTE 1e-9 tolerance and that estimator's whole range lies beneath it. Triaged
+    # LEGITIMATE; the estimator was not rescaled to clear the detector.
+    assert len(flagged) == 11
 
 
 def test_report_145_exactly_one_flag_is_a_defect() -> None:
@@ -19323,7 +19334,9 @@ def test_report_145_exactly_one_flag_is_a_defect() -> None:
     assert len(defects) == 1
     assert defects[0].name == "implied_marked_fraction"
     verdicts = [entry.verdict for entry in triage]
-    assert verdicts.count("LEGITIMATE") == 4
+    # 5 since report 224's required_extraction_days_per_target_cell, triaged LEGITIMATE because
+    # the flag is about the scan's absolute tolerance and not about the estimator.
+    assert verdicts.count("LEGITIMATE") == 5
     # Raised to 2 at report 189: ``minimum_feasible_duty_cycle`` searches a 1/2000 duty grid and
     # returns that step once any duty suffices, which is grid resolution and not a censoring.
     # Raised to 3 at report 203: ``marking_independent_rate_required`` clamps at zero, where a
@@ -23248,7 +23261,12 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # the_kind_inference_mistypes_two_of_these_constants rather than renamed away, and the
     # substantive invariant below still holds because no comparison in that module puts a mistyped
     # constant on either side of an operator this scan inspects.
-    assert result["constants_with_an_inferable_kind"] == 287
+    # 287 -> 288 at report 224: KEPLER_PACKING_FRACTION matches "_fraction" and is typed
+    # POPULATION_FRACTION. That is the third mistype in two reports and the first of a kind no
+    # dimension check would fix -- a packing fraction and a population fraction are both
+    # dimensionless, so the error is semantic. Inventoried in
+    # the_third_mistype_is_of_a_different_kind; the constant was not renamed.
+    assert result["constants_with_an_inferable_kind"] == 288
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -29633,7 +29651,7 @@ def test_report_218s_contradiction_dissolves_into_two_different_cells() -> None:
     assert "no closer to met" in d["what_the_dissolution_does_not_do"]
 
 
-def test_the_arrival_rate_model_is_refused_with_three_unowned_inputs() -> None:
+def test_the_arrival_rate_model_refusal_stands_on_two_unowned_inputs() -> None:
     """Report 219's negative result, including report 140's formal refusal of the denominator."""
     from canine_onc.escape.l6_access_is_mode_resolved import (
         the_arrival_rate_model_inputs,
@@ -29643,13 +29661,21 @@ def test_the_arrival_rate_model_is_refused_with_three_unowned_inputs() -> None:
 
     inputs = the_arrival_rate_model_inputs()
     assert len(inputs) == 4
-    assert [i["owned"] for i in inputs].count(False) == 3
+    # 3 until report 224, which located Q_nerve (PMID 7899983) and the blood volume C_effector
+    # needed (PMID 2607738) as canine measurements report 219 had mislocated by its search term.
+    # Two remain unowned: E_extraction and N_target. The refusal's STANDARD stands; its COUNT fell.
+    assert [i["owned"] for i in inputs].count(False) == 2
     assert all(i["why_not"] for i in inputs if not i["owned"])
     assert all(i["why_not"] is None for i in inputs if i["owned"])
 
     w = why_the_arrival_rate_model_cannot_be_built()
-    assert w["n_unowned"] == 3
-    assert w["unowned"] == ("Q_nerve", "E_extraction", "N_target")
+    # 2 since report 224. The refusal's standard stands; two of its three unowned inputs were
+    # mislocated by a search term and are canine measurements (PMIDs 7899983, 2607738).
+    assert w["n_unowned"] == 2
+    assert w["n_unowned_as_of_report_219"] == 3
+    assert w["the_terminus_was_premature"] is True
+    assert w["unowned"] == ("E_extraction", "N_target")
+    assert "Q_nerve" not in w["unowned"]
     assert w["one_of_them_is_formally_refused"] == "N_target"
     assert "report 140" in w["the_refusing_report"]
     assert "report 197" in w["the_defect_if_built_anyway"]
@@ -30512,3 +30538,245 @@ def test_report_223_the_mistype_is_a_false_negative_not_a_false_positive() -> No
     # Neither was tuned away.
     assert "neither constant was renamed" in finding["what_was_not_done"]
     assert "not rewritten" in other["what_was_not_done"]
+
+
+def test_report_224_two_of_report_219s_unowned_inputs_were_mislocated() -> None:
+    """The correction of fact: a canine nerve perfusion rate exists, under another heading."""
+    correction = escape.report_219_mislocated_two_of_the_three()
+    assert correction["ownership_before"] == 1
+    assert correction["ownership_after"] == 3
+    assert correction["n_inputs"] == 4
+    # Report 219's own table now records Q_nerve as owned, with the original reason preserved.
+    inputs = {i["symbol"]: i for i in escape.the_arrival_rate_model_inputs()}
+    assert inputs["Q_nerve"]["owned"] is True
+    assert inputs["Q_nerve"]["owned_since"] == "report 224"
+    assert "morphometry" in inputs["Q_nerve"]["why_it_was_recorded_unowned"]
+    assert "search term" in inputs["Q_nerve"]["what_was_wrong_with_that"]
+    # And the two that stand, stand.
+    assert inputs["E_extraction"]["owned"] is False
+    assert inputs["N_target"]["owned"] is False
+    refusal = escape.why_the_arrival_rate_model_cannot_be_built()
+    assert refusal["n_unowned"] == 2
+    assert refusal["n_unowned_as_of_report_219"] == 3
+    assert refusal["unowned"] == ("E_extraction", "N_target")
+    assert refusal["the_terminus_was_premature"] is True
+    # The standard it applied is not withdrawn, only the count.
+    assert "STANDARD" in refusal["what_of_this_refusal_still_stands"]
+
+
+def test_report_224_the_requirement_has_one_unowned_degree_of_freedom() -> None:
+    """Four inputs, one composite: the nerve's own mass cancels out of the requirement."""
+    algebra = escape.nerve_mass_cancels()
+    assert algebra["n_unowned_degrees_of_freedom"] == 1
+    assert algebra["everything_on_the_right_is_owned"] is True
+    assert algebra["everything_unowned_is_one_composite"] is True
+    assert "mass" in str(algebra["what_cancels"])
+    # tau_eff is carried as unowned and never silently set to the cycle length.
+    assert "NOT the cycle length" in algebra["what_tau_eff_is"]
+    # Ownership as the module states it, against the dataclass's own validation.
+    inputs = escape.the_owned_inputs()
+    assert len(inputs) == 4
+    assert sum(1 for i in inputs if i.owned) == 2
+    for i in inputs:
+        if i.owned:
+            assert i.grade in {"MEASURED", "TRANSFERRED", "DERIVED"}
+            assert i.source
+        else:
+            assert i.grade == "UNOWNED"
+    OwnedInput = escape.OwnedInput
+    with pytest.raises(ValueError):
+        OwnedInput(symbol="X", quantity="q", owned=True, grade="UNOWNED", value="v",
+                   source="s", note="n")
+    with pytest.raises(ValueError):
+        OwnedInput(symbol="X", quantity="q", owned=False, grade="MEASURED", value="v",
+                   source="s", note="n")
+    with pytest.raises(ValueError):
+        OwnedInput(symbol="X", quantity="q", owned=True, grade="MEASURED", value="v",
+                   source="", note="n")
+
+
+def test_report_224_the_packing_ceiling_is_geometry_not_literature() -> None:
+    """The density bound is a mathematical ceiling, so it does not reopen report 140's refusal."""
+    assert escape.KEPLER_PACKING_FRACTION == pytest.approx(0.7404804896930611)
+    # Smaller cells pack more densely: the adverse direction is the small end of the bracket.
+    lo, hi = escape.LYMPHOBLAST_DIAMETER_SWEEP_UM
+    assert lo < hi
+    assert escape.packing_ceiling_per_gram(lo) > escape.packing_ceiling_per_gram(hi)
+    # Inverse-cube scaling, exactly.
+    assert escape.packing_ceiling_per_gram(10.0) / escape.packing_ceiling_per_gram(20.0) == (
+        pytest.approx(8.0)
+    )
+    with pytest.raises(ValueError):
+        escape.packing_ceiling_per_gram(0.0)
+    with pytest.raises(ValueError):
+        escape.packing_ceiling_per_gram(10.0, packing=0.9)
+    # Report 140's refusal is not reopened: no per-field count is used anywhere here.
+    import inspect
+
+    from canine_onc.escape import l6_perfusion_owned_arrival as mod
+
+    source = inspect.getsource(mod)
+    assert "high-power field" not in source
+    assert "NUCLEAR_DENSITY_SWEEP_PER_MM2" not in source
+    reason = escape.THE_REFUSED_DENOMINATOR_ENTERS_ONLY_AS_A_RATIO
+    assert "no per-field count is used" in reason
+    assert "geometry rather than literature" in reason
+
+
+def test_report_224_the_refused_denominator_does_not_bind_alone() -> None:
+    """Monte Carlo over the owned brackets at the geometric ceiling: a requirement, not a closure."""
+    mc = escape.the_refused_denominator_does_not_bind_alone()
+    assert mc["n_samples"] > 19_000
+    p05 = float(mc["required_e_times_tau_days_p05"])
+    med = float(mc["required_e_times_tau_days_median"])
+    p95 = float(mc["required_e_times_tau_days_p95"])
+    assert 0.0 < p05 < med < p95
+    # A few effector-days per target at the densest packing geometry permits.
+    assert med == pytest.approx(1.2186, abs=0.01)
+    # And impossible at the identity ceiling in only a small minority of draws.
+    impossible = float(mc["fraction_impossible_at_the_identity_ceiling"])
+    assert 0.0 < impossible < 0.05
+    assert impossible == pytest.approx(0.006951, abs=0.0005)
+    # The stipulations all work against the route, so the figure is an upper bound.
+    assert "AGAINST the route" in mc["direction_of_the_stipulations"]
+    assert "not a mechanism shown to attain it" in mc["what_it_is_not"]
+    # E_extraction and tau_eff are not swept between invented bounds.
+    assert "are not swept" in mc["what_is_swept"]
+
+
+def test_report_224_requirement_scales_as_the_model_says() -> None:
+    """The inversion's arithmetic, checked against the algebra rather than only its own output."""
+    import math
+
+    base = escape.required_extraction_days_per_target_cell(20.0)
+    # Linear in body mass: a heavier dog dilutes the same dose.
+    assert escape.required_extraction_days_per_target_cell(40.0) == pytest.approx(2.0 * base)
+    # Linear in the adverse perfusion factor.
+    assert escape.required_extraction_days_per_target_cell(
+        20.0, adverse_factor=4.0
+    ) == pytest.approx(2.0 * base)
+    # Inverse in perfusion and in dose.
+    assert escape.required_extraction_days_per_target_cell(
+        20.0, perfusion_ml_per_min_per_100g=8.8
+    ) == pytest.approx(base / 2.0)
+    # Reproduce the closed form once, independently of the module.
+    req = float(escape.the_governing_requirement()["governing_figure"])
+    c0 = 258.9e6 / (escape.CANINE_BLOOD_VOLUME_ML_PER_KG * 20.0)
+    q = escape.CANINE_NERVE_ROOT_PERFUSION_ML_PER_MIN_PER_100G / 100.0 * 1440.0 / 2.0
+    assert base == pytest.approx(-math.log(1.0 - req) / (q * c0))
+    for bad in ({"mass_kg": 0.0}, {"mass_kg": 20.0, "adverse_factor": 0.5},
+                {"mass_kg": 20.0, "dose_cells": 0.0}, {"mass_kg": 20.0, "requirement": 1.0}):
+        with pytest.raises(ValueError):
+            escape.required_extraction_days_per_target_cell(**bad)
+
+
+def test_report_224_the_sweep_is_not_a_closure_signal() -> None:
+    """A ROBUSTLY_CLOSED verdict here means attainable, not closed, and nothing consumes it."""
+    from canine_onc.escape.robustness import RobustVerdict
+
+    result = escape.sweep_the_composite_requirement()
+    assert result.verdict is RobustVerdict.ROBUSTLY_CLOSED
+    assert result.closed_fraction == 1.0
+    guard = escape.the_sweep_is_not_a_closure_signal()
+    assert guard["wired_into_a_route_decision"] is False
+    assert "not physically impossible" in guard["the_predicate"]
+    assert guard["the_predicate_is_not"] == "that the route closes, or that any conjunct is met"
+    assert "parameter name" in escape.THE_SWEEP_TESTS_ATTAINABILITY_NOT_CLOSURE
+    # The route it is about is still PARTIAL on the same conjunct.
+    decision = escape.decide_perfusion_owned_arrival()
+    assert decision["l6_status"] == "PARTIAL"
+    assert decision["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert decision["route_moved"] is False
+    assert decision["program_verdict"] == "NOT DURABLE"
+    assert decision["conjunction_holds"] is False
+
+
+def test_report_224_the_claim_is_derived_and_scoped_to_one_cell() -> None:
+    """The claim grades itself DERIVED and names its stipulations, including the quantity reuse."""
+    claim = escape.perfusion_owned_arrival_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "stratum"
+    assert claim.provenance.scope_fraction == 1.0
+    assert "from-blood cellular cell" in claim.provenance.scope_basis
+    assert len(claim.provenance.stipulated_inputs) == 4
+    joined = " ".join(claim.provenance.stipulated_inputs)
+    assert "the magnitude is chosen" in joined
+    assert "quantity-class reuse" in joined
+    assert "does NOT close binding_stratum_served" in claim.statement
+    assert claim.tags == ("l6", "self-correction", "requirement-named", "mechanism")
+    limits = escape.what_the_inversion_does_not_establish()
+    assert len(limits) == 11
+    assert any("does not close L6" in x for x in limits)
+    assert any("asserts no value for E_extraction" in x for x in limits)
+    assert any("cannot both hold" in x for x in limits)
+
+
+def test_report_224_the_measured_root_lies_outside_the_barrier() -> None:
+    """PMID 7899983 measured a barrier claim as well as a flow, and the module separates them."""
+    barrier = escape.the_measured_root_is_outside_the_barrier()
+    assert barrier["pmid"] == "7899983"
+    assert escape.CANINE_NERVE_ROOT_COHORT_SIZE == 8
+    assert barrier["nerve_root_flow_ml_per_min_per_100g"] == (4.4, 0.5)
+    # The root is less perfused than the cord it branches from, which is the direction measured.
+    assert (
+        escape.CANINE_NERVE_ROOT_PERFUSION_ML_PER_MIN_PER_100G
+        < escape.CANINE_SPINAL_CORD_PERFUSION_ML_PER_MIN_PER_100G
+    )
+    assert "OUTSIDE" in barrier["the_barrier_statement"]
+    # And what it does not say is said.
+    assert "not an extraction fraction" in barrier["what_it_does_not_say"]
+    # The distal canine figure is recorded in its own unit basis and never converted.
+    assert escape.SAPHENOUS_DRY_WEIGHT_FLOW_ML_PER_MIN_PER_G == (0.06, 0.16)
+    import inspect
+
+    from canine_onc.escape import l6_perfusion_owned_arrival as mod
+
+    assert "NOT converted" in inspect.getsource(mod)
+
+
+def test_report_224_the_third_mistype_needs_a_different_detector() -> None:
+    """The dimensionless kinds cannot be inferred from a name, which is a second gap."""
+    finding = escape.the_third_mistype_is_of_a_different_kind()
+    assert (finding["count_before"], finding["count_after"]) == (287, 288)
+    assert escape.constant_kinds()["KEPLER_PACKING_FRACTION"] == finding["inferred_kind"]
+    assert finding["inferred_kind"] == "POPULATION_FRACTION"
+    # It is NOT the same blindness report 223 recorded twice.
+    assert finding["is_the_same_blindness_as_report_223s"] is False
+    assert "DIMENSIONLESS" in finding["why_not"]
+    prior = escape.the_kind_inference_mistypes_two_of_these_constants()
+    assert "unit-within-dimension" in prior["the_detector_this_wants"]
+    assert "unit-within-dimension" not in finding["the_detector_this_wants"]
+    # Three mistypes, two reports, two distinct detector gaps.
+    assert len(prior["mistyped"]) == 2
+    assert finding["raises_a_finding_today"] is False
+    assert "not renamed" in finding["what_was_not_done"]
+
+
+def test_report_224_the_fifth_finding_was_a_true_positive() -> None:
+    """Four findings were about the detectors; the fifth was about this module's own code."""
+    from canine_onc.escape.estimator_saturation_audit import saturation_scan
+
+    finding = escape.the_fourth_detector_keys_on_an_absolute_scale_too()
+    # The plateau figures are READ from the live scan, not transcribed into prose.
+    live = next(
+        f for f in saturation_scan() if f.name == "required_extraction_days_per_target_cell"
+    )
+    assert finding["plateau_fraction_reported"] == live.plateau_fraction
+    assert finding["plateau_value_reported"] == live.plateau_value
+    assert finding["the_function_actually_plateaus"] is False
+    assert finding["triaged"] == "LEGITIMATE"
+    assert "not rescaled" in finding["what_was_not_done"]
+    # And the pattern records that one of the five was this module's defect, not a detector's.
+    pattern = escape.the_four_misfires_share_one_cause()
+    assert pattern["n_misfires"] == 4
+    assert pattern["n_true_positives"] == 1
+    assert "NOT a misfire" in pattern["and_one_true_positive"]
+    assert "nothing." in pattern["what_was_tuned_away"]
+    # Each of the four names the detector, the report, the failure mode and the key.
+    for detector, report, mode, key in pattern["the_four"]:
+        assert detector and report in {"report 223", "report 224"}
+        assert mode in {"false positive", "latent false negative"}
+        assert key
+    assert sum(1 for *_, mode, _ in pattern["the_four"] if mode == "false positive") == 2
+    # The literal the detector caught is gone: the count is back where report 223 left it.
+    assert len(escape.unowned_rate_literals()) == 1

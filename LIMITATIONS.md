@@ -6660,3 +6660,51 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   unbuilt detector — unit-within-dimension, named by report 178 — and until it exists, the kind
   table's name matching cannot be trusted on a constant whose name states a unit the table does
   not know.
+
+- Report 224 corrected report 219 on a matter of fact: two of the three inputs it recorded as
+  unowned in L6's from-blood cellular cell are measured in dogs and were mislocated by a search
+  term. Nerve perfusion is 4.4 +/- 0.5 mL/min/100 g by microspheres in eight Labradors (PMID
+  7899983, indexed under spinal nerve ROOTS rather than endoneurium) and canine blood volume is
+  89.8 +/- 6.8 mL/kg (PMID 2607738). Ownership moves 1-of-4 to 3-of-4 and the requirement reduces
+  to ONE composite, E_extraction * tau_eff / N_target, so the three-bracket product report 219
+  feared is not what the requirement asks for. The LIMITS of that correction: the perfusion is
+  measured in roots and the two-fold adverse factor for distal nerve is STIPULATED, with only its
+  direction evidenced; the target density is bounded by sphere packing, which is adverse but not
+  physical, since a nerve at Kepler packing has no vascular space, so the corner read is
+  deliberately impossible and is read to TEST the finding rather than to establish it; the body-mass
+  bracket is the CSF-volume cohort's, reused as a quantity-class in report 207's sense; the cell
+  diameter is stipulated and swept; and both E_extraction and tau_eff remain unowned, so what is
+  named is a requirement on a product and not a value for either factor. The arrival kinetics are
+  report 219's, unimproved. An attainable requirement is not an attained one: binding_stratum_served
+  stays UNMET and L6 stays PARTIAL.
+- Report 224's own sweep returns ROBUSTLY_CLOSED and MUST NOT be read as closure. robustness.sweep
+  names its predicate parameter `closes`; this one tests whether the requirement is physically
+  attainable at the identity ceiling E = 1, which is a different question. It is wired into no
+  RouteDecision. Recorded in the_sweep_is_not_a_closure_signal().
+- A third constant is mistyped by name-based kind inference (KEPLER_PACKING_FRACTION as
+  POPULATION_FRACTION; pinned count 287 -> 288), and it is the first of a kind the
+  unit-within-dimension detector report 178 named would NOT fix: both quantities are dimensionless,
+  so the error is semantic rather than dimensional. A dimensionless constant's kind cannot be
+  inferred from its name at all until the pattern table distinguishes the dimensionless kinds its
+  own incompatibility set already separates.
+- Reports 223 and 224 together tripped FOUR detectors, and the four share one cause:
+  duplicate_ownership keys on a bare VALUE, constant_kinds keys on a bare NAME (twice), and
+  saturation_scan keys on an ABSOLUTE difference. None of them holds the quantity's scale, dimension
+  or meaning, so each is blind exactly where its own key is blind. Two are false positives that cost
+  a triage line; two are latent false negatives that SUPPRESS findings. Nothing was tuned away to
+  silence any of them -- no constant renamed, no literal rewritten, no estimator rescaled -- and all
+  four counts are repinned with the reasons recorded in code. The remedy is one kind of change,
+  attaching to each constant and estimator what the quantity IS rather than inferring it from the
+  digits or the spelling; report 178 named only the dimensional half of it and nothing has built
+  either half. Until then: a constant whose name states a unit the kind table does not know is
+  mistyped silently, a dimensionless constant's kind cannot be inferred from its name at all, and
+  saturation_scan can see neither a plateau nor its absence in any quantity whose natural magnitude
+  is below 1e-9. Inventoried in l6_perfusion_owned_arrival.the_four_misfires_share_one_cause().
+- A fifth finding against report 224's module was NOT a misfire: defect_class_audit's
+  unowned_rate_literals reported a bare 0.7059, the saturation scan's plateau fraction transcribed
+  into the function that discusses it. The detector was right -- a figure a detector produces,
+  copied into prose, is a stale claim waiting to happen -- and the figure is now read from the live
+  scan, with the count back to 1. Of five findings this module drew, four were about the detectors'
+  keys and the fifth was about the code; the fifth was fixed rather than triaged. The audits are not
+  simply noisy, and the four triages above should be read in that light.
+
