@@ -343,15 +343,31 @@ its criteria are met — not because code was written. Status is mirrored in
       does not form against canine CD47. Complete loss of the single reachable bond at the top of
       the package's own 0.5-2.0 kcal/mol stipulation moves the dose from 15.6710 to 18.5598 mg/kg
       against a 30 mg/kg ceiling. No modification extent and no assay were needed.
-- [ ] **Measure the calreticulin dose-response against compartment-achievable alkylator
-      concentration.** This is now the whole of L6's residue, and it is one in-vitro titration.
-      Report 248 found that l6_priming_term's single transfer_coefficient carries TWO multiplying
-      factors -- the index-to-rate conversion and the compartment's attenuation of the priming
-      signal -- and that only the first was ever entered. The pessimistic delivery corner clears iff
-      their product reaches 0.4996897648 at the unfavourable end of the measured priming bracket, or
-      0.1070763782 at its favourable end. A saturating dose-response puts the exposure factor near
-      1.0 and the corner clears; a proportional one puts it at 0.2239 and the unfavourable end fails
-      at a ratio of 0.9694. **Nothing else in the package is closer to deciding a verdict.**
+- [x] **Measure the calreticulin dose-response against compartment-achievable alkylator
+      concentration.** WITHDRAWN at report 249: the titration is not needed and report 248's second
+      factor was a DOUBLE CHARGE. Report 164 had already taken the same delivered-concentration
+      dependence up and placed it in the induction RATE, where report 162's activation model puts it
+      (delivered concentration governs how fast the activated state switches on, not how large the
+      per-cell increase is once it is on -- the measured increase was read with the state on),
+      charging the worst region a 3.1441441441 x induction slowdown, exactly 349/111. Report 164's
+      composed worst-region mean activation 0.6014867787 clears the same 0.4996897648 requirement
+      with 1.2037 x headroom; it fails (0.1346892857, short by 3.7099444271 x) only once the same
+      dependence is charged a second time on the index magnitude. Report 245 is restored.
+- [ ] **Measure the effector induction half-time, or narrow report 162's declared bracket.** This is
+      what L6's priming-arm residue reduces to after report 249. Report 164 bounds it by a threshold
+      rather than a value: 1.5425104034 d at the cellular-ceiling persistence, 8.1820785179 d at the
+      longest observed. Report 249 inverts that into a stated ratio requirement -- the compartment
+      must deliver at least t_ref/T of the concentration the half-time was characterised at, which
+      over report 162's declared 0.1-4.0 d bracket is 0.064829-2.593175 at the cellular ceiling and
+      0.012222-0.488873 at 180 days, with 0.906 of the swept range met by a compartment poorer than
+      the characterising condition (median required ratio 0.1844). Narrowing the 1.6-decade induction
+      bracket would decide it without any absolute concentration.
+- [ ] **Read report 160's limit 4: the THP-1-to-microglia magnitude transfer.** Report 248 mis-cited
+      the exposure objection as limit 4 and so never read the real one. PMID 32198351 shows the
+      effect EXISTS in primary microglia but gives its magnitude for differentiated THP-1 against
+      human glioma lines; the 0.15-0.70 bracket the whole priming arm rests on is the THP-1 number.
+      This is a cell-class transfer of the same shape report 246's detector was built for, and the
+      detector has never been run against it.
 - [x] **Examine report 211's load-bearing additivity assumption.** DONE at report 248 and retired.
       The addition is competing risks, where hazards add exactly, not an independence assumption;
       and the interaction's sign is measured positive (PMID 32198351, calreticulin translocation

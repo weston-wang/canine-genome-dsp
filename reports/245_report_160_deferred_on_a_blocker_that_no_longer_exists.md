@@ -120,6 +120,21 @@ covalent amine modification was never assayed. Report 246 refuses the closure on
 of ≥ 93.47 % retained blocking activity (6.53 % tolerance). The arithmetic in this report is
 unaffected.
 
+## Restored at report 249
+
+**The withdrawal recorded below is reversed.** Report 248's second factor is a double charge. Report
+164 (`l6_space_time_composition`) had already taken the same delivered-concentration dependence up
+and placed it in the induction **rate**, where report 162's activation model puts it — delivered
+concentration governs how fast the activated state switches on, not how large the per-cell increase
+is once it is on, and the measured increase was read with the state on. Report 164 charged the worst
+region a 3.1441441441441444× induction slowdown (exactly 349/111) and its composed worst-region mean
+activation **0.6014867787410206** clears the same **0.4996897647638754** requirement with 1.2037×
+headroom; it fails (0.1346892856704597, short by 3.7099×) only once the dependence is charged a
+second time on the index magnitude. Report 249 also corrects report 248's citation: the exposure
+objection is `l6_priming_term`'s limit 5, not limit 4. The "letter of the bar" statement in this
+report therefore stands as written — with the caveat it always carried, that the letter of the bar is
+not the route, and L6 remains PARTIAL on `binding_stratum_served`.
+
 ## Withdrawn at report 248
 
 **The "letter of the bar" statement in this report is withdrawn.** The corner pricing above runs

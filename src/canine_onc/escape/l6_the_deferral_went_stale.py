@@ -125,6 +125,19 @@ the two factors reaches 0.4997 at that end. Everything else in this report stand
 arithmetic, the finding that report 160's deferral was stale, and the identification of
 ``binding_stratum_served`` rather than the sweep predicate as the deciding conjunct. See
 :mod:`l6_the_transfer_slot_carries_two_factors`.
+
+RESTORED AT REPORT 249
+----------------------
+**The withdrawal above is reversed.** Report 248's second factor is a DOUBLE CHARGE. Report 164
+(:mod:`l6_space_time_composition`) had already taken the same delivered-concentration dependence
+up and placed it in the induction RATE, where report 162's activation model puts it, charging the
+worst region a 3.1441x induction slowdown that is exactly the ratio of the penetrations; its
+composed worst-region mean activation is 0.6015 against the same 0.4997 requirement, so the arm
+clears before report 248's factor is applied and fails only because it is applied twice. Report
+249 also corrects report 248's citation: the exposure objection is ``l6_priming_term``'s limit 5,
+not limit 4. This report's "letter of the bar" statement therefore stands as written, with the
+caveat it always carried -- that the letter of the bar is not the route, and L6 remains PARTIAL on
+``binding_stratum_served``. See :mod:`l6_the_penetration_was_already_charged`.
 """
 
 from __future__ import annotations
@@ -459,6 +472,16 @@ def does_it_meet_the_bar() -> dict[str, object]:
         # 248 entered the second factor that slot carries and the unfavourable end fails.
         "the_corner_pricing_assumes_a_transfer_coefficient_of": 1.0,
         "withdrawn_at_report_248": True,
+        # RESTORED AT REPORT 249: report 248's second factor was a double charge of a dependence
+        # report 164 had already entered in the induction rate. The key above is left True so
+        # report 245's and 248's own tests still describe what each report did.
+        "restored_at_report_249": True,
+        "why_it_was_restored": (
+            "report 164 charged the delivered-concentration dependence in the induction rate, as "
+            "a 3.1441x worst-region slowdown, and its composed activation still clears the same "
+            "0.4997 requirement at 0.6015; report 248 charged the same dependence a second time "
+            "on the index magnitude, which is not where report 162's model puts it"
+        ),
         "what_report_248_withdrew": (
             "the statement that the chain meets the letter of invariant 7's bar. The slot "
             "l6_priming_term.primed_corner applies the priming effect through carries two "
@@ -486,7 +509,10 @@ def does_it_meet_the_bar() -> dict[str, object]:
             "on it. WITHDRAWN AT REPORT 248: the corner pricing behind "
             "every_corner_clears_the_guarded_bar pins a transfer coefficient that carries two "
             "physical factors at 1.0, and with the second entered the unfavourable end of the "
-            "measured priming bracket fails at 0.9694 of the guarded bar."
+            "measured priming bracket fails at 0.9694 of the guarded bar. RESTORED AT REPORT 249: "
+            "report 248's second factor is a double charge -- report 164 had already entered that "
+            "dependence in the induction rate, charging a 3.1441x worst-region slowdown, and the "
+            "composed activation clears the same requirement at 0.6015 against 0.4997."
         ),
     }
 

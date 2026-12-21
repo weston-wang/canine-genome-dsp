@@ -35383,3 +35383,167 @@ def test_248_sets_no_clearance_value_and_moves_no_route() -> None:
     assert any(
         "NO CLEARANCE VALUE" in limit for limit in what_this_reconciliation_does_not_establish()
     )
+
+
+def test_249_the_dependence_has_a_slot_and_report_164_used_it() -> None:
+    """The slowdown report 164 charged is exactly the ratio of the penetrations."""
+    from canine_onc.escape.l6_the_penetration_was_already_charged import (
+        the_dependence_is_already_in_the_induction_rate,
+    )
+
+    slot = the_dependence_is_already_in_the_induction_rate()
+    assert slot["slot_in_the_model"] == "the induction rate constant u"
+    assert slot["slot_report_248_used"] == "the measured index increase e"
+    assert slot["they_are_the_same_dependence"] is True
+    assert float(slot["induction_slowdown_already_charged"]) == pytest.approx(349.0 / 111.0)
+
+
+def test_249_report_248s_second_factor_is_a_double_charge() -> None:
+    """Report 164's composition clears; the second charge is what breaks it."""
+    from canine_onc.escape.l6_the_penetration_was_already_charged import (
+        report_248s_second_factor_is_a_double_charge,
+    )
+
+    out = report_248s_second_factor_is_a_double_charge()
+    assert out["report_164_clears_the_requirement"] is True
+    assert out["clears_after_a_second_charge"] is False
+    assert out["the_failure_is_manufactured_by_the_second_charge"] is True
+    assert float(out["report_164_worst_region_activation"]) == pytest.approx(0.6014867787410206)
+    assert float(out["governing_requirement"]) == pytest.approx(0.4996897647638754)
+    assert float(out["shortfall_after_a_second_charge"]) == pytest.approx(3.7099444271050004)
+
+
+def test_249_report_160s_limit_5_is_discharged_and_was_never_recorded() -> None:
+    """The limit is read from its owner's own list, not paraphrased."""
+    from canine_onc.escape.l6_priming_term import what_the_priming_term_does_not_show
+    from canine_onc.escape.l6_the_penetration_was_already_charged import (
+        report_160s_limit_5_is_discharged,
+    )
+
+    out = report_160s_limit_5_is_discharged()
+    assert out["limit_5_verbatim"] == what_the_priming_term_does_not_show()[4]
+    assert "largest single unquantified optimism" in str(out["limit_5_verbatim"])
+    assert out["discharged"] is True
+    assert out["recorded_by_any_earlier_report"] is False
+    assert out["the_arm_still_clears_after_that_charge"] is True
+
+
+def test_249_report_248_cited_the_wrong_limit_number() -> None:
+    """Limit 4 is the THP-1-to-microglia transfer and is NOT addressed by either report."""
+    from canine_onc.escape.l6_priming_term import what_the_priming_term_does_not_show
+    from canine_onc.escape.l6_the_penetration_was_already_charged import report_248_cited_limit_4
+
+    out = report_248_cited_limit_4()
+    limits = what_the_priming_term_does_not_show()
+    assert out["limit_4_verbatim"] == limits[3]
+    assert out["limit_5_verbatim"] == limits[4]
+    assert "THP-1" in str(out["limit_4_verbatim"])
+    assert out["limit_4_still_stands"] is True
+    assert out["limit_4_addressed_here"] is False
+
+
+def test_249_the_ratio_requirement_inverts_report_164s_threshold() -> None:
+    """C/C_ref >= t_ref / T, with both inputs read from the modules that own them."""
+    from canine_onc.escape.l6_space_time_composition import reference_induction_requirement_grid
+    from canine_onc.escape.l6_the_penetration_was_already_charged import required_exposure_ratio
+
+    threshold = float(
+        reference_induction_requirement_grid()[0]["max_reference_induction_half_time_days"]
+    )
+    assert threshold == pytest.approx(1.5425104034243302)
+    assert required_exposure_ratio(threshold, 0.1) == pytest.approx(0.1 / threshold)
+    assert required_exposure_ratio(threshold, 4.0) == pytest.approx(4.0 / threshold)
+    with pytest.raises(ValueError):
+        required_exposure_ratio(0.0, 1.0)
+    with pytest.raises(ValueError):
+        required_exposure_ratio(1.0, -1.0)
+
+
+def test_249_the_grid_spans_both_persistence_anchors() -> None:
+    """Eight rows: four persistence anchors by the two ends of report 162's declared bracket."""
+    from canine_onc.escape.l6_the_penetration_was_already_charged import (
+        the_concentration_requirement_grid,
+    )
+
+    grid = the_concentration_requirement_grid()
+    assert len(grid) == 8
+    ceiling = [r for r in grid if r.persistence_basis == "cellular ceiling"]
+    longest = [r for r in grid if r.persistence_basis == "180 days"]
+    assert min(r.required_ratio for r in ceiling) == pytest.approx(0.06482938447481637)
+    assert max(r.required_ratio for r in ceiling) == pytest.approx(2.5931753789926546)
+    assert min(r.required_ratio for r in longest) == pytest.approx(0.012221833337441755)
+    assert max(r.required_ratio for r in longest) == pytest.approx(0.48887333349767015)
+    # the favourable corner is met by a compartment poorer than the characterising condition
+    assert ceiling[0].the_compartment_may_be_poorer_than_the_dish is True
+
+
+def test_249_the_requirement_dataclass_refuses_nonpositive_inputs() -> None:
+    """Validation in __post_init__, per the repo convention."""
+    from canine_onc.escape.l6_the_penetration_was_already_charged import ExposureRequirement
+
+    with pytest.raises(ValueError):
+        ExposureRequirement("x", 0.0, 1.0, 1.0)
+    with pytest.raises(ValueError):
+        ExposureRequirement("x", 1.0, 0.0, 1.0)
+    with pytest.raises(ValueError):
+        ExposureRequirement("x", 1.0, 1.0, 0.0)
+
+
+def test_249_the_monte_carlo_is_a_range_sweep_not_a_probability() -> None:
+    """Most of the swept range is met by a poorer compartment, but not all of it."""
+    from canine_onc.escape.l6_the_penetration_was_already_charged import (
+        monte_carlo_the_exposure_requirement,
+    )
+
+    out = monte_carlo_the_exposure_requirement(draws=3000)
+    assert out["this_is_a_range_sweep_not_a_probability"] is True
+    assert out["every_draw_is_met"] is False
+    assert 0.8 < float(out["portion_met_by_a_compartment_poorer_than_the_dish"]) < 1.0
+    assert float(out["median_required_ratio"]) < 1.0
+    with pytest.raises(ValueError):
+        monte_carlo_the_exposure_requirement(draws=0)
+
+
+def test_249_report_245_is_restored_and_report_248_records_the_withdrawal() -> None:
+    """Both modules are corrected in place; neither report's own history is erased."""
+    from canine_onc.escape.l6_the_deferral_went_stale import does_it_meet_the_bar
+    from canine_onc.escape.l6_the_transfer_slot_carries_two_factors import (
+        report_245_pinned_both_factors_at_one,
+        the_product_requirement,
+        the_two_factors,
+    )
+
+    stale = does_it_meet_the_bar()
+    assert stale["withdrawn_at_report_248"] is True
+    assert stale["restored_at_report_249"] is True
+    assert stale["meets_the_letter_of_the_bar"] is True
+    assert "RESTORED AT REPORT 249" in str(stale["the_honest_verdict"])
+
+    assert the_product_requirement()["second_factor_withdrawn_at_report_249"] is True
+    assert the_two_factors()["the_second_factor_does_not_belong_in_this_slot"] is True
+    assert report_245_pinned_both_factors_at_one()["report_245s_statement_is_restored"] is True
+
+
+def test_249_sets_no_clearance_value_and_moves_no_route() -> None:
+    """L6 stays PARTIAL and the binding sub-compartment's booleans are untouched."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_penetration_was_already_charged import (
+        decide_the_penetration_charge,
+        penetration_charge_claim,
+        what_this_correction_does_not_establish,
+    )
+
+    decision = decide_the_penetration_charge()
+    assert decision["route_moved"] is False
+    assert decision["route_verdict"] == "PARTIAL"
+    assert decision["programme_verdict"] == "NOT DURABLE"
+    assert decision["rate_assigned"] is None
+
+    binding = binding_subcompartment()
+    assert binding.cleared_systemically is False
+    assert binding.is_served_under_the_bar is False
+
+    limits = what_this_correction_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    assert len(limits) >= 8
+    assert penetration_charge_claim().provenance.grade is Grade.DERIVED

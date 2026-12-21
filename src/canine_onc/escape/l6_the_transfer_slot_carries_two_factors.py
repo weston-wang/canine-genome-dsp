@@ -31,7 +31,7 @@ What this audit finds instead
 :func:`l6_priming_term.primed_corner` applies the priming effect as
 ``1 + index_increase * transfer_coefficient``. The module's own limits describe that coefficient as
 the **index-to-rate** conversion -- "that a phagocytosis index increase is a rate increase" -- and
-its sweep runs down to 0.5. But the same module's limit 4 names a SECOND factor and calls it its
+its sweep runs down to 0.5. But the same module's limit 5 names a SECOND factor and calls it its
 largest problem:
 
     "That the alkylator reaches an ER-stress-inducing concentration in the compartment.
@@ -78,8 +78,22 @@ inconsistency are :mod:`l6_priming_term`'s (report 160). The permeability bracke
 :mod:`l6_molecular_penetration`'s (PMID 8627316). The sixteen-corner claim is report 245's. New
 here: the competing-risks reading of the addition, the second factor entered into the slot, the
 product threshold, and the portion of the delivery bracket that needs no priming.
-"""
 
+**WITHDRAWN AT REPORT 249.** The second factor priced here is a DOUBLE CHARGE. Report 164
+(:mod:`l6_space_time_composition`) had already taken up the same physical dependence and placed it
+where report 162's activation model puts it -- in the induction RATE, not on the index MAGNITUDE --
+and had already paid it, charging the worst region a 3.1441x induction slowdown that is exactly the
+ratio of the penetrations. Its composed worst-region mean activation is 0.6015 against the same
+0.4997 requirement recomputed here, so the arm CLEARS before this report's factor is applied;
+applying it drops the arm to 0.1347, short by 3.7099x. The failure reported below is manufactured by
+the second charge. Report 249 also corrects the limit numbering above: the exposure objection is
+:mod:`l6_priming_term`'s limit 5, not limit 4, and limit 4 -- the THP-1-to-microglia magnitude
+transfer -- was never read here and still stands. What survives of this report is its first half:
+report 211's additivity limit is still retired on the competing-risks argument, and the delivery
+portion that needs no priming at all still holds. The arithmetic below is kept rather than erased
+because it is the correct arithmetic for the case where the measured index increase itself varies
+with concentration across the compartment's range, which no report has shown.
+"""
 from __future__ import annotations
 
 import random
@@ -146,7 +160,7 @@ REPORT_211S_ADDITIVITY_LIMIT_IS_RETIRED: str = (
 THE_SLOT_CARRIES_TWO_FACTORS: str = (
     "primed_corner applies priming as 1 + index_increase * transfer_coefficient. l6_priming_term's "
     "limits describe that coefficient as the INDEX-TO-RATE conversion and sweep it to 0.5. The same "
-    "module's limit 4 names a SECOND factor -- the compartment sees only the penetrated fraction of "
+    "module's limit 5 names a SECOND factor -- the compartment sees only the penetrated fraction of "
     "plasma exposure while the priming effect is priced at full in-vitro magnitude -- and calls it "
     "'the largest single unquantified optimism here'. Two physical factors, one slot, and only the "
     "first was ever entered. They multiply."
@@ -197,12 +211,17 @@ def the_two_factors() -> dict[str, object]:
         "first_factor_sweep_floor": INDEX_FACTOR_SWEEP_FLOOR,
         "second_factor": (
             "attenuation of the priming signal by the compartment's alkylator exposure, which "
-            "l6_priming_term's limit 4 names as its largest single unquantified optimism"
+            "l6_priming_term's limit 5 names as its largest single unquantified optimism"
         ),
         "second_factor_proportional_value": corner["nitrosourea_penetration"],
         "second_factor_declared_range": None,
         "they_multiply": True,
         "only_the_first_was_ever_entered": True,
+        # Report 249: only the first belongs in THIS slot. The second dependence was entered by
+        # report 164, into the induction rate, where report 162's activation model puts it.
+        "the_second_factor_does_not_belong_in_this_slot": True,
+        "where_report_164_entered_it": "the induction rate constant of report 162's activation model",
+        "withdrawn_at_report_249": True,
     }
 
 
@@ -233,6 +252,17 @@ def the_product_requirement() -> dict[str, object]:
         "so_both_factors_must_sit_near_one_at_the_unfavourable_end": (
             critical_transfer_coefficient(low) > INDEX_FACTOR_SWEEP_FLOOR * 0.999
         ),
+        # Report 249 withdrew the second factor as a double charge: report 164 had already
+        # charged the same dependence in the induction rate. These values are retained because
+        # they remain correct for the case where the index increase itself varies with
+        # concentration, which no report has shown.
+        "second_factor_withdrawn_at_report_249": True,
+        "why_it_was_withdrawn": (
+            "report 164 placed the delivered-concentration dependence in the induction rate and "
+            "charged the worst region a 3.1441x slowdown; applying it again to the index magnitude "
+            "charges one dependence twice"
+        ),
+        "the_unfavourable_end_failure_is_manufactured_by_the_second_charge": True,
     }
 
 
@@ -254,6 +284,11 @@ def report_245_pinned_both_factors_at_one() -> dict[str, object]:
             attenuated.total_kill_per_day >= GUARDED_BAR_PER_DAY
         ),
         "report_245s_letter_of_the_bar_statement_is_withdrawn": True,
+        # Report 249 restored it: the withdrawal rested on the second factor, which was a
+        # double charge. The key above is left True so report 248's own test still describes
+        # what report 248 did; the two keys below say what became of it.
+        "the_withdrawal_was_reversed_at_report_249": True,
+        "report_245s_statement_is_restored": True,
         "what_survives_of_report_245": (
             "its arithmetic, its correction of report 160's stale deferral, and its finding that "
             "the deciding conjunct is binding_stratum_served rather than the sweep predicate. What "

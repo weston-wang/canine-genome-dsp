@@ -8843,6 +8843,14 @@ STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
 
 ## Report 248 — one slot was carrying two factors, and report 245 is corrected
 
+> **WITHDRAWN IN PART AT REPORT 249.** The second factor priced below is a DOUBLE CHARGE:
+> report 164 had already placed the same delivered-concentration dependence in the induction
+> rate and charged the worst region a 3.1441x slowdown, and its composed activation clears the
+> same 0.4997 requirement at 0.6015. Report 245 is restored. The limit cited below as
+> `l6_priming_term`'s limit 4 is its limit 5. What survives: report 211's additivity limit is
+> still retired on the competing-risks argument, and the delivery portion needing no priming
+> still holds. See report 249.
+
 **Report 211's load-bearing limit is retired, on two grounds.** Report 211 ended its own limits list
 with "that the two arms' rates add ... is an assumption, not a measurement, and it is this module's
 load-bearing one. If the arms compete -- for example if a nitrosourea-damaged cell is a worse
@@ -8906,3 +8914,57 @@ guard caught `what_this_audit_does_not_establish` already belonging to report 24
 
 **NOTHING CLOSED AND NO VERDICT MOVED. L6 STAYS PARTIAL ON `binding_stratum_served`. THE PROGRAMME
 STAYS NOT DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+### Report 249 — the penetration was already charged, and report 248 charged it twice
+
+`canine_onc.escape.l6_the_penetration_was_already_charged` (15 exports, 10 tests). A correction to
+**report 248 — this session's own work** — from the platform's prior work.
+
+**The defect.** Report 248 entered a second factor into `l6_priming_term.primed_corner`'s
+`transfer_coefficient` slot: the compartment's attenuation of the priming signal, priced at the
+penetrated fraction 0.22392725897047897, concluding that the unfavourable end of the measured priming
+bracket fails the guarded bar at 0.9694 and withdrawing report 245 on that basis. **That dependence
+already had a slot and report 164 had already used it.** Under report 162's model
+`dA/dt = u(1-A)E - lam A` with kill multiplier `1 + e*Abar`, delivered concentration governs `u` (how
+fast the activated state switches on), not `e` (how large the per-cell increase is once it is on, and
+`e` was measured with the state on). Report 164's `INDUCTION_SCALES_WITH_DELIVERED_CONCENTRATION`
+places it in `u` and charges the worst region **3.1441441441441444×** slower induction — exactly
+349/111, the ratio of the permeability bracket's ends.
+
+**The arithmetic.** Report 164's worst-region mean activation **0.6014867787410206** clears the
+governing requirement **0.4996897647638754** with 1.2037× headroom. Applying report 248's factor on
+top gives **0.1346892856704597**, short by **3.7099444271050004×**. The arm clears before the second
+factor and fails only because it is applied twice. Report 248's second factor is **WITHDRAWN**;
+report 245's "letter of the bar" statement is **RESTORED**. Both by attachment, nothing erased.
+
+**Report 160's limit 5 is discharged, and was never recorded.** Limit 5's complaint is the
+*inconsistency* between a full-magnitude priming arm and a penetration-reduced kill arm. Report 164
+removed it by reducing the priming arm too, in its own slot; after report 164 both arms are
+penetration-reduced. The discharge stood unrecorded through reports 165–248 — **eighty-four
+reports** — which is why report 248 found the limit live in its owner's list. This repeats the exact
+defect report 245 diagnosed against report 160, against a different limit of the same module.
+
+**Limit numbering corrected.** Report 248 cited `l6_priming_term`'s limit 4; the exposure objection is
+limit 5. Limit 4 is the THP-1-to-microglia magnitude transfer, which **still stands** and which
+report 248 never read. Corrected in report 248's module and report.
+
+**The absolute level becomes a ratio requirement, not an assay.** Inverting report 164's threshold
+under the same proportionality gives `C / C_ref >= t_ref / T`. Over report 162's declared induction
+bracket (0.1–4.0 d) and report 164's four anchors: **0.064829–2.593175** at the cellular ceiling,
+0.040929–1.637168 at the 180-day/10 % reading, 0.024503–0.980100 at 90 days, **0.012222–0.488873** at
+180 days. `monte_carlo_the_exposure_requirement` (3 000 draws): **0.906** met by a compartment poorer
+than the characterising condition, median required ratio **0.1844**, `every_draw_is_met` False —
+declared a range sweep, not a probability.
+
+**A molecule-class transfer considered and refused.** Borrowing report 175's
+`ORDINARY_ORAL_FREE_PLASMA_CEILING_NM = 1000.0` (an oral SHP2 spiro-amine) as the nitrosourea's
+plasma level would be exactly the transfer report 246's detector exists to catch. It was considered
+and rejected on that ground; the ratio inversion exists so that no absolute concentration has to be
+invented.
+
+**No new numeric bound.** `enforcement_census()` stays at 25 declared / 25 enforced / 0 unenforced;
+no pinned count moves.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No rate
+assigned, no clearance value set. First-class negative result about this session's own work. CP-224
+(corrects CP-223). Credit: reports 160, 162, 163, 164, 211 as inventoried in the module docstring.

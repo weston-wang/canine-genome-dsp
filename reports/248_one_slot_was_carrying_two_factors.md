@@ -1,5 +1,14 @@
 # Report 248 — one transfer slot was carrying two physical factors, and only one was ever entered
 
+> **WITHDRAWN IN PART AT REPORT 249.** The second factor priced here is a DOUBLE CHARGE:
+> report 164 had already placed the same delivered-concentration dependence in the induction
+> rate and charged the worst region a 3.1441x slowdown, and its composed worst-region mean
+> activation 0.6015 clears the same 0.4997 requirement before this report's factor is applied.
+> Report 245 is restored. The limit cited below as `l6_priming_term`'s limit 4 is its limit 5;
+> limit 4 (THP-1 to microglia) still stands and was never read here. What survives: report
+> 211's additivity limit is still retired, and the delivery portion needing no priming still
+> holds. See `reports/249_the_penetration_was_already_charged.md`.
+
 This report retires report 211's own load-bearing limit, repairs the inconsistency
 `l6_priming_term` declared against itself, and **withdraws a statement report 245 made in this same
 session**.

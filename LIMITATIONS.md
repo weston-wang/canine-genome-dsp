@@ -7322,6 +7322,9 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   applied. That holds only with `l6_priming_term`'s transfer coefficient pinned at 1.0. With the
   compartment's own penetrated fraction entered as the second factor the slot carries, the
   unfavourable end of the measured priming bracket fails at a ratio of 0.9694.
+- **WITHDRAWN IN PART AT REPORT 249.** The second factor is a double charge of a dependence
+  report 164 had already entered in the induction rate; report 245 is restored, and the limit
+  cited here as limit 4 is limit 5. See the report 249 section below.
 - **Report 248 measures neither transfer factor.** It shows that one slot carries two multiplying
   physical quantities, that only the index-to-rate factor was ever entered, and that the corner
   requires their product to reach 0.4997 at the unfavourable end of the priming bracket.
@@ -7334,3 +7337,35 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   formalism objection (competing risks make hazard addition exact) and settles the interaction's
   sign (PMID 32198351, positive); the magnitudes are unchanged, and report 211's limit 3 -- that the
   resident phagocytic bracket may not apply in the endoneurium of a nerve trunk -- is untouched.
+
+## Report 249 — report 248's second factor is withdrawn as a double charge
+
+Report 248 priced a second factor into `l6_priming_term.primed_corner`'s `transfer_coefficient` slot
+(the compartment's attenuation of the priming signal, at the penetrated fraction 0.2239) and reported
+that the unfavourable end of the measured priming bracket fails the guarded bar at 0.9694. **That is
+withdrawn.** Report 164 had already taken the same delivered-concentration dependence up and placed it
+in the induction *rate*, where report 162's activation model puts it, charging the worst region a
+3.1441× slowdown; its composed worst-region mean activation (0.6015) clears the same 0.4997
+requirement with 1.2037× headroom, and fails (0.1347, short by 3.7099×) only once the same dependence
+is charged a second time on the index magnitude. Report 245's statement is restored.
+
+Limits that remain after this correction:
+
+- **Report 160's limit 4 is untouched.** Report 248 mis-cited the exposure objection as limit 4; it
+  is limit 5. Limit 4 — the magnitude transfer from differentiated THP-1 to primary microglia — was
+  never read by report 248 and is not addressed by report 249 either.
+- **The induction half-time is unmeasured in every species.** Report 164's limit 3 stands: it has a
+  threshold (1.5425 d at the cellular-ceiling persistence, 8.1821 d at the longest observed), not a
+  value.
+- **Neither concentration in the ratio requirement is owned.** The characterising concentration is a
+  target-side quantity in PMID 32198351 while the induction rate is on the effector, and the
+  compartment's absolute alkylator concentration is owned nowhere in the package. The requirement is
+  stated as a ratio precisely so that neither has to be invented; borrowing report 175's oral SHP2
+  plasma ceiling for a nitrosourea was considered and refused as a molecule-class transfer.
+- **Report 248's arithmetic is kept, not erased.** It is the correct arithmetic for the case where the
+  measured index increase itself varies with concentration across the compartment's range — which no
+  report has shown, and which would reopen the magnitude slot if one did.
+- **The σ residue is untouched.** Reports 165–169 leave the priming arm between refusal and bare
+  sufficiency with the attributions disagreeing on the governing stratum.
+- **L6 is still PARTIAL on `binding_stratum_served`**, a clearance boolean this report does not set.
+  The programme is **NOT DURABLE**.
