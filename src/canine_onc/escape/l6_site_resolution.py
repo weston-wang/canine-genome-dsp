@@ -111,6 +111,7 @@ from canine_onc.escape.l6_migration_resolution import ventricular_turnover_per_d
 from canine_onc.escape.robustness import RobustnessResult, sweep
 
 __all__ = [
+    "ACCESS_LIMITS",
     "CANINE_IVL_COHORT_CENTRES",
     "CANINE_IVL_COHORT_DOGS",
     "CANINE_NEUROLYMPHOMATOSIS_REPORTS",
@@ -138,6 +139,19 @@ __all__ = [
 ]
 
 
+#: The accessibility ordering report 120's rule ranges over, **worst first**. A barrier-limited
+#: compartment binds harder than a depth-limited one, which binds harder than one with no access
+#: limit at all, and that ordering is a statement about anatomy rather than about any arm.
+#:
+#: * ``"barrier"`` -- a barrier excludes the agent from the compartment however much is delivered
+#:   to the blood or CSF that bounds it. More delivery does not help; a different mechanism must.
+#: * ``"depth"`` -- the agent enters and a transport length limits how far it gets. More time or
+#:   a shorter path does help.
+#: * ``"none"`` -- no access limit; the agent is at full concentration in the compartment by
+#:   construction.
+ACCESS_LIMITS: tuple[str, ...] = ("barrier", "depth", "none")
+
+
 @dataclass(frozen=True)
 class SubCompartment:
     """One anatomical sub-compartment of L6, with the canine evidence that it exists."""
@@ -147,6 +161,13 @@ class SubCompartment:
     reached_intraventricularly: bool
     reached_systemically: bool
     characteristic_depth_mm: float | None
+    # Added at report 226. What LIMITS access to this compartment, declared rather than
+    # inferred from the two reaching booleans. Report 120's rule orders sub-compartments by
+    # ACCESSIBILITY, and until report 226 the ordering was derived from the reaching booleans
+    # with depth as a tie-break -- a proxy. The proxy breaks the moment a delivery boolean is
+    # corrected: see ``l6_stratum_identity_is_declared``. The limit is a property of the
+    # compartment's anatomy, not of what any one arm currently achieves, so it is declared.
+    access_limit: str
     # Added at report 225. REACHING is delivery -- whether the transport route puts the agent in
     # the compartment at all. CLEARING is efficacy -- whether the compartment is emptied. They are
     # different questions and this model carried only the first, while binding_stratum_served's
@@ -155,6 +176,14 @@ class SubCompartment:
     # it holds no clearance evidence either way. None is not a weaker False: it is an admission.
     cleared_intraventricularly: bool | None = None
     cleared_systemically: bool | None = None
+    #: Why ``access_limit`` is what it is. Required for every limit but ``"none"``: a declared
+    #: ordering that does not have to state its grounds is an assertion, not an improvement on
+    #: the proxy it replaced.
+    access_limit_basis: str = ""
+    #: The evidence behind whichever clearance booleans are not ``None``. Report 225 recorded it
+    #: in a source comment; a comment is not readable by a test or an audit, so report 226 moved
+    #: it into the record and made it mandatory.
+    clearance_evidence: str = ""
 
     def __post_init__(self) -> None:
         if not self.name.strip():
@@ -176,6 +205,25 @@ class SubCompartment:
                 "a compartment cannot be cleared by a route that does not reach it; clearing "
                 "entails reaching and never the reverse"
             )
+        if self.access_limit not in ACCESS_LIMITS:
+            raise ValueError(
+                f"access_limit must be one of {ACCESS_LIMITS}: {self.access_limit!r}. A new "
+                "sub-compartment must declare what limits access to it; leaving it to be "
+                "inferred from the reaching booleans is the report 226 defect"
+            )
+        if self.access_limit != "none" and not self.access_limit_basis.strip():
+            raise ValueError(
+                f"{self.name!r} declares access_limit={self.access_limit!r} and must state "
+                "access_limit_basis; a declared ordering without grounds is an assertion"
+            )
+        if (
+            self.cleared_intraventricularly is not None
+            or self.cleared_systemically is not None
+        ) and not self.clearance_evidence.strip():
+            raise ValueError(
+                f"{self.name!r} records a clearance value and must cite the evidence for it; "
+                "a bare clearance boolean is the ad hoc grading AGENTS.md forbids"
+            )
 
     @property
     def is_served(self) -> bool:
@@ -187,6 +235,17 @@ class SubCompartment:
         ``l6_served_is_not_reached``.
         """
         return bool(self.cleared_intraventricularly) or bool(self.cleared_systemically)
+
+    @property
+    def access_rank(self) -> int:
+        """Position in the accessibility ordering report 120's rule needs. Lower binds harder.
+
+        This is the ordering ``binding_subcompartment`` applies. It is a function of
+        ``access_limit`` alone, so no correction to a delivery boolean can reorder the
+        partition -- which is precisely what report 226 found the previous ordering could not
+        guarantee.
+        """
+        return ACCESS_LIMITS.index(self.access_limit)
 
 
 #: Diffusion coefficient for a ~150 kDa globular protein in brain extracellular space,
@@ -280,6 +339,7 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         reached_intraventricularly=True,
         reached_systemically=False,
         characteristic_depth_mm=None,
+        access_limit="none",
     ),
     SubCompartment(
         name="leptomeningeal adherent",
@@ -290,6 +350,7 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         reached_intraventricularly=True,
         reached_systemically=False,
         characteristic_depth_mm=None,
+        access_limit="none",
     ),
     SubCompartment(
         name="intravascular / intraparenchymal",
@@ -302,6 +363,29 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         reached_intraventricularly=False,
         reached_systemically=True,
         characteristic_depth_mm=PARENCHYMAL_DEPTH_SCALE_MM,
+        access_limit="depth",
+        access_limit_basis=(
+            "the agent enters -- PMID 36329600's neoplastic cells are inside parenchymal vessel "
+            "lumina, so the systemic route delivers to this compartment -- and what limits it "
+            "from the CSF side is the diffusion length, 0.066-1.14 mm over two decades of D "
+            "against a centimetre-scale compartment. A transport length is a depth limit and not "
+            "a barrier: more residence time or a shorter path buys depth, which is why "
+            "convection-enhanced delivery is named as what would close it"
+        ),
+        # Report 226. Reports 122 and 123 are clearance evidence and were being read only as a
+        # reason this compartment stopped being binding. Recorded here so that the gate's refusal
+        # does not rest on absence for this stratum: if a future correction made it binding again
+        # -- which report 226 showed the previous ordering permitted -- `None` would have meant
+        # the conjunct was unmet for want of evidence rather than on it.
+        cleared_systemically=False,
+        clearance_evidence=(
+            "reports 122 and 123, TRANSFERRED from murine orthotopic models to dog (mouse -> dog, "
+            "no canine intraparenchymal clearance experiment exists): CD47/SIRPalpha blockade "
+            "reaches parenchyma and resident microglia are a sufficient effector, yet every arm "
+            "reached morbidity -- a finite median, which report 034's rule refuses -- and adding "
+            "the named pro-phagocytic priming partner leaves a 1.5-10.3x rate gap in both models "
+            "where the axis is isolated from adaptive immunity. Delivered and not cleared"
+        ),
     ),
     SubCompartment(
         name="peripheral nerve (neurolymphomatosis)",
@@ -317,6 +401,16 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         reached_intraventricularly=False,
         reached_systemically=False,
         characteristic_depth_mm=None,
+        access_limit="barrier",
+        access_limit_basis=(
+            "report 216 measured the canine blood-nerve barrier asymmetric; report 223 refuted "
+            "arrival from CSF into distal endoneurium for diffusion and for migration, and "
+            "PMID 30129396's nerve bundles 'in various organs' are reached by no intrathecal "
+            "route at all. Report 224 strengthens rather than weakens this: the compartment is "
+            "measurably PERFUSED (4.4 mL/min/100 g, PMID 7899983) and still not cleared, so what "
+            "limits access here is the barrier and not the supply. More delivery to the blood "
+            "that bounds it does not help -- that is what makes the limit a barrier"
+        ),
         # Report 225. These are the CLEARANCE values, and for this stratum the package holds
         # evidence for both. Systemically: SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_COMPARTMENT, two
         # canine cases where therapy was given and the compartment was not cleared (PMIDs 40702997,
@@ -325,6 +419,13 @@ L6_SUBCOMPARTMENTS: tuple[SubCompartment, ...] = (
         # evidence about CLEARING and was being read through a boolean named `reached`.
         cleared_intraventricularly=False,
         cleared_systemically=False,
+        clearance_evidence=(
+            "systemically: SYSTEMIC_THERAPY_FAILED_IN_THE_NERVE_COMPARTMENT -- PMID 40702997 "
+            "(chemotherapy, no improvement, persistent pleocytosis) and PMID 24419974 (lomustine "
+            "plus irradiation, 'ineffective'), both necropsy-confirmed, both MEASURED in dogs. "
+            "Intraventricularly: report 223 refuted migration and diffusion from CSF into distal "
+            "endoneurium, DERIVED. Report 226 moved this out of a source comment"
+        ),
     ),
 )
 
@@ -441,7 +542,9 @@ def l6_is_not_one_compartment() -> dict[str, object]:
     }
 
 
-def binding_subcompartment() -> SubCompartment:
+def binding_subcompartment(
+    pool: tuple[SubCompartment, ...] | None = None,
+) -> SubCompartment:
     """The sub-compartment that sets L6's requirement, by report 120's rule.
 
     "Least accessible" is an ordering over *access*, not over depth. A compartment reached by
@@ -454,16 +557,29 @@ def binding_subcompartment() -> SubCompartment:
     depth would score it 0.0 and let a 10 mm parenchymal compartment outrank a compartment
     nothing reaches at all. That would have hidden the new compartment rather than reported
     it, so the ordering is corrected here.
+
+    Report 226 corrected it again, and for the same reason one level down. Report 133's fix
+    expressed accessibility as *not reached by either route*, which is a proxy for it: the
+    ordering then depended on two booleans that answer a delivery question. Correcting the
+    nerve stratum's ``reached_systemically`` -- the correction report 225 deferred -- silently
+    moved the binding compartment to the parenchymal one, retargeting every requirement
+    reports 203, 218 and 224 computed about the nerve. The ordering now reads the declared
+    ``access_limit``, which no delivery correction can move. ``pool`` exists so that the
+    stability property can be tested against a patched partition without monkeypatching
+    module state.
     """
-    unreached = [sc for sc in L6_SUBCOMPARTMENTS if not sc.reached_intraventricularly]
-    if not unreached:
+    partition = tuple(pool if pool is not None else L6_SUBCOMPARTMENTS)
+    if not partition:
+        raise ValueError("the partition is empty; there is no binding sub-compartment to name")
+    limited = [sc for sc in partition if sc.access_limit != "none"]
+    if not limited:
         raise ValueError(
-            "no sub-compartment is out of intraventricular reach; the partition below would "
-            "be vacuous and must be re-derived rather than reported"
+            "no sub-compartment carries an access limit; the partition below would be vacuous "
+            "and must be re-derived rather than reported"
         )
-    reached_by_neither = [sc for sc in unreached if not sc.reached_systemically]
-    pool = reached_by_neither or unreached
-    return max(pool, key=lambda sc: sc.characteristic_depth_mm or 0.0)
+    worst = min(sc.access_rank for sc in limited)
+    tier = [sc for sc in limited if sc.access_rank == worst]
+    return max(tier, key=lambda sc: sc.characteristic_depth_mm or 0.0)
 
 
 def the_binding_subcompartment_is_the_one_already_refused() -> dict[str, object]:

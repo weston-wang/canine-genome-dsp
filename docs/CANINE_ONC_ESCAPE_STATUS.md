@@ -7587,3 +7587,50 @@ two-case refutation to cellular effectors, building the arm dimension (fifth nam
 costs a correctness guarantee), and adding the gate-semantics audit that would have caught this class.
 No verdict moves: L6 stays PARTIAL, the programme stays NOT DURABLE.
 
+
+Report 226 (l6_stratum_identity_is_declared, 12 exports, 7 limits) went to perform the one act report
+225 deferred -- correcting reached_systemically on the peripheral-nerve stratum -- and REFUSES it, on
+two grounds. First, report 224's own module states that its perfusion measurement says "nothing about
+distal endoneurium, which has its own blood-nerve barrier": the measured root is the CSF-facing part,
+and under report 120's rule the sealed part sets the requirement, so crediting the root is the
+averaging report 129 was retracted for. Report 225's sentence above -- that report 224 "makes the
+recorded delivery value false as a delivery claim" -- is therefore WITHDRAWN as an overstatement of
+report 224; report 225's repair did not rest on it (a conjunct asking SERVED and computing REACHED is
+a defect whatever the boolean's value) and stands unchanged. Second, ReachState's own docstring records
+that this stratum's governing cell is EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED and that "a boolean holds
+two of these": the honest value is neither True nor False, so flipping it would replace one misstatement
+with another.
+
+Going to make the correction exposed a second defect of report 225's shape, one level down.
+binding_subcompartment() ranked accessibility by "not reached by either route" with depth as a tie-break
+-- a proxy. Patching the nerve stratum's reached_systemically IN THE PARTITION and letting the selector
+re-derive silently moves the binding sub-compartment to intravascular/intraparenchymal, and with it the
+deciding cell of the sixteen-cell access table, because _nerve_stratum_name reads
+binding_subcompartment().name. Every requirement reports 203, 218 and 224 computed -- the 0.8315%
+per-cycle governing figure, the 1.22 effector-days composite -- is about the nerve and would have been
+read against a different compartment with nerve-specific prose attached. This is report 133's defect
+returning through a different door: 133 fixed a ranking that scored a barrier-limited compartment 0.0
+on depth, and its replacement ranked on delivery booleans. Report 225's probe could not see it because
+its method -- "replace the binding sub-compartment with one whose reached_systemically is True" --
+replaces the compartment the selector has already chosen and so holds the selector fixed by
+construction; 225's headline survives either way, because under the old met expression the swapped-in
+compartment was itself reached_systemically=True.
+
+The repair: SubCompartment declares access_limit in ACCESS_LIMITS = ("barrier", "depth", "none"),
+worst first, with a MANDATORY access_limit_basis for every limit but "none", and binding_subcompartment
+ranks on access_rank with depth breaking ties inside one limit. The nerve is barrier (report 216's
+asymmetric canine blood-nerve barrier, report 223's refutation of CSF->distal endoneurium, PMID
+30129396's bundles in various organs reached by no intrathecal route); the parenchymal stratum is depth
+(the agent enters per PMID 36329600; the CSF-side limit is a 0.066-1.14 mm diffusion length against a
+centimetre-scale compartment). A limit is a property of anatomy and not of an arm, so no delivery
+correction can reorder the partition, and report 224 SUPPORTS the barrier limit rather than undermining
+it: the compartment is measurably perfused and still not cleared. Stability is demonstrated, not
+asserted, by the_binding_stratum_is_stable_under_the_correction(), with a test sweeping all four
+combinations of the two delivery booleans. Report 225's clearance evidence moved out of a source
+comment into a mandatory clearance_evidence field; and the intravascular/intraparenchymal stratum now
+carries reports 122 and 123 as the clearance evidence they always were (cleared_systemically=False,
+TRANSFERRED mouse->dog, direction stated), so a future reordering meets a False on evidence rather
+than a None on absence. which_strata_carry_clearance_evidence() now reads each stratum's own record
+instead of restating it, which is why its "the only one" wording could go stale. NO ROUTE MOVES: L6
+stays PARTIAL on the same unmet conjunct, the programme stays NOT DURABLE, and L6's two unowned
+quantities are still exactly the two reports 223 and 224 named.

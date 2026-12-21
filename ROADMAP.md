@@ -94,6 +94,23 @@ its criteria are met — not because code was written. Status is mirrored in
   and the universe complete against a named external taxonomy, or the OPEN routes
   reported faithfully. A probability is never the verdict.
 
+## Named and not built (carried forward; report 226)
+
+- [ ] **A gate-semantics audit** comparing every `ClosureConjunct`'s `met` expression against its
+      own statement. Named at report 225, which checked exactly one conjunct and found it wrong.
+      Until it exists, every other conjunct's `met` expression in the package is unverified.
+- [ ] **A derived-identity perturbation audit.** Report 226 found that the binding
+      sub-compartment's identity moved when a delivery boolean it should not have depended on was
+      corrected, taking the access table's deciding cell with it. The invariance is now tested for
+      that one identity; every other derived selector (governing arm, binding corner, deciding
+      cell) is unverified in this respect.
+- [ ] **An `arm` dimension** on `ClosureConjunct` and on `SubCompartment`'s reaching/clearing
+      booleans. Named at reports 218, 221, 222, 224, 225 and 226; report 225 showed its absence
+      costing a correctness guarantee and 226 showed the same absence one level down.
+- [ ] **A fifth `ReachState`** for "refuted for two of three transport terms, the third unowned"
+      (report 223's gap). The access table's peripheral-nerve-from-CSF cell stays `UNTESTED` until
+      it exists.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

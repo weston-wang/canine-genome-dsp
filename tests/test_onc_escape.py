@@ -15985,6 +15985,7 @@ def test_124_every_subcompartment_carries_canine_evidence() -> None:
             reached_intraventricularly=True,
             reached_systemically=True,
             characteristic_depth_mm=None,
+            access_limit="none",
         )
     with pytest.raises(ValueError):
         SubCompartment(
@@ -15993,6 +15994,7 @@ def test_124_every_subcompartment_carries_canine_evidence() -> None:
             reached_intraventricularly=True,
             reached_systemically=True,
             characteristic_depth_mm=None,
+            access_limit="none",
         )
     p = l6_is_not_one_compartment()
     assert p["each_carries_canine_evidence"] is True
@@ -30858,6 +30860,9 @@ def test_report_225_clearing_entails_reaching_and_never_the_reverse() -> None:
             "reached_intraventricularly": False,
             "reached_systemically": False,
             "characteristic_depth_mm": None,
+            # report 226: a clearance value now has to cite its evidence
+            "access_limit": "none",
+            "clearance_evidence": "a probe",
             clear_field: True,
         }
         with pytest.raises(ValueError):
@@ -30868,23 +30873,42 @@ def test_report_225_clearing_entails_reaching_and_never_the_reverse() -> None:
     # Reached without cleared is fine and is the ordinary case.
     reached_only = SubCompartment(
         name="probe", canine_evidence="a probe", reached_intraventricularly=True,
-        reached_systemically=True, characteristic_depth_mm=None,
+        reached_systemically=True, characteristic_depth_mm=None, access_limit="none",
     )
     assert reached_only.is_served is False
     assert reached_only.cleared_systemically is None
     assert "never sufficient" in escape.CLEARING_ENTAILS_REACHING_AND_NEVER_THE_REVERSE
 
 
-def test_report_225_clearance_evidence_is_claimed_for_one_stratum_only() -> None:
-    """None is an admission, not a weaker False, and three strata carry it."""
+def test_report_225_226_clearance_evidence_is_claimed_for_two_strata() -> None:
+    """None is an admission, not a weaker False, and two strata carry it.
+
+    Report 225 held one. Report 226 added the parenchymal stratum, whose clearance evidence
+    (reports 122 and 123) the package already cited as the reason it stopped being binding
+    while recording None for its clearance. The pin is 2 and the note is read from the
+    stratum's own record rather than restated in prose.
+    """
     rows = escape.which_strata_carry_clearance_evidence()
     assert len(rows) == 4
     held = [r for r in rows if r["clearance_evidence_held"]]
-    assert len(held) == 1
-    assert held[0]["name"] == "peripheral nerve (neurolymphomatosis)"
-    assert held[0]["cleared_systemically"] is False
-    assert held[0]["cleared_intraventricularly"] is False
-    assert held[0]["is_served"] is False
+    assert len(held) == 2
+    by_name = {r["name"]: r for r in held}
+    assert set(by_name) == {
+        "peripheral nerve (neurolymphomatosis)",
+        "intravascular / intraparenchymal",
+    }
+    nerve = by_name["peripheral nerve (neurolymphomatosis)"]
+    assert nerve["cleared_systemically"] is False
+    assert nerve["cleared_intraventricularly"] is False
+    assert nerve["is_served"] is False
+    # the parenchymal one is reached systemically and still not cleared -- which is the whole
+    # distinction report 225 drew, now recorded for a second stratum
+    paren = by_name["intravascular / intraparenchymal"]
+    assert paren["reached_systemically"] is True
+    assert paren["cleared_systemically"] is False
+    assert paren["is_served"] is False
+    assert "TRANSFERRED" in paren["note"]
+    assert "report" in nerve["note"]
     for row in rows:
         if not row["clearance_evidence_held"]:
             assert row["cleared_systemically"] is None
@@ -30921,3 +30945,179 @@ def test_report_225_the_route_does_not_move_and_the_acts_left_undone_are_named()
     assert claim.tags == ("l6", "self-correction", "safety-fix", "data-model")
     assert len(claim.provenance.stipulated_inputs) == 2
     assert "no new measurement" in claim.provenance.note
+
+
+def test_report_226_the_deferred_correction_is_refused_on_report_224s_own_words() -> None:
+    """Report 225 deferred a correction. Report 226 went to make it and refused it.
+
+    The refusal is not a postponement: report 224's own module states that its measurement says
+    nothing about distal endoneurium, which report 120's rule makes the governing part of this
+    stratum.
+    """
+    from canine_onc.escape.l6_perfusion_owned_arrival import (
+        the_measured_root_is_outside_the_barrier,
+    )
+
+    owned = the_measured_root_is_outside_the_barrier()
+    assert "distal endoneurium" in owned["what_it_does_not_say"]
+    assert "blood-nerve barrier" in owned["what_it_does_not_say"]
+
+    act = escape.the_correction_report_225_deferred()
+    assert act["verdict_on_the_act"] == "REFUSED"
+    assert "distal endoneurium" in act["what_it_does_not_own"]
+    assert act["report_225s_repair_stands"] is True
+    # the premise is withdrawn, the repair is not
+    assert "withdrawn" in escape.REPORT_225_OVERSTATED_REPORT_224
+    assert "repair stands unchanged" in escape.REPORT_225_OVERSTATED_REPORT_224
+    assert "report 129" in escape.REPORT_225_OVERSTATED_REPORT_224
+
+    # report 225's repair is still in force and still reads clearance
+    assert escape.decide_served_is_not_reached()["hazard_closed"] is True
+
+
+def test_report_226_no_boolean_holds_the_state_the_reach_table_assigns() -> None:
+    """The second reason: the honest value is neither True nor False."""
+    from canine_onc.escape.l6_access_is_mode_resolved import ReachState, the_deciding_cell
+
+    cell = the_deciding_cell()
+    assert cell["state"] == ReachState.EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED.name
+    # the enum's own docstring says a boolean cannot hold this
+    assert "A boolean holds two of these" in (ReachState.__doc__ or "")
+    assert "The table needs five" in (ReachState.__doc__ or "")
+    assert "EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED" in escape.THE_BOOLEAN_HAS_NO_CORRECT_VALUE
+    assert "Neither\nTrue nor False" in escape.THE_BOOLEAN_HAS_NO_CORRECT_VALUE or (
+        "Neither True nor False" in escape.THE_BOOLEAN_HAS_NO_CORRECT_VALUE
+    )
+    limits = escape.what_the_refused_correction_does_not_establish()
+    assert any("neither True nor False" in lim or "no boolean value is correct" in lim
+               for lim in limits)
+
+
+def test_report_226_the_binding_stratum_cannot_move_on_a_delivery_correction() -> None:
+    """The regression lock. Patch either delivery boolean, or both, and the identity holds.
+
+    Before report 226 the first of these patches moved the binding stratum to the parenchymal
+    one, and with it the deciding cell of the access table.
+    """
+    import dataclasses
+
+    from canine_onc.escape.l6_access_is_mode_resolved import _nerve_stratum_name
+    from canine_onc.escape.l6_site_resolution import (
+        L6_SUBCOMPARTMENTS,
+        binding_subcompartment,
+    )
+
+    expected = binding_subcompartment().name
+    assert "nerve" in expected
+    for ivt in (False, True):
+        for sysm in (False, True):
+            pool = tuple(
+                dataclasses.replace(
+                    sc, reached_intraventricularly=ivt, reached_systemically=sysm
+                )
+                if sc.access_limit == "barrier"
+                else sc
+                for sc in L6_SUBCOMPARTMENTS
+            )
+            assert binding_subcompartment(pool=pool).name == expected, (ivt, sysm)
+
+    # the access table's stratum axis delegates to the selector, so stability composes
+    assert _nerve_stratum_name() == expected
+
+    stability = escape.the_binding_stratum_is_stable_under_the_correction()
+    assert stability["stable"] is True
+    assert stability["binding_before"] == stability["binding_after"] == expected
+    assert stability["what_it_would_have_become"] == "intravascular / intraparenchymal"
+
+    # and the verdict is where it was
+    summary = escape.program_closure_summary()
+    assert summary["verdict"] == "NOT DURABLE"
+    assert summary["partial"] == ("L6",)
+
+
+def test_report_226_the_ordering_reads_the_declared_axis_not_the_booleans() -> None:
+    """Structural: the selector's own source must not consult a delivery boolean."""
+    import inspect
+
+    from canine_onc.escape.l6_site_resolution import ACCESS_LIMITS, binding_subcompartment
+
+    src = inspect.getsource(binding_subcompartment)
+    body = src.split('"""')[-1]  # the code after the docstring
+    assert "reached_intraventricularly" not in body
+    assert "reached_systemically" not in body
+    assert "access_rank" in body
+
+    axis = escape.the_declared_axis()
+    assert axis["access_limits_worst_first"] == ACCESS_LIMITS == ("barrier", "depth", "none")
+    assert axis["every_limited_stratum_states_its_basis"] is True
+    ranks = {row["stratum"]: row["access_rank"] for row in axis["table"]}
+    assert len(ranks) == 4
+    assert ranks["peripheral nerve (neurolymphomatosis)"] == 0
+    assert ranks["intravascular / intraparenchymal"] == 1
+    assert ranks["CSF-suspended"] == ranks["leptomeningeal adherent"] == 2
+    assert axis["binding_stratum"] == "peripheral nerve (neurolymphomatosis)"
+
+
+def test_report_226_a_new_subcompartment_must_declare_and_justify_its_limit() -> None:
+    """The guards. An undeclared limit, an unjustified one, and a bare clearance value."""
+    from canine_onc.escape.l6_site_resolution import SubCompartment
+
+    base = {
+        "name": "probe",
+        "canine_evidence": "a probe",
+        "reached_intraventricularly": True,
+        "reached_systemically": True,
+        "characteristic_depth_mm": None,
+    }
+    # an access_limit outside the declared vocabulary
+    with pytest.raises(ValueError):
+        SubCompartment(**base, access_limit="whatever")
+    # a real limit with no stated basis
+    with pytest.raises(ValueError):
+        SubCompartment(**base, access_limit="barrier")
+    ok = SubCompartment(**base, access_limit="barrier", access_limit_basis="because")
+    assert ok.access_rank == 0
+    # a clearance value with no evidence behind it
+    with pytest.raises(ValueError):
+        SubCompartment(**base, access_limit="none", cleared_systemically=False)
+    cited = SubCompartment(
+        **base, access_limit="none", cleared_systemically=False, clearance_evidence="a probe"
+    )
+    assert cited.is_served is False
+
+    moved = escape.the_clearance_evidence_is_no_longer_a_comment()
+    assert moved["n_carrying_a_clearance_value"] == 2
+    assert moved["every_one_cites_its_evidence"] is True
+    assert moved["strata_still_recording_no_clearance_evidence"] == (
+        "CSF-suspended",
+        "leptomeningeal adherent",
+    )
+
+
+def test_report_226_the_decision_refuses_a_correction_and_moves_no_route() -> None:
+    """What the report did, and what it did not: no route closes."""
+    d = escape.decide_stratum_identity()
+    assert d["correction_verdict"] == "REFUSED"
+    assert d["defect_closed"] is True
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["conjunction_holds"] is False
+    assert d["binding_stratum"] == d["binding_stratum_under_the_correction"]
+
+    probe = escape.what_report_225s_probe_could_not_see()
+    assert probe["report_225s_headline_survives_either_way"] is True
+    assert "holds the selector fixed" in probe["why_that_design_hid_it"]
+
+    claim = escape.stratum_identity_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.load_bearing is True
+    assert "withdrawn-premise" in claim.tags
+    assert len(claim.provenance.stipulated_inputs) == 2
+
+    limits = escape.what_the_refused_correction_does_not_establish()
+    assert len(limits) == 7
+    assert any("does not close L6" in lim for lim in limits)
+    assert any("sixth time" in lim or "arm dimension" in lim for lim in limits)
+    assert "218, 221, 222, 224, 225" in escape.THE_SIXTH_NAMING_OF_THE_MISSING_ARM_DIMENSION

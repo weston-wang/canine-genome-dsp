@@ -6737,3 +6737,30 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   by neither route, and the correction is left to its own report rather than smuggled in beside a
   safety fix.
 
+- Report 226 refuses rather than performs report 225's deferred correction, and the refusal is itself
+  a limit on what the package knows: reached_systemically for the peripheral-nerve stratum is NOT
+  established true and is NOT established false. Report 224's measurement is of the spinal nerve ROOT
+  and its own module disclaims the distal endoneurium, which report 120's rule makes governing; and
+  ReachState records that the stratum's governing cell is EXISTENCE_ESTABLISHED_MAGNITUDE_UNOWNED, a
+  state no boolean holds. The column therefore stays False as a legacy value for this stratum, with
+  the ReachState table carrying the correctly typed cell, and report 225's sentence asserting that
+  report 224 falsified the boolean is withdrawn as an overstatement of report 224 (its repair, which
+  did not rest on that premise, stands).
+- The defect report 226 found and fixed bounds what the package's other derived identities can be
+  trusted to do. binding_subcompartment() ranked accessibility from two delivery booleans, so
+  correcting one of them moved the binding sub-compartment -- and with it the deciding cell of the
+  access table, since _nerve_stratum_name reads binding_subcompartment().name -- retargeting every
+  requirement reports 203, 218 and 224 computed about the nerve, with nothing flagging it. The
+  ordering now reads a declared access_limit and the invariance is tested over all four combinations
+  of the two booleans, but this verifies exactly ONE derived identity against perturbation of its
+  inputs. Every other derived selector in the package -- which arm is governing, which corner binds,
+  which cell decides -- is unverified in this respect, and no audit performs this check generally.
+- The three-value access_limit vocabulary ("barrier", "depth", "none") was sufficient to order four
+  sub-compartments and is not claimed complete: a fifth compartment could need a fourth kind, and
+  ACCESS_LIMITS must then be extended rather than stretched to fit. The parenchymal stratum's new
+  cleared_systemically=False is TRANSFERRED from murine orthotopic models (reports 122, 123) because
+  no canine intraparenchymal clearance experiment exists; transferring a failure is the conservative
+  direction, but it is a transfer and is graded as one. One boolean per route still cannot express an
+  arm-dependent answer -- the sixth naming of the missing arm dimension -- and the gate-semantics
+  audit report 225 named is still not built, so every conjunct's met expression but one remains
+  unverified against the question its statement asks.

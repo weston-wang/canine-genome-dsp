@@ -217,10 +217,12 @@ def which_strata_carry_clearance_evidence() -> tuple[dict[str, object], ...]:
                 "cleared_systemically": stratum.cleared_systemically,
                 "is_served": stratum.is_served,
                 "clearance_evidence_held": known,
+                # Report 226 made this read the stratum's own clearance_evidence field instead of
+                # restating it in prose. The prose said "the only one", which stopped being true
+                # the moment report 226 recorded reports 122 and 123 against the parenchymal
+                # stratum -- a value duplicated in prose is a value that goes stale.
                 "note": (
-                    "the binding stratum, and the only one for which the package holds clearance "
-                    "evidence: two canine cases against systemic clearance and report 223's "
-                    "refutation against the intraventricular route"
+                    stratum.clearance_evidence
                     if known
                     else "None means the package holds NO clearance evidence for this stratum. "
                     "That is an admission and not a weaker False; this report manufactures none"
