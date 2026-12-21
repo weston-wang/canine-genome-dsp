@@ -7848,3 +7848,31 @@ standard, never to lower L6 to theirs, which would be promoting an open route. R
 justify L6's gate either: the gate may be right and the siblings under-audited, or L6's third
 conjunct may itself be miscalibrated, and this audit cannot distinguish those. L6 stays PARTIAL,
 the programme stays NOT DURABLE.
+
+## Report 232 — two arm registries
+
+**Report 231 is partly retracted here.** It claimed the nine-closed split reports audit resolution
+as much as evidence, and said it had not justified L6's gate. ORTHOGONALITY_TABLE asks whether the
+phagocytic arm USES the machinery each escape acts on -- True means VULNERABLE -- and report 231's
+author read it backwards. Exactly one row is True and it is L6: the arm carries cns_access = 0.002,
+priced at the caninised anti-CD20 mAb's measured barrier penetration, and L6_IS_NOT_CLOSED states
+it "cannot answer a route about a compartment it does not enter", concluding "The route remains
+PARTIAL". The gate sits on L6 because L6 is the one route the rescuing arm cannot reach -- the
+taxonomy working, not audit asymmetry. Report 231's structural counts stand; its inference is
+withdrawn. Second self-correction in three reports.
+
+What survives is a real bookkeeping defect. **The arm that closes L5, L7 and L10 is absent from
+program_simulation.ARM_TABLE**, living instead in cd47_phagocytic_arm at a net clearance floor of
+0.3289/day -- 1.22x the best tabled arm and ABOVE the whole BACKBONE_KILL_SWEEP ceiling of 0.270.
+The two registries are disjoint; no arm is in both; no single place lists the programme's arms.
+Every ARM_TABLE-derived computation silently omits it, the backbone sweep cannot represent it even
+at its best endpoint, and **report 230's own sweep therefore described a seven-arm backbone** --
+this author's error, two reports ago.
+
+The gap hides the parameter that explains both halves of the verdict: cns_access = 0.002 is why the
+arm closes nine axes outside a sanctuary and fails the tenth inside one. With the arm absent,
+state_kill_per_day can express neither the full rate nor the 500-fold discount. Adding it would
+reprice every route and every disease and is named rather than done.
+
+NO ROUTE MOVES AND NONE OPENS. An arm missing from a simulation table is bookkeeping; the three
+closures rest on the arm's own bracket. L6 stays PARTIAL, the programme stays NOT DURABLE.

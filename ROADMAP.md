@@ -174,6 +174,16 @@ its criteria are met — not because code was written. Status is mirrored in
 - [ ] **Decide whether L6's third conjunct is itself miscalibrated.** Report 231 explicitly does
       not justify L6's gate, only observes that its siblings lack one.
 
+- [ ] **Unify the two arm registries.** Report 232 found the arm closing L5, L7 and L10 is
+      absent from `ARM_TABLE` at a rate above the whole backbone sweep. Adding it reprices
+      `state_kill_per_day` for every route and every disease, so it needs its own cycle.
+- [ ] **Re-run report 230's backbone sweep against a regimen that includes the phagocytic arm**,
+      and apply its `cns_access = 0.002` in the `in_cns` state.
+- [ ] **Trace L4 and L8**, which mention the phagocytic arm without closing on it, for exposure
+      to the registry gap.
+- [ ] **Check the other 21 disease universes for the same registry split**; they consume the same
+      `ARM_TABLE`.
+
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.

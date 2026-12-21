@@ -6941,3 +6941,35 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   error these reports keep finding in cited numbers. The finding is returned as a plain record.
 - The other 21 disease universes share this decision structure and have never been audited for
   gate parity at all.
+- **Report 231's central inference is WITHDRAWN at report 232.** Report 231 claimed the
+  nine-closed / one-partial split "reports audit resolution at least as much as evidence", and
+  said it had not justified L6's gate. Something does justify it, and report 231's author had
+  read the table backwards. ORTHOGONALITY_TABLE asks whether the phagocytic arm USES the
+  machinery each escape acts on, so True means the arm is VULNERABLE there. Exactly one row is
+  True and it is L6: the arm carries cns_access = 0.002 and orthogonal_arm_closure states in a
+  dedicated constant, L6_IS_NOT_CLOSED, that it "cannot answer a route about a compartment it does
+  not enter". The gate sits on L6 because L6 is the one route the rescuing arm cannot reach. This
+  is the second self-correction in three reports, after 229 corrected 227. Report 231's structural
+  counts stand; its inference does not.
+- **The arm that closes L5, L7 and L10 is absent from program_simulation.ARM_TABLE.** It lives in
+  cd47_phagocytic_arm, reached via orthogonal_arm_closure._arm_rate_floor(), at a net clearance
+  floor of 0.3289/day -- 1.22x the best tabled arm (verdinexor, 0.270) and ABOVE the entire
+  BACKBONE_KILL_SWEEP ceiling of 0.270. The two registries are disjoint: no arm appears in both,
+  and there is no single place listing the arms this programme relies on.
+- Consequences: every ARM_TABLE-derived computation (state_kill_per_day, regimen pricing, margin)
+  silently omits the arm carrying three closures; the backbone sweep cannot represent it even at
+  its most favourable endpoint, since the arm's floor exceeds the sweep's ceiling; and **report
+  230's own backbone sweep was run on a regimen that excludes it**, so its 90.16% describes a
+  SEVEN-ARM backbone rather than the regimen that closes L5, L7 and L10. That error is this
+  author's, two reports ago, and the figure is narrower than report 230 implied rather than wrong
+  about what it measured.
+- The registry gap hides the one parameter that explains both halves of the verdict. cns_access =
+  0.002 is why the arm closes nine axes outside a sanctuary and why it fails the tenth inside one.
+  If the arm were in ARM_TABLE, state_kill_per_day would have to apply that discount in the in_cns
+  state; because it is absent, the simulator can express neither the full rate nor the discount.
+  Adding it is a programme-wide repricing -- it would change state_kill_per_day for every route and
+  every disease -- and is named rather than performed.
+- None of this opens a route. An arm missing from a simulation table is a bookkeeping defect, and
+  the three closures rest on the arm's own bracket rather than on ARM_TABLE. L4 and L8 mention the
+  arm without closing on it and were not traced. The other 21 diseases consume the same ARM_TABLE
+  and were not checked for the same split.

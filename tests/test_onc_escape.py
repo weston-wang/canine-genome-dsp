@@ -31923,3 +31923,119 @@ def test_report_231_no_conjunct_is_declared_and_nothing_moves() -> None:
     assert any("WOULD fail a conjunct" in x for x in limits)
     assert any("does not justify L6's gate either" in x for x in limits)
     assert any("other 21 diseases" in x for x in limits)
+
+
+def test_report_232_the_load_bearing_arm_is_not_in_the_arm_table() -> None:
+    """The closure layer and the simulation layer use disjoint arm registries."""
+    from canine_onc.escape.program_simulation import ARM_TABLE
+
+    a = escape.arm_registry_parity_audit()
+    assert a["n_arms_in_arm_table"] == 7
+    assert a["cd47_in_arm_table"] is False
+    assert a["the_registries_are_disjoint"] is True
+    assert a["arms_in_both_registries"] == ()
+    assert a["routes_it_closes"] == ("L5", "L7", "L10")
+    assert a["n_routes_it_closes"] == 3
+    # the untabled arm outruns every tabled one
+    assert a["its_rate_floor"] > a["best_tabled_rate"]
+    assert a["fold_above_the_best_tabled_arm"] > 1.2
+    assert a["best_tabled_rate"] == max(x.kill_per_day for x in ARM_TABLE)
+    assert a["its_rate_ceiling"] > a["its_rate_floor"]
+    # and really is absent by name
+    assert not any("CD47" in x.name or "SIRP" in x.name.upper() for x in ARM_TABLE)
+
+
+def test_report_232_an_arm_in_neither_registry_is_refused() -> None:
+    """The dataclass enforces the coherence the audit exists to check."""
+    from canine_onc.escape.arm_registry_parity import ArmRegistryEntry
+
+    with pytest.raises(ValueError, match="neither registry"):
+        ArmRegistryEntry(
+            name="ghost", rate_per_day=0.1, in_arm_table=False, in_closure_layer=False
+        )
+    with pytest.raises(ValueError, match="without being in the closure layer"):
+        ArmRegistryEntry(
+            name="tabled only",
+            rate_per_day=0.1,
+            in_arm_table=True,
+            in_closure_layer=False,
+            routes_it_closes=("L5",),
+        )
+    with pytest.raises(ValueError, match="a rate must be positive"):
+        ArmRegistryEntry(name="x", rate_per_day=0.0, in_arm_table=True, in_closure_layer=False)
+    assert (
+        ArmRegistryEntry(
+            name="both", rate_per_day=0.1, in_arm_table=True, in_closure_layer=True
+        ).in_both_registries
+        is True
+    )
+
+
+def test_report_232_the_arm_floor_exceeds_the_backbone_sweep_ceiling() -> None:
+    """The two layers share neither a registry nor a range."""
+    s = escape.the_untabled_arm_exceeds_the_backbone_sweep()
+    assert s["backbone_kill_sweep"] == (0.090, 0.270)
+    assert s["arm_floor_exceeds_sweep_ceiling"] is True
+    assert s["by_what_factor"] > 1.2
+    assert s["arm_rate_floor"] > 0.270
+    assert "SEVEN-ARM backbone" in s["report_230_correction"]
+    assert s["whose_error_this_was"] == "this author's, two reports ago"
+
+
+def test_report_232_report_231_is_partially_retracted() -> None:
+    """The boolean was read backwards, and the retraction is explicit."""
+    from canine_onc.escape.orthogonal_arm_closure import ORTHOGONALITY_TABLE
+
+    # the table's only True row is L6, and True means the arm is VULNERABLE there
+    true_rows = tuple(k for k, (_why, uses) in ORTHOGONALITY_TABLE.items() if uses)
+    assert true_rows == ("L6",)
+    assert len(ORTHOGONALITY_TABLE) == 10
+
+    w = escape.what_report_231_got_wrong()
+    assert w["the_boolean_was_read_backwards"]
+    assert "VULNERABLE" in w["the_boolean_was_read_backwards"]
+    assert "audit resolution" in w["what_231_claimed"]
+    assert "withdrawn" in w["what_is_withdrawn"].lower() or "not" in w["what_is_withdrawn"]
+    assert "structural counts" in w["what_stands_from_231"]
+    assert w["second_self_correction_in_three_reports"] is True
+    assert "promoting an open route" in w["what_remains_true_of_the_remedy_direction"]
+    assert "WITHDRAWN" in escape.THE_GATE_ON_L6_IS_JUSTIFIED_AFTER_ALL
+    # report 231's structural counts really do still hold
+    g = escape.gate_parity_audit()
+    assert g["n_inviting_a_gate"] == 8
+    assert g["n_gated"] == 1
+
+
+def test_report_232_the_gap_hides_the_parameter_and_nothing_moves() -> None:
+    """cns_access = 0.002 explains the nine and the one at once."""
+    from canine_onc.escape.orthogonal_arm_closure import L6_IS_NOT_CLOSED
+
+    h = escape.the_registry_gap_hides_the_parameter_that_explains_both()
+    assert "cns_access = 0.002" in h["the_parameter"]
+    assert "anti-CD20" in h["its_basis"]
+    assert "500-fold" in h["what_it_explains_about_the_one"]
+    assert h["so_the_gap_hides_the_explanation"] is True
+    assert "programme-wide repricing" in h["the_fix_is_not_performed_here"]
+    assert "a compartment it does not enter" in L6_IS_NOT_CLOSED
+    assert "cns_access = 0.002" in L6_IS_NOT_CLOSED
+    assert "remains PARTIAL" in L6_IS_NOT_CLOSED
+
+    d = escape.decide_arm_registry_parity()
+    assert d["report_231_partially_retracted"] is True
+    assert d["l6_gate_is_justified_by_the_orthogonality_table"] is True
+    assert d["arm_added_to_arm_table"] is False
+    assert d["report_230_narrowed"] is True
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["conjunction_holds"] is False
+    assert "READ THE ORTHOGONALITY BOOLEAN BACKWARDS" in d["status"]
+
+    limits = escape.what_the_registry_gap_does_not_establish()
+    assert len(limits) == 8
+    assert any("opens none either" in x for x in limits)
+    assert any("bookkeeping defect" in x for x in limits)
+    assert any("other 21 diseases" in x for x in limits)
+    assert any("how both of the errors it corrects arose" in x for x in limits)
