@@ -249,11 +249,23 @@ its criteria are met — not because code was written. Status is mirrored in
       no cellular effector can serve the stratum at any expressible extraction. **The readout must be
       an areal fraction, not a degeneration count** — nerve enlargement makes a count understate the
       tumour fraction, in the direction that flatters the route.
-- [ ] **Build report 227's scalar check — now with a measured blast radius.** Report 238's
-      `the_typed_constant_census()` shows the gap covers **42.2%** of resolvable typed constants
-      (113 of 268; 85 tuples, 8 dicts, 20 prose). Five reports deferred it as one latent instance.
-      The check must refuse to assign a numeric kind to a constant that holds no number, and the
-      20 prose constants are the acceptance test.
+- [x] **Build report 227's scalar check.** DONE in report 239
+      (`canine_onc.escape.typed_constant_shape_audit`). AST-based, resolved to a fixed point, nothing
+      left undecidable; 124 of 300 typed constant names hold no scalar and **zero** bare references
+      to one reach an arithmetic operand or an ordering comparison. A negative result that retires
+      the risk five reports deferred.
+- [ ] **Withhold the numeric kind from the 20 prose constants.** Report 239 built the detector and
+      deliberately did not change the thing it detects in the same report: `classify_name` still
+      types twenty English sentences as `POPULATION_FRACTION`, `RATE_PER_DAY` and the rest. Doing so
+      will move `kind_agreement_audit`'s pinned census from 300 to 280 and must be repinned honestly.
+- [ ] **Give `REQUIRED_HALF_LIFE_MINUTES` one owner.** Report 239 found 19 constant names with more
+      than one module-level definition, 17 definitions silently collapsed by `constant_kinds()`'s
+      bare-name keying, and this one name defined as arithmetic in `l6_measured_population` and as an
+      opaque call in `l6_pivot_bracket`, differing in value at the fifteenth figure. Nothing is
+      sensitive to the difference; the defect is that the constant has no owner.
+- [ ] **Make the shape check interprocedural, or declare the limit permanent.** A non-scalar constant
+      passed into a function and compared there is invisible to report 239's detector, exactly as it
+      is to report 172's kind detector.
 - [ ] **Extend `KIND_PATTERNS` with a dimensionless-geometry kind** (reports 224, 229, 237, 238).
       `HEXAGONAL_INTERSTICE_FACTOR` and `HEXAGONAL_MONOLAYER_PACKING_FRACTION` are both geometry, not
       population fractions.

@@ -8252,3 +8252,60 @@ detector at baseline: `duplicate_ownership` 15, `prose_only_values` 11, `unowned
 **L6 STAYS PARTIAL ON THE SAME UNMET CONJUNCT, `binding_stratum_served`, WHICH REPORT 225 WIRED TO
 THE CLEARANCE BOOLEANS. NAMING A MEASURABLE QUANTITY IS NOT MEASURING IT. THE PROGRAMME STAYS NOT
 DURABLE: 9 CLOSED, 1 PARTIAL, 0 OPEN.**
+
+## Report 239 — the check report 227 named, built, returning a zero
+
+Module: `canine_onc.escape.typed_constant_shape_audit` (17 exports, no typed constants of its own).
+Inventoried here per AGENTS.md. `classify_name`/`KIND_PATTERNS` are imported from
+`kind_agreement_audit` (report 172) and `_parsed_modules` from `defect_class_audit` — nothing copied.
+
+Reports 227, 228, 234, 235 and 236 each added one instance of the same gap — the kind inference
+assigns a numeric kind by substring without checking that the constant holds a number — and each
+called it latent. Report 237 added the first wrong-kind instance. Report 238 measured the blast
+radius (42.2% of resolvable typed constants hold no scalar) and said explicitly that the census was
+not the detector. **This report is the detector.**
+
+**Method.** AST, no import, resolved to a **fixed point**: aliases, subscripts, arithmetic over other
+constants, the transparent builtins, and the standard `math` module with its two pair-returning
+functions named explicitly. **Nothing is left undecidable** — the UNRESOLVED bucket is 0, which is
+what makes the other zero mean something. It reproduces the namespace census's prose set exactly (the
+same 20 names), a cross-check between two methods with different failure modes.
+
+**The fixed point is not a detail.** A first version without it reported **103** bare references as
+UNRESOLVED, almost all `GUARDED_BAR_PER_DAY = LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD)` — plainly
+a scalar, undecidable only to a resolver that will not look through a name. That version was
+discarded: an admission the resolver could have avoided is noise, not honesty, and this repository's
+`False`-versus-`None` distinction only has force when a `None` is a real absence of evidence.
+
+**Census.** 300 distinct typed constant names over **317 definitions** (17 collapsed by bare-name
+keying, which is what `constant_kinds()` does): 176 scalar, 95 sequence, 9 mapping, **20 prose**, 0
+undecidable. **124 of 300 (41.3%) hold no scalar.**
+
+**Result: a zero.** Exactly two bare references reach a position read as numeric, both benign — `+`
+with a sequence operand is concatenation (`l6_nonfocal_field`), and `==` between containers is an
+identity test (`l6_one_sided_bound_estimator`). **`defects` = 0.** The cause is a property of the
+code, not of the inference: the package subscripts its tuples, and `_kind_with_constants` already
+types `CONSTANT[0]` correctly. Nothing but a standing check keeps that true, which is why the check
+is wired into the suite. What the zero does **not** retire: 20 English sentences are still typed with
+numeric kinds. Withholding the kind would move `kind_agreement_audit`'s pinned census and was
+deliberately not done in the same report that built the check.
+
+**The one real defect found.** 19 uppercase constant names are defined in more than one module; most
+are deliberate re-declarations `duplicate_ownership` already counts. Two disagree in **shape**:
+`PRESENTING_BURDEN_CELLS`, and `REQUIRED_HALF_LIFE_MINUTES` — `math.log(2.0) * 60.0 / 2.0` in
+`l6_measured_population` (**20.79441541679836**) against `required_half_life_minutes()` in
+`l6_pivot_bracket` (**20.794415416798355**), a relative difference of 1.7e-16. **No arithmetic in
+this package is sensitive to it**; it is reported because a scan keyed by bare name silently picks
+one, and a constant with two definitions is a constant with no owner. Sharper: the fixed point
+resolves that name only because one definition is decidable arithmetic — the shape is right, and the
+mechanism that made it right is the defect.
+
+**Detector state: every pin at baseline, none repinned.** `duplicate_ownership` 15,
+`prose_only_values` 11, `unowned_rate_literals` 1, `no_drift_detected` True,
+`numeric_bounds_declared` 24 / `unenforced` 0, `kind_agreement_scan` 6,
+`constants_with_an_inferable_kind` 300, `the_converse_propagated` 16. `escape.__all__` 3632, 0
+duplicates, 0 unresolved.
+
+**THIS REPORT CLOSES NOTHING AND TOUCHES NO ROUTE. NO AUDIT OF NAMING CONVENTIONS TOUCHES A
+CLEARANCE BOOLEAN. L6 STAYS PARTIAL ON `binding_stratum_served`; THE PROGRAMME STAYS NOT DURABLE:
+9 CLOSED, 1 PARTIAL, 0 OPEN.**

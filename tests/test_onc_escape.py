@@ -33348,3 +33348,230 @@ def test_238_the_limits_name_both_transfers():
     assert "fracture model's control arm" in blob
     assert "AGAINST the route" in blob
     assert "does not close L6" in blob
+
+
+# ---------------------------------------------------------------------------
+# Report 239: the check report 227 named and five reports deferred, built --
+# and returning a zero where a defect was expected.
+# ---------------------------------------------------------------------------
+
+
+def test_239_the_shape_census_counts_definitions_and_names_separately():
+    from canine_onc.escape.typed_constant_shape_audit import shape_census
+
+    c = shape_census()
+    # 317 module-level typed definitions under 300 distinct names: constant_kinds() keys by bare
+    # name, so 17 definitions are collapsed and one of the two is silently chosen.
+    assert c["typed_definitions"] == 317
+    assert c["typed_constants"] == 300
+    assert c["definitions_collapsed_by_name"] == 17
+    assert c["buckets"] == {
+        "BOOLEAN": 0,
+        "MAPPING": 9,
+        "PROSE": 20,
+        "SCALAR": 176,
+        "SEQUENCE": 95,
+        "UNRESOLVED": 0,
+    }
+    assert c["non_scalar"] == 124
+    assert 0.41 < c["non_scalar_share_of_typed"] < 0.42
+
+
+def test_239_nothing_is_left_undecidable():
+    from canine_onc.escape.typed_constant_shape_audit import constant_shapes, shape_census
+
+    # A zero in the UNRESOLVED bucket is what makes the zero in the DEFECT bucket mean something:
+    # the resolver did not reach it by giving up.
+    assert shape_census()["buckets"]["UNRESOLVED"] == 0
+    assert [n for n, s in constant_shapes().items() if s == "UNRESOLVED"] == []
+
+
+def test_239_two_methods_agree_on_the_prose_set():
+    from canine_onc.escape.typed_constant_shape_audit import (
+        the_census_and_the_ast_agree_on_the_prose_set,
+    )
+
+    a = the_census_and_the_ast_agree_on_the_prose_set()
+    # report 238 imported the package; this module parses it. Different failure modes, same set.
+    assert a["ast_prose_count"] == 20
+    assert a["namespace_prose_count_report_238"] == 20
+    assert a["the_two_methods_agree"] is True
+
+
+def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
+    from canine_onc.escape.typed_constant_shape_audit import the_check_report_227_deferred
+
+    k = the_check_report_227_deferred()
+    assert k["the_check_exists"] is True
+    assert k["typed_constants_examined"] == 300
+    assert k["non_scalar"] == 124
+    assert k["bare_references_flagged"] == 2
+    assert k["defects"] == 0
+    assert k["unresolved"] == 0
+    assert k["benign"] == 2
+    assert k["the_exposure_is_zero"] is True
+    assert "subscripts its tuples" in k["why_the_exposure_is_zero"]
+    # the check does not claim the typing itself is fixed
+    assert "still typed with numeric kinds" in k["what_it_does_not_retire"]
+
+
+def test_239_both_surviving_references_are_benign_for_stated_reasons():
+    from canine_onc.escape.typed_constant_shape_audit import numeric_operand_findings
+
+    findings = numeric_operand_findings()
+    assert len(findings) == 2
+    assert {f.verdict for f in findings} == {"BENIGN"}
+    by_constant = {f.constant: f for f in findings}
+    # + with a sequence operand is concatenation
+    concat = by_constant["_DECLARED_SHARE_RANGE"]
+    assert concat.context == "BinOp"
+    assert concat.shape == "SEQUENCE"
+    assert "concatenation" in concat.why
+    # == between two containers is an identity test
+    identity = by_constant["MEASURED_CSF_HALF_LIFE_MINUTES"]
+    assert identity.context == "Compare"
+    assert "identity test" in identity.why
+
+
+def test_239_a_finding_must_carry_a_shape_and_a_reason():
+    import pytest as _pytest
+
+    from canine_onc.escape.typed_constant_shape_audit import ShapeFinding
+
+    kwargs = {
+        "module": "m.py",
+        "line": 1,
+        "constant": "X",
+        "shape": "SEQUENCE",
+        "context": "BinOp",
+        "verdict": "BENIGN",
+    }
+    with _pytest.raises(ValueError):
+        ShapeFinding(**{**kwargs, "shape": "SCALAR"}, why="a scalar is not a finding")
+    with _pytest.raises(ValueError):
+        ShapeFinding(**{**kwargs, "verdict": "PROBABLY FINE"}, why="not a verdict")
+    with _pytest.raises(ValueError):
+        ShapeFinding(**kwargs, why="   ")
+
+
+def test_239_the_math_resolution_names_its_two_exceptions():
+    import ast
+
+    from canine_onc.escape.typed_constant_shape_audit import (
+        MATH_FUNCTIONS_RETURNING_A_PAIR,
+        _shape_of_expression,
+    )
+
+    # every function in the standard math module returns a number except these two
+    assert MATH_FUNCTIONS_RETURNING_A_PAIR == frozenset({"frexp", "modf"})
+    assert _shape_of_expression(ast.parse("math.sqrt(3.0)", mode="eval").body) == "SCALAR"
+    assert _shape_of_expression(ast.parse("math.pi", mode="eval").body) == "SCALAR"
+    assert _shape_of_expression(ast.parse("math.modf(1.5)", mode="eval").body) == "SEQUENCE"
+    # a call this module cannot decide is UNRESOLVED, never SCALAR
+    assert _shape_of_expression(ast.parse("some_function()", mode="eval").body) == "UNRESOLVED"
+
+
+def test_239_the_resolution_reaches_a_fixed_point_through_other_constants():
+    from canine_onc.escape.typed_constant_shape_audit import constant_shapes
+
+    shapes = constant_shapes()
+    # GUARDED_BAR_PER_DAY is LYMPHOMA_BAR_PER_DAY * (1.0 + MARGIN_GUARD). Before the fixed point
+    # the detector reported 103 bare references as UNRESOLVED, almost all of them this constant.
+    assert shapes["GUARDED_BAR_PER_DAY"] == "SCALAR"
+    assert shapes["LYMPHOMA_BAR_PER_DAY"] == "SCALAR"
+    assert shapes["HEXAGONAL_MONOLAYER_PACKING_FRACTION"] == "SCALAR"
+    assert shapes["MEASURED_CSF_HALF_LIFE_MINUTES"] == "SEQUENCE"
+    assert shapes["INTACT_DEGENERATED_FIBRE_FRACTION"] == "MAPPING"
+    assert shapes["THE_READOUT_IS_AN_AREAL_FRACTION_NOT_A_DEGENERATION_COUNT"] == "PROSE"
+
+
+def test_239_nineteen_constant_names_have_more_than_one_definition():
+    from canine_onc.escape.typed_constant_shape_audit import colliding_constant_names
+
+    collisions = colliding_constant_names()
+    assert len(collisions) == 19
+    names = {c.name for c in collisions}
+    assert "LYMPHOMA_BAR_PER_DAY" in names
+    assert "REQUIRED_HALF_LIFE_MINUTES" in names
+    bar = next(c for c in collisions if c.name == "LYMPHOMA_BAR_PER_DAY")
+    assert len(bar.modules) == 13
+    assert bar.shapes_agree is True
+    # two names whose definitions do not even agree in shape. colliding_constant_names reports
+    # each definition on its own, without the fixed point, which is what exposes that
+    # REQUIRED_HALF_LIFE_MINUTES is arithmetic in one module and an opaque call in the other.
+    disagree = sorted(c.name for c in collisions if not c.shapes_agree)
+    assert disagree == ["PRESENTING_BURDEN_CELLS", "REQUIRED_HALF_LIFE_MINUTES"]
+    half_life = next(c for c in collisions if c.name == "REQUIRED_HALF_LIFE_MINUTES")
+    assert set(half_life.shapes) == {"SCALAR", "UNRESOLVED"}
+
+
+def test_239_a_colliding_name_is_defined_in_at_least_two_modules():
+    import pytest as _pytest
+
+    from canine_onc.escape.typed_constant_shape_audit import CollidingName
+
+    with _pytest.raises(ValueError):
+        CollidingName(name="X", modules=("a.py",), shapes=("SCALAR",))
+    with _pytest.raises(ValueError):
+        CollidingName(name="X", modules=("a.py", "a.py"), shapes=("SCALAR", "SCALAR"))
+
+
+def test_239_one_collision_changes_the_value_in_the_last_place():
+    from canine_onc.escape.typed_constant_shape_audit import the_collision_that_changes_a_value
+
+    v = the_collision_that_changes_a_value()
+    assert v["name"] == "REQUIRED_HALF_LIFE_MINUTES"
+    assert v["identical"] is False
+    # the same intended quantity by two routes, differing at the fifteenth figure
+    assert v["relative_difference"] < 1e-15
+    assert v["same_intended_quantity"] is True
+    assert v["nothing_in_the_package_is_sensitive_to_it"] is True
+    assert v["total_colliding_names"] == 19
+    assert "no owner" in v["why_it_is_reported"]
+    assert "LYMPHOMA_BAR_PER_DAY in thirteen modules" in v["most_are_already_counted"]
+
+
+def test_239_the_claim_declares_which_way_each_stipulation_errs():
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.typed_constant_shape_audit import shape_claim
+
+    claim = shape_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"
+    assert claim.load_bearing is False
+    # a claim about this repository's source carries no transfer, so none is declared
+    assert claim.provenance.transfer_direction == ""
+    assert len(claim.provenance.stipulated_inputs) == 3
+    blob = " ".join(claim.provenance.stipulated_inputs)
+    assert "UNDERSTATE" in blob
+    assert "more rather than fewer" in blob
+    assert "negative-result" in claim.tags
+
+
+def test_239_it_guards_and_does_not_close():
+    from canine_onc.escape.typed_constant_shape_audit import decide_shape_check
+
+    d = decide_shape_check()
+    assert d["closes_l6"] is False
+    assert d["route_moved"] is False
+    assert d["l6_status"] == "PARTIAL"
+    assert d["conjuncts_unmet"] == ("binding_stratum_served",)
+    assert d["program_verdict"] == "NOT DURABLE"
+    assert d["program_partial"] == ("L6",)
+    assert d["program_closed"] == 9
+    assert d["program_open"] == 0
+    assert d["conjunction_holds"] is False
+    assert d["defects_found"] == 0
+    assert "naming conventions touches a clearance boolean" in d["why_it_cannot_close"]
+
+
+def test_239_the_limits_concede_the_detector_is_not_the_fix():
+    from canine_onc.escape.typed_constant_shape_audit import what_the_shape_check_does_not_show
+
+    limits = what_the_shape_check_does_not_show()
+    assert len(limits) == 7
+    blob = " ".join(limits)
+    assert "does not fix the inference" in blob
+    assert "interprocedural" in blob
+    assert "not a theorem" in blob
+    assert "does not close L6" in blob

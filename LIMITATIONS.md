@@ -7139,3 +7139,25 @@ migration and diffusion**. Eleven limits; the load-bearing ones:
   typed constants are prose typed `POPULATION_FRACTION`, a **category error** distinct from the four
   right-kind/unchecked-shape instances and from report 237's single wrong-kind one. The census
   measures the gap; **it is not the detector**, and report 227's check is still unbuilt.
+- Report 239's shape check **does not fix** the kind inference. `classify_name` still assigns
+  `POPULATION_FRACTION` to twenty English sentences; the check reports that it does and that nothing
+  compares them. Withholding the kind would move `kind_agreement_audit`'s pinned census and was
+  deliberately not done in the report that built the check.
+- Its zero is **a property of today's code, not a theorem**. No bare reference to a non-scalar typed
+  constant reaches an arithmetic operand or an ordering comparison because the package subscripts its
+  tuples; one new bare reference would break it. That is why the check runs in the suite rather than
+  being reported once in prose.
+- It is **interprocedural nowhere**. A non-scalar constant passed into a function and compared there
+  is invisible to it — the same reach limit report 172 declared for the kind detector itself.
+- Its subscript rule reads `CONSTANT[k]` as a scalar, so a container of containers would be missed;
+  the error runs toward **understating** the finding count. Alias resolution is one hop, so a two-hop
+  chain reports UNRESOLVED, which errs toward reporting more rather than fewer.
+- `REQUIRED_HALF_LIFE_MINUTES` resolves to a shape **only because its other definition is decidable
+  arithmetic and the bare-name keying collapses the two**. If `required_half_life_minutes()` ever
+  returned a container, the check would not say so. Per definition the two shapes disagree, which
+  `colliding_constant_names()` reports and the fixed point hides.
+- Nineteen uppercase constant names have more than one module-level definition, and
+  `kind_agreement_audit.constant_kinds()` keys by bare name, so **17 of 317 typed definitions are
+  silently collapsed**. For `REQUIRED_HALF_LIFE_MINUTES` the two definitions differ in value at the
+  fifteenth figure (1.7e-16 relative). Nothing in the package is sensitive to that difference, and
+  the report says so rather than dressing a floating-point artefact as a bug.
