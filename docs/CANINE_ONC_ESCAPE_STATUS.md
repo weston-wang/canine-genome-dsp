@@ -9280,3 +9280,32 @@ value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `un
 1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-233.
 Credit: `program_simulation.ARM_TABLE`; `l6_arm_access_resolution` (reports 132, 203, PMID 32468322),
 read live; priming sub-analysis reports 160–257.
+
+---
+
+## Report 259 — the gate is evidence-driven, so the PARTIAL verdict is earned, not asserted
+
+Module `l6_the_gate_is_evidence_driven_not_asserted`. An adversarial integrity check: after reports
+160–258 all left L6 PARTIAL, is `is_served_under_the_bar` actually *computed* from the evidence, or
+hardcoded `False`?
+
+**The gate is a conjunction.** `SubCompartment.is_served_under_the_bar` returns `True` only when a
+route's clearance value is `True` **and** its grade is one `Grade.closes` admits — MEASURED,
+TRANSFERRED or DERIVED (invariant 7's *real data OR a rigorous model*). An ungraded `True` cannot
+exist; an ASSUMED/CONTRADICTED `True` does not serve. It is a function of the record, not a stored
+answer.
+
+**The gate is not rigged.** A `synthetic_served_compartment` (software-verification object, never
+added to `L6_SUBCOMPARTMENTS`, carrying no biological claim) with a `True` systemic value graded
+DERIVED makes the gate return `True`. So the gate *would* flip on a rigorous model; the live binding
+stratum reads `False` because its evidence falls short — the finding reports 160–258 reached and
+declined to overstate. (Report 241 found the opposite defect — no grade could reach the gate — and
+report 243 repaired it; this confirms the repair holds and reports 249–258 did not undo it.)
+
+**No pass was fabricated.** The live binding stratum's clearance values are still `False`/`None` after
+all of this turn's work; the gate stays `False`. That is the honest shape of a sub-bar modelling line.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set. Census 301/318, `unowned_rate_literals` 1, `prose_only_values` 11, `duplicate_ownership`
+15, `enforcement_census` 25/25/0 — unchanged. CP-234. Credit: `l6_site_resolution` (reports 225, 226,
+241, 243); `evidence.Grade.closes` (invariant 7), read live.

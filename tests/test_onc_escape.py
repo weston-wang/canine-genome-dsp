@@ -36367,3 +36367,85 @@ def test_258_sets_no_clearance_value_and_moves_no_route() -> None:
     assert what_this_enumeration_anchoring_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_259_the_gate_is_a_conjunction_of_value_and_grade() -> None:
+    """is_served_under_the_bar admits only closing grades; value True alone is insufficient."""
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.l6_the_gate_is_evidence_driven_not_asserted import (
+        the_gate_reads_a_conjunction,
+    )
+
+    c = the_gate_reads_a_conjunction()
+    assert set(c["closing_grades"]) == {"MEASURED", "TRANSFERRED", "DERIVED"}
+    assert set(c["non_closing_grades"]) == {"ASSUMED", "CONTRADICTED"}
+    assert all(Grade[name].closes for name in c["closing_grades"])
+    assert c["value_true_is_necessary_but_not_sufficient"] is True
+
+
+def test_259_a_synthetic_derived_pass_flips_the_gate() -> None:
+    """A synthetic DERIVED clearance value makes the gate return True — it is not rigged."""
+    from canine_onc.escape.l6_site_resolution import L6_SUBCOMPARTMENTS
+    from canine_onc.escape.l6_the_gate_is_evidence_driven_not_asserted import (
+        a_rigorous_model_would_reach_the_gate,
+    )
+
+    d = a_rigorous_model_would_reach_the_gate()
+    assert d["synthetic_is_served_under_the_bar"] is True
+    assert d["the_gate_is_not_rigged"] is True
+    assert d["grade_closes"] is True
+    # The synthetic object must never leak into the real partition.
+    assert all(sc.name != "synthetic_served_compartment" for sc in L6_SUBCOMPARTMENTS)
+
+
+def test_259_the_live_binding_stratum_reads_false_as_a_finding() -> None:
+    """The real binding stratum reads served=False, and no report fabricated a pass."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_gate_is_evidence_driven_not_asserted import (
+        no_priming_report_set_a_passing_value,
+        the_binding_stratum_clearance_value_is_false,
+    )
+
+    b = the_binding_stratum_clearance_value_is_false()
+    assert b["is_served_under_the_bar"] is False
+    assert b["the_false_is_a_recorded_finding"] is True
+    assert b["cleared_systemically"] is binding_subcompartment().cleared_systemically is False
+    assert no_priming_report_set_a_passing_value()["no_pass_was_fabricated"] is True
+
+
+def test_259_the_verdict_is_earned_not_asserted() -> None:
+    """Synthesis: gate would flip on a rigorous model, yet the live stratum reads False."""
+    from canine_onc.escape.l6_the_gate_is_evidence_driven_not_asserted import (
+        the_verdict_is_earned_not_asserted,
+    )
+
+    s = the_verdict_is_earned_not_asserted()
+    assert s["gate_would_flip_on_a_rigorous_model"] is True
+    assert s["live_binding_stratum_is_served"] is False
+    assert s["verdict_is_earned_not_asserted"] is True
+
+
+def test_259_sets_no_clearance_value_and_moves_no_route() -> None:
+    """Report 259 reads and exercises the gate only; it moves no route and sets no value."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_gate_is_evidence_driven_not_asserted import (
+        decide_the_gate_is_evidence_driven,
+        gate_evidence_driven_claim,
+        what_this_gate_check_does_not_establish,
+    )
+
+    d = decide_the_gate_is_evidence_driven()
+    assert d["route_moved"] is False
+    assert d["route_verdict"] == "PARTIAL"
+    assert d["rate_assigned"] is None
+    assert d["verdict_is_earned_not_asserted"] is True
+    binding = binding_subcompartment()
+    assert d["cleared_systemically"] is binding.cleared_systemically is False
+    assert d["is_served_under_the_bar"] is binding.is_served_under_the_bar is False
+
+    claim = gate_evidence_driven_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_gate_check_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

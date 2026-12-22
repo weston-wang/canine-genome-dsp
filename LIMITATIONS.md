@@ -7537,3 +7537,16 @@ Module `l6_the_arm_enumeration_is_anchored_to_the_table`.
 - **The trafficking refutation is transferred human spread-pattern literature** (PMID 32468322), read
   transfer-in; it refutes a trafficking route, it prices no arm to the bar.
 - **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
+
+## Report 259 — the gate is evidence-driven (integrity check, sets nothing)
+
+Module `l6_the_gate_is_evidence_driven_not_asserted`.
+
+- **An evidence-driven gate guarantees the verdict tracks the recorded values and grades, not that
+  those values are correct.** The clearance values are the subject of the priming-arm reports and
+  carry their limits.
+- **The synthetic DERIVED pass shows only that the gate admits a rigorous model**, not that one exists
+  for the real stratum; reports 160–258 found the real model sub-bar, and that stands.
+- **The synthetic compartment is a software-verification object** (invariant 1): named synthetic,
+  never added to `L6_SUBCOMPARTMENTS`, carrying a verification label in place of evidence.
+- **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.

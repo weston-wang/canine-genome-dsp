@@ -3788,6 +3788,14 @@
         "falsifier": "A canine datum showing a transbarrier lymphoid trafficking route into the sealed endoneurium (overturning PMID 32468322's perineural-contiguous-spread finding) with a bracketed engagement fraction clearing 0.141*r + delta >= 0.099 would restore the trafficking arm as a binding-stratum headroom arm and could move the route; a fifth mechanism-class not in the named taxonomy would extend the enumeration.",
         "limits": "Report 256's conclusion was incomplete, not wrong: anchored to the named taxonomy the omitted arm is refuted in-stratum, so priming remains the headroom arm. Completeness claimed only against the named ARM_TABLE taxonomy plus the priming sub-analysis. The classifier reflects the table's labelling, not a datum. The trafficking refutation is transferred human spread-pattern literature (PMID 32468322); it prices no arm. Sets no clearance value, moves no route; L6 PARTIAL, programme NOT DURABLE.",
         "report": "reports/258_the_arm_enumeration_is_anchored_to_the_table.md"
+      },
+      {
+        "id": "CP-234",
+        "claim": "L6 (lymphoma binding stratum): the deciding gate is evidence-driven, so the PARTIAL verdict is earned, not asserted. SubCompartment.is_served_under_the_bar is a conjunction of a True clearance value and a closing grade (MEASURED/TRANSFERRED/DERIVED). A synthetic compartment with a DERIVED True makes the gate return True (it is not rigged); the live binding stratum reads False because its evidence falls short, and reports 160-258 left that value False.",
+        "evidence": "l6_the_gate_is_evidence_driven_not_asserted: the_gate_reads_a_conjunction() (closing grades MEASURED/TRANSFERRED/DERIVED); a_rigorous_model_would_reach_the_gate() builds a synthetic DERIVED-graded compartment whose is_served_under_the_bar is True while it never enters L6_SUBCOMPARTMENTS; the_binding_stratum_clearance_value_is_false() and no_priming_report_set_a_passing_value() read the live stratum (served False). Gate history: reports 241 (defect), 243 (repair).",
+        "falsifier": "If is_served_under_the_bar returned a value independent of the clearance booleans and grades (e.g. a constant), or if an ASSUMED/CONTRADICTED True served, the gate would not be evidence-driven. If the synthetic DERIVED pass did not flip it, the gate would be rigged shut. Either would falsify this claim.",
+        "limits": "An evidence-driven gate guarantees the verdict tracks the recorded values and grades, not that the values are correct; those are the priming-arm reports' subject. The synthetic pass shows the gate admits a rigorous model, not that one exists for the real stratum. The synthetic compartment is a software-verification object (invariant 1), never registered. Sets no clearance value, moves no route; L6 PARTIAL, programme NOT DURABLE.",
+        "report": "reports/259_the_gate_is_evidence_driven_not_asserted.md"
       }
     ],
     "proposed": [
