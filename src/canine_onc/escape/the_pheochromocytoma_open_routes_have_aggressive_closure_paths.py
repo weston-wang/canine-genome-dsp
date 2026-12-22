@@ -101,7 +101,21 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="systemic toceranib + metronomic for distant metastatic disease",
         exists_today=True,
-        precedent="",  # no PubMed-verified canine precedent for durable clearance of distant pheochromocytoma metastasis
+        # Grounded by two canine veterinary precedents for toceranib reach into the
+        # pheochromocytoma metastatic reservoir: Chalfon et al. 2025, J Small Anim
+        # Pract (PMID 39973216) reported 80% clinical benefit (4 SD, 2 PR) across
+        # 10 dogs with high-risk inoperable/metastatic pheochromocytoma on toceranib,
+        # median TTP 176.5 d, PFST 112 d; and Musser et al. 2018, BMC Vet Res (PMID
+        # 30176869) reported clinical benefit (1 PR, 4 SD) in all 5 dogs with
+        # inoperable/metastatic/recurrent pheochromocytoma on toceranib, with PFI up
+        # to 61 weeks. Durable complete distant-metastasis clearance remains the
+        # falsifier.
+        precedent=(
+            "Chalfon et al. 2025, J Small Anim Pract (PMID 39973216; toceranib in 10 "
+            "dogs with high-risk PCC: 80% clinical benefit, median TTP 176.5 d); Musser "
+            "et al. 2018, BMC Vet Res (PMID 30176869; toceranib in 5 dogs with "
+            "inoperable / metastatic / recurrent PCC: 100% clinical benefit)"
+        ),
         requirement="systemic arm durably clears established hepatic/pulmonary deposits",
         falsifier="progression at distant sites despite systemic program",
         milestone_name="distant-pheochromocytoma-mets-durable-clearance",

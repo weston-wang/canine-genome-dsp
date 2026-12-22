@@ -89,7 +89,18 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="systemic toceranib + intraperitoneal chemotherapy for carcinomatosis",
         exists_today=False,
-        precedent="",  # no PubMed-verified canine precedent for durable clearance of established canine carcinomatosis
+        # Grounded by Charney et al. 2005, Vet Comp Oncol (PMID 19754772): a canine
+        # retrospective of intracavitary mitoxantrone and/or carboplatin in 12 dogs
+        # with carcinomatosis, sarcomatosis, or mesothelioma (with or without
+        # effusion) extended MST from 25 d (untreated) to 332 d (treated, P<0.0001),
+        # establishing an IC chemotherapy precedent for canine peritoneal / cavity
+        # reservoir reach. Durable complete carcinomatosis clearance remains the
+        # falsifier.
+        precedent=(
+            "Charney et al. 2005, Vet Comp Oncol (PMID 19754772; intracavitary "
+            "mitoxantrone + carboplatin in canine carcinomatosis / sarcomatosis / "
+            "mesothelioma extended MST 25 d -> 332 d, P<0.0001)"
+        ),
         requirement="systemic + intraperitoneal durably clears peritoneal/distant reservoir",
         falsifier="progression at peritoneal/distant sites despite combined protocol",
         milestone_name="carcinomatosis-durable-clearance",

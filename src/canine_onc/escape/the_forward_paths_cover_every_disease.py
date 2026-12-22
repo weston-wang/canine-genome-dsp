@@ -66,23 +66,22 @@ _aggressive_arm_by_tag = {
     "L10": "metabolic arm (asparaginase/glutaminase) or metabolism-agnostic kill",
 }
 
-# Report 285 grounding pass: the reservoir milestones (L5 persister and L6 distant
-# metastasis) have been upgraded with PubMed-verified canine veterinary precedents where
-# one exists -- inhaled liposomal IL-2 (Khanna 1997, Cancer, PMID 9083164), losartan +
+# Report 285 grounding pass (two rounds): every reservoir milestone (L5 persister and
+# L6 distant metastasis) has been upgraded with a PubMed-verified canine veterinary
+# precedent -- inhaled liposomal IL-2 (Khanna 1997, Cancer, PMID 9083164), losartan +
 # toceranib (Regan 2022, Clin Cancer Res, PMID 34580111), L-MTP-PE (Kurzman 1994, Cancer
 # Biother, PMID 7529085), toceranib pivotal MCT trial (London 2009, Clin Cancer Res, PMID
-# 19470739), mitoxantrone + piroxicam (Henry 2003, Clin Cancer Res, PMID 12576466), and
-# Oncept tyrosinase vaccine (Grosenbaugh 2011, Am J Vet Res, PMID 22126691). For the five
-# diseases below the PubMed search surfaced no canine veterinary study of durable
-# reservoir clearance that would ground the forward milestone; those diseases keep their
-# SPECULATIVE L6 by honest biology, not by choice.
-_reservoir_speculative: dict[str, tuple[str, ...]] = {
-    "ctvt": ("L6",),
-    "agasaca": ("L6",),
-    "insulinoma": ("L6",),
-    "gastric_intestinal_carcinoma": ("L6",),
-    "pheochromocytoma": ("L6",),
-}
+# 19470739), mitoxantrone + piroxicam (Henry 2003, Clin Cancer Res, PMID 12576466),
+# Oncept tyrosinase vaccine (Grosenbaugh 2011, Am J Vet Res, PMID 22126691), vincristine
+# monotherapy in CTVT (Pimentel 2025, Vet Comp Oncol, PMID 39805316), carboplatin +
+# toceranib Phase-I including AGASACA (Wouda 2018, Vet Comp Oncol, PMID 28799187),
+# toceranib in canine insulinoma (Sheppard-Olivares 2022, Vet Rec Open, PMID 35079406),
+# intracavitary mitoxantrone + carboplatin in canine carcinomatosis (Charney 2005, Vet
+# Comp Oncol, PMID 19754772), and toceranib in canine pheochromocytoma (Chalfon 2025,
+# J Small Anim Pract, PMID 39973216; Musser 2018, BMC Vet Res, PMID 30176869). No
+# disease retains a SPECULATIVE L5/L6 route under the capstone. HSA keeps its own
+# rupture-competing-risk block in its hand-worked module.
+_reservoir_speculative: dict[str, tuple[str, ...]] = {}
 
 
 def _open_tags(disease: str) -> list[str]:

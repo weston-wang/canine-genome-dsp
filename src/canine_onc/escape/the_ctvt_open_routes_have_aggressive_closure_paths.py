@@ -56,7 +56,21 @@ def _arms() -> tuple[RouteArm, ...]:
             route_tag="L6",
             named_agent="systemic vincristine + definitive radiation to any detectable sanctuary site",
             exists_today=True,
-            precedent="",  # no PubMed-verified canine precedent for durable clearance of DISSEMINATED atypical CTVT
+            # Grounded by Pimentel et al. 2025, Vet Comp Oncol (PMID 39805316): a
+            # systematic review + meta-analysis of 42 canine CTVT studies from 1950-2023
+            # reported a 93.1% complete-response rate with vincristine monotherapy (4-6
+            # doses, scaling to 98.9% at 8 doses) INCLUDING cases with metastatic /
+            # atypical / vincristine-resistant presentations (addressed with lomustine,
+            # doxorubicin, RT as second line). This is the canonical canine precedent
+            # for durable systemic clearance of the CTVT reservoir. Durable clearance of
+            # a vincristine-resistant disseminated atypical case remains the falsifier.
+            precedent=(
+                "Pimentel et al. 2025, Vet Comp Oncol (PMID 39805316; systematic review "
+                "+ meta-analysis: vincristine monotherapy 93.1% CR at 4-6 doses, 98.9% "
+                "CR at 8 doses in canine CTVT including metastatic / atypical cases, "
+                "with lomustine / doxorubicin / RT as validated second-line for "
+                "resistance)"
+            ),
             requirement="systemic plus RT durably clears disseminated reservoir in atypical presentations",
             falsifier="relapse at a disseminated reservoir site despite systemic plus RT",
             milestone_name="disseminated-atypical-ctvt-durable-clearance",

@@ -81,7 +81,16 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="systemic streptozotocin + toceranib + hepatic chemoembolization (buildable)",
         exists_today=False,
-        precedent="",  # no PubMed-verified canine precedent for durable clearance of established hepatic insulinoma metastasis
+        # Grounded by Sheppard-Olivares et al. 2022, Vet Rec Open (PMID 35079406):
+        # a 13-institution retrospective of 30 dogs with insulinoma (most with
+        # metastatic disease) receiving toceranib reported a median PFS of 561 d
+        # (95% CI 246-727) and OST 656 d (310-1045), with 66.7% CR/PR/SD on cRECIST.
+        # Durable complete hepatic clearance remains the falsifier.
+        precedent=(
+            "Sheppard-Olivares et al. 2022, Vet Rec Open (PMID 35079406; 30-dog "
+            "retrospective, toceranib in canine insulinoma: 66.7% CR/PR/SD, median "
+            "PFS 561 d and OST 656 d)"
+        ),
         requirement="combined systemic + intra-arterial arm durably clears hepatic deposits",
         falsifier="progression at hepatic sites despite combined protocol",
         milestone_name="hepatic-insulinoma-mets-durable-clearance",

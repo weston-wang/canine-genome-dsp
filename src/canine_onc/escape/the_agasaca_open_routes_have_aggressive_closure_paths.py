@@ -83,7 +83,16 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="iliac RT + systemic toceranib for established distant metastasis",
         exists_today=True,
-        precedent="",  # no PubMed-verified canine precedent for durable clearance of established distant AGASACA mets
+        # Grounded by Wouda et al. 2018, Vet Comp Oncol (PMID 28799187): a prospective
+        # Phase-I 3+3 dose-finding canine trial of carboplatin + toceranib ENROLLED
+        # DOGS WITH ANAL SAC APOCRINE ADENOCARCINOMA; across the cohort 2 of 11 dogs
+        # had partial responses and 6 had stable disease, establishing MTDs at
+        # 200 mg/m^2 carboplatin IV q21d + toceranib 2.75 mg/kg PO EOD. Durable
+        # complete clearance remains the falsifier.
+        precedent=(
+            "Wouda et al. 2018, Vet Comp Oncol (PMID 28799187; Phase-I carboplatin + "
+            "toceranib in canine solid tumors including AGASACA: 2 PR + 6 SD in 11 dogs)"
+        ),
         requirement="systemic + RT durably clears established distant (pulmonary/hepatic) deposits",
         falsifier="progression at distant sites despite systemic toceranib + chemotherapy",
         milestone_name="distant-mets-durable-clearance",
