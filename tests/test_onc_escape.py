@@ -37253,3 +37253,45 @@ def test_275_is_measured_and_leaves_m5_closed_and_moves_no_route() -> None:
     )
     m5 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M5")
     assert m5.status is ClosureStatus.CLOSED
+
+
+def test_277_evidence_axis_over_represented_single_drop_is_frontier_invariant() -> None:
+    """Report 277: dropping either collinear evidence objective leaves the front-0 identical."""
+    from canine_onc.escape.the_evidence_axis_is_over_represented_not_idle import (
+        frontier_under_objective_drop,
+    )
+
+    r = frontier_under_objective_drop()
+    assert r["single_drop_leaves_frontier_identical"] is True
+    assert r["drop_uncertainty"]["jaccard_vs_full"] == 1.0
+    assert r["drop_evidence_quality"]["jaccard_vs_full"] == 1.0
+    assert r["novel_frontier_identical_under_single_drop"] is True
+
+
+def test_277_dropping_both_evidence_objectives_changes_the_frontier() -> None:
+    """The evidence axis is not idle: removing both collinear objectives changes the front-0."""
+    from canine_onc.escape.the_evidence_axis_is_over_represented_not_idle import (
+        frontier_under_objective_drop,
+    )
+
+    r = frontier_under_objective_drop()
+    assert r["dropping_both_changes_frontier"] is True
+    assert r["drop_both_evidence_objectives"]["jaccard_vs_full"] < 1.0
+    assert r["evidence_axis_is_over_represented_not_idle"] is True
+
+
+def test_277_is_measured_and_leaves_m5_closed_and_moves_no_route() -> None:
+    """The swap test is MEASURED, sets no clearance value, and leaves M5 CLOSED."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_evidence_axis_is_over_represented_not_idle import (
+        the_over_representation_claim,
+        what_this_swap_test_does_not_establish,
+    )
+
+    assert the_over_representation_claim().provenance.grade.name == "MEASURED"
+    assert what_this_swap_test_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    m5 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M5")
+    assert m5.status is ClosureStatus.CLOSED

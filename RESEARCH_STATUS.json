@@ -3932,6 +3932,14 @@
         "falsifier": "If Loewe CI or Chou-Talalay misclassified a truly dose-additive combination (CI != 1), or if a shape-blind null (HSA/Bliss/ZIP) called dose-additive combinations 'additive' across the shape grid, the mechanism-dependent metric-selection claim would fail.",
         "limits": "Synthetic software-verification data, not biology. Dose-based exactness is idealized (known ground-truth curve; measured data adds fit error; Chou-Talalay assumes emax=1). Not a drop of Bliss/HSA/ZIP (valid for independent-target pairs). No escape bearing; sets no clearance value, moves no escape route.",
         "report": "reports/276_shape_blind_synergy_nulls_misclassify_dose_additive_combinations.md"
+      },
+      {
+        "id": "CP-252",
+        "claim": "The combination engine's Pareto front-0 (and novel frontier) is unchanged when either collinear evidence objective (uncertainty or evidence_quality) is dropped, but changes materially when both are dropped. The evidence axis is over-represented (two near-collinear objectives give the same frontier as one) but not idle (removing it reshapes the front). Report 275's drop flag is substantiated and sharpened: drop exactly one of the pair, never both.",
+        "evidence": "frontier_under_objective_drop(): full front0 size 8; drop_uncertainty and drop_evidence_quality each Jaccard 1.0 (identical, 0 added/removed) with novel_frontier_identical_under_single_drop=True; drop_both Jaccard 0.4615 (size 11, 5 added, 2 removed). single_drop_leaves_frontier_identical=True, dropping_both_changes_frontier=True, evidence_axis_is_over_represented_not_idle=True. Reuses report 271's engine builder; numpy-only; no PMID (census 398/398).",
+        "falsifier": "If dropping one collinear objective changed the front-0 (Jaccard < 1), the pair would not be redundant and report 275's drop recommendation would be unsafe. If dropping both left the front unchanged, the evidence axis would be idle (droppable entirely) rather than over-represented.",
+        "limits": "Substantiates a drop recommendation; does not change the engine. 'Droppable' uses the strongest invariance (front-0 and novel-frontier index sets unchanged); a weaker metric could shift. Collinearity is catalogue-independent; exact sizes are lymphoma-specific. Does not reopen M5. Sets no clearance value, moves no escape route.",
+        "report": "reports/277_the_evidence_axis_is_over_represented_not_idle.md"
       }
     ],
     "proposed": [

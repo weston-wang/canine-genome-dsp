@@ -4431,6 +4431,11 @@ from canine_onc.escape.the_drug_universe_is_complete_against_atc_l01 import (
     the_drug_universe_audit_claim,
     what_the_drug_universe_audit_does_not_establish,
 )
+from canine_onc.escape.the_evidence_axis_is_over_represented_not_idle import (
+    frontier_under_objective_drop,
+    the_over_representation_claim,
+    what_this_swap_test_does_not_establish,
+)
 from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null import (
     build_lymphoma_combination_engine,
     label_shuffle_null,
@@ -6928,6 +6933,7 @@ __all__ = [
     "free_concentration_ceiling_nm",
     "free_drug_nm",
     "free_plasma_requirement_table",
+    "frontier_under_objective_drop",
     "fully_mixed_requirement",
     "fus_canine_result",
     "gamma_shape_is_below_one",
@@ -8179,6 +8185,7 @@ __all__ = [
     "the_opening_is_a_lesion_not_an_arm",
     "the_order_is_invariant_to_the_arm_rate",
     "the_orthotopic_median_is_finite",
+    "the_over_representation_claim",
     "the_owned_inputs",
     "the_parameter_free_inequality",
     "the_parameter_is_a_different_quantity",
@@ -8622,6 +8629,7 @@ __all__ = [
     "what_this_robustness_check_does_not_establish",
     "what_this_sanctuary_attempt_does_not_establish",
     "what_this_stratification_does_not_establish",
+    "what_this_swap_test_does_not_establish",
     "what_this_taxonomy_grounding_does_not_establish",
     "what_was_wired",
     "what_wiring_this_would_touch",

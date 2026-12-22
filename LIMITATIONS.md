@@ -7767,3 +7767,15 @@ Module `canine_onc.synergy_validity`.
 - **Not a drop of Bliss/HSA/ZIP** — they are valid for independent-target pairs; the study fixes the Loewe
   null for mechanism-overlapping pairs.
 - **No escape bearing** — sets no clearance value, moves no escape route; `canine_onc.synergy` unchanged.
+
+## Report 277 — objective-drop swap test (invariant 6)
+
+Module `the_evidence_axis_is_over_represented_not_idle`.
+
+- **Substantiates, does not change** — confirms report 275's drop recommendation (drop one of the collinear
+  pair, never both); the engine's objective set is unchanged here.
+- **Axis is not idle** — dropping both evidence objectives reshapes the front (Jaccard 0.46); the single
+  drop is frontier-invariant only because the pair is collinear.
+- **Strongest-invariance definition** — "droppable" means front-0 and novel-frontier index sets unchanged;
+  a weaker ranking metric could still shift.
+- **No grade change** — does not reopen M5. Sets no clearance value, moves no escape route.

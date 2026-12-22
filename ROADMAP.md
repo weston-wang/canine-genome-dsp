@@ -525,6 +525,12 @@ its criteria are met — not because code was written. Status is mirrored in
       ~3.24 of 5. The vector double-counts the evidence axis; by invariant 6 uncertainty is a candidate to
       drop or merge. Flagged, not fixed (objective set is a separate contract decision); refines report 271
       without overturning; does not reopen M5; moves no route, changes no grade.
+- [x] **Objective-drop swap test (the follow-up report 275 named).** DONE at report 277. The Pareto front-0
+      and novel frontier are unchanged when either collinear evidence objective (uncertainty or
+      evidence_quality) is dropped (Jaccard 1.0), but change materially when both are dropped (Jaccard
+      0.46). The evidence axis is over-represented, not idle: drop exactly one of the pair, never both.
+      Substantiates report 275's flag as a falsification test; does not reopen M5; moves no route, changes
+      no grade.
 - [x] **Invariant-6 baseline characterization of the synergy metrics.** DONE at report 276. On 192
       synthetic dose-additive (same-mechanism) combinations the dose-based metrics (Loewe/Chou-Talalay)
       misclassify 0%, while shape-blind nulls misclassify HSA 100% / Bliss 84% / ZIP 100%. Establishes that

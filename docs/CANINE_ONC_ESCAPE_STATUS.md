@@ -9652,3 +9652,19 @@ Does NOT reopen M5 (reporting all metrics still holds). Methodological ledger un
 PARTIAL / 1 OPEN. MEASURED; Spearman dependency-light numpy (reused from 273); no PMID (census 398/398).
 Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal).
 CP-250.
+
+---
+
+## Report 277 — The evidence axis is over-represented, not idle (the swap test report 275 called for)
+
+Module `the_evidence_axis_is_over_represented_not_idle`. Report 275 flagged evidence_quality/uncertainty as
+near-collinear and deferred the frontier-impact question to a swap test. This is that test: recompute the
+Pareto front-0 with objective columns dropped. Dropping EITHER collinear objective leaves the front-0 AND
+the novel frontier identical (Jaccard 1.0, size 8); dropping BOTH changes the front materially (Jaccard
+0.46, size 11). So the evidence axis is over-represented (two near-collinear objectives give the same
+frontier as one) but not idle (removing it reshapes the front).
+
+Sharpens report 275: drop exactly one of the pair, never both. Falsification test, not an engine change;
+does not reopen M5; moves no route, changes no grade. Methodological ledger unchanged 6 CLOSED / 2 PARTIAL
+/ 1 OPEN. MEASURED; reuses report 271's engine builder; numpy-only; no PMID (census 398/398). Detector pins
+unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-252.
