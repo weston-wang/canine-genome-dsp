@@ -147,8 +147,16 @@ def build_aggressive_forward(
         ),
         tags=(report_tag, disease, "aggressive", "taxonomy-tier"),
     )
+    # Report 284 augmented ledgers can add CLOSED routes (e.g. L2 by program-non-
+    # dependence). ``TranslationalLedger`` refuses to carry a path for an
+    # already-CLOSED route, so filter those out before constructing paths; the
+    # engine then maps arms 1:1 to NOT-YET-CLOSED routes, and the per-disease
+    # modules stay complete at the taxonomy level.
+    closed_tags = {r["tag"] for r in base.conjunction()["routes"] if r["status"] == "CLOSED"}
     paths = []
     for arm in arms:
+        if arm.route_tag in closed_tags:
+            continue
         ms = PathMilestone(
             name=arm.milestone_name,
             requirement=arm.requirement,

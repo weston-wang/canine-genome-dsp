@@ -4451,6 +4451,11 @@ from canine_onc.escape.the_ctvt_open_routes_have_aggressive_closure_paths import
     the_ctvt_paths_claim,
     what_the_ctvt_map_does_not_establish,
 )
+from canine_onc.escape.the_derivational_closures_for_the_19 import (
+    DERIVATIONAL_CLOSURES_FOR_THE_19,
+    augmented_ledger,
+    derivational_closure,
+)
 from canine_onc.escape.the_distance_to_durable_is_the_two_axis_blockade import (
     CTVT_IS_THE_ONLY_DISEASE_BEGUN_ON_BOTH_UNIVERSAL_AXES,
     ctvt_is_the_only_both_begun_disease,
@@ -5154,6 +5159,7 @@ __all__ = [
     "DELIVERED_RATE_PIVOT_PER_DAY",
     "DENSITY_RATIOS",
     "DENSITY_RATIO_SWEEP",
+    "DERIVATIONAL_CLOSURES_FOR_THE_19",
     "DERIVED_DEPTH_LOGS",
     "DESIGNED_ADDITIVE_KILL_PER_DAY",
     "DESIGNED_PROGRAM",
@@ -6535,6 +6541,7 @@ __all__ = [
     "audit_drug_universe",
     "audit_route_sweeps",
     "audit_universe",
+    "augmented_ledger",
     "available_cancers",
     "available_per_fraction",
     "averaging_inverts_the_sign_of_the_exponent",
@@ -6986,6 +6993,7 @@ __all__ = [
     "depth_independent_deficit",
     "depth_lever_ceiling",
     "depth_required_for_coverage",
+    "derivational_closure",
     "derive_closing_parameter",
     "derive_margin",
     "derived_claim",

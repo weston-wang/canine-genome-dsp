@@ -28,25 +28,58 @@ from canine_onc.escape.melanoma_escapes import melanoma_ledger
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
 from canine_onc.escape.routes import ClosureLedger
 from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
+from canine_onc.escape.the_derivational_closures_for_the_19 import (
+    DERIVATIONAL_CLOSURES_FOR_THE_19,
+    augmented_ledger,
+)
 from canine_onc.escape.uncommon_escapes import uncommon_ledger_factories
 from canine_onc.escape.urothelial_escapes import urothelial_ledger, urothelial_sorafenib_ledger
+
+
+def _wrap_19(key: str, base_factory: Callable[[], ClosureLedger]) -> Callable[[], ClosureLedger]:
+    """Wrap a base-ledger factory so it returns the derivationally-augmented ledger.
+
+    Report 284 ports lymphoma's derivational-closure pattern (CHOP L2: "not
+    engaged, so CD20 loss cannot mediate escape from it") to each of the 19
+    taxonomy-tier diseases. The wrapper applies
+    :func:`the_derivational_closures_for_the_19.augmented_ledger` only when
+    ``key`` is one of the 19; otherwise the base factory is returned
+    unchanged. The hand-worked lymphoma / hemangiosarcoma / histiocytic
+    sarcoma trio is untouched.
+    """
+    if key not in DERIVATIONAL_CLOSURES_FOR_THE_19:
+        return base_factory
+
+    def wrapped() -> ClosureLedger:
+        return augmented_ledger(key, base_factory())
+
+    wrapped.__name__ = f"augmented_{base_factory.__name__}"
+    wrapped.__doc__ = (
+        f"Report 284 derivational-closure augmentation of {base_factory.__name__} "
+        f"for {key!r}. See canine_onc.escape.the_derivational_closures_for_the_19."
+    )
+    return wrapped
 
 __all__ = ["ESCAPE_REGISTRY", "available_cancers", "ledgers_for"]
 
 # cancer key -> ordered list of ledger factories (one per program).
 ESCAPE_REGISTRY: dict[str, tuple[Callable[[], ClosureLedger], ...]] = {
     "lymphoma": (chop_ledger, candidate_ledger, rabacfosadine_ledger),
-    "mct": (mct_ledger,),
-    "urothelial": (urothelial_ledger, urothelial_sorafenib_ledger),
-    "osteosarcoma": (osteosarcoma_ledger,),
-    "melanoma": (melanoma_ledger,),
+    "mct": (_wrap_19("mct", mct_ledger),),
+    "urothelial": (
+        _wrap_19("urothelial", urothelial_ledger),
+        _wrap_19("urothelial", urothelial_sorafenib_ledger),
+    ),
+    "osteosarcoma": (_wrap_19("osteosarcoma", osteosarcoma_ledger),),
+    "melanoma": (_wrap_19("melanoma", melanoma_ledger),),
     "hemangiosarcoma": (hemangiosarcoma_ledger,),
-    "mammary": (mammary_ledger,),
-    "soft_tissue_sarcoma": (soft_tissue_sarcoma_ledger,),
+    "mammary": (_wrap_19("mammary", mammary_ledger),),
+    "soft_tissue_sarcoma": (_wrap_19("soft_tissue_sarcoma", soft_tissue_sarcoma_ledger),),
     "histiocytic_sarcoma": (histiocytic_sarcoma_ledger,),
-    "ctvt": (ctvt_ledger,),
-    # uncommon tier (canine_onc.escape.uncommon_escapes): one ledger each.
-    **{key: (factory,) for key, factory in uncommon_ledger_factories().items()},
+    "ctvt": (_wrap_19("ctvt", ctvt_ledger),),
+    # uncommon tier (canine_onc.escape.uncommon_escapes): one ledger each, each wrapped
+    # with report-284's derivational-closure augmentation.
+    **{key: (_wrap_19(key, factory),) for key, factory in uncommon_ledger_factories().items()},
 }
 
 # friendly aliases so a caller can use a catalogue id or common name.

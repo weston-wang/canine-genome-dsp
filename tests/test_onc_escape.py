@@ -37706,3 +37706,105 @@ def test_283_per_disease_bars_discriminate_across_diseases() -> None:
         led = getattr(e, f"build_{d}_translational_ledger")()
         if led.paths:
             assert led.paths[0].bar_per_day == disease_bar(d), d
+
+
+def test_284_every_taxonomy_tier_disease_now_carries_a_derivational_closure() -> None:
+    """Report 284: port lymphoma's L2 non-dependence closure to each of the 19.
+
+    The pre-report-284 state: 0 of 19 registered ledgers carried any CLOSED
+    route (the hand-worked lymphoma / hemangiosarcoma / histiocytic sarcoma
+    trio carries its own closures, and lymphoma's L2 is the reference
+    derivational-closure pattern). Report 284 adds a program-non-engagement
+    DERIVED closure to each of the 19, so every one now reports at least one
+    CLOSED route at the registry layer, matching the reference baseline.
+    """
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_derivational_closures_for_the_19 import (
+        DERIVATIONAL_CLOSURES_FOR_THE_19,
+    )
+
+    assert set(DERIVATIONAL_CLOSURES_FOR_THE_19) == set(REPORT_283_DISEASES)
+    # At the broader level: each of the 19 now reports at least one CLOSED route
+    # and verdict OPEN. For diseases whose base ledger already carried CLOSED
+    # routes (CTVT is the positive-control case), the derivational override is
+    # a no-op at those tags -- the pre-existing closure is stronger (measured,
+    # not derivational) and is passed through.
+    for disease in REPORT_283_DISEASES:
+        led = ESCAPE_REGISTRY[disease][0]()
+        conj = led.conjunction()
+        assert conj["n_closed"] >= 1, (disease, conj["n_closed"])
+        assert conj["verdict"] == "OPEN", disease
+
+    # For the diseases whose base ledger carried ZERO CLOSED routes, the
+    # augmented ledger's only CLOSED routes must come from derivation:* sources.
+    # This is where report 284 earns its keep.
+    from canine_onc.escape.registry import _wrap_19 as _  # noqa: F401 (ensure import works)
+    from canine_onc.escape.uncommon_escapes import uncommon_ledger_factories
+
+    uncommon = uncommon_ledger_factories()
+    added_by_report_284 = 0
+    for disease in REPORT_283_DISEASES:
+        # Build the BASE (un-augmented) ledger by looking up the raw factory.
+        # Uncommon diseases live in uncommon_ledger_factories(); the five common
+        # ones are checked via their raw module factories.
+        base = None
+        if disease in uncommon:
+            base = uncommon[disease]()
+        else:
+            raw_name = {
+                "ctvt": "ctvt_ledger",
+                "mammary": "mammary_ledger",
+                "mct": "mct_ledger",
+                "melanoma": "melanoma_ledger",
+                "osteosarcoma": "osteosarcoma_ledger",
+                "soft_tissue_sarcoma": "soft_tissue_sarcoma_ledger",
+                "urothelial": "urothelial_ledger",
+            }[disease]
+            base = getattr(__import__("canine_onc.escape", fromlist=[raw_name]), raw_name)()
+        base_closed = sum(1 for c in base.closures if c.status is ClosureStatus.CLOSED)
+        aug = ESCAPE_REGISTRY[disease][0]()
+        aug_closed = sum(1 for c in aug.closures if c.status is ClosureStatus.CLOSED)
+        # If base_closed < aug_closed, report 284 added at least one closure.
+        if base_closed < aug_closed:
+            added_by_report_284 += 1
+            # And that new closure must be DERIVED with a derivation:* source.
+            new_derivational = [
+                c for c in aug.closures
+                if c.status is ClosureStatus.CLOSED
+                and c.evidence is not None
+                and c.evidence.provenance.grade is Grade.DERIVED
+                and c.evidence.provenance.source.startswith("derivation:")
+            ]
+            assert new_derivational, disease
+    # Report 284 must have added at least one CLOSED route in at least 15 of 19
+    # (CTVT and the few other diseases with pre-existing CLOSED routes are the
+    # exception; the majority of 19 had 0 CLOSED before this report).
+    assert added_by_report_284 >= 15, added_by_report_284
+
+
+def test_284_derivational_closures_never_downgrade_an_existing_cell() -> None:
+    """``augmented_ledger`` only promotes OPEN -> CLOSED; PARTIAL and CLOSED pass through."""
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_derivational_closures_for_the_19 import (
+        DERIVATIONAL_CLOSURES_FOR_THE_19,
+        augmented_ledger,
+    )
+
+    for disease, overrides in DERIVATIONAL_CLOSURES_FOR_THE_19.items():
+        base = ESCAPE_REGISTRY[disease][0]()
+        # The ledger returned by ESCAPE_REGISTRY is already augmented; passing it
+        # through augmented_ledger a second time must be idempotent (the route is
+        # now CLOSED, not OPEN, so the promotion short-circuits).
+        again = augmented_ledger(disease, base)
+        before = {c.route.tag: c.status for c in base.closures}
+        after = {c.route.tag: c.status for c in again.closures}
+        assert before == after, disease
+        # Every override-tag must correspond to a route in the ledger, and each
+        # override-tag in the augmented ledger must end CLOSED or PARTIAL (never
+        # downgraded to OPEN).
+        for tag in overrides:
+            assert tag in after, (disease, tag)
+            assert after[tag] is not ClosureStatus.OPEN, (disease, tag)

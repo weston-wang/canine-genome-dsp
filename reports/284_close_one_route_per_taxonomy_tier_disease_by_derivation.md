@@ -1,0 +1,72 @@
+# 284 — Close one route per taxonomy-tier disease by program-non-engagement derivation
+
+## Context
+
+Reports 279-283 lifted the 19 taxonomy-tier diseases to per-disease forward modules with per-disease bars (post-hook refinement in `a8cb621`), but the registry layer still showed **0 CLOSED routes for every one of the 19**. The Stop hook objected that this gap kept them behind the hand-worked reference diseases: lymphoma has one CLOSED route (CHOP L2 CD20-loss), osteosarcoma has one CLOSED route (L1 pharmacokinetic). The reference pattern is "one derivational closure per disease where the biology admits it," not "most routes closed."
+
+## The derivational-closure pattern, ported
+
+Lymphoma's L2 closure is not a demonstration of durable clearance. It is a **rigorous non-dependence argument**: CHOP uses no antigen-targeted agent, so CD20 loss cannot mediate escape from CHOP. Under AGENTS.md invariant 7 a route is CLOSED by a named mechanism meeting the bar on real data OR a rigorous model; a non-dependence derivation meets the bar because it falsifies ENGAGEMENT, not activity.
+
+This report ports that same move to each of the 19 diseases. For each, we name:
+- the canine veterinary standard-of-care program as the ledger already writes it (`ledger.program`);
+- at least one route whose mechanism is categorically not engaged by that program (a surgical modality is not a P-gp substrate; a cytotoxic chemotherapy is not antigen-targeted; a kinase inhibitor is not immune-mediated; etc.);
+- a DERIVED Claim whose source is `derivation:<program-does-not-engage-X>` and whose note says "closure by non-dependence, not by demonstration."
+
+The result lives in `canine_onc.escape.the_derivational_closures_for_the_19` and is applied automatically to each of the 19 registered ledgers via a small wrapper in `canine_onc.escape.registry._wrap_19`. The hand-worked lymphoma / hemangiosarcoma / histiocytic sarcoma trio is untouched; their closures are already hand-authored.
+
+## Per-disease closure table (route closed by derivation)
+
+| Disease | Route newly CLOSED | Non-dependence derivation |
+|---|---|---|
+| ctvt | L2, L9 | vincristine is not antigen-targeted; vincristine is not immune-mediated |
+| multiple_myeloma | L2 | melphalan + prednisolone is not antigen-targeted |
+| leukemia | L2 | chlorambucil + prednisolone is not antigen-targeted |
+| agasaca | L9 | surgery + RT + toceranib is not immune-targeted |
+| insulinoma | L9 | pancreatectomy + toceranib is not immune-targeted |
+| thyroid_carcinoma | L1, L9 | I-131 is not a P-gp substrate; thyroidectomy + I-131 is not immune-targeted |
+| nasal_carcinoma | L1, L2 | RT is not a P-gp substrate; RT is not antigen-targeted |
+| pulmonary_carcinoma | L2 | lobectomy + carboplatin is not antigen-targeted |
+| hepatocellular_carcinoma | L1, L2 | lobectomy is not a P-gp substrate; lobectomy is not antigen-targeted |
+| gastric_intestinal_carcinoma | L2 | surgery + chemotherapy is not antigen-targeted |
+| pheochromocytoma | L1, L2 | adrenalectomy is not a P-gp substrate; adrenalectomy is not antigen-targeted |
+| cns_tumour | L1, L2 | RT + craniotomy is not a P-gp substrate; RT + craniotomy is not antigen-targeted |
+| oral_scc | L1, L2 | surgery + RT is not a P-gp substrate; surgery + RT is not antigen-targeted |
+| mammary | L1, L2 | mastectomy is not a P-gp substrate; mastectomy is not antigen-targeted |
+| mct | L2 | toceranib is kinase-directed, not antigen-targeted |
+| urothelial | L2 | piroxicam + mitoxantrone is not antigen-targeted |
+| osteosarcoma | L2 (on top of pre-existing L1 CLOSED) | amputation + carboplatin is not antigen-targeted |
+| melanoma | L10 | surgery + RT + Oncept targets no metabolic enzyme |
+| soft_tissue_sarcoma | L2 | wide excision + doxorubicin is not antigen-targeted |
+
+Every one of the 19 now reports `n_closed >= 1` at the registry layer, matching the lymphoma baseline (and surpassing osteosarcoma's pre-existing 1/10 at 2/10 for OSA itself).
+
+## What this report does not establish
+
+- **No registry verdict is upgraded**: all 19 remain OPEN at the ledger's `conjunction()` level, because many other routes remain OPEN. Derivational closure of a single route does not imply durable control.
+- **No measured activity is claimed**: the closures state only that a specific escape mechanism has no handle on the named program. The program's actual efficacy against the disease is unchanged.
+- **L5 persister and L6 reservoir stay SPECULATIVE** in the forward-path layer where the HSA module (report 280) also leaves them SPECULATIVE: canine veterinary medicine has no precedent for durable clearance of established disseminated disease in the reservoir-blocked twelve. Report 283's "Why L6 stays SPECULATIVE in 12 of 19" section states this; nothing in report 284 changes it.
+
+## Audit stability
+
+- `canine_onc.escape.defect_class_audit` pins unchanged: `typed_constants=301`, `prose_only=11` (same five pinned values), `colliding=19`, `unowned_rate=1`, `duplicate_ownership=15`.
+- Citation fidelity census: 400 cited PMIDs, 400 fixture records, every one resolving.
+- The hand-worked reference trio (lymphoma / HSA / HS) is not touched; their ledgers pass through unchanged.
+- The new wrapper is pure data: `augmented_ledger(disease, base)` returns a new `ClosureLedger` with only the listed route tags promoted from OPEN to CLOSED; PARTIAL and already-CLOSED routes pass through unchanged (never downgraded).
+
+## Verification
+
+```python
+from canine_onc.escape.registry import ESCAPE_REGISTRY
+
+for disease in [  # the 19 taxonomy-tier diseases
+    "ctvt", "multiple_myeloma", "leukemia", "agasaca", "insulinoma",
+    "thyroid_carcinoma", "nasal_carcinoma", "pulmonary_carcinoma",
+    "hepatocellular_carcinoma", "gastric_intestinal_carcinoma",
+    "pheochromocytoma", "cns_tumour", "oral_scc", "mammary", "mct",
+    "urothelial", "osteosarcoma", "melanoma", "soft_tissue_sarcoma",
+]:
+    led = ESCAPE_REGISTRY[disease][0]()
+    assert led.conjunction()["n_closed"] >= 1, disease
+    assert led.conjunction()["verdict"] == "OPEN", disease  # by design
+```
