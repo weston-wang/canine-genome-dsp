@@ -3764,6 +3764,14 @@
         "falsifier": "A measured actin-component convertibility titration (the kind report 169 has for myosin and lacks for actin) that moved the evidence-weighted split below the fast-row thresholds (~0.58-0.71) would place the measured split in the clearing region and could move the route.",
         "limits": "The split p is a parameter, not a measurement; what is measured is report 169's titration balance. No figure is canine (transferred human shares/folds, transferred kinetics). The one-parameter split family is report 169's limit-4 family, not every conceivable mix. Clearing the fast rows would not by itself close the route (binding-stratum conjunct unset per reports 252/254). Sets no clearance value, moves no route.",
         "report": "reports/255_the_split_continuum_is_priced.md"
+      },
+      {
+        "id": "CP-231",
+        "claim": "L6 (lymphoma binding stratum): a consolidated assessment of the immunophagocytic priming arm -- the only one of the three binding-stratum arms with headroom -- finds it leans to the clearing (scaffold) reading on every modelled flux/attribution leg (reports 250, 252, 254, 255) yet stays sub-bar, because every constant is transferred (none canine) and report 169's measured titration balance is not overturned by a modelled convertibility argument. L6 stays PARTIAL; the modelling line is terminal.",
+        "evidence": "l6_the_priming_arm_assessment.assess_the_priming_arm(): reads live the verdicts of reports 160 (direct-arm refutation PMID 40702997), 246 (antibody molecule-class transfer), 250, 252, 253, 254, 255 and program_closure_summary; every_flux_leg_leans_scaffold True, is_served_under_the_bar False. Aggregator; computes no new quantity.",
+        "falsifier": "A measured actin-throughput convertibility in a trained (ideally canine) microglial phagocytic cup -- the titration report 169 has for myosin and lacks for actin -- would place the enhancement split in report 255's clearing or failing region on evidence; if clearing, it could move the route. Discovery of a fourth binding-stratum arm with headroom would also change the enumeration.",
+        "limits": "Aggregator only; sets no clearance value. The scaffold lean is across transferred models, not a measurement, and does not overturn report 169's measured titration balance. Completeness of arms claimed only against the three enumerated. The would-move-it measurement is named to make the terminal state legible, not scheduled (computational programme). Binding stratum not served by any arm; L6 PARTIAL, programme NOT DURABLE.",
+        "report": "reports/256_the_priming_arm_assessment.md"
       }
     ],
     "proposed": [

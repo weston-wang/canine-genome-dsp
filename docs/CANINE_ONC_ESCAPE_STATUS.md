@@ -9182,3 +9182,36 @@ the whole family rather than three points.
 value set. Census 301/318, `unowned_rate_literals` 1, `prose_only_values` 11, `duplicate_ownership`
 15, `enforcement_census` 25/25/0 — unchanged. CP-230. Credit: reports 165, 166, 169 (PMID 18332220,
 34740960).
+
+---
+
+## Report 256 — a consolidated, terminal assessment of the L6 priming arm
+
+Module `l6_the_priming_arm_assessment`. An aggregator: it reads the live verdicts of reports 160–255
+and states, in one place, where the immunophagocytic priming arm stands. It computes no new quantity
+and sets no clearance value.
+
+**Three binding-stratum arms; only priming has headroom.** Direct small-molecule penetration is
+refuted by a MEASURED canine case (PMID 40702997). Antibody delivery penetrates the barrier worse and
+its one delivery route is an unassayed molecule-class transfer (report 246). Immunophagocytic priming
+primes resident microglia to engulf the cell *in situ*, so it needs no kill from outside the
+compartment — the one arm with headroom, priced by reports 160–255.
+
+**The arm leans scaffold on every modelled flux/attribution leg** (read live): induction fast (250),
+not contact-limited (252), edge not saturated / below stall (254), attribution continuum clears the
+fast rows for a majority of the split (255). Its magnitude's existence is measured in the target
+effector class (253).
+
+**Why still PARTIAL — the single would-move-it measurement.** Two reasons, neither a
+measurement-deferral: (1) every biophysical constant is transferred, none canine, and the governing
+stratum's canine opsonin density is unmeasured; (2) report 169's attribution is weighted by counted
+MEASURED convertibility titrations (two myosin, zero actin), placing the evidence-weighted split in
+report 255's failing region — a modelled convertibility argument does not overturn a measured
+titration. The single measurement that would move the route is **a measured actin-throughput
+convertibility in a trained (ideally canine) microglial phagocytic cup**. The programme does not have
+it; the modelling line is not entitled to assume it. This is the terminal state.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `unowned_rate_literals`
+1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-231.
+Credit: reports 160, 169, 246, 250, 252, 253, 254, 255; read live.

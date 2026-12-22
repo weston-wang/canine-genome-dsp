@@ -36119,3 +36119,64 @@ def test_255_sets_no_clearance_value_and_moves_no_route() -> None:
     claim = split_continuum_claim()
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.provenance.scope == "population"
+
+
+def test_256_only_the_priming_arm_has_headroom() -> None:
+    """Of the three binding-stratum arms, only the immunophagocytic priming arm has headroom."""
+    from canine_onc.escape.l6_the_priming_arm_assessment import the_binding_stratum_arms
+
+    arms = the_binding_stratum_arms()
+    with_headroom = [a["arm"] for a in arms if a["has_headroom"]]
+    assert with_headroom == ["immunophagocytic priming"]
+    # The direct arm is refuted by the measured canine case.
+    direct = next(a for a in arms if a["arm"] == "direct small-molecule penetration")
+    assert "40702997" in direct["status"]
+
+
+def test_256_every_flux_leg_leans_scaffold_read_live() -> None:
+    """The four flux/attribution legs (250, 252, 254, 255) all lean scaffold, read live."""
+    from canine_onc.escape.l6_the_priming_arm_assessment import (
+        assess_the_priming_arm,
+        the_priming_arm_subquestions,
+    )
+
+    a = assess_the_priming_arm()
+    assert a["every_flux_leg_leans_scaffold"] is True
+    reports = {q["report"] for q in the_priming_arm_subquestions()}
+    assert {250, 252, 253, 254, 255} <= reports
+
+
+def test_256_is_a_terminal_aggregation_that_moves_no_route() -> None:
+    """The assessment is terminal, reads the binding booleans live, and moves no route."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_priming_arm_assessment import (
+        assess_the_priming_arm,
+        what_this_assessment_does_not_establish,
+    )
+
+    a = assess_the_priming_arm()
+    assert a["this_is_the_terminal_state_of_the_modelling_line"] is True
+    assert a["route_moved"] is False
+    assert a["route_verdict"] == "PARTIAL"
+    assert a["programme_verdict"] == "NOT DURABLE"
+    assert a["rate_assigned"] is None
+
+    binding = binding_subcompartment()
+    assert a["cleared_systemically"] is binding.cleared_systemically is False
+    assert a["is_served_under_the_bar"] is binding.is_served_under_the_bar is False
+
+    limits = what_this_assessment_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+
+
+def test_256_names_the_single_measurement_that_would_move_it() -> None:
+    """The assessment names one would-move-it measurement: an actin-throughput convertibility."""
+    from canine_onc.escape.l6_the_priming_arm_assessment import (
+        THE_SINGLE_MEASUREMENT_THAT_WOULD_MOVE_THE_ROUTE,
+        assess_the_priming_arm,
+    )
+
+    text = THE_SINGLE_MEASUREMENT_THAT_WOULD_MOVE_THE_ROUTE
+    assert "actin-throughput convertibility" in text
+    assert "microglial" in text
+    assert assess_the_priming_arm()["the_single_measurement_that_would_move_it"] == text

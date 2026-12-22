@@ -7490,3 +7490,18 @@ Module `l6_the_split_continuum_is_priced`. Prices report 169's limit-4 mixed-enh
 - **The one-parameter split family is the family report 169's limit 4 named**, not every conceivable
   mix (uneven across folds or strata).
 - **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
+
+## Report 256 — consolidated priming-arm assessment (terminal, aggregator)
+
+Module `l6_the_priming_arm_assessment`. Aggregates reports 160–255; computes nothing new.
+
+- **The arm leans scaffold on every modelled leg, but that is not a measurement.** A convergent lean
+  across transferred models does not overturn report 169's measured titration balance (two myosin,
+  zero actin), which sits in report 255's failing region.
+- **Only one would-move-it measurement is named, not scheduled.** This is an entirely computational
+  programme; the actin-throughput convertibility titration is named to make the terminal state
+  legible, not to be performed.
+- **Completeness of arms is claimed only against the three enumerated.** A mechanism not yet
+  enumerated could exist.
+- **The binding stratum is not served by any arm** (direct refuted, measured; priming sub-bar). L6
+  stays PARTIAL; programme NOT DURABLE. No clearance value set.
