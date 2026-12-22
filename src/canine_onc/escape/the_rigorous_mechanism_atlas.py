@@ -493,6 +493,83 @@ def _specific_atlas(disease: str, extras: tuple[NamedMechanism, ...], l6_pmid: s
     return DiseaseMechanismAtlas(disease, base.mechanisms + extras)
 
 
+# ---------------------------------------------------------------------------
+# Report 294: the templating self-audit
+#
+# A user audit found that 16 of the 22 diseases carried a BYTE-IDENTICAL
+# 15-mechanism tuple -- the generic solid-tumor scaffold with only the disease
+# name substituted -- while the module's own top-line verdict counted each
+# replication as if it were an independent per-disease enumeration. One
+# scaffold row is literally named "disease-specific antigen / target loss":
+# a placeholder that was never filled in.
+#
+# That inflates the headline count (345 "named mechanisms") and breaks
+# invariant 7's completeness clause, which allows a completeness claim only
+# against a NAMED external taxonomy. No taxonomy was ever named for the
+# scaffold; it was replicated and counted.
+#
+# This detector exists so the defect cannot recur silently. It reports, per
+# disease, how many mechanisms are genuinely disease-specific (i.e. absent
+# from the shared scaffold), and names the scaffold rows that are still
+# unfilled placeholders.
+# ---------------------------------------------------------------------------
+
+#: Rows of the generic solid-tumor scaffold whose NAME is a placeholder rather
+#: than a named mechanism. A disease that carries one of these has not had its
+#: antigen/target enumerated at all.
+SCAFFOLD_PLACEHOLDER_NAMES: tuple[str, ...] = (
+    "disease-specific antigen / target loss",
+)
+
+
+def scaffold_mechanism_names() -> frozenset[str]:
+    """The mechanism names contributed by the generic solid-tumor scaffold."""
+    probe = _generic_solid_tumor_atlas("__probe__", "", "probe")
+    return frozenset(m.name for m in probe.mechanisms)
+
+
+def templating_audit() -> dict:
+    """Report how much of each disease's atlas is scaffold versus enumerated.
+
+    The honest unit of credit is ``disease_specific``: mechanisms this disease
+    carries that the shared scaffold does not. ``scaffold_only`` diseases have
+    had no per-disease enumeration performed at all; counting their rows as
+    independent named mechanisms is the defect report 294 records.
+    """
+    scaffold = scaffold_mechanism_names()
+    per_disease: dict[str, dict] = {}
+    for disease, atlas in all_disease_atlases().items():
+        names = [m.name for m in atlas.mechanisms]
+        specific = [n for n in names if n not in scaffold]
+        placeholders = [n for n in names if n in SCAFFOLD_PLACEHOLDER_NAMES]
+        per_disease[disease] = {
+            "total": len(names),
+            "disease_specific": len(specific),
+            "disease_specific_names": tuple(specific),
+            "scaffold_only": len(specific) == 0,
+            "unfilled_placeholders": tuple(placeholders),
+        }
+    scaffold_only = tuple(d for d, v in per_disease.items() if v["scaffold_only"])
+    return {
+        "scaffold_size": len(scaffold),
+        "per_disease": per_disease,
+        "diseases_total": len(per_disease),
+        "diseases_scaffold_only": len(scaffold_only),
+        "scaffold_only_diseases": scaffold_only,
+        "distinct_disease_specific_mechanisms": sum(
+            v["disease_specific"] for v in per_disease.values()
+        ),
+        "naive_mechanism_count": sum(v["total"] for v in per_disease.values()),
+        "the_finding": (
+            "The naive count sums every disease's rows, but the generic solid-tumor "
+            "scaffold is replicated across diseases, so the naive count is NOT a count "
+            "of distinct named mechanisms. Only 'distinct_disease_specific_mechanisms' "
+            "plus one copy of the scaffold is defensible. Diseases listed in "
+            "'scaffold_only_diseases' have had no per-disease enumeration performed."
+        ),
+    }
+
+
 def _osteosarcoma_atlas() -> DiseaseMechanismAtlas:
     extras = (
         NamedMechanism(

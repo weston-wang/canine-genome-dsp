@@ -38275,3 +38275,69 @@ def test_291_anchored_candidate_notes_mention_the_pmid() -> None:
     for cand_name, pmid in PMID_ANCHORED_CANDIDATES.items():
         notes = pool_by_name[cand_name].notes
         assert f"PMID {pmid}" in notes, f"{cand_name}: notes missing PMID {pmid}"
+
+
+# ---------------------------------------------------------------------------
+# Report 294: the templating self-audit
+#
+# A user audit found that 16 of 22 diseases carried a byte-identical
+# 15-mechanism scaffold while the top-line verdict counted each replication as
+# an independent per-disease enumeration. These tests keep the correction
+# honest and make the defect impossible to reintroduce silently.
+# ---------------------------------------------------------------------------
+
+
+def test_294_the_templating_defect_is_reported_not_hidden() -> None:
+    """The audit must surface the scaffold replication, not paper over it."""
+    from canine_onc.escape.the_rigorous_mechanism_atlas import templating_audit
+
+    audit = templating_audit()
+    # The naive sum over every disease's rows is NOT a count of distinct mechanisms.
+    assert audit["naive_mechanism_count"] > audit["distinct_disease_specific_mechanisms"]
+    # The finding must name the inflation explicitly.
+    assert "not a count" in audit["the_finding"].lower()
+    assert "scaffold" in audit["the_finding"].lower()
+
+
+def test_294_scaffold_only_diseases_are_named() -> None:
+    """A disease with zero disease-specific mechanisms must be listed as scaffold_only.
+
+    This is the test whose absence let the defect through: nothing previously
+    distinguished an enumerated disease from a scaffold replication.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import (
+        scaffold_mechanism_names,
+        templating_audit,
+    )
+
+    audit = templating_audit()
+    scaffold = scaffold_mechanism_names()
+    for disease, row in audit["per_disease"].items():
+        specific = set(row["disease_specific_names"])
+        # Nothing credited as disease-specific may come from the shared scaffold.
+        assert not (specific & scaffold), f"{disease}: scaffold row credited as specific"
+        # scaffold_only is exactly 'contributed nothing of its own'.
+        assert row["scaffold_only"] == (row["disease_specific"] == 0)
+    # Every scaffold-only disease appears in the named list.
+    named = set(audit["scaffold_only_diseases"])
+    computed = {d for d, r in audit["per_disease"].items() if r["scaffold_only"]}
+    assert named == computed
+
+
+def test_294_an_unfilled_placeholder_row_is_flagged() -> None:
+    """'disease-specific antigen / target loss' is a placeholder, and must be flagged."""
+    from canine_onc.escape.the_rigorous_mechanism_atlas import (
+        SCAFFOLD_PLACEHOLDER_NAMES,
+        templating_audit,
+    )
+
+    assert "disease-specific antigen / target loss" in SCAFFOLD_PLACEHOLDER_NAMES
+    audit = templating_audit()
+    # A disease carrying the placeholder has not had its antigen enumerated; the
+    # audit must say so rather than let the row read as a named mechanism.
+    flagged = [d for d, r in audit["per_disease"].items() if r["unfilled_placeholders"]]
+    assert flagged, "the placeholder row exists but no disease is flagged for it"
+    for disease in flagged:
+        row = audit["per_disease"][disease]
+        for name in row["unfilled_placeholders"]:
+            assert name in SCAFFOLD_PLACEHOLDER_NAMES
