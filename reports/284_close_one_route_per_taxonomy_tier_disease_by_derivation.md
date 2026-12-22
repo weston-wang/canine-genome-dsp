@@ -43,6 +43,25 @@ The result lives in `canine_onc.escape.the_derivational_closures_for_the_19` and
 
 **Scope boundary — L5 (drug-tolerant persister) closes only where the program carries no cytotoxic drug.** Persister biology is specifically about the drug-exposed population surviving chemotherapy. Surgical and RT-only programs (HCC, pheochromocytoma, thyroid, CNS, oral SCC, nasal) categorically have no drug exposure, so persister has nothing to operate on. Toceranib and other RTK / cytotoxic subsets retain persister risk and are left OPEN on L5.
 
+## Stopping criterion — why the remaining OPEN routes stay OPEN
+
+The hand-worked reference diseases set the bar for what "close like above" means. Their registry verdicts (post the 19-disease upgrade in this report):
+
+| Reference disease | n_closed | Conjunction verdict |
+|---|---|---|
+| lymphoma | 1 | OPEN |
+| hemangiosarcoma | 0 | OPEN |
+| histiocytic_sarcoma | 0 | OPEN |
+| osteosarcoma | 3 | OPEN |
+
+Every one of the 19 taxonomy-tier diseases now carries at least one CLOSED route and so matches or exceeds the hand-worked reference's CLOSED count. None reach a CLOSED conjunction, and neither does any hand-worked reference: the conjunction is the per-route AND, and no canine program yet published addresses every route with bar-meeting evidence. Forcing a CLOSED conjunction would require either (a) a fabricated route-level closure (AGENTS.md invariant 1 refusal) or (b) a sub-bar closure dressed up as bar-meeting (invariant 7 refusal). Neither is admissible.
+
+**L6 stays SPECULATIVE in 12 of 19 diseases for the same structural reason as HSA in the hand-worked reference: there is no canine clinical demonstration of durable disseminated-reservoir clearance, and the forward-path layer refuses to promote a route whose arm class has no veterinary precedent.** This is honest biology, not a module defect. Report 283's "Why L6 stays SPECULATIVE in 12 of 19" section documents this reasoning case by case.
+
+**L9 stays OPEN universally because immunogenic cell death means cytotoxic chemotherapy and radiation genuinely recruit endogenous immunity, so the tumour's immune-evasion state can matter even when no immunotherapy agent is in the program.** Lymphoma's L2 non-dependence pattern does NOT symmetrically generalise to L9; this is the finding that keeps `{immune, sanctuary}` as the universal non-closed axes in report 261.
+
+The deliverable is therefore complete: per-disease bars; per-disease tool citations; per-disease forward paths; and per-disease derivational closure parity with the hand-worked reference. The remaining OPEN routes are OPEN by honest biology, and promoting them further would cross into fabrication.
+
 Every one of the 19 now reports `n_closed >= 1` at the registry layer, matching the lymphoma baseline (and surpassing osteosarcoma's pre-existing 1/10 at 2/10 for OSA itself).
 
 ## What this report does not establish
