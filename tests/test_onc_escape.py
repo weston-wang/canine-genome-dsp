@@ -34014,8 +34014,8 @@ def test_241_the_limits_decline_to_condemn_the_gate():
 def test_242_every_cited_pmid_resolves_to_a_committed_record():
     """The main result is negative: no cited accession number points at nothing."""
     census = escape.citation_fidelity_census()
-    assert census["distinct_pmids_cited"] == 392
-    assert census["records_committed"] == 392
+    assert census["distinct_pmids_cited"] == 398
+    assert census["records_committed"] == 398
     assert census["every_cited_pmid_resolves"] is True
     assert census["pmids_without_a_record"] == ()
     # A PMID cited without a record is the finding this detector exists to make loud.
@@ -34669,8 +34669,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     from canine_onc.escape.typed_constant_shape_audit import shape_census
 
     census = citation_fidelity_census()
-    assert census["distinct_pmids_cited"] == 392
-    assert census["records_committed"] == 392
+    assert census["distinct_pmids_cited"] == 398
+    assert census["records_committed"] == 398
     assert census["every_cited_pmid_resolves"] is True
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
@@ -36447,5 +36447,181 @@ def test_259_sets_no_clearance_value_and_moves_no_route() -> None:
     assert claim.provenance.grade.name == "DERIVED"
     assert claim.provenance.scope == "population"
     assert what_this_gate_check_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )
+
+
+def test_260_ctvt_positive_control_holds_at_seven_of_ten() -> None:
+    """Report 260 reads ctvt_ledger live and confirms 7/10 CLOSED, L1/L6/L9 PARTIAL, OPEN."""
+    from canine_onc.escape.ctvt_partial_routes_stay_sub_bar import (
+        ctvt_partial_routes,
+        decide_the_ctvt_grounding,
+    )
+
+    d = decide_the_ctvt_grounding()
+    assert d["n_closed"] == 7
+    assert d["verdict"] == "OPEN"
+    assert d["partial_tags"] == ("L1", "L6", "L9")
+    assert d["positive_control_intact"] is True
+    assert {r["tag"] for r in ctvt_partial_routes()} == {"L1", "L6", "L9"}
+
+
+def test_260_the_salvage_combination_is_favourable_but_sub_bar() -> None:
+    """The L1 salvage bypasses efflux by mechanism but is unconfirmed, so it does not close."""
+    from canine_onc.escape.ctvt_partial_routes_stay_sub_bar import (
+        decide_the_ctvt_grounding,
+        the_salvage_combination_is_favourable_but_unconfirmed,
+    )
+
+    s = the_salvage_combination_is_favourable_but_unconfirmed()
+    assert s["bypasses_the_efflux_by_mechanism"] is True
+    assert s["resistant_subset_remission_confirmed_by_cohorts"] is False
+    assert s["meets_the_bar_for_cure_of_the_resistant_case"] is False
+    assert decide_the_ctvt_grounding()["salvage_meets_the_bar"] is False
+
+
+def test_260_l6_is_the_recurring_sanctuary_route_refuted_in_stratum() -> None:
+    """L6 is refuted in its CNS/ocular stratum and is the shared irreducible route with lymphoma."""
+    from canine_onc.escape.ctvt_partial_routes_stay_sub_bar import (
+        the_cns_sanctuary_is_the_recurring_irreducible_route,
+        the_strengthened_grounding,
+    )
+
+    g = the_strengthened_grounding()
+    assert g["L6"]["refuted_in_stratum"] is True
+    assert g["L1"]["refuted_in_stratum"] is False
+    x = the_cns_sanctuary_is_the_recurring_irreducible_route()
+    assert x["shared_route"] == "L6 (sanctuary)"
+    assert x["the_recurring_irreducible_route_is_the_sanctuary_not_the_primary"] is True
+
+
+def test_260_grounds_every_partial_route_and_moves_none() -> None:
+    """Report 260 re-grounds all three PARTIAL routes in current evidence and closes none."""
+    from canine_onc.escape.ctvt_partial_routes_stay_sub_bar import (
+        ctvt_grounding_claim,
+        decide_the_ctvt_grounding,
+        the_strengthened_grounding,
+        what_this_grounding_does_not_establish,
+    )
+
+    assert set(the_strengthened_grounding()) == {"L1", "L6", "L9"}
+    d = decide_the_ctvt_grounding()
+    assert d["any_route_closed_by_this_report"] is False
+    assert d["route_moved"] is False
+
+    claim = ctvt_grounding_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_grounding_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )
+
+
+def test_261_immune_and_sanctuary_are_the_two_universal_nonclosed_axes() -> None:
+    """Report 261: across all 22 ledgers, immune and sanctuary are the only axes non-closed everywhere."""
+    from canine_onc.escape.the_universal_binding_axes import (
+        decide_across_the_atlas,
+        the_universal_axes,
+    )
+
+    d = decide_across_the_atlas()
+    assert d["n_diseases"] == 22
+    assert the_universal_axes() == ("immune", "sanctuary")
+    # both are non-closed in every disease, and never fully closed in any
+    for axis in ("immune", "sanctuary"):
+        t = d["axis_tally"][axis]
+        assert t["nonclosed"] == 22
+        assert t["closed"] == 0
+        assert t["absent"] == 0
+
+
+def test_261_positive_control_isolates_the_universal_axes() -> None:
+    """CTVT (7/10 closed) leaves exactly sanctuary + immune universal, plus a PK residue."""
+    from canine_onc.escape.the_universal_binding_axes import the_positive_control_isolates_them
+
+    iso = the_positive_control_isolates_them()
+    assert iso["the_floor_does_not_apply_here"] is True
+    assert set(iso["of_which_universal"]) == {"immune", "sanctuary"}
+    assert iso["of_which_disease_specific_residue"] == ("pharmacokinetic",)
+
+
+def test_261_is_a_meta_analysis_that_moves_no_route() -> None:
+    """Report 261 reads the live atlas, grades DERIVED, and sets no clearance value."""
+    from canine_onc.escape.the_universal_binding_axes import (
+        the_atlas_claim,
+        what_this_atlas_does_not_establish,
+    )
+
+    claim = the_atlas_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_atlas_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )
+
+
+def test_261_every_axis_is_nonclosed_in_many_diseases_so_the_sharp_claim_is_the_isolation() -> None:
+    """Guard against a floor-artefact reading: many axes clear 15/22, so 22/22 + CTVT isolation is the
+    point. Confirms the universal set is exactly two, not 'most axes'."""
+    from canine_onc.escape.the_universal_binding_axes import decide_across_the_atlas
+
+    d = decide_across_the_atlas()
+    universal = [a for a, c in d["axis_tally"].items() if c["nonclosed"] == 22 and c["absent"] == 0]
+    assert sorted(universal) == ["immune", "sanctuary"]
+    # the floor really exists: at least one OTHER axis is non-closed in a large majority but not all
+    others = [c["nonclosed"] for a, c in d["axis_tally"].items() if a not in {"immune", "sanctuary"}]
+    assert max(others) >= 15
+    assert max(others) < 22
+
+
+def test_262_osteosarcoma_immune_axis_stays_partial_against_its_best_agent() -> None:
+    """Report 262: OSA is the atlas's most tractable immune axis; it stays PARTIAL, two agents one ceiling."""
+    from canine_onc.escape.the_osteosarcoma_immune_axis_hits_a_subset_ceiling import (
+        decide_the_osteosarcoma_immune_attempt,
+        osteosarcoma_immune_route,
+    )
+
+    assert osteosarcoma_immune_route()["status"] == "PARTIAL"
+    d = decide_the_osteosarcoma_immune_attempt()
+    assert d["l9_status"] == "PARTIAL"
+    assert d["immune_axis_closed_by_this_attempt"] is False
+    assert d["route_moved"] is False
+    assert d["corroborates_report_261"] is True
+    assert d["n_independent_obtainable_agents"] == 2
+
+
+def test_262_two_independent_agents_converge_on_a_subset_ceiling() -> None:
+    """Two differently-classed obtainable immune agents both leave the metastatic majority uncontrolled."""
+    from canine_onc.escape.the_osteosarcoma_immune_axis_hits_a_subset_ceiling import (
+        the_subset_ceiling_is_convergent,
+        the_two_obtainable_immune_agents,
+    )
+
+    agents = the_two_obtainable_immune_agents()
+    assert set(agents) == {"liposome_MTP_PE", "VSV_IFNb_NIS"}
+    mtp = agents["liposome_MTP_PE"]
+    # the randomized benefit is real but its comparator predates carboplatin SoC
+    assert mtp["median_survival_days_treated"] == 222
+    assert mtp["median_survival_days_control"] == 77
+    assert mtp["closes_the_majority"] is False
+    assert agents["VSV_IFNb_NIS"]["closes_the_majority"] is False
+    conv = the_subset_ceiling_is_convergent()
+    assert conv["n_independent_obtainable_agents"] == 2
+    assert conv["agent_classes_differ"] is True
+    assert conv["majority_metastatic_control"] is False
+    assert conv["mtp_pe_comparator_is_pre_soc"] is True
+
+
+def test_262_is_an_honest_attempt_returning_partial_and_moving_no_route() -> None:
+    """The closure attempt grades DERIVED, returns PARTIAL, and sets no clearance value."""
+    from canine_onc.escape.the_osteosarcoma_immune_axis_hits_a_subset_ceiling import (
+        osteosarcoma_immune_claim,
+        what_this_attempt_does_not_establish,
+    )
+
+    claim = osteosarcoma_immune_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_attempt_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )

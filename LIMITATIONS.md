@@ -7550,3 +7550,49 @@ Module `l6_the_gate_is_evidence_driven_not_asserted`.
 - **The synthetic compartment is a software-verification object** (invariant 1): named synthetic,
   never added to `L6_SUBCOMPARTMENTS`, carrying a verification label in place of evidence.
 - **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
+
+## Report 260 — CTVT PARTIAL routes re-grounded (positive control, closes nothing)
+
+Module `ctvt_partial_routes_stay_sub_bar`.
+
+- **The salvage combination may well cure resistant cases; the cohort evidence to confirm it does not
+  yet exist**, so the bar (real data OR a rigorous model for cure of the resistant case) is not met.
+  Mechanistic bypass of ABCB1 efflux alone does not establish cure.
+- **L6 carries a MEASURED in-stratum refutation** (CNS/ocular metastatic relapse-death); no obtainable
+  systemic agent is shown to clear that sanctuary. This keeps L6 PARTIAL however favourable the
+  primary-site response.
+- **CTVT is curable**: the PARTIAL routes are the documented rare-failure minority, which is why CTVT
+  is the positive control, not a failure case.
+- **The cross-disease sanctuary observation prices nothing**; it notes L6 is the shared irreducible
+  route in two diseases.
+- **CTVT stays 7/10, verdict OPEN.** No clearance value set, no route moved.
+
+## Report 261 — The universal binding axes (meta-analysis, closes nothing)
+
+Module `the_universal_binding_axes`.
+
+- **"Non-closed" is not "unclosable."** Immune and sanctuary are non-closed in all 22 diseases because
+  no obtainable-agent evidence meets the bar yet; a single disease closing either axis falsifies the
+  universality.
+- **The 22/22 count alone is a floor.** Almost every axis is non-closed in most diseases; the sharp
+  claim rests on immune and sanctuary being the only two at 22/22 AND the two the positive control
+  (CTVT) leaves standing once its floor is removed.
+- **The CTVT pharmacokinetic residue is disease-specific**, not universal; reported to avoid
+  overstating the isolation.
+- **Axis labels are taxonomy-relative** (Hanahan 2022 + Holohan 2013 / Vasan 2019); a different
+  taxonomy could merge or rename axes.
+- **Sets no clearance value, moves no route.** A structural observation over the live atlas.
+
+## Report 262 — Osteosarcoma immune-axis closure attempt (returns PARTIAL)
+
+Module `the_osteosarcoma_immune_axis_hits_a_subset_ceiling`.
+
+- **The immune axis does not close on osteosarcoma.** Two independent obtainable agents (L-MTP-PE,
+  VSV-IFNβ-NIS) hit the same ~one-in-three durable-tail ceiling; the metastatic majority is
+  uncontrolled.
+- **L-MTP-PE works but is not established above modern SoC.** Its randomized 222-vs-77-day benefit used
+  an amputation-alone comparator (1989, pre-carboplatin).
+- **"About one dog in three" is an approximate convergence**, not a pooled estimate.
+- **Bounded to MEASURED canine data to date**; a future agent giving durable majority metastatic control
+  above SoC would close L9 and falsify report 261.
+- **Sets no clearance value, moves no route.** Reads `osteosarcoma_ledger` live.

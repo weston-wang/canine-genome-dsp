@@ -421,6 +421,29 @@ its criteria are met — not because code was written. Status is mirrored in
       Closing the stratum requires an immunophagocytic arm whose rigorous model clears the governing
       stratum -- which, per the stage-attribution item above, it does not yet do.
 - [x] **Read report 160's limit 4: the THP-1-to-microglia magnitude transfer.** DONE at report 253.
+
+### CTVT (positive control) — report 260
+- [x] **Re-ground CTVT's three PARTIAL routes (L1, L6, L9) in 2025-26 evidence.** DONE at report 260.
+      The salvage/combination angle (non-ABCB1-substrate lomustine/radiation; toceranib synergy) is
+      favourable but explicitly unconfirmed in resistant cases (PMID 39805316, 42001618, 36061122),
+      L6 carries a MEASURED CNS/ocular metastatic refutation (PMID 10812546), and L9's immune evasion
+      is unaddressed by an obtainable agent (PMID 29508538). No route closes; the positive control
+      holds at 7/10, verdict OPEN. Surfaces the cross-disease pattern that L6 (the sanctuary) is the
+      recurring irreducible route in both lymphoma and CTVT. A faithful negative result.
+
+### Cross-disease atlas — report 261
+- [x] **Tally non-closure per escape axis across all 22 ledgers.** DONE at report 261. Immune and
+      sanctuary are the only two axes non-closed in every disease (22/22); the positive control (CTVT,
+      7/10 closed) isolates them cleanly. Mechanistic reading: both resist better drugs (sanctuary is a
+      delivery/compartment barrier, immune a host-state barrier), unlike every other axis. These two are
+      the atlas-wide highest-priority targets. A DERIVED meta-analysis; moves no route.
+- [ ] **Open: can any single disease's immune or sanctuary axis be closed to the bar?** This is the
+      falsifier for report 261 and the next frontier — a durable programme requires it.
+- [x] **Attempt to close the most tractable immune axis (osteosarcoma).** DONE at report 262. Returns
+      PARTIAL: two independent obtainable immune agents (L-MTP-PE randomized trial, VSV-IFNb-NIS
+      virotherapy) converge on the same ~one-in-three durable-tail ceiling with an uncontrolled
+      metastatic majority. Corroborates report 261's host-state-barrier reading of the immune axis.
+      An honest negative result.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

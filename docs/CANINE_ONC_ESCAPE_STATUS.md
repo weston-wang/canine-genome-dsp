@@ -9309,3 +9309,90 @@ all of this turn's work; the gate stays `False`. That is the honest shape of a s
 value set. Census 301/318, `unowned_rate_literals` 1, `prose_only_values` 11, `duplicate_ownership`
 15, `enforcement_census` 25/25/0 — unchanged. CP-234. Credit: `l6_site_resolution` (reports 225, 226,
 241, 243); `evidence.Grade.closes` (invariant 7), read live.
+
+---
+
+## Report 260 — CTVT's three PARTIAL routes, re-grounded in 2025-26 evidence, still do not close
+
+Module `ctvt_partial_routes_stay_sub_bar`. First disease after lymphoma. CTVT is the programme's
+**positive control**: vincristine monotherapy closes 7/10 routes on MEASURED complete remission, OPEN
+only on a documented rare-failure minority (L1 P-gp efflux, L6 metastasis, L9 immune evasion). This
+report asks whether current evidence or an obtainable combination closes any, reading `ctvt_ledger`
+live.
+
+**L1** — vincristine CR 93.1–98.9%; second-line (doxorubicin/lomustine/radiation) named but
+"extensive cohort studies required to confirm efficacy in resistant cases" (Pimentel et al., Vet Comp
+Oncol 2025, [DOI](https://doi.org/10.1111/vco.13038), PMID 39805316); resistant molecular basis
+GNG4/XPO1/KCNJ3, "preliminary" (López-Valbuena et al., Res Vet Sci 2026,
+[DOI](https://doi.org/10.1016/j.rvsc.2026.106197), PMID 42001618); toceranib synergy in vitro only
+([DOI](https://doi.org/10.3389/fvets.2022.972185), PMID 36061122). A non-ABCB1-substrate salvage
+(lomustine, radiation) bypasses the efflux **by mechanism**, but resistant-subset remission is
+unconfirmed → favourable-but-unconfirmed → PARTIAL stands.
+
+**L6** — low metastatic potential, vincristine effective across sites ([DOI](https://doi.org/10.3390/ani15121675),
+PMID 40564228); but a documented brain/ocular metastatic complete-response-then-relapse-and-death
+([DOI](https://doi.org/10.1111/j.1748-5827.2000.tb03187.x), PMID 10812546) — a MEASURED in-stratum
+refutation. Sub-bar.
+
+**L9** — MHC-low evasion, TGF-β depressed in vincristine-resistant animals linking evasion to the
+resistant minority ([DOI](https://doi.org/10.1111/vco.12388), PMID 29508538). Load-bearing where host
+immunity is impaired, unaddressed by an obtainable agent. Sub-bar.
+
+**Cross-disease pattern.** L6 is PARTIAL in both lymphoma and CTVT for the same reason — a CNS /
+peripheral-nerve sanctuary no obtainable systemic agent clears, each with a MEASURED refutation
+(lymphoma PMID 40702997; CTVT PMID 10812546). The recurring irreducible route is the **sanctuary**,
+not the primary.
+
+**Verdict.** CTVT holds at **7/10 CLOSED, 3 PARTIAL, OPEN** — positive control intact; no route moved;
+no clearance value set. Even for the one reliably curable disease the method does not manufacture a
+tenth closure the evidence does not earn. The repo's pre-existing 2026 CTVT PMIDs (42001618, 42339102)
+were independently re-verified against PubMed as real. Census 301/318, `unowned_rate_literals` 1,
+`prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-235.
+Credit: `ctvt_escapes.ctvt_ledger` (read live); literature PubMed-verified.
+
+---
+
+## Report 261 — The universal binding axes of the atlas: immune and sanctuary
+
+Module `the_universal_binding_axes`. A meta-analysis over all 22 enumerated ledgers (read live via
+`registry.ESCAPE_REGISTRY`), tallying non-closure per external-taxonomy axis.
+
+**Finding.** Exactly two axes are non-closed (OPEN or PARTIAL) in every one of the 22 diseases:
+**immune** (20 OPEN, 2 PARTIAL) and **sanctuary** (17 OPEN, 5 PARTIAL). No other axis reaches 22/22
+(next: phenotypic/metabolic/heterogeneity/bypass at 21). The near-cured positive control isolates them:
+CTVT closes 7/10 and the survivors are sanctuary (L6), immune (L9) and a disease-specific
+pharmacokinetic residue (L1 efflux) — so the two universal axes are exactly the ones left standing once
+the floor of mostly-open universes is removed.
+
+**Mechanistic reading.** Both universal axes resist *better drugs*: sanctuary is a delivery/compartment
+barrier (a pharmacology of place) and immune is a host-state barrier. Every other axis is in principle
+answerable by a better or combined cytotoxic; these two are answerable only by changing where the drug
+goes or what the host immune system does. That is why they persist.
+
+**Status.** DERIVED meta-analysis; prices nothing, moves no route. Falsified if any disease's immune or
+sanctuary axis closes to the bar. Completeness only against the named taxonomy (Hanahan 2022 + Holohan
+2013 / Vasan 2019). Census 301/318, `unowned_rate_literals` 1, `prose_only_values` 11,
+`duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-236. Credit:
+`registry.ESCAPE_REGISTRY` (read live), `ctvt_escapes.ctvt_ledger`.
+
+---
+
+## Report 262 — The osteosarcoma immune axis: two obtainable immune agents, one convergent subset ceiling
+
+Module `the_osteosarcoma_immune_axis_hits_a_subset_ceiling`. An honest closure attempt (task 30) on the
+atlas's most tractable immune route — osteosarcoma is the only disease outside the positive control where
+L9 (immune) is PARTIAL not OPEN.
+
+Two independent obtainable immune agents converge on the same ceiling: neoadjuvant systemic VSV-IFNβ-NIS
+(long-term tail ~one dog in three, pre-immune subset; Makielski 2023, PMID 37965295, already in the
+ledger) and the classic liposome/MTP-PE (mifamurtide) in a **randomized double-blind** canine trial —
+median survival 222 vs 77 days, 4/14 metastasis-free beyond a year (MacEwen 1989,
+[DOI](https://doi.org/10.1093/jnci/81.12.935), PMID 2733037). Both leave the metastatic majority
+uncontrolled; L-MTP-PE's comparator was amputation alone (pre-carboplatin SoC), so its benefit is not
+established above modern SoC.
+
+**Verdict.** L9 stays PARTIAL — durable in a minority subset, not for the majority. The most tractable
+immune route does not close even against its best obtainable agent in a randomized trial, corroborating
+report 261's host-state-barrier reading of the immune axis. Reads `osteosarcoma_ledger` live; prices
+nothing, moves no route. Census 301/318, `unowned_rate_literals` 1, `prose_only_values` 11,
+`duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-237.
