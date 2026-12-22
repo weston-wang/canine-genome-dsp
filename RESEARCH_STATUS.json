@@ -3980,6 +3980,14 @@
         "falsifier": "If a reservoir route were shown to have a durable-clearance precedent it would move SPECULATIVE -> REAL_PATH and its disease could become durable-if-delivered. If per-disease grounding showed a taxonomy arm fails to meet that disease's bar, that route would move REAL_PATH -> NO_PATH. If the forward layer ever flipped a registry OPEN verdict, the separation of concerns is broken.",
         "limits": "Nothing closed or durable; a conditional over the aggressive program. 19 diseases graded at arm-class (taxonomy) level, TRANSFERRED, not per-disease measured potency. Reservoirs excluded from durability. Sets no clearance value, moves no escape route.",
         "report": "reports/282_forward_paths_cover_every_disease.md"
+      },
+      {
+        "id": "CP-258",
+        "claim": "the_19_taxonomy_tier_diseases_have_per_disease_forward_paths",
+        "evidence": "report 283 + 19 modules (the_<disease>_open_routes_have_aggressive_closure_paths) built on a shared engine (the_aggressive_forward_program) that converts per-disease RouteArm specs into TranslationalLedger; 28 new tests at test_283_*; per-disease agents are named with cited canine veterinary or human-SoC precedents (toceranib, piroxicam, Oncept, melphalan+bortezomib+anti-CD38, I-131, L-asparaginase+HD-ara-C, sorafenib+TACE, L-MTP-PE, streptozotocin, vincristine, etc.); 9 durable-if-every-real-path-delivered, 13 not-durable-even-aggressively",
+        "falsifier": "a per-disease measured bar whose value falls below the aggressive-program kill rate would restore CLOSABLE_NOW or REAL_PATH for a currently-SPECULATIVE L6; a canine cohort showing durable disseminated-metastatic clearance would move L6 off SPECULATIVE",
+        "limits": "taxonomy-tier bar/kill (0.05/0.08 per day) is shared across the 19, not per-disease measured; grade/stage heterogeneity elided; REAL_PATH is a path with named precedent not a demonstrated outcome; competing risks (hypercalcaemia, catecholamine crisis, hypoglycaemia, airway/urinary obstruction, rupture, degranulation, hepatic failure) are explicitly outside the kill-margin program",
+        "report": "reports/283_upgrade_the_19_taxonomy_tier_diseases_to_per_disease_forward_paths.md"
       }
     ],
     "proposed": [

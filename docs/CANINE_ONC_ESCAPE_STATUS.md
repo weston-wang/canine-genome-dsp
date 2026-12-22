@@ -9757,3 +9757,30 @@ real-path-delivered (incl. hand lymphoma + histiocytic_sarcoma; the locoregional
 osteosarcoma/melanoma/mammary/insulinoma/thyroid/hcc/ctvt). DERIVED; taxonomy grades are arm-class paths, not
 per-disease measured potencies; closes no route; all registry verdicts stay OPEN. Detector pins unchanged
 (301/318, collide 19). CP-257.
+
+---
+
+## Report 283 — Upgrade the 19 taxonomy-tier diseases to per-disease forward paths
+
+Modules `the_aggressive_forward_program` (shared engine) + 19 per-disease modules
+`the_<disease>_open_routes_have_aggressive_closure_paths` for every registry disease except the three
+hand-worked (lymphoma / hemangiosarcoma / histiocytic sarcoma). Replaces report 282's arm-class taxonomy
+transfer with NAMED agents + cited canine veterinary precedents route-by-route. The shared engine exposes
+`RouteArm(route_tag, named_agent, exists_today, precedent, requirement, falsifier, milestone_name)` and
+`build_aggressive_forward(disease, arms, report_tag, source_module) -> TranslationalLedger`, with
+`taxonomy_bar()=0.05/day`, `taxonomy_kill()=0.08/day`, `taxonomy_net()=0.03/day` as the shared bar/kill/net
+(a LIMIT, explicitly: unlike the hand diseases, the 19 share one bar at this tier). Per-disease agents:
+rabacfosadine/doxorubicin (CTVT), surgery+piroxicam+toceranib (oral SCC), Oncept vaccine (melanoma),
+melphalan+bortezomib+anti-CD38 (MM), L-asparaginase+HD-ara-C+imatinib (leukemia), Oncept+L-MTP-PE
+(osteosarcoma), I-131 (thyroid iodine-avid), sorafenib+TACE (HCC), streptozotocin+toceranib (insulinoma),
+etc. Honest result: 9 durable-if-every-real-path-delivered of 22 (lymphoma, histiocytic_sarcoma,
+multiple_myeloma, leukemia, nasal_carcinoma, oral_scc, cns_tumour, thyroid_carcinoma, hepatocellular_carcinoma);
+13 not-durable-even-aggressively — a reservoir-SPECULATIVE L5/L6 route with no durable-clearance precedent
+for established disseminated disease in that tumour (osteosarcoma, melanoma, mct, urothelial, mammary,
+insulinoma, agasaca, pheochromocytoma, gastric_intestinal_carcinoma, pulmonary_carcinoma,
+soft_tissue_sarcoma, hemangiosarcoma, ctvt-atypical). DERIVED; closes no route; registry verdicts stay OPEN.
+Every per-disease module ends with its own limits tuple listing grade/stage heterogeneity elision, REAL_PATH-
+is-a-path-not-an-outcome, competing risks (hypercalcaemia, catecholamine crisis, hypoglycaemia, airway/
+urinary obstruction, rupture, degranulation, hepatic failure), and the taxonomy-tier bar/kill limit.
+Detector pins unchanged (301/318, collide 19; prose_only 11 with pinned set intact; citation 398/398).
+CP-258.

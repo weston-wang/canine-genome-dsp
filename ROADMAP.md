@@ -621,3 +621,11 @@ its criteria are met — not because code was written. Status is mirrored in
 ## Continuous (every cycle)
 Review new literature/datasets; record negative results; challenge prior
 assumptions; update catalogs, `RESEARCH_STATUS.json`, and these gates.
+
+- **Report 283** — upgrade the 19 taxonomy-tier diseases to per-disease forward paths; each
+  disease now has its own module naming real canine veterinary agents (toceranib, piroxicam,
+  Oncept vaccine, melphalan+bortezomib+anti-CD38, I-131, L-asparaginase+HD-ara-C, sorafenib+TACE,
+  etc.) with cited precedents; a shared engine (`the_aggressive_forward_program`) keeps the
+  scaffolding DRY; honest discrimination preserved — 9 durable-if-every-real-path-delivered,
+  13 not-durable-even-aggressively; the taxonomy-tier shared bar/kill is stated as a limit
+  with per-disease measured bars named as the next refinement.

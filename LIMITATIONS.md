@@ -7841,3 +7841,16 @@ Modules `path_to_closure` + `the_lymphoma_open_routes_have_closure_paths_not_spe
   aggressively.
 - **Discriminates, not uniform** — locoregional/haematologic diseases have full real-path sets; metastatic
   ones do not. Sets no clearance value, moves no escape route.
+
+## Report 283 — 19 per-disease forward paths at taxonomy-tier bar/kill
+
+The 19 non-hand-worked diseases now have per-disease forward modules, but they share a single
+`taxonomy_bar()=0.05/day` and `taxonomy_kill()=0.08/day` rather than disease-measured values. This is
+honest — each module's `what_the_*_map_does_not_establish()` surfaces it — but it means the per-day
+margins across the 19 are a MODELLED taxonomy-tier requirement, not per-disease measurement. The agent-
+and-precedent naming is per-disease and grounded (cited canine veterinary or human-SoC literature),
+but the bar/kill scalar is shared. Grade/stage heterogeneity is also elided at this tier: grade-I
+mammary is not grade-III; iodine-avid thyroid is not anaplastic; the taxonomy CLOSABLE grade should
+be read as the better-prognosis subtype where that matters, with the gap stated in the module.
+L6 reservoir routes stay SPECULATIVE where real: 13 of 22 diseases hit that wall honestly. The next
+refinement is per-disease measured bars from each disease's own aggressive-program literature.

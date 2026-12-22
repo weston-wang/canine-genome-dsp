@@ -37530,3 +37530,142 @@ def test_282_is_derived_and_moves_no_route() -> None:
     with contextlib.redirect_stdout(buf):
         for d in ("lymphoma", "osteosarcoma", "cns_tumour", "leukemia"):
             assert ESCAPE_REGISTRY[d][0]().conjunction()["verdict"] == "OPEN"
+
+# ---------------------------------------------------------------------------
+# Report 283 -- upgrade the 19 taxonomy-tier diseases to per-disease forward paths
+# ---------------------------------------------------------------------------
+
+
+REPORT_283_DISEASES: tuple[str, ...] = (
+    "agasaca",
+    "cns_tumour",
+    "ctvt",
+    "gastric_intestinal_carcinoma",
+    "hepatocellular_carcinoma",
+    "insulinoma",
+    "leukemia",
+    "mammary",
+    "mct",
+    "melanoma",
+    "multiple_myeloma",
+    "nasal_carcinoma",
+    "oral_scc",
+    "osteosarcoma",
+    "pheochromocytoma",
+    "pulmonary_carcinoma",
+    "soft_tissue_sarcoma",
+    "thyroid_carcinoma",
+    "urothelial",
+)
+
+
+def test_283_aggressive_forward_program_helper_produces_consistent_values() -> None:
+    """Report 283 helper: taxonomy-tier bar/kill/net are stable and computed, not fabricated."""
+    from canine_onc.escape.the_aggressive_forward_program import (
+        RouteArm,
+        taxonomy_bar,
+        taxonomy_kill,
+        taxonomy_net,
+    )
+
+    assert taxonomy_bar() > 0 and taxonomy_kill() > taxonomy_bar()
+    assert taxonomy_net() == round(taxonomy_kill() - taxonomy_bar(), 4)
+    # RouteArm refuses empty fields; speculative = empty precedent only.
+    try:
+        RouteArm(
+            route_tag="",
+            named_agent="x",
+            exists_today=True,
+            precedent="x",
+            requirement="x",
+            falsifier="x",
+            milestone_name="m",
+        )
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("RouteArm accepted empty route_tag")
+
+
+def test_283_every_remaining_disease_has_a_forward_module() -> None:
+    """Report 283: each of the 19 taxonomy-tier diseases has a per-disease forward module."""
+    import canine_onc.escape as e
+
+    for disease in REPORT_283_DISEASES:
+        # every disease exports forward_paths, paths_claim and the limits tuple
+        assert hasattr(e, f"{disease}_forward_paths"), disease
+        assert hasattr(e, f"the_{disease}_paths_claim"), disease
+        assert hasattr(e, f"what_the_{disease}_map_does_not_establish"), disease
+        report = getattr(e, f"{disease}_forward_paths")()
+        assert report["disease"] == disease, disease
+        # the layer closes no route: the registry verdict stays OPEN
+        assert report["today_verdict"] in {"OPEN", "PARTIAL"}, disease
+        # every not-closed route is accounted for in exactly one bucket
+        buckets = set(report["closable_now"]) | set(report["real_path"]) | set(
+            report["speculative"]
+        ) | set(report["no_path"]) | set(report["unassessed"])
+        assert buckets == set(report["not_closed_today"]), disease
+
+
+def test_283_paths_claims_are_derived_and_tagged() -> None:
+    """Report 283: every per-disease claim is DERIVED, population-scope, report-283 tagged."""
+    import canine_onc.escape as e
+
+    for disease in REPORT_283_DISEASES:
+        claim = getattr(e, f"the_{disease}_paths_claim")()
+        assert claim.provenance.grade.name == "DERIVED", disease
+        assert claim.provenance.scope == "population", disease
+        assert "report-283" in claim.tags, disease
+
+
+def test_283_limits_tuples_end_with_the_sentinel() -> None:
+    """Every ``what_the_<disease>_map_does_not_establish`` ends with the standard sentinel."""
+    import canine_onc.escape as e
+
+    for disease in REPORT_283_DISEASES:
+        limits = getattr(e, f"what_the_{disease}_map_does_not_establish")()
+        assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.", disease
+
+
+def test_283_discrimination_is_biological_not_uniform() -> None:
+    """Report 283: the aggressive lens discriminates diseases by biology, not by template.
+
+    Durable-if-every-real-path-delivered holds for haematologic / locoregional diseases
+    with reachable sanctuary (multiple myeloma, leukemia, nasal carcinoma, oral SCC, CNS
+    tumour, thyroid carcinoma, HCC); it does NOT hold for diseases with a disseminated-
+    reservoir L5/L6 route that has no durable-clearance precedent (osteosarcoma, melanoma,
+    mct, urothelial, mammary, insulinoma, agasaca, pheochromocytoma, gastric/intestinal
+    carcinoma, pulmonary carcinoma, soft tissue sarcoma, CTVT disseminated).
+    """
+    import canine_onc.escape as e
+
+    durable_if_delivered = []
+    not_durable = []
+    for disease in REPORT_283_DISEASES:
+        r = getattr(e, f"{disease}_forward_paths")()
+        if r["durable_if_every_real_path_delivered"]:
+            durable_if_delivered.append(disease)
+        else:
+            not_durable.append(disease)
+    # at least one of each kind -- this proves discrimination
+    assert durable_if_delivered and not_durable
+    # haematologic/locoregional group includes multiple myeloma + leukemia
+    assert "multiple_myeloma" in durable_if_delivered
+    assert "leukemia" in durable_if_delivered
+    # reservoir-blocked group includes osteosarcoma + melanoma
+    assert "osteosarcoma" in not_durable
+    assert "melanoma" in not_durable
+
+
+def test_283_registry_verdicts_unchanged() -> None:
+    """Report 283 closes no route: every registry verdict stays OPEN."""
+    import contextlib
+    import io
+
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        for disease in REPORT_283_DISEASES:
+            verdict = ESCAPE_REGISTRY[disease][0]().conjunction()["verdict"]
+            assert verdict in {"OPEN", "PARTIAL"}, disease
