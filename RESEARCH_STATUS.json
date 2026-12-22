@@ -3916,6 +3916,14 @@
         "falsifier": "If the complementarity ranking's Spearman vs the default fell well below 1 across the restart range, or the default-regime frontier changed with restart, the restart parameter would be a tuning/gaming surface and the default 0.3 would be suspect.",
         "limits": "Robustness is not correctness (report 273: unvalidated). Frontier is default-regime stable, not restart-constant (+2 pairs at high restart). Extreme restarts near 0 or 1 not probed. Changes no grade; M5 already CLOSED. Sets no clearance value, moves no escape route.",
         "report": "reports/274_the_complementarity_ranking_is_robust_to_the_restart_parameter.md"
+      },
+      {
+        "id": "CP-250",
+        "claim": "The combination engine's five ranking objectives are not independent: evidence_quality and uncertainty are near-collinear (Spearman -0.936), redundant by construction (uncertainty = (1 - evidence_quality) + 0.25*mean(targets_inferred), capped), and the objective correlation matrix has participation ratio ~3.24 of 5. The vector double-counts the evidence axis; by invariant 6 uncertainty is a candidate to drop or merge.",
+        "evidence": "objective_correlation_matrix(): max_abs_offdiagonal=0.9361 on (evidence_quality, uncertainty); effective_dimensionality(): participation_ratio=3.235, objective_vector_is_padded=True. the_most_redundant_objective_pair() returns the pair with the by-construction mechanistic reason. Flagged, not fixed; engine objective set unchanged; M5 stays CLOSED. Spearman dependency-light numpy (reused from report 273). No PMID (census 398/398).",
+        "falsifier": "If evidence_quality and uncertainty were decorrelated (|Spearman| well below 0.9) or the participation ratio were near 5, the objective vector would not be padded and no dimension would be redundant. If a swap test showed dropping uncertainty changes the frontier materially, the redundancy would carry decision weight rather than being pure padding.",
+        "limits": "Padding, not gaming (M5 reporting-all-metrics closure holds). Flagged, not fixed: whether dropping uncertainty changes verdicts needs its own swap test. Effective dimensionality ~3.2 via participation ratio (one measure); robust claim is 'about three, not five'. No grade change. Sets no clearance value, moves no escape route.",
+        "report": "reports/275_the_objective_vector_double_counts_the_evidence_axis.md"
       }
     ],
     "proposed": [

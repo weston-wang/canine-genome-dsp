@@ -4471,6 +4471,13 @@ from canine_onc.escape.the_neither_begun_diseases_rank_by_nearest_miss import (
     the_twelve_with_no_engaged_effector,
     what_this_ranking_does_not_establish,
 )
+from canine_onc.escape.the_objective_vector_double_counts_the_evidence_axis import (
+    effective_dimensionality,
+    objective_correlation_matrix,
+    the_most_redundant_objective_pair,
+    the_objective_redundancy_claim,
+    what_this_redundancy_finding_does_not_establish,
+)
 from canine_onc.escape.the_osteosarcoma_immune_axis_hits_a_subset_ceiling import (
     THE_IMMUNE_AXIS_HAS_A_SUBSET_CEILING,
     decide_the_osteosarcoma_immune_attempt,
@@ -6826,6 +6833,7 @@ __all__ = [
     "edge_saturation_claim",
     "effective_alpha_bracket",
     "effective_alpha_per_gy",
+    "effective_dimensionality",
     "effective_ergodic_rate",
     "effective_kill",
     "effective_marked_fraction",
@@ -7269,6 +7277,7 @@ __all__ = [
     "nuclear_size_distribution",
     "numeric_bounds",
     "numeric_operand_findings",
+    "objective_correlation_matrix",
     "observation_audit",
     "observed_frontier",
     "obtainable_after_measured_ceiling",
@@ -8149,6 +8158,7 @@ __all__ = [
     "the_modifier_does_not_close_l6",
     "the_modifiers_are_super_additive",
     "the_monotherapy_pattern_locates_the_effect",
+    "the_most_redundant_objective_pair",
     "the_motility_the_requirement_would_need",
     "the_named_external_taxonomy",
     "the_named_regimen_table",
@@ -8160,6 +8170,7 @@ __all__ = [
     "the_neutrality_result_does_not_reach_the_pin",
     "the_ninth_form_of_the_defect_class",
     "the_nucleus_alone_exceeds_a_whole_fibre",
+    "the_objective_redundancy_claim",
     "the_objective_validation_claim",
     "the_obstruction_is_cns_seeding",
     "the_one_study_that_would_close_it",
@@ -8603,6 +8614,7 @@ __all__ = [
     "what_this_ranking_does_not_establish",
     "what_this_reconciliation_does_not_establish",
     "what_this_reduction_does_not_establish",
+    "what_this_redundancy_finding_does_not_establish",
     "what_this_reexamination_does_not_establish",
     "what_this_report_deliberately_did_not_do",
     "what_this_report_does_not_do",

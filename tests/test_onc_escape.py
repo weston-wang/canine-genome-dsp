@@ -37218,3 +37218,38 @@ def test_274_is_measured_and_leaves_m5_closed() -> None:
     )
     m5 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M5")
     assert m5.status is ClosureStatus.CLOSED
+
+
+def test_275_objective_vector_double_counts_the_evidence_axis() -> None:
+    """Report 275 (invariant 6): evidence_quality and uncertainty are near-collinear; vector is padded."""
+    from canine_onc.escape.the_objective_vector_double_counts_the_evidence_axis import (
+        effective_dimensionality,
+        objective_correlation_matrix,
+        the_most_redundant_objective_pair,
+    )
+
+    corr = objective_correlation_matrix()
+    assert corr["max_abs_offdiagonal"] >= 0.9
+    pair = the_most_redundant_objective_pair()
+    assert set(pair["pair"]) == {"evidence_quality", "uncertainty"}
+    assert pair["is_near_collinear"] is True
+    dim = effective_dimensionality()
+    assert dim["participation_ratio"] < dim["n_objectives"] - 1
+    assert dim["objective_vector_is_padded"] is True
+
+
+def test_275_is_measured_and_leaves_m5_closed_and_moves_no_route() -> None:
+    """The redundancy finding is MEASURED, flags not fixes, and leaves M5 CLOSED."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_objective_vector_double_counts_the_evidence_axis import (
+        the_objective_redundancy_claim,
+        what_this_redundancy_finding_does_not_establish,
+    )
+
+    assert the_objective_redundancy_claim().provenance.grade.name == "MEASURED"
+    assert what_this_redundancy_finding_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    m5 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M5")
+    assert m5.status is ClosureStatus.CLOSED

@@ -7743,3 +7743,15 @@ Module `the_complementarity_ranking_is_robust_to_the_restart_parameter`.
 - **Probed range only** — extreme restarts near 0 or 1 degenerate the walk and are not probed.
 - **Changes no grade** — M5 already CLOSED; this adds a specific no-tuning control. Sets no clearance
   value, moves no escape route.
+
+## Report 275 — objective-vector redundancy flag (invariant 6)
+
+Module `the_objective_vector_double_counts_the_evidence_axis`.
+
+- **Padding, not gaming** — reporting both objectives is the M5 closure; the finding is that
+  evidence_quality and uncertainty near-double-count the evidence axis (Spearman -0.94, by construction).
+- **Flagged, not fixed** — whether dropping uncertainty changes verdicts needs its own swap test; the
+  engine's objective set is unchanged here.
+- **Effective dimensionality ~3.2** — participation ratio is one standard measure; robust claim is "about
+  three, not five".
+- **No grade change** — does not reopen M5. Sets no clearance value, moves no escape route.

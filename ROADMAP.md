@@ -519,6 +519,12 @@ its criteria are met — not because code was written. Status is mirrored in
       regime containing the default (restart <= 0.3), +2 pairs only at high restart. Restart is not a
       ranking-gaming lever and the default 0.3 is not cherry-picked. Supports M5 (already CLOSED); moves no
       route, changes no grade.
+- [x] **Invariant-6 redundancy audit of the objective vector.** DONE at report 275. The engine's five
+      ranking objectives are not independent: evidence_quality and uncertainty are near-collinear (Spearman
+      -0.936, redundant by construction) and the objective correlation matrix has participation ratio
+      ~3.24 of 5. The vector double-counts the evidence axis; by invariant 6 uncertainty is a candidate to
+      drop or merge. Flagged, not fixed (objective set is a separate contract decision); refines report 271
+      without overturning; does not reopen M5; moves no route, changes no grade.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

@@ -9634,3 +9634,21 @@ A no-tuning control supporting M5 (already CLOSED); changes no grade, moves no r
 unchanged 6 CLOSED / 2 PARTIAL / 1 OPEN. MEASURED; Spearman dependency-light in numpy (reused from 273);
 no PMID (census 398/398). Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds
 25/0, saturation equal). CP-249.
+
+---
+
+## Report 275 — The combination objective vector double-counts the evidence axis (invariant 6)
+
+Module `the_objective_vector_double_counts_the_evidence_axis`. Invariant-6 redundancy audit of the engine's
+5 objectives: pairwise Spearman shows evidence_quality and uncertainty are near-collinear (-0.936),
+redundant BY CONSTRUCTION (uncertainty = (1 - evidence_quality) + 0.25*mean(targets_inferred), capped). The
+objective correlation matrix has participation ratio ~3.24 of 5 -> the five nominal objectives carry ~3
+independent trade-off dimensions; the evidence axis is counted ~twice.
+
+Implication (invariant 6): uncertainty is a candidate to drop or merge; the vector is partially padded.
+FLAGGED, not silently fixed (changing the objective set is a separate contract decision). Refines report
+271 (selectivity holds against the nominal 5-dim null; effective trade-off is leaner) without overturning.
+Does NOT reopen M5 (reporting all metrics still holds). Methodological ledger unchanged 6 CLOSED / 2
+PARTIAL / 1 OPEN. MEASURED; Spearman dependency-light numpy (reused from 273); no PMID (census 398/398).
+Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal).
+CP-250.
