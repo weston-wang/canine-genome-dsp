@@ -379,13 +379,23 @@ its criteria are met — not because code was written. Status is mirrored in
       stock, not a flow, so it set no throughput ceiling. The model LEANS to the capacity-reachable
       (scaffold) reading but on transferred constants and one unresolved quantity, so it is sub-bar:
       L6 stays PARTIAL, no clearance value set.
-- [ ] **Model the leading-edge barbed-end/membrane-crowding saturation.** Report 252 narrowed the
-      residual to one quantity: is the pseudopod leading edge already saturated for engaged barbed
-      ends per unit membrane? Below saturation a below-stall network gains velocity from more barbed
-      ends and G-actin (capacity reaches throughput -> scaffold -> clears); at saturation added
-      filaments cannot engage the membrane (capacity does not reach velocity -> fails). A branched-
-      network density/membrane-engagement model under a trained-capacity increase would decide it.
-      Modeling question, not measurement.
+- [x] **Model the leading-edge barbed-end/membrane-crowding saturation.** DONE at report 254.
+      Neither saturation mode holds: steric headroom is one to two orders (observed ~1e2-1e3/um^2 vs
+      ceiling ~2e4/um^2 for 7 nm filaments), and monomer competition is relieved because the
+      trained-capacity axis raises the G-actin pool as well as Arp2/3 nucleation (Bieling et al. 2016;
+      PMID 34740960). With report 252's below-stall result the residual resolves in the SCAFFOLD
+      direction: capacity reaches throughput. This completes the flux chain -- every biophysical leg
+      of report 169's conservative reading (induction 250, contact 252, saturation 254) now leans
+      scaffold. It does NOT close the route (see next item): the flux-modelling line's terminal state
+      is favourable-but-sub-bar.
+- [ ] **The flux chain is favourable but cannot close L6 from modelling alone (terminal state).**
+      Report 254 recorded this. The chain does not meet the bar for two reasons that are not
+      measurement-deferrals: (1) every constant is transferred human/in-vitro, none canine, and the
+      governing stratum's canine opsonin density is unmeasured; (2) report 169's attribution is
+      weighted by counted MEASURED convertibility titrations (two myosin, zero actin), and a modelled
+      convertibility argument does not overturn a measured balance under report 169's own rule.
+      Closing the priming arm needs a measured actin-throughput convertibility (or a canine datum) the
+      programme lacks; the modelling line cannot substitute for it. L6 stays PARTIAL faithfully.
 - [ ] **The binding stratum carries a MEASURED canine refutation of the direct arm (PMID 40702997).**
       A BBB-penetrant lomustine-containing regimen cleared the CSF 38-fold while the dog died with
       complete intraneural infiltration. This is real data that the direct-penetration arm does not

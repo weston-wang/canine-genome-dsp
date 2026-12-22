@@ -9117,3 +9117,33 @@ direction is unknown — a load-bearing optimism the arm's PARTIAL status alread
 the roadmap's "read report 160's limit 4" item. Census 301/318, `unowned_rate_literals` 1,
 `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — all unchanged.
 CP-228. Credit: reports 160 (PMID 32198351), 208, 246.
+
+---
+
+## Report 254 — the leading edge is not barbed-end saturated; the flux chain's terminal state
+
+Module `l6_the_edge_is_not_barbed_end_saturated`. Resolves the residual report 252 named: is the
+pseudopod leading edge saturated for force-transmitting barbed ends?
+
+**Neither saturation mode holds.** Steric: close-packing ~7 nm filaments gives a ceiling ~2e4 barbed
+ends/µm²; observed leading-edge density is ~1e2–1e3/µm², one to two orders below — headroom to add
+ends. Monomer competition: adding ends at a fixed G-actin pool would not raise velocity, but the
+trained-capacity axis raises the pool and profilin-actin as well as Arp2/3 nucleation (PMID 34740960),
+and branched networks adapt density to load (Bieling et al., Cell 2016) — the competition is relieved
+by the same axis that adds the ends. With report 252's below-stall result, the residual resolves **in
+the scaffold direction**: a capacity increase reaches the basal, myosin-independent throughput.
+
+**The flux chain's terminal state.** Every biophysical leg of report 169's conservative reading now
+leans scaffold — induction fast (250), not contact-limited (252), not edge-saturated/below stall
+(254). It still does **not** close the route, for two explicit, non-deferral reasons: (1) every
+constant is transferred, none canine, and the governing stratum's canine opsonin density is
+unmeasured; (2) report 169's attribution is weighted by counted measured convertibility titrations —
+two for myosin, zero for the actin stage — and a *modelled* convertibility argument does not overturn
+a *measured* balance under report 169's own rule. A rigorous model landing favourable but sub-bar is
+reported as it stands (invariant 7).
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `unowned_rate_literals`
+1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-229.
+Credit: reports 169, 250, 252; transferred actin-network mechanics (Mogilner & Oster 1996; Bieling
+et al. 2016).

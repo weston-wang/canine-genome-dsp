@@ -35950,3 +35950,86 @@ def test_253_sets_no_clearance_value_and_moves_no_route() -> None:
     claim = cell_class_claim()
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.provenance.scope == "population"
+
+
+def test_254_the_edge_has_steric_headroom() -> None:
+    """Observed barbed-end density is one to two orders below the steric ceiling for 7 nm filaments."""
+    from canine_onc.escape.l6_the_edge_is_not_barbed_end_saturated import (
+        steric_barbed_end_ceiling_per_um2,
+        the_edge_has_steric_headroom,
+    )
+
+    # Square-packed ceiling: 1/(7nm)^2 * 1e6 = ~20408 /um^2.
+    assert steric_barbed_end_ceiling_per_um2(7.0) == pytest.approx(1.0e6 / 49.0)
+    s = the_edge_has_steric_headroom()
+    assert s["not_sterically_saturated"] is True
+    # Even at the high observed density (1e3), headroom exceeds 10x.
+    assert s["headroom_factor_at_high_density"] > 10.0
+    with pytest.raises(ValueError):
+        steric_barbed_end_ceiling_per_um2(0.0)
+
+
+def test_254_monomer_competition_is_relieved_by_the_capacity_axis() -> None:
+    """Adding barbed ends is not monomer-starved because capacity raises the pool too."""
+    from canine_onc.escape.l6_the_edge_is_not_barbed_end_saturated import (
+        capacity_raises_both_nucleation_and_monomer_pool,
+    )
+
+    m = capacity_raises_both_nucleation_and_monomer_pool()
+    assert m["the_competition_is_relieved_by_the_same_axis_that_adds_the_ends"] is True
+
+
+def test_254_the_residual_resolves_in_the_scaffold_direction() -> None:
+    """Steric headroom + relieved competition + below-stall => capacity reaches velocity."""
+    from canine_onc.escape.l6_the_edge_is_not_barbed_end_saturated import (
+        the_saturation_residual_is_resolved_favourably,
+    )
+
+    r = the_saturation_residual_is_resolved_favourably()
+    assert r["not_sterically_saturated"] is True
+    assert r["monomer_competition_relieved"] is True
+    assert r["edge_runs_below_stall"] is True
+    assert r["capacity_reaches_velocity"] is True
+    assert r["the_residual_report_252_named_is_resolved"] == "scaffold direction"
+
+
+def test_254_the_flux_chain_is_resolved_but_sub_bar() -> None:
+    """Every leg leans scaffold, read live from reports 252; it still does not close."""
+    from canine_onc.escape.l6_the_edge_is_not_barbed_end_saturated import (
+        the_flux_chain_is_now_resolved_but_sub_bar,
+    )
+
+    t = the_flux_chain_is_now_resolved_but_sub_bar()
+    assert t["every_leg_leans_scaffold"] is True
+    assert t["report_252_named_this_as_the_last_escape"] is True
+    assert t["report_252_contact_leg_ruled_out"] is True
+    assert t["this_is_the_terminal_state_of_the_flux_modelling_line"] is True
+    assert t["route_verdict"] == "PARTIAL"
+    assert "transferred" in t["why_it_does_not_close"]
+
+
+def test_254_sets_no_clearance_value_and_moves_no_route() -> None:
+    """Favourable on every leg, yet L6 stays PARTIAL and the booleans are untouched."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_edge_is_not_barbed_end_saturated import (
+        decide_the_edge_saturation,
+        edge_saturation_claim,
+        what_this_edge_model_does_not_establish,
+    )
+
+    d = decide_the_edge_saturation()
+    assert d["capacity_reaches_velocity"] is True
+    assert d["route_moved"] is False
+    assert d["route_verdict"] == "PARTIAL"
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert d["rate_assigned"] is None
+
+    binding = binding_subcompartment()
+    assert binding.cleared_systemically is False
+    assert binding.is_served_under_the_bar is False
+
+    limits = what_this_edge_model_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    claim = edge_saturation_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"

@@ -3748,6 +3748,14 @@
         "falsifier": "A measured fractional phagocytosis-index increase in primary (or canine) microglia that differs materially from the THP-1 bracket would replace the stipulated magnitude; a measured microglial magnitude at or above the THP-1 value would remove the adverse-direction concern.",
         "limits": "Direction unmeasured; the detector assigns none. Existence measured in primary microglia, not canine. Applied to report 160's bracket only, not swept across the package. A corrected magnitude would not by itself close the route (the binding-stratum conjunct is unmet for the separate reasons reports 169 and 252 give). Sets no clearance value, moves no route.",
         "report": "reports/253_the_magnitude_is_a_cell_class_transfer.md"
+      },
+      {
+        "id": "CP-229",
+        "claim": "L6 (lymphoma immunophagocytic priming arm): the pseudopod leading edge is not barbed-end saturated -- observed density (~1e2-1e3/um^2) is one to two orders below the steric ceiling (~2e4/um^2 for 7 nm filaments) and monomer competition is relieved because the trained-capacity axis raises the G-actin pool as well as Arp2/3 nucleation. With report 252's below-stall result this resolves report 252's residual in the scaffold direction. Every biophysical leg of report 169's conservative reading now leans scaffold, yet the route stays PARTIAL: the flux-modelling line is favourable-but-sub-bar.",
+        "evidence": "l6_the_edge_is_not_barbed_end_saturated.decide_the_edge_saturation(): not_sterically_saturated, capacity_reaches_velocity, flux_modelling_line_terminal; reads report 252's below-stall and contact results live. Transferred actin-network mechanics (Mogilner & Oster 1996; Bieling et al., Cell 2016); trained-capacity axis PMID 34740960; attribution/titration weighting report 169 (PMID 18332220, 34740960).",
+        "falsifier": "A measured actin-throughput convertibility titration in a trained (ideally canine) microglial phagocytic cup -- the kind report 169 has for myosin and lacks for the actin stage -- would either confirm the scaffold reading (and could move the route) or refute it. A measured leading-edge barbed-end density near the steric ceiling would restore the saturation escape.",
+        "limits": "Every constant transferred, none canine; governing-stratum canine opsonin density unmeasured. Monomer-competition relief argued, not quantified. A modelled convertibility does not overturn report 169's measured titration balance. Sets no clearance value, moves no route; concerns the immunophagocytic arm only (the direct arm carries a separate MEASURED canine refutation, PMID 40702997).",
+        "report": "reports/254_the_edge_is_not_barbed_end_saturated.md"
       }
     ],
     "proposed": [

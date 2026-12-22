@@ -7457,3 +7457,20 @@ Module `l6_the_magnitude_is_a_cell_class_transfer`. First effector-cell-class de
   microglia (PMID 32198351) — not canine microglia; the species transfer is the ordinary declared one.
 - **The detector is applied to report 160's bracket only**, not swept across the package.
 - **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
+
+## Report 254 — the edge is not barbed-end saturated; the flux chain is favourable but sub-bar
+
+Module `l6_the_edge_is_not_barbed_end_saturated`. Resolves report 252's residual and states the flux
+chain's terminal state.
+
+- **The scaffold reading is leaned-to on every leg, not proven.** The flux chain (250, 252, 254) is
+  transferred, order-of-magnitude biophysics; report 169's measured titration balance still tilts to
+  myosin, and a modelled convertibility argument does not overturn a measured titration.
+- **All constants transferred, none canine.** Barbed-end density, filament diameter, network
+  mechanics are human/in-vitro; the governing stratum's canine opsonin density is unmeasured.
+- **The monomer-competition relief is argued, not quantified.** The split between the capacity axis's
+  nucleation and pool terms in a trained microglial cup is not measured.
+- **A measured actin-throughput convertibility would change the picture** — and it is exactly what
+  the programme lacks; the flux chain does not manufacture it. The chain's terminal state is that
+  modelling cannot substitute for that measurement.
+- **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
