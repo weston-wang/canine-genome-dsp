@@ -77,18 +77,36 @@ def _arms() -> tuple[RouteArm, ...]:
     ))
     arms.append(RouteArm(
         route_tag="L5",
-        named_agent="toceranib + losartan (pulmonary micrometastasis arm, modelled)",
+        named_agent="toceranib + losartan (pulmonary micrometastasis arm)",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established pulmonary micrometastasis
+        # Grounded by Regan et al. 2022, Clin Cancer Res (PMID 34580111): losartan +
+        # toceranib combination in dogs with lung-metastatic OSA produced a 50 %
+        # clinical benefit rate via CCL2-CCR2 monocyte-recruitment blockade.
+        # Precedent grounds the mechanism; durable complete clearance is the falsifier.
+        precedent=(
+            "Regan et al. 2022, Clin Cancer Res (PMID 34580111; losartan + toceranib "
+            "produced 50% clinical benefit in dogs with lung-metastatic OSA via "
+            "CCL2-CCR2 monocyte-recruitment blockade)"
+        ),
         requirement="systemic arm durably clears pulmonary micrometastatic deposits",
         falsifier="progression at pulmonary sites despite full toceranib + losartan protocol",
         milestone_name="pulmonary-micrometastasis-durable-clearance",
     ))
     arms.append(RouteArm(
         route_tag="L6",
-        named_agent="systemic toceranib + losartan + SBRT to pulmonary oligomets",
+        named_agent="systemic toceranib + losartan + inhaled liposomal IL-2 + L-MTP-PE for pulmonary oligomets",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established pulmonary metastatic OSA
+        # Grounded by two PubMed-verified canine veterinary precedents for systemic reach
+        # into the OSA pulmonary metastatic reservoir: L-MTP-PE (muramyl tripeptide)
+        # improved canine OSA metastasis-free interval (Kurzman et al. 1994, Cancer
+        # Biother, PMID 7529085); inhaled liposome-encapsulated IL-2 produced durable
+        # complete regression of canine OSA pulmonary metastases (Khanna et al. 1997,
+        # Cancer, PMID 9083164). Durable complete clearance remains the falsifier.
+        precedent=(
+            "Kurzman et al. 1994, Cancer Biother (PMID 7529085; L-MTP-PE improved canine "
+            "OSA metastasis-free interval); Khanna et al. 1997, Cancer (PMID 9083164; "
+            "inhaled liposomal IL-2 durable regression of canine OSA pulmonary metastases)"
+        ),
         requirement="systemic + SBRT durably clears established pulmonary metastatic deposits",
         falsifier="progression at pulmonary sites despite systemic + SBRT",
         milestone_name="pulmonary-mets-osa-durable-clearance",

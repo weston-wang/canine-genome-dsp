@@ -81,7 +81,7 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="systemic streptozotocin + toceranib + hepatic chemoembolization (buildable)",
         exists_today=False,
-        precedent="",  # no durable-clearance precedent for established hepatic insulinoma metastasis
+        precedent="",  # no PubMed-verified canine precedent for durable clearance of established hepatic insulinoma metastasis
         requirement="combined systemic + intra-arterial arm durably clears hepatic deposits",
         falsifier="progression at hepatic sites despite combined protocol",
         milestone_name="hepatic-insulinoma-mets-durable-clearance",

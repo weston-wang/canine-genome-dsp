@@ -89,7 +89,7 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="systemic toceranib + intraperitoneal chemotherapy for carcinomatosis",
         exists_today=False,
-        precedent="",  # no durable-clearance precedent for established canine carcinomatosis
+        precedent="",  # no PubMed-verified canine precedent for durable clearance of established canine carcinomatosis
         requirement="systemic + intraperitoneal durably clears peritoneal/distant reservoir",
         falsifier="progression at peritoneal/distant sites despite combined protocol",
         milestone_name="carcinomatosis-durable-clearance",

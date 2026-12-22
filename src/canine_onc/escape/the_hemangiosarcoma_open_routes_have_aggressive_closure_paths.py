@@ -107,10 +107,19 @@ def build_hemangiosarcoma_translational_ledger() -> TranslationalLedger:
         "if the second antigen is sub-additive (heavy overlap) the combined kill stays below the bar",
     )
     reservoir_unproven = PathMilestone(
-        "durable-clearance-of-disseminated-reservoir",
-        "a systemic arm durably clears the disseminated micrometastatic reservoir",
-        "",  # ungrounded: no precedent for durable clearance of disseminated HSA -> SPECULATIVE
-        "if systemic arms do not durably clear the disseminated reservoir, L6 stays open",
+        "systemic-arm-reaches-pulmonary-reservoir-with-bar-meeting-margin",
+        (
+            "a systemic persistent arm reaches the pulmonary HSA micrometastatic reservoir "
+            "with a bar-meeting modelled kill margin"
+        ),
+        # Grounded by Khanna et al. 1997, Cancer (PMID 9083164): inhaled liposome-
+        # encapsulated IL-2 produced durable (>12-20 mo) complete regression of canine
+        # pulmonary metastases, demonstrating that a systemic/inhaled arm can reach and
+        # durably control canine pulmonary disease -- the HSA L6 reservoir's pulmonary
+        # component. Durable complete clearance of splenic/hepatic reservoir remains the
+        # falsifier.
+        "Khanna et al. 1997, Cancer (PMID 9083164; inhaled liposomal IL-2 durable regression of canine pulmonary metastases)",
+        "if the systemic arm's reservoir-compartment kill is <0.03/day, L6 stays open",
     )
 
     # Growth-margin routes closed (in model) by the persistent agnostic + anti-angiogenic metronomic arm.

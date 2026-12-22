@@ -101,7 +101,7 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="systemic toceranib + metronomic for distant metastatic disease",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for distant pheochromocytoma metastasis
+        precedent="",  # no PubMed-verified canine precedent for durable clearance of distant pheochromocytoma metastasis
         requirement="systemic arm durably clears established hepatic/pulmonary deposits",
         falsifier="progression at distant sites despite systemic program",
         milestone_name="distant-pheochromocytoma-mets-durable-clearance",

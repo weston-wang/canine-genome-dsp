@@ -83,7 +83,7 @@ def _arms() -> tuple[RouteArm, ...]:
         route_tag="L6",
         named_agent="iliac RT + systemic toceranib for established distant metastasis",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established distant AGASACA mets
+        precedent="",  # no PubMed-verified canine precedent for durable clearance of established distant AGASACA mets
         requirement="systemic + RT durably clears established distant (pulmonary/hepatic) deposits",
         falsifier="progression at distant sites despite systemic toceranib + chemotherapy",
         milestone_name="distant-mets-durable-clearance",

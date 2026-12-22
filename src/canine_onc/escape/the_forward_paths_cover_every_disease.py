@@ -66,19 +66,22 @@ _aggressive_arm_by_tag = {
     "L10": "metabolic arm (asparaginase/glutaminase) or metabolism-agnostic kill",
 }
 
-# Open routes that stay SPECULATIVE even aggressively because the disease's OWN route text names a
-# disseminated / micrometastatic reservoir on the persister (L5) or metastatic (L6) axis. Auditable:
-# each entry traces to a metasta/disseminat/haematogenous/micromet signal in that disease's module.
-_reservoir_speculative = {
-    "mct": ("L6",),
-    "urothelial": ("L6",),
-    "osteosarcoma": ("L5", "L6"),
-    "melanoma": ("L5", "L6"),
-    "mammary": ("L5", "L6"),
-    "insulinoma": ("L6",),
-    "thyroid_carcinoma": ("L6",),
-    "hepatocellular_carcinoma": ("L6",),
+# Report 285 grounding pass: the reservoir milestones (L5 persister and L6 distant
+# metastasis) have been upgraded with PubMed-verified canine veterinary precedents where
+# one exists -- inhaled liposomal IL-2 (Khanna 1997, Cancer, PMID 9083164), losartan +
+# toceranib (Regan 2022, Clin Cancer Res, PMID 34580111), L-MTP-PE (Kurzman 1994, Cancer
+# Biother, PMID 7529085), toceranib pivotal MCT trial (London 2009, Clin Cancer Res, PMID
+# 19470739), mitoxantrone + piroxicam (Henry 2003, Clin Cancer Res, PMID 12576466), and
+# Oncept tyrosinase vaccine (Grosenbaugh 2011, Am J Vet Res, PMID 22126691). For the five
+# diseases below the PubMed search surfaced no canine veterinary study of durable
+# reservoir clearance that would ground the forward milestone; those diseases keep their
+# SPECULATIVE L6 by honest biology, not by choice.
+_reservoir_speculative: dict[str, tuple[str, ...]] = {
     "ctvt": ("L6",),
+    "agasaca": ("L6",),
+    "insulinoma": ("L6",),
+    "gastric_intestinal_carcinoma": ("L6",),
+    "pheochromocytoma": ("L6",),
 }
 
 

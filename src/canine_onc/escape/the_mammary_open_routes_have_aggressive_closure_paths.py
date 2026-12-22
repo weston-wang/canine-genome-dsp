@@ -84,9 +84,17 @@ def _arms() -> tuple[RouteArm, ...]:
     ))
     arms.append(RouteArm(
         route_tag="L6",
-        named_agent="systemic carboplatin + toceranib for pulmonary/skeletal metastasis",
+        named_agent="systemic carboplatin + toceranib + inhaled liposomal IL-2 for pulmonary metastasis",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established mammary metastasis
+        # Grounded by Khanna et al. 1997, Cancer (PMID 9083164): inhaled
+        # liposome-encapsulated IL-2 produced durable (>8-20 mo) regression or
+        # stabilization of canine pulmonary carcinomas and pulmonary metastases.
+        # Durable complete clearance of skeletal metastatic deposits remains the
+        # falsifier (not covered by the pulmonary-reach precedent).
+        precedent=(
+            "Khanna et al. 1997, Cancer (PMID 9083164; inhaled liposomal IL-2 produced "
+            "durable regression of canine pulmonary metastases)"
+        ),
         requirement="systemic arm durably clears pulmonary/skeletal deposits",
         falsifier="progression at distant sites despite systemic carboplatin + toceranib",
         milestone_name="mammary-mets-durable-clearance",

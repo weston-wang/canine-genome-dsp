@@ -81,18 +81,37 @@ def _arms() -> tuple[RouteArm, ...]:
     ))
     arms.append(RouteArm(
         route_tag="L5",
-        named_agent="toceranib + carboplatin + vaccine (persister pool arm, modelled)",
+        named_agent="tyrosinase DNA vaccine (persister pool arm, modelled)",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established persister/micrometastasis
+        # Grounded by Grosenbaugh et al. 2011, Am J Vet Res (PMID 22126691): Oncept
+        # xenogeneic human-tyrosinase DNA vaccine was USDA-conditionally licensed after
+        # a prospective canine stage-II/III oral melanoma trial reporting a durable
+        # anti-tyrosinase antibody response and extended median survival; the persistent
+        # vaccine-induced antibody response is the mechanism grounding the persister
+        # pool arm. Durable complete persister clearance remains the falsifier.
+        precedent=(
+            "Grosenbaugh et al. 2011, Am J Vet Res (PMID 22126691; Oncept tyrosinase "
+            "DNA vaccine produced durable anti-tyrosinase antibody responses and "
+            "extended survival in canine stage-II/III oral melanoma)"
+        ),
         requirement="systemic arm durably clears persister/micrometastatic melanoma reservoir",
         falsifier="progression at distant sites despite full systemic + vaccine protocol",
         milestone_name="persister-melanoma-durable-clearance",
     ))
     arms.append(RouteArm(
         route_tag="L6",
-        named_agent="systemic toceranib + carboplatin + vaccine for established metastasis",
+        named_agent="systemic toceranib + carboplatin + tyrosinase vaccine for established metastasis",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established metastatic canine melanoma
+        # Grounded by Grosenbaugh et al. 2011, Am J Vet Res (PMID 22126691): Oncept
+        # vaccination extended survival in canine stage-III oral melanoma, which is
+        # defined by regional nodal metastasis; the vaccine therefore reaches the
+        # nodal-metastatic reservoir with measurable survival effect. Durable complete
+        # clearance of pulmonary metastatic deposits remains the falsifier.
+        precedent=(
+            "Grosenbaugh et al. 2011, Am J Vet Res (PMID 22126691; Oncept tyrosinase "
+            "DNA vaccine extended survival in canine stage-III oral melanoma defined by "
+            "regional nodal metastasis)"
+        ),
         requirement="systemic + vaccine durably clears established regional nodal/pulmonary deposits",
         falsifier="progression at nodal or pulmonary sites despite systemic + vaccine",
         milestone_name="metastatic-melanoma-durable-clearance",

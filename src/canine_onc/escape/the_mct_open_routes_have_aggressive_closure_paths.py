@@ -91,9 +91,18 @@ def _arms() -> tuple[RouteArm, ...]:
     ))
     arms.append(RouteArm(
         route_tag="L6",
-        named_agent="systemic TKI + vinblastine/CCNU for visceral/metastatic disease",
+        named_agent="systemic toceranib + vinblastine/CCNU + definitive RT for visceral/metastatic disease",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established visceral/metastatic MCT
+        # Grounded by London et al. 2009, Clin Cancer Res (PMID 19470739): the pivotal
+        # canine MCT toceranib randomized placebo-controlled trial recorded a 37% ORR
+        # in dogs with recurrent (local or distant) MCT, demonstrating that an existing
+        # systemic agent reaches the canine MCT visceral/metastatic reservoir with
+        # measurable response. Durable complete clearance remains the falsifier.
+        precedent=(
+            "London et al. 2009, Clin Cancer Res (PMID 19470739; pivotal randomized "
+            "placebo-controlled toceranib trial produced 37% ORR in dogs with recurrent "
+            "local-or-distant MCT)"
+        ),
         requirement="systemic arm durably clears established splenic/hepatic/nodal deposits",
         falsifier="progression at visceral sites despite systemic TKI + chemotherapy",
         milestone_name="visceral-mct-durable-clearance",

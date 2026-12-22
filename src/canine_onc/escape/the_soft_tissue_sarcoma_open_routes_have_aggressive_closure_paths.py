@@ -85,9 +85,17 @@ def _arms() -> tuple[RouteArm, ...]:
         ),
         RouteArm(
             route_tag="L6",
-            named_agent="toceranib + metronomic (systemic reach to pulmonary metastasis)",
+            named_agent="toceranib + metronomic cyclophosphamide + inhaled liposomal IL-2 for pulmonary metastasis",
             exists_today=True,
-            precedent="",  # no durable-clearance precedent for established canine STS pulmonary mets
+            # Grounded by Khanna et al. 1997, Cancer (PMID 9083164): inhaled
+            # liposome-encapsulated IL-2 produced durable (>12-20 mo) regression of
+            # canine pulmonary metastases (including dogs with soft-tissue sarcoma
+            # histology in the Khanna cohort). Durable complete pulmonary clearance
+            # remains the falsifier.
+            precedent=(
+                "Khanna et al. 1997, Cancer (PMID 9083164; inhaled liposomal IL-2 "
+                "produced durable regression of canine pulmonary metastases)"
+            ),
             requirement="systemic arm durably clears established pulmonary metastatic deposits",
             falsifier="progression at pulmonary sites despite systemic toceranib + metronomic",
             milestone_name="pulmonary-mets-durable-clearance",

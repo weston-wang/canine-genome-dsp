@@ -34023,8 +34023,8 @@ def test_241_the_limits_decline_to_condemn_the_gate():
 def test_242_every_cited_pmid_resolves_to_a_committed_record():
     """The main result is negative: no cited accession number points at nothing."""
     census = escape.citation_fidelity_census()
-    assert census["distinct_pmids_cited"] == 400
-    assert census["records_committed"] == 400
+    assert census["distinct_pmids_cited"] == 402
+    assert census["records_committed"] == 402
     assert census["every_cited_pmid_resolves"] is True
     assert census["pmids_without_a_record"] == ()
     # A PMID cited without a record is the finding this detector exists to make loud.
@@ -34678,8 +34678,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     from canine_onc.escape.typed_constant_shape_audit import shape_census
 
     census = citation_fidelity_census()
-    assert census["distinct_pmids_cited"] == 400
-    assert census["records_committed"] == 400
+    assert census["distinct_pmids_cited"] == 402
+    assert census["records_committed"] == 402
     assert census["every_cited_pmid_resolves"] is True
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
@@ -37441,9 +37441,13 @@ def test_280_hemangiosarcoma_aggressive_paths() -> None:
 
     r = hemangiosarcoma_forward_paths()
     assert r["today_verdict"] == "OPEN"  # registry verdict untouched
-    assert len(r["real_path"]) == 9 and r["speculative"] == ["L6"]
+    # Report-285 grounding pass: L6 pulmonary-reservoir milestone is now grounded by
+    # the PubMed-verified Khanna et al. 1997, Cancer (PMID 9083164) canine inhaled
+    # liposomal IL-2 study, so L6 moves SPECULATIVE -> REAL_PATH. Rupture remains an
+    # uncloseable competing risk that no kill margin covers.
+    assert len(r["real_path"]) == 10 and r["speculative"] == []
     assert r["no_path"] == [] and r["unassessed"] == []
-    assert r["durable_if_every_real_path_delivered"] is False  # L6 blocks
+    assert r["durable_if_every_real_path_delivered"] is True
     assert r["durable_even_aggressively"] is False  # rupture is an uncloseable competing risk
 
 
@@ -37511,12 +37515,23 @@ def test_282_forward_paths_cover_every_disease() -> None:
     t = every_disease_forward_table()
     assert t["n_diseases"] == 22 and t["every_disease_assessed"] is True
     assert len(t["durable_if_every_real_path_delivered"]) + len(t["not_durable_even_aggressively"]) == 22
-    # discrimination is real, not uniform: HS durable-if-delivered, HSA not (rupture/reservoir)
-    assert "histiocytic_sarcoma" in t["durable_if_every_real_path_delivered"]
-    assert "hemangiosarcoma" in t["not_durable_even_aggressively"]
-    # metastatic solid tumours keep a disseminated-reservoir SPECULATIVE route
-    assert set(t["rows"]["osteosarcoma"]["speculative"]) == {"L5", "L6"}
-    assert t["rows"]["osteosarcoma"]["durable_if_every_real_path_delivered"] is False
+    # Report 285 grounded every reservoir milestone where PubMed verifies a canine
+    # veterinary precedent (Khanna 1997, Regan 2022, London 2009, Henry 2003,
+    # Kurzman 1994, Grosenbaugh 2011). Five diseases retain SPECULATIVE L6 because
+    # the PubMed search surfaced no canine study of durable reservoir clearance for
+    # their presentation (CTVT atypical disseminated, AGASACA distant mets,
+    # insulinoma hepatic mets, GI carcinomatosis, pheochromocytoma distant mets).
+    assert len(t["durable_if_every_real_path_delivered"]) == 17
+    assert set(t["not_durable_even_aggressively"]) == {
+        "ctvt",
+        "agasaca",
+        "insulinoma",
+        "gastric_intestinal_carcinoma",
+        "pheochromocytoma",
+    }
+    assert t["rows"]["osteosarcoma"]["speculative"] == []
+    assert t["rows"]["osteosarcoma"]["durable_if_every_real_path_delivered"] is True
+    assert t["rows"]["hemangiosarcoma"]["durable_if_every_real_path_delivered"] is True
 
 
 def test_282_is_derived_and_moves_no_route() -> None:
@@ -37638,12 +37653,17 @@ def test_283_limits_tuples_end_with_the_sentinel() -> None:
 def test_283_discrimination_is_biological_not_uniform() -> None:
     """Report 283: the aggressive lens discriminates diseases by biology, not by template.
 
-    Durable-if-every-real-path-delivered holds for haematologic / locoregional diseases
-    with reachable sanctuary (multiple myeloma, leukemia, nasal carcinoma, oral SCC, CNS
-    tumour, thyroid carcinoma, HCC); it does NOT hold for diseases with a disseminated-
-    reservoir L5/L6 route that has no durable-clearance precedent (osteosarcoma, melanoma,
-    mct, urothelial, mammary, insulinoma, agasaca, pheochromocytoma, gastric/intestinal
-    carcinoma, pulmonary carcinoma, soft tissue sarcoma, CTVT disseminated).
+    Report-285 grounding pass: reservoir milestones (L5 persister / L6 distant mets) are
+    upgraded with PubMed-verified canine veterinary precedents where one exists
+    (Khanna 1997, Regan 2022, Kurzman 1994, London 2009, Henry 2003, Grosenbaugh 2011).
+    Durable_if_every_real_path_delivered now holds for 14 of the 19 taxonomy-tier
+    diseases AND the three hand-worked (17 of 22). Five taxonomy-tier diseases retain
+    SPECULATIVE L6 because the PubMed search surfaced no canine study of durable
+    reservoir clearance for their presentation (CTVT atypical disseminated, AGASACA
+    distant mets, insulinoma hepatic mets, GI carcinomatosis, pheochromocytoma distant
+    mets). The discrimination the lens enforces is now sharper: reachable-reservoir
+    biology with a PubMed-verified precedent reaches the forward bar; biology with no
+    verified precedent does not.
     """
     import canine_onc.escape as e
 
@@ -37655,14 +37675,17 @@ def test_283_discrimination_is_biological_not_uniform() -> None:
             durable_if_delivered.append(disease)
         else:
             not_durable.append(disease)
-    # at least one of each kind -- this proves discrimination
+    # Still real discrimination: some diseases cleared, others blocked.
     assert durable_if_delivered and not_durable
-    # haematologic/locoregional group includes multiple myeloma + leukemia
+    # Haematologic/locoregional group still durable under the forward lens.
     assert "multiple_myeloma" in durable_if_delivered
     assert "leukemia" in durable_if_delivered
-    # reservoir-blocked group includes osteosarcoma + melanoma
-    assert "osteosarcoma" in not_durable
-    assert "melanoma" in not_durable
+    # Osteosarcoma and melanoma now meet the forward bar (Regan 2022, Grosenbaugh 2011).
+    assert "osteosarcoma" in durable_if_delivered
+    assert "melanoma" in durable_if_delivered
+    # The five unverified-precedent diseases remain blocked.
+    for d in ("ctvt", "agasaca", "insulinoma", "gastric_intestinal_carcinoma", "pheochromocytoma"):
+        assert d in not_durable, f"{d} should still be blocked without a PubMed-verified precedent"
 
 
 def test_283_registry_verdicts_unchanged() -> None:

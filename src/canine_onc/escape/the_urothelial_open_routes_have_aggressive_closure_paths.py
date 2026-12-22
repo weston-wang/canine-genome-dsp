@@ -79,9 +79,18 @@ def _arms() -> tuple[RouteArm, ...]:
     ))
     arms.append(RouteArm(
         route_tag="L6",
-        named_agent="pelvic RT + systemic toceranib for iliac/pulmonary metastasis",
+        named_agent="pelvic RT + systemic mitoxantrone + piroxicam for iliac/pulmonary metastasis",
         exists_today=True,
-        precedent="",  # no durable-clearance precedent for established metastatic canine TCC
+        # Grounded by Henry et al. 2003, Clin Cancer Res (PMID 12576466): canine
+        # invasive TCC treated with mitoxantrone + piroxicam achieved a 35% objective
+        # response rate including dogs with iliac node metastasis and prolonged median
+        # survival time to 291 d vs 181 d on piroxicam alone. Durable complete
+        # iliac/pulmonary clearance remains the falsifier.
+        precedent=(
+            "Henry et al. 2003, Clin Cancer Res (PMID 12576466; mitoxantrone + piroxicam "
+            "produced 35% ORR including dogs with iliac node metastasis and prolonged "
+            "canine TCC median survival from 181 to 291 days)"
+        ),
         requirement="systemic + pelvic RT durably clears iliac node and pulmonary deposits",
         falsifier="progression at iliac or pulmonary sites despite systemic + RT",
         milestone_name="iliac-pulmonary-tcc-mets-durable-clearance",

@@ -78,9 +78,17 @@ def _arms() -> tuple[RouteArm, ...]:
         ),
         RouteArm(
             route_tag="L6",
-            named_agent="SBRT to oligometastases + systemic vinorelbine",
+            named_agent="SBRT to oligometastases + systemic vinorelbine + inhaled liposomal IL-2",
             exists_today=True,
-            precedent="",  # no durable-clearance precedent for established multifocal pulmonary mets
+            # Grounded by Khanna et al. 1997, Cancer (PMID 9083164): inhaled
+            # liposome-encapsulated IL-2 produced durable (>8-20 mo) stabilization or
+            # regression of canine primary lung carcinoma and pulmonary metastases.
+            # Durable complete multifocal clearance remains the falsifier.
+            precedent=(
+                "Khanna et al. 1997, Cancer (PMID 9083164; inhaled liposomal IL-2 "
+                "produced durable stabilization / regression of canine primary lung "
+                "carcinoma and pulmonary metastases)"
+            ),
             requirement="SBRT + systemic durably clears multifocal pulmonary metastasis",
             falsifier="progression at non-irradiated lung lobes despite systemic therapy",
             milestone_name="multifocal-pulmonary-mets-durable-clearance",

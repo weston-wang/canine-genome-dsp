@@ -56,7 +56,7 @@ def _arms() -> tuple[RouteArm, ...]:
             route_tag="L6",
             named_agent="systemic vincristine + definitive radiation to any detectable sanctuary site",
             exists_today=True,
-            precedent="",  # no precedent for durable clearance of DISSEMINATED atypical CTVT
+            precedent="",  # no PubMed-verified canine precedent for durable clearance of DISSEMINATED atypical CTVT
             requirement="systemic plus RT durably clears disseminated reservoir in atypical presentations",
             falsifier="relapse at a disseminated reservoir site despite systemic plus RT",
             milestone_name="disseminated-atypical-ctvt-durable-clearance",
