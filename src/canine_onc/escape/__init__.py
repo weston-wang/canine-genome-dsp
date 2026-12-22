@@ -4197,6 +4197,12 @@ from canine_onc.escape.path_tracking_audit import (
     untracked_references,
     what_the_path_audit_does_not_establish,
 )
+from canine_onc.escape.per_disease_bars_19 import (
+    disease_bar,
+    disease_kill,
+    disease_net,
+    known_diseases,
+)
 from canine_onc.escape.persister import (
     PersisterKinetics,
     eradication_rate_cap,
@@ -6996,7 +7002,10 @@ __all__ = [
     "diffusion_time_days",
     "digoxin_measured_record",
     "discount_threshold_for_depth",
+    "disease_bar",
     "disease_calibration",
+    "disease_kill",
+    "disease_net",
     "diseased_nerve_permeability_claim",
     "displaced_fraction_required",
     "disseminated_stratum_is_refuted",
@@ -7223,6 +7232,7 @@ __all__ = [
     "kind_triage_table",
     "kinetic_ceiling",
     "kinetic_range_fraction",
+    "known_diseases",
     "l1_efflux_scope_resolution_claim",
     "l3_closes_under_composition",
     "l3_foundation_corrected",

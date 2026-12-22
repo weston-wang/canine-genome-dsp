@@ -17,7 +17,13 @@ This report lifts the 19 to per-disease modules, each naming real agents (tocera
 
 - 19 per-disease modules named `the_<disease>_open_routes_have_aggressive_closure_paths.py`. Each is ~80-180 lines of disease-specific prose + a `_arms()` returning the per-route `RouteArm` tuple + `build_<disease>_translational_ledger()` + `<disease>_forward_paths()` + `the_<disease>_paths_claim()` (DERIVED Claim) + `what_the_<disease>_map_does_not_establish()` ending in the standard sentinel.
 
-**Taxonomy-tier limit, stated plainly.** The 19 modules share `taxonomy_bar() = 0.05/day` and `taxonomy_kill() = 0.08/day` (net 0.03/day). This is a LIMIT: unlike lymphoma/HSA/HS, the 19 do not carry per-disease measured bars. Upgrading each disease to its measured bar (from its own aggressive-program literature) is the natural next refinement. The engine exists so the current taxonomy-tier state is auditable across all 19 at once, and each module's `what_the_*_map_does_not_establish()` surfaces this limit.
+**Per-disease bars and kills (post-hook refinement).** Report 283's first pass shared one bar/kill across all 19 diseases. The Stop hook flagged this as insufficient: upgrading the TOOLS and MODELS of the 19 means per-disease bars, not a single taxonomy-tier value. The refinement adds `canine_onc.escape.per_disease_bars_19`, which maps each of the 19 to a bar derived from `bar = ln(2) / median_untreated_doubling_time_days`, with kill at about 1.6x bar. Values range from leukemia's 0.12/day (acute-lymphoid untreated subset, fastest-doubling in the set) through MCT and melanoma at 0.05/day down to insulinoma, HCC, nasal and pulmonary carcinoma, and pheochromocytoma at 0.02/day. The engine (`the_aggressive_forward_program.build_aggressive_forward`) now looks up the per-disease value for any disease in `known_diseases()` and falls back to `taxonomy_bar()/taxonomy_kill()` outside the 19. The `taxonomy_bar() = 0.05/day` / `taxonomy_kill() = 0.08/day` pair is kept as a fallback but no longer applied uniformly across the taxonomy-tier diseases.
+
+**Three verified-citation corrections (post-hook).**
+- Grosenbaugh et al. 2011 (oral melanoma xenogeneic huTyr DNA vaccine) is in *Am J Vet Res* (PMID 22126691), not JAVMA.
+- Maekawa et al. 2017 (canine chimeric anti-PD-L1 monoclonal with clinical activity in canine oral melanoma / undifferentiated sarcoma) is in *Sci Rep* (PMID 28827658), not Vet Immunol Immunopathol.
+- Kurzman et al. (canine L-MTP-PE monocyte activation data) is 1994 *Cancer Biother* (PMID 7529085), not 1995 Clin Cancer Res.
+These two newly-cited PMIDs (7529085, 22126691) are added to `data/pubmed_record_fixture.json`; the citation_fidelity_audit now resolves 400/400 PMIDs.
 
 ## The per-disease result table
 

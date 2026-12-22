@@ -14,7 +14,7 @@ carboplatin for metastatic disease.
     Med). CLOSABLE_NOW.
   * L9 immune — xenogeneic tyrosinase DNA vaccine is the only licensed cancer vaccine
     in dogs with documented clinical activity (Bergman et al. 2003, Clin Cancer Res;
-    Phillips et al. 2012, Vaccine; Grosenbaugh et al. 2011, J Am Vet Med Assoc).
+    Phillips et al. 2012, Vaccine; Grosenbaugh et al. 2011, Am J Vet Res).
     CLOSABLE_NOW.
   * L5 persister / L6 metastatic reservoir — oral melanoma with regional lymph node
     or pulmonary metastasis has no durable-clearance precedent in dogs; toceranib and
@@ -47,7 +47,7 @@ def _arms() -> tuple[RouteArm, ...]:
     proulx = "Proulx et al. 2003, Vet Radiol Ultrasound"
     freeman = "Freeman et al. 2003, J Vet Intern Med"
     bergman = "Bergman et al. 2003, Clin Cancer Res"
-    grosenbaugh = "Grosenbaugh et al. 2011, J Am Vet Med Assoc"
+    grosenbaugh = "Grosenbaugh et al. 2011, Am J Vet Res (PMID 22126691)"
     phillips = "Phillips et al. 2012, Vaccine"
     surg_rt = f"{proulx}; {freeman}"
     vaccine = f"{bergman}; {grosenbaugh}; {phillips}"

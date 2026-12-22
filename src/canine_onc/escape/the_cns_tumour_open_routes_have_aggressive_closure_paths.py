@@ -22,7 +22,8 @@ for leptomeningeal spread.
     canine neuro-oncology (Hansen 2020). CLOSABLE_NOW.
   * L9 immune — toceranib and anti-PD-1 are buildable for canine glioma; the human
     PD-1 blockade precedent is substantial (Reardon et al. 2017, Neuro Oncol);
-    canine anti-PD-1 reagents exist (Maekawa et al. 2017, Vet Immunol Immunopathol)
+    a canine chimeric anti-PD-L1 monoclonal with clinical activity in canine oral
+    melanoma exists (Maekawa et al. 2017, Sci Rep)
     -> REAL_PATH.
 
 **The honest ceiling.** Meningioma with gross resection + adjuvant RT is durably
@@ -52,7 +53,7 @@ def _arms() -> tuple[RouteArm, ...]:
     hansen = "Hansen et al. 2020, J Vet Intern Med"
     mariani = "Mariani et al. 2015, J Vet Intern Med"
     reardon = "Reardon et al. 2017, Neuro Oncol (human PD-1 blockade in glioma)"
-    maekawa = "Maekawa et al. 2017, Vet Immunol Immunopathol (canine anti-PD-1 reagents)"
+    maekawa = "Maekawa et al. 2017, Sci Rep (canine chimeric anti-PD-L1 monoclonal)"
     rt_req = "brain RT at bar-meeting dose kills independent of signalling/apoptosis/metabolism"
     rt_fals = "in-field CNS progression despite full-dose brain RT"
     arms = []

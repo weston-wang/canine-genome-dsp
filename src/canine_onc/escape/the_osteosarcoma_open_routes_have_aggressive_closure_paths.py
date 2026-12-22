@@ -46,7 +46,7 @@ __all__ = [
 def _arms() -> tuple[RouteArm, ...]:
     berg = "Berg et al. 1995, J Am Vet Med Assoc"
     london = "London et al. 2012, Clin Cancer Res"
-    kurzman = "Kurzman et al. 1995, Clin Cancer Res (L-MTP-PE canine adjuvant)"
+    kurzman = "Kurzman et al. 1994, Cancer Biother (PMID 7529085; L-MTP-PE canine monocyte activation)"
     regan = "Regan et al. 2022, Clin Cancer Res (toceranib + losartan)"
     arms = []
     for tag, milestone in [

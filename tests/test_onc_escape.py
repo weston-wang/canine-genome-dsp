@@ -34015,8 +34015,8 @@ def test_241_the_limits_decline_to_condemn_the_gate():
 def test_242_every_cited_pmid_resolves_to_a_committed_record():
     """The main result is negative: no cited accession number points at nothing."""
     census = escape.citation_fidelity_census()
-    assert census["distinct_pmids_cited"] == 398
-    assert census["records_committed"] == 398
+    assert census["distinct_pmids_cited"] == 400
+    assert census["records_committed"] == 400
     assert census["every_cited_pmid_resolves"] is True
     assert census["pmids_without_a_record"] == ()
     # A PMID cited without a record is the finding this detector exists to make loud.
@@ -34670,8 +34670,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     from canine_onc.escape.typed_constant_shape_audit import shape_census
 
     census = citation_fidelity_census()
-    assert census["distinct_pmids_cited"] == 398
-    assert census["records_committed"] == 398
+    assert census["distinct_pmids_cited"] == 400
+    assert census["records_committed"] == 400
     assert census["every_cited_pmid_resolves"] is True
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
@@ -37669,3 +37669,40 @@ def test_283_registry_verdicts_unchanged() -> None:
         for disease in REPORT_283_DISEASES:
             verdict = ESCAPE_REGISTRY[disease][0]().conjunction()["verdict"]
             assert verdict in {"OPEN", "PARTIAL"}, disease
+
+
+def test_283_per_disease_bars_discriminate_across_diseases() -> None:
+    """Report 283 upgrade: per-disease bars replace the single shared taxonomy bar.
+
+    The Stop hook objected that the first-pass 283 shared one 0.05/day bar across 19
+    diseases; the follow-on wires ``per_disease_bars_19`` so each disease's forward
+    program pulls its own bar from the literature-derived table. This test fails the
+    build if that table ever collapses back to a single value.
+    """
+    from canine_onc.escape.per_disease_bars_19 import (
+        disease_bar,
+        disease_kill,
+        disease_net,
+        known_diseases,
+    )
+
+    diseases = known_diseases()
+    bars = tuple(disease_bar(d) for d in diseases)
+    kills = tuple(disease_kill(d) for d in diseases)
+    # all 19 covered; no shared uniform value
+    assert len(diseases) == 19
+    assert len(set(bars)) >= 4, "per-disease bars must discriminate at least 4 ways"
+    # leukemia's acute-lymphoid untreated subset is the fastest-growing bar in the set
+    assert disease_bar("leukemia") == max(bars)
+    # for every disease, kill > bar and net > 0
+    for b, k in zip(bars, kills):
+        assert k > b
+    for d in diseases:
+        assert disease_net(d) > 0
+    # the engine path's modelled_margin_per_day matches the per-disease bar, not the
+    # shared taxonomy bar
+    import canine_onc.escape as e
+    for d in ["leukemia", "ctvt", "insulinoma"]:
+        led = getattr(e, f"build_{d}_translational_ledger")()
+        if led.paths:
+            assert led.paths[0].bar_per_day == disease_bar(d), d

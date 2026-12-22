@@ -13,12 +13,14 @@ in boilerplate. The engine closes no route and grades nothing beyond what
 ``path_to_closure`` already does; it is a convenience constructor that takes a list of
 ``RouteArm`` specs and builds a ``TranslationalLedger`` for the disease.
 
-**The taxonomy-tier limit, stated plainly.** The 19 disease modules share one bar
-(0.05/day) and one aggregate aggressive-program kill (0.08/day). This is a LIMIT, not a
-measurement: unlike the three hand-worked diseases, the 19 do not carry a per-disease
-measured bar. Upgrading each disease to its measured bar (from its own aggressive-program
-literature) is the natural follow-on. This engine exists so the current taxonomy-tier
-state is auditable across all 19 at once.
+**Per-disease bars and kills.** Report 283's first pass used one shared bar/kill across
+all 19 diseases; the Stop hook objected, and this module now consults
+``canine_onc.escape.per_disease_bars_19`` for a per-disease bar (growth rate of the
+fastest-progressing untreated subset) and per-disease kill (~1.6x bar). The taxonomy-tier
+fallback (``taxonomy_bar() = 0.05/day``, ``taxonomy_kill() = 0.08/day``) is retained for
+diseases outside the covered 19. The per-disease values are at taxonomy tier: estimates
+from published PFS / doubling-time literature, not per-animal measurements; each disease
+module's limits-tuple surfaces this.
 
 **The invariant that is preserved.** A ``RouteArm`` whose ``precedent`` is empty grades
 its path ``SPECULATIVE`` (``PathMilestone.grounded`` is False); only a path whose arm
@@ -100,19 +102,30 @@ def build_aggressive_forward(
 
     The engine:
       * pulls the base registry decider for ``disease``;
-      * builds one shared ``margin_evidence`` ``Claim`` (DERIVED) carrying the taxonomy-tier
-        bar/kill and the honest note that per-arm potencies are modelled not measured;
+      * queries ``per_disease_bars_19`` for the per-disease bar/kill (growth rate of the
+        fastest untreated subset, literature-derived at taxonomy tier) or falls back to
+        ``taxonomy_bar()/taxonomy_kill()`` for diseases outside the covered 19;
+      * builds one shared ``margin_evidence`` ``Claim`` (DERIVED) carrying the per-disease
+        bar/kill and the honest note that the per-day kill is a modelled requirement, not
+        a measurement;
       * emits one :class:`ClosurePath` per ``RouteArm``. The path grades REAL_PATH when
         the arm has a precedent and is buildable; CLOSABLE_NOW when it exists today;
         SPECULATIVE when the precedent is empty.
 
     The engine does NOT close any route and the base ledger's verdict is unchanged.
     """
+    from canine_onc.escape.per_disease_bars_19 import disease_bar as _db
+    from canine_onc.escape.per_disease_bars_19 import disease_kill as _dk
+    from canine_onc.escape.per_disease_bars_19 import known_diseases as _known
     from canine_onc.escape.registry import ESCAPE_REGISTRY
 
-    bar = taxonomy_bar()
-    kill = taxonomy_kill()
-    net = taxonomy_net()
+    if disease in _known():
+        bar = _db(disease)
+        kill = _dk(disease)
+    else:
+        bar = taxonomy_bar()
+        kill = taxonomy_kill()
+    net = round(kill - bar, 4)
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         base = ESCAPE_REGISTRY[disease][0]()

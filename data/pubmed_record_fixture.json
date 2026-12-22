@@ -101,6 +101,12 @@
     "first_author": "Ditchey",
     "title": "Effects of apparently nontoxic doses of digoxin on ventricular ectopy after direct-current electrical shocks in dogs"
   },
+  "7529085": {
+    "year": 1994,
+    "journal": "Cancer Biother",
+    "first_author": "Kurzman",
+    "title": "Effect of liposome-muramyl tripeptide combined with recombinant canine granulocyte colony-stimulating factor on canine monocyte activity"
+  },
   "7884244": {
     "year": 1994,
     "journal": "Int J Hyperthermia",
@@ -110,7 +116,7 @@
   "7899983": {
     "year": 1994,
     "journal": "Spine (Phila Pa 1976)",
-    "first_author": "Høy",
+    "first_author": "H\u00f8y",
     "title": "Regional blood flow, plasma volume, and vascular permeability in the spinal cord, the dural sac, and lumbar nerve roots"
   },
   "8028478": {
@@ -218,7 +224,7 @@
   "10537053": {
     "year": 1999,
     "journal": "J Neurochem",
-    "first_author": "Régina",
+    "first_author": "R\u00e9gina",
     "title": "Dexamethasone regulation of P-glycoprotein activity in an immortalized rat brain endothelial cell line, GPNT"
   },
   "10537059": {
@@ -254,13 +260,13 @@
   "11697503": {
     "year": 2001,
     "journal": "Leuk Lymphoma",
-    "first_author": "Harjunpää",
+    "first_author": "Harjunp\u00e4\u00e4",
     "title": "Complement activation in circulation and central nervous system after rituximab (anti-CD20) treatment of B-cell lymphoma"
   },
   "11833458": {
     "year": 2001,
     "journal": "J Soc Biol",
-    "first_author": "Hervé",
+    "first_author": "Herv\u00e9",
     "title": "[Cationization, a process for the delivery of antibodies to the central nervous system. Problems encountered in its application for immunotherapy strategies such as those for clostridial poisoning]"
   },
   "12057097": {
@@ -513,7 +519,7 @@
     "year": 2011,
     "journal": "J Neuroinflammation",
     "first_author": "Gitik",
-    "title": "Myelin down-regulates myelin phagocytosis by microglia and macrophages through interactions between CD47 on myelin and SIRPα (signal regulatory protein-α) on phagocytes"
+    "title": "Myelin down-regulates myelin phagocytosis by microglia and macrophages through interactions between CD47 on myelin and SIRP\u03b1 (signal regulatory protein-\u03b1) on phagocytes"
   },
   "21488959": {
     "year": 2011,
@@ -533,6 +539,12 @@
     "first_author": "Axiak",
     "title": "Phase I dose escalation safety study of nanoparticulate paclitaxel (CTI 52010) in normal dogs"
   },
+  "22126691": {
+    "year": 2011,
+    "journal": "Am J Vet Res",
+    "first_author": "Grosenbaugh",
+    "title": "Safety and efficacy of a xenogeneic DNA vaccine encoding for human tyrosinase as adjunctive treatment for oral malignant melanoma in dogs following surgical excision of the primary tumor"
+  },
   "22193987": {
     "year": 2012,
     "journal": "Cancer Immunol Immunother",
@@ -549,7 +561,7 @@
     "year": 2012,
     "journal": "Vet Comp Oncol",
     "first_author": "London",
-    "title": "Preliminary evidence for biologic activity of toceranib phosphate (Palladia(®)) in solid tumours"
+    "title": "Preliminary evidence for biologic activity of toceranib phosphate (Palladia(\u00ae)) in solid tumours"
   },
   "22464980": {
     "year": 2012,
@@ -561,7 +573,7 @@
     "year": 2012,
     "journal": "J Cell Physiol",
     "first_author": "Yosef",
-    "title": "α(M)β(2)-integrin-intercellular adhesion molecule-1 interactions drive the flow-dependent trafficking of Guillain-Barré syndrome patient derived mononuclear leukocytes at the blood-nerve barrier in vitro"
+    "title": "\u03b1(M)\u03b2(2)-integrin-intercellular adhesion molecule-1 interactions drive the flow-dependent trafficking of Guillain-Barr\u00e9 syndrome patient derived mononuclear leukocytes at the blood-nerve barrier in vitro"
   },
   "22630170": {
     "year": 2012,
@@ -698,7 +710,7 @@
   "25600546": {
     "year": 2015,
     "journal": "In Vivo",
-    "first_author": "Poźniak",
+    "first_author": "Po\u017aniak",
     "title": "Flow cytometric assessment of P-glycoprotein and multidrug resistance-associated protein activity and expression in canine lymphoma"
   },
   "25703137": {
@@ -711,7 +723,7 @@
     "year": 2015,
     "journal": "Semin Cancer Biol",
     "first_author": "Kepp",
-    "title": "eIF2α phosphorylation as a biomarker of immunogenic cell death"
+    "title": "eIF2\u03b1 phosphorylation as a biomarker of immunogenic cell death"
   },
   "25764941": {
     "year": 2015,
@@ -741,7 +753,7 @@
     "year": 2016,
     "journal": "Vet Comp Oncol",
     "first_author": "Curran",
-    "title": "Retrospective analysis for treatment of naïve canine multicentric lymphoma with a 15-week, maintenance-free CHOP protocol"
+    "title": "Retrospective analysis for treatment of na\u00efve canine multicentric lymphoma with a 15-week, maintenance-free CHOP protocol"
   },
   "26417084": {
     "year": 2015,
@@ -801,19 +813,19 @@
     "year": 2016,
     "journal": "Acta Neuropathol",
     "first_author": "Dong",
-    "title": "The pathogenic relevance of α(M)-integrin in Guillain-Barré syndrome"
+    "title": "The pathogenic relevance of \u03b1(M)-integrin in Guillain-Barr\u00e9 syndrome"
   },
   "27511313": {
     "year": 2017,
     "journal": "Vet Pathol",
-    "first_author": "Sisó",
+    "first_author": "Sis\u00f3",
     "title": "Canine Nervous System Lymphoma Subtypes Display Characteristic Neuroanatomical Patterns"
   },
   "27743643": {
     "year": 2016,
     "journal": "Neuromuscul Disord",
     "first_author": "Gross",
-    "title": "Nodo-paranodopathy, internodopathy and cleftopathy: Target-based reclassification of Guillain-Barré-like immune-mediated polyradiculoneuropathies in dogs and cats"
+    "title": "Nodo-paranodopathy, internodopathy and cleftopathy: Target-based reclassification of Guillain-Barr\u00e9-like immune-mediated polyradiculoneuropathies in dogs and cats"
   },
   "27767434": {
     "year": 2016,
@@ -855,7 +867,7 @@
     "year": 2017,
     "journal": "Sci Transl Med",
     "first_author": "Gholamin",
-    "title": "Disrupting the CD47-SIRPα anti-phagocytic axis by a humanized anti-CD47 antibody is an efficacious treatment for malignant pediatric brain tumors"
+    "title": "Disrupting the CD47-SIRP\u03b1 anti-phagocytic axis by a humanized anti-CD47 antibody is an efficacious treatment for malignant pediatric brain tumors"
   },
   "28357033": {
     "year": 2015,
@@ -867,7 +879,7 @@
     "year": 2017,
     "journal": "J Vet Intern Med",
     "first_author": "Thamm",
-    "title": "Alternating Rabacfosadine/Doxorubicin: Efficacy and Tolerability in Naïve Canine Multicentric Lymphoma"
+    "title": "Alternating Rabacfosadine/Doxorubicin: Efficacy and Tolerability in Na\u00efve Canine Multicentric Lymphoma"
   },
   "28424516": {
     "year": 2017,
@@ -944,7 +956,7 @@
   "29508538": {
     "year": 2018,
     "journal": "Vet Comp Oncol",
-    "first_author": "Ballestero Fêo",
+    "first_author": "Ballestero F\u00eao",
     "title": "Does the tumour microenvironment alter tumorigenesis and clinical response in transmissible venereal tumour in dogs?"
   },
   "29593358": {
@@ -1029,7 +1041,7 @@
     "year": 2019,
     "journal": "Proc Natl Acad Sci U S A",
     "first_author": "Hutter",
-    "title": "Microglia are effector cells of CD47-SIRPα antiphagocytic axis disruption against glioblastoma"
+    "title": "Microglia are effector cells of CD47-SIRP\u03b1 antiphagocytic axis disruption against glioblastoma"
   },
   "30741017": {
     "year": 2023,
@@ -1089,7 +1101,7 @@
     "year": 2020,
     "journal": "Aust Vet J",
     "first_author": "Soussa",
-    "title": "Breed is associated with the ABCB1-1Δ mutation in Australian dogs"
+    "title": "Breed is associated with the ABCB1-1\u0394 mutation in Australian dogs"
   },
   "31769013": {
     "year": 2020,
@@ -1107,13 +1119,13 @@
     "year": 2020,
     "journal": "Dev Comp Immunol",
     "first_author": "Angulo",
-    "title": "Oral administration of Debaryomyces hansenii CBS8339-β-glucan induces trained immunity in newborn goats"
+    "title": "Oral administration of Debaryomyces hansenii CBS8339-\u03b2-glucan induces trained immunity in newborn goats"
   },
   "31883525": {
     "year": 2019,
     "journal": "J Neuroinflammation",
     "first_author": "Elberg",
-    "title": "Deletion of SIRPα (signal regulatory protein-α) promotes phagocytic clearance of myelin debris in Wallerian degeneration, axon regeneration, and recovery from nerve injury"
+    "title": "Deletion of SIRP\u03b1 (signal regulatory protein-\u03b1) promotes phagocytic clearance of myelin debris in Wallerian degeneration, axon regeneration, and recovery from nerve injury"
   },
   "31995754": {
     "year": 2020,
@@ -1257,7 +1269,7 @@
     "year": 2021,
     "journal": "Photobiomodul Photomed Laser Surg",
     "first_author": "Quirk",
-    "title": "Photodynamic Therapy for Benign Cutaneous Neurofibromas Using Aminolevulinic Acid Topical Application and 633 nm Red Light Illumination"
+    "title": "Photodynamic Therapy for Benign Cutaneous Neurofibromas Using Aminolevulinic Acid Topical Application and 633\u2009nm Red Light Illumination"
   },
   "33518631": {
     "year": 2021,
@@ -1334,7 +1346,7 @@
   "34438760": {
     "year": 2021,
     "journal": "Animals (Basel)",
-    "first_author": "Vázquez",
+    "first_author": "V\u00e1zquez",
     "title": "Immunohistochemical Characterization of Tumor-Associated Macrophages in Canine Lymphomas"
   },
   "34580111": {
@@ -1353,7 +1365,7 @@
     "year": 2021,
     "journal": "J Immunol",
     "first_author": "Stothers",
-    "title": "β-Glucan Induces Distinct and Protective Innate Immune Memory in Differentiated Macrophages"
+    "title": "\u03b2-Glucan Induces Distinct and Protective Innate Immune Memory in Differentiated Macrophages"
   },
   "34981886": {
     "year": 2022,
@@ -1407,7 +1419,7 @@
     "year": 2022,
     "journal": "PLoS One",
     "first_author": "Beckers",
-    "title": "The prevalence of the ABCB1-1Δ variant in a clinical veterinary setting: The risk of not genotyping"
+    "title": "The prevalence of the ABCB1-1\u0394 variant in a clinical veterinary setting: The risk of not genotyping"
   },
   "36061122": {
     "year": 2022,
@@ -1473,7 +1485,7 @@
     "year": 2022,
     "journal": "Front Mol Neurosci",
     "first_author": "Riew",
-    "title": "Infiltration of meningeal macrophages into the Virchow-Robin space after ischemic stroke in rats: Correlation with activated PDGFR-β-positive adventitial fibroblasts"
+    "title": "Infiltration of meningeal macrophages into the Virchow-Robin space after ischemic stroke in rats: Correlation with activated PDGFR-\u03b2-positive adventitial fibroblasts"
   },
   "36745052": {
     "year": 2023,
@@ -1526,7 +1538,7 @@
   "37264158": {
     "year": 2023,
     "journal": "Nat Neurosci",
-    "first_author": "Holstein-Rønsbo",
+    "first_author": "Holstein-R\u00f8nsbo",
     "title": "Glymphatic influx and clearance are accelerated by neurovascular coupling"
   },
   "37376422": {
@@ -1539,7 +1551,7 @@
     "year": 2023,
     "journal": "Vet Radiol Ultrasound",
     "first_author": "Selting",
-    "title": "Phase I evaluation of CycloSam(®) (Sm-153-DOTMP) bone seeking radiopharmaceutical in dogs with spontaneous appendicular osteosarcoma"
+    "title": "Phase I evaluation of CycloSam(\u00ae) (Sm-153-DOTMP) bone seeking radiopharmaceutical in dogs with spontaneous appendicular osteosarcoma"
   },
   "37652746": {
     "year": 2023,
@@ -1550,7 +1562,7 @@
   "37667041": {
     "year": 2023,
     "journal": "Nat Neurosci",
-    "first_author": "Holstein-Rønsbo",
+    "first_author": "Holstein-R\u00f8nsbo",
     "title": "Publisher Correction: Glymphatic influx and clearance are accelerated by neurovascular coupling"
   },
   "37685021": {
@@ -1707,7 +1719,7 @@
     "year": 2024,
     "journal": "J Immunol",
     "first_author": "Ma",
-    "title": "Chitinase 3-like-1 Inhibits Innate Antitumor and Tissue Remodeling Immune Responses by Regulating CD47-SIRPα- and CD24-Siglec10-Mediated Phagocytosis"
+    "title": "Chitinase 3-like-1 Inhibits Innate Antitumor and Tissue Remodeling Immune Responses by Regulating CD47-SIRP\u03b1- and CD24-Siglec10-Mediated Phagocytosis"
   },
   "39417411": {
     "year": 2024,
@@ -1838,7 +1850,7 @@
   "40702997": {
     "year": 2025,
     "journal": "J Vet Intern Med",
-    "first_author": "Müller",
+    "first_author": "M\u00fcller",
     "title": "Neurolymphomatosis of T-Cell Origin in a Dog"
   },
   "40723239": {
@@ -1977,7 +1989,7 @@
     "year": 2026,
     "journal": "Mol Ther",
     "first_author": "Goodman",
-    "title": "FcεRγI promotes canine CD8 chimeric antigen receptor T cell cytotoxicity through a Syk-NF-κB axis"
+    "title": "Fc\u03b5R\u03b3I promotes canine CD8 chimeric antigen receptor T cell cytotoxicity through a Syk-NF-\u03baB axis"
   },
   "41381219": {
     "year": 2025,
@@ -2001,7 +2013,7 @@
     "year": 2025,
     "journal": "Vet Sci",
     "first_author": "Dell'Aere",
-    "title": "PDGFRβ Expression Across Canine AGASAC Subtypes and Metastases: Morphologic Insights and Possible Therapeutic Implications"
+    "title": "PDGFR\u03b2 Expression Across Canine AGASAC Subtypes and Metastases: Morphologic Insights and Possible Therapeutic Implications"
   },
   "41495378": {
     "year": 2026,
@@ -2084,7 +2096,7 @@
   "42001618": {
     "year": 2026,
     "journal": "Res Vet Sci",
-    "first_author": "López-Valbuena",
+    "first_author": "L\u00f3pez-Valbuena",
     "title": "Pilot study on differential gene expression in relation to vincristine response in canine transmissible venereal tumor"
   },
   "42002308": {
@@ -2181,7 +2193,7 @@
     "year": 2026,
     "journal": "Front Vet Sci",
     "first_author": "Estrada",
-    "title": "Antitumoral efficacy of silver nanoparticles reduced with β-D-glucose on a canine transmissible venereal tumor cell line"
+    "title": "Antitumoral efficacy of silver nanoparticles reduced with \u03b2-D-glucose on a canine transmissible venereal tumor cell line"
   },
   "42379561": {
     "year": 2026,
@@ -2252,7 +2264,7 @@
   "42710541": {
     "year": 2026,
     "journal": "J Am Vet Med Assoc",
-    "first_author": "Čemažar",
+    "first_author": "\u010cema\u017ear",
     "title": "Electrochemotherapy with interleukin-12 gene electrotransfer can turn local tumor ablation into a systemic antitumor response in veterinary patients"
   },
   "42710546": {
@@ -2265,7 +2277,7 @@
     "year": 2026,
     "journal": "J Small Anim Pract",
     "first_author": "Terauchi",
-    "title": "A dose-escalated radiation protocol of 10 × 4.0 Gy provides long-term local control in canine apocrine gland anal sac adenocarcinoma"
+    "title": "A dose-escalated radiation protocol of 10\u2009\u00d7\u20094.0\u2009Gy provides long-term local control in canine apocrine gland anal sac adenocarcinoma"
   },
   "42775191": {
     "year": 2026,
@@ -2343,7 +2355,7 @@
     "year": 2026,
     "journal": "Animals (Basel)",
     "first_author": "Isai",
-    "title": "Adjuvant Interstitial Yttrium-90 Hydrogel (IsoPet(®)) Following Limb-Sparing Marginal Excision of Multifocal Distal Pelvic-Limb Neoplasia in a Dog"
+    "title": "Adjuvant Interstitial Yttrium-90 Hydrogel (IsoPet(\u00ae)) Following Limb-Sparing Marginal Excision of Multifocal Distal Pelvic-Limb Neoplasia in a Dog"
   },
   "43088234": {
     "year": 2026,
