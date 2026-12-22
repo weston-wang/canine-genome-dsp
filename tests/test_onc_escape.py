@@ -37828,3 +37828,77 @@ def test_284_derivational_closures_never_downgrade_an_existing_cell() -> None:
         for tag in overrides:
             assert tag in after, (disease, tag)
             assert after[tag] is not ClosureStatus.OPEN, (disease, tag)
+
+
+# ---------------------------------------------------------------------------
+# Report 286 -- the rigorous named-mechanism atlas (per-disease, mechanism-granular)
+# ---------------------------------------------------------------------------
+
+
+def test_286_rigorous_mechanism_atlas_covers_all_22_diseases() -> None:
+    """Report 286: every disease carries a named-mechanism enumeration finer than L1-L10."""
+    from canine_onc.escape.the_rigorous_mechanism_atlas import (
+        all_disease_atlases,
+        rigorous_mechanism_report,
+    )
+
+    atlases = all_disease_atlases()
+    # Covers all 22 diseases.
+    assert len(atlases) == 22
+    # Every disease has at least 15 named mechanisms (vs prior 10 axis-level routes).
+    for disease, atlas in atlases.items():
+        assert len(atlas.mechanisms) >= 15, f"{disease}: only {len(atlas.mechanisms)} mechanisms"
+    # Lymphoma (the sibling-branch exemplar) has the richest enumeration.
+    assert len(atlases["lymphoma"].mechanisms) >= 20
+    # Capstone report shape and honesty.
+    r = rigorous_mechanism_report()
+    assert r["n_diseases"] == 22
+    assert r["total_named_mechanisms"] >= 300  # vs prior 220 (22 x 10)
+    assert r["total_closed"] + r["total_partial"] + r["total_open"] == r["total_named_mechanisms"]
+
+
+def test_286_every_closed_or_partial_mechanism_carries_a_pubmed_pmid() -> None:
+    """Report 286: no CLOSED or PARTIAL mechanism without a PubMed-verified PMID.
+
+    Honesty invariant 1 enforced at the data level: the NamedMechanism dataclass
+    __post_init__ refuses CLOSED without (defeater AND pmid). This test also verifies
+    that PARTIAL cells (which are not structurally required to carry a PMID) in
+    practice all do in this atlas.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    atlases = all_disease_atlases()
+    for disease, atlas in atlases.items():
+        for m in atlas.closed() + atlas.partial():
+            assert m.pmid, f"{disease}.{m.mech_id}: {m.status} without a PMID"
+            assert m.defeater, f"{disease}.{m.mech_id}: {m.status} without a defeater"
+
+
+def test_286_every_open_mechanism_names_a_specific_reason() -> None:
+    """Report 286: no OPEN cell without a specific biological reason.
+
+    Honesty invariant 7 at the data level: an OPEN cell says why it is open, so it
+    cannot read as a closure. The dataclass refuses OPEN with a defeater or PMID; this
+    test additionally checks that the ``note`` is non-trivial.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    for disease, atlas in all_disease_atlases().items():
+        for m in atlas.open_():
+            assert len(m.note) > 20, f"{disease}.{m.mech_id}: OPEN without a specific reason"
+
+
+def test_286_rigor_raises_bar_not_lowers_it() -> None:
+    """Report 286: richer enumeration RAISES the bar.
+
+    A key sibling-branch finding: widening the escape universe produces MORE open
+    cells, not fewer. This test enforces that the mechanism-level atlas has more
+    OPEN than CLOSED entries overall -- the honest cost of rigor.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import rigorous_mechanism_report
+
+    r = rigorous_mechanism_report()
+    assert r["total_open"] > r["total_closed"], (
+        "rigor should expose MORE open mechanisms than it closes; if this assertion "
+        "fails, fabricated closures have been added and invariant 1 is broken"
+    )
