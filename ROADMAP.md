@@ -513,6 +513,12 @@ its criteria are met — not because code was written. Status is mirrored in
       the Pareto frontier), but UNVALIDATED -- without canine combination ground-truth its changes cannot
       be shown to be improvements. Gives methodological route M3's PARTIAL grade teeth (the missing
       baseline is decision-relevant, not a formality); moves no route, changes no grade.
+- [x] **No-tuning control: is the RWR objective gamed by its restart parameter?** DONE at report 274.
+      Swept the RWR restart parameter over {0.1..0.5}: the complementarity ranking is essentially
+      invariant (Spearman >= 0.9995 vs default) and the novel frontier is identical across the low-restart
+      regime containing the default (restart <= 0.3), +2 pairs only at high restart. Restart is not a
+      ranking-gaming lever and the default 0.3 is not cherry-picked. Supports M5 (already CLOSED); moves no
+      route, changes no grade.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

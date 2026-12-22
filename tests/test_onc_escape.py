@@ -37188,3 +37188,33 @@ def test_273_is_measured_and_moves_no_route_or_grade() -> None:
     )
     m3 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M3")
     assert m3.status is ClosureStatus.PARTIAL
+
+
+def test_274_complementarity_ranking_is_robust_to_restart_parameter() -> None:
+    """Report 274: the RWR complementarity ranking does not move with the restart parameter."""
+    from canine_onc.escape.the_complementarity_ranking_is_robust_to_the_restart_parameter import (
+        restart_sensitivity,
+    )
+
+    r = restart_sensitivity()
+    assert r["ranking_is_robust"] is True
+    assert r["min_spearman_vs_default"] >= 0.95
+    assert r["frontier_identical_across_low_regime"] is True
+    assert r["default_is_not_cherry_picked"] is True
+
+
+def test_274_is_measured_and_leaves_m5_closed() -> None:
+    """The no-tuning control is MEASURED, sets no clearance value, and leaves M5 CLOSED."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_complementarity_ranking_is_robust_to_the_restart_parameter import (
+        the_restart_robustness_claim,
+        what_this_restart_control_does_not_establish,
+    )
+
+    assert the_restart_robustness_claim().provenance.grade.name == "MEASURED"
+    assert what_this_restart_control_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    m5 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M5")
+    assert m5.status is ClosureStatus.CLOSED

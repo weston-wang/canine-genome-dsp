@@ -9618,3 +9618,19 @@ Effect: does NOT move M3 (stays PARTIAL) -- gives its grade teeth (the missing b
 pairs, not a formality). Methodological ledger unchanged 6 CLOSED / 2 PARTIAL / 1 OPEN. MEASURED; Spearman
 computed dependency-light in numpy (tie-averaged); no PMID (census 398/398). Detector pins unchanged
 (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-248.
+
+---
+
+## Report 274 — The complementarity ranking is robust to the RWR restart parameter (no-tuning control, M5)
+
+Module `the_complementarity_ranking_is_robust_to_the_restart_parameter`. Report 273's RWR complementarity
+objective carries a free parameter (restart, default 0.3) -- a potential metric-gaming lever (M5). This
+report sweeps restart over {0.1..0.5}: the ranking is essentially invariant (Spearman >= 0.9995 vs
+default) and the novel frontier is identical across the low-restart regime containing the default
+(restart <= 0.3 -> 8 pairs, Jaccard 1.0), admitting only 2 more pairs at high restart (>= 0.4).
+
+So restart is not a ranking-gaming lever and the default 0.3 is not cherry-picked (sits in a flat region).
+A no-tuning control supporting M5 (already CLOSED); changes no grade, moves no route. Methodological ledger
+unchanged 6 CLOSED / 2 PARTIAL / 1 OPEN. MEASURED; Spearman dependency-light in numpy (reused from 273);
+no PMID (census 398/398). Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds
+25/0, saturation equal). CP-249.

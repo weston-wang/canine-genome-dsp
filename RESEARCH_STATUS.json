@@ -3908,6 +3908,14 @@
         "falsifier": "If a conventional baseline reproduced the RWR objective (Spearman ~1 and identical Pareto frontier), the RWR method would be redundant and invariant 6 would require dropping it. If canine combination efficacy ground-truth became available and the 1-hop baseline matched or beat RWR on it, RWR would fail the beat-a-baseline test outright.",
         "limits": "Non-redundant and decision-relevant is not superior; no ground-truth adjudicates which ranking is better, so neither objective is validated. Measured on one network/catalogue. Does not move M3 (stays PARTIAL); adds evidence the missing baseline is decision-relevant. Sets no clearance value, moves no escape route.",
         "report": "reports/273_the_propagation_objective_is_decision_relevant_but_unvalidated.md"
+      },
+      {
+        "id": "CP-249",
+        "claim": "The combination engine's RWR complementarity ranking is robust to its free restart parameter: sweeping restart over {0.1..0.5}, the ranking is essentially invariant (Spearman >= 0.9995 vs the default 0.3) and the Pareto novel frontier is identical across the low-restart regime containing the default (restart <= 0.3), admitting only two more pairs at high restart. The restart parameter is not a ranking-gaming lever and the default is not cherry-picked.",
+        "evidence": "restart_sensitivity(): min_spearman_vs_default=0.9995, ranking_is_robust=True, frontier_identical_across_low_regime=True, max_frontier_departure=0.2, default_is_not_cherry_picked=True. Methodological route M5 unchanged (CLOSED). Spearman dependency-light in numpy (reused from report 273). No PMID (census 398/398).",
+        "falsifier": "If the complementarity ranking's Spearman vs the default fell well below 1 across the restart range, or the default-regime frontier changed with restart, the restart parameter would be a tuning/gaming surface and the default 0.3 would be suspect.",
+        "limits": "Robustness is not correctness (report 273: unvalidated). Frontier is default-regime stable, not restart-constant (+2 pairs at high restart). Extreme restarts near 0 or 1 not probed. Changes no grade; M5 already CLOSED. Sets no clearance value, moves no escape route.",
+        "report": "reports/274_the_complementarity_ranking_is_robust_to_the_restart_parameter.md"
       }
     ],
     "proposed": [

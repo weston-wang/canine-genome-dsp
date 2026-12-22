@@ -4409,6 +4409,11 @@ from canine_onc.escape.sweep_resolution_audit import (
     every_route_sweep_is_monotone,
     why_endpoint_inclusion_is_enough,
 )
+from canine_onc.escape.the_complementarity_ranking_is_robust_to_the_restart_parameter import (
+    restart_sensitivity,
+    the_restart_robustness_claim,
+    what_this_restart_control_does_not_establish,
+)
 from canine_onc.escape.the_distance_to_durable_is_the_two_axis_blockade import (
     CTVT_IS_THE_ONLY_DISEASE_BEGUN_ON_BOTH_UNIVERSAL_AXES,
     ctvt_is_the_only_both_begun_disease,
@@ -7552,6 +7557,7 @@ __all__ = [
     "residual_share_of_the_worst_region",
     "residual_suppression_at_engagement",
     "response_ratio_region",
+    "restart_sensitivity",
     "restratified_decision",
     "retained_sensitivity_from_strata",
     "retraction_record",
@@ -8230,6 +8236,7 @@ __all__ = [
     "the_residual_is_edge_crowding",
     "the_residual_is_model_form_not_biology",
     "the_residue_keeps_relocating",
+    "the_restart_robustness_claim",
     "the_result_is_prior_sensitive_in_one_quantity",
     "the_retained_activity_pivot",
     "the_rewiring_is_stricter_not_looser",
@@ -8599,6 +8606,7 @@ __all__ = [
     "what_this_reexamination_does_not_establish",
     "what_this_report_deliberately_did_not_do",
     "what_this_report_does_not_do",
+    "what_this_restart_control_does_not_establish",
     "what_this_robustness_check_does_not_establish",
     "what_this_sanctuary_attempt_does_not_establish",
     "what_this_stratification_does_not_establish",

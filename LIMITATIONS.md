@@ -7731,3 +7731,15 @@ Module `the_propagation_objective_is_decision_relevant_but_unvalidated`.
   numbers.
 - **Does not move M3** — adds evidence the missing biological baseline is decision-relevant. Sets no
   clearance value, moves no escape route.
+
+## Report 274 — restart-parameter robustness of the RWR objective (no-tuning control, M5)
+
+Module `the_complementarity_ranking_is_robust_to_the_restart_parameter`.
+
+- **Robustness is not correctness** — invariance to restart means the ranking is not a tuning artefact,
+  not that the objective predicts anything (report 273: unvalidated).
+- **Default-regime stable, not restart-constant** — frontier identical for restart <= 0.3, +2 pairs at
+  high restart.
+- **Probed range only** — extreme restarts near 0 or 1 degenerate the walk and are not probed.
+- **Changes no grade** — M5 already CLOSED; this adds a specific no-tuning control. Sets no clearance
+  value, moves no escape route.
