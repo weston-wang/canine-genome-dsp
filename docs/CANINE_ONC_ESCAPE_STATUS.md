@@ -9579,3 +9579,21 @@ stays OPEN with M1 the one fully-open hatch; ledger now 6 CLOSED / 2 PARTIAL (M3
 MEASURED control; permutation is a randomized-label null, not fabricated biology; no PMID (census
 398/398). Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation
 equal). CP-246.
+
+---
+
+## Report 272 — The frontier's selectivity is robust across null constructions and seeds (hatch M6)
+
+Module `the_frontier_selectivity_is_robust_across_nulls`. Report 271 showed the Pareto "novel frontier" is
+selective under a single randomized-label null; it flagged null-dependence as a limitation. This report
+re-tests under a structurally different null (bootstrap-independence: column resample WITH replacement, vs
+271's permutation WITHOUT replacement) across three seeds each.
+
+Result (seed-fixed, 300 draws/cell): observed front-0 = 8 is below the null median (~17.5-19) in all 6
+cells, one-sided p <= 0.030, selective in every cell. The selectivity is robust to null construction and
+seed. Reuses report 271's engine and front-0 routine.
+
+Effect: HARDENS report 271's M6 control; does NOT change M6's grade (stays PARTIAL, p-value facet open).
+Ledger unchanged: 6 CLOSED / 2 PARTIAL / 1 OPEN, verdict OPEN. MEASURED control; nulls are randomized-label
+controls over real objective values, not fabricated biology; no PMID (census 398/398). Detector pins
+unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-247.

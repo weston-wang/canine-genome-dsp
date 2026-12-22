@@ -501,6 +501,12 @@ its criteria are met — not because code was written. Status is mirrored in
       (median 19, one-sided p=0.026) -- selective, not high-dimensional inflation. M6 OPEN -> PARTIAL
       (live facet controlled; p-value correction open). Verdict stays OPEN with M1 the lone open hatch;
       ledger 6 CLOSED / 2 PARTIAL / 1 OPEN. A MEASURED control; moves no escape route.
+- [x] **Harden the M6 control: null-robustness of the frontier selectivity.** DONE at report 272. Report
+      271's selectivity result rested on one null; report 272 re-tests it under a structurally different
+      null (bootstrap-independence) across three seeds each. The observed frontier (8 pairs) is below the
+      null median in all six cells at one-sided p <= 0.030 -- selective regardless of null construction or
+      seed. Hardens the M6 control without changing its grade (M6 stays PARTIAL); ledger unchanged. A
+      MEASURED control; moves no escape route.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

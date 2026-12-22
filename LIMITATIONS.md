@@ -7704,3 +7704,16 @@ Module `the_frontier_is_selective_under_a_label_shuffle_null`.
   different null may give a different number but should agree in sign.
 - **Relative, not absolute** — "selective" means smaller than the null of the same marginals, not below an
   absolute front-size threshold. Sets no clearance value, moves no escape route.
+
+## Report 272 — null-robustness of the frontier selectivity (hardens hatch M6)
+
+Module `the_frontier_selectivity_is_robust_across_nulls`.
+
+- **Robust selectivity is not efficacy** — the ranking concentrates more than chance under multiple nulls;
+  this says nothing about whether a combination works.
+- **M6 not closed, only hardened** — p-value multiple-testing correction is still required once a
+  hypothesis test is emitted, so M6 stays PARTIAL.
+- **Two nulls, three seeds** — a parametric null with a different marginal model is not checked and could
+  differ in magnitude (not in sign, on this evidence).
+- **No new finding** — re-tests report 271's result under more conditions. Sets no clearance value, moves
+  no escape route.

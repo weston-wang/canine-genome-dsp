@@ -37098,3 +37098,49 @@ def test_271_control_is_measured_and_moves_no_escape_route() -> None:
     assert what_this_null_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
     )
+
+
+def test_272_frontier_selectivity_is_robust_across_nulls_and_seeds() -> None:
+    """Report 272: the frontier is selective under both nulls and every seed in the grid."""
+    from canine_onc.escape.the_frontier_selectivity_is_robust_across_nulls import (
+        selectivity_is_robust_across_nulls,
+    )
+
+    r = selectivity_is_robust_across_nulls()
+    assert r["n_cells"] == 6
+    assert r["robust_across_all"] is True
+    assert r["max_one_sided_p"] < 0.05
+    assert all(c["observed_front0_size"] < c["null_median"] for c in r["cells"])
+
+
+def test_272_bootstrap_null_agrees_with_permutation_null() -> None:
+    """The second (bootstrap-independence) null agrees in sign with report 271's permutation null."""
+    from canine_onc.escape.the_frontier_selectivity_is_robust_across_nulls import (
+        a_single_null_result,
+        bootstrap_independence_null,
+    )
+
+    perm = a_single_null_result("permutation", seed=12345)
+    boot = bootstrap_independence_null(seed=12345)
+    assert perm["selective"] is True and boot["selective"] is True
+    assert boot["observed_front0_size"] == perm["observed_front0_size"]
+
+
+def test_272_hardens_m6_without_changing_its_grade() -> None:
+    """Report 272 strengthens the M6 control but leaves M6 PARTIAL and the verdict OPEN."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_frontier_selectivity_is_robust_across_nulls import (
+        the_robustness_claim,
+        what_this_robustness_check_does_not_establish,
+    )
+
+    led = methodological_ledger()
+    conj = led.conjunction()
+    assert conj["verdict"] == "OPEN"
+    m6 = next(rc for rc in led.closures if rc.route.tag == "M6")
+    assert m6.status is ClosureStatus.PARTIAL
+    assert the_robustness_claim().provenance.grade.name == "MEASURED"
+    assert what_this_robustness_check_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )

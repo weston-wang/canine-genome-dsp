@@ -3892,6 +3892,14 @@
         "falsifier": "A randomized-label null whose front-0 distribution is not larger than the observed frontier (observed >= null median, or lower-tail p >= 0.05) would flip frontier_is_selective to False and re-open M6's live facet -- the frontier would then be no more selective than chance. Emitting any uncorrected biological hypothesis test would open M6's latent p-value facet.",
         "limits": "Selectivity is not efficacy. Only M6's live facet is controlled; p-value correction is still required once a hypothesis test is emitted, so M6 is PARTIAL not CLOSED. The tail probability is against one specific null; 'selective' is relative to the null's marginals, not an absolute threshold. Sets no clearance value, moves no escape route.",
         "report": "reports/271_the_novel_frontier_is_selective_under_a_label_shuffle_null.md"
+      },
+      {
+        "id": "CP-247",
+        "claim": "The combination-frontier selectivity of report 271 is robust: the observed Pareto front-0 (8 pairs) is below the null median in all six cells of a 2-null x 3-seed grid (permutation and bootstrap-independence nulls), at one-sided p <= 0.030. The selectivity is not an artefact of one null construction or seed. This hardens the M6 selection-inflation control without changing its grade.",
+        "evidence": "selectivity_is_robust_across_nulls(): n_cells=6, robust_across_all=True, max_one_sided_p<=0.030; both a permutation null (column reorder) and a bootstrap-independence null (column resample with replacement) across seeds (12345,1,999) give observed<null_median and p<0.05. Reuses report 271's engine and front-0 routine. M6 stays PARTIAL; methodological ledger unchanged 6 CLOSED / 2 PARTIAL / 1 OPEN, verdict OPEN. MEASURED control; no PMID (census 398/398).",
+        "falsifier": "A dependence-breaking null (or seed) under which the observed front-0 is not below the null median, or lower-tail p >= 0.05, would show the selectivity is null-sensitive and weaken report 271's control.",
+        "limits": "Robust selectivity is not efficacy. M6 not closed, only hardened (p-value facet open). Two nulls and three seeds checked, not a parametric null with a different marginal model. No new finding; re-tests report 271 under more conditions. Sets no clearance value, moves no escape route.",
+        "report": "reports/272_the_frontier_selectivity_is_robust_across_nulls.md"
       }
     ],
     "proposed": [

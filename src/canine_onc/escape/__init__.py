@@ -4433,6 +4433,13 @@ from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null impo
     the_selection_inflation_claim,
     what_this_null_does_not_establish,
 )
+from canine_onc.escape.the_frontier_selectivity_is_robust_across_nulls import (
+    a_single_null_result,
+    bootstrap_independence_null,
+    selectivity_is_robust_across_nulls,
+    the_robustness_claim,
+    what_this_robustness_check_does_not_establish,
+)
 from canine_onc.escape.the_immune_axis_is_the_more_resistant_universal_axis import (
     IMMUNE_IS_THE_MORE_RESISTANT_UNIVERSAL_AXIS,
     decide_the_immune_axis_resistance,
@@ -6268,6 +6275,7 @@ __all__ = [
     "a_rigorous_model_would_reach_the_gate",
     "a_second_canine_opsonin_lineage_has_a_finite_median",
     "a_second_oncolytic_is_immune_mediated_not_lytic",
+    "a_single_null_result",
     "acceleration_from_published_severity",
     "access_cells",
     "access_is_mode_resolved_claim",
@@ -6380,6 +6388,7 @@ __all__ = [
     "blocked_fraction_at",
     "blood_nerve_barrier_traversal_claim",
     "boolean_transitions",
+    "bootstrap_independence_null",
     "both_corrections_are_needed",
     "both_levers_are_spent",
     "both_mgmt_strata_clear_the_requirement",
@@ -7581,6 +7590,7 @@ __all__ = [
     "sealed_box_requirement",
     "second_effector_composition_claim",
     "seeding_decision_boundary",
+    "selectivity_is_robust_across_nulls",
     "self_consistent_kinetics_claim",
     "self_consistent_point",
     "sequential_beat_concurrent",
@@ -8214,6 +8224,7 @@ __all__ = [
     "the_result_is_prior_sensitive_in_one_quantity",
     "the_retained_activity_pivot",
     "the_rewiring_is_stricter_not_looser",
+    "the_robustness_claim",
     "the_route_named_in_report_123_is_now_exhausted",
     "the_route_parameter_stops_mattering",
     "the_route_turns_on_protection_not_adherence",
@@ -8578,6 +8589,7 @@ __all__ = [
     "what_this_reexamination_does_not_establish",
     "what_this_report_deliberately_did_not_do",
     "what_this_report_does_not_do",
+    "what_this_robustness_check_does_not_establish",
     "what_this_sanctuary_attempt_does_not_establish",
     "what_this_stratification_does_not_establish",
     "what_this_taxonomy_grounding_does_not_establish",
