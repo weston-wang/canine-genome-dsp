@@ -7792,3 +7792,18 @@ Module `the_emitted_pvalues_are_one_correlated_family`.
   frontier; treating them as independent would overstate confidence.
 - **Forward rule** — distinct-hypothesis families emitted in future must be Holm-corrected; none exist yet.
 - Sets no clearance value, moves no escape route; methodological ledger unchanged.
+
+## Report 279 — the forward (path-to-closure) layer
+
+Modules `path_to_closure` + `the_lymphoma_open_routes_have_closure_paths_not_speculation`.
+
+- **Closes nothing** — the layer annotates OPEN routes with a path grade; the strict verdict is untouched
+  and no route becomes CLOSED.
+- **A path is not a walked path** — REAL_PATH is a credible plan (bar-meeting modelled margin + grounded
+  milestones), not a demonstrated canine outcome; CLOSABLE_NOW still carries the agent's toxicity budget.
+- **Speculative never counts** — an agent with any unprecedented milestone grades SPECULATIVE and is
+  excluded from durability, the deliberate opposite of the sibling branch.
+- **Arm-existence table is auditable** — reclassifying an arm can move a route between CLOSABLE_NOW and
+  REAL_PATH, not into speculation.
+- **Other 21 diseases** — no designed ledger yet; applying the layer there is future work. Sets no clearance
+  value, moves no escape route.

@@ -37343,3 +37343,83 @@ def test_278_does_not_close_m6_and_moves_no_route() -> None:
     m6 = next(rc for rc in led.closures if rc.route.tag == "M6")
     assert m6.status is ClosureStatus.PARTIAL
     assert set(led.conjunction()["open_routes"]) == {"M1"}
+
+
+def test_path_to_closure_four_statuses_classify() -> None:
+    """The forward layer grades CLOSABLE_NOW / REAL_PATH / SPECULATIVE / NO_PATH correctly."""
+    from canine_onc.escape.evidence import Claim, Grade, Provenance
+    from canine_onc.escape.path_to_closure import ClosurePath, PathMilestone, PathStatus
+
+    def claim(grade=Grade.DERIVED):
+        kw = {"grade": grade, "source": "derivation:test", "note": "t"}
+        if grade is Grade.TRANSFERRED:
+            kw["transfer_direction"] = "human bound de-rated to canine"
+        return Claim(name="m", statement="margin>bar", provenance=Provenance(**kw))
+
+    def mile(grounded=True):
+        return (PathMilestone("deploy", "use the agent", "licensed agent" if grounded else "",
+                              "no bar-meeting margin"),)
+
+    now = ClosurePath("L10", "existing drug", True, 0.11, 0.09, claim(), mile(True))
+    real = ClosurePath("L5", "buildable agent", False, 0.12, 0.09, claim(Grade.TRANSFERRED), mile(True))
+    spec = ClosurePath("L6", "fantasy agent", False, 0.10, 0.09, claim(Grade.TRANSFERRED), mile(False))
+    none = ClosurePath("L8", "weak agent", False, -0.01, 0.09, claim(), mile(True))
+    assert now.status() is PathStatus.CLOSABLE_NOW
+    assert real.status() is PathStatus.REAL_PATH
+    assert spec.status() is PathStatus.SPECULATIVE
+    assert none.status() is PathStatus.NO_PATH
+    # an ASSUMED-graded margin cannot meet the bar even if positive
+    assumed = ClosurePath("L3", "x", True, 0.5, 0.09, claim(Grade.ASSUMED), mile(True))
+    assert assumed.status() is PathStatus.NO_PATH
+
+
+def test_path_to_closure_never_closes_a_route_and_gates_durability() -> None:
+    """TranslationalLedger leaves the strict verdict OPEN and refuses durability while anything blocks."""
+    from canine_onc.escape import ESCAPE_REGISTRY
+    from canine_onc.escape.evidence import Claim, Grade, Provenance
+    from canine_onc.escape.path_to_closure import ClosurePath, PathMilestone, TranslationalLedger
+
+    base = ESCAPE_REGISTRY["lymphoma"][0]()
+    claim = Claim(name="m", statement="s", provenance=Provenance(grade=Grade.DERIVED, source="d:t"))
+    good = ClosurePath("L5", "a", False, 0.1, 0.09, claim,
+                       (PathMilestone("b", "r", "precedent", "f"),))
+    spec = ClosurePath("L6", "a", False, 0.1, 0.09, claim,
+                       (PathMilestone("b", "r", "", "f"),))
+    rep = TranslationalLedger("lymphoma", base, (good, spec)).forward_report()
+    assert rep["today_verdict"] == "OPEN"  # strict verdict untouched
+    assert rep["durable_if_every_real_path_delivered"] is False  # L6 speculative + others unassessed
+    # a path on an already-CLOSED route is refused
+    import pytest
+    bad = ClosurePath("L2", "a", True, 0.1, 0.09, claim, (PathMilestone("b", "r", "p", "f"),))
+    with pytest.raises(ValueError):
+        TranslationalLedger("lymphoma", base, (bad,))
+
+
+def test_279_lymphoma_open_routes_have_paths_not_speculation() -> None:
+    """Report 279: every CHOP-open lymphoma route has a bar-meeting path; none speculative."""
+    from canine_onc.escape.the_lymphoma_open_routes_have_closure_paths_not_speculation import (
+        lymphoma_forward_paths,
+    )
+
+    r = lymphoma_forward_paths()
+    assert r["chop_verdict"] == "OPEN"  # strict verdict unchanged
+    assert r["speculative"] == [] and r["no_path"] == []
+    assert len(r["closable_now"]) == 6 and len(r["real_path"]) == 3
+    assert r["every_open_route_has_a_bar_meeting_path"] is True
+    assert r["durable_if_every_real_path_delivered"] is True
+    assert r["durable_now_by_program_change"] is False  # 3 routes still need buildable arms
+
+
+def test_279_is_derived_and_moves_no_route() -> None:
+    """The forward map is DERIVED, closes no route, and leaves the methodological verdict OPEN."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.the_lymphoma_open_routes_have_closure_paths_not_speculation import (
+        the_closure_paths_claim,
+        what_this_forward_map_does_not_establish,
+    )
+
+    assert the_closure_paths_claim().provenance.grade.name == "DERIVED"
+    assert what_this_forward_map_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    assert methodological_ledger().conjunction()["verdict"] == "OPEN"

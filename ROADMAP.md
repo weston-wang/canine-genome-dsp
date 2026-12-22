@@ -539,6 +539,13 @@ its criteria are met — not because code was written. Status is mirrored in
       does NOT close M6 (marginal, correction-fragile) -- M6 stays PARTIAL; moves no route, changes no grade.
 - [ ] **M6 -> CLOSED** remains blocked on a non-marginal selectivity result (more combination data / a
       stronger frontier signal), not on the multiplicity instrument, which now exists (report 278).
+- [x] **A forward layer: strict today, real paths tomorrow (the /goal synthesis).** DONE at report 279.
+      path_to_closure grades each OPEN route CLOSABLE_NOW / REAL_PATH / SPECULATIVE / NO_PATH, never
+      emitting CLOSED; a non-existent agent is REAL_PATH at best and an unprecedented milestone forces
+      SPECULATIVE. Applied to lymphoma: all 9 CHOP-open routes have a bar-meeting path (6 closable now, 3
+      real paths), 0 speculative -- the disciplined opposite of the sibling branch. Moves no route.
+- [ ] **Extend the forward layer to the other 21 diseases** (each needs a designed ledger or per-route
+      forward paths); lymphoma is the worked first example.
 - [x] **Invariant-6 baseline characterization of the synergy metrics.** DONE at report 276. On 192
       synthetic dose-additive (same-mechanism) combinations the dose-based metrics (Loewe/Chou-Talalay)
       misclassify 0%, while shape-blind nulls misclassify HSA 100% / Bliss 84% / ZIP 100%. Establishes that

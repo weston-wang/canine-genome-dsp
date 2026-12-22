@@ -4174,6 +4174,12 @@ from canine_onc.escape.p53_independent_induction import (
     prednisolone_is_a_measured_canine_negative,
     why_a_finite_median_survival_refutes_a_bar_clearing_arm,
 )
+from canine_onc.escape.path_to_closure import (
+    ClosurePath,
+    PathMilestone,
+    PathStatus,
+    TranslationalLedger,
+)
 from canine_onc.escape.path_tracking_audit import (
     AUDITED_SOURCE_ROOTS,
     FILESYSTEM_EXTENSIONS,
@@ -4465,6 +4471,11 @@ from canine_onc.escape.the_immune_axis_is_the_more_resistant_universal_axis impo
     the_immune_wall_is_the_nonresponding_host_subset,
     the_two_universal_axes_compared,
     what_this_immune_comparison_does_not_establish,
+)
+from canine_onc.escape.the_lymphoma_open_routes_have_closure_paths_not_speculation import (
+    lymphoma_forward_paths,
+    the_closure_paths_claim,
+    what_this_forward_map_does_not_establish,
 )
 from canine_onc.escape.the_nearest_miss_targets_hold_after_a_2026_reexamination import (
     THE_FOUR_NEAREST_MISS_TARGETS_HOLD_SUB_BAR,
@@ -6076,6 +6087,7 @@ __all__ = [
     "ClassTransfer",
     "ClearanceCapacity",
     "ClosureLedger",
+    "ClosurePath",
     "ClosureStatus",
     "CnsPenetration",
     "CollidingName",
@@ -6196,7 +6208,9 @@ __all__ = [
     "OwnedInput",
     "PairingRow",
     "ParameterSupport",
+    "PathMilestone",
     "PathReference",
+    "PathStatus",
     "PathTriage",
     "PatientScope",
     "PatternCell",
@@ -6292,6 +6306,7 @@ __all__ = [
     "TransferLicence",
     "TransitThreshold",
     "TransitionModifier",
+    "TranslationalLedger",
     "TreatedCase",
     "Triage",
     "UncappedNodeRequirement",
@@ -7118,6 +7133,7 @@ __all__ = [
     "logs_removed_by_coverage",
     "logs_required_to_clear_bar",
     "longest_tolerable_interval_days",
+    "lymphoma_forward_paths",
     "maintenance_dose_mg_per_kg",
     "maintenance_fraction_per_day",
     "mammary_ledger",
@@ -7952,6 +7968,7 @@ __all__ = [
     "the_closed_form_matches_the_iteration",
     "the_closing_combination",
     "the_closing_end_of_the_box_is_unphysical",
+    "the_closure_paths_claim",
     "the_closure_survives_either_argument",
     "the_cns_access_contradiction",
     "the_cns_access_contradiction_dissolved",
@@ -8621,6 +8638,7 @@ __all__ = [
     "what_this_enumeration_does_not_establish",
     "what_this_exhaustion_does_not_cover",
     "what_this_family_analysis_does_not_establish",
+    "what_this_forward_map_does_not_establish",
     "what_this_gate_check_does_not_establish",
     "what_this_grounding_does_not_establish",
     "what_this_immune_comparison_does_not_establish",

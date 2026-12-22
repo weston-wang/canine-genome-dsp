@@ -9686,3 +9686,24 @@ close M6: the single result is marginal and correction-fragile, so M6 stays PART
 named. MEASURED; moves no route, changes no grade. Methodological ledger unchanged 6 CLOSED / 2 PARTIAL / 1
 OPEN, verdict OPEN, open_routes {M1}. Pure-Python (numpy-free); no PMID (census 398/398). Detector pins
 unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-253.
+
+---
+
+## Report 279 — A forward layer: strict closure today, real paths tomorrow
+
+Modules `path_to_closure` (framework) + `the_lymphoma_open_routes_have_closure_paths_not_speculation`
+(application). Keeps invariant 7 strict (CLOSED only by a named bar-meeting mechanism; no non-existent agent
+closes anything) and adds a forward annotation grading each OPEN route's path to closure: CLOSABLE_NOW (an
+existing bar-meeting agent, omitted only by the default program), REAL_PATH (a buildable agent with a
+bar-meeting modelled margin and every milestone grounded in a named precedent), SPECULATIVE (bar-meeting
+margin but >=1 unprecedented milestone -- never counts), NO_PATH. The layer NEVER emits a CLOSED route or a
+durable verdict; durable-tomorrow requires every not-closed route CLOSABLE_NOW or REAL_PATH.
+
+Applied to lymphoma by bridging the CHOP registry decider (9/10 OPEN) to designed_ledger (all 10 CLOSED
+strictly, bar-meeting by construction): 6 CHOP-open routes are CLOSABLE_NOW (rabacfosadine, radiation,
+L-asparaginase -- exist; CHOP omits them), 3 are REAL_PATH (canine oncolytic virus, MSC-carried neuraxis
+oncolytic, multivalent antigen/CAR arm -- buildable, real precedent), 0 SPECULATIVE, 0 NO_PATH. Hence
+durable_if_every_real_path_delivered=True, durable_now_by_program_change=False; CHOP verdict stays OPEN. The
+deliberate opposite of the sibling branch, which counts non-existent agents as closures. DERIVED; no margin
+fabricated; moves no route. Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds
+25/0, saturation equal). CP-254.

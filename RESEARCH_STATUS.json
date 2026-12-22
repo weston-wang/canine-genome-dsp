@@ -3948,6 +3948,14 @@
         "falsifier": "If the emitted p-values tested genuinely distinct hypotheses, family-wise correction would apply and (per the Holm check) the selectivity claim would be rejected. If the primary p were well below alpha and survived a distinct-family Holm, the result would be robust rather than marginal.",
         "limits": "Does not close M6 (stays PARTIAL: marginal, correction-fragile). Concerns multiplicity, not power (one marginal p). P-values are positively correlated; treating them as independent overstates confidence. Holm instrument is for future distinct-hypothesis families; none exist yet. Sets no clearance value, moves no escape route.",
         "report": "reports/278_the_emitted_pvalues_are_one_correlated_family.md"
+      },
+      {
+        "id": "CP-254",
+        "claim": "A forward layer keeps invariant 7 strict (CLOSED only by a named bar-meeting mechanism; no non-existent agent closes anything) while grading each OPEN route's path to closure as CLOSABLE_NOW / REAL_PATH / SPECULATIVE / NO_PATH. Applied to lymphoma, all 9 CHOP-open routes have a bar-meeting path (6 closable now with existing agents, 3 via buildable agents with real precedent), 0 speculative -- so lymphoma is durable if every real path is delivered, reached without weakening the strict rules and as the deliberate opposite of a sibling branch that counts non-existent agents as closures.",
+        "evidence": "path_to_closure framework (4-status gate; a bar-meeting margin from a non-existent agent is REAL_PATH at best, an unprecedented milestone forces SPECULATIVE, the layer never emits CLOSED). lymphoma_forward_paths(): chop_verdict=OPEN (unchanged), closable_now=[L1,L3,L5,L8,L9,L10], real_path=[L4,L6,L7], speculative=[], no_path=[], every_open_route_has_a_bar_meeting_path=True, durable_if_every_real_path_delivered=True, durable_now_by_program_change=False. Bridged to the committed designed_ledger (CLOSED cells bar-meeting by construction) plus an auditable arm-existence table; no margin fabricated.",
+        "falsifier": "If a CHOP-open route had no bar-meeting closure in the designed ledger it would grade NO_PATH; if its designed closing arm rested on an unprecedented step it would grade SPECULATIVE -- either would make durable_if_every_real_path_delivered False. If the forward layer ever flipped the strict CHOP verdict to CLOSED, the separation of concerns would be broken.",
+        "limits": "Closes nothing (strict verdict untouched). A path is not a walked path: REAL_PATH is a credible plan, not a demonstrated outcome; CLOSABLE_NOW still carries a toxicity budget. Arm-existence table is auditable (reclassification moves CLOSABLE_NOW<->REAL_PATH, not into speculation). Other 21 diseases lack a designed ledger (future work). Sets no clearance value, moves no escape route.",
+        "report": "reports/279_a_forward_layer_strict_closure_today_real_paths_tomorrow.md"
       }
     ],
     "proposed": [
