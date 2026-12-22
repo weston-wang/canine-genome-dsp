@@ -3940,6 +3940,14 @@
         "falsifier": "If dropping one collinear objective changed the front-0 (Jaccard < 1), the pair would not be redundant and report 275's drop recommendation would be unsafe. If dropping both left the front unchanged, the evidence axis would be idle (droppable entirely) rather than over-represented.",
         "limits": "Substantiates a drop recommendation; does not change the engine. 'Droppable' uses the strongest invariance (front-0 and novel-frontier index sets unchanged); a weaker metric could shift. Collinearity is catalogue-independent; exact sizes are lymphoma-specific. Does not reopen M5. Sets no clearance value, moves no escape route.",
         "report": "reports/277_the_evidence_axis_is_over_represented_not_idle.md"
+      },
+      {
+        "id": "CP-253",
+        "claim": "The platform's emitted selectivity p-values (report 271 + report 272's 2 null kinds x 3 seeds = 7) are one correlated family testing a single hypothesis (frontier selectivity), not 7 independent confirmations: seeds are Monte-Carlo replicates and the null kinds are correlated. The correct report is a single marginal result (primary one-sided p ~0.026, selective at 0.05); a distinct-hypothesis Holm correction does not apply, and under one the claim would not survive.",
+        "evidence": "multiplicity_assessment(): n_pvalues=7, distinct_hypotheses=1, within_null_kind_pvalue_spread <=0.01 (seeds_are_monte_carlo_replicates=True), primary_one_sided_p=0.0259, selective_under_correct_model=True, survives_holm_if_wrongly_treated_as_distinct=False, claim_is_marginal_and_correction_fragile=True, closes_m6=False. Reusable holm_correction() instrument provided and tested. Methodological ledger unchanged (M6 stays PARTIAL). Pure-Python.",
+        "falsifier": "If the emitted p-values tested genuinely distinct hypotheses, family-wise correction would apply and (per the Holm check) the selectivity claim would be rejected. If the primary p were well below alpha and survived a distinct-family Holm, the result would be robust rather than marginal.",
+        "limits": "Does not close M6 (stays PARTIAL: marginal, correction-fragile). Concerns multiplicity, not power (one marginal p). P-values are positively correlated; treating them as independent overstates confidence. Holm instrument is for future distinct-hypothesis families; none exist yet. Sets no clearance value, moves no escape route.",
+        "report": "reports/278_the_emitted_pvalues_are_one_correlated_family.md"
       }
     ],
     "proposed": [

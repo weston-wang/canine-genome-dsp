@@ -9668,3 +9668,21 @@ Sharpens report 275: drop exactly one of the pair, never both. Falsification tes
 does not reopen M5; moves no route, changes no grade. Methodological ledger unchanged 6 CLOSED / 2 PARTIAL
 / 1 OPEN. MEASURED; reuses report 271's engine builder; numpy-only; no PMID (census 398/398). Detector pins
 unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-252.
+
+---
+
+## Report 278 — The emitted selectivity p-values are one correlated family (hatch M6, latent facet)
+
+Module `the_emitted_pvalues_are_one_correlated_family`. M6's latent facet was "p-value correction when
+tests are emitted". The platform now emits 7 hypothesis-test p-values (271 + 272's 2 null kinds x 3 seeds),
+but they test ONE hypothesis (frontier selectivity): seeds are MC-noise replicates (within-kind spread
+<=0.01), the 2 null kinds are correlated. So distinct-hypothesis correction (Holm/Bonferroni over 7) is the
+WRONG instrument; the correct report is a single marginal result (primary one-sided p ~0.026, selective at
+0.05). Honesty check: under a (wrong) distinct-family Holm, NONE of the 7 are rejected (smallest ~0.020 >
+alpha/7) -- the claim survives only under the correct one-hypothesis model, and is marginal.
+
+Resolves how the emitted p-values must be treated and supplies a reusable Holm instrument, but does NOT
+close M6: the single result is marginal and correction-fragile, so M6 stays PARTIAL with the residual
+named. MEASURED; moves no route, changes no grade. Methodological ledger unchanged 6 CLOSED / 2 PARTIAL / 1
+OPEN, verdict OPEN, open_routes {M1}. Pure-Python (numpy-free); no PMID (census 398/398). Detector pins
+unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-253.

@@ -7779,3 +7779,16 @@ Module `the_evidence_axis_is_over_represented_not_idle`.
 - **Strongest-invariance definition** — "droppable" means front-0 and novel-frontier index sets unchanged;
   a weaker ranking metric could still shift.
 - **No grade change** — does not reopen M5. Sets no clearance value, moves no escape route.
+
+## Report 278 — multiplicity of the emitted selectivity p-values (hatch M6)
+
+Module `the_emitted_pvalues_are_one_correlated_family`.
+
+- **Does not close M6** — resolves the family structure and supplies the Holm instrument, but the single
+  selectivity result is marginal (p~0.026) and correction-fragile, so M6 stays PARTIAL.
+- **Multiplicity, not power** — the correct one-hypothesis treatment leaves one marginal p; statistical
+  power is unchanged and limited.
+- **Correlated, not independent** — seeds are MC replicates; the two null kinds share data and observed
+  frontier; treating them as independent would overstate confidence.
+- **Forward rule** — distinct-hypothesis families emitted in future must be Holm-corrected; none exist yet.
+- Sets no clearance value, moves no escape route; methodological ledger unchanged.

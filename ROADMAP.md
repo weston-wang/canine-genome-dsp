@@ -531,6 +531,14 @@ its criteria are met — not because code was written. Status is mirrored in
       0.46). The evidence axis is over-represented, not idle: drop exactly one of the pair, never both.
       Substantiates report 275's flag as a falsification test; does not reopen M5; moves no route, changes
       no grade.
+- [x] **Multiplicity of the emitted selectivity p-values (M6's latent facet).** DONE at report 278. The 7
+      emitted p-values (271 + 272's 2 nulls x 3 seeds) are one correlated family testing one hypothesis
+      (seeds are MC replicates; nulls correlated), so distinct-hypothesis correction does not apply and the
+      honest report is a single marginal result (primary p ~0.026). A reusable Holm instrument is provided;
+      under a wrong distinct-family Holm the claim would not survive. Resolves the treatment question but
+      does NOT close M6 (marginal, correction-fragile) -- M6 stays PARTIAL; moves no route, changes no grade.
+- [ ] **M6 -> CLOSED** remains blocked on a non-marginal selectivity result (more combination data / a
+      stronger frontier signal), not on the multiplicity instrument, which now exists (report 278).
 - [x] **Invariant-6 baseline characterization of the synergy metrics.** DONE at report 276. On 192
       synthetic dose-additive (same-mechanism) combinations the dose-based metrics (Loewe/Chou-Talalay)
       misclassify 0%, while shape-blind nulls misclassify HSA 100% / Bliss 84% / ZIP 100%. Establishes that

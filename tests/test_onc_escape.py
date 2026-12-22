@@ -37295,3 +37295,51 @@ def test_277_is_measured_and_leaves_m5_closed_and_moves_no_route() -> None:
     )
     m5 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M5")
     assert m5.status is ClosureStatus.CLOSED
+
+
+def test_278_emitted_pvalues_are_one_correlated_family() -> None:
+    """Report 278: the 7 emitted selectivity p-values test one hypothesis; seeds are MC replicates."""
+    from canine_onc.escape.the_emitted_pvalues_are_one_correlated_family import (
+        emitted_selectivity_pvalue_family,
+        multiplicity_assessment,
+    )
+
+    fam = emitted_selectivity_pvalue_family()
+    assert fam["n_pvalues"] == 7
+    a = multiplicity_assessment()
+    assert a["distinct_hypotheses"] == 1
+    assert a["seeds_are_monte_carlo_replicates"] is True
+    assert a["selective_under_correct_model"] is True
+    # the claim survives only under the correct one-hypothesis model, and is correction-fragile
+    assert a["survives_holm_if_wrongly_treated_as_distinct"] is False
+    assert a["claim_is_marginal_and_correction_fragile"] is True
+
+
+def test_278_holm_instrument_is_correct() -> None:
+    """The reusable Holm instrument rejects a clearly-significant family and spares a marginal one."""
+    from canine_onc.escape.the_emitted_pvalues_are_one_correlated_family import holm_correction
+
+    assert holm_correction([0.001, 0.002, 0.003])["any_reject"] is True
+    assert holm_correction([0.02, 0.03, 0.9])["any_reject"] is False  # 0.02 > 0.05/3
+    assert holm_correction([0.001])["rows"][0]["reject"] is True
+
+
+def test_278_does_not_close_m6_and_moves_no_route() -> None:
+    """Report 278 resolves the multiplicity site but leaves M6 PARTIAL and the verdict OPEN."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_emitted_pvalues_are_one_correlated_family import (
+        multiplicity_assessment,
+        the_multiplicity_claim,
+        what_this_multiplicity_analysis_does_not_establish,
+    )
+
+    assert multiplicity_assessment()["closes_m6"] is False
+    assert the_multiplicity_claim().provenance.grade.name == "MEASURED"
+    assert what_this_multiplicity_analysis_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    led = methodological_ledger()
+    m6 = next(rc for rc in led.closures if rc.route.tag == "M6")
+    assert m6.status is ClosureStatus.PARTIAL
+    assert set(led.conjunction()["open_routes"]) == {"M1"}

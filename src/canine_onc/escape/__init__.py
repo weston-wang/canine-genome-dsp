@@ -4431,6 +4431,13 @@ from canine_onc.escape.the_drug_universe_is_complete_against_atc_l01 import (
     the_drug_universe_audit_claim,
     what_the_drug_universe_audit_does_not_establish,
 )
+from canine_onc.escape.the_emitted_pvalues_are_one_correlated_family import (
+    emitted_selectivity_pvalue_family,
+    holm_correction,
+    multiplicity_assessment,
+    the_multiplicity_claim,
+    what_this_multiplicity_analysis_does_not_establish,
+)
 from canine_onc.escape.the_evidence_axis_is_over_represented_not_idle import (
     frontier_under_objective_drop,
     the_over_representation_claim,
@@ -6863,6 +6870,7 @@ __all__ = [
     "eligible_arms",
     "eligible_catalogue_effectors",
     "elimination_rate_per_day",
+    "emitted_selectivity_pvalue_family",
     "enclosable_fraction_posterior",
     "endoneurial_migration_claim",
     "endpoint_class_of_the_barely_lethal_dose",
@@ -6962,6 +6970,7 @@ __all__ = [
     "hemangiosarcoma_ledger",
     "heterogeneity_helps_only_under_single_agent_pricing",
     "histiocytic_sarcoma_ledger",
+    "holm_correction",
     "how_the_closed_routes_closed",
     "human_allotype_variation_at_the_interface",
     "human_neurolymphomatosis_imaging",
@@ -7229,6 +7238,7 @@ __all__ = [
     "monte_carlo_the_transit_threshold",
     "monte_carlo_the_unowned_inputs",
     "motility_coefficient_mm2_per_day",
+    "multiplicity_assessment",
     "multiplier_required_to_clear",
     "murine_net_growth_bracket",
     "murray_velocity_ratio_per_generation",
@@ -8166,6 +8176,7 @@ __all__ = [
     "the_monotherapy_pattern_locates_the_effect",
     "the_most_redundant_objective_pair",
     "the_motility_the_requirement_would_need",
+    "the_multiplicity_claim",
     "the_named_external_taxonomy",
     "the_named_regimen_table",
     "the_natural_expectation_exceeds_the_low_portion",
@@ -8616,6 +8627,7 @@ __all__ = [
     "what_this_leaves_for_report_146",
     "what_this_model_does_not_establish",
     "what_this_modelling_does_not_establish",
+    "what_this_multiplicity_analysis_does_not_establish",
     "what_this_null_does_not_establish",
     "what_this_pricing_does_not_establish",
     "what_this_ranking_does_not_establish",
