@@ -462,6 +462,13 @@ its criteria are met — not because code was written. Status is mirrored in
       macrometastatic reservoir for the population. The sanctuary axis's irreducibility is
       mechanism-independent — the explicit falsifier is a modality that eradicates established distant
       disease subtype-agnostically. A DERIVED cross-cut; moves no route.
+- [x] **Close the arc: characterise the immune axis and compare the two universal axes.** DONE at report
+      266. The immune axis is PARTIAL in only two diseases (CTVT, host-competence-gated clearance;
+      osteosarcoma, subset durable-tail immunotherapy) versus five for sanctuary, both expressing one wall
+      — closure for the responding/immunocompetent subset only. Begun in fewer diseases and by a narrower
+      mechanism set (2 families vs 4), the immune axis is the MORE RESISTANT universal axis; its wall is a
+      single host-state barrier. Falsifier: an agent that converts the immune-cold majority. A DERIVED
+      comparison; moves no route. The universal-axis arc (261-266) is complete.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

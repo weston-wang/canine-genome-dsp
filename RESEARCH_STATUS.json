@@ -3844,6 +3844,14 @@
         "falsifier": "A modality that eradicates established distant (macrometastatic) disease subtype-agnostically in any of the five diseases would breach the shared wall and move that disease's L6 from PARTIAL to CLOSED, closing the sanctuary axis for it. A sixth sanctuary-PARTIAL disease or a re-grounded mechanism could also add or merge a family, changing the count.",
         "limits": "All five routes stay PARTIAL; the analysis explains why, it moves none. The four families are descriptive of the current atlas, not a closed taxonomy. The shared wall is an evidence boundary, not a proof of impossibility. Re-cites no PMID; introduces no new value. Sets no clearance value, moves no route.",
         "report": "reports/265_the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall.md"
+      },
+      {
+        "id": "CP-241",
+        "claim": "The immune (L9) axis is the more resistant of the two universal axes: PARTIAL in only two diseases (CTVT by host-competence-gated clearance; osteosarcoma by subset durable-tail immunotherapy) versus five for sanctuary, both expressing one wall -- closure for the responding/immunocompetent subset only, non-responding/immunosuppressed majority open. Begun in fewer diseases and by a narrower mechanism set (2 families vs 4), its wall is a single host-state barrier, not a compartment problem.",
+        "evidence": "decide_the_immune_axis_resistance() reads registry.ESCAPE_REGISTRY immune-axis routes live for ctvt and osteosarcoma and compares against report 265's sanctuary family: n_immune_partial_diseases==2, immune_is_more_resistant_than_sanctuary==True, immune 2 families vs sanctuary 5 diseases/4 families, all_partial_none_closed==True. Each immune mechanism classified from its live closing-mechanism string (fails loudly if a string stops matching). Builds on reports 260 (CTVT), 262 (osteosarcoma), 265 (sanctuary family).",
+        "falsifier": "An obtainable agent that converts the non-responding / immune-cold majority (not merely enlarges a responder tail) in CTVT, osteosarcoma or a new disease would move the immune axis toward closure and breach the host-state wall. A new immunotherapy moving any OPEN immune axis to PARTIAL would change the diseases-begun count and the immune-vs-sanctuary comparison.",
+        "limits": "Both immune routes stay PARTIAL; the comparison explains why, it moves neither. 'More resistant' is structural (diseases-begun, mechanism families), not a prognosis. Read live. The host-state wall is an evidence boundary, not a proof of impossibility. Re-cites no PMID; introduces no new value. Sets no clearance value, moves no route.",
+        "report": "reports/266_the_immune_axis_is_the_more_resistant_universal_axis.md"
       }
     ],
     "proposed": [

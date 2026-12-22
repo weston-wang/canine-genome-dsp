@@ -7632,3 +7632,14 @@ Module `the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall`.
 - **The shared wall is an evidence boundary, not a proof of impossibility** — a modality eradicating
   established distant disease subtype-agnostically would breach it.
 - **Re-cites no PMID; introduces no new biological value. Sets no clearance value, moves no route.**
+
+## Report 266 — Immune-axis resistance comparison (refinement, closes nothing)
+
+Module `the_immune_axis_is_the_more_resistant_universal_axis`.
+
+- **Both immune routes stay PARTIAL.** The comparison explains why; it moves neither.
+- **"More resistant" is structural** — diseases-begun and mechanism families in the enumerated atlas, not
+  a prognosis.
+- **Read live** — a new obtainable immunotherapy moving any OPEN immune axis to PARTIAL changes the count.
+- **The host-state wall is an evidence boundary, not a proof of impossibility.**
+- **Re-cites no PMID; introduces no new biological value. Sets no clearance value, moves no route.**

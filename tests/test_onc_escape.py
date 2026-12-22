@@ -36796,3 +36796,53 @@ def test_265_is_a_derived_cross_cut_that_moves_no_route() -> None:
     assert what_this_family_analysis_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_266_immune_axis_is_partial_in_two_diseases_both_host_state() -> None:
+    """Report 266: the immune axis is PARTIAL in exactly two diseases, both subset/host-state."""
+    from canine_onc.escape.the_immune_axis_is_the_more_resistant_universal_axis import (
+        decide_the_immune_axis_resistance,
+        the_immune_partial_diseases,
+    )
+
+    diseases = the_immune_partial_diseases()
+    assert set(diseases) == {"ctvt", "osteosarcoma"}
+    assert all(v["status"] == "PARTIAL" for v in diseases.values())
+    assert diseases["ctvt"]["mechanism_family"] == "host-competence-gated clearance"
+    assert diseases["osteosarcoma"]["mechanism_family"] == "subset durable-tail immunotherapy"
+    d = decide_the_immune_axis_resistance()
+    assert d["n_immune_partial_diseases"] == 2
+    assert d["all_partial_none_closed"] is True
+    assert d["route_moved"] is False
+
+
+def test_266_immune_is_the_more_resistant_universal_axis() -> None:
+    """Immune is begun in fewer diseases (2) than sanctuary (5): the more resistant universal axis."""
+    from canine_onc.escape.the_immune_axis_is_the_more_resistant_universal_axis import (
+        the_immune_wall_is_the_nonresponding_host_subset,
+        the_two_universal_axes_compared,
+    )
+
+    cmp = the_two_universal_axes_compared()
+    assert cmp["immune"]["n_partial_diseases"] == 2
+    assert cmp["sanctuary"]["n_partial_diseases"] == 5
+    assert cmp["immune"]["n_mechanism_families"] == 2
+    assert cmp["sanctuary"]["n_mechanism_families"] == 4
+    assert cmp["immune_is_more_resistant"] is True
+    w = the_immune_wall_is_the_nonresponding_host_subset()
+    assert w["all_partial"] is True and w["none_closed"] is True
+
+
+def test_266_is_a_derived_comparison_that_moves_no_route() -> None:
+    """Report 266 reads the live atlas, grades DERIVED, and sets no clearance value."""
+    from canine_onc.escape.the_immune_axis_is_the_more_resistant_universal_axis import (
+        the_immune_resistance_claim,
+        what_this_immune_comparison_does_not_establish,
+    )
+
+    claim = the_immune_resistance_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_immune_comparison_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

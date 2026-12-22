@@ -9461,3 +9461,21 @@ needs a modality that eradicates established distant disease subtype-agnosticall
 
 DERIVED cross-cut; re-cites no PMID (census unchanged 398/398), moves no route. Census 301/318, rate 1,
 dup 15, prose 11, bounds 25/25/0, saturation equal — all unchanged. CP-240.
+
+---
+
+## Report 266 — The immune axis is the more resistant universal axis
+
+Module `the_immune_axis_is_the_more_resistant_universal_axis`. Immune-axis counterpart to report 265 and
+the close of the universal-axis arc (261-266). Reads the immune-axis routes live and compares against the
+sanctuary family of report 265.
+
+**Immune PARTIAL in only 2 diseases (vs sanctuary's 5), both host-state.** CTVT (host-competence-gated
+clearance; fails in immunosuppressed subset) and osteosarcoma (subset durable-tail immunotherapy;
+non-responding majority open). One wall: closure for the responding/immunocompetent subset only. Begun in
+fewer diseases and by a narrower mechanism set (2 families vs 4), the immune axis is the MORE RESISTANT
+universal axis — its wall is a single host-state barrier, the sanctuary's a compartment/reservoir problem.
+Closing it for a population needs an agent that converts the immune-cold majority (the falsifier).
+
+DERIVED comparison; re-cites no PMID (census unchanged 398/398), moves no route. Census 301/318, rate 1,
+dup 15, prose 11, bounds 25/25/0, saturation equal — all unchanged. CP-241.
