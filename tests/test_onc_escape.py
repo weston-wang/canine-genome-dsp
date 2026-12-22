@@ -37457,3 +37457,40 @@ def test_280_is_derived_and_moves_no_route() -> None:
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         assert ESCAPE_REGISTRY["hemangiosarcoma"][0]().conjunction()["verdict"] == "OPEN"
+
+
+def test_281_histiocytic_sarcoma_aggressive_paths() -> None:
+    """Report 281: every disseminated-HS open route has a REAL path; durable IF delivered (in model)."""
+    from canine_onc.escape.the_histiocytic_sarcoma_open_routes_have_aggressive_closure_paths import (
+        histiocytic_sarcoma_forward_paths,
+    )
+
+    r = histiocytic_sarcoma_forward_paths()
+    assert r["today_verdict"] == "OPEN"  # registry verdict untouched
+    assert len(r["real_path"]) == 10
+    assert r["speculative"] == [] and r["no_path"] == [] and r["unassessed"] == []
+    assert r["durable_if_every_real_path_delivered"] is True
+    assert r["durable_now_by_program_change"] is False
+    # the honest residual is foregrounded, not buried
+    assert r["binding_uncertainty_is_the_unmeasured_per_day_kill_rate"] is True
+    assert r["brain_penetrant_is_not_brain_effective"] is True
+
+
+def test_281_is_derived_and_moves_no_route() -> None:
+    """The HS forward map is DERIVED (ported, transferred) and closes no route."""
+    import contextlib
+    import io
+
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.the_histiocytic_sarcoma_open_routes_have_aggressive_closure_paths import (
+        the_histiocytic_sarcoma_paths_claim,
+        what_the_histiocytic_sarcoma_map_does_not_establish,
+    )
+
+    assert the_histiocytic_sarcoma_paths_claim().provenance.grade.name == "DERIVED"
+    assert what_the_histiocytic_sarcoma_map_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        assert ESCAPE_REGISTRY["histiocytic_sarcoma"][0]().conjunction()["verdict"] == "OPEN"

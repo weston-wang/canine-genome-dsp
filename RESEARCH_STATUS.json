@@ -3964,6 +3964,14 @@
         "falsifier": "If the metronomic persistent arm adds <0.03/day the growth routes stay open (NO_PATH); if a second independent-antigen vaccine is sub-additive L9's margin drops below the bar. If a systemic arm were shown to durably clear the disseminated reservoir, L6 would move from SPECULATIVE to REAL_PATH. If the forward layer ever flipped the registry OPEN verdict, the separation is broken.",
         "limits": "Not a treatment recommendation; no combination given to a dog. Kill rates are swept requirements, not measured potencies. Rupture caps joint durability independent of tumour control. L6 excluded from durability, not closed. Sets no clearance value, moves no escape route.",
         "report": "reports/280_hemangiosarcoma_aggressive_forward_paths.md"
+      },
+      {
+        "id": "CP-256",
+        "claim": "Under an aggressive all-oral designed program ported from the HS branch, all 10 open routes of disseminated histiocytic sarcoma have a REAL (buildable) bar-meeting path, so the disease is durable IF every real path is delivered (in the model) -- but 'delivered' hinges on an unmeasured per-day kill rate and brain-penetrant is not brain-effective, so it is a real plan, not a cure. HS grades stronger than hemangiosarcoma and the difference is grounded, not uniform optimism.",
+        "evidence": "histiocytic_sarcoma_forward_paths(): today_verdict=OPEN, real_path=all 10, speculative=[], no_path=[], durable_if_every_real_path_delivered=True, durable_now_by_program_change=False, binding_uncertainty_is_the_unmeasured_per_day_kill_rate=True. Ported from origin/claude/canine-hs-analysis-graft (intracranial HS 10/10 both compartments; paxalisib Kp,uu 0.31 PMID 27638506; microtubule agent brain:plasma 0.80 PMID 18780814; IC50 PMID 25715778).",
+        "falsifier": "If the measured per-day kill at the disseminated sites is below the reference constant (as the sagopilone GBM failure warns), one or more routes reopen and durable-if-delivered becomes False. If liposomal clodronate does not deplete the protective niche, L8 reopens. If the forward layer flips the registry OPEN verdict, the separation is broken.",
+        "limits": "Not closed or cured; REAL_PATH is a plan, not a walked path. Kill rate is a reference constant behind a measured IC50 (a concentration, not a rate). Brain-penetrant is not brain-effective. Disseminated transferred from intracranial with a written direction. Sets no clearance value, moves no escape route.",
+        "report": "reports/281_histiocytic_sarcoma_aggressive_forward_paths.md"
       }
     ],
     "proposed": [

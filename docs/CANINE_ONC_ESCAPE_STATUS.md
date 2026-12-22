@@ -9723,3 +9723,20 @@ reservoir), 0 NO_PATH. durable_if_every_real_path_delivered=False; rupture is an
 no kill margin closes → not durable even aggressively. Kill rates are modelled requirements, never measured;
 DERIVED; closes no route; registry verdict stays OPEN. Detector pins unchanged (301/318, collide 19).
 CP-255.
+
+---
+
+## Report 281 — Histiocytic sarcoma: aggressive forward paths (ported, credited)
+
+Module `the_histiocytic_sarcoma_open_routes_have_aggressive_closure_paths`. Ported from
+origin/claude/canine-hs-analysis-graft (docs/HS_STATUS.md, src/canine_dsp/core/durable_regimen.py,
+deterministic_closure.py), which closed primary intracranial HS 10/10 in both compartments (worst margins
++0.0416/day parenchyma, +0.0592/day CSF) with a five-agent all-oral program (liposomal clodronate,
+hydroxychloroquine, anti-PD-1, paxalisib [P-gp/BCRP non-substrate Kp,uu 0.31, PMID 27638506], brain-penetrant
+microtubule agent [brain:plasma 0.80, PMID 18780814]). Transferred to the disseminated form (same lineage,
+systemic agents, more-accessible sites). Result: all 10 routes REAL_PATH, durable_if_every_real_path_
+delivered=True in the model, durable_now_by_program_change=False. Binding residual carried verbatim: the
+per-day kill rate is a reference constant (0.15/day) behind a measured IC50 (PMID 25715778, a concentration
+not a rate), and brain-penetrant is not brain-effective (sagopilone failed in human GBM). DERIVED; closes no
+route; registry verdict stays OPEN. Stronger than HSA (report 280) and the difference is grounded, not
+uniform. Detector pins unchanged (301/318, collide 19). CP-256.

@@ -7818,3 +7818,14 @@ Modules `path_to_closure` + `the_lymphoma_open_routes_have_closure_paths_not_spe
   regardless of tumour control.
 - **Ported** — program, bar and potencies credited to origin/claude/duplicate-codex-prefix-branch-lt1qh6.
   Sets no clearance value, moves no escape route.
+
+## Report 281 — histiocytic sarcoma aggressive forward paths
+
+- **Not closed or cured** — all 10 routes have REAL paths and durable-if-delivered is True *in the model*;
+  the registry verdict stays OPEN and no route is closed.
+- **The kill rate is the binding residual** — a reference constant (0.15/day) behind a measured IC50 (a
+  concentration, not a rate). Access is solved by drug selection; kill is modelled.
+- **Brain-penetrant is not brain-effective** — sagopilone cleared the BBB and failed in human GBM; the
+  sanctuary's kill milestone carries that as its falsifier.
+- **Transfer** — intracranial→disseminated with a written direction, not an assumption. Credited to
+  origin/claude/canine-hs-analysis-graft. Sets no clearance value, moves no escape route.
