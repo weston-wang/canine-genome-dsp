@@ -36946,3 +36946,54 @@ def test_268_is_a_derived_ranking_that_moves_no_route() -> None:
     assert what_this_ranking_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_269_four_nearest_miss_targets_hold_sub_bar_after_2026_reexamination() -> None:
+    """Report 269: all four report-268 nearest-miss targets remain OPEN and sub-bar; no route moves."""
+    from canine_onc.escape.the_nearest_miss_targets_hold_after_a_2026_reexamination import (
+        decide_the_reexamination,
+        the_2026_reexamination_finds_no_bar_meeting_agent,
+        the_reexamined_targets,
+    )
+
+    targets = the_reexamined_targets()
+    assert set(targets) == {
+        "hemangiosarcoma/immune", "mct/immune", "melanoma/immune", "urothelial/sanctuary",
+    }
+    assert all(t["status"] == "OPEN" for t in targets.values())
+    assert all(t["evidence_meets_bar"] is False for t in targets.values())
+    assert all(t["still_sub_bar"] for t in targets.values())
+    verdict = the_2026_reexamination_finds_no_bar_meeting_agent()
+    assert verdict["n_targets"] == 4
+    assert verdict["all_still_sub_bar"] is True
+    assert verdict["n_moved"] == 0
+    d = decide_the_reexamination()
+    assert d["two_axis_blockade_relieved"] is False
+    assert d["route_moved"] is False
+
+
+def test_269_module_names_evidence_by_kind_without_pmids() -> None:
+    """The module adds no PMID (citations live in reports/269); findings are named by kind only."""
+    import re as _re
+
+    from canine_onc.escape.the_nearest_miss_targets_hold_after_a_2026_reexamination import (
+        the_reexamined_targets,
+    )
+
+    for t in the_reexamined_targets().values():
+        assert not _re.search(r"PMID|10\.\d{4}/", str(t["reexamination_2026"]))
+
+
+def test_269_is_a_derived_negative_result_that_moves_no_route() -> None:
+    """Report 269 reads the live atlas, grades DERIVED, and sets no clearance value."""
+    from canine_onc.escape.the_nearest_miss_targets_hold_after_a_2026_reexamination import (
+        the_reexamination_claim,
+        what_this_reexamination_does_not_establish,
+    )
+
+    claim = the_reexamination_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_reexamination_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

@@ -7667,3 +7667,15 @@ Module `the_neither_begun_diseases_rank_by_nearest_miss`.
   nearest-miss tier.
 - **Grade is MEASURED-vs-not** — a coarse ordering, not a within-tier rank.
 - **Read live; descriptors have PMIDs stripped — adds no citation. Sets no clearance value, moves no route.**
+
+## Report 269 — 2026 re-examination of the four nearest-miss targets (negative result)
+
+Module `the_nearest_miss_targets_hold_after_a_2026_reexamination`.
+
+- **A negative result against current (2025-2026) evidence** — not a proof the targets can never close; a
+  future bar-meeting agent would move a route.
+- **The escalations' proximal benefits are real** (local control, response rate, 1-year tail); they do not
+  meet the population-level closure bar.
+- **The twelve nothing-engaged diseases were not re-examined** (no measured engagement to re-examine).
+- **Module names evidence by kind; full citations in reports/269 — adds no PMID. Sets no clearance value,
+  moves no route.**

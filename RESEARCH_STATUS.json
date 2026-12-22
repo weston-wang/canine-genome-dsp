@@ -3868,6 +3868,14 @@
         "falsifier": "An obtainable agent engaging the immune or sanctuary axis of any of the twelve nothing-engaged diseases would move it into the nearest-miss tier. An agent pushing any of the four footholds over the bar at a site would move that route OPEN->PARTIAL and reclassify the disease as begun. Either changes the 16/4/12 ranking.",
         "limits": "A measured nearest-miss is a foothold, not a closure; the ranking moves no route and all 16 stay OPEN on both universal axes. 'Highest-value' ranks the first step (engaging the axis), not likelihood of closure. Grade is MEASURED-vs-not, a coarse ordering. Read live; descriptors have PMIDs stripped, adds no citation. Sets no clearance value, moves no route.",
         "report": "reports/268_the_neither_begun_diseases_rank_by_nearest_miss.md"
+      },
+      {
+        "id": "CP-244",
+        "claim": "A targeted 2025-2026 canine-literature re-examination of the four report-268 nearest-miss targets (immune: hemangiosarcoma, mast-cell tumour, melanoma; sanctuary: urothelial) finds no obtainable agent meeting the closure bar: all four remain OPEN and sub-bar, and no route moves. Two saw new 2026 rational escalations (radiotherapy + anti-PD-1 for MCT; radiotherapy for urothelial) that improved a proximal endpoint but explicitly failed durable or distant control. The two-axis blockade is not relieved by the latest evidence.",
+        "evidence": "decide_the_reexamination() reads the four nearest-miss routes live (reuses report 268's the_nearest_miss_targets): n_targets==4, all_still_sub_bar==True, n_routes_moved==0, two_axis_blockade_relieved==False. Literature (PubMed, cited with DOIs in reports/269): anti-eVim vaccine full publication (1-yr 44% vs 14%, median OS NS); gilvetmab pivotal study (MCT ORR 46%, melanoma ORR 20%); NEW 2026 RT+gilvetmab MCT study concluding no durable control; 2026 UC radiotherapy improving only local/obstructive compartment; corticosteroid attenuation of PD-1 blockade supporting report 266's host-state wall. Module names evidence by kind (no PMID added; census 398/398).",
+        "falsifier": "An obtainable agent that meets the closure bar on any of the four targets' universal axis -- population-level durable control for hemangiosarcoma/mct/melanoma immune, or distant-sanctuary clearance for urothelial -- would move that route OPEN->PARTIAL (or closed) and overturn this negative result.",
+        "limits": "A negative result against current evidence, not a proof of impossibility. The escalations' proximal benefits are real but sub-bar. The twelve nothing-engaged diseases were not re-examined. Module names evidence by kind; full citations in reports/269; adds no PMID. Sets no clearance value, moves no route.",
+        "report": "reports/269_the_nearest_miss_targets_hold_after_a_2026_reexamination.md"
       }
     ],
     "proposed": [

@@ -482,6 +482,12 @@ its criteria are met — not because code was written. Status is mirrored in
       highest-value targets, where an agent already engages the axis measurably — and twelve have nothing
       engaged on either, needing a de-novo effector. Three of four footholds are immune. All 16 remain OPEN
       on both axes. A DERIVED cross-cut; moves no route. The two-axis atlas (264/265/266/268) is complete.
+- [x] **Re-examine the four nearest-miss targets against 2026 literature.** DONE at report 269 (negative
+      result). A targeted 2025-2026 PubMed re-examination of the four report-268 targets finds no obtainable
+      agent meeting the closure bar: all four remain OPEN and sub-bar, no route moves. Two saw new 2026
+      escalations (radiotherapy + anti-PD-1 for MCT; radiotherapy for urothelial) that improved a proximal
+      endpoint but explicitly failed durable/distant control. The two-axis blockade is not relieved by the
+      latest evidence. A DERIVED negative result; moves no route. Citations with DOIs in reports/269.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

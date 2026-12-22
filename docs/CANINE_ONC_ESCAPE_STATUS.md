@@ -9517,3 +9517,22 @@ a de-novo effector. All 16 remain OPEN on both universal axes; the ranking moves
 DERIVED cross-cut; returned descriptors have PMIDs stripped (module adds no citation; census unchanged
 398/398). Census 301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/25/0, saturation equal — all
 unchanged. CP-243.
+
+---
+
+## Report 269 — The four nearest-miss targets hold sub-bar after a 2026 re-examination (negative result)
+
+Module `the_nearest_miss_targets_hold_after_a_2026_reexamination`. Tests the frontier of report 268: does
+2025-2026 canine literature push any of the four nearest-miss targets over the closure bar? No. Reads the
+four routes live; all remain OPEN and sub-bar; no route moves.
+
+Per target (full PubMed-attributed citations with DOIs in reports/269; module names evidence by kind only):
+hemangiosarcoma/immune — anti-eVim vaccine now fully published, 1-yr 44% vs 14% but median OS NS (durable
+minority); mct/immune — a NEW 2026 radiotherapy + gilvetmab combo (n=18) "did not provide durable tumour
+control"; melanoma/immune — anti-PD-1 ORR ~20%, subset only; urothelial/sanctuary — 2026 radiotherapy
+improves local/obstructive compartment but excludes/does not address distant disease. Mechanistic note:
+corticosteroid pretreatment attenuates PD-1 blockade in dogs (supports report 266's host-state wall).
+
+The two-axis blockade is not relieved by the latest evidence. DERIVED negative result; module adds no PMID
+(census unchanged 398/398). Census 301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/25/0,
+saturation equal — all unchanged. CP-244.
