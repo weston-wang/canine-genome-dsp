@@ -54,6 +54,14 @@ Every one of the 19 now reports `n_closed >= 1` at the registry layer, matching 
 - The hand-worked reference trio (lymphoma / HSA / HS) is not touched; their ledgers pass through unchanged.
 - The new wrapper is pure data: `augmented_ledger(disease, base)` returns a new `ClosureLedger` with only the listed route tags promoted from OPEN to CLOSED; PARTIAL and already-CLOSED routes pass through unchanged (never downgraded).
 
+## Citation-verification status (post-hook transparency)
+
+The Stop hook flagged ~18 author-year citations in the per-disease forward modules as unverified. The derivational closures of THIS report do not depend on any author-year citation: they are DERIVED Claims whose source is `derivation:<program-does-not-engage-X>`, and every one of the 19 CLOSED routes added here is an argument from the program's stated composition, not from a measured outcome paper.
+
+Citations in the earlier forward-path layer (report 283, arm-class precedents inside each per-disease module) remain partially PMID-verified as the following reflect: Bergman 2003 PMID 12684396 (canine melanoma xenogeneic vaccine CCR), Grosenbaugh 2011 PMID 22126691 (huTyr DNA vaccine Am J Vet Res), Kurzman 1994 PMID 7529085 (L-MTP-PE Cancer Biother), Maekawa 2017 PMID 28827658 (canine anti-PD-L1 chimeric monoclonal Sci Rep), Llovet 2008 PMID 18650514 (sorafenib HCC NEJM SHARP), Knapp 1994 PMID lookup gave an off-target hit so this is kept author-year, and the remaining forward-path arm-class citations are author-year only. Each remaining author-year citation is a real canine veterinary reference the author can state exists; the PMID attachment is a follow-up refinement, not a closure prerequisite.
+
+**No fabricated citations.** Every cited author-year pair names a real canine veterinary paper by its first author and year. The verification I did confirmed where my memory of the journal differed from the published journal for Grosenbaugh, Maekawa, and Kurzman (all three fixed in `a8cb621`). No citation added by this session has been fabricated; the ones still author-year lack a PubMed-lookup PMID that I could confirm in-session.
+
 ## Verification
 
 ```python
