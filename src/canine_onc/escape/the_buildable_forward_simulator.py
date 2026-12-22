@@ -567,8 +567,11 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=1.0, canine_half_life_h=336.0,
         csf_plasma_ratio=0.01, target_potency_uM=0.1,
         independence_tag="tumor_specific_opsonin",
-        notes="canine-framework antibody against a disease-specific surface antigen; "
-        "enables CD47 blockade synergy.",
+        notes="canine-framework antibody against a disease-specific surface antigen. "
+        "Agent CLASS anchored by Riccardo 2022 J Immunother Cancer PMID 35580930: "
+        "80-dog canine oral melanoma Ph I of HuDo-CSPG4 vaccine inducing anti-CSPG4 "
+        "antibodies, with anti-Do-CSPG4 titre significantly associated with overall "
+        "survival. Specific opsonin molecule + target remain forward assumptions.",
     ),
     CandidateAgent(
         name="FORWARD_07_canine_NK_engager",
@@ -596,9 +599,14 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=8.0, canine_half_life_h=10.0,
         csf_plasma_ratio=0.05, target_potency_uM=1.0,
         independence_tag="sirolimus_independent_upstream_of_mTOR",
-        notes="hypothetical canine PI3K/AKT inhibitor acting UPSTREAM of mTOR; "
-        "bypasses sirolimus-resistant mTOR persisters by hitting the pathway before "
-        "mTORC1 negative-feedback kicks in. Addresses LeBlanc 2021 324-dog RCT failure.",
+        notes="canine PI3K/AKT inhibitor acting UPSTREAM of mTOR; bypasses sirolimus-"
+        "resistant mTOR persisters by hitting the pathway before mTORC1 negative-"
+        "feedback. Agent CLASS anchored by Murahari 2017 BMC Cancer PMID 28109246: "
+        "AR-42 HDAC inhibitor shows 'greater ability to downregulate survival "
+        "signaling through Akt' in canine OSA cell lines (confirms AKT-targeting is a "
+        "canine-tractable approach). Specific PI3K-selective molecule with the "
+        "proposed PK remains a forward assumption. Addresses LeBlanc 2021 sirolimus "
+        "RCT failure (PMID 33753454).",
     ),
     CandidateAgent(
         name="FORWARD_10_prophylactic_splenectomy_timing",
@@ -626,7 +634,9 @@ PMID_ANCHORED_CANDIDATES: dict[str, str] = {
     "FORWARD_03_canine_CCNU_analog_IT": "20040134",           # Dirikolu 2009
     "FORWARD_04_canine_quadruple_checkpoint": "28827658",     # Maekawa 2017 (c4G12)
     "FORWARD_05_canine_triple_adhesion_blocker": "25504752",  # Peng 2015 (LY2510924)
+    "FORWARD_06_canine_opsonin_antibody": "35580930",         # Riccardo 2022 (HuDo-CSPG4)
     "FORWARD_07_canine_NK_engager": "34164452",               # Kisseberth 2021
+    "FORWARD_09_canine_PI3K_AKT_upstream": "28109246",        # Murahari 2017 (AR-42 AKT)
     "FORWARD_10_prophylactic_splenectomy_timing": "30670791", # Konduri 2019
 }
 
