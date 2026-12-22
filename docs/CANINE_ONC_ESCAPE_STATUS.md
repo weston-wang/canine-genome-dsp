@@ -9215,3 +9215,35 @@ it; the modelling line is not entitled to assume it. This is the terminal state.
 value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `unowned_rate_literals`
 1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-231.
 Credit: reports 160, 169, 246, 250, 252, 253, 254, 255; read live.
+
+---
+
+## Report 257 — the priming-arm residue, rewritten from a measurement gap into a modelling target
+
+Module `l6_the_convertibility_is_a_modelling_target`. Report 256 named the residue as an absent
+measurement ("the programme lacks a measured actin-throughput convertibility titration"). For an
+entirely computational programme that framing is wrong: the residue is a quantity to be **modelled**,
+not awaited. This report rewrites it and carries the model one step on.
+
+**The target quantity.** On report 255's continuum the route clears a governing row when the basal
+actin stage absorbs at least `1 - p*` of the trained capacity increase. Read live from report 255's
+thresholds, the three fast governing rows (≤ 1.0 d) clear at **low** portions — ~0.29, ~0.33, ~0.42.
+
+**The model.** Report 169 *measured* that the myosin stage converts through a biosynthetic channel
+(NMM IIA abundance). The basal actin stage is rate-limited by its own machinery abundance (G-actin
+pool, Arp2/3 nucleators; reports 252, 254), supplied by the *same* channel. Trained immunity is a
+broad, non-stage-selective reprogramming (PMID 34740960), so the model expects the actin stage to
+convert too — a portion of order one-half, which clears the fast rows.
+
+**Why it still does not close.** The model fixes the *existence and channel* of actin convertibility,
+not its *magnitude relative to myosin* (the split `p`). Pinning `p` below `p*` needs the
+stage-specific trained proteome, which is neither measured nor derivable from the polymer physics of
+252/254 (those fix that actin throughput *responds* to its pool, not the *size* of the
+training-induced response). A myosin-selective proteome (`p` above `p*`) stays admissible; assigning
+`p ≈ 0.5` would be an assumption, and `ClosureLedger` refuses sub-bar closure.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `unowned_rate_literals`
+1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-232.
+Credit: report 255 (thresholds, read live), 252/254 (actin flux response), 169/166 (measured myosin
+channel; PMID 34740960, 18332220).

@@ -7505,3 +7505,19 @@ Module `l6_the_priming_arm_assessment`. Aggregates reports 160–255; computes n
   enumerated could exist.
 - **The binding stratum is not served by any arm** (direct refuted, measured; priming sub-bar). L6
   stays PARTIAL; programme NOT DURABLE. No clearance value set.
+
+## Report 257 — residue rewritten as a modelling target (favourable, unpinned)
+
+Module `l6_the_convertibility_is_a_modelling_target`.
+
+- **The natural expectation (~0.5) is a mechanistic expectation, not a derived value.** It comes from
+  a non-stage-selective biosynthetic channel, not a titration, and cannot stand in for the
+  stage-specific trained proteome.
+- **The model fixes existence and channel, not magnitude.** Reports 252/254 fix that actin throughput
+  responds to its machinery pool, not the training-induced size of that response — the quantity the
+  split `p` depends on. The failing region (`p` above `p*`) is not excluded.
+- **No figure is canine.** Report 255's thresholds are transferred shares/kinetics; the biosynthetic
+  channel is transferred trained-immunity reprogramming; the governing stratum's canine proteome is
+  unmeasured.
+- **Naming the modelling target does not schedule a measurement** (computational programme).
+- **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.

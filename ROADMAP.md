@@ -394,8 +394,18 @@ its criteria are met — not because code was written. Status is mirrored in
       governing stratum's canine opsonin density is unmeasured; (2) report 169's attribution is
       weighted by counted MEASURED convertibility titrations (two myosin, zero actin), and a modelled
       convertibility argument does not overturn a measured balance under report 169's own rule.
-      Closing the priming arm needs a measured actin-throughput convertibility (or a canine datum) the
-      programme lacks; the modelling line cannot substitute for it. L6 stays PARTIAL faithfully.
+      L6 stays PARTIAL faithfully.
+- [ ] **The residue is a modelling target, not a measurement gap (report 257 reframe).** The quantity
+      that holds L6 open is the actin stage's convertibility *magnitude* relative to myosin (the split
+      p on report 255's continuum). Report 257 recasts the earlier "needs a measured titration"
+      language as the modelling target it is: the route clears a governing row when the actin stage
+      absorbs at least 1 - p* of the trained capacity increase, which for the fast governing rows is a
+      low portion (~0.29-0.42). A model placing both stages on one non-stage-selective biosynthetic
+      channel (myosin measured, actin modelled from 252/254) gives a natural expectation (~0.5) that
+      clears — but fixes only the existence and channel of actin convertibility, not its magnitude, so
+      the failing region is not excluded. The open modelling step is to derive the stage-specific
+      magnitude (the trained proteome's split between G-actin/Arp2/3 and NMM IIA abundance) rather than
+      assume it; ClosureLedger refuses the assumed value. L6 stays PARTIAL.
 - [x] **Price report 169's limit-4 mixed-enhancement continuum.** DONE at report 255. The three
       attribution branches are three points on one continuum in the split p (fraction of the capacity
       increase on the myosin component): p=1 myosin, p=0 basal, p=0.5 scaffold (ratio 1). The ratio

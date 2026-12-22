@@ -36180,3 +36180,94 @@ def test_256_names_the_single_measurement_that_would_move_it() -> None:
     assert "actin-throughput convertibility" in text
     assert "microglial" in text
     assert assess_the_priming_arm()["the_single_measurement_that_would_move_it"] == text
+
+
+def test_257_rewrites_the_residue_as_a_modelling_target() -> None:
+    """Report 257 rewrites report 256's measurement-gap framing as a modelling target."""
+    from canine_onc.escape.l6_the_convertibility_is_a_modelling_target import (
+        THE_RESIDUE_IS_A_MODELLING_TARGET_NOT_A_MEASUREMENT_GAP,
+        decide_the_convertibility_target,
+    )
+
+    text = THE_RESIDUE_IS_A_MODELLING_TARGET_NOT_A_MEASUREMENT_GAP
+    assert "modelled" in text and "not a measurement" in text
+    assert decide_the_convertibility_target()["residue_is_a_modelling_target"] is True
+
+
+def test_257_clearing_portions_are_read_live_from_report_255() -> None:
+    """The clearing actin-portions are 1 - p*, read live from report 255's thresholds."""
+    from canine_onc.escape.l6_the_convertibility_is_a_modelling_target import (
+        the_actin_portion_to_clear,
+        the_clearing_actin_portions_per_fast_row,
+    )
+    from canine_onc.escape.l6_the_split_continuum_is_priced import the_clearing_threshold_per_row
+
+    by_row = {o.induction_days: o.p_star for o in the_clearing_threshold_per_row()}
+    for target in the_clearing_actin_portions_per_fast_row():
+        assert target.induction_days in (0.25, 0.5, 1.0)
+        assert abs(target.actin_portion_to_clear - (1.0 - by_row[target.induction_days])) < 1e-12
+    # The fast rows clear at low portions (all below one-half).
+    assert all(t.actin_portion_to_clear < 0.5 for t in the_clearing_actin_portions_per_fast_row())
+    with pytest.raises(ValueError):
+        the_actin_portion_to_clear(99.0)
+
+
+def test_257_natural_expectation_clears_but_magnitude_is_not_pinned() -> None:
+    """The model's natural expectation clears the fast rows; the magnitude stays unpinned."""
+    from canine_onc.escape.l6_the_convertibility_is_a_modelling_target import (
+        both_stages_convert_through_one_channel,
+        the_natural_expectation_exceeds_the_low_portion,
+    )
+
+    e = the_natural_expectation_exceeds_the_low_portion()
+    assert e["natural_expectation_clears_all_fast_rows"] is True
+    assert e["magnitude_is_pinned"] is False
+    assert e["failing_region_excluded"] is False
+    channel = both_stages_convert_through_one_channel()
+    assert channel["stage_selective"] is False
+    assert channel["what_is_not_fixed"].startswith("its magnitude")
+
+
+def test_257_convertibility_target_validates_its_portion() -> None:
+    """ConvertibilityTarget enforces actin_portion == 1 - myosin_portion_ceiling and bounds."""
+    from canine_onc.escape.l6_the_convertibility_is_a_modelling_target import ConvertibilityTarget
+
+    ok = ConvertibilityTarget(
+        induction_days=0.25, requirement=0.6, myosin_portion_ceiling=0.7, actin_portion_to_clear=0.3
+    )
+    assert ok.actin_portion_to_clear == 0.3
+    with pytest.raises(ValueError):
+        ConvertibilityTarget(
+            induction_days=0.25, requirement=0.6, myosin_portion_ceiling=0.7,
+            actin_portion_to_clear=0.4,
+        )
+    with pytest.raises(ValueError):
+        ConvertibilityTarget(
+            induction_days=-1.0, requirement=0.6, myosin_portion_ceiling=0.7,
+            actin_portion_to_clear=0.3,
+        )
+
+
+def test_257_sets_no_clearance_value_and_moves_no_route() -> None:
+    """Report 257 moves no route, sets no clearance value, and keeps the binding booleans False."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_convertibility_is_a_modelling_target import (
+        convertibility_claim,
+        decide_the_convertibility_target,
+        what_this_modelling_does_not_establish,
+    )
+
+    d = decide_the_convertibility_target()
+    assert d["route_moved"] is False
+    assert d["route_verdict"] == "PARTIAL"
+    assert d["rate_assigned"] is None
+    binding = binding_subcompartment()
+    assert d["cleared_systemically"] is binding.cleared_systemically is False
+    assert d["is_served_under_the_bar"] is binding.is_served_under_the_bar is False
+
+    claim = convertibility_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_modelling_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )
