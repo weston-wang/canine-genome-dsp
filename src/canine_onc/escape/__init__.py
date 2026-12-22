@@ -4475,6 +4475,12 @@ from canine_onc.escape.the_osteosarcoma_immune_axis_hits_a_subset_ceiling import
     the_two_obtainable_immune_agents,
     what_this_attempt_does_not_establish,
 )
+from canine_onc.escape.the_propagation_objective_is_decision_relevant_but_unvalidated import (
+    compare_objective_to_baseline,
+    one_hop_baseline_complementarity,
+    the_objective_validation_claim,
+    what_this_comparison_does_not_establish,
+)
 from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
     SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL,
     decide_the_sanctuary_family,
@@ -6497,6 +6503,7 @@ __all__ = [
     "combined_rate",
     "combined_verdict",
     "committed_to_apoptosis",
+    "compare_objective_to_baseline",
     "compartment_aggregate_delivered_per_day",
     "compartment_burden",
     "compartment_burden_logs",
@@ -7270,6 +7277,7 @@ __all__ = [
     "oncolytic_arm",
     "oncolytic_obtainability_correction",
     "one_flag_decided_whether_l4_looked_closeable",
+    "one_hop_baseline_complementarity",
     "one_sided_bound_claim",
     "only_full_axis_coverage_closes",
     "open_route_revisit_ledger",
@@ -8146,6 +8154,7 @@ __all__ = [
     "the_neutrality_result_does_not_reach_the_pin",
     "the_ninth_form_of_the_defect_class",
     "the_nucleus_alone_exceeds_a_whole_fibre",
+    "the_objective_validation_claim",
     "the_obstruction_is_cns_seeding",
     "the_one_study_that_would_close_it",
     "the_only_resident_pool_tested_at_another_site_was_not_trained",
@@ -8566,6 +8575,7 @@ __all__ = [
     "what_this_cell_class_audit_does_not_establish",
     "what_this_census_does_not_establish",
     "what_this_changes_about_l6",
+    "what_this_comparison_does_not_establish",
     "what_this_correction_does_not_establish",
     "what_this_coupling_does_not_establish",
     "what_this_does_not_establish",

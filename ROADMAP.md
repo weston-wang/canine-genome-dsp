@@ -507,6 +507,12 @@ its criteria are met — not because code was written. Status is mirrored in
       null median in all six cells at one-sided p <= 0.030 -- selective regardless of null construction or
       seed. Hardens the M6 control without changing its grade (M6 stays PARTIAL); ledger unchanged. A
       MEASURED control; moves no escape route.
+- [x] **Run invariant 6 on the platform's own RWR objective.** DONE at report 273. Tested the combination
+      engine's RWR mechanistic_complementarity objective against a conventional 1-hop-neighbour baseline:
+      it is non-redundant (Spearman 0.67; reaches 58 vs 26 nonzero pairs) and decision-relevant (changes
+      the Pareto frontier), but UNVALIDATED -- without canine combination ground-truth its changes cannot
+      be shown to be improvements. Gives methodological route M3's PARTIAL grade teeth (the missing
+      baseline is decision-relevant, not a formality); moves no route, changes no grade.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

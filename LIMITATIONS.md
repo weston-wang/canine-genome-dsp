@@ -7717,3 +7717,17 @@ Module `the_frontier_selectivity_is_robust_across_nulls`.
   differ in magnitude (not in sign, on this evidence).
 - **No new finding** — re-tests report 271's result under more conditions. Sets no clearance value, moves
   no escape route.
+
+## Report 273 — invariant-6 test of the RWR complementarity objective
+
+Module `the_propagation_objective_is_decision_relevant_but_unvalidated`.
+
+- **Non-redundant and decision-relevant, not superior** — the RWR objective changes the frontier vs a
+  1-hop baseline (Spearman 0.67), but no canine combination ground-truth exists to show its changes are
+  improvements.
+- **Neither objective is validated** — parsimony does not force the simpler baseline either; the honest
+  status is unvalidated retention, which M3 records.
+- **One network/catalogue** — measured on the lymphoma universe; a different network could shift the
+  numbers.
+- **Does not move M3** — adds evidence the missing biological baseline is decision-relevant. Sets no
+  clearance value, moves no escape route.

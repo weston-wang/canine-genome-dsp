@@ -37144,3 +37144,47 @@ def test_272_hardens_m6_without_changing_its_grade() -> None:
     assert what_this_robustness_check_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
     )
+
+
+def test_273_rwr_objective_is_decision_relevant_but_not_baseline_validated() -> None:
+    """Report 273 (invariant 6): the RWR objective is non-redundant and decision-relevant, unvalidated."""
+    from canine_onc.escape.the_propagation_objective_is_decision_relevant_but_unvalidated import (
+        compare_objective_to_baseline,
+    )
+
+    r = compare_objective_to_baseline()
+    assert r["redundant_with_baseline"] is False
+    assert r["decision_relevant"] is True
+    assert r["frontier_changes"] is True
+    # multi-hop RWR reaches strictly more pairs than the 1-hop baseline
+    assert r["rwr_nonzero_pairs"] > r["baseline_nonzero_pairs"]
+    # not redundant: rank correlation is well below 1
+    assert r["spearman_rwr_vs_baseline"] < 0.95
+    # structural: no ground-truth exists to declare a winner
+    assert r["baseline_validated"] is False
+
+
+def test_273_numpy_spearman_matches_known_value() -> None:
+    """The dependency-light Spearman reproduces the expected rank correlation (tie-averaged)."""
+    from canine_onc.escape.the_propagation_objective_is_decision_relevant_but_unvalidated import (
+        compare_objective_to_baseline,
+    )
+
+    assert abs(compare_objective_to_baseline()["spearman_rwr_vs_baseline"] - 0.6735) < 0.01
+
+
+def test_273_is_measured_and_moves_no_route_or_grade() -> None:
+    """The invariant-6 comparison is MEASURED, sets no clearance value, and leaves M3 PARTIAL."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+    from canine_onc.escape.the_propagation_objective_is_decision_relevant_but_unvalidated import (
+        the_objective_validation_claim,
+        what_this_comparison_does_not_establish,
+    )
+
+    assert the_objective_validation_claim().provenance.grade.name == "MEASURED"
+    assert what_this_comparison_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    m3 = next(rc for rc in methodological_ledger().closures if rc.route.tag == "M3")
+    assert m3.status is ClosureStatus.PARTIAL

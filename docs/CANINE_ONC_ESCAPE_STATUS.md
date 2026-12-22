@@ -9597,3 +9597,24 @@ Effect: HARDENS report 271's M6 control; does NOT change M6's grade (stays PARTI
 Ledger unchanged: 6 CLOSED / 2 PARTIAL / 1 OPEN, verdict OPEN. MEASURED control; nulls are randomized-label
 controls over real objective values, not fabricated biology; no PMID (census 398/398). Detector pins
 unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-247.
+
+---
+
+## Report 273 — The network-propagation objective is decision-relevant but not baseline-validated (invariant 6)
+
+Module `the_propagation_objective_is_decision_relevant_but_unvalidated`. Runs AGENTS invariant 6 ("beat a
+baseline or drop it") on the combination engine's RWR `mechanistic_complementarity` objective -- a test
+never run on the platform itself. Baseline swaps only the propagation step (multi-hop RWR -> 1-hop
+direct-neighbour overlap), keeping entry-distinctness.
+
+Result (deterministic): Spearman(RWR, baseline) = 0.67; RWR reaches 58 nonzero pairs vs baseline's 26
+(multi-hop connects target sets with no shared direct neighbour); swapping changes the Pareto novel
+frontier (8 vs 10 pairs, Jaccard 0.64). So RWR is non-redundant AND decision-relevant -- but "changes
+decisions" is not "beats the baseline": without canine combination ground-truth (M3's open site), its
+changes cannot be shown to be improvements. Retention is UNVALIDATED (hypothesis-generating heuristic, not
+validated predictor).
+
+Effect: does NOT move M3 (stays PARTIAL) -- gives its grade teeth (the missing baseline changes ~4 frontier
+pairs, not a formality). Methodological ledger unchanged 6 CLOSED / 2 PARTIAL / 1 OPEN. MEASURED; Spearman
+computed dependency-light in numpy (tie-averaged); no PMID (census 398/398). Detector pins unchanged
+(301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-248.

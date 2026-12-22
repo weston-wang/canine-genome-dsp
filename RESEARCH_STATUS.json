@@ -3900,6 +3900,14 @@
         "falsifier": "A dependence-breaking null (or seed) under which the observed front-0 is not below the null median, or lower-tail p >= 0.05, would show the selectivity is null-sensitive and weaken report 271's control.",
         "limits": "Robust selectivity is not efficacy. M6 not closed, only hardened (p-value facet open). Two nulls and three seeds checked, not a parametric null with a different marginal model. No new finding; re-tests report 271 under more conditions. Sets no clearance value, moves no escape route.",
         "report": "reports/272_the_frontier_selectivity_is_robust_across_nulls.md"
+      },
+      {
+        "id": "CP-248",
+        "claim": "Invariant-6 test of the combination engine's RWR mechanistic_complementarity objective against a conventional 1-hop-neighbour baseline: the RWR objective is non-redundant (Spearman 0.67; reaches 58 nonzero pairs vs the baseline's 26 via multi-hop paths) and decision-relevant (swapping it changes the Pareto novel frontier, 8 vs 10 pairs, Jaccard 0.64), but its retention over the simpler baseline is UNVALIDATED because no canine combination ground-truth exists to show its changes are improvements.",
+        "evidence": "compare_objective_to_baseline(): spearman_rwr_vs_baseline=0.6735, rwr_nonzero_pairs=58, baseline_nonzero_pairs=26, front0_size_rwr=8, front0_size_baseline=10, frontier_jaccard=0.636, decision_relevant=True, redundant_with_baseline=False, baseline_validated=False. Spearman computed dependency-light in numpy (tie-averaged), reproducing the scipy value. Methodological route M3 unchanged (PARTIAL). No PMID (census 398/398).",
+        "falsifier": "If a conventional baseline reproduced the RWR objective (Spearman ~1 and identical Pareto frontier), the RWR method would be redundant and invariant 6 would require dropping it. If canine combination efficacy ground-truth became available and the 1-hop baseline matched or beat RWR on it, RWR would fail the beat-a-baseline test outright.",
+        "limits": "Non-redundant and decision-relevant is not superior; no ground-truth adjudicates which ranking is better, so neither objective is validated. Measured on one network/catalogue. Does not move M3 (stays PARTIAL); adds evidence the missing baseline is decision-relevant. Sets no clearance value, moves no escape route.",
+        "report": "reports/273_the_propagation_objective_is_decision_relevant_but_unvalidated.md"
       }
     ],
     "proposed": [
