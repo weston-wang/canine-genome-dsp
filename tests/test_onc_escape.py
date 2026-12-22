@@ -37423,3 +37423,37 @@ def test_279_is_derived_and_moves_no_route() -> None:
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
     )
     assert methodological_ledger().conjunction()["verdict"] == "OPEN"
+
+
+def test_280_hemangiosarcoma_aggressive_paths() -> None:
+    """Report 280: HSA open routes get aggressive paths, but the disease is not durable even so."""
+    from canine_onc.escape.the_hemangiosarcoma_open_routes_have_aggressive_closure_paths import (
+        hemangiosarcoma_forward_paths,
+    )
+
+    r = hemangiosarcoma_forward_paths()
+    assert r["today_verdict"] == "OPEN"  # registry verdict untouched
+    assert len(r["real_path"]) == 9 and r["speculative"] == ["L6"]
+    assert r["no_path"] == [] and r["unassessed"] == []
+    assert r["durable_if_every_real_path_delivered"] is False  # L6 blocks
+    assert r["durable_even_aggressively"] is False  # rupture is an uncloseable competing risk
+
+
+def test_280_is_derived_and_moves_no_route() -> None:
+    """The HSA forward map is DERIVED (ported, no fabrication) and closes no route."""
+    import contextlib
+    import io
+
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.the_hemangiosarcoma_open_routes_have_aggressive_closure_paths import (
+        the_hemangiosarcoma_paths_claim,
+        what_the_hemangiosarcoma_map_does_not_establish,
+    )
+
+    assert the_hemangiosarcoma_paths_claim().provenance.grade.name == "DERIVED"
+    assert what_the_hemangiosarcoma_map_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        assert ESCAPE_REGISTRY["hemangiosarcoma"][0]().conjunction()["verdict"] == "OPEN"

@@ -9707,3 +9707,19 @@ durable_if_every_real_path_delivered=True, durable_now_by_program_change=False; 
 deliberate opposite of the sibling branch, which counts non-existent agents as closures. DERIVED; no margin
 fabricated; moves no route. Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds
 25/0, saturation equal). CP-254.
+
+---
+
+## Report 280 — Hemangiosarcoma: aggressive forward paths (ported, credited)
+
+Module `the_hemangiosarcoma_open_routes_have_aggressive_closure_paths`. Applies the forward layer to HSA
+with an AGGRESSIVE designed program ported from origin/claude/duplicate-codex-prefix-branch-lt1qh6
+(docs/HSA_DURABLE_RESPONSE.md; src/canine_dsp/hsa_durable_response_analysis.py, hsa_gap_closure.py,
+hsa_open_route_closure.py). Bar ~0.0515/day; a persistent mechanism-agnostic metronomic arm (Lana 2007,
+PMID 17708397) + a dual independent-antigen vaccine (Marconato 2023 PMID 37686485; Engbersen 2025 PMID
+41009669) model ~0.06/day (net +0.0085/day). Component agents exist but not at the durability-reaching
+potency → REAL_PATH, not CLOSABLE_NOW. Result: 9 REAL_PATH (L1-L5, L7-L10), 1 SPECULATIVE (L6 disseminated
+reservoir), 0 NO_PATH. durable_if_every_real_path_delivered=False; rupture is an independent competing risk
+no kill margin closes → not durable even aggressively. Kill rates are modelled requirements, never measured;
+DERIVED; closes no route; registry verdict stays OPEN. Detector pins unchanged (301/318, collide 19).
+CP-255.

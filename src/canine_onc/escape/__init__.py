@@ -4463,6 +4463,12 @@ from canine_onc.escape.the_frontier_selectivity_is_robust_across_nulls import (
     the_robustness_claim,
     what_this_robustness_check_does_not_establish,
 )
+from canine_onc.escape.the_hemangiosarcoma_open_routes_have_aggressive_closure_paths import (
+    build_hemangiosarcoma_translational_ledger,
+    hemangiosarcoma_forward_paths,
+    the_hemangiosarcoma_paths_claim,
+    what_the_hemangiosarcoma_map_does_not_establish,
+)
 from canine_onc.escape.the_immune_axis_is_the_more_resistant_universal_axis import (
     IMMUNE_IS_THE_MORE_RESISTANT_UNIVERSAL_AXIS,
     decide_the_immune_axis_resistance,
@@ -6453,6 +6459,7 @@ __all__ = [
     "brake_relief_monte_carlo",
     "breakeven_distribution_volume_ml_per_kg",
     "build_flux_generator",
+    "build_hemangiosarcoma_translational_ledger",
     "build_lymphoma_combination_engine",
     "burden_required_for_target",
     "burden_scales",
@@ -6982,6 +6989,7 @@ __all__ = [
     "guarded_bar_per_day",
     "haematopoietic_activating_ligand_claim",
     "hbrt_kill_bracket",
+    "hemangiosarcoma_forward_paths",
     "hemangiosarcoma_ledger",
     "heterogeneity_helps_only_under_single_agent_pricing",
     "histiocytic_sarcoma_ledger",
@@ -8131,6 +8139,7 @@ __all__ = [
     "the_guard_should_apply_to_l6",
     "the_guards_that_do_not_hold",
     "the_hazard_this_report_closed",
+    "the_hemangiosarcoma_paths_claim",
     "the_hole_066_called_unfixable",
     "the_hypothesis_that_was_tested",
     "the_hypothesis_was_refuted",
@@ -8547,6 +8556,7 @@ __all__ = [
     "what_the_guard_application_does_not_establish",
     "what_the_guard_costs",
     "what_the_guard_moves",
+    "what_the_hemangiosarcoma_map_does_not_establish",
     "what_the_identity_moves",
     "what_the_interface_does_not_settle",
     "what_the_intrathecal_arm_moves",

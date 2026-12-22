@@ -7807,3 +7807,14 @@ Modules `path_to_closure` + `the_lymphoma_open_routes_have_closure_paths_not_spe
   REAL_PATH, not into speculation.
 - **Other 21 diseases** — no designed ledger yet; applying the layer there is future work. Sets no clearance
   value, moves no escape route.
+
+## Report 280 — hemangiosarcoma aggressive forward paths
+
+- **Not durable even aggressively** — L6 (disseminated reservoir) has only a speculative path and rupture
+  is an independent competing risk; the forward layer reports this, it does not close HSA.
+- **Modelled requirements, not measurements** — the kill rates (metronomic persistent potency, dual-antigen
+  additivity) are swept on the source branch, carried here as DERIVED requirements, not measured potencies.
+- **Rupture** — screening lowers the haemorrhage hazard but does not remove it; joint durability is capped
+  regardless of tumour control.
+- **Ported** — program, bar and potencies credited to origin/claude/duplicate-codex-prefix-branch-lt1qh6.
+  Sets no clearance value, moves no escape route.

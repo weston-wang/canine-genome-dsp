@@ -3956,6 +3956,14 @@
         "falsifier": "If a CHOP-open route had no bar-meeting closure in the designed ledger it would grade NO_PATH; if its designed closing arm rested on an unprecedented step it would grade SPECULATIVE -- either would make durable_if_every_real_path_delivered False. If the forward layer ever flipped the strict CHOP verdict to CLOSED, the separation of concerns would be broken.",
         "limits": "Closes nothing (strict verdict untouched). A path is not a walked path: REAL_PATH is a credible plan, not a demonstrated outcome; CLOSABLE_NOW still carries a toxicity budget. Arm-existence table is auditable (reclassification moves CLOSABLE_NOW<->REAL_PATH, not into speculation). Other 21 diseases lack a designed ledger (future work). Sets no clearance value, moves no escape route.",
         "report": "reports/279_a_forward_layer_strict_closure_today_real_paths_tomorrow.md"
+      },
+      {
+        "id": "CP-255",
+        "claim": "Under an AGGRESSIVE designed program ported from the HSA branch, 9 of hemangiosarcoma's 10 open routes have a REAL (buildable) bar-meeting path -- a persistent mechanism-agnostic metronomic arm plus a dual independent-antigen vaccine (~0.06/day vs a 0.0515/day bar) -- but the disseminated reservoir (L6) has only a SPECULATIVE path and rupture is an independent competing risk no kill margin closes, so HSA is NOT durable even aggressively. The conservative obtainable-only baseline is not the question; the registry verdict stays OPEN and no route is closed.",
+        "evidence": "the_hemangiosarcoma_open_routes_have_aggressive_closure_paths.hemangiosarcoma_forward_paths(): today_verdict=OPEN, real_path=[L1,L2,L3,L4,L5,L7,L8,L9,L10], speculative=[L6], no_path=[], durable_if_every_real_path_delivered=False, durable_even_aggressively=False. Arms and potencies ported from origin/claude/duplicate-codex-prefix-branch-lt1qh6 (metronomic: Lana 2007 PMID 17708397; vaccines: Marconato 2023 PMID 37686485, Engbersen 2025 PMID 41009669); kill rates are modelled requirements, not measured.",
+        "falsifier": "If the metronomic persistent arm adds <0.03/day the growth routes stay open (NO_PATH); if a second independent-antigen vaccine is sub-additive L9's margin drops below the bar. If a systemic arm were shown to durably clear the disseminated reservoir, L6 would move from SPECULATIVE to REAL_PATH. If the forward layer ever flipped the registry OPEN verdict, the separation is broken.",
+        "limits": "Not a treatment recommendation; no combination given to a dog. Kill rates are swept requirements, not measured potencies. Rupture caps joint durability independent of tumour control. L6 excluded from durability, not closed. Sets no clearance value, moves no escape route.",
+        "report": "reports/280_hemangiosarcoma_aggressive_forward_paths.md"
       }
     ],
     "proposed": [
