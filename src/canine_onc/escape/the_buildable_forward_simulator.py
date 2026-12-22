@@ -518,8 +518,9 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=5.0, canine_half_life_h=24.0,
         csf_plasma_ratio=0.3, target_potency_uM=0.5,
         independence_tag="autophagy_independent_of_cycling",
-        notes="next-gen autophagy blocker (post-HCQ) with 10x tumor accumulation and "
-        "longer half-life; drives persister kill rate above growth.",
+        notes="next-gen autophagy blocker (post-HCQ). Agent CLASS anchored by Barnard "
+        "2014 Autophagy PMID 24991836 (canine Ph I HCQ+DOX in 30 pet dogs NHL, ORR "
+        "93.3%, 100-fold HCQ tumor/plasma). Specific PK values are forward assumptions.",
     ),
     CandidateAgent(
         name="FORWARD_03_canine_CCNU_analog_IT",
@@ -527,7 +528,11 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=15.0, canine_half_life_h=12.0,
         csf_plasma_ratio=1.0, target_potency_uM=10.0,
         independence_tag="BBB_crossing_lipophilic",
-        notes="lipophilic alkylator with full BBB partition; closes CNS sanctuary.",
+        notes="lipophilic alkylator (CCNU-class) BBB partition. Agent CLASS anchored by "
+        "Dirikolu 2009 J Anal Toxicol PMID 20040134 (canine lomustine 'commonly used in "
+        "dogs primarily for resistant lymphoma, MCT, intracranial meningioma, "
+        "epitheliotropic lymphoma, and histiocytic sarcoma'). Specific PK values "
+        "(Cmax, CSF ratio) are forward assumptions.",
     ),
     CandidateAgent(
         name="FORWARD_04_canine_quadruple_checkpoint",
@@ -589,11 +594,23 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=1.0, canine_half_life_h=1.0,
         csf_plasma_ratio=0.0, target_potency_uM=0.5,
         independence_tag="surgical_preempts_rupture",
-        notes="prophylactic splenectomy scheduled at earliest ultrasound detection of "
-        "splenic HSA mass, before rupture competing risk materializes. Buildable as a "
-        "canine screening + surgical-timing protocol; not a pharmaceutic.",
+        notes="prophylactic splenectomy at earliest ultrasound detection. Premise "
+        "ANCHORED by Konduri 2019 Cancer Gene Ther PMID 30670791: 'the canine disease "
+        "(HSA) often presents in the spleen as acute hemoabdomen secondary to splenic "
+        "rupture' and 'life-saving splenectomy' is the standard. Specific hazard "
+        "function h(t) = 0.001 + 0.00005 t and t_detect 21 d (admissibility interval "
+        "[10, 29] d from closure_sensitivity_surgical) are forward assumptions.",
     ),
 )
+
+
+# PMID-anchored candidates: these have at least their agent CLASS or premise grounded
+# in a PubMed-verified canine veterinary paper (not a transfer, not a human-only cite).
+PMID_ANCHORED_CANDIDATES: dict[str, str] = {
+    "FORWARD_02_canine_HCQ_analog": "24991836",            # Barnard 2014
+    "FORWARD_03_canine_CCNU_analog_IT": "20040134",        # Dirikolu 2009
+    "FORWARD_10_prophylactic_splenectomy_timing": "30670791",  # Konduri 2019
+}
 
 
 # ---------------------------------------------------------------------------

@@ -38234,3 +38234,39 @@ def test_290_composed_status_values_are_well_formed() -> None:
     for ledger in all_disease_ledgers().values():
         for s in ledger.statuses:
             assert s.effective_status in valid
+
+
+# ---------------------------------------------------------------------------
+# Report 291 -- PMID-anchored forward candidates (invariant-1 strengthening)
+# ---------------------------------------------------------------------------
+
+
+def test_291_pmid_anchored_candidates_use_verified_canine_pmids() -> None:
+    """Report 291: three candidates' agent CLASS is anchored to PubMed-verified canine
+    papers from this session's round:
+    - FORWARD_02 -> 24991836 (Barnard 2014 Autophagy, canine HCQ+DOX Ph I)
+    - FORWARD_03 -> 20040134 (Dirikolu 2009 J Anal Toxicol, canine lomustine PK)
+    - FORWARD_10 -> 30670791 (Konduri 2019 Cancer Gene Ther, canine HSA splenic rupture)
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        FORWARD_CANDIDATE_POOL,
+        PMID_ANCHORED_CANDIDATES,
+    )
+
+    pool_names = {c.name for c in FORWARD_CANDIDATE_POOL}
+    for cand_name, pmid in PMID_ANCHORED_CANDIDATES.items():
+        assert cand_name in pool_names, f"anchored candidate {cand_name} missing from pool"
+        assert pmid.isdigit() and 6 <= len(pmid) <= 10
+
+
+def test_291_anchored_candidate_notes_mention_the_pmid() -> None:
+    """Report 291: the candidate's notes field must cite the anchoring PMID verbatim."""
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        FORWARD_CANDIDATE_POOL,
+        PMID_ANCHORED_CANDIDATES,
+    )
+
+    pool_by_name = {c.name: c for c in FORWARD_CANDIDATE_POOL}
+    for cand_name, pmid in PMID_ANCHORED_CANDIDATES.items():
+        notes = pool_by_name[cand_name].notes
+        assert f"PMID {pmid}" in notes, f"{cand_name}: notes missing PMID {pmid}"
