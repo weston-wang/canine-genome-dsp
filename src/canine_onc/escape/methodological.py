@@ -99,13 +99,17 @@ def methodological_ledger() -> ClosureLedger:
                      _control("baseline-partial", "math + margin baselines pass; biological baseline absent",
                               "tests/test_onc_escape.py::test_margin_decides_closure_and_cannot_assert_past_arithmetic"),
                      sites_open=("combination-ranking-vs-biological-baseline",)),
-        # M7: PARTIAL -- escape universe is diffed vs an external taxonomy, but the
-        # DRUG universe is not yet diffed vs ATC L01.
-        RouteClosure(by_tag["M7"], ClosureStatus.PARTIAL,
-                     "escape universe diffed vs Hallmarks/Holohan; drug universe not vs ATC L01",
-                     _control("selection-partial", "escape audit present; drug-universe audit pending",
-                              "canine_onc.escape.audit"),
-                     sites_open=("drug-universe-vs-ATC-L01",)),
+        # M7: CLOSED -- the escape universe is diffed vs Hallmarks/Holohan (audit.py) AND the drug
+        # universe is now diffed BY MECHANISM vs the external WHO ATC L01 taxonomy (report 270):
+        # the catalogue populates all seven L01 antineoplastic families, so its drug categories are
+        # externally anchored, not self-invented. Level-3 sub-class coverage gaps are reported by the
+        # control, not a bias in the category set (which is what M7 is about).
+        RouteClosure(by_tag["M7"], ClosureStatus.CLOSED,
+                     "escape universe diffed vs Hallmarks/Holohan; drug universe diffed vs ATC L01 "
+                     "(all 7 level-2 families populated)",
+                     _control("selection-closed",
+                              "both universes diffed against named external taxonomies",
+                              "canine_onc.escape.the_drug_universe_is_complete_against_atc_l01")),
         # M1: OPEN -- no ML model is trained in canine_onc yet (Phase 5), so there
         # is no leakage control to exercise; the requirement is named, not met.
         RouteClosure(by_tag["M1"], ClosureStatus.OPEN,

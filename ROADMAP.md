@@ -488,6 +488,12 @@ its criteria are met — not because code was written. Status is mirrored in
       escalations (radiotherapy + anti-PD-1 for MCT; radiotherapy for urothelial) that improved a proximal
       endpoint but explicitly failed durable/distant control. The two-axis blockade is not relieved by the
       latest evidence. A DERIVED negative result; moves no route. Citations with DOIs in reports/269.
+- [x] **Harden the platform's own self-audit: close selection-bias hatch M7.** DONE at report 270. The
+      methodological self-audit's route M7 (selection bias) was PARTIAL because only the ESCAPE universe
+      was diffed against an external taxonomy. Report 270 diffs the DRUG universe by mechanism against the
+      WHO ATC L01 antineoplastic taxonomy: all seven level-2 families are populated, so the drug
+      categories are externally anchored. M7 PARTIAL -> CLOSED; verdict stays honestly OPEN (M1 leakage,
+      M6 multiplicity). A MEASURED control; moves no escape route.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

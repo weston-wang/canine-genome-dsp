@@ -9536,3 +9536,23 @@ corticosteroid pretreatment attenuates PD-1 blockade in dogs (supports report 26
 The two-axis blockade is not relieved by the latest evidence. DERIVED negative result; module adds no PMID
 (census unchanged 398/398). Census 301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/25/0,
 saturation equal — all unchanged. CP-244.
+
+---
+
+## Report 270 — The drug universe is diffed against ATC L01: closing selection-bias hatch M7
+
+Module `the_drug_universe_is_complete_against_atc_l01`. The methodological self-audit's route M7
+(selection bias: candidate universes built from our own list) was PARTIAL because `audit.py` diffs the
+ESCAPE universe against external taxonomies but the DRUG universe had never been diffed. This report builds
+the diff: the 25-agent therapy catalogue is matched BY MECHANISM against the external WHO ATC L01
+antineoplastic taxonomy (L01A-L01F, L01X). All seven level-2 families are populated -> the drug categories
+are externally anchored, not self-invented.
+
+Reported, not hidden: 2 agents outside L01 (prednisolone, piroxicam) as supportive adjuncts; 6 L01X
+level-3 coverage gaps (methylhydrazines, photodynamic, retinoids, HDAC, hedgehog, PARP) with no catalogued
+canine agent. These are coverage gaps, not category bias.
+
+Effect: M7 PARTIAL -> CLOSED (control cited: this module). The methodological verdict stays honestly OPEN
+(M1 leakage and M6 multiplicity remain open); ledger now 6 CLOSED / 1 PARTIAL / 2 OPEN. MEASURED control;
+no PMID cited (ATC is a classification), census unchanged 398/398. Detector pins unchanged (301/318, rate
+1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-245.

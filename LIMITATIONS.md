@@ -7679,3 +7679,15 @@ Module `the_nearest_miss_targets_hold_after_a_2026_reexamination`.
 - **The twelve nothing-engaged diseases were not re-examined** (no measured engagement to re-examine).
 - **Module names evidence by kind; full citations in reports/269 — adds no PMID. Sets no clearance value,
   moves no route.**
+
+## Report 270 — drug universe vs ATC L01 (closes selection-bias hatch M7)
+
+Module `the_drug_universe_is_complete_against_atc_l01`.
+
+- **Not a claim the catalogue holds every drug** — six L01X level-3 sub-classes (methylhydrazines,
+  photodynamic sensitizers, retinoids, HDAC, hedgehog, PARP) have no catalogued canine agent (reported).
+- **Category coverage, not efficacy** — spanning ATC L01 says the drug categories are externally anchored,
+  nothing about whether any agent works.
+- **Mechanism-based placement** — agents are placed by mechanism text, not an official ATC code per agent.
+- **Closes only M7's drug-universe site** — M1 (leakage) and M6 (multiplicity) remain OPEN; the
+  methodological verdict stays OPEN. Sets no clearance value, moves no escape route.

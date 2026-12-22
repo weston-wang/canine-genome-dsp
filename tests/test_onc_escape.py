@@ -36997,3 +36997,49 @@ def test_269_is_a_derived_negative_result_that_moves_no_route() -> None:
     assert what_this_reexamination_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_270_drug_universe_is_complete_against_atc_l01() -> None:
+    """Report 270: the therapy catalogue spans every ATC L01 antineoplastic mechanism family."""
+    from canine_onc.escape.the_drug_universe_is_complete_against_atc_l01 import (
+        audit_drug_universe,
+    )
+
+    r = audit_drug_universe()
+    assert r["complete_against_atc_l01"] is True
+    assert r["families_missing"] == []
+    assert r["families_covered"] == ["L01A", "L01B", "L01C", "L01D", "L01E", "L01F", "L01X"]
+    # supportive adjuncts are surfaced, not silently classed as antineoplastic
+    assert set(r["adjuncts_outside_l01"]) == {"prednisolone", "piroxicam"}
+    # every antineoplastic agent lands in exactly one family; adjuncts excluded
+    placed = sum(len(info["members"]) for info in r["by_family"].values())
+    assert placed + len(r["adjuncts_outside_l01"]) == r["n_therapies"]
+
+
+def test_270_closes_m7_without_disturbing_the_open_hatches() -> None:
+    """Closing M7 leaves the methodological verdict honestly OPEN (M1, M6 still open)."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+
+    led = methodological_ledger()
+    conj = led.conjunction()
+    assert conj["verdict"] == "OPEN"
+    assert set(conj["open_routes"]) == {"M1", "M6"}
+    m7 = next(rc for rc in led.closures if rc.route.tag == "M7")
+    assert m7.status is ClosureStatus.CLOSED
+    # the control it cites is the real drug-universe audit module
+    assert "the_drug_universe_is_complete_against_atc_l01" in m7.evidence.provenance.source
+
+
+def test_270_control_is_measured_and_moves_no_escape_route() -> None:
+    """The M7 control is graded MEASURED and sets no clearance value."""
+    from canine_onc.escape.the_drug_universe_is_complete_against_atc_l01 import (
+        the_drug_universe_audit_claim,
+        what_the_drug_universe_audit_does_not_establish,
+    )
+
+    claim = the_drug_universe_audit_claim()
+    assert claim.provenance.grade.name == "MEASURED"
+    assert what_the_drug_universe_audit_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
