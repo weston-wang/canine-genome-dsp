@@ -138,10 +138,19 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
     },
     "thyroid_carcinoma": {
         # L1 is PARTIAL post-construction (uncommon_escapes promotes it); the clean OPEN
-        # axis to close is L10. Thyroidectomy is surgical and I-131 is radiation delivered
-        # via the sodium-iodide symporter transporter -- neither targets a CENTRAL metabolic
-        # enzyme (glycolysis / OXPHOS / glutaminolysis), so metabolic rewiring cannot
-        # mediate escape from the program.
+        # axes to close are L5 and L10. Thyroidectomy is surgical and I-131 is radiation
+        # delivered via the sodium-iodide symporter -- neither is a cytotoxic drug (so
+        # drug-tolerant persister has nothing to operate on) nor a metabolic-enzyme
+        # inhibitor (so metabolic rewiring cannot rescue).
+        "L5": (
+            "derivation:thyroid-program-is-not-a-cytotoxic-drug",
+            (
+                "canine thyroid carcinoma thyroidectomy + I-131 engages no cytotoxic drug "
+                "(surgery removes tissue mechanically; I-131 is radioactive decay delivered "
+                "via the sodium-iodide symporter), so a drug-tolerant persister state cannot "
+                "mediate escape from the program"
+            ),
+        ),
         "L10": (
             "derivation:thyroid-program-targets-no-central-metabolic-enzyme",
             (
@@ -165,6 +174,15 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
             (
                 "canine nasal carcinoma definitive-intent radiotherapy uses no antigen-"
                 "targeted agent, so antigen loss cannot mediate escape from it"
+            ),
+        ),
+        "L5": (
+            "derivation:definitive-rt-is-not-a-cytotoxic-drug",
+            (
+                "canine nasal carcinoma definitive-intent radiotherapy engages no cytotoxic "
+                "drug (radiation damages DNA directly; it is not a pharmacokinetically-"
+                "handled drug), so a drug-tolerant persister state cannot mediate escape "
+                "from it"
             ),
         ),
     },
@@ -193,6 +211,14 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
                 "loss cannot mediate escape from it"
             ),
         ),
+        "L5": (
+            "derivation:lobectomy-is-not-a-cytotoxic-drug",
+            (
+                "canine HCC curative-intent liver lobectomy is mechanical excision, not a "
+                "cytotoxic drug, so a drug-tolerant persister state cannot mediate escape "
+                "from it"
+            ),
+        ),
     },
     "gastric_intestinal_carcinoma": {
         "L2": (
@@ -219,6 +245,14 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
                 "antigen loss cannot mediate escape from it"
             ),
         ),
+        "L5": (
+            "derivation:adrenalectomy-is-not-a-cytotoxic-drug",
+            (
+                "canine pheochromocytoma adrenalectomy is mechanical excision, not a "
+                "cytotoxic drug, so a drug-tolerant persister state cannot mediate escape "
+                "from it"
+            ),
+        ),
     },
     "cns_tumour": {
         "L1": (
@@ -235,6 +269,14 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
                 "antigen loss cannot mediate escape from it"
             ),
         ),
+        "L5": (
+            "derivation:rt-and-craniotomy-are-not-cytotoxic-drugs",
+            (
+                "canine CNS tumour radiotherapy + surgical cytoreduction engages no "
+                "cytotoxic drug, so a drug-tolerant persister state cannot mediate escape "
+                "from the program"
+            ),
+        ),
     },
     "oral_scc": {
         "L1": (
@@ -249,6 +291,13 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
             (
                 "canine oral SCC surgery + radiotherapy uses no antigen-targeted agent, so "
                 "antigen loss cannot mediate escape from it"
+            ),
+        ),
+        "L5": (
+            "derivation:surgery-and-rt-are-not-cytotoxic-drugs",
+            (
+                "canine oral SCC surgery + radiotherapy engages no cytotoxic drug, so a "
+                "drug-tolerant persister state cannot mediate escape from the program"
             ),
         ),
     },

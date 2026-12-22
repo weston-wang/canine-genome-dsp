@@ -3469,11 +3469,11 @@ def test_the_sensitive_subset_bound_closes_nothing():
         for cl in led.closures
         if cl.status.name == "CLOSED"
     )
-    # Pin was 23 pre-report-284. Report 284 added ~18 derivational closures
+    # Pin was 23 pre-report-284. Report 284 added derivational closures
     # (program-non-engagement; see the_derivational_closures_for_the_19) pushing
-    # the total to 41. Personalization is still the subject of this test and still
+    # the total to 47. Personalization is still the subject of this test and still
     # moves zero verdicts; the baseline shifted for a documented reason.
-    assert closed == 41, "personalization must not have moved any verdict"
+    assert closed == 47, "personalization must not have moved any verdict"
 
 
 # --- report 032: response is not closure -------------------------------------------

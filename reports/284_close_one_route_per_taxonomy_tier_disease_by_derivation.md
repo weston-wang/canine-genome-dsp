@@ -19,25 +19,29 @@ The result lives in `canine_onc.escape.the_derivational_closures_for_the_19` and
 
 | Disease | Route newly CLOSED | Non-dependence derivation |
 |---|---|---|
-| ctvt | L2, L9 | vincristine is not antigen-targeted; vincristine is not immune-mediated |
+| ctvt | L2 | vincristine is not antigen-targeted |
 | multiple_myeloma | L2 | melphalan + prednisolone is not antigen-targeted |
 | leukemia | L2 | chlorambucil + prednisolone is not antigen-targeted |
-| agasaca | L9 | surgery + RT + toceranib is not immune-targeted |
-| insulinoma | L9 | pancreatectomy + toceranib is not immune-targeted |
-| thyroid_carcinoma | L1, L9 | I-131 is not a P-gp substrate; thyroidectomy + I-131 is not immune-targeted |
-| nasal_carcinoma | L1, L2 | RT is not a P-gp substrate; RT is not antigen-targeted |
+| agasaca | L10 | surgery + RT + toceranib targets no central metabolic enzyme |
+| insulinoma | L10 | pancreatectomy + toceranib targets no central metabolic enzyme |
+| thyroid_carcinoma | L5, L10 | thyroidectomy + I-131 engages no cytotoxic drug; and targets no central metabolic enzyme |
+| nasal_carcinoma | L1, L2, L5 | definitive RT is not a P-gp substrate; not antigen-targeted; not a cytotoxic drug |
 | pulmonary_carcinoma | L2 | lobectomy + carboplatin is not antigen-targeted |
-| hepatocellular_carcinoma | L1, L2 | lobectomy is not a P-gp substrate; lobectomy is not antigen-targeted |
+| hepatocellular_carcinoma | L1, L2, L5 | lobectomy is not a P-gp substrate; not antigen-targeted; not a cytotoxic drug |
 | gastric_intestinal_carcinoma | L2 | surgery + chemotherapy is not antigen-targeted |
-| pheochromocytoma | L1, L2 | adrenalectomy is not a P-gp substrate; adrenalectomy is not antigen-targeted |
-| cns_tumour | L1, L2 | RT + craniotomy is not a P-gp substrate; RT + craniotomy is not antigen-targeted |
-| oral_scc | L1, L2 | surgery + RT is not a P-gp substrate; surgery + RT is not antigen-targeted |
+| pheochromocytoma | L1, L2, L5 | adrenalectomy is not a P-gp substrate; not antigen-targeted; not a cytotoxic drug |
+| cns_tumour | L1, L2, L5 | RT + craniotomy is not a P-gp substrate; not antigen-targeted; not a cytotoxic drug |
+| oral_scc | L1, L2, L5 | surgery + RT is not a P-gp substrate; not antigen-targeted; not a cytotoxic drug |
 | mammary | L1, L2 | mastectomy is not a P-gp substrate; mastectomy is not antigen-targeted |
 | mct | L2 | toceranib is kinase-directed, not antigen-targeted |
 | urothelial | L2 | piroxicam + mitoxantrone is not antigen-targeted |
 | osteosarcoma | L2 (on top of pre-existing L1 CLOSED) | amputation + carboplatin is not antigen-targeted |
 | melanoma | L10 | surgery + RT + Oncept targets no metabolic enzyme |
 | soft_tissue_sarcoma | L2 | wide excision + doxorubicin is not antigen-targeted |
+
+**Scope boundary — the L9 (immune) axis stays OPEN universally.** L2 non-engagement is categorical because antigen loss has nothing to operate on when the program carries no antigen handle. L9 (immune evasion) is *not* symmetric: cytotoxic chemotherapy and radiation genuinely recruit endogenous NK / CTL activity through immunogenic cell death, so the tumour's immune-evasion state can still matter even in a program with no immunotherapy agent. Lymphoma's L2 pattern does not generalise to L9. This is the observation that keeps `{immune, sanctuary}` as the two universal non-closed axes in report 261.
+
+**Scope boundary — L5 (drug-tolerant persister) closes only where the program carries no cytotoxic drug.** Persister biology is specifically about the drug-exposed population surviving chemotherapy. Surgical and RT-only programs (HCC, pheochromocytoma, thyroid, CNS, oral SCC, nasal) categorically have no drug exposure, so persister has nothing to operate on. Toceranib and other RTK / cytotoxic subsets retain persister risk and are left OPEN on L5.
 
 Every one of the 19 now reports `n_closed >= 1` at the registry layer, matching the lymphoma baseline (and surpassing osteosarcoma's pre-existing 1/10 at 2/10 for OSA itself).
 
