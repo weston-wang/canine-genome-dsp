@@ -396,6 +396,14 @@ its criteria are met — not because code was written. Status is mirrored in
       convertibility argument does not overturn a measured balance under report 169's own rule.
       Closing the priming arm needs a measured actin-throughput convertibility (or a canine datum) the
       programme lacks; the modelling line cannot substitute for it. L6 stays PARTIAL faithfully.
+- [x] **Price report 169's limit-4 mixed-enhancement continuum.** DONE at report 255. The three
+      attribution branches are three points on one continuum in the split p (fraction of the capacity
+      increase on the myosin component): p=1 myosin, p=0 basal, p=0.5 scaffold (ratio 1). The ratio
+      falls monotonically with p; the three fast governing rows clear for any split up to p~0.58-0.71
+      (a majority of the range, analytic thresholds, no bisection). But report 169's measured
+      titration balance (two myosin titrations, zero actin) places the evidence-weighted split near
+      p=1, above every fast-row threshold, in the failing region. The family is priced rather than
+      bracketed; the conservative reading still fails; L6 stays PARTIAL.
 - [ ] **The binding stratum carries a MEASURED canine refutation of the direct arm (PMID 40702997).**
       A BBB-penetrant lomustine-containing regimen cleared the CSF 38-fold while the dog died with
       complete intraneural infiltration. This is real data that the direct-penetration arm does not

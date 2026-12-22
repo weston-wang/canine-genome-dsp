@@ -7474,3 +7474,19 @@ chain's terminal state.
   the programme lacks; the flux chain does not manufacture it. The chain's terminal state is that
   modelling cannot substitute for that measurement.
 - **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
+
+## Report 255 — the split continuum is priced; the measured split fails
+
+Module `l6_the_split_continuum_is_priced`. Prices report 169's limit-4 mixed-enhancement family.
+
+- **The continuum clears for a majority of the split range, but the measured split does not.** The
+  fast governing rows clear for p ≤ ~0.58–0.71; report 169's measured titration balance places the
+  evidence-weighted split near p=1, in the failing region. The conservative reading fails.
+- **The split p is a parameter, not a measurement.** What is measured is report 169's titration
+  balance (two myosin, zero actin); the continuum shows what other splits would give, not that they
+  obtain.
+- **No figure is canine.** Shares and folds are report 169's transferred human measurements; required
+  fractions are report 165's transferred kinetics.
+- **The one-parameter split family is the family report 169's limit 4 named**, not every conceivable
+  mix (uneven across folds or strata).
+- **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.

@@ -3756,6 +3756,14 @@
         "falsifier": "A measured actin-throughput convertibility titration in a trained (ideally canine) microglial phagocytic cup -- the kind report 169 has for myosin and lacks for the actin stage -- would either confirm the scaffold reading (and could move the route) or refute it. A measured leading-edge barbed-end density near the steric ceiling would restore the saturation escape.",
         "limits": "Every constant transferred, none canine; governing-stratum canine opsonin density unmeasured. Monomer-competition relief argued, not quantified. A modelled convertibility does not overturn report 169's measured titration balance. Sets no clearance value, moves no route; concerns the immunophagocytic arm only (the direct arm carries a separate MEASURED canine refutation, PMID 40702997).",
         "report": "reports/254_the_edge_is_not_barbed_end_saturated.md"
+      },
+      {
+        "id": "CP-230",
+        "claim": "L6 (lymphoma immunophagocytic priming arm): report 169's three attribution branches are three points on one continuum in the split p (fraction of the trained capacity increase on the myosin component) -- p=1 myosin, p=0 basal, p=0.5 scaffold (ratio 1). The conversion ratio falls monotonically with p; the three fast governing rows clear for any split up to p~0.58-0.71, but report 169's measured titration balance places the evidence-weighted split near p=1, in the failing region. The limit-4 family is priced; L6 stays PARTIAL.",
+        "evidence": "l6_the_split_continuum_is_priced.decide_the_split_continuum() and the_clearing_threshold_per_row(): branches reproduced exactly at p in {1,0.5,0}; analytic per-row p* = 0.7096/0.6685/0.5831/0.4221/0.2584. Shares/folds from l6_axis_share_identity and l6_brake_relief_ceiling (report 169/166, PMID 18332220); required fractions from l6_opsonin_axis_transfer (report 165); titration weighting report 169 (PMID 34740960); all read live.",
+        "falsifier": "A measured actin-component convertibility titration (the kind report 169 has for myosin and lacks for actin) that moved the evidence-weighted split below the fast-row thresholds (~0.58-0.71) would place the measured split in the clearing region and could move the route.",
+        "limits": "The split p is a parameter, not a measurement; what is measured is report 169's titration balance. No figure is canine (transferred human shares/folds, transferred kinetics). The one-parameter split family is report 169's limit-4 family, not every conceivable mix. Clearing the fast rows would not by itself close the route (binding-stratum conjunct unset per reports 252/254). Sets no clearance value, moves no route.",
+        "report": "reports/255_the_split_continuum_is_priced.md"
       }
     ],
     "proposed": [

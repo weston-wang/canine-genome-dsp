@@ -36033,3 +36033,89 @@ def test_254_sets_no_clearance_value_and_moves_no_route() -> None:
     claim = edge_saturation_claim()
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.provenance.scope == "population"
+
+
+def test_255_the_continuum_reproduces_the_three_branches() -> None:
+    """ratio(p) equals report 169's myosin (p=1), scaffold (p=0.5) and basal (p=0) branches."""
+    from canine_onc.escape.l6_axis_share_identity import (
+        sigma_basal_branch,
+        sigma_myosin_branch,
+    )
+    from canine_onc.escape.l6_the_split_continuum_is_priced import (
+        conversion_ratio_at_split,
+        the_continuum_reproduces_the_three_branches,
+    )
+
+    assert conversion_ratio_at_split(1.0) == sigma_myosin_branch()
+    assert conversion_ratio_at_split(0.0) == sigma_basal_branch()
+    assert conversion_ratio_at_split(0.5) == (1.0, 1.0)
+    b = the_continuum_reproduces_the_three_branches()
+    assert b["p1_reproduces_myosin_branch"] is True
+    assert b["p0_reproduces_basal_branch"] is True
+    assert b["p_half_is_scaffold_unity"] is True
+
+
+def test_255_the_ratio_falls_monotonically_with_the_split() -> None:
+    """More weight on the brake-suppressed myosin component lowers the conversion ratio."""
+    from canine_onc.escape.l6_the_split_continuum_is_priced import conversion_ratio_at_split
+
+    worst = [conversion_ratio_at_split(p / 10.0)[0] for p in range(11)]
+    assert worst == sorted(worst, reverse=True)
+    with pytest.raises(ValueError):
+        conversion_ratio_at_split(1.5)
+
+
+def test_255_the_clearing_thresholds_are_pinned() -> None:
+    """Per-row analytic split thresholds below which the worst-case ratio clears the row."""
+    from canine_onc.escape.l6_the_split_continuum_is_priced import (
+        the_clearing_threshold_per_row,
+    )
+
+    rows = {round(o.induction_days, 3): o.p_star for o in the_clearing_threshold_per_row()}
+    assert rows[0.25] == pytest.approx(0.709639, abs=1e-5)
+    assert rows[0.5] == pytest.approx(0.668490, abs=1e-5)
+    assert rows[1.0] == pytest.approx(0.583145, abs=1e-5)
+    assert rows[2.0] == pytest.approx(0.422054, abs=1e-5)
+    assert rows[3.0] == pytest.approx(0.258376, abs=1e-5)
+
+
+def test_255_the_measured_split_lands_in_the_failing_region() -> None:
+    """The measured titration balance weights the split myosin-heavy, above the fast-row thresholds."""
+    from canine_onc.escape.l6_the_split_continuum_is_priced import (
+        where_the_measured_weighting_lands,
+    )
+
+    landing = where_the_measured_weighting_lands()
+    assert landing["measured_titrations_myosin"] == 2
+    assert landing["measured_titrations_actin"] == 0
+    assert landing["measured_split_is_above_every_fast_threshold"] is True
+    # A majority of the split range clears the fastest row, but not the measured (p~1) split.
+    assert 0.5 < landing["fraction_of_split_range_that_clears_the_fastest_row"] < 1.0
+
+
+def test_255_sets_no_clearance_value_and_moves_no_route() -> None:
+    """The family is priced; L6 stays PARTIAL and the booleans are untouched."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_split_continuum_is_priced import (
+        decide_the_split_continuum,
+        split_continuum_claim,
+        what_this_pricing_does_not_establish,
+    )
+
+    d = decide_the_split_continuum()
+    assert d["three_branches_are_one_continuum"] is True
+    assert d["measured_split_is_in_the_failing_region"] is True
+    assert d["route_moved"] is False
+    assert d["route_verdict"] == "PARTIAL"
+    assert d["programme_verdict"] == "NOT DURABLE"
+    assert d["rate_assigned"] is None
+
+    binding = binding_subcompartment()
+    assert binding.cleared_systemically is False
+    assert binding.is_served_under_the_bar is False
+
+    limits = what_this_pricing_does_not_establish()
+    assert limits[-1] == "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    claim = split_continuum_claim()
+    assert claim.provenance.grade is Grade.DERIVED
+    assert claim.provenance.scope == "population"

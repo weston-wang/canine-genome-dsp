@@ -9147,3 +9147,38 @@ value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `un
 1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-229.
 Credit: reports 169, 250, 252; transferred actin-network mechanics (Mogilner & Oster 1996; Bieling
 et al. 2016).
+
+---
+
+## Report 255 — the mixed-enhancement continuum report 169 left as a bracket, priced
+
+Module `l6_the_split_continuum_is_priced`. Report 169's limit 4 conceded its three attribution
+branches are not exhaustive — a mixed enhancement gives a conversion ratio between them. This prices
+the family.
+
+**The three branches are one line.** With `p` the fraction of the trained capacity increase on the
+myosin component, `ratio(p) = [p·m_req+(1-p)(1-m_req)]/[p·m_meas+(1-p)(1-m_meas)]` reproduces report
+169's branches exactly: p=1 → myosin (0.16–0.25), p=0 → basal (2–3), p=0.5 → scaffold (1.0, because
+the mix cancels). Not three hypotheses; three points on one continuum.
+
+**Per-row clearing thresholds (analytic, no bisection).** The ratio falls monotonically with p; the
+worst-case clears each governing row for p below:
+
+| induction (d) | requirement | p* |
+|---|---|---|
+| 0.25 | 0.6144 | 0.7096 |
+| 0.5 | 0.6800 | 0.6685 |
+| 1.0 | 0.8308 | 0.5831 |
+| 2.0 | 1.1439 | 0.4221 |
+| 3.0 | 1.4599 | 0.2584 |
+
+The three fast rows (≤1.0 d, where report 250's realised induction lands) clear for any split up to
+p ≈ 0.58–0.71 — a majority of the range. **But report 169's measured titration balance (two myosin
+convertibility titrations, zero actin) places the evidence-weighted split near p=1, above every
+fast-row threshold, in the failing region.** Same conclusion report 169 reached, now quantified over
+the whole family rather than three points.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set. Census 301/318, `unowned_rate_literals` 1, `prose_only_values` 11, `duplicate_ownership`
+15, `enforcement_census` 25/25/0 — unchanged. CP-230. Credit: reports 165, 166, 169 (PMID 18332220,
+34740960).
