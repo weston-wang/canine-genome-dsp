@@ -36897,3 +36897,52 @@ def test_267_is_a_derived_robustness_check_that_moves_no_route() -> None:
     assert what_this_taxonomy_grounding_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_268_sixteen_neither_begun_four_carry_a_measured_nearest_miss() -> None:
+    """Report 268: of 16 neither-begun diseases, 3 immune + 1 sanctuary carry a MEASURED nearest-miss."""
+    from canine_onc.escape.the_neither_begun_diseases_rank_by_nearest_miss import (
+        decide_the_neither_begun_ranking,
+        the_nearest_miss_targets,
+        the_twelve_with_no_engaged_effector,
+    )
+
+    d = decide_the_neither_begun_ranking()
+    assert d["n_neither_begun"] == 16
+    assert d["n_immune_nearest_miss"] == 3
+    assert d["n_sanctuary_nearest_miss"] == 1
+    assert d["n_no_engaged_effector"] == 12
+    assert d["route_moved"] is False
+    targets = the_nearest_miss_targets()
+    assert {x["disease"] for x in targets["immune"]} == {"hemangiosarcoma", "mct", "melanoma"}
+    assert {x["disease"] for x in targets["sanctuary"]} == {"urothelial"}
+    assert len(the_twelve_with_no_engaged_effector()) == 12
+
+
+def test_268_nearest_miss_descriptors_carry_no_pmid() -> None:
+    """Returned agent descriptors have their PMIDs stripped, so the module adds no citation."""
+    import re as _re
+
+    from canine_onc.escape.the_neither_begun_diseases_rank_by_nearest_miss import (
+        the_nearest_miss_targets,
+    )
+
+    targets = the_nearest_miss_targets()
+    for axis_targets in targets.values():
+        for t in axis_targets:
+            assert not _re.search(r"PMID", t["nearest_miss"], _re.IGNORECASE)
+
+
+def test_268_is_a_derived_ranking_that_moves_no_route() -> None:
+    """Report 268 reads the live atlas, grades DERIVED, and sets no clearance value."""
+    from canine_onc.escape.the_neither_begun_diseases_rank_by_nearest_miss import (
+        the_priority_ranking_claim,
+        what_this_ranking_does_not_establish,
+    )
+
+    claim = the_priority_ranking_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_ranking_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

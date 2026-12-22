@@ -3860,6 +3860,14 @@
         "falsifier": "A disease whose ledger did not enumerate the immune or sanctuary axis (a NEW_GAP on either in audit_universe) would make the universal-axis finding an enumeration artifact. An external taxonomy that did not name immune evasion or sanctuary/privileged-site resistance as escape categories would remove the independent grounding. Either would qualify report 261.",
         "limits": "Corroborates that the two axes are real and canonical; says nothing about closing them, moves no route. Taxonomy-relative (Hanahan/Holohan/Vasan). complete_against_taxonomy means each axis is enumerated somewhere, not closed. Reuses audit_universe; introduces no new value; re-cites no PMID. Sets no clearance value, moves no route.",
         "report": "reports/267_the_universal_axes_are_grounded_in_the_named_taxonomy.md"
+      },
+      {
+        "id": "CP-243",
+        "claim": "Of the 16 atlas diseases that have begun neither universal axis (immune and sanctuary both OPEN), four carry a MEASURED-but-sub-bar nearest-miss on one axis -- immune: hemangiosarcoma, mct, melanoma; sanctuary: urothelial -- where an obtainable agent already engages the axis with measured effect but meets the bar at no site; the other twelve have nothing engaged on either. The four are the highest-value real-world targets; three of the four footholds are immune, one sanctuary. All 16 remain OPEN on both universal axes.",
+        "evidence": "decide_the_neither_begun_ranking() reads the immune/sanctuary routes of the 16 neither-begun ledgers live: n_neither_begun==16, n_immune_nearest_miss==3 (hemangiosarcoma, mct, melanoma), n_sanctuary_nearest_miss==1 (urothelial), n_no_engaged_effector==12, route_moved==False. A nearest-miss is an OPEN universal-axis route graded MEASURED. Returned agent descriptors have PMIDs stripped at runtime (no citation added). Completes the two-axis atlas with reports 264/265/266.",
+        "falsifier": "An obtainable agent engaging the immune or sanctuary axis of any of the twelve nothing-engaged diseases would move it into the nearest-miss tier. An agent pushing any of the four footholds over the bar at a site would move that route OPEN->PARTIAL and reclassify the disease as begun. Either changes the 16/4/12 ranking.",
+        "limits": "A measured nearest-miss is a foothold, not a closure; the ranking moves no route and all 16 stay OPEN on both universal axes. 'Highest-value' ranks the first step (engaging the axis), not likelihood of closure. Grade is MEASURED-vs-not, a coarse ordering. Read live; descriptors have PMIDs stripped, adds no citation. Sets no clearance value, moves no route.",
+        "report": "reports/268_the_neither_begun_diseases_rank_by_nearest_miss.md"
       }
     ],
     "proposed": [

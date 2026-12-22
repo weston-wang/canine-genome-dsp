@@ -9498,3 +9498,22 @@ hallmark/resistance taxonomy names as central escape categories — independent 
 DERIVED robustness check; reuses audit_universe (no rebuild); re-cites no PMID (census unchanged 398/398),
 moves no route. Census 301/318, rate 1, dup 15, prose 11, bounds 25/25/0, saturation equal — all unchanged.
 CP-242.
+
+---
+
+## Report 268 — The sixteen neither-begun diseases, ranked by nearest-miss
+
+Module `the_neither_begun_diseases_rank_by_nearest_miss`. Completes the two-axis atlas (264/265/266) by
+ranking the 16 diseases that have begun neither universal axis. Reads their immune/sanctuary routes live
+and grades the nearest-miss: an OPEN universal-axis route graded MEASURED carries a measured-but-sub-bar
+foothold; a non-measured OPEN route has nothing engaged.
+
+**4 engaged-but-sub-bar (highest-value targets), 12 nothing-engaged.** Immune footholds: hemangiosarcoma
+(anti-eVim vaccine + doxorubicin), mct (gilvetmab), melanoma (Oncept + gilvetmab). Sanctuary foothold:
+urothelial (local trigonal/obstructive modalities). Three of four footholds are immune (PD-1 /
+therapeutic-vaccine engagement is most available even among the not-begun), one sanctuary. The twelve need
+a de-novo effector. All 16 remain OPEN on both universal axes; the ranking moves no route.
+
+DERIVED cross-cut; returned descriptors have PMIDs stripped (module adds no citation; census unchanged
+398/398). Census 301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/25/0, saturation equal — all
+unchanged. CP-243.

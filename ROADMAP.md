@@ -476,6 +476,12 @@ its criteria are met — not because code was written. Status is mirrored in
       (doubly grounded, hallmark and resistance category). Report 261's universal blockers are the
       canonical escape categories, not an artifact of the 10-route scheme. A DERIVED robustness check;
       moves no route.
+- [x] **Map the open frontier: rank the 16 neither-begun diseases by nearest-miss.** DONE at report 268.
+      Of the 16 diseases that have begun neither universal axis, four carry a MEASURED-but-sub-bar
+      nearest-miss on one axis (immune: hemangiosarcoma, mct, melanoma; sanctuary: urothelial) — the
+      highest-value targets, where an agent already engages the axis measurably — and twelve have nothing
+      engaged on either, needing a de-novo effector. Three of four footholds are immune. All 16 remain OPEN
+      on both axes. A DERIVED cross-cut; moves no route. The two-axis atlas (264/265/266/268) is complete.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

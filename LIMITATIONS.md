@@ -7655,3 +7655,15 @@ Module `the_universal_axes_are_grounded_in_the_named_taxonomy`.
   each is closed or exhaustively detailed.
 - **Reuses `audit_universe`**; introduces no new biological value and re-cites no PMID.
 - **Sets no clearance value, moves no route.**
+
+## Report 268 — Neither-begun nearest-miss ranking (frontier map, closes nothing)
+
+Module `the_neither_begun_diseases_rank_by_nearest_miss`.
+
+- **A measured nearest-miss is a foothold, not a closure** — the ranking moves no route; all 16 stay OPEN
+  on both universal axes.
+- **"Highest-value" ranks the first step** (engaging the axis), not likelihood of closure.
+- **"Nothing engaged" is the current evidence state** — a new agent would move a disease into the
+  nearest-miss tier.
+- **Grade is MEASURED-vs-not** — a coarse ordering, not a within-tier rank.
+- **Read live; descriptors have PMIDs stripped — adds no citation. Sets no clearance value, moves no route.**
