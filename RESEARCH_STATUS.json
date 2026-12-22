@@ -3820,6 +3820,14 @@
         "falsifier": "An obtainable immune agent giving durable metastatic control for the treated OSA population above contemporary standard of care (not a survival-curve shift over no adjuvant, not a pre-immune-subset-only tail) would close L9 and falsify report 261's immune-axis universality.",
         "limits": "The immune axis does not close here. L-MTP-PE's randomized benefit used an amputation-alone comparator (pre-carboplatin SoC), so it is not established above modern SoC, and the majority still died of metastasis. 'About one dog in three' is an approximate convergence, not a pooled estimate. Bounded to MEASURED canine data to date. Sets no clearance value, moves no route.",
         "report": "reports/262_the_osteosarcoma_immune_axis_hits_a_subset_ceiling.md"
+      },
+      {
+        "id": "CP-238",
+        "claim": "Thyroid carcinoma is the atlas's most tractable sanctuary axis. An honest closure attempt returns PARTIAL: radioiodine (I-131) defeats the compartment barrier by NIS-mediated biological targeting (reaching distant iodine-avid metastases) but is gated by tumour subtype, so it closes the sanctuary for the iodine-avid subtype only, not the population. With report 262, both universal axes (immune, sanctuary) close only in a subset on their most tractable cases.",
+        "evidence": "decide_the_thyroid_sanctuary_attempt() reads registry.ESCAPE_REGISTRY['thyroid_carcinoma'] live: L6 PARTIAL, sanctuary_defeated_for_a_subtype True, sanctuary_closed_for_the_population False, corroborates_report_261 True. I-131: higher specific administered activity improved response (OR 10.28, p=0.02); M-stage worsened survival (p<0.01) in 32 dogs (Chamseddine 2025, PMID 40467525). both_universal_axes_hit_a_subset_ceiling() pairs it with report 262 (OSA immune).",
+        "falsifier": "A subtype-agnostic sanctuary-defeating delivery (e.g. an obtainable agent restoring iodine avidity, or a non-avidity-dependent targeted radionuclide) giving durable population metastatic control would close L6 and falsify report 261's sanctuary-axis universality.",
+        "limits": "The sanctuary axis does not close here; radioiodine closes it only for the iodine-avid subtype, non-avid/medullary and bulky disease stay open. The immune (262) and sanctuary (263) ceilings share a shape, not a mechanism. Sets no clearance value, moves no route; reads the thyroid ledger live.",
+        "report": "reports/263_the_thyroid_sanctuary_axis_hits_a_subset_ceiling.md"
       }
     ],
     "proposed": [

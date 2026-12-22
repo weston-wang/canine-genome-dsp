@@ -444,6 +444,11 @@ its criteria are met — not because code was written. Status is mirrored in
       virotherapy) converge on the same ~one-in-three durable-tail ceiling with an uncontrolled
       metastatic majority. Corroborates report 261's host-state-barrier reading of the immune axis.
       An honest negative result.
+- [x] **Attempt to close the most tractable sanctuary axis (thyroid carcinoma).** DONE at report 263.
+      Returns PARTIAL: radioiodine (I-131) defeats the compartment by NIS-mediated biological targeting
+      but is gated by tumour subtype, closing the sanctuary for the iodine-avid subtype only. With
+      report 262, both universal axes (immune, sanctuary) close only in a subset on their most tractable
+      cases, for mechanistically distinct reasons (host-state; compartment-access-by-subtype).
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

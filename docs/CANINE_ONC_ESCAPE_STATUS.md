@@ -9396,3 +9396,28 @@ immune route does not close even against its best obtainable agent in a randomiz
 report 261's host-state-barrier reading of the immune axis. Reads `osteosarcoma_ledger` live; prices
 nothing, moves no route. Census 301/318, `unowned_rate_literals` 1, `prose_only_values` 11,
 `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-237.
+
+---
+
+## Report 263 — The thyroid sanctuary axis: a sanctuary-defeating delivery gated by tumour subtype
+
+Module `the_thyroid_sanctuary_axis_hits_a_subset_ceiling`. The sanctuary-axis counterpart to report 262,
+on the atlas's most tractable sanctuary case — thyroid carcinoma, where L6 is PARTIAL on radioiodine.
+
+I-131 is concentrated by the sodium-iodide symporter, delivering β radiation to iodine-avid tumour
+wherever it is (distant metastases included) — the cleanest atlas example of defeating a sanctuary by
+biological targeting rather than potency. MEASURED, dose-dependent: higher specific administered
+activity improved response (OR 10.28, p = 0.02; 32 dogs; Chamseddine 2025,
+[DOI](https://doi.org/10.1111/vco.13070), PMID 40467525). But it is gated by subtype — non-iodine-avid
+/ medullary tumours do not concentrate it, and M-stage still worsens survival (p < 0.01) — so it closes
+the sanctuary for a subtype, not the population. L6 stays PARTIAL.
+
+**Both universal axes hit a subset ceiling.** With report 262: immune (osteosarcoma, immunotherapy,
+closes for a pre-immune/durable-tail subset, host-state barrier) and sanctuary (thyroid, radioiodine,
+closes for an iodine-avid subtype, compartment-access-by-subtype barrier) each close only in a subset on
+their most tractable cases, for mechanistically distinct reasons. That is why these two are the
+universal blockers: the others yield to a better drug; these yield only where the host's or tumour's
+biology already admits the answer.
+
+Reads the thyroid ledger live; prices nothing, moves no route. Census 301/318, rate 1, dup 15, prose 11,
+bounds 25/25/0, citation fixture 398 (PMID 40467525 already present) — all unchanged. CP-238.

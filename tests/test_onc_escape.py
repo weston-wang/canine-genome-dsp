@@ -36625,3 +36625,69 @@ def test_262_is_an_honest_attempt_returning_partial_and_moving_no_route() -> Non
     assert what_this_attempt_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_263_thyroid_sanctuary_axis_stays_partial_closed_only_for_a_subtype() -> None:
+    """Report 263: the atlas's most tractable sanctuary axis closes only for the iodine-avid subtype."""
+    from canine_onc.escape.the_thyroid_sanctuary_axis_hits_a_subset_ceiling import (
+        decide_the_thyroid_sanctuary_attempt,
+        the_subset_ceiling_is_subtype_gated,
+        thyroid_sanctuary_route,
+    )
+
+    route = thyroid_sanctuary_route()
+    assert route["status"] == "PARTIAL"
+    assert route["axis"] == "sanctuary"
+    d = decide_the_thyroid_sanctuary_attempt()
+    assert d["l6_status"] == "PARTIAL"
+    assert d["sanctuary_defeated_for_a_subtype"] is True
+    assert d["sanctuary_closed_for_the_population"] is False
+    assert d["sanctuary_axis_closed_by_this_attempt"] is False
+    assert d["route_moved"] is False
+    assert d["corroborates_report_261"] is True
+    gate = the_subset_ceiling_is_subtype_gated()
+    assert gate["durable_population_metastatic_control"] is False
+    assert gate["ceiling_is_a_compartment_access_barrier_gated_by_subtype"] is True
+
+
+def test_263_radioiodine_defeats_the_compartment_by_biology_not_potency() -> None:
+    """I-131 reaches distant iodine-avid metastases by NIS targeting; a sanctuary-defeating delivery."""
+    from canine_onc.escape.the_thyroid_sanctuary_axis_hits_a_subset_ceiling import (
+        the_sanctuary_defeating_delivery,
+    )
+
+    deliv = the_sanctuary_defeating_delivery()
+    assert deliv["reaches_distant_metastases"] is True
+    assert deliv["measured"] is True
+    assert deliv["source"] == "PMID:40467525"
+    assert "biological targeting" in deliv["defeats_the_compartment_by"]
+
+
+def test_263_both_universal_axes_hit_a_subset_ceiling_for_distinct_reasons() -> None:
+    """Reports 262 + 263: immune and sanctuary each close only in a subset, by different mechanisms."""
+    from canine_onc.escape.the_thyroid_sanctuary_axis_hits_a_subset_ceiling import (
+        both_universal_axes_hit_a_subset_ceiling,
+    )
+
+    both = both_universal_axes_hit_a_subset_ceiling()
+    assert both["both_close_only_in_a_subset"] is True
+    assert both["both_stay_partial_for_the_population"] is True
+    assert both["immune_axis"]["barrier"] == "host-state"
+    assert both["sanctuary_axis"]["barrier"] == "compartment-access-gated-by-subtype"
+    assert both["immune_axis"]["disease"] == "osteosarcoma"
+    assert both["sanctuary_axis"]["disease"] == "thyroid carcinoma"
+
+
+def test_263_is_an_honest_attempt_returning_partial_and_moving_no_route() -> None:
+    """The closure attempt grades DERIVED, returns PARTIAL, and sets no clearance value."""
+    from canine_onc.escape.the_thyroid_sanctuary_axis_hits_a_subset_ceiling import (
+        thyroid_sanctuary_claim,
+        what_this_sanctuary_attempt_does_not_establish,
+    )
+
+    claim = thyroid_sanctuary_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_sanctuary_attempt_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

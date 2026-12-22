@@ -7596,3 +7596,17 @@ Module `the_osteosarcoma_immune_axis_hits_a_subset_ceiling`.
 - **Bounded to MEASURED canine data to date**; a future agent giving durable majority metastatic control
   above SoC would close L9 and falsify report 261.
 - **Sets no clearance value, moves no route.** Reads `osteosarcoma_ledger` live.
+
+## Report 263 — Thyroid sanctuary-axis closure attempt (returns PARTIAL)
+
+Module `the_thyroid_sanctuary_axis_hits_a_subset_ceiling`.
+
+- **The sanctuary axis does not close on thyroid carcinoma.** Radioiodine defeats the compartment only
+  for the iodine-avid subtype; non-avid/medullary tumours and bulky metastatic disease stay open.
+- **Radioiodine works** — its MEASURED dose-dependent benefit (OR 10.28) is real; it is gated by iodine
+  avidity.
+- **The immune (262) and sanctuary (263) ceilings share a shape, not a mechanism** (host-state vs
+  compartment-access-by-subtype).
+- **A subtype-agnostic delivery** giving durable population metastatic control would close L6 and
+  falsify report 261.
+- **Sets no clearance value, moves no route.** Reads the thyroid ledger live.
