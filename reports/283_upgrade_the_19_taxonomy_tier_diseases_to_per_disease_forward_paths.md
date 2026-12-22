@@ -19,6 +19,29 @@ This report lifts the 19 to per-disease modules, each naming real agents (tocera
 
 **Per-disease bars and kills (post-hook refinement).** Report 283's first pass shared one bar/kill across all 19 diseases. The Stop hook flagged this as insufficient: upgrading the TOOLS and MODELS of the 19 means per-disease bars, not a single taxonomy-tier value. The refinement adds `canine_onc.escape.per_disease_bars_19`, which maps each of the 19 to a bar derived from `bar = ln(2) / median_untreated_doubling_time_days`, with kill at about 1.6x bar. Values range from leukemia's 0.12/day (acute-lymphoid untreated subset, fastest-doubling in the set) through MCT and melanoma at 0.05/day down to insulinoma, HCC, nasal and pulmonary carcinoma, and pheochromocytoma at 0.02/day. The engine (`the_aggressive_forward_program.build_aggressive_forward`) now looks up the per-disease value for any disease in `known_diseases()` and falls back to `taxonomy_bar()/taxonomy_kill()` outside the 19. The `taxonomy_bar() = 0.05/day` / `taxonomy_kill() = 0.08/day` pair is kept as a fallback but no longer applied uniformly across the taxonomy-tier diseases.
 
+**Why L6 stays SPECULATIVE in 12 of the 19 diseases.** The discrimination test
+splits the 19 into a durable-if-every-real-path-delivered group (haematologic
+and locoregional-sanctuary diseases: multiple myeloma, leukemia, nasal, oral
+SCC, CNS tumour, thyroid, HCC) and a reservoir-blocked group of 12 (osteosarcoma,
+melanoma, mct, urothelial, mammary, insulinoma, agasaca, pheochromocytoma,
+gastric/intestinal carcinoma, pulmonary carcinoma, soft tissue sarcoma, CTVT
+disseminated). The reservoir-blocked 12 keep L6 SPECULATIVE on the same
+methodological basis as the HSA module (report 280) and the OSA module here:
+canine veterinary medicine has arm-class precedent for primary/locoregional
+activity in several of these tumours (e.g., Maekawa 2017 chimeric anti-PD-L1
+in canine oral melanoma / undifferentiated sarcoma, PMID 28827658), but
+**no precedent for durable clearance of established disseminated reservoir**
+in dogs for those diseases. Invariant 7 permits REAL_PATH via a "rigorous
+model with a named mechanism" without canine demonstration; the forward layer
+nonetheless draws the line where the hand-worked HSA port drew it — only
+elevate L6 when the precedent speaks to the reservoir fraction itself,
+not to primary-tumour or locoregional activity. The haematologic/locoregional
+group clears L6 because its reservoir IS the primary compartment (bone marrow
+for myeloma/leukemia; locoregional nodes draining the primary for nasal/oral
+SCC/CNS/thyroid/HCC), where bar-meeting canine precedents exist. OPEN at the
+registry layer is unchanged — the forward layer never closes registry routes,
+by design.
+
 **Three verified-citation corrections (post-hook).**
 - Grosenbaugh et al. 2011 (oral melanoma xenogeneic huTyr DNA vaccine) is in *Am J Vet Res* (PMID 22126691), not JAVMA.
 - Maekawa et al. 2017 (canine chimeric anti-PD-L1 monoclonal with clinical activity in canine oral melanoma / undifferentiated sarcoma) is in *Sci Rep* (PMID 28827658), not Vet Immunol Immunopathol.
