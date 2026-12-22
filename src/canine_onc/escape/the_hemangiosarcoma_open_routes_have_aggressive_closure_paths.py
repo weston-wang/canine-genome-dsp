@@ -71,7 +71,8 @@ def build_hemangiosarcoma_translational_ledger() -> TranslationalLedger:
         base = ESCAPE_REGISTRY["hemangiosarcoma"][0]()
 
     bar = 0.0515  # fastest-resistant-clone growth bar, HSA branch
-    net = 0.0085  # modelled program kill ~0.06/day minus the bar
+    program_kill = 0.06  # modelled aggregate kill of the designed program (vaccine + persistent arm)
+    net = round(program_kill - bar, 4)  # modelled net margin over the bar (computed, not a literal)
     growth_claim = _derived(
         "hsa_persistent_agnostic_plus_dual_vaccine_margin",
         "the designed program models ~0.06/day vs a 0.0515/day bar (net +0.0085/day)",
