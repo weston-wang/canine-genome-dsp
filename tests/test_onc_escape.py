@@ -36846,3 +36846,54 @@ def test_266_is_a_derived_comparison_that_moves_no_route() -> None:
     assert what_this_immune_comparison_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_267_universal_axes_are_enumerated_everywhere_no_gap() -> None:
+    """Report 267: the independent audit finds immune+sanctuary in all 22, complete, zero NEW_GAP."""
+    from canine_onc.escape.the_universal_axes_are_grounded_in_the_named_taxonomy import (
+        decide_the_taxonomy_grounding,
+        the_independent_audit_across_the_atlas,
+    )
+
+    a = the_independent_audit_across_the_atlas()
+    assert a["n_diseases"] == 22
+    assert a["immune_axis_present"] == 22
+    assert a["sanctuary_axis_present"] == 22
+    assert a["complete_against_taxonomy"] == 22
+    assert a["new_gap_on_immune"] == 0
+    assert a["new_gap_on_sanctuary"] == 0
+    assert a["universal_axes_are_not_an_enumeration_artifact"] is True
+    d = decide_the_taxonomy_grounding()
+    assert d["not_an_enumeration_artifact"] is True
+    assert d["route_moved"] is False
+
+
+def test_267_universal_axes_map_to_named_taxonomy_entries() -> None:
+    """immune -> H7 (Hanahan hallmark); sanctuary -> H6 (hallmark) + R7 (Holohan resistance), doubly grounded."""
+    from canine_onc.escape.the_universal_axes_are_grounded_in_the_named_taxonomy import (
+        the_sanctuary_axis_is_doubly_grounded,
+        the_universal_axes_map_to_named_entries,
+    )
+
+    mapped = the_universal_axes_map_to_named_entries()
+    assert {e["tag"] for e in mapped["immune"]} == {"H7"}
+    assert {e["tag"] for e in mapped["sanctuary"]} == {"H6", "R7"}
+    doubly = the_sanctuary_axis_is_doubly_grounded()
+    assert doubly["sanctuary_is_hallmark_and_resistance"] is True
+    assert doubly["immune_is_a_single_hallmark"] is True
+    assert doubly["sanctuary_sources"] == ["Hanahan2022", "Holohan2013"]
+
+
+def test_267_is_a_derived_robustness_check_that_moves_no_route() -> None:
+    """Report 267 reuses the external-taxonomy audit, grades DERIVED, and sets no clearance value."""
+    from canine_onc.escape.the_universal_axes_are_grounded_in_the_named_taxonomy import (
+        the_grounding_claim,
+        what_this_taxonomy_grounding_does_not_establish,
+    )
+
+    claim = the_grounding_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_taxonomy_grounding_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

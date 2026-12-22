@@ -9479,3 +9479,22 @@ Closing it for a population needs an agent that converts the immune-cold majorit
 
 DERIVED comparison; re-cites no PMID (census unchanged 398/398), moves no route. Census 301/318, rate 1,
 dup 15, prose 11, bounds 25/25/0, saturation equal — all unchanged. CP-241.
+
+---
+
+## Report 267 — The two universal axes are grounded in the named external taxonomy
+
+Module `the_universal_axes_are_grounded_in_the_named_taxonomy`. Robustness check on report 261's
+foundation, reusing audit.audit_universe (EXTERNAL_TAXONOMY = Hanahan 2022 hallmarks + Holohan 2013 / Vasan
+2019 resistance) across all 22 ledgers.
+
+**Not an enumeration artifact:** immune and sanctuary enumerated 22/22, complete_against_taxonomy 22/22,
+zero NEW_GAP on either. **Canonical, not idiosyncratic:** immune maps to H7 "avoiding immune destruction"
+(Hanahan hallmark); sanctuary to H6 "invasion & metastasis / sanctuary seeding" (hallmark) AND R7
+"pharmacological sanctuary (CNS/privileged site)" (Holohan resistance) — doubly grounded. Immune is a
+single core hallmark. The two axes a durable programme cannot close are exactly the two an external
+hallmark/resistance taxonomy names as central escape categories — independent corroboration of report 261.
+
+DERIVED robustness check; reuses audit_universe (no rebuild); re-cites no PMID (census unchanged 398/398),
+moves no route. Census 301/318, rate 1, dup 15, prose 11, bounds 25/25/0, saturation equal — all unchanged.
+CP-242.

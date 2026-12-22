@@ -7643,3 +7643,15 @@ Module `the_immune_axis_is_the_more_resistant_universal_axis`.
 - **Read live** — a new obtainable immunotherapy moving any OPEN immune axis to PARTIAL changes the count.
 - **The host-state wall is an evidence boundary, not a proof of impossibility.**
 - **Re-cites no PMID; introduces no new biological value. Sets no clearance value, moves no route.**
+
+## Report 267 — External-taxonomy grounding (robustness check, closes nothing)
+
+Module `the_universal_axes_are_grounded_in_the_named_taxonomy`.
+
+- **Corroborates that the two axes are real and canonical** — says nothing about closing them, moves no route.
+- **Taxonomy-relative** — matched against the named Hanahan/Holohan/Vasan set; a different taxonomy could
+  partition escape categories differently.
+- **`complete_against_taxonomy`** means every taxonomy axis is enumerated somewhere in each ledger, not that
+  each is closed or exhaustively detailed.
+- **Reuses `audit_universe`**; introduces no new biological value and re-cites no PMID.
+- **Sets no clearance value, moves no route.**

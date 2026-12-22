@@ -469,6 +469,13 @@ its criteria are met — not because code was written. Status is mirrored in
       mechanism set (2 families vs 4), the immune axis is the MORE RESISTANT universal axis; its wall is a
       single host-state barrier. Falsifier: an agent that converts the immune-cold majority. A DERIVED
       comparison; moves no route. The universal-axis arc (261-266) is complete.
+- [x] **Robustness-check the arc's foundation against the named external taxonomy.** DONE at report 267.
+      The independent audit (audit_universe; Hanahan 2022 hallmarks + Holohan 2013 / Vasan 2019 resistance)
+      confirms the two universal axes are enumerated in all 22 ledgers with zero NEW_GAP (not an
+      enumeration artifact) and both map to named taxonomy entries — immune to H7, sanctuary to H6 + R7
+      (doubly grounded, hallmark and resistance category). Report 261's universal blockers are the
+      canonical escape categories, not an artifact of the 10-route scheme. A DERIVED robustness check;
+      moves no route.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

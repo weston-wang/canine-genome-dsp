@@ -3852,6 +3852,14 @@
         "falsifier": "An obtainable agent that converts the non-responding / immune-cold majority (not merely enlarges a responder tail) in CTVT, osteosarcoma or a new disease would move the immune axis toward closure and breach the host-state wall. A new immunotherapy moving any OPEN immune axis to PARTIAL would change the diseases-begun count and the immune-vs-sanctuary comparison.",
         "limits": "Both immune routes stay PARTIAL; the comparison explains why, it moves neither. 'More resistant' is structural (diseases-begun, mechanism families), not a prognosis. Read live. The host-state wall is an evidence boundary, not a proof of impossibility. Re-cites no PMID; introduces no new value. Sets no clearance value, moves no route.",
         "report": "reports/266_the_immune_axis_is_the_more_resistant_universal_axis.md"
+      },
+      {
+        "id": "CP-242",
+        "claim": "Report 261's two universal axes (immune, sanctuary) survive independent reconstruction from the named external taxonomy (Hanahan 2022 hallmarks + Holohan 2013 / Vasan 2019 resistance): both are enumerated in all 22 ledgers with zero NEW_GAP (not an enumeration artifact), and both map to named taxonomy entries -- immune to H7 'avoiding immune destruction', sanctuary to H6 'invasion & metastasis / sanctuary seeding' and R7 'pharmacological sanctuary'. Sanctuary is doubly grounded (hallmark and resistance category); immune is a single core hallmark.",
+        "evidence": "decide_the_taxonomy_grounding() runs audit.audit_universe (audit.EXTERNAL_TAXONOMY) across all 22 registry ledgers live: immune_axis_present==22, sanctuary_axis_present==22, complete_against_taxonomy==22, new_gap_on_immune==0, new_gap_on_sanctuary==0, not_an_enumeration_artifact==True; the_universal_axes_map_to_named_entries() gives immune->{H7}, sanctuary->{H6,R7}; sanctuary_is_doubly_grounded==True. Reuses the platform's external-taxonomy audit (no rebuild). Corroborates report 261.",
+        "falsifier": "A disease whose ledger did not enumerate the immune or sanctuary axis (a NEW_GAP on either in audit_universe) would make the universal-axis finding an enumeration artifact. An external taxonomy that did not name immune evasion or sanctuary/privileged-site resistance as escape categories would remove the independent grounding. Either would qualify report 261.",
+        "limits": "Corroborates that the two axes are real and canonical; says nothing about closing them, moves no route. Taxonomy-relative (Hanahan/Holohan/Vasan). complete_against_taxonomy means each axis is enumerated somewhere, not closed. Reuses audit_universe; introduces no new value; re-cites no PMID. Sets no clearance value, moves no route.",
+        "report": "reports/267_the_universal_axes_are_grounded_in_the_named_taxonomy.md"
       }
     ],
     "proposed": [
