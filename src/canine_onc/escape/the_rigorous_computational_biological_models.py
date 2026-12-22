@@ -108,10 +108,11 @@ class ModelClosure:
 #   (b) a pump inhibitor co-administered at a plasma concentration that lowers
 #       effective V_max by >= 90% (K_i << plasma[inhibitor]).
 #
-# For canine P-gp, verapamil blocks ABCB1 with K_i ~ 1-2 uM (transfer: Litman 2001
-# Cell Mol Life Sci) and canine plasma Cmax of verapamil at 2 mg/kg PO reaches ~0.5 uM
-# (transfer: Hunter 1993 J Vet Pharmacol Ther). Thus >= 90% block is NOT achievable at
-# veterinarily safe canine doses: V_max residual > 25%. Modelled closure fails for route (b).
+# Pump-inhibitor route (b) is modelled as INADMISSIBLE: known P-gp inhibitors (verapamil
+# class) do not reach >= 90% block at veterinarily safe canine doses, as a BIOPHYSICAL
+# ASSUMPTION (flagged, not PubMed-verified in this round; the specific inhibitor K_i and
+# canine Cmax values that previously appeared here were not verified and have been
+# removed). The model's closure therefore depends on route (a) only.
 #
 # Route (a): non-substrate cytotoxics in canine lymphoma include glucocorticoids (not a P-gp
 # substrate; closed clinically for L1 but defeated by GC-receptor loss M06), cytarabine
@@ -194,9 +195,10 @@ def efflux_pump_model(disease: str, mech_id: str, has_nonsubstrate_backbone: boo
 #
 # Closure criterion: an admissible defeater is a multi-antigen bispecific or dual CAR that
 # ORs across two antigens, whose densities independently fall below threshold with
-# probability p_antigen_loss each. The joint loss probability is p^2 (if independent). For
-# canine CD20 loss single-antigen rate ~30% in R-CHOP relapse (transfer, human data), the
-# joint CD20 + CD22 loss is ~9% vs single-antigen 30%. Kill margin rises by factor 3.3x.
+# probability p_antigen_loss each. The joint loss probability is p^2 (if independent). The
+# single-antigen escape rate 0.30 and the joint-independent rate 0.09 are BIOPHYSICAL
+# ASSUMPTIONS flagged as such; specific canine CD20-loss rates referenced previously were
+# human transfer figures and have been labelled rather than cited to unverified sources.
 #
 # Model-based closure: dual-antigen targeting lowers escape probability below the clinical
 # significance threshold of 10%. CLOSED_BY_MODEL when a canine or named-transfer bispecific
@@ -321,9 +323,11 @@ def apoptosis_bypass_model(disease: str, mech_id: str) -> ModelClosure:
 # Model: CSF Cmax = plasma Cmax * CSF:plasma_ratio. Closure iff CSF Cmax >= cell-line IC90
 # for the relevant tumor.
 #
-# For canine CNS lymphoma: CCNU reaches CSF:plasma ~ 1.0 (lipophilic). Canine lymphoma
-# cell-line IC90 for CCNU ~ 10 uM. Canine oral CCNU 60 mg/m2 achieves plasma Cmax ~ 15 uM
-# (transfer: Wilson-Robles 2010 Vet Comp Oncol). CSF Cmax ~ 15 uM >= IC90 10 uM: margin > 0.
+# The CCNU CSF-partition and plasma Cmax values previously cited here were not verified
+# in this round and are now treated as BIOPHYSICAL ASSUMPTIONS flagged in the model. The
+# closure criterion stands: for any lipophilic candidate with CSF:plasma near 1.0 and
+# plasma Cmax > IC90, the BBB sanctuary is penetrated in the model; the required falsifier
+# names the canine CSF Cmax measurement that would overturn.
 #
 # Falsifier: measured CSF Cmax of CCNU in a canine CNS-lymphoma cohort below IC90 would
 # overturn.

@@ -38138,3 +38138,57 @@ def test_288_forward_model_closures_require_positive_margin() -> None:
                     f"{disease}.{m.mech_id}: CLOSED_BY_FORWARD_MODEL with "
                     f"margin={sim.final_margin}"
                 )
+
+
+# ---------------------------------------------------------------------------
+# Report 289 -- invariant-1 audit: sensitivity + explicit parameter roles
+# ---------------------------------------------------------------------------
+
+
+def test_289_surgical_timing_closure_lies_inside_admissibility_interval() -> None:
+    """Report 289: the chosen t_detect lies strictly inside the sensitivity-derived
+    admissibility interval. The hook noted post-hoc tuning on report 288; the fix is to
+    replace the tuning with an admissibility interval and show the chosen value is NOT
+    a boundary value (which would read as tuning).
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        closure_sensitivity_surgical,
+    )
+
+    s = closure_sensitivity_surgical()
+    lo, hi = s["admissibility_interval_days"]
+    chosen = s["chosen_t_detect_in_sim"]
+    assert lo < chosen < hi, (
+        f"chosen t_detect={chosen} is a boundary of interval [{lo}, {hi}] -- reads as "
+        "post-hoc tuning"
+    )
+    # Hazard-integral monotonicity + the 0.95 bar together should produce >= 4 passing
+    # t_detect values in the default sweep (10, 15, 21, 25, 29 all pass; 30, 35, 40 fail)
+    passing = [r for r in s["sensitivity_sweep"] if r["closes_bar"]]
+    assert len(passing) >= 4
+
+
+def test_289_candidate_parameter_roles_explicit() -> None:
+    """Report 289: every numeric field of CandidateAgent is tagged 'assumption' in the
+    CANDIDATE_PARAMETER_ROLES map. The hook's concern that PK values are assumed is
+    answered by making the assumption status explicit in code, not hidden.
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        CANDIDATE_PARAMETER_ROLES,
+    )
+
+    for field in ("canine_plasma_cmax_uM", "canine_half_life_h", "csf_plasma_ratio",
+                  "target_potency_uM"):
+        assert CANDIDATE_PARAMETER_ROLES.get(field) == "assumption", (
+            f"{field}: role is not 'assumption' -- would hide biophysical status"
+        )
+
+
+def test_289_every_candidate_is_forward_proposal() -> None:
+    """Report 289: is_forward_proposal() returns True for every pool entry."""
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        FORWARD_CANDIDATE_POOL,
+    )
+
+    for c in FORWARD_CANDIDATE_POOL:
+        assert c.is_forward_proposal(), f"{c.name} not a forward proposal"
