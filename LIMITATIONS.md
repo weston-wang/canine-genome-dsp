@@ -7610,3 +7610,14 @@ Module `the_thyroid_sanctuary_axis_hits_a_subset_ceiling`.
 - **A subtype-agnostic delivery** giving durable population metastatic control would close L6 and
   falsify report 261.
 - **Sets no clearance value, moves no route.** Reads the thyroid ledger live.
+
+## Report 264 — Two-axis blockade stratification (capstone, closes nothing)
+
+Module `the_distance_to_durable_is_the_two_axis_blockade`.
+
+- **No disease is durable or close.** "Begun on both" (CTVT) still means PARTIAL on both (report 260).
+- **One axis begun** leaves the other fully OPEN plus every other open route; it marks the frontier, not
+  proximity to a cure.
+- **"Begun" is a status, not a magnitude** — it orders the atlas, not within a stratum.
+- **Strata are read live**; a new obtainable agent or a taxonomy change could reclassify a disease.
+- **Sets no clearance value, moves no route.**

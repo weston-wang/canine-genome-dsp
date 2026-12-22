@@ -36691,3 +36691,56 @@ def test_263_is_an_honest_attempt_returning_partial_and_moving_no_route() -> Non
     assert what_this_sanctuary_attempt_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_264_atlas_stratifies_one_five_sixteen_on_the_two_universal_axes() -> None:
+    """Report 264: diseases split 1/5/16 by how many universal axes (immune, sanctuary) are begun."""
+    from canine_onc.escape.the_distance_to_durable_is_the_two_axis_blockade import (
+        decide_the_two_axis_blockade,
+        the_atlas_stratifies_by_universal_axis_progress,
+    )
+
+    s = the_atlas_stratifies_by_universal_axis_progress()
+    assert s["n_diseases"] == 22
+    assert s["counts"] == {"both": 1, "one": 5, "neither": 16}
+    assert s["both_begun"] == ("ctvt",)
+    assert set(s["one_begun"]) == {
+        "osteosarcoma", "hepatocellular_carcinoma", "insulinoma", "mammary", "thyroid_carcinoma",
+    }
+    d = decide_the_two_axis_blockade()
+    assert d["ctvt_is_the_only_both_begun"] is True
+    assert d["no_disease_is_durable"] is True
+    assert d["route_moved"] is False
+
+
+def test_264_ctvt_is_the_unique_both_begun_disease() -> None:
+    """CTVT alone has begun on both universal axes — the mechanism of its positive-control status."""
+    from canine_onc.escape.the_distance_to_durable_is_the_two_axis_blockade import (
+        ctvt_is_the_only_both_begun_disease,
+        the_two_axis_blockade_by_disease,
+    )
+
+    u = ctvt_is_the_only_both_begun_disease()
+    assert u["ctvt_is_unique_on_both"] is True
+    blockade = the_two_axis_blockade_by_disease()
+    assert blockade["ctvt"]["n_universal_axes_begun"] == 2
+    assert blockade["ctvt"]["immune"] == "PARTIAL"
+    assert blockade["ctvt"]["sanctuary"] == "PARTIAL"
+    # osteosarcoma is begun on immune only; thyroid on sanctuary only
+    assert blockade["osteosarcoma"]["axes_begun"] == ("immune",)
+    assert blockade["thyroid_carcinoma"]["axes_begun"] == ("sanctuary",)
+
+
+def test_264_is_a_capstone_meta_analysis_that_moves_no_route() -> None:
+    """Report 264 reads the live atlas, grades DERIVED, and sets no clearance value."""
+    from canine_onc.escape.the_distance_to_durable_is_the_two_axis_blockade import (
+        the_distance_claim,
+        what_this_stratification_does_not_establish,
+    )
+
+    claim = the_distance_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_stratification_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

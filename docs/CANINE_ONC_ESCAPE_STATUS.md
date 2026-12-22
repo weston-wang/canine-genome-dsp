@@ -9421,3 +9421,25 @@ biology already admits the answer.
 
 Reads the thyroid ledger live; prices nothing, moves no route. Census 301/318, rate 1, dup 15, prose 11,
 bounds 25/25/0, citation fixture 398 (PMID 40467525 already present) — all unchanged. CP-238.
+
+---
+
+## Report 264 — Distance to a durable programme is the two-axis blockade (capstone)
+
+Module `the_distance_to_durable_is_the_two_axis_blockade`. Capstone of the universal-axis arc (261-263).
+Reads all 22 ledgers live and counts, per disease, how many of the two universal axes (immune, sanctuary)
+are PARTIAL ("begun") rather than fully OPEN.
+
+**The atlas stratifies 1/5/16.** Both begun: CTVT alone — the mechanism of its positive-control status
+(vincristine near-solves immune; rare metastasis near-solves sanctuary → 7/10 routes closed; yet report
+260 shows it stays PARTIAL on both). One begun: osteosarcoma (immune); hepatocellular, insulinoma,
+mammary, thyroid (sanctuary) — the single-universal-axis frontier. Neither begun: the remaining 16 — both
+universal axes fully OPEN.
+
+**Organizing principle.** Distance to durable is set not by the potency-answerable axes but by the two
+host-state / compartment-access axes; a disease's atlas position is how many of those two it has begun.
+Durability requires closing both for the population, and no disease does — the honest atlas-wide answer to
+"will any enumerated programme hold": none, because of the two-axis blockade.
+
+DERIVED capstone meta-analysis; prices nothing, moves no route. Census 301/318, rate 1, dup 15, prose 11,
+bounds 25/25/0, citation 398/398 (no new PMIDs) — all unchanged. CP-239.

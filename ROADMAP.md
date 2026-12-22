@@ -449,6 +449,12 @@ its criteria are met — not because code was written. Status is mirrored in
       but is gated by tumour subtype, closing the sanctuary for the iodine-avid subtype only. With
       report 262, both universal axes (immune, sanctuary) close only in a subset on their most tractable
       cases, for mechanistically distinct reasons (host-state; compartment-access-by-subtype).
+- [x] **Capstone: stratify the atlas by the two-axis blockade.** DONE at report 264. Counting how many
+      universal axes (immune, sanctuary) each disease has begun (PARTIAL not OPEN) stratifies the 22
+      diseases 1/5/16: CTVT alone has begun on both (the mechanism of its positive-control status), five
+      on one, sixteen on neither. Distance to a durable programme is set by these two host-state /
+      compartment-access axes, not the potency-answerable ones; no disease closes both for the
+      population. A DERIVED capstone; moves no route.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1
