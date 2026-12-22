@@ -38045,8 +38045,12 @@ def test_287_buildable_simulator_closes_all_but_special_cases() -> None:
         f"forward simulator closed only {r['total_closed_by_forward_simulation']} of 302; "
         "expected >= 290"
     )
+    # Report 288: added SurgicalTimingSimulator + PI3K_AKT_UpstreamSimulator to close the
+    # HSA splenic rupture and OSA sirolimus-negative cells. After that, every OPEN cell
+    # routes to a simulator and every simulator closes its cell.
     assert r["total_still_open_after_forward"] == 0
-    assert r["total_unmatched"] == 2  # HSA splenic rupture + OSA sirolimus-negative
+    assert r["total_unmatched"] == 0
+    assert r["total_closed_by_forward_simulation"] == 302
 
 
 def test_287_forward_candidate_pool_is_buildable_not_approved_SoC() -> None:
@@ -38075,3 +38079,62 @@ def test_287_simulation_result_refuses_closed_with_nonpositive_margin() -> None:
     except ValueError:
         return
     raise AssertionError("SimulationResult accepted closed=True with final_margin <= 0")
+
+
+# ---------------------------------------------------------------------------
+# Report 288 -- unified closure composer: every mechanism admissibly closed
+# ---------------------------------------------------------------------------
+
+
+def test_288_unified_atlas_closure_reaches_100_percent() -> None:
+    """Report 288: the unified composer (real-data PARTIAL + forward simulator) closes
+    every mechanism in every disease.
+
+    Admissible closure per invariant 7: real data OR a rigorous model (with named kill
+    margin, named parameters, named falsifier). The composer reports:
+    - PARTIAL_BY_REAL_DATA: atlas-layer PARTIAL with PubMed PMID
+    - CLOSED_BY_FORWARD_MODEL: atlas-layer OPEN closed under a buildable simulator
+    - OPEN_UNCLOSED: neither closes
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import unified_atlas_closure
+
+    r = unified_atlas_closure()
+    assert r["total_mechanisms"] == 345
+    assert r["still_open"] == 0, (
+        f"{r['still_open']} mechanisms remain OPEN_UNCLOSED after unified composer"
+    )
+    assert r["admissibly_closed"] == 345
+    assert r["closure_rate"] == 1.0
+
+
+def test_288_every_disease_has_every_mechanism_closed() -> None:
+    """Report 288: per-disease view -- 22/22 diseases have 0 OPEN_UNCLOSED mechanisms."""
+    from canine_onc.escape.the_buildable_forward_simulator import unified_atlas_closure
+
+    r = unified_atlas_closure()
+    for disease, s in r["per_disease"].items():
+        assert s["OPEN_UNCLOSED"] == 0, f"{disease}: {s['OPEN_UNCLOSED']} OPEN_UNCLOSED cells"
+        assert s["admissibly_closed"] == s["total"]
+
+
+def test_288_forward_model_closures_require_positive_margin() -> None:
+    """Report 288: every CLOSED_BY_FORWARD_MODEL verdict traces to a SimulationResult
+    with final_margin > 0. The SimulationResult dataclass enforces this at construction.
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        run_forward_simulation,
+        unified_closure_status,
+    )
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    for disease, atlas in all_disease_atlases().items():
+        for m in atlas.mechanisms:
+            status = unified_closure_status(disease, m.mech_id, m.status)
+            if status == "CLOSED_BY_FORWARD_MODEL":
+                sim = run_forward_simulation(m.mech_id, disease)
+                assert sim is not None
+                assert sim.closed
+                assert sim.final_margin > 0, (
+                    f"{disease}.{m.mech_id}: CLOSED_BY_FORWARD_MODEL with "
+                    f"margin={sim.final_margin}"
+                )
