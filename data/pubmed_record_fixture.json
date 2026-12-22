@@ -131,6 +131,12 @@
     "title": "Evaluation of porfimer sodium in dogs and cats with spontaneous tumors",
     "year": 2004
   },
+  "15327516": {
+    "first_author": "Ferreri",
+    "journal": "Br J Haematol",
+    "title": "Aberrant methylation in the promoter region of the reduced folate carrier gene is a potential mechanism of resistance to methotrexate in primary central nervous system lymphomas.",
+    "year": 2004
+  },
   "15359572": {
     "first_author": "Cisternino",
     "journal": "Pharm Res",
@@ -365,6 +371,12 @@
     "title": "Adjuvant carboplatin and gemcitabine combination chemotherapy postamputation in canine appendicular osteosarcoma",
     "year": 2011
   },
+  "21777289": {
+    "first_author": "Ito",
+    "journal": "J Vet Intern Med",
+    "title": "A tumor-related lymphoid progenitor population supports hierarchical tumor organization in canine B-cell lymphoma.",
+    "year": 2011
+  },
   "21900543": {
     "first_author": "Schaffer",
     "journal": "Vet Pathol",
@@ -545,6 +557,12 @@
     "title": "Rose Bengal acetate photodynamic therapy (RBAc-PDT) induces exposure and release of Damage-Associated Molecular Patterns (DAMPs) in human HeLa cells",
     "year": 2014
   },
+  "25475167": {
+    "first_author": "Zandvliet",
+    "journal": "Vet J",
+    "title": "A longitudinal study of ABC transporter expression in canine multicentric lymphoma.",
+    "year": 2015
+  },
   "25504752": {
     "first_author": "Peng",
     "journal": "Mol Cancer Ther",
@@ -683,6 +701,12 @@
     "title": "Canine Nervous System Lymphoma Subtypes Display Characteristic Neuroanatomical Patterns",
     "year": 2017
   },
+  "27634897": {
+    "first_author": "Neggers",
+    "journal": "Oncotarget",
+    "title": "Heterozygous mutation of cysteine528 in XPO1 is sufficient for resistance to selective inhibitors of nuclear export.",
+    "year": 2016
+  },
   "27743643": {
     "first_author": "Gross",
     "journal": "Neuromuscul Disord",
@@ -711,6 +735,12 @@
     "first_author": "Askew",
     "journal": "Cell Rep",
     "title": "Coupled Proliferation and Apoptosis Maintain the Rapid Turnover of Microglia in the Adult Brain",
+    "year": 2017
+  },
+  "28109246": {
+    "first_author": "Murahari",
+    "journal": "BMC Cancer",
+    "title": "Sensitivity of osteosarcoma cells to HDAC inhibitor AR-42 mediated apoptosis.",
     "year": 2017
   },
   "28193671": {
@@ -911,6 +941,12 @@
     "title": "Microglia are effector cells of CD47-SIRP\u03b1 antiphagocytic axis disruption against glioblastoma",
     "year": 2019
   },
+  "30670791": {
+    "first_author": "Konduri",
+    "journal": "Vaccine",
+    "title": "Genetic adjuvantation of a cell-based therapeutic vaccine for amelioration of osteosarcoma.",
+    "year": 2019
+  },
   "30741017": {
     "first_author": "Sato",
     "journal": "Br J Neurosurg",
@@ -994,6 +1030,12 @@
     "journal": "J Neuroinflammation",
     "title": "Deletion of SIRP\u03b1 (signal regulatory protein-\u03b1) promotes phagocytic clearance of myelin debris in Wallerian degeneration, axon regeneration, and recovery from nerve injury",
     "year": 2019
+  },
+  "31943234": {
+    "first_author": "Hanot",
+    "journal": "J Vet Pharmacol Ther",
+    "title": "Development of prednisone resistance in naive canine lymphoma: Longitudinal evaluation of NR3C1alpha, ABCB1, and 11beta-HSD mRNA expression.",
+    "year": 2020
   },
   "31995754": {
     "first_author": "Wu",
@@ -1133,6 +1175,12 @@
     "title": "Predicting likelihood of in vivo chemotherapy response in canine lymphoma using ex vivo drug sensitivity and immunophenotyping data in a machine learning model",
     "year": 2021
   },
+  "33110170": {
+    "first_author": "Igase",
+    "journal": "Sci Rep",
+    "title": "A pilot clinical study of the therapeutic antibody against canine PD-1 for advanced spontaneous cancers in dogs.",
+    "year": 2020
+  },
   "3343186": {
     "first_author": "Glaze",
     "journal": "J Am Vet Med Assoc",
@@ -1203,6 +1251,12 @@
     "first_author": "Rassnick",
     "journal": "J Am Vet Med Assoc",
     "title": "Survival time for dogs with previously untreated, peripheral nodal, intermediate- or large-cell lymphoma treated with prednisone alone: the Canine Lymphoma Steroid Only trial",
+    "year": 2021
+  },
+  "34164452": {
+    "first_author": "Kisseberth",
+    "journal": "Front Vet Sci",
+    "title": "Adoptive Natural Killer Cell Immunotherapy for Canine Osteosarcoma.",
     "year": 2021
   },
   "34235081": {
@@ -1281,6 +1335,12 @@
     "first_author": "Li",
     "journal": "Hematol Oncol",
     "title": "Anti-CD47 immunotherapy in combination with BCL-2 inhibitor to enhance anti-tumor activity in B-cell lymphoma",
+    "year": 2022
+  },
+  "35580930": {
+    "first_author": "Riccardo",
+    "journal": "J Immunother Cancer",
+    "title": "Antigen mimicry as an effective strategy to induce CSPG4-targeted immunity in dogs with oral melanoma: a veterinary trial.",
     "year": 2022
   },
   "35687697": {
@@ -1575,6 +1635,12 @@
     "first_author": "McLinden",
     "journal": "J Vet Intern Med",
     "title": "Safety and biologic activity of a canine anti-CD20 monoclonal antibody in dogs with diffuse large B-cell lymphoma",
+    "year": 2024
+  },
+  "38746359": {
+    "first_author": "Chatterji",
+    "journal": "bioRxiv",
+    "title": "Validation of ferroptosis in canine cancer cells.",
     "year": 2024
   },
   "38840628": {
