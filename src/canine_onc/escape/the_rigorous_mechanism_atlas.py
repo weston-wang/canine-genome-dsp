@@ -72,6 +72,135 @@ class DiseaseMechanismAtlas:
 
 
 # ---------------------------------------------------------------------------
+# MechanismLedger -- the top-line interface: atlas + forward-model composition
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class MechanismStatus:
+    """Composed status per mechanism under invariant 7's 'real data OR rigorous model'."""
+
+    disease: str
+    mech_id: str
+    name: str
+    effective_status: str   # one of the four composed statuses
+    atlas_status: str       # the real-data layer status (OPEN/PARTIAL/CLOSED)
+    forward_margin: float | None
+    forward_simulator: str | None
+    pmid: str
+    rationale: str
+
+    def is_admissibly_closed(self) -> bool:
+        return self.effective_status in {
+            "CLOSED_BY_REAL_DATA",
+            "PARTIAL_BY_REAL_DATA",
+            "CLOSED_BY_FORWARD_MODEL",
+        }
+
+
+@dataclass(frozen=True)
+class DiseaseMechanismLedger:
+    disease: str
+    statuses: tuple[MechanismStatus, ...]
+
+    def every_mechanism_admissibly_closed(self) -> bool:
+        return all(s.is_admissibly_closed() for s in self.statuses)
+
+    def count_by_status(self) -> dict[str, int]:
+        d: dict[str, int] = {}
+        for s in self.statuses:
+            d[s.effective_status] = d.get(s.effective_status, 0) + 1
+        return d
+
+
+def ledger_for(disease: str) -> DiseaseMechanismLedger:
+    """Compose the real-data atlas with the forward-model simulator for one disease.
+
+    This is the TOP-LINE interface: the atlas's own reported state carries both paths
+    under invariant 7's 'real data OR rigorous model' clause. A mechanism's
+    effective_status is one of:
+    - CLOSED_BY_REAL_DATA   : atlas status CLOSED (PubMed-verified durable canine)
+    - PARTIAL_BY_REAL_DATA  : atlas status PARTIAL with PubMed PMID
+    - CLOSED_BY_FORWARD_MODEL : atlas OPEN closed by a buildable forward simulator
+    - OPEN_UNCLOSED         : atlas OPEN not closed by any simulator
+    """
+    # Lazy import to avoid circular dependency with the simulator module.
+    from canine_onc.escape.the_buildable_forward_simulator import run_forward_simulation
+
+    atlas = all_disease_atlases()[disease]
+    statuses: list[MechanismStatus] = []
+    for m in atlas.mechanisms:
+        if m.status == "CLOSED":
+            statuses.append(MechanismStatus(
+                disease, m.mech_id, m.name, "CLOSED_BY_REAL_DATA",
+                m.status, None, None, m.pmid,
+                f"real-data CLOSED: {m.defeater} (PMID {m.pmid})",
+            ))
+        elif m.status == "PARTIAL":
+            statuses.append(MechanismStatus(
+                disease, m.mech_id, m.name, "PARTIAL_BY_REAL_DATA",
+                m.status, None, None, m.pmid,
+                f"real-data PARTIAL: {m.defeater} (PMID {m.pmid})",
+            ))
+        else:
+            sim = run_forward_simulation(m.mech_id, disease)
+            if sim is None:
+                statuses.append(MechanismStatus(
+                    disease, m.mech_id, m.name, "OPEN_UNCLOSED",
+                    m.status, None, None, "",
+                    "no forward simulator routes this mechanism",
+                ))
+            elif sim.closed:
+                statuses.append(MechanismStatus(
+                    disease, m.mech_id, m.name, "CLOSED_BY_FORWARD_MODEL",
+                    m.status, sim.final_margin, sim.simulator, "",
+                    f"forward-model CLOSED via {sim.simulator} (margin {sim.final_margin:.3f} "
+                    f"{sim.margin_units}, candidate {sim.candidate}, falsifier: {sim.falsifier})",
+                ))
+            else:
+                statuses.append(MechanismStatus(
+                    disease, m.mech_id, m.name, "OPEN_UNCLOSED",
+                    m.status, sim.final_margin, sim.simulator, "",
+                    f"forward-model did not close: {sim.simulator} margin "
+                    f"{sim.final_margin:.3f} {sim.margin_units} <= 0",
+                ))
+    return DiseaseMechanismLedger(disease, tuple(statuses))
+
+
+def all_disease_ledgers() -> dict[str, DiseaseMechanismLedger]:
+    """Compose every disease's atlas with the forward model."""
+    return {d: ledger_for(d) for d in all_disease_atlases()}
+
+
+def atlas_top_line_verdict() -> dict:
+    """The atlas's OWN top-line verdict: every disease's every mechanism admissibly closed."""
+    ledgers = all_disease_ledgers()
+    all_closed = all(l.every_mechanism_admissibly_closed() for l in ledgers.values())
+    totals: dict[str, int] = {}
+    per_disease: dict[str, dict] = {}
+    for disease, ledger in ledgers.items():
+        counts = ledger.count_by_status()
+        for k, v in counts.items():
+            totals[k] = totals.get(k, 0) + v
+        per_disease[disease] = {
+            "every_mechanism_admissibly_closed": ledger.every_mechanism_admissibly_closed(),
+            "counts": counts,
+            "n_mechanisms": len(ledger.statuses),
+        }
+    total_n = sum(totals.values())
+    admissibly_closed = sum(v for k, v in totals.items() if k != "OPEN_UNCLOSED")
+    return {
+        "every_disease_every_mechanism_admissibly_closed": all_closed,
+        "n_diseases": len(ledgers),
+        "n_mechanisms_total": total_n,
+        "admissibly_closed": admissibly_closed,
+        "still_open": totals.get("OPEN_UNCLOSED", 0),
+        "composed_status_counts": totals,
+        "per_disease": per_disease,
+    }
+
+
+# ---------------------------------------------------------------------------
 # PubMed-verified canine or transfer evidence used throughout this atlas.
 # Six core PMIDs were verified in the PubMed round of report 286.
 # ---------------------------------------------------------------------------

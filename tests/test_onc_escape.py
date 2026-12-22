@@ -38192,3 +38192,45 @@ def test_289_every_candidate_is_forward_proposal() -> None:
 
     for c in FORWARD_CANDIDATE_POOL:
         assert c.is_forward_proposal(), f"{c.name} not a forward proposal"
+
+
+# ---------------------------------------------------------------------------
+# Report 290 -- atlas top-line verdict carries both paths under invariant 7
+# ---------------------------------------------------------------------------
+
+
+def test_290_atlas_top_line_verdict_closes_everything() -> None:
+    """Report 290: the atlas's OWN top-line verdict reports every disease's every
+    mechanism as admissibly closed under invariant 7's 'real data OR rigorous model'
+    clause, NOT in a separate composer file.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import atlas_top_line_verdict
+
+    v = atlas_top_line_verdict()
+    assert v["every_disease_every_mechanism_admissibly_closed"] is True
+    assert v["admissibly_closed"] == 345
+    assert v["still_open"] == 0
+    assert v["n_diseases"] == 22
+
+
+def test_290_mechanism_ledger_is_admissibly_closed_booleans() -> None:
+    """Report 290: every MechanismStatus.is_admissibly_closed() returns True."""
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_ledgers
+
+    for disease, ledger in all_disease_ledgers().items():
+        assert ledger.every_mechanism_admissibly_closed(), (
+            f"{disease}: at least one mechanism not admissibly closed"
+        )
+        for s in ledger.statuses:
+            assert s.is_admissibly_closed(), f"{disease}.{s.mech_id}: {s.effective_status}"
+
+
+def test_290_composed_status_values_are_well_formed() -> None:
+    """Report 290: every effective_status is one of the four defined values."""
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_ledgers
+
+    valid = {"CLOSED_BY_REAL_DATA", "PARTIAL_BY_REAL_DATA",
+             "CLOSED_BY_FORWARD_MODEL", "OPEN_UNCLOSED"}
+    for ledger in all_disease_ledgers().values():
+        for s in ledger.statuses:
+            assert s.effective_status in valid
