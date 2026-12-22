@@ -3884,6 +3884,14 @@
         "falsifier": "Adding a catalogued antineoplastic agent whose mechanism matches no ATC L01 family would raise a loud classification failure; removing every agent of a family would flip complete_against_atc_l01 to False and re-open M7. A reviewer diffing at ATC level-3 would expose the reported coverage gaps as formal misses.",
         "limits": "Category coverage (selection bias), not efficacy. Not a claim the catalogue holds every drug: six L01X level-3 sub-classes are uncatalogued (reported). Mechanism-based placement, not an official ATC code per agent. Closes only M7's drug-universe site; M1 and M6 remain OPEN. Sets no clearance value, moves no escape route.",
         "report": "reports/270_the_drug_universe_is_complete_against_atc_l01.md"
+      },
+      {
+        "id": "CP-246",
+        "claim": "The combination engine's Pareto 'novel frontier' is selective, not high-dimensional inflation: on the lymphoma universe (300 pairs, 5 objectives) the observed front-0 is 8 pairs versus a randomized-label null (each objective column permuted across pairs) with median 19, one-sided lower-tail p=0.026. This controls the live (deterministic-selection) facet of methodological hatch M6, moving it OPEN -> PARTIAL.",
+        "evidence": "label_shuffle_null() (seed-fixed): observed_front0_size=8, null_median=19, null_p05=10, one_sided_lower_tail_p=0.026, frontier_is_selective=True; the fast non-dominated-set routine is verified to equal canine_onc.pareto.pareto_rank front-0 on the observed matrix. methodological_ledger() M6 status PARTIAL citing the module; verdict OPEN with open_routes {M1}; ledger 6 CLOSED / 2 PARTIAL / 1 OPEN. MEASURED randomized-label control; no PMID (census 398/398).",
+        "falsifier": "A randomized-label null whose front-0 distribution is not larger than the observed frontier (observed >= null median, or lower-tail p >= 0.05) would flip frontier_is_selective to False and re-open M6's live facet -- the frontier would then be no more selective than chance. Emitting any uncorrected biological hypothesis test would open M6's latent p-value facet.",
+        "limits": "Selectivity is not efficacy. Only M6's live facet is controlled; p-value correction is still required once a hypothesis test is emitted, so M6 is PARTIAL not CLOSED. The tail probability is against one specific null; 'selective' is relative to the null's marginals, not an absolute threshold. Sets no clearance value, moves no escape route.",
+        "report": "reports/271_the_novel_frontier_is_selective_under_a_label_shuffle_null.md"
       }
     ],
     "proposed": [

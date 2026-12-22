@@ -4426,6 +4426,13 @@ from canine_onc.escape.the_drug_universe_is_complete_against_atc_l01 import (
     the_drug_universe_audit_claim,
     what_the_drug_universe_audit_does_not_establish,
 )
+from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null import (
+    build_lymphoma_combination_engine,
+    label_shuffle_null,
+    observed_frontier,
+    the_selection_inflation_claim,
+    what_this_null_does_not_establish,
+)
 from canine_onc.escape.the_immune_axis_is_the_more_resistant_universal_axis import (
     IMMUNE_IS_THE_MORE_RESISTANT_UNIVERSAL_AXIS,
     decide_the_immune_axis_resistance,
@@ -6392,6 +6399,7 @@ __all__ = [
     "brake_relief_monte_carlo",
     "breakeven_distribution_volume_ml_per_kg",
     "build_flux_generator",
+    "build_lymphoma_combination_engine",
     "burden_required_for_target",
     "burden_scales",
     "burden_threshold_for_completeness",
@@ -7038,6 +7046,7 @@ __all__ = [
     "l10_closes_at_plasticity",
     "l10_compensatory_requirement",
     "l10_orthogonality",
+    "label_shuffle_null",
     "labelling_index_floor",
     "largest_interstitial_circle_um",
     "largest_interval_that_shrinks",
@@ -7240,6 +7249,7 @@ __all__ = [
     "numeric_bounds",
     "numeric_operand_findings",
     "observation_audit",
+    "observed_frontier",
     "obtainable_after_measured_ceiling",
     "obtainable_antigen_independent_stack",
     "obtainable_momp_independent_kill",
@@ -8225,6 +8235,7 @@ __all__ = [
     "the_seed_enters_logarithmically",
     "the_seeding_decades",
     "the_seeding_rate_barely_matters",
+    "the_selection_inflation_claim",
     "the_separation_claim",
     "the_sequential_reading_belongs_to_the_triple",
     "the_series_improves_efficacy_not_exposure",
@@ -8559,6 +8570,7 @@ __all__ = [
     "what_this_leaves_for_report_146",
     "what_this_model_does_not_establish",
     "what_this_modelling_does_not_establish",
+    "what_this_null_does_not_establish",
     "what_this_pricing_does_not_establish",
     "what_this_ranking_does_not_establish",
     "what_this_reconciliation_does_not_establish",

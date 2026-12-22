@@ -9556,3 +9556,26 @@ Effect: M7 PARTIAL -> CLOSED (control cited: this module). The methodological ve
 (M1 leakage and M6 multiplicity remain open); ledger now 6 CLOSED / 1 PARTIAL / 2 OPEN. MEASURED control;
 no PMID cited (ATC is a classification), census unchanged 398/398. Detector pins unchanged (301/318, rate
 1, dup 15, prose 11, collide 19, bounds 25/0, saturation equal). CP-245.
+
+---
+
+## Report 271 — The novel frontier is selective under a randomized-label null (hatch M6)
+
+Module `the_frontier_is_selective_under_a_label_shuffle_null`. The methodological self-audit's route M6
+(multiple-hypothesis inflation) was OPEN with no control, on the reasoning that the ranking emits no
+p-values. But the engine DOES select -- it calls the Pareto front-0 set the "novel frontier" -- and
+selecting the non-dominated set over 300 pairs on 5 objectives is a multiplicity problem (high-dim Pareto
+fronts inflate). This report builds the mission-mandated randomized-label control: it permutes each
+objective column across pairs (preserving marginals, destroying concordance) and compares the observed
+front-0 size to the null.
+
+Result (seed-fixed): observed front-0 = 8 pairs vs null median 19 (p05-p95 = 10-27), one-sided lower-tail
+p = 0.026. The frontier is SELECTIVE, below the null's 5th percentile -- not mere high-dimensional
+inflation. Fast non-dominated-set routine verified to match canine_onc.pareto on the observed matrix.
+
+Effect: M6 OPEN -> PARTIAL (control cited: this module). Live facet (selection inflation) controlled;
+latent facet (p-value correction once any hypothesis test is emitted) stays open. Methodological verdict
+stays OPEN with M1 the one fully-open hatch; ledger now 6 CLOSED / 2 PARTIAL (M3, M6) / 1 OPEN (M1).
+MEASURED control; permutation is a randomized-label null, not fabricated biology; no PMID (census
+398/398). Detector pins unchanged (301/318, rate 1, dup 15, prose 11, collide 19, bounds 25/0, saturation
+equal). CP-246.

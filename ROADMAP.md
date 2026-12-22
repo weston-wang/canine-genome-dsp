@@ -494,6 +494,13 @@ its criteria are met — not because code was written. Status is mirrored in
       WHO ATC L01 antineoplastic taxonomy: all seven level-2 families are populated, so the drug
       categories are externally anchored. M7 PARTIAL -> CLOSED; verdict stays honestly OPEN (M1 leakage,
       M6 multiplicity). A MEASURED control; moves no escape route.
+- [x] **Harden the platform's own self-audit: control selection inflation (hatch M6).** DONE at report
+      271. The methodological self-audit's route M6 (multiple-hypothesis inflation) was OPEN with no
+      control. Report 271 builds the mission-mandated randomized-label null: it permutes each objective
+      column across pairs and shows the observed Pareto frontier (8 pairs) is smaller than the null
+      (median 19, one-sided p=0.026) -- selective, not high-dimensional inflation. M6 OPEN -> PARTIAL
+      (live facet controlled; p-value correction open). Verdict stays OPEN with M1 the lone open hatch;
+      ledger 6 CLOSED / 2 PARTIAL / 1 OPEN. A MEASURED control; moves no escape route.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

@@ -114,9 +114,17 @@ def methodological_ledger() -> ClosureLedger:
         # is no leakage control to exercise; the requirement is named, not met.
         RouteClosure(by_tag["M1"], ClosureStatus.OPEN,
                      "none (patient/study-level holdouts required when Phase-5 ML lands)", None),
-        # M6: OPEN -- the ranking is deterministic (no p-values), but once any
-        # hypothesis test is emitted, multiple-testing correction is required.
-        RouteClosure(by_tag["M6"], ClosureStatus.OPEN,
-                     "none (multiple-hypothesis correction required once tests are emitted)", None),
+        # M6: PARTIAL -- the LIVE facet (selection inflation in the deterministic Pareto ranking) is
+        # now controlled by a randomized-label null (report 271): the "novel frontier" is selective,
+        # smaller than a column-permutation null of the same marginals at a small one-sided tail
+        # probability, so "on the frontier" is not mere high-dimensional inflation. The LATENT facet --
+        # p-value multiple-testing correction -- stays open until the platform emits a hypothesis test.
+        RouteClosure(by_tag["M6"], ClosureStatus.PARTIAL,
+                     "randomized-label null shows the Pareto frontier is selective; p-value correction "
+                     "still required once any hypothesis test is emitted",
+                     _control("multiplicity-partial",
+                              "selection-inflation control passes; p-value correction pending",
+                              "canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null"),
+                     sites_open=("p-value-correction-when-tests-are-emitted",)),
     ]
     return ClosureLedger("platform", "canine_onc methodological self-audit", tuple(closures))

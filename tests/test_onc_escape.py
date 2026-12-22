@@ -195,8 +195,9 @@ def test_methodological_ledger_is_honestly_open():
     conj = led.conjunction()
     # the platform must not claim it is methodologically clean
     assert conj["verdict"] == "OPEN"
-    # leakage and multiplicity are the named open hatches (no ML / no tests yet)
-    assert set(conj["open_routes"]) == {"M1", "M6"}
+    # leakage is the one fully-open hatch (no ML trained yet); M6's selection-inflation facet is now
+    # controlled (report 271) so M6 is PARTIAL, not OPEN; M6's p-value facet keeps it from CLOSED.
+    assert set(conj["open_routes"]) == {"M1"}
 
 
 def test_methodological_closed_routes_cite_real_controls():
@@ -37017,14 +37018,15 @@ def test_270_drug_universe_is_complete_against_atc_l01() -> None:
 
 
 def test_270_closes_m7_without_disturbing_the_open_hatches() -> None:
-    """Closing M7 leaves the methodological verdict honestly OPEN (M1, M6 still open)."""
+    """Closing M7 leaves the methodological verdict honestly OPEN (M1 fully open)."""
     from canine_onc.escape.methodological import methodological_ledger
     from canine_onc.escape.routes import ClosureStatus
 
     led = methodological_ledger()
     conj = led.conjunction()
     assert conj["verdict"] == "OPEN"
-    assert set(conj["open_routes"]) == {"M1", "M6"}
+    # M1 stays fully open (no ML); report 271 later moved M6 OPEN->PARTIAL, so M1 is the lone open hatch
+    assert set(conj["open_routes"]) == {"M1"}
     m7 = next(rc for rc in led.closures if rc.route.tag == "M7")
     assert m7.status is ClosureStatus.CLOSED
     # the control it cites is the real drug-universe audit module
@@ -37041,5 +37043,58 @@ def test_270_control_is_measured_and_moves_no_escape_route() -> None:
     claim = the_drug_universe_audit_claim()
     assert claim.provenance.grade.name == "MEASURED"
     assert what_the_drug_universe_audit_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+
+
+def test_271_novel_frontier_is_selective_under_label_shuffle_null() -> None:
+    """Report 271: the Pareto frontier is smaller (more selective) than a randomized-label null."""
+    from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null import (
+        label_shuffle_null,
+    )
+
+    r = label_shuffle_null()
+    assert r["observed_front0_size"] < r["null_median"]
+    assert r["one_sided_lower_tail_p"] < 0.05
+    assert r["frontier_is_selective"] is True
+
+
+def test_271_fast_front0_matches_pareto_rank() -> None:
+    """The fast non-dominated-set size equals canine_onc.pareto on the observed matrix."""
+    from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null import (
+        _front0_size,
+        _objective_matrix,
+        build_lymphoma_combination_engine,
+    )
+
+    engine = build_lymphoma_combination_engine()
+    matrix, _ = _objective_matrix(engine)
+    _, result = engine.rank()
+    assert _front0_size(matrix) == len(result.fronts[0])
+
+
+def test_271_moves_m6_to_partial_leaving_only_m1_open() -> None:
+    """Closing M6's live facet leaves M1 as the one fully-open hatch; verdict stays OPEN."""
+    from canine_onc.escape.methodological import methodological_ledger
+    from canine_onc.escape.routes import ClosureStatus
+
+    led = methodological_ledger()
+    conj = led.conjunction()
+    assert conj["verdict"] == "OPEN"
+    assert set(conj["open_routes"]) == {"M1"}
+    m6 = next(rc for rc in led.closures if rc.route.tag == "M6")
+    assert m6.status is ClosureStatus.PARTIAL
+    assert "the_frontier_is_selective_under_a_label_shuffle_null" in m6.evidence.provenance.source
+
+
+def test_271_control_is_measured_and_moves_no_escape_route() -> None:
+    """The M6 control is graded MEASURED and sets no clearance value."""
+    from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null import (
+        the_selection_inflation_claim,
+        what_this_null_does_not_establish,
+    )
+
+    assert the_selection_inflation_claim().provenance.grade.name == "MEASURED"
+    assert what_this_null_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
     )

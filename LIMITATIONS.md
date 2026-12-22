@@ -7691,3 +7691,16 @@ Module `the_drug_universe_is_complete_against_atc_l01`.
 - **Mechanism-based placement** — agents are placed by mechanism text, not an official ATC code per agent.
 - **Closes only M7's drug-universe site** — M1 (leakage) and M6 (multiplicity) remain OPEN; the
   methodological verdict stays OPEN. Sets no clearance value, moves no escape route.
+
+## Report 271 — selection-inflation control for the Pareto frontier (advances hatch M6)
+
+Module `the_frontier_is_selective_under_a_label_shuffle_null`.
+
+- **Selectivity is not efficacy** — the null tests whether the ranking concentrates more than chance, not
+  whether any combination works.
+- **Only M6's live facet is controlled** — p-value multiple-testing correction is still required once the
+  platform emits any hypothesis test, so M6 is PARTIAL, not CLOSED.
+- **One specific null** — the lower-tail probability is against independent column permutation; a
+  different null may give a different number but should agree in sign.
+- **Relative, not absolute** — "selective" means smaller than the null of the same marginals, not below an
+  absolute front-size threshold. Sets no clearance value, moves no escape route.
