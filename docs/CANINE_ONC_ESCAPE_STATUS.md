@@ -9247,3 +9247,36 @@ value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `un
 1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-232.
 Credit: report 255 (thresholds, read live), 252/254 (actin flux response), 169/166 (measured myosin
 channel; PMID 34740960, 18332220).
+
+---
+
+## Report 258 — report 256's arm enumeration, anchored to the named table
+
+Module `l6_the_arm_enumeration_is_anchored_to_the_table`. Invariant 7 requires completeness to be
+claimed against a *named external taxonomy*. Report 256 listed three binding-stratum mechanism-classes
+(small-molecule penetration, antibody delivery, immunophagocytic priming) without anchoring to the
+package's named taxonomy: `program_simulation.ARM_TABLE` (seven arms) × `L6_SUBCOMPARTMENTS` (four
+strata), as `l6_arm_access_resolution` resolves them. This report checks report 256 against it.
+
+**What report 256 left out.** Classified by mechanism, the seven ARM_TABLE arms are five
+small-molecule arms, one antibody arm (caninized anti-CD20 mAb), and one **trafficking effector**
+(tandem CD19/CD20). Report 256 omitted the trafficking effector — the single arm with the highest
+*aggregate* CNS reach (`cns_access = 1.0`, ~47 % of the aggregate delivered rate). The complete named
+enumeration of binding-stratum mechanism-classes is **four**, not three: small-molecule penetration,
+antibody delivery, trafficking effector, immunophagocytic priming. Report 256 named three of four.
+
+**Why report 256's conclusion survives.** Resolved against the stratum table rather than the aggregate
+scalar, the omitted arm adds no binding-stratum headroom: the small-molecule and antibody arms reach
+by partition from blood and the binding stratum carries `reached_systemically = False` (zero delivered
+there); the trafficking effector's reach is **refuted** — `l6_arm_access_resolution` reads the
+literature (PMID 32468322: lymphoma enters the sealed endoneurium by perineural contiguous spread, not
+transbarrier traffic) and its engagement fraction has no canine bracket (report 203). Priming is the
+one class that does not depend on reaching the stratum from outside, and it is sub-bar (reports
+160–257). The correction is to the **enumeration**, now anchored to the named table; the conclusion
+(priming is the headroom arm) holds.
+
+**Verdict.** Route L6 **not moved**: PARTIAL. Programme **NOT DURABLE** (9 / L6 / 0). No clearance
+value set; `binding_subcompartment()` booleans stay `False`. Census 301/318, `unowned_rate_literals`
+1, `prose_only_values` 11, `duplicate_ownership` 15, `enforcement_census` 25/25/0 — unchanged. CP-233.
+Credit: `program_simulation.ARM_TABLE`; `l6_arm_access_resolution` (reports 132, 203, PMID 32468322),
+read live; priming sub-analysis reports 160–257.

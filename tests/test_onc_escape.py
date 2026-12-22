@@ -36271,3 +36271,99 @@ def test_257_sets_no_clearance_value_and_moves_no_route() -> None:
     assert what_this_modelling_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_258_classifies_the_seven_arms_and_finds_the_omission() -> None:
+    """The seven ARM_TABLE arms classify into three mechanism-classes; report 256 missed one."""
+    from canine_onc.escape.l6_the_arm_enumeration_is_anchored_to_the_table import (
+        classify_arm_mechanism,
+        map_report_256_classes_to_the_table,
+        the_complete_named_enumeration,
+    )
+
+    assert classify_arm_mechanism("tandem CD19/CD20 effector") == "trafficking effector"
+    assert classify_arm_mechanism("caninized anti-CD20 mAb") == "antibody delivery"
+    assert classify_arm_mechanism("rabacfosadine") == "small-molecule penetration"
+
+    rows = map_report_256_classes_to_the_table()
+    traffickers = [r for r in rows if r.mechanism_class == "trafficking effector"]
+    assert traffickers and all(not r.named_by_report_256 for r in traffickers)
+
+    e = the_complete_named_enumeration()
+    assert e["n_classes_complete"] == 4
+    assert e["n_classes_report_256_named"] == 3
+    assert e["omitted_classes"] == ["trafficking effector"]
+
+
+def test_258_the_omitted_arm_is_refuted_in_the_binding_stratum() -> None:
+    """The omitted trafficking arm carries the biggest aggregate share but is refuted in-stratum."""
+    from canine_onc.escape.l6_arm_access_resolution import (
+        decide_arm_access_resolution,
+        the_endoneurium_is_not_reached_by_trafficking_evidence,
+    )
+    from canine_onc.escape.l6_the_arm_enumeration_is_anchored_to_the_table import (
+        the_trafficking_arm_is_refuted_in_the_binding_stratum,
+    )
+
+    r = the_trafficking_arm_is_refuted_in_the_binding_stratum()
+    # Read live from the canonical resolution module, not hard-coded.
+    assert r["trafficking_inference_verdict"] == "REFUTED"
+    assert r["trafficking_inference_verdict"] == (
+        the_endoneurium_is_not_reached_by_trafficking_evidence()["verdict"]
+    )
+    assert r["representable_in_the_binding_stratum_per_day"] == 0.0
+    assert r["aggregate_portion_carried_by_the_trafficking_arm"] == (
+        decide_arm_access_resolution()["share_carried_by_an_inexpressible_arm"]
+    )
+    assert r["aggregate_portion_carried_by_the_trafficking_arm"] > 0.4
+
+
+def test_258_report_256_conclusion_survives_the_correction() -> None:
+    """The correction is to the enumeration, not the conclusion: priming is still the headroom arm."""
+    from canine_onc.escape.l6_the_arm_enumeration_is_anchored_to_the_table import (
+        report_256_conclusion_survives,
+    )
+
+    s = report_256_conclusion_survives()
+    assert s["survives"] is True
+    assert s["correction_is_to_the_enumeration_not_the_conclusion"] is True
+
+
+def test_258_arm_mechanism_class_validates() -> None:
+    """ArmMechanismClass rejects empty arm names and classes."""
+    from canine_onc.escape.l6_the_arm_enumeration_is_anchored_to_the_table import ArmMechanismClass
+
+    ok = ArmMechanismClass(
+        arm_name="x", mechanism_class="trafficking effector", named_by_report_256=False
+    )
+    assert ok.named_by_report_256 is False
+    with pytest.raises(ValueError):
+        ArmMechanismClass(arm_name="", mechanism_class="y", named_by_report_256=False)
+    with pytest.raises(ValueError):
+        ArmMechanismClass(arm_name="x", mechanism_class="", named_by_report_256=False)
+
+
+def test_258_sets_no_clearance_value_and_moves_no_route() -> None:
+    """Report 258 moves no route, sets no clearance value, keeps the binding booleans False."""
+    from canine_onc.escape.l6_site_resolution import binding_subcompartment
+    from canine_onc.escape.l6_the_arm_enumeration_is_anchored_to_the_table import (
+        arm_enumeration_claim,
+        decide_the_arm_enumeration,
+        what_this_enumeration_anchoring_does_not_establish,
+    )
+
+    d = decide_the_arm_enumeration()
+    assert d["route_moved"] is False
+    assert d["route_verdict"] == "PARTIAL"
+    assert d["rate_assigned"] is None
+    assert d["n_classes_complete"] == 4
+    binding = binding_subcompartment()
+    assert d["cleared_systemically"] is binding.cleared_systemically is False
+    assert d["is_served_under_the_bar"] is binding.is_served_under_the_bar is False
+
+    claim = arm_enumeration_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_enumeration_anchoring_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

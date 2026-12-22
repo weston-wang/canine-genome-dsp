@@ -7521,3 +7521,19 @@ Module `l6_the_convertibility_is_a_modelling_target`.
   unmeasured.
 - **Naming the modelling target does not schedule a measurement** (computational programme).
 - **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
+
+## Report 258 — arm enumeration anchored to the named table (correction, not reversal)
+
+Module `l6_the_arm_enumeration_is_anchored_to_the_table`.
+
+- **Report 256's conclusion was not wrong; its enumeration was incomplete.** It named three of the
+  four binding-stratum mechanism-classes, omitting the trafficking effector. Anchored to the named
+  ARM_TABLE taxonomy the omitted arm is refuted in the binding stratum, so priming remains the
+  headroom arm.
+- **Completeness is claimed only against the named taxonomy** (ARM_TABLE × the four strata) plus the
+  priming sub-analysis — not against every conceivable mechanism.
+- **The mechanism classifier reflects the table's labelling, not a datum.** `classify_arm_mechanism`
+  assigns arms to classes by name.
+- **The trafficking refutation is transferred human spread-pattern literature** (PMID 32468322), read
+  transfer-in; it refutes a trafficking route, it prices no arm to the bar.
+- **L6 stays PARTIAL; programme NOT DURABLE.** No clearance value set, no route moved.
