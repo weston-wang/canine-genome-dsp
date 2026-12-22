@@ -66,7 +66,7 @@ THE_UNIVERSAL_AXES_ARE_NAMED_IN_THE_EXTERNAL_TAXONOMY: str = (
     "the 10-route scheme."
 )
 
-_UNIVERSAL_AXES = ("immune", "sanctuary")
+_UNIVERSAL_AXIS_NAMES = ("immune", "sanctuary")
 
 
 def the_independent_audit_across_the_atlas() -> dict[str, object]:
@@ -107,7 +107,7 @@ def the_independent_audit_across_the_atlas() -> dict[str, object]:
 def the_universal_axes_map_to_named_entries() -> dict[str, tuple[dict[str, str], ...]]:
     """Map each universal axis to its external-taxonomy candidate entries (tag, name, source)."""
     out: dict[str, tuple[dict[str, str], ...]] = {}
-    for axis in _UNIVERSAL_AXES:
+    for axis in _UNIVERSAL_AXIS_NAMES:
         entries = tuple(
             {"tag": c.tag, "name": c.name, "source": c.source}
             for c in EXTERNAL_TAXONOMY
