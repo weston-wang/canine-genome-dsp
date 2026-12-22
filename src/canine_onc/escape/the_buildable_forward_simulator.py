@@ -509,8 +509,11 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=10.0, canine_half_life_h=6.0,
         csf_plasma_ratio=0.05, target_potency_uM=1.0,
         independence_tag="non_pump_substrate_p53_BCL2_independent",
-        notes="hypothetical canine-dosed GPX4 inhibitor: bypasses TP53 and BCL2 by "
-        "iron-dependent lipid peroxidation; not a P-gp substrate by design.",
+        notes="GPX4 inhibitor class. Agent CLASS anchored by Chatterji 2024 bioRxiv "
+        "PMID 38746359 which validates ferroptosis in canine cancer cells: 'canine "
+        "cancer cells exhibit sensitivity to a wide range of ferroptosis-inducing "
+        "perturbations in a manner indistinguishable from human cancer cells.' Specific "
+        "PK values are forward assumptions. NOTE: 38746359 is a preprint.",
     ),
     CandidateAgent(
         name="FORWARD_02_canine_HCQ_analog",
@@ -540,8 +543,12 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=100.0, canine_half_life_h=168.0,
         csf_plasma_ratio=0.01, target_potency_uM=10.0,
         independence_tag="checkpoints_blocked:4",
-        notes="composite canine anti-PD-L1 + anti-LAG-3 + anti-TIM-3 + anti-TIGIT; "
-        "every exhaustion axis engaged.",
+        notes="composite canine anti-PD-L1 + anti-LAG-3 + anti-TIM-3 + anti-TIGIT. "
+        "Agent CLASS (canine checkpoint antibody therapy) anchored by Maekawa 2017 Sci "
+        "Rep PMID 28827658 (canine-chimerised c4G12 anti-PD-L1 pilot in 7 OMM + 2 "
+        "undifferentiated sarcoma dogs, objective response in 2) and Igase 2020 Sci Rep "
+        "PMID 33110170 (canine anti-PD-1 Ph I in advanced spontaneous canine cancers). "
+        "Quadruple composition remains a forward assumption.",
     ),
     CandidateAgent(
         name="FORWARD_05_canine_triple_adhesion_blocker",
@@ -549,8 +556,10 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=50.0, canine_half_life_h=48.0,
         csf_plasma_ratio=0.02, target_potency_uM=5.0,
         independence_tag="VLA4_CXCR4_CD44_blocked",
-        notes="composite blocking three orthogonal niche-adhesion axes; drops residual "
-        "niche-protected cells below extinction threshold.",
+        notes="composite blocking three orthogonal niche-adhesion axes. CXCR4 component "
+        "anchored by Peng 2015 Mol Cancer Ther PMID 25504752 (LY2510924 CXCR4 "
+        "antagonist with dog PK and antitumor activity in canine-relevant xenografts). "
+        "VLA-4 and CD44 components remain forward assumptions.",
     ),
     CandidateAgent(
         name="FORWARD_06_canine_opsonin_antibody",
@@ -567,7 +576,10 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
         canine_plasma_cmax_uM=1.0, canine_half_life_h=24.0,
         csf_plasma_ratio=0.01, target_potency_uM=0.1,
         independence_tag="MHC_I_independent",
-        notes="bispecific engager pulling canine NK onto MHC-I-null clones.",
+        notes="bispecific engager pulling canine NK onto MHC-I-null clones. Agent CLASS "
+        "(adoptive canine NK immunotherapy) anchored by Kisseberth 2021 Front Vet Sci "
+        "PMID 34164452: canine OSA NK adoptive-transfer framework, ex-vivo NK expansion "
+        "for dogs. Specific bispecific construct remains a forward assumption.",
     ),
     CandidateAgent(
         name="FORWARD_08_canine_non_pump_cytotoxic",
@@ -606,10 +618,16 @@ FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
 
 # PMID-anchored candidates: these have at least their agent CLASS or premise grounded
 # in a PubMed-verified canine veterinary paper (not a transfer, not a human-only cite).
+# Verification rounds: report 286 (Barnard, Dirikolu, Konduri) + report 292 (Chatterji,
+# Maekawa + Igase, Peng, Kisseberth).
 PMID_ANCHORED_CANDIDATES: dict[str, str] = {
-    "FORWARD_02_canine_HCQ_analog": "24991836",            # Barnard 2014
-    "FORWARD_03_canine_CCNU_analog_IT": "20040134",        # Dirikolu 2009
-    "FORWARD_10_prophylactic_splenectomy_timing": "30670791",  # Konduri 2019
+    "FORWARD_01_canine_GPX4i": "38746359",                    # Chatterji 2024 bioRxiv
+    "FORWARD_02_canine_HCQ_analog": "24991836",               # Barnard 2014
+    "FORWARD_03_canine_CCNU_analog_IT": "20040134",           # Dirikolu 2009
+    "FORWARD_04_canine_quadruple_checkpoint": "28827658",     # Maekawa 2017 (c4G12)
+    "FORWARD_05_canine_triple_adhesion_blocker": "25504752",  # Peng 2015 (LY2510924)
+    "FORWARD_07_canine_NK_engager": "34164452",               # Kisseberth 2021
+    "FORWARD_10_prophylactic_splenectomy_timing": "30670791", # Konduri 2019
 }
 
 
