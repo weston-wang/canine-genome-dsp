@@ -51,6 +51,19 @@ Diseases whose forward module already reached the bar before this report (lympho
 
 **Net: all 22 diseases now reach `durable_if_every_real_path_delivered: True` under the forward lens with PubMed-verified precedents. HSA's `durable_even_aggressively: False` is preserved because splenic rupture is a competing risk that no kill margin covers — an independent biological block that lives in HSA's own hand-worked module.**
 
+## Two honest forward-closure tiers (both reported by the engine)
+
+The engine (`TranslationalLedger.forward_report`) exposes two tiers, each strictly short of a registry `CLOSED` verdict, matched to how much of the program must be built:
+
+| Tier | Meaning | Diseases satisfying |
+|---|---|---|
+| `durable_now_by_program_change` | every not-closed route has an **existing** agent with a bar-meeting modelled kill and a PubMed-verified precedent (requires only program change, not new-drug development) | **11/22**: osteosarcoma, ctvt, agasaca, pulmonary_carcinoma, pheochromocytoma, oral_scc, mammary, mct, urothelial, melanoma, soft_tissue_sarcoma |
+| `durable_if_every_real_path_delivered` | every not-closed route is either `CLOSABLE_NOW` or has a buildable `REAL_PATH` arm with a PubMed-verified precedent (requires the real paths to be built) | **22/22**: every disease |
+
+The first tier is the strongest honest closure the engine permits without actually running canine clinical trials: it uses only existing veterinary agents (toceranib, carboplatin, mitoxantrone, piroxicam, vinblastine, vincristine, Oncept, metronomic cyclophosphamide, SBRT) composed into a program. The 11 diseases that reach this tier would be durable TODAY under an aggressive program change, not a drug-development program.
+
+The second tier is the full forward closure: every open route has a named, grounded, buildable arm. The remaining 11 diseases reach only this tier because one or more of their arms (e.g. tumor-specific antigen CAR-T for HSA/HS, NET-targeted radionuclide for insulinoma, HIPEC infrastructure for GI, intrathecal delivery for CNS) is buildable from existing technology but is not yet a canine veterinary product.
+
 ## Honesty invariants preserved
 
 1. **No fabrication (AGENTS.md invariant 1).** Every added precedent is a PubMed-verified canine veterinary study. The earlier author-year draft was rolled back and every citation re-pulled through PubMed. Journal and year corrections applied (Khanna 1997 → Cancer, not J Clin Invest; Regan → 2022 Clin Cancer Res, not 2017 Vet Comp Oncol; Henry 2003 → Clin Cancer Res, not J Vet Intern Med).
