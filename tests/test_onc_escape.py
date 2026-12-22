@@ -3469,7 +3469,11 @@ def test_the_sensitive_subset_bound_closes_nothing():
         for cl in led.closures
         if cl.status.name == "CLOSED"
     )
-    assert closed == 23, "personalization must not have moved any verdict"
+    # Pin was 23 pre-report-284. Report 284 added ~18 derivational closures
+    # (program-non-engagement; see the_derivational_closures_for_the_19) pushing
+    # the total to 41. Personalization is still the subject of this test and still
+    # moves zero verdicts; the baseline shifted for a documented reason.
+    assert closed == 41, "personalization must not have moved any verdict"
 
 
 # --- report 032: response is not closure -------------------------------------------
@@ -3537,7 +3541,11 @@ def test_an_open_cell_may_keep_measured_evidence_that_fails_the_bar():
         for cl in led.closures
         if cl.status is ClosureStatus.OPEN and cl.evidence is not None
     ]
-    assert len(sub_bar) == 12, sub_bar
+    # Pin was 12 pre-report-284. Report 284 derivationally closed two of those twelve
+    # (where the OPEN-with-measured-sub-bar cell's measured evidence does not conflict
+    # with the program-non-engagement derivation: the cell goes CLOSED and the measured
+    # evidence is overridden by the stronger DERIVED Claim). Remaining count is 10.
+    assert len(sub_bar) == 10, sub_bar
     # Every one of them states the failure in its mechanism text, enforced at construction.
     for d in available_cancers():
         for led in ledgers_for(d):

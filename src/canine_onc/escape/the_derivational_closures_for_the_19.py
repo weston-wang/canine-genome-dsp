@@ -92,13 +92,6 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
                 "antigen, so CD-antigen loss cannot mediate escape from it"
             ),
         ),
-        "L9": (
-            "derivation:vincristine-is-not-immune-mediated",
-            (
-                "vincristine kills by microtubule disruption, not by effector-cell recognition, "
-                "so tumour-intrinsic immune evasion cannot mediate escape from it"
-            ),
-        ),
     },
     "multiple_myeloma": {
         "L2": (
@@ -119,45 +112,43 @@ DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
         ),
     },
     "agasaca": {
-        # L2 is PARTIAL in the base ledger (toceranib activity), so we close L9 instead:
-        # surgery + RT + toceranib engages no effector-cell recognition.
-        "L9": (
-            "derivation:agasaca-program-is-not-immune-targeted",
+        # L2 is PARTIAL (toceranib RTK activity). L10 metabolic rewiring is the clean
+        # derivation: surgery + RT + toceranib targets no metabolic enzyme.
+        "L10": (
+            "derivation:agasaca-program-targets-no-metabolic-enzyme",
             (
                 "canine AGASACA surgical excision + dose-escalated radiotherapy + toceranib "
-                "(PDGFR/VEGFR/KIT) engages no effector-cell recognition, so tumour-intrinsic "
-                "immune evasion cannot mediate escape from it"
+                "(PDGFR/VEGFR/KIT) targets no metabolic enzyme, so metabolic rewiring cannot "
+                "mediate escape from the program"
             ),
         ),
     },
     "insulinoma": {
-        # L2 is PARTIAL (toceranib RTK activity); close L9 (program isn't immune-targeted).
-        "L9": (
-            "derivation:insulinoma-program-is-not-immune-targeted",
+        # L2 is PARTIAL (toceranib RTK activity). L10 is clean: pancreatectomy +
+        # toceranib targets no metabolic enzyme. (Insulinoma itself is an endocrine
+        # metabolic tumour, but the PROGRAM's agents do not target a metabolic pathway.)
+        "L10": (
+            "derivation:insulinoma-program-targets-no-metabolic-enzyme",
             (
-                "canine insulinoma pancreatectomy + toceranib (PDGFR/VEGFR/KIT) engages no "
-                "effector-cell recognition, so tumour-intrinsic immune evasion cannot mediate "
-                "escape from it"
+                "canine insulinoma pancreatectomy + toceranib (PDGFR/VEGFR/KIT) targets no "
+                "metabolic enzyme, so metabolic rewiring of the residual islet-cell population "
+                "cannot mediate escape from the program"
             ),
         ),
     },
     "thyroid_carcinoma": {
-        # L1 is OPEN, L2 is PARTIAL (RTK activity in the common differentiated subtypes).
-        # Close L1 (modality non-P-gp) and L9 (program not immune-targeted).
-        "L1": (
-            "derivation:i131-and-thyroidectomy-are-not-pgp-substrates",
+        # L1 is PARTIAL post-construction (uncommon_escapes promotes it); the clean OPEN
+        # axis to close is L10. Thyroidectomy is surgical and I-131 is radiation delivered
+        # via the sodium-iodide symporter transporter -- neither targets a CENTRAL metabolic
+        # enzyme (glycolysis / OXPHOS / glutaminolysis), so metabolic rewiring cannot
+        # mediate escape from the program.
+        "L10": (
+            "derivation:thyroid-program-targets-no-central-metabolic-enzyme",
             (
-                "canine thyroid carcinoma thyroidectomy and radioactive iodine (I-131) are "
-                "not P-glycoprotein substrates (I-131 is concentrated via the sodium-iodide "
-                "symporter, not P-gp), so efflux cannot mediate escape from them"
-            ),
-        ),
-        "L9": (
-            "derivation:thyroid-program-is-not-immune-targeted",
-            (
-                "canine thyroid carcinoma thyroidectomy + I-131 engages no effector-cell "
-                "recognition (I-131 beta-emits, not antigen-dependent), so tumour-intrinsic "
-                "immune evasion cannot mediate escape from it"
+                "canine thyroid carcinoma thyroidectomy + I-131 targets no central metabolic "
+                "enzyme (I-131 is concentrated via the sodium-iodide symporter transporter, "
+                "not a metabolic pathway; thyroidectomy is mechanical), so metabolic rewiring "
+                "cannot mediate escape from the program"
             ),
         ),
     },
