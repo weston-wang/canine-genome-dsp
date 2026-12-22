@@ -7854,3 +7854,39 @@ mammary is not grade-III; iodine-avid thyroid is not anaplastic; the taxonomy CL
 be read as the better-prognosis subtype where that matters, with the gap stated in the module.
 L6 reservoir routes stay SPECULATIVE where real: 13 of 22 diseases hit that wall honestly. The next
 refinement is per-disease measured bars from each disease's own aggressive-program literature.
+
+## Report 295 — limits of the per-disease mechanism enumeration
+
+- **A mechanism count measures literature, not biology.** CTVT carries one disease-specific
+  mechanism and lymphoma fifteen. That is a statement about how much canine resistance work
+  has been published, not about how simple the disease is. Reading the counts as biological
+  complexity inverts their meaning.
+- **The previous uniformity was a defect, and its repair is only partial.** Report 294 found
+  16/22 diseases carrying a byte-identical scaffold; report 295 brought that to 0/22. But
+  the generic scaffold row named `"disease-specific antigen / target loss"` remains an
+  **unfilled placeholder in 21/22 diseases**. It is flagged, not fixed.
+- **The closure arithmetic from reports 286–293 has not been recomputed.** Those forward-model
+  closures were counted over the replicated atlas, so that count inherited an 8.6× inflation.
+  Nothing in report 295 repairs it, and it should not be cited as a count of distinct
+  mechanism closures until it is recomputed.
+- **Small series are graded PARTIAL and say so.** Canine pheochromocytoma SDHx rests on 6 PCC
+  + 2 PGL (PMID 24813157); occult synchronous tonsillar SCC on n=2 (PMID 30510311); the
+  131-I-MIBG pheochromocytoma report is n=1 (PMID 22058369) and is explicitly **not** entered
+  as an established mechanism.
+- **One inference is labelled as inference.** Medullary (C-cell) thyroid carcinoma is argued
+  not to concentrate radioiodine from cell lineage. No canine study measures uptake in
+  medullary versus follicular tumours head-to-head, so this is reasoning from lineage, not a
+  canine measurement, and is marked as such in the mechanism note.
+- **One contradiction is unresolved and left that way.** Phenoxybenzamine before adrenalectomy:
+  Herrera 2008 (n=48) found a large mortality benefit; Piegols 2023 (n=302, nine institutions)
+  found none. The larger study is more recent and multi-institutional, but this atlas records
+  the disagreement rather than picking a winner.
+- **Two 2026 records could not be cross-checked** against a second source (PMIDs 42775191,
+  42785358); both were retrieved live from PubMed.
+- **Four cited papers have no DOI indexed** (PMIDs 3679965, 9364229, 3721983, 30510311) and
+  are cited without one rather than with a fabricated identifier.
+- **Absence of evidence is recorded as absence, not as closure.** Several diseases carry OPEN
+  rows stating that no canine driver or resistance literature exists at all (sinonasal
+  carcinoma, oral SCC, soft tissue sarcoma, hepatocellular carcinoma, multiple myeloma,
+  meningioma genomics). Those are gaps in the field, reported faithfully; per AGENTS.md
+  invariant 7 they are not themselves treated as defects in this program.

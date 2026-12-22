@@ -89,6 +89,12 @@
     "title": "Effects of intraoperative irradiation and intraoperative hyperthermia on canine sciatic nerve: neurologic and electrophysiologic study",
     "year": 1996
   },
+  "12126151": {
+    "first_author": "Ramos-Vara JA",
+    "journal": "Vet Pathol",
+    "title": "Immunohistochemical detection of thyroid transcription factor-1, thyroglobulin, and calcitonin in canine normal, hyperplastic, and neoplastic thyroid gland",
+    "year": 2002
+  },
   "12168661": {
     "first_author": "Kobayashi",
     "journal": "J Orthop Res",
@@ -107,6 +113,12 @@
     "title": "Ganglioradiculitis (sensory neuronopathy) in a dog: clinical, morphologic, and immunohistochemical findings",
     "year": 2002
   },
+  "12322919": {
+    "first_author": "Moore AS",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Streptozocin for treatment of pancreatic islet cell tumors in dogs: 17 cases (1989-1999)",
+    "year": 2002
+  },
   "12351399": {
     "first_author": "Mateo",
     "journal": "Blood",
@@ -119,6 +131,12 @@
     "title": "Clinical evaluation of mitoxantrone and piroxicam in a canine model of human invasive urinary bladder carcinoma.",
     "year": 2003
   },
+  "12852237": {
+    "first_author": "Sorenmo K",
+    "journal": "Vet Clin North Am Small Anim Pract",
+    "title": "Canine mammary gland tumors",
+    "year": 2003
+  },
   "14656677": {
     "first_author": "Kobayashi",
     "journal": "J Orthop Res",
@@ -129,6 +147,12 @@
     "first_author": "Gloi",
     "journal": "Vet Ther",
     "title": "Evaluation of porfimer sodium in dogs and cats with spontaneous tumors",
+    "year": 2004
+  },
+  "15200266": {
+    "first_author": "Kleiter M",
+    "journal": "Vet Radiol Ultrasound",
+    "title": "Expression of cyclooxygenase-2 in canine epithelial nasal tumors",
     "year": 2004
   },
   "15327516": {
@@ -173,10 +197,22 @@
     "title": "Expression of the chemokine receptors CXCR4, CXCR5, and CCR7 in primary central nervous system lymphoma",
     "year": 2005
   },
+  "16054892": {
+    "first_author": "Millanta F",
+    "journal": "Res Vet Sci",
+    "title": "Comparison of steroid receptor expression in normal, dysplastic, and neoplastic canine and feline mammary tissues",
+    "year": 2005
+  },
   "16105977": {
     "first_author": "Burroughs",
     "journal": "Blood",
     "title": "Durable engraftment of AMD3100-mobilized autologous and allogeneic peripheral-blood mononuclear cells in a canine transplantation model",
+    "year": 2005
+  },
+  "16279389": {
+    "first_author": "Selting KA",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Outcome of dogs with high-grade soft tissue sarcomas treated with and without adjuvant doxorubicin chemotherapy: 39 cases (1996-2004)",
     "year": 2005
   },
   "16355679": {
@@ -196,6 +232,12 @@
     "journal": "Acta Neuropathol Suppl",
     "title": "Primary lymphoreticuloses of the nervous system in animals",
     "year": 1975
+  },
+  "16910854": {
+    "first_author": "Turrel JM",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Sodium iodide I 131 treatment of dogs with nonresectable thyroid tumors: 39 cases (1990-2003)",
+    "year": 2006
   },
   "17159499": {
     "first_author": "Stemmler",
@@ -233,10 +275,22 @@
     "title": "[Peculiarities of sciatic nerve endoneurium cellular composition in hip distraction osteosynthesis in dogs]",
     "year": 2007
   },
+  "18176033": {
+    "first_author": "Tamura S",
+    "journal": "J Vet Med Sci",
+    "title": "A canine case of skull base meningioma treated with hydroxyurea",
+    "year": 2007
+  },
   "18332220": {
     "first_author": "Tsai",
     "journal": "J Cell Biol",
     "title": "Inhibition of \"self\" engulfment through deactivation of myosin-II at the phagocytic synapse between human cells",
+    "year": 2008
+  },
+  "18346150": {
+    "first_author": "Williams MJ",
+    "journal": "J Vet Intern Med",
+    "title": "Canine lymphoproliferative disease characterized by lymphocytosis: immunophenotypic markers of prognosis",
     "year": 2008
   },
   "1850399": {
@@ -244,6 +298,12 @@
     "journal": "J Am Vet Med Assoc",
     "title": "Vincristine-induced peripheral neuropathy in a dog",
     "year": 1991
+  },
+  "18783351": {
+    "first_author": "Herrera MA",
+    "journal": "J Vet Intern Med",
+    "title": "Predictive factors and the effect of phenoxybenzamine on outcome in dogs undergoing adrenalectomy for pheochromocytoma",
+    "year": 2008
   },
   "18795852": {
     "first_author": "Mealey",
@@ -255,6 +315,18 @@
     "first_author": "Hahn",
     "journal": "J Vet Intern Med",
     "title": "Masitinib is safe and effective for the treatment of canine mast cell tumors",
+    "year": 2008
+  },
+  "18976288": {
+    "first_author": "Elmslie RE",
+    "journal": "J Vet Intern Med",
+    "title": "Metronomic therapy with cyclophosphamide and piroxicam effectively delays tumor recurrence in dogs with incompletely resected soft tissue sarcomas",
+    "year": 2008
+  },
+  "18986308": {
+    "first_author": "Morello E",
+    "journal": "Vet Surg",
+    "title": "Transanal pull-through rectal amputation for treatment of colorectal carcinoma in 11 dogs",
     "year": 2008
   },
   "19101657": {
@@ -287,6 +359,12 @@
     "title": "Assessment of GS-9219 in a pet dog model of non-Hodgkin's lymphoma",
     "year": 2009
   },
+  "19429989": {
+    "first_author": "McSporran KD",
+    "journal": "Vet Pathol",
+    "title": "Histologic grade predicts recurrence for marginally excised canine subcutaneous soft tissue sarcomas",
+    "year": 2009
+  },
   "19470739": {
     "first_author": "London",
     "journal": "Clin Cancer Res",
@@ -297,6 +375,12 @@
     "first_author": "Peyrl",
     "journal": "Clin Pharmacokinet",
     "title": "Pharmacokinetics and safety of intrathecal liposomal cytarabine in children aged <3 years",
+    "year": 2009
+  },
+  "19507402": {
+    "first_author": "Adams WM",
+    "journal": "Vet Radiol Ultrasound",
+    "title": "Prognostic significance of tumor histology and computed tomographic staging for radiation treatment response of canine nasal tumors",
     "year": 2009
   },
   "1960538": {
@@ -317,6 +401,12 @@
     "title": "Antiphosphatidylserine antibody combined with irradiation damages tumor blood vessels and induces tumor immunity in a rat model of glioblastoma",
     "year": 2009
   },
+  "19887619": {
+    "first_author": "Rivera P",
+    "journal": "Cancer Res",
+    "title": "Mammary tumor development in dogs is associated with BRCA1 and BRCA2",
+    "year": 2009
+  },
   "20010300": {
     "first_author": "Yosef",
     "journal": "J Neuropathol Exp Neurol",
@@ -335,6 +425,12 @@
     "title": "Brain perivascular macrophages and the sympathetic response to inflammation in rats after myocardial infarction",
     "year": 2010
   },
+  "20488958": {
+    "first_author": "Dickinson PJ",
+    "journal": "Neuro Oncol",
+    "title": "Canine spontaneous glioma: a translational model system for convection-enhanced delivery",
+    "year": 2010
+  },
   "20884630": {
     "first_author": "Zappasodi",
     "journal": "Cancer Res",
@@ -345,6 +441,18 @@
     "first_author": "Suzuki",
     "journal": "Nature",
     "title": "Calcium-dependent phospholipid scrambling by TMEM16F",
+    "year": 2010
+  },
+  "21112801": {
+    "first_author": "Klopfleisch R",
+    "journal": "Vet J",
+    "title": "The metastatic cascade is reflected in the transcriptome of metastatic canine mammary carcinomas",
+    "year": 2011
+  },
+  "21155191": {
+    "first_author": "Rassnick KM",
+    "journal": "J Vet Intern Med",
+    "title": "Phase II, open-label trial of single-agent CCNU in dogs with previously untreated histiocytic sarcoma",
     "year": 2010
   },
   "21164169": {
@@ -371,6 +479,18 @@
     "title": "Adjuvant carboplatin and gemcitabine combination chemotherapy postamputation in canine appendicular osteosarcoma",
     "year": 2011
   },
+  "21492043": {
+    "first_author": "Marconato L",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Toxic effects and antitumor response of gemcitabine in combination with piroxicam treatment in dogs with transitional cell carcinoma of the urinary bladder",
+    "year": 2011
+  },
+  "21492045": {
+    "first_author": "Berent AC",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Use of indwelling, double-pigtail stents for treatment of malignant ureteral obstruction in dogs: 12 cases (2006-2009)",
+    "year": 2011
+  },
   "21777289": {
     "first_author": "Ito",
     "journal": "J Vet Intern Med",
@@ -383,10 +503,22 @@
     "title": "Neurolymphomatosis in a dog with B-cell lymphoma",
     "year": 2012
   },
+  "22058369": {
+    "first_author": "Bommarito DA",
+    "journal": "J Am Anim Hosp Assoc",
+    "title": "Treatment of a malignant pheochromocytoma in a dog using 131I metaiodobenzylguanidine",
+    "year": 2011
+  },
   "22072863": {
     "first_author": "Axiak",
     "journal": "Int J Nanomedicine",
     "title": "Phase I dose escalation safety study of nanoparticulate paclitaxel (CTI 52010) in normal dogs",
+    "year": 2011
+  },
+  "22092634": {
+    "first_author": "Stefanello D",
+    "journal": "J Vet Intern Med",
+    "title": "Canine cutaneous perivascular wall tumors at first presentation: clinical behavior and prognostic factors in 55 cases",
     "year": 2011
   },
   "22126691": {
@@ -425,6 +557,12 @@
     "title": "\u03b1(M)\u03b2(2)-integrin-intercellular adhesion molecule-1 interactions drive the flow-dependent trafficking of Guillain-Barr\u00e9 syndrome patient derived mononuclear leukocytes at the blood-nerve barrier in vitro",
     "year": 2012
   },
+  "22623710": {
+    "first_author": "Shearin AL",
+    "journal": "Cancer Epidemiol Biomarkers Prev",
+    "title": "The MTAP-CDKN2A locus confers susceptibility to a naturally occurring canine cancer",
+    "year": 2012
+  },
   "22630170": {
     "first_author": "Urie",
     "journal": "BMC Vet Res",
@@ -455,10 +593,22 @@
     "title": "Whole-cell vaccine coated with recombinant calreticulin enhances activation of dendritic cells and induces tumour-specific immune responses",
     "year": 2013
   },
+  "23489848": {
+    "first_author": "Clemente M",
+    "journal": "Vet J",
+    "title": "Different role of COX-2 and angiogenesis in canine inflammatory and non-inflammatory mammary cancer",
+    "year": 2013
+  },
   "23596312": {
     "first_author": "Byrne",
     "journal": "J Immunol",
     "title": "Bruton's tyrosine kinase is required for apoptotic cell uptake via regulating the phosphorylation and localization of calreticulin",
+    "year": 2013
+  },
+  "23600734": {
+    "first_author": "Northrup NC",
+    "journal": "J Vet Intern Med",
+    "title": "Prospective evaluation of biweekly streptozotocin in 19 dogs with insulinoma",
     "year": 2013
   },
   "23651736": {
@@ -477,6 +627,12 @@
     "first_author": "Kristiansen",
     "journal": "J Vet Intern Med",
     "title": "Effect of ovariohysterectomy at the time of tumor removal in dogs with benign mammary tumors and hyperplastic lesions: a randomized controlled clinical trial",
+    "year": 2013
+  },
+  "23725435": {
+    "first_author": "Barrera JS",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Evaluation of risk factors for outcome associated with adrenal gland tumors with or without invasion of the caudal vena cava and treated via adrenalectomy in dogs: 86 cases (1993-2009)",
     "year": 2013
   },
   "24060863": {
@@ -515,6 +671,12 @@
     "title": "Regulation of ferroptotic cancer cell death by GPX4",
     "year": 2014
   },
+  "24460928": {
+    "first_author": "Thamm DH",
+    "journal": "BMC Vet Res",
+    "title": "GS-9219/VDC-1101--a prodrug of the acyclic nucleotide PMEG has antitumor activity in spontaneous canine multiple myeloma",
+    "year": 2014
+  },
   "24480782": {
     "first_author": "Gameiro",
     "journal": "Oncotarget",
@@ -525,6 +687,24 @@
     "first_author": "Pey",
     "journal": "Acta Neuropathol Commun",
     "title": "Phenotypic profile of alternative activation marker CD163 is different in Alzheimer's and Parkinson's disease",
+    "year": 2014
+  },
+  "24631063": {
+    "first_author": "Rathore K",
+    "journal": "Transl Res",
+    "title": "Piroxicam inhibits Masitinib-induced cyclooxygenase 2 expression in oral squamous cell carcinoma cells in\u00a0vitro",
+    "year": 2014
+  },
+  "24685446": {
+    "first_author": "Bradshaw TJ",
+    "journal": "Int J Radiat Oncol Biol Phys",
+    "title": "Spatiotemporal stability of Cu-ATSM and FLT positron emission tomography distributions during radiation therapy",
+    "year": 2014
+  },
+  "24813157": {
+    "first_author": "Holt DE",
+    "journal": "J Comp Pathol",
+    "title": "Succinate dehydrogenase subunit D and succinate dehydrogenase subunit B mutation analysis in canine phaeochromocytoma and paraganglioma",
     "year": 2014
   },
   "2491958": {
@@ -557,6 +737,12 @@
     "title": "Rose Bengal acetate photodynamic therapy (RBAc-PDT) induces exposure and release of Damage-Associated Molecular Patterns (DAMPs) in human HeLa cells",
     "year": 2014
   },
+  "25231196": {
+    "first_author": "Campos M",
+    "journal": "J Vet Intern Med",
+    "title": "Upregulation of the PI3K/Akt pathway in the tumorigenesis of canine thyroid carcinoma",
+    "year": 2014
+  },
   "25475167": {
     "first_author": "Zandvliet",
     "journal": "Vet J",
@@ -575,10 +761,22 @@
     "title": "Flow cytometric assessment of P-glycoprotein and multidrug resistance-associated protein activity and expression in canine lymphoma",
     "year": 2015
   },
+  "25619518": {
+    "first_author": "Allstadt SD",
+    "journal": "J Vet Intern Med",
+    "title": "Randomized phase III trial of piroxicam in combination with mitoxantrone or carboplatin for first-line treatment of urogenital tract transitional cell carcinoma in dogs",
+    "year": 2015
+  },
   "25703137": {
     "first_author": "Cancedda",
     "journal": "Vet Radiol Ultrasound",
     "title": "Combination of radiation therapy and firocoxib for the treatment of canine nasal carcinoma",
+    "year": 2015
+  },
+  "25711602": {
+    "first_author": "Mariani CL",
+    "journal": "J Vet Intern Med",
+    "title": "Histiocytic sarcoma with central nervous system involvement in dogs: 19 cases (2006-2012)",
     "year": 2015
   },
   "25749194": {
@@ -593,6 +791,12 @@
     "title": "Identification of a candidate therapeutic antibody for treatment of canine B-cell lymphoma",
     "year": 2015
   },
+  "25835172": {
+    "first_author": "Potanas CP",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Surgical excision of anal sac apocrine gland adenocarcinomas with and without adjunctive chemotherapy in dogs: 42 cases (2005-2011)",
+    "year": 2015
+  },
   "25888603": {
     "first_author": "Komnenou",
     "journal": "Vet Rec",
@@ -604,6 +808,12 @@
     "journal": "Oncoimmunology",
     "title": "Consensus guidelines for the detection of immunogenic cell death",
     "year": 2014
+  },
+  "25970220": {
+    "first_author": "Wouda RM",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Clinical effects of vinorelbine administration in the management of various malignant tumor types in dogs: 58 cases (1997-2012)",
+    "year": 2015
   },
   "2607738": {
     "first_author": "Kunugiyama",
@@ -779,6 +989,12 @@
     "title": "SLAMF7 is critical for phagocytosis of haematopoietic tumour cells via Mac-1 integrin",
     "year": 2017
   },
+  "28621004": {
+    "first_author": "Mason SL",
+    "journal": "Vet Comp Oncol",
+    "title": "Epirubicin in the treatment of canine histiocytic sarcoma: sequential, alternating and rescue chemotherapy",
+    "year": 2018
+  },
   "28799187": {
     "first_author": "Wouda",
     "journal": "Vet Comp Oncol",
@@ -827,6 +1043,12 @@
     "title": "Radiotherapy enhances natural killer cell cytotoxicity and localization in pre-clinical canine sarcomas and first-in-dog clinical trial",
     "year": 2017
   },
+  "29330750": {
+    "first_author": "Filley A",
+    "journal": "J Neurooncol",
+    "title": "Immunologic and gene expression profiles of spontaneous canine oligodendrogliomas",
+    "year": 2018
+  },
   "29340049": {
     "first_author": "Gravina",
     "journal": "Oncotarget",
@@ -839,6 +1061,12 @@
     "title": "Enhancement of antitumor activity by using 5-ALA-mediated sonodynamic therapy to induce apoptosis in malignant gliomas: significance of high-intensity focused ultrasound on 5-ALA-SDT in a mouse glioma model",
     "year": 2018
   },
+  "29385200": {
+    "first_author": "Rout ED",
+    "journal": "PLoS One",
+    "title": "Preferential use of unmutated immunoglobulin heavy variable region genes in Boxer dogs with chronic lymphocytic leukemia",
+    "year": 2018
+  },
   "29463878": {
     "first_author": "Kinowaki",
     "journal": "Lab Invest",
@@ -849,6 +1077,18 @@
     "first_author": "Ballestero F\u00eao",
     "journal": "Vet Comp Oncol",
     "title": "Does the tumour microenvironment alter tumorigenesis and clinical response in transmissible venereal tumour in dogs?",
+    "year": 2018
+  },
+  "29566439": {
+    "first_author": "Fern\u00e1ndez R",
+    "journal": "J Vet Intern Med",
+    "title": "Comparison of two melphalan protocols and evaluation of outcome and prognostic factors in multiple myeloma in dogs",
+    "year": 2018
+  },
+  "29566609": {
+    "first_author": "Brand\u00e3o YO",
+    "journal": "Vet Pathol",
+    "title": "DNA Methylation Status of the Estrogen Receptor \u03b1 Gene in Canine Mammary Tumors",
     "year": 2018
   },
   "29593358": {
@@ -867,6 +1107,18 @@
     "first_author": "Garg",
     "journal": "Cancer Immunol Immunother",
     "title": "Author Correction: Hypericin-based photodynamic therapy induces surface exposure of damage-associated molecular patterns like HSP70 and calreticulin",
+    "year": 2018
+  },
+  "29777899": {
+    "first_author": "Soler Arias EA",
+    "journal": "Domest Anim Endocrinol",
+    "title": "Congenital dyshormonogenic hypothyroidism with goiter caused by a sodium/iodide symporter (SLC5A5) mutation in a family of Shih-Tzu dogs",
+    "year": 2018
+  },
+  "29911943": {
+    "first_author": "Riggs J",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Outcomes following surgical excision or surgical excision combined with adjunctive, hypofractionated radiotherapy in dogs with oral squamous cell carcinoma or fibrosarcoma",
     "year": 2018
   },
   "29958524": {
@@ -893,6 +1145,12 @@
     "title": "Phase II study of the oral selective inhibitor of nuclear export (SINE) KPT-335 (verdinexor) in dogs with lymphoma",
     "year": 2018
   },
+  "30146732": {
+    "first_author": "Woodruff MJ",
+    "journal": "Vet Comp Oncol",
+    "title": "Canine intranasal tumours treated with alternating carboplatin and doxorubin in conjunction with oral piroxicam: 29 cases",
+    "year": 2019
+  },
   "30176869": {
     "first_author": "Musser",
     "journal": "BMC Vet Res",
@@ -910,6 +1168,12 @@
     "journal": "Vet Pathol",
     "title": "Canine Cerebral Intravascular Lymphoma: Neuropathological and Immunohistochemical Findings",
     "year": 2019
+  },
+  "3029937": {
+    "first_author": "Braund KG",
+    "journal": "Vet Pathol",
+    "title": "Peripheral neuropathy associated with malignant neoplasms in dogs",
+    "year": 1987
   },
   "30301812": {
     "first_author": "Dutt",
@@ -929,16 +1193,46 @@
     "title": "A combination of electrochemotherapy, gene electrotransfer of plasmid encoding canine IL-12 and cytoreductive surgery in the treatment of canine oral malignant melanoma",
     "year": 2019
   },
+  "30478839": {
+    "first_author": "Elliott J",
+    "journal": "Aust Vet J",
+    "title": "Lomustine chemotherapy for the treatment of presumptive haemophagocytic histiocytic sarcoma in Flat-coated Retrievers",
+    "year": 2018
+  },
+  "30510311": {
+    "first_author": "Rancilio NJ",
+    "journal": "Can Vet J",
+    "title": "Occult tonsillar squamous cell carcinoma in 2 dogs presenting for treatment of primary oral squamous cell carcinoma",
+    "year": 2018
+  },
   "30522817": {
     "first_author": "Yoshida",
     "journal": "Ultrasound Med Biol",
     "title": "Sonodynamic Therapy for Malignant Glioma Using 220-kHz Transcranial Magnetic Resonance Imaging-Guided Focused Ultrasound and 5-Aminolevulinic acid",
     "year": 2019
   },
+  "30565353": {
+    "first_author": "Goode K",
+    "journal": "J Vet Intern Med",
+    "title": "Evaluation of hepatic tumor portal perfusion using mesenteric angiography: A pilot study in 5 dogs",
+    "year": 2019
+  },
   "30602457": {
     "first_author": "Hutter",
     "journal": "Proc Natl Acad Sci U S A",
     "title": "Microglia are effector cells of CD47-SIRP\u03b1 antiphagocytic axis disruption against glioblastoma",
+    "year": 2019
+  },
+  "30605388": {
+    "first_author": "Smith AA",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Retrospective study of survival time and prognostic factors for dogs with small intestinal adenocarcinoma treated by tumor excision with or without adjuvant chemotherapy",
+    "year": 2019
+  },
+  "30663081": {
+    "first_author": "Linden DS",
+    "journal": "Vet Surg",
+    "title": "Outcomes and prognostic variables associated with central division hepatic lobectomies: 61 dogs",
     "year": 2019
   },
   "30670791": {
@@ -965,10 +1259,52 @@
     "title": "Analysis of convective and diffusive transport in the brain interstitium",
     "year": 2019
   },
+  "30852355": {
+    "first_author": "Asada H",
+    "journal": "Res Vet Sci",
+    "title": "Clinical significance of the two-base insertion mutation in the TP53 gene in canine histiocytic sarcoma",
+    "year": 2019
+  },
+  "30938616": {
+    "first_author": "Elliott JW",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Response and outcome following toceranib phosphate treatment for stage four anal sac apocrine gland adenocarcinoma in dogs: 15 cases (2013-2017)",
+    "year": 2019
+  },
+  "31034643": {
+    "first_author": "Mayhew PD",
+    "journal": "Vet Surg",
+    "title": "Perioperative morbidity and mortality in dogs with invasive adrenal neoplasms treated by adrenalectomy and cavotomy",
+    "year": 2019
+  },
+  "31052272": {
+    "first_author": "Korpershoek E",
+    "journal": "Cancers (Basel)",
+    "title": "Molecular Alterations in Dog Pheochromocytomas and Paragangliomas",
+    "year": 2019
+  },
   "31119823": {
     "first_author": "Ouyang",
     "journal": "J Peripher Nerv Syst",
     "title": "In situ molecular characterization of endoneurial microvessels that form the blood-nerve barrier in normal human adult peripheral nerves",
+    "year": 2019
+  },
+  "31277422": {
+    "first_author": "Takada M",
+    "journal": "Genes (Basel)",
+    "title": "Activating Mutations in PTPN11 and KRAS in Canine Histiocytic Sarcomas",
+    "year": 2019
+  },
+  "31339650": {
+    "first_author": "Tani H",
+    "journal": "Vet Comp Oncol",
+    "title": "Canine histiocytic sarcoma cell lines with SHP2 p.Glu76Gln or p.Glu76Ala mutations are sensitive to allosteric SHP2 inhibitor SHP099",
+    "year": 2020
+  },
+  "31431454": {
+    "first_author": "Lorch G",
+    "journal": "Clin Cancer Res",
+    "title": "Identification of Recurrent Activating HER2 Mutations in Primary Canine Pulmonary Adenocarcinoma",
     "year": 2019
   },
   "31441057": {
@@ -993,6 +1329,12 @@
     "first_author": "Jacobson",
     "journal": "Oncologist",
     "title": "Axicabtagene Ciloleucel, an Anti-CD19 Chimeric Antigen Receptor T-Cell Therapy for Relapsed or Refractory Large B-Cell Lymphoma: Practical Implications for the Community Oncologist",
+    "year": 2020
+  },
+  "31624103": {
+    "first_author": "Xiong Z",
+    "journal": "Clin Cancer Res",
+    "title": "CD200 Checkpoint Reversal: A Novel Approach to Immunotherapy",
     "year": 2020
   },
   "31723286": {
@@ -1037,6 +1379,12 @@
     "title": "Development of prednisone resistance in naive canine lymphoma: Longitudinal evaluation of NR3C1alpha, ABCB1, and 11beta-HSD mRNA expression.",
     "year": 2020
   },
+  "31977135": {
+    "first_author": "Heaton CM",
+    "journal": "J Vet Intern Med",
+    "title": "Evaluation of toceranib for treatment of apocrine gland anal sac adenocarcinoma in dogs",
+    "year": 2020
+  },
   "31995754": {
     "first_author": "Wu",
     "journal": "Cell Rep",
@@ -1047,6 +1395,12 @@
     "first_author": "Panjwani",
     "journal": "Oncoimmunology",
     "title": "Establishing a model system for evaluating CAR T cell therapy using dogs with spontaneous diffuse large B cell lymphoma",
+    "year": 2020
+  },
+  "32049048": {
+    "first_author": "Amin SB",
+    "journal": "Cancer Cell",
+    "title": "Comparative Molecular Life History of Spontaneous Canine and Human Gliomas",
     "year": 2020
   },
   "32064697": {
@@ -1085,6 +1439,18 @@
     "title": "Consensus guidelines for the definition, detection and interpretation of immunogenic cell death",
     "year": 2020
   },
+  "32212266": {
+    "first_author": "H\u00e9dan B",
+    "journal": "Int J Cancer",
+    "title": "PTPN11 mutations in canine and human disseminated histiocytic sarcoma",
+    "year": 2020
+  },
+  "32215932": {
+    "first_author": "Conway EA",
+    "journal": "Vet Clin Pathol",
+    "title": "A case of T-cell chronic lymphocytic leukemia progressing to Richter syndrome with central nervous system involvement in a dog",
+    "year": 2020
+  },
   "32245674": {
     "first_author": "Sayd",
     "journal": "Eur Neuropsychopharmacol",
@@ -1115,6 +1481,12 @@
     "title": "Human chimeric antigen receptor macrophages for cancer immunotherapy",
     "year": 2020
   },
+  "32385388": {
+    "first_author": "Yoshitake R",
+    "journal": "Sci Rep",
+    "title": "Aberrant expression of the COX2/PGE(2) axis is induced by activation of the RAF/MEK/ERK pathway in BRAF(V595E) canine urothelial carcinoma",
+    "year": 2020
+  },
   "32468322": {
     "first_author": "Murthy",
     "journal": "Acta Neurochir (Wien)",
@@ -1126,6 +1498,12 @@
     "journal": "World Neurosurg",
     "title": "Understanding the Pathognomonic Tumefactive Appearance of Neurolymphomatosis: A Unifying Theory of Neurolymphoma",
     "year": 2020
+  },
+  "32558184": {
+    "first_author": "Cleland NT",
+    "journal": "Vet Comp Oncol",
+    "title": "Outcome after surgical management of canine insulinoma in 49 cases",
+    "year": 2021
   },
   "32619339": {
     "first_author": "Wood",
@@ -1163,6 +1541,12 @@
     "title": "Pharmacologic Suppression of B7-H4 Glycosylation Restores Antitumor Immunity in Immune-Cold Breast Cancers",
     "year": 2020
   },
+  "32957698": {
+    "first_author": "Abed FM",
+    "journal": "Animals (Basel)",
+    "title": "SDHB and SDHA Immunohistochemistry in Canine Pheochromocytomas",
+    "year": 2020
+  },
   "33005623": {
     "first_author": "Chambers",
     "journal": "Front Surg",
@@ -1180,6 +1564,18 @@
     "journal": "Sci Rep",
     "title": "A pilot clinical study of the therapeutic antibody against canine PD-1 for advanced spontaneous cancers in dogs.",
     "year": 2020
+  },
+  "33142242": {
+    "first_author": "Guscetti F",
+    "journal": "Neoplasia",
+    "title": "Molecular homology between canine spontaneous oral squamous cell carcinomas and human head-and-neck squamous cell carcinomas reveals disease drivers and therapeutic vulnerabilities",
+    "year": 2020
+  },
+  "33205710": {
+    "first_author": "Maeda S",
+    "journal": "Vet Pathol",
+    "title": "BRAF(V595E) Mutation Associates CCL17 Expression and Regulatory T Cell Recruitment in Urothelial Carcinoma of Dogs",
+    "year": 2021
   },
   "3343186": {
     "first_author": "Glaze",
@@ -1205,16 +1601,46 @@
     "title": "Correlation of mutational landscape and survival outcome of peripheral T-cell lymphomas",
     "year": 2021
   },
+  "33563310": {
+    "first_author": "C\u00e2ndido MV",
+    "journal": "Acta Vet Scand",
+    "title": "Gastric mucosal pathology in Belgian Shepherd dogs with and without clinical signs of gastric disease",
+    "year": 2021
+  },
   "33598432": {
     "first_author": "Saha",
     "journal": "Front Oncol",
     "title": "Propranolol Sensitizes Vascular Sarcoma Cells to Doxorubicin by Altering Lysosomal Drug Sequestration and Drug Efflux",
     "year": 2020
   },
+  "33634914": {
+    "first_author": "Harris RA",
+    "journal": "J Vet Intern Med",
+    "title": "Light chain myeloma and detection of free light chains in serum and urine of dogs and cats",
+    "year": 2021
+  },
+  "33660342": {
+    "first_author": "Poirier VJ",
+    "journal": "J Vet Intern Med",
+    "title": "Patterns of local residual disease and local failure after intensity modulated/image guided radiation therapy for sinonasal tumors in dogs",
+    "year": 2021
+  },
+  "33712002": {
+    "first_author": "Herstad KMV",
+    "journal": "BMC Vet Res",
+    "title": "Immunohistochemical expression of \u03b2-catenin, Ki67, CD3 and CD18 in canine colorectal adenomas and adenocarcinomas",
+    "year": 2021
+  },
   "33753454": {
     "first_author": "LeBlanc",
     "journal": "Clin Cancer Res",
     "title": "Adjuvant Sirolimus Does Not Improve Outcome in Pet Dogs Receiving Standard-of-Care Therapy for Appendicular Osteosarcoma: A Prospective, Randomized Trial of 324 Dogs",
+    "year": 2021
+  },
+  "33801360": {
+    "first_author": "Levi M",
+    "journal": "Animals (Basel)",
+    "title": "High Intrinsic Expression of P-glycoprotein and Breast Cancer Resistance Protein in Canine Mammary Carcinomas Regardless of Immunophenotype and Outcome",
     "year": 2021
   },
   "3380903": {
@@ -1241,6 +1667,12 @@
     "title": "XPO1 inhibition with selinexor synergizes with proteasome inhibition in neuroblastoma by targeting nuclear export of IkB",
     "year": 2021
   },
+  "33993605": {
+    "first_author": "Latifi M",
+    "journal": "Vet Comp Oncol",
+    "title": "Outcome and postoperative complications in 73 dogs with thyroid carcinoma with gross vascular invasion managed with thyroidectomy",
+    "year": 2021
+  },
   "33998726": {
     "first_author": "Rout",
     "journal": "J Vet Intern Med",
@@ -1257,6 +1689,12 @@
     "first_author": "Kisseberth",
     "journal": "Front Vet Sci",
     "title": "Adoptive Natural Killer Cell Immunotherapy for Canine Osteosarcoma.",
+    "year": 2021
+  },
+  "34216463": {
+    "first_author": "Tonogai EJ",
+    "journal": "Neuro Oncol",
+    "title": "Evaluation of a procaspase-3 activator with hydroxyurea or temozolomide against high-grade meningioma in cell culture and canine cancer patients",
     "year": 2021
   },
   "34235081": {
@@ -1307,16 +1745,40 @@
     "title": "The role of toceranib phosphate in dogs with non-mast cell neoplasia: A systematic review",
     "year": 2022
   },
+  "35023604": {
+    "first_author": "Gieger TL",
+    "journal": "Vet Comp Oncol",
+    "title": "Re-irradiation of canine non-lymphomatous nasal tumours using stereotactic radiation therapy (10 Gy x 3) for both courses: Assessment of outcome and toxicity in 11 dogs",
+    "year": 2022
+  },
   "35079406": {
     "first_author": "Sheppard-Olivares",
     "journal": "Vet Rec Open",
     "title": "Toceranib phosphate in the management of canine insulinoma: A retrospective multicentre study of 30 cases (2009-2019).",
     "year": 2022
   },
+  "35099125": {
+    "first_author": "Bae H",
+    "journal": "Vet Med Sci",
+    "title": "A case of leukaemia cutis in a dog with T-cell chronic lymphocytic leukaemia",
+    "year": 2022
+  },
+  "35111836": {
+    "first_author": "Lee GW",
+    "journal": "Front Vet Sci",
+    "title": "Case Report: Long-Term Survival of a Dog With Chronic Lymphocytic Leukemia Treated With Chlorambucil, Prednisolone, and Imatinib",
+    "year": 2021
+  },
   "35141905": {
     "first_author": "Enright",
     "journal": "Vet Surg",
     "title": "Short- and long-term survival after adrenalectomy in 53 dogs with pheochromocytomas with or without alpha-blocker therapy",
+    "year": 2022
+  },
+  "35249530": {
+    "first_author": "Forward AK",
+    "journal": "BMC Vet Res",
+    "title": "Clinical presentation, diagnostic findings and outcome of dogs undergoing surgical resection for intracranial meningioma: 101 dogs",
     "year": 2022
   },
   "35265192": {
@@ -1355,6 +1817,12 @@
     "title": "Patterns of Use, Outcomes, and Resource Utilization among Recipients of Commercial Axicabtagene Ciloleucel and Tisagenlecleucel for Relapsed/Refractory Aggressive B Cell Lymphomas",
     "year": 2022
   },
+  "35939428": {
+    "first_author": "Culp WTN",
+    "journal": "PLoS One",
+    "title": "Evaluation of the use of a novel bioabsorbable polymer drug-eluting microsphere for transarterial embolization of hepatocellular neoplasia in dogs",
+    "year": 2022
+  },
   "36037240": {
     "first_author": "Beckers",
     "journal": "PLoS One",
@@ -1367,10 +1835,34 @@
     "title": "In vitro chemosensitivity of a canine tumor venereal transmissible cancer cell line.",
     "year": 2022
   },
+  "36077972": {
+    "first_author": "Candido MV",
+    "journal": "Animals (Basel)",
+    "title": "Can Chromoendoscopy Improve the Early Diagnosis of Gastric Carcinoma in Dogs?",
+    "year": 2022
+  },
+  "36153810": {
+    "first_author": "Matsuyama A",
+    "journal": "Vet Comp Oncol",
+    "title": "Treatment of myeloid neoplasia with doxorubicin and cytarabine in 11 dogs",
+    "year": 2023
+  },
   "36297197": {
     "first_author": "Petrie-Hanson",
     "journal": "Pathogens",
     "title": "Trained Immunity Provides Long-Term Protection against Bacterial Infections in Channel Catfish",
+    "year": 2022
+  },
+  "36323269": {
+    "first_author": "Plavec T",
+    "journal": "Tierarztl Prax Ausg K Kleintiere Heimtiere",
+    "title": "[Clinicopathologic characteristics, postoperative outcome, and prognostic factors in dogs with primary pulmonary carcinomas - A retrospective study of 61 dogs]",
+    "year": 2022
+  },
+  "36324112": {
+    "first_author": "Tani H",
+    "journal": "BMC Vet Res",
+    "title": "A feline case of multiple myeloma treated with bortezomib",
     "year": 2022
   },
   "36329600": {
@@ -1391,6 +1883,12 @@
     "title": "Parenchymal border macrophages regulate the flow dynamics of the cerebrospinal fluid",
     "year": 2022
   },
+  "36356060": {
+    "first_author": "Muscatello LV",
+    "journal": "Vet Sci",
+    "title": "HER2 Overexpression and Cytogenetical Patterns in Canine Mammary Carcinomas",
+    "year": 2022
+  },
   "36356074": {
     "first_author": "Pellin",
     "journal": "Vet Sci",
@@ -1409,6 +1907,12 @@
     "title": "Sensitivity of canine hematological cancers to BH3 mimetics",
     "year": 2023
   },
+  "36477686": {
+    "first_author": "Yamasaki H",
+    "journal": "In Vitro Cell Dev Biol Anim",
+    "title": "Establishment and characterization of urothelial carcinoma cell lines with and without BRAF mutation (V595E) in dogs",
+    "year": 2022
+  },
   "36583463": {
     "first_author": "Scheemaeker",
     "journal": "Vet Comp Oncol",
@@ -1419,6 +1923,12 @@
     "first_author": "Cloquell",
     "journal": "J Immunother Cancer",
     "title": "Systemic cellular viroimmunotherapy for canine high-grade gliomas",
+    "year": 2022
+  },
+  "36644324": {
+    "first_author": "Ammons DT",
+    "journal": "Cancer Res Commun",
+    "title": "Reprogramming the Canine Glioma Microenvironment with Tumor Vaccination plus Oral Losartan and Propranolol Induces Objective Responses",
     "year": 2022
   },
   "36644619": {
@@ -1439,6 +1949,18 @@
     "title": "Retrospective Study of T Cell Leukaemia (Large Granular Lymphocyte Variant) in Dogs Associated with Suspected Immune-Mediated Cytopaenia(s) in the Absence of Peripheral Lymphocytosis",
     "year": 2023
   },
+  "3679965": {
+    "first_author": "Church EM",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Colorectal adenocarcinoma in dogs: 78 cases (1973-1984)",
+    "year": 1987
+  },
+  "36804838": {
+    "first_author": "Murphy JD",
+    "journal": "Vet Immunol Immunopathol",
+    "title": "Characterization of expression and prognostic implications of transforming\u00a0growth factor beta, programmed death-ligand 1, and T regulatory cells in canine histiocytic sarcoma",
+    "year": 2023
+  },
   "36899719": {
     "first_author": "Fonti",
     "journal": "Animals (Basel)",
@@ -1451,10 +1973,28 @@
     "title": "Artificial intelligence velocimetry reveals in vivo flow rates, pressure gradients, and shear stresses in murine perivascular flows",
     "year": 2023
   },
+  "37079639": {
+    "first_author": "Thomas R",
+    "journal": "PLoS Genet",
+    "title": "Whole exome sequencing analysis of canine urothelial carcinomas without BRAF V595E mutation: Short in-frame deletions in BRAF and MAP2K1 suggest alternative mechanisms for MAPK pathway disruption",
+    "year": 2023
+  },
+  "37174569": {
+    "first_author": "Kijan C",
+    "journal": "Animals (Basel)",
+    "title": "The Histopathological Characteristic of Gastric Carcinoma in the Belgian Tervueren and Groenendael Dog: A Comparison of Two Classification Methods",
+    "year": 2023
+  },
   "37175843": {
     "first_author": "Packeiser",
     "journal": "Int J Mol Sci",
     "title": "MDR1 Inhibition Reverses Doxorubicin-Resistance in Six Doxorubicin-Resistant Canine Prostate and Bladder Cancer Cell Lines",
+    "year": 2023
+  },
+  "37194422": {
+    "first_author": "Petrelli A",
+    "journal": "J Vet Intern Med",
+    "title": "Serum insulin concentration in dogs with insulinoma as a clinical marker for presence of metastasis at the time of diagnosis",
     "year": 2023
   },
   "37211857": {
@@ -1481,10 +2021,28 @@
     "title": "A systemically administered detoxified TLR4 agonist displays potent antitumor activity and an acceptable tolerance profile in preclinical models",
     "year": 2023
   },
+  "37225157": {
+    "first_author": "Griffin MA",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Short- and long-term outcomes associated with anal sacculectomy in dogs with massive apocrine gland anal sac adenocarcinoma",
+    "year": 2023
+  },
+  "37257826": {
+    "first_author": "Griffin MA",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Grade shifts in recurrent canine soft tissue sarcomas and mast cell tumors",
+    "year": 2023
+  },
   "37264158": {
     "first_author": "Holstein-R\u00f8nsbo",
     "journal": "Nat Neurosci",
     "title": "Glymphatic influx and clearance are accelerated by neurovascular coupling",
+    "year": 2023
+  },
+  "37277928": {
+    "first_author": "Teddy L",
+    "journal": "Vet Comp Oncol",
+    "title": "Cyclical 10-day dosing of melphalan for canine multiple myeloma",
     "year": 2023
   },
   "37376422": {
@@ -1577,6 +2135,12 @@
     "title": "Genetic abnormalities assist in pathological diagnosis and EBV-positive cell density impact survival in Chinese angioimmunoblastic T-cell lymphoma patients",
     "year": 2023
   },
+  "38133215": {
+    "first_author": "Rinaldi V",
+    "journal": "Vet Sci",
+    "title": "Vinorelbine as First-Line Treatment in Stage IV Canine Primary Pulmonary Carcinoma",
+    "year": 2023
+  },
   "38135509": {
     "first_author": "Schlein",
     "journal": "J Pharmacol Exp Ther",
@@ -1655,6 +2219,12 @@
     "title": "Population Pharmacokinetics, Pharmacodynamics and Safety Properties of Trametinib in Dogs With Cancer: A Phase I Dose Escalating Clinical Trial",
     "year": 2024
   },
+  "38928157": {
+    "first_author": "Paiva F",
+    "journal": "Int J Mol Sci",
+    "title": "Immunohistochemical Expression of Human Epidermal Growth Factor Receptor 2 and Ki67 in Apocrine Gland Anal Sac Adenocarcinoma",
+    "year": 2024
+  },
   "38961691": {
     "first_author": "Parker",
     "journal": "J Vet Intern Med",
@@ -1709,6 +2279,12 @@
     "title": "Immunological responses and clinical outcomes in dogs with osteosarcoma receiving standard therapy and a Listeria vaccine expressing HER2",
     "year": 2025
   },
+  "39972078": {
+    "first_author": "Nagashima Y",
+    "journal": "Sci Rep",
+    "title": "Establishment of an experimental model of canine apocrine gland anal sac adenocarcinoma organoid culture using a three-dimensional culture method",
+    "year": 2025
+  },
   "39973216": {
     "first_author": "Chalfon",
     "journal": "J Small Anim Pract",
@@ -1739,6 +2315,18 @@
     "title": "Effects of trastuzumab emtansine on canine osteosarcoma cells",
     "year": 2025
   },
+  "40149290": {
+    "first_author": "Engleberg AI",
+    "journal": "Cancers (Basel)",
+    "title": "Transcriptome Analysis of Canine Histiocytic Sarcoma Tumors and Cell Lines Reveals Multiple Targets for Therapy",
+    "year": 2025
+  },
+  "40177677": {
+    "first_author": "Arnold SA",
+    "journal": "Front Vet Sci",
+    "title": "Immunotherapy yields breed-specific worst survival outcomes among three investigated therapies in French bulldogs with high-grade glioma",
+    "year": 2025
+  },
   "40226939": {
     "first_author": "Delgado-Bonet",
     "journal": "Mol Pharm",
@@ -1755,6 +2343,12 @@
     "first_author": "Vigevani",
     "journal": "Vet Comp Oncol",
     "title": "Vinorelbine as a Rescue Treatment for Canine Histiocytic Sarcoma: A Multicentre Retrospective Study of 18 Dogs",
+    "year": 2025
+  },
+  "40281651": {
+    "first_author": "Treggiari E",
+    "journal": "J Small Anim Pract",
+    "title": "Evaluation of lung lobectomy and adjuvant treatment for primary pulmonary carcinoma in dogs: 89 cases (2005-2022)",
     "year": 2025
   },
   "40373651": {
@@ -1833,6 +2427,12 @@
     "first_author": "Primarizky",
     "journal": "Vet Sci",
     "title": "Exportin 1 (XPO1) Expression and Effectiveness of XPO1 Inhibitor Against Canine Lymphoma Cell Lines",
+    "year": 2025
+  },
+  "40891092": {
+    "first_author": "Steele MME",
+    "journal": "J Vet Intern Med",
+    "title": "A Multicenter, Retrospective Analysis of Long-Term Survival in 255 Dogs With Pheochromocytoma Treated With Alpha-Adrenoreceptor Antagonists or Surgery (2010-2021)",
     "year": 2025
   },
   "40912739": {
@@ -1930,6 +2530,12 @@
     "journal": "J Vet Med Sci",
     "title": "Combination effect of Exportin 1 inhibitor (KPT-335) with doxorubicin or vincristine in canine lymphoma cell lines",
     "year": 2026
+  },
+  "41286885": {
+    "first_author": "Muscatello LV",
+    "journal": "BMC Vet Res",
+    "title": "Tumor immune microenvironment and immune phenotypes in PD-L1-tested canine urothelial carcinoma",
+    "year": 2025
   },
   "41319895": {
     "first_author": "Wilson",
@@ -2357,6 +2963,12 @@
     "title": "Serial Nasal Lavage Reveals Early Stereotactic Body Radiation-Therapy-Associated Immune Dynamics in Dogs with Sinonasal Carcinoma",
     "year": 2026
   },
+  "6266116": {
+    "first_author": "Patnaik AK",
+    "journal": "Vet Pathol",
+    "title": "Canine hepatocellular carcinoma",
+    "year": 1981
+  },
   "6410857": {
     "first_author": "Salcman",
     "journal": "AJNR Am J Neuroradiol",
@@ -2375,6 +2987,12 @@
     "title": "Effects of apparently nontoxic doses of digoxin on ventricular ectopy after direct-current electrical shocks in dogs",
     "year": 1981
   },
+  "7404966": {
+    "first_author": "Patnaik AK",
+    "journal": "Vet Pathol",
+    "title": "Canine hepatic neoplasms: a clinicopathologic study",
+    "year": 1980
+  },
   "7529085": {
     "first_author": "Kurzman",
     "journal": "Cancer Biother",
@@ -2391,6 +3009,12 @@
     "first_author": "H\u00f8y",
     "journal": "Spine (Phila Pa 1976)",
     "title": "Regional blood flow, plasma volume, and vascular permeability in the spinal cord, the dural sac, and lumbar nerve roots",
+    "year": 1994
+  },
+  "7983623": {
+    "first_author": "Knapp DW",
+    "journal": "J Vet Intern Med",
+    "title": "Piroxicam therapy in 34 dogs with transitional cell carcinoma of the urinary bladder",
     "year": 1994
   },
   "8028478": {
@@ -2465,6 +3089,18 @@
     "title": "Normal viability and altered pharmacokinetics in mice lacking mdr1-type (drug-transporting) P-glycoproteins",
     "year": 1997
   },
+  "9225787": {
+    "first_author": "Robben JH",
+    "journal": "J Nucl Med",
+    "title": "In vitro and in vivo detection of functional somatostatin receptors in canine insulinomas",
+    "year": 1997
+  },
+  "9364229": {
+    "first_author": "Kuntz CA",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Prognostic factors for surgical treatment of soft-tissue sarcomas in dogs: 75 cases (1986-1996)",
+    "year": 1997
+  },
   "9452971": {
     "first_author": "Saitoh",
     "journal": "J Pharm Sci",
@@ -2475,6 +3111,12 @@
     "first_author": "DeAngelis",
     "journal": "J Neurooncol",
     "title": "Current diagnosis and treatment of leptomeningeal metastasis",
+    "year": 1998
+  },
+  "9754539": {
+    "first_author": "Gr\u00f6ne A",
+    "journal": "Vet Pathol",
+    "title": "Dependence of humoral hypercalcemia of malignancy on parathyroid hormone-related protein expression in the canine anal sac apocrine gland adenocarcinoma (CAC-8) nude mouse model",
     "year": 1998
   },
   "9754986": {

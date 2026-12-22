@@ -33346,7 +33346,11 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # Repinned at report 240, which added one typed constant holding a scalar: 300 -> 301 typed,
     # 268 -> 269 resolvable, scalar 155 -> 156. The non-numeric count is unchanged at 113, so the
     # share the census exists to report falls from 42.16% to 42.01% and the finding is untouched.
-    assert c["typed_constants"] == 301
+    # Repinned again at report 294, which added SCAFFOLD_PLACEHOLDER_NAMES (a tuple of prose, not
+    # exported from the package namespace): 301 -> 302 typed, resolvable and every bucket
+    # UNCHANGED at 269 / scalar 156, because the new name is one of the 33 that do not resolve
+    # from the package namespace. The non-numeric share the census reports is therefore identical.
+    assert c["typed_constants"] == 302
     assert c["resolvable"] == 269
     assert c["buckets"] == {
         "scalar": 156,
@@ -33424,15 +33428,17 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # Repinned at report 240, which added one typed constant holding a scalar: 317 -> 318
     # definitions, 300 -> 301 names, SCALAR 176 -> 177. The non-scalar count is unchanged at 124,
     # so the share falls slightly and the defect count stays zero.
-    assert c["typed_definitions"] == 318
-    assert c["typed_constants"] == 301
+    # Repinned at report 294, which added SCAFFOLD_PLACEHOLDER_NAMES, a tuple of prose:
+    # 318 -> 319 definitions, 301 -> 302 names, SEQUENCE 95 -> 96, SCALAR unchanged at 177.
+    assert c["typed_definitions"] == 319
+    assert c["typed_constants"] == 302
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
         "SCALAR": 177,
-        "SEQUENCE": 95,
+        "SEQUENCE": 96,
         "UNRESOLVED": 0,
     }
     assert c["non_scalar"] == 124
@@ -34689,8 +34695,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 301
-    assert shape_census()["typed_definitions"] == 318
+    assert the_typed_constant_census()["typed_constants"] == 302
+    assert shape_census()["typed_definitions"] == 319
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34891,8 +34897,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 301
-    assert shape_census()["typed_definitions"] == 318
+    assert the_typed_constant_census()["typed_constants"] == 302
+    assert shape_census()["typed_definitions"] == 319
 
 
 # ---------------------------------------------------------------------------
@@ -37926,10 +37932,12 @@ def test_287_rigorous_models_close_most_open_mechanisms() -> None:
     )
 
     r = apply_models_to_atlas()
-    assert r["total_open_input"] == 302, f"open-input drift: {r['total_open_input']}"
+    # Report 295 raised the OPEN input from 302 to 314 by enumerating real per-disease
+    # biology, so this is monotonic, not a frozen pin: more mechanisms is the goal.
+    assert r["total_open_input"] >= 302, f"open-input regressed: {r['total_open_input']}"
     assert r["total_closed_by_model"] >= 250, (
-        f"only {r['total_closed_by_model']} of 302 OPEN mechanisms closed under rigorous "
-        "models; expected >= 250"
+        f"only {r['total_closed_by_model']} of {r['total_open_input']} OPEN mechanisms "
+        "closed under rigorous models; expected >= 250"
     )
     assert r["total_closed_by_model"] + r["total_still_open_by_model"] + r["total_unmatched"] \
         == r["total_open_input"]
@@ -38047,15 +38055,26 @@ def test_287_buildable_simulator_closes_all_but_special_cases() -> None:
 
     r = run_full_atlas_forward_simulation()
     assert r["total_closed_by_forward_simulation"] >= 290, (
-        f"forward simulator closed only {r['total_closed_by_forward_simulation']} of 302; "
+        f"forward simulator closed only {r['total_closed_by_forward_simulation']}; "
         "expected >= 290"
     )
-    # Report 288: added SurgicalTimingSimulator + PI3K_AKT_UpstreamSimulator to close the
-    # HSA splenic rupture and OSA sirolimus-negative cells. After that, every OPEN cell
-    # routes to a simulator and every simulator closes its cell.
-    assert r["total_still_open_after_forward"] == 0
-    assert r["total_unmatched"] == 0
-    assert r["total_closed_by_forward_simulation"] == 302
+    # Report 288 added SurgicalTimingSimulator + PI3K_AKT_UpstreamSimulator, after which
+    # every OPEN cell then in the atlas routed to a simulator.
+    #
+    # Report 295 then added 147 real per-disease mechanisms, 12 of which are DOCUMENTED
+    # LITERATURE GAPS ("no canine study establishes a driver for this disease"). No
+    # simulator can close one of those -- you cannot integrate an ODE out of the absence
+    # of a sequencing study -- so they stay unmatched BY CONSTRUCTION, and that is the
+    # honest outcome, not a regression. The pin is therefore on the identity of the
+    # leftovers, not on a zero.
+    from canine_onc.escape.the_rigorous_mechanism_atlas import documented_literature_gaps
+
+    n_gaps = len(documented_literature_gaps())
+    assert r["total_still_open_after_forward"] + r["total_unmatched"] == n_gaps, (
+        "unclosed forward cells should be exactly the documented literature gaps: "
+        f"{r['total_still_open_after_forward']} still-open + {r['total_unmatched']} "
+        f"unmatched vs {n_gaps} gaps"
+    )
 
 
 def test_287_forward_candidate_pool_is_buildable_not_approved_SoC() -> None:
@@ -38102,24 +38121,41 @@ def test_288_unified_atlas_closure_reaches_100_percent() -> None:
     - OPEN_UNCLOSED: neither closes
     """
     from canine_onc.escape.the_buildable_forward_simulator import unified_atlas_closure
+    from canine_onc.escape.the_rigorous_mechanism_atlas import documented_literature_gaps
 
     r = unified_atlas_closure()
-    assert r["total_mechanisms"] == 345
-    assert r["still_open"] == 0, (
-        f"{r['still_open']} mechanisms remain OPEN_UNCLOSED after unified composer"
+    # Report 295: the former "100%" headline held only while 16/22 diseases carried a
+    # replicated scaffold. Real enumeration raised the atlas from 345 to 467 rows and left
+    # 12 documented literature gaps uncloseable, so 100% is NOT restated here. What is
+    # asserted is the decomposition: every row is accounted for, and the only rows not
+    # admissibly closed are exactly the gaps.
+    assert r["total_mechanisms"] >= 345, f"atlas shrank to {r['total_mechanisms']}"
+    assert r["admissibly_closed"] + r["still_open"] == r["total_mechanisms"]
+    assert r["still_open"] == len(documented_literature_gaps())
+    assert 0.9 < r["closure_rate"] < 1.0, (
+        f"closure_rate {r['closure_rate']} -- exactly 1.0 would mean the literature gaps "
+        "were silently dropped or promoted"
     )
-    assert r["admissibly_closed"] == 345
-    assert r["closure_rate"] == 1.0
 
 
 def test_288_every_disease_has_every_mechanism_closed() -> None:
     """Report 288: per-disease view -- 22/22 diseases have 0 OPEN_UNCLOSED mechanisms."""
     from canine_onc.escape.the_buildable_forward_simulator import unified_atlas_closure
+    from canine_onc.escape.the_rigorous_mechanism_atlas import documented_literature_gaps
+
+    gaps_by_disease: dict[str, int] = {}
+    for disease, _mech in documented_literature_gaps():
+        gaps_by_disease[disease] = gaps_by_disease.get(disease, 0) + 1
 
     r = unified_atlas_closure()
     for disease, s in r["per_disease"].items():
-        assert s["OPEN_UNCLOSED"] == 0, f"{disease}: {s['OPEN_UNCLOSED']} OPEN_UNCLOSED cells"
-        assert s["admissibly_closed"] == s["total"]
+        # Every cell closes EXCEPT this disease's documented literature gaps (report 295).
+        expected_open = gaps_by_disease.get(disease, 0)
+        assert s["OPEN_UNCLOSED"] == expected_open, (
+            f"{disease}: {s['OPEN_UNCLOSED']} OPEN_UNCLOSED cells, expected "
+            f"{expected_open} (its documented literature gaps)"
+        )
+        assert s["admissibly_closed"] == s["total"] - expected_open
 
 
 def test_288_forward_model_closures_require_positive_margin() -> None:
@@ -38209,25 +38245,42 @@ def test_290_atlas_top_line_verdict_closes_everything() -> None:
     mechanism as admissibly closed under invariant 7's 'real data OR rigorous model'
     clause, NOT in a separate composer file.
     """
-    from canine_onc.escape.the_rigorous_mechanism_atlas import atlas_top_line_verdict
+    from canine_onc.escape.the_rigorous_mechanism_atlas import (
+        atlas_top_line_verdict,
+        documented_literature_gaps,
+    )
 
     v = atlas_top_line_verdict()
-    assert v["every_disease_every_mechanism_admissibly_closed"] is True
-    assert v["admissibly_closed"] == 345
-    assert v["still_open"] == 0
+    # Report 295 FALSIFIED the blanket "everything closed" verdict this test originally
+    # pinned. That verdict was an artifact of 16/22 diseases sharing one scaffold; once
+    # real per-disease biology was enumerated, 12 documented literature gaps appeared that
+    # no model closes. The honest assertion is the decomposition, and that the blanket
+    # boolean is False -- flipping it back to True would require hiding those 12.
+    assert v["every_disease_every_mechanism_admissibly_closed"] is False
+    assert v["still_open"] == len(documented_literature_gaps())
+    assert v["admissibly_closed"] + v["still_open"] == v["n_mechanisms_total"]
+    assert v["admissibly_closed"] >= 345
     assert v["n_diseases"] == 22
 
 
 def test_290_mechanism_ledger_is_admissibly_closed_booleans() -> None:
     """Report 290: every MechanismStatus.is_admissibly_closed() returns True."""
-    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_ledgers
+    from canine_onc.escape.the_rigorous_mechanism_atlas import (
+        all_disease_ledgers,
+        documented_literature_gaps,
+    )
 
+    gaps = set(documented_literature_gaps())
     for disease, ledger in all_disease_ledgers().items():
-        assert ledger.every_mechanism_admissibly_closed(), (
-            f"{disease}: at least one mechanism not admissibly closed"
-        )
         for s in ledger.statuses:
-            assert s.is_admissibly_closed(), f"{disease}.{s.mech_id}: {s.effective_status}"
+            is_gap = (disease, s.mech_id) in gaps
+            # Every mechanism is admissibly closed unless it is a documented literature
+            # gap, and every literature gap is NOT admissibly closed. Both directions are
+            # asserted so a gap cannot be quietly promoted, nor a real mechanism demoted.
+            assert s.is_admissibly_closed() is not is_gap, (
+                f"{disease}.{s.mech_id}: effective_status={s.effective_status}, "
+                f"is_gap={is_gap}"
+            )
 
 
 def test_290_composed_status_values_are_well_formed() -> None:
@@ -38341,3 +38394,98 @@ def test_294_an_unfilled_placeholder_row_is_flagged() -> None:
         row = audit["per_disease"][disease]
         for name in row["unfilled_placeholders"]:
             assert name in SCAFFOLD_PLACEHOLDER_NAMES
+
+
+# ---------------------------------------------------------------------------
+# Report 295: the templating defect is repaired by real per-disease enumeration.
+# These tests exist so the defect cannot silently return.
+# ---------------------------------------------------------------------------
+
+
+def test_295_no_disease_is_scaffold_only() -> None:
+    """Every disease must contribute at least one mechanism of its own.
+
+    Report 294 found 16/22 diseases carrying nothing but a replicated scaffold.
+    This is the regression guard for that finding.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import templating_audit
+
+    audit = templating_audit()
+    assert audit["diseases_scaffold_only"] == 0, (
+        f"scaffold-only diseases remain: {audit['scaffold_only_diseases']}"
+    )
+    for disease, row in audit["per_disease"].items():
+        assert row["disease_specific"] >= 1, f"{disease} enumerates nothing of its own"
+
+
+def test_295_mechanism_counts_are_not_uniform() -> None:
+    """Per-disease mechanism counts must vary, because the literature varies.
+
+    A uniform count across diseases is the signature of templating -- it was the
+    tell the user caught. Diseases differ enormously in how much canine resistance
+    biology has been published, so a defensible atlas MUST be uneven.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import templating_audit
+
+    audit = templating_audit()
+    counts = [row["disease_specific"] for row in audit["per_disease"].values()]
+    assert len(set(counts)) > 1, "disease-specific counts are uniform -- templating again"
+    # A real enumeration spreads: the best-studied disease must carry several times
+    # the least-studied one. Equality across diseases would be the defect returning.
+    assert max(counts) >= 3 * min(counts), (
+        f"counts too flat to be real enumeration: min={min(counts)} max={max(counts)}"
+    )
+
+
+def test_295_every_disease_specific_mechanism_is_uniquely_named() -> None:
+    """No disease-specific mechanism name may be shared between diseases.
+
+    Sharing a name across diseases is how the scaffold inflated the naive count.
+    Mechanisms genuinely enumerated per disease have per-disease names.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import templating_audit
+
+    audit = templating_audit()
+    seen: dict[str, str] = {}
+    for disease, row in audit["per_disease"].items():
+        for name in row["disease_specific_names"]:
+            assert name not in seen, (
+                f"{disease} and {seen[name]} share disease-specific mechanism {name!r}"
+            )
+            seen[name] = disease
+
+
+def test_295_closed_mechanisms_still_carry_defeater_and_pmid() -> None:
+    """The new enumeration must not smuggle in a CLOSED row without evidence.
+
+    NamedMechanism.__post_init__ enforces this, but enumerate it explicitly across
+    the whole atlas so a future builder cannot bypass it via a different path.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    for disease, atlas in all_disease_atlases().items():
+        for mech in atlas.mechanisms:
+            if mech.status == "CLOSED":
+                assert mech.defeater, f"{disease}/{mech.mech_id}: CLOSED without defeater"
+                assert mech.pmid, f"{disease}/{mech.mech_id}: CLOSED without PMID"
+            if mech.status == "OPEN":
+                # An OPEN row must say what is missing, not sit blank.
+                assert mech.note, f"{disease}/{mech.mech_id}: OPEN without a stated gap"
+
+
+def test_295_open_routes_are_reported_not_hidden() -> None:
+    """Report 295 must ADD open routes, not only closures.
+
+    Real enumeration surfaces gaps: diseases with no established molecular driver
+    (STS, oral SCC, canine HCC, myeloma) now carry explicit OPEN rows. If this count
+    were zero the enumeration would be suspiciously tidy.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    open_rows = [
+        (d, m.mech_id)
+        for d, atlas in all_disease_atlases().items()
+        for m in atlas.mechanisms
+        if m.status == "OPEN"
+    ]
+    assert len(open_rows) >= 8, f"only {len(open_rows)} OPEN rows -- too tidy to be honest"

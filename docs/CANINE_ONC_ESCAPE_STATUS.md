@@ -9784,3 +9784,141 @@ is-a-path-not-an-outcome, competing risks (hypercalcaemia, catecholamine crisis,
 urinary obstruction, rupture, degranulation, hepatic failure), and the taxonomy-tier bar/kill limit.
 Detector pins unchanged (301/318, collide 19; prose_only 11 with pinned set intact; citation 398/398).
 CP-258.
+
+---
+
+## Report 295 — real per-disease enumeration replaces the scaffold
+
+**Provenance note (AGENTS.md repo conventions).** The mechanisms recorded in this section
+were **not ported from a sibling branch**. They were enumerated in-session against PubMed,
+one PMID at a time, for the diseases report 294 found to be carrying nothing but a
+replicated generic scaffold. Where a mechanism rests on a sibling-branch number it is
+credited in the module docstring of `the_rigorous_mechanism_atlas.py` as before; nothing in
+this section has that provenance.
+
+### The defect this repairs
+
+Report 294 recorded that 16 of 22 diseases shared a **byte-identical 15-row tuple**. The
+naive summed count (345) was an **8.6× inflation** of the defensible count (40). The signal
+that exposed it was uniformity: every disease had the same number of mechanisms.
+
+### State after repair
+
+| | before | after |
+|---|---|---|
+| diseases contributing zero mechanisms of their own | 16 / 22 | **0 / 22** |
+| distinct disease-specific mechanisms | 25 | **147** |
+| defensible total (specific + one scaffold copy) | 40 | **162** |
+| per-disease range | 0–15 | **1–15** |
+| OPEN rows | — | **314** |
+| PMIDs cited / records committed / defects | 415 / 415 / 0 | **522 / 522 / 0** |
+
+`templating_audit()` is the detector; `test_295_no_disease_is_scaffold_only`,
+`test_295_mechanism_counts_are_not_uniform` and
+`test_295_every_disease_specific_mechanism_is_uniquely_named` are the regression guards.
+
+### Mechanisms added, by disease
+
+- **urothelial (10)** — BRAF V595E→CCL17→Treg (33205710); BRAFi-refractory despite V595E
+  (42775191); V595E-negative BRAF exon-12 / MAP2K1 deletions (37079639); p38/JNK PGE2
+  bypass (32385388); piroxicam not directly cytotoxic (7983623); prostatic sanctuary
+  (25619518); malignant ureteral obstruction (21492045); only 22% PD-L1+ (41286885);
+  gemcitabine negative (21492043); no acquired BRAF resistance mutation reported — OPEN.
+- **agasaca (7)** — PTHrP humoral lethality isolated by the CAC-8 Lo-Ca variant (9754539);
+  hypercalcemia predicts toceranib failure (31977135); locoregional not metastatic death
+  (30938616); platinum associated with *shorter* DFI (25835172); nodal metastasis not
+  margins governs failure (25835172 + 37225157); lineage-intrinsic carboplatin/lapatinib
+  resistance across 10 organoids (39972078); HER2+ in only 45% (38928157).
+- **insulinoma (7)** — streptozotocin's on-target β-cell toxicity *is* the failure mode
+  (23600734); STZ efficacy not significant (12322919); persistent post-op hypoglycemia
+  governs survival (32558184); partial somatostatin escape despite a single uniform SSTR
+  (9225787); insulin a failed biomarker (37194422); paraneoplastic neuropathy — OPEN;
+  no somatic driver established — OPEN.
+- **mammary (8)** — ESR1 methylation does **not** transfer, canine CpG island is
+  intragenic (29566609); ER/PR loss with invasion (16054892); HER2 amplified in only 8/90
+  (36356060); intrinsic pre-treatment P-gp 52% / BCRP 74.5% in chemo-naive tumours
+  (33801360); IMC rewires COX-2 to VEGF-D/VEGFR-3 (23489848); metastases *downregulate*
+  EGFR/FGFR1/PDGFR/TGFBR (21112801); germline BRCA1/2 in English Springer Spaniels
+  (19887619); no randomized adjuvant benefit — OPEN.
+- **histiocytic sarcoma (11)** — PTPN11 hotspot 56.75% (32212266); G503V non-druggable
+  allele (31339650); KRAS Q61H downstream bypass (31277422); MAPK-wild-type subset
+  (32212266 + 40149290); germline MTAP-CDKN2A in 96% of affected BMD (22623710);
+  hemophagocytic variant lomustine-refractory, MST 24 d (30478839); CCNU ceiling ORR 29%
+  (21155191); TP53 AT-insertion subclonal and non-predictive (30852355); TGF-β/Treg not
+  PD-L1 (36804838); CNS sanctuary, median survival **3 days** (25711602); anthracycline
+  rescue ceiling (28621004).
+- **multiple myeloma (6)** — Bence-Jones + hypercalcemia (3721983, no DOI); free light
+  chains nephrotoxic (33634914); renal disease + NLR, *conflicting* with 3721983 (29566439);
+  hyperviscosity / retinal detachment (37277928); melphalan resistance not cross-resistant
+  to acyclic nucleotide phosphonates, CR >1047 d (24460928); no molecular driver — OPEN.
+- **leukemia (8)** — CD34+ progenitor MST 16 d (18346150); CD8 >30,000/µL threshold
+  (18346150); large-cell CD21+ (18346150); Boxer unmutated-IGHV B-CLL with biased
+  IGHV3-41/3-67 (29385200 + 33998726); Richter transformation into CNS on an identical TCR
+  clone (32215932); infection-forced treatment interruption (35099125); cardiotoxicity caps
+  myeloid therapy (36153810); no canine BCR-ABL/TKI resistance literature — OPEN.
+- **soft tissue sarcoma (8)** — grade-dependent marginal-excision failure 7/34/75%
+  (19429989); margin predicts recurrence but **mitotic rate predicts metastasis** (9364229,
+  no DOI); recurrence does *not* significantly reduce survival (19429989); adjuvant
+  doxorubicin fails in grade 3 (16279389); metronomic cyclophosphamide + piroxicam succeeds
+  where dose-intensity fails (18976288); grade shift on recurrence destabilises grade-based
+  decisions (37257826); PWT recurs late, 0.02→0.24 at 6 mo→3 y (22092634); no driver
+  target — OPEN.
+- **hepatocellular carcinoma (7)** — massive-morphology selection bias (7404966 + 15521445);
+  metastatic phenotype in non-massive patterns, 61% vs 4.8% (6266116); hilar/right-divisional
+  sanctuary, 12.1% 30-day mortality (30663081); margin status does **not** predict outcome
+  (30663081); hepatic-artery-dominant perfusion sanctuary (30565353); TACE the only agent
+  with effect (35939428); no resistance target established — OPEN.
+- **pulmonary carcinoma (7)** — HER2 V659E in 38% of adenocarcinoma but 0/11 adenosquamous
+  (31431454); HER2-wild-type intrinsic resistance, >12× IC50 (31431454); tracheobronchial
+  nodal metastasis 41 d vs 570 d (36323269 + 40281651); hilar location (36323269); size
+  threshold (40281651); adjuvant chemotherapy does not rescue lobectomy (40281651);
+  vinorelbine response without durability (38133215 + 25970220).
+- **gastric/intestinal carcinoma (7)** — annular growth form 1.6 mo vs 32 mo (3679965, no
+  DOI); Lauren diffuse-type in Belgian Tervueren (37174569); white-light endoscopy misses
+  the tumour, chromoendoscopy recovers 15/17 (36077972); occult metaplasia-dysplasia
+  sequence (33563310); adjuvant chemo **and** NSAIDs both fail (30605388); baseline
+  intraepithelial T-cell exclusion (33712002); approach-dependent surgical mortality
+  (18986308).
+- **pheochromocytoma (6)** — somatic SDHD/SDHB mutation, n=6+2 so PARTIAL (24813157 +
+  31052272); SDHB protein loss 82% (32957698); caudal vena cava tumour thrombus
+  (31034643 + 23725435); **phenoxybenzamine benefit does not replicate** — Herrera 2008
+  48%→13% p=.014 (18783351) vs Piegols 2023 n=302 p=0.730 (37652746), recorded as an
+  unresolved contradiction; α-blockade controls catecholamines not tumour (40891092);
+  systemic therapy cytostatic and short-lived, MIBG n=1 and *not* entered (39973216).
+- **nasal carcinoma (7)** — in-field radioresistant subvolume, 12/16 failures inside D95
+  (33660342); non-reoxygenating hypoxic subvolume, sarcomas fail to reoxygenate (24685446);
+  cribriform-plate sanctuary, and WHO staging has no prognostic value (19507402); COX-2 in
+  81% but firocoxib RCT negative (15200266 + 25703137); histology-specific chemoresistance,
+  SCC 59 d (30146732); re-irradiation toxicity ceiling, 73% adverse events (35023604); no
+  driver literature — OPEN.
+- **oral SCC (6)** — tonsillar subsite dies of distant metastasis despite 66.7% CR
+  (42785358); occult synchronous tonsillar SCC, n=2 (30510311, no DOI); ZEB2 partial EMT
+  with coincident PD-L1/CTLA-4 rise (33142242); masitinib *induces* COX-2 and piroxicam
+  blocks it (24631063); incomplete margin, 181 d vs 2051 d, histology-specific rescue
+  (29911943); no molecular resistance mechanism — OPEN.
+- **thyroid carcinoma (8)** — 27% medullary fraction, non-uptake an explicitly **labelled
+  inference** (25231196 + 12126151); human drivers do not transfer, no BRAF/RET/PIK3CA/
+  PTEN/RAS (25231196); PI3K/Akt is the canine axis (25231196); organoid pan-resistance,
+  not efflux (36583463); I-131 failure tracks delivered activity and uptake ratio
+  (40467525); metastatic stage not site, ectopic excluded (16910854); competing risk of
+  unrelated death, 19/39 (33993605); no acquired NIS/TPO loss measured — OPEN.
+- **CNS tumour (9)** — CD200 checkpoint, 12.7 vs 6.36 mo (31624103); **pre-existing
+  anti-adenoviral immunity from routine CAV vaccination**, a dog-specific route with no
+  human counterpart (36600663); CSF-space leak defeats CED (20488958); geometric
+  under-coverage of CED cytotoxins, median 70% (32812637); breed-restricted immunotherapy
+  resistance in French bulldogs (40177677); baseline immunosuppressive TME (29330750 +
+  36644324); transfrontal meningioma sanctuary, 184 d vs 646 d, no adjunct helped
+  (35249530); PAC-1 + hydroxyurea fails pharmacodynamically on PET despite culture synergy
+  (34216463 + 18176033); no meningioma genomics / no MGMT data — OPEN (context: 32049048).
+
+### What this section does **not** claim
+
+The forward-model closure count carried in reports 286–293 was computed over the mostly
+replicated atlas and **inherited the inflation**. It is not restated as repaired. The
+defensible claim is narrower: 22 diseases now carry real per-disease escape enumeration
+grounded in 522 verified PMIDs, with 314 routes explicitly OPEN. Recomputing closure over
+the enumerated atlas is the next piece of work.
+
+The scaffold row literally named `"disease-specific antigen / target loss"` is still an
+**unfilled placeholder in 21 of 22 diseases**, still flagged by `templating_audit()`, and
+was deliberately not deleted.
