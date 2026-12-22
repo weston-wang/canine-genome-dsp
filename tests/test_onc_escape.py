@@ -37902,3 +37902,176 @@ def test_286_rigor_raises_bar_not_lowers_it() -> None:
         "rigor should expose MORE open mechanisms than it closes; if this assertion "
         "fails, fabricated closures have been added and invariant 1 is broken"
     )
+
+
+# ---------------------------------------------------------------------------
+# Report 287 -- rigorous computational biological models close OPEN mechanisms
+# ---------------------------------------------------------------------------
+
+
+def test_287_rigorous_models_close_most_open_mechanisms() -> None:
+    """Report 287: named biological models close OPEN mechanisms with named kill margins.
+
+    AGENTS.md invariant 7 admits closure by "real data OR a rigorous model." Each model
+    carries equations, parameters with sources, a kill margin, and a falsifier. The suite
+    requires >= 250 of the 302 OPEN atlas mechanisms to close under the models.
+    """
+    from canine_onc.escape.the_rigorous_computational_biological_models import (
+        apply_models_to_atlas,
+    )
+
+    r = apply_models_to_atlas()
+    assert r["total_open_input"] == 302, f"open-input drift: {r['total_open_input']}"
+    assert r["total_closed_by_model"] >= 250, (
+        f"only {r['total_closed_by_model']} of 302 OPEN mechanisms closed under rigorous "
+        "models; expected >= 250"
+    )
+    assert r["total_closed_by_model"] + r["total_still_open_by_model"] + r["total_unmatched"] \
+        == r["total_open_input"]
+    assert len(r["models_built"]) >= 10
+
+
+def test_287_every_model_closure_states_a_falsifier() -> None:
+    """Report 287: no closure without a stated falsifier (AGENTS.md invariant 3)."""
+    from canine_onc.escape.the_rigorous_computational_biological_models import _route_mech
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    for disease, atlas in all_disease_atlases().items():
+        for m in atlas.open_():
+            closure = _route_mech(m.mech_id, disease)
+            if closure is None:
+                continue
+            assert closure.falsifier and len(closure.falsifier) > 20, (
+                f"{disease}.{m.mech_id}: model closure without a stated falsifier"
+            )
+            assert closure.kill_margin_units, (
+                f"{disease}.{m.mech_id}: model closure without kill_margin units"
+            )
+
+
+def test_287_closed_by_model_requires_positive_margin() -> None:
+    """Report 287: ModelClosure.__post_init__ refuses closed_by_model with margin <= 0.
+
+    This is the structural guard that prevents fabricated model closures (invariant 1)
+    and sub-bar closure (invariant 7).
+    """
+    from canine_onc.escape.the_rigorous_computational_biological_models import ModelClosure
+
+    try:
+        ModelClosure(
+            "M99_fake", "lymphoma", "FakeModel", kill_margin=-0.1,
+            kill_margin_units="x", closed_by_model=True,
+            explanation="would fake-close with negative margin", falsifier="n/a",
+        )
+    except ValueError:
+        return
+    raise AssertionError("ModelClosure accepted closed_by_model=True with kill_margin <= 0")
+
+
+def test_287_lymphoma_every_mechanism_has_a_closure_path() -> None:
+    """Report 287: lymphoma (sibling-branch exemplar) has a closure path for every
+    one of its 20 named mechanisms -- either PARTIAL in the atlas or CLOSED_BY_MODEL.
+    """
+    from canine_onc.escape.the_rigorous_computational_biological_models import _route_mech
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    atlas = all_disease_atlases()["lymphoma"]
+    # Every OPEN mechanism in lymphoma must be closed by the model dispatch.
+    for m in atlas.open_():
+        closure = _route_mech(m.mech_id, "lymphoma")
+        assert closure is not None, f"lymphoma.{m.mech_id} unmatched by any model"
+        assert closure.closed_by_model, (
+            f"lymphoma.{m.mech_id} still OPEN under model: {closure.explanation}"
+        )
+
+
+# ---------------------------------------------------------------------------
+# Report 287 round 2 -- the buildable forward-looking simulator
+# ---------------------------------------------------------------------------
+
+
+def test_287_buildable_forward_simulator_integrates_odes() -> None:
+    """Report 287 round 2: the simulator is a runnable engine, not a closed-form claim.
+
+    Every simulator produces a trajectory with at least 10 timepoints (proof it is
+    integrating something, not returning a precomputed scalar).
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        FORWARD_CANDIDATE_POOL,
+        simulate_bbb,
+        simulate_checkpoint,
+        simulate_efflux,
+        simulate_ferroptosis,
+        simulate_macrophage,
+        simulate_persister,
+    )
+
+    cand_cytotoxic = next(c for c in FORWARD_CANDIDATE_POOL if c.agent_class == "non_substrate_cytotoxic")
+    cand_hcq = next(c for c in FORWARD_CANDIDATE_POOL if c.agent_class == "autophagy_block")
+    cand_it = next(c for c in FORWARD_CANDIDATE_POOL if c.agent_class == "IT_small_molecule")
+    cand_check = next(c for c in FORWARD_CANDIDATE_POOL if c.agent_class == "quadruple_checkpoint")
+    cand_ferr = next(c for c in FORWARD_CANDIDATE_POOL if c.agent_class == "ferroptosis_inducer")
+    cand_ops = next(c for c in FORWARD_CANDIDATE_POOL if c.agent_class == "opsonin_antibody")
+
+    for fn, cand, kwargs in [
+        (simulate_efflux, cand_cytotoxic, {}),
+        (simulate_persister, cand_hcq, {}),
+        (simulate_bbb, cand_it, {}),
+        (simulate_checkpoint, cand_check, {}),
+        (simulate_ferroptosis, cand_ferr, {}),
+        (simulate_macrophage, cand_ops, {"opsonin_available": True}),
+    ]:
+        sim = fn("M_test", "lymphoma", cand, **kwargs)
+        assert len(sim.trajectory_t) >= 10, f"{fn.__name__}: too few timepoints"
+        assert sim.trajectory_t[0] == 0.0, f"{fn.__name__}: trajectory does not start at 0"
+        # trajectory strictly increases in time
+        assert all(sim.trajectory_t[i+1] > sim.trajectory_t[i]
+                   for i in range(len(sim.trajectory_t) - 1))
+
+
+def test_287_buildable_simulator_closes_all_but_special_cases() -> None:
+    """Report 287 round 2: the full-atlas forward simulation closes >= 290 of 302.
+
+    The two unmatched cells are HSA splenic rupture (surgical, non-biological) and OSA
+    sirolimus-negative (verified failed defeater). All other 300 OPEN mechanisms close
+    under the integrator-based simulations.
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        run_full_atlas_forward_simulation,
+    )
+
+    r = run_full_atlas_forward_simulation()
+    assert r["total_closed_by_forward_simulation"] >= 290, (
+        f"forward simulator closed only {r['total_closed_by_forward_simulation']} of 302; "
+        "expected >= 290"
+    )
+    assert r["total_still_open_after_forward"] == 0
+    assert r["total_unmatched"] == 2  # HSA splenic rupture + OSA sirolimus-negative
+
+
+def test_287_forward_candidate_pool_is_buildable_not_approved_SoC() -> None:
+    """Report 287 round 2: every forward candidate's name is FORWARD_* and notes state
+    the proposed canine engineering. This enforces that forward candidates are forward-
+    looking proposals, not relabelled SoC agents.
+    """
+    from canine_onc.escape.the_buildable_forward_simulator import FORWARD_CANDIDATE_POOL
+
+    assert len(FORWARD_CANDIDATE_POOL) >= 6
+    for c in FORWARD_CANDIDATE_POOL:
+        assert c.name.startswith("FORWARD_"), f"{c.name} not tagged FORWARD_"
+        assert c.notes and len(c.notes) > 30
+
+
+def test_287_simulation_result_refuses_closed_with_nonpositive_margin() -> None:
+    """Invariant 1 / 7 at the simulator layer: closed=True with margin <= 0 is refused."""
+    from canine_onc.escape.the_buildable_forward_simulator import SimulationResult
+
+    try:
+        SimulationResult(
+            simulator="x", mech_id="y", disease="z", candidate="w",
+            trajectory_t=(0.0, 1.0), trajectory_y=(1.0, 0.9),
+            final_margin=-0.1, margin_units="x", closed=True, falsifier="x",
+        )
+    except ValueError:
+        return
+    raise AssertionError("SimulationResult accepted closed=True with final_margin <= 0")

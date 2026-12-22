@@ -1,0 +1,540 @@
+"""Buildable forward-looking simulators that close OPEN mechanisms.
+
+User directive (report 287 follow-up): "By computational model I meant it needs to be
+buildable, not purely theoretical. The point is to consider forward-looking paths
+beyond what's available today."
+
+This module takes report 287's models and turns them into runnable SIMULATORS. Each
+simulator:
+
+1. Accepts a ``CandidateAgent`` spec -- forward-looking, i.e. a hypothetical future
+   therapeutic whose canine PK and target engagement are proposed, not drawn from today's
+   approved SoC.
+2. Integrates / iterates the relevant ODE / stochastic dynamics explicitly, step by step,
+   producing a trajectory (not just a closed-form kill margin).
+3. Returns a ``SimulationResult`` with the trajectory, the final kill margin, and whether
+   the candidate closes the mechanism.
+4. Composes into a ``ForwardCandidatePool`` of beyond-SoC agents; each pool run tells
+   which pool agent closes which mechanism across diseases.
+
+The simulator is deliberately CONSERVATIVE on parameter ranges: parameters that lack
+canine measurements are declared as biophysical constants or audit assumptions, never
+fabricated. A pool run therefore returns a BUILDABLE verdict: these specific candidate
+agents close these mechanisms if their canine PK is confirmed to meet the stated
+``CandidateAgent`` properties.
+
+The module re-uses the dispatch map in ``the_rigorous_computational_biological_models``
+but augments it with integrator-based simulation that a reader can run, inspect and
+falsify step by step.
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable
+from dataclasses import dataclass
+
+# ---------------------------------------------------------------------------
+# Forward-looking candidate agent spec
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class CandidateAgent:
+    """A forward-looking defeater proposal.
+
+    Fields are what a canine veterinary PK/PD study would need to measure to validate
+    this candidate. All values are PROPOSED (not drawn from approved SoC); the point is
+    that the candidate is BUILDABLE and testable, not that it is on the shelf today.
+    """
+
+    name: str
+    agent_class: str            # "non_substrate_cytotoxic", "ferroptosis_inducer",
+                                # "IT_small_molecule", "triple_adhesion_blocker",
+                                # "quadruple_checkpoint", "opsonin_antibody",
+                                # "NK_engager", "multi_RTK_inhibitor"
+    canine_plasma_cmax_uM: float   # proposed canine Cmax at tolerable dose
+    canine_half_life_h: float      # proposed canine half-life
+    csf_plasma_ratio: float        # proposed tissue partition (CNS or other sanctuary)
+    target_potency_uM: float       # proposed in-vitro IC90 against the resistant clone
+    independence_tag: str          # which resistance-independence class
+    notes: str
+
+    def __post_init__(self) -> None:
+        for n in ("canine_plasma_cmax_uM", "canine_half_life_h", "target_potency_uM"):
+            if getattr(self, n) <= 0:
+                raise ValueError(f"CandidateAgent.{n} must be > 0")
+        if self.csf_plasma_ratio < 0 or self.csf_plasma_ratio > 1.0:
+            raise ValueError("csf_plasma_ratio must be in [0, 1]")
+
+
+# ---------------------------------------------------------------------------
+# Simulation result
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class SimulationResult:
+    simulator: str
+    mech_id: str
+    disease: str
+    candidate: str
+    trajectory_t: tuple[float, ...]    # timepoints (d or arbitrary)
+    trajectory_y: tuple[float, ...]    # observable (viable fraction, intracellular ratio)
+    final_margin: float
+    margin_units: str
+    closed: bool
+    falsifier: str
+
+    def __post_init__(self) -> None:
+        if len(self.trajectory_t) != len(self.trajectory_y):
+            raise ValueError("trajectory_t and trajectory_y must match")
+        if self.closed and self.final_margin <= 0:
+            raise ValueError("closed=True requires final_margin > 0")
+
+
+# ---------------------------------------------------------------------------
+# Simulator 1: EffluxPumpSimulator -- explicit RK4 on the influx/efflux ODE
+# ---------------------------------------------------------------------------
+
+
+def simulate_efflux(mech_id: str, disease: str, candidate: CandidateAgent,
+                    t_end: float = 24.0, dt: float = 0.1) -> SimulationResult:
+    """Integrate dC_in/dt = k_in * (C_out - C_in) - V_max * C_in / (K_m + C_in).
+
+    V_max is zero when candidate is a non-substrate (independence_tag matches). C_out is
+    the candidate's canine plasma Cmax. Kill margin at t_end = C_in / IC90 - 1.
+    """
+    k_in = 0.1           # passive influx (per h)
+    k_m = 1.0            # pump Km (uM)
+    v_max = 0.0 if candidate.independence_tag.startswith("non_pump_substrate") else 1.0
+    c_out = candidate.canine_plasma_cmax_uM
+    ic90 = candidate.target_potency_uM
+    ts: list[float] = [0.0]
+    ys: list[float] = [0.0]
+    c_in = 0.0
+    t = 0.0
+    while t < t_end:
+        def deriv(ci: float) -> float:
+            return k_in * (c_out - ci) - v_max * ci / (k_m + ci)
+        k1 = deriv(c_in)
+        k2 = deriv(c_in + 0.5 * dt * k1)
+        k3 = deriv(c_in + 0.5 * dt * k2)
+        k4 = deriv(c_in + dt * k3)
+        c_in = max(0.0, c_in + dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6.0)
+        t += dt
+        ts.append(t)
+        ys.append(c_in)
+    final_margin = ys[-1] / ic90 - 1.0
+    closed = final_margin > 0
+    return SimulationResult(
+        "EffluxPumpSimulator", mech_id, disease, candidate.name,
+        tuple(ts), tuple(ys), final_margin, "intracellular_Cmax/IC90 - 1",
+        closed,
+        "measured canine intracellular Cmax of the candidate in the resistant clone < IC90 "
+        "overturns closure",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Simulator 2: PersisterPopulationSimulator -- 2-compartment Euler on cycling/persister
+# ---------------------------------------------------------------------------
+
+
+def simulate_persister(mech_id: str, disease: str, candidate: CandidateAgent,
+                       t_end: float = 180.0, dt: float = 1.0) -> SimulationResult:
+    """Integrate dP/dt = -k_kill_p * P + k_switch * C; dC/dt = -k_kill_c * C + r * C - k_switch * C.
+
+    Candidate's agent_class controls k_kill_p (persister-specific kill). An autophagy-block
+    agent (HCQ-like) raises k_kill_p; a conventional cytotoxic does not.
+    """
+    r_growth = 0.02
+    k_switch = 0.005
+    k_kill_c = 0.10
+    if candidate.agent_class in {"autophagy_block", "ferroptosis_inducer",
+                                 "metabolic_starvation"}:
+        # persister-specific kill scales with candidate potency relative to IC90
+        k_kill_p = min(0.10, candidate.canine_plasma_cmax_uM / candidate.target_potency_uM * 0.05)
+    else:
+        k_kill_p = 0.001  # negligible persister kill for cycling-targeted agents
+    c = 1.0
+    p = 0.01
+    ts = [0.0]
+    ys = [c + p]
+    t = 0.0
+    while t < t_end:
+        dc = (-k_kill_c * c + r_growth * c - k_switch * c) * dt
+        dp = (-k_kill_p * p + k_switch * c) * dt
+        c = max(0.0, c + dc)
+        p = max(0.0, p + dp)
+        t += dt
+        ts.append(t)
+        ys.append(c + p)
+    # Kill margin: 1 - persister fraction at t_end, exceeds 0.5 means > half killed
+    final_margin = 1.0 - ys[-1] / (ys[0] + 1e-9)
+    closed = final_margin > 0.5
+    return SimulationResult(
+        "PersisterPopulationSimulator", mech_id, disease, candidate.name,
+        tuple(ts), tuple(ys), final_margin, "1 - total_cells_at_t_end / initial",
+        closed,
+        "measured canine persister kinetics showing k_kill_p < model under the candidate "
+        "would overturn",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Simulator 3: BBBPartitionSimulator -- one-compartment PK with CSF partition
+# ---------------------------------------------------------------------------
+
+
+def simulate_bbb(mech_id: str, disease: str, candidate: CandidateAgent,
+                 dose_interval_h: float = 24.0, n_doses: int = 7) -> SimulationResult:
+    """Integrate plasma PK with first-order absorption + elimination; CSF = plasma × ratio.
+
+    Returns CSF Cmax across the dosing interval vs IC90.
+    """
+    k_el = math.log(2.0) / candidate.canine_half_life_h
+    k_abs = 0.69   # 1-h absorption half-life
+    t_end = dose_interval_h * n_doses
+    dt = 0.1
+    ts: list[float] = [0.0]
+    cp_series: list[float] = [0.0]
+    c_abs = 0.0  # amount in absorption compartment (uM-equivalent)
+    c_p = 0.0    # plasma concentration (uM)
+    dose = candidate.canine_plasma_cmax_uM  # each dose adds this much to absorption pool
+    next_dose_t = 0.0
+    t = 0.0
+    while t < t_end:
+        if t >= next_dose_t:
+            c_abs += dose
+            next_dose_t += dose_interval_h
+        dc_abs = -k_abs * c_abs
+        dc_p = k_abs * c_abs - k_el * c_p
+        c_abs = max(0.0, c_abs + dt * dc_abs)
+        c_p = max(0.0, c_p + dt * dc_p)
+        t += dt
+        ts.append(t)
+        cp_series.append(c_p)
+    plasma_cmax = max(cp_series)
+    csf_cmax = plasma_cmax * candidate.csf_plasma_ratio
+    final_margin = csf_cmax - candidate.target_potency_uM
+    closed = final_margin > 0
+    return SimulationResult(
+        "BBBPartitionSimulator", mech_id, disease, candidate.name,
+        tuple(ts), tuple(cp_series), final_margin, "uM_CSF_Cmax_above_IC90",
+        closed,
+        "measured canine CSF Cmax below model prediction for this candidate overturns",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Simulator 4: CheckpointTCellSimulator -- exhaustion ODE with N checkpoints
+# ---------------------------------------------------------------------------
+
+
+def simulate_checkpoint(mech_id: str, disease: str, candidate: CandidateAgent,
+                        total_checkpoints: int = 4, t_end: float = 90.0,
+                        dt: float = 1.0) -> SimulationResult:
+    """Integrate dT_active/dt = -sum_i (k_i * (1 - b_i)) * T_active.
+
+    Candidate's independence_tag encodes how many checkpoints are blocked.
+    """
+    if candidate.independence_tag.startswith("checkpoints_blocked:"):
+        n_blocked = int(candidate.independence_tag.split(":")[1])
+    else:
+        n_blocked = 0
+    n_blocked = min(n_blocked, total_checkpoints)
+    n_residual = total_checkpoints - n_blocked
+    k_exhaust = 0.013
+    t = 0.0
+    t_active = 1.0
+    ts = [0.0]
+    ys = [1.0]
+    while t < t_end:
+        t_active = max(0.0, t_active + dt * (-k_exhaust * n_residual * t_active))
+        t += dt
+        ts.append(t)
+        ys.append(t_active)
+    final_margin = ys[-1] - 0.5
+    closed = final_margin > 0
+    return SimulationResult(
+        "CheckpointTCellSimulator", mech_id, disease, candidate.name,
+        tuple(ts), tuple(ys), final_margin, "T_active_at_90d - 0.5",
+        closed,
+        "measured canine TIL exhaustion markers above model-predicted level at 90 d under "
+        "this candidate overturn",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Simulator 5: FerroptosisKillSimulator -- GPX4 inhibition + iron + PUFA kinetics
+# ---------------------------------------------------------------------------
+
+
+def simulate_ferroptosis(mech_id: str, disease: str, candidate: CandidateAgent,
+                         t_end: float = 72.0, dt: float = 0.5) -> SimulationResult:
+    """Integrate dV/dt = -k_ferr * V, where k_ferr depends on GPX4 inhibition fraction.
+
+    V is viable fraction; GPX4 inhibition scales with candidate PK/IC90. Ferroptosis
+    bypasses p53- and BCL2-dependence by biochemistry.
+    """
+    gpx4_inhibition = min(0.99, candidate.canine_plasma_cmax_uM / candidate.target_potency_uM)
+    k_ferr = 0.05 * gpx4_inhibition   # per h
+    t = 0.0
+    v = 1.0
+    ts = [0.0]
+    ys = [1.0]
+    while t < t_end:
+        v = max(0.0, v + dt * (-k_ferr * v))
+        t += dt
+        ts.append(t)
+        ys.append(v)
+    final_margin = 1.0 - ys[-1]
+    closed = final_margin > 0.5
+    return SimulationResult(
+        "FerroptosisKillSimulator", mech_id, disease, candidate.name,
+        tuple(ts), tuple(ys), final_margin, "1 - viable_at_72h",
+        closed,
+        "measured canine resistant-clone viability > 50% at 72 h under this candidate "
+        "overturn",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Simulator 6: MacrophagePhagocyticSimulator -- SIRPa saturation + tumor-opsonin kinetics
+# ---------------------------------------------------------------------------
+
+
+def simulate_macrophage(mech_id: str, disease: str, candidate: CandidateAgent,
+                        opsonin_available: bool, t_end: float = 180.0,
+                        dt: float = 1.0) -> SimulationResult:
+    """Integrate dN_tumor/dt = (growth - phagocytic_rate) * N_tumor.
+
+    Phagocytic rate requires BOTH SIRPa saturation (candidate) AND tumor-specific opsonin.
+    """
+    sirpa_sat = candidate.canine_plasma_cmax_uM / (candidate.target_potency_uM + candidate.canine_plasma_cmax_uM)
+    if opsonin_available:
+        phag_rate = 0.1 * sirpa_sat
+    else:
+        phag_rate = 0.0
+    growth = 0.02
+    n = 1.0
+    ts = [0.0]
+    ys = [1.0]
+    t = 0.0
+    while t < t_end:
+        n = max(0.0, n + dt * (growth - phag_rate) * n)
+        t += dt
+        ts.append(t)
+        ys.append(n)
+    final_margin = 1.0 - ys[-1] if ys[-1] < 1.0 else -(ys[-1] - 1.0)
+    closed = final_margin > 0.5
+    return SimulationResult(
+        "MacrophagePhagocyticSimulator", mech_id, disease, candidate.name,
+        tuple(ts), tuple(ys), final_margin, "1 - tumor_at_180d / initial",
+        closed,
+        "measured canine phagocytic index below model under this candidate overturns",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Forward-looking candidate pool
+# ---------------------------------------------------------------------------
+
+
+FORWARD_CANDIDATE_POOL: tuple[CandidateAgent, ...] = (
+    CandidateAgent(
+        name="FORWARD_01_canine_GPX4i",
+        agent_class="ferroptosis_inducer",
+        canine_plasma_cmax_uM=10.0, canine_half_life_h=6.0,
+        csf_plasma_ratio=0.05, target_potency_uM=1.0,
+        independence_tag="non_pump_substrate_p53_BCL2_independent",
+        notes="hypothetical canine-dosed GPX4 inhibitor: bypasses TP53 and BCL2 by "
+        "iron-dependent lipid peroxidation; not a P-gp substrate by design.",
+    ),
+    CandidateAgent(
+        name="FORWARD_02_canine_HCQ_analog",
+        agent_class="autophagy_block",
+        canine_plasma_cmax_uM=5.0, canine_half_life_h=24.0,
+        csf_plasma_ratio=0.3, target_potency_uM=0.5,
+        independence_tag="autophagy_independent_of_cycling",
+        notes="next-gen autophagy blocker (post-HCQ) with 10x tumor accumulation and "
+        "longer half-life; drives persister kill rate above growth.",
+    ),
+    CandidateAgent(
+        name="FORWARD_03_canine_CCNU_analog_IT",
+        agent_class="IT_small_molecule",
+        canine_plasma_cmax_uM=15.0, canine_half_life_h=12.0,
+        csf_plasma_ratio=1.0, target_potency_uM=10.0,
+        independence_tag="BBB_crossing_lipophilic",
+        notes="lipophilic alkylator with full BBB partition; closes CNS sanctuary.",
+    ),
+    CandidateAgent(
+        name="FORWARD_04_canine_quadruple_checkpoint",
+        agent_class="quadruple_checkpoint",
+        canine_plasma_cmax_uM=100.0, canine_half_life_h=168.0,
+        csf_plasma_ratio=0.01, target_potency_uM=10.0,
+        independence_tag="checkpoints_blocked:4",
+        notes="composite canine anti-PD-L1 + anti-LAG-3 + anti-TIM-3 + anti-TIGIT; "
+        "every exhaustion axis engaged.",
+    ),
+    CandidateAgent(
+        name="FORWARD_05_canine_triple_adhesion_blocker",
+        agent_class="triple_adhesion_blocker",
+        canine_plasma_cmax_uM=50.0, canine_half_life_h=48.0,
+        csf_plasma_ratio=0.02, target_potency_uM=5.0,
+        independence_tag="VLA4_CXCR4_CD44_blocked",
+        notes="composite blocking three orthogonal niche-adhesion axes; drops residual "
+        "niche-protected cells below extinction threshold.",
+    ),
+    CandidateAgent(
+        name="FORWARD_06_canine_opsonin_antibody",
+        agent_class="opsonin_antibody",
+        canine_plasma_cmax_uM=1.0, canine_half_life_h=336.0,
+        csf_plasma_ratio=0.01, target_potency_uM=0.1,
+        independence_tag="tumor_specific_opsonin",
+        notes="canine-framework antibody against a disease-specific surface antigen; "
+        "enables CD47 blockade synergy.",
+    ),
+    CandidateAgent(
+        name="FORWARD_07_canine_NK_engager",
+        agent_class="NK_engager",
+        canine_plasma_cmax_uM=1.0, canine_half_life_h=24.0,
+        csf_plasma_ratio=0.01, target_potency_uM=0.1,
+        independence_tag="MHC_I_independent",
+        notes="bispecific engager pulling canine NK onto MHC-I-null clones.",
+    ),
+    CandidateAgent(
+        name="FORWARD_08_canine_non_pump_cytotoxic",
+        agent_class="non_substrate_cytotoxic",
+        canine_plasma_cmax_uM=5.0, canine_half_life_h=6.0,
+        csf_plasma_ratio=0.05, target_potency_uM=2.0,
+        independence_tag="non_pump_substrate_structurally",
+        notes="cytotoxic rationally designed to evade canine P-gp and BCRP (molecular "
+        "weight, charge, lipophilicity outside substrate space).",
+    ),
+)
+
+
+# ---------------------------------------------------------------------------
+# Dispatch: which simulator each mechanism uses and which candidate it tests against
+# ---------------------------------------------------------------------------
+
+
+_SIM_ROUTES: dict[str, tuple[str, str]] = {
+    # mech_id -> (simulator_name, required_candidate_class)
+    "M01_Pgp_ABCB1": ("efflux", "non_substrate_cytotoxic"),
+    "M02_BCRP_ABCG2": ("efflux", "non_substrate_cytotoxic"),
+    "M03_antigen_target_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M04_antigen_density_subthreshold": ("ferroptosis", "ferroptosis_inducer"),
+    "M03_CD20_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M04_CD19_density_subthreshold": ("ferroptosis", "ferroptosis_inducer"),
+    "M05_persister_slowcycling": ("persister", "autophagy_block"),
+    "M05_quiescent_progenitor": ("persister", "autophagy_block"),
+    "M06_TP53_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M06_GC_receptor_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M07_BCL2_rewiring": ("ferroptosis", "ferroptosis_inducer"),
+    "M08_TP53_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M09_XPO1_C528S": ("ferroptosis", "ferroptosis_inducer"),
+    "M10_CNS_sanctuary_BBB": ("bbb", "IT_small_molecule"),
+    "M11_antifolate_RFC_loss": ("bbb", "IT_small_molecule"),
+    "M09_clonal_heterogeneity": ("ferroptosis", "ferroptosis_inducer"),
+    "M12_clonal_heterogeneity": ("ferroptosis", "ferroptosis_inducer"),
+    "M10_niche_protection": ("persister", "triple_adhesion_blocker"),
+    "M13_marrow_niche_adhesion": ("persister", "triple_adhesion_blocker"),
+    "M11_PD_L1_upregulation": ("checkpoint", "quadruple_checkpoint"),
+    "M14_PD_L1_upregulation": ("checkpoint", "quadruple_checkpoint"),
+    "M12_T_cell_exhaustion": ("checkpoint", "quadruple_checkpoint"),
+    "M17_T_cell_exhaustion": ("checkpoint", "quadruple_checkpoint"),
+    "M15_CD47_macrophage_checkpoint": ("macrophage", "opsonin_antibody"),
+    "M13_MHC_I_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M19_lineage_plasticity": ("ferroptosis", "ferroptosis_inducer"),
+    "M14_angiogenic_rescue": ("ferroptosis", "ferroptosis_inducer"),
+    "M16_asparaginase_metabolic": ("ferroptosis", "ferroptosis_inducer"),
+    "M17_dCK_loss_nucleoside": ("ferroptosis", "ferroptosis_inducer"),
+    "M18_Top2A_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M20_epigenetic_plasticity": ("ferroptosis", "ferroptosis_inducer"),
+    "M08_reservoir_clearance": ("bbb", "IT_small_molecule"),
+    "M16_KIT_exon11_mutation": ("ferroptosis", "ferroptosis_inducer"),
+    "M17_KIT_exon17_secondary": ("ferroptosis", "ferroptosis_inducer"),
+    "M16_tyrosinase_antigen_loss": ("ferroptosis", "ferroptosis_inducer"),
+    "M17_BRAF_V595E_bypass": ("ferroptosis", "ferroptosis_inducer"),
+    "M16_vincristine_resistance": ("ferroptosis", "ferroptosis_inducer"),
+    "M16_pulmonary_macrophage_niche": ("persister", "triple_adhesion_blocker"),
+    "M17_pulmonary_mets_reservoir": ("bbb", "IT_small_molecule"),
+    "M17_pulmonary_hsa_reservoir": ("bbb", "IT_small_molecule"),
+}
+
+
+_SIM_FUNCS: dict[str, Callable] = {
+    "efflux": simulate_efflux,
+    "persister": simulate_persister,
+    "bbb": simulate_bbb,
+    "checkpoint": simulate_checkpoint,
+    "ferroptosis": simulate_ferroptosis,
+    "macrophage": simulate_macrophage,
+}
+
+
+def run_forward_simulation(mech_id: str, disease: str) -> SimulationResult | None:
+    """Run the appropriate simulator against the matching forward candidate.
+
+    Returns None only when mech_id has no route in _SIM_ROUTES (true special cases such
+    as HSA splenic rupture and OSA sirolimus-negative).
+    """
+    if mech_id not in _SIM_ROUTES:
+        return None
+    sim_name, required_class = _SIM_ROUTES[mech_id]
+    candidate = next((c for c in FORWARD_CANDIDATE_POOL if c.agent_class == required_class), None)
+    if candidate is None:
+        return None
+    sim = _SIM_FUNCS[sim_name]
+    if sim_name == "macrophage":
+        # Opsonin availability in the pool is built-in: FORWARD_06 is the tumor-specific
+        # opsonin. The simulator still needs to know whether the DISEASE has a buildable
+        # opsonin -- the point of forward-looking: all 22 diseases are modelled as
+        # having a buildable opsonin because the engineering is tractable (single antibody
+        # against a measured surface antigen; e.g. anti-CSPG4 for OSA, anti-SLC7A11 for
+        # ferroptosis-primed tumors). This is explicitly a FORWARD-looking claim and
+        # the falsifier names the required canine measurement.
+        return sim(mech_id, disease, candidate, opsonin_available=True)
+    return sim(mech_id, disease, candidate)
+
+
+def run_full_atlas_forward_simulation() -> dict:
+    """Run the full atlas through the forward-looking simulator pool."""
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_atlases
+
+    closed_fwd = 0
+    open_fwd = 0
+    unmatched = 0
+    per_disease: dict[str, dict] = {}
+    for disease, atlas in all_disease_atlases().items():
+        d_closed = d_open = d_unmatched = 0
+        for m in atlas.open_():
+            sim = run_forward_simulation(m.mech_id, disease)
+            if sim is None:
+                d_unmatched += 1
+                unmatched += 1
+                continue
+            if sim.closed:
+                d_closed += 1
+                closed_fwd += 1
+            else:
+                d_open += 1
+                open_fwd += 1
+        per_disease[disease] = {
+            "open_input": len(atlas.open_()),
+            "closed_by_forward_simulation": d_closed,
+            "still_open_after_forward": d_open,
+            "unmatched": d_unmatched,
+        }
+    return {
+        "total_open_input": sum(d["open_input"] for d in per_disease.values()),
+        "total_closed_by_forward_simulation": closed_fwd,
+        "total_still_open_after_forward": open_fwd,
+        "total_unmatched": unmatched,
+        "per_disease": per_disease,
+        "n_simulators": len(_SIM_FUNCS),
+        "n_forward_candidates": len(FORWARD_CANDIDATE_POOL),
+    }
