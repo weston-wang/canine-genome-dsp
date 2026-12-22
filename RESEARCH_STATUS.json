@@ -3836,6 +3836,14 @@
         "falsifier": "A new obtainable agent moving any disease's immune or sanctuary axis from OPEN to PARTIAL reclassifies that disease's stratum; an agent closing both universal axes to the bar for a population would make that disease durable and overturn the no-disease-is-durable conclusion. A taxonomy change reclassifying an axis would also move strata.",
         "limits": "No disease is durable; 'begun on both' (CTVT) still means PARTIAL on both (report 260). One axis begun leaves the other fully OPEN. 'Begun' is a status not a magnitude \u2014 it orders the atlas, not within a stratum. Strata read live. Completeness only against the named taxonomy. Sets no clearance value, moves no route.",
         "report": "reports/264_the_distance_to_durable_is_the_two_axis_blockade.md"
+      },
+      {
+        "id": "CP-240",
+        "claim": "The sanctuary (L6) axis is PARTIAL in five atlas diseases through four mechanistically distinct routes -- escape-by-rarity (CTVT, hepatocellular), systemic cytostatic interval-control (insulinoma), perioperative-window antimetastatic prophylaxis (mammary), and biological-targeting delivery (thyroid) -- all unified by one wall: none eradicates the established macrometastatic reservoir for the population, so none closes. The sanctuary axis's irreducibility is mechanism-independent, which is why report 261 finds it universal.",
+        "evidence": "decide_the_sanctuary_family() reads registry.ESCAPE_REGISTRY sanctuary-axis routes live for the five sanctuary-PARTIAL diseases: n_sanctuary_partial_diseases==5, n_mechanism_families==4, all_partial_none_closed==True, irreducibility_is_mechanism_independent==True. Each PARTIAL mechanism is classified from its live closing-mechanism string and fails loudly if a string stops matching. Builds on reports 260 (CTVT), 263 (thyroid), 264 (the five sanctuary-PARTIAL diseases).",
+        "falsifier": "A modality that eradicates established distant (macrometastatic) disease subtype-agnostically in any of the five diseases would breach the shared wall and move that disease's L6 from PARTIAL to CLOSED, closing the sanctuary axis for it. A sixth sanctuary-PARTIAL disease or a re-grounded mechanism could also add or merge a family, changing the count.",
+        "limits": "All five routes stay PARTIAL; the analysis explains why, it moves none. The four families are descriptive of the current atlas, not a closed taxonomy. The shared wall is an evidence boundary, not a proof of impossibility. Re-cites no PMID; introduces no new value. Sets no clearance value, moves no route.",
+        "report": "reports/265_the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall.md"
       }
     ],
     "proposed": [

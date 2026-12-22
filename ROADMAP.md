@@ -455,6 +455,13 @@ its criteria are met — not because code was written. Status is mirrored in
       on one, sixteen on neither. Distance to a durable programme is set by these two host-state /
       compartment-access axes, not the potency-answerable ones; no disease closes both for the
       population. A DERIVED capstone; moves no route.
+- [x] **Refine: is the sanctuary axis one barrier or a family?** DONE at report 265. The five
+      sanctuary-PARTIAL diseases reach PARTIAL by four mechanistically distinct routes (escape-by-rarity;
+      systemic cytostatic interval-control; perioperative-window antimetastatic prophylaxis;
+      biological-targeting delivery), all unified by one wall: none eradicates the established
+      macrometastatic reservoir for the population. The sanctuary axis's irreducibility is
+      mechanism-independent — the explicit falsifier is a modality that eradicates established distant
+      disease subtype-agnostically. A DERIVED cross-cut; moves no route.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

@@ -36744,3 +36744,55 @@ def test_264_is_a_capstone_meta_analysis_that_moves_no_route() -> None:
     assert what_this_stratification_does_not_establish()[-1] == (
         "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
     )
+
+
+def test_265_sanctuary_axis_is_partial_by_four_mechanisms_across_five_diseases() -> None:
+    """Report 265: five sanctuary-PARTIAL diseases group into four mechanism families, all PARTIAL."""
+    from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
+        decide_the_sanctuary_family,
+        the_four_partial_mechanisms,
+        the_sanctuary_partial_diseases,
+    )
+
+    diseases = the_sanctuary_partial_diseases()
+    assert set(diseases) == {
+        "ctvt", "hepatocellular_carcinoma", "insulinoma", "mammary", "thyroid_carcinoma",
+    }
+    assert all(v["status"] == "PARTIAL" for v in diseases.values())
+    assert all(v["evidence_grade"] == "MEASURED" for v in diseases.values())
+    families = the_four_partial_mechanisms()
+    assert len(families) == 4
+    assert families["escape-by-rarity"] == ("ctvt", "hepatocellular_carcinoma")
+    assert families["biological-targeting delivery"] == ("thyroid_carcinoma",)
+    d = decide_the_sanctuary_family()
+    assert d["n_sanctuary_partial_diseases"] == 5
+    assert d["n_mechanism_families"] == 4
+    assert d["route_moved"] is False
+
+
+def test_265_the_shared_wall_is_the_established_macrometastatic_reservoir() -> None:
+    """All five are PARTIAL, none CLOSED; the sanctuary irreducibility is mechanism-independent."""
+    from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
+        the_shared_wall_is_the_established_macrometastatic_reservoir,
+    )
+
+    w = the_shared_wall_is_the_established_macrometastatic_reservoir()
+    assert w["all_partial"] is True
+    assert w["none_closed"] is True
+    assert w["irreducibility_is_mechanism_independent"] is True
+    assert "established macrometastatic reservoir" in str(w["the_wall"])
+
+
+def test_265_is_a_derived_cross_cut_that_moves_no_route() -> None:
+    """Report 265 reads the live atlas, grades DERIVED, and sets no clearance value."""
+    from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
+        the_sanctuary_family_claim,
+        what_this_family_analysis_does_not_establish,
+    )
+
+    claim = the_sanctuary_family_claim()
+    assert claim.provenance.grade.name == "DERIVED"
+    assert claim.provenance.scope == "population"
+    assert what_this_family_analysis_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ROUTE."
+    )

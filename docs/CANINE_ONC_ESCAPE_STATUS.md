@@ -9443,3 +9443,21 @@ Durability requires closing both for the population, and no disease does — the
 
 DERIVED capstone meta-analysis; prices nothing, moves no route. Census 301/318, rate 1, dup 15, prose 11,
 bounds 25/25/0, citation 398/398 (no new PMIDs) — all unchanged. CP-239.
+
+---
+
+## Report 265 — The sanctuary axis is PARTIAL by four mechanisms, one wall
+
+Module `the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall`. Mechanistic refinement of the
+universal-axis arc (261-264). Reads the five sanctuary-PARTIAL ledgers live and classifies each L6
+closing-mechanism (failing loudly if a live string stops matching).
+
+**Four mechanism families, one wall.** escape-by-rarity (CTVT, hepatocellular); systemic cytostatic
+interval-control (insulinoma); perioperative-window antimetastatic prophylaxis (mammary);
+biological-targeting delivery (thyroid). All five PARTIAL, none CLOSED — because none of the four
+eradicates the established macrometastatic reservoir for the population. The sanctuary axis's
+irreducibility is therefore mechanism-independent, which is why report 261 finds it universal; closing it
+needs a modality that eradicates established distant disease subtype-agnostically (the falsifier).
+
+DERIVED cross-cut; re-cites no PMID (census unchanged 398/398), moves no route. Census 301/318, rate 1,
+dup 15, prose 11, bounds 25/25/0, saturation equal — all unchanged. CP-240.

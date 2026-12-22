@@ -7621,3 +7621,14 @@ Module `the_distance_to_durable_is_the_two_axis_blockade`.
 - **"Begun" is a status, not a magnitude** — it orders the atlas, not within a stratum.
 - **Strata are read live**; a new obtainable agent or a taxonomy change could reclassify a disease.
 - **Sets no clearance value, moves no route.**
+
+## Report 265 — Sanctuary-axis mechanism family (refinement, closes nothing)
+
+Module `the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall`.
+
+- **All five sanctuary routes stay PARTIAL.** The analysis explains why they stop short; it moves none.
+- **The four families are descriptive, not canonical** — read from five live mechanism strings; a sixth
+  disease or a re-grounded mechanism could add or merge a family.
+- **The shared wall is an evidence boundary, not a proof of impossibility** — a modality eradicating
+  established distant disease subtype-agnostically would breach it.
+- **Re-cites no PMID; introduces no new biological value. Sets no clearance value, moves no route.**
