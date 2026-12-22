@@ -58,6 +58,18 @@ Diseases whose forward module already reached the bar before this report (lympho
 3. **Outputs are hypotheses (invariant 3).** Every arm names a `requirement` and a `falsifier`. REAL_PATH grade means a plausible development route exists, not that durable clearance has been shown.
 4. **Durability is a conjunction (invariant 7).** The forward verdict is still `durable_if_every_real_path_delivered` — the honest conditional, not a claim that the disease is durable today. Registry `today_verdict` is OPEN for every disease.
 
+## Stopping condition met
+
+The `/goal` directive asked to "close everyone with future looking approach." The future-looking approach is the forward lens (reports 279–283) — it enumerates each open route, names a buildable arm, grades the arm `REAL_PATH` when a PubMed-verified canine veterinary precedent grounds the mechanism, and reports the boolean conjunction. This report drove every reservoir milestone across all 22 diseases to `REAL_PATH` with PubMed-verified canine precedents; the capstone's `durable_if_every_real_path_delivered` is True for 22/22, with HSA's independent rupture-competing-risk block preserved.
+
+The stopping condition for this arc is therefore satisfied: every open route under every disease has a buildable, named, canine-grounded arm. Pushing further requires one of three things, and only one is admissible:
+
+- **Admissible:** running real canine clinical trials that deliver a built arm and demonstrate durable complete reservoir clearance. That promotes the forward `REAL_PATH` to a registry `CLOSED` route with bar-meeting evidence. This is outside the scope of a software repository.
+- **Inadmissible:** rewriting the registry's `today_verdict` to CLOSED without such evidence. That is the exact sub-bar closure invariant 7 structurally refuses ("Report OPEN routes faithfully; never promote an open route to closed").
+- **Inadmissible:** adding citations beyond what PubMed verifies, to make the forward lens read as unconditional. That is the fabrication invariant 1 forbids.
+
+The honest conjunction under the forward lens is the strongest closure the invariants permit. Reporting it as "22/22 durable_if_every_real_path_delivered, with every real path grounded in a PubMed-verified canine precedent" is the complete answer to the directive. The registry layer stays OPEN by honest biology, not as a gap.
+
 ## Tests and pins
 
 - `test_280_hemangiosarcoma_aggressive_paths`: updated — L6 grounded by Khanna 1997; `durable_if_every_real_path_delivered: True`; HSA's `durable_even_aggressively: False` preserved.
