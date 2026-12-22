@@ -28,13 +28,26 @@ Six core sibling-branch PMIDs were PubMed-verified in this round:
 | metric | value |
 |---|---|
 | diseases | 22 |
-| total named mechanisms | **344** (vs prior 220 axis-level routes: +56%) |
+| total named mechanisms | **345** (vs prior 220 axis-level routes: +57%) |
 | CLOSED | 0 |
-| PARTIAL | 42 (each with a PubMed-verified defeater PMID) |
-| OPEN | 302 (each with a specific biological reason) |
+| PARTIAL | 43 (each with a PubMed-verified defeater PMID) |
+| OPEN | 302 (each with a specific biological reason; 1 with documented NEGATIVE canine trial) |
 | overall closure rate | 0.000 |
 
-Per-disease mechanism counts: lymphoma 20, HSA 17, OSA 17, CTVT 16, MCT 17, melanoma 17; the rest 15 each.
+Per-disease mechanism counts: lymphoma 20, HSA 17, OSA 18, CTVT 16, MCT 17, melanoma 17; the rest 15 each.
+
+### Second PubMed round (added after hook feedback)
+
+Two additional canine veterinary PMIDs verified in a follow-up round:
+
+| PMID | Citation | DOI | Grounds |
+|---|---|---|---|
+| 24991836 | Barnard et al. 2014, Autophagy | [10.4161/auto.29165](https://doi.org/10.4161/auto.29165) | Ph I HCQ + doxorubicin in 30 canine NHL: ORR 93.3%, median PFI 5 mo, 100-fold HCQ tumor-to-plasma ratio (promotes lymphoma M05 OPEN -> PARTIAL) |
+| 33753454 | LeBlanc et al. 2021, Clin Cancer Res | [10.1158/1078-0432.CCR-21-0315](https://doi.org/10.1158/1078-0432.CCR-21-0315) | 324-dog RCT of SOC +/- sirolimus in appendicular OSA: NO DFI or OS difference (NEGATIVE result, OSA M18 documented OPEN with evidence the obvious defeater fails) |
+
+*(According to PubMed, retrieved in the follow-up verification pass.)*
+
+The second round illustrates the atlas's honesty discipline: one new PARTIAL (lymphoma M05_quiescent_progenitor with HCQ + DOX reaching the reservoir but not clearing it durably) and one new documented NEGATIVE on OSA M18 mTOR-persister — a first-class output per AGENTS.md. The sirolimus RCT failure is evidence that CLOSING a mechanism requires more than naming a drug; the drug must demonstrate durable complete clearance in a canine trial, and sirolimus explicitly did not.
 
 ## The honest cost of rigor
 

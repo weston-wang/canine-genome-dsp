@@ -93,6 +93,8 @@ _PMID_WOUDA_2018 = "28799187"            # carboplatin + toceranib canine solid 
 _PMID_SHEPPARD_2022 = "35079406"         # toceranib canine insulinoma
 _PMID_CHARNEY_2005 = "19754772"          # intracavitary carb + mitoxantrone canine carcinomatosis
 _PMID_CHALFON_2025 = "39973216"          # toceranib canine PCC + ACC
+_PMID_BARNARD_2014 = "24991836"          # HCQ + doxorubicin canine lymphoma Ph I (autophagy)
+_PMID_LEBLANC_2021 = "33753454"          # 324-dog sirolimus RCT canine OSA (NEGATIVE)
 
 
 # ---------------------------------------------------------------------------
@@ -129,13 +131,15 @@ def _lymphoma_atlas() -> DiseaseMechanismAtlas:
     # L3 persister / L5 reservoir axis
     m.append(NamedMechanism(
         "M05_quiescent_progenitor", "quiescent efflux-high lymphoid progenitor "
-        "(CD34+/CD117+/CD133+ clonal with bulk tumor)", "L5", "OPEN",
-        "", "",
+        "(CD34+/CD117+/CD133+ clonal with bulk tumor)", "L5", "PARTIAL",
+        "hydroxychloroquine (HCQ) autophagy block + doxorubicin (Barnard 2014 Ph I)",
+        _PMID_BARNARD_2014,
         "Ito 2011 J Vet Intern Med (PMID 21777289) measured a CD34+/CD117+/CD133+ clonal "
-        "progenitor hierarchy in 28 dogs with B-lymphoma; dormancy is not shown, modelled as "
-        "non-dividing + pump-high conjunction. Only an arm that is neither division-gated nor "
-        "a pump substrate reaches it, and no canine lymphoma trial has demonstrated such an "
-        "arm with durable clearance.",
+        "progenitor hierarchy in 28 dogs with B-lymphoma. Barnard 2014 Autophagy (PMID 24991836) "
+        "canine Ph I of HCQ + doxorubicin in 30 pet dogs with NHL: ORR 93.3%, median PFI 5 mo, "
+        "HCQ concentrated 100-fold in tumor vs plasma, autophagy inhibition markers (LC3-II, "
+        "SQSTM1/p62) trended up. PARTIAL: superior ORR vs single-agent DOX, but 5-mo PFI is not "
+        "durable complete clearance.",
     ))
     # L4 apoptosis axis
     m.append(NamedMechanism(
@@ -378,6 +382,17 @@ def _osteosarcoma_atlas() -> DiseaseMechanismAtlas:
             _PMID_KHANNA_1997,
             "Khanna 1997 Cancer (PMID 9083164) + Kurzman 1994 Cancer Biother (PMID 7529085): "
             "two canine arms with measurable pulmonary-reservoir reach and survival effect.",
+        ),
+        NamedMechanism(
+            "M18_mTOR_persister_negative",
+            "mTOR-dependent metastatic persister (sirolimus RCT NEGATIVE)", "L5", "OPEN",
+            "", "",
+            "LeBlanc 2021 Clin Cancer Res (PMID 33753454): 324-dog randomized RCT of "
+            "amputation + carboplatin +/- sirolimus in appendicular OSA; sirolimus produced NO "
+            "difference in DFI (median 204 vs 180 d) or OS (280 vs 282 d). This is a first-"
+            "class NEGATIVE result (AGENTS.md). The mTOR persister mechanism is not closed by "
+            "sirolimus in canine OSA; staying OPEN with explicit evidence that the obvious "
+            "defeater fails.",
         ),
     )
     return _specific_atlas(
