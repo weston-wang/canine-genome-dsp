@@ -37494,3 +37494,39 @@ def test_281_is_derived_and_moves_no_route() -> None:
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         assert ESCAPE_REGISTRY["histiocytic_sarcoma"][0]().conjunction()["verdict"] == "OPEN"
+
+
+def test_282_forward_paths_cover_every_disease() -> None:
+    """Report 282: every disease is graded under the aggressive lens; the map discriminates."""
+    from canine_onc.escape.the_forward_paths_cover_every_disease import every_disease_forward_table
+
+    t = every_disease_forward_table()
+    assert t["n_diseases"] == 22 and t["every_disease_assessed"] is True
+    assert len(t["durable_if_every_real_path_delivered"]) + len(t["not_durable_even_aggressively"]) == 22
+    # discrimination is real, not uniform: HS durable-if-delivered, HSA not (rupture/reservoir)
+    assert "histiocytic_sarcoma" in t["durable_if_every_real_path_delivered"]
+    assert "hemangiosarcoma" in t["not_durable_even_aggressively"]
+    # metastatic solid tumours keep a disseminated-reservoir SPECULATIVE route
+    assert set(t["rows"]["osteosarcoma"]["speculative"]) == {"L5", "L6"}
+    assert t["rows"]["osteosarcoma"]["durable_if_every_real_path_delivered"] is False
+
+
+def test_282_is_derived_and_moves_no_route() -> None:
+    """The all-disease map is DERIVED and leaves every registry verdict OPEN."""
+    import contextlib
+    import io
+
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.the_forward_paths_cover_every_disease import (
+        the_every_disease_forward_claim,
+        what_the_every_disease_map_does_not_establish,
+    )
+
+    assert the_every_disease_forward_claim().provenance.grade.name == "DERIVED"
+    assert what_the_every_disease_map_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        for d in ("lymphoma", "osteosarcoma", "cns_tumour", "leukemia"):
+            assert ESCAPE_REGISTRY[d][0]().conjunction()["verdict"] == "OPEN"

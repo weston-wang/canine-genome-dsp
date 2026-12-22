@@ -7829,3 +7829,15 @@ Modules `path_to_closure` + `the_lymphoma_open_routes_have_closure_paths_not_spe
   sanctuary's kill milestone carries that as its falsifier.
 - **Transfer** — intracranial→disseminated with a written direction, not an assumption. Credited to
   origin/claude/canine-hs-analysis-graft. Sets no clearance value, moves no escape route.
+
+## Report 282 — all-disease forward map
+
+- **Nothing closed or durable** — "durable if every real path delivered" is a conditional over the aggressive
+  program; registry verdicts stay OPEN and no route is closed.
+- **19 diseases are taxonomy-level** — arm-class paths TRANSFERRED from the three hand-grounded diseases;
+  per-disease potency/toxicity grounding is the named refinement, not yet done.
+- **Reservoirs stay speculative** — disseminated/micrometastatic L5/L6 routes have no durable-clearance
+  precedent and are excluded from durability; this is why the metastatic solid tumours are not durable even
+  aggressively.
+- **Discriminates, not uniform** — locoregional/haematologic diseases have full real-path sets; metastatic
+  ones do not. Sets no clearance value, moves no escape route.

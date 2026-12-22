@@ -3972,6 +3972,14 @@
         "falsifier": "If the measured per-day kill at the disseminated sites is below the reference constant (as the sagopilone GBM failure warns), one or more routes reopen and durable-if-delivered becomes False. If liposomal clodronate does not deplete the protective niche, L8 reopens. If the forward layer flips the registry OPEN verdict, the separation is broken.",
         "limits": "Not closed or cured; REAL_PATH is a plan, not a walked path. Kill rate is a reference constant behind a measured IC50 (a concentration, not a rate). Brain-penetrant is not brain-effective. Disseminated transferred from intracranial with a written direction. Sets no clearance value, moves no escape route.",
         "report": "reports/281_histiocytic_sarcoma_aggressive_forward_paths.md"
+      },
+      {
+        "id": "CP-257",
+        "claim": "The forward layer now grades all 22 diseases under the AGGRESSIVE arm taxonomy (not conservative care). 12 are durable IF every real path is delivered (the 2 hand diseases lymphoma + histiocytic_sarcoma, plus the locoregional/haematologic diseases); 10 are not durable even aggressively because a disseminated/micrometastatic reservoir route grades SPECULATIVE (hand hemangiosarcoma plus the metastatic solid tumours). The map discriminates by biology and is not a uniform template; no registry verdict changes and no route is closed.",
+        "evidence": "every_disease_forward_table(): n_diseases=22, every_disease_assessed=True, durable_if_every_real_path_delivered has 12 entries, not_durable_even_aggressively has 10. Hand diseases defer to reports 279-281; the 19 taxonomy diseases grade each open route REAL_PATH via the universal aggressive arm taxonomy, SPECULATIVE only for disseminated/micrometastatic reservoir routes named in each disease's own module text (osteosarcoma L5+L6, melanoma L5+L6, mammary L5+L6, mct/urothelial/insulinoma/thyroid/hcc/ctvt L6).",
+        "falsifier": "If a reservoir route were shown to have a durable-clearance precedent it would move SPECULATIVE -> REAL_PATH and its disease could become durable-if-delivered. If per-disease grounding showed a taxonomy arm fails to meet that disease's bar, that route would move REAL_PATH -> NO_PATH. If the forward layer ever flipped a registry OPEN verdict, the separation of concerns is broken.",
+        "limits": "Nothing closed or durable; a conditional over the aggressive program. 19 diseases graded at arm-class (taxonomy) level, TRANSFERRED, not per-disease measured potency. Reservoirs excluded from durability. Sets no clearance value, moves no escape route.",
+        "report": "reports/282_forward_paths_cover_every_disease.md"
       }
     ],
     "proposed": [

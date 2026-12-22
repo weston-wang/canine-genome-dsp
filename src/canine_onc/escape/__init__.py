@@ -4449,6 +4449,12 @@ from canine_onc.escape.the_evidence_axis_is_over_represented_not_idle import (
     the_over_representation_claim,
     what_this_swap_test_does_not_establish,
 )
+from canine_onc.escape.the_forward_paths_cover_every_disease import (
+    every_disease_forward_table,
+    forward_paths_for_disease,
+    the_every_disease_forward_claim,
+    what_the_every_disease_map_does_not_establish,
+)
 from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null import (
     build_lymphoma_combination_engine,
     label_shuffle_null,
@@ -6938,6 +6944,7 @@ __all__ = [
     "eta_bracket",
     "every_arm_fails_so_the_disjunction_fails",
     "every_corner_clears_the_guarded_bar",
+    "every_disease_forward_table",
     "every_route_sweep_is_monotone",
     "evidence_weighted_prior",
     "execution_headroom_is_measured",
@@ -6961,6 +6968,7 @@ __all__ = [
     "focal_loss_is_the_unowned_dependency",
     "fold_kill_required",
     "forbid_odds",
+    "forward_paths_for_disease",
     "founder_count_for_valency",
     "founder_occupancy",
     "founder_pool",
@@ -8098,6 +8106,7 @@ __all__ = [
     "the_escape_operator_has_the_wrong_sign",
     "the_estimator_correction_is_now_safe_to_wire",
     "the_estimator_is_the_wrong_one",
+    "the_every_disease_forward_claim",
     "the_exact_tie",
     "the_experiment_that_settles_it",
     "the_experiment_that_settles_the_injected_arm",
@@ -8550,6 +8559,7 @@ __all__ = [
     "what_the_enforcement_does_not_establish",
     "what_the_engagement_model_does_not_show",
     "what_the_engulfment_stage_model_does_not_show",
+    "what_the_every_disease_map_does_not_establish",
     "what_the_expansion_does_not_establish",
     "what_the_exposure_calculation_does_not_establish",
     "what_the_factorisation_does_not_establish",

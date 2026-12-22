@@ -9740,3 +9740,20 @@ per-day kill rate is a reference constant (0.15/day) behind a measured IC50 (PMI
 not a rate), and brain-penetrant is not brain-effective (sagopilone failed in human GBM). DERIVED; closes no
 route; registry verdict stays OPEN. Stronger than HSA (report 280) and the difference is grounded, not
 uniform. Detector pins unchanged (301/318, collide 19). CP-256.
+
+---
+
+## Report 282 — Forward layer applied to EVERY disease (aggressive lens)
+
+Module `the_forward_paths_cover_every_disease`. Completes the goal: all 22 diseases graded under the
+aggressive arm taxonomy, not conservative care. Two tiers: HAND (lymphoma/hemangiosarcoma/histiocytic_sarcoma
+defer to reports 279-281's grounded modules) and TAXONOMY (the other 19 graded at arm-class level,
+TRANSFERRED from the hand diseases). Honest discriminator: "not reached at systemic doses" is the
+conservative baseline the aggressive arm overcomes (not a block); the surviving block is a disseminated/
+micrometastatic reservoir (L5/L6 route whose own text names metastatic spread) -> SPECULATIVE, as for HSA L6;
+a CNS sanctuary is reachable (radiation/intrathecal) and is not such a block. Result: 12 durable-if-every-
+real-path-delivered (incl. hand lymphoma + histiocytic_sarcoma; the locoregional/haematologic diseases),
+10 not-durable-even-aggressively (hand hemangiosarcoma + the metastatic solid tumours mct/urothelial/
+osteosarcoma/melanoma/mammary/insulinoma/thyroid/hcc/ctvt). DERIVED; taxonomy grades are arm-class paths, not
+per-disease measured potencies; closes no route; all registry verdicts stay OPEN. Detector pins unchanged
+(301/318, collide 19). CP-257.
