@@ -52,3 +52,24 @@ These validate the math, not biology (synthetic data).
 - **DSP vs baseline** on an ingested canine lymphoma transcriptome (Phase 4).
 
 Each row moves from "proposed" to PASS/FAIL only with the baseline column filled.
+
+## B5. Synergy-metric validity characterization (report 276) — PASS
+
+Software-verification benchmark with a mathematically defined ground truth (dose additivity = zero Loewe
+interaction), not biological data. On 192 truly-additive same-mechanism combinations swept over Hill
+slope x EC50 x dose pairs:
+
+| metric | misclassification rate | verdict |
+|---|---|---|
+| Loewe CI | 0.000 | valid null for mechanism-overlapping pairs |
+| Chou-Talalay | 0.000 | valid (fit recovers curve) |
+| Bliss | 0.844 | shape-blind: false synergy 0.25 / false antagonism 0.59 |
+| HSA | 1.000 | always false synergy (weakest null) |
+| ZIP | 1.000 | Bliss null on smoothed curves |
+
+Baseline column: the dose-based metrics (Loewe/Chou-Talalay) beat the shape-blind nulls (HSA/Bliss/ZIP) at
+the *correct-null* task for same-mechanism combinations, by 0.00 vs 0.84-1.00 misclassification. This does
+NOT drop Bliss/HSA/ZIP (they answer the independent-targets question); it establishes WHICH metric is valid
+WHEN, and justifies reporting all metrics so the disagreement is diagnostic (route M5).
+Module `canine_onc.synergy_validity`; `canine_onc.synergy` unchanged.
+

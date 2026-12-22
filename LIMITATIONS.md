@@ -7755,3 +7755,15 @@ Module `the_objective_vector_double_counts_the_evidence_axis`.
 - **Effective dimensionality ~3.2** — participation ratio is one standard measure; robust claim is "about
   three, not five".
 - **No grade change** — does not reopen M5. Sets no clearance value, moves no escape route.
+
+## Report 276 — synergy-metric validity (invariant 6, synthetic)
+
+Module `canine_onc.synergy_validity`.
+
+- **Synthetic, not biological** — misclassification rates characterize the metrics against a mathematically
+  defined additive ground truth, not any tumour.
+- **Dose-based exactness is idealized** — Loewe/Chou-Talalay are exact because the ground-truth curve is
+  known; measured data adds fit error and Chou-Talalay assumes emax=1.
+- **Not a drop of Bliss/HSA/ZIP** — they are valid for independent-target pairs; the study fixes the Loewe
+  null for mechanism-overlapping pairs.
+- **No escape bearing** — sets no clearance value, moves no escape route; `canine_onc.synergy` unchanged.

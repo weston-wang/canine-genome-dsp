@@ -525,6 +525,12 @@ its criteria are met — not because code was written. Status is mirrored in
       ~3.24 of 5. The vector double-counts the evidence axis; by invariant 6 uncertainty is a candidate to
       drop or merge. Flagged, not fixed (objective set is a separate contract decision); refines report 271
       without overturning; does not reopen M5; moves no route, changes no grade.
+- [x] **Invariant-6 baseline characterization of the synergy metrics.** DONE at report 276. On 192
+      synthetic dose-additive (same-mechanism) combinations the dose-based metrics (Loewe/Chou-Talalay)
+      misclassify 0%, while shape-blind nulls misclassify HSA 100% / Bliss 84% / ZIP 100%. Establishes that
+      the valid synergy null is mechanism-dependent and justifies reporting all metrics (M5). Recorded in
+      BENCHMARKS.md B5 (PASS). Module canine_onc.synergy_validity; synergy module unchanged; no escape
+      bearing.
       Built the first effector-cell-class detector (sibling of report 246's molecule-class one) and
       ran it against the bracket. Result: the phenomenon's EXISTENCE is CLEAN (measured in primary
       microglia, PMID 32198351) but the MAGNITUDE (0.15-0.70) is CLASS_CHANGED (a differentiated-THP-1

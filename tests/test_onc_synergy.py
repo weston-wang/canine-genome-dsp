@@ -103,3 +103,46 @@ def test_classify():
     assert synergy.classify(0.1, "excess") == "synergy"
     assert synergy.classify(0.0, "excess") == "additive"
     assert synergy.classify(-0.1, "excess") == "antagonism"
+
+
+def test_report276_dose_based_metrics_are_exact_on_additive_combinations() -> None:
+    """Report 276: Loewe and Chou-Talalay call every dose-additive combination 'additive'."""
+    from canine_onc.synergy_validity import metric_misclassification_rates
+
+    r = metric_misclassification_rates()
+    assert r["dose_based_metrics_are_exact"] is True
+    assert r["misclassification_rate"]["loewe"] == 0.0
+    assert r["misclassification_rate"]["chou_talalay"] == 0.0
+
+
+def test_report276_shape_blind_nulls_misclassify_dose_additive_combinations() -> None:
+    """Report 276: HSA/ZIP misclassify 100% and Bliss the majority of truly-additive cells."""
+    from canine_onc.synergy_validity import metric_misclassification_rates
+
+    r = metric_misclassification_rates()
+    rate = r["misclassification_rate"]
+    assert rate["hsa"] == 1.0
+    assert rate["zip"] == 1.0
+    assert rate["bliss"] > 0.5
+    # HSA's error is always a false synergy call (combo beats the better single agent).
+    assert r["hsa_false_synergy_rate"] == 1.0
+    # Bliss errs in both directions depending on curve regime.
+    assert r["bliss_error_direction"]["false_synergy_rate"] > 0.0
+    assert r["bliss_error_direction"]["false_antagonism_rate"] > 0.0
+    assert r["shape_blind_metrics_misclassify"] is True
+
+
+def test_report276_synthetic_combination_is_dose_additive_and_labelled() -> None:
+    """The synthetic generator yields fa_combo = C(dose_a + dose_b) and is named synthetic."""
+    from canine_onc.synergy_validity import (
+        synthetic_dose_additive_combination,
+        what_this_validity_study_does_not_establish,
+    )
+
+    c = HillCurve(ec50=1.0, hill=2.0, emax=1.0)
+    fa_a, fa_b, fa_combo = synthetic_dose_additive_combination(c, 1.0, 1.0)
+    assert fa_combo == pytest.approx(float(c.effect(2.0)))
+    assert fa_combo > max(fa_a, fa_b)  # monotone: combo always beats the better single agent
+    assert what_this_validity_study_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
