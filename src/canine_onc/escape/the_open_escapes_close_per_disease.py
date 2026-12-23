@@ -291,10 +291,12 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
         "linear-quadratic model reproduces that at ordinary radiosensitivity. Report 305 found "
         "the fractionation lever (5 x 8 Gy leaves 0.90 residual logs at alpha 0.30 against 3.80 "
         "for 10 x 4.2 Gy) and reported closure on the RELAXED bar. Report 308 WITHDREW that: "
-        "the 0.90 figure is the residual at alpha = 0.30, the FAVOURABLE end of the bracket, and "
-        "the same 5 x 8 Gy schedule needs 2.46 logs at alpha = 0.25. Canine sinonasal alpha is "
-        "unmeasured, so neither end can be preferred on evidence and the closure is graded at "
-        "the adverse one, where it fails. This route closes on NEITHER bar. Report 305 failed "
+        "the 0.90 figure is the residual at alpha = 0.30, near the TOP of the declared bracket. "
+        "Priced across all five declared alpha points, 5 x 8 Gy -- the best schedule on its "
+        "worst case -- closes at only TWO of them (0.30, 0.40) and needs 5.59 logs at alpha = "
+        "0.15, a 390,000-fold shortfall. Canine sinonasal alpha is unmeasured, so no point can "
+        "be preferred on evidence and the closure is graded at the adverse one, where it fails "
+        "by orders of magnitude. This route closes on NEITHER bar. Report 305 failed "
         "strict only because canine sinonasal alpha is unmeasured. Report 308 asked the question report 307 used on "
         "leukemia: is there an ALPHA-INDEPENDENT arm, one whose kill does not depend on the "
         "unmeasured parameter? Surgery is that arm, it has been tested in dogs, and it does NOT "
@@ -606,7 +608,13 @@ def the_second_arm_requirement() -> dict[str, object]:
     allowed = -math.log(TCP_TARGET)
     rows = []
     for label, total, d in SBRT_SCHEDULES:
-        for alpha in (0.25, 0.30):
+        # Report 308 correction, third of three. This looped a hard-coded (0.25, 0.30) while
+        # the module DECLARES a five-point bracket, ALPHA_BRACKET_PER_GY = (0.15, 0.20, 0.25,
+        # 0.30, 0.40). A two-point sensitivity presented against a five-point declared range is
+        # a narrowed bracket, and it narrowed in the favourable direction: the true adverse
+        # point is alpha = 0.15, where 5 x 8 Gy needs 5.59 logs, not the 2.46 at alpha = 0.25.
+        # Pricing the declared bracket is the whole point of declaring one.
+        for alpha in ALPHA_BRACKET_PER_GY:
             sf = fractionated_surviving_fraction(total, alpha, dose_per_fraction_gy=d)
             survivors = clonogens * sf
             extra = math.log10(survivors / allowed) if survivors > allowed else 0.0
@@ -629,10 +637,34 @@ def the_second_arm_requirement() -> dict[str, object]:
     # alpha -- a schedule nobody is proposing. What matters is the adverse-alpha residual for
     # the schedule that actually minimises the residual: if the proposed schedule fails at the
     # unfavourable end of its own bracket, the closure rests on choosing a corner.
-    _closing_schedule = best["schedule"]
-    adverse_for_closing_schedule = max(
+    # Choosing the schedule by its BEST-case row is wrong once the full bracket is priced: at
+    # alpha = 0.40 every schedule sterilises outright (0.00 logs), so min() picks an arbitrary
+    # one and "the closing schedule" stops meaning anything. Under a parameter nobody has
+    # measured, the schedule to field is the one with the best WORST case -- minimax -- and the
+    # closure is then graded at that worst case. This also preserves the report's actual
+    # finding: 5 x 8 Gy wins on worst case (5.59 logs) over 10 x 4.2 Gy (6.39), so fraction size
+    # remains the lever even when the favourable corner is taken away.
+    _schedules = {r["schedule"] for r in rows}
+    _worst_by_schedule = {
+        name: max(
+            (r for r in rows if r["schedule"] == name),
+            key=lambda r: r["extra_log_kill_required"],
+        )
+        for name in _schedules
+    }
+    adverse_for_closing_schedule = min(
+        _worst_by_schedule.values(), key=lambda r: r["extra_log_kill_required"]
+    )
+    _closing_schedule = adverse_for_closing_schedule["schedule"]
+    # The favourable figure for THAT schedule, so the corner dependence compares like with like.
+    best_for_closing_schedule = min(
         (r for r in rows if r["schedule"] == _closing_schedule),
         key=lambda r: r["extra_log_kill_required"],
+    )
+    _alphas_that_close = tuple(
+        r["alpha_per_gy"]
+        for r in rows
+        if r["schedule"] == _closing_schedule and r["extra_log_kill_required"] < 1.0
     )
     return {
         "clonogens": clonogens,
@@ -662,9 +694,14 @@ def the_second_arm_requirement() -> dict[str, object]:
             <= adverse_for_closing_schedule["extra_log_kill_required"]
         ),
         "adverse_corner_for_the_closing_schedule": adverse_for_closing_schedule,
+        "alphas_at_which_the_closing_schedule_closes": _alphas_that_close,
+        "n_alpha_points_priced": len(ALPHA_BRACKET_PER_GY),
         "the_corner_dependence": (
-            f"The closing schedule is {_closing_schedule}. At the favourable corner (alpha = "
-            f"{best['alpha_per_gy']:.2f}) its residual is {best['extra_log_kill_required']:.2f} "
+            f"The closing schedule, chosen on its worst case, is {_closing_schedule}. It closes "
+            f"at {len(_alphas_that_close)} of the {len(ALPHA_BRACKET_PER_GY)} declared alpha "
+            f"points ({_alphas_that_close}), all at the TOP of the bracket. At the favourable "
+            f"corner (alpha = {best_for_closing_schedule['alpha_per_gy']:.2f}) its residual is "
+            f"{best_for_closing_schedule['extra_log_kill_required']:.2f} "
             "logs, within one agent's reach. At the adverse corner (alpha = "
             f"{adverse_for_closing_schedule['alpha_per_gy']:.2f}) the SAME schedule needs "
             f"{adverse_for_closing_schedule['extra_log_kill_required']:.2f} logs. Canine "

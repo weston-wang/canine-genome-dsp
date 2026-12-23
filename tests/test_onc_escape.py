@@ -39799,7 +39799,10 @@ def test_305_verdict_tally_moved_for_a_reason() -> None:
 
 def test_305_fraction_size_not_total_dose_is_the_lever() -> None:
     """Report 304 priced one schedule and called it a dose ceiling. It is a fractionation gap."""
-    from canine_onc.escape.the_open_escapes_close_per_disease import the_second_arm_requirement
+    from canine_onc.escape.the_open_escapes_close_per_disease import (
+        SBRT_SCHEDULES,
+        the_second_arm_requirement,
+    )
 
     r = the_second_arm_requirement()
     rows = {(x["dose_per_fraction_gy"], x["alpha_per_gy"]): x for x in r["rows"]}
@@ -39820,13 +39823,25 @@ def test_305_fraction_size_not_total_dose_is_the_lever() -> None:
     assert r["closes_on_relaxed_bar"] is False
     assert r["closes_on_strict_bar"] is False
     assert r["closes_on_relaxed_bar_at_the_best_corner_only"] is True
+
+    # The full DECLARED bracket is priced, not a hard-coded favourable pair. The function used
+    # to loop (0.25, 0.30) while ALPHA_BRACKET_PER_GY declares five points; a two-point
+    # sensitivity against a five-point declared range is a narrowed bracket, and it narrowed
+    # favourably -- the true adverse point is alpha = 0.15, not 0.25.
+    assert r["n_alpha_points_priced"] == 5
+    assert len(r["rows"]) == 5 * len(SBRT_SCHEDULES)
+
+    # The schedule is chosen by MINIMAX (best worst case), because alpha is unmeasured. Choosing
+    # by best case is meaningless here: at alpha = 0.40 every schedule sterilises outright.
     adverse = r["adverse_corner_for_the_closing_schedule"]
-    assert adverse["alpha_per_gy"] == 0.25
-    assert adverse["extra_log_kill_required"] == pytest.approx(2.46, abs=0.01)
-    assert r["best_case"]["extra_log_kill_required"] == pytest.approx(0.90, abs=0.01)
-    # The closing schedule must be the SBRT one in both corners, not swapped silently.
-    assert adverse["schedule"] == r["best_case"]["schedule"]
+    assert "5 x 8 Gy" in adverse["schedule"]
+    assert adverse["alpha_per_gy"] == 0.15
+    assert adverse["extra_log_kill_required"] == pytest.approx(5.59, abs=0.01)
+
+    # It closes at only the top two of five declared points, which is the whole finding.
+    assert r["alphas_at_which_the_closing_schedule_closes"] == (0.3, 0.4)
     assert "corner-picking" in r["the_corner_dependence"]
+    assert "2 of the 5" in r["the_corner_dependence"]
     assert "not measured" in r["why_strict_fails"]
     # Hypofractionation is not free and the model must say so.
     assert "28.4%" in r["falsifier"]

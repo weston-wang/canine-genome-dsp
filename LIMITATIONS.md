@@ -8210,3 +8210,17 @@ worst row across all schedules, which is a schedule nobody proposes).
 **Regraded, nasal closes on NEITHER bar, and the two tallies agree at 11 closed / 1 partial.**
 The corner dependence is reported, not buried: nasal would close if canine sinonasal alpha were
 0.30, and nobody has measured it.
+
+## Report 308 — the declared alpha bracket was narrowed in the favourable direction
+
+Two defects behind the withdrawn closure, found by pricing the declared range rather than
+describing it. (1) `the_second_arm_requirement` looped a hard-coded (0.25, 0.30) while the module
+declares five alpha points (0.15-0.40); the true adverse point is 0.15, not 0.25. (2) The
+schedule was chosen on its BEST case, which is meaningless once the full bracket is priced --
+at alpha = 0.40 every schedule sterilises outright. Both are fixed: the declared bracket is
+priced in full and the schedule is chosen by minimax (best worst case).
+
+Result: the best schedule (5 x 8 Gy) closes at only TWO of five declared alpha points, both at
+the top of the bracket, and needs 5.59 logs at alpha = 0.15 -- a ~390,000-fold shortfall.
+Radiation alone closes nasal only if canine sinonasal alpha is at or above 0.30. Nobody has
+measured it. This is a definitive negative result, not a parameter-sensitivity note.

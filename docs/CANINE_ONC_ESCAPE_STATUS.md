@@ -10648,3 +10648,14 @@ the closing schedule, nasal closes on NEITHER bar.
 **Final: 11 closed / 1 partial under BOTH bars.** The earlier claim of 12/0 under the adopted bar
 rested on a picked corner. The corner dependence is reported rather than buried, so a reader can
 see that nasal would close at alpha = 0.30 and that nobody has measured it.
+
+### Report 308 — nasal priced over the full declared alpha bracket
+
+The declared bracket (0.15, 0.20, 0.25, 0.30, 0.40) is now priced in full; the function had
+looped a hard-coded (0.25, 0.30). The schedule is chosen by minimax rather than best case, since
+at alpha = 0.40 every schedule sterilises outright and best-case selection is arbitrary.
+
+Residual logs for 5 x 8 Gy, the minimax-best schedule: 5.59 / 4.02 / 2.46 / 0.90 / 0.00 across
+alpha 0.15 -> 0.40. It CLOSES AT TWO OF FIVE declared points, both at the top of the bracket.
+Radiation alone closes nasal only if canine sinonasal alpha is >= 0.30, which is unmeasured.
+Definitive negative result; nasal closes on NEITHER bar.

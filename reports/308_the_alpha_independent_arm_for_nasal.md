@@ -204,3 +204,37 @@ nasal *would* close if canine sinonasal α turned out to be 0.30, and that nobod
 
 `the_tally_under_both_bars()` is kept even though the bars now agree, because a reader should be
 able to see the agreement rather than take it on trust.
+
+## The full bracket, and a definitive negative result
+
+Two further defects behind the one above, found by actually pricing the declared parameter range
+instead of describing it.
+
+**The bracket was narrowed.** `the_second_arm_requirement` looped a hard-coded `(0.25, 0.30)`
+while the module *declares* `ALPHA_BRACKET_PER_GY = (0.15, 0.20, 0.25, 0.30, 0.40)`. A two-point
+sensitivity presented against a five-point declared range is a narrowed bracket, and it narrowed
+favourably: the true adverse point is α = 0.15, not 0.25. Pricing the declared bracket is the
+whole point of declaring one.
+
+**The schedule was chosen on its best case.** Once all five points are priced, choosing by best
+case is meaningless — at α = 0.40 *every* schedule sterilises outright (0.00 logs), so the
+selection becomes arbitrary. Under an unmeasured parameter the schedule to field is the one with
+the best **worst** case (minimax), and the closure is graded there. That also preserves this
+report's actual finding: 5 × 8 Gy still wins on worst case, so fraction size remains the lever
+even with the favourable corner taken away.
+
+Residual logs a second arm must supply, over the full declared bracket:
+
+| schedule | α=0.15 | α=0.20 | α=0.25 | α=0.30 | α=0.40 |
+|---|---|---|---|---|---|
+| conventional 10 × 4.2 Gy | 6.39 | 5.10 | 3.80 | 2.51 | 0.00 |
+| **SBRT 5 × 8 Gy** | **5.59** | **4.02** | **2.46** | **0.90** | **0.00** |
+| SBRT 3 × 10 Gy | 6.37 | 5.07 | 3.76 | 2.46 | 0.00 |
+
+**The best schedule closes at two of five declared α points, both at the top of the bracket.**
+At the adverse end it needs 5.59 logs — a ~390,000-fold shortfall. Radiation alone closes this
+route only if canine sinonasal α is at or above 0.30, and nobody has measured it.
+
+That is a definitive negative result rather than a parameter-sensitivity note, and this
+repository treats negative results as first-class output. It states exactly what would have to be
+true for the route to close, and exactly how far from closure it sits if that condition fails.
