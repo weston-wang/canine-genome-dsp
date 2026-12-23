@@ -40655,3 +40655,60 @@ def test_313_urothelial_fails_geometrically_a_third_distinct_mode() -> None:
     assert d["L2"].derived_status == "CLOSED_BY_SIMULATION"
     assert d["L9"].derived_status == "CLOSED_BY_SIMULATION"
     assert d["L6"].derived_status == "OPEN_BY_SIMULATION"
+
+
+def test_314_mct_prices_its_pivotal_trial_without_a_ceiling_and_prices_piroxicam_once() -> None:
+    """Two things MCT pins: an on-target trial, and one agent priced one way.
+
+    MCT is the only disease here whose pivotal canine trial is ON-TARGET rather than transferred.
+    London 2009 (PMID 19470739) is a multi-centre, placebo-controlled, double-blind randomized
+    study IN canine mast cell tumour -- 86 on toceranib vs 63 on placebo, blinded ORR 37.2% vs
+    7.9% (P = 0.0004). Elsewhere that trial is cited as CLASS activity and the receiving arm
+    carries rests_on_a_ceiling, because transferring an MCT result to osteosarcoma or melanoma
+    bounds the canine value from above. Here there is nothing to transfer, so the arm carries no
+    ceiling -- and that distinction must be visible in the data, not just the prose.
+
+    The second pin is a consistency one. The first draft bundled "metronomic cyclophosphamide +
+    piroxicam" as one chemo-cross-resistant arm, while report 313 priced piroxicam in urothelial
+    as a separate arm that is NOT cross-resistant. Pricing the same agent two ways with no reason
+    but which file it sits in is indefensible. The split also carries an honest consequence worth
+    pinning: it moves the untouched-state count but changes no route verdict.
+    """
+    from canine_onc.escape.mct_program_arms import mct_arm_set
+    from canine_onc.escape.program_simulation import missing_arm
+    from canine_onc.escape.simulation_derived_closure import derived_route_status
+    from canine_onc.escape.urothelial_program_arms import urothelial_arm_set
+
+    arms = mct_arm_set().arms
+
+    # The on-target trial must not be discounted as a transfer.
+    toc = next(a for a in arms if "toceranib" in a.name)
+    assert toc.rests_on_a_ceiling is False, "the licensed indication is not a ceiling"
+    assert "PIVOTAL" in toc.source and "19470739" in toc.source
+    # The flag means specifically "the rate rests on a TRANSFER that bounds a canine value from
+    # ABOVE" -- not merely "class-priced". Vinblastine is class-priced within its own canine
+    # indication and so carries no ceiling, exactly as rabacfosadine does not in the lymphoma
+    # table, while nitrosourea there does because of its CNS-penetration transfer. What must
+    # carry a ceiling here are the two arms priced as a SHARE of a combined oral regimen.
+    shares = {a.name for a in arms if a.rests_on_a_ceiling}
+    assert shares == {"metronomic cyclophosphamide", "piroxicam"}
+    vinblastine = next(a for a in arms if "vinblastine" in a.name)
+    assert vinblastine.rests_on_a_ceiling is False, "class pricing in-indication is not a ceiling"
+
+    # One agent, one pricing: piroxicam must carry the same cross-resistance call in both diseases.
+    mct_pirox = next(a for a in arms if a.name == "piroxicam")
+    uro_pirox = next(a for a in urothelial_arm_set().arms if a.name == "piroxicam")
+    assert mct_pirox.defeated_by_chemo_resistance == uro_pirox.defeated_by_chemo_resistance is False
+    assert mct_pirox.defeated_by_antigen_loss == uro_pirox.defeated_by_antigen_loss is False
+    assert "metronomic cyclophosphamide + piroxicam" not in {a.name for a in arms}
+
+    # The alkylator share stays in the cross-resistant tail; splitting is not a promotion.
+    cyc = next(a for a in arms if "cyclophosphamide" in a.name)
+    assert cyc.defeated_by_chemo_resistance is True
+
+    # After the split there is no coverage hole, and the routes are unchanged by the split: the
+    # distant-compartment failure is quantitative, not a hole.
+    assert missing_arm(arms)["n_untouched"] == 0
+    d = derived_route_status(mct_arm_set(), draws=64, seed=1)
+    assert d["L6"].derived_status == "OPEN_BY_SIMULATION"
+    assert d["L9"].derived_status == "CLOSED_BY_SIMULATION"

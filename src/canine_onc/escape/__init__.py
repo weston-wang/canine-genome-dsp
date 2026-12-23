@@ -4027,6 +4027,10 @@ from canine_onc.escape.margin import (
     margin_closure,
 )
 from canine_onc.escape.mct_escapes import mct_ledger
+from canine_onc.escape.mct_program_arms import (
+    MCT_ARMS,
+    mct_arm_set,
+)
 from canine_onc.escape.melanoma_escapes import melanoma_ledger
 from canine_onc.escape.melanoma_program_arms import (
     MELANOMA_ARMS,
@@ -5521,6 +5525,7 @@ __all__ = [
     "MATRIX_THIOTEPA_DOSE_MG_PER_M2",
     "MAX_TOLERATED_CANINE_FRACTIONS",
     "MAX_TOLERATED_CANINE_FRACTION_GY",
+    "MCT_ARMS",
     "MEAN_FIELD_RETENTION",
     "MEASURED_AXIS_STAGE_SHARE_SWEEP",
     "MEASURED_CANINE_ANTAGONISM",
@@ -7492,6 +7497,7 @@ __all__ = [
     "max_sensitive_count",
     "maximum_expressible_extraction",
     "maximum_tolerable_occupancy",
+    "mct_arm_set",
     "mct_forward_paths",
     "mct_ledger",
     "mean_activation",
