@@ -4371,6 +4371,16 @@
       "final_state_of_the_twelve": "8 closed, 1 closes on the relaxed bar only (nasal), 1 open on the arm (CNS), 2 searched negatives. No atlas headline moved.",
       "limitations": "The nasal result turns on alpha, UNMEASURED in canine sinonasal tumours; at the low end the SBRT schedule still needs 2.46 logs. alpha/beta = 10 Gy, 1e9 cells/cm3 and the clonogenic fraction remain external-radiobiology assumptions, and full inter-fraction repair with no repopulation is assumed -- both favour the protocol. NORMAL-TISSUE TOLERANCE IS NOT MODELLED: the 28.4% osteoradionecrosis figure is quoted as a constraint, not integrated into TCP, so no claim is made that 5 x 8 Gy is safe for sinonasal anatomy. The CNS 2.7-fold requirement assumes control needs about 90% reach, a stipulation rather than a measurement. Two routes remain unclosed with no canine evidence either way.",
       "tests": "tests/test_onc_escape.py -k 305 (6 tests)"
+    },
+    "the_wrong_question_and_the_wrong_arm": {
+      "report": "306",
+      "claim_level": "computationally_predicted",
+      "finding": "Reports 304 and 305 tested each L4 route by searching for the GAP (canine somatic genetics, canine resistance literature). That is the wrong question: an L4 route's premise is that an unknown genotype defeats a TARGETED agent, so what decides it is whether a GENOTYPE-BLIND arm works in the disease. Re-asking it closed two routes with no change to the closure bar.",
+      "cns_tumour": "CLOSED on stereotactic radiation: Griffin 2016 (PMID 25524449), 30 dogs, 8 Gy x 3, median survival 561 days. Reports 304-305 priced systemic oncolytic virotherapy and called the route unclosable; that was the WRONG ARM. Cloquell 2022's obstruction (PMID 36600663, vector in 9/10 bloods but 3/9 tumours, tracking anti-CAV antibody) remains true of the VECTOR ARM, which is still reported open. An obstructed arm is an open route only when it is the only arm. Radiation's cost is recorded: 36.7% transient neurological exacerbation, 13.3% neurological death within 6 months.",
+      "insulinoma_L4": "CLOSED on staged surgery: Cleland 2021 (PMID 32558184), 49 dogs, 80% immediate resolution of hypoglycaemia, median survival 561 days (746 in those that resolved), PATHOLOGICAL STAGE predicting persistent post-operative hypoglycaemia which predicts survival. The citation was ALREADY a fixture record and ALREADY cited in the_rigorous_mechanism_atlas as _PMID_CLELAND_2021 before report 304 declared the route unclosable for want of canine evidence. No paper was missing.",
+      "leukemia_stays_open": "Three angles searched: canine BCR-ABL/imatinib (7 human CML records), canine ALL chemotherapy (treated series FELINE, PMID 21158247, barred by invariant 2), canine CLL chlorambucil (one human PMID 27463492, one single dog). Lee 2021 (PMID 35111836) is n=1 and cuts AGAINST the arm: chlorambucil plus prednisolone was unremarkable and imatinib rescued it. Reported OPEN under invariant 7, as a first-class negative.",
+      "verdict_tally": "6/2/4 (304) -> 8/2/2 (305) -> 10 closed / 1 partial / 1 open (306)",
+      "atlas_effect": "none; the twelve atlas-open rows are unchanged (closure recorded at route grade)"
     }
   },
   "honesty_invariants": [

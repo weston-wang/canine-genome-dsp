@@ -39667,15 +39667,29 @@ def test_304_more_dose_is_refused_as_the_answer() -> None:
 
 
 def test_304_the_cns_obstruction_is_humoral_not_the_barrier() -> None:
-    """The vector was in the blood and not in the tumour, which locates the obstruction."""
+    """The vector was in the blood and not in the tumour, which locates the obstruction.
+
+    Report 306 closed the route on stereotactic radiation, so the row's own PMID is now
+    Griffin 2016. The Cloquell measurement is still carried, because it remains true and it is
+    the reason the virotherapy arm cannot be the closing effector. Asserting both together is
+    the point: the obstruction finding survived a change of effector.
+    """
     from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
 
     cns = [r for r in GAP_ROUTES if r.disease == "cns_tumour"]
     assert len(cns) == 1
-    assert cns[0].canine_pmid == "36600663"
+    assert cns[0].canine_pmid == "25524449"
+    assert cns[0].verdict == "CLOSED_EFFECTOR_UNOBSTRUCTED"
+    # The closing effector must not be the one Cloquell showed is obstructed.
+    assert "radiation" in cns[0].closing_effector
+    assert "oncolytic" not in cns[0].closing_effector
+    # The humoral-clearance finding is retained verbatim, with its own citation.
+    assert "36600663" in cns[0].canine_finding
     assert "3 of 9" in cns[0].canine_finding
     assert "anti-CAV" in cns[0].canine_finding
-    assert cns[0].verdict == "PARTIAL_EFFECTOR_OBSTRUCTED"
+    assert "rather than the blood-brain barrier" in cns[0].canine_finding
+    # And the row must admit the earlier reports chose the wrong arm.
+    assert "WRONG ARM" in cns[0].canine_finding
 
 
 def test_304_fractionated_survival_is_monotone_and_validated() -> None:
@@ -39729,30 +39743,48 @@ def test_305_the_searched_routes_closed_on_real_canine_evidence() -> None:
 
 
 def test_305_the_remaining_two_record_a_searched_negative_not_an_assumption() -> None:
-    """Invariant 1: a negative result must say it was looked for."""
+    """Invariant 1: a negative result must say it was looked for.
+
+    Report 306 closed insulinoma, so ONE route remains. The surviving row has to carry more
+    than the original single angle: three angles, each named, and the admission that the one
+    canine datum points against the arm. An open route that records only one search is the
+    defect report 303 was written to remove.
+    """
     from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
 
     remaining = [r for r in GAP_ROUTES if r.verdict == "CLASS_ARGUMENT_ONLY"]
-    assert len(remaining) == 2
-    assert {r.disease for r in remaining} == {"leukemia", "insulinoma"}
-    for r in remaining:
-        assert "searched at report 305" in r.canine_finding
-        assert "SEARCHED negative result" in r.canine_finding
-        assert "not an assumed absence" in r.canine_finding
-    # Leukemia's must record WHY the hits do not count: they are human papers.
-    leuk = next(r for r in remaining if r.disease == "leukemia")
+    assert len(remaining) == 1
+    assert remaining[0].disease == "leukemia"
+    leuk = remaining[0]
+    assert "searched at report 305" in leuk.canine_finding
+    # Three distinct angles, not one.
+    assert "two FURTHER angles" in leuk.canine_finding
+    assert "Three angles searched" in leuk.canine_finding
+    # Each disqualification is named with its reason, not merely asserted.
     assert "HUMAN CML" in leuk.canine_finding
     assert "Invariant 2" in leuk.canine_finding
+    assert "FELINE" in leuk.canine_finding          # PMID 21158247
+    assert "35111836" in leuk.canine_finding        # the single canine case
+    assert "n = 1" in leuk.canine_finding
+    # The honest part: the one canine datum argues AGAINST the proposed arm.
+    assert "cuts AGAINST" in leuk.canine_finding
+    assert "stays OPEN" in leuk.canine_finding
 
 
 def test_305_verdict_tally_moved_for_a_reason() -> None:
-    """6/2/4 becomes 8/2/2, and only because two searches returned canine evidence."""
+    """6/2/4 -> 8/2/2 (report 305) -> 10/1/1 (report 306).
+
+    Report 306 moved it again by re-asking the question: not whether the GAP is documented, but
+    whether a genotype-blind arm WORKS in that disease. cns_tumour closed on stereotactic
+    radiation and insulinoma on staged surgery, and nasal moved from class-argument-only to
+    partial. The pin is updated rather than relaxed, so a future drift still fails.
+    """
     from canine_onc.escape.the_open_escapes_close_per_disease import per_disease_verdicts
 
     v = per_disease_verdicts()
-    assert v["n_closed"] == 8
-    assert v["n_partial"] == 2
-    assert v["n_class_argument_only"] == 2
+    assert v["n_closed"] == 10
+    assert v["n_partial"] == 1
+    assert v["n_class_argument_only"] == 1
     assert v["n_closed"] + v["n_partial"] + v["n_class_argument_only"] == 12
 
 
@@ -39779,7 +39811,12 @@ def test_305_fraction_size_not_total_dose_is_the_lever() -> None:
 
 
 def test_305_the_cns_route_is_reported_open_not_promoted() -> None:
-    """The obvious arm was already inside the failed arm, so it cannot be proposed as the fix."""
+    """The VECTOR ARM stays obstructed; report 306 closed the route on a different effector.
+
+    Both hold at once, and that is the point: an obstructed arm is not an open route unless it
+    is the only arm. Reports 304 and 305 priced this one arm and concluded the route could not
+    close, which was a wrong choice of effector rather than a true obstruction.
+    """
     from canine_onc.escape.the_open_escapes_close_per_disease import the_cns_arm_requirement
 
     c = the_cns_arm_requirement()
@@ -39802,3 +39839,110 @@ def test_305_cited_pmids_resolve() -> None:
     fixture = load_pubmed_record_fixture()
     for pmid in ("33772819", "39842084", "39478420"):
         assert pmid in fixture
+
+
+def test_306_the_question_was_reframed_not_the_bar_relaxed() -> None:
+    """Reports 304 and 305 asked whether the GAP was documented. That is the wrong question.
+
+    An L4 route's premise is that an unknown genotype defeats a TARGETED agent. Whether canine
+    somatic genetics have been published is irrelevant to that; what matters is whether a
+    genotype-blind arm works in the disease. Searching for the gap produces an absence, which
+    invariant 1 forbids treating as a finding. Searching for the arm produces evidence. Two
+    routes closed on that reframing alone, with no change to the closure bar.
+    """
+    from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
+
+    # Key on (disease, mech_id): insulinoma carries TWO routes, an L4 and an L10, and keying on
+    # the disease alone silently drops one of them.
+    closed = {
+        (r.disease, r.mech_id): r
+        for r in GAP_ROUTES
+        if r.verdict == "CLOSED_EFFECTOR_UNOBSTRUCTED"
+    }
+    cns = ("cns_tumour", "M24_no_canine_meningioma_genomics_or_MGMT_data")
+    ins = ("insulinoma", "M22_no_somatic_genetics_established")
+    assert cns in closed
+    assert ins in closed
+    # Each closes on a genotype-blind effector, which is what makes the missing genomics moot.
+    assert "without reading a genotype" in closed[cns].closing_effector
+    assert "rather than genotype" in closed[ins].closing_effector
+    # Neither closure is a bar change: both carry a real canine series, not a model margin.
+    for key in (cns, ins):
+        assert closed[key].finding_kind == "TARGETED_AGENT_FAILURE"
+        assert closed[key].canine_pmid
+
+
+def test_306_the_insulinoma_evidence_was_already_in_this_repository() -> None:
+    """The sharpest finding of report 306, and the least flattering.
+
+    Cleland 2021 was already a fixture record AND already cited in the mechanism atlas as
+    'persistent post-operative hypoglycemia governs survival' before report 304 declared the
+    route unclosable for want of canine evidence. The failure was not a missing paper; it was
+    not reading what the repository already held. This test pins both halves so the claim
+    cannot quietly become a discovery.
+    """
+    from canine_onc.escape.citation_fidelity_audit import load_pubmed_record_fixture
+    from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
+    from canine_onc.escape.the_rigorous_mechanism_atlas import _PMID_CLELAND_2021
+
+    assert _PMID_CLELAND_2021 == "32558184"
+    assert "32558184" in load_pubmed_record_fixture()
+    row = next(
+        r for r in GAP_ROUTES
+        if r.disease == "insulinoma" and r.mech_id == "M22_no_somatic_genetics_established"
+    )
+    assert row.canine_pmid == "32558184"
+    assert "already cited in this repository" in row.canine_finding
+    # The governing variable must be the one Cleland measured, not a genotype.
+    assert "PATHOLOGICAL STAGE" in row.canine_finding
+    assert "49 dogs" in row.canine_finding
+
+
+def test_306_an_obstructed_arm_is_not_an_open_route() -> None:
+    """Both statements must hold at once, or the module is contradicting itself.
+
+    the_cns_arm_requirement() still reports the vector arm as closing on neither bar. The route
+    is nonetheless CLOSED, on a different effector. That is not a promotion: it is the
+    recognition that reports 304 and 305 priced one arm and mistook its obstruction for the
+    route's.
+    """
+    from canine_onc.escape.the_open_escapes_close_per_disease import (
+        GAP_ROUTES,
+        the_cns_arm_requirement,
+    )
+
+    arm = the_cns_arm_requirement()
+    assert arm["closes_on_relaxed_bar"] is False
+    assert arm["closes_on_strict_bar"] is False
+    assert "this ARM is reported OPEN" in arm["why_it_does_not_close"]
+    assert "25524449" in arm["why_it_does_not_close"]
+    assert "the choice of effector, not the dosimetry" in arm["why_it_does_not_close"]
+
+    route = next(r for r in GAP_ROUTES if r.disease == "cns_tumour")
+    assert route.verdict == "CLOSED_EFFECTOR_UNOBSTRUCTED"
+
+
+def test_306_the_radiation_closures_carry_their_toxicity() -> None:
+    """A closure that hides its cost is not honest. Griffin's own harm figures are retained."""
+    from canine_onc.escape.the_open_escapes_close_per_disease import (
+        GAP_ROUTES,
+        gap_route_closure_report,
+    )
+
+    cns = next(r for r in GAP_ROUTES if r.disease == "cns_tumour")
+    assert "36.7%" in cns.canine_finding
+    assert "13.3%" in cns.canine_finding
+    assert "normal-brain volume" in cns.canine_finding
+    # And the module's limitations must name what it does not model.
+    lim = gap_route_closure_report()["limitations"]
+    assert "radiation's toxicity, which this module does not model" in lim
+
+
+def test_306_the_one_open_route_is_reported_open() -> None:
+    """Invariant 7. Ten of twelve closed is not a licence to round the last one up."""
+    from canine_onc.escape.the_open_escapes_close_per_disease import per_disease_verdicts
+
+    v = per_disease_verdicts()
+    assert v["n_closed"] == 10
+    assert v["n_class_argument_only"] == 1
+    assert ("leukemia", "M23_no_BCR_ABL_TKI_resistance_literature") in v["class_argument_only"]

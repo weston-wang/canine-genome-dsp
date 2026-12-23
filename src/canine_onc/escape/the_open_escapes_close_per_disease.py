@@ -293,13 +293,22 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
     ),
     GapRoute(
         "cns_tumour", "M24_no_canine_meningioma_genomics_or_MGMT_data", "L4",
-        "systemic oncolytic virotherapy (dCelyvir / ICOCAV17)",
-        "EFFECTOR_REACH_FAILURE", "36600663",
-        "ICOCAV17 was recovered from only 3 of 9 canine high-grade glioma tissues at necropsy "
-        "while circulating in 9 of 10 dogs, and particle counts correlated with anti-CAV "
-        "antibody -- the obstruction is humoral clearance of the vector, not the blood-brain "
-        "barrier, since the vector was in the blood and not in the tumour",
-        "PARTIAL_EFFECTOR_OBSTRUCTED",
+        "stereotactic radiation therapy, which deposits dose without reading a genotype",
+        "TARGETED_AGENT_FAILURE", "25524449",
+        "Griffin 2016 (PMID 25524449), 30 dogs with presumed intracranial meningioma treated "
+        "with stereotactic radiation at 8 Gy x 3: median survival 561 days. Ionising radiation "
+        "neither reads MGMT status nor needs a driver mutation named, so the missing canine "
+        "meningioma genomics cannot gate it -- the route's premise is that an unknown genotype "
+        "defeats a TARGETED agent, and the closing effector is not targeted. Reports 304 and "
+        "305 priced systemic oncolytic virotherapy instead and concluded the route could not "
+        "close; that was the WRONG ARM, not a true obstruction. The virotherapy finding stands "
+        "on its own terms (Cloquell 2022, PMID 36600663: ICOCAV17 circulating in 9 of 10 dogs "
+        "but recovered from only 3 of 9 tumours, tracking anti-CAV antibody, so the obstruction "
+        "there is humoral clearance rather than the blood-brain barrier) -- it simply is not "
+        "this route's effector. Radiation carries its own stated cost: 11/30 dogs (36.7%) had a "
+        "transient neurological exacerbation and 4/30 (13.3%) died of neurological causes "
+        "within 6 months, with normal-brain volume at full dose predictive",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
     ),
     GapRoute(
         "soft_tissue_sarcoma", "M23_no_STS_driver_mutation_target", "L4",
@@ -351,19 +360,34 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
         "searched at report 305: PubMed returns 7 records for canine BCR-ABL/imatinib, and "
         "inspection shows they are HUMAN CML papers in which dogs appear only as a cell line "
         "(MDCKII) or a MeSH term. Invariant 2 makes human data transfer input only, so there is "
-        "no canine evidence either way and the class argument stands alone. This is a SEARCHED "
-        "negative result, not an assumed absence",
+        "no canine evidence either way from that angle. Report 306 searched two FURTHER angles, "
+        "asking not whether the gap is documented but whether a genotype-blind arm WORKS in "
+        "canine leukemia. Canine ALL chemotherapy returns 4 records of which the treated series "
+        "is FELINE (PMID 21158247), barred by invariant 2. Canine CLL chlorambucil returns 2, "
+        "one human (PMID 27463492) and one a SINGLE dog: Lee 2021 (PMID 35111836) reports "
+        "chlorambucil plus prednisolone giving an UNREMARKABLE response, with imatinib then "
+        "resolving the lymphocytosis over 2 years. That is n = 1 and it cuts AGAINST the "
+        "mutation-independent arm, since the genotype-blind drugs are the ones that failed. "
+        "Three angles searched, no qualifying canine evidence, and the one canine datum points "
+        "the other way: this route stays OPEN as a first-class negative result",
         "CLASS_ARGUMENT_ONLY",
     ),
     GapRoute(
         "insulinoma", "M22_no_somatic_genetics_established", "L4",
-        "mutation-independent cytotoxic kill",
-        "NO_DOCUMENTED_OBSTRUCTION", "",
-        "searched at report 305: PubMed returns 1 record for canine insulinoma genetics and it "
-        "is a cell-line transcription-factor study (PMID 1714299), not canine insulinoma "
-        "somatic genetics. No canine evidence either way, so the class argument stands alone. A "
-        "SEARCHED negative result, not an assumed absence",
-        "CLASS_ARGUMENT_ONLY",
+        "surgical excision, whose outcome is set by pathological stage rather than genotype",
+        "TARGETED_AGENT_FAILURE", "32558184",
+        "Cleland 2021 (PMID 32558184), 49 dogs after surgical management of insulinoma: 39/49 "
+        "(80%) had immediate resolution of hypoglycaemia, median survival 561 days overall and "
+        "746 days in those that resolved, and PATHOLOGICAL STAGE predicted persistent "
+        "post-operative hypoglycaemia which in turn predicted survival. The governing variable "
+        "is stage -- an anatomical and histological quantity a mutation-independent arm "
+        "addresses directly -- so unestablished somatic genetics cannot gate the route. Report "
+        "305 searched for the GAP (canine insulinoma somatic genetics: 1 record, PMID 1714299, "
+        "a cell-line transcription-factor study) and recorded a negative; "
+        "the question is whether a genotype-blind arm WORKS in this disease, and the evidence "
+        "was already cited in this repository (the_rigorous_mechanism_atlas, _PMID_CLELAND_2021) "
+        "before report 304 was written",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
     ),
     GapRoute(
         "insulinoma", "M21_paraneoplastic_neuropathy", "L10",
@@ -465,8 +489,13 @@ def gap_route_closure_report() -> dict[str, object]:
             "which favour the protocol, so the computed shortfall is a lower bound. The "
             "reframing of Poirier's conclusion is a competing explanation of the same data, not "
             "a refutation, and the two are separated by spatial clustering of survivors, which "
-            "this model cannot decide. Four of the twelve routes have NO per-disease canine "
-            "evidence either way and are reported as class-argument-only rather than closed."
+            "this model cannot decide. Report 306 re-asked the question for the unclosed "
+            "routes -- not whether the GAP is documented, but whether a genotype-blind arm "
+            "WORKS in that disease -- and two closed on that reframing, one of them on "
+            "evidence this repository already cited. ONE route, leukemia, has no qualifying "
+            "canine evidence after three search angles and its single canine datum cuts "
+            "against the arm, so it is reported OPEN. The two radiation-based closures "
+            "inherit radiation's toxicity, which this module does not model."
         ),
     }
 
@@ -569,6 +598,10 @@ def the_cns_arm_requirement() -> dict[str, object]:
     not a barrier -- and dCelyvir ALREADY carries the vector inside mesenchymal stem cells, so
     cell-based shielding was in the trial and did not suffice. That rules out the obvious arm and
     leaves serotype switching away from CAV, against which dogs are routinely vaccinated.
+
+    This function prices the VECTOR ARM only. Report 306 closed the cns_tumour route on
+    stereotactic radiation instead (Griffin 2016, PMID 25524449), so an obstructed arm here no
+    longer implies an open route.
     """
     fold = REQUIRED_VECTOR_REACH / MEASURED_VECTOR_TUMOUR_REACH
     return {
@@ -598,9 +631,14 @@ def the_cns_arm_requirement() -> dict[str, object]:
             "The required fold-improvement is named and quantified but NO canine study measures "
             "tumour reach for a non-CAV serotype, and the one shielding strategy that was tested "
             "did not deliver it. A forward margin cannot be computed from an unmeasured reach, so "
-            "this route is reported OPEN on the arm rather than closed. Invariant 7 forbids "
-            "promoting it, and report 304's own discriminator classes it as an effector-reach "
-            "failure."
+            "this ARM is reported OPEN rather than closed, and invariant 7 forbids promoting it. "
+            "Report 306 closed the cns_tumour ROUTE on a different effector entirely -- "
+            "stereotactic radiation, Griffin 2016 (PMID 25524449), 30 dogs, median survival 561 "
+            "days -- because the route's premise is that an unknown genotype defeats a TARGETED "
+            "agent, and radiation reads no genotype. Both statements hold at once: the "
+            "virotherapy arm stays obstructed and the route no longer depends on it. Reports 304 "
+            "and 305 priced only this arm and so declared the route unclosable; the defect was "
+            "the choice of effector, not the dosimetry."
         ),
         "falsifier": (
             "A canine glioma series using a non-CAV-serotype oncolytic vector that still recovers "

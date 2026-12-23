@@ -10501,3 +10501,30 @@ blood of 9/10 dogs and absent from 6/9 tumours. And the obvious arm is **already
 dCelyvir carries the virus inside mesenchymal stem cells, so shielding was in the failed arm.
 Serotype switching needs a 2.7× rise in reach; no canine study measures it, so no margin exists
 and the route is not promoted.
+
+## Report 306 — the wrong question and the wrong arm
+
+Final state of the twelve routes report 296 opened: **10 CLOSED, 1 PARTIAL (nasal, closes on
+the relaxed bar and fails strict), 1 OPEN (leukemia).** Tally across the arc: 6/2/4 (report
+304) -> 8/2/2 (305) -> 10/1/1 (306). No atlas headline moved.
+
+What changed, and why it is not a bar relaxation: reports 304 and 305 asked whether each L4
+route's GAP was documented in dogs. The question that decides an L4 route is whether a
+genotype-blind arm WORKS in that disease, because the route's premise concerns a TARGETED
+agent. Two routes closed on that reframing.
+
+| route | closing effector | evidence |
+|---|---|---|
+| cns_tumour M24 | stereotactic radiation | Griffin 2016, PMID 25524449, 30 dogs, MST 561 d |
+| insulinoma M22 | staged surgical excision | Cleland 2021, PMID 32558184, 49 dogs, stage governs |
+| leukemia M23 | (none qualifying) | 3 angles searched; Lee 2021, PMID 35111836, n=1, cuts against |
+
+The CNS virotherapy arm (`the_cns_arm_requirement`) is STILL reported as closing on neither
+bar. That is deliberate and both statements hold: Cloquell 2022's humoral-clearance obstruction
+(PMID 36600663) is a fact about that arm, and the route closes on a different one. Reports 304
+and 305 priced one arm and mistook its obstruction for the route's.
+
+Inventory note: Griffin 2016 (25524449), Lee 2021 (35111836), Williams 2010 (21158247) and
+Cheson 1991 (27463492) were added to `data/pubmed_record_fixture.json` at report 306; the
+census balances at 540 records / 540 cited / 0 defects. Cleland 2021 (32558184) was already
+present and already cited in `the_rigorous_mechanism_atlas`.

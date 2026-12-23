@@ -8127,3 +8127,27 @@ validation set.** The relaxed-bar Ra-223 closure is a prediction; it fails the s
   dose-insufficiency and a radioresistant subvolume predict in-field failure; they are separated
   by whether survivors are spatially clustered, which this model cannot decide. Falsifier stated
   in the module.
+
+## Report 306 — the wrong question and the wrong arm
+
+Two of the three routes report 305 left unclosed closed on re-examination, without a new
+measurement or a change to the bar. The defect was the question: reports 304 and 305 tested
+each L4 route by searching for the GAP (canine somatic genetics, canine resistance literature)
+rather than asking whether a GENOTYPE-BLIND arm works in that disease. An L4 route's premise is
+that an unknown genotype defeats a TARGETED agent, so the published state of canine genomics
+cannot gate a closure by surgery or radiation.
+
+- **cns_tumour** closes on stereotactic radiation (Griffin 2016, PMID 25524449; 30 dogs, 8 Gy
+  x 3, median survival 561 days). The virotherapy obstruction reports 304-305 measured is real
+  and that arm is still reported open; it simply was never this route's effector. Radiation's
+  toxicity is recorded (36.7% transient neurological exacerbation, 13.3% neurological death
+  within six months, normal-brain volume predictive) but NOT modelled.
+- **insulinoma L4** closes on staged surgery (Cleland 2021, PMID 32558184; 49 dogs, stage ->
+  persistent hypoglycaemia -> survival). This citation was already in the fixture and already
+  cited in `the_rigorous_mechanism_atlas` before report 304 called the route unclosable.
+- **leukemia stays OPEN** after three search angles. The only canine hit is n = 1 (Lee 2021,
+  PMID 35111836) and it cuts against the mutation-independent arm.
+
+Closing an L4 route by a genotype-blind arm shows its premise does not bite. It does NOT show
+that no resistance genotype exists. Griffin's series was of *presumed* (imaging-diagnosed)
+meningiomas and Cleland's is retrospective across two institutions.
