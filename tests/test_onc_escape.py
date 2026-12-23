@@ -38840,3 +38840,125 @@ def test_296_the_inherited_closures_are_declared_as_inherited() -> None:
         + r["by_verdict"].get("NOT_ENUMERATED_AT_MECHANISM_GRAIN", 0)
     )
     assert discriminating == 48
+
+
+# ---------------------------------------------------------------------------
+# Report 297: the apoptosis, metabolic and persister axes.
+# ---------------------------------------------------------------------------
+
+
+def test_297_chemotherapy_cannot_close_apoptosis_resistance() -> None:
+    """The load-bearing discriminator: damage-signalled chemo does NOT bypass apoptosis.
+
+    Alkylators and nucleotide analogues kill by signalling damage INTO the apoptotic
+    program, so a cell that blocks that program downstream survives. If this ever returns
+    a closure, the model has stopped discriminating and every verdict it gives is worthless.
+    """
+    from canine_onc.escape.the_apoptosis_and_metabolic_closure import (
+        LETHAL_EVENT_CLASSES,
+        closure_for_route,
+        the_discriminator_fires_counterfactually,
+    )
+
+    chemo = LETHAL_EVENT_CLASSES["DNA_DAMAGE_SIGNALLED"]
+    assert chemo.bypasses_apoptosis is False
+    assert chemo.bypasses_metabolism is True   # it depends on no single metabolic pathway
+    assert chemo.bypasses_quiescence is False
+
+    # The two chemotherapy-only diseases must be refused an apoptosis closure.
+    for disease in ("multiple_myeloma", "leukemia"):
+        assert closure_for_route(disease, "L4").verdict == "REMAINS_OPEN"
+
+    d = the_discriminator_fires_counterfactually()
+    assert d["discriminator_fires"] is True
+
+
+def test_297_all_38_closed_is_declared_and_explained() -> None:
+    """38-of-38 closed is checked, not asserted: a uniform answer needs a stated cause."""
+    from canine_onc.escape.the_apoptosis_and_metabolic_closure import (
+        apoptosis_and_metabolic_report,
+    )
+
+    r = apoptosis_and_metabolic_report()
+    assert r["routes_decided"] == 38
+    assert r["closed"] == 38
+    # If everything closes, the report must say WHY and the discriminator must still fire.
+    assert r["discriminator"]["discriminator_fires"] is True
+    assert "surgical or" in r["discriminator"]["why_all_38_close"]
+    assert r["by_axis"]["apoptosis resistance"]["closed"] == 15
+    assert r["by_axis"]["metabolic dependency escape"]["closed"] == 20
+    assert r["by_axis"]["drug-tolerant persister / quiescence"]["closed"] == 3
+
+
+def test_297_every_closure_names_a_lethal_event_class_and_canine_pmid() -> None:
+    """Invariant 1: no closure without a canine PubMed record and a named lethal event."""
+    from canine_onc.escape.citation_fidelity_audit import load_pubmed_record_fixture
+    from canine_onc.escape.the_apoptosis_and_metabolic_closure import (
+        APOPTOSIS_METABOLIC_EFFECTORS,
+        LETHAL_EVENT_CLASSES,
+        apoptosis_and_metabolic_report,
+    )
+
+    fixture = load_pubmed_record_fixture()
+    for disease, effectors in APOPTOSIS_METABOLIC_EFFECTORS.items():
+        for name, cls_key, pmid in effectors:
+            assert cls_key in LETHAL_EVENT_CLASSES, f"{disease}/{name}: unknown class"
+            assert pmid in fixture, f"{disease}/{name}: PMID {pmid} has no committed record"
+
+    for c in apoptosis_and_metabolic_report()["closures"]:
+        if c.closed:
+            assert c.pmid in fixture
+            assert c.lethal_event_class in LETHAL_EVENT_CLASSES
+            assert len(c.falsifier) >= 20
+
+
+def test_297_the_reservoir_partials_are_not_promoted() -> None:
+    """The ten L6 distant-reservoir partials stay PARTIAL: delivery is a different problem.
+
+    The bypass argument that closes mutation, apoptosis, metabolism and quiescence is silent
+    on whether an effector can REACH a reservoir nobody has localised.
+    """
+    from canine_onc.escape.the_apoptosis_and_metabolic_closure import (
+        the_reservoir_partials_stay_partial,
+    )
+
+    r = the_reservoir_partials_stay_partial()
+    assert r["n_reservoir_partials"] == 10
+    assert r["verdict"] == "PARTIAL -- not promoted"
+    assert "delivery" in r["why"]
+    assert r["what_would_close_them"]
+
+
+def test_297_the_adjuvant_window_is_a_number_not_a_closure() -> None:
+    """The mutation-proof ceiling informs WHEN to treat, and does not close L6."""
+    from canine_onc.escape.the_apoptosis_and_metabolic_closure import the_adjuvant_window
+
+    w = the_adjuvant_window()
+    # The ceiling must be sub-clinical at both ends of the bracket.
+    assert w["mutation_proof_ceiling_cells_pessimistic"] < 1.0e7
+    assert w["mutation_proof_ceiling_cells_optimistic"] < 1.0e8
+    assert (
+        w["mutation_proof_ceiling_cells_optimistic"]
+        > w["mutation_proof_ceiling_cells_pessimistic"]
+    )
+    assert "does not close L6" in w["the_limit"]
+
+
+def test_297_radiation_closes_the_lymphoma_persister_axis() -> None:
+    """Lymphoma's three L5 persister partials close on real canine radiotherapy evidence.
+
+    Persisters are non-dividing, which defeats division-gated agents; radiation is not
+    division-gated. Colosi 2026 (PMID 42525883) is the canine evidence.
+    """
+    from canine_onc.escape.the_apoptosis_and_metabolic_closure import (
+        LETHAL_EVENT_CLASSES,
+        closure_for_route,
+    )
+
+    c = closure_for_route("lymphoma", "L5")
+    assert c.closed
+    assert c.lethal_event_class == "IONISING_RADIATION"
+    assert c.pmid == "42525883"
+    assert LETHAL_EVENT_CLASSES["IONISING_RADIATION"].bypasses_quiescence is True
+    # A microtubule poison must NOT close a persister axis: it is division-gated.
+    assert LETHAL_EVENT_CLASSES["MICROTUBULE"].bypasses_quiescence is False

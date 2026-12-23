@@ -7933,3 +7933,25 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
 - `ESCAPE_REGISTRY` and the mechanism atlas **reuse the labels L1–L10 for different axes**.
   Any future work joining the two layers must use `SOC_TO_ATLAS_AXIS`, which is written out
   mechanism by mechanism, and must note that SOC L3 and SOC L7 both map to atlas L4.
+
+## Report 297 — apoptosis, metabolic and persister axes
+
+- **Lethal-event classification is mechanistic, not measured in dogs.** That ablative
+  radiation kills a BCL-2-overexpressing canine tumour cell is inferred from physics and
+  general cell biology; no canine study measures apoptosis-independent killing in these
+  tumours. Every closure states the measurement that would overturn it.
+- **Modality precedent is not efficacy.** Several inventory entries establish only that a
+  lethal-event class has canine precedent *in that disease*. The histiocytic sarcoma surgical
+  entry is a single case report (PMID 39761568); the osteosarcoma histotripsy trial reports
+  that "a subset" exceeded expected survival (PMID 42588726). Labelled as modality citations
+  in the module.
+- **Electroporation's quiescence flag is deliberately conservative** (`False`):
+  permeabilisation is biophysical but the cytotoxic payload is usually division-gated. A
+  study showing electrochemotherapy killing non-dividing canine tumour cells would change it.
+- **The breadth of closure is not the research result.** The apoptosis and metabolic axes
+  close for 35 of 35 routes because surgery and radiotherapy exist in veterinary practice.
+  The research content is the classification that *refuses* cytotoxic chemotherapy an
+  apoptosis closure, and the refusal to promote the ten reservoir partials.
+- **Ten L6 distant-reservoir partials remain PARTIAL** and one L10 route (insulinoma's
+  paraneoplastic neuropathy) remains OPEN. Delivery and host are where these diseases are
+  hard; the bypass argument is silent on both.

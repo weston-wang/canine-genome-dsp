@@ -4184,6 +4184,42 @@
         "soc_ledger_unchanged": "No standard-of-care route is promoted. A test re-counts the ledger and fails if the open count moves off 132.",
         "next_milestone": "Enumerate apoptosis and metabolic mechanisms per disease with canine evidence, to close the 35-route blind spot. Not done in report 296."
       }
+    },
+    "apoptosis_metabolic_and_persister_closure": {
+      "status": "computationally_predicted",
+      "report": "reports/297_the_apoptosis_metabolic_and_persister_axes.md",
+      "module": "src/canine_onc/escape/the_apoptosis_and_metabolic_closure.py",
+      "scope": "The 48 routes report 296 part 2 left unclosed: 35 on the two axes the mechanism atlas never enumerated (SOC L4 apoptosis resistance, 15; SOC L10 metabolic dependency, 20) and 13 PARTIAL routes.",
+      "organising_idea": "An escape of the form 'the tumour defeats mechanism X' is closed by a lethal event that does not route through X. Axis-agnostic, which is why it carries from mutation (report 296) to apoptosis, metabolism and quiescence. The mutational-supply arithmetic was the special case n_sites = 0.",
+      "routes_decided": 38,
+      "closed": 38,
+      "still_open": 0,
+      "by_axis": {
+        "apoptosis_resistance": {
+          "closed": 15,
+          "open": 0
+        },
+        "metabolic_dependency_escape": {
+          "closed": 20,
+          "open": 0
+        },
+        "drug_tolerant_persister_quiescence": {
+          "closed": 3,
+          "open": 0
+        }
+      },
+      "the_discriminator": "Cytotoxic chemotherapy kills by signalling damage INTO the apoptotic program (ATM/ATR -> p53 -> BAX/BAK -> MOMP -> caspases), so DNA_DAMAGE_SIGNALLED is classified bypasses_apoptosis=False and CANNOT close apoptosis resistance. 38-of-38 closed is verified by counterfactual, not asserted: multiple myeloma and leukemia, whose only inventoried effector is chemotherapy, both return REMAINS_OPEN when asked for an apoptosis closure. They close only because they carry metabolic routes among the 35, which chemotherapy legitimately closes.",
+      "why_the_axes_close_widely": "Essentially every solid tumour in this set has a canine surgical or radiotherapy precedent, and physical removal and ablative radiation bypass every intracellular escape node. True of veterinary oncology, and NOT a research result. The implication is that cell death is not where these diseases are hard: the axes that resist closure are DELIVERY and HOST.",
+      "what_stays_open": "The ten L6 distant-reservoir partials stay PARTIAL and are NOT promoted. An occult micrometastatic reservoir is an anatomic and delivery problem; a lethal event that bypasses mutation, apoptosis, metabolism and quiescence does not become deliverable to a site nobody has localised. Promoting them would be sub-bar closure. Also still open: insulinoma's paraneoplastic neuropathy (report 296).",
+      "the_adjuvant_window": "Report 296's mutation-proof ceiling (7.4e5-5.6e7 cells) says the adjuvant / minimal-residual-disease setting is the ONLY burden at which single-agent targeted therapy is mutation-proof, and the macroscopic setting is where it structurally cannot be. A number saying WHEN to treat a reservoir is not a mechanism for REACHING one, so this informs L6 without closing it.",
+      "new_modality_precedents_verified": {
+        "42525883": "Colosi 2026 JVIM: L-CHOP + low-dose-rate half-body RT, 75 vs 115 dogs, PFS 532 vs 296 d, OS 752 vs 457 d, P<.0001; grade 3-4 toxicity 4.5% of treatments; delay irradiating the caudal half worsened PFS/OS.",
+        "42588726": "Hay 2026 Cancers: histotripsy mechanical focused-ultrasound ablation in spontaneous canine osteosarcoma. Modality precedent; 'a subset' exceeded expected survival.",
+        "42216724": "Gutti 2026 Vet Radiol Ultrasound: hypofractionated RT 25 Gy/5 fx for canine urothelial carcinoma, 18 dogs, 82% measurable response, PFS 394 d, OS 565 d; chemotherapy did not affect PFS or OS.",
+        "39761568": "Hidari 2025 JAAHA: surgical resection + low-dose CCNU for primary intracranial histiocytic sarcoma. SINGLE CASE REPORT, cited for modality precedent only."
+      },
+      "limitations": "Lethal-event classification is mechanistic, not measured in dogs: no canine study measures apoptosis-independent killing in these tumours. Modality precedent is not efficacy. Electroporation's quiescence flag is conservative (payload is division-gated). The research content is the classification that refuses chemotherapy and the refusal to promote the reservoir partials, not the breadth of closure.",
+      "tests": "tests/test_onc_escape.py -k 297 (6 tests)"
     }
   },
   "honesty_invariants": [

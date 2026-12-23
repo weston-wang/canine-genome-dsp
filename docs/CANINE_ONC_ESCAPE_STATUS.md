@@ -10087,3 +10087,70 @@ re-counts the ledger and fails if the open count moves off 132.
 
 **Next milestone:** per-disease apoptosis and metabolic enumeration, to close the 35-route
 blind spot. Not done in report 296.
+
+## Report 297 — the apoptosis, metabolic and persister axes
+
+Report 296 part 2 left **48** routes unclosed: 35 on the two axes the mechanism atlas never
+enumerated (SOC `L4` apoptosis resistance = 15, SOC `L10` metabolic dependency = 20) and 13
+`PARTIAL`. `the_apoptosis_and_metabolic_closure` decides them.
+
+### The organising idea
+
+> An escape of the form "the tumour defeats mechanism X" is closed by a lethal event that
+> does not route through X.
+
+Axis-agnostic, which is why it carries from mutation (report 296) to apoptosis, metabolism
+and quiescence; the mutational-supply arithmetic was the special case `n_sites = 0`.
+
+### The discriminator: chemotherapy is refused
+
+`DNA_DAMAGE_SIGNALLED` is classified `bypasses_apoptosis = False`. Alkylators, platinums,
+anthracyclines and nucleotide analogues kill by signalling damage **into** the apoptotic
+program (ATM/ATR → p53 → BAX/BAK → MOMP → caspases); a cell that blocks it downstream
+survives. So a disease whose only inventoried effector is chemotherapy cannot close its
+apoptosis axis.
+
+### Verdicts: 38 decided, 38 closed
+
+| axis | closed | open |
+|---|---|---|
+| apoptosis resistance | 15 | 0 |
+| metabolic dependency escape | 20 | 0 |
+| drug-tolerant persister / quiescence | 3 | 0 |
+
+**Verified by counterfactual, not asserted.** Multiple myeloma and leukemia — the two
+chemotherapy-only diseases — both return `REMAINS_OPEN` when asked for an apoptosis closure.
+All 38 actual routes close because those two carry only *metabolic* routes among the 35.
+Pinned by `test_297_chemotherapy_cannot_close_apoptosis_resistance`.
+
+**Why the axes close widely:** essentially every solid tumour here has a canine surgical or
+radiotherapy precedent, and removal and ablative radiation bypass every intracellular escape
+node. True of veterinary oncology, and *not* a research result. The implication matters:
+**cell death is not where these diseases are hard** — delivery and host are.
+
+Lymphoma's three L5 persister partials close on Colosi 2026 (PMID 42525883): L-CHOP +
+low-dose-rate half-body RT, 75 vs 115 dogs, PFS 532 vs 296 d and OS 752 vs 457 d, P < .0001.
+A delay irradiating the caudal half worsened outcomes — direct evidence the irradiated volume
+held disease chemotherapy had not cleared.
+
+### What stays open
+
+**Ten L6 distant-reservoir partials stay `PARTIAL`** (agasaca, gastric/intestinal,
+hemangiosarcoma, MCT, melanoma, osteosarcoma, pheochromocytoma, pulmonary, urothelial). An
+occult reservoir is a delivery problem and the bypass argument is silent on delivery;
+promoting them would be the sub-bar closure invariant 7 refuses. Plus insulinoma's
+paraneoplastic neuropathy, still OPEN from report 296.
+
+**The adjuvant window** is report 296's real contribution here: below ~7.4e5–5.6e7 cells a
+single mutable-target agent expects fewer than one pre-existing resistant cell, so the
+adjuvant setting is the only burden at which single-agent targeted therapy is mutation-proof.
+A number saying *when* to treat is not a mechanism for *reaching*, so it informs L6 without
+closing it.
+
+### Running total across the escape programme
+
+| grain | total | closed / admissible | partial | open |
+|---|---|---|---|---|
+| mechanism atlas | 467 | 455 | — | **1** (insulinoma neuropathy) |
+| SOC axis routes | 250 | 47 closed in-ledger | 71 | **132** (correctly open: SOC does not deliver) |
+| forward verdicts on those 132 | 132 | 84 + 38 | 10 reservoir | 0 |
