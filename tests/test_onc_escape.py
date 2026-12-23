@@ -40966,3 +40966,89 @@ def test_333_the_forward_arms_my_tables_omitted_are_restored_and_tiered() -> Non
     assert "FOUR" in t["why"]
     for row in t["rows"].values():
         assert set(row["closed_only_by_a_forward_arm"]) <= set(row["open_licensed_only"])
+
+
+def test_335_the_forward_tier_is_not_a_uniform_block_and_the_citations_are_real():
+    """Report 335. Every forward arm now has a canine anchor, and ablation says which carry it.
+
+    Two claims, both checked against the simulator rather than asserted:
+
+    1. All six forward candidate arms cite at least one canine PMID. Reports 333-334 left four of
+       the six with none, which this test exists to prevent recurring.
+    2. The six do NOT contribute equally. The checkpoint arm closes the large majority alone; the
+       adhesion blocker is the only one whose removal re-opens routes. Reporting one number for
+       the tier hides both facts.
+    """
+    from canine_onc.escape.citation_fidelity_audit import citation_fidelity_census
+    from canine_onc.escape.forward_candidate_arms import (
+        CANINE_ANTI_PD_L1_SINGLE_AGENT_ORR,
+        CANINE_CSF_PLASMA_RATIO_MEASURED,
+        FORWARD_CANDIDATE_ARMS,
+        forward_arm_contribution_table,
+    )
+
+    # -- 1. every forward arm carries a canine citation -----------------------------------------
+    assert len(FORWARD_CANDIDATE_ARMS) == 6
+    for arm in FORWARD_CANDIDATE_ARMS:
+        assert "PMID" in arm.source, f"{arm.name} cites no PMID"
+        assert "FORWARD PROPOSAL" in arm.source
+        assert arm.rests_on_a_ceiling is True
+
+    # The CNS arm's partition is the MEASURED canine value, not the 0.95 report 333 assumed. The
+    # measured number is ADVERSE, and adopting it is the point.
+    assert CANINE_CSF_PLASMA_RATIO_MEASURED == 0.62
+    assert CANINE_CSF_PLASMA_RATIO_MEASURED < 0.95
+    cns = next(a for a in FORWARD_CANDIDATE_ARMS if "CNS-penetrant" in a.name)
+    assert cns.cns_access == CANINE_CSF_PLASMA_RATIO_MEASURED
+
+    # The checkpoint arm's measured canine single-agent activity is modest, and recorded as such.
+    low, high = CANINE_ANTI_PD_L1_SINGLE_AGENT_ORR
+    assert low == 0.077 and high == 0.250
+    assert high < 0.5, "a single checkpoint axis is not a majority-response therapy in dogs"
+
+    # Citation fidelity: every cited PMID resolves to a committed, checked record.
+    census = citation_fidelity_census()
+    assert census["every_cited_pmid_resolves"] is True
+    assert census["pmids_without_a_record"] == ()
+    assert census["defects"] == 0
+
+    # -- 2. the tier is not uniform -------------------------------------------------------------
+    table = forward_arm_contribution_table(draws=48, seed=7)
+    assert table["licensed_only"] == 119
+    assert table["all_forward"] == 0
+
+    by_arm = {r["arm"]: r for r in table["rows"]}
+    checkpoint = next(k for k in by_arm if "checkpoint" in k)
+    adhesion = next(k for k in by_arm if "adhesion" in k)
+
+    # The checkpoint arm does most of the work alone -- and it is the BEST-evidenced of the six.
+    assert by_arm[checkpoint]["closes_alone"] == 80
+    assert by_arm[checkpoint]["closes_alone"] > sum(
+        r["closes_alone"] for k, r in by_arm.items() if k != checkpoint
+    ), "the checkpoint arm closes more alone than the other five combined"
+
+    # ...yet it is REDUNDANT: drop it and the other five still close everything.
+    assert by_arm[checkpoint]["is_load_bearing"] is False
+
+    # The adhesion blocker closes far less alone but is the ONLY irreplaceable arm.
+    assert by_arm[adhesion]["closes_alone"] == 17
+    assert by_arm[adhesion]["is_load_bearing"] is True
+    assert by_arm[adhesion]["irreplaceable_routes"] == 16
+    assert table["load_bearing"] == (adhesion,)
+    assert table["n_load_bearing"] == 1
+
+    # Closing much alone and being load-bearing are therefore DIFFERENT properties. That
+    # dissociation is the finding: a top-line "all 22 close" conceals it.
+    assert by_arm[checkpoint]["closes_alone"] > by_arm[adhesion]["closes_alone"]
+    assert by_arm[adhesion]["is_load_bearing"] and not by_arm[checkpoint]["is_load_bearing"]
+
+    # Two arms close nothing by themselves, including the one with the weakest evidence (the
+    # ferroptosis preprint) -- so the weak citation is not carrying the conjunction.
+    assert len(table["closes_nothing_alone"]) == 2
+    assert any("GPX4" in a for a in table["closes_nothing_alone"])
+    assert any("CNS-penetrant" in a for a in table["closes_nothing_alone"])
+
+    # The weakest LOAD-BEARING link is named explicitly, and it is an inference, not a measurement.
+    assert "adhesion" in table["the_weakest_link"]
+    assert "16105977" in table["the_weakest_link"]
+    assert "not a probability" in table["what_this_is_not"]

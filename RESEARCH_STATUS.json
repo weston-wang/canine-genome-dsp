@@ -4434,6 +4434,13 @@
       "the_new_measured_failure_mode": "Kvinnsland 2002 (PMID 11926381) measured radionuclide uptake INSIDE a spontaneous canine osteosarcoma by digital-silicon-detector autoradiography: Sm-153 uptake was 'highly heterogeneous' while Sr-89 was more uniform. Report 299 assumed a uniform source and could therefore only err optimistically.",
       "the_range_optimum": "Heterogeneity pushes OPPOSITE to deposit size. A short range maximises retention in a small deposit but cannot bridge a cold region; cross-fire needs range of order the heterogeneity correlation length. Modelling eta = f + (1-f)*min(1, R/L) and taking effective = phi * eta, the optimum for a 200 um deposit sits at ~133 um -- the deposit's own mean chord length 4r/3 -- robust across the swept uptake bracket (135, 135, 130 um at f = 0.25, 0.50, 0.75). BOTH real candidates miss it in opposite directions: Sm-153's beta range is far too long (effective 0.044), and Ac-225 at 70 um and At-211 at 60 um are SHORTER than optimal and pay a ~19% penalty (0.675 and 0.650 against 0.833 at the optimum) that report 299 never scored. Report 299's conclusion -- range-match and the route closes -- was incomplete.",
       "verdict": "PARTIAL -- 10 L6 routes stay open; this report CLOSES NOTHING"
+    },
+    "the_forward_tier_is_not_a_uniform_block": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/335_the_forward_tier_is_not_a_uniform_block.md",
+      "summary": "All six forward candidate arms now carry canine citations (four had none). Ablation across 22 diseases: the checkpoint arm closes 80 of 119 open routes alone but is redundant; the triple adhesion blocker is the only load-bearing arm, and its canine anchor is normal-progenitor mobilisation, not tumour de-adhesion.",
+      "evidence": "Simulation ablation over a modelled trait lattice; canine PMIDs 28827658, 33580183, 37792729, 1742843, 27240905, 16105977, 24975508",
+      "falsified_by": "A canine study of any load-bearing arm AS SPECIFIED, or a dual-antigen lattice extension that changes which arms are irreplaceable"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

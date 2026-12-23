@@ -8322,3 +8322,15 @@ The citation-fidelity census caught it as `pmids_without_a_record`. The correct 
 right, but the module had omitted that the LDC arm is **nine dogs** against **24 retrospective**
 doxorubicin controls. Fixing one misattribution is not evidence that no other exists; it
 establishes only that all 548 cited PMIDs now resolve to a committed, checked record.
+
+## Report 335 — which forward arm actually carries the closure
+
+Ablation across all 22 diseases shows the six forward candidate arms do NOT contribute equally.
+The checkpoint arm closes 80 of 119 open routes alone -- more than the other five combined -- yet
+is redundant, because the others cover the same states. The triple adhesion blocker is the ONLY
+load-bearing arm: dropping it re-opens 16 routes. Its canine anchor (PMID 16105977) mobilised
+normal haematopoietic progenitors, not tumour cells, so the conjunction's weakest load-bearing
+link is a transfer rather than a measurement. Two arms -- the ferroptosis inducer, whose only
+anchor is a preprint, and the CNS-penetrant agent -- close nothing on their own; that is why
+replacing the CNS arm's ASSUMED 0.95 partition with the MEASURED canine 0.62 (PMID 1742843)
+changed no verdict. The correction is honest but inconsequential, and both halves are stated.

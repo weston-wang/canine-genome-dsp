@@ -575,8 +575,11 @@ from canine_onc.escape.ferroptosis_defence_union import (
     report_087_used_a_single_axis_model,
 )
 from canine_onc.escape.forward_candidate_arms import (
+    CANINE_ANTI_PD_L1_SINGLE_AGENT_ORR,
+    CANINE_CSF_PLASMA_RATIO_MEASURED,
     FORWARD_CANDIDATE_ARMS,
     extend_with_forward_candidates,
+    forward_arm_contribution_table,
 )
 from canine_onc.escape.gastric_intestinal_carcinoma_program_arms import (
     GASTRIC_INTESTINAL_CARCINOMA_ARMS,
@@ -5109,6 +5112,7 @@ __all__ = [
     "CANDIDATE_PROGRAM",
     "CANINE_ADRENAL_SUPPRESSION_ONSET_DAYS",
     "CANINE_AMD3100_CD34_PER_KG",
+    "CANINE_ANTI_PD_L1_SINGLE_AGENT_ORR",
     "CANINE_BBB_ENHANCEMENT",
     "CANINE_BINDING_EC50_NM",
     "CANINE_BLOCKADE_IC50_NM",
@@ -5135,6 +5139,7 @@ __all__ = [
     "CANINE_CSF_CEILING_PER_UL",
     "CANINE_CSF_FORMATION_COHORT_KG",
     "CANINE_CSF_FORMATION_ML_PER_MIN",
+    "CANINE_CSF_PLASMA_RATIO_MEASURED",
     "CANINE_CSF_REABSORPTION_RESISTANCE",
     "CANINE_CSF_VOLUME_COHORT_KG",
     "CANINE_CSF_VOLUME_COHORT_N",
@@ -7380,6 +7385,7 @@ __all__ = [
     "focal_loss_is_the_unowned_dependency",
     "fold_kill_required",
     "forbid_odds",
+    "forward_arm_contribution_table",
     "forward_closure_report",
     "forward_paths_for_disease",
     "founder_count_for_valency",

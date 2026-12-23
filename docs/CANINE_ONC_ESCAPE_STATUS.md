@@ -10723,3 +10723,17 @@ Symptom control is excluded from every arm table on principle: corticosteroid (3
 diazoxide/octreotide (320), zoledronate (321), fluid diuresis and calcitonin (323), and
 ovariohysterectomy as prevention (330). An intervention that changes outcomes without killing
 tumour cells is not an arm.
+
+## Reports 334-335 — citation fidelity and forward-arm ablation
+
+Report 334 fixed a PMID misattributed to a bovine paper (17552460 -> 17708397, Lana 2007 splenic
+HSA), caught by the citation-fidelity census, and gave the systemic-sanctuary-access quantity one
+owner in `program_simulation`.
+
+Report 335 found canine anchors for the four forward candidate arms that had none: anti-PD-L1
+c4G12 (PMIDs 28827658, 33580183, 37792729), canine CSF pharmacokinetics of cytosine arabinoside
+(1742843) with a clinical route comparison in 80 dogs (27240905), AMD3100 mobilisation in dogs
+(16105977), and P-gp-specific resistance in a canine lymphoid line with prednisolone spared
+(24975508). It adopted the MEASURED canine CSF:plasma ratio 0.62 in place of an assumed 0.95, and
+added `forward_arm_contribution_table()`, which establishes by ablation that only the triple
+adhesion blocker is load-bearing while the checkpoint arm closes the most alone.

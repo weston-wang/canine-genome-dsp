@@ -293,6 +293,12 @@
     "title": "Combination chemotherapy with L-asparaginase, lomustine, and prednisone for relapsed or refractory canine lymphoma",
     "year": 2007
   },
+  "1742843": {
+    "first_author": "Scott-Moncrieff",
+    "journal": "Cancer Chemother Pharmacol",
+    "title": "Plasma and cerebrospinal fluid pharmacokinetics of cytosine arabinoside in dogs",
+    "year": 1991
+  },
   "17571994": {
     "first_author": "Barnard",
     "journal": "J Am Vet Med Assoc",
@@ -963,6 +969,12 @@
     "first_author": "Ferreri",
     "journal": "Lancet Haematol",
     "title": "Chemoimmunotherapy with methotrexate, cytarabine, thiotepa, and rituximab (MATRix regimen) in patients with primary CNS lymphoma: results of the first randomisation of the International Extranodal Lymphoma Study Group-32 (IELSG32) phase 2 trial",
+    "year": 2016
+  },
+  "27240905": {
+    "first_author": "Lowrie",
+    "journal": "Vet J",
+    "title": "Effect of a constant rate infusion of cytosine arabinoside on mortality in dogs with meningoencephalitis of unknown origin",
     "year": 2016
   },
   "2733037": {
@@ -1709,6 +1721,12 @@
     "title": "Gastric mucosal pathology in Belgian Shepherd dogs with and without clinical signs of gastric disease",
     "year": 2021
   },
+  "33580183": {
+    "first_author": "Maekawa",
+    "journal": "NPJ Precis Oncol",
+    "title": "PD-L1 immunohistochemistry for canine cancers and clinical benefit of anti-PD-L1 antibody in dogs with pulmonary metastatic oral malignant melanoma",
+    "year": 2021
+  },
   "33598432": {
     "first_author": "Saha",
     "journal": "Front Oncol",
@@ -2223,6 +2241,12 @@
     "first_author": "Mizutani",
     "journal": "Vet Sci",
     "title": "Successful Treatment of Central Nervous System Lymphoma with Combination Therapy of Nimustine and Prednisolone in Two Dogs",
+    "year": 2023
+  },
+  "37792729": {
+    "first_author": "Maekawa",
+    "journal": "PLoS One",
+    "title": "Safety and clinical efficacy of an anti-PD-L1 antibody (c4G12) in dogs with advanced malignant tumours",
     "year": 2023
   },
   "37872624": {
