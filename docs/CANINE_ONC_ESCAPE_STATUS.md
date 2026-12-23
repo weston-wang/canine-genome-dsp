@@ -10557,3 +10557,21 @@ Inventory note: 12774055, 28420 and 11499966 were added to `data/pubmed_record_f
 report 307; the census balances at 543 records / 543 cited / 0 defects. `duplicate_ownership()`
 stays at 15 -- the early-responding alpha/beta is imported from its single owner rather than
 restated, after report 306's duplicate-constant defect.
+
+## Report 308 — nasal's alpha-independent arm was tested and failed
+
+Nasal fails the strict bar because canine sinonasal alpha is unmeasured. Report 307's move was
+to sidestep an unmeasured parameter with an effector that does not depend on it; applied to
+nasal, that arm is surgery, and dogs have received it. Bowles 2016 (PMID 25178539): 16 dogs,
+definitive fractionated radiation FOLLOWED BY nasal exenteration, median survival 457 days, no
+long-term side effects, and explicitly a SIMILAR survival duration to radiation alone. The same
+paper records that surgical cytoreduction BEFORE radiation shows no survival advantage either.
+
+Nasal therefore stays PARTIAL, now on a TESTED negative rather than an unmeasured parameter
+alone. The structural difference from the eleven closed routes: nasal's limit is normal-tissue
+tolerance in a cavity bounded by brain, eyes and palate (Gualtieri 2024, PMID 39478420:
+osteoradionecrosis or oronasal fistula in 23/81, 28.4%, P = 0.006 for SCC), not a choice of
+effector. In the eleven, the effector was the lever; here it is not.
+
+**Final: 11 closed / 1 partial / 0 open** -- 12/12 under the relaxed bar this programme
+adopted, 11/12 under the strict bar. Census 544 records / 544 cited / 0 defects.

@@ -288,7 +288,24 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
         "EFFECTOR_REACH_FAILURE", "33660342",
         "75% (12/16) of local failures after ten fractions of 4.2 Gy were IN-FIELD; the closing "
         "effector arrives at full prescribed dose and still does not sterilise, and the "
-        "linear-quadratic model reproduces that at ordinary radiosensitivity",
+        "linear-quadratic model reproduces that at ordinary radiosensitivity. Report 305 found "
+        "the fractionation lever (5 x 8 Gy leaves 0.90 residual logs at alpha 0.30 against 3.80 "
+        "for 10 x 4.2 Gy) and closed this route on the RELAXED bar, failing strict only because "
+        "canine sinonasal alpha is unmeasured. Report 308 asked the question report 307 used on "
+        "leukemia: is there an ALPHA-INDEPENDENT arm, one whose kill does not depend on the "
+        "unmeasured parameter? Surgery is that arm, it has been tested in dogs, and it does NOT "
+        "close the route. Bowles 2016 (PMID 25178539), 16 dogs given definitive fractionated "
+        "radiation FOLLOWED BY exenteration of the nasal cavity: median survival 457 days, no "
+        "long-term side effects, and explicitly a SIMILAR survival duration to previous reports "
+        "of radiation alone. The same report records that surgical cytoreduction BEFORE "
+        "radiation has not been shown to offer a survival advantage either. So the obvious "
+        "alpha-independent effector is well tolerated and adds no survival, in both orders. "
+        "This route stays PARTIAL on the strict bar, now on a TESTED negative rather than an "
+        "unmeasured parameter alone, and invariant 7 forbids promoting it. The structural "
+        "difference from the other eleven: nasal carcinoma's limit is normal-tissue tolerance "
+        "in a cavity bounded by brain, eyes and palate -- Gualtieri 2024 (PMID 39478420) found "
+        "osteoradionecrosis or oronasal fistula in 23/81 (28.4%), significantly associated with "
+        "SCC (P = 0.006) -- not a choice of effector",
         "PARTIAL_EFFECTOR_OBSTRUCTED",
     ),
     GapRoute(

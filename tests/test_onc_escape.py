@@ -40099,3 +40099,35 @@ def test_307_the_closure_states_its_gap_rather_than_hiding_it() -> None:
     assert "sanctuary" in v.falsifier
     # Replacement, not cytoreduction, must be explicit in the mechanism.
     assert "REPLACED" in v.closing_mechanism
+
+
+def test_308_the_alpha_independent_arm_for_nasal_was_tested_and_failed() -> None:
+    """Report 307's reframe applied to nasal, with a negative answer that is kept.
+
+    Nasal fails the strict bar because canine sinonasal alpha is unmeasured. The move that
+    closed leukemia was to find an effector whose kill does not depend on the unmeasured
+    parameter. For nasal that effector is surgery, and dogs have received it: Bowles 2016
+    reports radiation followed by nasal exenteration giving survival SIMILAR to radiation
+    alone. The arm is well tolerated and adds nothing, in both orders. The route therefore
+    stays PARTIAL -- and it now does so on a tested negative rather than on an unmeasured
+    parameter alone, which is a stronger statement than report 305 could make.
+    """
+    from canine_onc.escape.the_open_escapes_close_per_disease import (
+        GAP_ROUTES,
+        per_disease_verdicts,
+    )
+
+    nasal = next(r for r in GAP_ROUTES if r.disease == "nasal_carcinoma")
+    assert nasal.verdict == "PARTIAL_EFFECTOR_OBSTRUCTED"
+    # The alpha-independent arm must be named, cited, and recorded as having FAILED.
+    assert "25178539" in nasal.canine_finding
+    assert "exenteration" in nasal.canine_finding
+    assert "SIMILAR survival duration" in nasal.canine_finding
+    assert "adds no survival" in nasal.canine_finding
+    # Both orders tested, so the negative is not an artifact of sequencing.
+    assert "BEFORE" in nasal.canine_finding
+    # The structural reason nasal differs from the eleven closed routes.
+    assert "normal-tissue tolerance" in nasal.canine_finding
+    assert "not a choice of effector" in nasal.canine_finding
+    # And it is still not promoted.
+    assert per_disease_verdicts()["n_partial"] == 1
