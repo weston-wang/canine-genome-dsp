@@ -96,3 +96,46 @@ data for canine, one species in. The transfer is stated, not taken.
 experiment that would close it on the strict bar is a canine trial of definitive radiation ±
 local hyperthermia in sinonasal carcinoma, which needs no new technology and no measurement of
 canine sinonasal α.
+
+## The model route, attempted and refused
+
+Invariant 7 closes a route on real data **or a rigorous model**. The data route above is
+exhausted. This is the model route.
+
+Hyperthermia has two separable effects. **Radiosensitisation** acts by modifying α, so it cannot
+rescue a margin whose weakness *is* the unmeasured α — it re-enters the same dependence.
+**Direct thermal cytotoxicity** follows thermal dose (CEM43) and is genuinely α-independent, so
+it is the only candidate for a model-based closure here.
+
+That model makes a sharp, testable prediction: raise CEM43, improve local control.
+
+**Thrall 1996 ran exactly that experiment in dogs, randomised, and measured the thermal doses.**
+Median CEM43 T90 was 4 min with local hyperthermia against **49 min** with local plus whole-body
+— a 12.2-fold increase, with P < 0.001 for the temperature distributions themselves. Local
+control **did not differ** (P = 0.59). Time to metastasis was **shorter** (hazard ratio 2.4,
+95% CI 1.2–5.4).
+
+A twelvefold increase in the α-independent quantity produced no local-control gain. **The
+canine randomised comparison refutes the dose-response premise the model requires.** It follows
+that Gillette 1992's benefit is radiosensitisation, which returns the problem to α.
+
+## Conclusion on nasal
+
+Both of invariant 7's routes have now been attempted for this disease and both are refused by
+canine evidence:
+
+| route | attempt | outcome |
+|---|---|---|
+| real data | surgery, both orders (Bowles 2016) | no survival added |
+| real data | cisplatin radiosensitisation (Lana 2004) | no demonstrated benefit |
+| real data | local hyperthermia (Gillette 1992, randomised, positive) | **wrong tumour** — soft tissue sarcoma |
+| rigorous model | CEM43 thermal dose-response | **refuted** by Thrall 1996 (12.2× CEM43, P = 0.59) |
+
+Nasal stays **PARTIAL**. That is now a *bounded finding* rather than an unexplored gap: it says
+what was tried, what the canine data did to each attempt, and what single experiment would
+settle it — a canine trial of definitive radiation ± **local** hyperthermia in sinonasal
+carcinoma, or a direct measurement of canine sinonasal α. Neither needs new technology.
+
+Closing this route today would require either inventing the α measurement, which invariant 1
+forbids, or reading a randomised canine benefit across anatomical sites, which is the same
+silent substitution invariant 2 forbids one species out. Both are refused.

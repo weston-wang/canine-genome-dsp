@@ -4645,6 +4645,7 @@ from canine_onc.escape.the_open_escapes_close_per_disease import (
     gap_route_closure_report,
     per_disease_verdicts,
     sinonasal_dose_requirement,
+    the_alpha_independent_model_for_nasal_is_refuted_by_canine_data,
     the_in_field_failure_is_log_kill_arithmetic,
     the_uniform_margin_is_not_a_per_disease_analysis,
 )
@@ -8202,6 +8203,7 @@ __all__ = [
     "the_agasaca_paths_claim",
     "the_alkylator_is_doing_the_work",
     "the_allowed_equilibration_minutes",
+    "the_alpha_independent_model_for_nasal_is_refuted_by_canine_data",
     "the_ambiguity_report_227_declined_to_resolve",
     "the_arm_class_exists_and_is_dosable",
     "the_arm_class_taxonomy_is_five_and_one_is_priced",

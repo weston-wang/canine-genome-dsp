@@ -40169,3 +40169,54 @@ def test_308_the_hyperthermia_forward_path_is_named_and_the_transfer_refused() -
     # And the cross-site transfer must be stated and declined, not taken quietly.
     assert "SOFT TISSUE SARCOMA, not sinonasal carcinoma" in nasal.canine_finding
     assert "stated rather than taken" in nasal.canine_finding
+
+
+def test_308_both_routes_of_invariant_7_were_attempted_for_nasal() -> None:
+    """The bounded finding: nasal fails the strict bar, and both closure routes are refused.
+
+    Invariant 7 closes a route on real data OR a rigorous model. For nasal the data route was
+    exhausted across three alpha-independent arms. This test pins the MODEL route's refutation,
+    which is what converts "not closed" from an unexplored gap into a result.
+
+    Hyperthermia's alpha-independent component is direct thermal cytotoxicity, which scales
+    with CEM43. Thrall 1996 measured that dose in dogs and raised it 12.2-fold by randomised
+    assignment; local control did not move. A dose-response the data refutes cannot carry a
+    model-based closure, so Gillette 1992's benefit must be radiosensitisation -- which acts
+    through alpha and therefore cannot rescue a margin whose weakness is the unmeasured alpha.
+    """
+    import pytest
+
+    from canine_onc.escape.the_open_escapes_close_per_disease import (
+        NASAL_CEM43_T90_HIGH_MIN,
+        NASAL_CEM43_T90_LOW_MIN,
+        per_disease_verdicts,
+        the_alpha_independent_model_for_nasal_is_refuted_by_canine_data,
+    )
+
+    r = the_alpha_independent_model_for_nasal_is_refuted_by_canine_data()
+    # The measured canine thermal doses, and the fold change the trial actually delivered.
+    assert NASAL_CEM43_T90_LOW_MIN == 4.0
+    assert NASAL_CEM43_T90_HIGH_MIN == 49.0
+    assert r["fold_increase_in_thermal_dose"] == pytest.approx(12.25, abs=0.01)
+
+    # The model makes a prediction and the canine randomised comparison refutes it.
+    assert r["the_model_is_refuted"] is True
+    assert "predicts more cell kill" in r["the_model_prediction"]
+    assert "P = 0.59" in r["the_canine_test"]
+    assert "hazard ratio 2.4" in r["the_canine_test"]
+    # And the consequence must be stated: the benefit re-enters alpha-dependence.
+    assert "radiosensitisation" in r["what_follows"]
+    assert "cannot rescue a margin whose weakness is the unmeasured alpha" in r["what_follows"]
+
+    # Both routes named, so the finding is bounded rather than open-ended.
+    both = r["both_routes_of_invariant_7_attempted"]
+    for pmid_source in ("Bowles 2016", "Lana 2004", "Gillette 1992"):
+        assert pmid_source in both
+    assert "refuted here by the canine randomised comparison" in both
+    assert "bounded finding rather than an unexplored gap" in both
+    # The experiment that would settle it must be named and must be cheap.
+    assert "LOCAL hyperthermia" in r["the_closing_experiment"]
+    assert "Neither needs new technology" in r["the_closing_experiment"]
+
+    # The route is still not promoted.
+    assert per_disease_verdicts()["n_partial"] == 1

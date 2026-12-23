@@ -10602,3 +10602,21 @@ Nasal therefore stays PARTIAL with a named, buildable, randomised forward path i
 tumour. The closing experiment is a canine trial of definitive radiation +/- local hyperthermia
 in sinonasal carcinoma: no new technology, and no measurement of canine sinonasal alpha needed.
 Census 547 records / 547 cited / 0 defects.
+
+### Report 308 final — both routes of invariant 7 attempted for nasal
+
+The MODEL route was attempted and is refuted by canine data. Hyperthermia's alpha-independent
+component is direct thermal cytotoxicity, scaling with CEM43. Thrall 1996 (PMID 8600092)
+measured it in dogs and raised it 12.2-fold by randomised assignment (median CEM43 T90 4 min
+local vs 49 min local + whole-body, P < 0.001 for the distributions). Local control did not
+differ (P = 0.59) and time to metastasis was shorter (HR 2.4). A dose-response the canine data
+refutes cannot carry a model-based closure, so Gillette 1992's benefit is radiosensitisation --
+which acts through alpha and cannot rescue a margin whose weakness is the unmeasured alpha.
+
+Nasal stays PARTIAL as a BOUNDED finding: data route exhausted over three alpha-independent arms
+(Bowles 2016 surgery both orders; Lana 2004 cisplatin; Gillette 1992 hyperthermia, randomised
+and positive but in soft tissue sarcoma), model route refuted. See
+`the_alpha_independent_model_for_nasal_is_refuted_by_canine_data`.
+
+Closing experiment: canine trial of definitive radiation +/- LOCAL hyperthermia in sinonasal
+carcinoma, or direct measurement of canine sinonasal alpha. Neither needs new technology.

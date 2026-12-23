@@ -567,6 +567,11 @@ SBRT_SCHEDULES: tuple[tuple[str, float, float], ...] = (
 )
 # Reach of systemic oncolytic vector measured in canine glioma (Cloquell 2022, PMID 36600663):
 # recovered from 3 of 9 tumours at necropsy while circulating in 9 of 10 dogs.
+# Thrall 1996 (PMID 8600092), measured canine thermal doses: median CEM43 T90 with local
+# hyperthermia versus local plus whole-body. These are MEASURED canine values, not assumptions.
+NASAL_CEM43_T90_LOW_MIN: float = 4.0
+NASAL_CEM43_T90_HIGH_MIN: float = 49.0
+
 MEASURED_VECTOR_TUMOUR_REACH: float = 3.0 / 9.0
 REQUIRED_VECTOR_REACH: float = 0.9
 
@@ -643,6 +648,70 @@ def the_second_arm_requirement() -> dict[str, object]:
             "below 0.25 /Gy. Normal-tissue tolerance is the competing constraint: Gualtieri 2024 "
             "found osteoradionecrosis or oronasal fistula in 23/81 (28.4%) of irradiated oral "
             "tumours, so hypofractionation is not free."
+        ),
+    }
+
+
+def the_alpha_independent_model_for_nasal_is_refuted_by_canine_data() -> dict[str, object]:
+    """Report 308's last attempt on nasal: the MODEL route, and why canine data refuses it.
+
+    Invariant 7 closes a route on real data OR a rigorous model. Report 308 exhausted the data
+    route for nasal across three alpha-independent arms. This function attempts the model route
+    and records that it fails, which is a result rather than an absence.
+
+    Hyperthermia has two separable effects. One is radiosensitisation, which acts by modifying
+    alpha and so cannot rescue a margin whose weakness IS the unmeasured alpha. The other is
+    direct thermal cytotoxicity, which follows thermal dose (CEM43) and is genuinely
+    alpha-independent -- the only candidate for a model-based closure here.
+
+    That model makes a sharp prediction: raise CEM43 and local control should improve. Thrall
+    1996 (PMID 8600092) ran exactly that comparison in dogs, randomised, and measured the
+    thermal doses: median CEM43 T90 of 4 min with local hyperthermia against 49 min with local
+    plus whole-body, a 12.2-fold increase (P < 0.001 for the temperature distributions). Local
+    control did not improve (P = 0.59), and time to metastasis was SHORTER (hazard ratio 2.4,
+    95% CI 1.2-5.4).
+
+    So the canine randomised comparison refutes the dose-response premise the alpha-independent
+    model needs. Gillette 1992's benefit is therefore attributable to radiosensitisation, which
+    re-enters alpha-dependence, and no model-based closure is available for this route either.
+
+    This is a NEGATIVE RESULT and AGENTS.md makes those first-class. It converts "nasal is not
+    closed" from an unexplored gap into a bounded finding: both of invariant 7's routes have
+    been attempted for this disease and both are refused by canine evidence.
+    """
+    fold = NASAL_CEM43_T90_HIGH_MIN / NASAL_CEM43_T90_LOW_MIN
+    return {
+        "cem43_t90_low_min": NASAL_CEM43_T90_LOW_MIN,
+        "cem43_t90_high_min": NASAL_CEM43_T90_HIGH_MIN,
+        "fold_increase_in_thermal_dose": fold,
+        "the_model_prediction": (
+            "A thermal-dose-driven log-kill model predicts more cell kill, and so better local "
+            "control, at 49 min CEM43 T90 than at 4 min."
+        ),
+        "the_canine_test": (
+            "Thrall 1996 (PMID 8600092) randomised the same 64-dog programme to local versus "
+            "local plus whole-body hyperthermia and measured the thermal doses. Local control "
+            "did not differ (P = 0.59) across a 12.2-fold increase in CEM43 T90, and time to "
+            "metastasis was SHORTER (hazard ratio 2.4, 95% CI 1.2-5.4)."
+        ),
+        "the_model_is_refuted": True,
+        "what_follows": (
+            "The alpha-INDEPENDENT component of hyperthermia cannot be the source of Gillette "
+            "1992's local-control benefit, because raising it twelvefold changed nothing. The "
+            "benefit is radiosensitisation, which modifies alpha and therefore cannot rescue a "
+            "margin whose weakness is the unmeasured alpha. No model-based closure is available."
+        ),
+        "both_routes_of_invariant_7_attempted": (
+            "Real data: surgery in both orders (Bowles 2016), cisplatin radiosensitisation "
+            "(Lana 2004), local hyperthermia (Gillette 1992, randomised and positive but in "
+            "soft tissue sarcoma). Rigorous model: the CEM43 dose-response, refuted here by the "
+            "canine randomised comparison. Nasal stays PARTIAL on the strict bar, and that is "
+            "now a bounded finding rather than an unexplored gap."
+        ),
+        "the_closing_experiment": (
+            "A canine trial of definitive radiation with and without LOCAL hyperthermia in "
+            "sinonasal carcinoma, or a direct measurement of canine sinonasal alpha. Neither "
+            "needs new technology."
         ),
     }
 
