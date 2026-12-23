@@ -40727,8 +40727,10 @@ def test_314_mct_prices_its_pivotal_trial_without_a_ceiling_and_prices_piroxicam
 def test_315_hsa_hole_is_a_lattice_artefact_where_melanoma_s_is_real() -> None:
     """The same hole SHAPE, two different statuses -- and the difference must be visible.
 
-    Melanoma and HSA both show 16 untouched states of the form chemo_resistant +
-    antigen_negative. They do not mean the same thing:
+    Melanoma and HSA both showed 16 untouched states of the form chemo_resistant +
+    antigen_negative when this test was written. They did not mean the same thing, and report 341
+    then closed HSA's outright by adding an antigen-INDEPENDENT arm rather than by relabelling the
+    vaccine -- which is exactly the distinction asserted below. Melanoma's 16 remain:
 
       * melanoma's Oncept raises a response against ONE antigen, tyrosinase, so a tyrosinase-low
         or amelanotic cell genuinely escapes it. The hole is REAL and survives any regrouping of
@@ -40757,14 +40759,22 @@ def test_315_hsa_hole_is_a_lattice_artefact_where_melanoma_s_is_real() -> None:
     assert sum(1 for t in TRAITS if "antigen" in t) == 1
     assert THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS is True
 
-    # Same shape...
-    assert missing_arm(hsa)["n_untouched"] == missing_arm(mel)["n_untouched"] == 16
-    for states in (missing_arm(hsa)["untouched_states"], missing_arm(mel)["untouched_states"]):
-        for s in states:
-            assert "chemo_resistant" in s and "antigen_negative" in s
+    # Melanoma's hole stands at 16, and every state has the same shape.
+    assert missing_arm(mel)["n_untouched"] == 16
+    for state in missing_arm(mel)["untouched_states"]:
+        assert "chemo_resistant" in state and "antigen_negative" in state
 
-    # ...different status, and the HSA arm must SAY it is understated rather than be silently
-    # promoted to antigen-independent, which would have hidden the hole instead of labelling it.
+    # HSA's is now 0. Report 341 added an anti-angiogenic arm -- thalidomide class, PMID
+    # 29210452 -- which is genuinely antigen-INDEPENDENT, so the antigen-loss states are covered
+    # by a different arm. This is the resolution this test was built to tell apart from the
+    # dishonest one: the hole is closed by ADDING an arm that does not depend on antigen, not by
+    # relabelling the vaccine as though it never did. The next two assertions check the vaccine
+    # arm is still flagged exactly as before, so no later reader can mistake which happened.
+    assert missing_arm(hsa)["n_untouched"] == 0
+    antiangiogenic = next(a for a in hsa if "anti-angiogenic" in a.name)
+    assert antiangiogenic.defeated_by_antigen_loss is False
+    assert antiangiogenic.momp_dependent is False
+
     hsa_vax = next(a for a in hsa if "dual independent-antigen" in a.name)
     assert hsa_vax.defeated_by_antigen_loss is True, "not silently promoted"
     assert "LOWER BOUND" in hsa_vax.source
