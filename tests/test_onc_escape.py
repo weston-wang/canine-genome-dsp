@@ -40454,3 +40454,69 @@ def test_310_lymphoma_route_status_is_derived_from_the_dynamics() -> None:
     assert "Buildability and sufficiency are different properties" in (
         rec["what_the_disagreement_means"]
     )
+
+
+def test_311_osteosarcoma_verdict_hinges_on_a_measured_potency_decay() -> None:
+    """The second disease wired end to end, and the first pass of it was too generous.
+
+    The arm table initially gave inhaled IL-2 and L-MTP-PE NO trait vulnerability at all --
+    not chemo-cross-resistant, not antigen-dependent, MOMP-independent, high quiescent and
+    adherent retention -- AND constant potency across a 720-day horizon. Every route closed,
+    which is the 'too clean' pattern this programme has been caught by before.
+
+    Khanna 1997 (PMID 9083164) measured the opposite: mean BAL effector lytic activity was
+    significantly above pretreatment at day 15 and NO LONGER significantly above it by day 30,
+    under continued dosing, with canine anti-human-IL-2 antibodies in ALL dogs. Against that,
+    2/4 dogs had durable complete regression past 12 and 20 months. Both are true, so the durable
+    fraction is a bracket graded at its adverse end.
+
+    The finding this pins is a SENSITIVITY, not a closure: the osteosarcoma verdict is decided
+    entirely by that one parameter.
+    """
+    from canine_onc.escape.osteosarcoma_program_arms import (
+        IL2_DURABLE_FRACTION_BRACKET,
+        osteosarcoma_arm_set,
+    )
+    from canine_onc.escape.simulation_derived_closure import (
+        composite_route_verdict,
+        derived_route_status,
+    )
+    from canine_onc.escape.the_osteosarcoma_open_routes_have_aggressive_closure_paths import (
+        osteosarcoma_forward_paths,
+    )
+
+    # The default must be the ADVERSE end of the bracket, not the favourable one.
+    assert osteosarcoma_arm_set().arms == osteosarcoma_arm_set(
+        il2_durable_fraction=min(IL2_DURABLE_FRACTION_BRACKET)
+    ).arms
+
+    # The verdict must actually MOVE with the parameter, or the simulation decides nothing.
+    open_by_fraction = {}
+    for f in IL2_DURABLE_FRACTION_BRACKET:
+        d = derived_route_status(osteosarcoma_arm_set(il2_durable_fraction=f), draws=64, seed=1)
+        open_by_fraction[f] = sorted(t for t, x in d.items() if x.traversed_in_simulation)
+    assert open_by_fraction[1.00] == [], "at full durable potency nothing should escape"
+    assert len(open_by_fraction[min(IL2_DURABLE_FRACTION_BRACKET)]) == 9, (
+        "at the measured decay every route should be traversed"
+    )
+    # The whole verdict turns on this one parameter -- that is the finding.
+    assert open_by_fraction[1.00] != open_by_fraction[0.35]
+
+    # Graded at the adverse corner, osteosarcoma closes nothing under both layers.
+    v = composite_route_verdict(
+        "osteosarcoma", osteosarcoma_arm_set(), osteosarcoma_forward_paths(), draws=64
+    )
+    assert v["composite_closed"] == []
+    assert len(v["composite_open"]) == 9
+    assert v["reconciliation"]["the_layers_disagree"] is True
+
+    # Losartan must NOT be priced as a standalone cytotoxic arm; it is not cytotoxic.
+    names = {a.name for a in osteosarcoma_arm_set().arms}
+    assert "losartan" not in names
+    assert "toceranib + losartan" in names
+
+    # The immune arms carry the mechanistic rules that make them the counter to antigen loss.
+    il2 = next(a for a in osteosarcoma_arm_set().arms if "IL-2" in a.name)
+    assert il2.defeated_by_antigen_loss is False, "NK killing is not MHC-restricted"
+    assert il2.momp_dependent is False, "perforin/granzyme lysis need not traverse MOMP"
+    assert il2.quiescent_retention == 1.00, "immune lysis does not require division"

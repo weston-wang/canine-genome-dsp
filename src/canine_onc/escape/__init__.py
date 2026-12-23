@@ -4166,6 +4166,11 @@ from canine_onc.escape.orthogonal_arm_closure import (
     what_the_orthogonality_moves,
 )
 from canine_onc.escape.osteosarcoma_escapes import osteosarcoma_ledger
+from canine_onc.escape.osteosarcoma_program_arms import (
+    IL2_DURABLE_FRACTION_BRACKET,
+    OSTEOSARCOMA_ARMS,
+    osteosarcoma_arm_set,
+)
 from canine_onc.escape.p53_independent_induction import (
     CLSO_TRIAL,
     PREDNISONE_MONOTHERAPY_MST_DAYS,
@@ -5389,6 +5394,7 @@ __all__ = [
     "ICD_TAXONOMY",
     "IDENTIFIER_PATTERN",
     "IGG_MOLECULAR_WEIGHT_DA",
+    "IL2_DURABLE_FRACTION_BRACKET",
     "IMMUNE_EFFECTOR_ADHERENT_RETENTION",
     "IMMUNE_IS_THE_MORE_RESISTANT_UNIVERSAL_AXIS",
     "IMPORTED_ESCAPE",
@@ -5633,6 +5639,7 @@ __all__ = [
     "ORDINARY_ORAL_FREE_PLASMA_CEILING_NM",
     "ORTHOGONALITY_TABLE",
     "ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY",
+    "OSTEOSARCOMA_ARMS",
     "OXYGEN_ENHANCEMENT_RATIO",
     "PACLITAXEL_KPUU_CELL_BRAIN",
     "PACLITAXEL_KPUU_CELL_DRG",
@@ -7651,6 +7658,7 @@ __all__ = [
     "orthogonal_routes",
     "orthogonal_stack",
     "orthographic_variants",
+    "osteosarcoma_arm_set",
     "osteosarcoma_forward_paths",
     "osteosarcoma_immune_claim",
     "osteosarcoma_immune_route",
