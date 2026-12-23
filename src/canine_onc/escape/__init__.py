@@ -4028,6 +4028,11 @@ from canine_onc.escape.margin import (
 )
 from canine_onc.escape.mct_escapes import mct_ledger
 from canine_onc.escape.melanoma_escapes import melanoma_ledger
+from canine_onc.escape.melanoma_program_arms import (
+    MELANOMA_ARMS,
+    VACCINE_EFFICACY_BRACKET,
+    melanoma_arm_set,
+)
 from canine_onc.escape.metabolic_dependency import (
     MetabolicDependency,
     growth_under_starvation,
@@ -5532,6 +5537,7 @@ __all__ = [
     "MECHANOPTOSIS_INTENSITY_MW_CM2",
     "MECHANOPTOSIS_READOUT_DELAY_HOURS",
     "MEDIAN_TIME_TO_RESPONSE_DAYS",
+    "MELANOMA_ARMS",
     "MENTION_PATTERN",
     "MGMT_DEPENDENCE_IS_THE_STRATIFIER",
     "MICROBIAL_TARGETS_CARRY_NO_MAMMALIAN_CD47",
@@ -6226,6 +6232,7 @@ __all__ = [
     "UNTREATED_SOURCE",
     "UNTYPED_LITERALS",
     "USE_IT_AS_A_RATIO_NEVER_AS_A_DENSITY",
+    "VACCINE_EFFICACY_BRACKET",
     "VAZQUEZ_B_CELL_DOGS",
     "VAZQUEZ_DOGS",
     "VENETOCLAX_CANINE_B_CELL_MEAN_UM",
@@ -7509,6 +7516,7 @@ __all__ = [
     "mechanoptotic_marking_claim",
     "median_dog_clears_the_corner",
     "meets_bar",
+    "melanoma_arm_set",
     "melanoma_forward_paths",
     "melanoma_ledger",
     "mention_census",

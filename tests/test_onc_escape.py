@@ -40520,3 +40520,63 @@ def test_311_osteosarcoma_verdict_hinges_on_a_measured_potency_decay() -> None:
     assert il2.defeated_by_antigen_loss is False, "NK killing is not MHC-restricted"
     assert il2.momp_dependent is False, "perforin/granzyme lysis need not traverse MOMP"
     assert il2.quiescent_retention == 1.00, "immune lysis does not require division"
+
+
+def test_312_melanoma_fails_structurally_where_osteosarcoma_fails_on_potency() -> None:
+    """Two diseases, two mechanistically DIFFERENT failure modes, both derived not asserted.
+
+    This is the test that the simulation is doing work. If the arm specs were decoration, every
+    disease would fail the same way. They do not:
+
+      * Osteosarcoma carries two antigen-INDEPENDENT, non-chemotherapeutic immune arms (NK/LAK
+        via inhaled IL-2, macrophage activation via L-MTP-PE). Coverage is complete -- zero
+        untouched states -- so its verdict turns entirely on whether those arms' potency
+        persists.
+      * Melanoma carries exactly ONE non-chemotherapy arm and it is antigen-DEPENDENT. Any cell
+        that is both chemo-resistant and antigen-negative is touched by no arm at all, so the
+        failure is a coverage HOLE and no potency or duration reaches it.
+
+    The forward path follows from the hole rather than from prose: melanoma needs an
+    antigen-independent, non-chemotherapeutic effector, which is exactly what osteosarcoma
+    already has licensed today.
+    """
+    from canine_onc.escape.melanoma_program_arms import (
+        VACCINE_EFFICACY_BRACKET,
+        melanoma_arm_set,
+    )
+    from canine_onc.escape.osteosarcoma_program_arms import osteosarcoma_arm_set
+    from canine_onc.escape.program_simulation import missing_arm
+    from canine_onc.escape.simulation_derived_closure import derived_route_status
+
+    mel_full = melanoma_arm_set(vaccine_efficacy=1.0).arms
+    osa_full = osteosarcoma_arm_set(il2_durable_fraction=1.0).arms
+
+    # The coverage hole is the mechanistic difference, and it must be real.
+    mel_hole = missing_arm(mel_full)
+    osa_hole = missing_arm(osa_full)
+    assert mel_hole["n_untouched"] == 16
+    assert osa_hole["n_untouched"] == 0
+    # Every melanoma hole must be a cell that is BOTH chemo-resistant and antigen-negative.
+    for state in mel_hole["untouched_states"]:
+        assert "chemo_resistant" in state and "antigen_negative" in state
+
+    # Consequence: melanoma stays open at EVERY efficacy, because potency cannot fill a hole.
+    for f in VACCINE_EFFICACY_BRACKET:
+        d = derived_route_status(melanoma_arm_set(vaccine_efficacy=f), draws=64, seed=1)
+        assert all(x.traversed_in_simulation for x in d.values()), (
+            f"melanoma should stay open at efficacy {f}: a hole is not a thin margin"
+        )
+
+    # Osteosarcoma, by contrast, closes at full potency -- so its failure is NOT structural.
+    d_osa = derived_route_status(osteosarcoma_arm_set(il2_durable_fraction=1.0), draws=64, seed=1)
+    assert not any(x.traversed_in_simulation for x in d_osa.values())
+
+    # The one arm that distinguishes them: antigen-independent AND non-chemotherapeutic.
+    assert any(
+        (not a.defeated_by_antigen_loss) and (not a.defeated_by_chemo_resistance)
+        for a in osa_full
+    )
+    assert not any(
+        (not a.defeated_by_antigen_loss) and (not a.defeated_by_chemo_resistance)
+        for a in mel_full
+    )
