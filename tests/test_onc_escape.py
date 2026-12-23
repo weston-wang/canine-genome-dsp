@@ -14907,6 +14907,14 @@ def test_report_119_finding_counts_are_pinned() -> None:
     # detector is RIGHT and report 213 made prose its third home. No constant was added: a
     # fourth owner of a quantity the detector says has none is not a repair. Giving it one owner
     # in antibody_pharmacodynamics re-prices its consumers and belongs in its own report.
+    # Report 295 briefly took this to 12 and then FIXED it back to 11 rather than pinning.
+    # The twelfth finding was 0.013 in uncommon_escapes' prose, where it is a p-value
+    # (time-to-progression 143 vs 427 d, p=0.013), colliding with an unrelated per-checkpoint
+    # T-cell exhaustion RATE that reports 287-288 had hard-coded as a bare literal in two
+    # modules. That is a genuine duplicated unowned literal, not this pin's AST blind spot, so
+    # per the convention above it was repaired: the rate is now owned once by
+    # the_buildable_forward_simulator.PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY and imported by
+    # the_rigorous_computational_biological_models, which restores this count and the value set.
     assert len(prose) == 11
     # Pin which values are involved, so a different value appearing still trips this test.
     assert {round(f.value, 4) for f in prose} == {0.4598, 0.717, 0.333, 0.5386, 0.5792}
@@ -23340,7 +23348,11 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # Repinned 300 -> 301 at report 240, whose INTERVAL_DAYS (21.0, the days between the two CSF
     # samples of PMID 40702997) is typed TIME_DAYS. Correct kind on a scalar -- the first addition
     # since report 227 that exercises no part of the gap.
-    assert result["constants_with_an_inferable_kind"] == 301
+    # 301 -> 302 at report 294, which declares SCAFFOLD_PLACEHOLDER_NAMES, a tuple of prose
+    # holding the scaffold's unfilled placeholder row name; 302 -> 303 at report 295, which
+    # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension. Neither
+    # resolves from the package namespace, so resolution surfaces nothing new here.
+    assert result["constants_with_an_inferable_kind"] == 303
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33350,7 +33362,10 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # exported from the package namespace): 301 -> 302 typed, resolvable and every bucket
     # UNCHANGED at 269 / scalar 156, because the new name is one of the 33 that do not resolve
     # from the package namespace. The non-numeric share the census reports is therefore identical.
-    assert c["typed_constants"] == 302
+    # 302 -> 303 at report 295, which declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY to own a
+    # rate two modules had carried as a bare literal. It is likewise not exported from the
+    # package namespace, so resolvable and the buckets are again unchanged.
+    assert c["typed_constants"] == 303
     assert c["resolvable"] == 269
     assert c["buckets"] == {
         "scalar": 156,
@@ -33430,18 +33445,21 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # so the share falls slightly and the defect count stays zero.
     # Repinned at report 294, which added SCAFFOLD_PLACEHOLDER_NAMES, a tuple of prose:
     # 318 -> 319 definitions, 301 -> 302 names, SEQUENCE 95 -> 96, SCALAR unchanged at 177.
-    assert c["typed_definitions"] == 319
-    assert c["typed_constants"] == 302
+    # Repinned at report 295, which declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, a scalar:
+    # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
+    assert c["typed_definitions"] == 320
+    assert c["typed_constants"] == 303
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
-        "SCALAR": 177,
+        "SCALAR": 178,
         "SEQUENCE": 96,
         "UNRESOLVED": 0,
     }
-    assert c["non_scalar"] == 124
+    # 124 -> 125 at report 294's SCAFFOLD_PLACEHOLDER_NAMES, a SEQUENCE of prose.
+    assert c["non_scalar"] == 125
     assert 0.41 < c["non_scalar_share_of_typed"] < 0.42
 
 
@@ -33471,12 +33489,18 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
 
     k = the_check_report_227_deferred()
     assert k["the_check_exists"] is True
-    assert k["typed_constants_examined"] == 301
-    assert k["non_scalar"] == 124
-    assert k["bare_references_flagged"] == 2
+    # Repinned at report 294/295: SCAFFOLD_PLACEHOLDER_NAMES added one typed constant, one
+    # non-scalar, and one bare reference -- the membership test ``name in
+    # SCAFFOLD_PLACEHOLDER_NAMES`` in templating_audit(). The SUBSTANTIVE assertions below
+    # are unchanged and are the point of this test: defects 0, unresolved 0, and the
+    # exposure still zero, because the new reference is a membership test against a
+    # container, not an arithmetic or ordering use of a numeric kind.
+    assert k["typed_constants_examined"] == 303
+    assert k["non_scalar"] == 125
+    assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
     assert k["unresolved"] == 0
-    assert k["benign"] == 2
+    assert k["benign"] == 3
     assert k["the_exposure_is_zero"] is True
     assert "subscripts its tuples" in k["why_the_exposure_is_zero"]
     # the check does not claim the typing itself is fixed
@@ -33487,7 +33511,8 @@ def test_239_both_surviving_references_are_benign_for_stated_reasons():
     from canine_onc.escape.typed_constant_shape_audit import numeric_operand_findings
 
     findings = numeric_operand_findings()
-    assert len(findings) == 2
+    # 2 -> 3 at report 294: SCAFFOLD_PLACEHOLDER_NAMES is compared by membership.
+    assert len(findings) == 3
     assert {f.verdict for f in findings} == {"BENIGN"}
     by_constant = {f.constant: f for f in findings}
     # + with a sequence operand is concatenation
@@ -33499,6 +33524,12 @@ def test_239_both_surviving_references_are_benign_for_stated_reasons():
     identity = by_constant["MEASURED_CSF_HALF_LIFE_MINUTES"]
     assert identity.context == "Compare"
     assert "identity test" in identity.why
+    # Report 294's placeholder tuple is read the same way: `name in SCAFFOLD_PLACEHOLDER_NAMES`
+    # is a membership test, so it demands no scalar and exposes nothing.
+    placeholder = by_constant["SCAFFOLD_PLACEHOLDER_NAMES"]
+    assert placeholder.context == "Compare"
+    assert placeholder.shape == "SEQUENCE"
+    assert "identity test" in placeholder.why
 
 
 def test_239_a_finding_must_carry_a_shape_and_a_reason():
@@ -34695,8 +34726,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 302
-    assert shape_census()["typed_definitions"] == 319
+    assert the_typed_constant_census()["typed_constants"] == 303
+    assert shape_census()["typed_definitions"] == 320
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34897,8 +34928,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 302
-    assert shape_census()["typed_definitions"] == 319
+    assert the_typed_constant_census()["typed_constants"] == 303
+    assert shape_census()["typed_definitions"] == 320
 
 
 # ---------------------------------------------------------------------------

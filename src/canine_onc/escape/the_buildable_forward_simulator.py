@@ -91,6 +91,23 @@ CANDIDATE_PARAMETER_ROLES: dict[str, str] = {
 }
 
 
+PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY: float = 0.013
+"""Per-checkpoint T-cell exhaustion rate, 1/day (~53-day half-life of effector T cells).
+
+Report 295 gave this value an owner. It was previously a bare literal in two modules
+(here and `the_rigorous_computational_biological_models.checkpoint_model`), which report
+119's `prose_only_values` detector surfaced -- as a COLLISION, because `uncommon_escapes`
+quotes 0.013 in prose as a p-value (time-to-progression 143 vs 427 d, p=0.013), an
+unrelated quantity that happens to share the number. The collision is the detector working
+as designed on a duplicated unowned literal; the literal is now owned once and imported,
+so the duplication is gone and the p-value is no longer shadowed by a rate.
+
+ASSUMPTION, labelled as such: this rate is not measured in dogs. It is the exhaustion
+kinetic the forward model assumes, and the falsifier is a canine serial-flow study of
+effector T-cell persistence under checkpoint blockade.
+"""
+
+
 def closure_sensitivity_surgical(t_detect_values: tuple[float, ...] = (10.0, 15.0, 21.0, 25.0, 29.0, 30.0, 35.0, 40.0)) -> dict:
     """Sensitivity analysis for the surgical-timing simulator.
 
@@ -305,7 +322,7 @@ def simulate_checkpoint(mech_id: str, disease: str, candidate: CandidateAgent,
         n_blocked = 0
     n_blocked = min(n_blocked, total_checkpoints)
     n_residual = total_checkpoints - n_blocked
-    k_exhaust = 0.013
+    k_exhaust = PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY
     t = 0.0
     t_active = 1.0
     ts = [0.0]

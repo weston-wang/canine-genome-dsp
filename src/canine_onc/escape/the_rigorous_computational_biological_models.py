@@ -412,8 +412,14 @@ def clonal_emergence_model(disease: str, mech_id: str, n_independent_arms: int,
 def checkpoint_model(disease: str, mech_id: str, n_checkpoints_blocked: int,
                      response_window_days: int = 90) -> ModelClosure:
     """T-cell exhaustion multi-checkpoint ODE."""
-    # Base exhaustion rate per checkpoint if unblocked, per day
-    k_exhaust_per_checkpoint = 0.013   # ~ half-life 53 d of effector T cells under exhaustion
+    # Base exhaustion rate per checkpoint if unblocked, per day. Owned by
+    # the_buildable_forward_simulator (report 295) rather than re-declared here, so the two
+    # modules cannot drift apart.
+    from canine_onc.escape.the_buildable_forward_simulator import (
+        PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY,
+    )
+
+    k_exhaust_per_checkpoint = PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY
     # The N_TOTAL checkpoints that can exhaust T cells (PD-1, LAG-3, TIM-3, TIGIT, 4)
     total_checkpoints = 4
     residual_checkpoints = max(0, total_checkpoints - n_checkpoints_blocked)

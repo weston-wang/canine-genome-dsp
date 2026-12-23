@@ -197,10 +197,44 @@ the literature gaps were silently dropped or promoted", and
 `assert every_disease_every_mechanism_admissibly_closed is False`. Restoring the previous
 `True` would require hiding the twelve.
 
-**A detector pin also moved, and had already broken CI.** Report 294's
-`SCAFFOLD_PLACEHOLDER_NAMES` added one typed constant, taking the typed-constant census
-from 301 → 302 and shape census 318 → 319 definitions (SEQUENCE 95 → 96; `resolvable` and
-every value bucket unchanged, because the new name is one of the 33 that do not resolve
-from the package namespace). Four pinned assertions across tests 238, 240 and 244 were
-repinned with that reasoning recorded inline. Commit `ffecdcc` was therefore already red on
-PR #9 before this work began; this report's commit closes that too.
+## Addendum 2 — five detector pins, one of them a real defect
+
+The full suite (2053 tests, ~27 min) was run to completion rather than by `-k` selection,
+which surfaced five failures that targeted runs had missed. **An earlier claim in this
+session that the suite "exited 0" was wrong**: that run was piped into `tail`, so the exit
+code reported was `tail`'s, not pytest's. Bisecting gave:
+
+| commit | failures in the pinned-detector set |
+|---|---|
+| `ba618cc` | 1 |
+| `ffecdcc` (report 294) | 5 |
+| `fc69bc4` (report 295) | 5 |
+
+So **report 294 broke four pins and was already red on PR #9 before this work began**, and
+report 295 broke none further. Four were pure count pins moved by report 294's
+`SCAFFOLD_PLACEHOLDER_NAMES`: typed-constant census 301 → 302, shape census 318 → 319
+definitions, SEQUENCE 95 → 96, non-scalar 124 → 125, and a third `numeric_operand_findings`
+entry. The substantive assertions those tests exist for were verified unchanged before
+repinning — `defects == 0`, `unresolved == 0`, `the_exposure_is_zero is True` — and the new
+finding is `name in SCAFFOLD_PLACEHOLDER_NAMES`, a membership test against a container,
+which is BENIGN for the reason the audit already states.
+
+The fifth was **a genuine defect, and was fixed rather than pinned**, per this repository's
+standing convention (fix real unowned literals; pin only the detector's AST blind spot).
+`prose_only_values` rose 11 → 12. The twelfth finding was `0.013` in `uncommon_escapes`'s
+prose — where it is a **p-value** (time-to-progression 143 vs 427 d, p=0.013) — colliding
+with an unrelated **per-checkpoint T-cell exhaustion rate** that reports 287–288 had
+hard-coded as a bare literal in *two* modules. The collision is the detector working
+exactly as designed on a duplicated unowned literal. The repair:
+
+```python
+PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY: float = 0.013
+```
+
+now owned once in `the_buildable_forward_simulator` and imported by
+`the_rigorous_computational_biological_models`, so the two cannot drift. `prose_only_values`
+returned to 11 with its original value set `{0.333, 0.4598, 0.5386, 0.5792, 0.717}`. The new
+constant is labelled an **assumption** in its own docstring: this exhaustion rate is not
+measured in dogs, and its falsifier is a canine serial-flow study of effector T-cell
+persistence under checkpoint blockade. Declaring it moved the census once more (303 typed,
+320 definitions, SCALAR 177 → 178), repinned in the same pass.
