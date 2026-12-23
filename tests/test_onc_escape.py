@@ -40392,3 +40392,65 @@ def test_309_the_table_reads_every_disease_s_own_forward_module() -> None:
     assert rows["hemangiosarcoma"]["closable_now"] == []
     assert rows["histiocytic_sarcoma"]["closable_now"] == []
     assert len(rows["hemangiosarcoma"]["real_path"]) == 10
+
+
+def test_310_lymphoma_route_status_is_derived_from_the_dynamics() -> None:
+    """The simulation must DRIVE a verdict, not run beside one.
+
+    Before report 310 the two layers never met. ``simulate_program``, ``simulate_ensemble`` and
+    ``eradication_ledger`` were referenced by four analysis modules and this test file, and by NO
+    per-disease ledger -- the lymphoma module, the hand-grounded reference implementation,
+    referenced none of them. Meanwhile a path's grade came from::
+
+        return bool(self.precedent.strip())
+
+    a string-emptiness test plus a hand-set ``agent_exists_today`` boolean.
+
+    This pins the bridge: route status read out of the compartment dynamics, and the composite
+    that requires BOTH layers.
+    """
+    from canine_onc.escape.program_simulation import ARM_TABLE, ProgramArmSet
+    from canine_onc.escape.simulation_derived_closure import (
+        SIMULATION_TRAIT_ROUTES,
+        composite_route_verdict,
+        derived_route_status,
+    )
+    from canine_onc.escape.the_lymphoma_open_routes_have_closure_paths_not_speculation import (
+        lymphoma_forward_paths,
+    )
+
+    arm_set = ProgramArmSet("designed program + tandem CD19/CD20 effector", ARM_TABLE)
+
+    # The derived status must cover every tag the trait map speaks for, and carry its sampling.
+    derived = derived_route_status(arm_set, draws=64, seed=1)
+    expected_tags = {t for tags in SIMULATION_TRAIT_ROUTES.values() for t in tags}
+    assert set(derived) == expected_tags
+    for tag, d in derived.items():
+        assert d.route_tag == tag
+        assert d.draws == 64
+        assert d.days == 720.0
+        assert "cycling/quiescent" in d.basis
+        assert d.derived_status in ("OPEN_BY_SIMULATION", "CLOSED_BY_SIMULATION")
+
+    # The dynamics must be able to report BOTH outcomes, or the layer decides nothing. For
+    # lymphoma the CNS sanctuary closes and the trait-carrying states do not.
+    statuses = {d.derived_status for d in derived.values()}
+    assert statuses == {"OPEN_BY_SIMULATION", "CLOSED_BY_SIMULATION"}
+    assert derived["L6"].derived_status == "CLOSED_BY_SIMULATION"
+    assert derived["L5"].derived_status == "OPEN_BY_SIMULATION"
+
+    v = composite_route_verdict("lymphoma", arm_set, lymphoma_forward_paths(), draws=64)
+    # Only routes closed by BOTH layers count, and that must be strictly the smaller set.
+    assert v["composite_closed"] == ["L6"]
+    assert v["every_route_closed_under_both_layers"] is False
+    assert v["strictly_more_conservative_than_either_layer"] is True
+
+    # The disagreement must be reported by name, not folded away.
+    rec = v["reconciliation"]
+    assert rec["the_layers_disagree"] is True
+    claimed = set(rec["claimed_deployable_today_but_traversed_in_simulation"])
+    assert claimed, "routes graded deployable-today while still traversed must be named"
+    assert claimed <= set(lymphoma_forward_paths()["closable_now"])
+    assert "Buildability and sufficiency are different properties" in (
+        rec["what_the_disagreement_means"]
+    )

@@ -4337,6 +4337,13 @@ from canine_onc.escape.sanctuary import (
     delivered_kill,
     sanctuary_closure,
 )
+from canine_onc.escape.simulation_derived_closure import (
+    SIMULATION_TRAIT_ROUTES,
+    DerivedRouteStatus,
+    composite_route_verdict,
+    derived_route_status,
+    reconcile_asserted_against_derived,
+)
 from canine_onc.escape.single_agent_pricing import (
     L3_CLONAL_PRIMARY_FRACTION,
     L3_GRANTED_SUPPRESSION,
@@ -5834,6 +5841,7 @@ __all__ = [
     "SHP2_IC50_NM_SAMPLE_MEDIAN",
     "SHRINKAGE_IS_NOT_FEASIBILITY",
     "SIGMA_IS_A_RATIO_OF_STAGE_SHARES",
+    "SIMULATION_TRAIT_ROUTES",
     "SINGLE_AGENT_PRICED_ROUTES",
     "SINGLE_DOSE_RELAPSE_DAYS",
     "SINGLE_STATE_CLEARANCE_DAYS",
@@ -6359,6 +6367,7 @@ __all__ = [
     "DerivationResult",
     "DerivedKill",
     "DerivedParameter",
+    "DerivedRouteStatus",
     "DiscriminatingStudy",
     "DoseRequirement",
     "DriverAddiction",
@@ -6834,6 +6843,7 @@ __all__ = [
     "composed_suppression",
     "composed_suppression_with_redundancy",
     "composite_blocked_fraction",
+    "composite_route_verdict",
     "composition_claim",
     "composition_corner_table",
     "composition_corners",
@@ -7098,6 +7108,7 @@ __all__ = [
     "derived_claim",
     "derived_field_area_mm2",
     "derived_kill_bracket",
+    "derived_route_status",
     "derived_sigma",
     "designed_conjunction",
     "designed_ledger",
@@ -7757,6 +7768,7 @@ __all__ = [
     "receptor_occupancy_claim",
     "rechecked_verdict",
     "recognition_routes_after_slamf7",
+    "reconcile_asserted_against_derived",
     "reconciling_the_requirement_does_not_meet_it",
     "reference_induction_requirement_grid",
     "refutation_not_requirement_claim",
