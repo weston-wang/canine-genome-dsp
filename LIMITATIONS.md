@@ -8025,3 +8025,29 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
   overfitting risk; Broome 2014 and Jegatheeson 2022 are retrospective.
 - Per invariant 2, the thyroid radioiodine result is **not generalised** to the other nine `L6`
   diseases, which have no sodium-iodide symporter equivalent.
+
+## Report 301 — uptake heterogeneity (the reservoir problem got harder)
+
+- **Report 300's claim that the other nine `L6` diseases have no transporter equivalent was
+  false.** Osteosarcoma (bone-seeking phosphonates, dogs since 1996) and pheochromocytoma
+  (noradrenaline transporter via MIBG) both have one. Report 300 committed the exact defect it
+  diagnosed in reports 297–299.
+- **The largest canine series is a survival negative.** Barnard 2007, 35 dogs: median survival
+  100 d vs 134 d for 162 amputation-only historical controls, not significantly different. The
+  arm palliates; it does not extend survival. Only an n = 1 adjuvant case suggests otherwise.
+- **The heterogeneity model is coarse.** `eta = f + (1-f)·min(1, R/L)` is a first-order
+  correction to report 299's uniform-source assumption, not a transport calculation, and treats
+  cross-fire as a step function of `R/L` when real cross-fire falls off continuously.
+- **The correlation length is an assumption.** Kvinnsland 2002 reports uptake as "highly
+  heterogeneous" but publishes no correlation length; 200 µm is a neutral choice at the deposit
+  scale, with uptake fraction swept 0.25–0.75. **The existence of the penalty is measured; its
+  magnitude is modelled.**
+- Kvinnsland 2002 is **one dog, one tumour**, and concerns the primary tumour, not a
+  micrometastasis. Whether micrometastatic uptake is equally heterogeneous is unmeasured.
+- **Report 299's conclusion was incomplete.** Ac-225 (70 µm) and At-211 (60 µm) are *shorter*
+  than the ~133 µm optimum and pay a ~19% penalty report 299 never scored. "Range-match and the
+  route closes" does not survive the heterogeneity term.
+- Bommarito 2011 is **n = 1** and establishes only that the MIBG vector localises in a dog.
+- **Seven `L6` diseases still have no identified vector.** Report 301 does not claim an
+  exhaustive search of all nine — only that report 300's blanket assertion was false, which two
+  counterexamples establish.

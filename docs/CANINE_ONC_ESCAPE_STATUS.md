@@ -10312,3 +10312,47 @@ transfer to the other nine diseases, which lack a sodium-iodide symporter equiva
 
 Report 298's finding stands unchanged: `CLOSED_BY_REAL_DATA` = 0 across all 467 **atlas** rows.
 Report 300's closure is route-level and outside the atlas. The counts are kept separate.
+
+## Report 301 — uptake heterogeneity and the range optimum
+
+### Report 300 committed the defect it diagnosed
+
+It asserted, unsearched, that the nine non-thyroid `L6` diseases have no sodium-iodide-symporter
+equivalent. **Two do**, and osteosarcoma's has been given to dogs since 1996:
+
+| disease | vector | largest canine series | result |
+|---|---|---|---|
+| osteosarcoma | bone-seeking phosphonate (Sm-153-EDTMP) | **35 dogs** (Barnard 2007) | MST **100 d vs 134 d** amputation-only — **not significant** |
+| pheochromocytoma | noradrenaline transporter (I-131-MIBG) | 1 dog (Bommarito 2011) | stable 1.5 mo, progression by 5 mo |
+
+### The measured failure mode report 299 missed
+
+**Kvinnsland 2002** (PMID 11926381) measured uptake *inside* a spontaneous canine osteosarcoma
+by section autoradiography: Sm-153 uptake was **"highly heterogeneous"**, Sr-89 more uniform.
+Report 299 assumed a uniform source, so it could only err optimistically.
+
+### The range optimum
+
+Heterogeneity pushes **opposite** to deposit size — a short range retains energy in a small
+deposit but cannot bridge a cold region, and cross-fire needs range of order the correlation
+length. With `eta = f + (1-f)·min(1, R/L)` and `effective = phi · eta`:
+
+| candidate | uniform `φ` | with heterogeneity |
+|---|---|---|
+| At-211 α (60 µm) | 1.000 | 0.650 |
+| **Ac-225 α (70 µm)** | 1.000 | **0.675** |
+| **optimum (~133 µm = 4r/3)** | 1.000 | **0.833** |
+| Sm-153 β (~3000 µm) | 0.044 | 0.044 |
+
+**Both real candidates miss the optimum, in opposite directions.** Report 299's "range-match and
+the route closes" was incomplete: the alpha emitters are *shorter* than optimal and pay ~19%.
+
+### The informative negative
+
+**Zero canine radium-223 records on PubMed** — while beta bone-seekers have been given to dogs
+since 1996. Ra-223 is a bone-seeking **alpha** emitter: the range-matched, vector-equipped arm
+the geometry asks for, in the one disease that already has the targeting vector, never given to
+a dog. That absence is why the route cannot close on evidence.
+
+**Verdict: ten `L6` routes stay `PARTIAL`. This report closes nothing and makes the problem
+harder.**

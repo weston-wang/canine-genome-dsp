@@ -71,6 +71,12 @@
     "title": "[Cationization, a process for the delivery of antibodies to the central nervous system. Problems encountered in its application for immunotherapy strategies such as those for clostridial poisoning]",
     "year": 2001
   },
+  "11926381": {
+    "first_author": "Kvinnsland",
+    "journal": "Eur J Nucl Med Mol Imaging",
+    "title": "A method for measurement of the uptake patterns of two beta-emitting radionuclides in the same tissue section with a digital silicon detector: application to a study of 89SrCl2 and 153Sm-EDTMP in a dog with spontaneous osteosarcoma.",
+    "year": 2002
+  },
   "12057097": {
     "first_author": "Kim",
     "journal": "Curr Treat Options Oncol",
@@ -255,6 +261,12 @@
     "first_author": "Saba",
     "journal": "J Vet Intern Med",
     "title": "Combination chemotherapy with L-asparaginase, lomustine, and prednisone for relapsed or refractory canine lymphoma",
+    "year": 2007
+  },
+  "17571994": {
+    "first_author": "Barnard",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Samarium Sm 153 lexidronam for the palliative treatment of dogs with primary bone tumors: 35 cases (1999-2005).",
     "year": 2007
   },
   "17641901": {
@@ -504,9 +516,9 @@
     "year": 2012
   },
   "22058369": {
-    "first_author": "Bommarito DA",
+    "first_author": "Bommarito",
     "journal": "J Am Anim Hosp Assoc",
-    "title": "Treatment of a malignant pheochromocytoma in a dog using 131I metaiodobenzylguanidine",
+    "title": "Treatment of a malignant pheochromocytoma in a dog using 131I metaiodobenzylguanidine.",
     "year": 2011
   },
   "22072863": {
@@ -555,6 +567,12 @@
     "first_author": "Yosef",
     "journal": "J Cell Physiol",
     "title": "\u03b1(M)\u03b2(2)-integrin-intercellular adhesion molecule-1 interactions drive the flow-dependent trafficking of Guillain-Barr\u00e9 syndrome patient derived mononuclear leukocytes at the blood-nerve barrier in vitro",
+    "year": 2012
+  },
+  "22607597": {
+    "first_author": "Vancil",
+    "journal": "J Am Vet Med Assoc",
+    "title": "Use of samarium Sm 153 lexidronam for the treatment of dogs with primary tumors of the skull: 20 cases (1986-2006).",
     "year": 2012
   },
   "22623710": {
@@ -3101,6 +3119,12 @@
     "title": "Amputation and carboplatin for treatment of dogs with osteosarcoma: 48 cases (1991 to 1993)",
     "year": 1996
   },
+  "8736231": {
+    "first_author": "Moe",
+    "journal": "J Small Anim Pract",
+    "title": "Maxillectomy and targeted radionuclide therapy with 153Sm-EDTMP in a recurrent canine osteosarcoma.",
+    "year": 1996
+  },
   "9039935": {
     "first_author": "Kolb",
     "journal": "Transplantation",
@@ -3141,6 +3165,12 @@
     "first_author": "Saitoh",
     "journal": "J Pharm Sci",
     "title": "Involvement of intestinal P-glycoprotein in the restricted absorption of methylprednisolone from rat small intestine",
+    "year": 1998
+  },
+  "9646255": {
+    "first_author": "Milner",
+    "journal": "J S Afr Vet Assoc",
+    "title": "Targeted radiotherapy with Sm-153-EDTMP in nine cases of canine primary bone tumours.",
     "year": 1998
   },
   "9696379": {

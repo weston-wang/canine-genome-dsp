@@ -23353,7 +23353,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
     # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
     # namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 304
+    assert result["constants_with_an_inferable_kind"] == 305
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33368,7 +33368,7 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # package namespace, so resolvable and the buckets are again unchanged.
     # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
     # module's callables are exported, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 304
+    assert c["typed_constants"] == 305
     assert c["resolvable"] == 269
     assert c["buckets"] == {
         "scalar": 156,
@@ -33452,20 +33452,20 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
     # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
     # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
-    assert c["typed_definitions"] == 321
-    assert c["typed_constants"] == 304
+    assert c["typed_definitions"] == 322
+    assert c["typed_constants"] == 305
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
         "SCALAR": 178,
-        "SEQUENCE": 97,
+        "SEQUENCE": 98,
         "UNRESOLVED": 0,
     }
     # 124 -> 125 at report 294's SCAFFOLD_PLACEHOLDER_NAMES, a SEQUENCE of prose;
     # 125 -> 126 at report 296's MUTATION_RATE_PER_BASE_BRACKET.
-    assert c["non_scalar"] == 126
+    assert c["non_scalar"] == 127
     assert 0.41 < c["non_scalar_share_of_typed"] < 0.42
 
 
@@ -33501,8 +33501,8 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 304
-    assert k["non_scalar"] == 126
+    assert k["typed_constants_examined"] == 305
+    assert k["non_scalar"] == 127
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
     assert k["unresolved"] == 0
@@ -34732,8 +34732,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 304
-    assert shape_census()["typed_definitions"] == 321
+    assert the_typed_constant_census()["typed_constants"] == 305
+    assert shape_census()["typed_definitions"] == 322
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34934,8 +34934,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 304
-    assert shape_census()["typed_definitions"] == 321
+    assert the_typed_constant_census()["typed_constants"] == 305
+    assert shape_census()["typed_definitions"] == 322
 
 
 # ---------------------------------------------------------------------------
@@ -39311,3 +39311,129 @@ def test_300_mechanism_labels_are_validated() -> None:
         DiscriminatingStudy("1", "X 2000", 1, "f", "imune", False)
     with pytest.raises(ValueError):
         DiscriminatingStudy("1", "X 2000", 0, "f", "immune", False)
+
+
+# ---------------------------------------------------------------------------
+# Report 301: measured canine uptake heterogeneity and the range optimum.
+# ---------------------------------------------------------------------------
+
+
+def test_301_report_300s_no_transporter_claim_was_wrong() -> None:
+    """Report 300 asserted the other nine L6 diseases have no NIS equivalent, unsearched.
+
+    Two of them do, and osteosarcoma's has been given to dogs since 1996. The defect report
+    300 diagnosed in reports 297-299 recurred in report 300 itself.
+    """
+    from canine_onc.escape.the_uptake_heterogeneity_penalty import (
+        TRANSPORTER_ARMS,
+        uptake_heterogeneity_report,
+    )
+
+    r = uptake_heterogeneity_report()
+    assert set(r["diseases_with_a_transporter_arm"]) == {"osteosarcoma", "pheochromocytoma"}
+    assert r["n_arms"] == 5
+    assert "wrong" in r["report_300_claim_corrected"]
+    # Every arm must localise without the lesion being found, via a named vector.
+    for arm in TRANSPORTER_ARMS:
+        assert arm.vector and arm.pmid and arm.canine_result
+
+
+def test_301_the_largest_canine_series_is_a_survival_negative() -> None:
+    """Barnard 2007: 35 dogs, 100 d vs 134 d amputation-only. Palliation, not survival."""
+    from canine_onc.escape.the_uptake_heterogeneity_penalty import (
+        TRANSPORTER_ARMS,
+        uptake_heterogeneity_report,
+    )
+
+    r = uptake_heterogeneity_report()
+    assert r["largest_series_pmid"] == "17571994"
+    assert r["largest_series_n"] == 35
+    # Only the single-dog adjuvant case claims improved survival; no series does.
+    improving = [a for a in TRANSPORTER_ARMS if a.improved_survival]
+    assert len(improving) == 1
+    assert improving[0].n_dogs == 1
+    assert "not significantly different" in r["the_measured_negative"]
+
+
+def test_301_coverage_efficiency_has_the_right_limits() -> None:
+    """eta rises from the uptake fraction to 1 as range bridges the correlation length."""
+    from canine_onc.escape.the_uptake_heterogeneity_penalty import coverage_efficiency
+
+    # Range far below the correlation length: only the labelled fraction gets dose.
+    assert coverage_efficiency(1.0, 1000.0, 0.4) == pytest.approx(0.4, abs=0.01)
+    # Range at or above it: cross-fire reaches everything.
+    assert coverage_efficiency(1000.0, 1000.0, 0.4) == pytest.approx(1.0)
+    assert coverage_efficiency(5000.0, 1000.0, 0.4) == pytest.approx(1.0)
+    # Fully labelled deposit is never penalised.
+    assert coverage_efficiency(1.0, 1000.0, 1.0) == pytest.approx(1.0)
+    for bad in ((0.0, 100.0, 0.5), (100.0, 0.0, 0.5), (100.0, 100.0, 1.5)):
+        with pytest.raises(ValueError):
+            coverage_efficiency(*bad)
+
+
+def test_301_the_range_optimum_is_the_deposit_mean_chord() -> None:
+    """The two requirements fight, so the optimum is interior -- near 4r/3, not at zero.
+
+    This is the report's substantive result: report 299's "shorter range is always better"
+    was incomplete, because a short range cannot bridge a cold region.
+    """
+    from canine_onc.escape.the_uptake_heterogeneity_penalty import (
+        UPTAKE_FRACTION_BRACKET,
+        optimal_range_um,
+        the_range_optimum,
+    )
+
+    o = the_range_optimum()
+    assert o["deposit_mean_chord_um"] == pytest.approx(133.3, abs=0.5)
+    # The optimum must be interior and robust across the swept uptake bracket.
+    for f in (UPTAKE_FRACTION_BRACKET[0], 0.5, UPTAKE_FRACTION_BRACKET[1]):
+        opt = optimal_range_um(200.0, uptake_fraction=f)
+        assert 100.0 < opt < 200.0, f"optimum ran to a bracket edge at f={f}"
+    # And it must beat both real candidates.
+    scored = o["candidates_scored"]
+    best = scored["optimum (~mean chord)"]["with_heterogeneity_penalty"]
+    assert best > scored["Ac-225 alpha (70 um)"]["with_heterogeneity_penalty"]
+    assert best > scored["Sm-153 beta (~3000 um)"]["with_heterogeneity_penalty"]
+
+
+def test_301_heterogeneity_penalises_the_alpha_emitters_report_299_favoured() -> None:
+    """Report 299 scored Ac-225 at phi = 1.0. With heterogeneity it loses about a fifth."""
+    from canine_onc.escape.the_reservoir_dosimetry_model import absorbed_fraction
+    from canine_onc.escape.the_uptake_heterogeneity_penalty import (
+        effective_absorbed_fraction,
+    )
+
+    uniform = absorbed_fraction(200.0, 70.0)
+    penalised = effective_absorbed_fraction(200.0, 70.0)
+    assert uniform == 1.0
+    assert penalised < uniform
+    assert 0.60 < penalised < 0.75
+    # A long-range emitter takes no heterogeneity penalty -- it was already losing on geometry.
+    assert effective_absorbed_fraction(200.0, 11000.0) == pytest.approx(
+        absorbed_fraction(200.0, 11000.0)
+    )
+
+
+def test_301_closes_nothing_and_names_the_missing_study() -> None:
+    """The honest output: a harder problem, a named buildable study, no promotion."""
+    from canine_onc.escape.the_uptake_heterogeneity_penalty import (
+        uptake_heterogeneity_report,
+    )
+
+    r = uptake_heterogeneity_report()
+    assert r["verdict"].startswith("PARTIAL")
+    assert "radium-223" in r["the_missing_study"].lower()
+    assert "ZERO records" in r["the_missing_study"]
+    assert "HARDER" in r["closes_nothing"]
+
+
+def test_301_every_cited_pmid_is_in_the_fixture() -> None:
+    """Invariant 1: no citation without a resolvable record."""
+    from canine_onc.escape.citation_fidelity_audit import load_pubmed_record_fixture
+    from canine_onc.escape.the_uptake_heterogeneity_penalty import TRANSPORTER_ARMS
+
+    fixture = load_pubmed_record_fixture()
+    for arm in TRANSPORTER_ARMS:
+        assert arm.pmid in fixture, f"{arm.pmid} missing from the fixture"
+    # The heterogeneity measurement itself must be cited and resolvable.
+    assert "11926381" in fixture
