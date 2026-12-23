@@ -10672,3 +10672,16 @@ The audit must catch next: a closure graded on a model with no canine PMID, whos
 computed at fewer points than its bracket declares or selected by best case rather than worst.
 Invariant 7 permits closure by a rigorous model, so such a route is not wrong by construction --
 but it must carry its adverse corner.
+
+### Report 309 — forward-path table now reads every disease's own module
+
+Before: `closable_now` hard-coded empty for 19 diseases; table reported 6 closable-now vs the
+per-disease modules' 141. After: the table dispatches to all 22 per-disease modules.
+
+| | closable_now | real_path |
+|---|---:|---:|
+| before | 6 | 171 |
+| after | 141 | 36 |
+
+`no_path` stays DERIVED (report 296). Two downstream L6 counters that keyed on `real_path` alone
+now count either bucket. Escape tally unchanged: 11 closed, 1 partial.

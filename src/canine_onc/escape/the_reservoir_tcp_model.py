@@ -284,8 +284,18 @@ def tcp_closure_report() -> dict:
     )
 
     table = every_disease_forward_table()
+    # Report 309: count L6 as buildable in EITHER bucket. Before report 309 the table
+    # hard-coded closable_now=[] for nineteen diseases, so every buildable path landed in
+    # real_path and keying on that bucket alone was equivalent. With the per-disease modules
+    # read, an L6 arm whose components are licensed for canine use TODAY grades closable_now --
+    # a STRONGER grade. Keying on real_path alone would now report the upgrade as a loss of
+    # twelve forward paths.
     l6_real_path = tuple(
-        sorted(d for d, r in table["rows"].items() if "L6" in r.get("real_path", ()))
+        sorted(
+            d
+            for d, r in table["rows"].items()
+            if "L6" in r.get("real_path", ()) or "L6" in r.get("closable_now", ())
+        )
     )
     return {
         "what_this_corrects": (
@@ -328,6 +338,9 @@ def tcp_closure_report() -> dict:
         ),
         "l6_diseases_with_a_real_forward_path": l6_real_path,
         "n_l6_real_forward_paths": len(l6_real_path),
+        "n_l6_deployable_today": sum(
+            1 for r in table["rows"].values() if "L6" in r.get("closable_now", ())
+        ),
         "THE_CORRECTION": (
             "Reports 298-302 argued the L6 routes stay open because no canine trial of a "
             "particular emitter exists. Invariant 7 says in terms that 'not demonstrated in "

@@ -39511,10 +39511,22 @@ def test_303_the_forward_path_engine_governs_l6_not_a_parallel_apparatus() -> No
 
     table = every_disease_forward_table()
     rows = table["rows"]
-    # L6 carries a real forward path in every disease that enumerates it.
-    l6_real = [d for d, r in rows.items() if "L6" in r.get("real_path", ())]
+    # L6 carries a BUILDABLE forward path in every disease that enumerates it. Report 309 split
+    # that bucket in two: before it, the table hard-coded closable_now=[] for nineteen diseases,
+    # so every buildable path landed in real_path. With the per-disease modules read, an L6 arm
+    # whose components are licensed for canine use TODAY grades closable_now instead -- a
+    # STRONGER grade, not a weaker one. The property under test is that the engine governs L6
+    # for all 22, so it must count both buckets; keying on real_path alone would now read the
+    # upgrade as a regression.
+    l6_buildable = [
+        d
+        for d, r in rows.items()
+        if "L6" in r.get("real_path", ()) or "L6" in r.get("closable_now", ())
+    ]
+    l6_now = [d for d, r in rows.items() if "L6" in r.get("closable_now", ())]
     l6_spec = [d for d, r in rows.items() if "L6" in r.get("speculative", ())]
-    assert len(l6_real) == 22
+    assert len(l6_buildable) == 22
+    assert l6_now, "report 309: L6 must grade closable_now where the arm exists today"
     assert l6_spec == [], "report 285 emptied the speculative reservoir bucket"
     # And with the insulinoma mechanism separated, no disease retains an unbuildable route.
     assert table["not_durable_even_aggressively"] == []
@@ -40332,3 +40344,51 @@ def test_308_no_closure_rests_on_a_favourable_corner() -> None:
         ALPHA_BRACKET_PER_GY
     )
     assert arm["closes_on_relaxed_bar"] is False
+
+
+def test_309_the_table_reads_every_disease_s_own_forward_module() -> None:
+    """closable_now was hard-coded empty for nineteen diseases, hiding deployable-today arms.
+
+    ``forward_paths_for_disease`` dispatched to three hand-built modules and, for the other
+    nineteen, returned a literal ``"closable_now": []`` -- so an arm whose components are
+    LICENSED FOR CANINE USE TODAY was reported as merely buildable. The table said 6
+    closable-now against the per-disease modules' 141. Agasaca was the clean demonstration: its
+    module graded L1-L9 closable_now while the table graded the SAME routes real_path.
+
+    This is the defect report 296 repaired for ``no_path`` ("the bucket could never receive a
+    member"), sitting in the neighbouring literal. It erred conservatively, which is why no
+    detector caught it, and it understated the programme's own evidence.
+    """
+    import canine_onc.escape as e
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.the_forward_paths_cover_every_disease import (
+        every_disease_forward_table,
+    )
+
+    rows = every_disease_forward_table()["rows"]
+
+    # Every disease's row must agree with that disease's own module, bucket for bucket.
+    for d in ESCAPE_REGISTRY:
+        own = getattr(e, f"{d}_forward_paths", None)
+        assert own is not None, f"{d} has no per-disease forward module"
+        r = own()
+        for bucket in ("closable_now", "real_path", "speculative"):
+            assert sorted(rows[d][bucket]) == sorted(r.get(bucket, [])), (
+                f"{d}/{bucket}: table disagrees with its own module"
+            )
+
+    totals = {
+        b: sum(len(rows[d][b]) for d in rows)
+        for b in ("closable_now", "real_path", "speculative", "no_path")
+    }
+    # 141 deployable-today arms, not the 6 the hard-coded literal reported.
+    assert totals["closable_now"] == 141
+    assert totals["real_path"] == 36
+    assert totals["closable_now"] + totals["real_path"] == 177
+    assert totals["speculative"] == 0
+
+    # closable_now must remain capable of being empty for a disease: the two hand modules whose
+    # arms are NOT all licensed today still grade real_path, so this is not a blanket promotion.
+    assert rows["hemangiosarcoma"]["closable_now"] == []
+    assert rows["histiocytic_sarcoma"]["closable_now"] == []
+    assert len(rows["hemangiosarcoma"]["real_path"]) == 10

@@ -52,6 +52,71 @@ __all__ = [
 # Diseases with their own grounded forward module (reports 279-281).
 _hand_worked = ("lymphoma", "hemangiosarcoma", "histiocytic_sarcoma")
 
+# Report 309. Every one of the 22 diseases now has its own grounded forward module exporting
+# ``<disease>_forward_paths`` (reports 279-281 hand-built three; the upgrade pass built the rest).
+# This dispatch reads them all. Before it, _hand_worked named three and the taxonomy branch below
+# hard-coded ``"closable_now": []`` for the other nineteen, so arms whose components are LICENSED
+# FOR CANINE USE TODAY were reported as merely buildable: the table said 6 closable-now against
+# the modules' 141. Agasaca was the clean demonstration -- its module graded L1-L9 closable_now
+# while the table graded the SAME routes real_path. That is the defect report 296 repaired for
+# ``no_path`` ("the bucket could never receive a member"), in the neighbouring literal.
+_per_disease_forward_modules: dict[str, str] = {
+    "agasaca": "the_agasaca_open_routes_have_aggressive_closure_paths",
+    "cns_tumour": "the_cns_tumour_open_routes_have_aggressive_closure_paths",
+    "ctvt": "the_ctvt_open_routes_have_aggressive_closure_paths",
+    "gastric_intestinal_carcinoma": (
+        "the_gastric_intestinal_carcinoma_open_routes_have_aggressive_closure_paths"
+    ),
+    "hepatocellular_carcinoma": (
+        "the_hepatocellular_carcinoma_open_routes_have_aggressive_closure_paths"
+    ),
+    "insulinoma": "the_insulinoma_open_routes_have_aggressive_closure_paths",
+    "leukemia": "the_leukemia_open_routes_have_aggressive_closure_paths",
+    "mammary": "the_mammary_open_routes_have_aggressive_closure_paths",
+    "mct": "the_mct_open_routes_have_aggressive_closure_paths",
+    "melanoma": "the_melanoma_open_routes_have_aggressive_closure_paths",
+    "multiple_myeloma": "the_multiple_myeloma_open_routes_have_aggressive_closure_paths",
+    "nasal_carcinoma": "the_nasal_carcinoma_open_routes_have_aggressive_closure_paths",
+    "oral_scc": "the_oral_scc_open_routes_have_aggressive_closure_paths",
+    "osteosarcoma": "the_osteosarcoma_open_routes_have_aggressive_closure_paths",
+    "pheochromocytoma": "the_pheochromocytoma_open_routes_have_aggressive_closure_paths",
+    "pulmonary_carcinoma": "the_pulmonary_carcinoma_open_routes_have_aggressive_closure_paths",
+    "soft_tissue_sarcoma": "the_soft_tissue_sarcoma_open_routes_have_aggressive_closure_paths",
+    "thyroid_carcinoma": "the_thyroid_carcinoma_open_routes_have_aggressive_closure_paths",
+    "urothelial": "the_urothelial_open_routes_have_aggressive_closure_paths",
+}
+
+
+def _per_disease_result(disease: str) -> dict[str, object] | None:
+    """Read a disease's own forward module, or None when it has none."""
+    mod_name = _per_disease_forward_modules.get(disease)
+    if mod_name is None:
+        return None
+    import importlib
+
+    mod = importlib.import_module(f"canine_onc.escape.{mod_name}")
+    fn = getattr(mod, f"{disease}_forward_paths", None)
+    if fn is None:
+        return None
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        r = fn()
+    # no_path stays DERIVED (report 296), never read from the module as a literal.
+    unbuildable = _no_buildable_path(disease)
+    return {
+        "disease": disease,
+        "grounding": "per_disease",
+        "closable_now": list(r.get("closable_now", [])),
+        "real_path": list(r.get("real_path", [])),
+        "speculative": list(r.get("speculative", [])),
+        "no_path": [rid for rid, _ in unbuildable],
+        "no_path_reasons": dict(unbuildable),
+        "durable_if_every_real_path_delivered": bool(
+            r["durable_if_every_real_path_delivered"]
+        )
+        and not unbuildable,
+    }
+
 # The aggressive arm that carries each axis, grounded in the hand diseases.
 _aggressive_arm_by_tag = {
     "L1": "persistent mechanism-agnostic / efflux-non-substrate arm",
@@ -165,6 +230,9 @@ def forward_paths_for_disease(disease: str) -> dict[str, object]:
     """Forward-path grading for one disease under the aggressive lens (hand module or taxonomy)."""
     if disease in _hand_worked:
         return _hand_result(disease)
+    per_disease = _per_disease_result(disease)
+    if per_disease is not None:
+        return per_disease
     open_tags = _open_tags(disease)
     spec = set(_reservoir_speculative.get(disease, ()))
     real = [t for t in open_tags if t not in spec]

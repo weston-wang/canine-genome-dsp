@@ -8234,3 +8234,19 @@ and none for a closure graded at the favourable corner of a declared bracket -- 
 Audit result: all eleven closures are graded on named canine findings, none on a model margin, so
 the defect could not have inflated any of them. The one model margin in the module belongs to the
 route that does NOT close, and is graded at the adverse end of the full declared bracket.
+
+## Report 309 — the aggregate table understated its own buildability evidence
+
+`forward_paths_for_disease` hard-coded `"closable_now": []` for nineteen diseases while reading
+only three hand-built modules, so arms whose components are LICENSED FOR CANINE USE TODAY were
+reported as merely buildable. The table said 6 closable-now against the per-disease modules' 141.
+Agasaca: its module graded L1-L9 closable_now while the table graded the SAME routes real_path.
+
+Same defect class report 296 repaired for `no_path`, in the neighbouring literal. It erred
+CONSERVATIVELY, which is why no detector caught it -- it understated the evidence.
+
+Fixed: the table reads each disease's own module. The escape tally is UNTOUCHED (11 closed, 1
+partial) -- this changes how buildable the forward arms are reported to be, not whether any route
+closes. What remains modelled is the combination's aggregate per-day kill; each component is
+licensed and precedented, but no one has measured the combination. Margins are narrow: net
+0.01-0.03/day for 16 of 19 diseases.
