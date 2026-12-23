@@ -10746,3 +10746,13 @@ T cell arm (PMID 27401141), with `historical_control_replication_audit()`,
 vaccine arm is priced below every other forward arm because its 118-dog prospective trial found no
 survival difference. Property-level ablation establishes that the one load-bearing forward arm is
 load-bearing for antigen independence alone -- not for adhesion, and not for its rate.
+
+## Report 337 — the second antigen axis
+
+`dual_antigen_lattice` adds a parallel six-trait, 128-state lattice splitting the antigen axis in
+two, with `AntigenTargeting` (which refuses to let an arm's targets disagree with its
+`defeated_by_antigen_loss` flag), `double_loss_frequency`, `dual_antigen_closure_delta`,
+`dual_lattice_holes` and `hemangiosarcoma_dual_antigen_recheck`. The single-axis lattice is
+untouched and both are reported side by side. Headline: a second target is worth everything or
+nothing depending on the unmeasured correlated-loss fraction, and at 90% independence an escape
+founder still exists.

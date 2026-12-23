@@ -41122,3 +41122,105 @@ def test_336_antigen_directed_immunotherapy_cannot_cover_antigen_loss():
     # kill rate can be halved without consequence, but its antigen independence cannot be traded
     # away at any rate. That is why no amount of vaccine or CAR-T potency substitutes for it.
     assert "Antigen independence first" in why["what_a_replacement_would_need"]
+
+
+def test_337_the_second_antigen_axis_is_worth_everything_or_nothing():
+    """Report 337. The single-antigen lattice limitation is closed, and the answer is conditional.
+
+    Report 315 recorded that the lattice understates dual-antigen designs; report 336 showed
+    antigen independence is the only load-bearing property in the forward tier and concluded that
+    target multiplicity, not potency, is the lever on that axis. This closes the item and pins
+    what a second target is actually worth -- which depends entirely on a quantity nobody has
+    measured in a dog.
+    """
+    from canine_onc.escape.dual_antigen_lattice import (
+        CORRELATED_LOSS_SWEEP,
+        DUAL_TRAITS,
+        AntigenTargeting,
+        double_loss_frequency,
+        dual_antigen_closure_delta,
+        dual_trait_states,
+        effective_antigen_escape_frequency,
+        hemangiosarcoma_dual_antigen_recheck,
+    )
+    from canine_onc.escape.program_simulation import TRAITS, Arm
+
+    # -- the lattice is genuinely wider, and the old one is untouched ---------------------------
+    assert len(TRAITS) == 5, "the single-axis lattice must not be mutated"
+    assert "antigen_negative" in TRAITS
+    assert len(DUAL_TRAITS) == 6
+    assert "antigen_a_negative" in DUAL_TRAITS and "antigen_b_negative" in DUAL_TRAITS
+    assert len(dual_trait_states()) == 64
+
+    # -- targeting and the defeat flag must agree, or independence is silently credited ---------
+    antigen_arm = Arm("vaccine", 0.1, "test", defeated_by_antigen_loss=True)
+    free_arm = Arm("ferroptosis", 0.1, "test", defeated_by_antigen_loss=False)
+    AntigenTargeting(antigen_arm, ("A", "B"))
+    AntigenTargeting(free_arm, ())
+    for bad, why in (
+        ((free_arm, ("A",)), "targets antigens but is not marked"),
+        ((antigen_arm, ()), "names no target"),
+    ):
+        with pytest.raises(ValueError, match=why):
+            AntigenTargeting(*bad)
+    with pytest.raises(ValueError, match="same antigen twice"):
+        AntigenTargeting(antigen_arm, ("A", "A"))
+
+    # -- the arithmetic: a second target is worth everything or nothing --------------------------
+    assert CORRELATED_LOSS_SWEEP[0] == 1.0, "the adverse end must lead"
+    delta = dual_antigen_closure_delta(mu_antigen=1e-6, initial_cells=1e11)
+
+    adverse = delta["adverse"]
+    assert adverse["correlated_loss_fraction"] == 1.0
+    # Fully correlated loss -- one lesion takes both targets -- buys EXACTLY nothing.
+    assert adverse["fold_reduction"] == pytest.approx(1.0)
+    assert adverse["two_target_founders"] == pytest.approx(adverse["one_target_founders"])
+    assert adverse["two_target_escape_exists"] is True
+
+    optimistic = delta["optimistic"]
+    assert optimistic["correlated_loss_fraction"] == 0.0
+    # Fully independent loss abolishes the route: no double-negative founder exists in 1e11 cells.
+    assert optimistic["two_target_escape_exists"] is False
+    assert optimistic["two_target_founders"] < 1.0
+    assert optimistic["fold_reduction"] > 1e8
+
+    # The non-obvious part: even NINETY PERCENT independence leaves a real founder.
+    mostly = next(r for r in delta["rows"] if r["correlated_loss_fraction"] == 0.1)
+    assert mostly["two_target_escape_exists"] is True
+    assert mostly["two_target_founders"] > 1.0
+    assert mostly["fold_reduction"] == pytest.approx(10.0)
+
+    # A single-target design always leaves a founder, whatever the correlation.
+    assert all(r["one_target_founders"] > 1.0 for r in delta["rows"])
+
+    # An antigen-independent arm is escaped on this axis at frequency zero, by definition.
+    assert effective_antigen_escape_frequency(1e-6, 1e11, n_targets=0) == 0.0
+    one = effective_antigen_escape_frequency(1e-6, 1e11, n_targets=1)
+    two = effective_antigen_escape_frequency(
+        1e-6, 1e11, n_targets=2, correlated_loss_fraction=0.0
+    )
+    assert two < one
+
+    freqs = double_loss_frequency(1e-6, 1e11, correlated_loss_fraction=0.0)
+    assert freqs["correlated_component"] == 0.0
+    assert freqs["independent_component"] == pytest.approx(freqs["single_axis_frequency"] ** 2)
+
+    # -- report 315's suspicion, settled --------------------------------------------------------
+    hsa = hemangiosarcoma_dual_antigen_recheck()
+    assert hsa["single_axis_untouched"] == 16
+    # Doubling the state space doubles the holes when the vaccine covers only ONE antigen: the
+    # control that shows the improvement below comes from target multiplicity and nothing else.
+    assert hsa["dual_axis_untouched_with_one_target"] == 32
+    assert hsa["dual_axis_untouched_with_two_targets"] == 16
+    assert hsa["dual_axis_states"] == 128
+
+    # Every surviving hole now requires BOTH antigens lost -- none is reachable by a single loss.
+    assert hsa["holes_needing_only_one_antigen_lost"] == 0
+    assert hsa["holes_needing_both_antigens_lost"] == 16
+    assert hsa["the_hole_was_a_lattice_artefact"] is True
+
+    # The honest qualification: the hole MOVED, it did not vanish. Whether that state has a
+    # founder is governed by the correlated-loss fraction, which nothing here measures.
+    assert "did not disappear" in hsa["the_finding"]
+    assert "nothing" in hsa["what_would_settle_it"].lower()
+    assert "Not a measurement" in delta["what_this_is_not"]

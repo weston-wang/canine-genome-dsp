@@ -4448,6 +4448,13 @@
       "summary": "Immune and vaccine forward arms added. Property-level ablation shows the single load-bearing forward arm is load-bearing for ANTIGEN INDEPENDENCE alone -- gutting its adhesion property or halving its rate changes nothing. Antigen-directed immunotherapy therefore cannot substitute at any potency. Includes the canine historical-control replication failure (18-dog positive, 118-dog negative).",
       "evidence": "Simulation ablation over a modelled trait lattice; canine PMIDs 26994144, 39955616, 27401141",
       "falsified_by": "A dual-antigen lattice extension that changes which properties are load-bearing, or a canine trial of any antigen-independent effector as specified"
+    },
+    "the_second_antigen_axis": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/337_the_second_antigen_axis.md",
+      "summary": "Closes report 315's single-antigen-lattice limitation with a parallel 128-state lattice. A second antigen target is worth everything or nothing depending on the correlated-loss fraction: nothing at full correlation, abolishing the axis at full independence, and still leaving an escape founder at 90% independence. The hemangiosarcoma hole was a real lattice artefact, but removing it converts a certain escape route into a conditional one rather than into no route.",
+      "evidence": "Closed-form founder arithmetic over a modelled mutation-supply model; no canine measurement of double-antigen-negative frequency exists",
+      "falsified_by": "A canine measurement of how often two targeted antigens are lost together versus separately"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

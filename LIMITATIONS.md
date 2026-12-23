@@ -8353,3 +8353,20 @@ historical control (PMID 26994144) and showed NO significant difference in media
 118-dog prospective trial (PMID 39955616). Five arms in this package rest on historical or
 retrospective comparators; one has been retested; it failed. A denominator of one is not a
 probability, but it is the only direct evidence and it does not favour the others.
+
+## Report 337 — the second antigen axis closes report 315's item, conditionally
+
+The single-antigen-lattice limitation carried since report 315 is closed by a PARALLEL six-trait
+lattice (`dual_antigen_lattice`); `program_simulation.TRAITS` is deliberately left at five so that
+no earlier per-disease verdict is silently restated. For hemangiosarcoma the 16 untouched states
+survive under two axes but every one of them now requires BOTH antigens lost, where under one axis
+they were reachable by a single loss -- so report 315's artefact was real, but the hole moved to a
+conditional state rather than vanishing.
+
+What a second target is worth depends entirely on the CORRELATED LOSS FRACTION, which nothing in
+this package measures and which is therefore swept, adverse end first. At full correlation (one
+MHC-I or beta-2-microglobulin lesion removing every target) a second antigen buys exactly nothing.
+At full independence the axis is abolished: no double-negative founder exists in 1e11 cells. But
+at 90% independence a founder still exists (about 3 cells), so the route closes only in the limit.
+Any appreciable shared-loss mechanism keeps it open, and no canine study reports a
+double-antigen-negative frequency in a spontaneous tumour.
