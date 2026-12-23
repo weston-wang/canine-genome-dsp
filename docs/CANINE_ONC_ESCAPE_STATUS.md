@@ -10398,3 +10398,70 @@ Reports 297–302 closed **zero** routes. The reason progressed from a framing a
 prospective canine failures → a named physical threshold → a measured heterogeneity penalty that
 invalidated part of report 299's own conclusion → a per-disease account grounded in an external
 systematic review.
+
+## Report 303 — the scrub and the forward path
+
+**Retracts report 302.** `the_reservoir_terminus` is deleted: a module whose entire function was
+absence-of-canine-data bookkeeping, in direct conflict with invariant 7's
+*"not demonstrated in dogs" is not itself a gap*.
+
+**Two things were already in this repository and were ignored by reports 298–302.**
+
+1. **Report 285** had already grounded every `L5`/`L6` reservoir milestone in PubMed-verified
+   canine precedent, leaving `_reservoir_speculative` **empty**. The forward-path engine
+   therefore classifies **`L6` as a `real_path` in all 22 diseases**. Reports 298–302 built a
+   parallel apparatus beside it.
+2. **Report 296** blocked the insulinoma `L10` neuropathy on an absence rationale while citing
+   the 21-dog discriminator (Braund 1987, PMID 3029937) as a single case series.
+
+| | before | after |
+|---|---|---|
+| `paraneoplastic_neuropathy_analysis` | `REMAINS_OPEN` | `CLOSED_BY_MECHANISM_SEPARATING_CANINE_DATA` |
+| forward table, durable | 21 / 22 | **22 / 22** |
+| mechanism grain | 11 closed, 1 open | **12 closed, 0 open** |
+| `L6` real forward paths | not consulted | **22** |
+
+Fixed at the **source**, so derived layers follow rather than being edited to match.
+`_no_buildable_path` still reads the upstream verdict and still returns a member when that
+verdict is `REMAINS_OPEN`; a test pins that it is derived rather than hard-coded.
+
+**The model.** `the_reservoir_tcp_model` prices the existing forward path with Poisson TCP over
+linear-quadratic survival. It corrects report 299's flat 50 Gy assumption (a 50 µm deposit needs
+~8.9 Gy, not 50) and shows geometry and radiobiology pulling in opposite directions. It
+retrodicts Barnard 2007's 35-dog Sm-153 failure without being fitted to it. Both bars are
+reported: strict **−0.631** (does not close), relaxed **+15.081** (closes) for Ra-223.
+
+**Guard.** `test_303_no_module_blocks_closure_for_want_of_a_canine_study` fails if any module in
+`canine_onc.escape` again makes absent canine data the reason a route stays open.
+
+## Report 304 — per-disease closure of the twelve open routes
+
+The twelve rows the atlas reports `OPEN_UNCLOSED` are **exactly** the twelve routes
+`forward_closure_report()` has already decided. Wiring the two layers would move the headline
+from **455/467 to 467/467 in one line**. It was not done: eleven of the twelve carry
+`margin_log10 == 3.3165`, one number for eleven diseases, and report 294 caught this platform
+once already on exactly that tell.
+
+Instead each route was graded on whether the canine evidence for *that disease* records a
+**targeted-agent failure** (which strengthens a mutation-independent closure) or an
+**effector-reach failure** (which obstructs it). The result is **non-uniform**:
+
+| verdict | n | diseases |
+|---|---|---|
+| closed, effector unobstructed | **6** | urothelial, thyroid_carcinoma, mammary, soft_tissue_sarcoma, hepatocellular_carcinoma, insulinoma L10 |
+| partial, effector obstructed | **2** | nasal_carcinoma, cns_tumour |
+| class argument only | **4** | oral_scc, multiple_myeloma, leukemia, insulinoma L4 |
+
+**No headline count moved** — the atlas still reports 455 of 467 with these twelve still open,
+pinned by a test.
+
+**The sinonasal model.** Poirier 2021 (PMID 33660342) found 12/16 local failures in-field after
+10 × 4.2 Gy and concluded there are radioresistant subvolumes. The linear-quadratic model
+reproduces in-field failure at *ordinary* radiosensitivity (α ≤ 0.30 Gy⁻¹) at every corner of the
+volume and clonogenic-fraction sweep: 42 Gy is **63% of the 66.7 Gy** the arithmetic requires. A
+resistant subvolume is sufficient but **not necessary**. A reframing, not a refutation — the two
+are separated by spatial clustering of survivors, which this model cannot decide.
+
+**The CNS obstruction is at the vector, not the barrier.** Cloquell 2022 (PMID 36600663):
+ICOCAV17 circulated in 9/10 dogs, reached 3/9 tumours, particle counts tracking anti-CAV
+antibody. The forward arm is vector shielding or serotype switching.

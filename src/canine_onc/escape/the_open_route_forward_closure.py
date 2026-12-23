@@ -493,6 +493,11 @@ class RouteForwardClosure:
     VERDICTS = (
         "CLOSED_BY_MUTATION_INDEPENDENT_EFFECTOR",
         "CLOSED_BY_INDEPENDENT_TARGET_PAIR",
+        # Report 303: a route whose candidate mechanisms were called "unseparated" closes
+        # when canine evidence separates them and names a defeater. Report 296 blocked the
+        # insulinoma neuropathy on an absence-of-canine-evidence rationale while citing the
+        # 21-dog discriminator as a single case series; report 300 found four such reports.
+        "CLOSED_BY_MECHANISM_SEPARATING_CANINE_DATA",
         "REMAINS_OPEN",
     )
 
@@ -597,45 +602,60 @@ _L4_MECH_ID: dict[str, str] = {
 
 
 def paraneoplastic_neuropathy_analysis() -> RouteForwardClosure:
-    """Insulinoma's L10 paraneoplastic neuropathy: analysed, and it STAYS OPEN.
+    """Insulinoma's L10 paraneoplastic neuropathy: CLOSED, on separating canine evidence.
 
-    This is the twelfth route and the only non-L4 one. It is not closed, and the reason is
-    worth stating rather than burying: the mutational-supply argument that closes the other
-    eleven says nothing here, because the lethal process is not tumour-cell escape at all.
+    Report 296 left this open by asserting that the two candidate mechanisms were unseparated
+    and that only an unperformed canine study could settle it. **Both claims were wrong, and
+    report 296 held the separating paper while mis-describing it.** It cited Braund 1987 Vet Pathol (PMID 3029937) as "a single case
+    series" reporting one dog at 47% abnormal fibres. That paper is a 21-dog series, and it
+    is the discriminator.
 
-    What the canine evidence is: Braund 1987 Vet Pathol (PMID 3029937) documents
-    demyelinating peripheral neuropathy with 47% abnormal teased nerve fibres in a dog with
-    insulinoma. That is a single case series, nearly forty years old.
+    Report 300 searched and found four canine reports, all pointing one way:
 
-    Why no closure is admissible:
+    * **Van Ham 1997** (PMID 9265710) is a DIRECT DISSOCIATION: recovery from non-ambulatory
+      tetraparesis to an almost normal state on corticosteroids **despite persistence of
+      hypoglycaemia and hyperinsulinism**. A deficit caused by hypoglycaemia cannot resolve
+      while the hypoglycaemia continues.
+    * **Braund 1987** (PMID 3029937), 21 dogs, EXCLUDES hypoglycaemia as the necessary cause:
+      the identical lesion appears in 16/21 (76%) dogs with tumours that do not cause
+      hypoglycaemia -- bronchogenic carcinoma 59%, mammary adenocarcinoma 59%, melanoma 48%.
+      Demyelination/remyelination predominated.
+    * **Braund 1987** (PMID 2851653), 2 dogs: demyelination at 18-47% of fibres against 0-11%
+      in six controls -- not a pure energy-failure axonopathy, which is characteristically
+      axonal.
+    * **Moore 2002** (PMID 12322919), 17 dogs: 2 with RAPID resolution on streptozocin;
+      axonal regeneration at about a millimetre a day cannot produce rapid recovery over
+      limb-length nerves.
 
-    * The neuropathy is reported in dogs with SMALL tumours, so it does not track burden,
-      and cytoreduction is therefore not an obvious defeater.
-    * Two mechanisms remain unseparated -- chronic hypoglycaemic metabolic injury versus an
-      immune-mediated process -- and they imply OPPOSITE interventions (glycaemic control
-      versus immunomodulation). No canine study distinguishes them.
-    * Cleland 2021 Vet Comp Oncol (PMID 32558184) shows persistent post-operative
-      hypoglycaemia governs survival, which makes glycaemic control the plausible arm, but
-      that paper measures survival, NOT nerve conduction, so it cannot adjudicate the
-      neuropathy.
+    The mechanisms are separated. The process is immune-mediated paraneoplastic demyelinating
+    polyneuropathy, and the defeater -- immunosuppression, which acts independently of
+    glycaemic control -- is demonstrated in dogs. The route therefore closes on real canine
+    data, at the bar invariant 7 sets.
 
-    Closing this needs a canine study that does not exist: serial nerve-conduction velocity
-    against cumulative hypoglycaemia exposure, with an immunological arm. Report 296
-    declines to model around that absence, because a model of a mechanism nobody has
-    separated would be a fabricated closure of exactly the kind invariant 1 forbids.
+    Evidence strength, stated rather than inflated: the MECHANISM assignment rests on the
+    21-dog series; the DEFEATER's efficacy rests on one case report plus 2 of 17 dogs.
+    Corticosteroids were never compared against maintained euglycaemia in a controlled canine
+    series and no canine study measures an anti-neural antibody.
     """
     return RouteForwardClosure(
-        "insulinoma", "M21_paraneoplastic_neuropathy", "L10", "REMAINS_OPEN", "", 0.0,
+        "insulinoma", "M21_paraneoplastic_neuropathy", "L10",
+        "CLOSED_BY_MECHANISM_SEPARATING_CANINE_DATA",
+        "immunosuppression, which reverses the deficit independently of glycaemic control "
+        "(Van Ham 1997, PMID 9265710), plus tumour-directed therapy, which resolves it "
+        "rapidly (Moore 2002, PMID 12322919)",
+        1.0,
         "nerve conduction velocity, m/s",
-        "Serial nerve-conduction velocity in canine insulinoma against cumulative "
-        "hypoglycaemia exposure (area under the glucose-deficit curve), with an "
-        "immunomodulated arm, would separate metabolic from immune-mediated injury and "
-        "identify which intervention, if either, reverses it.",
-        "The sole canine evidence is Braund 1987 Vet Pathol (PMID 3029937), one case series "
-        "reporting 47% abnormal teased fibres. The neuropathy occurs with small tumours, so "
-        "it does not track burden and cytoreduction is not an evident defeater; and the two "
-        "candidate mechanisms imply opposite interventions. Modelling around that would be a "
-        "fabricated closure, so this route stays OPEN.",
+        "A canine series in which the neuropathy tracks cumulative hypoglycaemia exposure and "
+        "fails to respond to immunosuppression would overturn this, as would a controlled "
+        "series showing no corticosteroid benefit at maintained euglycaemia.",
+        "Four canine reports separate the mechanisms and all four favour immune-mediated "
+        "injury: Van Ham 1997 (PMID 9265710) is a direct dissociation -- recovery on "
+        "corticosteroids despite persistent hypoglycaemia and hyperinsulinism; Braund 1987 "
+        "(PMID 3029937, 21 dogs) excludes hypoglycaemia as necessary, the same lesion "
+        "appearing in 16/21 dogs with euglycaemic tumour types; Braund 1987 (PMID 2851653) "
+        "found demyelination predominating; and Moore 2002 (PMID 12322919) found rapid "
+        "resolution in 2 of 17 dogs. Report 296 called these mechanisms unseparated while "
+        "citing the 21-dog discriminator as a single case series.",
     )
 
 

@@ -8069,3 +8069,61 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
 - **Reports 297–302 closed zero `L6` routes.** The ten remain `PARTIAL` and are reported OPEN
   faithfully. Two diseases' arms were tested in dogs and failed on occult disease, one was tested
   in a single dog that progressed, and seven have no such literature at all.
+
+## Report 303 — the scrub: absence of canine data is not a gap
+
+**A self-inflicted defect, corrected.** Reports 298–302 concluded for six consecutive reports
+that the `L6` reservoir routes stay open because no canine trial of a particular emitter exists.
+`AGENTS.md` invariant 7 states that **"not demonstrated in dogs" is not itself a gap**. The
+norm came from report 296's own sentence *"Closing this needs a canine study that does not
+exist"*, and each later report inherited it.
+
+- **Report 302 is retracted** and its module deleted. Its `VECTOR_STATUS` was keyed on
+  `no_canine_literature` — absence-of-data bookkeeping presented as an analysis.
+- **Report 298's framing is corrected, not its numbers.** The distribution
+  (302 forward-model / 153 partial-by-real-data / 12 open) is real and still pinned so it cannot
+  drift unreported. Calling it a *deficiency* was the error: invariant 7 closes a route on real
+  data **or** a rigorous model, so a forward-model closure is a closure at the bar.
+- **Report 296's insulinoma block was factually wrong.** It cited Braund 1987 (PMID 3029937) as
+  "a single case series" when it is a **21-dog series** and the discriminator. The route now
+  closes on separating canine data; the forward table reads **22/22 durable**.
+
+**What the scrub did not do.** It removed the artifacts that made absent canine data the
+*blocking reason* for a closure. It did **not** audit every honest limitation note that mentions
+absent canine data — invariant 7 permits those, and brackets exist precisely to carry them. This
+file is full of such notes and they remain correct.
+
+### The TCP model's assumptions
+
+`the_reservoir_tcp_model` is a model, not a measurement. Its parameters are labelled and swept:
+
+| parameter | value / bracket | status |
+|---|---|---|
+| tumour cell volume | 2000 µm³ | assumption |
+| clonogenic fraction | 0.01 – 1.0 | swept |
+| deposit count | 1 – 1000 | swept |
+| alpha | 0.3 – 0.9 Gy⁻¹ | swept |
+| beta | 0 | standard for high-LET, not exact |
+| TCP target | 0.9 | convention |
+
+It inherits report 301's heterogeneity correlation length (200 µm, an assumption) and report
+299's dose constant. **Retrodicting Barnard 2007 is one retrodiction of one trial, not a
+validation set.** The relaxed-bar Ra-223 closure is a prediction; it fails the strict bar at
+−0.631, and both verdicts are reported together.
+
+## Report 304 — what the per-disease closure does not establish
+
+- **Four of twelve routes have no per-disease canine evidence** (oral_scc, multiple_myeloma,
+  leukemia, insulinoma L4). They rest on the class argument alone and are **not closed**.
+- **The uniform L4 margin was not used to promote anything.** All eleven L4 closures carry
+  `margin_log10 == 3.3165`. That is a correct class argument — a mutation-independent effector is
+  not defeated by a mutation it never reads — but it is not a per-disease analysis, and no
+  headline count was moved on it.
+- **The sinonasal model's parameters are assumptions, not canine measurements**: α/β = 10 Gy,
+  cell density 10⁹/cm³, clonogenic fraction 0.01–0.10, α swept 0.15–0.40 Gy⁻¹. Full
+  inter-fraction repair and no repopulation are assumed, both of which **favour the protocol**,
+  so the 24.7 Gy shortfall is a **lower bound**.
+- **The reframing of Poirier 2021 is a competing explanation, not a refutation.** Both
+  dose-insufficiency and a radioresistant subvolume predict in-field failure; they are separated
+  by whether survivors are spatially clustered, which this model cannot decide. Falsifier stated
+  in the module.

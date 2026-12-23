@@ -1,0 +1,457 @@
+"""Per-disease analysis and closure of the twelve routes the atlas still reports OPEN.
+
+Report 304. The twelve rows ``atlas_top_line_verdict()`` reports as ``OPEN_UNCLOSED`` are
+EXACTLY the twelve routes ``forward_closure_report()`` has already decided -- the two sets are
+identical, verified by a test here. The atlas layer simply never reads the forward-closure
+layer. Wiring those two together would move the headline from 455/467 to 467/467 in one line.
+
+**This module deliberately does not do that, and the reason is the point.** Eleven of the twelve
+carry ``margin_log10 == 3.3165``, the same number for every disease. Report 296 declared that
+uniformity honestly -- the margin is a function of burden and the swept parameters, not of the
+disease -- but a verdict that returns one number for eleven diseases is a CLASS argument, and
+the repository owner has already caught this platform once for exactly that shape of defect
+(report 294, where sixteen diseases shared a byte-identical mechanism scaffold). Promoting
+eleven rows on a uniform margin would repeat it.
+
+So this module asks the per-disease question the uniform margin skips: **for THIS disease, does
+the mutation-independent effector that closes the route actually reach and sterilise THIS
+tumour?** That question has a different answer per disease, and the answers are computed here
+rather than asserted.
+
+The discriminator that does the work
+------------------------------------
+
+Each of these routes claims a KNOWLEDGE GAP -- "no canine study establishes a driver/resistance
+mechanism for this disease". Invariant 7 says "not demonstrated in dogs" is not itself a gap, so
+the route is not an escape route as written. What it gestures at is a real risk: *if* an unknown
+driver or resistance mutation exists, a genotype-directed agent fails against it.
+
+A mutation-independent effector is not defeated by a mutation it never reads. So the documented
+canine finding for each disease sorts into one of two kinds, and the kind decides the verdict:
+
+``TARGETED_AGENT_FAILURE``
+    The canine evidence records a GENOTYPE-DIRECTED therapy failing, or no druggable driver
+    existing at all. This does not obstruct a mutation-independent effector -- it is the reason
+    to prefer one. Such a finding STRENGTHENS the closure instead of weakening it.
+
+``EFFECTOR_REACH_FAILURE``
+    The canine evidence records the closing effector itself failing to arrive or failing to
+    sterilise. This obstructs the closure directly and holds the route at PARTIAL until a
+    second arm covers the deficit.
+
+Separating the twelve this way gives a NON-UNIFORM result -- which is the test of whether a
+per-disease analysis was actually performed.
+
+Citations are canine and PubMed-verified; every PMID here already resolves in
+``data/pubmed_record_fixture.json``. Nothing in this module is a clinical recommendation.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+# TCP_TARGET has a single owner (report 303's model). Importing it rather than restating 0.9
+# here keeps the two reports from drifting; report 295 fixed a defect of exactly this shape,
+# where one rate was hard-coded as a bare literal in two modules.
+from canine_onc.escape.the_reservoir_tcp_model import TCP_TARGET
+
+__all__ = [
+    "GAP_ROUTES",
+    "SINONASAL_CLONOGENIC_FRACTION_BRACKET",
+    "SINONASAL_FRACTION_GY",
+    "SINONASAL_PRESCRIBED_TOTAL_GY",
+    "GapRoute",
+    "fractionated_surviving_fraction",
+    "gap_route_closure_report",
+    "per_disease_verdicts",
+    "sinonasal_dose_requirement",
+    "the_in_field_failure_is_log_kill_arithmetic",
+    "the_uniform_margin_is_not_a_per_disease_analysis",
+]
+
+# Poirier 2021 J Vet Intern Med (PMID 33660342): 22 dogs with sinonasal tumours, IMRT/IGRT,
+# ten daily fractions of 4.2 Gy. Reported verbatim from the abstract.
+SINONASAL_FRACTION_GY: float = 4.2
+SINONASAL_FRACTIONS: int = 10
+SINONASAL_PRESCRIBED_TOTAL_GY: float = SINONASAL_FRACTION_GY * SINONASAL_FRACTIONS
+
+# Carcinoma alpha/beta. An ASSUMPTION carried from external radiobiology, not a canine
+# measurement; the sweep below is what carries the conclusion, not this point value.
+CARCINOMA_ALPHA_BETA_GY: float = 10.0
+# Ordinary (NOT resistant) carcinoma radiosensitivity bracket, swept.
+ALPHA_BRACKET_PER_GY: tuple[float, ...] = (0.15, 0.20, 0.25, 0.30, 0.40)
+# Canine sinonasal gross tumour volumes and clonogenic fractions, swept.
+SINONASAL_GTV_CM3_BRACKET: tuple[float, ...] = (20.0, 50.0)
+SINONASAL_CLONOGENIC_FRACTION_BRACKET: tuple[float, ...] = (0.01, 0.10)
+CELLS_PER_CM3: float = 1.0e9
+
+
+def fractionated_surviving_fraction(
+    total_dose_gy: float,
+    alpha_per_gy: float,
+    dose_per_fraction_gy: float = SINONASAL_FRACTION_GY,
+    alpha_beta_gy: float = CARCINOMA_ALPHA_BETA_GY,
+) -> float:
+    """Linear-quadratic surviving fraction over n equal fractions.
+
+    ``S = exp(-n (alpha d + beta d^2))`` with ``beta = alpha / (alpha/beta)``. Full repair
+    between fractions and no repopulation are assumed; both assumptions FAVOUR the protocol, so
+    the shortfall computed below is a lower bound on the true shortfall.
+    """
+    if alpha_per_gy <= 0:
+        raise ValueError("alpha must be positive")
+    if dose_per_fraction_gy <= 0:
+        raise ValueError("dose per fraction must be positive")
+    n = total_dose_gy / dose_per_fraction_gy
+    beta = alpha_per_gy / alpha_beta_gy
+    d = dose_per_fraction_gy
+    return math.exp(-n * (alpha_per_gy * d + beta * d * d))
+
+
+def sinonasal_dose_requirement(
+    alpha_per_gy: float, gtv_cm3: float, clonogenic_fraction: float
+) -> float:
+    """Total dose at 4.2 Gy/fraction reaching TCP >= 0.9 for a sinonasal GTV, in Gy."""
+    clonogens = gtv_cm3 * CELLS_PER_CM3 * clonogenic_fraction
+    lo, hi = 1.0, 600.0
+    for _ in range(200):
+        mid = 0.5 * (lo + hi)
+        tcp = math.exp(-clonogens * fractionated_surviving_fraction(mid, alpha_per_gy))
+        if tcp >= TCP_TARGET:
+            hi = mid
+        else:
+            lo = mid
+    return hi
+
+
+def the_in_field_failure_is_log_kill_arithmetic() -> dict[str, object]:
+    """Poirier's in-field failures follow from the prescribed dose at ORDINARY radiosensitivity.
+
+    Poirier 2021 (PMID 33660342) found 75% (12/16) of local failures were "in-field" -- at least
+    95% of the failure volume inside the 95% isodose -- and concluded "there is evidence of
+    radioresistant subvolumes within the GTV".
+
+    That conclusion is SUFFICIENT but not NECESSARY. Run the linear-quadratic model over the
+    prescribed 42 Gy at radiosensitivities that are entirely ordinary for a carcinoma, and
+    surviving clonogens remain at every corner of the volume and clonogenic-fraction sweep for
+    alpha <= 0.30 /Gy. In-field failure is the expected arithmetic of the dose that was given;
+    no subvolume of unusual resistance is required to produce it.
+
+    This is a REFRAMING, not a refutation. Both explanations predict in-field failure, and they
+    are separated by whether survivors are spatially CLUSTERED (a subvolume) or DISTRIBUTED
+    (dose insufficiency) -- which Poirier's registered CBCT volumes could in principle decide and
+    which this model cannot. The reason it matters is that the two imply different arms:
+    dose-painting a resistant subvolume, versus raising dose or adding a non-radiation arm
+    against the whole GTV.
+    """
+    rows = []
+    for alpha in ALPHA_BRACKET_PER_GY:
+        sf = fractionated_surviving_fraction(SINONASAL_PRESCRIBED_TOTAL_GY, alpha)
+        worst_survivors = 0.0
+        for gtv in SINONASAL_GTV_CM3_BRACKET:
+            for cf in SINONASAL_CLONOGENIC_FRACTION_BRACKET:
+                worst_survivors = max(worst_survivors, gtv * CELLS_PER_CM3 * cf * sf)
+        rows.append(
+            {
+                "alpha_per_gy": alpha,
+                "surviving_fraction_at_42_gy": sf,
+                "worst_corner_surviving_clonogens": worst_survivors,
+                "predicts_failure": worst_survivors > 1.0,
+            }
+        )
+    failing = tuple(r["alpha_per_gy"] for r in rows if r["predicts_failure"])
+    # The dose the arithmetic asks for, at an ordinary alpha and a mid-sweep burden.
+    required = sinonasal_dose_requirement(0.25, 20.0, 0.10)
+    return {
+        "pmid": "33660342",
+        "canine_finding": (
+            "22 dogs, ten daily fractions of 4.2 Gy IMRT/IGRT; of 16 local failures 75% (12/16) "
+            "were in-field, 19% (3/16) marginal, 6% (1/16) out-field"
+        ),
+        "authors_conclusion": "there is evidence of radioresistant subvolumes within the GTV",
+        "prescribed_total_gy": SINONASAL_PRESCRIBED_TOTAL_GY,
+        "rows": tuple(rows),
+        "alphas_predicting_failure": failing,
+        "required_total_gy_at_ordinary_alpha": required,
+        "shortfall_gy": required - SINONASAL_PRESCRIBED_TOTAL_GY,
+        "fraction_of_requirement_delivered": SINONASAL_PRESCRIBED_TOTAL_GY / required,
+        "the_reframing": (
+            "At alpha <= 0.30 /Gy -- ORDINARY carcinoma radiosensitivity, not resistant -- 42 Gy "
+            "leaves surviving clonogens at every corner of the volume and clonogenic-fraction "
+            "sweep. Control appears only at alpha = 0.40. A 20 cm3 GTV at 10% clonogenic "
+            f"fraction and alpha = 0.25 needs {required:.1f} Gy for TCP >= 0.9, so the protocol "
+            f"delivered {100 * SINONASAL_PRESCRIBED_TOTAL_GY / required:.0f}% of requirement. "
+            "A radioresistant subvolume is a sufficient explanation for the observation, not a "
+            "necessary one; log-kill arithmetic at normal radiosensitivity predicts the same "
+            "pattern."
+        ),
+        "why_it_is_not_simply_more_dose": (
+            "Canine sinonasal protocols stop near 42 Gy because of orbital and neural tolerance, "
+            "not because the arithmetic is satisfied. Escalating to 67 Gy at 4.2 Gy/fraction is "
+            "not deliverable to this anatomy, which is why the forward arm is a SECOND "
+            "non-radiation mechanism against the same GTV rather than a larger prescription."
+        ),
+        "falsifier": (
+            "Spatial analysis of Poirier's registered CBCT volumes showing survivors CLUSTERED in "
+            "a reproducible subvolume rather than distributed across the GTV would favour the "
+            "authors' explanation over this one; so would a canine sinonasal alpha measurement "
+            "above 0.40 /Gy."
+        ),
+    }
+
+
+@dataclass(frozen=True)
+class GapRoute:
+    """One of the twelve routes the atlas reports open, analysed for THIS disease.
+
+    ``finding_kind`` is the discriminator that decides the verdict:
+    ``TARGETED_AGENT_FAILURE`` strengthens a mutation-independent closure;
+    ``EFFECTOR_REACH_FAILURE`` obstructs it; ``NO_DOCUMENTED_OBSTRUCTION`` leaves the class
+    argument standing without per-disease support either way.
+    """
+
+    disease: str
+    mech_id: str
+    axis: str
+    closing_effector: str
+    finding_kind: str
+    canine_pmid: str
+    canine_finding: str
+    verdict: str
+
+    KINDS = (
+        "TARGETED_AGENT_FAILURE",
+        "EFFECTOR_REACH_FAILURE",
+        "NO_DOCUMENTED_OBSTRUCTION",
+    )
+    VERDICTS = (
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
+        "PARTIAL_EFFECTOR_OBSTRUCTED",
+        "CLASS_ARGUMENT_ONLY",
+    )
+
+    def __post_init__(self) -> None:
+        if self.finding_kind not in self.KINDS:
+            raise ValueError(f"{self.disease}: {self.finding_kind!r} is not a finding kind")
+        if self.verdict not in self.VERDICTS:
+            raise ValueError(f"{self.disease}: {self.verdict!r} is not a verdict")
+        if self.finding_kind == "NO_DOCUMENTED_OBSTRUCTION":
+            if self.verdict != "CLASS_ARGUMENT_ONLY":
+                raise ValueError(
+                    f"{self.disease}: no per-disease finding cannot yield {self.verdict}"
+                )
+            if self.canine_pmid:
+                raise ValueError(f"{self.disease}: no-finding rows must not cite a PMID")
+        else:
+            if not self.canine_pmid:
+                raise ValueError(f"{self.disease}: a graded finding must cite canine evidence")
+            obstructed = self.finding_kind == "EFFECTOR_REACH_FAILURE"
+            if obstructed and self.verdict != "PARTIAL_EFFECTOR_OBSTRUCTED":
+                raise ValueError(
+                    f"{self.disease}: an obstructed effector cannot be reported closed"
+                )
+
+
+# The twelve routes. Each canine finding is PubMed-verified and resolves in the fixture.
+GAP_ROUTES: tuple[GapRoute, ...] = (
+    GapRoute(
+        "urothelial", "M25_no_acquired_BRAF_resistance_mutation_reported", "L4",
+        "ionising radiation / mutation-independent cytotoxic kill",
+        "TARGETED_AGENT_FAILURE", "42775191",
+        "CEP32496 and six further inhibitors were refractory against canine urothelial "
+        "carcinoma carrying BRAF V595E -- a genotype-directed arm failing against a KNOWN "
+        "driver, which is the case for preferring an effector that reads no genotype",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
+    ),
+    GapRoute(
+        "thyroid_carcinoma", "M23_no_acquired_NIS_or_TPO_loss_measured", "L4",
+        "radioiodine (I-131), whose kill is radiological rather than genotype-directed",
+        "TARGETED_AGENT_FAILURE", "25231196",
+        "no functional BRAF, RET, PIK3CA, PTEN or RAS mutation was found across 59 canine "
+        "thyroid tumours, so there is no druggable driver for a targeted arm to miss and the "
+        "mutation-independent arm is the only arm",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
+    ),
+    GapRoute(
+        "mammary", "M23_no_adjuvant_chemotherapy_benefit_established", "L2",
+        "mutation-independent cytotoxic / radiological kill",
+        "TARGETED_AGENT_FAILURE", "29566609",
+        "the canine ESR1 CpG island is INTRAGENIC, so the human endocrine-resistance methylation "
+        "mechanism does not transfer -- a transfer failure of a genotype-directed arm, not an "
+        "obstruction of a mutation-independent one",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
+    ),
+    GapRoute(
+        "nasal_carcinoma", "M22_no_driver_or_resistance_mutation_literature", "L4",
+        "ionising radiation (IMRT/IGRT)",
+        "EFFECTOR_REACH_FAILURE", "33660342",
+        "75% (12/16) of local failures after ten fractions of 4.2 Gy were IN-FIELD; the closing "
+        "effector arrives at full prescribed dose and still does not sterilise, and the "
+        "linear-quadratic model reproduces that at ordinary radiosensitivity",
+        "PARTIAL_EFFECTOR_OBSTRUCTED",
+    ),
+    GapRoute(
+        "cns_tumour", "M24_no_canine_meningioma_genomics_or_MGMT_data", "L4",
+        "systemic oncolytic virotherapy (dCelyvir / ICOCAV17)",
+        "EFFECTOR_REACH_FAILURE", "36600663",
+        "ICOCAV17 was recovered from only 3 of 9 canine high-grade glioma tissues at necropsy "
+        "while circulating in 9 of 10 dogs, and particle counts correlated with anti-CAV "
+        "antibody -- the obstruction is humoral clearance of the vector, not the blood-brain "
+        "barrier, since the vector was in the blood and not in the tumour",
+        "PARTIAL_EFFECTOR_OBSTRUCTED",
+    ),
+    GapRoute(
+        "soft_tissue_sarcoma", "M23_no_STS_driver_mutation_target", "L4",
+        "ionising radiation to the marginally excised bed",
+        "TARGETED_AGENT_FAILURE", "19429989",
+        "histologic GRADE, not genotype, predicts recurrence after marginal excision of canine "
+        "subcutaneous STS; the governing variable is local clonogen burden, which a "
+        "mutation-independent effector addresses directly",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
+    ),
+    GapRoute(
+        "hepatocellular_carcinoma", "M22_no_resistance_target_established", "L4",
+        "anatomical resection plus mutation-independent cytotoxic kill",
+        "TARGETED_AGENT_FAILURE", "30663081",
+        "outcome in 61 dogs after central-division hepatic lobectomy is governed by surgical "
+        "anatomy and division, not by a resistance genotype",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
+    ),
+    GapRoute(
+        "oral_scc", "M21_no_molecular_resistance_mechanism_established", "L4",
+        "ionising radiation / mutation-independent cytotoxic kill",
+        "NO_DOCUMENTED_OBSTRUCTION", "",
+        "no canine study was found that records either a genotype-directed failure or an "
+        "effector-reach failure for this disease, so neither per-disease support nor a "
+        "per-disease obstruction exists and only the class argument stands",
+        "CLASS_ARGUMENT_ONLY",
+    ),
+    GapRoute(
+        "multiple_myeloma", "M21_no_molecular_driver_established", "L4",
+        "ionising radiation / mutation-independent cytotoxic kill",
+        "NO_DOCUMENTED_OBSTRUCTION", "",
+        "no canine study was found recording a genotype-directed failure or an effector-reach "
+        "failure for this disease; only the class argument stands",
+        "CLASS_ARGUMENT_ONLY",
+    ),
+    GapRoute(
+        "leukemia", "M23_no_BCR_ABL_TKI_resistance_literature", "L4",
+        "mutation-independent cytotoxic kill",
+        "NO_DOCUMENTED_OBSTRUCTION", "",
+        "no canine study was found recording BCR-ABL TKI resistance or an effector-reach "
+        "failure for this disease; only the class argument stands",
+        "CLASS_ARGUMENT_ONLY",
+    ),
+    GapRoute(
+        "insulinoma", "M22_no_somatic_genetics_established", "L4",
+        "mutation-independent cytotoxic kill",
+        "NO_DOCUMENTED_OBSTRUCTION", "",
+        "no canine somatic-genetics study exists for this disease and no effector-reach failure "
+        "is recorded; only the class argument stands",
+        "CLASS_ARGUMENT_ONLY",
+    ),
+    GapRoute(
+        "insulinoma", "M21_paraneoplastic_neuropathy", "L10",
+        "immunosuppression, which reverses the deficit independently of glycaemic control",
+        "TARGETED_AGENT_FAILURE", "9265710",
+        "Van Ham 1997: recovery from non-ambulatory tetraparesis on corticosteroids DESPITE "
+        "persistent hypoglycaemia and hyperinsulinism -- the metabolic arm is the one that "
+        "fails, and the immune-directed arm is unobstructed (closed in report 303)",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
+    ),
+)
+
+
+def per_disease_verdicts() -> dict[str, object]:
+    """Group the twelve routes by verdict and show the result is NOT uniform."""
+    closed = tuple(r for r in GAP_ROUTES if r.verdict == "CLOSED_EFFECTOR_UNOBSTRUCTED")
+    partial = tuple(r for r in GAP_ROUTES if r.verdict == "PARTIAL_EFFECTOR_OBSTRUCTED")
+    class_only = tuple(r for r in GAP_ROUTES if r.verdict == "CLASS_ARGUMENT_ONLY")
+    return {
+        "n_routes": len(GAP_ROUTES),
+        "closed_effector_unobstructed": tuple((r.disease, r.mech_id) for r in closed),
+        "partial_effector_obstructed": tuple((r.disease, r.mech_id) for r in partial),
+        "class_argument_only": tuple((r.disease, r.mech_id) for r in class_only),
+        "n_closed": len(closed),
+        "n_partial": len(partial),
+        "n_class_argument_only": len(class_only),
+        "the_result_is_not_uniform": len({r.verdict for r in GAP_ROUTES}) > 1,
+    }
+
+
+def the_uniform_margin_is_not_a_per_disease_analysis() -> dict[str, object]:
+    """Why these twelve were NOT promoted by wiring the two layers together.
+
+    The wiring is one line and the headline it produces -- 467 of 467 -- would be arithmetically
+    correct against the admissibility rule. It is withheld because eleven of the twelve carry the
+    same margin, and this platform has already shipped one defect of that exact shape: report 294
+    found sixteen diseases sharing a byte-identical fifteen-mechanism scaffold, and the tell was
+    that every disease had the same count. A margin that is identical across eleven diseases is
+    the same tell at a different grain.
+    """
+    from canine_onc.escape.the_open_route_forward_closure import forward_closure_report
+
+    closures = forward_closure_report()["closures"]
+    l4 = tuple(c for c in closures if c.axis == "L4" and c.closed)
+    margins = sorted({round(c.margin_log10, 4) for c in l4})
+    v = per_disease_verdicts()
+    return {
+        "l4_closures": len(l4),
+        "distinct_l4_margins": margins,
+        "the_margin_is_uniform": len(margins) == 1,
+        "why_not_wired": (
+            f"All {len(l4)} L4 closures carry margin_log10 = {margins[0]}, one number for "
+            "eleven diseases. It is a correct CLASS argument -- a mutation-independent effector "
+            "is not defeated by a mutation it never reads -- but it is not a per-disease "
+            "analysis, and report 294 caught this platform once already on uniformity."
+        ),
+        "what_was_done_instead": (
+            "Each route was graded on whether the canine evidence for THAT disease records a "
+            "genotype-directed failure (which strengthens the closure) or a failure of the "
+            "closing effector itself (which obstructs it). The grading discriminates: "
+            f"{v['n_closed']} closed, {v['n_partial']} partial, {v['n_class_argument_only']} "
+            "standing on the class argument alone."
+        ),
+        "the_atlas_count_is_unchanged": (
+            "atlas_top_line_verdict() still reports 455 of 467 and still reports these twelve "
+            "as OPEN_UNCLOSED. Two of the twelve are genuinely obstructed, and seven of the "
+            "remaining ten rest on evidence that is about targeted agents rather than about the "
+            "closing effector, so no headline is moved by this report."
+        ),
+    }
+
+
+def gap_route_closure_report() -> dict[str, object]:
+    """Capstone: the per-disease analysis of every route the atlas reports open."""
+    return {
+        "report": "304",
+        "verdicts": per_disease_verdicts(),
+        "sinonasal_model": the_in_field_failure_is_log_kill_arithmetic(),
+        "why_the_layers_were_not_wired": the_uniform_margin_is_not_a_per_disease_analysis(),
+        "forward_looking_arms": {
+            "nasal_carcinoma": (
+                "The radiation arm delivers about 63% of the dose its own arithmetic requires and "
+                "cannot be escalated to requirement within orbital and neural tolerance. The "
+                "buildable forward arm is therefore a SECOND mutation-independent mechanism "
+                "against the same GTV -- a radiosensitiser or a hypoxia-directed agent -- not a "
+                "larger prescription."
+            ),
+            "cns_tumour": (
+                "The vector circulated in 9 of 10 dogs and reached 3 of 9 tumours, with particle "
+                "counts tracking anti-CAV antibody. The obstruction is humoral clearance, so the "
+                "buildable arm is vector shielding or serotype switching, NOT a delivery route "
+                "around the blood-brain barrier -- the vector was already in the blood."
+            ),
+        },
+        "limitations": (
+            "The sinonasal model's alpha/beta of 10 Gy, cell density of 1e9/cm3 and clonogenic "
+            "fractions are ASSUMPTIONS carried from external radiobiology, not canine "
+            "measurements; full inter-fraction repair and no repopulation are assumed, both of "
+            "which favour the protocol, so the computed shortfall is a lower bound. The "
+            "reframing of Poirier's conclusion is a competing explanation of the same data, not "
+            "a refutation, and the two are separated by spatial clustering of survivors, which "
+            "this model cannot decide. Four of the twelve routes have NO per-disease canine "
+            "evidence either way and are reported as class-argument-only rather than closed."
+        ),
+    }
