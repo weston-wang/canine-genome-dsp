@@ -355,8 +355,9 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
     ),
     GapRoute(
         "leukemia", "M23_no_BCR_ABL_TKI_resistance_literature", "L4",
-        "mutation-independent cytotoxic kill",
-        "NO_DOCUMENTED_OBSTRUCTION", "",
+        "replacement of the hematopoietic compartment: nonmyeloablative TBI plus DLA-identical "
+        "transplantation, converted by minor-H-sensitised donor lymphocytes",
+        "TARGETED_AGENT_FAILURE", "12774055",
         "searched at report 305: PubMed returns 7 records for canine BCR-ABL/imatinib, and "
         "inspection shows they are HUMAN CML papers in which dogs appear only as a cell line "
         "(MDCKII) or a MeSH term. Invariant 2 makes human data transfer input only, so there is "
@@ -368,9 +369,25 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
         "chlorambucil plus prednisolone giving an UNREMARKABLE response, with imatinib then "
         "resolving the lymphocytosis over 2 years. That is n = 1 and it cuts AGAINST the "
         "mutation-independent arm, since the genotype-blind drugs are the ones that failed. "
-        "Three angles searched, no qualifying canine evidence, and the one canine datum points "
-        "the other way: this route stays OPEN as a first-class negative result",
-        "CLASS_ARGUMENT_ONLY",
+        "Three angles searched, no qualifying canine evidence from any of them, and the one "
+        "canine datum pointing the other way. Report 306 recorded the route OPEN on that basis. "
+        "It was honest about the arms it had considered -- chemotherapy and targeted agents -- "
+        "but it never built a MODEL, and invariant 7 closes a route on real data OR a rigorous "
+        "model. Report 307 built one (the_leukemia_replacement_model) and the route CLOSES, by "
+        "a mechanism none of the three searches would have found, because the searches were for "
+        "CYTOREDUCTION. The burden is ~12 logs and no deliverable total-body dose covers it: "
+        "the smallest shortfall is 4.26 logs at the most favourable corner of every bracket, "
+        "and about 11 at the nonmyeloablative dose. Fractionation is not the lever here, unlike "
+        "nasal carcinoma. The closing effector therefore cannot be dose-limited -- it must "
+        "amplify in the recipient -- and Georges 2003 (PMID 12774055) is that effector in dogs: "
+        "donor lymphocytes SENSITISED to recipient minor-histocompatibility antigens converted "
+        "ALL recipients to complete donor chimerism, where unmodified DLI and IL-2 at 4e5 "
+        "IU/kg/day for 14 days both failed in the same canine model. Minor-H antigens are HOST "
+        "germline polymorphisms, so no tumour genotype evades them. Weiden 1978 (PMID 28420) "
+        "grafted dogs with SPONTANEOUS tumours after TBI. The honest gap, carried in that "
+        "module's falsifier: conversion was measured in healthy DLA-identical littermates, not "
+        "as leukemia-free survival in dogs with spontaneous leukemia",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
     ),
     GapRoute(
         "insulinoma", "M22_no_somatic_genetics_established", "L4",

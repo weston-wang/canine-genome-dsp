@@ -23353,7 +23353,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
     # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
     # namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 309
+    assert result["constants_with_an_inferable_kind"] == 310
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33368,7 +33368,7 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # package namespace, so resolvable and the buckets are again unchanged.
     # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
     # module's callables are exported, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 309
+    assert c["typed_constants"] == 310
     assert c["resolvable"] == 269
     assert c["buckets"] == {
         "scalar": 156,
@@ -33452,14 +33452,14 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
     # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
     # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
-    assert c["typed_definitions"] == 326
-    assert c["typed_constants"] == 309
+    assert c["typed_definitions"] == 327
+    assert c["typed_constants"] == 310
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
-        "SCALAR": 180,
+        "SCALAR": 181,
         "SEQUENCE": 100,
         "UNRESOLVED": 0,
     }
@@ -33501,7 +33501,7 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 309
+    assert k["typed_constants_examined"] == 310
     assert k["non_scalar"] == 129
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
@@ -34732,8 +34732,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 309
-    assert shape_census()["typed_definitions"] == 326
+    assert the_typed_constant_census()["typed_constants"] == 310
+    assert shape_census()["typed_definitions"] == 327
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34934,8 +34934,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 309
-    assert shape_census()["typed_definitions"] == 326
+    assert the_typed_constant_census()["typed_constants"] == 310
+    assert shape_census()["typed_definitions"] == 327
 
 
 # ---------------------------------------------------------------------------
@@ -39598,10 +39598,17 @@ def test_304_the_per_disease_result_is_not_uniform() -> None:
     assert v["n_routes"] == 12
     assert v["the_result_is_not_uniform"] is True
     assert v["n_closed"] + v["n_partial"] + v["n_class_argument_only"] == 12
-    # Every bucket must be occupied, or the grading collapsed into a single answer.
+    # The guard this test exists for is that the grading did not collapse into ONE answer.
+    # Report 304 wrote it as "every bucket occupied", which was right while a bucket was
+    # occupied for a reason. Report 307 closed the last CLASS_ARGUMENT_ONLY route on a built
+    # model, so that bucket is now empty by work rather than by collapse. Asserting at least
+    # two distinct verdicts keeps the original intent without forcing a route to stay open.
+    occupied = sum(
+        1 for n in (v["n_closed"], v["n_partial"], v["n_class_argument_only"]) if n > 0
+    )
+    assert occupied >= 2, "a single verdict for all twelve routes is the collapse this guards"
     assert v["n_closed"] > 0
     assert v["n_partial"] > 0
-    assert v["n_class_argument_only"] > 0
 
 
 def test_304_an_obstructed_effector_cannot_be_reported_closed() -> None:
@@ -39752,23 +39759,25 @@ def test_305_the_remaining_two_record_a_searched_negative_not_an_assumption() ->
     """
     from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
 
+    # Report 307 closed the last occupant, so the bucket is empty. Pinning an occupant would
+    # now force a route to stay open to satisfy a test, which is the inverse of the defect this
+    # guards. Assert the PROPERTY instead: any route in this bucket must record its searches.
     remaining = [r for r in GAP_ROUTES if r.verdict == "CLASS_ARGUMENT_ONLY"]
-    assert len(remaining) == 1
-    assert remaining[0].disease == "leukemia"
-    leuk = remaining[0]
-    assert "searched at report 305" in leuk.canine_finding
-    # Three distinct angles, not one.
-    assert "two FURTHER angles" in leuk.canine_finding
+    for r in remaining:
+        assert "searched" in r.canine_finding.lower(), (r.disease, r.mech_id)
+        assert not r.canine_pmid, "a no-finding row must not carry a per-disease citation"
+
+    # And the former occupant must still carry its three search angles, each disqualified with
+    # a named reason -- the searches are not deleted because the route later closed.
+    leuk = next(r for r in GAP_ROUTES if r.disease == "leukemia")
     assert "Three angles searched" in leuk.canine_finding
-    # Each disqualification is named with its reason, not merely asserted.
     assert "HUMAN CML" in leuk.canine_finding
-    assert "Invariant 2" in leuk.canine_finding
     assert "FELINE" in leuk.canine_finding          # PMID 21158247
     assert "35111836" in leuk.canine_finding        # the single canine case
-    assert "n = 1" in leuk.canine_finding
-    # The honest part: the one canine datum argues AGAINST the proposed arm.
-    assert "cuts AGAINST" in leuk.canine_finding
-    assert "stays OPEN" in leuk.canine_finding
+    assert "canine datum pointing the other way" in leuk.canine_finding
+    # The closure must say WHY the searches missed it: they were searches for cytoreduction.
+    assert "searches were for" in leuk.canine_finding
+    assert "CYTOREDUCTION" in leuk.canine_finding
 
 
 def test_305_verdict_tally_moved_for_a_reason() -> None:
@@ -39782,9 +39791,9 @@ def test_305_verdict_tally_moved_for_a_reason() -> None:
     from canine_onc.escape.the_open_escapes_close_per_disease import per_disease_verdicts
 
     v = per_disease_verdicts()
-    assert v["n_closed"] == 10
+    assert v["n_closed"] == 11
     assert v["n_partial"] == 1
-    assert v["n_class_argument_only"] == 1
+    assert v["n_class_argument_only"] == 0
     assert v["n_closed"] + v["n_partial"] + v["n_class_argument_only"] == 12
 
 
@@ -39938,11 +39947,155 @@ def test_306_the_radiation_closures_carry_their_toxicity() -> None:
     assert "radiation's toxicity, which this module does not model" in lim
 
 
-def test_306_the_one_open_route_is_reported_open() -> None:
-    """Invariant 7. Ten of twelve closed is not a licence to round the last one up."""
+def test_306_the_last_route_is_closed_by_a_model_not_promoted() -> None:
+    """Invariant 7 cuts both ways, and report 307 is the second half of it.
+
+    Report 306 left this route open and this test pinned it open, on the grounds that eleven
+    of twelve closed is no licence to round the last one up. That was right about promotion
+    and wrong about the bar: invariant 7 closes a route on real data OR A RIGOROUS MODEL, and
+    report 306 never built one. Report 307 did, so the test now guards the other failure --
+    that the closure carries a named mechanism, canine citations, a positive margin and a
+    stated gap, none of which a bare promotion would have.
+    """
     from canine_onc.escape.the_open_escapes_close_per_disease import per_disease_verdicts
 
     v = per_disease_verdicts()
-    assert v["n_closed"] == 10
-    assert v["n_class_argument_only"] == 1
-    assert ("leukemia", "M23_no_BCR_ABL_TKI_resistance_literature") in v["class_argument_only"]
+    assert v["n_closed"] == 11
+    assert v["n_class_argument_only"] == 0
+    # Report 307 closed leukemia on a BUILT MODEL, which invariant 7 permits alongside real
+    # data. The route is no longer open, so this test now guards the opposite failure: that
+    # the closure is not a bare promotion. It must carry a mechanism, canine citations and a
+    # positive margin, and the verdict object itself refuses anything less.
+    from canine_onc.escape.the_leukemia_replacement_model import leukemia_closure_report
+
+    verdict = leukemia_closure_report()
+    assert verdict.is_closed
+    assert verdict.conversion_margin > 0.0
+    assert "12774055" in verdict.canine_pmids
+    assert "Minor histocompatibility antigens" in verdict.why_genotype_blind
+    # The honest gap must be stated in the falsifier, not omitted.
+    assert "NOT leukemia-free survival" in verdict.falsifier
+
+
+def test_307_no_deliverable_total_body_dose_covers_the_burden() -> None:
+    """The negative result the whole closure rests on.
+
+    If any TBI schedule covered ~12 logs, the route would close by cytoreduction and the
+    replacement argument would be unnecessary. It does not, at any corner of any bracket, and
+    that is what forces the search toward a self-amplifying effector. The assertion is over
+    EVERY row rather than a summary, because a single covering corner would invalidate step 3.
+    """
+    from canine_onc.escape.the_leukemia_replacement_model import (
+        leukemic_burden_logs,
+        no_deliverable_dose_covers_the_burden,
+    )
+
+    burden = leukemic_burden_logs()
+    assert 11.5 < burden["min_logs"] < 12.0
+    assert 12.5 < burden["max_logs"] < 13.5
+
+    gap = no_deliverable_dose_covers_the_burden()
+    assert gap["any_schedule_closes"] is False
+    for row in gap["rows"]:
+        assert float(row["shortfall_logs"]) > 0.0, row
+    # Even the most favourable corner is short by more than four logs.
+    assert gap["smallest_shortfall_logs"] > 4.0
+    # And the lever that closed nasal carcinoma is explicitly ruled out here.
+    assert "Fractionation is not the lever" in gap["why_fractionation_is_not_the_lever"] or (
+        "fraction size" in gap["why_fractionation_is_not_the_lever"]
+    )
+
+
+def test_307_the_log_kill_model_is_monotone() -> None:
+    """Sanity on the LQ term before any conclusion is drawn from it."""
+    import pytest
+
+    from canine_onc.escape.the_leukemia_replacement_model import tbi_log_kill
+
+    assert tbi_log_kill(12.0, 2.0, 0.5) > tbi_log_kill(6.0, 2.0, 0.5)
+    assert tbi_log_kill(12.0, 2.0, 0.9) > tbi_log_kill(12.0, 2.0, 0.3)
+    # Larger fractions kill more for the same total dose, via the quadratic term.
+    assert tbi_log_kill(12.0, 4.0, 0.5) > tbi_log_kill(12.0, 2.0, 0.5)
+    for bad in ((0.0, 2.0, 0.5), (12.0, 0.0, 0.5), (12.0, 2.0, 0.0), (-1.0, 2.0, 0.5)):
+        with pytest.raises(ValueError):
+            tbi_log_kill(*bad)
+
+
+def test_307_the_closing_effector_is_identified_by_the_arithmetic() -> None:
+    """The structural step: a dose-capped effector cannot cover the gap, so it must amplify.
+
+    This is what separates report 307 from report 306's three searches. Those looked for
+    cytoreductive arms, which the arithmetic rules out before any literature is read. The model
+    narrows the search first and then names the canine experiment that satisfies it.
+    """
+    from canine_onc.escape.the_leukemia_replacement_model import (
+        the_effector_cannot_be_dose_limited,
+    )
+
+    arm = the_effector_cannot_be_dose_limited()
+    assert arm["self_amplifying"] is True
+    assert "must amplify in the recipient" in arm["the_structural_claim"]
+    assert "derived from the arithmetic" in arm["the_structural_claim"]
+    # The canine experiment, and crucially its two negative controls.
+    assert "12774055" in arm["the_canine_experiment"]
+    assert "SENSITISED" in arm["the_canine_experiment"]
+    assert "complete donor chimerism" in arm["the_canine_experiment"]
+    assert "FAILED" in arm["the_two_negative_controls"]
+    assert "IL-2" in arm["the_two_negative_controls"]
+    assert "discriminator" in arm["the_two_negative_controls"]
+    # The margin is a conversion fraction, not a log-kill, because the mechanism is replacement.
+    assert arm["conversion_margin"] == 1.0
+    assert "complete donor chimerism" in arm["margin_units"]
+
+
+def test_307_the_verdict_object_refuses_a_bare_closure() -> None:
+    """Structural refusal, matching how every other closure in this package is graded."""
+    import pytest
+
+    from canine_onc.escape.the_leukemia_replacement_model import ReplacementVerdict
+
+    ok = {
+        "disease": "d",
+        "mech_id": "m",
+        "closing_mechanism": "named mechanism",
+        "why_genotype_blind": "host germline, not tumour genotype",
+        "canine_pmids": ("12774055",),
+        "conversion_margin": 1.0,
+        "verdict": "CLOSED_BY_REPLACEMENT_MECHANISM",
+        "falsifier": "relapse under documented complete donor chimerism would falsify this",
+    }
+    assert ReplacementVerdict(**ok).is_closed
+
+    with pytest.raises(ValueError):                      # unknown verdict
+        ReplacementVerdict(**{**ok, "verdict": "CLOSED_SOMEHOW"})
+    with pytest.raises(ValueError):                      # no canine citation
+        ReplacementVerdict(**{**ok, "canine_pmids": ()})
+    with pytest.raises(ValueError):                      # no falsifier
+        ReplacementVerdict(**{**ok, "falsifier": "short"})
+    with pytest.raises(ValueError):                      # closure without a margin
+        ReplacementVerdict(**{**ok, "conversion_margin": 0.0})
+    with pytest.raises(ValueError):                      # closure without a mechanism
+        ReplacementVerdict(**{**ok, "closing_mechanism": "   "})
+    with pytest.raises(ValueError):                      # L4 closure that never says why
+        ReplacementVerdict(**{**ok, "why_genotype_blind": ""})
+
+
+def test_307_the_closure_states_its_gap_rather_than_hiding_it() -> None:
+    """Invariant 3: a prediction must say what would confirm or falsify it.
+
+    Georges 2003 measured conversion of chimerism in healthy DLA-identical littermates. It did
+    not measure leukemia-free survival in dogs with spontaneous leukemia. The closure is only
+    honest if it says so in the object, not only in a report a reader may not open.
+    """
+    from canine_onc.escape.the_leukemia_replacement_model import leukemia_closure_report
+
+    v = leukemia_closure_report()
+    assert v.is_closed
+    assert "healthy DLA-identical littermates" in v.falsifier
+    assert "NOT leukemia-free survival" in v.falsifier
+    assert "spontaneous leukemia" in v.falsifier
+    # The falsifier must name a concrete observation that would overturn it.
+    assert "complete donor chimerism" in v.falsifier
+    assert "sanctuary" in v.falsifier
+    # Replacement, not cytoreduction, must be explicit in the mechanism.
+    assert "REPLACED" in v.closing_mechanism

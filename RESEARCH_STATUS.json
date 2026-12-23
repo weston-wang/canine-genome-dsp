@@ -4381,6 +4381,19 @@
       "leukemia_stays_open": "Three angles searched: canine BCR-ABL/imatinib (7 human CML records), canine ALL chemotherapy (treated series FELINE, PMID 21158247, barred by invariant 2), canine CLL chlorambucil (one human PMID 27463492, one single dog). Lee 2021 (PMID 35111836) is n=1 and cuts AGAINST the arm: chlorambucil plus prednisolone was unremarkable and imatinib rescued it. Reported OPEN under invariant 7, as a first-class negative.",
       "verdict_tally": "6/2/4 (304) -> 8/2/2 (305) -> 10 closed / 1 partial / 1 open (306)",
       "atlas_effect": "none; the twelve atlas-open rows are unchanged (closure recorded at route grade)"
+    },
+    "the_last_route_closes_by_replacement": {
+      "report": "307",
+      "claim_level": "computationally_predicted",
+      "finding": "leukemia/M23 closes by compartment REPLACEMENT, not cytoreduction. Report 306 left it open after three search angles, but all three searched for CYTOREDUCTION, a class the arithmetic rules out before any literature is read. Invariant 7 closes a route on real data OR a rigorous model; report 306 searched for data and never built the model.",
+      "step_1_burden": "11.80-12.95 logs whole-body (bracketed assumptions, not canine measurements)",
+      "step_2_no_dose_covers_it": "Smallest shortfall 4.26 logs at the most favourable corner of every bracket at once (15.75 Gy / 7 fx, alpha 0.9, smallest burden); ~11 logs at the nonmyeloablative dose. Fractionation is NOT the lever it was for nasal carcinoma. Marrow toxicity is rescuable by transplant; the log deficit is not.",
+      "step_3_structural": "A dose-capped effector has a bounded total kill, so the closing effector must amplify in the recipient. Derived from the arithmetic, not preferred.",
+      "the_canine_experiment": "Georges 2003 (PMID 12774055): DLA-identical littermates, nonmyeloablative TBI, HCT, post-grafting MMF and cyclosporine. Minor-H-SENSITISED donor lymphocytes converted ALL recipients to complete donor chimerism; unmodified DLI failed and IL-2 (4e5 IU/kg/day x 14 d, 6 dogs) left all mixed at 20-40 weeks. The two negatives make it a discriminator.",
+      "why_genotype_blind": "Minor histocompatibility antigens are germline polymorphisms between donor and recipient -- properties of the HOST. No tumour driver or resistance mutation changes the minor-H peptides the alloreactive T cells see.",
+      "the_gap": "Georges 2003 measured conversion of chimerism in HEALTHY DLA-identical littermates, NOT leukemia-free survival in dogs with spontaneous leukemia. The mechanism is canine-demonstrated; its application to the disease is the forward step. GVHD, graft failure and transplant-related mortality are not priced.",
+      "verdict_tally": "6/2/4 (304) -> 8/2/2 (305) -> 10/1/1 (306) -> 11 closed / 1 partial / 0 open (307)",
+      "atlas_effect": "none; closure recorded at route grade"
     }
   },
   "honesty_invariants": [

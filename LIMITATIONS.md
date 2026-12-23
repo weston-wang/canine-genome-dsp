@@ -8151,3 +8151,25 @@ cannot gate a closure by surgery or radiation.
 Closing an L4 route by a genotype-blind arm shows its premise does not bite. It does NOT show
 that no resistance genotype exists. Griffin's series was of *presumed* (imaging-diagnosed)
 meningiomas and Cleland's is retrospective across two institutions.
+
+## Report 307 — the last route closes by replacement
+
+`leukemia / M23` closes on a BUILT MODEL rather than on a canine leukemia trial, which
+invariant 7 permits (real data OR a rigorous model) and which report 306 overlooked: all three
+of its search angles were searches for CYTOREDUCTION, a class the arithmetic rules out before
+any literature is read.
+
+- The whole-body burden brackets at 11.80-12.95 logs. These are ASSUMPTIONS (circulating count
+  5e4-2e5/uL, marrow multiple 5-20x), not canine measurements.
+- No TBI schedule covers it: the best corner of every bracket at once (15.75 Gy in 7 fractions,
+  alpha 0.9, smallest burden) is still 4.26 logs short. Full repair and no repopulation are
+  assumed, so the kills are upper bounds and the shortfall a lower bound.
+- Canine lymphoid alpha is unmeasured, exactly as canine sinonasal alpha is.
+- The closing effector is minor-H-sensitised donor lymphocytes after nonmyeloablative TBI and
+  DLA-identical transplantation (Georges 2003, PMID 12774055), which converted ALL recipients to
+  complete donor chimerism where unmodified DLI and IL-2 both failed.
+- **The gap:** Georges 2003 measured conversion of chimerism in HEALTHY DLA-identical
+  littermates, NOT leukemia-free survival in dogs with spontaneous leukemia. The mechanism is
+  canine-demonstrated; its application to the disease is the forward step.
+- GVHD, graft failure and transplant-related mortality are real costs this model does not
+  price, and DLA-identical littermate donors constrain who could receive it.

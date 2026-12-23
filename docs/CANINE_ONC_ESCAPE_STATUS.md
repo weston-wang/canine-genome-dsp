@@ -10528,3 +10528,32 @@ Inventory note: Griffin 2016 (25524449), Lee 2021 (35111836), Williams 2010 (211
 Cheson 1991 (27463492) were added to `data/pubmed_record_fixture.json` at report 306; the
 census balances at 540 records / 540 cited / 0 defects. Cleland 2021 (32558184) was already
 present and already cited in `the_rigorous_mechanism_atlas`.
+
+## Report 307 — the twelve are resolved
+
+**11 CLOSED, 1 PARTIAL (nasal, relaxed bar only), 0 OPEN.** Tally across the arc: 6/2/4 (304) ->
+8/2/2 (305) -> 10/1/1 (306) -> **11/1/0** (307).
+
+`leukemia / M23` closes by compartment REPLACEMENT rather than cytoreduction, in
+`the_leukemia_replacement_model`:
+
+1. burden ~12 logs (11.80-12.95, bracketed assumptions);
+2. no deliverable TBI dose covers it -- smallest shortfall 4.26 logs at the most favourable
+   corner of every bracket, ~11 logs at the nonmyeloablative dose, and fractionation is NOT the
+   lever that it was for nasal carcinoma;
+3. therefore the closing effector cannot be dose-limited and must amplify in the recipient.
+
+That constraint, derived before any literature was read, names the canine experiment: Georges
+2003 (PMID 12774055) -- minor-H-sensitised donor lymphocytes converted ALL recipients to
+complete donor chimerism, where unmodified DLI and IL-2 (4e5 IU/kg/day x 14 d, six dogs,
+20-40 weeks) both failed in the same model. Minor histocompatibility antigens are HOST germline
+polymorphisms, so no tumour genotype evades them. Weiden 1978 (PMID 28420) grafted dogs with
+SPONTANEOUS tumours after TBI; Maris 2001 (PMID 11499966) is the canine nonmyeloablative basis
+of reduced-intensity human transplantation.
+
+Why report 306 missed it: all three of its search angles were searches for cytoreduction.
+
+Inventory note: 12774055, 28420 and 11499966 were added to `data/pubmed_record_fixture.json` at
+report 307; the census balances at 543 records / 543 cited / 0 defects. `duplicate_ownership()`
+stays at 15 -- the early-responding alpha/beta is imported from its single owner rather than
+restated, after report 306's duplicate-constant defect.
