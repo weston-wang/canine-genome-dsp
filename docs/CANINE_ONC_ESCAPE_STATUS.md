@@ -10263,3 +10263,52 @@ candidate. The reservoir question reduces to: *does a targeted radioligand achie
 Three reports have attacked these eleven and **the count has not moved**. What moved is the
 reason: a framing argument → two prospective canine failures → a named physical threshold with
 a named measurement.
+
+## Report 300 — real canine data for the last eleven routes
+
+Reports 297, 298 and 299 each gave a better reason than the last and the count never moved. All
+three **reasoned about the routes instead of searching for canine measurements bearing on
+them**; report 299 invented the uptake bracket that decided its own verdict. One search changed
+two things.
+
+### The insulinoma L10 route closes — `CLOSED_BY_REAL_DATA`
+
+The standing claim, "no canine data separates metabolic from immune-mediated injury," **was
+wrong**. Four canine reports discriminate, all one way:
+
+| study | n | why it discriminates |
+|---|---|---|
+| Van Ham 1997 (PMID 9265710) | 1 | **direct dissociation** — recovery on corticosteroids *despite persistent hypoglycaemia and hyperinsulinism*; a hypoglycaemic deficit cannot resolve while hypoglycaemia continues |
+| Braund 1987 (PMID 3029937) | 21 | **excludes hypoglycaemia as necessary** — the identical lesion in 16/21 (76%) dogs with euglycaemic tumour types (mammary adenocarcinoma 59%, melanoma 48%) |
+| Braund 1987 (PMID 2851653) | 2 | demyelination predominates (18–47% vs 0–11% controls) — not a pure energy-failure axonopathy |
+| Moore 2002 (PMID 12322919) | 17 | 2 dogs with **rapid** resolution; axonal regrowth at ~1 mm/day cannot explain it |
+
+**Mechanism:** immune-mediated paraneoplastic demyelinating polyneuropathy.
+**Defeater:** immunosuppression, effective independently of glycaemic control.
+**Evidence strength:** mechanism on 21 dogs; defeater on n = 1 plus 2/17. Low-n, stated as such,
+with the n values pinned by a test.
+
+### Thyroid L6 meets report 298's criterion and stays PARTIAL
+
+Report 298 found **0 of 6** arms met its coverage criterion. Thyroid's meets **both halves** and
+is in routine canine use: beta emission needs no host effector cell, and TSGR is a measured
+readout predicting survival (32 dogs, p = 0.02, OR = 1.57; Chamseddine 2025). Specific
+administered activity predicted response (p = 0.02, OR = 10.28) — **the measured canine
+dose-response report 299 said did not exist.**
+
+It still does not close. Metastasis stage remained a strong negative survival predictor
+(p < 0.01, OR = 0.35), and I-131's absorbed fraction is **0.067 at 200 µm vs 1.0 at 2 cm**. The
+canine data **confirms report 299's geometry and leaves the route open.** The obstacle is
+**emitter range** — not delivery, coverage or measurability. Per invariant 2 this does not
+transfer to the other nine diseases, which lack a sodium-iodide symporter equivalent.
+
+### Count
+
+| | |
+|---|---|
+| unclosed at report 299 | 11 |
+| **newly closed on real canine data** | **1** |
+| **remaining (all `L6`)** | **10** |
+
+Report 298's finding stands unchanged: `CLOSED_BY_REAL_DATA` = 0 across all 467 **atlas** rows.
+Report 300's closure is route-level and outside the atlas. The counts are kept separate.

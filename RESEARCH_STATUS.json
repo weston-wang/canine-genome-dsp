@@ -4268,11 +4268,43 @@
       "tests": "tests/test_onc_escape.py -k 299 (7 tests)"
     },
     "the_eleven_unclosed_routes": {
-      "status": "completed",
-      "count": 11,
+      "status": "superseded by report 300",
+      "count": 10,
       "composition": "10 L6 distant-reservoir routes PARTIAL; 1 insulinoma L10 paraneoplastic neuropathy OPEN.",
       "what_would_settle_them": "L6: cumulated activity concentration achieved by a targeted radioligand in a canine micrometastatic deposit, against the 2.21 MBq*h/g threshold report 299 derives. Insulinoma L10: a measurement discriminating metabolic from immune-mediated nerve injury, since the two imply opposite interventions and no canine data separates them.",
-      "honest_note": "Three reports (297, 298, 299) have attacked these eleven routes and the COUNT HAS NOT MOVED. What moved is the quality of the reason: from a framing argument, to two prospective canine failures, to a named physical threshold with a named measurement. They are reported OPEN/PARTIAL faithfully per invariant 7 rather than promoted."
+      "honest_note": "Three reports (297, 298, 299) have attacked these eleven routes and the COUNT HAS NOT MOVED. What moved is the quality of the reason: from a framing argument, to two prospective canine failures, to a named physical threshold with a named measurement. They are reported OPEN/PARTIAL faithfully per invariant 7 rather than promoted.",
+      "update": "Report 300 closed the insulinoma L10 paraneoplastic neuropathy route on real canine data. Ten L6 distant-reservoir routes remain PARTIAL."
+    },
+    "real_canine_data_for_the_last_eleven": {
+      "status": "completed",
+      "report": "reports/300_real_canine_data_for_the_last_eleven_routes.md",
+      "module": "src/canine_onc/escape/the_last_eleven_routes.py",
+      "the_defect_in_297_298_299": "Three reports attacked these eleven routes with progressively better arguments and the count never moved. All three reasoned about the routes instead of SEARCHING for canine measurements bearing on them. Report 299 went furthest and invented the uptake bracket that then decided its own verdict.",
+      "insulinoma_l10_closes": {
+        "previous_claim": "'the two mechanisms imply opposite interventions and no canine data separates them' -- this was WRONG, and wrong because nobody searched",
+        "evidence": "Four canine reports discriminate and all four favour immune-mediated injury. Van Ham 1997 (PMID 9265710, n=1) is a DIRECT DISSOCIATION: recovery from non-ambulatory tetraparesis to an almost normal state on corticosteroids DESPITE persistence of hypoglycaemia and hyperinsulinism -- a deficit caused by hypoglycaemia cannot resolve while the hypoglycaemia continues. Braund 1987 (PMID 3029937, n=21) EXCLUDES hypoglycaemia as the necessary cause: the identical lesion appears in 16/21 (76%) dogs with tumours that do not cause hypoglycaemia (bronchogenic carcinoma 59%, mammary adenocarcinoma 59%, melanoma 48%). Braund 1987 (PMID 2851653, n=2) found demyelination/remyelination at 18-47% of fibres vs 0-11% in controls, pointing away from a pure energy-failure axonopathy. Moore 2002 (PMID 12322919, n=17) found 2 dogs with RAPID resolution on streptozocin, which axonal regeneration at ~1 mm/day cannot explain.",
+        "named_mechanism": "immune-mediated paraneoplastic demyelinating polyneuropathy",
+        "named_defeater": "immunosuppression, which reverses the deficit independently of glycaemic control, plus tumour-directed therapy",
+        "status": "CLOSED_BY_REAL_DATA",
+        "evidence_strength_stated_honestly": "The MECHANISM rests on the 21-dog series. The DEFEATER's efficacy rests on one case report plus 2 of 17 dogs. That is real canine data and it is low-n. The closure is reported at that strength; a test pins the n values so a future edit cannot quietly promote it. Corticosteroids were never compared against maintained euglycaemia in a controlled series and no canine study measures an anti-neural antibody."
+      },
+      "thyroid_l6_assessed": {
+        "report_298_criterion_is_MET": "Report 298 found 0 of 6 compartment arms met its coverage criterion. For thyroid carcinoma an arm meets BOTH halves and is in routine canine clinical use: beta emission needs no host effector cell, and the tumour-to-salivary-gland dose uptake ratio is a measured coverage readout that predicted survival in 32 dogs (p=0.02, OR=1.57; Chamseddine 2025, PMID 40467525). Specific administered activity predicted response (p=0.02, OR=10.28) -- a measured CANINE dose-response, which report 299 said did not exist.",
+        "supporting": "Jegatheeson 2022 (PMID 34476889, 66 dogs): 35.3% response, PFI 301 d, OST 564 d. Broome 2014 (PMID 25056508, 544 dogs): radioiodine recommended for multifocal disease or metastasis. Jankovic 2024 (PMID 38098215, 33 tumours): NIS, pendrin, TPO and TSHR expressed in canine follicular AND medullary thyroid carcinomas.",
+        "status": "PARTIAL -- not promoted",
+        "why": "In the same 32-dog study metastasis stage remained a strong negative predictor of survival (p<0.01, OR=0.35). I-131's beta range is of order millimetres, so its absorbed fraction is 0.067 against a 200 um deposit and 1.0 against a 2 cm mass. The canine data CONFIRMS report 299's geometric model and leaves the route open. The obstacle is now precisely identified and it is not delivery, coverage or measurability -- it is EMITTER RANGE.",
+        "does_not_transfer": "Per invariant 2, the other nine L6 diseases have no sodium-iodide symporter equivalent and do not inherit even this.",
+        "limitation": "TSGR is a RELATIVE uptake ratio, not an absorbed dose in MBq*h/g. It satisfies report 298's criterion but does NOT directly test report 299's 2.21 MBq*h/g threshold, which remains unmeasured in dogs. Chamseddine 2025 is a 32-dog retrospective with radiomic feature selection and real overfitting risk."
+      },
+      "route_count": {
+        "at_report_299": 11,
+        "newly_closed": 1,
+        "remaining": 10,
+        "all_remaining_are": "L6 distant-reservoir routes"
+      },
+      "relation_to_report_298s_structural_finding": "Report 298 established CLOSED_BY_REAL_DATA = 0 across all 467 ATLAS rows and that remains true: this closure sits in the_last_eleven_routes, not in the mechanism atlas, and test_298_no_mechanism_is_closed_by_real_canine_data passes unchanged. Report 300 adds the platform's FIRST ROUTE-LEVEL closure resting on canine measurement rather than a forward model. The distinction is kept explicit rather than merged.",
+      "methodological_lesson": "Three reports reasoned; none searched. One search closed a route all three had called unresolvable and supplied the measured canine dose-response report 299 asserted did not exist. Reasoning is not a substitute for looking, and inventing a parameter bracket then treating the verdict it produces as a finding is the failure mode to avoid.",
+      "tests": "tests/test_onc_escape.py -k 300 (6 tests)"
     }
   },
   "honesty_invariants": [

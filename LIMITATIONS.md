@@ -8002,3 +8002,26 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
 - The model says **nothing about whether a ligand exists** for any of these ten diseases. It
   says that *if* a deposit is targeted, a range-matched emitter sterilises it. The ligand
   requirement is the main practical obstacle to building the arm.
+
+## Report 300 — the one closure that rests on canine measurement
+
+- The insulinoma `L10` neuropathy closure's **defeater rests on n = 1 plus 2 of 17 dogs**.
+  Corticosteroids were never compared against maintained euglycaemia in a controlled canine
+  series, and no canine study measures an anti-neural antibody. The *mechanism* assignment is
+  stronger — a 21-dog series in which the identical lesion appears in euglycaemic tumour types,
+  which excludes hypoglycaemia as the necessary cause.
+- Braund 1987's 21 dogs had **subclinical** neuropathy on teased-fibre studies. The inference
+  from subclinical lesion to clinical syndrome is an assumption.
+- Report 298's structural finding **still stands**: `CLOSED_BY_REAL_DATA` = 0 across all 467
+  *atlas* rows. Report 300's closure is route-level and lives outside the atlas. Do not merge
+  the two counts.
+- **Thyroid `L6` is not promoted.** An arm meets both halves of report 298's coverage criterion
+  and is in routine canine use, yet metastasis stage remained a strong negative survival
+  predictor (OR = 0.35) — consistent with I-131's absorbed fraction of 0.067 against a 200 µm
+  deposit. The obstacle is emitter range, not delivery.
+- **TSGR is a relative uptake ratio, not an absorbed dose.** It does *not* test report 299's
+  2.21 MBq·h/g threshold, which remains unmeasured in dogs.
+- Chamseddine 2025 is a 32-dog retrospective using radiomic feature selection, with real
+  overfitting risk; Broome 2014 and Jegatheeson 2022 are retrospective.
+- Per invariant 2, the thyroid radioiodine result is **not generalised** to the other nine `L6`
+  diseases, which have no sodium-iodide symporter equivalent.

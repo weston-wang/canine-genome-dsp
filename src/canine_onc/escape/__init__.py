@@ -4560,6 +4560,12 @@ from canine_onc.escape.the_insulinoma_open_routes_have_aggressive_closure_paths 
     the_insulinoma_paths_claim,
     what_the_insulinoma_map_does_not_establish,
 )
+from canine_onc.escape.the_last_eleven_routes import (
+    DiscriminatingStudy,
+    insulinoma_neuropathy_closure,
+    the_last_eleven_report,
+    thyroid_reservoir_assessment,
+)
 from canine_onc.escape.the_leukemia_open_routes_have_aggressive_closure_paths import (
     build_leukemia_translational_ledger,
     leukemia_forward_paths,
@@ -6324,6 +6330,7 @@ __all__ = [
     "DerivationResult",
     "DerivedKill",
     "DerivedParameter",
+    "DiscriminatingStudy",
     "DoseRequirement",
     "DriverAddiction",
     "DrugClassFamily",
@@ -7266,6 +7273,7 @@ __all__ = [
     "induction_tolerance_table",
     "inhibitory_complexes",
     "insulinoma_forward_paths",
+    "insulinoma_neuropathy_closure",
     "interface_conservation",
     "interface_resolution_claim",
     "interface_resolution_monte_carlo",
@@ -8447,6 +8455,7 @@ __all__ = [
     "the_label_ambiguity_this_report_declines_to_resolve",
     "the_largest_intracranial_pattern_is_not_a_permeability_problem",
     "the_largest_object_that_transits_at_the_crossover",
+    "the_last_eleven_report",
     "the_latent_bisection_endpoint_risk",
     "the_leukemia_paths_claim",
     "the_linear_model_verdict_at_the_nerve",
@@ -8725,6 +8734,7 @@ __all__ = [
     "threshold_systemic_rate",
     "throughput_floor_from_the_in_vivo_rate",
     "thyroid_carcinoma_forward_paths",
+    "thyroid_reservoir_assessment",
     "thyroid_sanctuary_claim",
     "thyroid_sanctuary_route",
     "tie_fold",

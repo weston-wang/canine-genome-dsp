@@ -39214,3 +39214,100 @@ def test_299_assumptions_are_labelled_and_conservative() -> None:
     src = inspect.getsource(m)
     assert src.count("ASSUMPTION") >= 4, "each free parameter must be labelled"
     assert "not a demonstrated canine result" in src.lower()
+
+
+# ---------------------------------------------------------------------------
+# Report 300: real canine data for the last eleven routes.
+# ---------------------------------------------------------------------------
+
+
+def test_300_the_insulinoma_discriminator_exists_and_is_unanimous() -> None:
+    """Three reports called this unresolvable. Four canine reports resolve it, all one way.
+
+    The claim was never that no data separates the mechanisms -- it was that nobody searched.
+    """
+    from canine_onc.escape.the_last_eleven_routes import (
+        DISCRIMINATING_EVIDENCE,
+        insulinoma_neuropathy_closure,
+    )
+
+    assert len(DISCRIMINATING_EVIDENCE) == 4
+    c = insulinoma_neuropathy_closure()
+    assert c["studies_favouring_immune"] == 4
+    assert c["studies_favouring_metabolic"] == 0
+    # Van Ham 1997 is the direct dissociation: recovery despite persistent hypoglycaemia.
+    assert c["direct_dissociations"] == ("9265710",)
+    # The mechanism rests on the 21-dog series, not on the single case report.
+    assert c["largest_series_pmid"] == "3029937"
+    assert c["largest_series_n"] == 21
+
+
+def test_300_the_insulinoma_route_closes_on_real_canine_data() -> None:
+    """The platform's first real-data closure: named mechanism, named defeater, canine PMIDs."""
+    from canine_onc.escape.the_last_eleven_routes import insulinoma_neuropathy_closure
+
+    c = insulinoma_neuropathy_closure()
+    assert c["status"] == "CLOSED_BY_REAL_DATA"
+    assert "immune-mediated" in c["named_mechanism"]
+    assert "immunosuppression" in c["named_defeater"]
+    assert "independently of glycaemic control" in c["named_defeater"]
+    assert c["falsifier"]
+    # The evidence strength must be stated, not glossed.
+    assert "low-n" in c["evidence_strength_stated_honestly"]
+
+
+def test_300_the_thyroid_arm_meets_report_298s_criterion_and_still_fails() -> None:
+    """Report 298 found 0 of 6 arms met its criterion. Thyroid's does, and the route stays open.
+
+    This is the strongest possible shape for an open route: the obstacle is identified, is not
+    delivery or measurability, and is exactly what the geometry predicted.
+    """
+    from canine_onc.escape.the_last_eleven_routes import thyroid_reservoir_assessment
+
+    t = thyroid_reservoir_assessment()
+    assert t["coverage_criterion_met"] is True
+    assert t["criterion_i_host_effector_independent"] is True
+    assert t["criterion_ii_measured_coverage_readout"] == ("40467525",)
+    assert t["status"] == "PARTIAL"
+    # I-131's beta range still loses an order of magnitude on a micrometastasis.
+    assert t["i131_absorbed_fraction_in_micrometastasis"] < 0.10
+    assert t["i131_absorbed_fraction_in_macroscopic_tumour"] == 1.0
+    # Per invariant 2, the thyroid result must not be generalised to the other nine.
+    assert "not generalised" in t["does_not_transfer"]
+
+
+def test_300_the_count_moves_by_exactly_one() -> None:
+    """Eleven routes become ten. No route is promoted beyond what the evidence supports."""
+    from canine_onc.escape.the_last_eleven_routes import the_last_eleven_report
+
+    r = the_last_eleven_report()
+    assert r["routes_at_report_299"] == 11
+    assert r["newly_closed"] == 1
+    assert r["routes_remaining"] == 10
+    assert r["l6_routes_still_partial"] == 10
+    assert r["thyroid_l6"] == "PARTIAL"
+
+
+def test_300_every_cited_pmid_is_in_the_fixture() -> None:
+    """No citation may be asserted without a resolvable record (invariant 1)."""
+    from canine_onc.escape.citation_fidelity_audit import load_pubmed_record_fixture
+    from canine_onc.escape.the_last_eleven_routes import (
+        DISCRIMINATING_EVIDENCE,
+        THYROID_UPTAKE_EVIDENCE,
+    )
+
+    fixture = load_pubmed_record_fixture()
+    for study in DISCRIMINATING_EVIDENCE:
+        assert study.pmid in fixture, f"{study.pmid} missing from the fixture"
+    for ev in THYROID_UPTAKE_EVIDENCE:
+        assert ev.pmid in fixture, f"{ev.pmid} missing from the fixture"
+
+
+def test_300_mechanism_labels_are_validated() -> None:
+    """A typo in a mechanism label must fail loudly rather than silently skew the tally."""
+    from canine_onc.escape.the_last_eleven_routes import DiscriminatingStudy
+
+    with pytest.raises(ValueError):
+        DiscriminatingStudy("1", "X 2000", 1, "f", "imune", False)
+    with pytest.raises(ValueError):
+        DiscriminatingStudy("1", "X 2000", 0, "f", "immune", False)
