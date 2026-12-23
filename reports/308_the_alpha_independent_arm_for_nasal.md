@@ -51,3 +51,48 @@ Final tally for the twelve routes report 296 opened: **11 closed · 1 partial ·
 A canine series in which surgery, or any other α-independent arm, added survival over
 definitive radiation alone in sinonasal carcinoma would close this route on the strict bar.
 A direct measurement of canine sinonasal α would settle it either way without a new arm.
+
+## Addendum — two further α-independent angles, and one that works in dogs
+
+Stopping at surgery would have been stopping at the first arm again. Two more were searched.
+
+**Chemo-radiosensitisation does not demonstrate benefit.** According to PubMed, Lana 2004,
+*Vet Radiol Ultrasound*, PMID 15605853: 51 dogs with nasal tumours given radiation plus a
+slow-release cisplatin formulation, median survival 474 days, mean 570, well tolerated. But it
+is retrospective with no control arm, and the result sits inside the range already reported for
+radiation alone. No added benefit is shown.
+
+That paper also reports that tumour type, stage and cribriform plate invasion had **no
+significant impact on survival**. It would be convenient to close the route on that — an L4
+route dies if genotype does not govern outcome. In 51 dogs that is an **underpowered null**, and
+using it would be reading absence of evidence as evidence of absence: the exact defect reports
+303–306 were written to remove. It is recorded and deliberately not used.
+
+**Local hyperthermia does work in dogs, and it does not depend on α.** Hyperthermia kills by
+protein denaturation and by inhibiting sublethal damage repair, so its contribution is not a
+function of the unmeasured radiosensitivity. According to PubMed, Gillette 1992,
+*Int J Hyperthermia*, PMID 1607736: **64 dogs with spontaneous soft tissue sarcomas, randomised**
+to radiation or radiation plus local hyperthermia, stratified by tumour volume. **Duration of
+local control improved** (Wilcoxon P = 0.040; log rank P = 0.064), with late complications not
+different across equivalent radiation dose groups, and the authors conclude a therapeutic gain
+was achieved.
+
+Its matching negative control is the same 64-dog randomised programme asking whether more heat
+is better. According to PubMed, Thrall 1996, *Int J Radiat Oncol Biol Phys*, PMID 8600092: adding
+**whole-body** to local hyperthermia produced no local-control gain (P = 0.59), a **shorter time
+to metastasis** (hazard ratio 2.4, 95% CI 1.2–5.4) and more complications, and the authors
+identified no rationale for further study.
+
+So the α-independent adjunct that works is **local** hyperthermia and the one that does not is
+whole-body — the same discriminator structure that made report 307's closure rigorous rather
+than hopeful.
+
+**Why this still does not close the strict bar.** Gillette 1992 is in **soft tissue sarcoma, not
+sinonasal carcinoma**. Reading a randomised canine local-control benefit across anatomical sites
+is exactly the silent step this programme refuses; it is the same move as substituting human
+data for canine, one species in. The transfer is stated, not taken.
+
+**Nasal's forward path is therefore named, buildable and randomised — in the wrong tumour.** The
+experiment that would close it on the strict bar is a canine trial of definitive radiation ±
+local hyperthermia in sinonasal carcinoma, which needs no new technology and no measurement of
+canine sinonasal α.

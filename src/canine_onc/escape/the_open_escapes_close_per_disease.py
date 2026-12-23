@@ -305,7 +305,31 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
         "difference from the other eleven: nasal carcinoma's limit is normal-tissue tolerance "
         "in a cavity bounded by brain, eyes and palate -- Gualtieri 2024 (PMID 39478420) found "
         "osteoradionecrosis or oronasal fistula in 23/81 (28.4%), significantly associated with "
-        "SCC (P = 0.006) -- not a choice of effector",
+        "SCC (P = 0.006) -- not a choice of effector. Report 308 then searched two further "
+        "alpha-independent angles rather than stopping at surgery. Chemo-radiosensitisation: "
+        "Lana 2004 (PMID 15605853), 51 dogs with nasal tumours given radiation plus "
+        "slow-release cisplatin, median survival 474 days and mean 570, well tolerated -- but "
+        "retrospective, with no control arm, and in the range already reported for radiation "
+        "alone, so no added benefit is demonstrated. That paper also reports that tumour type, "
+        "stage and cribriform plate invasion had no significant impact on survival; in 51 dogs "
+        "that is an UNDERPOWERED NULL and is deliberately NOT used to close this route, because "
+        "reading absence of evidence as evidence of absence is the exact defect reports 303-306 "
+        "removed. Hyperthermia, which kills by protein denaturation and inhibition of sublethal "
+        "damage repair and so does not depend on alpha at all: Gillette 1992 (PMID 1607736) "
+        "RANDOMISED 64 dogs with spontaneous soft tissue sarcomas to radiation or radiation plus "
+        "local hyperthermia and found an improvement in DURATION OF LOCAL CONTROL (Wilcoxon P = "
+        "0.040, log rank P = 0.064) with late complications not different across equivalent dose "
+        "groups, concluding a therapeutic gain was achieved. Its matching negative control is "
+        "Thrall 1996 (PMID 8600092), the same 64-dog randomised design testing WHOLE-BODY added "
+        "to local hyperthermia: no local-control gain (P = 0.59), time to metastasis SHORTER "
+        "(hazard ratio 2.4, 95% CI 1.2-5.4) and more complications, with the authors finding no "
+        "rationale for further study. So the alpha-independent adjunct that works is LOCAL "
+        "hyperthermia and the one that does not is whole-body, which is the same discriminator "
+        "structure report 307 used. This is the forward path for nasal, and it is named, "
+        "buildable and randomised -- but the trial is in SOFT TISSUE SARCOMA, not sinonasal "
+        "carcinoma. Reading a canine randomised local-control benefit across anatomical sites is "
+        "precisely the silent step this programme refuses, so the route stays PARTIAL on the "
+        "strict bar and the cross-site transfer is stated rather than taken",
         "PARTIAL_EFFECTOR_OBSTRUCTED",
     ),
     GapRoute(

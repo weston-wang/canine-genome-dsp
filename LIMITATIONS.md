@@ -8173,3 +8173,24 @@ any literature is read.
   canine-demonstrated; its application to the disease is the forward step.
 - GVHD, graft failure and transplant-related mortality are real costs this model does not
   price, and DLA-identical littermate donors constrain who could receive it.
+
+## Report 308 — nasal stays partial, with the transfer refused
+
+Three alpha-independent arms were searched for sinonasal carcinoma. Surgery adds no survival in
+either order (Bowles 2016, PMID 25178539). Cisplatin radiosensitisation shows no demonstrated
+benefit (Lana 2004, PMID 15605853; retrospective, no control arm). LOCAL hyperthermia does
+improve duration of local control in a RANDOMISED 64-dog trial (Gillette 1992, PMID 1607736),
+with whole-body hyperthermia as the matching negative (Thrall 1996, PMID 8600092: no gain,
+shorter time to metastasis, HR 2.4).
+
+Two things this does NOT license:
+
+- Lana 2004 reports no significant impact of tumour type, stage or cribriform invasion on
+  survival. In 51 dogs that is an UNDERPOWERED NULL. It is not used to close the L4 route,
+  because absence of evidence is not evidence of absence.
+- Gillette 1992 is in soft tissue sarcoma. Its local-control benefit is NOT read across to
+  sinonasal carcinoma; cross-site transfer within the species is the same shape of silent
+  substitution invariant 2 forbids across species.
+
+Nasal remains PARTIAL on the strict bar. Its forward path is named, buildable and randomised --
+in the wrong tumour.

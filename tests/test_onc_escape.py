@@ -40131,3 +40131,41 @@ def test_308_the_alpha_independent_arm_for_nasal_was_tested_and_failed() -> None
     assert "not a choice of effector" in nasal.canine_finding
     # And it is still not promoted.
     assert per_disease_verdicts()["n_partial"] == 1
+
+
+def test_308_the_hyperthermia_forward_path_is_named_and_the_transfer_refused() -> None:
+    """Three alpha-independent angles searched; one works in dogs, and it is cross-site.
+
+    Local hyperthermia does not depend on alpha -- it kills by protein denaturation and by
+    inhibiting sublethal damage repair -- and Gillette 1992 RANDOMISED 64 dogs and found a
+    local-control gain, with Thrall 1996 supplying the matching negative for whole-body. That
+    is the discriminator structure report 307 relied on. But the trial is in soft tissue
+    sarcoma, not sinonasal carcinoma, and reading a canine local-control benefit across sites
+    is the silent step this programme refuses. The route stays PARTIAL and says why.
+    """
+    from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
+
+    nasal = next(r for r in GAP_ROUTES if r.disease == "nasal_carcinoma")
+    assert nasal.verdict == "PARTIAL_EFFECTOR_OBSTRUCTED"
+
+    # The positive, randomised canine result and its mechanism.
+    assert "1607736" in nasal.canine_finding
+    assert "RANDOMISED" in nasal.canine_finding
+    assert "LOCAL CONTROL" in nasal.canine_finding
+    assert "does not depend on alpha" in nasal.canine_finding
+    # Its matching negative control, which is what makes it a discriminator.
+    assert "8600092" in nasal.canine_finding
+    assert "WHOLE-BODY" in nasal.canine_finding
+    assert "hazard ratio 2.4" in nasal.canine_finding
+    # The chemo angle, reported as showing no added benefit.
+    assert "15605853" in nasal.canine_finding
+    assert "no added benefit is demonstrated" in nasal.canine_finding
+
+    # The underpowered null must be explicitly refused as a closure basis, not used.
+    assert "UNDERPOWERED NULL" in nasal.canine_finding
+    assert "NOT used to close this route" in nasal.canine_finding
+    assert "absence of evidence as evidence of absence" in nasal.canine_finding
+
+    # And the cross-site transfer must be stated and declined, not taken quietly.
+    assert "SOFT TISSUE SARCOMA, not sinonasal carcinoma" in nasal.canine_finding
+    assert "stated rather than taken" in nasal.canine_finding

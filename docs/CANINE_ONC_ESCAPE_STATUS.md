@@ -10575,3 +10575,30 @@ effector. In the eleven, the effector was the lever; here it is not.
 
 **Final: 11 closed / 1 partial / 0 open** -- 12/12 under the relaxed bar this programme
 adopted, 11/12 under the strict bar. Census 544 records / 544 cited / 0 defects.
+
+### Report 308 addendum — nasal's forward path is randomised, in the wrong tumour
+
+Three alpha-independent angles searched, not one. Surgery adds nothing (Bowles 2016, PMID
+25178539, both orders). Chemo-radiosensitisation shows no demonstrated benefit (Lana 2004, PMID
+15605853: 51 dogs, MST 474 d, retrospective, no control arm, inside the range for radiation
+alone). LOCAL HYPERTHERMIA does work in dogs and does not depend on alpha, killing by protein
+denaturation and repair inhibition: Gillette 1992 (PMID 1607736) RANDOMISED 64 dogs with
+spontaneous soft tissue sarcomas and found improved duration of local control (Wilcoxon P =
+0.040), late complications not different across equivalent dose groups. Matching negative
+control, same 64-dog programme: Thrall 1996 (PMID 8600092), whole-body added to local gave no
+local-control gain (P = 0.59), shorter time to metastasis (HR 2.4, 95% CI 1.2-5.4) and more
+complications.
+
+Two refusals are recorded rather than exploited:
+
+1. Lana 2004's null on tumour type, stage and cribriform invasion would kill an L4 route if
+   taken at face value. In 51 dogs it is an UNDERPOWERED NULL, and using it would be reading
+   absence of evidence as evidence of absence -- the defect reports 303-306 removed.
+2. Gillette 1992 is in SOFT TISSUE SARCOMA, not sinonasal carcinoma. Reading a randomised
+   canine local-control benefit across anatomical sites is the same shape of silent substitution
+   that invariant 2 forbids across species. Stated, not taken.
+
+Nasal therefore stays PARTIAL with a named, buildable, randomised forward path in the wrong
+tumour. The closing experiment is a canine trial of definitive radiation +/- local hyperthermia
+in sinonasal carcinoma: no new technology, and no measurement of canine sinonasal alpha needed.
+Census 547 records / 547 cited / 0 defects.
