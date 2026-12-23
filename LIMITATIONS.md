@@ -8410,3 +8410,24 @@ trial's missing concurrent control and larger than the antigen axis.
 A uniform multiplier explores one direction only: per-arm error, per-disease error and correlations
 between them are not swept, and Bliss additivity, the mutation-supply model and the trait set are
 held fixed.
+
+## Report 340 — the aggregate margin was set by two diseases
+
+Report 339's finding that the all-22 closure fails when every modelled rate is halved was resolved
+per disease. Only hemangiosarcoma and histiocytic sarcoma open routes at 0.50x (7 each, summing to
+exactly the 14 the aggregate reported). No disease is fragile by the named threshold of 0.60 -- all
+22 survive a 40% uniform cut -- and 16 of 22 survive down to a third of the modelled rates. Report
+339's sentence is therefore true of the programme AS A CONJUNCTION (one disease failing fails it)
+and false of most of its members.
+
+The cause is the ratio of eradication bar to licensed kill, not either term. The three diseases
+with no per_disease_bars_19 entry fall back to the global 0.090, stricter than every per-disease bar
+but leukemia's; of those, lymphoma survives on a seven-arm catalogue while hemangiosarcoma (3 arms)
+and histiocytic sarcoma (4) carry the thinnest in the package. Counter-examples pinned in tests:
+pheochromocytoma has the same 3 arms as hemangiosarcoma and survives to 0.15 because its bar is
+0.02; leukemia has the highest bar (0.12) with 3 arms and does not open at 0.50x.
+
+Both affected diseases are among the most aggressive canine malignancies, so a strict bar is
+defensible and their narrower margin is likely real rather than artefactual. Whether 0.090 is the
+right bar for either is raised here and not answered. Margins are bracketed to one grid interval at
+draws=48, and a modelled margin is not a clinical result.

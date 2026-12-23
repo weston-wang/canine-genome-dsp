@@ -10775,3 +10775,12 @@ and `closure_under_correlated_loss()` wires report 337's sweep into a closure st
 line `the_verdict_is_robust_where_it_matters()` derives its summary from the computed results
 rather than asserting one, after a first draft hard-coded a favourable sentence the computation
 contradicted.
+
+## Report 340 — per-disease rate-robustness margins
+
+`per_disease_rate_robustness` resolves report 339's aggregate breaking point into one margin per
+disease. `per_disease_rate_margins()` returns a `DiseaseRateMargin` per disease (bar, lowest fully
+closed multiplier, breaking point, routes open at half rate, fragile flag) and
+`the_aggregate_was_set_by_a_minority()` establishes that two of 22 diseases account for the whole
+aggregate, that no disease is fragile by the named threshold, and that the per-disease counts sum
+to the aggregate exactly.

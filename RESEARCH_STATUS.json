@@ -4469,6 +4469,13 @@
       "summary": "Three unmeasured quantities swept. The NK arm's rate (24-fold headroom) and the correlated-loss fraction do not govern the all-22 closure. The collective per-day kill rates DO: closure holds at 0.75x and fails at 0.50x, so it tolerates about a quarter of collective error and no more. Since no canine study reports a per-day log-kill, this is the program's single largest dependency.",
       "evidence": "Parameter sweeps over the modelled trait lattice across all 22 diseases",
       "falsified_by": "A per-arm or correlated error analysis showing a different breaking point, or any canine measurement of a per-day log-kill"
+    },
+    "the_aggregate_was_two_diseases": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/340_the_aggregate_was_two_diseases.md",
+      "summary": "Report 339's aggregate breaking point resolved per disease. Only hemangiosarcoma and histiocytic sarcoma open routes when modelled rates are halved (7 each, summing to the aggregate's 14). No disease is fragile by the named 0.60 threshold -- all 22 survive a 40% cut -- and 16 of 22 survive to a third. The cause is the ratio of eradication bar to licensed kill: both affected diseases fall back to the strict global bar of 0.090 while carrying the thinnest arm catalogues.",
+      "evidence": "Per-disease parameter sweep over a 10-point multiplier grid across all 22 diseases",
+      "falsified_by": "A per-arm or correlated error analysis placing a different disease at the margin, or a per-disease eradication bar for hemangiosarcoma or histiocytic sarcoma that differs materially from the 0.090 fallback"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

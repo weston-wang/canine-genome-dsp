@@ -4316,6 +4316,13 @@ from canine_onc.escape.per_disease_bars_19 import (
     disease_net,
     known_diseases,
 )
+from canine_onc.escape.per_disease_rate_robustness import (
+    FRAGILE_IF_IT_BREAKS_AT_OR_ABOVE,
+    PER_DISEASE_MULTIPLIER_GRID,
+    DiseaseRateMargin,
+    per_disease_rate_margins,
+    the_aggregate_was_set_by_a_minority,
+)
 from canine_onc.escape.persister import (
     PersisterKinetics,
     eradication_rate_cap,
@@ -5478,6 +5485,7 @@ __all__ = [
     "FOCAL_LOSS_IS_THE_UNOWNED_DEPENDENCY",
     "FORWARD_CANDIDATE_ARMS",
     "FOUR_NEITHER_BEGUN_DISEASES_CARRY_A_MEASURED_NEAREST_MISS",
+    "FRAGILE_IF_IT_BREAKS_AT_OR_ABOVE",
     "FREE_FRACTION_GRID",
     "FREE_FRACTION_SWEEP",
     "FULL_DEPTH_DAYS",
@@ -5828,6 +5836,7 @@ __all__ = [
     "PERIVASCULAR_VELOCITIES_UM_PER_S",
     "PERSISTER_LOGS_REQUIRED",
     "PER_ARM_MARKING_SWEEP",
+    "PER_DISEASE_MULTIPLIER_GRID",
     "PGP_RESISTANT_SHARE",
     "PGP_STRATA",
     "PHAGOCYTIC_CYCLE_DAYS_SWEEP",
@@ -6552,6 +6561,7 @@ __all__ = [
     "DerivedParameter",
     "DerivedRouteStatus",
     "DiscriminatingStudy",
+    "DiseaseRateMargin",
     "DoseRequirement",
     "DriverAddiction",
     "DrugClassFamily",
@@ -7899,6 +7909,7 @@ __all__ = [
     "penetration_table",
     "penetration_threshold_claim",
     "per_agent_suppression",
+    "per_disease_rate_margins",
     "per_disease_verdicts",
     "per_dog_closure",
     "per_dose_depth_logs",
@@ -8435,6 +8446,7 @@ __all__ = [
     "the_adjuvant_window",
     "the_affinity_requirement",
     "the_agasaca_paths_claim",
+    "the_aggregate_was_set_by_a_minority",
     "the_alkylator_is_doing_the_work",
     "the_allowed_equilibration_minutes",
     "the_alpha_independent_model_for_nasal_is_refuted_by_canine_data",

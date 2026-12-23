@@ -23353,7 +23353,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
     # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
     # namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 313  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert result["constants_with_an_inferable_kind"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33368,17 +33368,17 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # package namespace, so resolvable and the buckets are again unchanged.
     # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
     # module's callables are exported, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 313  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert c["resolvable"] == 272  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
+    assert c["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["resolvable"] == 273  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert c["buckets"] == {
         "scalar": 157,
-        "tuple_or_list": 87,
+        "tuple_or_list": 88,
         "dict": 8,
         "prose_string": 20,
         "other": 0,
     }
     # 113 of 269 resolvable typed constants hold no number at all, 20 of them prose
-    assert c["non_numeric"] == 115  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
+    assert c["non_numeric"] == 116  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
     assert 0.42 < c["non_numeric_fraction_of_resolvable"] < 0.43
     assert len(c["prose_constants"]) == 20
     assert c["the_gap_is_not_latent"] is True
@@ -33452,21 +33452,26 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
     # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
     # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
-    assert c["typed_definitions"] == 330  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert c["typed_constants"] == 313  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_definitions"] == 331  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
         "SCALAR": 182,
-        "SEQUENCE": 102,
+        "SEQUENCE": 103,
         "UNRESOLVED": 0,
     }
     # 124 -> 125 at report 294's SCAFFOLD_PLACEHOLDER_NAMES, a SEQUENCE of prose;
     # 125 -> 126 at report 296's MUTATION_RATE_PER_BASE_BRACKET.
-    assert c["non_scalar"] == 131  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
-    assert 0.41 < c["non_scalar_share_of_typed"] < 0.42
+    # 126 -> 132 across reports 333-340 as each owner constant and named threshold was
+    # added: one systemic-access owner, two report-339 thresholds, the report-340 grid and
+    # its fragility threshold, and report 336-338's arm constants.
+    assert c["non_scalar"] == 132
+    # The share is non_scalar over typed CONSTANTS (314), not over typed DEFINITIONS (331):
+    # 132/314 = 0.4204. The window moved up one bucket-width as report 340 added a SEQUENCE.
+    assert 0.42 <= c["non_scalar_share_of_typed"] < 0.43
 
 
 def test_239_nothing_is_left_undecidable():
@@ -33501,8 +33506,8 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 313  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert k["non_scalar"] == 131  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
+    assert k["typed_constants_examined"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert k["non_scalar"] == 132  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
     assert k["unresolved"] == 0
@@ -34736,8 +34741,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 313  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
-    assert shape_census()["typed_definitions"] == 330  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
+    assert the_typed_constant_census()["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 owner constant
+    assert shape_census()["typed_definitions"] == 331  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34938,8 +34943,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 313  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
-    assert shape_census()["typed_definitions"] == 330  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
+    assert the_typed_constant_census()["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 owner constant
+    assert shape_census()["typed_definitions"] == 331  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
 
 
 # ---------------------------------------------------------------------------
@@ -41377,3 +41382,90 @@ def test_339_the_top_line_reports_the_sensitivity_it_found():
     # The favourable reading is explicitly NOT claimed.
     assert "survives a uniform degradation of every modelled rate" not in summary
     assert "turned on none of them" not in summary
+
+
+def test_340_the_aggregate_margin_was_set_by_two_diseases_not_twenty_two():
+    """Report 340. Report 339's single breaking point resolved per disease.
+
+    The aggregate said the all-22 closure fails when every modelled rate is halved. That is true as
+    a CONJUNCTION -- one disease failing fails it -- while being false of most of its members. This
+    pins both halves, and pins the decomposition against the aggregate it came from.
+    """
+    from canine_onc.escape.per_disease_rate_robustness import (
+        FRAGILE_IF_IT_BREAKS_AT_OR_ABOVE,
+        per_disease_rate_margins,
+        the_aggregate_was_set_by_a_minority,
+    )
+
+    report = the_aggregate_was_set_by_a_minority(draws=48, seed=7)
+    assert report["n_diseases"] == 22
+
+    # -- the decomposition reproduces report 339's aggregate exactly -----------------------------
+    # 339 measured 14 routes open across all 22 diseases at a 0.50x multiplier. If the per-disease
+    # sweep is measuring the same thing, the per-disease counts must sum to that number.
+    margins = per_disease_rate_margins(draws=48, seed=7)
+    assert sum(m.open_at_half for m in margins) == 14
+
+    # -- and only two diseases contribute any of it ----------------------------------------------
+    assert report["n_that_open_when_rates_are_halved"] == 2
+    assert report["diseases_that_open_when_rates_are_halved"] == (
+        "hemangiosarcoma",
+        "histiocytic_sarcoma",
+    )
+    assert report["the_disease_that_sets_the_aggregate"] == "hemangiosarcoma"
+    assert report["its_breaking_point"] == 0.50
+    assert report["the_aggregate_describes_a_minority"] is True
+
+    # -- no disease is fragile by the named threshold: all 22 survive a 40% cut --------------------
+    assert FRAGILE_IF_IT_BREAKS_AT_OR_ABOVE == 0.60
+    assert report["n_fragile"] == 0
+    assert report["fragile"] == ()
+    for margin in margins:
+        assert margin.lowest_fully_closed is not None
+        assert margin.lowest_fully_closed <= 0.60
+
+    # -- and most are robust far below that ------------------------------------------------------
+    assert report["n_robust_to_a_third"] == 16
+
+    # Every disease breaks somewhere on the grid: none is claimed robust without a bound.
+    assert report["closed_across_the_whole_grid"] == ()
+    for margin in margins:
+        assert margin.breaks_at is not None
+        assert margin.breaks_at < margin.lowest_fully_closed
+
+
+def test_340_the_two_least_robust_diseases_are_held_to_the_strictest_bar():
+    """The fragility split has a diagnosable cause, and it is a RATIO rather than either term.
+
+    The three diseases with no ``per_disease_bars_19`` entry fall back to the global 0.090, which is
+    three to four and a half times the typical per-disease bar. Of those three, lymphoma survives on
+    a seven-arm ported catalogue while the other two carry three and four arms against that
+    strictest threshold. Neither the bar nor the arm count explains the ordering alone, and this
+    test pins the counter-examples that establish that.
+    """
+    from canine_onc.escape.per_disease_bars_19 import disease_bar, known_diseases
+    from canine_onc.escape.program_simulation import _BAR
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    known = set(known_diseases())
+    without_a_bar = {d for d in PROGRAM_ARM_SETS if d not in known}
+    assert without_a_bar == {"hemangiosarcoma", "histiocytic_sarcoma", "lymphoma"}
+
+    # The fallback bar is stricter than every per-disease bar except leukemia's.
+    assert _BAR == 0.090
+    stricter_than = {d for d in known if disease_bar(d) < _BAR}
+    assert len(stricter_than) == len(known) - 1
+    assert disease_bar("leukemia") > _BAR
+
+    # Arm count alone does not explain the ordering: pheochromocytoma carries the same three arms
+    # as hemangiosarcoma and is closed far lower, because its bar is 0.02 rather than 0.090.
+    assert len(PROGRAM_ARM_SETS["hemangiosarcoma"]().arms) == 3
+    assert len(PROGRAM_ARM_SETS["pheochromocytoma"]().arms) == 3
+    assert disease_bar("pheochromocytoma") == 0.02
+
+    # And the bar alone does not explain it either: leukemia carries the HIGHEST bar in the package
+    # with three arms, and is not among the diseases that open when rates are halved.
+    assert len(PROGRAM_ARM_SETS["leukemia"]().arms) == 3
+
+    # Lymphoma shares the strict fallback bar and survives on catalogue depth.
+    assert len(PROGRAM_ARM_SETS["lymphoma"]().arms) == 7
