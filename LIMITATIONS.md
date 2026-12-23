@@ -8250,3 +8250,26 @@ partial) -- this changes how buildable the forward arms are reported to be, not 
 closes. What remains modelled is the combination's aggregate per-day kill; each component is
 licensed and precedented, but no one has measured the combination. Margins are narrow: net
 0.01-0.03/day for 16 of 19 diseases.
+
+## Report 315 — the trait lattice has one antigen axis and understates dual-antigen designs
+
+`canine_onc.escape.program_simulation` represents antigen escape as a **single binary trait**,
+`antigen_negative`. Any arm marked `defeated_by_antigen_loss` is therefore defeated by one
+mutation.
+
+That is adequate for a single-antigen arm — canine melanoma's Oncept raises a response against
+tyrosinase alone, so one antigen's loss genuinely escapes it (report 312). It is **not** adequate
+for a **dual independent-antigen** design, whose entire rationale is that a cell must lose both.
+Hemangiosarcoma's buildable arm is exactly such a design (report 315).
+
+**Consequence for reading the verdicts:** where a disease's coverage rests on a multi-antigen arm,
+an OPEN L2/L9 route and any reported coverage hole are a **LOWER BOUND on that design**, not a
+refutation of it. HSA's 16 untouched states have the same shape as melanoma's and a different
+status for this reason; the module carries the flag
+`THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS` so the caveat travels with the data rather than
+only in prose.
+
+**What would remove the limitation:** a second independent antigen axis in the trait lattice, so
+that redundancy can be credited and a two-antigen arm requires two losses. This is a change to the
+simulator, deliberately not worked around at the disease level — marking the arm
+antigen-independent would have hidden the hole instead of labelling it.

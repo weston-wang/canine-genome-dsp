@@ -609,6 +609,11 @@ from canine_onc.escape.guard_consistency import (
     what_the_guard_costs,
 )
 from canine_onc.escape.hemangiosarcoma_escapes import hemangiosarcoma_ledger
+from canine_onc.escape.hemangiosarcoma_program_arms import (
+    HEMANGIOSARCOMA_ARMS,
+    THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS,
+    hemangiosarcoma_arm_set,
+)
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
 from canine_onc.escape.horizon_attenuation import (
     BINDING_STATE_DELIVERED_PER_DAY,
@@ -5393,6 +5398,7 @@ __all__ = [
     "HEADLINE_REEXPRESSION_PER_DAY",
     "HEADROOM_INCOHERENCE_LOGS",
     "HEALTHY_DOG_DEPLETING_DOSE_SPAN_MG_PER_KG",
+    "HEMANGIOSARCOMA_ARMS",
     "HEXAGONAL_INTERSTICE_FACTOR",
     "HEXAGONAL_MONOLAYER_PACKING_FRACTION",
     "HIGH_COVERAGE_THRESHOLD",
@@ -6061,6 +6067,7 @@ __all__ = [
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
     "THE_KINETIC_TERM_IS_NOT_THE_BINDING_ONE",
     "THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER",
+    "THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS",
     "THE_LIMITING_DIMENSION_IS_THE_NUCLEUS",
     "THE_LINEAR_COEFFICIENT_WAS_NEVER_ADMISSIBLE",
     "THE_LINEAR_QUADRATIC_MODEL_IS_FALSIFIED_HERE",
@@ -7307,6 +7314,7 @@ __all__ = [
     "guarded_bar_per_day",
     "haematopoietic_activating_ligand_claim",
     "hbrt_kill_bracket",
+    "hemangiosarcoma_arm_set",
     "hemangiosarcoma_forward_paths",
     "hemangiosarcoma_ledger",
     "hepatocellular_carcinoma_forward_paths",

@@ -40712,3 +40712,65 @@ def test_314_mct_prices_its_pivotal_trial_without_a_ceiling_and_prices_piroxicam
     d = derived_route_status(mct_arm_set(), draws=64, seed=1)
     assert d["L6"].derived_status == "OPEN_BY_SIMULATION"
     assert d["L9"].derived_status == "CLOSED_BY_SIMULATION"
+
+
+def test_315_hsa_hole_is_a_lattice_artefact_where_melanoma_s_is_real() -> None:
+    """The same hole SHAPE, two different statuses -- and the difference must be visible.
+
+    Melanoma and HSA both show 16 untouched states of the form chemo_resistant +
+    antigen_negative. They do not mean the same thing:
+
+      * melanoma's Oncept raises a response against ONE antigen, tyrosinase, so a tyrosinase-low
+        or amelanotic cell genuinely escapes it. The hole is REAL and survives any regrouping of
+        the arms.
+      * HSA's buildable arm is a DUAL INDEPENDENT-ANTIGEN vaccine, designed so that losing one
+        antigen does not escape. The lattice has a single binary antigen axis and so cannot
+        represent that redundancy, so one mutation defeats both antigens at once in the model.
+        The hole is therefore partly a LATTICE ARTEFACT and the OPEN antigen route is a LOWER
+        BOUND on the design, not a refutation of it.
+
+    Report 314 established the principle this test applies: a hole count is only meaningful when
+    it is robust to how the arms are modelled. Here one is and one is not, and the module says so
+    in a flag rather than only in prose.
+    """
+    from canine_onc.escape.hemangiosarcoma_program_arms import (
+        THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS,
+        hemangiosarcoma_arm_set,
+    )
+    from canine_onc.escape.melanoma_program_arms import melanoma_arm_set
+    from canine_onc.escape.program_simulation import TRAITS, missing_arm
+
+    hsa = hemangiosarcoma_arm_set().arms
+    mel = melanoma_arm_set(vaccine_efficacy=1.0).arms
+
+    # The lattice really does have exactly one antigen axis -- that is the limitation's premise.
+    assert sum(1 for t in TRAITS if "antigen" in t) == 1
+    assert THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS is True
+
+    # Same shape...
+    assert missing_arm(hsa)["n_untouched"] == missing_arm(mel)["n_untouched"] == 16
+    for states in (missing_arm(hsa)["untouched_states"], missing_arm(mel)["untouched_states"]):
+        for s in states:
+            assert "chemo_resistant" in s and "antigen_negative" in s
+
+    # ...different status, and the HSA arm must SAY it is understated rather than be silently
+    # promoted to antigen-independent, which would have hidden the hole instead of labelling it.
+    hsa_vax = next(a for a in hsa if "dual independent-antigen" in a.name)
+    assert hsa_vax.defeated_by_antigen_loss is True, "not silently promoted"
+    assert "LOWER BOUND" in hsa_vax.source
+    assert "ONE antigen axis" in hsa_vax.source
+
+    # Melanoma's single-antigen arm carries no such caveat, because none applies.
+    mel_vax = next(a for a in mel if "tyrosinase" in a.name)
+    assert mel_vax.defeated_by_antigen_loss is True
+    assert "LOWER BOUND" not in mel_vax.source
+
+    # HSA claims nothing deployable today beyond cytotoxics, so there is no today-claim to
+    # contradict -- unlike lymphoma (report 310), where six such claims were traversed.
+    import canine_onc.escape as esc
+    from canine_onc.escape.simulation_derived_closure import composite_route_verdict
+
+    v = composite_route_verdict(
+        "hemangiosarcoma", hemangiosarcoma_arm_set(), esc.hemangiosarcoma_forward_paths(), draws=64
+    )
+    assert v["reconciliation"]["claimed_deployable_today_but_traversed_in_simulation"] == []
