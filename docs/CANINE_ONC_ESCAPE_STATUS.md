@@ -10620,3 +10620,20 @@ and positive but in soft tissue sarcoma), model route refuted. See
 
 Closing experiment: canine trial of definitive radiation +/- LOCAL hyperthermia in sinonasal
 carcinoma, or direct measurement of canine sinonasal alpha. Neither needs new technology.
+
+### Report 308 — the record now states BOTH bars
+
+A defect in how reports 304-308 reported themselves, not in the biology. Every route was graded
+on the STRICT bar while the relaxed-bar result for nasal sat in `the_second_arm_requirement`, so
+`per_disease_verdicts()` showed 11 closed / 1 partial with no way to see that under the bar this
+programme ADOPTED the tally is 12 / 0. `the_tally_under_both_bars()` now reports both:
+
+| bar | closed | partial |
+|---|---|---|
+| strict | 11 | 1 |
+| adopted (relaxed) | 12 | 0 |
+
+Nothing is promoted; every route object keeps its strict grading, as undertaken when the bar was
+relaxed. The fact the dual report exposes: ELEVEN of the twelve closures are bar-independent.
+Exactly one is not, and it is named with its reason (canine sinonasal alpha unmeasured) and the
+bounded attempt to remove that dependence.

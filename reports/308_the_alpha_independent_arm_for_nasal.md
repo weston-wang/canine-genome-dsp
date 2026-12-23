@@ -139,3 +139,28 @@ carcinoma, or a direct measurement of canine sinonasal α. Neither needs new tec
 Closing this route today would require either inventing the α measurement, which invariant 1
 forbids, or reading a randomised canine benefit across anatomical sites, which is the same
 silent substitution invariant 2 forbids one species out. Both are refused.
+
+## A defect in how this arc reported itself
+
+One more finding, and it is about the record rather than the biology.
+
+Reports 304–308 graded every route on the **strict** bar. The relaxed-bar result for nasal was
+computed in report 305 and left in `the_second_arm_requirement()["closes_on_relaxed_bar"]`. So a
+reader calling `per_disease_verdicts()` saw **11 closed, 1 partial** and had no way to learn
+that, under **the bar this programme actually adopted**, the tally is **12 and 0**.
+
+Two bars in two places is not a faithful record of either. `the_tally_under_both_bars()` now
+reports both:
+
+| bar | closed | partial |
+|---|---|---|
+| strict | 11 | 1 |
+| adopted (relaxed) | **12** | 0 |
+
+Nothing is promoted. Every route object keeps its strict grading — no field is rewritten, which
+is what was undertaken when the bar was relaxed: an explicit documented bar change with the old
+verdicts retained, never a silent promotion.
+
+The useful fact the dual report exposes: **eleven of the twelve closures do not depend on which
+bar you hold.** Exactly one does, and it is named, with the reason (canine sinonasal α is
+unmeasured) and the bounded attempt to remove that dependence recorded above.

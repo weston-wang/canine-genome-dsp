@@ -4647,6 +4647,7 @@ from canine_onc.escape.the_open_escapes_close_per_disease import (
     sinonasal_dose_requirement,
     the_alpha_independent_model_for_nasal_is_refuted_by_canine_data,
     the_in_field_failure_is_log_kill_arithmetic,
+    the_tally_under_both_bars,
     the_uniform_margin_is_not_a_per_disease_analysis,
 )
 from canine_onc.escape.the_open_route_forward_closure import (
@@ -8711,6 +8712,7 @@ __all__ = [
     "the_symmetry_assumption",
     "the_synergy_language_establishes_no_bliss_excess",
     "the_systemic_antibody_did_reach_the_endoneurium",
+    "the_tally_under_both_bars",
     "the_tandem_binder_is_priced_as_defeated_by_half_its_target",
     "the_target_executes_no_death_programme",
     "the_ten_days_is_also_a_euthanasia_interval",

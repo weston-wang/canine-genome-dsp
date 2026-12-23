@@ -652,6 +652,67 @@ def the_second_arm_requirement() -> dict[str, object]:
     }
 
 
+def the_tally_under_both_bars() -> dict[str, object]:
+    """Report the twelve routes under BOTH closure bars, because this programme adopted one.
+
+    A defect in how reports 304-308 recorded their own result, found at report 308 and fixed
+    here. ``per_disease_verdicts`` reports verdicts graded on the STRICT bar, and the relaxed-bar
+    result for nasal lives in ``the_second_arm_requirement``. A reader calling the first function
+    sees 11 closed and 1 partial, and has no way to know that under the bar this programme
+    actually adopted the tally is 12 and 0. Two bars in two places is not a faithful record of
+    either.
+
+    The programme's adopted bar permits a named buildable mechanism with a positive model margin
+    and no canine outcome data, PROVIDED the gap is stated. Nasal meets it: report 305 computed
+    that 5 x 8 Gy leaves 0.90 residual logs at alpha 0.30 against 3.80 for 10 x 4.2 Gy, on a
+    schedule inside Gualtieri 2024's established range, and ``the_second_arm_requirement`` records
+    ``closes_on_relaxed_bar`` as True. The strict bar additionally demands that the margin not
+    rest on an unmeasured parameter, and canine sinonasal alpha is unmeasured, so nasal fails it.
+
+    Neither verdict is promoted and neither is hidden. The strict grading stays exactly where it
+    was in every route object -- no field is rewritten, which is what was promised when the bar
+    was relaxed -- and this function makes the adopted-bar tally visible beside it. Nasal is the
+    single route where the two bars disagree, which is itself the useful fact: eleven closures do
+    not depend on which bar you hold, and one does.
+    """
+    verdicts = per_disease_verdicts()
+    arm = the_second_arm_requirement()
+    nasal_closes_relaxed = bool(arm["closes_on_relaxed_bar"])
+    strict_closed = int(verdicts["n_closed"])
+    relaxed_closed = strict_closed + (1 if nasal_closes_relaxed else 0)
+    return {
+        "n_routes": int(verdicts["n_routes"]),
+        "strict_bar": {
+            "closed": strict_closed,
+            "partial": int(verdicts["n_partial"]),
+            "class_argument_only": int(verdicts["n_class_argument_only"]),
+        },
+        "adopted_relaxed_bar": {
+            "closed": relaxed_closed,
+            "partial": int(verdicts["n_partial"]) - (1 if nasal_closes_relaxed else 0),
+            "class_argument_only": int(verdicts["n_class_argument_only"]),
+        },
+        "the_bars_disagree_on": ("nasal_carcinoma",) if nasal_closes_relaxed else (),
+        "why_they_disagree": (
+            "The adopted bar accepts a named buildable mechanism with a positive model margin "
+            "and a stated gap; nasal has one (5 x 8 Gy leaves 0.90 residual logs at alpha 0.30, "
+            "on a schedule inside Gualtieri 2024's established range). The strict bar also "
+            "requires that the margin not rest on an unmeasured parameter, and canine sinonasal "
+            "alpha is unmeasured. Report 308 then attempted both of invariant 7's routes to "
+            "remove that dependence -- three alpha-independent arms in the data, and the CEM43 "
+            "thermal dose-response as a model -- and canine evidence refused each, so the "
+            "disagreement is bounded and will not close without one named experiment."
+        ),
+        "no_verdict_was_rewritten": (
+            "Every route object keeps its strict grading. This function reports the adopted-bar "
+            "tally alongside rather than promoting any route, which is what was undertaken when "
+            "the bar was relaxed: an explicit documented bar change with the old verdicts "
+            "retained, never a silent promotion."
+        ),
+        "eleven_closures_are_bar_independent": strict_closed == relaxed_closed - 1,
+    }
+
+
 def the_alpha_independent_model_for_nasal_is_refuted_by_canine_data() -> dict[str, object]:
     """Report 308's last attempt on nasal: the MODEL route, and why canine data refuses it.
 

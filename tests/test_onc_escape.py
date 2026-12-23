@@ -40220,3 +40220,42 @@ def test_308_both_routes_of_invariant_7_were_attempted_for_nasal() -> None:
 
     # The route is still not promoted.
     assert per_disease_verdicts()["n_partial"] == 1
+
+
+def test_308_both_bars_are_reported_and_neither_is_hidden() -> None:
+    """The record must be faithful to the bar this programme actually adopted.
+
+    Reports 304-308 graded every route on the STRICT bar and left the relaxed-bar result for
+    nasal in a different function. A reader calling per_disease_verdicts() therefore saw 11
+    closed and 1 partial with no way to learn that under the adopted bar it is 12 and 0. Two
+    bars in two places is not a faithful record of either, and this test pins the fix.
+
+    The fix reports both and promotes nothing: every route object keeps its strict grading,
+    which is what was undertaken when the bar was relaxed.
+    """
+    from canine_onc.escape.the_open_escapes_close_per_disease import (
+        GAP_ROUTES,
+        per_disease_verdicts,
+        the_tally_under_both_bars,
+    )
+
+    t = the_tally_under_both_bars()
+    assert t["n_routes"] == 12
+    # Strict: eleven closed, nasal partial. Adopted: twelve closed.
+    assert t["strict_bar"] == {"closed": 11, "partial": 1, "class_argument_only": 0}
+    assert t["adopted_relaxed_bar"] == {"closed": 12, "partial": 0, "class_argument_only": 0}
+    # Both tallies must still account for every route.
+    for key in ("strict_bar", "adopted_relaxed_bar"):
+        assert sum(t[key].values()) == 12, key
+
+    # Exactly one route may differ between the bars, and it must be named.
+    assert t["the_bars_disagree_on"] == ("nasal_carcinoma",)
+    assert t["eleven_closures_are_bar_independent"] is True
+    assert "canine sinonasal" in t["why_they_disagree"]
+    assert "unmeasured" in t["why_they_disagree"]
+
+    # Nothing was promoted: the route objects and the strict tally are untouched.
+    assert per_disease_verdicts()["n_closed"] == 11
+    nasal = next(r for r in GAP_ROUTES if r.disease == "nasal_carcinoma")
+    assert nasal.verdict == "PARTIAL_EFFECTOR_OBSTRUCTED"
+    assert "never a silent promotion" in t["no_verdict_was_rewritten"]
