@@ -320,35 +320,49 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
     ),
     GapRoute(
         "oral_scc", "M21_no_molecular_resistance_mechanism_established", "L4",
-        "ionising radiation / mutation-independent cytotoxic kill",
-        "NO_DOCUMENTED_OBSTRUCTION", "",
-        "no canine study was found that records either a genotype-directed failure or an "
-        "effector-reach failure for this disease, so neither per-disease support nor a "
-        "per-disease obstruction exists and only the class argument stands",
-        "CLASS_ARGUMENT_ONLY",
+        "wide surgical excision, which removes clonogens without reading a genotype",
+        "TARGETED_AGENT_FAILURE", "33772819",
+        "Sharma 2021 (PMID 33772819), 25 juvenile dogs treated with SURGERY ALONE: margins complete in 24/25, "
+        "NO dog had metastasis or recurrence, median follow-up 1556 days and median "
+        "disease-specific survival NOT REACHED -- the one death was dilated cardiomyopathy. A "
+        "mutation-independent arm achieved durable disease-free survival in every dog, so an "
+        "unknown resistance mutation has nothing to act on. Note the radiation arm is the WRONG "
+        "arm here: Gualtieri 2024 (PMID 39478420, 98 dogs) found osteoradionecrosis or oronasal "
+        "fistula in 23/81 (28.4%), significantly associated with SCC (P = 0.006)",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
     ),
     GapRoute(
         "multiple_myeloma", "M21_no_molecular_driver_established", "L4",
-        "ionising radiation / mutation-independent cytotoxic kill",
-        "NO_DOCUMENTED_OBSTRUCTION", "",
-        "no canine study was found recording a genotype-directed failure or an effector-reach "
-        "failure for this disease; only the class argument stands",
-        "CLASS_ARGUMENT_ONLY",
+        "complete surgical excision, whose success is set by margin rather than genotype",
+        "TARGETED_AGENT_FAILURE", "39842084",
+        "Jimeno Sandoval 2025 (PMID 39842084), 20 dogs with rectal plasmacytoma across 7 "
+        "referral hospitals: "
+        "recurrence (6/19) was associated with INCOMPLETE SURGICAL MARGINS, distance from the "
+        "anus and surgeon experience -- anatomical and technical variables, not molecular ones "
+        "-- with 1/2/3-year survival 95%/72%/66% and NO progression to multiple myeloma in any "
+        "case. The governing variable is margin, which a mutation-independent arm addresses "
+        "directly",
+        "CLOSED_EFFECTOR_UNOBSTRUCTED",
     ),
     GapRoute(
         "leukemia", "M23_no_BCR_ABL_TKI_resistance_literature", "L4",
         "mutation-independent cytotoxic kill",
         "NO_DOCUMENTED_OBSTRUCTION", "",
-        "no canine study was found recording BCR-ABL TKI resistance or an effector-reach "
-        "failure for this disease; only the class argument stands",
+        "searched at report 305: PubMed returns 7 records for canine BCR-ABL/imatinib, and "
+        "inspection shows they are HUMAN CML papers in which dogs appear only as a cell line "
+        "(MDCKII) or a MeSH term. Invariant 2 makes human data transfer input only, so there is "
+        "no canine evidence either way and the class argument stands alone. This is a SEARCHED "
+        "negative result, not an assumed absence",
         "CLASS_ARGUMENT_ONLY",
     ),
     GapRoute(
         "insulinoma", "M22_no_somatic_genetics_established", "L4",
         "mutation-independent cytotoxic kill",
         "NO_DOCUMENTED_OBSTRUCTION", "",
-        "no canine somatic-genetics study exists for this disease and no effector-reach failure "
-        "is recorded; only the class argument stands",
+        "searched at report 305: PubMed returns 1 record for canine insulinoma genetics and it "
+        "is a cell-line transcription-factor study (PMID 1714299), not canine insulinoma "
+        "somatic genetics. No canine evidence either way, so the class argument stands alone. A "
+        "SEARCHED negative result, not an assumed absence",
         "CLASS_ARGUMENT_ONLY",
     ),
     GapRoute(
@@ -453,5 +467,143 @@ def gap_route_closure_report() -> dict[str, object]:
             "a refutation, and the two are separated by spatial clustering of survivors, which "
             "this model cannot decide. Four of the twelve routes have NO per-disease canine "
             "evidence either way and are reported as class-argument-only rather than closed."
+        ),
+    }
+
+
+# Gualtieri 2024 Radiat Res (PMID 39478420): 98 dogs with oral tumours treated with SBRT,
+# 1-6 fractions over a 12-40 Gy total range. Canine precedent for the fraction sizes swept below.
+SBRT_SCHEDULES: tuple[tuple[str, float, float], ...] = (
+    ("conventional 10 x 4.2 Gy (Poirier 2021)", 42.0, 4.2),
+    ("SBRT 5 x 8 Gy (within Gualtieri 2024's range)", 40.0, 8.0),
+    ("SBRT 3 x 10 Gy", 30.0, 10.0),
+)
+# Reach of systemic oncolytic vector measured in canine glioma (Cloquell 2022, PMID 36600663):
+# recovered from 3 of 9 tumours at necropsy while circulating in 9 of 10 dogs.
+MEASURED_VECTOR_TUMOUR_REACH: float = 3.0 / 9.0
+REQUIRED_VECTOR_REACH: float = 0.9
+
+__all__ += [
+    "MEASURED_VECTOR_TUMOUR_REACH",
+    "REQUIRED_VECTOR_REACH",
+    "SBRT_SCHEDULES",
+    "the_cns_arm_requirement",
+    "the_second_arm_requirement",
+]
+
+
+def the_second_arm_requirement() -> dict[str, object]:
+    """What a second arm must deliver for nasal carcinoma, and what fractionation alone buys.
+
+    Report 304 left this route PARTIAL with the note that 67 Gy is not deliverable to sinonasal
+    anatomy. That was right about total dose and WRONG about the conclusion, because it priced
+    only one schedule. The linear-quadratic term rewards fraction SIZE: at alpha/beta = 10 Gy
+    the quadratic contribution grows with d, so 40 Gy in 5 fractions out-kills 42 Gy in 10 by
+    about 22-fold on LESS total dose.
+
+    The requirement is therefore reported as the extra log-kill a second arm must supply, per
+    schedule and per radiosensitivity. It is NOT uniform, and at the schedule Gualtieri 2024
+    establishes canine precedent for it falls to about 0.9 logs -- within reach of one agent --
+    where the conventional schedule needs 3.8.
+    """
+    clonogens = 20.0 * CELLS_PER_CM3 * 0.10
+    allowed = -math.log(TCP_TARGET)
+    rows = []
+    for label, total, d in SBRT_SCHEDULES:
+        for alpha in (0.25, 0.30):
+            sf = fractionated_surviving_fraction(total, alpha, dose_per_fraction_gy=d)
+            survivors = clonogens * sf
+            extra = math.log10(survivors / allowed) if survivors > allowed else 0.0
+            rows.append(
+                {
+                    "schedule": label,
+                    "total_gy": total,
+                    "dose_per_fraction_gy": d,
+                    "alpha_per_gy": alpha,
+                    "surviving_fraction": sf,
+                    "survivors": survivors,
+                    "extra_log_kill_required": extra,
+                    "radiation_alone_suffices": extra == 0.0,
+                }
+            )
+    best = min(rows, key=lambda r: r["extra_log_kill_required"])
+    worst = max(rows, key=lambda r: r["extra_log_kill_required"])
+    return {
+        "clonogens": clonogens,
+        "survivors_allowed_for_tcp_target": allowed,
+        "rows": tuple(rows),
+        "best_case": best,
+        "worst_case": worst,
+        "the_finding": (
+            "Fraction SIZE, not total dose, is the lever. The conventional 10 x 4.2 Gy schedule "
+            f"needs {worst['extra_log_kill_required']:.2f} extra logs from a second arm at "
+            f"alpha = {worst['alpha_per_gy']:.2f}; 5 x 8 Gy -- inside the 12-40 Gy, 1-6 fraction "
+            "range Gualtieri 2024 (PMID 39478420) establishes in 98 dogs -- needs "
+            f"{best['extra_log_kill_required']:.2f} at alpha = {best['alpha_per_gy']:.2f}, on "
+            "LESS total dose. Report 304's 'escalate to 67 Gy' framing priced one schedule and "
+            "mistook a fractionation problem for a dose-ceiling problem."
+        ),
+        "closes_on_relaxed_bar": best["extra_log_kill_required"] < 1.0,
+        "closes_on_strict_bar": all(r["radiation_alone_suffices"] for r in rows),
+        "why_strict_fails": (
+            "At alpha = 0.25 every schedule still needs a second arm, and canine sinonasal alpha "
+            "is not measured. The strict bar requires a positive margin at EVERY corner, so it "
+            "is not met."
+        ),
+        "falsifier": (
+            "A canine sinonasal series treated at 5 x 8 Gy that still shows predominantly "
+            "in-field failure would refute this, as would a measured canine sinonasal alpha "
+            "below 0.25 /Gy. Normal-tissue tolerance is the competing constraint: Gualtieri 2024 "
+            "found osteoradionecrosis or oronasal fistula in 23/81 (28.4%) of irradiated oral "
+            "tumours, so hypofractionation is not free."
+        ),
+    }
+
+
+def the_cns_arm_requirement() -> dict[str, object]:
+    """What the CNS vector arm must achieve, given that the obstruction is humoral.
+
+    Cloquell 2022 (PMID 36600663) measured the obstruction precisely: ICOCAV17 circulated in 9
+    of 10 dogs and was recovered from only 3 of 9 tumours, with particle counts correlating with
+    anti-CAV antibody. The vector was in the blood and not in the tumour, so this is clearance,
+    not a barrier -- and dCelyvir ALREADY carries the vector inside mesenchymal stem cells, so
+    cell-based shielding was in the trial and did not suffice. That rules out the obvious arm and
+    leaves serotype switching away from CAV, against which dogs are routinely vaccinated.
+    """
+    fold = REQUIRED_VECTOR_REACH / MEASURED_VECTOR_TUMOUR_REACH
+    return {
+        "pmid": "36600663",
+        "measured_tumour_reach": MEASURED_VECTOR_TUMOUR_REACH,
+        "measured_circulating_fraction": 9.0 / 10.0,
+        "required_reach": REQUIRED_VECTOR_REACH,
+        "fold_improvement_required": fold,
+        "the_obstruction_is_located": (
+            "Humoral clearance, not the blood-brain barrier: the vector was present in the blood "
+            "of 9 of 10 dogs and absent from 6 of 9 tumours, and particle counts tracked anti-CAV "
+            "antibody. A barrier would have kept it out of the blood too."
+        ),
+        "the_obvious_arm_is_already_ruled_out": (
+            "dCelyvir delivers ICOCAV17 inside canine mesenchymal stem cells, so cell-mediated "
+            "shielding was PART OF THE TESTED ARM and still gave only 3/9 tumour reach. Proposing "
+            "'shield the vector' as the forward arm would be proposing what already failed."
+        ),
+        "the_named_forward_arm": (
+            "Serotype switching away from canine adenovirus, against which dogs are routinely "
+            f"vaccinated, to raise tumour reach by about {fold:.1f}-fold from "
+            f"{MEASURED_VECTOR_TUMOUR_REACH:.2f} to {REQUIRED_VECTOR_REACH:.2f}."
+        ),
+        "closes_on_relaxed_bar": False,
+        "closes_on_strict_bar": False,
+        "why_it_does_not_close": (
+            "The required fold-improvement is named and quantified but NO canine study measures "
+            "tumour reach for a non-CAV serotype, and the one shielding strategy that was tested "
+            "did not deliver it. A forward margin cannot be computed from an unmeasured reach, so "
+            "this route is reported OPEN on the arm rather than closed. Invariant 7 forbids "
+            "promoting it, and report 304's own discriminator classes it as an effector-reach "
+            "failure."
+        ),
+        "falsifier": (
+            "A canine glioma series using a non-CAV-serotype oncolytic vector that still recovers "
+            "virus from fewer than half of tumours at necropsy would close this arm off entirely."
         ),
     }

@@ -10465,3 +10465,39 @@ are separated by spatial clustering of survivors, which this model cannot decide
 **The CNS obstruction is at the vector, not the barrier.** Cloquell 2022 (PMID 36600663):
 ICOCAV17 circulated in 9/10 dogs, reached 3/9 tumours, particle counts tracking anti-CAV
 antibody. The forward arm is vector shielding or serotype switching.
+
+## Report 305 — the four unsearched routes, searched
+
+Report 304 classed four routes `CLASS_ARGUMENT_ONLY` with the words "no canine study was found".
+**No search was run** — the same error the report-303 scrub was written to remove. Searching all
+four changed two: **6 / 2 / 4 becomes 8 closed / 2 partial / 2 class-argument-only.**
+
+- **oral_scc closes** — Sharma 2021 (PMID 33772819): 25 juvenile dogs, **surgery alone**, no
+  recurrence or metastasis in any, median disease-specific survival not reached. The same search
+  showed radiation is the wrong arm: 28.4% osteoradionecrosis, significantly associated with SCC.
+- **multiple_myeloma closes** — Jimeno Sandoval 2025 (PMID 39842084): recurrence driven by
+  **margin, distance and surgeon experience**, not genotype.
+- **leukemia / insulinoma L4** stay open as **searched** negatives: the BCR-ABL hits are all human
+  CML papers (invariant 2 makes human data transfer input only).
+
+### Fraction size, not total dose, is the lever
+
+Report 304 said nasal carcinoma cannot close because 67 Gy is undeliverable. Right about dose,
+wrong about the conclusion — it priced one schedule. Extra log-kill required from a second arm:
+
+| schedule | total | α=0.25 | α=0.30 |
+|---|---|---|---|
+| 10 × 4.2 Gy | 42 Gy | 3.80 | 2.51 |
+| **5 × 8 Gy** | **40 Gy** | 2.46 | **0.90** |
+| 3 × 10 Gy | 30 Gy | 3.76 | 2.46 |
+
+**Nasal closes on the relaxed bar, fails strict** (α unmeasured in canine sinonasal; the 28.4%
+osteoradionecrosis rate is the competing constraint, and normal-tissue tolerance is not modelled).
+
+### The CNS route is reported OPEN
+
+The obstruction is **humoral clearance, not the blood–brain barrier** — the vector was in the
+blood of 9/10 dogs and absent from 6/9 tumours. And the obvious arm is **already ruled out**:
+dCelyvir carries the virus inside mesenchymal stem cells, so shielding was in the failed arm.
+Serotype switching needs a 2.7× rise in reach; no canine study measures it, so no margin exists
+and the route is not promoted.

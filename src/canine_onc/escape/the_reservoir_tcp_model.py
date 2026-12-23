@@ -108,8 +108,15 @@ ALPHA_SENSITIVITY_BRACKET_PER_GY: tuple[float, float] = (0.3, 0.9)
 # Tumour-control probability required to call a reservoir eradicated. ASSUMPTION, stated.
 TCP_TARGET: float = 0.9
 
-# Collects 3.6e12 decays/kg per MBq*h/g and 1.602e-13 J/MeV (report 299, pinned there).
-_GY_PER_MBQH_PER_G_PER_MEV: float = 0.5767
+# Collects 3.6e12 decays/kg per MBq*h/g and 1.602e-13 J/MeV. Report 299's dosimetry module
+# OWNS this constant and pins it against the textbook Y-90 figure; importing it rather than
+# restating 0.5767 here keeps the two from drifting. Report 305 caught the duplicate: the
+# repository's own duplicate_ownership() detector flagged it, and the repo convention is to fix
+# the duplication rather than repin the detector (report 295 set that precedent).
+from canine_onc.escape.the_reservoir_dosimetry_model import (
+    _GY_PER_MBQH_PER_G_PER_MEV,
+)
+
 _ALPHA_RBE: float = 3.0
 
 

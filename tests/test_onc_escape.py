@@ -39702,3 +39702,103 @@ def test_304_cited_pmids_resolve_in_the_fixture() -> None:
     for r in GAP_ROUTES:
         if r.canine_pmid:
             assert r.canine_pmid in fixture, f"{r.disease}: PMID {r.canine_pmid} not in fixture"
+
+
+# ---------------------------------------------------------------------------
+# Report 305: the four unsearched routes are searched; the two partials priced.
+# ---------------------------------------------------------------------------
+
+
+def test_305_the_searched_routes_closed_on_real_canine_evidence() -> None:
+    """Report 304 wrote 'no canine study was found' WITHOUT SEARCHING. Two of four close."""
+    from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
+
+    by = {(r.disease, r.mech_id): r for r in GAP_ROUTES}
+    oral = by[("oral_scc", "M21_no_molecular_resistance_mechanism_established")]
+    assert oral.verdict == "CLOSED_EFFECTOR_UNOBSTRUCTED"
+    assert oral.canine_pmid == "33772819"
+    assert "25 juvenile dogs" in oral.canine_finding
+    assert "NOT REACHED" in oral.canine_finding
+    # The radiation arm must be named as the WRONG arm for this disease.
+    assert "39478420" in oral.canine_finding and "28.4%" in oral.canine_finding
+
+    mm = by[("multiple_myeloma", "M21_no_molecular_driver_established")]
+    assert mm.verdict == "CLOSED_EFFECTOR_UNOBSTRUCTED"
+    assert mm.canine_pmid == "39842084"
+    assert "INCOMPLETE SURGICAL MARGINS" in mm.canine_finding
+
+
+def test_305_the_remaining_two_record_a_searched_negative_not_an_assumption() -> None:
+    """Invariant 1: a negative result must say it was looked for."""
+    from canine_onc.escape.the_open_escapes_close_per_disease import GAP_ROUTES
+
+    remaining = [r for r in GAP_ROUTES if r.verdict == "CLASS_ARGUMENT_ONLY"]
+    assert len(remaining) == 2
+    assert {r.disease for r in remaining} == {"leukemia", "insulinoma"}
+    for r in remaining:
+        assert "searched at report 305" in r.canine_finding
+        assert "SEARCHED negative result" in r.canine_finding
+        assert "not an assumed absence" in r.canine_finding
+    # Leukemia's must record WHY the hits do not count: they are human papers.
+    leuk = next(r for r in remaining if r.disease == "leukemia")
+    assert "HUMAN CML" in leuk.canine_finding
+    assert "Invariant 2" in leuk.canine_finding
+
+
+def test_305_verdict_tally_moved_for_a_reason() -> None:
+    """6/2/4 becomes 8/2/2, and only because two searches returned canine evidence."""
+    from canine_onc.escape.the_open_escapes_close_per_disease import per_disease_verdicts
+
+    v = per_disease_verdicts()
+    assert v["n_closed"] == 8
+    assert v["n_partial"] == 2
+    assert v["n_class_argument_only"] == 2
+    assert v["n_closed"] + v["n_partial"] + v["n_class_argument_only"] == 12
+
+
+def test_305_fraction_size_not_total_dose_is_the_lever() -> None:
+    """Report 304 priced one schedule and called it a dose ceiling. It is a fractionation gap."""
+    from canine_onc.escape.the_open_escapes_close_per_disease import the_second_arm_requirement
+
+    r = the_second_arm_requirement()
+    rows = {(x["dose_per_fraction_gy"], x["alpha_per_gy"]): x for x in r["rows"]}
+    conventional = rows[(4.2, 0.30)]["extra_log_kill_required"]
+    sbrt = rows[(8.0, 0.30)]["extra_log_kill_required"]
+    # Less total dose, far less residual requirement.
+    assert rows[(8.0, 0.30)]["total_gy"] < rows[(4.2, 0.30)]["total_gy"]
+    assert sbrt < conventional
+    assert sbrt < 1.0, "the SBRT schedule should bring the gap within one agent's reach"
+    assert conventional > 2.0
+    assert "fractionation problem" in r["the_finding"]
+    # Relaxed bar closes; strict does not, because alpha is unmeasured in canine sinonasal.
+    assert r["closes_on_relaxed_bar"] is True
+    assert r["closes_on_strict_bar"] is False
+    assert "not measured" in r["why_strict_fails"]
+    # Hypofractionation is not free and the model must say so.
+    assert "28.4%" in r["falsifier"]
+
+
+def test_305_the_cns_route_is_reported_open_not_promoted() -> None:
+    """The obvious arm was already inside the failed arm, so it cannot be proposed as the fix."""
+    from canine_onc.escape.the_open_escapes_close_per_disease import the_cns_arm_requirement
+
+    c = the_cns_arm_requirement()
+    assert c["closes_on_relaxed_bar"] is False
+    assert c["closes_on_strict_bar"] is False
+    assert c["measured_tumour_reach"] == pytest.approx(1.0 / 3.0)
+    assert c["fold_improvement_required"] == pytest.approx(2.7)
+    # The obstruction must be located at clearance, not the barrier.
+    assert "not the blood-brain barrier" in c["the_obstruction_is_located"]
+    # And the module must refuse to propose what was already tested and failed.
+    assert "already failed" in c["the_obvious_arm_is_already_ruled_out"]
+    assert "mesenchymal stem cells" in c["the_obvious_arm_is_already_ruled_out"]
+    assert "forbids" in c["why_it_does_not_close"]
+
+
+def test_305_cited_pmids_resolve() -> None:
+    """No fabricated citations in the newly closed routes."""
+    from canine_onc.escape.citation_fidelity_audit import load_pubmed_record_fixture
+
+    fixture = load_pubmed_record_fixture()
+    for pmid in ("33772819", "39842084", "39478420"):
+        assert pmid in fixture
