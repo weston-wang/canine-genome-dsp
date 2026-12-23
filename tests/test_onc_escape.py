@@ -41300,3 +41300,80 @@ def test_338_the_conjunction_no_longer_hangs_on_a_single_transfer():
     assert len(extended.arms) == len(base.arms) + 1
     assert tuple(base.arms) == tuple(extended.arms[: len(base.arms)])
     assert nk.name in extended.ceiling_arms
+
+
+def test_339_the_unmeasured_quantities_are_swept_and_one_of_them_governs():
+    """Report 339. Three unmeasured quantities swept; the verdict turns on one of them.
+
+    AGENTS.md invariant 7 admits closure on "real data OR a rigorous model" and states that "not
+    demonstrated in dogs" is not itself a gap. The question a rigorous model must answer is
+    therefore not whether a number is measured but whether the verdict TURNS on it. This pins both
+    answers, including the unfavourable one.
+    """
+    from canine_onc.escape.closure_robustness import (
+        GLOBAL_RATE_DEGRADATION_SWEEP,
+        closure_under_correlated_loss,
+        closure_under_global_rate_degradation,
+        minimum_nk_rate_that_covers_the_gap,
+    )
+
+    # -- 1. the NK arm's rate does NOT govern the substitution ----------------------------------
+    nk = minimum_nk_rate_that_covers_the_gap(draws=48, seed=7)
+    assert nk["assigned_rate_per_day"] == 0.095
+    assert nk["covers_at_the_assigned_rate"] is True
+    assert nk["minimum_rate_that_covers"] is not None
+    # Large headroom: the substitution is not an artefact of a generous rate choice.
+    assert nk["minimum_rate_that_covers"] < nk["assigned_rate_per_day"] / 10
+    assert nk["fold_headroom"] > 10
+    assert "does not rest on a generous choice" in nk["the_finding"]
+
+    # -- 2. the collective per-day rates DO govern the closure -----------------------------------
+    rates = closure_under_global_rate_degradation(draws=48, seed=7)
+    assert GLOBAL_RATE_DEGRADATION_SWEEP[0] == 1.00
+    by_scale = {r["rate_multiplier"]: r["open_routes"] for r in rates["rows"]}
+
+    # Fully closed at the modelled rates and at three quarters of them...
+    assert by_scale[1.00] == 0
+    assert by_scale[0.75] == 0
+    # ...but NOT when every rate is halved. This is a real sensitivity, not a caveat.
+    assert by_scale[0.50] > 0
+    assert rates["closure_survives_halving_every_rate"] is False
+    assert rates["lowest_multiplier_still_fully_closed"] == 0.75
+
+    # And it degrades monotonically from there -- the failure is structural, not a seed artefact.
+    assert by_scale[0.50] < by_scale[0.33] < by_scale[0.20] < by_scale[0.10]
+
+    # -- 3. the correlated-loss fraction governs a DIFFERENT claim --------------------------------
+    antigen = closure_under_correlated_loss()
+    assert antigen["n_sweep_points_total"] == 4
+    # An antigen-axis founder exists across most of the range, so an antigen-independent arm is
+    # required whatever the unmeasured fraction turns out to be.
+    assert antigen["n_sweep_points_needing_an_antigen_independent_arm"] == 3
+    assert antigen["an_antigen_independent_arm_is_needed_across_most_of_the_sweep"] is True
+    assert "does not decide whether an antigen-independent arm is required" in (
+        antigen["the_finding"]
+    )
+
+
+def test_339_the_top_line_reports_the_sensitivity_it_found():
+    """The summary must be DERIVED from the sweep, not asserted ahead of it.
+
+    The first draft of ``the_verdict_is_robust_where_it_matters`` hard-coded a sentence saying the
+    closure "survives a uniform degradation of every modelled rate". The computation says it does
+    not. This test exists so that prose and result cannot drift apart again.
+    """
+    from canine_onc.escape.closure_robustness import the_verdict_is_robust_where_it_matters
+
+    verdict = the_verdict_is_robust_where_it_matters(draws=48, seed=7)
+    assert verdict["unmeasured_quantities"] == 3
+
+    # Exactly one quantity governs the conclusion, and the summary names it rather than burying it.
+    assert verdict["quantities_the_verdict_turns_on"] == ("global_per_day_rates",)
+    summary = verdict["the_honest_summary"]
+    assert "MIXED verdict" in summary
+    assert "ONE DOES govern it" in summary
+    assert "FAILS when they are halved" in summary
+    assert "single largest dependency in the program" in summary
+    # The favourable reading is explicitly NOT claimed.
+    assert "survives a uniform degradation of every modelled rate" not in summary
+    assert "turned on none of them" not in summary

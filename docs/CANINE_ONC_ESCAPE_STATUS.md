@@ -10765,3 +10765,13 @@ first-in-dog clinical trial) and records the deliberate exclusion of samarium Sm
 `closure_no_longer_rests_on_a_transfer()` establishes that the NK arm covers all 16 routes the
 transfer-anchored adhesion blocker uniquely covered, so no single forward arm is irreplaceable any
 more.
+
+## Report 339 — robustness of the all-22 closure
+
+`closure_robustness` sweeps the three quantities the package cannot measure.
+`minimum_nk_rate_that_covers_the_gap()` bisects the NK arm's rate (24-fold headroom),
+`closure_under_global_rate_degradation()` scales every arm's rate at once (closure fails at 0.5x),
+and `closure_under_correlated_loss()` wires report 337's sweep into a closure statement. The top
+line `the_verdict_is_robust_where_it_matters()` derives its summary from the computed results
+rather than asserting one, after a first draft hard-coded a favourable sentence the computation
+contradicted.

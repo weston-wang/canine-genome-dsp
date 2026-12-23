@@ -219,6 +219,13 @@ from canine_onc.escape.closure_guard_audit import (
     the_guards_that_do_not_hold,
     what_actually_blocks_a_false_closure,
 )
+from canine_onc.escape.closure_robustness import (
+    GLOBAL_RATE_DEGRADATION_SWEEP,
+    closure_under_correlated_loss,
+    closure_under_global_rate_degradation,
+    minimum_nk_rate_that_covers_the_gap,
+    the_verdict_is_robust_where_it_matters,
+)
 from canine_onc.escape.cns_kinetics import (
     BRAIN_EQUILIBRATION_MINUTES,
     DECOMPOSITION_HALF_LIFE_MINUTES,
@@ -5491,6 +5498,7 @@ __all__ = [
     "GENEROUS_SPEED_UM_PER_MIN",
     "GLIOMA_DOUBLING_TIME_SWEEP_DAYS",
     "GLIOMA_TAM_FRACTION",
+    "GLOBAL_RATE_DEGRADATION_SWEEP",
     "GLUCOCORTICOID_ARM",
     "GLUCOCORTICOID_KILL_IS_NOT_CYCLE_GATED",
     "GLUCOCORTICOID_P53_INDEPENDENCE",
@@ -6978,6 +6986,8 @@ __all__ = [
     "closure_grid",
     "closure_no_longer_rests_on_a_transfer",
     "closure_requires_one_product",
+    "closure_under_correlated_loss",
+    "closure_under_global_rate_degradation",
     "closures_resting_on_stipulated_inputs",
     "cns_access_does_not_depend_on_the_rate",
     "cns_burden_at_presentation",
@@ -7727,6 +7737,7 @@ __all__ = [
     "minimum_count_for_clearance_to_meet_the_bar",
     "minimum_feasible_duty_cycle",
     "minimum_marking_fraction_at_interval",
+    "minimum_nk_rate_that_covers_the_gap",
     "minimum_penetration_that_clears_the_ceiling",
     "minimum_phagocytic_rate_that_closes_l4",
     "missing_arm",
@@ -8985,6 +8996,7 @@ __all__ = [
     "the_urothelial_paths_claim",
     "the_verdict_asymmetry_is_an_audit_artefact",
     "the_verdict_is_earned_not_asserted",
+    "the_verdict_is_robust_where_it_matters",
     "the_verdict_is_unchanged",
     "the_viroimmunotherapy_arm_does_not_close_l6",
     "the_wiring_performed",

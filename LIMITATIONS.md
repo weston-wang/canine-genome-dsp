@@ -8391,3 +8391,22 @@ dogs it improved lameness in 63% but gave median survival 93-100 d against 134 d
 amputation-only cohort of 162 dogs, not significantly different (PMID 17571994). An agent that does
 not extend survival cannot be priced with a kill rate. This is the second canine therapy here whose
 historical-cohort comparison came out null.
+
+## Report 339 — the all-22 closure turns on the modelled kill rates
+
+Three unmeasured quantities were swept. Two do not govern the verdict: the NK arm's per-day rate
+has 24-fold headroom (covers the gap down to 0.0039/day against 0.095 assigned), and the
+correlated-loss fraction decides whether dual antigen targeting helps rather than whether an
+antigen-independent arm is needed (a founder exists at 3 of 4 sweep points either way).
+
+THE THIRD DOES GOVERN IT. Multiplying every arm's per-day rate by a common factor, closure holds at
+1.00x and 0.75x and FAILS at 0.50x (14 routes re-open), degrading monotonically to 163 open at
+0.10x. The all-22 closure therefore tolerates about a quarter of collective error in the per-day
+rates and no more. Since no canine study reports a per-day log-kill at all, and every rate here was
+derived by converting a published response or survival figure into a per-day requirement under this
+lattice's assumptions, this is the single largest dependency in the program -- larger than the NK
+trial's missing concurrent control and larger than the antigen axis.
+
+A uniform multiplier explores one direction only: per-arm error, per-disease error and correlations
+between them are not swept, and Bliss additivity, the mutation-supply model and the trait set are
+held fixed.

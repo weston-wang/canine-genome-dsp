@@ -4462,6 +4462,13 @@
       "summary": "The load-bearing property of the all-22 closure -- antigen independence -- was supplied by one arm anchored on a transfer from normal-progenitor mobilisation. An RT-primed NK transfer arm anchored by a 10-dog canine clinical trial covers all 16 of its unique routes, so no single forward arm is irreplaceable. NK missing-self recognition means MHC-I loss licenses this arm rather than defeating it. Samarium Sm-153 is deliberately excluded as palliative-only.",
       "evidence": "Simulation ablation over a modelled trait lattice; canine PMIDs 29254507 (clinical trial, n=10, no concurrent control) and 17571994 (negative, n=35)",
       "falsified_by": "A controlled canine trial of adoptive NK transfer showing no benefit, or an in-vivo canine effector:target measurement far below the 10:1 ratio the cytotoxicity figure assumes"
+    },
+    "the_verdict_turns_on_the_rates": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/339_the_verdict_turns_on_the_rates.md",
+      "summary": "Three unmeasured quantities swept. The NK arm's rate (24-fold headroom) and the correlated-loss fraction do not govern the all-22 closure. The collective per-day kill rates DO: closure holds at 0.75x and fails at 0.50x, so it tolerates about a quarter of collective error and no more. Since no canine study reports a per-day log-kill, this is the program's single largest dependency.",
+      "evidence": "Parameter sweeps over the modelled trait lattice across all 22 diseases",
+      "falsified_by": "A per-arm or correlated error analysis showing a different breaking point, or any canine measurement of a per-day log-kill"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",
