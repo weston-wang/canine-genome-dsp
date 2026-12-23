@@ -727,6 +727,62 @@ def the_second_arm_requirement() -> dict[str, object]:
     }
 
 
+def the_closure_corner_audit() -> dict[str, object]:
+    """Check that no closure in this module rests on a favourable corner of a declared bracket.
+
+    Report 308 committed the corner-picking defect four times on one route: grading nasal's
+    closure at the best point of its alpha bracket, pricing two of five declared alpha points,
+    selecting the schedule by best case instead of worst, and reporting the resulting number as
+    the programme's answer. The repository has detectors for duplicate constants, citation
+    fidelity and prose-only values, and none for this. So the eleven closures were audited for
+    the same defect, and this function makes that audit permanent.
+
+    The structural finding is the reassuring one. **Every closed route here is graded on a named
+    canine finding, not on a model margin**, so there is no bracket for a corner to be picked
+    from. The defect could only ever have reached the ONE route with no canine finding to close
+    it -- the route that therefore needed a model -- which is also the one route that does not
+    close. A model margin is where corner-picking lives, and this module's closures do not use
+    one.
+
+    That is not a reason to trust the pattern and move on. It is a reason to pin it: a future
+    closure graded on a model, with no canine PMID behind it, is exactly the case this audit must
+    catch, and it will then be the first one. Such a closure is not thereby wrong -- invariant 7
+    permits closure by a rigorous model -- but it must carry its adverse corner, not its best.
+    """
+    closed = tuple(r for r in GAP_ROUTES if r.verdict.startswith("CLOSED"))
+    model_graded = tuple(r for r in closed if not r.canine_pmid)
+    arm = the_second_arm_requirement()
+    return {
+        "n_closed": len(closed),
+        "closed_on_a_named_canine_finding": tuple(
+            (r.disease, r.mech_id) for r in closed if r.canine_pmid
+        ),
+        "closed_on_a_model_margin": tuple((r.disease, r.mech_id) for r in model_graded),
+        "every_closure_is_data_graded": not model_graded,
+        # The one model-graded margin in this module belongs to the route that does NOT close,
+        # and it is graded at the adverse corner of the full declared bracket.
+        "the_one_model_margin_is_graded_adversely": (
+            arm["closes_on_relaxed_bar"] is False
+            and arm["n_alpha_points_priced"] == len(ALPHA_BRACKET_PER_GY)
+            and arm["adverse_corner_for_the_closing_schedule"]["alpha_per_gy"]
+            == min(ALPHA_BRACKET_PER_GY)
+        ),
+        "why_the_defect_could_not_reach_the_closures": (
+            "Corner-picking requires a bracket to pick a corner from, which requires a model "
+            "margin. Every closed route in this module is graded on whether a NAMED canine "
+            "finding shows the closing effector obstructed, so none carries such a margin. The "
+            "defect reached the single route that had no canine finding and therefore needed a "
+            "model -- nasal -- which is the route that does not close."
+        ),
+        "what_this_audit_must_catch_next": (
+            "A route closed with no canine PMID behind it, whose margin is computed at fewer "
+            "points than its bracket declares, or selected by best case rather than worst. "
+            "Invariant 7 permits closure by a rigorous model, so such a route is not wrong by "
+            "construction -- but it must be graded at its adverse corner."
+        ),
+    }
+
+
 def the_tally_under_both_bars() -> dict[str, object]:
     """Report the twelve routes under BOTH closure bars, because this programme adopted one.
 

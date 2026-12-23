@@ -8224,3 +8224,13 @@ Result: the best schedule (5 x 8 Gy) closes at only TWO of five declared alpha p
 the top of the bracket, and needs 5.59 logs at alpha = 0.15 -- a ~390,000-fold shortfall.
 Radiation alone closes nasal only if canine sinonasal alpha is at or above 0.30. Nobody has
 measured it. This is a definitive negative result, not a parameter-sensitivity note.
+
+## Report 308 — corner-picking now has a detector
+
+The repository had detectors for duplicate constants, citation fidelity and prose-only values,
+and none for a closure graded at the favourable corner of a declared bracket -- a defect report
+308 committed four times on one route. `the_closure_corner_audit()` closes that hole.
+
+Audit result: all eleven closures are graded on named canine findings, none on a model margin, so
+the defect could not have inflated any of them. The one model margin in the module belongs to the
+route that does NOT close, and is graded at the adverse end of the full declared bracket.

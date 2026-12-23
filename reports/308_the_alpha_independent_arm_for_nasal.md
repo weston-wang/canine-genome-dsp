@@ -238,3 +238,24 @@ route only if canine sinonasal α is at or above 0.30, and nobody has measured i
 That is a definitive negative result rather than a parameter-sensitivity note, and this
 repository treats negative results as first-class output. It states exactly what would have to be
 true for the route to close, and exactly how far from closure it sits if that condition fails.
+
+## Auditing the eleven closures for the same defect
+
+Having committed corner-picking four times on one route, the obvious question is whether it
+reached the other eleven. It did not, and the reason is structural rather than lucky.
+
+**Every closed route in this module is graded on a named canine finding, not on a model margin.**
+All eleven carry a canine PMID. Corner-picking requires a bracket to pick a corner from, which
+requires a model margin — so there was no corner available to pick. The defect could only ever
+have reached the single route with no canine finding to close it, the route that therefore
+*needed* a model: nasal. Which is the route that does not close.
+
+That is worth stating precisely because it cuts both ways. The eleven closures are immune to this
+defect class by construction. The one route that required the model route of invariant 7 is the
+one where the grading can go wrong, and it did — four times — before the bracket was priced in
+full.
+
+`the_closure_corner_audit()` pins this. What it must catch next is a closure graded on a model
+with no canine PMID behind it, whose margin is computed at fewer points than its bracket declares
+or selected by best case rather than worst. Such a closure is not wrong by construction —
+invariant 7 permits closure by a rigorous model — but it must carry its adverse corner.

@@ -10659,3 +10659,16 @@ Residual logs for 5 x 8 Gy, the minimax-best schedule: 5.59 / 4.02 / 2.46 / 0.90
 alpha 0.15 -> 0.40. It CLOSES AT TWO OF FIVE declared points, both at the top of the bracket.
 Radiation alone closes nasal only if canine sinonasal alpha is >= 0.30, which is unmeasured.
 Definitive negative result; nasal closes on NEITHER bar.
+
+### Report 308 — the eleven closures audited for corner-picking
+
+After committing the defect four times on nasal, the eleven closures were audited for it.
+`the_closure_corner_audit()` pins the result: ALL ELEVEN are graded on a named canine finding and
+carry a canine PMID; NONE rests on a model margin. Corner-picking requires a bracket, which
+requires a model margin, so the defect could only reach the one route with no canine finding to
+close it -- nasal, which needed a model and does not close.
+
+The audit must catch next: a closure graded on a model with no canine PMID, whose margin is
+computed at fewer points than its bracket declares or selected by best case rather than worst.
+Invariant 7 permits closure by a rigorous model, so such a route is not wrong by construction --
+but it must carry its adverse corner.

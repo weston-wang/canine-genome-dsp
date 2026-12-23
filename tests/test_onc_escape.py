@@ -40289,3 +40289,46 @@ def test_308_both_bars_are_reported_and_neither_is_hidden() -> None:
     nasal = next(r for r in GAP_ROUTES if r.disease == "nasal_carcinoma")
     assert nasal.verdict == "PARTIAL_EFFECTOR_OBSTRUCTED"
     assert "never a silent promotion" in t["no_verdict_was_rewritten"]
+
+
+def test_308_no_closure_rests_on_a_favourable_corner() -> None:
+    """The corner-picking defect is pinned, after it was committed four times on one route.
+
+    Report 308 graded nasal's closure at the best point of its alpha bracket, priced two of
+    five declared points, selected the schedule by best case instead of worst, and reported the
+    result as the programme's answer. The repository has detectors for duplicate constants,
+    citation fidelity and prose-only values and none for this, so the eleven closures were
+    audited for the same defect and the audit is pinned here.
+
+    The structural finding: corner-picking requires a bracket, which requires a model margin.
+    Every closed route in this module is graded on a named canine finding instead, so the defect
+    could only reach the one route that needed a model -- which is the one that does not close.
+    """
+    from canine_onc.escape.the_open_escapes_close_per_disease import (
+        ALPHA_BRACKET_PER_GY,
+        GAP_ROUTES,
+        the_closure_corner_audit,
+        the_second_arm_requirement,
+    )
+
+    a = the_closure_corner_audit()
+    assert a["n_closed"] == 11
+    assert len(a["closed_on_a_named_canine_finding"]) == 11
+    assert a["closed_on_a_model_margin"] == ()
+    assert a["every_closure_is_data_graded"] is True
+
+    # Every closed route must carry a canine PMID. A closure with none would rest on a model,
+    # and a model margin is where a corner can be picked.
+    for r in GAP_ROUTES:
+        if r.verdict.startswith("CLOSED"):
+            assert r.canine_pmid, f"{r.disease}/{r.mech_id} closes with no canine finding"
+
+    # The one model margin in the module belongs to the route that does NOT close, and it is
+    # graded at the adverse end of the FULL declared bracket -- not a narrowed one.
+    assert a["the_one_model_margin_is_graded_adversely"] is True
+    arm = the_second_arm_requirement()
+    assert arm["n_alpha_points_priced"] == len(ALPHA_BRACKET_PER_GY)
+    assert arm["adverse_corner_for_the_closing_schedule"]["alpha_per_gy"] == min(
+        ALPHA_BRACKET_PER_GY
+    )
+    assert arm["closes_on_relaxed_bar"] is False
