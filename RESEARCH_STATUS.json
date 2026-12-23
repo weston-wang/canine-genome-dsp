@@ -4455,6 +4455,13 @@
       "summary": "Closes report 315's single-antigen-lattice limitation with a parallel 128-state lattice. A second antigen target is worth everything or nothing depending on the correlated-loss fraction: nothing at full correlation, abolishing the axis at full independence, and still leaving an escape founder at 90% independence. The hemangiosarcoma hole was a real lattice artefact, but removing it converts a certain escape route into a conditional one rather than into no route.",
       "evidence": "Closed-form founder arithmetic over a modelled mutation-supply model; no canine measurement of double-antigen-negative frequency exists",
       "falsified_by": "A canine measurement of how often two targeted antigens are lost together versus separately"
+    },
+    "the_conjunction_no_longer_hangs_on_a_transfer": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/338_the_conjunction_no_longer_hangs_on_a_transfer.md",
+      "summary": "The load-bearing property of the all-22 closure -- antigen independence -- was supplied by one arm anchored on a transfer from normal-progenitor mobilisation. An RT-primed NK transfer arm anchored by a 10-dog canine clinical trial covers all 16 of its unique routes, so no single forward arm is irreplaceable. NK missing-self recognition means MHC-I loss licenses this arm rather than defeating it. Samarium Sm-153 is deliberately excluded as palliative-only.",
+      "evidence": "Simulation ablation over a modelled trait lattice; canine PMIDs 29254507 (clinical trial, n=10, no concurrent control) and 17571994 (negative, n=35)",
+      "falsified_by": "A controlled canine trial of adoptive NK transfer showing no benefit, or an in-vivo canine effector:target measurement far below the 10:1 ratio the cytotoxicity figure assumes"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

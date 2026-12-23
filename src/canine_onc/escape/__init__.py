@@ -53,6 +53,13 @@ from canine_onc.escape.antibody_pharmacodynamics import (
     obtainable_after_measured_ceiling,
     sweep_l9_on_measured_depletion,
 )
+from canine_onc.escape.antigen_independent_canine_arms import (
+    ANTIGEN_INDEPENDENT_CANINE_ARMS,
+    CANINE_NK_CYTOTOXICITY_AT_10_TO_1,
+    SAMARIUM_153_DID_NOT_EXTEND_SURVIVAL_IN_DOGS,
+    closure_no_longer_rests_on_a_transfer,
+    extend_with_antigen_independent_canine_arms,
+)
 from canine_onc.escape.antigen_independent_stack import (
     ONCOLYTIC_MEASURED_KILL_PER_DAY,
     STACK_CONSTRAINTS,
@@ -5026,6 +5033,7 @@ __all__ = [
     "ANCHORED_SURVIVAL",
     "ANTIBODY_CSF_SERUM_RATIOS",
     "ANTIBODY_DEPLETION_TIMEPOINTS",
+    "ANTIGEN_INDEPENDENT_CANINE_ARMS",
     "ANTIGEN_LOSS_RATE_PER_DIVISION",
     "ANTIGEN_LOSS_SWEEP",
     "ANTI_CANINE_CD20_CLONES",
@@ -5193,6 +5201,7 @@ __all__ = [
     "CANINE_NEURAL_INVOLVEMENT_SECONDARY_FRACTION",
     "CANINE_NEUROLYMPHOMATOSIS_REPORTS",
     "CANINE_NK_CLINICAL",
+    "CANINE_NK_CYTOTOXICITY_AT_10_TO_1",
     "CANINE_NK_KILL_FRACTIONS",
     "CANINE_NK_TRIAL_PROTOCOL",
     "CANINE_NL_CASES",
@@ -5969,6 +5978,7 @@ __all__ = [
     "RZECHORZEK_BODY_WEIGHT_RANGE_KG",
     "RZECHORZEK_SCANS",
     "SALT_BRIDGES",
+    "SAMARIUM_153_DID_NOT_EXTEND_SURVIVAL_IN_DOGS",
     "SANCTUARY_BURDEN_SWEEP",
     "SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL",
     "SAPHENOUS_DRY_WEIGHT_FLOW_ML_PER_MIN_PER_G",
@@ -6966,6 +6976,7 @@ __all__ = [
     "closure_condition",
     "closure_for_route",
     "closure_grid",
+    "closure_no_longer_rests_on_a_transfer",
     "closure_requires_one_product",
     "closures_resting_on_stipulated_inputs",
     "cns_access_does_not_depend_on_the_rate",
@@ -7397,6 +7408,7 @@ __all__ = [
     "exhaustive_subset_search",
     "expansion_duration_claim",
     "expansion_rate_per_day",
+    "extend_with_antigen_independent_canine_arms",
     "extend_with_forward_candidates",
     "extrusion_relocates_part_of_the_burden",
     "failing",

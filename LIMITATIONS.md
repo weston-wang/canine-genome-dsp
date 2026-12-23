@@ -8370,3 +8370,24 @@ At full independence the axis is abolished: no double-negative founder exists in
 at 90% independence a founder still exists (about 3 cells), so the route closes only in the limit.
 Any appreciable shared-loss mechanism keeps it open, and no canine study reports a
 double-antigen-negative frequency in a spontaneous tumour.
+
+## Report 338 — the conjunction no longer hangs on a single transfer
+
+The closure of all 22 diseases rested on ONE load-bearing arm, load-bearing for antigen
+independence alone, anchored by a transfer from normal-progenitor mobilisation (PMID 16105977).
+An RT-primed autologous NK transfer arm, anchored by a canine clinical trial (PMID 29254507: 10
+dogs with spontaneous osteosarcoma, 5 metastasis-free at the 6-month endpoint, ~80% in-vitro
+cytotoxicity at E:T >=10:1, 19-fold expansion), covers all 16 of the routes that arm uniquely
+covered. With both present neither is individually irreplaceable, so the single point of failure
+is removed. NK missing-self recognition means MHC-I loss LICENSES this arm -- the one mechanism in
+the package whose trigger is the other arms' failure mode.
+
+What changed is WHICH evidence carries the load, not how strong it is: ten dogs with no concurrent
+control is still ten dogs with no concurrent control, the per-day rate is modelled, and the 80%
+figure is in vitro at a favourable effector:target ratio.
+
+Samarium Sm 153 lexidronam is antigen-independent and licensed and is deliberately EXCLUDED: in 35
+dogs it improved lameness in 63% but gave median survival 93-100 d against 134 d for a historical
+amputation-only cohort of 162 dogs, not significantly different (PMID 17571994). An agent that does
+not extend survival cannot be priced with a kill rate. This is the second canine therapy here whose
+historical-cohort comparison came out null.

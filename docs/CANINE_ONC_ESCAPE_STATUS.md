@@ -10756,3 +10756,12 @@ two, with `AntigenTargeting` (which refuses to let an arm's targets disagree wit
 untouched and both are reported side by side. Headline: a second target is worth everything or
 nothing depending on the unmeasured correlated-loss fraction, and at 90% independence an escape
 founder still exists.
+
+## Report 338 — a canine-trial-anchored antigen-independent arm
+
+`antigen_independent_canine_arms` adds an RT-primed autologous NK transfer arm (PMID 29254507, a
+first-in-dog clinical trial) and records the deliberate exclusion of samarium Sm 153 lexidronam
+(PMID 17571994, palliative with no survival difference against a historical cohort).
+`closure_no_longer_rests_on_a_transfer()` establishes that the NK arm covers all 16 routes the
+transfer-anchored adhesion blocker uniquely covered, so no single forward arm is irreplaceable any
+more.

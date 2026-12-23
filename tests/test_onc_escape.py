@@ -41224,3 +41224,79 @@ def test_337_the_second_antigen_axis_is_worth_everything_or_nothing():
     assert "did not disappear" in hsa["the_finding"]
     assert "nothing" in hsa["what_would_settle_it"].lower()
     assert "Not a measurement" in delta["what_this_is_not"]
+
+
+def test_338_the_conjunction_no_longer_hangs_on_a_single_transfer():
+    """Report 338. A canine-trial-anchored antigen-independent arm relieves the transfer.
+
+    Reports 335-337 converged on one defect: the closure of all 22 diseases rested on a single
+    load-bearing arm, load-bearing for antigen independence alone, anchored by a transfer from
+    normal-progenitor mobilisation. This test pins the repair and the negative result that came
+    with it.
+    """
+    from canine_onc.escape.antigen_independent_canine_arms import (
+        ANTIGEN_INDEPENDENT_CANINE_ARMS,
+        CANINE_NK_CYTOTOXICITY_AT_10_TO_1,
+        SAMARIUM_153_DID_NOT_EXTEND_SURVIVAL_IN_DOGS,
+        closure_no_longer_rests_on_a_transfer,
+        extend_with_antigen_independent_canine_arms,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    # -- the NK arm, and why it is the right mechanism for THIS axis ----------------------------
+    assert len(ANTIGEN_INDEPENDENT_CANINE_ARMS) == 1
+    nk = ANTIGEN_INDEPENDENT_CANINE_ARMS[0]
+    assert "NK" in nk.name
+    # Anchored by a canine CLINICAL TRIAL, not a transfer and not a cell line.
+    assert "29254507" in nk.source
+    assert "CANINE CLINICAL TRIAL" in nk.source
+    assert "TEN dogs" in nk.source and "FIVE metastasis-free" in nk.source
+    # The limits travel with the claim.
+    assert "NO concurrent control" in nk.source
+
+    # Missing-self: MHC-I loss LICENSES this arm. This is the property the whole conjunction needs.
+    assert nk.defeated_by_antigen_loss is False
+    assert nk.defeated_by_chemo_resistance is False
+    assert nk.defeated_by_plasticity is False
+    assert nk.quiescent_retention == 1.00
+    assert nk.momp_dependent is False
+    assert nk.rests_on_a_ceiling is True
+    # The modelled per-day rate sits far below the in-vitro cytotoxicity ceiling.
+    assert CANINE_NK_CYTOTOXICITY_AT_10_TO_1 == 0.80
+    assert nk.kill_per_day < CANINE_NK_CYTOTOXICITY_AT_10_TO_1 / 2
+
+    # -- the negative result is recorded, not quietly omitted -----------------------------------
+    assert SAMARIUM_153_DID_NOT_EXTEND_SURVIVAL_IN_DOGS is True
+    # Sm-153 is antigen-independent and licensed, and is deliberately NOT an arm.
+    assert not any("amarium" in a.name or "153" in a.name for a in ANTIGEN_INDEPENDENT_CANINE_ARMS)
+
+    # -- the repair, measured -------------------------------------------------------------------
+    result = closure_no_longer_rests_on_a_transfer(draws=48, seed=7)
+    assert result["open_with_all_six_forward"] == 0
+    assert result["open_without_the_transfer_anchored_arm"] == 16
+    assert result["the_gap_it_leaves"] == 16
+
+    # The canine-trial-anchored arm covers every one of those 16 routes.
+    assert result["routes_the_nk_arm_recovers"] == 16
+    assert result["open_with_nk_instead"] == 0
+    assert result["nk_covers_the_gap"] is True
+
+    # And with both present, NEITHER is individually irreplaceable -- which is what removes the
+    # single point of failure. Two independent arms now carry the load-bearing property.
+    assert result["open_with_both"] == 0
+    assert result["no_single_arm_is_now_irreplaceable"] is True
+
+    # It is not a universal arm: alone it leaves most routes open.
+    assert result["open_with_nk_alone"] == 91
+
+    # The honest framing is pinned: what changed is WHICH evidence carries the load, not how
+    # strong that evidence is. Ten dogs without a concurrent control remains ten dogs.
+    assert "not how strong that evidence is" in result["what_this_is_not"]
+    assert "still ten dogs with no concurrent control" in result["the_finding"]
+
+    # -- the extender leaves the licensed program intact ----------------------------------------
+    base = PROGRAM_ARM_SETS["osteosarcoma"]()
+    extended = extend_with_antigen_independent_canine_arms(base)
+    assert len(extended.arms) == len(base.arms) + 1
+    assert tuple(base.arms) == tuple(extended.arms[: len(base.arms)])
+    assert nk.name in extended.ceiling_arms
