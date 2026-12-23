@@ -8194,3 +8194,19 @@ Two things this does NOT license:
 
 Nasal remains PARTIAL on the strict bar. Its forward path is named, buildable and randomised --
 in the wrong tumour.
+
+## Report 308 correction — nasal's relaxed closure is withdrawn
+
+Report 305 reported nasal as closing on the relaxed bar. That grading used the FAVOURABLE corner
+of the alpha bracket: the 0.90 residual logs is the figure at alpha = 0.30, and the same 5 x 8 Gy
+schedule needs 2.46 logs at alpha = 0.25. Canine sinonasal alpha is unmeasured, so neither corner
+can be preferred on evidence.
+
+Grading a closure at the favourable end of an unmeasured parameter is corner-picking -- the
+defect report 304's uniform margin committed and report 303's TCP model avoided by requiring the
+worst corner. The grading now uses the adverse-alpha residual FOR THE CLOSING SCHEDULE (not the
+worst row across all schedules, which is a schedule nobody proposes).
+
+**Regraded, nasal closes on NEITHER bar, and the two tallies agree at 11 closed / 1 partial.**
+The corner dependence is reported, not buried: nasal would close if canine sinonasal alpha were
+0.30, and nobody has measured it.

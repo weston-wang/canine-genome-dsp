@@ -290,8 +290,12 @@ GAP_ROUTES: tuple[GapRoute, ...] = (
         "effector arrives at full prescribed dose and still does not sterilise, and the "
         "linear-quadratic model reproduces that at ordinary radiosensitivity. Report 305 found "
         "the fractionation lever (5 x 8 Gy leaves 0.90 residual logs at alpha 0.30 against 3.80 "
-        "for 10 x 4.2 Gy) and closed this route on the RELAXED bar, failing strict only because "
-        "canine sinonasal alpha is unmeasured. Report 308 asked the question report 307 used on "
+        "for 10 x 4.2 Gy) and reported closure on the RELAXED bar. Report 308 WITHDREW that: "
+        "the 0.90 figure is the residual at alpha = 0.30, the FAVOURABLE end of the bracket, and "
+        "the same 5 x 8 Gy schedule needs 2.46 logs at alpha = 0.25. Canine sinonasal alpha is "
+        "unmeasured, so neither end can be preferred on evidence and the closure is graded at "
+        "the adverse one, where it fails. This route closes on NEITHER bar. Report 305 failed "
+        "strict only because canine sinonasal alpha is unmeasured. Report 308 asked the question report 307 used on "
         "leukemia: is there an ALPHA-INDEPENDENT arm, one whose kill does not depend on the "
         "unmeasured parameter? Surgery is that arm, it has been tested in dogs, and it does NOT "
         "close the route. Bowles 2016 (PMID 25178539), 16 dogs given definitive fractionated "
@@ -620,6 +624,16 @@ def the_second_arm_requirement() -> dict[str, object]:
             )
     best = min(rows, key=lambda r: r["extra_log_kill_required"])
     worst = max(rows, key=lambda r: r["extra_log_kill_required"])
+    # Report 308: the quantity that should grade the closure is neither of the above. `worst`
+    # is the worst row across ALL schedules, which is the CONVENTIONAL schedule at adverse
+    # alpha -- a schedule nobody is proposing. What matters is the adverse-alpha residual for
+    # the schedule that actually minimises the residual: if the proposed schedule fails at the
+    # unfavourable end of its own bracket, the closure rests on choosing a corner.
+    _closing_schedule = best["schedule"]
+    adverse_for_closing_schedule = max(
+        (r for r in rows if r["schedule"] == _closing_schedule),
+        key=lambda r: r["extra_log_kill_required"],
+    )
     return {
         "clonogens": clonogens,
         "survivors_allowed_for_tcp_target": allowed,
@@ -635,7 +649,31 @@ def the_second_arm_requirement() -> dict[str, object]:
             "LESS total dose. Report 304's 'escalate to 67 Gy' framing priced one schedule and "
             "mistook a fractionation problem for a dose-ceiling problem."
         ),
-        "closes_on_relaxed_bar": best["extra_log_kill_required"] < 1.0,
+        # Report 308 correction. This keyed on best["extra_log_kill_required"], the most
+        # FAVOURABLE corner of the alpha bracket (0.90 logs at alpha 0.30). The same schedule
+        # needs 2.46 logs at alpha 0.25. Grading a closure at the best corner of a bracket is
+        # the defect report 304's uniform margin committed and report 303's TCP model avoids by
+        # requiring the WORST corner. A closure that holds only at the favourable end of an
+        # unmeasured parameter is not a closure; it is a hope with a number attached.
+        "closes_on_relaxed_bar": adverse_for_closing_schedule["extra_log_kill_required"] < 1.0,
+        "closes_on_relaxed_bar_at_the_best_corner_only": (
+            best["extra_log_kill_required"]
+            < 1.0
+            <= adverse_for_closing_schedule["extra_log_kill_required"]
+        ),
+        "adverse_corner_for_the_closing_schedule": adverse_for_closing_schedule,
+        "the_corner_dependence": (
+            f"The closing schedule is {_closing_schedule}. At the favourable corner (alpha = "
+            f"{best['alpha_per_gy']:.2f}) its residual is {best['extra_log_kill_required']:.2f} "
+            "logs, within one agent's reach. At the adverse corner (alpha = "
+            f"{adverse_for_closing_schedule['alpha_per_gy']:.2f}) the SAME schedule needs "
+            f"{adverse_for_closing_schedule['extra_log_kill_required']:.2f} logs. Canine "
+            "sinonasal alpha is UNMEASURED, so neither corner can be preferred on evidence and "
+            "the closure is graded at the adverse one. Report 305 graded it at the favourable "
+            "corner and reported closure; that was corner-picking, the same defect report 304's "
+            "uniform margin committed, and report 303's TCP model already avoided by requiring "
+            "the worst corner before calling Ra-223 relaxed-closed."
+        ),
         "closes_on_strict_bar": all(r["radiation_alone_suffices"] for r in rows),
         "why_strict_fails": (
             "At alpha = 0.25 every schedule still needs a second arm, and canine sinonasal alpha "
@@ -663,11 +701,16 @@ def the_tally_under_both_bars() -> dict[str, object]:
     either.
 
     The programme's adopted bar permits a named buildable mechanism with a positive model margin
-    and no canine outcome data, PROVIDED the gap is stated. Nasal meets it: report 305 computed
-    that 5 x 8 Gy leaves 0.90 residual logs at alpha 0.30 against 3.80 for 10 x 4.2 Gy, on a
-    schedule inside Gualtieri 2024's established range, and ``the_second_arm_requirement`` records
-    ``closes_on_relaxed_bar`` as True. The strict bar additionally demands that the margin not
-    rest on an unmeasured parameter, and canine sinonasal alpha is unmeasured, so nasal fails it.
+    and no canine outcome data, PROVIDED the gap is stated. Report 305 recorded nasal as meeting
+    it, and report 308 WITHDREW that: the 0.90 residual is at alpha = 0.30, the favourable end of
+    the bracket, while the same 5 x 8 Gy schedule needs 2.46 logs at alpha = 0.25. Grading a
+    closure at the favourable corner of an UNMEASURED parameter is corner-picking -- the defect
+    report 304's uniform margin committed, which report 303's TCP model already avoided by
+    requiring the worst corner. Regraded at the adverse corner, nasal closes on NEITHER bar.
+
+    So the two tallies now AGREE at 11 and 1. That is a worse headline than the one this function
+    was written to report and a more honest one, and the function is kept because a reader should
+    be able to see that the bars agree rather than take it on trust.
 
     Neither verdict is promoted and neither is hidden. The strict grading stays exactly where it
     was in every route object -- no field is rewritten, which is what was promised when the bar

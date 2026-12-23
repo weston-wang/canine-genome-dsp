@@ -10637,3 +10637,14 @@ Nothing is promoted; every route object keeps its strict grading, as undertaken 
 relaxed. The fact the dual report exposes: ELEVEN of the twelve closures are bar-independent.
 Exactly one is not, and it is named with its reason (canine sinonasal alpha unmeasured) and the
 bounded attempt to remove that dependence.
+
+### Report 308 correction — the bars agree at 11/1
+
+Report 305's relaxed-bar closure for nasal is WITHDRAWN. It was graded at the favourable corner
+of the alpha bracket (0.90 residual logs at alpha 0.30); the same 5 x 8 Gy schedule needs 2.46
+logs at alpha 0.25, and canine sinonasal alpha is unmeasured. Regraded at the adverse corner of
+the closing schedule, nasal closes on NEITHER bar.
+
+**Final: 11 closed / 1 partial under BOTH bars.** The earlier claim of 12/0 under the adopted bar
+rested on a picked corner. The corner dependence is reported rather than buried, so a reader can
+see that nasal would close at alpha = 0.30 and that nobody has measured it.

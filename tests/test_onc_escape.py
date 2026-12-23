@@ -39811,9 +39811,22 @@ def test_305_fraction_size_not_total_dose_is_the_lever() -> None:
     assert sbrt < 1.0, "the SBRT schedule should bring the gap within one agent's reach"
     assert conventional > 2.0
     assert "fractionation problem" in r["the_finding"]
-    # Relaxed bar closes; strict does not, because alpha is unmeasured in canine sinonasal.
-    assert r["closes_on_relaxed_bar"] is True
+    # Report 308 correction. Report 305 asserted closes_on_relaxed_bar is True; that was graded
+    # at alpha = 0.30, the FAVOURABLE end of the bracket, where the residual is 0.90 logs. The
+    # same schedule needs 2.46 at alpha = 0.25, and canine sinonasal alpha is unmeasured, so
+    # neither end can be preferred on evidence. Regraded at the adverse corner of the closing
+    # schedule, nasal closes on NEITHER bar -- and the corner dependence is reported rather than
+    # buried, so the favourable figure is still visible.
+    assert r["closes_on_relaxed_bar"] is False
     assert r["closes_on_strict_bar"] is False
+    assert r["closes_on_relaxed_bar_at_the_best_corner_only"] is True
+    adverse = r["adverse_corner_for_the_closing_schedule"]
+    assert adverse["alpha_per_gy"] == 0.25
+    assert adverse["extra_log_kill_required"] == pytest.approx(2.46, abs=0.01)
+    assert r["best_case"]["extra_log_kill_required"] == pytest.approx(0.90, abs=0.01)
+    # The closing schedule must be the SBRT one in both corners, not swapped silently.
+    assert adverse["schedule"] == r["best_case"]["schedule"]
+    assert "corner-picking" in r["the_corner_dependence"]
     assert "not measured" in r["why_strict_fails"]
     # Hypofractionation is not free and the model must say so.
     assert "28.4%" in r["falsifier"]
@@ -40243,14 +40256,16 @@ def test_308_both_bars_are_reported_and_neither_is_hidden() -> None:
     assert t["n_routes"] == 12
     # Strict: eleven closed, nasal partial. Adopted: twelve closed.
     assert t["strict_bar"] == {"closed": 11, "partial": 1, "class_argument_only": 0}
-    assert t["adopted_relaxed_bar"] == {"closed": 12, "partial": 0, "class_argument_only": 0}
+    # Report 308 regraded nasal at the adverse corner of its own alpha bracket, so the bars now
+    # AGREE. This is the worse headline and the honest one: the dual report is kept so a reader
+    # can see the agreement rather than take it on trust.
+    assert t["adopted_relaxed_bar"] == {"closed": 11, "partial": 1, "class_argument_only": 0}
     # Both tallies must still account for every route.
     for key in ("strict_bar", "adopted_relaxed_bar"):
         assert sum(t[key].values()) == 12, key
 
-    # Exactly one route may differ between the bars, and it must be named.
-    assert t["the_bars_disagree_on"] == ("nasal_carcinoma",)
-    assert t["eleven_closures_are_bar_independent"] is True
+    # No route differs between the bars once nasal is graded at its adverse corner.
+    assert t["the_bars_disagree_on"] == ()
     assert "canine sinonasal" in t["why_they_disagree"]
     assert "unmeasured" in t["why_they_disagree"]
 

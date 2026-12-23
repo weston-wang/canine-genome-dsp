@@ -164,3 +164,43 @@ verdicts retained, never a silent promotion.
 The useful fact the dual report exposes: **eleven of the twelve closures do not depend on which
 bar you hold.** Exactly one does, and it is named, with the reason (canine sinonasal α is
 unmeasured) and the bounded attempt to remove that dependence recorded above.
+
+## Correction — the relaxed-bar closure was corner-picking, and is withdrawn
+
+The section above reports both bars with nasal closing on the adopted one. **That was wrong,
+and it was wrong in the way this arc keeps being wrong.**
+
+`closes_on_relaxed_bar` was computed as `best["extra_log_kill_required"] < 1.0` — the
+**most favourable row of the α bracket**. The 0.90 residual that looked like closure is the
+figure at α = 0.30. The same 5 × 8 Gy schedule needs **2.46 logs at α = 0.25**:
+
+| closing schedule | α | residual logs |
+|---|---|---|
+| SBRT 5 × 8 Gy | 0.30 (favourable) | 0.90 |
+| SBRT 5 × 8 Gy | **0.25 (adverse)** | **2.46** |
+
+Canine sinonasal α is **unmeasured**, so neither end of the bracket can be preferred on
+evidence. Grading a closure at the favourable end of an unmeasured parameter is exactly the
+defect report 304's uniform margin committed — and report 303's TCP model already avoided it, by
+requiring the worst corner before calling Ra-223 relaxed-closed. I criticised corner-picking
+repeatedly in this arc and then did it.
+
+Two further details of the original grading were wrong. `worst` was the worst row across **all**
+schedules, which is the conventional 10 × 4.2 Gy at adverse α — a schedule nobody is proposing —
+so it could not serve as the adverse grading either. The quantity that governs is the
+**adverse-α residual for the schedule that minimises the residual**, which is now computed
+explicitly as `adverse_corner_for_the_closing_schedule`.
+
+**Regraded: nasal closes on neither bar.** The two tallies agree:
+
+| bar | closed | partial |
+|---|---|---|
+| strict | 11 | 1 |
+| adopted (relaxed) | **11** | **1** |
+
+That is a worse headline than the previous section claimed and a true one. The corner dependence
+is reported rather than buried, so the favourable figure stays visible — a reader can see that
+nasal *would* close if canine sinonasal α turned out to be 0.30, and that nobody has measured it.
+
+`the_tally_under_both_bars()` is kept even though the bars now agree, because a reader should be
+able to see the agreement rather than take it on trust.
