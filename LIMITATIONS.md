@@ -8431,3 +8431,33 @@ Both affected diseases are among the most aggressive canine malignancies, so a s
 defensible and their narrower margin is likely real rather than artefactual. Whether 0.090 is the
 right bar for either is raised here and not answered. Margins are bracketed to one grid interval at
 draws=48, and a modelled margin is not a clinical result.
+
+## Report 341 — the two diseases at the margin
+
+THE BAR. Every bar is ln(2)/doubling time. No canine study reports a doubling time for
+hemangiosarcoma, but survival after cytoreduction bounds it: across 8-12 doublings, Wendelburg 2015
+(1.6 months, 154 surgery-only dogs of 208) and Johnson 1989 (13 weeks, n=100) bracket the bar at
+0.061-0.173/day. The 0.090 fallback lies inside that interval but at its LOW end -- the values from
+the larger, more recent series bracket leukemia's 0.12, the highest explicit bar, two of three
+exceeding it. The bar is therefore LEFT AT 0.090: if anything it should be raised, and lowering it
+would manufacture robustness where invariant 7 refuses sub-bar closure. The derivation turns
+entirely on an assumed doubling count that no canine study reports.
+
+HEMANGIOSARCOMA: FIXED. An anti-angiogenic arm (PMID 29210452: 15 dogs, thalidomide, median 172 d,
+5/15 beyond one year at 458-660 d, no concurrent control) takes it from 7 open routes at half rate
+to 0, moving its breaking point from 0.50 to 0.40. Mechanistically this is the one disease where an
+anti-angiogenic agent attacks the malignant LINEAGE rather than its stroma, because the tumour is of
+endothelium. The rate is modelled and set below the disease's own bar.
+
+HISTIOCYTIC SARCOMA: DIAGNOSED, NOT FIXED. A MEK arm (PMID 32212266: MAPK alterations in 63.9% of
+111 canine cases, PTPN11 enriched in visceral disseminated disease; PMID 30135215: trametinib
+sensitivity, caspase 3/7 apoptosis, orthotopic xenograft survival benefit; PMID 31277422: PTPN11 in
+43% of Bernese mountain dogs) leaves 6 of 7 routes open. A property probe shows the obstruction is
+MOMP-INDEPENDENCE: a MOMP-independent arm closes all seven, quiescence retention closes one, and
+raising the kill rate adds nothing. Three of the disease's four existing arms kill through the
+intrinsic apoptotic pathway and its only MOMP-independent arm is local radiation. What would close
+it is a systemic MOMP-independent effector, which this package does not have. There is NO canine
+clinical trial for the MEK arm.
+
+The asymmetry is itself a finding: the arm with far stronger evidence is the one that did not help.
+Evidence strength and structural usefulness are different properties.

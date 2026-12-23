@@ -10784,3 +10784,13 @@ closed multiplier, breaking point, routes open at half rate, fragile flag) and
 `the_aggregate_was_set_by_a_minority()` establishes that two of 22 diseases account for the whole
 aggregate, that no disease is fragile by the named threshold, and that the per-disease counts sum
 to the aggregate exactly.
+
+## Report 341 — hemangiosarcoma and histiocytic sarcoma
+
+`the_two_diseases_at_the_margin` settles report 340's open bar question
+(`hemangiosarcoma_bar_is_not_lowered()` bounds the bar from canine survival and records the
+decision to leave it), defines one arm per disease, and measures both
+(`the_two_margins_do_not_respond_alike()`). Each arm is wired into its own disease's arm set, so
+baselines are computed by REMOVING the arm rather than by omitting it as an extra.
+`what_histiocytic_sarcoma_actually_needs()` diagnoses the remaining gap as MOMP-independence and
+names what would close it without claiming to close it.

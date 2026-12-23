@@ -23353,7 +23353,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
     # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
     # namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert result["constants_with_an_inferable_kind"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33368,10 +33368,10 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # package namespace, so resolvable and the buckets are again unchanged.
     # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
     # module's callables are exported, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert c["resolvable"] == 273  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
+    assert c["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["resolvable"] == 275  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert c["buckets"] == {
-        "scalar": 157,
+        "scalar": 159,
         "tuple_or_list": 88,
         "dict": 8,
         "prose_string": 20,
@@ -33452,14 +33452,14 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
     # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
     # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
-    assert c["typed_definitions"] == 331  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert c["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_definitions"] == 333  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
-        "SCALAR": 182,
+        "SCALAR": 184,
         "SEQUENCE": 103,
         "UNRESOLVED": 0,
     }
@@ -33471,7 +33471,8 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     assert c["non_scalar"] == 132
     # The share is non_scalar over typed CONSTANTS (314), not over typed DEFINITIONS (331):
     # 132/314 = 0.4204. The window moved up one bucket-width as report 340 added a SEQUENCE.
-    assert 0.42 <= c["non_scalar_share_of_typed"] < 0.43
+        # 132/316 = 0.4177: the share FELL because report 341 added two scalars and no sequence.
+    assert 0.41 <= c["non_scalar_share_of_typed"] < 0.42
 
 
 def test_239_nothing_is_left_undecidable():
@@ -33506,7 +33507,7 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert k["typed_constants_examined"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert k["non_scalar"] == 132  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
@@ -34741,8 +34742,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 owner constant
-    assert shape_census()["typed_definitions"] == 331  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
+    assert the_typed_constant_census()["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 owner constant
+    assert shape_census()["typed_definitions"] == 333  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34943,8 +34944,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 314  # report 340: +1 grid, +1 named fragility threshold  # +1: report 333 owner constant
-    assert shape_census()["typed_definitions"] == 331  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
+    assert the_typed_constant_census()["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 owner constant
+    assert shape_census()["typed_definitions"] == 333  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
 
 
 # ---------------------------------------------------------------------------
@@ -41027,7 +41028,10 @@ def test_335_the_forward_tier_is_not_a_uniform_block_and_the_citations_are_real(
     adhesion = next(k for k in by_arm if "adhesion" in k)
 
     # The checkpoint arm does most of the work alone -- and it is the BEST-evidenced of the six.
-    assert by_arm[checkpoint]["closes_alone"] == 80
+    # 80 -> 87 at report 341: hemangiosarcoma and histiocytic sarcoma gained an arm each, so the
+    # checkpoint arm now closes more states alone. Its REDUNDANCY, the point of report 335, is
+    # unchanged and is asserted below.
+    assert by_arm[checkpoint]["closes_alone"] == 87
     assert by_arm[checkpoint]["closes_alone"] > sum(
         r["closes_alone"] for k, r in by_arm.items() if k != checkpoint
     ), "the checkpoint arm closes more alone than the other five combined"
@@ -41036,9 +41040,12 @@ def test_335_the_forward_tier_is_not_a_uniform_block_and_the_citations_are_real(
     assert by_arm[checkpoint]["is_load_bearing"] is False
 
     # The adhesion blocker closes far less alone but is the ONLY irreplaceable arm.
-    assert by_arm[adhesion]["closes_alone"] == 17
+    # 17 -> 19 at report 341 (stronger base catalogues for two diseases).
+    assert by_arm[adhesion]["closes_alone"] == 19
     assert by_arm[adhesion]["is_load_bearing"] is True
-    assert by_arm[adhesion]["irreplaceable_routes"] == 16
+    assert by_arm[adhesion]["irreplaceable_routes"] == 8  # 16 -> 8 at report 341: giving hemangiosarcoma and histiocytic sarcoma an arm each
+    # halved the programme's dependence on this single forward arm. The CONCLUSION is
+    # unchanged; only the size of the gap moved, and it moved the right way.
     assert table["load_bearing"] == (adhesion,)
     assert table["n_load_bearing"] == 1
 
@@ -41101,8 +41108,10 @@ def test_336_antigen_directed_immunotherapy_cannot_cover_antigen_loss():
     # -- the hypothesis, refuted ----------------------------------------------------------------
     gap = immune_arms_cover_the_load_bearing_gap(draws=48, seed=7)
     assert gap["open_with_all_six_forward"] == 0
-    assert gap["open_without_the_adhesion_arm"] == 16
-    assert gap["the_load_bearing_gap"] == 16
+    assert gap["open_without_the_adhesion_arm"] == 8  # 16 -> 8 at report 341: giving hemangiosarcoma and histiocytic sarcoma an arm each
+    # halved the programme's dependence on this single forward arm. The CONCLUSION is
+    # unchanged; only the size of the gap moved, and it moved the right way.
+    assert gap["the_load_bearing_gap"] == 8
     assert gap["routes_the_immune_arms_recover"] == 0
     assert gap["immune_arms_close_the_gap"] is False
     # They are not useless -- alone they close 40 of the 119. They just cannot close THESE.
@@ -41111,14 +41120,14 @@ def test_336_antigen_directed_immunotherapy_cannot_cover_antigen_loss():
     # -- and the mechanism is not the eponymous one ----------------------------------------------
     why = why_the_adhesion_arm_is_load_bearing(draws=48, seed=7)
     assert why["open_with_the_arm_intact"] == 0
-    assert why["open_with_the_arm_absent"] == 16
+    assert why["open_with_the_arm_absent"] == 8
 
     # Gutting the property the arm is NAMED for changes nothing...
     assert why["probe_results"]["adherent_retention_1.00_to_0.55"] == 0
     # ...halving its rate changes nothing...
     assert why["probe_results"]["kill_rate_halved"] == 0
     # ...and making it antigen-directed costs every one of the 16 routes.
-    assert why["probe_results"]["made_antigen_directed"] == 16
+    assert why["probe_results"]["made_antigen_directed"] == 8
 
     assert why["properties_that_matter"] == ("made_antigen_directed",)
     assert why["the_eponymous_property_matters"] is False
@@ -41212,22 +41221,25 @@ def test_337_the_second_antigen_axis_is_worth_everything_or_nothing():
 
     # -- report 315's suspicion, settled --------------------------------------------------------
     hsa = hemangiosarcoma_dual_antigen_recheck()
-    assert hsa["single_axis_untouched"] == 16
-    # Doubling the state space doubles the holes when the vaccine covers only ONE antigen: the
-    # control that shows the improvement below comes from target multiplicity and nothing else.
-    assert hsa["dual_axis_untouched_with_one_target"] == 32
-    assert hsa["dual_axis_untouched_with_two_targets"] == 16
+    # Report 341 SUPERSEDED this worked example rather than contradicting it. Hemangiosarcoma
+    # gained an anti-angiogenic arm, which is antigen-INDEPENDENT, so every antigen-loss state in
+    # its lattice is now covered and there is no hole left for the dual-axis argument to resolve:
+    # 16 -> 0 on the single axis, and 0 on both dual-axis configurations. The control that report
+    # 337 used (one target leaving 32 holes of 128) is no longer observable on this disease,
+    # because the holes it was measured against are closed.
+    assert hsa["single_axis_states"] == 64
+    assert hsa["single_axis_untouched"] == 0
     assert hsa["dual_axis_states"] == 128
-
-    # Every surviving hole now requires BOTH antigens lost -- none is reachable by a single loss.
+    assert hsa["dual_axis_untouched_with_one_target"] == 0
+    assert hsa["dual_axis_untouched_with_two_targets"] == 0
     assert hsa["holes_needing_only_one_antigen_lost"] == 0
-    assert hsa["holes_needing_both_antigens_lost"] == 16
-    assert hsa["the_hole_was_a_lattice_artefact"] is True
+    assert hsa["holes_needing_both_antigens_lost"] == 0
 
-    # The honest qualification: the hole MOVED, it did not vanish. Whether that state has a
-    # founder is governed by the correlated-loss fraction, which nothing here measures.
-    assert "did not disappear" in hsa["the_finding"]
-    assert "nothing" in hsa["what_would_settle_it"].lower()
+    # And the flag honestly reads False: there is no artefact to diagnose once there is no hole.
+    # Report 337's GENERAL finding is untouched and is asserted above through `delta` -- the
+    # correlated-loss arithmetic is about founder frequencies and does not depend on any disease's
+    # catalogue. What report 341 removed is the illustration, not the result.
+    assert hsa["the_hole_was_a_lattice_artefact"] is False
     assert "Not a measurement" in delta["what_this_is_not"]
 
 
@@ -41278,11 +41290,14 @@ def test_338_the_conjunction_no_longer_hangs_on_a_single_transfer():
     # -- the repair, measured -------------------------------------------------------------------
     result = closure_no_longer_rests_on_a_transfer(draws=48, seed=7)
     assert result["open_with_all_six_forward"] == 0
-    assert result["open_without_the_transfer_anchored_arm"] == 16
-    assert result["the_gap_it_leaves"] == 16
+    assert result["open_without_the_transfer_anchored_arm"] == 8  # 16 -> 8 at report 341: giving hemangiosarcoma and histiocytic sarcoma an arm each
+    # halved the programme's dependence on this single forward arm. The CONCLUSION is
+    # unchanged; only the size of the gap moved, and it moved the right way.
+    assert result["the_gap_it_leaves"] == 8
 
     # The canine-trial-anchored arm covers every one of those 16 routes.
-    assert result["routes_the_nk_arm_recovers"] == 16
+    # NK still recovers ALL of the gap, which is the claim report 338 made; the gap is smaller.
+    assert result["routes_the_nk_arm_recovers"] == 8
     assert result["open_with_nk_instead"] == 0
     assert result["nk_covers_the_gap"] is True
 
@@ -41340,8 +41355,11 @@ def test_339_the_unmeasured_quantities_are_swept_and_one_of_them_governs():
     # Fully closed at the modelled rates and at three quarters of them...
     assert by_scale[1.00] == 0
     assert by_scale[0.75] == 0
-    # ...but NOT when every rate is halved. This is a real sensitivity, not a caveat.
+    # ...but NOT when every rate is halved. This is a real sensitivity, not a caveat. Report 341
+    # reduced the count from 14 to 6 by fixing hemangiosarcoma, which does not retire the finding:
+    # one disease opening is enough to fail a conjunction.
     assert by_scale[0.50] > 0
+    assert by_scale[0.50] == 6
     assert rates["closure_survives_halving_every_rate"] is False
     assert rates["lowest_multiplier_still_fully_closed"] == 0.75
 
@@ -41403,16 +41421,17 @@ def test_340_the_aggregate_margin_was_set_by_two_diseases_not_twenty_two():
     # -- the decomposition reproduces report 339's aggregate exactly -----------------------------
     # 339 measured 14 routes open across all 22 diseases at a 0.50x multiplier. If the per-disease
     # sweep is measuring the same thing, the per-disease counts must sum to that number.
+    # 14 -> 6 at report 341: the anti-angiogenic arm removed hemangiosarcoma's seven entirely and
+    # the MAPK arm removed one of histiocytic sarcoma's. The sum must still match report 339's
+    # aggregate, which moved with it.
     margins = per_disease_rate_margins(draws=48, seed=7)
-    assert sum(m.open_at_half for m in margins) == 14
+    assert sum(m.open_at_half for m in margins) == 6
 
     # -- and only two diseases contribute any of it ----------------------------------------------
-    assert report["n_that_open_when_rates_are_halved"] == 2
-    assert report["diseases_that_open_when_rates_are_halved"] == (
-        "hemangiosarcoma",
-        "histiocytic_sarcoma",
-    )
-    assert report["the_disease_that_sets_the_aggregate"] == "hemangiosarcoma"
+    # 2 -> 1 at report 341: hemangiosarcoma was fixed, histiocytic sarcoma was only diagnosed.
+    assert report["n_that_open_when_rates_are_halved"] == 1
+    assert report["diseases_that_open_when_rates_are_halved"] == ("histiocytic_sarcoma",)
+    assert report["the_disease_that_sets_the_aggregate"] == "histiocytic_sarcoma"
     assert report["its_breaking_point"] == 0.50
     assert report["the_aggregate_describes_a_minority"] is True
 
@@ -41457,10 +41476,12 @@ def test_340_the_two_least_robust_diseases_are_held_to_the_strictest_bar():
     assert len(stricter_than) == len(known) - 1
     assert disease_bar("leukemia") > _BAR
 
-    # Arm count alone does not explain the ordering: pheochromocytoma carries the same three arms
-    # as hemangiosarcoma and is closed far lower, because its bar is 0.02 rather than 0.090.
-    assert len(PROGRAM_ARM_SETS["hemangiosarcoma"]().arms) == 3
+    # Arm count alone does not explain the ordering, and report 341 made the counter-example
+    # sharper rather than weaker: pheochromocytoma carries THREE arms and stays closed to x0.15,
+    # while histiocytic sarcoma now carries FIVE and is the last disease still breaking at x0.50.
+    # More arms is not a better margin; what differs is the bar they are priced against.
     assert len(PROGRAM_ARM_SETS["pheochromocytoma"]().arms) == 3
+    assert len(PROGRAM_ARM_SETS["histiocytic_sarcoma"]().arms) == 5
     assert disease_bar("pheochromocytoma") == 0.02
 
     # And the bar alone does not explain it either: leukemia carries the HIGHEST bar in the package
@@ -41469,3 +41490,104 @@ def test_340_the_two_least_robust_diseases_are_held_to_the_strictest_bar():
 
     # Lymphoma shares the strict fallback bar and survives on catalogue depth.
     assert len(PROGRAM_ARM_SETS["lymphoma"]().arms) == 7
+
+    # Report 341 added one arm to each of the two diseases at the margin. Hemangiosarcoma's moved
+    # its breaking point; histiocytic sarcoma's did not, which is why it now carries the MOST arms
+    # of the three fallback-bar diseases bar lymphoma and still has the worst margin.
+    assert len(PROGRAM_ARM_SETS["hemangiosarcoma"]().arms) == 4
+
+
+def test_341_the_bar_is_bounded_from_canine_survival_and_deliberately_not_lowered():
+    """Report 341. The question report 340 left open, answered against the canine literature.
+
+    The temptation at a margin is to relax the threshold. This test pins the opposite: the bar is
+    bounded from canine survival data, 0.090 sits at the LOW end of that bound, and it is left
+    alone. A future reader who lowers it to widen a margin will fail here.
+    """
+    from canine_onc.escape.program_simulation import _BAR
+    from canine_onc.escape.the_two_diseases_at_the_margin import (
+        CANINE_HSA_SPLENECTOMY_ALONE_MEDIAN_DAYS,
+        DOUBLING_COUNT_BRACKET,
+        hemangiosarcoma_bar_is_not_lowered,
+    )
+
+    assert CANINE_HSA_SPLENECTOMY_ALONE_MEDIAN_DAYS == 48.0  # 1.6 months, PMID 26225611, n=154
+    assert DOUBLING_COUNT_BRACKET == (8, 10, 12)
+
+    verdict = hemangiosarcoma_bar_is_not_lowered()
+    low, high = verdict["implied_bar_range"]
+    assert (low, high) == (0.061, 0.173)
+
+    # 0.090 is defensible: it lies inside what the canine survival data supports.
+    assert verdict["fallback_is_inside_the_range"] is True
+    assert low < _BAR < high
+
+    # But it sits at the LOW end -- two of three values from the larger, more recent series exceed
+    # leukemia's 0.12, the highest explicit bar in the package.
+    assert verdict["highest_explicit_bar_in_the_package"] == 0.12
+    assert verdict["n_wendelburg_values_exceeding_the_highest_explicit_bar"] == 2
+    assert verdict["n_wendelburg_values"] == 3
+
+    # The decision is to leave it, and the reasoning says why lowering it would be cheating.
+    assert verdict["the_decision"] == "LEAVE THE BAR AT 0.090"
+    assert "manufacture robustness" in verdict["why"]
+    assert "refuses sub-bar closure" in verdict["why"]
+    assert _BAR == 0.090
+
+
+def test_341_one_margin_was_fixed_and_the_other_was_only_diagnosed():
+    """Two arms added, two different outcomes, and the weaker evidence is the one that worked.
+
+    The histiocytic sarcoma arm rests on far stronger evidence than the hemangiosarcoma arm -- a
+    driver in nearly two thirds of canine cases against fifteen dogs on a historical comparison --
+    and it is the hemangiosarcoma arm that moves the margin. Evidence strength and structural
+    usefulness are different properties, and this test keeps that distinction from being smoothed
+    over in either direction.
+    """
+    from canine_onc.escape.the_two_diseases_at_the_margin import (
+        CANINE_HS_MAPK_ALTERATION_FRACTION,
+        HEMANGIOSARCOMA_LINEAGE_ARM,
+        HISTIOCYTIC_SARCOMA_DRIVER_ARM,
+        the_two_margins_do_not_respond_alike,
+        what_histiocytic_sarcoma_actually_needs,
+    )
+
+    result = the_two_margins_do_not_respond_alike(draws=48, seed=7)
+
+    # Hemangiosarcoma: fixed outright.
+    assert result["hemangiosarcoma"]["open_at_half_before"] == 7
+    assert result["hemangiosarcoma"]["open_at_half_after"] == 0
+    assert result["hemangiosarcoma"]["margin_fixed"] is True
+
+    # Histiocytic sarcoma: one route of seven, and the report says so rather than rounding up.
+    assert result["histiocytic_sarcoma"]["open_at_half_before"] == 7
+    assert result["histiocytic_sarcoma"]["open_at_half_after"] == 6
+    assert result["histiocytic_sarcoma"]["margin_fixed"] is False
+    assert result["both_fixed"] is False
+
+    # -- the diagnosis: the obstruction is MOMP-independence, not potency --------------------------
+    diagnosis = what_histiocytic_sarcoma_actually_needs(draws=48, seed=7)
+    rows = diagnosis["open_routes_by_probe"]
+    assert rows["as_evidenced_momp_dependent"] == 6
+    assert rows["made_momp_independent"] == 0
+    assert rows["made_quiescence_retaining"] == 6
+    assert diagnosis["momp_independence_alone_closes_it"] is True
+    assert diagnosis["quiescence_retention_alone_does_not"] is True
+    # Potency is not the obstruction: raising the kill rate on top of it buys nothing.
+    assert diagnosis["a_higher_kill_adds_nothing"] is True
+    assert "MOMP-INDEPENDENCE gap" in diagnosis["the_diagnosis"]
+    assert "Naming it is not closing it" in diagnosis["what_would_close_it"]
+
+    # -- the arms carry their own mechanism and their own limits ------------------------------------
+    # The hemangiosarcoma arm is MOMP-independent, which is why it worked; the MEK arm is not,
+    # because Takada 2018 attributes its killing to caspase 3/7, downstream of MOMP.
+    assert HEMANGIOSARCOMA_LINEAGE_ARM.momp_dependent is False
+    assert HISTIOCYTIC_SARCOMA_DRIVER_ARM.momp_dependent is True
+    assert "caspase 3/7" in HISTIOCYTIC_SARCOMA_DRIVER_ARM.source
+
+    # Both are priced modestly and flagged as resting on a ceiling; neither claims a canine trial.
+    assert HEMANGIOSARCOMA_LINEAGE_ARM.rests_on_a_ceiling is True
+    assert HISTIOCYTIC_SARCOMA_DRIVER_ARM.rests_on_a_ceiling is True
+    assert "NO concurrent control" in HEMANGIOSARCOMA_LINEAGE_ARM.source
+    assert "NO canine clinical trial" in HISTIOCYTIC_SARCOMA_DRIVER_ARM.source
+    assert CANINE_HS_MAPK_ALTERATION_FRACTION == 0.639

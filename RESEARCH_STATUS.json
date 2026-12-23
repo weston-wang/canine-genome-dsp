@@ -4476,6 +4476,13 @@
       "summary": "Report 339's aggregate breaking point resolved per disease. Only hemangiosarcoma and histiocytic sarcoma open routes when modelled rates are halved (7 each, summing to the aggregate's 14). No disease is fragile by the named 0.60 threshold -- all 22 survive a 40% cut -- and 16 of 22 survive to a third. The cause is the ratio of eradication bar to licensed kill: both affected diseases fall back to the strict global bar of 0.090 while carrying the thinnest arm catalogues.",
       "evidence": "Per-disease parameter sweep over a 10-point multiplier grid across all 22 diseases",
       "falsified_by": "A per-arm or correlated error analysis placing a different disease at the margin, or a per-disease eradication bar for hemangiosarcoma or histiocytic sarcoma that differs materially from the 0.090 fallback"
+    },
+    "the_two_diseases_at_the_margin": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/341_the_two_diseases_at_the_margin.md",
+      "summary": "Report 340's two marginal diseases addressed. The 0.090 fallback bar is bounded from canine survival at 0.061-0.173 and left alone because it sits at the LOW end. An anti-angiogenic arm FIXES hemangiosarcoma (7 open at half rate to 0, breaking point 0.50 to 0.40) because the tumour is of endothelium and the agent is MOMP-independent. A MEK arm against a driver in 63.9% of canine histiocytic sarcoma does NOT fix it (7 to 6): the gap is MOMP-independence and trametinib kills via caspase 3/7. Diseases opening at halved rates: 2 to 1.",
+      "evidence": "Per-disease simulation with arm-property probes; canine PMIDs 26225611, 2778749, 28828962, 29210452, 32212266, 30135215, 31277422",
+      "falsified_by": "A canine measurement of post-cytoreduction residual burden or a direct hemangiosarcoma doubling time that puts the bar outside 0.061-0.173; or a controlled canine trial of thalidomide showing no benefit"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

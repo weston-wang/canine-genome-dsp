@@ -78,8 +78,21 @@ HISTIOCYTIC_SARCOMA_ARMS: tuple[Arm, ...] = (
 
 
 def histiocytic_sarcoma_arm_set() -> ProgramArmSet:
-    """The canine histiocytic sarcoma program as specified above."""
+    """The canine histiocytic sarcoma program as specified above.
+
+    Report 341 adds the MEK-inhibitor arm defined in ``the_two_diseases_at_the_margin``. Canine
+    histiocytic sarcoma carries a MAPK driver in nearly two thirds of cases, enriched in the
+    visceral disseminated subtype, and the lesion was characterised in DOGS before being sought in
+    people -- the strongest driver evidence in this package. The arm is added for that reason and
+    NOT because it repairs anything: it leaves six of this disease's seven half-rate routes open,
+    because it kills through caspase 3/7 like three of the four arms it joins, and report 341's
+    probe shows the obstruction is MOMP-independence rather than potency.
+    """
+    from canine_onc.escape.the_two_diseases_at_the_margin import (
+        HISTIOCYTIC_SARCOMA_DRIVER_ARM,
+    )
+
     return ProgramArmSet(
-        "canine histiocytic sarcoma",
-        HISTIOCYTIC_SARCOMA_ARMS,
+        "canine histiocytic sarcoma + MAPK-directed arm",
+        HISTIOCYTIC_SARCOMA_ARMS + (HISTIOCYTIC_SARCOMA_DRIVER_ARM,),
     )

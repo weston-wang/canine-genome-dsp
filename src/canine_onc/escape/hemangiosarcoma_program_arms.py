@@ -121,8 +121,20 @@ HEMANGIOSARCOMA_ARMS: tuple[Arm, ...] = (
 
 
 def hemangiosarcoma_arm_set() -> ProgramArmSet:
-    """The canine HSA program as specified above, graded at the adverse end."""
+    """The canine HSA program as specified above, graded at the adverse end.
+
+    Report 341 adds the anti-angiogenic arm defined in
+    ``the_two_diseases_at_the_margin``. Hemangiosarcoma is a tumour OF endothelium, so this is the
+    one disease in the package where an anti-angiogenic agent attacks the malignant lineage rather
+    than its stroma, and the catalogue had no such arm. It is what moves this disease's
+    rate-robustness margin from 0.50 to 0.40 (report 340's measure), and it is imported rather
+    than redefined so the quantity keeps one owner.
+    """
+    from canine_onc.escape.the_two_diseases_at_the_margin import (
+        HEMANGIOSARCOMA_LINEAGE_ARM,
+    )
+
     return ProgramArmSet(
-        "canine HSA: doxorubicin + metronomic + dual-antigen vaccine (lattice-limited)",
-        HEMANGIOSARCOMA_ARMS,
+        "canine HSA: doxorubicin + metronomic + dual-antigen vaccine + anti-angiogenic",
+        HEMANGIOSARCOMA_ARMS + (HEMANGIOSARCOMA_LINEAGE_ARM,),
     )
