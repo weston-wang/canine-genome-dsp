@@ -39089,3 +39089,128 @@ def test_298_report_297_melanoma_citation_is_scoped_to_modality() -> None:
     # The entry must not describe itself as elective nodal irradiation.
     assert "elective nodal" not in name.lower()
     assert "hypofractionated" in name.lower()
+
+
+# ---------------------------------------------------------------------------
+# Report 299: the dosimetry model for the reservoir route.
+# ---------------------------------------------------------------------------
+
+
+def test_299_absorbed_fraction_is_the_mean_chord_result() -> None:
+    """phi = min(1, (4r/3)/R), checked against hand calculation and its two limits."""
+    from canine_onc.escape.the_reservoir_dosimetry_model import absorbed_fraction
+
+    # 200 um deposit, 11 mm beta range: (4*100/3)/11000.
+    assert absorbed_fraction(200.0, 11000.0) == pytest.approx(133.333 / 11000.0, rel=1e-3)
+    # Range much shorter than the deposit saturates at 1.
+    assert absorbed_fraction(20000.0, 70.0) == 1.0
+    # Monotone in deposit size and antitone in range.
+    assert absorbed_fraction(100.0, 1000.0) < absorbed_fraction(500.0, 1000.0)
+    assert absorbed_fraction(100.0, 5000.0) < absorbed_fraction(100.0, 500.0)
+    for bad in ((0.0, 100.0), (100.0, 0.0), (-1.0, 100.0)):
+        with pytest.raises(ValueError):
+            absorbed_fraction(*bad)
+
+
+def test_299_dose_constant_matches_the_textbook_y90_value() -> None:
+    """Physics check: at unit absorbed fraction Y-90 gives 0.538 Gy per MBq*h/g.
+
+    Independently derivable: 1 GBq fully absorbed in 1 kg deposits 49.8 Gy over 92.5 MBq*h/g.
+    If this drifts, the model's dose scale is wrong and every margin below is wrong with it.
+    """
+    from canine_onc.escape.the_reservoir_dosimetry_model import (
+        RADIONUCLIDES,
+        absorbed_dose_gy,
+    )
+
+    y90 = RADIONUCLIDES["Y-90"]
+    # A 2 cm mass saturates the absorbed fraction, so this is the phi = 1 case.
+    dose = absorbed_dose_gy(y90, 20000.0, 1.0)
+    assert dose == pytest.approx(0.538, abs=0.005)
+
+
+def test_299_the_geometry_predicts_the_trial_pattern() -> None:
+    """The model reproduces macroscopic success and occult failure from geometry alone.
+
+    This is the model's validation: nothing in the absorbed fraction was fitted to Khanna
+    1997, Rebhun 2025 or Gualtieri 2025, yet it separates their settings by ~82-fold.
+    """
+    from canine_onc.escape.the_reservoir_dosimetry_model import (
+        the_geometry_explains_the_trials,
+    )
+
+    g = the_geometry_explains_the_trials()
+    assert g["long_range_absorbed_fraction_in_macroscopic_tumour"] == 1.0
+    assert g["long_range_absorbed_fraction_in_micrometastasis"] < 0.02
+    assert g["range_matched_absorbed_fraction_in_micrometastasis"] == 1.0
+    assert g["advantage_of_range_matching_at_200um"] > 50.0
+    assert g["macroscopic_to_micrometastatic_ratio_for_a_long_range_emitter"] > 50.0
+
+
+def test_299_the_model_discriminates_between_emitters() -> None:
+    """A model that approved every emitter would be worthless. Long-range betas must fail."""
+    from canine_onc.escape.the_reservoir_dosimetry_model import reservoir_route_closures
+
+    c = reservoir_route_closures()
+    assert set(c["fail_at_every_corner"]) == {"Lu-177", "Y-90"}
+    for beta in ("Y-90", "Lu-177"):
+        assert not any(
+            v["sterilises"] for v in c["by_nuclide"][beta]["corners"].values()
+        )
+    # The alpha emitters must at least clear the dose somewhere, or the model says nothing.
+    assert any(
+        v["sterilises"] for v in c["by_nuclide"]["Ac-225"]["corners"].values()
+    )
+
+
+def test_299_the_route_is_not_promoted_because_the_margin_goes_negative() -> None:
+    """Invariant 7: sub-bar closure is refused. The pessimistic corner fails, so L6 stays open.
+
+    This test exists to stop a future edit from promoting the route by widening a bracket or
+    lowering the sterilising dose without saying so.
+    """
+    from canine_onc.escape.the_reservoir_dosimetry_model import dosimetry_closure_report
+
+    r = dosimetry_closure_report()
+    assert r["margin_at_the_worst_corner"] < 0.0
+    assert r["verdict"].startswith("PARTIAL")
+    assert r["l6_routes"] == 10
+    assert r["falsifier"]
+
+
+def test_299_the_question_reduces_to_one_measurement() -> None:
+    """The model's real output: a single decisive, measurable threshold.
+
+    Long-range emitters need an uptake four orders of magnitude higher than a range-matched
+    alpha emitter, which is why they are not a candidate at all rather than merely worse.
+    """
+    from canine_onc.escape.the_reservoir_dosimetry_model import (
+        required_uptake_threshold,
+        the_question_reduces_to_one_measurement,
+    )
+
+    q = the_question_reduces_to_one_measurement()
+    assert q["most_favourable_nuclide"] == "Ac-225"
+    assert 1.0 < q["decisive_threshold_mbqh_per_g"] < 5.0
+    # The separation between a range-matched and a long-range emitter is enormous.
+    ratio = required_uptake_threshold("Y-90", 50.0) / required_uptake_threshold("Ac-225", 50.0)
+    assert ratio > 1000.0
+    # A bigger deposit is easier, never harder.
+    assert required_uptake_threshold("Ac-225", 1000.0) < required_uptake_threshold(
+        "Ac-225", 50.0
+    )
+
+
+def test_299_assumptions_are_labelled_and_conservative() -> None:
+    """Every free parameter must be a stated assumption, and the RBE must be the low end."""
+    from canine_onc.escape import the_reservoir_dosimetry_model as m
+
+    assert m.ALPHA_RELATIVE_BIOLOGICAL_EFFECTIVENESS <= 3.0, "use the low end of 3-7"
+    assert m.CUMULATED_ACTIVITY_CONCENTRATION_BRACKET[0] < (
+        m.CUMULATED_ACTIVITY_CONCENTRATION_BRACKET[1]
+    )
+    assert m.MICROMETASTASIS_DIAMETER_BRACKET_UM[0] < m.MICROMETASTASIS_DIAMETER_BRACKET_UM[1]
+    assert m.STERILISING_DOSE_GY_EQUIVALENT >= 50.0
+    src = inspect.getsource(m)
+    assert src.count("ASSUMPTION") >= 4, "each free parameter must be labelled"
+    assert "not a demonstrated canine result" in src.lower()

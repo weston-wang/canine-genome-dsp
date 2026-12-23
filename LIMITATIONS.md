@@ -7980,3 +7980,25 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
   stated in `the_coverage_criterion()`.
 - Khanna 1997's positive result is n = 4 for the osteosarcoma subgroup: two complete
   regressions in four dogs is a real signal on a very small denominator.
+
+## Report 299 — the dosimetry model (why L6 still does not close)
+
+- The model is a **mean-chord approximation**: spherical deposit, uniform source, single
+  particle range. It ignores cross-fire from neighbouring deposits (helps) and the
+  intra-deposit dose gradient (hurts). Monte Carlo transport would supersede it.
+- **Ac-225's 27.5 MeV is the summed chain energy and assumes the daughters decay at the
+  target.** Recoil escape of free daughters is a real, well-known problem; if daughters
+  redistribute, the effective energy is a fraction of this and the 2.21 MBq·h/g threshold
+  rises. This is the model's largest biological risk and is *not* captured by the swept
+  brackets.
+- Three free parameters are **assumptions, labelled in code**: achievable uptake
+  (1–100 MBq·h/g), deposit diameter (50–1000 µm), sterilising dose (50 Gy-equivalent). Alpha
+  RBE is set to 3, the low end of the conventional 3–7.
+- **The route stays `PARTIAL`.** At the pessimistic corner (50 µm, 1 MBq·h/g) even Ac-225
+  gives a margin of −0.547. A conclusion must survive every corner of its swept brackets, so
+  this is sub-bar and invariant 7 refuses it.
+  `test_299_the_route_is_not_promoted_because_the_margin_goes_negative` fails if a future edit
+  widens a bracket or lowers the sterilising dose to force a closure.
+- The model says **nothing about whether a ligand exists** for any of these ten diseases. It
+  says that *if* a deposit is targeted, a range-matched emitter sterilises it. The ligand
+  requirement is the main practical obstacle to building the arm.

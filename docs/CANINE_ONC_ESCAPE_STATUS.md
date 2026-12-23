@@ -10211,3 +10211,55 @@ PMID 40677085 was listed as melanoma's radiation effector; it is a **negative** 
 The entry is renamed to "hypofractionated radiotherapy ≥ 30 Gy to oral malignant melanoma" and
 carries the negative result in its note — legitimate for the modality precedent the
 apoptosis-bypass argument needs, not for reservoir coverage. Report 297's verdicts unchanged.
+
+## Report 299 — the dosimetry model for the reservoir route
+
+Reports 297 and 298 both rejected the ten `L6` reservoir routes **without building the model
+invariant 7 actually asks for**. A route closes on real data *or a rigorous model*, and all 302
+existing atlas closures are of the second kind. This is the model.
+
+### What it explains
+
+| absorbed fraction `phi = min(1, (4r/3)/R)` | 200 µm micrometastasis | 2 cm mass |
+|---|---|---|
+| Y-90 β (11 mm range) | **0.0121** | 1.000 |
+| Ac-225 α (~70 µm range) | **1.000** | 1.000 |
+
+A long-range emitter loses **82-fold** on a micrometastasis and nothing on a macroscopic mass.
+That reproduces the Khanna-1997-succeeds / Rebhun-2025-and-Gualtieri-2025-fail pattern **from
+geometry, with nothing fitted to the trials**, and unlike report 298's immunological
+explanation it also covers elective nodal irradiation, which is not primarily an immune
+effector and failed anyway. The dose constant is pinned against the textbook Y-90 value
+(0.538 Gy per MBq·h/g at `phi = 1`).
+
+### Verdict: still PARTIAL
+
+At the pessimistic corner — 50 µm deposit, 1 MBq·h/g uptake — even Ac-225 gives a margin of
+**−0.547**. A conclusion must survive every corner of its swept brackets, so this is sub-bar
+and invariant 7 refuses it. **The ten `L6` routes stay `PARTIAL`.**
+
+### What it achieves instead: one measurable number
+
+Cumulated activity concentration required to reach 50 Gy-equivalent:
+
+| nuclide | 50 µm | 1000 µm |
+|---|---|---|
+| **Ac-225 α** | **2.21 MBq·h/g** | **1.05** |
+| At-211 α | 7.65 | 4.25 |
+| Y-90 β | 30 643 | 1 532 |
+| Lu-177 β | 35 070 | 1 753 |
+
+Long-range emitters are off by **four orders of magnitude** — not a worse candidate but not a
+candidate. The reservoir question reduces to: *does a targeted radioligand achieve
+≥ ~2.2 MBq·h/g in a canine micrometastatic deposit?* Nobody has measured it in dogs.
+
+### The eleven unclosed routes
+
+| route | status | what would settle it |
+|---|---|---|
+| 10 × `L6` distant reservoir | `PARTIAL` | uptake against the 2.21 MBq·h/g threshold |
+| 1 × insulinoma `L10` neuropathy | `OPEN` | a measurement separating metabolic from immune nerve injury |
+
+Three reports have attacked these eleven and **the count has not moved**. What moved is the
+reason: a framing argument → two prospective canine failures → a named physical threshold with
+a named measurement.
