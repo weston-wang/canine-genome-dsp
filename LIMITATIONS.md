@@ -8273,3 +8273,42 @@ only in prose.
 that redundancy can be credited and a two-antigen arm requires two losses. This is a change to the
 simulator, deliberately not worked around at the disease level — marking the arm
 antigen-independent would have hidden the hole instead of labelling it.
+
+## Report 316 — the simulation's growth bar was disease-agnostic (fixed)
+
+`simulate_program` shipped with a single hard-coded `_BAR = 0.090`/day applied to all 22
+diseases, while `per_disease_bars_19` already held five distinct bars spanning 0.02–0.12/day. The
+simulation referenced that table **zero times**, so an indolent thyroid carcinoma and a leukemia
+were given the same doubling time.
+
+Found by building CTVT as a **known-answer validation case**: per Pimentel 2025 (PMID 39805316)
+vincristine monotherapy gives 93.1% complete response at 4–6 sessions and 98.9% at eight, so the
+dynamics must close it. They did not — seven routes open — because CTVT's distant-compartment
+kill of 0.0864/day is 2.9× above its own 0.030/day bar but 4% **below** the global one, and a 4%
+shortfall grows without limit.
+
+Fixed: `derived_route_status` takes a `disease` and looks the bar up. **Three diseases
+(hemangiosarcoma, histiocytic sarcoma, lymphoma) have no entry and keep the global default rather
+than an invented bar.** The fix changed exactly one verdict of the six diseases then wired, which
+is the evidence that it is a correction and not a knob.
+
+## Report 333 — two findings, both about over- and under-crediting the same arms
+
+**(a) My per-disease arm tables omitted six forward effectors.** Reports 310–331 priced licensed
+agents only, producing 119 open routes which report 332 reported as a finding. The earlier
+apparatus closed those routes with six forward candidate agents driven by real ODE models in
+`the_buildable_forward_simulator`. Restoring them closes all 22 diseases. The 119 figure overstated
+the gap and is now reported explicitly as the **licensed-only tier**.
+
+**(b) The forward tier is complete by construction, and unevenly evidenced.** The candidate set
+contains one agent per enumerated escape axis, each tagged independent of that axis, so their union
+leaves zero untouched states and "every route closed" follows from the construction. Of the six,
+**one** has a peer-reviewed canine trial (PMID 24991836, 30 dogs, ORR 93.3%), **one** a cell-line
+preprint (PMID 38746359), and **four no canine citation at all**. `both_tiers_table()` therefore
+reports the two tiers side by side and never merges them.
+
+**(c) Ferroptosis resistance must be represented.** The first restoration gave the GPX4 arm no
+vulnerability on any axis and it closed all 119 routes alone — report 311's artefact, repeated.
+Documented resistance (GPX4/SLC7A11 upregulation, FSP1/AIFM2 compensation, SCD1-driven MUFA
+enrichment) includes a lipid-remodelling route that **is** metabolic plasticity, carried in-lattice
+as L10, so the arm is marked `defeated_by_plasticity`. The earlier apparatus did not represent this.

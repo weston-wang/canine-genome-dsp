@@ -10685,3 +10685,41 @@ per-disease modules' 141. After: the table dispatches to all 22 per-disease modu
 
 `no_path` stays DERIVED (report 296). Two downstream L6 counters that keyed on `real_path` alone
 now count either bucket. Escape tally unchanged: 11 closed, 1 partial.
+
+## Reports 310–332 — every disease's verdict is derived from its own dynamics
+
+All 22 diseases now carry a `<disease>_program_arms.py` module whose `Arm` records specify, per
+agent: whether it falls to the cross-resistant tail, whether it is antigen-directed, how much
+activity it retains against non-dividing and stroma-adherent cells, its access to the distant
+compartment, and whether its kill is MOMP-gated. `the_simulation_decides_every_disease` maps each
+disease to its arm set and reads the route verdicts out of the dynamics at that disease's own
+growth bar. **No route verdict in that table is typed by hand.**
+
+**6 close on every route; 16 retain an open route.** The six reduce to two mechanism classes:
+
+- *An arm the disease cannot escape by losing one thing* — CTVT (transmissible allograft; MHC-I
+  loss converts it to an NK target by missing-self) and leukemia (graft-versus-leukemia; the
+  disparity is genome-wide).
+- *An arm that reaches the whole disease* — thyroid (I-131) and pheochromocytoma (I-131-MIBG),
+  systemic targeted radionuclides with trait-indifferent kill; and CNS tumour and pulmonary
+  carcinoma, where the sanctuary compartment IS the primary site so a local arm reaches into it.
+
+Defects found and fixed in the course of this arc, all by building rather than auditing:
+
+- **Report 316**: the simulator applied one hard-coded 0.090/day growth bar to all 22 diseases
+  while `per_disease_bars_19` held five distinct bars and was referenced zero times. Found by
+  building CTVT as a known-answer validation case (93.1–98.9% CR, PMID 39805316) and watching the
+  apparatus report it open on seven routes. Recorded in `LIMITATIONS.md`.
+- **Report 314**: the same agent (piroxicam) was priced two ways in two diseases. Splitting the
+  bundled MCT regimen moved its hole count from 16 to 0 and changed no route verdict — so a hole
+  count is only meaningful when robust to how arms are grouped.
+- **Report 315**: the trait lattice carries ONE antigen axis and therefore **understates
+  dual-antigen designs**. HSA's open antigen route is a lower bound on that design, not a
+  refutation. Recorded in `LIMITATIONS.md`; the fix is a second antigen axis in the simulator.
+- **Report 313**: a structural causal claim of mine about antigen-loss closure was **refuted by a
+  probe** — the real reason is quantitative margin, not a binary mechanism.
+
+Symptom control is excluded from every arm table on principle: corticosteroid (318),
+diazoxide/octreotide (320), zoledronate (321), fluid diuresis and calcitonin (323), and
+ovariohysterectomy as prevention (330). An intervention that changes outcomes without killing
+tumour cells is not an arm.

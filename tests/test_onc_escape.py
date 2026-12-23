@@ -40774,3 +40774,191 @@ def test_315_hsa_hole_is_a_lattice_artefact_where_melanoma_s_is_real() -> None:
         "hemangiosarcoma", hemangiosarcoma_arm_set(), esc.hemangiosarcoma_forward_paths(), draws=64
     )
     assert v["reconciliation"]["claimed_deployable_today_but_traversed_in_simulation"] == []
+
+
+def test_316_ctvt_is_the_known_answer_case_and_the_bar_was_disease_agnostic() -> None:
+    """The simulator's calibration check, and the defect it found.
+
+    CTVT is the one disease in this programme with a KNOWN ANSWER. Pimentel 2025 (PMID 39805316),
+    a systematic review and meta-analysis of 42 eligible studies from 1950-2023, reports
+    vincristine monotherapy at 93.1% complete response over 4-6 sessions rising to 98.9% at
+    eight, and concludes that complete remission is anticipated in nearly all cases. So the
+    dynamics MUST close CTVT. A model that reports it open is not being conservative, it is
+    wrong -- and before this report the model reported it open on seven routes.
+
+    The cause was not the kill rates. ``simulate_program`` shipped with a single hard-coded
+    ``_BAR = 0.090``/day applied to all 22 diseases, while ``per_disease_bars_19`` already held
+    five distinct bars spanning 0.02 to 0.12/day and the simulation referenced that table ZERO
+    times. CTVT's true bar is 0.030/day; its distant-compartment kill is 0.0864/day, which is
+    2.9x ABOVE its own bar and 4% BELOW the global one. A 4% shortfall in one compartment then
+    grows without limit, so the apparatus manufactured an open route for a curable disease.
+
+    This is report 309's defect relocated into the dynamics: a per-disease table exists and the
+    aggregate apparatus ignores it, producing uniform results. The test pins both the fix and
+    the fact that the fix DISCRIMINATES -- it changes CTVT and leaves structural failures alone.
+    """
+    from canine_onc.escape.ctvt_program_arms import (
+        CTVT_CR_AT_EIGHT_SESSIONS,
+        CTVT_CR_AT_FOUR_TO_SIX_SESSIONS,
+        ctvt_arm_set,
+    )
+    from canine_onc.escape.melanoma_program_arms import melanoma_arm_set
+    from canine_onc.escape.per_disease_bars_19 import known_diseases
+    from canine_onc.escape.program_simulation import _BAR
+    from canine_onc.escape.simulation_derived_closure import derived_route_status, growth_bar_for
+    from canine_onc.escape.urothelial_program_arms import urothelial_arm_set
+
+    # The known answer, as published -- not an input to the simulation.
+    assert CTVT_CR_AT_FOUR_TO_SIX_SESSIONS == 0.931
+    assert CTVT_CR_AT_EIGHT_SESSIONS == 0.989
+
+    # The bar really is per-disease now, and CTVT's differs from the global default.
+    assert growth_bar_for("ctvt") == 0.030
+    assert growth_bar_for("ctvt") != _BAR
+    # A disease with no entry keeps the default rather than being given an invented bar.
+    assert growth_bar_for("a_disease_that_does_not_exist") == _BAR
+    assert growth_bar_for(None) == _BAR
+    assert "hemangiosarcoma" not in known_diseases()
+
+    # THE VALIDATION: at its own bar, the curable disease closes completely.
+    own = derived_route_status(ctvt_arm_set(), draws=128, seed=1, disease="ctvt")
+    assert not any(x.traversed_in_simulation for x in own.values()), (
+        "CTVT has a 93-98.9% documented CR; a model that leaves it open is miscalibrated"
+    )
+    # ...and at the old global bar it did not, which is the defect this report fixes.
+    glob = derived_route_status(ctvt_arm_set(), draws=128, seed=1, disease=None)
+    assert any(x.traversed_in_simulation for x in glob.values())
+
+    # The fix DISCRIMINATES: structural failures are unmoved by the bar, because a coverage hole
+    # (melanoma) and a local-only arm (urothelial) are not marginal misses.
+    for name, aset in (("melanoma", melanoma_arm_set()), ("urothelial", urothelial_arm_set())):
+        a = {t: x.traversed_in_simulation for t, x in derived_route_status(aset, draws=64, seed=1, disease=name).items()}
+        b = {t: x.traversed_in_simulation for t, x in derived_route_status(aset, draws=64, seed=1, disease=None).items()}
+        assert a == b, f"{name}'s failure is structural and must not move with the bar"
+
+
+def test_332_every_disease_s_verdict_is_derived_from_its_own_dynamics() -> None:
+    """The capstone of reports 310-331: no route verdict in this table is typed by hand.
+
+    Before report 310 the per-disease route verdicts were ASSERTED in per-disease ledgers while
+    the whole-program simulator was referenced by no disease ledger at all. Reports 310-331 gave
+    each of the 22 diseases a mechanistically specified arm table, and report 316 fixed the
+    simulator's growth bar -- a single hard-coded 0.090/day applied to every disease while a
+    19-disease table of five distinct bars sat unused.
+
+    The test the whole arc has to pass is that the result DISCRIMINATES. A model that returns the
+    same verdict for every disease is a pessimism generator, not a model, and that is what the
+    apparatus was before CTVT exposed it.
+    """
+    from canine_onc.escape.the_simulation_decides_every_disease import (
+        PROGRAM_ARM_SETS,
+        every_disease_simulated_table,
+    )
+
+    t = every_disease_simulated_table(draws=48, seed=1)
+    assert t["n_diseases"] == 22
+    assert len(PROGRAM_ARM_SETS) == 22
+
+    # The result is not uniform: more than one distinct open-route pattern across the 22.
+    assert t["the_result_is_not_uniform"] is True
+    assert len({r["open_routes"] for r in t["rows"].values()}) >= 3
+
+    # Both outcomes occur -- some diseases close completely and some do not.
+    assert t["n_fully_closed"] >= 1
+    assert t["n_with_an_open_route"] >= 1
+    assert t["n_fully_closed"] + t["n_with_an_open_route"] == 22
+
+    # Every closure must be explicable by one of exactly two mechanism classes, and the arm that
+    # does it has to be PRESENT in that disease's table -- the point being that the verdict
+    # follows from the arm specification rather than from a disease's name.
+    #   (1) an arm the disease cannot escape by losing one thing: antigen-independent AND
+    #       chemo-independent (CTVT's allograft, leukemia's graft-versus-leukemia);
+    #   (2) an arm that reaches the whole disease: systemic AND trait-indifferent (a targeted
+    #       radionuclide), or a primary-site arm where the compartment IS the site.
+    for disease in t["diseases_with_every_route_closed"]:
+        arms = PROGRAM_ARM_SETS[disease]().arms
+        unloseable = any(
+            not a.defeated_by_antigen_loss and not a.defeated_by_chemo_resistance for a in arms
+        )
+        reaches_everything = any(
+            a.cns_access >= 0.85 and not a.defeated_by_chemo_resistance and not a.momp_dependent
+            for a in arms
+        )
+        assert unloseable or reaches_everything, (
+            f"{disease} closed without an arm of either closing class -- the verdict would not "
+            f"follow from the arm specification"
+        )
+
+    # Each row must carry its own bar, and the three diseases with no table entry must keep the
+    # global default rather than an invented value (report 316).
+    defaulted = {d for d, r in t["rows"].items() if r["bar_is_the_global_default"]}
+    assert defaulted == {"hemangiosarcoma", "histiocytic_sarcoma", "lymphoma"}
+
+    # The caveats must travel with the table, not live only in a report.
+    what = t["what_this_is_not"]
+    assert "not a prognosis" in what.lower()
+    assert "MODELLED" in what
+    assert "ONE antigen axis" in what
+
+
+def test_333_the_forward_arms_my_tables_omitted_are_restored_and_tiered() -> None:
+    """Report 333: reports 310-332 priced licensed agents only and overstated the gap.
+
+    Sixteen diseases returned 119 open routes, which report 332 reported as a finding. The
+    earlier apparatus closed those routes with six FORWARD candidate agents driven by real ODE
+    models in ``the_buildable_forward_simulator`` -- Michaelis-Menten efflux kinetics, a two-state
+    persister system, plasma/CSF PK, a T-cell exhaustion integrator, and dV/dt = -k_ferr*V from a
+    GPX4 inhibition fraction. My per-disease tables omitted them.
+
+    Three things must hold, and the last two are what stop the restoration from being a free win:
+
+      1. the forward arms are restored and they close what they used to close;
+      2. the GPX4 arm carries its DOCUMENTED resistance -- specified with no vulnerability it
+         closed all 119 routes alone, which is report 311's artefact repeated. SCD1-driven MUFA
+         enrichment is metabolic plasticity, carried in-lattice as L10;
+      3. the two tiers are reported side by side and NEVER merged, because four of the six arms
+         carry no canine citation at all.
+    """
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.program_simulation import missing_arm
+    from canine_onc.escape.the_simulation_decides_every_disease import both_tiers_table
+
+    assert len(FORWARD_CANDIDATE_ARMS) == 6
+
+    # (2) The ferroptosis arm must NOT be invulnerable on every axis.
+    gpx4 = next(a for a in FORWARD_CANDIDATE_ARMS if "GPX4" in a.name)
+    assert gpx4.defeated_by_chemo_resistance is False  # non-pump substrate
+    assert gpx4.defeated_by_antigen_loss is False  # engages no antigen
+    assert gpx4.momp_dependent is False  # caspase-independent
+    assert gpx4.quiescent_retention == 1.00  # persisters are GPX4-dependent
+    assert gpx4.defeated_by_plasticity is True, (
+        "documented ferroptosis resistance includes SCD1/MUFA lipid remodelling, which IS the "
+        "L10 metabolic-plasticity axis; leaving it out closed all 119 routes on one arm"
+    )
+
+    # Checkpoint blockade needs MHC-I presentation, so MHC-I loss is not answered by it.
+    checkpoint = next(a for a in FORWARD_CANDIDATE_ARMS if "checkpoint" in a.name)
+    assert checkpoint.defeated_by_antigen_loss is True
+
+    # Every forward arm must declare itself forward and bounded.
+    for a in FORWARD_CANDIDATE_ARMS:
+        assert a.name.startswith("FORWARD ")
+        assert "FORWARD PROPOSAL" in a.source
+        assert a.rests_on_a_ceiling is True
+
+    # (1) Restoring them recovers routes the licensed tables could not close.
+    t = both_tiers_table(draws=32, seed=1)
+    assert t["n_open_licensed_only"] > t["n_open_with_forward"]
+    assert t["n_routes_that_need_a_forward_arm"] > 0
+
+    # The forward tier is complete BY CONSTRUCTION -- one agent per enumerated axis, so their
+    # union leaves nothing untouched. That is a tautology risk, and the module must say so.
+    assert missing_arm(FORWARD_CANDIDATE_ARMS)["n_untouched"] == 0
+    assert "BY CONSTRUCTION" in t["why"] or "by construction" in t["why"].lower()
+
+    # (3) The tiers stay separate, and the evidence disparity is recorded with them.
+    assert t["the_tiers_must_not_be_merged"] is True
+    assert "24991836" in t["why"] and "38746359" in t["why"]
+    assert "FOUR" in t["why"]
+    for row in t["rows"].values():
+        assert set(row["closed_only_by_a_forward_arm"]) <= set(row["open_licensed_only"])

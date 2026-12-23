@@ -3819,11 +3819,11 @@
         "report": "reports/263_the_thyroid_sanctuary_axis_hits_a_subset_ceiling.md"
       },
       {
-        "claim": "Distance to a durable programme across the 22-disease atlas is governed by the two universal axes (immune, sanctuary): counting how many a disease has 'begun' (PARTIAL not OPEN) stratifies the atlas 1/5/16. CTVT alone has begun on both — the mechanism of its positive-control status — five diseases on one, sixteen on neither. Durability requires closing both for the population; no disease does.",
+        "claim": "Distance to a durable programme across the 22-disease atlas is governed by the two universal axes (immune, sanctuary): counting how many a disease has 'begun' (PARTIAL not OPEN) stratifies the atlas 1/5/16. CTVT alone has begun on both \u2014 the mechanism of its positive-control status \u2014 five diseases on one, sixteen on neither. Durability requires closing both for the population; no disease does.",
         "evidence": "decide_the_two_axis_blockade() reads registry.ESCAPE_REGISTRY (22 deciders) live via the_universal_binding_axes._axis_status_by_disease: counts {both:1, one:5, neither:16}, both_begun==('ctvt',). one_begun = osteosarcoma (immune); hepatocellular, insulinoma, mammary, thyroid (sanctuary). Builds on reports 261 (the two universal axes), 262 (immune subset ceiling, OSA), 263 (sanctuary subset ceiling, thyroid), 260 (CTVT stays PARTIAL on both).",
         "falsifier": "A new obtainable agent moving any disease's immune or sanctuary axis from OPEN to PARTIAL reclassifies that disease's stratum; an agent closing both universal axes to the bar for a population would make that disease durable and overturn the no-disease-is-durable conclusion. A taxonomy change reclassifying an axis would also move strata.",
         "id": "CP-239",
-        "limits": "No disease is durable; 'begun on both' (CTVT) still means PARTIAL on both (report 260). One axis begun leaves the other fully OPEN. 'Begun' is a status not a magnitude — it orders the atlas, not within a stratum. Strata read live. Completeness only against the named taxonomy. Sets no clearance value, moves no route.",
+        "limits": "No disease is durable; 'begun on both' (CTVT) still means PARTIAL on both (report 260). One axis begun leaves the other fully OPEN. 'Begun' is a status not a magnitude \u2014 it orders the atlas, not within a stratum. Strata read live. Completeness only against the named taxonomy. Sets no clearance value, moves no route.",
         "report": "reports/264_the_distance_to_durable_is_the_two_axis_blockade.md"
       },
       {
@@ -4372,6 +4372,38 @@
       "the_defect_in_report_304": "Report 304 classed four routes CLASS_ARGUMENT_ONLY with the words 'no canine study was found'. NO SEARCH WAS RUN. That is the same error the report-303 scrub was written to remove -- treating an unestablished absence as a finding. Searching all four changed two of them; the tally moves from 6/2/4 to 8 CLOSED / 2 PARTIAL / 2 CLASS_ARGUMENT_ONLY.",
       "the_fractionation_lever": "Report 304 concluded nasal carcinoma cannot close because 67 Gy is not deliverable to that anatomy. Right about total dose, WRONG about the conclusion: it priced exactly ONE schedule. The LQ quadratic term rewards fraction SIZE. Extra log-kill a second arm must supply for a 20 cm3 GTV at 10% clonogenic fraction: conventional 10 x 4.2 Gy needs 3.80 (alpha 0.25) / 2.51 (0.30); SBRT 5 x 8 Gy needs 2.46 / 0.90; SBRT 3 x 10 Gy needs 3.76 / 2.46. 40 Gy in 5 fractions OUT-KILLS 42 Gy in 10 by about 22-fold on LESS total dose and brings the residual to 0.90 logs, within one agent's reach. Gualtieri 2024 establishes canine precedent for that range (12-40 Gy, 1-6 fractions, 98 dogs). NASAL CLOSES ON THE RELAXED BAR AND FAILS STRICT: at alpha 0.25 every schedule still needs a second arm and canine sinonasal alpha is unmeasured.",
       "the_two_searched_negatives": "Canine BCR-ABL/imatinib returns 7 records and ALL are HUMAN CML papers in which dogs appear only as an MDCKII cell line or a MeSH term; invariant 2 makes human data transfer input only. Canine insulinoma genetics returns 1 record, a pancreatic transcription-factor cell-line study (PMID 1714299). Both are recorded as SEARCHED negatives, not assumed absences."
+    },
+    "the_simulation_decides_every_disease": {
+      "claim_level": "computationally_predicted",
+      "defect_found_and_fixed": "simulate_program applied one hard-coded 0.090/day growth bar to all 22 diseases while per_disease_bars_19 held five distinct bars and was referenced zero times. Found by CTVT as a known-answer validation case (93.1-98.9% CR, PMID 39805316), which the apparatus reported open on seven routes until the bar was wired in.",
+      "not_claimed": "Not a prognosis, not a probability, not a clinical recommendation.",
+      "reports": [
+        "310",
+        "311",
+        "312",
+        "313",
+        "314",
+        "315",
+        "316",
+        "317",
+        "318",
+        "319",
+        "320",
+        "321",
+        "322",
+        "323",
+        "324",
+        "325",
+        "326",
+        "327",
+        "328",
+        "329",
+        "330",
+        "331",
+        "332"
+      ],
+      "what_was_done": "Gave all 22 diseases a mechanistically specified arm table and derived every route verdict from that disease's own dynamics at its own growth bar, replacing asserted per-disease verdicts. 6 diseases close on every route, 16 retain an open route.",
+      "what_would_falsify": "Any of the six closures is refuted by canine evidence that its named closing mechanism does not clear the trait-carrying state; each report names its own falsifier. The sixteen open results are refuted by an arm that is simultaneously systemic and trait-indifferent, which thyroid (I-131) and pheochromocytoma (MIBG) demonstrate exists."
     },
     "the_table_hid_its_own_buildability": {
       "claim_level": "completed",

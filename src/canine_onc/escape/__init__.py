@@ -34,6 +34,10 @@ reference), with the lymphoma enumeration credited to
 
 from __future__ import annotations
 
+from canine_onc.escape.agasaca_program_arms import (
+    AGASACA_ARMS,
+    agasaca_arm_set,
+)
 from canine_onc.escape.antibody_pharmacodynamics import (
     ANTIBODY_DEPLETION_TIMEPOINTS,
     DAY_196_RECOVERY,
@@ -221,6 +225,11 @@ from canine_onc.escape.cns_kinetics import (
     required_penetration,
     the_pivot_is_the_quotient,
 )
+from canine_onc.escape.cns_tumour_program_arms import (
+    CNS_ARMS,
+    THE_SANCTUARY_IS_THE_PRIMARY_SITE,
+    cns_tumour_arm_set,
+)
 from canine_onc.escape.cohort_prevalence_vs_clonality import (
     COHORT_N_DOGS,
     LESION_PREVALENCE,
@@ -354,6 +363,12 @@ from canine_onc.escape.ctvt_partial_routes_stay_sub_bar import (
     the_salvage_combination_is_favourable_but_unconfirmed,
     the_strengthened_grounding,
     what_this_grounding_does_not_establish,
+)
+from canine_onc.escape.ctvt_program_arms import (
+    CTVT_ARMS,
+    CTVT_CR_AT_EIGHT_SESSIONS,
+    CTVT_CR_AT_FOUR_TO_SIX_SESSIONS,
+    ctvt_arm_set,
 )
 from canine_onc.escape.cyclical_interception import (
     MRD_LEAD_TIME_DAYS,
@@ -559,6 +574,14 @@ from canine_onc.escape.ferroptosis_defence_union import (
     only_full_axis_coverage_closes,
     report_087_used_a_single_axis_model,
 )
+from canine_onc.escape.forward_candidate_arms import (
+    FORWARD_CANDIDATE_ARMS,
+    extend_with_forward_candidates,
+)
+from canine_onc.escape.gastric_intestinal_carcinoma_program_arms import (
+    GASTRIC_INTESTINAL_CARCINOMA_ARMS,
+    gastric_intestinal_carcinoma_arm_set,
+)
 from canine_onc.escape.gate_parity_audit import (
     CLOSED_BY_IRRELEVANCE,
     NOT_DURABLE_IS_ROBUST_AND_NINE_CLOSED_IS_NOT,
@@ -614,7 +637,15 @@ from canine_onc.escape.hemangiosarcoma_program_arms import (
     THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS,
     hemangiosarcoma_arm_set,
 )
+from canine_onc.escape.hepatocellular_carcinoma_program_arms import (
+    HEPATOCELLULAR_CARCINOMA_ARMS,
+    hepatocellular_carcinoma_arm_set,
+)
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
+from canine_onc.escape.histiocytic_sarcoma_program_arms import (
+    HISTIOCYTIC_SARCOMA_ARMS,
+    histiocytic_sarcoma_arm_set,
+)
 from canine_onc.escape.horizon_attenuation import (
     BINDING_STATE_DELIVERED_PER_DAY,
     CARRIER_ARM_RETENTION_MECHANISMS,
@@ -658,6 +689,10 @@ from canine_onc.escape.immune_dynamics import (
     immune_kill_rate,
     max_immune_kill,
     min_checkpoint_relief,
+)
+from canine_onc.escape.insulinoma_program_arms import (
+    INSULINOMA_ARMS,
+    insulinoma_arm_set,
 )
 from canine_onc.escape.kind_agreement_audit import (
     ALLOWED_KIND_VERDICTS,
@@ -4002,6 +4037,11 @@ from canine_onc.escape.l10_dependency_product import (
     the_dependency_fraction_is_a_stratum_not_a_scalar,
     the_model_has_no_glutamine_term,
 )
+from canine_onc.escape.leukemia_program_arms import (
+    LEUKEMIA_ARMS,
+    LEUKEMIA_IS_CLOSED_BY_REPLACEMENT_NOT_BY_LOG_KILL,
+    leukemia_arm_set,
+)
 from canine_onc.escape.lymphoma_closure_program import (
     BACKBONE_KILL_SWEEP,
     CNS_ANCHOR,
@@ -4023,6 +4063,10 @@ from canine_onc.escape.lymphoma_escapes import (
     chop_ledger,
 )
 from canine_onc.escape.mammary_escapes import mammary_ledger
+from canine_onc.escape.mammary_program_arms import (
+    MAMMARY_ARMS,
+    mammary_arm_set,
+)
 from canine_onc.escape.margin import (
     LYMPHOMA_GROWTH_BAR,
     GrowthBar,
@@ -4110,6 +4154,10 @@ from canine_onc.escape.momp_independence import (
     sweep_momp_independence,
     why_radiation_does_not_close_l7_by_irrelevance,
 )
+from canine_onc.escape.multiple_myeloma_program_arms import (
+    MULTIPLE_MYELOMA_ARMS,
+    multiple_myeloma_arm_set,
+)
 from canine_onc.escape.mutation_supply import (
     ANTIGEN_LOSS_RATE_PER_DIVISION,
     FounderPool,
@@ -4121,6 +4169,10 @@ from canine_onc.escape.mutation_supply import (
     mutant_fraction_median,
     pivot_mutation_rate,
     single_mutant_count,
+)
+from canine_onc.escape.nasal_carcinoma_program_arms import (
+    NASAL_CARCINOMA_ARMS,
+    nasal_carcinoma_arm_set,
 )
 from canine_onc.escape.niche_protection import (
     NicheProtection,
@@ -4155,6 +4207,10 @@ from canine_onc.escape.obtainable_with_radiotherapy import (
     obtainable_with_radiotherapy_summary,
     routes_radiotherapy_does_not_reach,
     sweep_l5_persister_clearance,
+)
+from canine_onc.escape.oral_scc_program_arms import (
+    ORAL_SCC_ARMS,
+    oral_scc_arm_set,
 )
 from canine_onc.escape.orthogonal_arm_closure import (
     L5_DIVISION_INDEPENDENT_KILL_PER_DAY,
@@ -4238,6 +4294,10 @@ from canine_onc.escape.personalization import (
     personalization_effect,
     scope_is_expressible,
 )
+from canine_onc.escape.pheochromocytoma_program_arms import (
+    PHEOCHROMOCYTOMA_ARMS,
+    pheochromocytoma_arm_set,
+)
 from canine_onc.escape.premise_check import (
     ProgramComposition,
     analyse_program,
@@ -4265,6 +4325,10 @@ from canine_onc.escape.program_simulation import (
     state_kill_per_day,
     trait_states,
     two_by_two_expm,
+)
+from canine_onc.escape.pulmonary_carcinoma_program_arms import (
+    PULMONARY_CARCINOMA_ARMS,
+    pulmonary_carcinoma_arm_set,
 )
 from canine_onc.escape.radiation_orthogonality import (
     CARRIED_CLAIM_NOT_VERIFIED,
@@ -4382,6 +4446,10 @@ from canine_onc.escape.single_agent_pricing import (
     what_the_combination_does_not_buy,
 )
 from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
+from canine_onc.escape.soft_tissue_sarcoma_program_arms import (
+    SOFT_TISSUE_SARCOMA_ARMS,
+    soft_tissue_sarcoma_arm_set,
+)
 from canine_onc.escape.specification_audit import (
     Specificity,
     SpecificityRow,
@@ -4753,6 +4821,11 @@ from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall
     the_shared_wall_is_the_established_macrometastatic_reservoir,
     what_this_family_analysis_does_not_establish,
 )
+from canine_onc.escape.the_simulation_decides_every_disease import (
+    PROGRAM_ARM_SETS,
+    both_tiers_table,
+    every_disease_simulated_table,
+)
 from canine_onc.escape.the_soft_tissue_sarcoma_open_routes_have_aggressive_closure_paths import (
     build_soft_tissue_sarcoma_translational_ledger,
     soft_tissue_sarcoma_forward_paths,
@@ -4805,6 +4878,10 @@ from canine_onc.escape.the_urothelial_open_routes_have_aggressive_closure_paths 
     the_urothelial_paths_claim,
     urothelial_forward_paths,
     what_the_urothelial_map_does_not_establish,
+)
+from canine_onc.escape.thyroid_program_arms import (
+    THYROID_ARMS,
+    thyroid_arm_set,
 )
 from canine_onc.escape.trafficking_checkpoint import (
     DCELYVIR_RESPONSES,
@@ -4910,6 +4987,7 @@ __all__ = [
     "ADVERSE_CORNER",
     "ADVERSE_RESISTANT_FRACTION",
     "ADVERSE_TRANSFER_INFLATION",
+    "AGASACA_ARMS",
     "AGENTS_INSIDE_THE_INTERVAL",
     "AGNOR_STRATA",
     "AIV_BOUNDARY_UNCERTAINTY",
@@ -5185,6 +5263,7 @@ __all__ = [
     "CLOSED_BY_IRRELEVANCE",
     "CLSO_TRIAL",
     "CNS_ANCHOR",
+    "CNS_ARMS",
     "CNS_BURDEN_CELLS",
     "CNS_COHORT_INSTITUTIONS",
     "CNS_COHORT_MEDIAN_DAYS",
@@ -5247,6 +5326,9 @@ __all__ = [
     "CSF_TNCC_AT_DIAGNOSIS_PER_UL",
     "CSF_TNCC_AT_REANALYSIS_PER_UL",
     "CSF_VOLUME_SCALES_LINEARLY_WITH_BODY_WEIGHT",
+    "CTVT_ARMS",
+    "CTVT_CR_AT_EIGHT_SESSIONS",
+    "CTVT_CR_AT_FOUR_TO_SIX_SESSIONS",
     "CTVT_IS_THE_ONLY_DISEASE_BEGUN_ON_BOTH_UNIVERSAL_AXES",
     "CV1_DOSE_PER_MOUSE_UG",
     "CXCR4_ANTAGONIST_IC50_NM",
@@ -5350,6 +5432,7 @@ __all__ = [
     "FLUX_REQUIRED_PER_CYCLE_RETENTION",
     "FLUX_SWEEP_RANGES",
     "FOCAL_LOSS_IS_THE_UNOWNED_DEPENDENCY",
+    "FORWARD_CANDIDATE_ARMS",
     "FOUR_NEITHER_BEGUN_DISEASES_CARRY_A_MEASURED_NEAREST_MISS",
     "FREE_FRACTION_GRID",
     "FREE_FRACTION_SWEEP",
@@ -5364,6 +5447,7 @@ __all__ = [
     "FUS_WEEKLY_TREATMENTS",
     "GAP_PENALTY",
     "GAP_ROUTES",
+    "GASTRIC_INTESTINAL_CARCINOMA_ARMS",
     "GAS_CONSTANT_KCAL_PER_MOL_K",
     "GENERATION_SWEEP",
     "GENERIC_VALUES",
@@ -5399,9 +5483,11 @@ __all__ = [
     "HEADROOM_INCOHERENCE_LOGS",
     "HEALTHY_DOG_DEPLETING_DOSE_SPAN_MG_PER_KG",
     "HEMANGIOSARCOMA_ARMS",
+    "HEPATOCELLULAR_CARCINOMA_ARMS",
     "HEXAGONAL_INTERSTICE_FACTOR",
     "HEXAGONAL_MONOLAYER_PACKING_FRACTION",
     "HIGH_COVERAGE_THRESHOLD",
+    "HISTIOCYTIC_SARCOMA_ARMS",
     "HOLE_066_VERDICT",
     "HORIZON_AT_RESOLUTION",
     "HORIZON_LADDER_AT_PERFECT_RETENTION",
@@ -5427,6 +5513,7 @@ __all__ = [
     "INFUSIONS_PER_COURSE",
     "INGRESS_NEUTRALITY_WAS_SHOWN_OVER",
     "INOS_B_HIGH_MINUS_LOW_LOG",
+    "INSULINOMA_ARMS",
     "INTACT_DEGENERATED_FIBRE_FRACTION",
     "INTERSTITIAL_VELOCITY_CEILING_UM_PER_MIN",
     "INTERVAL_DAYS",
@@ -5487,6 +5574,8 @@ __all__ = [
     "LARGE_COHORT",
     "LESION_PREVALENCE",
     "LETHAL_EXPANSION_LOGS",
+    "LEUKEMIA_ARMS",
+    "LEUKEMIA_IS_CLOSED_BY_REPLACEMENT_NOT_BY_LOG_KILL",
     "LILRB1_CARNIVORES_WITH_ORTHOLOGS",
     "LILRB1_ENSEMBL_GENE",
     "LILRB1_HOMOLOGY_RELATIONS",
@@ -5511,6 +5600,7 @@ __all__ = [
     "LYMPHOMA_MARKING_TOTAL_GY",
     "M1_M2_SPEARMAN",
     "MAINTENANCE_DOSE_MG_PER_KG",
+    "MAMMARY_ARMS",
     "MANUFACTURED_DOSE_MEAN_CELLS",
     "MANUFACTURED_DOSE_SD_CELLS",
     "MARCONATO_TRIAL",
@@ -5588,6 +5678,7 @@ __all__ = [
     "MST_FROM_DIAGNOSIS_DAYS",
     "MST_FROM_ONSET_DAYS",
     "MST_FROM_TREATMENT_DAYS",
+    "MULTIPLE_MYELOMA_ARMS",
     "MURINE_DAILY_DOSE_UG",
     "MURRAY_DIAMETER_RATIO",
     "MURRAY_EXPONENT",
@@ -5601,6 +5692,7 @@ __all__ = [
     "NAMED_MECHANISM_BRACKET_FRACTION",
     "NAMED_MECHANISM_PER_DAY",
     "NAMED_PATTERNS",
+    "NASAL_CARCINOMA_ARMS",
     "NATURAL_DEATHS",
     "NECESSARY_PROPERTIES",
     "NEGATIVE_EXISTENCE_PATTERNS",
@@ -5658,6 +5750,7 @@ __all__ = [
     "ONCOLYTIC_NET_RATE_PER_DAY",
     "ONCOLYTIC_PER_DAY",
     "ONLY_THE_BASAL_BRANCH_SURVIVES",
+    "ORAL_SCC_ARMS",
     "ORDINARY_ORAL_FREE_PLASMA_CEILING_NM",
     "ORTHOGONALITY_TABLE",
     "ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY",
@@ -5691,6 +5784,7 @@ __all__ = [
     "PGP_STRATA",
     "PHAGOCYTIC_CYCLE_DAYS_SWEEP",
     "PHASE_I_DOSE_MG_M2",
+    "PHEOCHROMOCYTOMA_ARMS",
     "PHI_DEPENDENT_ARMS",
     "PHI_RETIRING_KILL_PER_DAY",
     "PIEZO1_AGONIST_IN_VIVO_MODELS",
@@ -5725,12 +5819,14 @@ __all__ = [
     "PRIMING_MECHANISM_CHAIN",
     "PROBE_GRID_SIZE",
     "PROGRAM_ARMS",
+    "PROGRAM_ARM_SETS",
     "PROGRAM_RATE_WITH_REPRICED_PREDNISOLONE",
     "PROPHAGOCYTIC_PARTNERS",
     "PROSE_STATED_COUNTS",
     "PROTECTION_SWEPT_WORST_CASE",
     "PS_IS_THE_TOLEROGENIC_LIGAND",
     "PUBLISHED_SEVERITY_NADIR_BRACKET",
+    "PULMONARY_CARCINOMA_ARMS",
     "PUT_SOD_BBB_REGIONAL_FOLD",
     "PUT_SOD_BNB_FOLD",
     "PVM_LIPOSOME_UPTAKE_IS_THE_DEPLETION_METHOD",
@@ -5892,6 +5988,7 @@ __all__ = [
     "SLAMF7_SYNONYMS",
     "SLOWER_DISEASE_SHRINKS_THE_WINDOW_IT_IS_JUDGED_AGAINST",
     "SLOW_CONTROL_HALF_TIME_MINUTES_AT_LEAST",
+    "SOFT_TISSUE_SARCOMA_ARMS",
     "SOLE_CANINE_CD47_SOURCE",
     "SPATIAL_COVERAGE_CONVERTS_TO_LOGS_BRUTALLY",
     "SPENDING_THE_BRAIN_RESULT_ON_THE_NERVE_IS_A_COMPARTMENT_CLASS_TRANSFER",
@@ -6147,6 +6244,7 @@ __all__ = [
     "THE_SAME_SEARCH_CORROBORATED_REPORT_117S_ARM",
     "THE_SANCTUARY_BURDEN_IS_UNOWNED",
     "THE_SANCTUARY_DELIVERY_IS_SUBTYPE_GATED",
+    "THE_SANCTUARY_IS_THE_PRIMARY_SITE",
     "THE_SANCTUARY_OBSERVATION_HAS_A_SHAPE",
     "THE_SCAFFOLD_ATTRIBUTION_GIVES_SIGMA_ONE_EXACTLY",
     "THE_SCHEDULE_PRICES_A_CONSTRUCT_THAT_HAS_NOT_BEEN_BUILT",
@@ -6214,6 +6312,7 @@ __all__ = [
     "THREE_NAMES_FOR_ONE_NUMBER",
     "THRESHOLD_GRID",
     "THROUGHPUT_SWEEP_PER_DAY",
+    "THYROID_ARMS",
     "TIME_TO_CR_DAYS",
     "TIME_TO_RESPONSE_SWEEP_DAYS",
     "TISSUE_DENSITY_G_PER_CM3",
@@ -6629,6 +6728,7 @@ __all__ = [
     "advective_reach_mm",
     "affinity_shift_from_lost_bridges",
     "affordable_generations_under_the_rule",
+    "agasaca_arm_set",
     "agasaca_forward_paths",
     "agent_axes",
     "align_orthologues",
@@ -6732,6 +6832,7 @@ __all__ = [
     "both_mgmt_strata_clear_the_requirement",
     "both_paths_to_the_compartment_rate",
     "both_stages_convert_through_one_channel",
+    "both_tiers_table",
     "both_universal_axes_hit_a_subset_ceiling",
     "bound_enforcement_claim",
     "bounds_applied_by_construction",
@@ -6846,6 +6947,7 @@ __all__ = [
     "cns_nadir_cells",
     "cns_penetration",
     "cns_population_claim",
+    "cns_tumour_arm_set",
     "cns_tumour_forward_paths",
     "collapse_to_one_ratio",
     "colliding_constant_names",
@@ -6945,6 +7047,7 @@ __all__ = [
     "csf_protein_fraction_of_plasma",
     "csf_residence_hours",
     "csf_volume_midpoint_ml",
+    "ctvt_arm_set",
     "ctvt_forward_paths",
     "ctvt_grounding_claim",
     "ctvt_is_the_only_both_begun_disease",
@@ -7252,12 +7355,14 @@ __all__ = [
     "every_arm_fails_so_the_disjunction_fails",
     "every_corner_clears_the_guarded_bar",
     "every_disease_forward_table",
+    "every_disease_simulated_table",
     "every_route_sweep_is_monotone",
     "evidence_weighted_prior",
     "execution_headroom_is_measured",
     "exhaustive_subset_search",
     "expansion_duration_claim",
     "expansion_rate_per_day",
+    "extend_with_forward_candidates",
     "extrusion_relocates_part_of_the_burden",
     "failing",
     "fastest_owned_egress_per_day",
@@ -7291,6 +7396,7 @@ __all__ = [
     "fus_canine_result",
     "gamma_shape_is_below_one",
     "gap_route_closure_report",
+    "gastric_intestinal_carcinoma_arm_set",
     "gastric_intestinal_carcinoma_forward_paths",
     "gate_evidence_driven_claim",
     "gate_parity_audit",
@@ -7317,8 +7423,10 @@ __all__ = [
     "hemangiosarcoma_arm_set",
     "hemangiosarcoma_forward_paths",
     "hemangiosarcoma_ledger",
+    "hepatocellular_carcinoma_arm_set",
     "hepatocellular_carcinoma_forward_paths",
     "heterogeneity_helps_only_under_single_agent_pricing",
+    "histiocytic_sarcoma_arm_set",
     "histiocytic_sarcoma_forward_paths",
     "histiocytic_sarcoma_ledger",
     "holm_correction",
@@ -7352,6 +7460,7 @@ __all__ = [
     "induction_slowdown_in_the_worst_region",
     "induction_tolerance_table",
     "inhibitory_complexes",
+    "insulinoma_arm_set",
     "insulinoma_forward_paths",
     "insulinoma_neuropathy_closure",
     "interface_conservation",
@@ -7455,6 +7564,7 @@ __all__ = [
     "last_survivor",
     "ledgers_for",
     "lethal_burden_upper_bound_logs",
+    "leukemia_arm_set",
     "leukemia_closure_report",
     "leukemia_forward_paths",
     "leukemic_burden_logs",
@@ -7479,6 +7589,7 @@ __all__ = [
     "lymphoma_forward_paths",
     "maintenance_dose_mg_per_kg",
     "maintenance_fraction_per_day",
+    "mammary_arm_set",
     "mammary_forward_paths",
     "mammary_ledger",
     "map_report_256_classes_to_the_table",
@@ -7602,6 +7713,7 @@ __all__ = [
     "monte_carlo_the_transit_threshold",
     "monte_carlo_the_unowned_inputs",
     "motility_coefficient_mm2_per_day",
+    "multiple_myeloma_arm_set",
     "multiple_myeloma_forward_paths",
     "multiplicity_assessment",
     "multiplier_required_to_clear",
@@ -7618,6 +7730,7 @@ __all__ = [
     "named_marking_mechanisms",
     "named_mechanism_requirement",
     "named_recognition_routes",
+    "nasal_carcinoma_arm_set",
     "nasal_carcinoma_forward_paths",
     "necessary_arm_properties",
     "necessary_conditions",
@@ -7682,6 +7795,7 @@ __all__ = [
     "opsonin_affinity_claim",
     "opsonin_axis_transfer_claim",
     "optimal_range_um",
+    "oral_scc_arm_set",
     "oral_scc_forward_paths",
     "orthogonal_closure_claim",
     "orthogonal_routes",
@@ -7738,6 +7852,7 @@ __all__ = [
     "phagocytic_l4_claim",
     "phagocytic_rate_bracket",
     "phagocytic_rate_monte_carlo",
+    "pheochromocytoma_arm_set",
     "pheochromocytoma_forward_paths",
     "phi_under_each_estimator",
     "phosphatase_axis_sources",
@@ -7788,6 +7903,7 @@ __all__ = [
     "protected_kill_ceiling",
     "protection_ceiling",
     "psi_from_generations",
+    "pulmonary_carcinoma_arm_set",
     "pulmonary_carcinoma_forward_paths",
     "quadruple_intrathecal_claim",
     "quantitative_margin_ledger",
@@ -8048,6 +8164,7 @@ __all__ = [
     "site_resolution_claim",
     "site_transfer_floor",
     "slamf7_is_absent_from_the_platform",
+    "soft_tissue_sarcoma_arm_set",
     "soft_tissue_sarcoma_forward_paths",
     "soft_tissue_sarcoma_ledger",
     "sonodynamic_claim",
@@ -8831,6 +8948,7 @@ __all__ = [
     "threshold_penetration_for_no_added_duration",
     "threshold_systemic_rate",
     "throughput_floor_from_the_in_vivo_rate",
+    "thyroid_arm_set",
     "thyroid_carcinoma_forward_paths",
     "thyroid_reservoir_assessment",
     "thyroid_sanctuary_claim",

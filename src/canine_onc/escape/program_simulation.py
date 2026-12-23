@@ -433,6 +433,7 @@ def simulate_ensemble(
     seed: int = 0,
     days: float = 180.0,
     mu_antigen_range: tuple[float, float] = (1e-7, 1e-6),
+    g: float = _BAR,
 ) -> EnsembleVerdict:
     """Draw every uncertain parameter from its established range and simulate each draw.
 
@@ -448,6 +449,7 @@ def simulate_ensemble(
     for _ in range(draws):
         res = simulate_program(
             arm_set,
+            g=g,
             days=days,
             initial_cells=10 ** rng.uniform(10, 12),
             alpha=10 ** rng.uniform(-3, -1.5),
@@ -635,6 +637,7 @@ def simulated_route_status(
     seed: int = 1,
     days: float = 720.0,
     mu_antigen_range: tuple[float, float] = ANTIGEN_LOSS_SWEEP,
+    g: float = _BAR,
 ) -> dict:
     """Per-ROUTE verdicts read out of the whole-program simulation.
 
@@ -657,6 +660,7 @@ def simulated_route_status(
     for _ in range(draws):
         res = simulate_program(
             arm_set,
+            g=g,
             days=days,
             initial_cells=10 ** rng.uniform(10, 12),
             alpha=10 ** rng.uniform(-3, -1.5),

@@ -42,7 +42,9 @@ import contextlib
 import io
 from dataclasses import dataclass
 
+from canine_onc.escape.per_disease_bars_19 import disease_bar
 from canine_onc.escape.program_simulation import (
+    _BAR,
     ProgramArmSet,
     simulated_route_status,
 )
@@ -52,6 +54,7 @@ __all__ = [
     "DerivedRouteStatus",
     "composite_route_verdict",
     "derived_route_status",
+    "growth_bar_for",
     "reconcile_asserted_against_derived",
 ]
 
@@ -96,12 +99,36 @@ class DerivedRouteStatus:
         return "OPEN_BY_SIMULATION" if self.traversed_in_simulation else "CLOSED_BY_SIMULATION"
 
 
+def growth_bar_for(disease: str | None) -> float:
+    """The per-disease growth bar, or the global default when the disease has no entry.
+
+    Report 316. ``simulate_program`` shipped with a single hard-coded ``_BAR = 0.090``/day
+    applied to all 22 diseases, while ``per_disease_bars_19`` already held five distinct bars
+    spanning 0.02 to 0.12/day. The simulation referenced that table ZERO times, so an indolent
+    thyroid carcinoma and a leukemia were given the same doubling time. That is report 309's
+    defect in the dynamics instead of the verdict table: a per-disease table exists and the
+    aggregate apparatus ignores it, manufacturing uniform results.
+
+    Passing ``None``, or a disease with no entry, keeps the global default rather than inventing
+    a bar -- three of the 22 diseases are not in the 19-disease table and must not be given a
+    value they have no basis for.
+    """
+    if disease is None:
+        return _BAR
+    try:
+        return float(disease_bar(disease))
+    except (KeyError, ValueError):
+        return _BAR
+
+
 def derived_route_status(
     arm_set: ProgramArmSet,
     *,
     draws: int = 256,
     seed: int = 1,
     days: float = 720.0,
+    disease: str | None = None,
+    g: float | None = None,
 ) -> dict[str, DerivedRouteStatus]:
     """Run the program simulation and read a per-ROUTE-TAG status out of the surviving states.
 
@@ -111,7 +138,13 @@ def derived_route_status(
     """
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        sim = simulated_route_status(arm_set, draws=draws, seed=seed, days=days)
+        sim = simulated_route_status(
+            arm_set,
+            draws=draws,
+            seed=seed,
+            days=days,
+            g=growth_bar_for(disease) if g is None else g,
+        )
     out: dict[str, DerivedRouteStatus] = {}
     for trait_route, tags in SIMULATION_TRAIT_ROUTES.items():
         verdict = sim.get(trait_route, "")
