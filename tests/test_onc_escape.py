@@ -38962,3 +38962,130 @@ def test_297_radiation_closes_the_lymphoma_persister_axis() -> None:
     assert LETHAL_EVENT_CLASSES["IONISING_RADIATION"].bypasses_quiescence is True
     # A microtubule poison must NOT close a persister axis: it is division-gated.
     assert LETHAL_EVENT_CLASSES["MICROTUBULE"].bypasses_quiescence is False
+
+
+# ---------------------------------------------------------------------------
+# Report 298: the reservoir delivery arm, and what the closures rest on.
+# ---------------------------------------------------------------------------
+
+
+def test_298_no_compartment_arm_needs_the_lesion_localised() -> None:
+    """Report 297's objection was false: coverage does not require localisation.
+
+    Inhaled therapy, half-body radiotherapy, nodal irradiation, intracavitary therapy and
+    ligand-targeted radionuclides all cover a compartment without the lesion being found.
+    """
+    from canine_onc.escape.the_reservoir_delivery_arm import (
+        COMPARTMENT_ARMS,
+        reservoir_delivery_report,
+    )
+
+    assert len(COMPARTMENT_ARMS) >= 6
+    assert all(not a.needs_lesion_localised for a in COMPARTMENT_ARMS)
+    r = reservoir_delivery_report()
+    assert r["arms_needing_the_lesion_localised"] == 0
+    claim = r["the_objection_report_297_raised_was_wrong"]
+    assert "That is false" in claim
+    assert "NONE of the six arms" in claim
+
+
+def test_298_the_occult_setting_trials_are_recorded_as_negative() -> None:
+    """Two prospective canine failures are first-class results, not omissions.
+
+    Adjuvant inhaled rhIL-15 in osteosarcoma was halted for futility with survival INFERIOR
+    to historical controls; elective nodal irradiation in oral melanoma did not alter
+    outcomes across 100 dogs. If either is ever reclassified as positive, this fails.
+    """
+    from canine_onc.escape.the_reservoir_delivery_arm import (
+        COMPARTMENT_ARMS,
+        the_measured_negatives,
+    )
+
+    n = the_measured_negatives()
+    assert n["n_negative_trials"] == 2
+    pmids = {t["pmid"] for t in n["trials"]}
+    assert pmids == {"41209004", "40677085"}
+    for t in n["trials"]:
+        assert "NEGATIVE" in t["result"]
+    # The one positive compartment result must be in MACROSCOPIC disease, not occult.
+    khanna = next(a for a in COMPARTMENT_ARMS if a.canine_pmid == "9083164")
+    assert khanna.setting == "macroscopic"
+    assert "POSITIVE" in khanna.canine_result
+
+
+def test_298_no_arm_meets_the_coverage_criterion_so_nothing_is_closed() -> None:
+    """The criterion discriminates: zero current arms satisfy it, and L6 stays PARTIAL."""
+    from canine_onc.escape.the_reservoir_delivery_arm import (
+        reservoir_delivery_report,
+        the_coverage_criterion,
+    )
+
+    c = the_coverage_criterion()
+    assert c["arms_meeting_the_criterion_today"] == ()
+    assert "closes nothing" in c["why_this_is_not_a_closure"]
+    assert "not closing an escape route" in c["why_this_is_not_a_closure"]
+    assert c["falsifier"]
+    r = reservoir_delivery_report()
+    assert r["l6_routes_still_partial"] == 10
+    assert r["verdict"].startswith("PARTIAL")
+
+
+def test_298_the_inherited_closures_are_audited_not_asserted() -> None:
+    """Every one of the 84 must be grounded, and model closures must have positive margins."""
+    from canine_onc.escape.the_axis_route_forward_closure import (
+        the_inherited_closures_audited,
+    )
+
+    a = the_inherited_closures_audited()
+    assert a["closures_audited"] == 84
+    assert a["ungrounded"] == 0
+    assert a["forward_model_closures_with_non_positive_margin"] == 0
+    assert a["audit_passes"] is True
+    # The breakdown must travel with the number.
+    assert (
+        a["grounded_in_real_canine_data"] + a["grounded_in_a_forward_model"]
+        == a["closures_audited"]
+    )
+
+
+def test_298_no_mechanism_is_closed_by_real_canine_data() -> None:
+    """The structural finding: not one route is closed by canine MEASUREMENT.
+
+    Every atlas closure is a forward-model prediction; real canine data tops out at PARTIAL.
+    The headline '455 of 467 admissibly closed' is true against the admissibility rule and is
+    NOT a count of demonstrated closures.
+
+    If a CLOSED_BY_REAL_DATA row ever appears this test fails deliberately, so that the
+    governance files are updated to say so rather than the change passing silently.
+    """
+    from collections import Counter
+
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_ledgers
+
+    counts = Counter(
+        st.effective_status
+        for led in all_disease_ledgers().values()
+        for st in led.statuses
+    )
+    assert counts["CLOSED_BY_REAL_DATA"] == 0, (
+        "a real-data closure has appeared -- update RESEARCH_STATUS.json, LIMITATIONS.md and "
+        "docs/CANINE_ONC_ESCAPE_STATUS.md, which all state that there are none"
+    )
+    assert counts["CLOSED_BY_FORWARD_MODEL"] == 302
+    assert counts["PARTIAL_BY_REAL_DATA"] == 153
+    assert counts["OPEN_UNCLOSED"] == 12
+    assert sum(counts.values()) == 467
+
+
+def test_298_report_297_melanoma_citation_is_scoped_to_modality() -> None:
+    """PMID 40677085 is a NEGATIVE ENI result; it may ground a modality, not a reservoir."""
+    from canine_onc.escape.the_apoptosis_and_metabolic_closure import (
+        APOPTOSIS_METABOLIC_EFFECTORS,
+    )
+
+    entries = [e for e in APOPTOSIS_METABOLIC_EFFECTORS["melanoma"] if e[2] == "40677085"]
+    assert len(entries) == 1
+    name = entries[0][0]
+    # The entry must not describe itself as elective nodal irradiation.
+    assert "elective nodal" not in name.lower()
+    assert "hypofractionated" in name.lower()

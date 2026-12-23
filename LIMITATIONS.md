@@ -7955,3 +7955,28 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
 - **Ten L6 distant-reservoir partials remain PARTIAL** and one L10 route (insulinoma's
   paraneoplastic neuropathy) remains OPEN. Delivery and host are where these diseases are
   hard; the bypass argument is silent on both.
+
+## Report 298 — what the closures rest on (read this before quoting any closed count)
+
+- **No escape route in this platform is closed by canine measurement.** Across all 467 atlas
+  rows: `CLOSED_BY_FORWARD_MODEL` 302, `PARTIAL_BY_REAL_DATA` 153, `OPEN_UNCLOSED` 12,
+  **`CLOSED_BY_REAL_DATA` 0**. Every closure is a forward-model prediction carrying a named
+  falsifier. Real canine data never clears the closure bar; it tops out at `PARTIAL`.
+- The headline "455 of 467 admissibly closed" is true against the **admissibility** rule — a
+  forward-model closure *or* a real-data partial both count — and is **not** a count of
+  demonstrated closures. The breakdown must travel with the number.
+  `test_298_no_mechanism_is_closed_by_real_canine_data` fails deliberately if a real-data
+  closure ever appears, so these files get updated rather than the change passing silently.
+- All 84 of report 296 part 2's axis closures are forward-model predictions (0 real-data,
+  0 ungrounded, 0 with a non-positive margin).
+- **Compartment-level delivery to an occult reservoir has two prospective canine failures.**
+  Adjuvant inhaled rhIL-15 in osteosarcoma was halted for futility with survival *inferior* to
+  historical controls (PMID 41209004); elective nodal irradiation in oral melanoma did not
+  alter outcomes across 100 dogs (PMID 40677085). Neither is randomised — one uses historical
+  controls, the other is retrospective and cautions about staging heterogeneity — so they are
+  the best available canine evidence, not definitive.
+- The coverage criterion (host-independent effector + measurable coverage readout) is a
+  **hypothesis derived from two failures**, not an established principle. Its falsifier is
+  stated in `the_coverage_criterion()`.
+- Khanna 1997's positive result is n = 4 for the osteosarcoma subgroup: two complete
+  regressions in four dogs is a real signal on a very small denominator.

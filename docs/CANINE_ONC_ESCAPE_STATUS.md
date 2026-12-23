@@ -10154,3 +10154,60 @@ closing it.
 | mechanism atlas | 467 | 455 | — | **1** (insulinoma neuropathy) |
 | SOC axis routes | 250 | 47 closed in-ledger | 71 | **132** (correctly open: SOC does not deliver) |
 | forward verdicts on those 132 | 132 | 84 + 38 | 10 reservoir | 0 |
+
+## Report 298 — the delivery arm, and what the closures rest on
+
+### Part 1: report 297's objection was false
+
+Report 297 left the ten `L6` reservoir routes `PARTIAL` by arguing you cannot deliver to a
+site nobody has localised. **That is false.** Inhaled therapy, half-body radiotherapy,
+elective nodal irradiation, intracavitary therapy and ligand-targeted radionuclides all cover
+a *compartment* without the lesion being localised — **0 of the 6** arms assessed in
+`the_reservoir_delivery_arm` needs it.
+
+The routes stay open for a better-evidenced reason: **it was tested, prospectively, and it
+failed.**
+
+| arm | setting | canine result |
+|---|---|---|
+| nebulised IL-2 liposomes (PMID 9083164) | macroscopic | **POSITIVE** — 2/4 metastatic pulmonary OSA complete regression, >12 and >20 mo |
+| adjuvant inhaled rhIL-15, NCI-COTC030 (PMID 41209004) | occult adjuvant | **NEGATIVE** — DFS/OS *inferior* to historical controls, halted for futility |
+| elective nodal irradiation (PMID 40677085) | occult adjuvant | **NEGATIVE** — "did not measurably alter the oncologic outcomes", 100 dogs, 4 institutions |
+
+**The coverage criterion** follows from the measured failure mechanism: Rebhun 2025 found PBMC
+cytotoxicity fell −18.2 ± 16.1% (P < 0.001) across surgery and chemotherapy, with rising
+cytotoxicity correlating with survival (P = 0.004, r = 0.62). So an arm must (i) not depend on
+host effector cells that surgery and chemotherapy suppress, and (ii) carry a measurable
+coverage readout. Both failed arms violate both. **Zero of six current arms qualifies.**
+
+The arm that would — ligand-targeted systemic radionuclide therapy with dosimetry, read out
+against ctDNA — **has not been run in dogs**, so report 298 closes nothing. The ten `L6`
+routes stay `PARTIAL`.
+
+### Part 2: the audit that downgrades a claim
+
+`the_inherited_closures_audited()` checks each of report 296 part 2's 84 closures:
+
+| | n |
+|---|---|
+| audited | 84 |
+| grounded in **real canine data** | **0** |
+| grounded in a **forward model** | **84** |
+| ungrounded / non-positive margin | 0 / 0 |
+
+Across all 467 atlas rows: `CLOSED_BY_FORWARD_MODEL` 302, `PARTIAL_BY_REAL_DATA` 153,
+`OPEN_UNCLOSED` 12, **`CLOSED_BY_REAL_DATA` 0**.
+
+> **Not one escape route in this platform is closed by canine measurement.** Every closure is a
+> forward-model prediction with a named falsifier. Real canine data tops out at `PARTIAL`.
+
+"455 of 467 admissibly closed" is true against the *admissibility* rule and is **not** a count
+of demonstrated closures. `test_298_no_mechanism_is_closed_by_real_canine_data` fails if a
+real-data closure appears without these files being updated.
+
+### Correction to report 297
+
+PMID 40677085 was listed as melanoma's radiation effector; it is a **negative** ENI result.
+The entry is renamed to "hypofractionated radiotherapy ≥ 30 Gy to oral malignant melanoma" and
+carries the negative result in its note — legitimate for the modality precedent the
+apoptosis-bypass argument needs, not for reservoir coverage. Report 297's verdicts unchanged.

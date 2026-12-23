@@ -205,8 +205,17 @@ APOPTOSIS_METABOLIC_EFFECTORS: dict[str, tuple[tuple[str, str, str], ...]] = {
         ("CD47/SIRPa macrophage checkpoint blockade", "PHAGOCYTOSIS", "27856424"),
     ),
     "melanoma": (
-        ("elective nodal irradiation for oral malignant melanoma", "IONISING_RADIATION",
-         "40677085"),
+        # Gualtieri 2025 Vet Comp Oncol (PMID 40677085), 100 dogs at four institutions, is a
+        # NEGATIVE result for elective nodal irradiation: "ENI did not measurably alter the
+        # oncologic outcomes", with no difference in 1-year nodal (p = 0.174) or distant
+        # (p = 0.563) progression-free interval. It is cited here ONLY for the modality
+        # precedent that hypofractionated radiotherapy at >= 30 Gy is delivered to canine
+        # oral malignant melanoma -- which all 100 dogs received, and which is what the
+        # apoptosis-bypass argument needs. It must NOT be read as evidence that nodal
+        # compartment coverage closes a reservoir; report 298 treats it as evidence of the
+        # opposite.
+        ("hypofractionated radiotherapy >= 30 Gy to oral malignant melanoma",
+         "IONISING_RADIATION", "40677085"),
     ),
     "osteosarcoma": (
         ("histotripsy mechanical focused-ultrasound ablation", "MECHANICAL_ABLATION",

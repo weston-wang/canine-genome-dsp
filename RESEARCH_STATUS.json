@@ -4220,6 +4220,38 @@
       },
       "limitations": "Lethal-event classification is mechanistic, not measured in dogs: no canine study measures apoptosis-independent killing in these tumours. Modality precedent is not efficacy. Electroporation's quiescence flag is conservative (payload is division-gated). The research content is the classification that refuses chemotherapy and the refusal to promote the reservoir partials, not the breadth of closure.",
       "tests": "tests/test_onc_escape.py -k 297 (6 tests)"
+    },
+    "reservoir_delivery_arm_and_closure_audit": {
+      "status": "completed",
+      "report": "reports/298_the_delivery_arm_and_what_the_closures_rest_on.md",
+      "modules": [
+        "src/canine_onc/escape/the_reservoir_delivery_arm.py",
+        "src/canine_onc/escape/the_axis_route_forward_closure.py (the_inherited_closures_audited)"
+      ],
+      "part_1_the_delivery_arm": {
+        "report_297_objection_was_false": "Report 297 left the ten L6 reservoir routes PARTIAL by arguing you cannot deliver to a site nobody has localised. That is false: inhaled therapy, half-body radiotherapy, elective nodal irradiation, intracavitary therapy and ligand-targeted radionuclides all cover a COMPARTMENT without the lesion being localised. ZERO of the six arms assessed needs the lesion localised.",
+        "what_the_canine_trials_measured": "POSITIVE in macroscopic disease (Khanna 1997, PMID 9083164: 2/4 dogs with metastatic pulmonary osteosarcoma had complete regression, stable >12 and >20 months). NEGATIVE twice, prospectively, in the occult adjuvant setting: Rebhun 2025 NCI-COTC030 (PMID 41209004) adjuvant inhaled rhIL-15 was HALTED FOR FUTILITY with DFS and OS statistically INFERIOR to validated historical controls; Gualtieri 2025 (PMID 40677085) elective nodal irradiation 'did not measurably alter the oncologic outcomes' across 100 dogs at four institutions.",
+        "the_coverage_criterion": "Derived from the measured failure mechanism: Rebhun 2025 found PBMC cytotoxicity fell -18.2 +/- 16.1% (P<0.001) across surgery and chemotherapy, with rising cytotoxicity correlating with survival (P=0.004, r=0.62). A compartment arm must (i) not depend on host effector cells that surgery and chemotherapy suppress, and (ii) carry a measurable coverage criterion. Both failed arms violate both. ZERO of six current arms meets the criterion.",
+        "the_proposed_arm_is_not_a_closure": "Ligand-targeted systemic radionuclide therapy with dosimetry, read out against circulating tumour DNA, satisfies both conditions. No canine trial has run it, so report 298 closes nothing and the ten L6 routes stay PARTIAL.",
+        "verdict": "PARTIAL -- not promoted, now on measured evidence rather than framing"
+      },
+      "part_2_the_closure_audit": {
+        "audited": 84,
+        "grounded_in_real_canine_data": 0,
+        "grounded_in_a_forward_model": 84,
+        "ungrounded": 0,
+        "model_closures_with_non_positive_margin": 0,
+        "THE_STRUCTURAL_FINDING": "CLOSED_BY_REAL_DATA = 0 across all 467 atlas rows. NOT ONE escape route in this platform is closed by canine measurement. Every closure (302) is a forward-model prediction with a named falsifier; real canine data never clears the closure bar and tops out at PARTIAL_BY_REAL_DATA (153). The headline '455 of 467 admissibly closed' is true against the ADMISSIBILITY rule (model closure OR real-data partial both count) and is NOT a count of demonstrated closures. This is a larger overstatement than report 294's templating defect. The breakdown must travel with the number; test_298_no_mechanism_is_closed_by_real_canine_data fails if a real-data closure appears without the governance files being updated.",
+        "atlas_distribution": {
+          "CLOSED_BY_FORWARD_MODEL": 302,
+          "PARTIAL_BY_REAL_DATA": 153,
+          "OPEN_UNCLOSED": 12,
+          "CLOSED_BY_REAL_DATA": 0
+        }
+      },
+      "correction_to_report_297": "PMID 40677085 was listed as melanoma's radiation effector. It is Gualtieri 2025, a NEGATIVE result for elective nodal irradiation. The citation is legitimate for the modality precedent the apoptosis-bypass argument needs (all 100 dogs received hypofractionated RT >= 30 Gy) but must not be read as evidence that nodal compartment coverage closes a reservoir. The entry is renamed and carries the negative result. Report 297's verdicts are unchanged: 38 closed, 0 open.",
+      "limitations": "Neither negative trial is randomised: Rebhun 2025 uses historical controls and Gualtieri 2025 is a four-institution retrospective that explicitly cautions about non-standardised staging and population heterogeneity. The coverage criterion is a hypothesis derived from two failures, not an established principle. Khanna 1997 is n=4 for the osteosarcoma subgroup. The audit confirms grounding and positive margins; it does not re-derive the atlas's evidence grading.",
+      "tests": "tests/test_onc_escape.py -k 298 (6 tests)"
     }
   },
   "honesty_invariants": [

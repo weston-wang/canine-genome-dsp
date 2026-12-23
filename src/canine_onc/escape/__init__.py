@@ -4448,6 +4448,7 @@ from canine_onc.escape.the_axis_route_forward_closure import (
     axis_route_forward_report,
     axis_routes_for_disease,
     the_enumeration_blind_spot,
+    the_inherited_closures_audited,
 )
 from canine_onc.escape.the_cns_tumour_open_routes_have_aggressive_closure_paths import (
     build_cns_tumour_translational_ledger,
@@ -4673,6 +4674,12 @@ from canine_onc.escape.the_pulmonary_carcinoma_open_routes_have_aggressive_closu
     pulmonary_carcinoma_forward_paths,
     the_pulmonary_carcinoma_paths_claim,
     what_the_pulmonary_carcinoma_map_does_not_establish,
+)
+from canine_onc.escape.the_reservoir_delivery_arm import (
+    CompartmentArm,
+    reservoir_delivery_report,
+    the_coverage_criterion,
+    the_measured_negatives,
 )
 from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
     SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL,
@@ -6273,6 +6280,7 @@ __all__ = [
     "CombinationModel",
     "CombinationVerdict",
     "CombinedVerdict",
+    "CompartmentArm",
     "CompartmentExposure",
     "CompartmentInversion",
     "CompartmentOutcome",
@@ -7829,6 +7837,7 @@ __all__ = [
     "requirement_sits_inside_the_blind_spot",
     "rescued_field_budget",
     "reservoir_clearance_days",
+    "reservoir_delivery_report",
     "residence_half_life_days",
     "resident_nerve_rate_bracket",
     "resident_rate_bracket_under_the_measured_bound",
@@ -8274,6 +8283,7 @@ __all__ = [
     "the_counterfactual",
     "the_coupled_decider_cannot_express_a_removed_requirement",
     "the_coupling_to_l1",
+    "the_coverage_criterion",
     "the_cross_barrier_comparison_is_a_molecule_class_transfer",
     "the_crossover_density_fraction",
     "the_crossover_does_not_open_a_cell_sized_channel",
@@ -8399,6 +8409,7 @@ __all__ = [
     "the_in_vitro_ratio_is_unreachable_in_vivo",
     "the_independent_audit_across_the_atlas",
     "the_induction_range_is_an_arm_class_transfer",
+    "the_inherited_closures_audited",
     "the_injection_adds_nothing_for_this_agent",
     "the_insulinoma_paths_claim",
     "the_intracellular_step_claim",
@@ -8436,6 +8447,7 @@ __all__ = [
     "the_measured_combination",
     "the_measured_half_life_is_a_one_sided_bound",
     "the_measured_induction_straddles_the_tolerance",
+    "the_measured_negatives",
     "the_measured_root_is_outside_the_barrier",
     "the_measured_structure_eliminates_the_favourable_branch",
     "the_melanoma_paths_claim",

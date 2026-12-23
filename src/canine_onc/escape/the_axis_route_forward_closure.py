@@ -56,6 +56,7 @@ __all__ = [
     "axis_route_forward_report",
     "axis_routes_for_disease",
     "the_enumeration_blind_spot",
+    "the_inherited_closures_audited",
 ]
 
 
@@ -257,6 +258,79 @@ def _diseases() -> tuple[str, ...]:
     return tuple(sorted(ESCAPE_REGISTRY))
 
 
+def the_inherited_closures_audited() -> dict:
+    """Audit the 84 inherited closures per route instead of asserting they are inherited.
+
+    Report 296 part 2 declared these closures INHERITED from the mechanism atlas's 455/467
+    closure rate and left it there. Declaring a weakness is better than hiding one, but it is
+    not an audit: "inherited" says where a verdict came from, not whether it holds.
+
+    This function checks each one. For every CLOSED route it asks whether the supporting
+    mechanism is grounded in REAL CANINE DATA (a PubMed record) or in a FORWARD MODEL (a named
+    simulator with a positive margin), and whether that margin is actually positive. A
+    forward-model closure with a non-positive margin would be an unsupported verdict; a
+    closure with neither a PMID nor a simulator would be an assertion.
+
+    The split matters for how the 84 may be quoted. A real-data closure rests on a canine
+    measurement. A forward-model closure rests on a simulation whose falsifier is named in the
+    mechanism's rationale, and is a PREDICTION. Reporting the two as one number would overstate
+    the evidence, which is why the capstone carries the breakdown.
+    """
+    from canine_onc.escape.the_rigorous_mechanism_atlas import all_disease_ledgers
+
+    rows = [v for d in _diseases() for v in axis_routes_for_disease(d)]
+    closed = [v for v in rows if v.closed]
+
+    status_by_key = {
+        (d, st.mech_id): st
+        for d, led in all_disease_ledgers().items()
+        for st in led.statuses
+    }
+
+    by_real_data: list[tuple[str, str]] = []
+    by_forward_model: list[tuple[str, str]] = []
+    ungrounded: list[tuple[str, str]] = []
+    bad_margin: list[tuple[str, str]] = []
+    for v in closed:
+        key = (v.disease, v.soc_tag)
+        if v.supporting_pmid:
+            by_real_data.append(key)
+        elif v.supporting_provenance:
+            by_forward_model.append(key)
+            # A forward-model closure must carry a strictly positive margin.
+            st = next(
+                (
+                    s for (dd, _mid), s in status_by_key.items()
+                    if dd == v.disease and s.name == v.supporting_mechanism
+                ),
+                None,
+            )
+            if st is not None and not (st.forward_margin and st.forward_margin > 0):
+                bad_margin.append(key)
+        else:
+            ungrounded.append(key)
+
+    return {
+        "closures_audited": len(closed),
+        "grounded_in_real_canine_data": len(by_real_data),
+        "grounded_in_a_forward_model": len(by_forward_model),
+        "ungrounded": len(ungrounded),
+        "forward_model_closures_with_non_positive_margin": len(bad_margin),
+        "audit_passes": not ungrounded and not bad_margin,
+        "how_these_may_be_quoted": (
+            "A real-data closure rests on a canine measurement and may be quoted as evidence. "
+            "A forward-model closure rests on a simulation with a named falsifier and is a "
+            "PREDICTION, not a measurement. Reporting the two as a single closed count "
+            "overstates the evidence, so the breakdown travels with the number."
+        ),
+        "what_the_audit_does_not_establish": (
+            "That the underlying mechanism verdicts are correct. The audit confirms each "
+            "closure is grounded and, where it rests on a model, that the margin is positive. "
+            "It inherits the atlas's own evidence grading and does not re-derive it."
+        ),
+    }
+
+
 def axis_route_forward_report() -> dict:
     """Per-route verdicts for every standard-of-care OPEN route, across all 22 diseases."""
     per_disease = {d: axis_routes_for_disease(d) for d in _diseases()}
@@ -286,6 +360,7 @@ def axis_route_forward_report() -> dict:
         "per_disease": summary,
         "verdicts": tuple(rows),
         "blind_spot": the_enumeration_blind_spot(),
+        "inherited_closure_audit": the_inherited_closures_audited(),
         "what_this_changes_in_the_soc_ledger": (
             "NOTHING. These verdicts are about whether a forward mechanism exists, not about "
             "whether today's program delivers it. Every one of these routes stays OPEN in "
