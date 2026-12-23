@@ -221,6 +221,8 @@ from canine_onc.escape.closure_guard_audit import (
 )
 from canine_onc.escape.closure_robustness import (
     GLOBAL_RATE_DEGRADATION_SWEEP,
+    HEADROOM_THAT_COUNTS_AS_INSENSITIVE,
+    RATE_MULTIPLIER_FOR_HALVING,
     closure_under_correlated_loss,
     closure_under_global_rate_degradation,
     minimum_nk_rate_that_covers_the_gap,
@@ -5524,6 +5526,7 @@ __all__ = [
     "HEADLINE_MOBILISATION_FOLD",
     "HEADLINE_REEXPRESSION_PER_DAY",
     "HEADROOM_INCOHERENCE_LOGS",
+    "HEADROOM_THAT_COUNTS_AS_INSENSITIVE",
     "HEALTHY_DOG_DEPLETING_DOSE_SPAN_MG_PER_KG",
     "HEMANGIOSARCOMA_ARMS",
     "HEPATOCELLULAR_CARCINOMA_ARMS",
@@ -5888,6 +5891,7 @@ __all__ = [
     "RADIOTHERAPY_IS_NOT_REFUSED_AS_A_MODALITY",
     "RADIOTHERAPY_MST_DAYS",
     "RADIOTHERAPY_ORTHOGONALITY",
+    "RATE_MULTIPLIER_FOR_HALVING",
     "RATE_NAME_MARKERS",
     "RAT_CNS_KPUU_RANGE",
     "RAT_PACLITAXEL_KPUU_PERIPHERAL_NERVE",

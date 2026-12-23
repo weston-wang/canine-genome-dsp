@@ -42,6 +42,8 @@ from canine_onc.escape.program_simulation import Arm, ProgramArmSet
 
 __all__ = [
     "GLOBAL_RATE_DEGRADATION_SWEEP",
+    "HEADROOM_THAT_COUNTS_AS_INSENSITIVE",
+    "RATE_MULTIPLIER_FOR_HALVING",
     "closure_under_correlated_loss",
     "closure_under_global_rate_degradation",
     "minimum_nk_rate_that_covers_the_gap",
@@ -51,6 +53,24 @@ __all__ = [
 #: Multipliers applied to EVERY arm's per-day kill rate at once. 1.00 is the package's modelled
 #: values; 0.50 halves every arm; 0.10 is a tenth, which is well beyond any plausible error in a
 #: modelled rate and is included to find the breaking point rather than to be believed.
+#: The multiplier that represents HALVING every modelled per-day rate at once. Named rather than
+#: written inline for the same reason as the constant above: the literal-comparison scan flagged a
+#: bare ``0.50`` deciding the ``closure_survives_halving_every_rate`` verdict, and a kind-bearing
+#: quantity (a FOLD multiplier) compared against an unnamed literal is the defect shape that scan
+#: exists to surface. Halving is the reference point because it is the coarsest error a modelled
+#: rate is likely to carry, not because anything measures it.
+RATE_MULTIPLIER_FOR_HALVING: float = 0.50
+
+#: Fold headroom at or above which a swept parameter is called INSENSITIVE rather than merely
+#: tolerant. Report 339 first wrote this threshold as a bare ``/ 2.0`` inside a verdict
+#: expression, where the literal-comparison scan correctly flagged it as a latent risk: an
+#: unnamed literal was deciding which conclusion the function reported. Two-fold is the choice
+#: because a modelled per-day rate derived by converting a published response rate into a daily
+#: requirement can plausibly be wrong by a factor of two; a parameter that survives that is not
+#: carrying the verdict. It is a convention, it is arguable, and naming it here is what makes it
+#: arguable instead of invisible.
+HEADROOM_THAT_COUNTS_AS_INSENSITIVE: float = 2.0
+
 GLOBAL_RATE_DEGRADATION_SWEEP: tuple[float, ...] = (1.00, 0.75, 0.50, 0.33, 0.20, 0.10)
 
 
@@ -135,7 +155,7 @@ def minimum_nk_rate_that_covers_the_gap(
             "The substitution survives a large reduction in the NK arm's unmeasured rate, so it "
             "does not rest on a generous choice. What the rate's provenance limits is the "
             "DESCRIPTION of the mechanism, not this verdict."
-            if floor <= assigned / 2.0
+            if floor <= assigned / HEADROOM_THAT_COUNTS_AS_INSENSITIVE
             else "The substitution is sensitive to the NK rate: the floor sits close to the "
             "assigned value, so a lower true rate would undo it, and that margin is what an "
             "experiment would have to establish."
@@ -174,7 +194,8 @@ def closure_under_global_rate_degradation(
         "rows": tuple(rows),
         "lowest_multiplier_still_fully_closed": worst_closed,
         "closure_survives_halving_every_rate": any(
-            r["rate_multiplier"] <= 0.50 and r["open_routes"] == 0 for r in rows
+            r["rate_multiplier"] <= RATE_MULTIPLIER_FOR_HALVING and r["open_routes"] == 0
+            for r in rows
         ),
         "the_finding": (
             "Every per-day rate in this package is modelled and none can be measured from the "
