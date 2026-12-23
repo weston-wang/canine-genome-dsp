@@ -23350,9 +23350,10 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # since report 227 that exercises no part of the gap.
     # 301 -> 302 at report 294, which declares SCAFFOLD_PLACEHOLDER_NAMES, a tuple of prose
     # holding the scaffold's unfilled placeholder row name; 302 -> 303 at report 295, which
-    # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension. Neither
-    # resolves from the package namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 303
+    # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
+    # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
+    # namespace, so resolution surfaces nothing new here.
+    assert result["constants_with_an_inferable_kind"] == 304
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33365,7 +33366,9 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # 302 -> 303 at report 295, which declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY to own a
     # rate two modules had carried as a bare literal. It is likewise not exported from the
     # package namespace, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 303
+    # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
+    # module's callables are exported, so resolvable and the buckets are again unchanged.
+    assert c["typed_constants"] == 304
     assert c["resolvable"] == 269
     assert c["buckets"] == {
         "scalar": 156,
@@ -33447,19 +33450,22 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 318 -> 319 definitions, 301 -> 302 names, SEQUENCE 95 -> 96, SCALAR unchanged at 177.
     # Repinned at report 295, which declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, a scalar:
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
-    assert c["typed_definitions"] == 320
-    assert c["typed_constants"] == 303
+    # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
+    # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
+    assert c["typed_definitions"] == 321
+    assert c["typed_constants"] == 304
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
         "SCALAR": 178,
-        "SEQUENCE": 96,
+        "SEQUENCE": 97,
         "UNRESOLVED": 0,
     }
-    # 124 -> 125 at report 294's SCAFFOLD_PLACEHOLDER_NAMES, a SEQUENCE of prose.
-    assert c["non_scalar"] == 125
+    # 124 -> 125 at report 294's SCAFFOLD_PLACEHOLDER_NAMES, a SEQUENCE of prose;
+    # 125 -> 126 at report 296's MUTATION_RATE_PER_BASE_BRACKET.
+    assert c["non_scalar"] == 126
     assert 0.41 < c["non_scalar_share_of_typed"] < 0.42
 
 
@@ -33495,8 +33501,8 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 303
-    assert k["non_scalar"] == 125
+    assert k["typed_constants_examined"] == 304
+    assert k["non_scalar"] == 126
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
     assert k["unresolved"] == 0
@@ -34726,8 +34732,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 303
-    assert shape_census()["typed_definitions"] == 320
+    assert the_typed_constant_census()["typed_constants"] == 304
+    assert shape_census()["typed_definitions"] == 321
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34928,8 +34934,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 303
-    assert shape_census()["typed_definitions"] == 320
+    assert the_typed_constant_census()["typed_constants"] == 304
+    assert shape_census()["typed_definitions"] == 321
 
 
 # ---------------------------------------------------------------------------
@@ -37563,8 +37569,16 @@ def test_282_forward_paths_cover_every_disease() -> None:
     # carcinomatosis), Chalfon 2025 + Musser 2018 (pheochromocytoma). All 22
     # diseases now meet the forward bar; HSA's rupture-competing-risk block stays
     # in its hand-worked module.
-    assert len(t["durable_if_every_real_path_delivered"]) == 22
-    assert t["not_durable_even_aggressively"] == []
+    # REWRITTEN at report 296. This previously asserted all 22 durable and
+    # not_durable == [], which was an artifact rather than a finding: the taxonomy branch
+    # hard-coded "no_path": [], so with _reservoir_speculative legitimately emptied by
+    # report 285 the verdict reduced to bool(open_tags) -- True for any disease with an
+    # open route. A verdict field that cannot return False is not a verdict. no_path is now
+    # DERIVED, and insulinoma's paraneoplastic neuropathy is its first real member: two
+    # candidate mechanisms implying opposite interventions, with no canine study separating
+    # them, so there is no arm to grade.
+    assert len(t["durable_if_every_real_path_delivered"]) == 21
+    assert t["not_durable_even_aggressively"] == ["insulinoma"]
     assert t["rows"]["osteosarcoma"]["speculative"] == []
     assert t["rows"]["osteosarcoma"]["durable_if_every_real_path_delivered"] is True
     assert t["rows"]["hemangiosarcoma"]["durable_if_every_real_path_delivered"] is True
@@ -38520,3 +38534,309 @@ def test_295_open_routes_are_reported_not_hidden() -> None:
         if m.status == "OPEN"
     ]
     assert len(open_rows) >= 8, f"only {len(open_rows)} OPEN rows -- too tidy to be honest"
+
+
+# ---------------------------------------------------------------------------
+# Report 296: forward-looking closure for report 295's twelve unclosed routes.
+# ---------------------------------------------------------------------------
+
+
+def test_296_the_mutational_supply_conclusion_survives_every_corner() -> None:
+    """A resistant subclone pre-exists at every corner of BOTH assumed brackets.
+
+    This is the load-bearing claim: if it held only at the pessimistic corner, the whole
+    argument would be an artifact of the assumed mutation rate.
+    """
+    from canine_onc.escape.the_open_route_forward_closure import supply_sweep
+
+    s = supply_sweep()
+    assert s["single_agent_fails_at_every_corner"] is True
+    assert s["independent_pair_closes_at_every_corner"] is True
+    for corner, v in s["corners"].items():
+        # A single mutable target always faces >= 1 pre-existing resistant cell at 1e9.
+        assert v["expected_resistant_cells"] >= 1.0, corner
+        assert v["single_agent_mutation_proof"] is False, corner
+        # Two independent targets always drive the expectation below one cell.
+        assert v["expected_double_mutant_cells"] < 1.0, corner
+        # And the mutation-proof ceiling is always sub-clinical (< 1e8 cells).
+        assert v["mutation_proof_ceiling_cells"] < 1.0e8, corner
+
+
+def test_296_the_supply_model_is_monotonic_in_its_parameters() -> None:
+    """More sites or a higher base rate must mean more expected resistant cells."""
+    from canine_onc.escape.the_open_route_forward_closure import MutationalSupply
+
+    base = MutationalSupply(1.0e9, 1.0e-10, 10)
+    more_sites = MutationalSupply(1.0e9, 1.0e-10, 100)
+    higher_rate = MutationalSupply(1.0e9, 1.0e-9, 10)
+    bigger = MutationalSupply(1.0e10, 1.0e-10, 10)
+    assert more_sites.expected_resistant_cells() > base.expected_resistant_cells()
+    assert higher_rate.expected_resistant_cells() > base.expected_resistant_cells()
+    assert bigger.expected_resistant_cells() > base.expected_resistant_cells()
+    # The double-mutant term must be far smaller than the single-mutant term.
+    assert base.expected_double_mutant_cells() < base.expected_resistant_cells()
+
+
+def test_296_two_inhibitors_of_one_target_are_refused_as_a_closure() -> None:
+    """Dual BRAF inhibition must NOT close urothelial L4: same protein, same n_sites.
+
+    This is the test that the model declines a convenient answer. Dual BRAF inhibition is
+    canine urothelial carcinoma's most promising combination, and it is still not an L4
+    closure, because both agents bind one mutable protein.
+    """
+    from canine_onc.escape.the_open_route_forward_closure import (
+        L4_EFFECTOR_INVENTORY,
+        l4_closure_for,
+    )
+
+    braf = [
+        e for e in L4_EFFECTOR_INVENTORY["urothelial"]
+        if e.independence_class == "MAPK_BRAF"
+    ]
+    assert braf, "the BRAF arm should be inventoried"
+    assert all(e.mutable_target for e in braf)
+    closure = l4_closure_for("urothelial")
+    # The closure must rest on a mutation-independent arm, never on the BRAF pair.
+    assert closure.verdict == "CLOSED_BY_MUTATION_INDEPENDENT_EFFECTOR"
+    assert "BRAF" not in closure.closing_route
+
+
+def test_296_a_closure_cannot_be_declared_without_margin_and_falsifier() -> None:
+    """RouteForwardClosure refuses a closure with no margin, no route, or no falsifier."""
+    import pytest as _pytest
+
+    from canine_onc.escape.the_open_route_forward_closure import RouteForwardClosure
+
+    ok = {
+        "disease": "d", "mech_id": "M", "axis": "L4",
+        "verdict": "CLOSED_BY_MUTATION_INDEPENDENT_EFFECTOR",
+        "closing_route": "radiation", "margin_log10": 3.0,
+        "margin_units": "log10 cells",
+        "falsifier": "a measurement long enough to count as stated",
+        "explanation": "e",
+    }
+    RouteForwardClosure(**ok)
+    with _pytest.raises(ValueError):
+        RouteForwardClosure(**{**ok, "margin_log10": 0.0})
+    with _pytest.raises(ValueError):
+        RouteForwardClosure(**{**ok, "closing_route": ""})
+    with _pytest.raises(ValueError):
+        RouteForwardClosure(**{**ok, "falsifier": "too short"})
+    with _pytest.raises(ValueError):
+        RouteForwardClosure(**{**ok, "verdict": "PROBABLY CLOSED"})
+
+
+def test_296_every_effector_carries_a_canine_pmid_that_resolves() -> None:
+    """Invariant 1: no effector may be inventoried without a committed PubMed record."""
+    from canine_onc.escape.citation_fidelity_audit import load_pubmed_record_fixture
+    from canine_onc.escape.the_open_route_forward_closure import L4_EFFECTOR_INVENTORY
+
+    fixture = load_pubmed_record_fixture()
+    for disease, effectors in L4_EFFECTOR_INVENTORY.items():
+        assert effectors, f"{disease} has an empty effector inventory"
+        for e in effectors:
+            assert e.canine_pmid in fixture, (
+                f"{disease}/{e.name}: PMID {e.canine_pmid} has no committed record"
+            )
+
+
+def test_296_the_paraneoplastic_neuropathy_route_stays_open() -> None:
+    """The twelfth route is NOT closed, and refusing to close it is the point.
+
+    Its two candidate mechanisms -- metabolic hypoglycaemic injury versus immune-mediated
+    -- imply opposite interventions, and no canine study separates them. A model built
+    over that would be a fabricated closure.
+    """
+    from canine_onc.escape.the_open_route_forward_closure import (
+        forward_closure_report,
+        paraneoplastic_neuropathy_analysis,
+    )
+
+    c = paraneoplastic_neuropathy_analysis()
+    assert c.verdict == "REMAINS_OPEN"
+    assert c.closed is False
+    assert c.margin_log10 == 0.0
+    assert c.axis == "L10"
+    # It must still state what would decide it.
+    assert "nerve" in c.falsifier.lower()
+    r = forward_closure_report()
+    assert ("insulinoma", "M21_paraneoplastic_neuropathy") in r["still_open_routes"]
+    assert r["still_open"] >= 1, "a report with nothing left open is the suspicious case"
+
+
+def test_296_closure_covers_exactly_report_295s_unclosed_routes() -> None:
+    """The twelve routes considered are exactly the twelve report 295 left unclosed."""
+    from canine_onc.escape.the_open_route_forward_closure import forward_closure_report
+    from canine_onc.escape.the_rigorous_mechanism_atlas import documented_literature_gaps
+
+    gaps = set(documented_literature_gaps())
+    r = forward_closure_report()
+    considered = {(c.disease, c.mech_id) for c in r["closures"]}
+    assert considered == gaps, (
+        f"considered-but-not-a-gap: {considered - gaps}; gap-but-not-considered: "
+        f"{gaps - considered}"
+    )
+    assert r["routes_considered"] == len(gaps) == 12
+
+
+def test_296_closing_l4_does_not_claim_the_disease_is_solved() -> None:
+    """Every disease whose L4 closed still has multiple axes not fully closed.
+
+    Eleven closures must not read as eleven diseases solved. L4 is one axis of ten.
+    """
+    from canine_onc.escape.the_open_route_forward_closure import forward_closure_report
+
+    r = forward_closure_report()
+    assert "L4 only" in r["what_this_does_not_close"]
+    for disease, v in r["residual_axes"].items():
+        assert v["n_axes_not_fully_closed"] >= 5, (
+            f"{disease}: only {v['n_axes_not_fully_closed']} axes left open -- implausibly "
+            "tidy for a disease whose driver catalogue does not exist"
+        )
+
+
+def test_296_the_uniform_margin_is_declared_not_hidden() -> None:
+    """The L4 margin is identical across diseases BY CONSTRUCTION, and says so.
+
+    Report 294 was caught by uniformity. Here the uniform number is correct -- it is a
+    function of burden and the swept parameters, not of the disease -- so the module
+    declares it and pairs it with a quantity that genuinely varies.
+    """
+    from canine_onc.escape.the_open_route_forward_closure import forward_closure_report
+
+    r = forward_closure_report()
+    margins = {c.margin_log10 for c in r["closures"] if c.closed}
+    assert len(margins) == 1, "margins differ -- update the declaration"
+    assert "same number" in r["margin_is_uniform_by_construction"]
+    assert "residual_axes" in r["margin_is_uniform_by_construction"]
+    # And the quantity that varies must actually vary.
+    spread = {v["n_axes_not_fully_closed"] for v in r["residual_axes"].values()}
+    assert len(spread) > 1, "residual axes are uniform too -- nothing varies per disease"
+
+
+def test_296_the_no_path_bucket_can_actually_receive_a_member() -> None:
+    """The repair: no_path is derived, so the durability verdict can return False.
+
+    Before report 296 the taxonomy branch returned a hard-coded ``"no_path": []``. With
+    ``_reservoir_speculative`` legitimately emptied by report 285, that made
+    ``durable_if_every_real_path_delivered`` equal ``bool(open_tags)`` -- True for every
+    disease carrying an open route. This test fails if the bucket is ever re-emptied.
+    """
+    from canine_onc.escape.the_forward_paths_cover_every_disease import (
+        every_disease_forward_table,
+        forward_paths_for_disease,
+    )
+
+    r = forward_paths_for_disease("insulinoma")
+    assert r["no_path"] == ["M21_paraneoplastic_neuropathy"]
+    assert r["durable_if_every_real_path_delivered"] is False
+    # The reason must be recorded, not just the fact.
+    reason = r["no_path_reasons"]["M21_paraneoplastic_neuropathy"]
+    assert "OPPOSITE" in reason
+
+    t = every_disease_forward_table()
+    # The verdict must now discriminate: a field that never returns False is not a verdict.
+    assert t["not_durable_even_aggressively"], (
+        "no disease is un-durable -- the no_path bucket has been emptied again"
+    )
+    assert t["every_disease_assessed"] is True
+
+
+def test_296_no_path_is_read_from_the_closure_not_retyped() -> None:
+    """The forward layer and report 296 cannot drift: no_path reads the closure object.
+
+    If the paraneoplastic-neuropathy route were ever promoted to closed, the forward layer
+    must stop reporting it as unbuildable automatically rather than needing a second edit.
+    """
+    from canine_onc.escape.the_forward_paths_cover_every_disease import _no_buildable_path
+    from canine_onc.escape.the_open_route_forward_closure import (
+        paraneoplastic_neuropathy_analysis,
+    )
+
+    c = paraneoplastic_neuropathy_analysis()
+    entries = _no_buildable_path("insulinoma")
+    assert [rid for rid, _ in entries] == [c.mech_id]
+    # No other disease carries an unbuildable route; if one is added, this test should be
+    # updated deliberately rather than silently.
+    assert _no_buildable_path("lymphoma") == []
+
+
+def test_296_every_soc_open_route_is_graded_per_disease() -> None:
+    """All 132 standard-of-care OPEN routes get a per-route, per-disease verdict."""
+    from canine_onc.escape.the_axis_route_forward_closure import axis_route_forward_report
+
+    r = axis_route_forward_report()
+    assert r["open_soc_routes"] == 132
+    assert sum(r["by_verdict"].values()) == 132
+    # Every graded verdict must name a mechanism and carry provenance.
+    for v in r["verdicts"]:
+        if v.verdict.startswith(("CLOSED", "PARTIAL")):
+            assert v.supporting_mechanism
+            assert v.supporting_pmid or v.supporting_provenance
+            assert v.atlas_axes
+
+
+def test_296_the_two_unenumerated_axes_are_reported_not_closed() -> None:
+    """Apoptosis resistance and metabolic dependency have NO atlas counterpart.
+
+    They must be reported as an enumeration gap, never graded as closed. This is the
+    finding that doing the per-route analysis surfaced.
+    """
+    from canine_onc.escape.the_axis_route_forward_closure import (
+        SOC_TO_ATLAS_AXIS,
+        UNMAPPED_SOC_AXES,
+        the_enumeration_blind_spot,
+    )
+
+    assert set(UNMAPPED_SOC_AXES) == {"L4", "L10"}
+    # The mapping must not quietly acquire them.
+    assert "L4" not in SOC_TO_ATLAS_AXIS
+    assert "L10" not in SOC_TO_ATLAS_AXIS
+    b = the_enumeration_blind_spot()
+    assert b["on_unenumerated_axes"] == 35
+    assert b["per_tag"] == {"L4": 15, "L10": 20}
+    assert b["diseases_affected"] == 21
+
+
+def test_296_the_axis_layer_does_not_promote_any_soc_route() -> None:
+    """Invariant 7: the standard-of-care ledger must be untouched by this analysis.
+
+    These verdicts say a forward mechanism exists, not that today's program delivers it.
+    Promoting them would assert that standard of care works.
+    """
+    import contextlib
+    import io
+
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.the_axis_route_forward_closure import axis_route_forward_report
+
+    r = axis_route_forward_report()
+    assert "NOTHING" in r["what_this_changes_in_the_soc_ledger"]
+    still_open = 0
+    for fns in ESCAPE_REGISTRY.values():
+        for fn in fns:
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                conj = fn().conjunction()
+            still_open += sum(1 for x in conj["routes"] if x["status"] == "OPEN")
+    assert still_open == 132, "a standard-of-care route was promoted; that is forbidden"
+
+
+def test_296_the_inherited_closures_are_declared_as_inherited() -> None:
+    """84 closures are inherited from the atlas's 455/467 closure rate, and say so.
+
+    Zero REMAINS_OPEN on the mappable axes is near-tautological, not a result. Declaring
+    that is what keeps this module from being another too-tidy answer.
+    """
+    from canine_onc.escape.the_axis_route_forward_closure import axis_route_forward_report
+
+    r = axis_route_forward_report()
+    text = r["why_nothing_remains_open_and_why_that_is_not_a_result"]
+    assert "tautology" in text and "INHERITED" in text
+    assert r["by_verdict"].get("REMAINS_OPEN", 0) == 0
+    # The discriminating rows are the partials plus the unenumerated ones.
+    discriminating = (
+        r["by_verdict"].get("PARTIAL_BY_DISEASE_SPECIFIC_MECHANISM", 0)
+        + r["by_verdict"].get("NOT_ENUMERATED_AT_MECHANISM_GRAIN", 0)
+    )
+    assert discriminating == 48

@@ -4129,6 +4129,61 @@
       },
       "claim_level": "computationally_predicted",
       "limitations": "Mechanism counts track PUBLISHED canine literature, not biological reality: a disease with six mechanisms is under-studied, not simple. Several mechanisms rest on small series (Holt 2014 SDHx n=6 PCC + 2 PGL; Rancilio 2018 occult tonsillar SCC n=2; the 131-I-MIBG pheochromocytoma report n=1) and are graded PARTIAL, never CLOSED. One inference is labelled as inference rather than measurement: medullary C-cell thyroid carcinoma is argued not to take up radioiodine from CELL LINEAGE, because no canine study measures uptake in medullary versus follicular tumours head-to-head. Two 2026 records (PMIDs 42775191, 42785358) were retrieved live and not cross-checked against a second source. Four cited papers have no DOI indexed (PMIDs 3679965, 9364229, 3721983, 30510311) and are cited without one. Nothing here is a clinical recommendation."
+    },
+    "open_route_forward_closure": {
+      "status": "computationally_predicted",
+      "report": "reports/296_forward_closure_of_the_twelve_unclosed_routes.md",
+      "module": "src/canine_onc/escape/the_open_route_forward_closure.py",
+      "question": "Report 295 left twelve mechanisms at OPEN_UNCLOSED, eleven of them on axis L4 as 'no canine driver or resistance mutation established'. Does closing L4 require a canine driver catalogue?",
+      "finding": "No. L4 is the acquired-resistance-mutation axis, and it closes when escape BY MUTATION is impossible or negligible -- a statement about mutational supply and about the physics of the lethal event, not about which genes a tumour carries. A Luria-Delbruck supply model shows that at 1e9 cells a single mutable-target agent already faces 21-2072 pre-existing resistant cells at EVERY corner of both swept parameter brackets, including the canine-favourable low-mutation-rate corner. Mutation-independent lethal events (ionising radiation, electroporation, arterial embolisation, nucleotide-analogue chain termination, physical excision) remove the supply term; two targets with independent resistance alleles reduce it below one cell by Goldie-Coldman.",
+      "routes_considered": 12,
+      "closed": 11,
+      "still_open": 1,
+      "still_open_route": "insulinoma / M21_paraneoplastic_neuropathy (axis L10)",
+      "why_the_twelfth_stays_open": "Its two candidate mechanisms -- chronic hypoglycaemic metabolic injury versus an immune-mediated process -- imply OPPOSITE interventions, and no canine study separates them. The sole canine evidence is one 1987 case series (PMID 3029937). Modelling around an unseparated mechanism would be a fabricated closure.",
+      "refused_closures": [
+        "Dual BRAF inhibition in urothelial carcinoma (CEP32496 + vemurafenib): both agents bind the SAME protein, share n_sites, and are NOT independent. Refused as an L4 closure despite being that disease's most promising combination.",
+        "I-131 in thyroid carcinoma: the beta emission is mutation-independent but DELIVERY depends on the sodium-iodide symporter, so NIS loss defeats it. The closure rests on external-beam radiotherapy instead."
+      ],
+      "scope_limit": "L4 ONLY. Eleven closures are not eleven diseases solved. residual_axes_after_l4() reports 8-10 of ten axes still carrying PARTIAL or OPEN rows for every one of the eleven; electrochemotherapy closes oral SCC's L4 while all 15 tonsillar dogs died of pulmonary metastasis, streptozotocin closes insulinoma's L4 while causing iatrogenic diabetes in 8/19 dogs, and cytarabine closes leukemia's L4 while 2/11 dogs died of heart failure.",
+      "uniform_margin_declared": "Every L4 closure reports margin_log10 = 3.32, identical by construction: the margin IS the pre-existing resistant-cell count, a function of burden and the two swept parameters, not of the disease. Report 294 was caught by uniformity, so this one declares it in the output and pairs it with residual_axes, which does vary (8-10).",
+      "assumptions_labelled": [
+        "mu_base, per-base per-division somatic mutation rate: swept 1e-10 to 1e-9, the standard mammalian range. ASSUMPTION; no canine study reports a per-division rate. Amin 2020 (PMID 32049048) places canine gliomas at PEDIATRIC-glioma mutational rates, which is the low end.",
+        "n_sites, distinct nucleotide changes conferring resistance to one agent: swept 10-100. ASSUMPTION.",
+        "Target independence is asserted from mechanism class, not measured."
+      ],
+      "canine_anchors": [
+        "32049048",
+        "30805995"
+      ],
+      "tests": "tests/test_onc_escape.py -k 296 (9 tests)",
+      "defect_found_and_repaired": {
+        "where": "src/canine_onc/escape/the_forward_paths_cover_every_disease.py",
+        "defect": "The taxonomy branch returned a hard-coded \"no_path\": [], so that bucket could never receive a member. Combined with _reservoir_speculative being legitimately emptied by report 285, durable_if_every_real_path_delivered reduced to bool(open_tags) -- True for any disease with at least one open route. 'All 22 durable if delivered' was arithmetic, not a finding; a verdict field that cannot return False is not a verdict. Same shape as report 294's templating defect.",
+        "repair": "no_path is now derived by _no_buildable_path(), which admits a route when the obstacle is an UNSEPARATED MECHANISM rather than a missing arm. Its first member is insulinoma's paraneoplastic neuropathy, read from paraneoplastic_neuropathy_analysis() rather than retyped so the layers cannot drift.",
+        "effect": "durable 22 -> 21; not_durable_even_aggressively [] -> ['insulinoma']",
+        "stale_tests": "len(durable)==22 and not_durable==[] were REWRITTEN, not repinned.",
+        "three_layers": {
+          "ESCAPE_REGISTRY_axis_SOC": "250 routes, 47 closed, 71 partial, 132 OPEN -- today's standard of care, correctly open",
+          "forward_path_axis": "171 real paths, 1 unbuildable, 21/22 durable if delivered",
+          "mechanism_atlas": "467 rows, 455 admissibly closed, 12 open -> 11 closed by report 296"
+        }
+      },
+      "part_2_axis_level_132_routes": {
+        "module": "src/canine_onc/escape/the_axis_route_forward_closure.py",
+        "scope": "All 132 standard-of-care OPEN routes in ESCAPE_REGISTRY, graded per route and per disease.",
+        "by_verdict": {
+          "CLOSED_BY_DISEASE_SPECIFIC_MECHANISM": 84,
+          "PARTIAL_BY_DISEASE_SPECIFIC_MECHANISM": 13,
+          "NOT_ENUMERATED_AT_MECHANISM_GRAIN": 35,
+          "REMAINS_OPEN": 0
+        },
+        "the_closures_are_inherited_not_new": "Zero REMAINS_OPEN on the 97 mappable routes is near-tautological: the mechanism atlas closes 455 of 467 rows, so a lookup on any mappable axis almost always finds an admissibly-closed mechanism. The 84 closures are INHERITED from that rate and must not be quoted as 84 fresh analyses.",
+        "the_real_finding": "An ENUMERATION BLIND SPOT. Two of the ten standard-of-care axes -- SOC L4 apoptosis resistance (15 routes) and SOC L10 metabolic dependency escape (20 routes) -- have no counterpart anywhere in the mechanism atlas, for any of the 22 diseases. 35 of the 132 open routes, across 21 of 22 diseases, have no per-disease evidence to grade. Reported as a gap in the platform's own enumeration, NOT as a closure and NOT as a claim about canine biology. It was hidden while a generic per-axis arm answered every tag.",
+        "taxonomy_hazard": "ESCAPE_REGISTRY and the mechanism atlas both label axes L1-L10 and the labels mean DIFFERENT things (SOC L9 is immune; atlas L9 is macrophage/checkpoint and atlas L7 is immune). SOC_TO_ATLAS_AXIS is written out mechanism by mechanism, never by label. SOC L3 and SOC L7 both map to atlas L4: the mapping is many-to-one and says so.",
+        "soc_ledger_unchanged": "No standard-of-care route is promoted. A test re-counts the ledger and fails if the open count moves off 132.",
+        "next_milestone": "Enumerate apoptosis and metabolic mechanisms per disease with canine evidence, to close the 35-route blind spot. Not done in report 296."
+      }
     }
   },
   "honesty_invariants": [

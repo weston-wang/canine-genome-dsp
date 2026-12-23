@@ -7890,3 +7890,46 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
   carcinoma, oral SCC, soft tissue sarcoma, hepatocellular carcinoma, multiple myeloma,
   meningioma genomics). Those are gaps in the field, reported faithfully; per AGENTS.md
   invariant 7 they are not themselves treated as defects in this program.
+
+## Report 296 — forward closure of the twelve unclosed routes
+
+- The mutational-supply model's two parameters are **assumptions on swept brackets, not
+  canine measurements**: `mu_base` (per-base per-division somatic rate, swept 1e-10 – 1e-9)
+  and `n_sites` (distinct resistance-conferring nucleotide changes, swept 10 – 100). The
+  conclusion survives every corner of both brackets, including the canine-favourable
+  low-rate corner, but a canine per-division mutation rate would replace an assumption with
+  a measurement. According to PubMed, Amin 2020 ([DOI](https://doi.org/10.1016/j.ccell.2020.01.004))
+  places canine gliomas at human *pediatric*-glioma mutational rates, which is the best
+  available canine anchor and is still not a per-division figure.
+- The supply model represents resistance conferred by **point mutation at independent
+  sites**. It says nothing about non-genetic (persister, epigenetic) resistance, which is
+  axis L5's and is handled by its own simulators.
+- **Target independence is asserted from mechanism class, not measured.** A single upstream
+  lesion conferring resistance to two downstream classes would collapse an "independent
+  pair" back to one effective target. That is the stated falsifier for the pair route.
+- Report 296 closes **axis L4 only** for eleven diseases. It does not close those diseases.
+  Every closing effector can still fail on delivery (L3), on a sanctuary (L6) or on host
+  toxicity (L10), and `residual_axes_after_l4()` reports 8–10 of ten axes still carrying
+  PARTIAL or OPEN rows for each of the eleven.
+- The L4 `margin_log10` is **identical (3.32) across all eleven diseases** by construction,
+  because it is a function of burden and the swept parameters rather than of the disease.
+  This is declared in the module output rather than left to be discovered, and paired with
+  `residual_axes`, which genuinely varies.
+- Insulinoma's paraneoplastic neuropathy **remains OPEN** and is not modelled. Its two
+  candidate mechanisms imply opposite interventions and no canine study separates them.
+- Two 2026 records cited by the effector inventory (PMIDs 42775191, 42785358) were retrieved
+  live and have not been cross-checked against a second source.
+- **Report 296 part 2.** The 84 `CLOSED_BY_DISEASE_SPECIFIC_MECHANISM` verdicts over the 132
+  standard-of-care open routes are **inherited** from the mechanism atlas's 455/467 closure
+  rate, not 84 independent analyses: a lookup on any mappable axis almost always finds an
+  admissibly-closed mechanism, which is why zero routes came back `REMAINS_OPEN`. The
+  discriminating output is the 13 partials and the 35 unenumerated routes.
+- **An enumeration blind spot remains open.** Two standard-of-care axes — apoptosis
+  resistance (15 routes) and metabolic dependency escape (20 routes) — have no counterpart
+  anywhere in the mechanism atlas, for any of the 22 diseases. 35 of 132 open routes, across
+  21 of 22 diseases, therefore have no per-disease evidence to grade. This is a gap in the
+  platform's own enumeration, not a statement about canine biology, and closing it requires
+  per-disease apoptosis and metabolic enumeration that report 296 did not do.
+- `ESCAPE_REGISTRY` and the mechanism atlas **reuse the labels L1–L10 for different axes**.
+  Any future work joining the two layers must use `SOC_TO_ATLAS_AXIS`, which is written out
+  mechanism by mechanism, and must note that SOC L3 and SOC L7 both map to atlas L4.

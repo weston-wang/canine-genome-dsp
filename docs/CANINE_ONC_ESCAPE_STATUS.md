@@ -9922,3 +9922,168 @@ the enumerated atlas is the next piece of work.
 The scaffold row literally named `"disease-specific antigen / target loss"` is still an
 **unfilled placeholder in 21 of 22 diseases**, still flagged by `templating_audit()`, and
 was deliberately not deleted.
+
+## Report 296 — forward closure of the twelve routes report 295 left open
+
+Report 295 enumerated real per-disease biology and left **twelve** mechanisms at
+`OPEN_UNCLOSED`, eleven of them on axis **L4** with one shape: *no canine study establishes
+a driver or resistance mutation for this disease.* Report 296 analyses them instead of
+restating the gap, and the finding is that **the gap never blocked L4**.
+
+### The argument
+
+L4 is the *acquired resistance mutation* axis. It closes when escape **by mutation** is
+impossible or arithmetically negligible — a statement about mutational supply and about the
+physics of the lethal event, not about which genes a tumour carries.
+
+Luria–Delbrück, reusing the `mu · ln(N)` founder formalism `program_simulation` already
+uses:
+
+```
+E[resistant cells] ≈ mu_base · n_sites · N · ln(N)
+```
+
+Swept over both assumed brackets at `N = 1e9`:
+
+| corner | E[resistant] | E[double mutant] | mutation-proof ceiling |
+|---|---|---|---|
+| mu_low / sites_low | 20.7 | 2.1e-07 | 5.6e7 cells |
+| mu_low / sites_high | 207 | 2.1e-05 | 6.4e6 cells |
+| mu_high / sites_low | 207 | 2.1e-05 | 6.4e6 cells |
+| mu_high / sites_high | 2072 | 2.1e-03 | 7.4e5 cells |
+
+At every corner — including the canine-favourable low-rate corner — a resistant subclone
+**already exists** before the first dose. Single-target therapy is mutation-proof only below
+~10⁶–10⁷ cells, i.e. micrometastatic, never at diagnosis. Two **independent** targets drive
+the expectation below one cell.
+
+This predicts the canine literature: BRAF V595E urothelial carcinoma carries the target and
+is refractory across seven BRAF inhibitors; SHP099 suppresses only SHP2 E76 and not G503V;
+and Giannuzzi 2019 — matched exome and transcriptome at diagnosis **and at progression** in
+four melanoma dogs, the one canine design that could see acquired resistance — found
+progression-associated mutations in MAPK/PI3K-AKT/p53 pathways but in genes *other than*
+BRAF, RAS and KIT. Pathway-level escape with no fixed gene is what large mutational supply
+looks like.
+
+### Verdicts: 11 closed, 1 open
+
+| disease | mechanism | closing route | class |
+|---|---|---|---|
+| urothelial | M25_no_acquired_BRAF_resistance_mutation_reported | piroxicam | HOST_PROSTAGLANDIN |
+| insulinoma | M22_no_somatic_genetics_established | streptozotocin | DNA_ALKYLATION |
+| mammary | M23_no_adjuvant_chemotherapy_benefit_established | non-substrate cytotoxic | DNA_DAMAGE |
+| soft_tissue_sarcoma | M23_no_STS_driver_mutation_target | complete excision | PHYSICAL_REMOVAL |
+| multiple_myeloma | M21_no_molecular_driver_established | GS-9219/PMEG | NUCLEOTIDE_ANALOGUE |
+| leukemia | M23_no_BCR_ABL_TKI_resistance_literature | cytarabine | NUCLEOTIDE_ANALOGUE |
+| thyroid_carcinoma | M23_no_acquired_NIS_or_TPO_loss_measured | external-beam RT | IONISING_RADIATION |
+| nasal_carcinoma | M22_no_driver_or_resistance_mutation_literature | IMRT/IGRT | IONISING_RADIATION |
+| hepatocellular_carcinoma | M22_no_resistance_target_established | TACE | ISCHEMIA_EMBOLISATION |
+| cns_tumour | M24_no_canine_meningioma_genomics_or_MGMT_data | stereotactic RT | IONISING_RADIATION |
+| oral_scc | M21_no_molecular_resistance_mechanism_established | excision + hypofx RT | PHYSICAL_REMOVAL |
+| insulinoma | M21_paraneoplastic_neuropathy | **REMAINS OPEN** | L10 |
+
+### Closures the model refused
+
+- **Dual BRAF inhibition (urothelial).** Both agents bind the same protein, share `n_sites`,
+  are not independent. Refused despite being the disease's most promising combination.
+  Pinned by `test_296_two_inhibitors_of_one_target_are_refused_as_a_closure`.
+- **I-131 (thyroid).** The beta emission is mutation-independent, but *delivery* needs the
+  sodium-iodide symporter, so NIS loss defeats it — which is precisely the recorded gap. The
+  closure rests on external-beam radiotherapy, which needs no transporter.
+- **Insulinoma's neuropathy.** Not closed. Two candidate mechanisms (hypoglycaemic metabolic
+  injury vs immune-mediated) imply opposite interventions and no canine study separates them.
+
+### Scope — read this before quoting "11 closed"
+
+**L4 only.** `residual_axes_after_l4()` reports, per disease, how many of the ten axes still
+carry PARTIAL or OPEN rows: **8–10 for every one of the eleven**. Electrochemotherapy closes
+oral SCC's L4 while all 15 tonsillar dogs died of pulmonary metastasis (L6);
+streptozotocin closes insulinoma's L4 while causing iatrogenic diabetes in 8/19 dogs (L10);
+cytarabine closes leukemia's L4 while 2/11 dogs died of heart failure (L10).
+
+The L4 `margin_log10` is **identical (3.32) for all eleven**, correctly so — it is the
+pre-existing resistant-cell count, a function of burden and the swept parameters, not of the
+disease. Report 294's defect was caught by uniformity, so report 296 declares its uniform
+number in the module output and pairs it with `residual_axes`, which varies.
+
+### Inventory
+
+`L4_EFFECTOR_INVENTORY` holds 22 effectors across the 11 diseases, each with a canine PMID
+that resolves against `data/pubmed_record_fixture.json` (now 523 records, 0 fidelity
+defects), enforced by `test_296_every_effector_carries_a_canine_pmid_that_resolves`.
+
+### Report 296 addendum — a defect in the forward layer, and its repair
+
+Applying report 296's verdicts against `the_forward_paths_cover_every_disease` exposed a
+structural defect there. That layer reported `speculative = 0`, `no_path = 0` and
+`durable_if_every_real_path_delivered = True` for all 22 diseases — a buildable path for
+**171 of 171** open axes, nothing unreachable.
+
+The cause: the taxonomy branch returned a hard-coded `"no_path": []`, so the bucket could
+never receive a member. `_reservoir_speculative` had been emptied by report 285 —
+legitimately, and documented there. With both buckets structurally empty,
+`durable = bool(open_tags) and not speculative` reduced to `bool(open_tags)`: **True for any
+disease with at least one open route.** A verdict field that cannot return False is not a
+verdict. Same shape as report 294's templating defect, one layer up.
+
+**Repair.** `no_path` is derived by `_no_buildable_path()`. A route qualifies when the
+obstacle is an **unseparated mechanism** — two candidate processes implying opposite
+interventions, with no canine study distinguishing them — because no arm can be designed
+against a mechanism nobody has isolated. Its first member is insulinoma's paraneoplastic
+neuropathy, read from `paraneoplastic_neuropathy_analysis()` rather than retyped.
+
+| | before | after |
+|---|---|---|
+| durable if delivered | 22 | **21** |
+| not durable even aggressively | `[]` | **`['insulinoma']`** |
+
+Stale assertions (`len(durable) == 22`, `not_durable == []`) were **rewritten, not repinned**.
+
+### The three layers answer three different questions
+
+| layer | question | verdict |
+|---|---|---|
+| `ESCAPE_REGISTRY` (axis, SOC) | does **today's standard of care** hold? | 250 routes / 47 closed / 71 partial / **132 OPEN** |
+| forward-path layer (axis) | is there a **buildable** path per open axis? | 171 real / 1 unbuildable / 21 of 22 durable if delivered |
+| mechanism atlas (mechanism grain) | is each escape met by a **named mechanism with bar-meeting evidence**? | 467 rows / 455 admissibly closed / 12 open → 11 closed by report 296 |
+
+The 132 open SOC routes are **correctly open**. Hemangiosarcoma and histiocytic sarcoma
+carry 10/10 open with zero closed under "splenectomy + doxorubicin" and "lomustine-based
+chemotherapy" — which is why those dogs die. Closing them would assert that standard of care
+works.
+
+### Report 296 part 2 — the 132 standard-of-care OPEN routes, graded per route
+
+`the_axis_route_forward_closure` grades all **132** `ESCAPE_REGISTRY` OPEN routes per route
+and per disease, against that disease's own mechanism-grain enumeration (report 295's 147
+disease-specific mechanisms), replacing the generic per-axis arm the forward layer used.
+
+| verdict | n |
+|---|---|
+| `CLOSED_BY_DISEASE_SPECIFIC_MECHANISM` | 84 |
+| `PARTIAL_BY_DISEASE_SPECIFIC_MECHANISM` | 13 |
+| `NOT_ENUMERATED_AT_MECHANISM_GRAIN` | **35** |
+| `REMAINS_OPEN` | 0 |
+
+**The 84 closures are inherited, not new.** Zero `REMAINS_OPEN` on the 97 mappable routes is
+near-tautological — the atlas closes 455 of 467 rows, so a lookup on any mappable axis almost
+always finds an admissibly-closed mechanism. Declared in the module output and pinned by
+`test_296_the_inherited_closures_are_declared_as_inherited`.
+
+**The real finding is an enumeration blind spot.** SOC `L4` *apoptosis resistance* (15
+routes) and SOC `L10` *metabolic dependency escape* (20 routes) have **no counterpart
+anywhere in the mechanism atlas, for any of the 22 diseases**. 35 of 132 open routes, across
+21 of 22 diseases, have no per-disease evidence to grade. Reported as a gap in the platform's
+own enumeration — not a closure, and not a claim about canine biology. Hidden until now by
+the generic per-axis arm.
+
+**Taxonomy hazard.** The two layers reuse `L1`–`L10` for different axes: SOC `L9` is immune,
+atlas `L9` is macrophage/checkpoint and atlas `L7` is immune. `SOC_TO_ATLAS_AXIS` is written
+out mechanism by mechanism, never by label; SOC `L3` and SOC `L7` both map to atlas `L4`, so
+the mapping is many-to-one.
+
+**No SOC route is promoted.** `test_296_the_axis_layer_does_not_promote_any_soc_route`
+re-counts the ledger and fails if the open count moves off 132.
+
+**Next milestone:** per-disease apoptosis and metabolic enumeration, to close the 35-route
+blind spot. Not done in report 296.

@@ -84,6 +84,47 @@ _aggressive_arm_by_tag = {
 _reservoir_speculative: dict[str, tuple[str, ...]] = {}
 
 
+def _no_buildable_path(disease: str) -> list[tuple[str, str]]:
+    """Routes for which NO buildable forward path exists, derived from report 296.
+
+    Report 296 found a structural defect here and this function is the repair. The taxonomy
+    branch of ``forward_paths_for_disease`` returned a hard-coded ``"no_path": []``, so the
+    bucket could never receive a member; combined with ``_reservoir_speculative`` being
+    legitimately emptied by report 285, that made
+
+        durable_if_every_real_path_delivered = bool(open_tags) and not speculative
+
+    reduce to ``bool(open_tags)`` -- True for any disease with at least one open route. A
+    verdict field that cannot return False is not a verdict, and "all 22 durable" was
+    therefore an artifact of the arithmetic rather than a finding. Report 294 was caught by
+    the same shape of defect at mechanism grain.
+
+    A route belongs here when the obstacle is not a missing arm but an UNSEPARATED
+    MECHANISM: two candidate processes that imply opposite interventions, with no canine
+    study distinguishing them. No arm can be designed against a mechanism nobody has
+    isolated, so there is no path to grade, and modelling one would be a fabricated closure.
+
+    The single member is read from ``paraneoplastic_neuropathy_analysis`` rather than
+    retyped, so this layer and report 296 cannot drift apart.
+    """
+    if disease != "insulinoma":
+        return []
+    from canine_onc.escape.the_open_route_forward_closure import (
+        paraneoplastic_neuropathy_analysis,
+    )
+
+    c = paraneoplastic_neuropathy_analysis()
+    if c.verdict != "REMAINS_OPEN":  # pragma: no cover - guards against a silent promotion
+        return []
+    reason = (
+        "Chronic hypoglycaemic metabolic injury and an immune-mediated process imply "
+        "OPPOSITE interventions (glycaemic control versus immunomodulation) and no canine "
+        "study separates them; the neuropathy is reported with small tumours, so it does "
+        "not track burden and cytoreduction is not an evident defeater."
+    )
+    return [(c.mech_id, reason)]
+
+
 def _open_tags(disease: str) -> list[str]:
     from canine_onc.escape.registry import ESCAPE_REGISTRY
 
@@ -128,14 +169,22 @@ def forward_paths_for_disease(disease: str) -> dict[str, object]:
     spec = set(_reservoir_speculative.get(disease, ()))
     real = [t for t in open_tags if t not in spec]
     speculative = [t for t in open_tags if t in spec]
+    # Report 296: no_path is DERIVED, not a hard-coded empty literal. Before this repair the
+    # bucket could never receive a member, which made the durability verdict below collapse
+    # into bool(open_tags). See _no_buildable_path.
+    unbuildable = _no_buildable_path(disease)
+    no_path = [rid for rid, _ in unbuildable]
     return {
         "disease": disease,
         "grounding": "taxonomy",
         "closable_now": [],  # taxonomy-level: arm exists with precedent, but not a deployable now
         "real_path": real,
         "speculative": speculative,
-        "no_path": [],
-        "durable_if_every_real_path_delivered": bool(open_tags) and not speculative,
+        "no_path": no_path,
+        "no_path_reasons": dict(unbuildable),
+        "durable_if_every_real_path_delivered": (
+            bool(open_tags) and not speculative and not no_path
+        ),
     }
 
 
