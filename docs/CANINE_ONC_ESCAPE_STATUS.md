@@ -10356,3 +10356,45 @@ a dog. That absence is why the route cannot close on evidence.
 
 **Verdict: ten `L6` routes stay `PARTIAL`. This report closes nothing and makes the problem
 harder.**
+
+## Report 302 — the reservoir terminus
+
+Report 301 ended on a blanket claim it had not earned. Invariant 7 permits a completeness claim
+**only against a NAMED external taxonomy**, and one exists.
+
+**Becker 2026** (PMID 42951719, *Semin Nucl Med*) — a **PRISMA-aligned systematic evidence map**
+of companion-animal nuclear medicine: MEDLINE via PubMed + Web of Science Core Collection +
+Google Scholar + reference-list screening + citation mining, **228 articles** (176 imaging only,
+34 therapy only, 18 both = **52 therapy articles** across dogs *and* cats *and* all
+indications). The canine oncologic radionuclide **therapy** domains it names:
+**osteosarcoma and thyroid carcinoma**. Nothing else.
+
+So reports 300 and 301 did not get lucky — **they found the field.**
+
+| disease | status | evidence |
+|---|---|---|
+| osteosarcoma | **tested, failed** | 35 dogs, MST 100 d vs 134 d amputation-only, n.s. |
+| thyroid carcinoma | **tested, failed on occult** | metastasis stage still OR = 0.35 (report 300) |
+| pheochromocytoma | **tested, n = 1** | stable 1.5 mo, progression by 5 mo |
+| agasaca, gastric/intestinal, HSA, MCT, melanoma, pulmonary, urothelial | **no canine literature** | 7 of 9 |
+
+**Maitz 2024** (PMID 38439693) independently names the governing translational challenges as
+"tumour microenvironment, hypoxia, **heterogeneity, and geometry**" — exactly the two terms
+reports 299 and 301 modelled. That corroborates the model's **structure, not its magnitudes**;
+a test pins the distinction so the citation cannot license inflated precision.
+
+### Verdict
+
+**Ten `L6` routes stay `PARTIAL`, reported OPEN faithfully per invariant 7.** Closing any would
+mean asserting an outcome for a therapy that either failed when tested or has never been given to
+a dog.
+
+**What would close them:** for osteosarcoma, a canine **Ra-223** trial (bone-seeking *alpha*
+emitter, **zero** canine records) read out against measured absorbed dose and ctDNA — the vector
+already exists there, only the emitter is wrong. For the other eight, a vector must be identified
+at all, which is axis `L2`'s problem.
+
+Reports 297–302 closed **zero** routes. The reason progressed from a framing argument → two
+prospective canine failures → a named physical threshold → a measured heterogeneity penalty that
+invalidated part of report 299's own conclusion → a per-disease account grounded in an external
+systematic review.

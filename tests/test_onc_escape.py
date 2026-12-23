@@ -39437,3 +39437,110 @@ def test_301_every_cited_pmid_is_in_the_fixture() -> None:
         assert arm.pmid in fixture, f"{arm.pmid} missing from the fixture"
     # The heterogeneity measurement itself must be cited and resolvable.
     assert "11926381" in fixture
+
+
+# ---------------------------------------------------------------------------
+# Report 302: the reservoir terminus, against a named external evidence map.
+# ---------------------------------------------------------------------------
+
+
+def test_302_completeness_is_claimed_against_a_named_external_taxonomy() -> None:
+    """Invariant 7 permits a completeness claim ONLY against a named external taxonomy.
+
+    Becker 2026 is a PRISMA-aligned systematic evidence map of 228 companion-animal nuclear
+    medicine articles. Report 301's blanket 'seven have no vector' was unearned; this is not.
+    """
+    from canine_onc.escape.the_reservoir_terminus import (
+        EVIDENCE_MAP,
+        the_completeness_claim,
+    )
+
+    assert EVIDENCE_MAP["pmid"] == "42951719"
+    assert "PRISMA" in EVIDENCE_MAP["method"]
+    assert EVIDENCE_MAP["articles_included"] == 228
+    # The map's own accounting must add up to its article total.
+    assert (
+        EVIDENCE_MAP["imaging_only"]
+        + EVIDENCE_MAP["therapy_only"]
+        + EVIDENCE_MAP["both"]
+        == EVIDENCE_MAP["articles_included"]
+    )
+    c = the_completeness_claim()
+    assert c["therapy_articles_in_the_map"] == 52
+    assert set(c["canine_oncologic_trt_domains_named"]) == {
+        "osteosarcoma",
+        "thyroid carcinoma",
+    }
+
+
+def test_302_every_l6_disease_has_a_per_disease_reason() -> None:
+    """No disease may be left to a blanket claim -- each carries its own status and evidence."""
+    from canine_onc.escape.the_reservoir_terminus import (
+        L6_DISEASES,
+        VECTOR_STATUS,
+        reservoir_terminus_report,
+    )
+
+    assert set(VECTOR_STATUS) == set(L6_DISEASES)
+    valid = {"tested_and_failed", "tested_n_of_one", "no_canine_literature"}
+    for disease, (status, vector, evidence) in VECTOR_STATUS.items():
+        assert status in valid, f"{disease}: unexpected status {status!r}"
+        assert vector and evidence, f"{disease}: missing vector or evidence"
+    r = reservoir_terminus_report()
+    assert len(r["per_disease_reason"]) == 9
+    assert r["routes"] == 10
+
+
+def test_302_the_two_tested_arms_are_the_field_not_lucky_hits() -> None:
+    """Exactly one disease was tested in a series, one in a single dog, seven not at all."""
+    from canine_onc.escape.the_reservoir_terminus import the_completeness_claim
+
+    b = the_completeness_claim()["by_vector_status"]
+    assert b["tested_and_failed"] == ("osteosarcoma",)
+    assert b["tested_n_of_one"] == ("pheochromocytoma",)
+    assert len(b["no_canine_literature"]) == 7
+    assert "melanoma" in b["no_canine_literature"]
+
+
+def test_302_the_external_review_corroborates_structure_not_numbers() -> None:
+    """Maitz 2024 names heterogeneity and geometry -- the two terms 299 and 301 modelled.
+
+    The distinction between corroborating structure and corroborating magnitude must be kept,
+    or an external citation becomes a licence to inflate the model's precision.
+    """
+    from canine_onc.escape.the_reservoir_terminus import (
+        the_external_model_corroboration,
+    )
+
+    m = the_external_model_corroboration()
+    assert m["pmid"] == "38439693"
+    assert "heterogeneity" in m["names_as_key_challenges"]
+    assert "geometry" in m["names_as_key_challenges"]
+    assert "structure, not of magnitude" in m["what_it_does_not_corroborate"]
+    # The specific numbers must be named as NOT validated.
+    for number in ("133", "2.21", "19%"):
+        assert number in m["what_it_does_not_corroborate"]
+
+
+def test_302_the_routes_are_reported_open_not_promoted() -> None:
+    """Five reports, zero closures. Faithful reporting is what invariant 7 asks for."""
+    from canine_onc.escape.the_reservoir_terminus import reservoir_terminus_report
+
+    r = reservoir_terminus_report()
+    assert r["verdict"].startswith("PARTIAL")
+    assert "invariant 7" in r["verdict"]
+    assert "Ra-223" in r["what_would_close_them"]
+    assert "did not close one L6 route" in r["five_reports_did_not_move_the_count"]
+
+
+def test_302_cited_pmids_resolve() -> None:
+    """Invariant 1: the evidence map and the corroborating review must both be in the fixture."""
+    from canine_onc.escape.citation_fidelity_audit import load_pubmed_record_fixture
+    from canine_onc.escape.the_reservoir_terminus import (
+        EVIDENCE_MAP,
+        the_external_model_corroboration,
+    )
+
+    fixture = load_pubmed_record_fixture()
+    assert EVIDENCE_MAP["pmid"] in fixture
+    assert the_external_model_corroboration()["pmid"] in fixture

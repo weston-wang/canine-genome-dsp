@@ -4698,6 +4698,11 @@ from canine_onc.escape.the_reservoir_dosimetry_model import (
     the_geometry_explains_the_trials,
     the_question_reduces_to_one_measurement,
 )
+from canine_onc.escape.the_reservoir_terminus import (
+    reservoir_terminus_report,
+    the_completeness_claim,
+    the_external_model_corroboration,
+)
 from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
     SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL,
     decide_the_sanctuary_family,
@@ -7876,6 +7881,7 @@ __all__ = [
     "reservoir_clearance_days",
     "reservoir_delivery_report",
     "reservoir_route_closures",
+    "reservoir_terminus_report",
     "residence_half_life_days",
     "resident_nerve_rate_bracket",
     "resident_rate_bracket_under_the_measured_bound",
@@ -8284,6 +8290,7 @@ __all__ = [
     "the_compartment_is_refed",
     "the_compartment_outcomes",
     "the_complete_named_enumeration",
+    "the_completeness_claim",
     "the_complex_count_is_symmetric",
     "the_component_tuple_form_is_the_blind_spot",
     "the_composite_enrichment_at_the_nerve",
@@ -8388,6 +8395,7 @@ __all__ = [
     "the_experiment_that_settles_the_injected_arm",
     "the_experiment_that_settles_the_potency",
     "the_explanation_is_inverted",
+    "the_external_model_corroboration",
     "the_failing_window_is_the_indolent_tail",
     "the_failure_is_not_delivery",
     "the_family_decides_the_verdict",

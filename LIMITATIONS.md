@@ -8051,3 +8051,21 @@ refinement is per-disease measured bars from each disease's own aggressive-progr
 - **Seven `L6` diseases still have no identified vector.** Report 301 does not claim an
   exhaustive search of all nine — only that report 300's blanket assertion was false, which two
   counterexamples establish.
+
+## Report 302 — the reservoir terminus (read before quoting the L6 verdict)
+
+- **Becker 2026 is an evidence map, not a meta-analysis.** It explicitly declined formal
+  meta-analysis given heterogeneity in species, indication, radiopharmaceutical, protocol,
+  comparator and outcome reporting. It establishes what literature *exists*, not pooled effect
+  sizes.
+- **"No canine literature" means none indexed** by the databases Becker 2026 searched plus this
+  repository's own targeted searches. Unpublished work, conference abstracts and non-indexed
+  veterinary journals are outside both.
+- The per-disease table records **vector status, not biological plausibility**. A disease with
+  no identified vector may still have a targetable antigen nobody has radiolabelled.
+- **Maitz 2024 corroborates which variables matter, not any number.** It names heterogeneity and
+  geometry as governing; it does *not* validate the 133 µm optimum, the 2.21 MBq·h/g threshold
+  or the 19% heterogeneity penalty. A test pins that distinction.
+- **Reports 297–302 closed zero `L6` routes.** The ten remain `PARTIAL` and are reported OPEN
+  faithfully. Two diseases' arms were tested in dogs and failed on occult disease, one was tested
+  in a single dog that progressed, and seven have no such literature at all.
