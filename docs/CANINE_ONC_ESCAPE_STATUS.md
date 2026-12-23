@@ -10737,3 +10737,12 @@ c4G12 (PMIDs 28827658, 33580183, 37792729), canine CSF pharmacokinetics of cytos
 (24975508). It adopted the MEASURED canine CSF:plasma ratio 0.62 in place of an assumed 0.95, and
 added `forward_arm_contribution_table()`, which establishes by ablation that only the triple
 adhesion blocker is load-bearing while the checkpoint arm closes the most alone.
+
+## Report 336 — immune and vaccine arms, and what ablation says about them
+
+`immune_forward_arms` adds a HER2 Listeria vaccine arm (PMIDs 26994144, 39955616) and a CD20 CAR
+T cell arm (PMID 27401141), with `historical_control_replication_audit()`,
+`immune_arms_cover_the_load_bearing_gap()` and `why_the_adhesion_arm_is_load_bearing()`. The
+vaccine arm is priced below every other forward arm because its 118-dog prospective trial found no
+survival difference. Property-level ablation establishes that the one load-bearing forward arm is
+load-bearing for antigen independence alone -- not for adhesion, and not for its rate.

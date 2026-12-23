@@ -41052,3 +41052,73 @@ def test_335_the_forward_tier_is_not_a_uniform_block_and_the_citations_are_real(
     assert "adhesion" in table["the_weakest_link"]
     assert "16105977" in table["the_weakest_link"]
     assert "not a probability" in table["what_this_is_not"]
+
+
+def test_336_antigen_directed_immunotherapy_cannot_cover_antigen_loss():
+    """Report 336. Immune and vaccine arms added, and the hypothesis about them refuted.
+
+    The expectation was that cytotoxic lymphocytes -- which kill adherent, non-cycling targets --
+    would cover the 16 routes only the triple adhesion blocker covers, letting better-evidenced
+    mechanisms carry the conjunction's weakest link. They do not, and the reason is not the one
+    the expectation assumed. This test pins both the refutation and the mechanism.
+    """
+    from canine_onc.escape.immune_forward_arms import (
+        IMMUNE_FORWARD_ARMS,
+        LISTERIA_VACCINE_PROSPECTIVE_TRIAL_WAS_NEGATIVE,
+        historical_control_replication_audit,
+        immune_arms_cover_the_load_bearing_gap,
+        why_the_adhesion_arm_is_load_bearing,
+    )
+
+    # -- the negative result is recorded as a first-class output --------------------------------
+    assert LISTERIA_VACCINE_PROSPECTIVE_TRIAL_WAS_NEGATIVE is True
+    vaccine = next(a for a in IMMUNE_FORWARD_ARMS if "Listeria" in a.name)
+    assert "26994144" in vaccine.source and "39955616" in vaccine.source
+    assert "NEGATIVE" in vaccine.source
+    # Priced BELOW every other forward arm precisely because the large trial found no difference.
+    assert vaccine.kill_per_day == 0.050
+    assert all(a.rests_on_a_ceiling for a in IMMUNE_FORWARD_ARMS)
+
+    # Both immune arms are antigen-directed. That is intrinsic, not a parameter choice.
+    assert all(a.defeated_by_antigen_loss for a in IMMUNE_FORWARD_ARMS)
+
+    # -- historical-control calibration ---------------------------------------------------------
+    audit = historical_control_replication_audit()
+    assert audit["n_arms_on_a_historical_comparator"] == 5
+    assert audit["n_put_to_a_prospective_test"] == 1
+    assert audit["n_that_replicated"] == 0
+    assert audit["n_that_failed_to_replicate"] == 1
+    listeria = next(e for e in audit["entries"] if "Listeria" in e["arm"])
+    assert listeria["phase_i_n"] == 18 and listeria["replication_n"] == 118
+    assert listeria["replicated"] is False
+    assert "must not be read as a probability" in audit["the_calibration"]
+
+    # -- the hypothesis, refuted ----------------------------------------------------------------
+    gap = immune_arms_cover_the_load_bearing_gap(draws=48, seed=7)
+    assert gap["open_with_all_six_forward"] == 0
+    assert gap["open_without_the_adhesion_arm"] == 16
+    assert gap["the_load_bearing_gap"] == 16
+    assert gap["routes_the_immune_arms_recover"] == 0
+    assert gap["immune_arms_close_the_gap"] is False
+    # They are not useless -- alone they close 40 of the 119. They just cannot close THESE.
+    assert gap["open_with_immune_arms_alone"] == 79
+
+    # -- and the mechanism is not the eponymous one ----------------------------------------------
+    why = why_the_adhesion_arm_is_load_bearing(draws=48, seed=7)
+    assert why["open_with_the_arm_intact"] == 0
+    assert why["open_with_the_arm_absent"] == 16
+
+    # Gutting the property the arm is NAMED for changes nothing...
+    assert why["probe_results"]["adherent_retention_1.00_to_0.55"] == 0
+    # ...halving its rate changes nothing...
+    assert why["probe_results"]["kill_rate_halved"] == 0
+    # ...and making it antigen-directed costs every one of the 16 routes.
+    assert why["probe_results"]["made_antigen_directed"] == 16
+
+    assert why["properties_that_matter"] == ("made_antigen_directed",)
+    assert why["the_eponymous_property_matters"] is False
+
+    # The arm therefore contributes a BINARY STRUCTURAL property, not a quantitative one: its
+    # kill rate can be halved without consequence, but its antigen independence cannot be traded
+    # away at any rate. That is why no amount of vaccine or CAR-T potency substitutes for it.
+    assert "Antigen independence first" in why["what_a_replacement_would_need"]

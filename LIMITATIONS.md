@@ -8334,3 +8334,22 @@ link is a transfer rather than a measurement. Two arms -- the ferroptosis induce
 anchor is a preprint, and the CNS-penetrant agent -- close nothing on their own; that is why
 replacing the CNS arm's ASSUMED 0.95 partition with the MEASURED canine 0.62 (PMID 1742843)
 changed no verdict. The correction is honest but inconsequential, and both halves are stated.
+
+## Report 336 — antigen-directed immunotherapy cannot cover antigen loss
+
+Two immune arms were added (HER2 Listeria vaccine, CD20 CAR T cell) and the hypothesis motivating
+them was refuted. Cytotoxic lymphocytes do NOT cover the 16 routes the triple adhesion blocker
+uniquely covers -- not even at maximal adherent-target retention. Making them antigen-independent
+covers all 16, and gutting the adhesion arm's own adherent retention (1.00 -> 0.55) or halving its
+kill rate changes nothing. The arm is load-bearing solely for ANTIGEN INDEPENDENCE, a binary
+structural property, not for the adhesion property it is named for. It follows that no vaccine or
+CAR-T potency substitutes for it: target multiplicity, not potency, is the lever on the antigen
+axis. This makes the single-antigen lattice (report 315) the most important open item in the
+package.
+
+The canine vaccine literature also supplies a replication failure that calibrates every
+historical-control arm here: the HER2 Listeria vaccine improved survival in 18 dogs against a
+historical control (PMID 26994144) and showed NO significant difference in median DFI or OS in a
+118-dog prospective trial (PMID 39955616). Five arms in this package rest on historical or
+retrospective comparators; one has been retested; it failed. A denominator of one is not a
+probability, but it is the only direct evidence and it does not favour the others.

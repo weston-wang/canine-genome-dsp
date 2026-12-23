@@ -4441,6 +4441,13 @@
       "summary": "All six forward candidate arms now carry canine citations (four had none). Ablation across 22 diseases: the checkpoint arm closes 80 of 119 open routes alone but is redundant; the triple adhesion blocker is the only load-bearing arm, and its canine anchor is normal-progenitor mobilisation, not tumour de-adhesion.",
       "evidence": "Simulation ablation over a modelled trait lattice; canine PMIDs 28827658, 33580183, 37792729, 1742843, 27240905, 16105977, 24975508",
       "falsified_by": "A canine study of any load-bearing arm AS SPECIFIED, or a dual-antigen lattice extension that changes which arms are irreplaceable"
+    },
+    "antigen_directed_immunotherapy_cannot_cover_antigen_loss": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/336_antigen_directed_immunotherapy_cannot_cover_antigen_loss.md",
+      "summary": "Immune and vaccine forward arms added. Property-level ablation shows the single load-bearing forward arm is load-bearing for ANTIGEN INDEPENDENCE alone -- gutting its adhesion property or halving its rate changes nothing. Antigen-directed immunotherapy therefore cannot substitute at any potency. Includes the canine historical-control replication failure (18-dog positive, 118-dog negative).",
+      "evidence": "Simulation ablation over a modelled trait lattice; canine PMIDs 26994144, 39955616, 27401141",
+      "falsified_by": "A dual-antigen lattice extension that changes which properties are load-bearing, or a canine trial of any antigen-independent effector as specified"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

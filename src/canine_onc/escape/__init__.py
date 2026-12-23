@@ -693,6 +693,13 @@ from canine_onc.escape.immune_dynamics import (
     max_immune_kill,
     min_checkpoint_relief,
 )
+from canine_onc.escape.immune_forward_arms import (
+    IMMUNE_FORWARD_ARMS,
+    LISTERIA_VACCINE_PROSPECTIVE_TRIAL_WAS_NEGATIVE,
+    historical_control_replication_audit,
+    immune_arms_cover_the_load_bearing_gap,
+    why_the_adhesion_arm_is_load_bearing,
+)
 from canine_onc.escape.insulinoma_program_arms import (
     INSULINOMA_ARMS,
     insulinoma_arm_set,
@@ -5507,6 +5514,7 @@ __all__ = [
     "IGG_MOLECULAR_WEIGHT_DA",
     "IL2_DURABLE_FRACTION_BRACKET",
     "IMMUNE_EFFECTOR_ADHERENT_RETENTION",
+    "IMMUNE_FORWARD_ARMS",
     "IMMUNE_IS_THE_MORE_RESISTANT_UNIVERSAL_AXIS",
     "IMPORTED_ESCAPE",
     "INCOMPATIBLE_KIND_PAIRS",
@@ -5591,6 +5599,7 @@ __all__ = [
     "LINEAGE_FACTOR_FLOOR",
     "LINEAGE_FACTOR_SWEEP",
     "LIPOSOMAL_EXPOSURE_DAYS",
+    "LISTERIA_VACCINE_PROSPECTIVE_TRIAL_WAS_NEGATIVE",
     "LOADING_DOSE_MG_PER_KG",
     "LOCALISATION_IS_A_STOCK_THROUGHPUT_IS_A_FLOW",
     "LOMUSTINE_MST_FROM_DIAGNOSIS_DAYS",
@@ -7435,6 +7444,7 @@ __all__ = [
     "histiocytic_sarcoma_arm_set",
     "histiocytic_sarcoma_forward_paths",
     "histiocytic_sarcoma_ledger",
+    "historical_control_replication_audit",
     "holm_correction",
     "how_the_closed_routes_closed",
     "human_allotype_variation_at_the_interface",
@@ -7443,6 +7453,7 @@ __all__ = [
     "ic50_is_the_conservative_constant",
     "identifiability_claim",
     "identifiability_monte_carlo",
+    "immune_arms_cover_the_load_bearing_gap",
     "immune_closure",
     "immune_kill_rate",
     "immune_sanctuary_closure",
@@ -9239,6 +9250,7 @@ __all__ = [
     "why_no_combination_closes_a_route",
     "why_no_hill_model_is_fitted",
     "why_radiation_does_not_close_l7_by_irrelevance",
+    "why_the_adhesion_arm_is_load_bearing",
     "why_the_arrival_rate_model_cannot_be_built",
     "why_the_governing_path_is_the_long_one",
     "why_the_immune_route_fails_this_disease_specifically",
