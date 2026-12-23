@@ -4859,6 +4859,11 @@ from canine_onc.escape.unpriced_arm_census import (
     wbh_depth_duplicates_radiation,
 )
 from canine_onc.escape.urothelial_escapes import urothelial_ledger
+from canine_onc.escape.urothelial_program_arms import (
+    RADIATION_DISTANT_ACCESS,
+    UROTHELIAL_ARMS,
+    urothelial_arm_set,
+)
 from canine_onc.escape.valency_closure import (
     CANINE_PRESENTING_BURDEN_RANGE,
     CANINE_TOTAL_NUCLEATED_CELLS,
@@ -5725,6 +5730,7 @@ __all__ = [
     "QUIESCENT_KILL_RATIO",
     "QUIESCENT_RETENTION_FULL_ARMS",
     "RADIATION_DEPTH_LOGS",
+    "RADIATION_DISTANT_ACCESS",
     "RADIATION_MITOTIC_SHARE",
     "RADIATION_RAISES_THE_BRAKE_TOO",
     "RADIOTHERAPY_IS_NOT_REFUSED_AS_A_MODALITY",
@@ -6231,6 +6237,7 @@ __all__ = [
     "UNOWNED_QUANTITIES_THE_LOOSE_READING_WOULD_STILL_NEED",
     "UNTREATED_SOURCE",
     "UNTYPED_LITERALS",
+    "UROTHELIAL_ARMS",
     "USE_IT_AS_A_RATIO_NEVER_AS_A_DENSITY",
     "VACCINE_EFFICACY_BRACKET",
     "VAZQUEZ_B_CELL_DOGS",
@@ -8858,6 +8865,7 @@ __all__ = [
     "unserved_patterns",
     "untracked_references",
     "uptake_heterogeneity_report",
+    "urothelial_arm_set",
     "urothelial_forward_paths",
     "urothelial_ledger",
     "vaccine_added_kill",

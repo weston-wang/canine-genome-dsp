@@ -40580,3 +40580,78 @@ def test_312_melanoma_fails_structurally_where_osteosarcoma_fails_on_potency() -
         (not a.defeated_by_antigen_loss) and (not a.defeated_by_chemo_resistance)
         for a in mel_full
     )
+
+
+def test_313_urothelial_fails_geometrically_a_third_distinct_mode() -> None:
+    """Three diseases, three mechanistically distinct failure modes, all derived.
+
+      * osteosarcoma -- full trait coverage; fails only when the immune arms' measured potency
+        decay is applied. A POTENCY failure.
+      * melanoma -- 16 trait-states touched by no arm; fails at every potency including 1.00. A
+        COVERAGE failure, and potency cannot fill a hole.
+      * urothelial -- full trait coverage AND the systemic compartment completely cleared, with
+        every survivor in the compartment radiation cannot reach. A GEOMETRIC failure.
+
+    Radiation is the strongest arm here on every trait axis -- a double-strand break is not an
+    efflux substrate, engages no antigen, is not blunted by stromal contact, and kills by mitotic
+    catastrophe rather than through MOMP -- and it reaches only the field. So urothelial fails
+    not because a trait defeats an arm but because the arm that defeats every trait cannot reach
+    the cells that matter.
+    """
+    import numpy as np
+
+    from canine_onc.escape.program_simulation import missing_arm, simulate_program
+    from canine_onc.escape.simulation_derived_closure import derived_route_status
+    from canine_onc.escape.urothelial_program_arms import (
+        RADIATION_DISTANT_ACCESS,
+        urothelial_arm_set,
+    )
+
+    aset = urothelial_arm_set()
+    # Local therapy reaches the field only; this is a definition, not an estimate.
+    assert RADIATION_DISTANT_ACCESS == 0.0
+    rt = next(a for a in aset.arms if "radiation" in a.name)
+    assert rt.cns_access == 0.0
+    # ...and it is trait-indifferent, which is what makes the geometry the binding constraint.
+    assert rt.defeated_by_chemo_resistance is False
+    assert rt.defeated_by_antigen_loss is False
+    assert rt.adherent_retention == 1.00
+    assert rt.momp_dependent is False
+
+    # No coverage hole, unlike melanoma.
+    assert missing_arm(aset.arms)["n_untouched"] == 0
+
+    # The failure is spatial: survivors in the distant compartment, none systemic.
+    rng = np.random.default_rng(1)
+    systemic = distant = antigen_neg = 0
+    for _ in range(60):
+        res = simulate_program(
+            aset,
+            days=720.0,
+            initial_cells=10 ** rng.uniform(10, 12),
+            alpha=10 ** rng.uniform(-3, -1.5),
+            beta=10 ** rng.uniform(-3, -1.5),
+            mu_antigen=10 ** rng.uniform(-7, -6),
+            resistant_fraction=rng.uniform(0.01, 0.10),
+            adherent_fraction=rng.uniform(0.10, 0.63),
+            plastic_fraction=rng.uniform(0.20, 0.60),
+            momp_retention=rng.uniform(0.50, 1.00),
+            cns_seeding_fraction=10 ** rng.uniform(-5, -3),
+        )
+        for (label, in_cns), n in res.residual_by_state.items():
+            if n < 1.0:
+                continue
+            distant += in_cns
+            systemic += not in_cns
+            antigen_neg += "antigen_negative" in label
+    assert systemic == 0, "the reachable compartment should be cleared"
+    assert distant > 0, "the unreachable compartment should not be"
+
+    # Antigen loss is a NON-escape here, and the reason is quantitative: no arm is
+    # antigen-directed, so losing the antigen subtracts nothing a cell needed.
+    assert antigen_neg == 0
+    assert not any(a.defeated_by_antigen_loss for a in aset.arms)
+    d = derived_route_status(aset, draws=64, seed=1)
+    assert d["L2"].derived_status == "CLOSED_BY_SIMULATION"
+    assert d["L9"].derived_status == "CLOSED_BY_SIMULATION"
+    assert d["L6"].derived_status == "OPEN_BY_SIMULATION"
