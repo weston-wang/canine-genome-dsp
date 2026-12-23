@@ -33,15 +33,16 @@ Kill rates are MODELLED per-day requirements. No canine study reports a per-day 
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_WELL_PERFUSED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "THYROID_ARMS",
     "thyroid_arm_set",
 ]
-
-#: Thyroid's distant burden is pulmonary and nodal -- well perfused.
-_DISTANT_ACCESS_SYSTEMIC: float = 0.85
 
 THYROID_ARMS: tuple[Arm, ...] = (
     Arm(
@@ -61,7 +62,7 @@ THYROID_ARMS: tuple[Arm, ...] = (
         # Stromal contact does not shield against ionising radiation.
         adherent_retention=1.00,
         # AND it is systemic -- the property external-beam radiation lacks.
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         # Radiation death in solid tumours is mitotic catastrophe, not MOMP-gated apoptosis.
         momp_dependent=False,
     ),
@@ -84,7 +85,7 @@ THYROID_ARMS: tuple[Arm, ...] = (
         defeated_by_chemo_resistance=True,
         quiescent_retention=0.0,
         adherent_retention=0.50,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
     ),
     Arm(
@@ -94,7 +95,7 @@ THYROID_ARMS: tuple[Arm, ...] = (
         defeated_by_chemo_resistance=True,
         quiescent_retention=0.20,
         adherent_retention=0.60,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         # A transfer from the MCT indication bounds the canine value from above -- report 314's
         # distinction, applied on the transferred side this time.

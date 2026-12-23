@@ -43,7 +43,11 @@ rate here.
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_DISSEMINATED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "CTVT_ARMS",
@@ -57,9 +61,6 @@ __all__ = [
 CTVT_CR_AT_FOUR_TO_SIX_SESSIONS: float = 0.931
 CTVT_CR_AT_EIGHT_SESSIONS: float = 0.989
 
-#: CTVT's burden is cutaneous/mucosal genital with occasional regional spread; well perfused.
-_ACCESS_SYSTEMIC: float = 0.90
-
 CTVT_ARMS: tuple[Arm, ...] = (
     Arm(
         "vincristine sulphate",
@@ -71,7 +72,7 @@ CTVT_ARMS: tuple[Arm, ...] = (
         # Microtubule poisons require mitosis absolutely.
         quiescent_retention=0.0,
         adherent_retention=0.60,
-        cns_access=_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         momp_dependent=True,
     ),
     Arm(
@@ -88,7 +89,7 @@ CTVT_ARMS: tuple[Arm, ...] = (
         # Adaptive and NK effectors do not require the target to divide.
         quiescent_retention=1.00,
         adherent_retention=0.80,
-        cns_access=_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         # Perforin/granzyme killing is substantially caspase-independent.
         momp_dependent=False,
     ),
@@ -101,7 +102,7 @@ CTVT_ARMS: tuple[Arm, ...] = (
         defeated_by_chemo_resistance=True,
         quiescent_retention=0.20,
         adherent_retention=0.55,
-        cns_access=_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         momp_dependent=True,
         rests_on_a_ceiling=True,
     ),

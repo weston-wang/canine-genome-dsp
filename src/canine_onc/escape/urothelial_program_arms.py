@@ -33,7 +33,11 @@ says so. What the trial establishes is activity, not a per-day log-kill.
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_WELL_PERFUSED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "RADIATION_DISTANT_ACCESS",
@@ -46,9 +50,6 @@ __all__ = [
 #: somewhere else, which is not a biological uncertainty.
 RADIATION_DISTANT_ACCESS: float = 0.0
 
-#: Urothelial's distant burden is iliac-nodal and pulmonary; systemic agents perfuse both.
-_DISTANT_ACCESS_SYSTEMIC: float = 0.85
-
 UROTHELIAL_ARMS: tuple[Arm, ...] = (
     Arm(
         "mitoxantrone",
@@ -59,7 +60,7 @@ UROTHELIAL_ARMS: tuple[Arm, ...] = (
         # a non-dividing cell is largely spared.
         quiescent_retention=0.0,
         adherent_retention=0.50,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
     ),
     Arm(
@@ -74,7 +75,7 @@ UROTHELIAL_ARMS: tuple[Arm, ...] = (
         # divide, so this is the only systemic arm here with a claim on the quiescent pool.
         quiescent_retention=0.60,
         adherent_retention=0.70,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         # The 35% ORR is for the COMBINATION; attributing a share of it to piroxicam alone bounds
         # the single-agent canine value from above.

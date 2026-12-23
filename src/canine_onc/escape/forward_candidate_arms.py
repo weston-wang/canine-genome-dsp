@@ -51,17 +51,16 @@ side, never merged.
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_WELL_PERFUSED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "FORWARD_CANDIDATE_ARMS",
     "extend_with_forward_candidates",
 ]
-
-#: Systemic perfusion of the common sanctuaries (lung, liver, node). Where a disease's sanctuary
-#: is the CNS, the GPX4 inhibitor's own proposed csf/plasma ratio of 0.05 applies instead, which
-#: is precisely why the earlier apparatus carried a separate intrathecal candidate for that case.
-_SANCTUARY_ACCESS_SYSTEMIC: float = 0.85
 
 FORWARD_CANDIDATE_ARMS: tuple[Arm, ...] = (
     Arm(
@@ -89,7 +88,7 @@ FORWARD_CANDIDATE_ARMS: tuple[Arm, ...] = (
         # this lattice already carries as L10 -- so the escape is representable in-lattice and
         # must be represented, rather than credited away.
         defeated_by_plasticity=True,
-        cns_access=_SANCTUARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         # From the tag: p53/BCL2-independent. Ferroptosis proceeds without caspase activation,
         # so an anti-apoptotic buffer does not block it.
         momp_dependent=False,
@@ -109,7 +108,7 @@ FORWARD_CANDIDATE_ARMS: tuple[Arm, ...] = (
         # MOMP-gated. Escaping efflux is not escaping apoptosis evasion or quiescence.
         quiescent_retention=0.10,
         adherent_retention=0.55,
-        cns_access=_SANCTUARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         rests_on_a_ceiling=True,
     ),
@@ -126,7 +125,7 @@ FORWARD_CANDIDATE_ARMS: tuple[Arm, ...] = (
         defeated_by_antigen_loss=False,
         # Removing a survival signal does not kill a cell that is not dividing.
         quiescent_retention=0.20,
-        cns_access=_SANCTUARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         rests_on_a_ceiling=True,
     ),
@@ -157,7 +156,7 @@ FORWARD_CANDIDATE_ARMS: tuple[Arm, ...] = (
         defeated_by_chemo_resistance=False,
         quiescent_retention=1.00,
         adherent_retention=0.80,
-        cns_access=_SANCTUARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=False,
         rests_on_a_ceiling=True,
     ),

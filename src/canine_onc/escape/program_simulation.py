@@ -80,8 +80,11 @@ import numpy as np
 __all__ = [
     "ANTIGEN_LOSS_SWEEP",
     "ARM_TABLE",
+    "LOCAL_MODALITY_ACCESS",
     "ONCOLYTIC_KILL_READINGS",
     "ONCOLYTIC_NET_RATE_PER_DAY",
+    "SANCTUARY_ACCESS_DISSEMINATED",
+    "SANCTUARY_ACCESS_WELL_PERFUSED",
     "TRAITS",
     "Arm",
     "EnsembleVerdict",
@@ -102,6 +105,20 @@ __all__ = [
 
 TRAITS = ("chemo_resistant", "antigen_negative", "quiescent", "adherent", "plastic")
 """The five binary escape traits. With two compartments this is the 64-state universe."""
+
+#: Fraction of a SYSTEMIC agent's kill that reaches a well-perfused distant compartment (lung,
+#: liver, regional node). One owner for this quantity: reports 311-333 first defined it privately
+#: in five per-disease modules under three different names, which the collision census correctly
+#: flagged -- one quantity should have one owner and the rest should import it (AGENTS.md).
+SANCTUARY_ACCESS_WELL_PERFUSED: float = 0.85
+
+#: As above for a DISSEMINATED disease, where every compartment is seeded from the outset
+#: (leukemia, CTVT's mucosal/regional distribution) rather than reached by metastasis.
+SANCTUARY_ACCESS_DISSEMINATED: float = 0.90
+
+#: A LOCAL modality reaches only its field. This is not a parameter estimate -- it is what "local
+#: therapy" means, so sweeping it would be sweeping over whether the beam is aimed elsewhere.
+LOCAL_MODALITY_ACCESS: float = 0.0
 
 _BAR = 0.090
 """Canine lymphoma growth bar, as every other lymphoma module here prices it."""

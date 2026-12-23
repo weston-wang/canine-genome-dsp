@@ -23353,7 +23353,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
     # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
     # namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 310
+    assert result["constants_with_an_inferable_kind"] == 311  # +1: report 333 gave systemic access one owner (program_simulation)
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33368,17 +33368,17 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # package namespace, so resolvable and the buckets are again unchanged.
     # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
     # module's callables are exported, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 310
-    assert c["resolvable"] == 269
+    assert c["typed_constants"] == 311  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["resolvable"] == 270  # +1: report 333 owner constants
     assert c["buckets"] == {
         "scalar": 156,
-        "tuple_or_list": 85,
+        "tuple_or_list": 86,
         "dict": 8,
         "prose_string": 20,
         "other": 0,
     }
     # 113 of 269 resolvable typed constants hold no number at all, 20 of them prose
-    assert c["non_numeric"] == 113
+    assert c["non_numeric"] == 114  # +1: report 333 owner constant
     assert 0.42 < c["non_numeric_fraction_of_resolvable"] < 0.43
     assert len(c["prose_constants"]) == 20
     assert c["the_gap_is_not_latent"] is True
@@ -33452,20 +33452,20 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
     # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
     # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
-    assert c["typed_definitions"] == 327
-    assert c["typed_constants"] == 310
+    assert c["typed_definitions"] == 328  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_constants"] == 311  # +1: report 333 gave systemic access one owner (program_simulation)
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
         "SCALAR": 181,
-        "SEQUENCE": 100,
+        "SEQUENCE": 101,
         "UNRESOLVED": 0,
     }
     # 124 -> 125 at report 294's SCAFFOLD_PLACEHOLDER_NAMES, a SEQUENCE of prose;
     # 125 -> 126 at report 296's MUTATION_RATE_PER_BASE_BRACKET.
-    assert c["non_scalar"] == 129
+    assert c["non_scalar"] == 130  # +1: report 333 owner constants
     assert 0.41 < c["non_scalar_share_of_typed"] < 0.42
 
 
@@ -33501,8 +33501,8 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 310
-    assert k["non_scalar"] == 129
+    assert k["typed_constants_examined"] == 311  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert k["non_scalar"] == 130  # +1: report 333 owner constants
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
     assert k["unresolved"] == 0
@@ -33593,6 +33593,10 @@ def test_239_the_resolution_reaches_a_fixed_point_through_other_constants():
 def test_239_nineteen_constant_names_have_more_than_one_definition():
     from canine_onc.escape.typed_constant_shape_audit import colliding_constant_names
 
+    # Still 19, and report 333 kept it there rather than moving the pin: reports 311-333 had
+    # defined the systemic-sanctuary-access fraction PRIVATELY in five per-disease arm modules
+    # under three names, which this census correctly flagged. AGENTS.md requires one owner per
+    # quantity, so the fix was to own it in program_simulation, not to raise the expected count.
     collisions = colliding_constant_names()
     assert len(collisions) == 19
     names = {c.name for c in collisions}
@@ -34732,8 +34736,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 310
-    assert shape_census()["typed_definitions"] == 327
+    assert the_typed_constant_census()["typed_constants"] == 311  # +1: report 333 owner constant
+    assert shape_census()["typed_definitions"] == 328  # +1: report 333 owner constant
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34934,8 +34938,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 310
-    assert shape_census()["typed_definitions"] == 327
+    assert the_typed_constant_census()["typed_constants"] == 311  # +1: report 333 owner constant
+    assert shape_census()["typed_definitions"] == 328  # +1: report 333 owner constant
 
 
 # ---------------------------------------------------------------------------

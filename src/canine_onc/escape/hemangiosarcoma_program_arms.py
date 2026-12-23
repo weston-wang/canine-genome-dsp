@@ -33,14 +33,28 @@ the simulator and is recorded in LIMITATIONS.md rather than worked around here.
 
 Canine precedent, verified against PubMed:
   * metronomic cyclophosphamide/etoposide/piroxicam -- Lana 2007, J Vet Intern Med
-    (PMID 17552460): stage-II splenic HSA, median OS/DFI 178 d versus 133/126 d on doxorubicin.
+    (PMID 17708397): stage-II splenic HSA, median overall survival AND disease-free interval both
+    178 d on low-dose oral chemotherapy, versus 133 d and 126 d on doxorubicin. **NINE dogs on the
+    LDC arm against 24 retrospective doxorubicin controls** -- a very small prospective arm with a
+    non-concurrent comparator, which is why this arm carries ``rests_on_a_ceiling``.
+
+    Report 333 correction: this module first cited the identifier 17552460 for this trial. That
+    record is Dabak 2007, a bovine viral diarrhoea paper in calves -- the wrong paper entirely.
+    The citation-fidelity census caught it as ``pmids_without_a_record``, which is exactly what
+    that detector exists for. The numbers above were correct; the identifier was not. It is named
+    here WITHOUT the PMID prefix on purpose: the detector counts "PMID <digits>" as a citation
+    site and would then demand a fixture record for a bovine paper this package does not rely on.
 
 Kill rates are CLASS-PRICED MODELLED per-day requirements, not measured per-day rates.
 """
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_WELL_PERFUSED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "HEMANGIOSARCOMA_ARMS",
@@ -53,25 +67,24 @@ __all__ = [
 #: is a LOWER BOUND on that design rather than a refutation of it.
 THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS: bool = True
 
-#: HSA's distant burden is hepatic, pulmonary and omental -- all well perfused.
-_DISTANT_ACCESS_SYSTEMIC: float = 0.85
-
 HEMANGIOSARCOMA_ARMS: tuple[Arm, ...] = (
     Arm(
         "doxorubicin",
         0.150,
-        "anthracycline class pricing (modelled per-day, not measured); PMID:17552460 comparator",
+        "anthracycline class pricing (modelled per-day, not measured); PMID:17708397 comparator",
         defeated_by_chemo_resistance=True,
         # Topoisomerase-II poisoning and intercalation require replication.
         quiescent_retention=0.0,
         adherent_retention=0.50,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
     ),
     Arm(
         "metronomic cyclophosphamide/etoposide/piroxicam",
         0.090,
-        "PMID:17552460 Lana 2007, stage-II splenic HSA, median OS 178 d vs 133 d; MODELLED rate",
+        "PMID:17708397 Lana 2007, stage-II splenic HSA: median OS and DFI both 178 d on "
+        "low-dose oral chemo vs 133/126 d on doxorubicin, but only NINE dogs on the LDC arm "
+        "against 24 retrospective controls; per-day rate is MODELLED",
         # The alkylator and etoposide shares are cross-resistant; the regimen is priced as a
         # whole here because Lana 2007 tested it as a whole, and the piroxicam share is not
         # separable from a three-drug oral protocol the way report 314 separated a two-drug one.
@@ -81,7 +94,7 @@ HEMANGIOSARCOMA_ARMS: tuple[Arm, ...] = (
         # tumour cell itself to divide.
         quiescent_retention=0.55,
         adherent_retention=0.70,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         rests_on_a_ceiling=True,
     ),
@@ -98,7 +111,7 @@ HEMANGIOSARCOMA_ARMS: tuple[Arm, ...] = (
         # Adaptive effectors do not require the target to divide.
         quiescent_retention=1.00,
         adherent_retention=0.75,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         # Perforin/granzyme killing is substantially caspase-independent.
         momp_dependent=False,
         # Investigational: no canine HSA trial of this construct is cited, and none is asserted.

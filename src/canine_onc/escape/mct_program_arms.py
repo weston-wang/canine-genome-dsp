@@ -33,15 +33,16 @@ Kill rates are CLASS-PRICED MODELLED per-day requirements, not measured per-day 
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_WELL_PERFUSED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "MCT_ARMS",
     "mct_arm_set",
 ]
-
-#: Visceral/metastatic MCT burden is splenic, hepatic and nodal -- all well perfused.
-_DISTANT_ACCESS_SYSTEMIC: float = 0.85
 
 MCT_ARMS: tuple[Arm, ...] = (
     Arm(
@@ -56,7 +57,7 @@ MCT_ARMS: tuple[Arm, ...] = (
         # but the proliferative component does.
         quiescent_retention=0.30,
         adherent_retention=0.60,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         # KIT inhibition kills through BIM induction and BAX/BAK activation -- the same reasoning
         # report 086 applied to prednisolone -- so an anti-apoptotic buffer blocks it.
         momp_dependent=True,
@@ -72,7 +73,7 @@ MCT_ARMS: tuple[Arm, ...] = (
         # Microtubule poisons require mitosis absolutely; a non-dividing cell is spared outright.
         quiescent_retention=0.0,
         adherent_retention=0.50,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
     ),
     # The metronomic regimen is SPLIT into its two components rather than bundled. The first
@@ -95,7 +96,7 @@ MCT_ARMS: tuple[Arm, ...] = (
         defeated_by_chemo_resistance=True,
         quiescent_retention=0.40,
         adherent_retention=0.70,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         rests_on_a_ceiling=True,
     ),
@@ -111,7 +112,7 @@ MCT_ARMS: tuple[Arm, ...] = (
         # which is why the metronomic schedule and not the pulse schedule covers the persisters.
         quiescent_retention=0.60,
         adherent_retention=0.70,
-        cns_access=_DISTANT_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         # The COX-2 share of a combined oral regimen is not separately measured in dogs.
         rests_on_a_ceiling=True,

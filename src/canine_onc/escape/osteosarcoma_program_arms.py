@@ -39,7 +39,11 @@ as part of the combination Regan 2022 actually measured.
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_DISSEMINATED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "IL2_DURABLE_FRACTION_BRACKET",
@@ -61,8 +65,6 @@ __all__ = [
 #: the favourable corner of an unmeasured parameter is not a margin.
 IL2_DURABLE_FRACTION_BRACKET: tuple[float, ...] = (0.10, 0.35, 1.00)
 
-#: The sanctuary compartment is pulmonary; see the module docstring for why access is high.
-_PULMONARY_ACCESS_SYSTEMIC: float = 0.90
 _PULMONARY_ACCESS_INHALED: float = 1.00
 
 OSTEOSARCOMA_ARMS: tuple[Arm, ...] = (
@@ -76,7 +78,7 @@ OSTEOSARCOMA_ARMS: tuple[Arm, ...] = (
         # chemotherapy delays but does not prevent pulmonary metastasis.
         quiescent_retention=0.0,
         adherent_retention=0.50,
-        cns_access=_PULMONARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         momp_dependent=True,
     ),
     Arm(
@@ -90,7 +92,7 @@ OSTEOSARCOMA_ARMS: tuple[Arm, ...] = (
         # requires the tumour cell to divide -- hence non-zero, but the direct RTK component does.
         quiescent_retention=0.25,
         adherent_retention=0.60,
-        cns_access=_PULMONARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         # RTK withdrawal kills through BIM induction and BAX/BAK activation, so an
         # anti-apoptotic buffer blocks it -- the same reasoning report 086 applied to
         # prednisolone.
@@ -130,7 +132,7 @@ OSTEOSARCOMA_ARMS: tuple[Arm, ...] = (
         # Activated macrophages reach stroma-contacted cells; CAM-DR is a drug-penetration and
         # survival-signalling mechanism, not a shield against phagocyte contact.
         adherent_retention=0.90,
-        cns_access=_PULMONARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         momp_dependent=False,
         rests_on_a_ceiling=True,
     ),

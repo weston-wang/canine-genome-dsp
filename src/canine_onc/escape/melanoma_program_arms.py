@@ -41,7 +41,11 @@ historical-control design the paper states.
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_WELL_PERFUSED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "MELANOMA_ARMS",
@@ -54,9 +58,6 @@ __all__ = [
 #: end -- report 308's lesson, and report 311's repeat of it.
 VACCINE_EFFICACY_BRACKET: tuple[float, ...] = (0.25, 0.60, 1.00)
 
-#: Oral melanoma's sanctuary burden is regional-nodal and pulmonary, both well perfused.
-_SANCTUARY_ACCESS_SYSTEMIC: float = 0.85
-
 MELANOMA_ARMS: tuple[Arm, ...] = (
     Arm(
         "carboplatin",
@@ -66,7 +67,7 @@ MELANOMA_ARMS: tuple[Arm, ...] = (
         # Crosslink lethality requires replication; a non-dividing melanoma cell is spared.
         quiescent_retention=0.0,
         adherent_retention=0.50,
-        cns_access=_SANCTUARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
     ),
     Arm(
@@ -76,7 +77,7 @@ MELANOMA_ARMS: tuple[Arm, ...] = (
         defeated_by_chemo_resistance=True,
         quiescent_retention=0.20,
         adherent_retention=0.60,
-        cns_access=_SANCTUARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         momp_dependent=True,
         # The rate transfers an MCT result to melanoma, bounding the canine value from above.
         rests_on_a_ceiling=True,
@@ -94,7 +95,7 @@ MELANOMA_ARMS: tuple[Arm, ...] = (
         # the only cover for quiescent cells, and why the two escapes are coupled here.
         quiescent_retention=1.00,
         adherent_retention=0.75,
-        cns_access=_SANCTUARY_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_WELL_PERFUSED,
         # CTL killing is perforin/granzyme-dominant and substantially caspase-independent.
         momp_dependent=False,
         # Historical controls, not a randomized concurrent arm.

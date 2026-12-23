@@ -69,7 +69,7 @@ two-antigen arm requires two losses. That is a change to the simulator, recorded
 
 ## Grounding
 
-Lana 2007 ([PMID 17552460](https://doi.org/10.1111/j.1939-1676.2007.tb02983.x)): metronomic
+Lana 2007 ([PMID 17708397](https://doi.org/10.1892/0891-6640(2007)21[764:clocfa]2.0.co;2)): metronomic
 cyclophosphamide/etoposide/piroxicam in stage-II splenic HSA, median OS/DFI 178 d versus 133/126 d
 on doxorubicin. Kill rates remain **modelled per-day requirements**. No canine trial of the
 dual-antigen construct is cited and none is asserted.

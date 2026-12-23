@@ -33,7 +33,11 @@ Kill rates are MODELLED per-day requirements. No canine study reports a per-day 
 
 from __future__ import annotations
 
-from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+from canine_onc.escape.program_simulation import (
+    SANCTUARY_ACCESS_DISSEMINATED,
+    Arm,
+    ProgramArmSet,
+)
 
 __all__ = [
     "LEUKEMIA_ARMS",
@@ -44,9 +48,6 @@ __all__ = [
 #: Report 307's finding, carried forward: no irradiation schedule out-kills this disease, so the
 #: closure rests on substituting the marrow compartment rather than on added log-kill.
 LEUKEMIA_IS_CLOSED_BY_REPLACEMENT_NOT_BY_LOG_KILL: bool = True
-
-#: Leukemia is a disseminated disease: every compartment is seeded from the outset.
-_ACCESS_SYSTEMIC: float = 0.90
 
 LEUKEMIA_ARMS: tuple[Arm, ...] = (
     Arm(
@@ -59,7 +60,7 @@ LEUKEMIA_ARMS: tuple[Arm, ...] = (
         defeated_by_antigen_loss=False,
         quiescent_retention=0.50,
         adherent_retention=1.00,
-        cns_access=_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         momp_dependent=False,
         # Dose is capped by normal-tissue tolerance, which is exactly a ceiling.
         rests_on_a_ceiling=True,
@@ -77,7 +78,7 @@ LEUKEMIA_ARMS: tuple[Arm, ...] = (
         # Adaptive effectors do not require the target to divide.
         quiescent_retention=1.00,
         adherent_retention=0.85,
-        cns_access=_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         momp_dependent=False,
     ),
     Arm(
@@ -88,7 +89,7 @@ LEUKEMIA_ARMS: tuple[Arm, ...] = (
         # S-phase dependent: a non-dividing blast is spared.
         quiescent_retention=0.0,
         adherent_retention=0.60,
-        cns_access=_ACCESS_SYSTEMIC,
+        cns_access=SANCTUARY_ACCESS_DISSEMINATED,
         momp_dependent=True,
     ),
 )
