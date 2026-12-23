@@ -8312,3 +8312,13 @@ vulnerability on any axis and it closed all 119 routes alone — report 311's ar
 Documented resistance (GPX4/SLC7A11 upregulation, FSP1/AIFM2 compensation, SCD1-driven MUFA
 enrichment) includes a lipid-remodelling route that **is** metabolic plasticity, carried in-lattice
 as L10, so the arm is marked `defeated_by_plasticity`. The earlier apparatus did not represent this.
+
+## Report 334 — a citation I did not verify
+
+`hemangiosarcoma_program_arms.py` cited PMID 17552460 for Lana 2007's metronomic splenic-HSA
+trial. That identifier is Dabak 2007, a bovine viral diarrhoea study in calves -- the wrong paper.
+The citation-fidelity census caught it as `pmids_without_a_record`. The correct article is PMID
+17708397; the figures in the module (178 d OS and DFI versus 133/126 d on doxorubicin) were
+right, but the module had omitted that the LDC arm is **nine dogs** against **24 retrospective**
+doxorubicin controls. Fixing one misattribution is not evidence that no other exists; it
+establishes only that all 548 cited PMIDs now resolve to a committed, checked record.
