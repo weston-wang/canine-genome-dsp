@@ -8798,3 +8798,19 @@ rather than measuring any dog.
   CNS-penetrant price of 0.10/day. The forward price was never claimed to be measured, so no verdict
   moves, but the gap the forward layer asks to cross is about 2.5x in the one disease where the
   delivered rate is observable.
+
+
+## Report 356 — the window standard, honestly scored
+
+- **Seventeen of twenty-two carry a median progression-window anchor.** Five do not, and cannot:
+  fewer than half of each published cohort progressed (18%, 10%, 21%, 0%, 25%), so the Kaplan-Meier
+  median is undefined rather than unfound. Those five keep control-duration anchors, which are a
+  DIFFERENT instrument and are labelled as one.
+- **Report 355's claim that all twenty-two were anchored is withdrawn.** It treated three
+  instruments as one satisfied standard.
+- **Report 355's pheochromocytoma citation was wrong**: PMID 37662979 covers adrenal tumours
+  generally, with only eight pheochromocytomas of seventy. Corrected to PMID 35141905, which is
+  pheochromocytoma-specific. The defect class is the one report 350 was built to catch.
+- Progressed fractions are read from abstracts and are **not censoring-corrected**; each is recorded
+  with its denominator so the arithmetic can be checked. The CTVT 18% counts response failures
+  rather than progression after response.

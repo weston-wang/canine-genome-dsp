@@ -74,3 +74,11 @@ intraparenchymal one. Volumetric shrinkage measures the **measurable mass**, con
 with stromal and oedema change, and six-month imaging need not catch the nadir. The CTVT duration is
 the minimum of a 7-to-49-month range, not a median. Abstracts were read, not full texts. Nothing here
 changes a closure verdict or promotes an open route.
+
+> **Corrected at report 356.** Two defects. The pheochromocytoma anchor cited PMID 37662979, which
+> covers 70 ADRENAL tumours of which only EIGHT were pheochromocytomas — the defect class report 350
+> was built to catch, committed by the report that cited report 350; it is corrected in place to
+> PMID 35141905 (53 dogs, all pheochromocytoma). And the claim that all twenty-two were anchored
+> treated three instruments as one standard: seventeen carry a median progression window (cns_tumour
+> included, on PMID 30308086), and five cannot, because fewer than half of each cohort progressed.
+> The two instruments below stand; the framing of them as one satisfied standard is withdrawn.

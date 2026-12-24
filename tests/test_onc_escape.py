@@ -43204,3 +43204,92 @@ def test_355_the_one_measured_delivered_rate_undercuts_the_forward_cns_price():
 
     assert "2.5x" in THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE
     assert "never claimed to be measured" in THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE
+
+
+def test_356_the_brain_carries_a_true_window_and_the_pheo_citation_is_corrected():
+    """Report 356. Two defects in report 355, both real, both fixed, and the result improves.
+
+    The first is a citation that asserted what its paper does not support -- the defect class report
+    350 was built to catch, committed by the report that cited report 350. The second is a claim of
+    "all twenty-two anchored" that treated three instruments as one satisfied standard.
+    """
+    from canine_onc.escape.the_anchor_was_the_wrong_instrument import CONTROL_DURATION_ANCHORS
+    from canine_onc.escape.the_median_is_undefined_not_unfound import (
+        THE_BRAIN_HAD_A_WINDOW_ALL_ALONG,
+        THE_PHEOCHROMOCYTOMA_CITATION_WAS_NOT_SPECIFIC,
+        WHAT_REPORT_355_OVERREACHED_ON,
+        the_window_standard_ledger,
+    )
+
+    # The pheochromocytoma anchor must now cite the pheochromocytoma-specific cohort, and the
+    # superseded PMID must be gone from the anchor set entirely -- not merely annotated.
+    pheo = [a for a in CONTROL_DURATION_ANCHORS if a.disease == "pheochromocytoma"]
+    assert len(pheo) == 1
+    assert pheo[0].pmid == "35141905"  # Enright 2022, 53 dogs, all pheochromocytoma
+    assert pheo[0].n_dogs == 53
+    assert "PHEOCHROMOCYTOMA-SPECIFIC" in pheo[0].cohort
+    assert "37662979" not in {a.pmid for a in CONTROL_DURATION_ANCHORS}
+    assert "EIGHT were pheochromocytomas" in THE_PHEOCHROMOCYTOMA_CITATION_WAS_NOT_SPECIFIC
+
+    # cns_tumour has a genuine median progression-free interval; it joins the window-anchored set.
+    ledger = the_window_standard_ledger()
+    assert "cns_tumour" in ledger["anchored_by_median_window"]
+    assert ledger["n_window"] == 17
+    assert ledger["cns_window_days"] == 663.0
+    assert any("30308086" in line for line in THE_BRAIN_HAD_A_WINDOW_ALL_ALONG)
+    assert any("search was wrong, not the literature" in line
+               for line in THE_BRAIN_HAD_A_WINDOW_ALL_ALONG)
+
+    # Two instruments on one disease must agree in the direction report 353 proved: the measured
+    # delivered kill sits ABOVE the floor a window can establish, because the floor is below the bar.
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_anchor_was_the_wrong_instrument import VOLUMETRIC_ANCHORS
+
+    measured = next(a for a in VOLUMETRIC_ANCHORS if a.resolvable_at_two_decimals)
+    assert ledger["cns_delivered_floor"] < measured.delivered_kill
+    assert ledger["cns_delivered_floor"] < growth_bar_for("cns_tumour")
+
+    assert "is withdrawn" in WHAT_REPORT_355_OVERREACHED_ON
+
+
+def test_356_a_median_cannot_exist_where_fewer_than_half_progressed():
+    """Report 356. The five remaining diseases fail the window standard as ARITHMETIC, not search.
+
+    A Kaplan-Meier median exists only once the curve crosses one half. Asserting the progressed
+    fraction from the counts each paper reports makes the claim checkable, and keeps a later reader
+    from spending another six searches on a median that cannot be there.
+    """
+    from canine_onc.escape.the_median_is_undefined_not_unfound import (
+        FEWER_THAN_HALF_PROGRESSED,
+        the_window_standard_ledger,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    ledger = the_window_standard_ledger()
+    assert ledger["n_undefined"] == 5
+    assert ledger["total"] == 22
+    assert set(ledger["anchored_by_median_window"]) | set(ledger["median_cannot_exist"]) == set(
+        PROGRAM_ARM_SETS
+    )
+    assert not set(ledger["anchored_by_median_window"]) & set(ledger["median_cannot_exist"])
+
+    # Every one of the five is strictly under half, so no median can be reached.
+    for cohort in FEWER_THAN_HALF_PROGRESSED:
+        assert cohort.fraction < 0.5, (cohort.disease, cohort.fraction)
+        assert cohort.median_is_defined is False, cohort.disease
+        assert cohort.progressed < cohort.cohort_size / 2
+
+    # The denominators are recorded, because a fraction without one cannot be checked.
+    by_disease = {c.disease: c for c in FEWER_THAN_HALF_PROGRESSED}
+    assert (by_disease["soft_tissue_sarcoma"].progressed,
+            by_disease["soft_tissue_sarcoma"].cohort_size) == (73, 350)
+    assert (by_disease["thyroid_carcinoma"].progressed,
+            by_disease["thyroid_carcinoma"].cohort_size) == (0, 15)
+    assert (by_disease["pheochromocytoma"].progressed,
+            by_disease["pheochromocytoma"].cohort_size) == (11, 44)
+
+    # The boundary itself must behave: a cohort just past half DOES admit a median.
+    from canine_onc.escape.the_median_is_undefined_not_unfound import CohortProgressionFraction
+
+    assert CohortProgressionFraction("x", "1", 51, 100, "synthetic_boundary").median_is_defined
+    assert not CohortProgressionFraction("x", "1", 50, 100, "synthetic_boundary").median_is_defined

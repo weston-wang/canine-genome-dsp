@@ -26,10 +26,12 @@ progression window, and the thing report 353 showed windows cannot reach.
     years with the median not reached. D = 1826 days.
   - thyroid_carcinoma, PMID 22720993 (Tuohy 2012): 15 dogs after bilateral thyroid lobectomy, NO
     local recurrence and NO de novo distant metastasis, median survival 38.3 months. D = 1165 days.
-  - pheochromocytoma, PMID 37662979 (van Bokhorst 2023): 70 adrenalectomies, DISEASE-SPECIFIC
-    survival of 95%, 89% and 89% at one, two and three years laparoscopically and 92%, 88% and 81%
-    open. D = 1095 days. Report 354 called this disease's literature a dead end on the strength of a
-    perioperative-mortality paper; a sixth search found the outcome series.
+  - pheochromocytoma, PMID 35141905 (Enright 2022): 53 dogs ALL WITH PHEOCHROMOCYTOMA, 44 to
+    discharge, median survival 1169 days, follow-up 6 to 1653 days, recurrence suspected in 3 and
+    metastasis in 8. D = 1169 days. CORRECTED AT REPORT 356: this report first cited PMID 37662979,
+    which covers 70 ADRENAL tumours of which only EIGHT were pheochromocytomas, so its 95/89/89%
+    disease-specific survival describes the whole cohort and not this disease. That was the defect
+    class report 350 was built to catch, committed by the report that cited report 350.
 
 **Volumetric response.** A cohort whose tumour volume fell to a fraction f of baseline over D days
 has cleared -log10(f) logs, so the net rate is -(-log10(f)) * ln(10) / D and the delivered kill is
@@ -187,13 +189,14 @@ CONTROL_DURATION_ANCHORS: tuple[ControlDurationAnchor, ...] = (
     ),
     ControlDurationAnchor(
         "pheochromocytoma",
-        "37662979",
-        70,
-        1095.0,
+        "35141905",
+        53,
+        1169.0,
         (
-            "DISEASE-SPECIFIC survival of 95%, 89% and 89% at one, two and three years "
-            "laparoscopically and 92%, 88% and 81% open; found on a sixth search after report 354 "
-            "called this literature a dead end on a perioperative-mortality paper"
+            "PHEOCHROMOCYTOMA-SPECIFIC: 53 dogs all with pheochromocytoma, 44 to discharge, median "
+            "survival 1169 days, follow-up 6 to 1653 days, recurrence suspected in 3 and metastasis "
+            "in 8. CORRECTED AT REPORT 356 from PMID 37662979, which covers 70 ADRENAL tumours of "
+            "which only EIGHT were pheochromocytomas and whose 95/89/89% describes the whole cohort"
         ),
     ),
 )

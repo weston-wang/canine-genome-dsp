@@ -11063,3 +11063,37 @@ The first direct delivered-rate measurement in the program. The forward CNS-pene
 is priced at 0.10/day -- 2.5x the measured delivery to the same compartment.
 
 LEDGER: 16 window + 5 control duration + 1 volumetric = 22, partitioned with no overlap.
+
+
+## Report 356 — the median is undefined, not unfound
+
+Fixes two defects in report 355.
+
+**The pheochromocytoma citation was not pheochromocytoma-specific.** PMID 37662979 covers 70 ADRENAL
+tumours of which only EIGHT were pheochromocytomas; its 95/89/89% describes the whole cohort,
+dominated by 49 hypercortisolism cases. That is the defect class report 350 was built to catch,
+committed by the report that cited report 350. Replaced by PMID 35141905 (Enright 2022): 53 dogs ALL
+with pheochromocytoma, 44 to discharge, median survival 1169 days. The superseded PMID is removed
+from the anchor set, and its absence is asserted.
+
+**A seventeenth window anchor.** cns_tumour does carry a median PFI: PMID 30308086 (Schwarz 2018),
+56 dogs, OVERALL PROGRESSION-FREE INTERVAL 663 days (95% CI 497-828). Missed because earlier queries
+said "glioma" and "stereotactic" where this literature says "meningioma" and "intracranial
+neoplasia". One disease now has two instruments and they agree: the window gives a floor of
+K >= 0.02/day, report 355's volumetric measurement gives K = 0.04, above the floor exactly as report
+353 proved it must be.
+
+**Why five cannot follow, as arithmetic.** A Kaplan-Meier median exists only once the curve crosses
+one half:
+
+| disease | PMID | progressed | fraction |
+|---|---|---|---|
+| ctvt | 16109105 | 7/38 | 18% |
+| hepatocellular_carcinoma | 15521445 | 5/48 | 10% |
+| soft_tissue_sarcoma | 24724565 | 73/350 | 21% |
+| thyroid_carcinoma | 22720993 | 0/15 | 0% |
+| pheochromocytoma | 35141905 | 11/44 | 25% |
+
+LEDGER: 17 anchored by median progression window; 5 whose median cannot exist, keeping their
+control-duration anchors labelled as the different instrument they are. Report 355's framing of three
+instruments as one satisfied standard is WITHDRAWN.
