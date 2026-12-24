@@ -8814,3 +8814,21 @@ rather than measuring any dog.
 - Progressed fractions are read from abstracts and are **not censoring-corrected**; each is recorded
   with its denominator so the arithmetic can be checked. The CTVT 18% counts response failures
   rather than progression after response.
+
+
+## Report 357 — the impossibility claim was overconfident
+
+- **Report 356's claim that five diseases could not carry a median is withdrawn.** A published
+  Kaplan-Meier median can sit below a crude event fraction of one half, because censoring reweights
+  the risk set and composite endpoints count more events than local recurrence alone. PMID 10909459
+  reports about 17% events among 48 dogs and publishes a median disease-free interval of 1082 days.
+- **Three times in four reports the answer was a better search**, not a limit of the literature.
+  A disease without an anchor is treated as unfinished work from here on, never as impossibility.
+- **The cohort chosen determines the answer.** Every cohort report 356 relied on was a favourable
+  population; the aggressive subpopulation of the same disease carried a median immediately. Each
+  new anchor records the favourable cohort it replaces so the substitution is auditable.
+- **Both new windows are long** (1082 and 971 days), so the implied net rate rounds to 0.00 at two
+  decimals and the delivered floor equals the growth bar exactly -- the report 353 artefact, asserted
+  in the tests rather than glossed.
+- **A retracted paper reached the candidate set.** PMID 24557542 is retracted (notice PMID 27817085)
+  and is excluded from every anchor set; it is recorded by PMID so a later search does not reuse it.

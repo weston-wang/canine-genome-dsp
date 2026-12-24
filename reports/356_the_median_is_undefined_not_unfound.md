@@ -68,3 +68,11 @@ a Kaplan–Meier estimate with censoring handled properly; dogs lost to follow-u
 push a cohort past half, which is why each count is recorded with its denominator. The CTVT 18%
 counts response failures rather than progression after response. Control duration certifies `K ≥ g`
 and no more. Nothing here changes a closure verdict or promotes an open route.
+
+> **Withdrawn in part at report 357.** The argument below — that five diseases cannot carry a median
+> because fewer than half of each cohort progressed — rests on CRUDE event counts, which this report
+> recorded as a limitation. That limitation is the operative fact: PMID 10909459 reports about 17%
+> events among 48 dogs and publishes a median disease-free interval of 1082 days, because censoring
+> reweights the risk set and composite endpoints count more events. Searching the AGGRESSIVE
+> subpopulation anchored soft_tissue_sarcoma (1082 d) and hepatocellular_carcinoma (971 d). The
+> impossibility claim is withdrawn; the pheochromocytoma correction and the cns_tumour window stand.

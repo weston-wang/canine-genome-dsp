@@ -43293,3 +43293,92 @@ def test_356_a_median_cannot_exist_where_fewer_than_half_progressed():
 
     assert CohortProgressionFraction("x", "1", 51, 100, "synthetic_boundary").median_is_defined
     assert not CohortProgressionFraction("x", "1", 50, 100, "synthetic_boundary").median_is_defined
+
+
+def test_357_the_aggressive_subpopulation_carries_a_median_where_the_favourable_one_cannot():
+    """Report 357. Two more anchored, and report 356's impossibility claim withdrawn.
+
+    Report 356 argued five diseases could not carry a median because fewer than half of each cohort
+    progressed, and recorded as a limitation that the fractions were crude counts. That limitation
+    is the operative fact: a published Kaplan-Meier median can sit below a crude fraction of one
+    half, because censoring reweights the risk set and composite endpoints count more events.
+    """
+    from canine_onc.escape.the_aggressive_subpopulation_has_a_median import (
+        STILL_WITHOUT_A_MEDIAN,
+        THE_IMPOSSIBILITY_CLAIM_IS_WITHDRAWN,
+        TWO_MORE_MEDIAN_WINDOWS,
+        the_nineteen_and_the_three,
+    )
+    from canine_onc.escape.the_median_is_undefined_not_unfound import FEWER_THAN_HALF_PROGRESSED
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    ledger = the_nineteen_and_the_three()
+    assert ledger["n_window"] == 19
+    assert ledger["n_unfinished"] == 3
+    assert ledger["total"] == 22
+    assert set(ledger["anchored_by_median_window"]) | set(ledger["unfinished"]) == set(
+        PROGRAM_ARM_SETS
+    )
+    assert not set(ledger["anchored_by_median_window"]) & set(ledger["unfinished"])
+
+    by_disease = {a.disease: a for a in TWO_MORE_MEDIAN_WINDOWS}
+    assert set(by_disease) == {"soft_tissue_sarcoma", "hepatocellular_carcinoma"}
+    assert by_disease["soft_tissue_sarcoma"].window_days == 1082.0  # McKnight 2000, 48 dogs
+    assert by_disease["hepatocellular_carcinoma"].window_days == 971.0  # Elpiner 2011, 18 dogs
+
+    # The counterexample must be explicit: both newly anchored diseases were in report 356's
+    # "median cannot exist" set, and both were there on a crude fraction well under one half.
+    refuted = {c.disease: c for c in FEWER_THAN_HALF_PROGRESSED}
+    for disease in by_disease:
+        assert disease in refuted, disease
+        assert refuted[disease].fraction < 0.5
+        assert refuted[disease].median_is_defined is False  # report 356's verdict, now falsified
+
+    # Each new anchor must name the favourable cohort it replaces, so the substitution is auditable.
+    assert "selection bias" in by_disease["soft_tissue_sarcoma"].favourable_cohort_it_replaces
+    assert "MASSIVE" in by_disease["hepatocellular_carcinoma"].favourable_cohort_it_replaces
+
+    assert "is withdrawn" in THE_IMPOSSIBILITY_CLAIM_IS_WITHDRAWN
+    assert "unfinished work, not a demonstrated" in THE_IMPOSSIBILITY_CLAIM_IS_WITHDRAWN
+
+    # The three that remain are recorded as unfinished, each with what is known about why.
+    assert {d for d, _ in STILL_WITHOUT_A_MEDIAN} == {
+        "ctvt",
+        "thyroid_carcinoma",
+        "pheochromocytoma",
+    }
+    assert all(len(why) > 60 for _, why in STILL_WITHOUT_A_MEDIAN)
+
+
+def test_357_the_retracted_candidate_is_named_and_excluded_everywhere():
+    """Report 357. A retracted paper reached the candidate set; it must not reach an anchor set.
+
+    Recording the retraction by PMID is the point: a later search will surface it again, and the
+    module has to say why it was rejected rather than leave the next reader to rediscover it.
+    """
+    from canine_onc.escape.the_aggressive_subpopulation_has_a_median import (
+        THE_RETRACTED_CANDIDATE,
+        TWO_MORE_MEDIAN_WINDOWS,
+    )
+    from canine_onc.escape.the_anchor_was_the_wrong_instrument import CONTROL_DURATION_ANCHORS
+    from canine_onc.escape.the_median_is_undefined_not_unfound import FEWER_THAN_HALF_PROGRESSED
+
+    assert "RETRACTED" in THE_RETRACTED_CANDIDATE
+    assert "24557542" in THE_RETRACTED_CANDIDATE
+    assert "27817085" in THE_RETRACTED_CANDIDATE  # the retraction notice itself
+
+    # It must appear in NO anchor set anywhere in the package.
+    cited = (
+        {a.pmid for a in TWO_MORE_MEDIAN_WINDOWS}
+        | {a.pmid for a in CONTROL_DURATION_ANCHORS}
+        | {c.pmid for c in FEWER_THAN_HALF_PROGRESSED}
+    )
+    assert "24557542" not in cited
+
+    # And the two new anchors must not be long-window artefacts passed off as measurements: at these
+    # window lengths the net rate rounds to zero, so the floor equals the bar exactly.
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+
+    for anchor in TWO_MORE_MEDIAN_WINDOWS:
+        assert anchor.net_rate_upper_bound == 0.0, anchor.disease
+        assert anchor.delivered_floor == growth_bar_for(anchor.disease), anchor.disease

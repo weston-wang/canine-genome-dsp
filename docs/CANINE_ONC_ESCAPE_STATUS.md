@@ -11097,3 +11097,27 @@ one half:
 LEDGER: 17 anchored by median progression window; 5 whose median cannot exist, keeping their
 control-duration anchors labelled as the different instrument they are. Report 355's framing of three
 instruments as one satisfied standard is WITHDRAWN.
+
+
+## Report 357 — the aggressive subpopulation has a median
+
+Report 356's impossibility claim is WITHDRAWN. It argued five diseases could not carry a median
+because fewer than half of each cohort progressed, recording as a limitation that the fractions were
+crude counts rather than censoring-corrected estimates. That limitation is the operative fact: PMID
+10909459 reports about 17% events among 48 dogs and PUBLISHES a median disease-free interval of 1082
+days, because censoring reweights the risk set and composite endpoints count more events.
+
+Every cohort report 356 relied on was a FAVOURABLE population. Searching the AGGRESSIVE
+subpopulation found medians at once:
+
+| disease | PMID | n | window | cohort |
+|---|---|---|---|---|
+| soft_tissue_sarcoma | 10909459 | 48 | 1082 d | INCOMPLETELY RESECTED + 21 fractions cobalt-60 |
+| hepatocellular_carcinoma | 22077406 | 18 | 971 d | 10 NODULAR + 4 DIFFUSE + 4 massive, gemcitabine |
+
+A RETRACTED CANDIDATE is named and excluded: PMID 24557542 (notice PMID 27817085), recorded so a
+later search does not use it, asserted absent from every anchor set.
+
+Three remain UNFINISHED, not impossible: ctvt, thyroid_carcinoma, pheochromocytoma.
+
+19 of 22 anchored by median progression window.
