@@ -10909,3 +10909,26 @@ does not move when a rate does.
 
 Still open, from report 347: the 17 diseases outside lymphoma whose rates are undiscounted and have
 no anchor with a progression window to test them against.
+
+
+## Report 350 — every cited anchor was read, not counted
+
+All 34 distinct PMIDs cited by the 80 program arms were read. Three more progression windows were
+found (insulinoma 424 d, PMID 32558184; hemangiosarcoma 172 d, PMID 29210452; lymphoma 63 d, PMID
+32064697), taking the testable set from 4 arms to 7 of 80; what the other 11 report instead is
+recorded, so the absence of a window is measured rather than assumed.
+
+Three arms described a paper that is not the one they cite -- a defect class report 345's
+PMID-presence audit could not reach, since it asked only whether a PMID was present:
+
+| arm | the source said | the paper is |
+|---|---|---|
+| oral_scc / definitive radiation | "canine oral SCC RADIATION" | surgery-alone series in JUVENILE dogs, median not reached |
+| osteosarcoma / L-MTP-PE | "improved metastasis-free interval" | monocyte activity in NORMAL DOGS, no tumour outcome |
+| mammary / mastectomy | "canine mammary SURGICAL SERIES" | ESR1 DNA-METHYLATION study, 21 samples, no survival data |
+
+All three sources and the module docstrings that repeated them are corrected in place. Separately,
+the `Arm` dataclass has NO locoregional reach field, so "reaches only resected tissue" is prose
+with no effect on the simulation. None of it is load-bearing -- repricing, ceiling-flagging or
+cutting retention to 0.2 moves nothing, because those diseases open the same seven routes on their
+own program and close with the forward layer either way.

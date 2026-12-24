@@ -26,8 +26,10 @@ Canine precedents, verified against PubMed:
     metastatic OSA, 50% clinical benefit rate; losartan blocks CCL2-CCR2 monocyte recruitment.
   * inhaled liposomal IL-2 -- Khanna 1997, Cancer (PMID 9083164): 2/4 dogs with metastatic
     pulmonary OSA had COMPLETE regression, stable beyond 12 and 20 months.
-  * L-MTP-PE -- Kurzman 1994, Cancer Biother (PMID 7529085): improved metastasis-free interval
-    in canine OSA.
+  * L-MTP-PE -- Kurzman 1994, Cancer Biother (PMID 7529085): MONOCYTE ACTIVATION IN NORMAL DOGS
+    (3.5-fold monocyte rise with recombinant canine G-CSF, increased cytostatic activity after
+    L-MTP-PE), with NO tumour outcome reported. Report 350 corrected this line, which claimed
+    the paper showed an improved metastasis-free interval in canine OSA.
   * toceranib monotherapy activity -- London 2009, Clin Cancer Res (PMID 19470739): the pivotal
     randomized placebo-controlled canine trial (in MCT; transferred here as class activity, and
     flagged as a ceiling because of it).
@@ -124,7 +126,13 @@ OSTEOSARCOMA_ARMS: tuple[Arm, ...] = (
     Arm(
         "L-MTP-PE",
         0.080,
-        "PMID:7529085 Kurzman 1994, improved metastasis-free interval; rate is MODELLED",
+        # REPORT 350 CORRECTED THIS SOURCE. It claimed "improved metastasis-free interval",
+        # which PMID 7529085 does not report. Kurzman 1994 measured MONOCYTE ACTIVITY IN NORMAL
+        # DOGS given recombinant canine G-CSF with L-MTP-PE. It carries NO tumour outcome.
+        "PMID:7529085 Kurzman 1994 Cancer Biother: MONOCYTE ACTIVATION IN NORMAL DOGS -- a "
+        "3.5-fold rise in monocyte counts with recombinant canine G-CSF and increased monocyte "
+        "cytostatic activity after L-MTP-PE. A MECHANISM anchor with NO tumour outcome of any "
+        "kind reported, so it cannot support a metastasis-free interval; rate is MODELLED",
         # Macrophage activation is antigen-non-specific and not chemo-cross-resistant.
         defeated_by_chemo_resistance=False,
         defeated_by_antigen_loss=False,

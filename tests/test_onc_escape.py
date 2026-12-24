@@ -42580,3 +42580,117 @@ def test_349_the_anchor_repricing_changes_no_verdict_and_the_census_survives():
     assert structural["open_at_the_inherited_bar"] == 7
     assert structural["open_at_the_bounded_bar"] == 7
     assert structural["the_gap_is_structural"] is True
+
+
+def test_350_every_cited_anchor_was_read_not_counted():
+    """Report 350. Reading all 34 cited anchors, instead of assuming report 347's four.
+
+    Report 347 FOUND four arms with a progression window; nothing had checked the rest. Reading
+    every cited PMID added three windows and, more importantly, found three sources describing a
+    paper that is not the one they cite -- a defect class a PMID-presence check cannot reach.
+    """
+    from canine_onc.escape.every_cited_anchor_was_checked import (
+        ANCHORS_WITHOUT_A_WINDOW,
+        NEWLY_READ_WINDOWS,
+        THE_SOURCES_THAT_DESCRIBED_ANOTHER_PAPER,
+        anchor_implied_bound,
+        the_reading_found_three_more_windows,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    census = the_reading_found_three_more_windows()
+    assert census["windows_report_347_found"] == 4
+    assert census["windows_this_reading_added"] == 3
+    assert census["testable_arms_now"] == 7
+
+    # The three new windows, and the bounds they imply.
+    assert anchor_implied_bound("32558184") == 0.01  # insulinoma, 424 d euglycaemic
+    assert anchor_implied_bound("29210452") == 0.03  # hemangiosarcoma, 172 d on thalidomide
+    assert anchor_implied_bound("32064697") == 0.07  # lymphoma, 63 d median PFS
+    for anchor in NEWLY_READ_WINDOWS:
+        arms = {a.name for a in PROGRAM_ARM_SETS[anchor.disease]().arms}
+        assert anchor.arm in arms, f"{anchor.disease} has no arm {anchor.arm!r}"
+
+    # The papers that carry no window are recorded by WHAT THEY REPORT INSTEAD, so the absence is
+    # a measured statement rather than an assumption.
+    assert sum(len(p) for _, p in ANCHORS_WITHOUT_A_WINDOW) == 11
+    kinds = {kind for kind, _ in ANCHORS_WITHOUT_A_WINDOW}
+    assert "median not reached" in kinds
+    assert "cell-line or xenograft activity only" in kinds
+
+    # THE DEFECT CLASS: three sources described another paper. All three are corrected in place,
+    # so the live sources must now carry the correction rather than the original claim.
+    assert len(THE_SOURCES_THAT_DESCRIBED_ANOTHER_PAPER) == 3
+    oral = next(
+        a for a in PROGRAM_ARM_SETS["oral_scc"]().arms if a.name == "definitive radiation"
+    )
+    assert "SURGERY-ALONE" in oral.source and "JUVENILE" in oral.source
+    assert "canine oral SCC radiation;" not in oral.source
+    osa = next(a for a in PROGRAM_ARM_SETS["osteosarcoma"]().arms if a.name == "L-MTP-PE")
+    assert "NORMAL DOGS" in osa.source and "NO tumour outcome" in osa.source
+    assert "improved metastasis-free interval;" not in osa.source
+    mam = next(
+        a
+        for a in PROGRAM_ARM_SETS["mammary"]().arms
+        if a.name == "mastectomy / regional excision"
+    )
+    assert "DNA-METHYLATION" in mam.source and "NO outcome data" in mam.source
+    assert "canine mammary surgical series" not in mam.source
+
+
+def test_350_the_reach_limit_is_prose_and_the_arms_decide_nothing():
+    """Report 350. The locoregional reach limit has no field, and no consequence here.
+
+    Surgical and radiation arms say "reaches only resected tissue" while every trait field sits at
+    its most effective value. Both halves are asserted: that the object cannot express the limit,
+    and that forcing the limit by every available proxy changes nothing -- because those arms were
+    not deciding anything, which is reports 344 and 349's structure again.
+    """
+    import dataclasses
+
+    from canine_onc.escape.every_cited_anchor_was_checked import THE_REACH_LIMIT_HAS_NO_FIELD
+    from canine_onc.escape.forward_candidate_arms import extend_with_forward_candidates
+    from canine_onc.escape.program_simulation import Arm, ProgramArmSet
+    from canine_onc.escape.simulation_derived_closure import derived_route_status
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    # There is no locoregional reach field. cns_access is a sanctuary exception, not a general one.
+    fields = {f.name for f in dataclasses.fields(Arm)}
+    assert "cns_access" in fields
+    assert not {"reach", "locoregional_reach", "reaches_only_resected"} & fields
+    assert "no locoregional reach field" in THE_REACH_LIMIT_HAS_NO_FIELD
+
+    # The arms whose prose claims a reach limit carry none of it in their fields.
+    local = {
+        "insulinoma": "surgical partial pancreatectomy",
+        "mammary": "mastectomy / regional excision",
+        "hepatocellular_carcinoma": "liver lobectomy",
+    }
+    for disease, name in local.items():
+        arm = next(a for a in PROGRAM_ARM_SETS[disease]().arms if a.name == name)
+        assert arm.quiescent_retention == 1.0, disease
+        assert arm.adherent_retention == 1.0, disease
+        assert arm.rests_on_a_ceiling is False, disease
+        assert arm.defeated_by_chemo_resistance is False, disease
+
+    # ...and forcing the limit by the closest available proxy changes nothing, with or without the
+    # forward layer, because the seven open routes are structural.
+    def opens(disease: str, *, forward: bool, retention: float | None) -> int:
+        base = PROGRAM_ARM_SETS[disease]()
+        full = extend_with_forward_candidates(base) if forward else base
+        arms = tuple(
+            dataclasses.replace(a, quiescent_retention=retention, adherent_retention=retention)
+            if (retention is not None and a.name == local[disease])
+            else a
+            for a in full.arms
+        )
+        status = derived_route_status(
+            ProgramArmSet(disease, arms), disease=disease, draws=48, seed=7
+        )
+        return sum(1 for s in status.values() if s.traversed_in_simulation)
+
+    for disease in local:
+        assert opens(disease, forward=False, retention=None) == 7, disease
+        assert opens(disease, forward=False, retention=0.2) == 7, disease
+        assert opens(disease, forward=True, retention=None) == 0, disease
+        assert opens(disease, forward=True, retention=0.2) == 0, disease

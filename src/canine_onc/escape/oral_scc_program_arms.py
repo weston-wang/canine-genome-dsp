@@ -9,7 +9,11 @@ The table here prices the NON-tonsillar presentation, where excision and irradia
 trait-indifferent arms reaching the site, and says so explicitly: the tonsillar variant has a
 different compartment distribution and its verdict should not be read off this one.
 
-Canine precedent: PMID 33772819 (Sharma 2021) for canine oral SCC radiation outcomes.
+Canine precedent: PMID 33772819 (Sharma 2021) is a SURGERY-ALONE series in JUVENILE dogs (25
+dogs under two years, no recurrences, median disease-specific survival NOT REACHED). Report 350
+corrected this line, which claimed it reported canine oral SCC RADIATION outcomes; it reports
+neither radiation nor an adult population, and the radiation rate here is class pricing with no
+canine outcome anchor in this disease.
 
 Kill rates are MODELLED per-day requirements. No canine study reports a per-day log-kill.
 """
@@ -40,8 +44,16 @@ ORAL_SCC_ARMS: tuple[Arm, ...] = (
     Arm(
         "definitive radiation",
         0.200,
-        "PMID:33772819 Sharma 2021 canine oral SCC radiation; linear-quadratic class pricing; "
-        "MODELLED rate",
+        # REPORT 350 CORRECTED THIS SOURCE. It read "canine oral SCC radiation", which the paper
+        # is not: PMID 33772819 is a SURGERY-ALONE series in JUVENILE dogs (25 dogs under two
+        # years, maxillectomy or mandibulectomy, NO radiation), in which no dog recurred and
+        # median disease-specific survival was NOT REACHED. It supports neither a radiation rate
+        # nor an adult population.
+        "linear-quadratic CLASS pricing, MODELLED rate; there is NO canine radiation outcome "
+        "anchor for this disease in the package. PMID:33772819 Sharma 2021 Vet Surg is cited "
+        "for context only and is a SURGERY-ALONE series in JUVENILE dogs (25 dogs under two "
+        "years, no recurrences, median disease-specific survival NOT REACHED) -- an unusually "
+        "favourable population that must not be read across to adult oral SCC",
         defeated_by_chemo_resistance=False,
         defeated_by_antigen_loss=False,
         quiescent_retention=0.5,

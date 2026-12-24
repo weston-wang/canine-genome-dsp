@@ -11,7 +11,10 @@ What is left for established disease is surgical excision, which is the mainstay
 trait-indifferent, plus cytotoxics of modest and inconsistently demonstrated adjuvant benefit in
 dogs -- priced accordingly rather than at full class rate.
 
-Canine precedent: PMID 29566609 for canine mammary carcinoma outcomes.
+Canine precedent: PMID 29566609 (Brandao 2018) is an ESR1 DNA-METHYLATION study of 21 mammary
+samples with NO outcome data. Report 350 corrected this line, which claimed it reported canine
+mammary carcinoma OUTCOMES; the per-day rates here are class pricing with no canine survival
+anchor in this disease.
 
 Kill rates are MODELLED per-day requirements. No canine study reports a per-day log-kill.
 """
@@ -29,9 +32,15 @@ MAMMARY_ARMS: tuple[Arm, ...] = (
     Arm(
         "mastectomy / regional excision",
         0.210,
-        "PMID:29566609 canine mammary surgical series; MODELLED per-day rate. Trait- "
-        "indifferent, reaches only resected tissue. Ovariohysterectomy is PREVENTION and is "
-        "deliberately excluded from this table",
+        # REPORT 350 CORRECTED THIS SOURCE. It read "canine mammary surgical series", which the
+        # paper is not: PMID 29566609 is an ESR1 DNA-METHYLATION study of 21 mammary samples
+        # with NO survival or outcome data at all.
+        "PMID:29566609 Brandao 2018 Vet Pathol is an ESR1 DNA-METHYLATION study of 21 canine "
+        "mammary samples (9 malignant, 8 benign, 4 normal) with NO outcome data -- cited for "
+        "tumour biology only and NOT as a survival anchor; the per-day rate is MODELLED class "
+        "pricing. Trait-indifferent, reaches only resected tissue -- a reach limit the Arm "
+        "dataclass has no field for, as report 350 records. Ovariohysterectomy is PREVENTION "
+        "and is deliberately excluded from this table",
         defeated_by_chemo_resistance=False,
         defeated_by_antigen_loss=False,
         quiescent_retention=1.0,

@@ -8709,3 +8709,16 @@ rather than measuring any dog.
 - With histiocytic sarcoma at its bounded bar, the all-22 conjunction holds at the modelled rates
   but tolerates **no collective rate degradation at all** (7 routes open at a 0.95x multiplier).
   Report 347's four anchor-implied arm prices, overstated 1.67-5.00x, sit directly against that.
+
+
+## Report 350 — what the anchor census does not cover
+
+- **73 of 80 arms still carry no testable progression window.** Reading every cited anchor raised
+  the testable set from four to seven. The rest are priced against class or mechanism evidence with
+  no progression endpoint to check them against. That is report 347's gap, narrowed and not closed.
+- **Abstracts were read, not full texts.** A window reported only in a results table would have been
+  missed. Where an abstract states a median was not reached, no full text can supply one.
+- **The `Arm` dataclass cannot express locoregional reach.** Surgical and radiation arms state
+  "reaches only resected tissue" in prose while every trait field sits at its most effective value.
+  The limit has no field and therefore no effect. It is not load-bearing today, but an arm priced
+  on that prose in future would inherit the gap.
