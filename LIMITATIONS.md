@@ -8586,3 +8586,67 @@ protocol. The count went 3 to 4 and the new entry was the arm whose traceability
 The detector now requires a therapeutic-setting phrase; the false positive is recorded rather than
 tuned away. The two leukemia arms are left in place and flagged, not deleted, which is the same
 remedy report 342 applied to its own transfer.
+
+## Report 346 -- correcting report 345's provenance audit
+
+Report 345 reported three findings about the 80 arms in PROGRAM_ARM_SETS. Checking them against what
+the arms and the package actually hold retracts one and reverses the implication of another.
+
+RETRACTED. Report 345 called leukemia's TBI arm "the clearest single instance" of a source
+contradicting its own pricing: it says maximum tolerated TBI "CANNOT close the disease alone" while
+carrying the highest per-day rate in its disease. That is not a contradiction. The arm sets
+rests_on_a_ceiling=True and is listed in ProgramArmSet.ceiling_arms. A per-day kill and a cumulative
+dose ceiling are different quantities and the lattice holds both deliberately, so the prose explains
+the flag rather than contradicting the rate. Count 1 -> 0. The detector matched a phrase without
+asking whether the object already resolved it -- the second time in two reports that a
+string-matching detector of mine produced a finding that reading the object refutes.
+
+REVERSED. Report 345's headline was that 42 of 80 arms carry no PMID in their own source, with the
+gloss that a reader cannot get from the rate to a paper. The count is right; the implication is
+wrong. FORTY of those 42 name their provenance in the source anyway, as a tier statement ("BUILDABLE,
+not deployable today; per-day rate is MODELLED"; "NO canine clinical trial ... the anchor is cell
+lines plus an orthotopic xenograft") or a numbered derivation ("CHOP arm allocation (report 037)").
+Report 345 reached its framing by classifying arms on the presence of a PMID and then, for the eight
+it went on to question, by their NAMES rather than their sources; reading the sources dissolves six of
+those eight. After report 346 cited the last two arms (verdinexor, prednisolone), the count of arms
+naming NO provenance at all is ZERO of 80.
+
+VERDINEXOR WAS ALREADY RESOLVED, BETTER. The arm is priced at 0.270/day, the highest of all 80,
+against a 0.090/day bar, and its source said the phase-II ORR contradicts it. Re-deriving from canine
+trials gives two routes: PMID 30143046 (phase II, 58 dogs, single-agent ORR 37%, so 63% did not reach
+a 30% diameter reduction) puts the kill at 0.128/day for a PR just reached by day 28, and PMID
+39074816 (8 dogs, Laverdia-CA1 called PALLIATIVE, mean time to progression 56 +/- 41 d) puts it at or
+below the bar, 0.090/day. The bracket is 0.090-0.128, so a DELIVERED 0.270 would be overstated
+2.1-3.0x. It is not a defect: delivery_calibration already derives the delivered fraction from CHOP's
+measured PFS and the suite already asserts verdinexor's delivered rate falls below 0.090/day as an
+"artefact of pricing an in-vitro rate", and regimen_margin carries the derivation with both
+citations. 0.270 is an intrinsic input to that layer. The rate is LEFT UNCHANGED because discounting
+it in the arm would double-count the delivery penalty; report 346 contributes independent
+corroboration from two canine trials rather than from CHOP's PFS. Lymphoma opens 8 routes at every
+price in the bracket, so the inflated intrinsic rate was never load-bearing.
+
+STILL STANDING FROM 345: 3 arms rest on a canine transplant model, and leukemia moves from the
+self-sufficient group to the dependent one (9 routes open with the transplant-model arms excluded, 0
+with the forward layer restored). That was measured, not inferred from a string. The self-sufficient
+count stays five.
+
+PROGRAM_ARM_SETS IS NOT A LICENSED TIER. Reports 344 and 345 both called it "licensed arms alone". It
+contains an arm literally named "FORWARD alpha-emitter radioimmunotherapy", several declared BUILDABLE
+and not licensed, and human drugs used extra-label, which is ordinary veterinary practice. It is each
+disease's own PROGRAM; the licensed/forward split lives in extend_with_forward_candidates. The tier
+language in both reports is retired. One genuine inconsistency survives and is reported OPEN: report
+343 refused to add an engager arm to any disease because the canine evidence is in-vitro and murine
+(PMID 34497115), while lymphoma's program already carries "tandem CD19/CD20 effector" at 0.141/day as
+a "report 041 transfer, bracket FLOOR (pessimistic)". That can be justified on the pessimistic floor
+but not on the evidence, and the floor is a different argument from the one report 343 made.
+
+"Silently unprovenanced = 0" says every arm NAMES its basis. It does not verify that each named basis
+supports its number. Three reports have now shown that the difference between those two claims is
+where the errors live.
+
+A GUARD CAUGHT REPORT 346 ITSELF. Wiring verdinexor's citations into the arm included its cell-line
+IC50 range, and report 230's guard rejected it: no arm source may contain IC50 or EC50, because
+quoting a potency figure in an arm's provenance implies the exposure-response conversion the package
+refuses to perform. The citation was changed to comply -- PMID 40872651 is named as the cell-line
+anchor with its potency figure deliberately omitted and the omission explained in the source. Three
+times in this arc the package's existing machinery proved more careful than the audit inspecting it.

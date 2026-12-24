@@ -9,7 +9,13 @@ WHAT THE AUDIT FOUND
 
 Of the 80 arms across the 22 diseases' own arm sets:
 
-* 42 carry NO PMID in their own ``source`` field (43 before this report cited CTVT's). The pricing is by therapeutic class. For most of
+* 42 carry NO PMID in their own ``source`` field (43 before this report cited CTVT's).
+  **SHARPENED BY REPORT 346:** the count is right and the implication drawn from it is not. 40 of
+  those 42 name their provenance in the source anyway -- as a tier statement ("BUILDABLE, not
+  licensed", "NO canine clinical trial ... the per-day rate is MODELLED") or a numbered derivation
+  ("CHOP arm allocation (report 037)"). After report 346 cited the last two arms, the count of
+  arms naming NO provenance at all is ZERO. What this census actually measures is how often the
+  discipline is expressed as a PMID, not whether it is present. The pricing is by therapeutic class. For most of
   these the package DOES hold citations for the class elsewhere -- carboplatin and lobectomy PMIDs
   sit in the same ``*_program_arms`` modules and in several audit modules -- so this is a
   TRACEABILITY defect and not a fabrication: a reader auditing the arm object cannot get from the
@@ -18,7 +24,12 @@ Of the 80 arms across the 22 diseases' own arm sets:
 * 3 carry provenance that is a CANINE TRANSPLANT MODEL rather than treatment of dogs with the
   disease. One of those is report 342's alpha-RIT arm, which says so in its own name and source.
   The other two are leukemia's, and they do not.
-* 1 contains a source string that CONTRADICTS its own pricing.
+* 1 contains a source string that CONTRADICTS its own pricing. **RETRACTED BY REPORT 346:**
+  that arm sets ``rests_on_a_ceiling=True`` and is listed in ``ceiling_arms``. A per-day kill
+  and a cumulative dose ceiling are different quantities and the lattice holds both on
+  purpose, so the source prose explains the flag rather than contradicting the rate. The
+  corrected count is 0 and ``the_arm_that_contradicts_its_own_pricing`` is kept only so the
+  retraction has something to point at.
 
 THE CORRECTION TO REPORT 344
 
@@ -39,10 +50,12 @@ So the self-sufficient count is FIVE of 22 under a provenance filter, and six on
 arms are counted as licensed therapy. Report 344 published the six without the filter. Both numbers
 are reported here with the distinction attached, which is the correction.
 
-Worse, leukemia's TBI arm states in its own source that "maximum tolerated TBI reaches 7.54 logs
+RETRACTED BY REPORT 346. Leukemia's TBI arm states in its own source that "maximum tolerated TBI reaches 7.54 logs
 against an 11.80-12.95 log burden, so this arm CANNOT close the disease alone" -- and it is priced
 at 0.20/day, the highest in that disease's set. An arm that documents its own insufficiency while
-carrying the largest rate is the clearest single instance of the defect this report is about.
+carrying the largest rate LOOKED like the clearest single instance of the defect this report is
+about. It is not an instance: the arm carries ``rests_on_a_ceiling=True``, so the rate and the
+ceiling are both held deliberately and the prose is the explanation of the flag.
 
 THE CTVT ARM, WHICH WAS RIGHT AND UNCITED
 

@@ -10835,3 +10835,20 @@ arms opens 9 routes, and it closes again with the forward layer) and
 `THE_COUNTER_EVIDENCE_ON_THE_CTVT_GRADING` record PMID 3282476 and the part of the arm's stated
 reasoning it does not support. `THE_DETECTOR_HAD_A_FALSE_POSITIVE_AND_IT_WAS_MINE` records the
 detector bug this report caused and fixed.
+
+## Report 346 -- what the provenance audit got wrong
+
+`what_the_provenance_audit_got_wrong` corrects report 345.
+`the_ceiling_flag_already_carried_the_contradiction()` retracts its self-contradiction finding (the
+accused arm sets `rests_on_a_ceiling=True`, so a rate and a cumulative ceiling are both held on
+purpose): count 1 -> 0. `no_arm_is_silently_unprovenanced()` reverses the implication of its "42 with
+no PMID": 40 of those name a tier or a numbered derivation anyway, and after this report cited
+verdinexor (PMID 30143046, 39074816, 40872651) and prednisolone (PMID 23444036) the count of arms
+naming NO provenance is zero of 80. `verdinexor_rate_bracket()` re-derives the delivered rate from two
+canine trials (0.090-0.128/day against a carried intrinsic 0.270) and corroborates
+`delivery_calibration`, which had already resolved it from CHOP's measured PFS; the rate is left
+unchanged to avoid double-counting, and
+`the_repricing_would_not_have_changed_a_verdict()` shows lymphoma opens 8 routes at every price in the
+bracket. `PROGRAM_ARM_SETS_IS_NOT_A_LICENSED_TIER` retires the tier language of reports 344-345, and
+`THE_ENGAGER_CLASS_IS_REFUSED_IN_ONE_REPORT_AND_CARRIED_IN_ANOTHER` reports the one surviving
+inconsistency OPEN.

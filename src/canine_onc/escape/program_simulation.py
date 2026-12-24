@@ -194,7 +194,20 @@ ARM_TABLE: tuple[Arm, ...] = (
         cns_access=0.05,
     ),
     Arm(
-        "verdinexor (XPO1)", 0.270, "derived; phase-II ORR 37% contradicts it (report 036)",
+        "verdinexor (XPO1)", 0.270,
+        # IN-VITRO DERIVED intrinsic rate, not a delivered one. The conflict report 036 recorded is
+        # RESOLVED, not outstanding: delivery_calibration derives the delivered fraction from CHOP's
+        # measured PFS and puts the delivered rate below the 0.090/day bar. Report 346 re-derived
+        # that bound independently from the two canine trials below and got 0.090-0.128/day. The
+        # intrinsic rate stays at 0.270 because discounting it HERE would double-count the penalty.
+        "IN-VITRO DERIVED intrinsic rate, NOT a delivered rate; PMID:40872651 is the canine "
+        "lymphoma cell-line anchor -- its potency figure is deliberately NOT quoted here, "
+        "because report 230 refuses the exposure-response conversion that quoting one would "
+        "imply. Clinical reality: PMID:30143046 Sadowski 2018 BMC Vet Res phase II, 58 dogs, "
+        "single-agent ORR 37% (71% T-cell); PMID:39074816 Vlodaver 2024 Vet Dermatol, 8 dogs, "
+        "Laverdia-CA1 called PALLIATIVE at a mean 56 +/- 41 d to progression. Report 036 "
+        "logged the conflict and delivery_calibration RESOLVES it; report 346 confirmed the "
+        "delivered bound independently and left the intrinsic rate alone to avoid double-counting",
         defeated_by_chemo_resistance=True,
         quiescent_retention=0.10,
         adherent_retention=0.30,
@@ -210,7 +223,11 @@ ARM_TABLE: tuple[Arm, ...] = (
         rests_on_a_ceiling=True,
     ),
     Arm(
-        "prednisolone", 0.100, "CHOP arm allocation (report 037)",
+        "prednisolone", 0.100,
+        "CHOP arm allocation (report 037); PMID:23444036 Valli 2013 Vet Pathol is the canine "
+        "anchor for a corticosteroid-only arm -- 992 dogs phenotyped, survival on 456, treatment "
+        "separated into four groups INCLUDING prednisone alone, median survival by subtype from "
+        "127 d (low-stage centroblastic large B-cell) to 622 d (T-zone). Per-day rate is MODELLED",
         defeated_by_chemo_resistance=True,
         quiescent_retention=0.20,
         adherent_retention=0.50,

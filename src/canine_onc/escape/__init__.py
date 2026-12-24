@@ -5046,6 +5046,12 @@ from canine_onc.escape.what_the_forward_layer_actually_carries import (
     per_disease_forward_dependence,
     what_the_open_routes_are,
 )
+from canine_onc.escape.what_the_provenance_audit_got_wrong import (
+    WHAT_REPORT_345_RETRACTS,
+    no_arm_is_silently_unprovenanced,
+    the_ceiling_flag_already_carried_the_contradiction,
+    verdinexor_rate_bracket,
+)
 
 __all__ = [
     "ABCB1_ALLELE_FREQUENCIES",
@@ -6481,6 +6487,7 @@ __all__ = [
     "WEEKLY_INTERVAL_DAYS",
     "WHAT_A_RECORD_CANNOT_SETTLE",
     "WHAT_EACH_ROUTE_NEEDS",
+    "WHAT_REPORT_345_RETRACTS",
     "WHAT_SURVIVES_FROM_128_AND_129",
     "WHAT_THIS_DETECTS_AND_WHAT_IT_DOES_NOT",
     "WHAT_WOULD_DECIDE_IT",
@@ -7879,6 +7886,7 @@ __all__ = [
     "nk_arm_at_persistence",
     "nk_arm_does_not_close_l4",
     "nk_requirement",
+    "no_arm_is_silently_unprovenanced",
     "no_case_reports_cytologic_clearance",
     "no_cellular_channel_refuses",
     "no_deliverable_dose_covers_the_burden",
@@ -8575,6 +8583,7 @@ __all__ = [
     "the_case_census",
     "the_ceiling_at_the_governing_corner",
     "the_ceiling_convicts_the_clearance_bracket",
+    "the_ceiling_flag_already_carried_the_contradiction",
     "the_ceiling_was_in_the_wrong_unit_class",
     "the_cell_cannot_slot_between_the_fibres",
     "the_cell_crosses_and_the_agent_does_not",
@@ -9149,6 +9158,7 @@ __all__ = [
     "venetoclax_stratum",
     "ventricular_formation_ml_per_day",
     "ventricular_turnover_per_day",
+    "verdinexor_rate_bracket",
     "verify_apoptosis_premise",
     "verify_efflux_premise",
     "viroimmunotherapy_claim",

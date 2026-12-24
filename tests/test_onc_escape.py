@@ -23353,7 +23353,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
     # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
     # namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert result["constants_with_an_inferable_kind"] == 320  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33368,7 +33368,7 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # package namespace, so resolvable and the buckets are again unchanged.
     # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
     # module's callables are exported, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_constants"] == 320  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert c["resolvable"] == 275  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert c["buckets"] == {
         "scalar": 159,
@@ -33452,14 +33452,14 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
     # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
     # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
-    assert c["typed_definitions"] == 336  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert c["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_definitions"] == 337  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_constants"] == 320  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
-        "SCALAR": 186,
+        "SCALAR": 187,  # +1: report 346 (verdinexor PR assessment window)
         "SEQUENCE": 104,
         "UNRESOLVED": 0,
     }
@@ -33507,7 +33507,7 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert k["typed_constants_examined"] == 320  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert k["non_scalar"] == 133  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
@@ -34742,8 +34742,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
-    assert shape_census()["typed_definitions"] == 336  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
+    assert the_typed_constant_census()["typed_constants"] == 320  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
+    assert shape_census()["typed_definitions"] == 337  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34944,8 +34944,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
-    assert shape_census()["typed_definitions"] == 336  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
+    assert the_typed_constant_census()["typed_constants"] == 320  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
+    assert shape_census()["typed_definitions"] == 337  # +1: report 346 (verdinexor PR assessment window)  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
 
 
 # ---------------------------------------------------------------------------
@@ -41913,9 +41913,11 @@ def test_345_the_licensed_tier_has_a_traceability_problem_and_one_mis_tiering():
 
     census = arm_provenance_census()
     assert census["n_licensed_arms"] == 80
-    # Traceability: the arm object's own source carries no PMID, so its rate cannot be traced from
-    # the object. 43 before this report cited CTVT's allograft arm; 42 after.
-    assert census["n_without_a_pmid_in_their_own_source"] == 42
+    # Traceability: the arm object's own source carries no PMID. 43 before report 345 cited CTVT's
+    # allograft arm, 42 after, and 40 once report 346 cited verdinexor's and prednisolone's. The
+    # count moves as arms get cited, which is the point; report 346 also showed that the ABSENCE of
+    # a PMID is not absence of provenance -- 40 of these name a tier or a numbered derivation.
+    assert census["n_without_a_pmid_in_their_own_source"] == 40
     assert "TRACEABILITY, not fabrication" in census["severity"]
     # The audit does NOT claim the package lacks evidence for those therapies, and says so.
     assert "citation for the therapy class elsewhere" in census["severity"]
@@ -41928,7 +41930,10 @@ def test_345_the_licensed_tier_has_a_traceability_problem_and_one_mis_tiering():
         assert name in flagged
     assert any("FORWARD alpha-emitter" in name for name in flagged)
 
-    # Self-contradiction: one arm documents its own insufficiency and carries the largest rate.
+    # Self-contradiction: RETRACTED at report 346. The detector still fires on the phrase, and the
+    # arm still carries the largest rate in its disease, but the arm sets rests_on_a_ceiling=True so
+    # the rate and the ceiling are held deliberately. Kept as a pinned historical count with the
+    # retraction asserted in test_346_report_345s_self_contradiction_finding_is_retracted.
     assert census["n_contradicting_their_own_pricing"] == 1
     contradiction = the_arm_that_contradicts_its_own_pricing()
     assert contradiction["disease"] == "leukemia"
@@ -42021,3 +42026,121 @@ def _ctvt_source_comment() -> str:
 
     path = pathlib.Path(escape_package.__file__).parent / "ctvt_program_arms.py"
     return path.read_text(encoding="utf-8")
+
+
+def test_346_report_345s_self_contradiction_finding_is_retracted():
+    """The arm report 345 accused carries the flag that makes its source consistent.
+
+    A per-day kill and a cumulative dose ceiling are different quantities, and the lattice holds
+    both on purpose. Report 345 called this "the clearest single instance"; it is not an instance.
+    """
+    from canine_onc.escape.what_the_provenance_audit_got_wrong import (
+        WHAT_REPORT_345_RETRACTS,
+        the_ceiling_flag_already_carried_the_contradiction,
+    )
+
+    finding = the_ceiling_flag_already_carried_the_contradiction()
+    assert finding["arm"] == "total-body irradiation (conditioning)"
+    assert finding["rests_on_a_ceiling"] is True
+    assert finding["is_listed_as_a_ceiling_arm"] is True
+    assert finding["report_345_count"] == 1
+    assert finding["corrected_count"] == 0
+    assert "different quantities" in finding["why"]
+    assert "withdrawn" in WHAT_REPORT_345_RETRACTS
+
+
+def test_346_no_arm_is_silently_unprovenanced_and_345_overstated_that():
+    """The corrected census. The PMID count stands; the implication drawn from it does not."""
+    from canine_onc.escape.licensed_tier_provenance_audit import arm_provenance_census
+    from canine_onc.escape.what_the_provenance_audit_got_wrong import (
+        no_arm_is_silently_unprovenanced,
+    )
+
+    census = no_arm_is_silently_unprovenanced()
+    assert census["n_arms"] == 80
+    # Every arm names a citation, a tier statement, or a numbered derivation.
+    assert census["n_naming_a_provenance"] == 80
+    assert census["n_silently_unprovenanced"] == 0
+    assert census["silently_unprovenanced"] == ()
+    # Forty name their provenance without doing it through a PMID, which is what report 345 counted.
+    assert census["n_declared_without_a_pmid"] == 40
+    assert "often not expressed as a PMID" in census["the_correction"]
+
+    # Report 345's raw count is retained, not rewritten: this report corrects the reading, and
+    # citing verdinexor and prednisolone moved two arms from uncited to cited.
+    assert arm_provenance_census()["n_without_a_pmid_in_their_own_source"] == 40
+    assert census["n_carrying_a_pmid"] == 40
+
+
+def test_346_verdinexor_is_corroborated_not_repriced():
+    """Two canine trials bracket the delivered rate far below the carried intrinsic one.
+
+    And the package had already resolved it, by a better method. The test pins both the bracket and
+    the reason the arm is left alone, so a later reader cannot mistake the decision for an oversight.
+    """
+    from canine_onc.escape.what_the_provenance_audit_got_wrong import (
+        verdinexor_rate_bracket,
+    )
+
+    b = verdinexor_rate_bracket()
+    assert b["carried_kill_per_day"] == 0.270
+    # TTP route: progression at a mean 56 d means the time-averaged net rate is at best zero, so the
+    # kill is at most the growth bar.
+    assert b["ttp_route_per_day"] == pytest.approx(0.090)
+    # ORR route: cRECIST PR is a 30% diameter drop; the rate that just reaches it by day 28.
+    assert b["orr_route_per_day"] == pytest.approx(0.090 + math.log(1 / 0.7**3) / 28.0)
+    assert b["orr_route_per_day"] == pytest.approx(0.1282, abs=5e-4)
+    low, high = b["overstated_by"]
+    assert 2.1 == pytest.approx(low, abs=0.02)
+    assert 3.0 == pytest.approx(high, abs=0.02)
+    # Deliberately unchanged, and the reason is the delivery layer, not indifference.
+    assert b["left_unchanged"] is True
+    assert "DOUBLE-COUNT" in b["why_unchanged"]
+    assert "delivery_calibration" in b["why_unchanged"]
+    for pmid in ("PMID:30143046", "PMID:39074816"):
+        assert pmid in b["citations"]
+
+
+def test_346_the_repricing_would_not_have_changed_a_verdict():
+    """A negative result: the inflated rate carried no closure, at any price in the bracket."""
+    from canine_onc.escape.what_the_provenance_audit_got_wrong import (
+        the_repricing_would_not_have_changed_a_verdict,
+    )
+
+    result = the_repricing_would_not_have_changed_a_verdict(draws=48, seed=7)
+    by_price = result["open_routes_by_price"]
+    assert set(by_price) == {"as_carried_0.270", "orr_route", "ttp_route"}
+    assert set(by_price.values()) == {8}
+    assert result["the_verdict_is_price_invariant"] is True
+    assert "never load-bearing" in result["the_finding"]
+
+
+def test_346_program_arm_sets_is_not_a_licensed_tier_and_one_inconsistency_survives():
+    """Reports 344 and 345 both called this mapping 'licensed arms alone'. It is not.
+
+    The arm that proves it is named FORWARD in the arm table itself, so the mislabel was visible
+    from the start of both reports.
+    """
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+    from canine_onc.escape.what_the_provenance_audit_got_wrong import (
+        PROGRAM_ARM_SETS_IS_NOT_A_LICENSED_TIER,
+        THE_ENGAGER_CLASS_IS_REFUSED_IN_ONE_REPORT_AND_CARRIED_IN_ANOTHER,
+    )
+
+    every_name = [a.name for f in PROGRAM_ARM_SETS.values() for a in f().arms]
+    assert any(n.startswith("FORWARD") for n in every_name)
+    buildable = [
+        a.source
+        for f in PROGRAM_ARM_SETS.values()
+        for a in f().arms
+        if "BUILDABLE" in a.source
+    ]
+    assert len(buildable) >= 2
+    assert "is not" in PROGRAM_ARM_SETS_IS_NOT_A_LICENSED_TIER
+
+    # The surviving inconsistency: a class refused in report 343 is carried in lymphoma's program.
+    engager = next(a for a in PROGRAM_ARM_SETS["lymphoma"]().arms if "tandem" in a.name)
+    assert engager.kill_per_day == pytest.approx(0.141)
+    assert "FLOOR" in engager.source
+    assert "PMID:34497115" in THE_ENGAGER_CLASS_IS_REFUSED_IN_ONE_REPORT_AND_CARRIED_IN_ANOTHER
+    assert "OPEN" in THE_ENGAGER_CLASS_IS_REFUSED_IN_ONE_REPORT_AND_CARRIED_IN_ANOTHER

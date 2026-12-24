@@ -16,9 +16,9 @@ Of the 80 arms across the 22 diseases' own arm sets:
 
 | finding | n | severity |
 |---|---|---|
-| no PMID in the arm's own `source` | **42** | **traceability** |
+| no PMID in the arm's own `source` | **42** | traceability *(reading corrected at 346)* |
 | provenance is a canine **transplant model** | **3** | **mis-tiering** |
-| source **contradicts its own pricing** | **1** | **self-contradiction** |
+| ~~source contradicts its own pricing~~ | ~~1~~ **0** | **retracted at report 346** |
 
 **The traceability finding is not a fabrication finding, and the audit says so.** For many of the 42
 the package *does* hold citations for the therapy class elsewhere — carboplatin and lobectomy PMIDs
@@ -48,7 +48,14 @@ So the self-sufficient count is **five** under a provenance filter and six only 
 arms count as licensed canine therapy. Leukemia belongs with the sixteen **dependent** diseases.
 **This changes a count, not the all-22 verdict** — leukemia closes once the forward layer is back.
 
-**And the sharpest single instance:** leukemia's TBI arm states in its own source that *"maximum
+> **Retracted at report 346.** The self-contradiction finding below is withdrawn: that arm sets
+> `rests_on_a_ceiling=True` and appears in `ceiling_arms`. A per-day kill and a cumulative dose
+> ceiling are different quantities, and the lattice carries both deliberately — the prose explains
+> the flag rather than contradicting the rate. Report 346 also sharpens the 42: **40 of them name a
+> tier or a numbered derivation anyway**, and after it cited the last two arms the count naming no
+> provenance at all is **zero**.
+
+**And what looked like the sharpest single instance:** leukemia's TBI arm states in its own source that *"maximum
 tolerated TBI reaches 7.54 logs against an 11.80–12.95 log burden, so this arm **CANNOT close the
 disease alone**"* — while being priced at **0.20/day, the highest rate in its disease.** Those two
 statements are not reconcilable by any reading, and the package carried both without flagging either
