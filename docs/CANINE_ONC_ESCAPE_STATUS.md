@@ -10932,3 +10932,30 @@ the `Arm` dataclass has NO locoregional reach field, so "reaches only resected t
 with no effect on the simulation. None of it is load-bearing -- repricing, ceiling-flagging or
 cutting retention to 0.2 moves nothing, because those diseases open the same seven routes on their
 own program and close with the forward layer either way.
+
+
+## Report 351 — five more diseases anchored, and the anchors finally bite
+
+Anchors were sought in the diseases that had none. Five more now carry a canine progression window
+from a named cohort, taking the anchored set from 6 to 11 of 22:
+
+| disease | PMID | cohort | window | bound |
+|---|---|---|---|---|
+| osteosarcoma | 21488959 | McMahon 2011, 50 dogs | 203 d DFI | 0.02 |
+| nasal_carcinoma | 25703137 | Cancedda 2015, 12 dogs, RT + placebo arm | 234 d PFI | 0.02 |
+| melanoma | 32323424 | Turek 2020, 131 dogs, ONCEPT series | 260 d PFS | 0.02 |
+| agasaca | 37225157 | Griffin 2023, 28 dogs | 204 d PFI | 0.02 |
+| multiple_myeloma | 28514049 | Boostrom 2017, 21 dogs -- LABELLED TRANSFER | 153 d PFI | 0.03 |
+
+Six further searches were made and failed, each recorded with its reason (thyroid n=1; soft tissue
+sarcoma a dog-and-cat pooled mean; cns_tumour orbital meningioma in 7 dogs; histiocytic sarcoma
+survival-only in miniature schnauzers; mammary hazard ratios without a median; pulmonary carcinoma
+2-year rates), so the remaining gap is bounded rather than blank.
+
+THE LOAD-BEARING FINDING. Capping the anchor's own arm changes nothing; capping the ENTIRE LICENSED
+PROGRAM at the observed bound also changes nothing. Today's therapy was never what closed these
+diseases. Closure breaks only when the FORWARD arms are held to measured canine rates, and then in
+four of five. The forward arms are priced 0.08-0.13/day against a highest supported bound near
+0.03, so every closure verdict rests on forward mechanisms delivering roughly four to six times any
+measured canine therapy. The mechanisms remain buildable (reports 335-344); the dependency is in
+the RATES, which a trial can falsify.

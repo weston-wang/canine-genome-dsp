@@ -42694,3 +42694,106 @@ def test_350_the_reach_limit_is_prose_and_the_arms_decide_nothing():
         assert opens(disease, forward=False, retention=0.2) == 7, disease
         assert opens(disease, forward=True, retention=None) == 0, disease
         assert opens(disease, forward=True, retention=0.2) == 0, disease
+
+
+def test_351_five_more_diseases_carry_a_cohort_anchor():
+    """Report 351. Anchors found for five diseases that had none, and six searches that failed.
+
+    Report 350 read the anchors the arms already cited. This goes looking in the diseases that had
+    none, which is what the remaining work was. Negative results are asserted alongside the
+    positive ones, so the gap is bounded rather than blank.
+    """
+    from canine_onc.escape.the_forward_layer_is_what_closes import (
+        FIVE_MORE_ANCHORED,
+        SEARCHED_AND_UNUSABLE,
+        the_forward_arms_outrun_every_measurement,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    census = the_forward_arms_outrun_every_measurement()
+    assert census["diseases_newly_anchored"] == 5
+    assert census["searched_and_unusable"] == 6
+
+    by_disease = {a.disease: a for a in FIVE_MORE_ANCHORED}
+    assert set(by_disease) == {
+        "agasaca",
+        "melanoma",
+        "multiple_myeloma",
+        "nasal_carcinoma",
+        "osteosarcoma",
+    }
+    for disease in by_disease:
+        assert disease in PROGRAM_ARM_SETS, disease
+
+    # The windows, and the bounds they imply.
+    assert by_disease["osteosarcoma"].window_days == 203.0  # 50 dogs, carboplatin + gemcitabine
+    assert by_disease["melanoma"].window_days == 260.0  # 131 dogs, ONCEPT vaccine series
+    assert by_disease["agasaca"].window_days == 204.0  # 28 dogs, anal sacculectomy
+    assert by_disease["melanoma"].implied_bound == 0.02
+    assert by_disease["multiple_myeloma"].implied_bound == 0.03
+
+    # The myeloma anchor is a LABELLED cross-disease transfer and must stay labelled: the cohort is
+    # cutaneous plasmacytosis, which its paper distinguishes from multiple myeloma.
+    assert by_disease["multiple_myeloma"].transfer is True
+    assert "PLASMACYTOSIS" in by_disease["multiple_myeloma"].endpoint
+    assert [a.disease for a in FIVE_MORE_ANCHORED if a.transfer] == ["multiple_myeloma"]
+
+    # Each failed search records WHY, so a later reader does not repeat it or mistake it for an
+    # unexamined disease.
+    reasons = {d: why for d, _, why in SEARCHED_AND_UNUSABLE}
+    assert "n=1" in reasons["thyroid_carcinoma"]
+    assert "MEAN" in reasons["soft_tissue_sarcoma"] and "cats" in reasons["soft_tissue_sarcoma"]
+    assert "ORBITAL" in reasons["cns_tumour"]
+    assert "miniature schnauzers" in reasons["histiocytic_sarcoma"]
+    assert "hazard" in reasons["mammary"]
+
+
+def test_351_the_licensed_program_never_closed_them_the_forward_layer_does():
+    """Report 351. Localising the closure dependency to a layer, by capping each in turn.
+
+    Capping arms at an observed bound is a stress test, not an inference -- an anchor measures one
+    drug in one cohort and is no ceiling on biology. Asked as a question (if nothing ever beats what
+    has been measured, does the program hold?) it localises the answer exactly: the licensed program
+    was never carrying closure, and the forward layer is.
+    """
+    from canine_onc.escape.the_forward_layer_is_what_closes import (
+        THE_FORWARD_LAYER_IS_WHAT_CLOSES,
+        THE_LICENSED_PROGRAM_NEVER_CLOSED_THEM,
+        closure_when_a_layer_is_held_to_the_bound,
+        the_forward_arms_outrun_every_measurement,
+    )
+
+    opens_by_layer = {
+        disease: {
+            layer: closure_when_a_layer_is_held_to_the_bound(disease, layer)
+            for layer in ("none", "licensed", "forward", "everything")
+        }
+        for disease in ("osteosarcoma", "nasal_carcinoma", "melanoma", "agasaca",
+                        "multiple_myeloma")
+    }
+
+    # Every one of the five closes as it stands, with the forward layer present.
+    assert all(v["none"] == 0 for v in opens_by_layer.values())
+
+    # Capping the ENTIRE LICENSED PROGRAM at the observed bound opens nothing new. Today's therapy
+    # was never what closed them -- which is why reports 349 and 350 found their repricings inert.
+    assert all(v["licensed"] == 0 for v in opens_by_layer.values())
+    assert "never what closed them" in THE_LICENSED_PROGRAM_NEVER_CLOSED_THEM
+
+    # Capping the FORWARD arms breaks closure in four of the five.
+    broken = {d: v["forward"] for d, v in opens_by_layer.items() if v["forward"] > 0}
+    assert set(broken) == {"osteosarcoma", "nasal_carcinoma", "melanoma", "agasaca"}
+    assert broken["melanoma"] == 9
+    assert opens_by_layer["multiple_myeloma"]["forward"] == 0
+    assert opens_by_layer["multiple_myeloma"]["everything"] == 6
+
+    # The size of the bet, stated as a number rather than a hope.
+    census = the_forward_arms_outrun_every_measurement()
+    assert census["fastest_forward_arm"] == 0.13
+    assert census["highest_implied_bound"] == 0.03
+    assert census["fold_the_forward_layer_asks_for"] == 4.3
+    assert "falsifiable dependency" in THE_FORWARD_LAYER_IS_WHAT_CLOSES
+
+    # The dependency is in the rates, NOT the mechanisms: reports 335-344 established those are
+    # buildable, and this report must not be read as retracting that.
+    assert "buildable" in THE_FORWARD_LAYER_IS_WHAT_CLOSES

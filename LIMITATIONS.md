@@ -8722,3 +8722,16 @@ rather than measuring any dog.
   "reaches only resected tissue" in prose while every trait field sits at its most effective value.
   The limit has no field and therefore no effect. It is not load-bearing today, but an arm priced
   on that prose in future would inherit the gap.
+
+
+## Report 351 — the size of the forward-rate bet
+
+- **Every closure verdict rests on forward mechanisms delivering roughly four to six times any
+  measured canine therapy.** The forward arms are priced 0.08-0.13/day; the highest delivered rate
+  the eleven cohort anchors support is near 0.03. Capping the entire licensed program at the
+  observed bound opens nothing new, so today's therapy is not what closes these diseases.
+- This is a limitation of the **rates**, not the mechanisms. Reports 335-344 established the
+  forward mechanisms are buildable and under active investigation, and report 351 does not disturb
+  that. A rate is the kind of claim a trial can falsify, which is why it is stated as a number.
+- **Eleven of twenty-two diseases remain unanchored.** For six of those the search is recorded as
+  made and failed, with the reason; the other five have not been searched.
