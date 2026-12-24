@@ -10802,3 +10802,15 @@ sarcoma's own arm set, and `the_last_margin_closes_under_the_pessimistic_grading
 it closes the margin without crediting alpha crossfire, while its property ablation corrects report
 341: the individually necessary properties are indifference to chemo-resistance and plasticity, not
 MOMP-independence. With it, no disease opens a route when every modelled rate is halved.
+
+## Report 343 -- a refused class and a new route
+
+`oncolytic_virotherapy_arms` defines ONCOLYTIC_VIROTHERAPY_ARM as a PROBE OBJECT only:
+`the_arm_loses_to_a_baseline_already_in_the_box()` shows its 151-day canine median loses to glioma
+radiotherapy at 255-282 days, so invariant 6 keeps it out of every disease.
+`the_class_census_found_two_holes()` records that the oncolytic class already lived in
+`l6_viroimmunotherapy_arm` and `trafficking_checkpoint` (credited there, and the source of the
+radiotherapy baseline), and that the T-cell engager class is refused for want of canine in vivo
+evidence. `anti_vector_immunity_closes_the_arm()` enumerates neutralising anti-vector immunity, a
+route no earlier arm could be exposed to, and `the_two_routes_disagree_and_the_dogs_win()` reports
+that mechanism over-predicts the rate by at least 2.9x against the same dogs.

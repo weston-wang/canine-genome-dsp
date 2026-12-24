@@ -8487,3 +8487,37 @@ ALL 22 DISEASES now survive a halving of every modelled per-day rate (14 routes 
 6 at 341, 0 now; worst breaking point 0.50 -> 0.40). Report 339's finding is moved, not retired: the
 closure still fails below 0.40, every rate remains modelled, and alpha-RIT's marrow toxicity is not
 represented in this lattice at all.
+
+## Report 343 -- the absent therapy class that does not earn a place
+
+A therapy-class census over the 22 diseases' own arm sets proposed two new classes, oncolytic
+virotherapy and T-cell engagers, and NEITHER was admitted. Two corrections to my own premises got it
+there. First, the oncolytic class was NOT absent: the census scanned PROGRAM_ARM_SETS only and missed
+canine_onc.escape.l6_viroimmunotherapy_arm and trafficking_checkpoint, which have carried dCelyvir
+since report 029 and dissected it at report 242 (measured intraparenchymal reach 3 of 9, virus-positive
+dogs DISJOINT from responders, dose-survival correlation is immortal time). Credit for that
+enumeration and every dCelyvir quantity belongs there. Second, the arm I priced from the stronger M032
+trial (PMID 33524948, 21 dogs treated, median overall survival 151 days) FAILS THE SAME BASELINE TEST:
+canine high-grade glioma radiotherapy gives 255-282 days from treatment, so the arm loses by 1.69-1.87
+fold, and this package already carries that radiotherapy as the CNS set's highest-kill arm. AGENTS.md
+invariant 6 drops it. The arm is a PROBE OBJECT wired into no disease, and a test enforces that across
+all 22. The trap is that the source paper benchmarks itself against palliation (35 days), so an arm
+priced from a paper's own framing inherits that framing -- the same error report 242 caught elsewhere.
+
+The T-cell engager class is refused for a DIFFERENT reason and the two are kept distinct: PMID 34497115
+is canine osteosarcoma CELL LINES in vitro with in vivo efficacy in MOUSE xenografts. Canine cell lines
+plus a mouse are not a dog.
+
+What the report contributes: (1) ANTI-VECTOR NEUTRALISING IMMUNITY, an escape route the universe never
+enumerated -- no earlier arm had a replicating delivery vehicle, so none could be neutralised by host
+immunity against the VEHICLE rather than the tumour; in dogs it is near-universal because canine
+adenovirus is a CORE VACCINE, and a titre that merely doubles free-virus clearance drops the arm below
+the 0.030 glioma bar. (2) The rate derived twice from inputs sharing nothing -- canine survival gives
+0.056-0.084/day, a within-tumour infection ODE gives 0.24-0.71/day, they do NOT overlap, and mechanism
+over-predicts by at least 2.9x, corroborating report 242's reach-versus-response finding by a different
+method. (3) A canine negative bounding the class: PMID 29133942, 18 dogs with CTVT, remission INCOMPLETE
+in most and the combination WORSE than ns1 alone.
+
+No disease's arm set changed, so the all-22 verdict is unaffected and 0 diseases open at halved rates.
+The anti-vector titre axis is modelled, not measured in dogs; the radiotherapy comparison is between
+studies, not within one.

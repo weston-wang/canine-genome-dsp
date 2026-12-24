@@ -4490,6 +4490,13 @@
       "summary": "Alpha-emitter radioimmunotherapy closes histiocytic sarcoma's remaining margin (6 routes open at a halved rate to 0) under the pessimistic grading of its delivery, so all 22 diseases now survive a halving of every modelled rate. The delivery target (CD18, MHC II) is canine evidence in the actual disease; the therapy is a transfer from transplant conditioning in healthy dogs. CORRECTS report 341: the individually necessary properties are indifference to chemo-resistance and plasticity, not MOMP-independence, which is sufficient but not necessary.",
       "evidence": "Per-disease simulation with property ablation; canine PMIDs 12102221, 25563490 (delivery target, in this disease) and 16923548, 22772070 (therapy, transferred)",
       "falsified_by": "A canine measurement of CD18 or MHC II coverage within histiocytic sarcomas low enough to defeat targeted delivery, or an alpha-RIT dose-limiting marrow toxicity that precludes a therapeutic dose in tumour-bearing dogs"
+    },
+    "the_class_that_does_not_earn_a_place": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/343_the_class_that_does_not_earn_a_place.md",
+      "summary": "A therapy-class census proposed oncolytic virotherapy and T-cell engagers and refused BOTH. The oncolytic class was not actually absent (it lived in l6_viroimmunotherapy_arm and trafficking_checkpoint, credited) and the stronger M032 arm fails invariant 6: its 151-day canine median loses to glioma radiotherapy at 255-282 days, already in the arm set. The engager class is refused for want of canine in vivo evidence. Contributes a new escape route (anti-vector neutralising immunity, near-universal in dogs because canine adenovirus is a core vaccine) and a two-route rate derivation that disagrees, mechanism over-predicting by at least 2.9x.",
+      "evidence": "Canine PMIDs 33524948, 36600663, 35342877, 29133942 (oncolytic, in dogs with disease); 34497115 (engager, canine cell lines and mouse xenografts only); RK4 infection ODE",
+      "falsified_by": "A canine oncolytic trial whose median survival from treatment exceeds glioma radiotherapy's 255-282 days, or a measured canine neutralising anti-vector titre in tumour-bearing dogs low enough that the route does not bite"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

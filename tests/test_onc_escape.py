@@ -23353,7 +23353,7 @@ def test_report_173_constant_resolution_finds_nothing_new() -> None:
     # declares PER_CHECKPOINT_EXHAUSTION_RATE_PER_DAY, correctly typed by dimension; 303 ->
     # 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET. None resolves from the package
     # namespace, so resolution surfaces nothing new here.
-    assert result["constants_with_an_inferable_kind"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert result["constants_with_an_inferable_kind"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert result["findings_without_constant_resolution"] == 6
     assert result["findings_with_constant_resolution"] == 6
     assert result["new_findings_from_constant_resolution"] == ()
@@ -33368,7 +33368,7 @@ def test_238_the_typed_constant_census_shows_the_gap_is_not_latent():
     # package namespace, so resolvable and the buckets are again unchanged.
     # 303 -> 304 at report 296's MUTATION_RATE_PER_BASE_BRACKET, a swept tuple. Only the
     # module's callables are exported, so resolvable and the buckets are again unchanged.
-    assert c["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert c["resolvable"] == 275  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert c["buckets"] == {
         "scalar": 159,
@@ -33452,15 +33452,15 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 319 -> 320 definitions, 302 -> 303 names, SCALAR 177 -> 178, SEQUENCE unchanged at 96.
     # Repinned at report 296, which declares MUTATION_RATE_PER_BASE_BRACKET, a tuple:
     # 320 -> 321 definitions, 303 -> 304 names, SEQUENCE 96 -> 97, SCALAR unchanged at 178.
-    assert c["typed_definitions"] == 333  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert c["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_definitions"] == 336  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert c["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
     assert c["definitions_collapsed_by_name"] == 17
     assert c["buckets"] == {
         "BOOLEAN": 0,
         "MAPPING": 9,
         "PROSE": 20,
-        "SCALAR": 184,
-        "SEQUENCE": 103,
+        "SCALAR": 186,
+        "SEQUENCE": 104,
         "UNRESOLVED": 0,
     }
     # 124 -> 125 at report 294's SCAFFOLD_PLACEHOLDER_NAMES, a SEQUENCE of prose;
@@ -33468,7 +33468,7 @@ def test_239_the_shape_census_counts_definitions_and_names_separately():
     # 126 -> 132 across reports 333-340 as each owner constant and named threshold was
     # added: one systemic-access owner, two report-339 thresholds, the report-340 grid and
     # its fragility threshold, and report 336-338's arm constants.
-    assert c["non_scalar"] == 132
+    assert c["non_scalar"] == 133  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
     # The share is non_scalar over typed CONSTANTS (314), not over typed DEFINITIONS (331):
     # 132/314 = 0.4204. The window moved up one bucket-width as report 340 added a SEQUENCE.
         # 132/316 = 0.4177: the share FELL because report 341 added two scalars and no sequence.
@@ -33507,8 +33507,8 @@ def test_239_the_exposure_is_zero_and_the_zero_is_not_a_shrug():
     # are unchanged and are the point of this test: defects 0, unresolved 0, and the
     # exposure still zero, because the new reference is a membership test against a
     # container, not an arithmetic or ordering use of a numeric kind.
-    assert k["typed_constants_examined"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
-    assert k["non_scalar"] == 132  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
+    assert k["typed_constants_examined"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # +2: report 341's two canine-anchored quantities  # +1: report 333 gave systemic access one owner (program_simulation)
+    assert k["non_scalar"] == 133  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)  # report 340: +1 grid, +1 named fragility threshold  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constants
     assert k["bare_references_flagged"] == 3
     assert k["defects"] == 0
     assert k["unresolved"] == 0
@@ -34742,8 +34742,8 @@ def test_244_added_no_new_citation_and_moved_no_detector_pin():
     assert census["pmids_without_a_record"] == ()
     # The new module's constant names deliberately match no KIND_PATTERNS substring,
     # so report 239's prose-typing defect class is not extended.
-    assert the_typed_constant_census()["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 owner constant
-    assert shape_census()["typed_definitions"] == 333  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
+    assert the_typed_constant_census()["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
+    assert shape_census()["typed_definitions"] == 336  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
     from canine_onc.escape.kind_agreement_audit import classify_name
 
     for name in escape.l6_the_interstice_refuses_a_cell.__all__:
@@ -34944,8 +34944,8 @@ def test_245_moved_no_detector_pin_and_added_no_new_literal():
         if name.isupper():
             assert isinstance(getattr(mod, name), str), f"{name} is not a prose anchor"
             assert classify_name(name) is None, f"{name} acquired a numeric kind"
-    assert the_typed_constant_census()["typed_constants"] == 316  # +2: report 341's two canine-anchored quantities  # +1: report 333 owner constant
-    assert shape_census()["typed_definitions"] == 333  # +2: report 341's two canine-anchored quantities  # report 339: +2 named thresholds (the literal scan required naming them)  # +1: report 333 owner constant
+    assert the_typed_constant_census()["typed_constants"] == 319  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
+    assert shape_census()["typed_definitions"] == 336  # +3: report 343 (titre sweep, burst sweep, rounding tolerance)
 
 
 # ---------------------------------------------------------------------------
@@ -41698,3 +41698,122 @@ def test_342_no_disease_opens_routes_when_every_modelled_rate_is_halved():
     assert rates["closure_survives_halving_every_rate"] is True
     # Report 339's finding is not retired, only moved: the closure still fails somewhere below.
     assert by_scale[0.33] > 0
+
+
+def test_343_the_absent_therapy_class_is_refused_on_the_baseline_not_on_the_evidence():
+    """Report 343. A class census proposed two new therapy classes and neither was admitted.
+
+    The oncolytic class has the better canine evidence of the two -- trials in dogs with the
+    disease, with survival numbers -- and is refused anyway, because it loses to a conventional arm
+    this package already carries. That is AGENTS.md invariant 6 working, and it is the finding.
+    """
+    from canine_onc.escape.oncolytic_virotherapy_arms import (
+        CANINE_CTVT_VIROTHERAPY_REACHED_COMPLETE_REMISSION,
+        ONCOLYTIC_VIROTHERAPY_ARM,
+        THE_ENGAGER_CLASS_IS_REFUSED_AND_WHY,
+        the_arm_loses_to_a_baseline_already_in_the_box,
+        the_class_census_found_two_holes,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    baseline = the_arm_loses_to_a_baseline_already_in_the_box()
+    assert baseline["arm_median_survival_days"] == 151.0
+    assert baseline["radiotherapy_median_survival_days"] == (255.0, 282.0)
+    # It beats palliation, which is what the source paper benchmarks against, and loses to the
+    # baseline that actually matters. Both must hold, or the trap this report is about disappears.
+    assert baseline["arm_beats_palliation"] is True
+    assert baseline["arm_beats_radiotherapy"] is False
+    low, high = baseline["radiotherapy_advantage_fold"]
+    assert 1.6 < low < high < 1.9
+    assert baseline["arm_is_wired_into_a_disease"] is False
+
+    # The refusal is enforced, not merely asserted: the arm is in NO disease's catalogue, and the
+    # CNS set still holds its original four arms.
+    assert len(PROGRAM_ARM_SETS["cns_tumour"]().arms) == 4
+    for disease, build in PROGRAM_ARM_SETS.items():
+        names = {arm.name for arm in build().arms}
+        assert ONCOLYTIC_VIROTHERAPY_ARM.name not in names, disease
+    assert "PROBE ONLY" in ONCOLYTIC_VIROTHERAPY_ARM.name
+    assert "REFUSED ON THE BASELINE" in ONCOLYTIC_VIROTHERAPY_ARM.source
+
+    # The census corrected its own premise rather than shipping it.
+    census = the_class_census_found_two_holes()
+    assert census["classes_absent_from_every_layer"] == ("t_cell_engager",)
+    assert census["classes_absent_only_from_the_diseases_own_arm_sets"] == ("oncolytic_virotherapy",)
+    assert "l6_viroimmunotherapy_arm" in census["where_the_class_already_lived"][0]
+    assert census["oncolytic_virotherapy_admitted"] is False
+    assert census["t_cell_engager_admitted"] is False
+    # The two refusals have DIFFERENT reasons, and conflating them would lose the useful one.
+    assert "cell lines plus a mouse are not a dog" in THE_ENGAGER_CLASS_IS_REFUSED_AND_WHY
+    assert "FAILS THE BASELINE" in census["why_the_oncolytic_class_was_refused"]
+
+    # The canine negative that bounds the class is recorded, not omitted.
+    assert CANINE_CTVT_VIROTHERAPY_REACHED_COMPLETE_REMISSION is False
+
+
+def test_343_the_rate_is_derived_twice_and_the_two_routes_disagree():
+    """Mechanism over-predicts virotherapy against the very dogs it is meant to describe.
+
+    The two routes share no input: one is a survival extension in 21 dogs with no virology, the
+    other an infection ODE with no outcome data. They disagree, and the module reports the
+    disagreement instead of averaging it away.
+    """
+    from canine_onc.escape.oncolytic_virotherapy_arms import (
+        ONCOLYTIC_VIROTHERAPY_ARM,
+        rate_from_canine_survival,
+        rate_from_the_spread_model,
+        the_two_routes_disagree_and_the_dogs_win,
+    )
+
+    survival = rate_from_canine_survival()
+    # Three doubling counts, bracketed because no canine study reports one -- report 341's method.
+    assert set(survival["implied_kill_by_doubling_count"]) == {8, 10, 12}
+    assert survival["lowest"] < survival["highest"]
+
+    model = rate_from_the_spread_model()
+    assert len(model["rows"]) == 4
+    assert all(row["effective_kill_per_day"] > 0 for row in model["rows"])
+
+    verdict = the_two_routes_disagree_and_the_dogs_win()
+    assert verdict["ranges_overlap"] is False
+    assert verdict["model_over_predicts_by"] > 2.0
+    # The arm is priced from the DOGS, at the pessimistic end, not from the model's flattering one.
+    assert verdict["assigned_equals_the_survival_route_low"] is True
+    assert verdict["assigned_is_far_below_the_model"] is True
+    assert ONCOLYTIC_VIROTHERAPY_ARM.kill_per_day == pytest.approx(survival["lowest"], abs=5e-5)
+    assert "DISAGREE" in verdict["the_finding"]
+
+
+def test_343_anti_vector_immunity_is_an_escape_route_the_universe_never_had():
+    """A host property, not a tumour property -- and in dogs it is a vaccine schedule.
+
+    No arm in this package before report 343 had a replicating delivery vehicle, so none could be
+    neutralised by immunity raised against the vehicle rather than against the tumour. The route is
+    admitted the moment virotherapy is admitted to the universe, whichever way the arm is graded.
+    """
+    from canine_onc.escape.oncolytic_virotherapy_arms import (
+        ANTI_VECTOR_IMMUNITY_IS_A_ROUTE_THE_UNIVERSE_LACKED,
+        ONCOLYTIC_VIROTHERAPY_ARM,
+        anti_vector_immunity_closes_the_arm,
+    )
+
+    assert ANTI_VECTOR_IMMUNITY_IS_A_ROUTE_THE_UNIVERSE_LACKED is True
+    # It is NOT the antigen axis: entry is by viral receptor, not by a targeted tumour antigen.
+    assert ONCOLYTIC_VIROTHERAPY_ARM.defeated_by_antigen_loss is False
+
+    route = anti_vector_immunity_closes_the_arm()
+    assert route["the_route_is_real"] is True
+    # A titre that merely doubles free-virus clearance already drops the arm below the glioma bar.
+    assert route["lowest_titre_that_fails"] == 1.0
+    assert route["highest_titre_still_clearing_the_bar"] == 0.5
+    assert route["disease_bar"] == 0.030
+
+    rows = {row["antibody_titre"]: row for row in route["rows"]}
+    # A naive dog clears the bar; the degradation is monotone in titre.
+    assert rows[0.0]["still_clears_the_bar"] is True
+    retained = [rows[t]["fraction_of_naive_rate_retained"] for t in sorted(rows)]
+    assert retained == sorted(retained, reverse=True)
+    assert retained[0] == pytest.approx(1.0)
+    # The route is scored against the CANINE-EVIDENCED rate, not the model's own over-prediction;
+    # scoring it against the model would have flattered it into irrelevance.
+    assert route["canine_evidenced_naive_rate"] == ONCOLYTIC_VIROTHERAPY_ARM.kill_per_day
