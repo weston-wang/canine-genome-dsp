@@ -43382,3 +43382,123 @@ def test_357_the_retracted_candidate_is_named_and_excluded_everywhere():
     for anchor in TWO_MORE_MEDIAN_WINDOWS:
         assert anchor.net_rate_upper_bound == 0.0, anchor.disease
         assert anchor.delivered_floor == growth_bar_for(anchor.disease), anchor.disease
+
+
+def test_358_thyroid_and_pheochromocytoma_anchored_in_the_refractory_population():
+    """Report 357b. Report 357's rule held: two of the three 'unfinished' were unfinished, not shut.
+
+    Both were found by the move report 357 established -- search the refractory or aggressive
+    population rather than the favourable cohort. Thyroid needed radioiodine in dogs 27% of whom had
+    prior therapy; pheochromocytoma needed the macroscopic inoperable or metastatic setting.
+    """
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+    from canine_onc.escape.twenty_one_of_twenty_two import (
+        TWO_MORE_MEDIANS,
+        WHY_CTVT_ALONE_REMAINS,
+        twenty_one_of_twenty_two,
+    )
+
+    ledger = twenty_one_of_twenty_two()
+    assert ledger["n_window"] == 21
+    assert ledger["unfinished"] == ("ctvt",)
+    assert ledger["total"] == 22
+    assert set(ledger["anchored_by_median_window"]) | {"ctvt"} == set(PROGRAM_ARM_SETS)
+    assert "ctvt" not in ledger["anchored_by_median_window"]
+
+    by_disease = {a.disease: a for a in TWO_MORE_MEDIANS}
+    assert set(by_disease) == {"thyroid_carcinoma", "pheochromocytoma"}
+    assert by_disease["thyroid_carcinoma"].window_days == 301.0  # Jegatheeson 2022, 66 dogs
+    assert by_disease["thyroid_carcinoma"].n_dogs == 66
+    assert by_disease["pheochromocytoma"].window_days == 112.0  # Chalfon 2025, 10 PCC dogs
+    assert by_disease["pheochromocytoma"].n_dogs == 10
+
+    # The thyroid anchor must be the one with an actual median. Theon 2000 reports PFS RATES with
+    # the median not reached, and the endpoint text has to say so, or a reader will cite the wrong
+    # paper -- the defect report 356 had to correct for pheochromocytoma.
+    assert "NOT reached" in by_disease["thyroid_carcinoma"].endpoint
+    assert "10844970" in by_disease["thyroid_carcinoma"].endpoint
+    # And the pheochromocytoma anchor must state that it is PCC-specific within a mixed study.
+    assert "TEN PHEOCHROMOCYTOMA" in by_disease["pheochromocytoma"].endpoint
+
+    assert "unfinished" in WHY_CTVT_ALONE_REMAINS
+    assert "not a demonstrated impossibility" in WHY_CTVT_ALONE_REMAINS
+
+    # Every disease in the window set must have a real bar, so the ledger cannot carry a typo.
+    for disease in ledger["anchored_by_median_window"]:
+        assert growth_bar_for(disease) > 0.0, disease
+
+
+def test_358_a_fifth_bar_is_contradicted_and_the_verdict_survives_it():
+    """Report 357b. The pheochromocytoma window outruns its own growth bar twofold.
+
+    A contradicted bar is only reportable if the closure verdict is shown to survive the whole
+    plausible range, otherwise the anchor would be quietly changing a result it is meant to test.
+    """
+    from canine_onc.escape.forward_candidate_arms import extend_with_forward_candidates
+    from canine_onc.escape.simulation_derived_closure import derived_route_status, growth_bar_for
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+    from canine_onc.escape.twenty_one_of_twenty_two import (
+        A_FIFTH_BAR_IS_CONTRADICTED,
+        TWO_MORE_MEDIANS,
+        twenty_one_of_twenty_two,
+    )
+
+    by_disease = {a.disease: a for a in TWO_MORE_MEDIANS}
+    pheo, thyroid = by_disease["pheochromocytoma"], by_disease["thyroid_carcinoma"]
+
+    assert pheo.contradicts_its_bar is True
+    assert pheo.net_rate_upper_bound == 0.04
+    assert growth_bar_for("pheochromocytoma") == 0.02
+    assert pheo.net_rate_upper_bound == 2.0 * growth_bar_for("pheochromocytoma")
+    # Thyroid's longer window contradicts nothing, so the detector is not simply always true.
+    assert thyroid.contradicts_its_bar is False
+    assert thyroid.net_rate_upper_bound < growth_bar_for("thyroid_carcinoma")
+    assert twenty_one_of_twenty_two()["bars_contradicted_here"] == ("pheochromocytoma",)
+
+    def opens(disease: str, *, forward: bool, bar: float) -> int:
+        base = PROGRAM_ARM_SETS[disease]()
+        program = extend_with_forward_candidates(base) if forward else base
+        status = derived_route_status(program, disease=disease, draws=48, seed=7, g=bar)
+        return sum(1 for s in status.values() if s.traversed_in_simulation)
+
+    # Zero open across the whole contradicted range, with and without the forward layer.
+    for bar in (0.02, 0.03, 0.04, 0.05, 0.06):
+        assert opens("pheochromocytoma", forward=False, bar=bar) == 0, bar
+        assert opens("pheochromocytoma", forward=True, bar=bar) == 0, bar
+    for bar in (0.01, 0.03):
+        assert opens("thyroid_carcinoma", forward=False, bar=bar) == 0, bar
+        assert opens("thyroid_carcinoma", forward=True, bar=bar) == 0, bar
+
+    assert "factor of two" in A_FIFTH_BAR_IS_CONTRADICTED
+    assert "verdict survives it" in A_FIFTH_BAR_IS_CONTRADICTED
+
+
+def test_358_the_ctvt_progressing_population_is_documented_so_it_is_not_impossible():
+    """Report 357b. The question of principle report 356 got wrong, settled from the literature.
+
+    A majority-progressing CTVT cohort exists: the untreated arm of PMID 2366223 progressed
+    entirely, and 12 more dogs failed to respond to oral methotrexate or oral cyclophosphamide. What
+    is absent is the ENDPOINT SHAPE, which is a different claim from impossibility and must be
+    recorded as one.
+    """
+    from canine_onc.escape.the_median_is_undefined_not_unfound import FEWER_THAN_HALF_PROGRESSED
+    from canine_onc.escape.twenty_one_of_twenty_two import (
+        THE_PROGRESSING_COHORT_EXISTS_FOR_CTVT,
+        WHY_CTVT_ALONE_REMAINS,
+    )
+
+    joined = " ".join(THE_PROGRESSING_COHORT_EXISTS_FOR_CTVT)
+    assert "2366223" in joined
+    assert "UNTREATED CONTROLS" in joined
+    assert "TUMOUR PROGRESSION WAS NOTED" in joined
+    assert "NO therapeutic response" in joined
+    # The distinction that matters: population present, measurement shape absent.
+    assert "ENDPOINT SHAPE, not the population" in joined
+    assert "32414469" in joined  # the prospective trial with the same endpoint shape
+
+    # Report 356 listed ctvt at 7/38; the point now is that a DIFFERENT cohort progressed entirely,
+    # so the 18% figure describes one study rather than the disease.
+    ctvt = next(c for c in FEWER_THAN_HALF_PROGRESSED if c.disease == "ctvt")
+    assert ctvt.fraction < 0.5
+    assert "question of principle" in WHY_CTVT_ALONE_REMAINS

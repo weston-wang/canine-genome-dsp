@@ -59,3 +59,11 @@ rate rounds to **0.00** and the delivered floor equals the growth bar exactly, t
 353 recorded. This is asserted in the tests rather than glossed. The hepatocellular anchor is 18 dogs
 mixing three tumour forms. Abstracts were read, not full texts. Nothing here changes a closure
 verdict or promotes an open route.
+
+> **Advanced at report 358.** Two of the three diseases left unfinished here are now anchored, which
+> is the rule above working as intended: thyroid_carcinoma on PMID 34476889 (66 dogs, Kaplan-Meier
+> median progression-free interval 301 days on radioiodine) and pheochromocytoma on PMID 39973216
+> (10 pheochromocytoma dogs in the macroscopic inoperable or metastatic setting, median
+> progression-free survival 112 days). CTVT alone remains, and report 358 documents that its
+> majority-progressing population EXISTS (PMID 2366223), so the gap is in the endpoint shape rather
+> than in the disease.

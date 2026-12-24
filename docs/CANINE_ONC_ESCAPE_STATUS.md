@@ -11121,3 +11121,28 @@ later search does not use it, asserted absent from every anchor set.
 Three remain UNFINISHED, not impossible: ctvt, thyroid_carcinoma, pheochromocytoma.
 
 19 of 22 anchored by median progression window.
+
+
+## Report 358 — twenty-one of twenty-two
+
+Report 357's rule held: two of the three "unfinished" diseases were unfinished, not shut.
+
+| disease | PMID | n | window | population |
+|---|---|---|---|---|
+| thyroid_carcinoma | 34476889 | 66 | 301 d | radioiodine, 27% with prior therapy |
+| pheochromocytoma | 39973216 | 10 | 112 d | MACROSCOPIC inoperable or metastatic, toceranib |
+
+A near-miss is recorded explicitly: PMID 10844970 (Theon 2000) is a prospective trial in 25
+UNRESECTABLE dogs but reports PFS RATES (80% at one year, 72% at three) with the median NOT REACHED,
+so citing it would repeat the defect report 356 corrected.
+
+A FIFTH CONTRADICTED BAR: the 112-day pheochromocytoma window implies net up to 0.04/day against an
+assumed bar of 0.02/day, a factor of two. The verdict survives -- zero open at every bar from 0.02 to
+0.06, with and without the forward layer. Thyroid's window contradicts nothing.
+
+CTVT ALONE REMAINS, AND IS NOT IMPOSSIBLE. PMID 2366223 (Amber 1990, 48 dogs in Zaria) has 6
+UNTREATED CONTROLS in which TUMOUR PROGRESSION WAS NOTED, plus 0/8 responding to oral methotrexate
+and 0/4 to oral cyclophosphamide. The majority-progressing population is documented; what is absent
+is the ENDPOINT SHAPE -- fixed six-week response rather than time to an event.
+
+21 of 22 anchored by median progression window.

@@ -8832,3 +8832,20 @@ rather than measuring any dog.
   in the tests rather than glossed.
 - **A retracted paper reached the candidate set.** PMID 24557542 is retracted (notice PMID 27817085)
   and is excluded from every anchor set; it is recorded by PMID so a later search does not reuse it.
+
+
+## Report 358 — twenty-one anchored, one gap
+
+- **21 of 22 carry a median progression-window anchor.** CTVT is the single remaining gap.
+- **CTVT's majority-progressing population is documented** (PMID 2366223: 6/6 untreated controls
+  progressed, 0/8 responded to oral methotrexate, 0/4 to oral cyclophosphamide), so nothing about
+  the disease forbids a median. What is absent is the endpoint shape: the published trials report
+  fixed-horizon response rates and time to remission, not time to progression.
+- **The pheochromocytoma anchor is 10 dogs inside a 16-dog study**, and its 112-day figure is a
+  progression-free SURVIVAL time, which includes death from any cause.
+- **The thyroid anchor pools treatment-naive dogs with 18 who had prior therapy**, and the paper
+  reports prior therapy was associated with a LOWER hazard for progression, so the pooled 301-day
+  median is not a clean treatment-naive figure.
+- **A fifth growth bar is contradicted.** Pheochromocytoma's assumed 0.02/day cannot accommodate a
+  112-day median progression-free survival, which implies up to 0.04/day. The closure verdict
+  survives the whole range 0.02 to 0.06, with and without the forward layer.
