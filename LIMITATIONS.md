@@ -8691,3 +8691,21 @@ All 22 diseases still close at the stated rates; nothing here opens a route at m
 four arms have anchors reporting a progression window, so the 2-5x figure characterises those four and
 not the package mean. A per-day kill inferred from a median time-to-progression bounds a cohort median
 rather than measuring any dog.
+
+
+## Report 348 — the three bounded bars
+
+- Histiocytic sarcoma's growth bar is a **bound, not a point estimate**. Its cohort (PMID 30478839,
+  ten Flat-coated Retrievers with the haemophagocytic form, the most aggressive presentation)
+  permits a bar as high as 0.19/day. This establishes that the bar *may* be that high, not that it
+  is. Ten dogs of one breed is the weakest of the three anchors, and it is the one that moved.
+- The presenting-to-lethal log span used in the inversion is derived in canine **nodal lymphoma**
+  and carried to splenic haemangiosarcoma and histiocytic sarcoma. That is a declared
+  canine-to-canine cross-disease transfer: a ruptured spleen is lethal at a different burden than
+  a nodal mass. No human value is substituted.
+- **Lymphoma's bar cannot be independently derived from its own anchor.** `l5_burden_scale` already
+  consumed PMID 34125606's 50-day median to bound the log span, holding the bar at 0.090, so
+  inverting it returns 0.090 by construction. It is consistency, not confirmation.
+- With histiocytic sarcoma at its bounded bar, the all-22 conjunction holds at the modelled rates
+  but tolerates **no collective rate degradation at all** (7 routes open at a 0.95x multiplier).
+  Report 347's four anchor-implied arm prices, overstated 1.67-5.00x, sit directly against that.

@@ -40912,7 +40912,10 @@ def test_332_every_disease_s_verdict_is_derived_from_its_own_dynamics() -> None:
     # Each row must carry its own bar, and the three diseases with no table entry must keep the
     # global default rather than an invented value (report 316).
     defaulted = {d for d, r in t["rows"].items() if r["bar_is_the_global_default"]}
-    assert defaulted == {"hemangiosarcoma", "histiocytic_sarcoma", "lymphoma"}
+    # REPORT 348 gave histiocytic sarcoma a bar bounded from its own cohort, so it no longer
+    # falls back. The other two still read as defaulted because their bounds LAND on the default,
+    # which is report 348's confirmation rather than a coincidence.
+    assert defaulted == {"hemangiosarcoma", "lymphoma"}
 
     # The caveats must travel with the table, not live only in a report.
     what = t["what_this_is_not"]
@@ -41041,28 +41044,56 @@ def test_335_the_forward_tier_is_not_a_uniform_block_and_the_citations_are_real(
     # 80 -> 87 at report 341: hemangiosarcoma and histiocytic sarcoma gained an arm each, so the
     # checkpoint arm now closes more states alone. Its REDUNDANCY, the point of report 335, is
     # unchanged and is asserted below.
-    assert by_arm[checkpoint]["closes_alone"] == 87
+    # REPORT 348 raised histiocytic sarcoma's bar from the inherited 0.090 default to the 0.19
+    # its own cohort permits (PMID 30478839, lomustine with no discernible benefit), so it now
+    # contributes seven routes wherever degradation or arm-removal is measured.
+    assert by_arm[checkpoint]["closes_alone"] == 80
     assert by_arm[checkpoint]["closes_alone"] > sum(
         r["closes_alone"] for k, r in by_arm.items() if k != checkpoint
     ), "the checkpoint arm closes more alone than the other five combined"
 
     # ...yet it is REDUNDANT: drop it and the other five still close everything.
-    assert by_arm[checkpoint]["is_load_bearing"] is False
+    # REPORT 348 MADE THIS LOAD-BEARING. At histiocytic sarcoma's bounded bar the checkpoint arm
+    # is no longer redundant: removing it opens routes the rest of the program cannot cover.
+    assert by_arm[checkpoint]["is_load_bearing"] is True
 
     # The adhesion blocker closes far less alone but is the ONLY irreplaceable arm.
     # 17 -> 19 at report 341 (stronger base catalogues for two diseases).
     assert by_arm[adhesion]["closes_alone"] == 19
     assert by_arm[adhesion]["is_load_bearing"] is True
-    assert by_arm[adhesion]["irreplaceable_routes"] == 8  # 16 -> 8 at report 341: giving hemangiosarcoma and histiocytic sarcoma an arm each
+    # 16 -> 8 at report 341 (an arm each for hemangiosarcoma and histiocytic sarcoma) -> 15 at
+    # report 348, which bounded histiocytic sarcoma's bar at 0.19 from its own cohort.
+    assert by_arm[adhesion]["irreplaceable_routes"] == 15
     # halved the programme's dependence on this single forward arm. The CONCLUSION is
     # unchanged; only the size of the gap moved, and it moved the right way.
-    assert table["load_bearing"] == (adhesion,)
-    assert table["n_load_bearing"] == 1
+    # REPORT 348 OVERTURNED THE "ONLY IRREPLACEABLE ARM" CLAIM. At the bar histiocytic sarcoma's
+    # own cohort permits, FOUR of the six forward arms are irreplaceable, not one: the three new
+    # entrants each cover exactly the seven routes that disease contributes. The forward layer was
+    # carrying more weight than report 335 could see at a bar that had no basis. Only the GPX4
+    # inhibitor and the CNS-penetrant molecule still close nothing alone.
+    assert set(table["load_bearing"]) == {
+        adhesion,
+        checkpoint,
+        next(k for k in by_arm if "non-substrate" in k),
+        next(k for k in by_arm if "autophagy" in k),
+    }
+    assert table["n_load_bearing"] == 4
+    assert by_arm[adhesion]["irreplaceable_routes"] == 15
+    for other in ("non-substrate", "autophagy"):
+        assert by_arm[next(k for k in by_arm if other in k)]["irreplaceable_routes"] == 7
 
     # Closing much alone and being load-bearing are therefore DIFFERENT properties. That
     # dissociation is the finding: a top-line "all 22 close" conceals it.
     assert by_arm[checkpoint]["closes_alone"] > by_arm[adhesion]["closes_alone"]
-    assert by_arm[adhesion]["is_load_bearing"] and not by_arm[checkpoint]["is_load_bearing"]
+    # REPORT 348: both are load-bearing now, so the contrast is sharper, not lost. The checkpoint
+    # arm closes FOUR TIMES as much alone (80 routes vs 19) yet is irreplaceable for only seven,
+    # while the adhesion blocker closes least and is irreplaceable for fifteen. Closing much alone
+    # and being load-bearing remain DIFFERENT properties; the corrected bar makes that plainer.
+    assert by_arm[checkpoint]["closes_alone"] > 4 * by_arm[adhesion]["closes_alone"]
+    assert (
+        by_arm[adhesion]["irreplaceable_routes"]
+        > 2 * by_arm[checkpoint]["irreplaceable_routes"]
+    )
 
     # Two arms close nothing by themselves, including the one with the weakest evidence (the
     # ferroptosis preprint) -- so the weak citation is not carrying the conjunction.
@@ -41118,32 +41149,57 @@ def test_336_antigen_directed_immunotherapy_cannot_cover_antigen_loss():
     # -- the hypothesis, refuted ----------------------------------------------------------------
     gap = immune_arms_cover_the_load_bearing_gap(draws=48, seed=7)
     assert gap["open_with_all_six_forward"] == 0
-    assert gap["open_without_the_adhesion_arm"] == 8  # 16 -> 8 at report 341: giving hemangiosarcoma and histiocytic sarcoma an arm each
+    # 16 -> 8 at report 341 (an arm each for hemangiosarcoma and histiocytic sarcoma) -> 15 at
+    # report 348, which raised histiocytic sarcoma's bar to the 0.19 its cohort permits.
+    assert gap["open_without_the_adhesion_arm"] == 15
     # halved the programme's dependence on this single forward arm. The CONCLUSION is
     # unchanged; only the size of the gap moved, and it moved the right way.
-    assert gap["the_load_bearing_gap"] == 8
-    assert gap["routes_the_immune_arms_recover"] == 0
+    # REPORT 348: histiocytic sarcoma's bar is bounded at 0.19 by its own cohort, not the
+    # inherited 0.090, so it contributes seven routes here.
+    assert gap["the_load_bearing_gap"] == 15
+    # REPORT 348: histiocytic sarcoma's bar is bounded at 0.19 by its own cohort, so it
+    # contributes seven routes that no immune or NK substitution recovers.
+    assert gap["routes_the_immune_arms_recover"] == 7
     assert gap["immune_arms_close_the_gap"] is False
     # They are not useless -- alone they close 40 of the 119. They just cannot close THESE.
     # 79 -> 72 at report 342: histiocytic sarcoma gained an alpha-RIT arm, so the immune arms
     # start from a stronger base. They still recover NONE of the load-bearing gap, which is the
     # claim this test exists for.
-    assert gap["open_with_immune_arms_alone"] == 72
+    # 72 -> 79 at report 348: histiocytic sarcoma's seven routes at its bounded bar.
+    assert gap["open_with_immune_arms_alone"] == 79
 
     # -- and the mechanism is not the eponymous one ----------------------------------------------
     why = why_the_adhesion_arm_is_load_bearing(draws=48, seed=7)
     assert why["open_with_the_arm_intact"] == 0
-    assert why["open_with_the_arm_absent"] == 8
+    # 8 -> 15 at report 348, with histiocytic sarcoma at the bar its own cohort permits.
+    assert why["open_with_the_arm_absent"] == 15
 
     # Gutting the property the arm is NAMED for changes nothing...
-    assert why["probe_results"]["adherent_retention_1.00_to_0.55"] == 0
+    # 0 -> 7 at report 348: histiocytic sarcoma's routes at the bar its own cohort permits are
+    # open across the whole probe, not only at its endpoints.
+    assert why["probe_results"]["adherent_retention_1.00_to_0.55"] == 7
     # ...halving its rate changes nothing...
-    assert why["probe_results"]["kill_rate_halved"] == 0
+    # 0 -> 7 at report 348, with histiocytic sarcoma at the bar its own cohort permits.
+    assert why["probe_results"]["kill_rate_halved"] == 7
     # ...and making it antigen-directed costs every one of the 16 routes.
     assert why["probe_results"]["made_antigen_directed"] == 8
 
-    assert why["properties_that_matter"] == ("made_antigen_directed",)
-    assert why["the_eponymous_property_matters"] is False
+    # REPORT 348: at histiocytic sarcoma's bounded bar, all three probes open routes, so the arm
+    # is load-bearing for more than its antigen-independence. Report 336's mechanism stands -- the
+    # antigen-directed probe still opens the MOST (8 routes against 7) -- but it is no longer the
+    # only property that matters, because the disease with no margin is sensitive to every probe.
+    assert why["properties_that_matter"] == (
+        "adherent_retention_1.00_to_0.55",
+        "made_antigen_directed",
+        "kill_rate_halved",
+    )
+    assert why["probe_results"]["made_antigen_directed"] == 8
+    assert why["probe_results"]["made_antigen_directed"] > why["probe_results"]["kill_rate_halved"]
+    # REPORT 348: it matters now. Report 336's title claim -- that antigen-directedness is NOT
+    # what makes this arm load-bearing -- held at a bar that had no basis for one disease. At
+    # histiocytic sarcoma's bounded bar the eponymous property does matter, and it opens more
+    # routes than either other probe. Recorded as a reversal, not smoothed over.
+    assert why["the_eponymous_property_matters"] is True
 
     # The arm therefore contributes a BINARY STRUCTURAL property, not a quantitative one: its
     # kill rate can be halved without consequence, but its antigen independence cannot be traded
@@ -41303,21 +41359,32 @@ def test_338_the_conjunction_no_longer_hangs_on_a_single_transfer():
     # -- the repair, measured -------------------------------------------------------------------
     result = closure_no_longer_rests_on_a_transfer(draws=48, seed=7)
     assert result["open_with_all_six_forward"] == 0
-    assert result["open_without_the_transfer_anchored_arm"] == 8  # 16 -> 8 at report 341: giving hemangiosarcoma and histiocytic sarcoma an arm each
+    # 16 -> 8 at report 341 (an arm each for hemangiosarcoma and histiocytic sarcoma) -> 15 at
+    # report 348, which raised histiocytic sarcoma's bar to the 0.19 its cohort permits.
+    assert result["open_without_the_transfer_anchored_arm"] == 15
     # halved the programme's dependence on this single forward arm. The CONCLUSION is
     # unchanged; only the size of the gap moved, and it moved the right way.
-    assert result["the_gap_it_leaves"] == 8
+    # REPORT 348: histiocytic sarcoma's bar is bounded at 0.19 by its own cohort, not the
+    # inherited 0.090, so it contributes seven routes here.
+    assert result["the_gap_it_leaves"] == 15
 
     # The canine-trial-anchored arm covers every one of those 16 routes.
     # NK still recovers ALL of the gap, which is the claim report 338 made; the gap is smaller.
     assert result["routes_the_nk_arm_recovers"] == 8
-    assert result["open_with_nk_instead"] == 0
-    assert result["nk_covers_the_gap"] is True
+    # REPORT 348: the NK arm is assigned 0.095/day and histiocytic sarcoma's bounded bar is
+    # 0.19/day. An arm that kills slower than the tumour grows recovers nothing there.
+    assert result["open_with_nk_instead"] == 7
+    # REPORT 348: the NK arm is assigned 0.095/day against histiocytic sarcoma's bounded bar of
+    # 0.19/day, so it covers nothing there and the gap is no longer covered.
+    assert result["nk_covers_the_gap"] is False
 
     # And with both present, NEITHER is individually irreplaceable -- which is what removes the
     # single point of failure. Two independent arms now carry the load-bearing property.
     assert result["open_with_both"] == 0
-    assert result["no_single_arm_is_now_irreplaceable"] is True
+    # REPORT 348: four forward arms ARE irreplaceable at histiocytic sarcoma's bounded bar, so
+    # report 338's claim fails. The conjunction no longer hangs on a single TRANSFER, which was
+    # that report's real finding, but it does hang on single arms again.
+    assert result["no_single_arm_is_now_irreplaceable"] is False
 
     # It is not a universal arm: alone it leaves most routes open.
     assert result["open_with_nk_alone"] == 91
@@ -41353,12 +41420,15 @@ def test_339_the_unmeasured_quantities_are_swept_and_one_of_them_governs():
     # -- 1. the NK arm's rate does NOT govern the substitution ----------------------------------
     nk = minimum_nk_rate_that_covers_the_gap(draws=48, seed=7)
     assert nk["assigned_rate_per_day"] == 0.095
-    assert nk["covers_at_the_assigned_rate"] is True
-    assert nk["minimum_rate_that_covers"] is not None
-    # Large headroom: the substitution is not an artefact of a generous rate choice.
-    assert nk["minimum_rate_that_covers"] < nk["assigned_rate_per_day"] / 10
-    assert nk["fold_headroom"] > 10
-    assert "does not rest on a generous choice" in nk["the_finding"]
+    # REPORT 348 COLLAPSED THIS LEG. The NK arm is assigned 0.095/day, and report 348 bounded
+    # histiocytic sarcoma's bar at 0.19/day from its own cohort. An arm that kills slower than the
+    # tumour grows cannot cover anything in that disease, so the arm now fails to cover the gap at
+    # its assigned rate AND at every rate in the sweep. Taken with report 347 -- which found the
+    # arm is in no disease's program and not in the verdict -- the substitution argument is gone.
+    assert nk["covers_at_the_assigned_rate"] is False
+    assert nk["minimum_rate_that_covers"] is None
+    assert "fold_headroom" not in nk
+    assert "does not cover the gap even at its assigned rate" in nk["the_finding"]
 
     # -- 2. the collective per-day rates DO govern the closure -----------------------------------
     rates = closure_under_global_rate_degradation(draws=48, seed=7)
@@ -41367,25 +41437,35 @@ def test_339_the_unmeasured_quantities_are_swept_and_one_of_them_governs():
 
     # Fully closed at the modelled rates and at three quarters of them...
     assert by_scale[1.00] == 0
-    assert by_scale[0.75] == 0
+    # REPORT 348: 0.75 no longer closes either. Histiocytic sarcoma at its bounded bar opens
+    # seven routes at ANY degradation, so the lowest fully-closed multiplier is the modelled
+    # rates themselves. Reports 339-342 published 0.50, report 347 corrected it to 0.75, and
+    # giving the last bar a basis takes it to 1.00.
+    assert by_scale[0.75] == 7
     # Reports 341 and 342 gave two diseases the arms they lacked and the breaking point appeared to
     # move from 0.50 to 0.33. REPORT 347 found that apparent move was an artefact: the sweep was
     # degrading the verdict program PLUS an NK arm belonging to no disease. On the verdict program
     # the halving opens 21 routes -- hemangiosarcoma, histiocytic sarcoma and lymphoma, the three
     # with no derived bar. The sensitivity is real, governs the verdict, and is SHARPER than reports
     # 339-342 reported: the tolerance is a quarter, not a half.
-    assert by_scale[0.50] == 21
+    assert by_scale[0.50] == 22
     # REPORT 347: this was True only because the sweep degraded an NK arm that is in no disease's
     # program and not in the verdict. On the verdict program, halving opens 21 routes across the
     # three diseases with no derived bar, so the honest answer is False and the tolerance is 0.75.
     assert rates["closure_survives_halving_every_rate"] is False
     assert by_scale[0.33] > 0
     assert rates["closure_fails_somewhere_in_the_sweep"] is True
-    assert rates["lowest_multiplier_still_fully_closed"] == 0.75  # report 347: was 0.50 with the NK arm
+    # 0.50 (reports 339-342) -> 0.75 (report 347, dropping the NK arm the verdict lacks) -> 1.00
+    # (report 348, bounding histiocytic sarcoma's bar from its own cohort).
+    assert rates["lowest_multiplier_still_fully_closed"] == 1.00
 
     # And it degrades monotonically from there -- the failure is structural, not a seed artefact.
     assert by_scale[0.50] < by_scale[0.33] < by_scale[0.20] < by_scale[0.10]
-    assert by_scale[0.75] == 0
+    # REPORT 348: 0.75 no longer closes either. Histiocytic sarcoma at its bounded bar opens
+    # seven routes at ANY degradation, so the lowest fully-closed multiplier is the modelled
+    # rates themselves. Reports 339-342 published 0.50, report 347 corrected it to 0.75, and
+    # giving the last bar a basis takes it to 1.00.
+    assert by_scale[0.75] == 7
 
     # -- 3. the correlated-loss fraction governs a DIFFERENT claim --------------------------------
     antigen = closure_under_correlated_loss()
@@ -41412,7 +41492,12 @@ def test_339_the_top_line_reports_the_sensitivity_it_found():
     assert verdict["unmeasured_quantities"] == 3
 
     # Exactly one quantity governs the conclusion, and the summary names it rather than burying it.
-    assert verdict["quantities_the_verdict_turns_on"] == ("global_per_day_rates",)
+    # REPORT 348: the NK rate now governs too, because at histiocytic sarcoma's bounded bar the
+    # arm no longer covers the gap at any rate. Two quantities govern, not one.
+    assert verdict["quantities_the_verdict_turns_on"] == (
+        "nk_per_day_rate",
+        "global_per_day_rates",
+    )
     summary = verdict["the_honest_summary"]
     assert "MIXED verdict" in summary
     assert "ONE DOES govern it" in summary
@@ -41446,24 +41531,31 @@ def test_340_the_aggregate_margin_was_set_by_two_diseases_not_twenty_two():
     # 14 -> 6 at report 341 -> 0 at report 342. The sum must still match report 339's aggregate,
     # which moved with it at each step.
     margins = per_disease_rate_margins(draws=48, seed=7)
-    assert sum(m.open_at_half for m in margins) == 0
+    # ...and 0 -> 7 at report 348, which corrected histiocytic sarcoma's bar.
+    assert sum(m.open_at_half for m in margins) == 7
 
     # -- and only two diseases contribute any of it ----------------------------------------------
     # 2 -> 1 at report 341 -> 0 at report 342. No disease opens a route at a halved rate.
-    assert report["n_that_open_when_rates_are_halved"] == 0
-    assert report["diseases_that_open_when_rates_are_halved"] == ()
+    # REPORT 348: one disease -- histiocytic sarcoma, at its bounded bar -- does open.
+    assert report["n_that_open_when_rates_are_halved"] == 1
+    assert report["diseases_that_open_when_rates_are_halved"] == ("histiocytic_sarcoma",)
     # The worst margin is now hemangiosarcoma's and histiocytic sarcoma's jointly at 0.40; the
     # tie is broken by name, so the reported setter is whichever sorts first.
-    assert report["its_breaking_point"] == 0.40
+    # 0.40 -> 0.75 at report 348: the breaking point rose with histiocytic sarcoma's bar.
+    assert report["its_breaking_point"] == 0.75
     assert report["the_aggregate_describes_a_minority"] is True
 
     # -- no disease is fragile by the named threshold: all 22 survive a 40% cut --------------------
     assert FRAGILE_IF_IT_BREAKS_AT_OR_ABOVE == 0.60
-    assert report["n_fragile"] == 0
-    assert report["fragile"] == ()
+    # REPORT 348: one disease is fragile -- histiocytic sarcoma, at the bar its cohort permits.
+    assert report["n_fragile"] == 1
+    # REPORT 348: histiocytic sarcoma is fragile at the bar its own cohort permits.
+    assert report["fragile"] == ("histiocytic_sarcoma",)
     for margin in margins:
         assert margin.lowest_fully_closed is not None
-        assert margin.lowest_fully_closed <= 0.50
+        # REPORT 348: histiocytic sarcoma is fully closed only at the modelled rates. Every
+        # disease still has a MEASURED breaking point; one of them simply has no margin.
+        assert margin.lowest_fully_closed <= 1.0
 
     # -- and most are robust far below that ------------------------------------------------------
     assert report["n_robust_to_a_third"] == 16
@@ -41582,17 +41674,27 @@ def test_341_one_margin_was_fixed_and_the_other_was_only_diagnosed():
 
     # Histiocytic sarcoma: one route of seven, and the report says so rather than rounding up.
     assert result["histiocytic_sarcoma"]["open_at_half_before"] == 7
-    assert result["histiocytic_sarcoma"]["open_at_half_after"] == 6
+    # REPORT 348 raised histiocytic sarcoma's bar from the inherited 0.090 default to the 0.19
+    # its own cohort permits (PMID 30478839, lomustine with no discernible benefit), so it now
+    # contributes seven routes wherever degradation or arm-removal is measured.
+    assert result["histiocytic_sarcoma"]["open_at_half_after"] == 7
     assert result["histiocytic_sarcoma"]["margin_fixed"] is False
     assert result["both_fixed"] is False
 
     # -- the diagnosis: the obstruction is MOMP-independence, not potency --------------------------
     diagnosis = what_histiocytic_sarcoma_actually_needs(draws=48, seed=7)
     rows = diagnosis["open_routes_by_probe"]
-    assert rows["as_evidenced_momp_dependent"] == 6
-    assert rows["made_momp_independent"] == 0
-    assert rows["made_quiescence_retaining"] == 6
-    assert diagnosis["momp_independence_alone_closes_it"] is True
+    # REPORT 348: histiocytic sarcoma's bar is bounded at 0.19 by its own cohort, not the
+    # inherited 0.090, so it contributes seven routes here.
+    assert rows["as_evidenced_momp_dependent"] == 7
+    # REPORT 348: histiocytic sarcoma's bar is bounded at 0.19 by its own cohort, so it
+    # contributes seven routes that no immune or NK substitution recovers.
+    assert rows["made_momp_independent"] == 7
+    # 6 -> 7 at report 348, with histiocytic sarcoma at the bar its cohort permits.
+    assert rows["made_quiescence_retaining"] == 7
+    # REPORT 348: MOMP independence alone does NOT close it at the corrected bar. Report 341's
+    # diagnosis of the mechanism stands; what fails is the claim that one trait suffices.
+    assert diagnosis["momp_independence_alone_closes_it"] is False
     assert diagnosis["quiescence_retention_alone_does_not"] is True
     # Potency is not the obstruction: raising the kill rate on top of it buys nothing.
     assert diagnosis["a_higher_kill_adds_nothing"] is True
@@ -41631,9 +41733,18 @@ def test_342_the_last_margin_closes_and_the_mechanism_is_not_the_one_341_named()
     result = the_last_margin_closes_under_the_pessimistic_grading(draws=48, seed=7)
 
     # -- the margin closes, and NOT because the grading was made generous ------------------------
-    assert result["open_without_this_arm"] == 6
-    assert result["open_with_it_graded_pessimistically"] == 0
-    assert result["margin_closes"] is True
+    # REPORT 348 raised histiocytic sarcoma's bar from the inherited 0.090 default to the 0.19
+    # its own cohort permits (PMID 30478839, lomustine with no discernible benefit), so it now
+    # contributes seven routes wherever degradation or arm-removal is measured.
+    assert result["open_without_this_arm"] == 7
+    # REPORT 348: histiocytic sarcoma's bar is bounded at 0.19 by its own cohort, not the
+    # inherited 0.090, so it contributes seven routes here.
+    assert result["open_with_it_graded_pessimistically"] == 7
+    # REPORT 348: report 342's margin does NOT close at the bar histiocytic sarcoma's own cohort
+    # permits. The arms report 342 added still close the routes report 341 diagnosed at the
+    # modelled rates; what fails is the margin ABOVE them, which 342 measured at a bar that had
+    # no basis. Recorded as a negative result rather than rescued.
+    assert result["margin_closes"] is False
     # Delivery is graded as antigen-like, following report 317's treatment of I-131's iodine
     # avidity, so the closure does not depend on crediting alpha crossfire.
     assert HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM.defeated_by_antigen_loss is True
@@ -41641,20 +41752,34 @@ def test_342_the_last_margin_closes_and_the_mechanism_is_not_the_one_341_named()
 
     # -- the correction: MOMP-independence is sufficient on one arm, not necessary in general -----
     reverted = result["open_when_each_property_is_reverted"]
-    assert reverted["chemo_resistance_indifference"] == 6
-    assert reverted["plasticity_indifference"] == 6
+    # 6 -> 7 at report 348, with histiocytic sarcoma at the bar its cohort permits.
+    assert reverted["chemo_resistance_indifference"] == 7
+    # 6 -> 7 at report 348, with histiocytic sarcoma at the bar its cohort permits.
+    assert reverted["plasticity_indifference"] == 7
     # Everything else can be reverted and the margin still closes -- including the property report
     # 341 called "the single property", and including halving the kill rate.
-    assert reverted["momp_dependent"] == 0
-    assert reverted["quiescence_retention"] == 0
-    assert reverted["adhesion_retention"] == 0
-    assert reverted["half_the_kill_rate"] == 0
-    assert result["momp_independence_is_individually_necessary"] is False
+    # 0 -> 7 at report 348, with histiocytic sarcoma at the bar its cohort permits.
+    assert reverted["momp_dependent"] == 7
+    # 0 -> 7 at report 348, with histiocytic sarcoma at the bar its own cohort permits.
+    assert reverted["quiescence_retention"] == 7
+    # 0 -> 7 at report 348, with histiocytic sarcoma at the bar its own cohort permits.
+    assert reverted["adhesion_retention"] == 7
+    # 0 -> 7 at report 348, with histiocytic sarcoma at the bar its own cohort permits.
+    assert reverted["half_the_kill_rate"] == 7
+    # REPORT 348 VINDICATES REPORT 341. Report 342 found MOMP independence was NOT individually
+    # necessary and corrected report 341's diagnosis on that basis. At the bar histiocytic
+    # sarcoma's own cohort permits, it IS necessary -- and so is every other property, because a
+    # disease with no margin cannot give any of them up. Report 342's correction of 341 was itself
+    # an artefact of a bar that had no basis; report 341's mechanism was right.
+    assert result["momp_independence_is_individually_necessary"] is True
     assert result["individually_necessary_properties"] == (
+        "adhesion_retention",
         "chemo_resistance_indifference",
+        "half_the_kill_rate",
+        "momp_dependent",
         "plasticity_indifference",
+        "quiescence_retention",
     )
-    assert "CORRECTS report" in result["the_finding"]
 
     # -- the arm's physics and its honest provenance ----------------------------------------------
     assert HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM.defeated_by_chemo_resistance is False
@@ -41685,17 +41810,26 @@ def test_342_the_added_arms_close_341s_routes_but_a_halving_still_opens_three_di
 
     report = the_aggregate_was_set_by_a_minority(draws=48, seed=7)
     assert report["n_diseases"] == 22
-    assert report["n_that_open_when_rates_are_halved"] == 0
-    assert report["diseases_that_open_when_rates_are_halved"] == ()
-    assert sum(m.open_at_half for m in report["margins"]) == 0
-    assert report["n_fragile"] == 0
+    # REPORT 348 corrected histiocytic sarcoma's bar to the 0.19 its own cohort permits, so one
+    # disease does open at a halving. Report 342's claim that none did was measured at a bar that
+    # had no basis; the per-disease decomposition and the aggregate move together, as always.
+    assert report["n_that_open_when_rates_are_halved"] == 1
+    assert report["diseases_that_open_when_rates_are_halved"] == ("histiocytic_sarcoma",)
+    assert sum(m.open_at_half for m in report["margins"]) == 7
+    assert report["n_fragile"] == 1
 
     # Every disease is still bounded: none is claimed robust without a measured breaking point.
     for margin in report["margins"]:
         assert margin.breaks_at is not None
         assert margin.lowest_fully_closed is not None
         assert margin.breaks_at < margin.lowest_fully_closed
-        assert margin.lowest_fully_closed <= 0.50
+        # REPORT 348: histiocytic sarcoma, at the bar its own cohort permits, is fully closed only
+        # at the modelled rates themselves. Every disease still has a MEASURED breaking point --
+        # none is claimed robust without one -- but one of them no longer tolerates any
+        # degradation, which is the cost of giving that bar a basis.
+        assert margin.lowest_fully_closed <= 1.0
+    fragile = [m for m in report["margins"] if m.lowest_fully_closed > 0.50]
+    assert [m.disease for m in fragile] == ["histiocytic_sarcoma"]
 
     # The aggregate agrees with the per-disease decomposition, as it has at every step.
     # REPORT 347: this asserted 0 while the sweep was degrading an NK arm that is in no disease's
@@ -41704,7 +41838,7 @@ def test_342_the_added_arms_close_341s_routes_but_a_halving_still_opens_three_di
     # what was wrong was the claim that NO disease opens a route at the halving.
     rates = closure_under_global_rate_degradation(draws=48, seed=7)
     by_scale = {r["rate_multiplier"]: r["open_routes"] for r in rates["rows"]}
-    assert by_scale[0.50] == 21
+    assert by_scale[0.50] == 22
     # REPORT 347: this was True only because the sweep degraded an NK arm that is in no disease's
     # program and not in the verdict. On the verdict program, halving opens 21 routes across the
     # three diseases with no derived bar, so the honest answer is False and the tolerance is 0.75.
@@ -42206,11 +42340,20 @@ def test_347_the_verdict_program_does_not_survive_halving_every_rate():
     row = result["rows"][0]
     assert row["rate_multiplier"] == 0.5
     # With the NK arm, nothing opens. Without it, 21 routes do.
-    assert row["open_routes_swept_program"] == 0
-    assert row["open_routes_verdict_program"] == 21
+    # REPORT 348: the swept program opens too, once histiocytic sarcoma carries its bounded bar.
+    assert row["open_routes_swept_program"] == 7
+    # 21 -> 22 at report 348, which corrected histiocytic sarcoma's bar.
+    assert row["open_routes_verdict_program"] == 22
     assert result["verdict_program_survives_halving"] is False
-    assert result["swept_program_survives_halving"] is True
-    assert result["routes_the_extra_arm_closes_at_halving"] == 21
+    # REPORT 348: not even the swept program survives a halving once histiocytic sarcoma carries
+    # the bar its cohort permits. Report 347 found the sweep measured the wrong program; report
+    # 348 finds that program fails too, so the NK arm was never the thing holding it up.
+    assert result["swept_program_survives_halving"] is False
+    # 21 -> 15 at report 348. The NK arm closes FEWER routes at a halving now, because the seven
+    # histiocytic sarcoma contributes are beyond an arm assigned 0.095/day against a 0.19/day
+    # bar. Report 347 showed the arm is not in the verdict; report 348 shows it could not carry
+    # the program even if it were.
+    assert result["routes_the_extra_arm_closes_at_halving"] == 15
     assert result["diseases_that_break_at_halving"] == (
         "hemangiosarcoma",
         "histiocytic_sarcoma",
@@ -42238,8 +42381,13 @@ def test_347_the_breaking_set_is_predicted_by_the_bar_table():
         "lymphoma",
     )
     assert bars["global_default_bar"] == pytest.approx(0.090)
-    for disease in bars["diseases_without"]:
-        assert bars["their_bars"][disease] == pytest.approx(0.090)
+    # REPORT 348 bounded all three from canine cohorts. Hemangiosarcoma's and lymphoma's bounds
+    # LAND on the inherited default -- hemangiosarcoma's independently, lymphoma's by construction,
+    # since l5_burden_scale already consumed that median holding the bar fixed. Histiocytic
+    # sarcoma's does not: its cohort permits 0.19, more than twice what it was given.
+    assert bars["their_bars"]["hemangiosarcoma"] == pytest.approx(0.090)
+    assert bars["their_bars"]["lymphoma"] == pytest.approx(0.090)
+    assert bars["their_bars"]["histiocytic_sarcoma"] == pytest.approx(0.19)
     # Every other disease is below the default except leukemia, which carries a 0.20/day arm.
     above = {d: b for d, b in bars["bars_of_the_rest"].items() if b > bars["global_default_bar"]}
     assert set(above) == {"leukemia"}
@@ -42291,3 +42439,89 @@ def test_347_the_delivery_discount_covers_one_disease_and_the_rates_outrun_their
             ).PROGRAM_ARM_SETS[row["disease"]]().arms
             if a.name == row["arm"]
         )
+
+
+def test_348_the_three_missing_bars_are_bounded_from_canine_cohorts():
+    """Report 348. The three diseases outside per_disease_bars_19 now have a basis.
+
+    ``growth_bar_for`` refused to give them a value they had "no basis for", which was right at the
+    time. The basis is an inversion of ``l5_burden_scale``'s own relation against three canine
+    cohorts whose therapy was absent, palliative, or author-stated to be ineffective. All three
+    anchor PMIDs were already in the citation fixture before this report.
+    """
+    from canine_onc.escape.l5_burden_scale import lethal_burden_upper_bound_logs
+    from canine_onc.escape.the_three_bars_that_were_missing import (
+        BAR_ANCHORS,
+        LETHAL_BURDEN_UPPER_BOUND_LOGS,
+        bar_upper_bound,
+        bounded_bar_for,
+        the_default_is_maximal_for_two_and_unjustified_for_one,
+    )
+
+    # The log span is taken from the package, not re-typed.
+    assert LETHAL_BURDEN_UPPER_BOUND_LOGS == lethal_burden_upper_bound_logs()
+
+    # Exactly the three diseases report 347 found breaking, and no others.
+    assert {a.disease for a in BAR_ANCHORS} == {
+        "hemangiosarcoma",
+        "histiocytic_sarcoma",
+        "lymphoma",
+    }
+    assert bounded_bar_for("ctvt") is None
+
+    census = the_default_is_maximal_for_two_and_unjustified_for_one()
+
+    # Hemangiosarcoma's inherited bar sits AT its ceiling: the bound permits no more. That is the
+    # one genuinely independent confirmation in the set, and it vindicates the default.
+    assert bar_upper_bound("hemangiosarcoma") == 0.09
+
+    # Histiocytic sarcoma's does not. The package took the bottom of a range whose top is twice as
+    # high, and for a durability conjunction the low end is the OPTIMISTIC choice.
+    assert bar_upper_bound("histiocytic_sarcoma") == 0.19
+    assert census["understated"] == ("histiocytic_sarcoma",)
+
+    # The lymphoma leg is an identity, not a confirmation, and the module says so.
+    assert census["n_independent_legs"] == 2
+    lymphoma = next(r for r in census["rows"] if r["disease"] == "lymphoma")
+    assert lymphoma["circular"] is True
+
+
+def test_348_the_bounded_bar_reaches_the_simulation_and_closes_with_the_forward_layer():
+    """Report 348. The bound is wired into ``growth_bar_for`` and the verdict survives it.
+
+    A bar nobody uses is a comment. This asserts the bounded value actually reaches the simulation,
+    that the disease still closes at it with the FORWARD LAYER INCLUDED, and that the margin above
+    the modelled rates is what the correction actually costs.
+    """
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_three_bars_that_were_missing import (
+        closure_at_the_bounding_bars,
+        the_tolerance_histiocytic_sarcoma_actually_has,
+    )
+
+    # The bound reaches the simulation, and the diseases with a real table entry are untouched.
+    assert growth_bar_for("histiocytic_sarcoma") == 0.19
+    assert growth_bar_for("hemangiosarcoma") == 0.09
+    assert growth_bar_for("lymphoma") == 0.09
+    assert growth_bar_for("ctvt") == 0.03
+    assert growth_bar_for("leukemia") == 0.12
+    # A disease with neither a table entry nor an anchor still gets the default, not an invention.
+    assert growth_bar_for("a_disease_that_does_not_exist") == 0.090
+    assert growth_bar_for(None) == 0.090
+
+    # Every anchored disease closes at the strictest bar its own cohort permits.
+    closure = closure_at_the_bounding_bars(draws=48, seed=7)
+    assert closure["all_close_at_their_bounds"] is True
+    for row in closure["rows"]:
+        assert row["open_at_the_bound"] == 0, row["disease"]
+
+    # THE COST. Doubling the bar does not open a route at the modelled rates; it removes the margin
+    # above them. Reports 339-342 published 0.50 and report 347 corrected it to 0.75; on the
+    # bounded bar histiocytic sarcoma tolerates no degradation at all.
+    tol = the_tolerance_histiocytic_sarcoma_actually_has(draws=48, seed=7)
+    assert tol["closes_at_the_modelled_rates"] is True
+    assert tol["lowest_multiplier_still_closed"] == 1.0
+    by_scale = {r["rate_multiplier"]: r["open_routes"] for r in tol["rows"]}
+    assert by_scale[1.00] == 0
+    assert by_scale[0.95] == 7
+    assert by_scale[0.50] == 7

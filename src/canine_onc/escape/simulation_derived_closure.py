@@ -118,7 +118,16 @@ def growth_bar_for(disease: str | None) -> float:
     try:
         return float(disease_bar(disease))
     except (KeyError, ValueError):
-        return _BAR
+        pass
+    # REPORT 348 SUPPLIED THE BASIS THIS DOCSTRING RECORDED AS ABSENT. The three diseases outside
+    # per_disease_bars_19 are now bounded from canine cohorts whose therapy was absent, palliative
+    # or author-stated to be ineffective, by inverting l5_burden_scale's own relation. Imported
+    # inside the function because that module reaches back into program_simulation for _BAR.
+    # Hemangiosarcoma's bound returns the default it already had; histiocytic sarcoma's does not.
+    from canine_onc.escape.the_three_bars_that_were_missing import bounded_bar_for
+
+    bounded = bounded_bar_for(disease)
+    return _BAR if bounded is None else float(bounded)
 
 
 def derived_route_status(

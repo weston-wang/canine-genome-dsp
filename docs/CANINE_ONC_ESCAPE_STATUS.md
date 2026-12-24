@@ -10864,3 +10864,30 @@ already at its bound as the control). `THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT
 `DELIVERY_CALIBRATION_COVERS_ONE_DISEASE_OF_TWENTY_TWO` state the two findings.
 `closure_robustness.closure_under_global_rate_degradation` now degrades the verdict program, so
 `closure_survives_halving_every_rate` is False and `lowest_multiplier_still_fully_closed` is 0.75.
+
+
+## Report 348 — the three bars that were missing
+
+`growth_bar_for` refused to give the three diseases outside `per_disease_bars_19` "a value they
+have no basis for". Report 348 supplies the basis by inverting `l5_burden_scale`'s own relation
+against three canine cohorts whose therapy was absent, palliative, or stated by their own authors
+to have achieved nothing.
+
+| disease | PMID | cohort | n | median | bound | verdict |
+|---|---|---|---|---|---|---|
+| lymphoma | 34125606 | prednisone alone, previously untreated (CLSO trial) | 109 | 50 d | 0.09 | circular — identity, not confirmation |
+| hemangiosarcoma | 26225611 | splenectomy alone | 154 | 1.6 mo | 0.09 | at its ceiling; confirms the default |
+| histiocytic_sarcoma | 30478839 | lomustine, no discernible benefit | 10 | 24 d | **0.19** | **2.11x understated** |
+
+All three anchor PMIDs were already in `data/pubmed_record_fixture.json` and cited elsewhere in the
+package. `per_disease_bars_19` is deliberately unmodified: its 19 bars are literature-informed
+consensus estimates, these three are cohort-anchored bounds, and merging the tables would blur the
+provenance distinction reports 345 and 346 were spent recovering. The bounds live in
+`the_three_bars_that_were_missing` and `growth_bar_for` consults it as a second lookup.
+
+Consequence, with the forward layer included at every step: every anchored disease closes at the
+strictest bar its cohort permits. Histiocytic sarcoma at 0.19 opens 0 routes at the modelled rates
+and 7 at a 0.95x multiplier, so the package's worst-case rate tolerance falls from report 347's
+0.75 to under five per cent. At that bar the antigen-independent NK arm (0.095/day) no longer
+covers the gap at its assigned rate or at any rate in the sweep — an arm cannot close a disease it
+grows slower than.
