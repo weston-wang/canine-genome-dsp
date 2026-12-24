@@ -10852,3 +10852,15 @@ unchanged to avoid double-counting, and
 bracket. `PROGRAM_ARM_SETS_IS_NOT_A_LICENSED_TIER` retires the tier language of reports 344-345, and
 `THE_ENGAGER_CLASS_IS_REFUSED_IN_ONE_REPORT_AND_CARRIED_IN_ANOTHER` reports the one surviving
 inconsistency OPEN.
+
+## Report 347 -- the robustness sweep
+
+`the_robustness_sweep_measured_the_wrong_program` holds `degradation_on_both_programs()` (verdict
+program vs the NK-augmented one the sweep was degrading: 0/0, 0/0, 21/0, 70/43, 135/123, 168/163 at
+multipliers 1.00 to 0.10), `the_three_that_break_are_the_three_without_a_bar()` (the breaking set
+equals the set `per_disease_bars_19` does not cover) and
+`the_arms_that_disagree_with_their_own_anchor()` (1.67x to 5.00x, with hemangiosarcoma's metronomic arm
+already at its bound as the control). `THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT_LACKS` and
+`DELIVERY_CALIBRATION_COVERS_ONE_DISEASE_OF_TWENTY_TWO` state the two findings.
+`closure_robustness.closure_under_global_rate_degradation` now degrades the verdict program, so
+`closure_survives_halving_every_rate` is False and `lowest_multiplier_still_fully_closed` is 0.75.

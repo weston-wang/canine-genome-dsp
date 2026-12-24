@@ -98,3 +98,24 @@ rather than retired: the closure still fails below ×0.40.
 - A closed margin in a modelled lattice is not a clinical result.
 - Margins are bracketed to one grid interval at `draws=48`.
 - Alpha-RIT in this setting would carry marrow toxicity that this lattice does not represent at all.
+
+
+---
+
+> ## Corrected at report 347
+>
+> This report's headline — *all 22 diseases survive a halving of every modelled rate, worst breaking
+> point 0.40* — was measured on the wrong arm set. `closure_under_global_rate_degradation` degraded
+> `FORWARD_CANDIDATE_ARMS + ANTIGEN_INDEPENDENT_CANINE_ARMS`, and the second is one arm — `FORWARD
+> radiotherapy-primed autologous NK transfer`, 0.095/day — that belongs to **no disease's program**
+> and is never added by `extend_with_forward_candidates`, so it is **not in the verdict**.
+>
+> On the verdict program, halving every rate opens **21 routes across three diseases**:
+> hemangiosarcoma, histiocytic sarcoma and lymphoma — exactly the three for which
+> `per_disease_bars_19` derives no bar, so they inherit the global 0.090/day default and have the
+> least headroom. The lowest fully-closed multiplier is **0.75, not 0.50**.
+>
+> **What stands:** this report's per-disease finding — that the alpha-emitter arm closes the routes
+> report 341 diagnosed in histiocytic sarcoma, under the pessimistic grading — is unaffected, and all
+> 22 diseases still close at the stated rates. **What was wrong:** the claim that no disease opens a
+> route at the halving, and the margin that claim implied.

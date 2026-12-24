@@ -41368,14 +41368,20 @@ def test_339_the_unmeasured_quantities_are_swept_and_one_of_them_governs():
     # Fully closed at the modelled rates and at three quarters of them...
     assert by_scale[1.00] == 0
     assert by_scale[0.75] == 0
-    # Reports 341 and 342 gave two diseases the arms they lacked, which moved the breaking point
-    # from 0.50 to 0.33 rather than removing it. The sensitivity is still real and still governs
-    # the verdict; what changed is how much collective error the closure tolerates.
-    assert by_scale[0.50] == 0
-    assert rates["closure_survives_halving_every_rate"] is True
+    # Reports 341 and 342 gave two diseases the arms they lacked and the breaking point appeared to
+    # move from 0.50 to 0.33. REPORT 347 found that apparent move was an artefact: the sweep was
+    # degrading the verdict program PLUS an NK arm belonging to no disease. On the verdict program
+    # the halving opens 21 routes -- hemangiosarcoma, histiocytic sarcoma and lymphoma, the three
+    # with no derived bar. The sensitivity is real, governs the verdict, and is SHARPER than reports
+    # 339-342 reported: the tolerance is a quarter, not a half.
+    assert by_scale[0.50] == 21
+    # REPORT 347: this was True only because the sweep degraded an NK arm that is in no disease's
+    # program and not in the verdict. On the verdict program, halving opens 21 routes across the
+    # three diseases with no derived bar, so the honest answer is False and the tolerance is 0.75.
+    assert rates["closure_survives_halving_every_rate"] is False
     assert by_scale[0.33] > 0
     assert rates["closure_fails_somewhere_in_the_sweep"] is True
-    assert rates["lowest_multiplier_still_fully_closed"] == 0.50
+    assert rates["lowest_multiplier_still_fully_closed"] == 0.75  # report 347: was 0.50 with the NK arm
 
     # And it degrades monotonically from there -- the failure is structural, not a seed artefact.
     assert by_scale[0.50] < by_scale[0.33] < by_scale[0.20] < by_scale[0.10]
@@ -41664,7 +41670,7 @@ def test_342_the_last_margin_closes_and_the_mechanism_is_not_the_one_341_named()
     assert "DELIVERY TARGET" in result["what_is_still_a_transfer"]
 
 
-def test_342_no_disease_opens_routes_when_every_modelled_rate_is_halved():
+def test_342_the_added_arms_close_341s_routes_but_a_halving_still_opens_three_diseases():
     """The condition reports 339-341 were chasing, across all 22 diseases at once.
 
     Report 339 found 14 routes open at a halved rate, report 340 traced them to two diseases,
@@ -41692,10 +41698,17 @@ def test_342_no_disease_opens_routes_when_every_modelled_rate_is_halved():
         assert margin.lowest_fully_closed <= 0.50
 
     # The aggregate agrees with the per-disease decomposition, as it has at every step.
+    # REPORT 347: this asserted 0 while the sweep was degrading an NK arm that is in no disease's
+    # program and not in the verdict. Corrected to the verdict program's own figure. Report 342's
+    # per-disease finding -- that the two arms it added closed the routes 341 diagnosed -- stands;
+    # what was wrong was the claim that NO disease opens a route at the halving.
     rates = closure_under_global_rate_degradation(draws=48, seed=7)
     by_scale = {r["rate_multiplier"]: r["open_routes"] for r in rates["rows"]}
-    assert by_scale[0.50] == 0
-    assert rates["closure_survives_halving_every_rate"] is True
+    assert by_scale[0.50] == 21
+    # REPORT 347: this was True only because the sweep degraded an NK arm that is in no disease's
+    # program and not in the verdict. On the verdict program, halving opens 21 routes across the
+    # three diseases with no derived bar, so the honest answer is False and the tolerance is 0.75.
+    assert rates["closure_survives_halving_every_rate"] is False
     # Report 339's finding is not retired, only moved: the closure still fails somewhere below.
     assert by_scale[0.33] > 0
 
@@ -42144,3 +42157,137 @@ def test_346_program_arm_sets_is_not_a_licensed_tier_and_one_inconsistency_survi
     assert "FLOOR" in engager.source
     assert "PMID:34497115" in THE_ENGAGER_CLASS_IS_REFUSED_IN_ONE_REPORT_AND_CARRIED_IN_ANOTHER
     assert "OPEN" in THE_ENGAGER_CLASS_IS_REFUSED_IN_ONE_REPORT_AND_CARRIED_IN_ANOTHER
+
+
+def test_347_the_robustness_sweep_certified_a_program_the_verdict_lacks():
+    """Report 347. One arm outside every program moved the published breaking point.
+
+    The verdict is program + six forward candidates. The sweep degraded that plus a seventh arm, so
+    the margin it certified was not the margin the verdict has.
+    """
+    from canine_onc.escape.antigen_independent_canine_arms import (
+        ANTIGEN_INDEPENDENT_CANINE_ARMS,
+    )
+    from canine_onc.escape.forward_candidate_arms import (
+        FORWARD_CANDIDATE_ARMS,
+        extend_with_forward_candidates,
+    )
+    from canine_onc.escape.the_robustness_sweep_measured_the_wrong_program import (
+        THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT_LACKS,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    # The extra set is one arm, and it is in no disease's program.
+    assert len(ANTIGEN_INDEPENDENT_CANINE_ARMS) == 1
+    nk = ANTIGEN_INDEPENDENT_CANINE_ARMS[0]
+    assert nk.name == "FORWARD radiotherapy-primed autologous NK transfer"
+    assert nk.kill_per_day == pytest.approx(0.095)
+    in_a_program = {a.name for f in PROGRAM_ARM_SETS.values() for a in f().arms}
+    assert nk.name not in in_a_program
+    # Nor is it added by the function that builds the verdict program.
+    verdict_arms = {a.name for a in extend_with_forward_candidates(PROGRAM_ARM_SETS["lymphoma"]()).arms}
+    assert nk.name not in verdict_arms
+    for arm in FORWARD_CANDIDATE_ARMS:
+        assert arm.name in verdict_arms
+    assert "not in the verdict" in THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT_LACKS
+
+
+def test_347_the_verdict_program_does_not_survive_halving_every_rate():
+    """The corrected headline: the tolerance is a quarter, not a half.
+
+    Slow (two programs x six multipliers x 22 diseases), so this runs one multiplier -- the halving
+    that the published claim was about -- and leaves the full table to the module.
+    """
+    from canine_onc.escape.the_robustness_sweep_measured_the_wrong_program import (
+        degradation_on_both_programs,
+    )
+
+    result = degradation_on_both_programs(draws=48, seed=7, sweep=(0.5,))
+    row = result["rows"][0]
+    assert row["rate_multiplier"] == 0.5
+    # With the NK arm, nothing opens. Without it, 21 routes do.
+    assert row["open_routes_swept_program"] == 0
+    assert row["open_routes_verdict_program"] == 21
+    assert result["verdict_program_survives_halving"] is False
+    assert result["swept_program_survives_halving"] is True
+    assert result["routes_the_extra_arm_closes_at_halving"] == 21
+    assert result["diseases_that_break_at_halving"] == (
+        "hemangiosarcoma",
+        "histiocytic_sarcoma",
+        "lymphoma",
+    )
+
+
+def test_347_the_breaking_set_is_predicted_by_the_bar_table():
+    """Why it is structural rather than a seed artefact.
+
+    The three diseases that break are exactly the three for which no per-disease bar was ever
+    derived, so they inherit the global default and have the least headroom. The sweep did not pick
+    them; the bar table did.
+    """
+    from canine_onc.escape.the_robustness_sweep_measured_the_wrong_program import (
+        degradation_on_both_programs,
+        the_three_that_break_are_the_three_without_a_bar,
+    )
+
+    bars = the_three_that_break_are_the_three_without_a_bar()
+    assert bars["diseases_with_a_derived_bar"] == 19
+    assert bars["diseases_without"] == (
+        "hemangiosarcoma",
+        "histiocytic_sarcoma",
+        "lymphoma",
+    )
+    assert bars["global_default_bar"] == pytest.approx(0.090)
+    for disease in bars["diseases_without"]:
+        assert bars["their_bars"][disease] == pytest.approx(0.090)
+    # Every other disease is below the default except leukemia, which carries a 0.20/day arm.
+    above = {d: b for d, b in bars["bars_of_the_rest"].items() if b > bars["global_default_bar"]}
+    assert set(above) == {"leukemia"}
+
+    # The breaking set and the unbarred set are the same set, which is the cross-check.
+    breaking = degradation_on_both_programs(draws=48, seed=7, sweep=(0.5,))[
+        "diseases_that_break_at_halving"
+    ]
+    assert breaking == bars["diseases_without"]
+
+
+def test_347_the_delivery_discount_covers_one_disease_and_the_rates_outrun_their_anchors():
+    """Outside lymphoma nothing bounds collective rate error, and the anchors say 1.67x to 5x.
+
+    The arm already priced at its own bound is what makes this the package's arithmetic rather than
+    an imported convention, so it is asserted explicitly.
+    """
+    # The calibration layer is parameterised on lymphoma and imports from its closure program.
+    from canine_onc.escape import delivery_calibration
+    from canine_onc.escape.the_robustness_sweep_measured_the_wrong_program import (
+        DELIVERY_CALIBRATION_COVERS_ONE_DISEASE_OF_TWENTY_TWO,
+        the_arms_that_disagree_with_their_own_anchor,
+    )
+
+    assert hasattr(delivery_calibration, "CHOP_PFS_DAYS")
+    assert hasattr(delivery_calibration, "LYMPHOMA_BAR_PER_DAY")
+    assert "lymphoma alone" in DELIVERY_CALIBRATION_COVERS_ONE_DISEASE_OF_TWENTY_TWO
+
+    result = the_arms_that_disagree_with_their_own_anchor()
+    by_arm = {(r["disease"], r["arm"]): r for r in result["rows"]}
+    assert by_arm[("mct", "toceranib (KIT-directed)")]["ratio"] == pytest.approx(2.80, abs=0.01)
+    assert by_arm[("urothelial", "mitoxantrone")]["ratio"] == pytest.approx(5.00, abs=0.01)
+    assert by_arm[("hemangiosarcoma", "doxorubicin")]["ratio"] == pytest.approx(1.67, abs=0.01)
+    # The control: one arm is already at its bound, so the method is not an import.
+    at_bound = by_arm[
+        ("hemangiosarcoma", "metronomic cyclophosphamide/etoposide/piroxicam")
+    ]
+    assert at_bound["ratio"] == pytest.approx(1.0)
+    assert result["the_method_is_the_packages_own"] is True
+    assert result["worst_ratio"] == pytest.approx(5.00, abs=0.01)
+    # Each anchor is a real canine paper cited by the arm it prices.
+    for row in result["rows"]:
+        assert row["anchor_pmid"] in {"19470739", "12576466", "17708397"}
+        assert f"PMID:{row['anchor_pmid']}" in next(
+            a.source
+            for a in __import__(
+                "canine_onc.escape.the_simulation_decides_every_disease",
+                fromlist=["PROGRAM_ARM_SETS"],
+            ).PROGRAM_ARM_SETS[row["disease"]]().arms
+            if a.name == row["arm"]
+        )

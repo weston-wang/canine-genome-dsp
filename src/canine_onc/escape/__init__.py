@@ -4874,6 +4874,12 @@ from canine_onc.escape.the_reservoir_dosimetry_model import (
     the_geometry_explains_the_trials,
     the_question_reduces_to_one_measurement,
 )
+from canine_onc.escape.the_robustness_sweep_measured_the_wrong_program import (
+    DELIVERY_CALIBRATION_COVERS_ONE_DISEASE_OF_TWENTY_TWO,
+    THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT_LACKS,
+    degradation_on_both_programs,
+    the_arms_that_disagree_with_their_own_anchor,
+)
 from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
     SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL,
     decide_the_sanctuary_family,
@@ -5443,6 +5449,7 @@ __all__ = [
     "DEFICIENT_RETENTION",
     "DEFICIT_SUPPLIED_BY_EGRESS_PER_DAY",
     "DELIVERED_RATE_PIVOT_PER_DAY",
+    "DELIVERY_CALIBRATION_COVERS_ONE_DISEASE_OF_TWENTY_TWO",
     "DENSITY_RATIOS",
     "DENSITY_RATIO_SWEEP",
     "DERIVATIONAL_CLOSURES_FOR_THE_19",
@@ -6388,6 +6395,7 @@ __all__ = [
     "THE_STRATUM_TABLE_REFUSES_THE_DECIDING_ROUTE",
     "THE_SUPERSEDED_SWEEP_IS_RETIRED_AT_THIS_ROUTE_ONLY",
     "THE_SWEEPS_ADVERSE_END_IS_UNPHYSICAL",
+    "THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT_LACKS",
     "THE_SWEEP_TESTS_ATTAINABILITY_NOT_CLOSURE",
     "THE_SWEEP_WAS_NEVER_THE_PROGRAM",
     "THE_SYSTEMIC_BASELINE_IS_MEASURED_NOT_ABSENT",
@@ -7342,6 +7350,7 @@ __all__ = [
     "deepest_state_requirement",
     "deferral_claim",
     "deficit_as_fraction_of_bar",
+    "degradation_on_both_programs",
     "deliverability_claim",
     "delivered_kill",
     "delivered_kill_per_day",
@@ -8525,6 +8534,7 @@ __all__ = [
     "the_arm_table_access_cannot_corroborate",
     "the_arm_table_was_optimistic",
     "the_arm_that_contradicts_its_own_pricing",
+    "the_arms_that_disagree_with_their_own_anchor",
     "the_arrival_rate_model_inputs",
     "the_assay_parameters_are_consistent",
     "the_assay_saturates_before_the_requirement",

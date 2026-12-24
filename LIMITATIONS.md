@@ -8650,3 +8650,44 @@ quoting a potency figure in an arm's provenance implies the exposure-response co
 refuses to perform. The citation was changed to comply -- PMID 40872651 is named as the cell-line
 anchor with its potency figure deliberately omitted and the omission explained in the source. Three
 times in this arc the package's existing machinery proved more careful than the audit inspecting it.
+
+## Report 347 -- the robustness sweep certified a program the verdict lacks
+
+Reports 339-342 answered the package's broadest caveat (every per-day rate is modelled, none can be
+measured) by showing that closure survives halving every rate. That was measured on the wrong arm set.
+closure_under_global_rate_degradation built full = FORWARD_CANDIDATE_ARMS +
+ANTIGEN_INDEPENDENT_CANINE_ARMS, and the second is one arm -- "FORWARD radiotherapy-primed autologous
+NK transfer" at 0.095/day -- which belongs to no disease's program and is never added by
+extend_with_forward_candidates, so it is not in the verdict. With it, halving leaves 0 routes open;
+without it, 21 open. The published "closure survives halving every rate" is true of the swept program
+and FALSE of the verdict program, whose lowest fully-closed multiplier is 0.75 rather than 0.50. The
+tolerance is a quarter, not a half. The sweep now degrades the verdict program; the NK-augmented
+figures are retained in the_robustness_sweep_measured_the_wrong_program.degradation_on_both_programs.
+This is not a claim that the NK arm is illegitimate -- it has its own module and pricing analysis.
+The defect is that a robustness result certifying the conclusion was computed with a proposal the
+conclusion does not include.
+
+The three diseases that break at halving -- hemangiosarcoma, histiocytic sarcoma and lymphoma -- are
+exactly the three for which per_disease_bars_19 derives no bar, so they inherit the global 0.090/day
+default. Every other disease sits at 0.020-0.050 except leukemia at 0.120, which carries a 0.20/day
+arm and keeps headroom anyway. Least headroom breaks first, so the breaking set is predicted by the
+bar table rather than by the sweep, which is the cross-check that the result is structural.
+
+WHY THE MARGIN MATTERS. A tolerance of 0.75 only reassures if collective rate error is below a
+quarter, and outside lymphoma nothing bounds it. delivery_calibration, the layer that resolves an
+in-vitro rate into a delivered one and which report 346 showed had already resolved verdinexor, is
+LYMPHOMA-ONLY: it imports from lymphoma_closure_program and is parameterised by CHOP_PFS_DAYS and
+LYMPHOMA_BAR_PER_DAY. The other 21 diseases' rates enter undiscounted. Applying report 346's method to
+the four arms whose own anchors report a progression window gives: MCT toceranib 0.140 carried vs
+0.050 implied (2.80x, PMID 19470739 median TTP 18.1 wk, ORR 42.8%, 145 dogs); urothelial mitoxantrone
+0.150 vs 0.030 (5.00x, PMID 12576466 median TTF 194 d, 35.4% response, 48 dogs); hemangiosarcoma
+doxorubicin 0.150 vs 0.090 (1.67x, PMID 17708397 DFI 126 d); and hemangiosarcoma metronomic 0.090 vs
+0.090 (1.00x, same paper's 178-day LDC DFI). That last arm is already priced exactly at its bound,
+which is what makes the arithmetic the package's own rather than an import. A 2-5x collective
+overstatement is therefore a live possibility on the package's own anchors while the verdict tolerates
+only 0.75, so the all-22 conjunction is rate-dependent at the precision currently justifiable.
+
+All 22 diseases still close at the stated rates; nothing here opens a route at multiplier 1.0. Only
+four arms have anchors reporting a progression window, so the 2-5x figure characterises those four and
+not the package mean. A per-day kill inferred from a median time-to-progression bounds a cohort median
+rather than measuring any dog.

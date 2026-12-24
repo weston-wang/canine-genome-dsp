@@ -174,12 +174,21 @@ def closure_under_global_rate_degradation(
     arm at half its modelled rate, the conclusion does not hinge on the rates being right, only on
     their not being wrong by more than that.
     """
-    from canine_onc.escape.antigen_independent_canine_arms import (
-        ANTIGEN_INDEPENDENT_CANINE_ARMS,
-    )
     from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
 
-    full = FORWARD_CANDIDATE_ARMS + ANTIGEN_INDEPENDENT_CANINE_ARMS
+    # REPORT 347 CORRECTED THIS LINE. It read
+    #     full = FORWARD_CANDIDATE_ARMS + ANTIGEN_INDEPENDENT_CANINE_ARMS
+    # which degrades a program the VERDICT does not include: the antigen-independent set is one arm,
+    # "FORWARD radiotherapy-primed autologous NK transfer" at 0.095/day, belonging to no disease's
+    # program and not added by extend_with_forward_candidates. With it, halving every rate left 0
+    # routes open; without it, 21 open across hemangiosarcoma, histiocytic sarcoma and lymphoma --
+    # exactly the three diseases with no derived per-disease bar, which inherit the global 0.090/day
+    # default and so have the least headroom. So the published "closure survives halving every rate"
+    # was true of the swept program and false of the program it was certifying, whose lowest
+    # fully-closed multiplier is 0.75. The sweep now degrades the verdict program. The side-by-side
+    # comparison, and the NK-augmented figures, are kept in
+    # the_robustness_sweep_measured_the_wrong_program.degradation_on_both_programs.
+    full = FORWARD_CANDIDATE_ARMS
     rows = []
     for scale in GLOBAL_RATE_DEGRADATION_SWEEP:
         rows.append(
@@ -199,8 +208,10 @@ def closure_under_global_rate_degradation(
         ),
         # Whether the rates govern the verdict at all does NOT depend on the halving threshold,
         # which is a convention. It depends on whether closure fails ANYWHERE in the swept range.
-        # Report 342 moved the breaking point from 0.50 to 0.33, so the halving test now passes
-        # while the conclusion -- that the verdict turns on the collective rates -- is unchanged.
+        # Report 342 moved the breaking point and the halving test passed; report 347 found that it
+        # passed only because an arm outside the verdict was in the sweep, and on the verdict program
+        # the halving test FAILS. The conclusion both reports drew -- that the verdict turns on the
+        # collective rates -- is unchanged and is now carried by a stricter number.
         "closure_fails_somewhere_in_the_sweep": any(r["open_routes"] > 0 for r in rows),
         "the_finding": (
             "Every per-day rate in this package is modelled and none can be measured from the "
@@ -208,7 +219,9 @@ def closure_under_global_rate_degradation(
             "rigorous model can answer is not whether the rates are right but whether the verdict "
             "turns on them. The multiplier at which closure first fails is the answer: above it "
             "the conclusion is insensitive to collective rate error, below it the conclusion is "
-            "the rates' and not the structure's."
+            "the rates' and not the structure's. Report 347 corrected this sweep to degrade the "
+            "VERDICT program; it previously degraded that program plus an NK arm belonging to no "
+            "disease, which reported a tolerance of one half where the verdict's is one quarter."
         ),
         "what_this_is_not": (
             "Not a validation of the rates. A uniform multiplier explores one direction in a "
