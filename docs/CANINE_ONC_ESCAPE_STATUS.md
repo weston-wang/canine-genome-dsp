@@ -10814,3 +10814,13 @@ radiotherapy baseline), and that the T-cell engager class is refused for want of
 evidence. `anti_vector_immunity_closes_the_arm()` enumerates neutralising anti-vector immunity, a
 route no earlier arm could be exposed to, and `the_two_routes_disagree_and_the_dogs_win()` reports
 that mechanism over-predicts the rate by at least 2.9x against the same dogs.
+
+## Report 344 -- the forward layer measured
+
+`what_the_forward_layer_actually_carries` holds three measurements:
+`per_disease_forward_dependence()` (119 routes open and 16 of 22 diseases stop closing without the
+layer; six are self-sufficient), `no_forward_arm_out_kills_the_licensed_arms()` (invariant 6 across
+all nine arms -- the weakest per-disease licensed maximum exceeds the strongest forward arm, so the
+layer supplies coverage not power) and `what_the_open_routes_are()` (the 119 by route tag, with
+chemo-resistance at 48). `THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY` records the method this
+report started with and had to discard.

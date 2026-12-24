@@ -8521,3 +8521,31 @@ in most and the combination WORSE than ns1 alone.
 No disease's arm set changed, so the all-22 verdict is unaffected and 0 diseases open at halved rates.
 The anti-vector titre axis is modelled, not measured in dogs; the radiotherapy comparison is between
 studies, not within one.
+
+## Report 344 -- what the forward layer actually carries
+
+Invariant 6, put to all nine forward arms at once rather than to the one report 343 refused. No
+second refusal, but two quantities worth stating plainly. First, the all-22 verdict DOES rest on the
+forward layer: removing it opens 119 routes and stops 16 of 22 diseases closing. Only six close on
+licensed arms alone (cns_tumour, ctvt, leukemia, pheochromocytoma, pulmonary_carcinoma,
+thyroid_carcinoma). Second, the forward layer contributes NO potency: every forward arm kills
+0.05-0.13/day while every disease's best licensed arm kills 0.15-0.27/day, so the WEAKEST per-disease
+licensed maximum still exceeds the STRONGEST forward arm. The entire forward layer is less potent
+than therapy dogs already receive and closes 119 routes anyway, because what the licensed catalogue
+lacks is COVERAGE and not power.
+
+The 119 decompose, by the simulation's own route tags, as 48 chemo-resistance (L1/L3/L7), 16
+persister (L5), 16 niche (L8), 16 metabolic plasticity (L10), 15 sanctuary (L6) and 8 antigen loss
+(L2/L9). Chemo-resistance is two fifths and three times the next block, naming the most valuable
+forward agent as a systemic cytotoxic the cross-resistant tail does not defeat.
+
+CORRECTION TO THIS REPORT'S OWN FIRST METHOD. A static minimal-conjunction probe (deterministic
+state-kill at momp_retention = 1.0) put in_cns in nearly every failing conjunction and concluded CNS
+access dominated. That is an artefact: the static check multiplies each arm's kill by its CNS access
+before comparing to the bar, contaminating every conjunction containing it, while the simulation
+treats the sanctuary as one route of ten. Against the simulation L6 is 15 of 119. The probe also
+returned the empty set for multiple_myeloma and urothelial while the simulation opens seven in each,
+which is how the bias was caught. Recorded as a negative result.
+
+Counts are modelled, at draws=48 seed=7, and move with the seed. The potency comparison is within
+this package's own pricing, not a clinical comparison, and the licensed rates are themselves modelled.

@@ -5033,6 +5033,13 @@ from canine_onc.escape.valency_closure import (
     valency_closure,
     valency_required_for_physical_closure,
 )
+from canine_onc.escape.what_the_forward_layer_actually_carries import (
+    DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE,
+    THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY,
+    no_forward_arm_out_kills_the_licensed_arms,
+    per_disease_forward_dependence,
+    what_the_open_routes_are,
+)
 
 __all__ = [
     "ABCB1_ALLELE_FREQUENCIES",
@@ -5437,6 +5444,7 @@ __all__ = [
     "DIGOXIN_LYMPHOID_IC50_NM",
     "DIGOXIN_MOLECULAR_WEIGHT",
     "DIGOXIN_NAK_ATPASE_KI_NM",
+    "DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE",
     "DISSOCIATION_SWEEP_PER_S",
     "DISTAL_PERFUSION_ADVERSE_FACTOR",
     "DISTINCTIVE_DECIMALS",
@@ -6359,6 +6367,7 @@ __all__ = [
     "THE_STAGE_ATTRIBUTION_FLIPS_THE_SIGN",
     "THE_STALENESS_SCAN_CANNOT_SEE_L1",
     "THE_STATED_BLOCKER_HAS_EXPIRED",
+    "THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY",
     "THE_STEROID_NEEDS_NO_SITE_TRANSFER",
     "THE_STOICHIOMETRIC_QUESTION_REPORT_211_NAMED",
     "THE_STRATUM_EXISTS_AND_ITS_CHARACTER_IS_UNDETERMINED",
@@ -7866,6 +7875,7 @@ __all__ = [
     "no_deliverable_dose_covers_the_burden",
     "no_dog_failed_only_in_the_nerve_claim",
     "no_efficiency_transfer_remains",
+    "no_forward_arm_out_kills_the_licensed_arms",
     "no_measured_bracket_can_refuse",
     "no_member_satisfies_all_four",
     "no_priced_arm_qualifies",
@@ -7943,6 +7953,7 @@ __all__ = [
     "penetration_table",
     "penetration_threshold_claim",
     "per_agent_suppression",
+    "per_disease_forward_dependence",
     "per_disease_rate_margins",
     "per_disease_verdicts",
     "per_dog_closure",
@@ -9238,6 +9249,7 @@ __all__ = [
     "what_the_niche_retention_moves",
     "what_the_non_binding_finding_does_not_establish",
     "what_the_nonfocal_field_does_not_establish",
+    "what_the_open_routes_are",
     "what_the_oral_scc_map_does_not_establish",
     "what_the_orthogonality_moves",
     "what_the_orthology_check_does_not_establish",

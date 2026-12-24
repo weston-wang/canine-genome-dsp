@@ -41817,3 +41817,83 @@ def test_343_anti_vector_immunity_is_an_escape_route_the_universe_never_had():
     # The route is scored against the CANINE-EVIDENCED rate, not the model's own over-prediction;
     # scoring it against the model would have flattered it into irrelevance.
     assert route["canine_evidenced_naive_rate"] == ONCOLYTIC_VIROTHERAPY_ARM.kill_per_day
+
+
+def test_344_the_forward_layer_carries_119_routes_and_no_extra_potency():
+    """Report 344. Invariant 6 put to every forward arm at once, in the package's own units.
+
+    Report 343 refused one arm because a conventional therapy already in the box beat it. This asks
+    the same question of all nine forward arms, and finds no further refusal -- but finds that the
+    forward layer supplies coverage rather than power, which is the more useful answer and the one
+    that decides whether these paths are buildable.
+    """
+    from canine_onc.escape.what_the_forward_layer_actually_carries import (
+        DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE,
+        EVERY_FORWARD_ARM,
+        no_forward_arm_out_kills_the_licensed_arms,
+        per_disease_forward_dependence,
+    )
+
+    # -- the verdict DOES rest on the forward layer, for sixteen of twenty-two -------------------
+    dependence = per_disease_forward_dependence(draws=48, seed=7)
+    assert dependence["n_diseases"] == 22
+    assert dependence["total_open_on_licensed_arms_alone"] == 119
+    assert dependence["total_open_with_the_forward_layer"] == 0
+    assert dependence["n_dependent"] == 16
+    assert (
+        dependence["diseases_that_close_on_licensed_arms_alone"]
+        == DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE
+    )
+    assert len(DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE) == 6
+    # Every dependent disease opens at least one route without the layer, and none opens one with it.
+    for row in dependence["rows"]:
+        if row["depends_on_the_forward_layer"]:
+            assert row["open_on_licensed_arms_alone"] > 0
+        assert row["open_with_the_forward_layer"] == 0
+
+    # -- and it contributes no potency whatever, in the strongest form --------------------------
+    potency = no_forward_arm_out_kills_the_licensed_arms()
+    assert potency["n_forward_arms"] == len(EVERY_FORWARD_ARM) == 9
+    assert potency["forward_kill_range"] == (0.05, 0.13)
+    assert potency["licensed_maximum_range"] == (0.15, 0.27)
+    # The WEAKEST per-disease licensed maximum still exceeds the STRONGEST forward arm.
+    assert potency["weakest_licensed_maximum"] > potency["strongest_forward_arm"]
+    assert potency["forward_arms_that_out_kill_any_disease_licensed_best"] == ()
+    assert potency["no_forward_arm_out_kills_the_licensed_arms"] is True
+    assert "COVERAGE and not power" in potency["the_finding"]
+
+
+def test_344_chemo_resistance_is_two_fifths_of_the_dependence():
+    """Which axis the forward layer is actually answering, taken from the simulation's own tags.
+
+    This is also where report 344's first method was caught: a static conjunction probe put CNS
+    access in nearly every failing conjunction, and the simulation puts the sanctuary at 15 of 119.
+    """
+    from canine_onc.escape.what_the_forward_layer_actually_carries import (
+        THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY,
+        what_the_open_routes_are,
+    )
+
+    routes = what_the_open_routes_are(draws=48, seed=7)
+    assert routes["total_open_on_licensed_arms_alone"] == 119
+
+    by_tag = routes["open_routes_by_tag"]
+    # Ten enumerated routes, and every one of them opens somewhere without the forward layer.
+    assert set(by_tag) == {"L1", "L2", "L3", "L5", "L6", "L7", "L8", "L9", "L10"}
+    assert sum(by_tag.values()) == 119
+
+    by_route = routes["open_routes_by_trait_route"]
+    assert routes["largest_block"] == "L1/L3/L7 (efflux, bypass, clonal)"
+    assert routes["largest_block_count"] == 48
+    assert 0.39 < routes["largest_block_share"] < 0.41
+    # Three times the next block, which is what makes the chemo-resistance axis the priority.
+    ordered = sorted(by_route.values(), reverse=True)
+    assert ordered[0] == 48
+    assert ordered[0] >= 3 * ordered[1]
+
+    # The sanctuary is a minority of the dependence, contrary to the static probe this report
+    # started with. The correction is recorded rather than quietly dropped.
+    assert by_route["L6 (sanctuary / CNS)"] == 15
+    assert by_route["L6 (sanctuary / CNS)"] < routes["largest_block_count"]
+    assert "artefact of the method" in THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY
+    assert "multiple_myeloma and urothelial" in THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY

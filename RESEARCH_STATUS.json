@@ -4497,6 +4497,13 @@
       "summary": "A therapy-class census proposed oncolytic virotherapy and T-cell engagers and refused BOTH. The oncolytic class was not actually absent (it lived in l6_viroimmunotherapy_arm and trafficking_checkpoint, credited) and the stronger M032 arm fails invariant 6: its 151-day canine median loses to glioma radiotherapy at 255-282 days, already in the arm set. The engager class is refused for want of canine in vivo evidence. Contributes a new escape route (anti-vector neutralising immunity, near-universal in dogs because canine adenovirus is a core vaccine) and a two-route rate derivation that disagrees, mechanism over-predicting by at least 2.9x.",
       "evidence": "Canine PMIDs 33524948, 36600663, 35342877, 29133942 (oncolytic, in dogs with disease); 34497115 (engager, canine cell lines and mouse xenografts only); RK4 infection ODE",
       "falsified_by": "A canine oncolytic trial whose median survival from treatment exceeds glioma radiotherapy's 255-282 days, or a measured canine neutralising anti-vector titre in tumour-bearing dogs low enough that the route does not bite"
+    },
+    "what_the_forward_layer_actually_carries": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/344_what_the_forward_layer_actually_carries.md",
+      "summary": "AGENTS.md invariant 6 applied to all nine forward arms. No second refusal after report 343, but two findings: the all-22 verdict rests on the forward layer for 16 of 22 diseases (119 routes open without it; six close on licensed arms alone), and the layer contributes NO potency -- the weakest per-disease licensed maximum (0.15/day) exceeds the strongest forward arm (0.13/day), so it supplies coverage rather than power. The 119 routes are 40 percent chemo-resistance, naming the most valuable forward agent.",
+      "evidence": "Per-disease simulation at draws=48 seed=7, decomposed by the simulation's own route tags; a static minimal-conjunction probe was discarded as a biased estimator",
+      "falsified_by": "A forward arm whose per-day kill exceeds a disease's best licensed arm, or a re-measurement at another seed in which chemo-resistance is not the largest block"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",
