@@ -11175,3 +11175,31 @@ UPPER ENVELOPE and no other disease should be priced from it.
 
 ALL 22 NOW CARRY A QUANTITATIVE ANCHOR: 21 a median progression window, CTVT a time to complete
 remission.
+
+
+## Report 360 — the anchor of record (a recount that goes the wrong way)
+
+Report 359's tuple of 21 names was NOT AUDITABLE: no PMID, no cohort size, no endpoint. Replaced with
+one evidence-bearing row per disease. THE HONEST COUNT IS 17 OF 22, NOT 21 -- four instrument classes
+had been counted as one.
+
+| disease | PMID | window | why it is not a median progression interval |
+|---|---|---|---|
+| histiocytic_sarcoma | 30478839 | 24 d | NO DISCERNIBLE CLINICAL BENEFIT -- bounds the GROWTH BAR, not delivery |
+| mct | 19470739 | 126.7 d | median TTP among the 62 RESPONDERS of 145 -- conditioned on response |
+| hemangiosarcoma | 29210452 | 172 d | median SURVIVAL, not progression |
+| oral_scc | 29911943 | 181 d | median SURVIVAL (report 354 flagged this at the time) |
+| ctvt | 32557494 | 35 d | time to COMPLETE REMISSION (report 359 labelled it correctly) |
+
+THE DEFECT WAS IN THE SUMMING, not in the individual reports -- each described its endpoint correctly
+in the row it wrote. Counts are now COMPUTED FROM THE ROWS, with tests asserting class membership,
+fixture-committed PMIDs, and refusal of an unenumerated class at construction.
+
+Two of the five are DIFFERENT evidence, not weaker: histiocytic_sarcoma's ineffective cohort is the
+package's strongest bar instrument (it found the 0.19/day bar, 2.11x the default) and CTVT's remission
+time is the only direct delivered-kill measurement outside the brain. mct, hemangiosarcoma and
+oral_scc are genuinely softer.
+
+NO CLOSURE VERDICT CHANGES -- anchors were never simulation inputs. The package reports BOTH numbers:
+17 of 22 carry a median progression-type interval on effective therapy; 22 of 22 carry SOME
+quantitative anchor.

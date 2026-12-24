@@ -81,3 +81,11 @@ remission corresponds to clearing the lethal-burden span of report 348's scale, 
 every burden-scale result here rests on; if remission is declared at a higher residual burden the
 true delivered kill is lower. Abstracts were read, not full texts. Nothing here changes a closure
 verdict or promotes an open route.
+
+> **Corrected at report 360.** The ledger here reported 21 diseases on a median progression window.
+> That count was wrong: it carried no evidence per disease, and reading the endpoints back shows four
+> instrument classes counted as one. The honest figure is **17 of 22** on a strict
+> median-progression-interval standard — histiocytic_sarcoma is an ineffective-therapy bar anchor, mct
+> a responders-only median, hemangiosarcoma and oral_scc median survival, and ctvt a response time.
+> All 22 do carry some quantitative anchor. The defect was in the aggregation, not in the individual
+> reports, each of which described its endpoint correctly.

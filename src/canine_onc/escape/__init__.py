@@ -4623,6 +4623,13 @@ from canine_onc.escape.the_aggressive_subpopulation_has_a_median import (
     AggressiveSubpopulationAnchor,
     the_nineteen_and_the_three,
 )
+from canine_onc.escape.the_anchor_of_record import (
+    SEVENTEEN_MEET_THE_STRICT_STANDARD,
+    THE_ANCHOR_OF_RECORD,
+    WHAT_MY_OWN_AGGREGATION_OVERCOUNTED,
+    AnchorOfRecord,
+    the_anchor_of_record,
+)
 from canine_onc.escape.the_anchor_was_the_wrong_instrument import (
     CONTROL_DURATION_ANCHORS,
     THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE,
@@ -6194,6 +6201,7 @@ __all__ = [
     "SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER",
     "SENSITIVE_THRESHOLD_UM",
     "SERIAL_ENGULFMENT_REFUTES_STRICT_SERIALISATION",
+    "SEVENTEEN_MEET_THE_STRICT_STANDARD",
     "SHAPE_VERDICTS",
     "SHARED_CORNER",
     "SHARED_CORNER_PROGRAM_PER_DAY",
@@ -6271,6 +6279,7 @@ __all__ = [
     "THE_AFFINITY_MATURED_INTERFACE_IS_BASIC_ON_THE_ADMINISTERED_SIDE",
     "THE_AFFINITY_WAS_MEASURED_AND_THE_SEARCH_READ_THE_WRONG_PAPER",
     "THE_AMBIGUITY_WAS_RESOLVED_ONE_PARAGRAPH_AWAY",
+    "THE_ANCHOR_OF_RECORD",
     "THE_ARCHITECTURE_REFUSED_THIS_REPORT",
     "THE_ARCHIVE_CARRIES_NO_TREATMENT",
     "THE_ARM_IS_FAVOURABLE_ON_EVERY_MODELLED_LEG",
@@ -6646,6 +6655,7 @@ __all__ = [
     "WEEKLY_INTERVAL_DAYS",
     "WHAT_A_RECORD_CANNOT_SETTLE",
     "WHAT_EACH_ROUTE_NEEDS",
+    "WHAT_MY_OWN_AGGREGATION_OVERCOUNTED",
     "WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR",
     "WHAT_REPORT_345_RETRACTS",
     "WHAT_REPORT_355_OVERREACHED_ON",
@@ -6693,6 +6703,7 @@ __all__ = [
     "AggressiveSubpopulationAnchor",
     "Alignment",
     "AnatomicSite",
+    "AnchorOfRecord",
     "AntibodyCeiling",
     "AntigenTargeting",
     "ApoptoticPriming",
@@ -8701,6 +8712,7 @@ __all__ = [
     "the_allowed_equilibration_minutes",
     "the_alpha_independent_model_for_nasal_is_refuted_by_canine_data",
     "the_ambiguity_report_227_declined_to_resolve",
+    "the_anchor_of_record",
     "the_arm_class_exists_and_is_dosable",
     "the_arm_class_taxonomy_is_five_and_one_is_priced",
     "the_arm_does_not_close_l6",

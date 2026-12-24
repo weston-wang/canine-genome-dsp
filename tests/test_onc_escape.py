@@ -43591,3 +43591,97 @@ def test_359_the_two_direct_measurements_bracket_the_forward_candidate_band():
     # The caveat must travel with the claim: CTVT is the most favourable possible case.
     assert "upper envelope" in text
     assert "foreign MHC" in text
+
+
+def test_360_the_anchor_of_record_recounts_the_coverage_claim_from_its_own_rows():
+    """Report 360. The coverage claim is computed from evidence, and the recount is unfavourable.
+
+    Report 359 asserted 21 diseases on a median progression window via a bare tuple of names. Reading
+    the endpoints back shows four instrument classes counted as one, and the honest strict count is
+    17. This test exists to make the overcount impossible to repeat: the counts must come from the
+    rows, and every row must carry the evidence that decides its class.
+    """
+    import json
+    from pathlib import Path
+
+    from canine_onc.escape.the_anchor_of_record import (
+        THE_ANCHOR_OF_RECORD,
+        WHAT_MY_OWN_AGGREGATION_OVERCOUNTED,
+        the_anchor_of_record,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    rows = THE_ANCHOR_OF_RECORD
+    # Exactly one row per disease in the program, no more and no fewer.
+    diseases = [r.disease for r in rows]
+    assert len(diseases) == len(set(diseases)) == 22
+    assert set(diseases) == set(PROGRAM_ARM_SETS)
+
+    ledger = the_anchor_of_record()
+    assert ledger["total"] == 22
+    assert ledger["n_strict"] == 17  # NOT the 21 report 359's aggregation claimed
+    assert ledger["n_other"] == 5
+    assert ledger["n_strict"] + ledger["n_other"] == ledger["total"]
+    assert ledger["every_disease_carries_some_anchor"] is True
+
+    # The five that fail must be exactly these, each for its own nameable reason.
+    assert ledger["fails_the_strict_standard"] == (
+        "ctvt",
+        "hemangiosarcoma",
+        "histiocytic_sarcoma",
+        "mct",
+        "oral_scc",
+    )
+    by = ledger["by_instrument"]
+    assert by["median_progression_interval"] == ledger["strict_standard"]
+    assert by["ineffective_cohort_bar_anchor"] == ("histiocytic_sarcoma",)
+    assert by["responders_only_median"] == ("mct",)
+    assert by["median_survival_standing_in"] == ("hemangiosarcoma", "oral_scc")
+    assert by["time_to_complete_remission"] == ("ctvt",)
+
+    # Every PMID must be a committed fixture record -- a row citing an unverified paper is the
+    # defect this whole package audits for.
+    fixture = json.loads(Path("data/pubmed_record_fixture.json").read_text())
+    for row in rows:
+        assert row.pmid in fixture, f"{row.disease} cites uncommitted PMID {row.pmid}"
+        assert row.window > 0.0
+
+    # The reason each non-strict row fails must be IN its endpoint text, not only in the class name,
+    # so the row defends its own classification.
+    reasons = {
+        "histiocytic_sarcoma": "NO DISCERNIBLE CLINICAL BENEFIT",
+        "mct": "AMONG THE 62 RESPONDERS",
+        "hemangiosarcoma": "median SURVIVAL",
+        "oral_scc": "median SURVIVAL",
+        "ctvt": "NOT a progression window",
+    }
+    for row in rows:
+        if not row.meets_the_strict_standard:
+            assert reasons[row.disease] in row.endpoint, row.disease
+
+    assert "the defect was in the summing" in WHAT_MY_OWN_AGGREGATION_OVERCOUNTED.lower()
+    assert "17 of 22" in WHAT_MY_OWN_AGGREGATION_OVERCOUNTED
+
+
+def test_360_an_unknown_instrument_class_or_a_nonpositive_window_is_refused():
+    """Report 360. The row type must refuse what it cannot classify, rather than accept it silently.
+
+    An anchor whose instrument class is not one of the five enumerated would be counted as failing
+    the strict standard by default, which would understate coverage as quietly as report 359's tuple
+    overstated it. Both directions are refused at construction.
+    """
+    import pytest
+
+    from canine_onc.escape.the_anchor_of_record import INSTRUMENTS, AnchorOfRecord
+
+    assert len(INSTRUMENTS) == 5
+    assert INSTRUMENTS[0] == "median_progression_interval"
+
+    with pytest.raises(ValueError, match="unknown instrument class"):
+        AnchorOfRecord("lymphoma", "32064697", 52, 63.0, "median_pfs", "plausible but unenumerated", 350)
+    with pytest.raises(ValueError, match="window must be positive"):
+        AnchorOfRecord("lymphoma", "32064697", 52, 0.0, "median_progression_interval", "no window", 350)
+
+    # A legitimate row still constructs, so the guard is not simply rejecting everything.
+    ok = AnchorOfRecord("lymphoma", "32064697", 52, 63.0, "median_progression_interval", "median PFS", 350)
+    assert ok.meets_the_strict_standard is True

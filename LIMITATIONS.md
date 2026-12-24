@@ -8869,3 +8869,22 @@ rather than measuring any dog.
 - **What the two direct measurements jointly support**: the forward band of 0.08-0.13/day is
   reachable in principle (CTVT exceeds its top end) but compartment-limited in practice (the brain
   measures 0.04/day under definitive radiotherapy). Neither measurement alone supports this.
+
+
+## Report 360 — the coverage claim, recounted downward
+
+- **17 of 22, not 21.** Only seventeen diseases carry a median progression-type interval measured on
+  a cohort whose therapy worked. Report 359's tuple of twenty-one names counted four instrument
+  classes as one, and the defect was in the aggregation, not in the individual reports.
+- **histiocytic_sarcoma's anchor is a bar anchor, not a window.** PMID 30478839's authors record no
+  discernible clinical benefit; an ineffective-therapy cohort bounds the growth bar, not the
+  delivered kill.
+- **mct's anchor is a responders-only median** (62 of 145 dogs), conditioned on response.
+- **hemangiosarcoma's and oral_scc's anchors are median SURVIVAL**, not progression intervals.
+- **A name list is not an audit.** Any claim of coverage in this package must be computed from rows
+  carrying PMID, cohort size, window and endpoint. Two tests now enforce this and refuse an
+  unenumerated instrument class at construction.
+- **Seven rows carry n_dogs=0**, meaning this table did not re-verify the cohort size recorded in the
+  originating report. That is a gap in the table, not in those reports.
+- **No closure verdict depends on any anchor.** Anchors were never simulation inputs; they are the
+  external check on its growth assumptions.
