@@ -43502,3 +43502,92 @@ def test_358_the_ctvt_progressing_population_is_documented_so_it_is_not_impossib
     ctvt = next(c for c in FEWER_THAN_HALF_PROGRESSED if c.disease == "ctvt")
     assert ctvt.fraction < 0.5
     assert "question of principle" in WHY_CTVT_ALONE_REMAINS
+
+
+def test_359_ctvt_anchored_on_time_to_complete_remission_and_all_twenty_two_carry_one():
+    """Report 359. The last disease needed a response-time instrument, named as one.
+
+    CTVT has no median progression window because it is curable, which the literature shows directly:
+    complete remission in essentially every treated cohort, with the refractory population existing
+    only as individual case reports. Time to complete remission measures delivered kill instead.
+    """
+    from canine_onc.escape.the_last_disease_needed_a_response_time import (
+        CTVT_REACHED_REMISSION_IN_EVERY_COHORT,
+        CTVT_REMISSION,
+        WHY_CTVT_HAS_NO_PROGRESSION_WINDOW,
+        every_disease_now_carries_an_anchor,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    ledger = every_disease_now_carries_an_anchor()
+    assert ledger["n_window"] == 21
+    assert ledger["time_to_complete_remission"] == ("ctvt",)
+    assert ledger["total"] == 22
+    assert set(ledger["median_progression_window"]) | {"ctvt"} == set(PROGRAM_ARM_SETS)
+    assert "ctvt" not in ledger["median_progression_window"]
+
+    assert CTVT_REMISSION.disease == "ctvt"
+    assert CTVT_REMISSION.pmid == "32557494"  # Ignatenko 2020, 12 nasal TVT dogs
+    assert CTVT_REMISSION.n_dogs == 12
+    assert CTVT_REMISSION.cycles == 5  # the MEDIAN of a 4-to-9 range
+    assert CTVT_REMISSION.clearance_span == 35.0
+    assert CTVT_REMISSION.delivered_kill_floor == 0.16
+
+    # A shorter course must imply a HIGHER delivered rate and a longer one a lower rate, or the
+    # derivation is not doing what it claims.
+    from canine_onc.escape.the_last_disease_needed_a_response_time import RemissionTimeAnchor
+
+    fast = RemissionTimeAnchor("ctvt", "32557494", 12, 4, 7.0, "fastest observed course")
+    slow = RemissionTimeAnchor("ctvt", "32557494", 12, 9, 7.0, "slowest observed course")
+    assert fast.delivered_kill_floor > CTVT_REMISSION.delivered_kill_floor > slow.delivered_kill_floor
+    assert fast.delivered_kill_floor == 0.19
+    assert slow.delivered_kill_floor == 0.10
+
+    # Five cohorts are recorded, because the claim is that EVERY series reached remission -- one
+    # series would not support it, and the single refractory case report must be among them.
+    assert len(CTVT_REACHED_REMISSION_IN_EVERY_COHORT) >= 5
+    joined = " ".join(CTVT_REACHED_REMISSION_IN_EVERY_COHORT)
+    for pmid in ("16109105", "2366223", "32557494", "9826280", "38952767"):
+        assert pmid in joined, pmid
+    assert "only as case reports" in joined
+    assert "allogeneic transmissible cell line" in WHY_CTVT_HAS_NO_PROGRESSION_WINDOW
+    assert "curable, not from the search" in WHY_CTVT_HAS_NO_PROGRESSION_WINDOW
+
+
+def test_359_the_two_direct_measurements_bracket_the_forward_candidate_band():
+    """Report 359. The two measured delivered rates fall on opposite sides of the forward pricing.
+
+    This is the sharpest statement the package makes about the forward layer, and both halves are
+    measured rather than inverted, so each must be asserted against the actual arm it bears on.
+    """
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.the_anchor_was_the_wrong_instrument import VOLUMETRIC_ANCHORS
+    from canine_onc.escape.the_last_disease_needed_a_response_time import (
+        CTVT_REMISSION,
+        THE_TWO_MEASUREMENTS_BRACKET_THE_FORWARD_PRICING,
+    )
+
+    priced = sorted(a.kill_per_day for a in FORWARD_CANDIDATE_ARMS)
+    fastest, slowest = priced[-1], priced[0]
+    assert (slowest, fastest) == (0.08, 0.13)
+
+    # Below the band: the brain, under definitive radiotherapy.
+    cns = next(a for a in VOLUMETRIC_ANCHORS if a.resolvable_at_two_decimals)
+    cns_forward = next(a for a in FORWARD_CANDIDATE_ARMS if "CNS-penetrant" in a.name)
+    assert cns.delivered_kill == 0.04
+    assert cns.delivered_kill < slowest
+    assert 2.0 < cns_forward.kill_per_day / cns.delivered_kill < 3.0
+
+    # Above the band: CTVT, under a drug licensed since the 1990s.
+    assert CTVT_REMISSION.delivered_kill_floor > fastest
+    assert 1.1 < CTVT_REMISSION.delivered_kill_floor / fastest < 1.4
+
+    # The band is bracketed, which is the finding -- neither measurement alone establishes it.
+    assert cns.delivered_kill < slowest <= fastest < CTVT_REMISSION.delivered_kill_floor
+
+    text = THE_TWO_MEASUREMENTS_BRACKET_THE_FORWARD_PRICING
+    assert "not fantastical" in text
+    assert "the brain is where it fails" in text
+    # The caveat must travel with the claim: CTVT is the most favourable possible case.
+    assert "upper envelope" in text
+    assert "foreign MHC" in text

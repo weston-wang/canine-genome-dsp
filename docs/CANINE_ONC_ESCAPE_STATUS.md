@@ -11146,3 +11146,32 @@ and 0/4 to oral cyclophosphamide. The majority-progressing population is documen
 is the ENDPOINT SHAPE -- fixed six-week response rather than time to an event.
 
 21 of 22 anchored by median progression window.
+
+
+## Report 359 — the last disease needed a response time
+
+CTVT has no median progression window for a MECHANICAL reason: it is an allogeneic transmissible cell
+line carrying foreign MHC, controlled by MHC-restricted recognition, and exquisitely
+vincristine-sensitive. Complete remission is reached in essentially every treated cohort (31/38 PMID
+16109105; ALL 20 PMID 2366223; ALL 12 PMID 32557494; radiotherapy effective even in 4
+chemotherapy-resistant cases, PMID 9826280), so the refractory population exists only as case reports
+(PMID 38952767, a single dog). The missing median follows from curability, not from the search.
+
+THE INSTRUMENT THAT FITS: PMID 32557494, 12 dogs, weekly vincristine, courses of 4 to 9 cycles with a
+MEDIAN OF 5, COMPLETE REMISSION IN ALL TWELVE. Complete remission clears the detectable burden, so
+K - g >= L*ln(10)/T. At 35 days the DELIVERED KILL IS AT LEAST 0.16/day (0.19 at 4 cycles, 0.10 at 9).
+
+THE TWO DIRECT MEASUREMENTS BRACKET THE FORWARD BAND (0.08-0.13/day):
+
+| disease | therapy | measured K | vs forward |
+|---|---|---|---|
+| cns_tumour | 10-fraction definitive RT | 0.04/day | 2.5x BELOW the 0.10 CNS arm |
+| ctvt | weekly vincristine | >=0.16/day | 1.23x ABOVE the 0.13 GPX4 arm |
+
+The forward pricing is not fantastical -- a 1990s-licensed drug exceeds its top end in a real dog --
+but delivery is compartment-limited, and the brain is where it fails. CAVEAT: CTVT is the most
+favourable possible case (foreign MHC, single clonal lineage, primed immunity), so 0.16/day is an
+UPPER ENVELOPE and no other disease should be priced from it.
+
+ALL 22 NOW CARRY A QUANTITATIVE ANCHOR: 21 a median progression window, CTVT a time to complete
+remission.

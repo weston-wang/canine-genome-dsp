@@ -66,3 +66,9 @@ treatment-naïve dogs with 18 who had prior therapy, and the paper reports prior
 associated with a **lower** hazard for progression, so the pooled median is not a clean
 treatment-naïve figure. Abstracts were read, not full texts. Nothing here changes a closure verdict
 or promotes an open route.
+
+> **Completed at report 359.** The single gap left here — CTVT — is anchored at report 359 on a
+> RESPONSE-TIME instrument: PMID 32557494, 12 dogs, complete remission in all twelve after a median
+> of 5 weekly vincristine cycles, implying a delivered kill of at least 0.16/day. Its progression
+> window does not exist because the disease is curable, which that report shows from five cohorts
+> rather than asserting. All 22 now carry a quantitative anchor.

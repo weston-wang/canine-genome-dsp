@@ -8849,3 +8849,23 @@ rather than measuring any dog.
 - **A fifth growth bar is contradicted.** Pheochromocytoma's assumed 0.02/day cannot accommodate a
   112-day median progression-free survival, which implies up to 0.04/day. The closure verdict
   survives the whole range 0.02 to 0.06, with and without the forward layer.
+
+
+## Report 359 — all twenty-two anchored, and what the CTVT number is not
+
+- **CTVT's anchor is a response time, not a progression window**, and is labelled as one. Its
+  progression window does not exist because the disease is curable: complete remission in
+  essentially every treated cohort, with the refractory population existing only as case reports.
+- **The CTVT figure is an UPPER ENVELOPE, not a typical value.** CTVT carries foreign MHC, is a
+  single clonal lineage transmitted between hosts rather than a heterogeneous host-derived tumour,
+  and the immune system is already primed against it. No other disease in this package should be
+  priced from its 0.16/day.
+- **Twelve dogs, nasal form only, retrospective.** The cycle count is the median of a 4-to-9 range;
+  the tests assert the 4-cycle (0.19) and 9-cycle (0.10) bounds so the spread travels with the
+  figure.
+- **The derivation assumes complete remission clears the report 348 lethal-burden span.** If
+  remission is declared at a higher residual burden, the true delivered kill is lower. This is the
+  same assumption every burden-scale result in the package rests on.
+- **What the two direct measurements jointly support**: the forward band of 0.08-0.13/day is
+  reachable in principle (CTVT exceeds its top end) but compartment-limited in practice (the brain
+  measures 0.04/day under definitive radiotherapy). Neither measurement alone supports this.
