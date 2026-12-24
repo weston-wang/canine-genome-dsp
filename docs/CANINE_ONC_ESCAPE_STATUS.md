@@ -10794,3 +10794,11 @@ decision to leave it), defines one arm per disease, and measures both
 baselines are computed by REMOVING the arm rather than by omitting it as an extra.
 `what_histiocytic_sarcoma_actually_needs()` diagnoses the remaining gap as MOMP-independence and
 names what would close it without claiming to close it.
+
+## Report 342 — the last margin
+
+`HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM` adds alpha-emitter radioimmunotherapy to histiocytic
+sarcoma's own arm set, and `the_last_margin_closes_under_the_pessimistic_grading()` establishes that
+it closes the margin without crediting alpha crossfire, while its property ablation corrects report
+341: the individually necessary properties are indifference to chemo-resistance and plasticity, not
+MOMP-independence. With it, no disease opens a route when every modelled rate is halved.

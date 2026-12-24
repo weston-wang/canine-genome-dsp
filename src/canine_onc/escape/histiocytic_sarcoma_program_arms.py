@@ -87,12 +87,20 @@ def histiocytic_sarcoma_arm_set() -> ProgramArmSet:
     NOT because it repairs anything: it leaves six of this disease's seven half-rate routes open,
     because it kills through caspase 3/7 like three of the four arms it joins, and report 341's
     probe shows the obstruction is MOMP-independence rather than potency.
+
+    Report 342 then adds the arm the diagnosis called for: alpha-emitter radioimmunotherapy, whose
+    kill is MOMP-independent and whose delivery is systemic. Three of the four original arms kill
+    through the intrinsic apoptotic pathway and the only MOMP-independent one was LOCAL radiation;
+    this supplies both halves at once, and closes the margin under the pessimistic grading of its
+    delivery.
     """
     from canine_onc.escape.the_two_diseases_at_the_margin import (
         HISTIOCYTIC_SARCOMA_DRIVER_ARM,
+        HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM,
     )
 
     return ProgramArmSet(
-        "canine histiocytic sarcoma + MAPK-directed arm",
-        HISTIOCYTIC_SARCOMA_ARMS + (HISTIOCYTIC_SARCOMA_DRIVER_ARM,),
+        "canine histiocytic sarcoma + MAPK-directed arm + alpha-emitter RIT",
+        HISTIOCYTIC_SARCOMA_ARMS
+        + (HISTIOCYTIC_SARCOMA_DRIVER_ARM, HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM),
     )

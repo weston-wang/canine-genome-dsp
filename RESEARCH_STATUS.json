@@ -4483,6 +4483,13 @@
       "summary": "Report 340's two marginal diseases addressed. The 0.090 fallback bar is bounded from canine survival at 0.061-0.173 and left alone because it sits at the LOW end. An anti-angiogenic arm FIXES hemangiosarcoma (7 open at half rate to 0, breaking point 0.50 to 0.40) because the tumour is of endothelium and the agent is MOMP-independent. A MEK arm against a driver in 63.9% of canine histiocytic sarcoma does NOT fix it (7 to 6): the gap is MOMP-independence and trametinib kills via caspase 3/7. Diseases opening at halved rates: 2 to 1.",
       "evidence": "Per-disease simulation with arm-property probes; canine PMIDs 26225611, 2778749, 28828962, 29210452, 32212266, 30135215, 31277422",
       "falsified_by": "A canine measurement of post-cytoreduction residual burden or a direct hemangiosarcoma doubling time that puts the bar outside 0.061-0.173; or a controlled canine trial of thalidomide showing no benefit"
+    },
+    "the_last_margin": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/342_the_last_margin.md",
+      "summary": "Alpha-emitter radioimmunotherapy closes histiocytic sarcoma's remaining margin (6 routes open at a halved rate to 0) under the pessimistic grading of its delivery, so all 22 diseases now survive a halving of every modelled rate. The delivery target (CD18, MHC II) is canine evidence in the actual disease; the therapy is a transfer from transplant conditioning in healthy dogs. CORRECTS report 341: the individually necessary properties are indifference to chemo-resistance and plasticity, not MOMP-independence, which is sufficient but not necessary.",
+      "evidence": "Per-disease simulation with property ablation; canine PMIDs 12102221, 25563490 (delivery target, in this disease) and 16923548, 22772070 (therapy, transferred)",
+      "falsified_by": "A canine measurement of CD18 or MHC II coverage within histiocytic sarcomas low enough to defeat targeted delivery, or an alpha-RIT dose-limiting marrow toxicity that precludes a therapeutic dose in tumour-bearing dogs"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

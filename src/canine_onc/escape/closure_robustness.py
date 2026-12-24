@@ -197,6 +197,11 @@ def closure_under_global_rate_degradation(
             r["rate_multiplier"] <= RATE_MULTIPLIER_FOR_HALVING and r["open_routes"] == 0
             for r in rows
         ),
+        # Whether the rates govern the verdict at all does NOT depend on the halving threshold,
+        # which is a convention. It depends on whether closure fails ANYWHERE in the swept range.
+        # Report 342 moved the breaking point from 0.50 to 0.33, so the halving test now passes
+        # while the conclusion -- that the verdict turns on the collective rates -- is unchanged.
+        "closure_fails_somewhere_in_the_sweep": any(r["open_routes"] > 0 for r in rows),
         "the_finding": (
             "Every per-day rate in this package is modelled and none can be measured from the "
             "literature, because no canine study reports a per-day log-kill. The question a "
@@ -281,7 +286,7 @@ def the_verdict_is_robust_where_it_matters(
                 ("nk_per_day_rate", not nk.get("covers_at_the_assigned_rate", False)),
                 (
                     "global_per_day_rates",
-                    not rates["closure_survives_halving_every_rate"],
+                    rates["closure_fails_somewhere_in_the_sweep"],
                 ),
                 (
                     "correlated_loss_fraction",
@@ -301,15 +306,15 @@ def the_verdict_is_robust_where_it_matters(
             "escape founder exists across most of its range either way, so the unmeasured value "
             "undermines a claim about target multiplicity that this package does not make.\n\n"
             "ONE DOES govern it. Closure holds with every modelled rate cut to "
-            f"{rates['lowest_multiplier_still_fully_closed']:.0%} of its value and FAILS when they "
-            "are halved, re-opening routes and collapsing badly below that. So the all-22 closure "
-            "tolerates roughly a quarter of collective error in the per-day rates and no more. "
-            "Since no canine study reports a per-day log-kill at all, that is the single largest "
-            "dependency in the program -- larger than the NK trial's missing control, larger than "
-            "the antigen axis -- and it is a dependency on numbers that are modelled rather than "
-            "measured. It is stated here rather than softened, because a sweep that only ever "
-            "confirmed the verdict would not have been worth running."
-            if not rates["closure_survives_halving_every_rate"]
+            f"{rates['lowest_multiplier_still_fully_closed']:.0%} of its value and FAILS below "
+            "that, collapsing as the multiplier drops further. Since no canine study reports a "
+            "per-day log-kill at all, that is the single largest dependency in the program -- "
+            "larger than the NK trial's missing control, larger than the antigen axis -- and it is "
+            "a dependency on numbers that are modelled rather than measured. Reports 341 and 342 "
+            "widened the tolerance by giving two diseases the arms they lacked, which moved the "
+            "breaking point without removing it. It is stated here rather than softened, because a "
+            "sweep that only ever confirmed the verdict would not have been worth running."
+            if rates["closure_fails_somewhere_in_the_sweep"]
             else "All three unmeasured quantities were swept and the verdict turned on none of "
             "them."
         ),

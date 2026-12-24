@@ -8461,3 +8461,29 @@ clinical trial for the MEK arm.
 
 The asymmetry is itself a finding: the arm with far stronger evidence is the one that did not help.
 Evidence strength and structural usefulness are different properties.
+
+## Report 342 — the last margin closes, and 341's diagnosis is corrected
+
+Histiocytic sarcoma's remaining margin is closed by alpha-emitter radioimmunotherapy: 6 open routes
+at a halved rate to 0, under the PESSIMISTIC grading of its delivery (defeated_by_antigen_loss True,
+following report 317's treatment of I-131's iodine avidity), so the closure does not rest on
+crediting alpha crossfire. The delivery target is canine evidence in the actual disease -- PMID
+12102221 (39 dogs: myeloid dendritic cell sarcoma, CD1+/CD11c+/MHC II+/ICAM-1+, CD18+ in fixed
+tissue, disseminated disease in spleen, lungs, BONE MARROW, liver, lymph nodes) and PMID 25563490
+(MHC II and CD18 across 14 histiocytic sarcomas). The THERAPY is a transfer: PMID 16923548 and
+22772070 are Bi-213 anti-CD45 RIT as transplant conditioning in HEALTHY dogs, not treatment of dogs
+with this disease -- the same class of transfer report 338 criticised in the adhesion arm.
+
+CORRECTION TO REPORT 341. That report called MOMP-independence "the single property" closing this
+disease. An ablation on the arm that actually closed it shows MOMP-independence is sufficient on the
+arm 341 probed but NOT individually necessary: reverting it, or the quiescence retention, or the
+adhesion retention, or halving the kill rate, all close the margin anyway. The individually
+necessary properties are indifference to CHEMO-RESISTANCE and to PLASTICITY. The remaining routes
+were chemo-resistance and plasticity routes, and report 317 had already named the mechanism
+correctly as "trait-indifferent in kill": an absorbed dose cannot be pumped out and clustered DNA
+damage is indifferent to transcriptional state.
+
+ALL 22 DISEASES now survive a halving of every modelled per-day rate (14 routes open at report 339,
+6 at 341, 0 now; worst breaking point 0.50 -> 0.40). Report 339's finding is moved, not retired: the
+closure still fails below 0.40, every rate remains modelled, and alpha-RIT's marrow toxicity is not
+represented in this lattice at all.

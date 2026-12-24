@@ -98,7 +98,7 @@ xenograft.
 | + made quiescence-retaining, still MOMP-dependent | 6 |
 | + both, kill raised 0.12 → 0.17 | 0 — **no gain over MOMP-independence alone** |
 
-**Histiocytic sarcoma's gap is a MOMP-independence gap.** Three of its four existing arms —
+**Histiocytic sarcoma's gap is a MOMP-independence gap.** *(Corrected by report 342: MOMP-independence is SUFFICIENT on this arm but not NECESSARY. An ablation on the arm that actually closed the margin shows the individually necessary properties are indifference to chemo-resistance and to plasticity — reverting MOMP-independence closes it anyway. The remaining routes were chemo-resistance and plasticity routes. A single-arm probe cannot tell sufficiency from necessity, and this one did not.)* Three of its four existing arms —
 lomustine, doxorubicin, liposomal clodronate — kill through the intrinsic apoptotic pathway, and its
 only MOMP-independent arm is radiation to a *localised* lesion, which cannot reach the disseminated
 visceral disease driving its bar. Trametinib kills by the same route as the three it joins. Raising

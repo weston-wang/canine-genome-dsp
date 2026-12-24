@@ -86,9 +86,66 @@ membrane permeabilisation, the pathway three of the disease's four existing arms
 Its only MOMP-independent arm is radiation to a localised lesion, which cannot reach disseminated
 visceral disease.
 
-So histiocytic sarcoma's margin is DIAGNOSED and not closed: what it needs is a systemic
-MOMP-independent effector, which this package does not have for it. That is reported as the open
-finding it is.
+So histiocytic sarcoma's margin was DIAGNOSED and not closed by the MEK arm: what it needed was a
+systemic MOMP-independent effector, which the package did not have for it.
+
+4. REPORT 342: THAT EFFECTOR EXISTS, AND THIS REPOSITORY ALREADY HELD THE ARCHETYPE
+-----------------------------------------------------------------------------------
+Report 317 established the category and said where the gap was: a radionuclide is
+"trait-indifferent in kill and target-dependent in delivery", and for any disease lacking one,
+"the gap is a delivery target, not a physics model" -- the dosimetry (mean-chord absorbed fraction,
+Poisson TCP) already being carried from reports 303-307. The liposomal clodronate arm already in
+this disease calls itself the archetype of report 317 "applied to a non-radionuclide payload". The
+radionuclide branch was simply never taken for it.
+
+For histiocytic sarcoma the delivery target is the lineage itself, and it is measured IN DOGS IN
+THIS DISEASE. According to PubMed, Affolter and Moore 2002, Vet Pathol (PMID 12102221) phenotyped
+39 dogs and found canine localized and disseminated histiocytic sarcoma to be MYELOID DENDRITIC
+CELL sarcomas: CD1+, CD4-, CD11c+, CD11d-, MHC II+, ICAM-1+, Thy-1+/- in all 31 snap-frozen
+samples, with CD18+/CD3-/CD79a- the most useful criteria in fixed tissue -- and disseminated
+disease (20 dogs) primarily affecting SPLEEN, LUNGS, BONE MARROW, LIVER AND LYMPH NODES.
+Pazdzior-Czapula 2015, Vet Res Commun (PMID 25563490) confirmed MHC II and CD18 expression across
+14 cutaneous histiocytic sarcomas of 85 histiocytic tumours, while noting that in several
+HISTIOCYTOMAS the CD18 signal covered only a small percentage of cells.
+
+That the disseminated form lives in haematopoietic tissue is what makes the available canine
+radioimmunotherapy relevant rather than merely adjacent. According to PubMed, Bethge 2006, Leuk
+Lymphoma (PMID 16923548) reports that in a canine model of non-myeloablative haematopoietic cell
+transplantation, pre-transplant radioimmunotherapy with the ALPHA-emitter bismuth-213 coupled to
+anti-CD45 antibody, with post-grafting mycophenolate mofetil and cyclosporine, achieved stable
+engraftment and long-term mixed chimerism, with biodistribution, dose de-escalation and toxicity
+studies behind it; Kornblit 2012, Chimerism (PMID 22772070) took alpha-emitter RIT as the ONLY
+conditioning in the same canine model.
+
+Why this works, and a CORRECTION to report 341 that building it forced. An alpha particle deposits
+its energy in dense clustered double-strand breaks; the lethality is direct and does not route
+through mitochondrial outer membrane permeabilisation, and an intravenous antibody conjugate is
+systemic, which is the half local radiation could never supply. But report 341 named
+MOMP-independence as "the single property" that closes this disease, and a property ablation on
+THIS arm shows that was wrong. Reverting its MOMP-independence closes the margin anyway; so does
+reverting its quiescence retention, its adhesion retention, or halving its kill rate. The two
+properties that are INDIVIDUALLY NECESSARY are indifference to chemo-resistance and indifference to
+plasticity: setting either to False re-opens all six routes.
+
+So the remaining routes were chemo-resistance and plasticity routes, not MOMP routes.
+MOMP-independence was SUFFICIENT on the arm report 341 probed and is not NECESSARY in general --
+a distinction a single-arm probe cannot draw, and the reason this one was run.
+
+The mechanism is better for it, and report 317 had already named it correctly: an absorbed dose
+cannot be pumped out by an efflux transporter, and clustered DNA damage is indifferent to whatever
+transcriptional state a cell has switched into. That is "trait-indifferent in kill", report 317's
+own phrase, and it is the property doing the work here -- not the apoptotic route.
+
+The arm is graded at the pessimistic end: delivery depends on CD18 or MHC II, a molecular feature
+that can be absent or partial, so it is marked ``defeated_by_antigen_loss`` exactly as report 317
+marked I-131 for iodine avidity. It closes the margin even so, and at the LOWEST rate tested, so
+the closure does not rest on crediting the alpha crossfire that would kill a marker-negative cell
+beside a marker-positive one. That argument is available and is deliberately NOT used.
+
+What does not improve: the canine alpha-RIT evidence is TRANSPLANT CONDITIONING IN HEALTHY DOGS,
+not treatment of dogs with histiocytic sarcoma. That is a transfer of exactly the kind report 338
+criticised in the adhesion arm, and it is labelled as one. What is canine evidence in the actual
+disease is the delivery TARGET, not the therapy.
 """
 
 from __future__ import annotations
@@ -99,7 +156,9 @@ __all__ = [
     "DOUBLING_COUNT_BRACKET",
     "HEMANGIOSARCOMA_LINEAGE_ARM",
     "HISTIOCYTIC_SARCOMA_DRIVER_ARM",
+    "HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM",
     "hemangiosarcoma_bar_is_not_lowered",
+    "the_last_margin_closes_under_the_pessimistic_grading",
     "the_two_margins_do_not_respond_alike",
     "what_histiocytic_sarcoma_actually_needs",
 ]
@@ -179,6 +238,133 @@ HISTIOCYTIC_SARCOMA_DRIVER_ARM: Arm = Arm(
 )
 
 
+#: Alpha-emitter radioimmunotherapy for histiocytic sarcoma: the systemic MOMP-independent
+#: effector that ``what_histiocytic_sarcoma_actually_needs`` named and the package lacked.
+#:
+#: ``defeated_by_chemo_resistance=False`` and ``defeated_by_plasticity=False`` are the properties
+#: that actually carry the closure -- an ablation shows each is individually necessary and that
+#: reverting any other property, MOMP-independence included, closes the margin anyway. An absorbed
+#: dose cannot be pumped out and clustered DNA damage is indifferent to transcriptional state:
+#: report 317's "trait-indifferent in kill". ``momp_dependent=False`` is still correct physics (an
+#: alpha particle kills directly, not through the intrinsic apoptotic pathway three of this
+#: disease's other arms depend on) but is NOT what closes this margin, contrary to report 341's
+#: reading. ``defeated_by_antigen_loss=True`` is the PESSIMISTIC
+#: grading, following report 317's treatment of I-131 -- delivery depends on CD18 or MHC II, a
+#: feature that can be absent or partial, so it is treated as antigen-like. The alpha crossfire
+#: that would kill a marker-negative cell beside a marker-positive one is a real effect at these
+#: path lengths and is deliberately NOT credited. ``defeated_by_chemo_resistance=False`` and
+#: ``defeated_by_plasticity=False``: an efflux pump does not remove an absorbed dose, and DNA
+#: damage is indifferent to lineage state. ``quiescent_retention=0.85``: radiation kills
+#: non-cycling cells less efficiently than cycling ones, not not at all.
+#:
+#: Priced at the LOWEST rate that closes the margin, so the closure is not bought with the number.
+HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM: Arm = Arm(
+    name="FORWARD alpha-emitter radioimmunotherapy (Bi-213 anti-CD45 class)",
+    kill_per_day=0.10,
+    source=(
+        "DELIVERY TARGET, canine and in this disease: PMID:12102221 Affolter 2002, Vet Pathol, 39 "
+        "dogs -- canine localized and disseminated histiocytic sarcoma are myeloid dendritic cell "
+        "sarcomas, CD1+/CD11c+/MHC II+/ICAM-1+ in all 31 frozen samples and CD18+/CD3-/CD79a- in "
+        "fixed tissue, with the disseminated form (20 dogs) primarily in spleen, lungs, BONE "
+        "MARROW, liver and lymph nodes; PMID:25563490 Pazdzior-Czapula 2015, Vet Res Commun -- MHC "
+        "II and CD18 expression across 14 cutaneous histiocytic sarcomas of 85 histiocytic "
+        "tumours, noting partial CD18 coverage in several HISTIOCYTOMAS. "
+        "THERAPY, canine but TRANSFERRED: PMID:16923548 Bethge 2006, Leuk Lymphoma and "
+        "PMID:22772070 Kornblit 2012, Chimerism -- alpha-emitter (Bi-213) anti-CD45 "
+        "radioimmunotherapy achieving stable engraftment and long-term mixed chimerism in a canine "
+        "non-myeloablative transplant model, with biodistribution, dose de-escalation and toxicity "
+        "studies. That is TRANSPLANT CONDITIONING IN HEALTHY DOGS, not treatment of dogs with this "
+        "disease -- the same class of transfer report 338 criticised in the adhesion arm, labelled "
+        "as one here. Physics from reports 303-307 (mean-chord absorbed fraction, Poisson TCP); "
+        "the per-day rate is MODELLED and set at the lowest value that closes the margin."
+    ),
+    defeated_by_antigen_loss=True,
+    defeated_by_chemo_resistance=False,
+    defeated_by_plasticity=False,
+    quiescent_retention=0.85,
+    adherent_retention=0.95,
+    cns_access=0.20,
+    momp_dependent=False,
+    rests_on_a_ceiling=True,
+)
+
+
+def the_last_margin_closes_under_the_pessimistic_grading(
+    *, draws: int = 48, seed: int = 7
+) -> dict[str, object]:
+    """Does the alpha-RIT arm close histiocytic sarcoma, and does it need the crossfire credit?
+
+    The second question is the one that matters for honesty. If the margin closed only when the
+    arm is credited as antigen-independent, the closure would rest on an argument about alpha path
+    lengths that no canine measurement in this disease supports. It does not: it closes under the
+    pessimistic grading, which is the grading the arm ships with.
+    """
+    import dataclasses
+
+    name = HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM.name
+    pessimistic = _open_at("histiocytic_sarcoma", (), scale=0.50, draws=draws, seed=seed)
+    without = _open_at(
+        "histiocytic_sarcoma", (), scale=0.50, draws=draws, seed=seed, without=name
+    )
+    crossfire = _open_at(
+        "histiocytic_sarcoma",
+        (
+            dataclasses.replace(
+                HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM, defeated_by_antigen_loss=False
+            ),
+        ),
+        scale=0.50,
+        draws=draws,
+        seed=seed,
+        without=name,
+    )
+    reverted = {}
+    for label, kwargs in (
+        ("momp_dependent", {"momp_dependent": True}),
+        ("quiescence_retention", {"quiescent_retention": 0.70}),
+        ("adhesion_retention", {"adherent_retention": 0.90}),
+        ("chemo_resistance_indifference", {"defeated_by_chemo_resistance": True}),
+        ("plasticity_indifference", {"defeated_by_plasticity": True}),
+        ("half_the_kill_rate", {"kill_per_day": 0.05}),
+    ):
+        reverted[label] = _open_at(
+            "histiocytic_sarcoma",
+            (dataclasses.replace(HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM, **kwargs),),
+            scale=0.50,
+            draws=draws,
+            seed=seed,
+            without=name,
+        )
+    necessary = tuple(sorted(label for label, n in reverted.items() if n > 0))
+    return {
+        "open_without_this_arm": without,
+        "open_with_it_graded_pessimistically": pessimistic,
+        "open_with_the_crossfire_credited": crossfire,
+        "open_when_each_property_is_reverted": reverted,
+        "individually_necessary_properties": necessary,
+        "margin_closes": pessimistic == 0,
+        "closure_needs_the_crossfire_credit": pessimistic != 0 and crossfire == 0,
+        "momp_independence_is_individually_necessary": reverted["momp_dependent"] > 0,
+        "the_finding": (
+            "The margin closes under the PESSIMISTIC grading, with delivery treated as "
+            "antigen-like exactly as report 317 treated I-131's iodine avidity, so the closure "
+            "does not rest on crediting the alpha crossfire. The ablation also CORRECTS report "
+            "341: MOMP-independence is not individually necessary here -- reverting it, or the "
+            "quiescence and adhesion retentions, or halving the kill rate, all close the margin "
+            "anyway. What is individually necessary is indifference to chemo-resistance and to "
+            "plasticity. The remaining routes were chemo-resistance and plasticity routes, and "
+            "report 341's single-arm probe could not have told sufficiency from necessity."
+        ),
+        "what_is_still_a_transfer": (
+            "The canine alpha-RIT evidence is transplant conditioning in HEALTHY dogs, not "
+            "treatment of dogs with histiocytic sarcoma. What is canine evidence in the actual "
+            "disease is the DELIVERY TARGET -- CD18 and MHC II, phenotyped in 39 and 14 dogs -- "
+            "not the therapy. A closed margin here is a modelled result resting on a transfer, and "
+            "it is reported as such."
+        ),
+    }
+
+
 def hemangiosarcoma_bar_is_not_lowered() -> dict[str, object]:
     """Bound the bar from canine survival, and record that it is left alone.
 
@@ -251,10 +437,11 @@ def _open_at(
     draws: int,
     seed: int,
     without: str | None = None,
+    also_without: str | None = None,
 ):
     """Open routes for one disease at a rate multiplier.
 
-    ``without`` drops an arm by name BEFORE the extras are added. Report 341 wires each new arm
+    ``without`` and ``also_without`` drop arms by name BEFORE the extras are added. Report 341 wires each new arm
     into its own disease's catalogue, so a baseline cannot be taken by simply not passing it as an
     extra -- it is already there, and an earlier draft of this module measured "before" as 0 for
     that reason. The baseline is taken by removing it instead.
@@ -270,7 +457,8 @@ def _open_at(
     from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
 
     base = PROGRAM_ARM_SETS[disease]()
-    kept = tuple(a for a in base.arms if without is None or a.name != without)
+    dropped = {n for n in (without, also_without) if n is not None}
+    kept = tuple(a for a in base.arms if a.name not in dropped)
     arms = (
         kept
         + extra_arms
@@ -297,6 +485,11 @@ def the_two_margins_do_not_respond_alike(
         without=HEMANGIOSARCOMA_LINEAGE_ARM.name,
     )
     hsa_after = _open_at("hemangiosarcoma", (), scale=0.50, draws=draws, seed=seed)
+    # Report 342 added a SECOND arm to this disease, so both baselines here exclude it: this
+    # function reports what the MAPK arm did on its own, which is the comparison report 341 drew
+    # and which stays true whatever is added later. Report 342's own arm is measured by
+    # ``the_last_margin_closes_under_the_pessimistic_grading``.
+    alpha = HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM
     hs_before = _open_at(
         "histiocytic_sarcoma",
         (),
@@ -304,8 +497,11 @@ def the_two_margins_do_not_respond_alike(
         draws=draws,
         seed=seed,
         without=HISTIOCYTIC_SARCOMA_DRIVER_ARM.name,
+        also_without=alpha.name,
     )
-    hs_after = _open_at("histiocytic_sarcoma", (), scale=0.50, draws=draws, seed=seed)
+    hs_after = _open_at(
+        "histiocytic_sarcoma", (), scale=0.50, draws=draws, seed=seed, without=alpha.name
+    )
     return {
         "hemangiosarcoma": {
             "open_at_half_before": hsa_before,
@@ -339,6 +535,13 @@ def what_histiocytic_sarcoma_actually_needs(
 
     This is the diagnostic that explains the asymmetry above, and it is the reason the MEK arm
     cannot be made to work by repricing it: the obstruction is not potency.
+
+    Report 342 REFINED what this probe shows. Flipping this arm's MOMP-dependence does close the
+    margin, so the reading below is correct as a measurement, but it establishes SUFFICIENCY on one
+    arm rather than necessity in general: an ablation on report 342's arm closes the margin with
+    MOMP-independence reverted, and finds indifference to chemo-resistance and to plasticity to be
+    the individually necessary properties. See
+    ``the_last_margin_closes_under_the_pessimistic_grading``.
     """
     import dataclasses
 
@@ -364,6 +567,10 @@ def what_histiocytic_sarcoma_actually_needs(
             draws=draws,
             seed=seed,
             without=HISTIOCYTIC_SARCOMA_DRIVER_ARM.name,
+            # Report 342's alpha-RIT arm is excluded so this diagnostic keeps measuring the state
+            # report 341 diagnosed. Left in, every probe reads 0 and the diagnostic says nothing --
+            # a probe cannot explain a gap from inside a catalogue that already closes it.
+            also_without=HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM.name,
         )
     closing = tuple(label for label, n in rows.items() if n == 0)
     return {
