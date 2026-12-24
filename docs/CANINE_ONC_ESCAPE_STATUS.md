@@ -10824,3 +10824,14 @@ all nine arms -- the weakest per-disease licensed maximum exceeds the strongest 
 layer supplies coverage not power) and `what_the_open_routes_are()` (the 119 by route tag, with
 chemo-resistance at 48). `THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY` records the method this
 report started with and had to discard.
+
+## Report 345 -- the licensed tier
+
+`licensed_tier_provenance_audit` holds `arm_provenance_census()` (42 of 80 licensed arms with no PMID
+in their own source, 3 resting on a canine transplant model, 1 contradicting its own pricing),
+`leukemia_is_not_self_sufficient()` (report 344's six becomes five: excluding two transplant-model
+arms opens 9 routes, and it closes again with the forward layer) and
+`the_arm_that_contradicts_its_own_pricing()`. `CTVT_ALLOGRAFT_REJECTION_IS_NOW_CITED` and
+`THE_COUNTER_EVIDENCE_ON_THE_CTVT_GRADING` record PMID 3282476 and the part of the arm's stated
+reasoning it does not support. `THE_DETECTOR_HAD_A_FALSE_POSITIVE_AND_IT_WAS_MINE` records the
+detector bug this report caused and fixed.

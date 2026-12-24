@@ -8549,3 +8549,40 @@ which is how the bias was caught. Recorded as a negative result.
 
 Counts are modelled, at draws=48 seed=7, and move with the seed. The potency comparison is within
 this package's own pricing, not a clinical comparison, and the licensed rates are themselves modelled.
+
+## Report 345 -- the licensed tier audited, and report 344 corrected
+
+Reports 343 and 344 audited the forward arms and took the LICENSED tier as given. Auditing that tier
+found three things at three severities across its 80 arms. (1) TRACEABILITY: 42 carry no PMID in
+their own source field, so a reader holding the arm object cannot get from its per-day rate to a
+paper; for many of them the package does hold a citation for the therapy class elsewhere, so this is
+recorded as traceability and NOT as fabrication. (2) MIS-TIERING: 3 rest on a canine transplant
+model rather than treatment of dogs with the disease. (3) SELF-CONTRADICTION: 1 arm's source
+contradicts its own pricing.
+
+CORRECTION TO REPORT 344. That report listed six diseases closing on licensed arms alone. Leukemia
+belongs there only because two of its three arms cite PMID 12774055, a DLA-matched canine allogeneic
+marrow transplant study demonstrating sustained ENGRAFTMENT -- the canine HCT research model in
+experimental dogs, not treatment of dogs with leukemia, and the same programme report 342's alpha-RIT
+arm draws on, where the transfer IS labelled. Exclude those two and leukemia opens NINE routes, the
+worst in the package, with one remaining arm that carries no PMID either. It closes again with the
+forward layer, so it belongs with the sixteen dependent diseases. The provenance-filtered count is
+FIVE, not six. This changes a count, not the all-22 verdict. Worse, leukemia's TBI arm states in its
+own source that maximum tolerated TBI reaches 7.54 logs against an 11.80-12.95 log burden and
+"CANNOT close the disease alone", while being priced at 0.20/day, the highest rate in its disease.
+
+THE CTVT POSITIVE CONTROL is now cited. CTVT is the one canine cancer standard therapy reliably
+cures, and the lattice closes it for the right mechanistic reason -- allograft rejection is
+indifferent to efflux, to the apoptotic route and to whether the cell divides -- but the arm carrying
+that closure (7 routes open without it) had no citation. PMID 3282476 supplies one, and it also
+QUALIFIES the arm's stated reasoning: progressor tumours lack both MHC class I and II while 30-40% of
+early regressors express both, which runs opposite to what the missing-self leg of that argument
+predicts. The genome-wide-disparity leg stands. Recorded against the arm itself.
+
+A FALSE POSITIVE IN THIS REPORT'S OWN DETECTOR. The transplant detector first matched a bare
+"transplant" and so flagged CTVT's arm the moment this report cited PMID 3282476, whose abstract says
+the tumour "transplants across major histocompatibility barriers" -- natural transmission, not a
+protocol. The count went 3 to 4 and the new entry was the arm whose traceability had just been fixed.
+The detector now requires a therapeutic-setting phrase; the false positive is recorded rather than
+tuned away. The two leukemia arms are left in place and flagged, not deleted, which is the same
+remedy report 342 applied to its own transfer.

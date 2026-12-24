@@ -22,10 +22,17 @@ Remove every forward arm and **119 routes open; 16 of 22 diseases stop closing.*
 | open on licensed arms alone | **119** |
 | open with the forward layer | **0** |
 | diseases that depend on it | **16 / 22** |
-| close on licensed arms alone | cns_tumour, ctvt, leukemia, pheochromocytoma, pulmonary_carcinoma, thyroid_carcinoma |
+| close on licensed arms alone *(as tiered)* | cns_tumour, ctvt, ~~leukemia~~, pheochromocytoma, pulmonary_carcinoma, thyroid_carcinoma |
 
 Saying the forward layer is decoration would be false. For sixteen diseases the all-22 conjunction
 is carried by it.
+
+> **Corrected at report 345.** Leukemia appears on that list only because two of its three arms are
+> priced from the canine *allogeneic transplant model* (PMID 12774055 — sustained engraftment in
+> experimental dogs) rather than from treatment of dogs with leukemia, and are tiered as licensed.
+> Exclude them and leukemia opens **nine** routes — the worst in the package. It closes again with
+> the forward layer, so it belongs with the sixteen dependent diseases. **The provenance-filtered
+> count is five, not six.**
 
 ## 3. And it contributes no potency at all
 

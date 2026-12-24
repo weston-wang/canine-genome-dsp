@@ -12,9 +12,14 @@ is for.
 WHAT THE FORWARD LAYER CARRIES
 
 With every forward arm removed, 119 routes open across the 22 diseases, and 16 of the 22 stop
-closing. Six close on licensed arms alone: cns_tumour, ctvt, leukemia, pheochromocytoma,
+closing. Six close on licensed arms alone AS TIERED: cns_tumour, ctvt, leukemia, pheochromocytoma,
 pulmonary_carcinoma and thyroid_carcinoma. So the all-22 verdict genuinely rests on the forward
 layer for sixteen diseases, and saying otherwise would be false.
+
+CORRECTED AT REPORT 345: leukemia is on that list only because two of its three arms are priced from
+the canine allogeneic transplant model rather than from treatment of dogs with leukemia, and are
+tiered as licensed. Exclude them and leukemia opens NINE routes, the worst in the package; it closes
+again with the forward layer, so it belongs with the sixteen. The provenance-filtered count is FIVE.
 
 AND NOT ONE WATT OF EXTRA POTENCY
 
@@ -95,7 +100,12 @@ EVERY_FORWARD_ARM: tuple = (
     FORWARD_CANDIDATE_ARMS + IMMUNE_FORWARD_ARMS + ANTIGEN_INDEPENDENT_CANINE_ARMS
 )
 
-#: The six diseases whose licensed arms close every route without any forward arm.
+#: The six diseases whose licensed arms close every route without any forward arm, AS TIERED.
+#: Report 345 found leukemia belongs here only because two arms whose provenance is the canine
+#: allogeneic transplant model (PMID:12774055, sustained engraftment in experimental dogs) are
+#: tiered as licensed canine therapy. Under a provenance filter the count is FIVE; see
+#: ``licensed_tier_provenance_audit.SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER``. Both numbers
+#: answer different questions and this one is the looser of the two.
 DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE: tuple[str, ...] = (
     "cns_tumour",
     "ctvt",

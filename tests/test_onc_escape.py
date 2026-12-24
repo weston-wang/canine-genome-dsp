@@ -41897,3 +41897,127 @@ def test_344_chemo_resistance_is_two_fifths_of_the_dependence():
     assert by_route["L6 (sanctuary / CNS)"] < routes["largest_block_count"]
     assert "artefact of the method" in THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY
     assert "multiple_myeloma and urothelial" in THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY
+
+
+def test_345_the_licensed_tier_has_a_traceability_problem_and_one_mis_tiering():
+    """Report 345. The tier reports 343 and 344 both took as given, audited.
+
+    Three findings at three severities, kept separate because conflating them would either inflate
+    the traceability one or bury the mis-tiering one.
+    """
+    from canine_onc.escape.licensed_tier_provenance_audit import (
+        LEUKEMIA_TRANSPLANT_MODEL_ARMS,
+        arm_provenance_census,
+        the_arm_that_contradicts_its_own_pricing,
+    )
+
+    census = arm_provenance_census()
+    assert census["n_licensed_arms"] == 80
+    # Traceability: the arm object's own source carries no PMID, so its rate cannot be traced from
+    # the object. 43 before this report cited CTVT's allograft arm; 42 after.
+    assert census["n_without_a_pmid_in_their_own_source"] == 42
+    assert "TRACEABILITY, not fabrication" in census["severity"]
+    # The audit does NOT claim the package lacks evidence for those therapies, and says so.
+    assert "citation for the therapy class elsewhere" in census["severity"]
+
+    # Mis-tiering: provenance IS given and it is a canine transplant model. Three arms, one of which
+    # (report 342's) declares the transfer in its own name.
+    assert census["n_resting_on_a_transplant_model"] == 3
+    flagged = {name for _, name in census["arms_resting_on_a_transplant_model"]}
+    for name in LEUKEMIA_TRANSPLANT_MODEL_ARMS:
+        assert name in flagged
+    assert any("FORWARD alpha-emitter" in name for name in flagged)
+
+    # Self-contradiction: one arm documents its own insufficiency and carries the largest rate.
+    assert census["n_contradicting_their_own_pricing"] == 1
+    contradiction = the_arm_that_contradicts_its_own_pricing()
+    assert contradiction["disease"] == "leukemia"
+    assert contradiction["kill_per_day"] == 0.20
+    assert contradiction["is_the_highest_rate_in_its_disease"] is True
+    assert "CANNOT close the disease alone" in contradiction["what_its_own_source_says"]
+
+
+def test_345_leukemia_was_self_sufficient_only_by_mis_tiering():
+    """The correction to report 344, measured. Six becomes five.
+
+    This is the test that would have caught report 344's count had it existed then, so it asserts
+    both numbers and the distinction between them rather than quietly replacing one with the other.
+    """
+    from canine_onc.escape.licensed_tier_provenance_audit import (
+        SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER,
+        leukemia_is_not_self_sufficient,
+    )
+    from canine_onc.escape.what_the_forward_layer_actually_carries import (
+        DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE,
+    )
+
+    result = leukemia_is_not_self_sufficient(draws=48, seed=7)
+    assert result["open_as_tiered"] == 0
+    assert result["open_with_transplant_model_arms_excluded"] == 9
+    assert result["self_sufficient_as_tiered"] is True
+    assert result["self_sufficient_under_the_filter"] is False
+    # One arm left after the filter, and it carries no PMID either.
+    assert result["arms_remaining_after_the_filter"] == (
+        "cytarabine + cyclophosphamide induction",
+    )
+
+    # The all-22 verdict is NOT holed by this: leukemia closes once the forward layer is restored.
+    assert result["open_with_the_forward_layer_restored"] == 0
+    assert result["still_closes_overall"] is True
+
+    # Six as tiered, five under the filter, and leukemia is the one that moves.
+    assert result["report_344_count"] == 6
+    assert result["corrected_count"] == 5
+    assert len(DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE) == 6
+    assert len(SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER) == 5
+    assert "leukemia" in DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE
+    assert "leukemia" not in SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER
+    assert set(SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER) < set(
+        DISEASES_THAT_CLOSE_ON_LICENSED_ARMS_ALONE
+    )
+
+
+def test_345_the_ctvt_positive_control_is_cited_and_its_rebuttal_is_qualified():
+    """CTVT is the canine cancer standard therapy actually cures, and the lattice closes it.
+
+    It closed for the right mechanistic reason and with no citation at all. The citation is now
+    there, and so is the part of the arm's stated reasoning that the citation does not support.
+    """
+    from canine_onc.escape.licensed_tier_provenance_audit import (
+        CTVT_ALLOGRAFT_REJECTION_IS_NOW_CITED,
+        THE_COUNTER_EVIDENCE_ON_THE_CTVT_GRADING,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    arm = next(
+        a
+        for a in PROGRAM_ARM_SETS["ctvt"]().arms
+        if a.name == "host allogeneic immune response"
+    )
+    # The properties that make CTVT the positive control: rejection does not care about efflux,
+    # the apoptotic route, or whether the cell is dividing.
+    assert arm.defeated_by_chemo_resistance is False
+    assert arm.momp_dependent is False
+    assert arm.quiescent_retention == 1.0
+    # Now cited, and the citation is one that makes the arm falsifiable.
+    assert "PMID:3282476" in arm.source
+    assert "METASTASISES in immunosuppressed dogs" in arm.source
+    assert "PMID:3282476" in CTVT_ALLOGRAFT_REJECTION_IS_NOW_CITED
+    assert "immunosuppressed dogs" in CTVT_ALLOGRAFT_REJECTION_IS_NOW_CITED
+
+    # And the counter-evidence: missing-self predicts the opposite direction to what CTVT shows.
+    assert "opposite" in THE_COUNTER_EVIDENCE_ON_THE_CTVT_GRADING
+    assert "missing-self" in THE_COUNTER_EVIDENCE_ON_THE_CTVT_GRADING
+    assert "genome-wide" in THE_COUNTER_EVIDENCE_ON_THE_CTVT_GRADING
+    # The qualification is recorded against the arm itself, not only in the audit module.
+    assert "REPORT 345 QUALIFIES THE MISSING-SELF LEG" in _ctvt_source_comment()
+
+
+def _ctvt_source_comment() -> str:
+    """The CTVT program-arm module's text, so the qualification can be asserted where it lives."""
+    import pathlib
+
+    import canine_onc.escape as escape_package
+
+    path = pathlib.Path(escape_package.__file__).parent / "ctvt_program_arms.py"
+    return path.read_text(encoding="utf-8")

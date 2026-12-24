@@ -4080,6 +4080,12 @@ from canine_onc.escape.leukemia_program_arms import (
     LEUKEMIA_IS_CLOSED_BY_REPLACEMENT_NOT_BY_LOG_KILL,
     leukemia_arm_set,
 )
+from canine_onc.escape.licensed_tier_provenance_audit import (
+    SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER,
+    arm_provenance_census,
+    leukemia_is_not_self_sufficient,
+    the_arm_that_contradicts_its_own_pricing,
+)
 from canine_onc.escape.lymphoma_closure_program import (
     BACKBONE_KILL_SWEEP,
     CNS_ANCHOR,
@@ -6048,6 +6054,7 @@ __all__ = [
     "SEEDING_RATE_SWEEP_PER_DAY",
     "SEEDING_SHARE_GRID",
     "SELECTIVITY_IS_PHARMACOLOGICAL_NOT_DOSIMETRIC",
+    "SELF_SUFFICIENT_UNDER_A_PROVENANCE_FILTER",
     "SENSITIVE_THRESHOLD_UM",
     "SERIAL_ENGULFMENT_REFUTES_STRICT_SERIALISATION",
     "SHAPE_VERDICTS",
@@ -6858,6 +6865,7 @@ __all__ = [
     "arm_access_table",
     "arm_by_arm",
     "arm_enumeration_claim",
+    "arm_provenance_census",
     "arm_rate_per_day",
     "arm_rates",
     "arm_registry_parity_audit",
@@ -7685,6 +7693,7 @@ __all__ = [
     "leukemia_arm_set",
     "leukemia_closure_report",
     "leukemia_forward_paths",
+    "leukemia_is_not_self_sufficient",
     "leukemic_burden_logs",
     "lineage_anchors",
     "lineage_comparison",
@@ -8507,6 +8516,7 @@ __all__ = [
     "the_arm_rests_on_one_paper",
     "the_arm_table_access_cannot_corroborate",
     "the_arm_table_was_optimistic",
+    "the_arm_that_contradicts_its_own_pricing",
     "the_arrival_rate_model_inputs",
     "the_assay_parameters_are_consistent",
     "the_assay_saturates_before_the_requirement",

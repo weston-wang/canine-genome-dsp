@@ -4504,6 +4504,13 @@
       "summary": "AGENTS.md invariant 6 applied to all nine forward arms. No second refusal after report 343, but two findings: the all-22 verdict rests on the forward layer for 16 of 22 diseases (119 routes open without it; six close on licensed arms alone), and the layer contributes NO potency -- the weakest per-disease licensed maximum (0.15/day) exceeds the strongest forward arm (0.13/day), so it supplies coverage rather than power. The 119 routes are 40 percent chemo-resistance, naming the most valuable forward agent.",
       "evidence": "Per-disease simulation at draws=48 seed=7, decomposed by the simulation's own route tags; a static minimal-conjunction probe was discarded as a biased estimator",
       "falsified_by": "A forward arm whose per-day kill exceeds a disease's best licensed arm, or a re-measurement at another seed in which chemo-resistance is not the largest block"
+    },
+    "the_tier_everything_rests_on": {
+      "claim_level": "computationally_predicted",
+      "report": "reports/345_the_tier_everything_rests_on.md",
+      "summary": "Audited the licensed tier that reports 343 and 344 took as given. 42 of 80 licensed arms carry no PMID in their own source (traceability, not fabrication -- many are cited elsewhere in the package), 3 rest on a canine transplant model, and 1 contradicts its own pricing. CORRECTS report 344: leukemia closed on licensed arms alone only because two transplant-model arms were tiered as licensed; excluding them opens 9 routes, so the self-sufficient count is five, not six. Cites CTVT's previously uncited allograft arm (PMID 3282476) and records the counter-evidence it carries against that arm's missing-self reasoning, plus a false positive in this report's own detector.",
+      "evidence": "Provenance scan of all 80 licensed arms; per-disease simulation at draws=48 seed=7; PMID 12774055 (canine HCT model) and PMID 3282476 (CTVT immunobiology)",
+      "falsified_by": "A canine study of leukemia treatment -- not transplant conditioning or engraftment -- supporting the TBI and graft-versus-leukemia per-day rates, which would restore leukemia to the self-sufficient group"
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",

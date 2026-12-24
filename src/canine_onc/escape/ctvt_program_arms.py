@@ -78,12 +78,26 @@ CTVT_ARMS: tuple[Arm, ...] = (
     Arm(
         "host allogeneic immune response",
         0.120,
-        "allograft rejection of a transmissible lineage; per-day rate is MODELLED. Spontaneous "
-        "regression of CTVT is the phenomenon this arm represents",
+        "PMID:3282476 -- canine transmissible venereal sarcoma transplants across major "
+        "histocompatibility barriers with intact viable cells, grows progressively for two to four "
+        "months and then REGRESSES in adult dogs, with regressing tumours infiltrated by "
+        "lymphocytes that are mostly T cells, and METASTASISES in immunosuppressed dogs and "
+        "neonatally inoculated pups -- which is what makes an immune-dependent arm falsifiable. "
+        "Per-day rate is MODELLED. Spontaneous regression of CTVT is the phenomenon this arm "
+        "represents. Cited at report 345, which found this arm carried the disease's closure (7 "
+        "routes open without it) with no citation at all",
         # THE distinguishing call. A CTVT cell cannot stop being an allograft: its foreignness is
         # its whole genome, not one gene product. And MHC-I loss to evade CD8+ T cells makes it a
         # preferred NK target by missing-self, so the escape is self-limiting. Contrast report
         # 312, where the same reasoning forced the PESSIMISTIC call for a self-antigen arm.
+        # REPORT 345 QUALIFIES THE MISSING-SELF LEG OF THAT ARGUMENT. PMID:3282476 reports that
+        # PROGRESSOR tumours lack both class I and class II MHC while 30-40% of early REGRESSOR
+        # tumours express both. Missing-self alone predicts the opposite direction: the
+        # MHC-negative progressors should be the NK-vulnerable ones, and they are the ones
+        # growing. That does not refute the grading -- the genome-wide disparity leg stands, and
+        # the literature attributes progressor persistence to active immune suppression rather
+        # than to presentation alone -- but the missing-self rebuttal is incomplete as written,
+        # and the observed direction is recorded rather than omitted.
         defeated_by_antigen_loss=False,
         defeated_by_chemo_resistance=False,
         # Adaptive and NK effectors do not require the target to divide.
