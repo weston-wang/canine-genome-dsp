@@ -11035,3 +11035,31 @@ mortality). Neither is thin literature.
 
 FINAL LEDGER: 16 anchored, 4 controlled, 2 with another endpoint -- a partition of the 22 with no
 overlap, asserted in the tests.
+
+
+## Report 355 — the anchor was the wrong instrument
+
+Report 354 left six diseases unanchored. A cohort that does not progress has no progression window,
+so demanding one was demanding the impossible; report 353 had proved the window's ceiling (net > 0
+puts K >= g - net strictly BELOW the bar), which is why it found nothing in data certifying delivery
+at or above the bar. Two better instruments anchor all six:
+
+**Control duration** -- disease-free at day D means net <= 0 throughout, so K >= g SUSTAINED for D:
+
+| disease | PMID | n | D |
+|---|---|---|---|
+| ctvt | 16109105 | 38 | 213 d |
+| hepatocellular_carcinoma | 15521445 | 42 | 1460 d |
+| soft_tissue_sarcoma | 24724565 | 350 | 1826 d |
+| thyroid_carcinoma | 22720993 | 15 | 1165 d |
+| pheochromocytoma | 37662979 | 70 | 1095 d |
+
+Pheochromocytoma is the correction: report 354 called its literature a dead end on a
+perioperative-mortality paper; a sixth search found the outcome series.
+
+**Volumetric response** -- cns_tumour (PMID 42043980, 106 dogs) shrank -83% intraparenchymal at six
+months, clearing 0.77 logs in 182.5 d: net -0.01/day, DELIVERED KILL 0.04/day against a bar of 0.03.
+The first direct delivered-rate measurement in the program. The forward CNS-penetrant small molecule
+is priced at 0.10/day -- 2.5x the measured delivery to the same compartment.
+
+LEDGER: 16 window + 5 control duration + 1 volumetric = 22, partitioned with no overlap.

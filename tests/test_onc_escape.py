@@ -43099,3 +43099,108 @@ def test_354_the_two_that_resist_name_the_endpoint_and_no_verdict_moves():
     assert opens("pulmonary_carcinoma", forward=False) == 0
     assert opens("mammary", forward=False) == 7
     assert opens("oral_scc", forward=False) == 7
+
+
+def test_355_all_twenty_two_anchored_each_by_the_instrument_its_data_supports():
+    """Report 355. The six report 354 could not anchor needed a different instrument, not more data.
+
+    A cohort that does not progress has no progression window, so demanding one of those six was
+    demanding the impossible. Report 353 proved the window's ceiling: on a cohort that progressed
+    net > 0, so K >= g - net sits STRICTLY BELOW the bar. That ceiling is precisely why the window
+    found nothing in data certifying delivery at or above the bar.
+    """
+    import math
+
+    from canine_onc.escape.l5_burden_scale import lethal_burden_upper_bound_logs
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_anchor_was_the_wrong_instrument import (
+        CONTROL_DURATION_ANCHORS,
+        THE_WINDOW_WAS_THE_WRONG_INSTRUMENT,
+        every_disease_anchored_by_instrument,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    ledger = every_disease_anchored_by_instrument()
+    assert (ledger["n_window"], ledger["n_duration"], ledger["n_volumetric"]) == (16, 5, 1)
+    assert ledger["total"] == 22
+
+    # The three instruments partition the twenty-two with no disease counted twice.
+    groups = (
+        set(ledger["progression_window"]),
+        set(ledger["control_duration"]),
+        set(ledger["volumetric_response"]),
+    )
+    assert set.union(*groups) == set(PROGRAM_ARM_SETS)
+    for i, first in enumerate(groups):
+        for second in groups[i + 1 :]:
+            assert not (first & second), first & second
+
+    # Every disease report 354 left unanchored now carries one of the two better instruments.
+    assert set(ledger["control_duration"]) | set(ledger["volumetric_response"]) == {
+        "ctvt",
+        "hepatocellular_carcinoma",
+        "soft_tissue_sarcoma",
+        "thyroid_carcinoma",
+        "pheochromocytoma",
+        "cns_tumour",
+    }
+
+    # Control duration certifies K >= g EXACTLY -- the bar itself, delivered, not a floor below it.
+    for anchor in CONTROL_DURATION_ANCHORS:
+        assert anchor.delivered_floor == growth_bar_for(anchor.disease), anchor.disease
+        assert anchor.control_days > 200.0, anchor.disease
+        assert anchor.exceeds_what_a_window_could_show is True
+
+    # ... and that is strictly stronger than any window on the same disease, by report 353's result.
+    for anchor in CONTROL_DURATION_ANCHORS:
+        bar = growth_bar_for(anchor.disease)
+        logs = lethal_burden_upper_bound_logs()
+        net_from_a_window = logs * math.log(10.0) / anchor.control_days
+        assert net_from_a_window > 0.0
+        assert bar - net_from_a_window < anchor.delivered_floor, anchor.disease
+
+    assert "demanding the impossible" in THE_WINDOW_WAS_THE_WRONG_INSTRUMENT
+
+
+def test_355_the_one_measured_delivered_rate_undercuts_the_forward_cns_price():
+    """Report 355. Volumetric response MEASURES the rate, and the number is a caution.
+
+    This is the only directly measured delivered kill in the program -- everything else is a bound, a
+    floor or a model price. It must be asserted against the forward arm it bears on, because the
+    comparison is the finding: 0.04/day measured against 0.10/day priced.
+    """
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_anchor_was_the_wrong_instrument import (
+        THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE,
+        VOLUMETRIC_ANCHORS,
+    )
+
+    by_compartment = {a.compartment: a for a in VOLUMETRIC_ANCHORS}
+    assert set(by_compartment) == {"extraparenchymal", "intraparenchymal", "pituitary"}
+    assert all(a.disease == "cns_tumour" and a.n_dogs == 106 for a in VOLUMETRIC_ANCHORS)
+
+    # Only the intraparenchymal arm shrinks fast enough to resolve at two decimals; the other two
+    # round to a net of -0.00 and a delivered kill equal to the bar. Recorded, not asserted past.
+    resolvable = [a.compartment for a in VOLUMETRIC_ANCHORS if a.resolvable_at_two_decimals]
+    assert resolvable == ["intraparenchymal"]
+    bar = growth_bar_for("cns_tumour")
+    for anchor in VOLUMETRIC_ANCHORS:
+        if not anchor.resolvable_at_two_decimals:
+            assert anchor.net_rate == 0.0 and anchor.delivered_kill == bar, anchor.compartment
+
+    measured = by_compartment["intraparenchymal"]
+    assert measured.logs_cleared > 0.7  # -log10(0.17)
+    assert measured.net_rate == -0.01  # the burden FELL
+    assert measured.delivered_kill == 0.04
+    assert measured.delivered_kill > bar  # above the bar, from data rather than an inversion
+
+    # The forward CNS arm asks for about 2.5x the measured delivery to the same compartment.
+    cns_forward = [a for a in FORWARD_CANDIDATE_ARMS if "CNS-penetrant" in a.name]
+    assert len(cns_forward) == 1
+    priced = cns_forward[0].kill_per_day
+    assert priced == 0.10
+    assert 2.0 < priced / measured.delivered_kill < 3.0
+
+    assert "2.5x" in THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE
+    assert "never claimed to be measured" in THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE

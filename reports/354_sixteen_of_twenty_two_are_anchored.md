@@ -68,3 +68,10 @@ Abstracts were read, not full texts. The oral SCC anchor is a survival median us
 window, and the pulmonary anchor is grade-stratified, so the single figure chosen for each is a
 representative value rather than the whole distribution. The mammary anchor is 31 dogs. Nothing here
 changes a closure verdict or promotes an open route.
+
+> **Superseded at report 355.** The six diseases this report could not anchor were not short of
+> data: they were being measured with the wrong instrument. A cohort that does not progress has no
+> progression window, and report 353 had already proved that a window cannot certify delivery at or
+> above the bar. Control duration (five diseases) and volumetric response (cns_tumour) anchor all
+> six. The categorisation below stands as a description of the DATA SHAPES; it is withdrawn as a
+> statement that those six could not be anchored.

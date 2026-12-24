@@ -8781,3 +8781,20 @@ rather than measuring any dog.
   representative rather than the whole distribution. The **mammary anchor is 31 dogs**.
 - Report 353's claim that all 22 were "accounted for" replaced the standard that had been set.
   Report 354 reports against the original standard: anchored, not merely examined.
+
+
+## Report 355 — what each anchoring instrument can and cannot say
+
+- **Control duration certifies `K >= g` and no more.** It gives the growth bar as a floor under
+  delivered kill and cannot say how far above the bar the therapy actually sits, so five of the six
+  anchors added here return exactly the bar.
+- **Only one of three CNS compartments resolves at two decimals.** The extraparenchymal (-39%) and
+  pituitary (-47%) arms shrink too slowly over six months; both round to a net of -0.00 and a
+  delivered kill equal to the bar. The single resolvable figure is the intraparenchymal one.
+- **Volumetric shrinkage measures the measurable mass**, which conflates cell kill with stromal and
+  oedema change, and six-month imaging need not catch the nadir.
+- The **CTVT control duration is the minimum of a 7-to-49-month range**, not a median.
+- **The one directly measured delivered kill in the program is 0.04/day**, against a forward
+  CNS-penetrant price of 0.10/day. The forward price was never claimed to be measured, so no verdict
+  moves, but the gap the forward layer asks to cross is about 2.5x in the one disease where the
+  delivered rate is observable.
