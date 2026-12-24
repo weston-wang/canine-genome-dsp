@@ -10982,3 +10982,28 @@ Two more anchored, taking the set to 13 of 22: leukemia (PMID 36153810, 344 d re
 and gastric_intestinal_carcinoma (PMID 31140634, VSSO, 40 dogs, 54 d median PFI). Gastric's window
 implies a net rate up to 0.08 against a nominal bar of 0.03 -- a FOURTH contradicted bar basis after
 report 348's. The verdict does not move at any bar from 0.03 to 0.10.
+
+
+## Report 353 — all 22 accounted for, and the method's own ceiling
+
+The last two unsearched diseases came back negative for a reason that is the finding: a median
+progression-free interval CANNOT EXIST in a cohort that does not progress.
+
+  ctvt                      PMID 16109105  38 dogs, weekly vincristine, complete regression in 31
+                                           of 38, NO RECURRENCES over 7-49 months
+  hepatocellular_carcinoma  PMID 15521445  48 dogs, 42 resected, NO LOCAL RECURRENCE, 4.8%
+                                           metastatic, median survival beyond 1460 d
+
+For these two the anchor is absent because the THERAPY CONTROLS THE DISEASE -- a different category
+from the seven wrong-shape failures reports 351 and 352 recorded.
+
+THE METHOD'S OWN CEILING. Since net > 0 on any cohort that progressed, K >= g - net puts the floor
+STRICTLY BELOW the growth bar. No progression window can imply a delivered rate above its own
+disease's bar; leukemia's 0.11 floor is the highest only because its bar is 0.12. Report 352's
+correction of the inequality's DIRECTION stands; its reading of the CONSEQUENCE over-reads. The
+honest verdict: progression windows cannot decide whether the forward rates are achievable either
+way. What survives is bounding the BAR (reports 348 and 352).
+
+LEDGER: 13 anchored, 2 absent because therapy works, 8 wrong-shape (histiocytic sarcoma in two
+categories, having a bar anchor but no window of its own) -- 22 distinct diseases, none unexamined.
+No closure verdict changes.

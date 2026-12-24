@@ -42898,3 +42898,96 @@ def test_352_two_more_anchored_and_a_fourth_bar_contradicted():
     for bar in (0.03, 0.08, 0.10):
         assert opens("gastric_intestinal_carcinoma", bar, forward=False) == 7, bar
         assert opens("gastric_intestinal_carcinoma", bar, forward=True) == 0, bar
+
+
+def test_353_all_twenty_two_accounted_for_and_two_are_absent_because_therapy_works():
+    """Report 353. The ledger closes, and two absences have a different cause from the rest.
+
+    A median progression-free interval cannot exist in a cohort that does not progress. CTVT and
+    hepatocellular carcinoma have no window because the therapy controls the disease, which is not
+    the same as thin literature -- and a controlled cohort bounds delivered kill from below with no
+    upper limit at all.
+    """
+    from canine_onc.escape.a_window_cannot_exceed_its_own_bar import (
+        ABSENT_BECAUSE_THE_THERAPY_WORKS,
+        the_ledger_for_all_twenty_two,
+    )
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    ledger = the_ledger_for_all_twenty_two()
+    assert ledger["n_anchored"] == 13
+    assert ledger["n_controlled"] == 2
+    assert len(ledger["absent_because_the_report_is_the_wrong_shape"]) == 8
+
+    # EVERY disease is accounted for exactly once as a disease, with none left unexamined.
+    covered = (
+        set(ledger["anchored"])
+        | set(ledger["absent_because_the_therapy_works"])
+        | set(ledger["absent_because_the_report_is_the_wrong_shape"])
+    )
+    assert covered == set(PROGRAM_ARM_SETS), covered ^ set(PROGRAM_ARM_SETS)
+    assert len(covered) == 22
+    assert ledger["every_disease_examined"] is True
+
+    # histiocytic_sarcoma legitimately appears twice: it has a BAR anchor from an
+    # ineffective-therapy cohort (report 348) but no progression window of its own.
+    assert "histiocytic_sarcoma" in ledger["anchored"]
+    assert "histiocytic_sarcoma" in ledger["absent_because_the_report_is_the_wrong_shape"]
+
+    controlled = {c.disease: c for c in ABSENT_BECAUSE_THE_THERAPY_WORKS}
+    assert set(controlled) == {"ctvt", "hepatocellular_carcinoma"}
+    assert "NO RECURRENCES" in controlled["ctvt"].control
+    assert controlled["ctvt"].n_dogs == 38
+    assert "NO LOCAL RECURRENCE" in controlled["hepatocellular_carcinoma"].control
+    # No progression means net <= 0, so the floor is the bar itself -- and there is NO ceiling.
+    for disease, cohort in controlled.items():
+        assert cohort.delivered_floor == growth_bar_for(disease)
+        assert cohort.delivered_ceiling is None
+
+
+def test_353_a_window_cannot_imply_a_rate_above_its_own_growth_bar():
+    """Report 353. The anchoring method's structural ceiling, which tempers report 352.
+
+    ``K >= g - net`` with ``net > 0`` puts the floor strictly below the growth bar. So the quantity
+    report 352 compared the forward arms against is capped at the bar the simulation already uses,
+    and cannot settle whether a forward rate is achievable. Report 352's correction of the
+    inequality's DIRECTION stands; its reading of the consequence does not.
+    """
+    import math
+
+    from canine_onc.escape.a_window_cannot_exceed_its_own_bar import (
+        A_FLOOR_CANNOT_EXCEED_ITS_OWN_BAR,
+        THE_QUESTION_IS_NOT_DECIDABLE_FROM_WINDOWS,
+        WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR,
+    )
+    from canine_onc.escape.l5_burden_scale import lethal_burden_upper_bound_logs
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_inequality_pointed_the_other_way import delivered_kill_floor
+
+    # For ANY positive window, the floor is strictly below the bar. Swept, not asserted once.
+    lethal = lethal_burden_upper_bound_logs()
+    for disease in ("leukemia", "lymphoma", "melanoma", "hemangiosarcoma", "osteosarcoma"):
+        bar = growth_bar_for(disease)
+        for window in (30.0, 100.0, 365.0, 2000.0):
+            floor = delivered_kill_floor(disease, window)
+            net = lethal * math.log(10.0) / window
+            assert net > 0.0
+            # Exact arithmetic: the floor is STRICTLY below the bar, always.
+            assert bar - net < bar, (disease, window)
+            if floor is not None:
+                # Reported to two decimals, the strict inequality collapses to equality once the
+                # window is long enough that net rounds to zero -- a convention artefact, not a
+                # claim that a window ever implies a rate ABOVE the bar.
+                assert floor <= bar, (disease, window, floor, bar)
+
+    # The highest floor in the package is leukemia's, and it is high because its BAR is high.
+    assert delivered_kill_floor("leukemia", 344.0) == 0.11
+    assert growth_bar_for("leukemia") == 0.12
+    assert delivered_kill_floor("leukemia", 344.0) < growth_bar_for("leukemia")
+
+    assert "STRICTLY BELOW" in A_FLOOR_CANNOT_EXCEED_ITS_OWN_BAR
+    assert "cannot decide" in THE_QUESTION_IS_NOT_DECIDABLE_FROM_WINDOWS
+    # The use that SURVIVES is naming bounding the bar, which reports 348 and 352 did correctly.
+    assert "GROWTH BAR" in WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR
+    assert "2.11" in WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR

@@ -79,3 +79,10 @@ Nine of twenty-two diseases remain unanchored. The floors inherit `l5_burden_sca
 span, a cross-disease transfer, so they are order-of-magnitude statements. A floor derived from a
 median says what the median cohort's therapy delivered, not what any individual dog received. The
 leukemia floor is responders-only and should be read as the optimistic end.
+
+> **Tempered at report 353.** The correction of report 351 above stands on the inequality's
+> DIRECTION. Its consequence is over-read: since `net > 0` on any cohort that progressed, the floor
+> `K ≥ g − net` is strictly below the growth bar, so no progression window can imply a delivered
+> rate above its own disease's bar. Five of six forward arms sitting below a g-capped floor is close
+> to an identity, not evidence of achievability. Progression windows cannot decide the question
+> either way. See `reports/353_a_window_cannot_exceed_its_own_bar.md`.

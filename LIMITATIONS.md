@@ -8750,3 +8750,19 @@ rather than measuring any dog.
   progression-free interval of 54 days, which implies a net rate up to 0.08. The verdict holds at
   every bar tested; the basis was wrong, not the verdict.
 - Nine of twenty-two diseases remain unanchored.
+
+
+## Report 353 — what a progression window structurally cannot tell us
+
+- **No progression window can imply a delivered rate above its own disease's growth bar.** Since
+  net > 0 on any cohort that progressed, K >= g - net puts the floor strictly below g. Leukemia's
+  0.11 floor is the package's highest only because leukemia's bar is 0.12.
+- Therefore **progression windows cannot settle whether the forward arms' 0.08-0.13/day is
+  achievable**, in either direction. Report 351's "refuted" was wrong and report 352's "within
+  range" over-read. Bounding the growth BAR is the use that survives (reports 348 and 352).
+- **Two diseases have no window because the therapy controls the disease**, not because the
+  literature is thin: ctvt (31 of 38 complete regressions, no recurrences over 7-49 months) and
+  hepatocellular carcinoma (no local recurrence, median survival beyond 1460 d). A cured cohort
+  gives K >= g with NO upper limit, so it is informative about control and silent about magnitude.
+- All 22 diseases are now accounted for: 13 anchored, 2 controlled, 8 with a documented
+  wrong-shape report. None is unexamined.
