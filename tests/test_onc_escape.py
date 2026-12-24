@@ -42991,3 +42991,111 @@ def test_353_a_window_cannot_imply_a_rate_above_its_own_growth_bar():
     # The use that SURVIVES is naming bounding the bar, which reports 348 and 352 did correctly.
     assert "GROWTH BAR" in WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR
     assert "2.11" in WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR
+
+
+def test_354_searching_properly_anchored_three_more_and_reclassified_two():
+    """Report 354. Report 353 replaced the standard; this restores it and does the work.
+
+    Thirteen anchored is not twenty-two examined. For most of the nine a single query had been run,
+    so the failure was the search rather than the literature. Searching properly anchors three more
+    and moves two of the "wrong shape" failures into the controlled category with better citations.
+    """
+    from canine_onc.escape.sixteen_of_twenty_two_are_anchored import (
+        ANCHORED_AFTER_SEARCHING_PROPERLY,
+        RECLASSIFIED_AS_CONTROLLED,
+        THE_STANDARD_WAS_ANCHORING_NOT_EXAMINING,
+        the_final_ledger,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    ledger = the_final_ledger()
+    assert ledger["n_anchored"] == 16
+    assert ledger["n_controlled"] == 4
+    assert ledger["n_resist"] == 2
+    assert ledger["total"] == 22
+
+    # Every disease appears exactly once, and the three categories partition the twenty-two.
+    categories = (
+        set(ledger["anchored"]),
+        set(ledger["absent_because_the_therapy_works"]),
+        set(ledger["endpoint_is_not_a_progression_interval"]),
+    )
+    assert set.union(*categories) == set(PROGRAM_ARM_SETS)
+    for i, first in enumerate(categories):
+        for second in categories[i + 1 :]:
+            assert not (first & second), first & second
+
+    by_disease = {a.disease: a for a in ANCHORED_AFTER_SEARCHING_PROPERLY}
+    assert set(by_disease) == {"pulmonary_carcinoma", "mammary", "oral_scc"}
+    assert by_disease["pulmonary_carcinoma"].window_days == 191.0  # moderately differentiated
+    assert by_disease["mammary"].window_days == 294.0  # median metastasis-free interval
+    assert by_disease["oral_scc"].window_days == 181.0  # incompletely excised, no adjuvant RT
+    assert by_disease["mammary"].n_dogs == 31
+    assert by_disease["pulmonary_carcinoma"].n_dogs == 67
+    assert by_disease["oral_scc"].n_dogs == 87
+
+    # The oral SCC figure is a SURVIVAL median standing in for a progression interval, and must
+    # stay labelled as one -- it is the only anchor in this report that is not a progression median.
+    assert by_disease["oral_scc"].survival_stands_in_for_progression is True
+    assert [
+        a.disease
+        for a in ANCHORED_AFTER_SEARCHING_PROPERLY
+        if a.survival_stands_in_for_progression
+    ] == ["oral_scc"]
+
+    # The reclassified pair, with the citation each replaced.
+    reclassified = {d: why for d, _, why in RECLASSIFIED_AS_CONTROLLED}
+    assert set(reclassified) == {"soft_tissue_sarcoma", "thyroid_carcinoma"}
+    assert "NOT REACHED" in reclassified["soft_tissue_sarcoma"]
+    assert "dog-and-cat pooled mean" in reclassified["soft_tissue_sarcoma"]
+    assert "NO local recurrence" in reclassified["thyroid_carcinoma"]
+    assert "n=1 case report" in reclassified["thyroid_carcinoma"]
+
+    assert "replaced the standard" in THE_STANDARD_WAS_ANCHORING_NOT_EXAMINING
+
+
+def test_354_the_two_that_resist_name_the_endpoint_and_no_verdict_moves():
+    """Report 354. The last two are not thin literature, and the three new anchors change nothing.
+
+    For cns_tumour and pheochromocytoma the published endpoint is volumetric response, seizure
+    freedom, or perioperative mortality -- not time to progression. Asserting the endpoint rather
+    than the absence keeps a later reader from repeating the search or calling them unexamined.
+    """
+    from canine_onc.escape.forward_candidate_arms import extend_with_forward_candidates
+    from canine_onc.escape.simulation_derived_closure import derived_route_status, growth_bar_for
+    from canine_onc.escape.sixteen_of_twenty_two_are_anchored import (
+        ANCHORED_AFTER_SEARCHING_PROPERLY,
+        THE_TWO_THAT_RESIST,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    resist = {d: (pmids, why) for d, pmids, why in THE_TWO_THAT_RESIST}
+    assert set(resist) == {"cns_tumour", "pheochromocytoma"}
+    # Each names more than one paper, so neither rests on a single failed query.
+    for disease, (pmids, _) in resist.items():
+        assert len(pmids) >= 2, disease
+    assert "VOLUMETRIC SHRINKAGE" in resist["cns_tumour"][1]
+    assert "FREEDOM FROM SEIZURES" in resist["cns_tumour"][1]
+    assert "PERIOPERATIVE" in resist["pheochromocytoma"][1]
+
+    def opens(disease: str, *, forward: bool, bar: float | None = None) -> int:
+        base = PROGRAM_ARM_SETS[disease]()
+        program = extend_with_forward_candidates(base) if forward else base
+        kwargs = {} if bar is None else {"g": bar}
+        status = derived_route_status(program, disease=disease, draws=48, seed=7, **kwargs)
+        return sum(1 for s in status.values() if s.traversed_in_simulation)
+
+    # None of the three new anchors contradicts its bar, and none moves a verdict -- checked at the
+    # nominal bar AND at the anchor-implied net rate, with the forward layer present throughout.
+    for anchor in ANCHORED_AFTER_SEARCHING_PROPERLY:
+        disease = anchor.disease
+        assert anchor.net_rate_upper_bound <= growth_bar_for(disease), disease
+        own = opens(disease, forward=False)
+        assert opens(disease, forward=True) == 0, disease
+        assert opens(disease, forward=False, bar=anchor.net_rate_upper_bound) == own, disease
+        assert opens(disease, forward=True, bar=anchor.net_rate_upper_bound) == 0, disease
+
+    # pulmonary_carcinoma closes on its OWN program; the other two need the forward layer.
+    assert opens("pulmonary_carcinoma", forward=False) == 0
+    assert opens("mammary", forward=False) == 7
+    assert opens("oral_scc", forward=False) == 7

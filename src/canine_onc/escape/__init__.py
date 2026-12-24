@@ -4524,6 +4524,14 @@ from canine_onc.escape.single_agent_pricing import (
     the_same_substitution_decides_four_routes,
     what_the_combination_does_not_buy,
 )
+from canine_onc.escape.sixteen_of_twenty_two_are_anchored import (
+    ANCHORED_AFTER_SEARCHING_PROPERLY,
+    RECLASSIFIED_AS_CONTROLLED,
+    THE_STANDARD_WAS_ANCHORING_NOT_EXAMINING,
+    THE_TWO_THAT_RESIST,
+    LateAnchor,
+    the_final_ledger,
+)
 from canine_onc.escape.soft_tissue_sarcoma_escapes import soft_tissue_sarcoma_ledger
 from canine_onc.escape.soft_tissue_sarcoma_program_arms import (
     SOFT_TISSUE_SARCOMA_ARMS,
@@ -5151,6 +5159,7 @@ __all__ = [
     "ALTRETAMINE_CHEMBL_ID",
     "ANALOGUE_SERIES_SIZE",
     "ANALYSIS_MODULES_CONSUMING_MOMP",
+    "ANCHORED_AFTER_SEARCHING_PROPERLY",
     "ANCHORED_CITATION",
     "ANCHORED_SURVIVAL",
     "ANCHORS_WITHOUT_A_WINDOW",
@@ -6030,6 +6039,7 @@ __all__ = [
     "RAT_PACLITAXEL_KPUU_PERIPHERAL_NERVE",
     "RECEPTOR_EFFICIENCY_SWEEP",
     "RECEPTOR_PROXIMAL_PHOSPHO_CHANGE_BRACKET",
+    "RECLASSIFIED_AS_CONTROLLED",
     "RECONCILING_THE_REQUIREMENT_DOES_NOT_MEET_IT",
     "RECRUITMENT_ARMS",
     "REDUCED_WBRT_GY",
@@ -6466,6 +6476,7 @@ __all__ = [
     "THE_SPLIT_PARAMETERISES_THE_ENHANCEMENT",
     "THE_STAGE_ATTRIBUTION_FLIPS_THE_SIGN",
     "THE_STALENESS_SCAN_CANNOT_SEE_L1",
+    "THE_STANDARD_WAS_ANCHORING_NOT_EXAMINING",
     "THE_STATED_BLOCKER_HAS_EXPIRED",
     "THE_STATIC_PROBE_OVER_WEIGHTED_THE_SANCTUARY",
     "THE_STEROID_NEEDS_NO_SITE_TRANSFER",
@@ -6494,6 +6505,7 @@ __all__ = [
     "THE_TWO_PREDICATES_ARE_ONE_INEQUALITY",
     "THE_TWO_REQUIREMENT_FIGURES_GIVE_OPPOSITE_VERDICTS",
     "THE_TWO_SEALS_ARE_NOT_IN_SERIES_FOR_A_BLOOD_BORNE_CELL",
+    "THE_TWO_THAT_RESIST",
     "THE_TWO_TIMESCALES_ARE_ONE_STATE",
     "THE_TWO_UNIVERSAL_AXES_ARE_IMMUNE_AND_SANCTUARY",
     "THE_UNDECLARED_THRESHOLD",
@@ -6767,6 +6779,7 @@ __all__ = [
     "KindTriage",
     "KineticCeiling",
     "L4Arm",
+    "LateAnchor",
     "LethalEventClass",
     "LineageComparison",
     "LineageFit",
@@ -8844,6 +8857,7 @@ __all__ = [
     "the_family_decides_the_verdict",
     "the_fc_species_forbids_the_transfer",
     "the_fibre_loss_threshold",
+    "the_final_ledger",
     "the_first_horn_is_untouched",
     "the_five_way_reconciliation",
     "the_floor_depends_on_an_unstated_choice",

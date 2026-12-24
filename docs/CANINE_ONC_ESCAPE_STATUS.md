@@ -11007,3 +11007,31 @@ way. What survives is bounding the BAR (reports 348 and 352).
 LEDGER: 13 anchored, 2 absent because therapy works, 8 wrong-shape (histiocytic sarcoma in two
 categories, having a bar anchor but no window of its own) -- 22 distinct diseases, none unexamined.
 No closure verdict changes.
+
+
+## Report 354 — sixteen of twenty-two anchored
+
+Report 353 declared all 22 "accounted for", replacing the standard: the work was to ANCHOR them.
+For most of the nine a single query had been run, so the failure was the search. Three more are now
+anchored, taking the set to 16 of 22:
+
+| disease | PMID | cohort | window |
+|---|---|---|---|
+| pulmonary_carcinoma | 9394893 | McNiel 1997, 67 dogs | median DFI 493/191/0 d by grade |
+| mammary | 17063714 | Simon 2006, 31 dogs, prospective RCT | median metastasis-free interval 294 d |
+| oral_scc | 29911943 | Riggs 2018, 87 dogs | MST 181 d, incompletely excised SCC, no adjuvant RT |
+
+Oral SCC's is a SURVIVAL median standing in for a progression interval, labelled as such. None
+contradicts its bar; none moves a verdict.
+
+Two reclassified into the therapy-works category with better citations: soft_tissue_sarcoma (PMID
+24724565, 350 dogs, median survival NOT REACHED, 70% at five years) and thyroid_carcinoma (PMID
+22720993, 15 dogs, NO recurrence or de novo metastasis, MST 38.3 months).
+
+Two resist after repeated search, with the endpoint named: cns_tumour (PMID 42043980, 106 dogs,
+reports VOLUMETRIC SHRINKAGE and neurodisability scores; PMID 32032456 reports FREEDOM FROM SEIZURES
+as means) and pheochromocytoma (PMID 23725435, 86 adrenalectomies, endpoint is PERIOPERATIVE
+mortality). Neither is thin literature.
+
+FINAL LEDGER: 16 anchored, 4 controlled, 2 with another endpoint -- a partition of the 22 with no
+overlap, asserted in the tests.

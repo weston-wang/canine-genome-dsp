@@ -70,3 +70,11 @@ equality once the window is long enough that the net rate rounds to zero; that i
 artefact, never a window implying a rate above the bar. Abstracts were read, not full texts.
 **Nothing here changes any closure verdict:** the forward layer remains load-bearing on report 348's
 independent grounds, and no open route is promoted.
+
+> **Superseded in part at report 354.** This report declared all twenty-two "accounted for", which
+> replaced the standard that had been set: the work was to ANCHOR them. For most of the nine a
+> single query had been run. Searching properly anchored three more (pulmonary_carcinoma, mammary,
+> oral_scc) and reclassified two (soft_tissue_sarcoma, thyroid_carcinoma) into the therapy-works
+> category. The ledger below is superseded by report 354: 16 anchored, 4 controlled, 2 whose
+> literature reports another endpoint. The methodological finding above — that a window cannot
+> exceed its own bar — stands unchanged.

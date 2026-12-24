@@ -8766,3 +8766,18 @@ rather than measuring any dog.
   gives K >= g with NO upper limit, so it is informative about control and silent about magnitude.
 - All 22 diseases are now accounted for: 13 anchored, 2 controlled, 8 with a documented
   wrong-shape report. None is unexamined.
+
+
+## Report 354 — the final anchoring state
+
+- **16 of 22 diseases carry a progression-window anchor.** Four cannot: ctvt, hepatocellular
+  carcinoma, soft tissue sarcoma and thyroid carcinoma have no median because the therapy controls
+  the disease, and no further searching converts that into a window.
+- **Two have literatures that report another endpoint**: cns_tumour (volumetric shrinkage,
+  neurodisability scores, freedom from seizures) and pheochromocytoma (perioperative mortality).
+  Both were searched repeatedly; neither is thin literature and neither is unexamined.
+- The **oral SCC anchor is a survival median** used as a progression window, and the **pulmonary
+  anchor is grade-stratified** (493 / 191 / 0 days), so the single figure chosen for each is
+  representative rather than the whole distribution. The **mammary anchor is 31 dogs**.
+- Report 353's claim that all 22 were "accounted for" replaced the standard that had been set.
+  Report 354 reports against the original standard: anchored, not merely examined.
