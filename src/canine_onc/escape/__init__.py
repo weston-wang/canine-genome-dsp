@@ -4857,6 +4857,13 @@ from canine_onc.escape.the_pulmonary_carcinoma_open_routes_have_aggressive_closu
     the_pulmonary_carcinoma_paths_claim,
     what_the_pulmonary_carcinoma_map_does_not_establish,
 )
+from canine_onc.escape.the_repricing_was_not_load_bearing import (
+    ANCHOR_REPRICED_DISEASES,
+    THE_CENSUS_SURVIVES_THE_BAR_CORRECTION,
+    THE_REPRICING_COULD_NOT_HAVE_BITTEN,
+    repricing_changes_no_verdict,
+    the_open_routes_are_structural_not_marginal,
+)
 from canine_onc.escape.the_reservoir_delivery_arm import (
     CompartmentArm,
     reservoir_delivery_report,
@@ -5108,6 +5115,7 @@ __all__ = [
     "ANALYSIS_MODULES_CONSUMING_MOMP",
     "ANCHORED_CITATION",
     "ANCHORED_SURVIVAL",
+    "ANCHOR_REPRICED_DISEASES",
     "ANTIBODY_CSF_SERUM_RATIOS",
     "ANTIBODY_DEPLETION_TIMEPOINTS",
     "ANTIGEN_INDEPENDENT_CANINE_ARMS",
@@ -6204,6 +6212,7 @@ __all__ = [
     "THE_CELL_CANNOT_SLOT_BETWEEN_THE_FIBRES",
     "THE_CELL_LOADS_BEFORE_IT_CROSSES",
     "THE_CENSUS_SCOPE_WAS_SOURCE_PROSE_NOT_THE_SUITE",
+    "THE_CENSUS_SURVIVES_THE_BAR_CORRECTION",
     "THE_CHECK_IS_THE_GUARD_NOT_THE_FINDING",
     "THE_CHEMOTYPE_IS_A_WEAK_BASE",
     "THE_CHEMO_ARM_WAS_PRICED_ONLY_AS_A_KILL_ARM",
@@ -6367,6 +6376,7 @@ __all__ = [
     "THE_RELIEF_SATURATES",
     "THE_REMAINING_QUESTION_IS_ONE_NUMBER",
     "THE_REPOSITORY_PRICED_THE_WRONG_RADIOTHERAPY",
+    "THE_REPRICING_COULD_NOT_HAVE_BITTEN",
     "THE_REQUIREMENT_CONSTRAINS_ONE_COMPOSITE",
     "THE_RESIDUAL_IS_LEADING_EDGE_CROWDING_SATURATION",
     "THE_RESIDUE_IS_A_MODELLING_TARGET_NOT_A_MEASUREMENT_GAP",
@@ -8172,6 +8182,7 @@ __all__ = [
     "report_248s_second_factor_is_a_double_charge",
     "report_256_conclusion_survives",
     "representable_delivered_in_the_binding_stratum",
+    "repricing_changes_no_verdict",
     "required_affinity_nm",
     "required_apoptotic_fraction",
     "required_at_compartment_burden",
@@ -8906,6 +8917,7 @@ __all__ = [
     "the_one_study_that_would_close_it",
     "the_only_resident_pool_tested_at_another_site_was_not_trained",
     "the_only_sweep_that_can_refuse",
+    "the_open_routes_are_structural_not_marginal",
     "the_opening_is_a_lesion_not_an_arm",
     "the_oral_scc_paths_claim",
     "the_order_is_invariant_to_the_arm_rate",

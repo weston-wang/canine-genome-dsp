@@ -10891,3 +10891,21 @@ and 7 at a 0.95x multiplier, so the package's worst-case rate tolerance falls fr
 0.75 to under five per cent. At that bar the antigen-independent NK arm (0.095/day) no longer
 covers the gap at its assigned rate or at any rate in the sweep — an arm cannot close a disease it
 grows slower than.
+
+
+## Report 349 — the repricing was not load-bearing
+
+Report 347's four anchor-contradicted arm prices, repriced to their own anchor-implied bounds,
+change **no verdict in any disease, with or without the forward layer**: hemangiosarcoma 9 open on
+its own arms either way and 0 with the forward layer either way; mast cell tumour and urothelial
+carcinoma 7 and 0 likewise. All three are among report 344's sixteen diseases that do not close on
+their own program, so the price of an arm that was not deciding the verdict cannot change it.
+
+The corollary is the uncomfortable half: the licensed and extra-label arms in those three diseases
+were never what closed them. Report 344's census is rechecked at report 348's corrected bars and
+holds exactly -- 119 routes open without the forward layer, 16 of 22 stop closing -- because
+histiocytic sarcoma's own program opens the same seven routes at 0.09 and at 0.19. A structural gap
+does not move when a rate does.
+
+Still open, from report 347: the 17 diseases outside lymphoma whose rates are undiscounted and have
+no anchor with a progression window to test them against.

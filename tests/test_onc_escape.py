@@ -42525,3 +42525,58 @@ def test_348_the_bounded_bar_reaches_the_simulation_and_closes_with_the_forward_
     assert by_scale[1.00] == 0
     assert by_scale[0.95] == 7
     assert by_scale[0.50] == 7
+
+
+def test_349_the_anchor_repricing_changes_no_verdict_and_the_census_survives():
+    """Report 349. Report 347's flagged overstatement is measured and found not to bite.
+
+    Report 347 reported four arms priced 1.67x-5.00x above what their own anchors imply, against a
+    tolerance report 348 then narrowed to 1.00. Repriced to those bounds the arms change nothing,
+    because all three diseases holding them are among report 344's sixteen that do not close on
+    their own program. A negative result, recorded as a first-class output.
+    """
+    from canine_onc.escape.the_repricing_was_not_load_bearing import (
+        ANCHOR_REPRICED_DISEASES,
+        repricing_changes_no_verdict,
+        the_open_routes_are_structural_not_marginal,
+    )
+    from canine_onc.escape.what_the_forward_layer_actually_carries import (
+        per_disease_forward_dependence,
+    )
+
+    result = repricing_changes_no_verdict(draws=48, seed=7)
+    assert ANCHOR_REPRICED_DISEASES == ("hemangiosarcoma", "mct", "urothelial")
+    assert result["n_arms_repriced"] == 4
+
+    # THE MEASUREMENT: nothing moves, with or without the forward layer.
+    assert result["repricing_changes_no_verdict"] is True
+    assert result["all_still_close_with_the_forward_layer"] is True
+    for row in result["rows"]:
+        assert row["own_arms"] == row["own_arms_repriced"], row["disease"]
+        assert row["with_forward"] == row["with_forward_repriced"] == 0, row["disease"]
+
+    # THE REASON: none of the three closes on its own program, so the price of an arm that was not
+    # deciding the verdict cannot change it. Report 347 looked where its finding could not bite.
+    assert result["none_closes_on_its_own_program"] is True
+
+    # Report 344's census was computed before report 348 doubled histiocytic sarcoma's bar, so it
+    # is rechecked rather than assumed. It holds exactly.
+    dependence = per_disease_forward_dependence(draws=48, seed=7)
+    assert dependence["total_open_on_licensed_arms_alone"] == 119
+    assert dependence["total_open_with_the_forward_layer"] == 0
+    assert dependence["n_dependent"] == 16
+    assert dependence["diseases_that_close_on_licensed_arms_alone"] == (
+        "cns_tumour",
+        "ctvt",
+        "leukemia",
+        "pheochromocytoma",
+        "pulmonary_carcinoma",
+        "thyroid_carcinoma",
+    )
+
+    # ...and the reason it holds: those routes are open on traits the arms do not cover, so a
+    # structural gap does not move when a rate does.
+    structural = the_open_routes_are_structural_not_marginal(draws=48, seed=7)
+    assert structural["open_at_the_inherited_bar"] == 7
+    assert structural["open_at_the_bounded_bar"] == 7
+    assert structural["the_gap_is_structural"] is True
