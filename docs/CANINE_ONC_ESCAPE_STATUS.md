@@ -10959,3 +10959,26 @@ four of five. The forward arms are priced 0.08-0.13/day against a highest suppor
 0.03, so every closure verdict rests on forward mechanisms delivering roughly four to six times any
 measured canine therapy. The mechanisms remain buildable (reports 335-344); the dependency is in
 the RATES, which a trial can falsify.
+
+
+## Report 352 — report 351 read its own bound backwards
+
+L*ln(10)/T bounds the NET rate a cohort crossed the burden span. Report 348 used it correctly, on
+cohorts whose therapy was explicitly ineffective (delivered kill near zero, so the net rate IS the
+growth bar). On a cohort given an ACTIVE therapy that still progressed, net = g - K > 0, so
+K >= g - net: a FLOOR under delivered kill, NOT a ceiling over it. Report 351 capped arms at a
+progression rate and called it a measured therapeutic rate.
+
+Read as floors: leukemia 0.11 (344 d remission, bar 0.12), hemangiosarcoma 0.06, melanoma 0.03,
+lymphoma 0.02, the rest 0.01. The forward arms are priced 0.08-0.13, so FIVE OF SIX sit at or below
+the highest floor and the fastest is 1.18x it -- not report 351's "four to six times". The 0.11
+floor is a RESPONDERS-ONLY subgroup (7 of 11 dogs); on hemangiosarcoma's 0.06 the forward arms run
+1.3-2.2x above measurement. Either reading leaves 351's headline wrong.
+
+SURVIVES from 351: the forward layer is load-bearing (report 348 established this independently).
+DOES NOT SURVIVE: the size of the bet.
+
+Two more anchored, taking the set to 13 of 22: leukemia (PMID 36153810, 344 d remission in 7 of 11)
+and gastric_intestinal_carcinoma (PMID 31140634, VSSO, 40 dogs, 54 d median PFI). Gastric's window
+implies a net rate up to 0.08 against a nominal bar of 0.03 -- a FOURTH contradicted bar basis after
+report 348's. The verdict does not move at any bar from 0.03 to 0.10.

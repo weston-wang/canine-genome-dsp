@@ -72,3 +72,11 @@ recorded above as **made and failed** rather than not attempted. Abstracts were 
 texts. The myeloma anchor is a labelled transfer and must not be read as a myeloma measurement. The
 bound inherits `l5_burden_scale`'s lethal-burden span, itself a cross-disease transfer, so these
 are order-of-magnitude statements, not precise rates.
+
+> **Corrected at report 352.** The central claim of this report — that closure rests on forward
+> mechanisms delivering four to six times any measured canine therapy — is WRONG. `L·ln(10)/T`
+> bounds the NET progression rate; on an actively treated cohort that still progressed it implies
+> `K ≥ g − net`, a FLOOR under delivered kill, not a ceiling over it. Read correctly, five of six
+> forward arms sit at or below the highest floor a canine anchor implies (0.11/day) and the fastest
+> is 1.18× it. The forward layer remains load-bearing; only the size of the bet was misstated. See
+> `reports/352_the_inequality_pointed_the_other_way.md`.

@@ -42797,3 +42797,104 @@ def test_351_the_licensed_program_never_closed_them_the_forward_layer_does():
     # The dependency is in the rates, NOT the mechanisms: reports 335-344 established those are
     # buildable, and this report must not be read as retracting that.
     assert "buildable" in THE_FORWARD_LAYER_IS_WHAT_CLOSES
+
+
+def test_352_the_bound_is_a_floor_under_delivered_kill_not_a_ceiling_over_it():
+    """Report 352. Report 351 read its own bound backwards; this asserts the correction.
+
+    ``L * ln(10) / T`` bounds the NET rate a cohort crossed the burden span. On a cohort given an
+    active therapy that still progressed, net = g - K > 0, so K >= g - net: a FLOOR under delivered
+    kill. Report 348's use was correct because ITS cohorts had explicitly ineffective therapy,
+    where K is near zero and the net rate is the growth bar itself.
+    """
+    from canine_onc.escape.the_inequality_pointed_the_other_way import (
+        THE_BOUND_IS_A_FLOOR_NOT_A_CEILING,
+        THE_FORWARD_PRICING_IS_WITHIN_MEASUREMENT,
+        WHAT_SURVIVES_FROM_REPORT_351,
+        delivered_kill_floor,
+        the_forward_pricing_against_the_floors,
+    )
+
+    census = the_forward_pricing_against_the_floors()
+
+    # The floors, read the right way round.
+    assert census["floors"]["leukemia"] == 0.11
+    assert census["floors"]["hemangiosarcoma"] == 0.06
+    assert census["floors"]["melanoma"] == 0.03
+    assert census["highest_floor"] == 0.11
+    assert census["conservative_floor"] == 0.06
+
+    # THE CORRECTION: five of six forward arms sit AT OR BELOW the highest floor a canine anchor
+    # implies, and the fastest is 1.18x it -- not report 351's "four to six times".
+    assert census["forward_arms_at_or_below_the_highest_floor"] == 5
+    assert census["fastest_forward_over_highest_floor"] == 1.18
+    assert census["fastest_forward_over_conservative_floor"] == 2.17
+    assert "a FLOOR under delivered kill" in THE_BOUND_IS_A_FLOOR_NOT_A_CEILING
+    assert "not a ceiling over it" in THE_BOUND_IS_A_FLOOR_NOT_A_CEILING
+
+    # The optimistic anchor is flagged as optimistic, not buried.
+    assert census["highest_floor_is_responders_only"] is True
+    assert "RESPONDERS-ONLY" in THE_FORWARD_PRICING_IS_WITHIN_MEASUREMENT
+
+    # An anchor cannot inform a floor where the net rate already meets or exceeds the bar.
+    assert delivered_kill_floor("gastric_intestinal_carcinoma", 54.0) is None
+    assert delivered_kill_floor("nasal_carcinoma", 234.0) is None
+
+    # What report 351 got right is preserved explicitly, so the correction is not read as a
+    # retraction of the forward layer's necessity.
+    assert "load-bearing" in WHAT_SURVIVES_FROM_REPORT_351
+    assert "does not survive" in WHAT_SURVIVES_FROM_REPORT_351
+
+
+def test_352_two_more_anchored_and_a_fourth_bar_contradicted():
+    """Report 352. Leukemia and gastric carcinoma anchored; gastric's bar basis is wrong.
+
+    Thirteen of twenty-two diseases now carry a cohort anchor. Gastric carcinoma's 54-day median
+    progression-free interval, in 40 dogs across institutions, implies a net rate of up to 0.08
+    against a nominal bar of 0.03 -- report 348's histiocytic sarcoma finding in a fourth disease.
+    The verdict does not move, which is asserted here rather than assumed.
+    """
+    from canine_onc.escape.forward_candidate_arms import extend_with_forward_candidates
+    from canine_onc.escape.simulation_derived_closure import derived_route_status, growth_bar_for
+    from canine_onc.escape.the_inequality_pointed_the_other_way import (
+        GASTRIC_BAR_IS_CONTRADICTED_TOO,
+        TWO_MORE_ANCHORED,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    by_disease = {a.disease: a for a in TWO_MORE_ANCHORED}
+    assert set(by_disease) == {"leukemia", "gastric_intestinal_carcinoma"}
+
+    leuk = by_disease["leukemia"]
+    assert leuk.window_days == 344.0
+    assert leuk.responders_only is True
+    assert "SEVEN RESPONDERS" in leuk.cohort
+    assert leuk.delivered_floor == 0.11
+
+    # The two searches made for this report that failed are recorded with their reason, which also
+    # keeps their fixture records from being orphans.
+    from canine_onc.escape.the_inequality_pointed_the_other_way import SEARCHED_AND_STILL_UNUSABLE
+
+    why = {d: reason for d, _, reason in SEARCHED_AND_STILL_UNUSABLE}
+    assert set(why) == {"oral_scc", "pheochromocytoma"}
+    assert "NOT REACHED" in why["oral_scc"] and "PAPILLARY" in why["oral_scc"]
+    assert "MIXED" in why["pheochromocytoma"] and "unrelated causes" in why["pheochromocytoma"]
+
+    gastric = by_disease["gastric_intestinal_carcinoma"]
+    assert gastric.window_days == 54.0
+    assert gastric.net_rate_upper_bound == 0.08
+    # The nominal bar is BELOW the implied net rate, which is what makes it contradicted.
+    assert growth_bar_for("gastric_intestinal_carcinoma") < gastric.net_rate_upper_bound
+    assert gastric.delivered_floor is None
+    assert "fourth disease" in GASTRIC_BAR_IS_CONTRADICTED_TOO
+
+    # The verdict survives the bar correction at every value tested, forward layer included.
+    def opens(disease: str, bar: float, *, forward: bool) -> int:
+        base = PROGRAM_ARM_SETS[disease]()
+        program = extend_with_forward_candidates(base) if forward else base
+        status = derived_route_status(program, disease=disease, g=bar, draws=48, seed=7)
+        return sum(1 for s in status.values() if s.traversed_in_simulation)
+
+    for bar in (0.03, 0.08, 0.10):
+        assert opens("gastric_intestinal_carcinoma", bar, forward=False) == 7, bar
+        assert opens("gastric_intestinal_carcinoma", bar, forward=True) == 0, bar

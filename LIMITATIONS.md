@@ -8735,3 +8735,18 @@ rather than measuring any dog.
   that. A rate is the kind of claim a trial can falsify, which is why it is stated as a number.
 - **Eleven of twenty-two diseases remain unanchored.** For six of those the search is recorded as
   made and failed, with the reason; the other five have not been searched.
+
+
+## Report 352 — correcting report 351's statement of the forward-rate bet
+
+- **Report 351's "four to six times beyond any canine measurement" is withdrawn.** The bound it
+  capped arms at is a floor under delivered kill, not a ceiling over it. Read correctly, five of the
+  six forward arms sit at or below the highest floor a canine anchor implies (0.11/day), and the
+  fastest is 1.18x it.
+- The highest floor is **responders-only** (7 of 11 dogs) and should be read as the optimistic end.
+  On the next-highest floor, 0.06, the forward arms run 1.3-2.2x above measurement. The forward
+  layer's necessity is unaffected and was established independently by report 348.
+- **Gastric carcinoma's bar of 0.03/day is contradicted** by a 40-dog multi-institutional median
+  progression-free interval of 54 days, which implies a net rate up to 0.08. The verdict holds at
+  every bar tested; the basis was wrong, not the verdict.
+- Nine of twenty-two diseases remain unanchored.
