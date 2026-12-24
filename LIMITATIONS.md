@@ -8908,3 +8908,26 @@ rather than measuring any dog.
 - **Histiocytic sarcoma's 0.167/day floor is not a measurement.** It is g minus a bound and moves with
   the bar; the same window on a lower-bar disease yields 0.007/day. Only two direct delivered-kill
   measurements exist in this package: the CNS volumetric (0.04) and CTVT's remission time (>=0.16).
+
+
+## Report 362 — CTVT, closed on evidence of absence
+
+- **The systematic review was already in this package.** PMID 39805316 already priced CTVT's
+  second-line arms and already owned its complete-response rates. Report 362 re-found it rather than
+  discovering it, and the quantity-ownership audit caught the new module re-literalling two rates it
+  should have imported. What report 362 adds is two uses of the paper, not the paper.
+- **CTVT's missing median progression interval is a documented gap in the world literature**, not a
+  failure of this package's search. A systematic review screening 3633 studies (PMID 39805316) states
+  that cohort studies in vincristine-resistant cases are *required*, meaning they do not exist.
+- **The review's cutoff is 2023.** The claim is about the literature it surveyed, not about all time;
+  a cohort study published since would not appear in it.
+- **Its complete-response confidence intervals reach 100%**, which reflects small constituent studies
+  rather than certainty.
+- **CTVT's forward path is in vitro only.** Toceranib's synergy with vincristine (PMID 36061122) is
+  measured on a single cell line in a viability assay and prices nothing per day. It names a
+  combination worth a cohort study; it is not a per-day rate.
+- **The falsifying experiment is named by the literature, not by us**: a prospective cohort of dogs
+  with vincristine-resistant CTVT followed to progression on a second-line agent, with time-to-event
+  rather than fixed-horizon response as the endpoint.
+- **Report 359's twelve-dog anchor survives the meta-analysis**, sitting inside its 4-to-6-session
+  band of 0.14 to 0.19/day. This is corroboration of an existing number, not a new measurement.

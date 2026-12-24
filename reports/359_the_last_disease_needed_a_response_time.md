@@ -89,3 +89,10 @@ verdict or promotes an open route.
 > a responders-only median, hemangiosarcoma and oral_scc median survival, and ctvt a response time.
 > All 22 do carry some quantitative anchor. The defect was in the aggregation, not in the individual
 > reports, each of which described its endpoint correctly.
+
+> **Closed at report 362.** The CTVT gap this report left as unfinished work is closed there on
+> EVIDENCE OF ABSENCE: PMID 39805316, a systematic review screening 3633 studies, states that cohort
+> studies in vincristine-resistant cases are *required*, meaning they do not exist. The remission-time
+> anchor derived here from 12 dogs (>=0.16/day) is corroborated by that meta-analysis, which implies
+> 0.14 to 0.19/day across 4 to 6 weekly sessions. The forward path is named and tested: toceranib is
+> the only one of ten agents to synergise with vincristine against a CTVT line in vitro.

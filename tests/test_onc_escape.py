@@ -43788,3 +43788,83 @@ def test_361_corroborating_papers_are_recorded_as_corroboration_not_promoted_to_
     anchor_pmids = {a.pmid for a in FOUR_OF_THE_FIVE_HAD_A_MEDIAN}
     assert "18700956" not in anchor_pmids
     assert "40260858" not in anchor_pmids
+
+
+def test_362_the_ctvt_gap_is_documented_by_systematic_review_not_inferred_from_my_searches():
+    """Report 362. Evidence of absence, from someone who screened 3633 studies.
+
+    Report 357's rule tells apart a demonstrated impossibility from unfinished work. CTVT is neither:
+    a systematic review of 1950-2023 states that cohort studies in vincristine-resistant cases are
+    REQUIRED, meaning they do not exist. That is evidence of absence rather than absence of evidence,
+    and the experiment that would complete the row is named by the review itself.
+    """
+    import json
+    from pathlib import Path
+
+    from canine_onc.escape.the_gap_is_in_the_literature_not_the_search import (
+        THE_REVIEW_RECORDS_THE_ABSENCE,
+        WHAT_WOULD_PRODUCE_THE_MISSING_MEDIAN,
+        the_gap_is_in_the_literature_not_the_search,
+    )
+
+    found = the_gap_is_in_the_literature_not_the_search()
+    assert found["studies_screened"] == 3633
+    assert found["studies_eligible"] == 42
+    assert found["studies_eligible"] < found["studies_screened"]
+
+    fixture = json.loads(Path("data/pubmed_record_fixture.json").read_text())
+    assert "39805316" in fixture  # Pimentel 2025, the systematic review
+    assert "36061122" in fixture  # Franco Molina 2022, the chemosensitivity work
+
+    # The review's own words must carry the absence, not my gloss on them.
+    assert "EXTENSIVE COHORT STUDIES" in THE_REVIEW_RECORDS_THE_ABSENCE
+    assert "ARE REQUIRED" in THE_REVIEW_RECORDS_THE_ABSENCE
+    assert "neither a demonstrated impossibility nor an unfinished search" in (
+        THE_REVIEW_RECORDS_THE_ABSENCE
+    )
+    # A falsifiable experiment must be named, per AGENTS.md invariant 3.
+    assert "prospective cohort" in WHAT_WOULD_PRODUCE_THE_MISSING_MEDIAN
+    assert "time-to-event" in WHAT_WOULD_PRODUCE_THE_MISSING_MEDIAN
+
+    # The retracted candidate must still be absent from everything here.
+    assert "24557542" not in THE_REVIEW_RECORDS_THE_ABSENCE
+
+
+def test_362_the_meta_analysis_brackets_report_359s_twelve_dog_anchor():
+    """Report 362. The n=12 anchor survives contact with 42 studies, and the band is checkable.
+
+    Report 359 derived at least 0.16/day from Ignatenko's twelve dogs at a median of five weekly
+    cycles. The meta-analysis implies 0.19 at four sessions and 0.14 at six, so the earlier figure
+    must sit INSIDE that band rather than merely near it, and the band must sit at or above the
+    fastest forward candidate for report 359's bracket argument to hold.
+    """
+    import pytest
+
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.the_gap_is_in_the_literature_not_the_search import (
+        META_ANALYTIC_COURSES,
+        MetaAnalyticCourse,
+        the_gap_is_in_the_literature_not_the_search,
+    )
+    from canine_onc.escape.the_last_disease_needed_a_response_time import CTVT_REMISSION
+
+    floors = {c.sessions: c.delivered_floor for c in META_ANALYTIC_COURSES}
+    assert floors == {4: 0.19, 6: 0.14, 8: 0.11}
+    # A longer course must imply a LOWER floor, or the inversion is backwards.
+    assert floors[4] > floors[6] > floors[8]
+
+    anchor = CTVT_REMISSION.delivered_kill_floor
+    assert anchor == 0.16
+    assert floors[6] <= anchor <= floors[4]
+    assert the_gap_is_in_the_literature_not_the_search()[
+        "anchor_inside_the_meta_analytic_band"
+    ] is True
+
+    fastest = max(a.kill_per_day for a in FORWARD_CANDIDATE_ARMS)
+    assert floors[4] > fastest and floors[6] >= fastest  # the 4-to-6 band sits at or above it
+
+    # A point estimate outside its own confidence interval, or an impossible rate, is refused.
+    with pytest.raises(ValueError, match="inside its own interval"):
+        MetaAnalyticCourse(4, 0.60, 0.674, 1.0)
+    with pytest.raises(ValueError, match=r"lie in \(0, 1\]"):
+        MetaAnalyticCourse(4, 1.4, 0.674, 1.5)

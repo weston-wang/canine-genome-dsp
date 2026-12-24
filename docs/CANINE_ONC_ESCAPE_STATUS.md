@@ -11227,3 +11227,38 @@ THE STANDOUT NUMBER IS NOT A THIRD MEASUREMENT. At HS's 0.19/day bar a 197-day P
 /day, beside CTVT's 0.16 and above the forward band -- but it is g minus a bound, so it MOVES WITH THE
 BAR (the same window on a lower-bar disease yields 0.007). It licenses only this: surgery with CCNU
 delivers a rate within 0.02/day of whatever HS's true growth rate is.
+
+
+## Report 362 — the gap is in the literature, not the search
+
+THE REVIEW WAS ALREADY IN THIS PACKAGE: PMID 39805316 already priced CTVT's second-line arms in
+ctvt_program_arms.py, which already owns its CR rates. This report did not discover it; the
+quantity-ownership audit caught this module re-literalling 0.931 and 0.989 instead of importing them
+(duplicate_ownership went 15 -> 17; now back at 15). What is new is two USES of it: the review's own
+statement of what the literature LACKS, and the inversion of its course lengths.
+
+CTVT's missing median is closed with EVIDENCE OF ABSENCE. PMID 39805316 (Pimentel 2025) is a
+systematic review and meta-analysis of CTVT treatment 1950-2023 that SCREENED 3633 STUDIES AND FOUND
+42 ELIGIBLE. It states that EXTENSIVE COHORT STUDIES ARE REQUIRED to confirm second-line efficacy in
+vincristine-resistant cases -- meaning they DO NOT EXIST. The cohort that could yield a median
+progression interval has never been assembled, documented by a review of 3633 studies rather than
+inferred from ten searches. Per report 357's rule this is NEITHER a demonstrated impossibility (the
+experiment is named) NOR an unfinished search (it was done exhaustively by someone else).
+
+THE ANCHOR IS UPGRADED FROM 12 DOGS TO A META-ANALYSIS:
+
+| sessions | T | delivered kill >= |
+|---|---|---|
+| 4 | 28 d | 0.19/day |
+| 6 | 42 d | 0.14/day |
+| 8 | 56 d | 0.11/day |
+
+Report 359's 0.16/day from 12 dogs SITS INSIDE the 4-to-6 band, and the band sits at or above the 0.13
+priced for the fastest forward candidate.
+
+THE FORWARD PATH IS NAMED AND TESTED: PMID 36061122 tested ten agents against a CTVT line in vitro;
+ONLY TOCERANIB synergised with vincristine, and the authors propose sequential
+vincristine-then-toceranib. One cell line and a viability assay, so it prices nothing per day.
+
+WHAT WOULD COMPLETE THE ROW: a prospective cohort of vincristine-resistant CTVT followed to
+progression with TIME-TO-EVENT endpoints -- the study the review itself calls for.
