@@ -8888,3 +8888,23 @@ rather than measuring any dog.
   originating report. That is a gap in the table, not in those reports.
 - **No closure verdict depends on any anchor.** Anchors were never simulation inputs; they are the
   external check on its growth assumptions.
+
+
+## Report 361 — 21 of 22 on the strict standard, and the blind spot that hid four
+
+- **21 of 22 carry a cohort median progression interval**, up from report 360's honest 17. CTVT alone
+  remains, on the mechanism report 359 established.
+- **The blind spot, stated plainly**: a disease that already carries an anchor of some kind stops
+  being searched, and the weaker the anchor the less likely anyone notices. Four survival and
+  responders-only medians sat unexamined through ten reports. An anchor's class must be recorded when
+  it is entered.
+- **The oral SCC anchor is an 18-dog subgroup of a 98-dog cohort**, and its paper reports
+  osteoradionecrosis or oronasal fistula in 28.4% of patients, significantly associated with SCC — a
+  toxicity cost the window does not price.
+- **The mct 2120-day interval rests on 21 dogs with a 149-to-2325-day range**, so the median is
+  poorly constrained at the lower end.
+- **The hemangiosarcoma paper concludes toceranib does NOT improve either interval.** The 138-day
+  figure is the doxorubicin cohort's and is cited as such.
+- **Histiocytic sarcoma's 0.167/day floor is not a measurement.** It is g minus a bound and moves with
+  the bar; the same window on a lower-bar disease yields 0.007/day. Only two direct delivered-kill
+  measurements exist in this package: the CNS volumetric (0.04) and CTVT's remission time (>=0.16).

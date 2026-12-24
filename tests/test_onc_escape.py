@@ -43685,3 +43685,106 @@ def test_360_an_unknown_instrument_class_or_a_nonpositive_window_is_refused():
     # A legitimate row still constructs, so the guard is not simply rejecting everything.
     ok = AnchorOfRecord("lymphoma", "32064697", 52, 63.0, "median_progression_interval", "median PFS", 350)
     assert ok.meets_the_strict_standard is True
+
+
+def test_361_four_of_report_360s_five_failures_had_a_cohort_median_after_all():
+    """Report 361. Report 360's recount was right; treating it as settled was not.
+
+    For four of the five diseases report 360 classified as lacking a median progression interval, a
+    cohort median exists and had never been searched for. This test pins which four, that each
+    supersedes the specific weaker citation, and that CTVT alone remains outside.
+    """
+    import json
+    from pathlib import Path
+
+    from canine_onc.escape.four_of_the_five_had_a_median import (
+        FOUR_OF_THE_FIVE_HAD_A_MEDIAN,
+        WHAT_REPORT_360_TREATED_AS_SETTLED,
+        WHY_CTVT_STILL_STANDS_ALONE,
+        the_strict_standard_recount,
+    )
+    from canine_onc.escape.the_anchor_of_record import THE_ANCHOR_OF_RECORD
+
+    recount = the_strict_standard_recount()
+    assert recount["strict_before"] == 17  # report 360's honest figure
+    assert recount["strict_after"] == 21
+    assert recount["total"] == 22
+    assert recount["promoted"] == ("hemangiosarcoma", "histiocytic_sarcoma", "mct", "oral_scc")
+    assert recount["still_outside"] == ("ctvt",)
+
+    # Each new anchor must supersede the exact citation report 360 faulted, so the replacement is
+    # traceable rather than merely additional.
+    superseded = {a.disease: a.supersedes for a in FOUR_OF_THE_FIVE_HAD_A_MEDIAN}
+    old = {r.disease: r.pmid for r in THE_ANCHOR_OF_RECORD}
+    for disease, pmid in superseded.items():
+        assert old[disease] == pmid, f"{disease} supersedes the wrong citation"
+
+    fixture = json.loads(Path("data/pubmed_record_fixture.json").read_text())
+    for a in FOUR_OF_THE_FIVE_HAD_A_MEDIAN:
+        assert a.pmid in fixture, f"{a.disease} cites uncommitted PMID {a.pmid}"
+        assert a.n_dogs > 0 and a.window > 0.0
+        # The endpoint must say what KIND of median it is, since that is the whole point.
+        assert "PROGRESSION-FREE SURVIVAL" in a.endpoint or "DISEASE-FREE INTERVAL" in a.endpoint
+
+    assert "allogeneic transmissible" in WHY_CTVT_STILL_STANDS_ALONE
+    assert "a worklist" in WHAT_REPORT_360_TREATED_AS_SETTLED
+
+
+def test_361_the_histiocytic_floor_is_relative_to_its_bar_and_not_a_third_measurement():
+    """Report 361. The standout number must not be promoted to a direct measurement.
+
+    A 197-day PFS at histiocytic sarcoma's 0.19/day bar implies K >= 0.167/day, which lands beside
+    CTVT's measured 0.16 and above the fastest forward arm. Report 353's distinction forbids reading
+    it as a measurement: it is g minus a bound, so it moves with the bar. This test pins that it does.
+    """
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.four_of_the_five_had_a_median import (
+        FOUR_OF_THE_FIVE_HAD_A_MEDIAN,
+        THE_FLOOR_IS_RELATIVE_NOT_ABSOLUTE,
+        StrictAnchor,
+    )
+
+    hs = next(a for a in FOUR_OF_THE_FIVE_HAD_A_MEDIAN if a.disease == "histiocytic_sarcoma")
+    assert hs.net_upper_bound == 0.023
+    assert hs.delivered_floor == 0.167
+    fastest = max(a.kill_per_day for a in FORWARD_CANDIDATE_ARMS)
+    assert hs.delivered_floor > fastest  # lands above the forward band
+
+    # It is RELATIVE: the same window on a disease with a lower bar yields a far lower floor, which a
+    # direct measurement of cleared burden would not do.
+    as_if_slower = StrictAnchor("oral_scc", "39478420", 37, 197.0, "29911943", "same window, lower bar")
+    assert as_if_slower.net_upper_bound == hs.net_upper_bound
+    assert as_if_slower.delivered_floor < hs.delivered_floor
+    assert as_if_slower.delivered_floor == 0.007
+
+    # No bar among the four is contradicted, so the windows are consistent with the adopted bars.
+    assert not any(a.contradicts_its_bar for a in FOUR_OF_THE_FIVE_HAD_A_MEDIAN)
+
+    text = THE_FLOOR_IS_RELATIVE_NOT_ABSOLUTE
+    assert "NOT A THIRD DIRECT MEASUREMENT" in text
+    assert "within 0.02/day" in text
+
+
+def test_361_corroborating_papers_are_recorded_as_corroboration_not_promoted_to_anchors():
+    """Report 361. A paper that points the right way without a usable cohort median stays separate.
+
+    Both near-misses here are real evidence and neither can serve as an anchor: one reports
+    associations by prognostic marker rather than a median, the other a median in the rescue setting.
+    Keeping them in their own collection is what stops the next report promoting them by accident.
+    """
+    from canine_onc.escape.four_of_the_five_had_a_median import (
+        CORROBORATING_WITHOUT_A_MEDIAN,
+        FOUR_OF_THE_FIVE_HAD_A_MEDIAN,
+    )
+
+    assert len(CORROBORATING_WITHOUT_A_MEDIAN) == 2
+    joined = " ".join(CORROBORATING_WITHOUT_A_MEDIAN)
+    assert "18700956" in joined  # Webster 2008, associations by marker, no cohort median
+    assert "40260858" in joined  # Vigevani 2025, a median but in the RESCUE setting
+    assert "RESCUE" in joined
+    assert "without being able to serve as it" in joined
+
+    # Neither may appear among the anchors themselves.
+    anchor_pmids = {a.pmid for a in FOUR_OF_THE_FIVE_HAD_A_MEDIAN}
+    assert "18700956" not in anchor_pmids
+    assert "40260858" not in anchor_pmids

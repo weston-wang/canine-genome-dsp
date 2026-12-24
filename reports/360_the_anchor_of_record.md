@@ -69,3 +69,11 @@ study quality, so a large weak study and a small strong one sort the same way he
 limitations stay in their own reports. Seven diseases carry cohort sizes recorded in their originating
 reports rather than re-read here, and are marked `n_dogs=0` where this module did not re-verify them;
 that is a gap in this table, not in those reports.
+
+> **Superseded in part at report 361.** The recount here to 17 of 22 was right about what the five
+> cited papers measured, but wrong to treat that as settled rather than as a worklist. Four of the five
+> had a cohort median nobody had searched for: mct on PMID 23721492 (21 dogs, median DFI 2120 d),
+> hemangiosarcoma on PMID 26062540 (43 dogs, median DFI 138 d), histiocytic_sarcoma on PMID 30246460
+> (37 dogs, median PFS 197 d) and oral_scc on PMID 39478420 (18 SCC dogs, local PFS 253 d). The strict
+> count is **21 of 22**, with CTVT alone outside. The classification work in this report stands; only
+> its coverage figure is superseded.

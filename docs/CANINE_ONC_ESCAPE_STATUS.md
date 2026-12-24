@@ -11203,3 +11203,27 @@ oral_scc are genuinely softer.
 NO CLOSURE VERDICT CHANGES -- anchors were never simulation inputs. The package reports BOTH numbers:
 17 of 22 carry a median progression-type interval on effective therapy; 22 of 22 carry SOME
 quantitative anchor.
+
+
+## Report 361 — four of the five had a median
+
+Report 360's recount to 17 was right about what the five cited papers measured, but wrong to leave it
+there. FOUR OF THE FIVE had a cohort median nobody had searched for.
+
+| disease | PMID | n | window | supersedes |
+|---|---|---|---|---|
+| mct | 23721492 | 21 | 2120 d median DFI | 19470739 (responders-only) |
+| hemangiosarcoma | 26062540 | 43 | 138 d median DFI, ALL 43 ENROLLED | 29210452 (survival) |
+| histiocytic_sarcoma | 30246460 | 37 | 197 d median PFS, 11 institutions | 30478839 (ineffective cohort) |
+| oral_scc | 39478420 | 18 | 253 d local PFS | 29911943 (survival) |
+
+STRICT COUNT NOW 21 OF 22, no growth bar contradicted. CTVT still stands alone on the mechanism
+report 359 established.
+
+THE LESSON: a disease that already carries an anchor stops being searched, and the weaker the anchor
+the less likely anyone notices. An anchor's CLASS must be recorded WHEN IT IS ENTERED.
+
+THE STANDOUT NUMBER IS NOT A THIRD MEASUREMENT. At HS's 0.19/day bar a 197-day PFS implies K >= 0.167
+/day, beside CTVT's 0.16 and above the forward band -- but it is g minus a bound, so it MOVES WITH THE
+BAR (the same window on a lower-bar disease yields 0.007). It licenses only this: surgery with CCNU
+delivers a rate within 0.02/day of whatever HS's true growth rate is.
