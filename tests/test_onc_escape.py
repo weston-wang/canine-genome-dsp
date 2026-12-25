@@ -46860,3 +46860,96 @@ def test_392_most_of_the_killing_is_unbuilt_and_that_is_the_blocker():
     assert "NEVER MERGED" in THE_TWO_TIER_DISCIPLINE_EARNED_ITS_KEEP
     assert "TWO-THIRDS UNBUILT" in THE_TWO_TIER_DISCIPLINE_EARNED_ITS_KEEP
     assert "IT IS THAT MOST OF THE REGIMEN IS UNBUILT" in THE_ROW_IN_ONE_SENTENCE
+
+
+def test_393_the_programme_headline_is_a_forward_tier_number():
+    """Report 393. Twenty-one of twenty-two is a forward-tier claim; the deliverable tier is six of 22.
+
+    Report 392 found this for one disease. Running the same decomposition registry-wide shows it holds for
+    two-thirds of the programme.
+    """
+    from canine_onc.escape.the_headline_is_a_forward_tier_claim import (
+        THE_HEADLINE_IS_A_FORWARD_TIER_CLAIM,
+        THE_LICENSED_TIER_HOLDS_SIX_OF_TWENTY_TWO,
+        the_headline_is_a_forward_tier_claim,
+    )
+
+    found = the_headline_is_a_forward_tier_claim()
+    assert found["diseases_decided"] == 22
+    assert found["closed_on_licensed_arms"] == 6
+    assert found["closed_with_forward_arms"] == 21
+    assert found["closed_only_by_forward_arms"] == 15
+    assert found["the_headline_is_a_forward_tier_number"] is True
+    assert found["the_licensed_tier_rows"] == (
+        "cns_tumour",
+        "ctvt",
+        "leukemia",
+        "pheochromocytoma",
+        "pulmonary_carcinoma",
+        "thyroid_carcinoma",
+    )
+
+    assert "THE DELIVERABLE-TIER NUMBER IS SIX" in THE_HEADLINE_IS_A_FORWARD_TIER_CLAIM
+    assert "NOT A CANINE THERAPEUTIC" in THE_HEADLINE_IS_A_FORWARD_TIER_CLAIM
+    # The gap was a reporting omission, not a simulation defect.
+    assert "NOT A DEFECT IN THE SIMULATION" in THE_LICENSED_TIER_HOLDS_SIX_OF_TWENTY_TWO
+    assert "THE FRIENDLIER TIER SPEAK FOR THE PAIR" in THE_LICENSED_TIER_HOLDS_SIX_OF_TWENTY_TWO
+
+
+def test_393_twelve_diseases_share_one_licensed_tier_signature_and_that_is_not_resolved():
+    """Report 393. A uniform open-route set across twelve distinct diseases is recorded, not explained.
+
+    Report 333 showed what an under-vulnerable forward arm does. The residual uniformity says the forward
+    layer's vulnerability modelling deserves the same scrutiny, and this report does not supply it.
+    """
+    from canine_onc.escape.the_headline_is_a_forward_tier_claim import (
+        THE_SAME_SEVEN_ROUTES_CLOSE_EVERYWHERE,
+        the_headline_is_a_forward_tier_claim,
+    )
+
+    found = the_headline_is_a_forward_tier_claim()
+    assert found["diseases_sharing_the_uniform_signature"] == 12
+    assert found["the_uniform_signature"] == ("L1", "L10", "L3", "L5", "L6", "L7", "L8")
+    # Surfaced as an open concern rather than closed out.
+    assert found["uniformity_is_resolved_here"] is False
+
+    text = THE_SAME_SEVEN_ROUTES_CLOSE_EVERYWHERE
+    assert "TWELVE diseases" in text
+    assert "THE TWELFTH HISTIOCYTIC SARCOMA ITSELF" in text
+    assert "ALL 119 OPEN ROUTES ACROSS 16 DISEASES" in text
+    assert "AN OPEN METHODOLOGICAL CONCERN RATHER THAN RESOLVED" in text
+
+
+def test_393_the_last_open_row_is_simply_the_one_with_the_highest_bar():
+    """Report 393. Histiocytic sarcoma is last by magnitude, not by kind.
+
+    Its licensed tier carries the same seven-route signature as the eleven rows the forward layer closes;
+    only its bar differs, at between two and nine times the others.
+    """
+    from canine_onc.escape.the_headline_is_a_forward_tier_claim import (
+        THE_HARDEST_ROW_IS_THE_ONE_WITH_THE_HIGHEST_BAR,
+        TierVerdict,
+        the_headline_is_a_forward_tier_claim,
+    )
+
+    found = the_headline_is_a_forward_tier_claim()
+    assert found["still_open_in_both_tiers"] == ("histiocytic_sarcoma",)
+    assert found["the_last_row_has_the_highest_bar"] is True
+    assert found["highest_bar"] == pytest.approx(0.19)
+    assert found["median_bar"] == pytest.approx(0.03)
+    assert found["highest_bar"] / found["median_bar"] > 6.0
+    assert found["routes_closed_by_this_report"] == 0
+
+    text = THE_HARDEST_ROW_IS_THE_ONE_WITH_THE_HIGHEST_BAR
+    assert "NOT SPECIAL IN KIND" in text
+    assert "SAME SEVEN-ROUTE SIGNATURE" in text
+    assert "NOT EVIDENCE OF A DISTINCT BIOLOGY" in text
+
+    # The verdict type keeps the two tiers separable per report 333.
+    only_fwd = TierVerdict("probe", 0.03, ("L1",), ())
+    assert only_fwd.closed_only_by_forward_arms is True
+    assert only_fwd.closed_on_licensed is False and only_fwd.closed_with_forward is True
+    with pytest.raises(ValueError):
+        TierVerdict("", 0.03, (), ())
+    with pytest.raises(ValueError):
+        TierVerdict("x", 0.0, (), ())

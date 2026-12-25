@@ -66,3 +66,7 @@ report does not revisit. Contributions are read at the **worst-case apoptotic re
 the least favourable figures rather than typical ones. The "unbuilt" label follows the programme's own
 `FORWARD` marking — it records that no licensed canine agent is priced for that arm, **not that no such agent
 could exist**. **No arm was added, no flag changed, no bar moved, and no route closed.**
+
+> **Generalised at report 393.** This finding is not confined to histiocytic sarcoma. Across the registry, the
+> licensed tier closes only 6 of 22 diseases; 15 of 22 are closed ONLY by forward arms. The programme headline
+> of "21 of 22" is a FORWARD-TIER number.

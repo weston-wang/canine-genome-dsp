@@ -12316,3 +12316,31 @@ THE ROW IN ONE SENTENCE: the licensed tier does not hold this state at all; the 
 over a course longer than any canine evidence supports; the largest contributor is a quadruple checkpoint
 blockade that does not exist for dogs. THE BLOCKER IS NOT TOXICITY, NOT DURATION, NOT A MISSING MECHANISM --
 IT IS THAT MOST OF THE REGIMEN IS UNBUILT.
+
+
+## Report 393 — the headline is a forward-tier claim
+
+Report 392 found the licensed tier fails against HS's surviving state. THAT RAISED A QUESTION ABOUT THE OTHER
+TWENTY-ONE NOBODY HAD ASKED. Deciding every disease twice:
+
+    closed in the LICENSED tier          6 of 22
+    closed in the FORWARD tier          21 of 22
+    closed ONLY by forward arms         15 of 22
+
+LICENSED-TIER ROWS: cns_tumour, ctvt, leukemia, pheochromocytoma, pulmonary_carcinoma, thyroid_carcinoma.
+EVERY OTHER CLOSURE DEPENDS ON AN ARM THAT IS NOT A CANINE THERAPEUTIC. The "21 of 22" reported throughout is
+A FORWARD-TIER NUMBER; THE DELIVERABLE-TIER NUMBER IS SIX.
+
+NOT A SIMULATION DEFECT -- THE TWO-TIER DESIGN WORKING. Report 333 required the tiers be reported side by side
+and never merged. WHAT WAS MISSING WAS THE PROGRAMME-WIDE TALLY: a closure count without its tier let THE
+FRIENDLIER TIER SPEAK FOR THE PAIR, report 310's failure REPEATED ONE LEVEL UP.
+
+TWELVE DISEASES SHARE ONE LICENSED-TIER SIGNATURE: L1 L3 L5 L6 L7 L8 L10 -- eleven forward-only closures and
+THE TWELFTH HISTIOCYTIC SARCOMA ITSELF. Report 333 recorded that an unvulnerable forward GPX4 arm closed ALL
+119 ROUTES ACROSS 16 DISEASES. THE RESIDUAL UNIFORMITY SAYS THE FORWARD LAYER IS STILL DOING NEARLY ALL THE
+WORK, UNIFORMLY. AN OPEN METHODOLOGICAL CONCERN, NOT RESOLVED HERE.
+
+WHY HS IS LAST: NOT SPECIAL IN KIND -- its licensed tier carries THE SAME SEVEN-ROUTE SIGNATURE. Special in
+MAGNITUDE: bar 0.190/day vs a programme median of 0.030, 2-9x every other row, against a forward band of
+0.08-0.13/day. THE LAST OPEN ROW IS THE ROW WITH THE HIGHEST BAR -- EXPECTED, NOT A DISTINCT BIOLOGY.
+Counts stable at 48/96/256 draws. Derived status only; the asserted ledger is not re-run.

@@ -9417,3 +9417,18 @@ rather than measuring any dog.
   priced for that arm — **not** that no such agent could exist.
 - **Report 391's hepatoprotection forward path is withdrawn for this row** (the arm contributes zero here),
   while remaining a real finding for lomustine courses generally.
+
+
+## Report 393 — the closure count must always name its tier
+
+- **"21 of 22 closed" is a forward-tier figure.** With licensed canine agents alone the programme closes
+  **6 of 22**, and **15 of 22 are closed only by arms that do not exist as canine therapeutics**. Any
+  statement of the closure count that omits its tier is misleading, including every such statement made
+  earlier in this programme.
+- **The audit reads derived (simulation) status only.** It does not re-run the asserted evidence ledger, so
+  "closed in the licensed tier" here means closed *dynamically* — report 310's distinct question.
+- **Twelve diseases share one identical licensed-tier open-route signature.** That uniformity is recorded as
+  an **open methodological concern** about the forward layer's vulnerability modelling; this report supplies
+  no diagnosis.
+- **Counts are stable at 48, 96 and 256 draws**, so they are not sampling artefacts, but "open in any draw"
+  remains a tail criterion.
