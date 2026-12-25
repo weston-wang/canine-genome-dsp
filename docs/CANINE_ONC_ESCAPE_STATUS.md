@@ -11635,3 +11635,41 @@ disputed bar does not change what lowering it HERE would be: fitting the thresho
 HISTIOCYTIC SARCOMA'S SIX ROUTES ARE REPORTED OPEN AT THE ASSIGNED BAR. A test asserts the refusal.
 
 What closes it is AN ARM FASTER THAN ANY THIS PACKAGE HAS PRICED -- what to build, not what is known.
+
+
+## Report 374 — the residual's bar is contradicted four ways, and the fitting arm prices nothing
+
+Report 373's residual was histiocytic sarcoma: six routes, open only at its assigned bar of 0.190/day.
+
+THREE INDEPENDENT COHORTS, via report 353's inversion net <= L*ln(10)/T:
+
+  PMID 17338159 Skorupski 2007   59 dogs,  8 sites   106 d  ->  <= 0.0425/day   4.47x short
+  PMID 32323304 Purzycka  2020   30 dogs,  2 sites   117 d  ->  <= 0.0385/day   4.94x short
+  PMID 34878710 Murray    2022   27 dogs, 11 sites   432 d  ->  <= 0.0104/day  18.27x  (LOCALIZED)
+
+Report 348 flagged this bar as contradicted by 2.11x. Three further cohorts (116 dogs, not the same
+evidence) make it 4.5 to 4.9x for the disseminated population.
+
+WHY THE SIX ROUTES ARE STILL OPEN. It would be TRIVIAL to close them -- report 373 showed the disease
+closes at every bar up to 0.170, so any bound here clears the last open row and the whole program. THAT
+IS WHY IT IS NOT DONE: a bar swapped at the moment it clears the program is A BAR FITTED TO THE VERDICT,
+which invariant 7 refuses structurally. The medians are also OVERALL SURVIVAL, not progression-free, so
+they bound a longer interval and err toward the convenient answer. A principled re-derivation is its own
+work. SIX ROUTES REPORTED OPEN AT THE ASSIGNED BAR; a test pins the refusal.
+
+THE ARM THAT FITS (PMID 19760220, Hafeman 2010): LIPOSOMAL CLODRONATE. Canine MH cells VERY SUSCEPTIBLE
+while OTHER TUMOUR LINES WERE RESISTANT; susceptibility DIRECTLY RELATED TO LIPOSOME UPTAKE EFFICIENCY;
+regression in 2 of 5 pet dogs.
+
+  THE SELECTIVITY IS A FUNCTION, NOT A MARKER LEVEL. Every other targeted arm here selects on
+  EXPRESSION, and report 369 showed what that costs: CTVT strips CD1a, CD83, CD40, CD80, CD86 and MHC
+  I/II, so a marker-aimed arm LOSES ITS ADDRESS. A phagocytosis-delivered arm has no address to lose --
+  it fails only if the tumour STOPS PHAGOCYTOSING, i.e. stops being histiocytic. ESCAPE BY
+  DOWNREGULATION IS HARDER HERE THAN FOR ANY MARKER-DIRECTED ARM IN THE SET. Topology, not potency.
+
+  IT PRICES NOTHING PER DAY: 2/5 has no time attached and PMC withholds the full text. Missing
+  measurement named: TIME TO RESPONSE UNDER A PHAGOCYTOSIS-DELIVERED ARM.
+
+NEGATIVE RESULT (PMID 30478841): LOMUSTINE IS INEFFECTIVE FOR HAEMOPHAGOCYTIC HS -- the most phagocytic
+variant is the one conventional therapy fails. Coincidence or the sharpest form of the argument; this
+package cannot say which.

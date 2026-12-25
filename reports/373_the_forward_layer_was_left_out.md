@@ -66,3 +66,10 @@ traversed at this sampling," not proven closed. The forward arms carry the rates
 assigned them, and every limitation of those prices propagates here. The sweep tests six candidate bars,
 not a continuum, so the cliff's exact location between 0.170 and 0.190 is unresolved. **No verdict is
 changed and no route is promoted.**
+
+> **The residual characterised at report 374.** Three further cohorts (116 dogs; PMIDs 17338159, 32323304,
+> 34878710) bound histiocytic sarcoma net progression at ~0.04/day against the assigned 0.190 -- a 4.5 to
+> 4.9-fold contradiction, strengthening report 348's 2.11x. The bar was NOT changed: adopting any of those
+> bounds would clear the last open row and the whole program, which is why it must be a separate
+> re-derivation. A candidate arm is identified (liposomal clodronate, selectivity by phagocytic uptake)
+> and prices nothing per day. Six routes remain OPEN at the assigned bar.

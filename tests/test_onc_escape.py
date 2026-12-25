@@ -45031,3 +45031,109 @@ def test_373_a_disputed_bar_is_not_a_licence_to_lower_it():
     assert "invariant 7" in refusal
     assert "fitting the threshold to the desired verdict" in refusal
     assert "REPORTED OPEN AT THE ASSIGNED BAR" in refusal
+
+
+def test_374_three_independent_cohorts_contradict_the_residual_bar():
+    """Report 374. The bar report 373 called disputed is contradicted by three more cohorts.
+
+    Each applies report 353's inversion to its own median, so the test asserts the arithmetic follows
+    from the shared helper rather than from a literal, and that the disseminated and localized cohorts
+    are kept apart -- pooling them would bound different quantities together.
+    """
+    import math
+
+    from canine_onc.escape.l5_burden_scale import lethal_burden_upper_bound_logs
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_residual_bar_is_contradicted_four_ways import (
+        THE_THREE_SURVIVAL_COHORTS,
+        SurvivalCohort,
+        the_residual_bar_is_contradicted_four_ways,
+    )
+
+    found = the_residual_bar_is_contradicted_four_ways()
+    assert found["cohorts"] == 3
+    assert found["dogs"] == 116
+    assert found["every_disseminated_cohort_contradicts_the_bar"] is True
+    # The contradiction must be substantial, not marginal.
+    assert found["worst_shortfall"] > 4.0
+
+    bar = growth_bar_for("histiocytic_sarcoma")
+    for cohort in THE_THREE_SURVIVAL_COHORTS:
+        expected = lethal_burden_upper_bound_logs() * math.log(10.0) / cohort.median_survival
+        assert abs(cohort.net_progression_ceiling - expected) < 1e-3
+        assert cohort.net_progression_ceiling < bar
+
+    # Extent must be stated, and both kinds must be present and distinguishable.
+    extents = {c.extent for c in THE_THREE_SURVIVAL_COHORTS}
+    assert len(extents) == 2
+    with pytest.raises(ValueError):
+        SurvivalCohort(
+            pmid="x", n_dogs=5, institutions=1, median_survival=100.0, extent="unstated"
+        )
+
+
+def test_374_the_bar_is_not_swapped_at_the_moment_it_would_clear_the_program():
+    """Report 374. The convenient move is refused, and the refusal is pinned.
+
+    Report 373 showed histiocytic sarcoma closes at every bar up to 0.170, so adopting any bound this
+    report derives would take the last open row to zero. That is precisely why it must not happen as a
+    side effect, and this is the test that stops a later edit from doing it quietly.
+    """
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_residual_bar_is_contradicted_four_ways import (
+        SWAPPING_THE_BAR_NOW_WOULD_BE_FITTING_IT,
+        the_residual_bar_is_contradicted_four_ways,
+    )
+
+    found = the_residual_bar_is_contradicted_four_ways()
+    assert found["bar_was_changed"] is False
+    assert found["assigned_bar"] == growth_bar_for("histiocytic_sarcoma")
+    # The row stays open.
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    refusal = SWAPPING_THE_BAR_NOW_WOULD_BE_FITTING_IT
+    assert "TRIVIAL TO CLOSE" in refusal
+    assert "A BAR FITTED TO THE VERDICT" in refusal
+    assert "invariant 7" in refusal
+    # The weakness of the author's own evidence must be stated, not hidden.
+    assert "OVERALL SURVIVAL rather than progression-free" in refusal
+    assert "favour the convenient answer" in refusal
+    assert "REPORTED OPEN AT THE ASSIGNED BAR" in refusal
+
+
+def test_374_the_candidate_arm_selects_on_function_and_still_prices_nothing():
+    """Report 374. Phagocytic delivery has no marker to downregulate -- but no rate either.
+
+    The topology claim is the contribution: report 369 showed a marker-directed arm loses its address
+    when the marker is stripped, and a function-delivered arm cannot be escaped that way. The test
+    pins both that claim and the refusal to treat it as a priced arm.
+    """
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.the_residual_bar_is_contradicted_four_ways import (
+        LOMUSTINE_FAILS_THE_MOST_PHAGOCYTIC_VARIANT,
+        SELECTIVITY_BY_FUNCTION_RESISTS_DOWNREGULATION,
+        WHAT_THE_PHAGOCYTOSIS_ARM_LACKS,
+        the_residual_bar_is_contradicted_four_ways,
+    )
+
+    found = the_residual_bar_is_contradicted_four_ways()
+    assert found["candidate_arm_prices_a_rate"] is False
+    # It must not have been smuggled into the priced forward layer.
+    assert all("clodronate" not in arm.name.lower() for arm in FORWARD_CANDIDATE_ARMS)
+
+    claim = SELECTIVITY_BY_FUNCTION_RESISTS_DOWNREGULATION
+    assert "DIRECTLY RELATED TO THE EFFICIENCY OF LIPOSOME UPTAKE" in claim
+    assert "OTHER TUMOUR CELL LINES WERE RESISTANT" in claim
+    assert "A FUNCTION, NOT A MARKER LEVEL" in claim
+    assert "NO SUCH ADDRESS TO" in claim
+    assert "not about potency" in claim
+
+    lacks = WHAT_THE_PHAGOCYTOSIS_ARM_LACKS
+    assert "NO TIME ATTACHED" in lacks
+    assert "PRICES NOTHING PER DAY" in lacks
+    assert "TIME TO RESPONSE UNDER A PHAGOCYTOSIS-DELIVERED ARM" in lacks
+
+    # The negative result must be recorded without being resolved either way.
+    negative = LOMUSTINE_FAILS_THE_MOST_PHAGOCYTIC_VARIANT
+    assert "INEFFECTIVE FOR HAEMOPHAGOCYTIC" in negative
+    assert "DOES NOT" in negative and "SAY WHICH" in negative

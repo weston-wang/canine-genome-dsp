@@ -9145,3 +9145,21 @@ rather than measuring any dog.
 - **The residual bar is one report 348 called contradicted by 2.11×, and it has not been lowered.**
   Relaxing a bar until a route closes is the sub-bar promotion invariant 7 refuses. Histiocytic
   sarcoma's six routes are reported OPEN at the assigned bar.
+
+
+## Report 374 — a contradicted bar left standing, and an arm with no rate
+
+- **All three histiocytic sarcoma medians are overall survival**, pooling deaths from disease and from
+  treatment. They bound a longer interval than progression, so the implied rates err *toward* the
+  conclusion that the assigned bar is too high — the direction that favours the convenient answer.
+- **The bar was not changed.** Adopting any bound derived here would close the last open row in the
+  whole program, which is why it must be a separate, scrutinised re-derivation and not a side effect.
+  Histiocytic sarcoma's six routes are reported OPEN at the assigned bar, and a test pins the refusal.
+- **Skorupski is retrospective and single-arm; Purzycka is one breed at two centres; Murray selects a
+  localized, operable population** and therefore describes a different disease state.
+- **The liposomal clodronate pilot is five dogs, no control arm, no time-to-response**, and PMC holds no
+  full text. It prices nothing per day.
+- **The function-versus-marker selectivity claim is about escape topology, not potency.** It says a
+  phagocytosis-delivered arm cannot be escaped by downregulating a marker; it does not say the arm is
+  strong enough.
+- **The haemophagocytic negative result is cited from an editorial summary**, not the primary paper.
