@@ -45321,3 +45321,103 @@ def test_376_what_would_settle_it_is_a_study_design_not_a_search():
     # A series must declare its endpoint shape, or the inventory could not have been built.
     with pytest.raises(ValueError):
         TherapeuticSeries(pmid="x", year=2000, dogs=10, design="d", endpoint_shape="   ")
+
+
+def test_377_the_treated_cohorts_floor_the_growth_rate_and_cannot_cap_it():
+    """Report 377. Report 374's contradiction was a category error, withdrawn here.
+
+    The test asserts the arithmetic rather than the prose conclusion: two cohorts whose therapy worked
+    produce floors, both floors sit at or below the assigned bar, and the one cohort whose therapy did
+    nothing lands on it. A floor under a quantity cannot contradict a ceiling on it.
+    """
+    from canine_onc.escape.a_treated_cohort_cannot_contradict_a_growth_bar import (
+        THE_COHORTS_READ_FOR_DELIVERED_KILL,
+        a_treated_cohort_cannot_contradict_a_growth_bar,
+    )
+
+    found = a_treated_cohort_cannot_contradict_a_growth_bar()
+    assert found["cohorts_re_read"] == 3
+    assert found["actively_treated"] == 2
+    assert found["therapy_ineffective"] == 1
+    assert found["assigned_bar"] == pytest.approx(0.19)
+
+    # The two treated floors, and the fact that a bar of 0.19 satisfies both.
+    assert found["treated_floors"] == (0.0425, 0.0385)
+    assert found["every_treated_cohort_is_consistent_with_the_bar"] is True
+    for cohort in THE_COHORTS_READ_FOR_DELIVERED_KILL:
+        if cohort.therapy_worked:
+            assert cohort.inverted_net_rate < found["assigned_bar"]
+            assert cohort.bounds_growth_from == "below, as a floor"
+
+    # And the ineffective-therapy cohort is the one that estimates rather than floors.
+    assert found["the_ineffective_cohort_estimates_the_bar"] is True
+    ineffective = [c for c in THE_COHORTS_READ_FOR_DELIVERED_KILL if not c.therapy_worked]
+    assert len(ineffective) == 1
+    assert ineffective[0].pmid == "30478839"
+    assert ineffective[0].bounds_growth_from == "approximately, as an estimate"
+
+
+def test_377_the_response_evidence_is_what_separates_the_cohorts():
+    """Report 377. The decisive datum is the response rate, not the survival median.
+
+    Every cohort must carry its response evidence, because that is what decides whether its median
+    estimates growth or merely floors it.
+    """
+    from canine_onc.escape.a_treated_cohort_cannot_contradict_a_growth_bar import (
+        A_FLOOR_CANNOT_CONTRADICT_A_CEILING,
+        REPORT_374_COMPARED_FLOORS_AGAINST_A_CEILING,
+        THE_COHORTS_READ_FOR_DELIVERED_KILL,
+        CohortReadForKill,
+    )
+
+    skorupski = next(c for c in THE_COHORTS_READ_FOR_DELIVERED_KILL if c.pmid == "17338159")
+    assert "46%" in skorupski.response_evidence
+    assert "CCNU IS ACTIVE" in skorupski.response_evidence
+
+    purzycka = next(c for c in THE_COHORTS_READ_FOR_DELIVERED_KILL if c.pmid == "32323304")
+    assert "RESPONSES TO TREATMENT WERE COMMON" in purzycka.response_evidence
+
+    elliott = next(c for c in THE_COHORTS_READ_FOR_DELIVERED_KILL if c.pmid == "30478839")
+    assert "NO PATIENTS APPEARED TO DERIVE DISCERNIBLE CLINICAL BENEFIT" in elliott.response_evidence
+
+    assert "A FLOOR UNDER GROWTH AND NO CEILING" in A_FLOOR_CANNOT_CONTRADICT_A_CEILING
+    assert "CEILING REQUIREMENT" in A_FLOOR_CANNOT_CONTRADICT_A_CEILING
+    assert "WITHDRAWN as a category error" in REPORT_374_COMPARED_FLOORS_AGAINST_A_CEILING
+
+    # The response evidence is required, since without it a median cannot be interpreted.
+    with pytest.raises(ValueError):
+        CohortReadForKill(
+            pmid="x", n_dogs=5, median_days=50.0, response_evidence="  ", therapy_worked=True
+        )
+
+
+def test_377_the_bar_stays_on_argument_and_report_375_defects_are_retained():
+    """Report 377. Withdrawing the contradiction must not be read as clearing the bar's defects.
+
+    Report 375's entity conflation and late-clock findings survive; only report 374's numerical support
+    for them is withdrawn. The bar is unchanged and the row stays OPEN, so no route is promoted.
+    """
+    from canine_onc.escape.a_treated_cohort_cannot_contradict_a_growth_bar import (
+        NO_CONVENTIONAL_COHORT_COULD_REPLACE_THE_BAR,
+        WHAT_SURVIVES_OF_REPORT_375,
+        a_treated_cohort_cannot_contradict_a_growth_bar,
+    )
+    from canine_onc.escape.one_key_holds_two_diseases import one_key_holds_two_diseases
+
+    found = a_treated_cohort_cannot_contradict_a_growth_bar()
+    assert found["report_374_contradiction_withdrawn"] is True
+    assert found["report_375_defects_retained"] is True
+    assert found["bar_was_changed"] is False
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    # Report 375's own verdict is untouched by this withdrawal.
+    assert one_key_holds_two_diseases()["bar_was_changed"] is False
+
+    survives = WHAT_SURVIVES_OF_REPORT_375
+    assert "ENTITY CONFLATION STANDS" in survives
+    assert "LATE-CLOCK DEFECT" in survives
+    assert "THE DEFECTS ARE REAL AND THE PURPORTED CONTRADICTION IS NOT" in survives
+
+    # And the reason the bar cannot simply be lowered is arithmetic, not caution.
+    assert "AN ARITHMETIC ERROR" in NO_CONVENTIONAL_COHORT_COULD_REPLACE_THE_BAR
+    assert "INEFFECTIVE-THERAPY OR UNTREATED COHORT" in NO_CONVENTIONAL_COHORT_COULD_REPLACE_THE_BAR

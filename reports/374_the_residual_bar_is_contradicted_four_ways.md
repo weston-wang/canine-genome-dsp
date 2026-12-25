@@ -85,3 +85,10 @@ not the primary paper. **No bar was changed, no verdict changed, no route promot
 > cohorts are CD18+ interstitial-dendritic-cell conventional HS. One registry key, two diseases. A second,
 > independent defect: Elliott's dogs all had corticosteroids before diagnosis, so the clock starts late and
 > the inversion overstates the bar. The repair is a SPLIT, not a number.
+
+> **WITHDRAWN at report 377 as a category error.** Two of the three cohorts here were ACTIVELY TREATED --
+> CCNU gave a 46% overall response rate (PMID 17338159) and lomustine gave partial responses in 5 of 6 dogs
+> imaged (PMID 32323304). By report 353's arithmetic their medians invert to NET rates, which FLOOR the
+> growth rate and cannot cap it. Both floors (0.0425, 0.0385) are SATISFIED by g = 0.19. There is no
+> contradiction. Report 375's entity-conflation and late-clock defects survive; this report's numerical
+> support for them does not.

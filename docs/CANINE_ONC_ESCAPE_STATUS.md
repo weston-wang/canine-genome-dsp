@@ -11745,3 +11745,38 @@ calls for -- prospective, time-to-event, with dogs who do not receive vincristin
 LITERATURE SEARCH.
 
 THE ROW STAYS OPEN at 21 of 22. This closes the search, not the route.
+
+
+## Report 377 — a treated cohort cannot contradict a growth bar
+
+Reports 374 and 375 left the HS bar standing on CAUTION. Checking whether report 374's cohorts can bound
+a growth rate AT ALL reverses its central claim.
+
+THE ARITHMETIC (report 353): net = growth - delivered kill, so INVERTING A MEDIAN RETURNS NET.
+  * therapy did nothing  -> K ~ 0 -> net ~ growth        -> the median ESTIMATES GROWTH
+  * therapy worked       -> growth = net + K > net       -> the median gives A FLOOR, NO CEILING
+The bar is a CEILING REQUIREMENT. A FLOOR CANNOT CONTRADICT A CEILING.
+
+THE COHORTS, READ FOR DELIVERED KILL:
+
+    PMID 17338159  n=59  106d   46% OVERALL RESPONSE RATE, "CCNU is active"   -> FLOOR 0.0425
+    PMID 32323304  n=30  117d   PR 5/6 imaged, 11/13 improved, "common"       -> FLOOR 0.0385
+    PMID 30478839  n=10   24d   "NO DISCERNIBLE CLINICAL BENEFIT"             -> ESTIMATE 0.1875
+
+BOTH FLOORS ARE SATISFIED BY g = 0.19. NO CONTRADICTION, AND THERE NEVER WAS. Report 374's four-way
+contradiction is WITHDRAWN AS A CATEGORY ERROR.
+
+THE CONSEQUENCE RUNS THE OTHER WAY. Report 348 chose the only cohort whose authors state the treatment
+did nothing -- THE ONLY DESIGN FROM WHICH A GROWTH RATE CAN BE READ. So THE CONVENTIONAL HS LITERATURE
+CONTAINS NO COHORT THAT COULD REPLACE THE BAR: every conventional series reports lomustine responses. A
+replacement needs an INEFFECTIVE-THERAPY OR UNTREATED CD18+ COHORT, not in hand. Lowering the bar to
+0.04 would mean reading a growth rate off a cohort with a 46% response rate -- AN ARITHMETIC ERROR.
+
+SURVIVING FROM REPORT 375: the ENTITY CONFLATION and the LATE CLOCK. NOT surviving: report 374's
+numerical support for them. THE DEFECTS ARE REAL AND THE PURPORTED CONTRADICTION IS NOT.
+
+Reports 374-375 declined to change the bar because changing it would be CONVENIENT. This report declines
+because THE ONLY ALTERNATIVE ON OFFER IS WRONG -- a stronger footing, and it removes the suspicion that
+the bar was protected to keep a row open.
+
+SIX ROUTES REMAIN OPEN AT THE ASSIGNED BAR. Twenty-one of twenty-two.

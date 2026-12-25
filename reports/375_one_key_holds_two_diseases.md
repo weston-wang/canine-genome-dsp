@@ -81,3 +81,9 @@ diagnoses were explicitly **presumptive**, by cytology. The span-assumption defe
 *direction* but **no corrected magnitude**: nothing here says what the haemophagocytic bar should be. The
 split is specified, not performed, so the package still carries the conflation. **No bar changed, no
 verdict changed, no route promoted.**
+
+> **Partly reinforced at report 377.** The entity conflation and late-clock defects identified here STAND.
+> But report 374's numerical contradiction, which this report relied on as context, is withdrawn: those
+> cohorts were actively treated, so their medians floor the growth rate rather than cap it. Report 348's
+> choice of the only ineffective-therapy cohort was methodologically correct, and no conventional-HS cohort
+> can replace the bar.

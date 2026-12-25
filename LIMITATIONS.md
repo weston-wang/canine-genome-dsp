@@ -9195,3 +9195,18 @@ rather than measuring any dog.
 - **It closes the search, not the route.** CTVT's row stays OPEN at 21 of 22, and the two things that
   would settle it — Amber's full text, or a prospective time-to-event cohort — are both unavailable
   from this session.
+
+
+## Report 377 — what the withdrawal does and does not establish
+
+- **A 46% response rate shows delivered kill exceeds zero but does not price it per day.** Response
+  durations are not reported in a form the inversion can use, so no corrected growth estimate follows
+  from report 374's cohorts.
+- **The entity conflation means even Elliott's estimate is for the wrong variant of this key.** Report
+  375's defect is retained in full.
+- **The claim is narrow: the treated cohorts do not contradict the bar.** It does not show the bar is
+  correct — only that report 374's argument against it does not work.
+- **Withdrawing a contradiction is not clearing a defect.** Reports 375's entity conflation and
+  late-clock findings stand; only report 374's numerical support for them is withdrawn.
+- **No bar changed, no verdict changed, no route promoted.** Histiocytic sarcoma's six routes remain
+  OPEN at the assigned bar.
