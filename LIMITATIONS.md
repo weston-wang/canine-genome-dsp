@@ -9391,3 +9391,16 @@ rather than measuring any dog.
   individually; neither establishes that all five are jointly independent in one cell.
 - **The five-agent combination is named and explicitly not priced.** No canine tolerability data exists for
   any of the five targets, and the report declines to present a five-drug regimen as buildable.
+
+
+## Report 391 — what the horizon sweep does not model
+
+- **A longer course is modelled as more of the same kill.** The sweep holds every other sampled parameter to
+  the same seed and ranges, so it isolates the horizon but **does not model treatment-induced resistance
+  accumulating over 900 days**. That makes the long-course result **optimistic**.
+- **900 days is the shortest probed duration that eradicates, not a threshold.** The true boundary lies
+  between 720 and 900 days and **was not bisected**.
+- **Net values are computed at the surviving state's trait profile in the CNS compartment.** Other states
+  decay faster, so these are the least favourable figures, not typical ones.
+- **Eradication in the model is explicitly not treated as closure.** The route remains OPEN because the
+  delivered course it would require is contradicted by canine prospective evidence (PMID 21689156).

@@ -86,3 +86,9 @@ the GPX4 arm**, so the requirement is "GPX4's profile plus plasticity coverage,"
 > system and remodels lipids by a different enzyme than SCD1. Coverage is a conjunction while resistance is a
 > disjunction, so three of four axes leaves the escape INTACT. The requirement stands; the proposed path does
 > not meet it.
+
+> **Reason corrected at report 391.** The requirement stated here is right arithmetically but wrong as a
+> diagnosis: the arms ALREADY REACH this state, with net between -0.0102 and -0.1234/day at every sampled
+> apoptotic retention, so it DECAYS IN EVERY DRAW. It survives at 720 days only because decay is slow, and it
+> is ERADICATED at 900 days with the arm set and bar unchanged. The binding constraint was THE TIME AXIS, not
+> mechanism coverage.

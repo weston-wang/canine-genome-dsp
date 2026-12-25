@@ -46684,3 +46684,97 @@ def test_390_the_flag_stays_and_a_five_agent_regimen_is_refused_not_proposed():
     assert "DOES NOT PRICE THAT" in five
     assert "NO CANINE TOLERABILITY DATA FOR ANY OF THE FIVE" in five
     assert "NOT A BIGGER COCKTAIL" in five
+
+
+def test_391_the_last_route_closes_on_duration_alone_with_nothing_else_changed():
+    """Report 391. The sweep four consecutive reports never ran: vary the treated duration.
+
+    Reports 387 to 390 all ran at the package default of 720 days. With the arm set and the bar held fixed,
+    the residual clears at 900 days.
+    """
+    from canine_onc.escape.the_horizon_was_the_binding_constraint import (
+        THE_HORIZON_WAS_THE_BINDING_CONSTRAINT,
+        HorizonProbe,
+        the_horizon_was_the_binding_constraint,
+    )
+
+    found = the_horizon_was_the_binding_constraint()
+    assert found["durations_probed"] == 4
+    assert found["residual_at_the_package_default"] == pytest.approx(10.58, abs=0.01)
+    assert found["shortest_eradicating_duration"] == pytest.approx(900.0)
+    assert found["shortest_eradicating_in_years"] == pytest.approx(2.46, abs=0.01)
+    # Nothing else moved.
+    assert found["the_arm_set_was_changed"] is False
+    assert found["the_bar_was_changed"] is False
+
+    assert "NONE AT 900" in THE_HORIZON_WAS_THE_BINDING_CONSTRAINT
+    assert "NO NEW AGENT, NO FLAG CHANGE AND NO BAR CHANGE" in THE_HORIZON_WAS_THE_BINDING_CONSTRAINT
+
+    probe = HorizonProbe(900.0, 0.0)
+    assert probe.eradicated is True
+    with pytest.raises(ValueError):
+        HorizonProbe(0.0, 1.0)
+    with pytest.raises(ValueError):
+        HorizonProbe(900.0, -1.0)
+
+
+def test_391_the_state_decays_in_every_draw_so_it_was_never_escaping():
+    """Report 391. Net is negative at every sampled apoptotic retention, so this is not an escape.
+
+    That corrects report 389's reason: the arms reach the state, they are simply not given long enough.
+    """
+    from canine_onc.escape.the_horizon_was_the_binding_constraint import (
+        FOUR_REPORTS_ASKED_THE_WRONG_AXIS,
+        THE_STATE_DECAYS_IT_DOES_NOT_ESCAPE,
+        the_horizon_was_the_binding_constraint,
+    )
+
+    found = the_horizon_was_the_binding_constraint()
+    assert found["net_at_each_sampled_buffer"] == (-0.0102, -0.0668, -0.1234)
+    assert found["the_state_decays_in_every_draw"] is True
+    assert found["the_state_is_escaping"] is False
+    assert found["report_389_reason_is_corrected"] is True
+
+    assert "DECAYS IN EVERY DRAW" in THE_STATE_DECAYS_IT_DOES_NOT_ESCAPE
+    assert "SLOW-DECAY" in THE_STATE_DECAYS_IT_DOES_NOT_ESCAPE
+    assert "THE ARMS ALREADY REACH THE STATE" in FOUR_REPORTS_ASKED_THE_WRONG_AXIS
+    assert "ON THE TIME AXIS" in FOUR_REPORTS_ASKED_THE_WRONG_AXIS
+
+
+def test_391_eradication_in_the_model_is_not_a_closure_because_the_course_is_not_deliverable():
+    """Report 391. A 900-day model result is refused as closure by canine prospective evidence.
+
+    The trial that establishes the deliverability problem enrolled this very disease, and also shows the
+    mitigation that redirects the forward path.
+    """
+    from canine_onc.escape.the_horizon_was_the_binding_constraint import (
+        THE_LONG_COURSE_IS_NOT_DELIVERABLE,
+        THE_ROUTE_STAYS_OPEN_FOR_A_DIFFERENT_REASON,
+        the_horizon_was_the_binding_constraint,
+    )
+
+    found = the_horizon_was_the_binding_constraint()
+    # The model eradicates, and the route still does not close.
+    assert found["a_long_course_is_evidenced_in_dogs"] is False
+    assert found["the_route_is_closed_by_this_report"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+    # The trial covers the disease, and its mitigation arm improved completion.
+    assert found["the_toxicity_trial_included_this_disease"] is True
+    assert found["hepatopathy_incidence_on_the_arm_alone"] == pytest.approx(0.84)
+    assert found["hepatopathy_incidence_with_protection"] == pytest.approx(0.68)
+    assert (
+        found["hepatopathy_incidence_with_protection"]
+        < found["hepatopathy_incidence_on_the_arm_alone"]
+    )
+
+    text = THE_LONG_COURSE_IS_NOT_DELIVERABLE
+    assert "PMID 21689156" in text
+    assert "OR HISTIOCYTIC SARCOMA" in text
+    assert "SIGNIFICANTLY MORE LIKELY TO HAVE TREATMENT DELAYED OR DISCONTINUED" in text
+    assert "IT IS A DIFFERENT KIND OF CLAIM, AND NOTHING SUPPORTS IT" in text
+
+    verdict = THE_ROUTE_STAYS_OPEN_FOR_A_DIFFERENT_REASON
+    assert "EVERY AGENT REACHES IT AND NONE CAN BE GIVEN LONG ENOUGH" in verdict
+    assert "SCHEDULING AND HEPATOPROTECTION RATHER THAN A NEW CYTOTOXIC" in verdict
+    assert "MEASURABLE CANINE QUESTION" in verdict

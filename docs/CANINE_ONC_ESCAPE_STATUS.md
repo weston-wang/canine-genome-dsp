@@ -12243,3 +12243,39 @@ A COMPLETE COMBINATION IS FIVE AGENTS (GPX4 + FSP1 + DHODH + GCH1 + SCD1), in a 
 AND NOT ADDED: no canine tolerability data exists for ANY of the five. THE CONCLUSION IS NOT A BIGGER
 COCKTAIL -- ferroptosis is a WEAKER INSTRUMENT against a plastic state than report 389 implied.
 Axes are HUMAN/MURINE: transfer input, not canine evidence. The count is A FLOOR, not a closed taxonomy.
+
+
+## Report 391 — the horizon was the binding constraint
+
+Reports 387-390 worked this row four ways and ALL RAN AT THE PACKAGE DEFAULT OF 720 DAYS. None asked whether
+that number was binding. IT WAS.
+
+    duration            residual
+     360 d (1.0 y)      1453 cells      open
+     720 d (2.0 y)      10.58 cells     open
+     900 d (2.5 y)      0               ERADICATED
+    1095 d (3.0 y)      0               ERADICATED
+
+Arm set and bar UNCHANGED. The last open route closes between 720 and 900 days of continuous therapy WITH NO
+NEW AGENT, NO FLAG CHANGE, NO BAR CHANGE.
+
+THE STATE WAS NEVER ESCAPING. Delivered kill EXCEEDS the bar at every sampled apoptotic retention:
+    retention 0.50 -> net -0.0102/day      0.75 -> -0.0668      1.00 -> -0.1234
+IT DECAYS IN EVERY DRAW -- a SLOW-DECAY RESIDUAL, not an escaping clone. At the worst draw two years removes
+only ~3 logs, which does not clear the founders seeded into the compartment. REPORT 389 DESCRIBED THE RIGHT
+ARITHMETIC FOR THE WRONG REASON: THE ARMS REACH THE STATE, THEY ARE NOT GIVEN LONG ENOUGH.
+
+WHY THE ROW STILL DOES NOT CLOSE. PMID 21689156 (Skorupski 2011, J Vet Intern Med) -- PROSPECTIVE RANDOMIZED
+TRIAL, eligible dogs "with lymphoma, mast cell tumor, OR HISTIOCYTIC SARCOMA that were prescribed CCNU":
+liver-enzyme increases in UP TO 86%, which "can result in treatment delay or early discontinuation"; 84% on
+CCNU alone; those dogs "SIGNIFICANTLY MORE LIKELY TO HAVE TREATMENT DELAYED OR DISCONTINUED". CCNU is this
+programme's SECOND-FASTEST arm (0.170/day). A full prescribed COURSE is frequently not completed, so 2.5
+YEARS OF CONTINUOUS DELIVERY IS A DIFFERENT KIND OF CLAIM AND NOTHING SUPPORTS IT.
+VERDICT: OPEN, reason changed from "no agent reaches this state" to "EVERY AGENT REACHES IT AND NONE CAN BE
+GIVEN LONG ENOUGH".
+
+FORWARD PATH, REDIRECTED: the same trial shows the mitigation working -- Denamarin 84% -> 68%, significantly
+smaller ALT/AST/ALP/bilirubin rises, and "increases the likelihood of dogs completing a prescribed CCNU
+course". So: maintenance/intermittent dosing holding net negative longer, organ protection preventing
+discontinuation, substitution of the hepatotoxic arm at equal rate. EACH A MEASURABLE CANINE QUESTION.
+CAVEAT: the sweep does NOT model resistance accumulating over 900 days, so a longer course is OPTIMISTIC.

@@ -72,3 +72,7 @@ evidence**. The axis list is **what two sources document, not a closed taxonomy*
 would strengthen this report's conclusion, not weaken it, so the count is a floor. Whether the five axes are
 *fully* independent in a single cell is not established by either source; each reports independence from the
 others pairwise. **No arm was added, no flag changed, no bar moved, and no route closed.**
+
+> **Superseded in part at report 391.** The five-agent conclusion rested on report 389's diagnosis that no arm
+> reaches the plastic state. The arms DO reach it; the horizon was binding. The ferroptosis-redundancy finding
+> stands on its own evidence, but it is no longer the reason this row is open.
