@@ -44290,3 +44290,106 @@ def test_366_a_progression_case_must_state_cycle_dependence_and_an_observed_resu
             outcome="z",
             predictor_measured=False,
         )
+
+
+def test_367_the_largest_cohort_is_not_the_missing_median_and_says_so_first():
+    """Report 367. 1916 dogs with no follow-up must not be mistaken for a progression cohort.
+
+    This is the largest CTVT cohort the package has seen by an order of magnitude, which is exactly
+    why the module has to disclaim it before reporting anything else. Size is not follow-up.
+    """
+    from canine_onc.escape.the_largest_cohort_has_no_follow_up import (
+        THE_DATABASE_HAS_NO_TIME_TO_EVENT_DATA,
+        THE_SITE_CENSUS_OF_1916_DOGS,
+        the_largest_cohort_has_no_follow_up,
+    )
+
+    found = the_largest_cohort_has_no_follow_up()
+    assert found["total_dogs"] == 1916
+    assert found["carries_time_to_event_data"] is False
+    assert found["is_the_missing_median"] is False
+    assert found["open_rows"] == ("ctvt",)
+
+    disclaimer = THE_DATABASE_HAS_NO_TIME_TO_EVENT_DATA
+    assert "NO TIME-TO-EVENT DATA AT ALL" in disclaimer
+    assert "NO AMOUNT OF SIZE SUBSTITUTES FOR FOLLOW-UP" in disclaimer
+
+    # The extragenital denominator, which only a cohort this size could fix.
+    census = THE_SITE_CENSUS_OF_1916_DOGS
+    assert census.no_genital_tumour == 51
+    assert census.no_genital_fraction == 0.027
+
+
+def test_367_a_site_census_is_incomparable_without_its_inclusion_rule():
+    """Report 367. Two site frequencies from the same disease can disagree legitimately.
+
+    Report 365's series found 87% genital counting ANY involvement; this one finds 97.3% counting
+    PRIMARY site with no genital involvement. The rule is a required field precisely so the two
+    cannot be set against each other as if they measured one quantity.
+    """
+    import pytest
+
+    from canine_onc.escape.the_largest_cohort_has_no_follow_up import (
+        THE_SITE_CENSUS_OF_1916_DOGS,
+        SiteCensus,
+    )
+
+    rule = THE_SITE_CENSUS_OF_1916_DOGS.inclusion_rule
+    assert "PRIMARY site" in rule
+    assert "ANY involvement" in rule  # names the other rule it must not be compared against
+    assert "compatible because they count different things" in rule
+
+    # Counts that do not reconcile with the total are refused.
+    with pytest.raises(ValueError, match="site counts sum to"):
+        SiteCensus(
+            pmid="35781651",
+            total=1916,
+            genital_involvement=1865,
+            primary_oronasal_no_genital=32,
+            other_primary_extragenital=999,
+            inclusion_rule="x",
+        )
+    # A census without its rule is refused outright.
+    with pytest.raises(ValueError, match="inclusion rule"):
+        SiteCensus(
+            pmid="35781651",
+            total=2,
+            genital_involvement=2,
+            primary_oronasal_no_genital=0,
+            other_primary_extragenital=0,
+            inclusion_rule="  ",
+        )
+
+
+def test_367_the_extragenital_site_is_refused_as_a_sanctuary_on_two_independent_grounds():
+    """Report 367. A site is a sanctuary only if the lineage can expand from it under therapy.
+
+    One ground is population-level fitness, which is the authors' argument. The other must be a
+    TREATED cohort, because an escape route is never closed by the absence of evidence -- and report
+    359's anchor happens to be nasal, which supplies it.
+    """
+    from canine_onc.escape.the_largest_cohort_has_no_follow_up import (
+        EPIDEMIOLOGY_IS_PARTLY_ETHOLOGY,
+        THE_EXTRAGENITAL_SITE_IS_NOT_A_SANCTUARY,
+        the_largest_cohort_has_no_follow_up,
+    )
+    from canine_onc.escape.the_last_disease_needed_a_response_time import CTVT_REMISSION
+
+    # The anchor that supplies the individual-level ground must really be the nasal cohort.
+    assert CTVT_REMISSION.pmid == "32557494"
+    assert CTVT_REMISSION.n_dogs == 12
+
+    ground = THE_EXTRAGENITAL_SITE_IS_NOT_A_SANCTUARY
+    assert "AT THE POPULATION LEVEL" in ground
+    assert "EVOLUTIONARY DEAD END" in ground
+    assert "AT THE INDIVIDUAL LEVEL" in ground
+    assert "32557494" in ground
+    assert "COMPLETE REMISSION IN ALL TWELVE" in ground
+    assert "rests on a treated cohort rather than on the absence of one" in ground
+    assert the_largest_cohort_has_no_follow_up()["extragenital_is_a_sanctuary"] is False
+
+    # The transmission mechanism is a host property, and that has a consequence worth stating.
+    ethology = EPIDEMIOLOGY_IS_PARTLY_ETHOLOGY
+    assert "ENCLOSED WITHIN THE PREPUCE" in ethology
+    assert "HOST BEHAVIOUR" in ethology
+    assert "interruptible by behaviour" in ethology

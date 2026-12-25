@@ -9024,3 +9024,19 @@ rather than measuring any dog.
 - Case 1 arrived already treated abroad, so its baseline sensitivity is unknown; its lung lesions were
   never sampled, metastasis being the favoured imaging differential rather than a tissue diagnosis.
 - **The lineage hypothesis is the authors' and is untested.**
+
+
+## Report 367 — what 1916 dogs cannot do
+
+- **The largest CTVT cohort here has no follow-up of any kind.** No response scoring, no progression,
+  no time-to-event. Size is not follow-up, and it supplies no median.
+- **Its diagnoses include "suspected" cases** based on clinical presentation alone, though all
+  extragenital cases were confirmed.
+- **The sampling frame is veterinarian-submitted and acknowledged non-random**, and female-biased
+  overall because spay/neuter campaigns prioritise females.
+- **The population-level "evolutionary dead end" argument is the authors' inference** from site
+  frequency and host adaptation — not a measurement.
+- **The individual-level sanctuary conclusion rests on 12 nasal dogs.** That is a small cohort for a
+  general claim, and it is the ground that matters, so the claim is no stronger than those 12.
+- **Site frequencies are not comparable across inclusion rules.** 87% genital (any involvement) and
+  97.3% genital (primary site, no genital involvement) describe the same disease.

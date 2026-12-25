@@ -11386,3 +11386,30 @@ PHYSICALLY TRANSMITTED to case 2 as living cells -- a resistant subclone becomin
 Case 2 was infected DESPITE CASTRATION. Test: sequence paired tumours from a transmission pair.
 
 TWO DOGS ARE NOT A MEDIAN. The row stays OPEN at 21 of 22.
+
+
+## Report 367 — 1916 dogs, no follow-up, and the extragenital sanctuary refused
+
+PMID 35781651 (Strakova 2022, PMC7615771): a database of 1916 CTVT dogs across 59 countries,
+2009-2020 -- the largest cohort here by an order of magnitude. IT CARRIES NO TIME-TO-EVENT DATA AT
+ALL; size is not follow-up, and it is not the missing median.
+
+SITE CENSUS (primary site, oronasal counted only with NO genital involvement): genital 1865/1916
+(97.3%), primary oronasal 32 (1.7%), other primary extragenital 19 (1.0%). FIFTY-ONE OF 1916 (2.7%)
+CARRIED NO GENITAL TUMOUR. Report 365's 87% genital counted ANY involvement -- a different rule, hence
+a different number, and the rule is now a required field.
+
+SEX DISPARITY, POWERED: 27/32 oronasal cases male (5.4:1, p = 0.0001); literature 53/65 (4.4:1,
+p = 2.79e-7). Report 365's p = 0.055 trend on eight dogs is settled in the same direction. The
+database is FEMALE-biased overall (1245F/671M), so the disparity is likely UNDERSTATED.
+
+MECHANISM: female vulvar tumours are EXPOSED, male penile tumours ENCLOSED IN THE PREPUCE, and males
+sniff female genitalia more -- asymmetric twice over. EPIDEMIOLOGY IS PARTLY ETHOLOGY, and such a
+route is interruptible by behaviour.
+
+EXTRAGENITAL SITE REFUSED AS A SANCTUARY on two independent grounds: population-level, the authors'
+EVOLUTIONARY DEAD END fitness argument; individual-level, report 359's anchor is ALREADY NASAL --
+PMID 32557494, 12 nasal dogs, COMPLETE REMISSION IN ALL TWELVE. The second rests on a treated cohort,
+not on absence of evidence.
+
+THE ROW STAYS OPEN at 21 of 22.

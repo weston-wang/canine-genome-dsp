@@ -96,3 +96,9 @@ changes.
 > cycle-independent radiotherapy. The kinetic account is INSUFFICIENT ALONE. Not a clean falsification,
 > since the predictor was never measured in those dogs -- a limit on the evidence, not a rescue. The
 > live alternative is failure of chemotherapy-triggered IMMUNE-MEDIATED regression.
+
+> **Powered at report 367.** The nasal sex trend recorded here (6 of 51 males against 2 of 80 females,
+> p = 0.055) is settled in the same direction by a 1916-dog database (PMID 35781651): 27 of 32 primary
+> oronasal cases male, 5.4 to 1, p = 0.0001, corroborated at 4.4 to 1 in the literature. The mechanism
+> is anatomy times behaviour -- exposed vulvar tumours, enclosed penile tumours, and males sniffing
+> female genitalia more -- and is a host property, not a tumour property.
