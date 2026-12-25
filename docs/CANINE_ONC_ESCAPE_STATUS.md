@@ -11288,3 +11288,29 @@ TERMINAL POSITION: 21 of 22 carry a cohort median progression interval. Twelve d
 searched across seven reports (enumerated in the module). No median was found and THIS WORK CANNOT
 ESTABLISH THAT NONE EXISTS. THE ROW IS OPEN AND IS REPORTED OPEN. The experiment: a cohort of puppies
 or immunosuppressed dogs followed to progression with TIME-TO-EVENT endpoints.
+
+
+## Report 364 — a lead chased and rejected, and a forward-path upgrade
+
+A THIRTEENTH ANGLE (web search, not PubMed) returned a snippet attributing to PMID 21051091 a MEDIAN
+PFS OF 146.5 DAYS with subgroups 214/100/42 -- exactly the missing median. IT IS NOT IN THE PAPER'S
+RECORD. The same response attributed a 214-day median in 21 CATS WITH LYMPHOMA to the CTVT systematic
+review, so it demonstrably mixed sources; a second lead (93-dog vincristine study by Karnofsky score)
+returns NO PubMed match. BOTH FAILED VERIFICATION; NEITHER FIGURE IS RECORDED, and a test asserts they
+have not leaked into any structured datum. A search-result snippet is not evidence.
+
+THE PAPER IS REAL AND USEFUL FOR ANOTHER REASON. PMID 21051091 (Pai 2011) is a CONTROLLED CLINICAL
+TRIAL: allogeneic bone-marrow dendritic cells fused with CTVT cells, given THREE TIMES AT TWO-WEEK
+INTERVALS, INHIBITED PROGRESSION (p < 0.05) and ACCELERATED REGRESSION (p < 0.001) via
+tumour-specific adaptive immunity and NK cytotoxicity, with no adverse effects.
+
+CTVT'S FORWARD PATH, ORDERED BY EVIDENCE:
+
+| rank | evidence | PMID | prices a rate? |
+|---|---|---|---|
+| 1 | in vivo, controlled -- DC/CTVT hybrid vaccine | 21051091 | no |
+| 2 | in vitro -- toceranib, sole synergist of ten | 36061122 | no |
+| 3 | named second-line, uncohorted | 39805316 | no |
+
+IT PRICES NOTHING PER DAY: a p-value is a comparison, not a rate, and the control arm regresses by
+design. CTVT'S ROW STAYS OPEN at 21 of 22.

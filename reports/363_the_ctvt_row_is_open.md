@@ -71,3 +71,9 @@ immunological correlate** rather than the absence of regression — it does not 
 regresses, only that the mechanism usually invoked was not found. PMID 14535580 is a review, so its
 statement about puppies and immunosuppressed dogs is a synthesis of earlier work rather than a cohort
 finding. Abstracts were read, not full texts. No closure verdict changes.
+
+> **Extended at report 364.** A thirteenth angle was tried -- a web search rather than PubMed -- and
+> both its leads FAILED VERIFICATION, so neither figure is recorded. The paper behind the first is a
+> CONTROLLED CLINICAL TRIAL of a dendritic-cell/CTVT hybrid vaccine (PMID 21051091) that inhibited
+> progression and accelerated regression in vivo, which upgrades the forward path recorded here from an
+> in vitro synergy to an in vivo trial. It prices nothing per day. The row stays OPEN.

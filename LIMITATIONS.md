@@ -8951,3 +8951,22 @@ rather than measuring any dog.
   find one. Those are different claims and only the second is made.
 - **The 22-dog regression study is one study**, and its finding is the absence of an immunological
   correlate rather than the absence of regression.
+
+
+## Report 364 — a web-search lead rejected, and what the vaccine trial cannot do
+
+- **A search-result snippet is not evidence.** Two leads from one web search looked like CTVT's
+  missing cohort median; both failed verification against the PubMed record, and neither figure is
+  recorded anywhere in this package. The same response attributed cat-lymphoma data to the CTVT
+  systematic review, which is how the source mixing was caught.
+- **The 146.5-day median does not exist in PMID 21051091's record**, nor do the 214/100/42-day
+  subgroup figures, nor does the 93-dog Karnofsky study exist in PubMed at all.
+- **The vaccine trial prices nothing per day.** "Substantially inhibited progression (p < 0.05)" is a
+  comparison, not a rate. It cannot become an arm in the simulation.
+- **Its comparator regresses by design.** The control is the unvaccinated spontaneous-regressed group,
+  so the result inherits the experimental-regression framing report 363 found contested for natural
+  disease.
+- **Its cohort size is not recorded**, because the abstract does not state one and the only number
+  available came from the response that failed verification twice.
+- **No canine manufacturing pathway exists** for allogeneic dendritic cells fused with tumour cells;
+  the protocol is from 2011.

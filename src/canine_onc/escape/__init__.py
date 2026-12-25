@@ -4689,6 +4689,13 @@ from canine_onc.escape.the_ctvt_row_is_open import (
     THE_PROGRESSING_POPULATION_NAMED_PROPERLY,
     the_terminal_position_on_ctvt,
 )
+from canine_onc.escape.the_ctvt_vaccine_trial import (
+    THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT,
+    THE_VACCINE_TRIAL_IS_IN_VIVO_AND_CONTROLLED,
+    THE_WEB_LEADS_FAILED_VERIFICATION,
+    WHAT_THE_VACCINE_TRIAL_DOES_NOT_PRICE,
+    the_immunotherapy_forward_path,
+)
 from canine_onc.escape.the_derivational_closures_for_the_19 import (
     DERIVATIONAL_CLOSURES_FOR_THE_19,
     augmented_ledger,
@@ -6377,6 +6384,7 @@ __all__ = [
     "THE_CONTRADICTION_DISSOLVES_INTO_DIFFERENT_CELLS",
     "THE_CORRECTION_IS_TO_OUR_OWN_ARITHMETIC",
     "THE_CROSSOVER_DOES_NOT_OPEN_A_CELL_SIZED_CHANNEL",
+    "THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT",
     "THE_CTVT_ROW_IS_OPEN",
     "THE_DANGEROUS_CORNER_IS_THE_ANTICORRELATED_ONE",
     "THE_DATA_WAS_ALREADY_IN_THE_REPOSITORY",
@@ -6610,7 +6618,9 @@ __all__ = [
     "THE_UNDECLARED_THRESHOLD",
     "THE_UNITS_ALREADY_MATCH_THE_PACKAGES_OWN_DEFINITION",
     "THE_UNIVERSAL_AXES_ARE_NAMED_IN_THE_EXTERNAL_TAXONOMY",
+    "THE_VACCINE_TRIAL_IS_IN_VIVO_AND_CONTROLLED",
     "THE_VOLUME_DEBT_IS_DISCHARGED",
+    "THE_WEB_LEADS_FAILED_VERIFICATION",
     "THE_WEIGHTING_IS_A_DECLARED_RULE",
     "THE_WHOLE_REMAINING_GAP_IS_ONE_CELL",
     "THE_WINDOW_WAS_THE_WRONG_INSTRUMENT",
@@ -6698,6 +6708,7 @@ __all__ = [
     "WHAT_REPORT_360_TREATED_AS_SETTLED",
     "WHAT_SURVIVES_FROM_128_AND_129",
     "WHAT_SURVIVES_FROM_REPORT_351",
+    "WHAT_THE_VACCINE_TRIAL_DOES_NOT_PRICE",
     "WHAT_THIS_DETECTS_AND_WHAT_IT_DOES_NOT",
     "WHAT_WOULD_DECIDE_IT",
     "WHAT_WOULD_PRODUCE_THE_MISSING_MEDIAN",
@@ -9033,6 +9044,7 @@ __all__ = [
     "the_immune_partial_diseases",
     "the_immune_resistance_claim",
     "the_immune_wall_is_the_nonresponding_host_subset",
+    "the_immunotherapy_forward_path",
     "the_implied_molar_masses_disagree",
     "the_imported_escape_is_not_apoptosis_resistance",
     "the_in_field_failure_is_log_kill_arithmetic",

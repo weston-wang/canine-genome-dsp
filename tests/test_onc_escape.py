@@ -43953,3 +43953,84 @@ def test_363_the_open_row_is_reported_open_with_the_experiment_and_the_angles_re
     # CTVT must still be the only disease whose anchor-of-record row is not a progression interval.
     not_strict = [r.disease for r in THE_ANCHOR_OF_RECORD if not r.meets_the_strict_standard]
     assert "ctvt" in not_strict
+
+def test_364_the_web_search_leads_were_rejected_and_their_figures_recorded_nowhere():
+    """Report 364. A search-result snippet is not evidence, and the rejection must be auditable.
+
+    Two leads from one web search looked like CTVT's missing cohort median. Both failed verification
+    against the PubMed record. The point of this test is that the UNVERIFIED FIGURES appear nowhere in
+    the package as data -- only inside the prose that explains why they were rejected.
+    """
+    import json
+    from pathlib import Path
+
+    from canine_onc.escape.the_ctvt_vaccine_trial import (
+        THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT,
+        THE_WEB_LEADS_FAILED_VERIFICATION,
+        the_immunotherapy_forward_path,
+    )
+
+    found = the_immunotherapy_forward_path()
+    assert found["leads_chased"] == 2
+    assert found["leads_verified"] == 0
+    assert found["figures_recorded_from_unverified_leads"] == 0
+
+    # The rejection must name the mechanism of the error, not merely assert one.
+    text = THE_WEB_LEADS_FAILED_VERIFICATION
+    assert "IT IS NOT IN THE PAPER'S RECORD" in text
+    assert "CATS WITH LYMPHOMA" in text  # the response's own self-evident source mixing
+    assert "is not evidence" in text
+    assert "invariant 1" in text
+
+    # The rejected numbers must not appear in the forward path or any structured datum.
+    joined = " ".join(THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT)
+    for rejected in ("146.5", "214", "100 days", "42 days", "93-dog", "six dogs"):
+        assert rejected not in joined, f"rejected figure {rejected} leaked into the forward path"
+    for value in found.values():
+        assert "146.5" not in str(value)
+
+    # The trial itself must be a committed record, since it IS cited.
+    fixture = json.loads(Path("data/pubmed_record_fixture.json").read_text())
+    assert "21051091" in fixture
+
+
+def test_364_the_ctvt_forward_path_is_ordered_by_evidence_and_prices_nothing():
+    """Report 364. The forward path gains an in vivo trial, and every entry disclaims a per-day rate.
+
+    An in vivo controlled trial outranks an in vitro synergy, which outranks a named-but-unquantified
+    second line, so the ordering carries information. None of the three may price an arm, or the
+    simulation would be taking an unpriced mechanism as input.
+    """
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.the_ctvt_vaccine_trial import (
+        THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT,
+        THE_VACCINE_TRIAL_IS_IN_VIVO_AND_CONTROLLED,
+        WHAT_THE_VACCINE_TRIAL_DOES_NOT_PRICE,
+    )
+
+    path = THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT
+    assert len(path) == 3
+    assert path[0].startswith("IN VIVO, CONTROLLED:")
+    assert path[1].startswith("IN VITRO:")
+    assert path[2].startswith("NAMED SECOND-LINE, UNQUANTIFIED IN COHORTS:")
+    for entry, pmid in zip(path, ("21051091", "36061122", "39805316"), strict=True):
+        assert pmid in entry
+    # Each of the first two must disclaim a per-day rate in its own text.
+    assert "Prices nothing per day" in path[0]
+    assert "prices nothing per day either" in path[1]
+
+    # The trial's own description must carry its design and its significance levels.
+    trial = THE_VACCINE_TRIAL_IS_IN_VIVO_AND_CONTROLLED
+    assert "CONTROLLED CLINICAL TRIAL" in trial
+    assert "THREE TIMES AT TWO-WEEK INTERVALS" in trial
+    assert "p < 0.05" in trial and "p < 0.001" in trial
+    assert "NK cytotoxicity" in trial
+
+    # It must say plainly that a p-value is not a rate, and inherit report 363's caveat.
+    cannot = WHAT_THE_VACCINE_TRIAL_DOES_NOT_PRICE
+    assert "COMPARISON" in cannot and "not a rate" in cannot
+    assert "35240476" in cannot  # the contested spontaneous-regression comparator
+    assert "control arm regresses by design" in cannot
+
+    # No forward candidate arm may have been created from this report.
+    assert not any("vaccine" in a.name.lower() for a in FORWARD_CANDIDATE_ARMS)
