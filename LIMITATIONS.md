@@ -9005,3 +9005,22 @@ rather than measuring any dog.
   is required.
 - **The M-phase argument is a mechanistic reading of an association, not an experiment.** It is
   recorded with a falsifier for that reason.
+
+
+## Report 366 — a prediction this package made, and the evidence against it
+
+- **Report 365's rescue prediction took a hit.** Doxorubicin is cycle-phase-nonspecific and failed in
+  both dogs of a transmission pair; radiotherapy bought only a partial response. The kinetic account
+  of CTVT resistance is **insufficient alone**.
+- **It is not a clean falsification, and that is a limit on the evidence, not a rescue.** Neither dog
+  had a mitotic count, anisokaryosis grade or binucleation status reported, so neither was
+  cytologically *predicted* resistant in the sense the falsifier requires.
+- **At least two mechanisms are live.** The alternative, named by the paper: failure of the host immune
+  system to execute chemotherapy-triggered immune-mediated regression. If vincristine's effect is
+  partly immune-mediated, the cytology score may mark immune-escape rather than slow cycling.
+- **Report 363's progressing population was too narrow.** Neither dog was a puppy or immunosuppressed.
+  Widened, not withdrawn.
+- **Two dogs are not a median.** CTVT's row stays OPEN.
+- Case 1 arrived already treated abroad, so its baseline sensitivity is unknown; its lung lesions were
+  never sampled, metastasis being the favoured imaging differential rather than a tissue diagnosis.
+- **The lineage hypothesis is the authors' and is untested.**

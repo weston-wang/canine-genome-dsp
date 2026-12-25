@@ -44182,3 +44182,111 @@ def test_365_the_resistance_mechanism_is_kinetic_and_the_row_stays_open():
     assert "TO PROGRESSION" in THE_ROW_STILL_STAYS_OPEN
     assert "ONE DOG" in THE_ROW_STILL_STAYS_OPEN
     assert "TWENTY-ONE OF TWENTY-TWO" in THE_ROW_STILL_STAYS_OPEN
+
+
+def test_366_the_rescue_prediction_took_a_hit_and_the_hit_is_recorded_before_the_caveat():
+    """Report 366. A prediction checked only against its own source data is not a prediction.
+
+    Report 365 named its falsifier: a cycle-phase-nonspecific agent failing on a resistant case.
+    Doxorubicin failed in both dogs of a transmission pair. The caveat -- that the cytological
+    predictor was never measured in them -- is a limit on the evidence, and this test pins that it is
+    stated as such rather than used to retire the hit.
+    """
+    from canine_onc.escape.the_prediction_took_a_hit import (
+        A_CYCLE_NONSPECIFIC_AGENT_FAILED_IN_BOTH,
+        THE_TRANSMISSION_PAIR,
+        WHY_THIS_IS_NOT_A_CLEAN_FALSIFICATION,
+        the_prediction_took_a_hit,
+    )
+
+    # Both dogs must carry a cycle-nonspecific failure, or the hit does not land.
+    assert len(THE_TRANSMISSION_PAIR) == 2
+    for case in THE_TRANSMISSION_PAIR:
+        assert case.cycle_nonspecific_failures, f"{case.case} records no cycle-nonspecific failure"
+        assert case.predictor_measured is False
+
+    found = the_prediction_took_a_hit()
+    assert found["cycle_nonspecific_failures"] >= 2
+    assert found["kinetic_account_sufficient"] is False
+    assert found["predictor_measured_in_any"] is False
+    assert found["is_a_median"] is False  # two dogs are not a median
+    assert found["open_rows"] == ("ctvt",)
+
+    # The hit is stated plainly, naming the drug and its cycle dependence.
+    hit = A_CYCLE_NONSPECIFIC_AGENT_FAILED_IN_BOTH
+    assert "DOXORUBICIN" in hit and "CYCLE-PHASE-NONSPECIFIC" in hit
+    assert "FAILED IN BOTH DOGS" in hit
+    assert "INSUFFICIENT ALONE" in hit
+
+    # The caveat must disclaim itself as a rescue and must name the live alternative.
+    caveat = WHY_THIS_IS_NOT_A_CLEAN_FALSIFICATION
+    assert "NOT A RESCUE" in caveat
+    assert "IMMUNE-MEDIATED TUMOUR REGRESSION" in caveat
+    assert "ONE OF AT LEAST TWO LIVE MECHANISMS" in caveat
+
+
+def test_366_the_progressing_population_is_widened_and_the_lineage_test_is_named():
+    """Report 366. Two immunocompetent dogs widen report 363's population claim.
+
+    Report 363 named puppies and immunosuppressed dogs. These two were neither, and their authors
+    attribute failure to tumour-intrinsic properties. The claim is widened rather than withdrawn,
+    because host immunosuppression remains one route. The lineage hypothesis must carry its test.
+    """
+    from canine_onc.escape.the_ctvt_row_is_open import THE_PROGRESSING_POPULATION_NAMED_PROPERLY
+    from canine_onc.escape.the_prediction_took_a_hit import (
+        THE_LINEAGE_HYPOTHESIS_IS_UNTESTED,
+        THE_PROGRESSING_POPULATION_IS_WIDER_THAN_REPORT_363_SAID,
+        the_prediction_took_a_hit,
+    )
+
+    # Report 363's claim must still be present -- this widens it, it does not delete it.
+    assert "immunosuppressed" in THE_PROGRESSING_POPULATION_NAMED_PROPERLY.lower()
+
+    wider = THE_PROGRESSING_POPULATION_IS_WIDER_THAN_REPORT_363_SAID
+    assert "THESE TWO DOGS WERE NEITHER" in wider
+    assert "TUMOUR-INTRINSIC" in wider
+    assert "WIDENED, not withdrawn" in wider
+    assert the_prediction_took_a_hit()["report_363_population_claim"] == "widened, not withdrawn"
+
+    # The lineage hypothesis is only possible in a transmissible cancer, and must say how to test it.
+    lineage = THE_LINEAGE_HYPOTHESIS_IS_UNTESTED
+    assert "TRANSMITTED TO CASE 2" in lineage
+    assert "DESPITE CASTRATION" in lineage
+    assert "THE TEST:" in lineage
+    assert "UNTESTED" in lineage
+
+
+def test_366_a_progression_case_must_state_cycle_dependence_and_an_observed_result():
+    """Report 366. The dataclass refuses a case that omits what the prediction turns on.
+
+    A case is evidence against a rescue prediction only if each agent's cycle dependence is explicit;
+    an unstated dependence would let a cycle-specific failure masquerade as a counter-example.
+    """
+    import pytest
+
+    from canine_onc.escape.the_prediction_took_a_hit import ProgressionCase
+
+    with pytest.raises(ValueError, match="cycle dependence must be stated"):
+        ProgressionCase(
+            case="x",
+            signalment="y",
+            modalities_failed=(("some drug", "unknown", "no response"),),
+            outcome="z",
+            predictor_measured=False,
+        )
+    with pytest.raises(ValueError, match="observed result must be recorded"):
+        ProgressionCase(
+            case="x",
+            signalment="y",
+            modalities_failed=(("some drug", "cycle-nonspecific", "  "),),
+            outcome="z",
+            predictor_measured=False,
+        )
+    with pytest.raises(ValueError, match="name the modalities"):
+        ProgressionCase(
+            case="x",
+            signalment="y",
+            modalities_failed=(),
+            outcome="z",
+            predictor_measured=False,
+        )

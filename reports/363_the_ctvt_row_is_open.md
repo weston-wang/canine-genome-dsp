@@ -91,3 +91,8 @@ finding. Abstracts were read, not full texts. No closure verdict changes.
 > response in 85 treated dogs and a refractory denominator of 7 of 85. The defect was not an incomplete
 > search but a LOSSY READ: that paper's abstract reports only a null result about covariates, while its
 > full text states the number. The row still stays OPEN, on a response-time instrument.
+
+> **Widened at report 366.** The progressing population named here is too narrow: two UK dogs (PMID
+> 36990106) progressed to death while neither a puppy nor immunosuppressed, their authors attributing
+> failure to TUMOUR-INTRINSIC properties. Host immunosuppression is one route; a tumour-intrinsic
+> resistant lineage is another, needing no immune defect at all.

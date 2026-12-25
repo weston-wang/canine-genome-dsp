@@ -90,3 +90,9 @@ PMID 41138358 (Bolat 2026) was also retrieved and is recorded in the fixture; it
 TLR4/NF-κB/TNF-α findings in 12 dogs bear on phase biology but price no rate and close no route. The
 M-phase argument is a mechanistic reading of an association, not an experiment. No closure verdict
 changes.
+
+> **Damaged at report 366.** The M-phase rescue prediction above took a hit: DOXORUBICIN IS
+> CYCLE-PHASE-NONSPECIFIC AND FAILED IN BOTH DOGS of a UK transmission pair (PMID 36990106), as did
+> cycle-independent radiotherapy. The kinetic account is INSUFFICIENT ALONE. Not a clean falsification,
+> since the predictor was never measured in those dogs -- a limit on the evidence, not a rescue. The
+> live alternative is failure of chemotherapy-triggered IMMUNE-MEDIATED regression.

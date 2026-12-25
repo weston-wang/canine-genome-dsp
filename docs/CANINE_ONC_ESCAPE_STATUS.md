@@ -11363,3 +11363,26 @@ mitotic index, or a cycle-nonspecific rescue failing.
 
 THE ROW STAYS OPEN at 21 of 22: a response-time instrument measures a burden that fell, not a cohort
 followed to progression.
+
+
+## Report 366 — the rescue prediction took a hit (negative result)
+
+PMID 36990106 (Hall 2023, PMC7615759): CTVT TRANSMITTED BETWEEN TWO DOGS IN THE UK, both followed to
+euthanasia, LINE-MYC PCR confirmed.
+
+AGAINST REPORT 365: DOXORUBICIN IS CYCLE-PHASE-NONSPECIFIC AND FAILED IN BOTH DOGS (transient partial
+response then progression in case 1; NO MEASURABLE RESPONSE in case 2). Radiotherapy, also
+cycle-independent, bought a partial response before new metastasis within a month. The same tumour
+defeated a spindle poison, an intercalator and ionising radiation: THE KINETIC ACCOUNT IS INSUFFICIENT
+ALONE. Not a clean falsification -- the predictor was never measured in these dogs -- and that is a
+limit on the evidence, NOT a rescue. The live alternative, named by the paper: failure of the host
+immune system to execute CHEMOTHERAPY-TRIGGERED IMMUNE-MEDIATED TUMOUR REGRESSION.
+
+AGAINST REPORT 363: neither dog was a puppy or immunosuppressed. Their authors attribute failure to
+TUMOUR-INTRINSIC properties. The population claim is WIDENED, not withdrawn.
+
+LINEAGE HYPOTHESIS (untested): resistance may have been acquired by case 1 under partial treatment and
+PHYSICALLY TRANSMITTED to case 2 as living cells -- a resistant subclone becoming the next inoculum.
+Case 2 was infected DESPITE CASTRATION. Test: sequence paired tumours from a transmission pair.
+
+TWO DOGS ARE NOT A MEDIAN. The row stays OPEN at 21 of 22.
