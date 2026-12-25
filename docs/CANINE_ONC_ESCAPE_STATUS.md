@@ -12407,3 +12407,36 @@ MISLABELLED, INCLUDING REPORT 389'S 'CNS:chemo_resistant+adherent+plastic' ON WH
 READING UNDER WHICH THE SPECIFICATION IS BOTH CONSISTENT AND HARMLESS.
 
 The sweep moved only the FORWARD arms, so THE TRUE EXPOSURE IS LARGER THAN FOURTEEN. Nothing was edited.
+
+
+## Report 396 — the question is settled; the dependency lives in PAIRS; the cost is a SPAN
+
+SETTLED, NOT DEFERRED. Report 395 handed the compartment question to the owner as policy. It is not policy:
+    lung lobectomy                               cns_access 0.90   NAMES THE LUNG
+    inhaled liposomal IL-2                       cns_access 1.00   NAMES THE LUNG
+    graft-versus-leukemia (allogeneic effector)  cns_access 0.90   NAMES MARROW/BLOOD
+A SURGICAL LUNG RESECTION CANNOT DELIVER 90% OF ITS EFFECT TO THE BRAIN UNDER ANY READING. The same field also
+holds correct CNS values (intrathecal cytarabine 0.95, intracranial radiation 0.95, 19 arms at 0.00). THE
+FIELD HOLDS AT LEAST THREE COMPARTMENTS AT ONCE: AN INCOHERENCE, NOT A CHOICE.
+
+TWO NEGATIVE RESULTS. Correcting all four compartment-naming arms: 21 of 22, UNCHANGED -- real AND INERT. And
+NO SINGLE ARM IS LOAD-BEARING: each of the four forward band arms swept to zero individually leaves 21 of 22,
+INCLUDING THE GPX4 ARM. This report's own pivot hypothesis was WRONG.
+
+THE DEPENDENCY LIVES IN PAIRS (worst case over subsets):
+    k=0  21        k=1  21 (NO SINGLE ARM MATTERS)        k=2  10 (ELEVEN LOST)
+    k=3   7        k=4   7
+FOUR OF SIX PAIRS ARE ALSO INERT. Both costly pairs contain the checkpoint arm, which is HARMLESS ALONE and
+HARMLESS WITH GPX4. A REDUNDANT DISJUNCTION OVER FOUR UNBUILT PROPOSALS.
+
+METHODOLOGICAL FINDING (the larger one): a one-at-a-time sweep returns "no effect" for EVERY arm and for
+two-thirds of pairs. EVERY SINGLE-ARM SENSITIVITY CHECK THIS PROGRAMME HAS RUN IS STRUCTURALLY BLIND TO
+REDUNDANT COVERAGE. A NULL RESULT FROM ONE IS EVIDENCE OF NOTHING. Report 395's own control is an instance.
+
+THE COST IS A SPAN, NOT A NUMBER. This report's first pass claimed "costs two"; IT DID NOT SURVIVE BEING MADE
+EXPLICIT (a keyword filter left five band arms untouched by accident).
+    NARROW (7 arms left high)    1 of 22 closed   COST 20
+    BROAD  (14 arms left high)  19 of 22 closed   COST  2
+CORRECTING THIS FIELD COSTS BETWEEN 2 AND 20 OF 22 CLOSURES, on a per-arm pharmacology judgement NOBODY HAS
+SUPPLIED. Report 395's fourteen SITS INSIDE THE SPAN, NOT BOUNDING IT. THE PROGRAMME'S CLOSURE COUNT IS NOT
+ROBUST -- and that, not either endpoint, is the finding.

@@ -73,3 +73,10 @@ that number. **Nothing was edited:** report 389 established that a single trait 
 entire row, and an audit that rewrote 39 arms would be making the programme's largest parameter change under
 the heading of a check. **The fourteen closures are marked contingent and no route was closed.** Remediation is
 left to a report that can price each arm's compartment access against a named measurement.
+
+> **Settled and re-scoped at report 396.** The question this report deferred to the programme owner was not a
+> policy choice: `lung lobectomy` carries cns_access 0.90, which no reading defends, so the field is INCOHERENT
+> rather than ambiguous. The figure of fourteen is neither an estimate nor an upper bound -- correcting the
+> field costs between 2 and 20 of 22 closures depending on a per-arm pharmacology judgement nobody has
+> supplied. This report's single-arm control (the checkpoint arm, "no effect") is an instance of a sensitivity
+> method that is structurally blind to redundant coverage.

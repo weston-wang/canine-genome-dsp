@@ -47130,3 +47130,95 @@ def test_395_the_defect_cuts_both_tiers_and_nothing_is_edited():
         CompartmentMeaningCensus("bad", 0, 0, 0)
     with pytest.raises(ValueError):
         CompartmentMeaningCensus("bad", 2, 2, 2)
+
+
+def test_396_the_compartment_question_is_settled_by_the_arms_themselves():
+    """Report 396. A lung lobectomy carries cns_access 0.90, which no reading of the field can defend.
+
+    Report 395 deferred this to the programme's owner as a policy choice. It is not one: the field
+    demonstrably holds the CNS, the lung and the marrow at once.
+    """
+    from canine_onc.escape.the_question_is_settled_not_deferred import (
+        THE_QUESTION_IS_SETTLED_NOT_DEFERRED,
+        THREE_COMPARTMENTS_IN_ONE_FIELD,
+        the_question_is_settled_not_deferred,
+    )
+
+    found = the_question_is_settled_not_deferred()
+    assert found["arms_naming_a_non_cns_compartment"] == 4
+    assert found["the_compartments_named"] == ("marrow / blood", "the lung")
+    # And yet correcting exactly those arms is inert.
+    assert found["correcting_the_naming_arms_changes_nothing"] is True
+
+    assert "COULD MAKE THAT ROW CORRECT" in THE_QUESTION_IS_SETTLED_NOT_DEFERRED
+    assert "WHICH MEANING THE MODEL IMPLEMENTS IS DETERMINABLE" in THE_QUESTION_IS_SETTLED_NOT_DEFERRED
+    assert "AT LEAST THREE COMPARTMENTS AT ONCE" in THREE_COMPARTMENTS_IN_ONE_FIELD
+    assert "IT IS AN INCOHERENCE" in THREE_COMPARTMENTS_IN_ONE_FIELD
+
+
+def test_396_one_at_a_time_sensitivity_cannot_see_redundant_coverage():
+    """Report 396. No single band arm matters; specific pairs cost eleven closures.
+
+    This is the methodological result: a null from a one-at-a-time sweep is evidence of nothing when
+    coverage is redundant, and report 395's own single-arm control is an instance.
+    """
+    from canine_onc.escape.the_question_is_settled_not_deferred import (
+        ONE_AT_A_TIME_SENSITIVITY_IS_BLIND,
+        RedundantCoverageProbe,
+        the_question_is_settled_not_deferred,
+    )
+
+    found = the_question_is_settled_not_deferred()
+    assert found["baseline_closures"] == 21
+    assert found["worst_single"] == 21
+    assert found["no_single_arm_matters"] is True
+    assert found["worst_pair"] == 10
+    assert found["closures_lost_at_the_worst_pair"] == 11
+    # Most pairs are inert too, which is what makes the dependency hard to see.
+    assert found["inert_pairs"] == 4
+    assert found["total_pairs"] == 6
+    assert found["whole_band"] == 7
+    assert found["the_dependency_is_invisible_one_at_a_time"] is True
+
+    text = ONE_AT_A_TIME_SENSITIVITY_IS_BLIND
+    assert "NO SINGLE ARM MATTERS" in text
+    assert "A NULL RESULT FROM ONE OF THEM IS EVIDENCE OF NOTHING" in text
+
+    probe = RedundantCoverageProbe(("a", "b"), 21)
+    assert probe.size == 2 and probe.is_inert_against(21) is True
+    assert RedundantCoverageProbe(("a",), 10).is_inert_against(21) is False
+    with pytest.raises(ValueError):
+        RedundantCoverageProbe(("a",), -1)
+
+
+def test_396_the_cost_of_correction_is_a_span_and_this_reports_own_first_answer_is_withdrawn():
+    """Report 396. Correcting the field costs between 2 and 20 of the 22 closures.
+
+    A first pass claimed the cost was two; written as a named list rather than a keyword filter it is
+    twenty. The span, not either endpoint, is the finding: the closure count is not robust.
+    """
+    from canine_onc.escape.the_question_is_settled_not_deferred import (
+        THE_COST_OF_CORRECTION_IS_A_SPAN,
+        the_question_is_settled_not_deferred,
+    )
+
+    found = the_question_is_settled_not_deferred()
+    assert found["closures_under_the_narrow_reading"] == 1
+    assert found["closures_under_the_broad_reading"] == 19
+    assert found["cost_under_the_narrow_reading"] == 20
+    assert found["cost_under_the_broad_reading"] == 2
+    assert found["the_cost_of_correction_is_a_span_not_a_number"] is True
+    assert found["arms_left_high_narrow"] == 7
+    assert found["arms_left_high_broad"] == 14
+    # Report 395's fourteen lies inside the span rather than bounding it.
+    lo = found["cost_under_the_broad_reading"]
+    hi = found["cost_under_the_narrow_reading"]
+    assert lo < 14 < hi
+    assert found["report_395_fourteen_is_an_upper_bound_not_an_estimate"] is True
+    assert found["any_arm_was_edited"] is False
+    assert found["routes_closed_by_this_report"] == 0
+
+    text = THE_COST_OF_CORRECTION_IS_A_SPAN
+    assert "DID NOT SURVIVE BEING MADE EXPLICIT" in text
+    assert "BETWEEN TWO AND TWENTY" in text
+    assert "THE PROGRAMME'S CLOSURE COUNT IS NOT ROBUST" in text

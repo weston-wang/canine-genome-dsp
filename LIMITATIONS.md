@@ -9462,3 +9462,20 @@ rather than measuring any dog.
   which reports 389–392 rest.**
 - **Nothing was edited.** Remediation requires pricing each arm's compartment access against a named
   measurement; that is not attempted here.
+
+
+## Report 396 — the closure count is not robust, and single-arm sensitivity proves nothing
+
+- **The compartment field is incoherent, not ambiguous.** `lung lobectomy` carries `cns_access = 0.90`. No
+  reading of the field defends that, so this needed no policy decision from anyone.
+- **Correcting this field costs between 2 and 20 of the 22 closures**, depending on which arms are judged
+  CNS-penetrant — a per-arm pharmacology judgement **this programme does not hold the evidence for**. Report
+  395's figure of fourteen lies inside that span rather than bounding it.
+- **One-at-a-time sensitivity analysis is structurally blind here.** No single band arm changes the closure
+  count, and four of six pairs do not either; the dependency appears only at specific pairs. **A null result
+  from a single-arm sweep in this programme is evidence of nothing**, including report 395's own control.
+- **This report's first answer was wrong and is withdrawn.** A keyword filter gave "cost 2"; the same
+  judgement written as a named list gives "cost 20". The named list is shipped so the judgement can be
+  disputed — the nitrosourea and intrathecal calls are well founded, the radionuclide and L-MTP-PE calls are
+  not.
+- **Figures are tail quantities** (128 draws; 64 agrees, one pair drifts at 48). Nothing was edited.
