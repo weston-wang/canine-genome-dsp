@@ -45912,3 +45912,100 @@ def test_382_no_finite_sensitivity_closes_the_route():
     assert "4870" in cost
     assert "2.6%" in cost
     assert "A PERSISTENT CLONAL SIGNAL" in cost and "NOT THE TUMOUR" in cost
+
+
+def test_383_the_split_hands_the_new_key_a_bar_that_is_not_an_observation():
+    """Report 383. A key created by splitting inherits the package default silently.
+
+    The two rows are built by asking the resolver rather than by transcribing numbers, so this test
+    pins the resolver's actual behaviour: a derived bar for the entity the cohort describes, and the
+    fallback for an entity the tables do not hold.
+    """
+    from canine_onc.escape.the_split_would_close_a_row_by_accident import (
+        THE_SPLIT_ROWS,
+        the_split_would_close_a_row_by_accident,
+    )
+
+    found = the_split_would_close_a_row_by_accident()
+    assert found["rows_the_split_would_create"] == 2
+    assert found["markers"] == ("CD11d+", "CD18+")
+
+    haemophagocytic, conventional = THE_SPLIT_ROWS
+    # The entity the ineffective-therapy cohort actually describes keeps its derived bar.
+    assert haemophagocytic.bar_is_an_observation is True
+    assert haemophagocytic.bar == pytest.approx(0.19)
+    # The new key is handed the package default, which observes nothing about it.
+    assert conventional.bar_is_an_observation is False
+    assert conventional.bar == pytest.approx(0.09)
+    assert found["the_new_key_bar_is_an_observation"] is False
+
+
+def test_383_the_naive_split_would_close_the_last_open_row_on_a_fallback():
+    """Report 383. The trap is a property of the code, not of the biology.
+
+    The fastest systemic arm clears the fallback by a wide margin while falling short of the derived
+    bar, so a registry edit alone would flip the verdict without any evidence entering.
+    """
+    from canine_onc.escape.the_split_would_close_a_row_by_accident import (
+        A_FALLBACK_CONSTANT_IS_NOT_AN_OBSERVATION,
+        THE_SPLIT_ROWS,
+        the_split_would_close_a_row_by_accident,
+    )
+
+    found = the_split_would_close_a_row_by_accident()
+    assert found["fastest_systemic_arm"] == pytest.approx(0.17)
+    # Short of the derived bar, comfortably over the fallback.
+    assert found["shortfall_against_the_derived_bar"] == pytest.approx(0.02)
+    assert found["margin_the_fallback_would_grant"] == pytest.approx(0.08)
+
+    assert found["haemophagocytic_row_stays_open"] is True
+    assert found["conventional_row_would_report_closed"] is True
+    assert found["that_closure_would_rest_on_a_fallback"] is True
+
+    haemophagocytic, conventional = THE_SPLIT_ROWS
+    assert haemophagocytic.closure_would_rest_on_a_fallback is False
+    assert conventional.closure_would_rest_on_a_fallback is True
+
+    text = A_FALLBACK_CONSTANT_IS_NOT_AN_OBSERVATION
+    assert "keeps the global default rather than inventing a bar" in text
+    assert "BECAUSE A DICTIONARY LOOKUP MISSED" in text
+    assert "SILENT PROMOTION" in text
+
+
+def test_383_the_honest_consequence_is_two_open_rows_and_no_registry_edit():
+    """Report 383. Report 375's commitment is discharged by computation, not by a registry edit.
+
+    A key with no derivable ceiling has no bar to meet, so under invariant 7 it is reported OPEN; the
+    split therefore worsens the verdict table while improving the entity accounting.
+    """
+    from canine_onc.escape.the_split_would_close_a_row_by_accident import (
+        THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS,
+        WHY_THE_CONVENTIONAL_KEY_CANNOT_BE_GIVEN_A_BAR,
+        HistiocyticSplitRow,
+        the_split_would_close_a_row_by_accident,
+    )
+
+    found = the_split_would_close_a_row_by_accident()
+    assert found["honest_consequence_is_open_rows"] == 2
+    assert found["the_registry_was_edited"] is False
+    assert found["routes_closed_by_this_report"] == 0
+
+    why = WHY_THE_CONVENTIONAL_KEY_CANNOT_BE_GIVEN_A_BAR
+    assert "NET PROGRESSION" in why
+    assert "FLOOR UNDER GROWTH AND NO CEILING" in why
+    assert "NO COHORT FROM WHICH A GROWTH CEILING CAN BE READ" in why
+
+    consequence = THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS
+    assert "NOTHING IN HAND BOUNDS IT" in consequence
+    assert "MAKING THE VERDICT TABLE WORSE" in consequence
+    assert "WALKING INTO IT IS NOT" in consequence
+
+    # A split row still validates its inputs.
+    with pytest.raises(ValueError):
+        HistiocyticSplitRow(
+            entity="x", marker="CD1+", bar=0.0, bar_is_an_observation=False, basis="b"
+        )
+    with pytest.raises(ValueError):
+        HistiocyticSplitRow(
+            entity="x", marker="  ", bar=0.1, bar_is_an_observation=False, basis="b"
+        )

@@ -92,3 +92,9 @@ verdict changed, no route promoted.**
 > entities (55.8% conventional, 46.2% haemophagocytic) and in-vitro response of both to the same MEK
 > inhibitor. The split is therefore NOT TOTAL: different cell of origin, marker, site and natural history,
 > but a SHARED DRIVER PATHWAY that a split registry must carry on both keys.
+
+> **Computed at report 383, and not performed.** The split recommended here would hand the new CD18+ key the
+> package default of 0.090/day -- a constant encoding no observation of that disease -- which the fastest
+> systemic arm clears by 0.080, CLOSING THE PROGRAMME S LAST OPEN ROW BECAUSE A DICTIONARY LOOKUP MISSED. The
+> honest consequence of the split is TWO OPEN ROWS, not one closed one. It must not ship until the conventional
+> key has a derived ceiling or an explicit undecidable marker.

@@ -11967,3 +11967,35 @@ commoner in older dogs, PERSISTENT IN OVER 70%, recurrent partial loss on CFA25.
 haematopoiesis: A PERSISTENT CLONAL SIGNAL THAT IS NOT THE TUMOUR. A surveillance programme INHERITS IT.
 
 OPEN for all three keys. It PRICES NOTHING and CLOSES NOTHING.
+
+
+## Report 383 — report 375's split, computed
+
+Report 375 said THE FIX IS A SPLIT, NOT A NUMBER, and STATED IT WITHOUT PERFORMING IT. This computes what
+the split would produce. IT CLOSES THE LAST OPEN ROW BY ACCIDENT.
+
+THE MECHANISM IS IN THE CODE. growth_bar_for tries per_disease_bars_19, then report 348's bounded bars, and
+FAILING BOTH RETURNS THE PACKAGE DEFAULT -- "keeps the global default rather than inventing a bar", per its
+own docstring. RIGHT for a key whose bar was never derived. WRONG FOR A KEY CREATED BY SPLITTING ONE THAT
+HAD A DERIVED BAR: the new key inherits the default SILENTLY WHILE LOOKING LIKE A DECIDED ROW.
+
+Report 377 forecloses the obvious remedy. Inverting a survival median returns NET progression, so an
+effectively treated cohort gives A FLOOR UNDER GROWTH AND NO CEILING, and EVERY conventional cohort in hand
+is effectively treated. THE CONVENTIONAL LITERATURE HOLDS NO COHORT FROM WHICH A CEILING CAN BE READ.
+
+    row                  marker   bar     observation?      systemic arm   verdict
+    haemophagocytic HS   CD11d+   0.190   YES               0.170          OPEN, short by 0.020
+    conventional HS      CD18+    0.090   NO -- FALLBACK    0.170          WOULD REPORT CLOSED, +0.080
+
+A registry edit alone would out-kill the conventional entity's growth ON THE STRENGTH OF A FALLBACK
+CONSTANT THAT ENCODES NO OBSERVATION OF THAT DISEASE. The last open row would close BECAUSE A DICTIONARY
+LOOKUP MISSED -- EXACTLY THE SILENT PROMOTION INVARIANT 7 REFUSES.
+
+THE CORRECT CONSEQUENCE IS TWO OPEN ROWS. A bar is a CEILING REQUIREMENT; a key with no derivable ceiling
+has NO BAR TO MEET, so its routes CANNOT BE CLOSED -- not because the disease is known to be fast, but
+because NOTHING IN HAND BOUNDS IT. Under invariant 7 that is OPEN. The split IMPROVES THE ENTITY ACCOUNTING
+AND MAKES THE VERDICT TABLE WORSE.
+
+NOT SHIPPED. The split must wait for either a derived ceiling or an explicit undecidable marker the closure
+machinery honours. NAMING THE TRAP IS THE DELIVERABLE; WALKING INTO IT IS NOT. No bar changed, no verdict
+flipped, NO ROUTE CLOSED.

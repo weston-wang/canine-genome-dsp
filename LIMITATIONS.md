@@ -9282,3 +9282,18 @@ rather than measuring any dog.
 - **The CFA25 clonal-haematopoiesis finding's clinical significance is explicitly left open by its own
   authors.**
 - **No verdict, bar or arm was changed.** The route is reported OPEN for all three keys.
+
+
+## Report 383 — a computed split, not a performed one
+
+- **The conventional row's bar is read by probing the resolver with a key the registry does not hold.**
+  That is **how the resolver would behave**, not a claim about a key that exists. **No registry key was
+  created or edited.**
+- **The fastest-systemic-arm figure comes from the joint key's extended arm set**, since no split has been
+  performed and no arm has been re-priced per entity. If conventional disease is more CCNU-responsive than
+  the joint pricing implies, its true systemic rate could be higher — **that would not supply the missing
+  ceiling.**
+- **A split must not ship** until the conventional key has either a derived ceiling or an explicit
+  undecidable marker the closure machinery honours. Shipping it as a registry edit alone would close the
+  programme's last open row on a fallback constant.
+- **No bar was changed, no verdict flipped, and no route closed.**
