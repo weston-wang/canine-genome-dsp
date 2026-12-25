@@ -11262,3 +11262,29 @@ vincristine-then-toceranib. One cell line and a viability assay, so it prices no
 
 WHAT WOULD COMPLETE THE ROW: a prospective cohort of vincristine-resistant CTVT followed to
 progression with TIME-TO-EVENT endpoints -- the study the review itself calls for.
+
+
+## Report 363 — the CTVT row is OPEN
+
+TWO OF THIS PACKAGE'S OWN CLAIMS ARE WITHDRAWN.
+
+ONE: report 362's evidence-of-absence closure. "Extensive cohort studies ARE REQUIRED" states the
+evidence base is INSUFFICIENT, not that no cohort study with a time-to-event endpoint was among the 42
+eligible studies. The inference from insufficiency to absence was mine, not the review's. Report 362's
+claim level is lowered to proposed.
+
+TWO: report 359's claim that natural CTVT regresses spontaneously. PMID 35240476 (22 dogs with
+NATURALLY ACQUIRED CTVT) concludes there is NO IMMUNOLOGICAL EVIDENCE for immune-induced complete
+spontaneous regression, and asks in its title whether it exists outside the experimental setting. The
+progressive-static-regression pattern is EXPERIMENTAL (PMID 14535580); its extension to natural
+disease is contested. WHAT SURVIVES: the >=0.16/day anchor rests on complete remission ON VINCRISTINE,
+a treatment effect, so it is untouched.
+
+THE PROGRESSING POPULATION, NAMED PROPERLY: not vincristine-resistant dogs but PUPPIES AND
+IMMUNOSUPPRESSED DOGS (PMID 14535580), which follows from the mechanism -- a host that cannot mount
+the MHC-restricted response is the host in whom the tumour progresses. No cohort series exists for it.
+
+TERMINAL POSITION: 21 of 22 carry a cohort median progression interval. Twelve distinct angles were
+searched across seven reports (enumerated in the module). No median was found and THIS WORK CANNOT
+ESTABLISH THAT NONE EXISTS. THE ROW IS OPEN AND IS REPORTED OPEN. The experiment: a cohort of puppies
+or immunosuppressed dogs followed to progression with TIME-TO-EVENT endpoints.

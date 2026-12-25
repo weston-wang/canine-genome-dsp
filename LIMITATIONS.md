@@ -8931,3 +8931,23 @@ rather than measuring any dog.
   rather than fixed-horizon response as the endpoint.
 - **Report 359's twelve-dog anchor survives the meta-analysis**, sitting inside its 4-to-6-session
   band of 0.14 to 0.19/day. This is corroboration of an existing number, not a new measurement.
+
+
+## Report 363 — the CTVT row is open, and two claims are withdrawn
+
+- **Report 362's evidence-of-absence closure is withdrawn.** A review's call for cohort studies shows
+  the evidence base is insufficient; it does not show that no cohort study exists. That inference was
+  ours. Report 362's claim level is lowered to `proposed`.
+- **Report 359's spontaneous-regression claim is withdrawn.** PMID 35240476 found no immunological
+  evidence for immune-induced complete spontaneous regression in 22 naturally infected dogs. The
+  progressive–static–regression pattern is an experimental observation; its extension to natural
+  disease is contested.
+- **What survives both withdrawals**: the ≥0.16/day delivered-kill anchor, which rests on complete
+  remission *on vincristine* — a treatment effect, not spontaneous regression.
+- **CTVT's row is OPEN and is reported open.** 21 of 22 diseases carry a cohort median progression
+  interval. Twelve distinct search angles are enumerated in
+  `canine_onc.escape.the_ctvt_row_is_open` so the next reader does not repeat them.
+- **This work cannot establish that no CTVT cohort median exists**, only that twelve searches did not
+  find one. Those are different claims and only the second is made.
+- **The 22-dog regression study is one study**, and its finding is the absence of an immunological
+  correlate rather than the absence of regression.

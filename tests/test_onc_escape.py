@@ -43868,3 +43868,88 @@ def test_362_the_meta_analysis_brackets_report_359s_twelve_dog_anchor():
         MetaAnalyticCourse(4, 0.60, 0.674, 1.0)
     with pytest.raises(ValueError, match=r"lie in \(0, 1\]"):
         MetaAnalyticCourse(4, 1.4, 0.674, 1.5)
+
+
+def test_363_two_of_this_packages_own_ctvt_claims_are_withdrawn():
+    """Report 363. Both withdrawals must be recorded with the evidence that forced them.
+
+    Report 362 inferred absence from a review's call for cohort studies; that inference was mine, not
+    the review's. Report 359 stated natural CTVT regresses spontaneously; PMID 35240476 contests it in
+    22 naturally infected dogs. Neither withdrawal may quietly soften -- each must name what it gives
+    up and what survives.
+    """
+    import json
+    from pathlib import Path
+
+    from canine_onc.escape.the_ctvt_row_is_open import (
+        SPONTANEOUS_REGRESSION_IS_EXPERIMENTAL_NOT_NATURAL,
+        THE_ABSENCE_CLAIM_IS_WITHDRAWN,
+        the_terminal_position_on_ctvt,
+    )
+
+    position = the_terminal_position_on_ctvt()
+    assert len(position["withdrawn_here"]) == 2
+    assert position["open_rows"] == ("ctvt",)
+    assert position["diseases_with_a_cohort_median"] == 21
+    assert position["total"] == 22
+
+    # Withdrawal one: insufficiency is not absence.
+    assert "DOES NOT HOLD" in THE_ABSENCE_CLAIM_IS_WITHDRAWN
+    assert "INSUFFICIENT" in THE_ABSENCE_CLAIM_IS_WITHDRAWN
+    assert "mine, not the review's" in THE_ABSENCE_CLAIM_IS_WITHDRAWN
+
+    # Withdrawal two: the regression pattern is experimental, and the anchor still survives it.
+    text = SPONTANEOUS_REGRESSION_IS_EXPERIMENTAL_NOT_NATURAL
+    assert "35240476" in text and "14535580" in text
+    assert "no immunological evidence" in text
+    assert "WHAT SURVIVES" in text
+    assert "a treatment effect and not spontaneous regression" in text
+    # The surviving anchor must still be the one report 359 derived, unchanged.
+    from canine_onc.escape.the_last_disease_needed_a_response_time import CTVT_REMISSION
+
+    assert CTVT_REMISSION.delivered_kill_floor == 0.16
+    assert "0.16" in position["surviving_from_report_359"]
+
+    fixture = json.loads(Path("data/pubmed_record_fixture.json").read_text())
+    for pmid in ("35240476", "14535580"):
+        assert pmid in fixture, pmid
+
+
+def test_363_the_open_row_is_reported_open_with_the_experiment_and_the_angles_recorded():
+    """Report 363. An unclosed route is reported open, per AGENTS.md invariant 7.
+
+    The row must state it is open, name the experiment that would close it, and list the angles
+    already tried so the next reader does not repeat twelve searches. The population must be the one
+    the biology names, not the chemoresistance framing reports 359 and 362 used.
+    """
+    from canine_onc.escape.the_anchor_of_record import THE_ANCHOR_OF_RECORD
+    from canine_onc.escape.the_ctvt_row_is_open import (
+        THE_ANGLES_ALREADY_SEARCHED,
+        THE_CTVT_ROW_IS_OPEN,
+        THE_PROGRESSING_POPULATION_NAMED_PROPERLY,
+        the_terminal_position_on_ctvt,
+    )
+
+    assert "The row is OPEN and is reported open" in THE_CTVT_ROW_IS_OPEN
+    assert "CANNOT ESTABLISH THAT NONE EXISTS" in THE_CTVT_ROW_IS_OPEN
+
+    # The experiment must be falsifiable and specific about its endpoint.
+    experiment = the_terminal_position_on_ctvt()["the_experiment"]
+    assert "time-to-event" in experiment
+    assert "puppies or immunosuppressed dogs" in experiment
+
+    # The population must come from the biology, superseding the chemoresistance framing.
+    assert "PUPPIES AND IMMUNOSUPPRESSED" in THE_PROGRESSING_POPULATION_NAMED_PROPERLY
+    assert "sharper than chemoresistance" in THE_PROGRESSING_POPULATION_NAMED_PROPERLY
+    assert "MHC-restricted response" in THE_PROGRESSING_POPULATION_NAMED_PROPERLY
+
+    # Twelve distinct angles, each naming something concrete rather than a vague direction.
+    assert len(THE_ANGLES_ALREADY_SEARCHED) == 12
+    assert len(set(THE_ANGLES_ALREADY_SEARCHED)) == 12
+    joined = " ".join(THE_ANGLES_ALREADY_SEARCHED)
+    for pmid in ("2366223", "39805316", "36061122", "32557494", "38952767", "35240476"):
+        assert pmid in joined, pmid
+
+    # CTVT must still be the only disease whose anchor-of-record row is not a progression interval.
+    not_strict = [r.disease for r in THE_ANCHOR_OF_RECORD if not r.meets_the_strict_standard]
+    assert "ctvt" in not_strict

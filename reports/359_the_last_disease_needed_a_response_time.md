@@ -96,3 +96,10 @@ verdict or promotes an open route.
 > anchor derived here from 12 dogs (>=0.16/day) is corroborated by that meta-analysis, which implies
 > 0.14 to 0.19/day across 4 to 6 weekly sessions. The forward path is named and tested: toceranib is
 > the only one of ten agents to synergise with vincristine against a CTVT line in vitro.
+
+> **Corrected at report 363.** The mechanism narrative here -- that CTVT regresses spontaneously in
+> immunocompetent dogs -- overstates the natural-history literature. PMID 35240476 studied 22 dogs with
+> NATURALLY ACQUIRED CTVT and found no immunological evidence for immune-induced complete spontaneous
+> regression. That pattern is an experimental observation after deliberate transplantation. The
+> delivered-kill anchor of >=0.16/day is untouched: it rests on complete remission ON VINCRISTINE, a
+> treatment effect rather than spontaneous regression.

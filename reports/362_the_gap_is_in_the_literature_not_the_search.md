@@ -84,3 +84,10 @@ vitro* on a single line and cannot price an arm. The delivered-kill inversion as
 corresponds to clearing report 348's lethal-burden span, as every burden-scale result here does.
 Abstracts were read, not full texts. No closure verdict changes. The retracted PMID 24557542 remains
 excluded from every anchor set.
+
+> **Withdrawn at report 363.** The evidence-of-absence closure argued here does not hold: a review
+> stating that cohort studies are *required* shows the evidence base is insufficient, not that no
+> cohort study with a time-to-event endpoint exists among its 42 eligible studies. That inference was
+> ours, not the review's. This phase is lowered to `proposed`, and the CTVT row is reported OPEN at
+> report 363. The two USES of the review recorded here -- the inversion of its course lengths, and the
+> forward path from PMID 36061122 -- stand.
