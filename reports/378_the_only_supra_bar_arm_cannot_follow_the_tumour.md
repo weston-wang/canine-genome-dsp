@@ -77,3 +77,8 @@ that imperfection and is not a precise target. The forward candidates' rates are
 The CTVT comparator shows the *magnitude* is attainable; it says nothing about whether any agent attains
 it **in histiocytic sarcoma**, and vincristine's performance in a uniquely chemosensitive transmissible
 tumour is not transferable. **Nothing here is a treatment recommendation.**
+
+> **Qualified at report 379.** The one-number requirement holds for most cases but is NECESSARY AND NOT
+> SUFFICIENT for the 24-45% of disseminated cases that PMID 42475297 estimates carry clonally INDEPENDENT
+> tumours. Against repeated de novo transformation of a predisposed compartment there is no population to
+> out-kill, so no value of the delivered rate closes that route -- and the taxonomy does not hold it.

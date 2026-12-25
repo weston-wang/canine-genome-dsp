@@ -11820,3 +11820,41 @@ AGENT-SPECIFIC AND DISEASE-SPECIFIC, NOT PHYSICAL.
 
 IT CLOSES NO ROUTE. Six remain open, the bar is untouched. It supplies THE SHAPE OF THE REMAINING WORK.
 Twenty-one of twenty-two.
+
+
+## Report 379 — the lesions may not share an ancestor
+
+Report 378 reduced the HS residual to ONE NUMBER. Searching for the arm that would meet it turned up
+something that QUALIFIES IT INSTEAD, and makes the row WORSE.
+
+THE OBSERVATION (PMID 42475297, Mottier 2026, PLoS One): 38 dogs with DISSEMINATED HS, tumours in both
+abdominal and thoracic organs, PTPN11 hotspots typed at both sites by droplet digital PCR. DIVERGENT
+MUTATIONS OBSERVED IN 3 OF 28 mutated pairs; corrected for two-hotspot detectability, UP TO 24-45% OF
+DISSEMINATED CASES may carry CLONALLY INDEPENDENT mutations. NGS on two cell lines from one patient
+confirmed independent origin. Authors: this CHALLENGES THE ASSUMPTION THAT DHS IS PREDOMINANTLY
+METASTATIC.
+
+WHY THE TAXONOMY DOES NOT HOLD IT. L3 is clonal SELECTION -- a subpopulation of ONE tumour outgrowing the
+rest. Every route describes SOMETHING A LINEAGE DOES, all answered in principle by out-killing the
+lineage. INDEPENDENT CLONAL ORIGIN IS NOT SOMETHING A LINEAGE DOES: it is repeated de novo transformation
+in a breed-predisposed histiocyte compartment -- separate tumours that NEVER SHARED AN ANCESTOR. THERE IS
+NO POPULATION TO OUT-KILL, because the next primary is not transformed yet. NO VALUE OF THE DELIVERED
+RATE CLOSES THE ROUTE.
+
+EFFECT ON REPORT 378: for most cases the 0.190/day requirement stands; for the estimated 24-45% it is
+NECESSARY BUT NOT SUFFICIENT. QUALIFIED, NOT WITHDRAWN.
+
+THE FORWARD PATH IS REAL AND UNPRICEABLE (PMID 39202410, Yang 2024, Genes): PTPN11/SHP2 in 55.8% of HS
+and 46.2% of HHS, plus exon 3 variants and KRAS at ~3-4%. COBIMETINIB against canine HS AND HHS lines at
+74-372 nM, "within the achievable and tolerable ranges", proposed for FUTURE CANINE TRIALS. Buildable --
+approved drug, canine activity, explicit trial call. STILL UNPRICEABLE: a half-maximal inhibitory
+concentration is A POTENCY, NOT A RATE. Report 230's arm guard forbids it AND THAT GUARD IS CORRECT.
+
+(MAPK prevalence and the FOXM1/AURKB/PLK1/E2F program are already held by the_rigorous_mechanism_atlas
+and the_two_diseases_at_the_margin; every_cited_anchor_was_checked already marks them cell-line only.)
+
+IT REFINES REPORT 375: both entities carry PTPN11/SHP2 at comparable prevalence and both respond to the
+same MEK inhibitor, so THE SPLIT IS NOT TOTAL -- different cell of origin, marker, site and natural
+history, SHARED DRIVER PATHWAY. A split registry must carry that driver on both keys.
+
+SIX ROUTES REMAIN OPEN AND A SEVENTH IS NAMED THAT THE TAXONOMY DOES NOT HOLD. Twenty-one of twenty-two.

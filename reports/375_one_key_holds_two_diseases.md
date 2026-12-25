@@ -87,3 +87,8 @@ verdict changed, no route promoted.**
 > cohorts were actively treated, so their medians floor the growth rate rather than cap it. Report 348's
 > choice of the only ineffective-therapy cohort was methodologically correct, and no conventional-HS cohort
 > can replace the bar.
+
+> **Refined at report 379.** PMID 39202410 reports PTPN11/SHP2 mutations at comparable prevalence in BOTH
+> entities (55.8% conventional, 46.2% haemophagocytic) and in-vitro response of both to the same MEK
+> inhibitor. The split is therefore NOT TOTAL: different cell of origin, marker, site and natural history,
+> but a SHARED DRIVER PATHWAY that a split registry must carry on both keys.

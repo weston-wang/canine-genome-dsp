@@ -45511,3 +45511,100 @@ def test_378_the_shortfall_is_one_number_and_that_number_is_reachable():
     ccnu = ArmAgainstTheBar("lomustine (CCNU)", 0.17, 0.19)
     assert ccnu.can_follow_the_tumour is True
     assert ccnu.shortfall == pytest.approx(0.02)
+
+
+def test_379_the_disseminated_lesions_may_not_share_an_ancestor():
+    """Report 379. Both the observed and the corrected proportions are kept, for different questions.
+
+    Reporting only the corrected band would overstate what the assay saw; reporting only the raw
+    observation would understate what the authors infer once the two-hotspot detectability ceiling is
+    allowed for. The test pins both and the relation between them.
+    """
+    from canine_onc.escape.the_lesions_may_not_share_an_ancestor import (
+        THE_CLONAL_INDEPENDENCE_OBSERVATION,
+        the_lesions_may_not_share_an_ancestor,
+    )
+
+    found = the_lesions_may_not_share_an_ancestor()
+    assert found["dogs_examined"] == 38
+    assert found["pairs_with_a_mutation"] == 28
+    assert found["pairs_observed_divergent"] == 3
+    assert found["observed_fraction"] == pytest.approx(3 / 28, abs=1e-4)
+    assert found["corrected_band"] == (0.24, 0.45)
+    # The correction more than doubles the raw observed fraction.
+    assert found["correction_widens_by"] > 2.0
+    assert found["dissemination_is_not_assumed_metastatic"] is True
+
+    # The band must stay an ordered pair of proportions.
+    assert 0.0 < THE_CLONAL_INDEPENDENCE_OBSERVATION.corrected_band_low
+    assert THE_CLONAL_INDEPENDENCE_OBSERVATION.corrected_band_high < 1.0
+
+
+def test_379_independent_origin_is_a_route_no_kill_rate_closes():
+    """Report 379. The route is outside the taxonomy, and outside what a rate can address.
+
+    AGENTS.md invariant 7 permits a completeness claim only against a named external taxonomy, so a
+    route the enumeration does not hold must be reported rather than absorbed into L3.
+    """
+    from canine_onc.escape.the_lesions_may_not_share_an_ancestor import (
+        AN_UNHELD_ROUTE_OF_A_DIFFERENT_KIND,
+        ClonalIndependenceEstimate,
+        the_lesions_may_not_share_an_ancestor,
+    )
+
+    found = the_lesions_may_not_share_an_ancestor()
+    assert found["the_taxonomy_holds_this_route"] is False
+    assert found["a_faster_arm_closes_it"] is False
+
+    text = AN_UNHELD_ROUTE_OF_A_DIFFERENT_KIND
+    assert "NOT SOMETHING A LINEAGE DOES" in text
+    assert "NEVER" in text and "SHARED AN ANCESTOR" in text
+    assert "NO POPULATION TO" in text
+    assert "NO VALUE OF THE DELIVERED RATE CLOSES THE ROUTE" in text
+    assert "THE ENUMERATION DOES NOT HOLD IT" in text
+
+    # Divergence cannot be observed in more pairs than carried a mutation.
+    with pytest.raises(ValueError):
+        ClonalIndependenceEstimate(
+            dogs_examined=38,
+            pairs_with_a_mutation=28,
+            pairs_observed_divergent=29,
+            corrected_band_low=0.24,
+            corrected_band_high=0.45,
+        )
+
+
+def test_379_the_forward_path_is_buildable_but_a_potency_is_not_a_rate():
+    """Report 379. Cobimetinib is a real candidate and still cannot be priced against the bar.
+
+    This is the discipline the user's standing requirement and report 230's arm guard both demand: a
+    forward path must be buildable rather than theoretical, AND a half-maximal inhibitory concentration
+    must never become a per-day kill rate.
+    """
+    from canine_onc.escape.the_lesions_may_not_share_an_ancestor import (
+        REPORT_378_IS_QUALIFIED_NOT_WITHDRAWN,
+        THE_FORWARD_PATH_IS_REAL_AND_UNPRICEABLE,
+        THE_SPLIT_IS_NOT_TOTAL,
+        the_lesions_may_not_share_an_ancestor,
+    )
+
+    found = the_lesions_may_not_share_an_ancestor()
+    assert found["the_forward_path_can_be_priced"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    path = THE_FORWARD_PATH_IS_REAL_AND_UNPRICEABLE
+    assert "COBIMETINIB" in path
+    assert "BUILDABLE FORWARD PATH" in path
+    assert "A POTENCY, NOT A RATE" in path
+    assert "AND THAT GUARD IS CORRECT" in path
+
+    # Report 378 is narrowed, not retracted.
+    assert found["report_378_requirement_still_necessary"] is True
+    assert found["report_378_requirement_sufficient"] is False
+    assert "NECESSARY BUT NOT SUFFICIENT" in REPORT_378_IS_QUALIFIED_NOT_WITHDRAWN
+    assert "QUALIFIED, NOT WITHDRAWN" in REPORT_378_IS_QUALIFIED_NOT_WITHDRAWN
+
+    # And report 375's split is refined rather than confirmed wholesale.
+    assert "THE SPLIT IS NOT TOTAL" in THE_SPLIT_IS_NOT_TOTAL
+    assert "SHARING A DRIVER PATHWAY" in THE_SPLIT_IS_NOT_TOTAL

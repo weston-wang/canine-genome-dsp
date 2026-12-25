@@ -9224,3 +9224,17 @@ rather than measuring any dog.
   performance in a uniquely chemosensitive transmissible tumour is not transferable.
 - **It closes no route and changes no bar.** Six routes remain OPEN.
 - **Nothing here is a treatment recommendation.** Naming a required rate is not proposing an agent.
+
+
+## Report 379 — an open route added, nothing closed
+
+- **The 24–45% band is the authors' corrected inference, not an observation.** What was observed is
+  **3 of 28** mutated pairs. The correction assumes the undetected divergence rate resembles the
+  detected one.
+- **One cohort, one laboratory, PTPN11-mutated pairs only.** Cases without a PTPN11 mutation were not
+  informative, so the estimate speaks to the mutated subset.
+- **Whether independent origin generalises beyond Bernese-type breed predisposition is untested.**
+- **Cobimetinib cannot be priced.** A half-maximal inhibitory concentration is a potency, not a rate;
+  no canine time-to-response is reported. It is recorded as a buildable candidate and nothing more.
+- **This report closes nothing and prices nothing.** It adds an open route the taxonomy does not hold
+  and narrows report 378's own claim. Histiocytic sarcoma's six enumerated routes remain OPEN.
