@@ -44511,3 +44511,106 @@ def test_368_the_forward_path_finally_prices_a_rate_and_records_its_one_death():
             cost_usd_high=2,
             mechanism_note="y",
         )
+
+
+def test_369_the_antigen_presenting_pipeline_is_damaged_at_every_stage():
+    """Report 369. Report 368 found the immune arm carries the kill; this names what fails.
+
+    A compartment lesion is only actionable if it says where in the pipeline it acts, because a
+    therapy restoring one step does nothing for a block at another. Each lesion must therefore carry a
+    distinct stage, and the set must span precursor through presentation.
+    """
+    from canine_onc.escape.the_tumour_eats_the_antigen_presenting_compartment import (
+        THE_COMPARTMENT_LESIONS,
+        the_tumour_eats_the_antigen_presenting_compartment,
+    )
+
+    found = the_tumour_eats_the_antigen_presenting_compartment()
+    assert found["lesions"] == 8
+    # Every lesion must name a distinct stage, or the pipeline claim is overstated.
+    assert found["pipeline_stages_hit"] == found["lesions"]
+    assert found["open_rows"] == ("ctvt",)
+
+    stages = " ".join(lesion.stage for lesion in THE_COMPARTMENT_LESIONS)
+    for required in ("precursor pool", "differentiation", "maturation", "draining lymph node"):
+        assert required in stages, f"the pipeline claim omits {required}"
+
+    # The host's own MHC loss is the finding that distinguishes this from tumour-side MHC escape.
+    presentation = [x for x in THE_COMPARTMENT_LESIONS if "presentation machinery" in x.stage]
+    assert len(presentation) == 1
+    assert "MHC" in presentation[0].finding
+    assert "HOST's cells, not the tumour's" in presentation[0].finding
+
+
+def test_369_a_soluble_effector_makes_this_a_mechanism_and_regression_a_race():
+    """Report 369. A secreted factor that kills presenters is an effector step, not an association.
+
+    The distinction matters for the escape framework: an association between tumour burden and immune
+    suppression could run either way, while a supernatant that kills monocytes has a direction.
+    """
+    from canine_onc.escape.the_tumour_eats_the_antigen_presenting_compartment import (
+        A_SOLUBLE_FACTOR_KILLS_THE_PRESENTERS,
+        REGRESSION_IS_A_RACE_NOT_A_STATE,
+        THE_COMPARTMENT_LESIONS,
+        the_tumour_eats_the_antigen_presenting_compartment,
+    )
+
+    assert the_tumour_eats_the_antigen_presenting_compartment()["soluble_effector_demonstrated"]
+    killed = [x for x in THE_COMPARTMENT_LESIONS if x.direction == "killed"]
+    assert len(killed) == 1
+    assert "supernatant" in killed[0].finding
+
+    effector = A_SOLUBLE_FACTOR_KILLS_THE_PRESENTERS
+    assert "KILLED BOTH MONOCYTES AND" in effector
+    assert "not a state the two happen to share" in effector
+    assert "travels beyond the tumour margin" in effector
+
+    # Transient is the load-bearing word: a race can be entered, a fixed defect cannot.
+    race = REGRESSION_IS_A_RACE_NOT_A_STATE
+    assert "AND REGRESSION" in race
+    assert "REESTABLISHMENT" in race
+    assert "NOT A FIXED STATE" in race
+    assert "entered on the host's side" in race
+
+
+def test_369_the_vaccine_gains_a_mechanism_but_still_prices_nothing():
+    """Report 369. Report 364's trial becomes a targeted replacement, not a generic immunotherapy.
+
+    The upgrade is real -- the vaccine supplies the exact cell type the tumour ablates -- but an
+    explanation is not a rate, and the abstract-only limitation must be stated because report 365
+    established what relying on an abstract costs.
+    """
+    from canine_onc.escape.the_ctvt_vaccine_trial import (
+        THE_VACCINE_TRIAL_IS_IN_VIVO_AND_CONTROLLED,
+    )
+    from canine_onc.escape.the_tumour_eats_the_antigen_presenting_compartment import (
+        ONLY_THE_ABSTRACT_WAS_AVAILABLE,
+        THE_VACCINE_IS_A_TARGETED_REPLACEMENT,
+        TWO_MHC_LESIONS_NOT_ONE,
+        the_tumour_eats_the_antigen_presenting_compartment,
+    )
+
+    # The markers the vaccine's cells carried must really overlap the ones found downregulated.
+    for marker in ("CD80", "CD83", "CD86", "CD1a", "CD40"):
+        assert marker in THE_VACCINE_TRIAL_IS_IN_VIVO_AND_CONTROLLED
+        assert marker in THE_VACCINE_IS_A_TARGETED_REPLACEMENT
+
+    upgrade = THE_VACCINE_IS_A_TARGETED_REPLACEMENT
+    assert "NO MECHANISM ATTACHED" in upgrade
+    assert "TARGETED REPLACEMENT OF AN IDENTIFIED LESION" in upgrade
+    # The upgrade must not quietly become a priced arm.
+    assert "prices nothing per day" in upgrade
+    assert the_tumour_eats_the_antigen_presenting_compartment()["prices_a_rate"] is False
+
+    # Two lesions at two addresses, which is why a tumour-only therapy is half a therapy.
+    mhc = TWO_MHC_LESIONS_NOT_ONE
+    assert "MHC-RESTRICTED RECOGNITION" in mhc
+    assert "SECOND, INDEPENDENT LESION ON THE HOST SIDE" in mhc
+    assert "one in the graft, one in the host" in mhc
+
+    # The abstract-only limitation, and the guarantee that no number from it entered the arithmetic.
+    limit = ONLY_THE_ABSTRACT_WAS_AVAILABLE
+    assert "PMC HOLDS NO FULL TEXT" in limit
+    assert "LOSSY" in limit
+    assert "NOT AVAILABLE TO CHECK" in limit
+    assert the_tumour_eats_the_antigen_presenting_compartment()["figures_used_in_arithmetic"] == 0

@@ -11448,3 +11448,42 @@ ONE ON-STUDY DEATH, necropsy refused, recorded rather than set aside: the arm re
 of 14.
 
 THESE ARE RESPONSE TIMES, NOT PROGRESSION INTERVALS. The row stays OPEN at 21 of 22.
+
+
+## Report 369 — the tumour eats the antigen-presenting compartment
+
+Report 368 showed the immune arm carries the kill and that resistance is neither efflux nor purely
+kinetic. PMID 17710396 (Hsiao 2008, PMC11030039) names what fails: CTVT ABLATES THE COMPARTMENT THAT
+STARTS AN IMMUNE RESPONSE, at EIGHT DISTINCT PIPELINE STAGES --
+
+  precursor pool: peripheral blood monocytes DOWN 40%
+  monocyte -> DC and immature -> mature: generation efficiency SUBSTANTIALLY IMPAIRED (two steps)
+  antigen capture: endocytic activity down (dextran uptake)
+  presentation machinery: CD1a, CD83, CD40, CD80, CD86 down AND MHC CLASS I AND II DOWN, on the HOST's
+    cells, not the tumour's
+  T-cell stimulation: allogeneic mixed lymphocyte reactions down
+  draining lymph node: DC numbers significantly lower than normal dogs
+  direct cytotoxicity: PROGRESSION-PHASE SUPERNATANT KILLED MONOCYTES AND DCs
+
+THE SOLUBLE EFFECTOR makes this a mechanism, not an association: a secreted protein factor destroys
+the presenters, and the lesion therefore travels beyond the tumour margin.
+
+TRANSIENT IS LOAD-BEARING: suppression spans progression AND regression, and REESTABLISHMENT of DC
+activity may drive regression. The contest is a RACE, not a fixed state -- and a race can be entered.
+
+REPORT 364'S VACCINE GAINS ITS MECHANISM: allogeneic bone-marrow DCs fused with CTVT cells supply from
+outside EXACTLY THE CELL TYPE THE TUMOUR DESTROYS, pre-loaded with antigen, bypassing the ablated
+precursor pool and the broken pipeline. Phenotyped for CD80, CD83, CD86, CD1a, CD11c, CD40, MHC II --
+nearly the downregulated list. A TARGETED REPLACEMENT OF AN IDENTIFIED LESION, not generic
+immunotherapy. It still prices nothing per day.
+
+TWO MHC LESIONS, NOT ONE: tumour-side (the standard account) and HOST-side (here). A tumour-only
+therapy is half a therapy, and the halves are at different addresses.
+
+PREDICTION: resistant dogs should show deeper or more persistent DC suppression than responders
+(UNTESTED). FALSIFIER: indistinguishable monocyte counts, DC yields and MHC II on paired sampling.
+
+LIMITATION: PMC holds NO FULL TEXT; this rests on the abstract alone, which report 365 established is
+a lossy projection. NO FIGURE FROM IT IS USED IN ANY ARITHMETIC.
+
+THE ROW STAYS OPEN at 21 of 22.

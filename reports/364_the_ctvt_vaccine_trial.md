@@ -71,3 +71,10 @@ closure verdict changes.
 
 > **Withdrawn in part at report 365.** See report 363's closing note: a sixteenth angle existed and the
 > defect was reading abstracts rather than full texts.
+
+> **Mechanism supplied at report 369.** This trial had no mechanism attached. PMID 17710396 provides it:
+> CTVT ABLATES THE MONOCYTE-DENDRITIC-CELL COMPARTMENT at eight pipeline stages, including a 40% fall in
+> circulating monocytes and loss of MHC I and II on the HOST's own presenting cells, with a secreted
+> protein factor that kills monocytes and DCs outright. The vaccine supplies from outside exactly the
+> cell type the tumour destroys, pre-loaded with antigen -- a TARGETED REPLACEMENT OF AN IDENTIFIED
+> LESION rather than a generic immunotherapy. It still prices nothing per day.

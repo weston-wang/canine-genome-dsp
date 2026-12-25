@@ -92,3 +92,7 @@ authors. Randomization was by arrival order into site-stratified groups, not a t
 One on-study death of unknown cause. Ki-67 ranges are wide (0–66 at baseline), so the "no difference"
 in the vincristine arm is a null on a small, variable sample rather than a demonstrated absence of
 effect. No rate here is a growth rate, and no closure verdict changes.
+
+> **Failure mode named at report 369.** The immune arm measured here has an identified lesion: CTVT
+> ablates the antigen-presenting compartment (PMID 17710396), destroying monocytes and dendritic cells
+> with a secreted protein factor and stripping MHC I and II from the host's own presenting cells.

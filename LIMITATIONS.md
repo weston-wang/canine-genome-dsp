@@ -9057,3 +9057,20 @@ rather than measuring any dog.
   only on its responders is mispriced.
 - The immune mechanism is measured as **association** (TILs rise, fibrosis rises, tumour falls); the
   IL-6/TGF-β1 pathway is the authors' interpretation, not an experiment in this trial.
+
+
+## Report 369 — a mechanism read from an abstract
+
+- **PMC holds no full text for PMID 17710396**; the publisher does not release it. Everything in report
+  369 rests on **the abstract alone** — and report 365 exists precisely because an abstract is a lossy
+  projection of a paper.
+- **Effect sizes beyond the 40% monocyte fall are not available to check.** No figure from this paper
+  is used in any arithmetic in this package, and a test asserts that count is zero.
+- **The supernatant result does not identify which protein kills the presenters.**
+- **Marker downregulation was measured on cultured monocyte-derived cells**, not on dendritic cells
+  recovered from tissue.
+- **The vaccine's mechanistic upgrade is an explanation, not a rate.** Report 364's trial still prices
+  nothing per day, and a test pins that it did not quietly become a priced arm.
+- **The resistance prediction is untested.** Whether resistant dogs show deeper DC suppression than
+  responders has not been measured in any paper found.
+- This closes no route and changes no verdict. CTVT's row stays OPEN.
