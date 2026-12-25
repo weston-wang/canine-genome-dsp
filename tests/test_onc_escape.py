@@ -46593,3 +46593,94 @@ def test_389_the_flag_stays_and_the_forward_path_targets_the_mechanism():
     # Invariant 3: every prediction states what would confirm or falsify it.
     assert "would falsify the flag" in WHAT_WOULD_FALSIFY_THE_OPEN_VERDICT
     assert "NEITHER NEEDS THE PROSPECTIVE FRESH-FROZEN TISSUE" in WHAT_WOULD_FALSIFY_THE_OPEN_VERDICT
+
+
+def test_390_ferroptosis_defence_has_four_documented_axes_from_two_primary_sources():
+    """Report 390. GPX4 and FSP1 are not the whole defence; DHODH and GCH1/BH4 are independent of them.
+
+    Each axis records what its own source says it does NOT depend on, which is what makes the disjunction
+    argument checkable rather than asserted.
+    """
+    from canine_onc.escape.the_ferroptosis_defence_is_redundant import (
+        THE_DEFENCE_AXES_ARE_REDUNDANT,
+        THE_DOCUMENTED_AXES,
+        DefenceAxis,
+        the_ferroptosis_defence_is_redundant,
+    )
+
+    found = the_ferroptosis_defence_is_redundant()
+    assert found["documented_axes"] == 5
+    assert found["distinct_primary_sources"] == 2
+    assert {a.pmid for a in THE_DOCUMENTED_AXES} == {"33981038", "31989025"}
+
+    # DHODH is independent of BOTH axes a GPX4+FSP1 therapy covers.
+    dhodh = next(a for a in THE_DOCUMENTED_AXES if a.axis == "DHODH")
+    assert dhodh.independent_of == ("cytosolic GPX4", "FSP1")
+    assert dhodh.compartment == "mitochondrial inner membrane"
+    assert dhodh.suffices_alone is True
+
+    text = THE_DEFENCE_AXES_ARE_REDUNDANT
+    assert "BUT INDEPENDENTLY OF CYTOSOLIC GPX4 OR FSP1" in text
+    assert "MASTER REGULATOR OF FERROPTOSIS RESISTANCE" in text
+    assert "INDEPENDENT OF THE GPX4/GLUTATHIONE SYSTEM" in text
+    # The correction is recorded, not omitted.
+    assert "PMID 34341547" in text
+
+    with pytest.raises(ValueError):
+        DefenceAxis("x", "1", (), False, "c")
+
+
+def test_390_covering_three_of_four_axes_leaves_the_escape_intact():
+    """Report 390. Coverage is a conjunction and resistance is a disjunction -- invariant 7 one level down.
+
+    A partial combination buys nothing when each uncovered axis is sufficient by its own authors'
+    construction, so three-quarters coverage is not three-quarters closure.
+    """
+    from canine_onc.escape.the_ferroptosis_defence_is_redundant import (
+        COVERAGE_IS_A_CONJUNCTION_AND_RESISTANCE_IS_A_DISJUNCTION,
+        THE_NAMED_COMBINATION_LEAVES_TWO_AXES_UNCOVERED,
+        the_ferroptosis_defence_is_redundant,
+    )
+
+    found = the_ferroptosis_defence_is_redundant()
+    assert found["axes_the_named_combination_covers"] == 3
+    assert found["axes_left_uncovered"] == ("DHODH", "GCH1 / BH4 lipid remodelling")
+    assert found["every_uncovered_axis_suffices_alone"] is True
+    assert found["the_named_combination_covers_the_mechanism"] is False
+    # One miss is in another compartment; the other does a covered axis's own job by another enzyme.
+    assert found["an_uncovered_axis_sits_in_another_compartment"] is True
+    assert found["an_uncovered_axis_does_the_same_job_as_a_covered_one"] is True
+
+    conj = COVERAGE_IS_A_CONJUNCTION_AND_RESISTANCE_IS_A_DISJUNCTION
+    assert "A CONJUNCTION" in conj and "A DISJUNCTION" in conj
+    assert "IT LEAVES IT INTACT" in conj
+    assert "DIFFERENT ENZYME THAN SCD1" in THE_NAMED_COMBINATION_LEAVES_TWO_AXES_UNCOVERED
+
+
+def test_390_the_flag_stays_and_a_five_agent_regimen_is_refused_not_proposed():
+    """Report 390. The conclusion is a weaker instrument, not a bigger cocktail.
+
+    Report 389's forward path is narrowed rather than replaced with a larger proposal the programme has no
+    tolerability basis for.
+    """
+    from canine_onc.escape.the_ferroptosis_defence_is_redundant import (
+        A_COMPLETE_COMBINATION_IS_FIVE_AGENTS,
+        REPORT_389_OVERSTATED_THE_COMBINATION,
+        the_ferroptosis_defence_is_redundant,
+    )
+
+    found = the_ferroptosis_defence_is_redundant()
+    assert found["the_plasticity_flag_stays_true"] is True
+    assert found["report_389_forward_path_is_narrowed"] is True
+    assert found["a_complete_combination_size"] == 5
+    assert found["a_five_agent_regimen_is_priced_here"] is False
+    assert found["canine_tolerability_data_for_the_five"] == 0
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    assert "THE ANSWER IS NO" in REPORT_389_OVERSTATED_THE_COMBINATION
+    assert "OVERSTATED ITS OWN FORWARD PATH" in REPORT_389_OVERSTATED_THE_COMBINATION
+    five = A_COMPLETE_COMBINATION_IS_FIVE_AGENTS
+    assert "DOES NOT PRICE THAT" in five
+    assert "NO CANINE TOLERABILITY DATA FOR ANY OF THE FIVE" in five
+    assert "NOT A BIGGER COCKTAIL" in five

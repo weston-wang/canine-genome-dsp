@@ -12211,3 +12211,35 @@ explored classes, aimed at THE EXACT MECHANISM THE FLAG ENCODES.
 FALSIFIER: GPX4 inhibition retaining activity against SCD1-high/FSP1-high canine HS cells closes the row with
 NO NEW AGENT. Both falsifier and requirement are CELL-LEVEL OR PK measurements, NOT survival cohorts -- so
 NEITHER NEEDS THE FRESH-FROZEN TISSUE REPORT 387 SHOWED IS UNAVAILABLE.
+
+
+## Report 390 — the ferroptosis defence is redundant
+
+Report 389 named FSP1 + SCD1 co-inhibition alongside GPX4 as the forward path, as a CLASS rather than a
+price. PRICING IT MEANT ASKING WHETHER IT COVERS THE MECHANISM. IT DOES NOT.
+
+    axis                          source     independent of              covered?
+    GPX4 / glutathione            33981038   -- (the arm targets it)     yes
+    FSP1 / CoQ                    33981038   GPX4                        yes
+    SCD1 MUFA enrichment          31989025   GPX4                        yes
+    DHODH                         33981038   cytosolic GPX4, FSP1        NO
+    GCH1 / BH4 lipid remodelling  31989025   GPX4/glutathione system     NO
+
+PMID 33981038 (Mao 2021, Nature): GPX4 and FSP1 "constitute two major ferroptosis defence systems"; DHODH
+"operates in parallel to mitochondrial GPX4 (BUT INDEPENDENTLY OF CYTOSOLIC GPX4 OR FSP1)" in the
+mitochondrial inner membrane. Author Correction PMID 34341547 recorded, not omitted.
+PMID 31989025 (Kraft 2020, ACS Cent Sci): the GCH1-BH4-phospholipid axis is a "MASTER REGULATOR OF
+FERROPTOSIS RESISTANCE" controlling BH4, CoQ10 abundance and PUFA-phospholipid peroxidation, "INDEPENDENT OF
+THE GPX4/GLUTATHIONE SYSTEM", acting by LIPID REMODELLING.
+
+DHODH sits in ANOTHER COMPARTMENT the cytosolic arm does not reach. GCH1 does LIPID REMODELLING BY A
+DIFFERENT ENZYME THAN SCD1, and also controls CoQ10 -- THE FSP1 AXIS'S OWN SUBSTRATE.
+
+COVERAGE IS A CONJUNCTION; RESISTANCE IS A DISJUNCTION -- invariant 7 one level down. Removing the escape
+needs EVERY axis; persisting needs ONE. Three of four is NOT three-quarters closure: IT LEAVES IT INTACT.
+defeated_by_plasticity STAYS TRUE, now for a QUANTIFIED reason with named sources.
+
+A COMPLETE COMBINATION IS FIVE AGENTS (GPX4 + FSP1 + DHODH + GCH1 + SCD1), in a dog, to the CNS. NOT PRICED
+AND NOT ADDED: no canine tolerability data exists for ANY of the five. THE CONCLUSION IS NOT A BIGGER
+COCKTAIL -- ferroptosis is a WEAKER INSTRUMENT against a plastic state than report 389 implied.
+Axes are HUMAN/MURINE: transfer input, not canine evidence. The count is A FLOOR, not a closed taxonomy.

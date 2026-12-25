@@ -79,3 +79,10 @@ threefold log surplus is large enough to absorb that, but the cell count is not 
 arm's non-rate fields (0.90 adherent retention, full quiescent retention, 0.85 CNS access) are **copied from
 the GPX4 arm**, so the requirement is "GPX4's profile plus plasticity coverage," not a free specification.
 **No arm was added, no flag changed, no bar moved, and no route closed.**
+
+> **Narrowed at report 390.** The forward combination named here (FSP1 + SCD1 co-inhibition alongside GPX4)
+> DOES NOT COVER the plasticity mechanism. DHODH (PMID 33981038) is independent of cytosolic GPX4 AND FSP1 and
+> acts in the mitochondrial inner membrane; GCH1/BH4 (PMID 31989025) is independent of the GPX4/glutathione
+> system and remodels lipids by a different enzyme than SCD1. Coverage is a conjunction while resistance is a
+> disjunction, so three of four axes leaves the escape INTACT. The requirement stands; the proposed path does
+> not meet it.

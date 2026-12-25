@@ -9378,3 +9378,16 @@ rather than measuring any dog.
   **not changed**. Report 333 established what an unvulnerable forward arm does: it closed all 119 routes.
 - The forward combination (FSP1 and SCD1 co-inhibition) is **named as a class, not priced**. No canine
   delivered rate exists for it, and none is asserted here.
+
+
+## Report 390 — transfer input, and a floor rather than a taxonomy
+
+- **All four ferroptosis-defence axes are established in human and murine systems.** No canine measurement of
+  DHODH or GCH1 dependency in histiocytic sarcoma exists. Per invariant 2 these are **transfer input, not
+  canine evidence**.
+- **The axis list is what two sources document, not a closed taxonomy.** Further independent axes would
+  *strengthen* this report's conclusion, so **the count of four is a floor**.
+- **Pairwise, not joint, independence.** Each source reports its axis independent of the others
+  individually; neither establishes that all five are jointly independent in one cell.
+- **The five-agent combination is named and explicitly not priced.** No canine tolerability data exists for
+  any of the five targets, and the report declines to present a five-drug regimen as buildable.
