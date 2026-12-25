@@ -12105,3 +12105,39 @@ UNAFFECTED. Localized curative-intent disease also is not the disseminated prese
 to, so this corroborates THE MAGNITUDE WITHOUT RESOLVING REPORT 375'S ENTITY DEFECT.
 
 No bar changed, no verdict flipped, NO ROUTE CLOSED.
+
+
+## Report 387 — the entity split is not performable on this evidence
+
+THE MARKER THAT DEFINES THE SPLIT NEEDS TISSUE THE LITERATURE DOES NOT KEEP. PMID 32986268 (Latifi 2020,
+JVIM), 14 dogs with localized splenic HS, splenectomy, 12 on adjuvant lomustine, MST 427 days. Its
+limitations: the authors could not determine WHETHER ANY CASE WAS THE HAEMOPHAGOCYTIC FORM, because
+"ideally, CD11d IHC labeling using FRESH FROZEN TISSUE would be needed ... and the lack of fresh frozen
+tissue was a limitation"; LHS and DHS are "not distinguishable histologically and immunohistochemically",
+the diagnosis being "mainly a clinical one".
+
+A PROPERTY OF THE EVIDENCE BASE, NOT OF ONE STUDY. Report 375 left the split UNPERFORMED; report 383 showed
+it is DANGEROUS TO PERFORM (a missed lookup closes the last open row on a fallback). This shows it is NOT
+PERFORMABLE AT ALL on retrospective material: the entity assignment CANNOT BE RECOVERED from formalin-fixed
+archives. IT WAITS ON PROSPECTIVE TISSUE COLLECTION, NOT A CODE CHANGE.
+
+REPORT 386 IS QUALIFIED BY ITS OWN ARGUMENT. It read PMID 19453368 as CONVENTIONAL-ENTITY. Latifi names that
+cohort (16 dogs, MST 568 days, "only 2 of these dogs had splenic HS"), and the tissue argument applies to it
+too: NO RETROSPECTIVE COHORT CAN BE CERTIFIED FREE OF THE HAEMOPHAGOCYTIC FORM. The "unrelated derivations"
+claim rests on CLINICAL PRESENTATION, NOT MARKER EVIDENCE.
+WHAT SURVIVES: the floor came from THE SIGN OF NET PROGRESSION, true WHATEVER THE ENTITY. The inequality is
+untouched; THE ENTITY LABEL WAS DECORATION, AND IT IS WITHDRAWN.
+
+THE HAEMOPHAGOCYTIC ANCHOR IS CORROBORATED INDEPENDENTLY:
+    subtype            median     inverted
+    haemophagocytic      28 d      0.1607/day
+    disseminated         78 d      0.0577/day
+    localized           398 d      0.0113/day
+Against the assigned bar of 0.190, the haemophagocytic anchor is 0.029 away -- FROM A SEPARATE SOURCE ON THE
+SAME ENTITY. The bar's MAGNITUDE is corroborated twice for the entity it came from; its APPLICATION to
+conventional disease stays report 375's open defect.
+
+THE PAPER DISAGREES WITH ITSELF: Results say median PFI 205 days, Discussion says 158 days. NEITHER IS USED.
+An internally inconsistent source is UNUSABLE FOR THE QUANTITY IT DISAGREES ABOUT.
+
+All three medians invert to NET, not growth. No bar changed, no verdict flipped, NO ROUTE CLOSED.

@@ -9338,3 +9338,18 @@ rather than measuring any dog.
 - **Localized disease treated with curative intent is not the disseminated presentation the bar is applied
   to.** This corroborates the **magnitude** without resolving report 375's **entity** defect.
 - **A floor is not a ceiling.** It cannot replace the bar, lower it, or close a route.
+
+
+## Report 387 — borrowed medians, a round number, and a source that contradicts itself
+
+- **The subtype medians are Latifi's citations to other studies**, not its own measurements, so they
+  inherit whatever their sources were. They are read **only against the entity the bar was derived from**,
+  and **all three invert to net, not growth** — none is used as a ceiling.
+- **The 4-week haemophagocytic figure is a round number.** The 0.029 agreement with the bar should not be
+  read to three decimals.
+- **Latifi's own cohort is 14 dogs**, retrospective and multi-institutional with non-standardised staging,
+  and **no necropsies were performed** — dogs dying of unknown causes were presumed to have died of disease.
+- **Its Results and Discussion disagree on median progression-free interval** (205 vs 158 days). Neither
+  figure is used.
+- **Report 386's entity label is withdrawn; its floor survives**, because the floor rested on the sign of
+  net progression rather than on the entity.

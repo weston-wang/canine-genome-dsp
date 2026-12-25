@@ -46314,3 +46314,94 @@ def test_386_a_floor_is_still_not_a_ceiling_and_closes_nothing():
             arm_delivered="a",
             entity="e",
         )
+
+
+def test_387_the_split_is_not_performable_because_the_marker_needs_fresh_frozen_tissue():
+    """Report 387. A second and independent reason the split cannot ship, resting on tissue handling.
+
+    Report 375 left the split unperformed and report 383 showed performing it naively closes a row on a
+    fallback. This shows the entity assignment itself cannot be recovered from a formalin-fixed archive.
+    """
+    from canine_onc.escape.the_entity_split_is_not_performable import (
+        CD11D_NEEDS_FRESH_FROZEN_TISSUE,
+        THE_SPLIT_IS_NOT_PERFORMABLE_ON_THIS_EVIDENCE,
+        THE_SUBTYPE_ANCHORS,
+        the_entity_split_is_not_performable,
+    )
+
+    found = the_entity_split_is_not_performable()
+    assert found["the_split_is_performable_on_this_evidence"] is False
+    assert found["the_barrier_is_tissue_handling"] is True
+    assert found["report_383_reason_still_stands"] is True
+
+    # No subtype in this source carries marker confirmation.
+    assert found["any_subtype_is_marker_confirmed"] is False
+    assert all(not a.entity_is_marker_confirmed for a in THE_SUBTYPE_ANCHORS)
+
+    text = CD11D_NEEDS_FRESH_FROZEN_TISSUE
+    assert "FRESH " in text and "FROZEN TISSUE" in text
+    assert "NOT " in text and "DISTINGUISHABLE HISTOLOGICALLY" in text
+    assert "A PROPERTY OF THE EVIDENCE BASE" in text
+    assert "NOT PERFORMABLE AT ALL" in THE_SPLIT_IS_NOT_PERFORMABLE_ON_THIS_EVIDENCE
+    assert "PROSPECTIVE TISSUE COLLECTION" in THE_SPLIT_IS_NOT_PERFORMABLE_ON_THIS_EVIDENCE
+
+
+def test_387_report_386_keeps_its_floor_and_loses_its_entity_label():
+    """Report 387. The sign argument never depended on the entity, so only the label is withdrawn.
+
+    This is the discipline the package applies to its own reports: the part of a claim that rests on an
+    inequality survives, the part that rested on an unverifiable label does not.
+    """
+    from canine_onc.escape.the_entity_split_is_not_performable import (
+        REPORT_386_ENTITY_CLAIM_IS_QUALIFIED,
+        the_entity_split_is_not_performable,
+    )
+
+    found = the_entity_split_is_not_performable()
+    assert found["report_386_floor_survives"] is True
+    assert found["report_386_entity_label_is_withdrawn"] is True
+    assert found["the_bar_was_changed"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = REPORT_386_ENTITY_CLAIM_IS_QUALIFIED
+    assert "CERTIFIED AS FREE OF" in text
+    assert "CLINICAL PRESENTATION RATHER THAN MARKER EVIDENCE" in text
+    assert "THE SIGN OF NET PROGRESSION" in text
+    assert "THE DECORATION IS WITHDRAWN" in text
+
+
+def test_387_the_anchor_corroborates_the_bar_and_the_inconsistent_figure_is_refused():
+    """Report 387. An independent haemophagocytic median lands near the bar; an inconsistent one is unused.
+
+    The corroboration is for the entity the bar was derived from, which leaves report 375's application
+    defect open rather than resolving it.
+    """
+    from canine_onc.escape.the_entity_split_is_not_performable import (
+        THE_HAEMOPHAGOCYTIC_ANCHOR_IS_CORROBORATED,
+        THE_PAPER_DISAGREES_WITH_ITSELF,
+        SubtypeAnchor,
+        the_entity_split_is_not_performable,
+    )
+
+    found = the_entity_split_is_not_performable()
+    # Four weeks, from a separate source, against report 348's 24-day cohort.
+    assert found["haemophagocytic_inverted"] == pytest.approx(0.1607, abs=1e-4)
+    assert found["assigned_bar"] == pytest.approx(0.19)
+    assert found["anchor_agreement_gap"] == pytest.approx(0.0293, abs=1e-4)
+    assert found["the_anchor_corroborates_the_bar"] is True
+    # The subtype gradient is steep and runs the right way.
+    assert found["disseminated_inverted"] < found["haemophagocytic_inverted"]
+    assert found["localized_inverted"] < found["disseminated_inverted"]
+
+    assert "SEPARATE LITERATURE SOURCE" in THE_HAEMOPHAGOCYTIC_ANCHOR_IS_CORROBORATED
+    assert "remains report 375's open defect" in THE_HAEMOPHAGOCYTIC_ANCHOR_IS_CORROBORATED
+
+    # The internally inconsistent quantity is recorded and refused.
+    assert found["progression_interval_is_usable"] is False
+    assert "205 days" in THE_PAPER_DISAGREES_WITH_ITSELF
+    assert "158 days" in THE_PAPER_DISAGREES_WITH_ITSELF
+    assert "USES NEITHER FIGURE" in THE_PAPER_DISAGREES_WITH_ITSELF
+
+    with pytest.raises(ValueError):
+        SubtypeAnchor("x", 0.0, "1", False)

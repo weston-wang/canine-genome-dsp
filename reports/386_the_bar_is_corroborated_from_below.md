@@ -77,3 +77,9 @@ A process note: the first draft named this finding with a constant containing th
 typed-constant census correctly classified as a stage share and which took the prose set from 20 to 21.
 AGENTS.md requires fixing the name rather than the pin; the constant was renamed and every census pin is
 back at its committed value.
+
+> **Qualified at report 387.** The entity label used here cannot be verified: CD11d, the marker that defines
+> the haemophagocytic form, needs FRESH FROZEN TISSUE, which retrospective cohorts do not keep (PMID 32986268).
+> No retrospective cohort can be certified free of that form, so the claim that the two derivations are
+> UNRELATED rests on clinical presentation, not marker evidence. THE FLOOR SURVIVES UNCHANGED, because it came
+> from the SIGN of net progression, which holds whatever the entity was. The entity label is withdrawn.

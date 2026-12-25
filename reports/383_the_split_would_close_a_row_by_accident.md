@@ -57,3 +57,7 @@ edited.** The fastest-systemic-arm figure is taken from the joint key's extended
 not been performed and no arm has been re-priced per entity; if conventional HS is more CCNU-responsive
 than the joint pricing implies, its true systemic rate could be higher — **that would not supply the
 missing ceiling.** No bar was changed, no verdict flipped, and **no route closed.**
+
+> **Extended at report 387.** A second and independent reason the split must not ship: the marker that defines
+> it (CD11d) requires FRESH FROZEN TISSUE, so on retrospective material THE ENTITY ASSIGNMENT CANNOT BE
+> RECOVERED AT ALL. The split waits on prospective tissue collection, not a code change.
