@@ -9252,3 +9252,18 @@ rather than measuring any dog.
 - **No verdict, bar or arm was changed.** What is qualified is the completeness claim for three keys.
 - **The detection-and-excision instrument is named, not built.** Saying what quantity would govern the
   route is not the same as modelling it, and this package does not yet model it.
+
+
+## Report 381 — a model whose verdict is robust and whose timescales are not
+
+- **`p` is estimated from disease-specific mortality**, which conflates per-primary cure with everything
+  else that kills a dog with the disease. For mast cell tumour it is the complement of 12% in **25 dogs
+  of one breed at one centre**.
+- **`λ` for mast cell tumour is taken from the proportion developing multiple tumours, which is not an
+  annual intensity**, and for histiocytic sarcoma it is a **placeholder of 1/yr** — no incidence per
+  dog-year is in hand. **The verdict does not depend on either value; the tabulated timescales do.**
+- **Independence between primaries is assumed.** A shared germline driver may correlate them, which
+  would change the generating function.
+- **This is a model of compartment control, not tumour kinetics.** No arm rate enters it and none can.
+- **It prices nothing and closes nothing**, and it corrects report 380's benignity reading: a long
+  timescale is not a closed route.

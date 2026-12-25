@@ -45700,3 +45700,117 @@ def test_380_no_verdict_is_flipped_and_the_consequence_is_not_uniform():
             finding="   ",
             authors_call_them_separate_primaries=True,
         )
+
+
+def test_381_the_route_closes_only_if_every_primary_is_cured():
+    """Report 381. The closure condition, derived from the generating function and asserted numerically.
+
+    For Poisson primaries and independent per-primary cure, the expected number of UNCURED primaries is
+    the product of intensity, horizon and one-minus-cure. Closure over an unbounded horizon therefore
+    requires that product to vanish for every horizon, which happens only at certain cure.
+    """
+    from canine_onc.escape.the_multiple_primary_instrument import (
+        CLOSURE_REQUIRES_CERTAIN_CURE_OF_EVERY_PRIMARY,
+        CompartmentControl,
+        the_multiple_primary_instrument,
+    )
+
+    found = the_multiple_primary_instrument()
+    assert found["closure_condition_is_certain_cure"] is True
+    assert found["any_compartment_closed"] is False
+
+    # Certain cure closes at any intensity and any horizon.
+    certain = CompartmentControl(
+        disease="x", primaries_each_year=99.0, per_primary_cure=1.0, basis="hypothetical"
+    )
+    assert certain.route_is_closed is True
+    assert certain.uncured_primaries_expected_over(1000.0) == 0.0
+    assert certain.control_holds_over(1000.0) == 1.0
+
+    # Any shortfall at all fails, however rare the primaries.
+    almost = CompartmentControl(
+        disease="y", primaries_each_year=0.01, per_primary_cure=0.999, basis="hypothetical"
+    )
+    assert almost.route_is_closed is False
+    assert almost.control_holds_over(10000.0) < 0.95
+
+    assert "IF AND ONLY IF EVERY PRIMARY IS CURED" in CLOSURE_REQUIRES_CERTAIN_CURE_OF_EVERY_PRIMARY
+    assert "NO SURVEILLANCE PROGRAMME SUPPLIES" in CLOSURE_REQUIRES_CERTAIN_CURE_OF_EVERY_PRIMARY
+
+
+def test_381_intensity_sets_the_timescale_and_not_the_verdict():
+    """Report 381. Two compartments differing only in intensity share a verdict.
+
+    This is the structural claim: intensity is absent from the closure condition and governs only how
+    fast uncured primaries accumulate.
+    """
+    from canine_onc.escape.the_multiple_primary_instrument import (
+        INTENSITY_SETS_THE_TIMESCALE_NOT_THE_VERDICT,
+        CompartmentControl,
+        the_multiple_primary_instrument,
+    )
+
+    found = the_multiple_primary_instrument()
+    assert found["intensity_enters_the_verdict"] is False
+
+    rare = CompartmentControl(
+        disease="rare", primaries_each_year=0.1, per_primary_cure=0.9, basis="hypothetical"
+    )
+    frequent = CompartmentControl(
+        disease="frequent", primaries_each_year=4.0, per_primary_cure=0.9, basis="hypothetical"
+    )
+    # Same verdict, forty-fold different timescale.
+    assert rare.route_is_closed == frequent.route_is_closed is False
+    assert frequent.uncured_primaries_each_year == pytest.approx(
+        40 * rare.uncured_primaries_each_year
+    )
+
+    # The modelled diseases differ in timescale by roughly fifteen-fold.
+    assert found["mct_uncured_each_year"] < found["hs_uncured_each_year"]
+    assert found["timescales_differ_by"] > 10.0
+
+    assert "DOES NOT APPEAR IN THE CLOSURE CONDITION" in INTENSITY_SETS_THE_TIMESCALE_NOT_THE_VERDICT
+
+
+def test_381_the_verdict_is_boolean_and_report_380_is_corrected():
+    """Report 381. Invariant 7 forbids answering with odds, and benignity is not closure.
+
+    The control probability is exposed as an intermediate so the timescale can be read, and the module
+    must say plainly that it is not the verdict. Report 380's reading of McNiel's cohort as benign is
+    corrected: twelve per cent disease-specific mortality is the residual made visible.
+    """
+    from canine_onc.escape.the_multiple_primary_instrument import (
+        REPORT_380_IS_CORRECTED_ON_BENIGNITY,
+        THE_COMPARTMENTS,
+        THE_VERDICT_IS_NOT_THE_PROBABILITY,
+        CompartmentControl,
+        the_multiple_primary_instrument,
+    )
+
+    found = the_multiple_primary_instrument()
+    assert found["the_probability_is_the_verdict"] is False
+    assert found["report_380_benignity_corrected"] is True
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    # The mast cell compartment is the slow one and is still not closed.
+    mct = next(c for c in THE_COMPARTMENTS if c.disease == "mct")
+    assert mct.route_is_closed is False
+    assert found["mct_control_over_two_years"] > found["hs_control_over_two_years"]
+
+    assert "NEVER ODDS" in THE_VERDICT_IS_NOT_THE_PROBABILITY
+    assert "THE VERDICT IS THE BOOLEAN LIMIT CONDITION" in THE_VERDICT_IS_NOT_THE_PROBABILITY
+    assert "IS NOT CLOSURE" in REPORT_380_IS_CORRECTED_ON_BENIGNITY
+    assert "A LONG TIMESCALE, NOT A CLOSED ROUTE" in REPORT_380_IS_CORRECTED_ON_BENIGNITY
+
+    # Every compartment must carry its basis, and a horizon must be positive.
+    for compartment in THE_COMPARTMENTS:
+        assert "PMID" in compartment.basis
+    with pytest.raises(ValueError):
+        CompartmentControl(
+            disease="z", primaries_each_year=1.0, per_primary_cure=0.5, basis="b"
+        ).uncured_primaries_expected_over(0.0)
+    with pytest.raises(ValueError):
+        CompartmentControl(
+            disease="z", primaries_each_year=1.0, per_primary_cure=1.5, basis="b"
+        )

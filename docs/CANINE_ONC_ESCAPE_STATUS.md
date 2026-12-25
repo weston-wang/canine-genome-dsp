@@ -11893,3 +11893,42 @@ row is governed by SURVEILLANCE AND LOCAL CONTROL, not by out-pacing growth. For
 is lethal and disseminated, THE SAME ROUTE IS FAR GRAVER.
 
 Twenty-one of twenty-two.
+
+
+## Report 381 — the multiple-primary instrument, built
+
+Report 380 NAMED the missing instrument. This BUILDS it, and the result corrects report 380.
+
+THE MODEL. Primaries arise in the predisposed compartment as a Poisson process of intensity lambda per
+year; over horizon T the count is Poisson with mean lambda*T. Each primary is independently brought to
+cure (detected while resectable AND resected completely) with probability p. Control holds exactly when
+NO primary escapes, which is the generating function at p:
+
+    P(no primary escapes) = E[p^N] = exp( -lambda * T * (1 - p) )
+
+The exponent is THE EXPECTED NUMBER OF UNCURED PRIMARIES. That grouping is the whole model.
+
+THE VERDICT IS BOOLEAN, NOT THIS PROBABILITY. Invariant 7: DURABILITY IS A CONJUNCTION, NEVER ODDS. The
+expression is an INTERMEDIATE. As T grows without bound:
+    p = 1  -> exponent 0 for every T  -> control holds at any horizon
+    p < 1  -> exponent -> infinity    -> escape becomes CERTAIN
+THE ROUTE CLOSES IF AND ONLY IF EVERY PRIMARY IS CURED. LAMBDA IS ABSENT FROM THE CLOSURE CONDITION: it
+sets only THE TIMESCALE.
+
+                        lambda/yr    p      uncured/yr   ctrl@2yr   ctrl@10yr   CLOSED
+    mct                   0.56      0.88      0.067       0.874      0.511       NO
+    histiocytic_sarcoma   1.00      0.00      1.000       0.135      0.000045    NO
+
+TIMESCALES DIFFER ~15-FOLD. NEITHER ROUTE IS CLOSED.
+
+REPORT 380 IS CORRECTED. It read McNiel's pugs as showing the route PROGNOSTICALLY BENIGN and concluded
+the row is GOVERNED BY surveillance and local control. The first half stands; the second does not. TWELVE
+PER CENT DISEASE-SPECIFIC MORTALITY IS NOT CLOSURE -- it is the residual (1-p) made visible. Both
+diseases are OPEN on this route and differ only in lambda*(1-p). MCNIEL'S BENIGN READING DESCRIBES A LONG
+TIMESCALE, NOT A CLOSED ROUTE.
+
+WHAT WOULD CLOSE IT: evidence that p = 1 -- EVERY primary detected while resectable and resected
+completely. NO SURVEILLANCE PROGRAMME SUPPLIES THAT: detection has a floor set by lesion size at first
+detectability, and some primaries are disseminated when they first declare themselves.
+
+OPEN for all three keys report 380 named. It PRICES NOTHING and CLOSES NOTHING.

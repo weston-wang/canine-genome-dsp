@@ -68,3 +68,9 @@ authors for individual-specific variation. McNiel's series is 25 dogs of one bre
 established independence in that cohort**. Three keys are affected *as documented* — the audit does not
 establish that the other 19 are free of the route, only that evidence was not sought or found for them.
 **No verdict, bar or arm was changed**, and the detection-and-excision instrument is **named, not built**.
+
+> **Corrected at report 381.** The instrument named here is now built, and it shows that "prognostically
+> benign" is a LONG TIMESCALE, NOT A CLOSED ROUTE. Twelve per cent disease-specific mortality is the residual
+> (1-p) made visible. Under the model, mast cell tumour and histiocytic sarcoma are BOTH OPEN on this route,
+> differing only in the rate at which uncured primaries accumulate (~15-fold). Closure requires that EVERY
+> primary be cured.
