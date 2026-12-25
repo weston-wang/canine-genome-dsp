@@ -44048,3 +44048,137 @@ def test_364_the_ctvt_forward_path_is_ordered_by_evidence_and_prices_nothing():
 
     # No forward candidate arm may have been created from this report.
     assert not any("vaccine" in a.name.lower() for a in FORWARD_CANDIDATE_ARMS)
+
+
+def test_365_the_eighty_five_dog_anchor_reuses_the_arithmetic_and_converges_with_the_meta_analysis():
+    """Report 365. A sevenfold-larger cohort lands on the same delivered-kill floor, independently.
+
+    Report 359 anchored CTVT on 12 dogs at a median of five weekly cycles. This series gives 85 dogs
+    at a median of four. The two are different cohorts on different continents, so the fact that this
+    one reproduces report 362's meta-analytic four-session figure is a convergence worth pinning
+    rather than a restatement.
+    """
+    from canine_onc.escape.the_gap_is_in_the_literature_not_the_search import META_ANALYTIC_COURSES
+    from canine_onc.escape.the_last_disease_needed_a_response_time import (
+        CTVT_REMISSION,
+        RemissionTimeAnchor,
+    )
+    from canine_onc.escape.the_resistant_population_is_counted import (
+        THE_EIGHTY_FIVE_DOG_ANCHOR,
+        the_resistant_population_is_counted,
+    )
+
+    anchor = THE_EIGHTY_FIVE_DOG_ANCHOR
+    assert anchor.disease == "ctvt"
+    assert anchor.n_dogs == 85
+    assert anchor.n_dogs > CTVT_REMISSION.n_dogs * 7  # sevenfold on report 359
+    assert anchor.clearance_span == 28.0  # four weekly sessions
+
+    # The meta-analysis priced the same four-session course from 42 eligible studies. An independent
+    # 85-dog series must land on the same floor, or one of the two is wrong. Report 362 stated its
+    # floors in prose, so the convergence is recomputed here from the session count it carries.
+    four_session = [c for c in META_ANALYTIC_COURSES if c.sessions == 4]
+    assert len(four_session) == 1
+    recomputed = RemissionTimeAnchor(
+        disease="ctvt",
+        pmid=anchor.pmid,
+        n_dogs=anchor.n_dogs,
+        cycles=four_session[0].sessions,
+        cycle_length_days=anchor.cycle_length_days,
+        cohort=anchor.cohort,
+    )
+    assert anchor.delivered_kill_floor == recomputed.delivered_kill_floor
+
+    # And it must exceed report 359's five-cycle floor, because a shorter clearance span costs more
+    # delivered kill per day, not less.
+    assert anchor.delivered_kill_floor > CTVT_REMISSION.delivered_kill_floor
+
+    found = the_resistant_population_is_counted()
+    assert found["delivered_kill_floor"] == anchor.delivered_kill_floor
+    assert found["open_rows"] == ("ctvt",)
+
+
+def test_365_the_refractory_denominator_is_counted_against_an_a_priori_definition():
+    """Report 365. A refractory census is honest only if the criterion predates the outcomes.
+
+    Report 363 named CTVT's progressing population but could not count it. The census here is
+    admissible because the resistance definition was fixed before scoring, and the dataclass refuses
+    a census whose outcomes do not reconcile with its denominator.
+    """
+    import pytest
+
+    from canine_onc.escape.the_resistant_population_is_counted import (
+        THE_RESISTANT_POPULATION_COUNTED,
+        ResistantPopulationCensus,
+    )
+
+    census = THE_RESISTANT_POPULATION_COUNTED
+    assert census.treated == 85
+    assert census.refractory == 7
+    assert census.refractory_fraction == 0.082
+    assert "A PRIORI" in census.resistance_definition
+    assert "six sessions" in census.resistance_definition
+    # Every refractory dog was rescued, which is why the series yields no progression window.
+    assert len(census.rescued_by) == 3
+    assert any("lomustine" in r for r in census.rescued_by)
+    assert any("doxorubicin" in r for r in census.rescued_by)
+
+    # The outcomes must reconcile with the denominator, or the census is refused.
+    with pytest.raises(ValueError, match="outcomes sum to"):
+        ResistantPopulationCensus(
+            disease="ctvt",
+            pmid="40564228",
+            treated=85,
+            complete_remission=78,
+            partial_remission=5,
+            stable_disease=99,
+            resistance_definition="x",
+            rescued_by=("y",),
+        )
+    # A census must state its criterion rather than imply it.
+    with pytest.raises(ValueError, match="resistance definition"):
+        ResistantPopulationCensus(
+            disease="ctvt",
+            pmid="40564228",
+            treated=1,
+            complete_remission=1,
+            partial_remission=0,
+            stable_disease=0,
+            resistance_definition="   ",
+            rescued_by=("y",),
+        )
+
+
+def test_365_the_resistance_mechanism_is_kinetic_and_the_row_stays_open():
+    """Report 365. The inverse cytology association is mechanistically expected, and must say so.
+
+    A mitotic poison kills in proportion to the mitotic fraction, so a low mitotic count predicting
+    resistance is the expected result rather than a paradox. The claim is only worth recording if it
+    carries a falsifier, and the row must not move on a response-time instrument.
+    """
+    from canine_onc.escape.the_resistant_population_is_counted import (
+        AN_ABSTRACT_IS_A_LOSSY_PROJECTION,
+        CTVT_RESISTANCE_IS_M_PHASE_KINETIC,
+        THE_ROW_STILL_STAYS_OPEN,
+    )
+
+    mech = CTVT_RESISTANCE_IS_M_PHASE_KINETIC
+    assert "INVERSELY ASSOCIATED" in mech
+    assert "M-PHASE DEPENDENT" in mech
+    assert "PROLIFERATIVE KINETICS" in mech
+    assert "cycle-phase-nonspecific" in mech
+    assert "FALSIFIER:" in mech
+    assert "ABCB1" in mech  # the named alternative the falsifier would detect
+
+    # The previous report's exhaustion claim must be withdrawn where it was wrong, and the reason
+    # must be the lossy read rather than an incomplete search.
+    withdrawn = AN_ABSTRACT_IS_A_LOSSY_PROJECTION
+    assert "SIXTEENTH" in withdrawn
+    assert "LOSSY READ" in withdrawn
+    assert "withdrawn" in withdrawn
+
+    # A response-time instrument does not close a row that asks for a progression interval.
+    assert "STAYS OPEN" in THE_ROW_STILL_STAYS_OPEN
+    assert "TO PROGRESSION" in THE_ROW_STILL_STAYS_OPEN
+    assert "ONE DOG" in THE_ROW_STILL_STAYS_OPEN
+    assert "TWENTY-ONE OF TWENTY-TWO" in THE_ROW_STILL_STAYS_OPEN

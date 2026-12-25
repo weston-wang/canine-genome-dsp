@@ -8987,3 +8987,21 @@ rather than measuring any dog.
   rather than fixed-horizon response as the endpoint.
 - **The row stays OPEN at 21 of 22**, reported open, with CTVT anchored on a time to complete
   remission and a forward path that prices nothing per day.
+
+
+## Report 365 — what a sevenfold-better anchor still does not buy
+
+- **Report 364's exhaustion claim is withdrawn as to one instrument.** A sixteenth angle existed
+  (PubMed's related-article link), and the real defect was reading abstracts rather than full texts.
+  **An abstract is a lossy projection of a paper.**
+- **The 85-dog median is still a response-time instrument.** It measures a burden that fell, so it
+  returns a delivered kill, not a bound on growth. CTVT's row stays OPEN.
+- **The eight-month recurrence is one dog**, not a median, and is not reported as one.
+- **The refractory population was entirely rescued**, so even the 7/85 contains no untreated
+  progression window.
+- **Single institution, retrospective**, with dropout after remission acknowledged by its authors;
+  nasal response assessed on clinical signs and cytology because imaging was unaffordable.
+- **The cytological resistance score is proposed, not validated** — its own authors say further study
+  is required.
+- **The M-phase argument is a mechanistic reading of an association, not an experiment.** It is
+  recorded with a falsifier for that reason.

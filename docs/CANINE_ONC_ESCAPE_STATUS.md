@@ -11332,3 +11332,34 @@ CANNOT DECIDE THE QUESTION EITHER WAY and says so rather than generating further
 evidence. What would decide it: reading PMID 39805316's study table, or running the cohort study it
 calls for -- a cohort of puppies or immunosuppressed dogs followed to progression with time-to-event
 endpoints. THE ROW STAYS OPEN at 21 of 22.
+
+
+## Report 365 — the refractory denominator, and why report 364's exhaustion claim is withdrawn
+
+A SIXTEENTH ANGLE EXISTED: PubMed's own RELATED-ARTICLE link from the systematic review, never
+followed for any disease here. THE DEFECT WAS A LOSSY READ, not an incomplete search -- PMID
+40564228's ABSTRACT reports only a null result about covariates ("the number of sessions required for
+a complete response was not associated with clinical presentation, breed or size"); its FULL TEXT
+states the number.
+
+PMID 40564228 (Pimentel 2025, PMC12189747): 131 CTVT cases, 85 treated with weekly vincristine.
+Complete remission 78/85, partial 5/85, stable disease 2/85. MEDIAN FOUR SESSIONS to response (mean
+4.5, SD 0.97) = 28-day clearance span = DELIVERED KILL AT LEAST 0.19/DAY against a 0.03 bar. A
+SEVENFOLD LARGER COHORT than report 359's, landing on EXACTLY report 362's independent meta-analytic
+four-session floor.
+
+THE REFRACTORY POPULATION IS COUNTED. Chemoresistance was defined A PRIORI (no complete response
+after six sessions, or stable disease after four): SEVEN OF 85 (8.2%). All seven reached complete
+remission on second line -- excision in five, lomustine in one, doxorubicin in one. One dog recurred
+at eight months and was re-induced; that is one case, not a median.
+
+THE MECHANISM IS M-PHASE KINETIC. PMID 40159428 found malignancy criteria INVERSELY associated with
+resistance (p = 0.001): low anisokaryosis, mitotic count <= 6 per 2.37 mm2, no binucleated cells.
+Vincristine arrests cells in metaphase, so the killed fraction scales with the mitotic fraction; the
+score measures PROLIFERATIVE KINETICS, which for a cycle-specific drug is the same quantity.
+PREDICTION: cycle-nonspecific agents should rescue kinetic resistance, and all seven were rescued by
+excision, lomustine or doxorubicin. FALSIFIER: elevated P-glycoprotein or ABCB1 instead of a low
+mitotic index, or a cycle-nonspecific rescue failing.
+
+THE ROW STAYS OPEN at 21 of 22: a response-time instrument measures a burden that fell, not a cohort
+followed to progression.

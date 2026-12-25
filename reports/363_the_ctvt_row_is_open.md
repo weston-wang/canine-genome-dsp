@@ -84,3 +84,10 @@ finding. Abstracts were read, not full texts. No closure verdict changes.
 > but has NO PMC identifier and cannot be read from here; and bioRxiv/medRxiv, queryable only by date
 > and subject category with no keyword search. Every retrieval instrument available to this session has
 > now been used. This work cannot decide the question either way and says so.
+
+> **Withdrawn in part at report 365.** The exhaustion claim above was wrong as to one instrument: a
+> SIXTEENTH angle existed -- PubMed's own related-article link from the systematic review -- and through
+> it an OPEN-ACCESS 131-dog series (PMID 40564228, PMC12189747) yielded a MEDIAN FOUR SESSIONS to
+> response in 85 treated dogs and a refractory denominator of 7 of 85. The defect was not an incomplete
+> search but a LOSSY READ: that paper's abstract reports only a null result about covariates, while its
+> full text states the number. The row still stays OPEN, on a response-time instrument.

@@ -68,3 +68,6 @@ Allogeneic dendritic cells fused with tumour cells is a 2011 protocol with no es
 manufacturing pathway. The comparator regresses spontaneously by design, limiting what the
 progression-inhibition result transfers to natural disease. Abstracts were read, not full texts. No
 closure verdict changes.
+
+> **Withdrawn in part at report 365.** See report 363's closing note: a sixteenth angle existed and the
+> defect was reading abstracts rather than full texts.
