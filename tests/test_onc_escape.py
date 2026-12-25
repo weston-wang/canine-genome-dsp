@@ -46491,3 +46491,105 @@ def test_388_the_blocker_is_the_arm_set_not_the_growth_estimate():
 
     with pytest.raises(ValueError):
         RouteSweepProbe(bar=0.0, routes_open=())
+
+
+def test_389_the_six_open_routes_are_one_surviving_state_counted_six_times():
+    """Report 389. The row's breadth is tag-counting; its extent is about ten cells.
+
+    One state carries chemo-resistance, adherence and plasticity at once and sits in the CNS, so six tags
+    describe one population. The two closed trait-routes are closed because their traits are absent from it.
+    """
+    from canine_onc.escape.what_the_last_open_row_actually_requires import (
+        THE_ROW_IS_ONE_STATE_NOT_SIX_ROUTES,
+        what_the_last_open_row_actually_requires,
+    )
+
+    found = what_the_last_open_row_actually_requires()
+    assert found["surviving_states"] == 1
+    assert found["the_surviving_state"] == "CNS:chemo_resistant+adherent+plastic"
+    assert found["route_tags_the_one_state_carries"] == 6
+    assert found["traits_absent_from_the_state"] == ("antigen_negative", "quiescent")
+    # About ten cells, so roughly one log short of eradication.
+    assert found["residual_cells"] == pytest.approx(10.58, abs=0.01)
+    assert found["logs_needed_to_clear_the_residual"] == pytest.approx(1.0246, abs=1e-3)
+
+    assert "ONE SURVIVING POPULATION COUNTED SIX TIMES" in THE_ROW_IS_ONE_STATE_NOT_SIX_ROUTES
+    assert "ARTEFACT OF TAG-COUNTING" in THE_ROW_IS_ONE_STATE_NOT_SIX_ROUTES
+
+
+def test_389_coverage_and_access_bind_while_potency_does_not():
+    """Report 389. A 0.010/day arm that covers plasticity clears it; a 0.130/day arm shut out does not.
+
+    The arithmetic carries this without the simulation: a long horizon against a tiny residual means any
+    nonzero kill on an uncovered axis is more than sufficient.
+    """
+    from canine_onc.escape.what_the_last_open_row_actually_requires import (
+        COVERAGE_AND_ACCESS_BIND_NOT_POTENCY,
+        ResidualClearingSpec,
+        what_the_last_open_row_actually_requires,
+    )
+
+    found = what_the_last_open_row_actually_requires()
+    assert found["minimal_requirement_clears_it"] is True
+    assert found["minimal_kill"] == pytest.approx(0.010)
+    assert found["how_far_below_the_bar_the_minimal_arm_sits"] == pytest.approx(19.0)
+    # The decisive control: fast, but with no entry to the compartment.
+    assert found["a_faster_arm_shut_out_of_the_compartment_fails"] is True
+    assert found["potency_is_binding"] is False
+    assert found["coverage_and_access_are_binding"] is True
+
+    # 3.13 logs delivered against 1.02 needed -- a threefold surplus, computed analytically.
+    minimal = ResidualClearingSpec(covers_plasticity=True, compartment_access=0.85, kill_per_day=0.010)
+    assert minimal.logs_delivered_over(720.0) == pytest.approx(3.1269, abs=1e-3)
+    assert minimal.logs_delivered_over(720.0) > found["logs_needed_to_clear_the_residual"]
+
+    assert "POTENCY IS NOT BINDING AT ALL" in COVERAGE_AND_ACCESS_BIND_NOT_POTENCY
+    assert "NINETEEN TIMES BELOW THE BAR" in COVERAGE_AND_ACCESS_BIND_NOT_POTENCY
+
+    with pytest.raises(ValueError):
+        ResidualClearingSpec(covers_plasticity=True, compartment_access=1.5, kill_per_day=0.01)
+    with pytest.raises(ValueError):
+        ResidualClearingSpec(covers_plasticity=True, compartment_access=0.5, kill_per_day=0.0)
+
+
+def test_389_the_flag_stays_and_the_forward_path_targets_the_mechanism():
+    """Report 389. Nothing is closed: the plasticity flag is documented and is not flipped.
+
+    Report 333 established what an unvulnerable forward arm does -- it closed all 119 routes. So the arm is
+    stated as a REQUIREMENT, and the forward path names agent classes aimed at the encoded mechanism.
+    """
+    from canine_onc.escape.what_the_last_open_row_actually_requires import (
+        THE_FLAG_IS_CORRECT_AND_MUST_NOT_BE_FLIPPED,
+        THE_NAMED_FORWARD_COMBINATION,
+        WHAT_WOULD_FALSIFY_THE_OPEN_VERDICT,
+        ResidualClearingSpec,
+        what_the_last_open_row_actually_requires,
+    )
+
+    found = what_the_last_open_row_actually_requires()
+    assert found["the_plasticity_flag_was_changed"] is False
+    assert found["an_arm_was_added_to_the_programme"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    # The probe arm exists only as a counterfactual and says so in its own source string.
+    probe = ResidualClearingSpec(
+        covers_plasticity=True, compartment_access=0.85, kill_per_day=0.010
+    ).as_probe_arm()
+    assert "COUNTERFACTUAL" in probe.source
+    assert "NOT an arm of the programme" in probe.source
+    assert probe.defeated_by_plasticity is False
+
+    flag = THE_FLAG_IS_CORRECT_AND_MUST_NOT_BE_FLIPPED
+    assert "ALL 119 OPEN ROUTES" in flag
+    assert "SCD1-driven" in flag
+    assert "FSP1/AIFM2 compensation" in flag
+    assert "THE ROW IS NOT CLOSED HERE" in flag
+
+    path = THE_NAMED_FORWARD_COMBINATION
+    assert "NOT A FASTER CYTOTOXIC" in path
+    assert "FSP1 inhibitor class" in path and "SCD1 inhibitor class" in path
+    assert "ACTIVELY EXPLORED AGENT CLASSES" in path
+    # Invariant 3: every prediction states what would confirm or falsify it.
+    assert "would falsify the flag" in WHAT_WOULD_FALSIFY_THE_OPEN_VERDICT
+    assert "NEITHER NEEDS THE PROSPECTIVE FRESH-FROZEN TISSUE" in WHAT_WOULD_FALSIFY_THE_OPEN_VERDICT

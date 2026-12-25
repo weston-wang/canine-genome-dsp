@@ -77,3 +77,9 @@ sensitivity to the bar**, not whether a differently-derived bar would carry othe
 the programme's standard 256 draws over 720 days; a route open in "any draw" is a **tail criterion**, so a
 rarer tail would need more draws to detect, not fewer. **No bar was changed, no verdict flipped, and no route
 closed.** Histiocytic sarcoma remains the single open row, now for a reason stated correctly.
+
+> **Answered at report 389.** The blocker this report located in the arm set is now named precisely: ONE
+> surviving state (CNS chemo_resistant+adherent+plastic, ~10.6 cells) carrying six tags, kept alive by a single
+> field, `defeated_by_plasticity`, on the forward GPX4 arm. The binding constraints are MECHANISM COVERAGE and
+> COMPARTMENT ACCESS, not potency: a 0.010/day arm covering plasticity clears it, a 0.130/day arm shut out of
+> the CNS does not.

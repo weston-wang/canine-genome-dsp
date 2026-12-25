@@ -12177,3 +12177,37 @@ efflux/bypass/clonal (L1 L3 L7), metabolic plasticity (L10), sanctuary/CNS (L6),
 closed three are the immune and persister traits the arm set reaches.
 WHAT WOULD CLOSE THIS ROW IS AN AGENT THAT REACHES THOSE FOUR STATES, NOT A BETTER GROWTH ESTIMATE -- and a
 conventional-entity ceiling from fresh-frozen tissue (report 387) WOULD NOT CLOSE IT EITHER.
+
+
+## Report 389 — what the last open row actually requires
+
+THE ROW IS ONE STATE, NOT SIX ROUTES. Across 256 draws of 720 days, EXACTLY ONE state is above one cell:
+
+    CNS: chemo_resistant + adherent + plastic        10.58 cells
+
+Three traits at once, in the CNS. The taxonomy maps it onto SIX TAGS (L1 L3 L7 chemo-resistance, L8
+adherence, L10 plasticity, L6 compartment), so THE SIX OPEN ROUTES ARE ONE POPULATION COUNTED SIX TIMES. L2/L9
+and L5 are closed because antigen_negative and quiescent are absent from that label. THE BREADTH IS
+TAG-COUNTING; THE EXTENT IS TEN CELLS -- one log short (log10 10.58 = 1.02).
+
+WHAT CLEARS THEM IS NOT POTENCY:
+    added arm                                        result
+    plasticity-covering, CNS 0.85, 0.010/day         0 cells  CLOSED
+    plasticity-covering, CNS 0.85, 0.130/day         0 cells  CLOSED
+    plasticity-covering, CNS 0.00, 0.130/day        10.58     still open
+Closes at EVERY rate down to 0.010/day, NINETEEN TIMES BELOW THE BAR. Remove CNS access and a 0.130 arm fails.
+Arithmetic, no simulation needed: 0.010/day x 720 d = 3.13 LOGS against 1.02 NEEDED -- a THREEFOLD SURPLUS.
+THE BINDING CONSTRAINTS ARE COVERAGE AND ACCESS. POTENCY IS NOT BINDING AT ALL.
+
+THE FLAG IS CORRECT AND IS NOT FLIPPED. The forward GPX4 inhibitor covers almost all of this state and fails
+on ONE FIELD, defeated_by_plasticity. Report 333's first pass without it closed ALL 119 ROUTES ACROSS 16
+DISEASES -- the artefact. The flag encodes GPX4/SLC7A11 upregulation, FSP1/AIFM2 compensation, and
+SCD1-driven monounsaturated-fatty-acid enrichment, whose route IS metabolic plasticity. THE ROW IS NOT CLOSED
+HERE; the arm is A REQUIREMENT, NOT REGISTERED AS AN ARM.
+
+FORWARD PATH, NAMED: co-inhibition of the ferroptosis-resistance machinery alongside GPX4 -- the FSP1
+inhibitor class (ubiquinone-dependent bypass) and the SCD1 inhibitor class (lipidome hardening). Actively
+explored classes, aimed at THE EXACT MECHANISM THE FLAG ENCODES.
+FALSIFIER: GPX4 inhibition retaining activity against SCD1-high/FSP1-high canine HS cells closes the row with
+NO NEW AGENT. Both falsifier and requirement are CELL-LEVEL OR PK measurements, NOT survival cohorts -- so
+NEITHER NEEDS THE FRESH-FROZEN TISSUE REPORT 387 SHOWED IS UNAVAILABLE.

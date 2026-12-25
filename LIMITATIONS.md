@@ -9365,3 +9365,16 @@ rather than measuring any dog.
   provenance point (a key silently carrying an unobserved bar) survives intact.
 - **Five reports of bar work changed no verdict.** They remain sound as provenance, and are now labelled
   verdict-irrelevant rather than load-bearing.
+
+
+## Report 389 — a tail residual and a copied profile
+
+- **The residual is a tail quantity and grows with sampling**: 6.88 cells at 64 draws, 10.58 at 256. The
+  threefold log surplus absorbs that, but **the cell count is not a fixed property**.
+- **The probe arm's non-rate fields are copied from the GPX4 arm** (0.90 adherent retention, full quiescent
+  retention, 0.85 CNS access). The requirement is therefore **"GPX4's profile plus plasticity coverage"**,
+  not a free specification.
+- **The probe arm is not registered** in any arm set, and `defeated_by_plasticity` on the real GPX4 arm was
+  **not changed**. Report 333 established what an unvulnerable forward arm does: it closed all 119 routes.
+- The forward combination (FSP1 and SCD1 co-inhibition) is **named as a class, not priced**. No canine
+  delivered rate exists for it, and none is asserted here.
