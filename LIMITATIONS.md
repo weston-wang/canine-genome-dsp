@@ -9432,3 +9432,17 @@ rather than measuring any dog.
   no diagnosis.
 - **Counts are stable at 48, 96 and 256 draws**, so they are not sampling artefacts, but "open in any draw"
   remains a tail criterion.
+
+
+## Report 394 — declared vulnerability is a specification property, not a drug property
+
+- **29 of 63 licensed arms (46%) declare no trait-defeat at all**, against 3 of 6 forward arms. The
+  under-specification exposure is **larger in the licensed tier**, so report 393's corrected "6 of 22" is
+  itself optimistic.
+- **This census cannot distinguish a genuinely robust arm from an unexamined one.** It counts what the model
+  declares, which is why it is reported as an exposure and not a defect count.
+- **The tiers' separating axis is `cns_access` (0.72 vs 0.52), not invulnerability.** The open question is
+  whether that figure is defensible for an unbuilt agent; **this report does not answer it.**
+- **Graded retentions are compared as unweighted means**, ignoring differences in kill rate and in how often
+  each arm appears across diseases.
+- **No arm's flags were edited.** Report 389 established that one such flag is load-bearing for an entire row.

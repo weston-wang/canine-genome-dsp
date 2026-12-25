@@ -46953,3 +46953,91 @@ def test_393_the_last_open_row_is_simply_the_one_with_the_highest_bar():
         TierVerdict("", 0.03, (), ())
     with pytest.raises(ValueError):
         TierVerdict("x", 0.0, (), ())
+
+
+def test_394_report_393_suspicion_is_withdrawn_because_the_measures_disagree():
+    """Report 394. The forward arms are not under-vulnerable relative to the licensed arms.
+
+    Defeats-per-arm marginally favours the forward tier while share-declaring-none marginally favours the
+    licensed tier. A difference that reverses between two measures of the same thing is not a difference.
+    """
+    from canine_onc.escape.the_forward_arms_are_not_less_vulnerable import (
+        THE_FORWARD_ARMS_ARE_NOT_LESS_VULNERABLE,
+        the_forward_arms_are_not_less_vulnerable,
+    )
+
+    found = the_forward_arms_are_not_less_vulnerable()
+    assert found["forward_arms"] == 6
+    assert found["licensed_arms"] == 63
+    assert found["forward_defeats_per_arm"] == pytest.approx(0.50)
+    assert found["licensed_defeats_per_arm"] == pytest.approx(0.57)
+    # The reversal that makes the two tiers indistinguishable.
+    assert found["forward_is_lower_by_defeats_per_arm"] is True
+    assert found["forward_is_worse_by_share_declaring_none"] is True
+    assert found["the_two_measures_disagree_in_direction"] is True
+    assert found["report_393_suspicion_holds_as_a_relative_claim"] is False
+
+    text = THE_FORWARD_ARMS_ARE_NOT_LESS_VULNERABLE
+    assert "A DIFFERENCE THAT REVERSES BETWEEN TWO MEASURES OF THE SAME THING IS NOT A DIFFERENCE" in text
+    assert "IT IS WITHDRAWN IN THAT FORM" in text
+
+
+def test_394_the_forward_layer_advantage_is_compartment_access_not_invulnerability():
+    """Report 394. cns_access separates the tiers; adhesion and quiescence do not.
+
+    That reframes the open question from "are these arms too invulnerable" to "is a cns_access of 0.72
+    defensible for an unbuilt agent", which this report names and does not answer.
+    """
+    from canine_onc.escape.the_forward_arms_are_not_less_vulnerable import (
+        THE_ADVANTAGE_IS_COMPARTMENT_ACCESS,
+        the_forward_arms_are_not_less_vulnerable,
+    )
+
+    found = the_forward_arms_are_not_less_vulnerable()
+    assert found["mean_cns_access_forward"] == pytest.approx(0.72)
+    assert found["mean_cns_access_licensed"] == pytest.approx(0.52)
+    # Adhesion is effectively identical, so it cannot be the separating axis.
+    assert found["mean_adherent_retention_forward"] == pytest.approx(0.78)
+    assert found["mean_adherent_retention_licensed"] == pytest.approx(0.76)
+    assert found["the_separating_axis"] == "cns_access"
+    assert found["the_cns_access_assumption_is_defended_here"] is False
+
+    text = THE_ADVANTAGE_IS_COMPARTMENT_ACCESS
+    assert "NOT BECAUSE THEY ARE EXEMPT FROM RESISTANCE" in text
+    assert "IS A CNS ACCESS OF 0.72 DEFENSIBLE FOR AN UNBUILT AGENT" in text
+    assert "THIS REPORT DOES NOT ANSWER THAT" in text
+
+
+def test_394_the_larger_exposure_is_in_the_tier_report_393_promoted():
+    """Report 394. 29 of 63 licensed arms declare no trait-defeat, against 3 of 6 forward arms.
+
+    The defect hunted in the forward layer is ten times larger, in absolute count, in the layer report 393
+    used to correct the headline — so "six of twenty-two" is itself optimistic.
+    """
+    from canine_onc.escape.the_forward_arms_are_not_less_vulnerable import (
+        THE_LICENSED_TIER_CARRIES_THE_LARGER_EXPOSURE,
+        ArmVulnerabilityProfile,
+        the_forward_arms_are_not_less_vulnerable,
+    )
+
+    found = the_forward_arms_are_not_less_vulnerable()
+    assert found["forward_declaring_no_defeat"] == 3
+    assert found["licensed_declaring_no_defeat"] == 29
+    assert found["arms_declaring_no_defeat_in_total"] == 32
+    assert found["the_larger_exposure_is_in_the_licensed_tier"] is True
+    # The audit must not have edited what it audits (report 389: one such flag is load-bearing).
+    assert found["any_arm_flag_was_edited"] is False
+    assert found["routes_closed_by_this_report"] == 0
+
+    text = THE_LICENSED_TIER_CARRIES_THE_LARGER_EXPOSURE
+    assert "TEN TIMES LARGER IN THE LICENSED TIER" in text
+    assert "'SIX OF TWENTY-TWO' IS ITSELF OPTIMISTIC" in text
+    assert "A DEFECT HUNTED IN THE FORWARD LAYER WAS FOUND, LARGER, IN THE LAYER USED TO CORRECT IT" in text
+
+    probe = ArmVulnerabilityProfile("probe", 4, 2, 1, 0.5, 0.5, 0.5)
+    assert probe.defeats_per_arm == pytest.approx(0.5)
+    assert probe.share_declaring_none == pytest.approx(0.25)
+    with pytest.raises(ValueError):
+        ArmVulnerabilityProfile("bad", 0, 0, 0, 0.0, 0.0, 0.0)
+    with pytest.raises(ValueError):
+        ArmVulnerabilityProfile("bad", 2, 0, 3, 0.0, 0.0, 0.0)

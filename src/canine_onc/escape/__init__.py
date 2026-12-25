@@ -4819,6 +4819,13 @@ from canine_onc.escape.the_ferroptosis_defence_is_redundant import (
     DefenceAxis,
     the_ferroptosis_defence_is_redundant,
 )
+from canine_onc.escape.the_forward_arms_are_not_less_vulnerable import (
+    THE_ADVANTAGE_IS_COMPARTMENT_ACCESS,
+    THE_FORWARD_ARMS_ARE_NOT_LESS_VULNERABLE,
+    THE_LICENSED_TIER_CARRIES_THE_LARGER_EXPOSURE,
+    ArmVulnerabilityProfile,
+    the_forward_arms_are_not_less_vulnerable,
+)
 from canine_onc.escape.the_forward_layer_is_what_closes import (
     FIVE_MORE_ANCHORED,
     SEARCHED_AND_UNUSABLE,
@@ -6627,6 +6634,7 @@ __all__ = [
     "THE_ACTIVATING_LIGAND_IS_HOMOTYPIC",
     "THE_ACTIVATION_DID_NOT_ALTER_JAM_A",
     "THE_ADDITIVITY_DEFENCE_PRESUPPOSES_BOTH_ARMS_KILL",
+    "THE_ADVANTAGE_IS_COMPARTMENT_ACCESS",
     "THE_ADVERSE_CORNER_IS_READ_TO_BREAK_THE_CLAIM_NOT_TO_MAKE_IT",
     "THE_AFFINITY_MATURED_INTERFACE_IS_BASIC_ON_THE_ADMINISTERED_SIDE",
     "THE_AFFINITY_WAS_MEASURED_AND_THE_SEARCH_READ_THE_WRONG_PAPER",
@@ -6765,6 +6773,7 @@ __all__ = [
     "THE_FLOOR_IS_NOT_A_CEILING",
     "THE_FLOOR_IS_RELATIVE_NOT_ABSOLUTE",
     "THE_FLUX_CHAIN_IS_RESOLVED_BUT_SUB_BAR",
+    "THE_FORWARD_ARMS_ARE_NOT_LESS_VULNERABLE",
     "THE_FORWARD_LAYER_IS_WHAT_CLOSES",
     "THE_FORWARD_PATH_FOR_CTVT_IS_NAMED_AND_TESTED",
     "THE_FORWARD_PATH_IS_REAL_AND_UNPRICEABLE",
@@ -6810,6 +6819,7 @@ __all__ = [
     "THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER",
     "THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS",
     "THE_LICENSED_PROGRAM_NEVER_CLOSED_THEM",
+    "THE_LICENSED_TIER_CARRIES_THE_LARGER_EXPOSURE",
     "THE_LICENSED_TIER_DOES_NOT_HOLD_THIS_STATE",
     "THE_LICENSED_TIER_HOLDS_SIX_OF_TWENTY_TWO",
     "THE_LIMITING_DIMENSION_IS_THE_NUCLEUS",
@@ -7169,6 +7179,7 @@ __all__ = [
     "ArmRegistryEntry",
     "ArmRequirement",
     "ArmSubstrateStatus",
+    "ArmVulnerabilityProfile",
     "AssaySaturation",
     "Attribution",
     "AuditOutcome",
@@ -9446,6 +9457,7 @@ __all__ = [
     "the_flux_chain_is_now_resolved_but_sub_bar",
     "the_flux_model_does_not_change_the_verdict",
     "the_forbidden_model_claim",
+    "the_forward_arms_are_not_less_vulnerable",
     "the_forward_arms_outrun_every_measurement",
     "the_forward_layer_was_left_out",
     "the_forward_path_for_the_unheld_route",

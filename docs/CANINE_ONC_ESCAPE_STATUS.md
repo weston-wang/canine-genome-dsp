@@ -12344,3 +12344,34 @@ WHY HS IS LAST: NOT SPECIAL IN KIND -- its licensed tier carries THE SAME SEVEN-
 MAGNITUDE: bar 0.190/day vs a programme median of 0.030, 2-9x every other row, against a forward band of
 0.08-0.13/day. THE LAST OPEN ROW IS THE ROW WITH THE HIGHEST BAR -- EXPECTED, NOT A DISTINCT BIOLOGY.
 Counts stable at 48/96/256 draws. Derived status only; the asserted ledger is not re-run.
+
+
+## Report 394 — the forward arms are not under-vulnerable
+
+Report 393 flagged, WITHOUT RESOLVING IT, that the forward layer closes fifteen diseases uniformly -- report
+333's defect pattern. THIS REPORT RUNS THAT AUDIT AND LARGELY REFUTES ITS OWN SUSPICION.
+
+    tier        arms  declared defeats  per arm  declaring none
+    forward        6                 3     0.50       3  (50%)
+    licensed      63                36     0.57      29  (46%)
+
+THE TWO MEASURES DISAGREE IN DIRECTION: defeats-per-arm marginally favours forward (gap 0.07 on a 0-3 scale);
+share-declaring-none makes forward WORSE (50% vs 46%). A DIFFERENCE THAT REVERSES BETWEEN TWO MEASURES OF THE
+SAME THING IS NOT A DIFFERENCE. REPORT 393'S SUSPICION IS WITHDRAWN IN THAT FORM.
+
+WHAT ACTUALLY SEPARATES THE TIERS:
+
+    mean cns_access            forward 0.72    licensed 0.52
+    mean quiescent_retention   forward 0.57    licensed 0.51
+    mean adherent_retention    forward 0.78    licensed 0.76
+
+Adhesion identical, quiescence nearly so. THE FORWARD LAYER CLOSES ROUTES BECAUSE ITS ARMS REACH THE SANCTUARY
+COMPARTMENT, NOT BECAUSE THEY ARE EXEMPT FROM RESISTANCE -- matching report 389, where the surviving state was
+cleared by ANY arm with compartment access and NO arm without it, at any potency. THE OPEN QUESTION IS "IS A
+CNS ACCESS OF 0.72 DEFENSIBLE FOR AN UNBUILT AGENT", NAMED HERE AND NOT ANSWERED.
+
+THE LARGER EXPOSURE IS IN THE DELIVERABLE TIER: 29 OF 63 LICENSED ARMS (46%) DECLARE NO TRAIT-DEFEAT AT ALL,
+against 3 of 6 forward arms -- TEN TIMES LARGER IN ABSOLUTE COUNT, in the tier report 393 promoted as the
+honest headline. THE CORRECTED "SIX OF TWENTY-TWO" IS ITSELF OPTIMISTIC. A DEFECT HUNTED IN THE FORWARD LAYER
+WAS FOUND, LARGER, IN THE LAYER USED TO CORRECT IT. No arm's flags were edited (report 389: one is
+load-bearing for an entire row).

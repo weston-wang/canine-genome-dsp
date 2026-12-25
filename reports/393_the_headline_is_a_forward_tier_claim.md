@@ -60,3 +60,9 @@ question from closable-on-evidence. The counts are **stable at 48, 96 and 256 dr
 value), so they are not sampling artefacts, but "open in any draw" remains a tail criterion. The uniform
 signature is reported as a **concern requiring audit**, and this report supplies no diagnosis of it. **No bar
 was changed, no arm added, no verdict flipped, and no route closed — one headline is corrected.**
+
+> **Audited at report 394, and the suspicion is withdrawn in its relative form.** The forward arms are NOT
+> under-vulnerable relative to the licensed arms (0.50 vs 0.57 declared defeats per arm; 50% vs 46% declaring
+> none -- the two measures REVERSE). The separating axis is cns_access (0.72 vs 0.52), not invulnerability.
+> But 29 of 63 LICENSED arms declare no trait-defeat, so the exposure is TEN TIMES LARGER in the tier this
+> report promoted, and the "6 of 22" headline is itself optimistic.
