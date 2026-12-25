@@ -45137,3 +45137,100 @@ def test_374_the_candidate_arm_selects_on_function_and_still_prices_nothing():
     negative = LOMUSTINE_FAILS_THE_MOST_PHAGOCYTIC_VARIANT
     assert "INEFFECTIVE FOR HAEMOPHAGOCYTIC" in negative
     assert "DOES NOT" in negative and "SAY WHICH" in negative
+
+
+def test_375_one_registry_key_carries_two_distinguishable_entities():
+    """Report 375. The bar's anchor and the cohorts that contradict it are different diseases.
+
+    Haemophagocytic HS is CD11d+ of macrophage origin in the spleen; conventional HS is CD18+ of
+    interstitial dendritic cell origin elsewhere. If those two were ever recorded without their markers
+    the conflation this report is about would be reintroduced, so the dataclass requires them.
+    """
+    from canine_onc.escape.one_key_holds_two_diseases import (
+        BOTH_DEFECTS_ARE_IN_THE_SOURCE_ABSTRACT,
+        THE_ENTITIES,
+        HistiocyticEntity,
+        one_key_holds_two_diseases,
+    )
+
+    found = one_key_holds_two_diseases()
+    assert found["entities_under_one_key"] == 2
+    assert found["entities_are_distinguishable"] is True
+    assert found["markers"] == ("CD11d+", "CD18+")
+    assert found["cells_of_origin"] == ("macrophage", "interstitial dendritic cell")
+
+    # The bar's anchor must be the haemophagocytic entity, and a small one.
+    assert found["the_bar_anchor_entity"] == "haemophagocytic histiocytic sarcoma"
+    assert found["the_bar_anchor_dogs"] == 10
+    # The contrasting entity's anchor must be substantially larger, or the contrast is weak.
+    assert THE_ENTITIES[1].anchor_dogs > 5 * THE_ENTITIES[0].anchor_dogs
+
+    text = BOTH_DEFECTS_ARE_IN_THE_SOURCE_ABSTRACT
+    assert "CD11d+ DISEASE OF MACROPHAGE ORIGIN" in text
+    assert "NOT SIMPLY TOO HIGH" in text
+    assert "RIGHT ANSWER" in text and "DIFFERENT QUESTION" in text
+
+    with pytest.raises(ValueError):
+        HistiocyticEntity(
+            label="x",
+            marker="",
+            cell_of_origin="macrophage",
+            primary_site="spleen",
+            anchor_pmid="1",
+            anchor_dogs=1,
+        )
+
+
+def test_375_the_span_assumption_fails_independently_of_the_conflation():
+    """Report 375. A clock started after a steroid-treated misdiagnosis overstates the inferred bar.
+
+    This defect does not depend on the entity conflation: even within haemophagocytic disease, the
+    inversion assumes the interval spans the full log burden, and Elliott's cohort was diagnosed late
+    because the disease was first treated as immune-mediated haemolytic anaemia.
+    """
+    from canine_onc.escape.one_key_holds_two_diseases import (
+        THE_SPAN_ASSUMPTION_FAILS_ON_A_LATE_DIAGNOSIS,
+        one_key_holds_two_diseases,
+    )
+
+    assert one_key_holds_two_diseases()["defects_found_in_the_source"] == 2
+
+    text = THE_SPAN_ASSUMPTION_FAILS_ON_A_LATE_DIAGNOSIS
+    assert "CORTICOSTEROIDS IN ALL CASES, PRIOR TO THE DIAGNOSIS" in text
+    assert "OVERSTATES" in text
+    # The bias direction must be asserted as determined, not merely suspected.
+    assert "DETERMINED, NOT GUESSED" in text
+    assert "NOT THE QUANTITY THE INVERSION RETURNS" in text
+
+
+def test_375_the_repair_is_specified_and_the_bar_is_still_not_touched():
+    """Report 375. Choosing between the two bars would be choosing which disease to delete.
+
+    Report 374 declined to change the bar on grounds of convenience. This report declines on stronger
+    grounds and must still decline, because the repair is a registry split rather than a constant. The
+    test pins both the refusal and the specification, so the work cannot later be claimed as done.
+    """
+    from canine_onc.escape.one_key_holds_two_diseases import (
+        THE_FIX_IS_A_SPLIT_NOT_A_NUMBER,
+        WHAT_THE_SPLIT_WOULD_HAVE_TO_PRODUCE,
+        one_key_holds_two_diseases,
+    )
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+
+    found = one_key_holds_two_diseases()
+    assert found["bar_was_changed"] is False
+    assert found["assigned_bar"] == growth_bar_for("histiocytic_sarcoma")
+    assert found["repair_is_a_registry_split"] is True
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    refusal = THE_FIX_IS_A_SPLIT_NOT_A_NUMBER
+    assert "CHOOSING WHICH DISEASE TO DELETE" in refusal
+    assert "STATES THE DEFECTS AND SPECIFIES THE REPAIR INSTEAD OF PERFORMING IT" in refusal
+    assert "REPORTED OPEN AT THE ASSIGNED BAR" in refusal
+
+    # The repair must name all four of its parts, or it is a gesture rather than a specification.
+    repair = WHAT_THE_SPLIT_WOULD_HAVE_TO_PRODUCE
+    assert "Two keys" in repair
+    assert "DERIVED FROM A COHORT OF THAT ENTITY ALONE" in repair
+    assert "steroid-treated misdiagnosis" in repair
+    assert "CANNOT SIMPLY BE COPIED ACROSS" in repair

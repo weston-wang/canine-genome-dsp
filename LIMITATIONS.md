@@ -9163,3 +9163,19 @@ rather than measuring any dog.
   phagocytosis-delivered arm cannot be escaped by downregulating a marker; it does not say the arm is
   strong enough.
 - **The haemophagocytic negative result is cited from an editorial summary**, not the primary paper.
+
+
+## Report 375 — a conflation identified, not repaired
+
+- **Both entities are described from abstracts**, not full texts.
+- **The marker distinction is as the source papers state it.** This report does not verify that every
+  dog in either cohort was marker-typed — Elliott's diagnoses were explicitly **presumptive**, by
+  cytology, in ten dogs of one breed at one centre.
+- **The span-assumption defect gives a determined direction but no corrected magnitude.** Nothing here
+  says what the haemophagocytic bar should be; only that the 24-day median does not bound the quantity
+  the inversion returns.
+- **The split is specified, not performed.** The package still carries one key for two diseases, so
+  every histiocytic sarcoma verdict in it inherits the conflation.
+- **The bar was not changed, for the second report running.** Choosing between the two entities' bars
+  would be choosing which disease to delete, and the lower one would clear the last open row in the
+  whole program. Histiocytic sarcoma's six routes are reported OPEN at the assigned bar.

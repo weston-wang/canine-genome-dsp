@@ -156,3 +156,9 @@ a halving now, so the NK arm was never the thing holding that result up.
 **0.75** by dropping the arm the verdict lacks; report 348 takes it to **1.00** by giving the last
 bar a basis. The all-22 conjunction holds at the modelled rates and tolerates no collective rate
 degradation at all.
+
+> **The histiocytic sarcoma leg audited at report 375.** Its anchor (PMID 30478839) is CD11d+ macrophage-origin
+> HAEMOPHAGOCYTIC disease in ten dogs of one breed, not the CD18+ interstitial-dendritic-cell entity the
+> `histiocytic_sarcoma` key is otherwise used for -- and all ten had corticosteroids before diagnosis, so the
+> survival clock starts late and the inversion overstates the bar. The derivation was sound; the cohort was
+> the wrong one for the key.

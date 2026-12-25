@@ -79,3 +79,9 @@ retrospective and single-arm; Purzycka is one breed at two centres; Murray selec
 operable population and so describes a different disease state. The clodronate pilot is five dogs with
 no control arm and no time-to-response. The haemophagocytic negative is cited from an editorial summary,
 not the primary paper. **No bar was changed, no verdict changed, no route promoted.**
+
+> **Diagnosed at report 375.** The contradiction reported here is largely an ENTITY CONFLATION: the bar
+> derives from CD11d+ macrophage-origin haemophagocytic HS (PMID 30478839, n=10), while the contradicting
+> cohorts are CD18+ interstitial-dendritic-cell conventional HS. One registry key, two diseases. A second,
+> independent defect: Elliott's dogs all had corticosteroids before diagnosis, so the clock starts late and
+> the inversion overstates the bar. The repair is a SPLIT, not a number.

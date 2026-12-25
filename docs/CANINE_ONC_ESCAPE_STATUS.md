@@ -11673,3 +11673,38 @@ regression in 2 of 5 pet dogs.
 NEGATIVE RESULT (PMID 30478841): LOMUSTINE IS INEFFECTIVE FOR HAEMOPHAGOCYTIC HS -- the most phagocytic
 variant is the one conventional therapy fails. Coincidence or the sharpest form of the argument; this
 package cannot say which.
+
+
+## Report 375 — one key holds two diseases
+
+Report 374 declined to change the HS bar on grounds of convenience and called for a scrutinised
+re-derivation. This is it. The bar is STILL not changed, for a better reason: THE NUMBER IS NOT SIMPLY
+TOO HIGH, IT IS THE RIGHT ANSWER TO A DIFFERENT QUESTION.
+
+THE BAR'S ORIGIN (report 348): PMID 30478839 (Elliott 2018) -- TEN Flat-coated Retrievers, presumptive
+HAEMOPHAGOCYTIC HS, lomustine, no discernible benefit, MEDIAN SURVIVAL 24 DAYS -> 0.19/day.
+
+DEFECT ONE -- ONE KEY, TWO DISEASES:
+                          haemophagocytic HS            conventional HS
+    marker                CD11d+                        CD18+
+    cell of origin        macrophage                    interstitial dendritic cell
+    primary site          spleen +/- bone marrow        lung, node, joint, soft tissue
+    anchor                PMID 30478839, n=10           PMID 17338159, n=59
+
+  Report 374's contradicting cohorts are NOT the bar's disease. The 4.5-4.9x "contradiction" is largely
+  ONE REGISTRY KEY CARRYING TWO ENTITIES whose progression differs by about that factor.
+
+DEFECT TWO -- THE SPAN ASSUMPTION FAILS (independent, same abstract): the inversion assumes the interval
+spans the full log burden. HPHS presents as regenerative anaemia and was provisionally diagnosed as
+IMHA, with CORTICOSTEROIDS IN ALL CASES PRIOR TO DIAGNOSIS. The clock starts LATE, so the true span is
+smaller than L and dividing by the full L OVERSTATES the bar. Direction DETERMINED, not guessed.
+
+WHY STILL UNCHANGED: THE FIX IS A SPLIT, NOT A NUMBER -- choosing between the two bars is CHOOSING WHICH
+DISEASE TO DELETE. The repair touches keys, bars, arms, escapes and verdicts across the package. And the
+lower bar would clear the last open row, so it must be unusually well examined. DEFECTS STATED, REPAIR
+SPECIFIED, NOT PERFORMED. SIX ROUTES REPORTED OPEN AT THE ASSIGNED BAR.
+
+THE SPLIT MUST PRODUCE: two keys; a bar for each from a cohort of that entity alone; for the
+haemophagocytic key a presenting-burden correction or an anchor not starting after a steroid-treated
+misdiagnosis; and arms priced against each entity's own therapy -- lomustine being ineffective in the
+haemophagocytic one, the conventional arms CANNOT be copied across.
