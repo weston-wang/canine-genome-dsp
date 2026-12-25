@@ -12440,3 +12440,33 @@ EXPLICIT (a keyword filter left five band arms untouched by accident).
 CORRECTING THIS FIELD COSTS BETWEEN 2 AND 20 OF 22 CLOSURES, on a per-arm pharmacology judgement NOBODY HAS
 SUPPLIED. Report 395's fourteen SITS INSIDE THE SPAN, NOT BOUNDING IT. THE PROGRAMME'S CLOSURE COUNT IS NOT
 ROBUST -- and that, not either endpoint, is the finding.
+
+
+## Report 397 — the span rests on agents that do not exist
+
+Report 396 left the correction cost as a span of 2 to 20 closures pending per-arm pharmacology. THIS REPORT
+WENT AND LOOKED. DECOMPOSING THE SPAN (computed):
+
+    narrow, 7 arms kept high                               1 of 22 closed
+    narrow + the 3 UNBUILT forward molecules               18 of 22 closed
+    narrow + the 4 UNDETERMINED licensed arms               4 of 22 closed
+    broad, all 14 kept high                                19 of 22 closed
+
+SEVENTEEN OF THE EIGHTEEN-CLOSURE SPAN IS CARRIED BY THREE AGENTS (forward GPX4 inhibitor, forward
+non-substrate cytotoxic, forward triple adhesion blocker). The undetermined licensed arms carry THREE. THE SPAN
+IS NOT A LITERATURE GAP THAT READING HARDER WOULD CLOSE -- IT IS A PROPERTY OF AGENTS THAT DO NOT EXIST, WHOSE
+PENETRATION CANNOT BE MEASURED BECAUSE THERE IS NOTHING TO MEASURE.
+
+A SECOND CANINE MEASUREMENT, AND IT CUTS AGAINST THIS ARC'S OWN CRITIQUE. PMID 37670479 (Zwueste 2023, J Vet
+Intern Med): oral cytarabine ocfosfate, 4 healthy dogs, LC-MS/MS -- "Cerebrospinal fluid: serum Ara-C ratios
+ranged from 0.54 to 1.2". THAT BRACKETS THE REPO'S 0.62 (PMID 1742843). And since the upper bound is 1.2,
+0.85 IS NOT INHERENTLY INDEFENSIBLE FOR EVERY SMALL MOLECULE. The critique narrows to the antibody, vaccine and
+cellular arms, and the surgical and inhaled arms that name a different compartment.
+
+WHAT WAS NOT LICENSED: canine CSF concentrations for doxorubicin, carboplatin and the vincas RETURNED NOTHING.
+The only toceranib/CNS result, PMID 39761570 (Tartari 2025, JAAHA), is a SINGLE CASE REPORT -- one dog, two
+drugs (prednisolone AND toceranib), NO CONCENTRATION MEASURED. NOT a penetration measurement. The cytotoxic
+band assignment is UNEVIDENCED IN EITHER DIRECTION.
+
+Caveat recorded: the model's field is a KILL FRACTION and a CSF:serum CONCENTRATION RATIO is not the same
+quantity. Treating one as the other is an assumption this programme has never justified.

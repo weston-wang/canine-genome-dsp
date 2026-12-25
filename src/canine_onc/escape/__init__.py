@@ -5179,6 +5179,7 @@ from canine_onc.escape.the_pulmonary_carcinoma_open_routes_have_aggressive_closu
     what_the_pulmonary_carcinoma_map_does_not_establish,
 )
 from canine_onc.escape.the_question_is_settled_not_deferred import (
+    A_POORLY_PENETRATING_VALUE,
     ONE_AT_A_TIME_SENSITIVITY_IS_BLIND,
     THE_COST_OF_CORRECTION_IS_A_SPAN,
     THE_QUESTION_IS_SETTLED_NOT_DEFERRED,
@@ -5262,6 +5263,13 @@ from canine_onc.escape.the_soft_tissue_sarcoma_open_routes_have_aggressive_closu
     soft_tissue_sarcoma_forward_paths,
     the_soft_tissue_sarcoma_paths_claim,
     what_the_soft_tissue_sarcoma_map_does_not_establish,
+)
+from canine_onc.escape.the_span_rests_on_agents_that_do_not_exist import (
+    A_SECOND_CANINE_MEASUREMENT_BRACKETS_THE_FIRST,
+    THE_LITERATURE_LICENSES_NOTHING_FOR_THE_BAND,
+    THE_SPAN_RESTS_ON_AGENTS_THAT_DO_NOT_EXIST,
+    MeasuredCompartmentRatio,
+    the_span_rests_on_agents_that_do_not_exist,
 )
 from canine_onc.escape.the_split_would_close_a_row_by_accident import (
     A_FALLBACK_CONSTANT_IS_NOT_AN_OBSERVATION,
@@ -5589,10 +5597,12 @@ __all__ = [
     "A_FLOOR_NEEDS_ONLY_THE_SIGN_OF_NET",
     "A_LARGE_RATE_BUYS_A_FLOOR_NOT_A_DECLINE",
     "A_MEASURED_PHI_AT_LAST",
+    "A_POORLY_PENETRATING_VALUE",
     "A_PROGRESSION_OBSERVATION_DOES_EXIST",
     "A_PROSPECTIVE_SCREENING_PROGRAMME_WAS_RUN",
     "A_RESIDENT_MUCOSAL_POOL_WAS_TRAINED_AFTER_ALL",
     "A_RIGOROUS_MODEL_WOULD_REACH_THE_GATE",
+    "A_SECOND_CANINE_MEASUREMENT_BRACKETS_THE_FIRST",
     "A_SOLUBLE_FACTOR_KILLS_THE_PRESENTERS",
     "A_TUMOUR_SHRANK_WHILE_ITS_KI67_STAYED_PUT",
     "BACKBONE_FLOOR_IS_THE_NON_RESPONDER_STRATUM",
@@ -6850,6 +6860,7 @@ __all__ = [
     "THE_LINEAR_COEFFICIENT_WAS_NEVER_ADMISSIBLE",
     "THE_LINEAR_QUADRATIC_MODEL_IS_FALSIFIED_HERE",
     "THE_LINEAR_REACH_MODEL_IS_WRONG_FOR_A_BLOCKADE_ARM",
+    "THE_LITERATURE_LICENSES_NOTHING_FOR_THE_BAND",
     "THE_LOAD_BEARING_ARM_IS_NOT_IN_THE_ARM_TABLE",
     "THE_LOG_SPAN_IS_A_CROSS_DISEASE_TRANSFER",
     "THE_LONG_COURSE_IS_NOT_DELIVERABLE",
@@ -6985,6 +6996,7 @@ __all__ = [
     "THE_SOURCE_REPORTS_TWO_INCONSISTENT_MOLAR_MASSES",
     "THE_SPAN_ASSUMPTION_FAILS_ON_A_LATE_DIAGNOSIS",
     "THE_SPAN_CONVENTION",
+    "THE_SPAN_RESTS_ON_AGENTS_THAT_DO_NOT_EXIST",
     "THE_SPECIES_COMPOSITION",
     "THE_SPECIFICITY_COST_IS_NAMED_AND_MEASURED",
     "THE_SPHASE_TERM_AND_THE_GROWTH_TERM_CANCEL",
@@ -7367,6 +7379,7 @@ __all__ = [
     "MarkingMechanism",
     "MarkingNode",
     "MarkingStratum",
+    "MeasuredCompartmentRatio",
     "MeasuredInput",
     "MechanismEvidence",
     "MetaAnalyticCourse",
@@ -9759,6 +9772,7 @@ __all__ = [
     "the_slow_controls_rule_out_an_assay_floor",
     "the_soft_tissue_sarcoma_paths_claim",
     "the_source_conversions_disagree",
+    "the_span_rests_on_agents_that_do_not_exist",
     "the_span_was_a_quantity_class_transfer",
     "the_spatial_coverage_ceiling_does_not_close_l6",
     "the_specification_was_written_before_the_arm_was_found",

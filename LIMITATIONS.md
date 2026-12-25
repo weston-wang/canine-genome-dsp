@@ -9479,3 +9479,21 @@ rather than measuring any dog.
   disputed — the nitrosourea and intrathecal calls are well founded, the radionuclide and L-MTP-PE calls are
   not.
 - **Figures are tail quantities** (128 draws; 64 agrees, one pair drifts at 48). Nothing was edited.
+
+
+## Report 397 — the dominant uncertainty cannot be measured, and a concession
+
+- **17 of the 18-closure span rests on three unbuilt forward agents.** Their CSF penetration is unmeasurable
+  because the agents do not exist; **no literature search can close that part of the span.** The licensed
+  undetermined arms carry only 3 closures.
+- **Concession against this arc's own critique:** a measured canine CSF:serum ratio for cytarabine reaches
+  **1.2** (PMID 37670479), so **0.85 is not inherently indefensible for every small molecule.** Reports 395
+  and 396 overstated that part of the case; the critique holds for the antibody, vaccine, cellular, surgical
+  and inhaled arms.
+- **A concentration ratio is not a kill fraction.** The model's `cns_access` field is a delivered-kill
+  fraction; every canine measurement available is a CSF:plasma or CSF:serum *concentration* ratio. **Treating
+  one as the other is an assumption this programme has never justified**, and it sits underneath both the
+  anchored 0.62 and this report's 0.54–1.2.
+- Both measurements are **cytarabine in healthy dogs** — they anchor that agent only. The absence of canine
+  CSF data for anthracyclines, platinums and vincas is **an absence these searches found**, not proof none
+  exists.

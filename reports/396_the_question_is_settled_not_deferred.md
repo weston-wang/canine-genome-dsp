@@ -74,3 +74,10 @@ narrow/broad split is **my clinical judgement, named explicitly so it can be dis
 intrathecal calls are well founded, the radionuclide and L-MTP-PE calls are not. The pair structure is read at
 128 draws and agrees at 64; one pair drifts at 48, so the figures are tail quantities. **No route was closed
 and no arm was edited.**
+
+> **Decomposed at report 397.** Seventeen of this span's eighteen closures are carried by the THREE UNBUILT
+> forward molecules, whose CSF penetration cannot be measured because the agents do not exist; the undetermined
+> licensed arms carry three. The span is therefore NOT a literature gap. Report 397 also concedes, from a
+> measured canine CSF:serum range of 0.54-1.2 (PMID 37670479), that 0.85 is not inherently indefensible for
+> every small molecule -- narrowing this report's critique to the antibody, vaccine, cellular, surgical and
+> inhaled arms.

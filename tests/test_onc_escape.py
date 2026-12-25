@@ -47222,3 +47222,88 @@ def test_396_the_cost_of_correction_is_a_span_and_this_reports_own_first_answer_
     assert "DID NOT SURVIVE BEING MADE EXPLICIT" in text
     assert "BETWEEN TWO AND TWENTY" in text
     assert "THE PROGRAMME'S CLOSURE COUNT IS NOT ROBUST" in text
+
+
+def test_397_the_span_is_carried_by_three_agents_that_do_not_exist():
+    """Report 397. 17 of the 18-closure span comes from the three unbuilt forward molecules.
+
+    The decomposition is computed by re-deciding all 22 diseases under each subset. The licensed arms whose
+    penetration is merely undetermined carry three closures between them.
+    """
+    from canine_onc.escape.the_span_rests_on_agents_that_do_not_exist import (
+        THE_SPAN_RESTS_ON_AGENTS_THAT_DO_NOT_EXIST,
+        the_span_rests_on_agents_that_do_not_exist,
+    )
+
+    found = the_span_rests_on_agents_that_do_not_exist()
+    assert found["span_low"] == 1
+    assert found["span_high"] == 19
+    assert found["span_width"] == 18
+    assert found["closures_restored_by_the_unbuilt_three"] == 17
+    assert found["closures_restored_by_the_undetermined_four"] == 3
+    assert found["the_span_is_dominated_by_unbuilt_agents"] is True
+    # The irreducible core: these agents cannot be measured because they do not exist.
+    assert found["unbuilt_agents_carrying_the_span"] == 3
+    assert found["their_penetration_is_measurable"] is False
+
+    text = THE_SPAN_RESTS_ON_AGENTS_THAT_DO_NOT_EXIST
+    assert "NOT A LITERATURE GAP THAT READING HARDER WOULD CLOSE" in text
+    assert "THERE IS NOTHING TO MEASURE" in text
+
+
+def test_397_a_second_canine_measurement_brackets_the_anchored_value():
+    """Report 397. PMID 37670479 measured canine CSF:serum Ara-C at 0.54-1.2, containing the repo's 0.62.
+
+    It also concedes against this arc's own argument: a canine CSF ratio can exceed 0.85, so that value is
+    not inherently indefensible for every small molecule.
+    """
+    from canine_onc.escape.the_span_rests_on_agents_that_do_not_exist import (
+        A_SECOND_CANINE_MEASUREMENT_BRACKETS_THE_FIRST,
+        MeasuredCompartmentRatio,
+        the_span_rests_on_agents_that_do_not_exist,
+    )
+
+    found = the_span_rests_on_agents_that_do_not_exist()
+    assert found["measurements_held"] == 2
+    assert found["the_second_measurement_pmid"] == "37670479"
+    assert found["second_measurement_range"] == (0.54, 1.2)
+    assert found["it_brackets_the_anchored_value"] is True
+    # The concession.
+    assert found["a_canine_csf_ratio_can_exceed_the_band_value"] is True
+    assert found["so_085_is_indefensible_for_every_small_molecule"] is False
+
+    text = A_SECOND_CANINE_MEASUREMENT_BRACKETS_THE_FIRST
+    assert "0.54 to 1.2" in text
+    assert "QUALIFIES THIS ARC'S OWN ARGUMENT" in text
+
+    probe = MeasuredCompartmentRatio("x", 0.5, 1.2, 4, "1", "iv")
+    assert probe.brackets(0.62) is True and probe.brackets(1.5) is False
+    with pytest.raises(ValueError):
+        MeasuredCompartmentRatio("bad", 1.0, 0.5, 4, "1", "iv")
+    with pytest.raises(ValueError):
+        MeasuredCompartmentRatio("bad", 0.1, 0.5, 0, "1", "iv")
+
+
+def test_397_the_toceranib_case_report_is_not_treated_as_a_measurement():
+    """Report 397. One dog, two drugs, no concentration measured is not penetration evidence.
+
+    The band's assignment for the conventional cytotoxics is left unevidenced in both directions rather than
+    read either way.
+    """
+    from canine_onc.escape.the_span_rests_on_agents_that_do_not_exist import (
+        THE_LITERATURE_LICENSES_NOTHING_FOR_THE_BAND,
+        the_span_rests_on_agents_that_do_not_exist,
+    )
+
+    found = the_span_rests_on_agents_that_do_not_exist()
+    assert found["the_toceranib_result_is_a_penetration_measurement"] is False
+    # Neither direction is claimed.
+    assert found["cytotoxic_band_assignment_is_contradicted"] is False
+    assert found["cytotoxic_band_assignment_is_supported"] is False
+    assert found["any_constant_was_changed"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = THE_LITERATURE_LICENSES_NOTHING_FOR_THE_BAND
+    assert "ONE DOG, TWO DRUGS, NO CONCENTRATION MEASURED" in text
+    assert "NOT CONTRADICTED, NOT SUPPORTED" in text

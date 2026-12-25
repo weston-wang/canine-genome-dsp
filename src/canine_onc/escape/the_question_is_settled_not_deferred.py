@@ -91,6 +91,7 @@ from canine_onc.escape.simulation_derived_closure import derived_route_status
 from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
 
 __all__ = [
+    "A_POORLY_PENETRATING_VALUE",
     "ONE_AT_A_TIME_SENSITIVITY_IS_BLIND",
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
     "THE_QUESTION_IS_SETTLED_NOT_DEFERRED",
@@ -136,8 +137,9 @@ _BROADLY_LEFT_HIGH: tuple[str, ...] = _NARROWLY_CNS_DIRECTED + (
     "FORWARD triple adhesion blocker",
 )
 
-#: A representative poorly-penetrating value. NOT a measurement for any named agent.
-_A_POORLY_PENETRATING_VALUE = 0.05
+#: A representative poorly-penetrating value. NOT a measurement for any named agent. One owner for this
+#: quantity: report 397 imports it from here rather than re-declaring it (AGENTS.md).
+A_POORLY_PENETRATING_VALUE = 0.05
 
 
 @dataclass(frozen=True)
@@ -184,7 +186,7 @@ def _closures_under_a_repricing(
     for disease in sorted(PROGRAM_ARM_SETS):
         extended = extend_with_forward_candidates(PROGRAM_ARM_SETS[disease]())
         arms = tuple(
-            replace(a, cns_access=_A_POORLY_PENETRATING_VALUE)
+            replace(a, cns_access=A_POORLY_PENETRATING_VALUE)
             if (a.cns_access >= SANCTUARY_ACCESS_WELL_PERFUSED and a.name not in left_high)
             else a
             for a in extended.arms
