@@ -12375,3 +12375,35 @@ against 3 of 6 forward arms -- TEN TIMES LARGER IN ABSOLUTE COUNT, in the tier r
 honest headline. THE CORRECTED "SIX OF TWENTY-TWO" IS ITSELF OPTIMISTIC. A DEFECT HUNTED IN THE FORWARD LAYER
 WAS FOUND, LARGER, IN THE LAYER USED TO CORRECT IT. No arm's flags were edited (report 389: one is
 load-bearing for an entire row).
+
+
+## Report 395 — the compartment field carries two meanings (FOURTEEN CLOSURES CONTINGENT)
+
+THE DOCUMENTED MISMATCH. Arm.cns_access is documented as "Fraction of systemic kill delivered IN THE CNS
+COMPARTMENT" and its states carry the literal prefix "CNS:". The constant assigned to it in most arms,
+SANCTUARY_ACCESS_WELL_PERFUSED = 0.85, is documented IN THE SAME MODULE as reaching "A WELL-PERFUSED DISTANT
+COMPARTMENT (LUNG, LIVER, REGIONAL NODE)". THOSE ARE THE TWO COMPARTMENTS A SANCTUARY MODEL EXISTS TO
+DISTINGUISH. THE MISMATCH IS BETWEEN TWO DOCSTRINGS IN ONE FILE.
+
+THE FIELD IS USED BOTH WAYS:
+    well-perfused band (cns_access >= 0.85)    39 of 69 arms
+    CSF band (cns_access <= 0.10)              22 of 69 arms
+The CSF band is ANCHORED: CANINE_CSF_PLASMA_RATIO_MEASURED = 0.62, a MEASURED canine CSF:plasma ratio for
+cytarabine (PMID 1742843), adopted by report 335 PRECISELY BECAUSE IT WAS ADVERSE. ONE FIELD CANNOT MEAN BOTH.
+
+FOURTEEN CLOSURES HINGE ON IT (computed, not asserted):
+    forward band at 0.85 (as shipped)    21 of 22 closed
+    forward band at 0.01                  7 of 22 closed
+    forward band at 0.00                  7 of 22 closed
+A THRESHOLD CROSSING, NOT A TUNING ARTEFACT (0.01 and 0.00 agree; stable at 64/96/256 draws). The checkpoint
+arm ALONE, swept to zero, changes NOTHING. NO SINGLE ARM CARRIES THIS; THE BAND DOES.
+
+CUTS BOTH TIERS: 35 of 63 LICENSED arms are in the band, against 4 of 6 forward. NOT A FORWARD-LAYER
+COMPLAINT. It EXPLAINS report 394's 0.72-vs-0.52 gap: that gap is just HOW OFTEN EACH TIER DREW THE CONSTANT.
+
+EITHER READING COSTS SOMETHING. CNS reading: 39 of 69 arms over-credited, FOURTEEN CLOSURES DO NOT SURVIVE.
+Distant-site reading: the measured cytarabine ratio is in the wrong field and EVERY SANCTUARY VERDICT IS
+MISLABELLED, INCLUDING REPORT 389'S 'CNS:chemo_resistant+adherent+plastic' ON WHICH 389-392 REST. THERE IS NO
+READING UNDER WHICH THE SPECIFICATION IS BOTH CONSISTENT AND HARMLESS.
+
+The sweep moved only the FORWARD arms, so THE TRUE EXPOSURE IS LARGER THAN FOURTEEN. Nothing was edited.

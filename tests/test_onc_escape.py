@@ -47041,3 +47041,92 @@ def test_394_the_larger_exposure_is_in_the_tier_report_393_promoted():
         ArmVulnerabilityProfile("bad", 0, 0, 0, 0.0, 0.0, 0.0)
     with pytest.raises(ValueError):
         ArmVulnerabilityProfile("bad", 2, 0, 3, 0.0, 0.0, 0.0)
+
+
+def test_395_the_compartment_field_is_specified_two_incompatible_ways():
+    """Report 395. cns_access means CNS per its docstring, but carries the well-perfused constant.
+
+    The mismatch is between two docstrings in one file, not a judgement imported from outside the
+    repository, and both bands are heavily populated so the field is genuinely used both ways.
+    """
+    from canine_onc.escape.the_compartment_field_carries_two_meanings import (
+        THE_COMPARTMENT_FIELD_CARRIES_TWO_MEANINGS,
+        the_compartment_field_carries_two_meanings,
+    )
+
+    found = the_compartment_field_carries_two_meanings()
+    assert found["arms_in_the_well_perfused_band"] == 39
+    assert found["arms_in_the_csf_band"] == 22
+    assert found["both_bands_are_populated"] is True
+    assert found["the_field_is_used_two_ways"] is True
+    # The CSF band is anchored by a measured canine value that is ADVERSE to the constant.
+    assert found["the_well_perfused_constant"] == pytest.approx(0.85)
+    assert found["the_measured_csf_ratio"] == pytest.approx(0.62)
+    assert found["the_measured_ratio_is_below_the_constant"] is True
+
+    text = THE_COMPARTMENT_FIELD_CARRIES_TWO_MEANINGS
+    assert "LUNG, LIVER, REGIONAL NODE" in text
+    assert "IT IS BETWEEN TWO DOCSTRINGS IN ONE FILE" in text
+
+
+def test_395_fourteen_closures_hinge_on_which_meaning_is_adopted():
+    """Report 395. The closure counts are COMPUTED by re-deciding all 22 diseases, not asserted.
+
+    0.01 and 0.00 agree, so the collapse is a threshold crossing rather than a tuning artefact, and no
+    single arm drives it.
+    """
+    from canine_onc.escape.the_compartment_field_carries_two_meanings import (
+        FOURTEEN_CLOSURES_HINGE_ON_WHICH_MEANING,
+        the_compartment_field_carries_two_meanings,
+    )
+
+    found = the_compartment_field_carries_two_meanings()
+    assert found["closures_with_the_band_as_shipped"] == 21
+    assert found["closures_with_the_band_at_a_csf_value"] == 7
+    assert found["closures_with_the_band_at_zero"] == 7
+    assert found["closures_that_hinge_on_the_meaning"] == 14
+    # A threshold, not a tuning: the two CSF-band values give the same answer.
+    assert found["the_sweep_is_a_threshold_not_a_tuning"] is True
+    assert found["one_arm_alone_changes_the_count"] is False
+
+    text = FOURTEEN_CLOSURES_HINGE_ON_WHICH_MEANING
+    assert "FOURTEEN" in text and "REOPEN" in text
+    assert "A THRESHOLD CROSSING AND NOT A TUNING ARTEFACT" in text
+    assert "NO SINGLE ARM CARRIES THIS; THE BAND DOES" in text
+
+
+def test_395_the_defect_cuts_both_tiers_and_nothing_is_edited():
+    """Report 395. 35 of 63 licensed arms sit in the well-perfused band, so this is not a forward complaint.
+
+    It also explains report 394's cns_access gap, and neither reading of the field leaves the current
+    specification consistent and harmless.
+    """
+    from canine_onc.escape.the_compartment_field_carries_two_meanings import (
+        THE_DEFECT_CUTS_BOTH_TIERS,
+        THE_REMEDIATION_IS_NOT_ATTEMPTED_HERE,
+        CompartmentMeaningCensus,
+        the_compartment_field_carries_two_meanings,
+    )
+
+    found = the_compartment_field_carries_two_meanings()
+    assert found["licensed_in_well_perfused_band"] == 35
+    assert found["forward_in_well_perfused_band"] == 4
+    assert found["the_defect_is_confined_to_the_forward_layer"] is False
+    assert found["report_394_gap_is_explained_by_this"] is True
+    # An audit must not rewrite what it audits (report 389: one field is load-bearing for a row).
+    assert found["any_arm_was_edited"] is False
+    assert found["routes_closed_by_this_report"] == 0
+
+    assert "IT WAS NEVER A MODELLING JUDGEMENT ABOUT UNBUILT AGENTS" in THE_DEFECT_CUTS_BOTH_TIERS
+    remedy = THE_REMEDIATION_IS_NOT_ATTEMPTED_HERE
+    assert "EITHER READING COSTS SOMETHING REAL" in remedy
+    assert "NO READING UNDER WHICH THE CURRENT SPECIFICATION IS BOTH CONSISTENT AND HARMLESS" in remedy
+    assert "LARGEST PARAMETER CHANGE UNDER THE HEADING OF A CHECK" in remedy
+
+    probe = CompartmentMeaningCensus("probe", 10, 4, 3)
+    assert probe.both_bands_are_populated is True
+    assert CompartmentMeaningCensus("probe", 10, 4, 0).both_bands_are_populated is False
+    with pytest.raises(ValueError):
+        CompartmentMeaningCensus("bad", 0, 0, 0)
+    with pytest.raises(ValueError):
+        CompartmentMeaningCensus("bad", 2, 2, 2)

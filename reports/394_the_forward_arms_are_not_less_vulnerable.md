@@ -53,3 +53,8 @@ appear across diseases. **No arm's flags were edited:** an audit that changed wh
 different question, and report 389 established that one such flag is load-bearing for an entire row.
 Remediation is left to a report that can price each arm's resistance against real evidence. **No route was
 closed.**
+
+> **Explained at report 395.** The cns_access gap reported here (0.72 forward vs 0.52 licensed) is NOT a
+> modelling judgement about unbuilt agents: it is simply how often each tier drew SANCTUARY_ACCESS_WELL_PERFUSED
+> (0.85), a constant whose own docstring describes LUNG, LIVER AND NODE rather than the CNS. 39 of 69 arms sit
+> in that band, 35 of them LICENSED. Fourteen of the 21 forward-tier closures do not survive a CSF-band value.

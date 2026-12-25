@@ -9446,3 +9446,19 @@ rather than measuring any dog.
 - **Graded retentions are compared as unweighted means**, ignoring differences in kill rate and in how often
   each arm appears across diseases.
 - **No arm's flags were edited.** Report 389 established that one such flag is load-bearing for an entire row.
+
+
+## Report 395 — fourteen closures are contingent on an ambiguous compartment field
+
+- **`cns_access` is specified two incompatible ways.** Its docstring says CNS; the constant filling it in 39
+  of 69 arms says "well-perfused distant compartment (lung, liver, regional node)". **One field cannot mean
+  both**, and the mismatch is between two docstrings in one file.
+- **Fourteen of the 21 forward-tier closures do not survive** a CSF-band value for the four forward arms in
+  that band (21 → 7 of 22). This is a **threshold crossing** (0.01 and 0.00 agree), stable at 64/96/256 draws.
+- **The sweep moved only the forward arms.** 35 of 63 licensed arms are also in the band, so **the true
+  exposure is larger than fourteen, not smaller.**
+- **Either reading costs something.** Under the CNS reading, 39 arms are over-credited. Under the
+  distant-site reading, every sanctuary verdict is mislabelled, **including report 389's surviving state on
+  which reports 389–392 rest.**
+- **Nothing was edited.** Remediation requires pricing each arm's compartment access against a named
+  measurement; that is not attempted here.
