@@ -12034,3 +12034,39 @@ WOULD NOT MOVE A SINGLE ROUTE. A PROVENANCE GAP IN A BAR'S DERIVATION, NOT A DEC
 
 THE PROGRAMME'S LOAD-BEARING RESIDUAL IS ONE ROW, NOT TWO. No bar changed, no verdict flipped, NO ROUTE
 CLOSED.
+
+
+## Report 385 — the screening prediction was tested
+
+Report 382 DERIVED that screening raises detection and not cure. A canine programme ALREADY TESTED IT.
+
+THE PROGRAMME. PMID 22235831 (Nielsen 2012, Vet Comp Oncol): disseminated histiocytic sarcoma screening in
+HEALTHY Bernese Mountain dogs, FOUR OCCASIONS over 2.5 years, diagnostic imaging plus blood analysis, ELEVEN
+BLOOD-BORNE BIOMARKERS evaluated. FIVE DOGS WITH EARLY DISEASE IDENTIFIED, FOUR BY IMAGING. NO DOGS
+DEVELOPED SYMPTOMATIC DISEASE WITHOUT BEING DETECTED WITHIN SIX MONTHS. Only serum ferritin promising.
+The detection factor driven ABOUT AS HIGH AS SURVEILLANCE CAN DRIVE IT.
+
+WHAT FOLLOWED. MEDIAN SURVIVAL 226 DAYS. Detection succeeded and the dogs died anyway. PMID 29056712
+(Kennedy 2016, Vet Sci): outcomes generally poor, frequent metastasis AND THERAPEUTIC FAILURE, overall
+survival at diagnosis AN AVERAGE OF LESS THAN TWO MONTHS IN THE MAJORITY OF PUBLISHED WORK.
+
+Report 382's factorisation is THE OBSERVED BEHAVIOUR OF A REAL PROGRAMME, not a plausible decomposition.
+Detection rose to near one; THE PRODUCT DID NOT FOLLOW. THIS DISEASE'S BINDING CONSTRAINT IS NOT DETECTION.
+
+WHAT THE MEDIAN DOES NOT DO. Report 377: a median inverts to NET, so what it bounds depends on whether
+therapy worked. NIELSEN'S ABSTRACT DOES NOT STATE TREATMENT and the paper is not open access, so the cohort
+CANNOT BE CLASSIFIED and BOUNDS NOTHING. That was report 374's error, withdrawn at 377, and NOT REPEATED
+HERE. (226d -> 0.0199/day; Kennedy <60d -> 0.0750/day; NEITHER USED AGAINST THE BAR.)
+The span defect runs the OTHER WAY here: report 375's source cohort was diagnosed LATE (clock near lethal
+burden, rate OVERSTATED); Nielsen's dogs were caught PRESYMPTOMATICALLY, spanning MORE logs, not fewer.
+A SCREEN-DETECTED COHORT IS THE RIGHT SHAPE -- this one just cannot be used.
+
+A POPULATION FIGURE, AND WHAT IT IS NOT. PMID 24231621 (Erich 2013, Vet J): >=55.1% of Bernese Mountain dogs
+and 63.8% of Flat-coated retrievers die of malignant tumours; OVER ONE IN SEVEN OF ALL DOGS OF BOTH BREEDS
+DIE OF HISTIOCYTIC SARCOMA. PMID 20154310 (Nielsen 2010, Vet Rec): average life span 7.1 years.
+IT MUST NOT be fed into report 381's compartment intensity. That intensity is NEW PRIMARIES PER YEAR WITHIN
+AN AFFECTED COMPARTMENT; Erich's is a BREED LIFETIME PROBABILITY OF DYING OF THE DISEASE. DIFFERENT
+QUANTITIES. Substituting one for the other is the silent substitution the orthology gate exists to prevent.
+THE PLACEHOLDER STANDS, with a named reason rather than an absence.
+
+No bar changed, no verdict flipped, NO ROUTE CLOSED. The forward path is now TESTED, not merely DERIVED.

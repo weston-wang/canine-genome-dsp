@@ -71,3 +71,8 @@ programme. The 71.3% figure is for a **seven-type set**, not for histiocytic sar
 per-disease sensitivity for HS is reported in the abstracts read here. The validations are from a single
 commercial developer, and **all three cited reports share authorship**. The CFA25 finding's clinical
 significance is explicitly left open by its own authors. **No verdict, bar or arm was changed.**
+
+> **Tested at report 385.** PMID 22235831 ran the experiment this report derives: a prospective screening
+> programme in healthy Bernese Mountain dogs, imaging twice a year, catching five dogs presymptomatically and
+> missing essentially nobody -- and MEDIAN SURVIVAL WAS STILL 226 DAYS. Detection rose to near one and the
+> product did not follow. The factorisation is now THE OBSERVED BEHAVIOUR OF A REAL PROGRAMME, not a model.

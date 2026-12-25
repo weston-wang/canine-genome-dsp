@@ -46104,3 +46104,111 @@ def test_384_the_verdict_is_invariant_across_the_sweep_so_the_anchor_decides_not
 
     with pytest.raises(ValueError):
         BarProbe(bar=0.0, fastest_arm=0.1)
+
+
+def test_385_a_real_programme_drove_detection_high():
+    """Report 385. The detection factor was raised about as far as surveillance can raise it.
+
+    Imaging twice a year in the predisposed breed, catching disease presymptomatically and missing
+    essentially nobody, is the empirical counterpart of report 382's first factor.
+    """
+    from canine_onc.escape.the_screening_prediction_was_tested import (
+        A_PROSPECTIVE_SCREENING_PROGRAMME_WAS_RUN,
+        THE_SCREENING_OUTCOME,
+        the_screening_prediction_was_tested,
+    )
+
+    found = the_screening_prediction_was_tested()
+    assert found["screening_occasions"] == 4
+    assert found["dogs_detected_early"] == 5
+    # Imaging, not bloodwork, did the detecting.
+    assert found["detection_fraction_by_imaging"] == pytest.approx(0.8)
+    assert THE_SCREENING_OUTCOME.detected_by_imaging == 4
+    assert found["detection_succeeded"] is True
+
+    text = A_PROSPECTIVE_SCREENING_PROGRAMME_WAS_RUN
+    assert "PMID 22235831" in text
+    assert "ELEVEN BLOOD-BORNE BIOMARKERS" in text
+    assert "WITHOUT BEING DETECTED WITHIN SIX MONTHS" in text
+
+
+def test_385_report_382_was_a_derivation_and_the_prediction_held():
+    """Report 385. Detection rose to near one and the product did not follow.
+
+    This upgrades report 382's factorisation from a plausible decomposition to the observed behaviour of
+    a real canine programme in the same disease and the same breed.
+    """
+    from canine_onc.escape.the_screening_prediction_was_tested import (
+        REPORT_382_PREDICTED_THIS_AND_IT_HELD,
+        the_screening_prediction_was_tested,
+    )
+
+    found = the_screening_prediction_was_tested()
+    assert found["median_survival"] == pytest.approx(226.0)
+    assert found["cure_followed"] is False
+    assert found["report_382_prediction_held"] is True
+    assert found["the_prediction_was_only_derived_before"] is True
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = REPORT_382_PREDICTED_THIS_AND_IT_HELD
+    assert "DETECTION TIMES CURABILITY" in text
+    assert "THE PRODUCT DID NOT FOLLOW" in text
+    assert "LESS THAN TWO " in text
+    assert "OBSERVED BEHAVIOUR OF A REAL PROGRAMME" in text
+
+
+def test_385_an_unclassifiable_median_bounds_nothing_and_no_quantity_is_substituted():
+    """Report 385. Two disciplines are held: report 377's on medians and the orthology gate's on species.
+
+    The median is not read against the bar because therapy is unstated, and a breed-lifetime probability
+    is not substituted for a within-compartment intensity.
+    """
+    from canine_onc.escape.the_screening_prediction_was_tested import (
+        AN_UNCLASSIFIABLE_COHORT_BOUNDS_NOTHING,
+        THE_POPULATION_FIGURE_IS_NOT_THE_MODEL_INTENSITY,
+        ScreeningOutcome,
+        the_screening_prediction_was_tested,
+    )
+
+    found = the_screening_prediction_was_tested()
+    # Report 377's discipline: unclassifiable therapy means the median bounds nothing.
+    assert found["therapy_is_stated"] is False
+    assert found["the_median_may_bound_the_bar"] is False
+    assert found["the_bar_was_changed"] is False
+    # But the cohort SHAPE is right, which is a separate claim.
+    assert found["a_screen_detected_cohort_is_the_right_shape"] is True
+
+    bounds = AN_UNCLASSIFIABLE_COHORT_BOUNDS_NOTHING
+    assert "AN UNCLASSIFIABLE " in bounds and "BOUNDS NOTHING" in bounds
+    assert "NOT REPEATED HERE" in bounds
+    assert "MORE logs of growth, not fewer" in bounds
+
+    # The orthology discipline: a breed-lifetime probability is not a compartment intensity.
+    assert found["the_population_figure_replaces_the_placeholder"] is False
+    population = THE_POPULATION_FIGURE_IS_NOT_THE_MODEL_INTENSITY
+    assert "IT MUST NOT BE" in population
+    assert "DIFFERENT QUANTITIES" in population
+    assert "THE PLACEHOLDER STANDS" in population
+
+    # A stated-therapy cohort would be usable; the flag is what gates it.
+    usable = ScreeningOutcome(
+        pmid="x",
+        screening_occasions=1,
+        dogs_detected_early=2,
+        detected_by_imaging=1,
+        median_survival=100.0,
+        therapy_is_stated=True,
+        basis="hypothetical",
+    )
+    assert usable.the_median_may_bound_the_bar is True
+    with pytest.raises(ValueError):
+        ScreeningOutcome(
+            pmid="x",
+            screening_occasions=1,
+            dogs_detected_early=2,
+            detected_by_imaging=3,
+            median_survival=100.0,
+            therapy_is_stated=True,
+            basis="b",
+        )

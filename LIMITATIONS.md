@@ -9311,3 +9311,18 @@ rather than measuring any dog.
   **sensitivity analysis, not a measurement**, and its top probe is deliberately beyond plausibility.
 - **This corrects the programme's account of itself, not a verdict.** CTVT's routes were and remain closed;
   the load-bearing residual is **one row, not two**.
+
+
+## Report 385 — a tested prediction on a five-dog cohort
+
+- **The screening cohort is five dogs**, and the 226-day median rests on them.
+- **Treatment is not stated** in Nielsen's abstract and the paper is **not open access**, so the cohort
+  cannot be classified and **the median is used for nothing but description** — explicitly not against the
+  growth bar, which is the discipline report 377 established after report 374's withdrawal.
+- **Kennedy's "less than two months" is a review's characterisation of the published literature**, not a
+  pooled analysis, and concerns survival from **diagnosis**, mixing presentation stages.
+- **Erich's and Nielsen's population figures come from owner-and-veterinarian questionnaire studies** in
+  two national populations, the Danish one reporting a **57.7% response rate** — susceptible to response
+  bias in both directions.
+- **The breed-lifetime probability is NOT substituted for report 381's compartment intensity.** They are
+  different quantities, and the placeholder stands with a named reason rather than an absence.
