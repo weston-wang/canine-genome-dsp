@@ -44393,3 +44393,121 @@ def test_367_the_extragenital_site_is_refused_as_a_sanctuary_on_two_independent_
     assert "ENCLOSED WITHIN THE PREPUCE" in ethology
     assert "HOST BEHAVIOUR" in ethology
     assert "interruptible by behaviour" in ethology
+
+
+def test_368_report_366_named_a_falsifier_and_a_trial_had_already_measured_it():
+    """Report 368. Efflux upregulation is excluded by direct assay in resistant cases.
+
+    Report 366 said the kinetic hypothesis would fall if resistant CTVT showed elevated ABCB1 rather
+    than a low mitotic index. A randomized trial assayed ABCB1 and ABCG2 and found neither rose in
+    resistant cases, so the falsifier is measured and NOT met -- which removes efflux, not the
+    hypothesis.
+    """
+    from canine_onc.escape.the_efflux_account_is_excluded_too import (
+        THE_FALSIFIER_WAS_MEASURED_AND_NOT_MET,
+        the_efflux_account_is_excluded_too,
+    )
+
+    found = the_efflux_account_is_excluded_too()
+    assert found["efflux_upregulation_excluded"] is True
+    assert found["pmid"] == "31620453"
+    assert found["open_rows"] == ("ctvt",)
+
+    text = THE_FALSIFIER_WAS_MEASURED_AND_NOT_MET
+    assert "ABCB1" in text and "ABCG2" in text
+    assert "NEITHER ROSE" in text
+    assert "DID NOT SHOW A HIGH EXPRESSION" in text
+    assert "MEASURED AND NOT MET" in text
+
+
+def test_368_the_kinetic_account_takes_a_second_hit_from_a_different_instrument():
+    """Report 368. Ki-67 does not move under vincristine while the tumour regresses.
+
+    This is independent of report 366's evidence: that was a drug failing, this is a marker not
+    moving. Two hits from different instruments are worth more than two of the same kind, so the
+    module must say which instrument each came from.
+    """
+    from canine_onc.escape.the_efflux_account_is_excluded_too import (
+        A_TUMOUR_SHRANK_WHILE_ITS_KI67_STAYED_PUT,
+        THE_IMMUNE_ARM_IS_MEASURED_NOT_GUESSED,
+        the_efflux_account_is_excluded_too,
+    )
+
+    found = the_efflux_account_is_excluded_too()
+    assert found["kinetic_account_sufficient"] is False
+    assert found["immune_arm_measured"] is True
+
+    hit = A_TUMOUR_SHRANK_WHILE_ITS_KI67_STAYED_PUT
+    assert "NO DIFFERENCE" in hit
+    assert "STAYS PUT" in hit
+    assert "PARTIAL account" in hit
+    # It must name both instruments, so the two hits are not mistaken for one.
+    assert "cycle-nonspecific drug failing" in hit
+    assert "proliferation marker not moving" in hit
+
+    # The third mechanism must be a measurement here, not a citation of someone's discussion.
+    immune = THE_IMMUNE_ARM_IS_MEASURED_NOT_GUESSED
+    assert "MEASURES it" in immune
+    assert "TILs/CTVT RATIO ROSE SIGNIFICANTLY" in immune
+    assert "FIBROSIS AREA ROSE" in immune
+    assert "IL-6" in immune and "TGF-beta-1" in immune
+    assert "NEITHER EFFLUX NOR PURELY KINETIC" in immune
+
+
+def test_368_the_forward_path_finally_prices_a_rate_and_records_its_one_death():
+    """Report 368. Unlike reports 362 and 364, this forward path carries a delivered rate.
+
+    A forward path priced only on its responders is mispriced, so the trial's single on-study death
+    must be recorded, and the combination arm must read 12 of 13 because of it.
+    """
+    import pytest
+
+    from canine_onc.escape.the_efflux_account_is_excluded_too import (
+        THE_ONE_DEATH_IS_NOT_SET_ASIDE,
+        THE_TWO_PROTOCOL_ARMS,
+        ProtocolArm,
+        the_efflux_account_is_excluded_too,
+    )
+    from canine_onc.escape.the_last_disease_needed_a_response_time import CTVT_REMISSION
+
+    conventional, combination = THE_TWO_PROTOCOL_ARMS
+    assert conventional.mean_weeks_to_response == 5.0
+    assert combination.mean_weeks_to_response == 3.0
+    assert combination.response_fraction > conventional.response_fraction
+
+    # The conventional arm must reproduce report 359's independent 12-dog figure, or one is wrong.
+    assert conventional.delivered_kill_floor == CTVT_REMISSION.delivered_kill_floor
+    # And the combination must beat it, because a shorter clearance span costs more delivered kill.
+    assert combination.delivered_kill_floor > conventional.delivered_kill_floor
+
+    found = the_efflux_account_is_excluded_too()
+    assert found["combination_is_cheaper"] is True  # faster AND cheaper
+    assert found["deaths_on_trial"] == 1
+    assert found["is_a_progression_interval"] is False
+
+    death = THE_ONE_DEATH_IS_NOT_SET_ASIDE
+    assert "NECROPSY WAS REFUSED" in death
+    assert "12 of 13 rather than 12 of 14" in death
+    assert "MISPRICED" in death
+
+    # An arm whose cost range is inverted, or with no responders, is refused.
+    with pytest.raises(ValueError, match="cost range is inverted"):
+        ProtocolArm(
+            label="x",
+            complete_response=1,
+            treated=1,
+            mean_weeks_to_response=1.0,
+            cost_usd_low=99,
+            cost_usd_high=1,
+            mechanism_note="y",
+        )
+    with pytest.raises(ValueError, match="within the treated count"):
+        ProtocolArm(
+            label="x",
+            complete_response=5,
+            treated=1,
+            mean_weeks_to_response=1.0,
+            cost_usd_low=1,
+            cost_usd_high=2,
+            mechanism_note="y",
+        )

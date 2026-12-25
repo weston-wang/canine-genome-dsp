@@ -9040,3 +9040,20 @@ rather than measuring any dog.
   general claim, and it is the ground that matters, so the claim is no stronger than those 12.
 - **Site frequencies are not comparable across inclusion rules.** 87% genital (any involvement) and
   97.3% genital (primary site, no genital involvement) describe the same disease.
+
+
+## Report 368 — what a randomized trial settles, and what it does not
+
+- **Efflux is excluded, not the kinetic hypothesis.** ABCB1 and ABCG2 did not rise in resistant cases.
+  Report 366's falsifier was measured and not met.
+- **But Ki-67 does not move under vincristine** while the tumour regresses, which the mitotic-fraction
+  account does not predict. Report 365's reading is now **partial**, hit by two different instruments.
+- **The Ki-67 null is a null on a small, variable sample** (ranges 0–66 at baseline), not a
+  demonstrated absence of effect.
+- **These are response times, not progression intervals.** CTVT's row stays OPEN.
+- **Small sample and short post-treatment follow-up**, both stated by the trial's authors.
+- **Randomization was by arrival order** into site-stratified groups, not a true random sequence.
+- **One on-study death of unknown cause**, necropsy refused — recorded, because a forward path priced
+  only on its responders is mispriced.
+- The immune mechanism is measured as **association** (TILs rise, fibrosis rises, tumour falls); the
+  IL-6/TGF-β1 pathway is the authors' interpretation, not an experiment in this trial.

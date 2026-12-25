@@ -11413,3 +11413,38 @@ PMID 32557494, 12 nasal dogs, COMPLETE REMISSION IN ALL TWELVE. The second rests
 not on absence of evidence.
 
 THE ROW STAYS OPEN at 21 of 22.
+
+
+## Report 368 — efflux excluded, Ki-67 unmoved, immune arm measured, and a rate finally priced
+
+PMID 31620453 (Setthawongsin 2019, PMC6759545): randomized, double-blinded, placebo-controlled, 24
+CTVT dogs, two protocols.
+
+REPORT 366'S FALSIFIER MEASURED AND NOT MET: ABCB1 and ABCG2 assayed by qRT-PCR; NEITHER ROSE, and
+resistant cases DID NOT SHOW HIGH EXPRESSION. Efflux upregulation is excluded.
+
+BUT KI-67 DOES NOT MOVE under vincristine alone (NO DIFFERENCE pre vs during) while tumour volume
+falls significantly (p = 0.003); under the combination it falls 26.47 -> 21.78 -> 0 and is
+significantly lower at wk2 (p = 0.024). A TUMOUR THAT SHRINKS WHILE ITS KI-67 STAYS PUT IS NOT BEING
+KILLED IN PROPORTION TO ITS MITOTIC FRACTION. Report 365's kinetic reading is now a PARTIAL account,
+hit by two DIFFERENT instruments: a cycle-nonspecific drug failing (366) and a marker not moving (368).
+
+THE IMMUNE ARM IS MEASURED, NOT GUESSED: TILs/CTVT ratio up significantly, fibrosis area up
+significantly with parenchyma replaced by fibrous tissue; authors conclude chemotherapy and TILs act
+SYNERGISTICALLY via lymphocyte IL-6 against CTVT-secreted TGF-beta-1.
+
+FORWARD PATH THAT PRICES A RATE (the first for CTVT):
+
+| arm | CR | mean weeks | delivered kill | cost USD |
+|---|---|---|---|---|
+| vincristine alone | 9/11 (81.8%) | 5 | 0.16/day | 315-330 |
+| + L-asparaginase SC 5000 IU/m2 | 12/13 (92.3%) | 3 | 0.24/day | 260-280 |
+
+Significantly shorter (p = 0.019), FASTER AND CHEAPER. The conventional 0.16/day reproduces report
+359's independent 12-dog figure exactly. Both VCR-resistant cases rescued, including a >20 cm oro-nasal
+mass that had survived >6 VCR applications, to CR in THREE combination applications.
+
+ONE ON-STUDY DEATH, necropsy refused, recorded rather than set aside: the arm reads 12 of 13, not 12
+of 14.
+
+THESE ARE RESPONSE TIMES, NOT PROGRESSION INTERVALS. The row stays OPEN at 21 of 22.

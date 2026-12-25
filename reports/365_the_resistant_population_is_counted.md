@@ -102,3 +102,9 @@ changes.
 > oronasal cases male, 5.4 to 1, p = 0.0001, corroborated at 4.4 to 1 in the literature. The mechanism
 > is anatomy times behaviour -- exposed vulvar tumours, enclosed penile tumours, and males sniffing
 > female genitalia more -- and is a host property, not a tumour property.
+
+> **Second hit at report 368.** The kinetic reading takes a second, independent hit: KI-67 DOES NOT MOVE
+> under vincristine alone while tumour volume falls significantly (PMID 31620453). A tumour that shrinks
+> while its proliferative index stays put is not being killed in proportion to its mitotic fraction. The
+> same trial measured ABCB1 and ABCG2 and found NEITHER ROSE in resistant cases, so efflux is excluded
+> too, and the measured immune arm -- TILs and fibrosis both rising significantly -- is what remains.

@@ -79,3 +79,8 @@ falsification. Case 1 arrived already treated abroad, so its baseline sensitivit
 lesions in Case 1 were never sampled — metastasis was the favoured differential on imaging, not a
 tissue diagnosis. The lineage hypothesis is the authors' and is untested. No rate is priced and no
 closure verdict changes.
+
+> **Falsifier resolved at report 368.** The ABCB1 falsifier named here was measured by PMID 31620453:
+> NEITHER ABCB1 NOR ABCG2 ROSE in resistant cases, so efflux is excluded. The live alternative recorded
+> here, failure of chemotherapy-triggered immune-mediated regression, is the one that survives, and the
+> same trial measures its arm directly.
