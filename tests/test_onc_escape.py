@@ -44614,3 +44614,106 @@ def test_369_the_vaccine_gains_a_mechanism_but_still_prices_nothing():
     assert "LOSSY" in limit
     assert "NOT AVAILABLE TO CHECK" in limit
     assert the_tumour_eats_the_antigen_presenting_compartment()["figures_used_in_arithmetic"] == 0
+
+
+def test_370_two_mechanistically_unrelated_adjuvants_buy_the_same_acceleration():
+    """Report 370. The convergence is the claim, so each adjuvant's mechanism must be on record.
+
+    Report 368's L-asparaginase and this trial's interferon both take complete response from about
+    five weeks to about three. They share no mechanism except support of the immune arm, which is what
+    report 369 identified as the damaged compartment.
+    """
+    from canine_onc.escape.the_efflux_account_is_excluded_too import THE_TWO_PROTOCOL_ARMS
+    from canine_onc.escape.three_instruments_converge_on_presentation import (
+        THE_THREE_ARM_TRIAL,
+        TWO_UNRELATED_ADJUVANTS_ONE_ACCELERATION,
+        three_instruments_converge_on_presentation,
+    )
+
+    found = three_instruments_converge_on_presentation()
+    assert found["unrelated_adjuvants_with_the_same_acceleration"] == 2
+    assert found["open_rows"] == ("ctvt",)
+
+    # Both trials' adjuvant arms must land near three weeks from a five-week reference.
+    _, asparaginase = THE_TWO_PROTOCOL_ARMS
+    best = min(THE_THREE_ARM_TRIAL, key=lambda arm: arm.mean_weeks)
+    assert abs(best.mean_weeks - asparaginase.mean_weeks_to_response) < 0.5
+
+    # Every arm must name its mechanism, or the convergence argument is empty.
+    for arm in THE_THREE_ARM_TRIAL:
+        assert arm.adjuvant_mechanism.strip()
+
+    text = TWO_UNRELATED_ADJUVANTS_ONE_ACCELERATION
+    assert "NOTHING MECHANISTICALLY IN" in text
+    assert "ALL THREE RETURNING 0.16/DAY" in text
+
+
+def test_370_three_independent_cohorts_return_the_same_conventional_floor():
+    """Report 370. A number reproduced by three cohorts is not an artefact of one series.
+
+    Reports 359, 368 and 370 put the vincristine-only arm at five weeks in 12, 11 and 9 dogs on two
+    continents. If any of the three disagreed, one of them would be wrong, so the test asserts
+    agreement rather than restating the figure.
+    """
+    from canine_onc.escape.the_efflux_account_is_excluded_too import THE_TWO_PROTOCOL_ARMS
+    from canine_onc.escape.the_last_disease_needed_a_response_time import CTVT_REMISSION
+    from canine_onc.escape.three_instruments_converge_on_presentation import (
+        THE_THREE_ARM_TRIAL,
+        three_instruments_converge_on_presentation,
+    )
+
+    conventional = THE_THREE_ARM_TRIAL[0]
+    report_368_conventional = THE_TWO_PROTOCOL_ARMS[0]
+
+    floors = {
+        CTVT_REMISSION.delivered_kill_floor,
+        report_368_conventional.delivered_kill_floor,
+        conventional.delivered_kill_floor,
+    }
+    assert len(floors) == 1, f"three cohorts disagree on the conventional arm: {floors}"
+    assert three_instruments_converge_on_presentation()["cohorts_agreeing_on_the_conventional_arm"] == 3
+
+    # The adjuvant floor must exceed it, since a shorter span costs more delivered kill per day.
+    assert conventional.delivered_kill_floor < min(
+        arm.delivered_kill_floor for arm in THE_THREE_ARM_TRIAL[1:]
+    )
+
+
+def test_370_the_negative_result_and_the_independent_confirmation_are_both_recorded():
+    """Report 370. Interferon monotherapy failed, and that constrains the forward path.
+
+    AGENTS.md makes negative results first-class. This one bounds what immune support can do: it
+    accelerates a cytotoxic kill and does not replace one. The transcriptomic confirmation must come
+    from a different instrument than report 369's, or it is not independent.
+    """
+    from canine_onc.escape.three_instruments_converge_on_presentation import (
+        ANTIGEN_PRESENTATION_IS_THE_TOP_ENRICHED_TERM,
+        IMMUNE_SUPPORT_ACCELERATES_BUT_DOES_NOT_SUBSTITUTE,
+        THE_LINEAGE_HYPOTHESIS_WAS_DONE_IN_A_MODEL,
+        three_instruments_converge_on_presentation,
+    )
+
+    found = three_instruments_converge_on_presentation()
+    assert found["immune_support_alone_is_sufficient"] is False
+    assert found["antigen_presentation_confirmed_independently"] is True
+    assert found["named_untested_candidate"] == "siramesine"
+    assert found["is_a_progression_interval"] is False
+
+    negative = IMMUNE_SUPPORT_ACCELERATES_BUT_DOES_NOT_SUBSTITUTE
+    assert "INTERFERON MONOTHERAPY FAILED" in negative
+    assert "DOES NOT SUBSTITUTE FOR ONE" in negative
+    # The unexplained result must be flagged as unexplained, not given an invented mechanism.
+    assert "UNEXPLAINED" in negative
+    assert "does not invent one" in negative
+
+    # Independence means a different instrument, and the module must say which.
+    confirm = ANTIGEN_PRESENTATION_IS_THE_TOP_ENRICHED_TERM
+    assert "FOUND AGAIN BY A DIFFERENT INSTRUMENT" in confirm
+    assert "mRNA sequencing rather than flow cytometry" in confirm
+    assert "UNTESTED IN DOGS" in confirm
+
+    # The lineage experiment must not be overstated into a clinical confirmation.
+    lineage = THE_LINEAGE_HYPOTHESIS_WAS_DONE_IN_A_MODEL
+    assert "MOUSE-PASSAGE" in lineage
+    assert "WITHOUT CONFIRMING" in lineage
+    assert "SELECTS A HERITABLE PHENOTYPE" in lineage

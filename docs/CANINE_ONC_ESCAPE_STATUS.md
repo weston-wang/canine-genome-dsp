@@ -11487,3 +11487,44 @@ LIMITATION: PMC holds NO FULL TEXT; this rests on the abstract alone, which repo
 a lossy projection. NO FIGURE FROM IT IS USED IN ANY ARITHMETIC.
 
 THE ROW STAYS OPEN at 21 of 22.
+
+
+## Report 370 — three instruments converge on antigen presentation
+
+Report 369 named the lesion. Three independent instruments now land on it.
+
+1. A THREE-ARM TRIAL (PMID 30117719, 21 bitches, Kaplan-Meier + Breslow):
+     vincristine alone              9 dogs  5.11 wk (CI 4.42-5.80)  -> 0.16/day   reference
+     vincristine after 3x interferon 6 dogs  3.50 wk (CI 3.06-3.94)  -> 0.21/day   p < 0.05
+     interferon + vincristine        6 dogs  3.17 wk (CI 2.84-3.49)  -> 0.23/day   p < 0.01
+
+   THE CONVENTIONAL ARM IS NOW THRICE-CONFIRMED: report 359 (12 dogs, 5 cycles), report 368 (11 dogs,
+   5 wk) and this (9 dogs, 5.11 wk) ALL RETURN 0.16/DAY. A test asserts agreement, not the figure.
+
+   TWO UNRELATED ADJUVANTS, ONE ACCELERATION: L-asparaginase (368) and interferon-alpha (here) each
+   take complete response from five weeks to three. Asparagine depletion in G1 and type-I interferon
+   signalling share NO mechanism except support of the immune arm -- exactly what report 369 found
+   damaged. The combination also raised TILs over vincristine alone (p = 0.017).
+
+   NEGATIVE RESULT: INTERFERON MONOTHERAPY FAILED. Immune support ACCELERATES a cytotoxic kill; it
+   does NOT substitute for one. Both interferon arms also DECREASED apoptosis (p < 0.001) while
+   clearing faster -- recorded UNEXPLAINED, no mechanism invented.
+
+2. TRANSCRIPTOME, A DIFFERENT INSTRUMENT (PMID 31193204): FABIA biclustering of CTVT mRNA-seq found
+   459 genes separating vincristine-REGRESSED from progressive tumours (FDR <= 0.001), enriched for
+   ANTIGEN PRESENTATION and LYSOSOME (FDR <= 0.05). Report 369's lesion found by mRNA-seq instead of
+   flow cytometry. THE TUMOURS THAT RESPOND ARE THE ONES WITH INTACT PRESENTATION. Names SIRAMESINE
+   (lysosomal membrane permeabilisation) as a buildable vincristine enhancer -- UNTESTED IN DOGS.
+
+3. REPORT 366'S LINEAGE HYPOTHESIS, DONE AS AN EXPERIMENT (PMID 34980125): CTVT passaged through
+   immunodeficient NOD/SCID mice then put into IMMUNOCOMPETENT beagles GREW FASTER AND METASTASIZED
+   MORE. "Defective host immunity can result in gene instability and enable transcriptome
+   reprogramming within tumour cells." The immune state SELECTS A HERITABLE PHENOTYPE THE NEXT HOST
+   INHERITS. A mouse-passage model, NOT a dog-to-dog pair -- supports the mechanism WITHOUT confirming
+   report 366's clinical claim.
+
+FOURTH STRAND, NOT DEVELOPED (PMID 31276062): a CTVT line stable to passage 55, non-tumorigenic at 1e8
+and PROTECTIVE against challenge; phenotype includes HLA-DR and CD83, markers report 369 found lost.
+Prevention is a different question from durability under treatment.
+
+THE ROW STAYS OPEN at 21 of 22 -- every time above is a RESPONSE time, not a progression interval.

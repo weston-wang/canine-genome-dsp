@@ -96,3 +96,8 @@ effect. No rate here is a growth rate, and no closure verdict changes.
 > **Failure mode named at report 369.** The immune arm measured here has an identified lesion: CTVT
 > ablates the antigen-presenting compartment (PMID 17710396), destroying monocytes and dendritic cells
 > with a secreted protein factor and stripping MHC I and II from the host's own presenting cells.
+
+> **Independently reproduced at report 370.** A third cohort (PMID 30117719, 9 dogs, mean 5.11 weeks)
+> returns the same 0.16/day conventional floor, and a second immune adjuvant -- interferon-alpha, sharing
+> no mechanism with L-asparaginase -- buys the same five-weeks-to-three acceleration. Report 370 also
+> records that INTERFERON MONOTHERAPY FAILED: immune support accelerates a cytotoxic kill, not replaces it.

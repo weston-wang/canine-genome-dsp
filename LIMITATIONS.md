@@ -9074,3 +9074,20 @@ rather than measuring any dog.
 - **The resistance prediction is untested.** Whether resistant dogs show deeper DC suppression than
   responders has not been measured in any paper found.
 - This closes no route and changes no verdict. CTVT's row stays OPEN.
+
+
+## Report 370 — what the convergence does not establish
+
+- **Twenty-one dogs across three arms, all female, single centre.** The arms are 9, 6 and 6.
+- **The interferon is recombinant *human* protein given to dogs.** Cross-species receptor engagement
+  is assumed by the trial design and is not measured here.
+- **The reduced apoptosis is unexplained.** Both interferon arms decreased apoptosis (p < 0.001) while
+  clearing tumours faster. This package records that and invents no mechanism for it.
+- **Siramesine is a computational nomination.** Derived from transcriptome biclustering, with no
+  canine data at all. Recorded as untested.
+- **The lineage experiment is a mouse-passage model**, not a dog-to-dog transmission pair. It supports
+  the mechanism without confirming report 366's specific clinical claim.
+- **The preventive cell line is a different question** from durability under treatment, and is noted
+  rather than developed.
+- Every time in this report is a **response** time, not a progression interval. **This closes no
+  route.** CTVT's row stays OPEN.

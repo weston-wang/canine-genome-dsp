@@ -84,3 +84,7 @@ closure verdict changes.
 > NEITHER ABCB1 NOR ABCG2 ROSE in resistant cases, so efflux is excluded. The live alternative recorded
 > here, failure of chemotherapy-triggered immune-mediated regression, is the one that survives, and the
 > same trial measures its arm directly.
+
+> **Tested in a model at report 370.** PMID 34980125 passaged CTVT through immunodeficient mice and back
+> into immunocompetent beagles, where it grew faster and metastasized more -- defective host immunity
+> SELECTS A HERITABLE PHENOTYPE. A mouse-passage model, so the clinical lineage claim stays untested.

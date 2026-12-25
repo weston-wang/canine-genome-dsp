@@ -91,3 +91,7 @@ package** — a test asserts that count is zero.
 Further: the in vitro supernatant result does not establish which protein is responsible. Marker
 downregulation was measured on cultured monocyte-derived cells, not on DCs recovered from tissue. This
 prices no rate and closes no route.
+
+> **Confirmed by a second instrument at report 370.** FABIA biclustering of CTVT mRNA-seq (PMID 31193204)
+> finds ANTIGEN PRESENTATION the top enriched term separating vincristine-regressed from progressive
+> tumours (FDR <= 0.001) -- this lesion found by mRNA sequencing rather than flow cytometry.
