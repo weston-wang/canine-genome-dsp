@@ -81,3 +81,9 @@ The correction assumes the undetected divergence rate resembles the detected one
 laboratory, and PTPN11-mutated pairs only — cases without a PTPN11 mutation were not informative. Whether
 independent origin generalises beyond Bernese-type breed predisposition is untested. **This report closes
 nothing and prices nothing**; it adds an open route and narrows an earlier claim of my own.
+
+> **Generalised at report 380.** The unheld route is NOT histiocytic-sarcoma-specific: mast cell tumour
+> (PMID 19754824, multiple cutaneous tumours in 14 of 25 predisposed pugs, authors calling them separate
+> primaries) and mammary carcinoma (PMID 41168812, whole-genome sequencing of seven tumours from one dog,
+> two benign and five malignant) carry it too. The taxonomy lacks the route because the framework prices
+> kill rates, while the governing quantity is a detection-and-excision latency.

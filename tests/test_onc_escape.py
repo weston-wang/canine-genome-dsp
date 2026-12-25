@@ -45608,3 +45608,95 @@ def test_379_the_forward_path_is_buildable_but_a_potency_is_not_a_rate():
     # And report 375's split is refined rather than confirmed wholesale.
     assert "THE SPLIT IS NOT TOTAL" in THE_SPLIT_IS_NOT_TOTAL
     assert "SHARING A DRIVER PATHWAY" in THE_SPLIT_IS_NOT_TOTAL
+
+
+def test_380_the_unheld_route_spans_three_registry_keys():
+    """Report 380. The gap report 379 found is not histiocytic-sarcoma-specific.
+
+    Each affected key must name a real registry entry and must rest on an AUTHORS' CLAIM of separate
+    primaries, not on this package inferring independence from the mere presence of several lesions,
+    which could be metastasis.
+    """
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+    from canine_onc.escape.the_unheld_route_is_not_histiocytic_only import (
+        AT_LEAST_THREE_KEYS_ARE_AFFECTED,
+        the_unheld_route_is_not_histiocytic_only,
+    )
+
+    found = the_unheld_route_is_not_histiocytic_only()
+    assert found["keys_affected"] == 3
+    assert found["diseases"] == ("histiocytic_sarcoma", "mammary", "mct")
+    assert found["every_one_is_an_authors_claim_not_an_inference"] is True
+
+    # Every affected key must exist in the registry, or the audit names a phantom disease.
+    for row in AT_LEAST_THREE_KEYS_ARE_AFFECTED:
+        assert row.disease in PROGRAM_ARM_SETS
+        assert row.authors_call_them_separate_primaries is True
+
+    mct = next(r for r in AT_LEAST_THREE_KEYS_ARE_AFFECTED if r.disease == "mct")
+    assert "SEPARATE PRIMARIES RATHER THAN ADVANCED STAGE" in mct.finding
+
+
+def test_380_the_governing_quantity_is_not_a_kill_rate():
+    """Report 380. The taxonomy lacks the route because the framework lacks the instrument.
+
+    This is the load-bearing claim: a kill rate and a detection-and-excision latency are different
+    quantities, so no arm, however fast, supplies what is missing.
+    """
+    from canine_onc.escape.the_unheld_route_is_not_histiocytic_only import (
+        THE_FIELD_ALREADY_SCORES_A_NEW_PRIMARY_AS_AN_EVENT,
+        THE_FRAMEWORK_LACKS_THE_INSTRUMENT,
+        the_unheld_route_is_not_histiocytic_only,
+    )
+
+    found = the_unheld_route_is_not_histiocytic_only()
+    assert found["the_taxonomy_holds_this_route"] is False
+    assert found["the_governing_quantity_is_a_kill_rate"] is False
+    assert found["a_faster_arm_supplies_the_instrument"] is False
+
+    text = THE_FRAMEWORK_LACKS_THE_INSTRUMENT
+    assert "NOT A KILL RATE BUT A DETECTION-AND-EXCISION LATENCY" in text
+    assert "DIFFERENT QUANTITIES WITH DIFFERENT UNITS" in text
+    assert "THE FRAMEWORK LACKS THE INSTRUMENT" in text
+
+    # The field's own endpoint already counts a new primary, which a rate cannot represent.
+    assert "SECOND MCT DIAGNOSIS" in THE_FIELD_ALREADY_SCORES_A_NEW_PRIMARY_AS_AN_EVENT
+
+
+def test_380_no_verdict_is_flipped_and_the_consequence_is_not_uniform():
+    """Report 380. Finding an unheld route qualifies completeness; it does not demote a row.
+
+    The disease-specific consequence must be preserved: in predisposed pugs multiple primaries were
+    prognostically benign, while in histiocytic sarcoma each primary is lethal. Smoothing that into one
+    verdict would misreport both.
+    """
+    from canine_onc.escape.the_unheld_route_is_not_histiocytic_only import (
+        NO_VERDICT_IS_FLIPPED_ONLY_THE_COMPLETENESS_CLAIM,
+        THE_SAME_ROUTE_IS_BENIGN_HERE_AND_GRAVE_THERE,
+        MultiplePrimaryEvidence,
+        the_unheld_route_is_not_histiocytic_only,
+    )
+
+    found = the_unheld_route_is_not_histiocytic_only()
+    assert found["verdicts_changed"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+    assert found["consequence_is_uniform_across_diseases"] is False
+    assert found["completeness_claim_qualified_for"] == found["diseases"]
+
+    assert "DOES NOT FLIP ANY VERDICT" in NO_VERDICT_IS_FLIPPED_ONLY_THE_COMPLETENESS_CLAIM
+    assert "COMPLETENESS CLAIM" in NO_VERDICT_IS_FLIPPED_ONLY_THE_COMPLETENESS_CLAIM
+
+    split = THE_SAME_ROUTE_IS_BENIGN_HERE_AND_GRAVE_THERE
+    assert "PROGNOSTICALLY BENIGN" in split
+    assert "SURVEILLANCE AND LOCAL CONTROL" in split
+    assert "THE SAME ROUTE IS FAR GRAVER" in split
+
+    # A finding is mandatory, since the claim is what distinguishes primaries from metastases.
+    with pytest.raises(ValueError):
+        MultiplePrimaryEvidence(
+            disease="mct",
+            pmid="x",
+            dogs=5,
+            finding="   ",
+            authors_call_them_separate_primaries=True,
+        )

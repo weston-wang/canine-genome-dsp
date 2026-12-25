@@ -9238,3 +9238,17 @@ rather than measuring any dog.
   no canine time-to-response is reported. It is recorded as a buildable candidate and nothing more.
 - **This report closes nothing and prices nothing.** It adds an open route the taxonomy does not hold
   and narrows report 378's own claim. Histiocytic sarcoma's six enumerated routes remain OPEN.
+
+
+## Report 380 — a program-wide qualification, not a demotion
+
+- **The mammary evidence is a single dog.** Unique-case whole-genome work, explicitly flagged by its own
+  authors for individual-specific variation and the need for large-scale longitudinal study.
+- **McNiel's series is 25 dogs of one breed at one centre**, and its "separate primaries" reading is the
+  **authors' interpretation, not a clonality assay** — no sequencing established independence there.
+- **Three keys are affected as documented.** The audit does not establish that the other 19 are free of
+  the route, only that evidence was not sought or found for them. Absence of evidence is recorded as
+  such.
+- **No verdict, bar or arm was changed.** What is qualified is the completeness claim for three keys.
+- **The detection-and-excision instrument is named, not built.** Saying what quantity would govern the
+  route is not the same as modelling it, and this package does not yet model it.

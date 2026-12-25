@@ -11858,3 +11858,38 @@ same MEK inhibitor, so THE SPLIT IS NOT TOTAL -- different cell of origin, marke
 history, SHARED DRIVER PATHWAY. A split registry must carry that driver on both keys.
 
 SIX ROUTES REMAIN OPEN AND A SEVENTH IS NAMED THAT THE TAXONOMY DOES NOT HOLD. Twenty-one of twenty-two.
+
+
+## Report 380 — the unheld route is not histiocytic only
+
+Report 379 left unasked whether the unheld route is HS-specific. AGENTS.md invariant 7 permits a
+completeness claim only against a NAMED EXTERNAL TAXONOMY, so the route class was chased across the
+registry. IT IS NOT HS-SPECIFIC. AT LEAST THREE KEYS ARE AFFECTED.
+
+    histiocytic_sarcoma  PMID 42475297  n=38  divergent PTPN11 between a dog's own tumours, 24-45%
+    mct                  PMID 19754824  n=25  multiple cutaneous tumours in 14/25 predisposed pugs
+    mammary              PMID 41168812  n=1   WGS of 7 tumours from one dog, 2 benign + 5 malignant
+
+MCT: the principle predates Mottier by twenty years. McNiel 2006 -- pugs at OR 2.28 (95% CI 1.81-2.86),
+multiple cutaneous tumours in 56%, 94% of 64 tumours low/intermediate grade, concluding that MULTIPLE
+TUMOURS IN BREEDS WITH PREDISPOSITION MAY INDICATE SEPARATE PRIMARIES RATHER THAN ADVANCED STAGE DISEASE.
+Tamlin 2022 (n=220): multiple concurrent MCTs significantly predict outcome, and the endpoint itself is
+MCT-related death AND/OR A SECOND MCT DIAGNOSIS -- THE FIELD ALREADY SCORES A NEW PRIMARY AS AN EVENT.
+
+MAMMARY: Kim 2025 sequenced SEVEN tumours from ONE dog at 34.5X. Two benign, five malignant, with
+subtype-dependent somatic mutations (HECTD4, NIPBL) on a shared BRCA2/TP53 germline background.
+CONCURRENT BENIGN AND MALIGNANT TUMOURS CANNOT BE ONE CLONE DISSEMINATING.
+
+WHY THE TAXONOMY LACKS IT: the conjunction prices KILL RATES AGAINST A GROWTH RATE -- right for one
+lineage, both per-day. For recurrent de novo transformation THERE IS NO POPULATION TO OUT-PACE when it
+matters. The governing quantity is A DETECTION-AND-EXCISION LATENCY, not a kill rate. DIFFERENT
+QUANTITIES, DIFFERENT UNITS. THE FRAMEWORK LACKS THE INSTRUMENT, AND NO FASTER ARM SUPPLIES ONE.
+
+NO VERDICT IS FLIPPED. Only the COMPLETENESS CLAIM is qualified for those three keys.
+
+THE CONSEQUENCE IS NOT UNIFORM. McNiel's pugs: multiple primaries PROGNOSTICALLY BENIGN -- 64% living,
+12% dead of MCT, MEDIAN SURVIVAL NOT REACHED at 660 days median follow-up, each primary excisable. The
+row is governed by SURVEILLANCE AND LOCAL CONTROL, not by out-pacing growth. For HS, where each primary
+is lethal and disseminated, THE SAME ROUTE IS FAR GRAVER.
+
+Twenty-one of twenty-two.
