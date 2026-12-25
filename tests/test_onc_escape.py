@@ -46778,3 +46778,85 @@ def test_391_eradication_in_the_model_is_not_a_closure_because_the_course_is_not
     assert "EVERY AGENT REACHES IT AND NONE CAN BE GIVEN LONG ENOUGH" in verdict
     assert "SCHEDULING AND HEPATOPROTECTION RATHER THAN A NEW CYTOTOXIC" in verdict
     assert "MEASURABLE CANINE QUESTION" in verdict
+
+
+def test_392_removing_the_hepatotoxic_arm_changes_nothing_because_it_contributes_nothing():
+    """Report 392. Report 391's forward path was aimed at an arm that is already irrelevant here.
+
+    The surviving state is chemo-resistant and lomustine is defeated by chemo-resistance, so it delivers
+    exactly zero against it.
+    """
+    from canine_onc.escape.most_of_the_killing_is_unbuilt import (
+        REPORT_391_BLAMED_THE_WRONG_ARM,
+        most_of_the_killing_is_unbuilt,
+    )
+
+    found = most_of_the_killing_is_unbuilt()
+    assert found["the_hepatotoxic_arm_contributes"] == pytest.approx(0.0)
+    assert found["removing_the_hepatotoxic_arm_changes_the_kill"] is False
+    assert found["report_391_blamed_the_wrong_arm"] is True
+
+    text = REPORT_391_BLAMED_THE_WRONG_ARM
+    assert "IT CONTRIBUTES NOTHING TO THIS STATE IN THE FIRST PLACE" in text
+    assert "NOT A FORWARD PATH FOR THIS ROW" in text
+
+
+def test_392_the_licensed_tier_does_not_hold_the_state_it_loses_outright():
+    """Report 392. Licensed kill falls below the bar, so the state grows rather than slowly decaying.
+
+    This is the distinction TierContribution.holds_the_state exists to keep visible: a tier below the bar
+    does not lose slowly, it loses outright.
+    """
+    from canine_onc.escape.most_of_the_killing_is_unbuilt import (
+        THE_LICENSED_TIER_DOES_NOT_HOLD_THIS_STATE,
+        TierContribution,
+        most_of_the_killing_is_unbuilt,
+    )
+
+    found = most_of_the_killing_is_unbuilt()
+    assert found["licensed_kill"] == pytest.approx(0.0617, abs=1e-4)
+    assert found["licensed_net"] == pytest.approx(0.1283, abs=1e-4)
+    assert found["the_licensed_tier_holds_the_state"] is False
+    # Only the forward tier turns the net negative.
+    assert found["extended_kill"] == pytest.approx(0.2002, abs=1e-4)
+    assert found["extended_net"] == pytest.approx(-0.0102, abs=1e-4)
+    assert found["the_forward_tier_holds_the_state"] is True
+
+    assert "THE OVERFLOW IS THE ANSWER" in THE_LICENSED_TIER_DOES_NOT_HOLD_THIS_STATE
+
+    below = TierContribution("probe", 0.05, 0.19)
+    assert below.holds_the_state is False and below.net == pytest.approx(0.14)
+    with pytest.raises(ValueError):
+        TierContribution("bad", -1.0, 0.19)
+    with pytest.raises(ValueError):
+        TierContribution("bad", 0.1, 0.0)
+
+
+def test_392_most_of_the_killing_is_unbuilt_and_that_is_the_blocker():
+    """Report 392. 69% of the kill comes from agents that do not exist as canine therapeutics.
+
+    One forward arm alone exceeds the entire licensed tier, which is what vindicates report 333's refusal to
+    merge the two tiers.
+    """
+    from canine_onc.escape.most_of_the_killing_is_unbuilt import (
+        MOST_OF_THE_KILLING_IS_UNBUILT,
+        THE_ROW_IN_ONE_SENTENCE,
+        THE_TWO_TIER_DISCIPLINE_EARNED_ITS_KEEP,
+        most_of_the_killing_is_unbuilt,
+    )
+
+    found = most_of_the_killing_is_unbuilt()
+    assert found["unbuilt_portion_of_the_killing"] == pytest.approx(0.692, abs=1e-3)
+    assert found["biggest_single_contributor"] == "FORWARD quadruple checkpoint blockade"
+    assert found["biggest_single_contribution"] == pytest.approx(0.068, abs=1e-4)
+    assert found["one_forward_arm_beats_the_whole_licensed_tier"] is True
+    assert found["the_blocker_is_that_the_regimen_is_unbuilt"] is True
+    # Still nothing closed.
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    assert "69.2% OF THE KILLING" in MOST_OF_THE_KILLING_IS_UNBUILT
+    assert "ON ITS OWN EXCEEDS THE ENTIRE LICENSED TIER" in MOST_OF_THE_KILLING_IS_UNBUILT
+    assert "NEVER MERGED" in THE_TWO_TIER_DISCIPLINE_EARNED_ITS_KEEP
+    assert "TWO-THIRDS UNBUILT" in THE_TWO_TIER_DISCIPLINE_EARNED_ITS_KEEP
+    assert "IT IS THAT MOST OF THE REGIMEN IS UNBUILT" in THE_ROW_IN_ONE_SENTENCE

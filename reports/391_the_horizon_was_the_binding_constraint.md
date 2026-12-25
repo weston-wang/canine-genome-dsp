@@ -84,3 +84,10 @@ course is modelled as more of the same kill, which is optimistic. The 900-day fi
 duration that eradicates**, not a threshold: the true boundary lies between 720 and 900 days and was not
 bisected. Net values are computed at the surviving state's trait profile in the CNS compartment; other states
 decay faster. **No bar was changed, no flag changed, no arm added, and no route closed.**
+
+> **Refuted in part at report 392.** The deliverability argument here is aimed at the wrong arm: lomustine is
+> `defeated_by_chemo_resistance` and the surviving state is chemo-resistant, so it contributes EXACTLY ZERO to
+> this state -- deleting it changes the kill, the net, the residual and the eradicating duration not at all.
+> Hepatoprotection is a real clinical finding but NOT a forward path for this row. Worse, the licensed tier
+> delivers only 0.0617/day against a 0.190 bar, so in the deliverable tier the state GROWS; the slow-decay
+> residual described here exists only in the forward tier, which supplies 69.2% of the killing.

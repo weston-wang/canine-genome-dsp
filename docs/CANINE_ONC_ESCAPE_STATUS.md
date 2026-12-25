@@ -12279,3 +12279,40 @@ smaller ALT/AST/ALP/bilirubin rises, and "increases the likelihood of dogs compl
 course". So: maintenance/intermittent dosing holding net negative longer, organ protection preventing
 discontinuation, substitution of the hepatotoxic arm at equal rate. EACH A MEASURABLE CANINE QUESTION.
 CAVEAT: the sweep does NOT model resistance accumulating over 900 days, so a longer course is OPTIMISTIC.
+
+
+## Report 392 — most of the killing is unbuilt
+
+Report 391 blamed lomustine hepatotoxicity for the undeliverable 900-day course. EXECUTING THAT FORWARD PATH
+REFUTED IT, TWICE.
+
+FIRST: deleting lomustine leaves kill, net, residual@720d and shortest eradicating duration ALL IDENTICAL.
+The state is CHEMO-RESISTANT and lomustine is defeated_by_chemo_resistance, so IT CONTRIBUTES 0.0000/day.
+Hepatoprotection is real clinically but IS NOT A FORWARD PATH FOR THIS ROW.
+
+SECOND: the worst-draw decomposition (momp 0.50):
+    0.0680/day  FORWARD   quadruple checkpoint blockade
+    0.0340/day  FORWARD   triple adhesion blocker
+    0.0319/day  licensed  liposomal clodronate
+    0.0257/day  FORWARD   non-substrate cytotoxic
+    0.0190/day  FORWARD   alpha-emitter radioimmunotherapy
+    0.0108/day  licensed  MEK inhibitor (trametinib class)
+    0.0108/day  FORWARD   autophagy blocker
+
+    tier                       kill        net vs 0.190    holds the state?
+    licensed only              0.0617      +0.1283         NO -- IT GROWS
+    with forward candidates    0.2002      -0.0102         yes
+
+69.2% OF THE KILLING IS DONE BY AGENTS THAT DO NOT EXIST AS CANINE THERAPEUTICS, and ONE forward arm (0.0680)
+EXCEEDS THE ENTIRE LICENSED TIER (0.0617). Asking the licensed tier for a shortest eradicating duration
+OVERFLOWS the matrix exponential, because the state grows and NO DURATION ERADICATES IT. THE OVERFLOW IS THE
+ANSWER; report 391's slow-decay description belongs to the FORWARD TIER ALONE.
+
+REPORT 333'S TWO-TIER DISCIPLINE IS VINDICATED. Merged, this row reads as a slow-decay residual needing a
+longer course. Separated: IN THE DELIVERABLE TIER THE STATE ESCAPES OUTRIGHT, and the decay exists only in a
+tier that is TWO-THIRDS UNBUILT.
+
+THE ROW IN ONE SENTENCE: the licensed tier does not hold this state at all; the forward tier holds it only
+over a course longer than any canine evidence supports; the largest contributor is a quadruple checkpoint
+blockade that does not exist for dogs. THE BLOCKER IS NOT TOXICITY, NOT DURATION, NOT A MISSING MECHANISM --
+IT IS THAT MOST OF THE REGIMEN IS UNBUILT.

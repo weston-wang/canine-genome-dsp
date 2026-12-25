@@ -9404,3 +9404,16 @@ rather than measuring any dog.
   decay faster, so these are the least favourable figures, not typical ones.
 - **Eradication in the model is explicitly not treated as closure.** The route remains OPEN because the
   delivered course it would require is contradicted by canine prospective evidence (PMID 21689156).
+
+
+## Report 392 — additivity, the worst draw, and what "unbuilt" means
+
+- **The decomposition is per-arm kill computed in isolation and summed.** That is how the simulation composes
+  arms, so it inherits the **additivity and no-interaction** assumption report 042 flagged. This report does
+  not revisit it.
+- **Contributions are read at the worst-case apoptotic retention (0.50).** They are the least favourable
+  figures, not typical ones.
+- **"Unbuilt" follows the programme's own FORWARD marking.** It records that no licensed canine agent is
+  priced for that arm — **not** that no such agent could exist.
+- **Report 391's hepatoprotection forward path is withdrawn for this row** (the arm contributes zero here),
+  while remaining a real finding for lomustine courses generally.
