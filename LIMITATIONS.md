@@ -9267,3 +9267,18 @@ rather than measuring any dog.
 - **This is a model of compartment control, not tumour kinetics.** No arm rate enters it and none can.
 - **It prices nothing and closes nothing**, and it corrects report 380's benignity reading: a long
   timescale is not a closed route.
+
+
+## Report 382 — a real forward path, honestly bounded
+
+- **Sensitivities are per-test, not per-primary.** A surveillance programme repeats the test, so serial
+  sensitivity would exceed single-test sensitivity. **The limit argument does not depend on this** — no
+  finite number of imperfect tests reaches certainty — but the tabulated figures understate a repeated
+  programme.
+- **The 71.3% figure is for a seven-type set, not for histiocytic sarcoma alone.** No per-disease
+  sensitivity for HS is reported in the abstracts read here.
+- **The validations come from a single commercial developer, and all three cited reports share
+  authorship.** That is recorded as a concentration of evidence, not as a reason to discount it.
+- **The CFA25 clonal-haematopoiesis finding's clinical significance is explicitly left open by its own
+  authors.**
+- **No verdict, bar or arm was changed.** The route is reported OPEN for all three keys.

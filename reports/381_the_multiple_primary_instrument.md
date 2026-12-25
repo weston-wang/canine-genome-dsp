@@ -79,3 +79,8 @@ to 1/yr as a placeholder since no incidence-per-dog-year is in hand — **the ve
 either value**, but the tabulated timescales do. Independence between primaries is assumed, and a shared
 germline driver may correlate them. This is a model of **compartment control, not tumour kinetics**: no
 arm rate enters it and none can. **It prices nothing and closes nothing.**
+
+> **Given a forward path at report 382.** Canine multi-cancer liquid biopsy is validated in thousands of dogs
+> (PMID 35471999, PMID 38324993) and covers all three affected keys -- but cure factorises as detection times
+> curability, and a test moves only the first factor. For histiocytic sarcoma the second binds. And since the
+> condition is p = 1 exactly, NO FINITE SENSITIVITY CLOSES THE ROUTE.

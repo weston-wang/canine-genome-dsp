@@ -45814,3 +45814,101 @@ def test_381_the_verdict_is_boolean_and_report_380_is_corrected():
         CompartmentControl(
             disease="z", primaries_each_year=1.0, per_primary_cure=1.5, basis="b"
         )
+
+
+def test_382_the_forward_path_is_validated_deployed_and_covers_every_affected_key():
+    """Report 382. The unheld route's forward path is real, not theoretical.
+
+    The standing requirement on this work is that a forward path be buildable rather than speculative, so
+    the test asserts the validation scale and that each cohort's type set reaches one of the three keys
+    report 380 named.
+    """
+    from canine_onc.escape.the_forward_path_for_the_unheld_route import (
+        THE_PATH_IS_VALIDATED_AND_DEPLOYED,
+        THE_VALIDATION_COHORTS,
+        the_forward_path_for_the_unheld_route,
+    )
+
+    found = the_forward_path_for_the_unheld_route()
+    assert found["the_path_is_theoretical"] is False
+    assert found["validation_cohorts"] == 3
+    assert found["distinct_pmids"] == 2
+    assert found["every_cohort_covers_an_affected_key"] is True
+
+    # Thousands of dogs, and specificity above 98 per cent in every cohort.
+    assert sum(r.dogs for r in THE_VALIDATION_COHORTS) > 2000
+    for cohort in THE_VALIDATION_COHORTS:
+        assert cohort.specificity > 0.98
+
+    text = THE_PATH_IS_VALIDATED_AND_DEPLOYED
+    assert "CANcer Detection in Dogs" in text
+    assert "INCLUDE HISTIOCYTIC SARCOMA" in text
+    assert "MAST CELL TUMOUR AND MAMMARY GLAND" in text
+    assert "BEFORE THE ONSET OF CLINICAL SIGNS" in text
+
+
+def test_382_cure_factorises_so_a_test_cannot_be_the_whole_answer():
+    """Report 382. Detection is one factor of cure, and for histiocytic sarcoma it is not the binding one.
+
+    This is the mechanism: a test moves the detection factor while the curability factor is set by the
+    arms available, which report 378 showed do not reach the bar for this disease.
+    """
+    from canine_onc.escape.the_forward_path_for_the_unheld_route import (
+        CURE_FACTORISES_AND_A_TEST_ADDRESSES_ONE_FACTOR,
+        the_forward_path_for_the_unheld_route,
+    )
+
+    found = the_forward_path_for_the_unheld_route()
+    assert found["cure_factorises"] is True
+    assert found["a_test_addresses_only_detection"] is True
+    assert found["a_palpable_lesion_beats_the_test"] is True
+
+    text = CURE_FACTORISES_AND_A_TEST_ADDRESSES_ONE_FACTOR
+    assert "NOT A DETECTION PROBABILITY" in text
+    assert "ONLY THE FIRST FACTOR" in text
+    assert "WORSE AT FINDING A SKIN LUMP THAN LOOKING AT THE DOG" in text
+    assert "RAISES DETECTION, NOT CURE" in text
+
+
+def test_382_no_finite_sensitivity_closes_the_route():
+    """Report 382. Report 381's condition is certainty, which no test meets, and the cost is measured.
+
+    Raising sensitivity lengthens the timescale without changing the verdict, and the specificity cost
+    has a named canine mechanism rather than being a generic caveat.
+    """
+    from canine_onc.escape.the_forward_path_for_the_unheld_route import (
+        CERTAINTY_IS_THE_CONDITION_AND_NO_TEST_SUPPLIES_IT,
+        THE_SPECIFICITY_COST_IS_NAMED_AND_MEASURED,
+        DetectionValidation,
+        the_forward_path_for_the_unheld_route,
+    )
+
+    found = the_forward_path_for_the_unheld_route()
+    assert found["any_cohort_closes_the_route"] is False
+    assert found["best_sensitivity"] == pytest.approx(0.713)
+    # Better than a coin, and still missing well over a quarter of primaries.
+    assert found["best_sensitivity_misses"] == pytest.approx(0.287)
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    assert "NO FINITE SENSITIVITY CLOSES THE ROUTE" in CERTAINTY_IS_THE_CONDITION_AND_NO_TEST_SUPPLIES_IT
+    assert "LENGTHENS THE TIMESCALE" in CERTAINTY_IS_THE_CONDITION_AND_NO_TEST_SUPPLIES_IT
+
+    # Only certainty closes, so the boundary case must behave.
+    perfect = DetectionValidation(
+        pmid="x",
+        dogs=10,
+        sensitivity=1.0,
+        specificity=1.0,
+        type_set="hypothetical",
+        covers_an_affected_key=True,
+    )
+    assert perfect.closes_the_route_alone is True
+    assert perfect.missed_fraction == 0.0
+
+    # The false-positive mechanism is canine, measured, and persistent.
+    assert found["clonal_haematopoiesis_is_a_named_false_positive"] is True
+    cost = THE_SPECIFICITY_COST_IS_NAMED_AND_MEASURED
+    assert "4870" in cost
+    assert "2.6%" in cost
+    assert "A PERSISTENT CLONAL SIGNAL" in cost and "NOT THE TUMOUR" in cost

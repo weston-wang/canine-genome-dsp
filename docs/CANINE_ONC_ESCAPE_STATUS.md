@@ -11932,3 +11932,38 @@ completely. NO SURVEILLANCE PROGRAMME SUPPLIES THAT: detection has a floor set b
 detectability, and some primaries are disseminated when they first declare themselves.
 
 OPEN for all three keys report 380 named. It PRICES NOTHING and CLOSES NOTHING.
+
+
+## Report 382 — the forward path for the unheld route
+
+Reports 379-381 added the route, spread it across three keys, and proved closure needs p = 1. None gave it
+a forward path. THIS DOES -- and shows why it is not enough.
+
+THE PATH IS DEPLOYED, NOT SPECULATIVE:
+    PMID 35471999 (Flory 2022, PLoS One), CANDiD -- 1358 enrolled / 1100 analysed, SENS 54.7%
+        (95% CI 49.3-60.0) at SPEC 98.5% (97.0-99.3); 85.4% for the three most aggressive; 61.9% for the
+        eight most common, A SET INCLUDING MAST CELL TUMOUR AND MAMMARY GLAND CARCINOMA; 30 types
+        detected; CANCER SIGNAL IN FOUR PRESUMABLY CANCER-FREE DOGS BEFORE CLINICAL SIGNS.
+    PMID 38324993 (Flory 2024, JAVMA) -- 1947 dogs, seven predefined types INCLUDING HISTIOCYTIC SARCOMA,
+        SENS 71.3% at SPEC 98.7% in a 595-dog testing set.
+The instrument report 380 called missing EXISTS, IS VALIDATED IN THOUSANDS OF DOGS, AND COVERS ALL THREE
+AFFECTED KEYS.
+
+WHY IT STILL DOES NOT CLOSE. Report 381's p is NOT a detection probability; it factorises:
+    p = P(detected while still curable) x P(cured once detected)
+A LIQUID BIOPSY ADDRESSES ONLY THE FIRST FACTOR.
+  * cutaneous MCT: second factor high (excision), but 61.9% sensitivity is WORSE AT FINDING A SKIN LUMP
+    THAN LOOKING AT THE DOG. LIQUID BIOPSY HELPS WHERE LESIONS ARE OCCULT, NOT WHERE THEY ARE PALPABLE.
+  * histiocytic sarcoma: the second factor BINDS. Report 378 -- no systemic arm reaches the bar. EARLIER
+    DETECTION WITHOUT A CURATIVE THERAPY RAISES DETECTION, NOT CURE.
+
+AND THE CONDITION IS CERTAINTY. p = 1 EXACTLY. Any sensitivity below one leaves a positive expected number
+of uncured primaries growing without bound in the horizon. NO FINITE SENSITIVITY CLOSES THE ROUTE;
+raising it LENGTHENS THE TIMESCALE.
+
+THE SPECIFICITY COST IS MEASURED: PMID 37505860 (Kruglyak 2023, Vet Sci), 4870 dogs -- CNVs confined to
+WBC genomic DNA, absent from matched plasma cfDNA and tumour tissue, in 126 dogs (2.6%, 95% CI 2.2-3.1),
+commoner in older dogs, PERSISTENT IN OVER 70%, recurrent partial loss on CFA25. Canine age-related clonal
+haematopoiesis: A PERSISTENT CLONAL SIGNAL THAT IS NOT THE TUMOUR. A surveillance programme INHERITS IT.
+
+OPEN for all three keys. It PRICES NOTHING and CLOSES NOTHING.
