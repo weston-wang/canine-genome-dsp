@@ -68,3 +68,9 @@ reports 348–357b. The orthogonality is an observation about this package's cur
 general claim about oncology. And the correction above is of a claim made four reports ago in this same
 session — **the mechanism that let it through was asserting an impossibility without re-reading what
 the package already held.**
+
+> **This audit omitted the forward layer; corrected at report 373.** It ran the base arm sets alone, so
+> its sixteen-open-route finding described a program nobody proposes. With `extend_with_forward_candidates`
+> applied, traversed routes fall from 119 to 6 and FIFTEEN of the sixteen diseases go to zero, leaving
+> histiocytic sarcoma alone -- and that residual is a 0.01/day margin against a bar report 348 called
+> contradicted, not a missing mechanism. The row is still reported OPEN at the assigned bar.

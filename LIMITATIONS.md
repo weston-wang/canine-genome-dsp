@@ -9127,3 +9127,21 @@ rather than measuring any dog.
   general claim about oncology.
 - **Zero open simulated routes is not closure.** CTVT's row stays OPEN, and the sixteen diseases with
   open routes are reported open. No verdict changes.
+
+
+## Report 373 — the forward layer, and what the residual is not
+
+- **Report 372's audit omitted the forward layer.** It ran base arm sets only, so its
+  sixteen-open-route finding described a program nobody proposes. Applied, 119 traversed routes become
+  6 and fifteen diseases go to zero.
+- **The fifteen rescued diseases are "not traversed at 96 draws," not proven closed.** A rarer
+  traversal would not appear at this sampling.
+- **The forward arms carry the rates reports 280–283 assigned them**, and every limitation of those
+  prices propagates into this result.
+- **The residual is a margin, not a missing mechanism.** Histiocytic sarcoma's fastest program arm
+  exceeds its bar by 0.01/day, and every forward arm is slower than the bar, so the layer cannot help.
+- **The sweep tests six candidate bars, not a continuum.** The cliff's exact location between 0.170 and
+  0.190 is unresolved.
+- **The residual bar is one report 348 called contradicted by 2.11×, and it has not been lowered.**
+  Relaxing a bar until a route closes is the sub-bar promotion invariant 7 refuses. Histiocytic
+  sarcoma's six routes are reported OPEN at the assigned bar.

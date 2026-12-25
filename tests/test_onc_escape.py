@@ -44935,3 +44935,99 @@ def test_372_report_371s_impossibility_claim_is_withdrawn_in_the_code():
     assert "not a closure verdict" in guard
     assert "invariant 7" in guard
     assert "NO VERDICT CHANGES HERE" in guard
+
+
+def test_373_the_forward_layer_closes_fifteen_of_the_sixteen_report_372_left_open():
+    """Report 373. Report 372's audit omitted the forward layer; applied, almost everything closes.
+
+    The forward candidate arms are the package's proposal, so an audit that deletes them describes a
+    program nobody advances. The test asserts the layer's effect is large and that exactly one disease
+    survives it, since both halves of that claim carry the report.
+    """
+    from canine_onc.escape.the_forward_layer_was_left_out import (
+        REPORT_372_LEFT_THE_FORWARD_LAYER_OUT,
+        compare_with_and_without_the_forward_layer,
+        the_forward_layer_was_left_out,
+    )
+
+    found = the_forward_layer_was_left_out(draws=48)
+    assert found["diseases"] == 22
+    assert found["forward_arms_in_the_layer"] == 6
+
+    # The layer must do real work, not cosmetic work.
+    assert found["traversed_with_the_layer"] < found["traversed_without_the_layer"] / 10
+    assert len(found["rescued_by_the_layer"]) == 15
+    assert found["still_traversing"] == ("histiocytic_sarcoma",)
+
+    rows = compare_with_and_without_the_forward_layer(draws=48)
+    # A disease the layer rescues must genuinely have been traversed before it.
+    for row in rows:
+        if row.rescued_by_the_layer:
+            assert row.open_without_the_layer > 0
+            assert row.open_with_the_layer == 0
+        # The layer must never make a disease worse.
+        assert row.open_with_the_layer <= row.open_without_the_layer
+
+    assert "WAS NEVER APPLIED" in REPORT_372_LEFT_THE_FORWARD_LAYER_OUT
+    assert "a program nobody proposes" in REPORT_372_LEFT_THE_FORWARD_LAYER_OUT
+
+
+def test_373_the_residual_is_a_cliff_at_one_bar_not_a_gradient():
+    """Report 373. Histiocytic sarcoma closes at every swept bar below its assigned one.
+
+    If the residual degraded gradually it would indicate a missing mechanism. Failing only at the
+    highest value, while every forward arm is slower than that value, indicates a margin problem --
+    and the distinction decides what would have to be built to close it.
+    """
+    from canine_onc.escape.forward_candidate_arms import FORWARD_CANDIDATE_ARMS
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_forward_layer_was_left_out import (
+        THE_RESIDUAL_IS_A_MARGIN_NOT_A_MECHANISM,
+        sweep_the_residual_disease,
+        the_forward_layer_was_left_out,
+    )
+
+    bar = growth_bar_for("histiocytic_sarcoma")
+    sweep = sweep_the_residual_disease(draws=48)
+
+    # Every bar below the assigned one must close; the assigned one must not.
+    assert all(count == 0 for value, count in sweep.items() if value < bar)
+    assert sweep[bar] > 0
+
+    found = the_forward_layer_was_left_out(draws=48)
+    assert found["the_residual_fails_only_at_the_assigned_bar"] is True
+
+    # The mechanism of the failure: no forward arm reaches the bar, so the layer cannot help.
+    assert found["every_forward_arm_is_slower_than_the_residual_bar"] is True
+    assert max(a.kill_per_day for a in FORWARD_CANDIDATE_ARMS) < bar
+
+    text = THE_RESIDUAL_IS_A_MARGIN_NOT_A_MECHANISM
+    assert "CLIFF, NOT A GRADIENT" in text
+    assert "CANNOT RESCUE THIS ONE" in text
+    assert "FASTER THAN ANY THIS PACKAGE HAS PRICED" in text
+
+
+def test_373_a_disputed_bar_is_not_a_licence_to_lower_it():
+    """Report 373. The residual rests on the bar report 348 called contradicted -- and it stays.
+
+    This is the test that matters most, because the temptation it guards against is real: the one open
+    row in the whole program would close if a threshold this package already disputes were relaxed.
+    AGENTS.md invariant 7 structurally refuses sub-bar closure, and a disputed bar does not exempt it.
+    """
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_forward_layer_was_left_out import (
+        LOWERING_THE_BAR_IS_STILL_REFUSED,
+        the_forward_layer_was_left_out,
+    )
+
+    found = the_forward_layer_was_left_out(draws=48)
+    # The row must be reported open, at the assigned bar, unreduced.
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+    assert found["residual_bar"] == growth_bar_for("histiocytic_sarcoma")
+
+    refusal = LOWERING_THE_BAR_IS_STILL_REFUSED
+    assert "CONTRADICTED BY THE LITERATURE" in refusal
+    assert "NOT A LICENCE TO" in refusal
+    assert "invariant 7" in refusal
+    assert "fitting the threshold to the desired verdict" in refusal
+    assert "REPORTED OPEN AT THE ASSIGNED BAR" in refusal

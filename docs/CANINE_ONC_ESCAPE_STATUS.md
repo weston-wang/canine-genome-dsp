@@ -11601,3 +11601,37 @@ from the shared table (report 316 shipped an aggregate that ignored it) and that
 NOT CLAIMED: CTVT'S ROW STAYS OPEN. Zero open SIMULATED routes is not a closure verdict -- invariant 7
 needs bar-meeting evidence per NAMED route, which a non-traversing simulation does not supply. The 16
 open-route diseases are reported OPEN. NO VERDICT CHANGES.
+
+
+## Report 373 — the forward layer was left out of report 372's audit
+
+Report 372 reported SIXTEEN DISEASES CARRYING OPEN ROUTES. It ran the base arm sets alone. THE FORWARD
+LAYER (six buildable candidate arms, reports 280-283) WAS NEVER APPLIED -- an audit of a program nobody
+proposes. Second omission in two reports; the exact failure the program was warned against.
+
+  routes traversed, base programs            119
+  routes traversed, with the forward layer     6
+  diseases open -> zero                       15
+  diseases still carrying a route              1
+
+RESCUED (15): agasaca, gastric_intestinal_carcinoma, hemangiosarcoma, hepatocellular_carcinoma,
+insulinoma, lymphoma, mammary, mct, melanoma, multiple_myeloma, nasal_carcinoma, oral_scc,
+osteosarcoma, soft_tissue_sarcoma, urothelial.
+
+THE SINGLE RESIDUAL: histiocytic sarcoma, six routes (L1, L3, L6, L7, L8, L10). Its bar is 0.190/day,
+the fastest of the 22; the fastest arm in its own program is 0.20/day -- a MARGIN OF 0.01/DAY that
+stochastic draws cross. EVERY FORWARD ARM TOPS OUT AT 0.13/DAY, BELOW THE BAR, so the layer that
+rescued fifteen CANNOT rescue this one: too-slow arms do not raise the ceiling.
+
+A CLIFF, NOT A GRADIENT:
+    bar    0.090  0.110  0.130  0.150  0.170  0.190
+    open       0      0      0      0      0      6
+
+THE UNCOMFORTABLE PART: that bar is the one REPORT 348 CALLED CONTRADICTED (2.11x). The single open row
+in the whole program rests on the one threshold this package already disputes. THAT IS NOT A LICENCE TO
+LOWER IT -- relaxing a bar until a route closes IS the sub-bar promotion invariant 7 refuses, and a
+disputed bar does not change what lowering it HERE would be: fitting the threshold to the verdict.
+
+HISTIOCYTIC SARCOMA'S SIX ROUTES ARE REPORTED OPEN AT THE ASSIGNED BAR. A test asserts the refusal.
+
+What closes it is AN ARM FASTER THAN ANY THIS PACKAGE HAS PRICED -- what to build, not what is known.
