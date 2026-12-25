@@ -11999,3 +11999,38 @@ AND MAKES THE VERDICT TABLE WORSE.
 NOT SHIPPED. The split must wait for either a derived ceiling or an explicit undecidable marker the closure
 machinery honours. NAMING THE TRAP IS THE DELIVERABLE; WALKING INTO IT IS NOT. No bar changed, no verdict
 flipped, NO ROUTE CLOSED.
+
+
+## Report 384 — the CTVT residual was mis-stated
+
+Four reports carried CTVT as LACKING A COHORT MEDIAN PROGRESSION ANCHOR. Two unread open-access full texts
+settle the thread by showing THE RESIDUAL WAS THE WRONG THING TO BE CARRYING.
+
+A PROGRESSION OBSERVATION DOES EXIST. PMID 30117719 (Kanca 2018, Vet Med Sci), 21 female dogs: dogs "were
+housed ... for an acclimatisation period of 2 weeks and the tumours were REGARDED AS PROGRESSING BASED ON
+INCREASING SIZE DURING ACCLIMATISATION PERIOD". A PROSPECTIVE, FOURTEEN-DAY, UNTREATED PROGRESSION WINDOW
+IN 21 DOGS. Report 376's "zero progression endpoints" was RIGHT ABOUT ENDPOINTS, WRONG AS A CLAIM ABOUT THE
+LITERATURE: here progression is AN INCLUSION CRITERION, never searched for. NARROWED, NOT WITHDRAWN.
+
+IT STILL YIELDS NO RATE. The inversion needs A MAGNITUDE OVER A DURATION. Kanca gives the duration and the
+direction, NOT THE AMOUNT. No fold change, no logarithm to divide. A REPORTING LIMIT, NOT A BIOLOGICAL ONE.
+
+NO SINGLE GROWTH RATE IS WELL DEFINED. PMID 10805977 (Gonzalez 2000, J Comp Pathol), 11 dogs biopsied in
+growth phase and in regression: TUMOUR CELL PROLIFERATION CEASED, apoptosis rose, leucocytes and T
+lymphocytes rose, parenchyma collapsed, fibrosis rose -- SIMILAR TO SPONTANEOUS REGRESSION, implicating
+TUMOUR IMMUNITY. With Kanca's three-phase natural history, CTVT's growth quantity is POSITIVE, THEN ~ZERO,
+THEN NEGATIVE. A GROWTH BAR IS A CEILING ON A STATIONARY POSITIVE RATE. A SINGLE CEILING IS THE WRONG
+INSTRUMENT FOR A TUMOUR THAT SELF-RESOLVES.
+
+AND NONE OF IT WAS LOAD BEARING:
+    bar probed   fastest arm   clears?   margin    routes open
+      0.03          0.260        yes     +0.230      NONE
+      0.09          0.260        yes     +0.170      NONE
+      0.15          0.260        yes     +0.110      NONE
+      0.30          0.260        NO      -0.040      NONE
+Sharper than an arm-versus-bar comparison: the fastest arm FALLS SHORT OF THE TOP PROBE AND NO ROUTE OPENS
+THERE EITHER, closure turning on the WHOLE arm set and the two-compartment dynamics. THE MISSING ANCHOR
+WOULD NOT MOVE A SINGLE ROUTE. A PROVENANCE GAP IN A BAR'S DERIVATION, NOT A DECISION GAP.
+
+THE PROGRAMME'S LOAD-BEARING RESIDUAL IS ONE ROW, NOT TWO. No bar changed, no verdict flipped, NO ROUTE
+CLOSED.

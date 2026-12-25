@@ -9297,3 +9297,17 @@ rather than measuring any dog.
   undecidable marker the closure machinery honours. Shipping it as a registry edit alone would close the
   programme's last open row on a fallback constant.
 - **No bar was changed, no verdict flipped, and no route closed.**
+
+
+## Report 384 — a sensitivity analysis, not a measurement
+
+- **The fourteen-day window is read from a methods paragraph describing an acclimatisation period**, not
+  from a study designed to measure progression. The authors report direction without magnitude and **no
+  size data are given**, so no rate follows from it.
+- **Gonzalez's regression biopsies are from vincristine-induced regression**, which the authors compare to
+  spontaneous regression rather than measure alongside it. The sign change in the growth quantity is
+  therefore **well evidenced for treated regression and inferred for spontaneous**.
+- **The bar sweep imposes bars on CTVT's existing arm set and does not re-derive one.** It is a
+  **sensitivity analysis, not a measurement**, and its top probe is deliberately beyond plausibility.
+- **This corrects the programme's account of itself, not a verdict.** CTVT's routes were and remain closed;
+  the load-bearing residual is **one row, not two**.

@@ -62,3 +62,8 @@ though the sampled contamination rate makes a targeted yield unlikely. The five 
 package has inventoried, not every CTVT paper ever published. The endpoint shapes are read from
 abstracts. **The claim is about the shape of the available literature, not about what is biologically
 knowable** — and it closes the search, not the route.
+
+> **Narrowed at report 384.** PMID 30117719 records a PROSPECTIVE, FOURTEEN-DAY, UNTREATED PROGRESSION WINDOW
+> in 21 dogs, as an INCLUSION CRITERION rather than an endpoint -- an object these seventeen angles never
+> searched for. The count of zero progression ENDPOINTS stands; the claim that the literature holds no
+> untreated progression observation does not. The window is unquantified, so it still yields no rate.

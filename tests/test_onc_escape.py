@@ -46009,3 +46009,98 @@ def test_383_the_honest_consequence_is_two_open_rows_and_no_registry_edit():
         HistiocyticSplitRow(
             entity="x", marker="  ", bar=0.1, bar_is_an_observation=False, basis="b"
         )
+
+
+def test_384_an_untreated_progression_window_exists_but_was_never_quantified():
+    """Report 384. Report 376's inventory missed an inclusion criterion, which is a different object.
+
+    The window is real and prospective, and it still yields no rate, because inverting the burden
+    relation needs a magnitude over a duration and only the duration was reported.
+    """
+    from canine_onc.escape.the_ctvt_residual_was_mis_stated import (
+        A_PROGRESSION_OBSERVATION_DOES_EXIST,
+        REPORT_376_IS_NARROWED_NOT_WITHDRAWN,
+        the_ctvt_residual_was_mis_stated,
+    )
+
+    found = the_ctvt_residual_was_mis_stated()
+    assert found["dogs_in_the_untreated_window"] == 21
+    assert found["untreated_window_span"] == pytest.approx(14.0)
+    # Documented, prospective -- and unquantified, so no rate follows.
+    assert found["the_window_was_quantified"] is False
+    assert found["a_rate_can_be_inverted_from_it"] is False
+
+    # Narrowed, not withdrawn: the structural argument about therapeutic series survives.
+    assert found["report_376_is_narrowed"] is True
+    assert found["report_376_is_withdrawn"] is False
+    assert "INCLUSION CRITERION" in REPORT_376_IS_NARROWED_NOT_WITHDRAWN
+    assert "RIGHT ABOUT " in REPORT_376_IS_NARROWED_NOT_WITHDRAWN
+
+    text = A_PROGRESSION_OBSERVATION_DOES_EXIST
+    assert "PMID 30117719" in text
+    assert "FOURTEEN-DAY, UNTREATED PROGRESSION WINDOW" in text
+    assert "A REPORTING LIMIT, NOT A BIOLOGICAL ONE" in text
+
+
+def test_384_the_growth_quantity_changes_sign_so_a_ceiling_is_the_wrong_instrument():
+    """Report 384. Proliferation was measured to cease in regression, so no stationary rate exists.
+
+    This is the mechanism behind seventeen failed search angles: the quantity is not well defined for a
+    tumour that self-resolves, rather than merely unmeasured.
+    """
+    from canine_onc.escape.the_ctvt_residual_was_mis_stated import (
+        NO_SINGLE_GROWTH_QUANTITY_IS_WELL_DEFINED,
+        the_ctvt_residual_was_mis_stated,
+    )
+
+    found = the_ctvt_residual_was_mis_stated()
+    assert found["proliferation_ceases_in_regression"] is True
+    assert found["the_growth_quantity_changes_sign"] is True
+    assert found["a_single_ceiling_is_the_right_instrument"] is False
+
+    text = NO_SINGLE_GROWTH_QUANTITY_IS_WELL_DEFINED
+    assert "PMID 10805977" in text
+    assert "TUMOUR CELL PROLIFERATION CEASED" in text
+    assert "POSITIVE, THEN " in text and "NEGATIVE" in text
+    assert "MEASURED " in text and "HISTOLOGICALLY" in text
+    assert "WRONG INSTRUMENT FOR A TUMOUR" in text
+
+
+def test_384_the_verdict_is_invariant_across_the_sweep_so_the_anchor_decides_nothing():
+    """Report 384. The sweep's result is negative and is stronger than an arm-versus-bar comparison.
+
+    The fastest arm does NOT clear the top probe, and no route opens there regardless, so closure does
+    not rest on a single arm's margin and the missing anchor is not load bearing.
+    """
+    from canine_onc.escape.the_ctvt_residual_was_mis_stated import (
+        THE_ANCHOR_WAS_NEVER_LOAD_BEARING,
+        THE_BAR_SWEEP,
+        BarProbe,
+        the_ctvt_residual_was_mis_stated,
+    )
+
+    found = the_ctvt_residual_was_mis_stated()
+    assert found["bars_probed"] == 4
+    assert found["bar_span_probed"] == (pytest.approx(0.03), pytest.approx(0.30))
+    assert found["fastest_arm"] == pytest.approx(0.26)
+
+    # The honest reading: three of four probes are cleared, and the top one is not.
+    assert found["bars_the_fastest_arm_clears"] == 3
+    assert found["the_fastest_arm_clears_every_probed_bar"] is False
+    assert found["shortfall_at_the_top_probe"] == pytest.approx(0.04)
+    # And the verdict holds anyway.
+    assert found["the_verdict_is_invariant_across_the_sweep"] is True
+    assert found["the_anchor_would_move_a_route"] is False
+    assert found["load_bearing_residual_rows"] == 1
+    assert found["routes_closed_by_this_report"] == 0
+
+    assert THE_BAR_SWEEP[-1].the_arm_clears_the_bar is False
+    assert THE_BAR_SWEEP[0].the_arm_clears_the_bar is True
+
+    text = THE_ANCHOR_WAS_NEVER_LOAD_BEARING
+    assert "A PROVENANCE GAP" in text
+    assert "NOT A DECISION GAP" in text
+    assert "ONE ROW, NOT TWO" in text
+
+    with pytest.raises(ValueError):
+        BarProbe(bar=0.0, fastest_arm=0.1)
