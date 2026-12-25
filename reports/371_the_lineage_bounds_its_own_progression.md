@@ -83,3 +83,9 @@ it, and a reader who disputes the range disputes the bound proportionally. The i
 ended by regression and treatment, so it bounds the *shorter* of those times — which keeps the
 inequality safe but makes **the bound loose**. Dog demography varies by country, and a single global `c`
 is a simplification of a quantity that is certainly heterogeneous. **Nothing here closes a route.**
+
+> **This report's impossibility claim is WITHDRAWN at report 372.** An untreated progressive CTVT cohort
+> EXISTS: Amber 1990 (PMID 2366223) reports six untreated controls, all progressing, none remitting.
+> Report 357b had already documented it. The real obstacle is ENDPOINT SHAPE -- response at a fixed
+> six-week horizon rather than time to an event -- a reporting-convention gap that is RECOVERABLE.
+> The persistence bound below never depended on the impossibility claim and stands unchanged.

@@ -9109,3 +9109,21 @@ rather than measuring any dog.
   CTVT cohort cannot ethically be assembled and would not be monotonic if it were; that is a statement
   about study design, not a claim that nothing further can be learned about CTVT.
 - **This closes no route and changes no verdict.**
+
+
+## Report 372 — a withdrawn claim, and the limits of the audit
+
+- **Report 371's impossibility claim is withdrawn.** It asserted that no untreated progressive CTVT
+  cohort could exist. Amber 1990 (PMID 2366223) published one: six untreated controls, all progressing,
+  no spontaneous remission. The real obstacle is **endpoint shape** — response at a fixed six-week
+  horizon rather than time to an event — which is a reporting-convention gap and is **recoverable**.
+- **The mechanism that let the error through was asserting an impossibility without re-reading what
+  the package already held.** Report 357b had the refuting cohort and the correct diagnosis.
+- **The audit runs at 96 draws per disease.** A traversal rarer than that will not appear, so
+  membership of the closing set is a **floor on open routes, not proof of none**.
+- **The anchor axis inherits every limitation of the underlying medians**, which mix treatment-naive
+  and pre-treated dogs across reports 348–357b.
+- **The orthogonality of the two axes is an observation about this package's current contents**, not a
+  general claim about oncology.
+- **Zero open simulated routes is not closure.** CTVT's row stays OPEN, and the sixteen diseases with
+  open routes are reported open. No verdict changes.

@@ -44787,17 +44787,17 @@ def test_371_running_the_bound_backwards_refutes_a_fast_ctvt():
         transmission_intensity_implied_by(0.0)
 
 
-def test_371_the_measurement_is_refused_as_unobtainable_not_merely_missing():
-    """Report 371. The row stays open, and the reason is recorded as structural, not bibliographic.
+def test_371_the_row_stays_open_and_the_obstacle_is_stated_correctly():
+    """Reports 371 and 372. The row stays open, and the obstacle is endpoint shape, not impossibility.
 
-    AGENTS.md invariant 7 forbids promoting an open route, and makes "not demonstrated in dogs" not
-    itself a gap. This report's whole point is that the missing interval is unobtainable because the
-    disease is treatable and its course is non-monotonic -- so the module must say so and must not
+    Report 371 first claimed the measurement was structurally unobtainable. Report 372 corrected that:
+    an untreated progressive CTVT cohort exists in the literature, and what is missing is time-to-event
+    reporting. The module must carry the correction rather than the original claim, and must still not
     claim a median.
     """
     from canine_onc.escape.the_lineage_bounds_its_own_progression import (
-        AN_UNTREATED_COHORT_CANNOT_BE_ASSEMBLED,
         THE_LINEAGE_WOULD_HAVE_GONE_EXTINCT,
+        THE_OBSTACLE_IS_ENDPOINT_SHAPE_NOT_IMPOSSIBILITY,
         WHAT_THE_PERSISTENCE_ARGUMENT_DOES_NOT_SUPPLY,
         the_lineage_bounds_its_own_progression,
     )
@@ -44806,13 +44806,17 @@ def test_371_the_measurement_is_refused_as_unobtainable_not_merely_missing():
     assert found["a_cohort_median_was_obtained"] is False
     assert found["open_rows"] == ("ctvt",)
 
-    why = AN_UNTREATED_COHORT_CANNOT_BE_ASSEMBLED
-    assert "VINCRISTINE WORKS" in why
-    assert "NOT MONOTONIC" in why
-    assert "BIFURCATES" in why
-    # The structural reading must be explicit, since earlier reports implicitly treated it as a gap.
-    assert "MOST TREATABLE OF THE 22" in why
-    assert "not a gap in the literature" in why
+    why = THE_OBSTACLE_IS_ENDPOINT_SHAPE_NOT_IMPOSSIBILITY
+    # Report 372 corrected this module's first claim; the correction must stay visible in the code.
+    assert "THAT CLAIM WAS WRONG" in why
+    assert "SIX UNTREATED" in why and "ALL PROGRESSED" in why
+    assert "MAJORITY-PROGRESSING CTVT POPULATION IS DOCUMENTED" in why
+    assert "ENDPOINT SHAPE" in why
+    assert "NOT AN ONTOLOGICAL ONE" in why
+    assert "RECOVERABLE" in why
+    # And the two surviving facts must not be allowed to re-imply impossibility.
+    assert "unlikely to be REPEATED" in why
+    assert "AMBER'S SIX CONTROLS DID NOT" in why
 
     extinct = THE_LINEAGE_WOULD_HAVE_GONE_EXTINCT
     assert "WOULD HAVE GONE EXTINCT" in extinct
@@ -44824,3 +44828,110 @@ def test_371_the_measurement_is_refused_as_unobtainable_not_merely_missing():
     assert "NOT" in limit and "MEASURED IN DOGS" in limit
     assert "the bound is loose" in limit
     assert "closes a route" in limit
+
+
+def test_372_the_two_axes_are_close_to_orthogonal_and_both_are_reported():
+    """Report 372. Median anchors and open routes measure different things.
+
+    'Twenty-one of twenty-two' counts anchors. Running every program at its own bar shows the disease
+    without an anchor is also one of the few that close, while every disease carrying open routes has
+    an anchor. If those two facts ever stopped holding the single-number framing would be defensible
+    again, so the test asserts the orthogonality rather than the counts.
+    """
+    from canine_onc.escape.the_completion_metric_measured_one_axis import (
+        BOTH_AXES_ARE_REPORTED_AND_NEITHER_SUBSTITUTES,
+        the_completion_metric_measured_one_axis,
+    )
+
+    found = the_completion_metric_measured_one_axis(draws=48)
+    assert found["diseases"] == 22
+    assert found["arms"] == 80
+    assert found["with_median_anchor"] == 21
+    assert found["without_median_anchor"] == ("ctvt",)
+
+    # The orthogonality claim, which is the report's finding.
+    assert found["every_disease_with_open_routes_has_an_anchor"] is True
+    assert found["the_unanchored_disease_also_closes"] is True
+    # And the unanchored disease must genuinely be among those that close.
+    assert "ctvt" in found["closing_in_simulation"]
+    assert found["carrying_open_routes"] > len(found["closing_in_simulation"])
+
+    text = BOTH_AXES_ARE_REPORTED_AND_NEITHER_SUBSTITUTES
+    assert "says nothing about closure" in text
+    assert "ORTHOGONAL" in text
+    assert "WEAKEST EVIDENCE" in text and "MOST OPEN ROUTES" in text
+
+
+def test_372_the_audit_runs_the_programs_rather_than_restating_a_table():
+    """Report 372. A typed table drifts from the code; this package has shipped that defect once.
+
+    Report 316 found the aggregate ignoring the per-disease bar table entirely. So the audit must
+    read each disease's bar from the same function the simulation uses, and the row count must follow
+    the registry rather than a literal.
+    """
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+    from canine_onc.escape.the_completion_metric_measured_one_axis import (
+        DiseaseRow,
+        audit_every_disease_on_both_axes,
+    )
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    rows = audit_every_disease_on_both_axes(draws=48)
+    assert len(rows) == len(PROGRAM_ARM_SETS)
+
+    for row in rows:
+        # The bar must come from the shared table, not from a literal in this module.
+        assert row.bar == growth_bar_for(row.disease)
+        assert row.arms == len(PROGRAM_ARM_SETS[row.disease]().arms)
+        assert row.closes_in_simulation == (row.open_routes == 0)
+
+    # The bars must still span a real range, or the per-disease table is being ignored again.
+    bars = {row.bar for row in rows}
+    assert len(bars) >= 5
+    assert max(bars) > 5 * min(bars)
+
+    import pytest
+
+    with pytest.raises(ValueError):
+        DiseaseRow(disease="x", bar=0.03, arms=0, open_routes=0, has_median_anchor=True)
+    with pytest.raises(ValueError):
+        DiseaseRow(disease="x", bar=0.03, arms=1, open_routes=-1, has_median_anchor=True)
+
+
+def test_372_report_371s_impossibility_claim_is_withdrawn_in_the_code():
+    """Report 372. The correction must live in the code, not only in a markdown report.
+
+    Report 371 claimed no untreated progressive CTVT cohort could exist. Report 357b had already
+    documented Amber 1990's six untreated controls, all progressing with no spontaneous remission. The
+    withdrawal has to be visible where the claim was made, and the row must stay open regardless.
+    """
+    from canine_onc.escape.the_completion_metric_measured_one_axis import (
+        REPORT_371_OVERSTATED_AND_IS_CORRECTED_HERE,
+        WHAT_ZERO_OPEN_ROUTES_DOES_NOT_MEAN,
+        the_completion_metric_measured_one_axis,
+    )
+    from canine_onc.escape.the_lineage_bounds_its_own_progression import (
+        THE_OBSTACLE_IS_ENDPOINT_SHAPE_NOT_IMPOSSIBILITY,
+    )
+
+    found = the_completion_metric_measured_one_axis(draws=48)
+    assert found["report_371_impossibility_claim_withdrawn"] is True
+    # The row stays open whatever the simulation says.
+    assert found["open_rows"] == ("ctvt",)
+
+    # Both modules must carry the correction, since either could be read alone.
+    for text in (
+        REPORT_371_OVERSTATED_AND_IS_CORRECTED_HERE,
+        THE_OBSTACLE_IS_ENDPOINT_SHAPE_NOT_IMPOSSIBILITY,
+    ):
+        assert "WRONG" in text
+        assert "SIX UNTREATED CONTROLS ALL PROGRESSED" in text
+        assert "ENDPOINT SHAPE" in text
+        assert "RECOVERABLE" in text
+
+    # And zero open routes must be explicitly refused as a closure verdict.
+    guard = WHAT_ZERO_OPEN_ROUTES_DOES_NOT_MEAN
+    assert "STAYS OPEN" in guard
+    assert "not a closure verdict" in guard
+    assert "invariant 7" in guard
+    assert "NO VERDICT CHANGES HERE" in guard

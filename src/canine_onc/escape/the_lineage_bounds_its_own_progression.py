@@ -6,26 +6,29 @@ and asks the better question: IS THE MEASUREMENT OBTAINABLE AT ALL?
 
 It is not, and the reason is structural rather than bibliographic.
 
-Why no untreated progressive cohort can exist
-----------------------------------------------
-The instrument that produced the other 21 intervals needs a cohort that PROGRESSED -- in practice a
-cohort on ineffective therapy, whose burden grew while being treated. CTVT has no such cohort, for two
-reasons that compound:
+What the obstacle actually is, corrected at report 372
+------------------------------------------------------
+THIS MODULE FIRST CLAIMED THAT NO UNTREATED PROGRESSIVE CTVT COHORT COULD EXIST. THAT CLAIM WAS WRONG,
+and this package's own report 357b already said so. PMID 2366223 (Amber 1990, J Vet Intern Med) is a
+48-dog comparative trial in Zaria, Nigeria whose SIX UNTREATED CONTROLS ALL PROGRESSED WITH NO
+SPONTANEOUS REMISSION, alongside 8 methotrexate and 4 oral-cyclophosphamide dogs with no response in
+any of them. Eighteen dogs across three arms progressed or failed to respond. A majority-progressing
+CTVT population is DOCUMENTED, which settles the question of principle against the impossibility
+reading.
 
-  1. VINCRISTINE WORKS. Three independent cohorts put complete response at five weeks with 0.16/day
-     delivered kill (reports 359, 368, 370), 78 of 85 dogs reached complete remission in report 365's
-     anchor, and report 368 priced the whole course at 260-330 US dollars. A cheap, widely available,
-     better-than-90% curative therapy means no veterinarian assembles an untreated arm, and no ethics
-     committee approves one.
-  2. THE NATURAL HISTORY IS NOT MONOTONIC. CTVT's course is progressive, then stationary, then
-     REGRESSIVE: an immunocompetent dog may clear the tumour without any treatment at all. A
-     progression interval presupposes monotonic growth to a lethal burden. An untreated CTVT cohort
-     does not progress to death, it BIFURCATES -- so even an unethical study would not return the
-     quantity the other 21 diseases supply.
+The real obstacle is narrower and is the one report 357b named: THE ENDPOINT SHAPE. Amber reports
+response at a FIXED SIX-WEEK HORIZON rather than time to an event, so no median can be extracted from
+it. PMID 32414469 (Ferreira Bulhosa 2020, Anim Reprod Sci), a prospective trial of 41 characterised
+dogs with 20 randomised between vincristine and vincristine with ivermectin, has the same shape: weeks
+and sessions until REMISSION, not until progression. The missing quantity is therefore a REPORTING
+CONVENTION gap in cohorts that exist, NOT AN ONTOLOGICAL ONE -- and it is recoverable, because the
+detail may sit in Amber's tables, which have no PMC full text retrievable from this session.
 
-THE INSTRUMENT IS UNAVAILABLE PRECISELY BECAUSE THE DISEASE IS THE MOST TREATABLE OF THE 22. That is
-not a gap in the literature. Recording it as one, as earlier reports implicitly did by continuing to
-search, was the error.
+Two true facts survive the correction, and neither supports impossibility. Vincristine is cheap and
+better than 90% curative (reports 359, 365, 368, 370), so such an untreated arm is unlikely to be
+REPEATED under present standards -- unlikely to recur is not cannot exist, and the 1990 cohort is
+already published. And the course can be progressive, stationary, then regressive, so an untreated
+cohort may bifurcate -- but Amber's six controls did not: none remitted, and all progressed.
 
 The ecological bound, which a cohort cannot give and persistence can
 ---------------------------------------------------------------------
@@ -85,8 +88,8 @@ from canine_onc.escape.l5_burden_scale import lethal_burden_upper_bound_logs
 from canine_onc.escape.simulation_derived_closure import growth_bar_for
 
 __all__ = [
-    "AN_UNTREATED_COHORT_CANNOT_BE_ASSEMBLED",
     "THE_LINEAGE_WOULD_HAVE_GONE_EXTINCT",
+    "THE_OBSTACLE_IS_ENDPOINT_SHAPE_NOT_IMPOSSIBILITY",
     "THE_PLAUSIBLE_TRANSMISSION_BAND",
     "WHAT_THE_PERSISTENCE_ARGUMENT_DOES_NOT_SUPPLY",
     "PersistenceBound",
@@ -143,19 +146,22 @@ def transmission_intensity_implied_by(growth: float) -> float:
     return round(growth * 365.0 / (lethal_burden_upper_bound_logs() * math.log(10.0)), 2)
 
 
-#: Why the instrument that served the other 21 diseases is unavailable here.
-AN_UNTREATED_COHORT_CANNOT_BE_ASSEMBLED: str = (
-    "The instrument behind the other 21 intervals needs a cohort that PROGRESSED, in practice one on "
-    "ineffective therapy whose burden grew under treatment. CTVT has none, for two compounding "
-    "reasons. FIRST, VINCRISTINE WORKS: three independent cohorts put complete response at five weeks "
-    "with 0.16/day delivered kill (reports 359, 368, 370), 78 of 85 dogs reached complete remission in "
-    "report 365's anchor, and report 368 priced the course at 260-330 US dollars -- so no veterinarian "
-    "assembles an untreated arm and no ethics committee approves one. SECOND, THE NATURAL HISTORY IS "
-    "NOT MONOTONIC: the course is progressive, then stationary, then REGRESSIVE, and an immunocompetent "
-    "dog may clear the tumour untreated, so an untreated cohort does not progress to death but "
-    "BIFURCATES. Even an unethical study would not return the quantity the other 21 supply. THE "
-    "INSTRUMENT IS UNAVAILABLE PRECISELY BECAUSE THE DISEASE IS THE MOST TREATABLE OF THE 22 -- which "
-    "is not a gap in the literature, and treating it as one by continuing to search was the error."
+#: What the obstacle actually is, after report 372 corrected this module's first claim.
+THE_OBSTACLE_IS_ENDPOINT_SHAPE_NOT_IMPOSSIBILITY: str = (
+    "THIS MODULE FIRST CLAIMED NO UNTREATED PROGRESSIVE CTVT COHORT COULD EXIST. THAT CLAIM WAS WRONG, "
+    "and report 357b already said so. PMID 2366223 (Amber 1990) is a 48-dog trial whose SIX UNTREATED "
+    "CONTROLS ALL PROGRESSED WITH NO SPONTANEOUS REMISSION, with 8 methotrexate and 4 "
+    "oral-cyclophosphamide dogs showing no response in any of them: eighteen dogs across three arms "
+    "progressed or failed to respond, so A MAJORITY-PROGRESSING CTVT POPULATION IS DOCUMENTED and the "
+    "question of principle is settled against impossibility. THE REAL OBSTACLE IS THE ENDPOINT SHAPE: "
+    "Amber reports response at a FIXED SIX-WEEK HORIZON rather than time to an event, and PMID 32414469 "
+    "reports weeks until REMISSION rather than until progression, so the missing quantity is a "
+    "REPORTING CONVENTION gap in cohorts that exist, NOT AN ONTOLOGICAL ONE -- and it is RECOVERABLE, "
+    "since the detail may sit in Amber's tables, which have no PMC full text retrievable here. Two true "
+    "facts survive and neither supports impossibility: vincristine is cheap and better than 90% "
+    "curative so such an arm is unlikely to be REPEATED today, which is not the same as cannot exist "
+    "when the 1990 cohort is already published; and the course can bifurcate into regression, but "
+    "AMBER'S SIX CONTROLS DID NOT -- none remitted and all progressed."
 )
 
 #: The falsifiable reading, which is the argument run backwards.
@@ -173,7 +179,8 @@ THE_LINEAGE_WOULD_HAVE_GONE_EXTINCT: str = (
 
 #: The honest boundary of the argument.
 WHAT_THE_PERSISTENCE_ARGUMENT_DOES_NOT_SUPPLY: str = (
-    "This is a CONSISTENCY CHECK PASSED, NOT A MEASUREMENT MADE. It does not supply a cohort median "
+    "This is a CONSISTENCY CHECK PASSED, NOT A MEASUREMENT MADE, and it does NOT establish that a CTVT "
+    "median is unobtainable -- report 372 corrected that overstatement. It does not supply a cohort median "
     "progression interval and CTVT'S ROW STAYS OPEN at 21 of 22. The transmission intensity is NOT "
     "MEASURED IN DOGS: it is reported as a band across a stated range, the bound is LINEAR in it, and "
     "a reader who disputes the range disputes the bound proportionally. The infectious period is also "

@@ -11568,3 +11568,36 @@ LIMITS: c is NOT MEASURED IN DOGS, the bound is LINEAR in it, the infectious per
 regression and treatment so the bound is LOOSE, and one global c simplifies a heterogeneous quantity.
 
 THE ROW STAYS OPEN at 21 of 22. No cohort median was obtained.
+
+
+## Report 372 — report 371 corrected, and both axes measured
+
+THE CORRECTION. Report 371 claimed no untreated progressive CTVT cohort could exist. THAT CLAIM WAS
+WRONG, and report 357b had already said so HERE. PMID 2366223 (Amber 1990) is a 48-dog trial whose SIX
+UNTREATED CONTROLS ALL PROGRESSED WITH NO SPONTANEOUS REMISSION, plus 8 methotrexate and 4 oral
+cyclophosphamide dogs with no response in any. A MAJORITY-PROGRESSING CTVT POPULATION IS DOCUMENTED.
+
+The real obstacle is THE ENDPOINT SHAPE, as report 357b said: Amber reports response at a FIXED
+SIX-WEEK HORIZON, PMID 32414469 reports weeks to REMISSION. A REPORTING CONVENTION gap in cohorts that
+EXIST -- not ontological, and RECOVERABLE from tables this session cannot fetch. Report 371's
+persistence bound never depended on the impossibility claim and stands.
+
+THE FRAMING ERROR. "21 of 22" counts MEDIAN ANCHORS and says NOTHING about closure:
+
+                            median anchor                                   no anchor
+  closes in simulation      cns_tumour, leukemia, pheochromocytoma,         CTVT
+                            pulmonary_carcinoma, thyroid_carcinoma
+  carries open routes       the other 16                                    --
+
+  CTVT is the ONLY disease with no anchor AND one of only SIX that close.
+  SIXTEEN diseases carry open routes, and EVERY ONE OF THEM HAS AN ANCHOR.
+
+The axes are close to ORTHOGONAL, so the single number pointed attention at the disease needing it
+least. THE DISEASE WITH THE WEAKEST EVIDENCE IS NOT THE DISEASE WITH THE MOST OPEN ROUTES.
+
+22 diseases, 80 arms, 21 anchors, 6 closing, 16 open -- RUN, not typed. A test pins that each bar comes
+from the shared table (report 316 shipped an aggregate that ignored it) and that the bars still span.
+
+NOT CLAIMED: CTVT'S ROW STAYS OPEN. Zero open SIMULATED routes is not a closure verdict -- invariant 7
+needs bar-meeting evidence per NAMED route, which a non-traversing simulation does not supply. The 16
+open-route diseases are reported OPEN. NO VERDICT CHANGES.
