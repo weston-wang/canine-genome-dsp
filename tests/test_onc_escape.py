@@ -46212,3 +46212,105 @@ def test_385_an_unclassifiable_median_bounds_nothing_and_no_quantity_is_substitu
             therapy_is_stated=True,
             basis="b",
         )
+
+
+def test_386_relapse_under_a_delivered_arm_needs_only_the_sign_of_net():
+    """Report 386. A floor requires the sign of net progression, not a burden span.
+
+    Every earlier attempt to read a rate from this literature needed logs over days; residual burden
+    after surgery is unknown, so the module deliberately claims no numeric rate.
+    """
+    from canine_onc.escape.the_bar_is_corroborated_from_below import (
+        A_FLOOR_NEEDS_ONLY_THE_SIGN_OF_NET,
+        THE_RELAPSE_OBSERVATION,
+        the_bar_is_corroborated_from_below,
+    )
+
+    found = the_bar_is_corroborated_from_below()
+    assert found["dogs_enrolled"] == 16
+    assert found["dogs_relapsing"] == 10
+    assert found["relapse_fraction"] == pytest.approx(0.625)
+    assert found["median_time_to_relapse"] == pytest.approx(201.0)
+
+    # The discipline: no magnitude is formed, so no rate is claimed.
+    assert found["a_numeric_rate_is_claimed"] is False
+    assert found["a_burden_span_was_needed"] is False
+    assert found["net_progression_was_positive"] is True
+    assert THE_RELAPSE_OBSERVATION.net_progression_was_positive is True
+
+    text = A_FLOOR_NEEDS_ONLY_THE_SIGN_OF_NET
+    assert "NO NUMERIC RATE IS CLAIMED" in text
+    assert "only THE SIGN" in text
+    assert "HOW FAST, NEVER WHETHER" in text
+
+
+def test_386_two_independent_designs_agree_and_the_bar_is_not_generous():
+    """Report 386. The floor comes from a design sharing nothing with report 348's derivation.
+
+    Report 348 used a survival median in an ineffective-therapy haemophagocytic cohort; this is a
+    time-to-relapse endpoint in an effectively-treated localized cohort, and the bar clears the floor
+    only narrowly.
+    """
+    from canine_onc.escape.the_bar_is_corroborated_from_below import (
+        THE_TWO_DERIVATIONS_AGREE_AND_ARE_UNRELATED,
+        the_bar_is_corroborated_from_below,
+    )
+
+    found = the_bar_is_corroborated_from_below()
+    assert found["floor_under_growth"] == pytest.approx(0.17)
+    assert found["assigned_bar"] == pytest.approx(0.19)
+    assert found["the_bar_clears_the_floor"] is True
+    # Narrowly -- which is the point. The bar is not generous.
+    assert found["headroom_above_the_floor"] == pytest.approx(0.02)
+    assert found["the_bar_is_corroborated_from_below"] is True
+    assert found["the_bar_was_lowered"] is False
+
+    text = THE_TWO_DERIVATIONS_AGREE_AND_ARE_UNRELATED
+    assert "THE TWO DERIVATIONS ARE UNRELATED, AND THEY AGREE" in text
+    assert "NOT GENEROUS" in text
+
+
+def test_386_a_floor_is_still_not_a_ceiling_and_closes_nothing():
+    """Report 386. Report 377's asymmetry is what makes this report possible rather than contradictory.
+
+    A floor and a ceiling are different objects, so supplying the first conventional-entity floor leaves
+    the ceiling, the bar and every verdict exactly where they were.
+    """
+    from canine_onc.escape.the_bar_is_corroborated_from_below import (
+        A_FLOOR_IS_STILL_NOT_A_CEILING,
+        THE_RELAPSE_OBSERVATION,
+        RelapseUnderTherapy,
+        the_bar_is_corroborated_from_below,
+    )
+
+    found = the_bar_is_corroborated_from_below()
+    assert found["this_yields_a_ceiling"] is False
+    assert THE_RELAPSE_OBSERVATION.yields_a_ceiling is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = A_FLOOR_IS_STILL_NOT_A_CEILING
+    assert "A FLOOR IS NOT A CEILING" in text
+    assert "CANNOT CLOSE A ROUTE" in text
+    assert "DIFFERENT OBJECTS" in text
+    assert "ROUTE-LEVEL EVIDENCE" in text
+
+    # The cohort validates its own arithmetic.
+    with pytest.raises(ValueError):
+        RelapseUnderTherapy(
+            pmid="x",
+            dogs_enrolled=5,
+            dogs_relapsing=6,
+            median_time_to_relapse=10.0,
+            arm_delivered="a",
+            entity="e",
+        )
+    with pytest.raises(ValueError):
+        RelapseUnderTherapy(
+            pmid="x",
+            dogs_enrolled=5,
+            dogs_relapsing=0,
+            median_time_to_relapse=10.0,
+            arm_delivered="a",
+            entity="e",
+        )

@@ -12070,3 +12070,38 @@ QUANTITIES. Substituting one for the other is the silent substitution the orthol
 THE PLACEHOLDER STANDS, with a named reason rather than an absence.
 
 No bar changed, no verdict flipped, NO ROUTE CLOSED. The forward path is now TESTED, not merely DERIVED.
+
+
+## Report 386 — the bar is corroborated from below
+
+Reports 375 and 377 left one worry standing: THE BAR MIGHT BE TOO HIGH, and no conventional cohort could
+speak to it. One can -- found by asking for PROGRESSION UNDER DOCUMENTED THERAPY rather than SURVIVAL.
+
+PMID 19453368 (Skorupski 2009, Vet Comp Oncol): 16 dogs, LOCALIZED histiocytic sarcoma, aggressive local
+therapy PLUS ADJUVANT CCNU. Two local recurrences, eight metastatic, A MEDIAN TIME TO RELAPSE OF 201 DAYS
+IN THOSE 10 DOGS. Median DFI 243 days, median survival 568 days; distant metastasis 70-91% in this disease.
+
+WHY IT BOUNDS FROM BELOW WITH NO BURDEN ASSUMPTION. Earlier attempts needed A MAGNITUDE OVER A DURATION;
+residual burden after surgery is unknown, so NO NUMERIC RATE IS CLAIMED FROM THE 201 DAYS. A floor needs
+only THE SIGN:
+    relapse under a delivered arm  =>  net = g - K_delivered > 0  =>  g > K_delivered
+True WHATEVER THE SPAN WAS: the span affects HOW FAST, NEVER WHETHER.
+
+WHAT IT DOES TO THE WORRY. CCNU priced at 0.170/day; assigned bar 0.190/day. Growth exceeds 0.170, so the
+bar sits JUST 0.020 ABOVE THAT FLOOR. THE BAR IS NOT GENEROUS.
+THE TWO DERIVATIONS ARE UNRELATED AND THEY AGREE: report 348 used a SURVIVAL median in an
+INEFFECTIVE-THERAPY CD11d+ HAEMOPHAGOCYTIC cohort; this is TIME-TO-RELAPSE in an EFFECTIVELY-TREATED
+LOCALIZED cohort.
+
+WHAT IT DOES NOT DO. A FLOOR IS NOT A CEILING. It cannot replace the bar, lower it, or CLOSE A ROUTE.
+Report 377's asymmetry is unchanged and is what makes this report possible rather than contradictory.
+The relapse fraction (10/16 despite local therapy AND adjuvant chemotherapy) is ROUTE-LEVEL EVIDENCE
+consistent with report 378: the clonal and bypass routes stay OPEN at this bar.
+
+CAVEAT ON THE NUMBER: the floor inherits this programme's CCNU pricing. PMID 21689156 (Skorupski 2011,
+JVIM) reports increased liver enzymes in 84% of dogs on CCNU alone, with treatment delayed or discontinued
+significantly more often -- if CCNU under-delivered, THE TRUE FLOOR IS LOWER. THE SIGN ARGUMENT IS
+UNAFFECTED. Localized curative-intent disease also is not the disseminated presentation the bar is applied
+to, so this corroborates THE MAGNITUDE WITHOUT RESOLVING REPORT 375'S ENTITY DEFECT.
+
+No bar changed, no verdict flipped, NO ROUTE CLOSED.

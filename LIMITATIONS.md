@@ -9326,3 +9326,15 @@ rather than measuring any dog.
   bias in both directions.
 - **The breed-lifetime probability is NOT substituted for report 381's compartment intensity.** They are
   different quantities, and the placeholder stands with a named reason rather than an absence.
+
+
+## Report 386 — a floor whose sign is robust and whose number is not
+
+- **The floor's numeric value inherits this programme's pricing of CCNU** (0.170/day). If CCNU
+  under-delivered in those dogs — **PMID 21689156** reports increased liver enzymes in **84%** of dogs on
+  CCNU alone, with treatment delayed or discontinued significantly more often — then **the true floor is
+  lower and the corroboration weaker.** **The sign argument is unaffected; only the number is.**
+- **The cohort is 16 dogs, retrospective**, with a relapsing subset of 10.
+- **Localized disease treated with curative intent is not the disseminated presentation the bar is applied
+  to.** This corroborates the **magnitude** without resolving report 375's **entity** defect.
+- **A floor is not a ceiling.** It cannot replace the bar, lower it, or close a route.

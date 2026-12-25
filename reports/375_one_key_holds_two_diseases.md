@@ -98,3 +98,9 @@ verdict changed, no route promoted.**
 > systemic arm clears by 0.080, CLOSING THE PROGRAMME S LAST OPEN ROW BECAUSE A DICTIONARY LOOKUP MISSED. The
 > honest consequence of the split is TWO OPEN ROWS, not one closed one. It must not ship until the conventional
 > key has a derived ceiling or an explicit undecidable marker.
+
+> **Corroborated from below at report 386.** PMID 19453368 reports a MEDIAN TIME TO RELAPSE OF 201 DAYS in 10
+> of 16 dogs who progressed while receiving adjuvant CCNU. Relapse under a delivered arm means net > 0, hence
+> g > K_delivered -- a floor needing NO BURDEN SPAN, only the sign. With CCNU priced at 0.170/day, the 0.190
+> bar sits just 0.020 above that floor. The worry that late diagnosis INFLATED the bar is answered from a
+> design sharing nothing with this derivation. A FLOOR IS STILL NOT A CEILING: nothing is closed.

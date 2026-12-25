@@ -70,3 +70,7 @@ reported in a form the inversion can use, so no corrected growth estimate follow
 The entity conflation means even Elliott's estimate is for the wrong variant of this key. The claim here
 is narrow: **the treated cohorts do not contradict the bar.** It does not show the bar is correct, only
 that report 374's argument against it does not work.
+
+> **Extended at report 386.** The asymmetry established here is what let a later report use a conventional
+> cohort at all: floors and ceilings are DIFFERENT OBJECTS, so PMID 19453368 supplies the first
+> conventional-entity FLOOR under the bar without touching the ceiling this report defends.
