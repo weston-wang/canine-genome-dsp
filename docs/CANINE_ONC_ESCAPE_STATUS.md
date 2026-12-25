@@ -12141,3 +12141,39 @@ THE PAPER DISAGREES WITH ITSELF: Results say median PFI 205 days, Discussion say
 An internally inconsistent source is UNUSABLE FOR THE QUANTITY IT DISAGREES ABOUT.
 
 All three medians invert to NET, not growth. No bar changed, no verdict flipped, NO ROUTE CLOSED.
+
+
+## Report 388 — the open row does not depend on the bar
+
+THE QUESTION THE BAR ARC NEVER ASKED. Report 384 asked it of CTVT and retired that residual: DOES THE
+VERDICT DEPEND ON THE BAR AT ALL? For histiocytic sarcoma IT DOES NOT.
+
+    bar                              routes open
+    0.1900  (assigned)               L1 L3 L6 L7 L8 L10
+    0.1607  (report 387's anchor)    L1 L3 L6 L7 L8 L10
+    0.1200                           L1 L3 L6 L7 L8 L10
+    0.0900  (package default)        L1 L3 L6 L7 L8 L10
+    0.0600                           L1 L3 L6 L7 L8 L10
+    0.0300  (programme floor)        L1 L3 L6 L7 L8 L10
+
+NOT THE SAME COUNT -- THE SAME SET, across 6.33x, down to the lowest bar in the 22-disease programme. NOT
+ONE ROUTE CLOSES.
+
+WITHDRAWN: report 373's "any bound here clears the last open row and the whole program". FALSE. Lowering the
+bar to the floor closes NOTHING here.
+
+CORRECTED: report 383's conventional_row_would_report_closed. That field was an ARM-VERSUS-BAR COMPARISON
+(fastest systemic arm 0.170 > default 0.090), NOT A ROUTE VERDICT. Six routes stay open at 0.090. The trap
+is REAL AS A PROVENANCE DEFECT and WRONG AS A VERDICT CLAIM. REPORT 384 DREW THIS EXACT DISTINCTION ONE
+REPORT LATER ("sharper than an arm-versus-bar comparison"); REPORT 383 FAILED TO APPLY IT.
+
+THE ARC: reports 375, 377, 383, 386, 387 are EPISTEMICALLY SOUND AND VERDICT-IRRELEVANT. A package that
+states a bar must say where it came from. NONE OF IT DECIDES THIS ROW.
+
+THE BLOCKER IS TRAIT PERSISTENCE. A route is open when a trait-carrying state stays above one cell in any
+draw; draws sample resistant, adherent and plastic counts. A TRAIT NO ARM KILLS PERSISTS AT ANY GROWTH RATE,
+because growth scales HOW FAST A SURVIVOR RETURNS, NOT WHETHER IT SURVIVES. Four distinct open traits:
+efflux/bypass/clonal (L1 L3 L7), metabolic plasticity (L10), sanctuary/CNS (L6), niche/CAM-DR (L8). The
+closed three are the immune and persister traits the arm set reaches.
+WHAT WOULD CLOSE THIS ROW IS AN AGENT THAT REACHES THOSE FOUR STATES, NOT A BETTER GROWTH ESTIMATE -- and a
+conventional-entity ceiling from fresh-frozen tissue (report 387) WOULD NOT CLOSE IT EITHER.

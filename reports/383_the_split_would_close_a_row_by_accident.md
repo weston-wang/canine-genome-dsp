@@ -61,3 +61,8 @@ missing ceiling.** No bar was changed, no verdict flipped, and **no route closed
 > **Extended at report 387.** A second and independent reason the split must not ship: the marker that defines
 > it (CD11d) requires FRESH FROZEN TISSUE, so on retrospective material THE ENTITY ASSIGNMENT CANNOT BE
 > RECOVERED AT ALL. The split waits on prospective tissue collection, not a code change.
+
+> **Corrected at report 388.** The field `conventional_row_would_report_closed` rested on an ARM-VERSUS-BAR
+> COMPARISON, not a route verdict. The simulation leaves six routes open at the fallback bar of 0.090, so a
+> naive split would NOT have flipped this row. The provenance defect this report names is real and stands: a
+> key would silently carry a bar nothing observed. The verdict claim is withdrawn.

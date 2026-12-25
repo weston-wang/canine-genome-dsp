@@ -78,3 +78,7 @@ changed and no route is promoted.**
 > twelve arms clears the bar -- localised radiation at 0.200 -- and it is GEOMETRICALLY RESTRICTED. The fastest
 > SYSTEMIC arm is lomustine at 0.170, short by 0.020/day, and the six open routes are precisely those a
 > localised beam cannot cover (efflux, bypass, clonal, CNS sanctuary, niche, metabolic plasticity).
+
+> **Withdrawn at report 388.** The premise that "any bound here clears the last open row and the whole
+> program" is FALSE. Swept from 0.190 to 0.030, the same six routes stay open at every value; lowering the bar
+> to the programme floor closes nothing here.

@@ -46405,3 +46405,89 @@ def test_387_the_anchor_corroborates_the_bar_and_the_inconsistent_figure_is_refu
 
     with pytest.raises(ValueError):
         SubtypeAnchor("x", 0.0, "1", False)
+
+
+def test_388_the_six_open_routes_do_not_move_when_the_bar_falls_six_fold():
+    """Report 388. The question report 384 asked of CTVT, finally asked of histiocytic sarcoma.
+
+    Swept from the assigned bar to the programme floor, the open set is IDENTICAL at every value. The
+    verdict does not depend on the bar at all.
+    """
+    from canine_onc.escape.the_open_row_does_not_depend_on_the_bar import (
+        THE_VERDICT_IS_BAR_INSENSITIVE,
+        the_open_row_does_not_depend_on_the_bar,
+    )
+
+    found = the_open_row_does_not_depend_on_the_bar()
+    assert found["bars_probed"] == 6
+    assert found["bar_span_probed"] == (0.03, 0.19)
+    assert found["span_multiple"] == pytest.approx(6.33, abs=0.01)
+    # Not merely the same count -- the same set.
+    assert found["open_count_at_every_bar"] == [6]
+    assert found["the_open_set_is_identical_at_every_bar"] is True
+    assert found["any_route_closes_when_the_bar_falls"] is False
+    assert found["routes_open"] == ("L1", "L10", "L3", "L6", "L7", "L8")
+
+    assert "NOT ONE CLOSES" in THE_VERDICT_IS_BAR_INSENSITIVE
+    assert "IT DOES NOT" in THE_VERDICT_IS_BAR_INSENSITIVE
+
+
+def test_388_one_premise_is_withdrawn_and_one_earlier_field_is_corrected():
+    """Report 388. Report 373's fear is falsified; report 383 conflated an arm margin with a verdict.
+
+    The provenance half of report 383 survives: a fallback bar is still a key carrying a number nothing
+    observed. Only its claim about what the row would REPORT is withdrawn.
+    """
+    from canine_onc.escape.the_open_row_does_not_depend_on_the_bar import (
+        REPORT_373_PREMISE_IS_WITHDRAWN,
+        REPORT_383_CONFLATED_AN_ARM_COMPARISON_WITH_A_VERDICT,
+        THE_BAR_ARC_WAS_EPISTEMIC_NOT_DECISIVE,
+        the_open_row_does_not_depend_on_the_bar,
+    )
+
+    found = the_open_row_does_not_depend_on_the_bar()
+    assert found["report_373_premise_holds"] is False
+    assert found["report_383_verdict_field_is_corrected"] is True
+    assert found["report_383_provenance_point_survives"] is True
+    assert found["the_bar_arc_changed_a_verdict"] is False
+
+    assert "THE SWEEP FALSIFIES IT" in REPORT_373_PREMISE_IS_WITHDRAWN
+    assert "WITHDRAWN" in REPORT_373_PREMISE_IS_WITHDRAWN
+    text = REPORT_383_CONFLATED_AN_ARM_COMPARISON_WITH_A_VERDICT
+    assert "ARM-VERSUS-BAR COMPARISON" in text
+    assert "REAL AS A PROVENANCE DEFECT" in text
+    assert "WRONG AS A VERDICT CLAIM" in text
+    assert "REPORT 384 DREW PRECISELY THIS DISTINCTION ONE REPORT" in text
+    assert "VERDICT-IRRELEVANT" in THE_BAR_ARC_WAS_EPISTEMIC_NOT_DECISIVE
+    assert "NONE OF IT DECIDES THIS ROW" in THE_BAR_ARC_WAS_EPISTEMIC_NOT_DECISIVE
+
+
+def test_388_the_blocker_is_the_arm_set_not_the_growth_estimate():
+    """Report 388. Trait persistence is scale-free in the growth rate, so no bar can close these routes.
+
+    This redirects the forward path: an agent that reaches the four open traits, not a faster one.
+    """
+    from canine_onc.escape.the_open_row_does_not_depend_on_the_bar import (
+        THE_BLOCKER_IS_TRAIT_PERSISTENCE,
+        THE_OPEN_TRAITS,
+        RouteSweepProbe,
+        the_open_row_does_not_depend_on_the_bar,
+    )
+
+    found = the_open_row_does_not_depend_on_the_bar()
+    assert found["distinct_open_traits"] == 4
+    assert len(THE_OPEN_TRAITS) == 4
+    assert found["the_blocker_is_the_arm_set"] is True
+    # The measurement the programme kept asking for would not have closed it either.
+    assert found["a_conventional_ceiling_would_close_the_row"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = THE_BLOCKER_IS_TRAIT_PERSISTENCE
+    assert "persists at ANY growth rate" in text
+    assert "HOW FAST A SURVIVING POPULATION RETURNS, NOT WHETHER IT SURVIVES" in text
+    assert "NOT A BETTER GROWTH ESTIMATE" in text
+    assert "WOULD NOT CLOSE" in text
+
+    with pytest.raises(ValueError):
+        RouteSweepProbe(bar=0.0, routes_open=())

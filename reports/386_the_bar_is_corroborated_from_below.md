@@ -83,3 +83,6 @@ back at its committed value.
 > No retrospective cohort can be certified free of that form, so the claim that the two derivations are
 > UNRELATED rests on clinical presentation, not marker evidence. THE FLOOR SURVIVES UNCHANGED, because it came
 > from the SIGN of net progression, which holds whatever the entity was. The entity label is withdrawn.
+
+> **Labelled at report 388.** Epistemically sound and VERDICT-IRRELEVANT: the histiocytic row does not depend
+> on the bar at any value from 0.190 down to 0.030, so this reports provenance rather than a verdict.

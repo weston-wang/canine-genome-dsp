@@ -9353,3 +9353,15 @@ rather than measuring any dog.
   figure is used.
 - **Report 386's entity label is withdrawn; its floor survives**, because the floor rested on the sign of
   net progression rather than on the entity.
+
+
+## Report 388 — what the bar sweep does and does not test
+
+- **The sweep imposes a bar by substitution**, not by re-deriving one. It tests the simulation's
+  **sensitivity to the bar**, not whether a differently-derived bar would carry other changes with it.
+- **"Open in any draw" is a tail criterion.** It uses the programme's standard 256 draws over 720 days; a
+  rarer tail would need **more** draws to detect, not fewer.
+- **Report 373's premise is withdrawn** and **report 383's verdict field is corrected**; report 383's
+  provenance point (a key silently carrying an unobserved bar) survives intact.
+- **Five reports of bar work changed no verdict.** They remain sound as provenance, and are now labelled
+  verdict-irrelevant rather than load-bearing.

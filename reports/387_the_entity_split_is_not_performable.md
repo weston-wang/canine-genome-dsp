@@ -71,3 +71,6 @@ round number, so the 0.029 agreement should not be read to three decimals. Latif
 dogs**, retrospective, multi-institutional with non-standardised staging, and **no necropsies were
 performed** — dogs dying of unknown causes were presumed to have died of disease. **No bar was changed, no
 verdict flipped, and no route closed.**
+
+> **Labelled at report 388.** Epistemically sound and VERDICT-IRRELEVANT: the histiocytic row does not depend
+> on the bar at any value from 0.190 down to 0.030, so this reports provenance rather than a verdict.
