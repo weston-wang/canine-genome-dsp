@@ -9179,3 +9179,19 @@ rather than measuring any dog.
 - **The bar was not changed, for the second report running.** Choosing between the two entities' bars
   would be choosing which disease to delete, and the lower one would clear the last open row in the
   whole program. Histiocytic sarcoma's six routes are reported OPEN at the assigned bar.
+
+
+## Report 376 — the search is closed, the route is not
+
+- **Six of 100 similar records were sampled, not all.** A progression endpoint could sit in the
+  unsampled 94, though the contamination rate among those sampled makes a targeted yield unlikely.
+- **The five series are those this package has inventoried**, not every CTVT paper ever published.
+- **The endpoint shapes are read from abstracts.**
+- **The claim is about the shape of the available literature, not about what is biologically
+  knowable.** A response-shaped literature is evidence about publication practice in a curable disease,
+  not proof that no progression interval exists.
+- **This does not retract report 372's recoverability finding.** It lowers the expected yield of
+  searching, for a structural reason.
+- **It closes the search, not the route.** CTVT's row stays OPEN at 21 of 22, and the two things that
+  would settle it — Amber's full text, or a prospective time-to-event cohort — are both unavailable
+  from this session.

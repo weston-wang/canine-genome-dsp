@@ -45234,3 +45234,90 @@ def test_375_the_repair_is_specified_and_the_bar_is_still_not_touched():
     assert "DERIVED FROM A COHORT OF THAT ENTITY ALONE" in repair
     assert "steroid-treated misdiagnosis" in repair
     assert "CANNOT SIMPLY BE COPIED ACROSS" in repair
+
+
+def test_376_every_ctvt_series_reports_response_across_forty_years():
+    """Report 376. Five series, 164 dogs, 1980 to 2020, and not one progression endpoint.
+
+    The claim is systematic rather than anecdotal, so the test asserts the span and the unanimity
+    together: a single decade or a single design could be coincidence, four decades across
+    retrospective, randomized and placebo-controlled designs is a property of the literature.
+    """
+    from canine_onc.escape.a_curable_disease_has_a_response_shaped_literature import (
+        A_CURABLE_DISEASE_GENERATES_THIS_LITERATURE,
+        THE_FIVE_THERAPEUTIC_SERIES,
+        a_curable_disease_has_a_response_shaped_literature,
+    )
+
+    found = a_curable_disease_has_a_response_shaped_literature()
+    assert found["series_inventoried"] == 5
+    assert found["dogs_across_the_series"] == 164
+    assert found["series_reporting_progression"] == 0
+    assert found["every_series_reports_response"] is True
+
+    # Four decades, so the pattern is not an artefact of one era's reporting conventions.
+    first, last = found["span_of_years"]
+    assert last - first >= 40
+
+    # And not an artefact of one design, either.
+    designs = " ".join(s.design for s in THE_FIVE_THERAPEUTIC_SERIES)
+    for shape in ("randomized", "placebo-controlled", "prospective", "untreated controls"):
+        assert shape in designs
+
+    text = A_CURABLE_DISEASE_GENERATES_THIS_LITERATURE
+    assert "NOT ONE REPORTS TIME TO PROGRESSION" in text
+    assert "RESPONSE-SHAPED LITERATURE" in text
+    assert "SYSTEMATIC" in text
+    # It must not be allowed to read as a retraction of report 372's recoverability finding.
+    assert "does not retract report 372" in text
+    assert "STRUCTURAL REASON RATHER THAN AN ACCIDENTAL ONE" in text
+
+
+def test_376_the_similarity_instrument_retrieves_regimens_not_diseases():
+    """Report 376. The seventeenth angle failed in a way worth recording.
+
+    Word-weighted similarity on a chemotherapy paper keys on the drug regimen, so a sweep from a CTVT
+    trial returns human lung and breast cancer trials on the same drugs. Any future similarity sweep
+    from a chemotherapy paper inherits this, which is why the failure mode is recorded rather than the
+    failure alone.
+    """
+    from canine_onc.escape.a_curable_disease_has_a_response_shaped_literature import (
+        THE_SIMILARITY_SEARCH_RETRIEVES_REGIMENS,
+        a_curable_disease_has_a_response_shaped_literature,
+    )
+
+    assert a_curable_disease_has_a_response_shaped_literature()["search_angles_tried"] == 17
+
+    text = THE_SIMILARITY_SEARCH_RETRIEVES_REGIMENS
+    assert "NO CITED-IN LINK" in text
+    assert "FOUR WERE HUMAN ONCOLOGY TRIALS" in text
+    assert "CO-PRESCRIBED DRUGS, NOT CO-DIAGNOSED DISEASES" in text
+    # The one real result must be recorded with its endpoint, since that is what makes it count.
+    assert "533" in text
+    assert "STILL A RESPONSE" in text
+
+
+def test_376_what_would_settle_it_is_a_study_design_not_a_search():
+    """Report 376. The row stays open, and the remaining work is named as unavailable from here.
+
+    AGENTS.md invariant 7 requires reporting open routes faithfully. This closes the search rather than
+    the route, so the module must say what would settle the question and must not claim a median.
+    """
+    from canine_onc.escape.a_curable_disease_has_a_response_shaped_literature import (
+        ONLY_TWO_THINGS_WOULD_SETTLE_IT,
+        TherapeuticSeries,
+        a_curable_disease_has_a_response_shaped_literature,
+    )
+
+    found = a_curable_disease_has_a_response_shaped_literature()
+    assert found["a_cohort_median_was_obtained"] is False
+    assert found["open_rows"] == ("ctvt",)
+
+    text = ONLY_TWO_THINGS_WOULD_SETTLE_IT
+    assert "READING AMBER'S TABLES" in text
+    assert "A STUDY DESIGN, NOT A LITERATURE SEARCH" in text
+    assert "STAYS OPEN" in text
+
+    # A series must declare its endpoint shape, or the inventory could not have been built.
+    with pytest.raises(ValueError):
+        TherapeuticSeries(pmid="x", year=2000, dogs=10, design="d", endpoint_shape="   ")

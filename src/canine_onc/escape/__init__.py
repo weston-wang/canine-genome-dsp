@@ -34,6 +34,14 @@ reference), with the lymphoma enumeration credited to
 
 from __future__ import annotations
 
+from canine_onc.escape.a_curable_disease_has_a_response_shaped_literature import (
+    A_CURABLE_DISEASE_GENERATES_THIS_LITERATURE,
+    ONLY_TWO_THINGS_WOULD_SETTLE_IT,
+    THE_FIVE_THERAPEUTIC_SERIES,
+    THE_SIMILARITY_SEARCH_RETRIEVES_REGIMENS,
+    TherapeuticSeries,
+    a_curable_disease_has_a_response_shaped_literature,
+)
 from canine_onc.escape.a_window_cannot_exceed_its_own_bar import (
     A_FLOOR_CANNOT_EXCEED_ITS_OWN_BAR,
     ABSENT_BECAUSE_THE_THERAPY_WORKS,
@@ -5391,6 +5399,7 @@ __all__ = [
     "AXIS_HEADROOM_IS_BOUNDED_BY_THE_FRACTION_CAP",
     "A_CAPACITY_INCREASE_ACCELERATES_THE_UNSATURATED_STAGE",
     "A_CONCENTRATION_IS_NOT_A_BURDEN",
+    "A_CURABLE_DISEASE_GENERATES_THIS_LITERATURE",
     "A_CYCLE_NONSPECIFIC_AGENT_FAILED_IN_BOTH",
     "A_FIFTH_BAR_IS_CONTRADICTED",
     "A_FINITE_MEDIAN_CANNOT_CLOSE",
@@ -6141,6 +6150,7 @@ __all__ = [
     "ONCOLYTIC_VIROTHERAPY_ARM",
     "ONLY_THE_ABSTRACT_WAS_AVAILABLE",
     "ONLY_THE_BASAL_BRANCH_SURVIVES",
+    "ONLY_TWO_THINGS_WOULD_SETTLE_IT",
     "ORAL_SCC_ARMS",
     "ORDINARY_ORAL_FREE_PLASMA_CEILING_NM",
     "ORTHOGONALITY_TABLE",
@@ -6553,6 +6563,7 @@ __all__ = [
     "THE_FIELD_WAS_WRONG_NOT_THE_EVIDENCE",
     "THE_FIFTH_NAMING_OF_THE_MISSING_ARM_DIMENSION",
     "THE_FIRST_DEMONSTRATED_MOLECULE_CLASS_INSTANCE",
+    "THE_FIVE_THERAPEUTIC_SERIES",
     "THE_FIX_IS_A_SPLIT_NOT_A_NUMBER",
     "THE_FLOOR_IS_NOT_A_CEILING",
     "THE_FLOOR_IS_RELATIVE_NOT_ABSOLUTE",
@@ -6706,6 +6717,7 @@ __all__ = [
     "THE_SEPARATION_IS_WITHIN_ONE_ANIMAL",
     "THE_SEVEN_OCCURRENCES",
     "THE_SIGNAL_REPORT_122_NAMED_IS_CONFIRMED_INDUCED",
+    "THE_SIMILARITY_SEARCH_RETRIEVES_REGIMENS",
     "THE_SIMULATOR_AND_THE_STRATUM_RECORD_CONTRADICT_BY_THE_MAXIMUM",
     "THE_SINGLE_MEASUREMENT_THAT_WOULD_MOVE_THE_ROUTE",
     "THE_SINK_AND_THE_TOXICITY_ARE_THE_SAME_EVENT",
@@ -7204,6 +7216,7 @@ __all__ = [
     "SystemicCompartmentArm",
     "TargetClass",
     "TauReadingCorner",
+    "TherapeuticSeries",
     "TracerRouteEvidence",
     "TransferLicence",
     "TransitThreshold",
@@ -7218,6 +7231,7 @@ __all__ = [
     "VolumetricAnchor",
     "WindowRequirement",
     "a_car_construct_does_not_obviously_satisfy_the_cue",
+    "a_curable_disease_has_a_response_shaped_literature",
     "a_derived_clearance_value_now_serves",
     "a_large_survival_ratio_is_a_small_rate",
     "a_point_value_is_not_conservative",

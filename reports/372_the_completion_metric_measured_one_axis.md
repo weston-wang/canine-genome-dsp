@@ -74,3 +74,9 @@ the package already held.**
 > applied, traversed routes fall from 119 to 6 and FIFTEEN of the sixteen diseases go to zero, leaving
 > histiocytic sarcoma alone -- and that residual is a 0.01/day margin against a bar report 348 called
 > contradicted, not a missing mechanism. The row is still reported OPEN at the assigned bar.
+
+> **Strengthened at report 376.** A seventeenth angle confirms the endpoint-shape diagnosis is SYSTEMATIC:
+> five CTVT therapeutic series spanning 164 dogs and four decades (1980-2020), across retrospective,
+> randomized, placebo-controlled and prospective designs, report response -- NONE reports time to
+> progression. A curable disease generates a response-shaped literature. The number may still sit in
+> Amber's tables, so this is not a retraction; it lowers the expected yield of searching.

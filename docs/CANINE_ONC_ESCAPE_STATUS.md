@@ -11708,3 +11708,40 @@ THE SPLIT MUST PRODUCE: two keys; a bar for each from a cohort of that entity al
 haemophagocytic key a presenting-burden correction or an anchor not starting after a steroid-treated
 misdiagnosis; and arms priced against each entity's own therapy -- lomustine being ineffective in the
 haemophagocytic one, the conventional arms CANNOT be copied across.
+
+
+## Report 376 — a curable disease has a response-shaped literature
+
+Report 372 called CTVT's missing anchor an ENDPOINT-SHAPE gap and the number RECOVERABLE. A seventeenth
+angle was tried. The diagnosis is now stronger: IT IS WHAT THE LITERATURE OF A CURABLE DISEASE LOOKS
+LIKE.
+
+THE SEVENTEENTH ANGLE FAILED INFORMATIVELY. find_related_articles offers NO CITED-IN LINK, only
+word-weighted similarity, which on a 1990 CTVT CHEMOTHERAPY paper keys on THE DRUG REGIMEN. Four of six
+sampled records were HUMAN oncology trials on vincristine/cyclophosphamide/methotrexate -- bronchogenic
+carcinoma, metastatic breast cancer, small-cell lung -- plus a transplanted canine LYMPHOMA. THE
+INSTRUMENT RETRIEVES CO-PRESCRIBED DRUGS, NOT CO-DIAGNOSED DISEASES.
+
+ONE NEW RECORD: PMID 7380719 (Brown 1980) -- 30 dogs, two institutions, EVALUATED AT A MEAN 533 DAYS,
+28/30 complete regression. Eighteen months of follow-up, STILL A RESPONSE ENDPOINT.
+
+THE INVENTORY -- 164 dogs, 1980 to 2020, four designs, ZERO progression endpoints:
+
+    PMID 7380719   1980  n=30   complete regression at a mean 533 days
+    PMID 2366223   1990  n=48   response at a fixed six-week horizon
+    PMID 30117719  2018  n=21   weeks to complete regression (Kaplan-Meier)
+    PMID 31620453  2019  n=24   weeks to complete response
+    PMID 32414469  2020  n=41   weeks and sessions until remission
+
+Not five editorial choices. A CURABLE DISEASE GENERATES A RESPONSE-SHAPED LITERATURE: time to remission
+is measured when remission happens; time to progression is measured in diseases that progress. The
+missing anchor is a SYSTEMATIC property of a vincristine-curable disease's literature.
+
+NOT A RETRACTION of report 372 -- the number may still be in Amber's tables, unreadable here. What
+changes is THE EXPECTED YIELD OF LOOKING: low, structurally.
+
+WHAT WOULD SETTLE IT: reading Amber's tables (full text unavailable), or the cohort study PMID 39805316
+calls for -- prospective, time-to-event, with dogs who do not receive vincristine. A STUDY DESIGN, NOT A
+LITERATURE SEARCH.
+
+THE ROW STAYS OPEN at 21 of 22. This closes the search, not the route.
