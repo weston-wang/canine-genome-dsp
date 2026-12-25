@@ -73,3 +73,8 @@ changed and no route is promoted.**
 > bounds would clear the last open row and the whole program, which is why it must be a separate
 > re-derivation. A candidate arm is identified (liposomal clodronate, selectivity by phagocytic uptake)
 > and prices nothing per day. Six routes remain OPEN at the assigned bar.
+
+> **Mechanism identified at report 378.** The cliff is not the 0.01/day margin reported here. EXACTLY ONE of
+> twelve arms clears the bar -- localised radiation at 0.200 -- and it is GEOMETRICALLY RESTRICTED. The fastest
+> SYSTEMIC arm is lomustine at 0.170, short by 0.020/day, and the six open routes are precisely those a
+> localised beam cannot cover (efflux, bypass, clonal, CNS sanctuary, niche, metabolic plasticity).

@@ -9210,3 +9210,17 @@ rather than measuring any dog.
   late-clock findings stand; only report 374's numerical support for them is withdrawn.
 - **No bar changed, no verdict changed, no route promoted.** Histiocytic sarcoma's six routes remain
   OPEN at the assigned bar.
+
+
+## Report 378 — the shortfall is named, not solved
+
+- **The 0.020/day shortfall is measured against an imperfect bar.** Report 375 showed it derives from
+  the wrong entity for this key; report 377 showed it cannot be replaced from the conventional
+  literature. The shortfall inherits that imperfection and is **not a precise target**.
+- **The forward candidates' rates are modelled, not measured.** A forward arm priced at 0.13 is a
+  modelled ceiling, so the claim that no forward arm clears the bar is a claim about the model.
+- **The CTVT comparator shows the magnitude is attainable, not that it is attainable here.** It says
+  nothing about whether any agent reaches 0.19/day **in histiocytic sarcoma**, and vincristine's
+  performance in a uniquely chemosensitive transmissible tumour is not transferable.
+- **It closes no route and changes no bar.** Six routes remain OPEN.
+- **Nothing here is a treatment recommendation.** Naming a required rate is not proposing an agent.

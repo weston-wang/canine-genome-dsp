@@ -45421,3 +45421,93 @@ def test_377_the_bar_stays_on_argument_and_report_375_defects_are_retained():
     # And the reason the bar cannot simply be lowered is arithmetic, not caution.
     assert "AN ARITHMETIC ERROR" in NO_CONVENTIONAL_COHORT_COULD_REPLACE_THE_BAR
     assert "INEFFECTIVE-THERAPY OR UNTREATED COHORT" in NO_CONVENTIONAL_COHORT_COULD_REPLACE_THE_BAR
+
+
+def test_378_exactly_one_arm_clears_the_bar_and_it_cannot_travel():
+    """Report 378. The residual's mechanism, computed from the arms rather than asserted.
+
+    The decisive facts are that only one of twelve arms out-paces the bar and that this arm is the
+    localised beam, so the single supra-bar option is the one that cannot reach a disseminated or
+    sanctuary deposit.
+    """
+    from canine_onc.escape.the_only_supra_bar_arm_cannot_follow_the_tumour import (
+        THE_ONLY_SUPRA_BAR_ARM_IS_GEOMETRICALLY_RESTRICTED,
+        the_only_supra_bar_arm_cannot_follow_the_tumour,
+    )
+
+    found = the_only_supra_bar_arm_cannot_follow_the_tumour()
+    assert found["bar"] == pytest.approx(0.19)
+    assert found["arms_in_the_extended_programme"] == 12
+    assert found["arms_clearing_the_bar"] == 1
+    assert found["the_clearing_arm"] == ("radiation to a localised lesion",)
+    assert found["the_clearing_arm_can_follow_the_tumour"] is False
+
+    text = THE_ONLY_SUPRA_BAR_ARM_IS_GEOMETRICALLY_RESTRICTED
+    assert "EXACTLY ONE" in text
+    assert "GEOMETRICALLY" in text
+    assert "CANNOT FOLLOW THE TUMOUR" in text
+
+
+def test_378_the_open_set_is_the_complement_of_what_a_beam_covers():
+    """Report 378. The open routes are structured, not a random remainder.
+
+    What closes is immune and persister biology; what stays open is access and drug-independent
+    survival away from the beam. The test pins the exact partition so a future change to either set has
+    to be justified.
+    """
+    from canine_onc.escape.the_only_supra_bar_arm_cannot_follow_the_tumour import (
+        THE_OPEN_SET_IS_THE_COMPLEMENT_OF_A_BEAM,
+        the_only_supra_bar_arm_cannot_follow_the_tumour,
+    )
+
+    found = the_only_supra_bar_arm_cannot_follow_the_tumour()
+    # Antigen loss, immune evasion and the persister route close; access routes do not.
+    assert found["routes_closed"] == ("L2", "L5", "L9")
+    assert found["routes_open"] == ("L1", "L10", "L3", "L6", "L7", "L8")
+    assert len(found["routes_open"]) == 6
+
+    text = THE_OPEN_SET_IS_THE_COMPLEMENT_OF_A_BEAM
+    assert "DRUG ACCESS OR DRUG-INDEPENDENT SURVIVAL" in text
+    assert "NOT A RANDOM REMAINDER" in text
+
+
+def test_378_the_shortfall_is_one_number_and_that_number_is_reachable():
+    """Report 378. The residual reduces to 0.020/day, and real canine cohorts already exceed the bar.
+
+    This is the load-bearing claim: the gap is agent-specific rather than physical. It is asserted from
+    report 370's measured cohorts, not from an assumption about what chemotherapy can do.
+    """
+    from canine_onc.escape.the_only_supra_bar_arm_cannot_follow_the_tumour import (
+        IT_CLOSES_NO_ROUTE,
+        THE_REQUIREMENT_IS_ONE_NUMBER,
+        TWO_REAL_COHORTS_ALREADY_EXCEED_THIS_BAR,
+        ArmAgainstTheBar,
+        the_only_supra_bar_arm_cannot_follow_the_tumour,
+    )
+
+    found = the_only_supra_bar_arm_cannot_follow_the_tumour()
+    assert found["fastest_systemic_arm"] == pytest.approx(0.17)
+    assert found["systemic_shortfall"] == pytest.approx(0.02)
+    assert found["every_forward_arm_is_below_the_bar"] is True
+
+    # Two of report 370's three measured cohorts clear the histiocytic sarcoma bar.
+    assert found["measured_cohorts_exceeding_this_bar"] == 2
+    assert found["the_rate_is_reachable_systemically"] is True
+
+    assert "ONE" in THE_REQUIREMENT_IS_ONE_NUMBER
+    assert "0.020/DAY" in THE_REQUIREMENT_IS_ONE_NUMBER
+    assert "AGENT-SPECIFIC AND DISEASE-SPECIFIC, NOT PHYSICAL" in TWO_REAL_COHORTS_ALREADY_EXCEED_THIS_BAR
+
+    # Nothing was closed or lowered here.
+    assert found["bar_was_changed"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert "IT CLOSES NO ROUTE" in IT_CLOSES_NO_ROUTE
+
+    # A systemic arm reports no shortfall once it clears, and the beam reports none either.
+    beam = ArmAgainstTheBar("radiation to a localised lesion", 0.20, 0.19)
+    assert beam.clears_the_bar is True
+    assert beam.can_follow_the_tumour is False
+    assert beam.shortfall == 0.0
+    ccnu = ArmAgainstTheBar("lomustine (CCNU)", 0.17, 0.19)
+    assert ccnu.can_follow_the_tumour is True
+    assert ccnu.shortfall == pytest.approx(0.02)

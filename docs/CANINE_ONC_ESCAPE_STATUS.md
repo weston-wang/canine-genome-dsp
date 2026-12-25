@@ -11780,3 +11780,43 @@ because THE ONLY ALTERNATIVE ON OFFER IS WRONG -- a stronger footing, and it rem
 the bar was protected to keep a row open.
 
 SIX ROUTES REMAIN OPEN AT THE ASSIGNED BAR. Twenty-one of twenty-two.
+
+
+## Report 378 — the only supra-bar arm cannot follow the tumour
+
+Reports 373-377 never asked WHICH ARM EACH OPEN ROUTE NEEDS. Enumerating the arms against the bar
+answers it in one line.
+
+EXACTLY ONE OF TWELVE ARMS CLEARS THE 0.190 BAR:
+
+    0.200  OVER  radiation to a localised lesion      <- GEOMETRICALLY RESTRICTED
+    0.170        lomustine (CCNU)                     <- fastest SYSTEMIC
+    0.150        doxorubicin
+    0.130        FORWARD GPX4 inhibitor               <- fastest FORWARD
+    0.120        MEK inhibitor (trametinib class)
+    0.110        FORWARD non-substrate cytotoxic
+    0.100        liposomal clodronate / alpha-emitter RIT / CNS-penetrant / quad checkpoint
+    0.090        FORWARD autophagy blocker
+    0.080        FORWARD triple adhesion blocker
+
+THE ONE ARM THAT OUT-PACES THE BAR IS EXACTLY THE ONE THAT CANNOT FOLLOW THE TUMOUR -- no CNS deposit,
+no clone seeded elsewhere, no disseminated niche-adherent population.
+
+THE OPEN SET IS THE COMPLEMENT OF A BEAM:
+  CLOSED  L2, L9 (antigen loss, immune evasion), L5 (persister)   <- immunological/persister arms
+  OPEN    L1, L3, L7 (efflux, bypass, clonal), L6 (sanctuary/CNS),
+          L8 (niche/CAM-DR), L10 (metabolic plasticity)            <- ACCESS, away from the beam
+
+THE SHORTFALL IS A NUMBER: fastest systemic 0.170 vs bar 0.190 = 0.020/DAY SHORT, ~12% on CCNU. Every
+forward arm is 0.08-0.13, so THE FORWARD LAYER AS PRICED CANNOT CLOSE THIS ROW. The requirement: A
+SYSTEMIC HS ARM DELIVERING >= 0.190/DAY. One number.
+
+AND THE NUMBER IS REACHABLE -- report 370's MEASURED canine cohorts:
+    vincristine alone                 5.11wk -> 0.16/day   below
+    vincristine after 3x interferon   3.50wk -> 0.21/day   ABOVE
+    interferon alpha-2a + vincristine 3.17wk -> 0.23/day   ABOVE
+TWO OF THREE REAL CANINE COHORTS EXCEED THE HS BAR, with a systemic drug, in dogs. THE GAP IS
+AGENT-SPECIFIC AND DISEASE-SPECIFIC, NOT PHYSICAL.
+
+IT CLOSES NO ROUTE. Six remain open, the bar is untouched. It supplies THE SHAPE OF THE REMAINING WORK.
+Twenty-one of twenty-two.
