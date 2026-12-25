@@ -9091,3 +9091,21 @@ rather than measuring any dog.
   rather than developed.
 - Every time in this report is a **response** time, not a progression interval. **This closes no
   route.** CTVT's row stays OPEN.
+
+
+## Report 371 — what the persistence bound is and is not
+
+- **It is a consistency check passed, not a measurement made.** No cohort median progression interval
+  was obtained for CTVT. The row stays OPEN at 21 of 22.
+- **The transmission intensity is not measured in dogs.** It is reported as a stated band of 0.5–8
+  effective transmissions per infected dog per year. **The bound is linear in it**, so a reader who
+  disputes the range disputes the bound proportionally.
+- **The bound is loose.** The infectious period is ended by regression and by treatment as well as by
+  death, so it bounds the *shorter* of those times. That keeps the inequality in the safe direction and
+  makes the ceiling generous.
+- **One global transmission intensity simplifies a heterogeneous quantity.** Free-roaming dog
+  demography differs substantially between the ≥90 endemic countries.
+- **The impossibility claim is about the instrument, not about knowledge.** An untreated progressive
+  CTVT cohort cannot ethically be assembled and would not be monotonic if it were; that is a statement
+  about study design, not a claim that nothing further can be learned about CTVT.
+- **This closes no route and changes no verdict.**

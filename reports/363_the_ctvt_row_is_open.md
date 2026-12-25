@@ -96,3 +96,9 @@ finding. Abstracts were read, not full texts. No closure verdict changes.
 > 36990106) progressed to death while neither a puppy nor immunosuppressed, their authors attributing
 > failure to TUMOUR-INTRINSIC properties. Host immunosuppression is one route; a tumour-intrinsic
 > resistant lineage is another, needing no immune defect at all.
+
+> **Superseded as a search target at report 371.** The angle list is closed not because the instruments
+> ran out but because the MEASUREMENT IS UNOBTAINABLE: vincristine is >90% curative and cheap, so no
+> untreated arm is ethical, and the course is progressive-stationary-REGRESSIVE, so an untreated cohort
+> bifurcates instead of progressing. The instrument is unavailable because the disease is the most
+> treatable of the 22. Report 371 bounds progression from epidemiological persistence instead.

@@ -11528,3 +11528,43 @@ and PROTECTIVE against challenge; phenotype includes HLA-DR and CD83, markers re
 Prevention is a different question from durability under treatment.
 
 THE ROW STAYS OPEN at 21 of 22 -- every time above is a RESPONSE time, not a progression interval.
+
+
+## Report 371 — the lineage bounds its own progression
+
+Sixteen angles found no CTVT cohort median progression interval. This report asks whether the
+measurement is OBTAINABLE, and concludes it is NOT, structurally rather than bibliographically.
+
+WHY NO UNTREATED PROGRESSIVE COHORT CAN EXIST
+  1. VINCRISTINE WORKS -- 5 wk to complete response, 0.16/day, 78/85 CR, 260-330 USD. No veterinarian
+     assembles an untreated arm; no ethics committee approves one.
+  2. THE COURSE IS NOT MONOTONIC -- progressive, then stationary, then REGRESSIVE. An untreated cohort
+     does not progress to death, it BIFURCATES. Even an unethical study returns the wrong quantity.
+
+  THE INSTRUMENT IS UNAVAILABLE BECAUSE THE DISEASE IS THE MOST TREATABLE OF THE 22. Not a literature
+  gap. Treating it as one, by continuing to search, was the error.
+
+THE ECOLOGICAL BOUND (a transmissible lineage cannot outrun its own transmission)
+
+  R0 = c*T > 1  =>  T > 1/c;  death ends infectiousness so time-to-death >= T;
+  report 353's inversion then gives   NET GROWTH <= L*ln(10)*c
+
+    transmissions/dog/yr    least infectious period    net-growth ceiling
+             0.5                   730 d                   0.0062/day
+             1.0                   365 d                   0.0123/day
+             2.0                   182 d                   0.0247/day
+             4.0                    91 d                   0.0493/day
+             8.0                    46 d                   0.0987/day
+
+RUN IT BACKWARDS AND IT FALSIFIES
+    CTVT's assigned bar      0.030/day  ->   2.43 transmissions/dog/yr   PLAUSIBLE
+    fastest bar in the set   0.190/day  ->  15.41 transmissions/dog/yr   NOT SUPPLIED by dog demography
+
+  A CTVT THAT PROGRESSED LIKE A HISTIOCYTIC SARCOMA WOULD HAVE GONE EXTINCT. Its slowness is not an
+  observation but A REQUIREMENT OF ITS CONTINUED EXISTENCE. Epidemiological persistence independently
+  places CTVT in the slow band already assigned -- a consistency check passed, not a measurement made.
+
+LIMITS: c is NOT MEASURED IN DOGS, the bound is LINEAR in it, the infectious period is also ended by
+regression and treatment so the bound is LOOSE, and one global c simplifies a heterogeneous quantity.
+
+THE ROW STAYS OPEN at 21 of 22. No cohort median was obtained.

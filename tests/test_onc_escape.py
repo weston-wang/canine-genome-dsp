@@ -44717,3 +44717,110 @@ def test_370_the_negative_result_and_the_independent_confirmation_are_both_recor
     assert "MOUSE-PASSAGE" in lineage
     assert "WITHOUT CONFIRMING" in lineage
     assert "SELECTS A HERITABLE PHENOTYPE" in lineage
+
+
+def test_371_the_persistence_bound_is_an_inequality_chain_that_holds_end_to_end():
+    """Report 371. Endemic persistence caps how fast a transmissible lineage can progress.
+
+    The chain: R0 > 1 forces a minimum infectious period; death ends infectiousness so time-to-death
+    is at least that; report 353's burden inversion then caps net growth. Each link must hold, and the
+    bound must fall as transmission slows, since a rarely-transmitting lineage needs longer-lived
+    hosts.
+    """
+    from canine_onc.escape.l5_burden_scale import lethal_burden_upper_bound_logs
+    from canine_onc.escape.the_lineage_bounds_its_own_progression import (
+        THE_PLAUSIBLE_TRANSMISSION_BAND,
+        PersistenceBound,
+    )
+
+    bounds = [PersistenceBound(c) for c in THE_PLAUSIBLE_TRANSMISSION_BAND]
+
+    # Rarer transmission demands a longer infectious period and therefore permits less growth.
+    assert [b.infectious_period_floor for b in bounds] == sorted(
+        (b.infectious_period_floor for b in bounds), reverse=True
+    )
+    assert [b.net_growth_ceiling for b in bounds] == sorted(b.net_growth_ceiling for b in bounds)
+
+    # The ceiling must be report 353's inversion applied to the infectious-period floor, not a
+    # restatement of any figure.
+    import math
+
+    for b in bounds:
+        expected = lethal_burden_upper_bound_logs() * math.log(10.0) / b.infectious_period_floor
+        assert abs(b.net_growth_ceiling - expected) < 1e-3
+
+    # A lineage that never transmits cannot persist, and the dataclass must refuse to model one.
+    import pytest
+
+    with pytest.raises(ValueError):
+        PersistenceBound(0.0)
+
+
+def test_371_running_the_bound_backwards_refutes_a_fast_ctvt():
+    """Report 371. A progression speed implies a transmission intensity, which is what makes it
+
+    falsifiable. The assigned bar must imply an intensity free-roaming dogs plausibly supply, and the
+    fastest bar in the set must imply one they do not -- otherwise the argument distinguishes nothing.
+    """
+    from canine_onc.escape.the_lineage_bounds_its_own_progression import (
+        the_lineage_bounds_its_own_progression,
+        transmission_intensity_implied_by,
+    )
+
+    found = the_lineage_bounds_its_own_progression()
+    assigned = found["intensity_implied_by_the_assigned_bar"]
+    fastest = found["intensity_implied_by_the_fastest_bar"]
+
+    # The fastest disease in the set must demand several times more transmission to persist.
+    assert fastest > 4 * assigned
+    # And the assigned bar must sit inside the band the stated transmission range permits.
+    assert found["assigned_bar_sits_inside_the_band"] is True
+    assert found["ceiling_at_the_slowest_transmission"] < found["assigned_bar"]
+    assert found["assigned_bar"] < found["ceiling_at_the_fastest_transmission"]
+
+    # The inversion must be monotone, or the falsification reading does not work.
+    assert transmission_intensity_implied_by(0.06) > transmission_intensity_implied_by(0.03)
+
+    import pytest
+
+    with pytest.raises(ValueError):
+        transmission_intensity_implied_by(0.0)
+
+
+def test_371_the_measurement_is_refused_as_unobtainable_not_merely_missing():
+    """Report 371. The row stays open, and the reason is recorded as structural, not bibliographic.
+
+    AGENTS.md invariant 7 forbids promoting an open route, and makes "not demonstrated in dogs" not
+    itself a gap. This report's whole point is that the missing interval is unobtainable because the
+    disease is treatable and its course is non-monotonic -- so the module must say so and must not
+    claim a median.
+    """
+    from canine_onc.escape.the_lineage_bounds_its_own_progression import (
+        AN_UNTREATED_COHORT_CANNOT_BE_ASSEMBLED,
+        THE_LINEAGE_WOULD_HAVE_GONE_EXTINCT,
+        WHAT_THE_PERSISTENCE_ARGUMENT_DOES_NOT_SUPPLY,
+        the_lineage_bounds_its_own_progression,
+    )
+
+    found = the_lineage_bounds_its_own_progression()
+    assert found["a_cohort_median_was_obtained"] is False
+    assert found["open_rows"] == ("ctvt",)
+
+    why = AN_UNTREATED_COHORT_CANNOT_BE_ASSEMBLED
+    assert "VINCRISTINE WORKS" in why
+    assert "NOT MONOTONIC" in why
+    assert "BIFURCATES" in why
+    # The structural reading must be explicit, since earlier reports implicitly treated it as a gap.
+    assert "MOST TREATABLE OF THE 22" in why
+    assert "not a gap in the literature" in why
+
+    extinct = THE_LINEAGE_WOULD_HAVE_GONE_EXTINCT
+    assert "WOULD HAVE GONE EXTINCT" in extinct
+    assert "REQUIREMENT OF" in extinct
+
+    # The limits must be stated as limits, not buried.
+    limit = WHAT_THE_PERSISTENCE_ARGUMENT_DOES_NOT_SUPPLY
+    assert "CONSISTENCY CHECK PASSED, NOT A MEASUREMENT MADE" in limit
+    assert "NOT" in limit and "MEASURED IN DOGS" in limit
+    assert "the bound is loose" in limit
+    assert "closes a route" in limit
