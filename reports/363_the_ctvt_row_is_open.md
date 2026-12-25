@@ -77,3 +77,10 @@ finding. Abstracts were read, not full texts. No closure verdict changes.
 > CONTROLLED CLINICAL TRIAL of a dendritic-cell/CTVT hybrid vaccine (PMID 21051091) that inhibited
 > progression and accelerated regression in vivo, which upgrades the forward path recorded here from an
 > in vitro synergy to an in vivo trial. It prices nothing per day. The row stays OPEN.
+
+> **Angle list closed at fifteen.** Three further instruments were tried after this report and are
+> recorded in the module: a web search (two leads, both failed verification, report 364); the
+> systematic review's FULL TEXT, which would settle the question from its table of 42 eligible studies
+> but has NO PMC identifier and cannot be read from here; and bioRxiv/medRxiv, queryable only by date
+> and subject category with no keyword search. Every retrieval instrument available to this session has
+> now been used. This work cannot decide the question either way and says so.

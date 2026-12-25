@@ -8970,3 +8970,20 @@ rather than measuring any dog.
   available came from the response that failed verification twice.
 - **No canine manufacturing pathway exists** for allogeneic dendritic cells fused with tumour cells;
   the protocol is from 2011.
+
+
+## CTVT — why this work stops here
+
+- **Fifteen search angles across eight reports, using every retrieval instrument this session has.**
+  PubMed is searched out across twelve formulations; a web search produced two leads that both failed
+  verification; the preprint servers cannot be queried by keyword.
+- **The one document that would settle the question cannot be read from here.** PMID 39805316's table
+  of 42 eligible studies would show directly whether any reports a time-to-event endpoint, but the
+  paper has no PMC identifier and is not open access.
+- **This work therefore cannot decide the question either way**, and does not claim to. It is neither
+  a demonstrated impossibility nor an unfinished search within reach of these tools.
+- **What would decide it**: reading that study table, or running the cohort study the review itself
+  calls for — puppies or immunosuppressed dogs with CTVT, followed to progression, with time-to-event
+  rather than fixed-horizon response as the endpoint.
+- **The row stays OPEN at 21 of 22**, reported open, with CTVT anchored on a time to complete
+  remission and a forward path that prices nothing per day.

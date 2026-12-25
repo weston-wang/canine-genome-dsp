@@ -43943,9 +43943,14 @@ def test_363_the_open_row_is_reported_open_with_the_experiment_and_the_angles_re
     assert "sharper than chemoresistance" in THE_PROGRESSING_POPULATION_NAMED_PROPERLY
     assert "MHC-restricted response" in THE_PROGRESSING_POPULATION_NAMED_PROPERLY
 
-    # Twelve distinct angles, each naming something concrete rather than a vague direction.
-    assert len(THE_ANGLES_ALREADY_SEARCHED) == 12
-    assert len(set(THE_ANGLES_ALREADY_SEARCHED)) == 12
+    # Fifteen distinct angles, each naming something concrete rather than a vague direction, and
+    # the last three recording why no further retrieval instrument is available.
+    assert len(THE_ANGLES_ALREADY_SEARCHED) == 15
+    assert len(set(THE_ANGLES_ALREADY_SEARCHED)) == 15
+    tail = " ".join(THE_ANGLES_ALREADY_SEARCHED[-3:])
+    assert "FAILED VERIFICATION" in tail  # the web search
+    assert "NO PMC identifier" in tail  # the review's table is not readable from here
+    assert "no keyword, author or full-text search" in tail  # the preprint servers
     joined = " ".join(THE_ANGLES_ALREADY_SEARCHED)
     for pmid in ("2366223", "39805316", "36061122", "32557494", "38952767", "35240476"):
         assert pmid in joined, pmid
@@ -43953,6 +43958,15 @@ def test_363_the_open_row_is_reported_open_with_the_experiment_and_the_angles_re
     # CTVT must still be the only disease whose anchor-of-record row is not a progression interval.
     not_strict = [r.disease for r in THE_ANCHOR_OF_RECORD if not r.meets_the_strict_standard]
     assert "ctvt" in not_strict
+
+    # The exhaustion claim must name what would decide the question, not just that it is undecided.
+    from canine_onc.escape.the_ctvt_row_is_open import THE_ACCESSIBLE_INSTRUMENTS_ARE_EXHAUSTED
+
+    exhausted = THE_ACCESSIBLE_INSTRUMENTS_ARE_EXHAUSTED
+    assert "CANNOT DECIDE THE QUESTION EITHER WAY" in exhausted
+    assert "reading PMID 39805316's study table" in exhausted
+    assert "running the cohort study it calls for" in exhausted
+    assert the_terminal_position_on_ctvt()["instruments_exhausted"] is True
 
 def test_364_the_web_search_leads_were_rejected_and_their_figures_recorded_nowhere():
     """Report 364. A search-result snippet is not evidence, and the rejection must be auditable.

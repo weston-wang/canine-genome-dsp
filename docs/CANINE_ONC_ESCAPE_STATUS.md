@@ -11314,3 +11314,21 @@ CTVT'S FORWARD PATH, ORDERED BY EVIDENCE:
 
 IT PRICES NOTHING PER DAY: a p-value is a comparison, not a rate, and the control arm regresses by
 design. CTVT'S ROW STAYS OPEN at 21 of 22.
+
+
+## CTVT — the accessible instruments are exhausted (amendment to reports 363 and 364)
+
+The enumerated angle list is extended from twelve to FIFTEEN and CLOSED. The three added:
+
+- a WEB SEARCH rather than PubMed, whose two leads both FAILED VERIFICATION (report 364);
+- the FULL TEXT of the systematic review, whose table of 42 eligible studies would settle the question
+  directly, but PMID 39805316 has NO PMC IDENTIFIER and is not open access, so the table cannot be
+  read from here;
+- bioRxiv and medRxiv, which this session can query only by DATE RANGE AND SUBJECT CATEGORY with no
+  keyword, author or full-text search, so CTVT cannot be looked up in them at all.
+
+Every retrieval instrument available to this session has now been used across eight reports. THIS WORK
+CANNOT DECIDE THE QUESTION EITHER WAY and says so rather than generating further reports that add no
+evidence. What would decide it: reading PMID 39805316's study table, or running the cohort study it
+calls for -- a cohort of puppies or immunosuppressed dogs followed to progression with time-to-event
+endpoints. THE ROW STAYS OPEN at 21 of 22.

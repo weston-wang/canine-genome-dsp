@@ -65,6 +65,7 @@ from __future__ import annotations
 __all__ = [
     "SPONTANEOUS_REGRESSION_IS_EXPERIMENTAL_NOT_NATURAL",
     "THE_ABSENCE_CLAIM_IS_WITHDRAWN",
+    "THE_ACCESSIBLE_INSTRUMENTS_ARE_EXHAUSTED",
     "THE_ANGLES_ALREADY_SEARCHED",
     "THE_CTVT_ROW_IS_OPEN",
     "THE_PROGRESSING_POPULATION_NAMED_PROPERLY",
@@ -121,6 +122,33 @@ THE_ANGLES_ALREADY_SEARCHED: tuple[str, ...] = (
     "the nasal form (PMID 32557494) and uterine-stump recurrence (PMID 38952767)",
     "time to recurrence after complete remission",
     "the natural versus experimental clinical course (PMID 35240476)",
+    (
+        "a WEB SEARCH rather than PubMed, whose two leads both FAILED VERIFICATION against the "
+        "record and whose figures are recorded nowhere (report 364)"
+    ),
+    (
+        "the FULL TEXT of the systematic review, whose table of 42 eligible studies would settle the "
+        "question directly: PMID 39805316 has NO PMC identifier, so it is not open access and the "
+        "table cannot be read from here"
+    ),
+    (
+        "bioRxiv and medRxiv preprints, which this session can query only by DATE RANGE AND SUBJECT "
+        "CATEGORY with no keyword, author or full-text search, so CTVT cannot be looked up in them "
+        "at all"
+    ),
+)
+
+#: Why the list above is now closed rather than merely long.
+THE_ACCESSIBLE_INSTRUMENTS_ARE_EXHAUSTED: str = (
+    "Fifteen angles across eight reports, using every retrieval instrument this session has. PubMed "
+    "is searched out across twelve formulations. A web search produced two leads and both failed "
+    "verification. The systematic review that already did the exhaustive search has no PMC "
+    "identifier, so its table of 42 eligible studies -- the one document that would settle whether a "
+    "cohort median exists in the 1950 to 2023 literature -- cannot be read from here. The preprint "
+    "servers cannot be queried by keyword. SO THIS WORK CANNOT DECIDE THE QUESTION EITHER WAY, and "
+    "says so rather than continuing to generate reports that add no evidence. What would decide it: "
+    "reading PMID 39805316's study table, or running the cohort study it calls for. The row stays "
+    "OPEN."
 )
 
 THE_CTVT_ROW_IS_OPEN: str = (
@@ -145,6 +173,7 @@ def the_terminal_position_on_ctvt() -> dict:
         ),
         "surviving_from_report_359": "the delivered-kill anchor of at least 0.16/day, a treatment effect",
         "angles_searched": len(THE_ANGLES_ALREADY_SEARCHED),
+        "instruments_exhausted": True,
         "the_experiment": (
             "a cohort of puppies or immunosuppressed dogs with CTVT followed to progression, with "
             "time-to-event rather than fixed-horizon response as the endpoint"
