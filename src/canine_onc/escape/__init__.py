@@ -645,6 +645,10 @@ from canine_onc.escape.every_cited_anchor_was_checked import (
     anchor_implied_bound,
     the_reading_found_three_more_windows,
 )
+from canine_onc.escape.every_row_that_needs_one_now_has_a_number import (
+    THE_LAST_TWO_THRESHOLDS,
+    every_row_that_needs_one_now_has_a_number,
+)
 from canine_onc.escape.evidence import Claim, Grade, Provenance, meets_bar
 from canine_onc.escape.ferroptosis_defence_union import (
     APPROVED_AGENT_AXES,
@@ -7044,6 +7048,7 @@ __all__ = [
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
     "THE_KINETIC_TERM_IS_NOT_THE_BINDING_ONE",
     "THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER",
+    "THE_LAST_TWO_THRESHOLDS",
     "THE_LATER_TRAP_SHAPES",
     "THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS",
     "THE_LESION_GEOMETRY_BY_ROW",
@@ -8446,6 +8451,7 @@ __all__ = [
     "every_disease_now_carries_an_anchor",
     "every_disease_simulated_table",
     "every_route_sweep_is_monotone",
+    "every_row_that_needs_one_now_has_a_number",
     "evidence_weighted_prior",
     "execution_headroom_is_measured",
     "exhaustive_subset_search",

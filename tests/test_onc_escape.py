@@ -49204,3 +49204,76 @@ def test_427_quiescence_was_not_the_gap_after_all():
     assert r["that_was_wrong"] is True
     assert len(r["what_closes_it_each_alone"]) == 4
     assert r["rows_closed_by_this_report"] == 0
+
+
+def test_428_every_row_that_needs_a_delivery_requirement_has_one():
+    """Six rows, the last two computed here, spanning a factor under two."""
+    from canine_onc.escape import THE_LAST_TWO_THRESHOLDS
+    from canine_onc.escape import every_row_that_needs_one_now_has_a_number as f
+
+    r = f()
+    assert r["rows_with_a_delivery_requirement"] == 6
+    assert set(THE_LAST_TWO_THRESHOLDS) == {"mct", "soft_tissue_sarcoma"}
+    assert r["the_last_two_had_no_number_until_now"] == ["mct", "soft_tissue_sarcoma"]
+    assert r["they_were_not_in_report_418_set"] is True
+    assert r["the_span"] < 2.0
+    assert len(set(r["the_cluster"].values())) == 6
+
+
+def test_428_the_last_two_are_the_lowest_requirements():
+    """Both came in below every threshold computed before them."""
+    from canine_onc.escape import THE_LAST_TWO_THRESHOLDS
+    from canine_onc.escape import every_row_that_needs_one_now_has_a_number as f
+
+    r = f()
+    earlier = {d: v for d, v in r["the_cluster"].items() if d not in THE_LAST_TWO_THRESHOLDS}
+    assert max(THE_LAST_TWO_THRESHOLDS.values()) < min(earlier.values())
+    assert r["lowest_requirement"] == 0.2951
+    assert r["highest_requirement"] == 0.5443
+
+
+def test_428_the_measured_cell_figure_clears_four_of_six():
+    """And falls short of melanoma and histiocytic sarcoma only."""
+    from canine_onc.escape import every_row_that_needs_one_now_has_a_number as f
+
+    r = f()
+    assert r["n_cleared"] == 4
+    assert r["n_short"] == 2
+    assert r["rows_it_falls_short_of"] == ["histiocytic_sarcoma", "melanoma"]
+    assert r["n_cleared"] + r["n_short"] == r["rows_with_a_delivery_requirement"]
+    assert all(r["the_cluster"][d] > r["the_measured_cell_product_access"] for d in r["rows_it_falls_short_of"])
+
+
+def test_428_the_forward_path_is_a_change_of_modality():
+    """Every one of the six is more than tenfold short of the small-molecule figure."""
+    from canine_onc.escape import every_row_that_needs_one_now_has_a_number as f
+
+    r = f()
+    assert r["every_row_is_short_of_the_small_molecule"] is True
+    assert r["so_the_forward_path_is_a_change_of_modality"] is True
+    assert r["not_a_better_small_molecule"] is True
+
+
+def test_428_melanoma_breaks_the_bar_ordering():
+    """Five of six track the growth bar; the exception is the evidence of real structure."""
+    from canine_onc.escape import every_row_that_needs_one_now_has_a_number as f
+
+    r = f()
+    assert r["concordant_with_the_growth_bar"] == 5
+    assert r["the_row_that_breaks_the_ordering"] == "melanoma"
+    assert r["it_demands_more_than_rows_with_nearly_twice_its_bar"] is True
+    assert r["report_426_found_the_opposite_at_the_function_layer"] is True
+    assert r["structure_is_real_at_the_access_layer"] is True
+    assert r["structure_is_thin_at_the_function_layer"] is True
+    assert r["reporting_both_is_the_honest_answer"] is True
+
+
+def test_428_cleared_is_not_closed():
+    """The measured figure prices arrival; a route closes on kill."""
+    from canine_onc.escape import every_row_that_needs_one_now_has_a_number as f
+
+    r = f()
+    assert r["cleared_is_not_closed"] is True
+    assert r["the_figure_prices_arrival_not_kill"] is True
+    assert r["rows_closed_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0

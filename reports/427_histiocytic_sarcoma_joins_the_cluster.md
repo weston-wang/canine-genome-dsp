@@ -60,3 +60,9 @@ Earlier this session the four open rows were described as open on state-specific
 ## Limitations
 
 The 0.5443 threshold is a **uniform** value imposed on every systemic arm, which no real intervention delivers — real agents arrive at their own modality's access, and the as-shipped mixed profile leaves the row open at six routes. It depends on the forward-extended catalogue, whose arms are not licensed agents. One seed, 128 draws, 14 bisection iterations. The cluster is four points, three computed by 418 on a catalogue convention this report has just shown to be ambiguous. **A threshold is a requirement, not a satisfaction of one: nothing here closes histiocytic sarcoma.**
+
+> **Completed by report 428.** The last two rows without a delivery requirement — mast cell tumour
+> and soft tissue sarcoma — close at **0.3250** and **0.2951**, below every threshold computed
+> before them. All six now span 1.84×, the measured cell-product figure **clears four of six**, and
+> **melanoma breaks the growth-bar ordering** — which is the per-disease structure report 426 found
+> missing at the function layer.

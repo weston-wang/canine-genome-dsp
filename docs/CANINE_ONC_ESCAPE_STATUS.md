@@ -13312,3 +13312,33 @@ What closes it EACH ALONE: adherent retention at 1.0, perfect systemic access, n
 or no resistance/antigen/plasticity defeats.
 
 Rows closed: 0. A threshold is a requirement, not a satisfaction of one.
+
+## Report 428 — every row that needs one now has a number
+
+THE COMPARTMENT CLUSTER IS COMPLETE. The last two rows were MAST CELL TUMOUR and SOFT TISSUE SARCOMA,
+neither in report 418's set (they became open only under report 424's repricing). Both close, at
+LOWER thresholds than any row computed before them.
+
+  soft tissue sarcoma  0.2951  bar 0.040   cell product clears it, 1.69x headroom
+  mast cell tumour     0.3250  bar 0.050   clears, 1.54x
+  hemangiosarcoma      0.4454  bar 0.090   clears, 1.12x
+  lymphoma             0.4724  bar 0.090   clears, 1.06x
+  melanoma             0.5073  bar 0.050   SHORT by 1.5 per cent
+  histiocytic sarcoma  0.5443  bar 0.190   SHORT by 8.9 per cent
+
+Span 1.84x. THE MEASURED CELL-PRODUCT FIGURE CLEARS FOUR OF SIX and falls within nine per cent of the
+other two. Every one of the six is 14x to 26x short of the measured small-molecule figure, completing
+what 418 and 427 reached separately: THE FORWARD PATH FOR EVERY ROW THAT NEEDS DELIVERY IS A CHANGE
+OF MODALITY, NOT A BETTER SMALL MOLECULE.
+
+THE EXCEPTION IS THE INTERESTING PART. Five of six thresholds are concordant with the growth-bar
+ordering. MELANOMA IS NOT: second-lowest by bar, second-highest by threshold, demanding more delivery
+than two rows with nearly twice its bar. Report 426 found the OPPOSITE at the function layer (eleven
+rows onto six floors, tie groups sharing one bar, four rows agreeing to four decimals despite
+differing more than twofold in base kill). So the per-disease structure is REAL AT THE ACCESS LAYER
+AND THIN AT THE FUNCTION LAYER, and reporting both is the honest answer to whether these numbers are
+disease-specific or manufactured.
+
+CLEARED IS NOT CLOSED. The cell figure is a class access for an ADMINISTERED cell product, and report
+425 showed such data price ARRIVAL rather than KILL. A threshold met by an arrival figure is not a
+route closed by a kill measurement. Rows closed: 0.
