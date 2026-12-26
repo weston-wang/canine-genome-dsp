@@ -48161,3 +48161,60 @@ def test_412_every_disease_has_an_adjudicated_verdict():
     r = f()
     assert r["every_disease_now_has_an_adjudicated_verdict"] is True
     assert r["rows_left_merely_asserted"] == 0
+
+
+def test_413_the_seeding_constant_is_bare_assumed():
+    """One undocumented line charges a brain compartment to all 22 diseases."""
+    from canine_onc.escape import the_seeding_constant_has_no_provenance as f
+
+    r = f()
+    assert r["rows_it_charges"] == 22
+    assert r["citation_derivation_or_note_attached"] is None
+    assert r["its_grade"] == "ASSUMED"
+    assert r["its_grade_closes_anything"] is False
+    # it instantiates brain founders by the hundred thousand at least, in every animal
+    assert r["fewest_brain_founders_it_instantiates"] > 1.0
+    assert r["most_brain_founders_it_instantiates"] > r["fewest_brain_founders_it_instantiates"]
+    assert r["it_charges_rows_the_data_refutes"] == 3
+
+
+def test_413_the_replacement_retrodicted_everything_and_that_is_the_problem():
+    """Ten of ten, with the categories assigned knowing the verdicts."""
+    from canine_onc.escape import the_seeding_constant_has_no_provenance as f
+
+    r = f()
+    assert r["rows_it_retrodicted"] == r["rows_settled_independently_from_necropsy_data"]
+    assert r["the_retrodiction_was_complete"] is True
+    assert r["and_the_categories_were_assigned_knowing_the_verdicts"] is True
+
+
+def test_413_the_model_fails_out_of_sample_and_the_repair_breaks_a_retrodiction():
+    """A prediction earns nothing without support, and the fix costs a grounded row."""
+    from canine_onc.escape import the_seeding_constant_has_no_provenance as f
+
+    r = f()
+    assert r["records_documenting_a_case"] == 0
+    assert r["the_prediction_is_supported"] is False
+    assert r["one_category_carried_two_meanings"] == "neural crest"
+    assert "melanoma" in r["the_repair_breaks_a_retrodiction"]
+    assert r["the_model_is_shipped_as_a_closure_mechanism"] is False
+    assert r["routes_closed_by_this_report"] == 0
+
+
+def test_413_only_the_grading_is_shipped():
+    """It reopens nothing and closes nothing; it makes twelve rows honest."""
+    from canine_onc.escape import the_seeding_constant_has_no_provenance as f
+
+    r = f()
+    assert r["open_rows_reopened_by_this"] == 0
+    assert r["unsettled_rows_now_explicitly_resting_on_an_assumption"] == 12
+    assert "ASSUMED" in r["what_is_shipped"]
+
+
+def test_413_this_correction_runs_against_closure():
+    """Report 408 recorded a closure-direction bias; this is the first counter-example."""
+    from canine_onc.escape import the_seeding_constant_has_no_provenance as f
+
+    r = f()
+    assert r["correction_number_in_this_arc"] == 4
+    assert r["first_correction_running_against_closure"] is True

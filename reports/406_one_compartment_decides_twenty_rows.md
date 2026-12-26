@@ -72,3 +72,9 @@ Modality is read from each arm's catalogue name, so an unusually named arm is pr
 > grounded memberships to 6 of 7), **refute** osteosarcoma, mast cell tumour and multiple
 > myeloma, which appear nowhere in a 58-dog brain-metastasis series, and leave CTVT,
 > insulinoma and phaeochromocytoma undecided as too rare for absence to count.
+
+> **The cause is named in report 413.** The identical seven-route signature across twenty rows
+> comes from one line — `cns_seeding_fraction=10 ** rng.uniform(-5, -3)` — applied to every
+> disease with no citation, derivation or note. Report 413 grades it bare `ASSUMED`, builds a
+> mechanistic replacement, and **refutes the replacement** on an out-of-sample test. The defect
+> is diagnosed; it is not fixed.

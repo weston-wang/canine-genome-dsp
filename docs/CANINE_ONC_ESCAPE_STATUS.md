@@ -12830,3 +12830,27 @@ ctvt, insulinoma and pheochromocytoma as undecided.
 
 All 22 diseases now carry an adjudicated verdict: 3 closed grounded, 3 closed on a replicated
 grounded negative, 8 bounded at class level, 4 undecided, 4 open. Nothing is merely asserted.
+
+## Report 413 — the seeding constant has no provenance (negative result)
+
+The line `cns_seeding_fraction=10 ** rng.uniform(-5, -3)` charges a brain compartment to all 22
+diseases with no citation, derivation or note. Against 1e10-1e12 starting cells it instantiates
+1e5-1e9 brain founders in EVERY modelled animal, including the three diseases refuted on 235
+dogs. Graded by this project's own machinery it is bare ASSUMED and closes nothing. It is the
+single constant producing report 406's identical-seven-route signature across 20 rows.
+
+A mechanistic replacement was built: brain reachability set by the cell of origin's NATIVE
+HABITAT (intravascular, trafficking, anchored, marrow-homing) rather than shed-cell burden. It
+retrodicted 10/10 settled rows -- with the categories assigned knowing the verdicts.
+
+Tested out of sample it FAILS. Its sharpest prediction, pheochromocytoma reaches the brain
+(chromaffin cells being neural crest), has no support: six canine records, none documenting a
+case, one a necropsy with phaeochromocytoma, pituitary adenoma and osteosarcoma and no brain
+involvement from any (PMID 27428777). The repair -- habitat means ADULT habitat -- makes adult
+melanocytes tissue-resident and so predicts melanoma does not reach, contradicting two necropsy
+series. "Neural crest" was carrying two meanings, and that ambiguity bought the 10/10.
+
+NOT shipped as a closure mechanism. What ships is the grading: the constant is recorded as bare
+ASSUMED, so the 12 unsettled rows now explicitly rest on an assumption. Reopens nothing, closes
+nothing. Fourth correction in this arc and the FIRST running against closure, which is the
+counter-example report 408's recorded bias was missing.

@@ -4790,6 +4790,17 @@
       "report": "reports/337_the_second_antigen_axis.md",
       "summary": "Closes report 315's single-antigen-lattice limitation with a parallel 128-state lattice. A second antigen target is worth everything or nothing depending on the correlated-loss fraction: nothing at full correlation, abolishing the axis at full independence, and still leaving an escape founder at 90% independence. The hemangiosarcoma hole was a real lattice artefact, but removing it converts a certain escape route into a conditional one rather than into no route."
     },
+    "the_seeding_constant_has_no_provenance": {
+      "bias_note": "Fourth correction in this arc and the FIRST running against closure. One counter-example does not clear the bias report 408 recorded, but the test that caught this was run because of it.",
+      "candidate_replacement": "Brain reachability set by the cell of origin NATIVE HABITAT (intravascular, trafficking, anchored, marrow-homing) rather than shed-cell burden. Retrodicted 10/10 settled rows.",
+      "claim_level": "completed",
+      "limitations": "Six records is thin and the search was not exhaustive; a documented case would restore the model. The habitat taxonomy is mine with no external authority, so even its retrodictions carry no weight. What the engine still needs is a per-disease seeding prevalence from necropsy series, which this report did not produce.",
+      "negative_result": true,
+      "routes_closed": 0,
+      "the_defect": "cns_seeding_fraction=10 ** rng.uniform(-5, -3) charges a brain compartment to all 22 diseases with no citation, derivation or note. Against 1e10-1e12 starting cells it instantiates 1e5-1e9 brain founders in EVERY modelled animal, including the three refuted on 235 dogs. Bare ASSUMED by this project own grading; closes nothing. It is the single constant producing report 406 identical-seven-route signature.",
+      "what_ships": "The grading only. The constant is recorded as bare ASSUMED so the 12 unsettled rows explicitly rest on an assumption. Reopens nothing (the 4 open rows have independently grounded membership) and closes nothing.",
+      "why_it_is_refuted": "The categories were assigned knowing the verdicts. Out of sample its sharpest prediction (pheochromocytoma reaches the brain, chromaffin cells being neural crest) has NO support: six canine records, none documenting a case, one a necropsy carrying phaeochromocytoma, pituitary adenoma and osteosarcoma with no brain involvement from any (PMID 27428777). The repair (habitat means ADULT habitat) makes adult melanocytes tissue-resident and predicts melanoma does not reach, contradicting two necropsy series. \"Neural crest\" carried two meanings and that ambiguity bought the 10/10."
+    },
     "the_simulation_decides_every_disease": {
       "claim_level": "computationally_predicted",
       "defect_found_and_fixed": "simulate_program applied one hard-coded 0.090/day growth bar to all 22 diseases while per_disease_bars_19 held five distinct bars and was referenced zero times. Found by CTVT as a known-answer validation case (93.1-98.9% CR, PMID 39805316), which the apparatus reported open on seven routes until the bar was wired in.",
