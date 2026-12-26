@@ -48397,3 +48397,61 @@ def test_416_every_carcinoma_row_has_an_organ_level_verdict():
     assert r["carcinoma_rows_without_a_verdict"] == 0
     assert r["the_class_ceiling_is_resolved"] is True
     assert r["routes_closed_by_this_report"] == 0
+
+
+def test_417_one_bar_applied_to_all_four():
+    """Negative on 1-2 records in one column and undecided on 6 in another was two bars."""
+    from canine_onc.escape import THE_FORMERLY_UNDECIDED as rows
+    from canine_onc.escape import the_undecided_column_closes as f
+
+    r = f()
+    assert r["rows_resettled_on_one_bar"] == len(rows) == 4
+    assert len(r["grounded"]) + len(r["negative"]) == 4
+    assert r["pheochromocytoma_was_better_supported_than_rows_already_called_negative"] is True
+    # six records beats the one- and two-record literatures already called negative
+    assert rows["pheochromocytoma"][0] > rows["soft_tissue_sarcoma"][0]
+
+
+def test_417_ctvt_grounds_and_its_case_is_the_whole_argument():
+    """Complete systemic remission, then relapse in the brain, with no local immunity."""
+    from canine_onc.escape import the_undecided_column_closes as f
+
+    r = f()
+    assert r["grounded"] == ("ctvt",)
+    assert r["ctvt_is_histopathologically_confirmed"] is True
+    assert r["ctvt_achieved_complete_remission_then_relapsed_in_the_brain"] is True
+    assert r["ctvt_lesion_showed_local_humoral_immune_response"] is False
+    assert r["for_ctvt_the_immune_and_sanctuary_routes_are_one_route"] is True
+    assert "INSIDE the compartment" in r["ctvt_forward_path"]
+
+
+def test_417_insulinoma_brain_lesions_hold_no_tumour_cells():
+    """Paraneoplastic, and one of them regressed when the primary came out."""
+    from canine_onc.escape import the_undecided_column_closes as f
+
+    r = f()
+    assert r["insulinoma_brain_lesions_containing_tumour_cells"] == 0
+    assert r["an_insulinoma_lesion_regressed_after_resection"] is True
+    assert r["a_metastasis_does_not_shrink_when_the_primary_is_removed"] is True
+    assert r["insulinoma_records_read"] == 3
+
+
+def test_417_three_sarcoma_near_misses_declined():
+    """Undifferentiated sarcoma, a renal interstitial cell tumour, and a primary nerve sheath."""
+    from canine_onc.escape import the_undecided_column_closes as f
+
+    r = f()
+    assert r["sarcoma_near_misses_declined"] == 3
+    assert "soft_tissue_sarcoma" in r["negative"]
+
+
+def test_417_the_undecided_column_is_empty():
+    """Every row has a membership verdict; none waits on a search."""
+    from canine_onc.escape import the_undecided_column_closes as f
+
+    r = f()
+    assert r["rows_still_undecided"] == 0
+    assert r["rows_held_in_abeyance_for_want_of_a_search"] == 0
+    assert r["trap_shapes_now_catalogued"] == 11
+    assert r["open_rows_touched_by_this_report"] == 0
+    assert r["routes_closed_by_this_report"] == 0

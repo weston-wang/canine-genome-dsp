@@ -12941,3 +12941,36 @@ observed.
 ALL EIGHT CARCINOMA ROWS NOW HAVE AN ORGAN-LEVEL VERDICT: grounded = mammary, pulmonary, thyroid;
 negative = urothelial, oral SCC, AGASACA, gastric-intestinal, hepatocellular. The class ceiling
 from reports 410-411 is fully resolved.
+
+## Report 417 — the undecided column closes
+
+Report 416 flagged two bars: carcinoma rows called NEGATIVE on 1-2 record literatures while four
+rows with comparable or better evidence were held UNDECIDED. The carcinoma bar is applied to all
+four.
+
+CTVT: GROUNDED. A dog in COMPLETE REMISSION after four months of vincristine and prednisolone
+relapsed with grand mal seizures and two frontal-lobe masses; histopathology confirmed metastases
+in left eye and LEFT CEREBRAL HEMISPHERE (PMID 10812546, sites also listed PMID 35919399). The
+lesion was negative for CD3, IgG, IgM and lambda light chains -- AN ABSENCE OF LOCAL HUMORAL
+IMMUNE RESPONSE. CTVT is an allograft cleared by immune response, so FOR THIS DISEASE THE IMMUNE
+ROUTE AND THE SANCTUARY ROUTE ARE ONE ROUTE, and the forward path is restoring immune recognition
+INSIDE the compartment. Remission-then-CNS-relapse is the failure mode this analysis predicts,
+observed in a real dog.
+
+INSULINOMA: NEGATIVE, EXHAUSTIVE. All 3 records read; both canine cases are brain lesions caused
+by the tumour containing NO TUMOUR CELLS -- hypoglycaemic cortical necrosis at 35 mg/dL (PMID
+10627392) and a basal ganglion lesion that REGRESSED AFTER RESECTION (PMID 19498303). A
+metastasis does not shrink when the primary is removed. Fits the mechanism: endodermal
+neuroendocrine, portal-drained, liver-first.
+
+PHEOCHROMOCYTOMA: NEGATIVE. Six records, no case (report 413) -- better-supported absence than
+urothelial's two or anal sac's one, both already negative.
+
+SOFT TISSUE SARCOMA: NEGATIVE, THIN. The one direct hit is a PRIMARY INTRACRANIAL
+neurofibrosarcoma (PMID 11778169) -- right location, adjacent histology, wrong question. Three
+sarcoma near-misses declined in all.
+
+TRAP CATALOGUE 9 -> 11: PARANEOPLASTIC LESION and PRIMARY IN THE COMPARTMENT.
+
+ALL 22 HAVE A MEMBERSHIP VERDICT. None waits on a search. The four open rows are untouched:
+their deficit is delivery, not membership.

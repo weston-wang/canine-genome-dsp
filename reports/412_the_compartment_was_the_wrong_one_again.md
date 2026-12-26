@@ -33,3 +33,8 @@ All 22 diseases now carry an adjudicated CNS-route verdict with a stated basis: 
 ## Limitations
 
 Meningeal localisation comes from review articles, not a counted series — authoritative but not enumerated; how often canine HS is meningeal rather than parenchymal is not established here. The leptomeningeal figure is one drug's CSF measurement from another branch, and **CSF concentration is not the same quantity as delivered kill in meningeal tissue**. Four dogs is a small number on which to decline a grounding, and a larger sarcoma series could settle it either way.
+
+> **Settled by report 417.** The soft-tissue-sarcoma row, left undecided here, is now **negative
+> (thin)**: a direct search returns one record, and it is a *primary intracranial*
+> neurofibrosarcoma — the third sarcoma near-miss declined for this row. The undecided column is
+> now empty.

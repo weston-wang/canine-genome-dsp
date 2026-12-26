@@ -4912,6 +4912,18 @@
       "report": "reports/341_the_two_diseases_at_the_margin.md",
       "summary": "Report 340's two marginal diseases addressed. The 0.090 fallback bar is bounded from canine survival at 0.061-0.173 and left alone because it sits at the LOW end. An anti-angiogenic arm FIXES hemangiosarcoma (7 open at half rate to 0, breaking point 0.50 to 0.40) because the tumour is of endothelium and the agent is MOMP-independent. A MEK arm against a driver in 63.9% of canine histiocytic sarcoma does NOT fix it (7 to 6): the gap is MOMP-independence and trametinib kills via caspase 3/7. Diseases opening at halved rates: 2 to 1."
     },
+    "the_undecided_column_closes": {
+      "claim_level": "completed",
+      "ctvt": "GROUNDED. A dog in COMPLETE REMISSION after four months of vincristine and prednisolone relapsed with grand mal seizures and two frontal-lobe masses; histopathology confirmed metastases in left eye and LEFT CEREBRAL HEMISPHERE (PMID 10812546; sites also listed PMID 35919399). The lesion was negative for CD3, IgG, IgM and lambda light chains -- an ABSENCE OF LOCAL HUMORAL IMMUNE RESPONSE. CTVT is an allograft cleared by immune response, so for this disease THE IMMUNE ROUTE AND THE SANCTUARY ROUTE ARE ONE ROUTE; the forward path is restoring immune recognition INSIDE the compartment. Remission-then-CNS-relapse is the failure mode this analysis predicts, observed in a real dog.",
+      "insulinoma": "NEGATIVE, EXHAUSTIVE. All 3 records read; both canine cases are brain lesions caused by the tumour containing NO TUMOUR CELLS -- hypoglycaemic cortical necrosis at blood glucose 35 mg/dL (PMID 10627392), and a basal ganglion lesion that REGRESSED AFTER RESECTION (PMID 19498303). A metastasis does not shrink when the primary is removed. Fits the mechanism: endodermal neuroendocrine, portal-drained, liver-first.",
+      "limitations": "The CTVT grounding is one dog and its absent-immunity finding is one dog IHC -- suggestive of the mechanism, not a measurement. Insulinoma sweep is exhaustive but its literature is three records. Pheochromocytoma and STS negatives rest on six and one records, far weaker than the 235-dog refutation. The four open rows are untouched: their deficit is delivery, not membership.",
+      "pheochromocytoma": "NEGATIVE. Six records, no case (report 413). Better-supported absence than urothelial (2) or anal sac (1), both already negative.",
+      "routes_closed": 0,
+      "rows_still_undecided": 0,
+      "soft_tissue_sarcoma": "NEGATIVE, THIN. The one direct hit is a PRIMARY INTRACRANIAL neurofibrosarcoma (PMID 11778169): right location, adjacent histology, wrong question. Three sarcoma near-misses declined in all.",
+      "the_inconsistency_fixed": "Carcinoma rows were called NEGATIVE on 1-2 record literatures while four rows with comparable or better evidence were held UNDECIDED. Two bars. The carcinoma bar is now applied to all four.",
+      "trap_catalogue": "9 to 11. New: PARANEOPLASTIC LESION (real brain pathology caused by the tumour, containing no tumour cells, one reversing on resection) and PRIMARY IN THE COMPARTMENT (right location, adjacent histology, wrong question)."
+    },
     "the_unheld_route_is_not_histiocytic_only": {
       "claim_level": "completed",
       "report": "reports/380_the_unheld_route_is_not_histiocytic_only.md",

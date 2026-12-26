@@ -5432,6 +5432,11 @@ from canine_onc.escape.the_two_diseases_at_the_margin import (
     the_two_margins_do_not_respond_alike,
     what_histiocytic_sarcoma_actually_needs,
 )
+from canine_onc.escape.the_undecided_column_closes import (
+    THE_FORMERLY_UNDECIDED,
+    THE_NEWEST_TRAP_SHAPES,
+    the_undecided_column_closes,
+)
 from canine_onc.escape.the_unheld_route_is_not_histiocytic_only import (
     AT_LEAST_THREE_KEYS_ARE_AFFECTED,
     NO_VERDICT_IS_FLIPPED_ONLY_THE_COMPLETENESS_CLAIM,
@@ -6937,6 +6942,7 @@ __all__ = [
     "THE_FLOOR_IS_NOT_A_CEILING",
     "THE_FLOOR_IS_RELATIVE_NOT_ABSOLUTE",
     "THE_FLUX_CHAIN_IS_RESOLVED_BUT_SUB_BAR",
+    "THE_FORMERLY_UNDECIDED",
     "THE_FORWARD_ARMS_ARE_NOT_LESS_VULNERABLE",
     "THE_FORWARD_LAYER_IS_WHAT_CLOSES",
     "THE_FORWARD_PATH_FOR_CTVT_IS_NAMED_AND_TESTED",
@@ -7030,6 +7036,7 @@ __all__ = [
     "THE_NEAR_MISS",
     "THE_NEGATIVE_RESULT_THAT_RETIRES_A_RISK",
     "THE_NERVE_COMPARTMENT_HAS_A_CSF_FACING_PART_AND_A_SEALED_PART",
+    "THE_NEWEST_TRAP_SHAPES",
     "THE_NITROSOUREA_TERM_IS_EXACTLY_THE_BAR",
     "THE_NUCLEUS_ALONE_EXCEEDS_A_WHOLE_FIBRE",
     "THE_OBSTACLE_IS_ENDPOINT_SHAPE_NOT_IMPOSSIBILITY",
@@ -10031,6 +10038,7 @@ __all__ = [
     "the_two_sweeps_ask_different_questions",
     "the_two_universal_axes_compared",
     "the_typed_constant_census",
+    "the_undecided_column_closes",
     "the_undirected_walk_falls_short",
     "the_unheld_route_is_not_histiocytic_only",
     "the_uniform_margin_is_not_a_per_disease_analysis",
