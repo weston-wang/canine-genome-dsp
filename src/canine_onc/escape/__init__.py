@@ -739,6 +739,10 @@ from canine_onc.escape.hepatocellular_carcinoma_program_arms import (
     hepatocellular_carcinoma_arm_set,
 )
 from canine_onc.escape.histiocytic_sarcoma_escapes import histiocytic_sarcoma_ledger
+from canine_onc.escape.histiocytic_sarcoma_joins_the_cluster import (
+    THE_FOURTH_THRESHOLD,
+    histiocytic_sarcoma_joins_the_cluster,
+)
 from canine_onc.escape.histiocytic_sarcoma_program_arms import (
     HISTIOCYTIC_SARCOMA_ARMS,
     histiocytic_sarcoma_arm_set,
@@ -6993,6 +6997,7 @@ __all__ = [
     "THE_FORWARD_PATH_FOR_CTVT_IS_NAMED_AND_TESTED",
     "THE_FORWARD_PATH_IS_REAL_AND_UNPRICEABLE",
     "THE_FORWARD_PRICING_IS_WITHIN_MEASUREMENT",
+    "THE_FOURTH_THRESHOLD",
     "THE_FOUR_NEAREST_MISS_TARGETS_HOLD_SUB_BAR",
     "THE_FRACTION_WAS_SPATIAL_AND_TIME_OBEYS_IT_TOO",
     "THE_FRAMEWORK_LACKS_THE_INSTRUMENT",
@@ -8516,6 +8521,7 @@ __all__ = [
     "heterogeneity_helps_only_under_single_agent_pricing",
     "histiocytic_sarcoma_arm_set",
     "histiocytic_sarcoma_forward_paths",
+    "histiocytic_sarcoma_joins_the_cluster",
     "histiocytic_sarcoma_ledger",
     "histologic_class_is_not_organ_of_origin",
     "historical_control_replication_audit",

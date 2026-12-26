@@ -69,3 +69,10 @@ The thresholds are properties of *this* engine and inherit its assumptions, incl
 > melanoma's parenchymal masses. And the 14% agreement above is **partly circular**: this engine
 > has one CNS compartment where the sibling branch has three, so thresholds computed against one
 > compartment agree because there is only one.
+
+> **Scope-corrected by report 427.** The seven-routes-at-access-1.0 figure **reproduces exactly** on
+> the base catalogue. But "NO DELIVERY IMPROVEMENT WHATEVER CLOSES THIS ROW" holds only for the
+> licensed arms: on the forward-extended catalogue histiocytic sarcoma closes at a uniform systemic
+> access of **0.5443**, joining this report's own cluster as its fourth and highest member
+> (0.4454 / 0.4724 / 0.5073 / 0.5443, spanning 22% across a nearly fourfold bar range) — which
+> strengthens the "property of the compartment, not of the disease" argument rather than weakening it.

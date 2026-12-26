@@ -13276,3 +13276,39 @@ LIMITATION: function is a SCALAR standing for a process that is not scalar (Treg
 polarisation, IDO activity collapsed into one multiplier). Arrival is a class figure for an
 ADMINISTERED cell product, not endogenous trafficking T cells. The floors are thresholds in a model,
 not in a dog.
+
+## Report 427 — histiocytic sarcoma joins the cluster; the potency axis is not monotone
+
+HS was called A DIFFERENT PROBLEM. It is not. It closes by delivery improvement like the other three.
+
+WHAT 418 GOT RIGHT, VERIFIED FIRST. Its seven-routes-at-access-1.0 REPRODUCES EXACTLY on the base
+catalogue (L1, L3, L5, L6, L7, L8, L10). A first probe of this report disagreed and THAT PROBE WAS
+THE ERROR: it set access 1.0 on EVERY arm including radiation to a localised lesion, which ships at
+the local-modality constant of 0.0 -- a category error, and that arm is HS's largest at 0.200/day.
+
+WHAT IT GOT WRONG: THE SCOPE. On the FORWARD-EXTENDED catalogue the row closes. MINIMUM UNIFORM
+SYSTEMIC ACCESS CLOSING HISTIOCYTIC SARCOMA = 0.5443; seven routes open at every value 0.05-0.50,
+none at 0.62. The honest statement is that no delivery improvement closes it ON THE LICENSED ARMS
+ALONE; 418 asserted the stronger claim without the qualifier.
+
+IT JOINS THE CLUSTER: hemangiosarcoma 0.4454 (bar 0.090), lymphoma 0.4724 (0.090), melanoma 0.5073
+(0.050), HISTIOCYTIC SARCOMA 0.5443 (0.190). Four rows spanning 22 per cent across a nearly fourfold
+bar range including the highest of the 22 -- which STRENGTHENS 418's "property of the compartment,
+not of the disease" argument.
+
+AGAINST MEASURED MODALITIES: small molecule 0.021 is 25.9x short; CELL PRODUCT 0.500 IS 1.09x SHORT
+(9 PER CENT); canine CSF 0.620 exceeds the threshold BUT PRICES THE WRONG COMPARTMENT (report 422
+classes HS lesions parenchymal and disseminated, not leptomeningeal). Honest comparator is the cell
+product: a CHANGE OF MODALITY, not a better small molecule. Same shape as melanoma's 1 per cent.
+
+THE POTENCY AXIS IS NOT MONOTONE. kill x1.2 through x2.8 all CLOSE; x3.0 raises OverflowError, which
+report 401's rule counts as OPEN. A THERAPY THREE TIMES STRONGER THAN ONE THAT CLOSES THE ROW IS
+REPORTED AS FAILING TO CLOSE IT. Arithmetic, not biology. RECORDED AS A DEFECT, NOT WORKED AROUND;
+no verdict here rests at or above the overflow point.
+
+CORRECTING THIS SESSION: quiescence was named as the gap for the open rows. FOR HS THAT IS WRONG --
+quiescent retention at 1.0 changes nothing (six open before and after), nor does removing ceilings.
+What closes it EACH ALONE: adherent retention at 1.0, perfect systemic access, no MOMP dependence,
+or no resistance/antigen/plasticity defeats.
+
+Rows closed: 0. A threshold is a requirement, not a satisfaction of one.

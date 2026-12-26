@@ -49122,3 +49122,85 @@ def test_426_the_four_open_rows_are_not_reachable_by_this_arm():
     assert r["rows_open_at_function_one"] == len(ROBUSTLY_OPEN) == 4
     assert r["the_four_open_rows_need_a_different_mechanism"] is True
     assert not set(ROBUSTLY_OPEN) & set(floors)
+
+
+def test_427_report_418_reproduces_on_the_base_catalogue():
+    """Its number is right; the first probe of report 427 was the thing in error."""
+    from canine_onc.escape import histiocytic_sarcoma_joins_the_cluster as f
+
+    r = f()
+    assert r["report_418_reproduces_on_the_base_catalogue"] is True
+    assert r["its_open_routes_at_perfect_access_on_the_base_catalogue"] == 7
+    assert r["the_first_probe_of_this_report_was_the_thing_in_error"] is True
+    assert r["it_gave_a_local_field_full_distant_delivery"] is True
+    assert r["checked_before_being_doubted"] is True
+
+
+def test_427_the_scope_was_never_stated():
+    """No delivery improvement closes it on licensed arms alone, which is not what 418 said."""
+    from canine_onc.escape import THE_FOURTH_THRESHOLD
+    from canine_onc.escape import histiocytic_sarcoma_joins_the_cluster as f
+
+    r = f()
+    assert r["but_the_scope_was_never_stated"] is True
+    assert r["it_does_close_on_the_forward_extended_catalogue"] is True
+    assert r["the_threshold"] == THE_FOURTH_THRESHOLD == 0.5443
+    assert 0.0 < THE_FOURTH_THRESHOLD < 1.0
+    assert r["open_below_it"] == 7
+    assert r["open_as_shipped_with_mixed_access"] == 6
+
+
+def test_427_it_joins_the_cluster_rather_than_standing_outside_it():
+    """Four rows within twenty-two per cent, across a nearly fourfold bar range."""
+    from canine_onc.escape import THE_FOURTH_THRESHOLD
+    from canine_onc.escape import histiocytic_sarcoma_joins_the_cluster as f
+    from canine_onc.escape.the_threshold_each_open_row_must_clear import (
+        CRITICAL_COMPARTMENT_ACCESS,
+    )
+
+    r = f()
+    assert r["rows_in_the_cluster"] == 4
+    assert set(r["the_cluster"]) == set(CRITICAL_COMPARTMENT_ACCESS.values()) | {
+        THE_FOURTH_THRESHOLD
+    }
+    assert r["the_cluster_spans"] < 0.25
+    assert r["it_is_the_highest_of_the_four"] is True
+    assert r["which_strengthens_report_418_argument"] is True
+
+
+def test_427_the_honest_comparator_is_the_cell_product():
+    """The canine CSF figure exceeds the threshold but prices the wrong compartment."""
+    from canine_onc.escape import histiocytic_sarcoma_joins_the_cluster as f
+
+    r = f()
+    assert r["the_cerebrospinal_figure_exceeds_it"] is True
+    assert r["but_it_is_the_wrong_compartment_for_this_row"] is True
+    assert r["the_honest_comparator_is_the_cell_product"] is True
+    assert r["times_short_of_the_cell_product"] == 1.09
+    assert r["times_short_of_the_small_molecule"] > 20
+
+
+def test_427_the_potency_axis_is_not_monotone():
+    """Tripling every arm's kill flips closed to open, by arithmetic rather than biology."""
+    from canine_onc.escape import histiocytic_sarcoma_joins_the_cluster as f
+
+    r = f()
+    assert r["potency_is_monotone"] is False
+    assert r["highest_multiple_that_closes"] < r["multiple_at_which_the_engine_overflows"]
+    assert r["a_stronger_therapy_is_reported_as_failing"] is True
+    assert r["that_verdict_is_arithmetic_not_biology"] is True
+    assert r["recorded_as_a_defect_not_worked_around"] is True
+    assert r["no_verdict_here_rests_above_the_overflow_point"] is True
+
+
+def test_427_quiescence_was_not_the_gap_after_all():
+    """A claim made earlier in this session, corrected against the engine."""
+    from canine_onc.escape import histiocytic_sarcoma_joins_the_cluster as f
+
+    r = f()
+    assert r["quiescence_is_binding_for_this_row"] is False
+    assert r["ceilings_are_binding_for_this_row"] is False
+    assert r["this_session_said_quiescence_was_the_gap"] is True
+    assert r["that_was_wrong"] is True
+    assert len(r["what_closes_it_each_alone"]) == 4
+    assert r["rows_closed_by_this_report"] == 0
