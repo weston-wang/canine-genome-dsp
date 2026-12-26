@@ -9514,3 +9514,19 @@ rather than measuring any dog.
   and report 387 established the entity split that would settle it is not performable on archived material.
 - The threshold is a **tail quantity** located at 256 draws by bisection; the interval is narrow, its
   endpoints are not exact.
+
+
+## Report 399 — the row is open on one small cohort, and that is the honest statement
+
+- **Report 398's straddle claim is withdrawn.** 0.1607 comes from a cohort treated by splenectomy with
+  adjuvant lomustine in 12 of 14 dogs, so it is a **floor under growth, not an estimate of it**, and a floor
+  below the threshold cannot close the row.
+- **I repeated report 374's error** — comparing a floor against a ceiling — in a module that already imported
+  the rule forbidding it. The guard existed and was not applied.
+- **There is no bar choice.** Only Elliott 2018 (PMID 30478839) has `K ≈ 0`, so only its median estimates
+  growth. The row is **OPEN** on it.
+- **The admissible anchor is n=10.** Its sampling error is wide and **this report does not quantify it**; the
+  0.0007/day margin is very likely smaller than that error, so *g* could lie either side of the threshold.
+  What is established is that **no treated cohort can move it** — not that 0.1875 is precise.
+- Report 387's entity caveat stands: the anchor's cohort may not be the entity the key is used for, and the
+  CD11d split that would settle it **is not performable** on formalin-fixed archives.

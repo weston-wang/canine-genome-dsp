@@ -47365,3 +47365,90 @@ def test_398_the_two_measured_canine_bars_straddle_the_verdict_threshold():
     assert "AT 0.1607 THE ROW CLOSES COMPLETELY" in text
     assert "FAILED TO APPLY TO ITSELF" in text
     assert "IS NOT PERFORMABLE" in text
+
+
+def test_399_the_two_anchors_are_not_the_same_kind_of_quantity():
+    """Report 399. Inverting a survival median returns net, so a treated cohort yields only a floor.
+
+    Elliott 2018's authors state no patient derived discernible benefit, so its median estimates growth.
+    Latifi 2020 treated by splenectomy with adjuvant lomustine in 12 of 14, so its median is a floor.
+    """
+    from canine_onc.escape.the_straddle_compared_a_floor_against_an_estimate import (
+        THE_STRADDLE_COMPARED_A_FLOOR_AGAINST_AN_ESTIMATE,
+        AdmissibleAnchor,
+        the_straddle_compared_a_floor_against_an_estimate,
+    )
+
+    found = the_straddle_compared_a_floor_against_an_estimate()
+    assert found["anchors_considered"] == 2
+    assert found["growth_estimates"] == 1
+    assert found["floors_only"] == 1
+    assert found["the_admissible_anchor_pmid"] == "30478839"
+    assert found["the_admissible_estimate"] == pytest.approx(0.1875, abs=1e-4)
+    assert found["the_floor_pmid"] == "32986268"
+    assert found["the_floor_value"] == pytest.approx(0.1607, abs=1e-4)
+
+    text = THE_STRADDLE_COMPARED_A_FLOOR_AGAINST_AN_ESTIMATE
+    assert "INVERTING A SURVIVAL MEDIAN RETURNS NET, NOT GROWTH" in text
+    assert "A FLOOR UNDER GROWTH WITH NO CEILING" in text
+
+    untreated = AdmissibleAnchor("30478839", 10, 24.0, therapy_worked=False)
+    treated = AdmissibleAnchor("32986268", 14, 28.0, therapy_worked=True)
+    assert untreated.is_a_growth_estimate is True
+    assert untreated.is_only_a_floor is False
+    assert treated.is_a_growth_estimate is False
+    assert treated.is_only_a_floor is True
+    assert untreated.inverted == pytest.approx(0.1875, abs=1e-4)
+    with pytest.raises(ValueError):
+        AdmissibleAnchor("1", 0, 24.0, therapy_worked=False)
+    with pytest.raises(ValueError):
+        AdmissibleAnchor("1", 10, 0.0, therapy_worked=False)
+
+
+def test_399_a_floor_below_the_threshold_cannot_close_the_row():
+    """Report 399. 0.1607 is a floor beneath the 0.1867 threshold, so it constrains nothing."""
+    from canine_onc.escape.the_straddle_compared_a_floor_against_an_estimate import (
+        I_REPEATED_THE_ERROR_THIS_PACKAGE_NAMED,
+        the_straddle_compared_a_floor_against_an_estimate,
+    )
+
+    found = the_straddle_compared_a_floor_against_an_estimate()
+    assert found["the_floor_is_below_the_threshold"] is True
+    assert found["a_floor_below_the_threshold_is_uninformative"] is True
+    assert found["the_floor_can_close_the_row"] is False
+    assert found["report_398_straddle_claim_is_withdrawn"] is True
+
+    text = I_REPEATED_THE_ERROR_THIS_PACKAGE_NAMED
+    assert "REPORT 374 COMPARED FLOORS AGAINST A CEILING" in text
+    assert "ONE REPORT LATER, IN THE OPPOSITE DIRECTION" in text
+
+
+def test_399_there_is_no_bar_choice_and_the_row_is_open_on_the_only_admissible_anchor():
+    """Report 399. Only one candidate is admissible as a growth estimate, and it opens the row.
+
+    The openness is thinly evidenced -- 0.0007/day on a median from ten dogs -- but not contested.
+    """
+    from canine_onc.escape.the_straddle_compared_a_floor_against_an_estimate import (
+        ONLY_ONE_ANCHOR_IS_ADMISSIBLE,
+        THERE_IS_NO_BAR_CHOICE_TO_MAKE,
+        the_straddle_compared_a_floor_against_an_estimate,
+    )
+
+    found = the_straddle_compared_a_floor_against_an_estimate()
+    assert found["there_is_no_bar_choice_to_make"] is True
+    assert found["the_admissible_estimate_exceeds_the_threshold"] is True
+    assert found["the_row_is_open_on_the_only_admissible_anchor"] is True
+    assert found["margin_above_the_threshold"] == pytest.approx(0.0007, abs=1e-4)
+    assert found["the_admissible_anchor_dogs"] == 10
+    assert found["the_openness_is_thinly_evidenced_not_contested"] is True
+    # The row is still not closed by this report.
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    assert "THE ONLY DESIGN FROM WHICH A GROWTH RATE CAN BE READ" in ONLY_ONE_ANCHOR_IS_ADMISSIBLE
+    assert "CAN ARGUE THIS ROW CLOSED" in ONLY_ONE_ANCHOR_IS_ADMISSIBLE
+    assert "THERE IS NO SUCH DECISION" in THERE_IS_NO_BAR_CHOICE_TO_MAKE
+    assert "NOT A DISAGREEMENT BETWEEN TWO OF THEM" in THERE_IS_NO_BAR_CHOICE_TO_MAKE
+    assert "THE ROW'S OPENNESS IS THINLY EVIDENCED. IT IS NOT CONTESTED." in (
+        THERE_IS_NO_BAR_CHOICE_TO_MAKE
+    )

@@ -12502,3 +12502,32 @@ point survives); THE ROW IS NOT DECLARED CLOSED, since choosing between 0.1875 a
 with canine evidence on both sides and report 387 showed the settling entity split IS NOT PERFORMABLE. WHAT IS
 ESTABLISHED: THE ROW'S OPENNESS IS NOT ROBUST, AND THIS PROGRAMME CLAIMED THE OPPOSITE FROM A SWEEP THAT
 NEVER RAN.
+
+
+## Report 399 — there is no bar choice; the row is OPEN on the only admissible anchor
+
+Report 398 reported that report 348's 0.1875 and report 387's 0.1607 STRADDLE the 0.1867 verdict threshold
+and left the choice to the reader. THAT FRAMING IS WRONG. THE TWO ARE NOT THE SAME KIND OF QUANTITY.
+
+    4.5 / 24 = 0.1875   Elliott 2018 (PMID 30478839), n=10   -- authors: NO DISCERNIBLE BENEFIT from
+                                                                chemotherapy. K ~ 0, so net ~ g.
+                                                                A POINT ESTIMATE OF GROWTH.
+    4.5 / 28 = 0.1607   Latifi 2020 (PMID 32986268)          -- 14 dogs TREATED BY SPLENECTOMY, 12 with
+                                                                ADJUVANT LOMUSTINE. K > 0, so g = net + K.
+                                                                A FLOOR, WITH NO CEILING.
+
+A FLOOR OF 0.1607 SITS BELOW THE THRESHOLD, AND A FLOOR BELOW A THRESHOLD CONSTRAINS NOTHING: g may be 0.16
+or 1.6 and satisfy it equally. THE LATIFI ANCHOR CANNOT CLOSE THE ROW AND NEVER COULD.
+
+THE ERROR REPEATS REPORT 374'S. a_treated_cohort_cannot_contradict_a_growth_bar exists because report 374
+COMPARED FLOORS AGAINST A CEILING. Report 398 did the same one report later, in the opposite direction --
+reading a CLOSURE out of a treated cohort's floor. The rule was already in that module's own imports.
+
+SETTLED: there is NO bar choice. Only one candidate is admissible as a growth estimate, and report 348 chose
+it because it is THE ONLY DESIGN FROM WHICH A GROWTH RATE CAN BE READ. g = 0.1875 > threshold, SO THE ROW IS
+OPEN, and every other inventoried HS cohort (floors 0.0425, 0.0385, 0.1607) IS SATISFIED BY IT. NO
+CONVENTIONAL COHORT CAN ARGUE THIS ROW CLOSED.
+
+Surviving caveat from report 398, narrowed: the margin is ~0.0007/day on a median from TEN DOGS -- A
+PRECISION LIMIT ON ONE ADMISSIBLE ANCHOR, NOT A DISAGREEMENT BETWEEN TWO. THE ROW'S OPENNESS IS THINLY
+EVIDENCED; IT IS NOT CONTESTED.

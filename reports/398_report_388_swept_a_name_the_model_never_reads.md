@@ -76,3 +76,10 @@ here; the interval is narrow but its endpoints are not exact. Report 388's modul
 marked retracted** rather than deleted — its computed fields now derive from the corrected sweep, so the
 package no longer ships the false values, and its original text is kept as the record of what was claimed.
 Fixing it reversed four of its downstream fields. **No route was closed and no bar was changed.**
+
+> **Straddle claim withdrawn at report 399.** The 0.1607 anchor comes from a cohort TREATED BY SPLENECTOMY
+> WITH ADJUVANT LOMUSTINE IN 12 OF 14 DOGS, so inverting its median yields A FLOOR UNDER GROWTH, NOT AN
+> ESTIMATE OF IT -- and a floor below the threshold constrains nothing. The two values are not the same kind
+> of quantity, so THERE IS NO BAR CHOICE: only Elliott 2018 (K~0) estimates growth, and on it the row is OPEN.
+> This report repeated report 374's floor-against-a-ceiling error, which `a_treated_cohort_cannot_contradict_a
+> _growth_bar` already forbids. What survives is the PRECISION caveat: 0.0007/day on a median from ten dogs.
