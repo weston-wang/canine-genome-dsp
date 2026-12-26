@@ -45,3 +45,9 @@ One correction, **against** closure. **Five toward, five against.** This one cam
 ## Limitations
 
 Thirty dogs with measurable disease across three studies from one group, with a historical rather than randomised control. Response proportions are not kill terms. **None of the three treated intracranial disease**, so they bound the conversion where delivery is not limiting and say nothing directly about the compartment. Pooling three protocols with different dose levels and tumour mixes is crude. And an argument against closure is not a refutation: these rows are reported OPEN, this project's conservative default, **not shown to be untreatable**.
+
+> **Extended by report 430.** The refusal above stands for the response proportion, but the same trial's
+> **median survival of 143 days against 54** is per-day in character. Inverting it through an
+> exponential-burden model gives an implied function of **0.3661**, which closes multiple myeloma
+> (3.27× headroom) and urothelial (2.52×) and leaves the nine above it open — making their position
+> worse, since 430 supplies a number where this report could supply only a direction.

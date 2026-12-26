@@ -49354,3 +49354,77 @@ def test_429_the_ledger_evens_and_says_where_this_one_came_from():
     assert r["corrections_against_closure"] == 5
     assert r["it_came_from_being_told_to_close_them"] is True
     assert r["open_is_the_conservative_default_not_a_refutation"] is True
+
+
+def test_430_the_inversion_uses_a_per_day_quantity_not_a_proportion():
+    """Report 429's refusal stands; this uses the survival difference instead."""
+    from canine_onc.escape import the_survival_inversion_closes_two_rows as f
+
+    r = f()
+    assert r["report_429_refusal_stands"] is True
+    assert "not a response proportion" in r["derived_from"]
+    assert r["treated_in_days"] == 143
+    assert r["control_in_days"] == 54
+    assert r["implied_function"] == 0.3661
+
+
+def test_430_the_well_perfused_constant_is_correct_here():
+    """The treated disease was pulmonary, which is what 0.85 documents."""
+    from canine_onc.escape import the_survival_inversion_closes_two_rows as f
+
+    r = f()
+    assert r["the_disease_treated_was_pulmonary"] is True
+    assert r["so_the_well_perfused_constant_is_correct_here"] is True
+    assert r["which_report_423_found_wrong_in_the_brain"] is True
+
+
+def test_430_it_closes_exactly_the_two_rows_below_it():
+    """And leaves the nine above it open, covering every floor."""
+    from canine_onc.escape import THE_FUNCTION_FLOORS
+    from canine_onc.escape import the_survival_inversion_closes_two_rows as f
+
+    r = f()
+    assert r["rows_it_closes"] == ["multiple_myeloma", "urothelial"]
+    assert r["n_closed"] == 2
+    assert r["n_left_open"] == 9
+    assert r["they_cover_every_floor"] is True
+    assert r["n_closed"] + r["n_left_open"] == len(THE_FUNCTION_FLOORS)
+    assert r["confirmed_on_the_engine"] is True
+    assert all(THE_FUNCTION_FLOORS[d] <= r["implied_function"] for d in r["rows_it_closes"])
+
+
+def test_430_closure_rests_on_headroom_and_says_so():
+    """The value is a lung upper bound for a sanctuary route, so headroom carries it."""
+    from canine_onc.escape import the_survival_inversion_closes_two_rows as f
+
+    r = f()
+    assert r["the_value_is_derived_in_lung"] is True
+    assert r["the_routes_it_closes_are_in_the_sanctuary"] is True
+    assert r["the_brain_infiltrate_is_more_suppressed"] is True
+    assert r["so_it_is_an_upper_bound_not_a_point_estimate"] is True
+    assert r["the_magnitude_of_the_overestimate_is_unknown"] is True
+    assert r["closed_on_headroom_rather_than_on_the_value"] is True
+    assert r["least_headroom"] > 2.0
+    assert r["headroom"]["multiple_myeloma"] > r["headroom"]["urothelial"]
+
+
+def test_430_the_falsifying_measurement_is_named_and_absent():
+    """And the historical control is admitted as the largest weakness."""
+    from canine_onc.escape import the_survival_inversion_closes_two_rows as f
+
+    r = f()
+    assert "brain suppression" in r["what_would_falsify_it"]
+    assert r["it_does_not_exist"] is True
+    assert r["the_historical_control_is_the_largest_weakness"] is True
+    assert r["no_arithmetic_repairs_it"] is True
+    assert r["the_nominal_checkpoint_kill_is_itself_modelled"] is True
+
+
+def test_430_it_makes_the_nine_worse_not_better():
+    """Supplying a number where 429 had only a direction hardens those rows open."""
+    from canine_onc.escape import the_survival_inversion_closes_two_rows as f
+
+    r = f()
+    assert r["it_makes_the_nine_worse_not_better"] is True
+    assert r["rows_closed_by_this_report"] == 2
+    assert "melanoma" in r["rows_it_leaves_open"]

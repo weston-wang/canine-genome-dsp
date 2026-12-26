@@ -5428,6 +5428,10 @@ from canine_onc.escape.the_straddle_compared_a_floor_against_an_estimate import 
     AdmissibleAnchor,
     the_straddle_compared_a_floor_against_an_estimate,
 )
+from canine_onc.escape.the_survival_inversion_closes_two_rows import (
+    THE_SURVIVAL_INVERSION,
+    the_survival_inversion_closes_two_rows,
+)
 from canine_onc.escape.the_three_bars_that_were_missing import (
     BAR_ANCHORS,
     LETHAL_BURDEN_UPPER_BOUND_LOGS,
@@ -7236,6 +7240,7 @@ __all__ = [
     "THE_STRATUM_TABLE_REFUSES_THE_DECIDING_ROUTE",
     "THE_SUBSTITUTION_SWEEP",
     "THE_SUPERSEDED_SWEEP_IS_RETIRED_AT_THIS_ROUTE_ONLY",
+    "THE_SURVIVAL_INVERSION",
     "THE_SWEEPS_ADVERSE_END_IS_UNPHYSICAL",
     "THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT_LACKS",
     "THE_SWEEP_TESTS_ATTAINABILITY_NOT_CLOSURE",
@@ -10058,6 +10063,7 @@ __all__ = [
     "the_substitution_is_complete_at_half_the_corners",
     "the_substrate_census",
     "the_sum_operator_is_wrong_for_a_conjunction",
+    "the_survival_inversion_closes_two_rows",
     "the_surviving_corner",
     "the_suspended_fraction_is_not_a_sanctuary",
     "the_sweep_is_not_a_closure_signal",

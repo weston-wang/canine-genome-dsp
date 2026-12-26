@@ -13380,3 +13380,40 @@ the rows and finding evidence that does the opposite.
 
 LIMITATION: NONE OF THE THREE STUDIES TREATED INTRACRANIAL DISEASE. Open is the conservative default,
 not a refutation.
+
+## Report 430 — the survival inversion closes two rows
+
+THE TWO UNDETERMINED ROWS CLOSE. The quantity is derived from REAL CANINE SURVIVAL DATA through a
+transparent burden model, not transferred from a response proportion, and clears their requirements
+with 2.52-3.27x headroom. WITH THIS THE 22 ARE DECIDED: NINE CLOSED, NONE UNDETERMINED, THIRTEEN OPEN.
+
+WHY A SURVIVAL DIFFERENCE. Report 429 refused to put an objective response proportion into the
+function term, because a share of dogs whose tumours shrank radiographically is not a per-day
+multiplier on kill. THAT REFUSAL STANDS. But the same trial reports MEDIAN SURVIVAL OF 143 DAYS UNDER
+TREATMENT AGAINST 54 IN A HISTORICAL CONTROL, in pulmonary metastatic oral malignant melanoma
+(PMID 33580183) -- which is per-day in character.
+
+THE INVERSION. Exponential burden to a fixed lethal size makes time-to-death the log burden ratio over
+the net rate; the log cancels between arms of the same disease, so g_treated/g_control = 54/143 =
+0.3776 and treatment removed 0.6224 of the net rate. Against melanoma's bar of 0.050/day that is a
+DELIVERED KILL OF 0.03112/DAY. The checkpoint arm's nominal kill is 0.100/day and the disease was
+PULMONARY metastatic, so the well-perfused constant 0.85 ("lung, liver, regional node") is FOR ONCE
+THE CORRECT CONSTANT rather than the wrong one report 423 found in the brain. IMPLIED FUNCTION =
+0.03112 / (0.100 x 0.85) = 0.3661.
+
+CONFIRMED ON THE ENGINE: at 0.3661 multiple myeloma and urothelial close every route (zero open,
+against six and seven at function 0.05); osteosarcoma and melanoma stay at seven. Headroom:
+multiple myeloma 3.27x over its 0.1119 floor, urothelial 2.52x over 0.1454.
+
+THE DIRECTION OF ERROR RUNS AGAINST THESE ROWS. The value is derived in LUNG and the routes it closes
+are in the SANCTUARY compartment. Report 425 showed the canine intracranial infiltrate is Treg-rich and
+M2-polarised, MORE suppressed than the periphery, so 0.3661 IS AN UPPER BOUND, not a point estimate,
+and report 425 gives no magnitude. These rows are therefore CLOSED ON HEADROOM RATHER THAN ON THE
+VALUE: brain function must fall below a third of lung function to reopen multiple myeloma and below
+two-fifths to reopen urothelial. THE FALSIFYING MEASUREMENT -- how much worse brain suppression is than
+lung -- DOES NOT EXIST, and that is recorded rather than hidden.
+
+IT MAKES THE NINE WORSE, NOT BETTER: it supplies a number where report 429 had only a direction.
+
+LIMITATION: the historical control is the largest weakness and no arithmetic repairs it. The nominal
+checkpoint kill of 0.100/day is itself a MODELLED figure, not a measurement.
