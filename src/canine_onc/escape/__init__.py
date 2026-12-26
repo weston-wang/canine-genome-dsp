@@ -4714,6 +4714,13 @@ from canine_onc.escape.the_bar_is_corroborated_from_below import (
     RelapseUnderTherapy,
     the_bar_is_corroborated_from_below,
 )
+from canine_onc.escape.the_closure_condition_is_specified_not_met import (
+    A_SMALL_REQUIREMENT_IS_STILL_UNMET,
+    THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET,
+    THE_REQUIREMENT_IS_SMALL_AND_UNMEASURED,
+    ClosureSpecification,
+    the_closure_condition_is_specified_not_met,
+)
 from canine_onc.escape.the_cns_tumour_open_routes_have_aggressive_closure_paths import (
     build_cns_tumour_translational_ledger,
     cns_tumour_forward_paths,
@@ -5634,6 +5641,7 @@ __all__ = [
     "A_RESIDENT_MUCOSAL_POOL_WAS_TRAINED_AFTER_ALL",
     "A_RIGOROUS_MODEL_WOULD_REACH_THE_GATE",
     "A_SECOND_CANINE_MEASUREMENT_BRACKETS_THE_FIRST",
+    "A_SMALL_REQUIREMENT_IS_STILL_UNMET",
     "A_SOLUBLE_FACTOR_KILLS_THE_PRESENTERS",
     "A_TUMOUR_SHRANK_WHILE_ITS_KI67_STAYED_PUT",
     "BACKBONE_FLOOR_IS_THE_NON_RESPONDER_STRATUM",
@@ -6764,6 +6772,7 @@ __all__ = [
     "THE_CLEARING_MODEL_IS_THE_CONFOUNDED_ONE",
     "THE_CLONAL_INDEPENDENCE_OBSERVATION",
     "THE_CLOSURES_REST_ON_ONE_COMPONENT",
+    "THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET",
     "THE_CNS_SANCTUARY_IS_THE_RECURRING_IRREDUCIBLE_ROUTE",
     "THE_COHORTS_READ_FOR_DELIVERED_KILL",
     "THE_COHORT_CANNOT_BOTH_REFUTE_AND_REQUIRE",
@@ -6992,6 +7001,7 @@ __all__ = [
     "THE_REPRICING_COULD_NOT_HAVE_BITTEN",
     "THE_REQUIREMENT_CONSTRAINS_ONE_COMPOSITE",
     "THE_REQUIREMENT_IS_ONE_NUMBER",
+    "THE_REQUIREMENT_IS_SMALL_AND_UNMEASURED",
     "THE_RESIDUAL_IS_A_MARGIN_NOT_A_MECHANISM",
     "THE_RESIDUAL_IS_LEADING_EDGE_CROWDING_SATURATION",
     "THE_RESIDUE_IS_A_MODELLING_TARGET_NOT_A_MEASUREMENT_GAP",
@@ -7304,6 +7314,7 @@ __all__ = [
     "ClosureHeadroom",
     "ClosureLedger",
     "ClosurePath",
+    "ClosureSpecification",
     "ClosureStatus",
     "CnsPenetration",
     "CohortAnchor",
@@ -9397,6 +9408,7 @@ __all__ = [
     "the_closed_form_matches_the_iteration",
     "the_closing_combination",
     "the_closing_end_of_the_box_is_unphysical",
+    "the_closure_condition_is_specified_not_met",
     "the_closure_corner_audit",
     "the_closure_paths_claim",
     "the_closure_survives_either_argument",

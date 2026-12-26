@@ -12587,3 +12587,28 @@ SO '21 OF 22' IS NOT 21 INDEPENDENT CONFIRMATIONS: it is SIX, plus FIFTEEN shari
 whose CNS pricing reports 395-397 showed is the least defensible quantity here. Bar error is INDEPENDENT
 across diseases; the forward layer's pricing error is PERFECTLY SHARED. THE PROGRAMME IS ROBUST TO THE
 UNCERTAINTY IT MEASURED AND REMAINS EXPOSED TO THE ONE IT CANNOT.
+
+
+## Report 402 — the closure condition, specified to four decimal places
+
+Reports 398-401 said WHY the row cannot be closed. This says WHAT WOULD CLOSE IT -- the difference between an
+OPEN route and an UNFINISHED one.
+
+    ROUTE A  scale every arm's cns_access by 1.1 (capped at 1.0)   6 routes open -> 0
+             A TEN PER CENT IMPROVEMENT IN CNS DELIVERY IS SUFFICIENT.
+
+    ROUTE B  add one arm surviving the state at cns_access 1.0
+             REQUIRED KILL: 0.0031 - 0.0035 PER DAY
+             = about 1.7 PER CENT of the largest single arm in the package (0.200/day)
+
+ENCOURAGING, AND NOT A CLOSURE. 0.0033/day is not a demand for a breakthrough -- THE ROW IS NOT HELD OPEN BY A
+LARGE BIOLOGICAL DEFICIT, and after this arc's run of bad news THIS IS THE ONE NUMBER THAT RUNS THE OTHER WAY.
+But the requirement is for kill DELIVERED INTRAPARENCHYMALLY against a chemo-resistant, adhesion-niched,
+lineage-plastic state, and NO AGENT HERE HAS A MEASURED INTRAPARENCHYMAL KILL FRACTION AT ALL: licensed values
+were ASSIGNED, the three forward molecules DO NOT EXIST, and the only canine data are CSF:serum CONCENTRATION
+ratios, which report 397 recorded are NOT THE SAME QUANTITY. Report 395 showed cns_access holds >=3
+compartments, so ROUTE A'S TEN PER CENT IS A PARAMETER CHANGE, NOT AN INTERVENTION.
+
+A SMALL REQUIREMENT IS STILL AN UNMET ONE. THE SIZE OF A GAP IS NOT EVIDENCE THAT IT HAS BEEN CROSSED.
+
+The specified arm is DELIBERATELY NOT A REAL AGENT and is NOT added to the arm set.

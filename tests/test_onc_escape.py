@@ -47607,3 +47607,73 @@ def test_401_twenty_one_closures_are_not_twenty_one_independent_confirmations():
     assert "INDEPENDENT across diseases while the forward layer's" in text
     assert "PERFECTLY SHARED" in text
     assert "ROBUST TO THE UNCERTAINTY IT MEASURED AND REMAINS" in text
+
+
+def test_402_a_tenth_more_cns_delivery_closes_the_last_open_row():
+    """Report 402. Scaling every arm's cns_access by 1.1 takes the row from six routes open to zero."""
+    from canine_onc.escape.the_closure_condition_is_specified_not_met import (
+        THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET,
+        the_closure_condition_is_specified_not_met,
+    )
+
+    found = the_closure_condition_is_specified_not_met()
+    assert found["routes_open_as_shipped"] == 6
+    assert found["the_delivery_uplift_tried"] == pytest.approx(1.1)
+    assert found["routes_open_after_the_uplift"] == 0
+    assert found["a_tenth_more_cns_delivery_closes_the_row"] is True
+
+    text = THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET
+    assert "SIX ROUTES OPEN TO ZERO" in text
+    assert "1.7 PER CENT OF ONE EXISTING ARM" in text
+
+
+def test_402_the_required_added_kill_is_about_three_thousandths_a_day():
+    """Report 402. One specified arm surviving the state needs 0.0031-0.0035/day at full CNS access."""
+    from canine_onc.escape.the_closure_condition_is_specified_not_met import (
+        THE_REQUIREMENT_IS_SMALL_AND_UNMEASURED,
+        ClosureSpecification,
+        the_closure_condition_is_specified_not_met,
+    )
+
+    found = the_closure_condition_is_specified_not_met()
+    low, high = found["the_required_kill_bracket"]
+    assert 0.002 < low <= high < 0.005
+    assert found["the_required_kill"] == pytest.approx(0.0033, abs=5e-4)
+    assert found["the_largest_existing_arm"] == pytest.approx(0.2, abs=1e-3)
+    # Reported as numbers, not thresholded inside the module (report 173's detector).
+    assert found["as_a_part_of_one_existing_arm"] == pytest.approx(0.0165, abs=2e-3)
+    assert found["the_required_kill"] < found["the_largest_existing_arm"] / 50.0
+
+    assert "GENUINELY ENCOURAGING FOR THE FORWARD PATH" in THE_REQUIREMENT_IS_SMALL_AND_UNMEASURED
+    assert "THIS IS THE ONE NUMBER THAT RUNS THE OTHER WAY" in THE_REQUIREMENT_IS_SMALL_AND_UNMEASURED
+
+    spec = ClosureSpecification(0.0031, 0.0035, 0.2)
+    assert spec.midpoint == pytest.approx(0.0033)
+    assert spec.as_a_part_of_the_largest_arm == pytest.approx(0.0165, abs=1e-3)
+    with pytest.raises(ValueError):
+        ClosureSpecification(0.004, 0.003, 0.2)
+    with pytest.raises(ValueError):
+        ClosureSpecification(0.003, 0.004, 0.0)
+
+
+def test_402_the_condition_is_specified_and_the_row_stays_open():
+    """Report 402. A small requirement is still unmet; no agent has a measured parenchymal kill fraction."""
+    from canine_onc.escape.the_closure_condition_is_specified_not_met import (
+        A_SMALL_REQUIREMENT_IS_STILL_UNMET,
+        the_closure_condition_is_specified_not_met,
+    )
+
+    found = the_closure_condition_is_specified_not_met()
+    assert found["the_closure_condition_is_specified"] is True
+    assert found["any_agent_has_a_measured_intraparenchymal_kill_fraction"] is False
+    assert found["the_requirement_is_met"] is False
+    assert found["the_row_is_closed_by_this_report"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = A_SMALL_REQUIREMENT_IS_STILL_UNMET
+    assert "NO AGENT IN THIS PACKAGE HAS A MEASURED" in text
+    assert "NOT THE SAME QUANTITY" in text
+    assert "NOT AN INTERVENTION ANYONE CAN PERFORM" in text
+    assert "A SMALL REQUIREMENT IS STILL AN UNMET ONE" in text
+    assert "THE SIZE OF A GAP IS NOT EVIDENCE THAT IT HAS BEEN CROSSED" in text

@@ -58,3 +58,8 @@ bisection steps; the critical bars are therefore good to about two decimal place
 coincidence. Bisection assumes the verdict is **monotone in the bar** — true for every row probed here, but
 not proven in general. The headroom multiples describe sensitivity to the bar **alone**, with every arm
 parameter held at its shipped value. **No route was closed, no bar was changed, and no constant was touched.**
+
+> **Specified at report 402.** The constructive counterpart to this report's negative result: the row closes
+> with ~0.0033/day of added intraparenchymal kill (1.7% of one existing arm) or a 10% uplift in CNS delivery
+> across the existing set. The requirement is SMALL -- the row is not held open by a large biological deficit --
+> and STILL UNMET, because no agent here has a measured intraparenchymal kill fraction at all.

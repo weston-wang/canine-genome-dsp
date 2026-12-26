@@ -9562,3 +9562,19 @@ rather than measuring any dog.
   not an exact coincidence.
 - Bisection **assumes the verdict is monotone in the bar** — observed for every row probed, not proven. The
   multiples describe sensitivity to the bar alone, every arm parameter held at its shipped value.
+
+
+## Report 402 — the closure target is small, specified, and unmet
+
+- **The requirement is ~0.0033/day of intraparenchymal kill** (1.7% of one existing arm), or a **10% uplift in
+  CNS delivery** across the existing set. Encouraging for the forward path: the row is **not held open by a
+  large biological deficit**.
+- **It is not met.** No agent in the package has a *measured* intraparenchymal kill fraction — licensed values
+  were assigned, the three forward molecules do not exist, and the only canine data are CSF:serum
+  *concentration* ratios, which are not the same quantity.
+- **The specified arm is not a real agent** and is not added to the arm set. Its `source` field says so.
+  Adding it would be the fabrication this arc has refused throughout.
+- Route A's uplift is applied **uniformly**, which no real delivery improvement would be — it is an existence
+  statement about the margin's size, **not a dosing claim**.
+- Both routes assume the shipped bar of 0.1875, which report 400 showed is **undetermined at n=10**: a lower
+  bar closes the row with no added kill at all, a higher one grows the requirement.
