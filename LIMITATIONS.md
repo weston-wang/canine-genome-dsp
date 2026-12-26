@@ -9578,3 +9578,21 @@ rather than measuring any dog.
   statement about the margin's size, **not a dosing claim**.
 - Both routes assume the shipped bar of 0.1875, which report 400 showed is **undetermined at n=10**: a lower
   bar closes the row with no added kill at all, a higher one grows the requirement.
+
+## Report 403 — the CNS access field is contradicted by ported measurement
+
+`Arm.cns_access` carries 0.85 on 39 of 69 arms and up to 1.0, against a ported
+parenchymal small-molecule figure of 0.021 — a factor of 48 at the extreme. Five
+values are wrong on inspection with no measurement required (lung lobectomy 0.90,
+inhaled liposomal IL-2 1.00, vincristine 0.90, vinblastine 0.85, doxorubicin
+0.85). Under the strict reading of the ported figures only 2 of 22 rows close.
+
+The programme's headline is therefore the product of two unmeasured choices: a
+CNS reservoir asserted in every one of the 22 diseases (`cns_seeding_fraction`
+1e-5 to 1e-3 of 1e11 cells), and systemic agents credited with clearing it. The
+second is now contradicted. **The first is not settled and is the largest open
+methodological question in this layer.**
+
+The arm-modality classifier used to apply the ported figures infers modality from
+an arm's name by pattern and is the weakest component of report 403; the
+inspection-level errors and the 2-versus-21 span do not depend on it.

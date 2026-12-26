@@ -66,3 +66,13 @@ was changed, no arm added, no verdict flipped, and no route closed — one headl
 > none -- the two measures REVERSE). The separating axis is cns_access (0.72 vs 0.52), not invulnerability.
 > But 29 of 63 LICENSED arms declare no trait-defeat, so the exposure is TEN TIMES LARGER in the tier this
 > report promoted, and the "6 of 22" headline is itself optimistic.
+
+> **Qualified by report 403.** The "21 of 22" figure this report reasons about is
+> conditional on `Arm.cns_access` carrying 0.85 for systemic agents. Report 403
+> ported the sibling HS branch's measured per-modality parenchymal access (small
+> molecule **0.021**, antibody 0.001, liposome 0.01) and re-derived every verdict:
+> **21 closed as shipped → 15 permissive → 2 strict**, the survivors being
+> `cns_tumour` and `leukemia`. Report 395's two-meanings finding and report 396's
+> 2-to-20 span are resolved by that measurement, at the pessimistic end. The
+> reasoning in this report stands on its own terms; the headline it is reasoning
+> about does not.

@@ -47677,3 +47677,76 @@ def test_402_the_condition_is_specified_and_the_row_stays_open():
     assert "NOT AN INTERVENTION ANYONE CAN PERFORM" in text
     assert "A SMALL REQUIREMENT IS STILL AN UNMET ONE" in text
     assert "THE SIZE OF A GAP IS NOT EVIDENCE THAT IT HAS BEEN CROSSED" in text
+
+
+def test_403_the_strict_measured_reading_collapses_the_headline():
+    """The ported compartment figures take the programme from 21 closed to 2."""
+    from canine_onc.escape import the_headline_rests_on_an_unmeasured_compartment as f
+
+    r = f()
+    assert r["diseases_decided"] == 22
+    assert r["rows_closed_as_shipped"] > r["rows_closed_permissive"] > r["rows_closed_strict"]
+    assert r["rows_closed_strict"] == len(r["the_rows_that_survive_the_strict_reading"])
+    assert r["the_strict_reading_is_a_collapse"] is True
+    assert r["the_span_of_closures"] == (r["rows_closed_strict"], r["rows_closed_as_shipped"])
+    # the survivors are the two whose agents are aimed into the compartment
+    assert r["the_rows_that_survive_the_strict_reading"] == ("cns_tumour", "leukemia")
+
+
+def test_403_the_shipped_access_exceeds_the_ported_measurement_by_an_order_of_magnitude():
+    from canine_onc.escape import PORTED_PARENCHYMAL_ACCESS, THE_SMALL_MOLECULE_ANCHOR
+    from canine_onc.escape import the_headline_rests_on_an_unmeasured_compartment as f
+
+    r = f()
+    assert PORTED_PARENCHYMAL_ACCESS["small_molecule"] == THE_SMALL_MOLECULE_ANCHOR
+    # an antibody reaches the parenchyma far less well than a small molecule, and a cell far better
+    assert (
+        PORTED_PARENCHYMAL_ACCESS["antibody"]
+        < PORTED_PARENCHYMAL_ACCESS["small_molecule"]
+        < PORTED_PARENCHYMAL_ACCESS["cell"]
+    )
+    assert r["how_many_times_larger_the_shipped_value_is"] > r["diseases_decided"]
+    assert r["arms_wrong_on_inspection"] >= 1
+
+
+def test_403_does_not_adopt_the_sibling_growth_figure_and_closes_nothing():
+    """An assumed constant may not displace a derived bar, and this report closes no route."""
+    from canine_onc.escape import THE_ASSUMED_GROWTH_ON_THE_SIBLING_BRANCH
+    from canine_onc.escape import the_headline_rests_on_an_unmeasured_compartment as f
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+
+    r = f()
+    assert r["routes_closed_by_this_report"] == 0
+    assert r["the_sibling_growth_figure_is_assumed"] is True
+    # the histiocytic sarcoma bar is unchanged by this report, and remains the harsher figure
+    assert r["histiocytic_sarcoma_bar_stands"] == growth_bar_for("histiocytic_sarcoma")
+    assert THE_ASSUMED_GROWTH_ON_THE_SIBLING_BRANCH < r["histiocytic_sarcoma_bar_stands"]
+
+
+def test_404_only_a_genotype_directed_arm_closes_the_last_row():
+    """A pathway-directed arm fails once its own canonical escape is admitted."""
+    from canine_onc.escape import only_a_genotype_target_closes_this_row as f
+
+    r = f()
+    assert r["open_routes_as_shipped"] > 0
+    assert r["the_genotype_arm_closes_the_row"] is True
+    assert r["the_pathway_arm_closes_if_its_escape_is_ignored"] is True
+    assert r["the_pathway_arm_closes_once_rb_loss_is_admitted"] is False
+    assert r["only_a_genotype_target_closes_it"] is True
+    # the genotype argument itself is load-bearing, not the potency
+    assert "defeated_by_plasticity" in r["properties_individually_necessary"]
+    assert r["the_required_potency_as_a_part_of_the_assumed"] < 1.0
+
+
+def test_404_the_closure_is_conditional_on_a_premise_not_established_in_dogs():
+    from canine_onc.escape import only_a_genotype_target_closes_this_row as f
+
+    r = f()
+    assert r["routes_closed_by_this_report"] == 0
+    assert r["the_premise_is_established_in_canine_tissue"] is False
+    assert "MTAP" in r["the_deciding_assay"]
+    # report 403's ported measurement does not reach the access this closure needs
+    lo, hi = r["the_required_access_bracket"]
+    assert lo < hi
+    assert r["the_measured_small_molecule_value_clears_the_requirement"] is False
+    assert r["the_ported_measured_small_molecule_access"] < hi

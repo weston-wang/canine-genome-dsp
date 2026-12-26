@@ -63,3 +63,13 @@ parameter held at its shipped value. **No route was closed, no bar was changed, 
 > with ~0.0033/day of added intraparenchymal kill (1.7% of one existing arm) or a 10% uplift in CNS delivery
 > across the existing set. The requirement is SMALL -- the row is not held open by a large biological deficit --
 > and STILL UNMET, because no agent here has a measured intraparenchymal kill fraction at all.
+
+> **Qualified by report 403.** The "21 of 22" figure this report reasons about is
+> conditional on `Arm.cns_access` carrying 0.85 for systemic agents. Report 403
+> ported the sibling HS branch's measured per-modality parenchymal access (small
+> molecule **0.021**, antibody 0.001, liposome 0.01) and re-derived every verdict:
+> **21 closed as shipped → 15 permissive → 2 strict**, the survivors being
+> `cns_tumour` and `leukemia`. Report 395's two-meanings finding and report 396's
+> 2-to-20 span are resolved by that measurement, at the pessimistic end. The
+> reasoning in this report stands on its own terms; the headline it is reasoning
+> about does not.

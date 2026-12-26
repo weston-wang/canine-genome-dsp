@@ -80,3 +80,13 @@ left to a report that can price each arm's compartment access against a named me
 > field costs between 2 and 20 of 22 closures depending on a per-arm pharmacology judgement nobody has
 > supplied. This report's single-arm control (the checkpoint arm, "no effect") is an instance of a sensitivity
 > method that is structurally blind to redundant coverage.
+
+> **Qualified by report 403.** The "21 of 22" figure this report reasons about is
+> conditional on `Arm.cns_access` carrying 0.85 for systemic agents. Report 403
+> ported the sibling HS branch's measured per-modality parenchymal access (small
+> molecule **0.021**, antibody 0.001, liposome 0.01) and re-derived every verdict:
+> **21 closed as shipped → 15 permissive → 2 strict**, the survivors being
+> `cns_tumour` and `leukemia`. Report 395's two-meanings finding and report 396's
+> 2-to-20 span are resolved by that measurement, at the pessimistic end. The
+> reasoning in this report stands on its own terms; the headline it is reasoning
+> about does not.

@@ -12612,3 +12612,55 @@ compartments, so ROUTE A'S TEN PER CENT IS A PARAMETER CHANGE, NOT AN INTERVENTI
 A SMALL REQUIREMENT IS STILL AN UNMET ONE. THE SIZE OF A GAP IS NOT EVIDENCE THAT IT HAS BEEN CROSSED.
 
 The specified arm is DELIBERATELY NOT A REAL AGENT and is NOT added to the arm set.
+
+## Report 403 — the compartment figures are ported, and they collapse the headline
+
+**Inventory of what was ported, per AGENTS.md.** Source: sibling branch
+`claude/canine-hs-analysis-graft`, module `src/canine_dsp/core/catalogue.py`.
+
+Ported: its per-modality parenchymal access model — small molecule 0.021,
+liposome 0.01, antibody 0.001, cell therapy 0.50, local/intrathecal 1.0 — carried
+here as `PORTED_PARENCHYMAL_ACCESS`. Its leptomeningeal small-molecule figure
+(0.005) is held on that branch as MEASURED, anchored to a chlorambucil CSF
+concentration against serum.
+
+Also inventoried and **not** ported: its three-compartment split (this branch's
+single `Arm.cns_access` scalar cannot express the parenchyma/leptomeninges
+asymmetry that makes a liposome poor in one and useful in the other); its
+`DeliveryRoute` object; its `NOT_EFFLUX_SUBSTRATES` finding that lomustine is not
+P-gp-carried; and its duty-cycle term, which it reports as the term that killed
+every local route in its analysis.
+
+**Explicitly refused:** its `GROWTH_PER_DAY = 0.055`. It is a bare constant under
+a docstring declaring everything below it assumed unless noted, and it carries no
+note. This branch's 0.19 for histiocytic sarcoma is derived from a K≈0 cohort
+(report 399). An assumption does not displace a derivation, and a transfer bounds
+a quantity rather than contradicting the native one (`escape.evidence`).
+
+**Result.** Re-deriving all 22 verdicts under the ported figures: 21 closed as
+shipped → 15 permissive → **2 strict** (`cns_tumour`, `leukemia`). Twenty rows
+open. This report closes no route.
+
+## Report 404 — the genotype-directed mechanism, ported and verified
+
+**Ported** from `claude/canine-hs-analysis-graft` `core/breed_wide_durability.py`:
+the synthetic-lethality argument (MTAP deletion → MTA accumulation →
+MTA-cooperative PRMT5 inhibitor selectivity) and its claim that a genotype target
+cannot be rerouted around. Reproduced in this branch's simulation at this branch's
+0.19/day bar: the arm takes histiocytic sarcoma from 6 open routes to 0 at that
+branch's most conservative swept access, stable to 256 draws, needing 13% of its
+assumed potency.
+
+**Independently verified and strengthened:** the class carries human clinical data
+(AMG 193, PMID 39293516, CNS-penetrant, ORR 21.4%, intratumoral target engagement
+confirmed in paired biopsies; MRTX1719, PMID 37552839; BMS-986504, PMID 40694535).
+
+**Not ported — refuted:** the branch's genomic premise. Canine HS literature
+describes a germline predisposition locus near MTAP/CDKN2A with no causative
+coding variant (PMID 36292578), regulatory/methylation mechanisms (PMID 33793571),
+and down-regulated CDKN2A expression (PMID 35278028) — none of which raises
+intracellular MTA. The closure is therefore conditional on MTAP
+immunohistochemistry in canine tissue, which has not been read here.
+
+**Also recorded:** a CDK4/6 arm, better grounded in canine data (PMID 35278028),
+closes the row only if Rb loss is ignored; admitting it reopens all six routes.

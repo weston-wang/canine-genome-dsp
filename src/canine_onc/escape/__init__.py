@@ -4324,6 +4324,11 @@ from canine_onc.escape.one_key_holds_two_diseases import (
     HistiocyticEntity,
     one_key_holds_two_diseases,
 )
+from canine_onc.escape.only_a_genotype_target_closes_this_row import (
+    THE_CONSERVATIVE_SWEPT_ACCESS,
+    TargetKind,
+    only_a_genotype_target_closes_this_row,
+)
 from canine_onc.escape.oral_scc_program_arms import (
     ORAL_SCC_ARMS,
     oral_scc_arm_set,
@@ -4917,6 +4922,13 @@ from canine_onc.escape.the_headline_is_a_forward_tier_claim import (
     THE_SAME_SEVEN_ROUTES_CLOSE_EVERYWHERE,
     TierVerdict,
     the_headline_is_a_forward_tier_claim,
+)
+from canine_onc.escape.the_headline_rests_on_an_unmeasured_compartment import (
+    PORTED_PARENCHYMAL_ACCESS,
+    THE_ASSUMED_GROWTH_ON_THE_SIBLING_BRANCH,
+    THE_SMALL_MOLECULE_ANCHOR,
+    CompartmentReading,
+    the_headline_rests_on_an_unmeasured_compartment,
 )
 from canine_onc.escape.the_headroom_is_real_but_correlated import (
     THE_CLOSURES_REST_ON_ONE_COMPONENT,
@@ -6455,6 +6467,7 @@ __all__ = [
     "POLYAMINE_IGG_MULTIPLIER_BRACKET",
     "PORCINE_SDT_BRAINS_PER_SENSITISER",
     "PORE_CONTINUITY_TOLERANCE_UM",
+    "PORTED_PARENCHYMAL_ACCESS",
     "POST_INFUSION_SAMPLING",
     "PREDNISOLONE_ARM_TABLE_PER_DAY",
     "PREDNISOLONE_EFFLUX_RATIO",
@@ -6727,6 +6740,7 @@ __all__ = [
     "THE_ASSAY_PARAMETERS_ARE_INTERNALLY_CONSISTENT",
     "THE_ASSAY_THAT_WOULD_OWN_IT_SATURATES_FIRST",
     "THE_ASSUMED_CEILING_IS_CONTRADICTED_BY_A_MEASUREMENT",
+    "THE_ASSUMED_GROWTH_ON_THE_SIBLING_BRANCH",
     "THE_ASSUMPTION_NOBODY_DECLARED",
     "THE_ATTRIBUTION_IS_THE_OBSTACLE_AND_NOTHING_ADJACENT_IS",
     "THE_BACKBONE_VINCA_IS_EFFLUX_DOMINATED_AT_THE_NERVE",
@@ -6786,6 +6800,7 @@ __all__ = [
     "THE_CONJUNCT_IS_A_DISJUNCTION_SO_THE_MINIMUM_GOVERNS",
     "THE_CONJUNCT_IS_MET_AND_THE_ROUTE_IS_NOT",
     "THE_CONSERVATIVE_READING_IS_GROUNDED_AND_SUB_BAR",
+    "THE_CONSERVATIVE_SWEPT_ACCESS",
     "THE_CONSTANT_WAS_IN_THE_SOURCE_ALL_ALONG",
     "THE_CONTINUUM_REPRODUCES_THE_THREE_BRANCHES",
     "THE_CONTRADICTION_DISSOLVES_INTO_DIFFERENT_CELLS",
@@ -7044,6 +7059,7 @@ __all__ = [
     "THE_SIXTH_NAMING_OF_THE_MISSING_ARM_DIMENSION",
     "THE_SIZE_HYPOTHESIS_IS_REFUSED_IN_SYSTEM",
     "THE_SLOT_CARRIES_TWO_FACTORS",
+    "THE_SMALL_MOLECULE_ANCHOR",
     "THE_SOURCES_THAT_DESCRIBED_ANOTHER_PAPER",
     "THE_SOURCE_CONTRADICTS_THE_WELL_MIXED_ASSUMPTION",
     "THE_SOURCE_REPORTS_TWO_INCONSISTENT_MOLAR_MASSES",
@@ -7333,6 +7349,7 @@ __all__ = [
     "CompartmentOutcome",
     "CompartmentRate",
     "CompartmentRateEstimate",
+    "CompartmentReading",
     "CompartmentSchedule",
     "ComposedFraction",
     "CompositionCorner",
@@ -7577,6 +7594,7 @@ __all__ = [
     "SynapticMeasurement",
     "SystemicCompartmentArm",
     "TargetClass",
+    "TargetKind",
     "TauReadingCorner",
     "TherapeuticSeries",
     "TierContribution",
@@ -8723,6 +8741,7 @@ __all__ = [
     "one_hop_baseline_complementarity",
     "one_key_holds_two_diseases",
     "one_sided_bound_claim",
+    "only_a_genotype_target_closes_this_row",
     "only_full_axis_coverage_closes",
     "open_route_revisit_ledger",
     "opsonin_affinity_claim",
@@ -9597,6 +9616,7 @@ __all__ = [
     "the_guards_that_do_not_hold",
     "the_hazard_this_report_closed",
     "the_headline_is_a_forward_tier_claim",
+    "the_headline_rests_on_an_unmeasured_compartment",
     "the_headroom_is_real_but_correlated",
     "the_hemangiosarcoma_paths_claim",
     "the_hepatocellular_carcinoma_paths_claim",

@@ -81,3 +81,13 @@ and no arm was edited.**
 > measured canine CSF:serum range of 0.54-1.2 (PMID 37670479), that 0.85 is not inherently indefensible for
 > every small molecule -- narrowing this report's critique to the antibody, vaccine, cellular, surgical and
 > inhaled arms.
+
+> **Qualified by report 403.** The "21 of 22" figure this report reasons about is
+> conditional on `Arm.cns_access` carrying 0.85 for systemic agents. Report 403
+> ported the sibling HS branch's measured per-modality parenchymal access (small
+> molecule **0.021**, antibody 0.001, liposome 0.01) and re-derived every verdict:
+> **21 closed as shipped → 15 permissive → 2 strict**, the survivors being
+> `cns_tumour` and `leukemia`. Report 395's two-meanings finding and report 396's
+> 2-to-20 span are resolved by that measurement, at the pessimistic end. The
+> reasoning in this report stands on its own terms; the headline it is reasoning
+> about does not.
