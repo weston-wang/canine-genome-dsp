@@ -12724,3 +12724,20 @@ Both arise inside the compartment in dogs rather than merely reaching it.
 
 Within reach once the compartment is dosed: nasal carcinoma, lymphoma, melanoma. Short:
 hemangiosarcoma. Closes at no probed potency: histiocytic sarcoma. No row is closed here.
+
+## Report 408 — report 407's route claim withdrawn
+
+Report 407 called intrathecal cytarabine established canine practice for CNS lymphoma. The
+indexed literature does not support it: no canine clinical series exists, and the single record
+pairing drug, route and species is a 1973 human CNS-leukaemia study using dogs and monkeys as
+pharmacology models (PMID 4201653) -- a human substitution, which invariant 2 forbids. Canine
+practice is systemic cytarabine CONSTANT RATE INFUSION (PMID 31769013, 26 dogs; 65.3% GI
+toxicity, 19.2% grade III/IV, 19.2% hospitalised). The mechanism is DUTY, not route, and this
+engine has no exposure-duration term -- recorded as a modelling gap.
+
+No arm was added to the lymphoma catalogue; the row stays open. Ablation confirms neither of
+report 406's two closures needed the ungrounded arm: cns_tumour closes on stereotactic
+intracranial radiation alone (removing it opens all seven; removing intrathecal cytarabine
+changes nothing) and leukemia on total-body irradiation alone. Both rest on radiation.
+
+Third consecutive correction in this arc, and every one ran toward closure.

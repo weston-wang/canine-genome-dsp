@@ -47901,3 +47901,50 @@ def test_407_lymphoma_is_short_of_an_entry_not_a_mechanism():
     # hemangiosarcoma is genuinely short, and histiocytic sarcoma closes at no potency
     assert "hemangiosarcoma" not in r["rows_within_reach_once_the_compartment_is_dosed"]
     assert "histiocytic_sarcoma" not in r["rows_within_reach_once_the_compartment_is_dosed"]
+
+
+def test_408_withdraws_report_407_route_claim():
+    """No canine intrathecal series exists; the one record is human with a dog assay."""
+    from canine_onc.escape import the_route_was_never_canine_practice as f
+
+    r = f()
+    assert r["report_407_route_claim_is_withdrawn"] is True
+    assert r["canine_clinical_intrathecal_series_found"] == 0
+    assert r["it_would_have_been_a_human_substitution"] is True
+    assert r["arms_added_to_any_catalogue"] == 0
+    assert r["routes_closed_by_this_report"] == 0
+
+
+def test_408_the_canine_mechanism_is_duty_and_the_engine_cannot_price_it():
+    """Cytarabine reaches the compartment in dogs by infusion duration, not by route."""
+    from canine_onc.escape import THE_CANINE_CYTARABINE_SERIES
+    from canine_onc.escape import the_route_was_never_canine_practice as f
+
+    r = f()
+    assert r["the_mechanism_is_duty_not_route"] is True
+    assert r["the_engine_has_an_exposure_duration_term"] is False
+    assert r["most_treated_dogs_had_gastrointestinal_toxicity"] is True
+    assert (
+        THE_CANINE_CYTARABINE_SERIES["gastrointestinal_toxicity_of_any_grade"]
+        > THE_CANINE_CYTARABINE_SERIES["gastrointestinal_toxicity_grade_three_or_four"]
+    )
+
+
+def test_408_both_surviving_closures_rest_on_radiation_not_the_ungrounded_arm():
+    """Ablation, not assumption: neither survivor needs intrathecal cytarabine."""
+    from canine_onc.escape import the_route_was_never_canine_practice as f
+
+    r = f()
+    assert r["survivors_depend_on_the_ungrounded_arm"] is False
+    assert r["both_survivors_rest_on_radiation"] is True
+    assert "radiation" in r["what_cns_tumour_actually_closes_on"]
+    assert "irradiation" in r["what_leukemia_actually_closes_on"]
+
+
+def test_408_records_the_direction_of_its_own_errors():
+    """Three consecutive corrections, every one of them running toward closure."""
+    from canine_onc.escape import the_route_was_never_canine_practice as f
+
+    r = f()
+    assert r["consecutive_corrections_in_this_arc"] == 3
+    assert r["every_correction_ran_toward_closure"] is True

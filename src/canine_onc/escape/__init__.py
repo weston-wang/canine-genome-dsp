@@ -5286,6 +5286,10 @@ from canine_onc.escape.the_robustness_sweep_measured_the_wrong_program import (
     degradation_on_both_programs,
     the_arms_that_disagree_with_their_own_anchor,
 )
+from canine_onc.escape.the_route_was_never_canine_practice import (
+    THE_CANINE_CYTARABINE_SERIES,
+    the_route_was_never_canine_practice,
+)
 from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
     SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL,
     decide_the_sanctuary_family,
@@ -6789,6 +6793,7 @@ __all__ = [
     "THE_BURDEN_AXIS_IS_CIRCULAR",
     "THE_BYPASS_NEEDS_THE_CELLS_IN_A_DISH",
     "THE_CANINE_CD47_LITERATURE_IS_ONE_PAPER",
+    "THE_CANINE_CYTARABINE_SERIES",
     "THE_CANINE_DATUM_IS_IN_THE_PACKAGE_AND_UNCITED",
     "THE_CAP_IS_NOT_WRONG_IT_IS_UNAPPLIED_ACROSS_REPETITION",
     "THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT",
@@ -9843,6 +9848,7 @@ __all__ = [
     "the_route_named_in_report_123_is_now_exhausted",
     "the_route_parameter_stops_mattering",
     "the_route_turns_on_protection_not_adherence",
+    "the_route_was_never_canine_practice",
     "the_rule_and_its_converse",
     "the_salvage_combination_is_favourable_but_unconfirmed",
     "the_same_histology_outside_the_cns",

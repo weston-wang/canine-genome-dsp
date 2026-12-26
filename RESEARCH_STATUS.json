@@ -4678,6 +4678,18 @@
       "report": "reports/347_the_robustness_sweep_measured_the_wrong_program.md",
       "summary": "Corrects reports 339-342's headline robustness claim. The global rate-degradation sweep degraded FORWARD_CANDIDATE_ARMS plus ANTIGEN_INDEPENDENT_CANINE_ARMS, and the latter is one arm belonging to no disease's program and never added by extend_with_forward_candidates -- so the sweep certified a program the verdict does not include. With it, halving every rate leaves 0 routes open; without it, 21 open across hemangiosarcoma, histiocytic sarcoma and lymphoma, which are exactly the three diseases with no derived per-disease bar. The verdict program's lowest fully-closed multiplier is 0.75, not 0.50. Separately, delivery_calibration covers lymphoma alone, and the four arms whose anchors report a progression window carry rates 1.67x to 5.00x above the anchor-implied delivered bound -- with one arm already priced at its bound as a control. All 22 diseases still close at the stated rates; the margin, not the verdict, changed."
     },
+    "the_route_was_never_canine_practice": {
+      "ablation_result": "Neither of report 406 two closures needed the ungrounded arm. cns_tumour closes on stereotactic intracranial radiation alone; removing intrathecal cytarabine changes nothing, removing the radiation opens all 7. leukemia closes on total-body irradiation alone. Both rest on radiation.",
+      "arms_added": 0,
+      "claim_level": "completed",
+      "corrects": "oral_penetrance_is_not_enough",
+      "falsification": "A cerebrospinal fluid exposure measurement in dogs under cytarabine constant rate infusion.",
+      "modelling_gap_recorded": "The canine mechanism is DUTY (infusion duration), not route. This engine has no exposure-duration term, so it cannot price a duty cycle.",
+      "negative_result_recorded": "Third consecutive correction in this arc (405, 407, 408) and every one ran in the direction of closure -- a systematic bias in candidate generation, not three unrelated slips.",
+      "routes_closed": 0,
+      "what": "Withdraws report 407's claim that intrathecal cytarabine is established canine practice for CNS lymphoma. No canine clinical series exists; the single record pairing drug, route and species is a 1973 HUMAN CNS-leukaemia study using dogs and monkeys as pharmacology models (PMID 4201653). Acting on it would have been a human substitution.",
+      "what_canine_practice_is": "Systemic cytarabine constant rate infusion in dogs with marrow or CNS lymphoma involvement (PMID 31769013, 26 dogs). Toxicity: 65.3% GI any grade, 19.2% grade III/IV, 19.2% hospitalised."
+    },
     "the_screening_prediction_was_tested": {
       "claim_level": "completed",
       "report": "reports/385_the_screening_prediction_was_tested.md",

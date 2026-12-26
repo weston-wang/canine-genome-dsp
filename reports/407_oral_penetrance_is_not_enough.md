@@ -43,3 +43,12 @@ Intrathecal and intraventricular dosing is routine veterinary practice, not futu
 ## Limitations
 
 The osimertinib figure is cross-species and for one molecule in one target class; a **canine Kpuu for any catalogued agent remains unmeasured** — the quantity report 403 flagged, and nothing here supplies it. Melanoma's match is exact to two decimals, a rounding coincidence that should not be read as headroom. Potencies for a compartment-delivered route are the catalogue's systemic figures, and intracranial potency is not guaranteed to equal systemic potency.
+
+> **Corrected by report 408.** The claim above that *"intrathecal cytarabine is
+> established practice for canine CNS lymphoma"* is **withdrawn**. The indexed
+> literature holds no canine clinical series; the single record pairing drug, route
+> and species is a 1973 **human** CNS-leukaemia study using dogs as pharmacology
+> models. Canine practice is systemic cytarabine **constant rate infusion**, so the
+> mechanism is **duty, not route** — which this engine has no term for. No arm was
+> added to any catalogue, and lymphoma's row stays open. Report 408 also confirms by
+> ablation that neither surviving closure needed the arm: both rest on radiation.
