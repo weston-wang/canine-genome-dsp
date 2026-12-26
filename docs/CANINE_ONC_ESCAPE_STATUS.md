@@ -12664,3 +12664,21 @@ immunohistochemistry in canine tissue, which has not been read here.
 
 **Also recorded:** a CDK4/6 arm, better grounded in canine data (PMID 35278028),
 closes the row only if Rb loss is ignored; admitting it reopens all six routes.
+
+## Report 405 — correcting report 404 on the somatic premise
+
+Report 404 stated the canine literature established only a germline predisposition
+locus. That was wrong: it missed the somatic copy-number study (PMID 21615919),
+which is the paper the sibling branch's "104 cases" referred to. CDKN2A/B-containing
+CFA 11q16 is deleted in 62.8% of 104 canine HS, with LOH in all 46 cases tested and
+FISH-confirmed homozygous deletion in two. That claim of report 404 is withdrawn.
+
+What remains open is resolution, not deletion: the platform was a 1 Mb BAC array and
+MTAP sits ~0.1 Mb from CDKN2A, so MTAP-specific loss is neither confirmed nor
+excluded. Mean deletion size is 32.5 Mb (325x the gene spacing) and the germline risk
+haplotype spans MTAP (PMID 22623710), so co-deletion is likely but unread.
+
+Also strengthened: the CDK4/6 negative. RB1 is deleted in 55.8% of canine HS and
+83.3% of flat-coated retriever cases, so Rb loss is primary resistance at diagnosis
+in most tumours, not merely an escape under selection. The cell-line finding of Rb
+preserved (PMID 35278028) is four lines against 86 primary tumours.

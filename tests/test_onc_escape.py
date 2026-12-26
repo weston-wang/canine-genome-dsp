@@ -47750,3 +47750,35 @@ def test_404_the_closure_is_conditional_on_a_premise_not_established_in_dogs():
     assert lo < hi
     assert r["the_measured_small_molecule_value_clears_the_requirement"] is False
     assert r["the_ported_measured_small_molecule_access"] < hi
+
+
+def test_405_withdraws_report_404_premise_claim_on_somatic_deletion():
+    """Three assays agree the locus is deleted in canine tissue; none resolves the gene."""
+    from canine_onc.escape import the_deletion_is_measured_the_resolution_is_not as f
+
+    r = f()
+    assert r["report_404_premise_claim_is_withdrawn"] is True
+    assert r["somatic_deletion_is_measured_in_canine_tissue"] is True
+    assert r["assays_agreeing_on_loss"] == 3
+    assert r["assays_that_resolve_the_gene_in_question"] == 0
+    assert r["any_assay_settles_the_premise"] is False
+    assert r["the_gap_is_resolution_not_deletion"] is True
+    assert r["routes_closed_by_this_report"] == 0
+
+
+def test_405_the_cdk46_route_is_refuted_by_canine_measurement():
+    """RB1 is deleted at diagnosis in the majority of cases, which is primary resistance."""
+    from canine_onc.escape import SOMATIC_DELETION_IN_CANINE_HS
+    from canine_onc.escape import the_deletion_is_measured_the_resolution_is_not as f
+
+    r = f()
+    half = 0.5
+    assert r["rb1_deleted_share_of_cases"] > half
+    assert r["rb1_deleted_share_in_the_worst_breed"] > r["rb1_deleted_share_of_cases"]
+    assert r["the_cdk46_route_is_refuted_by_measurement"] is True
+    # the deletions dwarf the spacing between the gene and its neighbour
+    assert r["the_deletion_dwarfs_the_gene_spacing"] is True
+    assert (
+        SOMATIC_DELETION_IN_CANINE_HS["mean_deletion_size_megabases"]
+        > SOMATIC_DELETION_IN_CANINE_HS["array_resolution_megabases"]
+    )

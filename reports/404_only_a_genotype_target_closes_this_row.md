@@ -115,3 +115,16 @@ Report 402 left this row needing 0.0033/day of unmeasured intraparenchymal kill 
 a quantity with no path to evidence. It now needs **a named genomic fact with a
 standard assay and three dosed drugs behind it.** That is a materially better
 place to be open in, and it is still open.
+
+> **Corrected by report 405.** The section above headed "what does not survive
+> verification: the premise" is **withdrawn in its central claim**. Somatic
+> deletion of the CDKN2A/B-containing region IS established in canine histiocytic
+> sarcoma — 62.8% of 104 cases by array CGH, LOH in all 46 cases tested, and
+> FISH-confirmed homozygous deletion in two (PMID 21615919). This report reached
+> the opposite conclusion from four papers that are all about *predisposition*,
+> having missed the somatic copy-number study — which is the paper the sibling
+> branch's "104 cases" actually referred to. What remains unestablished is
+> **MTAP-specific** loss at sub-megabase resolution, the array being 1 Mb and the
+> MTAP–CDKN2A spacing ~0.1 Mb. Report 405 also strengthens this report's CDK4/6
+> negative from argument to measurement: RB1 is deleted in 55.8% of canine HS and
+> 83.3% of flat-coated retriever cases.

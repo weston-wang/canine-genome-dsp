@@ -4784,6 +4784,11 @@ from canine_onc.escape.the_ctvt_vaccine_trial import (
     WHAT_THE_VACCINE_TRIAL_DOES_NOT_PRICE,
     the_immunotherapy_forward_path,
 )
+from canine_onc.escape.the_deletion_is_measured_the_resolution_is_not import (
+    SOMATIC_DELETION_IN_CANINE_HS,
+    AssayEvidence,
+    the_deletion_is_measured_the_resolution_is_not,
+)
 from canine_onc.escape.the_derivational_closures_for_the_19 import (
     DERIVATIONAL_CLOSURES_FOR_THE_19,
     augmented_ledger,
@@ -6680,6 +6685,7 @@ __all__ = [
     "SLOW_CONTROL_HALF_TIME_MINUTES_AT_LEAST",
     "SOFT_TISSUE_SARCOMA_ARMS",
     "SOLE_CANINE_CD47_SOURCE",
+    "SOMATIC_DELETION_IN_CANINE_HS",
     "SPATIAL_COVERAGE_CONVERTS_TO_LOGS_BRUTALLY",
     "SPENDING_THE_BRAIN_RESULT_ON_THE_NERVE_IS_A_COMPARTMENT_CLASS_TRANSFER",
     "SPENDING_THE_EGRESS_HERE_IS_A_COMPARTMENT_CLASS_TRANSFER",
@@ -7289,6 +7295,7 @@ __all__ = [
     "ArmRequirement",
     "ArmSubstrateStatus",
     "ArmVulnerabilityProfile",
+    "AssayEvidence",
     "AssaySaturation",
     "Attribution",
     "AuditOutcome",
@@ -9515,6 +9522,7 @@ __all__ = [
     "the_deficit_is_the_difference",
     "the_deficit_moves_from_delivery_to_rate",
     "the_degenerate_tail_is_an_artifact_not_an_effect",
+    "the_deletion_is_measured_the_resolution_is_not",
     "the_demonstrating_regimen_was_near_continuous",
     "the_denominator_is_unowned",
     "the_denominator_was_selected",

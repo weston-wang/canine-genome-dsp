@@ -9596,3 +9596,12 @@ methodological question in this layer.**
 The arm-modality classifier used to apply the ported figures infers modality from
 an arm's name by pattern and is the weakest component of report 403; the
 inspection-level errors and the 2-versus-21 span do not depend on it.
+
+## Report 405 — the premise correction, and what it does not establish
+
+Somatic CDKN2A/B deletion in canine histiocytic sarcoma is measured (PMID 21615919).
+MTAP-specific co-deletion is NOT: the array resolution (1 Mb) exceeds the MTAP-CDKN2A
+spacing (~0.1 Mb) by tenfold. Co-deletion is inferred from deletion size (mean 32.5 Mb)
+and from the germline haplotype spanning MTAP, and inference from a mean does not
+establish any individual tumour's status. Methylation-mediated MTAP loss without copy
+loss would also be invisible to this platform.
