@@ -59,3 +59,10 @@ Modality is read from each arm's catalogue name, so an unusually named arm is pr
 > survivors above survive: they are the only two whose catalogues contain an arm
 > delivered *into* the compartment, and for lymphoma that absence turns out to be an
 > enumeration defect rather than a biological one.
+
+> **Advanced by report 409.** Four of the seven route memberships asserted above are
+> now grounded in canine case series, and the compartment is found to be misspecified
+> in **kind** as well as value: the engine seeds it from circulation, while every
+> documented canine case either **arises in** the compartment or reaches it by
+> **contiguous extension**. Correcting that closes nasal carcinoma (7 routes → 0) and
+> rescues nothing else, taking the corrected-access headline to 3 of 22.

@@ -12741,3 +12741,27 @@ intracranial radiation alone (removing it opens all seven; removing intrathecal 
 changes nothing) and leukemia on total-body irradiation alone. Both rest on radiation.
 
 Third consecutive correction in this arc, and every one ran toward closure.
+
+## Report 409 — the compartment's KIND, and the first closure of this arc
+
+Route membership is now grounded in canine case series for 4 of report 406's 7: cns_tumour
+definitionally, histiocytic sarcoma (5/173) and primary CNS lymphoma (7/173) from PMID 16734106,
+and nasal carcinoma from PMID 9298476 (5/50 canine intracranial tumours were intracranially
+invading nasal tumours). leukemia, hemangiosarcoma and melanoma remain clinical judgement.
+
+The engine seeds its CNS compartment from systemic burden -- a METASTATICALLY SEEDED reservoir.
+Every documented canine case is a different mechanism: HS and CNS lymphoma ARISE in the
+compartment, and an invading nasal tumour reaches it by contiguous extension through the
+cribriform plate. The compartment is misspecified in KIND, and the sign of the error is not
+uniform: near-zero external-beam access is right for a seeded reservoir and WRONG for contiguous
+extension, where the irradiated volume and the compartment coincide.
+
+Nasal carcinoma's definitive-intent radiation (0.20/day) had been scored 0.000 as "a local field
+elsewhere". Credited for contiguity the row goes 7 open -> 0, stable at 64/128/256 draws. The
+move rescues nothing else: melanoma, hemangiosarcoma and lymphoma have no zero-scored local field
+to re-credit, and histiocytic sarcoma's "radiation to a localised lesion" is ineligible because a
+peripheral field is not contiguous with the brain and that disease's canine CNS presentation is
+primary intracranial. One row closes, three do not, and that asymmetry is the evidence.
+
+Corrected-access headline 2/22 -> 3/22. Open: hemangiosarcoma, histiocytic sarcoma, lymphoma,
+melanoma. All three closures rest on radiation.

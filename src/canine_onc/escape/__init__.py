@@ -4752,6 +4752,11 @@ from canine_onc.escape.the_compartment_field_carries_two_meanings import (
     CompartmentMeaningCensus,
     the_compartment_field_carries_two_meanings,
 )
+from canine_onc.escape.the_compartment_is_misspecified_in_kind import (
+    CANINE_SERIES_GROUNDING_THE_ROUTE,
+    CompartmentKind,
+    the_compartment_is_misspecified_in_kind,
+)
 from canine_onc.escape.the_complementarity_ranking_is_robust_to_the_restart_parameter import (
     restart_sensitivity,
     the_restart_robustness_claim,
@@ -5822,6 +5827,7 @@ __all__ = [
     "CANINE_PROSTATE_PDT_DAMAGE_DEPTH_MM",
     "CANINE_PROSTATE_PDT_DOGS",
     "CANINE_RT_EARLY_DEATHS",
+    "CANINE_SERIES_GROUNDING_THE_ROUTE",
     "CANINE_SPINAL_CORD_PERFUSION_ML_PER_MIN_PER_100G",
     "CANINE_TAXANE_AUC_NG_H_PER_ML",
     "CANINE_TAXANE_CMAX_NG_PER_ML",
@@ -7373,6 +7379,7 @@ __all__ = [
     "CompartmentControl",
     "CompartmentExposure",
     "CompartmentInversion",
+    "CompartmentKind",
     "CompartmentLesion",
     "CompartmentMeaningCensus",
     "CompartmentOutcome",
@@ -9480,6 +9487,7 @@ __all__ = [
     "the_compartment_field_carries_two_meanings",
     "the_compartment_has_no_relief_arm",
     "the_compartment_is_enumerated_not_served",
+    "the_compartment_is_misspecified_in_kind",
     "the_compartment_is_refed",
     "the_compartment_outcomes",
     "the_complete_named_enumeration",

@@ -47948,3 +47948,46 @@ def test_408_records_the_direction_of_its_own_errors():
     r = f()
     assert r["consecutive_corrections_in_this_arc"] == 3
     assert r["every_correction_ran_toward_closure"] is True
+
+
+def test_409_the_compartment_kind_is_corrected_and_grounded():
+    """Four of seven memberships now rest on canine case series, not clinical judgement."""
+    from canine_onc.escape import the_compartment_is_misspecified_in_kind as f
+
+    r = f()
+    assert r["route_memberships_asserted"] == 7
+    assert r["now_grounded_in_canine_case_series"] == 4
+    assert r["still_clinical_judgement"] == ("hemangiosarcoma", "leukemia", "melanoma")
+    assert r["the_engine_models_a_seeded_reservoir"] is True
+    assert r["the_documented_canine_cases_are_seeded"] is False
+
+
+def test_409_closes_exactly_one_row_and_rescues_nothing_else():
+    """The asymmetry is the evidence it is a mechanism rather than another template."""
+    from canine_onc.escape import the_compartment_is_misspecified_in_kind as f
+
+    r = f()
+    assert r["rows_closed_by_this_report"] == 1
+    assert r["the_row_this_closes"] == "nasal_carcinoma"
+    assert r["open_routes_before"] == 7
+    assert r["open_routes_after"] == 0
+    assert r["stable_across_draw_counts"] is True
+    assert r["rows_the_same_move_rescues_elsewhere"] == 0
+    assert r["closed_under_corrected_access_now"] == 3
+    assert "nasal_carcinoma" not in r["still_open"]
+    assert len(r["still_open"]) == 4
+
+
+def test_409_only_a_contiguous_compartment_is_field_coverable():
+    """A field aimed at a localised peripheral lesion is not eligible."""
+    from canine_onc.escape import CANINE_SERIES_GROUNDING_THE_ROUTE
+    from canine_onc.escape import the_compartment_is_misspecified_in_kind as f
+
+    r = f()
+    coverable = [k for k in CANINE_SERIES_GROUNDING_THE_ROUTE if k.an_external_field_can_cover_it]
+    assert [k.disease for k in coverable] == ["nasal_carcinoma"]
+    # a seeded reservoir is never field-coverable, whatever its grounding
+    for kind in CANINE_SERIES_GROUNDING_THE_ROUTE:
+        if kind.mechanism == "seeded through the circulation":
+            assert kind.an_external_field_can_cover_it is False
+    assert r["all_closures_rest_on_radiation"] is True
