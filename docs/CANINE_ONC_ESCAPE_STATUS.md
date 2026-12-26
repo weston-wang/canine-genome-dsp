@@ -12807,3 +12807,26 @@ bound is not a measurement.
 Co-involvement of lung, kidney and heart corroborates circulatory seeding -- the mechanism the
 engine models. The engine's error is asserting that seeding for EVERY disease, not modelling it
 for these.
+
+## Report 412 — the meningeal compartment, and a declined mapping
+
+Canine histiocytic sarcoma's primary sites include BRAIN (MENINGES) per authoritative reviews
+(PMID 24395976, PMID 36270835) -- a third independent source for that row's membership, and the
+first to name the compartment. This project priced it as parenchyma. Ported from the sibling
+branch with credit (as report 403 ported the parenchymal figures): leptomeningeal small-molecule
+access 0.005, from a chlorambucil CSF concentration of 0.1 ng/mL against 20 in serum, carried
+here as the measured PAIR with the access derived. That is 4.2x worse than the parenchymal 0.021
+the row had been given, so it had the MORE FAVOURABLE compartment.
+
+Seven routes open either way. The row is insensitive to which compartment, because against a
+0.19/day bar the deficit is arithmetic rather than a barrier -- a third independent route to
+reports 406 and 407's conclusion. What changes is the forward path: a leptomeningeal target is
+reachable by cerebrospinal fluid, a parenchymal one is not.
+
+Soft tissue sarcoma's candidate grounding (undifferentiated sarcoma, 6.9% of the 58-dog series)
+is DECLINED: four dogs, absent from the necropsied 177-case series, and canine STS is a
+heterogeneous group while undifferentiated sarcoma is one adjacent high-grade entity. It joins
+ctvt, insulinoma and pheochromocytoma as undecided.
+
+All 22 diseases now carry an adjudicated verdict: 3 closed grounded, 3 closed on a replicated
+grounded negative, 8 bounded at class level, 4 undecided, 4 open. Nothing is merely asserted.

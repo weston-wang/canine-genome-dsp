@@ -4464,6 +4464,17 @@
       "the_closure": "Nasal carcinoma's definitive-intent radiation (0.20/day) had been scored 0.000 parenchymal access as a field elsewhere. For cribriform invasion the irradiated volume and the compartment coincide. Credited: 7 open routes -> 0, stable at 64/128/256 draws.",
       "what": "The engine seeds its CNS compartment from systemic burden (a METASTATICALLY SEEDED reservoir), but every documented canine case is a different mechanism: histiocytic sarcoma and CNS lymphoma ARISE in the compartment (PMID 16734106), and an invading nasal tumour reaches it by contiguous extension through the cribriform plate (PMID 9298476). The compartment is misspecified in KIND."
     },
+    "the_compartment_was_the_wrong_one_again": {
+      "and_it_changes_nothing": "Seven routes open under either. The row is insensitive to which compartment because against a 0.19/day bar the deficit is arithmetic, not a barrier. A third independent route to the same conclusion as reports 406 and 407.",
+      "claim_level": "completed",
+      "limitations": "Meningeal localisation is from reviews, not a counted series. CSF concentration is not delivered kill in meningeal tissue. Four dogs is a small number on which to decline a grounding.",
+      "routes_closed": 0,
+      "soft_tissue_sarcoma_mapping": "DECLINED. Undifferentiated sarcoma at 6.9% of 58 is four dogs, absent from the necropsied 177-case series, and canine STS is a heterogeneous group while undifferentiated sarcoma is one adjacent high-grade entity. Joins ctvt, insulinoma and pheochromocytoma as undecided.",
+      "taxonomy_state": "All 22 adjudicated: 3 closed grounded, 3 closed on a replicated grounded negative, 8 bounded at class level, 4 undecided, 4 open. Nothing merely asserted.",
+      "the_row_had_the_more_favourable_compartment": true,
+      "what": "Canine histiocytic sarcoma primary sites include BRAIN (MENINGES) per authoritative reviews (PMID 24395976, 36270835) -- a third independent source for its membership and the first to name the compartment. This project priced it as parenchyma. Ported leptomeningeal small-molecule access 0.005 (chlorambucil CSF 0.1 vs serum 20 ng/mL), 4.2x worse than the parenchymal 0.021 it had been given.",
+      "what_does_change": "The forward path. A leptomeningeal target is reachable by cerebrospinal fluid; a parenchymal one is not. Recorded as direction, not closure."
+    },
     "the_completion_metric_measured_one_axis": {
       "claim_level": "completed",
       "report": "reports/372_the_completion_metric_measured_one_axis.md",

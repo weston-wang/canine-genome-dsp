@@ -4761,6 +4761,11 @@ from canine_onc.escape.the_compartment_is_misspecified_in_kind import (
     CompartmentKind,
     the_compartment_is_misspecified_in_kind,
 )
+from canine_onc.escape.the_compartment_was_the_wrong_one_again import (
+    MEASURED_CHLORAMBUCIL_CONCENTRATIONS,
+    leptomeningeal_access,
+    the_compartment_was_the_wrong_one_again,
+)
 from canine_onc.escape.the_complementarity_ranking_is_robust_to_the_restart_parameter import (
     restart_sensitivity,
     the_restart_robustness_claim,
@@ -6320,6 +6325,7 @@ __all__ = [
     "MEASURED_CANINE_EXPANSION_FOLD",
     "MEASURED_CANINE_TARGET_DIAMETER_BRACKET_UM",
     "MEASURED_CELL_PARTITION_SPAN",
+    "MEASURED_CHLORAMBUCIL_CONCENTRATIONS",
     "MEASURED_CSF_COUNT_PER_UL",
     "MEASURED_CSF_HALF_LIFE_MINUTES",
     "MEASURED_DOSING_INTERVALS_DAYS",
@@ -8559,6 +8565,7 @@ __all__ = [
     "largest_tolerable_induction",
     "last_survivor",
     "ledgers_for",
+    "leptomeningeal_access",
     "lethal_burden_upper_bound_logs",
     "leukemia_arm_set",
     "leukemia_closure_report",
@@ -9505,6 +9512,7 @@ __all__ = [
     "the_compartment_is_misspecified_in_kind",
     "the_compartment_is_refed",
     "the_compartment_outcomes",
+    "the_compartment_was_the_wrong_one_again",
     "the_complete_named_enumeration",
     "the_completion_metric_measured_one_axis",
     "the_complex_count_is_symmetric",

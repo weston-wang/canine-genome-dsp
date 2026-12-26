@@ -48100,3 +48100,64 @@ def test_411_co_involvement_corroborates_circulatory_seeding():
     assert r["secondary_outnumbered_primary_in_dogs"] is True
     assert r["pituitary_inflates_secondary_by_location_not_seeding"] is True
     assert r["routes_closed_by_this_report"] == 0
+
+
+def test_412_histiocytic_sarcoma_had_the_more_favourable_compartment():
+    """Documented as meningeal, priced as parenchymal; the correction makes it harder."""
+    from canine_onc.escape import the_compartment_was_the_wrong_one_again as f
+
+    r = f()
+    assert r["histiocytic_sarcoma_compartment_as_priced"] == "parenchyma"
+    assert r["histiocytic_sarcoma_compartment_as_documented"] == "meninges"
+    assert r["canine_sources_grounding_its_membership"] == 3
+    assert r["the_parenchymal_access_it_had_been_given"] > r["the_measured_leptomeningeal_access"]
+    assert r["the_correction_makes_the_row_harder"] is True
+
+
+def test_412_the_row_is_insensitive_to_which_compartment():
+    """Seven open either way: the deficit is arithmetic, not a barrier."""
+    from canine_onc.escape import the_compartment_was_the_wrong_one_again as f
+
+    r = f()
+    assert r["open_routes_under_parenchymal_access"] == 7
+    assert r["open_routes_under_leptomeningeal_access"] == 7
+    assert r["the_row_is_insensitive_to_which_compartment"] is True
+    assert r["because_the_deficit_is_arithmetic_not_a_barrier"] is True
+    assert r["routes_closed_by_this_report"] == 0
+
+
+def test_412_leptomeningeal_access_derives_from_its_measured_pair():
+    """Carried as two concentrations, because that is what was measured."""
+    from canine_onc.escape import MEASURED_CHLORAMBUCIL_CONCENTRATIONS as c
+    from canine_onc.escape import leptomeningeal_access
+
+    assert (
+        c["in_serum_nanograms_per_millilitre"]
+        > c["in_cerebrospinal_fluid_nanograms_per_millilitre"]
+    )
+    assert leptomeningeal_access() == (
+        c["in_cerebrospinal_fluid_nanograms_per_millilitre"]
+        / c["in_serum_nanograms_per_millilitre"]
+    )
+
+
+def test_412_the_soft_tissue_sarcoma_mapping_is_declined():
+    """Four dogs, absent from the necropsied series, and not the same entity."""
+    from canine_onc.escape import the_compartment_was_the_wrong_one_again as f
+
+    r = f()
+    assert r["soft_tissue_sarcoma_mapping_survives"] is False
+    assert r["dogs_behind_the_candidate_grounding"] == 4
+    assert r["absent_from_the_necropsied_series"] is True
+    assert r["the_entities_are_not_the_same_object"] is True
+    assert "soft_tissue_sarcoma" in r["undecided_rows"]
+    assert len(r["undecided_rows"]) == 4
+
+
+def test_412_every_disease_has_an_adjudicated_verdict():
+    """Three closed grounded, three closed negative, eight bounded, four undecided, four open."""
+    from canine_onc.escape import the_compartment_was_the_wrong_one_again as f
+
+    r = f()
+    assert r["every_disease_now_has_an_adjudicated_verdict"] is True
+    assert r["rows_left_merely_asserted"] == 0
