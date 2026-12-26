@@ -48218,3 +48218,67 @@ def test_413_this_correction_runs_against_closure():
     r = f()
     assert r["correction_number_in_this_arc"] == 4
     assert r["first_correction_running_against_closure"] is True
+
+
+def test_414_mammary_is_grounded_at_organ_level_but_only_in_a_stratum():
+    """A necropsied dog with cerebral and cerebellar deposits, of an aggressive subtype."""
+    from canine_onc.escape import THE_MAMMARY_NECROPSY as n
+    from canine_onc.escape import histologic_class_is_not_organ_of_origin as f
+
+    r = f()
+    assert r["asked_from_the_organ_side_not_the_brain_side"] is True
+    assert r["mammary_is_organ_resolved"] is True
+    assert n["brain_sites"] == ("cerebrum", "cerebellum")
+    assert r["mammary_scope"] == "stratum"
+    assert r["mammary_scope_is_the_population"] is False
+
+
+def test_414_the_urothelial_match_pointed_at_a_nasal_primary():
+    """Two records, neither with a urinary primary; the negative is thin and says so."""
+    from canine_onc.escape import histologic_class_is_not_organ_of_origin as f
+
+    r = f()
+    assert r["urothelial_records_with_a_urinary_primary"] == 0
+    assert r["urothelial_records_in_the_literature"] > 0
+    assert r["urothelial_negative_is_thin"] is True
+
+
+def test_414_the_failure_mode_is_named_and_recurs():
+    """Two rows, two near-misses, one cause -- and the same cause as the carcinoma class."""
+    from canine_onc.escape import THE_HISTOLOGIC_CLASS_NEAR_MISSES as misses
+    from canine_onc.escape import histologic_class_is_not_organ_of_origin as f
+
+    r = f()
+    assert set(misses) == {"soft_tissue_sarcoma", "urothelial"}
+    assert r["histologic_class_near_misses"] == ("soft_tissue_sarcoma", "urothelial")
+    assert r["the_same_cause_as_the_unresolved_carcinoma_class"] is True
+    assert r["the_carcinoma_gap_is_structural"] is True
+    assert r["it_is_not_waiting_on_an_unfound_paper"] is True
+
+
+def test_414_report_409_gains_a_second_source_and_a_control():
+    """Cribriform contiguity, independently, with a non-invading tumour in the same dog."""
+    from canine_onc.escape import histologic_class_is_not_organ_of_origin as f
+
+    r = f()
+    assert r["report_409_cribriform_mechanism_sources"] == 2
+    assert "did not invade" in r["a_natural_control_inside_one_animal"]
+
+
+def test_414_the_efflux_papers_are_noted_and_refused():
+    """Mouse knockouts matched on canine cell-line index terms; transfer-grade at best."""
+    from canine_onc.escape import histologic_class_is_not_organ_of_origin as f
+
+    r = f()
+    assert r["efflux_papers_are_canine"] is False
+    assert r["efflux_papers_used_to_close_anything"] is False
+
+
+def test_414_what_was_not_attempted_is_stated():
+    """Three organs of eight; the other five are declared, not implied."""
+    from canine_onc.escape import histologic_class_is_not_organ_of_origin as f
+
+    r = f()
+    assert r["organs_searched"] + r["organs_not_attempted"] == r["carcinoma_organs"]
+    assert r["organs_not_attempted"] == 5
+    assert r["routes_closed_by_this_report"] == 0

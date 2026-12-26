@@ -724,6 +724,11 @@ from canine_onc.escape.histiocytic_sarcoma_program_arms import (
     HISTIOCYTIC_SARCOMA_ARMS,
     histiocytic_sarcoma_arm_set,
 )
+from canine_onc.escape.histologic_class_is_not_organ_of_origin import (
+    THE_HISTOLOGIC_CLASS_NEAR_MISSES,
+    THE_MAMMARY_NECROPSY,
+    histologic_class_is_not_organ_of_origin,
+)
 from canine_onc.escape.horizon_attenuation import (
     BINDING_STATE_DELIVERED_PER_DAY,
     CARRIER_ARM_RETENTION_MECHANISMS,
@@ -6947,6 +6952,7 @@ __all__ = [
     "THE_HARDEST_ROW_IS_THE_ONE_WITH_THE_HIGHEST_BAR",
     "THE_HEADLINE_IS_A_FORWARD_TIER_CLAIM",
     "THE_HEADROOM_IS_REAL_BUT_CORRELATED",
+    "THE_HISTOLOGIC_CLASS_NEAR_MISSES",
     "THE_HORIZON_WAS_THE_BINDING_CONSTRAINT",
     "THE_HUMAN_DATA_EXPLAINS_THE_CANINE_DEATHS",
     "THE_HYPOTHESIS",
@@ -6987,6 +6993,7 @@ __all__ = [
     "THE_LYMPHOMA_LEG_IS_CIRCULAR",
     "THE_MACHINERY_AND_THE_JUDGEMENT_AGREE",
     "THE_MAGNITUDE_IS_A_MONOCYTIC_LINE_NUMBER",
+    "THE_MAMMARY_NECROPSY",
     "THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES",
     "THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE",
     "THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS",
@@ -8434,6 +8441,7 @@ __all__ = [
     "histiocytic_sarcoma_arm_set",
     "histiocytic_sarcoma_forward_paths",
     "histiocytic_sarcoma_ledger",
+    "histologic_class_is_not_organ_of_origin",
     "historical_control_replication_audit",
     "holm_correction",
     "how_the_closed_routes_closed",

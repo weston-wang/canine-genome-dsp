@@ -12854,3 +12854,36 @@ NOT shipped as a closure mechanism. What ships is the grading: the constant is r
 ASSUMED, so the 12 unsettled rows now explicitly rest on an assumption. Reopens nothing, closes
 nothing. Fourth correction in this arc and the FIRST running against closure, which is the
 counter-example report 408's recorded bias was missing.
+
+## Report 414 — the organ-side search; the carcinoma gap is structural
+
+Reports 410-411 asked which primaries brain metastases come from and both answers stopped at a
+histologic class. This report asks per disease instead, because the per-disease literature
+reports SITES where the metastasis-series literature reports CLASSES.
+
+MAMMARY is grounded at organ level: a necropsied Shih Tzu with inflammatory mammary carcinoma,
+metastases in CEREBRUM AND CEREBELLUM plus heart, lung, liver, spleen, inguinal node (PMID
+21908380). Recorded scope STRATUM, not population -- the authors describe IMC as a rare, very
+aggressive subtype.
+
+UROTHELIAL gets a thin negative. Its entire TCC-brain literature is two records: an MMR IHC
+survey indexed to Brain Neoplasms from the hereditary-syndrome context (PMID 34538134), and a
+transitional carcinoma OF THE NASAL CAVITY invading the cribriform plate (PMID 33898276).
+Neither has a urinary primary. Absence from a two-record literature, not a necropsy denominator.
+
+THE FAILURE MODE, named twice: report 412 declined "undifferentiated sarcoma" for soft tissue
+sarcoma; this report declines "transitional cell carcinoma" for urothelial. HISTOLOGIC CLASS IS
+NOT ORGAN OF ORIGIN -- and that is the same thing wrong with "carcinoma 27.6%" and "metastatic
+carcinoma 12%". THE CARCINOMA GAP IS STRUCTURAL, a consequence of how necropsy series index
+tumours, not a missing paper.
+
+REPORT 409 gains a second source: PMID 33898276 is cribriform contiguity independently, with
+IHC confirming shared origin, and a concurrent oral SCC in the same dog that did not invade.
+
+EFFLUX, noted and refused: in knockout mice sotorasib's brain-to-plasma ratio rose 5.9x and
+7.6x (PMID 35192958) and adagrasib's 33x and 55x, with a dual inhibitor giving 41x in wild-type
+(PMID 37586117). That quantifies the co-dose the sibling branch's retracted brain_closing_regimen
+rested on. Mouse knockouts, transfer-grade at best, used to close nothing.
+
+NOT ATTEMPTED: 5 of the 8 carcinoma organs (pulmonary, hepatocellular, gastric-intestinal, oral
+SCC, AGASACA). Thyroid searched without result. Stated rather than implied.

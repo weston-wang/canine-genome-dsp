@@ -50,3 +50,9 @@ Crediting the field for contiguity assumes the planned volume includes the intra
 > grounded memberships to 6 of 7), **refute** osteosarcoma, mast cell tumour and multiple
 > myeloma, which appear nowhere in a 58-dog brain-metastasis series, and leave CTVT,
 > insulinoma and phaeochromocytoma undecided as too rare for absence to count.
+
+> **Corroborated independently by report 414.** PMID 33898276 documents a canine nasal-cavity
+> carcinoma invading the cribriform plate, meninges and brain, with immunohistochemistry
+> confirming the brain infiltrate shared the nasal tumour's origin — the contiguity mechanism
+> this report credited, from a second source. The same dog carried a concurrent oral squamous
+> cell carcinoma that did **not** invade.
