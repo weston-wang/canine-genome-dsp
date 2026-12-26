@@ -13068,3 +13068,33 @@ SIXTH CORRECTION, THIRD AGAINST CLOSURE. Three toward, three against: the ratio 
 all three against came from testing a claim this project had made.
 
 NO CSF CONCENTRATION WAS MEASURED, so the case grades no access number. Lymphoma STAYS OPEN.
+
+## Report 421 — the exposure-duration term, built and found unidentifiable
+
+Report 408 named the gap; report 420's dog made filling it necessary. Built:
+dC/dt = (g - k(t) - alpha)C + beta Q, dQ/dt = alpha C - beta Q, with k(t) = kill while
+(t mod T) < tau else zero. Quiescent cells take no kill from a cycle-active agent -- THAT
+ASSUMPTION PRODUCES THE OBSERVED SHAPE AND IT IS AN ASSUMPTION, NOT A MEASUREMENT. The shipped
+engine cannot express any of this: its arms contribute a rate for the whole horizon, so A SINGLE
+INTRATHECAL DOSE AND A CONTINUOUS INFUSION ARE THE SAME OBJECT TO IT.
+
+THE HEADLINE RESULT IS NEGATIVE. Sweeping quiescent fraction {0.01, 0.05, 0.20, 0.50}, two
+symmetric exchange settings and three (kill, tau) settings at the 0.090/day lymphoma bar, ELEVEN OF
+TWENTY-FOUR COMBINATIONS return the population to baseline in 18-30 days, bracketing the observed
+24. The observation is consistent with quiescent fractions spanning fifty-fold and kill rates
+differing 2.5x. A FITTED PARAMETER SET FROM THIS CASE WOULD BE FABRICATION -- the same defect shape
+this project was challenged on when nineteen diseases each reported fifteen mechanisms.
+
+BUT THE DOSING INTERVAL IS IDENTIFIABLE ANYWAY, and that is the result. The single-dose return time
+IS, by construction, the interval at which one dose cancels regrowth. Simulating repeated dosing
+over 360 days: at 0.80x the return time five of six sets are controlled (sixth flat at +0.1 log10);
+at 1.00x four of six escape; at 1.25x five of six escape, several by two log10 or more.
+
+SO THE USABLE OUTPUT IS AN INTERVAL, NOT A PARAMETER: redose at or inside ~80% of the single-dose
+remission duration. For report 420's dog (3.5 weeks observed) that is INSIDE ROUGHLY 19 DAYS --
+every two to three weeks, which is both the interval human CNS prophylaxis uses and the thing that
+dog's owner declined. Derived from an observation, not a fit, and it survives not knowing the
+parameters.
+
+Closes nothing. The deciding experiment is still the declined one: give the second dose inside the
+window. LYMPHOMA STAYS OPEN.

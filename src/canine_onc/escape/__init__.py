@@ -4885,6 +4885,10 @@ from canine_onc.escape.the_exhaustive_sweep_and_the_canine_efflux_barrier import
     THE_LATER_TRAP_SHAPES,
     the_exhaustive_sweep_and_the_canine_efflux_barrier,
 )
+from canine_onc.escape.the_exposure_duration_term import (
+    THE_IDENTIFIABILITY_SWEEP,
+    the_exposure_duration_term,
+)
 from canine_onc.escape.the_ferroptosis_defence_is_redundant import (
     A_COMPLETE_COMBINATION_IS_FIVE_AGENTS,
     COVERAGE_IS_A_CONJUNCTION_AND_RESISTANCE_IS_A_DISJUNCTION,
@@ -6988,6 +6992,7 @@ __all__ = [
     "THE_HUMAN_DATA_EXPLAINS_THE_CANINE_DEATHS",
     "THE_HYPOTHESIS",
     "THE_HYPOTHESIS_IS_REFUTED",
+    "THE_IDENTIFIABILITY_SWEEP",
     "THE_IMMUNE_ARM_IS_MEASURED_NOT_GUESSED",
     "THE_IMMUNE_AXIS_HAS_A_SUBSET_CEILING",
     "THE_IMPORT_WAS_RIGHT_AND_THE_REASON_IS_NOW_STATED",
@@ -9677,6 +9682,7 @@ __all__ = [
     "the_experiment_that_settles_the_injected_arm",
     "the_experiment_that_settles_the_potency",
     "the_explanation_is_inverted",
+    "the_exposure_duration_term",
     "the_failing_window_is_the_indolent_tail",
     "the_failure_is_not_delivery",
     "the_family_decides_the_verdict",

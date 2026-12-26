@@ -48662,3 +48662,84 @@ def test_420_the_correction_ledger_has_one_owner_and_is_now_even():
     assert r["corrections_against_closure"] == _THE_CORRECTIONS_AGAINST_CLOSURE + 1
     assert r["corrections_toward_closure"] == r["corrections_against_closure"]
     assert r["the_ratio_is_now_even"] is True
+
+
+def test_421_the_shipped_engine_cannot_express_a_bolus():
+    """An arm contributes a rate for the whole horizon, so dosing schedule is invisible to it."""
+    from canine_onc.escape import the_exposure_duration_term as f
+
+    r = f()
+    assert r["the_shipped_engine_can_express_this"] is False
+    assert r["a_bolus_and_an_infusion_are_the_same_object_to_it"] is True
+    assert r["so_it_could_not_have_predicted_the_case"] is True
+
+
+def test_421_one_scalar_does_not_identify_four_parameters():
+    """Eleven of twenty-four sampled combinations reproduce the observation."""
+    from canine_onc.escape import THE_IDENTIFIABILITY_SWEEP as s
+    from canine_onc.escape import the_exposure_duration_term as f
+
+    r = f()
+    assert s["combinations_matching_the_observed_relapse"] == 11
+    assert s["combinations_sampled"] == 24
+    assert r["fraction_of_the_space_that_fits"] > 0.4
+    assert r["one_scalar_identifies_four_parameters"] is False
+    assert r["a_fitted_parameter_set_would_be_fabrication"] is True
+    # the observation is consistent with a fifty-fold range of quiescent fraction
+    qs = s["quiescent_fractions_consistent"]
+    assert max(qs) / min(qs) >= 50
+
+
+def test_421_the_warning_sign_is_named_as_such():
+    """Nearly fitting everything is the defect this project was challenged on."""
+    from canine_onc.escape import the_exposure_duration_term as f
+
+    r = f()
+    assert r["this_is_the_same_defect_shape_as_fifteen_mechanisms_each"] is True
+    assert r["the_headline_result_is_a_negative_one"] is True
+    assert r["the_only_discrimination_is_about_exposure_not_quiescence"] is True
+
+
+def test_421_the_interval_is_identifiable_without_the_parameters():
+    """The single-dose return time is itself the interval that cancels regrowth."""
+    from canine_onc.escape import THE_IDENTIFIABILITY_SWEEP as s
+    from canine_onc.escape import the_exposure_duration_term as f
+
+    r = f()
+    assert r["the_dosing_interval_is_identifiable_anyway"] is True
+    assert r["that_interval_needed_no_parameter_estimate"] is True
+    # controlled below the return time, escaping at and above it
+    assert s["controlled_at_four_fifths_of_the_return_time"] == 5
+    assert s["escaping_at_the_return_time"] == 4
+    assert s["escaping_at_five_quarters_of_the_return_time"] == 5
+    assert r["controlled_at_that_fraction"] > r["sets_simulated_for_dosing"] / 2
+
+
+def test_421_the_prescribed_interval_follows_from_the_observation():
+    """Three and a half weeks observed, so redose inside about nineteen days."""
+    from canine_onc.escape import the_exposure_duration_term as f
+
+    r = f()
+    expected = r["observed_remission_in_weeks"] * 7.0 * r["safe_fraction_of_the_return_time"]
+    assert abs(r["prescribed_interval_in_days"] - expected) < 0.1
+    assert r["prescribed_interval_in_days"] < r["observed_remission_in_weeks"] * 7.0
+
+
+def test_421_the_assumption_doing_the_work_is_flagged_unmeasured():
+    """A cycle-active agent sparing quiescent cells entirely is the model's main exposure."""
+    from canine_onc.escape import the_exposure_duration_term as f
+
+    r = f()
+    assert r["quiescent_cells_take_kill_from_a_cycle_active_agent"] is False
+    assert r["that_assumption_is_measured"] is False
+
+
+def test_421_it_closes_nothing_and_the_experiment_is_still_unrun():
+    """The second dose was declined, so duration is untested in either direction."""
+    from canine_onc.escape import the_exposure_duration_term as f
+
+    r = f()
+    assert r["the_second_dose_was_declined_in_the_only_case"] is True
+    assert r["so_the_deciding_experiment_is_still_unrun"] is True
+    assert r["lymphoma_remains_open"] is True
+    assert r["routes_closed_by_this_report"] == 0

@@ -37,3 +37,8 @@ Three toward, **three against**. The ratio is now even, and all three against we
 ## Limitations
 
 One dog. **No CSF drug concentration was measured**, so this case supplies no access *number* and cannot be used to grade the 1.0 — resolution of clinical signs is an inference about kill, not a measurement of it. The 3-week relapse was *suspected* clinically, not confirmed by imaging or cytology. Repeat dosing was declined by the owner, so the duration hypothesis is untested in either direction. Euthanasia at 9 weeks truncates everything. Lymphoma stays open; this makes its open verdict better founded and considerably more specific.
+
+> **Built in report 421.** The missing exposure-duration term now exists, and its first result is
+> negative: **11 of 24 sampled parameter combinations** reproduce this dog's three-week relapse,
+> so the case identifies no parameter. The **dosing interval** is identifiable regardless — redose
+> inside ~80% of the single-dose remission duration, i.e. **inside ~19 days** for this dog.
