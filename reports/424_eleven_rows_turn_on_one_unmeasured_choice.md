@@ -52,3 +52,10 @@ So the T-cell index is **ASSUMED**, derived by analogy from a figure measured fo
 ## Limitations
 
 The two readings bracket a continuum and the truth need not sit at either end; a partially trafficking T-cell population lands between them and the bracket says nothing about where. The small-molecule repricing uses a systemic-dosing figure, the wrong comparator for an infused or intrathecally delivered agent, so three arms may be under-priced rather than correctly priced. Route counts come from one seed at 128 draws. The seven robustly closed rows are robust only to *this* choice — reports 422 and 423 name others not yet tested. And the four robustly open rows are not thereby refuted: they are open, which is what this project reports when evidence is absent.
+
+> **Corrected by report 425.** Two canine series (116 intracranial tumours) show **CD3+ T cells
+> reach canine brain tumours**, so an IgG's 0.001 is not a legitimate lower bound. And a
+> **systemically administered canine cell platform** produced 76% and 86% tumour reductions with its
+> payload found in 3 of 9 tumours at necropsy — so the asserted absence of canine cell-product brain
+> delivery was too strong. Both measure **arrival, not kill**: the arriving infiltrate is Treg-rich
+> and M2-polarised. Access decomposes as **arrival × function**, and only arrival is measured.

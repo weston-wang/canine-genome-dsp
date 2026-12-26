@@ -142,6 +142,10 @@ from canine_onc.escape.arm_registry_parity import (
     what_report_231_got_wrong,
     what_the_registry_gap_does_not_establish,
 )
+from canine_onc.escape.arrival_is_measured_function_is_not import (
+    THE_ARRIVAL_MEASUREMENTS,
+    arrival_is_measured_function_is_not,
+)
 from canine_onc.escape.audit import (
     EXTERNAL_TAXONOMY,
     AuditOutcome,
@@ -6839,6 +6843,7 @@ __all__ = [
     "THE_ARM_IS_REFUSED_BY_CAPACITY_NOT_ACCESS",
     "THE_ARM_IS_SINK_LIMITED_NOT_BARRIER_LIMITED",
     "THE_ARM_THAT_FIXES_THE_SCHEDULE_IS_THE_WEAKEST",
+    "THE_ARRIVAL_MEASUREMENTS",
     "THE_ARRIVAL_RATE_MODEL_CANNOT_BE_BUILT_TO_CLOSURE_STANDARD",
     "THE_ASK_IS_NOW_A_FREE_CONCENTRATION",
     "THE_ASSAY_PARAMETERS_ARE_INTERNALLY_CONSISTENT",
@@ -7814,6 +7819,7 @@ __all__ = [
     "arm_requirement_table",
     "arm_substrate_table",
     "arms_surviving_the_l4_conjunction",
+    "arrival_is_measured_function_is_not",
     "arrival_is_not_migration",
     "assay_saturation_claim",
     "assess_cycling",

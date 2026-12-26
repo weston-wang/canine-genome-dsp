@@ -42,3 +42,10 @@ Two records decide nothing about a literature of 56; this was not a sweep, and a
 > signs resolved within 24 hours. **The remission lasted three weeks.** Access is necessary and
 > not sufficient; the threshold here is a lower bound, not a closure condition. The forward path
 > sharpens to *maintaining* exposure, which that dog's owner declined, leaving it untested.
+
+> **Corrected by report 425.** Two canine series (116 intracranial tumours) show **CD3+ T cells
+> reach canine brain tumours**, so an IgG's 0.001 is not a legitimate lower bound. And a
+> **systemically administered canine cell platform** produced 76% and 86% tumour reductions with its
+> payload found in 3 of 9 tumours at necropsy — so the asserted absence of canine cell-product brain
+> delivery was too strong. Both measure **arrival, not kill**: the arriving infiltrate is Treg-rich
+> and M2-polarised. Access decomposes as **arrival × function**, and only arrival is measured.

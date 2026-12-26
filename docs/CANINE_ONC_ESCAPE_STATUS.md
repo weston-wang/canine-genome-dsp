@@ -13205,3 +13205,39 @@ COLLAPSED BY: one canine measurement of intracranial T-cell-mediated kill, or T-
 brain metastasis, under checkpoint blockade. Three canine clinical studies of the agent class exist;
 NONE REPORTS WHAT HAPPENS INSIDE THE COMPARTMENT. Narrower than any delivered-kill measurement
 reports 418-422 asked for, and IT WOULD DECIDE ELEVEN ROWS AT ONCE.
+
+## Report 425 — arrival is measured, function is not
+
+Two canine measurements settle the LOWER END of report 424's bracket and refute an assertion of
+report 419. Neither closes a row: both measure ARRIVAL, not kill.
+
+ARRIVAL, IN 116 CANINE INTRACRANIAL TUMOURS. 73 spontaneous canine gliomas stained for CD3, FOXP3,
+CD20, Iba1, calprotectin, CD163 and IDO: IMMUNE CELL INFILTRATION WAS PRESENT IN ALL TUMOURS; low-
+and high-grade differed significantly in FOXP3+, calprotectin+ and CD163+ counts, CD163 area
+exceeding calprotectin area overall and more so in high grade (PMID 34196247). A second series of 43
+found CD3+ lymphocytes EXCLUSIVELY WITHIN tumour tissue in low grade, and in significantly higher
+numbers THROUGHOUT THE TUMOUR AND AT THE BRAIN-TUMOUR JUNCTION in high grade, CD20+ rare by
+comparison; density and distribution resemble human glioma (PMID 31846038). THE COMPARTMENT IS NOT
+CLOSED TO T CELLS, so an antibody's own parenchymal access of 0.001 IS NOT A LEGITIMATE LOWER BOUND
+for a T-cell-effector mechanism.
+
+AND A CELL PRODUCT REACHED THE COMPARTMENT. Ten dogs with high-grade rostrotentorial gliomas given
+weekly SYSTEMIC ENDOVENOUS canine mesenchymal stem cells carrying an oncolytic adenovirus: TWO OF
+SEVEN EVALUABLE HAD PARTIAL RESPONSES OF 76% AND 86% TUMOUR-SIZE REDUCTION, three stable, and the
+virus was detected IN THREE OF NINE TUMOUR TISSUES AT NECROPSY (PMID 36600663). REPORT 419 SAID THIS
+HAD NOT BEEN SHOWN AND WAS TOO STRONG. Qualification: what was detected in tumour was the VIRAL
+PAYLOAD, NOT THE CARRIER CELL.
+
+WHY NEITHER CLOSES A ROW: the access term multiplies KILL, and the same data show the arriving
+infiltrate is SUPPRESSED (Treg accumulation, CD163 dominating calprotectin, IDO examined). Present
+and not working -- which is exactly what checkpoint blockade is for, as both author groups note. No
+canine study measures that conversion.
+
+THE DECOMPOSITION: cns_access = ARRIVAL x FUNCTION. Arrival MEASURED. Function NOT MEASURED. Report
+424's bracket narrows ASYMMETRICALLY: lower end refuted, upper end (0.50 as a KILL multiplier) still
+assumed and now looking OPTIMISTIC rather than merely unverified.
+
+LEDGER: two corrections, BOTH TOWARD CLOSURE. Five toward, four against. Both found only because a
+lead this project had declared exhausted was searched again.
+
+LIMITATION: every tumour in all three studies is a PRIMARY GLIOMA, not a metastasis.

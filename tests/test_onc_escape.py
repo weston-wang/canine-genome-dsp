@@ -48964,3 +48964,86 @@ def test_424_it_is_the_opposite_shape_to_the_defect_it_was_challenged_on():
     r = f()
     assert r["it_is_the_opposite_of_fifteen_mechanisms_each"] is True
     assert len({r["n_robustly_closed"], r["n_robustly_open"], r["n_undetermined"]}) == 3
+
+
+def test_425_t_cells_reach_the_canine_intracranial_compartment():
+    """One hundred and sixteen tumours across two independent series, by immunohistochemistry."""
+    from canine_onc.escape import THE_ARRIVAL_MEASUREMENTS as m
+    from canine_onc.escape import arrival_is_measured_function_is_not as f
+
+    r = f()
+    assert r["canine_intracranial_tumours_stained"] == 116
+    assert r["independent_series"] == 2
+    assert r["infiltration_was_present_in_every_tumour_of_the_larger_series"] is True
+    assert m["proportion_of_those_with_infiltration"] == 1.0
+    assert m["lymphocytes_reach_the_brain_tumour_junction_in_high_grade"] is True
+    assert r["t_cells_reach_the_canine_intracranial_compartment"] is True
+
+
+def test_425_the_antibody_index_is_refuted_as_a_lower_bound():
+    """An IgG's own penetration cannot bound a mechanism whose effector is measurably present."""
+    from canine_onc.escape import arrival_is_measured_function_is_not as f
+
+    r = f()
+    assert r["the_antibody_index_is_a_legitimate_lower_bound"] is False
+    assert r["the_brackets_lower_end_is_refuted"] is True
+    assert r["the_refuted_lower_bound"] < 0.01
+
+
+def test_425_report_419_was_too_strong_and_says_so():
+    """A systemic canine cell platform reached intracranial tumour tissue with response."""
+    from canine_onc.escape import THE_ARRIVAL_MEASUREMENTS as m
+    from canine_onc.escape import arrival_is_measured_function_is_not as f
+
+    r = f()
+    assert r["a_systemic_canine_cell_platform_reached_tumour_tissue"] is True
+    assert r["report_419_said_this_had_not_been_shown"] is True
+    assert r["report_419_was_too_strong"] is True
+    assert r["partial_responses"] == 2
+    assert m["tumours_with_payload_detected_at_necropsy"] < m["tumours_examined_at_necropsy"]
+    # the qualification is kept with the finding
+    assert "not the carrier cell" in r["the_honest_qualification"]
+
+
+def test_425_arrival_is_not_kill():
+    """The access term multiplies kill, and the arriving infiltrate is suppressed."""
+    from canine_onc.escape import arrival_is_measured_function_is_not as f
+
+    r = f()
+    assert r["both_measurements_are_of_arrival"] is True
+    assert r["the_access_term_multiplies_kill"] is True
+    assert r["the_arriving_infiltrate_is_suppressed"] is True
+    assert r["which_is_what_checkpoint_blockade_is_for"] is True
+    assert r["any_study_here_administered_checkpoint_blockade"] is False
+
+
+def test_425_the_decomposition_splits_measured_from_unmeasured():
+    """Access is arrival times function; arrival is measured and function is not."""
+    from canine_onc.escape import arrival_is_measured_function_is_not as f
+
+    r = f()
+    assert r["access_decomposes_as"] == "arrival x function"
+    assert r["arrival_is_measured"] is True
+    assert r["function_is_measured"] is False
+    assert r["the_brackets_upper_end_is_still_assumed"] is True
+    assert r["upper_end_now_looks_optimistic_not_merely_unverified"] is True
+
+
+def test_425_every_tumour_studied_was_a_primary():
+    """Report 422's geometry class matches, but a glioma is not a metastasis."""
+    from canine_onc.escape import arrival_is_measured_function_is_not as f
+
+    r = f()
+    assert r["every_tumour_studied_was_a_primary_not_a_metastasis"] is True
+    assert r["rows_closed_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_425_the_ledger_tips_back_and_records_how_both_were_found():
+    """Five toward closure, four against, both of these from a lead declared exhausted."""
+    from canine_onc.escape import arrival_is_measured_function_is_not as f
+
+    r = f()
+    assert r["corrections_toward_closure"] == 5
+    assert r["corrections_against_closure"] == 4
+    assert r["both_were_found_by_researching_a_lead_declared_exhausted"] is True
