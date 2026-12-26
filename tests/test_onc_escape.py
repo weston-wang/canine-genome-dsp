@@ -48048,3 +48048,55 @@ def test_410_undecided_is_not_refuted():
     assert rare.verdict == "undecided"
     assert common.verdict == "refuted"
     assert present.verdict == "grounded"
+
+
+def test_411_a_necropsied_series_confirms_four_memberships():
+    """Independent data, and every case post mortem rather than presumed on imaging."""
+    from canine_onc.escape import a_second_series_with_a_postmortem_denominator as f
+
+    r = f()
+    assert r["every_case_was_necropsied"] is True
+    assert r["cases_in_this_series"] == 177.0
+    assert r["memberships_confirmed_on_independent_data"] == (
+        "hemangiosarcoma",
+        "histiocytic_sarcoma",
+        "lymphoma",
+        "nasal_carcinoma",
+    )
+    assert r["haemangiosarcoma_series_supporting_it"] == 3
+    assert r["lymphoma_series_supporting_it"] == 2
+
+
+def test_411_the_refutation_is_replicated_across_both_series():
+    """235 dogs, two designs, two decades, no instance of the refuted three."""
+    from canine_onc.escape import a_second_series_with_a_postmortem_denominator as f
+
+    r = f()
+    assert r["dogs_across_both_series_with_no_instance_of_the_refuted_three"] == 235.0
+    assert r["the_refutation_is_now_replicated"] is True
+
+
+def test_411_carcinoma_gets_a_ceiling_and_not_a_verdict():
+    """The class route is real, so it cannot be refuted; the magnitude is bounded."""
+    from canine_onc.escape import THE_SECONDARY_INTRACRANIAL_SERIES as series
+    from canine_onc.escape import a_second_series_with_a_postmortem_denominator as f
+
+    r = f()
+    assert r["carcinoma_is_present_so_the_class_route_is_real"] is True
+    assert r["a_bound_is_not_a_measurement"] is True
+    assert r["rows_whose_status_this_changes"] == 0
+    assert "unresolved at organ level" in r["carcinoma_rows_move_to"]
+    # the whole class is smaller than the haemangiosarcoma count alone
+    assert series["metastatic_carcinoma_whole_class"] < series["haemangiosarcoma"]
+
+
+def test_411_co_involvement_corroborates_circulatory_seeding():
+    """Lung, kidney and heart are where a haematogenous tumour goes."""
+    from canine_onc.escape import a_second_series_with_a_postmortem_denominator as f
+
+    r = f()
+    lung, kidney, heart = r["co_involved_organs_confirm_circulatory_seeding"]
+    assert lung > kidney > heart
+    assert r["secondary_outnumbered_primary_in_dogs"] is True
+    assert r["pituitary_inflates_secondary_by_location_not_seeding"] is True
+    assert r["routes_closed_by_this_report"] == 0

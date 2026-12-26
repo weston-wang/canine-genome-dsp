@@ -42,6 +42,10 @@ from canine_onc.escape.a_curable_disease_has_a_response_shaped_literature import
     TherapeuticSeries,
     a_curable_disease_has_a_response_shaped_literature,
 )
+from canine_onc.escape.a_second_series_with_a_postmortem_denominator import (
+    THE_SECONDARY_INTRACRANIAL_SERIES,
+    a_second_series_with_a_postmortem_denominator,
+)
 from canine_onc.escape.a_treated_cohort_cannot_contradict_a_growth_bar import (
     A_FLOOR_CANNOT_CONTRADICT_A_CEILING,
     NO_CONVENTIONAL_COHORT_COULD_REPLACE_THE_BAR,
@@ -7088,6 +7092,7 @@ __all__ = [
     "THE_SCAFFOLD_ATTRIBUTION_GIVES_SIGMA_ONE_EXACTLY",
     "THE_SCHEDULE_PRICES_A_CONSTRUCT_THAT_HAS_NOT_BEEN_BUILT",
     "THE_SCREENING_OUTCOME",
+    "THE_SECONDARY_INTRACRANIAL_SERIES",
     "THE_SECOND_HORN_IS_THE_FORBIDDEN_MODEL",
     "THE_SECOND_SEAL_HELD_AT_THE_STRONGEST_INSULT",
     "THE_SEPARATION_IS_WITHIN_ONE_ANIMAL",
@@ -7666,6 +7671,7 @@ __all__ = [
     "a_rigorous_model_would_reach_the_gate",
     "a_second_canine_opsonin_lineage_has_a_finite_median",
     "a_second_oncolytic_is_immune_mediated_not_lytic",
+    "a_second_series_with_a_postmortem_denominator",
     "a_single_null_result",
     "a_treated_cohort_cannot_contradict_a_growth_bar",
     "absorbed_dose_gy",

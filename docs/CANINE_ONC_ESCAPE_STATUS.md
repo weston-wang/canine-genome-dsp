@@ -12786,3 +12786,24 @@ grounded negative rather than an ungrounded assertion. No row is promoted from o
 
 Undecided, not refuted: ctvt, insulinoma, pheochromocytoma -- too rare for absence from 58 cases
 to carry weight. Carcinoma is unresolved to organ, so the carcinoma rows stand as they were.
+
+## Report 411 — a second series, 177 cases, all necropsied
+
+PMID 18289306 gives 177 SECONDARY intracranial tumours in dogs, every case from an animal that
+underwent complete postmortem examination: haemangiosarcoma 29%, pituitary 25% (intracranial by
+location, not metastatic), lymphosarcoma 12%, metastatic carcinoma 12% as a whole class. Also in
+lung 47%, kidney 35%, heart 31%. Secondary outnumbered primary intracranial neoplasia in dogs.
+
+Confirms hemangiosarcoma (now 3 series, 3 designs), lymphoma (2), histiocytic sarcoma and nasal
+tumours (2 each). Strengthens report 410's refutation: osteosarcoma, mast cell tumour and
+multiple myeloma appear in NEITHER series -- 235 dogs across two designs and two decades, 177 of
+them necropsied. The refutation is now replicated.
+
+Carcinoma IS present, so the class route is real and cannot be refuted; but 12% is the WHOLE
+class divided among every carcinoma primary, against 8 carcinoma rows here. Those rows move from
+ungrounded to GROUNDED AT CLASS LEVEL, UNRESOLVED AT ORGAN LEVEL. No row's status changes; a
+bound is not a measurement.
+
+Co-involvement of lung, kidney and heart corroborates circulatory seeding -- the mechanism the
+engine models. The engine's error is asserting that seeding for EVERY disease, not modelling it
+for these.

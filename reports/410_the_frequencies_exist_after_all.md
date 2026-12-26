@@ -38,3 +38,10 @@ The simulation confirms the compartment was the only thing holding these three: 
 ## Limitations
 
 The 58-dog series counts dogs *with* brain metastases, so it gives **composition, not incidence**; only the haemangiosarcoma necropsy series has a true denominator, and that is one disease, 85 dogs, and from 1989. Metastasis was "presumed" on imaging in many of the 58. Absence of a histotype from one series is not proof, and the refutation is stated as a grounded negative.
+
+> **Replicated by report 411.** A companion series of 177 secondary intracranial
+> tumours, **every case necropsied**, confirms haemangiosarcoma (29%), lymphosarcoma
+> (12%), histiocytic sarcoma and nasal tumours, and contains **no osteosarcoma, mast
+> cell tumour or multiple myeloma** — making the refutation above replicated across
+> 235 dogs. Metastatic carcinoma is present at 12% as a *whole class*, which bounds
+> the eight carcinoma rows without resolving any of them.
