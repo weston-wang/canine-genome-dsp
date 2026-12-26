@@ -5292,6 +5292,10 @@ from canine_onc.escape.the_osteosarcoma_open_routes_have_aggressive_closure_path
     the_osteosarcoma_paths_claim,
     what_the_osteosarcoma_map_does_not_establish,
 )
+from canine_onc.escape.the_parenchymal_measurement_exists import (
+    THE_MEASURED_TARGET_COVERAGE,
+    the_parenchymal_measurement_exists,
+)
 from canine_onc.escape.the_pheochromocytoma_open_routes_have_aggressive_closure_paths import (
     build_pheochromocytoma_translational_ledger,
     pheochromocytoma_forward_paths,
@@ -7094,6 +7098,7 @@ __all__ = [
     "THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS",
     "THE_MEASURED_INTRAPARENCHYMAL_KILL",
     "THE_MEASURED_STRUCTURE_ELIMINATES_THE_FAVOURABLE_BRANCH",
+    "THE_MEASURED_TARGET_COVERAGE",
     "THE_MEASURED_WEIGHTING_LANDS_IN_THE_FAILING_REGION",
     "THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE",
     "THE_MECHANISM_IS_DEMONSTRATED_AND_LACKS_A_VEHICLE",
@@ -9927,6 +9932,7 @@ __all__ = [
     "the_owned_inputs",
     "the_parameter_free_inequality",
     "the_parameter_is_a_different_quantity",
+    "the_parenchymal_measurement_exists",
     "the_patency_requirement",
     "the_paths_cannot_adjudicate",
     "the_peripheral_to_central_exposure_ratio",

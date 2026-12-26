@@ -13486,3 +13486,46 @@ present. A route that closes at an access no real administration achieves for th
 SPECIFICATION OF WHAT TO BUILD, NOT A CLOSURE. What would convert it: a canine measurement of
 PARENCHYMAL drug concentration after intrathecal or intraventricular administration in a dog with a
 parenchymal mass. NOTHING IN THIS PROJECT'S HOLDINGS REPORTS ONE.
+
+## Report 433 — the parenchymal measurement exists
+
+REPORT 432 ASSERTED THAT NO CANINE PARENCHYMAL DELIVERY MEASUREMENT EXISTS IN THIS PROJECT'S HOLDINGS,
+AND NAMED IT AS WHAT WOULD CONVERT ITS SPECIFICATION INTO A CLOSURE. THE ASSERTION WAS MADE WITHOUT
+SEARCHING FOR ONE, AND IT IS WRONG.
+
+WHY THE EARLIER SEARCH MISSED IT: reports 418-432 looked for better PENETRATION -- a drug crossing a
+barrier by DIFFUSION from blood or cerebrospinal fluid, which falls off over millimetres, hence 0.021
+parenchymal and 0.005 leptomeningeal. CONVECTION-ENHANCED DELIVERY DOES NOT DIFFUSE: a catheter in the
+mass drives infusate through the interstitium BY BULK FLOW, so the barrier is BYPASSED rather than
+crossed. Looking for a better penetrant could not find it, because the mechanism is not penetration.
+
+THE MEASUREMENT (PMID 32812637): receptor-targeted bacterial cytotoxins by CED into SEVENTEEN DOGS WITH
+SPONTANEOUS INTRACRANIAL GLIOMAS, with shape-fitting planning, reflux-preventing catheters and
+real-time intraoperative imaging. MEDIAN TARGET COVERAGE 70 PER CENT, RANGE 40 TO 94. Delivered
+concentration in the target volume 0.012-1.278 ug/mL (median 0.099). Objective responses in 50 per cent
+(8 of 16), up to 94 per cent volume reduction. No dose-limiting toxicity. Supported by distribution
+volumes LINEARLY PROPORTIONAL to infusion volumes (PMID 22960522), real-time Vd in spontaneous canine
+glioma (PMID 20488958), 70 per cent accurate targeting in ten dogs (PMID 29960096), and median tumour
+reduction 54.9 per cent with median survival 248 days after a single three-day infusion (PMID
+29350351).
+
+WHAT IT CLOSES, with cytotoxic arms at the measured coverage and every other arm at its own canine
+measurement: worst observed 0.40 closes 4 of 13; MEDIAN OBSERVED 0.70 CLOSES 9 OF 13; best observed
+0.94 closes 11 of 13. THE RESULT IS NOT UNIFORM, which matters because uniformity is this project's
+defect signature. Four rows -- hepatocellular carcinoma, insulinoma, nasal carcinoma, osteosarcoma --
+close AT THE WORST COVERAGE EVER RECORDED. Two resist the best: HISTIOCYTIC SARCOMA (seven open even at
+0.94, consistent with 418/427/428 finding it hardest) and soft tissue sarcoma (seven to six).
+
+THE MAPPING, STATED BECAUSE IT IS THE HOUSE ERROR: target coverage is a proportion of VOLUME, the
+engine's access is a proportion of KILL. NOT THE SAME QUANTITY, and report 431 found three instances in
+one day of exactly this substitution. Defensible here because the trial ALSO measures delivered
+concentration and reports responses up to 94 per cent, so the covered volume demonstrably receives a
+cytotoxic dose: concentration bounds delivered kill from above, response from below. IT IS STILL A
+MAPPING and the nine closures rest on it.
+
+WHAT CED DOES NOT DO: it is FOCAL AND SURGICAL. One catheter treats one mass, and report 422 classifies
+several of these rows as PARENCHYMAL METASTATIC MASSES -- plural. These are closures of a FOCAL
+parenchymal route; multifocal burden is a surgical question this engine does not model. The coverage
+comes from GLIOMA, so applying it to a metastatic mass is a transfer within lesion type, not within
+disease. No closure here depends on the receptor targets being present in the other twenty-one
+diseases.

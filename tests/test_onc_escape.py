@@ -49593,3 +49593,85 @@ def test_432_the_protocol_limits_are_admitted():
     assert r["whole_catalogue_intrathecal_is_not_a_protocol"] is True
     assert r["neurotoxicity_is_not_modelled"] is True
     assert r["the_canine_precedent_is_a_single_dog"] is True
+
+
+def test_433_report_432_asserted_an_absence_without_searching():
+    """The measurement exists; the earlier assertion was wrong."""
+    from canine_onc.escape import the_parenchymal_measurement_exists as f
+
+    r = f()
+    assert r["report_432_said_it_did_not_exist"] is True
+    assert r["the_assertion_was_made_without_searching"] is True
+    assert r["and_it_is_wrong"] is True
+    assert "bypasses" in r["why_the_earlier_search_missed_it"]
+
+
+def test_433_convection_is_not_penetration():
+    """Diffusion falls off over millimetres; bulk flow does not."""
+    from canine_onc.escape import the_parenchymal_measurement_exists as f
+
+    r = f()
+    assert r["diffusion_falls_off_over_millimetres"] is True
+    assert r["the_parenchymal_diffusion_figure"] == 0.021
+    assert r["coverage"]["median_observed"] > r["the_parenchymal_diffusion_figure"] * 30
+
+
+def test_433_the_coverage_is_measured_in_dogs():
+    """Seventeen dogs, with concentration and response alongside."""
+    from canine_onc.escape import THE_MEASURED_TARGET_COVERAGE as c
+    from canine_onc.escape import the_parenchymal_measurement_exists as f
+
+    r = f()
+    assert r["dogs_in_the_primary_trial"] == 17
+    assert c["worst_observed"] < c["median_observed"] < c["best_observed"]
+    assert r["delivered_concentration_is_also_measured"] is True
+    assert r["objective_responses_in_half_the_evaluable_dogs"] is True
+    assert r["no_dose_limiting_toxicity"] is True
+
+
+def test_433_what_it_closes_and_what_it_does_not():
+    """Nine at the median, four at the worst, eleven at the best."""
+    from canine_onc.escape import the_parenchymal_measurement_exists as f
+
+    r = f()
+    assert r["rows_closing_at_the_worst_coverage"] == 4
+    assert r["rows_closing_at_the_median_coverage"] == 9
+    assert r["rows_closing_at_the_best_coverage"] == 11
+    assert len(r["closing_even_at_the_worst"]) == 4
+    assert "histiocytic_sarcoma" in r["resisting_even_the_best"]
+    assert "soft_tissue_sarcoma" in r["resisting_even_the_best"]
+
+
+def test_433_the_result_is_not_uniform():
+    """Uniformity is the defect signature; this is not uniform."""
+    from canine_onc.escape import the_parenchymal_measurement_exists as f
+
+    r = f()
+    assert r["the_result_is_not_uniform"] is True
+    assert r["uniformity_is_this_projects_defect_signature"] is True
+    assert r["the_hardest_row_stays_the_hardest"] > 0.5
+
+
+def test_433_the_mapping_is_stated_because_it_is_the_house_error():
+    """Coverage is not delivered kill, and the report says so."""
+    from canine_onc.escape import the_parenchymal_measurement_exists as f
+
+    r = f()
+    assert r["coverage_is_not_the_same_quantity_as_delivered_kill"] is True
+    assert r["the_mapping_is_stated_not_assumed"] is True
+    assert r["concentration_bounds_it_from_above_response_from_below"] is True
+    assert r["it_is_still_a_mapping"] is True
+
+
+def test_433_convection_closes_a_focal_route_only():
+    """One catheter treats one mass; multifocal burden is not modelled."""
+    from canine_onc.escape import the_parenchymal_measurement_exists as f
+
+    r = f()
+    assert r["convection_is_focal_and_surgical"] is True
+    assert r["one_catheter_treats_one_mass"] is True
+    assert r["these_are_closures_of_a_focal_parenchymal_route"] is True
+    assert r["multifocal_burden_is_a_surgical_question_not_modelled_here"] is True
+    assert r["the_coverage_comes_from_glioma"] is True
+    assert r["a_transfer_within_lesion_type_not_within_disease"] is True
+    assert r["no_closure_depends_on_the_receptor_targets"] is True

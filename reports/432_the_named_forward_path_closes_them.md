@@ -41,3 +41,10 @@ What would convert it: **a canine measurement of parenchymal drug concentration 
 ## Limitations
 
 The 1.000 is an idealisation and the most important caveat here. Whole-catalogue intrathecal administration is not a protocol anyone would run; the cytotoxic subset is closer to one, and is still four agents by a route demonstrated for two of them. Systemic toxicity is not modelled by this engine at all, and intrathecal cytotoxics carry neurotoxicity that a kill term does not represent. The thirteenth row needs every systemic arm by that route, which is further from a protocol than the twelve. One seed at 128 draws. **And the canine precedent is a single dog.**
+
+> **Corrected by report 433.** This report said no canine parenchymal measurement exists in the
+> holdings and named it as what would convert the specification into a closure. **That assertion was
+> made without searching, and it is wrong.** Convection-enhanced delivery bypasses the barrier by bulk
+> flow rather than diffusion, and a phase I trial in **17 dogs with spontaneous glioma** measures
+> **median target coverage of 70% (range 40–94%)** with delivered concentration and response alongside.
+> At that measured coverage **9 of the 13 rows close**, four of them at the *worst* coverage recorded.
