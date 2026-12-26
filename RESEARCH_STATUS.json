@@ -4097,6 +4097,45 @@
       "what_stays_open": "The ten L6 distant-reservoir partials stay PARTIAL and are NOT promoted. An occult micrometastatic reservoir is an anatomic and delivery problem; a lethal event that bypasses mutation, apoptosis, metabolism and quiescence does not become deliverable to a site nobody has localised. Promoting them would be sub-bar closure. Also still open: insulinoma's paraneoplastic neuropathy (report 296).",
       "why_the_axes_close_widely": "Essentially every solid tumour in this set has a canine surgical or radiotherapy precedent, and physical removal and ablative radiation bypass every intracellular escape node. True of veterinary oncology, and NOT a research result. The implication is that cell death is not where these diseases are hard: the axes that resist closure are DELIVERY and HOST."
     },
+    "eleven_rows_turn_on_one_unmeasured_choice": {
+      "claim_level": "completed",
+      "limitations": "The two readings bracket a continuum and the truth need not sit at either end; a partially trafficking T-cell population lands between them and the bracket says nothing about where. The small-molecule repricing uses a systemic-dosing figure, the wrong comparator for an infused or intrathecally delivered agent, so three arms may be UNDER-priced rather than correctly priced. Route counts come from one seed at 128 draws. The seven robustly closed rows are robust only to THIS choice; reports 422 and 423 name others not yet tested. The four robustly open rows are not refuted: they are open, which is what this project reports when evidence is absent.",
+      "output": "A BRACKET, not a verdict: 7 robustly closed, 4 robustly open, 11 UNDETERMINED BY THE EVIDENCE.",
+      "robustly_closed": [
+        "cns_tumour",
+        "ctvt",
+        "leukemia",
+        "lymphoma",
+        "pheochromocytoma",
+        "pulmonary_carcinoma",
+        "thyroid_carcinoma"
+      ],
+      "robustly_open": [
+        "hemangiosarcoma",
+        "histiocytic_sarcoma",
+        "mct",
+        "soft_tissue_sarcoma"
+      ],
+      "the_choice": "Checkpoint blockade is an ANTIBODY and measured canine antibody parenchymal access is 0.001 -- the shipped 0.85 is 850x that. But pricing an immunotherapy by its immunoglobulin brain penetration is mechanistically wrong: the antibody does not kill, it DE-REPRESSES A T CELL, and the T cell must reach the tumour, so the right index is the measured cell figure 0.50. Indexed to the T cell: 25 open routes, 4 rows open. Indexed to the antibody: 105 open routes, 15 rows open. ELEVEN ROWS FLIP.",
+      "the_refusal": "This report does not pick. Picking the T-cell index would close eleven rows on an assumption, the structural refusal this project is built on. Picking the antibody index would open eleven rows on a mechanism nobody in the field believes. Neither is the answer and reporting either alone would misdescribe the evidence. THE BRACKET IS THE ANSWER, and it is the opposite of the shape this project was challenged on.",
+      "the_repair": "Report 423 found four of six forward arms assigning cns_access a constant documented as lung, liver, regional node. The repair prices each arm to its own modality: ferroptosis inducer, non-substrate cytotoxic and adhesion blocker are plain small molecules and take the measured 0.021; the autophagy blocker was already at 0.30; the CNS-penetrant arm keeps its MEASURED 0.62, scoped to a fluid-reachable target under infusion.",
+      "undetermined_by_the_evidence": [
+        "agasaca",
+        "gastric_intestinal_carcinoma",
+        "hepatocellular_carcinoma",
+        "insulinoma",
+        "mammary",
+        "melanoma",
+        "multiple_myeloma",
+        "nasal_carcinoma",
+        "oral_scc",
+        "osteosarcoma",
+        "urothelial"
+      ],
+      "verdicts_changed": 0,
+      "what_would_collapse_it": "One canine measurement of intracranial T-cell-mediated kill, or of T-cell density in a brain metastasis, under checkpoint blockade. Three peer-reviewed canine clinical studies of the canine-chimeric anti-PD-L1 antibody anchor this arm agent class; NONE REPORTS WHAT HAPPENS INSIDE THE COMPARTMENT. Narrower and more answerable than any delivered-kill measurement reports 418-422 asked for, and it would decide ELEVEN ROWS AT ONCE.",
+      "why_my_own_argument_fails_the_bar": "No canine study shows checkpoint blockade producing intracranial T-cell-mediated kill. The 0.50 is a modality-class figure for A CELL PRODUCT ADMINISTERED AS A THERAPY, so applying it to endogenous T cells trafficking into a tumour-bearing brain is a second transfer stacked on the first. And report 419 found the OPPOSITE for cell products: the one canine biodistribution study of a cell-therapy platform showed confinement to the immune compartment. THE T-CELL INDEX IS ASSUMED, and eleven rows closures rest on it. THE CHOICE WAS MADE IN THIS SESSION WHILE WRITING THE REPAIR."
+    },
     "escape_closure_combination_reexamination": {
       "closure_tally": {
         "closed": 9,

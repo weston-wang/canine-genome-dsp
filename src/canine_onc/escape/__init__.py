@@ -586,6 +586,13 @@ from canine_onc.escape.efflux_kinetics import (
     intracellular_fraction,
     min_efflux_inhibition,
 )
+from canine_onc.escape.eleven_rows_turn_on_one_unmeasured_choice import (
+    ROBUSTLY_CLOSED,
+    ROBUSTLY_OPEN,
+    THE_BRACKET,
+    UNDETERMINED_BY_THE_EVIDENCE,
+    eleven_rows_turn_on_one_unmeasured_choice,
+)
 from canine_onc.escape.escape_flux import (
     ADHERENCE_OFF_SWEEP_PER_DAY,
     ADHERENCE_ON_SWEEP_PER_DAY,
@@ -6700,6 +6707,8 @@ __all__ = [
     "RETENTION_SPACE_PLASMA_REQUIREMENT_NM",
     "RETIRED_HALF_LIFE_READING_MINUTES",
     "RITUXIMAB_CANINE_CD20_KD_IS_NOT_MEASURABLE",
+    "ROBUSTLY_CLOSED",
+    "ROBUSTLY_OPEN",
     "ROUTES_APPLYING_THE_GUARD_ONLY_THROUGH_A_CALLEE",
     "ROUTES_CLOSED_BY_IRRELEVANCE",
     "ROUTES_CLOSED_BY_THE_UNTABLED_ARM",
@@ -6859,6 +6868,7 @@ __all__ = [
     "THE_BOOLEAN_CONFLATES_A_MEASURED_NIL_WITH_AN_UNOWNED_MAGNITUDE",
     "THE_BOOLEAN_HAS_NO_CORRECT_VALUE",
     "THE_BOUND_IS_A_FLOOR_NOT_A_CEILING",
+    "THE_BRACKET",
     "THE_BRAIN_HAD_A_WINDOW_ALL_ALONG",
     "THE_BRAIN_METASTASIS_SERIES",
     "THE_BRAKE_AMPLIFIES_A_BASAL_ENHANCEMENT_BY_EXACTLY_ITS_FOLD",
@@ -7296,6 +7306,7 @@ __all__ = [
     "T_LINEAGE_EC50_MEAN_UM",
     "T_LINEAGE_SHARE_SWEEP",
     "UNCAPPED_NODE_INTERVALS_DAYS",
+    "UNDETERMINED_BY_THE_EVIDENCE",
     "UNIT_SUFFIXES",
     "UNJUSTIFIED_MOMP_FLAGS",
     "UNMEETABLE_CORNER",
@@ -8371,6 +8382,7 @@ __all__ = [
     "efflux_irrelevance_applies",
     "egress_relieves_and_ingress_is_neutral",
     "egress_substitutes_for_kill",
+    "eleven_rows_turn_on_one_unmeasured_choice",
     "eligible_arms",
     "eligible_catalogue_effectors",
     "elimination_rate_per_day",

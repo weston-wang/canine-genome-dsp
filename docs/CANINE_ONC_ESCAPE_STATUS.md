@@ -13165,3 +13165,43 @@ AND NOBODY LOOKED UNTIL NOW.
 REOPENS NOTHING. A verdict change needs report 422's three-way index (modality, compartment,
 geometry) decided per arm, which no row has had. What this establishes is THAT THE DECISION WAS
 NEVER MADE AND THE DEFAULT MADE IT.
+
+## Report 424 — eleven rows turn on one unmeasured choice
+
+Repairing report 423 leaves the durability verdict UNDETERMINED FOR ELEVEN OF TWENTY-TWO, because
+the most load-bearing number in the project is an interpretive choice with no canine measurement
+behind it, made in this session while writing the repair.
+
+THE REPAIR prices each forward arm to its own modality: ferroptosis inducer, non-substrate cytotoxic
+and adhesion blocker are plain small molecules -> measured 0.021; autophagy blocker already at 0.30;
+CNS-penetrant arm keeps its MEASURED 0.62, scoped to a fluid-reachable target under infusion. That
+leaves checkpoint blockade, and it decides everything.
+
+THE CHOICE: checkpoint blockade is an ANTIBODY and measured canine antibody parenchymal access is
+0.001 (the shipped 0.85 is 850x that). But pricing an immunotherapy by its immunoglobulin's brain
+penetration is mechanistically wrong: the antibody DE-REPRESSES A T CELL and the T CELL must reach
+the tumour, so the right index is the measured cell figure 0.50.
+
+  checkpoint indexed to the T cell, 0.50      25 open routes,  4 rows open
+  checkpoint indexed to the antibody, 0.001  105 open routes, 15 rows open
+
+ELEVEN ROWS FLIP. Partition: ROBUSTLY CLOSED (7) cns_tumour, ctvt, leukemia, lymphoma,
+pheochromocytoma, pulmonary_carcinoma, thyroid_carcinoma. ROBUSTLY OPEN (4) hemangiosarcoma,
+histiocytic_sarcoma, mct, soft_tissue_sarcoma. UNDETERMINED (11) agasaca, gastric_intestinal,
+hepatocellular, insulinoma, mammary, melanoma, multiple_myeloma, nasal_carcinoma, oral_scc,
+osteosarcoma, urothelial.
+
+WHY MY OWN ARGUMENT DOES NOT CLEAR THE BAR: no canine study shows checkpoint blockade producing
+intracranial T-cell-mediated kill; the 0.50 is a class figure for A CELL PRODUCT ADMINISTERED AS A
+THERAPY, so applying it to endogenous trafficking T cells is a second transfer on the first; and
+report 419 found the OPPOSITE for cell products (confinement to the immune compartment). The T-cell
+index is ASSUMED.
+
+THIS REPORT DOES NOT PICK. Picking the T-cell index closes eleven rows on an assumption; picking the
+antibody index opens eleven on a mechanism nobody believes. THE BRACKET IS THE ANSWER: 7 closed, 4
+open, 11 undetermined -- the opposite shape to nineteen diseases with fifteen mechanisms each.
+
+COLLAPSED BY: one canine measurement of intracranial T-cell-mediated kill, or T-cell density in a
+brain metastasis, under checkpoint blockade. Three canine clinical studies of the agent class exist;
+NONE REPORTS WHAT HAPPENS INSIDE THE COMPARTMENT. Narrower than any delivered-kill measurement
+reports 418-422 asked for, and IT WOULD DECIDE ELEVEN ROWS AT ONCE.

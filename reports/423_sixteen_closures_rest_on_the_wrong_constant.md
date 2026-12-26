@@ -44,3 +44,9 @@ It does not reopen sixteen rows. A verdict change needs a decision about which a
 ## Limitations
 
 The sweep substitutes one value uniformly for every arm carrying the constant, which is itself the error being reported — a correct treatment prices each arm's access against its own modality and target. The 0.021 and 0.005 figures are systemic-dosing measurements and are the wrong comparator for an intrathecally delivered or infused agent. Route counts come from one seed at 128 draws. Five rows surviving at 0.005 is not evidence their arms are right, only that they do not rest on this constant.
+
+> **Repaired, and the repair does not settle it — report 424.** Pricing each forward arm to its own
+> modality leaves the verdict **undetermined for eleven of twenty-two**, because the checkpoint arm's
+> index is an interpretive choice with no canine measurement behind it: **25 open routes** if the
+> effector is the T cell, **105** if it is the immunoglobulin. The honest output is a bracket —
+> **7 closed, 4 open, 11 undetermined**.

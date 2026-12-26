@@ -48891,3 +48891,76 @@ def test_423_it_reopens_nothing_and_says_so():
     assert r["rows_reopened_by_this_report"] == 0
     assert r["verdicts_changed_by_this_report"] == 0
     assert "never made" in r["what_it_establishes"]
+
+
+def test_424_the_partition_covers_all_twenty_two_exactly_once():
+    """Seven robustly closed, four robustly open, eleven undetermined."""
+    from canine_onc.escape import ROBUSTLY_CLOSED, ROBUSTLY_OPEN, UNDETERMINED_BY_THE_EVIDENCE
+    from canine_onc.escape import eleven_rows_turn_on_one_unmeasured_choice as f
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    r = f()
+    assert r["they_partition_the_twenty_two"] == 22
+    allrows = set(ROBUSTLY_CLOSED) | set(ROBUSTLY_OPEN) | set(UNDETERMINED_BY_THE_EVIDENCE)
+    assert allrows == set(PROGRAM_ARM_SETS)
+    # genuinely disjoint, not merely the right total
+    assert len(allrows) == len(ROBUSTLY_CLOSED) + len(ROBUSTLY_OPEN) + len(
+        UNDETERMINED_BY_THE_EVIDENCE
+    )
+    assert (r["n_robustly_closed"], r["n_robustly_open"], r["n_undetermined"]) == (7, 4, 11)
+
+
+def test_424_the_two_readings_differ_by_four_fold_in_open_routes():
+    """Twenty-five against one hundred and five, on one interpretive call."""
+    from canine_onc.escape import THE_BRACKET as b
+    from canine_onc.escape import eleven_rows_turn_on_one_unmeasured_choice as f
+
+    r = f()
+    assert b["open_routes_indexed_to_the_t_cell"] == 25
+    assert b["open_routes_indexed_to_the_antibody"] == 105
+    assert b["rows_open_indexed_to_the_antibody"] - b["rows_open_indexed_to_the_t_cell"] == 11
+    assert r["open_routes_either_way"] == (25, 105)
+    assert r["the_t_cell_index"] > r["the_antibody_index"]
+
+
+def test_424_neither_reading_is_adopted():
+    """Picking either would misdescribe the evidence, so the bracket is the output."""
+    from canine_onc.escape import eleven_rows_turn_on_one_unmeasured_choice as f
+
+    r = f()
+    assert r["pricing_an_immunotherapy_by_its_immunoglobulin_is_right"] is False
+    assert r["but_the_t_cell_reading_is_measured_in_dogs"] is False
+    assert r["this_report_picks_a_side"] is False
+    assert r["the_bracket_is_the_answer"] is True
+    assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_424_the_load_bearing_choice_is_attributed():
+    """It was made in this session while writing the repair, and says so."""
+    from canine_onc.escape import eleven_rows_turn_on_one_unmeasured_choice as f
+
+    r = f()
+    assert r["the_choice_was_made_by_me_in_this_session"] is True
+    assert r["it_is_a_second_transfer_on_a_class_figure"] is True
+    assert r["report_419_found_the_opposite_for_cell_products"] is True
+    assert r["the_shipped_value_over_the_antibody_index"] >= 800
+
+
+def test_424_the_collapsing_measurement_is_narrower_than_the_others():
+    """Three canine studies of the agent class exist; none looks inside the compartment."""
+    from canine_onc.escape import eleven_rows_turn_on_one_unmeasured_choice as f
+
+    r = f()
+    assert r["canine_clinical_studies_of_the_agent_class_exist"] == 3
+    assert r["what_none_of_them_reports"] == "what happens inside the compartment"
+    assert r["it_would_decide_eleven_rows_at_once"] is True
+    assert "T-cell" in r["what_would_collapse_it"]
+
+
+def test_424_it_is_the_opposite_shape_to_the_defect_it_was_challenged_on():
+    """Four, seven and eleven is not nineteen diseases with fifteen mechanisms each."""
+    from canine_onc.escape import eleven_rows_turn_on_one_unmeasured_choice as f
+
+    r = f()
+    assert r["it_is_the_opposite_of_fifteen_mechanisms_each"] is True
+    assert len({r["n_robustly_closed"], r["n_robustly_open"], r["n_undetermined"]}) == 3
