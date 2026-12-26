@@ -9605,3 +9605,13 @@ spacing (~0.1 Mb) by tenfold. Co-deletion is inferred from deletion size (mean 3
 and from the germline haplotype spanning MTAP, and inference from a mean does not
 establish any individual tumour's status. Methylation-mediated MTAP loss without copy
 loss would also be invisible to this platform.
+
+## Report 406 — what the compartment correction does and does not settle
+
+The headline of 21/22 closed rests on compartment access values that report 403 showed were
+taken from the systemic constants. Under corrected access only 2 of 22 close. The repair is NOT
+simply to adopt the corrected figure, because the engine also asserts a CNS reservoir in all 22
+diseases without a per-disease basis, and that assertion is what makes the corrected figure bite
+in 15 rows where canine CNS involvement is not a recognised route. Neither defect is resolved by
+fiat here: both are reported, and no row is promoted or demoted on the strength of either.
+Per-disease canine brain-involvement frequencies would settle it and are not in hand.

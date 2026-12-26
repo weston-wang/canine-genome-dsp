@@ -4315,6 +4315,12 @@ from canine_onc.escape.oncolytic_virotherapy_arms import (
     the_class_census_found_two_holes,
     the_two_routes_disagree_and_the_dogs_win,
 )
+from canine_onc.escape.one_compartment_decides_twenty_rows import (
+    CNS_ROUTE_IS_RECOGNISED,
+    THE_REQUIRED_INTRACRANIAL_POTENCY,
+    one_compartment_decides_twenty_rows,
+    parenchymal_access_for,
+)
 from canine_onc.escape.one_key_holds_two_diseases import (
     BOTH_DEFECTS_ARE_IN_THE_SOURCE_ABSTRACT,
     THE_ENTITIES,
@@ -5898,6 +5904,7 @@ __all__ = [
     "CNS_CONJUNCTION_WORST_RESIDUAL_CELLS",
     "CNS_COVERAGE_FRACTION_SWEEP",
     "CNS_DELIVERED_PER_DAY",
+    "CNS_ROUTE_IS_RECOGNISED",
     "CNS_SEEDING_FRACTION_AT_T0",
     "CNS_SWEEP_SEED",
     "CNS_TERM_CEILINGS",
@@ -7020,6 +7027,7 @@ __all__ = [
     "THE_REMEDIATION_IS_NOT_ATTEMPTED_HERE",
     "THE_REPOSITORY_PRICED_THE_WRONG_RADIOTHERAPY",
     "THE_REPRICING_COULD_NOT_HAVE_BITTEN",
+    "THE_REQUIRED_INTRACRANIAL_POTENCY",
     "THE_REQUIREMENT_CONSTRAINS_ONE_COMPOSITE",
     "THE_REQUIREMENT_IS_ONE_NUMBER",
     "THE_REQUIREMENT_IS_SMALL_AND_UNMEASURED",
@@ -8744,6 +8752,7 @@ __all__ = [
     "on_therapy_rate",
     "oncolytic_arm",
     "oncolytic_obtainability_correction",
+    "one_compartment_decides_twenty_rows",
     "one_flag_decided_whether_l4_looked_closeable",
     "one_hop_baseline_complementarity",
     "one_key_holds_two_diseases",
@@ -8770,6 +8779,7 @@ __all__ = [
     "p53_independent_share_claim",
     "packing_ceiling_per_gram",
     "paraneoplastic_neuropathy_analysis",
+    "parenchymal_access_for",
     "path_component_tuples",
     "path_literals",
     "path_references",

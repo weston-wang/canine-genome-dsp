@@ -12682,3 +12682,23 @@ Also strengthened: the CDK4/6 negative. RB1 is deleted in 55.8% of canine HS and
 83.3% of flat-coated retriever cases, so Rb loss is primary resistance at diagnosis
 in most tumours, not merely an escape under selection. The cell-line finding of Rb
 preserved (PMID 35278028) is four lines against 86 primary tumours.
+
+## Report 406 — the compartment correction across all 22
+
+Report 403's defect is repaired here for every disease, via `parenchymal_access_for`, which
+prices each arm's parenchymal access by delivery route and modality (ported from the sibling
+branch HS analysis; credited in report 403's inventory). Correcting access alone takes the
+headline from 21/22 to 2/22, and the two survivors (cns_tumour, leukemia) close only because
+their catalogues already contain an arm delivered INTO the compartment.
+
+That collapse is not a biological finding. It exposes a second defect: simulate_program seeds a
+CNS reservoir in all 22 diseases, which is indefensible for most of them. The two errors had
+been cancelling. Under corrected access the 22 diseases yield only TWO distinct open-route
+signatures, twenty of them identical -- the fingerprint of one compartment, not seven routes.
+
+Five recognised-route diseases remain open (hemangiosarcoma, histiocytic sarcoma, lymphoma,
+melanoma, nasal carcinoma). Four close if one compartment-delivered, non-division-gated agent
+reaches 0.08-0.20/day intracranially, recorded as a requirement rather than a closure.
+Histiocytic sarcoma closes at no potency probed and no single arm property is load-bearing
+there. The 15 non-recognised-route rows are reported closed-as-shipped with the CNS route
+declared ungrounded; they are NOT promoted to closed by deleting the compartment.

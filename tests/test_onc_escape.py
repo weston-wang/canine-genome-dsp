@@ -47782,3 +47782,73 @@ def test_405_the_cdk46_route_is_refuted_by_canine_measurement():
         SOMATIC_DELETION_IN_CANINE_HS["mean_deletion_size_megabases"]
         > SOMATIC_DELETION_IN_CANINE_HS["array_resolution_megabases"]
     )
+
+
+def test_406_the_compartment_correction_costs_nineteen_closures():
+    """Correcting access alone collapses the headline, which exposes the second defect."""
+    from canine_onc.escape import one_compartment_decides_twenty_rows as f
+
+    r = f()
+    assert r["diseases_decided"] == 22
+    assert r["closed_as_shipped"] == 21
+    assert r["closed_under_corrected_access"] == 2
+    assert r["the_correction_costs_this_many_closures"] == 19
+    assert r["routes_closed_by_this_report"] == 0
+
+
+def test_406_the_uniform_signature_is_reported_as_an_artefact():
+    """Twenty cancers failing in the identical seven ways is one compartment, not seven routes."""
+    from canine_onc.escape import one_compartment_decides_twenty_rows as f
+
+    r = f()
+    assert r["distinct_open_route_signatures"] == 2
+    assert r["the_uniformity_is_a_templating_artefact"] is True
+    assert r["diseases_sharing_the_single_failing_signature"] == 20
+
+
+def test_406_only_compartment_delivered_catalogues_close_the_recognised_route():
+    """Both survivors reach the compartment directly rather than through the barrier."""
+    from canine_onc.escape import CNS_ROUTE_IS_RECOGNISED
+    from canine_onc.escape import one_compartment_decides_twenty_rows as f
+
+    r = f()
+    assert len(CNS_ROUTE_IS_RECOGNISED) == r["recognised_cns_route_diseases"]
+    assert r["recognised_route_diseases_that_close"] == 2
+    assert r["they_close_by_delivering_into_the_compartment"] == ("cns_tumour", "leukemia")
+    assert "histiocytic_sarcoma" in r["recognised_route_diseases_still_open"]
+
+
+def test_406_the_ungrounded_rows_are_not_promoted_to_closed():
+    """Fifteen rows ride on a CNS reservoir asserted without a per-disease basis."""
+    from canine_onc.escape import one_compartment_decides_twenty_rows as f
+
+    r = f()
+    assert r["rows_whose_cns_route_is_asserted_without_a_basis"] == 15
+    assert r["the_ungrounded_rows_are_neither_closed_nor_open"] is True
+
+
+def test_406_the_requirement_is_stated_not_claimed_as_closure():
+    """Four of five close only if one intracranial agent reaches a stated potency."""
+    from canine_onc.escape import THE_REQUIRED_INTRACRANIAL_POTENCY
+    from canine_onc.escape import one_compartment_decides_twenty_rows as f
+
+    r = f()
+    assert r["a_compartment_arm_closes_this_many_of_the_open_five"] == 4
+    assert "histiocytic_sarcoma" not in THE_REQUIRED_INTRACRANIAL_POTENCY
+    assert r["the_row_that_closes_at_no_potency_probed"] == "histiocytic_sarcoma"
+    assert r["no_single_arm_property_is_load_bearing_for_that_row"] is True
+    # every requirement sits above its disease's own growth bar
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+
+    for disease, potency in THE_REQUIRED_INTRACRANIAL_POTENCY.items():
+        assert potency > growth_bar_for(disease)
+
+
+def test_406_parenchymal_access_prices_delivery_route_not_drug_class_alone():
+    """An arm delivered into the compartment reaches it; a field aimed elsewhere does not."""
+    from canine_onc.escape import parenchymal_access_for
+
+    into = parenchymal_access_for("intrathecal cytarabine")
+    elsewhere = parenchymal_access_for("lung lobectomy")
+    oral = parenchymal_access_for("lomustine (CCNU)")
+    assert into > oral > elsewhere

@@ -109,3 +109,9 @@ and restores the 21. A value near 0.021 confirms the collapse to 2. Report 402's
 distinction holds either way: a concentration ratio is not a delivered-kill
 fraction, so the 0.62 on this branch's CNS-penetrant forward arm remains a
 requirement met in form and unmet in evidence.
+
+> **Repaired by report 406.** The correction this report identified is now applied
+> across all 22 diseases. It also resolves what this report left ambiguous: the
+> collapse under the strict reading is **not** a biological finding but the
+> exposure of a second defect — the engine's blanket CNS reservoir — which had
+> been cancelling against the inflated access values.
