@@ -44,3 +44,9 @@ Three toward, **four against**. The ratio has tipped against, and all four again
 ## Limitations
 
 Lesion geometry is read from series this project already holds, and "metastatic mass in parenchyma" is the ordinary description in those series rather than a measured depth from a fluid surface; a superficial cortical metastasis abutting a sulcus is closer to CSF than this binary allows. The millimetre-scale diffusion claim is standard pharmacology and is **not measured here for any canine agent**. Nothing says a lymphoma dog cannot also carry parenchymal disease, and the one case had spinal cord involvement that may itself be partly parenchymal.
+
+> **Confirmed from the opposite direction by report 423.** Four of the six forward arms assign
+> `cns_access` a constant documented as meaning *lung, liver, regional node* — 40× the measured
+> canine parenchymal figure. Substituting the parenchymal measurement takes the project from 6 open
+> routes to **119**, reopening 16 rows; substituting the **CSF-under-infusion** measurement changes
+> almost nothing. The three-way index is not optional.

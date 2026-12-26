@@ -48816,3 +48816,78 @@ def test_422_the_correction_ratio_has_tipped_against_closure():
     assert r["the_ratio_has_tipped_against"] is True
     assert r["routes_closed_by_this_report"] == 0
     assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_423_the_constant_is_documented_as_something_else():
+    """Lung, liver and regional node are not the brain."""
+    from canine_onc.escape import sixteen_closures_rest_on_the_wrong_constant as f
+
+    r = f()
+    assert r["the_constant_documents_itself_as"] == "lung, liver, regional node"
+    assert r["it_is_assigned_to"] == "cns_access"
+    assert r["the_brain_is_one_of_those"] is False
+    assert r["over_the_measured_parenchymal_figure"] >= 40
+    assert r["over_the_measured_leptomeningeal_figure"] >= 100
+    assert r["the_two_meanings_were_already_documented_here"] is True
+    assert r["the_forward_arms_still_use_the_wrong_one"] is True
+
+
+def test_423_the_substitution_moves_the_top_line_by_twenty_fold():
+    """Six open routes becomes one hundred and nineteen at the parenchymal figure."""
+    from canine_onc.escape import THE_SUBSTITUTION_SWEEP as sweep
+    from canine_onc.escape import sixteen_closures_rest_on_the_wrong_constant as f
+
+    r = f()
+    assert sweep["as_shipped_lung_liver_node"] == 6
+    assert sweep["canine_parenchymal_systemic"] == 119
+    assert sweep["canine_leptomeningeal_systemic"] == 119
+    assert r["rows_that_reopen"] == 16
+    assert r["open_routes_at_the_parenchymal_figure"] > 15 * r["open_routes_as_shipped"]
+
+
+def test_423_but_the_closures_survive_the_infusion_measurement():
+    """At the measured canine CSF:plasma figure the count barely moves, so it is conditional."""
+    from canine_onc.escape import THE_SUBSTITUTION_SWEEP as sweep
+    from canine_onc.escape import sixteen_closures_rest_on_the_wrong_constant as f
+
+    r = f()
+    assert sweep["canine_csf_plasma_under_infusion"] == 7
+    assert r["the_closures_survive_the_infusion_measurement"] is True
+    assert r["so_the_closures_are_conditional_not_wrong"] is True
+    assert "constant-rate infusion" in r["the_condition_the_constant_never_stated"]
+    assert r["it_is_report_422_from_the_opposite_direction"] is True
+    assert r["this_time_the_arithmetic_ran_against_the_project"] is True
+
+
+def test_423_five_rows_do_not_rest_on_it_and_one_is_open_regardless():
+    """The partition is 5 robust, 16 conditional, 1 open at every value."""
+    from canine_onc.escape import sixteen_closures_rest_on_the_wrong_constant as f
+
+    r = f()
+    assert (
+        r["rows_independent_of_the_constant"]
+        + r["rows_that_reopen"]
+        + r["rows_open_at_every_value"]
+    ) == 22
+    assert r["a_fourth_confirmation_that_hs_is_potency_limited"] is True
+
+
+def test_423_the_templating_survived_one_layer_down():
+    """Twelve of twenty-two share a byte-identical base open-route set."""
+    from canine_onc.escape import sixteen_closures_rest_on_the_wrong_constant as f
+
+    r = f()
+    assert r["distinct_base_open_route_signatures"] == 4
+    assert r["largest_byte_identical_base_group"] == 12
+    assert r["the_templating_survived_at_the_route_layer"] is True
+    assert r["nobody_looked_until_now"] is True
+
+
+def test_423_it_reopens_nothing_and_says_so():
+    """A verdict change needs the three-way index decided, which no row has had."""
+    from canine_onc.escape import sixteen_closures_rest_on_the_wrong_constant as f
+
+    r = f()
+    assert r["rows_reopened_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0
+    assert "never made" in r["what_it_establishes"]

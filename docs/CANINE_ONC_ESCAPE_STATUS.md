@@ -13129,3 +13129,39 @@ and found the opposite.
 
 SEVENTH CORRECTION, FOURTH AGAINST CLOSURE. Three toward, four against: THE RATIO HAS TIPPED
 AGAINST, and all four against came from testing this project's own claims.
+
+## Report 423 — sixteen closures rest on the wrong constant
+
+AUDIT OF THIS PROJECT'S OWN TOP-LINE CLAIM. SANCTUARY_ACCESS_WELL_PERFUSED = 0.85 is documented at
+its definition as the fraction of a systemic agent's kill reaching "a well-perfused distant
+compartment (LUNG, LIVER, REGIONAL NODE)". FOUR OF THE SIX FORWARD CANDIDATE ARMS ASSIGN IT TO
+cns_access. The measured canine figures this project holds are 0.021 parenchymal (report 403) and
+0.005 leptomeningeal (report 412): the shipped value is 40x and 170x those. That cns_access carries
+two meanings was ALREADY DOCUMENTED HERE; the forward arms still use the wrong one.
+
+SUBSTITUTION SWEEP, 128 draws, all 22 (replacing only arms carrying the constant):
+  0.85  as shipped, lung/liver/node                      6 open routes
+  0.62  MEASURED canine CSF:plasma, 12 h infusion        7 open routes
+  0.021 MEASURED canine parenchymal, systemic          119 open routes
+  0.005 MEASURED canine leptomeningeal, systemic       119 open routes
+SIXTEEN ROWS THAT CLOSE AT 0.85 REOPEN AT 0.021, each to seven routes.
+
+BUT THE CLOSURES SURVIVE THE INFUSION MEASUREMENT (6 -> 7). So the finding is NOT that sixteen rows
+are wrong: it is that SIXTEEN ROWS' CLOSURES ARE CONDITIONAL ON A ROUTE AND A COMPARTMENT THE
+SHIPPED CONSTANT NEVER STATED -- satisfiable for a CSF-reachable target, not for a parenchymal one.
+Report 422 from the opposite direction, and the stronger form, because THIS TIME THE ARITHMETIC RAN
+AGAINST THE PROJECT.
+
+FIVE ROWS DO NOT DEPEND ON IT: cns_tumour, ctvt, leukemia, lymphoma, pulmonary_carcinoma close at
+every value including 0.005, from arms carrying their own access (lymphoma's tandem effector 1.000,
+nitrosourea 0.600). Histiocytic sarcoma is OPEN AT EVERY VALUE -- fourth confirmation it is
+potency-limited, not delivery-limited.
+
+TEMPLATING SURVIVED ONE LAYER DOWN: on the BASE catalogue the 22 diseases give FOUR DISTINCT
+open-route signatures and TWELVE SHARE ONE BYTE-IDENTICAL SET of seven routes in the same order.
+Reports 294-295 fixed this shape at the enumeration layer. IT SURVIVED AT THE ROUTE-CLOSURE LAYER
+AND NOBODY LOOKED UNTIL NOW.
+
+REOPENS NOTHING. A verdict change needs report 422's three-way index (modality, compartment,
+geometry) decided per arm, which no row has had. What this establishes is THAT THE DECISION WAS
+NEVER MADE AND THE DEFAULT MADE IT.

@@ -4609,6 +4609,10 @@ from canine_onc.escape.single_agent_pricing import (
     the_same_substitution_decides_four_routes,
     what_the_combination_does_not_buy,
 )
+from canine_onc.escape.sixteen_closures_rest_on_the_wrong_constant import (
+    THE_SUBSTITUTION_SWEEP,
+    sixteen_closures_rest_on_the_wrong_constant,
+)
 from canine_onc.escape.sixteen_of_twenty_two_are_anchored import (
     ANCHORED_AFTER_SEARCHING_PROPERLY,
     RECLASSIFIED_AS_CONTROLLED,
@@ -7195,6 +7199,7 @@ __all__ = [
     "THE_STRATUM_EXISTS_AND_ITS_CHARACTER_IS_UNDETERMINED",
     "THE_STRATUM_IS_NOT_INDOLENT",
     "THE_STRATUM_TABLE_REFUSES_THE_DECIDING_ROUTE",
+    "THE_SUBSTITUTION_SWEEP",
     "THE_SUPERSEDED_SWEEP_IS_RETIRED_AT_THIS_ROUTE_ONLY",
     "THE_SWEEPS_ADVERSE_END_IS_UNPHYSICAL",
     "THE_SWEEP_CERTIFIED_A_PROGRAM_THE_VERDICT_LACKS",
@@ -9243,6 +9248,7 @@ __all__ = [
     "site_count_sensitivity",
     "site_resolution_claim",
     "site_transfer_floor",
+    "sixteen_closures_rest_on_the_wrong_constant",
     "slamf7_is_absent_from_the_platform",
     "soft_tissue_sarcoma_arm_set",
     "soft_tissue_sarcoma_forward_paths",
