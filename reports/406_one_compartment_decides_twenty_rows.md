@@ -52,3 +52,10 @@ I first ran the division-gating probe with `quiescent_retention=0.0`, which give
 ## Limitations
 
 Modality is read from each arm's catalogue name, so an unusually named arm is priced as a small molecule — the most pessimistic class, not always the right one. The ported access figures are a sibling branch's, and only the leptomeningeal small-molecule figure there is marked measured. Recognised-route membership is a coarse clinical judgement, not a frequency.
+
+> **Extended by report 407.** The requirement table above is tested there against the
+> best oral brain penetrance on record and **fails in all five** — the deficit is not
+> answered by engineering a more penetrant drug. Report 407 also explains why the two
+> survivors above survive: they are the only two whose catalogues contain an arm
+> delivered *into* the compartment, and for lymphoma that absence turns out to be an
+> enumeration defect rather than a biological one.

@@ -4335,6 +4335,12 @@ from canine_onc.escape.only_a_genotype_target_closes_this_row import (
     TargetKind,
     only_a_genotype_target_closes_this_row,
 )
+from canine_onc.escape.oral_penetrance_is_not_enough import (
+    OSIMERTINIB_RAT_BRAIN_PENETRANCE,
+    THE_CATALOGUE_MOST_POTENT_ARM,
+    THE_ORAL_REQUIREMENT,
+    oral_penetrance_is_not_enough,
+)
 from canine_onc.escape.oral_scc_program_arms import (
     ORAL_SCC_ARMS,
     oral_scc_arm_set,
@@ -6432,6 +6438,7 @@ __all__ = [
     "ORDINARY_ORAL_FREE_PLASMA_CEILING_NM",
     "ORTHOGONALITY_TABLE",
     "ORTHOTOPIC_ARMS_ALL_REACHED_MORBIDITY",
+    "OSIMERTINIB_RAT_BRAIN_PENETRANCE",
     "OSTEOSARCOMA_ARMS",
     "OXYGEN_ENHANCEMENT_RATIO",
     "PACLITAXEL_KPUU_CELL_BRAIN",
@@ -6785,6 +6792,7 @@ __all__ = [
     "THE_CANINE_DATUM_IS_IN_THE_PACKAGE_AND_UNCITED",
     "THE_CAP_IS_NOT_WRONG_IT_IS_UNAPPLIED_ACROSS_REPETITION",
     "THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT",
+    "THE_CATALOGUE_MOST_POTENT_ARM",
     "THE_CEILING_IS_ONE_BY_IDENTITY",
     "THE_CEILING_PREDICTS_REPORT_112S_CONFOUND",
     "THE_CELL_CANNOT_SLOT_BETWEEN_THE_FIBRES",
@@ -6983,6 +6991,7 @@ __all__ = [
     "THE_OPEN_TRAITS",
     "THE_OPSONIN_AXIS_IS_THE_RESIDUAL",
     "THE_OPSONIN_IS_ALREADY_AN_ARM_TABLE_ROW",
+    "THE_ORAL_REQUIREMENT",
     "THE_ORONASAL_SEX_DISPARITY",
     "THE_OVERSHOOT_IS_BOUNDED_NOT_A_FAILURE_TO_CLEAR",
     "THE_PAPER_DISAGREES_WITH_ITSELF",
@@ -8763,6 +8772,7 @@ __all__ = [
     "opsonin_affinity_claim",
     "opsonin_axis_transfer_claim",
     "optimal_range_um",
+    "oral_penetrance_is_not_enough",
     "oral_scc_arm_set",
     "oral_scc_forward_paths",
     "orthogonal_closure_claim",

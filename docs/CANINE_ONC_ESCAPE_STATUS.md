@@ -12702,3 +12702,25 @@ reaches 0.08-0.20/day intracranially, recorded as a requirement rather than a cl
 Histiocytic sarcoma closes at no potency probed and no single arm property is load-bearing
 there. The 15 non-recognised-route rows are reported closed-as-shipped with the CNS route
 declared ungrounded; they are NOT promoted to closed by deleting the compartment.
+
+## Report 407 — oral penetrance tested and rejected; the compartment must be dosed
+
+Report 406's five open recognised-route diseases were tested against the best oral brain
+penetrance on record (osimertinib rat Kpuu 0.21, PMID 33028591, a cross-species TRANSFER and
+not a canine value, 10x this repository's small-molecule access figure). It closes NONE of
+them: required potencies are 0.34 to 0.94/day, exceeding each disease's own most potent
+catalogued arm by 1.7x to 5.1x, and histiocytic sarcoma closes above 1.20 at no potency.
+
+Report 406's two survivors are explained exactly: they are the only two whose catalogues hold
+an arm delivered INTO the compartment (intrathecal cytarabine and stereotactic intracranial
+radiation; total-body irradiation). All five open diseases have none, a perfect correlation
+across the seven. For lymphoma that absence is an ENUMERATION defect: intrathecal cytarabine is
+established canine practice and is already priced in the cns_tumour catalogue here, and
+lymphoma's requirement (0.20/day) sits below its own catalogue's 0.27.
+
+Route membership for two of the seven is grounded in canine pathology: of 173 canine PRIMARY
+intracranial tumours, 5 were histiocytic sarcoma and 7 primary CNS lymphoma (PMID 16734106).
+Both arise inside the compartment in dogs rather than merely reaching it.
+
+Within reach once the compartment is dosed: nasal carcinoma, lymphoma, melanoma. Short:
+hemangiosarcoma. Closes at no probed potency: histiocytic sarcoma. No row is closed here.

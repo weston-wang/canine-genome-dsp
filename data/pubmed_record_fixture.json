@@ -299,6 +299,12 @@
     "title": "Cerebrospinal fluid from a 10-year-old dog with a single seizure episode",
     "year": 2006
   },
+  "16734106": {
+    "first_author": "Snyder",
+    "journal": "J Vet Intern Med",
+    "title": "Canine intracranial primary neoplasia: 173 cases (1986-2003)",
+    "year": 2006
+  },
   "168723": {
     "first_author": "Koestner",
     "journal": "Acta Neuropathol Suppl",
@@ -1205,6 +1211,12 @@
     "title": "Feasibility and Safety of RNA-transfected CD20-specific Chimeric Antigen Receptor T Cells in Dogs with Spontaneous B Cell Lymphoma",
     "year": 2016
   },
+  "27435396": {
+    "first_author": "Ballard",
+    "journal": "Clin Cancer Res",
+    "title": "Preclinical Comparison of Osimertinib with Other EGFR-TKIs in EGFR-Mutant NSCLC Brain Metastases Models, and Early Evidence of Clinical Brain Metastases Activity",
+    "year": 2016
+  },
   "27460017": {
     "first_author": "Dong",
     "journal": "Acta Neuropathol",
@@ -2043,6 +2055,12 @@
     "first_author": "Bohannan",
     "journal": "Vet Comp Oncol",
     "title": "Predicting likelihood of in vivo chemotherapy response in canine lymphoma using ex vivo drug sensitivity and immunophenotyping data in a machine learning model",
+    "year": 2021
+  },
+  "33028591": {
+    "first_author": "Colclough",
+    "journal": "Clin Cancer Res",
+    "title": "Preclinical Comparison of the Blood-brain barrier Permeability of Osimertinib with Other EGFR TKIs",
     "year": 2021
   },
   "33110170": {

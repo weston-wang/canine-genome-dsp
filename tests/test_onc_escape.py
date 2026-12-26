@@ -47852,3 +47852,52 @@ def test_406_parenchymal_access_prices_delivery_route_not_drug_class_alone():
     elsewhere = parenchymal_access_for("lung lobectomy")
     oral = parenchymal_access_for("lomustine (CCNU)")
     assert into > oral > elsewhere
+
+
+def test_407_oral_brain_penetrance_closes_nothing():
+    """Best-in-class oral access is a tenfold gain against a hundredfold deficit."""
+    from canine_onc.escape import oral_penetrance_is_not_enough as f
+
+    r = f()
+    assert r["oral_route_closes_any_of_the_five"] is False
+    assert r["it_is_canine"] is False
+    unity = 1.0
+    assert r["the_smallest_multiple_by_which_it_is_exceeded"] > unity
+    assert r["the_row_that_closes_at_no_oral_potency"] == "histiocytic_sarcoma"
+    assert r["routes_closed_by_this_report"] == 0
+
+
+def test_407_only_catalogues_that_dose_the_compartment_close():
+    """The correlation is perfect across the seven recognised-route diseases."""
+    from canine_onc.escape import oral_penetrance_is_not_enough as f
+    from canine_onc.escape.one_compartment_decides_twenty_rows import (
+        one_compartment_decides_twenty_rows,
+    )
+
+    r = f()
+    assert r["and_those_are_exactly_the_two_that_close"] is True
+    assert r["open_diseases_with_such_an_arm"] == 0
+    assert (
+        r["diseases_whose_catalogue_doses_the_compartment"]
+        == one_compartment_decides_twenty_rows()["they_close_by_delivering_into_the_compartment"]
+    )
+
+
+def test_407_lymphoma_is_short_of_an_entry_not_a_mechanism():
+    """Its requirement is met by an arm this repository already prices elsewhere."""
+    from canine_onc.escape import THE_CATALOGUE_MOST_POTENT_ARM
+    from canine_onc.escape import oral_penetrance_is_not_enough as f
+    from canine_onc.escape.one_compartment_decides_twenty_rows import (
+        THE_REQUIRED_INTRACRANIAL_POTENCY,
+    )
+
+    r = f()
+    assert r["lymphoma_is_an_enumeration_defect_not_a_biological_one"] is True
+    assert "lymphoma" in r["rows_within_reach_once_the_compartment_is_dosed"]
+    assert (
+        THE_REQUIRED_INTRACRANIAL_POTENCY["lymphoma"]
+        <= THE_CATALOGUE_MOST_POTENT_ARM["lymphoma"]
+    )
+    # hemangiosarcoma is genuinely short, and histiocytic sarcoma closes at no potency
+    assert "hemangiosarcoma" not in r["rows_within_reach_once_the_compartment_is_dosed"]
+    assert "histiocytic_sarcoma" not in r["rows_within_reach_once_the_compartment_is_dosed"]

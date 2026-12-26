@@ -4217,6 +4217,27 @@
       "uniform_margin_declared": "Every L4 closure reports margin_log10 = 3.32, identical by construction: the margin IS the pre-existing resistant-cell count, a function of burden and the two swept parameters, not of the disease. Report 294 was caught by uniformity, so this one declares it in the output and pairs it with residual_axes, which does vary (8-10).",
       "why_the_twelfth_NO_LONGER_stays_open": "SUPERSEDED BY REPORT 303. This field asserted that 'no canine study separates them' and that 'the sole canine evidence is one 1987 case series (PMID 3029937)'. Both were wrong. PMID 3029937 is a 21-DOG SERIES and it is the discriminator: the identical lesion appears in 16/21 (76%) dogs with tumours that do not cause hypoglycaemia, which excludes hypoglycaemia as the necessary cause. With Van Ham 1997 (PMID 9265710, a direct dissociation -- recovery on corticosteroids despite persistent hypoglycaemia and hyperinsulinism), Braund 1987 (PMID 2851653) and Moore 2002 (PMID 12322919, 2 of 17 dogs with rapid resolution), the mechanisms ARE separated. The route now closes as CLOSED_BY_MECHANISM_SEPARATING_CANINE_DATA, the forward table reads 22/22 durable, and the mechanism grain reads 12 closed / 0 open. Fixed at the SOURCE so the derived layers follow: _no_buildable_path still reads the upstream verdict and still returns a member when that verdict is REMAINS_OPEN."
     },
+    "oral_penetrance_is_not_enough": {
+      "claim_level": "computationally_predicted",
+      "closes_at_no_probed_potency": [
+        "histiocytic_sarcoma"
+      ],
+      "enumeration_defect_found": "Lymphoma. Intrathecal cytarabine is established canine practice and already priced in the cns_tumour catalogue here; lymphoma needs 0.20/day and its catalogue prices 0.27. That row was short of an entry, not a mechanism.",
+      "falsification": "A canine free-brain to free-plasma measurement for any catalogued agent. None exists.",
+      "negative_result": "A tenfold access gain does not answer a hundredfold deficit. Engineering for brain exposure as well as anyone yet has is not sufficient for any of these five.",
+      "route_membership_grounded": "Of 173 canine PRIMARY intracranial tumours, 5 histiocytic sarcoma and 7 primary CNS lymphoma (PMID 16734106). Both arise inside the compartment in dogs.",
+      "routes_closed": 0,
+      "still_short": [
+        "hemangiosarcoma"
+      ],
+      "the_mechanistic_explanation": "Report 406 two survivors are the ONLY two whose catalogues contain an arm delivered INTO the compartment (intrathecal cytarabine, stereotactic intracranial radiation; total-body irradiation). All five open diseases have none. Perfect correlation across the seven recognised-route diseases.",
+      "what": "Tests report 406 five open rows against the best oral brain penetrance on record (osimertinib rat Kpuu 0.21, PMID 33028591 -- a cross-species TRANSFER, not canine). It closes none: 0.34 to 0.94/day required, exceeding each catalogue most potent arm by 1.7x to 5.1x; histiocytic sarcoma closes at no potency above 1.20.",
+      "within_reach_once_the_compartment_is_dosed": [
+        "lymphoma",
+        "melanoma",
+        "nasal_carcinoma"
+      ]
+    },
     "per_disease_mechanism_enumeration_repair": {
       "claim_level": "computationally_predicted",
       "enumeration_tally": {
