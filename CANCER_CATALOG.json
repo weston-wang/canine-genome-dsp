@@ -1,0 +1,472 @@
+{
+  "version": "0.1.0",
+  "generated": "2026-12-15",
+  "scope": "Curated profiles of common and uncommon naturally-occurring canine cancers. Research-hypothesis use only; NOT clinical guidance. Driver frequencies are order-of-magnitude literature estimates; cohorts are small and breed-biased.",
+  "evidence_legend": {
+    "experimental": "supported by a named canine study (PMID)",
+    "consensus": "entrenched veterinary-oncology consensus / textbook",
+    "inferred": "inferred by orthology or computation; unvalidated in dog"
+  },
+  "category_legend": {"common": "frequently diagnosed in dogs", "uncommon": "less frequent but clinically or biologically significant"},
+  "cancers": [
+    {
+      "cancer_id": "lymphoma_multicentric",
+      "name": "Multicentric lymphoma",
+      "category": "common",
+      "tissue_or_lineage": "hematopoietic (B/T lymphocyte)",
+      "epidemiology": "Most common canine hematopoietic malignancy; a leading cause of oncology referral.",
+      "predisposed_breeds": ["Boxer", "Golden Retriever", "Bullmastiff", "Bernese Mountain Dog"],
+      "subtypes": [
+        {"name": "DLBCL (B-cell)", "note": "most common; NF-kB-active, ABC-like"},
+        {"name": "Peripheral T-cell lymphoma", "note": "aggressive, worse prognosis"},
+        {"name": "T-zone lymphoma", "note": "indolent; do not treat as aggressive"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "TRAF3", "alteration": "loss", "pathway": "NF-kB", "evidence_level": "experimental", "source": "PMID:26377837"},
+        {"gene": "POT1", "alteration": "mutation", "pathway": "telomere", "evidence_level": "experimental", "source": "PMID:26377837"},
+        {"gene": "TP53", "alteration": "mutation", "pathway": "DNA-damage/apoptosis", "evidence_level": "experimental", "source": "PMID:26377837"},
+        {"gene": "MYC", "alteration": "CFA13 trisomy gain", "pathway": "proliferation", "evidence_level": "experimental", "source": "PMID:26377837"}
+      ],
+      "driver_pathways": ["NF-kB", "PI3K-AKT", "DNA-damage/apoptosis", "proliferation"],
+      "standard_of_care": {"name": "CHOP", "agents": ["cyclophosphamide", "doxorubicin", "vincristine", "prednisolone"], "modalities": ["chemotherapy"], "note": "~80-90% response, ~1y median survival in B-cell; not curative. L-asparaginase often added."},
+      "candidate_targeted_therapies": ["rabacfosadine", "verdinexor", "toceranib", "bortezomib"],
+      "references": ["PMID:26377837", "PMID:23783577"],
+      "notes": "Richest Phase-1 model; see canine_onc.lymphoma for deep network."
+    },
+    {
+      "cancer_id": "mast_cell_tumor",
+      "name": "Mast cell tumour (cutaneous)",
+      "category": "common",
+      "tissue_or_lineage": "mast cell",
+      "epidemiology": "Most common canine cutaneous malignancy; behaviour ranges from benign to aggressive by grade.",
+      "predisposed_breeds": ["Boxer", "Pug", "Labrador Retriever", "Boston Terrier"],
+      "subtypes": [
+        {"name": "Low grade (Kiupel)", "note": "often cured by complete excision"},
+        {"name": "High grade (Kiupel)", "note": "metastatic risk; systemic therapy"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "KIT", "alteration": "exon 11/8 internal tandem duplication", "pathway": "RTK/KIT", "evidence_level": "consensus", "source": "consensus:ACVIM-MCT"},
+        {"gene": "KIT", "alteration": "aberrant cytoplasmic localization", "pathway": "RTK/KIT", "evidence_level": "consensus", "source": "consensus:ACVIM-MCT"}
+      ],
+      "driver_pathways": ["RTK/KIT", "PI3K-AKT", "MAPK"],
+      "standard_of_care": {"name": "surgery +/- adjuvant", "agents": ["vinblastine", "prednisolone", "lomustine"], "modalities": ["surgery", "radiation", "chemotherapy"], "note": "Wide excision for localized; grade and KIT status guide systemic therapy."},
+      "candidate_targeted_therapies": ["toceranib", "masitinib", "imatinib"],
+      "references": ["consensus:ACVIM-MCT"],
+      "notes": "KIT-ITD predicts response to KIT inhibitors; first canine solid tumour with an approved targeted drug (toceranib)."
+    },
+    {
+      "cancer_id": "hemangiosarcoma",
+      "name": "Hemangiosarcoma",
+      "category": "common",
+      "tissue_or_lineage": "endothelial / vascular",
+      "epidemiology": "Aggressive; splenic, cardiac (right atrial), dermal/subcutaneous. Frequent hemoabdomen presentation; poor prognosis.",
+      "predisposed_breeds": ["German Shepherd", "Golden Retriever", "Labrador Retriever"],
+      "subtypes": [
+        {"name": "Visceral (splenic/cardiac)", "note": "high metastatic rate; MST ~4-6 months with chemo"},
+        {"name": "Dermal", "note": "better prognosis if non-invasive, often sun-associated"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "TP53", "alteration": "mutation", "pathway": "DNA-damage/apoptosis", "evidence_level": "consensus", "source": "consensus:canine-HSA"},
+        {"gene": "PIK3CA", "alteration": "activating (H1047 region)", "pathway": "PI3K-AKT", "evidence_level": "consensus", "source": "consensus:canine-HSA"},
+        {"gene": "PTEN", "alteration": "loss", "pathway": "PI3K-AKT", "evidence_level": "consensus", "source": "consensus:canine-HSA"},
+        {"gene": "NRAS", "alteration": "activating", "pathway": "MAPK", "evidence_level": "consensus", "source": "consensus:canine-HSA"}
+      ],
+      "driver_pathways": ["PI3K-AKT", "MAPK", "angiogenesis", "DNA-damage/apoptosis"],
+      "standard_of_care": {"name": "surgery + doxorubicin", "agents": ["doxorubicin", "cyclophosphamide"], "modalities": ["surgery", "chemotherapy"], "note": "Splenectomy + doxorubicin-based chemo; metronomic therapy and anti-angiogenics investigated."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-HSA"],
+      "notes": "Angiogenesis-driven; large unmet need. PIK3CA recurrence makes PI3K axis a hypothesis target."
+    },
+    {
+      "cancer_id": "osteosarcoma_appendicular",
+      "name": "Appendicular osteosarcoma",
+      "category": "common",
+      "tissue_or_lineage": "osteoblastic / bone",
+      "epidemiology": "Most common canine primary bone tumour; large/giant breeds; early micrometastasis to lung.",
+      "predisposed_breeds": ["Rottweiler", "Great Dane", "Irish Wolfhound", "Greyhound"],
+      "subtypes": [
+        {"name": "Appendicular (long bone)", "note": "most common; amputation + chemo standard"},
+        {"name": "Axial", "note": "variable; location-dependent"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "TP53", "alteration": "mutation", "pathway": "DNA-damage/apoptosis", "evidence_level": "consensus", "source": "consensus:canine-OSA"},
+        {"gene": "RB1", "alteration": "loss", "pathway": "cell-cycle", "evidence_level": "consensus", "source": "consensus:canine-OSA"},
+        {"gene": "PTEN", "alteration": "loss", "pathway": "PI3K-AKT", "evidence_level": "consensus", "source": "consensus:canine-OSA"},
+        {"gene": "SETD2", "alteration": "loss", "pathway": "epigenetic", "evidence_level": "consensus", "source": "consensus:canine-OSA"}
+      ],
+      "driver_pathways": ["DNA-damage/apoptosis", "cell-cycle", "PI3K-AKT"],
+      "standard_of_care": {"name": "amputation + carboplatin", "agents": ["carboplatin", "cisplatin", "doxorubicin"], "modalities": ["surgery", "chemotherapy"], "note": "Amputation (or limb-spare) + platinum/anthracycline; outcomes plateaued (~1y MST)."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-OSA"],
+      "notes": "Prior DSP/HSMM infrastructure exists in canine_dsp (osteosarcoma_*). Strong human comparative-oncology model."
+    },
+    {
+      "cancer_id": "mammary_carcinoma",
+      "name": "Mammary carcinoma",
+      "category": "common",
+      "tissue_or_lineage": "mammary epithelium",
+      "epidemiology": "Common in intact/late-spayed females; ~50% of mammary tumours malignant; ovariohysterectomy timing strongly modifies risk.",
+      "predisposed_breeds": ["Poodle", "Cocker Spaniel", "Dachshund", "English Springer Spaniel"],
+      "subtypes": [
+        {"name": "Simple/complex carcinoma", "note": "grade and histotype drive prognosis"},
+        {"name": "Inflammatory carcinoma", "note": "aggressive; poor prognosis"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "TP53", "alteration": "mutation", "pathway": "DNA-damage/apoptosis", "evidence_level": "consensus", "source": "consensus:canine-mammary"},
+        {"gene": "PIK3CA", "alteration": "activating", "pathway": "PI3K-AKT", "evidence_level": "consensus", "source": "consensus:canine-mammary"},
+        {"gene": "ERBB2", "alteration": "variable overexpression", "pathway": "RTK/HER2", "evidence_level": "consensus", "source": "consensus:canine-mammary"},
+        {"gene": "ESR1", "alteration": "hormone-receptor status", "pathway": "hormone", "evidence_level": "consensus", "source": "consensus:canine-mammary"}
+      ],
+      "driver_pathways": ["PI3K-AKT", "RTK/HER2", "hormone", "DNA-damage/apoptosis"],
+      "standard_of_care": {"name": "surgery (+/- chemo)", "agents": ["carboplatin", "doxorubicin"], "modalities": ["surgery", "chemotherapy"], "note": "Mastectomy mainstay; chemo for high grade/inflammatory; hormone signalling under study."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-mammary"],
+      "notes": "Comparative model for human breast cancer; hormone-receptor and PI3K axes are hypothesis targets."
+    },
+    {
+      "cancer_id": "melanoma_oral",
+      "name": "Oral / mucosal melanoma",
+      "category": "common",
+      "tissue_or_lineage": "melanocyte",
+      "epidemiology": "Most common canine oral malignancy; locally invasive and highly metastatic; mucosal (unlike human sun-driven cutaneous).",
+      "predisposed_breeds": ["Scottish Terrier", "Cocker Spaniel", "Chow Chow", "pigmented-mucosa breeds"],
+      "subtypes": [
+        {"name": "Oral/mucosal", "note": "aggressive; metastatic"},
+        {"name": "Cutaneous/digital", "note": "variable behaviour"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "NRAS", "alteration": "activating", "pathway": "MAPK", "evidence_level": "consensus", "source": "consensus:canine-melanoma"},
+        {"gene": "PTEN", "alteration": "loss", "pathway": "PI3K-AKT", "evidence_level": "consensus", "source": "consensus:canine-melanoma"},
+        {"gene": "MDM2", "alteration": "amplification", "pathway": "DNA-damage/apoptosis", "evidence_level": "consensus", "source": "consensus:canine-melanoma"},
+        {"gene": "BRAF", "alteration": "rarely mutated (contrast to human cutaneous)", "pathway": "MAPK", "evidence_level": "consensus", "source": "consensus:canine-melanoma"}
+      ],
+      "driver_pathways": ["MAPK", "PI3K-AKT", "cell-cycle", "DNA-damage/apoptosis"],
+      "standard_of_care": {"name": "local control + immunotherapy", "agents": ["carboplatin"], "modalities": ["surgery", "radiation", "immunotherapy"], "note": "Surgery/RT for local control; xenogeneic tyrosinase DNA vaccine (Oncept, USDA-licensed) as adjunct."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-melanoma"],
+      "notes": "Copy-number-driven; BRAF rarity means human BRAF-inhibitor translation is NOT assumed. DSP scaffold exists in canine_dsp (melanoma_*)."
+    },
+    {
+      "cancer_id": "soft_tissue_sarcoma",
+      "name": "Soft tissue sarcoma",
+      "category": "common",
+      "tissue_or_lineage": "mesenchymal (heterogeneous)",
+      "epidemiology": "Heterogeneous group (perivascular wall tumour, fibrosarcoma, nerve-sheath, etc.); grade-driven behaviour; low metastatic rate except high grade.",
+      "predisposed_breeds": ["large breeds (varies by histotype)"],
+      "subtypes": [
+        {"name": "Low/intermediate grade", "note": "local recurrence risk; low metastasis"},
+        {"name": "High grade", "note": "metastatic potential"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "TP53", "alteration": "mutation", "pathway": "DNA-damage/apoptosis", "evidence_level": "consensus", "source": "consensus:canine-STS"},
+        {"gene": "NF1", "alteration": "loss (nerve-sheath subset)", "pathway": "MAPK", "evidence_level": "consensus", "source": "consensus:canine-STS"}
+      ],
+      "driver_pathways": ["MAPK", "DNA-damage/apoptosis", "cell-cycle"],
+      "standard_of_care": {"name": "wide surgery +/- RT", "agents": ["doxorubicin"], "modalities": ["surgery", "radiation"], "note": "Complete excision primary; RT for incomplete margins; chemo for high grade/metastatic."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-STS"],
+      "notes": "Molecularly heterogeneous; subtype must be distinguished (mission rule) before any combination hypothesis."
+    },
+    {
+      "cancer_id": "urothelial_carcinoma",
+      "name": "Urothelial (transitional cell) carcinoma",
+      "category": "common",
+      "tissue_or_lineage": "bladder/urethral urothelium",
+      "epidemiology": "Most common canine lower-urinary-tract cancer; trigonal location complicates resection; environmental (herbicide) associations.",
+      "predisposed_breeds": ["Scottish Terrier", "West Highland White Terrier", "Shetland Sheepdog", "Beagle"],
+      "subtypes": [
+        {"name": "Invasive urothelial carcinoma", "note": "most common; trigone"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "BRAF", "alteration": "V595E (homolog of human V600E) in ~70-85%", "pathway": "MAPK", "evidence_level": "experimental", "source": "PMID:34502061"},
+        {"gene": "PTGS2", "alteration": "COX-2 overexpression", "pathway": "prostaglandin/COX", "evidence_level": "consensus", "source": "consensus:canine-UC"}
+      ],
+      "driver_pathways": ["MAPK", "prostaglandin/COX", "PI3K-AKT"],
+      "standard_of_care": {"name": "NSAID + chemotherapy", "agents": ["piroxicam", "vinblastine"], "modalities": ["chemotherapy", "medical"], "note": "COX inhibitor (piroxicam) +/- mitoxantrone/vinblastine/chemo; surgery rarely curative due to location."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["PMID:34502061"],
+      "notes": "BRAF V595E is a highly characteristic canine driver and a liquid-biopsy marker; MAPK-pathway combination hypotheses are well motivated."
+    },
+    {
+      "cancer_id": "histiocytic_sarcoma",
+      "name": "Histiocytic sarcoma",
+      "category": "uncommon",
+      "tissue_or_lineage": "dendritic cell / macrophage lineage",
+      "epidemiology": "Breed-concentrated (Bernese Mountain Dog, Flat-coated Retriever, Rottweiler); localized or aggressive disseminated/hemophagocytic forms.",
+      "predisposed_breeds": ["Bernese Mountain Dog", "Flat-coated Retriever", "Rottweiler"],
+      "subtypes": [
+        {"name": "Localized", "note": "surgery/RT + chemo; better prognosis"},
+        {"name": "Disseminated", "note": "aggressive"},
+        {"name": "Hemophagocytic (splenic)", "note": "macrophage-origin; very poor prognosis"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "PTPN11", "alteration": "recurrent activating mutation", "pathway": "MAPK", "evidence_level": "experimental", "source": "PMID:28929581"},
+        {"gene": "CDKN2A", "alteration": "deletion", "pathway": "cell-cycle", "evidence_level": "consensus", "source": "consensus:canine-HS"}
+      ],
+      "driver_pathways": ["MAPK", "cell-cycle"],
+      "standard_of_care": {"name": "lomustine-based", "agents": ["lomustine", "doxorubicin"], "modalities": ["chemotherapy", "surgery", "radiation"], "note": "Lomustine is the most active single agent; localized disease benefits from local control."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["PMID:28929581"],
+      "notes": "PTPN11->MAPK makes RAS/MAPK-axis inhibition a mechanistic hypothesis; strong breed genetic background."
+    },
+    {
+      "cancer_id": "multiple_myeloma",
+      "name": "Multiple myeloma / plasma cell tumour",
+      "category": "uncommon",
+      "tissue_or_lineage": "plasma cell",
+      "epidemiology": "Monoclonal gammopathy, Bence-Jones proteinuria, osteolysis, hyperviscosity; systemic plasma-cell malignancy.",
+      "predisposed_breeds": ["German Shepherd (reported)"],
+      "subtypes": [
+        {"name": "Multiple myeloma", "note": "systemic; marrow-based"},
+        {"name": "Solitary/extramedullary plasmacytoma", "note": "often localized, better prognosis"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "MYC", "alteration": "dysregulation (plasma-cell programs)", "pathway": "proliferation", "evidence_level": "consensus", "source": "consensus:canine-MM"}
+      ],
+      "driver_pathways": ["proliferation", "NF-kB", "proteostasis"],
+      "standard_of_care": {"name": "melphalan + prednisolone", "agents": ["melphalan", "prednisolone"], "modalities": ["chemotherapy"], "note": "Melphalan/prednisolone standard; good response rates, long control in many dogs."},
+      "candidate_targeted_therapies": ["bortezomib"],
+      "references": ["consensus:canine-MM"],
+      "notes": "Proteasome dependence of plasma cells motivates bortezomib as a translational hypothesis (canine PK unestablished)."
+    },
+    {
+      "cancer_id": "leukemia",
+      "name": "Leukemia (lymphoid and myeloid)",
+      "category": "uncommon",
+      "tissue_or_lineage": "hematopoietic (marrow/blood)",
+      "epidemiology": "Acute (ALL/AML) aggressive with marrow failure; chronic (CLL/CML) often indolent and incidentally found.",
+      "predisposed_breeds": ["varies"],
+      "subtypes": [
+        {"name": "Acute lymphoblastic/myeloid (ALL/AML)", "note": "aggressive; guarded prognosis"},
+        {"name": "Chronic lymphocytic (CLL)", "note": "indolent; often T-cell large granular lymphocyte"},
+        {"name": "Chronic myeloid (CML)", "note": "rare; BCR-ABL analog uncommon"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "ABL1", "alteration": "BCR-ABL-like fusion rarely reported (CML)", "pathway": "RTK/ABL", "evidence_level": "consensus", "source": "consensus:canine-leukemia"}
+      ],
+      "driver_pathways": ["RTK/ABL", "proliferation", "apoptosis"],
+      "standard_of_care": {"name": "subtype-dependent", "agents": ["chlorambucil", "prednisolone", "hydroxyurea", "cyclophosphamide", "vincristine"], "modalities": ["chemotherapy"], "note": "CLL: chlorambucil/prednisolone. CML/high counts: hydroxyurea. Acute: multiagent, poor outcomes."},
+      "candidate_targeted_therapies": ["imatinib"],
+      "references": ["consensus:canine-leukemia"],
+      "notes": "Rare BCR-ABL-like disease is a mechanistic imatinib hypothesis; most canine leukemias are not kinase-fusion-driven."
+    },
+    {
+      "cancer_id": "anal_sac_adenocarcinoma",
+      "name": "Apocrine gland anal sac adenocarcinoma (AGASACA)",
+      "category": "uncommon",
+      "tissue_or_lineage": "apocrine gland (anal sac)",
+      "epidemiology": "Locally invasive with early sublumbar lymph-node metastasis; frequently causes paraneoplastic hypercalcemia via PTHrP.",
+      "predisposed_breeds": ["Cocker Spaniel", "Springer Spaniel"],
+      "subtypes": [
+        {"name": "Apocrine gland anal sac adenocarcinoma", "note": "PTHrP-driven hypercalcemia in a large subset"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "PTHLH", "alteration": "PTHrP secretion (paraneoplastic hypercalcemia)", "pathway": "endocrine/paraneoplastic", "evidence_level": "consensus", "source": "consensus:canine-AGASACA"}
+      ],
+      "driver_pathways": ["RTK", "endocrine/paraneoplastic"],
+      "standard_of_care": {"name": "surgery + chemo", "agents": ["carboplatin"], "modalities": ["surgery", "chemotherapy", "radiation"], "note": "Surgical excision of primary +/- node; chemo and RT adjuncts; manage hypercalcemia."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-AGASACA"],
+      "notes": "Reported toceranib activity; hypercalcemia is a key clinical/biomarker feature."
+    },
+    {
+      "cancer_id": "insulinoma",
+      "name": "Insulinoma (pancreatic beta-cell tumour)",
+      "category": "uncommon",
+      "tissue_or_lineage": "pancreatic islet beta cell (neuroendocrine)",
+      "epidemiology": "Functional neuroendocrine tumour causing hypoglycemia (Whipple's triad); frequently metastatic to liver/node at diagnosis.",
+      "predisposed_breeds": ["Labrador Retriever", "Golden Retriever", "Boxer"],
+      "subtypes": [
+        {"name": "Functional insulinoma", "note": "insulin hypersecretion; hypoglycemia"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "neuroendocrine-program", "alteration": "insulin oversecretion (functional)", "pathway": "endocrine", "evidence_level": "consensus", "source": "consensus:canine-insulinoma"}
+      ],
+      "driver_pathways": ["endocrine", "RTK", "PI3K-AKT"],
+      "standard_of_care": {"name": "surgery + medical", "agents": ["prednisolone"], "modalities": ["surgery", "medical"], "note": "Partial pancreatectomy; medical management of hypoglycemia (diet, prednisolone, diazoxide)."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-insulinoma"],
+      "notes": "Reported toceranib responses; neuroendocrine biology differs fundamentally from epithelial tumours."
+    },
+    {
+      "cancer_id": "thyroid_carcinoma",
+      "name": "Thyroid carcinoma",
+      "category": "uncommon",
+      "tissue_or_lineage": "thyroid follicular/medullary (C-cell)",
+      "epidemiology": "Most are non-functional, locally invasive cervical masses; subset metastasize to lung; vascular invasion common.",
+      "predisposed_breeds": ["Golden Retriever", "Beagle", "Boxer"],
+      "subtypes": [
+        {"name": "Follicular-cell carcinoma", "note": "most common"},
+        {"name": "Medullary (C-cell) carcinoma", "note": "neuroendocrine"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "RET", "alteration": "RTK signalling (medullary)", "pathway": "RTK", "evidence_level": "consensus", "source": "consensus:canine-thyroid"}
+      ],
+      "driver_pathways": ["RTK", "angiogenesis", "MAPK"],
+      "standard_of_care": {"name": "surgery/RT/I-131", "agents": [], "modalities": ["surgery", "radiation", "radioiodine"], "note": "Thyroidectomy when resectable; RT or radioiodine; RTK inhibitors for unresectable/metastatic."},
+      "candidate_targeted_therapies": ["toceranib", "masitinib"],
+      "references": ["consensus:canine-thyroid"],
+      "notes": "Documented toceranib activity; RTK-driven biology supports kinase-inhibitor hypotheses."
+    },
+    {
+      "cancer_id": "ctvt",
+      "name": "Canine transmissible venereal tumour (CTVT)",
+      "category": "uncommon",
+      "tissue_or_lineage": "histiocytic-origin transmissible allograft (clonal cell line)",
+      "epidemiology": "A naturally transmissible cancer spread as a live allograft during coitus; one of the oldest known somatic cell lineages; genitally located, often immune-mediated regression.",
+      "predisposed_breeds": ["free-roaming dogs (exposure-driven, not breed)"],
+      "subtypes": [
+        {"name": "Progressive phase", "note": "growth"},
+        {"name": "Regression phase", "note": "immune-mediated regression"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "MYC", "alteration": "LINE-1 insertion upstream of MYC (clonal hallmark)", "pathway": "proliferation", "evidence_level": "experimental", "source": "PMID:24458646"}
+      ],
+      "driver_pathways": ["proliferation", "immune-evasion"],
+      "standard_of_care": {"name": "vincristine", "agents": ["vincristine"], "modalities": ["chemotherapy"], "note": "Single-agent vincristine is highly effective and usually curative; RT for resistant cases."},
+      "candidate_targeted_therapies": [],
+      "references": ["PMID:24458646"],
+      "notes": "Unique biology: the tumour is a transmissible clone, not a per-dog neoplasm. Immune-evasion (MHC downregulation) and its reversal are the key mechanisms."
+    },
+    {
+      "cancer_id": "nasal_carcinoma",
+      "name": "Nasal carcinoma",
+      "category": "uncommon",
+      "tissue_or_lineage": "nasal/sinonasal epithelium",
+      "epidemiology": "Locally aggressive intranasal tumours (adenocarcinoma, SCC); low distant-metastatic rate; long-nosed breeds and urban/smoke exposure associated.",
+      "predisposed_breeds": ["dolichocephalic breeds"],
+      "subtypes": [
+        {"name": "Adenocarcinoma", "note": "most common epithelial type"},
+        {"name": "Squamous cell carcinoma", "note": "COX-2-associated"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "PTGS2", "alteration": "COX-2 overexpression", "pathway": "prostaglandin/COX", "evidence_level": "consensus", "source": "consensus:canine-nasal"}
+      ],
+      "driver_pathways": ["prostaglandin/COX", "RTK"],
+      "standard_of_care": {"name": "radiation", "agents": ["piroxicam"], "modalities": ["radiation"], "note": "Definitive radiotherapy is the mainstay; NSAID and chemo as adjuncts."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-nasal"],
+      "notes": "Local control dominates; COX-2 supports NSAID-combination hypotheses."
+    },
+    {
+      "cancer_id": "pulmonary_carcinoma",
+      "name": "Primary pulmonary carcinoma",
+      "category": "uncommon",
+      "tissue_or_lineage": "bronchoalveolar / lung epithelium",
+      "epidemiology": "Primary lung tumours (vs far-more-common metastases); solitary masses amenable to lobectomy; nodal status prognostic.",
+      "predisposed_breeds": ["varies"],
+      "subtypes": [
+        {"name": "Bronchoalveolar / adenocarcinoma", "note": "most common primary"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "EGFR", "alteration": "RTK signalling (reported)", "pathway": "RTK", "evidence_level": "consensus", "source": "consensus:canine-lung"}
+      ],
+      "driver_pathways": ["RTK", "MAPK"],
+      "standard_of_care": {"name": "lobectomy", "agents": ["carboplatin", "vinblastine"], "modalities": ["surgery", "chemotherapy"], "note": "Lung lobectomy for solitary tumours; chemo for high grade/nodal involvement."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-lung"],
+      "notes": "Comparative interest for human NSCLC; RTK-pathway hypotheses require canine mutation confirmation."
+    },
+    {
+      "cancer_id": "hepatocellular_carcinoma",
+      "name": "Hepatocellular carcinoma",
+      "category": "uncommon",
+      "tissue_or_lineage": "hepatocyte",
+      "epidemiology": "Massive (single-lobe) form is surgically curable in many dogs; nodular/diffuse forms carry poor prognosis.",
+      "predisposed_breeds": ["older dogs; no strong breed"],
+      "subtypes": [
+        {"name": "Massive", "note": "single lobe; good outcome after lobectomy"},
+        {"name": "Nodular/diffuse", "note": "poor prognosis; unresectable"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "CTNNB1", "alteration": "Wnt/beta-catenin activation (reported)", "pathway": "Wnt", "evidence_level": "consensus", "source": "consensus:canine-HCC"}
+      ],
+      "driver_pathways": ["Wnt", "RTK", "PI3K-AKT"],
+      "standard_of_care": {"name": "liver lobectomy", "agents": [], "modalities": ["surgery"], "note": "Surgery for massive form; limited systemic options for diffuse disease."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-HCC"],
+      "notes": "Massive-form surgical cure contrasts with dismal diffuse disease; staging drives everything."
+    },
+    {
+      "cancer_id": "gastrointestinal_carcinoma",
+      "name": "Gastric / intestinal carcinoma",
+      "category": "uncommon",
+      "tissue_or_lineage": "GI epithelium",
+      "epidemiology": "Gastric adenocarcinoma (Belgian breeds over-represented) and intestinal adenocarcinoma; often advanced at diagnosis.",
+      "predisposed_breeds": ["Belgian Shepherd (gastric)", "Collie", "Boxer"],
+      "subtypes": [
+        {"name": "Gastric adenocarcinoma", "note": "pylorus/lesser curvature; poor prognosis"},
+        {"name": "Intestinal adenocarcinoma", "note": "obstructive; surgery if resectable"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "TP53", "alteration": "mutation (reported)", "pathway": "DNA-damage/apoptosis", "evidence_level": "consensus", "source": "consensus:canine-GI"}
+      ],
+      "driver_pathways": ["RTK", "Wnt", "DNA-damage/apoptosis"],
+      "standard_of_care": {"name": "surgery", "agents": ["carboplatin"], "modalities": ["surgery", "chemotherapy"], "note": "Resection when possible; chemo benefit unproven; guarded prognosis."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-GI"],
+      "notes": "Comparative model for human GI adenocarcinoma; canine molecular data sparse."
+    },
+    {
+      "cancer_id": "pheochromocytoma",
+      "name": "Pheochromocytoma (adrenal medulla)",
+      "category": "uncommon",
+      "tissue_or_lineage": "adrenal medulla (chromaffin, neuroendocrine)",
+      "epidemiology": "Catecholamine-secreting adrenal tumour; episodic hypertension; vena cava invasion possible; perioperative catecholamine crisis risk.",
+      "predisposed_breeds": ["older dogs"],
+      "subtypes": [
+        {"name": "Functional pheochromocytoma", "note": "catecholamine excess"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "SDHB", "alteration": "pseudohypoxia/SDH-axis (reported in human; canine inferred)", "pathway": "pseudohypoxia", "evidence_level": "inferred", "source": "inferred:human-ortholog"}
+      ],
+      "driver_pathways": ["pseudohypoxia", "endocrine"],
+      "standard_of_care": {"name": "adrenalectomy", "agents": [], "modalities": ["surgery", "medical"], "note": "Adrenalectomy with preoperative alpha-blockade (phenoxybenzamine); manage catecholamine crisis."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["inferred:human-ortholog"],
+      "notes": "SDH-axis driver is explicitly INFERRED from human biology, not confirmed in dog (orthology caveat per AGENTS.md)."
+    },
+    {
+      "cancer_id": "cns_glioma_meningioma",
+      "name": "CNS tumours: glioma and meningioma",
+      "category": "uncommon",
+      "tissue_or_lineage": "glial (glioma) / meningothelial (meningioma)",
+      "epidemiology": "Most common primary canine brain tumours; gliomas over-represented in brachycephalic breeds; meningiomas in dolichocephalics.",
+      "predisposed_breeds": ["Boxer", "Boston Terrier", "Bulldog (glioma)"],
+      "subtypes": [
+        {"name": "Glioma (astrocytoma/oligodendroglioma)", "note": "brachycephalic; infiltrative"},
+        {"name": "Meningioma", "note": "extra-axial; often surgically accessible"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "PDGFRA", "alteration": "RTK signalling (glioma)", "pathway": "RTK", "evidence_level": "consensus", "source": "consensus:canine-glioma"},
+        {"gene": "EGFR", "alteration": "amplification (glioma, reported)", "pathway": "RTK", "evidence_level": "consensus", "source": "consensus:canine-glioma"}
+      ],
+      "driver_pathways": ["RTK", "MAPK", "PI3K-AKT"],
+      "standard_of_care": {"name": "surgery/RT", "agents": ["lomustine"], "modalities": ["surgery", "radiation"], "note": "Meningioma: surgery +/- RT. Glioma: RT; chemo (lomustine) with limited data; blood-brain barrier limits exposure."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-glioma"],
+      "notes": "Comparative model for human glioma; BBB penetration is a hard PK constraint on any combination hypothesis."
+    },
+    {
+      "cancer_id": "oral_squamous_cell_carcinoma",
+      "name": "Oral squamous cell carcinoma",
+      "category": "uncommon",
+      "tissue_or_lineage": "oral squamous epithelium",
+      "epidemiology": "Common oral epithelial malignancy; non-tonsillar generally locally invasive with low metastasis; tonsillar SCC highly metastatic.",
+      "predisposed_breeds": ["varies"],
+      "subtypes": [
+        {"name": "Non-tonsillar (gingival)", "note": "locally invasive; good local control"},
+        {"name": "Tonsillar", "note": "aggressive; early metastasis"}
+      ],
+      "recurrent_alterations": [
+        {"gene": "PTGS2", "alteration": "COX-2 overexpression", "pathway": "prostaglandin/COX", "evidence_level": "consensus", "source": "consensus:canine-OSCC"},
+        {"gene": "TP53", "alteration": "mutation (reported)", "pathway": "DNA-damage/apoptosis", "evidence_level": "consensus", "source": "consensus:canine-OSCC"}
+      ],
+      "driver_pathways": ["prostaglandin/COX", "RTK", "DNA-damage/apoptosis"],
+      "standard_of_care": {"name": "surgery/RT + NSAID", "agents": ["piroxicam", "carboplatin"], "modalities": ["surgery", "radiation", "chemotherapy"], "note": "Local control by surgery/RT; NSAID (piroxicam) and chemo as adjuncts; tonsillar needs systemic therapy."},
+      "candidate_targeted_therapies": ["toceranib"],
+      "references": ["consensus:canine-OSCC"],
+      "notes": "COX-2 overexpression motivates NSAID-combination hypotheses; distinguish tonsillar (metastatic) from gingival."
+    }
+  ]
+}
