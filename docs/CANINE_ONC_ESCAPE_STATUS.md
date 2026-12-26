@@ -12531,3 +12531,31 @@ CONVENTIONAL COHORT CAN ARGUE THIS ROW CLOSED.
 Surviving caveat from report 398, narrowed: the margin is ~0.0007/day on a median from TEN DOGS -- A
 PRECISION LIMIT ON ONE ADMISSIBLE ANCHOR, NOT A DISAGREEMENT BETWEEN TWO. THE ROW'S OPENNESS IS THINLY
 EVIDENCED; IT IS NOT CONTESTED.
+
+
+## Report 400 — the verdict is not resolvable at this cohort size
+
+Report 399 recorded the n=10 sampling error as a limitation AND DECLINED TO QUANTIFY IT. This does.
+
+    point estimate (4.5/24)            0.1875
+    verdict threshold (upper edge)     0.18680
+    DECIDING MARGIN                    0.00070 /day
+    STANDARD ERROR OF THE BAR AT n=10  0.0855  /day   -- ABOUT 122x LARGER
+
+Bootstrap 95% interval on the bar: [0.089, 0.480] exponential, [0.114, 0.354] Weibull k=1.5, [0.104, 0.335]
+lognormal sigma=0.8. THE THRESHOLD LIES INSIDE ALL THREE -- NOT A SURVIVAL-SHAPE ARTEFACT.
+
+WHAT WOULD SETTLE IT: about 573,678 DOGS, merely to establish that 0.1875 sits above 0.18680 given that it
+truly does. The largest series inventoried here is 59 DOGS (PMID 17338159), and report 376 established the
+conventional literature holds NO COHORT THAT COULD REPLACE THE BAR AT ALL (every other series responds to
+lomustine, yielding a FLOOR). HALF A MILLION INEFFECTIVELY-TREATED CD18+ DOGS IS NOT A STUDY ANYONE WILL RUN.
+
+THE VERDICT: the available evidence DOES NOT DETERMINE which side of the threshold the bar falls on. This is
+EVIDENCE SUFFICIENCY, NOT A PROBABILITY OF DURABILITY, and is NOT reported as odds -- the interval is on an
+INPUT PARAMETER, not an outcome. The row stays OPEN because OPEN IS THE CONSERVATIVE DEFAULT UNDER
+INSUFFICIENT EVIDENCE, as AGENTS.md requires. A ROUTE WHOSE MARGIN SITS TWO ORDERS OF MAGNITUDE INSIDE THE
+NOISE HAS NOT BEEN SHOWN CLOSED.
+
+AND IT EXPLAINS REPORTS 392-399, each of which found a different reason the row could not be settled. THE
+REASON IS ARITHMETIC: no amount of reading, re-pricing or re-enumeration moves a verdict whose margin is below
+the resolution of its own input.

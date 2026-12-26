@@ -9530,3 +9530,19 @@ rather than measuring any dog.
   What is established is that **no treated cohort can move it** — not that 0.1875 is precise.
 - Report 387's entity caveat stands: the anchor's cohort may not be the entity the key is used for, and the
   CD11d split that would settle it **is not performable** on formalin-fixed archives.
+
+
+## Report 400 — the last open row is undetermined, not demonstrated open
+
+- **The deciding margin (0.00070/day) is ~122× smaller than the standard error on the bar (0.0855/day) at
+  n=10.** The bootstrap 95% interval contains the threshold under all three survival shapes tried.
+- **The evidence does not determine which side of the threshold the bar falls on.** This is stated as evidence
+  sufficiency, **never as odds** — the interval is on an input parameter, not an outcome.
+- **The row stays OPEN because OPEN is the conservative default under insufficient evidence**, not because the
+  simulation resolved it. A route whose margin sits inside the noise has not been *shown* closed.
+- **~573,678 dogs** would be needed to clear the threshold; the largest series inventoried is 59, and report
+  376 found no cohort that could replace the bar at all.
+- The standard error is **asymptotic** and understates the spread at n=10. All three bootstrap shapes are
+  smooth unimodal families and **none is fitted to the actual Elliott data**, which is not published
+  per-animal. The required-cohort figure is an **order-of-magnitude statement, not a power calculation**, and
+  it assumes the point estimate is correct.

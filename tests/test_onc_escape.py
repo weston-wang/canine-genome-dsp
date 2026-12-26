@@ -47452,3 +47452,82 @@ def test_399_there_is_no_bar_choice_and_the_row_is_open_on_the_only_admissible_a
     assert "THE ROW'S OPENNESS IS THINLY EVIDENCED. IT IS NOT CONTESTED." in (
         THERE_IS_NO_BAR_CHOICE_TO_MAKE
     )
+
+
+def test_400_the_deciding_margin_is_far_below_the_sampling_error():
+    """Report 400. The margin is ~122x smaller than the standard error on the bar it is compared against.
+
+    Report 399 recorded the n=10 sampling error as a limitation and declined to quantify it; this does.
+    """
+    from canine_onc.escape.the_verdict_is_not_resolvable_at_this_cohort_size import (
+        THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE,
+        the_verdict_is_not_resolvable_at_this_cohort_size,
+    )
+
+    found = the_verdict_is_not_resolvable_at_this_cohort_size(draws=20000)
+    assert found["the_anchor_cohort_dogs"] == 10
+    assert found["the_point_estimate"] == pytest.approx(0.1875, abs=1e-4)
+    assert found["the_deciding_margin"] == pytest.approx(0.0007, abs=1e-4)
+    assert found["the_standard_error_of_the_bar"] == pytest.approx(0.0855, abs=1e-3)
+    assert found["the_margin_is_smaller_than_the_error"] is True
+    assert found["how_many_times_smaller"] > 100
+    assert found["the_interval_is_wider_than_the_margin"] is True
+
+    assert "122 TIMES SMALLER" in THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE
+    assert "NOT AN ARTEFACT OF THE SURVIVAL SHAPE" in THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE
+
+
+def test_400_no_feasible_canine_cohort_could_settle_the_row():
+    """Report 400. Clearing the threshold needs ~573,678 dogs; the largest series inventoried is 59."""
+    from canine_onc.escape.the_verdict_is_not_resolvable_at_this_cohort_size import (
+        NO_FEASIBLE_CANINE_COHORT_SETTLES_THIS_ROW,
+        BarSamplingInterval,
+        the_verdict_is_not_resolvable_at_this_cohort_size,
+    )
+
+    found = the_verdict_is_not_resolvable_at_this_cohort_size(draws=20000)
+    assert found["dogs_needed_to_resolve_the_verdict"] > 500000
+    assert found["the_largest_series_inventoried"] == 59
+    assert found["the_needed_cohort_exceeds_the_largest_series"] is True
+    assert found["no_feasible_canine_cohort_settles_this_row"] is True
+    assert found["the_interval_contains_the_threshold"] is True
+    assert found["the_verdict_is_not_resolvable_at_this_cohort_size"] is True
+
+    text = NO_FEASIBLE_CANINE_COHORT_SETTLES_THIS_ROW
+    assert "573,678 DOGS" in text
+    assert "A FLOOR RATHER THAN AN ESTIMATE" in text
+    assert "IS NOT A STUDY ANYONE WILL RUN" in text
+
+    span = BarSamplingInterval(10, 0.0886, 0.4797)
+    assert span.contains(0.1868) is True
+    assert span.contains(0.6) is False
+    assert span.width == pytest.approx(0.3911, abs=1e-3)
+    with pytest.raises(ValueError):
+        BarSamplingInterval(0, 0.1, 0.2)
+    with pytest.raises(ValueError):
+        BarSamplingInterval(10, 0.3, 0.2)
+
+
+def test_400_open_is_the_conservative_default_and_this_is_not_odds():
+    """Report 400. Insufficient evidence keeps a route OPEN; the interval is on an input, not an outcome."""
+    from canine_onc.escape.the_verdict_is_not_resolvable_at_this_cohort_size import (
+        OPEN_IS_THE_CONSERVATIVE_DEFAULT,
+        THE_VERDICT_IS_NOT_RESOLVABLE_AT_THIS_COHORT_SIZE,
+        the_verdict_is_not_resolvable_at_this_cohort_size,
+    )
+
+    found = the_verdict_is_not_resolvable_at_this_cohort_size(draws=20000)
+    assert found["open_is_the_conservative_default"] is True
+    assert found["this_is_evidence_sufficiency_not_odds"] is True
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = OPEN_IS_THE_CONSERVATIVE_DEFAULT
+    assert "NOT A PROBABILITY OF DURABILITY" in text
+    assert "NOT REPORTED AS ODDS" in text
+    assert "REPORT OPEN ROUTES FAITHFULLY AND NEVER PROMOTE AN OPEN ROUTE TO CLOSED" in text
+    assert "HONEST VERDICT RATHER THAN A FAILURE TO REACH ONE" in text
+
+    explains = THE_VERDICT_IS_NOT_RESOLVABLE_AT_THIS_COHORT_SIZE
+    assert "THIS EXPLAINS REPORTS 392 THROUGH 399" in explains
+    assert "THE REASON IS ARITHMETIC" in explains

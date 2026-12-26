@@ -57,3 +57,9 @@ either side of 0.1867 and the point estimate is simply the best available readin
 that no treated cohort can move it**, not that 0.1875 is precise. Report 387's entity caveat also stands
 unchanged: the anchor's cohort may not be the same entity the key is used for, and the CD11d split that would
 settle that **is not performable** on formalin-fixed archives. **No route was closed and no bar was changed.**
+
+> **Quantified at report 400.** The sampling error this report recorded and declined to compute is
+> **0.0855/day at n=10 -- about 122x the 0.00070/day deciding margin**, and the bootstrap 95% interval on the
+> bar contains the verdict threshold under all three survival shapes tried. Clearing it would need ~573,678
+> dogs against a largest-inventoried series of 59. SO THE ROW IS UNDETERMINED AT THIS EVIDENCE LEVEL, AND
+> STAYS OPEN AS THE CONSERVATIVE DEFAULT -- not because the simulation resolved it.
