@@ -13098,3 +13098,34 @@ parameters.
 
 Closes nothing. The deciding experiment is still the declined one: give the second dose inside the
 window. LYMPHOMA STAYS OPEN.
+
+## Report 422 — a route is matched to a lesion, not to a disease
+
+The one route with positive canine evidence (report 420's cisternal dose) serves EXACTLY ONE of the
+three delivery-limited rows, decided by WHERE THE LESIONS ARE.
+
+Two measured compartments, four-fold apart: parenchymal small-molecule 0.021 (report 403),
+leptomeningeal chlorambucil 0.005 (report 412, 0.1 vs 20.0 ng/mL). An intrathecal dose INVERTS the
+direction -- it starts in CSF, so leptomeningeal access is near-complete and parenchymal access is
+diffusion from a fluid surface, falling away over millimetres.
+
+LYMPHOMA: meningeal and spinal cord INFILTRATION, a sheet on the fluid surface. ROUTE MATCHED.
+HEMANGIOSARCOMA and MELANOMA: metastatic MASSES IN PARENCHYMA. ROUTE MISMATCHED. A cisternal dose
+cannot deliver to a parenchymal mass what it delivers to a meningeal sheet -- anatomy, depending on
+no potency assumption.
+
+CORRECTS REPORT 418 TWICE. (1) ACCESS IS NOT ONE NUMBER PER DISEASE: it is indexed by modality,
+compartment AND lesion geometry, and collapsing them loses the distinction separating lymphoma from
+the other two. (2) REPORT 418'S HEADLINE AGREEMENT IS PARTLY CIRCULAR: it read the three thresholds
+agreeing within 14% as evidence the requirement is a property of the compartment, but MY ENGINE HAS
+ONE CNS COMPARTMENT where the sibling branch carries three. Thresholds computed against one
+compartment agree because they are computed against one compartment.
+
+LYMPHOMA'S PATH IS FURTHER ALONG FOR A STATED REASON: route exists, performed in a dog, 24-hour
+response, lands where its lesions are. It lacks THE SECOND DOSE. THE OTHER TWO need a route reaching
+PARENCHYMA -- convection-enhanced delivery, focused-ultrasound BBB opening, or a tissue-trafficking
+cell product -- and NONE HAS CANINE DELIVERED-KILL EVIDENCE here; report 419 looked for the cell one
+and found the opposite.
+
+SEVENTH CORRECTION, FOURTH AGAINST CLOSURE. Three toward, four against: THE RATIO HAS TIPPED
+AGAINST, and all four against came from testing this project's own claims.

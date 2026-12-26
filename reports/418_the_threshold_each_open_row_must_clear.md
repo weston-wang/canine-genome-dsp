@@ -62,3 +62,10 @@ The thresholds are properties of *this* engine and inherit its assumptions, incl
 > signs resolved within 24 hours. **The remission lasted three weeks.** Access is necessary and
 > not sufficient; the threshold here is a lower bound, not a closure condition. The forward path
 > sharpens to *maintaining* exposure, which that dog's owner declined, leaving it untested.
+
+> **Corrected twice by report 422.** Access is **not one number per disease** — it is indexed by
+> modality, compartment *and* lesion geometry, and collapsing them hides that the one
+> canine-evidenced route serves lymphoma's meningeal sheets and not hemangiosarcoma's or
+> melanoma's parenchymal masses. And the 14% agreement above is **partly circular**: this engine
+> has one CNS compartment where the sibling branch has three, so thresholds computed against one
+> compartment agree because there is only one.

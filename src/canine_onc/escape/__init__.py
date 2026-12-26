@@ -42,6 +42,10 @@ from canine_onc.escape.a_curable_disease_has_a_response_shaped_literature import
     TherapeuticSeries,
     a_curable_disease_has_a_response_shaped_literature,
 )
+from canine_onc.escape.a_route_is_matched_to_a_lesion_not_to_a_disease import (
+    THE_LESION_GEOMETRY_BY_ROW,
+    a_route_is_matched_to_a_lesion_not_to_a_disease,
+)
 from canine_onc.escape.a_second_series_with_a_postmortem_denominator import (
     THE_SECONDARY_INTRACRANIAL_SERIES,
     a_second_series_with_a_postmortem_denominator,
@@ -7013,6 +7017,7 @@ __all__ = [
     "THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER",
     "THE_LATER_TRAP_SHAPES",
     "THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS",
+    "THE_LESION_GEOMETRY_BY_ROW",
     "THE_LICENSED_PROGRAM_NEVER_CLOSED_THEM",
     "THE_LICENSED_TIER_CARRIES_THE_LARGER_EXPOSURE",
     "THE_LICENSED_TIER_DOES_NOT_HOLD_THIS_STATE",
@@ -7728,6 +7733,7 @@ __all__ = [
     "a_point_value_is_not_conservative",
     "a_protein_tracer_is_not_a_solute_claim",
     "a_rigorous_model_would_reach_the_gate",
+    "a_route_is_matched_to_a_lesion_not_to_a_disease",
     "a_second_canine_opsonin_lineage_has_a_finite_median",
     "a_second_oncolytic_is_immune_mediated_not_lytic",
     "a_second_series_with_a_postmortem_denominator",

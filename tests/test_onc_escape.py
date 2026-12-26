@@ -48743,3 +48743,76 @@ def test_421_it_closes_nothing_and_the_experiment_is_still_unrun():
     assert r["so_the_deciding_experiment_is_still_unrun"] is True
     assert r["lymphoma_remains_open"] is True
     assert r["routes_closed_by_this_report"] == 0
+
+
+def test_422_the_route_serves_exactly_one_of_the_three():
+    """Lymphoma's lesions are on the fluid surface; the other two are masses in tissue."""
+    from canine_onc.escape import THE_LESION_GEOMETRY_BY_ROW as geometry
+    from canine_onc.escape import a_route_is_matched_to_a_lesion_not_to_a_disease as f
+
+    r = f()
+    assert r["rows_the_route_is_matched_to"] == ("lymphoma",)
+    assert r["rows_the_route_is_mismatched_to"] == ("hemangiosarcoma", "melanoma")
+    assert len(geometry) == 3
+    assert "meningeal" in geometry["lymphoma"]
+    assert all("parenchymal" in geometry[d] for d in ("hemangiosarcoma", "melanoma"))
+
+
+def test_422_the_match_rests_on_anatomy_not_on_potency():
+    """Nothing in this argument depends on a growth bar, a kill rate or a quiescent share."""
+    from canine_onc.escape import a_route_is_matched_to_a_lesion_not_to_a_disease as f
+
+    r = f()
+    assert r["the_match_is_decided_by_lesion_geometry"] is True
+    assert r["it_depends_on_no_potency_assumption"] is True
+    assert r["the_compartment_it_lands_in"] == "leptomeningeal"
+
+
+def test_422_the_two_compartments_differ_and_are_measured_apart():
+    """Parenchymal 0.021 against leptomeningeal 0.005, from different canine measurements."""
+    from canine_onc.escape import a_route_is_matched_to_a_lesion_not_to_a_disease as f
+
+    r = f()
+    assert r["the_two_compartments_are_measured_separately"] is True
+    para = r["measured_parenchymal_access_systemic"]
+    lepto = r["measured_leptomeningeal_access_systemic"]
+    assert para > lepto
+    assert para / lepto > 3.0
+
+
+def test_422_report_418_had_the_wrong_shape_and_part_of_its_headline_was_circular():
+    """One access number per disease collapses modality, compartment and geometry."""
+    from canine_onc.escape import a_route_is_matched_to_a_lesion_not_to_a_disease as f
+
+    r = f()
+    assert r["access_is_one_number_per_disease"] is False
+    assert r["it_is_indexed_by_modality_compartment_and_geometry"] is True
+    assert r["report_418_collapsed_those"] is True
+    # thresholds computed against one compartment agree because there is only one
+    assert r["engine_cns_compartments"] == 1
+    assert r["sibling_branch_cns_compartments"] > r["engine_cns_compartments"]
+    assert r["report_418_agreement_is_partly_circular"] is True
+
+
+def test_422_the_other_two_rows_are_open_one_step_more_specifically():
+    """They need parenchymal delivery, and no candidate has canine delivered-kill evidence."""
+    from canine_onc.escape import a_route_is_matched_to_a_lesion_not_to_a_disease as f
+
+    r = f()
+    assert r["what_the_other_two_need"] == "a route that reaches parenchyma"
+    assert len(r["candidate_parenchymal_routes"]) == 3
+    assert r["candidates_with_canine_delivered_kill_evidence"] == 0
+    assert r["what_lymphoma_lacks"] == "the second dose"
+    assert r["rows_still_open"] == 4
+
+
+def test_422_the_correction_ratio_has_tipped_against_closure():
+    """Four against, three toward, all four from testing this project's own claims."""
+    from canine_onc.escape import a_route_is_matched_to_a_lesion_not_to_a_disease as f
+
+    r = f()
+    assert r["corrections_against_closure"] == 4
+    assert r["corrections_toward_closure"] == 3
+    assert r["the_ratio_has_tipped_against"] is True
+    assert r["routes_closed_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0
