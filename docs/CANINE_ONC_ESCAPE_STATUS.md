@@ -12974,3 +12974,28 @@ TRAP CATALOGUE 9 -> 11: PARANEOPLASTIC LESION and PRIMARY IN THE COMPARTMENT.
 
 ALL 22 HAVE A MEMBERSHIP VERDICT. None waits on a search. The four open rows are untouched:
 their deficit is delivery, not membership.
+
+## Report 418 — a falsification threshold for each open row
+
+Bisecting compartment access against each open row's shipped catalogue: hemangiosarcoma closes at
+0.4454, lymphoma at 0.4724, melanoma at 0.5073 -- 21.2x, 22.5x and 24.2x the MEASURED 0.021
+small-molecule anchor ported in report 403. The three agree within 14% despite different bars
+(0.090, 0.090, 0.050) and different catalogues, which says THE REQUIREMENT IS A PROPERTY OF THE
+COMPARTMENT, NOT OF THE DISEASE.
+
+HISTIOCYTIC SARCOMA DOES NOT CLOSE AT ACCESS 1.0 -- seven routes open with the barrier abolished
+entirely. No delivery improvement whatever closes it; its deficit is potency against a 0.190/day
+bar. Fourth independent route to that conclusion after reports 406, 407 and 412, and the
+cleanest. Its forward path stays the genotype-directed PRMT5 arm and its deciding test stays one
+MTAP stain.
+
+Against the ported measured modality accesses: in-compartment 1.000 meets all three; CELL PRODUCT
+0.500 meets hemangiosarcoma and lymphoma; small molecule 0.021, liposome 0.010 and antibody 0.001
+meet none. A 21-fold shortfall is NOT a medicinal-chemistry increment -- the best CNS-designed
+small molecule here reaches 0.21 in rat brain and is still 2-2.5x short. THE FORWARD PATH FOR
+THESE THREE IS A CHANGE OF MODALITY: into the compartment, or a cell product. The cell figure
+clears two rows and is 1% short of melanoma, which is inside input error, so melanoma sits AT the
+threshold -- the knife-edge worth testing first.
+
+Computed, not asserted. Closes nothing: 0.50 is a modality class, not a measured canine product,
+and the thresholds inherit the ungraded seeding constant of report 413.

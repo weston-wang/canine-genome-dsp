@@ -48455,3 +48455,64 @@ def test_417_the_undecided_column_is_empty():
     assert r["trap_shapes_now_catalogued"] == 11
     assert r["open_rows_touched_by_this_report"] == 0
     assert r["routes_closed_by_this_report"] == 0
+
+
+def test_418_three_open_rows_get_a_falsification_threshold():
+    """Bisected compartment access, and the three agree within fourteen per cent."""
+    from canine_onc.escape import CRITICAL_COMPARTMENT_ACCESS as thresholds
+    from canine_onc.escape import the_threshold_each_open_row_must_clear as f
+
+    r = f()
+    assert r["rows_given_a_threshold"] == ("hemangiosarcoma", "lymphoma", "melanoma")
+    assert set(thresholds) == set(r["rows_given_a_threshold"])
+    assert r["lowest_threshold"] < r["highest_threshold"]
+    assert r["they_agree_within"] < 0.2
+    assert r["the_requirement_is_a_property_of_the_compartment"] is True
+
+
+def test_418_the_shortfall_is_not_a_chemistry_increment():
+    """Twenty-one to twenty-four fold over the only measured access figure."""
+    from canine_onc.escape import the_threshold_each_open_row_must_clear as f
+
+    r = f()
+    folds = r["fold_over_the_anchor"]
+    assert len(folds) == 3
+    assert min(folds) > 20.0
+    assert r["a_better_small_molecule_suffices"] is False
+    assert r["the_forward_path_is_a_change_of_modality"] is True
+
+
+def test_418_histiocytic_sarcoma_is_not_a_delivery_problem():
+    """Seven routes open with the barrier abolished entirely."""
+    from canine_onc.escape import CRITICAL_COMPARTMENT_ACCESS as thresholds
+    from canine_onc.escape import the_threshold_each_open_row_must_clear as f
+
+    r = f()
+    assert r["the_row_no_delivery_closes"] == "histiocytic_sarcoma"
+    assert "histiocytic_sarcoma" not in thresholds
+    assert r["its_open_routes_at_perfect_access"] == 7
+    assert r["its_deficit_is_potency_not_access"] is True
+    assert r["independent_routes_to_that_conclusion"] == 4
+
+
+def test_418_only_a_cell_product_or_direct_administration_reaches_it():
+    """Small molecule, liposome and antibody fail by one to two orders of magnitude."""
+    from canine_onc.escape import the_threshold_each_open_row_must_clear as f
+
+    r = f()
+    assert r["modalities_meeting_any_threshold"] == ("cell", "in_the_compartment")
+    assert r["modalities_meeting_none"] == ("antibody", "liposome", "small_molecule")
+    assert r["rows_a_cell_product_clears"] == ("hemangiosarcoma", "lymphoma")
+    # melanoma sits AT the threshold rather than failing it
+    assert r["melanoma_shortfall"] < 1.05
+    assert r["that_shortfall_is_inside_the_input_error"] is True
+
+
+def test_418_it_closes_nothing():
+    """A threshold is a specification, not a closure."""
+    from canine_onc.escape import the_threshold_each_open_row_must_clear as f
+
+    r = f()
+    assert r["this_was_computed_not_asserted"] is True
+    assert r["routes_closed_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0

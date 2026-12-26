@@ -5394,6 +5394,10 @@ from canine_onc.escape.the_three_bars_that_were_missing import (
     the_default_is_maximal_for_two_and_unjustified_for_one,
     the_tolerance_histiocytic_sarcoma_actually_has,
 )
+from canine_onc.escape.the_threshold_each_open_row_must_clear import (
+    CRITICAL_COMPARTMENT_ACCESS,
+    the_threshold_each_open_row_must_clear,
+)
 from canine_onc.escape.the_thyroid_carcinoma_open_routes_have_aggressive_closure_paths import (
     build_thyroid_carcinoma_translational_ledger,
     the_thyroid_carcinoma_paths_claim,
@@ -6007,6 +6011,7 @@ __all__ = [
     "CO_ADMINISTERED_CSF_HALF_LIVES_HOURS",
     "CO_EXTENSION_IS_LOAD_BEARING",
     "CREDITING_THE_CSF_FACING_PART_IS_THE_RETRACTED_AVERAGING",
+    "CRITICAL_COMPARTMENT_ACCESS",
     "CR_DEPTH_LOGS",
     "CSF_PROTEIN_AT_DIAGNOSIS_MG_PER_L",
     "CSF_PROTEIN_AT_REANALYSIS_MG_PER_L",
@@ -10006,6 +10011,7 @@ __all__ = [
     "the_three_objections_are_dissolved",
     "the_three_predictions",
     "the_three_transfers",
+    "the_threshold_each_open_row_must_clear",
     "the_thyroid_carcinoma_paths_claim",
     "the_tolerance_histiocytic_sarcoma_actually_has",
     "the_trained_axis_meets_its_range",

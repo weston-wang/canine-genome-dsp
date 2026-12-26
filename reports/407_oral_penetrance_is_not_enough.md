@@ -52,3 +52,9 @@ The osimertinib figure is cross-species and for one molecule in one target class
 > mechanism is **duty, not route** — which this engine has no term for. No arm was
 > added to any catalogue, and lymphoma's row stays open. Report 408 also confirms by
 > ablation that neither surviving closure needed the arm: both rest on radiation.
+
+> **Quantified by report 418.** The required intracranial potencies here become required
+> *compartment access*: hemangiosarcoma 0.4454, lymphoma 0.4724, melanoma 0.5073 — **21–24× the
+> measured 0.021 anchor**. That rules out a better small molecule as the route and leaves a cell
+> product (measured 0.50) or administration into the compartment. Histiocytic sarcoma does not
+> close even at access 1.0.
