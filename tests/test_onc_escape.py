@@ -48338,3 +48338,62 @@ def test_415_five_trap_shapes_each_of_which_would_have_grounded_falsely():
     assert r["the_retrieval_step_is_a_string_match"] is True
     assert r["what_makes_it_evidence_is_reading_each_result"] is True
     assert r["rows_whose_closure_status_this_changes"] == 0
+
+
+def test_416_thyroid_grounds_on_two_confirmed_dogs():
+    """Histopathological confirmation beats mammary's one dog, not pulmonary's two necropsies."""
+    from canine_onc.escape import the_exhaustive_sweep_and_the_canine_efflux_barrier as f
+
+    r = f()
+    assert r["thyroid_dogs_with_histopathological_confirmation"] == 2
+    assert r["thyroid_verdict"] == "grounded"
+
+
+def test_416_hepatocellular_is_the_one_exhaustive_negative():
+    """Every record read, no canine case, and six of the eight were traps."""
+    from canine_onc.escape import the_exhaustive_sweep_and_the_canine_efflux_barrier as f
+
+    r = f()
+    assert r["hepatocellular_sweep_is_exhaustive"] is True
+    assert r["hepatocellular_canine_cases_found"] == 0
+    assert r["hepatocellular_traps"] < r["hepatocellular_records_read"]
+    # and thyroid's sweep is reported as thorough but NOT exhaustive
+    assert r["thyroid_sweep_is_exhaustive"] is False
+    assert r["thyroid_records_read"] < r["thyroid_records_total"]
+
+
+def test_416_the_trap_catalogue_reaches_nine_shapes():
+    """Sweeping two organs to the last record raised the measured rate, not lowered it."""
+    from canine_onc.escape import THE_LATER_TRAP_SHAPES as later
+    from canine_onc.escape import the_exhaustive_sweep_and_the_canine_efflux_barrier as f
+
+    r = f()
+    assert len(later) == 4
+    assert r["trap_shapes_now_catalogued"] == 9
+    assert r["sweeping_harder_raised_the_trap_rate"] is True
+
+
+def test_416_the_canine_efflux_barrier_is_presence_not_magnitude():
+    """Three antibodies, canine brain capillary endothelium -- and no route moves on it."""
+    from canine_onc.escape import the_exhaustive_sweep_and_the_canine_efflux_barrier as f
+
+    r = f()
+    assert r["the_efflux_evidence_is_canine"] is True
+    assert r["efflux_antibodies_agreeing"] == 3
+    assert r["it_establishes_presence_not_magnitude"] is True
+    assert r["it_closes_a_route"] is False
+    assert r["it_reopens_a_route"] is False
+
+
+def test_416_every_carcinoma_row_has_an_organ_level_verdict():
+    """Three grounded, five negative, none left over, and the class ceiling is resolved."""
+    from canine_onc.escape import THE_CARCINOMA_ROWS_AT_CLOSE as verdicts
+    from canine_onc.escape import the_exhaustive_sweep_and_the_canine_efflux_barrier as f
+
+    r = f()
+    assert len(verdicts) == 8
+    assert len(r["carcinoma_rows_grounded_at_organ_level"]) == 3
+    assert len(r["carcinoma_rows_negative"]) == 5
+    assert r["carcinoma_rows_without_a_verdict"] == 0
+    assert r["the_class_ceiling_is_resolved"] is True
+    assert r["routes_closed_by_this_report"] == 0

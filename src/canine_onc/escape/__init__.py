@@ -4872,6 +4872,11 @@ from canine_onc.escape.the_evidence_axis_is_over_represented_not_idle import (
     the_over_representation_claim,
     what_this_swap_test_does_not_establish,
 )
+from canine_onc.escape.the_exhaustive_sweep_and_the_canine_efflux_barrier import (
+    THE_CARCINOMA_ROWS_AT_CLOSE,
+    THE_LATER_TRAP_SHAPES,
+    the_exhaustive_sweep_and_the_canine_efflux_barrier,
+)
 from canine_onc.escape.the_ferroptosis_defence_is_redundant import (
     A_COMPLETE_COMBINATION_IS_FIVE_AGENTS,
     COVERAGE_IS_A_CONJUNCTION_AND_RESISTANCE_IS_A_DISJUNCTION,
@@ -6834,6 +6839,7 @@ __all__ = [
     "THE_CANINE_CYTARABINE_SERIES",
     "THE_CANINE_DATUM_IS_IN_THE_PACKAGE_AND_UNCITED",
     "THE_CAP_IS_NOT_WRONG_IT_IS_UNAPPLIED_ACROSS_REPETITION",
+    "THE_CARCINOMA_ROWS_AT_CLOSE",
     "THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT",
     "THE_CATALOGUE_MOST_POTENT_ARM",
     "THE_CEILING_IS_ONE_BY_IDENTITY",
@@ -6979,6 +6985,7 @@ __all__ = [
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
     "THE_KINETIC_TERM_IS_NOT_THE_BINDING_ONE",
     "THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER",
+    "THE_LATER_TRAP_SHAPES",
     "THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS",
     "THE_LICENSED_PROGRAM_NEVER_CLOSED_THEM",
     "THE_LICENSED_TIER_CARRIES_THE_LARGER_EXPOSURE",
@@ -9641,6 +9648,7 @@ __all__ = [
     "the_estimator_is_the_wrong_one",
     "the_every_disease_forward_claim",
     "the_exact_tie",
+    "the_exhaustive_sweep_and_the_canine_efflux_barrier",
     "the_experiment_that_settles_it",
     "the_experiment_that_settles_the_injected_arm",
     "the_experiment_that_settles_the_potency",

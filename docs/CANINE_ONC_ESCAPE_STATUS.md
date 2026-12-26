@@ -12911,3 +12911,33 @@ FIVE TRAP SHAPES, each of which would have produced a false grounding:
 The retrieval step IS a string match -- five times in eight organs. What makes it evidence is
 reading each result and asking what the primary was and which animal it was in. No hit becomes a
 grounding without someone reading it.
+
+## Report 416 — thyroid grounded, hepatocellular exhaustive, and the canine efflux barrier
+
+THYROID is GROUNDED at organ level: two dogs (14-y American Eskimo, 14-y Maltese) with thalamic
+syndromes, MRI showing multiple intracranial masses including the pituitary, both
+HISTOPATHOLOGICALLY confirmed as intracranial metastases of thyroid cancer (PMID 17381771). The
+authors note it was the first report of the pattern in dogs but may not be uncommon. Bonus,
+outside the 22: a renal interstitial cell tumour with right cerebral hemisphere metastasis plus a
+separate pulmonary carcinoma in one Labrador (PMID 32875960).
+
+HEPATOCELLULAR is NEGATIVE and EXHAUSTIVE: all 8 records read, no canine case, 6 of 8 traps. The
+only row in this arc whose literature was examined in full.
+
+FOUR MORE TRAP SHAPES, taking report 415's five to NINE: IMAGING SUBJECT (the canine brain is the
+scanned animal, the tumour a rabbit model, PMID 34815501); TRANSGENE PROVENANCE (mice, indexed to
+Dogs because the transgene is canine beta-glucuronidase, PMID 19866493); ORGAN MENTIONED AS NORMAL
+(the thyroid appears only as "normal in size", PMID 21937056); WRONG SPECIES AGAIN (ferrets, dogs
+as comparative reference, PMID 15053928). Trap rates 6/8 and 7/9 -- sweeping harder RAISED the
+rate.
+
+THE KEPT DISCARD: P-glycoprotein immunolabelled in CAPILLARY ENDOTHELIAL CELLS OF THE CANINE
+BRAIN by all three monoclonal antibodies to different epitopes (PMID 8885180). Every open row's
+deficit is delivery and report 414 could only quantify efflux in knockout MICE; this is the
+barrier observed IN DOG BRAIN. PRESENCE, NOT MAGNITUDE -- an IHC label is not a free-brain
+concentration. Closes no route, reopens none; moves the canine efflux barrier from assumed to
+observed.
+
+ALL EIGHT CARCINOMA ROWS NOW HAVE AN ORGAN-LEVEL VERDICT: grounded = mammary, pulmonary, thyroid;
+negative = urothelial, oral SCC, AGASACA, gastric-intestinal, hepatocellular. The class ceiling
+from reports 410-411 is fully resolved.

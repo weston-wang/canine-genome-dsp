@@ -40,3 +40,10 @@ Five of the eight organs returned a hit that looked like a canine brain metastas
 ## Limitations
 
 Thyroid and hepatocellular were searched but not swept; a case may sit outside the top results. The mammary grounding is one dog, the pulmonary grounding two. Four negatives rest on one- and two-record literatures — weak evidence of absence, and recorded as weaker than the 235-dog refutation rather than equal. No row's closure status changes: the compartment these rows are charged still rests on the ungraded seeding constant report 413 could not replace.
+
+> **Finished by report 416.** The two rows left as *searched without result* are settled: thyroid
+> **grounds** on two histopathologically confirmed dogs, and hepatocellular is **negative with all
+> eight of its records read** — the arc's only exhaustive sweep. The five trap shapes named here
+> became **nine**, and the trap rate went *up* under harder sweeping (6/8 and 7/9). One discarded
+> hit held P-glycoprotein in canine brain capillary endothelium — the arc's only canine efflux
+> evidence, presence without magnitude.
