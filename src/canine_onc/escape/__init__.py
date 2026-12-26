@@ -4775,6 +4775,10 @@ from canine_onc.escape.the_bar_is_corroborated_from_below import (
     RelapseUnderTherapy,
     the_bar_is_corroborated_from_below,
 )
+from canine_onc.escape.the_canine_trials_decide_against_closure import (
+    THE_CANINE_CHECKPOINT_TRIALS,
+    the_canine_trials_decide_against_closure,
+)
 from canine_onc.escape.the_closure_condition_is_specified_not_met import (
     A_SMALL_REQUIREMENT_IS_STILL_UNMET,
     THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET,
@@ -6894,6 +6898,7 @@ __all__ = [
     "THE_BYPASS_NEEDS_THE_CELLS_IN_A_DISH",
     "THE_CANINE_CAR_T_MANUFACTURE",
     "THE_CANINE_CD47_LITERATURE_IS_ONE_PAPER",
+    "THE_CANINE_CHECKPOINT_TRIALS",
     "THE_CANINE_CYTARABINE_SERIES",
     "THE_CANINE_DATUM_IS_IN_THE_PACKAGE_AND_UNCITED",
     "THE_CAP_IS_NOT_WRONG_IT_IS_UNAPPLIED_ACROSS_REPETITION",
@@ -9563,6 +9568,7 @@ __all__ = [
     "the_canine_arm_refutes_the_opsonin_premise",
     "the_canine_fc_constructs",
     "the_canine_refutation",
+    "the_canine_trials_decide_against_closure",
     "the_carried_blockade_claim",
     "the_carried_route_is_the_minor_contributor",
     "the_case_census",

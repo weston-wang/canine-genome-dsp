@@ -13342,3 +13342,41 @@ disease-specific or manufactured.
 CLEARED IS NOT CLOSED. The cell figure is a class access for an ADMINISTERED cell product, and report
 425 showed such data price ARRIVAL rather than KILL. A threshold met by an arrival figure is not a
 route closed by a kill measurement. Rows closed: 0.
+
+## Report 429 — the canine trials decide, and they decide against closure
+
+THE FUNCTION TERM IS NO LONGER UNMEASURED. Three canine clinical studies of the chimeric anti-PD-L1
+antibody report response data, and THE EVIDENCE ARGUES AGAINST CLOSURE FOR NINE OF THE ELEVEN
+UNDETERMINED ROWS. This report exists because the standing instruction was to finish all 22 by closing
+the remaining rows; the closing evidence was searched for, found and read, and IT DOES NOT CLOSE THEM.
+
+WHAT THE TRIALS REPORT. Pilot at 2 or 5 mg/kg q2w: 1 of 7 oral malignant melanomas and 1 of 2
+undifferentiated sarcomas responded (PMID 28827658). Twenty-nine dogs with PULMONARY METASTATIC OMM:
+median survival 143 DAYS AGAINST 54 for a historical control, one complete response among the 13 with
+measurable disease, adverse events any grade in 15 of 29 (PMID 33580183). Twelve dogs with assorted
+advanced tumours: of 8 with target disease by canine criteria, TWO PARTIAL RESPONSES, ORR 25.0 per
+cent, CI 3.2-65.1 (PMID 37792729). POOLED: FIVE OBJECTIVE RESPONSES IN THIRTY DOGS WITH MEASURABLE
+DISEASE. A 2024 review calls the efficacy of caninised antibodies SUBOPTIMAL (PMID 38893123).
+
+WHY IT ARGUES AGAINST CLOSURE. Report 426's floors put nine of eleven rows at or above 0.4671 and four
+at or above 0.8286. The canine evidence IN DISEASE WHERE ACCESS IS NOT THE LIMIT -- oral, digital,
+pulmonary metastatic -- is a minority response in about one dog in six. A TERM THAT MUST REACH 0.83 IN
+THE BRAIN IS NOT SUPPORTED BY A SIXTH OF DOGS RESPONDING IN THE MOUTH AND LUNG. Nine rows resolve
+TOWARD OPEN.
+
+THE CATEGORY MISMATCH, STATED NOT HIDDEN. AN OBJECTIVE RESPONSE PROPORTION IS NOT THE FUNCTION TERM:
+one is the share of dogs whose tumours shrank radiographically, the other a per-day multiplier on
+kill. Substituting one for the other is THE SAME CLASS OF ERROR made earlier today with the radiation
+arm, and is refused. The trials support A DIRECTION, NOT A VALUE. No floor is declared met; no row is
+closed at any value.
+
+THE TWO THAT STAY UNDETERMINED: multiple myeloma 0.1119 and urothelial 0.1454, both BELOW the pooled
+proportion. Neither closed, for the mismatch. And the one transitional cell carcinoma treated WAS NOT
+AMONG THE RESPONDERS (those were a nasal adenocarcinoma and an osteosarcoma) -- a single
+non-responding dog prices nothing and is recorded because it is the only canine datum in that disease.
+
+LEDGER: one correction AGAINST closure. Five toward, five against. It came from being told to close
+the rows and finding evidence that does the opposite.
+
+LIMITATION: NONE OF THE THREE STUDIES TREATED INTRACRANIAL DISEASE. Open is the conservative default,
+not a refutation.

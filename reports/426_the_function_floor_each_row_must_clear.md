@@ -36,3 +36,11 @@ No row is closed and no verdict changes. **A floor is a requirement, not a satis
 ## Limitations
 
 Function is a **scalar standing in for a process that is not scalar**: Treg density, macrophage polarisation and IDO activity are distinct mechanisms collapsed into one multiplier, and no canine study resolves them into it. Arrival is fixed at a modality-class figure measured for an *administered* cell product, not for endogenous trafficking T cells. Route counts come from one seed at 128 draws and the bisection runs 16 iterations, so a floor is no more accurate than the engine beneath it. **The floors are thresholds in a model, not in a dog.**
+
+> **Decided by report 429, against closure.** Three canine clinical studies of the chimeric anti-PD-L1
+> antibody report **5 objective responses in 30 dogs with measurable disease (16.7%)**, with the
+> field's own review calling efficacy "suboptimal." Nine of these eleven floors sit at or above
+> 0.4671 — a term that must reach 0.83 in the brain is not supported by a sixth of dogs responding in
+> the mouth and lung. **Those nine resolve toward OPEN.** Multiple myeloma (0.1119) and urothelial
+> (0.1454) sit below the proportion and stay undetermined — and a response proportion is not this
+> model's function term, so no floor is declared met.

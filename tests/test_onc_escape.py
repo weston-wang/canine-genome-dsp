@@ -49277,3 +49277,80 @@ def test_428_cleared_is_not_closed():
     assert r["the_figure_prices_arrival_not_kill"] is True
     assert r["rows_closed_by_this_report"] == 0
     assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_429_the_canine_trials_are_pooled_faithfully():
+    """Five objective responders in thirty dogs with measurable disease, three studies."""
+    from canine_onc.escape import THE_CANINE_CHECKPOINT_TRIALS as t
+    from canine_onc.escape import the_canine_trials_decide_against_closure as f
+
+    r = f()
+    assert r["studies_pooled"] == 3
+    assert r["dogs_with_measurable_disease"] == 30
+    assert r["objective_responders"] == 5
+    assert r["observed_proportion"] == 0.1667
+    assert t["the_field_review_calls_efficacy"] == "suboptimal"
+    assert r["a_survival_signal_exists"] is True
+    assert r["but_against_a_historical_control"] is True
+
+
+def test_429_nine_floors_are_above_what_the_trials_observed():
+    """And the two below them are named, covering every floor report 426 computed."""
+    from canine_onc.escape import THE_FUNCTION_FLOORS
+    from canine_onc.escape import the_canine_trials_decide_against_closure as f
+
+    r = f()
+    assert r["n_pointing_against"] == 9
+    assert r["rows_still_undetermined"] == ["multiple_myeloma", "urothelial"]
+    assert r["n_still_undetermined"] == 2
+    assert r["they_cover_every_floor"] is True
+    assert r["n_pointing_against"] + r["n_still_undetermined"] == len(THE_FUNCTION_FLOORS)
+    assert all(
+        THE_FUNCTION_FLOORS[d] > r["observed_proportion"] for d in r["rows_the_evidence_points_against"]
+    )
+
+
+def test_429_a_response_proportion_is_not_the_function_term():
+    """The mismatch is stated, and no floor is declared met on it."""
+    from canine_onc.escape import the_canine_trials_decide_against_closure as f
+
+    r = f()
+    assert r["a_response_proportion_is_the_function_term"] is False
+    assert r["the_mismatch_is_stated_not_hidden"] is True
+    assert r["same_class_of_error_as_the_radiation_arm"] is True
+    assert r["so_they_support_a_direction_not_a_value"] is True
+    assert r["any_floor_declared_met"] is False
+    assert r["any_row_closed_at_any_value"] is False
+    assert r["rows_closed_by_this_report"] == 0
+
+
+def test_429_function_is_no_longer_wholly_unmeasured():
+    """Arrival was measured in report 425; this adds canine evidence on the conversion."""
+    from canine_onc.escape import the_canine_trials_decide_against_closure as f
+
+    r = f()
+    assert r["function_is_still_wholly_unmeasured"] is False
+    assert r["arrival_was_already_measured"] is True
+    assert r["no_study_treated_intracranial_disease"] is True
+    assert r["so_it_bounds_where_delivery_is_not_limiting"] is True
+
+
+def test_429_the_inconvenient_details_are_recorded():
+    """The one urothelial dog did not respond; the responders are named."""
+    from canine_onc.escape import the_canine_trials_decide_against_closure as f
+
+    r = f()
+    assert r["the_one_urothelial_dog_did_not_respond"] is True
+    assert set(r["the_responding_tumours"]) == {"nasal adenocarcinoma", "osteosarcoma"}
+    assert r["noted_only_so_it_is_not_discovered_later"] is True
+
+
+def test_429_the_ledger_evens_and_says_where_this_one_came_from():
+    """Five toward closure, five against; this one came from being told to close them."""
+    from canine_onc.escape import the_canine_trials_decide_against_closure as f
+
+    r = f()
+    assert r["corrections_toward_closure"] == 5
+    assert r["corrections_against_closure"] == 5
+    assert r["it_came_from_being_told_to_close_them"] is True
+    assert r["open_is_the_conservative_default_not_a_refutation"] is True
