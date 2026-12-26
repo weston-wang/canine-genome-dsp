@@ -49,3 +49,11 @@ Seven is the full route set for these rows. At this configuration the sanctuary 
 ## Limitations
 
 The delivered kill comes from the **two responding dogs of seven evaluable**; the other five did not respond and are not in the figure, so this is a responder-subset estimate and an **optimistic** one. Tumour-size reduction on MRI is converted to a per-day rate by assuming exponential kinetics over the full 8 weeks. Underlying growth is taken as the canine CNS bar rather than measured in those dogs. The platform is a stem cell carrying an oncolytic virus while the catalogue's cell arms are receptor-directed effectors, so applying its figure to them is a transfer within a modality class. Payload was detected in only 3 of 9 tumours at necropsy. **And a configuration that closes nothing is evidence about this catalogue and this engine, not proof that these diseases cannot be treated.**
+
+> **Report 432 runs the forward path this report named, and it works.** Administration *into* the
+> compartment — access 1.000 — closes **12 of 13 open rows by the cytotoxic arms alone**, 13 of 13 when
+> every systemic arm takes that route; the effector arms by that route close nothing, because the
+> cytotoxics carry the kill. The agents are licensed, the route has canine precedent and measured
+> canine CSF exposure, and report 421 supplies the schedule. **No row is promoted to closed:** 1.000
+> means *in* the compartment, intrathecal means *in CSF*, and report 422 calls most of these rows
+> parenchymal. It is a specification of what to build.

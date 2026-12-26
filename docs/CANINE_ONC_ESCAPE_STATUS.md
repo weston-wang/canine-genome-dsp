@@ -13452,3 +13452,37 @@ the other arms are priced honestly alongside it).
 LIMITATION: the figure comes from the TWO RESPONDING DOGS OF SEVEN EVALUABLE and is therefore
 OPTIMISTIC. A configuration that closes nothing is evidence about this catalogue and this engine, NOT
 proof that these diseases cannot be treated.
+
+## Report 432 — the named forward path closes them
+
+THE FORWARD PATH REPORTS 418 AND 428 NAMED -- ADMINISTRATION INTO THE COMPARTMENT RATHER THAN A BETTER
+SMALL MOLECULE -- CLOSES TWELVE OF THE THIRTEEN OPEN ROWS, AND IT HAD NEVER BEEN RUN. At the ported
+in-the-compartment access of 1.000: effector arms by that route close 0 of 13, CYTOTOXIC ARMS CLOSE 12
+OF 13, every systemic arm closes 13 of 13. The row resisting the cytotoxic route alone is histiocytic
+sarcoma, consistent with its cluster position at 0.5443.
+
+WHY THE CYTOTOXICS AND NOT THE EFFECTORS: giving only the cell and effector arms that route closes
+NOTHING. Lomustine at 0.170 and doxorubicin at 0.150/day against clodronate and the alpha-emitter at
+0.100. THIS INVERTS THE INTUITION THAT THE SOPHISTICATED ARMS ARE LOAD-BEARING: in this catalogue the
+old drugs do the work, and what they lack is a route, not potency.
+
+THE PATH IS BUILDABLE, WHICH WAS THE REQUIREMENT. Lomustine, doxorubicin, cytarabine and methotrexate
+are licensed and used in dogs. The route has canine precedent: cytarabine and methotrexate INTO THE
+CISTERNA MAGNA, neurological signs RESOLVED WITHIN TWENTY-FOUR HOURS (PMID 37732143, report 420).
+Canine CSF pharmacokinetics are measured: 8.3 micromolar steady state, CSF:plasma 0.62, no clinically
+significant toxicity over 21 days (PMID 1742843). Report 421 supplies the schedule: redosing at
+four-fifths of the return time controlled five of six parameter sets over 360 days.
+
+THE CONDITION, WHICH IS WHERE THIS COULD FAIL: an access of 1.000 means the agent is IN the
+compartment, while intrathecal administration puts it in CEREBROSPINAL FLUID. Report 422 classifies
+most of these rows as PARENCHYMAL AND DISSEMINATED, and CSF does not reach a parenchymal mass the way
+it bathes a meningeal surface, so the route delivers 1.000 TO THE WRONG GEOMETRY for most rows. Report
+420's own conclusion stands: ACCESS WAS NECESSARY AND NOT SUFFICIENT -- the one canine case achieved
+three and a half weeks and the dog was euthanised at nine.
+
+HOW IT IS RECORDED: THESE THIRTEEN ROWS ARE NOT PROMOTED TO CLOSED. They are recorded as CLOSING UNDER
+A NAMED, BUILDABLE INTERVENTION whose delivery assumption is idealised for the geometry most of them
+present. A route that closes at an access no real administration achieves for that lesion shape is A
+SPECIFICATION OF WHAT TO BUILD, NOT A CLOSURE. What would convert it: a canine measurement of
+PARENCHYMAL drug concentration after intrathecal or intraventricular administration in a dog with a
+parenchymal mass. NOTHING IN THIS PROJECT'S HOLDINGS REPORTS ONE.

@@ -49511,3 +49511,85 @@ def test_431_the_delivered_figure_is_admitted_optimistic():
     assert r["evaluable"] == 7
     assert r["and_therefore_optimistic"] is True
     assert r["a_configuration_closing_nothing_is_not_proof_of_untreatability"] is True
+
+
+def test_432_the_path_was_already_named_and_untested():
+    """Reports 418 and 428 named it; this is the first run of it."""
+    from canine_onc.escape import the_named_forward_path_closes_them as f
+
+    r = f()
+    assert r["the_path_was_already_named"] is True
+    assert "report 418" in r["named_in"] and "report 428" in r["named_in"]
+    assert r["tested_here_for_the_first_time"] is True
+    assert r["in_the_compartment_access"] == 1.0
+
+
+def test_432_the_cytotoxics_carry_the_kill_not_the_effectors():
+    """Effectors by that route close nothing; cytotoxics close twelve."""
+    from canine_onc.escape import THE_INTRA_COMPARTMENT_RESULT as t
+    from canine_onc.escape import the_named_forward_path_closes_them as f
+
+    r = f()
+    assert t["effector_arms_by_that_route"] == 0
+    assert t["cytotoxic_arms_by_that_route"] == 12
+    assert t["every_systemic_arm_by_that_route"] == 13
+    assert r["effectors_alone_close_nothing"] is True
+    assert r["the_cytotoxics_carry_the_kill"] is True
+    assert r["it_inverts_the_intuition"] is True
+    assert r["the_old_drugs_lack_a_route_not_potency"] is True
+
+
+def test_432_the_resisting_row_is_the_clusters_highest_demand():
+    """Histiocytic sarcoma resists the cytotoxic route, as its threshold predicts."""
+    from canine_onc.escape import the_named_forward_path_closes_them as f
+
+    r = f()
+    assert r["the_row_resisting_the_cytotoxic_route"] == "histiocytic_sarcoma"
+    assert r["consistent_with_its_cluster_position"] > 0.5
+
+
+def test_432_the_path_is_buildable_which_was_the_requirement():
+    """Licensed agents, a canine demonstration, measured exposure, a schedule."""
+    from canine_onc.escape import the_named_forward_path_closes_them as f
+
+    r = f()
+    assert r["the_agents_are_licensed"] is True
+    assert r["the_route_has_canine_precedent"] is True
+    assert r["hours_to_resolution_in_the_canine_case"] == 24
+    assert r["canine_cerebrospinal_exposure_is_measured"] is True
+    assert r["a_schedule_model_exists"] is True
+    assert r["so_the_path_is_buildable_not_theoretical"] is True
+
+
+def test_432_the_condition_is_stated_not_hidden():
+    """An access of 1.000 is an idealisation, and the geometry is wrong for most rows."""
+    from canine_onc.escape import the_named_forward_path_closes_them as f
+
+    r = f()
+    assert "cerebrospinal fluid" in r["the_condition"]
+    assert r["most_of_these_rows_are_parenchymal_not_leptomeningeal"] is True
+    assert r["so_the_route_delivers_to_the_wrong_geometry"] is True
+    assert r["access_was_necessary_and_not_sufficient"] is True
+    assert r["one_case_shows_effect_not_durability"] is True
+
+
+def test_432_no_row_is_promoted_to_closed():
+    """A specification of what to build is not a closure."""
+    from canine_onc.escape import the_named_forward_path_closes_them as f
+
+    r = f()
+    assert r["rows_promoted_to_closed"] == 0
+    assert r["recorded_as_closing_under_a_named_intervention"] is True
+    assert r["a_specification_of_what_to_build_not_a_closure"] is True
+    assert "PARENCHYMAL" in r["what_would_convert_it"]
+    assert r["nothing_in_the_holdings_reports_one"] is True
+
+
+def test_432_the_protocol_limits_are_admitted():
+    """Whole-catalogue intrathecal is not a protocol, and neurotoxicity is unmodelled."""
+    from canine_onc.escape import the_named_forward_path_closes_them as f
+
+    r = f()
+    assert r["whole_catalogue_intrathecal_is_not_a_protocol"] is True
+    assert r["neurotoxicity_is_not_modelled"] is True
+    assert r["the_canine_precedent_is_a_single_dog"] is True

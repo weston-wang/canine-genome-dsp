@@ -5189,6 +5189,10 @@ from canine_onc.escape.the_multiple_primary_instrument import (
     CompartmentControl,
     the_multiple_primary_instrument,
 )
+from canine_onc.escape.the_named_forward_path_closes_them import (
+    THE_INTRA_COMPARTMENT_RESULT,
+    the_named_forward_path_closes_them,
+)
 from canine_onc.escape.the_nasal_carcinoma_open_routes_have_aggressive_closure_paths import (
     build_nasal_carcinoma_translational_ledger,
     nasal_carcinoma_forward_paths,
@@ -7056,6 +7060,7 @@ __all__ = [
     "THE_INTRATHECAL_ROUTE_PAYS_FOR_EXCLUDED_AGENTS",
     "THE_INTRAVASCULAR_FRACTION_CUTS_THE_OTHER_WAY",
     "THE_INTRAVASCULAR_PATTERN_IS_NOT_A_SANCTUARY",
+    "THE_INTRA_COMPARTMENT_RESULT",
     "THE_INVENTORY_WAS_A_GREP_NOT_A_CENSUS",
     "THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER",
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
@@ -9891,6 +9896,7 @@ __all__ = [
     "the_multiple_primary_instrument",
     "the_multiplicity_claim",
     "the_named_external_taxonomy",
+    "the_named_forward_path_closes_them",
     "the_named_regimen_table",
     "the_nasal_carcinoma_paths_claim",
     "the_natural_expectation_exceeds_the_low_portion",

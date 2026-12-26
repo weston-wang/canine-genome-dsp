@@ -76,3 +76,11 @@ The thresholds are properties of *this* engine and inherit its assumptions, incl
 > access of **0.5443**, joining this report's own cluster as its fourth and highest member
 > (0.4454 / 0.4724 / 0.5073 / 0.5443, spanning 22% across a nearly fourfold bar range) — which
 > strengthens the "property of the compartment, not of the disease" argument rather than weakening it.
+
+> **Report 432 runs the forward path this report named, and it works.** Administration *into* the
+> compartment — access 1.000 — closes **12 of 13 open rows by the cytotoxic arms alone**, 13 of 13 when
+> every systemic arm takes that route; the effector arms by that route close nothing, because the
+> cytotoxics carry the kill. The agents are licensed, the route has canine precedent and measured
+> canine CSF exposure, and report 421 supplies the schedule. **No row is promoted to closed:** 1.000
+> means *in* the compartment, intrathecal means *in CSF*, and report 422 calls most of these rows
+> parenchymal. It is a specification of what to build.
