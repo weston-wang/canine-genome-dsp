@@ -4909,6 +4909,12 @@ from canine_onc.escape.the_forward_paths_cover_every_disease import (
     the_every_disease_forward_claim,
     what_the_every_disease_map_does_not_establish,
 )
+from canine_onc.escape.the_frequencies_exist_after_all import (
+    THE_BRAIN_METASTASIS_SERIES,
+    THE_HAEMANGIOSARCOMA_NECROPSY_SERIES,
+    MembershipVerdict,
+    the_frequencies_exist_after_all,
+)
 from canine_onc.escape.the_frontier_is_selective_under_a_label_shuffle_null import (
     build_lymphoma_combination_engine,
     label_shuffle_null,
@@ -6794,6 +6800,7 @@ __all__ = [
     "THE_BOOLEAN_HAS_NO_CORRECT_VALUE",
     "THE_BOUND_IS_A_FLOOR_NOT_A_CEILING",
     "THE_BRAIN_HAD_A_WINDOW_ALL_ALONG",
+    "THE_BRAIN_METASTASIS_SERIES",
     "THE_BRAKE_AMPLIFIES_A_BASAL_ENHANCEMENT_BY_EXACTLY_ITS_FOLD",
     "THE_BRAKE_IS_DISTAL_NOT_PROXIMAL",
     "THE_BURDEN_AXIS_IS_CIRCULAR",
@@ -6919,6 +6926,7 @@ __all__ = [
     "THE_GLOBAL_CAPACITY_READING_CLEARS_AT_THE_REALISED_INDUCTION",
     "THE_GLYMPHATIC_ROUTE_IS_COEXTENSIVE_WITH_THE_TARGET",
     "THE_GRADES_WERE_TRANSCRIBED_NOT_JUDGED",
+    "THE_HAEMANGIOSARCOMA_NECROPSY_SERIES",
     "THE_HAEMOPHAGOCYTIC_ANCHOR",
     "THE_HAEMOPHAGOCYTIC_ANCHOR_IS_CORROBORATED",
     "THE_HARDEST_ROW_IS_THE_ONE_WITH_THE_HIGHEST_BAR",
@@ -7496,6 +7504,7 @@ __all__ = [
     "MeasuredCompartmentRatio",
     "MeasuredInput",
     "MechanismEvidence",
+    "MembershipVerdict",
     "MetaAnalyticCourse",
     "MetabolicDependency",
     "MigrationChain",
@@ -9630,6 +9639,7 @@ __all__ = [
     "the_four_term_conjunction",
     "the_fourth_detector_keys_on_an_absolute_scale_too",
     "the_fraction_was_measured_all_along",
+    "the_frequencies_exist_after_all",
     "the_gap_is_in_the_literature_not_the_search",
     "the_gap_is_one_quantity_with_four_mechanisms_against_it",
     "the_gap_is_structural_not_parametric",

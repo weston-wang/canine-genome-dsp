@@ -66,3 +66,9 @@ Modality is read from each arm's catalogue name, so an unusually named arm is pr
 > documented canine case either **arises in** the compartment or reaches it by
 > **contiguous extension**. Correcting that closes nasal carcinoma (7 routes → 0) and
 > rescues nothing else, taking the corrected-access headline to 3 of 22.
+
+> **Advanced by report 410.** The per-disease canine brain-involvement frequencies named
+> above as missing are published. They **ground** hemangiosarcoma and melanoma (taking
+> grounded memberships to 6 of 7), **refute** osteosarcoma, mast cell tumour and multiple
+> myeloma, which appear nowhere in a 58-dog brain-metastasis series, and leave CTVT,
+> insulinoma and phaeochromocytoma undecided as too rare for absence to count.

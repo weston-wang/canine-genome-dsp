@@ -44,3 +44,9 @@ A nasal-carcinoma radiation plan that spares the brain would void this closure f
 ## Limitations
 
 Crediting the field for contiguity assumes the planned volume includes the intracranial extension — ordinary practice for definitive-intent treatment of cribriform invasion, but a **planning assumption, not a measurement**. The 0.20/day potency is the catalogue's systemic figure and its applicability to the intracranial portion is assumed. Three of seven memberships are still clinical judgement.
+
+> **Advanced by report 410.** The per-disease canine brain-involvement frequencies named
+> above as missing are published. They **ground** hemangiosarcoma and melanoma (taking
+> grounded memberships to 6 of 7), **refute** osteosarcoma, mast cell tumour and multiple
+> myeloma, which appear nowhere in a 58-dog brain-metastasis series, and leave CTVT,
+> insulinoma and phaeochromocytoma undecided as too rare for absence to count.

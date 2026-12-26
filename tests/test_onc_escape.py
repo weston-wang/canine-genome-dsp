@@ -47991,3 +47991,60 @@ def test_409_only_a_contiguous_compartment_is_field_coverable():
         if kind.mechanism == "seeded through the circulation":
             assert kind.an_external_field_can_cover_it is False
     assert r["all_closures_rest_on_radiation"] is True
+
+
+def test_410_the_frequencies_ground_two_memberships_and_refute_three():
+    """Canine series decide six of seven; only leukemia stays clinical judgement."""
+    from canine_onc.escape import the_frequencies_exist_after_all as f
+
+    r = f()
+    assert r["the_quantity_i_called_missing_is_published"] is True
+    assert r["memberships_grounded"] == ("hemangiosarcoma", "melanoma")
+    assert r["memberships_refuted"] == ("osteosarcoma", "mct", "multiple_myeloma")
+    assert r["memberships_left_undecided"] == ("ctvt", "insulinoma", "pheochromocytoma")
+    assert r["route_memberships_now_grounded_of_seven"] == 6
+    assert r["still_clinical_judgement"] == ("leukemia",)
+
+
+def test_410_a_refutation_is_not_a_promotion():
+    """Refuted rows were never open; their closure's basis improves, its verdict does not."""
+    from canine_onc.escape import the_frequencies_exist_after_all as f
+
+    r = f()
+    assert r["rows_this_report_promotes_from_open_to_closed"] == 0
+    assert r["the_refuted_rows_rest_on_a_grounded_negative_not_an_assertion"] is True
+    assert r["their_open_routes_were_entirely_compartment_driven"] is True
+    # the refutation rests on the named histotypes accounting for the whole series
+    whole = 1.0
+    assert r["named_histotypes_account_for_the_whole_series"] == whole
+
+
+def test_410_the_necropsy_series_supplies_the_denominator():
+    """Composition is not incidence; only the necropsy series has a true denominator."""
+    from canine_onc.escape import THE_BRAIN_METASTASIS_SERIES
+    from canine_onc.escape import THE_HAEMANGIOSARCOMA_NECROPSY_SERIES as necropsy
+    from canine_onc.escape import the_frequencies_exist_after_all as f
+
+    r = f()
+    assert r["brains_involved_without_clinical_signs"] == 8.0
+    assert r["most_involved_brains_were_silent"] is True
+    assert (
+        necropsy["with_brain_metastases"] > necropsy["with_brain_metastases_and_clinical_signs"]
+    )
+    # haemangiosarcoma leads the metastatic series and is confirmed at necropsy
+    assert THE_BRAIN_METASTASIS_SERIES["haemangiosarcoma"] > THE_BRAIN_METASTASIS_SERIES["melanoma"]
+    assert THE_BRAIN_METASTASIS_SERIES["alive_at_three_months"] > (
+        THE_BRAIN_METASTASIS_SERIES["alive_at_six_months"]
+    )
+
+
+def test_410_undecided_is_not_refuted():
+    """Absence of a rare tumour from 58 cases says little, and is not claimed as refutation."""
+    from canine_onc.escape import MembershipVerdict
+
+    rare = MembershipVerdict("ctvt", False, False)
+    common = MembershipVerdict("osteosarcoma", False, True)
+    present = MembershipVerdict("melanoma", True, True)
+    assert rare.verdict == "undecided"
+    assert common.verdict == "refuted"
+    assert present.verdict == "grounded"

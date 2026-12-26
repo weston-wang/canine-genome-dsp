@@ -4539,6 +4539,29 @@
       "report": "reports/335_the_forward_tier_is_not_a_uniform_block.md",
       "summary": "All six forward candidate arms now carry canine citations (four had none). Ablation across 22 diseases: the checkpoint arm closes 80 of 119 open routes alone but is redundant; the triple adhesion blocker is the only load-bearing arm, and its canine anchor is normal-progenitor mobilisation, not tumour de-adhesion."
     },
+    "the_frequencies_exist_after_all": {
+      "claim_level": "completed",
+      "limitations": "The 58-dog series gives composition, not incidence; only the 1989 haemangiosarcoma necropsy series has a true denominator, in one disease. Metastasis was presumed on imaging in many of the 58.",
+      "memberships_grounded": [
+        "hemangiosarcoma",
+        "melanoma"
+      ],
+      "memberships_refuted": [
+        "osteosarcoma",
+        "mct",
+        "multiple_myeloma"
+      ],
+      "memberships_undecided": [
+        "ctvt",
+        "insulinoma",
+        "pheochromocytoma"
+      ],
+      "not_settled": "Carcinoma is not resolved to an organ of origin, so the carcinoma rows stand as they were. CTVT, insulinoma and pheochromocytoma are too rare for absence from 58 cases to carry weight.",
+      "route_memberships_grounded": "6 of 7; only leukemia remains clinical judgement.",
+      "rows_promoted_from_open_to_closed": 0,
+      "what": "The per-disease canine brain-involvement frequencies reports 406-409 each named as missing are published; I had searched with the wrong terms. 58-dog brain-metastasis series (PMID 40454864): haemangiosarcoma 53.4%, carcinoma 27.6% unresolved to organ, melanoma 12.1%, undifferentiated sarcoma 6.9%, the four accounting for the whole series; median survival after brain metastasis 3 days. Necropsy denominator (PMID 2585369): 12/85 haemangiosarcoma dogs (14.2%) with brain metastases, 8 of the 12 silent, pulmonary metastasis OR 8.31.",
+      "why_refutation_is_not_promotion": "The refuted rows were never open. Their open-route sets were entirely compartment-driven and close when the compartment is reachable, so the BASIS of their closure improves from an ungrounded assertion to a grounded negative while the verdict is unchanged."
+    },
     "the_gap_is_in_the_literature_not_the_search": {
       "claim_level": "proposed",
       "report": "reports/362_the_gap_is_in_the_literature_not_the_search.md",

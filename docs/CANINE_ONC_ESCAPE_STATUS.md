@@ -12765,3 +12765,24 @@ primary intracranial. One row closes, three do not, and that asymmetry is the ev
 
 Corrected-access headline 2/22 -> 3/22. Open: hemangiosarcoma, histiocytic sarcoma, lymphoma,
 melanoma. All three closures rest on radiation.
+
+## Report 410 — the per-disease frequencies, found
+
+The quantity reports 406-409 each named as missing is published. A 58-dog canine brain-metastasis
+series (PMID 40454864) gives primary histotype composition: haemangiosarcoma 53.4%, carcinoma
+27.6% (unresolved to organ), melanoma 12.1%, undifferentiated sarcoma 6.9% -- the four accounting
+for the whole series. Median survival after brain metastasis was 3 days. A necropsy series of 85
+haemangiosarcoma dogs with gross brain examination (PMID 2585369) supplies a true denominator:
+12/85 (14.2%) with brain metastases, and 8 of those 12 silent.
+
+Grounded: hemangiosarcoma and melanoma, with the mechanism confirmed as circulatory seeding and
+pulmonary metastasis as antecedent risk (OR 8.31). Six of seven memberships are now grounded;
+only leukemia remains clinical judgement.
+
+Refuted: osteosarcoma, mast cell tumour, multiple myeloma -- absent from the whole series, and
+common enough in dogs that absence is informative. Their open-route sets were entirely
+compartment-driven and close when the compartment is reachable, so their closures now rest on a
+grounded negative rather than an ungrounded assertion. No row is promoted from open to closed.
+
+Undecided, not refuted: ctvt, insulinoma, pheochromocytoma -- too rare for absence from 58 cases
+to carry weight. Carcinoma is unresolved to organ, so the carcinoma rows stand as they were.
