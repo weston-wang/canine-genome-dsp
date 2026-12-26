@@ -59,3 +59,10 @@ The two readings bracket a continuum and the truth need not sit at either end; a
 > payload found in 3 of 9 tumours at necropsy — so the asserted absence of canine cell-product brain
 > delivery was too strong. Both measure **arrival, not kill**: the arriving infiltrate is Treg-rich
 > and M2-polarised. Access decomposes as **arrival × function**, and only arrival is measured.
+
+> **Priced by report 426.** Sweeping the function term reproduces this partition by an independent
+> route and gives each undetermined row a number: **multiple myeloma 0.1119 → melanoma 0.8819**, a
+> 7.88× span. But eleven rows yield only **six distinct floors**, every tie group shares one growth
+> bar, and the four rows at 0.8286 differ **more than twofold in base kill** yet share a floor to
+> four decimals — so the differentiation is real and weaker than it looks. A floor is a requirement,
+> not a satisfaction of one.

@@ -44,3 +44,10 @@ Two corrections here, **both toward closure**: the antibody lower bound falls, a
 ## Limitations
 
 Every tumour in all three studies is a **primary intracranial glioma, not a metastasis**. Report 422's geometry classes agree — both parenchymal — but a primary glioma's immune microenvironment is not shown to be a metastasis's. "Infiltration present in all tumours" is a presence statement with no density threshold, and this report takes no number from it. The cell-platform study is ten dogs with seven evaluable, the payload was found in a minority of tumours, and tumour-size reduction on imaging is not a per-day kill. **None of the three administered checkpoint blockade.** And the decomposition is a modelling proposal, not a measured factorisation.
+
+> **Priced by report 426.** Sweeping the function term reproduces this partition by an independent
+> route and gives each undetermined row a number: **multiple myeloma 0.1119 → melanoma 0.8819**, a
+> 7.88× span. But eleven rows yield only **six distinct floors**, every tie group shares one growth
+> bar, and the four rows at 0.8286 differ **more than twofold in base kill** yet share a floor to
+> four decimals — so the differentiation is real and weaker than it looks. A floor is a requirement,
+> not a satisfaction of one.

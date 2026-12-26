@@ -49047,3 +49047,78 @@ def test_425_the_ledger_tips_back_and_records_how_both_were_found():
     assert r["corrections_toward_closure"] == 5
     assert r["corrections_against_closure"] == 4
     assert r["both_were_found_by_researching_a_lead_declared_exhausted"] is True
+
+
+def test_426_the_eleven_undetermined_rows_each_carry_a_number():
+    """The function floor is bisected per row, and the set matches report 424's partition."""
+    from canine_onc.escape import THE_FUNCTION_FLOORS as floors
+    from canine_onc.escape import UNDETERMINED_BY_THE_EVIDENCE
+    from canine_onc.escape import the_function_floor_each_row_must_clear as f
+
+    r = f()
+    assert r["rows_needing_a_floor"] == 11
+    assert set(floors) == set(UNDETERMINED_BY_THE_EVIDENCE)
+    assert r["it_reproduces_the_earlier_partition"] is True
+    assert r["by_an_independent_route"] is True
+    assert all(0.0 < v < 1.0 for v in floors.values())
+
+
+def test_426_the_floors_span_nearly_eightfold():
+    """Multiple myeloma needs an eighth of the arriving kill; melanoma seven-eighths."""
+    from canine_onc.escape import the_function_floor_each_row_must_clear as f
+
+    r = f()
+    assert r["easiest_row"] == "multiple_myeloma"
+    assert r["hardest_row"] == "melanoma"
+    assert r["lowest_floor"] == 0.1119
+    assert r["highest_floor"] == 0.8819
+    assert r["highest_over_lowest"] > 7.0
+
+
+def test_426_the_ties_are_reported_not_smoothed_over():
+    """Eleven rows give six floors, and the largest tie spans more than twofold in base kill."""
+    from canine_onc.escape import the_function_floor_each_row_must_clear as f
+
+    r = f()
+    assert r["distinct_floors"] == 6
+    assert r["largest_tie_group"] == 4
+    assert r["every_tie_group_shares_one_growth_bar"] is True
+    assert r["those_rows_differ_more_than_twofold_in_base_kill"] is True
+    assert r["and_still_share_a_floor_to_four_decimals"] is True
+    assert r["so_their_own_catalogues_barely_move_the_margin"] is True
+    assert r["this_is_the_defect_shape_the_project_was_challenged_on"] is True
+    assert r["the_check_was_run_for_that_reason"] is True
+
+
+def test_426_a_shared_bar_does_not_force_a_shared_floor():
+    """One growth bar yields three different floors, so differentiation is real if weak."""
+    from canine_onc.escape import the_function_floor_each_row_must_clear as f
+
+    r = f()
+    assert r["a_shared_bar_forces_a_shared_floor"] is False
+    assert len(set(r["floors_under_one_growth_bar"])) == 3
+    assert r["the_bar_is_necessary_and_not_sufficient"] is True
+    assert r["which_repeats_report_420_one_layer_down"] is True
+
+
+def test_426_a_floor_is_a_requirement_not_a_satisfaction():
+    """Naming melanoma's floor is not claiming the floor is met."""
+    from canine_onc.escape import the_function_floor_each_row_must_clear as f
+
+    r = f()
+    assert r["a_floor_is_a_requirement_not_a_satisfaction"] is True
+    assert r["function_remains_unmeasured"] is True
+    assert r["rows_closed_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_426_the_four_open_rows_are_not_reachable_by_this_arm():
+    """Open at function one means no value of the term closes them."""
+    from canine_onc.escape import ROBUSTLY_OPEN
+    from canine_onc.escape import THE_FUNCTION_FLOORS as floors
+    from canine_onc.escape import the_function_floor_each_row_must_clear as f
+
+    r = f()
+    assert r["rows_open_at_function_one"] == len(ROBUSTLY_OPEN) == 4
+    assert r["the_four_open_rows_need_a_different_mechanism"] is True
+    assert not set(ROBUSTLY_OPEN) & set(floors)

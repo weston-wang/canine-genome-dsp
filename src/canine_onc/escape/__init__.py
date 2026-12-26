@@ -4979,6 +4979,10 @@ from canine_onc.escape.the_frontier_selectivity_is_robust_across_nulls import (
     the_robustness_claim,
     what_this_robustness_check_does_not_establish,
 )
+from canine_onc.escape.the_function_floor_each_row_must_clear import (
+    THE_FUNCTION_FLOORS,
+    the_function_floor_each_row_must_clear,
+)
 from canine_onc.escape.the_gap_is_in_the_literature_not_the_search import (
     META_ANALYTIC_COURSES,
     THE_FORWARD_PATH_FOR_CTVT_IS_NAMED_AND_TESTED,
@@ -6992,6 +6996,7 @@ __all__ = [
     "THE_FOUR_NEAREST_MISS_TARGETS_HOLD_SUB_BAR",
     "THE_FRACTION_WAS_SPATIAL_AND_TIME_OBEYS_IT_TOO",
     "THE_FRAMEWORK_LACKS_THE_INSTRUMENT",
+    "THE_FUNCTION_FLOORS",
     "THE_GAP_IS_WIDE_AND_THE_EXPOSURE_IS_ZERO",
     "THE_GAP_THIS_FILLS",
     "THE_GATE_ASKS_FOR_AN_OUTCOME_NOT_A_MECHANISM",
@@ -9742,6 +9747,7 @@ __all__ = [
     "the_fourth_detector_keys_on_an_absolute_scale_too",
     "the_fraction_was_measured_all_along",
     "the_frequencies_exist_after_all",
+    "the_function_floor_each_row_must_clear",
     "the_gap_is_in_the_literature_not_the_search",
     "the_gap_is_one_quantity_with_four_mechanisms_against_it",
     "the_gap_is_structural_not_parametric",

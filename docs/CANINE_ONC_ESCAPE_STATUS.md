@@ -13241,3 +13241,38 @@ LEDGER: two corrections, BOTH TOWARD CLOSURE. Five toward, four against. Both fo
 lead this project had declared exhausted was searched again.
 
 LIMITATION: every tumour in all three studies is a PRIMARY GLIOMA, not a metastasis.
+
+## Report 426 — the function floor each row must clear
+
+Report 425 decomposed access into ARRIVAL x FUNCTION. This report PRICES THE FUNCTION TERM: sweeps it
+from 0 to 1, bisecting per disease the smallest value closing every route. Checkpoint arm access set
+to arrival x function with arrival at the measured cell-class figure; three plain small-molecule
+forward arms repriced to the measured small-molecule figure.
+
+THE USEFUL RESULT. It REPRODUCES REPORT 424's PARTITION BY AN INDEPENDENT ROUTE: 7 close at function
+0, 4 stay open at function 1, 11 need a floor between. The eleven floors:
+
+  multiple_myeloma 0.1119   urothelial 0.1454   osteosarcoma 0.4671
+  hepatocellular_carcinoma / insulinoma / nasal_carcinoma 0.5871
+  agasaca / gastric_intestinal_carcinoma / mammary / oral_scc 0.8286
+  melanoma 0.8819
+
+Multiple myeloma closes if about an eighth of the arriving T cells' potential kill is realised;
+melanoma needs seven-eighths. A 7.88x span, predicting which rows fall first on a partial result.
+
+THE UNFLATTERING RESULT. Eleven rows give only SIX DISTINCT FLOORS and EVERY TIE GROUP SHARES ONE
+GROWTH BAR. In the largest tie the four rows differ by MORE THAN TWOFOLD IN TOTAL BASE KILL (0.32 vs
+0.68), by 2-4 in arm count and 0-2 in ceiling arms, and STILL SHARE A FLOOR TO FOUR DECIMALS -- the
+checkpoint arm sets their margin and their own catalogues barely move it. Differentiation is weaker
+than eleven numbers suggest but NOT ABSENT: the bar of 0.030 alone yields THREE floors (0.1454,
+0.4671, 0.8286), so THE BAR IS NECESSARY AND NOT SUFFICIENT -- report 420's finding one layer down.
+Reported rather than smoothed over because identical numbers across diseases are the defect shape
+this project was challenged on, and the check was run for that reason.
+
+A FLOOR IS A REQUIREMENT, NOT A SATISFACTION OF ONE. Nothing measures function. Rows closed: 0.
+The four rows open at function 1 need a different mechanism entirely.
+
+LIMITATION: function is a SCALAR standing for a process that is not scalar (Treg density, macrophage
+polarisation, IDO activity collapsed into one multiplier). Arrival is a class figure for an
+ADMINISTERED cell product, not endogenous trafficking T cells. The floors are thresholds in a model,
+not in a dog.
