@@ -48516,3 +48516,64 @@ def test_418_it_closes_nothing():
     assert r["this_was_computed_not_asserted"] is True
     assert r["routes_closed_by_this_report"] == 0
     assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_419_an_asserted_absence_was_tested_rather_than_left_asserted():
+    """Report 418 claimed no canine cell product had been measured. It had not been searched."""
+    from canine_onc.escape import the_agent_exists_the_route_does_not as f
+
+    r = f()
+    assert r["report_418_asserted_an_absence"] is True
+    assert r["it_had_not_been_searched"] is True
+    assert r["the_assertion_holds"] is True
+    assert r["this_one_was_found_by_testing_my_own_claim"] is True
+
+
+def test_419_the_agent_is_built_in_the_right_species():
+    """Canine CD20 CAR-T, above 70 per cent transduction, specific by its own negative control."""
+    from canine_onc.escape import THE_CANINE_CAR_T_MANUFACTURE as m
+    from canine_onc.escape import the_agent_exists_the_route_does_not as f
+
+    r = f()
+    assert m["species"] == r["agent_species"] == "dog"
+    assert m["generations_built"] == (2, 3)
+    assert r["agent_transduction_exceeded"] > 0.5
+    assert r["agent_is_antigen_specific"] is True
+    assert m["killed_cd20_positive_canine_lymphoma_cells"] is True
+    assert m["killed_cells_lacking_canine_cd20"] is False
+    # built and characterised is not the same as available
+    assert r["agent_is_clinically_available"] is False
+    assert r["agent_grade"] == "real canine data"
+
+
+def test_419_the_route_is_not_measured_and_the_one_datum_points_the_wrong_way():
+    """Immune-compartment confinement is not neutral evidence for reaching the brain."""
+    from canine_onc.escape import the_agent_exists_the_route_does_not as f
+
+    r = f()
+    assert r["the_route_is_measured"] is False
+    assert "immune compartment" in r["the_one_canine_biodistribution_study_found"]
+    assert r["it_is_not_neutral_evidence"] is True
+    # the routes it tested are not the routes that would reach the brain
+    assert set(r["routes_it_tested"]).isdisjoint(r["routes_that_would_reach_the_brain"])
+
+
+def test_419_the_arithmetic_clears_but_the_evidence_does_not():
+    """The ported access meets lymphoma's threshold; nothing canine supports that access."""
+    from canine_onc.escape import the_agent_exists_the_route_does_not as f
+
+    r = f()
+    assert r["ported_cell_access_clears_it"] is True
+    assert r["but_that_access_has_canine_evidence"] is False
+    assert r["an_agent_in_search_of_a_route"] is True
+    assert r["routes_closed_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_419_the_correction_ledger_is_kept():
+    """Three corrections ran toward closure, two against. Not cleared, but tracked."""
+    from canine_onc.escape import the_agent_exists_the_route_does_not as f
+
+    r = f()
+    assert r["corrections_toward_closure"] == 3
+    assert r["corrections_against_closure"] == 2

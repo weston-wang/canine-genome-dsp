@@ -49,3 +49,10 @@ This is the most specific forward statement the arc has produced. It was **not a
 ## Limitations
 
 The thresholds are properties of *this* engine and inherit its assumptions, including the ungraded seeding constant report 413 refuted a replacement for — so they are conditional on a compartment whose size is assumed. The 0.50 cell figure is ported, is a modality class rather than a product, and melanoma's 1% shortfall is not a meaningful distinction from clearing. No route is closed and no verdict changes: this converts three open rows from unquantified to quantified, and confirms the fourth is not a delivery problem at all.
+
+> **Tested by report 419.** The assertion that no canine cell product has been measured
+> delivering kill in a dog brain held — but the search split this forward path in two. The
+> **agent** is built in dogs today (canine CD20 CAR-T, >70% transduced, antigen-specific in
+> vitro); the **route** is unmeasured, and the one canine biodistribution study of a CAR-T
+> platform found **confinement to the immune compartment**. The arithmetic clears; the evidence
+> does not.

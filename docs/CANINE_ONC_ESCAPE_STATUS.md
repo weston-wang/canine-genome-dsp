@@ -12999,3 +12999,32 @@ threshold -- the knife-edge worth testing first.
 
 Computed, not asserted. Closes nothing: 0.50 is a modality class, not a measured canine product,
 and the thresholds inherit the ungraded seeding constant of report 413.
+
+## Report 419 — the agent exists, the route does not
+
+Report 418 asserted that no canine cell product had been measured delivering kill in a dog brain.
+After eleven catalogued trap shapes, AN ASSERTED ABSENCE HAS NO STANDING UNTIL SOMEONE SEARCHES
+FOR IT. Searched. It holds, and it splits the forward path in two.
+
+AGENT, BUILT IN DOGS TODAY: canine second- and third-generation CAR-T against canine CD20,
+retrovirally transduced at MORE THAN 70 PER CENT efficiency, killing CD20-positive canine B-cell
+lymphoma cells and canine CD20-transduced murine cells, WITH NO EFFECT on cells lacking canine
+CD20 (PMID 32329214). Right species, right disease, specificity shown by its own negative
+control. The authors state there is NO CLINICALLY AVAILABLE CANINE CAR-T THERAPY: manufactured and
+characterised in vitro, not a treatment.
+
+ROUTE, NOT MEASURED: a lentiviral in vivo CAR-T engineering platform had its BIODISTRIBUTION
+EVALUATED IN CANINES, and after intranodal or intraperitoneal administration transduction events
+were LIMITED TO THE IMMUNE COMPARTMENT (PMID 36918221). That is the only canine biodistribution
+datum found and IT IS NOT NEUTRAL -- a product confined to the immune compartment is not a product
+reaching the brain. Not designed to ask about the CNS, so not a measurement of exclusion, but the
+opposite of supporting evidence.
+
+For lymphoma, whose 0.4724 threshold the ported 0.50 cell access clears, THE AGENT EXISTS AND THE
+ROUTE DOES NOT. Sharper than report 418 and worse for closure.
+
+FIFTH CORRECTION IN THE ARC, SECOND AGAINST CLOSURE (three toward, two against). Both against were
+found by testing a claim of my own rather than seeking more evidence for it.
+
+DECIDED BY: a canine study administering a labelled cell product and measuring concentration or
+delivered kill in brain parenchyma or CSF, by any route a cell product can take.

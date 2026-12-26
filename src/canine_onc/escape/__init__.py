@@ -4685,6 +4685,10 @@ from canine_onc.escape.the_agasaca_open_routes_have_aggressive_closure_paths imp
     the_agasaca_paths_claim,
     what_the_agasaca_map_does_not_establish,
 )
+from canine_onc.escape.the_agent_exists_the_route_does_not import (
+    THE_CANINE_CAR_T_MANUFACTURE,
+    the_agent_exists_the_route_does_not,
+)
 from canine_onc.escape.the_aggressive_forward_program import (
     RouteArm,
     build_aggressive_forward,
@@ -6845,6 +6849,7 @@ __all__ = [
     "THE_BRAKE_IS_DISTAL_NOT_PROXIMAL",
     "THE_BURDEN_AXIS_IS_CIRCULAR",
     "THE_BYPASS_NEEDS_THE_CELLS_IN_A_DISH",
+    "THE_CANINE_CAR_T_MANUFACTURE",
     "THE_CANINE_CD47_LITERATURE_IS_ONE_PAPER",
     "THE_CANINE_CYTARABINE_SERIES",
     "THE_CANINE_DATUM_IS_IN_THE_PACKAGE_AND_UNCITED",
@@ -9428,6 +9433,7 @@ __all__ = [
     "the_adjuvant_window",
     "the_affinity_requirement",
     "the_agasaca_paths_claim",
+    "the_agent_exists_the_route_does_not",
     "the_aggregate_was_set_by_a_minority",
     "the_alkylator_is_doing_the_work",
     "the_allowed_equilibration_minutes",
