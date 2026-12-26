@@ -5212,6 +5212,11 @@ from canine_onc.escape.the_oral_scc_open_routes_have_aggressive_closure_paths im
     the_oral_scc_paths_claim,
     what_the_oral_scc_map_does_not_establish,
 )
+from canine_onc.escape.the_organ_side_sweep_and_five_trap_shapes import (
+    THE_ORGAN_SIDE_SWEEP,
+    THE_TRAP_SHAPES,
+    the_organ_side_sweep_and_five_trap_shapes,
+)
 from canine_onc.escape.the_osteosarcoma_immune_axis_hits_a_subset_ceiling import (
     THE_IMMUNE_AXIS_HAS_A_SUBSET_CEILING,
     decide_the_osteosarcoma_immune_attempt,
@@ -7033,6 +7038,7 @@ __all__ = [
     "THE_OPSONIN_AXIS_IS_THE_RESIDUAL",
     "THE_OPSONIN_IS_ALREADY_AN_ARM_TABLE_ROW",
     "THE_ORAL_REQUIREMENT",
+    "THE_ORGAN_SIDE_SWEEP",
     "THE_ORONASAL_SEX_DISPARITY",
     "THE_OVERSHOOT_IS_BOUNDED_NOT_A_FAILURE_TO_CLEAR",
     "THE_PAPER_DISAGREES_WITH_ITSELF",
@@ -7165,6 +7171,7 @@ __all__ = [
     "THE_TPOT_AXIS_WAS_NEVER_A_COMPARTMENT_PROBLEM",
     "THE_TRANSFER_IS_SHORTENED_NOT_ELIMINATED",
     "THE_TRANSMISSION_PAIR",
+    "THE_TRAP_SHAPES",
     "THE_TWO_ASSAYS_ARE_RECONCILABLE",
     "THE_TWO_BOND_CORNER_IS_REPORTED_NOT_HIDDEN",
     "THE_TWO_CANINE_FAILURES_LACK_THE_ACTIVE_ELEMENT",
@@ -9804,6 +9811,7 @@ __all__ = [
     "the_opening_is_a_lesion_not_an_arm",
     "the_oral_scc_paths_claim",
     "the_order_is_invariant_to_the_arm_rate",
+    "the_organ_side_sweep_and_five_trap_shapes",
     "the_orthotopic_median_is_finite",
     "the_osteosarcoma_paths_claim",
     "the_over_representation_claim",

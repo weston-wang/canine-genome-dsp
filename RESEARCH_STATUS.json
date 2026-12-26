@@ -4714,6 +4714,17 @@
       "report": "reports/388_the_open_row_does_not_depend_on_the_bar.md",
       "summary": "RETRACTED BY REPORT 398. This phase's central claim -- that histiocytic sarcoma's six open routes stay open across a 6.33x sweep of the growth bar -- IS FALSE. Its sweep patched the_simulation_decides_every_disease.growth_bar_for and then called importlib.reload on the closure module to make the patch take, BUT THE RELOAD RE-EXECUTES THE CLOSURE MODULE'S SOURCE AND REDEFINES growth_bar_for, DISCARDING THE PATCH, so all six probes ran at the same real bar of 0.19. The mechanism has been FIXED IN PLACE (g is now passed directly) and the module's computed fields now report the true behaviour: SIX ROUTES OPEN AT 0.1900 AND ZERO AT EVERY LOWER BAR. Report 373's premise is REINSTATED and this phase's correction of report 383 is WITHDRAWN. See reports/398_report_388_swept_a_name_the_model_never_reads.md."
     },
+    "the_organ_side_sweep_and_five_trap_shapes": {
+      "claim_level": "completed",
+      "five_trap_shapes": "Five of eight organs returned a hit that was not a canine brain metastasis, each of which would have produced a FALSE GROUNDING. CELL LINE: MDCK canine kidney cells index mouse PK studies as Dogs (PMID 35192958, 37586117). HISTOLOGIC CLASS: transitional cell carcinoma matched a NASAL primary (PMID 33898276). SPECIES: the sole anal sac hit is a Nile hippopotamus (PMID 28080901). REAGENT: \"brain\" is brain-derived neurotrophic factor (PMID 17970052). CO-OCCURRENCE: a 1970 human amebiasis review with four unrelated index terms (PMID 4330002).",
+      "limitations": "Thyroid and hepatocellular searched but not swept. Mammary is one dog, pulmonary two. Four negatives rest on one- and two-record literatures. The compartment these rows are charged still rests on the ungraded seeding constant report 413 could not replace.",
+      "pulmonary_is_the_better_grounding": "Two independent necropsies, named lung primaries, two histologies: pulmonary adenocarcinoma with BRAIN STEM metastasis, signs referable to cranial nerves V and VII (PMID 3350749); pulmonary basaloid SCC with lungs, thoracic nodes, left kidney and CEREBELLUM (PMID 29598999).",
+      "routes_closed": 0,
+      "rows_whose_closure_status_this_changes": 0,
+      "sweep": "All 8 carcinoma organs searched. GROUNDED at organ level: mammary (51 records) and pulmonary (29). SEARCHED WITHOUT RESULT: thyroid (21), hepatocellular (8). NEGATIVE: urothelial (2), oral SCC (2), AGASACA (1), gastric-intestinal (1).",
+      "the_literature_sizes_are_the_warning": "51, 29, 21, 8, 2, 2, 1, 1. The two organs with real evidence have the largest literatures; every negative comes from one or two records, which is where absence is weakest. NOT comparable to the 235-dog osteosarcoma/MCT/myeloma refutation and not recorded as if they were.",
+      "the_methodological_answer": "The retrieval step IS a string match -- five times in eight organs. What makes it evidence is reading each result and asking what the primary was and which animal it was in. No hit becomes a grounding without someone reading it."
+    },
     "the_prediction_took_a_hit": {
       "claim_level": "completed",
       "report": "reports/366_the_prediction_took_a_hit.md",

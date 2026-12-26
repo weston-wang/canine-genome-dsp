@@ -48282,3 +48282,59 @@ def test_414_what_was_not_attempted_is_stated():
     assert r["organs_searched"] + r["organs_not_attempted"] == r["carcinoma_organs"]
     assert r["organs_not_attempted"] == 5
     assert r["routes_closed_by_this_report"] == 0
+
+
+def test_415_all_eight_carcinoma_organs_have_a_verdict():
+    """Two grounded, four negative, two searched without result -- and nothing left over."""
+    from canine_onc.escape import THE_ORGAN_SIDE_SWEEP as sweep
+    from canine_onc.escape import the_organ_side_sweep_and_five_trap_shapes as f
+
+    r = f()
+    assert r["carcinoma_organs_searched"] == len(sweep) == 8
+    counted = (
+        len(r["grounded_at_organ_level"]) + len(r["negative"]) + len(r["searched_without_result"])
+    )
+    assert counted == 8
+    assert r["grounded_at_organ_level"] == ("mammary", "pulmonary_carcinoma")
+
+
+def test_415_pulmonary_is_the_better_grounding():
+    """Two independent necropsies, two histologies, two brain sites."""
+    from canine_onc.escape import the_organ_side_sweep_and_five_trap_shapes as f
+
+    r = f()
+    assert r["pulmonary_independent_necropsies"] == 2
+    assert r["pulmonary_distinct_histologies"] == 2
+    assert r["pulmonary_brain_sites"] == ("brain stem", "cerebellum")
+
+
+def test_415_the_evidence_tracks_the_literature_size():
+    """Both groundings come from large literatures; every negative from one or two records."""
+    from canine_onc.escape import the_organ_side_sweep_and_five_trap_shapes as f
+
+    r = f()
+    assert r["the_evidence_tracks_the_literature_size"] is True
+    assert r["smallest_literature_behind_a_grounding"] > r["largest_literature_behind_a_negative"]
+    # and these negatives are not dressed up as the 235-dog refutation
+    assert r["these_negatives_are_comparable_to_that_one"] is False
+    assert r["dogs_behind_the_necropsy_refutation"] == 235
+
+
+def test_415_five_trap_shapes_each_of_which_would_have_grounded_falsely():
+    """The retrieval step is a string match; reading each result is what makes it evidence."""
+    from canine_onc.escape import THE_TRAP_SHAPES as traps
+    from canine_onc.escape import the_organ_side_sweep_and_five_trap_shapes as f
+
+    r = f()
+    assert len(traps) == r["organs_returning_a_match_that_was_not_the_thing"] == 5
+    assert r["trap_shapes"] == (
+        "cell line",
+        "co-occurrence",
+        "histologic class",
+        "reagent",
+        "species",
+    )
+    assert r["each_would_have_produced_a_false_grounding"] is True
+    assert r["the_retrieval_step_is_a_string_match"] is True
+    assert r["what_makes_it_evidence_is_reading_each_result"] is True
+    assert r["rows_whose_closure_status_this_changes"] == 0

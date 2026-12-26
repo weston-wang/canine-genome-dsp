@@ -12887,3 +12887,27 @@ rested on. Mouse knockouts, transfer-grade at best, used to close nothing.
 
 NOT ATTEMPTED: 5 of the 8 carcinoma organs (pulmonary, hepatocellular, gastric-intestinal, oral
 SCC, AGASACA). Thyroid searched without result. Stated rather than implied.
+
+## Report 415 — the organ-side sweep completed, and five trap shapes
+
+All eight carcinoma organs searched. MAMMARY (51 records) and PULMONARY (29) are GROUNDED at
+organ level; pulmonary is the better of the two -- two independent necropsies, two histologies,
+brain stem (PMID 3350749) and cerebellum (PMID 29598999). Thyroid (21) and hepatocellular (8)
+searched without result, recorded as searched rather than refuted. Urothelial (2), oral SCC (2),
+AGASACA (1) and gastric-intestinal (1) are negative.
+
+The literature sizes are the warning: 51, 29, 21, 8, 2, 2, 1, 1. The two organs with real
+evidence have the largest literatures; every negative comes from one or two records, which is
+where absence is weakest. These negatives are NOT comparable to the 235-dog osteosarcoma / MCT /
+myeloma refutation and are not recorded as if they were.
+
+FIVE TRAP SHAPES, each of which would have produced a false grounding:
+  - CELL LINE: MDCK canine kidney cells index mouse PK studies as Dogs (PMID 35192958, 37586117)
+  - HISTOLOGIC CLASS: transitional cell carcinoma matched a NASAL primary (PMID 33898276)
+  - SPECIES: the sole anal sac hit is a Nile hippopotamus (PMID 28080901)
+  - REAGENT: "brain" is brain-derived neurotrophic factor (PMID 17970052)
+  - CO-OCCURRENCE: a 1970 human amebiasis review with four unrelated index terms (PMID 4330002)
+
+The retrieval step IS a string match -- five times in eight organs. What makes it evidence is
+reading each result and asking what the primary was and which animal it was in. No hit becomes a
+grounding without someone reading it.

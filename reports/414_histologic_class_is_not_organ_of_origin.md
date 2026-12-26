@@ -39,3 +39,8 @@ Three of eight carcinoma organs searched: mammary, urothelial, thyroid. Thyroid'
 ## Limitations
 
 One necropsied dog is one dog. Absence from a two-record literature is weak evidence of absence, and the urothelial negative is explicitly weaker than the osteosarcoma one, which had 235 dogs behind it. The oral SCC observation is one animal and is not a verdict. No row's closure status changes here.
+
+> **Completed by report 415.** The five organs left unsearched here were searched. Pulmonary
+> carcinoma grounds at organ level on **two** independent necropsies; AGASACA, gastric-intestinal
+> and oral SCC return negatives from one- and two-record literatures. The histologic-class trap
+> named here turned out to be one of **five** distinct ways a keyword match was not the thing.
