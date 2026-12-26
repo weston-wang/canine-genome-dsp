@@ -13417,3 +13417,38 @@ IT MAKES THE NINE WORSE, NOT BETTER: it supplies a number where report 429 had o
 
 LIMITATION: the historical control is the largest weakness and no arithmetic repairs it. The nominal
 checkpoint kill of 0.100/day is itself a MODELLED figure, not a measurement.
+
+## Report 431 — the grounded configuration closes none of them
+
+THE MEASURED INTRAPARENCHYMAL DELIVERED KILL REPORT 402 SAID DID NOT EXIST NOW EXISTS, AND IT CLOSES
+NONE OF THE THIRTEEN OPEN ROWS. The canine MSC platform carrying an oncolytic adenovirus, systemic
+weekly x 8 weeks, gave partial responses of 76 and 86 per cent tumour-size reduction in canine
+high-grade glioma (PMID 36600663). Over 56 days against the canine CNS bar of 0.030/day: 76 per cent
+-> net -0.02548/day -> DELIVERED KILL 0.05548/day; 86 per cent -> net -0.03511 -> 0.06511/day. A
+measured per-day kill delivered INSIDE A DOG'S BRAIN TUMOUR by a systemic agent.
+
+THE INVALID COMPARISON, RECORDED BECAUSE IT WAS NEARLY PUBLISHED. Dividing that by a cell arm's
+nominal 0.100/day gives an implied access of 0.555-0.651, exceeding FOUR of the six delivery
+thresholds. THAT TABLE IS WRONG: report 428's thresholds are a UNIFORM access over EVERY systemic arm
+and the measurement prices ONE arm. Same category error as the radiation arm (427) and the response
+proportion (429). THREE INSTANCES OF ONE ERROR SHAPE IN ONE DAY IS ITSELF THE FINDING: this project's
+characteristic failure is SUBSTITUTING A QUANTITY FOR A DIFFERENT QUANTITY THAT CARRIES THE SAME NAME.
+
+THE VALID TEST. Price every arm by canine measurement wherever one exists -- small molecules 0.021,
+checkpoint 0.1830 (arrival x the function derived in 430), cell/effector arms at the delivered
+0.05548-0.06511/day measured in canine brain, a local field unchanged. Against the thirteen open rows
+at both response figures: NONE CLOSE. EVERY ROW SHOWS SEVEN OPEN ROUTES. The most favourable grounded
+configuration this project can build CLOSES NOTHING.
+
+WHY THE UNIFORM COUNT IS NOT THE OLD DEFECT: seven is the full route set, and at this configuration
+the sanctuary gets so little kill in every disease that every route traverses. SATURATION AT THE FLOOR,
+not templating -- and reports 426 and 428 show the rows separating as soon as the scale lifts.
+
+WHAT IT SETTLES: NINE OF 22 CLOSE, THIRTEEN OPEN, and the thirteen fail for TWO SEPARABLE REASONS
+needing two different experiments -- nine on immune conversion (canine trials give a value below their
+floors), four on delivery (the strongest canine delivery datum in existence is still not enough once
+the other arms are priced honestly alongside it).
+
+LIMITATION: the figure comes from the TWO RESPONDING DOGS OF SEVEN EVALUABLE and is therefore
+OPTIMISTIC. A configuration that closes nothing is evidence about this catalogue and this engine, NOT
+proof that these diseases cannot be treated.

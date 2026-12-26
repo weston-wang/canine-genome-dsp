@@ -49428,3 +49428,86 @@ def test_430_it_makes_the_nine_worse_not_better():
     assert r["it_makes_the_nine_worse_not_better"] is True
     assert r["rows_closed_by_this_report"] == 2
     assert "melanoma" in r["rows_it_leaves_open"]
+
+
+def test_431_the_measurement_report_402_said_did_not_exist():
+    """A delivered intraparenchymal kill, in dogs, in the brain."""
+    from canine_onc.escape import THE_MEASURED_INTRAPARENCHYMAL_KILL as k
+    from canine_onc.escape import the_grounded_configuration_closes_none_of_them as f
+
+    r = f()
+    assert r["report_402_said_no_agent_had_one"] is True
+    assert r["one_now_exists"] is True
+    assert r["measured_in_the_right_compartment"] is True
+    assert r["measured_in_the_right_species"] is True
+    assert k["from_the_smaller_response"] < k["from_the_larger_response"]
+    assert k["net_under_the_smaller"] < 0 and k["net_under_the_larger"] < 0
+
+
+def test_431_the_invalid_comparison_is_recorded_not_buried():
+    """It would have claimed four rows met their requirement, and it is wrong."""
+    from canine_onc.escape import the_grounded_configuration_closes_none_of_them as f
+
+    r = f()
+    assert r["the_invalid_comparison_was_computed"] is True
+    assert r["it_would_have_claimed_rows_met_their_requirement"] == 4
+    assert r["caught_before_publication"] is True
+    assert "uniform access" in r["why_it_is_invalid"]
+
+
+def test_431_three_instances_of_one_error_shape_in_one_day():
+    """The radiation arm, the response proportion, and this one."""
+    from canine_onc.escape import the_grounded_configuration_closes_none_of_them as f
+
+    r = f()
+    assert r["same_error_shape_as_the_radiation_arm"] is True
+    assert r["same_error_shape_as_the_response_proportion"] is True
+    assert r["instances_of_this_error_shape_today"] == 3
+    assert "same name" in r["the_characteristic_failure"]
+
+
+def test_431_the_grounded_configuration_closes_nothing():
+    """Thirteen rows, every arm priced by canine measurement, zero closures."""
+    from canine_onc.escape import the_grounded_configuration_closes_none_of_them as f
+
+    r = f()
+    assert r["the_grounded_configuration_prices_every_arm"] is True
+    assert r["rows_tested"] == 13
+    assert r["rows_closed_by_the_grounded_configuration"] == 0
+    assert r["open_routes_in_every_row"] == 7
+    assert r["it_is_the_most_favourable_grounded_configuration"] is True
+    assert r["and_it_closes_nothing"] is True
+
+
+def test_431_the_uniform_count_is_the_floor_not_the_old_defect():
+    """Identical counts here mean saturation, and the rows separate above it."""
+    from canine_onc.escape import the_grounded_configuration_closes_none_of_them as f
+
+    r = f()
+    assert r["the_uniform_count_is_saturation_at_the_floor"] is True
+    assert r["not_the_templating_defect"] is True
+    assert r["rows_separate_once_the_scale_lifts"] is True
+
+
+def test_431_the_terminal_tally_partitions_the_twenty_two():
+    """Nine closed, thirteen open, failing for two separable reasons."""
+    from canine_onc.escape import the_grounded_configuration_closes_none_of_them as f
+
+    r = f()
+    assert r["closed_overall"] + r["open_overall"] == 22
+    assert r["closed_overall"] == 9
+    assert r["nine_on_immune_conversion"] + r["four_on_delivery"] == r["open_overall"]
+    assert r["they_fail_for_two_separable_reasons"] is True
+    assert r["two_different_experiments"] is True
+
+
+def test_431_the_delivered_figure_is_admitted_optimistic():
+    """Two responders of seven evaluable, and closing nothing is not untreatability."""
+    from canine_onc.escape import the_grounded_configuration_closes_none_of_them as f
+
+    r = f()
+    assert r["the_figure_is_a_responder_subset_estimate"] is True
+    assert r["responders"] == 2
+    assert r["evaluable"] == 7
+    assert r["and_therefore_optimistic"] is True
+    assert r["a_configuration_closing_nothing_is_not_proof_of_untreatability"] is True

@@ -5009,6 +5009,10 @@ from canine_onc.escape.the_gastric_intestinal_carcinoma_open_routes_have_aggress
     the_gastric_intestinal_carcinoma_paths_claim,
     what_the_gastric_intestinal_carcinoma_map_does_not_establish,
 )
+from canine_onc.escape.the_grounded_configuration_closes_none_of_them import (
+    THE_MEASURED_INTRAPARENCHYMAL_KILL,
+    the_grounded_configuration_closes_none_of_them,
+)
 from canine_onc.escape.the_headline_is_a_forward_tier_claim import (
     THE_HARDEST_ROW_IS_THE_ONE_WITH_THE_HIGHEST_BAR,
     THE_HEADLINE_IS_A_FORWARD_TIER_CLAIM,
@@ -7083,6 +7087,7 @@ __all__ = [
     "THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES",
     "THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE",
     "THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS",
+    "THE_MEASURED_INTRAPARENCHYMAL_KILL",
     "THE_MEASURED_STRUCTURE_ELIMINATES_THE_FAVOURABLE_BRANCH",
     "THE_MEASURED_WEIGHTING_LANDS_IN_THE_FAILING_REGION",
     "THE_MEASUREMENT_AGAINST_THE_FORWARD_PRICE",
@@ -9791,6 +9796,7 @@ __all__ = [
     "the_grade_distribution_claim",
     "the_graded_gate_claim",
     "the_grades_were_already_in_the_prose",
+    "the_grounded_configuration_closes_none_of_them",
     "the_grounding_claim",
     "the_grounds_change_and_the_boolean_does_not",
     "the_guard_decides_this_conjunct",

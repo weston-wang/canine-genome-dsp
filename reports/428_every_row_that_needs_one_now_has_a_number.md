@@ -36,3 +36,10 @@ So the per-disease structure this project claims is **real at the access layer a
 ## Limitations
 
 A uniform access imposed on every systemic arm is not what any real intervention delivers; the as-shipped mixed profile leaves all six rows open. The thresholds depend on the forward-extended catalogue, whose arms are not licensed agents. The concordance claim is a rank comparison over six points — weak evidence of structure, reported as such rather than tested. One seed, 128 draws. Report 427 showed this engine's potency axis is not monotone across a threefold multiple; these sweeps vary access rather than kill and do not cross that point, but the engine is the same. **Six requirements are six requirements: no row here is closed.**
+
+> **Tested by report 431, and the test fails.** A measured canine intraparenchymal delivered kill now
+> exists (0.05548–0.06511/day, inverted from 76% and 86% tumour reduction in canine glioma). Compared
+> naively to these thresholds it appears to meet four of six — **that comparison is invalid**, because
+> these thresholds are a uniform access over every systemic arm while the measurement prices one arm.
+> Priced properly, with every arm at its own canine measurement, **none of the thirteen open rows
+> close.**
