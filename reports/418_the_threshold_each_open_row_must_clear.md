@@ -56,3 +56,9 @@ The thresholds are properties of *this* engine and inherit its assumptions, incl
 > vitro); the **route** is unmeasured, and the one canine biodistribution study of a CAR-T
 > platform found **confinement to the immune compartment**. The arithmetic clears; the evidence
 > does not.
+
+> **Tested by report 420, against the grain.** A dog received chemotherapy directly into the
+> cisterna magna — access effectively 1.0, the modality this table scores highest — and clinical
+> signs resolved within 24 hours. **The remission lasted three weeks.** Access is necessary and
+> not sufficient; the threshold here is a lower bound, not a closure condition. The forward path
+> sharpens to *maintaining* exposure, which that dog's owner declined, leaving it untested.

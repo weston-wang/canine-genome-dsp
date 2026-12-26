@@ -13028,3 +13028,43 @@ found by testing a claim of my own rather than seeking more evidence for it.
 
 DECIDED BY: a canine study administering a labelled cell product and measuring concentration or
 delivered kill in brain parenchyma or CSF, by any route a cell product can take.
+
+## Report 420 — access was necessary and not sufficient
+
+A dog received the intervention report 418 called for and the row still did not close. STRONGEST
+SINGLE DOCUMENT IN THE ARC, AND EVIDENCE AGAINST MY OWN FRAMING.
+
+THE CASE (PMID 37732143): 4-year-old crossbred, stage Vb multicentric lymphoblastic B-cell
+lymphoma, COMPLETE CLINICAL REMISSION on modified L-LOP with cytarabine. At four weeks, neurological
+deterioration WITHOUT PERIPHERAL LYMPHADENOMEGALY; MRI and CSF consistent with meningeal and spinal
+cord infiltration at L3. Intrathecal cytarabine and methotrexate INTO THE CISTERNA MAGNA. CLINICAL
+SIGNS RESOLVED WITHIN 24 HOURS; asymptomatic 3.5 weeks; relapse suspected; repeat dosing DECLINED;
+euthanised at 9 weeks. Authors: first report of clinical benefit from this combination for canine
+CNS lymphoma, inducing a SHORT-LASTING CNS REMISSION OF THREE WEEKS.
+
+CONFIRMS: the sanctuary escape OBSERVED, NOT INFERRED -- systemic remission holding while the
+compartment failed. Second such case after CTVT (report 417) and the cleaner one, because systemic
+disease was still controlled. And the direct route is NOT HYPOTHETICAL: report 418 scored
+in-compartment at access 1.0, a dog received exactly that, and 24-hour resolution says delivery and
+kill both happened. Report 419 found no canine evidence for the CELL route; this is positive canine
+evidence for the DIRECT route.
+
+REFUTES MY FRAMING: access was effectively 1.0, kill was delivered, AND THE ROW DID NOT CLOSE.
+THE REPORT 418 THRESHOLD IS A LOWER BOUND, NOT A CLOSURE CONDITION. Access is NECESSARY and NOT
+SUFFICIENT.
+
+AND THE ENGINE CANNOT REPRESENT WHY: report 408 named the missing exposure-duration term. A single
+cisternal bolus is the opposite of a kill rate persisting for the horizon. Response in a day and
+relapse at three weeks is what a bolus does against a quiescent fraction -- the lattice CARRIES
+quiescence but cannot say the drug was present for one day, so IT CANNOT PRODUCE THIS CURVE AT ALL.
+Structural, already named, first canine observation that makes it bite.
+
+FORWARD PATH SHARPENS: not REACH the compartment but MAINTAIN EXPOSURE INSIDE IT. Repeat dosing was
+DECLINED, NOT FAILED, so the comparison distinguishing delivery failure from duration failure was
+never run. Repeated or constant-rate intracompartmental administration is the deciding experiment,
+and this case shows WHY rather than merely that it is reasonable.
+
+SIXTH CORRECTION, THIRD AGAINST CLOSURE. Three toward, three against: the ratio is now EVEN, and
+all three against came from testing a claim this project had made.
+
+NO CSF CONCENTRATION WAS MEASURED, so the case grades no access number. Lymphoma STAYS OPEN.

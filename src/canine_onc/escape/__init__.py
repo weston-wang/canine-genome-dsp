@@ -63,6 +63,10 @@ from canine_onc.escape.a_window_cannot_exceed_its_own_bar import (
     ControlledCohort,
     the_ledger_for_all_twenty_two,
 )
+from canine_onc.escape.access_was_necessary_and_not_sufficient import (
+    THE_INTRATHECAL_CASE,
+    access_was_necessary_and_not_sufficient,
+)
 from canine_onc.escape.agasaca_program_arms import (
     AGASACA_ARMS,
     agasaca_arm_set,
@@ -6992,6 +6996,7 @@ __all__ = [
     "THE_INDEX_CASE_IS_NOT_UNCONFOUNDED",
     "THE_INEQUALITY_NEEDS_NO_PARAMETER",
     "THE_INTERVAL_HANDS_BACK_WHAT_THE_CYCLE_REMOVES",
+    "THE_INTRATHECAL_CASE",
     "THE_INTRATHECAL_FLOOR_COMES_FROM_THE_SYSTEMIC_ROUTE",
     "THE_INTRATHECAL_ROUTE_PAYS_FOR_EXCLUDED_AGENTS",
     "THE_INTRAVASCULAR_FRACTION_CUTS_THE_OTHER_WAY",
@@ -7729,6 +7734,7 @@ __all__ = [
     "access_cells",
     "access_is_mode_resolved_claim",
     "access_shortfall",
+    "access_was_necessary_and_not_sufficient",
     "achievable_bypass_suppression",
     "achievable_intracellular",
     "achieved_kill_per_day",

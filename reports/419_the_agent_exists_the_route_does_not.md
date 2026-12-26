@@ -36,3 +36,9 @@ A canine study administering a labelled cell product and measuring its concentra
 ## Limitations
 
 Two records decide nothing about a literature of 56; this was not a sweep, and a canine CNS cell-trafficking study may exist outside it. In vitro cytotoxicity is not in vivo efficacy and says nothing about persistence, trafficking or exhaustion. The biodistribution paper's canine arm was a safety question, and its intranodal and intraperitoneal routes are not the routes that would be used to reach the brain. Nothing here closes or reopens a route.
+
+> **Tested by report 420, against the grain.** A dog received chemotherapy directly into the
+> cisterna magna — access effectively 1.0, the modality this table scores highest — and clinical
+> signs resolved within 24 hours. **The remission lasted three weeks.** Access is necessary and
+> not sufficient; the threshold here is a lower bound, not a closure condition. The forward path
+> sharpens to *maintaining* exposure, which that dog's owner declined, leaving it untested.

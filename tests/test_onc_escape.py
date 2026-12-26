@@ -48577,3 +48577,88 @@ def test_419_the_correction_ledger_is_kept():
     r = f()
     assert r["corrections_toward_closure"] == 3
     assert r["corrections_against_closure"] == 2
+
+
+def test_420_the_sanctuary_escape_was_observed_in_a_dog():
+    """Systemic complete remission held while the compartment relapsed."""
+    from canine_onc.escape import THE_INTRATHECAL_CASE as c
+    from canine_onc.escape import access_was_necessary_and_not_sufficient as f
+
+    r = f()
+    assert r["the_sanctuary_escape_was_observed_not_inferred"] is True
+    assert r["systemic_remission_held_while_the_compartment_failed"] is True
+    assert c["systemic_complete_remission"] is True
+    assert c["peripheral_lymphadenomegaly_at_relapse"] is False
+    assert c["weeks_to_compartment_relapse"] == 4
+
+
+def test_420_the_direct_route_was_taken_and_it_worked():
+    """Cisternal injection, signs resolved inside a day. Delivery is not hypothetical."""
+    from canine_onc.escape import THE_INTRATHECAL_CASE as c
+    from canine_onc.escape import access_was_necessary_and_not_sufficient as f
+
+    r = f()
+    assert r["the_direct_route_is_not_hypothetical"] is True
+    assert r["route_used"] == "cisterna magna"
+    assert r["hours_to_clinical_resolution"] == 24
+    assert r["delivery_and_kill_both_happened"] is True
+    assert set(c["agents"]) == {"cytosine arabinoside", "methotrexate"}
+
+
+def test_420_and_it_did_not_hold():
+    """Three and a half weeks is not durability, so the threshold is a lower bound."""
+    from canine_onc.escape import access_was_necessary_and_not_sufficient as f
+
+    r = f()
+    assert r["weeks_of_compartment_remission"] < 4
+    assert r["that_is_durability"] is False
+    assert r["the_threshold_is_a_lower_bound_not_a_closure_condition"] is True
+    assert r["access_is_necessary"] is True
+    assert r["access_is_sufficient"] is False
+
+
+def test_420_the_engine_cannot_produce_this_curve():
+    """No exposure-duration term, so a bolus cannot be distinguished from a standing kill."""
+    from canine_onc.escape import access_was_necessary_and_not_sufficient as f
+
+    r = f()
+    assert r["the_engine_has_an_exposure_duration_term"] is False
+    assert r["so_the_engine_cannot_produce_this_curve"] is True
+    assert r["the_defect_was_already_named_in_report_408"] is True
+    assert r["this_is_the_first_canine_observation_that_makes_it_bite"] is True
+
+
+def test_420_duration_is_untested_because_dosing_was_declined():
+    """Declined is not failed, so the deciding comparison was never run."""
+    from canine_onc.escape import THE_INTRATHECAL_CASE as c
+    from canine_onc.escape import access_was_necessary_and_not_sufficient as f
+
+    r = f()
+    assert c["repeat_dosing_attempted"] is False
+    assert r["repeat_dosing_was_declined_rather_than_failed"] is True
+    assert r["so_duration_is_untested_in_either_direction"] is True
+    assert r["the_forward_path_is_now_maintain_exposure_not_reach_the_compartment"] is True
+
+
+def test_420_the_case_grades_nothing_and_closes_nothing():
+    """No CSF concentration was measured, so there is no access number here."""
+    from canine_onc.escape import access_was_necessary_and_not_sufficient as f
+
+    r = f()
+    assert r["this_case_supplies_an_access_number"] is False
+    assert r["lymphoma_remains_open"] is True
+    assert r["routes_closed_by_this_report"] == 0
+    assert r["verdicts_changed_by_this_report"] == 0
+
+
+def test_420_the_correction_ledger_has_one_owner_and_is_now_even():
+    """Report 419 owns the counts; this report derives from them rather than restating them."""
+    from canine_onc.escape import access_was_necessary_and_not_sufficient as f
+    from canine_onc.escape.the_agent_exists_the_route_does_not import (
+        _THE_CORRECTIONS_AGAINST_CLOSURE,
+    )
+
+    r = f()
+    assert r["corrections_against_closure"] == _THE_CORRECTIONS_AGAINST_CLOSURE + 1
+    assert r["corrections_toward_closure"] == r["corrections_against_closure"]
+    assert r["the_ratio_is_now_even"] is True
