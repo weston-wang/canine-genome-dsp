@@ -47531,3 +47531,79 @@ def test_400_open_is_the_conservative_default_and_this_is_not_odds():
     explains = THE_VERDICT_IS_NOT_RESOLVABLE_AT_THIS_COHORT_SIZE
     assert "THIS EXPLAINS REPORTS 392 THROUGH 399" in explains
     assert "THE REASON IS ARITHMETIC" in explains
+
+
+def test_401_every_closed_row_survives_a_doubled_bar():
+    """Report 401. Median closure headroom is ~4.16x the assigned bar; the minimum is 1.92x.
+
+    Report 400 showed bars of this kind carry sampling error in the tens of per cent, so this is the right
+    order of headroom to want -- and the open row, by contrast, fails at a 0.4 per cent increase.
+    """
+    from canine_onc.escape.the_headroom_is_real_but_correlated import (
+        THE_HEADROOM_IS_REAL_BUT_CORRELATED,
+        ClosureHeadroom,
+        the_headroom_is_real_but_correlated,
+    )
+
+    found = the_headroom_is_real_but_correlated()
+    assert found["rows_measured"] == 22
+    assert found["rows_closed_as_shipped"] == 21
+    assert found["rows_open_as_shipped"] == 1
+    assert found["median_headroom_multiple"] == pytest.approx(4.16, abs=0.3)
+    assert found["minimum_headroom_multiple"] == pytest.approx(1.92, abs=0.2)
+    assert found["the_weakest_closed_row"] == "hemangiosarcoma"
+    assert found["rows_with_headroom_under_double"] == 1
+    assert found["every_closed_row_survives_a_doubled_bar"] is True
+    assert found["the_headroom_is_the_right_order_for_the_known_bar_error"] is True
+
+    assert "THE FIRST GOOD NEWS IN THIS ARC" in THE_HEADROOM_IS_REAL_BUT_CORRELATED
+    assert "FAILS AT A 0.4 PER CENT INCREASE" in THE_HEADROOM_IS_REAL_BUT_CORRELATED
+
+    row = ClosureHeadroom("lymphoma", 0.09, 0.2021)
+    assert row.is_open_as_shipped is False
+    assert row.multiple == pytest.approx(2.246, abs=1e-3)
+    assert ClosureHeadroom("histiocytic_sarcoma", 0.19, None).is_open_as_shipped is True
+    with pytest.raises(ValueError):
+        ClosureHeadroom("x", 0.0, 0.1)
+    with pytest.raises(ValueError):
+        ClosureHeadroom("x", 0.2, 0.1)
+
+
+def test_401_the_critical_bars_cluster_although_every_arm_set_differs():
+    """Report 401. A common critical bar across distinct arm sets means the disease's arms do not bind."""
+    from canine_onc.escape.the_headroom_is_real_but_correlated import (
+        THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS,
+        the_headroom_is_real_but_correlated,
+    )
+
+    found = the_headroom_is_real_but_correlated()
+    assert found["distinct_arm_sets"] == 22
+    assert found["the_arm_sets_are_all_distinct"] is True
+
+    text = THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS
+    assert "ALL 22 ARM SETS ARE DISTINCT" in text
+    assert "AGREEING TO FOUR DECIMAL PLACES" in text
+    assert "THE BINDING CONSTRAINT IS NOT THE DISEASE'S OWN ARMS" in text
+    assert "ADDS THE SAME SIX ARMS TO EVERY DISEASE" in text
+
+
+def test_401_twenty_one_closures_are_not_twenty_one_independent_confirmations():
+    """Report 401. Six rows close on licensed arms alone, so fifteen rest on one shared component."""
+    from canine_onc.escape.the_headroom_is_real_but_correlated import (
+        THE_CLOSURES_REST_ON_ONE_COMPONENT,
+        the_headroom_is_real_but_correlated,
+    )
+
+    found = the_headroom_is_real_but_correlated()
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+    assert found["routes_closed_by_this_report"] == 0
+
+    text = THE_CLOSURES_REST_ON_ONE_COMPONENT
+    assert "FIFTEEN CLOSURES" in text
+    assert "NOT TWENTY-ONE INDEPENDENT CONFIRMATIONS" in text
+    assert "SHARE A SINGLE POINT OF FAILURE" in text
+    assert "THREE AGENTS THAT DO NOT EXIST" in text
+    # The distinction the report turns on.
+    assert "INDEPENDENT across diseases while the forward layer's" in text
+    assert "PERFECTLY SHARED" in text
+    assert "ROBUST TO THE UNCERTAINTY IT MEASURED AND REMAINS" in text

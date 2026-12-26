@@ -67,3 +67,10 @@ not published per-animal. The required-cohort figure inverts the same asymptotic
 order-of-magnitude statement, not a power calculation. **It also assumes the point estimate is correct**; if the
 true growth rate is lower, no cohort size closes the row because the premise fails instead. **No route was
 closed, no bar was changed, and no constant was touched.**
+
+> **Extended to all 22 at report 401.** The sampling-error question this report raised for histiocytic sarcoma
+> was put to every other row: the 21 closures carry a MEDIAN HEADROOM OF 4.16x their assigned bar and a MINIMUM
+> OF 1.92x, so each survives its bar being doubled -- the right order against the tens-of-per-cent error found
+> here. But SEVEN diseases share a critical bar of ~0.1247 despite all 22 arm sets being distinct, and FIFTEEN
+> of the 21 closures exist only because of the shared forward layer. BAR ERROR IS INDEPENDENT; ARM-PRICING
+> ERROR IS PERFECTLY SHARED.

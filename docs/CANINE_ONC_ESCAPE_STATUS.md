@@ -12559,3 +12559,31 @@ NOISE HAS NOT BEEN SHOWN CLOSED.
 AND IT EXPLAINS REPORTS 392-399, each of which found a different reason the row could not be settled. THE
 REASON IS ARITHMETIC: no amount of reading, re-pricing or re-enumeration moves a verdict whose margin is below
 the resolution of its own input.
+
+
+## Report 401 — the headroom is real but correlated
+
+Report 400 raised a question it did not ask: EVERY BAR HERE IS A CONSENSUS ESTIMATE, so what headroom do the
+other 21 closures have? Bisecting each row's critical bar (96 draws, 9 steps, runaway growth counted OPEN):
+
+    median headroom      4.16x the assigned bar
+    minimum headroom     1.92x   (hemangiosarcoma, 0.0900 -> 0.1731)
+    maximum headroom    >12x     (pheochromocytoma, pulmonary carcinoma)
+    rows under 2x        1 of 21
+    histiocytic sarcoma  1.004x  -- FAILS AT A 0.4 PER CENT INCREASE
+
+EVERY CLOSED ROW SURVIVES A DOUBLED BAR; MOST SURVIVE IT QUADRUPLED. Against report 400's tens-of-per-cent bar
+error that is THE RIGHT ORDER OF HEADROOM TO WANT -- THE FIRST GOOD NEWS IN THIS ARC. The closed rows carry
+190 to 1,200+ times more relative headroom than the open one.
+
+BUT IT IS CORRELATED. All 22 arm sets are DISTINCT (8-10 arms, kill 0.93-1.29/day), yet SEVEN DISEASES SHARE A
+CRITICAL BAR OF ~0.1247. A COMMON CRITICAL BAR ACROSS DISTINCT ARM SETS MEANS THE DISEASE'S OWN ARMS DO NOT
+BIND. The surviving state defeats chemotherapy, holds an adhesion niche and switches lineage, so licensed arms
+are inert against it BY THEIR OWN TRAIT FLAGS and what holds is extend_with_forward_candidates -- THE SAME SIX
+ARMS IN EVERY DISEASE. Tier split, recomputed independently: 6 of 22 close on licensed arms alone, 21 of 22
+with the forward layer, SO FIFTEEN CLOSURES REST ON ONE SHARED COMPONENT (report 393's count, reproduced).
+
+SO '21 OF 22' IS NOT 21 INDEPENDENT CONFIRMATIONS: it is SIX, plus FIFTEEN sharing a single point of failure
+whose CNS pricing reports 395-397 showed is the least defensible quantity here. Bar error is INDEPENDENT
+across diseases; the forward layer's pricing error is PERFECTLY SHARED. THE PROGRAMME IS ROBUST TO THE
+UNCERTAINTY IT MEASURED AND REMAINS EXPOSED TO THE ONE IT CANNOT.

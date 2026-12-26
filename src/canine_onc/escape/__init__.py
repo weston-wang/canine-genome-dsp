@@ -4911,6 +4911,13 @@ from canine_onc.escape.the_headline_is_a_forward_tier_claim import (
     TierVerdict,
     the_headline_is_a_forward_tier_claim,
 )
+from canine_onc.escape.the_headroom_is_real_but_correlated import (
+    THE_CLOSURES_REST_ON_ONE_COMPONENT,
+    THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS,
+    THE_HEADROOM_IS_REAL_BUT_CORRELATED,
+    ClosureHeadroom,
+    the_headroom_is_real_but_correlated,
+)
 from canine_onc.escape.the_hemangiosarcoma_open_routes_have_aggressive_closure_paths import (
     build_hemangiosarcoma_translational_ledger,
     hemangiosarcoma_forward_paths,
@@ -6756,6 +6763,7 @@ __all__ = [
     "THE_CLEARING_CONDITION_IS_A_LOW_ACTIN_PORTION",
     "THE_CLEARING_MODEL_IS_THE_CONFOUNDED_ONE",
     "THE_CLONAL_INDEPENDENCE_OBSERVATION",
+    "THE_CLOSURES_REST_ON_ONE_COMPONENT",
     "THE_CNS_SANCTUARY_IS_THE_RECURRING_IRREDUCIBLE_ROUTE",
     "THE_COHORTS_READ_FOR_DELIVERED_KILL",
     "THE_COHORT_CANNOT_BOTH_REFUTE_AND_REQUIRE",
@@ -6775,6 +6783,7 @@ __all__ = [
     "THE_CORRECTION_IS_TO_OUR_OWN_ARITHMETIC",
     "THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS",
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
+    "THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS",
     "THE_CROSSOVER_DOES_NOT_OPEN_A_CELL_SIZED_CHANNEL",
     "THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT",
     "THE_CTVT_ROW_IS_OPEN",
@@ -6858,6 +6867,7 @@ __all__ = [
     "THE_HAEMOPHAGOCYTIC_ANCHOR_IS_CORROBORATED",
     "THE_HARDEST_ROW_IS_THE_ONE_WITH_THE_HIGHEST_BAR",
     "THE_HEADLINE_IS_A_FORWARD_TIER_CLAIM",
+    "THE_HEADROOM_IS_REAL_BUT_CORRELATED",
     "THE_HORIZON_WAS_THE_BINDING_CONSTRAINT",
     "THE_HUMAN_DATA_EXPLAINS_THE_CANINE_DEATHS",
     "THE_HYPOTHESIS",
@@ -7291,6 +7301,7 @@ __all__ = [
     "ClassTransfer",
     "ClearanceCapacity",
     "ClonalIndependenceEstimate",
+    "ClosureHeadroom",
     "ClosureLedger",
     "ClosurePath",
     "ClosureStatus",
@@ -9574,6 +9585,7 @@ __all__ = [
     "the_guards_that_do_not_hold",
     "the_hazard_this_report_closed",
     "the_headline_is_a_forward_tier_claim",
+    "the_headroom_is_real_but_correlated",
     "the_hemangiosarcoma_paths_claim",
     "the_hepatocellular_carcinoma_paths_claim",
     "the_histiocytic_sarcoma_paths_claim",

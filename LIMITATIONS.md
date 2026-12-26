@@ -9546,3 +9546,19 @@ rather than measuring any dog.
   smooth unimodal families and **none is fitted to the actual Elliott data**, which is not published
   per-animal. The required-cohort figure is an **order-of-magnitude statement, not a power calculation**, and
   it assumes the point estimate is correct.
+
+
+## Report 401 — the closures are robust to bar error and correlated through one component
+
+- **Good news, recorded as such:** every closed row survives its bar being roughly doubled (median 4.16×, min
+  1.92×), which is the right order of headroom against report 400's tens-of-per-cent bar error.
+- **But "21 of 22" is not 21 independent confirmations.** Six rows close on licensed arms alone; **fifteen
+  rest on the same six forward arms**, added identically to every disease.
+- **Bar error is independent across diseases; the forward layer's pricing error is perfectly shared.** The
+  headroom measured here says nothing about the latter, and reports 395–397 showed the forward layer's CNS
+  pricing is the least defensible quantity in the package.
+- Seven diseases share a critical bar of ~0.1247 despite all 22 arm sets being distinct — evidence that the
+  binding constraint is the shared layer, not the disease. At **96 draws** this is a qualitative observation,
+  not an exact coincidence.
+- Bisection **assumes the verdict is monotone in the bar** — observed for every row probed, not proven. The
+  multiples describe sensitivity to the bar alone, every arm parameter held at its shipped value.
