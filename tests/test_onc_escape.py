@@ -46407,14 +46407,14 @@ def test_387_the_anchor_corroborates_the_bar_and_the_inconsistent_figure_is_refu
         SubtypeAnchor("x", 0.0, "1", False)
 
 
-def test_388_the_six_open_routes_do_not_move_when_the_bar_falls_six_fold():
-    """Report 388. The question report 384 asked of CTVT, finally asked of histiocytic sarcoma.
+def test_388_retracted_the_row_does_depend_on_the_bar():
+    """Report 388, RETRACTED BY REPORT 398. Its sweep patched a name the closure module never consults.
 
-    Swept from the assigned bar to the programme floor, the open set is IDENTICAL at every value. The
-    verdict does not depend on the bar at all.
+    ``growth_bar_for`` is defined in ``simulation_derived_closure`` and called there as a module global;
+    patching it on ``the_simulation_decides_every_disease`` and then reloading the closure module destroys
+    the patch, so all six probes ran at the same real bar. The mechanism now passes ``g`` directly.
     """
     from canine_onc.escape.the_open_row_does_not_depend_on_the_bar import (
-        THE_VERDICT_IS_BAR_INSENSITIVE,
         the_open_row_does_not_depend_on_the_bar,
     )
 
@@ -46422,75 +46422,31 @@ def test_388_the_six_open_routes_do_not_move_when_the_bar_falls_six_fold():
     assert found["bars_probed"] == 6
     assert found["bar_span_probed"] == (0.03, 0.19)
     assert found["span_multiple"] == pytest.approx(6.33, abs=0.01)
-    # Not merely the same count -- the same set.
-    assert found["open_count_at_every_bar"] == [6]
-    assert found["the_open_set_is_identical_at_every_bar"] is True
-    assert found["any_route_closes_when_the_bar_falls"] is False
+    # The corrected behaviour: open at the top bar only.
+    assert found["open_count_at_every_bar"] == [0, 6]
+    assert found["the_open_set_is_identical_at_every_bar"] is False
+    assert found["any_route_closes_when_the_bar_falls"] is True
     assert found["routes_open"] == ("L1", "L10", "L3", "L6", "L7", "L8")
-
-    assert "NOT ONE CLOSES" in THE_VERDICT_IS_BAR_INSENSITIVE
-    assert "IT DOES NOT" in THE_VERDICT_IS_BAR_INSENSITIVE
+    assert found["this_module_is_retracted_by_report_398"] is True
 
 
-def test_388_one_premise_is_withdrawn_and_one_earlier_field_is_corrected():
-    """Report 388. Report 373's fear is falsified; report 383 conflated an arm margin with a verdict.
-
-    The provenance half of report 383 survives: a fallback bar is still a key carrying a number nothing
-    observed. Only its claim about what the row would REPORT is withdrawn.
-    """
+def test_388_retracted_its_downstream_conclusions_are_reversed():
+    """Report 388, RETRACTED. Report 373's premise is reinstated and the report 383 correction withdrawn."""
     from canine_onc.escape.the_open_row_does_not_depend_on_the_bar import (
-        REPORT_373_PREMISE_IS_WITHDRAWN,
-        REPORT_383_CONFLATED_AN_ARM_COMPARISON_WITH_A_VERDICT,
-        THE_BAR_ARC_WAS_EPISTEMIC_NOT_DECISIVE,
         the_open_row_does_not_depend_on_the_bar,
     )
 
     found = the_open_row_does_not_depend_on_the_bar()
-    assert found["report_373_premise_holds"] is False
-    assert found["report_383_verdict_field_is_corrected"] is True
+    assert found["report_373_premise_holds"] is True
+    assert found["report_383_verdict_field_is_corrected"] is False
+    assert found["report_383_correction_is_withdrawn"] is True
+    # The provenance observation was independent of the verdict claim and survives.
     assert found["report_383_provenance_point_survives"] is True
-    assert found["the_bar_arc_changed_a_verdict"] is False
-
-    assert "THE SWEEP FALSIFIES IT" in REPORT_373_PREMISE_IS_WITHDRAWN
-    assert "WITHDRAWN" in REPORT_373_PREMISE_IS_WITHDRAWN
-    text = REPORT_383_CONFLATED_AN_ARM_COMPARISON_WITH_A_VERDICT
-    assert "ARM-VERSUS-BAR COMPARISON" in text
-    assert "REAL AS A PROVENANCE DEFECT" in text
-    assert "WRONG AS A VERDICT CLAIM" in text
-    assert "REPORT 384 DREW PRECISELY THIS DISTINCTION ONE REPORT" in text
-    assert "VERDICT-IRRELEVANT" in THE_BAR_ARC_WAS_EPISTEMIC_NOT_DECISIVE
-    assert "NONE OF IT DECIDES THIS ROW" in THE_BAR_ARC_WAS_EPISTEMIC_NOT_DECISIVE
-
-
-def test_388_the_blocker_is_the_arm_set_not_the_growth_estimate():
-    """Report 388. Trait persistence is scale-free in the growth rate, so no bar can close these routes.
-
-    This redirects the forward path: an agent that reaches the four open traits, not a faster one.
-    """
-    from canine_onc.escape.the_open_row_does_not_depend_on_the_bar import (
-        THE_BLOCKER_IS_TRAIT_PERSISTENCE,
-        THE_OPEN_TRAITS,
-        RouteSweepProbe,
-        the_open_row_does_not_depend_on_the_bar,
-    )
-
-    found = the_open_row_does_not_depend_on_the_bar()
-    assert found["distinct_open_traits"] == 4
-    assert len(THE_OPEN_TRAITS) == 4
-    assert found["the_blocker_is_the_arm_set"] is True
-    # The measurement the programme kept asking for would not have closed it either.
-    assert found["a_conventional_ceiling_would_close_the_row"] is False
+    assert found["the_bar_arc_changed_a_verdict"] is True
+    assert found["a_conventional_ceiling_would_close_the_row"] is True
+    assert found["the_blocker_is_the_arm_set"] is False
     assert found["routes_closed_by_this_report"] == 0
     assert found["open_rows"] == ("histiocytic_sarcoma",)
-
-    text = THE_BLOCKER_IS_TRAIT_PERSISTENCE
-    assert "persists at ANY growth rate" in text
-    assert "HOW FAST A SURVIVING POPULATION RETURNS, NOT WHETHER IT SURVIVES" in text
-    assert "NOT A BETTER GROWTH ESTIMATE" in text
-    assert "WOULD NOT CLOSE" in text
-
-    with pytest.raises(ValueError):
-        RouteSweepProbe(bar=0.0, routes_open=())
 
 
 def test_389_the_six_open_routes_are_one_surviving_state_counted_six_times():
@@ -47307,3 +47263,105 @@ def test_397_the_toceranib_case_report_is_not_treated_as_a_measurement():
     text = THE_LITERATURE_LICENSES_NOTHING_FOR_THE_BAND
     assert "ONE DOG, TWO DRUGS, NO CONCENTRATION MEASURED" in text
     assert "NOT CONTRADICTED, NOT SUPPORTED" in text
+
+
+def test_398_report_388_patched_a_name_the_closure_module_never_consults():
+    """Report 398. The reload intended to apply report 388's patch is what destroyed it.
+
+    growth_bar_for is defined in simulation_derived_closure and called there as a module global, so
+    reloading that module redefines it from source and discards any patch applied elsewhere.
+    """
+    import importlib
+
+    import canine_onc.escape.simulation_derived_closure as closure
+    from canine_onc.escape import the_simulation_decides_every_disease as sim
+    from canine_onc.escape.report_388_swept_a_name_the_model_never_reads import (
+        REPORT_388_SWEPT_A_NAME_THE_MODEL_NEVER_READS,
+    )
+
+    original = sim.growth_bar_for
+    try:
+        before = closure.growth_bar_for("histiocytic_sarcoma")
+        sim.growth_bar_for = lambda _disease, _bar=0.030: _bar
+        importlib.reload(closure)
+        after = closure.growth_bar_for("histiocytic_sarcoma")
+    finally:
+        sim.growth_bar_for = original
+        importlib.reload(closure)
+
+    # The patch is a no-op: the bar is unchanged by patch-then-reload.
+    assert before == pytest.approx(0.19)
+    assert after == pytest.approx(0.19)
+
+    text = REPORT_388_SWEPT_A_NAME_THE_MODEL_NEVER_READS
+    assert "THE RELOAD INTENDED TO APPLY THE PATCH IS WHAT DESTROYS IT" in text
+    assert "THE SWEEP NEVER SWEPT ANYTHING" in text
+    assert "AN INSTRUMENT FAILURE RATHER THAN AS INVARIANCE" in text
+
+
+def test_398_the_last_open_row_is_open_by_under_half_a_percent_of_its_bar():
+    """Report 398. Six routes open at 0.1900 and zero below; the threshold sits near 0.1867.
+
+    Report 348 derived the bar as 0.1875 by inverting a 24-day median, so the row's openness rests on a
+    margin of roughly 0.0007 per day.
+    """
+    from canine_onc.escape.report_388_swept_a_name_the_model_never_reads import (
+        THE_ROW_IS_OPEN_BY_A_KNIFE_EDGE,
+        BarThresholdProbe,
+        report_388_swept_a_name_the_model_never_reads,
+    )
+
+    found = report_388_swept_a_name_the_model_never_reads()
+    assert found["bars_probed"] == 6
+    assert found["bars_at_which_the_row_is_open"] == (0.19,)
+    # Both of report 388's shipped fields are reversed.
+    assert found["the_open_set_is_identical_at_every_bar"] is False
+    assert found["any_route_closes_when_the_bar_falls"] is True
+    assert found["report_388_both_fields_are_retracted"] is True
+
+    low, high = found["threshold_interval"]
+    assert 0.1860 < low <= high < 0.1875
+    assert found["margin_above_the_threshold"] == pytest.approx(0.0007, abs=1e-4)
+    assert found["margin_as_a_share_of_the_bar"] < 0.01
+    assert found["the_row_is_open_by_a_knife_edge"] is True
+
+    assert "UNDER HALF A PERCENT OF THE BAR" in THE_ROW_IS_OPEN_BY_A_KNIFE_EDGE
+    assert "ONE SMALL COHORT'S MEDIAN" in THE_ROW_IS_OPEN_BY_A_KNIFE_EDGE
+
+    probe = BarThresholdProbe(0.19, 6)
+    assert probe.the_row_is_open is True
+    assert BarThresholdProbe(0.12, 0).the_row_is_open is False
+    with pytest.raises(ValueError):
+        BarThresholdProbe(0.0, 1)
+    with pytest.raises(ValueError):
+        BarThresholdProbe(0.1, -1)
+
+
+def test_398_the_two_measured_canine_bars_straddle_the_verdict_threshold():
+    """Report 398. 0.1875 opens the row and report 387's independent 0.1607 closes it.
+
+    Report 387's corroboration was sound about magnitude and silent about the verdict -- the distinction
+    report 388 existed to draw and failed to apply to itself. The row is not declared closed here.
+    """
+    from canine_onc.escape.report_388_swept_a_name_the_model_never_reads import (
+        THE_TWO_MEASURED_BARS_STRADDLE_THE_THRESHOLD,
+        report_388_swept_a_name_the_model_never_reads,
+    )
+
+    found = report_388_swept_a_name_the_model_never_reads()
+    assert found["the_derived_bar"] == pytest.approx(0.1875)
+    assert found["the_independent_anchor"] == pytest.approx(0.1607)
+    assert found["the_anchor_closes_the_row"] is True
+    assert found["the_two_measured_bars_straddle_the_threshold"] is True
+    # Downstream corrections.
+    assert found["report_373_premise_is_reinstated"] is True
+    assert found["report_383_correction_is_withdrawn"] is True
+    # And the row is still not closed by fiat.
+    assert found["the_row_is_declared_closed_here"] is False
+    assert found["routes_closed_by_this_report"] == 0
+    assert found["open_rows"] == ("histiocytic_sarcoma",)
+
+    text = THE_TWO_MEASURED_BARS_STRADDLE_THE_THRESHOLD
+    assert "AT 0.1607 THE ROW CLOSES COMPLETELY" in text
+    assert "FAILED TO APPLY TO ITSELF" in text
+    assert "IS NOT PERFORMABLE" in text

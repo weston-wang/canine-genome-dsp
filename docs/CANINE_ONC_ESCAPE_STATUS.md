@@ -12470,3 +12470,35 @@ band assignment is UNEVIDENCED IN EITHER DIRECTION.
 
 Caveat recorded: the model's field is a KILL FRACTION and a CSF:serum CONCENTRATION RATIO is not the same
 quantity. Treating one as the other is an assumption this programme has never justified.
+
+
+## Report 398 — REPORT 388 IS RETRACTED; the last open row is open by 0.37%
+
+THE DEFECT. growth_bar_for is DEFINED IN simulation_derived_closure and called there as a module global.
+Report 388 patched the_simulation_decides_every_disease.growth_bar_for, then called importlib.reload on the
+closure module to make it take -- BUT THE RELOAD RE-EXECUTES THAT MODULE'S SOURCE AND REDEFINES
+growth_bar_for, DISCARDING THE PATCH. THE RELOAD INTENDED TO APPLY THE PATCH IS WHAT DESTROYS IT. Measured:
+0.19 before the patch, 0.19 after patch-and-reload. ALL SIX PROBES RAN AT THE SAME BAR. THE SWEEP NEVER SWEPT
+ANYTHING. An identical result at six settings was AN INSTRUMENT FAILURE, NOT INVARIANCE -- the lesson report
+333 already taught.
+
+WHAT THE BAR ACTUALLY DOES (g passed directly):
+    g=0.1900  6 routes open
+    g=0.1607  0        g=0.1200  0        g=0.0900  0
+    g=0.0600  0        g=0.0300  0
+Verdict threshold bisected to [0.18668, 0.18680]. THE ROW IS AMONG THE MOST BAR-SENSITIVE OBJECTS HERE.
+
+A KNIFE EDGE. Report 348 derived the bar as 0.1875 (inverting a 24-day median); the threshold is ~0.1867. THE
+LAST OPEN ROW IN THE PROGRAMME IS OPEN BY ~0.0007/day -- 0.37% OF THE BAR -- against a value obtained by
+inverting ONE SMALL COHORT'S MEDIAN.
+
+THE TWO MEASURED BARS STRADDLE IT. Report 387's independent haemophagocytic anchor (Latifi 2020, PMID
+32986268, median 4 weeks) inverts to 0.1607 and CLOSES THE ROW COMPLETELY. Its corroboration was sound about
+MAGNITUDE and SILENT ABOUT THE VERDICT -- the very distinction report 388 existed to draw and FAILED TO APPLY
+TO ITSELF.
+
+CONSEQUENCES: report 373's premise REINSTATED; report 388's correction of 383 WITHDRAWN (383's provenance
+point survives); THE ROW IS NOT DECLARED CLOSED, since choosing between 0.1875 and 0.1607 is a real decision
+with canine evidence on both sides and report 387 showed the settling entity split IS NOT PERFORMABLE. WHAT IS
+ESTABLISHED: THE ROW'S OPENNESS IS NOT ROBUST, AND THIS PROGRAMME CLAIMED THE OPPOSITE FROM A SWEEP THAT
+NEVER RAN.

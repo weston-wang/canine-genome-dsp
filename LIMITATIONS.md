@@ -9497,3 +9497,20 @@ rather than measuring any dog.
 - Both measurements are **cytarabine in healthy dogs** — they anchor that agent only. The absence of canine
   CSF data for anthracyclines, platinums and vincas is **an absence these searches found**, not proof none
   exists.
+
+
+## Report 398 — report 388 is retracted, and the last open row is not robust
+
+- **Report 388's finding is false.** Its bar sweep patched `growth_bar_for` on the wrong module and then
+  destroyed its own patch by reloading the module that defines it. **All six probes ran at the same bar.** The
+  module is fixed in place and marked retracted; its computed fields now derive from a working sweep.
+- **An identical result across six settings is an instrument failure, not invariance.** This repository had
+  already learned that in report 333 and did not apply it.
+- **The last open row is open by ~0.37% of its bar** (threshold ~0.1867 against a derived bar of 0.1875,
+  itself obtained by inverting one small cohort's 24-day median). **Its openness is not robust.**
+- **The two measured canine bars straddle the threshold.** Report 387's independent anchor of 0.1607 closes
+  the row completely. That report's corroboration was about magnitude and said nothing about the verdict.
+- **The row is still not declared closed**: choosing between 0.1875 and 0.1607 is a real evidential decision,
+  and report 387 established the entity split that would settle it is not performable on archived material.
+- The threshold is a **tail quantity** located at 256 draws by bisection; the interval is narrow, its
+  endpoints are not exact.

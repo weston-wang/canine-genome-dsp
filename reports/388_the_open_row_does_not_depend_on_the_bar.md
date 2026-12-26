@@ -83,3 +83,9 @@ closed.** Histiocytic sarcoma remains the single open row, now for a reason stat
 > field, `defeated_by_plasticity`, on the forward GPX4 arm. The binding constraints are MECHANISM COVERAGE and
 > COMPARTMENT ACCESS, not potency: a 0.010/day arm covering plasticity clears it, a 0.130/day arm shut out of
 > the CNS does not.
+
+> **RETRACTED BY REPORT 398.** This report's central claim is FALSE. Its sweep patched
+> `the_simulation_decides_every_disease.growth_bar_for` and then called `importlib.reload` on the closure
+> module, which REDEFINES that function from source and DISCARDS THE PATCH -- so all six probes ran at the same
+> real bar of 0.19. The true behaviour: SIX ROUTES OPEN AT 0.1900 AND ZERO AT EVERY LOWER BAR, threshold
+> ~0.1867. Report 373's premise is REINSTATED and the correction of report 383 is WITHDRAWN.

@@ -74,3 +74,7 @@ verdict flipped, and no route closed.**
 
 > **Labelled at report 388.** Epistemically sound and VERDICT-IRRELEVANT: the histiocytic row does not depend
 > on the bar at any value from 0.190 down to 0.030, so this reports provenance rather than a verdict.
+
+> **Qualified at report 398.** The 0.1607 anchor recorded here as corroborating the assigned bar CLOSES THE
+> ROW COMPLETELY. The corroboration is sound about MAGNITUDE (the two agree to within 0.029) and SILENT ABOUT
+> THE VERDICT: the verdict threshold sits at ~0.1867, between this anchor and report 348's derived 0.1875.

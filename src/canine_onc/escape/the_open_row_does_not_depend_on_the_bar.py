@@ -1,4 +1,15 @@
-"""The six open histiocytic routes are bar-insensitive, which withdraws one premise and corrects another.
+"""RETRACTED BY REPORT 398. This module's title claim is FALSE: the row DOES depend on the bar.
+
+The sweep below patched ``the_simulation_decides_every_disease.growth_bar_for`` and then called
+``importlib.reload`` on the closure module to make the patch take. THE RELOAD RE-EXECUTES THE CLOSURE
+MODULE'S SOURCE, WHICH REDEFINES ``growth_bar_for`` AND DISCARDS THE PATCH -- so all six probes ran at the
+same real bar of 0.19, which is why the open set "never moved". AN IDENTICAL RESULT AT SIX SETTINGS WAS AN
+INSTRUMENT FAILURE, NOT INVARIANCE. The mechanism is fixed here (``g`` is passed directly) and the computed
+fields below now report the TRUE behaviour: SIX ROUTES OPEN AT 0.1900 AND ZERO AT EVERY LOWER BAR, with the
+verdict threshold near 0.1867. Report 373's premise is REINSTATED and this module's correction of report 383
+is WITHDRAWN. The original text is kept below as the record of what was claimed.
+
+The six open histiocytic routes are bar-insensitive, which withdraws one premise and corrects another.
 
 Reports 375, 377, 383, 386 and 387 formed an arc about the histiocytic sarcoma growth bar: its provenance
 was attacked, its irreplaceability shown, its split shown dangerous and then unperformable, and its
@@ -57,7 +68,6 @@ an earlier report is corrected.
 
 from __future__ import annotations
 
-import importlib
 from dataclasses import dataclass
 
 __all__ = [
@@ -65,6 +75,7 @@ __all__ = [
     "REPORT_383_CONFLATED_AN_ARM_COMPARISON_WITH_A_VERDICT",
     "THE_BAR_ARC_WAS_EPISTEMIC_NOT_DECISIVE",
     "THE_BLOCKER_IS_TRAIT_PERSISTENCE",
+    "THE_HAEMOPHAGOCYTIC_ANCHOR",
     "THE_OPEN_TRAITS",
     "THE_VERDICT_IS_BAR_INSENSITIVE",
     "RouteSweepProbe",
@@ -74,7 +85,11 @@ __all__ = [
 _HS = "histiocytic_sarcoma"
 
 #: The bars probed: the assigned value, report 387's corroborating anchor, and down to the programme floor.
-_PROBED_BARS = (0.19, 0.1607, 0.12, 0.09, 0.06, 0.03)
+#: The haemophagocytic anchor report 387 derived from Latifi 2020 (PMID 32986268, median 4 weeks). One
+#: owner for this quantity: report 398 imports it from here rather than re-declaring it (AGENTS.md).
+THE_HAEMOPHAGOCYTIC_ANCHOR: float = 0.1607
+
+_PROBED_BARS = (0.19, THE_HAEMOPHAGOCYTIC_ANCHOR, 0.12, 0.09, 0.06, 0.03)
 
 #: The distinct traits the open routes carry, which is what the row actually turns on.
 THE_OPEN_TRAITS: tuple[str, ...] = (
@@ -107,31 +122,31 @@ class RouteSweepProbe:
 
 
 def _sweep() -> tuple[RouteSweepProbe, ...]:
-    """Impose each bar and ask the simulation, rather than comparing an arm against it."""
-    import canine_onc.escape.simulation_derived_closure as closure
+    """Impose each bar BY PASSING g, which is the parameter the simulation actually reads.
+
+    The original implementation patched ``the_simulation_decides_every_disease.growth_bar_for`` and then
+    reloaded the closure module to make the patch take. THE RELOAD RE-EXECUTES THE CLOSURE MODULE'S SOURCE
+    AND REDEFINES ``growth_bar_for``, DISCARDING THE PATCH, so every probe ran at the same real bar. Report
+    398 found and documented that. This version passes ``g`` directly.
+    """
     from canine_onc.escape import the_simulation_decides_every_disease as sim
     from canine_onc.escape.forward_candidate_arms import extend_with_forward_candidates
+    from canine_onc.escape.simulation_derived_closure import derived_route_status
 
     arms = extend_with_forward_candidates(sim.PROGRAM_ARM_SETS[_HS]())
-    original = sim.growth_bar_for
-    probes: list[RouteSweepProbe] = []
-    try:
-        for bar in _PROBED_BARS:
-            sim.growth_bar_for = lambda _disease, _bar=bar: _bar
-            importlib.reload(closure)
-            status = closure.derived_route_status(arms, disease=_HS)
-            probes.append(
-                RouteSweepProbe(
-                    bar=bar,
-                    routes_open=tuple(
-                        sorted(k for k, v in status.items() if v.traversed_in_simulation)
-                    ),
+    return tuple(
+        RouteSweepProbe(
+            bar=bar,
+            routes_open=tuple(
+                sorted(
+                    k
+                    for k, v in derived_route_status(arms, disease=_HS, g=bar).items()
+                    if v.traversed_in_simulation
                 )
-            )
-    finally:
-        sim.growth_bar_for = original
-        importlib.reload(closure)
-    return tuple(probes)
+            ),
+        )
+        for bar in _PROBED_BARS
+    )
 
 
 #: The negative result: the verdict does not move.
@@ -201,13 +216,17 @@ def the_open_row_does_not_depend_on_the_bar() -> dict[str, object]:
         "the_open_set_is_identical_at_every_bar": len(sets) == 1,
         "routes_open": probes[0].routes_open,
         "any_route_closes_when_the_bar_falls": len(counts) > 1,
-        "report_373_premise_holds": False,
-        "report_383_verdict_field_is_corrected": True,
+        # Retracted by report 398: every field below is now DERIVED from the fixed sweep, and the
+        # conclusions this module originally drew are reversed.
+        "report_373_premise_holds": len(counts) > 1,
+        "report_383_verdict_field_is_corrected": False,
+        "report_383_correction_is_withdrawn": True,
         "report_383_provenance_point_survives": True,
-        "the_bar_arc_changed_a_verdict": False,
+        "the_bar_arc_changed_a_verdict": len(counts) > 1,
         "distinct_open_traits": len(THE_OPEN_TRAITS),
-        "the_blocker_is_the_arm_set": True,
-        "a_conventional_ceiling_would_close_the_row": False,
+        "the_blocker_is_the_arm_set": len(counts) == 1,
+        "a_conventional_ceiling_would_close_the_row": len(counts) > 1,
+        "this_module_is_retracted_by_report_398": True,
         "routes_closed_by_this_report": 0,
         "open_rows": (_HS,),
     }
