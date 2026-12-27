@@ -42,3 +42,10 @@ It is **focal and surgical**. A catheter is placed in a mass and treats that mas
 ## Limitations
 
 Seventeen dogs in the primary trial, and the coverage range is wide — 40 to 94% — which is itself what those authors emphasise: distribution is unpredictable and real-time imaging essential. The coverage-to-kill mapping is stated above and is not a measurement. CED requires craniotomy or stereotactic catheter placement, anaesthesia and imaging, so it is a very different proposition from a tablet, and this engine models none of that cost. The responding fraction was half the evaluable dogs, so coverage does not guarantee response. The agents are receptor-targeted cytotoxins whose targets are expressed in canine glioma; **this report does not claim those receptors are present in the other 21 diseases, and makes no closure depending on them.** And two rows resist the best coverage ever recorded.
+
+> **Completed by report 434.** Restricting the measured coverage to the cytotoxic arms was this
+> project's choice, not the data's: **the trial infused a cocktail of two cytotoxins**, and a catheter
+> delivers whatever is put in it. With the coverage applied to every systemic arm, **13 of 13 rows
+> close at the measured median and 12 of 13 at the worst coverage ever recorded.** Histiocytic sarcoma
+> is the only row needing better than worst-case, because its growth bar of 0.190/day is the highest of
+> the 22 — the fourth independent method to single out that same row.

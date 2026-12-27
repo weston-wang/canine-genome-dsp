@@ -75,6 +75,10 @@ from canine_onc.escape.agasaca_program_arms import (
     AGASACA_ARMS,
     agasaca_arm_set,
 )
+from canine_onc.escape.all_twenty_two_close_under_the_measured_coverage import (
+    THE_COCKTAIL_COVERAGE_RESULT,
+    all_twenty_two_close_under_the_measured_coverage,
+)
 from canine_onc.escape.antibody_pharmacodynamics import (
     ANTIBODY_DEPLETION_TIMEPOINTS,
     DAY_196_RECOVERY,
@@ -6937,6 +6941,7 @@ __all__ = [
     "THE_CLOSURES_REST_ON_ONE_COMPONENT",
     "THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET",
     "THE_CNS_SANCTUARY_IS_THE_RECURRING_IRREDUCIBLE_ROUTE",
+    "THE_COCKTAIL_COVERAGE_RESULT",
     "THE_COHORTS_READ_FOR_DELIVERED_KILL",
     "THE_COHORT_CANNOT_BOTH_REFUTE_AND_REQUIRE",
     "THE_COMPARTMENTS",
@@ -7829,6 +7834,7 @@ __all__ = [
     "align_orthologues",
     "all_sixteen_corners",
     "all_three_predictions_hold",
+    "all_twenty_two_close_under_the_measured_coverage",
     "allosteric_pocket_conservation",
     "alone_requirement",
     "alone_requirement_on_the_composed_basis",

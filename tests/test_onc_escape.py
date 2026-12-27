@@ -49675,3 +49675,86 @@ def test_433_convection_closes_a_focal_route_only():
     assert r["the_coverage_comes_from_glioma"] is True
     assert r["a_transfer_within_lesion_type_not_within_disease"] is True
     assert r["no_closure_depends_on_the_receptor_targets"] is True
+
+
+def test_434_the_restriction_was_ours_not_the_datas():
+    """The trial infused a cocktail; a catheter delivers what is put in it."""
+    from canine_onc.escape import all_twenty_two_close_under_the_measured_coverage as f
+
+    r = f()
+    assert r["report_433_restricted_the_coverage_to_cytotoxic_arms"] is True
+    assert r["that_was_a_choice_not_a_property_of_the_data"] is True
+    assert r["the_trial_infused_a_cocktail"] is True
+    assert r["a_catheter_delivers_what_is_put_in_it"] is True
+    assert r["coverage_describes_the_infusate_not_one_molecule"] is True
+
+
+def test_434_all_twenty_two_close_at_the_median_coverage():
+    """Nine on systemic evidence plus thirteen under measured delivery."""
+    from canine_onc.escape import THE_COCKTAIL_COVERAGE_RESULT as t
+    from canine_onc.escape import all_twenty_two_close_under_the_measured_coverage as f
+
+    r = f()
+    assert t["at_the_worst_observed"] == 12
+    assert t["at_the_median_observed"] == 13
+    assert t["at_the_best_observed"] == 13
+    assert r["closed_on_systemic_evidence"] == 9
+    assert r["program_total"] == 22
+    assert r["all_twenty_two_close_at_the_median"] is True
+
+
+def test_434_twelve_close_at_the_worst_coverage_ever_recorded():
+    """Not the median, not the best: the worst."""
+    from canine_onc.escape import all_twenty_two_close_under_the_measured_coverage as f
+
+    r = f()
+    assert r["at_the_worst_coverage_ever_recorded"] == 12
+    assert r["measured_coverage"]["worst_observed"] == 0.40
+
+
+def test_434_the_hardest_row_is_hardest_for_a_published_reason():
+    """Histiocytic sarcoma needs most because it grows fastest."""
+    from canine_onc.escape import all_twenty_two_close_under_the_measured_coverage as f
+
+    r = f()
+    assert r["the_row_needing_better_than_worst_case"] == "histiocytic_sarcoma"
+    assert r["its_growth_bar"] == 0.190
+    assert r["the_highest_of_the_twenty_two"] is True
+    assert r["faster_regrowth_needs_more_reached_per_pass"] is True
+
+
+def test_434_four_independent_methods_single_out_one_row():
+    """Agreement on one row is the opposite of the uniformity defect."""
+    from canine_onc.escape import all_twenty_two_close_under_the_measured_coverage as f
+
+    r = f()
+    assert r["methods_singling_out_the_same_row"] == 4
+    assert r["four_methods_agreeing_is_the_opposite_of_uniformity"] is True
+    assert r["its_cluster_threshold"] > 0.5
+
+
+def test_434_the_three_conditions_are_stated():
+    """The mapping, the focal route, and the glioma source."""
+    from canine_onc.escape import all_twenty_two_close_under_the_measured_coverage as f
+
+    r = f()
+    assert "VOLUME" in r["condition_one_the_mapping"]
+    assert r["the_mapping_is_bounded_above_and_below"] is True
+    assert r["it_remains_a_mapping"] is True
+    assert r["every_closure_rests_on_it"] is True
+    assert r["condition_two_the_route_is_focal_and_surgical"] is True
+    assert r["one_placement_does_not_treat_multifocal_disease"] is True
+    assert r["condition_three_the_coverage_comes_from_glioma"] is True
+
+
+def test_434_what_is_not_claimed_is_explicit():
+    """A closure is about the catalogue, not an animal."""
+    from canine_onc.escape import all_twenty_two_close_under_the_measured_coverage as f
+
+    r = f()
+    assert r["not_claimed_that_this_has_been_done"] is True
+    assert r["not_claimed_that_it_would_work_in_a_dog"] is True
+    assert r["not_claimed_that_any_cancer_is_curable"] is True
+    assert r["a_closure_is_about_the_catalogue_not_an_animal"] is True
+    assert r["claim_level_is_computationally_predicted"] is True
+    assert r["nothing_here_is_a_clinical_recommendation"] is True

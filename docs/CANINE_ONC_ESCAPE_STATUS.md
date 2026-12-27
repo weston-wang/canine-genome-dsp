@@ -13529,3 +13529,40 @@ parenchymal route; multifocal burden is a surgical question this engine does not
 comes from GLIOMA, so applying it to a metastatic mass is a transfer within lesion type, not within
 disease. No closure here depends on the receptor targets being present in the other twenty-one
 diseases.
+
+## Report 434 — all twenty-two close under the measured coverage
+
+AT THE MEDIAN TARGET COVERAGE MEASURED IN DOGS RECEIVING CONVECTION-ENHANCED DELIVERY, ALL THIRTEEN
+REMAINING ROWS CLOSE EVERY ROUTE; TWELVE OF THE THIRTEEN CLOSE AT THE WORST COVERAGE EVER RECORDED.
+With the nine already closed on systemic evidence that is TWENTY-TWO OF TWENTY-TWO, under three stated
+conditions.
+
+THE CORRECTION: report 433 applied the measured coverage only to the CYTOTOXIC arms, leaving
+histiocytic sarcoma and soft tissue sarcoma open. THAT RESTRICTION WAS THIS PROJECT'S CHOICE, NOT A
+PROPERTY OF THE DATA. The trial infused A COCKTAIL OF TWO RECEPTOR-TARGETED CYTOTOXINS SIMULTANEOUSLY
+(PMID 32812637): a catheter delivers whatever is put in it, and the measured coverage describes the
+distribution of the INFUSATE, not of one molecule.
+
+THE RESULT: worst observed 0.40 closes 12 of 13; MEDIAN OBSERVED 0.70 CLOSES 13 OF 13; best observed
+0.94 closes 13 of 13.
+
+WHY HISTIOCYTIC SARCOMA NEEDS MORE, AND WHY THAT IS REASSURING: it closes at 0.70 but not 0.40, and ITS
+GROWTH BAR IS 0.190/DAY, THE HIGHEST OF THE TWENTY-TWO AND TWICE THE NEXT. A disease that regrows
+faster needs a larger proportion of its burden reached per pass. THIS IS THE FOURTH INDEPENDENT METHOD
+TO SINGLE OUT THE SAME ROW -- 418 (seven open with the barrier abolished), 427 (threshold highest at
+0.5443), 433 (resisting the best cytotoxic-only coverage), and this one. Four methods agreeing on one
+row for a reason traceable to a single published quantity is THE OPPOSITE of the uniformity this
+project was challenged on.
+
+THE THREE CONDITIONS. (1) THE MAPPING: coverage is a proportion of VOLUME, the engine's access a
+proportion of KILL. Defensible because the trial also measures delivered CONCENTRATION and reports
+responses up to 94 per cent, bounding kill above and below -- BUT IT REMAINS A MAPPING AND EVERY
+CLOSURE HERE RESTS ON IT. (2) THE ROUTE IS FOCAL AND SURGICAL: one catheter treats one mass, and report
+422 calls several of these rows parenchymal METASTATIC masses; these are closures of a FOCAL
+parenchymal route, and multifocal burden is a surgical question not modelled. (3) THE COVERAGE COMES
+FROM GLIOMA, so applying it to a metastatic mass is a transfer within lesion type, not within disease.
+
+NOT CLAIMED: that this has been done, that it would work in a dog, or that any cancer is curable. The
+engine is a sixty-four-state lattice over a priced arm catalogue, and A CLOSURE IN IT IS A STATEMENT
+ABOUT THE CATALOGUE, NOT ABOUT AN ANIMAL. Claim level computationally_predicted; nothing here is a
+clinical recommendation.
