@@ -55,3 +55,9 @@ Modality classification reads each arm's **name**, which is defensible when the 
 > in all 22 rows**; repricing only those takes it from 22 to **14**. The access those rows need is
 > **0.244–0.295, about a third of what was assumed**, which the one measured canine agent (0.54–1.2) clears
 > with margin. **The forward path is specified, not refuted.**
+
+> **Other axes graded in report 452.** The quiescent and adherent axes are **largely sound** — 28 of 34
+> extremes are grounded in the modality's physics (a scalpel and a field genuinely are cell-cycle and
+> adhesion independent) or in cell-cycle-independent immune lysis — and the quiescent axis is **nearly inert**,
+> unchanged at 10 closures across a tenfold cut. **The residual is kill**, where a 25% cut costs **seven of
+> the ten** surviving closures and every arm's rate says MODELLED.

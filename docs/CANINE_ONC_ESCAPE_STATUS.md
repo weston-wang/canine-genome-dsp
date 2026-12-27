@@ -14301,3 +14301,44 @@ number because it assumes a SINGLE near-threshold row where the correction produ
 ITSELF THE MEASUREMENT OF HOW LOAD-BEARING THE DEFAULT IS. The correction is published as
 graded_forward_candidate_arms(), is tested, and IS THE CANONICAL READING; anything reading
 FORWARD_CANDIDATE_ARMS directly is reading the pre-correction object on purpose.
+
+## Report 452 -- the other axes are not the same defect
+
+Report 448 said kill, quiescent retention and adherent retention were never graded, and every report since
+repeated it as the outstanding residual. THIS REPORT GRADES THEM. The finding is NOT a second access
+scandal: THE RETENTION AXES ARE LARGELY SOUND, AND THE AXIS THAT CARRIES THE RESULT IS KILL.
+
+THE INVENTORY. Across sixty-nine distinct arms the quiescent axis takes FOURTEEN distinct values and the
+adherent axis TWELVE, so neither is a template. But THIRTY-FOUR ARMS SIT AT AN EXTREME OF 1.00 on one axis
+or both. Classified by whether the physics supports it: TWENTY-ONE are PHYSICAL -- a scalpel or a radiation
+field, where the property GENUINELY IS cell-cycle and adhesion independent, because excision removes a
+dormant cell as readily as a cycling one and a field does not consult integrin signalling. SEVEN are IMMUNE
+EFFECTORS, where antibody-dependent and cytotoxic-lymphocyte killing is cell-cycle independent and a
+quiescent cell still presents antigen. SIX are NEITHER -- a pharmacological arm claiming a maximum.
+
+THAT IS THE OPPOSITE OF WHAT THE ACCESS AUDIT FOUND. There, twenty-five arms shared one number that was not
+a class value at all. Here MOST OF THE EXTREMES ARE EXTREMES BECAUSE THE MODALITY REALLY IS INDIFFERENT TO
+THE TRAIT. Of the six in the third class, three are defensible by construction: the adhesion blocker is at
+1.00 on the adherent axis because abolishing cell-adhesion-mediated resistance IS WHAT THAT ARM IS, and two
+radionuclides sit at 1.00 because continuous decay does not pause for an integrin.
+
+THE CLEAREST OVER-CLAIM, AND IT IS INERT. The ferroptosis arm asserts FULL kill against non-dividing cells,
+in all twenty-two rows, justified by the published dependence of drug-tolerant persisters on GPX4. That
+literature says persisters are VULNERABLE to GPX4 loss; it does NOT say they die AT THE SAME RATE as cycling
+cells, and 1.00 is the maximum the field admits, so the quantity is ASSUMED. It also does not matter: varied
+across 1.00, 0.70, 0.50, 0.25 and 0.10 the verdict stays at TEN ROWS CLOSED throughout. A TENFOLD CUT IN THE
+MOST OVER-CLAIMED PARAMETER IN THE LATTICE CHANGES NOTHING. Recorded as a NEGATIVE RESULT.
+
+WHICH AXIS ACTUALLY CARRIES THE RESULT. Scaling one axis at a time on the graded catalogue, rows closed at
+100, 75, 50, 25 and 10 per cent: KILL 10, 8, 6, 3, 0. QUIESCENT 10, 10, 10, 7, 1. ADHERENT 10, 8, 6, 3, 0.
+THE QUIESCENT AXIS IS NEARLY INERT. Kill and adherent degrade IDENTICALLY, which is what the engine requires
+-- they enter the delivered rate multiplicatively, so the matching columns are NOT independent
+confirmation. All three together: seventy-five per cent leaves SIX rows, fifty per cent leaves ONE.
+
+SO THE TEN SURVIVING CLOSURES ARE NOT ROBUST. A QUARTER OFF THE KILL RATES COSTS SEVEN OF THEM. If this
+catalogue's per-day rates are optimistic by even a quarter -- and they are MODELLED, as their own source
+strings say -- most of what remains goes with them.
+
+WHAT THIS MEANS FOR THE RESIDUAL. Report 448's residual was three axes wide. Two are now graded and are NOT
+the access defect. THE RESIDUAL IS KILL, the sensitivity says kill is where the closures live, and NO ARM IN
+THIS CATALOGUE CARRIES A CANINE MEASURED PER-DAY KILL RATE -- EVERY ONE OF THEM SAYS MODELLED.

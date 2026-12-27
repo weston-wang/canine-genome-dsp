@@ -51391,3 +51391,97 @@ def test_451_the_programs_state_is_a_span():
     assert r["the_difference_is_an_encoding_judgement_not_biology"] is True
     assert r["report_448s_finding_is_untouched"] is True
     assert r["this_fixes_the_access_axis_only"] is True
+
+
+def test_452_it_grades_two_of_the_three_axes_448_named():
+    """Report 448's residual was three axes wide; this closes two of them."""
+    from canine_onc.escape import the_access_values_were_never_graded as prior
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as f
+
+    r = f()
+    assert prior()["the_other_axes_were_not_graded_at_all"] is True
+    assert r["report_448_named_three_ungraded_axes"] is True
+    assert r["this_report_grades_two_of_them"] is True
+
+
+def test_452_neither_retention_axis_is_a_template():
+    """Fourteen and twelve distinct values, not one repeated figure."""
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as f
+
+    r = f()
+    assert r["distinct_quiescent_values"] == 14
+    assert r["distinct_adherent_values"] == 12
+    assert r["so_neither_axis_is_a_template"] is True
+
+
+def test_452_most_extremes_are_physics_not_assumption():
+    """A scalpel and a field genuinely are indifferent to cycle and adhesion."""
+    from canine_onc.escape import THE_EXTREMES_CLASSIFIED as cls
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as f
+
+    r = f()
+    assert sum(cls.values()) == r["arms_at_an_extreme"] == 34
+    assert cls["physical_scalpel_or_field"] > cls["a_pharmacological_arm_claiming_a_maximum"]
+    assert r["grounded_extremes"] == 28
+    assert r["most_extremes_are_grounded_in_the_modality"] is True
+    assert r["a_scalpel_removes_a_dormant_cell_as_readily"] is True
+    assert r["a_field_does_not_consult_integrin_signalling"] is True
+    assert r["these_values_are_correct_not_assumed"] is True
+    assert r["it_is_the_opposite_of_the_access_finding"] is True
+
+
+def test_452_the_clearest_over_claim_is_inert():
+    """A tenfold cut in the ferroptosis quiescent value changes no verdict."""
+    from canine_onc.escape import THE_AXIS_SENSITIVITY as sens
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as f
+
+    r = f()
+    assert r["the_clearest_over_claim_is_the_ferroptosis_quiescent_value"] is True
+    assert r["the_literature_says_vulnerable_not_equally_killed"] is True
+    assert sens["quiescent"]["100"] == sens["quiescent"]["50"] == 10
+    assert r["and_it_is_inert"] is True
+    assert r["ferroptosis_quiescent_unchanged_across"] == 5
+    assert r["recorded_as_a_negative_result"] is True
+
+
+def test_452_the_quiescent_axis_is_nearly_inert():
+    """Halving it costs nothing; halving kill costs four rows."""
+    from canine_onc.escape import THE_AXIS_SENSITIVITY as sens
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as f
+
+    r = f()
+    assert sens["quiescent"]["50"] == 10
+    assert sens["kill"]["50"] == 6
+    assert r["the_quiescent_axis_is_nearly_inert"] is True
+
+
+def test_452_kill_and_adherent_are_not_independent():
+    """They enter the delivered rate multiplicatively, so they move together."""
+    from canine_onc.escape import THE_AXIS_SENSITIVITY as sens
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as f
+
+    r = f()
+    assert sens["kill"] == sens["adherent"]
+    assert r["kill_and_adherent_degrade_identically"] is True
+    assert r["which_the_engine_requires_they_enter_multiplicatively"] is True
+    assert r["so_that_is_not_independent_confirmation"] is True
+
+
+def test_452_the_surviving_closures_are_fragile_and_the_residual_is_kill():
+    """A quarter off the kill rates costs seven of ten; all three halved leaves one."""
+    from canine_onc.escape import the_catalogue_carried_the_assumption as graded
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as f
+
+    r = f()
+    assert graded()["closed_on_the_corrected_catalogue"] == 10
+    assert r["a_quarter_off_the_kill_rates_costs"] == 7
+    assert r["all_three_at_seventy_five_percent"] == 6
+    assert r["all_three_at_half"] == 1
+    assert r["the_surviving_closures_are_not_robust"] is True
+    assert r["the_residual_is_kill"] is True
+    assert r["no_arm_carries_a_canine_measured_per_day_rate"] is True
+    assert r["every_one_of_them_says_modelled"] is True
+    assert r["grading_the_kill_axis_is_the_work_this_report_leaves"] is True
+    assert r["classifying_an_extreme_reads_the_arms_name"] is True
+    assert r["which_is_the_defect_report_447_found"] is True
+    assert r["scaling_an_axis_uniformly_is_a_crude_probe"] is True

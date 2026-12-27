@@ -5360,6 +5360,11 @@ from canine_onc.escape.the_osteosarcoma_open_routes_have_aggressive_closure_path
     the_osteosarcoma_paths_claim,
     what_the_osteosarcoma_map_does_not_establish,
 )
+from canine_onc.escape.the_other_axes_are_not_the_same_defect import (
+    THE_AXIS_SENSITIVITY,
+    THE_EXTREMES_CLASSIFIED,
+    the_other_axes_are_not_the_same_defect,
+)
 from canine_onc.escape.the_parenchymal_measurement_exists import (
     THE_MEASURED_TARGET_COVERAGE,
     the_parenchymal_measurement_exists,
@@ -6977,6 +6982,7 @@ __all__ = [
     "THE_ASSUMED_GROWTH_ON_THE_SIBLING_BRANCH",
     "THE_ASSUMPTION_NOBODY_DECLARED",
     "THE_ATTRIBUTION_IS_THE_OBSTACLE_AND_NOTHING_ADJACENT_IS",
+    "THE_AXIS_SENSITIVITY",
     "THE_BACKBONE_VINCA_IS_EFFLUX_DOMINATED_AT_THE_NERVE",
     "THE_BARRIER_CONJUNCT_IS_NOT_THE_BINDING_STRATUM_S_BARRIER",
     "THE_BARRIER_IS_BYPASSED_NOT_CROSSED",
@@ -7102,6 +7108,7 @@ __all__ = [
     "THE_EVIDENCE_WAS_ALWAYS_ABOUT_CLEARING",
     "THE_EXISTENCE_IS_MEASURED_IN_THE_TARGET_CLASS",
     "THE_EXTRAGENITAL_SITE_IS_NOT_A_SANCTUARY",
+    "THE_EXTREMES_CLASSIFIED",
     "THE_FAILING_WINDOW_IS_THE_INDOLENT_TAIL",
     "THE_FAILURE_IS_IN_FIELD_SO_IT_IS_NOT_DELIVERY",
     "THE_FALSIFIER_WAS_MEASURED_AND_NOT_MET",
@@ -10064,6 +10071,7 @@ __all__ = [
     "the_organ_side_sweep_and_five_trap_shapes",
     "the_orthotopic_median_is_finite",
     "the_osteosarcoma_paths_claim",
+    "the_other_axes_are_not_the_same_defect",
     "the_over_representation_claim",
     "the_owned_inputs",
     "the_parameter_free_inequality",
