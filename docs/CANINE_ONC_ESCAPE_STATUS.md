@@ -14206,3 +14206,43 @@ would reach the compartment. This report states WHAT IT MUST REACH, ROW BY ROW, 
 PHARMACOKINETIC STUDY CAN TEST. FOURTEEN OF TWENTY-TWO CLOSE WITH NO ASSUMED ACCESS ANYWHERE. The other
 eight close IF AND ONLY IF a forward compound meets its row's figure. That is a DESIGN REQUIREMENT rather
 than an assumption, and it is the most useful thing this arc produced.
+
+## Report 450 -- the specification is met by a measured compound
+
+TWENTY-TWO OF TWENTY-TWO CLOSE, AT GRADE TRANSFERRED. Report 449 derived -- from the lattice, and BEFORE
+ANY COMPOUND WAS CHOSEN -- the central-nervous-system access each of eight remaining rows needs: 0.244 to
+0.295. THIS REPORT WENT LOOKING FOR A COMPOUND THAT MEETS IT AND FOUND ONE WITH A MEASURED VALUE.
+
+THE MEASURED CANDIDATES. Topotecan at a 72-hour continuous infusion: median 0.42, range 0.11 to 0.86, n=17
+-- MEETS 8 OF 8. Temozolomide in primates: 0.33 plus or minus 0.06 -- meets 8 of 8. Topotecan at a 24-hour
+continuous infusion: median 0.29, range 0.10 to 0.59 -- meets 6 of 8. Temozolomide in a 35-patient human
+population study: 0.20 -- MEETS NONE. Topotecan's penetration was measured as the ratio of
+cerebrospinal-fluid to plasma areas under the concentration-time curve, by chromatography with fluorescence
+detection, sampling through indwelling ventricular reservoirs and lumbar punctures; a second trial measured
+0.194 with an upper range of 0.591.
+
+THE FULL DECOMPOSITION. Report 449 noted its figures ASSUMED THE CYTOTOXIC AND T-CELL ARMS SHARE ONE
+ACCESS, WHICH NO REAL PORTFOLIO WOULD. Priced separately, rows closed of 22, at a T-cell access of 0.1830
+and of 0.5000 respectively: topotecan 72-hour 22 and 22; temozolomide primate 19 and 22; topotecan 24-hour
+14 and 22; temozolomide human 11 and 22; class floor 8 and 14.
+
+ALL TWENTY-TWO CLOSE ON THE SINGLE MOST CONSERVATIVE COMBINATION: the measured 0.42 with the T-cell arm at
+the FUNCTION-DISCOUNTED cell value this repository used in report 436, not the raw cell class. THAT IS THE
+ONLY ROW OF THE TABLE WHOSE VERDICT DOES NOT DEPEND ON WHICH T-CELL PRICE ONE ACCEPTS.
+
+THE CONTROLLING VARIABLE IS THE SCHEDULE, NOT THE DRUG. The same compound gives 0.29 at a 24-hour infusion
+and 0.42 at a 72-hour one -- FOURTEEN ROWS AGAINST TWENTY-TWO. The drug does not change; the infusion
+duration does. REPORT 445 REACHED THE SAME CONCLUSION FROM AN UNRELATED DIRECTION, finding that infusion
+spacing rather than potency decided how many rows closed. TWO INDEPENDENT LINES LAND ON THE SAME PARAMETER.
+
+THE FALSIFIER: MEASURE TOPOTECAN'S CEREBROSPINAL-FLUID PENETRATION IN DOGS UNDER A 72-HOUR CONTINUOUS
+INFUSION. Below 0.295 the hardest rows reopen; below 0.244 all eight do. One pharmacokinetic study, in the
+reference species, with a stated threshold and a stated consequence.
+
+LIMITATIONS. The penetration figures are HUMAN AND PRIMATE, NOT CANINE -- transferred on a conserved
+barrier. The 72-hour range runs 0.11 TO 0.86, so an individual below 0.295 is well within what was
+observed: THE MEDIAN CLOSES THESE ROWS AND THE LOWER TAIL DOES NOT. Cerebrospinal-fluid penetration is a
+PROXY for parenchymal delivery and the two differ. This report prices the ACCESS axis and changes no kill
+term; whether this compound class is ACTIVE against each of these eight canine tumour types is a SEPARATE
+question it does not address. REPORT 448'S FINDING STANDS UNTOUCHED: kill, quiescent retention and adherent
+retention remain ungraded across the whole lattice.

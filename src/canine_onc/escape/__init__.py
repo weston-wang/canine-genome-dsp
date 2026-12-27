@@ -5494,6 +5494,11 @@ from canine_onc.escape.the_span_rests_on_agents_that_do_not_exist import (
     MeasuredCompartmentRatio,
     the_span_rests_on_agents_that_do_not_exist,
 )
+from canine_onc.escape.the_specification_is_met_by_a_measured_compound import (
+    THE_CLOSURE_BY_PRICE,
+    THE_MEASURED_CANDIDATES,
+    the_specification_is_met_by_a_measured_compound,
+)
 from canine_onc.escape.the_split_would_close_a_row_by_accident import (
     A_FALLBACK_CONSTANT_IS_NOT_AN_OBSERVATION,
     THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS,
@@ -7012,6 +7017,7 @@ __all__ = [
     "THE_CLEARING_MODEL_IS_THE_CONFOUNDED_ONE",
     "THE_CLONAL_INDEPENDENCE_OBSERVATION",
     "THE_CLOSURES_REST_ON_ONE_COMPONENT",
+    "THE_CLOSURE_BY_PRICE",
     "THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET",
     "THE_CNS_SANCTUARY_IS_THE_RECURRING_IRREDUCIBLE_ROUTE",
     "THE_COCKTAIL_COVERAGE_RESULT",
@@ -7187,6 +7193,7 @@ __all__ = [
     "THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE",
     "THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS",
     "THE_MEASURED_AGAINST_THE_ASSERTED",
+    "THE_MEASURED_CANDIDATES",
     "THE_MEASURED_CANINE_CSF_PENETRATION",
     "THE_MEASURED_INTRAPARENCHYMAL_KILL",
     "THE_MEASURED_STRUCTURE_ELIMINATES_THE_FAVOURABLE_BRANCH",
@@ -10179,6 +10186,7 @@ __all__ = [
     "the_span_rests_on_agents_that_do_not_exist",
     "the_span_was_a_quantity_class_transfer",
     "the_spatial_coverage_ceiling_does_not_close_l6",
+    "the_specification_is_met_by_a_measured_compound",
     "the_specification_was_written_before_the_arm_was_found",
     "the_speed_up_is_bounded",
     "the_split_parameter_meaning",

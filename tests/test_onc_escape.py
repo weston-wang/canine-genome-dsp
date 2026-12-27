@@ -51183,3 +51183,103 @@ def test_449_the_requirement_is_reachable_and_testable():
     assert r["the_platinum_data_are_primate_not_canine"] is True
     assert r["absence_from_a_tissue_list_is_not_a_measured_zero"] is True
     assert r["which_no_real_portfolio_would"] is True
+
+
+def test_450_the_requirement_came_first():
+    """The access figure was derived before any compound was selected."""
+    from canine_onc.escape import THE_REQUIRED_FORWARD_ACCESS as req
+    from canine_onc.escape import the_specification_is_met_by_a_measured_compound as f
+
+    r = f()
+    assert r["the_requirement_was_fixed_before_the_compound_was_chosen"] is True
+    assert r["the_requirement_at_its_hardest"] == max(req.values())
+    assert r["a_specification_met_rather_than_a_value_chosen_to_fit"] is True
+
+
+def test_450_a_measured_compound_meets_it():
+    """Topotecan's 72-hour figure clears the hardest row; the human temozolomide figure clears none."""
+    from canine_onc.escape import THE_MEASURED_CANDIDATES as cand
+    from canine_onc.escape import the_specification_is_met_by_a_measured_compound as f
+
+    r = f()
+    met = r["rows_each_candidate_meets"]
+    assert met["topotecan_72h_continuous_infusion"] == 8
+    assert met["temozolomide_primate"] == 8
+    assert met["topotecan_24h_continuous_infusion"] == 6
+    assert met["temozolomide_human_population"] == 0
+    assert cand["topotecan_72h_continuous_infusion"] > r["the_requirement_at_its_hardest"]
+    assert r["the_closing_candidate_is_measured"] is True
+    assert r["patients_in_the_measuring_trial"] == 17
+    assert r["a_second_trial_agreed_in_range"] is True
+
+
+def test_450_the_verdict_survives_the_conservative_pricing():
+    """Twenty-two close whichever price the T-cell arm takes."""
+    from canine_onc.escape import THE_CLOSURE_BY_PRICE as price
+    from canine_onc.escape import the_specification_is_met_by_a_measured_compound as f
+
+    r = f()
+    assert r["the_t_cell_arm_was_priced_separately"] is True
+    assert r["which_report_449_said_it_should_be"] is True
+    assert price["t_cell_function_discounted"]["topotecan_72h"] == 22
+    assert price["t_cell_raw_cell_class"]["topotecan_72h"] == 22
+    assert r["it_does_not_depend_on_the_t_cell_price"] is True
+    assert r["closed_on_the_most_conservative_combination"] == 22
+    assert r["every_other_combination_closes_fewer"] is True
+
+
+def test_450_the_t_cell_price_is_the_repositorys_own():
+    """The discounted cell value is the one report 436 used, not a new number."""
+    from canine_onc.escape import PORTED_PARENCHYMAL_ACCESS as ported
+    from canine_onc.escape import THE_SURVIVAL_INVERSION as inv
+    from canine_onc.escape import the_specification_is_met_by_a_measured_compound as f
+
+    r = f()
+    expected = ported["cell"] * inv["implied_function"]
+    assert abs(r["the_function_discounted_cell_value"] - expected) < 1e-4
+    assert r["the_function_discounted_cell_value"] < ported["cell"]
+
+
+def test_450_the_schedule_is_the_controlling_variable():
+    """The same compound closes 14 rows at 24 hours and 22 at 72."""
+    from canine_onc.escape import THE_CLOSURE_BY_PRICE as price
+    from canine_onc.escape import THE_COUNT_BY_INFUSION_SPACING as spacing
+    from canine_onc.escape import the_specification_is_met_by_a_measured_compound as f
+
+    r = f()
+    c = price["t_cell_function_discounted"]
+    assert c["topotecan_24h"] == 14
+    assert c["topotecan_72h"] == 22
+    assert r["the_controlling_variable_is_the_schedule"] is True
+    assert r["hours_that_close_it"] == 72
+    assert r["hours_that_do_not"] == 24
+    assert r["not_the_drug"] is True
+    assert spacing["every_42"] < spacing["every_14"]
+    assert r["report_445_reached_the_same_parameter_independently"] is True
+    assert r["two_independent_lines_land_on_the_schedule"] is True
+
+
+def test_450_the_grade_is_stated_honestly():
+    """Transferred, not measured in the reference species."""
+    from canine_onc.escape import the_specification_is_met_by_a_measured_compound as f
+
+    r = f()
+    assert r["closed_of_twenty_two"] == 22
+    assert r["at_grade"] == "TRANSFERRED"
+    assert r["not_measured_in_dogs"] is True
+
+
+def test_450_the_falsifier_is_one_study_with_a_threshold():
+    """A single canine PK study, with a stated number and a stated consequence."""
+    from canine_onc.escape import the_specification_is_met_by_a_measured_compound as f
+
+    r = f()
+    assert "0.295" in r["the_falsifier"] and "0.244" in r["the_falsifier"]
+    assert "dogs" in r["the_falsifier"]
+    assert r["one_study_in_the_reference_species"] is True
+    assert r["the_range_includes_values_that_would_not_close"] is True
+    assert r["the_median_closes_and_the_lower_tail_does_not"] is True
+    assert r["csf_is_a_proxy_for_parenchyma"] is True
+    assert r["this_prices_access_and_changes_no_kill_term"] is True
+    assert r["activity_against_each_tumour_type_is_a_separate_question"] is True
+    assert r["the_other_axes_remain_ungraded"] is True

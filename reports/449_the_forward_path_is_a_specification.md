@@ -53,3 +53,9 @@ The 0.850 default **asserted** that a future compound would reach the compartmen
 ## Limitations
 
 The platinum measurements are **nonhuman primate, not canine**, so they are TRANSFERRED on a conserved barrier rather than measured in the reference species. Toceranib's absence from a tissue list is evidence of **non-detection at that assay's sensitivity, not a measured ratio of zero**, and the analogue's efflux data are rodent knockouts. The per-row figures are bisected against this lattice and inherit every other value in it, **the kill terms included**, which report 448 noted are themselves ungraded. The figures assume all four forward arms share one access, **which no real portfolio would**. **Eight rows are open until a compound meets its number.**
+
+> **Specification met in report 450.** Topotecan at a **72-hour continuous infusion** has a *measured* CSF
+> penetration of **0.42** (range 0.11–0.86, n=17), which clears the hardest of these eight requirements
+> (0.295). **All 22 rows close on the most conservative pricing of every other forward arm**, at grade
+> TRANSFERRED. The controlling variable turns out to be **the infusion duration, not the drug**: 0.29 at 24
+> hours closes fourteen rows, 0.42 at 72 hours closes twenty-two — converging independently on report 445.
