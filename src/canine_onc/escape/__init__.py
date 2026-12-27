@@ -5577,6 +5577,11 @@ from canine_onc.escape.the_survival_inversion_closes_two_rows import (
     THE_SURVIVAL_INVERSION,
     the_survival_inversion_closes_two_rows,
 )
+from canine_onc.escape.the_ten_closures_are_not_equally_deep import (
+    THE_CLOSURE_MARGINS,
+    THE_MARGIN_STRATA,
+    the_ten_closures_are_not_equally_deep,
+)
 from canine_onc.escape.the_three_bars_that_were_missing import (
     BAR_ANCHORS,
     LETHAL_BURDEN_UPPER_BOUND_LOGS,
@@ -7086,6 +7091,7 @@ __all__ = [
     "THE_CLOSURE_BY_ENHANCEMENT",
     "THE_CLOSURE_BY_PRICE",
     "THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET",
+    "THE_CLOSURE_MARGINS",
     "THE_CNS_SANCTUARY_IS_THE_RECURRING_IRREDUCIBLE_ROUTE",
     "THE_COCKTAIL_COVERAGE_RESULT",
     "THE_COHORTS_READ_FOR_DELIVERED_KILL",
@@ -7263,6 +7269,7 @@ __all__ = [
     "THE_MAMMARY_NECROPSY",
     "THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES",
     "THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE",
+    "THE_MARGIN_STRATA",
     "THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS",
     "THE_MEASURED_AGAINST_THE_ASSERTED",
     "THE_MEASURED_CANDIDATES",
@@ -10313,6 +10320,7 @@ __all__ = [
     "the_tally_under_both_bars",
     "the_tandem_binder_is_priced_as_defeated_by_half_its_target",
     "the_target_executes_no_death_programme",
+    "the_ten_closures_are_not_equally_deep",
     "the_ten_days_is_also_a_euthanasia_interval",
     "the_term_exists_and_l6_is_still_partial",
     "the_terminal_position_on_ctvt",

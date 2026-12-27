@@ -58,3 +58,8 @@ Five seeds and four draw counts are a small test; a row reported immovable here 
 > 0.10/day). The criterion that actually separates reliable from unreliable is **distance from a decision
 > boundary**: a bisection drives the configuration onto the boundary by construction, which is why thresholds
 > moved and a deep-interior verdict count did not.
+
+> **Its remaining undone work is done in report 462.** The ten closures were never measured for margin. They
+> stratify **four deep / two middle / four thin**: four hold at 20–30% of catalogued potency, while lymphoma,
+> multiple myeloma and urothelial hold only to 90% and **osteosarcoma has no margin at all**. Nothing is
+> retracted, but the ten are not equally trustworthy.

@@ -45,3 +45,8 @@ A per-day rate needs serial tumour volumes under treatment. Veterinary oncology 
 ## Limitations
 
 Classifying arms by modality reads their **names**, report 447's defect; it sorts into three classes rather than setting a value, but a misfiled arm would misstate the census. Scaling a class uniformly cannot see an individual rate that is wrong, and says nothing about **which** of the 41 is wrong — only that the program's verdict rests on them. **Showing a parameter is inert is not showing it is correct.** And this grades the axis's **structure, not its values**: the 41 rates remain MODELLED, and after this report the program still closes **10 to 14 of 22.**
+
+> **Report 462 makes this axis load-bearing.** Having refused to grade the kill axis twice, this report left a
+> thread that the margin audit picks up: **a 10% error in these rates would cost four of the ten closures** —
+> lymphoma, multiple myeloma, urothelial and osteosarcoma, the last of which closes only at exactly the
+> catalogued values. That is a sharper reason to grade the axis than this arc had given.

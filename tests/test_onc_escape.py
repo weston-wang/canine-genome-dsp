@@ -52385,3 +52385,99 @@ def test_461_its_own_limits():
     assert r["the_distance_claim_is_read_off_parameters_not_measured"] is True
     assert r["because_the_lattice_provides_no_metric"] is True
     assert r["and_confirming_a_mechanism_by_prediction_is_weaker_than_deriving_it"] is True
+
+
+def test_462_it_follows_the_rule_461_set():
+    """Report 461 said to report how far the answer is from changing; this measures it."""
+    from canine_onc.escape import THE_ROWS_THAT_CLOSE_AT_EVERY_SEED as closed
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as f
+
+    r = f()
+    assert r["report_461_set_this_rule"] is True
+    assert r["and_this_report_follows_it"] is True
+    assert r["rows_measured"] == len(closed) == 10
+    assert r["every_closed_row_is_measured"] is True
+
+
+def test_462_the_ten_stratify_four_two_four():
+    """Four deep, two middle, four thin."""
+    from canine_onc.escape import THE_CLOSURE_MARGINS as m
+    from canine_onc.escape import THE_MARGIN_STRATA as strata
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as f
+
+    r = f()
+    assert (r["deep"], r["middle"], r["thin"]) == (4, 2, 4)
+    assert sum(len(v) for v in strata.values()) == 10
+    assert all(m[d] <= 0.30 for d in strata["deep"])
+    assert all(m[d] > 0.60 for d in strata["thin"])
+    assert r["the_four_deep_survive_a_seventy_per_cent_cut"] is True
+
+
+def test_462_osteosarcoma_has_no_margin():
+    """It closes only at exactly the catalogued values."""
+    from canine_onc.escape import THE_CLOSURE_MARGINS as m
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as f
+
+    r = f()
+    assert m["osteosarcoma"] == 1.00
+    assert r["the_thinnest_margin"] == 1.00
+    assert r["and_it_belongs_to"] == ["osteosarcoma"]
+    assert r["which_closes_only_at_the_catalogued_values"] is True
+
+
+def test_462_what_the_margin_tracks():
+    """Not arm count, not the presence of a trait-independent arm, but its potency against the bar."""
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as f
+
+    r = f()
+    assert r["the_margin_does_not_track_arm_count"] is True
+    assert r["nor_the_presence_of_a_trait_independent_arm"] is True
+    assert r["because_every_one_of_these_rows_has_at_least_one"] is True
+    assert r["it_tracks_the_potency_of_the_best_such_arm_against_the_growth_bar"] is True
+    assert r["the_deep_rows_carry_one_at"] == [0.200, 0.210]
+    assert r["and_all_four_are_surgery_or_radiation"] is True
+    assert r["the_osteosarcoma_best_independent_arm"] == 0.010
+    assert r["against_its_growth_bar"] == 0.030
+    assert r["so_it_is_three_times_too_weak_on_its_own"] is True
+    assert r["its_closure_rests_entirely_on_trait_dependent_arms"] is True
+
+
+def test_462_the_ratio_does_not_explain_the_middle():
+    """Multiple myeloma and urothelial have good ratios and thin margins; it is not claimed solved."""
+    from canine_onc.escape import THE_MARGIN_STRATA as strata
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as f
+
+    r = f()
+    assert "multiple_myeloma" in strata["thin"]
+    assert "urothelial" in strata["thin"]
+    assert r["the_ratio_does_not_explain_the_middle"] is True
+    assert r["and_this_report_does_not_pretend_it_does"] is True
+
+
+def test_462_it_makes_the_ungraded_kill_axis_load_bearing():
+    """Report 453 refused to grade it twice; a 10% error there costs four closures."""
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as f
+
+    r = f()
+    assert r["nothing_is_retracted"] is True
+    assert r["all_ten_close_at_the_catalogued_values"] is True
+    assert r["but_they_are_not_equally_trustworthy"] is True
+    assert r["and_one_number_hides_that"] is True
+    assert r["the_ungraded_axis_report"] == 453
+    assert r["which_refused_to_grade_the_kill_axis_twice"] is True
+    assert r["a_ten_per_cent_error_there_is_entirely_plausible"] is True
+    assert r["and_would_cost_four_of_the_ten_closures"] == 4
+    assert r["so_the_axis_report_453_declined_to_grade_is_load_bearing"] is True
+
+
+def test_462_its_own_limits():
+    """A coarse grid, a crude perturbation, and robustness is not correctness."""
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as f
+
+    r = f()
+    assert r["the_margin_is_located_by_a_coarse_grid"] is True
+    assert r["draws_in_the_sweep"] == 256
+    assert r["uniform_scaling_is_a_crude_perturbation"] is True
+    assert r["it_is_not_how_error_actually_enters_a_catalogue"] is True
+    assert r["a_per_arm_sensitivity_would_be_the_better_instrument"] is True
+    assert r["and_a_deep_margin_is_robustness_to_this_perturbation_not_correctness"] is True

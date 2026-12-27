@@ -14769,3 +14769,48 @@ ABSENT and its one canine survival comparison NEGATIVE. Five seeds remain five s
 specified arm is far from every boundary is READ OFF ITS PARAMETER VALUES RATHER THAN MEASURED AS A DISTANCE,
 because the lattice provides NO METRIC; a row could sit near a boundary in a dimension this reasoning does not
 see. AND CONFIRMING A MECHANISM BY PREDICTION IS WEAKER THAN DERIVING IT.
+
+## Report 462 -- the ten closures are not equally deep
+
+Report 459 confirmed the ten closures are SEED-STABLE but recorded, as UNDONE WORK, that it had never asked HOW
+FAR FROM FLIPPING they are. Report 461 concluded that reporting exactly that is the rule this program should
+have followed from the start. This report follows it, and THE TEN STRATIFY SHARPLY: FOUR SURVIVE A SEVENTY-PER-
+CENT CUT IN EVERY KILL IN THE CATALOGUE, FOUR WOULD FLIP ON A TEN-TO-TWENTY-FIVE-PER-CENT ERROR, AND ONE HAS NO
+MARGIN AT ALL.
+
+THE MEASURE. Degrade every kill in a row catalogue by a uniform factor and ask where the row stops closing at
+all five seeds. A row still closing at thirty per cent of its catalogued potency is DEEP INSIDE the closed
+region; one that opens at ninety per cent is SITTING ON ITS EDGE. Results: pulmonary carcinoma holds down to
+20%; cns tumour, phaeochromocytoma and thyroid carcinoma to 30%; CTVT to 40%; leukemia to 50%; lymphoma,
+multiple myeloma and urothelial to 90%; and OSTEOSARCOMA ONLY AT 100%. So FOUR DEEP, TWO IN THE MIDDLE, FOUR
+THIN. OSTEOSARCOMA CLOSES ONLY AT EXACTLY THE CATALOGUED VALUES -- a ten per cent reduction in its kills opens
+it.
+
+WHAT THE MARGIN TRACKS, AND WHAT IT DOES NOT. It does NOT track arm count: the deep rows carry three or four
+arms and the thin ones three to seven. It does NOT track the mere presence of an arm meeting report 455
+two-independence requirement -- EVERY ONE OF THESE EIGHT ROWS HAS AT LEAST ONE. It tracks, LOOSELY, THE POTENCY
+OF THE BEST SUCH ARM AGAINST THE ROW GROWTH BAR. The four deep rows each hold a trait-independent arm at 0.200
+to 0.210 a day against bars of 0.020 to 0.030 -- SEVEN TO TEN TIMES THE BAR -- and ALL FOUR ARE SURGERY OR
+RADIATION, which no resistance trait in this lattice defeats. OSTEOSARCOMA IS THE OPPOSITE EXTREME AND THE
+EXPLANATION OF ITS ZERO MARGIN: ITS BEST TRAIT-INDEPENDENT ARM DELIVERS 0.010 A DAY AGAINST A BAR OF 0.030 --
+THREE TIMES TOO WEAK ON ITS OWN -- so its closure rests ENTIRELY on trait-DEPENDENT arms and collapses the
+moment they are degraded at all. THE RATIO DOES NOT EXPLAIN THE MIDDLE, AND THIS REPORT DOES NOT PRETEND IT
+DOES: multiple myeloma and urothelial carcinoma each carry a 0.200-a-day trait-independent arm against bars of
+0.040 and 0.030 -- ratios of five and seven, AS GOOD AS THE DEEP ROWS -- yet hold only to ninety per cent.
+
+WHAT IT COSTS THE HEADLINE. NOTHING IS RETRACTED: all ten close at the catalogued values, at every seed, at
+every draw count tried. BUT THE TEN ARE NOT EQUALLY TRUSTWORTHY, and reporting them as a single number HIDES
+THAT. The honest form is: TEN CLOSE, OF WHICH FOUR HOLD AT THIRTY PER CENT OF CATALOGUED POTENCY OR LESS AND
+FOUR WOULD FLIP ON A TEN-TO-TWENTY-FIVE-PER-CENT ERROR IN THE KILL AXIS. AND THAT CONNECTS THIS ARC LOOSE
+THREAD: report 453 found the kill axis carries nineteen distinct pharmacological values and REFUSED TO GRADE
+THEM, TWICE -- once against an unfair comparison and once against a fair one it judged glioma-specific. A ten
+per cent error in that ungraded axis is ENTIRELY PLAUSIBLE, and this report says what it would cost: FOUR OF
+THE TEN CLOSURES. THE AXIS REPORT 453 DECLINED TO GRADE IS LOAD-BEARING, which is a sharper reason to grade it
+than any report in this arc has given.
+
+LIMITATIONS. The margin is itself located by A COARSE GRID, so it is reported in grid steps and not to a
+decimal. The sweep ran at 256 DRAWS RATHER THAN 1024 to keep ten rows and five seeds affordable; report 459
+showed 256 already separates stable rows from unstable ones, but a row near a grid step could sit one step off.
+UNIFORM SCALING OF EVERY KILL IS A CRUDE PERTURBATION -- it is not how error actually enters a catalogue, where
+one arm figure is wrong and the rest are not -- and A PER-ARM SENSITIVITY WOULD BE THE BETTER INSTRUMENT. AND A
+DEEP MARGIN SAYS A VERDICT IS ROBUST TO THIS PERTURBATION, NOT THAT THE VERDICT IS RIGHT.
