@@ -622,7 +622,8 @@ def deciding_predicate_audit_claim() -> Claim:
             source=(
                 "l6_site_resolution.L6_SUBCOMPARTMENTS (structured reached_* fields); "
                 "l6_regional_minimum (PMID 8627316); l6_second_effector_composition (report 203); "
-                "l6_expansion_duration_requirement (report 207); l6_non_binding_sweep (report 205)"
+                "l6_expansion_duration_requirement (report 207); l6_non_binding_sweep (report 205); "
+                "the_forward_path_is_measured_in_the_right_units (report 454)"
             ),
             note=(
                 "Structural, not numeric: no new measurement or estimate is introduced. The share "
@@ -641,6 +642,12 @@ def deciding_predicate_audit_claim() -> Claim:
                 (
                     "report 126's CSF-surface-contact discriminator over the named external "
                     "taxonomy of PMID 27511313, whose two unnamed patterns remain unenumerated"
+                ),
+                (
+                    "report 454's ultrasound enhancement, which is the first MEASURED quantity to "
+                    "move this route -- a proportion compared to a proportion, so admissible -- but "
+                    "which is transferred from rat and rabbit, the only canine figure being an MRI "
+                    "contrast enhancement rather than a drug proportion"
                 ),
             ),
         ),

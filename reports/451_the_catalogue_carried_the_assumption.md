@@ -50,3 +50,10 @@ Eight rows need an agent that is **simultaneously not an efflux substrate and re
 ## Limitations
 
 The temozolomide figures are **primate and human, not canine**, and bracket 0.20–0.33; the arm takes the favourable end. Setting two arms to zero is a **choice about encoding absent evidence**, and the three-row difference it makes is stated rather than hidden. The per-arm requirements are bisected against this lattice and inherit every other value in it. Above all, **report 448's finding is untouched: this fixes the access axis only, and kill, quiescent retention and adherent retention remain ungraded across all 69 arms.**
+
+> **Specification priced in report 454.** Focused-ultrasound barrier opening — measured as a CSF:plasma
+> **proportion against a proportion** (PMID 23527068), bracketed by a rabbit drug figure and the only canine
+> figure, which agree to within 2% — takes temozolomide from 0.33 to **0.393–0.561** and closes **three rows**
+> (hepatocellular carcinoma, insulinoma, nasal carcinoma): **10 → 13 of 22**. The gain **saturates** across
+> that span, so it is not a threshold artefact. **The nine that remain are held by L5, not L6** — the
+> partition is exact, and every row that moved carried no persister route.

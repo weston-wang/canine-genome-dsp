@@ -1151,6 +1151,14 @@ def _decide_l5() -> RouteDecision:
 
 def _decide_l6() -> RouteDecision:
     """CNS sanctuary: required penetration vs a BBB-penetrant nitrosourea with a canine anchor."""
+    # REPORT 454 bears on this route and is cited here because the staleness detector exists to
+    # force exactly that. It prices the first MEASURED quantity to move L6: focused-ultrasound
+    # barrier opening, quantitated as a CSF-to-plasma proportion against a proportion by LC-MS/MS,
+    # which is this route's own unit and so introduces no substitution. It does NOT change this
+    # predicate's arithmetic -- the enhancement is transferred from rat and rabbit, and the only
+    # canine figure is an MRI contrast enhancement rather than a drug proportion, so nothing here
+    # is repriced. What it changes is the standing conclusion of reports 203-208 that no admissible
+    # cross-barrier comparison exists: one now does, and it is bracketed on two species.
     lo, hi = BACKBONE_KILL_SWEEP
     # WIRING DEFECT FIXED in report 105. This cell hardcoded the delivered penetration at the
     # single point 0.40 while

@@ -5011,6 +5011,11 @@ from canine_onc.escape.the_forward_path_is_a_specification import (
     THE_REQUIRED_FORWARD_ACCESS,
     the_forward_path_is_a_specification,
 )
+from canine_onc.escape.the_forward_path_is_measured_in_the_right_units import (
+    THE_CLOSURE_BY_ENHANCEMENT,
+    THE_MEASURED_ENHANCEMENT,
+    the_forward_path_is_measured_in_the_right_units,
+)
 from canine_onc.escape.the_forward_paths_cover_every_disease import (
     every_disease_forward_table,
     forward_paths_for_disease,
@@ -7040,6 +7045,7 @@ __all__ = [
     "THE_CLEARING_MODEL_IS_THE_CONFOUNDED_ONE",
     "THE_CLONAL_INDEPENDENCE_OBSERVATION",
     "THE_CLOSURES_REST_ON_ONE_COMPONENT",
+    "THE_CLOSURE_BY_ENHANCEMENT",
     "THE_CLOSURE_BY_PRICE",
     "THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET",
     "THE_CNS_SANCTUARY_IS_THE_RECURRING_IRREDUCIBLE_ROUTE",
@@ -7220,6 +7226,7 @@ __all__ = [
     "THE_MEASURED_AGAINST_THE_ASSERTED",
     "THE_MEASURED_CANDIDATES",
     "THE_MEASURED_CANINE_CSF_PENETRATION",
+    "THE_MEASURED_ENHANCEMENT",
     "THE_MEASURED_INTRAPARENCHYMAL_KILL",
     "THE_MEASURED_STRUCTURE_ELIMINATES_THE_FAVOURABLE_BRANCH",
     "THE_MEASURED_TARGET_COVERAGE",
@@ -9923,6 +9930,7 @@ __all__ = [
     "the_forward_layer_was_left_out",
     "the_forward_path_for_the_unheld_route",
     "the_forward_path_is_a_specification",
+    "the_forward_path_is_measured_in_the_right_units",
     "the_forward_pricing_against_the_floors",
     "the_four_misfires_share_one_cause",
     "the_four_partial_mechanisms",

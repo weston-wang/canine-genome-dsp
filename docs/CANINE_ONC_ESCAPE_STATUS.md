@@ -14389,3 +14389,57 @@ report 444 found when two measurements in that trial were collected and never re
 THE FALSIFIER: PUBLISH SERIAL VOLUMES, NOT CATEGORIES, for one agent in one canine disease. The per-day rate
 follows directly and either sits inside this catalogue value for that arm or it does not. NO NEW TECHNIQUE
 IS REQUIRED; ONLY THAT THE NUMBERS ALREADY BEING TAKEN ARE PRINTED.
+
+## Report 454 -- the forward path is measured in the right units
+
+Report 451 left a SPECIFICATION: eight rows need an arm simultaneously non-efflux-substrate and reaching the
+sanctuary compartment, and the best measured non-substrate compound (temozolomide, 0.33 in primates) fell
+short. This report prices THE ONE BUILDABLE PATH THAT MULTIPLIES ACCESS rather than searching for a better
+molecule. IT MOVES THREE ROWS -- AND THEN SHOWS WHAT ACTUALLY HOLDS THE OTHER NINE.
+
+THE RIGHT QUANTITY, MEASURED. Focused-ultrasound opening of the blood-brain barrier with intravenous
+microbubbles is not a proposal. Wei and colleagues quantitated temozolomide in CSF and plasma BY LC-MS/MS,
+with and without it, in rats bearing 9L glioma: CSF/plasma 22.7 PER CENT RISING TO 38.6 PER CENT (PMID
+23527068, PLoS One 2013). THAT IS A PROPORTION COMPARED TO A PROPORTION -- the same quantity this program
+access axis holds, so the factor is ADMISSIBLE and NO UNIT IS SUBSTITUTED. Two more measurements bracket it:
+in 34 New Zealand rabbits intracerebral-to-plasma temozolomide rose 21 PER CENT under the same technique,
+with irinotecan rising 178 per cent (PMID 26566207, J Neurosurg 2016); and the ONLY CANINE FIGURE is ten aged
+beagles, whole-hemisphere opening, MEAN ENHANCEMENT 19 +/- 11 PER CENT against the untreated hemisphere, with
+follow-up MRI showing an intact barrier and no tissue damage, a single adverse event resolving within 24
+hours, and microhaemorrhage comparable between hemispheres (PMID 28912896, Theranostics 2017). THE RABBIT
+DRUG FACTOR AND THE CANINE IMAGING FACTOR AGREE TO WITHIN TWO PER CENT.
+
+THE TEMPTING ESCAPE IS REFUSED IN ADVANCE. Irinotecan enhancement is 2.78x, far larger, BECAUSE ITS BASELINE
+IS TWO PER CENT. Irinotecan is a P-gp and BCRP substrate, so it CANNOT PRICE AN ARM DEFINED BY NOT BEING ONE.
+That is exactly the error report 450 committed with topotecan.
+
+WHAT IT BUYS. Applied to the primate-measured 0.33: canine factor 0.393, rabbit 0.399, rat 0.561. ALL THREE
+CLOSE THE SAME THIRTEEN ROWS, up from TEN. The gain does NOT depend on the favourable rat figure -- it is
+already complete at the canine one, and IT SATURATES ACROSS A 1.43x SPAN OF ACCESS, so it is not a threshold
+artefact. THREE ROWS CLOSE ON A BUILDABLE PATH: HEPATOCELLULAR CARCINOMA, INSULINOMA, NASAL CARCINOMA.
+
+AND WHAT HOLDS THE OTHER NINE IS NOT ACCESS. THE PARTITION IS EXACT. The three rows that closed were open on
+SIX routes and CARRIED NO L5. All nine that remain are open on SEVEN and EVERY ONE OF THEM CARRIES L5, the
+persister route. Raising access moved precisely the rows whose only sanctuary problem WAS access, and moved
+nothing whose problem is a drug-tolerant persistent population. THE NINE STUBBORN ROWS ARE HELD BY L5, NOT
+L6. Report 452 showed the quiescent axis -- which is what L5 reads -- is NEARLY INERT across a tenfold cut, so
+L5 CANNOT BE CLOSED BY REPRICING THAT AXIS EITHER. It needs a named mechanism that kills a non-dividing cell,
+and the catalogue candidate for that is the ferroptosis arm, whose quiescent value report 452 graded ASSUMED.
+
+LIMITATIONS. The rat and rabbit factors are TRANSFERRED, not canine. The canine figure is MRI CONTRAST
+ENHANCEMENT, NOT A DRUG PROPORTION: reported because it brackets the rabbit drug figure, NOT as a drug
+measurement. All three were measured in normal or glioma-bearing brain, and NINE OF THE TWELVE ROWS AT ISSUE
+ARE NOT BRAIN TUMOURS -- their sanctuary compartment is a brain metastasis, where the barrier is already
+partly disrupted. NO CANINE STUDY MEASURES A DRUG PROPORTION UNDER THIS TECHNIQUE; that is the single
+experiment this report asks for. THE PROGRAM STANDS AT THIRTEEN OF TWENTY-TWO, NOT TWENTY-TWO.
+
+A STALENESS DETECTOR CAUGHT REPORT 454, CORRECTLY. Report 208's conjunct-staleness detector flagged L6 the
+moment report 454 was written, because that report names L6 and the deciding predicate cited nothing newer
+than 243. Reports 209 and 212 each tried to repin that detector and each was bitten by the same
+false-positive mode, so the temptation was to call it noise a fourth time. IT WAS NOT NOISE HERE. Report 454
+genuinely bears on L6: it prices THE FIRST MEASURED QUANTITY TO MOVE THAT ROUTE. The predicate was therefore
+updated to cite it, which is exactly what the detector exists to force, and L6 went to ZERO REPORTS BEHIND --
+restoring the ordinal invariant properly rather than by repinning it. What the predicate's arithmetic does
+NOT do is change: the enhancement is transferred from rat and rabbit and the only canine figure is imaging,
+so nothing in _decide_l6 is repriced. What changes is the standing conclusion of reports 203-208 that NO
+ADMISSIBLE CROSS-BARRIER COMPARISON EXISTS: one now does, and it is bracketed on two species.

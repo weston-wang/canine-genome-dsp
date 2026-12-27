@@ -27718,7 +27718,11 @@ def test_report_208_claim_is_derived_structural_and_not_load_bearing():
     assert claim.provenance.grade is Grade.DERIVED
     assert claim.load_bearing is False
     assert claim.provenance.scope == "population"
-    assert len(claim.provenance.stipulated_inputs) == 5
+    # REPORT 454 added a sixth stipulated input: its ultrasound enhancement is the first MEASURED
+    # quantity to move this route, so it is stipulated rather than left out. This count is the
+    # claim's own shape, not a detector pin, and it moves when the claim legitimately gains an
+    # input -- unlike the staleness counts above, which no pin of any kind can hold.
+    assert len(claim.provenance.stipulated_inputs) == 6
     assert "report_208" in claim.tags
     assert "deciding_predicate" in claim.tags
 
@@ -51584,3 +51588,111 @@ def test_453_the_measurement_is_made_and_discarded():
     assert r["showing_a_parameter_is_inert_is_not_showing_it_is_correct"] is True
     assert r["this_grades_the_structure_not_the_values"] is True
     assert r["the_forty_one_rates_remain_modelled"] is True
+
+
+def test_454_it_prices_the_specification_451_left():
+    """Report 451 left a specification no measured compound met."""
+    from canine_onc.escape import the_catalogue_carried_the_assumption as graded
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as f
+
+    r = f()
+    assert graded()["closed_on_the_corrected_catalogue"] == 10
+    assert r["report_451_left_a_specification"] is True
+    assert r["this_prices_the_path_that_multiplies_access"] is True
+    assert r["rather_than_searching_for_a_better_molecule"] is True
+
+
+def test_454_the_quantity_is_the_right_quantity():
+    """A proportion compared to a proportion, by LC-MS/MS -- no unit substituted."""
+    from canine_onc.escape import THE_MEASURED_ENHANCEMENT as enh
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as f
+
+    r = f()
+    assert r["the_rat_measurement"] == (0.227, 0.386)
+    assert enh["rat_temozolomide_csf_plasma"] == 1.700
+    assert r["measured_by_lc_ms_ms"] is True
+    assert r["a_proportion_compared_to_a_proportion"] is True
+    assert r["so_the_factor_is_admissible"] is True
+    assert r["and_no_unit_is_substituted"] is True
+
+
+def test_454_the_canine_figure_is_imaging_and_brackets_the_drug_figure():
+    """Ten beagles, MRI contrast -- reported as a bracket, never as a drug measurement."""
+    from canine_onc.escape import THE_MEASURED_ENHANCEMENT as enh
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as f
+
+    r = f()
+    assert r["beagles_treated"] == 10
+    assert r["the_canine_figure_is_imaging_not_a_drug"] is True
+    assert enh["canine_mri_contrast_ten_beagles"] == 1.190
+    assert r["the_rabbit_drug_and_canine_imaging_factors_agree"] is True
+    assert r["which_is_cross_species_convergence_this_program_rarely_gets"] is True
+
+
+def test_454_the_tempting_escape_is_refused_in_advance():
+    """Irinotecan enhances more only because its baseline is 2%, and it is a substrate."""
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as f
+
+    r = f()
+    assert r["the_irinotecan_enhancement"] == 2.78
+    assert r["is_larger_because_its_baseline_is"] == 0.02
+    assert r["and_it_is_a_pgp_and_bcrp_substrate"] is True
+    assert r["so_it_cannot_price_a_non_substrate_arm"] is True
+    assert r["which_is_the_error_report_450_committed"] is True
+    assert r["refused_in_advance"] is True
+
+
+def test_454_the_gain_is_complete_at_the_canine_factor():
+    """All three factors close the same rows, so it is not a threshold artefact."""
+    from canine_onc.escape import THE_CLOSURE_BY_ENHANCEMENT as out
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as f
+
+    r = f()
+    assert out["temozolomide_alone_primate"] == 10
+    assert out["with_the_canine_imaging_factor"] == 13
+    assert r["all_three_factors_close_the_same_rows"] is True
+    assert r["so_the_gain_does_not_rest_on_the_favourable_figure"] is True
+    assert r["it_is_complete_at_the_canine_one"] is True
+    assert r["and_it_saturates_across_the_span"] == 1.43
+    assert r["so_it_is_not_a_threshold_artefact"] is True
+    assert r["access_reached"]["canine_mri_contrast_ten_beagles"] == 0.393
+
+
+def test_454_three_rows_close_on_a_buildable_path():
+    """Named rows, not a count."""
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as f
+
+    r = f()
+    assert r["rows_the_path_closes"] == 3
+    assert r["the_rows_it_closes"] == (
+        "hepatocellular_carcinoma",
+        "insulinoma",
+        "nasal_carcinoma",
+    )
+    assert r["this_path_closes"] == 13
+    assert r["the_program_stands_at"] == 13
+    assert r["not_twenty_two"] is True
+    assert r["three_rows_closing_leaves_nine_open"] is True
+
+
+def test_454_the_partition_is_exact_and_l5_holds_the_rest():
+    """Every row that moved carried no L5; every row that did not carries it."""
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as f
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as axes
+
+    r = f()
+    assert r["the_partition_is_exact"] is True
+    assert r["routes_open_on_the_rows_that_closed"] == 6
+    assert r["and_they_carried_no_l5"] is True
+    assert r["routes_open_on_the_rows_that_did_not"] == 7
+    assert r["and_every_one_of_them_carries_l5"] is True
+    assert r["so_what_holds_the_other_nine_is_not_access"] is True
+    assert r["the_nine_are_held_by_the_persister_route"] is True
+    assert axes()["the_quiescent_axis_is_nearly_inert"] is True
+    assert r["so_l5_cannot_be_closed_by_repricing_that_axis"] is True
+    assert r["it_needs_a_mechanism_that_kills_a_non_dividing_cell"] is True
+    assert r["whose_candidate_value_report_452_graded_assumed"] is True
+    assert r["the_transferred_factors_are_not_canine"] is True
+    assert r["where_nine_of_the_rows_at_issue_are_not_brain_tumours"] is True
+    assert r["and_a_metastasis_barrier_is_already_partly_disrupted"] is True
+    assert r["no_canine_study_measures_a_drug_proportion_under_this_technique"] is True

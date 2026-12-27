@@ -56,3 +56,9 @@ Classifying an extreme by whether "the physics supports it" reads the arm's **na
 > a fourfold cut to either changes nothing, because local modalities carry no sanctuary access. **The 41
 > pharmacological rates that carry the program are all MODELLED**, and the one volumetric span this program
 > holds is glioma-specific and was refused as a bound.
+
+> **Consequence found in report 454.** The quiescent axis's near-inertness is not merely a curiosity: the nine
+> rows that a measured access improvement **cannot** move are exactly the nine carrying **L5**, which is the
+> route that axis reads. **So the residual cannot be closed by repricing quiescent retention** — it needs a
+> named mechanism that kills a non-dividing cell, and the catalogue's only candidate is the ferroptosis arm,
+> whose value this report graded ASSUMED.
