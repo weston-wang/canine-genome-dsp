@@ -50120,3 +50120,107 @@ def test_438_the_methods_count_derives_from_report_437():
     assert r["methods_singling_it_out"] == 8
     assert r["all_tracing_to_its_growth_bar"] is True
     assert r["highest_of_the_twenty_two_by_a_factor_of_two"] is True
+
+
+def test_439_the_engine_has_no_lesion_count():
+    """cns_access is one scalar, so a catheter at 1.0 asserts whole-compartment coverage."""
+    from canine_onc.escape import the_count_is_a_function_of_coverage as f
+
+    r = f()
+    assert r["the_engine_has_no_lesion_count"] is True
+    assert r["cns_access_is_one_scalar"] is True
+    assert r["so_a_catheter_at_one_asserts_whole_compartment_coverage"] is True
+    assert r["the_rows_carry_masses_plural"] is True
+    assert r["report_433_already_said_one_mass_per_placement"] is True
+    assert r["the_assumption_went_unremarked_through_two_reports"] is True
+
+
+def test_439_coverage_is_a_measured_distribution():
+    """Median 70 per cent, range 40 to 94, over nineteen infusions."""
+    from canine_onc.escape import the_count_is_a_function_of_coverage as f
+
+    r = f()
+    assert r["coverage_is_measured_not_assumed"] is True
+    assert r["measured_worst"] == 0.40
+    assert r["measured_median"] == 0.70
+    assert r["measured_best"] == 0.94
+    assert r["infusions_performed"] == 19
+    assert r["reports_436_and_438_used_a_value_above_its_maximum"] is True
+
+
+def test_439_the_requirement_is_monotone_in_the_growth_bar():
+    """Mechanistically right, and the shared value is saturation not templating."""
+    from itertools import pairwise
+
+    from canine_onc.escape import THE_PLACEMENT_REQUIREMENT_BY_ROW as req
+    from canine_onc.escape import the_count_is_a_function_of_coverage as f
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+
+    r = f()
+    assert r["requirement_is_monotone_in_the_growth_bar"] is True
+    bars = [growth_bar_for(d) for d in req]
+    assert all(a >= b for a, b in pairwise(bars))
+    assert "out-paces regrowth" in r["why_monotone"]
+    # The six that share a value share a growth bar.
+    shared = [d for d, v in req.items() if v == 0.60]
+    assert len(shared) == 6
+    assert len({growth_bar_for(d) for d in shared}) == 1
+    assert r["saturation_of_a_coarse_grid_not_a_template"] is True
+    # And the lowest-bar group is NOT degenerate.
+    low = {d: v for d, v in req.items() if growth_bar_for(d) == 0.020}
+    assert len(set(low.values())) > 1
+    assert r["so_the_requirement_is_not_the_growth_bar_alone"] is True
+
+
+def test_439_the_count_moves_with_coverage():
+    """Eleven at the worst, eighteen at the median, twenty-one at the best."""
+    from canine_onc.escape import THE_COUNT_BY_COVERAGE as c
+    from canine_onc.escape import THE_PLACEMENT_REQUIREMENT_BY_ROW as req
+    from canine_onc.escape import the_count_is_a_function_of_coverage as f
+
+    r = f()
+    assert c["at_the_worst_observed"] == 11
+    assert c["at_the_median_observed"] == 18
+    assert c["at_the_best_observed"] == 21
+    assert [c["at_the_worst_observed"], c["at_the_median_observed"], c["at_the_best_observed"]] == sorted(
+        c.values()
+    )
+    # The median count follows from the per-row requirements, not from a restated number.
+    assert sum(1 for v in req.values() if v <= 0.70) == r["catheter_rows_closing_at_the_median"] == 9
+    assert r["catheter_rows_total"] == 12
+
+
+def test_439_the_headline_belongs_at_the_median():
+    """Twenty-one is what the top of the distribution buys; eighteen is its centre."""
+    from canine_onc.escape import the_count_is_a_function_of_coverage as f
+
+    r = f()
+    assert r["the_headline_belongs_at_the_median"] is True
+    assert r["the_headline_count"] == 18
+    assert r["what_the_previous_reports_said"] == 21
+    assert r["coverage_critical_rows"] == ["hemangiosarcoma", "melanoma", "multiple_myeloma"]
+    assert r["rows_robust_to_placement"] == 9
+    assert r["two_of_them_close_at_the_worst_coverage_recorded"] is True
+
+
+def test_439_it_is_a_correction_not_a_retraction():
+    """The arithmetic was right for the coverage assumed; the assumption was not stated."""
+    from canine_onc.escape import the_count_is_a_function_of_coverage as f
+
+    r = f()
+    assert r["this_is_not_a_retraction_like_435"] is True
+    assert r["the_arithmetic_was_right_for_the_coverage_assumed"] is True
+    assert r["hemangiosarcoma_is_contingent_twice_over"] is True
+    assert "sixteen dogs" in r["its_two_contingencies"]
+    assert "nineteen infusions" in r["its_two_contingencies"]
+    assert r["fourth_time_optimism_has_been_peeled_back"] is True
+    assert r["the_recurring_shape"] == "a quantity taken at its ceiling instead of its centre"
+
+
+def test_439_the_coverage_model_is_declared_optimistic():
+    """A real placement misses particular masses, not a uniform share of every mass."""
+    from canine_onc.escape import the_count_is_a_function_of_coverage as f
+
+    r = f()
+    assert r["the_coverage_model_is_optimistic"] is True
+    assert r["so_these_are_lower_bounds"] is True

@@ -49,3 +49,11 @@ It has now been singled out by **eight independent methods**, and every one trac
 ## Limitations
 
 **Hemangiosarcoma's closure rests on one dog of sixteen and fails at the median** — the largest caveat in this report, stated above rather than in a footnote. The inversion assumes exponential burden to a fixed lethal size and takes growth as the canine CNS bar rather than measuring it per dog. The catheter arm carries report 436's **transferred, non-canine** claim about plasticity. Every limitation of the convection route from report 433 applies: focal, surgical, one mass per placement, coverage measured in glioma rather than in the diseases being closed. One seed at 128 draws. **And one row is still open.**
+
+> **Corrected by report 439.** This report priced the catheter placement at **perfect coverage** without
+> saying so — the engine has no lesion count, so `cns_access = 1.000` asserts that one placement reaches
+> the whole compartment burden, while report 422 records these rows as *parenchymal metastatic masses*,
+> plural. Coverage is **measured** at a median of 70% (range 40–94%). At that median the program count is
+> **18 of 22, not 21**: melanoma, multiple myeloma and hemangiosarcoma are **coverage-critical** and need
+> better-than-median placement. Nine of the twelve catheter rows close at or below the median and are
+> genuinely robust.

@@ -4831,6 +4831,11 @@ from canine_onc.escape.the_completion_metric_measured_one_axis import (
     audit_every_disease_on_both_axes,
     the_completion_metric_measured_one_axis,
 )
+from canine_onc.escape.the_count_is_a_function_of_coverage import (
+    THE_COUNT_BY_COVERAGE,
+    THE_PLACEMENT_REQUIREMENT_BY_ROW,
+    the_count_is_a_function_of_coverage,
+)
 from canine_onc.escape.the_ctvt_open_routes_have_aggressive_closure_paths import (
     build_ctvt_translational_ledger,
     ctvt_forward_paths,
@@ -6978,6 +6983,7 @@ __all__ = [
     "THE_CORRECTION_IS_TO_OUR_OWN_ARITHMETIC",
     "THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS",
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
+    "THE_COUNT_BY_COVERAGE",
     "THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS",
     "THE_CROSSOVER_DOES_NOT_OPEN_A_CELL_SIZED_CHANNEL",
     "THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT",
@@ -7169,6 +7175,7 @@ __all__ = [
     "THE_PHEOCHROMOCYTOMA_CITATION_WAS_NOT_SPECIFIC",
     "THE_PIVOT_REPORT_223_NAMED_IS_NOW_A_CONJUNCTION",
     "THE_PK_OBJECTION_DID_NOT_SURVIVE_THE_ARITHMETIC",
+    "THE_PLACEMENT_REQUIREMENT_BY_ROW",
     "THE_PLATFORM_ENUMERATION_IS_SHORT",
     "THE_PLAUSIBLE_TRANSMISSION_BAND",
     "THE_POOL_HAS_NO_BOUNDARY_TO_CROSS",
@@ -9704,6 +9711,7 @@ __all__ = [
     "the_correction_to_reports_215_and_216",
     "the_corrections_nearly_cancel",
     "the_count_cancels",
+    "the_count_is_a_function_of_coverage",
     "the_count_that_would_settle_it_has_been_performed",
     "the_counterfactual",
     "the_coupled_decider_cannot_express_a_removed_requirement",

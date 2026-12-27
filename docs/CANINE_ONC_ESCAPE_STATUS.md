@@ -13714,3 +13714,48 @@ credible as delivery rather than noise.
 THE STATE: TWENTY-ONE OF TWENTY-TWO CLOSE. HISTIOCYTIC SARCOMA ALONE REMAINS OPEN, needing 0.1873/day
 against a best observed 0.09699 -- SHORT BY 1.93 TIMES. Singled out now by EIGHT independent methods,
 every one tracing to its growth bar of 0.190/day, the highest of the twenty-two by a factor of two.
+
+## Report 439 — the count is a function of coverage
+
+REPORTS 436 AND 438 PRICED THE PLACEMENT AT PERFECT COVERAGE WITHOUT SAYING SO. The engine has no lesion
+count, so a catheter arm at cns_access 1.000 silently asserts that one placement reaches the whole
+compartment burden. COVERAGE IS A MEASURED DISTRIBUTION, NOT A CONSTANT, and pricing it at its measured
+centre moves the count from twenty-one of twenty-two to EIGHTEEN. This corrects my own last two reports
+-- the FOURTH time a layer of optimism has had to be peeled back, and the same shape each time: A
+QUANTITY TAKEN AT ITS CEILING INSTEAD OF ITS CENTRE.
+
+WHAT THE ENGINE CANNOT SEE: Arm.cns_access is documented as "fraction of systemic kill delivered in the
+CNS compartment" -- ONE SCALAR, no lesion count anywhere in the lattice. Report 422 recorded that these
+rows carry "parenchymal metastatic masses", PLURAL, and report 433's own limitation says ONE MASS PER
+PLACEMENT. The honest representation was available in the same field all along, and sweeping it costs
+nothing.
+
+WHAT COVERAGE ACTUALLY IS: measured. Median target coverage 70 per cent, range 40 to 94, with 17 of 19
+infusions reaching at least 52 per cent (PMID 32812637). REPORTS 436 AND 438 USED A VALUE ABOVE ITS
+MAXIMUM.
+
+THE PLACEMENT REQUIREMENT PER ROW: hemangiosarcoma 0.92, melanoma 0.90, multiple myeloma 0.80;
+urothelial, osteosarcoma, oral SCC, mammary, gastric/intestinal and anal sac carcinoma 0.60;
+hepatocellular 0.50; insulinoma and nasal carcinoma 0.40. THE REQUIREMENT IS MONOTONE IN THE GROWTH BAR,
+mechanistically as it should be -- a faster row needs more of its burden reached before the placement
+out-paces regrowth in the part that was missed. The six rows sharing 0.60 share it BECAUSE THEY SHARE A
+GROWTH BAR of 0.030: saturation of a coarse grid, NOT A TEMPLATE. Within the 0.020 group the
+requirements DIFFER (0.50, 0.40, 0.40), so the requirement is not the growth bar alone.
+
+THE COUNT AS A FUNCTION OF COVERAGE: at the worst observed 0.40, two of twelve catheter rows close ->
+ELEVEN of 22. At the MEDIAN observed 0.70, nine of twelve -> EIGHTEEN of 22. At the best observed 0.94,
+twelve of twelve -> twenty-one of 22. THE HEADLINE BELONGS AT THE MEDIAN. Twenty-one is what the top of
+the distribution buys, a coverage reached in ONE OF NINETEEN INFUSIONS.
+
+WHAT IT DOES AND DOES NOT CHANGE: NOT A RETRACTION LIKE 435's. The arithmetic in 436 and 438 was right
+for the coverage it assumed, and NINE OF TWELVE ROWS CLOSE AT OR BELOW THE MEASURED MEDIAN, two of them
+down at 0.40, the worst coverage ever recorded -- those nine are ROBUST to placement quality. What
+changes is the headline count and the status of three COVERAGE-CRITICAL rows needing better-than-median
+placement. HEMANGIOSARCOMA IS NOW CONTINGENT TWICE OVER: on the single best response of sixteen dogs
+(438) AND on coverage near the best of nineteen infusions.
+
+LIMITATIONS: coarse grid, ninety-six draws, one seed. COVERAGE IS MODELLED AS A SINGLE MULTIPLIER, which
+is itself a simplification -- a real placement misses PARTICULAR MASSES rather than a uniform share of
+every mass, and a missed mass regrows from its own founder population. THAT SIMPLIFICATION IS
+OPTIMISTIC, so these requirements are LOWER BOUNDS. Coverage measured in glioma, not in the diseases
+being closed. And the count at the measured median is eighteen, not twenty-one.

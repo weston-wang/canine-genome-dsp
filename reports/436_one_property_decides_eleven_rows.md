@@ -53,3 +53,11 @@ The decisive property is transferred from human and rodent work and **no canine 
 > **1.54×** and **3.20×**. A 13× concentration headroom with no dose-limiting toxicity exists in the
 > canine dose escalation and **is deliberately not used to close them**, because concentration headroom
 > is not delivered kill — the same substitution that cost report 434 its headline.
+
+> **Corrected by report 439.** This report priced the catheter placement at **perfect coverage** without
+> saying so — the engine has no lesion count, so `cns_access = 1.000` asserts that one placement reaches
+> the whole compartment burden, while report 422 records these rows as *parenchymal metastatic masses*,
+> plural. Coverage is **measured** at a median of 70% (range 40–94%). At that median the program count is
+> **18 of 22, not 21**: melanoma, multiple myeloma and hemangiosarcoma are **coverage-critical** and need
+> better-than-median placement. Nine of the twelve catheter rows close at or below the median and are
+> genuinely robust.
