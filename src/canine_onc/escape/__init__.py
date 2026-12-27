@@ -5120,6 +5120,11 @@ from canine_onc.escape.the_interval_was_in_the_full_text import (
     THE_INVERSION_LADDER,
     the_interval_was_in_the_full_text,
 )
+from canine_onc.escape.the_kill_was_never_a_point import (
+    THE_COUNT_BY_INFUSION_SPACING,
+    THE_KILL_INTERVAL,
+    the_kill_was_never_a_point,
+)
 from canine_onc.escape.the_largest_cohort_has_no_follow_up import (
     EPIDEMIOLOGY_IS_PARTLY_ETHOLOGY,
     THE_DATABASE_HAS_NO_TIME_TO_EVENT_DATA,
@@ -7010,6 +7015,7 @@ __all__ = [
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
     "THE_COUNT_BRACKET",
     "THE_COUNT_BY_COVERAGE",
+    "THE_COUNT_BY_INFUSION_SPACING",
     "THE_COVERAGE_CRITICAL_REQUIREMENT",
     "THE_COVERAGE_PREDICTORS",
     "THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS",
@@ -7126,6 +7132,7 @@ __all__ = [
     "THE_INVERSION_LADDER",
     "THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER",
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
+    "THE_KILL_INTERVAL",
     "THE_KINETIC_TERM_IS_NOT_THE_BINDING_ONE",
     "THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER",
     "THE_LAST_TWO_REQUIREMENTS",
@@ -9922,6 +9929,7 @@ __all__ = [
     "the_joint_set_does_not_close_l4",
     "the_joint_space",
     "the_justification_proves_a_different_property",
+    "the_kill_was_never_a_point",
     "the_kind_inference_mistypes_two_of_these_constants",
     "the_label_ambiguity_this_report_declines_to_resolve",
     "the_largest_cohort_has_no_follow_up",

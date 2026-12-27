@@ -81,3 +81,10 @@ Six rows flipping together is exactly the pattern this project's audit disciplin
 **That is the real fragility in this program.** The catheter arc cleared the 0.030 group by 36% before the correction and by 3% after. A 24% change in one inverted quantity moves six rows at once **because the margin was thin to begin with** — the delivered kill and the growth bar are nearly equal by construction, since both were derived from canine tumour-volume kinetics. The three survivors sit at bars of 0.020 and clear by 54%, which is why they are unaffected.
 
 So the bracket of 12 to 18 is not two arbitrary readings. **It is a 3%-margin boundary**, and the quantity that decides which side of it the program sits on is the one pre-treatment growth rate nobody computed.
+
+> **Superseded by report 445.** The bracket here exists because the kill figure needed a glioma growth
+> rate nobody measured. **Repeat infusion removes the dependence**: n infusions across one window meet a
+> single growth term, so n × the *assumption-free* net is a valid sustained rate. At the partial-responder
+> net with a fourteen-day spacing, **eighteen rows close with no growth assumption whatsoever** — the
+> bracket is closed at eighteen, not resolved somewhere inside it. Leukemia and histiocytic sarcoma stay
+> open, and for them a parenchymal catheter is the wrong route.

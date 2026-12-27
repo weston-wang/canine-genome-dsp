@@ -13985,3 +13985,47 @@ once BECAUSE THE MARGIN WAS THIN TO BEGIN WITH -- the delivered kill and the gro
 construction, both having been derived from canine tumour-volume kinetics. So the bracket of twelve to
 eighteen is not two arbitrary readings: IT IS A 3-PER-CENT-MARGIN BOUNDARY, and the quantity that decides
 which side of it the program sits on is the one pre-treatment growth rate nobody computed.
+
+## Report 445 -- the kill was never a point
+
+REPORT 444'S BRACKET OF TWELVE TO EIGHTEEN COLLAPSES TO EIGHTEEN, WITH NO GROWTH ASSUMPTION AT ALL.
+
+Report 444 left the count as a bracket because every kill figure since report 435 required knowing how
+fast the source trial's gliomas grew, and nobody measured that. THIS REPORT REMOVES THE DEPENDENCE INSTEAD
+OF ESTIMATING THE QUANTITY.
+
+THE KILL IS AN INTERVAL, NOT A POINT. A volume trajectory measures the NET, and the net is observed
+directly. Since growth cannot be negative and is at most the aggressive bar of 0.030: median reduction of
+42 per cent gives net 0.01297 and kill in [0.01297, 0.04297]; partial-responder median of 79 per cent gives
+net 0.03716 and kill in [0.03716, 0.06716]; best observed of 94 per cent gives net 0.06699 and kill in
+[0.06699, 0.09699]. THE UPPER END OF EACH INTERVAL IS EXACTLY THE FIGURE REPORTS 436 TO 442 USED, and
+report 444's re-inversion is a point inside it. BOTH PICKED A POINT OUT OF AN INTERVAL. The lower end
+assumes nothing: the kill is at least the observed decline.
+
+REPEAT INFUSION REMOVES THE GROWTH DEPENDENCE ALTOGETHER. Under the log-kill assumption this project
+already uses, N INFUSIONS ACROSS ONE WINDOW DELIVER N INCREMENTS OF KILL AGAINST A SINGLE GROWTH TERM, so
+the sustained rate is n times the net -- and the net is the assumption-free end. REPEATING THE INFUSION
+CONVERTS AN UNMEASURED GROWTH RATE INTO A SCHEDULING QUESTION, which is a quantity a trial CONTROLS rather
+than one it has to discover.
+
+WHAT CLOSES, WITH NO GROWTH ASSUMPTION. On the engine at the partial-responder net -- half the trial's
+assessed dogs -- coverage held at the measured median 0.70, single placement, generic grounded probe: every
+42 days, 5 of 22; every 21 days, 17 of 22; EVERY 14 DAYS, 18 OF 22; every 10 days, 20 of 22. EIGHTEEN CLOSE
+AT A FOURTEEN-DAY SPACING WITH NO GROWTH ASSUMPTION WHATSOEVER -- the same count report 439 reached, but no
+longer resting on the parameter that made report 444 a bracket. THE BRACKET IS CLOSED AT EIGHTEEN, NOT
+RESOLVED SOMEWHERE IN BETWEEN.
+
+WHICH SPACINGS ARE BUILDABLE. A 42-DAY SPACING IS DEMONSTRATED IN THIS VERY TRIAL: repeat convection was
+performed twice. Shorter spacings need the infusion to stop being a craniotomy, which means an INDWELLING
+CATHETER WITH A SUBCUTANEOUS RESERVOIR -- repeat convection through an implanted port is demonstrated in
+human trials, and the trial's own authors state they are developing an arborizing multiport convection
+catheter. A TEN-DAY SPACING IS BEYOND ANY PLATFORM DEMONSTRATED IN EITHER SPECIES, SO THE TWENTY IS
+RECORDED AND NOT CLAIMED.
+
+THE TWO THAT NEVER CLOSE BY THIS ROUTE. Leukemia and histiocytic sarcoma stay open at every spacing tested.
+For both, A PARENCHYMAL CATHETER IS THE WRONG ROUTE: their central-nervous-system compartment is
+leptomeningeal and disseminated, not a focal parenchymal mass, which is the lesion-geometry principle
+report 439 established. The right route is INTRAVENTRICULAR ACCESS THROUGH A RESERVOIR, where frequent
+dosing is routine rather than aspirational. THE DELIVERED KILL BY THAT ROUTE IS UNMEASURED IN DOGS, and
+transferring the convection figure to it would be exactly the substitution this project has refused five
+times. They are reported OPEN, WITH THE ROUTE NAMED AND THE MISSING MEASUREMENT NAMED.

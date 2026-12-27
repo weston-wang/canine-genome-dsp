@@ -50709,3 +50709,104 @@ def test_444_the_second_unreported_measurement():
     assert r["between_them_they_decide"] == 10
     assert r["nothing_here_is_a_new_measurement"] is True
     assert r["it_is_a_correction_to_how_existing_ones_were_combined"] is True
+
+
+def test_445_the_kill_is_an_interval_and_its_ends_are_derived():
+    """Lower end is the observed net; upper end adds the highest glioma growth."""
+    import math
+
+    from canine_onc.escape import THE_KILL_INTERVAL as iv
+    from canine_onc.escape import the_kill_was_never_a_point as f
+
+    r = f()
+    assert r["the_kill_is_an_interval_not_a_point"] is True
+    assert r["the_lower_end_assumes_nothing"] is True
+    assert r["because_growth_cannot_be_negative"] is True
+    for red, key in ((0.42, "median"), (0.79, "partial_responder_median"), (0.94, "best_observed")):
+        lo, hi = iv[key]
+        assert abs(lo - -math.log(1 - red) / 42.0) < 1e-4
+        assert abs(hi - lo - 0.030) < 1e-4
+        assert lo < hi
+
+
+def test_445_the_upper_end_is_what_the_earlier_arc_used():
+    """Reports 436-442 sat at the top of a rigorous interval."""
+    from canine_onc.escape import THE_INVERSION_LADDER as ladder
+    from canine_onc.escape import THE_KILL_INTERVAL as iv
+    from canine_onc.escape import the_kill_was_never_a_point as f
+
+    r = f()
+    assert r["the_upper_end_is_what_the_earlier_arc_used"] is True
+    for _, hi in iv.values():
+        assert any(abs(hi - v) < 1e-4 for v in ladder.values())
+    assert r["both_the_earlier_arc_and_report_444_picked_a_point"] is True
+
+
+def test_445_repeat_infusion_removes_the_growth_dependence():
+    """n infusions meet one growth term, so the scaling uses the free end."""
+    from canine_onc.escape import THE_COUNT_BY_INFUSION_SPACING as cnt
+    from canine_onc.escape import the_kill_was_never_a_point as f
+
+    r = f()
+    assert r["repeat_infusion_removes_the_growth_dependence"] is True
+    assert r["because_n_infusions_meet_one_growth_term"] is True
+    assert r["it_becomes_a_scheduling_question"] is True
+    assert r["which_a_trial_controls_rather_than_discovers"] is True
+    # Closures rise monotonically as the spacing shortens.
+    order = [cnt["every_42"], cnt["every_21"], cnt["every_14"], cnt["every_10"]]
+    assert order == sorted(order)
+    assert order[0] < order[-1]
+
+
+def test_445_the_bracket_is_closed_at_eighteen():
+    """Report 444's 12-to-18 collapses to 18 with no growth assumption."""
+    from canine_onc.escape import THE_COUNT_BRACKET as old
+    from canine_onc.escape import the_kill_was_never_a_point as f
+
+    r = f()
+    assert r["closed_with_no_growth_assumption"] == 18
+    assert r["the_bracket_this_replaces"] == (12, 18)
+    assert r["the_bracket_this_replaces"][0] == old["at_the_feasible_bar"]
+    assert r["the_bracket_this_replaces"][1] == old["at_the_transferred_bar"]
+    assert r["the_bracket_is_closed_at_its_upper_value"] is True
+    assert r["not_resolved_somewhere_in_between"] is True
+
+
+def test_445_the_spacings_are_graded_by_what_exists():
+    """42 days was performed in-trial; 10 days exists nowhere."""
+    from canine_onc.escape import the_kill_was_never_a_point as f
+
+    r = f()
+    assert r["the_spacing_demonstrated_in_this_trial"] == 42
+    assert r["repeat_convections_performed"] == 2
+    assert r["shorter_spacings_need_an_indwelling_port"] is True
+    assert r["demonstrated_in_human_trials"] is True
+    assert r["and_the_authors_are_developing_the_catheter"] is True
+    assert r["the_ten_day_spacing_is_beyond_any_platform"] is True
+    assert r["so_the_twenty_is_recorded_and_not_claimed"] is True
+
+
+def test_445_two_rows_stay_open_with_the_route_named():
+    """A parenchymal catheter is the wrong route for disseminated disease."""
+    from canine_onc.escape import THE_COUNT_BY_INFUSION_SPACING as cnt
+    from canine_onc.escape import the_kill_was_never_a_point as f
+
+    r = f()
+    rows = r["rows_never_closing_by_this_route"]
+    assert set(rows) == {"leukemia", "histiocytic_sarcoma"}
+    assert cnt["every_10"] + len(rows) == 22
+    assert r["for_them_a_parenchymal_catheter_is_the_wrong_route"] is True
+    assert r["their_compartment_is_leptomeningeal_and_disseminated"] is True
+    assert "intraventricular" in r["the_right_route"]
+    assert r["where_frequent_dosing_is_routine"] is True
+
+
+def test_445_the_csf_route_kill_is_not_transferred():
+    """The convection figure is not carried to a route it did not measure."""
+    from canine_onc.escape import the_kill_was_never_a_point as f
+
+    r = f()
+    assert r["but_the_delivered_kill_there_is_unmeasured_in_dogs"] is True
+    assert r["transferring_the_convection_figure_would_be_the_same_substitution"] is True
+    assert r["so_they_are_reported_open_with_the_route_named"] is True
+    assert r["nothing_here_is_a_new_measurement"] is True

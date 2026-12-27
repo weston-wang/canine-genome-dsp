@@ -74,3 +74,10 @@ The bracket's upper end assumes **complete** kill inside the covered volume, whi
 > a series where **8 of 19 infusions were low-grade glioma**. Every kill inverted with it falls 15–33%:
 > **hemangiosarcoma's closure is withdrawn** (0.08269 against 0.0900, short by 1.09×) and **six of the nine
 > catheter closures reopen**. The count is a bracket: **12 to 18**.
+
+> **Superseded by report 445.** The bracket here exists because the kill figure needed a glioma growth
+> rate nobody measured. **Repeat infusion removes the dependence**: n infusions across one window meet a
+> single growth term, so n × the *assumption-free* net is a valid sustained rate. At the partial-responder
+> net with a fourteen-day spacing, **eighteen rows close with no growth assumption whatsoever** — the
+> bracket is closed at eighteen, not resolved somewhere inside it. Leukemia and histiocytic sarcoma stay
+> open, and for them a parenchymal catheter is the wrong route.
