@@ -4998,6 +4998,11 @@ from canine_onc.escape.the_forward_path_for_the_unheld_route import (
     DetectionValidation,
     the_forward_path_for_the_unheld_route,
 )
+from canine_onc.escape.the_forward_path_is_a_specification import (
+    THE_MEASURED_AGAINST_THE_ASSERTED,
+    THE_REQUIRED_FORWARD_ACCESS,
+    the_forward_path_is_a_specification,
+)
 from canine_onc.escape.the_forward_paths_cover_every_disease import (
     every_disease_forward_table,
     forward_paths_for_disease,
@@ -7181,6 +7186,7 @@ __all__ = [
     "THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES",
     "THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE",
     "THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS",
+    "THE_MEASURED_AGAINST_THE_ASSERTED",
     "THE_MEASURED_CANINE_CSF_PENETRATION",
     "THE_MEASURED_INTRAPARENCHYMAL_KILL",
     "THE_MEASURED_STRUCTURE_ELIMINATES_THE_FAVOURABLE_BRANCH",
@@ -7272,6 +7278,7 @@ __all__ = [
     "THE_REMEDIATION_IS_NOT_ATTEMPTED_HERE",
     "THE_REPOSITORY_PRICED_THE_WRONG_RADIOTHERAPY",
     "THE_REPRICING_COULD_NOT_HAVE_BITTEN",
+    "THE_REQUIRED_FORWARD_ACCESS",
     "THE_REQUIRED_INTRACRANIAL_POTENCY",
     "THE_REQUIREMENT_CONSTRAINS_ONE_COMPOSITE",
     "THE_REQUIREMENT_IS_ONE_NUMBER",
@@ -9880,6 +9887,7 @@ __all__ = [
     "the_forward_arms_outrun_every_measurement",
     "the_forward_layer_was_left_out",
     "the_forward_path_for_the_unheld_route",
+    "the_forward_path_is_a_specification",
     "the_forward_pricing_against_the_floors",
     "the_four_misfires_share_one_cause",
     "the_four_partial_mechanisms",

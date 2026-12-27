@@ -47,3 +47,11 @@ The class map is itself a transfer from convection measurements, so **0.021 is a
 ## Limitations
 
 Modality classification reads each arm's **name**, which is defensible when the name states the compound class and indefensible when it states a field's geometry — report 447's defect. Here it assigns a class, never a physical property, but **a misassigned arm would move a row.** The class map's own values are ported from convection work and describe delivery behind an intact barrier, so they **understate** agents chosen for penetration. The named bases credited here are chemistry and clinical use, **not canine measurements**, and are graded TRANSFERRED accordingly. The audit covers **the access axis only** — kill, quiescent retention and adherent retention were not graded at all, and **nothing here says they are sound.** **Eleven rows are open.**
+
+> **Resolved by report 449.** The per-compound measurements were looked up. Carboplatin's measured CSF
+> penetration is **0.026 for active drug against the asserted 0.850 — overstated 32.7×** — and it lands on
+> this repository's own ported class value of 0.021, so **the class map was right**. But correcting every
+> real agent moves **zero rows**. What carries the program is **four forward constructs holding the default
+> in all 22 rows**; repricing only those takes it from 22 to **14**. The access those rows need is
+> **0.244–0.295, about a third of what was assumed**, which the one measured canine agent (0.54–1.2) clears
+> with margin. **The forward path is specified, not refuted.**

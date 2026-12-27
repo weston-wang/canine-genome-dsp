@@ -51090,3 +51090,96 @@ def test_448_the_settling_measurement_needs_no_new_technology():
     assert r["nobody_in_this_program_ever_went_and_looked"] is True
     assert r["the_other_axes_were_not_graded_at_all"] is True
     assert r["and_nothing_here_says_they_are_sound"] is True
+
+
+def test_449_it_went_and_looked():
+    """Report 448 said nobody looked up per-compound access. This one did."""
+    from canine_onc.escape import the_access_values_were_never_graded as prior
+    from canine_onc.escape import the_forward_path_is_a_specification as f
+
+    r = f()
+    assert prior()["nobody_in_this_program_ever_went_and_looked"] is True
+    assert r["report_448_said_nobody_looked"] is True
+    assert r["this_report_went_and_looked"] is True
+
+
+def test_449_the_measurements_contradict_the_default():
+    """Platinum CSF penetration is measured and it is nothing like 0.850."""
+    from canine_onc.escape import THE_MEASURED_AGAINST_THE_ASSERTED as m
+    from canine_onc.escape import the_forward_path_is_a_specification as f
+
+    r = f()
+    assert m["the_asserted_default"] == 0.850
+    for k in ("carboplatin_measured_active", "cisplatin_measured", "oxaliplatin_measured_active"):
+        assert m[k] < 0.05
+    assert r["every_platinum_falls_below_the_class_floor_or_near_it"] is True
+    assert r["carboplatin_overstated_by"] > 30.0
+
+
+def test_449_the_class_map_was_right():
+    """The measured carboplatin value lands on the repository's own ported class value."""
+    from canine_onc.escape import PORTED_PARENCHYMAL_ACCESS as ported
+    from canine_onc.escape import THE_MEASURED_AGAINST_THE_ASSERTED as m
+    from canine_onc.escape import the_forward_path_is_a_specification as f
+
+    r = f()
+    assert abs(m["carboplatin_measured_active"] - ported["small_molecule"]) < 0.01
+    assert r["the_measured_value_sits_on_the_class_floor"] is True
+    assert r["the_class_map_was_right"] is True
+    assert r["the_arms_ignored_it"] is True
+
+
+def test_449_those_defects_are_real_and_secondary():
+    """Correcting every real agent to its measured value moves no row."""
+    from canine_onc.escape import the_forward_path_is_a_specification as f
+
+    r = f()
+    assert r["correcting_the_real_agents_moves"] == 0
+    assert r["so_those_defects_are_real_and_secondary"] is True
+
+
+def test_449_what_is_load_bearing_does_not_exist():
+    """Four hypothetical arms carry the default in every row; repricing them costs eight."""
+    from canine_onc.escape import the_forward_path_is_a_specification as f
+
+    r = f()
+    assert r["forward_constructs_carrying_the_default"] == 4
+    assert r["in_every_row"] == 22
+    assert r["repricing_only_those_four_takes_the_count_to"] == 14
+    assert r["rows_resting_on_the_assumption"] == 8
+    assert r["the_accounting_closes"] is True
+    assert r["for_compounds_that_have_never_been_made"] is True
+    assert r["no_measurement_can_ever_ground_it"] is True
+    assert r["an_assumed_quantity_does_not_close"] is True
+
+
+def test_449_the_requirement_is_a_third_of_the_assumption():
+    """Bisected, the rows need 0.244-0.295, not 0.850."""
+    from canine_onc.escape import THE_REQUIRED_FORWARD_ACCESS as req
+    from canine_onc.escape import the_forward_path_is_a_specification as f
+
+    r = f()
+    assert len(req) == r["rows_resting_on_the_assumption"]
+    assert all(0.20 < v < 0.35 for v in req.values())
+    assert r["the_requirement_spans"] == (min(req.values()), max(req.values()))
+    assert r["it_is_about_a_third_of_what_was_assumed"] is True
+    lo, hi = r["as_a_multiple_of_the_class_floor"]
+    assert 10.0 < lo <= hi < 20.0
+
+
+def test_449_the_requirement_is_reachable_and_testable():
+    """The one measured canine agent clears it; the overstated ones do not."""
+    from canine_onc.escape import THE_MEASURED_CANINE_CSF_PENETRATION as canine
+    from canine_onc.escape import the_forward_path_is_a_specification as f
+
+    r = f()
+    assert canine["low"] > max(r["required_forward_access"].values())
+    assert r["the_one_measured_canine_agent_clears_it"] is True
+    assert r["while_carboplatin_and_toceranib_fall_far_below"] is True
+    assert r["the_forward_path_is_not_refuted"] is True
+    assert r["it_is_specified"] is True
+    assert r["a_number_a_pharmacokinetic_study_can_test"] is True
+    assert r["closed_with_no_assumed_access_anywhere"] == 14
+    assert r["the_platinum_data_are_primate_not_canine"] is True
+    assert r["absence_from_a_tissue_list_is_not_a_measured_zero"] is True
+    assert r["which_no_real_portfolio_would"] is True

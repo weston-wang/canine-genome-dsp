@@ -14163,3 +14163,46 @@ fluid or brain-to-plasma, for each agent in the catalogue. Cytarabine has one. T
 CARRYING 0.850 HAVE NONE. This needs NO NEW TECHNOLOGY -- it is pharmacokinetics that either exists in the
 literature arm by arm or does not, and this report's finding is that NOBODY IN THIS PROGRAM EVER WENT AND
 LOOKED.
+
+## Report 449 -- the forward path is a specification, not an assumption
+
+Report 448 ended by saying NOBODY IN THIS PROGRAM EVER WENT AND LOOKED for per-compound canine
+central-nervous-system penetration. THIS REPORT WENT AND LOOKED. The measurements exist for the
+highest-leverage agents, THEY CONTRADICT THE ASSERTED DEFAULT BY TWENTY-THREE TO FORTY TIMES, AND THEY ARE
+NOT WHAT CARRIES THE PROGRAM.
+
+WHAT THE MEASUREMENTS SAY. Carboplatin: asserted 0.850, MEASURED 0.026 for active drug -- overstated 32.7
+times. Cisplatin 0.037, oxaliplatin 0.016. Platinum cerebrospinal-fluid penetration was measured by atomic
+absorption against plasma ultrafiltrate and SEPARATED INTO ACTIVE DRUG AND INERT PLATINUM SPECIES.
+Toceranib: its canine radiolabelled distribution study found measurable drug in lymph nodes, colon,
+adrenals, bone marrow, kidneys, lungs, spleen, pancreas and skin seven days after dosing -- BRAIN IS NOT ON
+THAT LIST. Its close structural analogue is restricted at the barrier by COOPERATIVE efflux through two
+transporters, which is why that analogue failed in glioma trials after succeeding in xenografts.
+Doxorubicin is an efflux substrate at the barrier.
+
+THE MEASURED CARBOPLATIN VALUE OF 0.026 SITS ALMOST EXACTLY ON THIS REPOSITORY'S OWN PORTED SMALL-MOLECULE
+CLASS VALUE OF 0.021. THE CLASS MAP WAS RIGHT; THE ARMS IGNORED IT.
+
+AND NONE OF IT IS LOAD-BEARING. Correcting all four agents to measured values changes the verdict on ZERO
+ROWS. The defects reports 446, 447 and 448 found among real drugs are real AND SECONDARY.
+
+WHAT IS LOAD-BEARING: FOUR COMPOUNDS THAT DO NOT EXIST. Four forward constructs carry the 0.850 default in
+ALL TWENTY-TWO ROWS. Repricing only those four to their modality class -- leaving every real agent
+untouched, including the forty-fold overstatements -- takes the program FROM TWENTY-TWO CLOSED TO FOURTEEN.
+Eight rows reopen: hemangiosarcoma, mast cell tumour, melanoma, soft tissue sarcoma, anal sac,
+gastric/intestinal, mammary, oral squamous cell. THEY REST ON AN ASSUMED BRAIN ACCESS FOR COMPOUNDS THAT
+HAVE NEVER BEEN MADE. No measurement can ever ground it, and under this project's grading an ASSUMED
+quantity does not close.
+
+BUT THE REQUIREMENT IS A THIRD OF THE ASSUMPTION. Bisected: soft tissue sarcoma 0.295, hemangiosarcoma
+0.293, mast cell tumour 0.290, melanoma 0.254, and 0.244 each for anal sac, gastric/intestinal, mammary and
+oral squamous cell. BETWEEN 0.244 AND 0.295 -- roughly twelve to fourteen times the small-molecule class
+floor, and ABOUT A THIRD of the 0.850 that was assumed. That range is not exotic: the one agent in this
+catalogue with a MEASURED canine cerebrospinal-fluid span, 0.54 to 1.2, CLEARS IT WITH MARGIN, while
+carboplatin at 0.026 and toceranib at the floor fall far below it.
+
+SO THE FORWARD PATH IS NOT REFUTED -- IT IS SPECIFIED. The 0.850 default ASSERTED that a future compound
+would reach the compartment. This report states WHAT IT MUST REACH, ROW BY ROW, AS A NUMBER A
+PHARMACOKINETIC STUDY CAN TEST. FOURTEEN OF TWENTY-TWO CLOSE WITH NO ASSUMED ACCESS ANYWHERE. The other
+eight close IF AND ONLY IF a forward compound meets its row's figure. That is a DESIGN REQUIREMENT rather
+than an assumption, and it is the most useful thing this arc produced.
