@@ -13920,3 +13920,48 @@ THE MEASUREMENT THAT WOULD SETTLE IT: NECROPSY MORPHOMETRY -- the necrotic fract
 against the infused fraction, in the same animals. NO NEW DEVICE, DRUG OR PROCEDURE: THE NECROPSIES WERE
 PERFORMED, IN SEVEN DOGS OF THIS TRIAL, AND REPORTED IN WORDS RATHER THAN IN A NUMBER. The cheapest open
 question in the program, AND IT DECIDES FOUR DISEASES.
+
+## Report 444 — the bar was transferred to the wrong trial
+
+REPORT 443'S BRACKET RESOLVES, AND IT RESOLVES AGAINST CLOSURE. Report 438's closure is WITHDRAWN, SIX OF
+NINE CATHETER CLOSURES REOPEN, and the count becomes a bracket: TWELVE TO EIGHTEEN.
+
+THE TEST THAT DECIDES IT. The upper reading -- near-complete kill inside the covered volume -- makes a
+prediction the trial can test: IF THE COVERED VOLUME IS KILLED, COVERAGE MUST PREDICT RESPONSE. The
+per-dog table answers it. Partial responders, n=9: coverages 43 52 52 55 55 70 72 85 92, median 55 per
+cent. Stable disease, n=8: 40 46 58 66 74 76 84 93, median 70 per cent. RESPONDERS HAD LOWER COVERAGE THAN
+NON-RESPONDERS -- the opposite of the prediction -- and the authors reach the same conclusion in their own
+words: "other CED variables were not different between groups", and delivery limitations "were not a major
+contributor to lesser responses in this trial". THE UPPER READING IS REFUTED, AND NOT BY ME, BY THE PAPER.
+
+SO THE INFEASIBILITY RESOLVES THROUGH THE GROWTH BAR. Of report 443's two resolutions, the remaining one
+stands: the uncovered remnant grows far slower than 0.030/day, which feasibility caps at 0.0157. NOT A
+CONTRADICTION -- THE POPULATION: EIGHT OF NINETEEN INFUSIONS WERE INTO LOW-GRADE GLIOMAS, and 0.030/day is
+the aggressive case. THE BAR WAS TRANSFERRED TO A TRIAL IT DOES NOT DESCRIBE.
+
+WHAT THAT DOES TO EVERY KILL FIGURE. An inversion ADDS THE GROWTH BAR BACK, so too high a bar inflates the
+kill: Rossmeisl median 0.04297 -> 0.02867 (-33 per cent); PR median 0.06716 -> 0.05286 (-21); best observed
+0.09699 -> 0.08269 (-15); Freeman at 28 d 0.05844 -> 0.04414 (-24); Freeman at 42 d 0.04896 -> 0.03466
+(-29).
+
+REPORT 438'S CLOSURE IS WITHDRAWN. Hemangiosarcoma closed because the best observed kill of 0.09699 cleared
+its requirement of 0.0900. Re-inverted it is 0.08269 and FAILS BY 1.09 TIMES. That closure already rested on
+the single best of sixteen dogs.
+
+AND SIX OF THE NINE CATHETER CLOSURES REOPEN. At the measured median coverage, at the re-inverted kill:
+insulinoma, nasal carcinoma and hepatocellular carcinoma still CLOSED; anal sac, gastric/intestinal,
+mammary, oral squamous cell and osteosarcoma REOPEN with six routes each; urothelial REOPENS with three.
+THREE OF NINE SURVIVE. The count falls from eighteen to twelve.
+
+WHY A BRACKET AND NOT TWELVE. The correction IS ITSELF A TRANSFER. The infeasibility was established on
+ROSSMEISL's numbers, so the bar is wrong for ROSSMEISL's population; the kill figure carrying the nine
+closures comes from FREEMAN, a different trial of eight dogs WHOSE GRADE COMPOSITION IS NOT REPORTED.
+Applying one trial's bar correction to another trial's inversion is the same move this project refuses
+elsewhere. SO THE COUNT IS TWELVE TO EIGHTEEN, and reporting twelve would be as wrong as reporting
+eighteen was.
+
+THE MEASUREMENT THAT WOULD SETTLE IT: THE PER-DOG PRE-TREATMENT GROWTH RATE, from the interval between the
+referring diagnostic scan and the trial's own baseline scan. THOSE SCANS WERE TAKEN, IN BOTH TRIALS, AND
+THE INTERVAL WAS NEVER TURNED INTO A GROWTH RATE. That is the SECOND measurement found already collected
+and never reported -- the first being report 443's necropsy morphometry -- and BETWEEN THEM THEY DECIDE TEN
+OF THE TWENTY-TWO ROWS.

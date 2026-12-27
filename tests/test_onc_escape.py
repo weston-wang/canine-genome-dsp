@@ -50604,3 +50604,108 @@ def test_443_the_settling_measurement_is_named_and_cheap():
     assert r["and_reported_in_words_rather_than_a_number"] is True
     assert r["the_cheapest_open_question_in_the_program"] is True
     assert r["and_it_decides_four_diseases"] is True
+
+
+def test_444_the_upper_reading_is_refuted_by_the_trial():
+    """Coverage must predict response under it; responders had lower coverage."""
+    from canine_onc.escape import the_bar_was_transferred_to_the_wrong_trial as f
+
+    r = f()
+    assert r["the_upper_reading_is_refuted"] is True
+    assert r["by_the_paper_not_by_me"] is True
+    assert "coverage must predict response" in r["the_prediction_it_makes"]
+    assert r["responder_median_coverage"] < r["non_responder_median_coverage"]
+    assert r["responders_had_lower_coverage"] is True
+    assert "not a major contributor" in r["the_authors_own_conclusion"]
+
+
+def test_444_the_infeasibility_resolves_through_the_growth_bar():
+    """The remaining resolution of report 443's two, and it is the population."""
+    from canine_onc.escape import the_bar_was_transferred_to_the_wrong_trial as f
+    from canine_onc.escape import two_readings_of_one_trial as g
+
+    r = f()
+    assert r["so_the_infeasibility_resolves_through_the_growth_bar"] is True
+    assert r["the_feasible_bar"] == g()["the_fastest_feasible_growth"]
+    assert r["it_is_not_a_contradiction_it_is_the_population"] is True
+    assert r["low_grade_infusions"] == 8
+    assert r["infusions_in_the_series"] == 19
+    assert r["the_bar_was_transferred_to_a_trial_it_does_not_describe"] is True
+
+
+def test_444_every_inverted_kill_falls():
+    """A lower growth bar means a lower kill, because the inversion adds it back."""
+    from canine_onc.escape import THE_REINVERTED_KILL as new
+    from canine_onc.escape import the_bar_was_transferred_to_the_wrong_trial as f
+
+    r = f()
+    old = {
+        "rossmeisl_median": 0.04297,
+        "rossmeisl_partial_responder_median": 0.06716,
+        "rossmeisl_best_observed": 0.09699,
+        "freeman_at_the_shorter_follow_up": 0.05844,
+        "freeman_at_the_longer_follow_up": 0.04896,
+    }
+    assert set(new) == set(old)
+    for k in new:
+        assert new[k] < old[k]
+    # Every figure falls by a constant absolute amount: the change in the bar.
+    deltas = {round(old[k] - new[k], 5) for k in new}
+    assert len(deltas) == 1
+    assert r["every_inverted_kill_was_overstated"] is True
+
+
+def test_444_report_438_closure_is_withdrawn():
+    """The best observed kill no longer clears hemangiosarcoma's requirement."""
+    from canine_onc.escape import THE_LAST_TWO_REQUIREMENTS as req
+    from canine_onc.escape import THE_REINVERTED_KILL as new
+    from canine_onc.escape import the_bar_was_transferred_to_the_wrong_trial as f
+
+    r = f()
+    assert new["rossmeisl_best_observed"] < req["hemangiosarcoma"]
+    assert r["report_438_closure_withdrawn"] is True
+    assert r["hemangiosarcoma_shortfall_now"] == 1.09
+    assert r["it_already_rested_on_one_dog_of_sixteen"] is True
+
+
+def test_444_six_of_the_nine_catheter_closures_reopen():
+    """It did not stay contained in the undetermined rows."""
+    from canine_onc.escape import the_bar_was_transferred_to_the_wrong_trial as f
+
+    r = f()
+    assert r["catheter_closures_before"] == 9
+    assert r["catheter_closures_surviving"] == 3
+    assert len(r["the_survivors"]) == 3
+    assert "insulinoma" in r["the_survivors"]
+    assert r["this_did_not_stay_contained"] is True
+
+
+def test_444_the_count_is_a_bracket_not_a_number():
+    """Twelve would be as wrong as eighteen was."""
+    from canine_onc.escape import THE_COUNT_BRACKET as b
+    from canine_onc.escape import the_bar_was_transferred_to_the_wrong_trial as f
+
+    r = f()
+    assert b["at_the_feasible_bar"] == 12
+    assert b["at_the_transferred_bar"] == 18
+    assert b["at_the_feasible_bar"] < b["at_the_transferred_bar"]
+    # 9 systemic closures plus the surviving catheter rows is the lower end.
+    assert 9 + r["catheter_closures_surviving"] == b["at_the_feasible_bar"]
+    assert 9 + r["catheter_closures_before"] == b["at_the_transferred_bar"]
+    assert "same transfer this project refuses" in r["why_a_bracket_and_not_twelve"]
+    assert r["reporting_twelve_would_be_as_wrong_as_eighteen_was"] is True
+    assert r["both_pick_an_end_of_a_bracket"] is True
+
+
+def test_444_the_second_unreported_measurement():
+    """Pre-treatment growth rate: scans taken, interval never used."""
+    from canine_onc.escape import the_bar_was_transferred_to_the_wrong_trial as f
+
+    r = f()
+    assert "PRE-TREATMENT growth rate" in r["the_measurement_that_would_settle_it"]
+    assert r["those_scans_were_taken_in_both_trials"] is True
+    assert r["and_never_turned_into_a_growth_rate"] is True
+    assert r["measurements_found_collected_and_unreported"] == 2
+    assert r["between_them_they_decide"] == 10
+    assert r["nothing_here_is_a_new_measurement"] is True
+    assert r["it_is_a_correction_to_how_existing_ones_were_combined"] is True

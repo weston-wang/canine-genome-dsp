@@ -63,3 +63,10 @@ The requirements are bisected on a coarse grid at 96 draws and one seed; treat t
 > form a bracket (effective coverage 0.70 to 0.8355 at the median), and **all four rows left open here
 > flip across it**: under the upper reading all four close at every coverage. They are **undetermined,
 > not open.** The eighteen closed rows need 0.40–0.60 and survive both ends.
+
+> **Resolved against closure by report 444.** The trial's own response data refutes the upper reading —
+> partial responders had a *lower* median coverage (55%) than non-responders (70%), and the authors
+> conclude the same. The infeasibility therefore resolves through the growth bar, which does not describe
+> a series where **8 of 19 infusions were low-grade glioma**. Every kill inverted with it falls 15–33%:
+> **hemangiosarcoma's closure is withdrawn** (0.08269 against 0.0900, short by 1.09×) and **six of the nine
+> catheter closures reopen**. The count is a bracket: **12 to 18**.

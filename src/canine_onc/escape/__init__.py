@@ -4793,6 +4793,11 @@ from canine_onc.escape.the_bar_is_corroborated_from_below import (
     RelapseUnderTherapy,
     the_bar_is_corroborated_from_below,
 )
+from canine_onc.escape.the_bar_was_transferred_to_the_wrong_trial import (
+    THE_COUNT_BRACKET,
+    THE_REINVERTED_KILL,
+    the_bar_was_transferred_to_the_wrong_trial,
+)
 from canine_onc.escape.the_canine_trials_decide_against_closure import (
     THE_CANINE_CHECKPOINT_TRIALS,
     the_canine_trials_decide_against_closure,
@@ -7003,6 +7008,7 @@ __all__ = [
     "THE_CORRECTION_IS_TO_OUR_OWN_ARITHMETIC",
     "THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS",
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
+    "THE_COUNT_BRACKET",
     "THE_COUNT_BY_COVERAGE",
     "THE_COVERAGE_CRITICAL_REQUIREMENT",
     "THE_COVERAGE_PREDICTORS",
@@ -7231,6 +7237,7 @@ __all__ = [
     "THE_REAL_TRANSFER_IS_GENERIC_IGG_TO_A_BLOCKING_ANTIBODY",
     "THE_REFUSED_DENOMINATOR_ENTERS_ONLY_AS_A_RATIO",
     "THE_REGIMEN_WAS_NAMED_AFTER_ALL",
+    "THE_REINVERTED_KILL",
     "THE_RELAPSE_OBSERVATION",
     "THE_RELIEF_ARM_HAS_INTRACRANIAL_PRECEDENT",
     "THE_RELIEF_SATURATES",
@@ -9613,6 +9620,7 @@ __all__ = [
     "the_bar_is_unchanged_by_this_report",
     "the_bar_matching_corner_already_failed",
     "the_bar_the_package_states",
+    "the_bar_was_transferred_to_the_wrong_trial",
     "the_barrier_induces_the_ligand_the_floor_arm_deletes",
     "the_barrier_is_defined_by_the_transporter",
     "the_barrier_is_settled_the_evidence_is_not",

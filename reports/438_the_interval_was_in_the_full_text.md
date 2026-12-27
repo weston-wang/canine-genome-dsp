@@ -57,3 +57,10 @@ It has now been singled out by **eight independent methods**, and every one trac
 > **18 of 22, not 21**: melanoma, multiple myeloma and hemangiosarcoma are **coverage-critical** and need
 > better-than-median placement. Nine of the twelve catheter rows close at or below the median and are
 > genuinely robust.
+
+> **Resolved against closure by report 444.** The trial's own response data refutes the upper reading —
+> partial responders had a *lower* median coverage (55%) than non-responders (70%), and the authors
+> conclude the same. The infeasibility therefore resolves through the growth bar, which does not describe
+> a series where **8 of 19 infusions were low-grade glioma**. Every kill inverted with it falls 15–33%:
+> **hemangiosarcoma's closure is withdrawn** (0.08269 against 0.0900, short by 1.09×) and **six of the nine
+> catheter closures reopen**. The count is a bracket: **12 to 18**.
