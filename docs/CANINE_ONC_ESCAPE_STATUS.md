@@ -14029,3 +14029,14 @@ report 439 established. The right route is INTRAVENTRICULAR ACCESS THROUGH A RES
 dosing is routine rather than aspirational. THE DELIVERED KILL BY THAT ROUTE IS UNMEASURED IN DOGS, and
 transferring the convection figure to it would be exactly the substitution this project has refused five
 times. They are reported OPEN, WITH THE ROUTE NAMED AND THE MISSING MEASUREMENT NAMED.
+
+### Report 445 correction -- the counts belong to different spacings
+
+An earlier draft of this phase recorded "closed 18, open 2", WHICH MIXES TWO SPACINGS. Stated precisely: at
+the FORTY-TWO-DAY spacing actually performed in the trial, FIVE close and seventeen are open. At the
+FOURTEEN-DAY spacing -- the shortest an indwelling port makes buildable -- EIGHTEEN CLOSE AND FOUR ARE
+OPEN: hemangiosarcoma, lymphoma, leukemia and histiocytic sarcoma. At a TEN-DAY spacing, beyond any
+platform demonstrated in either species, hemangiosarcoma and lymphoma also close, leaving TWO: leukemia and
+histiocytic sarcoma, which close at NO SPACING TESTED. THE HONEST SINGLE NUMBER IS EIGHTEEN, because it is
+the largest count reachable at a spacing a demonstrated platform supports. Reporting 18 and 2 together
+implied a spacing at which both hold, AND THERE IS NONE.

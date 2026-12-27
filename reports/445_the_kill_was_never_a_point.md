@@ -46,3 +46,15 @@ A **42-day spacing is demonstrated in this trial**: repeat convection was perfor
 ## Limitations
 
 The linear scaling of kill with infusion count **is** the log-kill assumption: it ignores resistance selection between infusions, cumulative tissue tolerance, and saturation of the targeted receptors. It is the same assumption the rest of this program uses, and **it is the main thing a repeat-infusion study would test.** Coverage is held at a single placement's measured median, so report 442's composition gain is left on the table — conservative in that one direction. The partial-responder net describes **half** the assessed dogs; at the all-dog median the required spacings are roughly three times shorter and **nothing closes at a buildable one**. The generic grounded probe downgrades every systemic arm to small-molecule parenchymal access, so these counts are a uniform comparison across rows and **not a substitute for the per-disease ledgers.** **Nothing here is a new measurement.** And two rows remain open.
+
+## Correction to this report's own accounting
+
+An earlier draft of this report's status entry recorded "closed 18, open 2", which **mixes two spacings**. Stated precisely:
+
+| spacing | closed | open | platform |
+|---|---|---|---|
+| every 42 days | 5 | 17 | **performed in this trial** |
+| every 14 days | **18** | **4** — hemangiosarcoma, lymphoma, leukemia, histiocytic sarcoma | needs an indwelling port |
+| every 10 days | 20 | **2** — leukemia, histiocytic sarcoma | **none, in either species** |
+
+**The honest single number is eighteen**, because it is the largest count reachable at a spacing a demonstrated platform supports. The two that close at *no* tested spacing are leukemia and histiocytic sarcoma. Reporting 18 and 2 together implied a spacing at which both hold, and there is none.
