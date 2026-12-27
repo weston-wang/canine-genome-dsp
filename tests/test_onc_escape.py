@@ -51996,3 +51996,104 @@ def test_457_its_own_limits_are_stated():
     assert r["the_arm_count_tests_one_deflation_and_not_others"] is True
     assert r["the_open_rows_could_carry_weaker_arms_rather_than_fewer"] is True
     assert r["and_a_complete_procedure_is_not_a_correct_one"] is True
+
+
+def test_458_it_pulls_on_what_457_flagged():
+    """Report 457 named the tie for an auditor; this is that audit."""
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as prior
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as f
+
+    r = f()
+    assert prior()["and_it_is_the_next_thing_an_auditor_should_pull_on"] is True
+    assert r["report_457_flagged_this_for_an_auditor"] is True
+    assert r["and_this_report_pulls_on_it"] is True
+
+
+def test_458_the_tie_is_real_templating_but_local():
+    """Stripping the disease arms returns the same number; four other rows go unreachable."""
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as f
+
+    r = f()
+    assert r["the_tie_is_real_templating"] is True
+    assert r["stripping_the_disease_arms_returns"] == 0.706
+    assert r["which_is_the_same_as_the_full_row"] is True
+    assert r["tied_rows"] == 4
+    assert r["the_disease_arms_contribute_essentially_nothing"] is True
+    assert r["so_it_is_one_finding_reported_four_times"] is True
+    assert r["rows_that_become_unreachable_when_stripped"] == 4
+    assert r["so_the_templating_is_local_not_general"] is True
+
+
+def test_458_the_published_threshold_does_not_reproduce():
+    """0.706 at the published draw count, against a published 0.636, still drifting at 512."""
+    from canine_onc.escape import THE_DRAW_COUNT_DRIFT as drift
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as f
+
+    r = f()
+    assert drift["as_published"] == 0.636
+    assert drift["at_256"] == 0.706
+    assert r["it_does_not_reproduce_at_its_own_draw_count"] is True
+    assert r["and_has_not_converged"] is True
+
+
+def test_458_the_seed_spread_exceeds_the_discrepancy():
+    """0.080 across three seeds, against a 0.070 discrepancy -- the number is noise."""
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as f
+
+    r = f()
+    assert r["seeds_tried"] == 3
+    assert r["the_seed_spread"] == 0.080
+    assert r["which_is_larger_than_the_discrepancy"] is True
+    assert r["it_is_a_monte_carlo_estimate_presented_as_a_threshold"] is True
+    assert r["three_decimal_places_is_false_precision"] is True
+    assert r["and_this_report_retracts_that_precision"] is True
+
+
+def test_458_two_strata_not_five_values():
+    """Both within-group gaps are inside the noise; only the between-group gap survives."""
+    from canine_onc.escape import THE_TWO_RESOLVABLE_STRATA as strata
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as f
+
+    r = f()
+    assert sum(len(v) for v in strata.values()) == 8
+    assert "melanoma" in strata["about_0_64_to_0_69"]
+    assert set(strata["about_0_92_to_0_95"]) == {"hemangiosarcoma", "mct", "soft_tissue_sarcoma"}
+    assert r["both_inside_the_noise"] is True
+    assert r["the_gap_that_survives_the_noise"] == 0.227
+    assert r["so_two_strata_not_five_values"] is True
+    assert r["report_457_is_partly_vindicated"] is True
+    assert r["because_two_strata_is_more_than_one"] is True
+    assert r["and_partly_wrong"] is True
+    assert r["because_five_values_read_noise_as_signal"] is True
+    assert r["the_report_this_one_corrects"] == 457
+
+
+def test_458_no_qualitative_conclusion_moves():
+    """13 of 22 still closes and the specification is unmet across the whole spread."""
+    from canine_onc.escape import TEMOZOLOMIDE_CSF_PLASMA_MEASURED
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as f
+
+    r = f()
+    assert r["no_qualitative_conclusion_moves"] is True
+    assert r["thirteen_of_twenty_two_still_close"] is True
+    assert r["temozolomide_reaches"] == TEMOZOLOMIDE_CSF_PLASMA_MEASURED
+    assert r["and_with_the_best_ultrasound_factor"] == 0.561
+    assert r["so_the_specification_is_unmet_at_any_point_in_the_spread"] is True
+    assert r["report_455_is_untouched"] is True
+    assert r["because_it_was_a_leave_one_out_over_verdict_counts"] is True
+    assert r["rather_than_a_threshold_located_by_search"] is True
+
+
+def test_458_it_names_a_gap_in_the_detectors():
+    """No pin in the suite can see that a published float is noise."""
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as f
+
+    r = f()
+    assert r["every_bisection_in_this_arc_was_run_at_a_single_seed"] is True
+    assert r["which_makes_a_stochastic_quantity_look_determinate"] is True
+    assert r["and_no_detector_can_see_that_a_published_float_is_noise"] is True
+    assert r["that_is_a_gap_in_the_detectors"] is True
+    assert r["three_seeds_estimate_a_spread_badly"] is True
+    assert r["the_true_spread_could_be_larger"] is True
+    assert r["the_spread_was_measured_on_two_of_the_eight"] is True
+    assert r["and_this_report_does_not_re_run_every_bisection_in_the_arc"] is True

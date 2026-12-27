@@ -14574,3 +14574,56 @@ result recorded (report 456). FINISHED AS CLOSURE: FALSE. Thirteen close; nine d
 CLAIMED OTHERWISE AND ALL THREE ARE WITHDRAWN. A route is closed only by a named mechanism whose evidence
 meets the bar; sub-bar closure is structurally refused; open routes are reported faithfully and NEVER
 PROMOTED. NINE ROWS ARE OPEN, AND SAYING SO IS THE DELIVERABLE.
+
+## Report 458 -- the per-row threshold was false precision
+
+Report 457 flagged a four-way tie at 0.636 as THE NEXT THING AN AUDITOR OF THIS PROGRAM SHOULD PULL ON. This
+report pulls on it and finds TWO DEFECTS IN THIS PROGRAM OWN PUBLISHED NUMBERS -- ONE OF WHICH IS WORSE THAN
+THE TIE. THE PER-ROW THRESHOLD REPORT 451 PUBLISHED TO THREE DECIMAL PLACES HAS A SEED-TO-SEED SPREAD OF
+0.080, AND DOES NOT REPRODUCE AT ITS OWN DRAW COUNT.
+
+DEFECT ONE: THE TIE IS REAL TEMPLATING. Stripping EVERY disease-specific arm from the four tied rows --
+keeping only the six arms shared by all twenty-two -- returns THE SAME THRESHOLD TO THREE DECIMAL PLACES. The
+disease own arms contribute essentially nothing, so the threshold is a property of the SHARED FORWARD
+CATALOGUE plus the growth bar, which those four also share at 0.030. THE FOUR ARE ONE FINDING REPORTED FOUR
+TIMES. That is NOT true of the other four priced open rows: strip their disease-specific arms and melanoma,
+mast cell tumour, hemangiosarcoma and soft-tissue sarcoma become UNREACHABLE at any access up to 1.000, so
+THE TEMPLATING IS LOCAL TO THE FOUR, NOT GENERAL.
+
+DEFECT TWO: THE NUMBER ITSELF IS NOT STABLE. Re-bisecting the same quantity at the draw count report 451 used
+gives 0.706, NOT THE PUBLISHED 0.636. It also drifts monotonically with the draw count and HAS NOT CONVERGED:
+0.654 at 64 draws, 0.706 at 128, 0.706 at 256, 0.724 at 512, against a published 0.636. And at the published
+draw count of 256, across three seeds it reads 0.706, 0.750 AND 0.670 -- A SPREAD OF 0.080, WHICH IS LARGER
+THAN THE DISCREPANCY WITH THE PUBLISHED FIGURE. The quantity is a MONTE CARLO ESTIMATE PRESENTED AS A
+DETERMINATE THRESHOLD. REPORTING IT TO THREE DECIMAL PLACES IS FALSE PRECISION, AND THIS REPORT RETRACTS THAT
+PRECISION.
+
+WHAT THAT COSTS. Report 457 said the eight rows are NOT IDENTICAL UNDERNEATH -- FIVE DISTINCT VALUES. Against a
+spread of 0.080 that claim is TOO STRONG. The gaps 0.636 to 0.690 (0.054) and 0.917 to 0.953 (0.036) are both
+INSIDE THE NOISE; only the gap from the low group to the high group, 0.227, SURVIVES IT. THE EIGHT ROWS
+RESOLVE INTO TWO STRATA, NOT FIVE VALUES: about 0.64 to 0.69 for agasaca, gastric-intestinal carcinoma,
+mammary, oral SCC and MELANOMA; about 0.92 to 0.95 for mast cell tumour, hemangiosarcoma and soft-tissue
+sarcoma. Report 457 conclusion is PARTLY VINDICATED AND PARTLY WRONG: the rows are genuinely not all
+identical, because two strata is more than one, but FIVE DISTINCT VALUES WAS AN ARTEFACT OF READING NOISE AS
+SIGNAL. Report 454 '0.636 specification' should be read as ROUGHLY 0.7 GIVE OR TAKE 0.08.
+
+WHAT IT DOES NOT COST. NONE of the qualitative conclusions move. THIRTEEN OF TWENTY-TWO STILL CLOSE. Either
+stratum is STILL FAR ABOVE every measured non-substrate compound -- temozolomide reaches 0.33, and 0.561 with
+the most favourable ultrasound factor -- so THE SPECIFICATION IS STILL UNMET BY A WIDE MARGIN AT ANY POINT IN
+THE SPREAD. And report 455 requirement is UNTOUCHED, because it was a leave-one-out over VERDICT COUNTS rather
+than a bisection: counts of closed rows are INTEGERS read off a fixed configuration, not a threshold located
+by search.
+
+WHY THIS WAS NOT CAUGHT EARLIER. EVERY BISECTION IN THIS ARC WAS RUN AT A SINGLE SEED, and a single seed makes
+a stochastic quantity look determinate. The detector suite pins constant shapes, name collisions, duplicate
+ownership, declared bounds and literal comparisons -- NONE OF WHICH CAN SEE THAT A PUBLISHED FLOAT IS NOISE.
+THAT IS A GAP IN THE DETECTORS, not merely a lapse in one report.
+
+AND THE DETECTORS IMMEDIATELY ANSWERED BACK. This report first draft COPIED 0.561 -- report 454 best enhanced
+access -- as a BARE LITERAL into its own return dict. The prose-ownership detector CAUGHT IT AT ONCE: its
+defect shape is a value QUOTED IN PROSE, OWNED BY NO CONSTANT, AND COPIED AS A BARE LITERAL, and report 454
+prose had satisfied the first two FOR FOUR REPORTS without tripping anything. THIS REPORT SUPPLIED THE THIRD.
+The literal was replaced with the product of report 454 own two owned factors RATHER THAN REPINNED, which is
+what the audit own history says to do with a genuine instance. So the detector-gap finding needs qualifying:
+the detectors CANNOT see that a published float is NOISE, but they CAN AND DID see that one was COPIED -- in
+the very report complaining about them.

@@ -36,3 +36,10 @@ Report 451's per-row bisection says the rows are **not** identical underneath �
 ## Limitations
 
 The nine route keys are this platform's trait lattice, and completeness was certified against the external taxonomy at **ledger grain** rather than at the grain of these keys — so a route that exists in a ledger but has no lattice trait would not be traversed here and would not show as a gap. The arm-count comparison tests **one** deflation and not others: the open rows could still carry **weaker** arms rather than fewer, which is exactly what report 455 concluded and what a mean arm count cannot distinguish. The four-way tie is **flagged, not diagnosed**. And "finished analytically" is a claim that this program's own procedure is complete, **which is not a claim that the procedure is correct.**
+
+> **Audited and corrected in report 458.** The flagged tie **is** real templating — stripping every
+> disease-specific arm from those four rows returns the same threshold. And worse: the published figure
+> **does not reproduce at its own draw count** (0.706 against 0.636), with a **seed-to-seed spread of 0.080**.
+> This report's claim of **five distinct values read noise as signal**; the eight rows resolve into **two
+> strata**, ≈0.64–0.69 and ≈0.92–0.95. The conclusion that the rows are not all identical survives, because
+> two strata is more than one. No qualitative conclusion moves.

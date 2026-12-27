@@ -57,3 +57,8 @@ The temozolomide figures are **primate and human, not canine**, and bracket 0.20
 > (hepatocellular carcinoma, insulinoma, nasal carcinoma): **10 → 13 of 22**. The gain **saturates** across
 > that span, so it is not a threshold artefact. **The nine that remain are held by L5, not L6** — the
 > partition is exact, and every row that moved carried no persister route.
+
+> **Precision retracted in report 458.** `THE_ARM_BY_ARM_REQUIREMENT` is a Monte Carlo estimate with a
+> **seed-to-seed spread of 0.080**, published here to three decimal places, and it does not reproduce at its
+> own draw count. **Read it as two strata — ≈0.64–0.69 and ≈0.92–0.95 — not eight numbers.** The qualitative
+> finding is unaffected: every stratum is far above any measured non-substrate compound.

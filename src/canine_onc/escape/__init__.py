@@ -5389,6 +5389,11 @@ from canine_onc.escape.the_parenchymal_measurement_exists import (
     THE_MEASURED_TARGET_COVERAGE,
     the_parenchymal_measurement_exists,
 )
+from canine_onc.escape.the_per_row_threshold_was_false_precision import (
+    THE_DRAW_COUNT_DRIFT,
+    THE_TWO_RESOLVABLE_STRATA,
+    the_per_row_threshold_was_false_precision,
+)
 from canine_onc.escape.the_pheochromocytoma_open_routes_have_aggressive_closure_paths import (
     build_pheochromocytoma_translational_ledger,
     pheochromocytoma_forward_paths,
@@ -7121,6 +7126,7 @@ __all__ = [
     "THE_DISPLACED_AREA_IS_OCCUPIED_NOT_VOID",
     "THE_DOCUMENTED_AXES",
     "THE_DOSE_SURVIVAL_CORRELATION_IS_IMMORTAL_TIME",
+    "THE_DRAW_COUNT_DRIFT",
     "THE_EDGE_HAS_STERIC_HEADROOM",
     "THE_EFFECTIVE_COVERAGE_IMPLIED",
     "THE_EFFECTOR_IS_CANINE_AND_IN_THE_RIGHT_COMPARTMENT",
@@ -7444,6 +7450,7 @@ __all__ = [
     "THE_TWO_PROTOCOL_ARMS",
     "THE_TWO_RADIATION_ARMS",
     "THE_TWO_REQUIREMENT_FIGURES_GIVE_OPPOSITE_VERDICTS",
+    "THE_TWO_RESOLVABLE_STRATA",
     "THE_TWO_SEALS_ARE_NOT_IN_SERIES_FOR_A_BLOOD_BORNE_CELL",
     "THE_TWO_THAT_RESIST",
     "THE_TWO_TIER_DISCIPLINE_EARNED_ITS_KEEP",
@@ -10118,6 +10125,7 @@ __all__ = [
     "the_parenchymal_measurement_exists",
     "the_patency_requirement",
     "the_paths_cannot_adjudicate",
+    "the_per_row_threshold_was_false_precision",
     "the_peripheral_to_central_exposure_ratio",
     "the_perivascular_residue_does_not_close_l6",
     "the_persistence_refutation",
