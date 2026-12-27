@@ -13965,3 +13965,23 @@ referring diagnostic scan and the trial's own baseline scan. THOSE SCANS WERE TA
 THE INTERVAL WAS NEVER TURNED INTO A GROWTH RATE. That is the SECOND measurement found already collected
 and never reported -- the first being report 443's necropsy morphometry -- and BETWEEN THEM THEY DECIDE TEN
 OF THE TWENTY-TWO ROWS.
+
+### Report 444 appendix -- why six moved as one block
+
+Six rows flipping together is exactly the pattern this project treats as a suspected artefact. IT IS NOT
+ONE. THE SIX SHARE A GROWTH BAR OF 0.030 PER DAY, so they are ONE PARAMETER, not nine independent
+agreements. The three survivors sit at bars of 0.020. Margins of the delivered kill over each row's own
+bar: at the old kill figure, +104.5 per cent for the 0.020 group and +36.4 per cent for the 0.030 group; at
+the re-inverted figure, +54.5 per cent and +3.0 PER CENT.
+
+THE DELIVERED KILL IS STILL ABOVE THE BAR AFTER THE CORRECTION, BY 3.0 PER CENT. These rows did not reopen
+because the kill fell below the requirement. THEY REOPENED BECAUSE A 3 PER CENT MARGIN CANNOT SURVIVE THE
+PARAMETER DRAWS -- which is the correct behaviour: a margin that thin is not a closure under any honest
+treatment of uncertainty, and the stochastic engine says so without being told.
+
+THAT IS THE REAL FRAGILITY IN THIS PROGRAM. The catheter arc cleared the 0.030 group by 36 per cent before
+the correction and by 3 per cent after. A 24 per cent change in ONE inverted quantity moves SIX rows at
+once BECAUSE THE MARGIN WAS THIN TO BEGIN WITH -- the delivered kill and the growth bar are nearly equal by
+construction, both having been derived from canine tumour-volume kinetics. So the bracket of twelve to
+eighteen is not two arbitrary readings: IT IS A 3-PER-CENT-MARGIN BOUNDARY, and the quantity that decides
+which side of it the program sits on is the one pre-treatment growth rate nobody computed.

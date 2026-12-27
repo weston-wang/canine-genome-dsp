@@ -66,3 +66,18 @@ That is the **second** measurement this program has found already collected and 
 ## Limitations
 
 The response comparison is nine dogs against eight with no adjustment for grade, size or location, and **the authors' own statistical test is what carries it rather than my medians.** The feasibility figure of 0.0157/day is a *bound* derived from one median observation, not a measured growth rate, and the true population value could sit anywhere below it. Grade composition is read from the table's diagnosis column, and canine glioma grading was revised during the period these series span. The re-inverted kills inherit every assumption of report 435's inversion — exponential burden, fixed lethal size, uniform delivery — and **only the growth term is corrected here.** **Nothing in this report is a new measurement; it is a correction to how existing ones were combined.** And the count is now a bracket.
+
+## Appendix — why six moved as one block, and what actually failed
+
+Six rows flipping together is exactly the pattern this project's audit discipline treats as a suspected artefact. It is not one. **The six share a growth bar of 0.030/day**, so they are one parameter, not nine independent agreements:
+
+| row | bar | margin at 0.05844 | margin at 0.04414 | verdict |
+|---|---|---|---|---|
+| insulinoma, nasal carcinoma, hepatocellular carcinoma | 0.020 | +104.5% | **+54.5%** | closed |
+| anal sac, gastric/intestinal, mammary, oral SCC, osteosarcoma, urothelial | 0.030 | +36.4% | **+3.0%** | **reopen** |
+
+**The delivered kill is still above the bar after the correction — by 3.0%.** These rows did not reopen because the kill fell below the requirement. They reopened because **a 3% margin cannot survive the parameter draws**, which is the correct behaviour: a margin that thin is not a closure under any honest treatment of uncertainty, and the stochastic engine says so without being told.
+
+**That is the real fragility in this program.** The catheter arc cleared the 0.030 group by 36% before the correction and by 3% after. A 24% change in one inverted quantity moves six rows at once **because the margin was thin to begin with** — the delivered kill and the growth bar are nearly equal by construction, since both were derived from canine tumour-volume kinetics. The three survivors sit at bars of 0.020 and clear by 54%, which is why they are unaffected.
+
+So the bracket of 12 to 18 is not two arbitrary readings. **It is a 3%-margin boundary**, and the quantity that decides which side of it the program sits on is the one pre-treatment growth rate nobody computed.
