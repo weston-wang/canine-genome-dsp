@@ -36,3 +36,9 @@ And that connects this arc's loose thread. **Report 453 found the kill axis carr
 ## Limitations
 
 The margin is itself located by a **coarse grid**, so it is reported in grid steps and not to a decimal. The sweep ran at **256 draws rather than 1024** to keep ten rows and five seeds affordable; report 459 showed 256 already separates stable rows from unstable ones, but a row near a grid step could sit one step off. **Uniform scaling of every kill is a crude perturbation** — it is not how error actually enters a catalogue, where one arm's figure is wrong and the rest are not — and a per-arm sensitivity would be the better instrument. And **a deep margin says a verdict is robust to this perturbation, not that the verdict is right.**
+
+> **The per-arm instrument this report asked for is built in report 463.** Seven arms carry the four thin rows
+> — one each for lymphoma and multiple myeloma, **five for osteosarcoma**, and **none for urothelial**, whose
+> margin is distributed. **Not one of the seven potencies is measured in a dog**: six say MODELLED in their own
+> source string and the seventh is a transfer at a bracket end. Three of osteosarcoma's five are agents that do
+> not exist.

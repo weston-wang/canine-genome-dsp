@@ -4345,6 +4345,10 @@ from canine_onc.escape.nk_effector_arm import (
     sweep_nk_closes_l4,
     the_sweep_verdict_is_not_a_closure,
 )
+from canine_onc.escape.not_one_load_bearing_potency_is_measured import (
+    THE_ARMS_THAT_CARRY_THE_THIN_ROWS,
+    not_one_load_bearing_potency_is_measured,
+)
 from canine_onc.escape.obtainable_with_radiotherapy import (
     OBTAINABLE_ARMS_ADDED,
     PERSISTER_LOGS_REQUIRED,
@@ -7018,6 +7022,7 @@ __all__ = [
     "THE_ARCHITECTURE_REFUSED_THIS_REPORT",
     "THE_ARCHIVE_CARRIES_NO_TREATMENT",
     "THE_ARMS_THAT_ALREADY_HAVE_THE_PROFILE",
+    "THE_ARMS_THAT_CARRY_THE_THIN_ROWS",
     "THE_ARM_BY_ARM_REQUIREMENT",
     "THE_ARM_COUNT_COMPARISON",
     "THE_ARM_IS_FAVOURABLE_ON_EVERY_MODELLED_LEG",
@@ -9106,6 +9111,7 @@ __all__ = [
     "non_responder_fraction",
     "nonfocal_closure_grid",
     "nonfocal_field_claim",
+    "not_one_load_bearing_potency_is_measured",
     "nsg_lacks_the_compartment_the_rate_must_apply_in",
     "nuclear_size_distribution",
     "numeric_bounds",

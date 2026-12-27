@@ -52481,3 +52481,104 @@ def test_462_its_own_limits():
     assert r["it_is_not_how_error_actually_enters_a_catalogue"] is True
     assert r["a_per_arm_sensitivity_would_be_the_better_instrument"] is True
     assert r["and_a_deep_margin_is_robustness_to_this_perturbation_not_correctness"] is True
+
+
+def test_463_it_builds_the_instrument_462_asked_for():
+    """A per-arm sensitivity rather than uniform scaling."""
+    from canine_onc.escape import not_one_load_bearing_potency_is_measured as f
+    from canine_onc.escape import the_ten_closures_are_not_equally_deep as prior
+
+    r = f()
+    assert prior()["a_per_arm_sensitivity_would_be_the_better_instrument"] is True
+    assert r["report_462_asked_for_this_instrument"] is True
+    assert r["and_this_report_builds_it"] is True
+    assert r["halving_any_one_opens_its_row"] is True
+
+
+def test_463_seven_arms_carry_four_closures():
+    """One each for lymphoma and myeloma, five for osteosarcoma, none for urothelial."""
+    from canine_onc.escape import THE_ARMS_THAT_CARRY_THE_THIN_ROWS as c
+    from canine_onc.escape import not_one_load_bearing_potency_is_measured as f
+
+    r = f()
+    assert len(c["lymphoma"]) == 1
+    assert len(c["multiple_myeloma"]) == 1
+    assert len(c["osteosarcoma"]) == 5
+    assert c["urothelial"] == {}
+    assert r["load_bearing_arms_in_total"] == 7
+    assert r["rows_with_no_single_carrier"] == ["urothelial"]
+    assert r["whose_margin_is_distributed"] is True
+    assert r["which_is_why_report_462_ratio_failed_to_predict_it"] is True
+
+
+def test_463_the_lymphoma_carrier_reads_from_its_owner():
+    """0.141 is owned by l6_steroid_substitution, not redeclared here."""
+    from canine_onc.escape import TANDEM_EFFECTOR_RATE_PER_DAY
+    from canine_onc.escape import THE_ARMS_THAT_CARRY_THE_THIN_ROWS as c
+
+    assert c["lymphoma"]["tandem CD19/CD20 effector"] == TANDEM_EFFECTOR_RATE_PER_DAY
+
+
+def test_463_not_one_of_the_seven_is_measured():
+    """Six say MODELLED, one is a transfer at a bracket end, none is a canine measurement."""
+    from canine_onc.escape import not_one_load_bearing_potency_is_measured as f
+
+    r = f()
+    assert r["saying_modelled"] == 6
+    assert r["saying_transferred_at_a_bracket_end"] == 1
+    assert r["measured_in_a_dog"] == 0
+    assert r["they_sum_to_the_total"] is True
+    assert r["so_not_one_potency_carrying_four_closures_is_a_canine_measurement"] is True
+    assert r["the_evidence_behind_them_is_real_canine_and_peer_reviewed"] is True
+    assert r["what_is_load_bearing_is_the_per_day_number_derived_from_it"] is True
+    assert r["and_every_source_string_says_so_itself"] is True
+
+
+def test_463_honest_sourcing_does_not_stop_a_weak_arm_carrying_a_verdict():
+    """L-MTP-PE's own source reports no tumour outcome, and it is still load-bearing."""
+    from canine_onc.escape import THE_ARMS_THAT_CARRY_THE_THIN_ROWS as c
+    from canine_onc.escape import not_one_load_bearing_potency_is_measured as f
+
+    r = f()
+    assert "L-MTP-PE" in c["osteosarcoma"]
+    assert r["the_sharpest_instance_is_l_mtp_pe"] is True
+    assert r["whose_source_reports_no_tumour_outcome_of_any_kind"] is True
+    assert r["and_it_is_still_load_bearing"] is True
+    assert r["honest_sourcing_does_not_prevent_a_weak_arm_from_carrying_a_verdict"] is True
+    assert r["because_nothing_in_this_platform_reads_source_strings"] is True
+    assert r["and_the_simulation_sees_only_the_number_beside_them"] is True
+
+
+def test_463_osteosarcoma_is_not_closed_by_todays_medicine():
+    """Three of its five carriers are agents that do not exist."""
+    from canine_onc.escape import THE_ARMS_THAT_CARRY_THE_THIN_ROWS as c
+    from canine_onc.escape import not_one_load_bearing_potency_is_measured as f
+
+    r = f()
+    assert sum(1 for k in c["osteosarcoma"] if k.startswith("FORWARD")) == 3
+    assert r["osteosarcoma_arms_that_are_proposals"] == 3
+    assert r["so_osteosarcoma_is_not_closed_by_todays_medicine"] is True
+    assert r["its_closure_needs_three_unbuilt_agents_at_once"] is True
+    assert r["and_report_462_found_it_has_no_margin_at_all"] is True
+    assert r["it_is_the_weakest_closure_in_the_program"] is True
+
+
+def test_463_the_three_tiered_headline_and_its_limits():
+    """Four deep, two with room, four on modelled potencies -- and what this does not show."""
+    from canine_onc.escape import not_one_load_bearing_potency_is_measured as f
+
+    r = f()
+    assert r["nothing_is_retracted"] is True
+    assert r["the_honest_statement_is_three_tiered"] is True
+    assert (
+        r["four_close_deeply_on_surgery_and_radiation"],
+        r["two_close_with_room"],
+        r["four_close_on_modelled_or_transferred_potencies"],
+    ) == (4, 2, 4)
+    assert r["and_one_of_those_four_needs_three_agents_built_first"] is True
+    assert r["halving_is_one_perturbation_size"] is True
+    assert r["load_bearing_here_means_single_arm_indispensability"] is True
+    assert r["it_does_not_find_jointly_load_bearing_pairs"] is True
+    assert r["this_report_grades_sourcing_not_values"] is True
+    assert r["a_modelled_potency_can_be_right"] is True
+    assert r["and_nothing_here_shows_any_of_these_seven_is_wrong"] is True

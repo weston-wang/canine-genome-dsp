@@ -14814,3 +14814,56 @@ showed 256 already separates stable rows from unstable ones, but a row near a gr
 UNIFORM SCALING OF EVERY KILL IS A CRUDE PERTURBATION -- it is not how error actually enters a catalogue, where
 one arm figure is wrong and the rest are not -- and A PER-ARM SENSITIVITY WOULD BE THE BETTER INSTRUMENT. AND A
 DEEP MARGIN SAYS A VERDICT IS ROBUST TO THIS PERTURBATION, NOT THAT THE VERDICT IS RIGHT.
+
+## Report 463 -- not one load-bearing potency is measured
+
+Report 462 showed four of the ten closures are THIN and said a PER-ARM sensitivity would be the better
+instrument than uniform scaling. This report builds it, halving one arm at a time, and names exactly which
+numbers carry those four closures. THERE ARE SEVEN OF THEM, AND NOT ONE IS MEASURED IN A DOG.
+
+WHICH ARMS CARRY THE THIN ROWS. Lymphoma: ONE arm, the tandem CD19/CD20 effector at 0.141 a day. Multiple
+myeloma: ONE arm, bortezomib-class proteasome inhibition at 0.110. Osteosarcoma: FIVE arms -- inhaled liposomal
+IL-2 at 0.010, L-MTP-PE at 0.008, FORWARD non-substrate cytotoxic at 0.110, FORWARD quadruple checkpoint
+blockade at 0.100, FORWARD autophagy blocker at 0.090. Urothelial: NONE -- no single arm decides it. HALVING
+ANY ONE OF THOSE SEVEN OPENS ITS ROW AT FIVE SEEDS. Urothelial carcinoma is the exception and the structurally
+soundest of the four: its margin is DISTRIBUTED, which is also why report 462 potency-against-bar ratio failed
+to predict it.
+
+THE SOURCING, WHICH IS THE POINT. SIX OF THE SEVEN SAY, IN THEIR OWN SOURCE STRING, 'per-day rate is MODELLED'.
+The seventh -- lymphoma, the single arm carrying this program flagship disease -- says 'report 041 transfer,
+bracket FLOOR (pessimistic)': a TRANSFERRED value at the conservative end of a bracket. SO NOT ONE OF THE SEVEN
+POTENCIES THAT CARRY FOUR CLOSURES IS A CANINE MEASUREMENT. The evidence BEHIND them is real, canine and
+peer-reviewed, which is what makes this worth stating carefully rather than cynically: Khanna 1997 reports 2 of
+4 complete regressions of pulmonary osteosarcoma with inhaled liposomal IL-2 (PMID 9083164); three canine
+clinical studies of the chimeric anti-PD-L1 antibody c4G12 underwrite the checkpoint arm (PMIDs 28827658,
+33580183, 37792729), one reporting median survival of 143 days against 54 in a historical control group;
+Barnard 2014 is a Phase I of hydroxychloroquine with doxorubicin in thirty pet dogs with spontaneous lymphoma,
+objective response 93.3 per cent and hundredfold tumour-to-plasma (PMID 24991836); Zandvliet 2014 shows a
+doxorubicin-resistant canine lymphoid line with raised P-gp that remained sensitive to prednisolone (PMID
+24975508). WHAT IS LOAD-BEARING IS NOT THAT EVIDENCE -- IT IS THE PER-DAY NUMBER DERIVED FROM IT, and every one
+of those source strings SAYS SO ITSELF.
+
+THE CATALOGUE IS HONEST AND THE SIMULATION LEANS ON IT ANYWAY. The sharpest instance is osteosarcoma L-MTP-PE
+arm, whose own source reads: a mechanism anchor with NO TUMOUR OUTCOME OF ANY KIND REPORTED, so it cannot
+support a metastasis-free interval (PMID 7529085). THE CATALOGUE SAYS PLAINLY THAT THIS ARM HAS NO OUTCOME
+EVIDENCE -- AND THE ARM IS STILL LOAD-BEARING FOR THE CLOSURE. HONEST SOURCING DOES NOT PREVENT A WEAK ARM FROM
+CARRYING A VERDICT. Nothing in this platform read that warning and down-weighted the arm, because NOTHING IN
+THIS PLATFORM READS SOURCE STRINGS AT ALL: they are documentation for humans, and the simulation sees only the
+number beside them.
+
+OSTEOSARCOMA IS NOT CLOSED BY TODAY MEDICINE. THREE OF ITS FIVE LOAD-BEARING ARMS ARE FORWARD PROPOSALS --
+agents that DO NOT EXIST. Halving any one of the three opens the row. So osteosarcoma closure requires THREE
+UNBUILT AGENTS TO ALL DELIVER AT THEIR PROPOSED POTENCIES SIMULTANEOUSLY, and report 462 already found it has
+NO MARGIN AT ALL. IT IS THE WEAKEST CLOSURE IN THE PROGRAM, and it belongs to one of its most developed
+diseases.
+
+WHAT THIS MEANS FOR THE HEADLINE. Still NOTHING RETRACTED: the ten close as catalogued. But the honest
+statement is now THREE-TIERED rather than one number. FOUR CLOSE DEEPLY, ON SURGERY AND RADIATION, WHICH NO
+RESISTANCE TRAIT IN THIS LATTICE DEFEATS. TWO CLOSE WITH ROOM. FOUR CLOSE ON SEVEN MODELLED OR TRANSFERRED
+POTENCIES, AND ONE OF THOSE FOUR NEEDS THREE AGENTS BUILT FIRST.
+
+LIMITATIONS. Halving is ONE perturbation size; an arm that survives it could fail at a third, and one that
+fails it might tolerate a ten per cent cut. 'LOAD-BEARING' HERE MEANS SINGLE-ARM INDISPENSABILITY, which does
+NOT find PAIRS of arms jointly but not singly load-bearing -- urothelial distributed margin may hide exactly
+that. And this report grades the SOURCING of the seven potencies, NOT THEIR VALUES: A MODELLED POTENCY CAN BE
+RIGHT, and NOTHING HERE SHOWS ANY OF THESE SEVEN IS WRONG.
