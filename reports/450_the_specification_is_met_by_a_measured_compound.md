@@ -40,3 +40,10 @@ The same compound gives **0.29 at a 24-hour infusion and 0.42 at a 72-hour one �
 ## Limitations
 
 The penetration figures are **human and primate, not canine** — TRANSFERRED on a conserved barrier. The 72-hour range runs **0.11 to 0.86**, so an individual below 0.295 is well within what was observed: **the median closes these rows and the lower tail does not.** CSF penetration is a **proxy for parenchymal delivery** and the two differ. This report prices the **access** axis and changes no kill term; whether this compound class is **active** against each of these eight canine tumour types is a separate question it does not address. **Report 448's finding stands untouched: kill, quiescent retention and adherent retention remain ungraded across the whole lattice.**
+
+> **Corrected by report 451.** The catalogue arms themselves still carried the 0.850 default while these
+> reports repriced at call time. Report 450's closure assigned **topotecan's** 0.42 to an arm defined as a
+> **non-substrate** — topotecan is a BCRP substrate, so that is the house error, and the 22-of-22 headline is
+> **retracted**. Report 449's 0.244–0.295 was a **joint** figure across four arms moving together; the
+> **per-arm** requirement on the cytotoxic arm is **0.636–0.953**, which **no measured non-substrate compound
+> reaches**. With the arms corrected, **10 of 22 close (14 on the permissive encoding of absent evidence)**.

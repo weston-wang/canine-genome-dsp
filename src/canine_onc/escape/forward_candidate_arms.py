@@ -60,7 +60,9 @@ from canine_onc.escape.program_simulation import (
 __all__ = [
     "CANINE_ANTI_PD_L1_SINGLE_AGENT_ORR",
     "CANINE_CSF_PLASMA_RATIO_MEASURED",
+    "CHECKPOINT_EFFECTOR_ACCESS_GRADED",
     "FORWARD_CANDIDATE_ARMS",
+    "TEMOZOLOMIDE_CSF_PLASMA_MEASURED",
     "extend_with_forward_candidates",
     "forward_arm_contribution_table",
 ]
@@ -80,6 +82,30 @@ CANINE_CSF_PLASMA_RATIO_MEASURED: float = 0.62
 #: are why a multi-axis arm is specified -- not evidence that a multi-axis arm reaches its rate.
 CANINE_ANTI_PD_L1_SINGLE_AGENT_ORR: tuple[float, float] = (0.077, 0.250)
 
+#: MEASURED temozolomide cerebrospinal-fluid:plasma area-under-the-curve ratio, 0.33 +/- 0.06 in
+#: three primates with indwelling reservoirs (PMID:12675312 Patel 2003, J Neurooncol; peak plasma
+#: 104 +/- 3 uM against peak CSF 26 +/- 4 uM, AUCs 392 +/- 18 and 126 +/- 18 uM h). A human
+#: population study in 35 glioma patients puts it LOWER, at 0.20 (PMID:15173079 Ostermann 2004,
+#: Clin Cancer Res), so this value is the FAVOURABLE end of a measured bracket and is TRANSFERRED,
+#: not canine. Report 451 adopted it in place of the 0.850 this arm had ASSUMED.
+TEMOZOLOMIDE_CSF_PLASMA_MEASURED: float = 0.33
+
+#: The checkpoint arm's access, graded. Its delivered agent is an antibody, whose ported class
+#: value is 0.001, but its EFFECTOR is a T cell, and activated lymphocytes cross the barrier --
+#: so the cell class applies, discounted by the implied function this repository derived in
+#: report 436 (0.500 x 0.3661). Report 451 adopted it in place of the 0.850 this arm had ASSUMED.
+CHECKPOINT_EFFECTOR_ACCESS_GRADED: float = 0.1830
+
+# Report 451. Four of the six arms below carry SANCTUARY_ACCESS_WELL_PERFUSED (0.850) for their
+# compartment access. That is an ASSUMPTION they inherited and no measurement supports, as report 448
+# established. It is NOT corrected in place here, and the reason is not reluctance: reports 393-406
+# are a published arc whose findings ARE A CENSUS OF THIS DEFECT -- report 395 counts the arms in the
+# 0.850 band, report 406 prices what correcting it costs -- so mutating the object those reports
+# measure would invalidate their subject matter, and thirteen report modules consume these arms, one
+# of which raises rather than returning a number when the set of near-threshold rows changes size.
+# The corrected reading is published instead as ``graded_forward_candidate_arms`` in
+# ``the_catalogue_carried_the_assumption``, is tested, and IS THE CANONICAL ONE. Anything reading
+# these arms directly is reading the pre-correction object on purpose.
 FORWARD_CANDIDATE_ARMS: tuple[Arm, ...] = (
     Arm(
         "FORWARD canine GPX4 inhibitor (ferroptosis inducer)",

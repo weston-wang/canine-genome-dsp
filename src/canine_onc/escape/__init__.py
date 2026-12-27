@@ -675,7 +675,9 @@ from canine_onc.escape.ferroptosis_defence_union import (
 from canine_onc.escape.forward_candidate_arms import (
     CANINE_ANTI_PD_L1_SINGLE_AGENT_ORR,
     CANINE_CSF_PLASMA_RATIO_MEASURED,
+    CHECKPOINT_EFFECTOR_ACCESS_GRADED,
     FORWARD_CANDIDATE_ARMS,
+    TEMOZOLOMIDE_CSF_PLASMA_MEASURED,
     extend_with_forward_candidates,
     forward_arm_contribution_table,
 )
@@ -4807,6 +4809,12 @@ from canine_onc.escape.the_canine_trials_decide_against_closure import (
     THE_CANINE_CHECKPOINT_TRIALS,
     the_canine_trials_decide_against_closure,
 )
+from canine_onc.escape.the_catalogue_carried_the_assumption import (
+    THE_ARM_BY_ARM_REQUIREMENT,
+    THE_CATALOGUE_CORRECTION,
+    graded_forward_candidate_arms,
+    the_catalogue_carried_the_assumption,
+)
 from canine_onc.escape.the_closure_condition_is_specified_not_met import (
     A_SMALL_REQUIREMENT_IS_STILL_UNMET,
     THE_CLOSURE_CONDITION_IS_SPECIFIED_NOT_MET,
@@ -6078,6 +6086,7 @@ __all__ = [
     "CENSORED_SURVIVOR_DOG",
     "CENSORING_POINT",
     "CERTAINTY_IS_THE_CONDITION_AND_NO_TEST_SUPPLIES_IT",
+    "CHECKPOINT_EFFECTOR_ACCESS_GRADED",
     "CHEMBL_POTENT_RECORD_COUNT",
     "CHEMBL_RECORD_COUNT",
     "CHEMBL_SHP2_TARGET",
@@ -6927,6 +6936,7 @@ __all__ = [
     "TARGET_MEDIATED_DISPOSITION_IS_NOT_MODELLED",
     "TAXONOMY_SOURCE",
     "TCELL_EC50_UM",
+    "TEMOZOLOMIDE_CSF_PLASMA_MEASURED",
     "TEPA_CSF_PLASMA_AUC_RATIO",
     "THERE_IS_NO_BAR_CHOICE_TO_MAKE",
     "THERE_IS_NO_PHOSPHATASE_INDEPENDENT_FLOOR",
@@ -6952,6 +6962,7 @@ __all__ = [
     "THE_ANGLES_ALREADY_SEARCHED",
     "THE_ARCHITECTURE_REFUSED_THIS_REPORT",
     "THE_ARCHIVE_CARRIES_NO_TREATMENT",
+    "THE_ARM_BY_ARM_REQUIREMENT",
     "THE_ARM_IS_FAVOURABLE_ON_EVERY_MODELLED_LEG",
     "THE_ARM_IS_PRICED_IN_DEPTH_NOT_REFUSED_BY_CAPACITY",
     "THE_ARM_IS_REFUSED_BY_CAPACITY_NOT_ACCESS",
@@ -7002,6 +7013,7 @@ __all__ = [
     "THE_CAP_IS_NOT_WRONG_IT_IS_UNAPPLIED_ACROSS_REPETITION",
     "THE_CARCINOMA_ROWS_AT_CLOSE",
     "THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT",
+    "THE_CATALOGUE_CORRECTION",
     "THE_CATALOGUE_MOST_POTENT_ARM",
     "THE_CEILING_IS_ONE_BY_IDENTITY",
     "THE_CEILING_PREDICTS_REPORT_112S_CONFOUND",
@@ -8642,6 +8654,7 @@ __all__ = [
     "governing_rows_met",
     "gpx4_coverage_transfer",
     "grade_distribution",
+    "graded_forward_candidate_arms",
     "gradient_length_scales_mm",
     "grid_corners",
     "growth_axis_headroom",
@@ -9707,6 +9720,7 @@ __all__ = [
     "the_carried_blockade_claim",
     "the_carried_route_is_the_minor_contributor",
     "the_case_census",
+    "the_catalogue_carried_the_assumption",
     "the_ceiling_at_the_governing_corner",
     "the_ceiling_convicts_the_clearance_bracket",
     "the_ceiling_flag_already_carried_the_contradiction",

@@ -51283,3 +51283,111 @@ def test_450_the_falsifier_is_one_study_with_a_threshold():
     assert r["this_prices_access_and_changes_no_kill_term"] is True
     assert r["activity_against_each_tumour_type_is_a_separate_question"] is True
     assert r["the_other_axes_remain_ungraded"] is True
+
+
+def test_451_the_default_is_gone_from_the_catalogue():
+    """The arms themselves no longer carry 0.850."""
+    from canine_onc.escape import FORWARD_CANDIDATE_ARMS as arms
+    from canine_onc.escape import the_catalogue_carried_the_assumption as f
+
+    r = f()
+    assert r["the_catalogue_still_carried_the_default"] is True
+    assert r["while_the_reports_repriced_at_call_time"] is True
+    assert r["arms_that_carried_it"] == 4
+    from canine_onc.escape import graded_forward_candidate_arms
+
+    assert any(a.cns_access == 0.850 for a in arms)
+    assert all(a.cns_access != 0.850 for a in graded_forward_candidate_arms())
+    assert r["the_default_is_gone_from_the_graded_view"] is True
+    assert r["the_graded_view_is_the_canonical_reading"] is True
+
+
+def test_451_it_retracts_450_for_the_house_error():
+    """Topotecan is a BCRP substrate and cannot price a non-substrate arm."""
+    from canine_onc.escape import the_catalogue_carried_the_assumption as f
+
+    r = f()
+    assert r["this_report_retracts"] == 450
+    assert r["topotecan_is_a_bcrp_substrate"] is True
+    assert r["so_it_fails_the_property_the_arm_is_defined_by"] is True
+    assert r["which_is_this_repositorys_house_error"] is True
+    assert r["temozolomide_fits_where_topotecan_does_not"] is True
+
+
+def test_451_the_arm_carries_the_measured_temozolomide_value():
+    """The non-substrate cytotoxic arm is priced by a compound that has its property."""
+    from canine_onc.escape import TEMOZOLOMIDE_CSF_PLASMA_MEASURED as tmz
+    from canine_onc.escape import the_catalogue_carried_the_assumption as f
+
+    r = f()
+    from canine_onc.escape import graded_forward_candidate_arms
+
+    arm = next(
+        a for a in graded_forward_candidate_arms() if a.name == "FORWARD non-substrate cytotoxic"
+    )
+    assert arm.cns_access == tmz == 0.33
+    assert arm.defeated_by_chemo_resistance is False
+    assert r["the_arm_now_carries"] == tmz
+    assert r["the_temozolomide_figures_are_not_canine"] is True
+
+
+def test_451_the_per_arm_requirement_is_far_higher():
+    """Report 449's 0.244-0.295 was a joint figure across four arms."""
+    from canine_onc.escape import THE_ARM_BY_ARM_REQUIREMENT as per_arm
+    from canine_onc.escape import THE_REQUIRED_FORWARD_ACCESS as joint
+    from canine_onc.escape import the_catalogue_carried_the_assumption as f
+
+    r = f()
+    assert r["and_corrects"] == 449
+    assert r["report_449_moved_all_four_arms_together"] is True
+    assert r["and_said_so_in_its_own_limitations"] is True
+    assert r["report_450_treated_that_joint_figure_as_one_arms_spec"] is True
+    assert set(per_arm) == set(joint)
+    assert r["the_rows_are_the_same_eight"] is True
+    assert min(per_arm.values()) > max(joint.values())
+    assert r["the_per_arm_requirement_is_far_higher"] is True
+    assert max(per_arm.values()) > 0.95
+
+
+def test_451_no_measured_compound_reaches_the_requirement():
+    """Temozolomide and topotecan both fall short of 0.636."""
+    from canine_onc.escape import THE_ARM_BY_ARM_REQUIREMENT as per_arm
+    from canine_onc.escape import THE_MEASURED_CANDIDATES as cand
+    from canine_onc.escape import the_catalogue_carried_the_assumption as f
+
+    r = f()
+    floor = min(per_arm.values())
+    assert all(v < floor for v in cand.values())
+    assert r["temozolomide_falls_short_of_it"] is True
+    assert r["topotecan_falls_short_of_it_too"] is True
+    assert r["no_measured_non_substrate_compound_reaches_it"] is True
+    assert "0.636" in r["the_unmet_requirement"]
+    assert r["it_names_the_molecule_that_would_have_to_exist"] is True
+    assert r["it_is_not_vaporware_and_it_is_not_closed"] is True
+
+
+def test_451_an_ungraded_access_is_encoded_as_zero():
+    """Arms with no measurement cannot be credited in the compartment."""
+    from canine_onc.escape import THE_CATALOGUE_CORRECTION as corr
+    from canine_onc.escape import the_catalogue_carried_the_assumption as f
+
+    r = f()
+    assert corr["gpx4_ferroptosis_inducer"] == 0.0
+    assert corr["triple_adhesion_blocker"] == 0.0
+    assert r["an_ungraded_access_is_encoded_as_zero"] is True
+    assert r["because_an_assumed_quantity_does_not_close"] is True
+    assert r["it_is_the_stricter_of_two_defensible_readings"] is True
+    assert r["and_adverse_to_closure_which_is_report_335s_precedent"] is True
+
+
+def test_451_the_programs_state_is_a_span():
+    """Ten on the strict encoding, fourteen on the permissive one."""
+    from canine_onc.escape import the_catalogue_carried_the_assumption as f
+
+    r = f()
+    assert r["closed_on_the_corrected_catalogue"] == 10
+    assert r["closed_if_unmeasured_arms_take_the_floor"] == 14
+    assert r["the_honest_reading_is_a_span"] == (10, 14)
+    assert r["the_difference_is_an_encoding_judgement_not_biology"] is True
+    assert r["report_448s_finding_is_untouched"] is True
+    assert r["this_fixes_the_access_axis_only"] is True

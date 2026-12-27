@@ -59,3 +59,10 @@ The platinum measurements are **nonhuman primate, not canine**, so they are TRAN
 > (0.295). **All 22 rows close on the most conservative pricing of every other forward arm**, at grade
 > TRANSFERRED. The controlling variable turns out to be **the infusion duration, not the drug**: 0.29 at 24
 > hours closes fourteen rows, 0.42 at 72 hours closes twenty-two — converging independently on report 445.
+
+> **Corrected by report 451.** The catalogue arms themselves still carried the 0.850 default while these
+> reports repriced at call time. Report 450's closure assigned **topotecan's** 0.42 to an arm defined as a
+> **non-substrate** — topotecan is a BCRP substrate, so that is the house error, and the 22-of-22 headline is
+> **retracted**. Report 449's 0.244–0.295 was a **joint** figure across four arms moving together; the
+> **per-arm** requirement on the cytotoxic arm is **0.636–0.953**, which **no measured non-substrate compound
+> reaches**. With the arms corrected, **10 of 22 close (14 on the permissive encoding of absent evidence)**.

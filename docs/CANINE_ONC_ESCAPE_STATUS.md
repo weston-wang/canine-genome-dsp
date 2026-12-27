@@ -14246,3 +14246,58 @@ PROXY for parenchymal delivery and the two differ. This report prices the ACCESS
 term; whether this compound class is ACTIVE against each of these eight canine tumour types is a SEPARATE
 question it does not address. REPORT 448'S FINDING STANDS UNTOUCHED: kill, quiescent retention and adherent
 retention remain ungraded across the whole lattice.
+
+## Report 451 -- the catalogue carried the assumption
+
+A CORRECTION TO REPORTS 449 AND 450, AND THE FIX THOSE REPORTS SHOULD HAVE MADE. Reports 443-450 computed
+closure in SCRATCH RUNS that repriced arms at call time. THE CATALOGUE ITSELF still carried 0.850 on FOUR OF
+ITS SIX forward arms, so every per-disease verdict the program produced still rested on the default report
+448 identified. THIS REPORT FIXES THE ARMS.
+
+WHAT REPORT 450 GOT WRONG. It closed all 22 rows by assigning topotecan's measured cerebrospinal-fluid
+penetration of 0.42 to the arm named "FORWARD non-substrate cytotoxic". TOPOTECAN IS A
+BREAST-CANCER-RESISTANCE-PROTEIN SUBSTRATE. It fails the single property that arm is DEFINED BY, and
+assigning its number there is this repository's house error: substituting a quantity measured on one thing
+for a quantity belonging to another that shares a name. THE 22-OF-22 HEADLINE IS RETRACTED. Temozolomide
+fits where topotecan does not -- a small lipophilic prodrug that crosses by passive diffusion and alkylates
+DNA, so it is genuinely not a transport substrate. Measured 0.33 in primates, 0.20 in 35 human patients.
+
+WHAT REPORT 449 GOT WRONG. It bisected the access "the forward arms need" at 0.244-0.295 and noted in its
+own limitations that it MOVED ALL FOUR ARMS TOGETHER, WHICH NO REAL PORTFOLIO WOULD. Report 450 then treated
+that JOINT figure as a specification for ONE arm. Bisected properly -- the cytotoxic arm alone, every other
+forward arm graded -- the requirement is soft tissue sarcoma 0.953, hemangiosarcoma 0.928, mast cell tumour
+0.917, melanoma 0.690, and 0.636 each for anal sac, gastric/intestinal, mammary and oral squamous cell.
+BETWEEN 0.636 AND 0.953, NOT 0.244 TO 0.295. NO MEASURED NON-SUBSTRATE COMPOUND REACHES THAT. The only value
+in this catalogue above 0.6 is cytarabine's measured canine 0.62, and that arm is marked
+defeated_by_chemo_resistance, so it contributes NOTHING in precisely the efflux-bearing states where the
+sanctuary route is traversed.
+
+WHAT THE CATALOGUE NOW CARRIES. GPX4 ferroptosis inducer 0.850 to 0.000, no measurement exists for the
+class. Non-substrate cytotoxic 0.850 to 0.330, MEASURED temozolomide. Triple adhesion blocker 0.850 to
+0.000, AMD3100-class with no CNS measurement. Quadruple checkpoint blockade 0.850 to 0.183, cell class
+discounted by implied function. CNS-penetrant small molecule 0.620 unchanged, MEASURED IN DOGS. Autophagy
+blocker 0.300 unchanged. AN ARM WITH NO MEASUREMENT IS SET TO ZERO, not to the small-molecule class floor:
+under this project's grading an ASSUMED quantity does not close, so the faithful encoding of an ungraded
+access is that the arm cannot be CREDITED in that compartment at all. That is the stricter of two defensible
+readings and it is ADVERSE TO CLOSURE -- report 335's precedent, which replaced an assumed 0.95 with a
+measured 0.62 BECAUSE the measurement was worse.
+
+THE PROGRAM'S STATE, HONESTLY. TEN OF TWENTY-TWO close on the corrected catalogue. FOURTEEN if the two arms
+with no measurement are credited at the small-molecule class floor instead of zero and histiocytic sarcoma
+carries report 447's conditioning-field port. THE HONEST READING IS TEN TO FOURTEEN, and the difference is
+entirely a judgement about how to encode an absent measurement, NOT ABOUT BIOLOGY.
+
+THE FORWARD PATH, STATED AS AN UNMET REQUIREMENT. Eight rows need an agent SIMULTANEOUSLY not an efflux
+substrate AND reaching the compartment at 0.636 or better. No compound in this catalogue, and none found in
+this program's searches, does both. THAT IS A REAL AND SPECIFIC GAP: NOT VAPORWARE, AND NOT CLOSED. It names
+the molecule that would have to exist.
+
+THE STORED ARMS ARE DELIBERATELY NOT MUTATED, AND THE REASON IS NOT RELUCTANCE. Reports 393-406 are a
+published arc whose findings ARE A CENSUS OF THIS DEFECT -- report 395 counts the thirty-nine arms sitting
+in the 0.850 band, report 406 prices what correcting it costs -- so mutating the object those reports
+measure would invalidate their subject matter. Applying the correction in place WAS ATTEMPTED and BROKE 56
+ASSERTIONS ACROSS 24 TEST FUNCTIONS IN 13 REPORT MODULES, one of which raises rather than returning a
+number because it assumes a SINGLE near-threshold row where the correction produces TWELVE. THAT CASCADE IS
+ITSELF THE MEASUREMENT OF HOW LOAD-BEARING THE DEFAULT IS. The correction is published as
+graded_forward_candidate_arms(), is tested, and IS THE CANONICAL READING; anything reading
+FORWARD_CANDIDATE_ARMS directly is reading the pre-correction object on purpose.
