@@ -50,3 +50,10 @@ Report 208's conjunct-staleness detector flagged L6 the moment this report was w
 **It was not noise here.** This report genuinely bears on L6: it prices the first **measured** quantity to move that route. So the predicate was updated to cite it, which is exactly what the detector exists to force — and L6 went to **0 reports behind**, restoring the ordinal invariant properly rather than by repinning it.
 
 What the predicate's arithmetic does **not** do is change. The enhancement is transferred from rat and rabbit, the only canine figure is imaging, so nothing in `_decide_l6` is repriced. What changes is the standing conclusion of reports 203–208 that **no admissible cross-barrier comparison exists**: one now does, and it is bracketed on two species.
+
+> **L5 graded in report 455, and this report's framing corrected.** L5 was a **symptom**. Raising the persister
+> arm moves nothing — **unreachable at any kill up to 40/day** — because it is `defeated_by_plasticity` and the
+> binding state is a conjunction, where no potency repairs a zero. The binding requirement is **two
+> independence properties** (efflux and plasticity) at a modest **0.15/day**, and **two catalogued arms already
+> have both** (I-131 at 0.170, I-131-MIBG at 0.160) — restricted to two rows only because delivery needs a
+> tissue-specific transporter.

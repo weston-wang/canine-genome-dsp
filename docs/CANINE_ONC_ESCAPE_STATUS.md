@@ -14443,3 +14443,49 @@ restoring the ordinal invariant properly rather than by repinning it. What the p
 NOT do is change: the enhancement is transferred from rat and rabbit and the only canine figure is imaging,
 so nothing in _decide_l6 is repriced. What changes is the standing conclusion of reports 203-208 that NO
 ADMISSIBLE CROSS-BARRIER COMPARISON EXISTS: one now does, and it is bracketed on two species.
+
+## Report 455 -- the requirement is a property, not a potency
+
+Report 454 left nine rows open and named L5, the persister route, as what holds them. THAT FRAMING WAS A
+SYMPTOM, NOT THE CAUSE. This report grades the persister route and finds L5 cannot be closed by ANY amount of
+persister-killing: THE BINDING REQUIREMENT IS A PAIR OF INDEPENDENCE PROPERTIES, AND TWO ARMS ALREADY IN THIS
+CATALOGUE HAVE BOTH.
+
+RAISING THE PERSISTER ARM DOES NOTHING. The catalogue answer to L5 is a GPX4 inhibitor at
+quiescent_retention 1.00 -- FULL kill against a non-dividing cell, graded ASSUMED by report 452. At access
+0.000, at the measured 0.393, at 1.000, and at 1.000 with MOMP independence, the verdict is THIRTEEN CLOSED
+AND L5 OPEN IN ALL NINE every time. Bisecting its per-day kill at access 1.000: UNREACHABLE IN ALL NINE ROWS
+AT ANY VALUE UP TO FORTY PER DAY, three hundred times the catalogued value. THAT IS NOT A QUANTITATIVE
+SHORTFALL. The arm is defeated_by_plasticity, and the binding state is a CONJUNCTION: an arm zeroed by any
+one trait contributes nothing however potent. NO POTENCY REPAIRS A ZERO. Nor is the row short of
+persister-capable arms -- hemangiosarcoma alone carries FOUR at quiescent_retention 1.00, one a vaccine at
+access 0.850. L5 IS NOT HELD BY THE ABSENCE OF AN ARM THAT KILLS A RESTING CELL.
+
+WHICH PROPERTIES ARE INDISPENSABLE. One hypothetical arm independent of EVERY trait closes all twenty-two at
+0.15 PER DAY and twenty-one at 0.10. Removing its properties one at a time at 0.30 per day: INDEPENDENCE FROM
+EFFLUX, BYPASS AND CLONAL RESISTANCE -- thirteen without it, INDISPENSABLE. INDEPENDENCE FROM PHENOTYPIC
+PLASTICITY -- thirteen without it, INDISPENSABLE. Independence from antigen loss, full compartment access,
+full kill against a resting cell, full kill against an adherent cell, independence from MOMP -- TWENTY-TWO
+WITHOUT EACH, NOT REQUIRED. SO THE REQUIREMENT IS TWO PROPERTIES AND A MODEST RATE. Access needs only what
+report 454 already measured; resting-cell kill needs only A TENTH of what the ferroptosis arm claims. What it
+cannot do without is BEING NEITHER PUMPED OUT NOR ERASED BY A CHANGE OF CELL STATE.
+
+AND TWO ARMS IN THIS CATALOGUE ALREADY HAVE BOTH. I-131 for thyroid carcinoma and I-131-MIBG for
+phaeochromocytoma are each defeated_by_chemo_resistance=False AND defeated_by_plasticity=False, at 0.170 and
+0.160 per day -- ABOVE THE 0.15 THRESHOLD. The mechanism EXPLAINS the flags rather than being asserted by
+them: A DNA DOUBLE-STRAND BREAK IS NOT A TRANSPORTER SUBSTRATE, so no efflux pump removes it, and IT DOES NOT
+READ A LINEAGE PROGRAMME, so no change of cell state erases it. THE PROFILE IS NOT HYPOTHETICAL. It exists,
+it is priced, and it appears in TWO ROWS OF TWENTY-TWO -- because iodide needs the sodium-iodide symporter and
+MIBG the noradrenaline transporter. THE OPEN QUESTION IS NOT WHETHER SUCH AN ARM CAN KILL; IT IS WHETHER IT
+CAN BE DELIVERED TO A TUMOUR THAT EXPRESSES NEITHER TRANSPORTER. That is a PHARMACOLOGICAL DELIVERY PROBLEM,
+and the one stroma-directed radioligand therapy is built to solve: a target carried by cancer-associated
+fibroblasts rather than by the malignant cell own lineage is, for that reason, NOT ERASED when the malignant
+cell changes state. Depleting fibroblast-activation-protein-positive fibroblasts renders treatment-resistant
+desmoplastic tumours susceptible to therapies they previously resisted (PMID 37607999, Nat Commun 2023).
+
+WHAT THIS DOES NOT CLAIM. IT DOES NOT CLAIM TWENTY-TWO ROWS CLOSE. Reports 434, 447 and 450 each made that
+claim and ALL THREE ARE WITHDRAWN. The arm is HYPOTHETICAL IN TWENTY OF THE TWENTY-TWO ROWS: what is
+established is THE SPECIFICATION it must meet, and that the specification is MODEST and already met by a real
+arm class in the two rows where delivery exists. NO CANINE STUDY MEASURES STROMAL TARGET EXPRESSION ACROSS
+THESE NINE DISEASES, AND NONE MEASURES A PER-DAY KILL FOR A STROMA-DIRECTED RADIOLIGAND IN A DOG. THE PROGRAM
+STANDS AT THIRTEEN OF TWENTY-TWO.

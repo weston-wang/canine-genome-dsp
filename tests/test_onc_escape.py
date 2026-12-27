@@ -51696,3 +51696,103 @@ def test_454_the_partition_is_exact_and_l5_holds_the_rest():
     assert r["where_nine_of_the_rows_at_issue_are_not_brain_tumours"] is True
     assert r["and_a_metastasis_barrier_is_already_partly_disrupted"] is True
     assert r["no_canine_study_measures_a_drug_proportion_under_this_technique"] is True
+
+
+def test_455_the_persister_framing_was_a_symptom():
+    """Report 454 named L5; raising the persister arm moves nothing at all."""
+    from canine_onc.escape import the_forward_path_is_measured_in_the_right_units as prior
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as f
+
+    r = f()
+    assert prior()["the_nine_are_held_by_the_persister_route"] is True
+    assert r["report_454_named_l5_as_what_holds_the_nine"] is True
+    assert r["that_framing_was_a_symptom_not_the_cause"] is True
+    assert r["raising_the_persister_arm_does_nothing"] is True
+
+
+def test_455_unreachable_is_structural_not_quantitative():
+    """A zeroed arm is not repaired by potency, however extreme."""
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as f
+
+    r = f()
+    assert r["bisection_unreachable_up_to"] == 40.0
+    assert r["which_is_beyond_anything_a_drug_does"] is True
+    assert r["so_it_is_not_a_quantitative_shortfall"] is True
+    assert r["the_arm_is_defeated_by_plasticity"] is True
+    assert r["and_the_binding_state_is_a_conjunction"] is True
+    assert r["no_potency_repairs_a_zero"] is True
+
+
+def test_455_the_row_is_not_short_of_resting_cell_killers():
+    """Four arms at quiescent 1.00 in one row, so L5 is held by something else."""
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as f
+
+    r = f()
+    assert r["persister_arms_in_one_row"] == 4
+    assert r["so_l5_is_not_held_by_the_absence_of_a_resting_cell_killer"] is True
+
+
+def test_455_exactly_two_properties_are_indispensable():
+    """Efflux independence and plasticity independence; the other five are not required."""
+    from canine_onc.escape import THE_PROPERTY_LEAVE_ONE_OUT as loo
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as f
+
+    r = f()
+    assert loo["independence_from_efflux_bypass_and_clonal_resistance"] == 13
+    assert loo["independence_from_phenotypic_plasticity"] == 13
+    assert loo["independence_from_antigen_loss"] == 22
+    assert loo["independence_from_momp"] == 22
+    assert r["and_there_are_exactly_two"] is True
+    assert r["the_indispensable_properties"] == (
+        "independence_from_efflux_bypass_and_clonal_resistance",
+        "independence_from_phenotypic_plasticity",
+    )
+
+
+def test_455_the_requirement_is_modest():
+    """0.15/day, access as already measured, a tenth of the claimed resting-cell kill."""
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as f
+
+    r = f()
+    assert r["the_sufficient_kill"] == 0.15
+    assert r["at_a_tenth_of_that_one_row_stays_open"] == 0.10
+    assert r["access_needs_only_what_report_454_measured"] is True
+    assert r["resting_cell_kill_needs_only_a_tenth_of_the_claim"] is True
+    assert r["so_the_requirement_is_modest"] is True
+
+
+def test_455_two_catalogued_arms_already_have_the_profile():
+    """I-131 and I-131-MIBG carry both properties above the sufficient rate."""
+    from canine_onc.escape import THE_ARMS_THAT_ALREADY_HAVE_THE_PROFILE as have
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as f
+
+    r = f()
+    assert have == {"thyroid_carcinoma_i131": 0.170, "pheochromocytoma_i131_mibg": 0.160}
+    assert r["both_exceed_the_sufficient_kill"] is True
+    assert r["a_double_strand_break_is_not_a_transporter_substrate"] is True
+    assert r["and_does_not_read_a_lineage_programme"] is True
+    assert r["so_the_mechanism_explains_the_flags"] is True
+    assert r["rather_than_the_flags_asserting_the_mechanism"] is True
+    assert r["the_profile_is_not_hypothetical"] is True
+    assert r["rows_carrying_the_profile"] == 2
+    assert r["because_delivery_needs_a_tissue_specific_transporter"] is True
+    assert r["so_the_open_question_is_delivery_not_killing"] is True
+
+
+def test_455_it_claims_a_specification_and_not_a_closure():
+    """Reports 434, 447 and 450 each claimed all 22; this one does not."""
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as f
+
+    r = f()
+    assert r["it_does_not_claim_twenty_two_rows_close"] is True
+    assert r["because_reports_434_447_and_450_each_did_and_were_withdrawn"] is True
+    assert r["the_arm_is_hypothetical_in_twenty_of_the_rows"] is True
+    assert r["what_is_established_is_the_specification"] is True
+    assert r["no_canine_study_measures_stromal_target_expression_here"] is True
+    assert r["nor_a_per_day_kill_for_a_stroma_directed_radioligand"] is True
+    assert r["the_program_stands_at"] == 13
+    assert r["and_cannot_see_a_property_that_matters_only_in_combination"] is True
+    assert r["the_flags_are_read_from_the_catalogue_which_asserts_them"] is True
+    assert r["monotonicity_in_kill_is_assumed_not_proven"] is True
+    assert r["and_a_tumour_can_lose_its_stroma_dependence"] is True
+    assert r["a_route_this_universe_does_not_enumerate"] is True

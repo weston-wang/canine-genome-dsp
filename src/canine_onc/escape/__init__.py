@@ -5432,6 +5432,11 @@ from canine_onc.escape.the_requirement_in_engineering_units import (
     THE_PLACEMENTS_THAT_MET_IT,
     the_requirement_in_engineering_units,
 )
+from canine_onc.escape.the_requirement_is_a_property_not_a_potency import (
+    THE_ARMS_THAT_ALREADY_HAVE_THE_PROFILE,
+    THE_PROPERTY_LEAVE_ONE_OUT,
+    the_requirement_is_a_property_not_a_potency,
+)
 from canine_onc.escape.the_reservoir_delivery_arm import (
     CompartmentArm,
     reservoir_delivery_report,
@@ -6977,6 +6982,7 @@ __all__ = [
     "THE_ANGLES_ALREADY_SEARCHED",
     "THE_ARCHITECTURE_REFUSED_THIS_REPORT",
     "THE_ARCHIVE_CARRIES_NO_TREATMENT",
+    "THE_ARMS_THAT_ALREADY_HAVE_THE_PROFILE",
     "THE_ARM_BY_ARM_REQUIREMENT",
     "THE_ARM_IS_FAVOURABLE_ON_EVERY_MODELLED_LEG",
     "THE_ARM_IS_PRICED_IN_DEPTH_NOT_REFUSED_BY_CAPACITY",
@@ -7297,6 +7303,7 @@ __all__ = [
     "THE_PROHIBITION_WAS_STATED_AND_NEVER_ENFORCED",
     "THE_PROJECTED_AREA_IS_AN_UPPER_BOUND_ON_THE_SPHERE",
     "THE_PROMISE_AND_THE_PIN",
+    "THE_PROPERTY_LEAVE_ONE_OUT",
     "THE_PROPERTY_SWEEP",
     "THE_QUESTION_IS_NOT_DECIDABLE_FROM_WINDOWS",
     "THE_QUESTION_IS_SETTLED_NOT_DEFERRED",
@@ -10157,6 +10164,7 @@ __all__ = [
     "the_requirement_ignores_alpha_and_tau",
     "the_requirement_in_engineering_units",
     "the_requirement_is_a_disjunction_over_arms",
+    "the_requirement_is_a_property_not_a_potency",
     "the_requirement_is_one_number_on_one_arm",
     "the_requirement_is_set_by_the_least_mobile_subpopulation",
     "the_requirement_text_omits_protection",
