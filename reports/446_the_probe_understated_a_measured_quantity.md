@@ -33,3 +33,9 @@ Correcting doxorubicin to the ported small-molecule access **changes neither ver
 ## Limitations
 
 The measured cytarabine span comes from **four healthy dogs**, not tumour-bearing ones, and from a prodrug given by mouth; inflamed meninges and an intact barrier are different compartments. Lomustine's value rests on chemistry and clinical use rather than a canine CSF measurement, so **it remains ungraded by measurement.** The correction applied to doxorubicin uses this repository's own ported small-molecule figure rather than a canine doxorubicin brain measurement, so it is a **plausible replacement and not a measured one** — what the run shows is only that the verdicts do not depend on the choice. The per-disease arm sets carry many other access values this report did not audit one by one. **And one row remains open.**
+
+> **Resolved by report 447.** The one open row closes. Its blocker was an access value decided by an arm's
+> **label**: identical radiation kill of 0.200, priced at access **0.900** in the leukemia set and **0.000**
+> in the histiocytic sarcoma set. Porting the conditioning field **with its haematopoietic rescue** closes it
+> on both the dynamic engine and an independent static enumeration of all 64 states. **All 22 close**, at
+> grade **TRANSFERRED** — the effector kill was priced against leukemia and applied to a histiocytic target.

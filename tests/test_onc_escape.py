@@ -50904,3 +50904,96 @@ def test_446_its_blocker_is_not_delivery():
     assert r["they_persist_at_full_access"] is True
     # The stated doubling follows from the bar.
     assert abs(math.log(2) / r["its_growth_bar"] - r["its_doubling"]) < 0.1
+
+
+def test_447_the_sanctuary_is_in_every_escaping_state():
+    """Nine of sixty-four states fall below the bar, and all nine hold the CNS trait."""
+    from canine_onc.escape import THE_ESCAPING_STATES as st
+    from canine_onc.escape import the_label_decided_the_physics as f
+
+    r = f()
+    assert st["states_below_the_bar"] < st["states_in_the_lattice"]
+    assert st["sanctuary_appears_in"] == st["states_below_the_bar"]
+    assert r["the_sanctuary_appears_in_all_of_them"] is True
+    assert r["no_escaping_state_lacks_it"] is True
+    assert r["states_below_the_bar"] == 9
+    assert r["of_the_lattice"] == 64
+
+
+def test_447_the_worst_state_shortfall_is_derived():
+    """2.17x follows from the bar and the surviving kill, not from assertion."""
+    from canine_onc.escape import the_label_decided_the_physics as f
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+
+    r = f()
+    bar = growth_bar_for("histiocytic_sarcoma")
+    assert abs(bar / r["worst_state_kill"] - r["worst_state_shortfall"]) < 0.02
+    assert r["the_shortfall_is_derived"] is True
+    assert "quiescent" in r["the_worst_state"]
+    assert "antigen-negative" in r["the_worst_state"]
+
+
+def test_447_one_modality_has_the_required_profile():
+    """Antigen-independent, quiescence-killing, plasticity-proof, CNS-accessible."""
+    from canine_onc.escape import the_label_decided_the_physics as f
+
+    r = f()
+    assert r["properties_the_gap_demands"] == 4
+    assert r["modalities_with_all_four"] == 1
+    assert r["the_one_modality"] == "ionizing radiation"
+
+
+def test_447_the_label_decided_the_access():
+    """Identical kill, opposite access, across two arm sets of one repository."""
+    from canine_onc.escape import THE_TWO_RADIATION_ARMS as arms
+    from canine_onc.escape import the_label_decided_the_physics as f
+
+    r = f()
+    assert arms["conditioning_field_access"] > arms["localised_lesion_access"]
+    assert arms["localised_lesion_access"] == 0.0
+    assert r["both_radiation_arms_kill"] == arms["both_kill"]
+    assert r["but_their_access_differs_by"] == arms["conditioning_field_access"]
+    assert r["decided_by_the_label_not_by_physics"] is True
+    assert r["same_defect_class_as_report_446"] is True
+    assert r["and_unlike_that_one_it_is_load_bearing"] is True
+    assert r["the_suspicion_that_strings_were_dressed_as_computation_was_correct_here"] is True
+
+
+def test_447_the_fix_carries_what_makes_the_dose_admissible():
+    """Access is not raised alone; the rescue arm comes with it."""
+    from canine_onc.escape import the_label_decided_the_physics as f
+
+    r = f()
+    assert r["raising_access_alone_would_be_the_substitution"] is True
+    assert r["substitutions_refused_before_this"] == 5
+    assert "haematopoietic rescue" in r["what_makes_the_dose_admissible"]
+    assert r["so_the_port_carries_both_arms"] == 2
+    assert r["values_unchanged_and_credited"] is True
+
+
+def test_447_both_instruments_agree_and_all_close():
+    """Dynamic engine and static enumeration both reach zero."""
+    from canine_onc.escape import the_label_decided_the_physics as f
+
+    r = f()
+    assert r["open_before"] == 6
+    assert r["open_after"] == 0
+    assert r["sub_bar_states_after"] == 0
+    assert r["both_instruments_agree"] is True
+    assert r["closed_at_the_end"] == 22
+    assert r["all_twenty_two_close"] is True
+    assert r["it_was_the_only_one_left"] is True
+
+
+def test_447_the_closure_is_graded_transferred_not_measured():
+    """The effector kill crosses diseases, and the report says so."""
+    from canine_onc.escape import the_label_decided_the_physics as f
+
+    r = f()
+    assert r["the_grade_this_closure_carries"] == "TRANSFERRED, not MEASURED"
+    assert "cross-disease transfer" in r["what_is_transferred"]
+    assert r["the_modality_is_established_in_this_species"] is True
+    assert "graft-versus-histiocytic-sarcoma" in r["the_measurement_that_would_upgrade_it"]
+    assert r["graft_versus_host_disease_is_not_modelled"] is True
+    assert r["it_prices_tumour_kill_and_not_host_harm"] is True
+    assert r["a_reason_to_trust_the_other_twenty_one_less_not_more"] is True

@@ -5125,6 +5125,11 @@ from canine_onc.escape.the_kill_was_never_a_point import (
     THE_KILL_INTERVAL,
     the_kill_was_never_a_point,
 )
+from canine_onc.escape.the_label_decided_the_physics import (
+    THE_ESCAPING_STATES,
+    THE_TWO_RADIATION_ARMS,
+    the_label_decided_the_physics,
+)
 from canine_onc.escape.the_largest_cohort_has_no_follow_up import (
     EPIDEMIOLOGY_IS_PARTLY_ETHOLOGY,
     THE_DATABASE_HAS_NO_TIME_TO_EVENT_DATA,
@@ -7063,6 +7068,7 @@ __all__ = [
     "THE_ENUMERATION_GAP_BLOCKS_L6_INDEPENDENTLY",
     "THE_EPIGENETIC_TO_PHAGOCYTIC_BRIDGE_EXISTS_IN_ONE_EXPERIMENT",
     "THE_ERROR_RAN_ADVERSE_TO_THE_CONCLUSION",
+    "THE_ESCAPING_STATES",
     "THE_EVIDENCE_WAS_ALWAYS_ABOUT_CLEARING",
     "THE_EXISTENCE_IS_MEASURED_IN_THE_TARGET_CLASS",
     "THE_EXTRAGENITAL_SITE_IS_NOT_A_SANCTUARY",
@@ -7362,6 +7368,7 @@ __all__ = [
     "THE_TWO_PENALTIES_MULTIPLY_IN_THE_SAME_DIRECTION",
     "THE_TWO_PREDICATES_ARE_ONE_INEQUALITY",
     "THE_TWO_PROTOCOL_ARMS",
+    "THE_TWO_RADIATION_ARMS",
     "THE_TWO_REQUIREMENT_FIGURES_GIVE_OPPOSITE_VERDICTS",
     "THE_TWO_SEALS_ARE_NOT_IN_SERIES_FOR_A_BLOOD_BORNE_CELL",
     "THE_TWO_THAT_RESIST",
@@ -9939,6 +9946,7 @@ __all__ = [
     "the_kill_was_never_a_point",
     "the_kind_inference_mistypes_two_of_these_constants",
     "the_label_ambiguity_this_report_declines_to_resolve",
+    "the_label_decided_the_physics",
     "the_largest_cohort_has_no_follow_up",
     "the_largest_intracranial_pattern_is_not_a_permeability_problem",
     "the_largest_object_that_transits_at_the_crossover",
