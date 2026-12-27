@@ -42,3 +42,8 @@ Still nothing retracted: the ten close as catalogued. But the honest statement i
 ## Limitations
 
 Halving is one perturbation size; an arm that survives it could fail at a third, and one that fails it might tolerate a 10% cut. The sweep ran at report 462's draw count. **"Load-bearing" here means single-arm indispensability**, which does not find **pairs** of arms jointly but not singly load-bearing — urothelial's distributed margin may hide exactly that. And this report grades the **sourcing** of the seven potencies, not their **values**: a modelled rate can be right, and **nothing here shows any of these seven is wrong.**
+
+> **Its reading of urothelial is retracted in report 464.** The pair test this report flagged as missing finds
+> **three of thirty-six pairs open urothelial, every one containing piroxicam** — a hub that is not singly
+> indispensable but decisive in combination with any of the three forward proposals. "Distributed" meant **takes
+> two cuts**, not robust. The same test clears the four deep rows completely: **162 pairs, none opens one.**

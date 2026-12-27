@@ -14867,3 +14867,44 @@ fails it might tolerate a ten per cent cut. 'LOAD-BEARING' HERE MEANS SINGLE-ARM
 NOT find PAIRS of arms jointly but not singly load-bearing -- urothelial distributed margin may hide exactly
 that. And this report grades the SOURCING of the seven potencies, NOT THEIR VALUES: A MODELLED POTENCY CAN BE
 RIGHT, and NOTHING HERE SHOWS ANY OF THESE SEVEN IS WRONG.
+
+## Report 464 -- distributed did not mean robust
+
+RETRACTS A CHARACTERISATION MADE ONE REPORT AGO. Report 463 found urothelial carcinoma has NO single
+load-bearing arm and called it 'the structurally soundest of the four thin rows'. That was ASSERTED ON
+SINGLE-ARM EVIDENCE, and report 463 itself flagged the gap: single-arm testing cannot see PAIRS that are
+jointly but not singly load-bearing. This report tests the pairs. THE CHARACTERISATION WAS WRONG -- and the
+same test confirms the deep rows FAR MORE STRONGLY than anything before it.
+
+UROTHELIAL IS NOT ROBUST -- IT JUST TAKES TWO CUTS. Of THIRTY-SIX pairs, THREE open the row at five seeds, and
+EVERY ONE OF THE THREE CONTAINS PIROXICAM: piroxicam with FORWARD non-substrate cytotoxic, with FORWARD
+quadruple checkpoint blockade, and with FORWARD autophagy blocker. PIROXICAM IS A HUB: it is NOT singly
+indispensable -- halving it alone leaves the row closed -- but paired with ANY ONE of the three forward
+proposals it becomes DECISIVE. 'Distributed margin' therefore meant 'TAKES TWO CUTS INSTEAD OF ONE', NOT
+'robust', and report 463 reading of it as structural soundness IS RETRACTED.
+
+THE DEEP ROWS PASS COMPLETELY. The same test on the four deep rows as controls: cns tumour, 45 pairs, 0 open
+it; phaeochromocytoma, 36 pairs, 0; pulmonary carcinoma, 36 pairs, 0; thyroid carcinoma, 45 pairs, 0. ONE
+HUNDRED AND SIXTY-TWO PAIRS, NOT ONE OF WHICH OPENS A DEEP ROW. The deep-against-thin distinction reports 462
+and 463 drew is now CONFIRMED BY A TEST THOSE REPORTS COULD NOT MAKE, and it is THE STRONGEST EVIDENCE IN THIS
+ARC that the four deep closures are real: THEY SURVIVE SIMULTANEOUS HALVING OF ANY TWO OF THEIR ARMS.
+
+THE PATTERN ACROSS THE THIN ROWS. Taken with report 463, THE FORWARD PROPOSALS ARE DOING STRUCTURAL WORK in the
+thin rows rather than sitting on top as optional additions. Osteosarcoma has THREE of them among its five
+single-arm carriers. UROTHELIAL EVERY DECISIVE PAIR CONTAINS ONE. In both rows the closure LEANS ON AGENTS THAT
+DO NOT EXIST -- directly in osteosarcoma, and in urothelial through a hub that only matters when a proposal is
+weakened alongside it. That is a DIFFERENT CLAIM from 'the forward path is speculative': the proposals were
+introduced to show WHAT A FUTURE ARM WOULD HAVE TO DELIVER, and what this test shows is that TWO CURRENT
+CLOSURES ALREADY DEPEND ON THEM, so they are no longer only a statement about the future -- THEY ARE
+LOAD-BEARING IN THE PRESENT VERDICT.
+
+WHAT THIS MEANS FOR THE HEADLINE. NOTHING IN THE COUNT CHANGES: ten still close as catalogued, nine are open at
+every seed, three are seed-dependent and counted open. What changes is THE DESCRIPTION OF THE TEN. FOUR ARE
+DEEP AND NOW PAIR-TESTED. TWO CLOSE WITH ROOM AND ARE NOT PAIR-TESTED HERE. FOUR ARE THIN, AND OF THOSE FOUR,
+TWO LEAN ON AGENTS THAT DO NOT EXIST AND ONE RESTS ON A SINGLE TRANSFERRED POTENCY.
+
+LIMITATIONS. Pairs were tested in FIVE OF THE TEN closed rows -- the four deep ones and urothelial -- not in
+CTVT, leukemia, lymphoma, multiple myeloma or osteosarcoma, and the three rows already carrying single-arm
+carriers would TRIVIALLY FAIL a pair test that includes those arms. TRIPLES WERE NOT TESTED ANYWHERE, so a deep
+row could still fail at three simultaneous cuts. Halving remains ONE perturbation size. AND A HUB FOUND AT ONE
+PERTURBATION SIZE MAY NOT BE A HUB AT ANOTHER: piroxicam role here is established AT A HALF, NOT IN GENERAL.

@@ -52582,3 +52582,87 @@ def test_463_the_three_tiered_headline_and_its_limits():
     assert r["this_report_grades_sourcing_not_values"] is True
     assert r["a_modelled_potency_can_be_right"] is True
     assert r["and_nothing_here_shows_any_of_these_seven_is_wrong"] is True
+
+
+def test_464_it_tests_the_gap_463_flagged():
+    """Single-arm testing cannot see jointly load-bearing pairs; this looks for them."""
+    from canine_onc.escape import distributed_did_not_mean_robust as f
+    from canine_onc.escape import not_one_load_bearing_potency_is_measured as prior
+
+    r = f()
+    assert prior()["it_does_not_find_jointly_load_bearing_pairs"] is True
+    assert r["report_463_flagged_this_gap"] is True
+    assert r["and_this_report_tests_it"] is True
+
+
+def test_464_urothelial_is_not_robust():
+    """Three of thirty-six pairs open it, and every one contains piroxicam."""
+    from canine_onc.escape import THE_PAIRS_THAT_OPEN_UROTHELIAL as bad
+    from canine_onc.escape import distributed_did_not_mean_robust as f
+
+    r = f()
+    assert r["urothelial_pairs_tested"] == 36
+    assert len(bad) == r["urothelial_pairs_that_open_it"] == 3
+    assert all(p[0] == "piroxicam" for p in bad)
+    assert all(p[1].startswith("FORWARD") for p in bad)
+    assert r["and_it_is_a_hub"] is True
+    assert r["not_singly_indispensable"] is True
+    assert r["but_decisive_in_combination"] is True
+    assert r["so_distributed_meant_it_takes_two_cuts"] is True
+    assert r["not_that_it_is_robust"] is True
+    assert r["the_characterisation_this_retracts"] == 463
+
+
+def test_464_the_deep_rows_pass_completely():
+    """162 pairs across four deep rows, none of which opens one."""
+    from canine_onc.escape import THE_DEEP_ROW_PAIRS_TESTED as deep
+    from canine_onc.escape import distributed_did_not_mean_robust as f
+
+    r = f()
+    assert sum(deep.values()) == r["deep_pairs_in_total"] == 162
+    assert r["deep_pairs_that_open_a_row"] == 0
+    assert r["not_one_of_which_opens_a_deep_row"] is True
+    assert r["so_the_deep_against_thin_distinction_is_confirmed"] is True
+    assert r["by_a_test_those_reports_could_not_make"] is True
+    assert r["they_survive_simultaneous_halving_of_any_two_of_their_arms"] is True
+
+
+def test_464_the_proposals_are_load_bearing_in_the_present():
+    """Two thin rows lean on agents that do not exist."""
+    from canine_onc.escape import distributed_did_not_mean_robust as f
+
+    r = f()
+    assert r["the_proposals_do_structural_work_in_the_thin_rows"] is True
+    assert r["osteosarcoma_proposals_among_its_carriers"] == 3
+    assert r["and_urothelial_every_decisive_pair_contains_one"] is True
+    assert r["thin_rows_leaning_on_agents_that_do_not_exist"] == 2
+    assert r["the_proposals_were_introduced_to_show_what_a_future_arm_must_deliver"] is True
+    assert r["but_two_current_closures_already_depend_on_them"] is True
+    assert r["so_they_are_load_bearing_in_the_present_verdict"] is True
+
+
+def test_464_the_count_is_unchanged_the_description_is_not():
+    """Ten still close; what they close on is now better described."""
+    from canine_onc.escape import distributed_did_not_mean_robust as f
+
+    r = f()
+    assert r["nothing_in_the_count_changes"] is True
+    assert r["what_changes_is_the_description_of_the_ten"] is True
+    assert (
+        r["four_are_deep_and_now_pair_tested"],
+        r["two_close_with_room_and_are_not_pair_tested_here"],
+        r["four_are_thin"],
+    ) == (4, 2, 4)
+
+
+def test_464_its_own_limits():
+    """Five of ten rows, no triples, one perturbation size."""
+    from canine_onc.escape import distributed_did_not_mean_robust as f
+
+    r = f()
+    assert r["pairs_were_tested_in_five_of_the_ten_closed_rows"] is True
+    assert r["rows_with_single_arm_carriers_would_trivially_fail"] is True
+    assert r["triples_were_not_tested_anywhere"] is True
+    assert r["so_a_deep_row_could_still_fail_at_three_cuts"] is True
+    assert r["halving_remains_one_perturbation_size"] is True
+    assert r["and_a_hub_at_one_size_may_not_be_a_hub_at_another"] is True

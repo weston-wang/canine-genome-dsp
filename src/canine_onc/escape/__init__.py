@@ -493,6 +493,11 @@ from canine_onc.escape.designed_lymphoma_ledger import (
     designed_ledger,
     shared_assumption_audit,
 )
+from canine_onc.escape.distributed_did_not_mean_robust import (
+    THE_DEEP_ROW_PAIRS_TESTED,
+    THE_PAIRS_THAT_OPEN_UROTHELIAL,
+    distributed_did_not_mean_robust,
+)
 from canine_onc.escape.driver_addiction import (
     DriverAddiction,
     driver_closure,
@@ -7136,6 +7141,7 @@ __all__ = [
     "THE_DECIDING_PARAMETER_CHANGES_MEANING_NOT_EXISTENCE",
     "THE_DECIDING_SWEEP_MUST_BE_TPOT",
     "THE_DECIDING_UNKNOWN_MOVES_TO_THE_TARGET_DENSITY",
+    "THE_DEEP_ROW_PAIRS_TESTED",
     "THE_DEFECT_CUTS_BOTH_TIERS",
     "THE_DEFECT_REPORT_241_REPORTED",
     "THE_DEFENCE_AXES_ARE_REDUNDANT",
@@ -7323,6 +7329,7 @@ __all__ = [
     "THE_ORONASAL_SEX_DISPARITY",
     "THE_OVERLAP_EACH_ROW_TOLERATES",
     "THE_OVERSHOOT_IS_BOUNDED_NOT_A_FAILURE_TO_CLEAR",
+    "THE_PAIRS_THAT_OPEN_UROTHELIAL",
     "THE_PAPER_DISAGREES_WITH_ITSELF",
     "THE_PATH_IS_VALIDATED_AND_DEPLOYED",
     "THE_PERIFOCUS_EFFECT_IS_THE_STRUCTURAL_DIFFERENCE",
@@ -8580,6 +8587,7 @@ __all__ = [
     "displaced_fraction_required",
     "disseminated_stratum_is_refuted",
     "distal_brake_audit",
+    "distributed_did_not_mean_robust",
     "division_independent_kill",
     "does_it_meet_the_bar",
     "dominant_eigenvalue",
