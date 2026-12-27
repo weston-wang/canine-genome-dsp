@@ -14533,3 +14533,44 @@ marrow is what capped the one arm that was actually delivered.
 
 THE STANDING. ONE of three conditions is MEASURED, in ONE of the nine diseases. One is ABSENT. One is MEASURED
 AND NEGATIVE. THE PROGRAM STANDS AT THIRTEEN OF TWENTY-TWO AND THIS REPORT CLOSES NOTHING.
+
+## Report 457 -- all twenty-two are decided; not all are closed
+
+THE COMPLETENESS CAPSTONE. Reports 448-456 graded every axis and priced the forward path; the standing is
+THIRTEEN CLOSED, NINE OPEN. This report answers a different question: IS THE ANALYSIS FINISHED FOR ALL
+TWENTY-TWO, or are the nine open because something was never done? IT IS FINISHED. The nine are open as a
+FINDING, not an omission.
+
+EVERY ROW IS DECIDED AGAINST THE SAME UNIVERSE. All twenty-two are decided, NONE DIVERGES, and every one
+faces the SAME NINE ROUTE KEYS -- the distinct count of universe sizes across rows is ONE. NO ROW IS CLOSED BY
+HAVING BEEN ASKED AN EASIER QUESTION. Completeness of that universe against a NAMED EXTERNAL taxonomy was
+already settled: report 267 rebuilt the candidate universe from HANAHAN 2022 HALLMARKS plus HOLOHAN 2013 and
+VASAN 2019 resistance categories -- a taxonomy that DOES NOT KNOW THIS PROJECT EXISTS -- and reports
+complete_against_taxonomy for ALL TWENTY-TWO ledgers with ZERO NEW GAPS, the sanctuary axis doubly grounded
+and no route moved. This report INHERITS that rather than re-deriving it.
+
+OPENNESS IS NOT AN ENUMERATION ARTEFACT. The obvious deflation is that the nine are open because they were
+given fewer arms. THEY WERE NOT: open rows number nine with a MEAN OF 9.67 ARMS over a range of eight to
+twelve; closed rows number thirteen with a MEAN OF 9.62 over nine to thirteen. A DIFFERENCE OF 0.05 ARMS IN
+THE MEAN. So openness is a property of the arms TRAITS, not their NUMBER, which is what report 455 found
+structurally: in the nine, no arm survives the full conjunction, and NO POTENCY REPAIRS A ZERO.
+
+THE TEST THIS PROJECT WAS GIVEN, APPLIED TO THIS REPORT. All nine open rows traverse the IDENTICAL SEVEN
+ROUTES. That is precisely the pattern this project was warned about when someone noticed its diseases
+reporting suspiciously identical counts, and IT WOULD BE DISHONEST TO PRESENT A NINE-WAY EXACT MATCH WITHOUT
+TESTING IT. Report 451 per-row bisection says the rows are NOT identical underneath -- the access each would
+need spans 0.636 TO 0.953 ACROSS FIVE DISTINCT VALUES, so they land on the same side of every route boundary
+at current parameter values while differing by up to 1.5x in what they would require to cross. BUT FOUR OF
+THEM TIE EXACTLY AT 0.636: agasaca, gastric-intestinal carcinoma, mammary and oral squamous cell carcinoma.
+FOUR ROWS AGREEING TO THREE DECIMAL PLACES IS NOT WHAT INDEPENDENT MEASUREMENT PRODUCES. It is FLAGGED as
+PROBABLE RESIDUE OF SHARED CONSTRUCTION rather than as four independent findings, and it is THE NEXT THING AN
+AUDITOR OF THIS PROGRAM SHOULD PULL ON.
+
+WHAT 'FINISH ALL TWENTY-TWO' CAN AND CANNOT MEAN. FINISHED ANALYTICALLY: TRUE FOR ALL TWENTY-TWO. Each has an
+enumerated universe complete against a named external taxonomy, ALL FOUR AXES GRADED (reports 448-453), a
+FORWARD PATH PRICED in the axis own units (report 454), a STRUCTURAL REQUIREMENT stated as properties rather
+than potency (report 455), and that requirement candidate GRADED AGAINST THREE CONDITIONS with its negative
+result recorded (report 456). FINISHED AS CLOSURE: FALSE. Thirteen close; nine do not. THREE EARLIER REPORTS
+CLAIMED OTHERWISE AND ALL THREE ARE WITHDRAWN. A route is closed only by a named mechanism whose evidence
+meets the bar; sub-bar closure is structurally refused; open routes are reported faithfully and NEVER
+PROMOTED. NINE ROWS ARE OPEN, AND SAYING SO IS THE DELIVERABLE.

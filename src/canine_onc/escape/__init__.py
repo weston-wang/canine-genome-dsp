@@ -75,6 +75,11 @@ from canine_onc.escape.agasaca_program_arms import (
     AGASACA_ARMS,
     agasaca_arm_set,
 )
+from canine_onc.escape.all_twenty_two_are_decided_not_all_are_closed import (
+    THE_ARM_COUNT_COMPARISON,
+    WHAT_FINISHED_MEANS,
+    all_twenty_two_are_decided_not_all_are_closed,
+)
 from canine_onc.escape.all_twenty_two_close_under_the_measured_coverage import (
     THE_COCKTAIL_COVERAGE_RESULT,
     all_twenty_two_close_under_the_measured_coverage,
@@ -6989,6 +6994,7 @@ __all__ = [
     "THE_ARCHIVE_CARRIES_NO_TREATMENT",
     "THE_ARMS_THAT_ALREADY_HAVE_THE_PROFILE",
     "THE_ARM_BY_ARM_REQUIREMENT",
+    "THE_ARM_COUNT_COMPARISON",
     "THE_ARM_IS_FAVOURABLE_ON_EVERY_MODELLED_LEG",
     "THE_ARM_IS_PRICED_IN_DEPTH_NOT_REFUSED_BY_CAPACITY",
     "THE_ARM_IS_REFUSED_BY_CAPACITY_NOT_ACCESS",
@@ -7541,6 +7547,7 @@ __all__ = [
     "WEEKLY_INTERVAL_DAYS",
     "WHAT_A_RECORD_CANNOT_SETTLE",
     "WHAT_EACH_ROUTE_NEEDS",
+    "WHAT_FINISHED_MEANS",
     "WHAT_MY_OWN_AGGREGATION_OVERCOUNTED",
     "WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR",
     "WHAT_REPORT_345_RETRACTS",
@@ -7985,6 +7992,7 @@ __all__ = [
     "align_orthologues",
     "all_sixteen_corners",
     "all_three_predictions_hold",
+    "all_twenty_two_are_decided_not_all_are_closed",
     "all_twenty_two_close_under_the_measured_coverage",
     "allosteric_pocket_conservation",
     "alone_requirement",

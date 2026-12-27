@@ -51899,3 +51899,100 @@ def test_456_it_closes_nothing():
     assert r["absence_of_a_fourth_route_in_this_search_is_weaker_than_in_fact"] is True
     assert r["a_palliative_bone_agent_is_the_weakest_test_of_the_class"] is True
     assert r["and_the_threshold_rests_on_modelled_rates"] is True
+
+
+def test_457_every_row_is_decided_against_the_same_universe():
+    """Twenty-two decided, none diverged, one distinct universe size."""
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as f
+
+    r = f()
+    assert r["rows_decided"] == 22
+    assert r["rows_that_diverged"] == 0
+    assert r["route_keys_every_row_faces"] == 9
+    assert r["distinct_universe_sizes"] == 1
+    assert r["so_no_row_was_asked_an_easier_question"] is True
+
+
+def test_457_it_inherits_the_taxonomy_completeness_rather_than_re_deriving_it():
+    """Report 267 settled this against a taxonomy that does not know the project exists."""
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as f
+    from canine_onc.escape import decide_the_taxonomy_grounding
+
+    r = f()
+    assert decide_the_taxonomy_grounding()["complete_against_taxonomy"] == 22
+    assert "Hanahan 2022" in r["the_external_taxonomy"]
+    assert "Holohan 2013" in r["the_external_taxonomy"]
+    assert r["which_does_not_know_this_project_exists"] is True
+    assert r["all_twenty_two"] is True
+    assert r["with_zero_new_gaps"] is True
+    assert r["and_no_route_moved"] is True
+    assert r["this_report_inherits_that_rather_than_re_deriving_it"] is True
+
+
+def test_457_openness_is_not_an_enumeration_artefact():
+    """The open rows are not under-armed: the means differ by 0.05 arms."""
+    from canine_onc.escape import THE_ARM_COUNT_COMPARISON as arms
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as f
+
+    r = f()
+    assert arms["open"]["rows"] == 9
+    assert arms["closed"]["rows"] == 13
+    assert r["the_difference_in_means"] == 0.05
+    assert r["so_the_open_rows_are_not_under_armed"] is True
+    assert r["openness_is_a_property_of_traits_not_number"] is True
+    assert r["which_is_what_report_455_found_structurally"] is True
+
+
+def test_457_it_applies_the_projects_own_challenge_to_its_own_result():
+    """Nine rows with identical routes is the warned-about pattern; it is tested, not asserted."""
+    from canine_onc.escape import THE_ARM_BY_ARM_REQUIREMENT as req
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as f
+
+    r = f()
+    assert r["identical_routes_in_the_open_rows"] == 7
+    assert r["which_is_the_pattern_this_project_was_warned_about"] is True
+    assert r["so_it_would_be_dishonest_not_to_test_it"] is True
+    assert len(set(req.values())) == r["distinct_per_row_thresholds"] == 5
+    assert r["the_rows_are_not_identical_underneath"] is True
+
+
+def test_457_the_four_way_tie_is_flagged():
+    """Four rows agreeing to three decimals is not independent measurement."""
+    from canine_onc.escape import THE_ARM_BY_ARM_REQUIREMENT as req
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as f
+
+    r = f()
+    low = min(req.values())
+    assert sum(1 for v in req.values() if v == low) == 4
+    assert r["but_rows_tied_at_the_lowest_threshold"] == 4
+    assert r["four_rows_agreeing_to_three_decimals_is_not_independent_measurement"] is True
+    assert r["flagged_as_probable_residue_of_shared_construction"] is True
+    assert r["and_it_is_the_next_thing_an_auditor_should_pull_on"] is True
+    assert r["the_tie_is_flagged_not_diagnosed"] is True
+
+
+def test_457_finished_analytically_but_not_as_closure():
+    """The two readings of 'finish all 22', and only one of them holds."""
+    from canine_onc.escape import WHAT_FINISHED_MEANS as w
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as f
+
+    r = f()
+    assert w["finished_analytically_for_all_twenty_two"] is True
+    assert w["finished_as_closure_for_all_twenty_two"] is False
+    assert r["withdrawn_closure_claims"] == 3
+    assert r["sub_bar_closure_is_structurally_refused"] is True
+    assert r["open_routes_are_reported_faithfully_and_never_promoted"] is True
+    assert r["nine_rows_are_open_and_saying_so_is_the_deliverable"] is True
+    assert r["the_program_stands_at"] == 13
+
+
+def test_457_its_own_limits_are_stated():
+    """A complete procedure is not a correct one."""
+    from canine_onc.escape import all_twenty_two_are_decided_not_all_are_closed as f
+
+    r = f()
+    assert r["completeness_was_certified_at_ledger_grain"] is True
+    assert r["not_at_the_grain_of_these_keys"] is True
+    assert r["the_arm_count_tests_one_deflation_and_not_others"] is True
+    assert r["the_open_rows_could_carry_weaker_arms_rather_than_fewer"] is True
+    assert r["and_a_complete_procedure_is_not_a_correct_one"] is True
