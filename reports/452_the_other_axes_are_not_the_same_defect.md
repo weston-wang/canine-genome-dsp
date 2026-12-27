@@ -49,3 +49,10 @@ Report 448's residual was three axes wide. Two are now graded and are **not** th
 ## Limitations
 
 Classifying an extreme by whether "the physics supports it" reads the arm's **name**, which is the defect report 447 found; here it sorts into three classes rather than setting a number, but **a misfiled arm would misstate the census.** Scaling an axis uniformly is a crude probe: it cannot see an arm whose value is wrong in the *other* direction, and says nothing about **which** arm's rate is wrong. **Grading the kill axis is not done here and is the work this report leaves.**
+
+> **Kill axis graded in report 453.** The pharmacological arms are **not** templated — **19 distinct values
+> over 41 arms**, which answers the challenge that opened this arc. The physical arms **are** templated (3
+> values over 21, conflating an instantaneous resection with a fractionated field) but are **entirely inert**:
+> a fourfold cut to either changes nothing, because local modalities carry no sanctuary access. **The 41
+> pharmacological rates that carry the program are all MODELLED**, and the one volumetric span this program
+> holds is glioma-specific and was refused as a bound.

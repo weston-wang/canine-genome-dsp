@@ -14342,3 +14342,50 @@ strings say -- most of what remains goes with them.
 WHAT THIS MEANS FOR THE RESIDUAL. Report 448's residual was three axes wide. Two are now graded and are NOT
 the access defect. THE RESIDUAL IS KILL, the sensitivity says kill is where the closures live, and NO ARM IN
 THIS CATALOGUE CARRIES A CANINE MEASURED PER-DAY KILL RATE -- EVERY ONE OF THEM SAYS MODELLED.
+
+## Report 453 -- the kill axis cannot be graded from here
+
+THE LAST OF REPORT 448'S THREE AXES. Reports 448-452 narrowed the residual from three axes to one; this
+grades that one. THE KILL AXIS IS NOT TEMPLATED WHERE IT MATTERS, IT IS INERT WHERE IT IS TEMPLATED, AND
+NOTHING THIS PROGRAM HOLDS CAN BOUND THE PART THAT CARRIES THE RESULT.
+
+A LOBECTOMY IS NOT A DRUG. The obvious check -- compare every arm per-day rate to the best kill rate this
+program has ever MEASURED by serial volumetry, 0.097/day from a 42-day convection trial -- would flag 57 OF
+69 ARMS. IT IS REFUSED: comparing a resection debulking rate to a convection-infused drug volumetric decay
+rate substitutes one quantity for another, which is this repository house error. By class: PHYSICAL
+(debulking or field) 21 arms, 0.200 to 0.230, THREE distinct values. PHARMACOLOGICAL 41 arms, 0.008 to
+0.270, NINETEEN distinct values. FORWARD PROPOSAL 7 arms, 0.080 to 0.130, five distinct values.
+
+AND THE FAIR COMPARISON IS REFUSED TOO. Restricted to pharmacological arms, 31 OF 41 still exceed 0.097/day
+-- but that measurement was in GLIOMA, among the least chemosensitive tumours there are. For a chemosensitive
+disease a far higher rate is expected, and vincristine 0.260/day is a 23 per cent daily volume loss halving
+in 2.7 days, WHICH IS WHAT CANINE LYMPHOMA NODES ACTUALLY DO. THE SPAN IS DISEASE-SPECIFIC AND CANNOT BOUND
+THE CATALOGUE. Recorded, and REFUSED as a basis for grading.
+
+WHERE THE AXIS IS TEMPLATED, AND WHETHER IT MATTERS. The pharmacological arms are GENUINELY DIFFERENTIATED:
+nineteen distinct values over forty-one arms, the most-shared covering 22 per cent. THAT IS NOT A TEMPLATE,
+AND IT ANSWERS THE CHALLENGE THAT OPENED THIS ARC. The physical arms are TWENTY-ONE ARMS ON THREE VALUES,
+and those three LUMP A RESECTION -- instantaneous and complete within its margin -- WITH A FRACTIONATED
+FIELD delivered over weeks and modulated by hypoxia and repopulation. THAT IS A REAL CONFLATION. IT IS ALSO
+ENTIRELY INERT: radiation at 75, 50 and 25 per cent of the shared rate leaves TEN ROWS CLOSED each time, and
+so does surgery. A FOURFOLD CUT TO EITHER CHANGES NOTHING, because local modalities carry cns_access at or
+near zero and the open routes are precisely the sanctuary-bearing states where a local modality contributes
+nothing whatever its rate. A SECOND NEGATIVE RESULT.
+
+SO THE RESIDUAL IS FORTY-ONE NUMBERS. Report 452 showed a quarter off the kill rates costs seven of the ten
+surviving closures. This report shows the physical fifth of the axis is inert and the forward seventh is
+bounded by ceilings. WHAT CARRIES THE PROGRAM IS THE FORTY-ONE PHARMACOLOGICAL PER-DAY RATES, AND NOT ONE OF
+THEM IS DERIVED: sixty-three of sixty-nine source strings say MODELLED outright, four cite a PMID without
+deriving a rate from it, two say neither.
+
+THE MEASUREMENT EXISTS AND IS DISCARDED AT PUBLICATION. A per-day rate needs serial tumour volumes under
+treatment. Veterinary oncology trials COLLECT THEM ROUTINELY -- calipers for peripheral disease, imaging for
+internal -- and then publish them as RESPONSE CATEGORIES: complete response, partial response, stable
+disease. A CATEGORY CANNOT BE DIFFERENTIATED. The rate is recoverable only where volumes are printed, which
+is why this program single measured span comes from the one trial that printed a per-dog reduction column.
+THE DEFECT IS NOT THAT THE MEASUREMENT IS HARD; IT IS THAT IT IS MADE AND THEN THROWN AWAY -- the same thing
+report 444 found when two measurements in that trial were collected and never reported.
+
+THE FALSIFIER: PUBLISH SERIAL VOLUMES, NOT CATEGORIES, for one agent in one canine disease. The per-day rate
+follows directly and either sits inside this catalogue value for that arm or it does not. NO NEW TECHNIQUE
+IS REQUIRED; ONLY THAT THE NUMBERS ALREADY BEING TAKEN ARE PRINTED.

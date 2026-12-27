@@ -51485,3 +51485,102 @@ def test_452_the_surviving_closures_are_fragile_and_the_residual_is_kill():
     assert r["classifying_an_extreme_reads_the_arms_name"] is True
     assert r["which_is_the_defect_report_447_found"] is True
     assert r["scaling_an_axis_uniformly_is_a_crude_probe"] is True
+
+
+def test_453_it_grades_the_axis_452_left():
+    """The last of report 448's three."""
+    from canine_onc.escape import the_kill_axis_cannot_be_graded_from_here as f
+    from canine_onc.escape import the_other_axes_are_not_the_same_defect as prior
+
+    r = f()
+    assert prior()["grading_the_kill_axis_is_the_work_this_report_leaves"] is True
+    assert r["report_452_left_this_axis"] is True
+    assert r["and_said_the_residual_is_kill"] is True
+    assert r["arms_classified"] == 69
+
+
+def test_453_the_unfair_comparison_is_refused():
+    """A resection's debulking rate is not a drug's volumetric decay rate."""
+    from canine_onc.escape import the_kill_axis_cannot_be_graded_from_here as f
+
+    r = f()
+    assert r["a_lobectomy_is_not_a_drug"] is True
+    assert r["the_unfair_comparison_would_have_flagged"] == 57
+    assert r["and_it_is_refused"] is True
+    assert r["because_it_is_the_house_error"] is True
+
+
+def test_453_the_fair_comparison_is_refused_too():
+    """The one measured span is glioma-specific and cannot bound the catalogue."""
+    from canine_onc.escape import THE_INVERSION_LADDER as ladder
+    from canine_onc.escape import the_kill_axis_cannot_be_graded_from_here as f
+
+    r = f()
+    assert r["pharmacological_arms_exceeding_the_measured_rate"] == 31
+    assert r["the_best_measured_drug_rate"] == ladder["best_observed"]
+    assert r["but_that_measurement_was_in_glioma"] is True
+    assert r["among_the_least_chemosensitive_tumours"] is True
+    assert r["the_span_is_disease_specific"] is True
+    assert r["and_cannot_bound_the_catalogue"] is True
+    assert r["the_fair_comparison_is_refused_too"] is True
+
+
+def test_453_the_pharmacological_arms_are_not_templated():
+    """Nineteen distinct values over forty-one arms answers the opening challenge."""
+    from canine_onc.escape import THE_KILL_AXIS_BY_MODALITY as by
+    from canine_onc.escape import the_kill_axis_cannot_be_graded_from_here as f
+
+    r = f()
+    assert sum(v["arms"] for v in by.values()) == 69
+    assert by["pharmacological"]["distinct_values"] == 19
+    assert r["the_pharmacological_arms_are_not_templated"] is True
+    assert r["which_answers_the_challenge_that_opened_this_arc"] is True
+
+
+def test_453_the_physical_conflation_is_real_and_inert():
+    """Twenty-one arms on three values, lumping a resection with a field; a fourfold cut does nothing."""
+    from canine_onc.escape import THE_KILL_AXIS_BY_MODALITY as by
+    from canine_onc.escape import THE_PHYSICAL_MODALITY_SENSITIVITY as sens
+    from canine_onc.escape import the_kill_axis_cannot_be_graded_from_here as f
+
+    r = f()
+    assert by["physical_debulking_or_field"] == {"arms": 21, "distinct_values": 3}
+    assert r["and_they_conflate_a_resection_with_a_field"] is True
+    assert r["a_resection_is_instantaneous_and_complete_within_its_margin"] is True
+    assert r["a_field_is_delivered_over_weeks_and_modulated"] is True
+    assert r["the_conflation_is_real"] is True
+    assert len(set(sens.values())) == 1
+    assert r["and_it_is_entirely_inert"] is True
+    assert r["a_fourfold_cut_changes_nothing"] is True
+    assert r["because_local_modalities_carry_no_sanctuary_access"] is True
+    assert r["a_second_negative_result"] is True
+
+
+def test_453_what_carries_the_program_is_forty_one_undeived_numbers():
+    """Every source string says MODELLED, cites without deriving, or says nothing."""
+    from canine_onc.escape import the_kill_axis_cannot_be_graded_from_here as f
+
+    r = f()
+    assert r["what_carries_the_program"] == 41
+    assert r["pharmacological_per_day_rates_and_not_one_is_derived"] is True
+    assert r["arms_saying_modelled"] == 63
+    assert r["arms_citing_a_pmid_without_deriving_a_rate"] == 4
+    assert r["arms_saying_neither"] == 2
+    assert r["the_sourcing_census_closes"] is True
+
+
+def test_453_the_measurement_is_made_and_discarded():
+    """Volumes are collected routinely and published as categories."""
+    from canine_onc.escape import the_kill_axis_cannot_be_graded_from_here as f
+
+    r = f()
+    assert r["trials_collect_serial_volumes_routinely"] is True
+    assert r["and_publish_them_as_response_categories"] is True
+    assert r["a_category_cannot_be_differentiated"] is True
+    assert r["the_measurement_is_made_and_thrown_away"] is True
+    assert r["which_is_what_report_444_found_in_that_trial"] is True
+    assert "serial tumour volumes" in r["the_falsifier"]
+    assert r["no_new_technique_is_required"] is True
+    assert r["showing_a_parameter_is_inert_is_not_showing_it_is_correct"] is True
+    assert r["this_grades_the_structure_not_the_values"] is True
+    assert r["the_forty_one_rates_remain_modelled"] is True

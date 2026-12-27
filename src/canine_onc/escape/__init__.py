@@ -5138,6 +5138,11 @@ from canine_onc.escape.the_interval_was_in_the_full_text import (
     THE_INVERSION_LADDER,
     the_interval_was_in_the_full_text,
 )
+from canine_onc.escape.the_kill_axis_cannot_be_graded_from_here import (
+    THE_KILL_AXIS_BY_MODALITY,
+    THE_PHYSICAL_MODALITY_SENSITIVITY,
+    the_kill_axis_cannot_be_graded_from_here,
+)
 from canine_onc.escape.the_kill_was_never_a_point import (
     THE_COUNT_BY_INFUSION_SPACING,
     THE_KILL_INTERVAL,
@@ -7180,6 +7185,7 @@ __all__ = [
     "THE_INVENTORY_WAS_A_GREP_NOT_A_CENSUS",
     "THE_INVERSION_LADDER",
     "THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER",
+    "THE_KILL_AXIS_BY_MODALITY",
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
     "THE_KILL_INTERVAL",
     "THE_KINETIC_TERM_IS_NOT_THE_BINDING_ONE",
@@ -7262,6 +7268,7 @@ __all__ = [
     "THE_PERIFOCUS_EFFECT_IS_THE_STRUCTURAL_DIFFERENCE",
     "THE_PERIVASCULAR_PATTERN_IS_THE_PREDICTED_RESIDUE",
     "THE_PHEOCHROMOCYTOMA_CITATION_WAS_NOT_SPECIFIC",
+    "THE_PHYSICAL_MODALITY_SENSITIVITY",
     "THE_PIVOT_REPORT_223_NAMED_IS_NOW_A_CONJUNCTION",
     "THE_PK_OBJECTION_DID_NOT_SURVIVE_THE_ARITHMETIC",
     "THE_PLACEMENTS_EACH_ROW_NEEDS",
@@ -9987,6 +9994,7 @@ __all__ = [
     "the_joint_set_does_not_close_l4",
     "the_joint_space",
     "the_justification_proves_a_different_property",
+    "the_kill_axis_cannot_be_graded_from_here",
     "the_kill_was_never_a_point",
     "the_kind_inference_mistypes_two_of_these_constants",
     "the_label_ambiguity_this_report_declines_to_resolve",
