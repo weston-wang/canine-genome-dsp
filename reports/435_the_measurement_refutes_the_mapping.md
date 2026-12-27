@@ -56,3 +56,10 @@ A canine measurement of delivered intraparenchymal kill near **0.5/day**, an ord
 ## Limitations
 
 Both inversions assume exponential burden to a fixed lethal size and take underlying growth as the canine CNS bar rather than measuring it in those dogs. Eight dogs in one trial, seven evaluable in the other. Median reduction is not mean, and inverting medians is not inverting rates. The capped-total model assumes the measured kill is a ceiling for a whole cocktail, when the trials infused one or two agents — a genuinely larger cocktail might deliver more, though the two-cytotoxin trial shows no sign of an order of magnitude. **And a refutation of these closures is not a demonstration that the rows cannot close** — it removes a claim and leaves the rows where report 429 left them.
+
+> **Followed up by report 436, which tests this report's own diagnosis.** Holding the delivered kill at
+> the measured value and changing only the structural properties of what is delivered: MOMP-independence,
+> quiescence-activity and efflux-evasion are **inert**, and **only plasticity-proofness** closes
+> anything. Added to the grounded configuration, one such catheter arm closes **11 of 13** — with the
+> delivered kill still at the measured value, confirming that the constraint was structural exactly as
+> this report concluded. Hemangiosarcoma and histiocytic sarcoma resist.

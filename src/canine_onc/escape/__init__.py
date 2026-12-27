@@ -4370,6 +4370,10 @@ from canine_onc.escape.one_key_holds_two_diseases import (
     HistiocyticEntity,
     one_key_holds_two_diseases,
 )
+from canine_onc.escape.one_property_decides_eleven_rows import (
+    THE_PROPERTY_SWEEP,
+    one_property_decides_eleven_rows,
+)
 from canine_onc.escape.only_a_genotype_target_closes_this_row import (
     THE_CONSERVATIVE_SWEPT_ACCESS,
     TargetKind,
@@ -7171,6 +7175,7 @@ __all__ = [
     "THE_PROHIBITION_WAS_STATED_AND_NEVER_ENFORCED",
     "THE_PROJECTED_AREA_IS_AN_UPPER_BOUND_ON_THE_SPHERE",
     "THE_PROMISE_AND_THE_PIN",
+    "THE_PROPERTY_SWEEP",
     "THE_QUESTION_IS_NOT_DECIDABLE_FROM_WINDOWS",
     "THE_QUESTION_IS_SETTLED_NOT_DEFERRED",
     "THE_QUOTED_DEFICIT_IS_A_GLIOMA_FINDING",
@@ -8936,6 +8941,7 @@ __all__ = [
     "one_flag_decided_whether_l4_looked_closeable",
     "one_hop_baseline_complementarity",
     "one_key_holds_two_diseases",
+    "one_property_decides_eleven_rows",
     "one_sided_bound_claim",
     "only_a_genotype_target_closes_this_row",
     "only_full_axis_coverage_closes",

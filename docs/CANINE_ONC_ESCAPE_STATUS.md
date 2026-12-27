@@ -13604,3 +13604,40 @@ THE STATE: NINE CLOSE ON SYSTEMIC EVIDENCE, THIRTEEN ARE OPEN. The forward path 
 432 remains the right path and remains buildable; what is removed is the claim that PRESENT canine
 delivery is strong enough to walk it. What would change it: a canine measurement of delivered
 intraparenchymal kill near 0.5/day. THIS TIME THAT ABSENCE WAS CHECKED RATHER THAN ASSERTED.
+
+## Report 436 — one property decides eleven rows
+
+REPORT 435 FOUND THE THIRTEEN OPEN ROWS STAY OPEN FOR STRUCTURAL REASONS, NOT FOR WANT OF AGGREGATE
+KILL. This report tests that: hold the delivered kill at the MEASURED value and change only the
+structural properties of what is delivered.
+
+THE ISOLATION. A single catheter arm at the measured 0.05844/day, properties added cumulatively: as a
+plain cytotoxic 0 of 13; + MOMP-independent 0; + kills quiescent cells 0; + not defeated by efflux 0;
++ NOT DEFEATED BY PLASTICITY, 7 OF 13. THREE OF THE FOUR PROPERTIES ARE INERT, alone and in
+combination. THE THIRTEEN ROWS ARE HELD OPEN BY ONE ESCAPE MECHANISM, AND IT IS PHENOTYPE SWITCHING.
+
+THE FAIR CONFIGURATION. The isolation probe REPLACED each row's systemic arms, penalising rows that had
+good ones. Adding the catheter to the grounded configuration instead -- every existing arm at its own
+canine measurement, nothing removed -- gives: grounded alone 0 of 13; GROUNDED PLUS ONE CATHETER ARM,
+11 OF 13. Hemangiosarcoma and histiocytic sarcoma resist, carrying the two highest growth bars among
+the thirteen (0.090 and 0.190/day).
+
+IT DOES NOT REPEAT REPORT 434'S ERROR, AND THE ARITHMETIC IS SHOWN. 434 inflated delivered kill roughly
+tenfold by mapping volume coverage onto nominal potency. THIS INFLATES NOTHING: the grounded
+configuration delivers 0.021 times each row's nominal sum, about 0.018/day typically, and the catheter
+adds the measured 0.05844 and no more -- about 0.077/day total, roughly 2.5 times a 0.030 bar. REPORT
+435 ALREADY SHOWED THAT TWO TO THREE TIMES THE BAR WITHOUT THE STRUCTURAL CHANGE LEAVES SEVEN ROUTES
+OPEN. The difference is WHAT is delivered, not how much.
+
+THE DECISIVE CLAIM, AND ITS PROVENANCE. Everything now rests on a ferroptosis inducer not being
+defeated by phenotype switching: persister and mesenchymal states depend on glutathione peroxidase 4 to
+survive lipid peroxidation, so inhibiting it is SELECTIVELY EFFECTIVE AGAINST the plastic state rather
+than evaded by it. MOMP-independence and division-cycle insensitivity are also well founded but are
+INERT here and carry no weight. THAT EVIDENCE IS TRANSFERRED, NOT CANINE -- human and rodent cell-line
+biology. Invariant 2 permits transfer as input and forbids silent substitution, so it is LABELLED: THE
+DELIVERY IS MEASURED IN DOGS, THE AGENT CLASS IS NOT. No canine ferroptosis inducer is licensed; GPX4
+inhibitors are preclinical tool compounds.
+
+THE STATE: nine close on systemic evidence, eleven more under a catheter-delivered ferroptosis inducer
+at the measured kill, TWENTY OF TWENTY-TWO. HEMANGIOSARCOMA AND HISTIOCYTIC SARCOMA REMAIN OPEN -- the
+sixth time histiocytic sarcoma has been singled out by an independent method.

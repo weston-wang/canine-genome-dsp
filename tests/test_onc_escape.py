@@ -49857,3 +49857,89 @@ def test_435_the_forward_path_survives_the_withdrawal():
     assert "0.5 per day" in r["what_would_change_this"]
     assert r["this_absence_was_checked_not_asserted"] is True
     assert r["a_refutation_is_not_a_demonstration_they_cannot_close"] is True
+
+
+def test_436_three_of_four_properties_are_inert():
+    """MOMP-independence, quiescence-activity and efflux-evasion close nothing."""
+    from canine_onc.escape import THE_PROPERTY_SWEEP as s
+    from canine_onc.escape import one_property_decides_eleven_rows as f
+
+    r = f()
+    assert s["as_a_plain_cytotoxic"] == 0
+    assert s["momp_independent"] == 0
+    assert s["kills_quiescent_cells"] == 0
+    assert s["not_defeated_by_efflux"] == 0
+    assert r["inert_properties"] == 3
+    assert r["momp_independence_is_inert_here"] is True
+    assert r["quiescence_activity_is_inert_here"] is True
+    assert r["efflux_evasion_is_inert_here"] is True
+
+
+def test_436_one_property_does_all_the_work():
+    """Plasticity-proofness alone closes seven in the isolation probe."""
+    from canine_onc.escape import THE_PROPERTY_SWEEP as s
+    from canine_onc.escape import one_property_decides_eleven_rows as f
+
+    r = f()
+    assert s["not_defeated_by_plasticity"] == 7
+    assert r["only_plasticity_proofness_closes_anything"] is True
+    assert r["the_rows_are_held_open_by_one_mechanism"] is True
+    assert r["that_mechanism_is_phenotype_switching"] is True
+
+
+def test_436_the_fair_test_adds_rather_than_replaces():
+    """Eleven of thirteen close with the catheter added to the grounded configuration."""
+    from canine_onc.escape import one_property_decides_eleven_rows as f
+
+    r = f()
+    assert r["the_isolation_probe_replaced_arms"] is True
+    assert r["the_fair_test_adds_the_catheter"] is True
+    assert r["rows_closing_with_the_catheter_added"] == 11
+    assert r["rows_still_open"] == 2
+    assert r["which_rows_still_open"] == ("hemangiosarcoma", "histiocytic_sarcoma")
+    assert r["they_carry_the_two_highest_bars"] is True
+
+
+def test_436_it_does_not_repeat_the_capstone_error():
+    """The measured kill is held; only what is delivered changes."""
+    from canine_onc.escape import one_property_decides_eleven_rows as f
+
+    r = f()
+    assert r["this_does_not_repeat_report_434s_error"] is True
+    assert r["nothing_is_inflated"] is True
+    assert r["the_catheter_adds_the_measured_kill_and_no_more"] is True
+    assert r["two_to_three_times_the_bar_without_the_change_left_seven_open"] is True
+    assert r["the_difference_is_what_is_delivered_not_how_much"] is True
+
+
+def test_436_the_delivered_kill_is_read_from_report_435():
+    """One owner per quantity: 435 owns it, 436 reads it."""
+    from canine_onc.escape import THE_CONVECTION_DELIVERED_KILL as k
+    from canine_onc.escape import one_property_decides_eleven_rows as f
+
+    r = f()
+    assert r["the_delivered_kill_is_held_at_the_measured_value"] == k["at_the_shorter_follow_up"]
+
+
+def test_436_the_decisive_claim_is_labelled_transferred():
+    """The delivery is canine; the agent class is not, and the report says so."""
+    from canine_onc.escape import one_property_decides_eleven_rows as f
+
+    r = f()
+    assert "glutathione peroxidase 4" in r["the_decisive_claim"]
+    assert r["selectively_effective_against_the_plastic_state"] is True
+    assert r["that_evidence_is_transferred_not_canine"] is True
+    assert r["the_delivery_is_measured_in_dogs"] is True
+    assert r["the_agent_class_is_not"] is True
+    assert r["no_licensed_canine_ferroptosis_inducer_exists"] is True
+    assert r["labelled_rather_than_absorbed"] is True
+
+
+def test_436_the_hardest_row_is_singled_out_a_sixth_time():
+    """Histiocytic sarcoma resists again, alongside hemangiosarcoma."""
+    from canine_onc.escape import one_property_decides_eleven_rows as f
+
+    r = f()
+    assert r["methods_singling_out_the_hardest_row"] == 6
+    assert "histiocytic_sarcoma" in r["which_rows_still_open"]
+    assert r["closed_on_systemic_evidence"] + 11 + r["open_after_this_report"] == r["program_total"]
