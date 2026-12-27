@@ -50309,3 +50309,87 @@ def test_440_it_closes_nothing():
     assert r["the_three_rows_stay_open"] is True
     assert "units an engineering programme reports" in r["what_it_adds"]
     assert r["the_top_of_the_distribution_is_three_infusions"] is True
+
+
+def test_441_target_volume_is_the_only_real_predictor():
+    """Infusion volume, distribution volume and the ratio carry essentially nothing."""
+    from canine_onc.escape import THE_COVERAGE_PREDICTORS as pred
+    from canine_onc.escape import coverage_is_volume_limited as f
+
+    r = f()
+    assert r["strongest_predictor"] == "target_volume"
+    assert r["its_correlation"] == -0.448
+    # The three non-signals are all within 0.12 of zero.
+    for k in ("distribution_volume", "distribution_to_infusion", "infusion_volume"):
+        assert abs(pred[k]) < 0.12
+    assert abs(pred["target_volume"]) > 3 * max(
+        abs(pred[k]) for k in ("distribution_volume", "distribution_to_infusion", "infusion_volume")
+    )
+    assert r["the_paper_correlates_none_of_them_against_coverage"] is True
+    assert r["the_direction_matches_the_mechanism"] is True
+
+
+def test_441_the_catheter_signal_is_confounded():
+    """More catheters were deployed against bigger targets."""
+    from canine_onc.escape import coverage_is_volume_limited as f
+
+    r = f()
+    assert r["the_catheter_signal_is_confounded"] is True
+    assert r["catheters_against_target_volume"] > 0
+    assert r["more_catheters_were_deployed_against_bigger_targets"] is True
+    assert r["catheter_count_was_already_the_response_to_large_volume"] is True
+    assert r["and_it_did_not_rescue_it"] is True
+
+
+def test_441_the_strata_separate():
+    """74 per cent against 55 per cent, split at the series median."""
+    from canine_onc.escape import THE_VOLUME_STRATA as st
+    from canine_onc.escape import coverage_is_volume_limited as f
+
+    r = f()
+    assert st["small_target_median_coverage"] > st["large_target_median_coverage"]
+    assert st["the_split_point_cm3"] == 3.15
+    assert r["small_stratum_size"] + r["large_stratum_size"] == 19
+    # No above-median target reached what the top two rows need.
+    assert r["large_targets_reaching_the_top_two_requirements"] == 0
+    assert r["for_those_two_the_volume_condition_is_the_whole_route"] is True
+
+
+def test_441_the_promotion_is_refused_on_a_robustness_test():
+    """The stratum median clears it by 0.88 points; the jackknife rejects it."""
+    from canine_onc.escape import THE_COVERAGE_CRITICAL_REQUIREMENT as req
+    from canine_onc.escape import THE_VOLUME_STRATA as st
+    from canine_onc.escape import coverage_is_volume_limited as f
+
+    r = f()
+    assert r["the_promotion_on_offer"] == "multiple_myeloma"
+    # It really does clear it -- that is why the test was needed.
+    assert st["small_target_median_coverage"] >= req["multiple_myeloma"]
+    assert r["the_stratum_median_clears_its_requirement"] is True
+    assert r["the_margin_in_points"] == 0.88
+    assert r["one_reclassified_infusion_reverses_it"] is True
+    assert r["jackknife_medians_below_the_requirement"] == 5
+    assert r["out_of"] == 11
+    assert r["so_the_promotion_is_refused"] is True
+    assert r["multiple_myeloma_stays_open"] is True
+
+
+def test_441_the_refusal_is_consistent_with_report_439():
+    """Margin against resampling; the nine cleared by ten to thirty points."""
+    from canine_onc.escape import coverage_is_volume_limited as f
+
+    r = f()
+    assert r["consistent_with_report_439_not_a_new_standard"] is True
+    assert r["the_nine_cleared_by_ten_to_thirty_points"] is True
+    assert r["the_count"] == 18
+    assert r["program_total"] == 22
+
+
+def test_441_the_forward_path_is_redirected():
+    """Not more ports; coverage per unit volume, or a smaller lesion."""
+    from canine_onc.escape import coverage_is_volume_limited as f
+
+    r = f()
+    assert "not by adding ports" in r["where_the_device_has_to_win"]
+    assert "per unit target volume" in r["where_the_device_has_to_win"]
+    assert r["a_second_route_needing_no_device"] == "treat the lesion when it is smaller"

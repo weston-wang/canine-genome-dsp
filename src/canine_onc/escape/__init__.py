@@ -396,6 +396,11 @@ from canine_onc.escape.coupled_escape import (
     uncovered_persister_subclones,
     uncovered_sanctuary_persister_subclones,
 )
+from canine_onc.escape.coverage_is_volume_limited import (
+    THE_COVERAGE_PREDICTORS,
+    THE_VOLUME_STRATA,
+    coverage_is_volume_limited,
+)
 from canine_onc.escape.coverage_limited_arms import (
     CANINE_AMD3100_CD34_PER_KG,
     CNS_COVERAGE_FRACTION_SWEEP,
@@ -6990,6 +6995,7 @@ __all__ = [
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
     "THE_COUNT_BY_COVERAGE",
     "THE_COVERAGE_CRITICAL_REQUIREMENT",
+    "THE_COVERAGE_PREDICTORS",
     "THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS",
     "THE_CROSSOVER_DOES_NOT_OPEN_A_CELL_SIZED_CHANNEL",
     "THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT",
@@ -7338,6 +7344,7 @@ __all__ = [
     "THE_VERDICT_IS_NOT_RESOLVABLE_AT_THIS_COHORT_SIZE",
     "THE_VERDICT_IS_NOT_THE_PROBABILITY",
     "THE_VOLUME_DEBT_IS_DISCHARGED",
+    "THE_VOLUME_STRATA",
     "THE_WEB_LEADS_FAILED_VERIFICATION",
     "THE_WEIGHTING_IS_A_DECLARED_RULE",
     "THE_WHOLE_REMAINING_GAP_IS_ONE_CELL",
@@ -8176,6 +8183,7 @@ __all__ = [
     "coverage_after_this_detector",
     "coverage_efficiency",
     "coverage_from_approved_agents",
+    "coverage_is_volume_limited",
     "coverage_limited_closure",
     "coverage_of_the_perivascular_compartment",
     "coverage_pfs_association",

@@ -60,3 +60,12 @@ Nothing here promotes a row. **The three rows stay open at the measured median, 
 ## Limitations
 
 The per-infusion counts come from a transcription of one published table that **disagrees with that paper's own text by one count**, as recorded above. The requirements inherit every limitation of report 439, above all that coverage is modelled as a uniform multiplier when a real placement misses *particular masses* — which makes these **lower bounds**. Nineteen infusions in seventeen dogs is a small distribution to read percentiles from, and **the top of it is three infusions**. Coverage is measured in canine glioma, not in the rows being closed. A device under development is not a device that exists, and the forty-two-point precedent came from **three techniques used together**, not from one.
+
+> **Sharpened by report 441.** Coverage is governed by **target volume** (Spearman −0.448); infusion
+> volume, distribution volume and Vd:Vi carry essentially nothing, and the catheter signal is confounded
+> — **more catheters were deployed against bigger targets and did not rescue them.** So the device has to
+> win **not by adding ports** but by raising coverage per unit volume, with a second route needing no
+> device: **treat the lesion when it is smaller.** **No above-median target ever reached the coverage
+> melanoma or hemangiosarcoma need** (0 of 8, both). Multiple myeloma's apparent promotion in the
+> small-target stratum was **refused**: the margin is 0.88 points and 5 of 11 jackknife medians fall below
+> it.

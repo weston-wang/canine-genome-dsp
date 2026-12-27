@@ -13800,3 +13800,41 @@ technique already delivered, multiple myeloma's by an order of magnitude.
 THIS IS NOT A CLOSURE. Nothing here promotes a row; the three stay OPEN at the measured median exactly
 as report 439 left them. What it adds is that their requirement is now in the same units an engineering
 programme reports, and that those units have a measured history of improving.
+
+## Report 441 — coverage is volume-limited
+
+CLOSES NOTHING. REFUSES ONE PROMOTION ON A QUANTIFIED ROBUSTNESS TEST. THE COUNT STAYS AT 18 OF 22.
+
+Coverage is governed by TARGET VOLUME, not by catheter count, infusion volume, distribution volume or
+the distribution-to-infusion ratio. Spearman against coverage over nineteen infusions: target volume
+-0.448, catheters -0.287, distribution volume +0.110, distribution-to-infusion +0.111, infusion volume
++0.076. THE PAPER CORRELATES NONE OF THEM AGAINST COVERAGE ITSELF (PMID 32812637). Target volume carries
+the signal in the direction the mechanism predicts -- a larger mass is harder to cover from a finite
+number of placements.
+
+THE CATHETER SIGNAL IS CONFOUNDED, AND SAYING SO MATTERS. Spearman(catheters, target volume) = +0.269:
+MORE CATHETERS WERE DEPLOYED AGAINST BIGGER TARGETS. One to three catheters reached a median coverage of
+74 per cent; four to eight reached 52. The honest reading is not that catheters hurt, but that CATHETER
+COUNT WAS ALREADY BEING USED AS THE RESPONSE TO LARGE VOLUME AND DID NOT RESCUE IT. ADDING PORTS IS WHAT
+WAS ALREADY TRIED.
+
+STRATIFYING BY VOLUME at the series median of 3.15 cubic centimetres: small targets (n=11) median
+coverage 74 per cent, large targets (n=8) 55 per cent. Placements meeting each requirement -- multiple
+myeloma needs 0.7312: 8 of 19 overall, 6 of 11 small, 2 of 8 large. Melanoma needs 0.8922: 3 of 19, 3 of
+11 small, ZERO OF 8 LARGE. Hemangiosarcoma needs 0.9278: 2 of 19, 2 of 11 small, ZERO OF 8 LARGE. NO
+INFUSION INTO AN ABOVE-MEDIAN TARGET EVER REACHED THE COVERAGE MELANOMA OR HEMANGIOSARCOMA NEED. For
+those two rows the volume condition is not a refinement, IT IS THE WHOLE ROUTE.
+
+THE PROMOTION THIS OFFERS, AND WHY IT IS REFUSED. The small-target stratum median of 74 per cent clears
+multiple myeloma's requirement of 73.12, which at face value promotes the row and makes the count
+nineteen. THE MARGIN IS 0.88 OF A PERCENTAGE POINT on a median of eleven observations, so it was tested
+before being believed: perturbing the single median infusion from 74 to 73 per cent REOPENS the row, and
+a drop-one jackknife puts 5 OF 11 leave-one-out medians BELOW the requirement. A verdict that a single
+reclassified infusion reverses, and that fails on nearly half of leave-one-out resamples, IS NOT A
+CLOSURE. IT IS REFUSED. Consistent with report 439 rather than a new standard: the nine rows closed at
+the program median cleared it by ten, twenty and thirty points.
+
+WHAT THIS DOES TO THE FORWARD PATH: report 440 named the authors' arborizing multiport catheter as the
+route. This report says WHERE THAT DEVICE HAS TO WIN -- NOT BY ADDING PORTS, which was already the
+response to large volume and did not work, BUT BY RAISING COVERAGE PER UNIT TARGET VOLUME. And it adds a
+second route needing NO DEVICE AT ALL: TREAT THE LESION WHEN IT IS SMALLER.
