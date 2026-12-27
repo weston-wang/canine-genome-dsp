@@ -55,3 +55,10 @@ The leave-one-out is run at 0.30/day on **one** added arm; a different rate or t
 > tissue-specific); and **beating a baseline is MEASURED AND NEGATIVE** — samarium-153 in 35 dogs gave 100 days
 > against 134 for amputation alone, not significantly different, the authors concluding palliation of pain.
 > **This report could be read as saying the killing is solved. The one measured canine outcome says it is not.**
+
+> **The headline of thirteen is retracted in report 459.** Re-deciding all 22 across five seeds splits them
+> **ten closed at every seed, nine open at every seed, and three seed-dependent** — and the three are exactly
+> the three report 454 claimed to close. The flipping **converges away from closure** (3/5 → 2/5 → 1/5 → 1/5
+> as draws rise) while controls hold 5/5, and at 1024 draws **seed 1, which ran every report in this arc,
+> leaves all three open. The program stands at 10 of 22.** The nine open rows are unaffected and the finding
+> about them is stronger, having survived a test the closures did not.

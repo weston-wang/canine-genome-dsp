@@ -46,3 +46,10 @@ Three seeds estimate a spread badly; **0.080 is itself uncertain and the true sp
 This report's first draft copied **0.561** — report 454's best enhanced access — as a bare literal into its own return dict. The prose-ownership detector caught it at once: its defect shape is a value **quoted in prose, owned by no constant, and copied as a bare literal**, and report 454's prose had satisfied the first two for four reports without tripping anything. **This report supplied the third.** The literal was replaced with the product of report 454's own two owned factors rather than repinned, which is what the audit's own history says to do with a genuine instance.
 
 So the section above needs qualifying: the detectors cannot see that a published float is **noise**, but they can and did see that one was **copied** — in the very report complaining about them, within minutes of its being written.
+
+> **The headline of thirteen is retracted in report 459.** Re-deciding all 22 across five seeds splits them
+> **ten closed at every seed, nine open at every seed, and three seed-dependent** — and the three are exactly
+> the three report 454 claimed to close. The flipping **converges away from closure** (3/5 → 2/5 → 1/5 → 1/5
+> as draws rise) while controls hold 5/5, and at 1024 draws **seed 1, which ran every report in this arc,
+> leaves all three open. The program stands at 10 of 22.** The nine open rows are unaffected and the finding
+> about them is stronger, having survived a test the closures did not.

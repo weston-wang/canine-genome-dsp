@@ -57,3 +57,10 @@ What the predicate's arithmetic does **not** do is change. The enhancement is tr
 > independence properties** (efflux and plasticity) at a modest **0.15/day**, and **two catalogued arms already
 > have both** (I-131 at 0.170, I-131-MIBG at 0.160) — restricted to two rows only because delivery needs a
 > tissue-specific transporter.
+
+> **The headline of thirteen is retracted in report 459.** Re-deciding all 22 across five seeds splits them
+> **ten closed at every seed, nine open at every seed, and three seed-dependent** — and the three are exactly
+> the three report 454 claimed to close. The flipping **converges away from closure** (3/5 → 2/5 → 1/5 → 1/5
+> as draws rise) while controls hold 5/5, and at 1024 draws **seed 1, which ran every report in this arc,
+> leaves all three open. The program stands at 10 of 22.** The nine open rows are unaffected and the finding
+> about them is stronger, having survived a test the closures did not.

@@ -1,0 +1,47 @@
+# Report 459 — The headline did not survive its own seed
+
+**Status:** completed. **Retracts report 454's three closures and the headline of thirteen.** Report 458 found one bisected threshold noise-dominated and recorded, as undone work, that **the verdict itself had never been tested the same way** — every run in this arc used one seed. This report tests it. **The program stands at 10 of 22.**
+
+## What the test found
+
+Re-deciding all 22 rows across five seeds splits them **three ways, not two**:
+
+| | n | rows |
+|---|---|---|
+| **CLOSED at every seed** | **10** | cns tumour, CTVT, leukemia, lymphoma, multiple myeloma, osteosarcoma, phaeochromocytoma, pulmonary carcinoma, thyroid carcinoma, urothelial |
+| **OPEN at every seed** | **9** | agasaca, gastric-intestinal, hemangiosarcoma, histiocytic sarcoma, mammary, MCT, melanoma, oral SCC, soft-tissue sarcoma |
+| **SEED-DEPENDENT** | **3** | hepatocellular carcinoma, insulinoma, nasal carcinoma |
+
+**The three that depend on the seed are exactly the three report 454 claimed to close.** They are the entire difference between ten and thirteen.
+
+## And it converges the wrong way
+
+The obvious defence is that the flipping is low-draw noise that settles once the simulation is run harder. **It settles in the opposite direction.** Raising the draw count makes those three close **less** often, monotonically:
+
+| draws | 96 | 256 | 512 | 1024 |
+|---|---|---|---|---|
+| seeds closing (of 5) | 3 | 2 | **1** | **1** |
+
+while three control rows that closed at every seed hold **5 of 5 at every draw count tried**. So the three are not near-closed rows obscured by noise; **they are open rows that a coarse simulation occasionally reported as closed.**
+
+## At the most accurate setting, the arc's own seed leaves them open
+
+At 1024 draws the single seed that still closes them is **seed 3**. **Every report in this arc ran at seed 1, and at 1024 draws seed 1 leaves all three open.** The closures were not even propped up by the seed the arc happened to use — they were propped up by the draw count being too low to resolve the boundary those rows sit on.
+
+## Why a boolean conjunction can move at all
+
+Closure here is a conjunction over route traversal, and traversal is decided by **sampling trait states**. A row whose delivered kill sits far from every route boundary gives the same answer at any seed — which is why ten rows are immovable and nine are immovably open. A row sitting **on** a boundary is decided by which states the draw happens to visit. Three rows sat on one, and the enhancement report 454 applied **moved them onto it rather than past it**. The right reading of report 454 is not that the ultrasound path closed three rows; **it is that it moved three rows to the edge of closing**, which is a real but smaller result.
+
+## What this does and does not change
+
+**Retracted:** report 454's three closures, the headline of thirteen carried by reports 454 through 458, and report 457's arithmetic of thirteen closed against nine open.
+
+**Unchanged:** the nine rows open at every seed are open at **every seed and every draw count** — that finding is **stronger** now, not weaker, because it survived a test the closures did not. Report 455's requirement stands, for the reason report 458 gave: it is a leave-one-out over integer verdict counts at a fixed configuration. Report 456's negative result stands; it rests on a published canine survival series, not on this simulation. And **the measured ultrasound enhancement is still measured** — what is retracted is what was claimed to follow from it.
+
+## The procedural lesson
+
+**Every quantity this arc located by search or sampling has now failed a repetition test:** report 458's threshold moved by 0.080 across seeds, and this report's headline moved by three rows. **Every quantity it read off a fixed configuration** — verdict counts, leave-one-out tallies, arm inventories — **has held.** The distinction is not between important and unimportant numbers; it is between numbers a simulation **estimates** and numbers it **reports**. This program published the first kind with the confidence of the second.
+
+## Limitations
+
+Five seeds and four draw counts are a small test; a row reported immovable here could still move at a seed not tried, and the honest claim is **stability across what was tried, not stability in general**. The monotone drift to 1 of 5 may not be the end state — 2048 draws were not run, and the three could reach 0 of 5. Nothing here re-derives the ten closures from scratch; it confirms they are **seed-stable at the configuration already published**, which is weaker than confirming they are right.

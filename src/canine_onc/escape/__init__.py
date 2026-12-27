@@ -5074,6 +5074,12 @@ from canine_onc.escape.the_grounded_configuration_closes_none_of_them import (
     THE_MEASURED_INTRAPARENCHYMAL_KILL,
     the_grounded_configuration_closes_none_of_them,
 )
+from canine_onc.escape.the_headline_did_not_survive_its_own_seed import (
+    THE_CONVERGENCE_AWAY_FROM_CLOSURE,
+    THE_ROWS_THAT_CLOSE_AT_EVERY_SEED,
+    THE_ROWS_THAT_DEPEND_ON_THE_SEED,
+    the_headline_did_not_survive_its_own_seed,
+)
 from canine_onc.escape.the_headline_is_a_forward_tier_claim import (
     THE_HARDEST_ROW_IS_THE_ONE_WITH_THE_HIGHEST_BAR,
     THE_HEADLINE_IS_A_FORWARD_TIER_CLAIM,
@@ -7090,6 +7096,7 @@ __all__ = [
     "THE_CONTINUUM_REPRODUCES_THE_THREE_BRANCHES",
     "THE_CONTRADICTION_DISSOLVES_INTO_DIFFERENT_CELLS",
     "THE_CONVECTION_DELIVERED_KILL",
+    "THE_CONVERGENCE_AWAY_FROM_CLOSURE",
     "THE_CORRECTION_IS_TO_OUR_OWN_ARITHMETIC",
     "THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS",
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
@@ -7359,6 +7366,8 @@ __all__ = [
     "THE_REVIEW_RECORDS_THE_ABSENCE",
     "THE_ROUTE_IS_INFLAMMATION_CONDITIONAL",
     "THE_ROUTE_STAYS_OPEN_FOR_A_DIFFERENT_REASON",
+    "THE_ROWS_THAT_CLOSE_AT_EVERY_SEED",
+    "THE_ROWS_THAT_DEPEND_ON_THE_SEED",
     "THE_ROW_IN_ONE_SENTENCE",
     "THE_ROW_IS_ONE_STATE_NOT_SIX_ROUTES",
     "THE_ROW_IS_OPEN_BY_A_KNIFE_EDGE",
@@ -9996,6 +10005,7 @@ __all__ = [
     "the_guard_should_apply_to_l6",
     "the_guards_that_do_not_hold",
     "the_hazard_this_report_closed",
+    "the_headline_did_not_survive_its_own_seed",
     "the_headline_is_a_forward_tier_claim",
     "the_headline_rests_on_an_unmeasured_compartment",
     "the_headroom_is_real_but_correlated",

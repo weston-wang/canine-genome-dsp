@@ -52097,3 +52097,99 @@ def test_458_it_names_a_gap_in_the_detectors():
     assert r["the_true_spread_could_be_larger"] is True
     assert r["the_spread_was_measured_on_two_of_the_eight"] is True
     assert r["and_this_report_does_not_re_run_every_bisection_in_the_arc"] is True
+
+
+def test_459_it_does_what_458_left_undone():
+    """Report 458 recorded that the verdict itself had never been tested across seeds."""
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as f
+    from canine_onc.escape import the_per_row_threshold_was_false_precision as prior
+
+    r = f()
+    assert prior()["and_this_report_does_not_re_run_every_bisection_in_the_arc"] is True
+    assert r["report_458_left_this_undone"] is True
+    assert r["and_this_report_does_it"] is True
+    assert r["seeds_tried_per_row"] == 5
+
+
+def test_459_the_verdict_splits_three_ways():
+    """Ten closed at every seed, nine open at every seed, three seed-dependent."""
+    from canine_onc.escape import PROGRAM_ARM_SETS
+    from canine_onc.escape import THE_ROWS_THAT_CLOSE_AT_EVERY_SEED as closed
+    from canine_onc.escape import THE_ROWS_THAT_DEPEND_ON_THE_SEED as flips
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as f
+
+    r = f()
+    assert len(closed) == 10
+    assert len(flips) == 3
+    assert len(closed) + len(flips) + r["rows_open_at_every_seed"] == len(PROGRAM_ARM_SETS) == 22
+    assert r["it_splits_three_ways_not_two"] is True
+    assert set(flips) == {"hepatocellular_carcinoma", "insulinoma", "nasal_carcinoma"}
+    assert r["they_are_exactly_the_three_report_454_claimed_to_close"] is True
+    assert r["and_the_entire_difference_between_ten_and_thirteen"] is True
+
+
+def test_459_the_flipping_converges_the_wrong_way():
+    """More draws make the three close LESS often, while controls hold."""
+    from canine_onc.escape import THE_CONVERGENCE_AWAY_FROM_CLOSURE as drift
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as f
+
+    r = f()
+    assert [drift[k] for k in ("at_96", "at_256", "at_512", "at_1024")] == [3, 2, 1, 1]
+    assert r["raising_the_draw_count_makes_them_close_less_often"] is True
+    assert r["control_rows_holding_at_every_draw_count"] == 3
+    assert r["so_they_are_not_near_closed_rows_obscured_by_noise"] is True
+    assert r["they_are_open_rows_a_coarse_simulation_occasionally_called_closed"] is True
+
+
+def test_459_the_arcs_own_seed_leaves_them_open():
+    """Seed 1 ran every report in this arc; at 1024 draws it closes none of the three."""
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as f
+
+    r = f()
+    assert r["the_seed_every_report_in_the_arc_used"] == 1
+    assert r["the_seed_that_still_closes_them"] == 3
+    assert r["and_at_the_finest_setting_that_seed_leaves_them_open"] is True
+
+
+def test_459_it_explains_why_a_conjunction_can_move():
+    """A row on a route boundary is decided by the draw; the enhancement moved three onto one."""
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as f
+
+    r = f()
+    assert r["closure_is_a_conjunction_over_sampled_trait_states"] is True
+    assert r["a_row_far_from_every_boundary_gives_the_same_answer_at_any_seed"] is True
+    assert r["a_row_on_a_boundary_is_decided_by_the_draw"] is True
+    assert r["the_enhancement_moved_three_rows_onto_a_boundary_not_past_it"] is True
+    assert r["so_report_454_moved_three_rows_to_the_edge_of_closing"] is True
+    assert r["which_is_a_real_but_smaller_result"] is True
+
+
+def test_459_the_program_stands_at_ten_and_the_nine_are_stronger():
+    """The retraction, and what survives it."""
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as f
+
+    r = f()
+    assert r["the_headline_this_one_retracts"] == 454
+    assert r["the_program_now_stands_at"] == 10
+    assert r["the_nine_open_rows_are_open_at_every_seed_and_draw_count"] is True
+    assert r["so_that_finding_is_stronger_now_not_weaker"] is True
+    assert r["because_it_survived_a_test_the_closures_did_not"] is True
+    assert r["report_455_stands"] is True
+    assert r["report_456_stands_on_a_published_survival_series"] is True
+    assert r["the_measured_enhancement_is_still_measured"] is True
+    assert r["what_is_retracted_is_what_was_claimed_to_follow_from_it"] is True
+
+
+def test_459_the_procedural_lesson_and_its_limits():
+    """Estimated numbers failed; reported numbers held."""
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as f
+
+    r = f()
+    assert r["every_quantity_located_by_search_or_sampling_has_failed_a_repetition_test"] is True
+    assert r["every_quantity_read_off_a_fixed_configuration_has_held"] is True
+    assert r["the_distinction_is_estimated_against_reported"] is True
+    assert r["and_this_program_published_the_first_with_the_confidence_of_the_second"] is True
+    assert r["five_seeds_and_four_draw_counts_are_a_small_test"] is True
+    assert r["stability_across_what_was_tried_is_not_stability_in_general"] is True
+    assert r["the_drift_may_not_have_reached_its_end_state"] is True
+    assert r["and_confirming_seed_stability_is_weaker_than_confirming_correctness"] is True

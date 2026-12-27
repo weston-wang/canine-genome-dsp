@@ -43,3 +43,10 @@ The nine route keys are this platform's trait lattice, and completeness was cert
 > This report's claim of **five distinct values read noise as signal**; the eight rows resolve into **two
 > strata**, ≈0.64–0.69 and ≈0.92–0.95. The conclusion that the rows are not all identical survives, because
 > two strata is more than one. No qualitative conclusion moves.
+
+> **The headline of thirteen is retracted in report 459.** Re-deciding all 22 across five seeds splits them
+> **ten closed at every seed, nine open at every seed, and three seed-dependent** — and the three are exactly
+> the three report 454 claimed to close. The flipping **converges away from closure** (3/5 → 2/5 → 1/5 → 1/5
+> as draws rise) while controls hold 5/5, and at 1024 draws **seed 1, which ran every report in this arc,
+> leaves all three open. The program stands at 10 of 22.** The nine open rows are unaffected and the finding
+> about them is stronger, having survived a test the closures did not.

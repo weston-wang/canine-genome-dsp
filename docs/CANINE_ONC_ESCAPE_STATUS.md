@@ -14627,3 +14627,51 @@ The literal was replaced with the product of report 454 own two owned factors RA
 what the audit own history says to do with a genuine instance. So the detector-gap finding needs qualifying:
 the detectors CANNOT see that a published float is NOISE, but they CAN AND DID see that one was COPIED -- in
 the very report complaining about them.
+
+## Report 459 -- the headline did not survive its own seed
+
+RETRACTS REPORT 454 THREE CLOSURES AND THE HEADLINE OF THIRTEEN. Report 458 found one bisected threshold
+noise-dominated and recorded, as UNDONE WORK, that THE VERDICT ITSELF HAD NEVER BEEN TESTED THE SAME WAY --
+every run in this arc used ONE SEED. This report tests it. THE PROGRAM STANDS AT TEN OF TWENTY-TWO.
+
+WHAT THE TEST FOUND. Re-deciding all twenty-two rows across FIVE SEEDS splits them THREE WAYS, NOT TWO. CLOSED
+AT EVERY SEED, ten: cns tumour, CTVT, leukemia, lymphoma, multiple myeloma, osteosarcoma, phaeochromocytoma,
+pulmonary carcinoma, thyroid carcinoma, urothelial. OPEN AT EVERY SEED, nine: agasaca, gastric-intestinal,
+hemangiosarcoma, histiocytic sarcoma, mammary, MCT, melanoma, oral SCC, soft-tissue sarcoma. SEED-DEPENDENT,
+three: hepatocellular carcinoma, insulinoma, nasal carcinoma. THE THREE THAT DEPEND ON THE SEED ARE EXACTLY
+THE THREE REPORT 454 CLAIMED TO CLOSE -- the entire difference between ten and thirteen.
+
+AND IT CONVERGES THE WRONG WAY. The obvious defence is that the flipping is low-draw noise that settles once
+the simulation is run harder. IT SETTLES IN THE OPPOSITE DIRECTION: raising the draw count makes those three
+close LESS often, monotonically -- 3 of 5 at 96 draws, 2 of 5 at 256, 1 OF 5 AT 512 AND AT 1024 -- while three
+control rows that closed at every seed HOLD 5 OF 5 AT EVERY DRAW COUNT TRIED. So the three are NOT near-closed
+rows obscured by noise; THEY ARE OPEN ROWS THAT A COARSE SIMULATION OCCASIONALLY REPORTED AS CLOSED.
+
+AT THE MOST ACCURATE SETTING, THE ARC OWN SEED LEAVES THEM OPEN. At 1024 draws the single seed that still
+closes them is SEED 3. EVERY REPORT IN THIS ARC RAN AT SEED 1, AND AT 1024 DRAWS SEED 1 LEAVES ALL THREE OPEN.
+The closures were not even propped up by the seed the arc happened to use; they were propped up by THE DRAW
+COUNT BEING TOO LOW TO RESOLVE THE BOUNDARY THOSE ROWS SIT ON.
+
+WHY A BOOLEAN CONJUNCTION CAN MOVE AT ALL. Closure here is a conjunction over route traversal, and traversal is
+decided by SAMPLING TRAIT STATES. A row whose delivered kill sits FAR from every route boundary gives the same
+answer at any seed -- which is why ten rows are immovable and nine are immovably open. A row sitting ON a
+boundary is decided by WHICH STATES THE DRAW HAPPENS TO VISIT. Three rows sat on one, and the enhancement
+report 454 applied MOVED THEM ONTO IT RATHER THAN PAST IT. THE RIGHT READING OF REPORT 454 IS NOT THAT THE
+ULTRASOUND PATH CLOSED THREE ROWS; IT IS THAT IT MOVED THREE ROWS TO THE EDGE OF CLOSING, A REAL BUT SMALLER
+RESULT.
+
+WHAT THIS DOES AND DOES NOT CHANGE. RETRACTED: report 454 three closures, the headline of thirteen carried by
+reports 454 through 458, and report 457 arithmetic of thirteen closed against nine open. Report 455 constant
+recording 'the program stands at 13' is left in place as the historical record of what report 455 concluded,
+exactly as the withdrawn headlines of reports 434, 447 and 450 are left in place; REPORT 459 OWNS THE CURRENT
+FIGURE. UNCHANGED: the nine rows open at every seed are open at EVERY seed and EVERY draw count -- that
+finding is STRONGER now, not weaker, because it SURVIVED A TEST THE CLOSURES DID NOT. Report 455 requirement
+stands, being a leave-one-out over INTEGER VERDICT COUNTS at a fixed configuration. Report 456 negative result
+stands, resting on a PUBLISHED CANINE SURVIVAL SERIES rather than this simulation. And THE MEASURED ULTRASOUND
+ENHANCEMENT IS STILL MEASURED -- what is retracted is WHAT WAS CLAIMED TO FOLLOW FROM IT.
+
+THE PROCEDURAL LESSON. EVERY QUANTITY THIS ARC LOCATED BY SEARCH OR SAMPLING HAS NOW FAILED A REPETITION TEST:
+report 458 threshold moved by 0.080 across seeds, and this report headline moved by THREE ROWS. EVERY QUANTITY
+IT READ OFF A FIXED CONFIGURATION -- verdict counts, leave-one-out tallies, arm inventories -- HAS HELD. The
+distinction is not between important and unimportant numbers; it is between numbers a simulation ESTIMATES and
+numbers it REPORTS. THIS PROGRAM PUBLISHED THE FIRST KIND WITH THE CONFIDENCE OF THE SECOND.
