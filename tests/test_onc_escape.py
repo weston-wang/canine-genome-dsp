@@ -52193,3 +52193,102 @@ def test_459_the_procedural_lesson_and_its_limits():
     assert r["stability_across_what_was_tried_is_not_stability_in_general"] is True
     assert r["the_drift_may_not_have_reached_its_end_state"] is True
     assert r["and_confirming_seed_stability_is_weaker_than_confirming_correctness"] is True
+
+
+def test_460_it_prices_crossing_the_boundary_459_found():
+    """Access 0.505, a 1.53x enhancement over the primate baseline."""
+    from canine_onc.escape import the_forward_path_names_one_experiment as f
+    from canine_onc.escape import the_headline_did_not_survive_its_own_seed as prior
+
+    r = f()
+    assert prior()["a_row_on_a_boundary_is_decided_by_the_draw"] is True
+    assert r["report_459_showed_those_rows_sit_on_a_boundary"] is True
+    assert r["the_access_the_three_rows_need"] == 0.505
+    assert r["the_enhancement_the_three_rows_need"] == 1.53
+
+
+def test_460_the_span_does_not_saturate_at_five_seeds():
+    """Report 454's third claim falls: two factors fail, one passes."""
+    from canine_onc.escape import THE_ENHANCEMENT_AT_FIVE_SEEDS as seeds
+    from canine_onc.escape import the_forward_path_names_one_experiment as f
+
+    r = f()
+    assert seeds["canine_imaging_ten_beagles"] == 1
+    assert seeds["rabbit_drug_temozolomide"] == 1
+    assert seeds["rat_drug_temozolomide"] == 5
+    assert r["report_454_said_the_span_saturates"] is True
+    assert r["it_does_not_saturate_at_five_seeds"] is True
+    assert r["so_the_saturation_was_the_single_seed_artefact"] is True
+    assert r["factors_that_clear_it"] == ["rat_drug_temozolomide"]
+    assert r["and_it_is_not_the_canine_one"] is True
+
+
+def test_460_the_separating_axis_is_what_was_measured_not_species():
+    """The two drug measurements disagree with each other far more than with canine contrast."""
+    from canine_onc.escape import THE_MEASURED_ENHANCEMENT as e
+    from canine_onc.escape import WHAT_EACH_STUDY_ACTUALLY_MEASURED as what
+    from canine_onc.escape import the_forward_path_names_one_experiment as f
+
+    r = f()
+    assert "contrast" in what["canine_imaging_ten_beagles"]
+    assert "temozolomide itself" in what["rat_drug_temozolomide"]
+    assert "temozolomide itself" in what["rabbit_drug_temozolomide"]
+    drug_gap = abs(e["rat_temozolomide_csf_plasma"] - e["rabbit_temozolomide_tissue_plasma"])
+    contrast_gap = abs(
+        e["rabbit_temozolomide_tissue_plasma"] - e["canine_mri_contrast_ten_beagles"]
+    )
+    assert drug_gap > contrast_gap
+    assert r["and_the_two_drug_measurements_disagree_more_than_either_does_with_it"] is True
+    assert r["the_separating_axis_is_not_species"] is True
+    assert r["it_is_what_was_put_through_the_barrier"] is True
+    assert r["the_canine_number_estimates_a_different_question_accurately"] is True
+
+
+def test_460_the_experiment_is_named_and_buildable():
+    """Two published procedures nobody has run together in a dog."""
+    from canine_onc.escape import the_forward_path_names_one_experiment as f
+
+    r = f()
+    assert "temozolomide" in r["the_experiment"]
+    assert "cerebrospinal fluid" in r["the_experiment"]
+    assert "focused-ultrasound" in r["the_experiment"]
+    assert "mass spectrometry" in r["the_experiment"]
+    assert r["the_canine_procedure_is_published"] is True
+    assert r["the_assay_is_published_in_two_other_species"] is True
+    assert r["the_drug_is_licensed"] is True
+    assert r["it_is_the_combination_of_two_published_procedures"] is True
+    assert r["that_nobody_has_run_together_in_a_dog"] is True
+
+
+def test_460_the_result_is_decided_in_advance():
+    """Which makes it a test rather than a hope."""
+    from canine_onc.escape import the_forward_path_names_one_experiment as f
+
+    r = f()
+    assert r["rows_the_experiment_decides"] == 3
+    assert r["the_program_if_it_transfers"] == 13
+    assert r["the_program_on_canine_evidence"] == 10
+    assert r["the_program_if_it_transfers"] - r["the_program_on_canine_evidence"] == 3
+
+
+def test_460_the_honest_headline_is_conditional():
+    """Ten on canine evidence; thirteen if the rat drug enhancement transfers."""
+    from canine_onc.escape import the_forward_path_names_one_experiment as f
+
+    r = f()
+    assert r["the_honest_headline_is_conditional"] is True
+    assert r["a_closure_named_with_the_evidence_it_rests_on"] is True
+    assert r["and_a_prediction_stated_with_what_would_falsify_it"] is True
+
+
+def test_460_it_applies_its_predecessors_cautions_to_itself():
+    """The requirement is search-located and all three rows return one value."""
+    from canine_onc.escape import the_forward_path_names_one_experiment as f
+
+    r = f()
+    assert r["the_requirement_is_itself_located_by_search"] is True
+    assert r["so_read_it_as_about_half_and_about_a_half_again"] is True
+    assert r["all_three_rows_returning_one_requirement_is_the_templating_pattern"] is True
+    assert r["probably_one_requirement_reported_three_times"] is True
+    assert r["the_rat_factor_remains_transferred_evidence"] is True
+    assert r["and_an_experiment_being_buildable_is_not_one_having_been_built"] is True

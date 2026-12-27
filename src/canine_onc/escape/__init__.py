@@ -5026,6 +5026,11 @@ from canine_onc.escape.the_forward_path_is_measured_in_the_right_units import (
     THE_MEASURED_ENHANCEMENT,
     the_forward_path_is_measured_in_the_right_units,
 )
+from canine_onc.escape.the_forward_path_names_one_experiment import (
+    THE_ENHANCEMENT_AT_FIVE_SEEDS,
+    WHAT_EACH_STUDY_ACTUALLY_MEASURED,
+    the_forward_path_names_one_experiment,
+)
 from canine_onc.escape.the_forward_paths_cover_every_disease import (
     every_disease_forward_table,
     forward_paths_for_disease,
@@ -7140,6 +7145,7 @@ __all__ = [
     "THE_EIGHTH_TRANSFER_CLASS",
     "THE_EIGHTY_FIVE_DOG_ANCHOR",
     "THE_ENGAGER_CLASS_IS_REFUSED_AND_WHY",
+    "THE_ENHANCEMENT_AT_FIVE_SEEDS",
     "THE_ENRICHMENT_NEEDS_NO_FREE_FRACTION",
     "THE_ENTITIES",
     "THE_ENTRY_BLOCKER_BUYS_NOTHING",
@@ -7563,6 +7569,7 @@ __all__ = [
     "WEEKLY_INTERVAL_DAYS",
     "WHAT_A_RECORD_CANNOT_SETTLE",
     "WHAT_EACH_ROUTE_NEEDS",
+    "WHAT_EACH_STUDY_ACTUALLY_MEASURED",
     "WHAT_FINISHED_MEANS",
     "WHAT_MY_OWN_AGGREGATION_OVERCOUNTED",
     "WHAT_PROGRESSION_WINDOWS_ARE_GOOD_FOR",
@@ -9970,6 +9977,7 @@ __all__ = [
     "the_forward_path_for_the_unheld_route",
     "the_forward_path_is_a_specification",
     "the_forward_path_is_measured_in_the_right_units",
+    "the_forward_path_names_one_experiment",
     "the_forward_pricing_against_the_floors",
     "the_four_misfires_share_one_cause",
     "the_four_partial_mechanisms",

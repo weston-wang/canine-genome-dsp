@@ -14675,3 +14675,49 @@ report 458 threshold moved by 0.080 across seeds, and this report headline moved
 IT READ OFF A FIXED CONFIGURATION -- verdict counts, leave-one-out tallies, arm inventories -- HAS HELD. The
 distinction is not between important and unimportant numbers; it is between numbers a simulation ESTIMATES and
 numbers it REPORTS. THIS PROGRAM PUBLISHED THE FIRST KIND WITH THE CONFIDENCE OF THE SECOND.
+
+## Report 460 -- the forward path names one experiment
+
+Report 459 retracted three closures and showed those rows sit ON a route boundary. This report asks what would
+push them PAST it: ACCESS 0.505, A 1.53-TIMES ENHANCEMENT over the primate-measured baseline. Report 454
+already catalogued three measured enhancement factors. ONE OF THEM CLEARS THE REQUIREMENT. IT IS NOT THE
+CANINE ONE.
+
+A THIRD CLAIM OF REPORT 454 FALLS. Report 454 reported that all three measured factors close the same thirteen
+rows -- that the result SATURATES across a 1.43-times span. Re-tested at FIVE SEEDS and 1024 draws, THE SPAN
+DOES NOT SATURATE: canine imaging in ten beagles at 1.19x gives access 0.393 and closes 1 OF 5 SEEDS; rabbit
+drug temozolomide at 1.21x gives 0.399 and closes 1 OF 5; rat drug temozolomide at 1.70x gives 0.561 and
+closes 5 OF 5 FOR ALL THREE ROWS. The saturation was the SINGLE-SEED ARTEFACT.
+
+WHAT SEPARATES THE FACTORS IS NOT SPECIES -- IT IS WHAT WAS MEASURED. The temptation is to read this as rodent
+optimism against canine realism. THAT IS THE WRONG AXIS. The canine study measured MRI CONTRAST ENHANCEMENT in
+ten aged beagles -- a gadolinium chelate crossing an opened barrier. The rat and rabbit studies measured
+TEMOZOLOMIDE ITSELF, by mass spectrometry, in cerebrospinal fluid or tissue against plasma. A contrast agent
+and a cytotoxic are different molecules with different size and transport, so THE CANINE NUMBER IS NOT A LOW
+ESTIMATE OF THE DRUG QUESTION -- IT IS AN ACCURATE ESTIMATE OF A DIFFERENT QUESTION. And the two DRUG
+measurements disagree with EACH OTHER by 0.49 (1.21 against 1.70, same molecule, two species) while the rabbit
+drug figure sits 0.02 from the canine contrast figure: THE BETWEEN-STUDY SPREAD FOR ONE MOLECULE IS
+TWENTY-FOUR TIMES THE CONTRAST-VERSUS-DRUG DIFFERENCE, so attributing the gap to species is UNSUPPORTED BY
+THIS EVIDENCE.
+
+SO THE FORWARD PATH IS ONE EXPERIMENT, AND IT IS NAMEABLE: MEASURE TEMOZOLOMIDE IN CANINE CEREBROSPINAL FLUID
+AGAINST PLASMA, WITH AND WITHOUT FOCUSED-ULTRASOUND BARRIER OPENING, BY MASS SPECTROMETRY. Every component
+exists: the canine procedure is published in ten beagles with an intact barrier on follow-up imaging, the
+assay is published in two other species, and temozolomide is a licensed drug. THE EXPERIMENT IS NOT NOVEL
+PHYSICS; IT IS THE COMBINATION OF TWO PUBLISHED PROCEDURES THAT NOBODY HAS RUN TOGETHER IN A DOG. Its result
+decides three rows IN ADVANCE, which is what makes it A TEST RATHER THAN A HOPE: at or above 1.53x,
+hepatocellular carcinoma, insulinoma and nasal carcinoma close at five seeds and the program stands at
+THIRTEEN; below 1.53x those three stay open and the program stands at TEN.
+
+THE HONEST HEADLINE IS CONDITIONAL. TEN OF TWENTY-TWO CLOSE ON WHAT HAS BEEN MEASURED IN DOGS. THIRTEEN OF
+TWENTY-TWO CLOSE IF THE RAT-MEASURED DRUG ENHANCEMENT TRANSFERS. That is more informative than either bare
+number, and it is the form this repository own rules ask for: a closure NAMED WITH THE EVIDENCE IT RESTS ON,
+and a prediction STATED WITH WHAT WOULD FALSIFY IT.
+
+LIMITATIONS. The requirement of 0.505 is ITSELF LOCATED BY SEARCH -- the defect reports 458 and 459 found -- so
+read it as ABOUT HALF, needing ABOUT A HALF-AGAIN ENHANCEMENT. ALL THREE ROWS RETURNING THE IDENTICAL
+REQUIREMENT IS THE TEMPLATING PATTERN REPORT 458 DIAGNOSED in four other rows, and the same caution applies:
+PROBABLY ONE REQUIREMENT REPORTED THREE TIMES, NOT THREE FINDINGS. The rat factor remains TRANSFERRED evidence
+however well measured, and transfer across a barrier whose physiology differs between species is exactly the
+substitution this repository orthology rule exists to prevent. AND AN EXPERIMENT BEING BUILDABLE IS NOT AN
+EXPERIMENT HAVING BEEN BUILT.

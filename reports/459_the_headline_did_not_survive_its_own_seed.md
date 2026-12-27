@@ -45,3 +45,9 @@ Closure here is a conjunction over route traversal, and traversal is decided by 
 ## Limitations
 
 Five seeds and four draw counts are a small test; a row reported immovable here could still move at a seed not tried, and the honest claim is **stability across what was tried, not stability in general**. The monotone drift to 1 of 5 may not be the end state — 2048 draws were not run, and the three could reach 0 of 5. Nothing here re-derives the ten closures from scratch; it confirms they are **seed-stable at the configuration already published**, which is weaker than confirming they are right.
+
+> **Continued in report 460.** Those three rows need **access 0.505, a 1.53× enhancement**. Re-testing report
+> 454's three measured factors at the five-seed standard shows the span **does not saturate**: the canine
+> imaging factor (1.19×) and rabbit drug factor (1.21×) each close 1 of 5, while the rat drug factor (1.70×)
+> closes **5 of 5**. The separating axis is **what was measured** — contrast agent against drug — not species.
+> **The honest headline is conditional: 10 on canine evidence, 13 if the rat drug enhancement transfers.**

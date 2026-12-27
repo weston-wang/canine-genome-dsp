@@ -64,3 +64,9 @@ What the predicate's arithmetic does **not** do is change. The enhancement is tr
 > as draws rise) while controls hold 5/5, and at 1024 draws **seed 1, which ran every report in this arc,
 > leaves all three open. The program stands at 10 of 22.** The nine open rows are unaffected and the finding
 > about them is stronger, having survived a test the closures did not.
+
+> **The saturation claim is also retracted, in report 460.** At five seeds the three factors do **not** close
+> the same rows: canine 1.19× and rabbit 1.21× each close 1 of 5, rat 1.70× closes 5 of 5. The requirement is
+> **access 0.505 (1.53×)**, which the canine-measured factor does not reach. What survives is sharper than the
+> original claim — the three factors measured **different things** (contrast agent against drug), and the gap
+> names one buildable experiment.
