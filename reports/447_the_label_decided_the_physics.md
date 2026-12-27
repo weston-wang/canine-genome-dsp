@@ -51,3 +51,10 @@ Before the port the two disagreed in magnitude; after it they agree exactly. **A
 ## Limitations
 
 The effector kill is transferred across diseases, as above. Histiocytic sarcoma is a disease of **the very lineage a graft reconstitutes**, which cuts both ways and is not modelled here. **Graft-versus-host disease is a real hazard this lattice does not represent at all**, since it prices tumour kill and not host harm. Matched donors are a practical constraint the model does not carry. The conditioning field's 0.200/day was priced for a therapeutic local dose and the port keeps that number while widening the field — the rescue arm makes that survivable, not identical. The bulk of histiocytic sarcoma is often extraneural, so a sanctuary-directed fix addresses **the state the lattice says escapes, not necessarily the burden that kills the animal.** And the closure rests on a correction to this repository's own bookkeeping, **which is a reason to trust the other twenty-one less, not more**, until each arm's access is graded the way report 446 graded three of them.
+
+> **Headline retracted by report 448.** The all-22 count holds only under an access default that **25 of 69
+> arms inherited and no measurement supports**. Priced by this repository's own class map plus every named
+> chemistry or measured basis, **11 of 22 close** — and crediting those named bases moves the count by
+> exactly **one** row, so the reopening is not harsh grading: those closures rested on the default and
+> nothing else. The honest reading is a span of **11 to 22**, settled only by per-compound canine CNS
+> penetration data this repository does not hold.

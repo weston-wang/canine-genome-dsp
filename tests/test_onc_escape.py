@@ -50997,3 +50997,96 @@ def test_447_the_closure_is_graded_transferred_not_measured():
     assert r["graft_versus_host_disease_is_not_modelled"] is True
     assert r["it_prices_tumour_kill_and_not_host_harm"] is True
     assert r["a_reason_to_trust_the_other_twenty_one_less_not_more"] is True
+
+
+def test_448_the_inventory_arithmetic_closes():
+    """Sixty-nine arms, twenty graded by class, forty-nine not."""
+    from canine_onc.escape import THE_ACCESS_INVENTORY as inv
+    from canine_onc.escape import the_access_values_were_never_graded as f
+
+    r = f()
+    assert inv["carrying_a_class_value"] + inv["carrying_none"] == inv["distinct_arms"]
+    assert r["the_arithmetic_closes"] is True
+    assert inv["all_carrying_the_same_default"] < inv["carrying_none"]
+    assert inv["arms_whose_access_depends_on_the_file"] == 2
+
+
+def test_448_the_default_is_not_a_class_value():
+    """0.850 appears nowhere in the repository's own grounded map."""
+    from canine_onc.escape import PORTED_PARENCHYMAL_ACCESS as ported
+    from canine_onc.escape import the_access_values_were_never_graded as f
+
+    r = f()
+    assert r["the_inherited_default"] == 0.850
+    assert r["the_inherited_default"] not in ported.values()
+    assert r["it_is_not_a_class_value"] is True
+    assert r["report_447_defect_found_systematically"] is True
+
+
+def test_448_it_retracts_report_447():
+    """The all-22 claim does not survive grading."""
+    from canine_onc.escape import the_access_values_were_never_graded as f
+    from canine_onc.escape import the_label_decided_the_physics as g
+
+    r = f()
+    assert r["this_report_retracts"] == 447
+    assert r["the_claim_it_retracts"] is True
+    assert g()["all_twenty_two_close"] is True
+    assert r["report_447_named_this_audit_in_its_own_limitations"] is True
+    assert r["and_this_report_does_it"] is True
+
+
+def test_448_the_named_bases_change_almost_nothing():
+    """Crediting every chemistry and measured basis moves exactly one row."""
+    from canine_onc.escape import THE_COUNT_BY_GRADING as cnt
+    from canine_onc.escape import the_access_values_were_never_graded as f
+
+    r = f()
+    assert cnt["strict_class_map"] < cnt["with_every_named_basis"] < cnt["as_asserted"]
+    assert cnt["with_every_named_basis"] - cnt["strict_class_map"] == 1
+    assert r["rows_the_named_bases_move"] == 1
+    assert r["the_named_bases_change_almost_nothing"] is True
+    assert r["so_the_reopening_is_not_harsh_grading"] is True
+    assert r["those_closures_rest_on_the_default_and_nothing_else"] is True
+
+
+def test_448_the_counts_and_the_reopening_agree():
+    """Eleven close, eleven reopen, and they sum to the program."""
+    from canine_onc.escape import THE_COUNT_BY_GRADING as cnt
+    from canine_onc.escape import the_access_values_were_never_graded as f
+
+    r = f()
+    assert cnt["with_every_named_basis"] + r["rows_that_reopen"] == cnt["as_asserted"]
+    assert r["rows_that_reopen"] == 11
+    assert r["the_survivors_never_needed_the_sanctuary"] is True
+
+
+def test_448_what_it_does_and_does_not_claim():
+    """Not a claim about biology; a claim about this program's bookkeeping."""
+    from canine_onc.escape import THE_COUNT_BY_GRADING as cnt
+    from canine_onc.escape import the_access_values_were_never_graded as f
+
+    r = f()
+    assert r["it_does_not_say_those_rows_are_undurable"] is True
+    assert r["it_says_this_program_has_not_shown_them_durable"] is True
+    assert r["because_of_bookkeeping_rather_than_biology"] is True
+    assert r["the_honest_reading_is_a_span"] == (
+        cnt["with_every_named_basis"],
+        cnt["as_asserted"],
+    )
+    assert r["decided_by_per_compound_evidence_this_repository_does_not_hold"] is True
+
+
+def test_448_the_settling_measurement_needs_no_new_technology():
+    """Per-compound canine CNS penetration; one arm has it, twenty-five do not."""
+    from canine_onc.escape import THE_ACCESS_INVENTORY as inv
+    from canine_onc.escape import the_access_values_were_never_graded as f
+
+    r = f()
+    assert "per-compound canine" in r["the_measurement_that_would_settle_it"]
+    assert r["it_needs_no_new_technology"] is True
+    assert r["cytarabine_has_one"] is True
+    assert r["the_arms_carrying_the_default_have_none"] == inv["all_carrying_the_same_default"]
+    assert r["nobody_in_this_program_ever_went_and_looked"] is True
+    assert r["the_other_axes_were_not_graded_at_all"] is True
+    assert r["and_nothing_here_says_they_are_sound"] is True

@@ -14123,3 +14123,43 @@ AGAINST LEUKEMIA, and applying it to a histiocytic target is a CROSS-DISEASE TRA
 Under this project's grading a transferred quantity closes; it does not pretend to be measured. THE
 MEASUREMENT THAT WOULD UPGRADE IT: a graft-versus-histiocytic-sarcoma effect size in
 leucocyte-antigen-matched canine recipients.
+
+## Report 448 -- the access values were never graded
+
+THIS REPORT RETRACTS THE HEADLINE OF REPORT 447. All twenty-two rows close ONLY IF one accepts an access
+default that twenty-five arms inherited and NO MEASUREMENT SUPPORTS. Graded against this repository's own
+class map plus every named chemistry or measurement basis, ELEVEN OF TWENTY-TWO CLOSE.
+
+Report 446 graded three arms' access against pharmacology and found one wrong. Report 447 found a second,
+load-bearing one, and said in its own limitations that this was a reason to trust the other rows LESS
+rather than more. THIS REPORT DOES THE AUDIT IT NAMED.
+
+WHAT THE INVENTORY SHOWS. Sixty-nine distinct arms carry an access value across the twenty-two sets. TWENTY
+CARRY A VALUE FROM THIS REPOSITORY'S OWN GROUNDED CLASS MAP -- two in the compartment at 1.000 and eighteen
+local fields at 0.000. THE OTHER FORTY-NINE DO NOT. TWENTY-FIVE OF THOSE CARRY EXACTLY 0.850, WHICH IS NOT
+A CLASS VALUE AT ALL: IT IS A DEFAULT THEY INHERITED. Two arms carry DIFFERENT access depending on which
+disease's file they sit in -- carboplatin at 0.85 and 0.90 across five rows, lomustine at 0.45 and 0.85
+across two. THE SAME COMPOUND, TWO NUMBERS, DECIDED BY LOCATION -- report 447's defect found
+SYSTEMATICALLY.
+
+WHAT HAPPENS WHEN EVERY ARM IS PRICED BY ITS CLASS. As asserted, 22 of 22. Strict class map, 10 of 22.
+Class map plus every named chemistry or measured basis, 11 OF 22. CREDITING EVERY ARM THAT HAS A NAMED
+BASIS MOVES THE COUNT BY EXACTLY ONE ROW. So the twelve rows that reopen DO NOT REOPEN BECAUSE THE GRADING
+WAS HARSH ABOUT NITROSOUREAS OR STEROIDS -- THEY REOPEN BECAUSE THEIR CLOSURES REST ON AN UNGROUNDED
+DEFAULT AND NOTHING ELSE.
+
+WHICH ROWS SURVIVE. The eleven that hold never needed the sanctuary compartment: the five at a growth bar
+of 0.020, three more at 0.030, and the haematopoietic rows whose arms are grounded in physics or in
+measurement -- a whole-body field, and cytarabine. THE ROWS THAT FAIL ARE THE ONES WHOSE CONJUNCTION RAN
+THROUGH THE 0.850 DEFAULT.
+
+WHAT THIS DOES AND DOES NOT SAY. It does NOT say those twelve diseases are undurable. IT SAYS THIS PROGRAM
+HAS NOT SHOWN THEM DURABLE, and that the earlier count said otherwise BECAUSE OF BOOKKEEPING RATHER THAN
+BIOLOGY. The class map is itself a transfer from convection measurements, so 0.021 is as wrong for a
+nitrosourea as 0.850 was. THE HONEST READING IS A SPAN OF ELEVEN TO TWENTY-TWO.
+
+THE MEASUREMENT THAT WOULD SETTLE IT: PER-COMPOUND CANINE CENTRAL-NERVOUS-SYSTEM PENETRATION, cerebrospinal
+fluid or brain-to-plasma, for each agent in the catalogue. Cytarabine has one. THE TWENTY-FIVE ARMS
+CARRYING 0.850 HAVE NONE. This needs NO NEW TECHNOLOGY -- it is pharmacokinetics that either exists in the
+literature arm by arm or does not, and this report's finding is that NOBODY IN THIS PROGRAM EVER WENT AND
+LOOKED.
