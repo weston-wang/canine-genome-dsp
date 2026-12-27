@@ -63,3 +63,10 @@ And it adds a second route that needs **no device at all: treat the lesion when 
 ## Limitations
 
 Nineteen infusions, eleven in the small stratum, and **these are associations in published observational data, not a randomised comparison**: volume and coverage may both reflect tumour location, operability or case selection, none of which this analysis can separate. The volume split is at the series median — a choice made for balance, not from biology — and a different cut would move the stratum medians. **The correlation of −0.448 leaves most of the variance unexplained**, so volume is the strongest predictor available here and still not a strong one. All limitations of reports 439 and 440 are inherited, including that coverage is modelled as a uniform multiplier. **And the count stays at eighteen.**
+
+> **Extended by report 442.** The requirement restates as **placements with bounded overlap**, since
+> placements compose as one minus the product of the misses and the trial's real-time infusate imaging is
+> the instrument that lets a second placement be aimed at the first's miss. Multiple myeloma tolerates
+> **85.1%** overlap, melanoma **8.5%**, and **hemangiosarcoma is unreachable at two placements at any
+> overlap** — the independent maximum is 0.9100 against its 0.9278. Engine-verified: 0, 0 and 6 routes
+> open at k=2, hemangiosarcoma closing only at k=3.

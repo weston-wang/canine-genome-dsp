@@ -13838,3 +13838,40 @@ WHAT THIS DOES TO THE FORWARD PATH: report 440 named the authors' arborizing mul
 route. This report says WHERE THAT DEVICE HAS TO WIN -- NOT BY ADDING PORTS, which was already the
 response to large volume and did not work, BUT BY RAISING COVERAGE PER UNIT TARGET VOLUME. And it adds a
 second route needing NO DEVICE AT ALL: TREAT THE LESION WHEN IT IS SMALLER.
+
+## Report 442 — placements compose; overlap does not
+
+CLOSES NOTHING. THE COUNT STAYS AT 18 OF 22. The coverage requirement is better stated as a NUMBER OF
+PLACEMENTS WITH BOUNDED OVERLAP than as a single better placement, because placements compose and the
+trial already owns the instrument that makes them compose. Multiple myeloma tolerates up to 85 PER CENT
+overlap between two placements, melanoma tolerates 8.5, and HEMANGIOSARCOMA CANNOT BE REACHED BY TWO
+PLACEMENTS AT ANY OVERLAP WHATSOEVER.
+
+HOW PLACEMENTS COMPOSE: one minus the product of the misses. From the measured median -- k=1 0.7000, k=2
+0.9100, k=3 0.9730, k=4 0.9919. INDEPENDENCE IS LOAD-BEARING AND NOT FREE: two placements into the same
+mass overlap heavily, and overlapping volume is paid for twice.
+
+THE MECHANISM THAT COULD DELIVER INDEPENDENCE IS ALREADY IN THE TRIAL. Its central technique is serial
+intraoperative imaging of the infusate DURING delivery -- the distribution volume is visible as it grows
+against the target volume, in real time (PMID 32812637). AN OPERATOR WHO CAN SEE THE MISS CAN AIM THE
+NEXT PLACEMENT AT IT. That is the same instrument credited with raising coverage from a prior series'
+median of 28 per cent. Repeat convection has also been PERFORMED, twice, in this trial: placement pairs
+0.55 with 0.52, and 0.70 with 0.86, the latter composing independently to 0.9580. THOSE REPEATS WERE AT
+PROGRESSION, MONTHS APART, NOT PLANNED COMPLETION OF A MISS, so they show REPEATABILITY, NOT
+INDEPENDENCE. The distinction is not elided.
+
+THE OVERLAP EACH ROW TOLERATES: multiple myeloma needs 0.7312 and tolerates up to 85.1 per cent;
+melanoma needs 0.8922 and tolerates 8.5; hemangiosarcoma needs 0.9278 and is UNREACHABLE at two
+placements, the independent maximum being 0.9100. THAT SPREAD IS THE FINDING. Multiple myeloma's
+requirement is nearly free. Melanoma's demands deliberate miss-targeting. Hemangiosarcoma's is NOT AN
+OVERLAP PROBLEM AT ALL -- it needs THREE.
+
+VERIFIED ON THE ENGINE, NOT MERELY COMPARED. Composed coverage run back through the lattice: multiple
+myeloma 3 open at k=1, ZERO at k=2; melanoma 7 open at k=1, ZERO at k=2; hemangiosarcoma 7 open at k=1,
+SIX at k=2, ZERO at k=3. The engine reproduces the arithmetic bound exactly, hemangiosarcoma's failure at
+two placements included. THAT IS A CHECK ON THE MODEL, NOT EVIDENCE FOR IT.
+
+LIMITATIONS: THE OVERLAP HAS NEVER BEEN MEASURED in any canine series, so every tolerance is a
+REQUIREMENT, not a finding. Misses are CONTIGUOUS regions, not scattered events, and a contiguous miss is
+harder to re-target, SO THE TOLERANCES ARE OPTIMISTIC. Each additional placement is another craniectomy
+and anaesthesia, NOT PRICED in this model. The two repeats were at progression, and two is not a series.

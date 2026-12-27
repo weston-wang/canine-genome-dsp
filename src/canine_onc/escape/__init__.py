@@ -4487,6 +4487,11 @@ from canine_onc.escape.pheochromocytoma_program_arms import (
     PHEOCHROMOCYTOMA_ARMS,
     pheochromocytoma_arm_set,
 )
+from canine_onc.escape.placements_compose_overlap_does_not import (
+    THE_OVERLAP_EACH_ROW_TOLERATES,
+    THE_PLACEMENTS_EACH_ROW_NEEDS,
+    placements_compose_overlap_does_not,
+)
 from canine_onc.escape.premise_check import (
     ProgramComposition,
     analyse_program,
@@ -7179,6 +7184,7 @@ __all__ = [
     "THE_ORAL_REQUIREMENT",
     "THE_ORGAN_SIDE_SWEEP",
     "THE_ORONASAL_SEX_DISPARITY",
+    "THE_OVERLAP_EACH_ROW_TOLERATES",
     "THE_OVERSHOOT_IS_BOUNDED_NOT_A_FAILURE_TO_CLEAR",
     "THE_PAPER_DISAGREES_WITH_ITSELF",
     "THE_PATH_IS_VALIDATED_AND_DEPLOYED",
@@ -7187,6 +7193,7 @@ __all__ = [
     "THE_PHEOCHROMOCYTOMA_CITATION_WAS_NOT_SPECIFIC",
     "THE_PIVOT_REPORT_223_NAMED_IS_NOW_A_CONJUNCTION",
     "THE_PK_OBJECTION_DID_NOT_SURVIVE_THE_ARITHMETIC",
+    "THE_PLACEMENTS_EACH_ROW_NEEDS",
     "THE_PLACEMENTS_THAT_MET_IT",
     "THE_PLACEMENT_REQUIREMENT_BY_ROW",
     "THE_PLATFORM_ENUMERATION_IS_SHORT",
@@ -9057,6 +9064,7 @@ __all__ = [
     "pivot_pfs_ratio",
     "pivot_presenting_burden",
     "placement_refuses_the_disseminated_stratum",
+    "placements_compose_overlap_does_not",
     "plane_result",
     "plane_scan",
     "plasma_concentration_required_nm",

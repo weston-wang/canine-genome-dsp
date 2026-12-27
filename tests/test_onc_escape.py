@@ -50393,3 +50393,105 @@ def test_441_the_forward_path_is_redirected():
     assert "not by adding ports" in r["where_the_device_has_to_win"]
     assert "per unit target volume" in r["where_the_device_has_to_win"]
     assert r["a_second_route_needing_no_device"] == "treat the lesion when it is smaller"
+
+
+def test_442_placements_compose_from_the_measured_median():
+    """One minus the product of the misses, derived not restated."""
+    from canine_onc.escape import placements_compose_overlap_does_not as f
+    from canine_onc.escape import the_count_is_a_function_of_coverage as g
+
+    r = f()
+    c = g()["measured_median"]
+    comp = r["composed_coverage_by_placements"]
+    assert comp[1] == c
+    for k in (2, 3, 4):
+        assert abs(comp[k] - (1 - (1 - c) ** k)) < 1e-9
+    assert comp[1] < comp[2] < comp[3] < comp[4] < 1.0
+
+
+def test_442_independence_is_named_as_load_bearing():
+    """And the mechanism that could deliver it is the trial's own instrument."""
+    from canine_onc.escape import placements_compose_overlap_does_not as f
+
+    r = f()
+    assert r["independence_is_load_bearing"] is True
+    assert r["and_it_is_not_free"] is True
+    assert "paid for twice" in r["why"]
+    assert r["the_mechanism_is_already_in_the_trial"] is True
+    assert "intraoperative imaging" in r["what_it_is"]
+    assert r["an_operator_who_can_see_the_miss_can_aim_at_it"] is True
+    assert r["the_prior_series_median_it_improved_on"] == 0.28
+
+
+def test_442_repeatability_is_not_independence():
+    """Two repeats were performed, at progression, not as planned completion of a miss."""
+    from canine_onc.escape import placements_compose_overlap_does_not as f
+
+    r = f()
+    assert r["repeat_procedures_already_performed"] == 2
+    assert r["the_second_pair_composed_independently"] == 0.9580
+    assert r["but_those_repeats_were_at_progression_not_planned"] is True
+    assert r["so_they_show_repeatability_not_independence"] is True
+    assert r["the_distinction_is_not_elided"] is True
+
+
+def test_442_the_overlap_tolerances_separate_the_rows():
+    """Nearly unconstraining, tight, and impossible."""
+    from canine_onc.escape import THE_OVERLAP_EACH_ROW_TOLERATES as pub
+    from canine_onc.escape import placements_compose_overlap_does_not as f
+
+    r = f()
+    # Derived in the function, and the published dict must agree with it.
+    assert r["overlap_tolerated"] == pub
+    assert r["multiple_myeloma_tolerance_is_nearly_unconstraining"] is True
+    assert r["melanoma_tolerance_is_the_whole_difficulty"] is True
+    assert pub["multiple_myeloma"] > pub["melanoma"] * 9
+    assert pub["hemangiosarcoma"] is None
+
+
+def test_442_hemangiosarcoma_is_unreachable_at_two_placements():
+    """An arithmetic bound, not a contingency: the independent maximum is below its requirement."""
+    from canine_onc.escape import THE_COVERAGE_CRITICAL_REQUIREMENT as req
+    from canine_onc.escape import THE_PLACEMENTS_EACH_ROW_NEEDS as need
+    from canine_onc.escape import placements_compose_overlap_does_not as f
+
+    r = f()
+    assert r["hemangiosarcoma_unreachable_at_two"] is True
+    assert r["the_independent_maximum_at_two"] < req["hemangiosarcoma"]
+    assert r["which_is_below_its_requirement"] is True
+    assert need["hemangiosarcoma"] == 3
+    assert need["multiple_myeloma"] == need["melanoma"] == 2
+
+
+def test_442_the_engine_reproduces_the_bound():
+    """Composed coverage run back through the lattice, not merely compared."""
+    from canine_onc.escape import placements_compose_overlap_does_not as f
+
+    r = f()
+    assert r["engine_open_at_one_placement"] == {
+        "multiple_myeloma": 3,
+        "melanoma": 7,
+        "hemangiosarcoma": 7,
+    }
+    two = r["engine_open_at_two_placements"]
+    assert two["multiple_myeloma"] == 0
+    assert two["melanoma"] == 0
+    assert two["hemangiosarcoma"] == 6
+    assert r["engine_open_at_three_placements"]["hemangiosarcoma"] == 0
+    assert r["the_engine_reproduces_the_arithmetic_bound"] is True
+    assert r["that_is_a_check_on_the_model_not_evidence_for_it"] is True
+
+
+def test_442_it_closes_nothing_and_says_why():
+    """The overlap has never been measured, so every tolerance is a requirement."""
+    from canine_onc.escape import placements_compose_overlap_does_not as f
+
+    r = f()
+    assert r["closes_nothing"] is True
+    assert r["the_overlap_has_never_been_measured"] is True
+    assert r["so_every_tolerance_is_a_requirement_not_a_finding"] is True
+    assert r["misses_are_contiguous_not_scattered"] is True
+    assert r["so_the_tolerances_are_optimistic"] is True
+    assert r["each_placement_is_another_craniectomy"] is True
+    assert r["not_priced_in_this_model"] is True
+    assert r["the_count"] == 18
