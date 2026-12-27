@@ -14489,3 +14489,47 @@ established is THE SPECIFICATION it must meet, and that the specification is MOD
 arm class in the two rows where delivery exists. NO CANINE STUDY MEASURES STROMAL TARGET EXPRESSION ACROSS
 THESE NINE DISEASES, AND NONE MEASURES A PER-DAY KILL FOR A STROMA-DIRECTED RADIOLIGAND IN A DOG. THE PROGRAM
 STANDS AT THIRTEEN OF TWENTY-TWO.
+
+## Report 456 -- the candidate arm class is graded
+
+Report 455 produced a SPECIFICATION -- two independence properties and 0.15 per day -- and named an arm class
+that already meets it, restricted only by delivery. This report grades that candidate against three
+conditions. ONE IS MEASURED, ONE IS ABSENT, AND ONE IS MEASURED AND NEGATIVE.
+
+CONDITION ONE: DOES THE TARGET COMPARTMENT EXIST IN A DOG? MEASURED. RNA-sequencing of microdissected
+cancer-associated stroma against MATCHED NORMAL STROMA from 16 non-metastatic and 15 metastatic canine
+mammary carcinomas found 1438 DIFFERENTIALLY REGULATED GENES, with 132 separating metastatic from
+non-metastatic stroma and COL6A5, F5, GALNT3, CIT and MMP11 specifically raised in the metastatic case (PMID
+37391533, Ettlin 2023). Some of the strongest changes are CONSERVED ACROSS SPECIES in human fibroblasts
+activated by transforming growth factor beta. THIS IS CANINE, MEASURED, AND MATCHED-CONTROLLED. It is NOT a
+binding-site density: a radioligand delivered dose depends on target molecules per gram, and A TRANSCRIPT
+COUNT IS NOT THAT QUANTITY. CONSERVATION OF A PROGRAMME IS NOT CONSERVATION OF A BINDING SITE.
+
+CONDITION TWO: IS THERE A DELIVERY ROUTE THAT IS NOT TISSUE-SPECIFIC? ABSENT. Canine radionuclide therapy is
+established, but EVERY route in it is tissue-specific: iodide via the sodium-iodide symporter reaches THYROID
+CARCINOMA; MIBG via the noradrenaline transporter reaches PHAEOCHROMOCYTOMA; EDTMP via hydroxyapatite in
+mineralised bone reaches PRIMARY BONE TUMOURS. THREE ROUTES, THREE TISSUE SPECIFICITIES, NONE TUMOUR-AGNOSTIC.
+The nine open rows are soft-tissue and epithelial, so NOT ONE OF THE THREE REACHES THEM. The gap is not that
+the isotope is unavailable; it is that NOTHING CARRIES IT to a tumour that expresses neither transporter and
+is not bone.
+
+CONDITION THREE: DOES THE DELIVERED ARM BEAT A BASELINE? MEASURED, AND NEGATIVE. In 35 dogs with primary bone
+tumours given samarium-153 lexidronam at 37 MBq/kg, MEDIAN SURVIVAL WAS 100 DAYS AGAINST 134 DAYS for a
+historical cohort of 162 dogs treated by amputation alone -- NOT SIGNIFICANTLY DIFFERENT -- and the authors own
+conclusion is PALLIATION OF PAIN rather than tumour control, with 63 per cent showing improved lameness (PMID
+17571994, Barnard 2007). SO THE ARM CLASS WHOSE FLAG PROFILE SATISFIES REPORT 455 SPECIFICATION HAS, IN THE
+ONE CANINE SETTING WITH A SURVIVAL COMPARISON, FAILED TO BEAT THE CONVENTIONAL BASELINE. This repository
+retains a method only if it beats a baseline. RECORDED AS A NEGATIVE RESULT.
+
+WHAT THAT DOES AND DOES NOT INVALIDATE. It does NOT invalidate the flag profile: samarium-153 lexidronam is a
+palliative bone-seeking beta emitter whose dose is LIMITED BY MARROW, delivered to a tumour that had usually
+already metastasised, and the comparison is retrospective against a historical cohort. None of that argues
+that a double-strand break is effluxed or lineage-read. What it DOES do is MOVE THE BURDEN. Report 455 could
+be read as saying the hard part is delivery and the killing is solved. THE ONE MEASURED CANINE OUTCOME SAYS
+THE KILLING IS NOT SOLVED EITHER -- not because the mechanism is wrong, but because THE DELIVERABLE DOSE WAS
+NOT ENOUGH TO CHANGE SURVIVAL. THE SHARPENED FALSIFIER: not whether a radionuclide kills, but WHETHER A
+TUMOUR-AGNOSTIC ROUTE CAN SUSTAIN 0.15 PER DAY IN A SOFT-TISSUE CANINE TUMOUR WITHOUT MARROW TOXICITY, since
+marrow is what capped the one arm that was actually delivered.
+
+THE STANDING. ONE of three conditions is MEASURED, in ONE of the nine diseases. One is ABSENT. One is MEASURED
+AND NEGATIVE. THE PROGRAM STANDS AT THIRTEEN OF TWENTY-TWO AND THIS REPORT CLOSES NOTHING.

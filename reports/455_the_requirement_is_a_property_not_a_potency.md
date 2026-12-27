@@ -48,3 +48,10 @@ That is a pharmacological delivery problem, and it is the one stroma-directed ra
 ## Limitations
 
 The leave-one-out is run at 0.30/day on **one** added arm; a different rate or two added arms could shift which properties read as indispensable, and the method **cannot see a property that matters only in combination** with another. The two independence flags are **read from the catalogue, which asserts them** — for the radionuclide arms the mechanism supports them, but that is an argument, not a measurement. Treating "unreachable at 40/day" as structural assumes the bisection is **monotone in kill**, which holds for a sum of exponentials but is not proven here. And a stromal target **shifts** the escape question rather than removing it: a tumour can lose its stroma-dependence, **a route this universe does not currently enumerate.**
+
+> **Candidate graded in report 456, and this report's reading narrowed.** Of three conditions: the **target
+> compartment is MEASURED** in canine mammary carcinoma (1438 differentially regulated stromal genes against
+> matched normal, n=31); a **tumour-agnostic delivery route is ABSENT** (all three canine routes are
+> tissue-specific); and **beating a baseline is MEASURED AND NEGATIVE** — samarium-153 in 35 dogs gave 100 days
+> against 134 for amputation alone, not significantly different, the authors concluding palliation of pain.
+> **This report could be read as saying the killing is solved. The one measured canine outcome says it is not.**

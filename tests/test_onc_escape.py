@@ -51796,3 +51796,106 @@ def test_455_it_claims_a_specification_and_not_a_closure():
     assert r["monotonicity_in_kill_is_assumed_not_proven"] is True
     assert r["and_a_tumour_can_lose_its_stroma_dependence"] is True
     assert r["a_route_this_universe_does_not_enumerate"] is True
+
+
+def test_456_it_grades_the_candidate_455_named():
+    """Three conditions: one measured, one absent, one measured and negative."""
+    from canine_onc.escape import THE_THREE_CONDITIONS as cond
+    from canine_onc.escape import the_candidate_arm_class_is_graded as f
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as spec
+
+    r = f()
+    assert spec()["what_is_established_is_the_specification"] is True
+    assert r["and_named_a_candidate_restricted_only_by_delivery"] is True
+    assert len(cond) == 3
+    assert r["measured"] == 1
+    assert r["absent"] == 1
+    assert r["measured_and_negative"] == 1
+
+
+def test_456_the_target_compartment_is_measured_in_a_dog():
+    """Microdissected stroma against matched normal, 31 canine mammary carcinomas."""
+    from canine_onc.escape import the_candidate_arm_class_is_graded as f
+
+    r = f()
+    assert r["tumours_in_the_stromal_study"] == 31
+    assert r["genes_separating_stroma_from_normal"] == 1438
+    assert r["genes_separating_metastatic_stroma"] == 132
+    assert r["it_is_canine_measured_and_matched_controlled"] is True
+    assert r["but_a_transcript_count_is_not_a_binding_site_density"] is True
+    assert r["conservation_of_a_programme_is_not_conservation_of_a_binding_site"] is True
+
+
+def test_456_every_canine_delivery_route_is_tissue_specific():
+    """Three routes, three specificities, none reaching the nine open rows."""
+    from canine_onc.escape import THE_CANINE_DELIVERY_ROUTES as routes
+    from canine_onc.escape import the_candidate_arm_class_is_graded as f
+
+    r = f()
+    assert set(routes.values()) == {
+        "thyroid_carcinoma",
+        "pheochromocytoma",
+        "primary_bone_tumours",
+    }
+    assert r["three_routes_three_tissue_specificities"] is True
+    assert r["none_tumour_agnostic"] is True
+    assert r["and_the_nine_open_rows_are_soft_tissue_and_epithelial"] is True
+    assert r["so_not_one_of_the_three_reaches_them"] is True
+
+
+def test_456_the_delivered_arm_did_not_beat_its_baseline():
+    """35 dogs, 100 days against 134 for amputation alone -- recorded, not omitted."""
+    from canine_onc.escape import the_candidate_arm_class_is_graded as f
+
+    r = f()
+    assert r["dogs_in_the_samarium_series"] == 35
+    assert r["the_samarium_median_survival"] == 100
+    assert r["the_amputation_comparator"] == 134
+    assert r["dogs_in_the_comparator_cohort"] == 162
+    assert r["not_significantly_different"] is True
+    assert r["the_authors_conclusion_was_palliation_of_pain"] is True
+    assert r["lameness_improved_in_percent"] == 63
+    assert r["so_the_delivered_arm_did_not_beat_the_baseline"] is True
+    assert r["and_this_repository_retains_a_method_only_if_it_beats_one"] is True
+    assert r["recorded_as_a_negative_result"] is True
+
+
+def test_456_the_negative_result_does_not_invalidate_the_profile():
+    """A marrow-capped palliative bone agent is not an argument that a break is effluxed."""
+    from canine_onc.escape import the_candidate_arm_class_is_graded as f
+
+    r = f()
+    assert r["it_does_not_invalidate_the_flag_profile"] is True
+    assert r["because_the_agent_is_palliative_bone_seeking_and_marrow_capped"] is True
+    assert r["and_the_comparison_is_retrospective_against_a_historical_cohort"] is True
+    assert r["none_of_which_argues_a_break_is_effluxed_or_lineage_read"] is True
+
+
+def test_456_but_it_moves_the_burden_and_sharpens_the_falsifier():
+    """455 read as 'killing is solved'; the one measured outcome says otherwise."""
+    from canine_onc.escape import the_candidate_arm_class_is_graded as f
+
+    r = f()
+    assert r["but_it_moves_the_burden"] is True
+    assert r["report_455_could_be_read_as_saying_the_killing_is_solved"] is True
+    assert r["the_one_measured_canine_outcome_says_it_is_not"] is True
+    assert r["not_because_the_mechanism_is_wrong"] is True
+    assert r["but_because_the_deliverable_dose_did_not_change_survival"] is True
+    assert r["so_the_specification_must_carry_a_dose"] is True
+    assert "MARROW TOXICITY" in r["the_sharpened_falsifier"]
+
+
+def test_456_it_closes_nothing():
+    """One of three conditions measured, in one of nine diseases."""
+    from canine_onc.escape import the_candidate_arm_class_is_graded as f
+
+    r = f()
+    assert r["one_of_three_conditions_is_measured"] is True
+    assert r["in_one_of_the_nine_diseases"] is True
+    assert r["the_program_stands_at"] == 13
+    assert r["and_this_report_closes_nothing"] is True
+    assert r["the_stromal_measurement_is_in_mammary_alone"] is True
+    assert r["the_other_eight_have_no_equivalent"] is True
+    assert r["absence_of_a_fourth_route_in_this_search_is_weaker_than_in_fact"] is True
+    assert r["a_palliative_bone_agent_is_the_weakest_test_of_the_class"] is True
+    assert r["and_the_threshold_rests_on_modelled_rates"] is True

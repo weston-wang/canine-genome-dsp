@@ -4805,6 +4805,11 @@ from canine_onc.escape.the_bar_was_transferred_to_the_wrong_trial import (
     THE_REINVERTED_KILL,
     the_bar_was_transferred_to_the_wrong_trial,
 )
+from canine_onc.escape.the_candidate_arm_class_is_graded import (
+    THE_CANINE_DELIVERY_ROUTES,
+    THE_THREE_CONDITIONS,
+    the_candidate_arm_class_is_graded,
+)
 from canine_onc.escape.the_canine_trials_decide_against_closure import (
     THE_CANINE_CHECKPOINT_TRIALS,
     the_canine_trials_decide_against_closure,
@@ -7032,6 +7037,7 @@ __all__ = [
     "THE_CANINE_CHECKPOINT_TRIALS",
     "THE_CANINE_CYTARABINE_SERIES",
     "THE_CANINE_DATUM_IS_IN_THE_PACKAGE_AND_UNCITED",
+    "THE_CANINE_DELIVERY_ROUTES",
     "THE_CAP_IS_NOT_WRONG_IT_IS_UNAPPLIED_ACROSS_REPETITION",
     "THE_CARCINOMA_ROWS_AT_CLOSE",
     "THE_CARRIED_ROUTE_IS_WITHDRAWN_FOR_THIS_AGENT",
@@ -7410,6 +7416,7 @@ __all__ = [
     "THE_SYSTEMIC_BASELINE_IS_MEASURED_NOT_ABSENT",
     "THE_THIRD_READING_OF_THE_COROLLARY",
     "THE_THREE_ARM_TRIAL",
+    "THE_THREE_CONDITIONS",
     "THE_THREE_MEASUREMENTS_COHERE",
     "THE_THREE_SURVIVAL_COHORTS",
     "THE_TOXICITY_PAPER_FIXES_NO_CEILING",
@@ -9741,6 +9748,7 @@ __all__ = [
     "the_burden_axis_is_circular",
     "the_bypass_requires_the_cells_in_a_dish",
     "the_cancellation_identity",
+    "the_candidate_arm_class_is_graded",
     "the_canine_arm_refutes_the_opsonin_premise",
     "the_canine_fc_constructs",
     "the_canine_refutation",
