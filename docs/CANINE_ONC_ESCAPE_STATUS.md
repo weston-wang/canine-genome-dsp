@@ -13875,3 +13875,48 @@ LIMITATIONS: THE OVERLAP HAS NEVER BEEN MEASURED in any canine series, so every 
 REQUIREMENT, not a finding. Misses are CONTIGUOUS regions, not scattered events, and a contiguous miss is
 harder to re-target, SO THE TOLERANCES ARE OPTIMISTIC. Each additional placement is another craniectomy
 and anaesthesia, NOT PRICED in this model. The two repeats were at progression, and two is not a series.
+
+## Report 443 — two readings of one trial
+
+THE EIGHTEEN CLOSED ROWS ARE UNAFFECTED. THE FOUR REMAINING ROWS BECOME UNDETERMINED, NOT OPEN.
+
+Reports 439 to 442 parameterise the SAME TRIAL TWO WAYS AT ONCE, and the two ways are MUTUALLY INFEASIBLE
+against that trial's own numbers. Report 435 inverted a WHOLE-TUMOUR volume reduction into a per-day kill
+by adding back the growth bar; reports 439 to 442 then modelled coverage as a multiplier, implying an
+uncovered fraction growing untreated. At the trial's own medians -- coverage 0.70, reduction 42 per cent
+at 42 days, bar 0.030/day -- the uncovered remnant alone comes to 1.0576 against an observed WHOLE-tumour
+volume of 0.5800. THE REMNANT ALONE EXCEEDS THE OBSERVED TOTAL BY 1.82 TIMES. No value of the kill
+reconciles them, because the kill only reduces the other term. THE PARAMETERISATION IS INFEASIBLE, AND IT
+IS MINE.
+
+TWO RESOLUTIONS, BOTH FROM THE SAME PAPER: either the uncovered remnant grows far slower than the bar
+(feasibility requires 0.0157/day or less, 1.91 times below it), or THE KILLED VOLUME EXTENDS BEYOND THE
+MEASURED COVERAGE -- which the paper reports directly, the two longest progression-free survivals being in
+dogs whose distribution volume extended BEYOND the imaging-defined lesion, with a modified phenotype at
+the infusion margin and Ki-67 falling from 18 per cent to 1.
+
+THE BRACKET, taking the covered volume as completely killed and inverting each observation for EFFECTIVE
+coverage: median reduction 42 per cent gives 0.8355; median partial responder 79 per cent gives 0.9404;
+best observed 94 per cent gives 0.9830. LOWER READING = reports 439 to 442, imaged coverage 0.7000 with a
+uniform inverted kill. UPPER READING = complete kill inside 0.8355 at the median.
+
+ALL FOUR REMAINING ROWS FLIP ACROSS IT. Under the UPPER reading multiple myeloma, melanoma,
+hemangiosarcoma and histiocytic sarcoma ALL CLOSE at every coverage including the imaged median. Under the
+LOWER reading only multiple myeloma closes at the implied median, melanoma and hemangiosarcoma need the
+best observed, and HISTIOCYTIC SARCOMA NEVER CLOSES AT ALL. THE VERDICT ON EVERY ONE OF THE FOUR IS
+DECIDED BY THE READING, NOT BY THE DATA.
+
+THE EIGHTEEN ARE UNAFFECTED: the nine systemic closures never used the catheter, and the nine through it
+need coverage of 0.40 to 0.60, BELOW BOTH ENDS of the bracket.
+
+WHICH READING THE EVIDENCE FAVOURS: the UPPER, on the published necropsy description -- necrosis MAPPED TO
+THE INFUSION IMAGE MASKS, SHARP TRANSITIONS to viable untreated tumour, and no necrosis in infused normal
+brain. That is the two-compartment picture in exactly those terms. IT IS STILL A QUALITATIVE HISTOLOGICAL
+DESCRIPTION AND NOT A QUANTIFIED NECROTIC FRACTION, so the four rows are UNDETERMINED AND NOT PROMOTED.
+Promoting them on a description that points the right way, without the number, would be the same
+substitution recorded five times already.
+
+THE MEASUREMENT THAT WOULD SETTLE IT: NECROPSY MORPHOMETRY -- the necrotic fraction of the target volume
+against the infused fraction, in the same animals. NO NEW DEVICE, DRUG OR PROCEDURE: THE NECROPSIES WERE
+PERFORMED, IN SEVEN DOGS OF THIS TRIAL, AND REPORTED IN WORDS RATHER THAN IN A NUMBER. The cheapest open
+question in the program, AND IT DECIDES FOUR DISEASES.

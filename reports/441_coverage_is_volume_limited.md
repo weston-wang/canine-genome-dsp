@@ -70,3 +70,11 @@ Nineteen infusions, eleven in the small stratum, and **these are associations in
 > **85.1%** overlap, melanoma **8.5%**, and **hemangiosarcoma is unreachable at two placements at any
 > overlap** — the independent maximum is 0.9100 against its 0.9278. Engine-verified: 0, 0 and 6 routes
 > open at k=2, hemangiosarcoma closing only at k=3.
+
+> **Corrected by report 443.** This report prices the uncovered remnant at the growth bar while taking the
+> delivered kill from a **whole-tumour** volume inversion. At the trial's own medians those two together
+> give an uncovered remnant of 1.0576 against an observed total volume of 0.5800 — **the remnant alone
+> exceeds the observed whole tumour by 1.82×**, and no kill value reconciles them. The feasible readings
+> form a bracket (effective coverage 0.70 to 0.8355 at the median), and **all four rows left open here
+> flip across it**: under the upper reading all four close at every coverage. They are **undetermined,
+> not open.** The eighteen closed rows need 0.40–0.60 and survive both ends.

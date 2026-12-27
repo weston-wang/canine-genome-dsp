@@ -50495,3 +50495,112 @@ def test_442_it_closes_nothing_and_says_why():
     assert r["each_placement_is_another_craniectomy"] is True
     assert r["not_priced_in_this_model"] is True
     assert r["the_count"] == 18
+
+
+def test_443_the_parameterisation_is_infeasible():
+    """The uncovered remnant alone exceeds the observed whole-tumour volume."""
+    import math
+
+    from canine_onc.escape import the_count_is_a_function_of_coverage as g
+    from canine_onc.escape import two_readings_of_one_trial as f
+
+    r = f()
+    assert r["the_parameterisation_was_mine"] is True
+    assert r["no_kill_value_reconciles_them"] is True
+    assert r["because_the_kill_only_reduces_the_other_term"] is True
+    # Recompute the infeasibility rather than trusting the stored figure.
+    c = g()["measured_median"]
+    remnant = (1 - c) * math.exp(0.030 * 42.0)
+    observed = 1 - 0.42
+    assert remnant > observed
+    assert abs(remnant / observed - r["the_remnant_exceeds_the_observed_total_by"]) < 0.01
+
+
+def test_443_the_feasible_growth_is_half_the_bar():
+    """Feasibility requires 0.0157/day, 1.91x below the bar used throughout."""
+    from canine_onc.escape import two_readings_of_one_trial as f
+
+    r = f()
+    assert r["the_fastest_feasible_growth"] == 0.01570
+    assert r["times_below_the_bar_used"] == 1.91
+    assert r["the_other_resolution"] == "the killed volume extends beyond the measured coverage"
+    assert r["the_paper_reports_it_directly"] is True
+
+
+def test_443_the_bracket_is_ordered_and_derived():
+    """Effective coverage rises with the observed reduction."""
+    import math
+
+    from canine_onc.escape import THE_EFFECTIVE_COVERAGE_IMPLIED as eff
+    from canine_onc.escape import two_readings_of_one_trial as f
+
+    r = f()
+    vals = [
+        eff["at_the_median_reduction"],
+        eff["at_the_median_partial_responder"],
+        eff["at_the_best_observed"],
+    ]
+    assert vals == sorted(vals)
+    assert all(v < 1.0 for v in vals)
+    # Each inverts its observation under complete kill in the covered volume.
+    for red, key in ((0.42, "at_the_median_reduction"), (0.94, "at_the_best_observed")):
+        assert abs(eff[key] - (1 - (1 - red) / math.exp(0.030 * 42.0))) < 1e-3
+    assert r["the_upper_reading"] > r["the_lower_reading"]
+
+
+def test_443_all_four_rows_flip_across_the_bracket():
+    """Every undetermined row is decided by the reading, not by the data."""
+    from canine_onc.escape import THE_VERDICT_UNDER_EACH_READING as v
+    from canine_onc.escape import two_readings_of_one_trial as f
+
+    r = f()
+    up, low = v["upper_reading"], v["lower_reading"]
+    assert set(up) == set(low)
+    assert all(n == 0 for n in up.values())
+    assert all(n > 0 for n in low.values())
+    assert r["all_four_close_under_the_upper_reading"] is True
+    assert r["only_the_reading_decides_them"] is True
+    assert len(r["rows_that_flip"]) == 4
+    assert "histiocytic_sarcoma" in r["rows_that_flip"]
+
+
+def test_443_the_eighteen_are_unaffected():
+    """Every closed row sits below both ends of the bracket."""
+    from canine_onc.escape import THE_PLACEMENT_REQUIREMENT_BY_ROW as grid
+    from canine_onc.escape import two_readings_of_one_trial as f
+
+    r = f()
+    assert r["the_eighteen_survive_both_ends"] is True
+    assert r["rows_unaffected"] == 18
+    # The nine closed through the catheter all need 0.60 or less.
+    closed = [v for v in grid.values() if v <= 0.60]
+    assert len(closed) == 9
+    assert max(closed) <= r["the_lower_reading"]
+    assert max(closed) <= r["the_upper_reading"]
+
+
+def test_443_the_favoured_reading_is_still_not_promoted():
+    """Histology points one way; a description is not a quantified fraction."""
+    from canine_onc.escape import two_readings_of_one_trial as f
+
+    r = f()
+    assert r["which_reading_the_evidence_favours"] == "upper"
+    assert "infusion image masks" in r["on_what"]
+    assert r["but_it_is_qualitative_not_a_quantified_necrotic_fraction"] is True
+    assert r["so_the_four_are_undetermined_not_promoted"] is True
+    assert r["promoting_them_would_be_the_same_substitution"] is True
+    assert r["instances_recorded_before_this_one"] == 5
+    assert r["neither_end_of_the_bracket_is_clean"] is True
+
+
+def test_443_the_settling_measurement_is_named_and_cheap():
+    """Necropsy morphometry, already performed in seven dogs, never quantified."""
+    from canine_onc.escape import two_readings_of_one_trial as f
+
+    r = f()
+    assert "necrotic fraction" in r["the_measurement_that_would_settle_it"]
+    assert r["it_needs_no_new_device_drug_or_procedure"] is True
+    assert r["the_necropsies_were_performed"] == 7
+    assert r["and_reported_in_words_rather_than_a_number"] is True
+    assert r["the_cheapest_open_question_in_the_program"] is True
+    assert r["and_it_decides_four_diseases"] is True

@@ -5635,6 +5635,11 @@ from canine_onc.escape.twenty_one_of_twenty_two import (
     LateMedianAnchor,
     twenty_one_of_twenty_two,
 )
+from canine_onc.escape.two_readings_of_one_trial import (
+    THE_EFFECTIVE_COVERAGE_IMPLIED,
+    THE_VERDICT_UNDER_EACH_READING,
+    two_readings_of_one_trial,
+)
 from canine_onc.escape.typed_constant_shape_audit import (
     AN_UNRESOLVED_SHAPE_IS_AN_ADMISSION,
     CONCATENATION_IS_NOT_ARITHMETIC,
@@ -7029,6 +7034,7 @@ __all__ = [
     "THE_DOCUMENTED_AXES",
     "THE_DOSE_SURVIVAL_CORRELATION_IS_IMMORTAL_TIME",
     "THE_EDGE_HAS_STERIC_HEADROOM",
+    "THE_EFFECTIVE_COVERAGE_IMPLIED",
     "THE_EFFECTOR_IS_CANINE_AND_IN_THE_RIGHT_COMPARTMENT",
     "THE_EIGHTH_TRANSFER_CLASS",
     "THE_EIGHTY_FIVE_DOG_ANCHOR",
@@ -7350,6 +7356,7 @@ __all__ = [
     "THE_VERDICT_IS_BAR_INSENSITIVE",
     "THE_VERDICT_IS_NOT_RESOLVABLE_AT_THIS_COHORT_SIZE",
     "THE_VERDICT_IS_NOT_THE_PROBABILITY",
+    "THE_VERDICT_UNDER_EACH_READING",
     "THE_VOLUME_DEBT_IS_DISCHARGED",
     "THE_VOLUME_STRATA",
     "THE_WEB_LEADS_FAILED_VERIFICATION",
@@ -10270,6 +10277,7 @@ __all__ = [
     "two_of_l6s_three_grounds_are_one_ground",
     "two_phase_schedule",
     "two_point_mixture",
+    "two_readings_of_one_trial",
     "uncapped_class_claim",
     "uncapped_node_threshold",
     "uncoverable_routes",

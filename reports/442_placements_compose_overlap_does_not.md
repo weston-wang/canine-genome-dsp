@@ -52,3 +52,11 @@ It does not close a row. What it changes is the **shape** of the remaining requi
 ## Limitations
 
 **The overlap has never been measured** in any canine series, so every tolerance here is a *requirement*, not a finding. The composition treats misses as independent events over a burden, which simplifies a geometric problem — **real misses are contiguous regions, and a contiguous miss is harder to re-target than a scattered one, so these tolerances are optimistic.** Each additional placement is **another craniectomy and anaesthesia, which this model does not price at all.** The two repeat procedures in the trial were at progression rather than planned, and two is not a series. The composed coverage is fed back as a single uniform multiplier, inheriting that limitation from report 439 intact. **And the count is unchanged.**
+
+> **Corrected by report 443.** This report prices the uncovered remnant at the growth bar while taking the
+> delivered kill from a **whole-tumour** volume inversion. At the trial's own medians those two together
+> give an uncovered remnant of 1.0576 against an observed total volume of 0.5800 — **the remnant alone
+> exceeds the observed whole tumour by 1.82×**, and no kill value reconciles them. The feasible readings
+> form a bracket (effective coverage 0.70 to 0.8355 at the median), and **all four rows left open here
+> flip across it**: under the upper reading all four close at every coverage. They are **undetermined,
+> not open.** The eighteen closed rows need 0.40–0.60 and survive both ends.
