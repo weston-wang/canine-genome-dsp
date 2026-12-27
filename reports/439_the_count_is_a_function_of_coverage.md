@@ -70,3 +70,10 @@ The requirements are bisected on a coarse grid at 96 draws and one seed; treat t
 > a series where **8 of 19 infusions were low-grade glioma**. Every kill inverted with it falls 15–33%:
 > **hemangiosarcoma's closure is withdrawn** (0.08269 against 0.0900, short by 1.09×) and **six of the nine
 > catheter closures reopen**. The count is a bracket: **12 to 18**.
+
+> **Scope corrected by report 446.** The counts here come from the **generic** grounded probe, which forces
+> every systemic arm to one ported small-molecule parenchymal access (0.021). That figure **understates a
+> measured canine quantity by 43×** — cytarabine's CSF:serum in dogs is 0.54–1.2, and the arm set's 0.900
+> already sat inside it. On the per-disease arm sets, **lymphoma, leukemia and hemangiosarcoma all close**.
+> **Twenty-one of twenty-two close; histiocytic sarcoma alone remains open**, and its open routes persist at
+> full access, so they are not a delivery problem.

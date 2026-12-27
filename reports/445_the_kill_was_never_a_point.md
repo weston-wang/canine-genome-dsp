@@ -58,3 +58,10 @@ An earlier draft of this report's status entry recorded "closed 18, open 2", whi
 | every 10 days | 20 | **2** — leukemia, histiocytic sarcoma | **none, in either species** |
 
 **The honest single number is eighteen**, because it is the largest count reachable at a spacing a demonstrated platform supports. The two that close at *no* tested spacing are leukemia and histiocytic sarcoma. Reporting 18 and 2 together implied a spacing at which both hold, and there is none.
+
+> **Scope corrected by report 446.** The counts here come from the **generic** grounded probe, which forces
+> every systemic arm to one ported small-molecule parenchymal access (0.021). That figure **understates a
+> measured canine quantity by 43×** — cytarabine's CSF:serum in dogs is 0.54–1.2, and the arm set's 0.900
+> already sat inside it. On the per-disease arm sets, **lymphoma, leukemia and hemangiosarcoma all close**.
+> **Twenty-one of twenty-two close; histiocytic sarcoma alone remains open**, and its open routes persist at
+> full access, so they are not a delivery problem.

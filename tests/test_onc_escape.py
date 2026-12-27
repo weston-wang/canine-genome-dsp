@@ -50810,3 +50810,97 @@ def test_445_the_csf_route_kill_is_not_transferred():
     assert r["transferring_the_convection_figure_would_be_the_same_substitution"] is True
     assert r["so_they_are_reported_open_with_the_route_named"] is True
     assert r["nothing_here_is_a_new_measurement"] is True
+
+
+def test_446_the_probe_overrode_a_measured_canine_quantity():
+    """Cytarabine's asserted access was already inside the measured canine span."""
+    from canine_onc.escape import THE_MEASURED_CANINE_CSF_PENETRATION as span
+    from canine_onc.escape import the_probe_understated_a_measured_quantity as f
+
+    r = f()
+    lo, hi = span["low"], span["high"]
+    assert lo < hi
+    assert r["measured_canine_span"] == (lo, hi)
+    assert lo <= r["the_arm_set_asserts"] <= hi
+    assert r["which_falls_inside_the_measured_span"] is True
+    assert r["it_was_already_grounded"] is True
+    assert r["the_probe_over_corrected"] is True
+    assert r["it_was_built_to_correct_an_over_generous_assumption"] is True
+
+
+def test_446_the_understatement_is_derived_from_the_owner():
+    """The factor comes from the ported anchor, which this module does not redeclare."""
+    from canine_onc.escape import PORTED_PARENCHYMAL_ACCESS as ported
+    from canine_onc.escape import the_probe_understated_a_measured_quantity as f
+
+    r = f()
+    assert r["the_probe_replaced_it_with"] == ported["small_molecule"]
+    factor = r["the_arm_set_asserts"] / r["the_probe_replaced_it_with"]
+    assert abs(factor - r["how_far_it_understated_it"]) < 1.0
+
+
+def test_446_three_of_the_four_were_artefacts():
+    """Lymphoma, leukemia and hemangiosarcoma close on their own arm sets."""
+    from canine_onc.escape import the_probe_understated_a_measured_quantity as f
+
+    r = f()
+    assert r["rows_the_probe_left_open"] == 4
+    assert r["rows_that_were_artefacts_of_the_probe"] == 3
+    rows = r["which_ones_close_on_their_own_arm_sets"]
+    assert len(rows) == 3
+    assert set(rows) == {"lymphoma", "leukemia", "hemangiosarcoma"}
+    assert r["the_one_still_open"] not in rows
+
+
+def test_446_the_access_defect_is_real():
+    """Two arms assert the same access with opposite pharmacology."""
+    from canine_onc.escape import THE_ACCESS_AUDIT as audit
+    from canine_onc.escape import the_probe_understated_a_measured_quantity as f
+
+    r = f()
+    assert set(audit) == {"cytarabine", "lomustine", "doxorubicin"}
+    assert "grounded" in audit["cytarabine"]
+    assert "no canine measurement" in audit["lomustine"]
+    assert "unsupported" in audit["doxorubicin"]
+    assert r["doxorubicin_and_lomustine_assert_the_same"] == 0.850
+    assert r["with_opposite_pharmacology"] is True
+    assert r["the_house_substitution_inside_my_own_arm_sets"] is True
+    assert r["not_in_a_cited_figure"] is True
+
+
+def test_446_but_the_defect_is_not_load_bearing():
+    """A negative result, which this project treats as first-class."""
+    from canine_onc.escape import the_probe_understated_a_measured_quantity as f
+
+    r = f()
+    assert r["correcting_doxorubicin_changes_neither_verdict"] is True
+    assert r["so_the_defect_is_real_but_not_load_bearing"] is True
+    assert r["recorded_as_a_negative_result"] is True
+
+
+def test_446_twenty_one_close_and_one_remains():
+    """Histiocytic sarcoma alone, at the highest bar in the program."""
+    from canine_onc.escape import the_probe_understated_a_measured_quantity as f
+    from canine_onc.escape.simulation_derived_closure import growth_bar_for
+
+    r = f()
+    assert r["closed_on_the_per_disease_sets"] == 21
+    assert r["the_one_still_open"] == "histiocytic_sarcoma"
+    assert r["closed_on_the_per_disease_sets"] + 1 == 22
+    assert len(r["its_open_routes"]) == 6
+    assert r["of_its_routes_in_all"] == 9
+    assert r["its_growth_bar"] == growth_bar_for("histiocytic_sarcoma")
+    assert r["it_is_the_highest_in_the_program"] is True
+
+
+def test_446_its_blocker_is_not_delivery():
+    """The open routes persist at full access, so access is not what holds them."""
+    import math
+
+    from canine_onc.escape import the_probe_understated_a_measured_quantity as f
+
+    r = f()
+    assert r["its_open_routes_are_not_a_delivery_problem"] is True
+    assert r["they_persist_at_full_access"] is True
+    # The stated doubling follows from the bar.
+    assert abs(math.log(2) / r["its_growth_bar"] - r["its_doubling"]) < 0.1

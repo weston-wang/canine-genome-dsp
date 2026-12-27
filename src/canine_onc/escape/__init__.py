@@ -5356,6 +5356,11 @@ from canine_onc.escape.the_prediction_took_a_hit import (
     ProgressionCase,
     the_prediction_took_a_hit,
 )
+from canine_onc.escape.the_probe_understated_a_measured_quantity import (
+    THE_ACCESS_AUDIT,
+    THE_MEASURED_CANINE_CSF_PENETRATION,
+    the_probe_understated_a_measured_quantity,
+)
 from canine_onc.escape.the_propagation_objective_is_decision_relevant_but_unvalidated import (
     compare_objective_to_baseline,
     one_hop_baseline_complementarity,
@@ -6912,6 +6917,7 @@ __all__ = [
     "THE_ABSOLUTE_LEVEL_IS_A_RATIO_REQUIREMENT_NOT_AN_ASSAY",
     "THE_ACCESSIBLE_INSTRUMENTS_ARE_EXHAUSTED",
     "THE_ACCESSIBLE_SUBCOMPARTMENT_WAS_NOT_SERVED_EITHER",
+    "THE_ACCESS_AUDIT",
     "THE_ACTIVATING_LIGAND_IS_HOMOTYPIC",
     "THE_ACTIVATION_DID_NOT_ALTER_JAM_A",
     "THE_ADDITIVITY_DEFENCE_PRESUPPOSES_BOTH_ARMS_KILL",
@@ -7162,6 +7168,7 @@ __all__ = [
     "THE_MARGINAL_AGENTS_MARGIN_IS_NOT_THE_PROGRAMMES",
     "THE_MARGIN_IS_BELOW_THE_SAMPLING_NOISE",
     "THE_MARKING_IS_A_PROPERTY_OF_SURVIVORS",
+    "THE_MEASURED_CANINE_CSF_PENETRATION",
     "THE_MEASURED_INTRAPARENCHYMAL_KILL",
     "THE_MEASURED_STRUCTURE_ELIMINATES_THE_FAVOURABLE_BRANCH",
     "THE_MEASURED_TARGET_COVERAGE",
@@ -10046,6 +10053,7 @@ __all__ = [
     "the_priming_magnitude_transfers",
     "the_priority_ranking_claim",
     "the_probe_that_found_it",
+    "the_probe_understated_a_measured_quantity",
     "the_product_factorises",
     "the_product_requirement",
     "the_prohibition_and_its_enforcement",

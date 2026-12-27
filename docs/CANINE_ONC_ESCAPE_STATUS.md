@@ -14040,3 +14040,40 @@ platform demonstrated in either species, hemangiosarcoma and lymphoma also close
 histiocytic sarcoma, which close at NO SPACING TESTED. THE HONEST SINGLE NUMBER IS EIGHTEEN, because it is
 the largest count reachable at a spacing a demonstrated platform supports. Reporting 18 and 2 together
 implied a spacing at which both hold, AND THERE IS NONE.
+
+## Report 446 -- the probe understated a measured quantity
+
+TWENTY-ONE OF TWENTY-TWO CLOSE. HISTIOCYTIC SARCOMA ALONE REMAINS OPEN.
+
+Reports 436 to 445 judged the four hardest rows with a GENERIC grounded probe that forces every systemic
+arm to one ported small-molecule parenchymal access. That probe was built to correct an over-generous
+access assumption, AND IT OVER-CORRECTED: it understates a quantity MEASURED IN THE REFERENCE SPECIES by a
+factor of forty-three.
+
+THE MEASUREMENT THE PROBE OVERRODE. Oral cytarabine ocfosfate pharmacokinetics in dogs report
+cerebrospinal-fluid to serum Ara-C of 0.54 TO 1.2, measured by liquid chromatography with tandem mass
+spectrometry in four healthy dogs. The leukemia arm set asserts 0.900 for cytarabine, WHICH FALLS INSIDE
+THE MEASURED SPAN -- it was already grounded. THE GENERIC PROBE REPLACED IT WITH 0.021.
+
+WHAT THAT DID TO THE VERDICTS. Run on the per-disease arm sets instead of the generic probe, THREE OF THE
+FOUR ROWS THE RECENT ARC LEFT OPEN CLOSE: lymphoma, leukemia and hemangiosarcoma all reach zero open
+routes. THE FOUR-OPEN RESULT WAS AN ARTEFACT OF MY OWN INSTRUMENT for three of them. Only histiocytic
+sarcoma stays open, with six routes.
+
+A REAL DEFECT, FOUND BY GRADING RATHER THAN ASSERTING. Cytarabine asserts 0.900 against a measured canine
+span of 0.54 to 1.2: inside, grounded. Lomustine asserts 0.850, which the chemistry of a lipophilic
+nitrosourea fits, but there is no canine measurement. Doxorubicin asserts 0.850 and is a P-glycoprotein
+substrate excluded at the barrier: UNSUPPORTED. DOXORUBICIN AND LOMUSTINE CARRY THE SAME NUMBER WITH
+OPPOSITE PHARMACOLOGY -- one a classic barrier-penetrant nitrosourea, the other the textbook efflux
+substrate, whose repeated exposure raises the pump further. THAT IS THE HOUSE SUBSTITUTION SITTING INSIDE
+MY OWN ARM SETS, NOT IN A CITED FIGURE.
+
+AND IT IS NOT LOAD-BEARING -- A NEGATIVE RESULT. Correcting doxorubicin to the ported small-molecule access
+CHANGES NEITHER VERDICT. Hemangiosarcoma closes with it and without it; histiocytic sarcoma stays open with
+it and without it. The defect is real, it should be fixed, AND NO CONCLUSION IN THIS PROGRAM RESTS ON IT.
+
+WHERE THAT LEAVES THE PROGRAM. TWENTY-ONE OF TWENTY-TWO CLOSE on the per-disease arm sets. HISTIOCYTIC
+SARCOMA ALONE REMAINS OPEN, with six of nine routes traversed -- L1, L3, L6, L7, L8, L10. It carries THE
+HIGHEST GROWTH BAR IN THE PROGRAM AT 0.190 PER DAY, A DOUBLING TIME OF 3.6 DAYS, and it has been singled
+out as the hardest row by every report in this arc that looked for one. ITS OPEN ROUTES ARE NOT A DELIVERY
+PROBLEM: THEY PERSIST AT FULL ACCESS.
