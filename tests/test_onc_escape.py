@@ -52292,3 +52292,96 @@ def test_460_it_applies_its_predecessors_cautions_to_itself():
     assert r["probably_one_requirement_reported_three_times"] is True
     assert r["the_rat_factor_remains_transferred_evidence"] is True
     assert r["and_an_experiment_being_buildable_is_not_one_having_been_built"] is True
+
+
+def test_461_it_tests_what_459_asserted():
+    """Report 459 exempted 455 on reasoning that was incomplete."""
+    from canine_onc.escape import the_specification_survives_the_stricter_standard as f
+
+    r = f()
+    assert r["report_459_exempted_report_455"] is True
+    assert r["on_the_grounds_that_its_outputs_are_integer_counts"] is True
+    assert r["but_verdict_counts_are_simulation_outputs_too"] is True
+    assert r["so_the_exemption_was_asserted_not_tested"] is True
+    assert r["and_this_report_tests_it"] is True
+    assert r["the_report_whose_reasoning_this_corrects"] == 459
+
+
+def test_461_both_of_455s_numbers_reproduce():
+    """22 at 0.15/day and 21 at 0.10/day, at the standard that broke 454."""
+    from canine_onc.escape import THE_SPECIFICATION_AT_FIVE_SEEDS as at
+    from canine_onc.escape import the_requirement_is_a_property_not_a_potency as spec
+    from canine_onc.escape import the_specification_survives_the_stricter_standard as f
+
+    r = f()
+    assert spec()["the_sufficient_kill"] == 0.15
+    assert at["at_0_15"] == 22
+    assert at["at_0_10"] == 21
+    assert r["both_numbers_reproduce_exactly"] is True
+    assert r["at_the_standard_that_broke_report_454"] is True
+    assert r["seeds_required"] == 5
+
+
+def test_461_nothing_below_the_lower_figure_buys_anything():
+    """Halving the potency again still gives 21, so the step is bracketed."""
+    from canine_onc.escape import THE_SPECIFICATION_AT_FIVE_SEEDS as at
+    from canine_onc.escape import the_specification_survives_the_stricter_standard as f
+
+    r = f()
+    assert at["at_0_05"] == at["at_0_10"] == 21
+    assert r["and_nothing_below_the_lower_figure_buys_anything"] is True
+    assert r["so_the_step_lies_between"] == [0.10, 0.15]
+    assert all(at[k] == 22 for k in ("at_0_15", "at_0_20", "at_0_30", "at_0_50"))
+
+
+def test_461_it_confirms_459s_boundary_mechanism_by_prediction():
+    """A quantity far from any boundary should not flip, and does not."""
+    from canine_onc.escape import the_specification_survives_the_stricter_standard as f
+
+    r = f()
+    assert r["why_it_survives_is_not_that_integers_are_safer"] is True
+    assert r["it_is_where_the_quantity_sits"] is True
+    assert r["the_specified_arm_is_as_far_from_every_boundary_as_the_lattice_allows"] is True
+    assert r["report_454_landed_three_rows_on_a_boundary"] is True
+    assert r["so_this_confirms_report_459_mechanism_by_an_independent_route"] is True
+    assert r["it_predicts_rather_than_infers"] is True
+    assert r["and_the_prediction_holds_across_the_draw_span"] == 16
+
+
+def test_461_it_restates_459s_criterion():
+    """Distance from a decision boundary, not estimated against reported."""
+    from canine_onc.escape import the_specification_survives_the_stricter_standard as f
+
+    r = f()
+    assert r["report_459_criterion_was_the_right_instinct_with_the_wrong_test"] is True
+    assert r["because_both_kinds_come_out_of_the_same_sampler"] is True
+    assert r["the_criterion_that_separates_them_is_distance_from_a_decision_boundary"] is True
+    assert r["a_search_located_threshold_is_unreliable_because_search_drives_it_onto_the_boundary"]
+    assert r["which_is_what_a_bisection_does"] is True
+    assert r["not_because_it_returns_a_float"] is True
+    assert r["so_the_rule_is_report_how_far_the_answer_is_from_changing"] is True
+
+
+def test_461_what_it_leaves_standing():
+    """Modest in potency, unmet in delivery -- now tested rather than assumed."""
+    from canine_onc.escape import the_specification_survives_the_stricter_standard as f
+
+    r = f()
+    assert r["the_specification_stands_at_the_stricter_standard"] is True
+    assert r["report_456_grading_stands_separately_on_a_published_series"] is True
+    assert r["together_the_requirement_is_modest_in_potency_and_unmet_in_delivery"] is True
+    assert r["which_is_sharper_than_either_report_alone"] is True
+    assert r["and_now_tested_rather_than_assumed"] is True
+
+
+def test_461_its_own_limits():
+    """The probing arm is synthetic and the distance claim has no metric behind it."""
+    from canine_onc.escape import the_specification_survives_the_stricter_standard as f
+
+    r = f()
+    assert r["the_arm_tested_here_is_synthetic"] is True
+    assert r["nothing_here_says_such_an_arm_can_be_built"] is True
+    assert r["five_seeds_remain_five_seeds"] is True
+    assert r["the_distance_claim_is_read_off_parameters_not_measured"] is True
+    assert r["because_the_lattice_provides_no_metric"] is True
+    assert r["and_confirming_a_mechanism_by_prediction_is_weaker_than_deriving_it"] is True

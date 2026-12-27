@@ -14721,3 +14721,51 @@ PROBABLY ONE REQUIREMENT REPORTED THREE TIMES, NOT THREE FINDINGS. The rat facto
 however well measured, and transfer across a barrier whose physiology differs between species is exactly the
 substitution this repository orthology rule exists to prevent. AND AN EXPERIMENT BEING BUILDABLE IS NOT AN
 EXPERIMENT HAVING BEEN BUILT.
+
+## Report 461 -- the specification survives the stricter standard
+
+A CONFIRMATORY RESULT, AND A CORRECTION TO THE REASONING OF REPORT 459. Report 459 exempted report 455 from its
+retraction on the grounds that report 455 outputs are INTEGER VERDICT COUNTS READ OFF A FIXED CONFIGURATION
+rather than quantities located by search. THAT REASONING WAS INCOMPLETE -- verdict counts ARE simulation
+outputs, and report 459 own finding was that they move with the seed for rows near a boundary. THE EXEMPTION
+WAS ASSERTED, NOT TESTED. This report tests it. REPORT 455 SURVIVES EXACTLY, AND THE REASON IT SURVIVES IS
+BETTER THAN THE REASON GIVEN.
+
+THE TEST. Report 455 specified one arm carrying BOTH required independences -- from efflux, bypass and clonal
+resistance, and from phenotypic plasticity -- with full access, full kill against resting and adherent cells,
+and independence from MOMP, and reported that such an arm closes ALL TWENTY-TWO at 0.15 a day and TWENTY-ONE at
+0.10. Re-run at FIVE SEEDS and 1024 draws, requiring closure at EVERY seed: 21 of 22 at 0.05 a day, 21 OF 22 AT
+0.10 (report 455 reported 21), 22 OF 22 AT 0.15 (report 455 reported 22), and 22 of 22 at 0.20, 0.30 and 0.50.
+BOTH OF REPORT 455 NUMBERS REPRODUCE EXACTLY at the standard that broke report 454. One thing is added: 0.05 a
+day ALSO gives twenty-one, so the step from twenty-one to twenty-two lies BETWEEN 0.10 AND 0.15, and NOTHING
+BELOW 0.10 BUYS ANYTHING AT ALL.
+
+WHY IT SURVIVES WHEN REPORT 454 DID NOT. NOT because integers are safer than floats. Because of WHERE THE
+QUANTITY SITS. Report 455 specified arm carries access 1.000, both retentions at 1.00, independence from MOMP
+and both trait independences: IT IS AS FAR FROM EVERY ROUTE BOUNDARY AS THE LATTICE ALLOWS, so no draw can move
+it across one. Report 454 enhancement raised access from 0.330 to 0.393 and LANDED THREE ROWS ON A BOUNDARY,
+where the draw decides. THIS CONFIRMS REPORT 459 BOUNDARY EXPLANATION BY AN INDEPENDENT ROUTE: report 459
+INFERRED the mechanism from rows that flipped; this report PREDICTS from it that a quantity far from any
+boundary will not flip, and the prediction HOLDS across five seeds and a SIXTEEN-FOLD span of draw counts.
+
+SO THE DISTINCTION REPORT 459 DREW NEEDS RESTATING. Report 459 said the reliable numbers are those a simulation
+REPORTS and the unreliable ones are those it ESTIMATES. That is THE RIGHT INSTINCT WITH THE WRONG CRITERION:
+both kinds come out of THE SAME SAMPLER. The criterion that actually separates them is DISTANCE FROM A DECISION
+BOUNDARY. A search-located threshold is unreliable BECAUSE SEARCH DRIVES THE CONFIGURATION ONTO THE BOUNDARY BY
+CONSTRUCTION -- that is what a bisection does -- NOT because it returns a float. A verdict count taken deep
+inside a region is reliable for the same reason in reverse. The practical rule this program should have
+followed from the start is therefore NOT 'prefer counts to thresholds' but 'REPORT HOW FAR THE ANSWER IS FROM
+CHANGING'.
+
+WHAT THIS LEAVES STANDING. The specification of report 455 STANDS AT THE STRICTER STANDARD: an arm independent
+of BOTH efflux-bypass-clonal resistance AND phenotypic plasticity, at 0.15 a day, closes all twenty-two. Report
+456 grading of that arm class stands SEPARATELY, on a published canine survival series. Together they say the
+remaining nine rows turn on a REQUIREMENT THAT IS MODEST IN POTENCY AND UNMET IN DELIVERY -- sharper than
+either report made alone, and NOW TESTED RATHER THAN ASSUMED.
+
+LIMITATIONS. The arm tested here is SYNTHETIC, named as such, and exists to probe the lattice; NOTHING IN THIS
+REPORT SAYS SUCH AN ARM CAN BE BUILT, and report 456 found the delivery route for its nearest real counterpart
+ABSENT and its one canine survival comparison NEGATIVE. Five seeds remain five seeds. The claim that the
+specified arm is far from every boundary is READ OFF ITS PARAMETER VALUES RATHER THAN MEASURED AS A DISTANCE,
+because the lattice provides NO METRIC; a row could sit near a boundary in a dimension this reasoning does not
+see. AND CONFIRMING A MECHANISM BY PREDICTION IS WEAKER THAN DERIVING IT.

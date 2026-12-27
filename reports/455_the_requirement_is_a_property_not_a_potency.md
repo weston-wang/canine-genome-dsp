@@ -62,3 +62,9 @@ The leave-one-out is run at 0.30/day on **one** added arm; a different rate or t
 > as draws rise) while controls hold 5/5, and at 1024 draws **seed 1, which ran every report in this arc,
 > leaves all three open. The program stands at 10 of 22.** The nine open rows are unaffected and the finding
 > about them is stronger, having survived a test the closures did not.
+
+> **Re-tested and confirmed in report 461.** Both numbers reproduce exactly at five seeds and 1024 draws — the
+> standard that broke report 454's headline — and the step from 21 to 22 is bracketed between 0.10 and 0.15,
+> with nothing below 0.10 buying anything. The specification survives because the arm sits far from every route
+> boundary, which independently confirms report 459's boundary mechanism. **Its stored count of 13 is
+> superseded by report 459; the specification itself stands.**

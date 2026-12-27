@@ -5553,6 +5553,10 @@ from canine_onc.escape.the_specification_is_met_by_a_measured_compound import (
     THE_MEASURED_CANDIDATES,
     the_specification_is_met_by_a_measured_compound,
 )
+from canine_onc.escape.the_specification_survives_the_stricter_standard import (
+    THE_SPECIFICATION_AT_FIVE_SEEDS,
+    the_specification_survives_the_stricter_standard,
+)
 from canine_onc.escape.the_split_would_close_a_row_by_accident import (
     A_FALLBACK_CONSTANT_IS_NOT_AN_OBSERVATION,
     THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS,
@@ -7414,6 +7418,7 @@ __all__ = [
     "THE_SPAN_CONVENTION",
     "THE_SPAN_RESTS_ON_AGENTS_THAT_DO_NOT_EXIST",
     "THE_SPECIES_COMPOSITION",
+    "THE_SPECIFICATION_AT_FIVE_SEEDS",
     "THE_SPECIFICITY_COST_IS_NAMED_AND_MEASURED",
     "THE_SPHASE_TERM_AND_THE_GROWTH_TERM_CANCEL",
     "THE_SPLIT_IS_NOT_PERFORMABLE_ON_THIS_EVIDENCE",
@@ -10275,6 +10280,7 @@ __all__ = [
     "the_span_was_a_quantity_class_transfer",
     "the_spatial_coverage_ceiling_does_not_close_l6",
     "the_specification_is_met_by_a_measured_compound",
+    "the_specification_survives_the_stricter_standard",
     "the_specification_was_written_before_the_arm_was_found",
     "the_speed_up_is_bounded",
     "the_split_parameter_meaning",

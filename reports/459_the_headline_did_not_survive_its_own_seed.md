@@ -51,3 +51,10 @@ Five seeds and four draw counts are a small test; a row reported immovable here 
 > imaging factor (1.19×) and rabbit drug factor (1.21×) each close 1 of 5, while the rat drug factor (1.70×)
 > closes **5 of 5**. The separating axis is **what was measured** — contrast agent against drug — not species.
 > **The honest headline is conditional: 10 on canine evidence, 13 if the rat drug enhancement transfers.**
+
+> **Its exemption of report 455 was asserted, not tested — corrected in report 461.** Verdict counts are
+> simulation outputs too, so the "estimated against reported" criterion was the right instinct with the wrong
+> test. Re-running report 455 at five seeds **reproduces both its numbers exactly** (22 at 0.15/day, 21 at
+> 0.10/day). The criterion that actually separates reliable from unreliable is **distance from a decision
+> boundary**: a bisection drives the configuration onto the boundary by construction, which is why thresholds
+> moved and a deep-interior verdict count did not.
