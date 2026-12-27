@@ -46,3 +46,10 @@ The whole result now rests on one claim: that a ferroptosis inducer is **not def
 ## Limitations
 
 The decisive property is transferred from human and rodent work and **no canine measurement supports it** — that is the single largest gap and it is the one the closure rests on. No licensed canine ferroptosis inducer exists, so this is a class that would have to be developed for dogs, not reached for. The catheter route carries every limitation report 433 recorded: focal, surgical, one mass per placement, coverage measured in glioma. The probe grants the arm adhesion-independence and quiescence-activity as well, though both prove inert. The delivered kill is one value from one inversion of one trial. One seed at 128 draws. **And two rows remain open.**
+
+> **Completed by report 437.** The two rows left open need a delivered kill **equal to their own growth
+> bar** — hemangiosarcoma 0.0900/day against a bar of 0.090, histiocytic sarcoma 0.1873 against 0.190,
+> bisected without the bar in the search. Against the measured single infusion they are short by
+> **1.54×** and **3.20×**. A 13× concentration headroom with no dose-limiting toxicity exists in the
+> canine dose escalation and **is deliberately not used to close them**, because concentration headroom
+> is not delivered kill — the same substitution that cost report 434 its headline.

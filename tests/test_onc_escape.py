@@ -49943,3 +49943,90 @@ def test_436_the_hardest_row_is_singled_out_a_sixth_time():
     assert r["methods_singling_out_the_hardest_row"] == 6
     assert "histiocytic_sarcoma" in r["which_rows_still_open"]
     assert r["closed_on_systemic_evidence"] + 11 + r["open_after_this_report"] == r["program_total"]
+
+
+def test_437_the_requirement_equals_each_rows_own_growth_bar():
+    """Bisected without the bar in the search, and it returns the bar."""
+    from canine_onc.escape import THE_LAST_TWO_REQUIREMENTS as req
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as f
+
+    r = f()
+    assert set(req) == {"hemangiosarcoma", "histiocytic_sarcoma"}
+    assert r["the_requirement_equals_the_growth_bar"] is True
+    assert r["it_is_derived_not_an_input"] is True
+    assert r["bisection_never_saw_the_bar"] is True
+    for d, v in req.items():
+        assert abs(v / r["growth_bars"][d] - 1.0) < 0.02
+
+
+def test_437_why_the_requirement_collapses():
+    """Plasticity handled, other arms negligible, so the catheter must out-pace growth."""
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as f
+
+    r = f()
+    assert "plasticity-proof" in r["why_it_collapses"]
+    assert "out-pace growth" in r["why_it_collapses"]
+
+
+def test_437_the_shortfall_is_quantified():
+    """1.54x and 3.20x the measured single infusion."""
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as f
+
+    r = f()
+    assert r["shortfall_hemangiosarcoma"] == 1.54
+    assert r["shortfall_histiocytic_sarcoma"] == 3.20
+    m = r["measured_single_infusion"]
+    assert abs(r["requirements"]["hemangiosarcoma"] / m - 1.54) < 0.02
+    assert abs(r["requirements"]["histiocytic_sarcoma"] / m - 3.20) < 0.02
+
+
+def test_437_the_headroom_exists_and_is_refused():
+    """Concentration headroom is not delivered kill, and the report will not use it."""
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as f
+
+    r = f()
+    assert r["no_dose_limiting_toxicity_in_that_range"] is True
+    assert r["both_shortfalls_sit_inside_the_headroom"] is True
+    assert r["but_concentration_headroom_is_not_delivered_kill"] is True
+    assert r["using_it_would_be_the_same_substitution"] is True
+    assert r["instances_of_that_substitution_recorded"] == 4
+    assert r["one_of_them_produced_a_retracted_headline"] is True
+    assert r["so_the_inference_is_refused"] is True
+    assert r["refused_on_structure_not_because_it_is_uninteresting"] is True
+
+
+def test_437_the_closing_experiment_is_specified():
+    """Same method as report 435's inversion, at a higher dose."""
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as f
+
+    r = f()
+    assert r["what_would_close_hemangiosarcoma"] == 0.0900
+    assert r["what_would_close_histiocytic_sarcoma"] == 0.1873
+    assert r["the_experiment_is_specified"] is True
+    assert r["it_is_the_one_already_run_twice_at_a_lower_dose"] is True
+    assert r["nothing_novel_except_the_dose"] is True
+
+
+def test_437_the_methods_count_is_derived_from_report_436():
+    """Seven methods, incremented from 436's six rather than restated."""
+    from canine_onc.escape import one_property_decides_eleven_rows as g
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as f
+
+    r = f()
+    assert r["methods_singling_out_the_hardest_row"] == (
+        g()["methods_singling_out_the_hardest_row"] + 1
+    )
+    assert r["methods_singling_out_the_hardest_row"] == 7
+    assert r["all_tracing_to_one_published_fact"] is True
+    assert r["that_fact_is_its_growth_bar"] == 0.190
+
+
+def test_437_the_terminal_state():
+    """Twenty closed, two open with a number attached."""
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as f
+
+    r = f()
+    assert r["closed"] == 20
+    assert r["open"] == 2
+    assert r["program_total"] == 22
+    assert r["a_quantified_requirement_is_not_a_demonstration_it_can_be_met"] is True

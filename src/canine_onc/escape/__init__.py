@@ -5119,6 +5119,10 @@ from canine_onc.escape.the_last_eleven_routes import (
     the_last_eleven_report,
     thyroid_reservoir_assessment,
 )
+from canine_onc.escape.the_last_two_need_their_own_growth_bar import (
+    THE_LAST_TWO_REQUIREMENTS,
+    the_last_two_need_their_own_growth_bar,
+)
 from canine_onc.escape.the_lesions_may_not_share_an_ancestor import (
     AN_UNHELD_ROUTE_OF_A_DIFFERENT_KIND,
     REPORT_378_IS_QUALIFIED_NOT_WITHDRAWN,
@@ -7084,6 +7088,7 @@ __all__ = [
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
     "THE_KINETIC_TERM_IS_NOT_THE_BINDING_ONE",
     "THE_LAST_LOAD_BEARING_STEP_IS_A_DOUBLE_TRANSFER",
+    "THE_LAST_TWO_REQUIREMENTS",
     "THE_LAST_TWO_THRESHOLDS",
     "THE_LATER_TRAP_SHAPES",
     "THE_LATTICE_UNDERSTATES_DUAL_ANTIGEN_DESIGNS",
@@ -9872,6 +9877,7 @@ __all__ = [
     "the_largest_object_that_transits_at_the_crossover",
     "the_last_eleven_report",
     "the_last_margin_closes_under_the_pessimistic_grading",
+    "the_last_two_need_their_own_growth_bar",
     "the_latent_bisection_endpoint_risk",
     "the_ledger_for_all_twenty_two",
     "the_lesions_may_not_share_an_ancestor",

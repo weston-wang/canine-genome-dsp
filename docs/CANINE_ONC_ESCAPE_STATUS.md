@@ -13641,3 +13641,35 @@ inhibitors are preclinical tool compounds.
 THE STATE: nine close on systemic evidence, eleven more under a catheter-delivered ferroptosis inducer
 at the measured kill, TWENTY OF TWENTY-TWO. HEMANGIOSARCOMA AND HISTIOCYTIC SARCOMA REMAIN OPEN -- the
 sixth time histiocytic sarcoma has been singled out by an independent method.
+
+## Report 437 — the last two need their own growth bar
+
+THE LAST TWO OPEN ROWS NEED A DELIVERED KILL EQUAL TO THEIR OWN GROWTH BAR, AND NO MORE. Hemangiosarcoma
+needs 0.0900/day against a bar of 0.090; histiocytic sarcoma needs 0.1873 against 0.190 -- 1.00 and 0.99
+times the bar, A DERIVED REGULARITY, NOT AN INPUT. Against the measured single-infusion delivery of
+0.05844/day they are SHORT BY 1.54 AND 3.20 TIMES. THEY STAY OPEN.
+
+WHY IT COLLAPSES TO THE BAR: report 436 showed that once the agent is plasticity-proof the structural
+defeats stop mattering, and the grounded configuration's other arms contribute only about 0.018/day in
+the compartment -- negligible against these bars -- so the catheter arm alone must out-pace growth.
+BISECTING FOR THE THRESHOLD RETURNS EACH ROW'S OWN BAR TO WITHIN ONE PER CENT, from a direction that
+never put the bar into the search.
+
+THE HEADROOM THAT EXISTS, AND WHY IT IS REFUSED. The canine phase I dose escalation delivered 0.012 to
+1.278 ug/mL to the target volume, median 0.099, WITH NO DOSE-LIMITING TOXICITY ANYWHERE IN THAT RANGE
+(PMID 32812637) -- roughly a 13-times concentration headroom demonstrated tolerable in dogs, and both
+shortfalls sit inside it. THAT IS NOT A CLOSURE. CONCENTRATION HEADROOM IS NOT DELIVERED KILL. Using it
+would be the same substitution recorded four times already -- the local field (427), the response
+proportion (429), the single-arm comparison (431), and volume coverage mapped onto nominal potency (434,
+withdrawn by 435, which produced a headline that had to be retracted). THE INFERENCE IS REFUSED ON
+STRUCTURE, not because the headroom is uninteresting.
+
+WHAT WOULD CLOSE THEM: a canine measurement of delivered intraparenchymal kill at or above 0.090/day for
+hemangiosarcoma, or 0.190/day for histiocytic sarcoma. Both are per-day kill quantities of the kind
+report 435 derived, obtainable by the same method -- infuse, image, measure the volume change over a
+known interval, invert it. THE EXPERIMENT IS THE ONE ALREADY RUN TWICE AT A LOWER DOSE, and nothing
+about it is novel except the dose.
+
+THE STATE AT THE END: TWENTY OF TWENTY-TWO CLOSE. Hemangiosarcoma and histiocytic sarcoma remain OPEN
+WITH A NUMBER ATTACHED. Histiocytic sarcoma has now been singled out by SEVEN INDEPENDENT METHODS, every
+one tracing to the same published fact: its growth bar of 0.190/day is the highest of the twenty-two.
