@@ -48,3 +48,10 @@ It is **measured**: median target coverage **70%, range 40–94%**, with 17 of 1
 ## Limitations
 
 The requirements are bisected on a coarse grid at 96 draws and one seed; treat the second digit as indicative. **Coverage is modelled as a single multiplier on delivered kill, which is itself a simplification:** a real placement misses *particular masses* rather than a uniform share of every mass, and a missed mass regrows from its own founder population rather than from a diluted pool. **That simplification is optimistic, so the requirements here are lower bounds** on what a real placement needs. The coverage figures are measured in canine glioma, not in the diseases being closed. **And the count at the measured median is eighteen, not twenty-one.**
+
+> **Extended by report 440.** The three coverage-critical requirements are refined by bisection to
+> **0.9278 / 0.8922 / 0.7312** and crossed against the trial's **per-infusion** coverage column: met in
+> **2, 3 and 8 of 19** placements. The forward path is named and has a measured precedent — a prior
+> canine series reported a median coverage of **28%** against this trial's **70%**, a forty-two-point
+> shift from stated technique, and **every remaining gap is smaller than that shift**. Multiple myeloma's
+> is **3.12 points**.

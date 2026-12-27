@@ -50224,3 +50224,88 @@ def test_439_the_coverage_model_is_declared_optimistic():
     r = f()
     assert r["the_coverage_model_is_optimistic"] is True
     assert r["so_these_are_lower_bounds"] is True
+
+
+def test_440_the_requirement_is_refined_within_report_439_brackets():
+    """Bisected to four digits, and each sits inside the grid interval 439 reported."""
+    from canine_onc.escape import THE_COVERAGE_CRITICAL_REQUIREMENT as req
+    from canine_onc.escape import THE_PLACEMENT_REQUIREMENT_BY_ROW as grid
+    from canine_onc.escape import the_requirement_in_engineering_units as f
+
+    r = f()
+    assert r["refined_by_bisection_from_report_439_grid"] is True
+    assert set(req) == {"hemangiosarcoma", "melanoma", "multiple_myeloma"}
+    # Each refinement lies within one grid step below the coarse value 439 published.
+    for d, v in req.items():
+        assert grid[d] - 0.10 < v <= grid[d] + 0.01
+
+
+def test_440_the_counts_are_computed_from_the_published_column():
+    """Not restated: recomputed from the per-infusion coverages."""
+    from canine_onc.escape import THE_PLACEMENTS_THAT_MET_IT as pub
+    from canine_onc.escape import the_requirement_in_engineering_units as f
+
+    r = f()
+    assert r["infusions_published_individually"] == 19
+    for d, n in r["placements_that_met_it"].items():
+        assert pub[d] == n
+    assert r["placements_that_met_it"] == {
+        "hemangiosarcoma": 2,
+        "melanoma": 3,
+        "multiple_myeloma": 8,
+    }
+    assert r["the_two_robust_rows_met_in_every_infusion"] is True
+
+
+def test_440_the_transcription_is_checked_against_the_paper():
+    """Median and range reproduce; one stated count does not, and that is recorded."""
+    from canine_onc.escape import the_requirement_in_engineering_units as f
+
+    r = f()
+    assert r["transcription_reproduces_the_stated_median"] is True
+    assert r["transcription_reproduces_the_stated_range"] is True
+    assert r["but_not_one_stated_count"] is True
+    assert r["stated_count_at_fifty_two"] == 17
+    assert r["transcribed_count_at_fifty_two"] == 16
+    assert r["it_affects_one_row_by_one_count"] is True
+    assert r["recorded_rather_than_rounded_away"] is True
+
+
+def test_440_coverage_has_a_measured_history_of_improving():
+    """28 per cent to 70 per cent in the same species, from stated technique."""
+    from canine_onc.escape import the_requirement_in_engineering_units as f
+
+    r = f()
+    assert r["coverage_is_an_engineering_variable"] is True
+    assert r["prior_canine_median"] == 0.28
+    assert r["current_canine_median"] == 0.70
+    assert r["the_measured_shift"] == 0.42
+    assert "reflux-preventing catheters" in r["attributable_to_stated_technique"]
+    assert "arborizing" in r["the_named_next_device"]
+    assert r["a_device_under_development_is_not_a_device_that_exists"] is True
+    assert r["throughput_is_not_the_constraint"] is True
+    assert "non-enhancing" in r["where_the_coverage_has_to_go"]
+
+
+def test_440_the_remaining_gap_is_smaller_than_the_shift_already_made():
+    """Multiple myeloma needs three points; the median has moved forty-two."""
+    from canine_onc.escape import the_requirement_in_engineering_units as f
+
+    r = f()
+    gap = r["points_past_the_current_median"]
+    assert gap["multiple_myeloma"] < 4
+    assert 19 < gap["melanoma"] < 20
+    assert 22 < gap["hemangiosarcoma"] < 23
+    # Every remaining gap is smaller than the shift the technique already delivered.
+    assert all(g < r["the_measured_shift"] * 100 for g in gap.values())
+
+
+def test_440_it_closes_nothing():
+    """The three rows stay open exactly as report 439 left them."""
+    from canine_onc.escape import the_requirement_in_engineering_units as f
+
+    r = f()
+    assert r["this_is_not_a_closure"] is True
+    assert r["the_three_rows_stay_open"] is True
+    assert "units an engineering programme reports" in r["what_it_adds"]
+    assert r["the_top_of_the_distribution_is_three_infusions"] is True

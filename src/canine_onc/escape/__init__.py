@@ -5364,6 +5364,11 @@ from canine_onc.escape.the_repricing_was_not_load_bearing import (
     repricing_changes_no_verdict,
     the_open_routes_are_structural_not_marginal,
 )
+from canine_onc.escape.the_requirement_in_engineering_units import (
+    THE_COVERAGE_CRITICAL_REQUIREMENT,
+    THE_PLACEMENTS_THAT_MET_IT,
+    the_requirement_in_engineering_units,
+)
 from canine_onc.escape.the_reservoir_delivery_arm import (
     CompartmentArm,
     reservoir_delivery_report,
@@ -6984,6 +6989,7 @@ __all__ = [
     "THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS",
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
     "THE_COUNT_BY_COVERAGE",
+    "THE_COVERAGE_CRITICAL_REQUIREMENT",
     "THE_CRITICAL_BARS_CLUSTER_DESPITE_DISTINCT_ARM_SETS",
     "THE_CROSSOVER_DOES_NOT_OPEN_A_CELL_SIZED_CHANNEL",
     "THE_CTVT_FORWARD_PATH_AFTER_THIS_REPORT",
@@ -7175,6 +7181,7 @@ __all__ = [
     "THE_PHEOCHROMOCYTOMA_CITATION_WAS_NOT_SPECIFIC",
     "THE_PIVOT_REPORT_223_NAMED_IS_NOW_A_CONJUNCTION",
     "THE_PK_OBJECTION_DID_NOT_SURVIVE_THE_ARITHMETIC",
+    "THE_PLACEMENTS_THAT_MET_IT",
     "THE_PLACEMENT_REQUIREMENT_BY_ROW",
     "THE_PLATFORM_ENUMERATION_IS_SHORT",
     "THE_PLAUSIBLE_TRANSMISSION_BAND",
@@ -10032,6 +10039,7 @@ __all__ = [
     "the_requirement_at_every_corner",
     "the_requirement_collapses_onto_one_parameter",
     "the_requirement_ignores_alpha_and_tau",
+    "the_requirement_in_engineering_units",
     "the_requirement_is_a_disjunction_over_arms",
     "the_requirement_is_one_number_on_one_arm",
     "the_requirement_is_set_by_the_least_mobile_subpopulation",

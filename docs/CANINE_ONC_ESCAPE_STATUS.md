@@ -13759,3 +13759,44 @@ is itself a simplification -- a real placement misses PARTICULAR MASSES rather t
 every mass, and a missed mass regrows from its own founder population. THAT SIMPLIFICATION IS
 OPTIMISTIC, so these requirements are LOWER BOUNDS. Coverage measured in glioma, not in the diseases
 being closed. And the count at the measured median is eighteen, not twenty-one.
+
+## Report 440 — the requirement in engineering units
+
+CLOSES NOTHING. Converts three open requirements into the units an engineering programme reports. The
+three coverage-critical rows have their requirement refined by bisection -- hemangiosarcoma 0.9278,
+melanoma 0.8922, multiple myeloma 0.7312 -- and then expressed as HOW OFTEN A REAL PLACEMENT MET IT:
+TWO, THREE AND EIGHT OF NINETEEN canine infusions.
+
+CROSSED AGAINST THE MEASURED PER-INFUSION DISTRIBUTION. The canine trial publishes target coverage for
+EACH of nineteen infusions, not merely a summary (PMID 32812637). For contrast with the nine rows report
+439 found robust: the six at a growth bar of 0.030 need 0.60, met in 11 of 19; hepatocellular carcinoma
+needs 0.50, met in 16; INSULINOMA AND NASAL CARCINOMA NEED 0.40, MET IN NINETEEN OF NINETEEN -- every
+infusion ever performed in that trial.
+
+A DISCREPANCY, FLAGGED RATHER THAN SMOOTHED. The per-infusion column REPRODUCES the paper's stated
+median of 70 per cent and its stated range of 40 to 94 exactly, which is the check that the
+transcription is faithful. It does NOT reproduce one stated count: the paper says 17 of 19 infusions
+reached at least 52 per cent, and the column gives 16. The difference sits exactly at that boundary and
+cannot be resolved without the underlying figure. It affects only the hepatocellular row, by one count.
+RECORDED RATHER THAN ROUNDED AWAY.
+
+THE FORWARD PATH, NAMED, WITH A MEASURED PRECEDENT. A PRIOR CANINE SERIES QUANTIFIED CED COVERAGE AT A
+MEDIAN OF 28 PER CENT; this trial reached 70. A FORTY-TWO-POINT SHIFT IN THE SAME SPECIES, attributable
+to stated technique -- real-time intraoperative imaging, reflux-preventing catheters, inverse
+shape-fitting planning -- and the strongest reason to treat the remaining gap as addressable rather than
+as a biological ceiling. Three further specifics, all buildable: (1) THE NAMED NEXT DEVICE, the authors'
+own "arborizing, multiport CED catheter", stated as under development -- though a device under
+development is not a device that exists; (2) THROUGHPUT IS NOT THE CONSTRAINT, the last six dogs infused
+at up to 20 microlitres per minute per catheter with comparable coverage and no reflux; (3) WHERE THE
+COVERAGE HAS TO GO -- the two longest progression-free survivals came from placements reaching BEYOND
+the imaging-defined lesion, so the infiltrative non-enhancing margin is what the missing coverage
+represents.
+
+WHAT WOULD CLOSE THE THREE: a canine series whose coverage distribution has a MEDIAN clearing 0.7312,
+0.8922 and 0.9278 -- which is 3.12, 19.22 and 22.78 points past where the technique already is. THE
+MEDIAN HAS ALREADY MOVED FORTY-TWO POINTS ONCE, so every remaining gap is smaller than the shift the
+technique already delivered, multiple myeloma's by an order of magnitude.
+
+THIS IS NOT A CLOSURE. Nothing here promotes a row; the three stay OPEN at the measured median exactly
+as report 439 left them. What it adds is that their requirement is now in the same units an engineering
+programme reports, and that those units have a measured history of improving.
