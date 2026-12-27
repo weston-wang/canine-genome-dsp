@@ -49,3 +49,10 @@ Seventeen dogs in the primary trial, and the coverage range is wide — 40 to 94
 > close at the measured median and 12 of 13 at the worst coverage ever recorded.** Histiocytic sarcoma
 > is the only row needing better than worst-case, because its growth bar of 0.190/day is the highest of
 > the 22 — the fourth independent method to single out that same row.
+
+> **WITHDRAWN by report 435.** The coverage figure is real, but the mapping from coverage to delivered
+> kill was never checked against the kill the same trials measure. Inverting the CED response gives
+> **0.049–0.058/day** delivered into a parenchymal mass, agreeing with report 431's independent
+> platform at 0.055–0.065/day. The configuration here implicitly required **0.504–0.875/day — 8.6× to
+> 15.0× more.** At the measured kill, **none of the thirteen rows close.** The state is **9 closed, 13
+> open.**

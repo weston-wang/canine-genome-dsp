@@ -13566,3 +13566,41 @@ NOT CLAIMED: that this has been done, that it would work in a dog, or that any c
 engine is a sixty-four-state lattice over a priced arm catalogue, and A CLOSURE IN IT IS A STATEMENT
 ABOUT THE CATALOGUE, NOT ABOUT AN ANIMAL. Claim level computationally_predicted; nothing here is a
 clinical recommendation.
+
+## Report 435 — the measurement refutes the mapping
+
+REPORT 434'S CLOSURES DO NOT SURVIVE THE MEASUREMENT THAT BEARS ON THEM AND ARE WITHDRAWN. Inverting
+the canine convection-enhanced-delivery response gives a DELIVERED INTRAPARENCHYMAL KILL OF 0.049 TO
+0.058 PER DAY. Report 434's configuration implicitly required 0.504 to 0.875 per day -- BETWEEN 8.6 AND
+15.0 TIMES MORE. At the measured kill NONE of the thirteen rows close.
+
+THE INVERSION (PMID 29350351): a single three-day CED infusion of cetuximab-conjugated iron-oxide
+nanoparticles gave a median tumour reduction of 54.9 per cent at one-month (4-6 week) follow-up in
+eight dogs with spontaneous glioma. Against the canine CNS bar of 0.030/day: at 28 d, net -0.02844 ->
+DELIVERED KILL 0.05844/day; at 42 d, net -0.01896 -> 0.04896/day. IT AGREES WITH AN INDEPENDENT
+PLATFORM: report 431's inversion of the dCelyvir responses, a SYSTEMIC cell platform, gave 0.05548 to
+0.06511/day. TWO TRIALS, TWO PLATFORMS, ONE COMPARTMENT, CONVERGING ON ~0.05-0.065/DAY. Convergence
+from unrelated methods is the strongest evidence this project holds about this compartment.
+
+THE TEST: cap the TOTAL delivered compartment kill at the measured value instead of mapping coverage to
+each arm's access. NONE OF THE THIRTEEN CLOSE; every row shows seven open routes at both ends. Several
+rows receive TWO TO THREE TIMES THEIR OWN GROWTH BAR AND STILL SHOW SEVEN OPEN, so their open routes
+are STRUCTURAL -- resistance, antigen loss, plasticity, quiescence, adhesion, MOMP -- not a question of
+aggregate kill. Spreading a small total thinly lets that structure reassert; giving every arm high
+access individually had buried it.
+
+WHY THE MAPPING FAILED: reaching 70 per cent of a VOLUME is not expressing 70 per cent of nominal
+POTENCY there. The infusate is diluted across the interstitium, cleared and bound, and the trials' own
+response data price the result at about 0.05/day whatever the coverage was. Report 433 named the
+mapping honestly; WHAT NEITHER 433 NOR 434 DID WAS CHECK IT AGAINST THE KILL THE SAME TRIALS MEASURE.
+THE CHECK WAS IN THE SAME PAPERS.
+
+THE FOURTH INSTANCE OF THE HOUSE ERROR, AND THE FIRST TO STRIKE THE CAPSTONE. After the radiation arm
+(427), the response proportion (429) and the single-arm comparison (431), this is the fourth
+substitution of a quantity for a different quantity sharing its name -- and the one that produced a
+headline. FIVE REPORTS DEEP, IT IS A STANDING FAILURE MODE, NOT A SERIES OF ACCIDENTS.
+
+THE STATE: NINE CLOSE ON SYSTEMIC EVIDENCE, THIRTEEN ARE OPEN. The forward path of reports 418, 428 and
+432 remains the right path and remains buildable; what is removed is the claim that PRESENT canine
+delivery is strong enough to walk it. What would change it: a canine measurement of delivered
+intraparenchymal kill near 0.5/day. THIS TIME THAT ABSENCE WAS CHECKED RATHER THAN ASSERTED.

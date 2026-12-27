@@ -5164,6 +5164,10 @@ from canine_onc.escape.the_mct_open_routes_have_aggressive_closure_paths import 
     the_mct_paths_claim,
     what_the_mct_map_does_not_establish,
 )
+from canine_onc.escape.the_measurement_refutes_the_mapping import (
+    THE_CONVECTION_DELIVERED_KILL,
+    the_measurement_refutes_the_mapping,
+)
 from canine_onc.escape.the_median_is_undefined_not_unfound import (
     FEWER_THAN_HALF_PROGRESSED,
     THE_BRAIN_HAD_A_WINDOW_ALL_ALONG,
@@ -6958,6 +6962,7 @@ __all__ = [
     "THE_CONSTANT_WAS_IN_THE_SOURCE_ALL_ALONG",
     "THE_CONTINUUM_REPRODUCES_THE_THREE_BRANCHES",
     "THE_CONTRADICTION_DISSOLVES_INTO_DIFFERENT_CELLS",
+    "THE_CONVECTION_DELIVERED_KILL",
     "THE_CORRECTION_IS_TO_OUR_OWN_ARITHMETIC",
     "THE_CORRECT_CONSEQUENCE_IS_TWO_OPEN_ROWS",
     "THE_COST_OF_CORRECTION_IS_A_SPAN",
@@ -9886,6 +9891,7 @@ __all__ = [
     "the_measured_negatives",
     "the_measured_root_is_outside_the_barrier",
     "the_measured_structure_eliminates_the_favourable_branch",
+    "the_measurement_refutes_the_mapping",
     "the_melanoma_paths_claim",
     "the_minimum_region_governs",
     "the_minimum_rests_on_an_arm_that_fails_the_guard",

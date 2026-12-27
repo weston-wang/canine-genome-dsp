@@ -39,3 +39,10 @@ It closes at 0.70 but not at 0.40. **Its growth bar is 0.190/day — the highest
 ## Limitations
 
 Seventeen dogs in the primary trial, with a coverage range of 40–94% that its own authors emphasise as unpredictable and requiring real-time imaging. Half the evaluable dogs responded, so coverage does not guarantee response. CED needs stereotactic catheter placement, anaesthesia and imaging, and this engine models none of that cost, nor the neurotoxicity of infusing cytotoxics into brain. **Delivering every systemic arm by one catheter is an idealisation of a cocktail: the trial infused two agents, not a whole catalogue.** The three conditions above are each a real gap. One seed at 128 draws. And the receptor targets of the trial's cytotoxins are glioma-expressed; no closure here depends on their presence in the other diseases.
+
+> **WITHDRAWN by report 435.** The coverage figure is real, but the mapping from coverage to delivered
+> kill was never checked against the kill the same trials measure. Inverting the CED response gives
+> **0.049–0.058/day** delivered into a parenchymal mass, agreeing with report 431's independent
+> platform at 0.055–0.065/day. The configuration here implicitly required **0.504–0.875/day — 8.6× to
+> 15.0× more.** At the measured kill, **none of the thirteen rows close.** The state is **9 closed, 13
+> open.**

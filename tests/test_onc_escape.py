@@ -49758,3 +49758,102 @@ def test_434_what_is_not_claimed_is_explicit():
     assert r["a_closure_is_about_the_catalogue_not_an_animal"] is True
     assert r["claim_level_is_computationally_predicted"] is True
     assert r["nothing_here_is_a_clinical_recommendation"] is True
+
+
+def test_435_report_434_is_withdrawn():
+    """The coverage was measured; the kill it was mapped to was not."""
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    assert r["report_434_closures_are_withdrawn"] is True
+    assert r["the_coverage_was_measured"] == 0.70
+    assert r["the_kill_it_was_mapped_to_was_not"] is True
+    assert r["the_kill_that_was_measured_refutes_it"] is True
+
+
+def test_435_two_platforms_converge_on_the_delivered_kill():
+    """Convection and a systemic cell platform agree, which is why it is believable."""
+    from canine_onc.escape import THE_CONVECTION_DELIVERED_KILL as k
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    lo_c, hi_c = r["delivered_kill_from_convection"]
+    lo_i, hi_i = r["delivered_kill_from_an_independent_platform"]
+    assert (lo_c, hi_c) == (k["at_the_longer_follow_up"], k["at_the_shorter_follow_up"])
+    # The convergence claim is that the two intervals genuinely OVERLAP, which is
+    # stronger than their endpoints merely being close: convection spans
+    # 0.04896-0.05844 and the cell platform 0.05548-0.06511, so they share
+    # 0.05548-0.05844. An overlap from two unrelated delivery mechanisms is what
+    # makes the quantity believable, and the whole span stays inside one factor of 1.4.
+    assert lo_i <= hi_c, "the two inversions must overlap for convergence to hold"
+    assert lo_c <= hi_i
+    assert hi_i / lo_c < 1.4
+    assert r["two_trials_two_platforms_one_compartment"] is True
+    assert r["they_converge"] is True
+    assert r["convergence_is_the_strongest_evidence_here"] is True
+
+
+def test_435_nothing_closes_at_the_measured_kill():
+    """Zero of thirteen, seven open routes each."""
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    assert r["rows_closing_at_the_measured_kill"] == 0
+    assert r["open_routes_in_every_row"] == 7
+    assert r["some_rows_exceed_their_bar_and_stay_open"] is True
+    assert r["so_the_open_routes_are_structural_not_aggregate"] is True
+
+
+def test_435_the_error_is_an_order_of_magnitude():
+    """Eight to fifteen times, worst at the row four other methods already flagged."""
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    assert r["least_overstatement"] == 8.6
+    assert r["median_overstatement"] == 10.5
+    assert r["most_overstatement"] == 15.0
+    assert r["the_worst_case_row"] == "histiocytic_sarcoma"
+    assert r["methods_singling_out_that_row"] == 5
+
+
+def test_435_the_check_was_available_and_was_not_run():
+    """Both 433 and 434 could have caught this in the same papers."""
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    assert "diluted" in r["why_the_mapping_failed"]
+    assert r["the_check_was_available_in_the_same_papers"] is True
+    assert r["neither_433_nor_434_ran_it"] is True
+
+
+def test_435_it_is_the_fourth_instance_of_the_house_error():
+    """And the first to strike the project's own capstone."""
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    assert r["instance_number_of_the_house_error"] == 4
+    assert r["it_struck_this_projects_own_capstone"] is True
+    assert r["treat_it_as_a_standing_failure_mode"] is True
+
+
+def test_435_the_state_is_nine_closed_thirteen_open():
+    """And the count is read from report 434, not restated here."""
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    assert r["closed_on_systemic_evidence"] == 9
+    assert r["open"] == 13
+    assert r["closed_on_systemic_evidence"] + r["open"] == 22
+
+
+def test_435_the_forward_path_survives_the_withdrawal():
+    """What is removed is that present delivery can walk it."""
+    from canine_onc.escape import the_measurement_refutes_the_mapping as f
+
+    r = f()
+    assert r["the_forward_path_is_still_the_right_path"] is True
+    assert r["and_is_still_buildable"] is True
+    assert r["what_is_removed_is_that_present_delivery_can_walk_it"] is True
+    assert "0.5 per day" in r["what_would_change_this"]
+    assert r["this_absence_was_checked_not_asserted"] is True
+    assert r["a_refutation_is_not_a_demonstration_they_cannot_close"] is True
