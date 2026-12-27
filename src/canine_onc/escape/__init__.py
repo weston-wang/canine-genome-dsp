@@ -5096,6 +5096,10 @@ from canine_onc.escape.the_insulinoma_open_routes_have_aggressive_closure_paths 
     the_insulinoma_paths_claim,
     what_the_insulinoma_map_does_not_establish,
 )
+from canine_onc.escape.the_interval_was_in_the_full_text import (
+    THE_INVERSION_LADDER,
+    the_interval_was_in_the_full_text,
+)
 from canine_onc.escape.the_largest_cohort_has_no_follow_up import (
     EPIDEMIOLOGY_IS_PARTLY_ETHOLOGY,
     THE_DATABASE_HAS_NO_TIME_TO_EVENT_DATA,
@@ -7084,6 +7088,7 @@ __all__ = [
     "THE_INTRAVASCULAR_PATTERN_IS_NOT_A_SANCTUARY",
     "THE_INTRA_COMPARTMENT_RESULT",
     "THE_INVENTORY_WAS_A_GREP_NOT_A_CENSUS",
+    "THE_INVERSION_LADDER",
     "THE_KD_FLAGGED_NONE_IS_IN_THE_ARMS_OWN_PAPER",
     "THE_KILL_INSIDE_THE_COVERED_VOLUME_IS_COMPLETE",
     "THE_KINETIC_TERM_IS_NOT_THE_BINDING_ONE",
@@ -9858,6 +9863,7 @@ __all__ = [
     "the_inherited_closures_audited",
     "the_injection_adds_nothing_for_this_agent",
     "the_insulinoma_paths_claim",
+    "the_interval_was_in_the_full_text",
     "the_intracellular_step_claim",
     "the_intracellular_step_is_owned_for_the_wrong_cell",
     "the_intrathecal_arm_is_defeated_by_the_state_it_was_built_for",

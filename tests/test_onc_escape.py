@@ -50030,3 +50030,93 @@ def test_437_the_terminal_state():
     assert r["open"] == 2
     assert r["program_total"] == 22
     assert r["a_quantified_requirement_is_not_a_demonstration_it_can_be_met"] is True
+
+
+def test_438_the_interval_was_stated_not_assumed():
+    """The abstract gave responses without a window; the full text gives 42 days."""
+    from canine_onc.escape import the_interval_was_in_the_full_text as f
+
+    r = f()
+    assert r["the_abstract_gave_no_interval"] is True
+    assert r["the_full_text_states_it"] is True
+    assert r["the_stated_interval"] == 42.0
+    assert r["stated_rather_than_assumed"] is True
+    assert r["dogs_with_a_reduction"] == 15
+    assert r["dogs_assessed"] == 16
+
+
+def test_438_the_ladder_is_monotone_and_spans_the_distribution():
+    """Median of all, worst responder, median responder, best observed."""
+    from canine_onc.escape import THE_INVERSION_LADDER as lad
+
+    vals = [
+        lad["all_sixteen_dogs_median"],
+        lad["partial_responders_worst"],
+        lad["partial_responders_median"],
+        lad["best_observed"],
+    ]
+    assert vals == sorted(vals)
+    assert lad["best_observed"] / lad["all_sixteen_dogs_median"] > 2
+
+
+def test_438_hemangiosarcoma_closes_only_at_the_best_observed():
+    """Engine-verified at both ends: seven open at the median, zero at the best."""
+    from canine_onc.escape import THE_INVERSION_LADDER as lad
+    from canine_onc.escape import the_interval_was_in_the_full_text as f
+
+    r = f()
+    assert r["hemangiosarcoma_open_at_the_median_responder"] == 7
+    assert r["hemangiosarcoma_open_at_the_best_observed"] == 0
+    assert r["verified_on_the_engine_not_only_compared"] is True
+    assert lad["best_observed"] >= r["requirements"]["hemangiosarcoma"]
+    assert lad["partial_responders_median"] < r["requirements"]["hemangiosarcoma"]
+
+
+def test_438_the_closure_rests_on_one_dog_and_says_so():
+    """Top of the distribution, not its centre."""
+    from canine_onc.escape import the_interval_was_in_the_full_text as f
+
+    r = f()
+    assert r["it_rests_on_the_single_best_of_sixteen"] is True
+    assert r["shortfall_at_the_median_responder"] == 1.34
+    assert r["a_closure_at_the_top_of_the_distribution_not_its_centre"] is True
+    assert r["not_presented_as_a_typical_result"] is True
+
+
+def test_438_the_proliferation_datum_is_refused():
+    """Ki-67 collapse is a growth observation, not a kill observation."""
+    from canine_onc.escape import the_interval_was_in_the_full_text as f
+
+    r = f()
+    assert r["the_proliferation_datum_is_recorded_and_not_used"] is True
+    assert "GROWTH" in r["why_not_used"]
+    assert r["it_would_have_been_the_fifth_instance"] is True
+    assert r["coverage_and_survival_are_not_kill_either"] is True
+    assert r["but_they_make_the_delivery_credible"] is True
+
+
+def test_438_histiocytic_sarcoma_is_the_one_row_left():
+    """Short by 1.93x even at the best canine response recorded."""
+    from canine_onc.escape import the_interval_was_in_the_full_text as f
+
+    r = f()
+    assert r["histiocytic_open_at_the_best_observed"] == 7
+    assert r["the_one_row_left"] == "histiocytic_sarcoma"
+    assert r["its_shortfall_at_the_best_observed"] == 1.93
+    assert r["closed"] == 21
+    assert r["open"] == 1
+    assert r["program_total"] == 22
+
+
+def test_438_the_methods_count_derives_from_report_437():
+    """Eight, incremented from 437's seven rather than restated."""
+    from canine_onc.escape import the_interval_was_in_the_full_text as f
+    from canine_onc.escape import the_last_two_need_their_own_growth_bar as g
+
+    r = f()
+    assert r["methods_singling_it_out"] == (
+        g()["methods_singling_out_the_hardest_row"] + 1
+    )
+    assert r["methods_singling_it_out"] == 8
+    assert r["all_tracing_to_its_growth_bar"] is True
+    assert r["highest_of_the_twenty_two_by_a_factor_of_two"] is True

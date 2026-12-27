@@ -38,3 +38,9 @@ Histiocytic sarcoma has now been singled out by **seven independent methods**, e
 ## Limitations
 
 The thresholds are bisected on one seed at 128 draws, and the agreement with the growth bar to one per cent should be read as the engine behaving arithmetically in this regime rather than as an independent biological finding. The catheter arm carries report 436's **transferred, non-canine** claim about plasticity, so these two rows inherit that gap on top of their own. Every limitation of the convection route from report 433 applies: focal, surgical, one mass per placement, coverage measured in glioma. The dose-escalation headroom is concentration, not kill — which is the whole point of refusing it here. **And a quantified requirement is not a demonstration that the requirement can be met.**
+
+> **One of the two closes in report 438.** The response interval this report lacked is stated in the
+> cytotoxin trial's full text — **42 days** — which makes its strongest responses invertible: the best
+> observed 94% reduction implies **0.09699/day**. That meets hemangiosarcoma's 0.0900 requirement and
+> the engine confirms it (7 open → 0). **It rests on the single best of sixteen dogs** and fails at the
+> median responder. Histiocytic sarcoma is short by **1.93×** even there, and is the one row left.

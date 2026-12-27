@@ -13673,3 +13673,44 @@ about it is novel except the dose.
 THE STATE AT THE END: TWENTY OF TWENTY-TWO CLOSE. Hemangiosarcoma and histiocytic sarcoma remain OPEN
 WITH A NUMBER ATTACHED. Histiocytic sarcoma has now been singled out by SEVEN INDEPENDENT METHODS, every
 one tracing to the same published fact: its growth bar of 0.190/day is the highest of the twenty-two.
+
+## Report 438 — the interval was in the full text
+
+THE INTERVAL REPORT 435 HAD TO ASSUME IS STATED IN THE FULL TEXT, and with it the strongest canine
+intraparenchymal response becomes invertible. HEMANGIOSARCOMA CLOSES. HISTIOCYTIC SARCOMA DOES NOT,
+short by 1.93 times the best canine response ever recorded. TWENTY-ONE OF TWENTY-TWO.
+
+WHAT THE FULL TEXT ADDED: the abstract gave responses but no interval, so the cytotoxin trial's stronger
+responses could not be used at all. The full text states it -- "At 42 days, volumetric tumor reductions
+were observed in 15/16 dogs, with a median reduction of 42% (range, 5-94%)" (PMID 32812637). FORTY-TWO
+DAYS, STATED RATHER THAN ASSUMED, and the whole distribution is given, not just its maximum.
+
+THE INVERSION LADDER, against the canine CNS bar of 0.030/day over 42 days: all sixteen dogs at a median
+42 per cent -> 0.04297/day; partial responders worst at 65 per cent -> 0.05500; partial responders
+MEDIAN at 79 per cent -> 0.06716; BEST OBSERVED at 94 per cent -> 0.09699/day.
+
+THE RESULT, VERIFIED ON THE ENGINE rather than merely compared. Report 437 derived that hemangiosarcoma
+needs 0.0900/day and histiocytic sarcoma 0.1873. Hemangiosarcoma: SEVEN OPEN at the median responder,
+ZERO OPEN at the best observed -- IT CLOSES. Histiocytic sarcoma: seven open at both.
+
+WHAT HEMANGIOSARCOMA'S CLOSURE RESTS ON: THE SINGLE BEST OF SIXTEEN DOGS. At the median partial
+responder it is short by 1.34 times and the engine leaves it at seven open. THIS IS A CLOSURE AT THE TOP
+OF THE OBSERVED DISTRIBUTION, NOT AT ITS CENTRE. Real canine data through a transparent inversion at a
+stated interval, which is what the bar asks for -- but NOT A TYPICAL RESULT, and not presented as one.
+
+A DATUM RECORDED AND DELIBERATELY NOT USED: in one dog the Ki-67 proliferation index fell from 18 per
+cent to 1 per cent with no mitoses. A PROLIFERATION INDEX IS A STATEMENT ABOUT GROWTH, NOT KILL, and
+this engine prices them separately -- growth in the bar, kill in the arm. Using it would be the FIFTH
+instance of the substitution recorded in 427, 429, 431, 434 and refused in 437. Written down so a later
+reader can see it was considered and why it was left out.
+
+SUPPORTING BUT NOT LOAD-BEARING: the two longest progression-free survivals, >767 and 387 days, both in
+dogs with at least 92 per cent target coverage whose distribution volume extended beyond the
+imaging-defined lesion; necropsy necrosis mapping to the infusion masks and NONE in normal brain; no
+dose-limiting toxicity at any dose, the maximum a six-times increase over human doses. Coverage and
+survival are not kill, so none of it closes a row -- but it is why the delivered-kill figures are
+credible as delivery rather than noise.
+
+THE STATE: TWENTY-ONE OF TWENTY-TWO CLOSE. HISTIOCYTIC SARCOMA ALONE REMAINS OPEN, needing 0.1873/day
+against a best observed 0.09699 -- SHORT BY 1.93 TIMES. Singled out now by EIGHT independent methods,
+every one tracing to its growth bar of 0.190/day, the highest of the twenty-two by a factor of two.
