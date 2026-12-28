@@ -9628,3 +9628,17 @@ counterfactual.
 A detector pin counts constants, collisions, duplicate ownership and prose literals. None of them
 counts **whether a built arm reaches a verdict**. That gap is now named; it is not yet closed by a
 check.
+
+## Report 467 — a disease key is not a cohort, and four presentations do not share one bar
+
+`growth_bar_for("histiocytic_sarcoma")` returns a single number. The disease it names has at least
+four clinical presentations whose reported survival windows span 17.8-fold, and the number returned
+is the strictest of them — an upper bound from ten dogs of one breed with the most aggressive
+subtype. Every verdict the package has published for that row inherits that scope without saying
+so.
+
+This is a general exposure, not a histiocytic-sarcoma one. Any row whose bar comes from a single
+cohort carries that cohort's selection, breed and subtype, and the package has no check that asks
+whether a bar's cohort matches the breadth of the row it decides. Reports 466 and 467 together show
+the two failure modes this permits: a built arm that never reaches a verdict, and a bar that answers
+a narrower question than the verdict claims.

@@ -52838,3 +52838,83 @@ def test_report_466_the_blocking_dose_is_already_manufactured() -> None:
     assert r["manufacture_already_exceeds_the_requirement"] >= 3.0
     assert r["the_kill_is_modelled_not_measured"] is True
     assert r["arrival_does_not_demonstrate_function"] is True
+
+
+def test_report_467_the_anchor_in_use_is_the_strictest_of_four() -> None:
+    """The bar the package applies to the whole row is the worst cohort's upper bound."""
+    from canine_onc.escape import the_row_was_priced_by_its_worst_subtype
+
+    r = the_row_was_priced_by_its_worst_subtype()
+    assert r["the_anchor_in_use"] == "30478839"
+    assert r["the_anchor_is_the_strictest"] is True
+    assert r["its_bar"] == r["the_widest_bar"] == 0.19
+    assert r["and_it_is_an_upper_bound_not_an_estimate"] is True
+
+
+def test_report_467_the_anchor_cohort_is_ten_dogs_of_one_presentation() -> None:
+    """Ten Flat-coated Retrievers with haemophagocytic disease, on an agent without benefit."""
+    from canine_onc.escape import HISTIOCYTIC_SARCOMA_COHORT_WINDOWS
+
+    dogs, window, presentation = HISTIOCYTIC_SARCOMA_COHORT_WINDOWS["30478839"]
+    assert dogs == 10
+    assert window == 24.0
+    assert "haemophagocytic" in presentation
+    assert "no benefit" in presentation
+
+
+def test_report_467_four_cohorts_span_eighteen_fold() -> None:
+    """One row cannot carry four presentations whose windows differ this much."""
+    from canine_onc.escape import the_row_was_priced_by_its_worst_subtype
+
+    r = the_row_was_priced_by_its_worst_subtype()
+    assert len(r["bars_by_cohort"]) == 4
+    assert r["the_windows_span"] > 15.0
+    assert r["the_narrowest_bar"] == 0.01
+
+
+def test_report_467_bars_come_from_report_348s_own_formula() -> None:
+    """No new derivation: the same upper-bound formula, with each cohort's own window."""
+    import math
+
+    from canine_onc.escape import HISTIOCYTIC_SARCOMA_COHORT_WINDOWS
+    from canine_onc.escape.the_row_was_priced_by_its_worst_subtype import (
+        the_row_was_priced_by_its_worst_subtype,
+    )
+    from canine_onc.escape.the_three_bars_that_were_missing import (
+        LETHAL_BURDEN_UPPER_BOUND_LOGS,
+    )
+
+    bars = the_row_was_priced_by_its_worst_subtype()["bars_by_cohort"]
+    for pmid, (_dogs, window, _presentation) in HISTIOCYTIC_SARCOMA_COHORT_WINDOWS.items():
+        expected = round(LETHAL_BURDEN_UPPER_BOUND_LOGS * math.log(10.0) / window, 2)
+        assert bars[pmid] == expected
+
+
+def test_report_467_the_bar_was_not_lowered_to_close_the_row() -> None:
+    """The haemophagocytic presentation stays OPEN and stays reported OPEN."""
+    from canine_onc.escape import the_row_was_priced_by_its_worst_subtype
+
+    r = the_row_was_priced_by_its_worst_subtype()
+    assert r["the_bar_was_not_lowered"] is True
+    assert r["the_open_presentation_is_still_open"] is True
+    assert r["presentations_still_open"] == 1
+    assert r["presentations_that_close"] == 3
+
+
+def test_report_467_the_subtype_split_is_multivariate_not_asserted() -> None:
+    """And one series is recorded because it cuts the other way."""
+    from canine_onc.escape import the_row_was_priced_by_its_worst_subtype
+
+    r = the_row_was_priced_by_its_worst_subtype()
+    assert r["subtype_is_multivariate_prognostic"] is True
+    assert r["location_did_not_predict_one_agents_benefit"] is True
+
+
+def test_report_467_the_windows_do_not_attribute_cause() -> None:
+    """Retrospective windows bound a growth rate; they do not say treatment caused it."""
+    from canine_onc.escape import the_row_was_priced_by_its_worst_subtype
+
+    r = the_row_was_priced_by_its_worst_subtype()
+    assert r["the_windows_are_retrospective_and_do_not_attribute_cause"] is True
+    assert r["house_error_instance"] == 7
+    assert r["and_this_narrows_the_scope_of"] == "histiocytic sarcoma is open"

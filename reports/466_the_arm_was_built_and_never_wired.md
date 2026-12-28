@@ -99,3 +99,8 @@ kill, not the manufacture.
 A per-day kill for expanded canine NK against autologous tumour **in vivo** below roughly a
 third of 0.095/day. A cytotoxicity percentage at a favourable effector:target ratio does **not**
 test this — it is the quantity the package already has and the wrong one.
+
+> **EXTENDED BY REPORT 467.** The one row left open here, `histiocytic_sarcoma`, closes at
+> every subtype bar the canine literature supports except the single worst-case cohort the
+> package applies to the whole row. Report 467 does not lower that bar — the haemophagocytic
+> presentation stays OPEN — it narrows the scope of the claim attached to it.

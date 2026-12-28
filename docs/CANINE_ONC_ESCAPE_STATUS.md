@@ -14939,3 +14939,37 @@ already exceeded roughly fourfold by the measured canine manufacture `MANUFACTUR
 **Limits.** The per-day kill is MODELLED; the canine anchor is ten dogs, single arm, no concurrent
 control; and in the arrival study the three dogs reached were **disjoint** from the two responders,
 so arrival is measured and function at arrival is not.
+
+## Report 467 — the last open row was priced by its worst subtype
+
+Report 466 left `histiocytic_sarcoma` as the one row still open, needing a further orthogonal
+sanctuary arm at 0.218/day. The prior question was whether its bar answers for the row.
+
+It does not. The bar is 0.19/day — the package's highest, 6.3× the median — derived by
+`the_three_bars_that_were_missing` from **one** cohort: ten Flat-coated Retrievers with
+**haemophagocytic** HS on lomustine, whose authors record that no patient appeared to derive
+discernible clinical benefit, median survival 24 d (PMID 30478839). It is also an explicit **upper
+bound** — the property computing it is named `bar_upper_bound`.
+
+Canine HS is not one entity. PMID 24441652 (Takahashi 2014, 73 dogs) confirms
+localised/disseminated pattern as significantly predictive of survival by **multivariate**
+analysis, with median 43 d all-comers and 85 d among dogs treated; PMID 32986268 (Latifi 2020, 14
+dogs) reports **median 427 d** in localised splenic disease treated by splenectomy ± lomustine. The
+four windows span **17.8×**. PMID 40260858 (Vigevani 2025, 18 dogs) is recorded because it cuts the
+other way — location alone did not predict vinorelbine response.
+
+Same row, same arm as report 466, report 348's formula unchanged, each cohort's own window:
+
+| cohort | window | bar | verdict |
+|---|---|---|---|
+| haemophagocytic, FCR, lomustine (n=10) | 24 d | **0.19/day** | **OPEN** |
+| all presentations, all comers (n=73) | 43 d | 0.10/day | CLOSED |
+| all presentations, treated (n=73) | 85 d | 0.05/day | CLOSED |
+| localised splenic, splenectomy (n=14) | 427 d | 0.01/day | CLOSED |
+
+**The bar was not lowered.** The haemophagocytic presentation stays OPEN and stays reported OPEN;
+what narrows is the scope of the claim. Histiocytic sarcoma closes for the all-comers, treated and
+localised-splenic presentations and remains OPEN for haemophagocytic disease in Flat-coated
+Retrievers — the presentation whose own source reports no discernible clinical benefit. House error
+instance 7. The windows are retrospective, carry the obvious selection effect, and bound a growth
+rate without attributing cause.

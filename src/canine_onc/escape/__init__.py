@@ -5525,6 +5525,10 @@ from canine_onc.escape.the_route_was_never_canine_practice import (
     THE_CANINE_CYTARABINE_SERIES,
     the_route_was_never_canine_practice,
 )
+from canine_onc.escape.the_row_was_priced_by_its_worst_subtype import (
+    HISTIOCYTIC_SARCOMA_COHORT_WINDOWS,
+    the_row_was_priced_by_its_worst_subtype,
+)
 from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
     SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL,
     decide_the_sanctuary_family,
@@ -6426,6 +6430,7 @@ __all__ = [
     "HEXAGONAL_MONOLAYER_PACKING_FRACTION",
     "HIGH_COVERAGE_THRESHOLD",
     "HISTIOCYTIC_SARCOMA_ARMS",
+    "HISTIOCYTIC_SARCOMA_COHORT_WINDOWS",
     "HISTIOCYTIC_SARCOMA_DRIVER_ARM",
     "HISTIOCYTIC_SARCOMA_MOMP_INDEPENDENT_ARM",
     "HOLE_066_VERDICT",
@@ -10267,6 +10272,7 @@ __all__ = [
     "the_route_parameter_stops_mattering",
     "the_route_turns_on_protection_not_adherence",
     "the_route_was_never_canine_practice",
+    "the_row_was_priced_by_its_worst_subtype",
     "the_rule_and_its_converse",
     "the_salvage_combination_is_favourable_but_unconfirmed",
     "the_same_histology_outside_the_cns",
