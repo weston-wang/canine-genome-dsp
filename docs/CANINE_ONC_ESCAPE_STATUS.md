@@ -14908,3 +14908,34 @@ CTVT, leukemia, lymphoma, multiple myeloma or osteosarcoma, and the three rows a
 carriers would TRIVIALLY FAIL a pair test that includes those arms. TRIPLES WERE NOT TESTED ANYWHERE, so a deep
 row could still fail at three simultaneous cuts. Halving remains ONE perturbation size. AND A HUB FOUND AT ONE
 PERTURBATION SIZE MAY NOT BE A HUB AT ANOTHER: piroxicam role here is established AT A HALF, NOT IN GENERAL.
+
+## Report 466 — the closing arm was built in report 338 and never wired into a verdict
+
+Report 465's "the open rows are one delivery problem" is **retracted**.
+
+`antigen_independent_canine_arms` (report 338) holds the only arm in the package that is at once
+not defeated by chemo-resistance, not defeated by antigen loss, not defeated by plasticity, fully
+retained against non-dividing targets, and MOMP-independent. Its helper
+`extend_with_antigen_independent_canine_arms` has **one** caller outside its own definition and
+the re-export — a test. The sibling helper `extend_with_forward_candidates` has **twenty-six**.
+Every verdict in reports 457–465 was decided on sets this arm was absent from.
+
+Wired in at its own published price (0.095/day, `cns_access` 0.25), **eleven of the twelve**
+still-undecided rows close. Raising access to the measured canine arrival of 0.3333 (3 of 9 dogs,
+PMID 36600663) changes nothing, so the closure rests on trait-indifference, quiescent retention
+and MOMP-independence rather than on delivery.
+
+`histiocytic_sarcoma` stays **OPEN** and is not promoted: bar 0.190/day (6.3× the median), closing
+only with a further orthogonal sanctuary arm at 0.218/day, above any single orthogonal arm owned.
+
+**Ported with credit.** `docs/LYMPHOMA_UNIVERSE.md` on PR #4
+(`claude/duplicate-codex-prefix-branch-lt1qh6`) independently derived the same required class —
+"not division-gated, not a pump substrate and not dependent on CD20/CD19", at "at least 0.10 /day
+with full access" — and named allogeneic graft-versus-lymphoma as the only real-data route in it.
+Two models, built separately, agree to 0.005/day. That branch's blocking dose of 6.5e7 cells is
+already exceeded roughly fourfold by the measured canine manufacture `MANUFACTURED_DOSE_MEAN_CELLS`
+= 258.9e6 (PMID 38631708, allogeneic arm included, no serious adverse events).
+
+**Limits.** The per-day kill is MODELLED; the canine anchor is ten dogs, single arm, no concurrent
+control; and in the arrival study the three dogs reached were **disjoint** from the two responders,
+so arrival is measured and function at arrival is not.

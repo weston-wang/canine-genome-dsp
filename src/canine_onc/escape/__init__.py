@@ -4799,6 +4799,10 @@ from canine_onc.escape.the_apoptosis_and_metabolic_closure import (
     the_discriminator_fires_counterfactually,
     the_reservoir_partials_stay_partial,
 )
+from canine_onc.escape.the_arm_was_built_and_never_wired import (
+    THE_ROW_THAT_STAYS_OPEN,
+    the_arm_was_built_and_never_wired,
+)
 from canine_onc.escape.the_axis_route_forward_closure import (
     AxisRouteVerdict,
     axis_route_forward_report,
@@ -7405,6 +7409,7 @@ __all__ = [
     "THE_ROW_IS_ONE_STATE_NOT_SIX_ROUTES",
     "THE_ROW_IS_OPEN_BY_A_KNIFE_EDGE",
     "THE_ROW_STILL_STAYS_OPEN",
+    "THE_ROW_THAT_STAYS_OPEN",
     "THE_RULE_AND_THE_EXEMPTION",
     "THE_SALVAGE_IS_FAVOURABLE_BUT_UNCONFIRMED",
     "THE_SAME_CONSERVATISM_CANNOT_SERVE_BOTH",
@@ -9757,6 +9762,7 @@ __all__ = [
     "the_arm_table_access_cannot_corroborate",
     "the_arm_table_was_optimistic",
     "the_arm_that_contradicts_its_own_pricing",
+    "the_arm_was_built_and_never_wired",
     "the_arms_that_disagree_with_their_own_anchor",
     "the_arrival_rate_model_inputs",
     "the_assay_parameters_are_consistent",

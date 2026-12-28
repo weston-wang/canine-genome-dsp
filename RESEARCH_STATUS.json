@@ -4750,6 +4750,13 @@
       "report": "reports/343_the_class_that_does_not_earn_a_place.md",
       "summary": "A therapy-class census proposed oncolytic virotherapy and T-cell engagers and refused BOTH. The oncolytic class was not actually absent (it lived in l6_viroimmunotherapy_arm and trafficking_checkpoint, credited) and the stronger M032 arm fails invariant 6: its 151-day canine median loses to glioma radiotherapy at 255-282 days, already in the arm set. The engager class is refused for want of canine in vivo evidence. Contributes a new escape route (anti-vector neutralising immunity, near-universal in dogs because canine adenovirus is a core vaccine) and a two-route rate derivation that disagrees, mechanism over-predicting by at least 2.9x."
     },
+    "the_closing_arm_was_built_and_never_wired": {
+      "claim_level": "computationally_predicted",
+      "evidence": "PMID 29254507 (Canter 2017, J Immunother Cancer, Clinical Trial: canine NK expanded 19.0-fold in 14 days to 258.9 +/- 76.1 x 10^6 cells, post-RT cytotoxicity ~80% at E:T >=10:1, significant canine PDX growth delay, increased tumour homing after focal RT, and TEN dogs with spontaneous osteosarcoma given focal RT plus NK transfer with FIVE metastasis-free at the six-month endpoint); PMID 38631708 (Razmara 2024, two first-in-dog trials including an ALLOGENEIC arm, no serious adverse events); PMID 36600663 (measured canine arrival, 3 of 9 dogs); report 338's arm re-run unchanged at five seeds and 256 draws",
+      "falsified_by": "An in-vivo per-day kill for expanded canine NK against autologous tumour below about a third of report 338's published 0.095/day, which reopens the thin rows; or a demonstration that adoptively transferred canine NK do not reach sanctuary compartments at the arm's published 0.25 access. A cytotoxicity percentage at a favourable effector:target ratio does NOT test this -- it is the quantity the package already has and the wrong one.",
+      "report": "reports/466_the_arm_was_built_and_never_wired.md",
+      "summary": "RETRACTS report 465's headline that the open rows are one delivery problem. The arm that closes them was already built in report 338 and never wired into a verdict: extend_with_antigen_independent_canine_arms has one caller (a test) against twenty-six for its sibling helper, so every verdict in reports 457-465 was decided on sets the arm was absent from. Wired in at its own published price (0.095/day, cns_access 0.25) it closes ELEVEN of the twelve still-undecided rows. The closure is insensitive to access -- the same eleven close at the published 0.25 and at the measured canine arrival of 0.3333 (3/9 dogs, PMID 36600663) -- so it rests on the conjunction of trait-indifference, full quiescent retention and MOMP-independence, not on delivery. Histiocytic sarcoma stays OPEN and is not promoted: its 0.190/day bar is 6.3x the median and it closes only with a further orthogonal sanctuary arm at 0.218/day, above any single orthogonal arm the package owns. Converges independently with PR #4's lymphoma branch, which derived the same required class (not division-gated, not a pump substrate, not CD19/CD20-dependent) at 0.10/day against this arm's 0.095/day, and whose blocking cell dose of 6.5e7 is already exceeded fourfold by the measured canine manufacture of 258.9e6. Limits carried: the per-day kill is MODELLED, the canine trial is ten dogs single-arm with no concurrent control, and in the arrival study the three dogs reached were DISJOINT from the two responders, so arrival is measured and function at arrival is not."
+    },
     "the_closure_condition_is_specified_not_met": {
       "claim_level": "completed",
       "report": "reports/402_the_closure_condition_is_specified_not_met.md",
@@ -5652,6 +5659,6 @@
     "experimentally_validated": "confirmed against measured biological data (NONE yet)",
     "proposed": "designed/specified but not yet implemented"
   },
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "version": "0.1.0"
 }

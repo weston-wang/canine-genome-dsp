@@ -9615,3 +9615,16 @@ diseases without a per-disease basis, and that assertion is what makes the corre
 in 15 rows where canine CNS involvement is not a recognised route. Neither defect is resolved by
 fiat here: both are reported, and no row is promoted or demoted on the strength of either.
 Per-disease canine brain-involvement frequencies would settle it and are not in hand.
+
+## Report 466 — an arm can be built, graded, tested and still absent from every verdict
+
+The platform's worst defect class to date is not a wrong number. Report 338 built the one arm that
+is trait-indifferent on every axis the lattice models, graded it against a canine clinical trial,
+and shipped it with a test — and then no decision module ever called its helper. Reports 457
+through 465 each re-derived, re-tested and re-reported the openness of rows that this arm closes,
+and 465 went as far as naming the wrong cause ("one delivery problem") with a supporting
+counterfactual.
+
+A detector pin counts constants, collisions, duplicate ownership and prose literals. None of them
+counts **whether a built arm reaches a verdict**. That gap is now named; it is not yet closed by a
+check.

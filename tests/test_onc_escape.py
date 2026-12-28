@@ -52764,3 +52764,77 @@ def test_465_its_own_limits():
     assert r["sanctuary_stands_for_l6_not_literally_brain_in_every_row"] is True
     assert r["the_scaling_is_not_a_toxicity_feasible_dose"] is True
     assert r["and_it_reads_each_rows_own_arm_set_only"] is True
+
+
+def test_report_466_the_unwired_arm_holds_all_five_properties() -> None:
+    """The arm report 338 built is trait-indifferent on every axis the lattice models."""
+    from canine_onc.escape import the_arm_was_built_and_never_wired
+
+    r = the_arm_was_built_and_never_wired()
+    assert r["survives_chemo_resistance"] is True
+    assert r["survives_antigen_loss"] is True
+    assert r["survives_plasticity"] is True
+    assert r["fully_retained_against_quiescence"] is True
+    assert r["independent_of_momp"] is True
+
+
+def test_report_466_the_arm_was_never_wired_into_a_verdict() -> None:
+    """Its helper has one caller, a test; the sibling helper has twenty-six."""
+    from canine_onc.escape import the_arm_was_built_and_never_wired
+
+    r = the_arm_was_built_and_never_wired()
+    assert r["unwired_helper_callers"] == 1
+    assert r["wired_helper_callers"] == 26
+    assert r["the_arm_was_never_in_a_verdict"] is True
+
+
+def test_report_466_eleven_of_twelve_close_at_the_published_price() -> None:
+    """No reprice: the arm exactly as report 338 published it."""
+    from canine_onc.escape import the_arm_was_built_and_never_wired
+
+    r = the_arm_was_built_and_never_wired()
+    assert r["its_published_kill_per_day"] == 0.095
+    assert r["its_published_cns_access"] == 0.25
+    assert r["rows_carried_in"] == 12
+    assert r["rows_that_close"] == 11
+    assert r["rows_still_open"] == 1
+
+
+def test_report_466_the_closure_does_not_rest_on_access() -> None:
+    """Same eleven at the published 0.25 and at the measured canine arrival, so 465 is retracted."""
+    from canine_onc.escape import the_arm_was_built_and_never_wired
+
+    r = the_arm_was_built_and_never_wired()
+    assert r["closure_is_insensitive_to_access"] is True
+    assert r["and_this_retracts"] == "the open rows are one delivery problem"
+
+
+def test_report_466_the_one_open_row_is_named_and_not_promoted() -> None:
+    """Histiocytic sarcoma stays OPEN; its bar is the package's highest."""
+    from canine_onc.escape import THE_ROW_THAT_STAYS_OPEN, the_arm_was_built_and_never_wired
+
+    r = the_arm_was_built_and_never_wired()
+    assert THE_ROW_THAT_STAYS_OPEN == "histiocytic_sarcoma"
+    assert r["the_row_that_stays_open"] == "histiocytic_sarcoma"
+    assert r["its_growth_bar"] > r["the_median_growth_bar"]
+    assert r["extra_orthogonal_kill_it_needs"] > r["its_growth_bar"]
+
+
+def test_report_466_two_models_converged_on_the_same_class() -> None:
+    """PR #4's lymphoma branch derived the same requirement from the other direction."""
+    from canine_onc.escape import the_arm_was_built_and_never_wired
+
+    r = the_arm_was_built_and_never_wired()
+    assert r["sibling_design_requirement"] == 0.10
+    assert r["and_the_two_models_agree_within"] <= 0.01
+
+
+def test_report_466_the_blocking_dose_is_already_manufactured() -> None:
+    """The cell count the sibling calls blocking has been made and infused in dogs."""
+    from canine_onc.escape import the_arm_was_built_and_never_wired
+
+    r = the_arm_was_built_and_never_wired()
+    assert r["canine_manufactured_dose"] > r["sibling_cell_requirement"]
+    assert r["manufacture_already_exceeds_the_requirement"] >= 3.0
+    assert r["the_kill_is_modelled_not_measured"] is True
+    assert r["arrival_does_not_demonstrate_function"] is True
