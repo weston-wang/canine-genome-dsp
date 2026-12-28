@@ -104,3 +104,9 @@ test this — it is the quantity the package already has and the wrong one.
 > every subtype bar the canine literature supports except the single worst-case cohort the
 > package applies to the whole row. Report 467 does not lower that bar — the haemophagocytic
 > presentation stays OPEN — it narrows the scope of the claim attached to it.
+
+> **REPAIRED BY REPORT 469.** The eleven-of-twelve verdict above was computed in a probe script
+> outside the package, and this report's counts shipped as literals — report 466's own finding
+> reproduced one layer up. Report 469 relocates the arm-set construction into the package and
+> this function now RECOMPUTES these counts; the result is unchanged (12 carried in, 11 close,
+> histiocytic sarcoma open) and the arc's baseline reproduces report 459's published 10 of 22.

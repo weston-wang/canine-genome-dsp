@@ -15017,3 +15017,40 @@ in report 307. If that class rate is wrong, this closure falls with it.
 **A lower bar was available and refused.** Moore 2006's 17 dogs give a mean course of 7.1 weeks against
 the anchor's 24-day median — substituting it would have made this easier. A mean standing in for a
 median is this platform's house error, so the bar stayed at 0.19/day.
+
+## Report 469 — the verdicts are computed in the package, not asserted
+
+Reports 466–468 recorded closures as named constants whose tests checked those constants, while the
+computation ran in probe scripts outside the package. That is report 466's own finding — a built arm
+that never reaches the decision — reproduced one layer up.
+
+**Two things were outside, and the arm was the lesser one.** The **arm-set construction** that every
+verdict in reports 457–468 rests on — registered arms, extended with `extend_with_forward_candidates`,
+then **re-graded** so each forward arm carries graded sanctuary access instead of the raw set's
+optimistic placeholder — existed in no module. Eleven reports' published numbers could not be
+reproduced from the repository alone.
+
+`graded_program_arms` relocates it, and the relocation is behaviour-preserving:
+
+| | result |
+|---|---|
+| unwired baseline, computed | **10 of 22 closed** |
+| report 459's published headline | **10 of 22** |
+
+with exactly the twelve open rows carried into 466–468. `closure_verdict` then computes:
+
+| arm set | rows closed |
+|---|---|
+| graded only | 10 of 22 |
+| + report 338's antigen-independent arm | **21 of 22** |
+| + report 468's replacement arm (lineage-gated) | **22 of 22** |
+
+Reports 466 and 468's claims recompute exactly, and their constants are now compared against the
+computation by test — **the computation wins on disagreement**. The sweep costs ~13 s, so tests call
+it rather than trusting a literal. Report 460's **canine** access factor is kept over the rat-measured
+one that would have cleared the boundary rows more easily.
+
+**Relocation makes a verdict reproducible, not true.** Potencies remain MODELLED (report 463); report
+338's arm rests on ten dogs with no concurrent control; report 468's arm carries report 307's class
+rate with no canine HS transplant series; and the transplant route is closed against **relapse only**,
+since this lattice charges none of the 7–55% procedural mortality.

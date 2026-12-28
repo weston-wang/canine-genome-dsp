@@ -9642,3 +9642,17 @@ cohort carries that cohort's selection, breed and subtype, and the package has n
 whether a bar's cohort matches the breadth of the row it decides. Reports 466 and 467 together show
 the two failure modes this permits: a built arm that never reaches a verdict, and a bar that answers
 a narrower question than the verdict claims.
+
+## Report 469 — a reported verdict and a computed verdict are different objects
+
+Reports 466, 467 and 468 each published a closure as a named constant and tested the constant. The
+arithmetic behind them was done, but outside the package, so what the repository held was an
+assertion about a result rather than the result. Worse, the arm-set construction those verdicts — and
+the eight reports before them — depend on was itself only ever in a scratchpad script, so none of
+those published numbers was reproducible from the repository alone.
+
+Report 469 relocates the construction and makes the tests compute. The general exposure remains: this
+package has detector pins for constant shape, name collision, duplicate ownership, bound declaration,
+prose literals and citation fidelity, and **not one of them asks whether a reported number was
+computed by the code that ships**. Reports 466 and 469 are the same defect at two scales, and the
+check that would have caught either does not exist yet.

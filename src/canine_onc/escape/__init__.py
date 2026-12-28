@@ -5715,6 +5715,13 @@ from canine_onc.escape.the_verdict_is_not_resolvable_at_this_cohort_size import 
     BarSamplingInterval,
     the_verdict_is_not_resolvable_at_this_cohort_size,
 )
+from canine_onc.escape.the_verdict_path_now_carries_the_arm import (
+    THE_LINEAGE_THAT_TAKES_THE_REPLACEMENT_ARM,
+    closure_verdict,
+    graded_program_arms,
+    the_verdict_path_now_carries_the_arm,
+    wired_program_arms,
+)
 from canine_onc.escape.three_instruments_converge_on_presentation import (
     ANTIGEN_PRESENTATION_IS_THE_TOP_ENRICHED_TERM,
     IMMUNE_SUPPORT_ACCELERATES_BUT_DOES_NOT_SUBSTITUTE,
@@ -7284,6 +7291,7 @@ __all__ = [
     "THE_LIMITING_DIMENSION_IS_THE_NUCLEUS",
     "THE_LINEAGE_HYPOTHESIS_IS_UNTESTED",
     "THE_LINEAGE_HYPOTHESIS_WAS_DONE_IN_A_MODEL",
+    "THE_LINEAGE_THAT_TAKES_THE_REPLACEMENT_ARM",
     "THE_LINEAGE_WOULD_HAVE_GONE_EXTINCT",
     "THE_LINEAR_COEFFICIENT_WAS_NEVER_ADMISSIBLE",
     "THE_LINEAR_QUADRATIC_MODEL_IS_FALSIFIED_HERE",
@@ -8276,6 +8284,7 @@ __all__ = [
     "closure_requires_one_product",
     "closure_under_correlated_loss",
     "closure_under_global_rate_degradation",
+    "closure_verdict",
     "closure_when_a_layer_is_held_to_the_bound",
     "closures_resting_on_stipulated_inputs",
     "cns_access_does_not_depend_on_the_rate",
@@ -8766,6 +8775,7 @@ __all__ = [
     "gpx4_coverage_transfer",
     "grade_distribution",
     "graded_forward_candidate_arms",
+    "graded_program_arms",
     "gradient_length_scales_mm",
     "grid_corners",
     "growth_axis_headroom",
@@ -10421,6 +10431,7 @@ __all__ = [
     "the_verdict_is_not_resolvable_at_this_cohort_size",
     "the_verdict_is_robust_where_it_matters",
     "the_verdict_is_unchanged",
+    "the_verdict_path_now_carries_the_arm",
     "the_viroimmunotherapy_arm_does_not_close_l6",
     "the_window_standard_ledger",
     "the_wiring_performed",
@@ -10740,6 +10751,7 @@ __all__ = [
     "why_this_is_not_a_route_closure",
     "why_this_refusal_is_not_sweepable",
     "why_this_report_rewires_nothing",
+    "wired_program_arms",
     "withdrawn_findings",
     "within_days_of_the_window",
     "worst_cellular_ceiling_days",

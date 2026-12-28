@@ -90,3 +90,9 @@ window. Substituting it would lower the bar and make this closure easier. **It i
 7.1 weeks is a *mean* where report 348's formula takes a *median*, and swapping one for the other is
 exactly this platform's house error. The bar stays at 0.19/day and the closure above is reported
 against it.
+
+> **REPAIRED BY REPORT 469.** `closes_at_the_strictest_bar` and
+> `the_allogeneic_arm_carries_it_alone` shipped as literal `True`. Report 469 wires the
+> replacement arm into the package's decision path, lineage-gated, and both are now COMPUTED;
+> both recompute as stated, and the constant is compared against the computation by test, with
+> the computation winning on disagreement.

@@ -52995,3 +52995,102 @@ def test_report_468_the_easier_bar_was_refused() -> None:
     from canine_onc.escape import the_last_row_closes_by_replacement
 
     assert the_last_row_closes_by_replacement()["a_lower_bar_was_available_and_not_used"] is True
+
+
+def test_report_469_the_relocated_arm_set_reproduces_report_459() -> None:
+    """Faithfulness: the construction moved out of the probe scripts gives 459's published 10/22."""
+    from canine_onc.escape import closure_verdict
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    unwired = {d: closure_verdict(d, wired=False) for d in sorted(PROGRAM_ARM_SETS)}
+    assert sum(unwired.values()) == 10, sorted(d for d, v in unwired.items() if v)
+    assert sorted(d for d, v in unwired.items() if not v) == [
+        "agasaca",
+        "gastric_intestinal_carcinoma",
+        "hemangiosarcoma",
+        "hepatocellular_carcinoma",
+        "histiocytic_sarcoma",
+        "insulinoma",
+        "mammary",
+        "mct",
+        "melanoma",
+        "nasal_carcinoma",
+        "oral_scc",
+        "soft_tissue_sarcoma",
+    ]
+
+
+def test_report_469_every_row_closes_when_the_arm_is_wired_in() -> None:
+    """The verdict is computed in the package, not quoted from a constant."""
+    from canine_onc.escape import the_verdict_path_now_carries_the_arm
+
+    r = the_verdict_path_now_carries_the_arm()
+    assert r["rows_decided"] == 22
+    assert r["rows_closed"] == 22
+    assert r["rows_still_open"] == []
+    assert all(r["verdicts"].values())
+
+
+def test_report_469_graded_access_is_applied_not_the_raw_placeholder() -> None:
+    """The re-grading step that lived in a scratchpad is now in the package and bites."""
+    from canine_onc.escape import graded_program_arms
+    from canine_onc.escape.the_catalogue_carried_the_assumption import (
+        graded_forward_candidate_arms,
+    )
+
+    graded = {a.name: a.cns_access for a in graded_forward_candidate_arms()}
+    arms = {a.name: a for a in graded_program_arms("mammary")}
+    blocker = arms["FORWARD triple adhesion blocker"]
+    assert graded["FORWARD triple adhesion blocker"] == 0.0
+    assert blocker.cns_access == 0.0, "raw set's 0.85 placeholder must not survive grading"
+
+
+def test_report_469_the_replacement_arm_is_applied_by_lineage_only() -> None:
+    """Only the haematopoietic-lineage row takes report 468's arm."""
+    from canine_onc.escape import (
+        THE_LINEAGE_THAT_TAKES_THE_REPLACEMENT_ARM,
+        wired_program_arms,
+    )
+
+    assert THE_LINEAGE_THAT_TAKES_THE_REPLACEMENT_ARM == frozenset({"histiocytic_sarcoma"})
+    hs = [a.name for a in wired_program_arms("histiocytic_sarcoma")]
+    mammary = [a.name for a in wired_program_arms("mammary")]
+    assert any("graft-versus-histiocyte" in n for n in hs)
+    assert not any("graft-versus-histiocyte" in n for n in mammary)
+
+
+def test_report_469_report_466s_claim_recomputes() -> None:
+    """Eleven of twelve, computed, with the antigen-independent arm alone."""
+    from canine_onc.escape import closure_verdict
+    from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+
+    carried = [d for d in sorted(PROGRAM_ARM_SETS) if not closure_verdict(d, wired=False)]
+    with_arm = {d: closure_verdict(d, with_replacement=False) for d in carried}
+    assert len(carried) == 12
+    assert sum(with_arm.values()) == 11
+    assert [d for d, ok in with_arm.items() if not ok] == ["histiocytic_sarcoma"]
+
+
+def test_report_469_report_468s_claim_recomputes() -> None:
+    """The replacement arm closes the row; without it the row is open."""
+    from canine_onc.escape import closure_verdict
+
+    assert closure_verdict("histiocytic_sarcoma", with_replacement=True) is True
+    assert closure_verdict("histiocytic_sarcoma", with_replacement=False) is False
+
+
+def test_report_469_the_pinned_constants_match_the_computation() -> None:
+    """The literals reports 466 and 468 published must agree with the recomputed verdicts."""
+    from canine_onc.escape import (
+        THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE,
+        the_arm_was_built_and_never_wired,
+        the_last_row_closes_by_replacement,
+    )
+
+    computed = the_last_row_closes_by_replacement()
+    assert computed["the_allogeneic_arm_carries_it_alone"] is THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE
+    assert computed["closes_at_the_strictest_bar"] is True
+    wired = the_arm_was_built_and_never_wired()
+    assert wired["rows_carried_in"] == 12
+    assert wired["rows_that_close"] == 11
+    assert wired["closure_is_insensitive_to_access"] is True

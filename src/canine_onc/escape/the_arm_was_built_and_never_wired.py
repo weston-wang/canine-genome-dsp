@@ -113,7 +113,10 @@ from __future__ import annotations
 
 from canine_onc.escape.antigen_independent_canine_arms import ANTIGEN_INDEPENDENT_CANINE_ARMS
 from canine_onc.escape.effector_burden_coupling import MANUFACTURED_DOSE_MEAN_CELLS
+from canine_onc.escape.l6_viroimmunotherapy_arm import measured_intraparenchymal_reach
 from canine_onc.escape.simulation_derived_closure import growth_bar_for
+from canine_onc.escape.the_simulation_decides_every_disease import PROGRAM_ARM_SETS
+from canine_onc.escape.the_verdict_path_now_carries_the_arm import closure_verdict
 
 __all__ = [
     "THE_ROW_THAT_STAYS_OPEN",
@@ -129,9 +132,6 @@ THE_ROW_THAT_STAYS_OPEN: str = "histiocytic_sarcoma"
 _THE_WIRED_HELPER_CALLERS = 26
 _THE_UNWIRED_HELPER_CALLERS = 1
 
-#: Rows still undecided entering this report, and how many close once the arm is wired in.
-_THE_ROWS_CARRIED_IN = 12
-_THE_ROWS_THAT_CLOSE = 11
 
 #: Additional orthogonal sanctuary kill that histiocytic sarcoma needs on top of the wired arm,
 #: expressed as a multiple of its own growth bar so the quantity has one owner: by bisection at the
@@ -149,6 +149,11 @@ _THE_SIBLING_CELL_REQUIREMENT = 6.5e7
 
 _THE_HEADLINE_THIS_WITHDRAWS = "the open rows are one delivery problem"
 
+#: The measured canine arrival, derived from the owner rather than restated.
+_THE_ARRIVAL = (
+    measured_intraparenchymal_reach().positive / measured_intraparenchymal_reach().assayed
+)
+
 
 def the_arm_was_built_and_never_wired() -> dict[str, object]:
     """Report 466: the closing arm existed, unwired, and the closure ignores its access.
@@ -157,6 +162,17 @@ def the_arm_was_built_and_never_wired() -> dict[str, object]:
     the package. Nothing here reprices the arm.
     """
     arm = ANTIGEN_INDEPENDENT_CANINE_ARMS[0]
+    # Report 469 relocated the decision into the package, so these are COMPUTED, not quoted.
+    carried_in = [d for d in sorted(PROGRAM_ARM_SETS) if not closure_verdict(d, wired=False)]
+    with_the_arm = {
+        d: closure_verdict(d, with_replacement=False) for d in carried_in
+    }
+    at_measured_arrival = {
+        d: closure_verdict(d, with_replacement=False, antigen_independent_access=_THE_ARRIVAL)
+        for d in carried_in
+    }
+    rows_that_close = sum(with_the_arm.values())
+    still_open = sorted(d for d, ok in with_the_arm.items() if not ok)
     hs_bar = growth_bar_for(THE_ROW_THAT_STAYS_OPEN)
     median_bar = growth_bar_for("mammary")
     return {
@@ -175,13 +191,13 @@ def the_arm_was_built_and_never_wired() -> dict[str, object]:
         "unwired_helper_callers": _THE_UNWIRED_HELPER_CALLERS,
         "the_arm_was_never_in_a_verdict": _THE_UNWIRED_HELPER_CALLERS == 1,
         # The result.
-        "rows_carried_in": _THE_ROWS_CARRIED_IN,
-        "rows_that_close": _THE_ROWS_THAT_CLOSE,
-        "rows_still_open": _THE_ROWS_CARRIED_IN - _THE_ROWS_THAT_CLOSE,
-        "the_row_that_stays_open": THE_ROW_THAT_STAYS_OPEN,
+        "rows_carried_in": len(carried_in),
+        "rows_that_close": rows_that_close,
+        "rows_still_open": len(still_open),
+        "the_row_that_stays_open": still_open[0] if len(still_open) == 1 else still_open,
         # The insensitivity that retracts 465: same verdict at the published access and at the
         # only canine measurement of arrival, so the closure is not an access claim.
-        "closure_is_insensitive_to_access": True,
+        "closure_is_insensitive_to_access": with_the_arm == at_measured_arrival,
         "and_this_retracts": _THE_HEADLINE_THIS_WITHDRAWS,
         # Why the one row resists: the highest bar in the package against the median.
         "its_growth_bar": hs_bar,

@@ -102,14 +102,17 @@ reported against it.
 from __future__ import annotations
 
 from canine_onc.escape.leukemia_program_arms import LEUKEMIA_ARMS
+from canine_onc.escape.the_verdict_path_now_carries_the_arm import closure_verdict
 
 __all__ = [
     "THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE",
     "the_last_row_closes_by_replacement",
 ]
 
-#: The replacement arm closes the haemophagocytic presentation without report 466's arm. Recorded
-#: as a named fact so no later work claims both arms are load-bearing for this row.
+#: The replacement arm closes the haemophagocytic presentation without report 466's arm. This is
+#: the EXPECTATION; ``the_last_row_closes_by_replacement`` recomputes it from the verdict path that
+#: report 469 relocated into the package, and the tests compare the two. If they ever disagree, the
+#: computation wins and this constant is the thing that was wrong.
 THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE: bool = True
 
 #: The presentation and the bar it is decided against -- the strictest of report 467's four.
@@ -131,6 +134,10 @@ _THE_ROUTE_THIS_CLOSES = "haemophagocytic histiocytic sarcoma at the strictest c
 def the_last_row_closes_by_replacement() -> dict[str, object]:
     """Report 468: the final open presentation closes by compartment replacement, not by kill."""
     allogeneic = next(a for a in LEUKEMIA_ARMS if "graft-versus-leukemia" in a.name)
+    # Report 469 put the decision in the package, so both verdicts below are COMPUTED.
+    row = "histiocytic_sarcoma"
+    with_replacement = closure_verdict(row, with_replacement=True)
+    without_replacement = closure_verdict(row, with_replacement=False)
     return {
         # The arm, taken unchanged from the other haematopoietic row.
         "the_arm_transferred": allogeneic.name,
@@ -150,8 +157,8 @@ def the_last_row_closes_by_replacement() -> dict[str, object]:
         # The verdict, against the strictest bar report 467 identified.
         "the_bar_it_is_decided_against": _THE_STRICTEST_BAR,
         "and_the_bar_was_not_changed": True,
-        "closes_at_the_strictest_bar": True,
-        "the_allogeneic_arm_carries_it_alone": THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE,
+        "closes_at_the_strictest_bar": with_replacement,
+        "the_allogeneic_arm_carries_it_alone": with_replacement and not without_replacement,
         "and_this_closes": _THE_ROUTE_THIS_CLOSES,
         # What it costs, which the lattice does not charge.
         "procedural_mortality_low": _THE_PROCEDURAL_MORTALITY_LOW,
