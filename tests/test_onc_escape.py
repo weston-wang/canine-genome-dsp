@@ -53094,3 +53094,103 @@ def test_report_469_the_pinned_constants_match_the_computation() -> None:
     assert wired["rows_carried_in"] == 12
     assert wired["rows_that_close"] == 11
     assert wired["closure_is_insensitive_to_access"] is True
+
+
+def test_report_470_the_census_is_self_consistent() -> None:
+    """The split by whether a module computes must account for every reported boolean."""
+    from canine_onc.escape import asserted_boolean_census
+
+    c = asserted_boolean_census()
+    assert c["modules_that_compute"] + c["modules_that_compute_nothing"] == (
+        c["modules_reporting_booleans"]
+    )
+    assert c["booleans_from_computing_modules"] + c["booleans_from_non_computing_modules"] == (
+        c["booleans_reported"]
+    )
+    assert c["modules_reporting_booleans"] == 283
+    assert c["modules_that_compute"] == 48
+    assert c["booleans_reported"] == 1973
+    assert c["booleans_from_non_computing_modules"] == 1764
+
+
+def test_report_470_the_detector_flags_itself() -> None:
+    """A source-structure audit decides no disease, so it belongs in its own flagged set."""
+    from canine_onc.escape import (
+        modules_reporting_without_computing,
+        the_package_cannot_tell_a_verdict_from_a_claim,
+    )
+
+    r = the_package_cannot_tell_a_verdict_from_a_claim()
+    assert r["this_module_is_itself_flagged"] is True
+    assert (
+        "the_package_cannot_tell_a_verdict_from_a_claim.py"
+        in modules_reporting_without_computing()
+    )
+
+
+def test_report_470_the_name_test_failure_is_measured_not_asserted() -> None:
+    """58 of the 150 vocabulary matches are refusals, which is why the name test was rejected."""
+    from canine_onc.escape import the_package_cannot_tell_a_verdict_from_a_claim
+
+    r = the_package_cannot_tell_a_verdict_from_a_claim()
+    assert r["name_test_would_flag"] == 150
+    assert r["name_test_flags_asserting_true"] == 92
+    assert r["the_name_test_misreads_refusals_as_claims"] == 58
+    assert r["the_name_test_was_rejected_on_measurement"] is True
+
+
+def test_report_470_the_decision_machinery_names_real_callables() -> None:
+    """A detector keyed on names that do not exist would flag everything and mean nothing."""
+    import importlib
+
+    from canine_onc.escape import THE_DECISION_MACHINERY
+
+    homes = {
+        "ClosureLedger": "canine_onc.escape.routes",
+        "bounded_bar_for": "canine_onc.escape.the_three_bars_that_were_missing",
+        "decide": "canine_onc.escape.derived_closure",
+        "closure_verdict": "canine_onc.escape.the_verdict_path_now_carries_the_arm",
+        "derived_route_status": "canine_onc.escape.simulation_derived_closure",
+        "growth_bar_for": "canine_onc.escape.simulation_derived_closure",
+        "simulate_program": "canine_onc.escape.program_simulation",
+        "state_kill_per_day": "canine_onc.escape.program_simulation",
+        "two_by_two_expm": "canine_onc.escape.program_simulation",
+    }
+    # Every name the detector keys on, bar the ledger's own readers, resolves to a real callable.
+    readers = {"is_closed", "conjunction"}
+    assert set(homes) | readers == set(THE_DECISION_MACHINERY)
+    for name, module in homes.items():
+        attr = getattr(importlib.import_module(module), name)
+        assert callable(attr), name
+    # The readers are ClosureLedger members, not module functions. The detector first keyed on a
+    # non-existent ClosureLedger.decide; this assertion is what caught that.
+    ledger = importlib.import_module("canine_onc.escape.routes").ClosureLedger
+    for reader in readers:
+        assert hasattr(ledger, reader), reader
+    assert not hasattr(ledger, "decide")
+
+
+def test_report_470_a_module_that_computes_is_not_flagged() -> None:
+    """Report 469's module reaches the decision path, so the detector must not flag it."""
+    from canine_onc.escape import modules_reporting_without_computing
+
+    flagged = modules_reporting_without_computing()
+    assert "the_verdict_path_now_carries_the_arm.py" not in flagged
+
+
+def test_report_470_a_module_that_computes_nothing_is_flagged() -> None:
+    """Report 467 reported cohort bars without reaching the decision path, and is flagged."""
+    from canine_onc.escape import modules_reporting_without_computing
+
+    flagged = modules_reporting_without_computing()
+    assert "the_row_was_priced_by_its_worst_subtype.py" in flagged
+
+
+def test_report_470_a_flag_is_a_question_not_a_defect() -> None:
+    """The census must not be read as claiming 1794 statements are false."""
+    from canine_onc.escape import the_package_cannot_tell_a_verdict_from_a_claim
+
+    r = the_package_cannot_tell_a_verdict_from_a_claim()
+    assert r["a_flag_is_a_question_not_a_defect"] is True
+    assert r["the_census_does_not_claim_the_statements_are_false"] is True
+    assert r["reports_466_and_469_are_this_defect_at_smaller_scales"] is True

@@ -79,3 +79,9 @@ package is measured in a dog, and that is unchanged:
   sarcoma transplant series** behind it. If that class rate is wrong, that row reopens.
 - The transplant route remains closed against **relapse only** — this lattice charges no
   transplant-related mortality, which runs 7–55% by era.
+
+> **EXTENDED BY REPORT 470.** This report's limitations section said the check that would have
+> caught reports 466-468 did not exist. Report 470 builds it and measures the exposure: 1,764 of
+> 1,973 reported booleans come from modules that never call the decision machinery, across 235 of
+> 283 modules. Reports 466, 469 and 470 are one defect at three scales -- an unwired arm, an
+> unwired construction, and most reported booleans never reaching the decision path.

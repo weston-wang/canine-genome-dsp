@@ -9656,3 +9656,23 @@ package has detector pins for constant shape, name collision, duplicate ownershi
 prose literals and citation fidelity, and **not one of them asks whether a reported number was
 computed by the code that ships**. Reports 466 and 469 are the same defect at two scales, and the
 check that would have caught either does not exist yet.
+
+## Report 470 — the gap report 469 named is now measured, and it is large
+
+Report 469's limitations section said the check that would have caught reports 466-468 did not
+exist. Report 470 builds it, and the first census is not reassuring: of 1,973 booleans this package
+reports from returned dicts, **1,764 come from modules that never call any of its decision
+machinery**, across 235 of the 283 modules that report one.
+
+Most of those are legitimate -- a note of limitation or method belongs in a returned dict, and
+AGENTS.md makes a negative result a first-class output. The exposure is narrower and harder to
+dismiss: **this repository cannot distinguish, by inspection, a verdict it computed from one an
+author wrote down.** Report 469 fixed three. The detector now names the rest, and naming them is
+not fixing them.
+
+The detector itself is syntactic. A module that reaches a verdict through an alias, a stored
+callable or a helper in a sibling module is invisible to it and counts as non-computing, so the
+235 is an upper bound on the real exposure rather than a measurement of it. It also cannot tell
+whether a computation a module *does* call actually determines the value it reports -- a module
+could call the simulation and then return a literal anyway, which is precisely what reports 466-468
+did at a smaller scale and what this detector would not catch.

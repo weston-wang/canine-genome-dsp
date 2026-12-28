@@ -15054,3 +15054,36 @@ one that would have cleared the boundary rows more easily.
 338's arm rests on ten dogs with no concurrent control; report 468's arm carries report 307's class
 rate with no canine HS transplant series; and the transplant route is closed against **relapse only**,
 since this lattice charges none of the 7–55% procedural mortality.
+
+## Report 470 — the detector that would have caught it
+
+`LIMITATIONS.md` recorded after report 469 that nothing in this package asks whether a reported
+number was computed by the code that ships. Report 470 is that detector.
+
+**A name-based detector was tried and rejected on measurement.** Of 150 boolean keys matching a
+closure vocabulary, **58 are asserted `False`** — first-class negative results, not defects — and
+among the 92 asserted `True` the names include `cleared_is_not_closed`,
+`neither_qualification_closes_l6` and `sub_bar_closure_is_structurally_refused`. This package names
+findings as sentences, negations included, so a name test miscounts toward alarm.
+
+The structural question instead: does the module reporting a boolean call any of the decision
+machinery — `derived_route_status`, `simulate_program`, `closure_verdict`, `state_kill_per_day`,
+`two_by_two_expm`, `growth_bar_for`, `bounded_bar_for`, `decide`, or a `ClosureLedger` with
+`is_closed` / `conjunction`?
+
+| | count |
+|---|---|
+| modules reporting booleans | **283** |
+| that call the decision machinery | **48** |
+| that call none of it | **235** |
+| **booleans from modules that compute nothing** | **1,764** of 1,973 |
+
+This does **not** say those statements are false — most are honest notes of limitation or method. It
+says the repository offers no way to tell, by inspection, which reported booleans were computed.
+**Reports 466, 469 and 470 are one defect at three scales:** an unwired arm, an unwired
+construction, and most reported booleans never reaching the decision path.
+
+The detector's own key set was wrong at first — `ClosureLedger.decide` does not exist — and a test
+caught it. Correcting it moved the census 40 → **48** computing modules and 1,791 → **1,764** flagged
+booleans, so **the error ran toward alarm**. It reads calls syntactically, cannot see an aliased or
+cross-module decision, says nothing about whether a number is right, and **flags itself**.

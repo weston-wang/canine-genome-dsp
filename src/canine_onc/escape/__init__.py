@@ -5417,6 +5417,12 @@ from canine_onc.escape.the_other_axes_are_not_the_same_defect import (
     THE_EXTREMES_CLASSIFIED,
     the_other_axes_are_not_the_same_defect,
 )
+from canine_onc.escape.the_package_cannot_tell_a_verdict_from_a_claim import (
+    THE_DECISION_MACHINERY,
+    asserted_boolean_census,
+    modules_reporting_without_computing,
+    the_package_cannot_tell_a_verdict_from_a_claim,
+)
 from canine_onc.escape.the_parenchymal_measurement_exists import (
     THE_MEASURED_TARGET_COVERAGE,
     the_parenchymal_measurement_exists,
@@ -7166,6 +7172,7 @@ __all__ = [
     "THE_DECIDING_PARAMETER_CHANGES_MEANING_NOT_EXISTENCE",
     "THE_DECIDING_SWEEP_MUST_BE_TPOT",
     "THE_DECIDING_UNKNOWN_MOVES_TO_THE_TARGET_DENSITY",
+    "THE_DECISION_MACHINERY",
     "THE_DEEP_ROW_PAIRS_TESTED",
     "THE_DEFECT_CUTS_BOTH_TIERS",
     "THE_DEFECT_REPORT_241_REPORTED",
@@ -8102,6 +8109,7 @@ __all__ = [
     "arrival_is_measured_function_is_not",
     "arrival_is_not_migration",
     "assay_saturation_claim",
+    "asserted_boolean_census",
     "assess_cycling",
     "assess_the_priming_arm",
     "attenuated_arms",
@@ -9067,6 +9075,7 @@ __all__ = [
     "modified_penetration_coefficient",
     "modified_rate",
     "modifier_claim",
+    "modules_reporting_without_computing",
     "modules_that_carried_the_false_claim",
     "molecular_penetration_claim",
     "molecule_class_claim",
@@ -10197,6 +10206,7 @@ __all__ = [
     "the_other_axes_are_not_the_same_defect",
     "the_over_representation_claim",
     "the_owned_inputs",
+    "the_package_cannot_tell_a_verdict_from_a_claim",
     "the_parameter_free_inequality",
     "the_parameter_is_a_different_quantity",
     "the_parenchymal_measurement_exists",
