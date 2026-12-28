@@ -91,3 +91,9 @@ precisely because no such measurement exists.
 That treatment *caused* the 427-day or 85-day windows. Both are retrospective, and the
 treated-versus-untreated split in Takahashi 2014 carries the obvious selection effect — dogs well
 enough to be treated live longer. The windows bound a growth rate; they do not attribute it.
+
+> **COMPLETED BY REPORT 468.** The haemophagocytic presentation left OPEN here is now CLOSED at
+> this same unchanged 0.19/day bar, by the allogeneic replacement mechanism transferred from the
+> leukemia row by lineage — haemophagocytic HS arises from splenic red pulp and bone marrow
+> macrophages (PMID 16966440), the compartment a DLA-matched graft replaces. The bar was not
+> moved, and Moore 2006's larger cohort, which would have lowered it, was deliberately not used.

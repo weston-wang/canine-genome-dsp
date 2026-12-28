@@ -14973,3 +14973,47 @@ localised-splenic presentations and remains OPEN for haemophagocytic disease in 
 Retrievers — the presentation whose own source reports no discernible clinical benefit. House error
 instance 7. The windows are retrospective, carry the obvious selection effect, and bound a growth
 rate without attributing cause.
+
+## Report 468 — the last open presentation closes by replacement
+
+Report 467 left haemophagocytic histiocytic sarcoma OPEN at the strictest cohort bar, 0.19/day.
+Narrowing a scope is not closing a route, so this report closes it.
+
+Report 307 had already found that this platform's **other** haematopoietic row does not close by
+out-killing — maximum tolerated TBI reaches 7.54 logs against an 11.80–12.95 log burden — but by
+**replacement**: a DLA-matched allogeneic marrow graft substitutes the compartment, and
+graft-versus-leukemia follows as an allogeneic rather than a cytotoxic arm, "not defeated by antigen
+loss ... because the disparity is genome-wide rather than one gene product".
+
+**That transfers by lineage, not by analogy.** PMID 16966440 (Moore 2006, 17 dogs, the paper
+defining the entity) establishes haemophagocytic HS as "a proliferative disorder of CD11d+
+macrophages" arising from **splenic red pulp and bone marrow macrophages** — the exact compartment
+a graft replaces.
+
+The leukemia row's arm, at its own class rate and retention parameters, run against the
+**unchanged** 0.19/day bar:
+
+| arms | verdict |
+|---|---|
+| base, as report 467 left it | OPEN |
+| + report 338's antigen-independent arm | OPEN |
+| + the allogeneic replacement arm | **CLOSED** |
+| the allogeneic replacement arm **alone** | **CLOSED** |
+
+It carries the row alone — it is the only arm here holding access 0.90, quiescent retention 1.00 and
+MOMP-independence at once, so the only one that keeps its kill in the sanctuary states that were
+sub-bar.
+
+**Costs carried, not smoothed:** transplant-related mortality **7–55%** by era (this lattice does not
+model procedural death, so the route is closed against *relapse* only), a DLA-identical donor
+requirement, **no canine HS transplant series exists**, and MHC loss remains an escape from an
+allogeneic graft.
+
+**Credit.** PR #4's `LYMPHOMA_UNIVERSE.md` recorded the best durability tail in its whole universe for
+this route (8 of 9 first-remission dogs >4 y, longest 2920 d) but kept it "as an empirical route with
+no kill rate". The narrow disagreement: this package already carries a priced allogeneic arm, defended
+in report 307. If that class rate is wrong, this closure falls with it.
+
+**A lower bar was available and refused.** Moore 2006's 17 dogs give a mean course of 7.1 weeks against
+the anchor's 24-day median — substituting it would have made this easier. A mean standing in for a
+median is this platform's house error, so the bar stayed at 0.19/day.

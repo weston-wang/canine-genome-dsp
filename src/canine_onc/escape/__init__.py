@@ -5215,6 +5215,10 @@ from canine_onc.escape.the_last_eleven_routes import (
     the_last_eleven_report,
     thyroid_reservoir_assessment,
 )
+from canine_onc.escape.the_last_row_closes_by_replacement import (
+    THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE,
+    the_last_row_closes_by_replacement,
+)
 from canine_onc.escape.the_last_two_need_their_own_growth_bar import (
     THE_LAST_TWO_REQUIREMENTS,
     the_last_two_need_their_own_growth_bar,
@@ -7033,6 +7037,7 @@ __all__ = [
     "THE_ADVERSE_CORNER_IS_READ_TO_BREAK_THE_CLAIM_NOT_TO_MAKE_IT",
     "THE_AFFINITY_MATURED_INTERFACE_IS_BASIC_ON_THE_ADMINISTERED_SIDE",
     "THE_AFFINITY_WAS_MEASURED_AND_THE_SEARCH_READ_THE_WRONG_PAPER",
+    "THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE",
     "THE_AMBIGUITY_WAS_RESOLVED_ONE_PARAGRAPH_AWAY",
     "THE_ANCHOR_OF_RECORD",
     "THE_ANCHOR_WAS_NEVER_LOAD_BEARING",
@@ -10102,6 +10107,7 @@ __all__ = [
     "the_largest_object_that_transits_at_the_crossover",
     "the_last_eleven_report",
     "the_last_margin_closes_under_the_pessimistic_grading",
+    "the_last_row_closes_by_replacement",
     "the_last_two_need_their_own_growth_bar",
     "the_latent_bisection_endpoint_risk",
     "the_ledger_for_all_twenty_two",

@@ -52918,3 +52918,80 @@ def test_report_467_the_windows_do_not_attribute_cause() -> None:
     assert r["the_windows_are_retrospective_and_do_not_attribute_cause"] is True
     assert r["house_error_instance"] == 7
     assert r["and_this_narrows_the_scope_of"] == "histiocytic sarcoma is open"
+
+
+def test_report_468_the_transferred_arm_is_the_leukemia_rows_own() -> None:
+    """No new pricing: the allogeneic arm exactly as the other haematopoietic row carries it."""
+    from canine_onc.escape import the_last_row_closes_by_replacement
+    from canine_onc.escape.leukemia_program_arms import LEUKEMIA_ARMS
+
+    r = the_last_row_closes_by_replacement()
+    source = next(a for a in LEUKEMIA_ARMS if "graft-versus-leukemia" in a.name)
+    assert r["the_arm_transferred"] == source.name
+    assert r["its_class_kill_per_day"] == source.kill_per_day
+    assert r["its_access"] == source.cns_access
+    assert r["its_quiescent_retention"] == source.quiescent_retention
+
+
+def test_report_468_the_arm_survives_every_trait_and_momp() -> None:
+    """Replacement is trait-indifferent because the disparity is genome-wide."""
+    from canine_onc.escape import the_last_row_closes_by_replacement
+
+    r = the_last_row_closes_by_replacement()
+    assert r["survives_all_three_traits"] is True
+    assert r["independent_of_momp"] is True
+    assert r["its_quiescent_retention"] == 1.0
+
+
+def test_report_468_the_transfer_is_by_lineage_not_analogy() -> None:
+    """Haemophagocytic HS arises from the compartment an allogeneic graft replaces."""
+    from canine_onc.escape import the_last_row_closes_by_replacement
+
+    r = the_last_row_closes_by_replacement()
+    assert r["arises_in_the_compartment_a_graft_replaces"] is True
+    assert r["dogs_defining_the_entity"] == 17
+    assert "bone marrow macrophages" in r["the_presentation"]
+
+
+def test_report_468_it_closes_at_the_strictest_bar_unchanged() -> None:
+    """The bar is report 467's strictest cohort bar and it was not moved."""
+    from canine_onc.escape import the_last_row_closes_by_replacement
+    from canine_onc.escape.the_row_was_priced_by_its_worst_subtype import (
+        the_row_was_priced_by_its_worst_subtype,
+    )
+
+    r = the_last_row_closes_by_replacement()
+    assert r["the_bar_it_is_decided_against"] == the_row_was_priced_by_its_worst_subtype()["its_bar"]
+    assert r["and_the_bar_was_not_changed"] is True
+    assert r["closes_at_the_strictest_bar"] is True
+
+
+def test_report_468_the_allogeneic_arm_carries_it_alone() -> None:
+    """Recorded so no later work claims both arms are load-bearing for this row."""
+    from canine_onc.escape import (
+        THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE,
+        the_last_row_closes_by_replacement,
+    )
+
+    assert THE_ALLOGENEIC_ARM_CARRIES_IT_ALONE is True
+    assert the_last_row_closes_by_replacement()["the_allogeneic_arm_carries_it_alone"] is True
+
+
+def test_report_468_the_cost_is_carried_not_smoothed() -> None:
+    """Procedural mortality, donor need, and absent canine series all travel with the closure."""
+    from canine_onc.escape import the_last_row_closes_by_replacement
+
+    r = the_last_row_closes_by_replacement()
+    assert r["procedural_mortality_low"] == 0.07
+    assert r["procedural_mortality_high"] == 0.55
+    assert r["the_lattice_does_not_model_procedural_death"] is True
+    assert r["needs_a_dla_identical_donor"] is True
+    assert r["no_canine_histiocytic_sarcoma_transplant_series_exists"] is True
+    assert r["mhc_loss_remains_an_escape_from_an_allogeneic_graft"] is True
+
+
+def test_report_468_the_easier_bar_was_refused() -> None:
+    """Moore 2006's larger cohort would lower the bar; it is a mean, so it was not substituted."""
+    from canine_onc.escape import the_last_row_closes_by_replacement
+
+    assert the_last_row_closes_by_replacement()["a_lower_bar_was_available_and_not_used"] is True
