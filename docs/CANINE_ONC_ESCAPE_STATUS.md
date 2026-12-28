@@ -15087,3 +15087,44 @@ The detector's own key set was wrong at first — `ClosureLedger.decide` does no
 caught it. Correcting it moved the census 40 → **48** computing modules and 1,791 → **1,764** flagged
 booleans, so **the error ran toward alarm**. It reads calls syntactically, cannot see an aliased or
 cross-module decision, says nothing about whether a number is right, and **flags itself**.
+
+## Report 471 — procedural mortality was never a route
+
+Every route in all 22 universes describes a way the **tumour** escapes. **None describes the program
+killing the patient** — a gap invisible to a completeness check run against a taxonomy of tumour
+escape. Report 468 made it load-bearing by closing the last row with a graft carrying **7–55%**
+mortality that the lattice charges none of.
+
+Decided as a **bound, not odds** (AGENTS.md forbids a probability): an intervention with worst-case
+mortality `m` is justified against a disease of lethal window `w` only if it delivers a median of at
+least `w / (1 − m)`. The window inverts exactly out of each row's growth bar — validated against all
+three cohort anchors (lymphoma 50.0 vs 50.0 d, HSA 50.0 vs 48.7 d, HS 23.7 vs 24.0 d).
+
+**The route closes for all 22 rows, by two mechanisms:**
+
+| rows | closed by | evidence |
+|---|---|---|
+| **20** | measured canine clinical safety | PMID 38631708 (no serious adverse events), PMID 29254507 |
+| **2** (leukemia, histiocytic sarcoma) | entailment of sustained engraftment | PMID 12774055; break-even **83 d** / **53 d** |
+
+**The margin is the finding.** Histiocytic sarcoma needs only 53 days because the disease kills in
+24 — the mortality is justified by the lethality, so the justification does not travel. Report 467's
+localised splenic cohort needs ~**1,000 days**, and the same mortality would **not** be justified
+there: had the row needing replacement been the localised presentation, **this route would be OPEN**.
+
+Two wrong detectors are recorded, both the house error: keying on whether the wiring *added* a graft
+**missed leukemia** (its graft is baked into its registered set); and matching graft words against
+name *and* source fired on **all 22**, because "allogeneic" names both NK transfer (measured safe)
+and marrow transplant (7–55%), and because an arm matched on a source that *cites* transplant
+literature while being a CXCR4 antagonist. Matching the name alone survives both.
+
+**Morbidity short of death — GvHD, infection, transfusion dependence — is not a route here and is not
+decided.**
+
+### Report 470's pin is one-sided (learned from report 471)
+
+The census was first pinned on totals; report 471 broke it immediately and spuriously, by reporting
+three booleans while *also* calling `growth_bar_for` — so it joined the computing side (48 → **49**)
+and the flagged counts held at **235 modules / 1,764 booleans**. The pin now guards only the
+non-computing side, which may not grow. A new module may report verdicts, but only if it reaches the
+decision path.

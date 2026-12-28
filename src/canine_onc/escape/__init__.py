@@ -5699,6 +5699,13 @@ from canine_onc.escape.the_universal_binding_axes import (
     the_universal_axes,
     what_this_atlas_does_not_establish,
 )
+from canine_onc.escape.the_universe_had_no_route_for_the_program_killing_the_patient import (
+    THE_ROUTE_THAT_WAS_MISSING,
+    break_even_tail,
+    implied_lethal_window,
+    procedural_route_status,
+    the_universe_had_no_route_for_the_program_killing_the_patient,
+)
 from canine_onc.escape.the_uptake_heterogeneity_penalty import (
     TransporterArm,
     coverage_efficiency,
@@ -7428,6 +7435,7 @@ __all__ = [
     "THE_REVIEW_RECORDS_THE_ABSENCE",
     "THE_ROUTE_IS_INFLAMMATION_CONDITIONAL",
     "THE_ROUTE_STAYS_OPEN_FOR_A_DIFFERENT_REASON",
+    "THE_ROUTE_THAT_WAS_MISSING",
     "THE_ROWS_THAT_CLOSE_AT_EVERY_SEED",
     "THE_ROWS_THAT_DEPEND_ON_THE_SEED",
     "THE_ROW_IN_ONE_SENTENCE",
@@ -8195,6 +8203,7 @@ __all__ = [
     "brake_not_signal_claim",
     "brake_relief_claim",
     "brake_relief_monte_carlo",
+    "break_even_tail",
     "breakeven_distribution_volume_ml_per_kg",
     "build_agasaca_translational_ledger",
     "build_aggressive_forward",
@@ -8824,6 +8833,7 @@ __all__ = [
     "implied_debris_persistence_hours",
     "implied_kill_rate",
     "implied_lethal_burden_to_clear",
+    "implied_lethal_window",
     "implied_marked_fraction",
     "implied_molecular_weight_kda",
     "implied_prednisolone_kill",
@@ -9295,6 +9305,7 @@ __all__ = [
     "probe_route_closure_guards",
     "probe_route_decision_guards",
     "probe_verdict",
+    "procedural_route_status",
     "program_closure_summary",
     "proliferation_rate",
     "prose_only_values",
@@ -10431,6 +10442,7 @@ __all__ = [
     "the_uniform_margin_is_not_a_per_disease_analysis",
     "the_universal_axes",
     "the_universal_axes_map_to_named_entries",
+    "the_universe_had_no_route_for_the_program_killing_the_patient",
     "the_unpriceable_quantities_are_now_priced",
     "the_unpriced_arm_census_is_empty",
     "the_unserved_pattern",

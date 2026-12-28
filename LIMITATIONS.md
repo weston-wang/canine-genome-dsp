@@ -9676,3 +9676,26 @@ callable or a helper in a sibling module is invisible to it and counts as non-co
 whether a computation a module *does* call actually determines the value it reports -- a module
 could call the simulation and then return a literal anyway, which is precisely what reports 466-468
 did at a smaller scale and what this detector would not catch.
+
+## Report 471 — the enumeration was complete only about the tumour
+
+Every escape route this platform enumerated describes the tumour defeating the treatment. None
+described the treatment defeating the patient, and no audit here could have found that, because
+completeness is checked against a named taxonomy of TUMOUR escape and a missing category is
+invisible to a check scoped to the categories it contains. Report 468 had already recorded 7-55%
+procedural mortality in prose while the lattice charged none of it. Report 471 decides it.
+
+What remains undecided, and it is not small. **Morbidity short of death is still not a route.**
+Graft-versus-host disease, infection, transfusion dependence and the cost of a DLA-matched donor
+search are all consequences of the two graft-closed rows, and none is enumerated or decided. A
+program that leaves a dog alive with chronic graft-versus-host disease is not obviously a durable
+response, and this platform would currently score it as one.
+
+The break-even rule also inherits an assumption from the bars. A window inverted from a bar is the
+window the bar was built from, and only three of the twenty-two bars come from a named cohort; the
+other nineteen use the default. For those, the inverted window is an artefact of the default bar
+rather than a measurement of that disease, so their break-even tails should be read as placeholders.
+And mortality is charged only where an arm's published source reports it. An arm whose source is
+silent on toxicity is treated as silent, not as safe, which is the honest default but means the
+twenty rows closed on 'measured canine safety' rest on trials of 10 and of two small cohorts, not on
+a safety database.

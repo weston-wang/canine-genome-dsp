@@ -72,3 +72,24 @@ callable or a cross-module helper is invisible and counts as non-computing. It c
 computation that *is* called actually determines the reported value. It says nothing about whether a
 number is right. And **it flags itself**, correctly: this module audits source structure and decides
 no disease.
+
+## The pin is one-sided, and report 471 is why
+
+The census was first pinned on its totals. Report 471 — the very next module written — broke that
+pin by reporting three booleans, and the break was spurious: 471 calls `growth_bar_for`, so it
+joined the **computing** side, and the numbers that matter did not move.
+
+| | before 471 | after 471 |
+|---|---|---|
+| modules reporting booleans | 283 | 284 |
+| that compute | 48 | **49** |
+| that compute nothing | 235 | **235** |
+| booleans from non-computing modules | 1,764 | **1,764** |
+
+Pinning totals would make this test a maintenance chore that grows with every module and enforces
+nothing. The pin is now **one-sided**: `modules_that_compute_nothing` and
+`booleans_from_non_computing_modules` may not grow, while the totals are checked only for internal
+consistency. A new module may report verdicts — but only if it reaches the decision path.
+
+The detector caught the next module added, which is the point, and the first thing it taught was
+that its own pin was built wrong.

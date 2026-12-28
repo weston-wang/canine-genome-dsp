@@ -96,3 +96,11 @@ against it.
 > replacement arm into the package's decision path, lineage-gated, and both are now COMPUTED;
 > both recompute as stated, and the constant is compared against the computation by test, with
 > the computation winning on disagreement.
+
+> **ITS UNCHARGED COST IS NOW DECIDED, REPORT 471.** This report closed the row against relapse
+> while recording 7-55% procedural mortality that the lattice charges none of. Report 471
+> enumerates that as a route -- the first in this package describing the program rather than the
+> tumour -- and decides it as a bound: the break-even tail is 53 days against this presentation's
+> 24-day window, met by an entailment of sustained engraftment. It closes, but only because this
+> presentation is lethal enough to justify it; report 467's localised cohort would need ~1,000
+> days and would leave the route OPEN.
