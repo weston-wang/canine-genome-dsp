@@ -15128,3 +15128,27 @@ three booleans while *also* calling `growth_bar_for` — so it joined the comput
 and the flagged counts held at **235 modules / 1,764 booleans**. The pin now guards only the
 non-computing side, which may not grow. A new module may report verdicts, but only if it reaches the
 decision path.
+
+## Report 472 — twelve escape universes are one template (detector)
+
+The uniform "ten escape routes per cancer" is honest for ten cancers and an artefact for
+twelve. Grouping the 22 registered cancers by the exact text of their enumerated routes
+gives **11 signatures**: ten cancers hold one each, twelve share one. Those twelve carry
+120 routes between them built from **10 distinct route names and 10 distinct mechanism
+strings**, none naming a gene or citing a PMID. The ten hand-built universes carry 100
+routes with 52 names and 92 mechanisms, 40 of which name a gene or a PMID.
+
+`uncommon_escapes` disclosed this in its docstring; nothing measured it, so nothing could
+fail when a consumer treated the twelve as independent enumerations.
+`canine_onc.escape.the_twelve_universes_are_one_template` measures it, and
+`test_report_472_the_templated_universes_are_exactly_the_twelve` pins the duplicated set,
+so a thirteenth copy fails the build.
+
+Enumeration is templated; adjudication is not. The twelve resolve to **10 distinct closure
+patterns** and none closes on standard care, so the grading was done per cancer against a
+common route list.
+
+Also recorded there, and **not yet repaired**: `registry.ledgers_for` wraps ten ledgers
+through `the_derivational_closures_for_the_19`, so reading a ledger straight from its
+module understates closures (mast cell tumour: PARTIAL 3 / OPEN 7 raw against PARTIAL 3 /
+CLOSED 1 / OPEN 6 via the registry). The registry is the owner; read it.

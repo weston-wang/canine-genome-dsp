@@ -53291,3 +53291,98 @@ def test_report_471_the_route_was_missing_and_its_limits_are_declared() -> None:
     assert r["morbidity_short_of_death_is_not_a_route_here"] is True
     assert r["no_canine_transplant_series_exists_for_the_last_row"] is True
     assert r["the_window_inversion_assumes_the_bar_came_from_a_median"] is True
+
+
+def test_report_472_the_templated_universes_are_exactly_the_twelve() -> None:
+    """The pin: copying the template into a thirteenth cancer must fail the build."""
+    from canine_onc.escape.the_twelve_universes_are_one_template import (
+        THE_CANCERS_THAT_CARRY_ONE_TEMPLATE,
+        escape_universes_that_duplicate_another,
+    )
+
+    assert (
+        escape_universes_that_duplicate_another()
+        == THE_CANCERS_THAT_CARRY_ONE_TEMPLATE
+    )
+    assert len(THE_CANCERS_THAT_CARRY_ONE_TEMPLATE) == 12
+
+
+def test_report_472_the_template_is_one_group_not_many() -> None:
+    from canine_onc.escape.the_twelve_universes_are_one_template import (
+        universes_sharing_route_text,
+    )
+
+    groups = universes_sharing_route_text()
+    assert len(groups) == 1
+    assert len(groups[0]) == 12
+
+
+def test_report_472_the_ten_hand_built_universes_are_each_their_own() -> None:
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.the_twelve_universes_are_one_template import (
+        THE_CANCERS_THAT_CARRY_ONE_TEMPLATE,
+        route_text_signatures,
+    )
+
+    signatures = route_text_signatures()
+    own = {
+        cancer: signature
+        for cancer, signature in signatures.items()
+        if cancer not in THE_CANCERS_THAT_CARRY_ONE_TEMPLATE
+    }
+    assert len(own) == len(ESCAPE_REGISTRY) - 12
+    assert len({tuple(s) for s in own.values()}) == len(own)
+
+
+def test_report_472_the_census_counts_the_duplicated_text() -> None:
+    from canine_onc.escape.the_twelve_universes_are_one_template import (
+        route_text_census,
+    )
+
+    census = route_text_census()
+    assert census["cancers"] == 22
+    assert census["routes"] == census["cancers"] * 10
+    assert census["signatures"] == 11
+    assert census["cancers_with_a_duplicated_universe"] == 12
+    assert census["routes_from_a_duplicated_universe"] == 120
+    # 120 routes carrying ten distinct names is the defect, stated numerically.
+    assert census["distinct_route_names_behind_the_template"] == 10
+    assert census["distinct_route_names"] < census["routes"]
+
+
+def test_report_472_enumeration_is_templated_but_adjudication_is_not() -> None:
+    from canine_onc.escape.the_twelve_universes_are_one_template import (
+        verdicts_within_the_template,
+    )
+
+    verdicts = verdicts_within_the_template()
+    assert verdicts["cancers"] == 12
+    assert verdicts["adjudication_is_per_cancer"] is True
+    assert verdicts["distinct_verdict_patterns"] > 1
+    # No templated cancer reaches a closed conjunction on standard care alone.
+    assert verdicts["cancers_closing"] == ()
+
+
+def test_report_472_the_finding_is_computed_not_asserted() -> None:
+    from canine_onc.escape.the_twelve_universes_are_one_template import (
+        the_twelve_universes_are_one_template,
+    )
+
+    finding = the_twelve_universes_are_one_template()
+    assert finding["every_cancer_carries_ten_routes"] is True
+    assert finding["the_uniformity_is_partly_an_artefact"] is True
+    assert finding["the_template_is_a_single_group"] is True
+    assert finding["enumeration_is_templated"] is True
+    assert finding["adjudication_is_not_templated"] is True
+    assert len(finding["cancers_carrying_the_template"]) == 12
+
+
+def test_report_472_every_registered_cancer_is_signed() -> None:
+    from canine_onc.escape.registry import ESCAPE_REGISTRY
+    from canine_onc.escape.the_twelve_universes_are_one_template import (
+        route_text_signatures,
+    )
+
+    signatures = route_text_signatures()
+    assert set(signatures) == set(ESCAPE_REGISTRY)
+    assert all(len(signature) == 10 for signature in signatures.values())

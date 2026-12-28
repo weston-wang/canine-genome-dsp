@@ -9699,3 +9699,18 @@ And mortality is charged only where an arm's published source reports it. An arm
 silent on toxicity is treated as silent, not as safe, which is the honest default but means the
 twenty rows closed on 'measured canine safety' rest on trials of 10 and of two small cohorts, not on
 a safety database.
+
+## The ten-routes-per-cancer count is partly an artefact (report 472)
+
+Twelve of the 22 cancers — agasaca, cns_tumour, gastric_intestinal_carcinoma,
+hepatocellular_carcinoma, insulinoma, leukemia, multiple_myeloma, nasal_carcinoma, oral_scc,
+pheochromocytoma, pulmonary_carcinoma, thyroid_carcinoma — share one ten-axis escape
+template. Their 120 routes carry ten distinct route names and ten distinct mechanism
+strings, none naming a gene or citing a PMID. For those cancers the count of ten is a
+property of the taxonomy skeleton and carries no canine biology; they must not be read as
+twelve independent literature reviews. Their verdicts *are* per-cancer (10 distinct closure
+patterns). `the_twelve_universes_are_one_template` measures this and a test pins it.
+
+Separately: a ledger read directly from its `*_escapes` module is not the ledger the
+registry serves, because `registry.ledgers_for` augments ten of them. Direct reads
+understate closures. This is not yet guarded by a test.
