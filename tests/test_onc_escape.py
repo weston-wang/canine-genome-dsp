@@ -52666,3 +52666,101 @@ def test_464_its_own_limits():
     assert r["so_a_deep_row_could_still_fail_at_three_cuts"] is True
     assert r["halving_remains_one_perturbation_size"] is True
     assert r["and_a_hub_at_one_size_may_not_be_a_hub_at_another"] is True
+
+
+def test_465_synergy_cannot_close_an_open_row_at_any_magnitude():
+    """Ten thousand times catalogued potency closes none of the nine."""
+    from canine_onc.escape import the_open_rows_are_one_delivery_problem as f
+
+    r = f()
+    assert r["synergy_was_never_wired_into_the_escape_layer"] is True
+    assert r["kills_add_under_strict_bliss_independence"] is True
+    assert r["the_question_was_inverted_rather_than_assumed"] is True
+    assert r["which_is_a_requirement_not_a_claim"] is True
+    assert r["the_highest_multiple_bisected"] == 64.0
+    assert r["no_closing_multiple_was_found_by_bisection"] is True
+    assert r["the_largest_potency_multiple_tested"] == 10000.0
+    assert r["and_it_closes_none_of_them"] is True
+    assert r["so_synergy_cannot_close_an_open_row_at_any_magnitude"] is True
+    assert r["because_the_binding_constraint_is_a_multiplication_by_zero"] is True
+    assert r["orthogonal_retention_at_the_worst_state"] == 0.0
+    assert r["so_the_required_gross_potency_is_infinite_not_a_number"] is True
+    assert "synergy" in r["the_claim_this_retracts"]
+
+
+def test_465_the_axis_census_now_covers_every_row():
+    """It was lymphoma-only; the open rows are neither kind of gap it distinguishes."""
+    from canine_onc.escape import the_open_rows_are_one_delivery_problem as f
+
+    r = f()
+    assert r["the_census_had_covered_only_the_lymphoma_catalogue"] == 19
+    assert r["and_is_now_run_across_every_row"] is True
+    assert r["every_open_row_has_arms_surviving_all_three_traits"] is True
+    assert r["their_gross_kill_spans"] == [0.280, 0.690]
+    assert r["against_growth_bars_spanning"] == [0.030, 0.190]
+    assert r["so_it_is_neither_an_armamentarium_gap"] is True
+    assert r["nor_a_gross_potency_gap"] is True
+    assert r["what_fails_is_retention"] is True
+
+
+def test_465_the_shortfall_lives_in_one_compartment():
+    """Between 93 and 100 per cent of every open row's sub-bar states are sanctuary states."""
+    from canine_onc.escape import THE_SANCTUARY_COUNT_OF_SUB_BAR_STATES as c
+    from canine_onc.escape import the_open_rows_are_one_delivery_problem as f
+
+    r = f()
+    assert len(c) == r["open_rows_examined"] == 9
+    assert all(0 < cns <= sub for sub, cns in c.values())
+    assert min(cns / sub for sub, cns in c.values()) >= 0.9
+    assert r["every_row_is_at_least_nine_tenths_sanctuary"] is True
+    assert r["sanctuary_share_of_sub_bar_states_at_worst"] == 0.93
+
+
+def test_465_access_alone_closes_all_nine():
+    """No new agent, no higher dose, no assumed synergy."""
+    from canine_onc.escape import the_open_rows_are_one_delivery_problem as f
+
+    r = f()
+    assert r["granting_sanctuary_access_closes"] == 9
+    assert r["changing_nothing_else"] is True
+    assert r["no_new_agent_no_higher_dose_no_assumed_synergy"] is True
+    assert r["it_is_an_instrument_not_a_claim_of_achievability"] is True
+    assert r["the_nine_open_rows_are_one_delivery_problem"] is True
+    assert r["not_nine_pharmacology_problems"] is True
+
+
+def test_465_a_sibling_branch_reached_this_independently():
+    """0 of 10 routes systemically, 10 of 10 under local delivery, in histiocytic sarcoma."""
+    from canine_onc.escape import the_open_rows_are_one_delivery_problem as f
+
+    r = f()
+    assert r["a_sibling_branch_found_this_independently"] is True
+    assert r["sibling_routes_closed_at_systemic_exposure"] == 0
+    assert r["sibling_routes_closed_under_local_delivery"] == 10
+    assert r["and_the_sibling_margin_changed_sign"] is True
+    assert r["different_machinery_disease_set_and_author"] is True
+    assert r["which_is_stronger_evidence_than_either_alone"] is True
+    assert r["and_the_credit_for_reaching_it_first_is_theirs"] is True
+
+
+def test_465_no_verdict_moves_but_the_meaning_changes():
+    """Nine stay open; what would resolve them is one programme, not nine."""
+    from canine_onc.escape import the_open_rows_are_one_delivery_problem as f
+
+    r = f()
+    assert r["no_verdict_moves"] is True
+    assert r["nine_rows_stay_open"] == 9
+    assert r["what_changes_is_what_the_open_verdict_means"] is True
+    assert r["nine_drug_problems_would_be_nine_programmes"] is True
+    assert r["one_delivery_problem_is_one_programme"] is True
+
+
+def test_465_its_own_limits():
+    """The counterfactual names no arm, no route, and no feasible dose."""
+    from canine_onc.escape import the_open_rows_are_one_delivery_problem as f
+
+    r = f()
+    assert r["the_counterfactual_names_no_arm_or_route"] is True
+    assert r["sanctuary_stands_for_l6_not_literally_brain_in_every_row"] is True
+    assert r["the_scaling_is_not_a_toxicity_feasible_dose"] is True
+    assert r["and_it_reads_each_rows_own_arm_set_only"] is True
