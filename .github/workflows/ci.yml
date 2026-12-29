@@ -25,7 +25,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install numpy scipy scikit-learn pandas PyWavelets matplotlib pytest 'ruff==0.17.8'
       - name: Lint (canine_onc)
-        run: ruff check src/canine_onc tests/test_onc_*.py scripts/run_phase1_lymphoma.py scripts/build_disease_explorer.py
+        run: ruff check src/canine_onc tests/test_onc_*.py scripts/run_phase1_lymphoma.py scripts/build_disease_explorer.py scripts/build_escape_artifact_data.py
       - name: Run test suite (CPU; torch tests skip)
         run: PYTHONPATH=src pytest -q
       - name: Validate catalogs

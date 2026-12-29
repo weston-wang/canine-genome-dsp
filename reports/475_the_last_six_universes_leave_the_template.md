@@ -244,3 +244,18 @@ gets the model that axis already owns. What remains is a residue of **13 routes 
 seven genuinely unmodelled axes** — reported by `routes_with_no_calibrated_model()`, not
 given a fabricated closing parameter. 152 modelled + 13 unmodelled = 165 live OPEN,
 asserted as an identity rather than a pin.
+
+## Addendum 3: the public report's data is now generated
+
+The report at `https://claude.ai/artifact/6TpJfiQNPS9kkvXCfAqEcd` had been showing **220
+routes and ten per cancer** long after neither was true, because its datasets had been
+assembled by hand. `scripts/build_escape_artifact_data.py` now derives both from
+`registry.ledgers_for` and the forward table, which own those verdicts, so the next
+refresh cannot drift the same way. `test_report_475_the_artifact_datasets_are_derived_from_the_registry`
+checks the generator against the live registry row for row.
+
+Two defects in the delivered page also surfaced and were fixed. The route table's disease
+selector read a field the dataset has never carried, so it offered a single option
+labelled `undefined`; it now lists all 22. And five elements took their text from the
+markup rather than writing it, which the dashboard's own checker had already recorded as a
+failure; those draws now write their own content.

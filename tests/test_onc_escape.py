@@ -54035,3 +54035,63 @@ def test_report_475_the_axes_outside_the_named_taxonomy_are_enumerated() -> None
     # of them is a quiet twenty-second axis applied to everything.
     for axis, cancers in extra.items():
         assert 1 <= len(cancers) <= 6, (axis, sorted(cancers))
+
+
+# ---------------------------------------------------------------------------
+# Report 475: the public report's two datasets are generated, not hand-kept.
+# ---------------------------------------------------------------------------
+
+
+def test_report_475_the_artifact_datasets_are_derived_from_the_registry() -> None:
+    """scripts/build_escape_artifact_data must read the registry, and nothing else.
+
+    The public report showed 220 routes and ten per cancer long after neither was true,
+    because its data had been assembled by hand. This generator exists so the next
+    refresh cannot drift the same way: every row is read from registry.ledgers_for and
+    from the forward table, which are the owners of those verdicts.
+    """
+    import importlib.util
+    import pathlib
+
+    from canine_onc.escape import available_cancers, ledgers_for
+
+    path = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "build_escape_artifact_data.py"
+    assert path.exists(), "the report's data generator must be in the repository"
+    spec = importlib.util.spec_from_file_location("build_escape_artifact_data", path)
+    assert spec is not None and spec.loader is not None
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    routes = mod.route_rows()
+    # exactly the live registry, at the (cancer, programme, route) grain
+    live = [
+        (d, led.program, c.route.tag)
+        for d in sorted(available_cancers())
+        for led in ledgers_for(d)
+        for c in led.closures
+    ]
+    assert [(r["disease"], r["program"], r["tag"]) for r in routes] == live
+    assert {r["status"] for r in routes} <= {"Closed", "Partial", "Open"}
+    # the template is gone, and the generator must keep saying so from data
+    assert all(r["templated"] is False for r in routes)
+    assert len({r["axis"] for r in routes}) == 17
+
+    forward = mod.forward_rows(routes)
+    assert len(forward) == len(list(available_cancers()))
+    blocked = [f for f in forward if f["blocking_routes"]]
+    assert sorted(f["disease"] for f in blocked) == [
+        "agasaca", "cns_tumour", "hepatocellular_carcinoma", "multiple_myeloma",
+        "nasal_carcinoma", "oral_scc", "thyroid_carcinoma",
+    ]
+    # a blocked cancer is exactly one that loses the durable-if-delivered verdict
+    assert {f["disease"] for f in blocked} == {
+        f["disease"] for f in forward if not f["durable_if_every_real_path_delivered"]
+    }
+    # every blocking route names a real route of that cancer, on a real axis
+    by_tag = {(r["disease"], r["tag"]) for r in routes}
+    for f in blocked:
+        for b in f["blocking_routes"]:
+            assert (f["disease"], b["tag"]) in by_tag
+            assert b["axis"] and b["route"]
+    # nothing in this package is durable under today's standard of care
+    assert all(f["durable_today"] is False for f in forward)
