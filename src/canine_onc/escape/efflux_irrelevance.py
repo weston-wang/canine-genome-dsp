@@ -78,27 +78,59 @@ _PLATINUM_NON_SUBSTRATE = "PMID:24062304"  # doi:10.1074/jbc.M113.514091
 # (cancer_key) -> why this program administers no P-gp substrate.
 _NO_SUBSTRATE_PROGRAM: dict[str, str] = {
     "cns_tumour": (
-        "the program is surgical resection and/or radiotherapy and administers no "
-        "cytotoxic drug at all, so there is no substrate whose exposure efflux could lower"
+        "the program is definitive-intent fractionated or intensity-modulated radiotherapy "
+        "with corticosteroid support (report 475) and administers no cytotoxic drug at all. "
+        "Glucocorticoids ARE P-glycoprotein substrates -- which is why multiple myeloma is "
+        "excluded below -- but here the corticosteroid is given for peritumoural oedema and "
+        "carries no anti-tumour effect, so there is still no substrate whose ANTI-TUMOUR "
+        "exposure efflux could lower. Lowering a dexamethasone level does not restore a "
+        "tumour; in myeloma, prednisolone is part of the cytoreductive effect itself"
     ),
     "hepatocellular_carcinoma": (
-        "the program is curative-intent liver lobectomy and administers no cytotoxic drug"
+        "the program is hepatic lobectomy where resectable and bland transcatheter arterial "
+        "embolisation where it is not (report 475); neither arm administers a cytotoxic drug, "
+        "and an embolic agent is not a transport substrate"
     ),
     "mammary": (
         "the program is mastectomy +/- ovariohysterectomy; chemotherapy is explicitly not "
         "part of it (benefit unproven), so no substrate drug is given"
     ),
-    "pulmonary_carcinoma": (
-        "the program is lung lobectomy for a solitary primary and administers no cytotoxic drug"
+    "agasaca": (
+        "the program is excision of the primary with iliosacral lymphadenectomy plus adjuvant "
+        "or stereotactic radiotherapy to metastatic nodes (report 475): no drug of any class "
+        "is administered, so there is no substrate to efflux"
+    ),
+    "insulinoma": (
+        "the program is partial pancreatectomy / nodulectomy with perioperative glucose "
+        "support (report 475): the supportive agents control hypoglycaemia and carry no "
+        "anti-tumour effect, so no substrate drug carries the effect efflux could lower"
+    ),
+    "oral_scc": (
+        "the program is wide excision where resectable and definitive/stereotactic "
+        "radiotherapy or electrochemotherapy with bleomycin where not (report 474). "
+        "Bleomycin is a hydrophilic glycopeptide and not a P-glycoprotein substrate, and "
+        "electroporation delivers it through transient membrane pores rather than by "
+        "transport at all -- which is the stronger form of the same argument"
+    ),
+    "thyroid_carcinoma": (
+        "the program is thyroidectomy where resectable and palliative or definitive "
+        "radiotherapy where not (report 475): no drug is administered, so no substrate exists"
+    ),
+    "gastric_intestinal_carcinoma": (
+        "the program is surgical resection where resectable, with no canine-validated medical "
+        "protocol established (report 474): no drug is administered, so no substrate exists. "
+        "Added at report 475 when the re-enumerated program made the premise true"
     ),
     "soft_tissue_sarcoma": (
         "the program is wide surgical excision +/- adjuvant radiotherapy and administers no "
         "cytotoxic drug"
     ),
     "pheochromocytoma": (
-        "the program is adrenalectomy plus peri-operative phenoxybenzamine, an "
-        "alpha-adrenergic blocker given for catecholamine control and not an antineoplastic, "
-        "so no substrate drug carries the anti-tumour effect"
+        "the program is unilateral adrenalectomy, with stereotactic body radiotherapy where "
+        "surgery is declined or the tumour is non-resectable (report 475): no drug of any "
+        "class carries the anti-tumour effect, so there is no substrate to efflux. Two canine "
+        "cohorts measured peri-operative phenoxybenzamine to give no survival benefit, and it "
+        "is an alpha-adrenergic blocker rather than an antineoplastic in any case"
     ),
     "osteosarcoma": (
         "the only systemic arm is carboplatin, which is not a P-glycoprotein substrate "
@@ -176,16 +208,24 @@ def close_efflux_by_irrelevance(cancer_key: str, led: ClosureLedger) -> ClosureL
 # L6/L8 territory, which stays open on its own merits.
 # ---------------------------------------------------------------------------
 _PURELY_SURGICAL_PROGRAM: dict[str, str] = {
-    "hepatocellular_carcinoma": "curative-intent liver lobectomy: no cytotoxic drug, no radiotherapy",
-    "pulmonary_carcinoma": "lung lobectomy for a solitary primary: no cytotoxic drug, no radiotherapy",
+    "hepatocellular_carcinoma": (
+        "hepatic lobectomy where resectable, bland transcatheter arterial embolisation where "
+        "not: no cytotoxic drug, no radiotherapy. The embolisation arm kills by ISCHAEMIA, "
+        "which needs no intact apoptotic route either, so the premise holds a fortiori"
+    ),
+    "gastric_intestinal_carcinoma": (
+        "surgical resection where resectable, with no canine-validated medical protocol "
+        "established: no cytotoxic drug, no radiotherapy. Added at report 475"
+    ),
+    "insulinoma": (
+        "partial pancreatectomy / nodulectomy with perioperative glucose support: no "
+        "cytotoxic drug, no radiotherapy. The supportive agents act on blood glucose and "
+        "induce no apoptosis. Added at report 475"
+    ),
     "mammary": (
         "mastectomy +/- ovariohysterectomy, with chemotherapy explicitly not part of the "
         "program (benefit unproven): the route's own mechanism is chemoresistance, and no "
         "chemotherapy is given"
-    ),
-    "pheochromocytoma": (
-        "adrenalectomy plus peri-operative phenoxybenzamine, an alpha-adrenergic blocker for "
-        "catecholamine control and not an antineoplastic: no apoptosis-inducing agent is given"
     ),
 }
 

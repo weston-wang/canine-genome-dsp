@@ -471,6 +471,19 @@ def apoptosis_and_metabolic_report() -> dict:
         if v.verdict == "PARTIAL_BY_DISEASE_SPECIFIC_MECHANISM" and v.soc_tag == "L5"
     ]
 
+    # Reports 473-475 added seven axes (paraneoplastic, iatrogenic, mechanical, detection,
+    # germline, endpoint, competing_mortality) whose routes also come back
+    # NOT_ENUMERATED_AT_MECHANISM_GRAIN. This module decides apoptosis, metabolic and
+    # quiescence only, so those routes are OUTSIDE ITS REMIT: they are counted and named
+    # below, never decided here and never silently dropped. Deciding them would be this
+    # module claiming an argument it does not have.
+    outside_remit = tuple(
+        (v.disease, v.soc_tag, v.note.split(" --")[0])
+        for v in unenumerated
+        if v.soc_tag not in _AXIS_REQUIREMENT
+    )
+    unenumerated = [v for v in unenumerated if v.soc_tag in _AXIS_REQUIREMENT]
+
     decided = [closure_for_route(v.disease, v.soc_tag) for v in unenumerated]
     decided += [closure_for_route(v.disease, v.soc_tag) for v in persister]
 
@@ -484,6 +497,8 @@ def apoptosis_and_metabolic_report() -> dict:
     reservoir = the_reservoir_partials_stay_partial()
     return {
         "routes_decided": len(decided),
+        "routes_outside_this_module_s_remit": len(outside_remit),
+        "outside_remit": outside_remit,
         "closed": len(closed),
         "still_open": len(still_open),
         "by_axis": by_axis,

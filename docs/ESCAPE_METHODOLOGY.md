@@ -96,6 +96,18 @@ Each candidate is reported `ALREADY_IN_LIST`, `SUBSUMED`, or `NEW_GAP`. A
 allowed. **Completeness is only ever against the named taxonomy** — the audit
 says so, and invites a reviewer to supply a different one.
 
+Since reports 473–475, seven axes exist in the ledgers that the named taxonomy does **not**
+contain: `paraneoplastic`, `iatrogenic`, `mechanical`, `detection`, `germline`, `endpoint` and
+`competing_mortality`. Each was added because a canine measurement named a way the patient is
+lost that no axis of *tumour* escape covers — 19 of 39 deaths unrelated to the cancer
+(PMID 33993605), hypercalcaemia costing more survival than metastasis (PMID 41192467),
+tumour shrinkage decoupled from neurological function (PMID 42043980), and so on. This is the
+safe direction: the ledgers carry *more* than the taxonomy names, never less. A test
+(`test_report_475_every_universe_is_complete_against_the_named_taxonomy`) asserts for all 22
+cancers that every Hanahan 2022 hallmark and every Holohan/Vasan resistance category still
+maps onto an axis the ledger actually carries, with zero `NEW_GAP`; a second test enumerates
+the seven extra axes so none can be added silently.
+
 `escape.standard_audit` complements this: it runs over load-bearing claims and
 separates what *genuinely* fails the bar from what is merely "not demonstrated in
 dogs" and keeps getting re-litigated as a gap.

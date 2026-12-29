@@ -15152,3 +15152,163 @@ Also recorded there, and **not yet repaired**: `registry.ledgers_for` wraps ten 
 through `the_derivational_closures_for_the_19`, so reading a ledger straight from its
 module understates closures (mast cell tumour: PARTIAL 3 / OPEN 7 raw against PARTIAL 3 /
 CLOSED 1 / OPEN 6 via the registry). The registry is the owner; read it.
+
+## Report 473 — leukaemia and multiple myeloma leave the template
+
+Report 472 measured that twelve escape universes were one shared ten-axis template. This
+report replaces the first two with universes enumerated from the canine literature. **Ten
+remain templated**, and `THE_CANCERS_THAT_CARRY_ONE_TEMPLATE` is the backlog: the number
+goes down as universes are hand-built and a test asserts it never goes up.
+
+**The uniform count is deliberately broken.** Canine leukaemia carries **eleven** routes —
+two on the target axis, because it escapes a targeted agent both by carrying a driver most
+cases lack (FLT3-ITD, 2 of 7 dogs, PMID 21272320) and by carrying no lineage antigen at all
+(acute undifferentiated leukaemia, 4 of 20, PMID 24629892). Canine myeloma carries
+**twelve** routes on **eleven** axes: a new `paraneoplastic` axis holds hyperviscosity
+(PMID 40867733: a dog died of it with hyperglobulinaemia under bortezomib control, the
+authors recording that absence of plasmapheresis contributed) and renal failure (PMID
+29566439: renal disease prognostic, osteolysis and hypercalcaemia not). No axis of *tumour*
+escape describes a tumour whose secreted product kills the patient while the clone is in
+biochemical response. `the_uniform_ten_still_holds` is now **False** and a test asserts it
+stays False.
+
+Package totals: 220 routes → **223**; 11 signatures → **13**; 54 distinct route names →
+**75**; 102 distinct mechanisms → **125**.
+
+**Both conjunctions stay OPEN.** Leukaemia 1 closed / 10 open; myeloma 1 closed / 2 partial
+/ 9 open. In each the one closure is the antigen axis, closed *derivationally* — carried
+over from report 284 and restated against the named route — and each provenance note says
+it reopens the moment an antigen-directed arm is added. Six routes (apoptosis, immune and
+metabolic in both diseases) carry the literal source `no canine datum`, which a test
+enforces: a PMID, or the admission there is none.
+
+**Registration.** Both are registered **unwrapped**, following the lymphoma /
+hemangiosarcoma / histiocytic sarcoma convention — a hand-worked universe states its own
+closures rather than receiving report 284's augmentation. A test asserts the registry
+serves exactly what the module builds.
+
+**Inventory of ported material.** None. Both universes were enumerated in this repository
+from PubMed-verified canine papers (PMIDs 27402031, 21272320, 24629892, 32215932, 35383032,
+25623886 for leukaemia; 29566439, 37277928, 40867733, 21873808, 28514049 for myeloma); six
+of those were new to `data/pubmed_record_fixture.json`, which now commits **702** records
+against 702 cited PMIDs, zero defects.
+
+## Report 474 — four carcinomas leave the template, and bring three axes with them
+
+Oral SCC, nasal carcinoma, primary pulmonary carcinoma and gastric/intestinal carcinoma now
+carry hand-built universes. **Six cancers remain templated**: agasaca, CNS tumour,
+hepatocellular carcinoma, insulinoma, pheochromocytoma, thyroid carcinoma.
+
+Shapes: oral SCC 12 routes / 11 axes; nasal 11 / 11; pulmonary 11 / 11; gastric 12 / 12.
+Package totals 223 → **229** routes, 13 → **17** signatures, 75 → **111** distinct route
+names, 125 → **171** distinct mechanisms.
+
+**Three new axes, each on a canine measurement** (a test requires any route outside the
+ten-axis taxonomy to cite a PMID): `iatrogenic` — osteoradionecrosis or oronasal fistula in
+23 of 81 dogs (28.4%), significantly associated with SCC (P = 0.006, PMID 39478420), and
+re-irradiation adverse events in 8 of 11 dogs with progression and radiotoxicity
+indistinguishable (PMID 35023604); `detection` — gastric carcinoma in 2 of 11 dogs with no
+clinical signs (PMID 33563310); `germline` — heritability 0.53 (SE 0.15), odds 5.0
+(2.4–11.0) with an affected parent, ten-year cumulative incidence 4.7% / 2.1% (PMID
+39852893).
+
+**Nasal carcinoma has no closed route at all**, because toceranib is genuinely engaged (ORR
+22% as a single agent, PMID 34655275) and so the derivational antigen closure every other
+universe uses is unavailable to it. Engaging a target costs the dodge. All four conjunctions
+are OPEN.
+
+**Measured negatives retained, with a test:** elective nodal irradiation associated with
+*shorter* survival (PMID 39478420); adjuvant chemotherapy **and** margin completeness not
+influencing survival in 89 dogs (PMID 40281651); mucosal atrophy explicitly not associated
+with gastric carcinoma, P = 1 (PMID 33563310); perfusion measurable and not correlated with
+survival (PMID 37092693). Fifteen of 46 routes carry the literal source `no canine datum`.
+
+**Inventory of ported material.** None. All four universes were enumerated here from
+PubMed-verified canine papers: oral SCC 39478420, 41330080, 31419028, 33772819, 38769634;
+nasal 39175976, 34655275, 37092693, 35023604, 41047698; pulmonary 40281651, 34935301,
+36168280, 35934912; gastric 39852893, 33563310, 37174569. Nine were new to
+`data/pubmed_record_fixture.json`, which now commits **711** records against 711 cited
+PMIDs, zero defects.
+
+## Report 475 — the last six universes leave the template
+
+AGASACA, CNS tumour, hepatocellular carcinoma, insulinoma, pheochromocytoma and thyroid
+carcinoma now carry hand-built, PMID-grounded escape universes. **13, 12, 12, 11, 12 and 12
+routes** on 12, 12, 12, 11, 12 and 12 axes. All six remain **OPEN**.
+
+`THE_CANCERS_THAT_CARRY_ONE_TEMPLATE` is now **empty** — twelve at report 472, ten after 473,
+six after 474, none now. The package holds 22 cancers with **22 distinct route-text
+signatures**, 241 routes, 160 distinct route names and 229 distinct mechanisms. The four
+within-template quantities in `the_twelve_universes_are_one_template()` now read False because
+they are **vacuous**, and a new key `no_universe_duplicates_another` reads True so the
+resolution cannot be mistaken for a regression. Tests assert all of it.
+
+Two axes were added that no taxonomy of tumour escape contains, each earned by a canine
+measurement: **`competing_mortality`** (19 of 39 deaths among surgically treated thyroid dogs
+were from unrelated causes, PMID 33993605; thrombosis HR 2.73 for death from another cause,
+PMID 36852498) and **`endpoint`** (tumour shrinkage correlated with neurodisability only
+moderately and only at six months, r = 0.395 P = .002, and function improved before
+radiotherapy on steroids alone, P = .04, PMID 42043980). Also added: `mechanical` (airway
+compression killing 3 of 20 dogs before radiotherapy finished, PMID 30180282),
+`paraneoplastic` (hypercalcaemia cutting AGASACA survival from 25 months to 7.5, P = .012,
+PMID 41192467), `detection` and `iatrogenic`.
+
+The pheochromocytoma `iatrogenic` route is the clearest forward-path closure in the package:
+SBRT in place of adrenalectomy resolved clinical signs in 8 of 8 dogs, 7 with caval invasion,
+with no significant anaesthetic complications (PMID 36149359), against 13% failure to reach
+discharge in 302 operated dogs (PMID 37652746). Graded PARTIAL, with the 8-against-302
+asymmetry stated.
+
+**Inventory of ported material: None.** All six universes were enumerated in this branch from
+primary canine literature retrieved via PubMed. No route text, mechanism or number was taken
+from another branch.
+
+### Report 475 addendum: forward-path coverage and the four restated layers
+
+De-templating the twelve universes invalidated four analyses built on templated route
+text. Each was restated from live data, never forced:
+
+- **Report 264** — universal-axis stratification 1/5/16 → 1/6/15.
+- **Report 265** — sanctuary families re-derived: 7 diseases, 4 families (insulinoma out;
+  agasaca, CNS tumour, pheochromocytoma in). The module's own guard forced this.
+- **Report 269** — the near-miss engagement predicate tightened; MEASURED evidence on an
+  OPEN route is no longer read as a near-miss where no arm is engaged.
+- **Report 284** — the derivational closure table now applies to **seven** diseases, not
+  nineteen. The twelve state their own closures and are registered unwrapped.
+
+All 29 routes added by reports 473–475 now carry a graded forward arm: 164 deployable
+today, 37 buildable with a named precedent, **12 SPECULATIVE with no nameable arm**, 0
+NO_PATH. Those twelve deny **seven** cancers a durable-if-delivered verdict — agasaca,
+CNS tumour, hepatocellular carcinoma, multiple myeloma, nasal carcinoma, oral SCC and
+thyroid carcinoma. The blocking routes are hypercalcaemia, an undetermined late radiation
+injury, a missing histological diagnosis, tumour stroma, surgical-access harm,
+hyperviscosity, the myeloma kidney, re-irradiation injury, nodal treatment that shortens
+survival, osteoradionecrosis, airway obstruction and competing mortality.
+
+Fifteen of twenty-two would be durable if every real path were delivered. Seven would not,
+because several of the ways a dog is lost are not drug problems.
+
+### Report 475 addendum 2: the twelve keep the program-composition wrappers
+
+Registering the twelve unwrapped discarded two honest arguments. The registry now applies
+`promote_by_construction`, `close_efflux_by_irrelevance` and `close_apoptosis_by_irrelevance`
+to them and drops only the report-284 derivational table. The distinction: the table argues
+from a taxonomy-tier generalisation (a hand-worked universe must state that itself), while
+the wrappers argue from the program's actual composition (a fact about what the universe
+itself encodes; re-deriving it by hand would duplicate an owner). This restored 29 closures,
+taking live OPEN routes from 194 to 165.
+
+The allow-lists were then re-checked with `premise_check` against all 22 programs:
+pulmonary carcinoma left both lists (`+/- adjuvant chemotherapy`); pheochromocytoma left the
+apoptosis list (its program carries an SBRT arm); agasaca, oral SCC and thyroid joined the
+efflux list; gastric and insulinoma joined both. Lymphoma's rabacfosadine arm remains the
+single recorded convergence.
+
+`calibration.py` now resolves a route's model by AXIS for any tag past L10, instead of by tag
+alone. 152 of the 165 live OPEN routes have a calibrated model; the other 13 sit on the seven
+unmodelled axes and are reported by `routes_with_no_calibrated_model()` rather than given an
+invented closing parameter. The identity 152 + 13 = 165 is asserted, not pinned.
+
+The specification audit's headline inverted: SPECIFIED 102 against PLACEHOLDER 63. Most OPEN
+routes now name a mechanism. Identification debt is no longer the dominant form of openness;
+missing canine measurement is.

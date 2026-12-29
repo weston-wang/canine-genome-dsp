@@ -145,6 +145,25 @@ def _arms() -> tuple[RouteArm, ...]:
             falsifier="metabolically plastic blast survives full DNA damage load",
             milestone_name="dna-damage-metabolism-independent",
         ),
+        # Routes added by reports 473-475. An empty precedent grades the path
+        # SPECULATIVE, which correctly denies a durable-if-delivered verdict.
+        RouteArm(
+            route_tag="L11",
+            named_agent=(
+                "a FLT3 inhibitor for the minority of cases carrying FLT3-ITD"
+            ),
+            exists_today=False,
+            precedent=(
+                "Suter 2011, Vet Comp Oncol (PMID 21272320; FLT3 internal tandem duplication with FLT3 up-regulation in 2 of 7 dogs with acute lymphoblastic leukaemia and in the GL-1 line) plus the human FLT3-inhibitor class"
+            ),
+            requirement=(
+                "killing the FLT3-ITD subclone without leaving the wild-type majority untouched"
+            ),
+            falsifier=(
+                "no response in FLT3-ITD-positive canine leukaemia under a FLT3 inhibitor"
+            ),
+            milestone_name="flt3-inhibitor-canine-activity",
+        ),
     )
 
 

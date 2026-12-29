@@ -83,6 +83,25 @@ def derivational_closure(
 #: mechanism_detail)`` telling which routes close by program-non-engagement. Each
 #: derivation names the specific canine veterinary agent class that drives the
 #: non-engagement. Routes not listed stay as the underlying ledger grades them.
+#: Narrowed at report 475. When this table was written, nineteen diseases carried one
+#: TEMPLATED escape universe each, and these overrides were derivational arguments about
+#: that template's route text. Reports 473-475 replaced twelve of those universes with
+#: literature-grounded ones, and the registry now serves those twelve UNWRAPPED, exactly as
+#: it has always served the hand-worked lymphoma / hemangiosarcoma / histiocytic sarcoma
+#: trio: a universe that states its own closures is not augmented.
+#:
+#: So this table is applied by the registry to SEVEN diseases now -- ctvt, mammary, mct,
+#: melanoma, osteosarcoma, soft_tissue_sarcoma, urothelial -- not nineteen. Eleven of the
+#: twelve hand-worked universes state the derivational antigen closure themselves, in their
+#: own module, against their own route text. The twelfth, nasal carcinoma, states NO
+#: derivational closure, because toceranib is genuinely administered in that programme and
+#: the "no antigen-directed agent is used" argument is therefore unavailable to it: engaging
+#: a target costs the dodge. That is a finding, not an omission.
+#:
+#: The entries for the twelve are KEPT, not deleted, because they are the record of what
+#: report 284 argued; they are simply no longer applied by the registry. Re-applying them
+#: mechanically to the new route text would be asserting an argument about one set of
+#: sentences over a different set of sentences.
 DERIVATIONAL_CLOSURES_FOR_THE_19: dict[str, dict[str, tuple[str, str]]] = {
     "ctvt": {
         "L2": (

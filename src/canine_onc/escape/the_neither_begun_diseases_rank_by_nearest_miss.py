@@ -74,16 +74,29 @@ def _strip_pmids(text: str) -> str:
     return re.sub(r"\s{2,}", " ", _PMID_RE.sub("", text)).strip()
 
 
-def _universal_routes_live(disease: str) -> dict[str, dict[str, object]]:
+def universal_routes_live(disease: str) -> dict[str, dict[str, object]]:
     """Read one disease's ledger live and return its immune/sanctuary route dicts keyed by axis."""
     fn = ESCAPE_REGISTRY[disease][0]
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
         ledger = fn()
-    out: dict[str, dict[str, object]] = {}
+    # Reports 473-475 gave AGASACA and oral SCC TWO routes on one axis, because their canine
+    # literature names two compartments. A plain dict assignment would let the later route
+    # silently overwrite the earlier one, making which route represents the axis depend on
+    # enumeration order. Where an axis carries several routes, the one that represents it is
+    # the ENGAGED one (an intervention was tried and measured), because that is what a
+    # nearest miss is about; absent any engaged route the first is used, deterministically.
+    by_axis: dict[str, list[dict[str, object]]] = {}
     for route in ledger.conjunction()["routes"]:
         if route["axis"] in _UNIVERSAL_AXIS_PAIR:
-            out[route["axis"]] = route
+            by_axis.setdefault(route["axis"], []).append(route)
+    out: dict[str, dict[str, object]] = {}
+    for axis, routes in by_axis.items():
+        engaged = [
+            r for r in routes
+            if "meeting the bar" in str(r["closing_mechanism"]).lower()
+        ]
+        out[axis] = engaged[0] if engaged else routes[0]
     return out
 
 
@@ -102,7 +115,7 @@ def the_neither_begun_diseases() -> dict[str, dict[str, object]]:
     """The neither-begun diseases, read live: per universal axis, status + nearest-miss grade."""
     out: dict[str, dict[str, object]] = {}
     for disease in _neither_begun_names():
-        routes = _universal_routes_live(disease)
+        routes = universal_routes_live(disease)
         entry: dict[str, object] = {}
         for axis in _UNIVERSAL_AXIS_PAIR:
             route = routes.get(axis)
@@ -110,10 +123,21 @@ def the_neither_begun_diseases() -> dict[str, dict[str, object]]:
                 entry[axis] = {"status": "ABSENT", "grade": None, "engaged_but_sub_bar": False}
                 continue
             grade = route["evidence_grade"]
+            # A "nearest miss" means an intervention WAS engaged against this axis and was
+            # measured to fall short -- not merely that the escape itself is measured.
+            # Reports 473-475 attach MEASURED canine evidence to many OPEN routes where no
+            # intervention is engaged at all (an immune axis with no immune arm), so
+            # "OPEN + MEASURED" is no longer a sufficient test and would overstate. This
+            # package marks an engaged-but-insufficient closure with the phrase
+            # "meeting the bar" in the closing mechanism, against a bare "none" where
+            # nothing was tried; that marker is the discriminator.
+            engaged = "meeting the bar" in str(route["closing_mechanism"]).lower()
             entry[axis] = {
                 "status": route["status"],
                 "grade": grade,
-                "engaged_but_sub_bar": (route["status"] == "OPEN" and grade == "MEASURED"),
+                "engaged_but_sub_bar": (
+                    route["status"] == "OPEN" and grade == "MEASURED" and engaged
+                ),
             }
         out[disease] = entry
     return out
@@ -126,7 +150,7 @@ def the_nearest_miss_targets() -> dict[str, tuple[dict[str, str], ...]]:
     for disease, entry in diseases.items():
         for axis in _UNIVERSAL_AXIS_PAIR:
             if entry[axis]["engaged_but_sub_bar"]:
-                routes = _universal_routes_live(disease)
+                routes = universal_routes_live(disease)
                 descriptor = _strip_pmids(str(routes[axis]["closing_mechanism"]))[:200]
                 by_axis[axis].append({"disease": disease, "nearest_miss": descriptor})
     return {axis: tuple(sorted(v, key=lambda x: x["disease"])) for axis, v in by_axis.items()}

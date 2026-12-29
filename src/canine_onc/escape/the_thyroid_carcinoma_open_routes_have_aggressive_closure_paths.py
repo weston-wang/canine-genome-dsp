@@ -90,6 +90,43 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="non-iodine-avid pulmonary metastasis or failure despite I-131 protocol",
         milestone_name="i131-pulmonary-iodine-avid-reach",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "airway stabilisation alongside cytoreduction for a 10 cm mass"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "keeping the airway open long enough for any anti-tumour treatment to act"
+        ),
+        falsifier=(
+            "dogs still die of respiratory compromise before treatment can finish"
+        ),
+        milestone_name="airway-held-open-through-treatment",
+    ))
+    arms.append(RouteArm(
+        route_tag="L12",
+        named_agent=(
+            "thromboprophylaxis directed at the competing cause of death"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "preventing the deaths from other causes that outnumber the cancer deaths"
+        ),
+        falsifier=(
+            "mortality from unrelated causes is unchanged"
+        ),
+        milestone_name="competing-mortality-reduced",
+    ))
     return tuple(arms)
 
 

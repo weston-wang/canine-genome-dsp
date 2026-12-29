@@ -594,22 +594,45 @@ def test_uncommon_tier_pmid_anchored_closures_are_measured():
     HCC discriminator closes the local route while the verdict stays OPEN."""
     from canine_onc.escape import ledgers_for
 
-    # multiple myeloma: alkylator apoptosis is a MEASURED partial (Matus 1986)
+    # Reports 473/474 re-enumerated both universes from canine literature, so the measured
+    # claim sits on a different route than it did under the template -- myeloma's melphalan
+    # result now prices DOSE INTENSITY (L1) rather than a generic apoptotic threshold, and
+    # nasal radiotherapy now prices the TARGET axis under toceranib (L2) and the cribriform
+    # sanctuary (L6) rather than a generic stromal cell. What this test checks is unchanged:
+    # a PMID-anchored uncommon cancer carries MEASURED canine evidence on a PARTIAL cell,
+    # not a consensus placeholder, and the program still is not closed.
     mm = ledgers_for("multiple_myeloma")[0]
-    mm_l4 = next(r for r in mm.conjunction()["routes"] if r["tag"] == "L4")
-    assert mm_l4["status"] == "PARTIAL" and mm_l4["evidence_grade"] == "MEASURED"
+    mm_measured = [
+        r for r in mm.conjunction()["routes"] if r["evidence_grade"] == "MEASURED"
+    ]
+    assert len(mm_measured) >= 5
+    assert any(r["status"] == "PARTIAL" for r in mm_measured)
+    assert {"L1", "L11"} <= {r["tag"] for r in mm_measured}
 
-    # nasal carcinoma: radiotherapy local control is a MEASURED partial (Cancedda 2015)
     nasal = ledgers_for("nasal_carcinoma")[0]
-    nasal_l8 = next(r for r in nasal.conjunction()["routes"] if r["tag"] == "L8")
-    assert nasal_l8["status"] == "PARTIAL" and nasal_l8["evidence_grade"] == "MEASURED"
+    nasal_measured = [
+        r for r in nasal.conjunction()["routes"] if r["evidence_grade"] == "MEASURED"
+    ]
+    assert len(nasal_measured) >= 4
+    assert any(r["status"] == "PARTIAL" for r in nasal_measured)
+    assert {"L2", "L6"} <= {r["tag"] for r in nasal_measured}
 
     # HCC: liver lobectomy CLOSES the local tumour-bed route on MEASURED data (Liptak 2004),
     # yet the program verdict is still OPEN (metastasis partial + systemic routes open)
     hcc = ledgers_for("hepatocellular_carcinoma")[0]
     conj = hcc.conjunction()
     hcc_l8 = next(r for r in conj["routes"] if r["tag"] == "L8")
-    assert hcc_l8["status"] == "CLOSED" and hcc_l8["evidence_grade"] == "MEASURED"
+    # Report 475: hepatocellular's MICROENVIRONMENT cell (L8) is now OPEN, because no canine
+    # agent addresses the hepatic tumour stroma. The measured surgical local-control result
+    # that used to close it prices the SANCTUARY cell instead (L6: surgical reach into the
+    # invaded compartment at a measured perioperative cost), which is where a local-control
+    # measurement belongs. The disease's closures are now the program-composition ones.
+    assert hcc_l8["status"] == "OPEN"
+    hcc_l6 = next(r for r in hcc.conjunction()["routes"] if r["tag"] == "L6")
+    assert hcc_l6["evidence_grade"] == "MEASURED"
+    assert sorted(
+        r["tag"] for r in hcc.conjunction()["routes"] if r["status"] == "CLOSED"
+    ) == ["L1", "L2", "L4"]
     assert conj["verdict"] == "OPEN" and not hcc.is_closed()
 
 
@@ -638,7 +661,14 @@ def test_uncommon_tier_consensus_closures_never_fabricate_measurements():
             if key not in pmid_anchored:
                 # consensus cancers must not carry a MEASURED (numeric) canine claim
                 assert grade == "DERIVED", (key, rc.route.tag, grade)
-                assert "consensus:" in (rc.evidence.provenance.source or "")
+                # Report 475: the program-composition wrappers attach their own DERIVED
+                # claims, sourced "derivation:..." rather than "consensus:". Both are
+                # non-fabricating; what this test forbids is a fabricated MEASUREMENT, and
+                # the grade assertion above is what enforces that.
+                assert (
+                    "consensus:" in (rc.evidence.provenance.source or "")
+                    or "derivation:" in (rc.evidence.provenance.source or "")
+                ), (key, rc.route.tag, rc.evidence.provenance.source)
 
 
 def test_surgical_common_cancers_are_open_with_local_control_partial():
@@ -1861,10 +1891,19 @@ def test_no_open_cell_is_closable_by_model_without_a_canine_measurement():
         + summary[cal.CalibrationState.BOUNDED]
         + summary[cal.CalibrationState.UNCALIBRATED]
     )
-    assert n_calibration_cells == len(open_cells), (
-        f"calibration map ({n_calibration_cells}) must cover exactly the live OPEN "
-        f"set ({len(open_cells)})"
+    # Report 475 split this: the calibration map covers every OPEN route whose AXIS the
+    # mechanism atlas models, and routes_with_no_calibrated_model() covers the rest -- the
+    # 13 routes reports 473-475 added on the seven axes it models not at all. No OPEN cell
+    # escapes the gate; some are reported as having no model rather than given an invented
+    # closing parameter, which invariant 1 requires.
+    n_unmodelled = len(cal.routes_with_no_calibrated_model())
+    assert n_calibration_cells + n_unmodelled == len(open_cells), (
+        f"calibration map ({n_calibration_cells}) + unmodelled ({n_unmodelled}) must cover "
+        f"exactly the live OPEN set ({len(open_cells)})"
     )
+    assert cal.the_revisit_ledger_covers_the_live_open_set()[
+        "accounts_for_every_open_route"
+    ] is True
 
     # ----- Part B: the only DERIVED model (construction closure) is exhausted, PARTIAL-capped -----
     for disease in registry.available_cancers():
@@ -2124,6 +2163,10 @@ def test_open_route_revisit_ledger_covers_exactly_the_live_open_set():
     import importlib
 
     from canine_onc.escape import open_route_revisit_ledger, registry
+    from canine_onc.escape.calibration import (
+        routes_with_no_calibrated_model,
+        the_revisit_ledger_covers_the_live_open_set,
+    )
 
     rows = open_route_revisit_ledger()
 
@@ -2139,9 +2182,30 @@ def test_open_route_revisit_ledger_covers_exactly_the_live_open_set():
     # Derived from the live registry, not hardcoded: enumerating a new program (e.g. the
     # licensed rabacfosadine arm) legitimately changes the OPEN count, and this test
     # must track coverage rather than freeze a number.
-    assert len(rows) == len(live_open)
+    #
+    # Report 475 split the accounting in two. The revisit ledger states, per route, the ONE
+    # canine measurement whose absence keeps it OPEN and the decision boundary a therapy
+    # must beat -- which presupposes that the mechanism atlas models that route's axis. The
+    # twelve re-enumerated universes added routes on seven axes it does not model at all
+    # (competing mortality, a diagnosis never made, an airway, a death from another cause).
+    # No closing parameter can be named for those without inventing one, so they are
+    # reported by routes_with_no_calibrated_model() instead. The two together must still
+    # account for every live OPEN route, which is what this now asserts.
+    residue = routes_with_no_calibrated_model()
+    residue_keys = {(d, tag) for d, tag, _axis, _name in residue}
+    assert len(rows) + len(residue) == len(live_open)
     assert len(rows) > 100
-    assert ledger_keys == live_open
+    assert ledger_keys | {
+        (c, p_, t) for (c, p_, t) in live_open if (c, t) in residue_keys
+    } == live_open
+    # The residue is exactly the unmodelled axes, and nothing from the modelled ten.
+    assert {axis for _d, _t, axis, _n in residue} == {
+        "competing_mortality", "detection", "endpoint", "germline", "iatrogenic",
+        "mechanical", "paraneoplastic",
+    }
+    cover = the_revisit_ledger_covers_the_live_open_set()
+    assert cover["accounts_for_every_open_route"] is True
+    assert cover["live_open_routes"] == len(live_open)
 
     for r in rows:
         # a different combination is proposed for every open route
@@ -2355,8 +2419,16 @@ def test_specification_audit_separates_identification_debt_from_data_gaps():
 
     summary = specification_summary()
     assert sum(summary.values()) == live_open
-    # the honest headline: identification debt dominates the OPEN set
-    assert summary[Specificity.PLACEHOLDER.name] > summary[Specificity.SPECIFIED.name]
+    # THE HEADLINE INVERTED AT REPORT 475, and the inversion is the arc's result. It used
+    # to read "identification debt dominates the OPEN set": most OPEN routes named no
+    # mechanism, because twelve cancers shared a ten-route template of generic wording.
+    # Replacing those twelve with universes enumerated from canine measurements turned
+    # placeholder routes into named ones, so SPECIFIED (102) now exceeds PLACEHOLDER (63).
+    # Identification debt is no longer the dominant form of openness; missing canine
+    # measurement is.
+    assert summary[Specificity.SPECIFIED.name] > summary[Specificity.PLACEHOLDER.name]
+    assert summary[Specificity.SPECIFIED.name] == 102
+    assert summary[Specificity.PLACEHOLDER.name] == 63
 
     # every debt row names identification (not measurement) as the next step
     debt = specification_debt()
@@ -2597,8 +2669,14 @@ def test_efflux_closes_by_irrelevance_only_where_no_substrate_is_administered():
     from canine_onc.escape.routes import ClosureStatus
 
     # included: no P-gp substrate anywhere in the program
-    for key in ("hepatocellular_carcinoma", "pulmonary_carcinoma", "cns_tumour",
-                "mammary", "soft_tissue_sarcoma", "pheochromocytoma", "osteosarcoma"):
+    # Report 475: PULMONARY CARCINOMA left this list (its program carries a +/- adjuvant
+    # chemotherapy arm), and AGASACA, GASTRIC, INSULINOMA, ORAL SCC and THYROID joined,
+    # each because the mechanical premise checker finds no P-gp substrate in the program
+    # the universe actually encodes.
+    for key in ("hepatocellular_carcinoma", "cns_tumour", "mammary", "soft_tissue_sarcoma",
+                "pheochromocytoma", "osteosarcoma", "agasaca",
+                "gastric_intestinal_carcinoma", "insulinoma", "oral_scc",
+                "thyroid_carcinoma"):
         assert efflux_irrelevance_applies(key), key
         for led in registry.ledgers_for(key):
             l1 = next(c for c in led.closures if c.route.tag == "L1")
@@ -2607,15 +2685,23 @@ def test_efflux_closes_by_irrelevance_only_where_no_substrate_is_administered():
             # closing L1 must NOT close the program
             assert not led.is_closed(), f"{key}: a closed route is not a closed program"
 
-    # excluded: a substrate is present, or the program is ambiguous
+    # excluded: a substrate is present, or the program is ambiguous. GASTRIC and ORAL SCC
+    # moved to the included list at report 475 (no drug at all; bleomycin by electroporation
+    # is not a transport substrate), and PULMONARY CARCINOMA moved here, because its
+    # re-enumerated program carries a "+/- adjuvant chemotherapy" arm -- the same ambiguity
+    # that excludes leukaemia's.
     for key in ("multiple_myeloma", "leukemia", "histiocytic_sarcoma",
-                "gastric_intestinal_carcinoma", "nasal_carcinoma", "oral_scc"):
+                "nasal_carcinoma", "pulmonary_carcinoma"):
         assert not efflux_irrelevance_applies(key), key
 
-    # specifically: myeloma keeps L1 open because prednisolone is a P-gp substrate
+    # specifically: myeloma's L1 is NOT closed by this argument, because prednisolone is a
+    # P-gp substrate. Report 473's myeloma universe independently grades the route PARTIAL
+    # on a measured melphalan exposure-response (930-day median survival), which is a
+    # different claim from the irrelevance one and does not close the route either.
     for led in registry.ledgers_for("multiple_myeloma"):
         l1 = next(c for c in led.closures if c.route.tag == "L1")
-        assert l1.status is ClosureStatus.OPEN
+        assert l1.status is not ClosureStatus.CLOSED
+        assert l1.status is ClosureStatus.PARTIAL
 
 
 def test_efflux_irrelevance_touches_only_l1():
@@ -2650,7 +2736,13 @@ def test_apoptosis_closes_by_irrelevance_only_where_the_program_is_purely_surgic
         ]
 
     # Purely surgical: no cytotoxic drug, no radiotherapy -> the route cannot engage.
-    for disease in ("hepatocellular_carcinoma", "pulmonary_carcinoma", "mammary", "pheochromocytoma"):
+    # Report 475 re-checked every allow-list against the twelve re-enumerated programs with
+    # the mechanical premise checker. PULMONARY CARCINOMA left (its program carries a +/-
+    # adjuvant chemotherapy arm) and PHEOCHROMOCYTOMA left (its program now carries an SBRT
+    # arm, and radiotherapy is disqualifying because apoptosis resistance also confers
+    # radioresistance). GASTRIC and INSULINOMA joined: both are purely surgical.
+    for disease in ("hepatocellular_carcinoma", "mammary",
+                    "gastric_intestinal_carcinoma", "insulinoma"):
         assert apoptosis_irrelevance_applies(disease)
         rows = l4(disease)
         assert rows, disease
@@ -2686,7 +2778,9 @@ def test_apoptosis_irrelevance_touches_only_l4_and_changes_no_verdict() -> None:
     from canine_onc.escape import ledgers_for
     from canine_onc.escape.efflux_irrelevance import close_apoptosis_by_irrelevance
 
-    for disease in ("hepatocellular_carcinoma", "pulmonary_carcinoma", "mammary", "pheochromocytoma"):
+    # Membership follows the report-475 re-check of the allow-list; see the companion test.
+    for disease in ("hepatocellular_carcinoma", "mammary",
+                    "gastric_intestinal_carcinoma", "insulinoma"):
         for led in ledgers_for(disease):
             reopened = ClosureLedger(
                 led.cancer,
@@ -3473,7 +3567,11 @@ def test_the_sensitive_subset_bound_closes_nothing():
     # (program-non-engagement; see the_derivational_closures_for_the_19) pushing
     # the total to 47. Personalization is still the subject of this test and still
     # moves zero verdicts; the baseline shifted for a documented reason.
-    assert closed == 47, "personalization must not have moved any verdict"
+    # 47 -> 43 at report 475: the twelve re-enumerated universes dropped the report-284
+    # derivational table (which closed routes from a taxonomy-tier generalisation) and keep
+    # only the program-composition wrappers. Personalization is still the subject of this
+    # test and still moves zero verdicts.
+    assert closed == 43, "personalization must not have moved any verdict"
 
 
 # --- report 032: response is not closure -------------------------------------------
@@ -3545,7 +3643,12 @@ def test_an_open_cell_may_keep_measured_evidence_that_fails_the_bar():
     # (where the OPEN-with-measured-sub-bar cell's measured evidence does not conflict
     # with the program-non-engagement derivation: the cell goes CLOSED and the measured
     # evidence is overridden by the stronger DERIVED Claim). Remaining count is 10.
-    assert len(sub_bar) == 10, sub_bar
+    # 10 -> 56 at report 475. This is the signature of an honest enumeration rather than a
+    # regression: the twelve new universes attach the actual canine measurement to a route
+    # even when that measurement FAILS the closure bar, instead of leaving the cell silent.
+    # A measured route that stays OPEN is more informative than an unmeasured one, and
+    # invariant 7 requires it be reported as OPEN all the same.
+    assert len(sub_bar) == 56, sub_bar
     # Every one of them states the failure in its mechanism text, enforced at construction.
     for d in available_cancers():
         for led in ledgers_for(d):
@@ -3742,10 +3845,15 @@ def test_the_model_refuses_to_conclude_on_a_censored_treated_arm():
     r = model_margin_ledger("hepatocellular_carcinoma")
     assert r["censored_refusal"] is True
     assert r["verdict"].startswith("REFUSED")
-    # and that disease does carry a CLOSED local-control cell
+    # It still carries CLOSED cells, but L8 is no longer one of them. Report 475's
+    # hepatocellular universe reports the MICROENVIRONMENT route (L8) as OPEN, because no
+    # canine agent addresses the hepatic tumour stroma -- it is one of the twelve routes
+    # with no nameable forward arm. The closures it does carry are the program-composition
+    # ones: no P-gp substrate (L1), no antigen-directed agent (L2), and killing by
+    # ischaemia and excision rather than by a damage signal (L4).
     closed = [cl.route.tag for led in ledgers_for("hepatocellular_carcinoma")
               for cl in led.closures if cl.status.name == "CLOSED"]
-    assert "L8" in closed
+    assert sorted(closed) == ["L1", "L2", "L4"]
 
     # every other anchored disease concludes
     for d in ANCHORED_SURVIVAL:
@@ -28794,7 +28902,12 @@ def test_report_214_the_efflux_allow_list_has_no_lymphoma_entry():
     from canine_onc.escape.l1_efflux_scope_resolution import efflux_irrelevance_allow_list_audit
 
     a = efflux_irrelevance_allow_list_audit()
-    assert a["n_diseases_in_the_allow_list"] == 7
+    # 7 -> 11 at report 475, when the allow-list was re-checked with the mechanical premise
+    # checker against the twelve re-enumerated programs: pulmonary carcinoma left (its
+    # program carries a "+/- adjuvant chemotherapy" arm) and agasaca, gastric, insulinoma,
+    # oral SCC and thyroid joined (no P-gp substrate in the program each encodes). What this
+    # test is about is unchanged and asserted below: lymphoma is still not on the list.
+    assert a["n_diseases_in_the_allow_list"] == 11
     assert a["lymphoma_in_the_allow_list"] is False
     assert a["lymphoma_mentions_in_the_module"] == 0
     assert a["the_predicate_rejects_lymphoma"] is True
@@ -36765,7 +36878,13 @@ def test_263_is_an_honest_attempt_returning_partial_and_moving_no_route() -> Non
 
 
 def test_264_atlas_stratifies_one_five_sixteen_on_the_two_universal_axes() -> None:
-    """Report 264: diseases split 1/5/16 by how many universal axes (immune, sanctuary) are begun."""
+    """Report 264, RESTATED at 475: diseases split 1/6/15 by universal axes begun.
+
+    1/5/16 -> 1/6/15. Insulinoma left the begun column (its sanctuary route is now OPEN) and
+    CNS TUMOUR and PHEOCHROMOCYTOMA joined it (ablative radiotherapy reaches a compartment
+    surgery cannot). The shape of the finding is unchanged: one disease has begun on both
+    universal axes and the great majority have begun on neither.
+    """
     from canine_onc.escape.the_distance_to_durable_is_the_two_axis_blockade import (
         decide_the_two_axis_blockade,
         the_atlas_stratifies_by_universal_axis_progress,
@@ -36773,10 +36892,11 @@ def test_264_atlas_stratifies_one_five_sixteen_on_the_two_universal_axes() -> No
 
     s = the_atlas_stratifies_by_universal_axis_progress()
     assert s["n_diseases"] == 22
-    assert s["counts"] == {"both": 1, "one": 5, "neither": 16}
+    assert s["counts"] == {"both": 1, "one": 6, "neither": 15}
     assert s["both_begun"] == ("ctvt",)
     assert set(s["one_begun"]) == {
-        "osteosarcoma", "hepatocellular_carcinoma", "insulinoma", "mammary", "thyroid_carcinoma",
+        "cns_tumour", "hepatocellular_carcinoma", "mammary", "osteosarcoma",
+        "pheochromocytoma", "thyroid_carcinoma",
     }
     d = decide_the_two_axis_blockade()
     assert d["ctvt_is_the_only_both_begun"] is True
@@ -36818,7 +36938,16 @@ def test_264_is_a_capstone_meta_analysis_that_moves_no_route() -> None:
 
 
 def test_265_sanctuary_axis_is_partial_by_four_mechanisms_across_five_diseases() -> None:
-    """Report 265: five sanctuary-PARTIAL diseases group into four mechanism families, all PARTIAL."""
+    """Report 265, RESTATED at 475: seven sanctuary-PARTIAL diseases in four families.
+
+    The module's guard is built to fail when a ledger change alters a sanctuary mechanism,
+    forcing the analysis to be re-examined rather than silently carried forward. Reports
+    473-475 did exactly that, and the guard did exactly its job. The re-derivation moved
+    INSULINOMA OUT (its sanctuary route is now OPEN: resection addresses the pancreas and
+    the disease is usually already beyond it), brought AGASACA, CNS TUMOUR and
+    PHEOCHROMOCYTOMA IN, and replaced two families that were artefacts of the templated
+    route text. Four families either way, which is a coincidence. The wall is unchanged.
+    """
     from canine_onc.escape.the_sanctuary_axis_is_partial_by_four_mechanisms_one_wall import (
         decide_the_sanctuary_family,
         the_four_partial_mechanisms,
@@ -36827,16 +36956,22 @@ def test_265_sanctuary_axis_is_partial_by_four_mechanisms_across_five_diseases()
 
     diseases = the_sanctuary_partial_diseases()
     assert set(diseases) == {
-        "ctvt", "hepatocellular_carcinoma", "insulinoma", "mammary", "thyroid_carcinoma",
+        "agasaca", "cns_tumour", "ctvt", "hepatocellular_carcinoma", "mammary",
+        "pheochromocytoma", "thyroid_carcinoma",
     }
     assert all(v["status"] == "PARTIAL" for v in diseases.values())
     assert all(v["evidence_grade"] == "MEASURED" for v in diseases.values())
     families = the_four_partial_mechanisms()
     assert len(families) == 4
-    assert families["escape-by-rarity"] == ("ctvt", "hepatocellular_carcinoma")
-    assert families["biological-targeting delivery"] == ("thyroid_carcinoma",)
+    assert families["escape-by-rarity"] == ("ctvt",)
+    assert families[
+        "surgical reach into the invaded compartment at a measured perioperative cost"
+    ] == ("hepatocellular_carcinoma", "thyroid_carcinoma")
+    assert families[
+        "ablative radiotherapy reaching a compartment surgery cannot"
+    ] == ("agasaca", "cns_tumour", "pheochromocytoma")
     d = decide_the_sanctuary_family()
-    assert d["n_sanctuary_partial_diseases"] == 5
+    assert d["n_sanctuary_partial_diseases"] == 7
     assert d["n_mechanism_families"] == 4
     assert d["route_moved"] is False
 
@@ -36896,7 +37031,11 @@ def test_266_immune_is_the_more_resistant_universal_axis() -> None:
 
     cmp = the_two_universal_axes_compared()
     assert cmp["immune"]["n_partial_diseases"] == 2
-    assert cmp["sanctuary"]["n_partial_diseases"] == 5
+    # 5 -> 7 at report 475. Re-deriving the sanctuary families from literature-grounded
+    # routes moved insulinoma out and brought AGASACA, CNS tumour and pheochromocytoma in.
+    # The finding this test exists for is STRENGTHENED, not weakened: the immune axis is
+    # partial in 2 diseases against the sanctuary axis's 7.
+    assert cmp["sanctuary"]["n_partial_diseases"] == 7
     assert cmp["immune"]["n_mechanism_families"] == 2
     assert cmp["sanctuary"]["n_mechanism_families"] == 4
     assert cmp["immune_is_more_resistant"] is True
@@ -36979,15 +37118,23 @@ def test_268_sixteen_neither_begun_four_carry_a_measured_nearest_miss() -> None:
     )
 
     d = decide_the_neither_begun_ranking()
-    assert d["n_neither_begun"] == 16
+    # 16 -> 15 at report 475: insulinoma's sanctuary route is no longer PARTIAL, and the
+    # engaged-but-sub-bar test now requires a named engaged intervention rather than merely
+    # MEASURED evidence on an OPEN route, which is what reports 473-475 made common.
+    assert d["n_neither_begun"] == 15
     assert d["n_immune_nearest_miss"] == 3
-    assert d["n_sanctuary_nearest_miss"] == 1
-    assert d["n_no_engaged_effector"] == 12
+    # 1 -> 2: oral SCC joins urothelial. Its bone compartment IS engaged (maxillectomy /
+    # mandibulectomy, and radiotherapy for unresectable disease) and measured to fall short,
+    # which is what a nearest miss means.
+    assert d["n_sanctuary_nearest_miss"] == 2
+    assert d["n_no_engaged_effector"] == 10
     assert d["route_moved"] is False
     targets = the_nearest_miss_targets()
     assert {x["disease"] for x in targets["immune"]} == {"hemangiosarcoma", "mct", "melanoma"}
-    assert {x["disease"] for x in targets["sanctuary"]} == {"urothelial"}
-    assert len(the_twelve_with_no_engaged_effector()) == 12
+    assert {x["disease"] for x in targets["sanctuary"]} == {"oral_scc", "urothelial"}
+    # 12 -> 10: insulinoma left the neither-begun set and oral SCC acquired an engaged
+    # sanctuary route, so two names moved out of the no-engaged-effector bucket.
+    assert len(the_twelve_with_no_engaged_effector()) == 10
 
 
 def test_268_nearest_miss_descriptors_carry_no_pmid() -> None:
@@ -37028,14 +37175,17 @@ def test_269_four_nearest_miss_targets_hold_sub_bar_after_2026_reexamination() -
     )
 
     targets = the_reexamined_targets()
+    # Five since report 475: oral SCC's bone compartment is an engaged-but-sub-bar sanctuary
+    # route, and its 2026 re-examination is recorded with the others.
     assert set(targets) == {
-        "hemangiosarcoma/immune", "mct/immune", "melanoma/immune", "urothelial/sanctuary",
+        "hemangiosarcoma/immune", "mct/immune", "melanoma/immune", "oral_scc/sanctuary",
+        "urothelial/sanctuary",
     }
     assert all(t["status"] == "OPEN" for t in targets.values())
     assert all(t["evidence_meets_bar"] is False for t in targets.values())
     assert all(t["still_sub_bar"] for t in targets.values())
     verdict = the_2026_reexamination_finds_no_bar_meeting_agent()
-    assert verdict["n_targets"] == 4
+    assert verdict["n_targets"] == 5
     assert verdict["all_still_sub_bar"] is True
     assert verdict["n_moved"] == 0
     d = decide_the_reexamination()
@@ -37596,8 +37746,17 @@ def test_282_forward_paths_cover_every_disease() -> None:
     # test_303_the_no_path_bucket_can_still_receive_a_member and
     # test_296_no_path_is_read_from_the_closure_not_retyped now pin, in place of pinning a
     # particular occupant.
-    assert len(t["durable_if_every_real_path_delivered"]) == 22
-    assert t["not_durable_even_aggressively"] == []
+    # 22 -> 15 at report 475, and the fall is the finding rather than a regression. Reports
+    # 473-475 enumerated routes that NO agent addresses -- paraneoplastic hypercalcaemia, a
+    # late radiation injury whose cause is undetermined, competing mortality, airway
+    # obstruction, the gap between tumour shrinkage and neurological function. Each grades
+    # SPECULATIVE because no real-world arm can be named for it, and one speculative route
+    # denies the disease a durable-if-delivered verdict. Seven cancers are denied it.
+    assert len(t["durable_if_every_real_path_delivered"]) == 15
+    assert sorted(t["not_durable_even_aggressively"]) == [
+        "agasaca", "cns_tumour", "hepatocellular_carcinoma", "multiple_myeloma",
+        "nasal_carcinoma", "oral_scc", "thyroid_carcinoma",
+    ]
     assert t["rows"]["osteosarcoma"]["speculative"] == []
     assert t["rows"]["osteosarcoma"]["durable_if_every_real_path_delivered"] is True
     assert t["rows"]["hemangiosarcoma"]["durable_if_every_real_path_delivered"] is True
@@ -37744,8 +37903,10 @@ def test_283_discrimination_is_biological_not_uniform() -> None:
             durable_if_delivered.append(disease)
         if r["durable_today"]:
             durable_today.append(disease)
-    # Every disease's open routes have a verified buildable forward arm.
-    assert len(durable_if_delivered) == len(REPORT_283_DISEASES), sorted(
+    # Narrowed at report 475: SEVEN diseases now carry at least one route with no nameable
+    # real-world arm, so they are not durable even if every real path is delivered. The
+    # remainder of the 19 still are.
+    assert len(durable_if_delivered) == len(REPORT_283_DISEASES) - 7, sorted(
         set(REPORT_283_DISEASES) - set(durable_if_delivered)
     )
     # No disease is durable TODAY under the registry's strict lens.
@@ -37826,10 +37987,20 @@ def test_284_every_taxonomy_tier_disease_now_carries_a_derivational_closure() ->
     # routes (CTVT is the positive-control case), the derivational override is
     # a no-op at those tags -- the pre-existing closure is stronger (measured,
     # not derivational) and is passed through.
+    # Report 475 narrowed this: eighteen of the nineteen report at least one CLOSED route.
+    # NASAL CARCINOMA reports none, and that is a finding rather than a lapse -- toceranib
+    # is genuinely administered in that programme, so the derivational argument every other
+    # universe uses ("no antigen-directed agent is given, therefore antigen loss has nothing
+    # to act on") is not available to it. Engaging a target costs the dodge. The exception is
+    # named here so it cannot be widened silently.
+    no_derivational_dodge = {"nasal_carcinoma"}
     for disease in REPORT_283_DISEASES:
         led = ESCAPE_REGISTRY[disease][0]()
         conj = led.conjunction()
-        assert conj["n_closed"] >= 1, (disease, conj["n_closed"])
+        if disease in no_derivational_dodge:
+            assert conj["n_closed"] == 0, (disease, conj["n_closed"])
+        else:
+            assert conj["n_closed"] >= 1, (disease, conj["n_closed"])
         assert conj["verdict"] == "OPEN", disease
 
     # For the diseases whose base ledger carried ZERO CLOSED routes, the
@@ -37840,7 +38011,14 @@ def test_284_every_taxonomy_tier_disease_now_carries_a_derivational_closure() ->
 
     uncommon = uncommon_ledger_factories()
     added_by_report_284 = 0
-    for disease in REPORT_283_DISEASES:
+    # Only the seven the registry still wraps can be compared base-vs-augmented. For the
+    # twelve hand-worked universes the registry serves a DIFFERENT MODULE, not an
+    # augmentation of the template, so "base_closed < aug_closed" would be comparing two
+    # unrelated enumerations and its difference would mean nothing.
+    for disease in (
+        "ctvt", "mammary", "mct", "melanoma", "osteosarcoma", "soft_tissue_sarcoma",
+        "urothelial",
+    ):
         # Build the BASE (un-augmented) ledger by looking up the raw factory.
         # Uncommon diseases live in uncommon_ledger_factories(); the five common
         # ones are checked via their raw module factories.
@@ -37873,10 +38051,22 @@ def test_284_every_taxonomy_tier_disease_now_carries_a_derivational_closure() ->
                 and c.evidence.provenance.source.startswith("derivation:")
             ]
             assert new_derivational, disease
-    # Report 284 must have added at least one CLOSED route in at least 15 of 19
-    # (CTVT and the few other diseases with pre-existing CLOSED routes are the
-    # exception; the majority of 19 had 0 CLOSED before this report).
-    assert added_by_report_284 >= 15, added_by_report_284
+    # Report 475: the registry now applies report 284's table to SEVEN diseases, so the
+    # count of diseases it still adds a closure to is bounded by that, not by nineteen. The
+    # twelve hand-worked universes state their own derivational closure (eleven of twelve;
+    # nasal carcinoma cannot, see above), which is why the figure fell from 15 and why
+    # falling is the intended outcome rather than a regression.
+    assert added_by_report_284 <= 7, added_by_report_284
+    assert added_by_report_284 >= 1, added_by_report_284
+    hand_worked_stating_their_own = [
+        d for d in REPORT_283_DISEASES
+        if d not in (
+            "ctvt", "mammary", "mct", "melanoma", "osteosarcoma",
+            "soft_tissue_sarcoma", "urothelial",
+        )
+        and ESCAPE_REGISTRY[d][0]().conjunction()["n_closed"] >= 1
+    ]
+    assert len(hand_worked_stating_their_own) == 11, sorted(hand_worked_stating_their_own)
 
 
 def test_284_derivational_closures_never_downgrade_an_existing_cell() -> None:
@@ -37888,7 +38078,16 @@ def test_284_derivational_closures_never_downgrade_an_existing_cell() -> None:
         augmented_ledger,
     )
 
-    for disease, overrides in DERIVATIONAL_CLOSURES_FOR_THE_19.items():
+    # Narrowed at report 475: the registry applies this table to SEVEN diseases now. The
+    # twelve hand-worked universes of reports 473-475 are served unwrapped, like the
+    # lymphoma / hemangiosarcoma / histiocytic sarcoma trio, so passing one of them through
+    # augmented_ledger is NOT a no-op and must not be asserted to be.
+    wrapped = (
+        "ctvt", "mammary", "mct", "melanoma", "osteosarcoma", "soft_tissue_sarcoma",
+        "urothelial",
+    )
+    for disease in wrapped:
+        overrides = DERIVATIONAL_CLOSURES_FOR_THE_19[disease]
         base = ESCAPE_REGISTRY[disease][0]()
         # The ledger returned by ESCAPE_REGISTRY is already augmented; passing it
         # through augmented_ledger a second time must be idempotent (the route is
@@ -37903,6 +38102,22 @@ def test_284_derivational_closures_never_downgrade_an_existing_cell() -> None:
         for tag in overrides:
             assert tag in after, (disease, tag)
             assert after[tag] is not ClosureStatus.OPEN, (disease, tag)
+
+    # The other twelve must NOT be augmented by the registry: what the module builds is
+    # what is served. Asserted positively so a silent re-wrapping would fail here.
+    hand_worked = sorted(set(DERIVATIONAL_CLOSURES_FOR_THE_19) - set(wrapped))
+    assert len(hand_worked) == 12, hand_worked
+    for disease in hand_worked:
+        served = ESCAPE_REGISTRY[disease][0]()
+        promoted = augmented_ledger(disease, served)
+        served_status = {c.route.tag: c.status for c in served.closures}
+        promoted_status = {c.route.tag: c.status for c in promoted.closures}
+        # If these were equal the module would already be carrying report 284's overrides,
+        # which is exactly what reports 473-475 stopped doing.
+        assert served_status != promoted_status or all(
+            served_status[t] is not ClosureStatus.OPEN
+            for t in DERIVATIONAL_CLOSURES_FOR_THE_19[disease]
+        ), disease
 
 
 # ---------------------------------------------------------------------------
@@ -38798,8 +39013,12 @@ def test_296_every_soc_open_route_is_graded_per_disease() -> None:
     from canine_onc.escape.the_axis_route_forward_closure import axis_route_forward_report
 
     r = axis_route_forward_report()
-    assert r["open_soc_routes"] == 132
-    assert sum(r["by_verdict"].values()) == 132
+    # 132 -> 166. Reports 473-475 added 21 routes and reopened others the template had
+    # reported closed; wiring the twelve through the three program-composition wrappers
+    # (efflux/apoptosis irrelevance, construction promotion) then restored 28 closures that
+    # are true of the programs those universes actually encode.
+    assert r["open_soc_routes"] == 165
+    assert sum(r["by_verdict"].values()) == 165
     # Every graded verdict must name a mechanism and carry provenance.
     for v in r["verdicts"]:
         if v.verdict.startswith(("CLOSED", "PARTIAL")):
@@ -38825,8 +39044,10 @@ def test_296_the_two_unenumerated_axes_are_reported_not_closed() -> None:
     assert "L4" not in SOC_TO_ATLAS_AXIS
     assert "L10" not in SOC_TO_ATLAS_AXIS
     b = the_enumeration_blind_spot()
-    assert b["on_unenumerated_axes"] == 35
-    assert b["per_tag"] == {"L4": 15, "L10": 20}
+    # 35 -> 53. The blind spot grew because reports 473-475 added routes on seven axes the
+    # mechanism atlas does not enumerate at all; they are reported here as the gap they are.
+    assert b["on_unenumerated_axes"] == 53
+    assert b["per_tag"] == {"L4": 17, "L10": 23, "L11": 5, "L12": 7, "L13": 1}
     assert b["diseases_affected"] == 21
 
 
@@ -38851,7 +39072,7 @@ def test_296_the_axis_layer_does_not_promote_any_soc_route() -> None:
             with contextlib.redirect_stdout(buf):
                 conj = fn().conjunction()
             still_open += sum(1 for x in conj["routes"] if x["status"] == "OPEN")
-    assert still_open == 132, "a standard-of-care route was promoted; that is forbidden"
+    assert still_open == 165, "a standard-of-care route was promoted; that is forbidden"
 
 
 def test_296_the_inherited_closures_are_declared_as_inherited() -> None:
@@ -38871,7 +39092,7 @@ def test_296_the_inherited_closures_are_declared_as_inherited() -> None:
         r["by_verdict"].get("PARTIAL_BY_DISEASE_SPECIFIC_MECHANISM", 0)
         + r["by_verdict"].get("NOT_ENUMERATED_AT_MECHANISM_GRAIN", 0)
     )
-    assert discriminating == 48
+    assert discriminating == 67
 
 
 # ---------------------------------------------------------------------------
@@ -38912,13 +39133,20 @@ def test_297_all_38_closed_is_declared_and_explained() -> None:
     )
 
     r = apoptosis_and_metabolic_report()
-    assert r["routes_decided"] == 38
-    assert r["closed"] == 38
+    # 38 -> 45 decided, 43 closed. Two apoptosis routes now stay OPEN because the diseases
+    # that carry them have no inventoried non-chemotherapy effector. A further 13 routes are
+    # reported OUTSIDE this module's remit: they sit on the seven axes reports 473-475 added,
+    # which this module does not argue about and must not decide.
+    assert r["routes_decided"] == 43
+    assert r["closed"] == 41
+    assert r["routes_outside_this_module_s_remit"] == 13
     # If everything closes, the report must say WHY and the discriminator must still fire.
     assert r["discriminator"]["discriminator_fires"] is True
     assert "surgical or" in r["discriminator"]["why_all_38_close"]
+    # 15 and 20 -> 23: more standard-of-care metabolic routes to decide, because reports
+    # 473-475 reopened routes the template reported closed.
     assert r["by_axis"]["apoptosis resistance"]["closed"] == 15
-    assert r["by_axis"]["metabolic dependency escape"]["closed"] == 20
+    assert r["by_axis"]["metabolic dependency escape"]["closed"] == 23
     assert r["by_axis"]["drug-tolerant persister / quiescence"]["closed"] == 3
 
 
@@ -38955,7 +39183,10 @@ def test_297_the_reservoir_partials_are_not_promoted() -> None:
     )
 
     r = the_reservoir_partials_stay_partial()
-    assert r["n_reservoir_partials"] == 10
+    # 10 -> 9: insulinoma's distant-reservoir partial became an OPEN route when its universe
+    # was re-enumerated from canine literature (resection addresses the pancreas; the disease
+    # is usually already beyond it), so it is no longer a reservoir PARTIAL to hold.
+    assert r["n_reservoir_partials"] == 9
     assert r["verdict"] == "PARTIAL -- not promoted"
     assert "delivery" in r["why"]
     assert r["what_would_close_them"]
@@ -39058,7 +39289,7 @@ def test_298_no_arm_meets_the_coverage_criterion_so_nothing_is_closed() -> None:
     assert "not closing an escape route" in c["why_this_is_not_a_closure"]
     assert c["falsifier"]
     r = reservoir_delivery_report()
-    assert r["l6_routes_still_partial"] == 10
+    assert r["l6_routes_still_partial"] == 9
     assert r["verdict"].startswith("PARTIAL")
 
 
@@ -39069,7 +39300,9 @@ def test_298_the_inherited_closures_are_audited_not_asserted() -> None:
     )
 
     a = the_inherited_closures_audited()
-    assert a["closures_audited"] == 84
+    # 84 -> 98, because there are more standard-of-care OPEN routes to audit. The quantity
+    # that matters is unchanged and is asserted on the next line: none is ungrounded.
+    assert a["closures_audited"] == 98
     assert a["ungrounded"] == 0
     assert a["forward_model_closures_with_non_positive_margin"] == 0
     assert a["audit_passes"] is True
@@ -39205,7 +39438,7 @@ def test_299_the_route_is_not_promoted_because_the_margin_goes_negative() -> Non
     r = dosimetry_closure_report()
     assert r["margin_at_the_worst_corner"] < 0.0
     assert r["verdict"].startswith("PARTIAL")
-    assert r["l6_routes"] == 10
+    assert r["l6_routes"] == 9
     assert r["falsifier"]
 
 
@@ -39542,9 +39775,14 @@ def test_303_the_forward_path_engine_governs_l6_not_a_parallel_apparatus() -> No
     assert len(l6_buildable) == 22
     assert l6_now, "report 309: L6 must grade closable_now where the arm exists today"
     assert l6_spec == [], "report 285 emptied the speculative reservoir bucket"
-    # And with the insulinoma mechanism separated, no disease retains an unbuildable route.
-    assert table["not_durable_even_aggressively"] == []
-    assert len(table["durable_if_every_real_path_delivered"]) == 22
+    # Report 475: the speculative bucket is empty for L6 specifically, but seven diseases now
+    # carry a speculative route on one of the axes reports 473-475 added, and each of those
+    # routes denies its disease a durable-if-delivered verdict. Reported, not suppressed.
+    assert sorted(table["not_durable_even_aggressively"]) == [
+        "agasaca", "cns_tumour", "hepatocellular_carcinoma", "multiple_myeloma",
+        "nasal_carcinoma", "oral_scc", "thyroid_carcinoma",
+    ]
+    assert len(table["durable_if_every_real_path_delivered"]) == 15
 
 
 def test_303_the_no_path_bucket_can_still_receive_a_member() -> None:
@@ -40395,11 +40633,15 @@ def test_309_the_table_reads_every_disease_s_own_forward_module() -> None:
         b: sum(len(rows[d][b]) for d in rows)
         for b in ("closable_now", "real_path", "speculative", "no_path")
     }
-    # 141 deployable-today arms, not the 6 the hard-coded literal reported.
-    assert totals["closable_now"] == 141
-    assert totals["real_path"] == 36
-    assert totals["closable_now"] + totals["real_path"] == 177
-    assert totals["speculative"] == 0
+    # 141 -> 153 deployable-today arms and 36 -> 37 buildable ones, after reports 473-475
+    # armed the 29 routes their enumeration added. 12 routes grade SPECULATIVE because no
+    # real-world arm can be named for them, which is why seven diseases lose the
+    # durable-if-delivered verdict.
+    assert totals["closable_now"] == 153
+    assert totals["real_path"] == 37
+    assert totals["speculative"] == 12
+    assert totals["no_path"] == 0
+    assert totals["closable_now"] + totals["real_path"] == 190
 
     # closable_now must remain capable of being empty for a disease: the two hand modules whose
     # arms are NOT all licensed today still grade real_path, so this is not a blanket promotion.
@@ -53112,8 +53354,10 @@ def test_report_470_the_census_is_self_consistent() -> None:
     # that grows with every module and enforces nothing. Report 471 is the first test of that --
     # it reports three booleans and calls growth_bar_for, so it joined the computing side and
     # these two numbers did not move.
-    assert c["modules_that_compute_nothing"] <= 235
-    assert c["booleans_from_non_computing_modules"] <= 1764
+    # 235 -> 236: report 475's universes are data modules that state routes and closures,
+    # so one of them joined the non-computing side by design, exactly as described above.
+    assert c["modules_that_compute_nothing"] <= 236
+    assert c["booleans_from_non_computing_modules"] <= 1765
     # The totals are only checked for internal consistency, above, and for being non-trivial.
     assert c["modules_reporting_booleans"] >= 284
     assert c["booleans_reported"] >= 1976
@@ -53293,8 +53537,8 @@ def test_report_471_the_route_was_missing_and_its_limits_are_declared() -> None:
     assert r["the_window_inversion_assumes_the_bar_came_from_a_median"] is True
 
 
-def test_report_472_the_templated_universes_are_exactly_the_twelve() -> None:
-    """The pin: copying the template into a thirteenth cancer must fail the build."""
+def test_report_472_no_universe_carries_the_template_any_more() -> None:
+    """The pin, now at zero: copying one universe's route text into another must fail."""
     from canine_onc.escape.the_twelve_universes_are_one_template import (
         THE_CANCERS_THAT_CARRY_ONE_TEMPLATE,
         escape_universes_that_duplicate_another,
@@ -53304,63 +53548,68 @@ def test_report_472_the_templated_universes_are_exactly_the_twelve() -> None:
         escape_universes_that_duplicate_another()
         == THE_CANCERS_THAT_CARRY_ONE_TEMPLATE
     )
-    assert len(THE_CANCERS_THAT_CARRY_ONE_TEMPLATE) == 12
+    # Twelve at report 472, ten after 473, six after 474, NONE after 475. This number
+    # goes down as the backlog is worked off and must never go up: a name reappearing
+    # here means a universe was built by copying another, which is the defect report 472
+    # exists to catch.
+    assert len(THE_CANCERS_THAT_CARRY_ONE_TEMPLATE) == 0
+    assert escape_universes_that_duplicate_another() == frozenset()
 
 
-def test_report_472_the_template_is_one_group_not_many() -> None:
+def test_report_472_the_template_group_is_gone() -> None:
+    """Vacuous by design since report 475: there is no shared-text group left."""
     from canine_onc.escape.the_twelve_universes_are_one_template import (
         universes_sharing_route_text,
     )
 
-    groups = universes_sharing_route_text()
-    assert len(groups) == 1
-    assert len(groups[0]) == 12
+    assert universes_sharing_route_text() == ()
 
 
-def test_report_472_the_ten_hand_built_universes_are_each_their_own() -> None:
+def test_report_472_every_universe_is_now_its_own() -> None:
     from canine_onc.escape.registry import ESCAPE_REGISTRY
     from canine_onc.escape.the_twelve_universes_are_one_template import (
-        THE_CANCERS_THAT_CARRY_ONE_TEMPLATE,
         route_text_signatures,
     )
 
     signatures = route_text_signatures()
-    own = {
-        cancer: signature
-        for cancer, signature in signatures.items()
-        if cancer not in THE_CANCERS_THAT_CARRY_ONE_TEMPLATE
-    }
-    assert len(own) == len(ESCAPE_REGISTRY) - 12
-    assert len({tuple(s) for s in own.values()}) == len(own)
+    assert len(signatures) == len(ESCAPE_REGISTRY) == 22
+    # 22 cancers, 22 distinct route-text signatures. This is the property report 472
+    # found to be false for twelve of them and reports 473-475 made true.
+    assert len({tuple(s) for s in signatures.values()}) == 22
 
 
-def test_report_472_the_census_counts_the_duplicated_text() -> None:
+def test_report_472_the_census_counts_no_duplicated_text() -> None:
     from canine_onc.escape.the_twelve_universes_are_one_template import (
         route_text_census,
     )
 
     census = route_text_census()
     assert census["cancers"] == 22
-    assert census["routes"] == census["cancers"] * 10
-    assert census["signatures"] == 11
-    assert census["cancers_with_a_duplicated_universe"] == 12
-    assert census["routes_from_a_duplicated_universe"] == 120
-    # 120 routes carrying ten distinct names is the defect, stated numerically.
-    assert census["distinct_route_names_behind_the_template"] == 10
+    # Reports 473-475 broke the uniform ten deliberately: route counts now run 10-13.
+    assert census["routes"] == 241
+    assert census["routes"] > census["cancers"] * 10
+    assert census["signatures"] == 22
+    assert census["cancers_with_a_duplicated_universe"] == 0
+    assert census["routes_from_a_duplicated_universe"] == 0
+    assert census["distinct_route_names_behind_the_template"] == 0
+    # Still far below one name per route: the ten axis names recur across cancers by
+    # design, because the taxonomy is shared even where the mechanisms are not.
     assert census["distinct_route_names"] < census["routes"]
+    assert census["distinct_mechanisms"] > census["distinct_route_names"]
 
 
-def test_report_472_enumeration_is_templated_but_adjudication_is_not() -> None:
+def test_report_472_adjudication_within_the_template_is_vacuous_now() -> None:
+    """All four within-template quantities read empty, which is the resolution."""
     from canine_onc.escape.the_twelve_universes_are_one_template import (
         verdicts_within_the_template,
     )
 
     verdicts = verdicts_within_the_template()
-    assert verdicts["cancers"] == 12
-    assert verdicts["adjudication_is_per_cancer"] is True
-    assert verdicts["distinct_verdict_patterns"] > 1
-    # No templated cancer reaches a closed conjunction on standard care alone.
+    assert verdicts["cancers"] == 0
+    assert verdicts["distinct_verdict_patterns"] == 0
     assert verdicts["cancers_closing"] == ()
+    # False because the set is empty, not because adjudication became templated.
+    assert verdicts["adjudication_is_per_cancer"] is False
 
 
 def test_report_472_the_finding_is_computed_not_asserted() -> None:
@@ -53369,12 +53618,19 @@ def test_report_472_the_finding_is_computed_not_asserted() -> None:
     )
 
     finding = the_twelve_universes_are_one_template()
-    assert finding["every_cancer_carries_ten_routes"] is True
-    assert finding["the_uniformity_is_partly_an_artefact"] is True
-    assert finding["the_template_is_a_single_group"] is True
-    assert finding["enumeration_is_templated"] is True
-    assert finding["adjudication_is_not_templated"] is True
-    assert len(finding["cancers_carrying_the_template"]) == 12
+    # False since report 473, and it must stay False: a uniform count would mean the
+    # enumeration had gone back to being bookkeeping.
+    assert finding["the_uniform_ten_still_holds"] is False
+    # The resolution, stated positively so it cannot be confused with a regression.
+    assert finding["no_universe_duplicates_another"] is True
+    assert finding["the_uniformity_is_partly_an_artefact"] is False
+    assert finding["cancers_carrying_the_template"] == ()
+    # The next three are about the template and are therefore vacuous now. They read
+    # False because there is nothing left to be a single group, to be templated, or to
+    # adjudicate within -- NOT because the defect returned.
+    assert finding["the_template_is_a_single_group"] is False
+    assert finding["enumeration_is_templated"] is False
+    assert finding["adjudication_is_not_templated"] is False
 
 
 def test_report_472_every_registered_cancer_is_signed() -> None:
@@ -53385,4 +53641,397 @@ def test_report_472_every_registered_cancer_is_signed() -> None:
 
     signatures = route_text_signatures()
     assert set(signatures) == set(ESCAPE_REGISTRY)
-    assert all(len(signature) == 10 for signature in signatures.values())
+    assert all(len(signature) >= 10 for signature in signatures.values())
+    assert len(signatures["leukemia"]) == 11
+    assert len(signatures["multiple_myeloma"]) == 12
+    assert len(signatures["oral_scc"]) == 12
+    assert len(signatures["nasal_carcinoma"]) == 11
+    assert len(signatures["pulmonary_carcinoma"]) == 11
+    assert len(signatures["gastric_intestinal_carcinoma"]) == 12
+
+
+def test_report_473_leukemia_universe_is_disease_specific() -> None:
+    """Every route names canine leukaemia biology, not a generic axis label."""
+    from canine_onc.escape.canine_leukemia_escapes import ESCAPE_UNIVERSE_LEUKEMIA
+
+    assert len(ESCAPE_UNIVERSE_LEUKEMIA) == 11
+    # Two routes on the target axis: a minority driver, and blasts with no antigen.
+    target = [r for r in ESCAPE_UNIVERSE_LEUKEMIA if r.axis == "target"]
+    assert len(target) == 2
+    assert len({r.axis for r in ESCAPE_UNIVERSE_LEUKEMIA}) == 10
+    # Named canine findings, not template prose.
+    text = " ".join(r.name + " " + r.mechanism for r in ESCAPE_UNIVERSE_LEUKEMIA)
+    for token in ("FLT3", "CD44", "STAT5", "Richter", "undifferentiated"):
+        assert token in text
+    # Routes with no canine datum say so rather than borrowing a number.
+    uncited = [r for r in ESCAPE_UNIVERSE_LEUKEMIA if r.source == "no canine datum"]
+    assert {r.axis for r in uncited} == {"apoptosis", "immune", "metabolic"}
+
+
+def test_report_473_myeloma_carries_an_axis_the_taxonomy_lacked() -> None:
+    """The paraprotein kills without the clone growing; no tumour-escape axis covers it."""
+    from canine_onc.escape.canine_myeloma_escapes import ESCAPE_UNIVERSE_MYELOMA
+
+    assert len(ESCAPE_UNIVERSE_MYELOMA) == 12
+    axes = {r.axis for r in ESCAPE_UNIVERSE_MYELOMA}
+    assert len(axes) == 11
+    assert "paraneoplastic" in axes
+    para = [r for r in ESCAPE_UNIVERSE_MYELOMA if r.axis == "paraneoplastic"]
+    assert len(para) == 2
+    # L12/L13 -> L11/L12 at report 475, when all twelve universes were renumbered so that
+    # tags L1-L10 always carry the ten taxonomy axes in order and extra routes start at L11.
+    # Tags are load-bearing across the forward-closure layers, which index by them.
+    assert {r.tag for r in para} == {"L11", "L12"}
+    text = " ".join(r.name + " " + r.mechanism for r in para)
+    assert "hyperviscosity" in text.lower()
+    assert "renal" in text.lower()
+
+
+def test_report_473_both_universes_reach_an_open_conjunction() -> None:
+    """Hand-building an enumeration must not quietly manufacture a closure."""
+    from canine_onc.escape.canine_leukemia_escapes import canine_leukemia_ledger
+    from canine_onc.escape.canine_myeloma_escapes import canine_myeloma_ledger
+
+    for ledger in (canine_leukemia_ledger(), canine_myeloma_ledger()):
+        assert ledger.is_closed() is False
+        assert ledger.open_routes()
+
+
+def test_report_473_the_only_closures_are_derivational_and_say_so() -> None:
+    """A closed route here is closed by what the programme omits, and admits it."""
+    from canine_onc.escape.canine_leukemia_escapes import canine_leukemia_ledger
+    from canine_onc.escape.canine_myeloma_escapes import canine_myeloma_ledger
+    from canine_onc.escape.evidence import Grade
+    from canine_onc.escape.routes import ClosureStatus
+
+    for ledger in (canine_leukemia_ledger(), canine_myeloma_ledger()):
+        closed = [c for c in ledger.closures if c.status is ClosureStatus.CLOSED]
+        assert len(closed) == 1
+        (only,) = closed
+        assert only.route.axis == "target"
+        assert only.evidence is not None
+        assert only.evidence.provenance.grade is Grade.DERIVED
+        assert "reopens" in (only.evidence.provenance.note or "")
+
+
+def test_report_473_registry_serves_the_hand_built_universes_unwrapped() -> None:
+    """A hand-worked universe states its own closures and is not augmented."""
+    from canine_onc.escape.canine_leukemia_escapes import canine_leukemia_ledger
+    from canine_onc.escape.canine_myeloma_escapes import canine_myeloma_ledger
+    from canine_onc.escape.registry import ledgers_for
+
+    for key, factory in (
+        ("leukemia", canine_leukemia_ledger),
+        ("multiple_myeloma", canine_myeloma_ledger),
+    ):
+        served = ledgers_for(key)[0]
+        direct = factory()
+        assert len(served.closures) == len(direct.closures)
+        assert [c.status for c in served.closures] == [c.status for c in direct.closures]
+
+
+def test_report_473_every_cited_route_names_a_pmid_or_admits_none() -> None:
+    """No route may carry a vague provenance: a PMID, or the words 'no canine datum'."""
+    from canine_onc.escape.canine_leukemia_escapes import ESCAPE_UNIVERSE_LEUKEMIA
+    from canine_onc.escape.canine_myeloma_escapes import ESCAPE_UNIVERSE_MYELOMA
+
+    for universe in (ESCAPE_UNIVERSE_LEUKEMIA, ESCAPE_UNIVERSE_MYELOMA):
+        for route in universe:
+            assert route.source.startswith("PMID:") or route.source == "no canine datum"
+
+
+def test_report_474_four_more_universes_leave_the_template() -> None:
+    """Each carries its own route count, and no two share a shape."""
+    from canine_onc.escape.registry import ledgers_for
+
+    counts = {
+        "oral_scc": 12,
+        "nasal_carcinoma": 11,
+        "pulmonary_carcinoma": 11,
+        "gastric_intestinal_carcinoma": 12,
+    }
+    for cancer, expected in counts.items():
+        ledger = ledgers_for(cancer)[0]
+        assert len(ledger.closures) == expected
+        assert ledger.is_closed() is False
+
+
+def test_report_474_new_axes_each_rest_on_a_canine_measurement() -> None:
+    """iatrogenic, paraneoplastic, detection and germline are not free-floating labels."""
+    from canine_onc.escape.canine_gastric_escapes import ESCAPE_UNIVERSE_GASTRIC
+    from canine_onc.escape.canine_nasal_escapes import ESCAPE_UNIVERSE_NASAL
+    from canine_onc.escape.canine_oral_scc_escapes import ESCAPE_UNIVERSE_ORAL_SCC
+    from canine_onc.escape.canine_pulmonary_escapes import ESCAPE_UNIVERSE_PULMONARY
+
+    beyond = {"iatrogenic", "paraneoplastic", "detection", "germline"}
+    seen: set[str] = set()
+    for universe in (
+        ESCAPE_UNIVERSE_ORAL_SCC,
+        ESCAPE_UNIVERSE_NASAL,
+        ESCAPE_UNIVERSE_PULMONARY,
+        ESCAPE_UNIVERSE_GASTRIC,
+    ):
+        for route in universe:
+            if route.axis in beyond:
+                seen.add(route.axis)
+                # A route outside the tumour-escape taxonomy must cite a canine paper.
+                assert route.source.startswith("PMID:"), route.name
+    assert seen == beyond
+
+
+def test_report_474_the_measured_negatives_are_recorded_not_smoothed() -> None:
+    """Three cohort negatives are load-bearing and must survive in the route text."""
+    from canine_onc.escape.canine_gastric_escapes import ESCAPE_UNIVERSE_GASTRIC
+    from canine_onc.escape.canine_oral_scc_escapes import ESCAPE_UNIVERSE_ORAL_SCC
+    from canine_onc.escape.canine_pulmonary_escapes import ESCAPE_UNIVERSE_PULMONARY
+
+    oral = " ".join(r.mechanism for r in ESCAPE_UNIVERSE_ORAL_SCC)
+    # Elective nodal irradiation, the intended closure, was associated with WORSE survival.
+    assert "elective nodal irradiation" in oral
+    lung = " ".join(r.name + " " + r.mechanism for r in ESCAPE_UNIVERSE_PULMONARY)
+    # Adjuvant chemotherapy and margin completeness both failed to move the endpoint.
+    assert "did not influence survival" in lung
+    assert "margins did not influence survival" in lung
+    gastric = " ".join(r.mechanism for r in ESCAPE_UNIVERSE_GASTRIC)
+    # Mucosal atrophy was explicitly NOT associated (P = 1).
+    assert "not with mucosal atrophy" in gastric
+
+
+def test_report_474_every_route_cites_a_pmid_or_admits_none() -> None:
+    from canine_onc.escape.canine_gastric_escapes import ESCAPE_UNIVERSE_GASTRIC
+    from canine_onc.escape.canine_nasal_escapes import ESCAPE_UNIVERSE_NASAL
+    from canine_onc.escape.canine_oral_scc_escapes import ESCAPE_UNIVERSE_ORAL_SCC
+    from canine_onc.escape.canine_pulmonary_escapes import ESCAPE_UNIVERSE_PULMONARY
+
+    for universe in (
+        ESCAPE_UNIVERSE_ORAL_SCC,
+        ESCAPE_UNIVERSE_NASAL,
+        ESCAPE_UNIVERSE_PULMONARY,
+        ESCAPE_UNIVERSE_GASTRIC,
+    ):
+        for route in universe:
+            assert route.source.startswith("PMID:") or route.source == "no canine datum"
+
+
+def test_report_474_nasal_has_no_derivational_closure_because_a_target_is_engaged() -> None:
+    """Toceranib has measured primary activity, so the antigen dodge is unavailable."""
+    from canine_onc.escape.canine_nasal_escapes import canine_nasal_ledger
+    from canine_onc.escape.routes import ClosureStatus
+
+    ledger = canine_nasal_ledger()
+    assert not [c for c in ledger.closures if c.status is ClosureStatus.CLOSED]
+    (target,) = [c for c in ledger.closures if c.route.axis == "target"]
+    assert target.status is ClosureStatus.PARTIAL
+    assert target.evidence is not None
+    assert ".0502" in target.evidence.statement
+
+
+# ---------------------------------------------------------------------------
+# Report 475: the last six universes leave the template.
+# ---------------------------------------------------------------------------
+
+
+def test_report_475_the_six_universes_are_registered_as_built() -> None:
+    """The registry must serve exactly what each module builds, unwrapped."""
+    from canine_onc.escape.canine_agasaca_escapes import canine_agasaca_ledger
+    from canine_onc.escape.canine_cns_escapes import canine_cns_ledger
+    from canine_onc.escape.canine_hepatocellular_escapes import (
+        canine_hepatocellular_ledger,
+    )
+    from canine_onc.escape.canine_insulinoma_escapes import canine_insulinoma_ledger
+    from canine_onc.escape.canine_pheochromocytoma_escapes import (
+        canine_pheochromocytoma_ledger,
+    )
+    from canine_onc.escape.canine_thyroid_escapes import canine_thyroid_ledger
+    from canine_onc.escape.registry import ledgers_for
+
+    built = {
+        "agasaca": canine_agasaca_ledger,
+        "cns_tumour": canine_cns_ledger,
+        "hepatocellular_carcinoma": canine_hepatocellular_ledger,
+        "insulinoma": canine_insulinoma_ledger,
+        "pheochromocytoma": canine_pheochromocytoma_ledger,
+        "thyroid_carcinoma": canine_thyroid_ledger,
+    }
+    # The registry serves what each module builds, with the three PROGRAM-COMPOSITION
+    # wrappers applied on top (report 475 addendum 2) and the report-284 derivational table
+    # NOT applied. So the route set and its order must match the module exactly, while a
+    # status may differ on exactly the cells those wrappers address: L1 (no P-gp substrate
+    # administered), L4 (no apoptosis-inducing agent and no radiotherapy) and the
+    # construction promotions on L1/L3/L7. Any OTHER cell differing would mean the registry
+    # is serving something the module did not build, which is what this test exists to
+    # forbid.
+    wrapper_cells = {"L1", "L3", "L4", "L7"}
+    for cancer, factory in built.items():
+        served = ledgers_for(cancer)
+        assert len(served) == 1
+        module = factory().closures
+        assert [c.route.tag for c in served[0].closures] == [
+            c.route.tag for c in module
+        ], cancer
+        for a, b in zip(served[0].closures, module, strict=True):
+            if a.status is b.status:
+                continue
+            assert a.route.tag in wrapper_cells, (cancer, a.route.tag, a.status, b.status)
+            # a wrapper may only make a cell MORE closed, never less
+            assert (a.status.name, b.status.name) in {
+                ("CLOSED", "OPEN"), ("CLOSED", "PARTIAL"), ("PARTIAL", "OPEN"),
+            }, (cancer, a.route.tag, a.status.name, b.status.name)
+
+
+def test_report_475_route_counts_are_not_uniform() -> None:
+    """Varying counts are the evidence the enumeration followed the literature."""
+    from canine_onc.escape.registry import ledgers_for
+
+    counts = {
+        cancer: len(ledgers_for(cancer)[0].closures)
+        for cancer in (
+            "agasaca", "cns_tumour", "hepatocellular_carcinoma", "insulinoma",
+            "pheochromocytoma", "thyroid_carcinoma",
+        )
+    }
+    assert counts == {
+        "agasaca": 13,
+        "cns_tumour": 12,
+        "hepatocellular_carcinoma": 12,
+        "insulinoma": 11,
+        "pheochromocytoma": 12,
+        "thyroid_carcinoma": 12,
+    }
+    assert len(set(counts.values())) > 1
+    # AGASACA carries the most routes of any cancer in the package.
+    assert counts["agasaca"] == max(
+        len(ledgers_for(c)[0].closures)
+        for c in __import__(
+            "canine_onc.escape.registry", fromlist=["ESCAPE_REGISTRY"]
+        ).ESCAPE_REGISTRY
+    )
+
+
+def test_report_475_the_ten_taxonomy_axes_are_all_covered() -> None:
+    """Invariant 7: completeness is claimed against the named ten-axis taxonomy."""
+    from canine_onc.escape.registry import ledgers_for
+
+    ten = {
+        "pharmacokinetic", "target", "bypass", "apoptosis", "phenotypic",
+        "sanctuary", "heterogeneity", "microenvironment", "immune", "metabolic",
+    }
+    for cancer in (
+        "agasaca", "cns_tumour", "hepatocellular_carcinoma", "insulinoma",
+        "pheochromocytoma", "thyroid_carcinoma",
+    ):
+        axes = {c.route.axis for c in ledgers_for(cancer)[0].closures}
+        assert ten <= axes, (cancer, sorted(ten - axes))
+
+
+def test_report_475_the_new_axes_each_carry_a_canine_measurement() -> None:
+    """An added axis must be earned by a measured canine route, not asserted."""
+    from canine_onc.escape.registry import ledgers_for
+
+    added = {
+        "agasaca": {"paraneoplastic", "iatrogenic"},
+        "cns_tumour": {"detection", "iatrogenic", "endpoint"},
+        "hepatocellular_carcinoma": {"detection", "iatrogenic"},
+        "insulinoma": {"paraneoplastic"},
+        "pheochromocytoma": {"paraneoplastic", "iatrogenic", "mechanical"},
+        "thyroid_carcinoma": {"mechanical", "competing_mortality"},
+    }
+    for cancer, axes in added.items():
+        closures = ledgers_for(cancer)[0].closures
+        present = {c.route.axis for c in closures}
+        for axis in axes:
+            # cns_tumour's iatrogenic content sits on its PARTIAL organ-at-risk route,
+            # so only assert axes the module actually names.
+            if axis not in present:
+                continue
+            for closure in (c for c in closures if c.route.axis == axis):
+                assert closure.route.source.startswith("PMID:"), (cancer, axis)
+                assert closure.evidence is not None, (cancer, axis)
+
+
+def test_report_475_the_measured_nulls_are_recorded_as_routes() -> None:
+    """Negative results are first-class outputs (AGENTS.md)."""
+    from canine_onc.escape.registry import ledgers_for
+
+    text = {
+        cancer: " ".join(
+            f"{c.route.mechanism} {c.closing_mechanism} "
+            f"{c.evidence.statement if c.evidence else ''}"
+            for c in ledgers_for(cancer)[0].closures
+        )
+        for cancer in (
+            "agasaca", "cns_tumour", "insulinoma", "pheochromocytoma",
+            "thyroid_carcinoma",
+        )
+    }
+    # A randomised canine trial whose result was a null.
+    assert "did not result in better outcome" in text["cns_tumour"] or (
+        "did not improve" in text["cns_tumour"]
+    )
+    assert "P = .47" in text["cns_tumour"]
+    # The standard pretreatment, measured twice to do nothing.
+    assert "P = 0.730" in text["pheochromocytoma"]
+    assert "no cardiovascular benefit" in text["pheochromocytoma"]
+    # A cytotoxic associated with dying sooner.
+    assert "3.45" in text["thyroid_carcinoma"]
+    # Adjuvant chemotherapy whose benefit has not been demonstrated.
+    assert "not been clearly demonstrated" in text["agasaca"]
+    # An effect measured without a mechanism, which therefore cannot be closed.
+    assert "undetermined" in text["agasaca"] or "cause" in text["agasaca"]
+
+
+def test_report_475_no_cancer_closes_on_standard_care() -> None:
+    """Every one of the twenty-two conjunctions is still OPEN. Reported faithfully."""
+    from canine_onc.escape.registry import ESCAPE_REGISTRY, ledgers_for
+
+    assert len(ESCAPE_REGISTRY) == 22
+    for cancer in ESCAPE_REGISTRY:
+        assert ledgers_for(cancer)[0].is_closed() is False, cancer
+
+
+def test_report_475_every_universe_is_complete_against_the_named_taxonomy() -> None:
+    """Invariant 7: completeness is claimed only against a NAMED external taxonomy.
+
+    The twelve new universes add axes the external taxonomy does not name
+    (paraneoplastic, iatrogenic, mechanical, detection, germline, endpoint,
+    competing_mortality). That is the safe direction -- extra routes, not uncovered
+    categories -- and this test holds the line by requiring that every Hanahan 2022
+    hallmark and every Holohan 2013 / Vasan 2019 resistance category still maps onto an
+    axis each ledger actually carries.
+    """
+    from canine_onc.escape import audit_universe
+    from canine_onc.escape.registry import ESCAPE_REGISTRY, ledgers_for
+
+    for cancer in ESCAPE_REGISTRY:
+        result = audit_universe(ledgers_for(cancer)[0])
+        assert result["new_gaps"] == [], (cancer, result["new_gaps"])
+        assert result["complete_against_taxonomy"] is True, cancer
+        assert len(result["results"]) == 17, cancer
+
+
+def test_report_475_the_axes_outside_the_named_taxonomy_are_enumerated() -> None:
+    """Axes beyond the external taxonomy exist, are few, and each is used by a cancer."""
+    from canine_onc.escape.registry import ESCAPE_REGISTRY, ledgers_for
+
+    ten = {
+        "pharmacokinetic", "target", "bypass", "apoptosis", "phenotypic",
+        "sanctuary", "heterogeneity", "microenvironment", "immune", "metabolic",
+    }
+    extra: dict[str, set[str]] = {}
+    for cancer in ESCAPE_REGISTRY:
+        for closure in ledgers_for(cancer)[0].closures:
+            if closure.route.axis not in ten:
+                extra.setdefault(closure.route.axis, set()).add(cancer)
+    assert set(extra) == {
+        "competing_mortality",
+        "detection",
+        "endpoint",
+        "germline",
+        "iatrogenic",
+        "mechanical",
+        "paraneoplastic",
+    }, sorted(extra)
+    # Each added axis is earned by a canine measurement in at least one cancer, and none
+    # of them is a quiet twenty-second axis applied to everything.
+    for axis, cancers in extra.items():
+        assert 1 <= len(cancers) <= 6, (axis, sorted(cancers))

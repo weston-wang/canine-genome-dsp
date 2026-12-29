@@ -120,6 +120,77 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="progression at distant sites despite systemic program",
         milestone_name="distant-pheochromocytoma-mets-durable-clearance",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L1",
+        named_agent=(
+            "stereotactic body radiotherapy, whose dose does not depend on drug exposure"
+        ),
+        exists_today=True,
+        precedent=(
+            "Linder 2023, Vet Comp Oncol (PMID 36149359; 8 dogs, complete resolution of clinical signs in all 8 with no significant anaesthetic complications)"
+        ),
+        requirement=(
+            "delivering ablative dose to the adrenal tumour regardless of systemic exposure"
+        ),
+        falsifier=(
+            "tumour progresses within the irradiated volume"
+        ),
+        milestone_name="sbrt-exposure-independent",
+    ))
+    arms.append(RouteArm(
+        route_tag="L4",
+        named_agent=(
+            "ablative stereotactic dose, which kills without needing an intact apoptotic route"
+        ),
+        exists_today=True,
+        precedent=(
+            "Linder 2023, Vet Comp Oncol (PMID 36149359; reduced urine normetanephrine/creatinine ratio and/or tumour size in all treated dogs)"
+        ),
+        requirement=(
+            "killing chromaffin tumour cells by ablative dose rather than by a damage signal"
+        ),
+        falsifier=(
+            "no size or biochemical response after ablative dose"
+        ),
+        milestone_name="ablative-kill-apoptosis-independent",
+    ))
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "stereotactic radiotherapy as the control for catecholamine secretion"
+        ),
+        exists_today=True,
+        precedent=(
+            "Linder 2023, Vet Comp Oncol (PMID 36149359; complete resolution of clinical signs in 8 of 8 dogs with falling urine normetanephrine/creatinine ratio) -- NOT phenoxybenzamine, which two canine cohorts measured to give no benefit (PMID 37652746, PMID 39649740)"
+        ),
+        requirement=(
+            "abolishing the catecholamine excess rather than attempting to blockade it"
+        ),
+        falsifier=(
+            "clinical signs and normetanephrine persist after treatment"
+        ),
+        milestone_name="catecholamine-excess-abolished",
+    ))
+    arms.append(RouteArm(
+        route_tag="L12",
+        named_agent=(
+            "declining the operation: stereotactic radiotherapy in place of adrenalectomy"
+        ),
+        exists_today=True,
+        precedent=(
+            "Linder 2023, Vet Comp Oncol (PMID 36149359) against Piegols 2023, Vet Comp Oncol (PMID 37652746; 13% failure to reach discharge and 25% postoperative complications in 302 dogs)"
+        ),
+        requirement=(
+            "treating the tumour without incurring the perioperative mortality of adrenalectomy"
+        ),
+        falsifier=(
+            "radiotherapy carries its own mortality at the same rate as surgery"
+        ),
+        milestone_name="perioperative-route-avoided",
+    ))
     return tuple(arms)
 
 

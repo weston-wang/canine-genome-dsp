@@ -57,12 +57,19 @@ __all__ = [
 
 
 SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL: str = (
-    "The sanctuary axis is PARTIAL in five diseases through four mechanistically distinct routes -- "
-    "escape-by-rarity (CTVT, hepatocellular), systemic cytostatic interval-control (insulinoma), "
-    "perioperative-window antimetastatic prophylaxis (mammary), and biological-targeting delivery "
-    "(thyroid) -- all unified by one wall: none eradicates the established macrometastatic reservoir for "
-    "the population, so none closes. The axis's irreducibility is mechanism-independent, which is why it is "
-    "universal (report 261)."
+    "The sanctuary axis is PARTIAL in SEVEN diseases through four mechanistically distinct routes -- "
+    "escape-by-rarity (CTVT), perioperative-window antimetastatic prophylaxis (mammary), surgical reach "
+    "into the invaded compartment at a measured perioperative cost (hepatocellular, thyroid), and ablative "
+    "radiotherapy reaching a compartment surgery cannot (AGASACA, CNS tumour, pheochromocytoma) -- all "
+    "unified by one wall: none eradicates the established macrometastatic reservoir for the population, so "
+    "none closes. The axis's irreducibility is mechanism-independent, which is why it is universal "
+    "(report 261). RESTATED at report 475: the figure was five diseases and four families when the twelve "
+    "templated universes were in place. Re-deriving from literature-grounded routes moved insulinoma OUT "
+    "(its sanctuary route is now OPEN -- resection addresses the pancreas and the disease is usually "
+    "already beyond it), brought AGASACA, CNS tumour and pheochromocytoma IN, and changed hepatocellular "
+    "and thyroid from families that were artefacts of the templated text ('escape-by-rarity' and "
+    "'biological-targeting delivery') to what their canine evidence actually shows. The count of families "
+    "is four either way, which is a coincidence and is reported as one. The wall is unchanged."
 )
 
 # Disease -> the mechanism family its live L6 closing-mechanism string must evidence, with the substrings
@@ -70,10 +77,27 @@ SANCTUARY_PARTIAL_IS_A_FAMILY_WITH_ONE_WALL: str = (
 # alters a mechanism will fail the match and force this analysis to be re-examined.
 _MECHANISM_FAMILIES: dict[str, tuple[str, tuple[str, ...]]] = {
     "ctvt": ("escape-by-rarity", ("rare",)),
-    "hepatocellular_carcinoma": ("escape-by-rarity", ("low", "metastatic rate")),
-    "insulinoma": ("systemic cytostatic interval-control", ("delays", "does not clear")),
     "mammary": ("perioperative-window antimetastatic prophylaxis", ("perioperative",)),
-    "thyroid_carcinoma": ("biological-targeting delivery", ("radioiodine", "metastases")),
+    "hepatocellular_carcinoma": (
+        "surgical reach into the invaded compartment at a measured perioperative cost",
+        ("perioperative mortality", "complication rate"),
+    ),
+    "thyroid_carcinoma": (
+        "surgical reach into the invaded compartment at a measured perioperative cost",
+        ("vasculature", "disease-specific survival"),
+    ),
+    "agasaca": (
+        "ablative radiotherapy reaching a compartment surgery cannot",
+        ("stereotactic radiotherapy", "iliosacral"),
+    ),
+    "cns_tumour": (
+        "ablative radiotherapy reaching a compartment surgery cannot",
+        ("intraparenchymal", "late adverse effects"),
+    ),
+    "pheochromocytoma": (
+        "ablative radiotherapy reaching a compartment surgery cannot",
+        ("stereotactic radiotherapy", "caval"),
+    ),
 }
 
 
@@ -85,9 +109,19 @@ def _sanctuary_route_live(disease: str) -> dict[str, object]:
         ledger = fn()
     conj = ledger.conjunction()
     sanctuary = [r for r in conj["routes"] if r["axis"] == "sanctuary"]
-    if len(sanctuary) != 1:
-        raise AssertionError(f"{disease}: expected exactly one sanctuary-axis route, got {len(sanctuary)}")
-    return sanctuary[0]
+    if not sanctuary:
+        raise AssertionError(f"{disease}: no sanctuary-axis route; re-examine report 265")
+    # Reports 473-475 gave AGASACA and oral SCC two sanctuary routes each, because their
+    # canine literature names two distinct compartments. This analysis is about the route a
+    # programme partly closes, so it selects the one that is not OPEN and asserts there is
+    # exactly one of those -- never collapsing two compartments into one.
+    decided = [r for r in sanctuary if r["status"] != "OPEN"]
+    if len(decided) != 1:
+        raise AssertionError(
+            f"{disease}: expected exactly one sanctuary-axis route that is not OPEN, got "
+            f"{len(decided)} of {len(sanctuary)}; re-examine report 265"
+        )
+    return decided[0]
 
 
 def the_sanctuary_partial_diseases() -> dict[str, dict[str, object]]:

@@ -101,6 +101,60 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="no TIL response in canine glioma under anti-PD-1 + RT",
         milestone_name="anti-pd1-plus-srt-cns",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L1",
+        named_agent=(
+            "image-guided IMRT with daily positioning and conformal target delineation"
+        ),
+        exists_today=True,
+        precedent=(
+            "Van Asselt 2020, Vet Radiol Ultrasound (PMID 32356907; 45-50 Gy definitive IMRT at four facilities, median survival 18.1 months)"
+        ),
+        requirement=(
+            "delivering the prescribed dose to the whole target without a geographic miss"
+        ),
+        falsifier=(
+            "in-field recurrence at the delineated margin"
+        ),
+        milestone_name="igrt-no-geographic-miss",
+    ))
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "stereotactic brain biopsy to replace the presumed radiological diagnosis"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "typing the tumour before irradiating it, so the protocol matches the histology"
+        ),
+        falsifier=(
+            "biopsy morbidity exceeds the value of knowing the histology"
+        ),
+        milestone_name="histological-diagnosis-before-treatment",
+    ))
+    arms.append(RouteArm(
+        route_tag="L12",
+        named_agent=(
+            "corticosteroid medical management directed at neurological function itself"
+        ),
+        exists_today=True,
+        precedent=(
+            "Ruessli 2026, J Vet Intern Med (PMID 42043980; neurodisability improved significantly BEFORE radiotherapy on medical management, median 1.0, P = .04)"
+        ),
+        requirement=(
+            "restoring and holding neurological function independently of tumour volume"
+        ),
+        falsifier=(
+            "function declines while tumour volume continues to fall"
+        ),
+        milestone_name="function-restored-independently-of-volume",
+    ))
     return tuple(arms)
 
 

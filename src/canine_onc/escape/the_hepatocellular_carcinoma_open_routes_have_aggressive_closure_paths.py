@@ -83,6 +83,94 @@ def _arms() -> tuple[RouteArm, ...]:
     # Honest ceiling for metastatic HCC still means the DURABLE-CLEARANCE milestone is not
     # directly demonstrated in dogs; this is a REAL_PATH, not CLOSABLE_NOW, and the module
     # docstring states that caveat explicitly.
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L1",
+        named_agent=(
+            "repeat transcatheter embolisation of the named extrahepatic collateral vessels"
+        ),
+        exists_today=True,
+        precedent=(
+            "Kadowaki 2026, Am J Vet Res (PMID 42567185; collaterals identified in 13 of 18 dogs from five named arteries, with a second embolisation performed in 11.1%)"
+        ),
+        requirement=(
+            "devascularising the tumour including every collateral it recruits"
+        ),
+        falsifier=(
+            "the tumour recruits a further collateral after each embolisation"
+        ),
+        milestone_name="collateral-supply-eliminated",
+    ))
+    arms.append(RouteArm(
+        route_tag="L4",
+        named_agent=(
+            "ischaemic necrosis by arterial embolisation, which does not signal through apoptosis"
+        ),
+        exists_today=True,
+        precedent=(
+            "Kadowaki 2026, Am J Vet Res (PMID 42567185; partial response 50.0% and stable disease 33.3%, median volume change -32.6%)"
+        ),
+        requirement=(
+            "killing by ischaemia rather than by a damage signal the cell can refuse"
+        ),
+        falsifier=(
+            "tumour volume unchanged despite angiographically complete embolisation"
+        ),
+        milestone_name="ischaemic-kill-apoptosis-independent",
+    ))
+    arms.append(RouteArm(
+        route_tag="L8",
+        named_agent=(
+            "an agent directed at the hepatic tumour stroma"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "removing the stromal support the tumour depends on"
+        ),
+        falsifier=(
+            "stromal targeting does not change tumour growth"
+        ),
+        milestone_name="hepatic-stroma-targeted",
+    ))
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "preoperative discrimination of hepatocellular from vascular origin"
+        ),
+        exists_today=True,
+        precedent=(
+            "Reist 2022, J Am Vet Med Assoc (PMID 36355453; increased ALT marked 644-day against 63-day survival, separating hepatocellular from haemangiosarcoma origin)"
+        ),
+        requirement=(
+            "knowing before surgery which of the four diagnoses a bleeding liver mass is"
+        ),
+        falsifier=(
+            "ALT and imaging fail to separate hepatocellular carcinoma from haemangiosarcoma"
+        ),
+        milestone_name="preoperative-origin-discrimination",
+    ))
+    arms.append(RouteArm(
+        route_tag="L12",
+        named_agent=(
+            "an exposure technique that avoids the complications of the approach itself"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "reaching the tumour without the 54.3% intraoperative complication rate"
+        ),
+        falsifier=(
+            "complication rates are unchanged by the approach"
+        ),
+        milestone_name="access-harm-reduced",
+    ))
     return tuple(arms)
 
 

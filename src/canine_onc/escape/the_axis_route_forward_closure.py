@@ -89,6 +89,37 @@ UNMAPPED_SOC_AXES: dict[str, str] = {
 }
 
 
+#: The ten taxonomy axes in the order the SOC tags L1-L10 have always carried them. Reports
+#: 473-475 gave several diseases MORE than ten routes, so a tag beyond L10 no longer implies
+#: an axis and this layer must join on the axis itself. The two crosswalks below are DERIVED
+#: from the tag-keyed owners above, never restated, so the owner stays single.
+_CANON_AXIS_BY_TAG: tuple[str, ...] = (
+    "pharmacokinetic", "target", "bypass", "apoptosis", "phenotypic",
+    "sanctuary", "heterogeneity", "microenvironment", "immune", "metabolic",
+)
+
+
+def _axis_for_canonical_tag(tag: str) -> str:
+    return _CANON_AXIS_BY_TAG[int(tag[1:]) - 1]
+
+
+SOC_AXIS_TO_ATLAS_AXIS: dict[str, tuple[str, ...]] = {
+    _axis_for_canonical_tag(tag): axes for tag, axes in SOC_TO_ATLAS_AXIS.items()
+}
+
+UNMAPPED_SOC_AXES_BY_AXIS: dict[str, str] = {
+    _axis_for_canonical_tag(tag): why for tag, why in UNMAPPED_SOC_AXES.items()
+}
+
+#: Reports 473-475 added seven axes the mechanism atlas does not enumerate at all. A route on
+#: one of them is reported as a gap in this platform's enumeration, exactly as apoptosis and
+#: metabolic already are -- never graded, never closed, never quietly dropped.
+AXES_OUTSIDE_THE_MECHANISM_ATLAS: tuple[str, ...] = (
+    "competing_mortality", "detection", "endpoint", "germline", "iatrogenic",
+    "mechanical", "paraneoplastic",
+)
+
+
 @dataclass(frozen=True)
 class AxisRouteVerdict:
     """A per-route, per-disease verdict on one standard-of-care OPEN route."""
@@ -146,17 +177,19 @@ def _provenance(st) -> str:
     return ""
 
 
-def _open_soc_routes(disease: str) -> list[tuple[str, str]]:
-    """The disease's standard-of-care routes that are NOT closed: (tag, name)."""
+def _open_soc_routes(disease: str) -> list[tuple[str, str, str]]:
+    """The disease's standard-of-care routes that are NOT closed: (tag, name, axis)."""
     from canine_onc.escape.registry import ESCAPE_REGISTRY
 
-    out: list[tuple[str, str]] = []
+    out: list[tuple[str, str, str]] = []
     for fn in ESCAPE_REGISTRY[disease]:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):
             conj = fn().conjunction()
         out.extend(
-            (r["tag"], r.get("name", "")) for r in conj["routes"] if r["status"] == "OPEN"
+            (r["tag"], r.get("name", ""), r.get("axis", ""))
+            for r in conj["routes"]
+            if r["status"] == "OPEN"
         )
     return out
 
@@ -181,15 +214,25 @@ def axis_routes_for_disease(disease: str) -> tuple[AxisRouteVerdict, ...]:
                 by_axis.setdefault(ax, []).append(st)
 
     verdicts: list[AxisRouteVerdict] = []
-    for tag, name in _open_soc_routes(disease):
-        if tag in UNMAPPED_SOC_AXES:
+    for tag, name, axis in _open_soc_routes(disease):
+        if axis in UNMAPPED_SOC_AXES_BY_AXIS:
             verdicts.append(AxisRouteVerdict(
                 disease, tag, name, "NOT_ENUMERATED_AT_MECHANISM_GRAIN", (), "", "", "",
-                UNMAPPED_SOC_AXES[tag],
+                UNMAPPED_SOC_AXES_BY_AXIS[axis],
             ))
             continue
 
-        axes = SOC_TO_ATLAS_AXIS[tag]
+        if axis not in SOC_AXIS_TO_ATLAS_AXIS:
+            verdicts.append(AxisRouteVerdict(
+                disease, tag, name, "NOT_ENUMERATED_AT_MECHANISM_GRAIN", (), "", "", "",
+                f"{axis} -- an axis reports 473-475 added from canine measurement that the "
+                f"mechanism atlas does not enumerate for any disease, so there is no "
+                f"per-disease evidence to grade. Reported as a gap in this platform's "
+                f"enumeration, not as a closure and not as a claim about biology.",
+            ))
+            continue
+
+        axes = SOC_AXIS_TO_ATLAS_AXIS[axis]
         candidates = [st for ax in axes for st in by_axis.get(ax, [])]
         closed = [st for st in candidates if st.effective_status in (
             "CLOSED_BY_REAL_DATA", "CLOSED_BY_FORWARD_MODEL"

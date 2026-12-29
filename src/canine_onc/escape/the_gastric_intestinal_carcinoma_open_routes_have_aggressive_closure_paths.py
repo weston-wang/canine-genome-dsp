@@ -105,6 +105,43 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="progression at peritoneal/distant sites despite combined protocol",
         milestone_name="carcinomatosis-durable-clearance",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "endoscopic surveillance of at-risk dogs before signs appear"
+        ),
+        exists_today=True,
+        precedent=(
+            "Hugen 2021, J Vet Intern Med (PMID 33563310; endoscopic and histological survey in which mucosal atrophy was NOT associated with carcinoma, P = 1)"
+        ),
+        requirement=(
+            "detecting carcinoma while it is still resectable"
+        ),
+        falsifier=(
+            "surveillance finds disease no earlier than clinical signs do"
+        ),
+        milestone_name="pre-symptomatic-endoscopic-detection",
+    ))
+    arms.append(RouteArm(
+        route_tag="L12",
+        named_agent=(
+            "pedigree and genotype screening in the affected breeds"
+        ),
+        exists_today=True,
+        precedent=(
+            "Thomsen 2025, Canine Med Genet (PMID 39852893; heritability of gastric carcinoma estimated at 0.53 in Belgian Shepherd dogs)"
+        ),
+        requirement=(
+            "lowering incidence in the at-risk lines rather than treating the tumour"
+        ),
+        falsifier=(
+            "incidence is unchanged in screened lines"
+        ),
+        milestone_name="germline-risk-reduction",
+    ))
     return tuple(arms)
 
 

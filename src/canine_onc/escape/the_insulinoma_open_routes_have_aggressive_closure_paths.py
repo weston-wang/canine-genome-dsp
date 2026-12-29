@@ -95,6 +95,26 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="progression at hepatic sites despite combined protocol",
         milestone_name="hepatic-insulinoma-mets-durable-clearance",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "pancreatic resection with medical glucose control (diazoxide, octreotide)"
+        ),
+        exists_today=True,
+        precedent=(
+            "Cleland 2021, Vet Comp Oncol (PMID 32558184; 80% immediate resolution of hypoglycaemia, median survival 746 days where it resolved against 561 overall)"
+        ),
+        requirement=(
+            "holding euglycaemia for life rather than for a median of 424 days"
+        ),
+        falsifier=(
+            "hypoglycaemia returns, as it did in 44% within two years"
+        ),
+        milestone_name="euglycaemia-held-durably",
+    ))
     return tuple(arms)
 
 

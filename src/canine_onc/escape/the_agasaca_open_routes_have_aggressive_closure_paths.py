@@ -97,6 +97,60 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="progression at distant sites despite systemic toceranib + chemotherapy",
         milestone_name="distant-mets-durable-clearance",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "bilateral sacculectomy of the primary alongside nodal irradiation"
+        ),
+        exists_today=True,
+        precedent=(
+            "Gordon 2026, Vet Surg (PMID 41192467; R0 margin achieved in 75.7% of 74 dogs, R1 raising local recurrence at OR 23)"
+        ),
+        requirement=(
+            "excising the primary prevents the 32% recurrence seen when only the nodes are treated"
+        ),
+        falsifier=(
+            "local recurrence of the primary despite R0 sacculectomy"
+        ),
+        milestone_name="sacculectomy-primary-control",
+    ))
+    arms.append(RouteArm(
+        route_tag="L12",
+        named_agent=(
+            "bisphosphonate or anti-PTHrP control of malignant hypercalcaemia"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "normalising ionised calcium durably, not transiently, in hypercalcaemic dogs"
+        ),
+        falsifier=(
+            "calcium rebounds despite treatment, as it did after nodal radiotherapy in 5 dogs"
+        ),
+        milestone_name="hypercalcaemia-durable-normalisation",
+    ))
+    arms.append(RouteArm(
+        route_tag="L13",
+        named_agent=(
+            "an intervention directed at late lumbosacral radiation injury"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "preventing the hind-limb gait change seen in 48% of irradiated dogs"
+        ),
+        falsifier=(
+            "gait change occurs at the same rate despite the intervention"
+        ),
+        milestone_name="late-gait-change-prevention",
+    ))
     return tuple(arms)
 
 

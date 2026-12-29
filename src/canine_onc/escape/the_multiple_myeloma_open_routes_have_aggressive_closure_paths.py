@@ -143,6 +143,42 @@ def _arms() -> tuple[RouteArm, ...]:
             falsifier="metabolically plastic clone survives full crosslink load",
             milestone_name="alkylator-metabolism-independent",
         ),
+        # Routes added by reports 473-475. An empty precedent grades the path
+        # SPECULATIVE, which correctly denies a durable-if-delivered verdict.
+        RouteArm(
+            route_tag="L11",
+            named_agent=(
+                "plasmapheresis or plasma exchange for hyperviscosity"
+            ),
+            exists_today=False,
+            precedent=(
+                ""
+            ),
+            requirement=(
+                "clearing the paraprotein fast enough to reverse hyperviscosity, and holding it cleared"
+            ),
+            falsifier=(
+                "viscosity and its clinical signs return after exchange"
+            ),
+            milestone_name="hyperviscosity-durably-cleared",
+        ),
+        RouteArm(
+            route_tag="L12",
+            named_agent=(
+                "renal replacement or targeted protection of the myeloma kidney"
+            ),
+            exists_today=False,
+            precedent=(
+                ""
+            ),
+            requirement=(
+                "preventing the renal failure the paraprotein causes"
+            ),
+            falsifier=(
+                "renal function declines at the same rate despite treatment"
+            ),
+            milestone_name="myeloma-kidney-protected",
+        ),
     )
 
 

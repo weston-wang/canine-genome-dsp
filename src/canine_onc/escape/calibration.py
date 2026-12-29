@@ -158,6 +158,46 @@ class CalibrationCell:
             raise ValueError("BOUNDED cell must cite a source (PMID)")
 
 
+# The three maps above are keyed by route TAG, which was unambiguous while every universe
+# carried exactly ten routes with L1-L10 fixed to the ten taxonomy axes in order. Reports
+# 473-475 added routes at L11+, where the tag no longer says which axis the route is on:
+# agasaca's L11 is a second SANCTUARY route, thyroid's L11 is an AIRWAY. Resolving by tag
+# alone silently dropped the extra routes that DO sit on a modelled axis. These helpers
+# resolve by axis for any tag outside L1-L10, so a second route on a modelled axis gets the
+# model that axis already owns, and only the genuinely unmodelled axes form a residue.
+def _tag_for_canonical_axis(axis: str) -> str | None:
+    """The canonical L1-L10 tag of one of the ten taxonomy axes, or None if it is not one.
+
+    ONE OWNER: the canonical tag->axis order lives in ``the_axis_route_forward_closure``
+    (report 475) and is read from there, never restated. Two copies of that order would be
+    two things to get out of step, and AGENTS.md requires importing the owner instead.
+    """
+    from canine_onc.escape.the_axis_route_forward_closure import _CANON_AXIS_BY_TAG
+
+    for i, a in enumerate(_CANON_AXIS_BY_TAG, start=1):
+        if a == axis:
+            return f"L{i}"
+    return None
+
+
+def _is_canonical_tag(tag: str) -> bool:
+    """Whether this tag is one of the ten the taxonomy fixes in order."""
+    from canine_onc.escape.the_axis_route_forward_closure import _CANON_AXIS_BY_TAG
+
+    return tag in {f"L{i}" for i in range(1, len(_CANON_AXIS_BY_TAG) + 1)}
+
+
+def model_tag_for_route(tag: str, axis: str) -> str | None:
+    """The tag whose model governs this route, or None when the axis has no model.
+
+    For L1-L10 that is the tag itself. For an extra route (L11+) it is the canonical tag of
+    the route's AXIS, if that axis is one of the ten; otherwise there is no model.
+    """
+    if _is_canonical_tag(tag):
+        return tag
+    return _tag_for_canonical_axis(axis)
+
+
 def disease_calibration(disease: str) -> list[CalibrationCell]:
     """Calibration status of every OPEN route of ``disease`` (all programs).
 
@@ -170,11 +210,14 @@ def disease_calibration(disease: str) -> list[CalibrationCell]:
             if closure.status.name != "OPEN":
                 continue
             tag = closure.route.tag
-            spec = ROUTE_CLOSING_PARAMETER.get(tag)
+            model_tag = model_tag_for_route(tag, closure.route.axis)
+            if model_tag is None:
+                continue
+            spec = ROUTE_CLOSING_PARAMETER.get(model_tag)
             if spec is None:
                 continue
             module, parameter, unit = spec
-            accessor = ROUTE_BOUNDARY_ACCESSOR[tag]
+            accessor = ROUTE_BOUNDARY_ACCESSOR[model_tag]
             key = (registry._canonical(disease), tag)
             bounded = _BOUNDED.get(key)
             if bounded is None:
@@ -204,7 +247,7 @@ def disease_calibration(disease: str) -> list[CalibrationCell]:
                     state=state,
                     note=note,
                     source=source,
-                    candidate=ROUTE_CANDIDATE_INTERVENTION[tag],
+                    candidate=ROUTE_CANDIDATE_INTERVENTION[model_tag],
                 )
             )
     return cells
@@ -265,9 +308,19 @@ def open_route_revisit_ledger() -> list[RevisitRow]:
                     continue
                 key = (led.cancer, led.program, rc.route.tag)
                 cell = cells_by_key.get(key)
-                if cell is None:  # pragma: no cover - guarded by completeness test
-                    raise KeyError(f"no calibration cell for live OPEN cell {key}")
-                accessor = ROUTE_BOUNDARY_ACCESSOR.get(rc.route.tag, cell.model_module)
+                if cell is None:
+                    # Reports 473-475 enumerated OPEN routes on seven axes the mechanism
+                    # atlas does not model at all (competing_mortality, detection, endpoint,
+                    # germline, iatrogenic, mechanical, paraneoplastic). There is no DSP
+                    # model of "the dog died of something else" or "the airway closed", so
+                    # ROUTE_CLOSING_PARAMETER has no entry and no closing parameter can
+                    # honestly be named. Inventing one would be fabrication (AGENTS.md
+                    # invariant 1), so the cell is reported as an acknowledged residue by
+                    # routes_with_no_calibrated_model() rather than fabricated or raised on.
+                    continue
+                accessor = ROUTE_BOUNDARY_ACCESSOR.get(
+                    model_tag_for_route(rc.route.tag, rc.route.axis) or "", cell.model_module
+                )
                 rows.append(
                     RevisitRow(
                         disease=led.cancer,
@@ -282,3 +335,50 @@ def open_route_revisit_ledger() -> list[RevisitRow]:
                     )
                 )
     return rows
+
+
+def routes_with_no_calibrated_model() -> list[tuple[str, str, str, str]]:
+    """Live OPEN routes for which the mechanism atlas holds no model at all.
+
+    Each entry is ``(disease, route_tag, axis, route_name)``. These are the routes reports
+    473-475 added on axes outside the ten the external taxonomy names: there is no
+    quantitative model of competing mortality, of a diagnosis never made, or of an airway,
+    so no closing parameter and no decision boundary can be named without inventing one.
+
+    They are reported here, counted, and deliberately NOT given a fabricated calibration
+    cell. ``open_route_revisit_ledger`` covers the modelled routes; this covers the rest,
+    and the two together cover the live OPEN set exactly.
+    """
+    out: list[tuple[str, str, str, str]] = []
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            for rc in led.closures:
+                if rc.status is not ClosureStatus.OPEN:
+                    continue
+                if model_tag_for_route(rc.route.tag, rc.route.axis) is not None:
+                    continue
+                out.append((led.cancer, rc.route.tag, rc.route.axis, rc.route.name))
+    return sorted(out)
+
+
+def the_revisit_ledger_covers_the_live_open_set() -> dict[str, object]:
+    """Prove the revisit ledger plus the unmodelled residue equal the live OPEN set."""
+    live = 0
+    for disease in registry.available_cancers():
+        for led in registry.ledgers_for(disease):
+            live += sum(1 for rc in led.closures if rc.status is ClosureStatus.OPEN)
+    modelled = len(open_route_revisit_ledger())
+    residue = routes_with_no_calibrated_model()
+    axes = sorted({axis for _, _, axis, _ in residue})
+    return {
+        "live_open_routes": live,
+        "rows_with_a_calibrated_model": modelled,
+        "routes_with_no_calibrated_model": len(residue),
+        "accounts_for_every_open_route": modelled + len(residue) == live,
+        "unmodelled_axes": tuple(axes),
+        "why_the_residue_has_no_model": (
+            "the mechanism atlas models ten taxonomy axes; these routes sit on axes reports "
+            "473-475 added from canine measurements, and no quantitative model of them "
+            "exists to calibrate. Naming a closing parameter for them would be invention."
+        ),
+    }

@@ -198,6 +198,56 @@ from canine_onc.escape.calibration import (
     calibration_summary,
     disease_calibration,
     open_route_revisit_ledger,
+    routes_with_no_calibrated_model,
+    the_revisit_ledger_covers_the_live_open_set,
+)
+from canine_onc.escape.canine_agasaca_escapes import (
+    ESCAPE_UNIVERSE_AGASACA,
+    canine_agasaca_ledger,
+)
+from canine_onc.escape.canine_cns_escapes import (
+    ESCAPE_UNIVERSE_CNS,
+    canine_cns_ledger,
+)
+from canine_onc.escape.canine_gastric_escapes import (
+    ESCAPE_UNIVERSE_GASTRIC,
+    canine_gastric_ledger,
+)
+from canine_onc.escape.canine_hepatocellular_escapes import (
+    ESCAPE_UNIVERSE_HEPATOCELLULAR,
+    canine_hepatocellular_ledger,
+)
+from canine_onc.escape.canine_insulinoma_escapes import (
+    ESCAPE_UNIVERSE_INSULINOMA,
+    canine_insulinoma_ledger,
+)
+from canine_onc.escape.canine_leukemia_escapes import (
+    ESCAPE_UNIVERSE_LEUKEMIA,
+    canine_leukemia_ledger,
+)
+from canine_onc.escape.canine_myeloma_escapes import (
+    ESCAPE_UNIVERSE_MYELOMA,
+    canine_myeloma_ledger,
+)
+from canine_onc.escape.canine_nasal_escapes import (
+    ESCAPE_UNIVERSE_NASAL,
+    canine_nasal_ledger,
+)
+from canine_onc.escape.canine_oral_scc_escapes import (
+    ESCAPE_UNIVERSE_ORAL_SCC,
+    canine_oral_scc_ledger,
+)
+from canine_onc.escape.canine_pheochromocytoma_escapes import (
+    ESCAPE_UNIVERSE_PHEOCHROMOCYTOMA,
+    canine_pheochromocytoma_ledger,
+)
+from canine_onc.escape.canine_pulmonary_escapes import (
+    ESCAPE_UNIVERSE_PULMONARY,
+    canine_pulmonary_ledger,
+)
+from canine_onc.escape.canine_thyroid_escapes import (
+    ESCAPE_UNIVERSE_THYROID,
+    canine_thyroid_ledger,
 )
 from canine_onc.escape.cd47_response_ratio import (
     IMMUNE_EFFECTOR_ADHERENT_RETENTION,
@@ -6368,6 +6418,18 @@ __all__ = [
     "ERYTHROPOIETIC_RESERVE_SWEEP",
     "ESCAPE_REGISTRY",
     "ESCAPE_UNIVERSE",
+    "ESCAPE_UNIVERSE_AGASACA",
+    "ESCAPE_UNIVERSE_CNS",
+    "ESCAPE_UNIVERSE_GASTRIC",
+    "ESCAPE_UNIVERSE_HEPATOCELLULAR",
+    "ESCAPE_UNIVERSE_INSULINOMA",
+    "ESCAPE_UNIVERSE_LEUKEMIA",
+    "ESCAPE_UNIVERSE_MYELOMA",
+    "ESCAPE_UNIVERSE_NASAL",
+    "ESCAPE_UNIVERSE_ORAL_SCC",
+    "ESCAPE_UNIVERSE_PHEOCHROMOCYTOMA",
+    "ESCAPE_UNIVERSE_PULMONARY",
+    "ESCAPE_UNIVERSE_THYROID",
     "ESSENTIAL_TYROSINE_COUNT",
     "EUTHANASIAS",
     "EVERY_AXIS_AT_ITS_LIMIT_LANDS_IN_THE_CENSORED_REGION",
@@ -8251,14 +8313,26 @@ __all__ = [
     "candidate_ledger",
     "candidate_margin_checks",
     "canine_added_clearance",
+    "canine_agasaca_ledger",
+    "canine_cns_ledger",
     "canine_deliverability_margin",
     "canine_endoneurial_evidence",
     "canine_free_ceiling_nm",
+    "canine_gastric_ledger",
+    "canine_hepatocellular_ledger",
+    "canine_insulinoma_ledger",
+    "canine_leukemia_ledger",
+    "canine_myeloma_ledger",
+    "canine_nasal_ledger",
     "canine_neurolymphomatosis_imaging",
+    "canine_oral_scc_ledger",
+    "canine_pheochromocytoma_ledger",
     "canine_photodynamic_series",
     "canine_plasma_volume_ml_per_kg",
+    "canine_pulmonary_ledger",
     "canine_taxane_administrability",
     "canine_therapeutic_failures_in_this_compartment",
+    "canine_thyroid_ledger",
     "canine_tracer_evidence",
     "capacity_raises_both_nucleation_and_monomer_pool",
     "capture_route_sweeps",
@@ -9521,6 +9595,7 @@ __all__ = [
     "route_text_signatures",
     "routes_closing_without_a_sweep",
     "routes_radiotherapy_does_not_reach",
+    "routes_with_no_calibrated_model",
     "rtog_course",
     "salt_bridge_survival",
     "sample_closure_region",
@@ -10316,6 +10391,7 @@ __all__ = [
     "the_restart_robustness_claim",
     "the_result_is_prior_sensitive_in_one_quantity",
     "the_retained_activity_pivot",
+    "the_revisit_ledger_covers_the_live_open_set",
     "the_rewiring_is_stricter_not_looser",
     "the_robustness_claim",
     "the_route_named_in_report_123_is_now_exhausted",

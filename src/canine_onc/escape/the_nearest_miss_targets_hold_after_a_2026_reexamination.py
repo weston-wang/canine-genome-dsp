@@ -40,11 +40,7 @@ report 268); encodes a negative result; prices nothing, moves no route, closes n
 
 from __future__ import annotations
 
-import contextlib
-import io
-
 from canine_onc.escape.evidence import Claim, Grade, Provenance
-from canine_onc.escape.registry import ESCAPE_REGISTRY
 from canine_onc.escape.the_neither_begun_diseases_rank_by_nearest_miss import (
     the_nearest_miss_targets,
 )
@@ -84,6 +80,15 @@ _REEXAMINATION_BY_TARGET: dict[tuple[str, str], str] = {
         "anti-PD-1 (gilvetmab) stays a subset response (ORR ~20%, short time-to-progression); a 2026 review "
         "frames benefit as subset-only under conditional licensure"
     ),
+    ("oral_scc", "sanctuary"): (
+        "added at report 475, when oral SCC left the templated universe. The bone compartment "
+        "IS engaged surgically (maxillectomy / mandibulectomy) and by radiotherapy, and two "
+        "canine reports measure the escalation: a 2026 accelerated twice-daily fractionated "
+        "protocol shows promise, while a 2024 stereotactic series of 98 dogs measures "
+        "ELECTIVE NODAL IRRADIATION -- the escalation intended to cross the regional "
+        "compartment -- as associated with SHORTER progression-free and overall survival. The "
+        "compartment is engaged, the escalation ran the wrong way, and the axis stays sub-bar"
+    ),
     ("urothelial", "sanctuary"): (
         "two 2026 radiotherapy reports improve the local / obstructive compartment but exclude or do not "
         "address distant metastatic disease -- the distant sanctuary is not crossed"
@@ -92,15 +97,21 @@ _REEXAMINATION_BY_TARGET: dict[tuple[str, str], str] = {
 
 
 def _universal_route_live(disease: str, axis: str) -> dict[str, object]:
-    """Read one disease's ledger live and return the named universal-axis route (asserting exactly one)."""
-    fn = ESCAPE_REGISTRY[disease][0]
-    buf = io.StringIO()
-    with contextlib.redirect_stdout(buf):
-        ledger = fn()
-    matches = [r for r in ledger.conjunction()["routes"] if r["axis"] == axis]
-    if len(matches) != 1:
-        raise AssertionError(f"{disease}/{axis}: expected exactly one route, got {len(matches)}")
-    return matches[0]
+    """The route that represents one disease's universal axis, read live.
+
+    Selection is delegated to :func:`universal_routes_live`, which owns the rule: where an
+    axis carries more than one route (reports 473-475 gave AGASACA and oral SCC two each),
+    the engaged one represents it. Restating that rule here would give the package two
+    owners for one decision.
+    """
+    from canine_onc.escape.the_neither_begun_diseases_rank_by_nearest_miss import (
+        universal_routes_live,
+    )
+
+    routes = universal_routes_live(disease)
+    if axis not in routes:
+        raise AssertionError(f"{disease}/{axis}: no route on this axis; re-examine report 269")
+    return routes[axis]
 
 
 def the_reexamined_targets() -> dict[str, dict[str, object]]:

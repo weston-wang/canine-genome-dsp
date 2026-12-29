@@ -10,13 +10,27 @@ as twelve independent ones.
 
 This module measures it. :func:`universes_sharing_route_text` groups cancers by the exact
 text of their enumerated routes, and :func:`escape_universes_that_duplicate_another`
-returns the cancers whose route text is not their own. A test pins that set, so adding a
-thirteenth cancer by copying the template fails the build instead of passing silently.
+returns the cancers whose route text is not their own. A test pins that set, so copying
+the template into another cancer fails the build instead of passing silently.
+
+**The set shrinks as the backlog is worked off, and the pin is how.** Report 473 replaced
+leukaemia and multiple myeloma with hand-built universes and report 474 replaced oral SCC,
+nasal carcinoma, pulmonary carcinoma and gastric/intestinal carcinoma; report 475 replaced the last six -- agasaca, CNS
+tumour, hepatocellular carcinoma, insulinoma, pheochromocytoma and thyroid carcinoma. Each
+time the pin failed, as designed, and was updated deliberately in the same commit. Twelve at
+report 472; **none now**. The set is empty and a name reappearing in it would mean a universe
+had been built by copying another. The module
+keeps its report-472 name because a report records what was found when it was written.
+Report 473 also broke the uniform count on purpose: leukaemia carries **eleven** routes
+(two on the target axis) and myeloma **twelve** on **eleven** axes (a ``paraneoplastic``
+axis the tumour-escape taxonomy lacked), so ``the_uniform_ten_still_holds`` is now False
+and should stay that way.
 
 What this does and does not establish
 -------------------------------------
-* It establishes that route *enumeration* for the twelve is shared, not per-cancer: the
-  count of ten is a property of the taxonomy skeleton and carries no canine biology.
+* It establishes that route *enumeration* for the templated cancers is shared, not
+  per-cancer: their count of ten is a property of the taxonomy skeleton and carries no
+  canine biology.
 * It does **not** establish that their verdicts are shared. They are not, and
   :func:`verdicts_within_the_template` computes that: the twelve resolve to several
   distinct closure patterns, so the closure decision was taken per cancer against a
@@ -38,9 +52,9 @@ Reproducible example::
     ...     route_text_census)
     >>> census = route_text_census()
     >>> census["cancers"], census["signatures"]
-    (22, 11)
+    (22, 22)
     >>> census["routes_from_a_duplicated_universe"]
-    120
+    0
 """
 
 from __future__ import annotations
@@ -61,22 +75,9 @@ __all__ = [
 
 #: The cancers whose escape universe is the shared taxonomy template rather than a
 #: hand-built enumeration. Pinned by test, so a thirteenth copy fails the build.
-THE_CANCERS_THAT_CARRY_ONE_TEMPLATE: frozenset[str] = frozenset(
-    {
-        "agasaca",
-        "cns_tumour",
-        "gastric_intestinal_carcinoma",
-        "hepatocellular_carcinoma",
-        "insulinoma",
-        "leukemia",
-        "multiple_myeloma",
-        "nasal_carcinoma",
-        "oral_scc",
-        "pheochromocytoma",
-        "pulmonary_carcinoma",
-        "thyroid_carcinoma",
-    }
-)
+#: Empty since report 475. Twelve at report 472; 473 replaced two, 474 four, 475 the last
+#: six. A name reappearing here would mean a universe had been built by copying another.
+THE_CANCERS_THAT_CARRY_ONE_TEMPLATE: frozenset[str] = frozenset()
 
 
 def _signature(cancer: str) -> tuple[tuple[str, str, str], ...]:
@@ -173,9 +174,14 @@ def the_twelve_universes_are_one_template() -> dict[str, object]:
     duplicated = escape_universes_that_duplicate_another()
     verdicts = verdicts_within_the_template()
     return {
-        "every_cancer_carries_ten_routes": census["routes"] == census["cancers"] * 10,
+        "the_uniform_ten_still_holds": census["routes"] == census["cancers"] * 10,
         "the_uniformity_is_partly_an_artefact": bool(duplicated),
         "cancers_carrying_the_template": tuple(sorted(duplicated)),
+        # True since report 475. Every cancer's route text is its own; the four keys below
+        # are about the template and are therefore now VACUOUS, which is why they read
+        # False. A False there is the finding's resolution, not a regression: there is no
+        # template left to be a single group, to be templated, or to adjudicate within.
+        "no_universe_duplicates_another": not duplicated,
         "the_template_is_a_single_group": len(universes_sharing_route_text()) == 1,
         "enumeration_is_templated": census[
             "distinct_route_names_behind_the_template"

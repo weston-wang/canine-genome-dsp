@@ -87,6 +87,43 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="nodal relapse outside irradiated neck field",
         milestone_name="elective-neck-nodal-rt",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "an arm that controls the regional node without harming survival"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "clearing nodal disease without the shorter survival measured with elective nodal irradiation"
+        ),
+        falsifier=(
+            "nodal treatment again associates with shorter progression-free and overall survival"
+        ),
+        milestone_name="nodal-control-without-harm",
+    ))
+    arms.append(RouteArm(
+        route_tag="L12",
+        named_agent=(
+            "an intervention directed at osteoradionecrosis of the treated jaw"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "irradiating gingival tumours without necrosing the bone they sit in"
+        ),
+        falsifier=(
+            "osteoradionecrosis occurs at the same rate"
+        ),
+        milestone_name="osteoradionecrosis-prevention",
+    ))
     return tuple(arms)
 
 

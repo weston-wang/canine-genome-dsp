@@ -129,6 +129,59 @@ def _arms() -> tuple[RouteArm, ...]:
             falsifier="metabolically plastic clone survives full chemo-surgery arm",
             milestone_name="chemo-metabolism-independent",
         ),
+        # Routes added by reports 473-475. An empty precedent grades the path
+        # SPECULATIVE, which correctly denies a durable-if-delivered verdict.
+        RouteArm(
+            route_tag="L1",
+            named_agent=(
+                "lung lobectomy, whose effect does not depend on systemic drug exposure"
+            ),
+            exists_today=True,
+            precedent=(
+                "Treggiari 2025, Vet Comp Oncol (PMID 40281651; 89 dogs, in which neither adjuvant chemotherapy nor margin completeness influenced survival)"
+            ),
+            requirement=(
+                "removing the tumour rather than exposing it to a drug"
+            ),
+            falsifier=(
+                "recurrence within the resected lobe"
+            ),
+            milestone_name="lobectomy-exposure-independent",
+        ),
+        RouteArm(
+            route_tag="L4",
+            named_agent=(
+                "surgical removal, which does not require an intact apoptotic route"
+            ),
+            exists_today=True,
+            precedent=(
+                "Treggiari 2025, Vet Comp Oncol (PMID 40281651) and the thoracoscopic series (PMID 36168280)"
+            ),
+            requirement=(
+                "killing by excision rather than by a damage signal the cell can refuse"
+            ),
+            falsifier=(
+                "disease persists in the resected field"
+            ),
+            milestone_name="excision-apoptosis-independent",
+        ),
+        RouteArm(
+            route_tag="L11",
+            named_agent=(
+                "resection of the cytokine-secreting primary to abolish the paraneoplastic syndrome"
+            ),
+            exists_today=True,
+            precedent=(
+                "Sánchez 2021, Vet Clin Pathol (PMID 34935301; a cytokine-secreting canine pulmonary carcinoma with the paraneoplastic syndrome resolving on removal of the source)"
+            ),
+            requirement=(
+                "abolishing the paraneoplastic leukocytosis and fever by removing their source"
+            ),
+            falsifier=(
+                "the syndrome persists after the primary is resected"
+            ),
+            milestone_name="paraneoplastic-source-removed",
+        ),
     )
 
 

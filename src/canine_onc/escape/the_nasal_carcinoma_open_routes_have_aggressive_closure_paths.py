@@ -91,6 +91,26 @@ def _arms() -> tuple[RouteArm, ...]:
         falsifier="leptomeningeal relapse despite boosted protocol",
         milestone_name="cribriform-ced-boost",
     ))
+    # Routes added by reports 473-475, each graded honestly: an empty precedent means
+    # no real-world arm is named for that route, which grades the path SPECULATIVE and
+    # correctly denies this disease a durable-if-delivered verdict.
+    arms.append(RouteArm(
+        route_tag="L11",
+        named_agent=(
+            "an intervention directed at re-irradiation injury itself"
+        ),
+        exists_today=False,
+        precedent=(
+            ""
+        ),
+        requirement=(
+            "re-treating the nasal cavity without the harm re-irradiation carries"
+        ),
+        falsifier=(
+            "re-irradiation toxicity is unchanged"
+        ),
+        milestone_name="reirradiation-harm-reduced",
+    ))
     return tuple(arms)
 
 

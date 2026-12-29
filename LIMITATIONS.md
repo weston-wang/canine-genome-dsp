@@ -9714,3 +9714,103 @@ patterns). `the_twelve_universes_are_one_template` measures this and a test pins
 Separately: a ledger read directly from its `*_escapes` module is not the ledger the
 registry serves, because `registry.ledgers_for` augments ten of them. Direct reads
 understate closures. This is not yet guarded by a test.
+
+## Ten cancers still carry a templated escape universe (reports 472, 473)
+
+Report 472 measured that twelve of the 22 escape universes were one shared ten-axis
+template, with no gene or PMID in any of their 120 routes. Report 473 replaced leukaemia
+and multiple myeloma from the canine literature. **Ten remain**: agasaca, CNS tumour,
+gastric/intestinal carcinoma, hepatocellular carcinoma, insulinoma, nasal carcinoma, oral
+SCC, pheochromocytoma, pulmonary carcinoma, thyroid carcinoma. For those ten the *count* of
+ten routes still carries no canine biology, and their open/closed verdicts, while computed
+per cancer, are decided over generic route text. Their verdicts are the weaker ones in the
+package despite looking cleaner (report 472 measured templated universes leaving 43% of
+routes open against 62% for hand-built ones — a generic route is easier to close than a
+named one).
+
+Two further limits introduced by report 473's replacements: several of their anchors are
+**single case reports** (PMIDs 32215932, 35383032, 21873808, 40867733), which establish a
+route is taken in dogs but never how often; and canine leukaemia is at least four diseases
+with survival differing by more than an order of magnitude, of which this universe prices
+only the acute presentation.
+
+## Six cancers still carry a templated escape universe (reports 472–474)
+
+After report 474 the remaining templated universes are: agasaca, CNS tumour, hepatocellular
+carcinoma, insulinoma, pheochromocytoma, thyroid carcinoma. For those six the count of ten
+routes still carries no canine biology.
+
+Limits introduced by report 474's four replacements. **Gastric/intestinal carcinoma is one
+breed**: its heritability (0.53), incidence (4.7% / 2.1%) and subtype survivals (61 vs 182
+days) are properties of the Belgian Shepherd Tervueren and Groenendael, and that universe
+anchors **no canine therapeutic series at all** — its survival figures come from
+biopsy-classified cohorts, so it describes a disease whose programme is largely undefined;
+5 of its 12 routes carry no canine datum. **The pulmonary cytokine route rests on two
+dogs**, measured as tumour transcript fold-change against normal lung rather than
+circulating protein. **Single case reports** anchor the oral papillomavirus field and
+occult pulmonary carcinoma. **The nasal toceranib trial was non-randomised**, with arm by
+owner's discretion and historical radiotherapy controls, so its P = .0502 survival result is
+not a null from a randomised design. **The oral SCC nodal route rests on a measured harm
+from elective nodal irradiation that cannot be separated from confounding by indication** in
+a retrospective cohort. Across the four universes 15 of 46 routes carry the literal source
+`no canine datum`.
+
+## After report 475: no universe is templated, and none closes
+
+Reports 473–475 replaced all twelve templated escape universes. `THE_CANCERS_THAT_CARRY_ONE_TEMPLATE`
+is empty and 22 cancers carry 22 distinct route-text signatures. What remains limited:
+
+- **Thirty-three of the last six universes' routes carry the literal source `no canine datum`** —
+  seven of insulinoma's eleven. The enumeration is honest about this rather than filling it with
+  human values (AGENTS.md invariant 2), but it means those axes are enumerated, not evidenced.
+- **Three anchors are reviews** (PMID 36288153, 39728969, 35792243). Their ranges — >95%
+  malignant, 23.4–83% nodal metastasis, 16–53% hypercalcaemia — are summaries across
+  heterogeneous studies, not single measurements, and are graded as reviews.
+- **Canine intracranial diagnoses are usually radiological.** Every subtype-specific number in
+  that universe describes an imaging category, not a verified histology.
+- **PMID 40762420 lost 65.8% of its cohort to follow-up by three years**, so its 12% three-year
+  survival cannot bear weight; the route states this.
+- **PMID 39649740 has no DOI** in its PubMed record and is cited by PMID and journal only.
+- **The AGASACA late-gait-change route cannot be closed at all** because its mechanism is
+  explicitly undetermined (PMID 40110661). An effect without a named mechanism is structurally
+  unclosable under invariant 7, and it is reported OPEN rather than explained away.
+- **The registry-versus-raw-module closure discrepancy** recorded in report 472 is still not
+  guarded by a test.
+- **The morbidity-short-of-death route is still not built.** Transfusion dependence, infection,
+  GvHD and donor-search cost are not routes in any universe; adding them would likely reopen
+  leukemia and histiocytic sarcoma.
+
+## Report 475 addendum: seven cancers have routes no agent addresses
+
+Twelve of the 29 routes added by reports 473–475 grade SPECULATIVE in the forward-path
+engine because **no real-world arm can be named for them**: paraneoplastic hypercalcaemia,
+a late post-irradiation gait change whose cause the source study leaves explicitly
+undetermined, the absent histological diagnosis in presumed brain tumours, hepatic tumour
+stroma, the harm of the surgical approach itself, hyperviscosity, the myeloma kidney,
+re-irradiation injury, regional nodal treatment that was measured to *shorten* survival,
+osteoradionecrosis of the irradiated jaw, airway obstruction by a large thyroid mass, and
+competing mortality.
+
+Each of these denies its disease a durable-if-delivered verdict. Seven cancers are
+affected. We are not treating this as a defect to be engineered away: it is the honest
+consequence of enumerating from canine measurements rather than from a template. A
+durability claim made only over drug-addressable routes answers an easier question.
+
+Report 265's module guard, which fails the analysis whenever a ledger change alters a
+sanctuary mechanism, fired on this change and forced the re-derivation. Guards of that
+kind are the reason the restatements above are visible at all; analyses built over route
+*text* should be assumed fragile to any honest re-enumeration.
+
+## Report 475 addendum 2: what the de-templating cost in derived layers
+
+Six layers built over the template needed restatement, not just re-pinning: the universal-axis
+stratification (264), the sanctuary families (265), the near-miss set (269), the derivational
+table's scope (284), the calibration map's tag-keyed model lookup, and the specification
+audit's headline. Two of the six were caught only because a module carried an explicit guard
+that fails on any mechanism change.
+
+The general lesson, recorded as a limitation of the architecture rather than of this change:
+**any analysis keyed on route TEXT or on route TAG is fragile to honest re-enumeration.**
+Tags L1–L10 are load-bearing (they encode the ten taxonomy axes in order) but tags past L10
+are not, and three separate layers resolved models by tag alone. Each has been changed to
+resolve by axis. A new layer should key on axis from the start.
