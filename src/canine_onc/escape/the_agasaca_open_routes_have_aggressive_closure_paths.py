@@ -120,35 +120,57 @@ def _arms() -> tuple[RouteArm, ...]:
     arms.append(RouteArm(
         route_tag="L12",
         named_agent=(
-            "bisphosphonate or anti-PTHrP control of malignant hypercalcaemia"
+            "zoledronate, 0.1 mg/kg by slow intravenous infusion, against the PTHrP-driven "
+            "osteoclast resorption that raises the calcium"
         ),
-        exists_today=False,
+        exists_today=True,
         precedent=(
-            ""
+            "Zoledronate in 37 cancer-bearing dogs over 114 infusions, 15 of them with "
+            "hypercalcaemia of malignancy (PMID:36385598): no adverse event in 79% of infusions, "
+            "and in the 8 hypercalcaemic dogs with follow-up ionised calcium the value fell "
+            "within 7 days of a single infusion. Creatinine rose slightly and no dog developed "
+            "clinically significant renal disease. Bisphosphonate use in small-animal practice is "
+            "reviewed in PMID:33141069."
         ),
         requirement=(
-            "normalising ionised calcium durably, not transiently, in hypercalcaemic dogs"
+            "returning ionised calcium to reference and holding it there for as long as the "
+            "tumour secretes PTHrP, so the dog is not lost to renal failure and arrhythmia before "
+            "the tumour is addressed"
         ),
         falsifier=(
-            "calcium rebounds despite treatment, as it did after nodal radiotherapy in 5 dogs"
+            "ionised calcium rebounds between infusions at an interval the kidney cannot "
+            "tolerate, or zoledronate-associated azotaemia becomes the dose-limiting harm in an "
+            "AGASACA population that is already hypercalcaemic"
         ),
+
         milestone_name="hypercalcaemia-durable-normalisation",
     ))
     arms.append(RouteArm(
         route_tag="L13",
         named_agent=(
-            "an intervention directed at late lumbosacral radiation injury"
+            "lumbosacral plexus dose constraint at planning, plus electrodiagnostic separation of "
+            "radiation-induced lumbosacral plexopathy from nodal recurrence"
         ),
         exists_today=False,
         precedent=(
-            ""
+            "Radiation-induced lumbosacral plexopathy is a recognised entity with a "
+            "discriminating sign: post-ganglionic sensory-motor deficit with myokymic discharges "
+            "on neurophysiology, MRI excluding recurrent tumour, five years after image-guided "
+            "pelvic radiotherapy (PMID:37123691). Myokymia is not produced by compressive "
+            "neoplastic recurrence, so it separates the two causes that the canine gait "
+            "observation could not."
         ),
         requirement=(
-            "preventing the hind-limb gait change seen in 48% of irradiated dogs"
+            "naming the mechanism behind the late gait change so that it can be dose-constrained "
+            "at planning rather than discovered at follow-up, and distinguishing it from nodal "
+            "recurrence in the individual dog"
         ),
         falsifier=(
-            "gait change occurs at the same rate despite the intervention"
+            "irradiated dogs with the late gait change show no myokymic discharges and no "
+            "dependence on lumbosacral plexus dose, which would mean radiation plexopathy is the "
+            "wrong mechanism and the cause remains undetermined"
         ),
+
         milestone_name="late-gait-change-prevention",
     ))
     return tuple(arms)
@@ -211,6 +233,13 @@ def what_the_agasaca_map_does_not_establish() -> tuple[str, ...]:
         (
             "That sublumbar lymphadenectomy is routine. Surgical access and morbidity vary by case; "
             "CLOSABLE_NOW names an existing technique, not standardized delivery."
+        ),
+        (
+            "That the late gait change is closed. Report 476 gives it a NAMED candidate mechanism "
+            "-- radiation-induced lumbosacral plexopathy, with myokymic discharges as the sign "
+            "that separates it from nodal recurrence (PMID:37123691) -- where the source study "
+            "left the cause explicitly undetermined. Naming a testable mechanism makes the route "
+            "a REAL_PATH; it does not close it, and the precedent is human."
         ),
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.",
     )

@@ -97,18 +97,30 @@ def _arms() -> tuple[RouteArm, ...]:
     arms.append(RouteArm(
         route_tag="L11",
         named_agent=(
-            "an intervention directed at re-irradiation injury itself"
+            "mid-treatment FLT positron-emission tomography to read residual tumour "
+            "proliferation, separating surviving tumour from radiation effect before the "
+            "re-treatment decision"
         ),
         exists_today=False,
         precedent=(
-            ""
+            "In 22 dogs with spontaneous sinonasal tumours treated with accelerated "
+            "hypofractionated radiotherapy, mid-treatment FLT SUVmax predicted poor outcome "
+            "(P=.006) as did mid-treatment FLT SUVmean (P=.018) and tumour volume (P=.011), and "
+            "the best two-variable model combined high mid-treatment FLT SUVmax (P=.022) with a "
+            "large FLT response from pre-treatment (P=.041). The negative result is as useful: "
+            "neither FDG PET nor Cu-ATSM PET predicted outcome (PMID:25752393), so the cheap "
+            "substitute does not work."
         ),
         requirement=(
-            "re-treating the nasal cavity without the harm re-irradiation carries"
+            "telling surviving proliferating tumour from radiation injury at a point when the "
+            "treatment can still be changed, rather than after the dog has been re-irradiated for "
+            "a mass that was already dead"
         ),
         falsifier=(
-            "re-irradiation toxicity is unchanged"
+            "FLT uptake in irradiated nasal tissue reflects reparative proliferation rather than "
+            "tumour, so the tracer cannot separate the two causes it was chosen to separate"
         ),
+
         milestone_name="reirradiation-harm-reduced",
     ))
     return tuple(arms)
@@ -171,6 +183,11 @@ def what_the_nasal_carcinoma_map_does_not_establish() -> tuple[str, ...]:
         (
             "That late distant metastasis is covered. Pulmonary metastasis in advanced nasal "
             "carcinoma is uncommon but real; this program covers the locoregional disease it names."
+        ),
+        (
+            "That FLT PET is available. The 22-dog canine series establishes that mid-treatment "
+            "FLT predicts outcome where FDG and Cu-ATSM do not (PMID:25752393); it does not "
+            "establish that an FLT tracer is obtainable at a clinic treating a nasal carcinoma."
         ),
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.",
     )

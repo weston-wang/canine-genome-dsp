@@ -93,35 +93,56 @@ def _arms() -> tuple[RouteArm, ...]:
     arms.append(RouteArm(
         route_tag="L11",
         named_agent=(
-            "an arm that controls the regional node without harming survival"
+            "sentinel lymph node mapping to find the node that actually drains the tumour, then "
+            "treating that node rather than the anatomically assumed one"
         ),
-        exists_today=False,
+        exists_today=True,
         precedent=(
-            ""
+            "In dogs with head and neck tumours, lymphoscintigraphy identified the sentinel node "
+            "in 20 of 20, vital dye injection in 17 of 18, and peritumoral four-quadrant indirect "
+            "CT lymphography in 11 of 20, with draining lymphatics seen in 18 of 20; identified "
+            "sentinel nodes were ipsilateral or bilateral to the primary (PMID:32134562). The "
+            "bilateral finding is the mechanism: the node that drains an oral tumour is not "
+            "predictable from laterality, so elective treatment of the assumed ipsilateral node "
+            "can miss the node that carries the disease."
         ),
         requirement=(
-            "clearing nodal disease without the shorter survival measured with elective nodal irradiation"
+            "identifying and then controlling the node that actually receives the tumour's lymph, "
+            "without irradiating or extirpating the nodes that do not"
         ),
         falsifier=(
-            "nodal treatment again associates with shorter progression-free and overall survival"
+            "sentinel mapping finds the node but treating it does not change regional failure, "
+            "which would mean the node is a marker of dissemination already past the regional "
+            "basin rather than a sanctuary worth clearing"
         ),
+
         milestone_name="nodal-control-without-harm",
     ))
     arms.append(RouteArm(
         route_tag="L12",
         named_agent=(
-            "an intervention directed at osteoradionecrosis of the treated jaw"
+            "pentoxifylline with tocopherol, attacking the radiation-fibroatrophic process behind "
+            "the bone necrosis rather than debriding its result"
         ),
         exists_today=False,
         precedent=(
-            ""
+            "A systematic review of 11 clinical studies of pentoxifylline plus tocopherol for "
+            "osteoradionecrosis of the jaws reported complete mucosal coverage with no exposed "
+            "bone in 16.6% to 100% of patients depending on the study, clinical improvement or "
+            "stabilisation in 7.6% to 66.6%, and progression in 7.6% to 32% across the 5 studies "
+            "reporting it, with no standardised dosing protocol established (PMID:36641743). The "
+            "precedent is human, not canine."
         ),
         requirement=(
-            "irradiating gingival tumours without necrosing the bone they sit in"
+            "preventing or reversing the exposed-bone and oronasal-fistula endpoint that follows "
+            "irradiation of the canine maxilla and mandible, at a dose a dog tolerates"
         ),
         falsifier=(
-            "osteoradionecrosis occurs at the same rate"
+            "canine pharmacokinetics give no tolerable pentoxifylline exposure at the "
+            "fibroatrophy-active dose, or the canine lesion is driven by dose to cortical bone "
+            "rather than by the fibroatrophic pathway the combination targets"
         ),
+
         milestone_name="osteoradionecrosis-prevention",
     ))
     return tuple(arms)
@@ -182,6 +203,14 @@ def what_the_oral_scc_map_does_not_establish() -> tuple[str, ...]:
         (
             "That elective neck RT is routine. The field design is case-dependent; CLOSABLE_NOW "
             "names existence of the technique, not standardized delivery across all sites."
+        ),
+        (
+            "That mapping the sentinel node controls it. Lymphoscintigraphy found the node in 20 "
+            "of 20 dogs and showed drainage can be bilateral (PMID:32134562), which is why the "
+            "anatomically assumed node is the wrong target -- but finding the right node and "
+            "clearing it are separate steps, and only the first is demonstrated. The "
+            "osteoradionecrosis arm's precedent is human (PMID:36641743) with no standardised "
+            "dose."
         ),
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.",
     )

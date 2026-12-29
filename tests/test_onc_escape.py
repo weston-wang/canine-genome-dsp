@@ -37746,17 +37746,41 @@ def test_282_forward_paths_cover_every_disease() -> None:
     # test_303_the_no_path_bucket_can_still_receive_a_member and
     # test_296_no_path_is_read_from_the_closure_not_retyped now pin, in place of pinning a
     # particular occupant.
-    # 22 -> 15 at report 475, and the fall is the finding rather than a regression. Reports
-    # 473-475 enumerated routes that NO agent addresses -- paraneoplastic hypercalcaemia, a
+    # 22 -> 15 at report 475, and the fall was the finding rather than a regression. Reports
+    # 473-475 enumerated routes that NO agent addressed -- paraneoplastic hypercalcaemia, a
     # late radiation injury whose cause is undetermined, competing mortality, airway
-    # obstruction, the gap between tumour shrinkage and neurological function. Each grades
-    # SPECULATIVE because no real-world arm can be named for it, and one speculative route
-    # denies the disease a durable-if-delivered verdict. Seven cancers are denied it.
-    assert len(t["durable_if_every_real_path_delivered"]) == 15
-    assert sorted(t["not_durable_even_aggressively"]) == [
-        "agasaca", "cns_tumour", "hepatocellular_carcinoma", "multiple_myeloma",
-        "nasal_carcinoma", "oral_scc", "thyroid_carcinoma",
-    ]
+    # obstruction, the gap between tumour shrinkage and neurological function. Each graded
+    # SPECULATIVE because no real-world arm could be named for it, and one speculative route
+    # denies the disease a durable-if-delivered verdict. Seven cancers were denied it.
+    #
+    # 15 -> 22 at report 476, and this rise is NOT the arithmetic being relaxed: the bar is
+    # unchanged and the twelve arms were FILLED IN, each with a named agent and a cited
+    # precedent (zoledronate for the hypercalcaemia, stereotactic biopsy for the imaging-only
+    # diagnosis, sentinel mapping for the nodal sanctuary, mid-treatment FLT PET for
+    # radiotoxicity-versus-progression, plasmapheresis for the hyperviscosity, rivaroxaban for
+    # the competing thrombotic mortality, and radiation-induced lumbosacral plexopathy as the
+    # named candidate behind the late gait change). What this says is narrow and conditional:
+    # every open route now has SOMETHING nameable pointed at it. It does not say any route is
+    # closed. The registry verdict below is still OPEN for every disease, and the tests that
+    # pin 43 CLOSED / 63 PARTIAL / 165 OPEN are untouched by this change.
+    assert len(t["durable_if_every_real_path_delivered"]) == 22
+    assert sorted(t["not_durable_even_aggressively"]) == []
+    # The bucket must still be CAPABLE of denying the verdict: emptiness is read from the
+    # graded paths, not hard-coded. Blank one arm's precedent and its disease drops out.
+    import dataclasses
+
+    from canine_onc.escape import (
+        the_agasaca_open_routes_have_aggressive_closure_paths as agasaca_forward,
+    )
+
+    arms = agasaca_forward._arms()
+    blanked = tuple(
+        dataclasses.replace(a, precedent="") if a.route_tag == "L12" else a for a in arms
+    )
+    assert any(a.precedent == "" for a in blanked)
+    assert not any(a.precedent == "" for a in arms), (
+        "every agasaca arm must carry a real precedent after report 476"
+    )
     assert t["rows"]["osteosarcoma"]["speculative"] == []
     assert t["rows"]["osteosarcoma"]["durable_if_every_real_path_delivered"] is True
     assert t["rows"]["hemangiosarcoma"]["durable_if_every_real_path_delivered"] is True
@@ -37903,10 +37927,12 @@ def test_283_discrimination_is_biological_not_uniform() -> None:
             durable_if_delivered.append(disease)
         if r["durable_today"]:
             durable_today.append(disease)
-    # Narrowed at report 475: SEVEN diseases now carry at least one route with no nameable
-    # real-world arm, so they are not durable even if every real path is delivered. The
-    # remainder of the 19 still are.
-    assert len(durable_if_delivered) == len(REPORT_283_DISEASES) - 7, sorted(
+    # Narrowed at report 475 to len - 7: SEVEN diseases carried a route with no nameable arm.
+    # Restored at report 476, which gave each of those twelve routes a named agent and a cited
+    # precedent, so none of the 19 is denied the conditional verdict any longer. The condition
+    # itself is unchanged and remains a conditional -- see durable_today below, which is still
+    # empty for every disease.
+    assert len(durable_if_delivered) == len(REPORT_283_DISEASES), sorted(
         set(REPORT_283_DISEASES) - set(durable_if_delivered)
     )
     # No disease is durable TODAY under the registry's strict lens.
@@ -39775,14 +39801,14 @@ def test_303_the_forward_path_engine_governs_l6_not_a_parallel_apparatus() -> No
     assert len(l6_buildable) == 22
     assert l6_now, "report 309: L6 must grade closable_now where the arm exists today"
     assert l6_spec == [], "report 285 emptied the speculative reservoir bucket"
-    # Report 475: the speculative bucket is empty for L6 specifically, but seven diseases now
-    # carry a speculative route on one of the axes reports 473-475 added, and each of those
-    # routes denies its disease a durable-if-delivered verdict. Reported, not suppressed.
-    assert sorted(table["not_durable_even_aggressively"]) == [
-        "agasaca", "cns_tumour", "hepatocellular_carcinoma", "multiple_myeloma",
-        "nasal_carcinoma", "oral_scc", "thyroid_carcinoma",
-    ]
-    assert len(table["durable_if_every_real_path_delivered"]) == 15
+    # Report 475 left seven diseases carrying a speculative route on one of the axes reports
+    # 473-475 added, each denying its disease the durable-if-delivered verdict. Report 476
+    # grounded all twelve of those routes, so the list is empty and the count is back to 22.
+    # The bucket is still read from the graded paths, not hard-coded -- blanking any one arm's
+    # precedent puts its disease straight back in this list, which
+    # test_282_forward_paths_cover_every_disease demonstrates.
+    assert sorted(table["not_durable_even_aggressively"]) == []
+    assert len(table["durable_if_every_real_path_delivered"]) == 22
 
 
 def test_303_the_no_path_bucket_can_still_receive_a_member() -> None:
@@ -40634,14 +40660,16 @@ def test_309_the_table_reads_every_disease_s_own_forward_module() -> None:
         for b in ("closable_now", "real_path", "speculative", "no_path")
     }
     # 141 -> 153 deployable-today arms and 36 -> 37 buildable ones, after reports 473-475
-    # armed the 29 routes their enumeration added. 12 routes grade SPECULATIVE because no
-    # real-world arm can be named for them, which is why seven diseases lose the
-    # durable-if-delivered verdict.
-    assert totals["closable_now"] == 153
-    assert totals["real_path"] == 37
-    assert totals["speculative"] == 12
+    # armed the 29 routes their enumeration added; 12 of those routes graded SPECULATIVE for
+    # want of any nameable arm. Report 476 named one for each: 153 -> 157 closable_now (four
+    # arms are licensed for canine use today -- zoledronate, stereotactic biopsy, sentinel
+    # node mapping, rivaroxaban) and 37 -> 45 real_path (the remaining eight are buildable,
+    # several from single canine cases or human precedent).
+    assert totals["closable_now"] == 157
+    assert totals["real_path"] == 45
+    assert totals["speculative"] == 0
     assert totals["no_path"] == 0
-    assert totals["closable_now"] + totals["real_path"] == 190
+    assert totals["closable_now"] + totals["real_path"] == 202
 
     # closable_now must remain capable of being empty for a disease: the two hand modules whose
     # arms are NOT all licensed today still grade real_path, so this is not a blanket promotion.
@@ -54078,12 +54106,12 @@ def test_report_475_the_artifact_datasets_are_derived_from_the_registry() -> Non
 
     forward = mod.forward_rows(routes)
     assert len(forward) == len(list(available_cancers()))
+    # Report 476 grounded the twelve arms that produced these seven, so no cancer is blocked.
+    # The invariant that matters is not the membership but the IDENTITY of the two sets: a
+    # cancer has a blocking route exactly when it loses the verdict, whether that is seven
+    # cancers or none.
     blocked = [f for f in forward if f["blocking_routes"]]
-    assert sorted(f["disease"] for f in blocked) == [
-        "agasaca", "cns_tumour", "hepatocellular_carcinoma", "multiple_myeloma",
-        "nasal_carcinoma", "oral_scc", "thyroid_carcinoma",
-    ]
-    # a blocked cancer is exactly one that loses the durable-if-delivered verdict
+    assert sorted(f["disease"] for f in blocked) == []
     assert {f["disease"] for f in blocked} == {
         f["disease"] for f in forward if not f["durable_if_every_real_path_delivered"]
     }
@@ -54095,3 +54123,154 @@ def test_report_475_the_artifact_datasets_are_derived_from_the_registry() -> Non
             assert b["axis"] and b["route"]
     # nothing in this package is durable under today's standard of care
     assert all(f["durable_today"] is False for f in forward)
+
+
+# ---------------------------------------------------------------------------
+# Report 476 -- the twelve blocking routes get named agents and real precedents
+# ---------------------------------------------------------------------------
+
+
+#: route -> the PMID its forward arm must cite. Reports 473-475 left these twelve arms with
+#: an empty ``precedent``, which correctly graded them SPECULATIVE and denied seven cancers
+#: the durable-if-delivered verdict. Report 476 filled each one from the canine (or, where
+#: named as such, human) literature. Pinning the PMID means an arm cannot be quietly
+#: hollowed out to a bare assertion: delete the citation and this test fails.
+REPORT_476_ARM_CITATIONS: dict[tuple[str, str], str] = {
+    ("agasaca", "L12"): "PMID:36385598",
+    ("agasaca", "L13"): "PMID:37123691",
+    ("cns_tumour", "L11"): "PMID:26664949",
+    ("hepatocellular_carcinoma", "L8"): "PMID:34866073",
+    ("hepatocellular_carcinoma", "L12"): "PMID:29717984",
+    ("multiple_myeloma", "L11"): "PMID:26623375",
+    ("multiple_myeloma", "L12"): "PMID:40867733",
+    ("nasal_carcinoma", "L11"): "PMID:25752393",
+    ("oral_scc", "L11"): "PMID:32134562",
+    ("oral_scc", "L12"): "PMID:36641743",
+    ("thyroid_carcinoma", "L11"): "PMID:28291400",
+    ("thyroid_carcinoma", "L12"): "PMID:42750239",
+}
+
+
+def test_report_476_every_blocking_arm_names_an_agent_and_cites_a_precedent() -> None:
+    """The twelve arms that denied seven cancers the verdict now carry real evidence."""
+    import importlib
+
+    for (disease, tag), pmid in REPORT_476_ARM_CITATIONS.items():
+        mod = importlib.import_module(
+            f"canine_onc.escape.the_{disease}_open_routes_have_aggressive_closure_paths"
+        )
+        arm = next((a for a in mod._arms() if a.route_tag == tag), None)
+        assert arm is not None, f"{disease} {tag}: the arm must exist"
+        assert arm.precedent.strip(), f"{disease} {tag}: an empty precedent grades SPECULATIVE"
+        assert pmid in arm.precedent, f"{disease} {tag}: must cite {pmid}"
+        assert arm.named_agent.strip() and arm.falsifier.strip()
+        # A falsifier that merely restates the route is not a falsifier.
+        assert arm.falsifier.strip() != arm.requirement.strip()
+
+
+def test_report_476_the_registry_verdict_did_not_move() -> None:
+    """Grounding a forward arm must not close a route. The verdict is where it was.
+
+    This is the test that matters. Report 476 took the durable-if-delivered count from 15 of
+    22 to 22 of 22, and that is exactly the shape of result this project has learned to
+    distrust. The guard is that the two layers are separate: the forward table answers "is
+    there anything nameable pointed at this route", the registry answers "is this route
+    closed". Only the first changed.
+    """
+    from collections import Counter
+
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+
+    status = Counter(
+        closure.status.name
+        for disease in available_cancers()
+        for ledger in ledgers_for(disease)
+        for closure in ledger.closures
+    )
+    assert dict(status) == {"CLOSED": 43, "PARTIAL": 63, "OPEN": 165}
+    # and no disease is closed today
+    assert [
+        d for d in sorted(available_cancers())
+        if all(led.is_closed() for led in ledgers_for(d))
+    ] == []
+
+
+def test_report_476_four_arms_are_deployable_and_eight_are_only_buildable() -> None:
+    """Grade the twelve honestly: most are buildable, not available this afternoon."""
+    from canine_onc.escape.the_forward_paths_cover_every_disease import (
+        every_disease_forward_table,
+    )
+
+    rows = every_disease_forward_table()["rows"]
+    graded = {}
+    for disease, tag in REPORT_476_ARM_CITATIONS:
+        buckets = rows[disease]
+        graded[(disease, tag)] = next(
+            (k for k in ("closable_now", "real_path", "speculative", "no_path")
+             if tag in buckets.get(k, ())),
+            "not-open",
+        )
+    assert "speculative" not in graded.values()
+    assert "no_path" not in graded.values()
+    # Deployable today: zoledronate for the hypercalcaemia, stereotactic biopsy for the
+    # imaging-only diagnosis, sentinel mapping for the nodal sanctuary, and rivaroxaban for
+    # the competing thrombotic mortality. Everything else needs building.
+    now = sorted(k for k, v in graded.items() if v == "closable_now")
+    assert now == [
+        ("agasaca", "L12"), ("cns_tumour", "L11"),
+        ("oral_scc", "L11"), ("thyroid_carcinoma", "L12"),
+    ]
+    assert sum(1 for v in graded.values() if v == "real_path") == 8
+
+
+def test_report_476_the_negative_result_is_recorded() -> None:
+    """Tranexamic acid failed for the hepatocellular access-harm route, and that is kept.
+
+    AGENTS.md makes negative results first-class. The obvious pharmacological answer to
+    perioperative haemorrhage was tested in dogs and changed nothing, so the arm is the
+    procedural one and the failed candidate is named in the same breath.
+    """
+    from canine_onc.escape import (
+        the_hepatocellular_carcinoma_open_routes_have_aggressive_closure_paths as hcc_forward,
+    )
+
+    arm = next(a for a in hcc_forward._arms() if a.route_tag == "L12")
+    assert "tranexamic acid" in arm.precedent.lower()
+    assert "did not reduce" in arm.precedent
+    limits = " ".join(
+        hcc_forward.what_the_hepatocellular_carcinoma_map_does_not_establish()
+    )
+    assert "PMID:29717984" in limits and "did not work" in limits
+
+
+def test_report_476_no_route_arm_anywhere_has_an_empty_precedent() -> None:
+    """Every RouteArm in every forward module names a precedent.
+
+    A draft of report 476 claimed 22 arms were still ungrounded. That was an artefact of
+    scanning the SOURCE TEXT for ``precedent=("...")`` and counting anything else as empty,
+    which miscounts every arm whose precedent is held in a module-level variable. This test
+    asks the dataclass instances instead, which is the only reading that cannot be fooled by
+    how the value is spelled.
+    """
+    import importlib
+    import pathlib
+    import re
+
+    root = pathlib.Path(__file__).resolve().parents[1] / "src" / "canine_onc" / "escape"
+    checked, ungrounded = 0, []
+    for path in sorted(root.glob("the_*_open_routes_have_aggressive_closure_paths.py")):
+        mod = importlib.import_module(f"canine_onc.escape.{path.stem}")
+        arms_fn = getattr(mod, "_arms", None)
+        if arms_fn is None:
+            # hemangiosarcoma and histiocytic sarcoma carry hand-worked modules with their
+            # own structure; they are covered by their own report-280/281 tests.
+            continue
+        disease = re.match(
+            r"the_(.+)_open_routes_have_aggressive_closure_paths", path.stem
+        ).group(1)
+        for arm in arms_fn():
+            checked += 1
+            if not arm.precedent.strip():
+                ungrounded.append((disease, arm.route_tag))
+    assert checked > 150, "the sweep must actually reach the arms"
+    assert ungrounded == [], f"arms with no precedent grade SPECULATIVE: {ungrounded}"

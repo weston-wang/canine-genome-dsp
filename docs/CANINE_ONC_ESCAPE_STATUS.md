@@ -15312,3 +15312,28 @@ invented closing parameter. The identity 152 + 13 = 165 is asserted, not pinned.
 The specification audit's headline inverted: SPECIFIED 102 against PLACEHOLDER 63. Most OPEN
 routes now name a mechanism. Identification debt is no longer the dominant form of openness;
 missing canine measurement is.
+
+## Report 476 — the twelve blocking routes get named agents and real precedents
+
+Reports 473–475 added seven axes outside the external taxonomy and left twelve of their
+routes with an empty forward `precedent`, which grades `SPECULATIVE` and denied seven
+cancers the durable-if-delivered verdict (22 → 15). Report 476 grounded all twelve from the
+literature; see `reports/476_the_twelve_blocking_routes_get_named_arms.md` for the table of
+agent, precedent and grade per route.
+
+Four arms grade CLOSABLE_NOW (zoledronate for AGASACA hypercalcaemia, stereotactic biopsy
+for the CNS tumour diagnosed by image alone, sentinel node mapping for the oral SCC regional
+sanctuary, rivaroxaban for thyroid competing mortality); eight grade REAL_PATH.
+`durable_if_every_real_path_delivered` is 22 of 22; `speculative`, `no_path` and
+`unassessed` are 0.
+
+**The registry verdict is untouched — 43 CLOSED, 63 PARTIAL, 165 OPEN, no cancer closed
+today.** `test_report_476_the_registry_verdict_did_not_move` enforces the separation.
+
+Two results are recorded rather than smoothed over. AGASACA's late gait change, which report
+475 said could not be closed at all because the source study left its cause explicitly
+undetermined, now has a named candidate mechanism with a discriminating test (myokymic
+discharges). And tranexamic acid, the obvious answer to hepatocellular perioperative
+haemorrhage, was tested in dogs and changed nothing — no dog showed hyperfibrinolysis
+pre-operatively, so the antifibrinolytic had no substrate; the arm is procedural instead and
+the failed candidate is named in it.

@@ -124,18 +124,29 @@ def _arms() -> tuple[RouteArm, ...]:
     arms.append(RouteArm(
         route_tag="L11",
         named_agent=(
-            "stereotactic brain biopsy to replace the presumed radiological diagnosis"
+            "stereotactic brain biopsy before irradiation, frame-based or frameless with "
+            "intraoperative cone-beam CT registration"
         ),
-        exists_today=False,
+        exists_today=True,
         precedent=(
-            ""
+            "Frame-based stereotactic biopsy of 26 dogs with solitary forebrain lesions gave a "
+            "specific neuropathological diagnosis in 94.6%, with procedure-related adverse events "
+            "in 7/26 (27%), clinical morbidity in 3/19 (16%) and one fatal intracranial "
+            "haemorrhage, a 5.2% case fatality (PMID:26664949). Frameless cone-beam-CT "
+            "registration in 24 dogs and 4 cats gave 96.4% diagnostic yield and 94.4% accuracy "
+            "with median needle placement error 1.8 mm (PMID:35224071)."
         ),
         requirement=(
-            "typing the tumour before irradiating it, so the protocol matches the histology"
+            "obtaining tissue before the treatment decision, so the irradiated lesion is a "
+            "diagnosed tumour of known type rather than a mass that looked like one"
         ),
         falsifier=(
-            "biopsy morbidity exceeds the value of knowing the histology"
+            "the 5.2% biopsy case-fatality exceeds the benefit of knowing the histology in a "
+            "population where radiotherapy would be given to an imaging diagnosis anyway, or "
+            "needle placement error in deep and brachycephalic skulls drops the yield below the "
+            "published range"
         ),
+
         milestone_name="histological-diagnosis-before-treatment",
     ))
     arms.append(RouteArm(
@@ -214,6 +225,12 @@ def what_the_cns_tumour_map_does_not_establish() -> tuple[str, ...]:
         (
             "That intrathecal cytarabine is routine for canine CNS. Buildable from human and limited "
             "canine precedent; a full protocol is REAL_PATH, not CLOSABLE_NOW."
+        ),
+        (
+            "That stereotactic biopsy is free. The canine series it rests on reported adverse "
+            "events in 27% of dogs and a 5.2% case fatality from intracranial haemorrhage "
+            "(PMID:26664949). The route closes because tissue can be obtained before treatment, "
+            "at that stated cost."
         ),
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.",
     )

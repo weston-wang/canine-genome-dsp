@@ -147,36 +147,58 @@ def _arms() -> tuple[RouteArm, ...]:
         # SPECULATIVE, which correctly denies a durable-if-delivered verdict.
         RouteArm(
             route_tag="L11",
-            named_agent=(
-                "plasmapheresis or plasma exchange for hyperviscosity"
-            ),
-            exists_today=False,
-            precedent=(
-                ""
-            ),
-            requirement=(
-                "clearing the paraprotein fast enough to reverse hyperviscosity, and holding it cleared"
-            ),
-            falsifier=(
-                "viscosity and its clinical signs return after exchange"
-            ),
+        named_agent=(
+            "double filtration plasmapheresis to remove the circulating paraprotein that raises "
+            "the viscosity, alongside the cytoreduction that stops making it"
+        ),
+        exists_today=False,
+        precedent=(
+            "Double filtration plasmapheresis in a dog with multiple myeloma and hyperviscosity "
+            "syndrome, three treatments on days 0, 7 and 22, each producing a significant "
+            "(P<0.05) fall in serum total protein and in alpha-2 and gamma globulins, with "
+            "complete though temporary resolution of the hyperviscosity signs (PMID:26623375). "
+            "The counterfactual is recorded too: in a refractory canine myeloma managed with "
+            "verdinexor, bortezomib and tyrosine kinase inhibitors, the absence of plasmapheresis "
+            "among the available supportive options contributed to a fatal outcome from "
+            "persistent hyperglobulinaemia and hyperviscosity (PMID:40867733)."
+        ),
+        requirement=(
+            "holding serum viscosity below the threshold at which retinal, neurological and "
+            "cardiac signs appear, for as long as the clone keeps secreting"
+        ),
+        falsifier=(
+            "the resolution stays as temporary as the single published dog's was, so that "
+            "apheresis buys days between treatments rather than control, and the clone's "
+            "secretion rate outruns the removal rate achievable at a tolerable treatment "
+            "frequency"
+        ),
+
             milestone_name="hyperviscosity-durably-cleared",
         ),
         RouteArm(
             route_tag="L12",
-            named_agent=(
-                "renal replacement or targeted protection of the myeloma kidney"
-            ),
-            exists_today=False,
-            precedent=(
-                ""
-            ),
-            requirement=(
-                "preventing the renal failure the paraprotein causes"
-            ),
-            falsifier=(
-                "renal function declines at the same rate despite treatment"
-            ),
+        named_agent=(
+            "bortezomib to cut light-chain production at source, with sustained diuresis to keep "
+            "the tubular flow that prevents cast formation"
+        ),
+        exists_today=False,
+        precedent=(
+            "Bortezomib with dexamethasone controlled hyperglobulinaemia at doses at or above "
+            "1.45 mg/m2 in a dog with relapsed refractory multiple myeloma, with cumulative "
+            "haematological and gastrointestinal toxicity limiting prolonged use; verdinexor gave "
+            "the longest stable remission in the same dog, and second-line proteasome inhibitors "
+            "and tyrosine kinase inhibitors showed limited efficacy (PMID:40867733)."
+        ),
+        requirement=(
+            "reducing the filtered light-chain load enough that cast nephropathy does not kill "
+            "the dog while the marrow disease is still controllable"
+        ),
+        falsifier=(
+            "the cumulative toxicity that limited bortezomib in the published dog arrives before "
+            "the light-chain load falls, or the renal injury at presentation is already "
+            "established cast nephropathy that lowering production cannot reverse"
+        ),
+
             milestone_name="myeloma-kidney-protected",
         ),
     )
@@ -240,6 +262,13 @@ def what_the_multiple_myeloma_map_does_not_establish() -> tuple[str, ...]:
         (
             "That paraproteinemia complications are handled. Hyperviscosity, renal cast nephropathy and "
             "pathologic fracture are independent of kill margin and need their own supportive measures."
+        ),
+        (
+            "That hyperviscosity or myeloma kidney is closed. Both arms rest on single canine "
+            "cases -- one dog given three double-filtration plasmapheresis treatments with "
+            "complete but TEMPORARY resolution (PMID:26623375), and one dog in whom bortezomib "
+            "controlled hyperglobulinaemia until cumulative toxicity stopped it (PMID:40867733). "
+            "Two n=1 reports make a real path, not a closure."
         ),
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.",
     )

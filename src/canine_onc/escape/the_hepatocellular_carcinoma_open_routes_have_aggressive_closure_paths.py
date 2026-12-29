@@ -123,18 +123,28 @@ def _arms() -> tuple[RouteArm, ...]:
     arms.append(RouteArm(
         route_tag="L8",
         named_agent=(
-            "an agent directed at the hepatic tumour stroma"
+            "drug-eluting-bead transarterial chemoembolization, attacking the hepatic arterial "
+            "supply the tumour stroma depends on rather than the tumour cell"
         ),
         exists_today=False,
         precedent=(
-            ""
+            "DEB-TACE with cisplatin-loaded beads through a microcatheter into the left hepatic "
+            "artery of 4 clinically normal dogs: embolization succeeded in all 4 with no "
+            "clinically apparent abnormality, and cisplatin was undetectable in peripheral veins "
+            "afterwards, against trace amounts after hepatic arterial infusion (PMID:34866073). "
+            "The durability limit is in the same data: embolization persisted to 4 weeks in 2 of "
+            "4 dogs and only to 1 week in the other 2."
         ),
         requirement=(
-            "removing the stromal support the tumour depends on"
+            "collapsing the arterial supply that sustains the hepatic stromal niche for longer "
+            "than the tumour needs to re-recruit it"
         ),
         falsifier=(
-            "stromal targeting does not change tumour growth"
+            "the 1-week reperfusion seen in half the normal dogs is the rule in tumour-bearing "
+            "livers, so the stromal niche is re-supplied faster than repeat embolization can be "
+            "delivered"
         ),
+
         milestone_name="hepatic-stroma-targeted",
     ))
     arms.append(RouteArm(
@@ -157,18 +167,30 @@ def _arms() -> tuple[RouteArm, ...]:
     arms.append(RouteArm(
         route_tag="L12",
         named_agent=(
-            "an exposure technique that avoids the complications of the approach itself"
+            "catheter-directed arterial delivery in place of laparotomy, removing the exposure "
+            "and haemostasis that cause the harm rather than treating the bleeding"
         ),
         exists_today=False,
         precedent=(
-            ""
+            "DEB-TACE reached and embolized the target hepatic artery through a microcatheter in "
+            "4 of 4 dogs with no clinically apparent abnormality over a 4-week observation "
+            "(PMID:34866073), which is a route to the tumour that does not require opening the "
+            "abdomen or dividing hepatic parenchyma. The pharmacological alternative was tested "
+            "and failed: tranexamic acid before surgery in 30 dogs with haemoperitoneum against "
+            "25 controls did not reduce red-cell transfusion requirement, bleeding tendency, "
+            "hospitalisation or discharge rate, and the treated dogs received significantly more "
+            "intraoperative plasma (P=0.013) (PMID:29717984)."
         ),
         requirement=(
-            "reaching the tumour without the 54.3% intraoperative complication rate"
+            "reaching the tumour without the laparotomy whose exposure and haemostasis generate "
+            "the measured perioperative harm"
         ),
         falsifier=(
-            "complication rates are unchanged by the approach"
+            "catheter-directed delivery in a tumour-bearing liver carries its own access harm "
+            "(arterial injury, non-target embolization, hepatic infarction) at a rate no better "
+            "than the laparotomy it replaces"
         ),
+
         milestone_name="access-harm-reduced",
     ))
     return tuple(arms)
@@ -232,6 +254,14 @@ def what_the_hepatocellular_carcinoma_map_does_not_establish() -> tuple[str, ...
         (
             "That hepatic failure is handled. Supportive care covers the independent risk of liver "
             "failure in diffuse disease regardless of kill margin."
+        ),
+        (
+            "That catheter-directed delivery is proven in tumour-bearing livers. The DEB-TACE "
+            "precedent is 4 clinically NORMAL dogs, and embolization had already failed by one "
+            "week in 2 of the 4 (PMID:34866073). The pharmacological alternative for the "
+            "access-harm route was tested and did not work: tranexamic acid changed no bleeding "
+            "or transfusion endpoint in 30 dogs with haemoperitoneum against 25 controls "
+            "(PMID:29717984)."
         ),
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.",
     )

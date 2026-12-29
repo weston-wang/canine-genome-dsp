@@ -96,35 +96,55 @@ def _arms() -> tuple[RouteArm, ...]:
     arms.append(RouteArm(
         route_tag="L11",
         named_agent=(
-            "airway stabilisation alongside cytoreduction for a 10 cm mass"
+            "endoluminal tracheal stenting to hold the airway while cytoreduction and "
+            "radiotherapy act on the compressing mass"
         ),
         exists_today=False,
         precedent=(
-            ""
+            "Endoluminal self-expanding tracheal stents in dogs with tracheal collapse gave a "
+            "median survival of 502 days with 78% alive at 6 months and 60% at 1 year, against a "
+            "37% incidence of serious complications including granuloma formation, pneumonia, "
+            "material failure and stent migration (PMID:28291400). The device and the technique "
+            "exist in dogs; the indication does not, because collapse is intraluminal cartilage "
+            "failure and thyroid compression is an extrinsic mass."
         ),
         requirement=(
-            "keeping the airway open long enough for any anti-tumour treatment to act"
+            "keeping the airway patent for the weeks a definitive radiotherapy course needs, in a "
+            "dog whose obstruction is extrinsic rather than intraluminal"
         ),
         falsifier=(
-            "dogs still die of respiratory compromise before treatment can finish"
+            "a stent sized for intraluminal collapse cannot resist extrinsic compression from a "
+            "cervical mass, or the compressed segment lies above the stentable trachea, in which "
+            "case the airway cannot be held by this route at all"
         ),
+
         milestone_name="airway-held-open-through-treatment",
     ))
     arms.append(RouteArm(
         route_tag="L12",
         named_agent=(
-            "thromboprophylaxis directed at the competing cause of death"
+            "rivaroxaban, with or without clopidogrel, against the thrombotic deaths that "
+            "outnumber the cancer deaths in this population"
         ),
-        exists_today=False,
+        exists_today=True,
         precedent=(
-            ""
+            "Rivaroxaban at a median 1.2 mg/kg/day in 34 dogs, 85.3% of them on concurrent "
+            "clopidogrel, gave 76.5% survival to discharge with confirmed or suspected "
+            "thromboembolism in 20.6%; gastrointestinal bleeding occurred in 14.7%, exclusively "
+            "in dogs also receiving corticosteroids and mycophenolate, including one fatal event "
+            "(PMID:42750239). The veterinary consensus on monitoring these drugs records how thin "
+            "the evidence base still is (PMID:30654420)."
         ),
         requirement=(
-            "preventing the deaths from other causes that outnumber the cancer deaths"
+            "reducing the deaths from causes unrelated to the thyroid tumour, which in the source "
+            "cohort were 19 of 39 and carried a thrombosis hazard ratio of 2.73"
         ),
         falsifier=(
-            "mortality from unrelated causes is unchanged"
+            "antithrombotic prophylaxis shifts the cause of death rather than the rate, trading "
+            "thrombosis for the gastrointestinal haemorrhage that the published cohort saw in "
+            "14.7% of dogs on concurrent immunosuppression"
         ),
+
         milestone_name="competing-mortality-reduced",
     ))
     return tuple(arms)
@@ -190,6 +210,14 @@ def what_the_thyroid_carcinoma_map_does_not_establish() -> tuple[str, ...]:
         (
             "That airway obstruction is handled. Upper airway compression from large cervical "
             "masses can kill a dog with controlled tumour; it is an independent competing risk."
+        ),
+        (
+            "That the airway or the competing mortality is closed. The tracheal-stent precedent "
+            "is canine tracheal COLLAPSE, an intraluminal cartilage failure, not extrinsic "
+            "compression by a cervical mass, and it carried a 37% serious-complication rate "
+            "(PMID:28291400). The antithrombotic precedent is 34 dogs with immune-mediated "
+            "haemolytic anaemia, not thyroid carcinoma (PMID:42750239); the indication is a "
+            "transfer."
         ),
         "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE.",
     )

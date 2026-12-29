@@ -9814,3 +9814,30 @@ The general lesson, recorded as a limitation of the architecture rather than of 
 Tags L1–L10 are load-bearing (they encode the ten taxonomy axes in order) but tags past L10
 are not, and three separate layers resolved models by tag alone. Each has been changed to
 resolve by axis. A new layer should key on axis from the start.
+
+## Addendum (report 476): a 22-of-22 forward verdict is a conditional, not a closure
+
+Report 476 filled the twelve forward arms that reports 473–475 left empty, taking
+`durable_if_every_real_path_delivered` from 15 of 22 to 22 of 22. Read that narrowly.
+
+- **It is not a statement that any cancer is closed.** The registry verdict is unchanged at
+  43 CLOSED / 63 PARTIAL / 165 OPEN, and no cancer in this package is durable today. The
+  forward table answers *is there anything nameable pointed at this route*; the registry
+  answers *is this route closed*. Only the first moved, and a test pins the second.
+- **A result of this shape deserves suspicion and got it.** Twelve gaps found, twelve gaps
+  filled, a clean 22 of 22 is the fitting-artefact pattern this project has been caught in
+  before. The check against it is the spread: the per-cancer buckets take 14 distinct
+  (closable_now, real_path) pairs across 22 cancers, from 0/10 to 10/0.
+- **The evidence behind four arms is thin and said so.** Plasmapheresis and bortezomib for
+  myeloma rest on single canine cases; DEB-TACE rests on 4 clinically normal dogs, half of
+  whom had lost the embolization within a week.
+- **Two precedents are human** (radiation-induced lumbosacral plexopathy, the
+  pentoxifylline–tocopherol protocol) and **two are indication transfers** (a tracheal stent
+  validated for intraluminal collapse rather than extrinsic compression; a rivaroxaban cohort
+  of dogs with immune-mediated haemolytic anaemia rather than thyroid carcinoma).
+- A draft of report 476 recorded a gap of 22 further ungrounded arms. **That gap does not
+  exist**, and the mistake is instructive: the scan matched only `precedent=("...")` written
+  as a string literal, so every arm whose precedent is a module-level variable was counted as
+  empty. Checked against the `RouteArm` instances, zero arms have an empty precedent. The
+  lesson is the general one — a text scan that infers absence from the absence of one
+  spelling is not evidence, and this repository's own detectors exist because of it.
