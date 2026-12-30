@@ -3295,3 +3295,74 @@ brain ratio to the wrong paper; fixed.
 how delivery was settled) and new section 6a (what each model computes and how realistic it is).
 
 Tests: 832 pass; the scipy and matplotlib modules still cannot run here.
+
+
+---
+
+## 2026-12-30: the invading edge's unknowns swept by Monte Carlo
+
+The user: "when i hear measurement, to me that means finite outcomes which should be just a
+computational model and monte carlo". New module `core/edge_monte_carlo.py`, tests in
+`tests/core/test_edge_monte_carlo.py`; also section 0a of the consolidated report.
+
+The two "deciding measurements" named above are bounded unknowns, so they are swept here instead of
+waited on (`core/edge_monte_carlo.py`, 40,000 joint draws, fixed seed). Each draw runs the
+same margin model on all ten computed routes and asks whether the worst one is positive.
+
+| | Invading edge | Spinal fluid |
+|---|---|---|
+| Every route closes, all unknowns drawn | **89%** | **97%** |
+| Every route closes, growth pinned at the conservative 0.055/day bar | **68%** | **86%** |
+| Worst-route margin per day, median (5th to 95th) | +0.040 (-0.010 to +0.133) | +0.058 (+0.005 to +0.151) |
+
+This is the fraction of the plausible input space in which the inequality holds. It is not odds of
+ten years, and it does not replace the worst-case verdict in section 1; it says how much of the
+space that worst case occupies.
+
+**The priors, and which one carries the variance** (first-order share of the variance of the edge's
+worst margin; they do not sum to 100% because of interactions):
+
+| Unknown | Bounds | Shape | Grade | Share of variance |
+|---|---|---|---|---|
+| Unbound fraction in plasma | 0.018 to 0.026 | uniform | measured range | 2% |
+| Unbound brain-to-plasma ratio (Kp,uu) | 0.31 to 1 | log-uniform | mechanistic bound | 21% |
+| IC50 in the target cells, nM | 117 to 616 | log-uniform | measured range | 42% |
+| Days the IC50's effect accrues over | 3 to 6 | uniform | measured range | 12% |
+| Fraction of time on drug | 0.6 to 1 | uniform | judgement | 9% |
+| Net tumour growth, per day | 0.0095 to 0.055 | uniform | measured range | 7% |
+| Multiplier on the other agents' uncited kill rates | 0 to 2 | uniform | judgement | 0% |
+
+- **Unbound fraction in plasma.** Plasma protein binding of RGN3067 reported as 97.4-98.2% (PMID 38398008).
+- **Unbound brain-to-plasma ratio (Kp,uu).** Unbound brain:plasma ratio. Ceiling 1.0 is passive equilibrium for a compound that is not pumped (efflux ratio 0.61). Floor 0.31 is paxalisib's value, a confirmed non-substrate, used as the low end for the class of oral non-substrates; that 0.31 was NOT re-verified at source, so `floor_sensitivity()` repeats the run with the floor at 0.10. Consistent with the source's own finding that total brain equals total plasma. Log-uniform because the quantity is a ratio.
+- **IC50 in the target cells, nM.** IC50 in the target cells. Bounds are the lowest and highest values the source reports across six human glioblastoma lines (PMID 38398008). No canine histiocytic value exists; those cells are measured as highly sensitive to the class (vincristine about 3 nM, PMID 25715778), so the true value may lie BELOW this range, which would only help. Log-uniform because potencies are log-distributed.
+- **Days the IC50's effect accrues over.** Days over which an IC50's effect accrues. The source used 72 h for the established lines and 144 h for the patient-derived ones.
+- **Fraction of time on drug.** Fraction of time on drug. The exposure is already a time-average over twice-daily dosing, so this is only dose holds and missed doses. The model's 0.80 is uncited; 0.60-1.0 brackets it.
+- **Net tumour growth, per day.** Net tumour growth. Low end is the slowest regrowth implied by the canine cohort (PMID 19453368, range 0.0095-0.0344/day); high end is the model's deliberately conservative bar.
+- **Multiplier on the other agents' uncited kill rates.** Multiplier on the uncited kill rates of the carried-over agents (clodronate, hydroxychloroquine, anti-PD-1). 0 means they contribute nothing; 2 doubles them.
+
+**What dominates.** Potency in the target cells, then the unbound brain-to-plasma ratio. Plasma
+binding, which the earlier write-up called decisive, carries about 2%. The earlier "unbound fraction
+in brain homogenate" framing was imprecise: the acting concentration is Kp,uu x unbound plasma, so
+tissue binding cancels and what is unknown is Kp,uu, which transport bounds at 1.0 for a compound
+the pumps do not carry.
+
+**How much the answer leans on the least certain bounds** (edge, drawn growth / growth at the bar):
+
+- Kp,uu floor lowered from 0.31 to 0.10: 68% / 40%.
+- IC50 ceiling raised to twice the worst reported line (1,232 nM): 76% / 49%.
+
+So the result is conditional on canine histiocytic cells being no less sensitive than the least
+sensitive human glioblastoma line. The mechanism argues they are more sensitive (they die at about
+3 nM vincristine, PMID 25715778), but that is a different binding site on the same protein, not a
+measurement of this compound.
+
+**Not drawn, because no defensible range exists:**
+
+- **exposure in a dog relative to the mouse study.** No canine pharmacokinetics exist for RGN3067 and allometry from one mouse dose is not a range. It is also a design choice (the dose), not a fact of nature. Reported as a sweep over exposure multiples.
+- **kill-rate interference between drugs.** The arrest drug protecting cells from the mitotic poison has a direction but no published magnitude. Handled by the kill-first, hold-second schedule, not drawn.
+- **dordaviprone's kill rate.** No unbound tumour concentration and no canine-cell potency. It contributes zero here, which is conservative.
+
+| Exposure relative to the mouse study (10,000 draws each) | 0.5x | 1x | 1.5x | 2x |
+|---|---|---|---|---|
+| Growth drawn from its range | 66% | 90% | 96% | 99% |
+| Growth fixed at the 0.055 bar | 31% | 68% | 86% | 94% |
