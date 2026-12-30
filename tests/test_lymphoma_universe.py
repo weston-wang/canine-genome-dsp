@@ -1652,3 +1652,23 @@ def test_monte_carlo_over_the_bounded_unknowns():
     armoured, bare = M.run(n=800, seed=1, car_keep=1.0), M.run(n=800, seed=1, car_keep=0.0)
     for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back"):
         assert armoured[name]["share_closed"] > 0.98 and bare[name]["share_closed"] < 0.55
+
+
+def test_cart_exhaustion_floor_clears_the_closure_thresholds():
+    """Section M.40 -- the modelled prior for CAR-T kill kept under exhaustion, and the audit item that reports it."""
+    from canine_dsp import lymphoma_cart_exhaustion as X, lymphoma_unknowns_mc as M, lymphoma_standard_audit as A
+
+    assert X.UNARMOURED[0] == X.FLOOR and X.ARMOURED[0] == X.FLOOR          # armour credited only above the measured floor
+    assert X.ARMOURED[2] == 1.0 and X.UNARMOURED[2] < 1.0
+    for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back"):
+        for clonal in (False, True):
+            assert M.car_keep_threshold(name, clonal) < X.FLOOR, (name, clonal)
+    item = A.cart_exhaustion_item()
+    assert item.passes and item.grade == "TRANSFERRED"
+    for doi in ("10.1038/s41598-017-00462-8", "10.1158/1078-0432.CCR-20-1457", "10.1038/s41598-017-09444-2"):
+        assert doi in item.reason
+    r = M.run(n=1200, seed=3, car_keep="modelled")
+    for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back"):
+        assert r[name]["share_closed"] > 0.97
+        assert next(iter(r[name]["variance_share"])) != "CAR-T kill kept under exhaustion" or \
+            r[name]["variance_share"]["CAR-T kill kept under exhaustion"] < 0.05

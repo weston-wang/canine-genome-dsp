@@ -132,7 +132,9 @@ def unsourced_names(name: str) -> list:
 
 
 def run(n: int = 20000, seed: int = 20261230, car_keep: str | float = "prior") -> dict:
-    """Sample the joint prior `n` times. `car_keep`: "prior" (uniform 0..1), or a fixed number (1.0 armoured, 0.0 not)."""
+    """Sample the joint prior `n` times. `car_keep`: "prior" (uniform 0..1, the M.39 ignorance prior), "modelled" (the
+    triangular prior derived from measurement in `lymphoma_cart_exhaustion`, section M.40), "unarmoured" (the same, with no
+    armour credit), or a fixed number."""
     rng = np.random.default_rng(seed)
     out = {}
     for name in PROGRAMMES:
@@ -144,7 +146,7 @@ def run(n: int = 20000, seed: int = 20261230, car_keep: str | float = "prior") -
                  "target": 10 ** rng.uniform(np.log10(300.0), np.log10(1000.0), n),
                  "clonal": rng.random(n) < TP53_CLONAL_SHARE,
                  "tox": 10 ** rng.uniform(np.log10(TOX_SCALE_BOUNDS[0]), np.log10(TOX_SCALE_BOUNDS[1]), (n, na)),
-                 "car_keep": rng.uniform(0.0, 1.0, n) if car_keep == "prior" else np.full(n, float(car_keep))}
+                 "car_keep": _car_keep_draws(rng, n, car_keep)}
         closed = np.zeros(n, dtype=bool)
         worst = np.zeros(n)
         for i in range(n):
@@ -156,6 +158,16 @@ def run(n: int = 20000, seed: int = 20261230, car_keep: str | float = "prior") -
                      "median_worst_margin": float(np.median(worst)),
                      "variance_share": _variance_shares(name, draws, closed), "_draws": draws, "_closed": closed}
     return out
+
+
+def _car_keep_draws(rng, n: int, car_keep):
+    from . import lymphoma_cart_exhaustion as X
+    if car_keep == "prior":
+        return rng.uniform(0.0, 1.0, n)
+    if car_keep in ("modelled", "unarmoured"):
+        lo, mode, hi = X.ARMOURED if car_keep == "modelled" else X.UNARMOURED
+        return rng.triangular(lo, mode, hi, n)
+    return np.full(n, float(car_keep))
 
 
 def _eta2(x: np.ndarray, y: np.ndarray, bins: int = 10) -> float:

@@ -4,7 +4,7 @@ Branch-specific state, kept out of `CLAUDE.md` so that file can stay identical o
 before answering any "did we cover X / what's missing" question about lymphoma. Update it in the same
 session as any new result or user decision.
 
-## CURRENT ANSWER (2026-12-30, sections M.38 and M.39). Everything below this block is the dated history that led here.
+## CURRENT ANSWER (2026-12-30, sections M.38 to M.40). Everything below this block is the dated history that led here.
 
 Goal, in the user's words: "make sure every mechanism and every escape is closed by either real data or rigorous model, potency, toxicity etc all need to be considered"; "looking for 10+ years of durability"; "assuming early detection"; near-future agents count, theoretical ones do not.
 
@@ -15,6 +15,8 @@ Goal, in the user's words: "make sure every mechanism and every escape is closed
 - **Neither lineage closes on drugs obtainable today alone** (0 of 4 strata each). Sections M.24-M.29 and M.37, which said otherwise, rested on unsourced escape rates and two typed-in potencies and are superseded.
 - **Strata:** TP53 clonal at diagnosis or not (measurable at diagnosis; 25.6% of dogs), and the low or high end of the mutation-rate bracket.
 - **Brain** is closed by its own programme (radiation + intrathecal methotrexate; B +0.0726, T +0.0351 on today's agents). Not re-examined with sourced escape rates in M.38: that analysis covers the body compartment only.
+- **The deciding unknown is now modelled, not assumed (M.40; `lymphoma_standard_audit.cart_exhaustion_item()`, grade TRANSFERRED):** the share of CAR-T kill that survives immune exhaustion has a measurable proxy (specific lysis of PD-L1-high over PD-L1-low targets by the same product), and it is measured. An UNARMOURED anti-CD19 4-1BB-zeta CAR keeps 60-90% of its lysis against PD-L1-transduced targets (Rupp 2017, doi 10.1038/s41598-017-00462-8). PD-1 blockade by antibody, shRNA or dominant-negative receptor restores function (Cherkassky 2016, doi 10.1172/JCI83092). The armoured construct in patients enrolled FOR PD-L1-positive lymphoma gives ORR 58.8% / CR 41.2%, inside the range of plain CD19 CAR-T in unselected patients (Liu 2021, doi 10.1158/1078-0432.CCR-20-1457). Transferred to the dog as a FLOOR of 0.60. The thresholds were 2.5% and 26% (B-cell) and 28% and 45% (T-cell), so **the floor clears all four: the exhaustion armour buys margin, not the verdict.** With the modelled prior both programmes close in 99.6% and 99.7% of the sampled space.
+- **New binding condition (M.40):** the toxicity loads. At the measured floor and the pessimistic corner of everything else, the programmes tolerate the catalogued loads multiplied by at most about 1.24 in TP53-clonal dogs (1.53 for the T-cell programme in TP53 wild-type, and the B-cell programme holds past 2 there). Doubling the load of cytarabine infusion alone, or of the graft alone, breaks closure in TP53-clonal dogs.
 - **The unknowns, swept by Monte Carlo (M.39; `lymphoma_standard_audit.unknowns_monte_carlo()`):** over stated priors on the six unsourced escape rates, the toxicity loads, the mutation-rate inputs, TP53 status and CAR-T performance under exhaustion, today's drugs close B-cell in 35% of the sampled space and T-cell in 7% (0% of TP53-clonal dogs in either). With the CAR-T programmes: B-cell 94%, T-cell 77%; 99.6% and 99.99% if the exhaustion armour works fully; 49% and 35% if it does not work at all. The single unknown that decides it is the share of CAR-T kill that survives immune exhaustion. Decidable form: B-cell closes if the CAR-T keeps at least 26% of its kill against exhausted-state cells (2.5% in TP53 wild-type dogs); T-cell needs 45% (28%). This is a sensitivity statement over a prior, not odds for a dog (CLAUDE.md rule 12).
 - **Still without backing, stated plainly:** (toxicity loads and the six escape rates are now swept in M.39 rather than left open; the items here are what M.39 did not sweep) the toxicity budget fractions (judgement; events are cited, fractions are not derived); six escape rates with no source (handled as a tolerance: both programmes stay closed up to a rate of 0.1 per cell); the loss-of-function target size in the gene-loss derivation (300-1,000 bases, an approximation); `potency_grade()` still reads the first word of a hand-written string.
 - **Removed 2026-12-30** as stale and regenerable: `LYMPH_NODE_CLOSING_COMBINATION.md` (first-pass 26-agent result; `lymphoma_coverage_ledger.program_report`), `LYMPH_NODE_ESCAPE_CONFIRMATION.md` (output of `lymphoma_joint.escape_matrix`). Both remain in git history. `LYMPH_NODE_DURABLE_RESPONSE.md`, `LYMPH_NODE_COVERAGE_LEDGER.md` and `LYMPH_NODE_PLAIN_LANGUAGE.html` carry a superseded banner. The `PRIOR_ART`, `UNIVERSE` and `universe/SWEEP_*` files are literature records and stand.
@@ -701,7 +703,7 @@ The user: "when i hear measurement, to me that means finite outcomes which shoul
 
 **Share of the sampled space in which the programme closes.**
 
-| programme | all draws | TP53 wild-type | TP53 clonal | armour works fully | armour does nothing |
+| programme | all draws (M.39 ignorance prior) | TP53 wild-type | TP53 clonal | armour works fully | armour does nothing |
 |---|---|---|---|---|---|
 | B-cell, today's four drugs | 34.8% | 46.6% | 0% | same | same |
 | B-cell + tandem CD19/CD20 CAR-T | 93.8% | 97.6% | 82.9% | 99.6% | 48.6% |
@@ -724,3 +726,43 @@ The user: "when i hear measurement, to me that means finite outcomes which shoul
 So the open question has reduced to one bench measurement: kill rate of the armoured CAR-T against PD-L1-high target cells relative to PD-L1-low, in vitro. Above the threshold the programme closes across the rest of the unknown space; below it, it does not.
 
 **Today's drugs do not close under any reading of the unknowns in TP53-clonal dogs** (0 of about 5,100 draws for each lineage). That part of M.38 is robust, not an artefact of pessimistic rates.
+
+
+## M.40 (2026-12-30) The deciding unknown, modelled: CAR-T kill kept under immune exhaustion
+
+The user: "how much car-t needs to be modeled too, again, look for forward path if it dosent clear the threshold". So the one unknown M.39 left as a 0-to-1 ignorance prior is replaced by an estimate from measurement. Code: `src/canine_dsp/lymphoma_cart_exhaustion.py` (every figure and its citation); audit item `lymphoma_standard_audit.cart_exhaustion_item()`; test `test_cart_exhaustion_floor_clears_the_closure_thresholds`.
+
+**This was a rule-14 failure, not an absence of data.** "How much kill survives exhaustion" has an operational proxy that has been assayed: specific lysis of PD-L1-HIGH target cells divided by specific lysis of PD-L1-LOW targets, same product, matched effector:target ratio.
+
+| source | what it measures | value |
+|---|---|---|
+| Rupp 2017, Sci Rep 7:737, doi 10.1038/s41598-017-00462-8 (PMID 28389661) | anti-CD19 4-1BB-zeta CAR-T (same costimulatory design as the catalogue's constructs) on CD19+ K562 with and without transduced PD-L1, 18 h | 10-40% reduction in specific lysis, i.e. **0.60-0.90 kept**, unarmoured; degranulation down ~15% (0.85 kept); PD-1 disruption raised killing of PD-L1+ targets (p=0.03) and cleared PD-L1+ xenografts 6/6 against 1/6 |
+| Cherkassky 2016, J Clin Invest 126:3130, doi 10.1172/JCI83092 (PMID 27454297) | PD-1 blockade by antibody, shRNA, or dominant-negative receptor | restores CD28-CAR effector function; direction only, fixes the SIGN (armoured >= unarmoured) |
+| Liu 2021, Clin Cancer Res 27:473, doi 10.1158/1078-0432.CCR-20-1457 (PMID 33028589) | the armoured construct itself: CD19 CAR with a PD-1/CD28 switch receptor, phase Ib, 17 patients enrolled FOR PD-L1-positive lymphoma | ORR 58.8%, CR 41.2%, inside the ORR 52-83% / CR 40-58% of plain CD19 CAR-T in UNSELECTED patients (the trials the 0.35/day kill is calibrated on): outcome ratio about 1 |
+| Maekawa 2017, Sci Rep 7:8951, doi 10.1038/s41598-017-09444-2 (PMID 28827658) | DOG. c4G12, canine-chimerised anti-PD-L1 | dog PBMC activation in vitro; objective responses 1/7 oral melanoma, 1/2 sarcoma: the brake and its release both work in the dog |
+| Goodman 2026, Mol Ther 34:2276, doi 10.1016/j.ymthe.2025.12.010 (PMID 41376156) | DOG. First-in-canine anti-CD20 CAR-T | canine 4-1BB-CD3zeta: CD20-negative outgrowth, no persistence. HUMAN 4-1BB-CD3zeta in canine cells killed better and expanded CD8 more, via FcepsilonRgammaI/Syk-NF-kB. The canine failure on record is PERSISTENCE, not checkpoint drag |
+
+**One reading that had to be refused.** Rupp's in vivo contrast (1/6 against 6/6 clearance) is tempting to read as "kill kept near zero without the armour". It is not: it is what a 10-40% de-rating does to an OUTCOME when the margin is thin, which is exactly the quantity this model computes. Reading it as a kill fraction would double-count the margin arithmetic.
+
+**Transfer to the dog, stated (rule 15).** Transferred property: the RATIO of kill against PD-L1-high to PD-L1-low targets. Not an absolute kill rate, not the human product's dose, binding or persistence. What differs: species of T cell and of PD-L1. Direction: the canine pair is functional and blockable, and the canine failure on record is persistence, so there is no argument the brake is harder in dogs. Transferred as a FLOOR of 0.60 (the worst human value), never as a central estimate.
+
+**Prior used, replacing uniform 0 to 1:** armoured, triangular on [0.60, 1.00] with mode 0.85; unarmoured, triangular on [0.60, 0.90] with mode 0.75.
+
+**Result: the floor clears every threshold.**
+
+| programme | threshold, TP53 wild-type | threshold, TP53 clonal | measured floor |
+|---|---|---|---|
+| B-cell + tandem CAR-T | 2.5% | 25.8% | 60% |
+| T-cell + dual CAR-T + add-back | 27.8% | 45.4% | 60% |
+
+Share of the sampled space that closes under the modelled prior: B-cell 99.6% (100% TP53 wild-type, 98.3% clonal), T-cell 99.7% (99.98% / 99.0%). Under the UNARMOURED prior: 99.6% and 99.5%. At the flat floor of 0.60: 99.6% and 96.9%. So the exhaustion armour is no longer load-bearing; it buys margin. CAR-T kill under exhaustion now explains at most 1% of the remaining variance.
+
+**What the binding condition became.** Toxicity loads. At the measured floor and the pessimistic corner of the rest, the programmes tolerate the catalogued loads multiplied by at most **1.24** (B-cell, TP53-clonal) and **1.24** (T-cell, TP53-clonal); 1.53 for the T-cell programme in TP53 wild-type, and the B-cell programme holds past 2 there. Doubling one agent's load alone breaks the TP53-clonal case for cytarabine infusion (both programmes) and for the graft (both programmes). Those fractions are still judgement anchored on cited adverse-event rates, so this is where the next sourcing pass should go.
+
+**Forward paths, recorded even though the threshold is cleared** (the dog-specific risk is persistence, so these matter if the floor is wrong in the dog). All in `lymphoma_cart_exhaustion.FORWARD_PATHS`.
+
+1. **Human 4-1BB-CD3zeta signalling domain in the canine CAR.** NEAR-FUTURE, built and tested in dogs and a canine xenograft (doi 10.1016/j.ymthe.2025.12.010). Addresses the failure actually observed in the first-in-dog trial.
+2. **Canine anti-PD-L1 antibody (c4G12) given with the CAR-T.** EXISTS TODAY in dogs as a pilot-study agent (doi 10.1038/s41598-017-09444-2). Removes the PD-1/PD-L1 part of the brake from outside the construct, so it does not depend on the armour. Partial: the exhaustion escape also covers regulatory cells and TGF-beta, and the dog response rate was 2/9.
+3. **CRISPR disruption of PD-1 in the product.** NEAR-FUTURE; human cells in vitro and xenograft (doi 10.1038/s41598-017-00462-8). A second route to the armoured prior if the switch receptor cannot be built for the dog.
+
+None is THEORETICAL. Sources: PubMed.

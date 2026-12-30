@@ -1156,6 +1156,33 @@ def unknowns_monte_carlo(n: int = 20000) -> dict:
     return out
 
 
+def cart_exhaustion_item() -> Item:
+    """Section M.40: the unknown that M.39 said decides both programmes is no longer an ignorance prior. The measurable proxy
+    (specific lysis of PD-L1-high over PD-L1-low targets by the same product) has been measured; the floor it supports clears
+    both closure thresholds, so the exhaustion armour buys margin rather than the verdict."""
+    from . import lymphoma_cart_exhaustion as X
+    from . import lymphoma_unknowns_mc as M
+    thr = {name: {"TP53 wild-type": M.car_keep_threshold(name, False), "TP53 clonal": M.car_keep_threshold(name, True)}
+           for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back")}
+    worst = max(v for d in thr.values() for v in d.values() if v is not None)
+    passes = X.FLOOR > worst
+    return Item("CAR-T kill kept under immune exhaustion", "TRANSFERRED" if passes else "OPEN", passes,
+                f"M.39 swept this 0 to 1 because nothing placed it. Its measurable proxy is specific lysis of PD-L1-HIGH "
+                f"target cells over PD-L1-LOW targets by the same CAR-T product, and that is measured: an UNARMOURED "
+                f"anti-CD19 4-1BB-zeta CAR keeps {X.UNARMOURED[0]:.2f} to {X.UNARMOURED[2]:.2f} of its lysis against PD-L1 "
+                f"transduced targets (Rupp 2017, doi 10.1038/s41598-017-00462-8), PD-1 blockade by antibody, shRNA or "
+                f"dominant-negative receptor restores function (Cherkassky 2016, doi 10.1172/JCI83092), and the armoured "
+                f"construct itself gives ORR 58.8% / CR 41.2% in patients ENROLLED for PD-L1-positive lymphoma, inside the "
+                f"range of plain CD19 CAR-T in unselected patients (Liu 2021, doi 10.1158/1078-0432.CCR-20-1457). "
+                f"Transferred to the dog as a FLOOR of {X.FLOOR:.2f}: the canine PD-1/PD-L1 pair is functional and blockable "
+                f"(c4G12, doi 10.1038/s41598-017-09444-2) and the canine failure on record is persistence, not checkpoint "
+                f"drag (doi 10.1016/j.ymthe.2025.12.010). The thresholds this must clear are "
+                f"{', '.join(f'{k} {s} {v:.0%}' for k, d in thr.items() for s, v in d.items() if v is not None)}; the worst "
+                f"is {worst:.0%}, so the floor clears every one. The armour is therefore NOT load-bearing for closure. "
+                f"Binding condition now: the toxicity loads, which may not exceed about 1.24x the catalogued values in "
+                f"TP53-clonal dogs (section M.40)")
+
+
 def t_cell_programme_item() -> Item:
     """The corrected T-cell closing programme as its own pass/fail line (section M.37), with every alternative recomputed live."""
     base = sequential_stacking("T")
@@ -1202,7 +1229,7 @@ def failing() -> list:
     out += [i for i in lawful_brain_items() if not i.passes]
     for extra in (cns_seeding_item(), sustained_additivity_item(), emergence_is_not_an_uncovered_escape(), multi_escape_item(),
                   depth3_item(), escape_correlation_item(), reachable_depth_item(),
-                  sequential_stacking_item(), sourced_rate_closure_item(), t_cell_programme_item(),
+                  sequential_stacking_item(), sourced_rate_closure_item(), cart_exhaustion_item(), t_cell_programme_item(),
                   t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item()):
