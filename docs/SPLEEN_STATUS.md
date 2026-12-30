@@ -20,30 +20,28 @@ answering "is everything covered").
 This file is a dated ledger; later sections correct earlier ones. This block is the current state.
 Where an earlier section disagrees with it, this block wins.
 
-**Verdict.** 15 escape routes at 6 body sites: no cell open, 2 partly closed (bleeding in the brain,
-bleeding at the heart). 13 conditions, 10 met. `hsa_standard_audit.failing()` returns **one** input:
-the residual tumour burden after splenectomy, which is assumed and decides whether whole-animal
-growth is slow enough for the kill margins to hold.
+**Verdict (latest, `hsa_toxicity.closing_programmes()`).** Toxicity is now a hard gate; before
+2026-12-30 it was not, and the recorded plan fails it. Four programmes were run through both gates
+(kill margin, and a toxicity budget of 0.33 chance of a dose-limiting event per organ per phase):
 
-**The margins, on sourced numbers only** (`hsa_input_ledger`): at canine exposure the drug pair
-delivers 64% of the growth arrest measured in canine tumorgrafts; the vaccine adds 0.030/day on
-clones it can see. Against the growth bar in use (0.055/day) the worst vaccine-visible clone nets
-**-0.010/day** (shrinks). The plan closes for any growth up to **0.0839/day** (doubling time 8.3
-days); the data allow 0.018 to 0.143/day. A vaccine-invisible clone is slowed by the pair but not
-shrunk (+0.020/day); it is closed in the ledger by the antibody arm, natural killer cells and the
-doxorubicin and eBAT log-kills, which the engine does not simulate.
+| programme | toxicity gate | vaccine-visible clone shrinks | vaccine-invisible clone shrinks |
+|---|---|---|---|
+| A. plan as recorded (vaccine + kinase pair for a year) | **fails**: marrow 0.84, kidney 0.84 | 0.94 (0.36 if the pair blunts the vaccine) | 0.00 |
+| B. A plus low-dose oral chemotherapy | **fails**: marrow 0.89, kidney 0.90 | 1.00 (0.58 if blunted) | 0.00 |
+| C. low-dose oral chemotherapy replaces the kinase pair | passes | 0.988 | 0.00 |
+| D. C plus the macrophage activator given with the chemotherapy block | passes | **0.9996** | **0.76** |
 
-**Over the unknowns, with growth taken from published data** (`hsa_input_ledger.evidence_based_monte_carlo`):
-the growth rate implied by survival after surgery alone centres on 0.091/day, not 0.055. On that
-prior the plan as it stood holds in **59%** of the space. Adding continuous low-dose oral
-chemotherapy to the kinase-pair year raises that to **83%** (62% if it adds nothing to the pair,
-99% if the two act independently). Sections "Joint Monte Carlo" and "Evidence-based growth prior"
-at the end.
+Programme D is the current forward path. Shares are over the whole growth range (0.018-0.143/day):
+every effect is carried as a time ratio from a dog trial, so the growth rate cancels. Not closed
+outright: one corner (+0.06 of the growth rate) and a quarter of the space for a vaccine-invisible
+clone remain. 15 routes at 6 sites, 2 partly closed (bleeding in the brain, at the heart) as before.
 
 | earlier statement in this file | status now |
 |---|---|
 | "no input fails" / `failing()` is empty (standard audit; "is the decade covered"; coverage verification) | superseded: one input fails, see "Unsourced inputs" at the end |
 | 0.055/day "independently reproduces the 48-day surgery-alone median" | superseded: only at the engine's default starting burden; published data centre on 0.091/day |
+| "holds in 59% / 83%" (earlier the same day) | superseded: those draws took vaccine strength independently of growth; the trials fix the ratio. See "Toxicity gate and forward path" |
+| condition C11 (organ axes) "MET by a sequencing rule" | superseded: the kinase-pair year fails the toxicity gate |
 | the growth bar is conservative by 1.06x-4.26x | superseded: 1.00x-4.26x, and the range rests on the assumed residual |
 | required second-drug effect 0.0225/day, headroom 4.9x-6.3x | superseded: 0.025/day needed against 0.035/day delivered, headroom 1.4x (2.8x on the looser reading) |
 | doxorubicin disease-free interval 133 days | superseded: 126 days (133 is survival) |
@@ -1175,3 +1173,70 @@ help).
 **Verdict.** It does not close outright. It closes if the pair and the low-dose regimen act
 independently; whether they do is now the second-largest unknown after growth. A vaccine-invisible
 clone still grows under both (median +0.012/day against +0.030 on the plan alone).
+
+## Toxicity gate and forward path (2026-12-30)
+
+The user: "the toxicity budget should have been there as a constraint right? the therapy cant kill
+the patient"; "didnt i tell you to go find the forward path if it doesnt close"; and, of naming a
+measurement that would settle something: "thats exactly the kind of think i told you to not do,
+instead do computational model and close all possible outcome". Module `hsa_toxicity`.
+
+**Was toxicity a constraint? No.** Each agent was checked alone. The combined check was a written
+sequencing rule (condition C11) and no function could reject a programme for it. So a programme
+could be reported as closing while over budget, and was.
+
+**The gate.** A load is the chance of a dose-limiting (grade 3 or worse) event on an organ axis
+during a phase, derived from the trial's own count: a Beta posterior for a finite course, a
+constant-hazard posterior on events per dog-day for chronic dosing, projected to the phase length.
+Agents on one axis combine as independent hazards inflated by a factor swept 1 to 2. Budget 0.33
+per axis per phase, the 3+3 rule the cited canine dose-finding trials used.
+
+| agent | axis | count | source |
+|---|---|---|---|
+| eBAT, one cycle | acute hypotension | 4 of 23 | Borgatti 2017, PMID 28193671 |
+| eBAT, one cycle | liver | 2 of 23 | same |
+| doxorubicin | heart | 20 of 494 | Hallman 2019, PMID 30697816 |
+| lomustine | liver | 11 of 179 (7 died) | Kristal 2004, PMID 14765735 |
+| kinase pair | marrow; kidney | 0 in 68 dog-days | Wei 2022, PMID 36590793 |
+| low-dose oral chemotherapy | marrow; kidney | 0 in about 7,000 dog-days | Lana 2007; Elmslie 2008, PMID 18976288 |
+| low-dose oral chemotherapy | bladder | 1 in about 7,000 dog-days | Elmslie 2008 |
+| checkpoint antibody | immune-mediated | 3 in about 4,300 dog-days | Chon 2026, PMID 42247661 |
+| **no count found:** doxorubicin alternating lomustine | marrow | swept 0-0.5 | Moore 2017 abstract has none |
+| **no count found:** macrophage activator | systemic inflammation | 0 of 16 assumed | Vail 1995 abstract has none |
+
+**Why the kinase-pair year fails.** Zero events in four laboratory dogs over 17 days is 68 dog-days.
+Projected to 365 days the expected chance of a dose-limiting event is 0.84 on each of marrow and
+kidney. That is absence of data, not evidence of harm, but a hard budget cannot be passed on
+absence. Adding low-dose chemotherapy on top (programme B) makes it 0.89.
+
+**How effects are carried, and why growth cancels.** Every efficacy figure for this disease is a
+time ratio from a dog trial, and time to an event scales inversely with net growth. So each agent
+is a share of the growth rate: vaccine kill 0.42-0.58 (0.42 = 1 - 136/235 from the eVim trial
+medians; 0.58 = 0.030/0.0515), its add-on levers x1.0-1.4, low-dose chemotherapy arrest 0.52-0.66,
+macrophage activator kill = 1 - hazard ratio with HR about 0.45 (from P = 0.029 in 32 randomised
+dogs; the abstract gives no medians). The margin then has the same sign at every growth rate. The
+earlier 59% / 83% figures drew vaccine strength independently of growth, which the trials do not
+support.
+
+**Classes searched for the forward path.** Macrophage activator (L-MTP-PE): randomised positive
+trial in this disease, effect derivable, antigen-independent, so it is the one agent that acts on
+a vaccine-invisible clone; given as in its trial, with the chemotherapy block, which also keeps it
+off the checkpoint antibody's axis; losartan is dropped because it blocks the monocytes this agent
+needs. Thalidomide: 15 dogs, median 172 days, uncontrolled; usable as a second brake. Systemic
+radionuclide, oncolytic virus, cytokine agents: real, but no effect size in this disease from
+which a ratio can be derived, so not counted. Propranolol and toceranib: negative trials.
+
+**What remains open, named.**
+1. The worst corner: low-dose arrest at its 52% floor, vaccine at its 0.42 floor, levers adding
+   nothing, every added agent fully redundant. Net there is +0.06 of the growth rate (regrowth 16
+   times slower than untreated). It is 0.04% of the space. It closes if any one of four things is
+   true (`what_closes_the_worst_corner()`); no combination closes it as stated because the corner
+   assumes added agents do nothing.
+2. A vaccine-invisible clone shrinks in 76% of the space under D, 0% under A-C. The remainder is
+   closed only by the antibody arm and the chemotherapy log-kills, which are not simulated.
+3. Programme D applies the macrophage activator's trial-wide effect as if it persisted; the trial
+   gave eight weeks. Repeating courses has no toxicity count.
+4. The low-dose regimen must run while the margin is negative, which is years, not the six months
+   trialled. Per-year loads pass (bladder 0.10); three years cumulates to about 0.26 on bladder.
+5. If the vaccine does not work at all, no real combination holds this tumour for ten years: every
+   other agent here is a brake or a finite course.
