@@ -12,11 +12,16 @@ bounded target.
 **Question.** Can a therapy hold for ten or more years against every mechanism and every escape
 route, at every site the disease occupies?
 
-**Answer: yes, at the stated bar.** All 16 enumerated escape routes close at every occupied site,
-with computed worst-case margins of **+0.59/day** in invaded brain and **+0.61/day** in the
-leptomeninges, against a growth bar set 1.6–5.8× harder than the clinical data requires. All 22 live
-inputs pass the standard; none fails. Potency and toxicity are both priced. The output is a
-checklist, not a probability.
+**Answer (corrected 2026-12-30): not yet, at the stated bar.** Coverage holds: all 16 enumerated
+escape routes have a named closing agent and none of those agents is theoretical. The computed
+inequality does not hold. With the induction agent's kill rate derived from its own source, the
+worst-case margin is about **−0.014/day** in invaded brain (range −0.025 to +0.011) and
+**+0.004/day** in the leptomeninges (range −0.007 to +0.029): about zero, where +0.59 and +0.61 were
+reported before. The earlier figures read total drug as free drug and a 144-hour assay as 72 hours.
+Of 29 graded inputs, 21 pass, 2 are contradicted by their own source and 6 are hand-set constants
+with no citation. The full programme does not fit the toxicity budget as a concurrent set; a phased
+kill-then-hold schedule does. The output is a checklist, not a probability, and the checklist is
+not complete. The deciding measurement is the unbound fraction of RGN3067 in brain tissue.
 
 ---
 
@@ -24,11 +29,11 @@ checklist, not a probability.
 
 | | Full programme | Licensed drugs only |
 |---|---|---|
-| All 16 escape routes closed | **yes** | **yes** — 3 by margin, 12 structurally, 1 gated, 0 open |
-| Worst computed margin, invaded brain | **+0.59 / day** | not computed |
-| Worst computed margin, leptomeninges | **+0.61 / day** | not computed |
+| All 16 escape routes have a closing agent | **yes** | **yes** — 3 by margin, 12 structurally, 1 gated, 0 open |
+| Worst computed margin, invaded brain | **about −0.014 / day** (−0.025 to +0.011); was +0.59 | not computed |
+| Worst computed margin, leptomeninges | **about +0.004 / day** (−0.007 to +0.029); was +0.61 | not computed |
 | Drugs used | 11 available today + 3 near-future, **0 theoretical** | 11 available today |
-| Live inputs failing the standard | **0 of 22** | 0 of 22 |
+| Graded inputs not passing | **8 of 29** (2 contradicted by source, 6 uncited constants) | same audit |
 | Items previously mis-reported as open | 9, each now graded and guarded | same |
 | Growth bar beaten | 0.055 / day | same |
 
@@ -49,9 +54,10 @@ seven classes, every one of them represented among the compounds that kill all t
 histiocytic-sarcoma cell lines. Two closed on assessment (topoisomerase inhibitors, defeated by
 efflux and by division-gating; anthracyclines, whose potency *clears* achievable canine exposure and
 which fail instead on the cumulative cardiac ceiling). Five stayed open. The most consequential is
-**XPO1 / nuclear-export inhibition**, which contains **verdinexor (Laverdia-CA1) — licensed for dogs,
-oral, labelled until progression** — the only agent in any class here that is at once licensed in the
-target species, orally dosed and indefinitely scheduled; selinexor, its sibling, kills all ten canine
+**XPO1 / nuclear-export inhibition**, which contains **verdinexor (Laverdia-CA1) — conditionally licensed for dogs
+and oral; its label is silent on duration** (the earlier "labelled until progression" was retracted
+on re-check, see below), so it is licensed in the target species and orally dosed but not
+established for indefinite use; selinexor, its sibling, kills all ten canine
 lines at 5 µM and has measured brain:plasma of 0.60–0.72 across three species at an intact barrier.
 A sibling branch of this project had already done that pharmacology; this case's universe had never
 listed the class.
@@ -274,7 +280,7 @@ definition**, so a drug concentration measured there answers the access question
 |---|---|---|
 | Non-enhancing tumour, 400 mg (lowest single patient) | 65 nM | 1.6× |
 | Non-enhancing tumour, 400 mg (median) | 170 nM | 4.2× |
-| Non-enhancing tumour, 600 mg (median) | 634 nM | 15.8× |
+| Non-enhancing tumour, 600 mg (median) | 693 nM | 17.3× |
 | CSF, 900 mg | 374 nM | 9.4× |
 | Enhancing tumour, 900 mg | 2152 nM | 54× |
 
@@ -314,21 +320,24 @@ no closure reads.
 
 | Quantity | Value | Grade |
 |---|---|---|
-| **Access behind an intact barrier** | ribociclib 65–634 nM unbound in non-enhancing tumour vs a 40 nM target | **measured in the compartment at issue, in the matching genotype** |
+| **Access behind an intact barrier** | ribociclib 65–693 nM unbound in non-enhancing tumour vs a 40 nM target | **measured in the compartment at issue, in the matching genotype** |
 | Microtubule-class potency in canine HS | IC50 1.77–2.69 ng/mL, 4 canine lines | measured, right species and disease |
 | CDK4/6 dependency in canine HS | CDKN2A down, Rb preserved, growth inhibited in every canine histiocytic line | measured, right species and disease |
 | PI3K-axis potency | duvelisib IC50 287 nM in the responsive subgroup | measured, right species and disease |
 | Deletion frequency | 62.8% of canine HS | measured, right species and disease |
 | ctDNA monitoring | canine PTPN11 plasma assay, 91% detection, 98.8% specific | measured, right species and disease |
-| Induction kill rate | 1.17/day | derived from a measured IC50 (616 nM, worst line) and a measured brain Cmax (20 µM) |
+| Induction kill rate | about 0.06/day (0.05–0.10) | **corrected 2026-12-30, was 1.17/day.** Derived from the worst-line IC50 (616 nM, a 144-hour assay) and the unbound exposure: 20 µM is total drug at 97.4–98.2% protein binding |
 | Growth bar | 0.055/day | derived from canine-HS regrowth; 1.6–5.8× harder than the clinical data requires |
 | MTAP-deficient vulnerability to PARP inhibition | more vulnerable to olaparib in vivo; MTAP re-introduction reduces sensitivity | measured, matching genotype, transferred species |
 | Target identity human→dog | ERK2 100%, PI3Kα 99.81%, PRMT5 99.37%, ClpP catalytic core 98.41%, β-tubulin 98.42% | computed from real sequences |
 | Second-primary rate | calibrated to observed canine-HS recurrence | derived from measured |
 
-**Robustness of the number carrying the most weight:** closure needs ≥0.10/day; the derived induction
-rate is 1.17/day and still closes at **0.89% of the measured brain exposure** — a 112× cushion on the
-species transfer.
+**Robustness of the number carrying the most weight (corrected 2026-12-30):** there is no cushion.
+The derived induction rate is about 0.06/day against a 0.055/day growth bar, so the worst-route
+margin is about −0.014/day in invaded brain (range −0.025 to +0.011) and +0.004/day in CSF (range
+−0.007 to +0.029). The earlier 1.17/day and "112× cushion" read total drug as free drug and a
+144-hour assay as 72 hours. The deciding measurement is the unbound fraction of RGN3067 in brain
+tissue. `standard_audit.failing()` now lists the inputs that lack backing.
 
 ---
 

@@ -3199,3 +3199,50 @@ kill rate. Paxalisib has no potency of its own anywhere in the model.
   that margin is about zero.
 - Not corrected in code in this commit: `pkpd.PARAMS['rgn3067']`, `PARAMS['tng908']`, a per-drug
   assay length, the 0.021 provenance label, 634 → 693, the paxalisib potency, and the A13 wording.
+
+---
+
+## 2026-12-30 (latest): the code now carries the verified values
+
+The two earlier sections of this date corrected the record in prose only. This one corrects the code,
+so the model's own output and `standard_audit.failing()` agree with the reference check.
+
+**What changed in the computation**
+
+| Input | Was | Now | Source |
+|---|---|---|---|
+| Assay length | 3 days for every drug | per drug: vincristine 2 d, PRMT5 inhibitor 7 d, RGN3067 6 d, others 3 d | each drug's own paper |
+| RGN3067 exposure | 20 µM read as free drug in brain | 20 µM total, 1.8–2.6% unbound, read at the time-average | PMID 38398008 |
+| RGN3067 derived kill | 1.17/day | 0.063/day (0.046 to 0.102) | computed |
+| PRMT5 inhibitor IC50 | 10 nM "class value" | 20 nM, TNG456, 7-day assay | PMID 42150143 |
+| Ribociclib 600 mg median | 634 nM | 693 nM (68–2345) | PMID 41206763 |
+| Paxalisib potency | inherited the microtubule agent's potency | its own constant (0.15/day, uncited, flagged) | bug fix |
+| 0.021 brain access | labelled measured unbound | relabelled: second-hand total ratio, normal rat brain; value unchanged | PMC6128565 |
+| Efflux (route A13) | "measured present / elevated" | expressed, not functional at baseline | PMID 25715778 |
+
+**What the model now says**
+
+- Worst-route margin, full programme: **−0.014/day** in invaded brain (range −0.025 to +0.011) and
+  **+0.004/day** in CSF (range −0.007 to +0.029). It was +0.59 / +0.61. The range comes from
+  `core.microtubule_route.derived_margin_range()`.
+- `standard_audit.failing()` returns **8 of 29** graded inputs, where it returned none of 22:
+  2 contradicted by their own source (RGN3067 exposure, the 0.021 access figure) and 6 hand-set
+  constants with no citation (toxicity budget fractions, paxalisib potency, the 15 catalogue kill
+  potencies, duty and cycling fractions, non-small-molecule access figures, Monte Carlo spreads).
+  The uncited constants keep their values. Nothing was invented to replace them.
+- `deterministic_closure.goal_verdict()` now generates its headline from the margins and the audit.
+  It reads "NOT YET ACHIEVED AT THE STATED BAR": coverage holds (16 routes, each with a named agent,
+  none theoretical), the computed inequality does not.
+- `availability_tiers.program_b()` reads "NOT CLOSED ON THE COMPUTED MARGIN" for the same reason and
+  no longer says "inside the toxicity budget".
+
+**What decides it:** the unbound fraction of RGN3067 in brain tissue. At 2.6% unbound and peak
+exposure the invading edge closes by +0.011/day; at 1.8% and average exposure it is open by
+−0.025/day.
+
+**Not changed:** the five cited values that could not be re-read at full text
+(`standard_audit.NOT_REVERIFIED`), and the escape audit rows still owed for ClpP loss, TP53 against
+dordaviprone, and PARP-inhibitor resistance.
+
+Tests: 829 pass. The only failures are modules that need scipy or matplotlib, which this machine
+does not have and which this line does not touch.

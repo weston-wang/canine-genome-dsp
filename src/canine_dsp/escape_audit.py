@@ -31,8 +31,9 @@ Four NEW_GAPs, none of them fatal, two of them genuinely load-bearing:
 
   * A13 TUBULIN-SIDE RESISTANCE to the induction backbone. The old list has "MEK target-site
     mutation" but never the equivalent for the drug actually doing the killing. Canine HS lines
-    already over-express ABCB1/ABCG2 (PMID 25715778), i.e. the resistance mechanism for the chosen
-    class is MEASURED PRESENT IN THIS DISEASE. This is the most concrete gap the audit found.
+    already express ABCB1/ABCG2 (PMID 25715778), i.e. the machinery for the chosen class's
+    resistance is present. CORRECTED 2026-12-30: the same paper's rhodamine assay found P-gp NOT
+    FUNCTIONAL at baseline, so this is an acquired-resistance route, not a baseline one.
   * A14 APOPTOTIC-THRESHOLD / MITOTIC SLIPPAGE. Every division-gated agent in the regimen needs the
     arrested cell to actually die. A cell that slips out of mitotic arrest survives the drug without
     any change to the drug's target. Orthogonal to all twelve listed routes.
@@ -170,8 +171,9 @@ CANDIDATES: tuple[Candidate, ...] = (
         "THE MOST CONCRETE GAP. coverage_assessment credits the microtubule cytotoxic with closing "
         "escapes 1-3, 6, 8 and (via class substitution) 11 -- six of twelve closures rest on ONE "
         "agent -- yet no route describes that agent failing. And the mechanism is not hypothetical "
-        "here: ABCB1/ABCG2 are MEASURED ELEVATED in canine HS lines in the same paper that "
-        "establishes the class's potency (PMID 25715778). A single-agent dependency with a measured "
+        "here: ABCB1/ABCG2 are EXPRESSED in canine HS lines in the same paper that "
+        "establishes the class's potency (PMID 25715778), though its rhodamine assay found P-gp "
+        "not functional at baseline, so the route is acquired efflux under drug pressure. A single-agent dependency with a measured "
         "resistance mechanism in the target disease is exactly what an escape list exists to catch.",
     ),
     Candidate(
@@ -276,9 +278,10 @@ NEW_ESCAPE_CLOSURES: tuple[NewEscapeClosure, ...] = (
     NewEscapeClosure(
         "A13",
         "an induction agent that is NOT an efflux substrate, and binds a different tubulin site",
-        "measured in canine HS (the resistance mechanism is measured present; the counter-choice is "
+        "measured in canine HS (the transporters are expressed, not functional at baseline; the counter-choice is "
         "measured in other systems)",
-        "ABCB1/ABCG2 elevation is MEASURED in canine HS lines (PMID 25715778). The counter-choice "
+        "ABCB1/ABCG2 expression is MEASURED in canine HS lines (PMID 25715778), with P-gp not "
+        "functional at baseline in the same paper's rhodamine assay. The counter-choice "
         "is measured but not in this disease: avanbulin/BAL27862 binds the COLCHICINE site "
         "(X-ray, PMID 24530796), independently of vinblastine, and BAL101553 retains activity in "
         "P-glycoprotein-overexpressing SW480 cells AND in tubulin-mutated A549EpoB40 cells -- i.e. "
@@ -396,7 +399,8 @@ def single_agent_dependency() -> str:
         "11) rest on ONE agent class -- the microtubule cytotoxic. A list that grades each escape "
         "separately hides that concentration. The audit's main result is not a new biology but this "
         "structural one: the regimen has a single point of failure whose resistance mechanism "
-        "(ABCB1/ABCG2 efflux) is measured present in canine HS, and the escape list never named it."
+        "(ABCB1/ABCG2 efflux) has its transporters expressed in canine HS, though not functional at "
+        "baseline, and the escape list never named it."
     )
 
 

@@ -15,9 +15,9 @@ model with one access number per agent.
 
 COMPARTMENT ACCESS, WITH BASIS
 
-    invaded parenchyma, intact barrier      small molecules 0.021 -- MEASURED (chlorambucil, normal
-                                            brain, PMC6128565); this project assumed 0.027 and they
-                                            agree. Liposomes and antibodies ~0.001-0.01.
+    invaded parenchyma, intact barrier      small molecules 0.021 -- a TOTAL ratio in normal
+                                            RAT brain cited second-hand in PMC6128565 (chlorambucil),
+                                            NOT a measured unbound figure (corrected 2026-12-30). Liposomes and antibodies ~0.001-0.01.
     leptomeningeal / CSF                    small molecules ~0.005 -- MEASURED (chlorambucil CSF
                                             0.1 ng/mL against ~20 ng/mL serum). LIPOSOMES ~0.30,
                                             because meningeal macrophages are blood-side and are

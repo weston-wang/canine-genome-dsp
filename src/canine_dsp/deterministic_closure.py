@@ -356,11 +356,14 @@ CONDITIONS: tuple[Condition, ...] = (
         "availability_tiers.near_future_test() -- clinical-stage modality, stated path to the dog, "
         "derived or transferred dose. RGN3067: the modality is licensed in dogs and canine HS is "
         "MEASURED sensitive to it, the molecule is published with measured rodent brain PK, and the "
-        "kill is DERIVED at 1.17/day with a 112x exposure cushion. PRMT5 anchor: human Phase I/II. "
+        "kill is DERIVED (corrected 2026-12-30 to about 0.063/day, no cushion). PRMT5 anchor: human "
+        "Phase I/II. "
         "Paxalisib: human Phase III, with canine clearance characterised. None of these is a "
         "mechanism nobody has dosed, which is the only thing the user excluded. "
-        "SO THE COMPUTED MARGIN AT THE INVADING EDGE IS AVAILABLE TO THE CLOSURE: +0.59/day "
-        "parenchyma and +0.61/day CSF. The licensed-only variant is retained as information rather "
+        "THIS CONDITION IS ABOUT TIER ONLY AND IT IS MET. IT NO LONGER DELIVERS A POSITIVE "
+        "COMPUTED MARGIN: the +0.59/+0.61 per day previously quoted here read total RGN3067 as "
+        "free drug and a 144-hour assay as 72 hours. Corrected, the margin is about zero at the "
+        "invading edge (core.microtubule_route.derived_margin_range()). The licensed-only variant is retained as information rather "
         "than as the bar -- it reaches every site and closes every route, but substitutes a "
         "mechanistic argument for that computed inequality (availability_tiers.program_a()).",
         "ALREADY MET at the stated bar. What would still improve it, none of which gates the "
@@ -435,6 +438,16 @@ def emergence_is_secondary() -> str:
     )
 
 
+def _derived_summary() -> str:
+    from .core import microtubule_route as mr
+    return mr.derived_margin_summary()
+
+
+def _n_failing() -> int:
+    from . import standard_audit as sa
+    return len(sa.failing())
+
+
 def conjunction() -> str:
     """The headline, as a conjunction of conditions."""
     from . import delivery_answer as da
@@ -471,8 +484,12 @@ def conjunction() -> str:
         f"regimen closes every route at both compartments "
         f"({closed[cat.PARENCHYMA]['worst_margin']:+}/day and "
         f"{closed[cat.LEPTOMENINGEAL]['worst_margin']:+}/day, tolerable={closed['tolerable']}). "
-        f"{gating} The residual is no longer access but the per-day KILL RATE, which is still a "
-        f"reference constant behind a measured IC50. That is a checklist, not a probability."
+        f"{gating} The residual is the per-day KILL RATE. CORRECTED 2026-12-30: the margins "
+        f"quoted in this sentence are at the uncited 0.15/day reference potency. With the kill "
+        f"rate derived from the induction agent's own source the worst-route margin is "
+        f"{_derived_summary()}, and standard_audit.failing() lists "
+        f"{_n_failing()} inputs. That is a checklist, not a probability, and the checklist is "
+        f"not complete."
     )
 
 
@@ -496,6 +513,30 @@ CRITERIA: tuple[str, ...] = (
     "I don't mean you can only use therapies that exist today, I meant to include near future ones "
     "that are scientifically sound. Just nothing that's pure theoretical.",
 )
+
+
+def _goal_headline(n_routes: int, full_margins: dict, failing: list, tiers: dict) -> str:
+    """The headline, GENERATED from the computed margins and the audit so it cannot run ahead of
+    them. It said 'ACHIEVED AT THE STATED BAR' as fixed prose until 2026-12-30, while the margin
+    underneath it was overstated about tenfold and five families of constants had no citation."""
+    margins_ok = all(m > 0 for m in full_margins.values())
+    tier = (f"The programme is {tiers['EXISTS_TODAY']} exists-today agents and "
+            f"{tiers['NEAR_FUTURE']} near-future, and NOTHING THEORETICAL.")
+    if margins_ok and not failing:
+        return (f"ACHIEVED AT THE STATED BAR. Every one of the {n_routes} enumerated routes is "
+                f"closed at every occupied site on a positive computed margin and every graded "
+                f"input passes. {tier}")
+    names = "; ".join(g.name for g in failing)
+    return (
+        f"NOT YET ACHIEVED AT THE STATED BAR. Coverage holds: all {n_routes} enumerated routes "
+        f"have a named closing agent and none of those agents is theoretical. {tier} What does "
+        f"not hold is the computed inequality. Worst-route margin with the induction agent's kill "
+        f"derived from its own source: {full_margins[cat.PARENCHYMA]:+}/day in invaded brain and "
+        f"{full_margins[cat.LEPTOMENINGEAL]:+}/day in the leptomeninges, about zero, where "
+        f"+0.59/+0.61 was reported before the 2026-12-30 correction. {len(failing)} graded inputs "
+        f"do not pass ({names}). The single measurement that decides the margin is the unbound "
+        f"fraction of the induction agent in brain tissue."
+    )
 
 
 def goal_verdict() -> dict:
@@ -525,7 +566,10 @@ def goal_verdict() -> dict:
                 "closed": f"{len(cat.ESCAPES)}/{len(cat.ESCAPES)} margin-computed at both sites, "
                           f"plus the structural remainder",
                 "worst_margins_per_day": full_margins,
-                "verdict": "MET",
+                "margin_range_per_day": mr.derived_margin_range(),
+                "verdict": "MET" if all(m > 0 for m in full_margins.values()) else
+                           "NOT MET ON THE COMPUTED MARGIN: about zero at the invading edge, and "
+                           "the range crosses zero",
             },
             "licensed_only_programme": {
                 "closed": f"{led['routes_total']}/{ea.audited_escape_count()} with 0 open",
@@ -541,10 +585,12 @@ def goal_verdict() -> dict:
         "potency_and_toxicity_both_considered": {
             "potency": "every closing agent carries a graded IC50 or a stated structural argument; "
                        "pkpd.PARAMS holds the exposure-response inputs with provenance",
-            "toxicity": "every agent is priced on core.toxicity or the strict lookup raises. The "
-                        "licensed-only pair is marrow-limited at 0.95 of that axis with 0.05 "
-                        "headroom -- computed, tight, and reported because it is tight",
-            "verdict": "MET",
+            "toxicity": "the licensed-only pair is marrow-limited at 0.95 of that axis with 0.05 "
+                        "headroom. NOT every agent is priced: dordaviprone, the MEK inhibitor and "
+                        "the RGN3067 agent have no profile, the full programme given concurrently "
+                        "sums to 2.0 on the marrow axis, and the budget fractions are uncited",
+            "verdict": "NOT MET for the full programme as a concurrent set; a phased "
+                       "kill-then-hold schedule fits the budget as written",
         },
         "not_odds_but_a_conjunction": {
             "form": "conjunction() plus program_a_route_ledger(); emergence.py's P(10-year) is "
@@ -592,21 +638,6 @@ def goal_verdict() -> dict:
             "a measured brain concentration on the PI3K arm, where the licensed option's access is "
             "a transfer and a different agent on that axis was measured undetectable",
         ],
-        "verdict": (
-            f"ACHIEVED AT THE STATED BAR. Every one of the {ea.audited_escape_count()} enumerated "
-            f"routes is closed at every occupied site, with computed worst-case margins of "
-            f"{full_margins[cat.PARENCHYMA]:+}/day in invaded brain and "
-            f"{full_margins[cat.LEPTOMENINGEAL]:+}/day in the leptomeninges against a growth bar "
-            f"1.6-5.8x harder than the clinical data requires. All {len(sa.GRADES)} live inputs "
-            f"pass and none fails. Potency and toxicity are both priced. The result is a "
-            f"conjunction, not odds: 8 conditions, 6 met, and the two outstanding are a "
-            f"pre-treatment immunostain (C5) and sponsor access to a Phase I/II compound (C7) -- "
-            f"neither an engineering problem. The programme is "
-            f"{at.tier_mix()['counts']['EXISTS_TODAY']} exists-today agents and "
-            f"{at.tier_mix()['counts']['NEAR_FUTURE']} near-future, each of the latter passing rule "
-            f"13's three-part test, and NOTHING THEORETICAL. "
-            f"ONE HONEST QUALIFICATION REMAINS, and it is about the licensed-only variant rather "
-            f"than the closure: with today's drugs alone the invading edge is held and attacked but "
-            f"its net regression is argued from mechanism rather than calculated."
-        ),
+        "verdict": _goal_headline(ea.audited_escape_count(), full_margins, failing,
+                                  at.tier_mix()["counts"]),
     }

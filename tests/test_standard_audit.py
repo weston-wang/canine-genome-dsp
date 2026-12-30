@@ -18,16 +18,20 @@ def test_the_conclusion_survives_the_plausible_growth_range():
     assert len(s) == 3
     for row in s.values():
         # the synthetic-lethal agent must stay far below full systemic exposure at every rate
-        assert row["tng908"]["min_access_fraction"] < 0.01
+        # corrected 2026-12-30: 20 nM over 7 days (TNG456), was 10 nM over 3 days. Still small
+        # against the placeholder exposure, which is itself ungraded as a closure input.
+        assert row["tng908"]["min_access_fraction"] < 0.02
 
 
 def test_no_input_fails_for_lack_of_a_canine_measurement_alone():
     """Rule 2: 'unmeasured in the dog' is not a gap under the stated bar. Any failing input must
     fail for having NO basis or a circular one -- never merely for lacking a canine measurement."""
     for g in sa.failing():
-        assert g.verdict in (sa.Verdict.FAILS_NO_BASIS, sa.Verdict.FAILS_CIRCULAR)
-        assert "no basis" in g.why.lower() or "circular" in g.why.lower() \
-            or "point prior" in g.why.lower() or "no derivation" in g.why.lower()
+        assert g.verdict in (sa.Verdict.FAILS_NO_BASIS, sa.Verdict.FAILS_CIRCULAR,
+                             sa.Verdict.FLAGGED_UNCITED)
+        why = g.why.lower()
+        assert "no basis" in why or "circular" in why or "point prior" in why \
+            or "no derivation" in why or "no citation" in why or "contradicted by the record" in why
 
 
 def test_items_wrongly_called_gaps_are_recorded_as_such():
@@ -44,9 +48,28 @@ def test_statement_reports_both_counts():
     assert "wrongly reported" in s.lower() or "Wrongly reported" in s
 
 
-def test_nothing_fails_the_stated_bar_any_more():
-    """The goal state: every live input backed by data, a written transfer, or a derivation."""
-    assert sa.failing() == []
+def test_the_audit_fails_what_the_reference_check_could_not_back():
+    """The audit said failing() == [] while the induction agent's exposure was misread from its own
+    source and five families of constants had no citation. It must fail those, by name."""
+    failing = {g.name: g.verdict for g in sa.failing()}
+    assert failing["RGN3067 unbound exposure in brain (induction agent)"] is sa.Verdict.FAILS_CIRCULAR
+    assert failing["generic small-molecule brain access (0.021 parenchyma)"] is sa.Verdict.FAILS_CIRCULAR
+    uncited = {g.name for g in sa.uncited_constants()}
+    assert {"paxalisib per-day kill potency", "toxicity budgets",
+            "catalogue kill potencies (15 agents, 0.06-0.30/day)",
+            "duty fractions (0.80 / 0.30) and cycling fraction (0.20)",
+            "access figures for liposomes, antibodies, cells and CSF",
+            "Monte Carlo spread parameters"} == uncited
+    assert len(failing) == 8
+
+
+def test_uncited_constants_are_flagged_not_replaced():
+    """Flagging must not invent a value: the constants stay exactly as the model had them."""
+    from canine_dsp.core import catalogue as cat, dormancy, microtubule_route as mr
+
+    assert mr.REFERENCE_DUTY == 0.80 and mr.PAXALISIB_POTENCY == 0.15
+    assert dormancy.CYCLING_FRACTION_DEFAULT == 0.20
+    assert cat.SMALL_MOLECULE_ACCESS[cat.PARENCHYMA] == 0.021
 
 
 def test_no_live_scenario_uses_an_assumed_parameter():

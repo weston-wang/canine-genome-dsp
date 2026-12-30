@@ -57,6 +57,10 @@ class Verdict(Enum):
     PASSES = "meets the bar: real data, or a model/transfer justified in writing"
     FAILS_NO_BASIS = "FAILS: no basis at all -- a bare assumption"
     FAILS_CIRCULAR = "FAILS: basis is circular, tuned, or contradicted by the record"
+    # Added 2026-12-30 after the reference check. A hand-set constant that the model computes with
+    # but for which the record gives no citation. It is NOT a pass, and no replacement value is
+    # invented for it: it stays in the model as written and is named here until a source is found.
+    FLAGGED_UNCITED = "FLAGGED: hand-set constant with no citation -- not a pass, no value invented"
 
 
 @dataclass(frozen=True)
@@ -138,10 +142,10 @@ def growth_sensitivity(rates: tuple[float, ...] = (0.030, 0.055, 0.080)) -> dict
         for key in ("tng908", "cobimetinib"):
             d = pkpd.PARAMS[key]
             # access at which model-derived kill first exceeds growth g
-            need = d.ic50_nM * (math.exp(g * pkpd.DEFAULT_ASSAY_DAYS) - 1.0)
+            need = d.ic50_nM * (math.exp(g * d.assay_days) - 1.0)
             row[key] = {
                 "cell_concentration_to_close_nM": round(need, 2),
-                "min_access_fraction": round(need / d.cmax_nM, 5) if d.cmax_nM else None,
+                "min_access_fraction": round(need / d.unbound_cmax_nM, 5) if d.unbound_cmax_nM else None,
             }
         out[f"growth={g}"] = row
     return out
@@ -158,7 +162,7 @@ GRADES: tuple[InputGrade, ...] = (
         "ENHANCING tumour is tissue behind an intact barrier by definition, so a drug concentration "
         "measured there answers the access question directly instead of inferring it from a rodent "
         "Kp, a generic compartment figure, or an enhancing-lesion concentration. Unbound ribociclib "
-        "there is 170 nM median (65-1770) at 400 mg and 634 nM at 600 mg (PMID 41206763), 560 nM at "
+        "there is 170 nM median (65-1770) at 400 mg and 693 nM at 600 mg (PMID 41206763), 560 nM at "
         "900 mg with 374 nM in CSF (PMID 31285369), against a 40 nM IC50 -- in a trial enrolled on "
         "CDKN2A/B deletion with wild-type Rb, this tumour's own lesion, with RB phosphorylation and "
         "Ki-67 reduced in the same tissue. The assay returns negatives: everolimus undetectable, "
@@ -239,12 +243,17 @@ GRADES: tuple[InputGrade, ...] = (
         "with the colchicine-site binding and efflux behaviour written down (escape_audit.A13).",
     ),
     InputGrade(
-        "PRMT5-inhibitor potency for the dog", "pkpd.PARAMS['tng908'].ic50_nM",
-        Provenance.TRANSFERRED, Verdict.PASSES,
-        "GI50 <10 nM in human MTAP-null cells, transferred to the dog on a COMPUTED 99.37% PRMT5 "
-        "ortholog identity from real UniProt sequences (sequence_conservation). Justified in writing "
-        "and graded TRANSFERRED, which is exactly what the stated bar permits. Reporting this as "
-        "'no canine measurement' was the rule-2 error.",
+        "PRMT5-inhibitor potency for the dog",
+        "pkpd.PARAMS['tng908'].ic50_nM",
+        Provenance.TRANSFERRED,
+        Verdict.PASSES,
+        "CORRECTED 2026-12-30 and still passing. The entry was 'GI50 <10 nM, class value' read over "
+        "3 days. The sources give 7-day viability GI50s of 100 nM (TNG908), 20 nM (TNG456) and "
+        "4 nM only for TNG462, which does not cross the barrier. The model now carries the "
+        "brain-penetrant compound's own 20 nM over its own 7-day assay (PMID 42150143). The "
+        "transfer to the dog rests on a COMPUTED 99.37% PRMT5 ortholog identity "
+        "(sequence_conservation) and is justified in writing, which is what the stated bar "
+        "permits. Reporting it as a gap because no canine IC50 exists was the rule-2 error.",
         previously_reported_as_gap=True,
     ),
     InputGrade(
@@ -360,12 +369,17 @@ GRADES: tuple[InputGrade, ...] = (
         "used to claim a margin, it would fail.",
     ),
     InputGrade(
-        "toxicity budgets", "core.toxicity.PROFILES",
-        Provenance.TRANSFERRED, Verdict.PASSES,
-        "Ordinal per-organ budgets with the dose-limiting axis named for each agent from its human "
-        "label or class behaviour, plus the computed collision (radiation + CNS microtubule agent "
-        "oversubscribe the normal-brain axis at 0.80 + 0.70) that forces sequencing. Class-level "
-        "transfers, written down. No canine toxicity data for most agents, which the bar permits.",
+        "toxicity budgets",
+        "core.toxicity.PROFILES",
+        Provenance.ASSUMED,
+        Verdict.FLAGGED_UNCITED,
+        "RE-GRADED 2026-12-30, was PASSES. The dose-limiting AXIS named for each agent comes from "
+        "its label or class behaviour and that part stands. The 27 per-axis FRACTIONS (0.45, 0.50, "
+        "0.70 ...) that the tolerability sums are computed from carry no citation: they are ordinal "
+        "judgements. Every 'inside the toxicity budget' statement is therefore a statement about "
+        "those judgements. Also: 'dordaviprone (ONC201)', 'cobimetinib / trametinib' and the "
+        "RGN3067 agent have NO profile, and the full programme given concurrently sums to 2.0 on "
+        "the marrow axis; only a phased schedule (kill phase, then hold phase) fits.",
     ),
     InputGrade(
         "target-side conservation", "sequence_conservation",
@@ -374,6 +388,93 @@ GRADES: tuple[InputGrade, ...] = (
         "99.37%, beta-tubulin 98.42%. The drug-target fit in the dog is established fact, which is "
         "what licenses the potency transfers above.",
     ),
+)
+
+# ---- Added 2026-12-30: what the reference check found ------------------------------------------
+# Wes: "check the references for each of the 3, i think if a number if used it actually had
+# backing". Each source was re-fetched. These grades record where the source says something
+# different from the model, and where a constant the model computes with has no source at all.
+GRADES = GRADES + (
+    InputGrade(
+        "RGN3067 unbound exposure in brain (induction agent)",
+        "pkpd.PARAMS['rgn3067'], core.microtubule_route.derived_potency",
+        Provenance.ASSUMED,
+        Verdict.FAILS_CIRCULAR,
+        "Contradicted by the record. The model read the paper's 20 uM as FREE drug in brain and "
+        "divided the 616 nM IC50 by a 3-day assay, giving 1.17/day and margins of +0.59/+0.61. "
+        "PMID 38398008 reports 20 uM as TOTAL drug at 97.4-98.2% protein binding, and 616 nM from "
+        "a 144-hour assay. Corrected in code: about 0.063/day at the unbound time-average, so the "
+        "worst-route margin is about -0.014/day in invaded brain and +0.004/day in CSF, range "
+        "-0.025 to +0.011 and -0.007 to +0.029 (core.microtubule_route.derived_margin_range()). "
+        "The unbound fraction in BRAIN TISSUE has no basis in the record: the plasma fraction "
+        "stands in for it. This is not a 'not measured in the dog' failure; the number is missing "
+        "in every species. Deciding measurement: unbound fraction in brain homogenate.",
+    ),
+    InputGrade(
+        "paxalisib per-day kill potency",
+        "core.microtubule_route.PAXALISIB_POTENCY",
+        Provenance.ASSUMED,
+        Verdict.FLAGGED_UNCITED,
+        "No citation. Until 2026-12-30 build() handed paxalisib whatever potency the microtubule "
+        "agent was given, so the derived RGN3067 rate silently became paxalisib's too. It now has "
+        "its own constant, the project's bare 0.15/day reference value, which no source supports "
+        "as a paxalisib kill rate. Its Kp,uu of 0.31 was not re-verifiable at full text either.",
+    ),
+    InputGrade(
+        "generic small-molecule brain access (0.021 parenchyma)",
+        "core.catalogue.SMALL_MOLECULE_ACCESS, emergence._SITE_ACCESS",
+        Provenance.TRANSFERRED,
+        Verdict.FAILS_CIRCULAR,
+        "Contradicted by the record. Labelled 'MEASURED small-molecule unbound access in normal "
+        "brain (chlorambucil, PMC6128565)'. That paper does not measure it: it cites second-hand a "
+        "TOTAL brain:plasma ratio in normal RAT brain. A total ratio is being used where an "
+        "unbound one is required, with no written argument for the substitution. The value is "
+        "left unchanged and relabelled; no replacement is invented.",
+    ),
+    InputGrade(
+        "catalogue kill potencies (15 agents, 0.06-0.30/day)",
+        "core.catalogue.agents_in",
+        Provenance.ASSUMED,
+        Verdict.FLAGGED_UNCITED,
+        "No citation. These are the per-day kill rates behind all ten margin-computed routes. The "
+        "sources give IC50s (concentrations) or response rates, never per-day kill rates, and no "
+        "derivation from them is written down.",
+    ),
+    InputGrade(
+        "duty fractions (0.80 / 0.30) and cycling fraction (0.20)",
+        "core.microtubule_route.REFERENCE_DUTY, core.catalogue, core.dormancy.CYCLING_FRACTION_DEFAULT",
+        Provenance.ASSUMED,
+        Verdict.FLAGGED_UNCITED,
+        "No citation. Duty scales every agent's kill linearly and the cycling fraction sets the "
+        "persister margin, which is the worst route at both sites.",
+    ),
+    InputGrade(
+        "access figures for liposomes, antibodies, cells and CSF",
+        "core.catalogue (non-small-molecule access), anti-PD-1 0.02",
+        Provenance.ASSUMED,
+        Verdict.FLAGGED_UNCITED,
+        "No citation found for the liposome, antibody, cell-therapy or CSF access figures. The "
+        "anti-PD-1 0.02 has a cited source that could not be re-fetched.",
+    ),
+    InputGrade(
+        "Monte Carlo spread parameters",
+        "emergence (interval widths, CSF 0.12 / 0.35, SD 3.0)",
+        Provenance.ASSUMED,
+        Verdict.FLAGGED_UNCITED,
+        "No citation for the spread parameters of the 40,000-draw emergence model. The central "
+        "Lambda is calibrated to PMID 19453368 and passes above; the widths around it and the CSF "
+        "terms are hand-set. The decade figure is a sensitivity statement, not a result.",
+    ),
+)
+
+#: Cited values whose source could not be re-read at full text on 2026-12-30 (no open full text or
+#: label not re-fetched). Neither confirmed nor contradicted, so neither passed again nor failed.
+NOT_REVERIFIED = (
+    "sagopilone brain:plasma AUC 0.80 (PMID 18780814)",
+    "paxalisib Kp,uu 0.31",
+    "hydroxychloroquine 12.5 mg/kg",
+    "abemaciclib and duvelisib label Cmax",
+    "anti-PD-1 brain access 0.02",
 )
 
 
@@ -391,6 +492,16 @@ def failing() -> list[InputGrade]:
     return [g for g in GRADES if g.verdict is not Verdict.PASSES]
 
 
+def uncited_constants() -> list[InputGrade]:
+    """Hand-set constants the model computes with that carry no citation. Flagged, not replaced."""
+    return [g for g in GRADES if g.verdict is Verdict.FLAGGED_UNCITED]
+
+
+def contradicted_by_source() -> list[InputGrade]:
+    """Inputs whose own cited source says something different from what the model used."""
+    return [g for g in GRADES if g.verdict is Verdict.FAILS_CIRCULAR]
+
+
 def wrongly_reported_as_gaps() -> list[InputGrade]:
     """Inputs the project reported as open gaps that actually meet the stated bar. The rule-2 error."""
     return [g for g in GRADES if g.previously_reported_as_gap and g.verdict is Verdict.PASSES]
@@ -406,8 +517,10 @@ def statement() -> str:
         f"inputs PASS. Genuinely failing: {len(f)} ({', '.join(g.name for g in f)}). "
         f"Wrongly reported as open gaps in earlier summaries: {len(w)} "
         f"({', '.join(g.name for g in w)}) -- each has a written transfer or derivation, so "
-        f"'unmeasured in the dog' was the wrong test. The one input that DID fail, the growth bar, "
-        f"is now derived from canine-HS regrowth and is {d['conservatism_factor'][0]}-"
-        f"{d['conservatism_factor'][1]}x HARDER than the clinical data requires, so it cannot "
-        f"manufacture a closure."
+        f"'unmeasured in the dog' was the wrong test. The growth bar is derived from canine-HS "
+        f"regrowth and is {d['conservatism_factor'][0]}-{d['conservatism_factor'][1]}x HARDER "
+        f"than the clinical data requires. Of the failing inputs, "
+        f"{len(contradicted_by_source())} are contradicted by their own source and "
+        f"{len(uncited_constants())} are hand-set constants with no citation, flagged rather than "
+        f"replaced. Cited but not re-readable at full text: {len(NOT_REVERIFIED)}."
     )

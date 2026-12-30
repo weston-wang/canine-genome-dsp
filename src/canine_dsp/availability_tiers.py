@@ -44,7 +44,7 @@ program is strong exactly there and weak exactly at the invading edge:
                                     barrier, by definition, so a drug concentration measured there
                                     answers the access question directly instead of inferring it
                                     from a rodent ratio. Ribociclib: 170 nM median at 400 mg,
-                                    634 nM at 600 mg (PMID 41206763), 560 nM at 900 mg
+                                    693 nM at 600 mg (PMID 41206763), 560 nM at 900 mg
                                     (PMID 31285369) -- every reported value clears the 0.055/day
                                     bar, including the lowest single patient at 65 nM (5.8x the
                                     bar). The 2026 trial enrolled on CDKN2A/B deletion with
@@ -164,7 +164,8 @@ PROGRAM: tuple[TieredAgent, ...] = (
         Availability.NEAR_FUTURE,
         "rgn3067",
         "Preclinical and rodent-only (PMID 38398008). Published, characterised, with a measured "
-        "brain Cmax of 20 uM after ORAL dosing and an efflux ratio of 0.61 -- but no canine "
+        "TOTAL brain Cmax of 20 uM after ORAL dosing (97.4-98.2% protein bound, so about 0.5 uM "
+        "free at peak) and an efflux ratio of 0.61 -- but no canine "
         "formulation, no canine PK and no route to a dog today. THIS IS THE ONE LOAD-BEARING "
         "TO-BUILD AGENT: it is what makes access and duty come from one schedule.",
         "Vincristine or vinblastine carry the MEASURED canine-HS potency (IC50 1.77-2.78 ng/ml, "
@@ -179,7 +180,8 @@ PROGRAM: tuple[TieredAgent, ...] = (
         # Dordaviprone -- licensed 2025 -- supplies the POSITION-INDEPENDENT KILL, structurally
         # rather than by a computed margin (no unbound tumour concentration is published for it).
         # What remains uncovered is the derived cytotoxic MARGIN this agent contributes: nothing
-        # licensed reproduces a 1.17/day kill rate at the invading edge.
+        # licensed reproduces a derived kill rate at the invading edge. (That derived rate was
+        # corrected on 2026-12-30 from 1.17/day to about 0.06/day; see microtubule_route.)
         # Ribociclib supplies ACCESS and DUTY (measured). Dordaviprone supplies the
         # non-division-gated kill. Niraparib supplies a licensed CYTOCIDAL kill. What no licensed
         # agent supplies is a DERIVED kill rate at this site, because neither cytocidal agent has a
@@ -319,7 +321,7 @@ PROGRAM: tuple[TieredAgent, ...] = (
         "access at all three occupied sites comes from a MEASURED unbound concentration in the "
         "matching compartment rather than from a rodent ratio, a generic compartment figure or an "
         "enhancing-lesion stand-in. Measured unbound in Gd-NON-ENHANCING tumour -- behind an intact "
-        "barrier, by definition -- is 170 nM median at 400 mg and 634 nM at 600 mg (PMID 41206763), "
+        "barrier, by definition -- is 170 nM median at 400 mg and 693 nM at 600 mg (PMID 41206763), "
         "and 560 nM at 900 mg with 374 nM in CSF (PMID 31285369), against a 40 nM CDK4/6 IC50. The "
         "2026 trial enrolled on CDKN2A/B deletion with wild-type Rb, which is this tumour's lesion. "
         "Division-gated and cytostatic, so it closes ACCESS at that site and not the persister route.",
@@ -424,8 +426,11 @@ NEAR_FUTURE_TEST: dict[str, tuple[str, str, str]] = {
         "YES. Oral, efflux ratio 0.61, published synthesis and rodent PK with brain Cmax measured "
         "(PMID 38398008). The path is a canine PK study then dose-finding -- formulation work, not "
         "discovery.",
-        "YES, DERIVED: 1.17/day from a measured worst-line IC50 (616 nM) and a measured rodent "
-        "BRAIN Cmax (20 uM), holding to 0.89% of that exposure -- a 112x cushion.",
+        "YES, DERIVED, AND CORRECTED 2026-12-30: about 0.063/day from the worst-line IC50 "
+        "(616 nM, 144-hour assay) and the UNBOUND time-average exposure (about 284 nM; the 20 uM "
+        "figure is total drug at 97.4-98.2% binding). The earlier 1.17/day with a 112x cushion "
+        "read total drug as free and a 6-day assay as 3 days. A dose is still derivable, so the "
+        "three-part test passes, but there is NO cushion: the rate sits at the growth bar.",
     ),
     "MTA-cooperative PRMT5 inhibitor (TNG456) / MAT2A inhibitor": (
         "YES. Human Phase I/II, with a brain-penetrant successor in trials against glioblastoma "
@@ -840,7 +845,7 @@ def program_a() -> dict:
                      f"ACCESS at this site is MEASURED and is the project's strongest input: "
                      f"gadolinium-non-enhancing tumour IS tissue behind an intact barrier by "
                      f"definition, and ribociclib's unbound concentration there is 170 nM median "
-                     f"(65-1770 range) at 400 mg and 634 nM at 600 mg against a 40 nM IC50, in a "
+                     f"(65-1770 range) at 400 mg and 693 nM at 600 mg against a 40 nM IC50, in a "
                      f"trial enrolling THIS tumour's lesion (CDKN2A/B-deleted, Rb-wildtype), with "
                      f"RB phosphorylation and Ki-67 both reduced in the same tissue. "
                      f"THE KILL is a different claim, and an earlier version of this module got it "
@@ -900,9 +905,10 @@ def program_a() -> dict:
                 f"deletion removes CDKN2A and p16's only job is inhibiting CDK4/6. "
                 f"WHAT IS WEAKER HERE THAN IN PROGRAMME B, and it is a real difference: 12 of the "
                 f"16 routes close STRUCTURALLY -- 'the lesion cannot apply to these drugs' -- "
-                f"rather than by out-killing the lesion. Programme B carries +0.59/+0.61 per day "
-                f"from a derived 1.17/day cytotoxic; Programme A has no equivalent cytotoxic "
-                f"margin. Three quantities remain to-build, each named in uncovered_properties(): "
+                f"rather than by out-killing the lesion. Programme B's own computed margin is "
+                f"{_mr_summary()}, so after the 2026-12-30 correction it does not out-kill the "
+                f"lesion with any cushion either; Programme A has no computed cytotoxic "
+                f"margin at all. Three quantities remain to-build, each named in uncovered_properties(): "
                 f"a computed cytotoxic margin at the invading edge, MEASURED brain access on the "
                 f"PI3K axis, and an Rb-independent germline anchor."
             ) if not not_closed else (
@@ -913,6 +919,23 @@ def program_a() -> dict:
         ),
         "persister_cover": persister_cover_at_the_invading_edge()["verdict"],
     }
+
+
+def _mr_summary() -> str:
+    from .core import microtubule_route as mr
+    return mr.derived_margin_summary()
+
+
+def _program_b_headline() -> str:
+    """Generated from the computed margins, so it cannot say CLOSED when the margin is not positive."""
+    from .core import microtubule_route as mr
+
+    if mr.closes_on_derived_potency():
+        return "CLOSED on the computed margin at both occupied sites."
+    return (f"NOT CLOSED ON THE COMPUTED MARGIN. The ten margin-computed routes come out at "
+            f"{mr.derived_margin_summary()}. That is about zero at the invading edge: the "
+            f"programme matches growth there rather than beating it. The range crosses zero, and "
+            f"the deciding input (unbound fraction in brain tissue) is unmeasured.")
 
 
 def program_b() -> dict:
@@ -927,16 +950,20 @@ def program_b() -> dict:
         "uncovered_properties": uncovered_properties(),
         "what_it_adds": "access and duty from ONE schedule at the invading edge. RGN3067 is oral, "
                         "has an efflux ratio of 0.61 against the elevated ABCB1/ABCG2 these cells "
-                        "carry, and its MEASURED exposure is already a BRAIN concentration (20 uM), "
-                        "so access is 1.0 by construction rather than by procedure.",
+                        "express, and its total brain level equals its total plasma level "
+                        "(20 uM), so access is 1.0 by chemistry rather than by procedure. Only "
+                        "the unbound 1.8-2.6% of that acts.",
         "derived_induction_kill_per_day": round(mr.derived_potency(), 4),
         "closes_at_full_measured_exposure": mr.closes_on_derived_potency(),
         "minimum_fraction_of_measured_exposure_needed": round(
             mr.minimum_exposure_fraction_for_closure(), 5),
         "worst_margins": {c: round(mr.worst_margin(c, potency=mr.derived_potency()), 4)
                           for c in (cat.PARENCHYMA, cat.LEPTOMENINGEAL)},
-        "verdict": f"CLOSED -- all 16 enumerated routes at both occupied sites, all-oral, "
-                   f"schedule-coherent, inside the toxicity budget. The price is {n} to-build "
+        "derived_margin_range": mr.derived_margin_range(),
+        "verdict": f"{_program_b_headline()} All-oral and schedule-coherent. NOT shown to be "
+                   f"inside the toxicity budget as a concurrent set (marrow axis sums to 2.0; "
+                   f"only a phased kill-then-hold schedule fits, and the budget fractions are "
+                   f"uncited). The price is {n} to-build "
                    f"agents, and NONE of them is a molecule that has to be discovered: one is in "
                    f"human Phase I/II (the PRMT5 anchor), one is in human trials with a measured "
                    f"Kp,uu of 0.31 (paxalisib), and one is a published preclinical compound with "
@@ -960,7 +987,7 @@ def the_gap() -> str:
         "a computed cytotoxic margin at the invading edge": (
             "a DERIVED kill rate at that site, not merely a mechanism. Ribociclib supplies the "
             "access there on a measured concentration and dordaviprone supplies a non-division-"
-            "gated mechanism, but neither yields the 1.17/day cytotoxic margin RGN3067 does, and "
+            "gated mechanism, but neither yields a derived cytotoxic rate as RGN3067 does, and "
             "dordaviprone has no published unbound tumour concentration to derive one from. So the "
             "site is closed structurally and by access, with less computed headroom than the full "
             "programme has"
@@ -1206,8 +1233,8 @@ def program_a_route_ledger() -> dict:
             f"with {kinds.get('MARGIN', 0)} carrying a computed kill margin, "
             f"{kinds.get('STRUCTURAL', 0)} closed structurally (the lesion cannot apply) and "
             f"{kinds.get('GATED', 0)} gated on the pre-treatment immunostain. "
-            f"WHAT THIS IS NOT: it is not the full programme's margin. Programme B carries "
-            f"+0.59/+0.61 per day from a derived 1.17/day cytotoxic; Programme A leans much harder "
+            f"WHAT THIS IS NOT: it is not a computed margin. Programme B's computed margin is "
+            f"{_mr_summary()}; Programme A leans much harder "
             f"on structural closure, which is a weaker form of the same claim -- 'the lesion cannot "
             f"apply to these drugs' rather than 'these drugs out-kill it'. Three things remain "
             f"to-build and each is named in uncovered_properties(): a computed cytotoxic margin at "

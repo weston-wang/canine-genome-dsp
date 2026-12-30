@@ -149,8 +149,9 @@ _CSF_DELIVERY_FAIL = (0.35, 0.20, 0.55)   # sustained intrathecal exposure not m
 # 0.05 / 0.08 / 0.30 with a one-line rationale and no arithmetic. They are now derived from the same
 # two ingredients the CSF term uses, both of which already exist in the repo:
 #
-#   AVAILABLE access  -- core.catalogue's per-compartment figures, which are MEASURED for a small
-#                        molecule in normal brain (0.021 parenchyma, chlorambucil, PMC6128565;
+#   AVAILABLE access  -- core.catalogue's per-compartment figures. CORRECTED 2026-12-30: the 0.021
+#                        is NOT a measured unbound figure. PMC6128565 cites second-hand a TOTAL
+#                        brain:plasma ratio in normal RAT brain (0.021 parenchyma, chlorambucil;
 #                        0.005 leptomeningeal) and 1.0 by construction for local delivery and for
 #                        systemic exposure at a non-barrier site.
 #   REQUIRED access   -- pkpd.min_access_to_close(), i.e. the Kp,uu at which the model-derived kill
@@ -175,8 +176,9 @@ _SITE_ACCESS = {
     "Brain -- local delivery (cavity implant / CED / SRS)": (
         1.0, "barrier bypassed by construction (implant / CED / radiation physics)"),
     "Brain -- systemic penetration": (
-        0.021, "MEASURED small-molecule unbound access in normal brain (chlorambucil, PMC6128565); "
-               "core.catalogue uses the same figure"),
+        0.021, "TRANSFERRED, not measured here: a TOTAL brain:plasma ratio in normal RAT brain "
+               "cited second-hand in PMC6128565 (chlorambucil), used as if unbound; "
+               "core.catalogue uses the same figure; graded failing in standard_audit"),
 }
 
 

@@ -245,10 +245,11 @@ def csf_required_cell_concentration() -> dict:
     tumour cells (fluid-to-cell), and here is the bar that fraction has to clear.
     """
     import math
-    factor = math.exp(pkpd.GROWTH_PER_DAY * pkpd.DEFAULT_ASSAY_DAYS) - 1.0
     out = {}
     for key in ("tng908", "cobimetinib"):
         d = pkpd.PARAMS[key]
+        # each drug's own assay length (PRMT5 inhibitor 7 d, cobimetinib 3 d)
+        factor = math.exp(pkpd.GROWTH_PER_DAY * d.assay_days) - 1.0
         out[key] = {
             "drug": d.name,
             "ic50_nM": d.ic50_nM,

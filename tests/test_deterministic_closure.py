@@ -124,7 +124,10 @@ def test_the_goal_verdict_grades_every_criterion():
     for term in ("every_mechanism_and_escape_closed", "by_real_data_or_rigorous_model",
                  "potency_and_toxicity_both_considered", "not_odds_but_a_conjunction"):
         assert term in v, term
-    assert v["by_real_data_or_rigorous_model"]["inputs_failing_the_bar"] == []
+    # corrected 2026-12-30: the audit now lists the inputs the reference check could not back
+    failing = v["by_real_data_or_rigorous_model"]["inputs_failing_the_bar"]
+    assert any("RGN3067" in n for n in failing)
+    assert v["by_real_data_or_rigorous_model"]["verdict"] == "NOT MET"
 
 
 def test_absence_of_canine_demonstration_is_not_graded_as_a_failure():
@@ -136,7 +139,9 @@ def test_absence_of_canine_demonstration_is_not_graded_as_a_failure():
 def test_the_verdict_separates_the_two_tiers_rather_than_collapsing_them():
     """Rule 13: a programme needing a to-build agent is reported separately and as such."""
     e = dc.goal_verdict()["every_mechanism_and_escape_closed"]
-    assert e["full_programme"]["verdict"] == "MET"
+    # corrected 2026-12-30: the full programme's computed margin is about zero, not +0.59
+    assert e["full_programme"]["verdict"].startswith("NOT MET ON THE COMPUTED MARGIN")
+    assert min(e["full_programme"]["worst_margins_per_day"].values()) < 0.01
     assert "WEAKER" in e["licensed_only_programme"]["verdict"]
 
 
@@ -146,7 +151,20 @@ def test_the_one_unquantified_quantity_is_named_not_buried():
     q = v["the_licensed_only_variant_retained_as_information"]
     assert "NOT because it is the bar" in q
     assert "cytostatic" in q
-    assert "HONEST QUALIFICATION REMAINS" in v["verdict"]
+    assert "unbound fraction" in v["verdict"]
+
+
+def test_the_headline_cannot_run_ahead_of_the_computation():
+    """The headline read 'ACHIEVED AT THE STATED BAR' as fixed prose while the margin beneath it was
+    overstated about tenfold. It is now generated: it may say ACHIEVED only when every computed
+    margin is positive AND no graded input fails."""
+    from canine_dsp import standard_audit as sa
+
+    v = dc.goal_verdict()
+    margins = v["every_mechanism_and_escape_closed"]["full_programme"]["worst_margins_per_day"]
+    achieved = v["verdict"].startswith("ACHIEVED")
+    assert achieved == (all(m > 0 for m in margins.values()) and not sa.failing())
+    assert not achieved
 
 
 def test_nothing_theoretical_counts_toward_the_closure():

@@ -161,8 +161,10 @@ def test_program_b_is_reported_separately_and_as_needing_to_build_agents():
     b = at.program_b()
     assert "TO-BUILD" in b["tier"]
     assert b["load_bearing_to_build"]
-    assert b["closes_at_full_measured_exposure"]
-    assert all(m > 0 for m in b["worst_margins"].values())
+    # corrected 2026-12-30 against PMID 38398008 (total vs unbound drug, 144-hour assay)
+    assert b["closes_at_full_measured_exposure"] is False
+    assert all(abs(m) < 0.03 for m in b["worst_margins"].values())
+    assert b["verdict"].startswith("NOT CLOSED ON THE COMPUTED MARGIN")
 
 
 def test_program_b_margins_match_the_live_regimen():

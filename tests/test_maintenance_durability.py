@@ -28,7 +28,8 @@ def test_csf_is_addressed_but_durability_unquantified():
     assert "retracted" in " ".join(a["why_no_durability_number"]).lower()  # the 470x headline
     # better-quantified: a computed cell-level concentration bar per drug, and it is low
     q = a["quantified_threshold"]
-    assert q["tng908"]["cell_concentration_to_close_nM"] < 5
+    # corrected 2026-12-30: 20 nM (TNG456) over its own 7-day assay, was 10 nM over 3 days
+    assert q["tng908"]["cell_concentration_to_close_nM"] < 12
     assert q["cobimetinib"]["cell_concentration_to_close_nM"] < 100
 
 

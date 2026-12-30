@@ -57,6 +57,13 @@ GROWTH_PER_DAY_PROVENANCE = Provenance.DERIVED
 # Standard in-vitro cytotoxicity window (72 h MTT) the exposure-response is read over.
 DEFAULT_ASSAY_DAYS = 3.0
 
+# RGN3067 (PMID 38398008): plasma protein binding 97.4-98.2%, so 1.8-2.6% unbound. The favourable
+# end is used as the point value; the range is carried so callers can show both ends.
+RGN3067_FRACTION_UNBOUND = 0.026
+RGN3067_FRACTION_UNBOUND_RANGE = (0.018, 0.026)
+# AUC 51,170 ng.h/ml per dose, dosed twice daily -> 4264 ng/ml time-average against a 7807 ng/ml peak.
+RGN3067_AVERAGE_OVER_PEAK = 2 * 51170.0 / 24.0 / 7807.0
+
 
 def emax_kill_rate(ic50_nM: float, concentration_nM: float,
                    assay_days: float = DEFAULT_ASSAY_DAYS) -> float:
@@ -96,25 +103,46 @@ class DrugPKPD:
     cmax_provenance: Provenance
     source: str
     note: str = ""
+    # Length of the assay the IC50 was read over, PER DRUG. The 2026-12-30 reference check found the
+    # single 3-day default wrong for vincristine (48 h), PRMT5 inhibitors (7 d) and RGN3067 (144 h).
+    # An IC50 read over a longer assay implies a proportionally SLOWER per-day kill.
+    assay_days: float = DEFAULT_ASSAY_DAYS
+    # Fraction of `cmax_nM` that is unbound. 1.0 means `cmax_nM` is already an unbound figure (or is
+    # used only through an unbound access ratio). Set below 1.0 when the source reports TOTAL drug.
+    fraction_unbound: float = 1.0
+    # Time-averaged fraction of the peak over a dosing interval, where the source gives an AUC.
+    # 1.0 means only the peak is known. A continuous kill rate should be read at the average.
+    average_over_peak: float = 1.0
 
-    def kill_rate_at(self, kp_uu: float, assay_days: float = DEFAULT_ASSAY_DAYS) -> float:
-        """Model-derived per-day kill rate at unbound CNS access `kp_uu`."""
-        return emax_kill_rate(self.ic50_nM, free_cns_concentration(self.cmax_nM, kp_uu), assay_days)
+    @property
+    def unbound_cmax_nM(self) -> float:
+        return self.cmax_nM * self.fraction_unbound
+
+    @property
+    def unbound_average_nM(self) -> float:
+        return self.unbound_cmax_nM * self.average_over_peak
+
+    def kill_rate_at(self, kp_uu: float, assay_days: float | None = None) -> float:
+        """Model-derived per-day kill rate at unbound CNS access `kp_uu`, read over THIS drug's own
+        assay length and at its UNBOUND peak."""
+        return emax_kill_rate(self.ic50_nM, free_cns_concentration(self.unbound_cmax_nM, kp_uu),
+                              self.assay_days if assay_days is None else assay_days)
 
     def closes_at(self, kp_uu: float, growth: float = GROWTH_PER_DAY) -> bool:
         """Whether the derived kill rate beats growth at CNS access `kp_uu`."""
         return margin(self.kill_rate_at(kp_uu), growth) > 0
 
     def min_access_to_close(self, growth: float = GROWTH_PER_DAY,
-                            assay_days: float = DEFAULT_ASSAY_DAYS) -> float:
+                            assay_days: float | None = None) -> float:
         """Smallest Kp,uu at which the derived kill rate reaches growth.
 
         Solve ln(1 + Cmax*kp/IC50)/assay_days = growth  ->  kp = IC50*(exp(growth*assay_days)-1)/Cmax.
         Returns inf if the drug cannot close even at kp_uu = 1 (full systemic exposure in brain).
         """
-        if self.cmax_nM <= 0:
+        if self.unbound_cmax_nM <= 0:
             return math.inf
-        kp = self.ic50_nM * (math.exp(growth * assay_days) - 1.0) / self.cmax_nM
+        assay_days = self.assay_days if assay_days is None else assay_days
+        kp = self.ic50_nM * (math.exp(growth * assay_days) - 1.0) / self.unbound_cmax_nM
         return kp
 
 
@@ -140,7 +168,8 @@ PARAMS: dict[str, DrugPKPD] = {
     # only to expose the access threshold, not to assert closure.
     "tng908": DrugPKPD(
         name="MTA-cooperative PRMT5 inhibitor (class; brain-penetrant anchor TNG456)",
-        ic50_nM=10.0,             # GI50 <10 nM in MTAP-null cells (class potency)
+        ic50_nM=20.0,             # TNG456 7-day viability GI50 in MTAP-null cells (PMID 42150143)
+        assay_days=7.0,           # PRMT5-inhibitor viability is read at 7 days, not 3
         cmax_nM=1000.0,           # PLACEHOLDER exposure (no canine PK); see min_access_to_close()
         ic50_provenance=Provenance.TRANSFERRED,
         cmax_provenance=Provenance.ASSUMED,
@@ -148,8 +177,12 @@ PARAMS: dict[str, DrugPKPD] = {
                "brain-penetrant MTA-cooperative PRMT5i in Phase I/II with a glioblastoma focus "
                "(J Med Chem 2026;69:12853, PMID 42150143). Independent brain-penetrant chemotype: "
                "Eur J Med Chem 2026;315:119001 PMID 42190431.",
-        note="Potency transferred from human MTAP-null cells (PRMT5 target 99.37% conserved) and is "
-             "a CLASS value; the ~10 nM GI50 is shared across the MTA-cooperative series. The kill "
+        note="Potency transferred from human MTAP-null cells (PRMT5 target 99.37% conserved). "
+             "CORRECTED 2026-12-30: this was 10 nM as a 'class value' read over 3 days. The sources "
+             "give 7-day viability GI50s of 100 nM for TNG908, 20 nM for TNG456 and 4 nM only for "
+             "TNG462, which does not cross the barrier. The entry now carries the brain-penetrant "
+             "compound's own figure (TNG456, 20 nM, 7 days); the key name 'tng908' is kept only so "
+             "callers do not break. The kill "
              "MARGIN is not the deciding quantity here -- the genotype LOCK is -- so this entry is "
              "used via min_access_to_close() to expose the access hinge, not closes_at() to assert "
              "closure. CNS caveat: the first-generation member TNG908 showed preclinical brain "
@@ -212,6 +245,7 @@ PARAMS: dict[str, DrugPKPD] = {
         name="vincristine (position-independent microtubule cytotoxic; floor tier / induction class)",
         ic50_nM=3.26,             # 2.69 ng/ml, the conservative top of the canine-HS range; MW 825
         cmax_nM=47.8,            # derived below from measured canine PK
+        assay_days=2.0,           # PMID 25715778 read viability at 48 h, not 72 h
         ic50_provenance=Provenance.MEASURED,
         cmax_provenance=Provenance.DERIVED,
         source="IC50: PMID 25715778 -- 4 canine HS lines, vincristine IC50 1.77-2.69 ng/ml (the top "
@@ -222,8 +256,9 @@ PARAMS: dict[str, DrugPKPD] = {
              "from dose/Vd is the peak of a two-compartment profile with a 21.5-min distribution "
              "half-life, so average exposure is far lower -- which is why the floor tier is CYCLED "
              "rather than continuous, and why its durability grade is the weakest. Vincristine is "
-             "also a canonical P-gp substrate and ABCB1/ABCG2 are elevated in these lines (same "
-             "paper), the escape recorded as escape_audit.A13; the induction regimen therefore uses "
+             "also a canonical P-gp substrate and ABCB1/ABCG2 transcripts are EXPRESSED in these "
+             "lines (same paper), though the paper's rhodamine assay found P-gp NOT FUNCTIONAL at "
+             "baseline; the escape is recorded as escape_audit.A13; the induction regimen therefore uses "
              "a colchicine-site, non-efflux-substrate congener, and this entry stands for the "
              "measured class potency, not for the agent of choice in the brain.",
     ),
@@ -247,7 +282,7 @@ PARAMS: dict[str, DrugPKPD] = {
                "2026;28(3):659-671, PMID 41206763 (doi:10.1093/neuonc/noaf257): Phase 0/1 in "
                "recurrent high-grade glioma SELECTED FOR CDKN2A/B deletion or CDK4/6 amplification, "
                "PTEN loss or PIK3CA mutation, and WILD-TYPE Rb; median unbound ribociclib in Gd-NON-"
-               "ENHANCING tumour 170 nM (range 65-1770) at 400 mg and 634 nM (range 68-2345) at "
+               "ENHANCING tumour 170 nM (range 65-1770) at 400 mg and 693 nM (range 68-2345) at "
                "600 mg, significantly above the IC50, with Ki-67-positive cells significantly "
                "decreased. Everolimus in the same tumours was UNDETECTABLE (<0.1 nM), which is the "
                "negative control that shows the assay is not flattering the brain.",
@@ -260,7 +295,7 @@ PARAMS: dict[str, DrugPKPD] = {
              "Because the number is already a tumour concentration, access is 1.0 BY CONSTRUCTION "
              "and must NOT be multiplied by a Kp,uu again -- same convention as rgn3067. "
              "The conservative 400 mg median is used rather than the 900 mg mean (560 nM) or the "
-             "600 mg median (634 nM); see ribociclib_nonenhancing_range() for the whole measured "
+             "600 mg median (693 nM); see ribociclib_nonenhancing_range() for the whole measured "
              "span, whose WORST single value (65 nM) still gives 0.32/day against a 0.055/day bar. "
              "GENOTYPE MATCH, and it is unusually close: the 2026 trial enrolled on CDKN2A/B "
              "deletion with wild-type Rb, which is the CFA11q16 lesion carried by 62.8% of canine "
@@ -282,28 +317,33 @@ PARAMS: dict[str, DrugPKPD] = {
     # replaces that guess with a derived kill rate from two measured numbers.
     "rgn3067": DrugPKPD(
         name="RGN3067 (oral colchicine-site tubulin destabiliser; the brain-native induction agent)",
-        ic50_nM=616.0,            # the WORST of four patient-derived GB lines (148-616 nM)
-        cmax_nM=20000.0,          # MEASURED rodent BRAIN Cmax after ORAL dosing (7807 ng/ml = 20 uM)
+        ic50_nM=616.0,            # the WORST of four patient-derived GB lines (148-616 nM), 144-h assay
+        cmax_nM=20000.0,          # rodent Cmax after ORAL dosing, TOTAL drug (7807 ng/ml = 20 uM)
+        assay_days=6.0,           # the 616 nM figure is from a 144-hour assay
+        fraction_unbound=RGN3067_FRACTION_UNBOUND,
+        average_over_peak=RGN3067_AVERAGE_OVER_PEAK,
         ic50_provenance=Provenance.MEASURED,
         cmax_provenance=Provenance.MEASURED,
-        source="Biomedicines 2024;12(2):406, PMID 38398008. Oral dosing in rodent gives BRAIN Cmax "
-               "7807 ng/ml (20 uM) at Tmax 2 h, with EQUAL LEVELS IN PLASMA AND BRAIN and minimal "
-               "in vivo toxicity. Binds the colchicine site and inhibits tubulin polymerisation; "
-               "efflux ratio 0.61, so NOT an MDR1 substrate. IC50 117 nM (U87), 560 nM (LN-18), and "
-               "148-616 nM across four patient-derived GB lines; PDX growth reduction in vivo.",
-        note="The exposure here is a BRAIN concentration, not a plasma one, so access is already "
-             "inside the number and must NOT be multiplied by a Kp,uu again -- this entry is used "
-             "with access 1.0 by construction. Both inputs are measured but in the wrong species "
-             "(rodent brain) and the wrong tumour (human GB lines), so the per-day kill rate derived "
-             "from them is graded TRANSFERRED; the transfer is justified by beta-tubulin at 98.42% "
-             "human-dog identity (sequence_conservation) and by canine HS cells being MEASURED "
-             "microtubule-sensitive (PMID 25715778). The derived rate is ~1.17/day at the worst "
-             "measured IC50 and full measured exposure, and still 0.167/day at 2% of that exposure "
-             "-- against a closure threshold of ~0.10/day, a ~50x cushion on exposure. That is what "
-             "retires REFERENCE_POTENCY as the load-bearing assumption. Honest limits: 'minimal "
-             "toxicity' is rodent, no canine PK exists, and the class carries the record's own "
-             "warning that sagopilone FAILED in human GBM -- though RGN3067 is a different "
-             "chemotype with equal plasma:brain levels rather than sagopilone's exposure profile.",
+        source="Biomedicines 2024;12(2):406, PMID 38398008. Oral dosing in mice (100 mg/kg BID) "
+               "gives Cmax 7807 ng/ml (20 uM) at Tmax 2 h and AUC 51,170 ng.h/ml, with EQUAL "
+               "TOTAL LEVELS IN PLASMA AND BRAIN. Plasma protein binding 97.4-98.2%. Binds the "
+               "colchicine site and inhibits tubulin polymerisation; efflux ratio 0.61, so NOT an "
+               "MDR1 substrate. IC50 117 nM (U87), 560 nM (LN-18, 72 h), and 148-616 nM across "
+               "four patient-derived GB lines (144 h); PDX growth reduction in vivo.",
+        note="CORRECTED 2026-12-30. This entry used to read 20 uM as FREE drug in brain and divide "
+             "the 616 nM IC50 by a 3-day assay, giving 1.17/day. Both were wrong against the paper: "
+             "20 uM is TOTAL drug and the compound is 97.4-98.2% protein bound, and the 616 nM "
+             "figure comes from a 144-hour assay. Total brain level equals total plasma level, so "
+             "no further Kp is applied, but only the UNBOUND fraction acts. The unbound fraction in "
+             "BRAIN TISSUE is not measured; the plasma value (2.6%, the favourable end) stands in "
+             "for it and that substitution is ASSUMED. At the unbound time-average (about 284 nM) "
+             "the derived rate is about 0.063/day; at the unbound peak (520 nM) about 0.102/day; "
+             "at 1.8% unbound about 0.05/day. Against a growth bar of 0.055/day this does not "
+             "clear with any cushion: the invading-edge margin is about zero. Deciding "
+             "measurement: unbound fraction of RGN3067 in brain homogenate. Other limits are "
+             "unchanged: wrong species (mouse), wrong tumour (human GB lines; transfer argued from "
+             "beta-tubulin 98.42% identity and canine HS microtubule sensitivity, PMID 25715778), "
+             "no canine PK, and sagopilone FAILED in human GBM.",
     ),
 }
 
@@ -437,7 +477,7 @@ def maintenance_headroom(drug_key: str = "cobimetinib") -> dict:
     Uses the fully canine-HS-measured MEK drug (cobimetinib: IC50 and Cmax both measured, PMID 39202410)
     so the headroom is computed from dog data, not a transfer."""
     d = PARAMS[drug_key]
-    factor = math.exp(GROWTH_PER_DAY * DEFAULT_ASSAY_DAYS) - 1.0
+    factor = math.exp(GROWTH_PER_DAY * d.assay_days) - 1.0
     c_maint = d.ic50_nM * factor
     return {
         "drug": d.name,
@@ -529,7 +569,7 @@ if __name__ == "__main__":
 RIBOCICLIB_NONENHANCING_NM: dict[str, tuple[float, str]] = {
     "400 mg QD, median": (170.0, "PMID 41206763 (Phase 0/1, CDKN2A/B-deleted, Rb-wildtype)"),
     "400 mg QD, lowest patient": (65.0, "PMID 41206763, bottom of the 65-1770 nM range"),
-    "600 mg QD, median": (634.0, "PMID 41206763"),
+    "600 mg QD, median": (693.0, "PMID 41206763"),
     "900 mg QD, mean": (560.0, "PMID 31285369 (Phase 0, recurrent glioblastoma)"),
 }
 
@@ -716,7 +756,7 @@ def ribociclib_margin_correction() -> dict:
                            f"{round(math.log(2.0) / GROWTH_PER_DAY, 1)} days to "
                            f"{round(cytostatic_doubling_days(d.ic50_nM, conc), 1)} days",
         "consequence": "ribociclib does NOT close the invading edge by itself. The measured ACCESS "
-                       "result stands untouched -- 170-634 nM unbound in Gd-non-enhancing tumour is "
+                       "result stands untouched -- 170-693 nM unbound in Gd-non-enhancing tumour is "
                        "a measurement and remains the project's best access figure. What does not "
                        "stand is reading that concentration as a kill rate.",
         "what_carries_the_kill_instead": "niraparib (licensed PARP inhibitor: cytocidal via DNA "

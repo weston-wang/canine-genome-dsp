@@ -29,7 +29,9 @@ THE OBJECTION THAT USED TO KILL THIS, AND WHY IT NO LONGER DOES
 
 Vincas and taxanes are canonical P-gp substrates with essentially no CNS penetration -- and the same
 paper reports ABCB1/ABCG2 ELEVATED in these cells. The class that works is the class most likely to
-be pumped away from the target.
+be pumped away from the target. (CORRECTED 2026-12-30: the paper shows the transporters EXPRESSED
+but its rhodamine assay found P-gp NOT FUNCTIONAL at baseline in these four lines. The risk is
+acquired efflux under drug pressure, not baseline efflux.)
 
 BUT THAT IS A PROPERTY OF THOSE MOLECULES, NOT OF THE MECHANISM. Agents exist with the same
 mechanism and the opposite transport behaviour:
@@ -38,7 +40,8 @@ mechanism and the opposite transport behaviour:
                           (PMID 18780814). Paclitaxel in the same experiment: 0.0, below detection.
                           Not a P-gp substrate. Longer half-life in BRAIN than in other organs.
     RGN3067               oral tubulin destabiliser, colchicine site. EFFLUX RATIO 0.61 -- not an
-                          MDR1 substrate. Brain Cmax 7807 ng/ml in rodent after ORAL dosing.
+                          MDR1 substrate. Brain Cmax 7807 ng/ml TOTAL in rodent after ORAL
+                          dosing; 97.4-98.2% protein bound, so about 2% of that is free.
     RGN6024               same programme, low-to-mid nanomolar against GBM lines.
 
 An access figure of 0.8 that arrives by ORAL OR SYSTEMIC DOSING is worth more than a 3.7x gain that
@@ -109,12 +112,23 @@ MICROTUBULE_AGENT = "brain-penetrant microtubule agent"
 CARRIED_OVER = ("liposomal clodronate", "anti-PD-1 (gilvetmab)", "hydroxychloroquine (autophagy)")
 
 
+#: paxalisib's own per-day kill potency. UNCITED: no source in the record gives a canine or human
+#: per-day kill rate for paxalisib, so this is the project's bare reference constant, flagged as
+#: such in `standard_audit`. It is deliberately NOT tied to the microtubule agent's potency: until
+#: 2026-12-30 `build()` handed paxalisib whatever potency the microtubule agent was given, so the
+#: derived 1.17/day RGN3067 figure silently became paxalisib's kill rate too.
+PAXALISIB_POTENCY = REFERENCE_POTENCY
+
+
 def build(compartment: str, duty: float = REFERENCE_DUTY, potency: float = REFERENCE_POTENCY,
-          access: float = SAGOPILONE_BRAIN_PLASMA_AUC) -> Regimen:
-    """Everything systemic. Every access figure is the agent's OWN, not a procedure's."""
+          access: float = SAGOPILONE_BRAIN_PLASMA_AUC,
+          paxalisib_potency: float = PAXALISIB_POTENCY) -> Regimen:
+    """Everything systemic. Every access figure is the agent's OWN, not a procedure's.
+
+    `potency` is the MICROTUBULE agent's potency only."""
     others = [a for a in _tmz_build(compartment).agents if a.name in CARRIED_OVER]
     return Regimen("microtubule (schedule-coherent)", others + [
-        Agent("paxalisib", Axis.PI3K_PARALLEL, Layer.RECEPTOR, potency, ia.PAXALISIB_KPUU,
+        Agent("paxalisib", Axis.PI3K_PARALLEL, Layer.RECEPTOR, paxalisib_potency, ia.PAXALISIB_KPUU,
               1.0, True, note="ORAL AND CONTINUOUS. Kp,uu 0.31 MEASURED, and a confirmed non-substrate of P-gp and BCRP. "
                               "Oral and continuous, so access and duty come from one schedule."),
         Agent(MICROTUBULE_AGENT, Axis.CYTOTOXIC, Layer.RECEPTOR, potency, access, duty, True,
@@ -124,23 +138,67 @@ def build(compartment: str, duty: float = REFERENCE_DUTY, potency: float = REFER
     ])
 
 
-def derived_potency(exposure_fraction: float = 1.0) -> float:
-    """The induction agent's per-day kill rate DERIVED from measured inputs, replacing
-    REFERENCE_POTENCY as the load-bearing number.
+def derived_potency(exposure_fraction: float = 1.0, basis: str = "average",
+                    fraction_unbound: float | None = None) -> float:
+    """The induction agent's per-day kill rate DERIVED from the source's own numbers.
 
-    `REFERENCE_POTENCY = 0.15` was a bare constant, and the regimen's closure needs >= ~0.10/day --
-    a 1.5x cushion on a guess, which is not a closure. `pkpd.PARAMS['rgn3067']` carries two measured
-    numbers instead: the worst of four patient-derived GB-line IC50s (616 nM) and a rodent BRAIN Cmax
-    after ORAL dosing (20 uM, PMID 38398008). Because that exposure is already a brain concentration,
-    access is 1.0 by construction and must not be multiplied by a Kp,uu again.
+    CORRECTED 2026-12-30 against PMID 38398008. The earlier version read the 20 uM rodent Cmax as
+    free drug in brain and divided the 616 nM IC50 by a 3-day assay, which gave 1.17/day. The paper
+    says otherwise on both counts: 20 uM is TOTAL drug at 97.4-98.2% protein binding, and 616 nM
+    comes from a 144-hour assay. So the rate is now
 
-    `exposure_fraction` derates the measured brain exposure, so the caller can ask how much of it has
-    to survive the species transfer for closure to hold. At the worst IC50 the answer is ~2%.
+        k = ln(1 + C_unbound / 616 nM) / 6 days
+
+    with ``C_unbound`` the unbound TIME-AVERAGE (`basis="average"`, the right exposure for a
+    continuous kill rate) or the unbound PEAK (`basis="peak"`, the favourable bound). Total brain
+    level equals total plasma level in the paper, so access stays 1.0; the unbound fraction in brain
+    tissue is NOT measured and the plasma fraction stands in for it (an assumption, flagged in
+    `standard_audit`). `fraction_unbound` overrides the point value to show the other end of the
+    measured 1.8-2.6% range.
+
+    `exposure_fraction` derates the exposure further for the species transfer.
     """
     from .. import pkpd as _pk
 
     d = _pk.PARAMS["rgn3067"]
-    return _pk.emax_kill_rate(d.ic50_nM, d.cmax_nM * exposure_fraction)
+    fu = d.fraction_unbound if fraction_unbound is None else fraction_unbound
+    if basis == "average":
+        conc = d.cmax_nM * fu * d.average_over_peak
+    elif basis == "peak":
+        conc = d.cmax_nM * fu
+    else:
+        raise ValueError("basis must be 'average' or 'peak'")
+    return _pk.emax_kill_rate(d.ic50_nM, conc * exposure_fraction, d.assay_days)
+
+
+def derived_margin_range() -> dict:
+    """Worst-route margin per site across the measured unbound range and both exposure bases.
+
+    This is the honest headline for the induction agent: a RANGE that straddles zero, not a point.
+    """
+    from .. import pkpd as _pk
+
+    lo_fu, hi_fu = _pk.RGN3067_FRACTION_UNBOUND_RANGE
+    cases = {
+        "unbound 1.8%, time-average": derived_potency(fraction_unbound=lo_fu),
+        "unbound 2.6%, time-average": derived_potency(fraction_unbound=hi_fu),
+        "unbound 2.6%, peak": derived_potency(basis="peak", fraction_unbound=hi_fu),
+    }
+    return {name: {"kill_per_day": round(p, 4),
+                   **{c: round(worst_margin(c, potency=p), 4) for c in (PARENCHYMA, LEPTOMENINGEAL)}}
+            for name, p in cases.items()}
+
+
+def derived_margin_summary() -> str:
+    """One sentence, generated from the computation, for every report that quotes the margin."""
+    r = derived_margin_range()
+    point = r["unbound 2.6%, time-average"]
+    par = [v[PARENCHYMA] for v in r.values()]
+    csf = [v[LEPTOMENINGEAL] for v in r.values()]
+    return (f"{point[PARENCHYMA]:+.3f}/day in invaded brain (range {min(par):+.3f} to "
+            f"{max(par):+.3f}) and {point[LEPTOMENINGEAL]:+.3f}/day in CSF (range {min(csf):+.3f} "
+            f"to {max(csf):+.3f}), from a derived {point['kill_per_day']:.3f}/day at the unbound "
+            f"time-average exposure")
 
 
 def closes_on_derived_potency(exposure_fraction: float = 1.0,
@@ -151,7 +209,9 @@ def closes_on_derived_potency(exposure_fraction: float = 1.0,
 
 
 def minimum_exposure_fraction_for_closure(growth: float = GROWTH_PER_DAY) -> float:
-    """The smallest fraction of the MEASURED brain exposure at which every route still closes.
+    """The smallest fraction of the unbound time-average exposure at which every route still closes.
+
+    Returns 1.0 when the routes do not all close even at the full exposure (the corrected case).
 
     This is the honest statement of how much the result depends on the species transfer: the answer
     is the cushion, and the smaller it is the more the closure leans on rodent exposure carrying to

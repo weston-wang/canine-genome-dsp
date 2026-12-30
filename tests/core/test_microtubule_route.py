@@ -183,32 +183,49 @@ def test_an_unpriced_agent_raises_rather_than_being_silently_free():
         assert agent.name in t.PROFILES, f"{agent.name} would be silently free"
 
 
-def test_closure_no_longer_rests_on_the_reference_potency():
-    """REFERENCE_POTENCY was a bare 0.15/day constant and closure needed >= ~0.10/day -- a 1.5x
-    cushion on a guess. The kill rate must now be DERIVED from measured inputs."""
+def test_the_derived_kill_rate_uses_unbound_drug_and_the_real_assay_length():
+    """CORRECTED 2026-12-30 against PMID 38398008. The derived rate was 1.17/day because 20 uM of
+    TOTAL drug (97.4-98.2% protein bound) was read as free drug and a 144-hour IC50 was divided by
+    3 days. Both are fixed; the rate is now near the growth bar, not twenty times above it."""
+    import math
+
+    from canine_dsp import pkpd
     from canine_dsp.core import microtubule_route as m
 
-    derived = m.derived_potency()
-    assert derived > m.REFERENCE_POTENCY
-    assert m.closes_on_derived_potency() is True
+    d = pkpd.PARAMS["rgn3067"]
+    assert d.assay_days == 6.0
+    assert 0.018 <= d.fraction_unbound <= 0.026
+    expected = math.log1p(d.cmax_nM * d.fraction_unbound * d.average_over_peak / d.ic50_nM) / 6.0
+    assert m.derived_potency() == pytest.approx(expected)
+    assert 0.04 < m.derived_potency() < m.derived_potency(basis="peak") < 0.12
+    assert m.closes_on_derived_potency() is False
 
 
-def test_the_species_transfer_has_a_large_cushion():
-    """How much of the measured rodent brain exposure must survive the transfer to the dog for every
-    route to stay closed. A thin cushion would mean the closure leans on the transfer."""
+def test_the_derived_margin_straddles_zero():
+    """The honest headline is a range that crosses zero, at both ends of the measured binding."""
     from canine_dsp.core import microtubule_route as m
 
-    frac = m.minimum_exposure_fraction_for_closure()
-    assert frac < 0.05, frac          # under 5% of measured exposure suffices
-    assert m.closes_on_derived_potency(frac * 1.2) is True
-    assert m.closes_on_derived_potency(frac * 0.5) is False
+    r = m.derived_margin_range()
+    par = [v[PARENCHYMA] for v in r.values()]
+    assert min(par) < 0 < max(par)
+    assert max(abs(x) for x in par) < 0.03
+    assert m.minimum_exposure_fraction_for_closure() == 1.0
 
 
-def test_the_brain_exposure_is_not_double_discounted():
-    """pkpd.PARAMS['rgn3067'].cmax_nM is already a BRAIN concentration, so it must not be multiplied
-    by a Kp,uu again. The note has to say so, or a later thread will derate it twice."""
+def test_paxalisib_does_not_inherit_the_microtubule_potency():
+    """The bug: build() handed paxalisib the microtubule agent's potency, so a derived RGN3067 rate
+    silently became paxalisib's kill rate too."""
+    from canine_dsp.core import microtubule_route as m
+
+    for p in (0.05, 0.15, 1.17):
+        pax = next(a for a in m.build(PARENCHYMA, potency=p).agents if a.name == "paxalisib")
+        assert pax.potency == m.PAXALISIB_POTENCY
+
+
+def test_the_exposure_is_recorded_as_total_drug():
+    """The note must say the 20 uM is TOTAL drug, or a later thread reads it as free drug again."""
     from canine_dsp import pkpd
 
     note = pkpd.PARAMS["rgn3067"].note
-    assert "BRAIN concentration" in note
-    assert "access 1.0" in note
+    assert "TOTAL" in note and "UNBOUND" in note
+    assert "brain homogenate" in note
