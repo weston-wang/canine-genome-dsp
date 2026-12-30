@@ -36,13 +36,13 @@ Four NEW_GAPs, none of them fatal, two of them genuinely load-bearing:
   * A14 APOPTOTIC-THRESHOLD / MITOTIC SLIPPAGE. Every division-gated agent in the regimen needs the
     arrested cell to actually die. A cell that slips out of mitotic arrest survives the drug without
     any change to the drug's target. Orthogonal to all twelve listed routes.
-  * A15 RB1 LOSS / CDK2-CYCLIN E BYPASS. Specific to the CDK4/6 arm that `HS_STATUS` section A now
+  * A15 RB1 LOSS / CDK2-CYCLIN E BYPASS. Specific to the CDK4/6 arm that `HISTIOCYTE_STATUS` section A now
     leads the brain with. The tier was always gated on RB1 being intact, but RB1 LOSS AS AN ESCAPE
     (acquired under treatment, not just absent at baseline) was never an enumerated route.
   * A16 MTA-MEDIATED IMMUNE SUPPRESSION. The floor tier leans on immune surveillance; MTAP-null
     tumours export MTA, which suppresses T cells (PMID 27622058, PMID 36183155). So the floor is
     weakest exactly in the genotype the MTAP arm targets -- the two tiers are NOT independent, which
-    was `HS_STATUS` open correction 7 and is now an escape in its own right.
+    was `HISTIOCYTE_STATUS` open correction 7 and is now an escape in its own right.
 
 WHAT IT DID NOT FIND
 --------------------
@@ -190,7 +190,7 @@ CANDIDATES: tuple[Candidate, ...] = (
         "genotype_tiered_durability has always GATED the CDK4/6 tier on RB1 being intact, which "
         "handles baseline selection. It does not handle RB1 loss or CDK2-cyclin E activation "
         "ACQUIRED under years of maintenance -- the dominant CDK4/6 resistance mechanisms in human "
-        "disease. Load-bearing now that HS_STATUS section A leads the brain arm with abemaciclib.",
+        "disease. Load-bearing now that HISTIOCYTE_STATUS section A leads the brain arm with abemaciclib.",
     ),
     Candidate(
         "A11", "PRMT5-inhibitor resistance without MTAP restoration",
@@ -215,7 +215,7 @@ CANDIDATES: tuple[Candidate, ...] = (
         "'immune surveillance + cycled microtubule', and MTAP-null tumours are precisely the ones "
         "whose immune arm is suppressed (PMID 27622058 human T cells; PMID 36183155 immune "
         "landscape remodelling). So a dog whose MTAP arm fails falls back to a floor that the same "
-        "lesion has already weakened. This was HS_STATUS open correction 7.",
+        "lesion has already weakened. This was HISTIOCYTE_STATUS open correction 7.",
     ),
     Candidate(
         "A17", "second primary of a DIFFERENT genotype from the first",

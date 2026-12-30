@@ -178,7 +178,7 @@ PARAMS: dict[str, DrugPKPD] = {
              "canine dose-finding would be required. Total (not unbound) Cmax, matching the "
              "cobimetinib entry's convention.",
     ),
-    # CDK4/6 inhibitor for the CDKN2A-deleted / RB1-intact tier, and -- per HS_STATUS section A --
+    # CDK4/6 inhibitor for the CDKN2A-deleted / RB1-intact tier, and -- per HISTIOCYTE_STATUS section A --
     # the lead brain arm for the co-deleted CFA11q16 lesion. The IC50 used is the CDK6 enzymatic
     # value BECAUSE that is the reference the measured human brain-tissue multiple is quoted
     # against, so the two numbers are commensurable rather than independently chosen.
@@ -194,7 +194,7 @@ PARAMS: dict[str, DrugPKPD] = {
                "binding 96.3%, so unbound fraction ~3.7% (21.8 nM unbound). Canine-HS dependency "
                "MEASURED: CDKN2A down, Rb preserved and class growth inhibition in all canine "
                "histiocytic lines incl. localized HS, plus a xenograft (PMID 35278028).",
-        note="CRITICAL SITE DISTINCTION, and it corrects an overstatement in HS_STATUS section A. "
+        note="CRITICAL SITE DISTINCTION, and it corrects an overstatement in HISTIOCYTE_STATUS section A. "
              "The measured 96x (CDK4) / 19x (CDK6) tissue multiple comes from resected human BRAIN "
              "METASTASES -- lesions with a DISRUPTED barrier -- so it speaks to the extra-axial, "
              "blood-side mass that is the bulk of this tumour, NOT to cells behind an intact "

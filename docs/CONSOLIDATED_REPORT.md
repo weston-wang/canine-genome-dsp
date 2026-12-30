@@ -2,7 +2,7 @@
 
 **The single report for this work.** Reader-facing version: <https://claude.ai/artifact/4Ho2u4jTieU579ExuRgvY5>.
 Every superseded draft, withdrawn claim and correction is in `AUDIT_TRAIL.md`; settled results and
-open items are in `HS_STATUS.md`. Nothing in this document is a discussion of how it was arrived at.
+open items are in `HISTIOCYTE_STATUS.md`. Nothing in this document is a discussion of how it was arrived at.
 
 **Case.** Primary intracranial, non-disseminated histiocytic sarcoma in a predisposed breed. An
 extra-axial, meninges-based mass that invades brain tissue (23/23 dogs) and seeds the leptomeninges

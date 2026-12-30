@@ -133,7 +133,7 @@ TIERS = (
          "the CFA11q16 deletion is the most recurrent somatic aberration in canine HS at 62.8% "
          "(PMID 21341759), which bounds the MTAP-null fraction from above. TWO IMPLICATIONS the old "
          "label hid: (1) the same deletion removes CDKN2A, so a CDK4/6 inhibitor attacks the SAME "
-         "lesion with far better brain evidence than any PRMT5i currently has (see HS_STATUS "
+         "lesion with far better brain evidence than any PRMT5i currently has (see HISTIOCYTE_STATUS "
          "section A) -- for the brain site, lead with abemaciclib and add a PRMT5i if TNG456 reads "
          "out; (2) at ~63% this tier OVERLAPS the ~59% MAPK majority in most tumours, which is why "
          "best_tier_for() now returns a COMBINATION for that overlap rather than a priority winner."),

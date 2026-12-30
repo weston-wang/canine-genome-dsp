@@ -1324,7 +1324,7 @@ UNIVERSE: tuple[Modality, ...] = (
         "targeted small molecules -- cell-cycle (CDK4/6)",
         Status.IN_MODEL,
         "abemaciclib (brain-penetrant); palbociclib as the measured class comparator",
-        "Now the lead brain arm for the deletion-carrying tumour (HS_STATUS section A): measured "
+        "Now the lead brain arm for the deletion-carrying tumour (HISTIOCYTE_STATUS section A): measured "
         "human brain-tumour tissue exposure 19-96x the CDK4/6 IC50, and a met endpoint in "
         "CDK-pathway meningioma, the same extra-axial niche. "
         "THREE MEASUREMENTS ADDED 2026-11-03, AND THEY DO NOT ALL POINT THE SAME WAY -- which is "

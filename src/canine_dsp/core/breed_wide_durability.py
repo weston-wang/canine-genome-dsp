@@ -259,7 +259,7 @@ WHAT_IS_STILL_ASSUMED = (
     "studied in glioblastoma' -- the earlier wording here -- overstated both. The only remaining "
     "MTAP-directed CNS candidate is TNG456, which has mouse data (84% growth inhibition at 30 mg/kg "
     "BID in U87MG) and no human efficacy data; no brain-penetrant MAT2A inhibitor is published at "
-    "all. The practical consequence is recorded in HS_STATUS section A: for the brain site the same "
+    "all. The practical consequence is recorded in HISTIOCYTE_STATUS section A: for the brain site the same "
     "CFA11q16 deletion is better attacked through CDKN2A with a CDK4/6 inhibitor, which has measured "
     "human brain-tumour exposure and a met endpoint in the same extra-axial niche.",
     "THAT MTA-COOPERATIVE SELECTIVITY HOLDS IN VIVO WELL ENOUGH FOR INDEFINITE DOSING. The whole "

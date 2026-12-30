@@ -1251,7 +1251,7 @@ been making, and one second-hand figure turned out to be wrong.**
 
 ### CORRECTION: niraparib's unbound tumour concentration IS published, and the record said it was not
 
-`availability_tiers` and `HS_STATUS` both stated: *"The trial (NCT05076513) is ongoing, so there is a
+`availability_tiers` and `HISTIOCYTE_STATUS` both stated: *"The trial (NCT05076513) is ongoing, so there is a
 measured fraction unbound but NO published unbound tumour CONCENTRATION yet -- which is exactly why
 this agent closes structurally rather than by a derived margin."* **That was wrong.** The phase 0 arm
 reported in 2023. Read at primary source (NCBI efetch of the PMC record, Neuro-Oncology

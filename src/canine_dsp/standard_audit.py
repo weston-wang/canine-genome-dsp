@@ -248,7 +248,7 @@ GRADES: tuple[InputGrade, ...] = (
         previously_reported_as_gap=True,
     ),
     InputGrade(
-        "abemaciclib brain exposure", "core.toxicity, HS_STATUS section A",
+        "abemaciclib brain exposure", "core.toxicity, HISTIOCYTE_STATUS section A",
         Provenance.TRANSFERRED, Verdict.PASSES,
         "Measured in resected HUMAN brain-metastasis tissue at 96x (CDK4) and 19x (CDK6) the IC50, "
         "with rodent Kp,uu 0.03-0.11 and demonstrated orthotopic-glioma survival benefit at those "
