@@ -31,7 +31,16 @@ Where an earlier section disagrees with it, this block wins.
 | C. low-dose oral chemotherapy replaces the kinase pair | passes | 0.988 | 0.00 |
 | D. C plus the macrophage activator given with the chemotherapy block | passes | **0.9996** | **0.76** |
 
-**Ten-year clone simulation of programme D** (`hsa_forward_path_simulation`, 600 runs over the
+**LATEST (supersedes the paragraph below): whole-course toxicity is now a hard limit**
+(`hsa_horizon`). Programme D run for ten years FAILS it (immune 0.98, bladder 0.47, marrow 0.45).
+A holding path cannot pass, so the path must clear the tumour and stop. Best schedule through
+both gates: doxorubicin + eBAT block without lomustine, macrophage activator 72 weeks,
+cyclophosphamide tablets with furosemide 2 years, vaccine to 2.3 years, no checkpoint antibody.
+Every organ axis is at 0.23 or less over the whole course. The tumour dies out in **0.65** of the
+space (0.87 if the activator's effect lasts 12 weeks or less after dosing, 0.19 if it were
+permanent after one course). NOT closed: see the last section. Do not quote 0.978.
+
+**Ten-year clone simulation of programme D (superseded)** (`hsa_forward_path_simulation`, 600 runs over the
 sourced growth distribution, unsourced preset inputs swept): free of relapse at ten years in
 **0.978** with the macrophage activator given for 8 weeks as trialled, 0.995 if its effect is
 sustained, 0.973 without it. The tumour is held, not cleared: it falls below one cell in only 11%
@@ -1272,3 +1281,51 @@ runs for the full ten years, against six months in its trial. The toxicity gate 
 (bladder 0.10, marrow 0.05); over ten years the same hazard cumulates to about 0.57 for a serious
 bladder event and 0.34 for marrow. The engine cannot stop the brake part-way and has no extinction
 rule, so "stop after N years" is not simulated.
+
+## Whole-course toxicity limit, stopping, and the clear-and-stop path (2026-12-30)
+
+Module `hsa_horizon`. Raised because ten years of the low-dose tablets passed the yearly gate
+while cumulating to about 0.57 on the bladder.
+
+**Rule.** The chance of a dose-limiting event on any one organ axis, over the whole course, must
+be 0.33 or less. A zero-event record over E dog-days projects to a hazard of 1/E, so no agent in
+the catalogue can be given for ten years inside the limit. Holding is out; the path must clear
+the tumour and stop.
+
+**New evidence used** (not in the record before): Matsuyama 2017, PMID 28892429 (low-dose
+cyclophosphamide after doxorubicin: no significant gain in 33 dogs; the brake after doxorubicin is
+now swept from zero to its derived value); Chan 2016, PMID 27901449 and Setyo 2017, PMID 28194917
+(furosemide with the tablets: cystitis 2 of 55, against 30% without); Leach 2012, PMID 22236329
+and Bentley 2018, PMID 29775768 (chlorambucil tablets, no grade 3-4 event); Sorenmo 2004,
+PMID 15058772 (doxorubicin alone, 20 dogs, none hospitalised: replaces the unbacked marrow load if
+lomustine is dropped); Anderson 2014, PMID 23997016 and Kleinerman 1995, PMID 7900714 (macrophage
+activator in people for 24-36 weeks: 20 of 204 with a related grade 3-5 event; 24 weeks worked
+where 12 did not); Kurzman 1995, PMID 9815961 (no gain when given WITH cisplatin in dogs).
+
+**Simulation.** Two clones in cells, every agent with a start and stop day, extinction by Poisson
+draw when a shrinking clone stops shrinking, daily seeding of vaccine-invisible cells. The
+macrophage activator's trial fixes the total time gained, not when the effect acts, so its
+persistence is swept and its size while dosing back-calculated per draw.
+
+| | tumour dies out |
+|---|---|
+| Programme D, tablets ten years (fails toxicity; shown for comparison) | 0.30 |
+| Recommended schedule, persistence swept 1 day to 8.7 years | 0.65 |
+| Recommended, persistence at most 12 weeks (human pharmacodynamics, TRANSFERRED) | 0.87 |
+| Recommended, effect permanent after one course (stress case) | 0.19 |
+| Activator 8 / 36 / 72 / 104 weeks, persistence at most 12 weeks | 0.37 / 0.78 / 0.87 / 0.89 |
+
+Search: 240 schedules (tablets 0.5-4 years, chlorambucil 0-2 years after, activator 8-72 weeks,
+checkpoint 0 or 6 months, vaccine to the stop or for ten years); 52 pass the toxicity limit.
+Longer tablets, chlorambucil and the checkpoint antibody each move the result by three points or
+fewer. The activator's size while dosing carries it (rank correlation +0.75).
+
+**Correction.** The 0.978 reported earlier the same day does not stand. It took the tablets'
+brake at full strength after doxorubicin and ran them for ten years.
+
+**Open, named.** (1) Where the activator's effect while dosing is below the growth rate (about
+15% of the space, the weak end of its trial's confidence interval), nothing real in the catalogue
+clears the tumour inside the limit. (2) The 72-week course in dogs is a transfer: dogs have 8
+weeks, people 36. (3) The activator showed no gain when given with cisplatin in dogs; here it runs
+with doxorubicin, as in its positive trial. (4) Intermittent dosing of the tablets was not
+modelled separately; the brake moves the result too little to matter.

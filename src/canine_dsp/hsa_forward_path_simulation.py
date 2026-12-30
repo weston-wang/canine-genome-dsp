@@ -99,6 +99,9 @@ def simulate(draws: int = 300, trials_per_draw: int = 2, activator_days: int | N
     }
 
 
+# SUPERSEDED the same day by hsa_horizon: these runs took the brake at full strength after
+# doxorubicin (Matsuyama 2017 says otherwise) and ran the tablets for ten years, which fails the
+# whole-course toxicity limit. Do not quote 0.978.
 # Stored 2026-12-30 from simulate(draws=300, trials_per_draw=2, seed=31). About a minute each.
 STORED = {
     "D, activator for 8 weeks as trialled": {"ten_year_free_of_relapse": 0.978, "slower_half": 0.983,

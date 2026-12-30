@@ -1,0 +1,296 @@
+"""Whole-horizon toxicity as a hard limit, a simulation that can stop an agent and let a tumour
+die out, and the schedule search through both gates.
+
+Written 2026-12-30. WHY: the ten-year run of the forward path (hsa_forward_path_simulation) held
+the tumour without clearing it, so the low-dose tablets ran for ten years. Each year passed the
+toxicity gate, but the same hazard cumulated to about 0.57 for a serious bladder event. A limit
+checked per year lets a programme through that the dog would not get through. The user's rule is
+"the therapy cant kill the patient", so the limit now applies to the WHOLE course as well:
+the chance of a dose-limiting event on any one organ axis, summed over every phase, must be
+within 0.33.
+
+WHAT THAT FORCES. No agent with a zero-event record over a few thousand dog-days can be projected
+for ten years inside the limit (0 events in E dog-days gives a posterior mean hazard of 1/E). So a
+path that HOLDS the tumour cannot pass. The path has to CLEAR it and then stop.
+
+THE SIMULATION (simulate). Two populations in cells: the clone the vaccine sees and the clone it
+does not. Every agent has a start and a stop day. A clone that has shrunk and then stops shrinking
+is replaced by a Poisson draw of its expected count, so a clone can reach zero and stay there.
+New vaccine-invisible cells are seeded from the visible clone every day.
+
+EVERY EFFECT IS A TIME RATIO FROM A DOG TRIAL, carried as a share of the growth rate (see
+hsa_toxicity). New here:
+  * the chemotherapy block: its net effect over 16 weeks is set so that relapse falls at 1.5-2.6
+    times the surgery-alone time (doxorubicin 126 days against 48-86);
+  * the brake AFTER doxorubicin is swept from nothing to its full derived value, because Matsuyama
+    2017 (PMID 28892429, 33 dogs, not in the record before today) found no significant gain from
+    low-dose cyclophosphamide given after a doxorubicin course;
+  * the macrophage activator: the trial fixes the TOTAL time gained from an 8-week course, not
+    when the effect acts. Its persistence after dosing is unknown, so it is swept from one day to
+    permanent, and the size during dosing is back-calculated so every draw reproduces the trial.
+    At 'permanent' the effect is 1 - hazard ratio and longer dosing adds nothing; at 'only while
+    dosing' it is several times growth and longer dosing clears.
+  * chlorambucil as a second tablet: same drug class, different limiting organ (no bladder
+    toxicity; it is not metabolised to acrolein). Its brake is carried as 0-100% of the
+    cyclophosphamide regimen's, a ceiling, because that figure comes from another regimen.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import numpy as np
+
+BUDGET = 0.33
+HORIZON = 3650
+BLOCK_DAYS = 112
+
+# (agent, axis): (events, exposure, kind, source). kind 'course' = per course of dogs;
+# 'daily' = events per dog-day, projected to the days actually given.
+LOADS = {
+    ("eBAT", "circulation"): (4, 23, "course", "Borgatti 2017, PMID 28193671"),
+    ("eBAT", "liver"): (2, 23, "course", "Borgatti 2017"),
+    ("doxorubicin", "heart"): (20, 494, "course", "Hallman 2019, PMID 30697816"),
+    ("doxorubicin", "marrow"): (0, 20, "course",
+                                "Sorenmo 2004, PMID 15058772: 20 dogs with this disease, 5 doses "
+                                "two weeks apart, none hospitalised for an adverse effect"),
+    ("lomustine", "liver"): (11, 179, "course", "Kristal 2004, PMID 14765735"),
+    ("lomustine", "marrow"): (None, None, "unbacked", "no count found; swept 0-0.5"),
+    ("cyclophosphamide tablets with furosemide", "bladder"):
+        (2, 55 * 272, "daily", "Chan 2016, PMID 27901449: cystitis of any grade in 2 of 55 dogs, "
+                               "median 272 days on treatment (up to 1,393)"),
+    ("cyclophosphamide tablets with furosemide", "marrow"):
+        (0, 7020, "daily", "Lana 2007 + Elmslie 2008, PMID 18976288"),
+    ("cyclophosphamide tablets with furosemide", "kidney"):
+        (0, 7020, "daily", "piroxicam in the regimen; no grade 3 renal event in either series"),
+    ("chlorambucil tablets", "marrow"):
+        (0, 36 * 61 + 8 * 253, "daily",
+         "Leach 2012, PMID 22236329: 36 dogs, no grade 3 or 4 toxicosis; Bentley 2018, "
+         "PMID 29775768: 8 dogs, 3 with symptomless low platelets after 8-12 months"),
+    ("chlorambucil tablets", "gut"): (0, 36 * 61 + 8 * 253, "daily", "Leach 2012"),
+    ("macrophage activator", "inflammation"):
+        (20, 204 * 200, "daily",
+         "Anderson 2014, PMID 23997016: people, 36-week course, 20 of 204 with a related grade "
+         "3-5 event; 83% were on chemotherapy as well, so this is an upper bound. In dogs: none "
+         "in 14 over 8 weeks (MacEwen 1989, PMID 2733037)"),
+    ("checkpoint antibody", "immune"): (3, 4284, "daily", "Chon 2026, PMID 42247661"),
+    ("vaccine", "immune"): (0, 23 * 235, "daily",
+                            "Engbersen 2025, PMID 41009669: 23 dogs, no systemic vaccine-related "
+                            "toxicity, boosters every two months"),
+}
+
+
+@dataclass(frozen=True)
+class Schedule:
+    brake_years: float            # cyclophosphamide tablets with furosemide, from the end of the block
+    chlorambucil_years: float     # then chlorambucil tablets
+    activator_weeks: int          # macrophage activator, from the first chemotherapy dose
+    checkpoint_months: int        # from the end of the block
+    vaccine_years: float          # from day 30
+    lomustine_in_block: bool = False
+
+    def label(self) -> str:
+        return (f"tablets {self.brake_years:g}y" +
+                (f" + chlorambucil {self.chlorambucil_years:g}y" if self.chlorambucil_years else "") +
+                f", activator {self.activator_weeks}wk, checkpoint {self.checkpoint_months}mo, "
+                f"vaccine {self.vaccine_years:g}y" + (", lomustine in block" if self.lomustine_in_block else ""))
+
+    def days(self) -> dict:
+        return {"cyclophosphamide tablets with furosemide": self.brake_years * 365,
+                "chlorambucil tablets": self.chlorambucil_years * 365,
+                "macrophage activator": self.activator_weeks * 7,
+                "checkpoint antibody": self.checkpoint_months * 30.4,
+                "vaccine": self.vaccine_years * 365}
+
+
+def cumulative_toxicity(s: Schedule, n: int = 20_000, seed: int = 5) -> dict:
+    """Chance of a dose-limiting event on each organ axis over the WHOLE course."""
+    rng = np.random.default_rng(seed)
+    given = {"eBAT": 1, "doxorubicin": 1, **s.days()}
+    if s.lomustine_in_block:
+        given["lomustine"] = 1
+    axes: dict = {}
+    for (agent, axis), load in LOADS.items():
+        if given.get(agent, 0) > 0:
+            axes.setdefault(axis, []).append((agent, load))
+    out, passes = {}, True
+    for axis, items in axes.items():
+        synergy = rng.uniform(1.0, 2.0, n) if len(items) > 1 else np.ones(n)
+        survive = np.ones(n)
+        for agent, (events, exposure, kind, _) in items:
+            if kind == "unbacked":
+                p = rng.uniform(0.0, 0.5, n)
+            elif kind == "course":
+                p = rng.beta(events + 1, exposure - events + 1, n)
+            else:
+                p = 1.0 - np.exp(-rng.gamma(events + 1, 1.0 / exposure, n) * given[agent] * synergy)
+            survive *= 1.0 - p
+        mean = float((1.0 - survive).mean())
+        out[axis] = {"expected": round(mean, 3), "agents": [a for a, _ in items]}
+        passes &= mean <= BUDGET
+    return {"passes": bool(passes), "axes": out,
+            "worst": max(out.items(), key=lambda kv: kv[1]["expected"])[0]}
+
+
+def draw(n: int, seed: int = 41, activator_permanent: bool = False,
+         persistence_max_days: float = 3162.0) -> dict:
+    rng = np.random.default_rng(seed)
+    cols = {k: np.empty(0) for k in ("days", "log_death", "log_left")}
+    while cols["days"].size < n:
+        d, ld, ll = rng.uniform(48, 86, 4 * n), rng.uniform(10, 11.5, 4 * n), rng.uniform(6, 9.5, 4 * n)
+        ok = (ld - ll) * np.log(10) / d <= 0.143
+        for k, v in zip(cols, (d, ld, ll)):
+            cols[k] = np.concatenate([cols[k], v[ok]])
+    p = {k: v[:n] for k, v in cols.items()}
+    p["g"] = (p["log_death"] - p["log_left"]) * np.log(10) / p["days"]
+    p["block_ratio"] = rng.uniform(1.5, 2.6, n)
+    p["brake"] = rng.uniform(0.52, 0.66, n) * rng.uniform(0.0, 1.0, n)
+    p["chlorambucil_fraction"] = rng.uniform(0.0, 1.0, n)
+    p["vaccine"] = rng.uniform(0.42, 0.58, n)
+    p["lever"] = rng.uniform(1.0, 1.3, n)
+    hr = np.minimum(np.exp(rng.normal(-0.80, 0.37, n)), 1.0)
+    control = rng.uniform(126, 172, n)
+    gained = control * (1.0 / hr - 1.0)
+    p["tau"] = np.full(n, 1e9) if activator_permanent else 10.0 ** rng.uniform(0.0, np.log10(persistence_max_days), n)
+    span = np.maximum(control / hr - 56.0, 1.0)
+    p["m0"] = gained / (56.0 + p["tau"] * (1.0 - np.exp(-span / p["tau"])))
+    p["mix"] = rng.uniform(0.0, 1.0, n)
+    p["loss_rate"] = 10.0 ** rng.uniform(-9.0, -6.0, n)
+    return p
+
+
+def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bool = False,
+             params: dict | None = None, persistence_max_days: float = 3162.0) -> dict:
+    p = params or draw(n, seed, activator_permanent, persistence_max_days)
+    n = p["g"].size
+    rng = np.random.default_rng(seed + 1)
+    g = p["g"]
+    left, death = 10.0 ** p["log_left"], 10.0 ** p["log_death"]
+    log_n112 = p["log_death"] - g * (p["block_ratio"] * p["days"] - BLOCK_DAYS) / np.log(10)
+    block_rate = (log_n112 - p["log_left"]) * np.log(10) / BLOCK_DAYS
+    invisible = rng.poisson(np.minimum(35.0 * p["loss_rate"] * left, 1e9)).astype(float)
+    visible = left - invisible
+    frac_v, frac_i = np.zeros(n, bool), np.zeros(n, bool)
+    brake_end = BLOCK_DAYS + s.brake_years * 365
+    chl_end = brake_end + s.chlorambucil_years * 365
+    act_end = s.activator_weeks * 7
+    chk_end = BLOCK_DAYS + s.checkpoint_months * 30.4
+    vac_end = s.vaccine_years * 365
+    relapsed = np.zeros(n, bool)
+    for t in range(HORIZON):
+        if t < BLOCK_DAYS:
+            base = block_rate
+        elif t < brake_end:
+            base = g * (1.0 - p["brake"])
+        elif t < chl_end:
+            base = g * (1.0 - p["brake"] * p["chlorambucil_fraction"])
+        else:
+            base = g
+        m = p["m0"] if t < act_end else p["m0"] * np.exp(-(t - act_end) / p["tau"])
+        v = 0.0
+        if 30 <= t < vac_end:
+            ramp = min(1.0, (t - 30) / 21.0)
+            v = p["vaccine"] * ramp * (p["lever"] if BLOCK_DAYS <= t < chk_end else 1.0)
+        kill_v = np.maximum(v, m) + p["mix"] * np.minimum(v, m)
+        net_v, net_i = base - g * kill_v, base - g * m
+        for pop, net, frac in ((visible, net_v, frac_v), (invisible, net_i, frac_i)):
+            settle = frac & (net >= 0) & (pop < 1e6)
+            if settle.any():
+                pop[settle] = rng.poisson(pop[settle])
+                frac[settle] = False
+            frac |= net < 0
+            pop *= np.exp(np.clip(net, -30, 30))
+        invisible += rng.poisson(np.minimum(p["loss_rate"] * g * visible, 1e7))
+        total = visible + invisible
+        relapsed |= (total >= death) | ((t >= 200) & (total >= 1e9))
+        np.minimum(visible, death, out=visible)
+        np.minimum(invisible, death, out=invisible)
+    for pop, frac in ((visible, frac_v), (invisible, frac_i)):
+        small = frac & (pop < 1e6)
+        pop[small] = rng.poisson(pop[small])
+    cleared = (visible + invisible == 0) & ~relapsed
+    return {"free_of_relapse_at_ten_years": round(float((~relapsed).mean()), 3),
+            "tumour_died_out": round(float(cleared.mean()), 3),
+            "_relapsed": relapsed, "_cleared": cleared, "_params": p}
+
+
+def grid() -> list:
+    out = []
+    for by in (0.5, 1, 2, 3, 4):
+        for cy in (0, 1, 2):
+            for aw in (8, 24, 36, 72):
+                for cm in (0, 6):
+                    stop = max(BLOCK_DAYS / 365 + by + cy, aw * 7 / 365, 1.0)
+                    for vy in (round(stop, 2), 10.0):
+                        out.append(Schedule(by, cy, aw, cm, vy))
+    return out
+
+
+def search(n: int = 3000, seed: int = 41) -> list:
+    """Every schedule through BOTH gates. Returned best first among those that pass toxicity."""
+    params = draw(n, seed)
+    rows = []
+    for s in grid():
+        tox = cumulative_toxicity(s, n=4000)
+        if not tox["passes"]:
+            rows.append({"schedule": s, "label": s.label(), "toxicity_passes": False,
+                         "worst_axis": tox["worst"], "worst_load": tox["axes"][tox["worst"]]["expected"]})
+            continue
+        sim = simulate(s, params={k: v.copy() for k, v in params.items()}, seed=seed)
+        rows.append({"schedule": s, "label": s.label(), "toxicity_passes": True,
+                     "worst_axis": tox["worst"], "worst_load": tox["axes"][tox["worst"]]["expected"],
+                     "free": sim["free_of_relapse_at_ten_years"], "cleared": sim["tumour_died_out"]})
+    rows.sort(key=lambda r: (-r["toxicity_passes"], -r.get("cleared", 0)))
+    return rows
+
+
+RECOMMENDED = Schedule(brake_years=2, chlorambucil_years=0, activator_weeks=72,
+                       checkpoint_months=0, vaccine_years=2.31)
+
+# Stored 2026-12-30. simulate(RECOMMENDED, n=40000) and variants; search(n=3000) over 240 schedules.
+STORED = {
+    "programme_D_run_for_ten_years": {
+        "whole_course_toxicity_passes": False,
+        "loads": {"immune (checkpoint + vaccine)": 0.977, "bladder": 0.47, "marrow": 0.45,
+                  "kidney": 0.34},
+        "free_of_relapse_in_this_simulation": 0.322,
+        "why_not_0_978": "the earlier figure took the tablets' brake at full strength after "
+                         "doxorubicin. Matsuyama 2017 found no significant gain there, so the "
+                         "brake is now swept from nothing to full, and most of the 0.978 goes.",
+    },
+    "search": {"schedules": 240, "pass_whole_course_toxicity": 52},
+    "recommended": {
+        "schedule": "doxorubicin + eBAT block without lomustine; macrophage activator 72 weeks; "
+                    "cyclophosphamide tablets with furosemide 2 years; vaccine to 2.3 years; no "
+                    "checkpoint antibody; then everything stops",
+        "whole_course_loads": {"circulation": 0.20, "liver": 0.12, "heart": 0.042, "marrow": 0.172,
+                               "bladder": 0.134, "kidney": 0.094, "inflammation": 0.228,
+                               "immune": 0.136},
+        "tumour_died_out": {"activator persistence swept 1 day to 8.7 years": 0.649,
+                            "persistence at most 12 weeks": 0.865,
+                            "effect permanent after one course (stress case)": 0.186},
+        "by_growth_half_swept": {"slower": 0.582, "faster": 0.716},
+    },
+    "variants_at_persistence_up_to_12_weeks": {"activator 8 weeks": 0.365, "36 weeks": 0.781,
+                                               "72 weeks": 0.865,
+                                               "104 weeks (inflammation load 0.31)": 0.886},
+    "what_drives_it": "rank correlation with clearing: activator effect while dosing +0.75, its "
+                      "persistence -0.51, growth +0.17, tumour left at surgery -0.18, brake +0.16; "
+                      "vaccine strength and antigen-loss rate under 0.04.",
+    "open_corner": "where the activator's effect while dosing is below the growth rate (15% of "
+                   "the space with persistence up to 12 weeks, the weak end of its trial's "
+                   "confidence interval) the tumour dies out in under one case in ten, and no "
+                   "other real agent in the catalogue clears it inside the toxicity limit: a "
+                   "second eBAT cycle breaks the circulation limit, more doxorubicin the heart "
+                   "limit, and the tablets, chlorambucil, the vaccine and the checkpoint antibody "
+                   "slow the tumour without clearing it.",
+}
+
+PERSISTENCE_EVIDENCE = (
+    "Why 12 weeks is a defensible ceiling on persistence (graded TRANSFERRED, human): the cytokine "
+    "response to a dose is back to baseline in about 24 hours (Anderson 2014, PMID 23997016); the "
+    "drug is dosed once or twice a week for that reason; and in relapsed osteosarcoma a 24-week "
+    "course prolonged time to relapse where a 12-week course did not (Kleinerman 1995, "
+    "PMID 7900714), which a long-lived effect from a short course would not produce. Against it: "
+    "muramyl peptides can induce trained immunity lasting months. So the full sweep is reported "
+    "beside it."
+)

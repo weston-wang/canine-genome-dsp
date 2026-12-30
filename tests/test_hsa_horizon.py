@@ -1,0 +1,23 @@
+from canine_dsp import hsa_horizon as h
+
+
+def test_ten_years_of_the_holding_programme_fails_the_whole_course_limit():
+    t = h.cumulative_toxicity(h.Schedule(9.7, 0, 8, 117, 10, True))
+    assert not t["passes"] and t["axes"]["bladder"]["expected"] > h.BUDGET
+
+
+def test_recommended_schedule_passes_every_axis():
+    t = h.cumulative_toxicity(h.RECOMMENDED)
+    assert t["passes"] and max(a["expected"] for a in t["axes"].values()) < 0.25
+
+
+def test_simulation_can_clear_and_can_fail():
+    r = h.simulate(h.RECOMMENDED, n=1500)
+    assert 0.5 < r["tumour_died_out"] < 0.8
+    short = h.simulate(h.Schedule(2, 0, 8, 0, 2.31), n=1500)
+    assert short["tumour_died_out"] < r["tumour_died_out"]
+
+
+def test_stored_record_names_the_open_corner_and_the_correction():
+    assert "no other real agent" in h.STORED["open_corner"]
+    assert h.STORED["programme_D_run_for_ten_years"]["free_of_relapse_in_this_simulation"] < 0.5
