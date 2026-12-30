@@ -709,6 +709,121 @@ All agents in that programme remain obtainable today.
 
 ---
 
+---
+
+## 0h. Delivery as the variable, not the drug
+
+Wes: "i thought it closed it by thinking out of the box and looking at delivery rather than
+different drugs." That is what the history says, and the last several passes had drifted back to
+varying the agent. Re-reading the commits that settled it:
+
+* **63151e4** found that every route at both brain sites is OPEN on systemically dosed obtainable
+  agents (worst margin −0.0491/day in parenchyma) and CLOSED under local delivery (+0.225/day), so
+  the binding constraint was delivery rather than drug discovery. It recorded local delivery into
+  the resection cavity and intrathecal delivery as engineering conditions C1 and C2.
+* **a536081** then reversed its own conclusion: C1 and C2 had set access and duty to 1.0 at the
+  same time, which a procedure cannot do, and had overstated the requirement. At the real bar
+  (access 0.196 in parenchyma, 0.0145 in CSF) measured intrinsic penetration clears it orally, so
+  access was bought with chemistry instead of surgery and **no engineering condition remained**.
+
+### Why that reasoning no longer holds
+
+The arithmetic in `delivery_answer` is still correct and is not reversed here: against an access
+requirement of 0.196, 5.9 × 0.021 = 0.124 falls short, and convection-enhanced delivery at a duty
+of 1/365 gives an effective 0.14×. What that analysis never credited is **the second thing a local
+route buys, the systemic exposure it avoids**, because at the time nothing turned on it. Two things
+have changed since:
+
+1. The gate is now hard and two-sided (section 0c), so a saved organ budget is worth as much as
+   added potency, and section 0e showed it is usually worth more.
+2. Section 0g makes the organ load a derivable function of dose instead of a flat sweep, so
+   "cut the systemic dose by the local enhancement factor" now has a computable consequence.
+
+And the agent changed. The 0.196 bar was the access a **non-penetrant** molecule would need. The
+best programme now runs on mebendazole, which crosses on its own at a brain:plasma ratio of 0.82
+for polymorph C. A route that multiplies an already-adequate access is a different proposition from
+one asked to rescue an inadequate one, which is what the old calculation was testing.
+
+### The model
+
+A route with local enhancement M lets the systemic dose fall by up to M while holding local
+exposure constant, so one route supplies two effects and which to take depends on what binds:
+
+* spend M on **exposure**: hold the dose, take M-fold more drug at the tumour;
+* spend M on **budget**: hold local exposure, cut the dose M-fold, re-derive the load through the
+  probit of section 0g;
+* or **split** it, taking the square root of each.
+
+Two discounts are applied to every route. `duty` is the honest one that killed the one-shot
+procedures in a536081 and still does. The second is new: **`parenchymal_fraction`**, how much of a
+route's gain is actually felt at the invading edge, which is tissue behind an intact barrier. A
+route that fills the cerebrospinal fluid does not thereby fill parenchyma, since penetration from
+fluid into tissue is a few millimetres. `delivery_answer` handled this by assigning intrathecal
+delivery to the fluid compartment only; this is the same correction made quantitative.
+
+### Seven routes scored
+
+| Route | Gain at the edge after both discounts | Systemic dose ratio | Obtainable for a dog today |
+|---|---|---|---|
+| Oral, systemic (baseline) | 1.00× | 1.00 | yes |
+| Implanted multi-emitter ultrasound | **4.95×** | 0.21 | no, needs a canine implant |
+| Transcranial volumetric ultrasound | **4.95×** | 0.21 | **yes** |
+| Implanted depot at the resection margin | 2.87× | 0.02 | no, needs this payload loaded |
+| Intrathecal bolus | 0.86× | 0.05 | yes |
+| Convection-enhanced delivery, one infusion | 0.11× | 0.01 | yes |
+| Intra-arterial with osmotic opening | 0.21× | 0.55 | no |
+
+Intrathecal, convection-enhanced delivery and intra-arterial all lose at the invading edge for
+exactly the reasons a536081 gave, now with the tissue-entry discount made explicit for the first
+of them. Those three conclusions are unchanged.
+
+### Re-running both gates with the route as the variable
+
+| Route and how the gain is spent | Edge closes | Survivable | Closes and survivable |
+|---|---|---|---|
+| **Transcranial volumetric ultrasound, spent on exposure** | **95.6%** | 99.7% | **95.3%** (obtainable today) |
+| Implanted multi-emitter ultrasound, on exposure | 95.6% | 99.7% | 95.3% (must be built) |
+| Implanted depot at the margin, on exposure | 90.7% | 99.7% | 90.5% (must be built) |
+| Either ultrasound, split | 88.9% | 99.7% | 88.6% |
+| **Oral baseline (section 0g)** | 81.3% | 99.7% | **81.0%** |
+| Either ultrasound, spent on budget | 81.5% | 99.7% | 81.3% |
+
+**Spending the gain on exposure is unambiguously right, and spending it on budget is worth almost
+nothing.** That follows directly from section 0g: once the liver rate is derived rather than swept,
+survivability is 99.7% whatever the route does, so there is no budget left to save. The whole value
+of a delivery route now sits on the exposure side.
+
+### How much of this rests on the 5.9-fold figure
+
+That figure was measured for carboplatin, which barely crosses on its own, and tight-junction
+opening should add less to an agent that already crosses. Sweeping a discounted gain:
+
+| Gain credited | Closes and survivable |
+|---|---|
+| 1.2 to 1.5× | 83.7% |
+| 1.5 to 2.5× | 87.6% |
+| 2.0 to 3.0× | 90.1% |
+| 3.0 to 4.5× | 93.2% |
+| 4.0 to 5.9× | 95.2% |
+
+Monotonic, no cliff, and **even a 1.2 to 1.5-fold gain still beats the oral baseline**. The
+conclusion does not depend on the headline number being right for this agent.
+
+### Where this leaves the line
+
+**81% to 95% closes-and-survivable, on a route obtainable for a dog today**, with every agent still
+obtainable today and the toxicity gate kept hard. Wes's instinct about the history was correct: the
+axis that moved this line before is the axis that moves it now, and the reason it had been set
+aside is that it was scored against a requirement that no longer applies and credited for only one
+of the two things it does.
+
+What is still not closed: the remaining 4.4% of draws are edge failures at the low end of the
+potency and Kp,uu priors, and no delivery route reaches them, because at that corner the drug is
+not potent enough in the target cells at any concentration the route can deliver. That corner needs
+the non-tubulin mechanism of section 0d, not a better route.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |
