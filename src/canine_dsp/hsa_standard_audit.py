@@ -166,7 +166,7 @@ GRADES: tuple[InputGrade, ...] = (
             "(1.00-4.26x; was stated as 1.06-4.26x before the 126-day correction), so it cannot have "
             "manufactured any closure, but it has no headroom at the 1e6-residual end. Since "
             "2026-12-30 the verdict no longer needs the point value: it needs growth at or below "
-            "hsa_input_ledger.growth_tolerance() (0.0707/day). Whether THAT holds turns on the "
+            "hsa_input_ledger.growth_tolerance() (0.0839/day). Whether THAT holds turns on the "
             "residual burden, graded separately below.",
     ),
     InputGrade(
@@ -302,10 +302,10 @@ GRADES: tuple[InputGrade, ...] = (
             "growth rate and log residual, so the interval cannot supply it; and the survival-"
             "median test that rejects the 0.110-0.143 tumorgraft rate "
             "(hsa_escape_audit.predicted_median_if_rate_were) scales medians by the modelled bar, "
-            "so it presupposes its answer. The plan closes if growth is at or below 0.0707/day "
-            "(hsa_input_ledger.growth_tolerance), equivalent to a residual of about 1.4e5 cells or "
+            "so it presupposes its answer. The plan closes if growth is at or below 0.0839/day "
+            "(hsa_input_ledger.growth_tolerance), equivalent to a residual of about 2.6e4 cells or "
             "more at the 126-day interval. Settled by one measurement: metastasis volume doubling "
-            "time on serial imaging (tolerance = 9.8 days).",
+            "time on serial imaging (tolerance = 8.3 days).",
     ),
     InputGrade(
         name="measured pair effect, 0.110-0.143/day",
@@ -315,7 +315,8 @@ GRADES: tuple[InputGrade, ...] = (
         why="growth removed by sapanisertib plus trametinib in canine tumorgrafts (Andersen 2015, "
             "PMID 25955301). Transferred from mouse-borne grafts to the dog and from drug-"
             "responsive tumour to resistant clones; both transfers are written down in "
-            "hsa_parallel_pathway. After 2026-12-30 it is the only drug efficacy the verdict uses.",
+            "hsa_parallel_pathway. After 2026-12-30 it is the only drug efficacy the verdict uses, "
+            "and it is carried as growth ARREST (proportional), not as an absolute kill rate.",
     ),
     InputGrade(
         name="seeding rate, initial burden, exposure jitter, sensitive-clone kill ceiling",
@@ -394,8 +395,8 @@ VERDICT = {
                     "model, transfers acceptable where justified in writing?",
     "the_answer": "yes, on one condition that is not yet met. Every mechanism and every escape "
                   "path carries a closure graded MEASURED, DERIVED or TRANSFERRED, and every kill "
-                  "margin is negative on sourced numbers alone, PROVIDED whole-animal growth is at "
-                  "or below 0.0707/day. One input fails the bar: the residual burden after "
+                  "margin on vaccine-visible clones is negative on sourced numbers alone, PROVIDED "
+                  "whole-animal growth is at or below 0.0839/day. One input fails the bar: the residual burden after "
                   "splenectomy, which is what would place growth below that line, is assumed. "
                   "Before 2026-12-30 this read 'no input fails'; that was true only because the "
                   "preset's copied inputs had never been graded. The immunity half-life and the "

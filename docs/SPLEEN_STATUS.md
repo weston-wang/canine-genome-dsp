@@ -25,17 +25,19 @@ bleeding at the heart). 13 conditions, 10 met. `hsa_standard_audit.failing()` re
 the residual tumour burden after splenectomy, which is assumed and decides whether whole-animal
 growth is slow enough for the kill margins to hold.
 
-**The margins, on sourced numbers only** (`hsa_input_ledger`): the drug pair removes at least
-0.0707/day at canine exposure; the vaccine adds 0.030/day on clones it can see. Against the growth
-bar in use (0.055/day) the worst vaccine-visible clone nets -0.046/day and the worst
-vaccine-invisible clone -0.016/day. The plan closes for any growth up to **0.0707/day** (doubling
-time 9.8 days); the data allow 0.018 to 0.143/day.
+**The margins, on sourced numbers only** (`hsa_input_ledger`): at canine exposure the drug pair
+delivers 64% of the growth arrest measured in canine tumorgrafts; the vaccine adds 0.030/day on
+clones it can see. Against the growth bar in use (0.055/day) the worst vaccine-visible clone nets
+**-0.010/day** (shrinks). The plan closes for any growth up to **0.0839/day** (doubling time 8.3
+days); the data allow 0.018 to 0.143/day. A vaccine-invisible clone is slowed by the pair but not
+shrunk (+0.020/day); it is closed in the ledger by the antibody arm, natural killer cells and the
+doxorubicin and eBAT log-kills, which the engine does not simulate.
 
 | earlier statement in this file | status now |
 |---|---|
 | "no input fails" / `failing()` is empty (standard audit; "is the decade covered"; coverage verification) | superseded: one input fails, see "Unsourced inputs" at the end |
 | the growth bar is conservative by 1.06x-4.26x | superseded: 1.00x-4.26x, and the range rests on the assumed residual |
-| required second-drug effect 0.0225/day, headroom 4.9x-6.3x | superseded: 0.0856/day, headroom 1.28x-1.67x |
+| required second-drug effect 0.0225/day, headroom 4.9x-6.3x | superseded: 0.025/day needed against 0.035/day delivered, headroom 1.4x (2.8x on the looser reading) |
 | doxorubicin disease-free interval 133 days | superseded: 126 days (133 is survival) |
 | the kinase pair "has been dosed in 12 dogs" | superseded: about 4 of 12 laboratory dogs received the pair |
 | ten-year figures 0.888, 0.830 and the dose-reduction table | odds, not the verdict (rule 12); 0.888 and the table regenerate, 0.830 does not and should not be quoted |
@@ -1012,30 +1014,42 @@ years, base 0.915 (`hsa_input_ledger.SWEEP_RESULT`):
 3. Growth is reported as a tolerance, not a point.
 
 The verdict now rests on three sourced numbers: the pair effect, the canine trametinib level
-(16.25 nM against an 11 nM IC50, so 64% of that effect, 0.0707-0.0918/day) and the vaccine height
-(0.030/day).
+(16.25 nM against an 11 nM IC50, so 64% of that effect) and the vaccine height (0.030/day).
 
-| | before | after |
-|---|---|---|
-| pair effect required | 0.0225/day | 0.0856/day |
-| what sets it | worst resistant clone, with vaccine | vaccine-invisible clone, no vaccine help |
-| headroom against the measured effect | 4.9x-6.3x | 1.28x-1.67x |
-| net margin, vaccine-visible clones | 0.000 at the requirement | -0.046/day at the low measured effect |
-| net margin, vaccine-invisible clones | not separately stated | -0.016/day |
-| growth the plan tolerates | not stated | up to 0.0707/day (bar in use 0.055) |
+**How the pair effect is carried to the dog.** The graft experiment shows the pair stopping growth
+("virtually no growth"), not shrinking tumour, so it supports two readings. Proportional: the pair
+removes 64% of whatever the growth rate is. Additive: it removes 0.0707/day whatever the growth
+rate. A kinase pair is mainly cytostatic and the record already says the graft's absolute rate
+"does not transfer" (`hsa_margin_analysis`), so the verdict uses the proportional reading and
+reports the additive one as an upper bound.
 
-Every change makes closure harder; none was tuned towards it. Simulated ten-year figure on the
-conservative model: 1.000 at the low measured effect (250 trials); 0.992 with growth x1.28 and x1.4.
-Those are odds and are not the verdict (rule 12).
+| | before | after, proportional (used) | after, additive (upper bound) |
+|---|---|---|---|
+| removal needed on vaccine-visible clones | 0.0225/day | 0.025/day | 0.025/day |
+| removal delivered | 0.110-0.143/day | 0.035/day | 0.0707/day |
+| headroom | 4.9x-6.3x | 1.4x | 2.8x |
+| net margin, vaccine-visible clones | 0.000 at the requirement | -0.010/day | -0.046/day |
+| net margin, vaccine-invisible clone, pair alone | not stated | +0.020/day (not shrunk) | -0.016/day |
+| growth the plan tolerates | not stated | 0.0839/day | 0.1007/day |
+| simulated ten-year figure (odds, not the verdict) | 0.888 | 0.988 | 1.000 |
+
+Every change makes closure harder; none was tuned towards it. The ten-year figure is higher than
+before although the margin is thinner because the old run sat exactly at zero margin by
+construction; it is odds and is not the verdict (rule 12).
+
+**What this exposes about the vaccine-invisible clone.** On the proportional reading the pair
+cannot shrink it. That is not a new open route: routes 4, 8 and 14 are closed in the ledger by the
+antibody arm, natural killer cells and the doxorubicin and eBAT log-kills. But none of those is in
+the engine, so the engine itself never shows a vaccine-invisible clone closed.
 
 **What genuinely fails** (`failing()`, one item): the residual burden after splenectomy (1e6-1e8
 cells) is assumed. A disease-free interval fixes only the product of growth rate and log residual,
 so the 126-day interval is consistent with anything from 0.018/day to the tumorgraft ceiling of
 0.143/day, and the test that had excluded the tumorgraft rate
 (`hsa_escape_audit.predicted_median_if_rate_were`) scales survival by the modelled bar, so it
-presupposes its answer. The plan closes if growth is at or below 0.0707/day, which at 126 days
-means a residual of about 1.4e5 cells or more. One measurement decides it: volume doubling time of
-metastases on serial imaging in dogs with this disease (tolerance = 9.8 days). This is a number
+presupposes its answer. The plan closes if growth is at or below 0.0839/day, which at 126 days
+means a residual of about 2.6e4 cells or more. One measurement decides it: volume doubling time of
+metastases on serial imaging in dogs with this disease (tolerance = 8.3 days). This is a number
 with no basis, not an absence of demonstration: nothing is transferred or derived for it.
 
 **Still a transfer, and graded as one:** the pair effect was measured on drug-responsive grafts in

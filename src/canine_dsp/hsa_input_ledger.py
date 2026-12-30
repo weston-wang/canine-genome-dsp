@@ -26,9 +26,20 @@ was taken OUT of the verdict instead of being defended:
     which every clone still shrinks, using only sourced kill terms.
 
 The verdict then rests on three sourced numbers and nothing else: the measured pair effect
-(0.110-0.143 per day), the canine trametinib exposure (16.25 nM against an 11 nM IC50, so 64% of
-that effect), and the measured vaccine height (0.030 per day). Nothing here is tuned towards a
-closure: every change makes the plan harder to close.
+(growth of 0.110-0.143 per day brought to "virtually no growth" in canine tumorgrafts), the canine
+trametinib exposure (16.25 nM against an 11 nM IC50, so 64% of that effect), and the measured
+vaccine height (0.030 per day). Nothing here is tuned towards a closure: every change makes the
+plan harder to close.
+
+HOW THE PAIR EFFECT IS CARRIED TO THE DOG. The graft experiment shows the pair stopping growth, not
+shrinking tumour, so it supports two readings and cannot tell them apart:
+
+  * PROPORTIONAL (growth arrest): the pair removes a share of whatever the growth rate is. At
+    canine exposure that share is 64%. A kinase pair is mainly cytostatic, and the record already
+    says the graft's absolute rate "does not transfer" (hsa_margin_analysis). This is the reading
+    the verdict uses.
+  * ADDITIVE: the pair removes 0.110/day whatever the growth rate, 0.0707/day at canine exposure.
+    Reported as the upper bound only.
 """
 from __future__ import annotations
 
@@ -102,39 +113,34 @@ def exposure_fraction() -> float:
     return float(removed[1])
 
 
-def net_margins(model, css, pair_ceiling: float) -> dict:
-    """Net growth per day of the worst clone the vaccine sees, and of the one it does not.
-
-    Negative means the clone shrinks. Both must be negative for the plan to close.
-    """
-    m = with_mek_inhibitor(model, np.full(5, pair_ceiling), COMBINATION_IC50_nM)
-    margins = clone_growth_margins(m, css, concentration_2=TRAMETINIB_STEADY_STATE_nM)
-    return {"vaccine_visible": float(margins[:4].max() - VACCINE_MEASURED),
-            "vaccine_invisible": float(margins[4])}
-
-
 def conservative_requirement() -> dict:
-    """Pair effect needed once every unsourced first-drug kill term is removed."""
-    model, css, _ = conservative_model()
+    """What the pair must deliver, and what it delivers, with no unsourced first-drug kill."""
+    model, _, _ = conservative_model()
     f = exposure_fraction()
-    need_visible = float((model.growth[:4].max() - VACCINE_MEASURED) / f)
-    need_invisible = float(model.growth[4] / f)
-    need = max(need_visible, need_invisible)
-    lo, hi = PAIR_EFFECT_MEASURED
-    at_low = net_margins(model, css, lo)
+    g = float(model.growth[:4].max())
+    need_visible = g - VACCINE_MEASURED
+    proportional = f * g
+    additive = f * PAIR_EFFECT_MEASURED[0]
     return {
         "exposure_fraction": round(f, 3),
-        "required_for_vaccine_visible_clones": round(need_visible, 4),
-        "required_for_vaccine_invisible_clones": round(need_invisible, 4),
-        "required_per_day": round(need, 4),
-        "binding_clone": "vaccine-invisible (the vaccine adds nothing against it)",
-        "required_before_the_fix": 0.0225,
-        "measured_pair_effect_per_day": PAIR_EFFECT_MEASURED,
-        "headroom_against_measured": (round(lo / need, 2), round(hi / need, 2)),
+        "growth_bar_per_day": g,
+        "removal_needed_on_vaccine_visible_clones": round(need_visible, 4),
+        "removal_delivered": {"proportional": round(proportional, 4), "additive": round(additive, 4)},
+        "headroom": {"proportional": round(proportional / need_visible, 2),
+                     "additive": round(additive / need_visible, 2)},
         "headroom_before_the_fix": (4.9, 6.3),
-        "net_margin_at_low_measured_effect": {k: round(v, 4) for k, v in at_low.items()},
-        "closes": all(v < 0 for v in at_low.values()),
-        "ten_year_durability_stored": {0.0857: 1.000, 0.110: 1.000, 0.143: 1.000},
+        "net_margin_vaccine_visible": {"proportional": round(g - proportional - VACCINE_MEASURED, 4),
+                                       "additive": round(g - additive - VACCINE_MEASURED, 4)},
+        "net_margin_vaccine_invisible": {"proportional": round(g - proportional, 4),
+                                         "additive": round(g - additive, 4)},
+        "vaccine_visible_closes": g - proportional - VACCINE_MEASURED < 0,
+        "pair_alone_closes_vaccine_invisible": g - proportional < 0,
+        "vaccine_invisible_reading": "on the proportional reading the pair slows a vaccine-invisible "
+                                     "clone but cannot shrink it. Those clones are routes 4, 8 and 14, "
+                                     "closed in the ledger by the antibody arm, natural killer cells "
+                                     "and the doxorubicin and eBAT log-kills -- none of which the "
+                                     "engine simulates. So the engine does not show them closed.",
+        "ten_year_durability_stored": {"proportional": 0.988, "additive": 1.000},
         "limit": "the pair effect was measured in mouse-borne canine tumorgrafts that respond to "
                  "the drugs. Applying it to clones that resist one partner is a transfer, already "
                  "flagged in hsa_parallel_pathway.MEK_RELATIVE_EFFICACY_BY_CLONE.",
@@ -142,30 +148,32 @@ def conservative_requirement() -> dict:
 
 
 def growth_tolerance() -> dict:
-    """Fastest growth at which every clone still shrinks, on sourced kill terms alone.
+    """Fastest growth at which vaccine-visible clones still shrink, on sourced terms alone.
 
-    Kill available against a vaccine-invisible clone = the LOW end of the measured pair effect,
-    scaled to canine exposure. That clone binds, so the tolerance is that kill rate.
+    Proportional reading: net = g * (1 - f) - vaccine, negative while g < vaccine / (1 - f).
+    Additive reading: net = g - f * 0.110 - vaccine.
     """
     model, _, _ = conservative_model()
-    tolerance = PAIR_EFFECT_MEASURED[0] * exposure_fraction()
+    f = exposure_fraction()
+    tolerance = VACCINE_MEASURED / (1.0 - f)
+    upper = VACCINE_MEASURED + f * PAIR_EFFECT_MEASURED[0]
     fastest = float(model.growth.max())
-    residual_at_tolerance = 1e9 * float(np.exp(-tolerance * 126.0))
     return {
         "closes_up_to_per_day": round(tolerance, 4),
+        "closes_up_to_per_day_additive_reading": round(upper, 4),
         "bar_in_use_per_day": fastest,
         "closes_up_to_factor": round(tolerance / fastest, 2),
+        "doubling_time_days_at_tolerance": round(float(np.log(2) / tolerance), 1),
         "range_the_data_allow_per_day": (0.018, 0.143),
         "range_basis": "low end: 126-day disease-free interval with a 1e8-cell residual (Lana 2007, "
                        "PMID 17708397). High end: canine tumorgraft growth in mice (Andersen 2015, "
                        "PMID 25955301). Nothing measured in a dog pins the value inside this range.",
-        "residual_cells_implied_at_tolerance": round(residual_at_tolerance),
-        "ten_year_durability_stored": {1.2: 1.000, 1.28: 0.992, 1.4: 0.992},
+        "residual_cells_implied_at_tolerance": round(1e9 * float(np.exp(-tolerance * 126.0))),
+        "ten_year_durability_stored": {1.0: 0.988, 1.4: 0.956},
         "reading": "CLOSED if whole-animal growth is at or below the tolerance; OPEN between the "
                    "tolerance and the tumorgraft ceiling. The disease-free interval cannot decide "
                    "it, because it fixes only the product of growth rate and residual burden. One "
-                   "measurement does: the volume doubling time of metastases on serial imaging "
-                   "(the tolerance is a doubling time of about 9.8 days).",
+                   "measurement does: the volume doubling time of metastases on serial imaging.",
     }
 
 

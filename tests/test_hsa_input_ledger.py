@@ -18,14 +18,21 @@ def test_the_inputs_the_result_turns_on_move_it_by_more_than_twenty_points():
         assert hi - lo > 0.2
 
 
-def test_removing_the_unsourced_kill_terms_raises_the_requirement_it_does_not_lower_it():
+def test_removing_the_unsourced_kill_terms_leaves_less_headroom_not_more():
     r = il.conservative_requirement()
-    assert r["required_per_day"] == pytest.approx(0.0856, abs=5e-4)
-    assert r["required_per_day"] > r["required_before_the_fix"]
-    assert r["required_for_vaccine_invisible_clones"] > r["required_for_vaccine_visible_clones"]
-    assert r["headroom_against_measured"] == pytest.approx((1.28, 1.67), abs=0.02)
-    assert r["headroom_against_measured"][0] < r["headroom_before_the_fix"][0]
-    assert r["closes"] is True
+    assert r["removal_needed_on_vaccine_visible_clones"] == pytest.approx(0.025, abs=1e-4)
+    assert r["removal_delivered"]["proportional"] == pytest.approx(0.0353, abs=5e-4)
+    assert r["headroom"]["proportional"] == pytest.approx(1.41, abs=0.02)
+    assert r["headroom"]["additive"] < r["headroom_before_the_fix"][0]
+    assert r["net_margin_vaccine_visible"]["proportional"] == pytest.approx(-0.0103, abs=5e-4)
+    assert r["vaccine_visible_closes"] is True
+
+
+def test_the_pair_alone_does_not_shrink_a_vaccine_invisible_clone_on_the_strict_reading():
+    r = il.conservative_requirement()
+    assert r["net_margin_vaccine_invisible"]["proportional"] > 0
+    assert r["pair_alone_closes_vaccine_invisible"] is False
+    assert "does not show them closed" in r["vaccine_invisible_reading"]
 
 
 def test_the_conservative_model_has_no_first_drug_kill_and_no_growth_discount():
@@ -37,8 +44,10 @@ def test_the_conservative_model_has_no_first_drug_kill_and_no_growth_discount():
 def test_growth_tolerance_sits_between_the_bar_in_use_and_the_tumorgraft_ceiling():
     g = il.growth_tolerance()
     assert g["bar_in_use_per_day"] < g["closes_up_to_per_day"] < g["range_the_data_allow_per_day"][1]
-    assert g["closes_up_to_per_day"] == pytest.approx(0.0707, abs=5e-4)
-    assert g["closes_up_to_factor"] == pytest.approx(1.28, abs=0.01)
+    assert g["closes_up_to_per_day"] == pytest.approx(0.0839, abs=5e-4)
+    assert g["closes_up_to_per_day"] < g["closes_up_to_per_day_additive_reading"]
+    assert g["closes_up_to_factor"] == pytest.approx(1.52, abs=0.01)
+    assert g["doubling_time_days_at_tolerance"] == pytest.approx(8.3, abs=0.1)
 
 
 def test_every_copied_input_has_its_origin_recorded():

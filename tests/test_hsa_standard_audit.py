@@ -174,7 +174,7 @@ def test_the_statement_distinguishes_no_failures_from_no_absences():
 def test_the_verdict_distinguishes_failing_inputs_from_open_escape_routes():
     v = sa.VERDICT
     assert "One input fails the bar" in v["the_answer"]
-    assert "0.0707/day" in v["the_answer"]
+    assert "0.0839/day" in v["the_answer"]
     assert "case (a)" in v["why_those_two_are_different_from_the_rest"]
     assert "rule 11" in v["why_those_two_are_different_from_the_rest"]
     assert "neither became a measurement" in v["why_those_two_are_different_from_the_rest"]
