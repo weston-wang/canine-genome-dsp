@@ -332,3 +332,126 @@ def joint_engine_monte_carlo(draws: int = 300, trials_per_draw: int = 4, seed: i
 # Stored 2026-12-30 from joint_engine_monte_carlo() at its defaults.
 JOINT_ENGINE_RESULT = {"ten_year_durable_over_the_prior": 0.907, "durable_where_margin_negative": 0.995,
                        "durable_where_margin_positive": 0.752, "share_with_negative_margin": 0.64}
+
+
+# =================================================================================================
+# Evidence-based growth prior, and the alternative path it forces (2026-12-30, later the same day).
+# The user: "im sure theres data on the growth rate, or at least enough for it to be extrapolated
+# ... if it doesnt close then look for alternative forward path".
+# =================================================================================================
+
+GROWTH_EVIDENCE = {
+    "in_the_dog_surgery_alone": {
+        "what": "median survival after splenectomy with no other treatment: 1.6 months (48 days), "
+                "154 dogs, all stages (Wendelburg 2015, PMID 26225611). The record's splenic series "
+                "gives 60 days, and 86 days was its upper figure for stage II.",
+        "extrapolation": "growth = ln(burden at death / burden left at surgery) / time. Burden at "
+                         "death 1e10 to 3e11 cells (10 to 300 g; these dogs die of bleeding from "
+                         "lesions a few cm across, or are euthanised at gross spread). Burden left "
+                         "1e6 to 3e9 cells: below one imaged lesion of 1 cm3, allowing several "
+                         "sub-centimetre ones, since 22% of liver lesions are missed on the scan.",
+        "implied_per_day": "0.014 to 0.26, centre about 0.10",
+    },
+    "in_the_dog_proliferation_index": {
+        "what": "Ki-67 labelling index in 31 canine splenic tumours of this type: median 51%, "
+                "mitotic count median 15 (Brigandi 2024, PMID 38214328).",
+        "extrapolation": "half the cells are in cycle. Gross birth rate = ln(1 + 0.51) / cycle time, "
+                         "so 0.10 to 0.21 per day for a 2 to 4 day cycle, before cell loss. An upper "
+                         "limit on net growth, and it says this is a fast tumour.",
+    },
+    "dog_tumour_in_mice": {
+        "what": "canine tumorgrafts: 50-100 to 1000 mm3 in 21 days, 0.110-0.143/day (Andersen 2015, "
+                "PMID 25955301).",
+        "extrapolation": "the least restrained setting, so used as the ceiling.",
+    },
+    "other_species": {
+        "what": "rat induced tumours of this type: doubling 17 days, 0.041/day (Klein 1977, PMID "
+                "269099). Human liver case followed on scans: doubling 42-108 days, 0.006-0.017/day "
+                "(Murawaki 2011, PMID 21737978).",
+        "extrapolation": "cross-checks only. The human disease runs several-fold slower than the "
+                         "canine one clinically, so the human figure is a floor, not a centre.",
+    },
+    "what_this_overturns": "the record's claim that 0.055/day 'independently reproduces the 48-day "
+                           "surgery-alone median' (hsa_escape_audit). It does so only at the engine's "
+                           "default starting burden, which puts the tumour left behind at 7% of the "
+                           "lethal burden. At any occult residual the same 48 days implies faster "
+                           "growth.",
+}
+
+ALTERNATIVE_PATH = {
+    "agent": "continuous low-dose oral cyclophosphamide-based chemotherapy, added to the kinase pair "
+             "for the induction year",
+    "tier": "exists today; trialled in dogs with this disease",
+    "evidence": "nine dogs, stage II, splenectomy then six months of low-dose cyclophosphamide, "
+                "etoposide and piroxicam: median disease-free interval 178 days (Lana 2007, PMID "
+                "17708397). In 208 dogs, conventional plus metronomic chemotherapy had a hazard "
+                "ratio of 0.4 in the first four months (Wendelburg 2015).",
+    "derivation": "time to an event is inversely proportional to net growth at a fixed burden "
+                  "ratio. Untreated stage II takes 60-86 days to DEATH; on this regimen it takes 178 "
+                  "days to RELAPSE, an earlier event. So net growth on treatment is at most 34-48% "
+                  "of untreated: growth arrest of 0.52 to 0.66. Measured in the dog, no residual "
+                  "burden needed (it cancels).",
+    "how_it_combines": "unknown, so swept: from no added benefit over the pair to fully independent "
+                       "(arrests multiply).",
+    "why_the_record_set_it_aside": "hsa_gap_closure treated it as an absolute kill rate and found no "
+                                   "rate reproduces 178 days. As a proportional arrest it does.",
+    "conditions": (
+        "the low-dose regimen and the kinase pair have never been given together to a dog; both "
+        "suppress marrow",
+        "piroxicam is the same class as meloxicam, which the plan pauses during the pair year for "
+        "the kidneys; how much of the arrest survives without it is not separable from the trial",
+        "low-dose cyclophosphamide lowers regulatory T cells in dogs, which helps the vaccine, but "
+        "the vaccine response on it is not measured",
+    ),
+}
+
+
+def draw_growth_evidence_based(n: int, seed: int = 21) -> np.ndarray:
+    """Growth implied by surgery-alone survival, truncated at the tumorgraft ceiling."""
+    rng = np.random.default_rng(seed)
+    out = np.empty(0)
+    while out.size < n:
+        days = rng.uniform(48.0, 86.0, 4 * n)
+        log_death = rng.uniform(10.0, 11.5, 4 * n)
+        log_left = rng.uniform(6.0, 9.5, 4 * n)
+        g = (log_death - log_left) * np.log(10.0) / days
+        out = np.concatenate([out, g[(g > 0) & (g <= PAIR_EFFECT_MEASURED[1])]])
+    return out[:n]
+
+
+def evidence_based_monte_carlo(n: int = 200_000, seed: int = 21) -> dict:
+    """Re-run of the joint sweep with the evidence-based growth prior, with and without the
+    alternative path."""
+    d = draw_priors(n, seed)
+    g = draw_growth_evidence_based(n, seed)
+    rng = np.random.default_rng(seed + 5)
+    f = TRAMETINIB_STEADY_STATE_nM / (TRAMETINIB_STEADY_STATE_nM + d["ic50"])
+    pair_removed = f * ((1.0 - d["blend"]) * g + d["blend"] * PAIR_EFFECT_MEASURED[0])
+    plan = g - pair_removed - d["vaccine"]
+    arrest = rng.uniform(0.52, 0.66, n)
+    interaction = rng.uniform(0.0, 1.0, n)
+    after_pair = np.maximum(g - pair_removed, 0.0)
+    independent = after_pair * (1.0 - arrest)
+    no_gain = np.minimum(after_pair, g * (1.0 - arrest))
+    alt = interaction * independent + (1.0 - interaction) * no_gain - d["vaccine"]
+    alt_holds = alt < 0
+    var = float(np.var(alt_holds))
+    share = {}
+    for k, v in {"growth": g, "ic50": d["ic50"], "blend": d["blend"], "vaccine": d["vaccine"],
+                 "low_dose_arrest": arrest, "how_the_two_combine": interaction}.items():
+        edges = np.quantile(v, np.linspace(0, 1, 41))
+        idx = np.clip(np.searchsorted(edges, v, side="right") - 1, 0, 39)
+        share[k] = round(float(np.var([alt_holds[idx == i].mean() for i in range(40)])) / var, 3)
+    q = np.quantile(g, [0.05, 0.25, 0.5, 0.75, 0.95])
+    return {
+        "growth_prior_quantiles_5_25_50_75_95": [round(float(x), 3) for x in q],
+        "share_of_growth_prior_at_or_below_old_bar_0.055": round(float((g <= 0.055).mean()), 3),
+        "plan_as_it_stood_holds": round(float((plan < 0).mean()), 3),
+        "with_low_dose_chemo_added_holds": round(float(alt_holds.mean()), 3),
+        "with_low_dose_chemo_if_fully_independent": round(float((independent - d["vaccine"] < 0).mean()), 3),
+        "with_low_dose_chemo_if_no_added_benefit": round(float((no_gain - d["vaccine"] < 0).mean()), 3),
+        "variance_share_alternative": share,
+        "invisible_clone_net_per_day_median": {
+            "plan": round(float(np.median(g - pair_removed)), 4),
+            "alternative_independent": round(float(np.median(independent)), 4)},
+    }

@@ -33,13 +33,17 @@ days); the data allow 0.018 to 0.143/day. A vaccine-invisible clone is slowed by
 shrunk (+0.020/day); it is closed in the ledger by the antibody arm, natural killer cells and the
 doxorubicin and eBAT log-kills, which the engine does not simulate.
 
-**Over the unknowns** (`hsa_input_ledger.joint_margin_monte_carlo`): the plan holds in **65%** of
-the bounded space of unknowns; 85% if the tumour left after surgery is at least 1,000 cells, 99% if
-at least 100,000. Growth rate drives it. Section "Joint Monte Carlo over the unknowns" at the end.
+**Over the unknowns, with growth taken from published data** (`hsa_input_ledger.evidence_based_monte_carlo`):
+the growth rate implied by survival after surgery alone centres on 0.091/day, not 0.055. On that
+prior the plan as it stood holds in **59%** of the space. Adding continuous low-dose oral
+chemotherapy to the kinase-pair year raises that to **83%** (62% if it adds nothing to the pair,
+99% if the two act independently). Sections "Joint Monte Carlo" and "Evidence-based growth prior"
+at the end.
 
 | earlier statement in this file | status now |
 |---|---|
 | "no input fails" / `failing()` is empty (standard audit; "is the decade covered"; coverage verification) | superseded: one input fails, see "Unsourced inputs" at the end |
+| 0.055/day "independently reproduces the 48-day surgery-alone median" | superseded: only at the engine's default starting burden; published data centre on 0.091/day |
 | the growth bar is conservative by 1.06x-4.26x | superseded: 1.00x-4.26x, and the range rests on the assumed residual |
 | required second-drug effect 0.0225/day, headroom 4.9x-6.3x | superseded: 0.025/day needed against 0.035/day delivered, headroom 1.4x (2.8x on the looser reading) |
 | doxorubicin disease-free interval 133 days | superseded: 126 days (133 is survival) |
@@ -1114,3 +1118,60 @@ whether that tail deserves equal weight is the judgement the uniform prior makes
 
 **Scope.** A vaccine-invisible clone is outside this figure: its closure is by agents the engine
 does not contain.
+
+## Evidence-based growth prior, and the alternative path (2026-12-30)
+
+The user: "im sure theres data on the growth rate, or at least enough for it to be extrapolated
+... if it doesnt close then look for alternative forward path". `hsa_input_ledger.GROWTH_EVIDENCE`,
+`ALTERNATIVE_PATH`, `evidence_based_monte_carlo()`.
+
+**No serial-imaging doubling time exists for this tumour in dogs** (searched as doubling time,
+volume growth, serial CT, restaging; nothing). Four other sources do bear on it:
+
+| source | what was measured | growth it implies |
+|---|---|---|
+| survival after splenectomy alone, 154 dogs (Wendelburg 2015, PMID 26225611) | median 48 days; 60 and 86 in the record's other series | 0.014-0.26/day, centre about 0.10 |
+| Ki-67 index, 31 canine splenic tumours (Brigandi 2024, PMID 38214328) | median 51% of cells in cycle | gross birth rate 0.10-0.21/day before cell loss: an upper limit, and a fast tumour |
+| canine tumorgrafts in mice (Andersen 2015, PMID 25955301) | 0.110-0.143/day | the ceiling |
+| rat tumours of this type (Klein 1977, PMID 269099); one human liver case (Murawaki 2011, PMID 21737978) | doubling 17 days; 42-108 days | 0.041; 0.006-0.017. Cross-checks, slower species |
+
+**The extrapolation.** growth = ln(burden at death / burden left at surgery) / survival time.
+Burden at death 1e10 to 3e11 cells (these dogs die of bleeding from lesions a few cm across).
+Burden left 1e6 to 3e9 cells (below one imaged 1 cm3 lesion, allowing several smaller ones; 22% of
+liver lesions are missed). Time 48-86 days. Truncated at the tumorgraft ceiling. Result: 5th to
+95th percentile 0.038-0.137/day, median **0.091**. Only 15% of it lies at or below the 0.055 bar.
+
+**What this overturns.** The record's statement that 0.055/day "independently reproduces the
+48-day surgery-alone median" holds only at the engine's default starting burden, which puts the
+residual at 7% of the lethal burden. At any occult residual, 48 days implies faster growth.
+
+**Rerun.** Plan as it stood: margin negative in **0.585** of the space (was 0.65 on the flat prior).
+
+**Alternative path: add continuous low-dose oral cyclophosphamide-based chemotherapy to the
+kinase-pair year.** Exists today; trialled in dogs with this disease (Lana 2007, PMID 17708397: nine
+stage II dogs, median disease-free interval 178 days). Derivation: time to an event scales
+inversely with net growth at a fixed burden ratio. Untreated takes 60-86 days to death; on this
+regimen 178 days to relapse, an earlier event. So net growth on treatment is at most 34-48% of
+untreated, an arrest of 0.52-0.66, measured in the dog and independent of the residual burden. The
+record had set it aside (`hsa_gap_closure`) because no absolute kill rate reproduces 178 days; as a
+proportional arrest it does.
+
+| | share where the margin is negative |
+|---|---|
+| plan as it stood | 0.585 |
+| plus low-dose chemotherapy, combination swept from no gain to independent | **0.832** |
+| if it adds nothing beyond the pair | 0.623 |
+| if the two act independently | 0.989 |
+
+Variance of the alternative: growth 32%, how the two combine 10%, IC50 5%, vaccine 2%, the
+arrest's own size 1%; the rest is interaction.
+
+**Conditions on the alternative (three, none met):** the regimen and the kinase pair have never
+been given together to a dog and both suppress marrow; piroxicam is the class the plan pauses for
+the kidneys during the pair year, and its share of the arrest cannot be separated; the vaccine
+response on low-dose cyclophosphamide is unmeasured (it lowers regulatory T cells, which should
+help).
+
+**Verdict.** It does not close outright. It closes if the pair and the low-dose regimen act
+independently; whether they do is now the second-largest unknown after growth. A vaccine-invisible
+clone still grows under both (median +0.012/day against +0.030 on the plan alone).

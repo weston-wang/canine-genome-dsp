@@ -305,7 +305,9 @@ GRADES: tuple[InputGrade, ...] = (
             "so it presupposes its answer. The plan closes if growth is at or below 0.0839/day "
             "(hsa_input_ledger.growth_tolerance), equivalent to a residual of about 2.6e4 cells or "
             "more at the 126-day interval. Settled by one measurement: metastasis volume doubling "
-            "time on serial imaging (tolerance = 8.3 days).",
+            "time on serial imaging (tolerance = 8.3 days). Since replaced by an evidence-based prior "
+            "from surgery-alone survival (hsa_input_ledger.GROWTH_EVIDENCE): median 0.091/day, so "
+            "the tolerance is exceeded in about 40% of the space.",
     ),
     InputGrade(
         name="measured pair effect, 0.110-0.143/day",

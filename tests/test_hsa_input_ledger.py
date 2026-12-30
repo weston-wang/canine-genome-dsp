@@ -69,3 +69,20 @@ def test_every_prior_states_its_bounds_and_unbounded_unknowns_are_named_not_inve
     for p in il.PRIORS.values():
         assert p["shape"] and p["why_these_bounds"]
     assert len(il.NO_DEFENSIBLE_RANGE) == 3
+
+
+def test_evidence_based_growth_prior_is_faster_than_the_old_bar_and_the_alternative_path_helps():
+    r = il.evidence_based_monte_carlo(n=60_000)
+    q = r["growth_prior_quantiles_5_25_50_75_95"]
+    assert 0.08 < q[2] < 0.10                       # median above the 0.055 bar
+    assert r["share_of_growth_prior_at_or_below_old_bar_0.055"] < 0.2
+    assert 0.55 < r["plan_as_it_stood_holds"] < 0.62
+    assert 0.80 < r["with_low_dose_chemo_added_holds"] < 0.86
+    assert r["with_low_dose_chemo_if_fully_independent"] > 0.97
+    assert r["with_low_dose_chemo_if_no_added_benefit"] < r["with_low_dose_chemo_added_holds"]
+
+
+def test_the_alternative_path_is_an_existing_agent_with_its_conditions_stated():
+    a = il.ALTERNATIVE_PATH
+    assert "exists today" in a["tier"] and "PMID 17708397" in a["evidence"]
+    assert len(a["conditions"]) == 3
