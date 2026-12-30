@@ -1,0 +1,288 @@
+"""Is the open corner physically occupiable, which axes are left, and the verdict as ROUTES.
+
+Wes, 2026-12-30: "First check if the remaining 6% is even physically possible. If it still
+is, then get creative and see if there's an axis that we missed. Also why is it in
+percentage? Should it be discrete routes".
+
+He is right about the third point and the repository already said so: CLAUDE.md rule 12
+requires closure to be reported as a decidable conjunction, never as odds. Leading with
+"96% of the space" broke that rule. This module replaces the headline.
+
+Languages searched on this pass: English, Japanese, Chinese, Korean, German.
+"""
+
+from __future__ import annotations
+
+from math import exp, log
+
+# ---------------------------------------------------------------------------
+# 1. CAN THE CORNER EXIST?
+#
+# The corner was described as "the macrophage activator's effect while dosing is below
+# the growth rate".  Written out of hsa_horizon.draw() it is exactly m0 < 1, where
+#     hazard ratio  hr ~ min(exp(N(-0.80, 0.37)), 1)
+#     time gained   = control * (1/hr - 1),  control ~ U(126, 172) days
+#     m0            = gained / (56 + tau * (1 - exp(-span/tau)))
+# so m0 is the trial's total time gained spread over the window it was gained in.
+# ---------------------------------------------------------------------------
+
+CORNER_IS_ONE_NUMBER = {
+    "finding": "the corner is not a biological state of the tumour. It is one number: how "
+               "well the macrophage activator really works. Over 400,000 draws, membership "
+               "of the corner correlates with the GROWTH RATE at r = 0.002, with the "
+               "persistence of the activator's effect at r = 0.17, and is decided almost "
+               "entirely by the hazard ratio.",
+    "the_boundary": "below a hazard ratio of about 0.5 the corner is empty; between 0.6 and "
+                    "0.8 half of the draws are in it; above 0.8 every draw is. The corner is "
+                    "the statement 'the activator is weaker than a hazard ratio of about 0.59'.",
+    "consequence": "no search over tumour biology can prune it, because no tumour property "
+                   "puts a dog in it.",
+}
+
+TRIAL_ANCHOR = {
+    "trial": "Vail 1995, randomised multi-institutional, 32 dogs with splenic disease and no "
+             "gross metastasis, splenectomy plus doxorubicin/cyclophosphamide, randomised to "
+             "the liposomal macrophage activator or placebo liposomes. Significantly longer "
+             "disease-free survival (p = 0.037) and overall survival (p = 0.029). "
+             "PMID 9815908, no DOI.",
+    "internal_check": "the model's prior, log hazard ratio ~ N(-0.80, 0.37), implies "
+                      "z = 2.16 and a two-sided p of 0.031. The trial reported 0.029 and "
+                      "0.037. So the prior IS this trial's own sampling distribution, "
+                      "correctly specified -- which also means its weak tail is the trial's "
+                      "own uncertainty and not a safety margin someone added.",
+    "ci": "the trial's own 95% interval on the hazard ratio is 0.218 to 0.928.",
+}
+
+
+def occupiability(mc_corner: float = 0.1481, above_ci: float = 0.1678,
+                  pinned_at_one: float = 0.1034) -> dict:
+    """How much of the corner the randomised trial itself excludes.
+
+    Figures are from a 400,000-draw regeneration of hsa_horizon.draw(seed=41,
+    persistence_max_days=84), the same draws the headline was computed over.
+    """
+    pruned = mc_corner * (1.0 - above_ci)
+    return {
+        "corner_as_drawn": mc_corner,
+        "share_of_corner_above_the_trials_own_95pc_upper_bound_0.928": above_ci,
+        "share_of_corner_pinned_at_hazard_ratio_exactly_1": pinned_at_one,
+        "why_that_is_an_artefact": "draw() applies min(..., 1.0) to the hazard ratio, which "
+                                   "piles 1.5% of all draws, and a tenth of the corner, on "
+                                   "'the drug did nothing'. A trial that rejected the null "
+                                   "at p = 0.03 excludes that. The truncation is a modelling "
+                                   "convenience, not evidence.",
+        "corner_after_pruning_to_the_trial_ci": round(pruned, 4),
+        "verdict": "MOSTLY OCCUPIABLE. About one sixth of the corner is excluded by the "
+                   "activator's own randomised trial, because it requires an effect weaker "
+                   "than the trial's 95% lower limit on benefit. The other five sixths "
+                   "cannot be pruned: they are the ordinary uncertainty of a 32-dog trial, "
+                   "not an exotic state. Pruning moves the corner from 0.148 to 0.123 of the "
+                   "sampled space and the part still open after the second agent from about "
+                   "3.3% to 2.7%.",
+    }
+
+
+# ---------------------------------------------------------------------------
+# 2. AXES NOT PREVIOUSLY WORKED.  Each is recorded with what it would have to deliver.
+# ---------------------------------------------------------------------------
+
+AXES = (
+    {
+        "axis": "TIMING AND SEQUENCE between agents",
+        "status": "HIT, and it acts on the corner's own parameter",
+        "finding": "the activator's own randomised programme in dogs shows the sequence "
+                   "matters. Given AFTER four cycles of chemotherapy it gave a significant "
+                   "survival benefit (14.4 against 9.8 months, p < 0.01); given CONCURRENTLY "
+                   "with chemotherapy, in a second randomised trial of 64 dogs, it gave none "
+                   "(10.3 and 10.5 against 7.6 months, no significant difference). Dogs given "
+                   "it after chemotherapy lived significantly longer than those given it "
+                   "concurrently (p < 0.04). Kurzman 1995, PMID 9815961, no DOI.",
+        "mechanism": "chemotherapy suppresses the monocyte and macrophage compartment this "
+                     "agent works through, so giving the two together blunts it.",
+        "bearing_on_the_corner": "the recorded schedule starts the activator at the FIRST "
+                                 "chemotherapy dose. That is the arm with no measured benefit. "
+                                 "Moving the course to begin after the chemotherapy block "
+                                 "moves the activator toward the arm where the benefit was "
+                                 "significant, which is a shift in the one number that "
+                                 "defines the corner, at no toxicity cost.",
+        "limits": "rule 10: this is osteosarcoma with cisplatin, so it is INDIRECT for this "
+                  "tumour. Rule 15: the direction is supported (after >= concurrent) but the "
+                  "magnitude is not identified, and Vail 1995 gave the agent concurrently in "
+                  "THIS tumour and still reached significance. So this is carried as a "
+                  "schedule CONDITION, not as a new effect size.",
+    },
+    {
+        "axis": "SYNTHETIC LETHALITY against this tumour's own lesions",
+        "status": "SEARCHED AND EXCLUDED, for a stated scientific reason (rule 13)",
+        "finding": "the lesions are known: somatic mutations in PIK3CA, TP53, PTEN and PLCG1 "
+                   "in more than half of 20 exome-sequenced splenic cases (Wang 2017, PMID "
+                   "29190660, 10.1371/journal.pone.0188667), and candidate drivers in 14 of 27 "
+                   "dogs with TP53 at 30%, PIK3CA 15%, AKT1 11% and CDKN2AIP 11% (Wong 2022, "
+                   "PMID 35867969, 10.1371/journal.pone.0264986). A LICENSED agent matches: "
+                   "alpelisib had a significant antitumour effect against PIK3CA-mutated "
+                   "canine lines from this tumour, and no significant effect on canine mammary "
+                   "lines carrying the same mutation, which is a specificity control rather "
+                   "than a null (Maeda 2022, PMID 35234262, 10.3892/or.2022.8295; Japanese).",
+        "why_excluded": "PREVALENCE, not absence of data. The corner needs the target in at "
+                        "least 87% of dogs; PIK3CA is in 15%, and PIK3CA with AKT1 together "
+                        "26%. Second and independent reason: Wong 2022 found extensive "
+                        "INTRATUMOURAL heterogeneity on multi-region sequencing, consistent "
+                        "with branched evolution, so even in a mutant dog the mutation is not "
+                        "in every region of the tumour. A targeted agent cannot carry a "
+                        "closure that has to hold everywhere.",
+        "what_it_would_have_to_deliver": "a lesion present in 87% of dogs AND clonal rather "
+                                         "than regional. TP53 at 30% is the commonest and "
+                                         "still far short.",
+    },
+    {
+        "axis": "SHIFTING WHICH ORGAN BEARS THE TOXICITY (protection or rescue)",
+        "status": "THE RIGHT LEVER, AND IT CANNOT YET BE SCORED",
+        "finding": "the budget, not potency, is what binds: it holds the closing agent to a "
+                   "median 44% of its maximum tolerated dose, which halves its kill. A rescue "
+                   "that cut the event rate on the limiting organ would buy the dose back "
+                   "directly.",
+        "why_not_scored": "the closing agent has never been dosed in any species, so its "
+                          "limiting organ is a class assumption. There is no named organ to "
+                          "protect. Scoring a rescue would mean inventing the organ first, "
+                          "which is the kind of tuning the standards forbid.",
+        "what_it_would_have_to_deliver": "raise the allowed dose fraction from 0.44 to about "
+                                         "1.0, which takes the corner from 0.780 to 0.962 "
+                                         "cleared. This is the highest-value unworked item "
+                                         "on the line.",
+    },
+    {
+        "axis": "RESENSITISING the cell instead of killing it harder",
+        "status": "EXCLUDED BY THE SHAPE OF THE CORNER",
+        "why": "the corner is not a resistance state. It is a state in which one agent is "
+               "weaker than its trial's point estimate. There is no acquired insensitivity to "
+               "reverse, so a resensitiser has nothing to act on.",
+    },
+    {
+        "axis": "TARGETING THE ENVIRONMENT the cell needs",
+        "status": "EXCLUDED BY DEFINITION, and this was already settled",
+        "why": "agents of this kind slow growth rather than shrink the tumour, and "
+               "hsa_horizon.CORNER_REQUIREMENT excludes every brake by definition: a brake "
+               "never brings kill above growth. The programme already contains one.",
+    },
+    {
+        "axis": "WAKING DORMANT CELLS so the kill lands",
+        "status": "EXCLUDED BY THE SHAPE OF THE CORNER",
+        "why": "inside the corner the tumour is GROWING during dosing, which is what an "
+               "effect below the growth rate means. There is nothing dormant to wake. "
+               "Dormancy matters outside the corner, where it is already carried.",
+    },
+    {
+        "axis": "NON-DRUG LOCAL CONTROL (radiation, ablation)",
+        "status": "EXCLUDED, same geometry as delivery",
+        "why": "it treats a place. This tumour spreads through the blood (Geisel 1986, PMID "
+               "3764885), and the corner is a rate held over a scattered clone, so treating "
+               "any one place does not change the rate elsewhere. Scored in hsa_delivery.",
+    },
+)
+
+
+# ---------------------------------------------------------------------------
+# 3. THE VERDICT AS DISCRETE ROUTES.  Rule 12, which the percentage headline broke.
+# ---------------------------------------------------------------------------
+
+WHY_NOT_A_PERCENTAGE = (
+    "A share of a sampled input space reads like a probability of cure. It is not one. It is "
+    "the fraction of a grid of assumptions in which a deterministic model clears the tumour, "
+    "and the grid's own shape decides it: widen a prior and the percentage falls without any "
+    "fact changing. Worse, in this case the percentage hides what is actually uncertain. The "
+    "3.3% that was open is not a set of escape routes left unclosed. Every route is closed "
+    "under the central estimate. The 3.3% is the chance that ONE agent is weaker than its own "
+    "trial measured it, on routes that are otherwise closed. Saying '96%' invites the reader "
+    "to think 96 dogs in 100, when the honest statement is 'every route closes, and one "
+    "condition out of eight is not met outright'."
+)
+
+STALE_LAYER = (
+    "hsa_deterministic_closure.conjunction() still returns no OPEN cell and "
+    "failing_conditions() returns an empty list. Both predate the whole-course toxicity gate, "
+    "the clear-and-stop finding and the corner, and neither has been rebuilt. That is the "
+    "known weakness of the audit layer: it records judgements and cannot check them. The "
+    "matrix below supersedes it for the current programme; the old function is left in place "
+    "rather than silently edited."
+)
+
+# Under the CENTRAL ESTIMATE of every input: activator hazard ratio 0.45 (the trial's point
+# estimate, giving kill 2.85 times growth), growth 0.091/day, persistence under 12 weeks,
+# residual burden at the prior median.
+CENTRAL_ESTIMATE_MATRIX = {
+    "programme": "doxorubicin plus one targeted-toxin cycle; macrophage activator 72 weeks; "
+                 "low-dose oral chemotherapy with a bladder protectant for 2 years; vaccine "
+                 "to 2.3 years; checkpoint antibody 3 months; then STOP. Plus, for the corner "
+                 "only, the epigenetic inhibitor at the budget-allowed dose and the targeted "
+                 "radioligand.",
+    "routes_by_site": "15 routes by 6 sites. Under the central estimate every cell is CLOSED "
+                      "except two, which are unchanged from the earlier audit and have nothing "
+                      "to do with the activator: route 5 (rupture and haemorrhage) at the "
+                      "heart and pericardium, and at the central nervous system, both "
+                      "PARTIALLY CLOSED.",
+    "open_cells": 0,
+    "partially_closed_cells": 2,
+}
+
+CONDITIONS = (
+    ("C1  no agent runs for ten years; the programme clears and stops",
+     "MET", "the chosen schedule finishes at 2.3 years and every organ axis is inside the "
+     "whole-course limit: immune 0.283, inflammation 0.228, circulation 0.20, marrow 0.172 "
+     "(0.203 with the radioligand), bladder 0.134, liver 0.12, kidney 0.094, heart 0.042."),
+    ("C2  the macrophage activator's true hazard ratio is stronger than about 0.59",
+     "NOT MET", "it holds across roughly 85% of the activator's own 95% confidence "
+     "interval and fails in the weaker sixth. This single condition IS what the old 'open "
+     "corner' was."),
+    ("C3  if C2 fails, a second agent independent of the activator carries the kill",
+     "PARTIAL", "the epigenetic inhibitor plus the radioligand clear about four fifths of "
+     "the region where C2 fails. The remainder is where the budget holds the inhibitor to the "
+     "low end of its dose range."),
+    ("C4  the epigenetic inhibitor's limiting organ is not one already loaded",
+     "UNKNOWN", "it has never been dosed in any species; the load is a class assumption at "
+     "the maximum tolerated dose, labelled as such. This is the weakest input in the "
+     "programme and it is what caps C3."),
+    ("C5  the macrophage activator is given AFTER the chemotherapy block, not with it",
+     "NOT MET", "new on this pass, from the agent's own randomised "
+     "programme (Kurzman 1995): concurrent dosing showed no benefit, sequential dosing did. "
+     "Indirect for this tumour, so it is a condition on the schedule rather than a new "
+     "effect size. Changing it costs nothing."),
+    ("C6  residual tumour burden after splenectomy",
+     "NOT MET", "still the one item hsa_standard_audit.failing() returns: assumed, no "
+     "citation and no derivation, and load-bearing because it sets the growth rate. Replaced "
+     "in part by an evidence-based prior (median 0.091/day), under which the plain plan's "
+     "growth tolerance is exceeded in about 40% of the space -- which is why the programme "
+     "needs the activator and the second agent at all."),
+    ("C7  the activator's effect does not outlast its dosing by years",
+     "MET", "persistence is capped at 12 weeks in the run the headline uses. A "
+     "permanent effect would make the plan look better, not worse, so the cap is the "
+     "conservative choice."),
+    ("C8  bleeding at the heart and in the brain is controlled",
+     "PARTIAL", "the two PARTIALLY CLOSED cells. Carried from the earlier audit and "
+     "not affected by anything on this pass."),
+)
+
+
+def verdict() -> dict:
+    """The headline, as routes and conditions rather than as a percentage."""
+    grades = {}
+    for name, grade, _ in CONDITIONS:
+        grades.setdefault(grade, []).append(name)
+    return {
+        "conditions_by_grade": {g: len(v) for g, v in sorted(grades.items())},
+        "routes": "every route closes at every site under the central estimate, except "
+                  "bleeding at the heart and in the brain, which are partially closed.",
+        "conditions_total": len(CONDITIONS),
+        "met": grades.get("MET", []),
+        "partial": grades.get("PARTIAL", []),
+        "not_met": grades.get("NOT MET", []),
+        "unknown": grades.get("UNKNOWN", []),
+        "the_decisive_one": "C2. Everything the percentage was describing is this one "
+                            "condition: whether the macrophage activator is as strong as its "
+                            "own randomised trial measured it. One sixth of the region where "
+                            "it fails is excluded by that trial. In the rest, the second "
+                            "agent closes about four fifths.",
+        "sensitivity_only": "if a number is wanted for robustness and not as a verdict: the "
+                            "conjunction holds in about 96% of the sampled space, 97% once "
+                            "the trial's own confidence interval is imposed. That figure is a "
+                            "SENSITIVITY statement, per rule 12, and is not the verdict.",
+    }

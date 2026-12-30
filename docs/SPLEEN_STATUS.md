@@ -1536,3 +1536,125 @@ size of this benefit and no closure claim rests on it.
 **Where this lands.** Chemoembolization goes into the record as a **salvage option with real canine
 numbers behind it**, for a dog that relapses with disease dominated by one arterial bed, and not as
 part of the closure programme.
+
+## Is the open corner physically possible, which axes were left, and the verdict as routes (2026-12-30)
+
+Wes: "First check if the remaining 6% is even physically possible. If it still is, then get
+creative and see if there's an axis that we missed. Also why is it in percentage? Should it be
+discrete routes". Module `hsa_routes`, tests in `tests/test_hsa_routes.py`.
+
+### 1. The corner is one number, and it is mostly occupiable
+
+Written out of `hsa_horizon.draw()`, the corner is exactly the draws where the macrophage
+activator's effect while dosing falls below the growth rate. Over 400,000 draws, membership of the
+corner correlates with the **growth rate at r = 0.002** and with the persistence of the activator's
+effect at r = 0.17. It is decided almost entirely by one quantity: the activator's hazard ratio.
+Below about 0.5 the corner is empty; between 0.6 and 0.8 half the draws are in it; above 0.8 all of
+them are. **The corner is not a biological state of the tumour at all.** No search over tumour
+biology can prune it, because no property of a tumour puts a dog inside it.
+
+The anchor is Vail 1995, randomised and multi-institutional, 32 dogs with splenic disease and no
+gross metastasis, splenectomy plus doxorubicin and cyclophosphamide, randomised to the liposomal
+macrophage activator or placebo liposomes: significantly longer disease-free survival (p = 0.037)
+and overall survival (p = 0.029), PMID 9815908. A useful internal check: the model's prior, log
+hazard ratio ~ N(−0.80, 0.37), implies z = 2.16 and a two-sided p of 0.031, which is what the trial
+reported. So the prior **is** that trial's own sampling distribution, correctly specified — which
+also means the weak tail is the trial's own uncertainty rather than a safety margin anyone added.
+
+What can be pruned: the trial's own 95% interval on the hazard ratio is 0.218 to 0.928, and **16.8%
+of the corner lies above 0.928**, of which **10.3% of the corner sits at a hazard ratio of exactly
+1.0** — the point where the drug did nothing. That spike is an artefact: `draw()` applies
+`min(..., 1.0)` to the hazard ratio, piling mass on "no effect" in a trial that rejected the null at
+p = 0.03. Imposing the trial's own interval moves the corner from 0.148 to 0.123 of the sampled
+space, and the part still open after the second agent from about 3.3% to 2.7%.
+
+**Verdict: mostly occupiable.** About one sixth of the corner is ruled out by the activator's own
+randomised trial. The other five sixths cannot be pruned, because they are nothing more exotic than
+the ordinary uncertainty of a 32-dog trial.
+
+### 2. Axes worked on this pass
+
+- **Timing and sequence — a hit, and it acts on the corner's own parameter.** The activator's own
+  randomised programme in dogs shows the sequence matters: given *after* four cycles of
+  chemotherapy it gave a significant survival benefit (14.4 against 9.8 months, p < 0.01); given
+  *concurrently* with chemotherapy in a second randomised trial of 64 dogs it gave none (10.3 and
+  10.5 against 7.6 months); and the sequential dogs lived significantly longer than the concurrent
+  ones (p < 0.04). Kurzman 1995, PMID 9815961. The mechanism is unsurprising: chemotherapy
+  suppresses the monocyte and macrophage compartment the agent works through. **The recorded
+  schedule starts the activator at the first chemotherapy dose, which is the arm with no measured
+  benefit.** Moving it to begin after the chemotherapy block shifts the one number that defines the
+  corner, at no toxicity cost. Per rule 10 this is indirect (osteosarcoma, cisplatin) and per rule
+  15 only the direction transfers, not the magnitude, and Vail 1995 gave the agent concurrently in
+  *this* tumour and still reached significance. So it is carried as a schedule **condition**, not as
+  a new effect size.
+- **Synthetic lethality against this tumour's own lesions — searched, found, and excluded on
+  prevalence.** The lesions are known: somatic PIK3CA, TP53, PTEN and PLCG1 mutations in more than
+  half of 20 exome-sequenced splenic cases (Wang 2017, PMID 29190660,
+  10.1371/journal.pone.0188667), and candidate drivers in 14 of 27 dogs with TP53 at 30%, PIK3CA
+  15%, AKT1 11% and CDKN2AIP 11% (Wong 2022, PMID 35867969, 10.1371/journal.pone.0264986). A
+  **licensed** agent matches: alpelisib had a significant antitumour effect against PIK3CA-mutated
+  canine cell lines from this tumour, and *no* effect on canine mammary lines carrying the same
+  mutation, which is a specificity control rather than a null (Maeda 2022, PMID 35234262,
+  10.3892/or.2022.8295; Japanese group). It is excluded for two stated scientific reasons, neither
+  of which is absence of canine data: the corner needs the target in at least 87% of dogs and
+  PIK3CA is in 15% (26% with AKT1); and Wong 2022's multi-region sequencing found extensive
+  **intratumoural** heterogeneity consistent with branched evolution, so even in a mutant dog the
+  mutation is not present in every region. A targeted agent cannot carry a closure that has to hold
+  everywhere.
+- **Shifting which organ bears the toxicity — the structurally right lever, and it cannot yet be
+  scored.** The budget, not potency, is what binds, so a rescue that cut the event rate on the
+  limiting organ would buy the dose back directly. But the closing agent has never been dosed in
+  any species, so its limiting organ is a class assumption and there is no named organ to protect.
+  Scoring a rescue would mean inventing the organ first. What it would have to deliver: raise the
+  allowed dose fraction from 0.44 to about 1.0, which takes the corner from 0.780 to 0.962 cleared.
+  **This is the highest-value unworked item on the line.**
+- **Resensitising the cell** — excluded by the shape of the corner. The corner is not a resistance
+  state; there is no acquired insensitivity to reverse.
+- **Targeting the environment** — excluded by definition and already settled: such agents slow
+  growth, and `CORNER_REQUIREMENT` excludes every brake, because a brake never brings kill above
+  growth.
+- **Waking dormant cells** — excluded by the shape of the corner. Inside it the tumour is *growing*
+  during dosing, so there is nothing dormant to wake.
+- **Non-drug local control** — excluded on the same geometry as delivery: it treats a place, and
+  this tumour spreads through the blood.
+
+### 3. The verdict, as routes rather than as a percentage
+
+Wes is right, and CLAUDE.md rule 12 already required this: closure is a decidable conjunction, never
+odds. Leading with "96% of the space" broke that rule. A share of a sampled input space reads like a
+probability of cure; it is the fraction of a grid of assumptions in which a deterministic model
+clears the tumour, and widening a prior lowers it without any fact changing. In this case it also
+hid what is uncertain: **the 3.3% was never a set of unclosed escape routes.** Every route closes
+under the central estimate. The 3.3% is the chance that *one agent* is weaker than its own trial
+measured it, on routes that are otherwise closed.
+
+**Routes.** 15 routes by 6 sites. Under the central estimate — activator hazard ratio 0.45, the
+trial's point estimate, giving a kill 2.85 times growth; growth 0.091/day; persistence under 12
+weeks; residual burden at the prior median — **every cell is closed except two**, unchanged from the
+earlier audit and unrelated to the activator: route 5, rupture and haemorrhage, at the heart and
+pericardium and at the central nervous system, both partially closed.
+
+**Conditions: 8, of which 2 met, 2 partial, 3 not met, 1 unknown.**
+
+| | condition | status |
+|---|---|---|
+| C1 | no agent runs ten years; the programme clears and stops | **met** |
+| C2 | the activator's true hazard ratio is stronger than about 0.59 | **not met** outright; holds across ~85% of its own confidence interval |
+| C3 | if C2 fails, a second agent independent of the activator carries the kill | **partial**; clears about four fifths of the failure region |
+| C4 | the epigenetic inhibitor's limiting organ is not one already loaded | **unknown**; class assumption, and it is what caps C3 |
+| C5 | the activator is given after the chemotherapy block, not with it | **not met** by the recorded schedule; new on this pass, and free to fix |
+| C6 | residual burden after splenectomy | **not met**; still the single item `hsa_standard_audit.failing()` returns |
+| C7 | the activator's effect does not outlast dosing by years | **met** as modelled; capped at 12 weeks, the conservative choice |
+| C8 | bleeding at the heart and in the brain is controlled | **partial**; the two partially closed cells |
+
+**C2 is the decisive one.** Everything the percentage was describing is this single condition.
+
+**A stale layer, disclosed rather than quietly edited.** `hsa_deterministic_closure.conjunction()`
+still returns no open cell and `failing_conditions()` still returns an empty list. Both predate the
+whole-course toxicity gate, the clear-and-stop finding and the corner. That is the known weakness of
+the audit layer: it records judgements and cannot check them. The matrix above supersedes it for the
+current programme; the old function is left in place.
+
+**If a number is wanted for robustness and not as the verdict:** the conjunction holds in about 96%
+of the sampled space, and 97% once the trial's own confidence interval is imposed. Per rule 12 that
+is a sensitivity statement, not the answer.
