@@ -244,7 +244,7 @@ def search(n: int = 3000, seed: int = 41) -> list:
 
 
 RECOMMENDED = Schedule(brake_years=2, chlorambucil_years=0, activator_weeks=72,
-                       checkpoint_months=0, vaccine_years=2.31)
+                       checkpoint_months=3, vaccine_years=2.31)
 
 # Stored 2026-12-30. simulate(RECOMMENDED, n=40000) and variants; search(n=3000) over 240 schedules.
 STORED = {
@@ -260,14 +260,14 @@ STORED = {
     "search": {"schedules": 240, "pass_whole_course_toxicity": 52},
     "recommended": {
         "schedule": "doxorubicin + eBAT block without lomustine; macrophage activator 72 weeks; "
-                    "cyclophosphamide tablets with furosemide 2 years; vaccine to 2.3 years; no "
-                    "checkpoint antibody; then everything stops",
+                    "cyclophosphamide tablets with furosemide 2 years; vaccine to 2.3 years; "
+                    "checkpoint antibody for 3 months; then everything stops",
         "whole_course_loads": {"circulation": 0.20, "liver": 0.12, "heart": 0.042, "marrow": 0.172,
                                "bladder": 0.134, "kidney": 0.094, "inflammation": 0.228,
-                               "immune": 0.136},
-        "tumour_died_out": {"activator persistence swept 1 day to 8.7 years": 0.649,
+                               "immune": 0.283},
+        "tumour_died_out": {"activator persistence swept 1 day to 8.7 years": 0.651,
                             "persistence at most 12 weeks": 0.865,
-                            "effect permanent after one course (stress case)": 0.186},
+                            "effect permanent after one course (stress case)": 0.188},
         "by_growth_half_swept": {"slower": 0.582, "faster": 0.716},
     },
     "variants_at_persistence_up_to_12_weeks": {"activator 8 weeks": 0.365, "36 weeks": 0.781,
@@ -280,8 +280,9 @@ STORED = {
                    "the space with persistence up to 12 weeks, the weak end of its trial's "
                    "confidence interval) the tumour dies out in under one case in ten, and no "
                    "other real agent in the catalogue clears it inside the toxicity limit: a "
-                   "second eBAT cycle breaks the circulation limit, more doxorubicin the heart "
-                   "limit, and the tablets, chlorambucil, the vaccine and the checkpoint antibody "
+                   "second eBAT cycle breaks the circulation limit, more doxorubicin has no "
+                   "derivable gain (dose intensity was not associated with outcome, Sorenmo "
+                   "2004), and the tablets, chlorambucil, the vaccine and the checkpoint antibody "
                    "slow the tumour without clearing it.",
 }
 
@@ -294,3 +295,69 @@ PERSISTENCE_EVIDENCE = (
     "muramyl peptides can induce trained immunity lasting months. So the full sweep is reported "
     "beside it."
 )
+
+
+CHECKPOINT_AND_LOMUSTINE = {
+    "checkpoint antibody": "kept for 3 months (whole-course immune load 0.283 with the vaccine). "
+                           "4 months is 0.311, 6 months 0.364 and fails. It changes clearing by "
+                           "under one point; it is there because two routes name it as their "
+                           "answer while the vaccine response is being raised.",
+    "lomustine": "out of the routine block: with it the whole-course marrow load is 0.38, on a "
+                 "load that has no count. It stays as a brain-reaching drug used only if imaging "
+                 "finds brain disease; that conditional use is NOT gated here.",
+}
+
+# What the open corner needs, read off simulate(RECOMMENDED, persistence_max_days=84), n=40000.
+CORNER_REQUIREMENT = {
+    "the_corner": "the macrophage activator's effect while dosing is below the growth rate: 14.7% "
+                  "of the space; the tumour dies out in 22% of it, against 97.5% outside it",
+    "what_has_to_be_removed": "time to regrow from what surgery leaves to where it started: "
+                              "median 205 days of growth (5-95%: 114-545)",
+    "as_a_rate": "an agent acting on BOTH clones whose kill while given is at least 1.3 times "
+                 "the growth rate for 18 months, or 1.6 times for 12 months (90% of the corner; "
+                 "1.9 and 2.6 times for 99%). Kill above growth means the tumour shrinks on that "
+                 "agent alone, so the test in a trial is durable regression of measurable disease.",
+    "limiting_organ": "not circulation (0.20 used) and not inflammation (0.23 used). Heart, liver, "
+                      "kidney, gut, skin and nerve have room.",
+    "consequence": "every agent that only slows growth is excluded by definition, whatever its "
+                   "organ: a brake never brings the kill above growth.",
+}
+
+# Screened 2026-12-30 against CORNER_REQUIREMENT. Verdict first, then why.
+CORNER_SCREEN = (
+    ("pegylated liposomal doxorubicin", "FAILS rate",
+     "limiting organ is skin, not heart, so the organ fits; but survival equals plain doxorubicin "
+     "in a randomised trial of 34 dogs (Teske 2011, PMID 22077409). Same mechanism, no added time."),
+    ("liposomal doxorubicin into the abdomen", "FAILS rate",
+     "14 dogs, all died, 12 of the tumour (Sorenmo 2007, PMID 18196746)."),
+    ("weekly paclitaxel", "FAILS duration and marrow",
+     "the human counterpart tumour: median time to progression 4 months, 8 of 30 with a grade 3-5 "
+     "event including one toxic death (Penel 2008, PMID 18809609). Needs 12-18 months."),
+    ("more doxorubicin", "FAILS rate",
+     "dose intensity not associated with outcome (Sorenmo 2004, PMID 15058772)."),
+    ("second eBAT cycle", "FAILS toxicity", "circulation load 0.36 for two cycles."),
+    ("brakes: tablets, chlorambucil, thalidomide, toceranib, propranolol, mTOR inhibitor",
+     "FAIL rate by definition", "they slow growth; none shrinks the tumour alone."),
+    ("dendritic-cell therapy", "FAILS rate (contradicted)",
+     "randomised double-blind: 74 days against 126 on placebo (PMID 38056478); the positive "
+     "series (PMID 39004264) is uncontrolled."),
+    ("autologous or allogeneic tumour-lysate vaccine", "FAILS scope",
+     "vaccine class: acts on the clone the vaccine already covers, not on both "
+     "(PMID 33208160, PMID 17338158)."),
+    ("mycobacterial cell-wall stimulant", "FAILS rate and toxicity",
+     "no survival gain, one grade 5 event (PMID 36548371)."),
+    ("mushroom polysaccharopeptide", "FAILS rate (contradicted)",
+     "randomised: no gain with doxorubicin, worse alone in females (PMID 35442554)."),
+    ("checkpoint antibody beyond 4 months", "FAILS toxicity", "immune load 0.364 at 6 months."),
+    ("oncolytic virus (VSV)", "NO DEFENSIBLE RANGE",
+     "one dog with this tumour in bone, alive past seven years (PMID 41150061). Clinical-stage in "
+     "dogs, so not theoretical, but one case fixes no rate."),
+    ("antibody to interleukin-8", "THEORETICAL", "mouse graft only (PMID 24582862)."),
+    ("cell therapy", "THEORETICAL for this tumour",
+     "no product in dogs; natural-killer augmentation made outcomes worse (in the record)."),
+    ("radionuclide", "NOT DERIVABLE", "no dosimetry for these deposits (in the record)."),
+)
+CORNER_VERDICT = ("Nothing real qualifies. Of 15 agents and classes screened, 12 fail the rate, the "
+                  "duration or the toxicity limit, 2 are theoretical or not derivable, and 1 "
+                  "(oncolytic virus) is clinical-stage with a single case and no rate. The corner "
+                  "stays open at about 15% of the space.")

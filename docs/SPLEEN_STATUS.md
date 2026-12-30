@@ -35,8 +35,8 @@ Where an earlier section disagrees with it, this block wins.
 (`hsa_horizon`). Programme D run for ten years FAILS it (immune 0.98, bladder 0.47, marrow 0.45).
 A holding path cannot pass, so the path must clear the tumour and stop. Best schedule through
 both gates: doxorubicin + eBAT block without lomustine, macrophage activator 72 weeks,
-cyclophosphamide tablets with furosemide 2 years, vaccine to 2.3 years, no checkpoint antibody.
-Every organ axis is at 0.23 or less over the whole course. The tumour dies out in **0.65** of the
+cyclophosphamide tablets with furosemide 2 years, vaccine to 2.3 years, checkpoint antibody for
+3 months. Every organ axis is at 0.28 or less over the whole course. The tumour dies out in **0.65** of the
 space (0.87 if the activator's effect lasts 12 weeks or less after dosing, 0.19 if it were
 permanent after one course). NOT closed: see the last section. Do not quote 0.978.
 
@@ -1329,3 +1329,30 @@ clears the tumour inside the limit. (2) The 72-week course in dogs is a transfer
 weeks, people 36. (3) The activator showed no gain when given with cisplatin in dogs; here it runs
 with doxorubicin, as in its positive trial. (4) Intermittent dosing of the tablets was not
 modelled separately; the brake moves the result too little to matter.
+
+## The 15% corner: requirement and screen (2026-12-30)
+
+`hsa_horizon.CORNER_REQUIREMENT`, `CORNER_SCREEN`, `CORNER_VERDICT`.
+
+**Requirement.** In the corner the macrophage activator's effect while dosing is below the growth
+rate (14.7% of the space; tumour dies out in 22% of it, 97.5% outside). Closing it needs an agent
+acting on both clones whose kill is at least 1.3 times growth for 18 months, or 1.6 times for 12
+months, limited by an organ other than circulation or inflammation. Kill above growth means the
+tumour shrinks on that agent alone. Every brake is excluded by definition.
+
+**Screen: nothing real qualifies** (15 agents and classes). Fail on rate: pegylated liposomal
+doxorubicin (organ fits, skin; survival equal to doxorubicin, PMID 22077409), intraperitoneal
+liposomal doxorubicin (PMID 18196746), more doxorubicin (PMID 15058772), all brakes, dendritic-cell
+therapy (randomised negative, PMID 38056478), mycobacterial cell-wall stimulant (PMID 36548371),
+polysaccharopeptide (PMID 35442554). Fail on duration and marrow: weekly paclitaxel (human
+counterpart tumour progresses at a median 4 months, PMID 18809609). Fail on toxicity: second eBAT
+cycle (0.36), checkpoint beyond 4 months (0.364). Fail on scope: lysate vaccines (same clone as
+the vaccine). Theoretical or not derivable: anti-IL-8 antibody, cell therapy, radionuclide. No
+defensible range: oncolytic virus (one dog, PMID 41150061).
+
+**Checkpoint antibody and lomustine.** Checkpoint kept for 3 months (immune load 0.283; 6 months
+fails). Lomustine is out of the routine block (marrow 0.38 on an uncounted load) and stays only
+for brain disease found on imaging; that conditional use is not gated.
+
+**Correction to the previous section:** "more doxorubicin breaks the heart limit" was not
+computed. The supported statement is that dose intensity was not associated with outcome.
