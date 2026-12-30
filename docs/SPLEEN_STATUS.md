@@ -15,6 +15,36 @@ answering "is everything covered").
 
 ---
 
+## Current record — read this first (2026-12-30)
+
+This file is a dated ledger; later sections correct earlier ones. This block is the current state.
+Where an earlier section disagrees with it, this block wins.
+
+**Verdict.** 15 escape routes at 6 body sites: no cell open, 2 partly closed (bleeding in the brain,
+bleeding at the heart). 13 conditions, 10 met. `hsa_standard_audit.failing()` returns **one** input:
+the residual tumour burden after splenectomy, which is assumed and decides whether whole-animal
+growth is slow enough for the kill margins to hold.
+
+**The margins, on sourced numbers only** (`hsa_input_ledger`): the drug pair removes at least
+0.0707/day at canine exposure; the vaccine adds 0.030/day on clones it can see. Against the growth
+bar in use (0.055/day) the worst vaccine-visible clone nets -0.046/day and the worst
+vaccine-invisible clone -0.016/day. The plan closes for any growth up to **0.0707/day** (doubling
+time 9.8 days); the data allow 0.018 to 0.143/day.
+
+| earlier statement in this file | status now |
+|---|---|
+| "no input fails" / `failing()` is empty (standard audit; "is the decade covered"; coverage verification) | superseded: one input fails, see "Unsourced inputs" at the end |
+| the growth bar is conservative by 1.06x-4.26x | superseded: 1.00x-4.26x, and the range rests on the assumed residual |
+| required second-drug effect 0.0225/day, headroom 4.9x-6.3x | superseded: 0.0856/day, headroom 1.28x-1.67x |
+| doxorubicin disease-free interval 133 days | superseded: 126 days (133 is survival) |
+| the kinase pair "has been dosed in 12 dogs" | superseded: about 4 of 12 laboratory dogs received the pair |
+| ten-year figures 0.888, 0.830 and the dose-reduction table | odds, not the verdict (rule 12); 0.888 and the table regenerate, 0.830 does not and should not be quoted |
+| per-clone kill ceilings "not load-bearing, bar moves 7%" | superseded: the resistant-clone ceilings were load-bearing; they are now removed from the verdict |
+
+Everything else in the dated sections stands as written.
+
+---
+
 ## Settled — do not present these as news
 
 | Result | Where |
@@ -943,3 +973,74 @@ year (online versus print) and were left alone.
   a stored result of a past run; the module itself reports 0.82–0.89 across seeds.
 
 Regenerating 0.888 shows it comes out of the simulation; it does not validate the preset inputs above.
+
+## Unsourced inputs (2026-12-30) — traced through the commit history, then removed from the verdict
+
+The user: "check the full commit history, if there are still numbers that are not justified, fix
+the[m]". Module `hsa_input_ledger`, tests `tests/test_hsa_input_ledger.py`.
+
+**Where the numbers came from.** The preset in `hsa_scenarios` was not built for this tumour. Commit
+99c7cc3 (2026-08-04) copied the per-clone growth rates, kill ceilings, resistance ratios and
+seeding rate from the MEK-inhibitor module of another tumour (e654234, 7fe6629), where the seeding
+rate was "loosely tuned" to case reports. The reference exposure (5x IC50) was chosen in the same
+commit so the model would not contradict a survival benefit; the real rapamycin trough is about 50x
+below that drug's IC50. The pre-existing-clone probability (0.70) was recentred against a different
+drug's trial (5e8e918). No later commit sources any of them. The audit had graded 11 inputs and
+none of these except the growth bar and, wrongly, the kill ceilings.
+
+**Which ones the result depends on.** One-at-a-time sweep through the engine, 200 trials, ten
+years, base 0.915 (`hsa_input_ledger.SWEEP_RESULT`):
+
+| input | range tried | ten-year figure | reading |
+|---|---|---|---|
+| seeding rate | x0.25 to x4 | 0.875-0.925 | ignored |
+| initial burden | 0.03-0.3 | 0.915-0.930 | ignored |
+| exposure jitter | 0.15-0.6 | 0.890-0.930 | ignored |
+| sensitive-clone kill ceiling | x0.5 to x2 | 0.900-0.920 | ignored |
+| pre-existing probability | 0.3-1.0 | 0.820-0.965 | moves the odds only, never a margin |
+| resistant-clone kill ceilings | x0.5 to x2 | 0.745-0.995 | load-bearing |
+| reference first-drug exposure | x0.2 to x2 | 0.645-0.995 | load-bearing |
+| growth rates | x0.9 to x1.5 | 0.330-0.995 | most load-bearing |
+
+**The fix.** The load-bearing unsourced numbers were taken out instead of defended.
+
+1. Every separate first-drug kill term is set to zero, on all clones. The only measured efficacy in
+   the record is the pair's total effect in canine tumorgrafts (0.110-0.143/day, Andersen 2015,
+   PMID 25955301), which already contains the first drug; the old model added a first-drug kill on
+   top of it.
+2. The 0.85 growth discount on vaccine-invisible clones is removed.
+3. Growth is reported as a tolerance, not a point.
+
+The verdict now rests on three sourced numbers: the pair effect, the canine trametinib level
+(16.25 nM against an 11 nM IC50, so 64% of that effect, 0.0707-0.0918/day) and the vaccine height
+(0.030/day).
+
+| | before | after |
+|---|---|---|
+| pair effect required | 0.0225/day | 0.0856/day |
+| what sets it | worst resistant clone, with vaccine | vaccine-invisible clone, no vaccine help |
+| headroom against the measured effect | 4.9x-6.3x | 1.28x-1.67x |
+| net margin, vaccine-visible clones | 0.000 at the requirement | -0.046/day at the low measured effect |
+| net margin, vaccine-invisible clones | not separately stated | -0.016/day |
+| growth the plan tolerates | not stated | up to 0.0707/day (bar in use 0.055) |
+
+Every change makes closure harder; none was tuned towards it. Simulated ten-year figure on the
+conservative model: 1.000 at the low measured effect (250 trials); 0.992 with growth x1.28 and x1.4.
+Those are odds and are not the verdict (rule 12).
+
+**What genuinely fails** (`failing()`, one item): the residual burden after splenectomy (1e6-1e8
+cells) is assumed. A disease-free interval fixes only the product of growth rate and log residual,
+so the 126-day interval is consistent with anything from 0.018/day to the tumorgraft ceiling of
+0.143/day, and the test that had excluded the tumorgraft rate
+(`hsa_escape_audit.predicted_median_if_rate_were`) scales survival by the modelled bar, so it
+presupposes its answer. The plan closes if growth is at or below 0.0707/day, which at 126 days
+means a residual of about 1.4e5 cells or more. One measurement decides it: volume doubling time of
+metastases on serial imaging in dogs with this disease (tolerance = 9.8 days). This is a number
+with no basis, not an absence of demonstration: nothing is transferred or derived for it.
+
+**Still a transfer, and graded as one:** the pair effect was measured on drug-responsive grafts in
+mice. Using it against clones that resist one partner is written down in
+`hsa_parallel_pathway.MEK_RELATIVE_EFFICACY_BY_CLONE`.
+
+**Do not re-raise:** seeding rate, initial burden, exposure jitter, sensitive-clone kill and the
+pre-existing probability are unsourced and inert. 0.830 is unregenerated and unused.

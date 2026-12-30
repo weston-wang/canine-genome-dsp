@@ -9,7 +9,8 @@ THE QUESTION, IN THE USER'S WORDS
 WHY THIS IS A SEPARATE MODULE
 
 The audit functions on this branch grade what the ledger already contains. Run on 2026-12-30 they
-return a clean result: `hsa_standard_audit.failing()` is empty, `conjunction()` has no OPEN cell,
+returned a clean result (`hsa_standard_audit.failing()` was empty then; since the same day's input
+ledger it returns one item, the assumed residual burden), `conjunction()` has no OPEN cell,
 `failing_conditions()` is empty. That is the ledger agreeing with itself, and the record shows what
 that is worth: the systemic-radiation gap and the screening-figure mislabel were both found by
 outside questions, not by any audit function. So this verification does not re-run the audits and

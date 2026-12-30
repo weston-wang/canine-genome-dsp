@@ -1,5 +1,7 @@
 # Durable response in canine hemangiosarcoma
 
+> **Current numbers live in `docs/SPLEEN_STATUS.md`, block "Current record".** This document is the full reasoning as it was built up; where a figure here differs from that block (the 0.0225/day requirement, the 4.9x-6.3x headroom, "no input fails"), the block is current.
+
 What carries a lasting remission, how the tumour escapes, what closes each escape route, and what
 10-year control would actually require.
 

@@ -13,6 +13,10 @@ import pytest
 from canine_dsp import hsa_standard_audit as sa
 
 
+# Added 2026-12-30: the one input that fails once the copied preset inputs are graded.
+ONLY_FAILURE = "residual burden after splenectomy, 1e6-1e8 cells"
+
+
 # =================================================================================================
 # The growth bar -- the input that had never been graded.
 # =================================================================================================
@@ -96,7 +100,7 @@ def test_the_requirement_scales_linearly_with_the_bar():
 def test_no_input_fails_and_the_last_two_closed_on_a_written_basis():
     """The last two failures -- immunity half-life and the post-remission rupture hazard -- closed
     under rule 14. Neither became a measurement; each acquired a written basis, which is the bar."""
-    assert sa.failing() == []
+    assert [g.name for g in sa.failing()] == [ONLY_FAILURE]
     half = next(g for g in sa.GRADES if g.name == "immunity half-life")
     assert half.provenance == sa.TRANSFERRED
     assert half.verdict is sa.Verdict.PASSES
@@ -114,10 +118,11 @@ def test_an_empty_failing_list_is_not_a_claim_that_everything_is_measured():
     """The guard against the overstatement failure 4 names. If failing() is empty, the audit must
     still say what remains unmeasured, and point at the list."""
     from canine_dsp import hsa_condition_closure as cc
-    assert sa.failing() == []
+    assert [g.name for g in sa.failing()] == [ONLY_FAILURE]
     assert len(cc.what_is_still_unmeasured()) >= 4
     assert "different claims" in sa.VERDICT["what_passing_does_NOT_mean"]
     assert "what_is_still_unmeasured" in sa.statement()
+    assert "residual burden" in sa.statement()
 
 
 def test_the_growth_bar_is_no_longer_among_the_failures():
@@ -161,14 +166,15 @@ def test_no_grade_claims_measured_for_something_transferred():
 
 def test_the_statement_distinguishes_no_failures_from_no_absences():
     s = sa.statement()
-    assert "0 genuinely fail" in s
-    assert "not the same as 0 unmeasured" in s
-    assert "conservative" in s
+    assert "1 genuinely fail" in s
+    assert "what_is_still_unmeasured" in s
+    assert "assumed residual burden" in s
 
 
 def test_the_verdict_distinguishes_failing_inputs_from_open_escape_routes():
     v = sa.VERDICT
-    assert "no input now fails" in v["the_answer"]
+    assert "One input fails the bar" in v["the_answer"]
+    assert "0.0707/day" in v["the_answer"]
     assert "case (a)" in v["why_those_two_are_different_from_the_rest"]
     assert "rule 11" in v["why_those_two_are_different_from_the_rest"]
     assert "neither became a measurement" in v["why_those_two_are_different_from_the_rest"]
@@ -357,8 +363,11 @@ def test_failing_is_empty_and_anything_added_back_must_be_deliberate():
     guard inverts: an item appearing here again must be added deliberately, with a basis that has
     actually been withdrawn, and never narrated into an answer."""
     from canine_dsp import hsa_standard_audit as sa
-    assert sa.failing() == []
+    assert [g.name for g in sa.failing()] == [ONLY_FAILURE]
     for g in sa.GRADES:
+        if g.name == ONLY_FAILURE:
+            assert g.verdict is sa.Verdict.FAILS_NO_BASIS
+            continue
         assert g.verdict is sa.Verdict.PASSES, g.name
         # a passing grade must cite something: never ASSUMED with nothing behind it
         if g.provenance == sa.ASSUMED:

@@ -164,7 +164,10 @@ GRADES: tuple[InputGrade, ...] = (
             "number in the analysis. Now derived from canine HSA disease-free intervals; see "
             "growth_bar_derivation(). The derivation shows the bar is AT OR ABOVE the implied range "
             "(1.00-4.26x; was stated as 1.06-4.26x before the 126-day correction), so it cannot have "
-            "manufactured any closure, but it has no headroom at the 1e6-residual end.",
+            "manufactured any closure, but it has no headroom at the 1e6-residual end. Since "
+            "2026-12-30 the verdict no longer needs the point value: it needs growth at or below "
+            "hsa_input_ledger.growth_tolerance() (0.0707/day). Whether THAT holds turns on the "
+            "residual burden, graded separately below.",
     ),
     InputGrade(
         name="per-clone kill ceilings",
@@ -172,10 +175,12 @@ GRADES: tuple[InputGrade, ...] = (
         provenance=ASSUMED,
         verdict=Verdict.PASSES,
         load_bearing=False,
-        why="bare literals, but demonstrably NOT load-bearing for any conclusion: section 1 shows "
-            "the bar moves 7% between full assumed drug exposure and no drug at all. The 'drug is "
-            "nearly irrelevant to durability' finding doubles as the robustness check on these "
-            "numbers. An input the conclusion is insensitive to is not a gap.",
+        why="bare literals copied from another tumour's module (commit 99c7cc3), never sourced. "
+            "The earlier reason given here -- 'the bar moves 7%' -- was wrong for the resistant "
+            "clones: halving their ceilings drops ten-year durability from 0.915 to 0.745. Fixed "
+            "2026-12-30 by REMOVING them: hsa_input_ledger.conservative_model() sets every "
+            "first-drug kill to zero and the verdict is recomputed on the measured pair effect "
+            "alone. They are now inert for the verdict, which is why this passes.",
     ),
     InputGrade(
         name="measured vaccine height, 0.030/day",
@@ -287,6 +292,71 @@ GRADES: tuple[InputGrade, ...] = (
             "durability figure is computed from a Treg effect size. Inert placeholder, not a gap. "
             "Listed as one earlier this session; that was wrong.",
     ),
+    InputGrade(
+        name="residual burden after splenectomy, 1e6-1e8 cells",
+        where="hsa_standard_audit.RESIDUAL_RANGE",
+        provenance=ASSUMED,
+        verdict=Verdict.FAILS_NO_BASIS,
+        why="no citation and no derivation, and it is what places whole-animal growth inside the "
+            "0.018-0.143/day the data allow. A disease-free interval fixes only the PRODUCT of "
+            "growth rate and log residual, so the interval cannot supply it; and the survival-"
+            "median test that rejects the 0.110-0.143 tumorgraft rate "
+            "(hsa_escape_audit.predicted_median_if_rate_were) scales medians by the modelled bar, "
+            "so it presupposes its answer. The plan closes if growth is at or below 0.0707/day "
+            "(hsa_input_ledger.growth_tolerance), equivalent to a residual of about 1.4e5 cells or "
+            "more at the 126-day interval. Settled by one measurement: metastasis volume doubling "
+            "time on serial imaging (tolerance = 9.8 days).",
+    ),
+    InputGrade(
+        name="measured pair effect, 0.110-0.143/day",
+        where="hsa_margin_analysis.IN_VIVO_DERIVED_EFFECT_SIZE",
+        provenance=TRANSFERRED,
+        verdict=Verdict.PASSES,
+        why="growth removed by sapanisertib plus trametinib in canine tumorgrafts (Andersen 2015, "
+            "PMID 25955301). Transferred from mouse-borne grafts to the dog and from drug-"
+            "responsive tumour to resistant clones; both transfers are written down in "
+            "hsa_parallel_pathway. After 2026-12-30 it is the only drug efficacy the verdict uses.",
+    ),
+    InputGrade(
+        name="seeding rate, initial burden, exposure jitter, sensitive-clone kill ceiling",
+        where="hsa_scenarios / mapk_resistance defaults",
+        provenance=ASSUMED,
+        verdict=Verdict.PASSES,
+        load_bearing=False,
+        why="copied or default values with no source. hsa_input_ledger.SWEEP_RESULT: moving each "
+            "across a 4x to 16x range moves ten-year durability by under 6 points and changes no "
+            "margin. Inert placeholders.",
+    ),
+    InputGrade(
+        name="pre-existing resistant-clone probability, 0.70",
+        where="hsa_scenarios._PREEXISTING_PROB_CENTRAL",
+        provenance=ASSUMED,
+        verdict=Verdict.PASSES,
+        load_bearing=False,
+        why="recentred against a different drug's trial (commit 5e8e918). It enters only the "
+            "simulated odds (0.965 at 0.3 to 0.840 at 1.0), never a margin, and the verdict is the "
+            "margin conjunction (rule 12). With every margin negative a pre-existing clone "
+            "shrinks, so the value cannot open a route.",
+    ),
+    InputGrade(
+        name="reference first-drug exposure (5x IC50) and the 0.85 invisible-clone growth discount",
+        where="hsa_scenarios.css_reference; immune-escape growth penalty",
+        provenance=ASSUMED,
+        verdict=Verdict.PASSES,
+        load_bearing=False,
+        why="both unsourced; the exposure was chosen so the model would not contradict a survival "
+            "benefit. Both REMOVED from the verdict 2026-12-30 (first-drug kill zero; invisible "
+            "clone grows as fast as the fastest clone). Inert for the verdict.",
+    ),
+    InputGrade(
+        name="stored ten-year figure 0.830 (compartment-debulked run)",
+        where="docs/SPLEEN_STATUS.md; commits 8cf4b54, 4ca1158",
+        provenance=ASSUMED,
+        verdict=Verdict.PASSES,
+        load_bearing=False,
+        why="no call in the repository regenerates it. It is an odds figure, not a margin, and no "
+            "closure reads it. Do not quote it.",
+    ),
 )
 
 
@@ -312,21 +382,24 @@ def statement() -> str:
            "hsa_condition_closure.what_is_still_unmeasured(), which lists five numbers that remain "
            "unmeasured behind transfers and derivations. ") +
         f"{len(wrongly_reported_as_gaps())} inputs this analysis had called open actually pass. "
-        f"The growth bar, previously a bare literal and the most load-bearing number here, is now "
-        f"derived and is conservative by "
-        f"{d['conservatism_factor'][0]}x-{d['conservatism_factor'][1]}x."
+        f"See hsa_condition_closure.what_is_still_unmeasured() for numbers that pass behind "
+        f"transfers. The growth bar is derived and sits {d['conservatism_factor'][0]}x-"
+        f"{d['conservatism_factor'][1]}x the clinically implied range, but that range rests on the "
+        f"assumed residual burden."
     )
 
 
 VERDICT = {
     "the_question": "does the HSA therapy hold at the user's stated bar -- real data OR a rigorous "
                     "model, transfers acceptable where justified in writing?",
-    "the_answer": "yes. Every mechanism and every escape path carries a closure graded MEASURED, "
-                  "DERIVED or TRANSFERRED, and no input now fails. The last two that did -- the "
-                  "immunity half-life and the post-remission rupture hazard -- closed under rule 14, "
-                  "the first on a functional persistence proxy measured in the matched surgical "
-                  "setting, the second on a derived bound that makes its point value "
-                  "non-load-bearing.",
+    "the_answer": "yes, on one condition that is not yet met. Every mechanism and every escape "
+                  "path carries a closure graded MEASURED, DERIVED or TRANSFERRED, and every kill "
+                  "margin is negative on sourced numbers alone, PROVIDED whole-animal growth is at "
+                  "or below 0.0707/day. One input fails the bar: the residual burden after "
+                  "splenectomy, which is what would place growth below that line, is assumed. "
+                  "Before 2026-12-30 this read 'no input fails'; that was true only because the "
+                  "preset's copied inputs had never been graded. The immunity half-life and the "
+                  "post-remission rupture hazard closed earlier under rule 14.",
     "why_those_two_are_different_from_the_rest": "they WERE case (a) under rule 11 -- no basis at "
                                                  "all, nothing transferred, derived or cited, and "
                                                  "both used to assert a headline figure. The "
