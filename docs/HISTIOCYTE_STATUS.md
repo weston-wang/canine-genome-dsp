@@ -2979,3 +2979,137 @@ all 29 stay CANDIDATE.** Notes are appended to every row (`VERIFICATION_2026_11_
 **Final: 64 classes — 17 in model, 18 excluded, 29 candidates (each independently verified, each with
 the measurement that decides it), 0 unassessed.**
 
+
+## 2026-12-30: independent verification of coverage and of the closing combination
+
+**Case:** primary intracranial (non-disseminated) histiocytic sarcoma in a predisposed breed.
+**Asked (verbatim):** *"verify that each one really covers all mechanisms and escapes, and then finds
+the combo of treatments closes each and everyone, forward path type of treatment is acceptable so long
+as they are real and buildable, not theoretical."*
+
+Run on tip 12e767b: `standard_audit.failing()` returns `[]`; `tier_mix()` is 11 exists-today, 3
+near-future, 0 theoretical; 594 tests in the audit, closure, pkpd and core suites pass. Those are the
+branch grading itself. The findings below come from re-reading the sources and from running checks the
+branch never ran. **Four of them change the headline. None is a "not demonstrated in dogs" item.**
+
+### 1. The headline margin (+0.59 / +0.61 per day) is overstated about ten-fold — FAILS the bar (basis contradicted by its own source)
+
+`pkpd.PARAMS['rgn3067']` feeds 20 µM into `free_cns_concentration` as if it were free drug in brain.
+Re-read at source (PMID 38398008, full text PMC10887108, DOI 10.3390/biomedicines12020406):
+
+- 20 µM (7807 ng/mL) is the **plasma** Cmax after 100 mg/kg oral in CD-1 mice (Fig. 5A). Brain was
+  sampled at 1, 4 and 8 h and reported as about equal to plasma. It is a **total** concentration.
+- The same paper reports **plasma protein binding 97.4–98.2%** (mouse, rat, human). Unbound fraction
+  is 1.8–2.6%. No brain-tissue binding is reported.
+- It is a **peak**. AUC is 51,170 ng·h/mL, so the 24 h average after one dose is 5.5 µM total, 27% of peak.
+  The efficacy study dosed twice daily, a ceiling set by solubility.
+- The in-vivo result at that dose was *slower growth* of a subcutaneous xenograft, not regression.
+  A true 1.17/day kill would have regressed it within days. The paper's own animal result contradicts the number.
+
+Same model (`k = ln(1 + C/IC50) / 3 d`, worst IC50 616 nM), corrected exposure:
+
+| Exposure read | C (nM) | Kill /day | Worst margin, invaded brain | Worst margin, CSF |
+|---|---|---|---|---|
+| As recorded: total peak | 20,000 | 1.170 | +0.591 | +0.607 |
+| Unbound peak (fu 2.6%) | 520 | 0.204 | +0.076 | +0.094 |
+| **Unbound 24 h average, twice daily (fu 2.6%)** | **284** | **0.126** | **+0.027** | **+0.044** |
+| Unbound average, twice daily (fu 1.8%) | 197 | 0.092 | +0.005 | +0.022 |
+| If brain binding is 2× plasma binding | 120 | 0.059 | **−0.016** | +0.001 |
+
+The recorded "112× cushion on exposure" is really about 1–3×. The route still closes on the central
+estimate, thinly, and **fails if brain tissue binds the drug twice as tightly as plasma does**, which is
+ordinary for a lipophilic CNS molecule. So closure at the invading edge now turns on **one unmeasured,
+cheap number: the unbound fraction of RGN3067 in brain homogenate** (one equilibrium-dialysis assay),
+plus canine PK. This is rule 15's own unbound-versus-total lesson, applied to selinexor on this branch
+and not to the project's most load-bearing input. `standard_audit` should grade this input FAILING
+until the dialysis number exists; the code has not been changed in this commit.
+
+### 2. The full programme was never toxicity-checked as a set, and concurrently it is not tolerable
+
+`program_b()` says "inside the toxicity budget". No function computes that for the programme's agent
+list. `core.toxicity.profile_for` raises for two of its agents under their programme names
+(**dordaviprone has no toxicity profile at all**; RGN3067 is priced only as the generic
+"brain-penetrant microtubule agent"). Run by hand on the existing profiles:
+
+| Set given concurrently | Marrow axis | Tolerable |
+|---|---|---|
+| ribociclib + niraparib (the licensed pair, as recorded) | 0.95 | yes |
+| every continuous agent in the programme | **2.00** | **no** |
+| same, without niraparib | 1.50 | no |
+| CDK4/6 + microtubule agent + paxalisib + clodronate + anti-PD-1 (+ MEK inhibitor) | 0.70 | yes |
+| …plus the PRMT5 inhibitor | 1.05 | no |
+| …plus hydroxychloroquine | 1.15 | no |
+
+So the programme closes only as a **phased** schedule with named reserves, not as 14 agents at once.
+
+### 3. The two drugs carrying 9 of 16 routes in the licensed-only ledger are a label-level conflict
+
+`PROGRAM_A_ROUTES` closes routes 2, 3, 6, 7, 8, 9 (and with clodronate, 5) on "ribociclib + dordaviprone".
+The MODEYSO label (DailyMed, read 2026-12-30): dordaviprone causes concentration-dependent QTc
+prolongation, *"Avoid concomitant use … with products known to prolong the QT interval"*, and *"Avoid
+concomitant use of strong and moderate CYP3A4 inhibitors"* (itraconazole raises its AUC 4-fold).
+Ribociclib prolongs QT (its own CARDIAC axis here) **and** is a moderate-to-strong CYP3A4 inhibitor.
+`toxicity.py` says ribociclib's QT burden "collides with nothing"; it collides with dordaviprone.
+Cobimetinib and duvelisib are CYP3A substrates too. **Fix by drug choice:** abemaciclib is not a
+CYP3A inhibitor and carries no QT warning, and trametinib is not CYP-cleared. Ribociclib's stronger
+measured access (170–634 nM unbound in non-enhancing tumour, against abemaciclib's 31 nM) is the cost.
+
+### 4. A cell-cycle arrest drug given with a mitotic or replication poison protects the cell from it
+
+Not in the record (searched: "antagon", "sequenc"). CDK4/6 inhibition holds cells in G1; the
+microtubule agent kills in mitosis and niraparib kills in S phase. At the invading edge ribociclib
+suppresses 81% of proliferation by this branch's own figure, so given together the cytocidal partner's
+kill falls by about the same factor: the margin keeps its sign and clearance takes roughly 5× longer.
+The direction is established: CDK4/6 inhibitors "are not expected to cooperate with DNA-damaging or
+antimitotic chemotherapies", whereas CDK4/6 inhibition given **after** a taxane cooperates by blocking
+recovery (PMID 32109375, DOI 10.1016/j.ccell.2020.01.007; Cdkn2a-null models — indirect, another
+tumour). So the order is kill first, hold second. This also resolves finding 2.
+
+### 5. Escape coverage: the 16 routes hold, but the audit was not re-run after the programme changed
+
+`escape_audit` enumerated the resistance literature of the regimen's drug classes **as of 2026-10-01**
+(tubulin, CDK4/6, PRMT5, MEK). Dordaviprone and niraparib joined on 2026-10-02 and their classes were
+never audited. Three routes are missing as rows; each has a successor already in the programme, so none
+is open, but rule 9 requires them listed:
+
+- **A20, ClpP loss or mutation** (and MIPEP loss) confers strong resistance to imipridones
+  (PMID 32094149, DOI 10.1534/genetics.119.302851); a 2026 review lists ClpP mutation and adaptive
+  EGFR/MAPK/AKT activation as emerging clinical resistance (PMID 42751161, DOI 10.1016/j.gendis.2026.102335).
+  In the licensed-only variant the persister (route 10) rests on dordaviprone **alone**. Successor: continuous
+  duty of the cytotoxic, which is how the full programme closes route 10 anyway.
+- **TP53 status and dordaviprone.** TP53-mutant tumours were more resistant in the ClpP source this branch
+  cites (PMID 37195023; diffuse midline glioma, indirect), and three of the four canine HS lines are TP53-mutant by this record. Never set against the drug.
+  The PI3K-driven adaptation that same paper reports is answered by paxalisib, already in the programme.
+- **A21, PARP-inhibitor resistance** (loss of PARP1 trapping, restored fork protection). Successor: the
+  CDK4/6 half of the same deletion, and the PRMT5 inhibitor.
+
+### The combination that closes every route, as a phased schedule
+
+Every agent is exists-today or near-future; nothing theoretical. Marrow axis ≤ 0.75 in every phase.
+
+| Phase | Agents | Routes carried |
+|---|---|---|
+| 1. Debulk | surgery, then fractionated radiation (not concurrent with phase 2: C4) | bulk; antigen- and position-indifferent kill |
+| 2. Kill, continuous oral | brain-penetrant colchicine-site microtubule agent (RGN3067, near-future) + paxalisib (near-future; duvelisib today) + dordaviprone weekly + liposomal clodronate + anti-PD-1; trametinib added when the tumour carries a MAPK driver | 1–9, 11, A13, A14 by margin or structure; 10 by continuous duty with dordaviprone as the non-dividing-cell kill; 4 by the PI3K agent, which also answers dordaviprone's adaptive escape |
+| 3. Hold, continuous oral, for years | abemaciclib (replaces the deleted p16) + dordaviprone weekly + paxalisib; ctDNA surveillance | 12 and A17 (second primary from the inherited deletion); A16 by not relying on the immune arm; A20 answered by re-entry to phase 2 |
+| Reserves, switched in on a named trigger | niraparib or the PRMT5 inhibitor replaces abemaciclib on RB1 loss (A15, A21); intrathecal bolus for CSF relapse | marrow 0.75 and 0.60 on the switch |
+
+Dropped: hydroxychloroquine (not load-bearing, ~2e-5/day, and it oversubscribes marrow) and ribociclib
+as the default CDK4/6 agent (finding 3; it remains the choice if dordaviprone is not used).
+
+### Verdict at the strength shown
+
+- **Coverage:** holds, with three unlisted regimen-class routes that have successors. Catalogue: 64 classes,
+  0 unassessed, 7 external axes (unchanged, not re-verified today beyond the code's own counts).
+- **Closure:** every route has a real, buildable carrier and a tolerable schedule exists. It is **not**
+  closed with the margin the report states. Invaded-brain closure by computed inequality is +0.03/day on
+  the central estimate and sign-uncertain on one unmeasured number. Until RGN3067's unbound brain fraction
+  is measured, the accurate claim is "closed structurally at every site, closed by margin in CSF, marginal
+  at the invading edge".
+- **Stale text found, not fixed here:** `deterministic_closure.conjunction()` still says the kill rate is "a
+  reference constant" and quotes +0.0416/+0.0592; `CONSOLIDATED_REPORT.md` still prints the +0.59 headline and
+  the retracted "labelled until progression" for verdinexor.
+
+**Deciding measurements this adds to the lab plan, in order:** (1) RGN3067 unbound fraction in brain
+homogenate; (2) RGN3067 and dordaviprone IC50 in the canine HS lines, TP53-mutant and wild-type (CHS-3);
+(3) canine PK for RGN3067.
