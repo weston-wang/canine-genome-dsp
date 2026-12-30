@@ -4021,3 +4021,92 @@ What is still not closed: the remaining 4.4% of draws are edge failures at the l
 potency and Kp,uu priors, and no delivery route reaches them, because at that corner the drug is
 not potent enough in the target cells at any concentration the route can deliver. That corner needs
 the non-tubulin mechanism of section 0d, not a better route.
+
+
+# 0i. The last corner does not close (2026-12-30)
+
+---
+
+## 0i. The last corner does not close, and the reason is structural
+
+Section 0h left 4.4% of draws failing at the invading edge and said that corner needs the
+non-tubulin mechanism of section 0d rather than a better route. That agent is **already inside the
+best programme**, so the real question is whether the delivery route should raise *its* brain
+exposure too. The answer is no, decisively, and the reason names the corner.
+
+### Opening the barrier for both agents
+
+Focused ultrasound applied to the proteasome inhibitor as well as the oral agent:
+
+| | Edge closes | Survivable | Closes and survivable |
+|---|---|---|---|
+| Route carries the tubulin agent only | 95.5% | 99.8% | **95.3%** |
+| Route carries both agents | **100.0%** | **0.0%** | **0.0%** |
+
+The edge closes in every single draw, and not one of them is survivable. The reason is in the
+agent's own phase 3: grade 3/4 nervous-system events were 33.4% against 20.2% on the control arm,
+and psychiatric events 14.3% against 2.8% (PMID 38502052). That load already takes about a third
+of the budget at systemic exposure. **Barrier opening is not selective between tumour and normal
+brain**, so it multiplies the kill and the nervous-system event rate by the same factor.
+
+### How much the budget actually affords
+
+Neither extreme is the answer, so the fraction of the route's gain applied to that agent was swept:
+
+| Brain exposure multiple | Edge closes | Survivable | Closes and survivable |
+|---|---|---|---|
+| **1.00× (systemic)** | 95.5% | 99.8% | **95.2%** |
+| 1.15× | 96.4% | 78.7% | 76.0% |
+| 1.30× | 97.2% | 61.8% | 60.0% |
+| 1.50× | 97.9% | 44.4% | 43.4% |
+| 2.00× | 98.9% | 17.3% | 17.1% |
+| 3.00× | 99.7% | 0.0% | 0.0% |
+
+**The budget affords no increase at all.** A 15% rise in brain exposure buys 0.9 points of edge
+closure and costs 21 points of survivability. The trade is monotone and net-negative from the first
+increment, so 95.3% is not a plateau to be pushed past: it is the maximum.
+
+### The one route that is spatially selective
+
+Convection-enhanced delivery infuses into tissue rather than through the vasculature, so unlike
+barrier opening it does raise tumour exposure preferentially over normal brain. Its only defect has
+ever been duty, one infusion being 1/365, and an indwelling repeatably infusable catheter is an
+engineering problem rather than a biological one. With the spill into surrounding brain swept wide
+at 5 to 40% of the tumour gain:
+
+| Schedule | Edge closes | Survivable | Closes and survivable |
+|---|---|---|---|
+| One infusion | 95.6% | 99.6% | 95.1% |
+| Monthly | 97.7% | 86.1% | 84.0% |
+| Fortnightly | 99.7% | 53.9% | 53.7% |
+| Weekly | **100.0%** | 21.2% | 21.2% |
+| Continuous | 100.0% | 0.0% | 0.0% |
+
+Even the selective route cannot do it. Every schedule that closes the edge fails the gate, and
+**no schedule beats leaving the agent at systemic exposure.**
+
+### Naming the corner
+
+The corner is this: **the only mechanism that can cover it has its dose-limiting toxicity in the
+same organ as the tumour.** `independent_mechanism` screened twelve classes on three conditions,
+not tubulin-binding, crosses the intact barrier, and limiting organ not marrow or liver, and
+exactly one passed. Its cost is the fourth condition nobody thought to impose: not brain either.
+
+What would close it is therefore a thirteenth class, specified precisely: **not tubulin-binding,
+crosses the intact barrier, and dose-limiting in neither marrow, nor liver, nor brain.** Nothing in
+the 64-class catalogue is that.
+
+Two apparent escapes both run into results already established here. A tumour-selective carrier
+would separate tumour exposure from normal-brain exposure, but section 0f showed the route binding
+the edge is antigen loss with MHC-I intact, which no antigen-directed carrier can address. And a
+lower growth bar would reduce the kill required, but the bar is derived from measured residual
+disease after surgery and radiation, which is already in the programme.
+
+### The honest verdict for this line
+
+**95.3% of the joint space closes and is survivable, on agents and a route obtainable for a dog
+today.** The remaining 4.4% are draws where the canine potency falls in the high tail of the
+transfer model, median failing IC50 177 nM and worst 2,039 nM, and at that corner no delivery
+route, no schedule and no dose of anything in the catalogue closes the edge within the budget.
+That is a named corner with a stated requirement, not an open question, and it is the most precise
+statement this line has produced.

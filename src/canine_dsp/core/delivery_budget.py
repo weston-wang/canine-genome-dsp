@@ -320,3 +320,277 @@ def penetrant_agent_discount(n: int = 6_000) -> list[dict]:
         finally:
             del ROUTES_BY_NAME[probe.name]
     return out
+
+
+def ultrasound_on_both_agents(n: int = 10_000, seed: int = 7, raise_marizomib: bool = True,
+                              gain: tuple[float, float] | None = None) -> dict:
+    """Focused ultrasound applied to BOTH agents, with the price that charges.
+
+    The non-tubulin agent of section 0d is already inside the best programme, so this is not an
+    addition; it is the question of whether the route should raise ITS brain exposure too. It cuts
+    both ways. More proteasome inhibitor in brain is more kill from a mechanism the tumour's
+    potency unknown does not touch, but the agent's budget is spent on LOCAL CNS TOLERANCE, which
+    is the one organ a brain-directed route makes worse. Barrier opening raises the concentration
+    in normal brain alongside the tumour, so its nervous-system event rate is scaled by the same
+    factor the kill is.
+
+    `raise_marizomib=False` is the comparison: open the barrier for the tubulin agent only and
+    leave the proteasome inhibitor at its systemic exposure.
+    """
+    import math as _m
+
+    from . import buildable as bl
+    from . import catalogue as _cat
+    from . import edge_monte_carlo as emc
+    from . import independent_mechanism as im
+    from . import potency_model as pm
+    from . import pulsed_kill as pulsed
+    from .catalogue import PARENCHYMA
+
+    route = ROUTES_BY_NAME["transcranial focused ultrasound, volumetric, no implant"]
+    lo_hi = gain or route.local_gain
+    rng = random.Random(seed)
+    pri = {p.name: p for p in emc.PRIORS}
+    closes = tol = both = 0
+    edge_only = tox_only = 0
+    corner: list[tuple[float, float, float]] = []
+    for _ in range(n):
+        g = rng.uniform(*lo_hi) * route.duty * rng.uniform(*route.parenchymal_fraction)
+        kp = pri["kp_uu"].draw(rng)
+        pulse = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * kp
+        marizomib_kill = pulse * (g if raise_marizomib else 1.0)
+        _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
+        ic50 = 10 ** (_m.log10(rng.choice(pm.MEBENDAZOLE_CANINE_GLIOMA_NM))
+                      + rng.gauss(0.0, pm.ASSAY_NOISE_SD) + rng.gauss(0.0, pm.LINEAGE_SD))
+        csf = _m.exp(rng.uniform(_m.log(lo), _m.log(hi))) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * g
+        meb_kill = _m.log(1 + csf * kp / ic50) / 3.0
+        kill = marizomib_kill + meb_kill
+        other = pri["other_agents_scale"].draw(rng)
+        e_ok = min(bl._margins(PARENCHYMA, kill, 0.0, _cat.GROWTH_PER_DAY, other)) > 0
+
+        k = rng.uniform(*sv.INTERACTION_RANGE)
+        loads: dict = {}
+        counts: dict = {}
+        src: list = []
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+            src.extend(sv.LOADS[a])
+        beta = rng.uniform(*dr.BETA_RANGE)
+        for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
+            if ld.organ is Organ.HEPATIC:
+                p = dr.rate_at_dose(4 / 15, 0.5, beta)
+                src.append(sv.Load(Organ.HEPATIC, p, p, "derived", "section 0g probit"))
+            else:
+                src.append(ld)
+        for ld in im.MARIZOMIB_LOADS:
+            if raise_marizomib and ld.organ in (Organ.CNS_LOCAL, Organ.SEIZURE):
+                # Barrier opening raises normal-brain exposure by the same factor as the tumour's,
+                # so the nervous-system rate is scaled, capped below 1.0 to stay a probability.
+                src.append(sv.Load(ld.organ, min(0.98, ld.low * g), min(0.99, ld.high * g),
+                                   ld.backing, ld.source + " Scaled by the route's gain."))
+            else:
+                src.append(ld)
+        for ld in src:
+            loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+            counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        t_ok = all(v * (k if counts[o] > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        closes += e_ok
+        tol += t_ok
+        both += e_ok and t_ok
+        if e_ok and not t_ok:
+            tox_only += 1
+        if t_ok and not e_ok:
+            edge_only += 1
+            corner.append((round(ic50, 1), round(kp, 3), round(kill, 4)))
+    corner.sort()
+    mid = corner[len(corner) // 2] if corner else None
+    return {
+        "proteasome_inhibitor_exposure_also_raised": raise_marizomib,
+        "edge_closes": round(closes / n, 3),
+        "survivable": round(tol / n, 3),
+        "closes_and_survivable": round(both / n, 3),
+        "fails_on_the_edge_only": round(edge_only / n, 3),
+        "fails_on_toxicity_only": round(tox_only / n, 3),
+        "median_failing_corner": (
+            None if mid is None else
+            {"canine_ic50_nM": mid[0], "kp_uu": mid[1], "total_kill_per_day": mid[2]}),
+        "worst_failing_ic50_nM": corner[-1][0] if corner else None,
+    }
+
+
+def how_much_proteasome_exposure_the_budget_affords(n: int = 8_000) -> list[dict]:
+    """Raising the proteasome inhibitor's brain exposure closes the edge and fails the gate.
+
+    Neither extreme is the answer, so this sweeps the fraction of the route's gain applied to that
+    agent and finds the largest one the nervous-system budget still affords. The gain on the
+    tubulin agent is held at the full route value throughout, since nothing it loads is in brain.
+    """
+    out = []
+    base = ROUTES_BY_NAME["transcranial focused ultrasound, volumetric, no implant"]
+    for frac in (1.0, 1.15, 1.3, 1.5, 1.75, 2.0, 2.5, 3.0):
+        r = _partial_proteasome_gain(frac, base, n)
+        r["proteasome_exposure_multiple"] = frac
+        out.append(r)
+    return out
+
+
+def _partial_proteasome_gain(frac: float, route: Route, n: int, seed: int = 7) -> dict:
+    import math as _m
+
+    from . import buildable as bl
+    from . import catalogue as _cat
+    from . import edge_monte_carlo as emc
+    from . import independent_mechanism as im
+    from . import potency_model as pm
+    from . import pulsed_kill as pulsed
+    from .catalogue import PARENCHYMA
+
+    rng = random.Random(seed)
+    pri = {p.name: p for p in emc.PRIORS}
+    closes = tol = both = 0
+    for _ in range(n):
+        g = (rng.uniform(*route.local_gain) * route.duty
+             * rng.uniform(*route.parenchymal_fraction))
+        kp = pri["kp_uu"].draw(rng)
+        kill = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * kp * frac
+        _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
+        ic50 = 10 ** (_m.log10(rng.choice(pm.MEBENDAZOLE_CANINE_GLIOMA_NM))
+                      + rng.gauss(0.0, pm.ASSAY_NOISE_SD) + rng.gauss(0.0, pm.LINEAGE_SD))
+        csf = _m.exp(rng.uniform(_m.log(lo), _m.log(hi))) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * g
+        kill += _m.log(1 + csf * kp / ic50) / 3.0
+        other = pri["other_agents_scale"].draw(rng)
+        e_ok = min(bl._margins(PARENCHYMA, kill, 0.0, _cat.GROWTH_PER_DAY, other)) > 0
+        k = rng.uniform(*sv.INTERACTION_RANGE)
+        loads: dict = {}
+        counts: dict = {}
+        src: list = []
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+            src.extend(sv.LOADS[a])
+        beta = rng.uniform(*dr.BETA_RANGE)
+        for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
+            if ld.organ is Organ.HEPATIC:
+                p = dr.rate_at_dose(4 / 15, 0.5, beta)
+                src.append(sv.Load(Organ.HEPATIC, p, p, "derived", "section 0g probit"))
+            else:
+                src.append(ld)
+        for ld in im.MARIZOMIB_LOADS:
+            if ld.organ in (Organ.CNS_LOCAL, Organ.SEIZURE):
+                src.append(sv.Load(ld.organ, min(0.98, ld.low * frac),
+                                   min(0.99, ld.high * frac), ld.backing, ld.source))
+            else:
+                src.append(ld)
+        for ld in src:
+            loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+            counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        t_ok = all(v * (k if counts[o] > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        closes += e_ok
+        tol += t_ok
+        both += e_ok and t_ok
+    return {"edge_closes": round(closes / n, 3), "survivable": round(tol / n, 3),
+            "closes_and_survivable": round(both / n, 3)}
+
+
+#: The thirteenth class the corner would need, and why nothing in the catalogue is it.
+WHAT_THE_CORNER_WOULD_TAKE = {
+    "requirement": "A kill mechanism that is not tubulin-binding, crosses the intact barrier, and "
+                   "whose dose-limiting organ is neither marrow, nor liver, nor brain.",
+    "why_nothing_qualifies": "independent_mechanism screened twelve classes on the first three "
+                             "conditions and only the proteasome inhibitor passed. Its budget is "
+                             "spent on local CNS tolerance, which is the one organ a "
+                             "brain-directed route makes worse, so the route and the agent cannot "
+                             "both be used at full value.",
+    "the_structural_problem": "Barrier opening is not selective between tumour and normal brain. "
+                              "It raises both by the same factor, so it scales the kill and the "
+                              "nervous-system event rate together.",
+    "the_one_route_that_is_selective": "Convection-enhanced delivery infuses into tissue rather "
+                                       "than through the vasculature, so it does raise tumour "
+                                       "exposure over normal brain. Its defect has always been "
+                                       "duty: one infusion is 1/365. An indwelling, repeatably "
+                                       "infusable catheter is the forward path, and it is an "
+                                       "engineering problem rather than a biological one.",
+}
+
+
+def repeatable_convection_catheter(n: int = 8_000, seed: int = 7) -> list[dict]:
+    """The forward path for the corner: convection-enhanced delivery made repeatable.
+
+    Convection infuses into tissue rather than through the vasculature, so unlike barrier opening
+    it raises tumour exposure preferentially over normal brain. That is what lets the proteasome
+    inhibitor's kill rise without its nervous-system load rising by the same factor. Its only
+    defect has ever been duty. This sweeps infusion frequency and reports where the corner closes.
+
+    The selectivity credited here is the honest uncertainty: convection does spread into
+    surrounding brain, so the normal-brain load is scaled by a swept fraction of the tumour gain
+    rather than by none of it.
+    """
+    out = []
+    for label, duty in (("one infusion", 1 / 365), ("monthly", 1 / 28), ("fortnightly", 1 / 14),
+                        ("weekly", 1 / 7), ("twice weekly", 2 / 7), ("continuous infusion", 1.0)):
+        r = _convection(duty, n, seed)
+        r["schedule"] = label
+        r["duty"] = round(duty, 4)
+        out.append(r)
+    return out
+
+
+def _convection(duty: float, n: int, seed: int) -> dict:
+    import math as _m
+
+    from . import buildable as bl
+    from . import catalogue as _cat
+    from . import edge_monte_carlo as emc
+    from . import independent_mechanism as im
+    from . import potency_model as pm
+    from . import pulsed_kill as pulsed
+    from .catalogue import PARENCHYMA
+
+    ced = ROUTES_BY_NAME["convection-enhanced delivery, single infusion"]
+    fus = ROUTES_BY_NAME["transcranial focused ultrasound, volumetric, no implant"]
+    rng = random.Random(seed)
+    pri = {p.name: p for p in emc.PRIORS}
+    closes = tol = both = 0
+    for _ in range(n):
+        # Convection carries the proteasome inhibitor; ultrasound still carries the oral agent.
+        g_ced = rng.uniform(*ced.local_gain) * duty
+        g_fus = rng.uniform(*fus.local_gain) * fus.duty * rng.uniform(*fus.parenchymal_fraction)
+        # How much of the tumour gain is also felt in normal brain. Swept wide: convection is
+        # spatially selective but not perfectly so.
+        spill = rng.uniform(0.05, 0.40)
+        kp = pri["kp_uu"].draw(rng)
+        kill = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * kp * max(1.0, g_ced)
+        _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
+        ic50 = 10 ** (_m.log10(rng.choice(pm.MEBENDAZOLE_CANINE_GLIOMA_NM))
+                      + rng.gauss(0.0, pm.ASSAY_NOISE_SD) + rng.gauss(0.0, pm.LINEAGE_SD))
+        csf = _m.exp(rng.uniform(_m.log(lo), _m.log(hi))) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * g_fus
+        kill += _m.log(1 + csf * kp / ic50) / 3.0
+        other = pri["other_agents_scale"].draw(rng)
+        e_ok = min(bl._margins(PARENCHYMA, kill, 0.0, _cat.GROWTH_PER_DAY, other)) > 0
+
+        k = rng.uniform(*sv.INTERACTION_RANGE)
+        loads: dict = {}
+        counts: dict = {}
+        src: list = []
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+            src.extend(sv.LOADS[a])
+        beta = rng.uniform(*dr.BETA_RANGE)
+        for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
+            if ld.organ is Organ.HEPATIC:
+                p = dr.rate_at_dose(4 / 15, 0.5, beta)
+                src.append(sv.Load(Organ.HEPATIC, p, p, "derived", "section 0g probit"))
+            else:
+                src.append(ld)
+        normal_brain = 1.0 + spill * max(0.0, max(1.0, g_ced) - 1.0)
+        for ld in im.MARIZOMIB_LOADS:
+            if ld.organ in (Organ.CNS_LOCAL, Organ.SEIZURE):
+                src.append(sv.Load(ld.organ, min(0.98, ld.low * normal_brain),
+                                   min(0.99, ld.high * normal_brain), ld.backing, ld.source))
+            else:
+                src.append(ld)
+        for ld in src:
+            loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+            counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        t_ok = all(v * (k if counts[o] > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        closes += e_ok
+        tol += t_ok
+        both += e_ok and t_ok
+    return {"edge_closes": round(closes / n, 3), "survivable": round(tol / n, 3),
+            "closes_and_survivable": round(both / n, 3)}
