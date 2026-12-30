@@ -15412,3 +15412,60 @@ open but answerable with components licensed for dogs today, 44 open and needing
 The last two are different problems — adoption against pharmacology. Hemangiosarcoma and histiocytic
 sarcoma have all ten of their escapes in must-build; eight cancers have none; CTVT has no open
 routes at all. Verdict unchanged: 43 CLOSED / 63 PARTIAL / 165 OPEN.
+
+## The goals this branch was given (the user's words, recorded 2026-12-30)
+
+Recorded here because they were nowhere in the repository. The branch ran for 615 commits with no
+`CLAUDE.md` and no record of the criteria it was being graded against, so every reset thread
+reconstructed them. They are standing instructions, not history.
+
+- **2026-12-29, the goal that produced reports 440–479:** *"start with leukemia and multiple myeloma,
+  do not stop until all 12 remaining are complete."* Met: the twelve templated universes were replaced
+  (reports 472–475) and the twelve empty forward arms filled (report 476).
+- **On reading the disease branches:** *"The instruction was to read the other branch carefully because
+  it closed everything"* (recorded in the report 403 commit). The compartment model, the leptomeningeal
+  figure and the delivery conclusion all came in that way and are credited at their call sites.
+- **On the open set, repeatedly:** *"treat each OPEN route as a wrong-combination problem and look
+  again"*, and *"keep pushing the open ones, get creative."*
+- **The whole-programme bar:** every mechanism and every escape closed by real data **or** a rigorous
+  model, potency and toxicity both considered; durable response meaning years rather than months;
+  reported in layman's terms. *"I'm not asking if it's been demonstrated, I know it's not"* and
+  *"I'm okay with no specific data but if scientifically sound."*
+- **The six standing instructions of 2026-12-30** — hard whole-course toxicity gate, priors and a Monte
+  Carlo sweep instead of a call for a measurement, never a flat prior on an unmeasured event rate,
+  search across axes rather than drug names, search in Asian languages as well as English, and
+  buildable-not-theoretical — are quoted in full in `CLAUDE.md`. Two of them are **unmet on this branch**
+  as of this entry: no non-English search has ever been run here, and report 437 answers its two worst
+  rows with an experiment to perform rather than a swept prior.
+
+## Report 480 — the toxicity budget becomes a gate, and nothing passes it
+
+`treatment_harm` was imported by two reporting modules and **zero decision modules**;
+`closure_verdict` has no harm term and its own docstring says the lattice *"charges no procedural
+mortality"*. So reports 471 and 479 priced the cure and never spent the price. That is report 466's
+defect — built, graded, tested, absent from the decision — for the third time, and it is recorded as
+instance 3 rather than as a discovery.
+
+`the_decision_path_is_gated_on_harm` makes the gate a conjunction: a row passes iff it is CLOSED **and**
+SURVIVABLE, where an **undetermined cost is not survivable**. The mortality budget is a parameter and is
+swept rather than chosen.
+
+**Result: 0 of 22 pass, at every budget from 5% to one in three.** The budget is not what decides it. All
+twenty-two are `CLOSED_BUT_COST_UNDETERMINED`, a third verdict that is **not** a synonym for OPEN, and the
+cause is structural: `the_forward_block_is_identical_in_every_row` measures that **seven arms appear in all
+twenty-two decided sets and every one is a FORWARD proposal** with no canine safety series — a CNS-penetrant
+small molecule, an autophagy blocker, a GPX4 inhibitor, a non-substrate cytotoxic, quadruple checkpoint
+blockade, radiotherapy-primed autologous NK transfer and a triple adhesion blocker. Reports 473–475
+de-templated the **routes**; the **arm sets** were never audited for the same defect and carry it.
+
+`what_rests_on_the_adoptive_transfer_arm` recomputes what that costs rather than quoting it: the wired
+verdict is **22 of 22** with the NK arm and **10 of 22** without it, so **one arm carries twelve rows**. Its
+0.095/day is MODELLED from an in-vitro ceiling in ten uncontrolled dogs (PMID:29254507). Scaling it: ×0.90
+gives 20, ×0.80 gives 19, ×0.50 gives 14. Flipping one of its asserted properties: `quiescent_retention`
+0.50 and `defeated_by_antigen_loss` cost nothing, `adherent_retention` 0.50 gives 18, `cns_access` 0.05
+gives 14, and **`defeated_by_chemo_resistance` or `defeated_by_plasticity` each give 11**. Those two
+booleans are justified by code comments, and nothing in this package grades a flag — only a rate.
+
+Verdict unchanged where it was already published: 43 CLOSED / 63 PARTIAL / 165 OPEN, no cancer closed
+today. `docs/THE_TWO_VERDICTS.md` now states which of this branch's verdicts answers which question,
+because the record had been calling two opposite booleans by one name.

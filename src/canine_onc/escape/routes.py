@@ -146,7 +146,15 @@ class ClosureLedger:
 
     def is_closed(self) -> bool:
         """The program holds IFF every route is CLOSED. A single OPEN or PARTIAL
-        route makes the conjunction False. Deterministic, not probabilistic."""
+        route makes the conjunction False. Deterministic, not probabilistic.
+
+        THIS IS THE PUBLISHED VERDICT. It answers: *given the programme a veterinary oncologist
+        would actually give today, and the canine evidence that exists for it, is every enumerated
+        escape route closed?* At this commit the answer is False for all twenty-two cancers.
+        ``the_verdict_path_now_carries_the_arm.closure_verdict`` answers a DIFFERENT question about a
+        DESIGNED programme and returns True for all twenty-two; see ``docs/THE_TWO_VERDICTS.md``
+        before quoting either. This method computes the conjunction over the route statuses; it does
+        not compute the statuses, which are graded against cited claims in the disease modules."""
         return all(c.status is ClosureStatus.CLOSED for c in self.closures)
 
     def conjunction(self) -> dict:

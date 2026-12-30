@@ -9906,3 +9906,42 @@ charge is only as good as the canine toxicity literature, and that literature is
   is not in the marker list. **Pins unchanged means no constant was added whose name trips the
   detector, not that the new constants are audited.** Left as a reported blind spot rather than
   patched by renaming.
+
+## Addendum — report 480 (the gate nothing passes, and what that does and does not mean)
+
+The toxicity budget is now a gate on the decision path rather than a table beside it. Read the result
+narrowly.
+
+- **A row failing this gate is not a row shown to be lethal.** Twenty-two of twenty-two fail because their
+  cost is UNDETERMINED, which is a fact about the canine toxicity literature and about which arms this
+  package chose to close on, not about dogs. `CLOSED_BUT_COST_UNDETERMINED` is a third verdict and must
+  never be quoted as OPEN: the registry's 165 OPEN routes are open on evidence, these rows are undecidable
+  on cost.
+- **The mortality budget has no canine anchor.** It is a parameter, swept over 0.05, 0.10, 0.20 and one in
+  three, and the count is zero at all four — so the result is not a statement about the budget. A reader
+  must still not read 0.10 as a measured ceiling.
+- **Surgical complication rates are named as unpriced keys rather than entered.** No composed canine
+  grade ≥ 3 series exists for them here. Hepatocellular carcinoma's 54.3% intraoperative complication
+  figure is in the record and is **not** a grade ≥ 3 rate of the kind `compose_harm` inverts; pressing it
+  into one would be the quantity-class substitution this project has recorded eight times.
+- **Radiotherapy is charged one anaesthetic, not one per fraction.** Report 479 bounded that interval at
+  1.33% to 23.6% and could not close it. The lower end is used, which is generous to the therapy, and the
+  upper end would change nothing here because the rows are already undetermined for another reason.
+- **The gate scores death only.** Graft-versus-host disease, transfusion dependence, chronic morbidity and
+  the cost of a donor search are not in it. A programme that leaves a dog alive and permanently ill passes
+  the survivability conjunct.
+- **An arm that stops because of toxicity reopens the route it was closing.** That is a route reopening
+  rather than a death, and nothing in this package scores it — carried forward unchanged from report 479.
+- **The arm sets are still templated.** Reports 472–475 de-templated the route universes and the arm sets
+  were never audited for the same defect. Seven FORWARD arms appear in all twenty-two decided sets, so the
+  computed 22-of-22 is substantially one claim about one unbuilt block reported twenty-two times. That is
+  report 458's shape ("the four are one finding reported four times") at the arm layer, and it is recorded
+  as a limitation of the architecture, not of report 480.
+- **Two booleans carry eleven rows each and nothing grades a boolean.** `Grade`/`Provenance`/`Claim` apply
+  to rates. `defeated_by_chemo_resistance` and `defeated_by_plasticity` on the adoptive-transfer arm are
+  mechanistically argued in code comments and are load-bearing for half the rows; an arm whose five
+  resistance flags all read "not defeated" is structurally unable to fail, which is where the load sits.
+- **No non-English literature has ever been searched on this branch.** All 750 cited PMIDs come from
+  English-language PubMed. The standing instruction to search Japanese, Chinese and Korean is recorded in
+  `CLAUDE.md` and is unmet, so every completeness claim in this package is complete against an
+  English-language corpus and says so only here.
