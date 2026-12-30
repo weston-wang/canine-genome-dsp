@@ -5749,6 +5749,15 @@
         "src/canine_onc/escape/the_lymphoma_open_routes_have_closure_paths_not_speculation.py (grades all three programmes; L2 arm added)"
       ]
     },
+    "478_the_public_report_reads_without_a_glossary": {
+      "status": "completed",
+      "summary": "Put plain-English labels for all 17 axes, the three verdicts and the five arm grades into scripts/build_escape_artifact_data.py rather than into the page, so the public report reads without a glossary and the page paraphrases nothing. Split the 165 open routes four ways: 43 shut, 63 partly shut, 121 open but answerable with components licensed for dogs today, 44 open and needing the answer built. Verdict unchanged: 43 CLOSED / 63 PARTIAL / 165 OPEN.",
+      "negative_results": [
+        "Filed late: the code and tests landed in commit 7185897 but this report file and this status entry were never written. Found while writing report 479 and corrected rather than left, because a milestone recorded only in a commit message is not recorded.",
+        "A label is not evidence. 'Could be given today' says every component of the arm is licensed for dogs; none of the 121 routes so labelled has been shown to close its escape."
+      ],
+      "what_would_falsify": "A new escape axis added without a plain-English label: test_report_478_every_axis_has_a_plain_english_name asserts the mapping is exhaustive in both directions, so an unlabelled axis fails the gate instead of rendering as a bare identifier. Separately, any of the 121 'could be given today' arms tried in dogs and failing would move that route from an adoption gap to a measured escape."
+    },
     "479_the_cure_is_priced_for_every_open_route": {
       "status": "computationally_predicted",
       "summary": "Charged every one of the 165 open escape routes for the treatment that would close it, by composing published canine organ toxicity on the standard logistic NTCP curve. 72 priced, 93 undetermined with the missing rate named for each (85 for want of a modality, 8 for want of one organ). Worst priced treatment-caused mortality 5.61% (histiocytic sarcoma) against a 23.7-day lethal window, a break-even tail cost of 1.4 days. NO closure is overturned and no route moved: 43 CLOSED / 63 PARTIAL / 165 OPEN, unchanged.",

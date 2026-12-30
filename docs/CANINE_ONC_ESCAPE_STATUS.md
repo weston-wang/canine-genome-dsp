@@ -15397,3 +15397,18 @@ lethal window — a break-even tail cost of 1.4 days.
 Sources are canine cohorts throughout: PMIDs 39032511, 30697816, 35524687, 14765735, 19222832,
 28194917, 31245847, 7983623, 18466167, 34904326, 28799187, 34655275. Builds on report 471, which
 owns `break_even_tail` and `implied_lethal_window` and is imported rather than restated.
+
+## Report 478 — the public report reads without a glossary
+
+*(Inventoried late: the code landed in commit `7185897`, the report and status entry were written
+with report 479.)* Plain-English labels for all 17 axes, the three verdicts and the five arm grades
+live in `scripts/build_escape_artifact_data.py`, not in the page, so the page paraphrases nothing
+and one owner holds each label. `test_report_478_every_axis_has_a_plain_english_name` asserts the
+mapping is exhaustive in both directions, so a new axis fails the gate rather than rendering as a
+bare identifier.
+
+The substantive result is the four-way split of the 165 open routes: **43 shut, 63 partly shut, 121
+open but answerable with components licensed for dogs today, 44 open and needing the answer built.**
+The last two are different problems — adoption against pharmacology. Hemangiosarcoma and histiocytic
+sarcoma have all ten of their escapes in must-build; eight cancers have none; CTVT has no open
+routes at all. Verdict unchanged: 43 CLOSED / 63 PARTIAL / 165 OPEN.

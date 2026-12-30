@@ -183,3 +183,35 @@ wide enough to matter.
 - `tests/test_onc_escape.py` — eight tests, including the exact-inversion check, the
   every-rate-cites-a-PMID check, the refusal-to-guess check, the steepness-invariance property,
   severity-is-not-lethality, and the verdict-unchanged pin.
+
+## Addendum — the public report carries it
+
+The report at `https://claude.ai/artifact/6TpJfiQNPS9kkvXCfAqEcd` now has a fifth page, **What the
+cure costs**, published at revision 17 with `datasets/routes` at revision 8.
+
+The dataset is regenerated from `scripts/build_escape_artifact_data.py`, so the page cannot
+disagree with the module: each open route carries `treatment_mortality`,
+`harm_undetermined_because`, `break_even_tail_days`, `lethal_window_days` and
+`needs_repeat_anaesthesia`, read from `open_route_harm_table()` rather than recomputed in the page.
+`treatment_mortality` is `null` for all 93 undetermined routes and the page renders the named
+reason instead of a number — a test asserts no row has one without the other.
+
+Four figures: each priced programme's lethal window against the survival its treatment must deliver
+to pay for itself; the severity-against-lethality comparison for lomustine's marrow and liver; the
+repeat-anaesthesia interval with both ends and neither chosen; and the ranked table of missing
+canine rates.
+
+Three statements elsewhere in the report went stale when this landed, and were corrected rather
+than left:
+
+1. The opening lede said "these three pages" when there are five.
+2. The verdict page's closing note said harm was "still not decided". Death from the treatment now
+   is, for every open route; harm short of death still is not, and the note now draws that line
+   explicitly, including the failure this package does not score — a side effect that **stops** the
+   treatment and reopens the escape it was closing.
+3. The falsification table gained the two measurements this report makes most consequential:
+   per-fraction anaesthetic mortality across a canine radiotherapy course, and prednisolone's
+   severe-harm rate in dogs.
+
+The page's prose is not in the repository — it lives in the artifact's database — so the datasets
+are reproducible from the committed script and the wording is not.
