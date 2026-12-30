@@ -23,7 +23,7 @@ The first three all fail, and they fail for one shared reason that is worth more
 individually. The fourth succeeds, and the agent turns out to have both a positive trial and a
 negative one.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 from __future__ import annotations
 

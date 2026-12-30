@@ -6,7 +6,7 @@ This module states the margin as a range, identifies which anchor the protein-bi
 actually applies to, and replaces the weakest joint (a swept kill rate justified by analogy) with a
 figure derived from measured tumour growth curves.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

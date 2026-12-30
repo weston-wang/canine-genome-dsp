@@ -9,7 +9,7 @@ recomputed from the engine by the tests named in each section.
 
 **Published report drawn from this document.** All audiences are served by one page, The Splenic
 Ledger: https://claude.ai/artifact/UwM7n4AnygB5d9wPKr5efx. The three earlier pages were folded into it
-and deleted on 2026-10-04 (see `docs/HSA_STATUS.md`).
+and deleted on 2026-10-04 (see `docs/SPLEEN_STATUS.md`).
 
 **Nothing here is a treatment recommendation.** Growth rates, kill ceilings and vaccine potency are
 illustrative placeholders swept across ranges, not fitted measurements. What is real and cited: the

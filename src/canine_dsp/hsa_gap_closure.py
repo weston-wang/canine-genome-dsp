@@ -1,4 +1,4 @@
-"""Attempts to close the vaccine-potency gap, and why they fail. See docs/HSA_DURABLE_RESPONSE.md."""
+"""Attempts to close the vaccine-potency gap, and why they fail. See docs/SPLEEN_DURABLE_RESPONSE.md."""
 
 import numpy as np
 

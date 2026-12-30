@@ -12,7 +12,7 @@ Two entries are corrections to the record rather than new candidates:
     estimate's 95% confidence interval (handled in hsa_open_route_closure and
     hsa_condition_closure).
 
-See docs/HSA_DURABLE_RESPONSE.md section 6e and docs/HSA_STATUS.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md section 6e and docs/SPLEEN_STATUS.md.
 """
 
 from __future__ import annotations
@@ -179,7 +179,7 @@ FINDINGS: tuple[Finding, ...] = (
         "fluvastatin alone did not suppress growth in two canine hemangiosarcoma PDX models; "
         "fluvastatin with dipyridamole did",
         ALREADY_IN_RECORD, "",
-        "captured in docs/HSA_STATUS.md by the preceding sweep. Noted again only because the "
+        "captured in docs/SPLEEN_STATUS.md by the preceding sweep. Noted again only because the "
         "single-agent arm is explicitly negative, which is evidence about that arm"),
     Finding(
         "symmetric dimethylarginine (SDMA)",
@@ -234,7 +234,7 @@ ANGLES_SEARCHED: dict[str, str] = {
 # -------------------------------------------------------------------------------------------------
 
 SEARCH_METHOD_CORRECTION: dict[str, str] = {
-    "the_lesson_that_was_wrong": "docs/HSA_STATUS.md recorded, as a search-method lesson, that "
+    "the_lesson_that_was_wrong": "docs/SPLEEN_STATUS.md recorded, as a search-method lesson, that "
                                  "preprints should be found with Europe PMC 'SRC_TYPE:PPR' "
                                  "because the bioRxiv MCP cannot keyword-search.",
     "why_it_was_wrong": "SRC_TYPE is not a Europe PMC field. The API does not error on an unknown "

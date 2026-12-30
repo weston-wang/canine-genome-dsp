@@ -19,7 +19,7 @@ Calviri's VACCS trial is the reason this is not hypothetical: 800+ dogs, a defin
 vaccine that listed hemangiosarcoma among its eight target cancers, and hemangiosarcoma was not
 among the tumours it reduced.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 from __future__ import annotations
 

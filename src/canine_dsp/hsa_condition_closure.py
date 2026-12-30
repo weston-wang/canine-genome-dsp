@@ -18,7 +18,7 @@ What the sweep of the record established first, and what constrains C6:
 So antibody titre persistence is a DISQUALIFIED proxy for C6. Whatever closes it has to be functional
 or clinical, never serological. That is already in the record and the closure below respects it.
 
-See docs/HSA_DURABLE_RESPONSE.md section 6d.
+See docs/SPLEEN_DURABLE_RESPONSE.md section 6d.
 """
 
 from __future__ import annotations

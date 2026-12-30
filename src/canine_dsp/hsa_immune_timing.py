@@ -5,7 +5,7 @@ trametinib engaging its target inside a canine tumour, and NK cells given system
 been done. Finding them also surfaced a phase 2 result that constrains WHEN the immune components
 can be given -- and it converges with the eBAT failure from a completely independent direction.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 # ---------------------------------------------------------------------------------------------

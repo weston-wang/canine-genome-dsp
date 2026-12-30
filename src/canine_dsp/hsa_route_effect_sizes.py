@@ -18,7 +18,7 @@ cytotoxic log-remover against the route-8 compartment. Its originating group has
 works primarily by depleting suppressive stroma -- benefiting a tumour it cannot kill -- which makes
 it a lever on vaccine height rather than only a clearance term, and puts it in this module.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 from __future__ import annotations
 

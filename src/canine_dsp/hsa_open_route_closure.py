@@ -2,7 +2,7 @@
 enumerated seven escape routes for canine hemangiosarcoma. Routes 1-3 are closed by any vaccine by
 construction; route 4 (antigen/MHC-I loss) was shown to be over-weighted and closable. Three were
 left OPEN and unmodelled: rupture/haemorrhage (5), vaccine failure without antigen loss (6), and
-micrometastatic disease outside any modelled compartment (7). See docs/HSA_DURABLE_RESPONSE.md.
+micrometastatic disease outside any modelled compartment (7). See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

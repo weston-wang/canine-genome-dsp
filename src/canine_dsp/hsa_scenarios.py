@@ -4,7 +4,7 @@ histiocytic sarcoma (PTPN11/KRAS) is: real, published somatic-mutation cohorts f
 loss-of-function in up to ~66% of cases, activating PIK3CA mutations (H1047R is the dominant
 hotspot residue) in ~30-46%, PTEN loss-of-function in 3-10%, and NRAS Q61 hotspot mutations
 (largely restricted to splenic HSA and mostly mutually exclusive with TP53) in ~7-24% (Megquier et
-al. See docs/HSA_DURABLE_RESPONSE.md.
+al. See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

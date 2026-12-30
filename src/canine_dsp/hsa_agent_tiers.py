@@ -18,7 +18,7 @@ Two classes were genuinely unexamined before this audit (T-cell engagers, marrow
 one was examined only as a toxicity note (radiation). They are dispositioned here for the first
 time, on stated scientific reasons.
 
-See docs/HSA_DURABLE_RESPONSE.md section 6c.
+See docs/SPLEEN_DURABLE_RESPONSE.md section 6c.
 """
 
 from __future__ import annotations

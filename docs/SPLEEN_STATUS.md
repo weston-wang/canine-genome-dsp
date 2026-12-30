@@ -1,7 +1,7 @@
 # HSA status — settled results, known gaps, and the published record
 
-Branch-specific state for `claude/codex-branch-audit-clfeiz`. Working agreements live in `CLAUDE.md`;
-the full reasoning lives in `docs/HSA_DURABLE_RESPONSE.md`. This file exists so the next thread does
+Branch-specific state for `project/spleen` (formerly `claude/codex-branch-audit-clfeiz`). Working agreements live in `CLAUDE.md`;
+the full reasoning lives in `docs/SPLEEN_DURABLE_RESPONSE.md`. This file exists so the next thread does
 not re-derive or re-litigate what is already decided (`CLAUDE.md` rule 7).
 
 **Case under analysis** (rule 10): **canine splenic hemangiosarcoma**, stage I–II, post-splenectomy,
@@ -519,7 +519,7 @@ measured sensitivity. Do not describe this margin as comfortable.
 **Verdict: no new agent changes the conjunction.** One modality class is added to the ledger as
 excluded, **two of the record's own claims are corrected**, and no route-site cell and no condition
 moves. Dispositions are in `src/canine_dsp/hsa_sweep_oct2026.py`
-(`FINDINGS`, `ANGLES_SEARCHED`, `VERDICT`); reasoning in `docs/HSA_DURABLE_RESPONSE.md` §6e.
+(`FINDINGS`, `ANGLES_SEARCHED`, `VERDICT`); reasoning in `docs/SPLEEN_DURABLE_RESPONSE.md` §6e.
 
 The 11-angle workflow failed twice on the account's 5-hour subagent limit (55/56 agents, then 12/12).
 The angles were then **run inline through the main loop**, which had working quota. Method note for
@@ -759,7 +759,7 @@ scored route; it is not one, and the user had separately rejected that framing.
 stay (propranolol 200× short on exposure, toceranib maintenance failed, NK augmentation made outcomes
 worse, Yunnan Baiyao failed in trial, eBAT's compressed schedule was worse, platform swap ruled out in
 118 dogs) because those are results. The working record — including every withdrawn claim — lives in
-`docs/HSA_DURABLE_RESPONSE.md` and this file, which is where it belongs.
+`docs/SPLEEN_DURABLE_RESPONSE.md` and this file, which is where it belongs.
 
 ## Test status
 

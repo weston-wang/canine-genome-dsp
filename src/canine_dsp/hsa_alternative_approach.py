@@ -17,7 +17,7 @@ and answers it in three steps rather than by assertion:
   3. If no drug clears both criteria, the persistent work has to move off the drug entirely. The
      model can say exactly how much it has to move.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 from __future__ import annotations
 

@@ -24,7 +24,7 @@ their closing agents do not cross the blood-brain barrier:
 This analysis said "every escape path has a closure" without the site qualifier. That was wrong, and
 the odds-based headline is what hid it. A candidate closure for both cells is named below.
 
-See docs/HSA_DURABLE_RESPONSE.md and docs/HSA_STATUS.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md and docs/SPLEEN_STATUS.md.
 """
 from __future__ import annotations
 

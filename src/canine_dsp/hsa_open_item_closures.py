@@ -3,7 +3,7 @@
 Four things were flagged as unresolved when the two-node combination was proposed. Three close on
 evidence or on arithmetic already in hand; the fourth narrows to a specific, stated residual.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 # ---------------------------------------------------------------------------------------------

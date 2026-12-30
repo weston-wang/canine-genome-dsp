@@ -1,6 +1,6 @@
 """Antiproliferative agents in canine HSA: the real trial record, and a back-test against it.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

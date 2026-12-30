@@ -27,7 +27,7 @@ closure; it can only suppress one.
 Two inputs still fail, and both were already on the experiment list rather than being news:
 the immunity half-life, and the post-remission rupture hazard.
 
-See docs/HSA_DURABLE_RESPONSE.md and docs/HSA_STATUS.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md and docs/SPLEEN_STATUS.md.
 """
 from __future__ import annotations
 

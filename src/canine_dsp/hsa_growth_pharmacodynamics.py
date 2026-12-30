@@ -5,7 +5,7 @@ candidate. That is a requirement, not a measurement. This module turns it into a
 question with real numbers on both sides: measured in vitro potency, and the plasma exposure a real
 canine trial actually achieved.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

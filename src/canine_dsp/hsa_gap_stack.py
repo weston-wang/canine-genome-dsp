@@ -1,4 +1,4 @@
-"""A stack that closes the potency gap without a better vaccine. See docs/HSA_DURABLE_RESPONSE.md."""
+"""A stack that closes the potency gap without a better vaccine. See docs/SPLEEN_DURABLE_RESPONSE.md."""
 
 import numpy as np
 

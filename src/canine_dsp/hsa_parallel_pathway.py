@@ -8,7 +8,7 @@ This module tests a third candidate, and it is the first to pass both halves: ME
 combined with a dual TORC1/2 inhibitor. The combination has been measured in canine angiosarcoma
 cells, and both drugs have been dosed together in dogs with pharmacokinetics reported.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 import numpy as np

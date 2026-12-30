@@ -4,7 +4,7 @@
 universe is enumerated from the literature rather than from the list already in hand -- and that the
 same is done for the ESCAPE list, as an independent audit rather than a re-grading.
 
-This module is that audit. It was run against the eight routes in `docs/HSA_DURABLE_RESPONSE.md` and
+This module is that audit. It was run against the eight routes in `docs/SPLEEN_DURABLE_RESPONSE.md` and
 found three escape paths that appear nowhere in the analysis, plus one scoping error in the endpoint
 itself. It also re-grades the increment the whole plan turns on, which a randomised trial in the
 matched clinical setting moves off ASSUMED.
@@ -16,7 +16,7 @@ Grading vocabulary, from the user's standing standard:
                     in writing. Acceptable as closure.
     ASSUMED      -- no basis. Does NOT count as closure.
 
-See docs/HSA_DURABLE_RESPONSE.md and docs/HSA_STATUS.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md and docs/SPLEEN_STATUS.md.
 """
 from __future__ import annotations
 
@@ -33,7 +33,7 @@ ASSUMED = "ASSUMED"
 HOW_THE_ESCAPE_UNIVERSE_WAS_ENUMERATED = {
     "method": "the candidate escape classes were listed from general tumour-immunology and "
               "metastasis biology WITHOUT consulting the eight routes already in the analysis, "
-              "then each was grepped against docs/HSA_DURABLE_RESPONSE.md and the hsa_* modules to "
+              "then each was grepped against docs/SPLEEN_DURABLE_RESPONSE.md and the hsa_* modules to "
               "see whether the record addressed it at all.",
     "classes_checked": (
         "anatomical sanctuary sites", "phenotypic sanctuary (antigen-null)", "dormancy and "

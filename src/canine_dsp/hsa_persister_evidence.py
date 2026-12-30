@@ -23,7 +23,7 @@ This module goes and gets the anchor. It does three things the earlier module di
 What it does NOT do is claim the route is finished. The section that matters most here is
 `WHAT_IS_STILL_NOT_CLOSED`, and it is longer than the section that says what closed.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 from __future__ import annotations
 

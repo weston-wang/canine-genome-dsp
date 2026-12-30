@@ -13,7 +13,7 @@ There is one, and its logic is the useful part: resistance is not free. A cell t
 targeted therapy does so by entering a drug-tolerant persister state, and that state carries its own
 dependency. You do not have to see the cell. You exploit what it had to become in order to survive.
 
-See docs/HSA_DURABLE_RESPONSE.md.
+See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 from __future__ import annotations
 

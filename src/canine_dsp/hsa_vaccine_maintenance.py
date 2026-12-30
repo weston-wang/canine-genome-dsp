@@ -1,6 +1,6 @@
 """Vaccine height vs persistence: waning immunity, booster schedules, and 10-year durability.
 
-See docs/HSA_DURABLE_RESPONSE.md for the analysis these functions support.
+See docs/SPLEEN_DURABLE_RESPONSE.md for the analysis these functions support.
 """
 
 import numpy as np

@@ -3,7 +3,7 @@ The histiocytic-sarcoma (HS) work in this project asked a specific sequence of q
 carries durability, what is the per-day bar a persistent mechanism must clear, is that bar
 achievable against real trial data, which escape routes survive, and what closes each one. This
 module asks the same sequence of HSA, reusing `hsa_scenarios`' own presets and real anchors rather
-than introducing new ones. See docs/HSA_DURABLE_RESPONSE.md.
+than introducing new ones. See docs/SPLEEN_DURABLE_RESPONSE.md.
 """
 
 import numpy as np
