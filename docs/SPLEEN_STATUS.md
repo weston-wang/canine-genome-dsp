@@ -1711,3 +1711,63 @@ Two tests in `test_hsa_standard_audit.py` asserted that `failing_conditions()` r
 assertion encoded the ledger agreeing with itself, which is the failure mode behind several of the
 numbered lapses in CLAUDE.md. They now assert that the unguarded call **raises**, and read the
 module's own list only with the acknowledgement. 56 tests pass across the four affected files.
+
+## The inhibitor classes, with a rate for each, and the eight conditions run to the ground (2026-12-30)
+
+Wes: "the 8 conditions need to be run to the ground, if any of them fail go look for another way
+to close it. Also I think you mentioned inhibitors are left unexamined, that's not right, it's an
+important class". Modules `hsa_inhibitors` and `hsa_routes.CONDITION_LEDGER`.
+
+He is right about the inhibitors and the record shows exactly where it went wrong.
+`hsa_horizon.CORNER_SCREEN` disposed of six of them in one line: "brakes: tablets, chlorambucil,
+thalidomide, toceranib, propranolol, mTOR inhibitor / FAIL rate by definition / they slow growth".
+"By definition" was doing work the evidence should have done.
+
+### Seven classes, each with a rate derived or bounded
+
+| class | rate | verdict |
+|---|---|---|
+| receptor kinase and angiogenesis | derived **in dogs**, and it was already in the record: the pair's effect is growth arrest, 64% at dog exposure. Arrest below 100% means the tumour still grows. In vitro, masitinib IC50 8.56/9.41/10.65 µM across three canine lines from this tumour (Lyles 2012, PMID 22594682, 10.1111/j.1476-5829.2012.00335.x); VEGFR2 and PI3K/Akt/mTOR inhibitors reduce viability in canine splenic **and** hepatic lines while MAPK inhibitors do not (Adachi 2016, PMID 27408334) | fails the rate, on a derived number not by definition |
+| PI3K-alpha (alpelisib, licensed) | kills PIK3CA-mutant canine lines from this tumour with a specificity control (Maeda 2022, PMID 35234262, 10.3892/or.2022.8295) | fails on **prevalence**: 15% of dogs, 26% with AKT1, against 87% needed, plus branched intratumoural heterogeneity |
+| histone deacetylase (vorinostat, valproate) | **in-vivo negative in this tumour**: apoptosis in cell lines, no effect on tumour growth in vivo (Suzuki 2022, PMID 35568976, 10.1111/vco.12840) | fails on evidence, which is a measurement and not an absence |
+| BET bromodomain (JQ1, OTX015, ODM-207) | the best new candidate. JQ1 **suppressed tumour cell proliferation in vivo** in this tumour (same paper). In humans the class reached its maximum tolerated dose twice: OTX015 in 45 patients with dose-limiting grade 4 thrombocytopenia in 5 of 6 at 40 mg twice daily (Amorim 2016, PMID 27063978, 10.1016/S2352-3026(16)00021-1) and ODM-207 in 35 patients with platelets falling in proportion to exposure and **no partial or complete responses** (Ameratunga 2020, PMID 32989226, 10.1038/s41416-020-01077-z) | fails twice over: proliferation suppressed rather than tumour shrunk, and the limiting organ is platelets |
+| PARP and DNA repair (olaparib) | PARP1 in 46 of 47 ultraviolet-associated human samples, SLFN11 in 80%, olaparib with temozolomide synergistic with increased γH2AX (Weidema 2021, PMID 34085099, 10.1007/s00432-021-03678-4) | fails the requirement as written: the effect is a **combination synergy**, not single-agent shrinkage, in the wrong subtype, and the partner drug is the one the flagged canine MGMT-resistance report undercuts |
+| lipophilic statins | **no in-vivo rate in any species.** What is measured: target enzyme present in tumour tissue and lines and absent in normal vein and spleen; viability inhibited concentration-dependently; tissue factor reduced at mRNA and protein (Kobayashi 2024, PMID 39319370, 10.1111/vco.13012) | cannot meet the corner; **moves to condition C8, bleeding** |
+| proteasome | **cannot be bounded.** Searched: PubMed for proteasome or bortezomib with canine hemangiosarcoma (0 results) and with human angiosarcoma and endothelial apoptosis (0 results), and the Japanese literature, which returned the Hokkaido epigenetics work and nothing on this class | not assessable, recorded as such rather than failed |
+
+### The pass made the headline worse, not better
+
+The BET trials supply the first real human anchor for the toxicity of a chromatin-directed
+inhibitor, and it lands on **platelets**. Condition C4 asked whether the closing agent's limiting
+organ is one already loaded; it was unknown because no agent of its kind had been dosed in any
+species. Per rule 15 the direction is recorded: GSK-J4 is a demethylase inhibitor and OTX015 and
+ODM-207 are bromodomain readers, so these are different subclasses, and what they share is that
+the proliferating marrow depends most on the programme they disturb. That makes marrow the **most
+likely** limiting organ, not the established one.
+
+It matters because the corner figure of 0.780 assumed the closing agent and the radioligand sit on
+different organ axes, which is what let the radioligand be added for free. Marrow is already at
+0.203 with the radioligand, and the two together exceed 0.33 unless the inhibitor's own share is
+cut to about 0.16, which cuts its dose and its kill again. So the conservative figure is the
+inhibitor alone with the whole marrow budget: **corner 0.675, whole space 0.946**, replacing
+0.780 and 0.964. Both remain sensitivity figures, not the verdict.
+
+### The eight conditions, run to the ground
+
+Three met (C1, C5, C7), two partial (C3, C8), two not met (C2, C6), one named but unfavourable (C4).
+Full four-column ledger in `hsa_routes.CONDITION_LEDGER`: what each asserts, the evidence, the
+status, and what closes it if it fails. The points that moved:
+
+- **C2** (the activator is as strong as its trial measured): the seven-class pass was the search
+  for a second answer and found none that qualifies.
+- **C3** (a second agent carries the kill) is the one condition with **no answer at all** in the
+  fourth column. The gap is not the mechanism but the dose the budget allows: the agent at full
+  dose clears 0.962 of the corner. So the way to close it is the toxicity axis, not another drug.
+- **C4** moves from unknown to named-but-unfavourable, which is a tighter statement, not a looser
+  one. It also makes organ protection addressable for the first time, since that lever could not be
+  scored while the organ had no name.
+- **C6** is an input, not a route, and no agent closes it. The programme is built to survive its
+  whole range rather than to assume a value, which is why the activator and the second agent are in
+  it at all.
+- **C8** gained a candidate: statins are the only agent found anywhere on this line that acts on
+  the bleeding rather than on the cancer. No in-vivo rate, so a candidate and not a closure.

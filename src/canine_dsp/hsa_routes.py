@@ -324,3 +324,141 @@ def verdict() -> dict:
                             "the trial's own confidence interval is imposed. That figure is a "
                             "SENSITIVITY statement, per rule 12, and is not the verdict.",
     }
+
+
+# ---------------------------------------------------------------------------
+# 4. THE EIGHT CONDITIONS RUN TO THE GROUND (2026-12-30, Wes: "the 8 conditions need to
+#    be run to the ground, if any of them fail go look for another way to close it").
+#    Four fields each: what it asserts, the evidence, the status, and what closes it if
+#    it fails. A failed condition with no answer in the fourth column is the real gap.
+# ---------------------------------------------------------------------------
+
+CONDITION_LEDGER = (
+    {
+        "id": "C1",
+        "asserts": "no agent runs for ten years; the programme clears the tumour and stops.",
+        "evidence": "whole-course loads on the chosen schedule: immune 0.283, inflammation "
+                    "0.228, circulation 0.20, marrow 0.172, bladder 0.134, liver 0.12, kidney "
+                    "0.094, heart 0.042, all inside 0.33. A zero-event record over E dog-days "
+                    "projects to a hazard of 1/E, which is why nothing can be given for ten "
+                    "years inside the limit.",
+        "status": "MET",
+        "if_it_fails": "n/a. It is met by construction: the schedule search only returns "
+                       "schedules that pass.",
+    },
+    {
+        "id": "C2",
+        "asserts": "the macrophage activator's true hazard ratio is stronger than about 0.59.",
+        "evidence": "Vail 1995, randomised, 32 dogs, p = 0.037 disease-free and 0.029 overall "
+                    "(PMID 9815908). The model's prior reproduces that p to within 0.006, so it "
+                    "is the trial's own sampling distribution. The condition holds across about "
+                    "85% of its 95% interval.",
+        "status": "NOT MET",
+        "if_it_fails": "the epigenetic inhibitor carries the kill instead, and this is the only "
+                       "condition on the list with a real answer behind it. On this pass seven "
+                       "inhibitor classes were searched for a second answer and none qualified "
+                       "(hsa_inhibitors). The strongest new candidate, BET inhibition, has "
+                       "in-vivo activity in this tumour but suppresses proliferation rather "
+                       "than shrinking the tumour, and produced no objective response in human "
+                       "solid tumours.",
+    },
+    {
+        "id": "C3",
+        "asserts": "if C2 fails, a second agent independent of the activator carries the kill.",
+        "evidence": "the epigenetic inhibitor at the dose the budget allows, with the targeted "
+                    "radioligand. Corner cleared 0.675 alone, 0.780 with the radioligand.",
+        "status": "PARTIAL",
+        "if_it_fails": "nothing found. The gap is the dose the budget allows, not the mechanism: "
+                       "the agent at full dose would clear 0.962 of the corner. So the way to "
+                       "close it is the toxicity axis, not another drug -- see C4.",
+    },
+    {
+        "id": "C4",
+        "asserts": "the epigenetic inhibitor's limiting organ is not one already loaded.",
+        "evidence": "CHANGED ON THIS PASS, and for the worse. It was UNKNOWN because no agent of "
+                    "its kind had been dosed in any species. The BET trials are the missing "
+                    "anchor: two first-in-human studies took chromatin-directed inhibitors to "
+                    "their maximum tolerated dose and in both the limiting toxicity was "
+                    "platelets (PMIDs 27063978 and 32989226). Marrow is already at 0.203 once "
+                    "the radioligand is added.",
+        "status": "NAMED BUT UNFAVOURABLE",
+        "if_it_fails": "drop the radioligand and give the inhibitor the whole marrow budget, "
+                       "which is corner 0.675 rather than 0.780. That is now the conservative "
+                       "headline. The alternative way to close it is organ protection or "
+                       "rescue, which is the highest-value unworked item and could not be "
+                       "scored until the organ had a name. It now has a likely one, so this is "
+                       "the first time that lever is even addressable.",
+    },
+    {
+        "id": "C5",
+        "asserts": "the activator's effect size and its schedule come from the same trial arm.",
+        "evidence": "SEQUENCE_TEST. The effect size is from a trial that dosed concurrently in "
+                    "this tumour, and the schedule doses concurrently. Delaying was coded and "
+                    "run and costs 2.7 points overall, 9.3 inside the corner.",
+        "status": "MET",
+        "if_it_fails": "n/a.",
+    },
+    {
+        "id": "C6",
+        "asserts": "the residual tumour burden after splenectomy is within the assumed range.",
+        "evidence": "the single item hsa_standard_audit.failing() returns: assumed, no citation "
+                    "and no derivation, and load-bearing because it sets the growth rate. The "
+                    "evidence-based growth prior gives a median of 0.091/day against a plain-plan "
+                    "tolerance of 0.0839.",
+        "status": "NOT MET",
+        "if_it_fails": "it is not a route and no agent closes it: it is an INPUT, and the "
+                       "programme is already built to survive its whole range rather than to "
+                       "assume a value. What would close it is a measurement, which the "
+                       "standards rule out as an answer, so the honest statement is that the "
+                       "plan is designed around it: the activator and the second agent are in "
+                       "the programme precisely because the plain plan fails at the median of "
+                       "this prior.",
+    },
+    {
+        "id": "C7",
+        "asserts": "the activator's effect does not outlast its dosing by years.",
+        "evidence": "persistence capped at 12 weeks in the run the headline uses. A permanent "
+                    "effect clears 0.19 of the space and a fading one 0.87, so the cap is the "
+                    "conservative choice in the direction that matters.",
+        "status": "MET",
+        "if_it_fails": "the plan improves, not worsens. No action.",
+    },
+    {
+        "id": "C8",
+        "asserts": "bleeding at the heart sac and in the brain is controlled.",
+        "evidence": "the two partially closed cells in the route matrix. Cancer control closes "
+                    "at both sites; the bleeding does not.",
+        "status": "PARTIAL",
+        "if_it_fails": "A CANDIDATE WAS FOUND ON THIS PASS, which is new. Lipophilic statins "
+                       "reduced tissue factor at both messenger RNA and protein level in cells "
+                       "from this tumour, and the target enzyme is present in tumour tissue and "
+                       "absent in normal vein and spleen (Kobayashi 2024, PMID 39319370). "
+                       "Tissue factor drives this tumour's coagulopathy, so this is the only "
+                       "agent found anywhere on this line that acts on the bleeding rather than "
+                       "on the cancer. It has no in-vivo rate, so it is a candidate for C8 and "
+                       "not a closure.",
+    },
+)
+
+
+def ledger() -> dict:
+    """The eight conditions with their status and what answers each one if it fails."""
+    by_status: dict[str, list[str]] = {}
+    for c in CONDITION_LEDGER:
+        by_status.setdefault(c["status"], []).append(c["id"])
+    unanswered = [c["id"] for c in CONDITION_LEDGER
+                  if c["status"] not in ("MET",) and "nothing found" in c["if_it_fails"]]
+    return {
+        "conditions": len(CONDITION_LEDGER),
+        "by_status": by_status,
+        "with_no_answer_at_all": unanswered,
+        "conservative_headline": {
+            "corner_cleared": 0.675, "whole_space_cleared": 0.946,
+            "why_lower_than_0.780": "C4. The 0.780 figure assumed the closing agent and the "
+                                    "radioligand sit on different organ axes. The BET trials "
+                                    "make platelets the likely limiting organ for the closing "
+                                    "agent, which is the radioligand's axis, so the pairing can "
+                                    "no longer be assumed. Reported as a SENSITIVITY figure, "
+                                    "not as the verdict.",
+        },
+    }
