@@ -174,7 +174,7 @@ with the agents that fail, not the ones that succeed. Route A is not supported.
 *What metronomic cyclophosphamide does have real canine evidence for is immunological, not
 cytotoxic*: it selectively depletes regulatory T cells and inhibits angiogenesis in dogs (Burton
 et al. 2011, PMID 21736624), and prolonged disease-free interval at P < 0.0001 in 30 dogs versus 55
-matched controls (Elmslie et al. 2008, PMID 18976288), at a cost of sterile cystitis in 40%. That
+matched controls (Elmslie et al. 2008, PMID 18976288), at a cost of mild toxicity in 40% and one case of grade 4 cystitis. That
 mechanism acts on the **height of the vaccine already present**, not as an independent kill term —
 a different proposition, and an unquantified one.
 
@@ -403,7 +403,7 @@ vaccine**:
 
 | agent | n | median OS | verdict |
 |---|---|---|---|
-| toceranib (VEGFR/PDGFR/KIT) — Gardner 2015, PMID 26062540 | 43 | 172 d | **negative** — "does not improve either disease free interval or overall survival" |
+| toceranib (VEGFR/PDGFR/KIT) — Gardner 2015, PMID 26062540 | 31 of 43 enrolled | 172 d (169 d for all 43) | **negative** — "does not improve either disease free interval or overall survival" |
 | propranolol + doxorubicin — Borgatti 2025, PMID 40386412 | 20 | — | **negative** — "did not appear to influence treatment outcomes" |
 | thalidomide — Bray 2018, PMID 29210452 | 15 | 172 d | uncontrolled; identical median to the negative toceranib arm |
 | metronomic cyclophosphamide/etoposide/piroxicam — Lana 2007, PMID 17708397 | 9 | 178 d | suggestive, unrandomised (vs 133 d on doxorubicin) |
@@ -1951,17 +1951,17 @@ carrying the comment *"illustrative, not fitted"*, in a module whose header says
 escape closure and every durability margin in this document is measured against.
 
 **It is now derived.** Regrowth measured in canine splenic HSA itself — Lana 2007 (PMID 17708397):
-133-day median disease-free interval on doxorubicin, 178 days on metronomic, after splenectomy —
+126-day median disease-free interval on doxorubicin (corrected 2026-12-30; 133 d is overall survival), 178 days on metronomic, after splenectomy —
 over a 1e6–1e8 post-surgical residual to a 1e9 detectable threshold:
 
-| residual burden | doxorubicin DFI (133 d) | metronomic DFI (178 d) |
+| residual burden | doxorubicin DFI (126 d) | metronomic DFI (178 d) |
 |---|---|---|
-| 1e6 | 0.0519/day | 0.0388/day |
-| 1e7 | 0.0346 | 0.0259 |
-| 1e8 | 0.0173 | 0.0129 |
+| 1e6 | 0.0548/day | 0.0388/day |
+| 1e7 | 0.0366 | 0.0259 |
+| 1e8 | 0.0183 | 0.0129 |
 
-Implied range **0.0129–0.0519/day** against a bar in use of **0.0550** — the bar is **conservative by
-1.06× to 4.26×**. And these are net rates *under chemotherapy*, so untreated growth is faster still:
+Implied range **0.0129–0.0548/day** against a bar in use of **0.0550** — the bar is **at or above the range, by
+1.00× to 4.26×** (no headroom at the 1e6-residual end, and the top of the range exceeds the 0.0515 modelled bar). And these are net rates *under chemotherapy*, so untreated growth is faster still:
 the bar belongs above the range, which is where it sits.
 
 **Why this matters more than it sounds.** A conservative bar cannot manufacture a closure — it can
@@ -2147,12 +2147,12 @@ construct engineered, no hardware implanted.
 |---|---|---|
 | splenectomy | licensed | the standard of care; every trial here enrols post-splenectomy dogs |
 | ERstrePs vaccine | **canine trial** | PMID 37686485 — 28 vaccinated vs 32 control dogs *with this disease* |
-| doxorubicin | licensed | standard of care; DFI 133 d, PMID 17708397 |
+| doxorubicin | licensed | standard of care; DFI 126 d (OS 133 d), PMID 17708397 |
 | eBAT | **canine trial** | 23 dogs, this disease, this setting, positive at a tolerated dose — *and* the informative negative SRCBST-2 (PMID 32187827, 25 dogs: repeat cycles gave greater toxicity and reduced efficacy) |
 | losartan | off-label | an ARB dogs already take indefinitely; exposure set by dose-escalation to a measured PD endpoint in 28 dogs |
 | caninized anti-PD-1 / PD-L1 | **canine trial** | 51 dogs on a booster-like schedule; a veterinary checkpoint inhibitor is now commercially available |
 | trametinib | off-label | target engagement in canine tumour tissue at the tolerated dose |
-| dual TORC1/2 inhibitor | **canine trial** (re-tiered 2026-12-30: investigational, so not "off-label") | sapanisertib with trametinib in 12 dogs, PMID 36590793; 17-day beagle tolerability — a *duration* shortfall, not an existence problem |
+| dual TORC1/2 inhibitor | **canine trial** (re-tiered 2026-12-30: investigational, so not "off-label") | sapanisertib alone and with trametinib in 12 laboratory dogs (three cohorts, about four on the pair), PMID 36590793; 17-day beagle tolerability — a *duration* shortfall, not an existence problem |
 | lomustine | licensed | PMID 28828962 — 30 dogs, stage II splenic HSA, alternating with an anthracycline |
 | temozolomide | off-label | given to dogs; the angiosarcoma CNS evidence is human (PMID 37811120, 42125685) |
 | brain SRS | licensed | delivered to a dog with intracranial HSA (PMID 42038052) |

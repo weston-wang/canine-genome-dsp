@@ -63,7 +63,8 @@ WHY_CONTAINMENT_IS_NOT_AVAILABLE_HERE = {
     "the_idea": "Gatenby's competitive release: maximum cell kill is not maximum benefit, because "
                 "eliminating the sensitive population lets resistant clones 'proliferate unopposed "
                 "by competitors'. Adaptive therapy deliberately keeps sensitive cells alive to "
-                "suppress the resistant ones, and it has a positive randomised trial behind it.",
+                "suppress the resistant ones. The cited support is a positive PRECLINICAL study in mice "
+                "(breast cancer xenografts), not a randomised clinical trial (corrected 2026-12-30).",
     "citation": "Enriquez-Navas et al. 2016, Sci Transl Med, PMID 26912903",
     "why_it_should_have_worked_here": "this engine grows every clone at growth * (1 - density), so "
                                       "competitive release is already in it. Driving total burden to "
@@ -167,7 +168,8 @@ THE_ONE_REASON_ALL_THREE_FAIL = {
 # =============================================================================================
 
 METRONOMIC_CHEMOTHERAPY_WAS_TESTED_AND_FAILED = {
-    "citation": "Matsuyama et al. 2020, J Small Anim Pract, PMID 30209807",
+    "citation": "Alexander et al. 2019, J Small Anim Pract, PMID 30209807 (author and year corrected "
+                "2026-12-30; previously attributed to Matsuyama 2020)",
     "why_it_was_the_best_candidate": "metronomic cyclophosphamide is given to dogs continuously for "
                                      "months to years, so it is the one agent in this whole analysis "
                                      "that would clear the duration criterion outright. It kills by "

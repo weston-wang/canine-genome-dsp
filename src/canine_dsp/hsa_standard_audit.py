@@ -71,7 +71,9 @@ DETECTABLE_CELLS = 1e9
 RESIDUAL_RANGE = (1e6, 1e7, 1e8)
 
 # Disease-free intervals measured in canine splenic HSA, adjuvant setting -- this plan's setting.
-DFI_DOXORUBICIN_DAYS = 133.0      # Lana et al. 2007, PMID 17708397, doxorubicin arm
+# CORRECTED 2026-12-30 (reference check): the source gives 126 d as the doxorubicin group's
+# disease-free interval; 133 d is that group's OVERALL SURVIVAL and had been entered here as DFI.
+DFI_DOXORUBICIN_DAYS = 126.0      # Lana et al. 2007, PMID 17708397, doxorubicin group (n=24)
 DFI_METRONOMIC_DAYS = 178.0       # Lana et al. 2007, metronomic arm
 
 BAR_IN_USE = 0.0550              # hsa_scenarios._SHARED_GROWTH[0], the untreated sensitive clone
@@ -100,7 +102,7 @@ def growth_bar_derivation() -> dict:
         "conservatism_factor": (round(BAR_IN_USE / hi, 2), round(BAR_IN_USE / lo, 2)),
         "basis": (
             "Regrowth measured in canine splenic hemangiosarcoma itself: Lana et al. 2007 "
-            "(PMID 17708397) report a 133-day median disease-free interval on doxorubicin and 178 "
+            "(PMID 17708397) report a 126-day median disease-free interval on doxorubicin and 178 "
             "days on metronomic cyclophosphamide/etoposide/piroxicam, after splenectomy. Residual "
             "burden after splenectomy is unmeasured, so the implied rate is a range over 1e6-1e8 "
             "residual cells."
@@ -109,11 +111,14 @@ def growth_bar_derivation() -> dict:
             "those are net rates UNDER chemotherapy, so they are already suppressed; untreated "
             "growth is faster. The bar therefore belongs ABOVE this range, which is exactly where "
             "0.055/day sits. The derivation establishes that the bar is not flattering -- not that "
-            "it is exact."
+            "it is exact. After the 2026-12-30 correction of the doxorubicin interval (126 d, not "
+            "133 d) the top of the range is 0.0548/day: level with the 0.055 bar and ABOVE the "
+            "0.0515 modelled bar, so at the smallest assumed residual (1e6 cells) the bar has no "
+            "headroom left. The margin now rests on the residual-burden range, which is assumed."
         ),
         "what_this_does_to_every_other_closure": (
             "it strengthens them. Every kill margin in this analysis is being asked to clear a bar "
-            "1.06x to 4.26x harder than the clinical disease-free intervals imply. A conservative "
+            "1.00x to 4.26x as hard as the clinical disease-free intervals imply. A conservative "
             "bar cannot manufacture a closure; it can only suppress one."
         ),
         "and_it_reinforces_the_route_12_closure": (
@@ -157,8 +162,9 @@ GRADES: tuple[InputGrade, ...] = (
         why="WAS a bare literal self-labelled 'illustrative, not fitted' and 'not fit to any "
             "HSA-specific measurement' -- a genuine (a)-class failure, and the most load-bearing "
             "number in the analysis. Now derived from canine HSA disease-free intervals; see "
-            "growth_bar_derivation(). The derivation shows the bar is CONSERVATIVE by 1.06-4.26x, "
-            "so it cannot have manufactured any closure.",
+            "growth_bar_derivation(). The derivation shows the bar is AT OR ABOVE the implied range "
+            "(1.00-4.26x; was stated as 1.06-4.26x before the 126-day correction), so it cannot have "
+            "manufactured any closure, but it has no headroom at the 1e6-residual end.",
     ),
     InputGrade(
         name="per-clone kill ceilings",
@@ -217,7 +223,7 @@ GRADES: tuple[InputGrade, ...] = (
         provenance=DERIVED,
         verdict=Verdict.PASSES,
         why="The POINT VALUE is still unmeasured in any cohort and this grade does not pretend "
-            "otherwise -- searches return how dogs PRESENT (Ruffoni 2025; PMID 36322487, 1,150 "
+            "otherwise -- searches return how dogs PRESENT (Schick 2022 systematic review; PMID 36322487, 1,150 "
             "dogs) or studies in cats. What closed is the claim that depends on it. Under the "
             "screening the plan already requires, ten-year joint durability holds above 0.50 until "
             "the UNDERLYING annual hazard reaches 26-73%, against a swept plausible range of "

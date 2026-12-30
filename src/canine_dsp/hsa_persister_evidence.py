@@ -467,7 +467,8 @@ THE_CHRONIC_ENTRY_POINT_AND_WHY_IT_FAILS_IN_DOGS = {
                                            "appears early in it and gets worse.",
     },
     "the_second_dog_specific_signal_in_the_same_class": {
-        "citation": "Ekman et al. 1999, Pharmacology & Toxicology, PMID 10522751",
+        "citation": "Pahlman et al. 1999, Pharmacology & Toxicology, PMID 10522751 (first author "
+                    "corrected 2026-12-30)",
         "the_agent": "susalimod, a sulfasalazine analogue",
         "the_result": "'Dose-related bile duct hyperplasia appeared ONLY IN DOGS at doses >=75 "
                       "mg/kg/day, while in rats and monkeys it did not appear at doses up to 1500 and "

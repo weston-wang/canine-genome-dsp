@@ -69,7 +69,7 @@ PROGRAM_AGENTS: tuple[Agent, ...] = (
           "control dogs with this disease, 35.7% vs 6.3% at the reported landmark"),
     Agent("doxorubicin", LICENSED,
           "finite-course log-remover; the comparator every canine HSA trial is measured against",
-          "standard of care; disease-free interval 133 d in Lana et al. 2007, PMID 17708397"),
+          "standard of care; disease-free interval 126 d (overall survival 133 d) in Lana et al. 2007, PMID 17708397"),
     Agent("eBAT", DOG_TRIALS,
           "stromal lever (uPAR+ myeloid depletion) and a finite-course log-remover",
           "Borgatti et al. 2017 -- 23 dogs with this exact disease in this exact setting, "
@@ -91,7 +91,7 @@ PROGRAM_AGENTS: tuple[Agent, ...] = (
           "(~16 nM against an ~11 nM combination requirement)"),
     Agent("dual TORC1/2 inhibitor", DOG_TRIALS,
           "the other half of the pair; reduced to a one-year induction once the vaccine is raised",
-          "sapanisertib was given with trametinib to 12 dogs (Front Vet Sci 9:1056408, PMID "
+          "sapanisertib was given to laboratory dogs alone and with trametinib (12 dogs in three equal cohorts, so about four received the pair; Front Vet Sci 9:1056408, PMID "
           "36590793), and tolerability data in healthy beagles run to 17 days -- the duration "
           "shortfall this analysis treats as the component's binding weakness, not its existence. "
           "RE-TIERED 2026-12-30 from off-label to published-canine-trial: sapanisertib is an "

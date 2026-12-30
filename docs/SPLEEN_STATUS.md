@@ -157,15 +157,15 @@ HSA-specific measurement."* **That array sets the bar (0.0515–0.0550/day) that
 and every durability margin in this analysis is graded against.** It had the weakest basis of any
 number here and had never itself been graded.
 
-**Now DERIVED**, from regrowth measured in canine splenic HSA — Lana 2007 (PMID 17708397): 133-day
-median disease-free interval on doxorubicin, 178 days on metronomic, after splenectomy. Over a
+**Now DERIVED**, from regrowth measured in canine splenic HSA — Lana 2007 (PMID 17708397): 126-day
+median disease-free interval on doxorubicin (corrected 2026-12-30; 133 d is that group's overall survival), 178 days on metronomic, after splenectomy. Over a
 1e6–1e8 residual burden to a 1e9 detectable threshold:
 
 | | |
 |---|---|
-| implied net regrowth | **0.0129 – 0.0519/day** |
+| implied net regrowth | **0.0129 – 0.0548/day** |
 | bar in use | **0.0550/day** (12.6-day doubling) |
-| verdict | **conservative by 1.06× – 4.26×** |
+| verdict | **at or above the range, 1.00× – 4.26×** (no headroom at the 1e6-residual end; top of range exceeds the 0.0515 modelled bar) |
 
 Those are net rates *under chemotherapy*, so untreated growth is faster and the bar belongs above the
 range — which is where 0.055 sits. **A conservative bar cannot manufacture a closure; it can only
@@ -322,7 +322,7 @@ Recorded here because it has now happened **three times** in this analysis.
 - **Whether the four levers stack: TESTED AND NOT LOAD-BEARING.** Winner-takes-all needs 25% transfer
   against 10% for full addition; both inside what the anchors support.
   `hsa_escape_audit.DOES_THE_PLAN_DEPEND_ON_THE_LEVERS_STACKING`.
-- **The growth bar it must beat: DERIVED**, conservative by 1.06–4.26x. §6a.
+- **The growth bar it must beat: DERIVED**, at or above the implied range, 1.00–4.26x (corrected 2026-12-30). §6a.
 - **Genuinely failing: exactly two**, per `hsa_standard_audit.failing()` — immunity half-life and the
   post-remission rupture hazard. Plus one protocol gap, brain-inclusive surveillance imaging (§6b),
   which is a scheduling decision rather than a missing measurement.
@@ -359,7 +359,7 @@ C6 must use a functional or clinical proxy.
 | | closed how | grade |
 |---|---|---|
 | **C6** immunity half-life | Functional persistence, not serology: **Hu et al. 2021, PMID 33479501** — 8 patients, **surgically resected** stage III/IV melanoma, median almost **4 years** post-NeoVax; neoantigen-specific T cells persisting with memory phenotype, clonal diversification, **tumour infiltration and epitope spreading**. The plan boosts q60–180d, **8–24× inside** that. The condition is that immunity outlasts the dosing interval, not that the half-life equals a value | TRANSFERRED |
-| **C7** rupture hazard | **A bound, not a value.** No cohort measures it (searches return how dogs *present* — Ruffoni 2025, PMID 36322487 n=1,150 — or cats). Breaking point under the screening the plan requires: **26% / 61% / 31% / 73%** for control 0.888–0.992 × sensitivity 78.4–90.9%, against a swept range of **2–10%** → **2.6–7.3× margin**. Independently, a dog in remission **has no spleen**, so only metastatic deposits can bleed, making the presenting rate a crude ceiling | DERIVED |
+| **C7** rupture hazard | **A bound, not a value.** No cohort measures it (searches return how dogs *present* — Schick 2022, PMID 36322487 n=1,150 — or cats). Breaking point under the screening the plan requires: **26% / 61% / 31% / 73%** for control 0.888–0.992 × sensitivity 78.4–90.9%, against a swept range of **2–10%** → **2.6–7.3× margin**. Independently, a dog in remission **has no spleen**, so only metastatic deposits can bleed, making the presenting rate a crude ceiling | DERIVED |
 | **C8** intracranial haemorrhage | Was PARTIAL only because its component reaches an **imaged** deposit. C9 puts brain imaging in the protocol, so the reach is met by design. PMID 42038052 | TRANSFERRED |
 | **C9** brain imaging | **Forced, not optional**: the verdict is a conjunction over routes **and sites**, and a route open at one site is open. Three CNS closures each need the deposit imaged, and the liquid biopsy gives a signal without localising. Protocol specified: brain MRI at the cadence of the existing thoracic/abdominal imaging. Deliberately asserts **nothing** from the unverified ~14% brain-met rate | DERIVED |
 
@@ -733,7 +733,7 @@ cell.**
 |---|---|---|
 | 1 | **Bleeding at the heart was scored N/A.** The pericardium is a closed space like the skull; the record's own bleeding evidence is cardiac; 8.7% of dogs with splenic disease had a concurrent right atrial mass (Boston 2011, PMID 21852509, doi 10.5326/JAAHA-MS-5603) | Route 5 at heart: N/A → **PARTIALLY CLOSED** (seven-dog local-control series, PMID 37800663, imaged mass only). Two partial cells now, both closed-space bleeding. New condition C10: echocardiography in staging and surveillance — MET at DERIVED by design |
 | 2 | **L-MTP-PE was absent from the catalogue.** Randomised, placebo-controlled, positive on DFS (P = 0.037) and OS (P = 0.029) in 32 dogs with this disease after splenectomy (Vail 1995, PMID 9815908) | Ledger is 19 classes: 8 in the program, 7 excluded, **4 unassessed**. Not credited: it works by *activating* monocytes/macrophages, and losartan and eBAT *remove* them — direction unexamined |
-| 3 | **The TORC1/2 inhibitor was tiered "off-label".** Sapanisertib is investigational with no approval in any species | Re-tiered to published-canine-trial (12 dogs, PMID 36590793). Counts 6 / 3 / 4. Still zero to-build, zero theoretical. It is the hardest component to source |
+| 3 | **The TORC1/2 inhibitor was tiered "off-label".** Sapanisertib is investigational with no approval in any species | Re-tiered to published-canine-trial (12 laboratory dogs in three cohorts, about four on the pair; PMID 36590793). Counts 6 / 3 / 4. Still zero to-build, zero theoretical. It is the hardest component to source |
 | 4 | **No function asked whether two agents sharing a dose-limiting organ run together.** `core/toxicity.py` was never ported | Condition C11 — **MET at DERIVED by sequencing**: dox↔lomustine measured in 30 dogs; temozolomide after that block; eBAT's cycle before doxorubicin and before lomustine; kinase pair after chemotherapy (already priced: 0.932 / 0.928 / 0.896 for day 0 / 60 / 180). Kidney axis (losartan, meloxicam, TORC1/2) closed by **redundancy** — any one can be held without opening a cell; meloxicam withheld for the induction year |
 | 5 | **The kinase pair may blunt the vaccine it runs beside.** Trametinib suppressed T-cell proliferation and antigen-specific expansion in vitro (PMID 24764582, 26980764); pulsed dosing preserved T-cell function in mice (PMID 30995478). The record's stacking test covers the four vaccine levers, not this pair | Condition C12 — **PARTIAL**: priming protected by starting the pair at day 60 (costs 0.4 points); boosters during the induction year are UNEXAMINED, and the record's own result that continuous beats pulsed dosing means the schedule best for the clone is worst for the T cell |
 | 6 | **Four brain cells rest on one antibody.** Remove anti-PD-1 alone and routes 4, 6, 14, 15 open in the CNS; long-term neutralisation was never asked (it was asked of eBAT only) | Condition C13 — MET at DERIVED by redundancy (anti-PD-1 and anti-PD-L1 are distinct caninized antibodies), **unmeasured** |
@@ -776,7 +776,7 @@ must not be described as one.
 |---|---|---|
 | **A. Stochastic simulation** | Daily-step multi-clone population model: `N(t+1) = N(t)·exp[g·(1 − ΣN/K) − kill] @ mutation`, kill from a Hill/Emax curve `Emax·C^h/(IC50^h + C^h)`. Monte Carlo over 250–500 trials with lognormal jitter on exposure and parameters, Poisson-timed resistance seeding, log-uniform pre-existing resistant fraction. Output: fraction of trials with no regrowth from nadir | `mapk_resistance.simulate_resistance`, `run_monte_carlo`, `run_monte_carlo_with_vaccine`; driven by `hsa_scenarios`, `hsa_cli`, `hsa_vaccine_maintenance.run_with_schedule`, `hsa_antiproliferative` |
 | **B. Closed-form calculation** | growth minus kill (the bar); linear birth-death extinction probability; `g = ln(detectable/N0)/t`; competing-risk product `control·(1−h)^years` with bisection; Emax inversions; hazard-ratio and rate conversions | `clone_growth_margins`, `hsa_persister_evidence.extinction_probability`, `hsa_standard_audit.growth_bar_derivation`, `hsa_open_route_closure.joint_durability`, `hsa_condition_closure.breaking_point_hazard`, `hsa_growth_pharmacodynamics`, `hsa_route_effect_sizes` |
-| **C. Stored results of past simulation runs** | Numbers typed in as constants. `durability_at_increment` is linear interpolation over such a grid. Some are regenerated by tests (the delayed-start and stack figures in `test_hsa_antiproliferative`, `test_hsa_gap_stack`, `test_hsa_vaccine_maintenance`). **0.888 and the dose-reduction table (`hsa_alternative_approach`) and 0.830 (`hsa_route8_alternatives.CLOSURE_BY_WHAT_THEY_ALREADY_GET`) have no generating function in the repo and no test that re-runs them** | `DURABILITY_BY_INCREMENT`, `DOSE_REDUCTION`, `STACK_TOLERATES_A_DELAYED_START` |
+| **C. Stored results of past simulation runs** | Numbers typed in as constants. `durability_at_increment` is linear interpolation over such a grid. Some are regenerated by tests (the delayed-start and stack figures in `test_hsa_antiproliferative`, `test_hsa_gap_stack`, `test_hsa_vaccine_maintenance`). **CORRECTED 2026-12-30: 0.888 and the dose-reduction table now regenerate from the engine (`hsa_regenerate_stored`, `test_hsa_regenerate_stored`); only 0.830 (`hsa_route8_alternatives.CLOSURE_BY_WHAT_THEY_ALREADY_GET`) still has no generating call** | `DURABILITY_BY_INCREMENT`, `DOSE_REDUCTION`, `STACK_TOLERATES_A_DELAYED_START` |
 | **D. Hand-written lookup tables** | **The headline verdict is this kind.** `conjunction()` loops 15 routes × 6 sites and returns CLOSED if any agent in the route's hand-typed `closed_by` tuple is `True` in the hand-typed `REACH` table. Route 5 is three hard-coded branches. `failing_conditions()` is a prefix check on hand-written status strings. `failing()` filters hand-assigned grades. Tiers and class dispositions are hand-assigned | `hsa_deterministic_closure`, `hsa_standard_audit`, `hsa_agent_tiers`, `hsa_coverage_verification` |
 | **E. Keyword search over the record** | Used to check whether the record *mentions* an escape or treatment class. Not a model. Done by hand with grep, result stored as text | `hsa_escape_audit.HOW_THE_ESCAPE_UNIVERSE_WAS_ENUMERATED` (2026-10-01), and the 2026-12-30 coverage verification |
 
@@ -876,3 +876,70 @@ _imaging` fails, which breaks *collection* of `test_melanoma_benchmark` and
 "2 errors during collection" before any test executes. Fix is
 `python3 -m pip install --break-system-packages --force-reinstall --no-cache-dir pillow`, not skipping
 the two modules. Worth knowing because the failure looks like a test failure and is an install fault.
+
+
+---
+
+## Reference check (2026-12-30)
+
+Asked (the user, verbatim): *"check the references for each of the 3, i think if a number if used it
+actually had backing"*. Every PMID cited in `docs/SPLEEN_*.md` and `src/canine_dsp/hsa_*.py` was
+re-fetched from PubMed and its abstract read against the repo's claim: **131 sources**. Six
+load-bearing ones were read at full text (PMC): Andersen 2015, Paoloni 2010, Regan 2019, Borgatti 2025
+(PRO-DOX), Schulte 2025, Stiles 2013; Pyuen 2018 had been read at full text earlier.
+
+| outcome | count |
+|---|---|
+| source supports the number as used | **121** |
+| source says something different | **5** |
+| number right, author or year wrong | **3** |
+| source could not be read (conference abstract supplements, no abstract) | **2** (PMID 42767940, 42767961; the record already marks both unverified) |
+
+Limit: for most of the 121 only the abstract was read. Detail figures that sit in a paper's body and
+not its abstract (for example the FidoCure subgroup medians, PMID 40368987, and the fold-shifts from
+PMID 27279227) were not re-read. Five further citations differ from PubMed only by one publication
+year (online versus print) and were left alone.
+
+**The five where the source says something different — all corrected in this commit:**
+
+1. **Lana 2007, PMID 17708397.** Doxorubicin group: disease-free interval **126 d**; 133 d is its
+   *overall survival*. `hsa_standard_audit.DFI_DOXORUBICIN_DAYS` used 133 as the DFI. Consequence: the
+   top of the implied regrowth range moves 0.0519 → **0.0548/day**. The bar in use (0.055) is level
+   with it, and the 0.0515 modelled bar is *below* it. "Conservative by 1.06×" is now 1.00×: the growth
+   bar has no headroom at the 1e6-residual end, and that residual range is an assumption.
+2. **Wei 2022, PMID 36590793.** 12 non-tumour-bearing laboratory dogs in three equal cohorts (the pair,
+   or either drug alone), so about **four** dogs received sapanisertib with trametinib, not twelve.
+   Sapanisertib exposure fell in combination. The tier (administered to dogs) stands; the "12 dogs"
+   wording was wrong in four places, two of them written on 2026-12-30.
+3. **Elmslie 2008, PMID 18976288.** "Sterile cystitis in 40%" is wrong: 40% had mild (grade 1–2)
+   toxicity of any kind; one dog had grade 4 cystitis.
+4. **Enriquez-Navas 2016, PMID 26912903.** Cited as "a positive randomised trial" for adaptive therapy.
+   It is a mouse xenograft study.
+5. **Gardner 2015, PMID 26062540.** The table paired n = 43 with a 172-day survival; 172 d is the 31
+   dogs that reached toceranib, 169 d is all 43.
+
+**Attribution only:** PMID 30209807 is Alexander 2019 (was "Matsuyama 2020"); PMID 10522751 is Påhlman
+1999 (was "Ekman"); PMID 36322487 is Schick 2022 (was "Ruffoni 2025"). Numbers unchanged.
+
+**Numbers with no citation attached:**
+
+- *Lomustine "cumulative cap near 350 mg/m²"* had no source. One exists and is now attached: Kristal
+  2004, PMID 14765735 — 350 mg/m² is the median cumulative dose in the 11 of 179 dogs that developed
+  liver injury (230 mg/m² in those that did not). It is a risk marker, not a cap.
+- *The engine preset* (`hsa_scenarios.dog_hsa_preset`): per-clone growth rates, resistance IC50 ratios,
+  kill ceilings, seeding rates, carrying capacity, pre-existing probability — **no source**, labelled
+  illustrative in the code. Only the sensitive-clone IC50 (Pyuen 2018) is data. The growth rate has the
+  derivation in item 1, which is now weaker.
+- *Evidence grades and the reach table* are judgements, not numbers from a source.
+
+**The three stored simulation figures:**
+
+- **0.888** (`DURABILITY_BY_MEK_KILL`): **regenerates exactly** — all five rows (0.500, 0.536, 0.888,
+  0.980, 0.996). The 2026-12-30 algorithm audit said it could not be reproduced; that was wrong. The
+  call was missing from the repo, the engine was not.
+- **Dose-reduction table**: 0.784 and 0.668 regenerate exactly; the quarter-dose point comes out 0.472
+  against a stored 0.468 (one simulated dog in 250).
+- **0.830** (`CLOSURE_BY_WHAT_THEY_ALREADY_GET`): **not regenerated.** No call reproduces it. It stays
+  a stored result of a past run; the module itself reports 0.82–0.89 across seeds.
+
+Regenerating 0.888 shows it comes out of the simulation; it does not validate the preset inputs above.

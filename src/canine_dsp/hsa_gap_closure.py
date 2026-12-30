@@ -45,7 +45,7 @@ METRONOMIC_IMMUNE_MECHANISM = {
                        "metronomic cyclophosphamide + piroxicam, 30 dogs with incompletely resected "
                        "soft tissue sarcoma vs 55 matched controls, disease-free interval "
                        "prolonged at P < 0.0001",
-    "toxicity": "sterile cystitis in 12/30 (40%); every-other-day dosing tolerated better than daily",
+    "toxicity": "mild (grade 1-2) toxicity in 12/30 (40%) and grade 4 cystitis in one dog (corrected 2026-12-30: the 40% is all mild toxicity, not cystitis); every-other-day dosing tolerated better than daily",
     "why_it_is_not_route_A": "Treg depletion raises the height of the vaccine already present "
                              "rather than supplying an independent kill term. Neither trial is in "
                              "hemangiosarcoma, and no per-day kill rate follows from either.",

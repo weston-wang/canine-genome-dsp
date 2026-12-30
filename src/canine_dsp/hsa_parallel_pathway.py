@@ -98,7 +98,9 @@ TRAMETINIB_CANINE_EXPOSURE = {
 COMBINATION_HAS_BEEN_DOSED_IN_DOGS = {
     "citation": "Wei et al. 2022, Front Vet Sci 9:1056408, PMID 36590793, "
                 "doi 10.3389/fvets.2022.1056408",
-    "design": "12 dogs, sapanisertib (dual TORC1/2) with trametinib, single dose and 17-day repeat",
+    "design": "12 non-tumour-bearing laboratory dogs in three equal cohorts (the pair, or each drug "
+              "alone), single dose and 17-day repeat -- so about four dogs received the pair, not "
+              "twelve (corrected 2026-12-30 against the abstract of PMID 36590793)",
     "tolerability": "the combination was tolerated without dose limiting toxicity",
     "adverse_effects": "body weight loss, maldigestion and cutaneous discoloration; laboratory "
                        "changes were drug-induced acute-phase inflammation, proteinuria and reduced "
@@ -255,7 +257,7 @@ VERDICT = {
                          "surveillance. Screening remains a load-bearing component.",
     "what_is_measured": "the synergy (CI 0.07), the combination IC50 in canine angiosarcoma cells "
                         "(11 nM), tumorgraft efficacy, canine exposure for both drugs, and "
-                        "tolerability of the pair in 12 dogs.",
+                        "tolerability of the pair in about four of 12 laboratory dogs.",
     "what_is_not_measured": "per-clone kill rates for either drug against these specific resistance "
                             "mechanisms; trametinib's own combination IC50 in canine HSA; and "
                             "target engagement in canine tumours, which Takada looked for and did "
