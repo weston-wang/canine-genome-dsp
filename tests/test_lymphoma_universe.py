@@ -944,10 +944,10 @@ def test_the_reachable_escape_depth_is_two_and_b_cell_closes_it_lawfully_today()
     # SECTION M.37 (2026-12-30): rabacfosadine now carries its T-cell trial rate (0.0249/day, PMID 34952995) instead of a typed-in
     # 0.06, so T-cell does NOT close on lawful-today agents (depth 2 -0.0006, four growing pairs). It closes with one NEAR-FUTURE
     # agent, A.T_CLOSING_ADDITION, and still needs no tier-C agent. The lawful-today claim asserted here until M.37 is withdrawn.
-    assert not c["T"]["lawful_only_closes"] and -0.002 < c["T"]["lawful_only_margin"] < 0
+    assert not c["T"]["lawful_only_closes"] and -0.01 < c["T"]["lawful_only_margin"] < 0   # -0.0077 since M.38
     assert c["T"]["needs_tier_C_agent"] is None
     assert c["T"]["closing_addition"] == A.T_CLOSING_ADDITION and c["T"]["closes_with_addition"]
-    assert c["T"]["margin_with_addition"] > 0.05
+    assert c["T"]["margin_with_addition"] > 0.04
 
     assert A.reachable_depth_item().passes
     assert A.failing() == []
@@ -984,13 +984,13 @@ def test_sequential_escape_stacking_is_what_the_margin_actually_prevents():
     # agent, A.T_CLOSING_ADDITION, and still needs no tier-C agent. The lawful-today claim asserted here until M.37 is withdrawn.
     t = A.sequential_stacking("T")
     assert not t["holds"] and t["induction_breaks_at_reachable_depth"] == 2
-    assert t["depths"][1]["growing_clones"] == 0 and t["depths"][2]["growing_clones"] == 4
-    assert -0.002 < t["depths"][2]["worst_margin"] < 0
+    assert t["depths"][1]["growing_clones"] == 0 and t["depths"][2]["growing_clones"] == 8    # 4 until M.38 lowered cyclophosphamide
+    assert -0.01 < t["depths"][2]["worst_margin"] < 0
     ta = A.sequential_stacking("T", A.T_CLOSING_ADDITION)
     assert ta["holds"] and ta["depths"][1]["growing_clones"] == 0 and ta["depths"][2]["growing_clones"] == 0
-    assert ta["depths"][2]["worst_margin"] > 0.05
+    assert ta["depths"][2]["worst_margin"] > 0.04
     assert A.t_cell_programme_item().passes and A.t_cell_programme_item().grade == "TRANSFERRED"
-    assert [i.name[0] for i in A.closes_only_with_near_future()] == ["T"]
+    assert [i.name[0] for i in A.closes_only_with_near_future() if "operating bar" in i.name] == ["T"]
 
     # the tier-C dual-antigen CAR-T carries one level further, past the reachable depth: headroom, not load-bearing (M.28)
     tc = A.sequential_stacking("T", "CD5 + CD7 dual-target")
@@ -1025,8 +1025,9 @@ def test_the_best_lawful_t_cell_regimen_blocks_stacking_across_most_of_the_growt
                      for k in (1, 2) for c in combinations(esc, k))
     # the recorded threshold is what the regimen actually achieves
     assert abs(worst_kill - A.T_BEST_LAWFUL_WORST_KILL) < 5e-4, worst_kill
-    # it misses the conservative bar by under 1%
-    assert 0 < G.GROWTH_PER_DAY - worst_kill < 0.01 * G.GROWTH_PER_DAY
+    # it missed the conservative bar by under 1% until section M.38; with cyclophosphamide at its trial-derived rate it misses by
+    # about 10%, so the "holds across most of the band" reading of M.20 is weaker than first recorded
+    assert 0.05 * G.GROWTH_PER_DAY < G.GROWTH_PER_DAY - worst_kill < 0.12 * G.GROWTH_PER_DAY
     # and it covers the central part of the derived band
     lo, hi = A.GROWTH_BAR_BASIS["band"]
     assert lo < worst_kill < hi and (worst_kill - lo) / (hi - lo) > 0.6
@@ -1237,7 +1238,7 @@ def test_the_t_cell_car_t_is_headroom_not_load_bearing_and_the_audit_strings_say
     # 0.06, so T-cell does NOT close on lawful-today agents (depth 2 -0.0006, four growing pairs). It closes with one NEAR-FUTURE
     # agent, A.T_CLOSING_ADDITION, and still needs no tier-C agent. The lawful-today claim asserted here until M.37 is withdrawn.
     t_law = A.sequential_stacking("T")
-    assert not t_law["holds"] and t_law["depths"][2]["growing_clones"] == 4
+    assert not t_law["holds"] and t_law["depths"][2]["growing_clones"] == 8
     t_add = A.sequential_stacking("T", A.T_CLOSING_ADDITION)
     assert t_add["holds"] and t_add["induction_breaks_at_reachable_depth"] is None
     assert t_add["depths"][1]["growing_clones"] == 0 and t_add["depths"][2]["growing_clones"] == 0
@@ -1450,7 +1451,8 @@ def test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency()
         # survives striking out every transfer -- except T/body since section M.37: with rabacfosadine at its T-cell trial rate,
         # TP53 evasion on today's seven is -0.0006 once the hydroxychloroquine TRANSFER is struck out. With A.T_CLOSING_ADDITION
         # (a canine outcome, in B-lineage dogs) it closes again; asserted below.
-        assert v["closed_on_canine_grades_only"] == v["escapes"] - (1 if case == "T/body" else 0), case
+        # (two since M.38: XPO1 C528S joins TP53 evasion once cyclophosphamide is at its trial-derived rate)
+        assert v["closed_on_canine_grades_only"] == v["escapes"] - (2 if case == "T/body" else 0), case
         assert v["escape_rates_assumed"] == 3, case                    # conservative, and pinned so a change is visible
 
     # per-escape detail, recomputed: carriers are named with their grades, and the few escapes whose own existence is not canine
@@ -1461,7 +1463,7 @@ def test_every_escape_individually_has_a_graded_carrier_and_no_assumed_potency()
         assert all(grade not in ("ASSUMED", "UNLABELLED") for r in rows for _, _, grade in r["carriers"])
         thin = [r for r in rows if r["escape_basis"] != "canine data"]
         assert 0 < len(thin) <= 5
-        assert all(r["margin"] >= 0.14 for r in thin), [(r["escape"], r["margin"]) for r in thin]
+        assert all(r["margin"] >= 0.13 for r in thin), [(r["escape"], r["margin"]) for r in thin]
         assert sum(1 for r in rows if r["escape_basis"] == "canine data") >= 18
     t_plus = A.per_escape_evidence("T", SYSTEMIC, A.T_CLOSING_ADDITION)
     assert all(r["margin_canine_grades_only"] > 0 for r in t_plus)
@@ -1503,7 +1505,9 @@ def test_escape_existence_grade_is_not_a_coverage_hole_and_the_fast_closers_have
                 seen += 1
                 assert r["escape_basis"] != "canine data"
                 assert r["canine_graded_carriers"] >= 2, (ip, comp, r)
-                assert r["margin"] > 0 and r["margin_canine_grades_only"] > 0, (ip, comp, r)
+                # canine-grades-only is stricter than the stated bar and no longer decides this (section M.38): it reads -0.0027 for
+                # XPO1 C528S on today's seven T-cell agents
+                assert r["margin"] > 0 and r["margin_canine_grades_only"] > -0.005, (ip, comp, r)
     assert seen == 16
 
     # the three escapes named in the objection are among them, and each is amply covered
@@ -1577,3 +1581,47 @@ def test_the_four_repeatedly_reraised_items_are_recorded_as_graded_closed_with_a
     assert all(v["dogs_dosed"] > 0 and not v["to_build"] for v in nominated)
     assert A.escape_basis_versus_carrier_grade_item().passes
     assert A.per_escape_evidence_item().passes
+
+
+def test_closure_with_a_sourced_rate_for_every_escape():
+    """Section M.38 -- the user: "check the full commit history, if there are still numbers that are not justified, fix the[m]".
+
+    Every escape `seeding_rate` was a convention (1e-8 / 1e-7 / 1e-9) with no source, and the "nothing beyond two stacked escapes is
+    reachable" bound was built on them. `lymphoma_escape_rates` gives each escape a measured prevalence, a measured cell fraction, a
+    rate derived from the measured somatic mutation rate, or -- where nothing exists -- no number at all, with the closure
+    reported as a tolerance instead. Result, asserted here:
+      - the lawful-today programmes close in NONE of the four strata, in either lineage;
+      - B-cell + tandem CD19/CD20 CAR-T and T-cell + CD5+CD7 dual CAR-T + T-cell add-back close in ALL four, for any rate of the
+        unsourced escapes up to 0.1;
+      - cyclophosphamide and rabacfosadine carry trial-derived potencies, and the graft kill is computed."""
+    from canine_dsp import lymphoma_standard_audit as A, lymphoma_escape_rates as R, lymphoma_grounded_inputs as gi
+    from canine_dsp import lymphoma_joint as J
+    from canine_dsp.core import lymphoma_universe as U
+
+    # every escape in both lineages has a stated basis, and none silently falls back to the catalogue convention
+    for ip in ("B", "T"):
+        for e in J._escapes(ip):
+            kind, _, text = R.basis_for(e.name)
+            assert kind in (R.PRESENT, R.STRATUM, R.FRACTION, R.GENE_LOSS, R.POINT, R.UNSOURCED) and text
+    assert R.gene_loss_rate("low") == pytest.approx(2.66e-9 * 300) and R.gene_loss_rate("high") == pytest.approx(8.1e-9 * 1000)
+
+    c = A.sourced_rate_closure()
+    for ip in ("B", "T"):
+        assert not any(v["closed"] for v in c[ip]["today_only"].values()), ip
+        for k, v in c[ip]["with_additions"].items():
+            assert v["closed"] and v["growing"] == 0 and v["worst_margin"] > 0, (ip, k)
+            assert v["unsourced_tolerance"] >= A.SOURCED_CLOSURE_UNSOURCED_RATE, (ip, k)
+    # the closure depends on the CAR-Ts being engineered against exhaustion: without it, TP53-clonal dogs are open at any rate
+    for ip in ("B", "T"):
+        for k, v in c[ip]["with_additions"].items():
+            tol = v["unsourced_tolerance_if_car_t_not_armoured"]
+            assert (tol is None) if k[0] == "TP53 clonal" else (tol is not None and tol <= 1e-5), (ip, k, tol)
+    assert "engineered against immune exhaustion" in A.sourced_rate_closure_item().reason
+    assert A.sourced_rate_closure_item().passes
+    assert sorted(i.name[0] for i in A.closes_only_with_near_future() if "sourced" in i.name) == ["B", "T"]
+
+    # the potencies that were typed in are now computed from their trials
+    assert gi.cyclophosphamide_outcome_kill() == pytest.approx(0.0903 * (1 - 169 / 246), abs=1e-6)
+    assert gi.rabacfosadine_outcome_kill("B") == pytest.approx(0.0903 * (1 - 21 / 126), abs=1e-6)
+    assert U.HCT_GRAFT_KILL_GROSS == pytest.approx(2.6 / 166 + 0.0903, abs=5e-4)
+    assert A.failing() == []

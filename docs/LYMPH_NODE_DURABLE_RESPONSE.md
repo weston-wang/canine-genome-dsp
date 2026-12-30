@@ -1,5 +1,8 @@
 # Durable response in canine multicentric lymphoma
 
+> **SUPERSEDED ON ITS CONCLUSIONS (2026-12-30).** The current answer is the block at the top of `LYMPH_NODE_STATUS.md` (section M.38). Since this file was written, three inputs were replaced with sourced values (rabacfosadine and cyclophosphamide potencies from their placebo-controlled trials, and every escape rate), and with them the programmes built only from drugs obtainable today no longer close either lineage. This file is kept because it is the narrative record of the mechanism analysis (the bar, the brain sanctuary, the toxicity ledger). Do not quote its margins or its "closed" statements.
+
+
 What carries a lasting remission, how the disease escapes, what closes each escape route, and what
 cure or 10-year control would actually require.
 

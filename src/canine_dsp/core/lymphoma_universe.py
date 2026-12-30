@@ -134,7 +134,7 @@ def outcome_kill(ttp_ratio: float, growth: float = GROWTH_PER_DAY) -> float:
 
 
 #: Time-to-progression ratios and their sources.
-APAVAC_TTP_RATIO = 2.55            # 148 DLBCL dogs, retrospective, weak controls (PMID 31174615)
+APAVAC_TTP_RATIO = 2.55            # 300 DLBCL dogs, retrospective; 148 of them are the chemotherapy-only arm (PMID 31174615)
 CD8_ADDBACK_TFS_RATIO = 338 / 71   # tumour-free survival, 8 infused vs 12 matched historical dogs (PMID 22355761)
 
 
@@ -147,7 +147,7 @@ def universe_agents(compartment: str, immunophenotype: str) -> tuple:
             "autologous tumour vaccine (APAVAC-type, HSPPC + hydroxyapatite)", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR,
             outcome_kill(APAVAC_TTP_RATIO), 1.0 if sys_ else 0.0, 1.0, True, division_gated=True,
             antigen_targets=(), vulnerable_to=frozenset({"antigen_presentation"}),
-            evidence="DOG: 148 DLBCL dogs, median LSS 413 vs 165 d, 3-year survival 10% vs 8% (the tail is flat), no "
+            evidence="DOG: 300 DLBCL dogs (148 chemotherapy-only controls), median LSS 413 vs 165 d, 3-year survival 10% vs 8% (the tail is flat), no "
                      "adverse events in 300 dogs (PMID 31174615); RCT n=19 TTP 304 vs 41 d (PMID 24300788).",
             potency_evidence=("OUTCOME: k = g(1 - 1/2.55) = %.3f/day from the TTP ratio; control arms are weak "
                               "(median TTP 98 d vs ~176-244 d for contemporary CHOP) so this OVERSTATES. Treated as "
@@ -286,7 +286,9 @@ def brain_agents(compartment: str, immunophenotype: str, *, car_duty: float = IT
 # an OUTCOME-calibrated or TRANSFERRED input, never excluded for lacking canine data (CLAUDE.md rule 13).
 # --------------------------------------------------------------------------------------------------------
 HCT_WINDOW_DAYS = 166.0           # day 14 to day 180
-HCT_GRAFT_KILL_GROSS = 0.106      # central: 2.6 net e-folds over 166 d = 0.0157 /day net, plus the 0.0903 growth bar the clock subtracts
+HCT_NET_EFOLDS = 2.6               # central of the canine/human allo-over-auto bracket (docs/universe/SWEEP_hct_model.md; 2.16-2.6 recomputed in M.36)
+# gross kill = net e-folds over the window, plus the growth bar the clock subtracts. Computed, not typed (section M.38): 0.106.
+HCT_GRAFT_KILL_GROSS = round(HCT_NET_EFOLDS / HCT_WINDOW_DAYS + GROWTH_PER_DAY, 3)
 VACCINE_DTERT_PFS_K = 0.0         # PFS 11.4 vs 11.3 weeks (PMID 23902422)
 VACCINE_DTERT_OS_K = outcome_kill(2.6)   # OS 76.1 vs 29.3 weeks, owner-selected controls
 VACCINE_DTERT_KILL = 0.5 * (VACCINE_DTERT_PFS_K + VACCINE_DTERT_OS_K)   # midpoint of the two endpoint calibrations

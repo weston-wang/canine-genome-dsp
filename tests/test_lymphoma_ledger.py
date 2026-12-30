@@ -91,8 +91,10 @@ def test_plasma_method_underpredicts_chop_so_chop_potencies_are_regimen_calibrat
     c = gi.cytotoxic_integrated_exposure()
     assert c["doxorubicin"]["e_folds_per_dose"] < 0.5 and c["vincristine"]["e_folds_per_dose"] < 0.5
     grades = {a.name: G.potency_grade(a) for a in G.grounded_agents(SYSTEMIC, B)}
-    for n in ("doxorubicin", "vincristine", "cyclophosphamide"):
+    for n in ("doxorubicin", "vincristine"):
         assert grades[n] == "REGIMEN-CALIBRATED"
+    # cyclophosphamide left this group in section M.38: it is calibrated on its own randomised placebo-controlled trial
+    assert grades["cyclophosphamide"] == "OUTCOME"
 
 
 # ---------- toxicity: no fail-open, charged co-dose, time dimension ----------

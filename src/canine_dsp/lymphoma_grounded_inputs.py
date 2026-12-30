@@ -344,3 +344,16 @@ def rabacfosadine_outcome_kill(immunophenotype: str = "all", growth: float = GRO
     figure but overstates T-cell disease 2.4-fold, and the T-cell programme is the only place the model uses the drug."""
     d = RABACFOSADINE_RCT_PFS_DAYS
     return growth * (1.0 - d["placebo"] / d[immunophenotype])
+
+
+# Cyclophosphamide, calibrated on the only randomised, placebo-controlled canine comparison that isolates it (section M.38).
+# PMID 20691026, doi:10.1111/j.1476-5829.2010.00215.x: doxorubicin + prednisone with cyclophosphamide (n=15) or placebo (n=17),
+# median progression-free interval 246 d vs 169 d. The difference was NOT statistically significant (P=0.58; the trial was
+# powered for a 3.1-fold change), so this is a point estimate with a wide interval, not a demonstrated effect. Dose there was
+# ~150 mg/m2 every 3 weeks. It replaces a typed-in 0.12 x 0.35 = 0.042/day that had no source at all.
+CYCLOPHOSPHAMIDE_RCT_PFI_DAYS = {"with": 246.0, "placebo": 169.0}
+
+
+def cyclophosphamide_outcome_kill(growth: float = GROWTH_PER_DAY) -> float:
+    d = CYCLOPHOSPHAMIDE_RCT_PFI_DAYS
+    return growth * (1.0 - d["placebo"] / d["with"])

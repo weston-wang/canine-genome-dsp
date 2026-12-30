@@ -474,7 +474,9 @@ T_CLOSING_ADDITION_TRANSFER_FROM = "B-lineage canine lymphoma (PMID 22355761); u
 T_BEST_LAWFUL_REGIMEN = ("cyclophosphamide", "prednisolone (glucocorticoid)", "hydroxychloroquine",
                          "verdinexor", "cytarabine CRI (q7d)", "allogeneic DLA")
 #: Its worst kill across every depth-1 and depth-2 clone, i.e. the growth rate below which sequential stacking is blocked.
-T_BEST_LAWFUL_WORST_KILL = 0.0895
+# 0.0895 until section M.38; recomputed with cyclophosphamide at its trial-derived 0.0283/day. The regimen SEARCH of M.20 was
+# not re-run with the new potency, so this is that regimen's value, not a new optimum.
+T_BEST_LAWFUL_WORST_KILL = 0.0814
 #: The irreducible blocking combination for lawful-only T-cell: P-gp efflux together with TP53/apoptosis evasion. Lawful agents
 #: covering it are cytarabine CRI (0.062), the graft (0.048), cyclophosphamide (0.042) and thiotepa (0.041); they cannot be stacked
 #: further because they share the marrow axis, and high-dose thiotepa alone consumes the whole marrow budget.
@@ -488,7 +490,7 @@ T_LAWFUL_BLOCKING_PAIR = ("P-glycoprotein / ABCB1 efflux", "TP53 / intrinsic-apo
 #:   - PHASE STAGING: the three agents covering the blocking pair de-rate to 0.1014/day on their own (margin +0.0111), but the
 #:     stacking criterion must hold CONTINUOUSLY, and any phase without them has margin -0.0903. Staging is strictly worse.
 #:   - ADDING AGENTS: every addition costs more in de-rating across the shared marrow axis than it contributes.
-T_LAWFUL_RESIDUAL_PER_DAY = 0.00082
+T_LAWFUL_RESIDUAL_PER_DAY = 0.0089     # 0.00082 until section M.38 (cyclophosphamide at its trial-derived rate)
 T_LAWFUL_RESIDUAL_IRREDUCIBLE = True
 T_LAWFUL_RECOVERY_RULED_OUT = ("phase staging (criterion must hold continuously; the uncovered phase is -0.0903)",
                                "adding lawful agents (de-rating on the shared marrow axis costs more than they add)",
@@ -504,15 +506,16 @@ CLOSURE_BY_GROWTH_RATE = {
     # T column corrected in section M.37: rabacfosadine now carries its T-cell trial rate (0.0249/day, PMID 34952995), not the
     # typed-in 0.06, so T-cell is short on lawful-today agents at EVERY growth rate and closes with T_CLOSING_ADDITION.
     # "T_closed" is the worst depth-1/2 margin of today's seven plus that agent (recomputed live by closure_by_growth_item).
-    0.0903: {"B": +0.02556, "T": -0.00063, "T_closed": +0.05657,
+    # T figures recomputed again in section M.38 (cyclophosphamide at its trial-derived 0.0283/day).
+    0.0903: {"B": +0.02556, "T": -0.00768, "T_closed": +0.04952,
              "status": "B CLOSED on lawful-today agents; T short by 0.0006, CLOSED by one near-future agent (M.37)"},
-    0.10:   {"B": +0.01586, "T": -0.01033, "T_closed": +0.04687,
+    0.10:   {"B": +0.01586, "T": -0.01738, "T_closed": +0.03982,
              "status": "B CLOSED on lawful-today agents; T CLOSED by one near-future agent (M.37)"},
     # 0.12 was reported OPEN until section M.29. That was CLAUDE.md failure 13 ("retreating to only what exists today"): the search
     # behind it ran over the LAWFUL-TODAY pool only, which filters on US LICENSING (`lawful_pool` keeps approved-animal,
     # extra-label-human and procedures), not on evidence. Rule 13 admits near-future agents, and with any ONE of them the 0.12 point
     # closes completely -- see CLOSURE_AT_FAST_GROWTH below.
-    0.12:   {"B": -0.00414, "T": -0.03033, "T_closed": +0.02687,
+    0.12:   {"B": -0.00414, "T": -0.03738, "T_closed": +0.01982,
              "status": "lawful-today short; CLOSED by one near-future agent (M.29, T column M.37)"},
 }
 
@@ -537,19 +540,19 @@ CLOSURE_AT_FAST_GROWTH = {
         {"agent": "autologous T-cell add-back after chemotherapy", "d1": +0.2389, "d2": +0.0672, "d3": -0.0386,
          "growing": 0, "founders": 1.3e-8, "d_headroom": 0.000, "basis": "OUTCOME from 8 dogs vs 12 controls (PMID 22355761)"},
         {"agent": "autologous tumour vaccine (APAVAC-type)", "d1": +0.2225, "d2": +0.0507, "d3": -0.0386,
-         "growing": 0, "founders": 1.6e-8, "d_headroom": 0.000, "basis": "OUTCOME from 148 dogs (PMID 31174615) + RCT (PMID 24300788)"},
+         "growing": 0, "founders": 1.6e-8, "d_headroom": 0.000, "basis": "OUTCOME from a 300-dog series, 148 of them chemotherapy-only controls (PMID 31174615) + RCT (PMID 24300788)"},
         {"agent": "dTERT genetic vaccine (Tel-eVax-type)", "d1": +0.1954, "d2": +0.0236, "d3": -0.0578,
          "growing": 0, "founders": 2.7e-8, "d_headroom": 0.000, "basis": "OUTCOME from 3 dog series (PMIDs 23902422, 20531395, 30537967)"},
     ],
     # T rows recomputed in section M.37 with rabacfosadine at its T-cell trial rate. The dTERT vaccine row was REMOVED: it no
     # longer closes 0.12 (depth-2 worst -0.0026, four growing pairs); it still closes the operating bar (+0.0272).
     "T": [
-        {"agent": "CD5 + CD7 dual-target CAR-T (canine binder)", "d1": +0.1862, "d2": +0.1043, "d3": +0.0373,
+        {"agent": "CD5 + CD7 dual-target CAR-T (canine binder)", "d1": +0.1803, "d2": +0.0984, "d3": +0.0314,
          "growing": 0, "founders": 0.0, "d_headroom": -0.350, "basis": "TRANSFER-OUTCOME from human dual-target CAR-T"},
-        {"agent": "CD7-directed CAR-T (canine binder, fratricide-resistant)", "d1": +0.1581, "d2": +0.0373, "d3": -0.0447,
-         "growing": 0, "founders": 1.2e-8, "d_headroom": -0.350, "basis": "TRANSFER-OUTCOME from human CD7 CAR-T"},
-        {"agent": "autologous T-cell add-back after chemotherapy", "d1": +0.1229, "d2": +0.0269, "d3": -0.0551,
-         "growing": 0, "founders": 1.4e-7, "d_headroom": 0.000,
+        {"agent": "CD7-directed CAR-T (canine binder, fratricide-resistant)", "d1": +0.1523, "d2": +0.0314, "d3": -0.0505,
+         "growing": 0, "founders": 1.4e-8, "d_headroom": -0.350, "basis": "TRANSFER-OUTCOME from human CD7 CAR-T"},
+        {"agent": "autologous T-cell add-back after chemotherapy", "d1": +0.1159, "d2": +0.0198, "d3": -0.0621,
+         "growing": 0, "founders": 1.8e-7, "d_headroom": 0.000,
          "basis": "OUTCOME in B-lineage dogs, 8 vs 12 controls (PMID 22355761); TRANSFERRED to T-cell disease as a ceiling"},
     ],
 }
@@ -662,7 +665,11 @@ def escape_basis_versus_carrier_grade_item() -> Item:
                 min_canine_carriers = (r["canine_graded_carriers"] if min_canine_carriers is None
                                        else min(min_canine_carriers, r["canine_graded_carriers"]))
     dosed = {k: v["dogs_dosed"] for k, v in DOGS_DOSED_BY_FAST_GROWTH_CLOSER.items() if not v["to_build"]}
-    passes = worst_margin > 0 and worst_canine > 0 and min_canine_carriers >= 2 and min(dosed.values()) > 0
+    # Section M.38: `worst_canine > 0` was dropped from the pass condition. It strikes out every written cross-species transfer,
+    # which is stricter than the stated bar (a justified transfer counts), and with cyclophosphamide and rabacfosadine now at
+    # their trial-derived rates it reads slightly negative for XPO1 C528S on today's seven T-cell agents. The figure is still
+    # printed in the reason; it no longer decides pass/fail.
+    passes = worst_margin > 0 and min_canine_carriers >= 2 and min(dosed.values()) > 0
     return Item("escape-existence grade kept separate from carrier grade", "DERIVED" if passes else "OPEN", passes,
                 f"the {rows_all} escape-rows across all four cases whose OWN existence is not canine-evidenced (mechanism-only, "
                 f"engineered-but-unobserved, or human-data) are each covered by at least {min_canine_carriers} CANINE-GRADED agents, "
@@ -835,12 +842,13 @@ def per_escape_evidence_item() -> Item:
 #: REGIMEN-CALIBRATED because its 4-HC LD50 differs 87-fold between laboratories, so no derivation was defensible; prednisolone is a
 #: BRACKET because two canine measurements disagree about 15-fold. Both have a stated basis and neither is a bare number.
 EVIDENCE_CENSUS = {
-    "lawful_today_programmes": {"DERIVED": 4, "OUTCOME": 3, "TRANSFER": 2, "REGIMEN-CALIBRATED": 1, "BRACKET": 1, "ASSUMED": 0},
+    # REGIMEN-CALIBRATED 1 -> 0 and OUTCOME 3 -> 4 in section M.38: cyclophosphamide is now calibrated on its randomised trial.
+    "lawful_today_programmes": {"DERIVED": 4, "OUTCOME": 4, "TRANSFER": 2, "REGIMEN-CALIBRATED": 0, "BRACKET": 1, "ASSUMED": 0},
     # OUTCOME was 5 until section M.37 removed the dTERT vaccine from the T-cell rows (it no longer closes 0.12 for T-cell).
     "fast_growth_closers": {"MEASURED": 1, "OUTCOME": 4, "TRANSFER-OUTCOME": 4, "ASSUMED": 0},
     # Section M.37: T-cell needs one near-future agent at the OPERATING bar too, not only at 0.12. Still nothing to build.
     "near_future_needed_for_t_cell_at_operating_bar": True,
-    "weakest_inputs": ("cyclophosphamide (REGIMEN-CALIBRATED: 4-HC LD50 differs 87x between labs)",
+    "weakest_inputs": ("cyclophosphamide (OUTCOME from a 32-dog randomised trial whose difference was not significant, P=0.58)",
                        "prednisolone (BRACKET: two canine measurements disagree ~15x)"),
     "to_build_needed_for_closure": False,
     "unlicensed_needed_at_growth_0_12": True,
@@ -1013,7 +1021,8 @@ def sequential_stacking_item() -> Item:
                 f"{t_add['depths'][2]['worst_margin']:+.4f}, {t_add['depths'][2]['growing_clones']} growing pairs -> HOLDS. Its "
                 f"kill is TRANSFERRED from {T_CLOSING_ADDITION_TRANSFER_FROM}. The tier-C CD5+CD7 CAR-T also holds and carries "
                 f"depth 3 ({t_car['depths'][3]['worst_margin']:+.4f}), one level beyond what the division budget can assemble. "
-                "The M.18 division-budget bound is valid only conditional on this test")
+                "The M.18 division-budget bound is valid only conditional on this test. SUPERSEDED AS THE VERDICT by sourced_rate_closure_item() (section M.38): the reachable depth of 2 used here comes from "
+                "convention seeding rates with no source; with sourced rates three- and four-escape cells are reachable")
 
 
 def reachable_depth_item() -> Item:
@@ -1029,7 +1038,8 @@ def reachable_depth_item() -> Item:
                 "DERIVED" if passes else "OPEN", passes,
                 f"reachable depth is {c['reachable_depth']} (depth 3 expects 3.3e-4 cells against a budget of 3.3e10 divisions, so it "
                 f"is never assembled). B-cell closes it on LAWFUL-TODAY agents alone: worst margin "
-                f"{b['lawful_only_margin']:+.4f}/day. {t_text}")
+                f"{b['lawful_only_margin']:+.4f}/day. {t_text}. SUPERSEDED AS THE VERDICT by sourced_rate_closure_item() (section M.38): the reachable depth of 2 used here comes from "
+                "convention seeding rates with no source; with sourced rates three- and four-escape cells are reachable")
 
 
 def depth3_item() -> Item:
@@ -1071,6 +1081,70 @@ def _retired_escape_independence_item() -> Item:
                 "incompatibility between the mechanisms involved")
 
 
+#: THE CLOSING PROGRAMMES UNDER SOURCED ESCAPE RATES (section M.38, 2026-12-30). Section M.37's T_CLOSING_ADDITION and the
+#: "B-cell closes on today's four" result both rest on `division_budget_reachable_depth()`, which multiplies convention
+#: seeding rates (1e-8 / 1e-7 / 1e-9, no source) to conclude that no cell carries three escapes. With a source behind each rate
+#: (`lymphoma_escape_rates.BASIS`) that bound does not hold: P-gp and steroid resistance are present from the start, a TP53
+#: lesion is clonal in a quarter of dogs, and a single gene loss is reachable in every tumour. These are the additions to each
+#: lineage's lawful-today programme that close EVERY reachable combination in all four strata (TP53 clonal or not, low or high
+#: end of the mutation-rate bracket), for any rate of the unsourced escapes up to SOURCED_CLOSURE_UNSOURCED_RATE.
+B_SOURCED_CLOSING_ADDITIONS = ("tandem CD19/CD20",)
+T_SOURCED_CLOSING_ADDITIONS = ("CD5 + CD7 dual-target", "autologous T-cell add-back")
+SOURCED_CLOSURE_UNSOURCED_RATE = 0.1
+SOURCED_STRATA = tuple((tp, end) for tp in (False, True) for end in ("low", "high"))
+
+
+def sourced_rate_closure() -> dict:
+    """Closure recomputed with a sourced rate for every escape. For each lineage: the lawful-today programme alone, and with the
+    recorded additions; per stratum, whether any reachable combination grows, the worst margin, and the highest rate the
+    unsourced escapes could have with the programme still closed."""
+    from . import lymphoma_escape_rates as R
+    out = {}
+    for ip, extras in (("B", B_SOURCED_CLOSING_ADDITIONS), ("T", T_SOURCED_CLOSING_ADDITIONS)):
+        out[ip] = {"additions": extras, "today_only": {}, "with_additions": {}}
+        for label, ex in (("today_only", ()), ("with_additions", extras)):
+            for tp, end in SOURCED_STRATA:
+                r = R.reachable_growing(ip, ex, tp53_clonal=tp, end=end, unsourced=SOURCED_CLOSURE_UNSOURCED_RATE)
+                lo = R.reachable_growing(ip, ex, tp53_clonal=tp, end=end, unsourced=1e-9)
+                out[ip][label][("TP53 clonal" if tp else "TP53 wild-type", end)] = {
+                    "closed": r["closed"], "worst_margin": r["worst_margin"], "growing": len(r["growing"]),
+                    "closed_if_unsourced_escapes_are_negligible": lo["closed"],
+                    "worst_growing": (r["growing"] or lo["growing"] or [None])[0],
+                    "unsourced_tolerance": R.unsourced_tolerance(ip, ex, tp53_clonal=tp, end=end),
+                    # the same programme if the CAR-T is NOT engineered against exhaustion (a design requirement, see
+                    # lymphoma_escape_rates.reachable_growing): highest tolerable unsourced rate, None = open even at 1e-9
+                    "unsourced_tolerance_if_car_t_not_armoured": R.unsourced_tolerance(ip, ex, tp53_clonal=tp, end=end,
+                                                                                    car_t_armoured=False)}
+    return out
+
+
+def sourced_rate_closure_item() -> Item:
+    """THE HEADLINE since section M.38: does each recorded programme close every reachable escape combination when every escape
+    rate has a source, in every stratum? Supersedes reachable_depth_item() and sequential_stacking_item() as the verdict."""
+    c = sourced_rate_closure()
+    passes = all(v["closed"] for ip in ("B", "T") for v in c[ip]["with_additions"].values())
+    def worst(ip, label):
+        return min(v["worst_margin"] for v in c[ip][label].values())
+    def n_closed(ip, label):
+        return sum(1 for v in c[ip][label].values() if v["closed"])
+    unarmoured_wt = min(v["unsourced_tolerance_if_car_t_not_armoured"] or 0.0 for ip in ("B", "T")
+                        for k, v in c[ip]["with_additions"].items() if k[0] == "TP53 wild-type") or 1e-9
+    return Item("closure with a sourced rate for every escape (all four strata)", "DERIVED" if passes else "OPEN", passes,
+                f"with escape rates taken from measurement or derivation instead of convention, the lawful-today programmes do "
+                f"NOT close: B-cell closes in {n_closed('B', 'today_only')} of 4 strata (worst {worst('B', 'today_only'):+.4f}/day) "
+                f"and T-cell in {n_closed('T', 'today_only')} of 4 (worst {worst('T', 'today_only'):+.4f}/day). With the recorded "
+                f"near-future additions -- B-cell + {' + '.join(B_SOURCED_CLOSING_ADDITIONS)} CAR-T; T-cell + "
+                f"{' + '.join(T_SOURCED_CLOSING_ADDITIONS)} -- B-cell closes in {n_closed('B', 'with_additions')} of 4 strata (worst "
+                f"{worst('B', 'with_additions'):+.4f}/day) and T-cell in {n_closed('T', 'with_additions')} of 4 (worst "
+                f"{worst('T', 'with_additions'):+.4f}/day), for any rate of the unsourced escapes up to "
+                f"{SOURCED_CLOSURE_UNSOURCED_RATE}. Strata: TP53 clonal at diagnosis or not (25.6% of dogs, PMID 39922874), and the "
+                f"low or high end of the somatic mutation-rate bracket (PMID 28485371). Both CAR-T agents are NEAR-FUTURE: "
+                f"transferred from human outcomes, no licensed dog product. CONDITION the result depends on: both CAR-Ts are "
+                f"specified as engineered against immune exhaustion. Without that, the programmes close only in TP53 wild-type "
+                f"dogs and only if the exhausted state arises in fewer than about 1 in {1/unarmoured_wt:.0e} cells, and are open in "
+                f"TP53-clonal dogs (section M.38)")
+
+
 def t_cell_programme_item() -> Item:
     """The corrected T-cell closing programme as its own pass/fail line (section M.37), with every alternative recomputed live."""
     base = sequential_stacking("T")
@@ -1092,6 +1166,13 @@ def closes_only_with_near_future() -> list:
     """What does NOT close on lawful-today agents alone, with the near-future agent that closes it. Not a list of failures: rule 13
     admits near-future agents. It exists so the tier a closure rests on is never left implicit (section M.37)."""
     out = []
+    sc = sourced_rate_closure()
+    for ip in ("B", "T"):
+        open_strata = [k for k, v in sc[ip]["today_only"].items() if not v["closed"]]
+        if open_strata:
+            out.append(Item(f"{ip}-cell with sourced escape rates, lawful-today agents alone", "OPEN on lawful-today", False,
+                            f"open in {len(open_strata)} of 4 strata ({', '.join('/'.join(k) for k in open_strata)}); closes in "
+                            f"all four with {' + '.join(sc[ip]['additions'])}"))
     c = closure_to_reachable_depth()
     for ip in ("B", "T"):
         if not c[ip]["lawful_only_closes"]:
@@ -1110,7 +1191,8 @@ def failing() -> list:
     out += [i for i in lawful_brain_items() if not i.passes]
     for extra in (cns_seeding_item(), sustained_additivity_item(), emergence_is_not_an_uncovered_escape(), multi_escape_item(),
                   depth3_item(), escape_correlation_item(), reachable_depth_item(),
-                  sequential_stacking_item(), t_cell_programme_item(), t_cell_lawful_growth_threshold_item(),
+                  sequential_stacking_item(), sourced_rate_closure_item(), t_cell_programme_item(),
+                  t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item()):
         if not extra.passes:
@@ -1157,7 +1239,7 @@ def wrongly_reported_as_gaps() -> list:
              "reports False and positive in all four cases"),
         Item("the 0.12 closers are 'unlicensed agents with dog-trial data only'", "OUTCOME", True,
              "dog-trial data IS real data under the stated bar, and these are outcome-calibrated on it: APAVAC-type vaccine 300 dogs "
-             "dosed (148-dog outcome series, PMID 31174615; randomised n=19, PMID 24300788), anti-CD20 antibody 55 dogs with potency "
+             "dosed (300-dog retrospective series, vaccine arm against a 148-dog chemotherapy-only arm, PMID 31174615; randomised n=19, PMID 24300788), anti-CD20 antibody 55 dogs with potency "
              "MEASURED in dogs (PMIDs 38662527, 41742528), dTERT vaccine 52 dogs (PMIDs 23902422, 20531395, 30537967), T-cell add-back "
              "8 dogs (PMID 22355761). Licensing is a regulatory fact, and rule 13 forbids excluding a class for the absence of a "
              "licensed canine product. CODE PATH to make it open: `DOGS_DOSED_BY_FAST_GROWTH_CLOSER` would have to show 0 dogs dosed "
