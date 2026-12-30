@@ -80,7 +80,8 @@ from . import microtubule_route as mt
 from . import response_duration as rd
 from .catalogue import GROWTH_PER_DAY, LEPTOMENINGEAL, PARENCHYMA
 
-#: Reported 1:1 brain:plasma for avanbulin in rodents. PMID 39371261.
+#: Brain:plasma for avanbulin in mice, measured 1.3 at 2 h and 1.6 at 6 h (PMID 34232318). The
+#: constant keeps the conservative 1.00. (Was cited to PMID 39371261, which is the radiation trial.)
 LISAVANBULIN_BRAIN_PLASMA = 1.00
 #: Peripheral sensory neuropathy incidence. 1 of 26, grade 1, vs 46% for sagopilone.
 LISAVANBULIN_NEUROPATHY_RATE = 1 / 26

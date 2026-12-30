@@ -15,23 +15,120 @@ route, at every site the disease occupies?
 **Answer (corrected 2026-12-30): not yet, at the stated bar.** Coverage holds: all 16 enumerated
 escape routes have a named closing agent and none of those agents is theoretical. The computed
 inequality does not hold. With the induction agent's kill rate derived from its own source, the
-worst-case margin is about **−0.014/day** in invaded brain (range −0.025 to +0.011) and
-**+0.004/day** in the leptomeninges (range −0.007 to +0.029): about zero, where +0.59 and +0.61 were
-reported before. The earlier figures read total drug as free drug and a 144-hour assay as 72 hours.
+worst-case margin is about **−0.004/day** in invaded brain (range −0.017 to +0.027) and
+**+0.014/day** in the leptomeninges (range +0.000 to +0.045), where +0.59 and +0.61 were reported
+before. Spinal fluid and the surface mass close. The invading edge closes on three of the four
+cell-line values the source reports and sits at breakeven on the fourth, which is the one the model
+uses (section 0). The earlier figures read total drug as free drug and a 144-hour assay as 72 hours.
 Of 29 graded inputs, 21 pass, 2 are contradicted by their own source and 6 are hand-set constants
 with no citation. The full programme does not fit the toxicity budget as a concurrent set; a phased
 kill-then-hold schedule does. The output is a checklist, not a probability, and the checklist is
-not complete. The deciding measurement is the unbound fraction of RGN3067 in brain tissue.
+not complete. The deciding measurements are the unbound fraction of RGN3067 in brain tissue and its IC50 in canine histiocytic cells.
 
 ---
+
+## 0. The brain is the case
+
+This tumour starts in the brain and stays there, so the whole question is asked at three brain
+sites. At each one there are two separate tests: **does drug get there** (delivery), and **once
+there, does it kill faster than the tumour grows** (the margin). Delivery was the problem this work
+spent longest on, and it is the part that has held up under every re-check.
+
+### Site by site
+
+| Site | How drug gets there | What backs the delivery | Does it close |
+|---|---|---|---|
+| **Mass on the brain surface** | Surgery and radiation remove it. It sits outside the barrier, so drugs in blood reach what is left. | Abemaciclib measured at 19–96× its target in resected human brain-lesion tissue | **Yes.** Removed, then held |
+| **Spinal fluid and meninges** | By mouth. Intrathecal injection is an independent second way in. | Requirement is access 0.0145. Intrathecal bolus delivers 14× against a needed 2.89×, at about 1 complication in 112 in dogs | **Yes: 10 of 10 computed routes at the low end, 10 of 10 at the point estimate.** Worst margin +0.014/day (range +0.000 to +0.045). Thin at the low end, which is what the intrathecal route is for |
+| **Invading edge, behind the intact barrier** | By mouth, with molecules chosen to cross on their own. No device and no procedure. | Measured directly in gadolinium-non-enhancing tumour, which is tissue behind an intact barrier by definition: ribociclib 65–693 nM unbound, niraparib 226.7 nM unbound (n = 38), abemaciclib 31 nM unbound. RGN3067 total brain level equals total plasma level | **Delivery yes. Margin depends on the cell line:** all 10 routes close on 3 of the 4 reported cell-line values; on the least sensitive one 2 of 10 close and the rest sit at −0.004/day (range −0.017 to +0.027) |
+
+### The invading edge, line by line
+
+The induction agent's kill rate is derived from its own source: unbound time-average exposure, and
+the IC50 over that line's own assay length. The source reports two established human glioblastoma lines and the range across four
+patient-derived ones. The model's convention is the least sensitive value. All four reported values
+are shown (U87's assay length is taken as LN-18's 72 hours), at both ends of the
+measured protein binding (1.8% and 2.6% unbound).
+
+| Cell line | IC50 | Kill per day (1.8% / 2.6% unbound) | Worst-route margin per day | Routes closed |
+|---|---|---|---|---|
+| U87 | 117 nM, 3-day assay | 0.329 / 0.411 | +0.202 / +0.255 | 10 of 10 / 10 of 10 |
+| LN-18 | 560 nM, 3-day assay | 0.100 / 0.137 | +0.026 / +0.055 | 10 of 10 / 10 of 10 |
+| patient-derived, most sensitive | 148 nM, 6-day assay | 0.141 / 0.178 | +0.058 / +0.088 | 10 of 10 / 10 of 10 |
+| patient-derived, least sensitive (model convention) | 616 nM, 6-day assay | 0.046 / 0.063 | −0.017 / −0.004 | 2 of 10 / 2 of 10 |
+
+None of these is a canine histiocytic line, so which row applies to this tumour is not known.
+Canine histiocytic lines are measured as highly sensitive to this drug class (vincristine IC50 about
+3 nM), which argues against the worst row but does not replace the measurement.
+
+**What decides it, as two numbers a laboratory can produce.** Every route at the edge closes when
+the microtubule agent's own kill reaches 0.068/day. That is either:
+
+- an unbound time-average concentration in brain of **310 nM** at the worst-line IC50, against an estimated 197–284 nM (the unbound fraction in brain tissue is not measured; the plasma fraction stands in for it), or
+- an IC50 in canine histiocytic cells **below 390–564 nM** on a 6-day assay, at the exposure already measured.
+
+### Every computed route, at both sites
+
+Margin per day: low end / point estimate / high end, on the least sensitive value. Low is 1.8%
+unbound at time-average exposure, point is 2.6% at time-average, high is 2.6% at peak.
+
+| Escape route | Invading edge | Spinal fluid and meninges |
+|---|---|---|
+| MAPK reactivation above MEK (RAS/RAF) | −0.015 / −0.002 / +0.029 | +0.001 / +0.014 / +0.045 |
+| MEK target-site mutation | −0.015 / −0.002 / +0.029 | +0.001 / +0.014 / +0.045 |
+| activating ERK lesion | −0.015 / −0.002 / +0.029 | +0.001 / +0.014 / +0.045 |
+| RTK bypass into PI3K/AKT | +0.031 / +0.045 / +0.076 | +0.047 / +0.061 / +0.092 |
+| CSF1R-independence (lineage escape) | −0.015 / −0.002 / +0.029 | +0.001 / +0.014 / +0.045 |
+| antigen loss, MHC-I intact | −0.015 / −0.002 / +0.029 | +0.000 / +0.014 / +0.045 |
+| NF-kB-independence | −0.015 / −0.002 / +0.029 | +0.001 / +0.014 / +0.045 |
+| ferroptosis resistance (GPX4 up) | −0.015 / −0.002 / +0.029 | +0.001 / +0.014 / +0.045 |
+| autophagy-independence | −0.017 / −0.004 / +0.027 | +0.000 / +0.014 / +0.045 |
+| drug-tolerant persister | +0.021 / +0.032 / +0.057 | +0.037 / +0.048 / +0.073 |
+
+The other eight routes (two disease routes outside the margin model, the four from the independent
+audit, and the two added on 2026-12-30) are closed structurally at every site: the tumour's change
+has nothing to act on in the drugs being used, or a named successor takes over. They carry no
+margin, so the site does not change them.
+
+### How delivery got settled
+
+1. **Systemic delivery of an ordinary drug fails everywhere in the brain.** At 2.1% access in brain
+   tissue and 0.5% in spinal fluid, all ten computed routes were open at both sites.
+2. **The requirement turned out to be modest, and met by choosing the molecule.** Not access 1.0 but
+   0.196 in brain tissue and 0.0145 in spinal fluid. Drugs that cross on their own clear that by
+   mouth, so access and time-on-drug come from one schedule. Devices were scored on their own
+   measured numbers and lose: implanted ultrasound gives 5.9×, still short for an ordinary drug, and
+   convection-enhanced delivery cannot be repeated often enough.
+3. **The hardest site was then measured rather than inferred.** Drug concentration in non-enhancing
+   tumour answers the intact-barrier question directly, and three licensed drugs have it.
+4. **What the 2026-12-30 corrections changed is potency, not delivery.** Reading total drug as free
+   drug overstated the induction agent's kill about tenfold. The delivery findings above were
+   re-read at source and stand.
+
+### A second molecule in the same class, further along
+
+Lisavanbulin is an oral colchicine-site microtubule agent of the same class as RGN3067 and was this
+project's original induction agent. Unlike RGN3067 it has been dosed in people with brain tumours.
+Per PubMed: brain-to-plasma ratios of 1.3 and 1.6 in mice
+([DOI](https://doi.org/10.1093/neuonc/noab162)); once-daily oral dosing tolerated to 30 mg/day in
+glioma patients, with avanbulin Cmax about 147 ng/mL and AUC about 1,575 h·ng/mL; one complete and
+one partial response among 28 phase 1 patients, both lasting more than four years, but a median
+progression-free survival of 1.6 months and a phase 2a arm stopped at 1 response in 9
+([DOI](https://doi.org/10.1016/j.xcrm.2025.102165)). Median IC50 about 10 nM in lymphoma lines
+(PMID 37293172). It is **not graded into the margin**: its unbound fraction was not found, so no
+kill rate is derived. On these figures every edge route would close if at least about 1.6% of it is
+unbound in brain (25 mg/day, assuming a 3-day assay), which is an estimate to test and not a result.
+
+---
+
 
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |
 |---|---|---|
 | All 16 escape routes have a closing agent | **yes** | **yes** — 3 by margin, 12 structurally, 1 gated, 0 open |
-| Worst computed margin, invaded brain | **about −0.014 / day** (−0.025 to +0.011); was +0.59 | not computed |
-| Worst computed margin, leptomeninges | **about +0.004 / day** (−0.007 to +0.029); was +0.61 | not computed |
+| Worst computed margin, invaded brain | **about −0.004 / day** (−0.017 to +0.027); was +0.59 | not computed |
+| Worst computed margin, leptomeninges | **about +0.014 / day** (+0.000 to +0.045); was +0.61 | not computed |
 | Drugs used | 11 available today + 3 near-future, **0 theoretical** | 11 available today |
 | Graded inputs not passing | **8 of 29** (2 contradicted by source, 6 uncited constants) | same audit |
 | Items previously mis-reported as open | 9, each now graded and guarded | same |
@@ -334,10 +431,51 @@ no closure reads.
 
 **Robustness of the number carrying the most weight (corrected 2026-12-30):** there is no cushion.
 The derived induction rate is about 0.06/day against a 0.055/day growth bar, so the worst-route
-margin is about −0.014/day in invaded brain (range −0.025 to +0.011) and +0.004/day in CSF (range
-−0.007 to +0.029). The earlier 1.17/day and "112× cushion" read total drug as free drug and a
+margin is about −0.004/day in invaded brain (range −0.017 to +0.027) and +0.014/day in CSF (range
++0.000 to +0.045), on the least sensitive of the reported cell lines. The earlier 1.17/day and "112× cushion" read total drug as free drug and a
 144-hour assay as 72 hours. The deciding measurement is the unbound fraction of RGN3067 in brain
 tissue. `standard_audit.failing()` now lists the inputs that lack backing.
+
+---
+
+## 6a. What the models compute, and how realistic they are
+
+Nothing here searches text. Each result is either arithmetic on stored numbers or a count over a
+hand-written table, and the two are kept apart below.
+
+| Model | What it computes | Runs on | How realistic |
+|---|---|---|---|
+| **Kill against growth** (`core/regimen.py`) | margin = sum over agents that reach the route of (potency × access × time on drug) − growth | 10 of the 18 routes, at 2 brain sites | A first-order rate balance. Assumes kills add, exposure is constant, tissue is uniform, and drugs do not interfere. It does **not** model the CDK4/6 arrest protecting cells from the mitotic poison, which is why the schedule is phased by hand |
+| **Which drug reaches which escape** (`covers()`, `reaches()`) | Rules on pathway axis, position in the cascade, whether the kill needs division, whether it needs the antigen | Every agent × every computed route | Mechanistic logic written by hand. Not fitted to anything, so it is as good as the biology encoded |
+| **Potency from an assay** (`pkpd.emax_kill_rate`) | k = ln(1 + C / IC50) ÷ assay days; for an arrest drug, fraction suppressed = C / (C + IC50) | 7 drugs | Reads a dish's surviving fraction as steady exponential death and assumes the dish IC50 holds in tissue at the unbound concentration. No Hill slope, no time-dependence. Good to a factor of a few at best |
+| **Combination search** (`core/combination_search.py`) | Every set of up to 4 agents, kept if tolerable, ranked by worst margin | The 15-agent catalogue | Exhaustive and exact for the numbers it is given |
+| **Toxicity budget** (`core/toxicity.py`) | Per-organ fractions added up; fails if any organ passes 1.0 | 27 agent profiles | The organ named for each drug is from its label. The fractions are judgement. Three programme agents have no profile, and the full programme given at once sums to 2.0 on marrow |
+| **Dormant cells** (`core/dormancy.py`) | Kill on the dividing fraction only (0.20) | The persister route | The fraction is a hand-set constant |
+| **Growth bar** (`standard_audit.growth_bar_derivation`) | g = ln(detectable ÷ residual cells) ÷ time to relapse | One canine cohort, 16 dogs | Measured regrowth, then set 1.6–5.8× harder on purpose |
+| **Ten-year emergence** (`emergence.py`) | 40,000 random draws of exp(−rate × chance of escape) | 5 genotype tiers × 4 sites | Central rate fitted to the same 16 dogs. The spreads are hand-set. Kept only as a sensitivity check, never as the verdict |
+| **Target match, human to dog** (`sequence_conservation`) | Needleman-Wunsch alignment of UniProt sequences | 12 drug targets | Exact. Sequence identity supports a potency transfer but is not a binding measurement |
+
+**Which numbers are measured.** In canine histiocytic cells or dogs: cobimetinib potency and
+exposure, vincristine potency and dose-derived exposure, duvelisib potency, the growth bar's cohort,
+clodronate's response. In people, in the compartment at issue: ribociclib, niraparib and abemaciclib
+unbound in non-enhancing tumour. In mice and human glioblastoma lines: RGN3067.
+
+**Which are hand-entered with no citation.** The 15 catalogue kill rates (0.06–0.30/day) behind
+every computed margin; time-on-drug fractions (0.80, 0.30) and the dividing fraction (0.20); access
+for liposomes, antibodies, cells and spinal fluid; the 27 toxicity fractions; paxalisib's kill rate;
+the Monte Carlo spreads. `standard_audit.failing()` lists them. Their values are unchanged.
+
+**Which are contradicted by their own source.** RGN3067's exposure (total, not free; corrected in
+code) and the 0.021 brain-access figure (a second-hand total ratio in normal rat brain, used as if
+unbound; relabelled, value unchanged).
+
+**Which could not be re-read.** Sagopilone's 0.80, paxalisib's 0.31, hydroxychloroquine's dose,
+abemaciclib and duvelisib label exposures, anti-PD-1's 0.02.
+
+**Which routes are not computed at all.** 8 of 18: disease routes 11 and 12, audit routes A13–A16,
+and the two added on 2026-12-30. They are entries in hand-written tables. The licensed-only ledger
+(3 by margin, 12 structural, 1 gated, 0 open) is a count of typed labels, and the audit itself is a
+list of hand-set grades that code filters.
 
 ---
 

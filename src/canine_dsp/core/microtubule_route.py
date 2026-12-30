@@ -171,6 +171,120 @@ def derived_potency(exposure_fraction: float = 1.0, basis: str = "average",
     return _pk.emax_kill_rate(d.ic50_nM, conc * exposure_fraction, d.assay_days)
 
 
+#: RGN3067's own brain:plasma ratio. PMID 38398008 reports equal total levels in plasma and brain.
+#: Until 2026-12-30 every derived margin multiplied RGN3067's derived kill by SAGOPILONE's 0.80
+#: ratio as well, a cross-compound transfer with no written comparison (CLAUDE.md rule 15) and a
+#: double discount: `derived_potency` is already computed from RGN3067's own exposure.
+RGN3067_BRAIN_TO_PLASMA = 1.0
+
+#: Every IC50 the source reports for RGN3067, with its assay length in days. All are HUMAN
+#: glioblastoma lines; none is a canine histiocytic line. The model's convention is the worst one.
+#: U87's assay length is taken to be the same 72 h as LN-18's, reported alongside it.
+RGN3067_MEASURED_LINES = (
+    ("U87", 117.0, 3.0),
+    ("LN-18", 560.0, 3.0),
+    ("patient-derived, most sensitive", 148.0, 6.0),
+    ("patient-derived, least sensitive (model convention)", 616.0, 6.0),
+)
+
+
+def derived_margins(compartment: str, growth: float = GROWTH_PER_DAY,
+                    potency: float | None = None) -> dict:
+    """Per-route margins with the induction agent's kill derived from its own source AND its own
+    brain:plasma ratio."""
+    p = derived_potency() if potency is None else potency
+    return margins(compartment, growth, potency=p, access=RGN3067_BRAIN_TO_PLASMA)
+
+
+def derived_worst_margin(compartment: str, growth: float = GROWTH_PER_DAY,
+                         potency: float | None = None) -> float:
+    return min(derived_margins(compartment, growth, potency).values())
+
+
+def _kill_for(ic50_nM: float, assay_days: float, fraction_unbound: float, basis: str = "average") -> float:
+    from .. import pkpd as _pk
+
+    d = _pk.PARAMS["rgn3067"]
+    conc = d.cmax_nM * fraction_unbound * (d.average_over_peak if basis == "average" else 1.0)
+    return _pk.emax_kill_rate(ic50_nM, conc, assay_days)
+
+
+def edge_closure_by_line() -> list[dict]:
+    """Does the invading edge close, for EACH cell line the source measured, at BOTH ends of the
+    measured protein binding? Time-average exposure throughout.
+
+    This is the answer to "does the brain site close" stated without choosing a convenient line:
+    the model's worst-line convention is one row of four."""
+    from .. import pkpd as _pk
+
+    lo_fu, hi_fu = _pk.RGN3067_FRACTION_UNBOUND_RANGE
+    rows = []
+    for name, ic50, days in RGN3067_MEASURED_LINES:
+        by_fu = {}
+        for fu in (lo_fu, hi_fu):
+            k = _kill_for(ic50, days, fu)
+            m = derived_margins(PARENCHYMA, potency=k)
+            by_fu[fu] = {"kill_per_day": round(k, 4), "worst_margin": round(min(m.values()), 4),
+                         "routes_closed": sum(1 for v in m.values() if v > 0), "routes": len(m)}
+        rows.append({"line": name, "ic50_nM": ic50, "assay_days": days, "by_fraction_unbound": by_fu,
+                     "closes_at_both_ends": all(r["routes_closed"] == r["routes"]
+                                                for r in by_fu.values())})
+    return rows
+
+
+def edge_closure_thresholds() -> dict:
+    """What the invading edge needs, as two numbers a laboratory can measure.
+
+    Closure of every route needs the microtubule agent's own kill to exceed a fixed rate. That is
+    either an unbound time-average concentration in brain (at the worst-line IC50) or an IC50 in the
+    target cells (at the exposure the source measured)."""
+    import math
+
+    from .. import pkpd as _pk
+
+    d = _pk.PARAMS["rgn3067"]
+    lo, hi = 0.0, 5.0
+    for _ in range(60):                      # smallest kill rate at which every route closes
+        mid = (lo + hi) / 2
+        if derived_worst_margin(PARENCHYMA, potency=mid) > 0:
+            hi = mid
+        else:
+            lo = mid
+    k_need = hi
+    ratio = math.exp(k_need * d.assay_days) - 1.0          # required C_unbound / IC50
+    lo_fu, hi_fu = _pk.RGN3067_FRACTION_UNBOUND_RANGE
+    have = [d.cmax_nM * fu * d.average_over_peak for fu in (lo_fu, hi_fu)]
+    return {
+        "kill_needed_per_day": round(k_need, 4),
+        "unbound_average_needed_nM_at_worst_ic50": round(d.ic50_nM * ratio, 0),
+        "unbound_average_estimated_nM": [round(x, 0) for x in have],
+        "ic50_needed_nM_at_estimated_exposure_6_day_assay": [round(x / ratio, 0) for x in have],
+    }
+
+
+def cns_site_ledger() -> dict:
+    """Route by route, at each brain site, with the corrected inputs. The report's central table."""
+    from .. import pkpd as _pk
+
+    lo_fu, hi_fu = _pk.RGN3067_FRACTION_UNBOUND_RANGE
+    cases = {"low": derived_potency(fraction_unbound=lo_fu),
+             "point": derived_potency(fraction_unbound=hi_fu),
+             "high": derived_potency(basis="peak", fraction_unbound=hi_fu)}
+    out = {}
+    for comp in (PARENCHYMA, LEPTOMENINGEAL):
+        per_case = {k: derived_margins(comp, potency=p) for k, p in cases.items()}
+        routes = {name: {k: round(per_case[k][name], 4) for k in cases} for name in per_case["point"]}
+        out[comp] = {
+            "routes": routes,
+            "closed_at_point": sum(1 for r in routes.values() if r["point"] > 0),
+            "closed_at_low": sum(1 for r in routes.values() if r["low"] > 0),
+            "closed_at_high": sum(1 for r in routes.values() if r["high"] > 0),
+            "n_routes": len(routes),
+            "worst": {k: round(min(per_case[k].values()), 4) for k in cases},
+        }
+    return out
+
+
 def derived_margin_range() -> dict:
     """Worst-route margin per site across the measured unbound range and both exposure bases.
 
@@ -185,7 +299,8 @@ def derived_margin_range() -> dict:
         "unbound 2.6%, peak": derived_potency(basis="peak", fraction_unbound=hi_fu),
     }
     return {name: {"kill_per_day": round(p, 4),
-                   **{c: round(worst_margin(c, potency=p), 4) for c in (PARENCHYMA, LEPTOMENINGEAL)}}
+                   **{c: round(derived_worst_margin(c, potency=p), 4)
+                      for c in (PARENCHYMA, LEPTOMENINGEAL)}}
             for name, p in cases.items()}
 
 
@@ -205,7 +320,8 @@ def closes_on_derived_potency(exposure_fraction: float = 1.0,
                               growth: float = GROWTH_PER_DAY) -> bool:
     """Closure with the kill rate derived from measurement rather than assumed."""
     p = derived_potency(exposure_fraction)
-    return all(worst_margin(c, growth, potency=p) > 0 for c in (PARENCHYMA, LEPTOMENINGEAL))
+    return all(derived_worst_margin(c, growth, potency=p) > 0
+               for c in (PARENCHYMA, LEPTOMENINGEAL))
 
 
 def minimum_exposure_fraction_for_closure(growth: float = GROWTH_PER_DAY) -> float:

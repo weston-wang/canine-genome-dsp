@@ -957,7 +957,7 @@ def program_b() -> dict:
         "closes_at_full_measured_exposure": mr.closes_on_derived_potency(),
         "minimum_fraction_of_measured_exposure_needed": round(
             mr.minimum_exposure_fraction_for_closure(), 5),
-        "worst_margins": {c: round(mr.worst_margin(c, potency=mr.derived_potency()), 4)
+        "worst_margins": {c: round(mr.derived_worst_margin(c), 4)
                           for c in (cat.PARENCHYMA, cat.LEPTOMENINGEAL)},
         "derived_margin_range": mr.derived_margin_range(),
         "verdict": f"{_program_b_headline()} All-oral and schedule-coherent. NOT shown to be "

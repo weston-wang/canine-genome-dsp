@@ -555,7 +555,7 @@ def goal_verdict() -> dict:
     led = at.program_a_route_ledger()
     failing = sa.failing()
     p = mr.derived_potency()
-    full_margins = {c: round(mr.worst_margin(c, potency=p), 4)
+    full_margins = {c: round(mr.derived_worst_margin(c, potency=p), 4)
                     for c in (cat.PARENCHYMA, cat.LEPTOMENINGEAL)}
 
     return {

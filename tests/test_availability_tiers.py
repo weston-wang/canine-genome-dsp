@@ -174,7 +174,7 @@ def test_program_b_margins_match_the_live_regimen():
     b = at.program_b()
     p = mr.derived_potency()
     for comp, reported in b["worst_margins"].items():
-        assert reported == pytest.approx(mr.worst_margin(comp, potency=p), abs=1e-4)
+        assert reported == pytest.approx(mr.derived_worst_margin(comp, potency=p), abs=1e-4)
 
 
 def test_the_gap_is_generated_from_the_fields_not_written_as_prose():

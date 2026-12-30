@@ -3246,3 +3246,52 @@ dordaviprone, and PARP-inhibitor resistance.
 
 Tests: 829 pass. The only failures are modules that need scipy or matplotlib, which this machine
 does not have and which this line does not touch.
+
+---
+
+## 2026-12-30 (latest): the report now leads with the brain sites; one more double discount removed
+
+Wes: "the legacy in this one should have an emphasis on the brain / cns site, highlight this in the
+report and show that all routes here close", then "make sure you read the entire commit history to
+see how it got here, i remember delivery being important", then "where is the section on what
+algorithms were used and how realistic they are".
+
+All 116 commit messages were read. The delivery arc, in order: every route open on an ordinary
+systemic drug (63151e4); the requirement is access 0.196 in brain tissue and 0.0145 in spinal fluid,
+met by choosing the molecule, with devices scored and set aside (a536081); the invading edge
+measured in gadolinium-non-enhancing tumour (ac06945); the cytostatic correction (daafc6c); niraparib
+and abemaciclib measured in the same compartment (b2c3a5d, 2c0a36b). The 2026-12-30 corrections
+changed potency, not delivery.
+
+**One more correction to the computation.** Every derived margin multiplied RGN3067's kill by
+sagopilone's 0.80 brain-to-plasma ratio, although `derived_potency` is already built from RGN3067's
+own exposure and its own ratio is 1.0. That was a cross-compound transfer with no written comparison
+(rule 15) and a double discount. Removed: `core.microtubule_route.RGN3067_BRAIN_TO_PLASMA`,
+`derived_margins()`. Time on drug stays at the uncited 0.80.
+
+**What the brain sites show now** (`cns_site_ledger()`, `edge_closure_by_line()`,
+`edge_closure_thresholds()`):
+
+- Surface mass: closed.
+- Spinal fluid and meninges: all 10 computed routes close across the whole measured binding range.
+  Worst margin +0.014/day, range +0.000 to +0.045. Thin at the low end; intrathecal bolus is the
+  independent backup.
+- Invading edge: delivery is measured. On three of the four cell-line values the source reports,
+  all 10 routes close at both ends of the binding range (+0.026 to +0.255/day). On the least
+  sensitive value, which is the model's convention, 2 of 10 close and the worst margin is
+  −0.004/day (range −0.017 to +0.027). Closure of every route needs 310 nM unbound time-average in
+  brain against an estimated 197–284 nM, or an IC50 in canine histiocytic cells below 390–564 nM.
+  So "all routes close at the brain site" is **not shown** on the worst-case convention, and is
+  shown on the other three reported values. Neither is a canine histiocytic measurement.
+
+**Lead, not graded:** lisavanbulin, the same class and this project's original induction agent, has
+human brain-tumour data (PMIDs 34232318, 40532659, 37293172): mouse brain-to-plasma 1.3–1.6, oral
+30 mg/day tolerated with Cmax about 147 ng/mL and AUC about 1,575 h·ng/mL, two responses lasting
+over four years among 28, median progression-free survival 1.6 months, phase 2a stopped at 1 of 9.
+Its unbound fraction was not found, so no kill rate is derived. `core/cycled_regimen.py` cited the
+brain ratio to the wrong paper; fixed.
+
+**Report:** new section 0 (brain sites, line-by-line edge table, every computed route at both sites,
+how delivery was settled) and new section 6a (what each model computes and how realistic it is).
+
+Tests: 832 pass; the scipy and matplotlib modules still cannot run here.

@@ -229,3 +229,40 @@ def test_the_exposure_is_recorded_as_total_drug():
     note = pkpd.PARAMS["rgn3067"].note
     assert "TOTAL" in note and "UNBOUND" in note
     assert "brain homogenate" in note
+
+
+def test_rgn3067_uses_its_own_brain_ratio_not_sagopilones():
+    """Rule 15: the derived margin used to multiply RGN3067's kill by sagopilone's 0.80 brain:plasma
+    ratio, a cross-compound transfer and a double discount on an exposure already RGN3067's own."""
+    from canine_dsp.core import microtubule_route as m
+
+    p = m.derived_potency()
+    assert m.RGN3067_BRAIN_TO_PLASMA == 1.0
+    assert m.derived_worst_margin(PARENCHYMA) == pytest.approx(
+        m.worst_margin(PARENCHYMA, potency=p, access=1.0))
+    assert m.derived_worst_margin(PARENCHYMA) > m.worst_margin(PARENCHYMA, potency=p)
+
+
+def test_the_brain_site_ledger_reports_each_site_honestly():
+    """The report's central table. Spinal fluid closes across the whole measured range; the invading
+    edge does not close on the model's worst-line convention and must not be reported as closed."""
+    from canine_dsp.core import microtubule_route as m
+
+    led = m.cns_site_ledger()
+    csf, edge = led[LEPTOMENINGEAL], led[PARENCHYMA]
+    assert csf["closed_at_low"] == csf["closed_at_point"] == csf["n_routes"] == 10
+    assert edge["closed_at_point"] < edge["n_routes"]
+    assert edge["closed_at_high"] == edge["n_routes"]
+    assert edge["worst"]["low"] < 0 < edge["worst"]["high"]
+
+
+def test_the_edge_closes_on_three_of_the_four_reported_lines():
+    """Shown line by line so the worst-line convention is one row among four, not the whole story."""
+    from canine_dsp.core import microtubule_route as m
+
+    rows = m.edge_closure_by_line()
+    assert len(rows) == 4
+    assert [r["closes_at_both_ends"] for r in rows] == [True, True, True, False]
+    t = m.edge_closure_thresholds()
+    lo, hi = t["unbound_average_estimated_nM"]
+    assert lo < hi < t["unbound_average_needed_nM_at_worst_ic50"]

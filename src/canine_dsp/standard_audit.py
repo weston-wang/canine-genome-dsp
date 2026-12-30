@@ -404,8 +404,10 @@ GRADES = GRADES + (
         "divided the 616 nM IC50 by a 3-day assay, giving 1.17/day and margins of +0.59/+0.61. "
         "PMID 38398008 reports 20 uM as TOTAL drug at 97.4-98.2% protein binding, and 616 nM from "
         "a 144-hour assay. Corrected in code: about 0.063/day at the unbound time-average, so the "
-        "worst-route margin is about -0.014/day in invaded brain and +0.004/day in CSF, range "
-        "-0.025 to +0.011 and -0.007 to +0.029 (core.microtubule_route.derived_margin_range()). "
+        "worst-route margin on the least sensitive reported line is about -0.004/day in invaded "
+        "brain and +0.014/day in CSF, range -0.017 to +0.027 and +0.000 to +0.045 "
+        "(core.microtubule_route.cns_site_ledger()). On the other three reported cell-line values "
+        "every route closes (edge_closure_by_line()). "
         "The unbound fraction in BRAIN TISSUE has no basis in the record: the plasma fraction "
         "stands in for it. This is not a 'not measured in the dog' failure; the number is missing "
         "in every species. Deciding measurement: unbound fraction in brain homogenate.",
