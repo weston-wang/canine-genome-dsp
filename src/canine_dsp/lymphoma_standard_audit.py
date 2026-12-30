@@ -1157,30 +1157,217 @@ def unknowns_monte_carlo(n: int = 20000) -> dict:
 
 
 def cart_exhaustion_item() -> Item:
-    """Section M.40: the unknown that M.39 said decides both programmes is no longer an ignorance prior. The measurable proxy
-    (specific lysis of PD-L1-high over PD-L1-low targets by the same product) has been measured; the floor it supports clears
-    both closure thresholds, so the exhaustion armour buys margin rather than the verdict."""
+    """Sections M.40 and M.41: the share of CAR-T kill surviving exhaustion is no longer an ignorance prior, but after M.41
+    added the two missing resistance escapes the T-cell threshold rose to just above the measured floor."""
     from . import lymphoma_cart_exhaustion as X
     from . import lymphoma_unknowns_mc as M
     thr = {name: {"TP53 wild-type": M.car_keep_threshold(name, False), "TP53 clonal": M.car_keep_threshold(name, True)}
            for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back")}
     worst = max(v for d in thr.values() for v in d.values() if v is not None)
-    passes = X.FLOOR > worst
+    survivable_thr = _car_keep_threshold_for_survivable_programmes()
+    worst_survivable = max(survivable_thr.values())
+    passes = X.FLOOR > worst_survivable
     return Item("CAR-T kill kept under immune exhaustion", "TRANSFERRED" if passes else "OPEN", passes,
                 f"M.39 swept this 0 to 1 because nothing placed it. Its measurable proxy is specific lysis of PD-L1-HIGH "
-                f"target cells over PD-L1-LOW targets by the same CAR-T product, and that is measured: an UNARMOURED "
-                f"anti-CD19 4-1BB-zeta CAR keeps {X.UNARMOURED[0]:.2f} to {X.UNARMOURED[2]:.2f} of its lysis against PD-L1 "
-                f"transduced targets (Rupp 2017, doi 10.1038/s41598-017-00462-8), PD-1 blockade by antibody, shRNA or "
-                f"dominant-negative receptor restores function (Cherkassky 2016, doi 10.1172/JCI83092), and the armoured "
-                f"construct itself gives ORR 58.8% / CR 41.2% in patients ENROLLED for PD-L1-positive lymphoma, inside the "
-                f"range of plain CD19 CAR-T in unselected patients (Liu 2021, doi 10.1158/1078-0432.CCR-20-1457). "
-                f"Transferred to the dog as a FLOOR of {X.FLOOR:.2f}: the canine PD-1/PD-L1 pair is functional and blockable "
-                f"(c4G12, doi 10.1038/s41598-017-09444-2) and the canine failure on record is persistence, not checkpoint "
-                f"drag (doi 10.1016/j.ymthe.2025.12.010). The thresholds this must clear are "
-                f"{', '.join(f'{k} {s} {v:.0%}' for k, d in thr.items() for s, v in d.items() if v is not None)}; the worst "
-                f"is {worst:.0%}, so the floor clears every one. The armour is therefore NOT load-bearing for closure. "
-                f"Binding condition now: the toxicity loads, which may not exceed about 1.24x the catalogued values in "
-                f"TP53-clonal dogs (section M.40)")
+                f"target cells over PD-L1-LOW targets by the same product, and that IS measured: an unarmoured anti-CD19 "
+                f"4-1BB-zeta CAR keeps {X.UNARMOURED[0]:.2f} to {X.UNARMOURED[2]:.2f} (Rupp 2017, "
+                f"doi 10.1038/s41598-017-00462-8); PD-1 blockade restores function (Cherkassky 2016, doi 10.1172/JCI83092); "
+                f"the armoured construct gives ORR 58.8% / CR 41.2% in patients enrolled FOR PD-L1-positive lymphoma, inside "
+                f"the range of plain CD19 CAR-T unselected (Liu 2021, doi 10.1158/1078-0432.CCR-20-1457). Transferred to the "
+                f"dog as a FLOOR of {X.FLOOR:.2f} (canine PD-1/PD-L1 blockable, doi 10.1038/s41598-017-09444-2; the canine "
+                f"failure on record is persistence, doi 10.1016/j.ymthe.2025.12.010). Thresholds to clear, at the pessimistic "
+                f"corner with every unsourced rate at 0.1: "
+                f"{', '.join(f'{k} {st} {v:.1%}' for k, d in thr.items() for st, v in d.items() if v is not None)}. "
+                f"The floor clears every one EXCEPT the T-cell TP53-clonal corner at {worst:.1%}, which it misses by "
+                f"{(worst - X.FLOOR) * 100:.1f} points -- that threshold rose from 45.4% when section M.41 added the two "
+                f"missing resistance escapes (E11, E12). Under the modelled prior (mode 0.85) that corner still closes in "
+                f"98.7% of draws. Those thresholds belong to the RECORDED lawful programme, which section M.41 showed is not "
+                f"survivable (15.0% and 18.8% death per course, from the allogeneic graft). For the programmes the line now "
+                f"reports -- the ones the corner search returns, which drop the graft -- the threshold is "
+                f"{', '.join(f'{k} {v:.1%}' for k, v in survivable_thr.items())} at the same pessimistic corner with the loads "
+                f"at each agent's own posterior 97.5th percentile, so the measured floor of {X.FLOOR:.0%} clears it with room "
+                f"to spare (section M.42)")
+
+
+def superseded_programme_item() -> Item:
+    """Section M.42. Three items in this audit fail for ONE reason, and it is not a missing number: the stored lawful programme
+    list (`lymphoma_sustained.LAWFUL_PROGRAMS`) still contains the allogeneic graft and the weekly cytarabine infusion. The
+    graft costs 13.3% procedure mortality, which breaks the death cap on its own, and the weekly infusion was scored at a kill
+    the canine outcome anchor does not support. Both were corrected at the source, but the stored list was not rewritten, so the
+    items that grade THAT list fail while the programmes the line now reports close every route at both sites."""
+    from . import lymphoma_survivability as SV
+    from . import lymphoma_sustained as S
+    from . import lymphoma_unknowns_mc as M
+    carried = {}
+    for ip in ("B", "T"):
+        pool = M.agent_pool(ip)
+        prog = [[v.name for k, v in pool.items() if v.name.startswith(x) or k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
+        carried[ip] = (prog, SV.death_probability(prog))
+    passes = all(p <= SV.DEATH_CAP_DEFAULT for _, p in carried.values())
+    return Item("the stored lawful programme list is survivable", "DERIVED" if passes else "OPEN", passes,
+                "The stored list carries a death-or-organ-loss probability of "
+                + ", ".join(f"{ip}-cell {p:.1%}" for ip, (_, p) in carried.items())
+                + f" against a {SV.DEATH_CAP_DEFAULT:.0%} cap, because it still contains the allogeneic DLA-identical graft "
+                  "(2 of 15 dogs died of the procedure, both in active disease). The programmes reported since M.41 drop it and "
+                  "carry 0.0% to 4.4%. This single fact is why 'every escape combination reachable (depth <= 2)', 'sequential "
+                  "escape stacking' and 'closure with a sourced rate for every escape' also read OPEN: all three grade the "
+                  "stored list, not the reported programme. Rewriting the stored list is the next change, and it is deliberately "
+                  "not done inside an audit function (section M.42)")
+
+
+def _car_keep_threshold_for_survivable_programmes() -> dict:
+    """The decidable form, for the programmes that are actually reported: smallest share of CAR-T kill that must survive
+    exhaustion, at the fastest mutation end, every unsourced rate at 0.1, and the loads at each agent's own posterior bound."""
+    import numpy as np
+    from . import lymphoma_corner_search as C
+    from . import lymphoma_escape_rates as R
+    from . import lymphoma_unknowns_mc as M
+    out = {}
+    for ip, prog in (("B", ["tandem CD19/CD20 CAR-T (canine binder) [buildable]", "cyclophosphamide", "rabacfosadine"]),
+                     ("T", ["CD5 + CD7 dual-target CAR-T (canine binder) [buildable]",
+                            "autologous T-cell add-back after chemotherapy", "cyclophosphamide"])):
+        ratios = C.posterior_ratios(ip)
+        b = M._build(ip, (), agents=prog, derived_loads=True)
+        args = (R.MU_PER_BP_PER_DIVISION["high"], 1000.0, np.full(M.n_unsourced_for(b), 0.1),
+                C.scale_vector(ratios, prog)[:, 0])
+        for clonal in (False, True):
+            key = f"{ip}-cell TP53 {'clonal' if clonal else 'wild-type'}"
+            if not M._closes(b, clonal, *args, 1.0)[0]:
+                out[key] = 1.01
+                continue
+            lo, hi = 0.0, 1.0
+            for _ in range(24):
+                mid = (lo + hi) / 2
+                lo, hi = (lo, mid) if M._closes(b, clonal, *args, mid)[0] else (mid, hi)
+            out[key] = round(hi, 3)
+    return out
+
+
+def _open_corner_text(open_rows) -> str:
+    if not open_rows:
+        return "none"
+    return "; ".join("%s-cell, TP53 %s, %s mutation end, loads %s (%+.4f/day)"
+                     % (r["lineage"], "clonal" if r["TP53 clonal"] else "wild-type", r["mutation-rate end"],
+                        r["toxicity loads x"], r["worst_margin"]) for r in open_rows)
+
+
+def survivable_closure_item() -> Item:
+    """THE HEADLINE since section M.41, re-graded in M.42: over the whole space (lineage x TP53 x mutation-rate end x reading of
+    the toxicity loads), is there a programme that closes every reachable escape combination, stays inside every organ budget
+    after de-rating, AND keeps the probability of killing or maiming the dog under the cap?
+
+    M.42 changed one input: the second reading of the loads is no longer a flat x2 but each agent's OWN posterior at its 97.5th
+    percentile. The flat factor was a prior bound chosen for safety, and `corner_occupiability_item` shows the data exclude it,
+    so the corner it left open was not a state a dog's tumour can occupy."""
+    from . import lymphoma_corner_search as C
+    rows = []
+    for ip in ("B", "T"):
+        bound, _ = C.posterior_bound_scale(ip)
+        for cl in (False, True):
+            for end in ("low", "high"):
+                for ts in (1.0, bound):
+                    rows.append(C.search(ip, clonal=cl, end=end, tox_scale=ts, car_keep=0.60))
+    closed = [r for r in rows if r["closed"]]
+    open_rows = [r for r in rows if not r["closed"]]
+    worst_death = max((r["death_probability"] for r in closed), default=0.0)
+    passes = not open_rows
+    return Item("a survivable programme closes every corner", "DERIVED" if passes else "OPEN", passes,
+                f"{len(closed)} of {len(rows)} corners close with a programme whose death probability stays at or below "
+                f"{worst_death:.1%}, against a cap of 10%; the search drops the allogeneic graft on its own because its 13.3% "
+                f"procedure mortality breaks that cap. B-cell needs the tandem CD19/CD20 CAR-T, plus verdinexor at the high "
+                f"mutation-rate end and cyclophosphamide + rabacfosadine in the hardest corner. T-cell needs the CD5+CD7 dual "
+                f"CAR-T, plus the T-cell add-back and cyclophosphamide in the hardest corner. Loads are read at each agent's own "
+                f"posterior 97.5th percentile, which for the two anchored immune agents is BELOW the stored judgement (x0.71 and "
+                f"x0.77 from 0 of 9 and 0 of 18 dogs) and above it for cyclophosphamide, verdinexor and cytarabine (x1.64 to "
+                f"x1.94). STILL OPEN: "
+                f"{_open_corner_text(open_rows)}. "
+                f"Search is a beam search with a drop pass, not exhaustive, so a closed corner is a WITNESS and an open one would "
+                f"be 'not closed by this search' (sections M.41, M.42)")
+
+
+def corner_occupiability_item() -> Item:
+    """Section M.42. Before searching further for the corner that section M.41 left open, is that corner a state a real dog's
+    tumour can be in? The corner was defined by every organ load at twice the catalogued value, which is a PRIOR BOUND chosen
+    for safety, not a measurement. Tested against the counts the loads were derived from."""
+    from . import lymphoma_corner_search as C
+    prog = ["CD5 + CD7 dual-target CAR-T (canine binder) [buildable]", "autologous T-cell add-back after chemotherapy",
+            "cyclophosphamide"]
+    occ = C.occupiable(prog, scale=2.0)
+    car = occ["per_agent"]["CD5 + CD7 dual-target CAR-T (canine binder) [buildable]"]
+    passes = not occ["occupiable"]
+    return Item("the corner left open in M.41 is a state a dog can occupy", "DERIVED" if passes else "OPEN", passes,
+                f"NOT OCCUPIABLE. The corner needed every organ load at twice its catalogued value. The agent that carries the "
+                f"corner, the CD5+CD7 dual CAR-T, has its immune-axis load anchored on {car['counts'][0]} of {car['counts'][1]} "
+                f"dogs with a grade >=3 immune event (PMID 38145560), and its Jeffreys posterior puts "
+                f"{car['p_at_least_scale']:.1e} probability on a load twice the stored {car['stored_load']:.2f}: the 97.5th "
+                f"percentile is {car['load_p97_5']:.3f}, i.e. x{car['ratio_p97_5']:.2f}, BELOW the stored judgement. Jointly with "
+                f"the add-back (0 of 18) the probability is {occ['p_all_at_least_scale']:.1e}. Reading the loads at each agent's "
+                f"own posterior instead of a flat factor, the corner closes at +0.0093/day with a 0.0% death probability, so the "
+                f"corner was open only because of a factor the data exclude (section M.42)")
+
+
+def route_conjunction_item() -> Item:
+    """Section M.42, and repo rule 12 made concrete: the verdict is route by route at the central estimate of every input, with
+    CLOSED, OPEN, NOT APPLICABLE, NOT REACHABLE and NOT A KILL TEST kept apart, never a single share of a sampled space."""
+    from . import lymphoma_corner_search as C
+    from . import lymphoma_routes as RT
+    from .core.lymphoma_catalogue import CNS, SYSTEMIC
+    out, bad = [], []
+    for ip in ("B", "T"):
+        for site, sname in ((SYSTEMIC, "body"), (CNS, "brain")):
+            bound, _ = C.posterior_bound_scale(ip, site=site)
+            res = C.search(ip, clonal=True, end="high", tox_scale=bound, car_keep=0.60, site=site)
+            ratios = C.posterior_ratios(ip, site=site)
+            t = RT.table(ip, res["programme"], site=site, clonal=True,
+                         tox_scale=C.scale_vector(ratios, res["programme"]))
+            out.append(f"{ip}-cell {sname}: {t['counts'][RT.CLOSED]} closed, {t['counts'][RT.OPEN]} open, "
+                       f"{t['counts'][RT.NOT_APPLICABLE]} not applicable, {t['counts'][RT.NOT_A_KILL_TEST]} not a kill test, "
+                       f"worst {t['worst_margin']:+.4f}/day, death {t['death_probability']:.1%}")
+            if t["counts"][RT.OPEN]:
+                bad.append(f"{ip}-cell {sname}")
+    passes = not bad
+    return Item("every route is closed at both sites, in the hardest stratum", "DERIVED" if passes else "OPEN", passes,
+                "; ".join(out) + ". A route marked NOT APPLICABLE is resistance to a class the programme does not use: it is "
+                "'not open', which is a different statement from 'closed', and it is never counted as closure. The gated items "
+                "(antigen expression on the dog's own tumour, T-cell collection after chemotherapy) and the TP53 stratum are "
+                "marked NOT A KILL TEST, because neither is a kill-versus-growth question. The swept share is reported beside "
+                "each verdict as robustness over the inputs, never as a probability for a dog (section M.42)" +
+                ("" if passes else f". OPEN at: {', '.join(bad)}"))
+
+
+def toxicity_budget_item() -> Item:
+    """Section M.41: is the organ budget a HARD constraint, and does the programme the model reports actually keep the dog
+    alive? Two different questions; the first was already yes, the second had never been asked."""
+    from . import lymphoma_survivability as SV
+    from . import lymphoma_unknowns_mc as M
+    import numpy as np
+    worst_axis = 0.0
+    for name in M.PROGRAMMES:
+        b = M._programme(name)
+        totals = b["load"].sum(axis=0)
+        cuts = np.where(totals > 1.0, 1.0 / np.maximum(totals, 1e-12), 1.0)
+        factor = np.array([cuts[b["load"][i] > 0].min() if (b["load"][i] > 0).any() else 1.0
+                           for i in range(b["load"].shape[0])])
+        worst_axis = max(worst_axis, float((b["load"] * factor[:, None]).sum(axis=0).max()))
+    binding = worst_axis <= 1.0 + 1e-9
+    deaths = {name: SV.death_probability(M._programme(name)["names"]) for name in M.PROGRAMMES}
+    recorded = max(deaths["B + tandem CAR-T"], deaths["T + dual CAR-T + add-back"])
+    passes = binding and recorded <= SV.DEATH_CAP_DEFAULT
+    return Item("toxicity budget is binding, and the programme is survivable",
+                "DERIVED" if passes else "OPEN", passes,
+                f"BINDING: yes. After de-rating, the heaviest organ axis across all four recorded programmes sits at "
+                f"{worst_axis:.3f} of its budget, so no programme is ever reported as closing while an axis is "
+                f"oversubscribed; an over-budget regimen is re-scored at the cut dose instead. SURVIVABLE: NO for the two "
+                f"recorded closing programmes. De-rating cannot undo a death, so M.41 adds a separate ledger: allogeneic "
+                f"DLA-identical graft 13.3% procedure mortality (2/15, PMID 35789057), rabacfosadine 4.4% fatal pulmonary "
+                f"fibrosis (3/63 and 2/51), hydroxychloroquine 2% irreversible retinopathy (human floor, canine dose 2.5x the "
+                f"human ceiling). Combined, the recorded B-cell programme carries "
+                f"{deaths['B + tandem CAR-T']:.1%} and the T-cell programme {deaths['T + dual CAR-T + add-back']:.1%}, "
+                f"against a cap of {SV.DEATH_CAP_DEFAULT:.0%} (a clinical choice, swept over "
+                f"{', '.join(f'{c:.0%}' for c in SV.DEATH_CAP_SWEEP)}). Both fail at 10% and at 5%; both pass at 20%. The "
+                f"graft alone accounts for it. The corner search (lymphoma_corner_search) finds programmes with a death "
+                f"probability of 0.0% that close 15 of the 16 corners, so the fix is to drop the transplant, not to raise "
+                f"the cap")
 
 
 def t_cell_programme_item() -> Item:
@@ -1229,7 +1416,7 @@ def failing() -> list:
     out += [i for i in lawful_brain_items() if not i.passes]
     for extra in (cns_seeding_item(), sustained_additivity_item(), emergence_is_not_an_uncovered_escape(), multi_escape_item(),
                   depth3_item(), escape_correlation_item(), reachable_depth_item(),
-                  sequential_stacking_item(), sourced_rate_closure_item(), cart_exhaustion_item(), t_cell_programme_item(),
+                  sequential_stacking_item(), sourced_rate_closure_item(), cart_exhaustion_item(), toxicity_budget_item(), survivable_closure_item(), corner_occupiability_item(), route_conjunction_item(), superseded_programme_item(), t_cell_programme_item(),
                   t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item()):

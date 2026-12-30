@@ -86,6 +86,10 @@ BASIS = {
     "B-lineage identity": (UNSOURCED, None, "cross-lineage cases exist in diagnostic series (PMID 37837199); no rate."),
     "E10 ": (UNSOURCED, None, "canine CD47/SIRPa axis is functional (PMID 27856424); prevalence not found."),
     "MGMT": (UNSOURCED, None, "no rate found."),
+    "E11 ": (UNSOURCED, None, "rabacfosadine resistance: its own trial shows ORR 74%, CR 45% and median PFI 108 d in relapsed "
+                              "B-cell disease (PMID 28891260), so the escape is common, but no per-cell rate exists."),
+    "E12 ": (UNSOURCED, None, "ALDH-mediated cyclophosphamide inactivation is the classical mechanism (PMIDs 7742535, 3365687) "
+                              "but has no measured rate in canine lymphoma."),
 }
 
 

@@ -39,7 +39,7 @@ from . import lymphoma_grounded_inputs as gi
 from . import lymphoma_joint as J
 from . import lymphoma_sustained as S
 from .core import lymphoma_grounded as G
-from .core.lymphoma_catalogue import SYSTEMIC
+from .core.lymphoma_catalogue import CNS, SYSTEMIC
 
 UNSOURCED_BOUNDS = (1e-9, 1e-1)
 TOX_SCALE_BOUNDS = (0.5, 2.0)
@@ -52,22 +52,46 @@ PROGRAMMES = {
 }
 
 
-def _build(ip: str, extras) -> dict:
+def agent_pool(ip: str, comp: str = SYSTEMIC) -> dict:
+    """Every agent the catalogue offers for this lineage in this compartment, by name. `comp` CNS gives the brain pool, whose
+    agents carry the brain's own access and duty (section M.42 reports the two sites separately)."""
+    return {a.name: a for a in J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[comp].values()}
+
+
+def _build(ip: str, extras, agents=None, derived_loads: bool = False, comp: str = SYSTEMIC) -> dict:
     """Everything about a programme that does not depend on the draw: agents at FULL dose, their toxicity loads, and for every
-    subset of the not-always-present escapes which agents still cover it (with TP53 in or out of the starting set)."""
-    pool = S.lawful_pool(ip, SYSTEMIC)
-    allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[SYSTEMIC]
-    reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
-    reg += [next(a for k, a in allag.items() if k.startswith(x)) for x in extras]
+    subset of the not-always-present escapes which agents still cover it (with TP53 in or out of the starting set).
+
+    `agents`: an explicit list of agent names, in place of the recorded lawful programme plus `extras`.
+    `derived_loads`: replace each axis load the derivation rule could derive (section M.41) with the derived value."""
+    pool = S.lawful_pool(ip, comp)
+    allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[comp]
+    if agents is None:
+        reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
+        reg += [next(a for k, a in allag.items() if k.startswith(x)) for x in extras]
+    else:
+        by_name = agent_pool(ip, comp)
+        reg = [by_name[n] for n in agents]
     profs = G.regimen_profiles(reg, gi.EFFLUX_CO_DOSE_MULTIPLIER_CANINE_PROXY)
-    axes = sorted({ax for p in profs for ax in p.load() if ax.name != "NONE"}, key=lambda a: a.name)
-    load = np.array([[p.load().get(ax, 0.0) for ax in axes] for p in profs])
+    loads = [dict(p.load()) for p in profs]
+    if derived_loads:
+        from . import lymphoma_survivability as SV
+        for agent, ld in zip(reg, loads):
+            for ax, frac in SV.derived_loads_for(agent.name).items():
+                if ax in ld:
+                    ld[ax] = frac
+    axes = sorted({ax for ld in loads for ax in ld if ax.name != "NONE"}, key=lambda a: a.name)
+    axis_names = [[ax.name for ax in ld if ax.name != "NONE"] for ld in loads]
+    axis_order = [ax.name for ax in axes]
+    load = np.array([[ld.get(ax, 0.0) for ax in axes] for ld in loads])
     esc = J._escapes(ip)
     kinds = [R.basis_for(e.name)[0] for e in esc]
     base = tuple(e for e, k in zip(esc, kinds) if k == R.PRESENT)
     tp53 = next(e for e, k in zip(esc, kinds) if k == R.STRATUM)
     rest = [e for e, k in zip(esc, kinds) if k not in (R.PRESENT, R.STRATUM)]
-    out = {"full": np.array([a.effective_kill for a in reg]), "load": load, "names": [a.name for a in reg],
+    # the cytarabine outcome ceiling (section M.41) is applied at the source, in core/lymphoma_grounded and core/lymphoma_universe
+    out = {"full": np.array([a.effective_kill for a in reg]),
+           "load": load, "names": [a.name for a in reg], "axis_names": axis_names, "axis_order": axis_order,
            "is_car": np.array(["CAR-T" in a.name for a in reg]), "rest": rest, "rest_kinds": [R.basis_for(e.name)[0] for e in rest],
            "rest_values": [R.basis_for(e.name)[1] for e in rest]}
     exh = [i for i, e in enumerate(rest) if e.name.startswith("T-cell exhaustion")][0]
@@ -95,11 +119,27 @@ def _programme(name: str) -> dict:
     return _CACHE[name]
 
 
-def _closes(b: dict, clonal: bool, mu: float, target: float, unsourced: np.ndarray, tox: np.ndarray, car_keep: float) -> tuple:
+def _closes(b: dict, clonal: bool, mu: float, target: float, unsourced: np.ndarray, tox: np.ndarray, car_keep: float,
+            slope: float | None = None) -> tuple:
+    """`slope` not None switches the de-rating from linear to the probit tolerance curve of section M.41."""
     load = b["load"] * tox[:, None]
     totals = load.sum(axis=0)
     cuts = np.where(totals > 1.0, 1.0 / np.maximum(totals, 1e-12), 1.0)
     factor = np.array([cuts[load[i] > 0].min() if (load[i] > 0).any() else 1.0 for i in range(load.shape[0])])
+    if slope is not None:
+        from . import lymphoma_survivability as SV
+        cap = SV.RULE_REVERSIBLE_CAP
+        for _ in range(20):                                # the cut is now implicit: solve P(event at f) summing to the budget
+            # a load is a share of the axis, i.e. rate / cap. Convert to a rate, read the tolerance curve at the cut dose,
+            # convert back. Doing the probit on the share itself (as the first draft did) saturates and cuts everything to zero.
+            charged = np.array([[SV.load_at_dose(min(load[i, j] * cap, 0.999), factor[i], slope) / cap
+                                 for j in range(load.shape[1])] for i in range(load.shape[0])])
+            over = charged.sum(axis=0)
+            if (over <= 1.0 + 1e-9).all():
+                break
+            axis_cut = np.where(over > 1.0, 1.0 / np.maximum(over, 1e-12), 1.0)
+            factor = factor * np.array([axis_cut[load[i] > 0].min() if (load[i] > 0).any() else 1.0
+                                        for i in range(load.shape[0])])
     kill = b["full"] * factor
     rates, j = [], 0
     for kind, value in zip(b["rest_kinds"], b["rest_values"]):
@@ -122,6 +162,10 @@ def _closes(b: dict, clonal: bool, mu: float, target: float, unsourced: np.ndarr
     return bool(worst > 0.0), float(worst)
 
 
+def n_unsourced_for(b: dict) -> int:
+    return sum(1 for k in b["rest_kinds"] if k == R.UNSOURCED)
+
+
 def n_unsourced(name: str) -> int:
     return sum(1 for k in _programme(name)["rest_kinds"] if k == R.UNSOURCED)
 
@@ -131,7 +175,41 @@ def unsourced_names(name: str) -> list:
     return [e.name for e, k in zip(b["rest"], b["rest_kinds"]) if k == R.UNSOURCED]
 
 
-def run(n: int = 20000, seed: int = 20261230, car_keep: str | float = "prior") -> dict:
+def _tox_draws(rng, n, b, tox_prior):
+    """Multipliers on each agent's stored load. "flat" is the M.39 uniform 0.5x-2x. "derived" REPLACES the stored judgement on
+    the axis that has trial counts behind it with a draw from the Jeffreys posterior Beta(k+0.5, n-k+0.5) on those counts,
+    divided by the axis cap; an agent with no anchor in any species gets its class range; anything else keeps the flat sweep
+    (section M.41). Note what the posterior does to a zero: 0 of 9 keeps real mass above 20%, 0 of 300 does not."""
+    from . import lymphoma_survivability as SV
+    na = len(b["names"])
+    if tox_prior != "derived":
+        return 10 ** rng.uniform(np.log10(TOX_SCALE_BOUNDS[0]), np.log10(TOX_SCALE_BOUNDS[1]), (n, na))
+    out = 10 ** rng.uniform(np.log10(TOX_SCALE_BOUNDS[0]), np.log10(TOX_SCALE_BOUNDS[1]), (n, na))
+    axis_names = b["axis_names"]
+    for i, name in enumerate(b["names"]):
+        hit = None
+        for axis in axis_names[i]:
+            kn = SV.counts_for(name, axis)
+            if kn:
+                hit = (kn, axis)
+                break
+        if hit is not None:
+            (k, m), axis = hit
+            col = b["axis_order"].index(axis)
+            stored = b["load"][i, col]
+            if stored > 0:
+                drawn_load = rng.beta(k + SV.BETA_JEFFREYS, m - k + SV.BETA_JEFFREYS, n) / SV.RULE_REVERSIBLE_CAP
+                out[:, i] = drawn_load / stored            # the whole profile moves with its anchored axis
+            continue
+        for key, (lo, hi, _) in SV.CLASS_ASSUMPTION.items():
+            if key.split(" (")[0].lower() in name.lower():
+                peak = max(b["load"][i].max(), 1e-9)
+                out[:, i] = rng.uniform(lo, hi, n) / peak
+                break
+    return out
+
+
+def run(n: int = 20000, seed: int = 20261230, car_keep: str | float = "prior", tox_prior: str = "flat") -> dict:
     """Sample the joint prior `n` times. `car_keep`: "prior" (uniform 0..1, the M.39 ignorance prior), "modelled" (the
     triangular prior derived from measurement in `lymphoma_cart_exhaustion`, section M.40), "unarmoured" (the same, with no
     armour credit), or a fixed number."""
@@ -145,13 +223,15 @@ def run(n: int = 20000, seed: int = 20261230, car_keep: str | float = "prior") -
                  "mu": 10 ** rng.uniform(np.log10(R.MU_PER_BP_PER_DIVISION["low"]), np.log10(R.MU_PER_BP_PER_DIVISION["high"]), n),
                  "target": 10 ** rng.uniform(np.log10(300.0), np.log10(1000.0), n),
                  "clonal": rng.random(n) < TP53_CLONAL_SHARE,
-                 "tox": 10 ** rng.uniform(np.log10(TOX_SCALE_BOUNDS[0]), np.log10(TOX_SCALE_BOUNDS[1]), (n, na)),
+                 "tox": _tox_draws(rng, n, b, tox_prior),
+                 "slope": (10 ** rng.uniform(np.log10(0.5), np.log10(2.0), n)) if tox_prior == "derived" else None,
                  "car_keep": _car_keep_draws(rng, n, car_keep)}
         closed = np.zeros(n, dtype=bool)
         worst = np.zeros(n)
         for i in range(n):
             closed[i], worst[i] = _closes(b, bool(draws["clonal"][i]), draws["mu"][i], draws["target"][i], draws["unsourced"][i],
-                                          draws["tox"][i], draws["car_keep"][i])
+                                          draws["tox"][i], draws["car_keep"][i],
+                                          None if draws["slope"] is None else draws["slope"][i])
         out[name] = {"n": n, "share_closed": float(closed.mean()),
                      "share_closed_tp53_wild_type": float(closed[~draws["clonal"]].mean()),
                      "share_closed_tp53_clonal": float(closed[draws["clonal"]].mean()),

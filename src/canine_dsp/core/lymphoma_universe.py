@@ -73,6 +73,24 @@ UNIVERSE_ESCAPES = (
            defeats=frozenset({"antifolate_uptake"}),
            evidence="HUMAN: RFC promoter methylation in 30% of CNS lymphoma vs 8% of systemic DLBCL (PMID 15327516).",
            note="Defeats high-dose methotrexate, the brain arm."),
+    # ---- 2026-12-30 (section M.41). The record carried an acknowledged hole: "nothing in the model defeats cyclophosphamide
+    # or rabacfosadine, though dogs relapse on both". While that held, the corner search could return those two agents alone as
+    # a closing programme, because no escape could ever remove them. Both escapes below are added with their rate left
+    # UNSOURCED (swept), since what the outcome data establish is that the escape EXISTS and is common, not its per-cell rate.
+    Escape("E11 rabacfosadine resistance (PMEG activation / efflux)", Axis.CYTOTOXIC, Layer.RECEPTOR, 1e-7,
+           defeats=frozenset({"pmeg_activation"}),
+           evidence="DOG, OUTCOME: in relapsed B-cell lymphoma rabacfosadine gives ORR 74% and CR 45%, so about a quarter of "
+                    "dogs never respond at all, and responders progress at a median PFI of 108 days (50 dogs, PMID 28891260, "
+                    "doi 10.1111/vco.12337). A molecular mechanism in the dog was NOT FOUND; the per-cell rate is therefore "
+                    "left unsourced and swept.",
+           note="Added because the model previously let rabacfosadine stand undefeatable, which is contradicted by its own "
+                "trial data."),
+    Escape("E12 ALDH-mediated cyclophosphamide inactivation", Axis.CYTOTOXIC, Layer.RECEPTOR, 1e-7,
+           defeats=frozenset({"aldh_inactivation"}),
+           evidence="Aldehyde dehydrogenase detoxifies aldophosphamide and is the classical cyclophosphamide-resistance "
+                    "mechanism in tumour cells (PMIDs 7742535, 3365687, 2337669). Not measured in canine lymphoma; rate "
+                    "unsourced and swept.",
+           note="Added for the same reason as E11."),
     Escape("E10 macrophage checkpoint (CD47/SIRPa)", Axis.IMMUNE_EFFECTOR, Layer.RECEPTOR, 1e-7,
            defeats=frozenset({"macrophage_checkpoint"}),
            evidence="Canine CD47/SIRPa axis conserved and functional (PMID 27856424); prevalence NOT found.",
@@ -98,6 +116,8 @@ TAGS = {
     "intrathecal cytarabine": frozenset({"nucleoside_activation"}),
     "continuous intrathecal cytarabine": frozenset({"nucleoside_activation"}),
     "doxorubicin": frozenset({"topo2"}),
+    "rabacfosadine": frozenset({"pmeg_activation"}),
+    "cyclophosphamide": frozenset({"aldh_inactivation"}),
     "venetoclax": frozenset({"bcl2_dependence"}),
     "verdinexor": frozenset({"xpo1_target"}),
     "high-dose methotrexate": frozenset({"antifolate_uptake"}),
@@ -326,8 +346,14 @@ def reassessed_agents(compartment: str, immunophenotype: str) -> tuple:
     # trough-sampled CSF:serum ratio and a PEAK serum value. The directly measured CSF values are troughs of 0.04-0.27 uM; the time-average
     # CSF level is DERIVED at about 0.3-1.4 uM (AUC/24 h x accumulation 2.1 x CSF:serum), so the LOW end, 0.3 uM, is used.
     ara = gi.continuous_it_cytarabine(immunophenotype, csf_setpoint_nM=OCFOSFATE_CSF_NM)
+    # 2026-12-30 (section M.41): the same canine OUTCOME ceiling as the infusion arms. The only canine outcome anchor for this
+    # molecule is 0.063/day (ara-C 5-day CRI added to VCAA, median survival 243 d against 72.5 d, PMID 19178667), and as a
+    # single agent cytarabine gave NO objective response in 15 dogs (PMID 7983628). A derived cell-line figure several times
+    # that anchor is not carried, whichever route delivers the drug.
+    from ..lymphoma_survivability import CYTARABINE_OUTCOME_KILL as _ARAC_CEIL
     out.append(Agent(
-        "cytarabine ocfosfate, oral continuous", Axis.CYTOTOXIC, Layer.RECEPTOR, ara["kill_per_day"], 1.0, 1.0, True,
+        "cytarabine ocfosfate, oral continuous", Axis.CYTOTOXIC, Layer.RECEPTOR,
+        min(ara["kill_per_day"], _ARAC_CEIL), 1.0, 1.0, True,
         division_gated=True, efflux_substrate=False, vulnerable_to=frozenset({"nucleoside_activation"}),
         evidence="DOG: oral cytarabine ocfosfate serum Cmax 1.88-2.98 uM, half-life 23-29 h, CSF:serum 0.54-1.2, measured CSF troughs "
                  "0.04-0.27 uM after 7 daily doses (PMID 37670479, 4 healthy dogs); "

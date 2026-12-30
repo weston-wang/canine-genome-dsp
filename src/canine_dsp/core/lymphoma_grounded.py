@@ -289,9 +289,19 @@ def _new_agents(compartment: str, immunophenotype: str) -> tuple:
     # Cytarabine by CRI: kill computed per compartment from the MEASURED plasma or CSF steady state, so
     # access is 1.0 here (the CSF:plasma ratio 0.62 is inside the concentration, not a multiplier).
     ara = gi.cytarabine_cri(immunophenotype, "cns" if compartment == CNS else "systemic")
+    # 2026-12-30 (section M.41). A canine OUTCOME ceiling, found by widening the search past the two papers cited above:
+    # ara-C 150 mg/m2/day as a 5-day continuous infusion ADDED to a VCAA protocol in stage V canine lymphoma gave median
+    # survival 243 d against 72.5 d (PMID 19178667, doi 10.1111/j.1476-5829.2007.00141.x), i.e. g x (1 - 72.5/243) =
+    # 0.063/day by this project's outcome convention. The derived cell-line figure above exceeds that for the weekly
+    # schedule, so the effective per-day kill of ANY cytarabine infusion arm is capped here. Harder fact from the same
+    # pass: as a SINGLE agent (300 mg/m2/day x 2 d) cytarabine gave NO objective response in 15 dogs (PMID 7983628), so
+    # this is a combination effect, not a single-agent kill.
+    from ..lymphoma_survivability import CYTARABINE_OUTCOME_KILL as _ARAC_CEIL
     for name, interval in (("cytarabine CRI (q14d)", 14.0), ("cytarabine CRI (q7d)", 7.0)):
+        _duty = (gi.ARAC_INFUSION_H / 24.0) / interval
+        _pot = min(ara.kill_per_day, _ARAC_CEIL / _duty) if _duty > 0 else ara.kill_per_day
         out.append(Agent(
-            name, Axis.CYTOTOXIC, Layer.RECEPTOR, ara.kill_per_day, 1.0, (gi.ARAC_INFUSION_H / 24.0) / interval,
+            name, Axis.CYTOTOXIC, Layer.RECEPTOR, _pot, 1.0, _duty,
             True, division_gated=True, efflux_substrate=False,
             evidence="MEASURED in dogs: CSF:plasma 0.62 at a 12 h infusion, healthy dogs (PMID 1742843); "
                      "IC50 in canine lymphoma lines (PMID 25715778); used in canine CNS lymphoma (PMID 22210944, "
