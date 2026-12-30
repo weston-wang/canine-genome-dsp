@@ -204,3 +204,131 @@ def sweep(trials: int = 200) -> dict:
     for f in (0.2, 0.4, 2.0):
         out[f"exposure x{f}"] = durability(base, css * f, seeding, 0.0225, trials)
     return out
+
+
+# =================================================================================================
+# Joint Monte Carlo over the unknowns (2026-12-30).
+# The user: "when i hear measurement, to me that means finite outcomes which should be just a
+# computational model and monte carlo". So the unknowns are swept, not waited on.
+# =================================================================================================
+
+PRIORS = {
+    "growth_per_day": {
+        "shape": "uniform 0.018-0.143 (equivalently: residual burden log-uniform, 15 to 1e8 cells)",
+        "why_these_bounds": "growth = ln(1e9 / residual) / 126 days (Lana 2007 relapse time). Upper "
+                            "residual 1e8 cells is a tenth of a gram, the most that escapes staging. "
+                            "Lower residual 15 cells is where the implied growth reaches the fastest "
+                            "this tumour has been measured growing anywhere (0.143/day, tumorgrafts). "
+                            "Log-uniform because nothing favours one order of magnitude over another.",
+    },
+    "combination_ic50_nM": {
+        "shape": "normal, mean 11, sd 6, truncated to 2-30",
+        "why_these_bounds": "the measured value and its reported spread (Andersen 2015: 11 +/- 6 nM).",
+    },
+    "pair_reading": {
+        "shape": "uniform 0-1 blend between growth arrest (0) and absolute kill (1)",
+        "why_these_bounds": "the graft experiment supports both readings and nothing between them is "
+                            "excluded; the truth cannot lie outside the two.",
+    },
+    "vaccine_per_day": {
+        "shape": "uniform 0.030-0.042",
+        "why_these_bounds": "0.030 is what two dog trials imply; 0.042 is that plus the 0.012 the "
+                            "four add-on levers are graded as delivering (transferred).",
+    },
+}
+
+NO_DEFENSIBLE_RANGE = {
+    "how much the kinase pair blunts the vaccine during the year they overlap":
+        "suppression is shown in a dish and in mice; nothing bounds its size in a dog between none "
+        "and total. Run as a separate what-if, not folded into the headline.",
+    "trametinib potency relative to the MEK drug the graft study used (PD0325901)":
+        "a different compound; the record holds a written comparison but no ratio with a range.",
+    "dog-to-dog spread in trametinib blood level":
+        "only the mean (10 ng/mL) is in the record.",
+}
+
+
+def draw_priors(n: int, seed: int = 11) -> dict:
+    rng = np.random.default_rng(seed)
+    ic50 = rng.normal(11.0, 6.0, size=4 * n)
+    ic50 = ic50[(ic50 >= 2.0) & (ic50 <= 30.0)][:n]
+    return {
+        "growth": rng.uniform(0.018, 0.143, n),
+        "ic50": ic50,
+        "blend": rng.uniform(0.0, 1.0, n),
+        "vaccine": rng.uniform(0.030, 0.042, n),
+    }
+
+
+def margin(growth, ic50, blend, vaccine, vaccine_retained=1.0):
+    """Net growth per day of the fastest vaccine-visible clone. Negative means it shrinks."""
+    f = TRAMETINIB_STEADY_STATE_nM / (TRAMETINIB_STEADY_STATE_nM + ic50)
+    removed = f * ((1.0 - blend) * growth + blend * PAIR_EFFECT_MEASURED[0])
+    return growth - removed - vaccine * vaccine_retained
+
+
+def joint_margin_monte_carlo(n: int = 200_000, seed: int = 11) -> dict:
+    """Share of the joint prior in which the vaccine-visible margin is negative, and what drives it."""
+    d = draw_priors(n, seed)
+    m = margin(d["growth"], d["ic50"], d["blend"], d["vaccine"])
+    holds = m < 0
+    total_var = float(np.var(holds))
+    share = {}
+    for k, v in d.items():       # first-order share: variance of the conditional mean over 40 bins
+        edges = np.quantile(v, np.linspace(0, 1, 41))
+        idx = np.clip(np.searchsorted(edges, v, side="right") - 1, 0, 39)
+        means = np.array([holds[idx == i].mean() for i in range(40)])
+        share[k] = round(float(np.var(means)) / total_var, 3)
+    by_growth = {}
+    for lo, hi in ((0.018, 0.055), (0.055, 0.084), (0.084, 0.110), (0.110, 0.143)):
+        sel = (d["growth"] >= lo) & (d["growth"] < hi)
+        by_growth[f"{lo:.3f}-{hi:.3f}"] = round(float(holds[sel].mean()), 3)
+    rng = np.random.default_rng(seed + 1)
+    retained = rng.uniform(0.0, 1.0, n)
+    blunted = margin(d["growth"], d["ic50"], d["blend"], d["vaccine"], retained) < 0
+    lower_bound = {}
+    for cells in (15.0, 1e3, 1e5, 1e6):
+        top = min(0.143, float(np.log(1e9 / cells) / 126.0))
+        sel = d["growth"] <= top
+        lower_bound[f"residual >= {cells:.0e} cells"] = round(float(holds[sel].mean()), 3)
+    return {
+        "n": n,
+        "share_of_prior_where_plan_holds": round(float(holds.mean()), 3),
+        "variance_share_by_unknown": share,
+        "holds_by_growth_band_per_day": by_growth,
+        "if_residual_floor_is_raised": lower_bound,
+        "what_if_pair_blunts_vaccine_uniform_0_to_1": round(float(blunted.mean()), 3),
+        "scope": "vaccine-visible clones. A vaccine-invisible clone is closed by agents the engine "
+                 "does not contain, so it is not in this figure.",
+    }
+
+
+def joint_engine_monte_carlo(draws: int = 300, trials_per_draw: int = 4, seed: int = 11) -> dict:
+    """The same priors pushed through the ten-year clone simulation. About eight minutes."""
+    d = draw_priors(draws, seed)
+    base, css, seeding = conservative_model()
+    durable = np.zeros(draws)
+    for i in range(draws):
+        scale = d["growth"][i] / base.growth.max()
+        model = replace(base, growth=base.growth * scale)
+        ceiling = (1.0 - d["blend"][i]) * model.growth + d["blend"][i] * PAIR_EFFECT_MEASURED[0]
+        m = with_mek_inhibitor(model, ceiling, float(d["ic50"][i]))
+        out = run_monte_carlo_with_vaccine(
+            m, css, 3650, seeding, hs.HSA_VACCINE_START_DAY, hs.HSA_VACCINE_RAMP_DAYS,
+            float(d["vaccine"][i]), hs.HSA_IMMUNE_ESCAPE_SEEDING_RATE, CLONES,
+            trials=trials_per_draw, preexisting_prob=hs._PREEXISTING_PROB_CENTRAL,
+            css_reference_2=TRAMETINIB_STEADY_STATE_nM, seed=seed + i)
+        durable[i] = 1 - out.progressed.mean()
+    m = margin(d["growth"], d["ic50"], d["blend"], d["vaccine"])
+    return {
+        "draws": draws, "trials_per_draw": trials_per_draw,
+        "ten_year_durable_over_the_prior": round(float(durable.mean()), 3),
+        "durable_where_margin_negative": round(float(durable[m < 0].mean()), 3),
+        "durable_where_margin_positive": round(float(durable[m >= 0].mean()), 3),
+        "share_with_negative_margin": round(float((m < 0).mean()), 3),
+    }
+
+
+# Stored 2026-12-30 from joint_engine_monte_carlo() at its defaults.
+JOINT_ENGINE_RESULT = {"ten_year_durable_over_the_prior": 0.907, "durable_where_margin_negative": 0.995,
+                       "durable_where_margin_positive": 0.752, "share_with_negative_margin": 0.64}

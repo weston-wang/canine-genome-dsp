@@ -53,3 +53,19 @@ def test_growth_tolerance_sits_between_the_bar_in_use_and_the_tumorgraft_ceiling
 def test_every_copied_input_has_its_origin_recorded():
     assert len(il.ORIGIN) >= 7
     assert "histiocytic sarcoma" in il.ORIGIN["kill ceilings"]
+
+
+def test_joint_monte_carlo_reports_a_share_and_names_growth_as_the_driver():
+    r = il.joint_margin_monte_carlo(n=60_000)
+    assert 0.60 < r["share_of_prior_where_plan_holds"] < 0.70
+    shares = r["variance_share_by_unknown"]
+    assert max(shares, key=shares.get) == "growth"
+    assert r["holds_by_growth_band_per_day"]["0.018-0.055"] == 1.0
+    assert r["if_residual_floor_is_raised"]["residual >= 1e+05 cells"] > 0.98
+    assert r["what_if_pair_blunts_vaccine_uniform_0_to_1"] < r["share_of_prior_where_plan_holds"]
+
+
+def test_every_prior_states_its_bounds_and_unbounded_unknowns_are_named_not_invented():
+    for p in il.PRIORS.values():
+        assert p["shape"] and p["why_these_bounds"]
+    assert len(il.NO_DEFENSIBLE_RANGE) == 3

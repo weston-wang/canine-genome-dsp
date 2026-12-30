@@ -33,6 +33,10 @@ days); the data allow 0.018 to 0.143/day. A vaccine-invisible clone is slowed by
 shrunk (+0.020/day); it is closed in the ledger by the antibody arm, natural killer cells and the
 doxorubicin and eBAT log-kills, which the engine does not simulate.
 
+**Over the unknowns** (`hsa_input_ledger.joint_margin_monte_carlo`): the plan holds in **65%** of
+the bounded space of unknowns; 85% if the tumour left after surgery is at least 1,000 cells, 99% if
+at least 100,000. Growth rate drives it. Section "Joint Monte Carlo over the unknowns" at the end.
+
 | earlier statement in this file | status now |
 |---|---|
 | "no input fails" / `failing()` is empty (standard audit; "is the decade covered"; coverage verification) | superseded: one input fails, see "Unsourced inputs" at the end |
@@ -1058,3 +1062,55 @@ mice. Using it against clones that resist one partner is written down in
 
 **Do not re-raise:** seeding rate, initial burden, exposure jitter, sensitive-clone kill and the
 pre-existing probability are unsourced and inert. 0.830 is unregenerated and unused.
+
+## Joint Monte Carlo over the unknowns (2026-12-30)
+
+The user: "when i hear measurement, to me that means finite outcomes which should be just a
+computational model and monte carlo". So "one scan would settle it" is not a stopping place: the
+unknown is bounded and is swept. This is a different use of probability from the one rule 12
+forbids. Rule 12 forbids quoting simulated odds in place of enumerating failure modes; here the
+routes are enumerated and the probability is over the inputs nobody has measured.
+
+**Priors, and why each is bounded where it is** (`hsa_input_ledger.PRIORS`)
+
+| unknown | prior | why these bounds |
+|---|---|---|
+| growth rate | uniform 0.018-0.143/day, which is the same thing as residual burden log-uniform from 15 to 1e8 cells | growth = ln(1e9 / residual) / 126 days. 1e8 cells is a tenth of a gram, the most that escapes staging. 15 cells is where implied growth reaches the fastest ever measured for this tumour (0.143/day in grafts) |
+| combination IC50 | normal 11 +/- 6 nM, truncated 2-30 | the measured value and its reported spread |
+| how the pair effect carries over | uniform blend between growth arrest and absolute kill | the graft result supports both and the truth cannot lie outside them |
+| vaccine strength | uniform 0.030-0.042/day | what two dog trials imply, up to that plus the 0.012 graded for the four add-on levers |
+
+**No defensible range, so not invented** (`NO_DEFENSIBLE_RANGE`): how much the kinase pair blunts
+the vaccine in a dog (run as a what-if below); trametinib's potency relative to the MEK drug the
+graft study used; dog-to-dog spread in trametinib level (only the mean is recorded).
+
+**Result, 200,000 joint draws, vaccine-visible clones**
+
+| | share of the space where the margin is negative |
+|---|---|
+| all priors as stated | **0.65** |
+| growth 0.018-0.055/day | 1.00 |
+| growth 0.055-0.084/day | 0.94 |
+| growth 0.084-0.110/day | 0.51 |
+| growth 0.110-0.143/day | 0.12 |
+| residual at least 1e3 cells | 0.85 |
+| residual at least 1e5 cells | 0.99 |
+| residual at least 1e6 cells | 1.00 |
+| what-if: pair leaves a uniform 0-100% of the vaccine working | 0.43 |
+
+**What drives it** (first-order share of the variance): growth rate 63%, IC50 9%, vaccine strength
+under 1%, the carry-over reading under 1%; the remainder is interaction, mostly growth with IC50.
+
+**Same priors through the ten-year clone simulation** (300 draws, 4 runs each,
+`joint_engine_monte_carlo`): 0.907 durable overall; 0.995 where the margin is negative, 0.752 where
+it is positive. The simulation is kinder than the margin because its dose-response curve is steeper
+than the simple formula and a clone growing slowly from a small seed can stay below the detection
+floor for ten years. The margin figure is the stricter one and is the one to quote.
+
+**Reading.** The answer is governed almost entirely by one unknown. The other three together move
+it less than the growth rate does alone, so narrowing them buys little. The prior's low-residual
+tail (under about 1e5 cells left behind, with relapse in nearly every dog) is where the plan fails;
+whether that tail deserves equal weight is the judgement the uniform prior makes.
+
+**Scope.** A vaccine-invisible clone is outside this figure: its closure is by agents the engine
+does not contain.
