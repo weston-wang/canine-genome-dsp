@@ -263,7 +263,7 @@ def test_the_brain_imaging_condition_closed_as_a_forced_protocol_decision():
     from canine_dsp import hsa_condition_closure as cc
     cond = next(c for c in dc.CONDITIONS if "brain" in c.what)
     assert cond.status.startswith("MET")
-    assert cond not in dc.failing_conditions()
+    assert cond not in dc.failing_conditions(acknowledge_superseded=True)
     assert "FORCED" in cond.status
     assert "NOT asserted from the unverified" in cond.status
     assert "deliberately asserts nothing from it" in cc.C9_BRAIN_IMAGING.does_not_claim
@@ -321,7 +321,11 @@ def test_the_odds_are_explicitly_demoted_to_sensitivity():
 def test_the_condition_list_is_finite_and_none_of_the_nine_fails():
     from canine_dsp import hsa_deterministic_closure as dc
     assert len(dc.CONDITIONS) == 9
-    assert dc.failing_conditions() == []
+    # This module's own list is empty, but it may no longer say so silently: the live
+    # ledger (hsa_routes) has conditions that are not met, so the unguarded call raises.
+    assert dc.failing_conditions(acknowledge_superseded=True) == []
+    with pytest.raises(dc.StaleLedger):
+        dc.failing_conditions()
     # every condition carries a status that is MET at a named grade, and a next step even when met
     for c in dc.CONDITIONS:
         # the invariant is the negative: nothing OPEN, FAILS or PARTIAL survives

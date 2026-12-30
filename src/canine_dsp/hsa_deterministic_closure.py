@@ -251,6 +251,10 @@ def conjunction() -> dict:
     the overstatement failure 4 names, and rounding it down would discard same-species evidence.
     """
     matrix = {r.number: {s.value: route_status(r, s) for s in Site} for r in ROUTES}
+    # The matrix is scored on reach and on kill against growth, at the CENTRAL ESTIMATE of
+    # every input. It is not scored on the whole-course toxicity gate, so a cell marked
+    # CLOSED means "a mechanism reaches it and out-paces growth there", not "and the dog
+    # tolerates the course". The conditions that carry the rest are in hsa_routes.
     open_cells = [(r.number, r.name, s.value)
                   for r in ROUTES for s in Site if route_status(r, s) == OPEN]
     partial_cells = [(r.number, r.name, s.value)
@@ -271,6 +275,9 @@ def conjunction() -> dict:
     else:
         verdict = "every route CLOSED at every site"
     return {
+        "gates_applied": GATES_THIS_MODULE_APPLIES,
+        "gates_NOT_applied": GATES_THIS_MODULE_DOES_NOT_APPLY,
+        "conditions_are_superseded_by": SUPERSEDED_BY,
         "matrix": matrix,
         "sites": [s.value for s in Site],
         "routes": len(ROUTES),
@@ -356,8 +363,46 @@ CONDITIONS: tuple[Condition, ...] = (
 )
 
 
-def failing_conditions() -> list[Condition]:
-    return [c for c in CONDITIONS if c.status.startswith(("OPEN", "FAILS"))]
+GATES_THIS_MODULE_APPLIES = ("reach: does the mechanism get to the site",
+                             "kill against growth at that site")
+GATES_THIS_MODULE_DOES_NOT_APPLY = ("whole-course toxicity, the hard gate added 2026-12-30",
+                                    "the clear-and-stop requirement",
+                                    "the dose fraction the toxicity budget allows")
+SUPERSEDED_BY = ("hsa_routes.verdict() and hsa_routes.CONDITIONS. The route matrix below is "
+                 "still correct for the gates it applies, but its CONDITIONS list predates the "
+                 "toxicity gate and is not the live one.")
+
+
+class StaleLedger(RuntimeError):
+    """Raised when this module's condition list disagrees with the live one.
+
+    The audit layer's standing weakness is that it records judgements and cannot check them,
+    which is how a ledger ends up agreeing with itself while the model has moved. This turns
+    that silence into a failure.
+    """
+
+
+def failing_conditions(acknowledge_superseded: bool = False) -> list[Condition]:
+    """This module's own failing conditions. NOT the live list -- see SUPERSEDED_BY.
+
+    Raises StaleLedger when it would return an empty list while the live ledger has
+    conditions that are not met, so the two can no longer disagree quietly.
+    """
+    own = [c for c in CONDITIONS if c.status.startswith(("OPEN", "FAILS"))]
+    if acknowledge_superseded:
+        return own
+    from canine_dsp import hsa_routes
+    live = hsa_routes.verdict()
+    unmet = live["not_met"] + live["unknown"]
+    if unmet and not own:
+        raise StaleLedger(
+            f"this module reports 0 failing conditions while hsa_routes reports "
+            f"{len(unmet)} that are not met or unknown: {unmet}. This module applies "
+            f"{GATES_THIS_MODULE_APPLIES} and does NOT apply "
+            f"{GATES_THIS_MODULE_DOES_NOT_APPLY}. Quote hsa_routes.verdict(). Pass "
+            f"acknowledge_superseded=True to read this module's own list anyway."
+        )
+    return own
 
 
 def single_points_of_failure() -> dict[str, list[tuple[str, str]]]:

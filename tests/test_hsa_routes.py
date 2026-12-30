@@ -47,13 +47,26 @@ def test_the_sequencing_finding_is_carried_as_a_condition_not_as_an_effect_size(
     assert "9815961" in timing["finding"]
     assert "INDIRECT" in timing["limits"]
     names = [c[0] for c in r.CONDITIONS]
-    assert any("AFTER the chemotherapy block" in n for n in names)
+    assert any("same trial arm" in n for n in names)
+
+
+def test_delaying_the_activator_was_run_and_costs_clearing():
+    t = r.SEQUENCE_TEST
+    conc = t["clearing_concurrent_as_recorded"]
+    late = t["clearing_if_delayed_to_follow_the_block"]
+    assert late["overall"] < conc["overall"]
+    assert late["inside_the_corner"] < conc["inside_the_corner"]
+    # the toxicity gate cannot distinguish them: the whole-course load counts days, not timing
+    assert "0.283" in t["toxicity"]
+    # and the earlier "free change" claim is corrected in the record rather than dropped
+    assert "free change" in t["correction"]
+    assert t["decision"].startswith("KEEP")
 
 
 def test_the_verdict_is_routes_and_conditions_not_a_percentage():
     v = r.verdict()
     assert v["conditions_total"] == 8
-    assert v["conditions_by_grade"]["NOT MET"] == 3
+    assert v["conditions_by_grade"]["NOT MET"] == 2
     assert "SENSITIVITY" in v["sensitivity_only"]
     assert r.CENTRAL_ESTIMATE_MATRIX["open_cells"] == 0
 

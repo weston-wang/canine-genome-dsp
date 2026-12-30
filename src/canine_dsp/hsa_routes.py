@@ -99,12 +99,15 @@ AXES = (
                    "concurrently (p < 0.04). Kurzman 1995, PMID 9815961, no DOI.",
         "mechanism": "chemotherapy suppresses the monocyte and macrophage compartment this "
                      "agent works through, so giving the two together blunts it.",
-        "bearing_on_the_corner": "the recorded schedule starts the activator at the FIRST "
-                                 "chemotherapy dose. That is the arm with no measured benefit. "
-                                 "Moving the course to begin after the chemotherapy block "
-                                 "moves the activator toward the arm where the benefit was "
-                                 "significant, which is a shift in the one number that "
-                                 "defines the corner, at no toxicity cost.",
+        "bearing_on_the_corner": "TESTED, and the first reading of it was wrong -- see "
+                                 "SEQUENCE_TEST. Delaying the course was coded and run; it "
+                                 "costs clearing rather than buying it, and the same-disease "
+                                 "trial used the concurrent schedule, so the concurrent "
+                                 "effect size is correctly applied to the concurrent "
+                                 "schedule. Read properly, the finding argues for the course "
+                                 "EXTENDING WELL PAST the chemotherapy block, which the "
+                                 "recorded 72-week course already does against a 16-week "
+                                 "block.",
         "limits": "rule 10: this is osteosarcoma with cisplatin, so it is INDIRECT for this "
                   "tumour. Rule 15: the direction is supported (after >= concurrent) but the "
                   "magnitude is not identified, and Vail 1995 gave the agent concurrently in "
@@ -181,6 +184,40 @@ AXES = (
 )
 
 
+SEQUENCE_TEST = {
+    "what_was_run": "Schedule gained an activator_after_block flag (hsa_horizon). Both "
+                    "schedules were simulated over the SAME 40,000 draws, with m0 unchanged, "
+                    "so the test isolates the timing and nothing else.",
+    "toxicity": "identical, 0.283 on the immune axis either way: the same number of days are "
+                "given, and the whole-course load counts days, not when they fall.",
+    "clearing_concurrent_as_recorded": {"overall": 0.8651, "inside_the_corner": 0.2252,
+                                        "outside": 0.9750},
+    "clearing_if_delayed_to_follow_the_block": {"overall": 0.8385, "inside_the_corner": 0.1325,
+                                               "outside": 0.9598},
+    "cost_of_delaying": "2.7 points overall and 9.3 points inside the corner. Delaying removes "
+                        "the activator from the 112 days of the chemotherapy block, which is "
+                        "when the tumour is driven to its lowest point, so the nadir is "
+                        "shallower and more cells survive to regrow.",
+    "correction": "an earlier reply on this line called moving the activator 'a free change'. "
+                  "It is not free. It costs clearing in simulation, and the justification is "
+                  "weaker than it looked: the sequential-versus-concurrent result is from "
+                  "OSTEOSARCOMA with cisplatin, whereas Vail 1995 gave this agent "
+                  "CONCURRENTLY with doxorubicin and cyclophosphamide in THIS tumour and "
+                  "still reached significance on both endpoints. For this disease the "
+                  "concurrent arm is the measured arm.",
+    "the_resolution": "the model was never inconsistent: it applies a same-disease concurrent "
+                      "effect size to a concurrent schedule. What the osteosarcoma result "
+                      "supports is not a delay but a course that EXTENDS past the "
+                      "chemotherapy block, so that the agent is still being given once the "
+                      "marrow and monocyte suppression has lifted. The recorded schedule "
+                      "already does that: 72 weeks of activator against a 16-week block, so "
+                      "56 of its 72 weeks fall after the block ends.",
+    "decision": "KEEP the concurrent start. The flag stays in the code because it is what "
+                "demonstrates the point, and because a future same-disease trial of the "
+                "sequence would be scored with it.",
+}
+
+
 # ---------------------------------------------------------------------------
 # 3. THE VERDICT AS DISCRETE ROUTES.  Rule 12, which the percentage headline broke.
 # ---------------------------------------------------------------------------
@@ -241,11 +278,12 @@ CONDITIONS = (
      "UNKNOWN", "it has never been dosed in any species; the load is a class assumption at "
      "the maximum tolerated dose, labelled as such. This is the weakest input in the "
      "programme and it is what caps C3."),
-    ("C5  the macrophage activator is given AFTER the chemotherapy block, not with it",
-     "NOT MET", "new on this pass, from the agent's own randomised "
-     "programme (Kurzman 1995): concurrent dosing showed no benefit, sequential dosing did. "
-     "Indirect for this tumour, so it is a condition on the schedule rather than a new "
-     "effect size. Changing it costs nothing."),
+    ("C5  the activator's effect size and the activator's schedule come from the same trial arm",
+     "MET", "TESTED AND CORRECTED, see SEQUENCE_TEST. The effect size in use is from Vail "
+     "1995, which gave the agent CONCURRENTLY with chemotherapy in this tumour and still "
+     "reached significance, so applying it to the concurrent schedule is consistent. "
+     "Delaying the course to follow the block would apply a same-disease concurrent effect "
+     "size to a schedule that trial did not test, and costs simulated ground."),
     ("C6  residual tumour burden after splenectomy",
      "NOT MET", "still the one item hsa_standard_audit.failing() returns: assumed, no "
      "citation and no derivation, and load-bearing because it sets the growth rate. Replaced "

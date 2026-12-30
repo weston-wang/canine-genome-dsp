@@ -1658,3 +1658,56 @@ current programme; the old function is left in place.
 **If a number is wanted for robustness and not as the verdict:** the conjunction holds in about 96%
 of the sampled space, and 97% once the trial's own confidence interval is imposed. Per rule 12 that
 is a sensitivity statement, not the answer.
+
+### The sequencing change, coded and run, and the correction it forced (2026-12-30)
+
+The timing finding was acted on rather than left as an observation. `Schedule` gained an
+`activator_after_block` flag, and both schedules were simulated over the **same 40,000 draws with
+the effect size unchanged**, so the comparison isolates the timing and nothing else.
+
+| | overall cleared | inside the corner | outside |
+|---|---|---|---|
+| activator concurrent, as recorded | 0.865 | 0.225 | 0.975 |
+| activator delayed to follow the block | 0.839 | 0.133 | 0.960 |
+
+Toxicity is identical either way, 0.283 on the immune axis, because the whole-course load counts
+days given and not when they fall.
+
+**Delaying costs 2.7 points overall and 9.3 inside the corner.** Removing the activator from the
+112 days of the chemotherapy block makes the nadir shallower, which is exactly when the tumour is
+driven to its lowest point, so more cells survive to regrow.
+
+**Correction.** An earlier reply on this line called moving the activator "a free change". It is not
+free, and the justification was weaker than it looked. The sequential-versus-concurrent result is
+from osteosarcoma with cisplatin, whereas Vail 1995 gave this agent **concurrently** with
+doxorubicin and cyclophosphamide in *this* tumour and still reached significance on both endpoints.
+For this disease the concurrent arm is the measured arm.
+
+**The resolution.** The model was never inconsistent: it applies a same-disease concurrent effect
+size to a concurrent schedule. What the osteosarcoma result actually supports is not a delay but a
+course that **extends past** the chemotherapy block, so the agent is still being given once marrow
+and monocyte suppression has lifted. The recorded schedule already does that: 72 weeks of activator
+against a 16-week block, so 56 of its 72 weeks fall after the block ends. **Decision: keep the
+concurrent start.** The flag stays in the code because it demonstrates the point and because a
+same-disease trial of the sequence would be scored with it.
+
+Condition C5 is rewritten accordingly. It is not "the activator must follow the block"; it is "the
+effect size and the schedule must come from the same trial arm", which the concurrent schedule
+satisfies and the delayed one would not. The conditions now stand at **3 met, 2 partial, 2 not met,
+1 unknown**, with C2 still decisive.
+
+### The stale layer now fails loudly
+
+`hsa_deterministic_closure.failing_conditions()` returned an empty list while the live ledger had
+conditions that were not met. It now raises `StaleLedger`, naming the discrepancy and the gates this
+module does and does not apply, unless the caller passes `acknowledge_superseded=True`.
+`conjunction()` returns three new keys up front: the gates it applies (reach, and kill against
+growth at the central estimate), the gates it does **not** apply (whole-course toxicity, the
+clear-and-stop requirement, the dose fraction the budget allows), and what supersedes its condition
+list. The route matrix itself is unchanged, because this pass confirmed it is right for the gates it
+scores: no cell is open under the central estimate.
+
+Two tests in `test_hsa_standard_audit.py` asserted that `failing_conditions()` returns `[]`. That
+assertion encoded the ledger agreeing with itself, which is the failure mode behind several of the
+numbered lapses in CLAUDE.md. They now assert that the unguarded call **raises**, and read the
+module's own list only with the acknowledgement. 56 tests pass across the four affected files.

@@ -83,16 +83,25 @@ LOADS = {
 class Schedule:
     brake_years: float            # cyclophosphamide tablets with furosemide, from the end of the block
     chlorambucil_years: float     # then chlorambucil tablets
-    activator_weeks: int          # macrophage activator, from the first chemotherapy dose
+    activator_weeks: int          # macrophage activator; see activator_after_block for when it starts
     checkpoint_months: int        # from the end of the block
     vaccine_years: float          # from day 30
     lomustine_in_block: bool = False
+    # False: the course starts at the FIRST chemotherapy dose, which is what every schedule
+    # searched before 2026-12-30 did. True: it starts at the END of the chemotherapy block.
+    # The agent's own randomised programme in dogs (Kurzman 1995, PMID 9815961) found a
+    # significant survival benefit when it followed chemotherapy and none when it ran
+    # concurrently, and the sequential dogs outlived the concurrent ones (p < 0.04). That is
+    # osteosarcoma with cisplatin, so it is INDIRECT here and carried as a CONDITION on the
+    # schedule, not as a different effect size: m0 is unchanged by this flag.
+    activator_after_block: bool = False
 
     def label(self) -> str:
         return (f"tablets {self.brake_years:g}y" +
                 (f" + chlorambucil {self.chlorambucil_years:g}y" if self.chlorambucil_years else "") +
                 f", activator {self.activator_weeks}wk, checkpoint {self.checkpoint_months}mo, "
-                f"vaccine {self.vaccine_years:g}y" + (", lomustine in block" if self.lomustine_in_block else ""))
+                f"vaccine {self.vaccine_years:g}y" + (", lomustine in block" if self.lomustine_in_block else "")
+                + (", activator after the block" if self.activator_after_block else ""))
 
     def days(self) -> dict:
         return {"cyclophosphamide tablets with furosemide": self.brake_years * 365,
@@ -172,7 +181,8 @@ def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bo
     frac_v, frac_i = np.zeros(n, bool), np.zeros(n, bool)
     brake_end = BLOCK_DAYS + s.brake_years * 365
     chl_end = brake_end + s.chlorambucil_years * 365
-    act_end = s.activator_weeks * 7
+    act_start = BLOCK_DAYS if s.activator_after_block else 0
+    act_end = act_start + s.activator_weeks * 7
     chk_end = BLOCK_DAYS + s.checkpoint_months * 30.4
     vac_end = s.vaccine_years * 365
     relapsed = np.zeros(n, bool)
@@ -185,7 +195,12 @@ def simulate(s: Schedule, n: int = 4000, seed: int = 41, activator_permanent: bo
             base = g * (1.0 - p["brake"] * p["chlorambucil_fraction"])
         else:
             base = g
-        m = p["m0"] if t < act_end else p["m0"] * np.exp(-(t - act_end) / p["tau"])
+        if t < act_start:
+            m = np.zeros_like(p["m0"])
+        elif t < act_end:
+            m = p["m0"]
+        else:
+            m = p["m0"] * np.exp(-(t - act_end) / p["tau"])
         v = 0.0
         if 30 <= t < vac_end:
             ramp = min(1.0, (t - 30) / 21.0)
