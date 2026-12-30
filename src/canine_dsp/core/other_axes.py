@@ -28,9 +28,14 @@ AXES: tuple[Axis, ...] = (
         "Granulocyte colony-stimulating factor for the marrow-limited agents, which would unlock "
         "low-dose lomustine (derived 26.5% grade 3 marrow rate at 45 mg/m2, section 0g) and the "
         "RGN3067 class (class rate 36.3%, which is what retired that programme).",
-        "STRONGEST CANDIDATE, with a real caveat",
+        "RIGHT AXIS, WRONG ORGAN -- CORRECTED BY THE SHADOW PRICES IN SECTION 0m",
         "Colony-stimulating factor support is standard practice in human oncology for exactly this "
-        "purpose. The caveat is specific and serious: recombinant HUMAN G-CSF given to dogs "
+        "purpose. CORRECTION, section 0m: the shadow price of the MARROW budget on this "
+        "programme is ZERO, because marrow is not the binding organ, so a marrow protectant buys "
+        "no margin at all. Only local CNS tolerance has a nonzero shadow price, 0.039 per day per "
+        "unit of budget, and nothing in the catalogue is a CNS protectant. The axis is still the "
+        "right one; the organ named here was wrong. The caveat below stands regardless: "
+        "recombinant HUMAN G-CSF given to dogs "
         "provokes neutralising antibodies after about three weeks of dosing, so a canine-specific "
         "product is required for a course of this length. That makes it a buildable forward path "
         "rather than an available one. It does NOT help the brain-limited agent, which is the "
@@ -106,4 +111,10 @@ def the_one_worth_building() -> dict:
     a = AXES[0]
     return {"axis": a.name, "candidate": a.candidate, "status": a.status, "evidence": a.evidence,
             "why": "It is the only axis of the seven that acts on an ORGAN rather than on a "
-                   "mechanism, and section 0i showed the corner is defined by an organ."}
+                   "mechanism, and section 0i showed the corner is defined by an organ.",
+            "which_organ": "LOCAL CNS TOLERANCE, not marrow. Section 0m priced every organ's "
+                           "budget and only the brain's is worth anything, at 0.039 per day per "
+                           "unit. The marrow protectant proposed in section 0k buys zero margin "
+                           "because marrow does not bind on this programme.",
+            "correction": "Section 0k named a marrow protectant as the strongest unworked axis. "
+                          "That is wrong and is corrected here and in section 0m."}

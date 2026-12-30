@@ -1044,7 +1044,7 @@ against what would move the least robust route:
 
 | Axis | Status |
 |---|---|
-| **Protect or rescue the organ bearing the toxicity** | **Strongest candidate.** The only axis of the seven that acts on an organ rather than a mechanism, and section 0i showed the corner is defined by an organ. Colony-stimulating factor support would unlock the marrow-limited agents, low-dose lomustine at a derived 26.5% rate and the RGN3067 class at 36.3%, which is what retired that programme. Serious caveat: recombinant **human** G-CSF given to dogs provokes neutralising antibodies after about three weeks, so a canine-specific product is required for a course this long. It also does not help the brain-limited agent, which is the organ that actually binds. |
+| **Protect or rescue the organ bearing the toxicity** | **Right axis, WRONG ORGAN. Corrected in section 0m:** the shadow price of the marrow budget is zero, so a marrow protectant buys no margin. Only local CNS tolerance has a nonzero price, 0.039/day per unit, and nothing in the catalogue is a CNS protectant. The original reasoning follows, left in place so the correction is legible. The only axis of the seven that acts on an organ rather than a mechanism, and section 0i showed the corner is defined by an organ. Colony-stimulating factor support would unlock the marrow-limited agents, low-dose lomustine at a derived 26.5% rate and the RGN3067 class at 36.3%, which is what retired that programme. Serious caveat: recombinant **human** G-CSF given to dogs provokes neutralising antibodies after about three weeks, so a canine-specific product is required for a course this long. It also does not help the brain-limited agent, which is the organ that actually binds. |
 | Synthetic lethality against the tumour's own lesions | Real, already partly in the ledger, gated on a stain. CDKN2A/B deletion in 62.8% of cases frequently takes MTAP with it, making PRMT5 or MAT2A inhibition conditionally lethal; a brain-penetrant PRMT5 inhibitor is already a reserve at a verified 20 nM GI50. The gate is the MTAP immunostain, never run, decidable before treatment. Division-gated, so it cannot replace the backbone. |
 | Resensitise the cell rather than kill it harder | Not pursuable. No clinical agent suppresses beta-III tubulin. Its value here is as the bound that pruned the prior above. |
 | Target the environment rather than the cell | Already in, and its escape is enumerated. Liposomal clodronate acts on the macrophage-lineage dependency, and CSF1R-independence is one of the ten computed routes. |
@@ -1212,21 +1212,40 @@ at least 90% of the swept space.
 | | Dose of the liver-limiting agent | Sessions | Worst margin | Survivable share |
 |---|---|---|---|---|
 | Enumerated best (section 0j) | 0.50 | 6 | +0.1490/day | 99.7% |
-| Naive optimum at the mean | 1.00 | 2 | +0.2692/day | **7%** |
-| **Chance-constrained at 90%** | **0.80** | **2.6** | **+0.2177/day** | **89.4%** |
+| Naive optimum at the mean | 1.00 | 6 | +0.2692/day | **7%** |
+| **Chance-constrained at 90%** | **0.78** | **6** | **+0.2153/day** | **90.0%** |
+
+*(Table re-run after the coupling below was encoded. Before it, both optimum rows read 2 sessions,
+which was the artifact.)*
 
 So the optimizer does find a better interior point that enumeration missed, raising the dose from
-half to four fifths while cutting sessions, and it buys 46% more margin for about ten points of
-survivability. Whether that trade is worth taking is a clinical judgement rather than a modelling
+half to roughly four fifths at the same six sessions, and it buys 45% more margin for about ten
+points of survivability. Whether that trade is worth taking is a clinical judgement rather than a modelling
 one, and both points are now on the record.
 
 **The optimizer also exposed a missing constraint in my own model, which is the more useful
-result.** It drove sessions down to the minimum, because nothing in the model ties the delivery
-gain to the number of sonications: the gain is granted if any session happens, while the procedural
-load compounds per session. In reality each drug cycle needs its own barrier opening to benefit
-from one, so sessions and cycles are coupled and the model does not say so. Section 0j charged six
-sessions without the gain ever requiring six. **That coupling is not yet encoded**, and until it is,
-the session count in the table above should be read as an artifact rather than a recommendation.
+result.** It drove sessions down to the minimum, because nothing in the model tied the delivery
+gain to the number of sonications: the gain was granted if any session happened, while the
+procedural load compounded per session. In reality barrier opening is transient, so a drug cycle
+benefits only if it has its own sonication.
+
+**That coupling is now encoded.** With S sessions over C drug cycles, S of them see the raised
+concentration and the rest see the systemic one, so the realised gain is the burden-weighted
+average `min(1, S/C)·gain + (1 − min(1, S/C))`:
+
+| Sessions over six cycles | Realised gain from a raw 5.9× |
+|---|---|
+| 0 | 1.00× |
+| 1 | 1.82× |
+| 3 | 3.45× |
+| **6** | **5.90×** |
+| 12 | 5.90×, and the extra six sessions are pure procedural load |
+
+With that in place the optimizer returns **exactly six sessions, one per drug cycle**, in both the
+naive and the chance-constrained formulations. The artifact is gone and the answer is the sensible
+one. A negligible tie-break for fewer sessions was also added, because past six the margin is flat
+while the procedural load keeps compounding, so two points could otherwise score identically while
+one was strictly worse for the dog.
 
 ### Shadow prices: what each organ's budget is actually worth
 

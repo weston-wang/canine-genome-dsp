@@ -46,3 +46,28 @@ def test_the_lotka_volterra_parameter_count_is_stated_against_what_is_measured()
     d = ias.why_not_lotka_volterra()
     assert d["coefficients_measured_for_this_tumour"] == 0
     assert d["coefficients_a_full_model_needs"] > 50
+
+
+def test_the_delivery_gain_requires_a_sonication_per_drug_cycle():
+    assert op.effective_gain(5.9, 0) == 1.0
+    assert op.effective_gain(5.9, 3) < op.effective_gain(5.9, 6)
+    assert op.effective_gain(5.9, 6) == op.effective_gain(5.9, 12) == 5.9
+
+
+def test_the_optimizer_no_longer_takes_the_gain_for_free():
+    s = op.optimise(restarts=6)["decisions"]["sessions"]
+    assert 5.5 <= s <= 6.5
+
+
+def test_extra_sessions_past_the_cycle_count_are_never_preferred():
+    six = {"mebendazole_dose": 0.5, "marizomib_dose": 1.0, "adjuncts": 1.0,
+           "delivery_gain": 5.9, "sessions": 6.0}
+    twelve = dict(six, sessions=12.0)
+    assert op.objective(six) > op.objective(twelve)
+
+
+def test_the_record_names_the_organ_the_shadow_prices_actually_support():
+    from canine_dsp.core import other_axes
+    d = other_axes.the_one_worth_building()
+    assert "LOCAL CNS" in d["which_organ"]
+    assert "correction" in d

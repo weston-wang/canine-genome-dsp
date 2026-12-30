@@ -59,13 +59,34 @@ BOUNDS = {
 
 ROUTE = "transcranial focused ultrasound, volumetric, no implant"
 
+#: Drug cycles over the course. Both device trials ran six monthly cycles.
+CYCLES = 6
+
+
+def effective_gain(raw_gain: float, sessions: float, cycles: int = CYCLES) -> float:
+    """The delivery gain actually realised, given how many cycles get a barrier opening.
+
+    THE CONSTRAINT THE OPTIMIZER EXPOSED. The first version of this module granted the full gain
+    if any session happened at all, while charging the procedural load per session. The optimizer
+    did the obvious thing and drove sessions to the floor, taking the gain for free. That is not
+    how the route works: barrier opening is transient, so a drug cycle benefits only if it has its
+    own sonication. With S sessions over C cycles, S of them see the raised concentration and the
+    rest see the systemic one, so the realised gain is the burden-weighted average and sessions
+    stop being free.
+    """
+    if raw_gain <= 1.0 or sessions < 1.0:
+        return 1.0
+    covered = min(1.0, sessions / cycles)
+    return covered * raw_gain + (1.0 - covered) * 1.0
+
 
 def _kill(x: dict, site) -> float:
     """Total kill per day at the central estimate of every input, given the decisions."""
     kp = rv._mid((0.31, 1.0))
-    gain = x["delivery_gain"] * rv._mid(db.ROUTES_BY_NAME[ROUTE].parenchymal_fraction) \
-        if site is PARENCHYMA else x["delivery_gain"]
-    gain = max(gain, 1.0) if x["sessions"] >= 1.0 else 1.0
+    raw = x["delivery_gain"]
+    if site is PARENCHYMA:
+        raw = 1.0 + (raw - 1.0) * rv._mid(db.ROUTES_BY_NAME[ROUTE].parenchymal_fraction)
+    gain = effective_gain(raw, x["sessions"])
     marizomib = pulsed.kill_rate(
         pulsed.SCHEDULES["weekly, every week of the cycle"],
         rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
@@ -125,9 +146,19 @@ def feasible(x: dict, budgets: dict | None = None) -> bool:
     return all(v <= b.get(o, 1.0) for o, v in organ_loads(x).items())
 
 
+#: Tie-break weight. Beyond the point where extra sessions stop raising the realised gain, the
+#: margin is flat while the procedural load keeps compounding, so two points can score identically
+#: on the objective while one of them is strictly worse for the dog. A dominated point should never
+#: be returned, so a negligible preference for fewer sessions is added to break exactly those ties.
+#: It is far below any margin difference that matters and never changes which point wins on merit.
+SESSION_TIE_BREAK = 1e-6
+
+
 def objective(x: dict, budgets: dict | None = None) -> float:
     """Worst margin, or minus infinity outside the budget. The gate stays hard."""
-    return worst_margin(x) if feasible(x, budgets) else -math.inf
+    if not feasible(x, budgets):
+        return -math.inf
+    return worst_margin(x) - SESSION_TIE_BREAK * x["sessions"]
 
 
 def optimise(budgets: dict | None = None, restarts: int = 12, seed: int = 4) -> dict:
@@ -154,7 +185,7 @@ def optimise(budgets: dict | None = None, restarts: int = 12, seed: int = 4) -> 
         if v > best_v:
             best_x, best_v = x, v
     return {"decisions": {k: round(v, 4) for k, v in best_x.items()},
-            "worst_margin_per_day": round(best_v, 4),
+            "worst_margin_per_day": round(worst_margin(best_x), 4),
             "organ_loads": {o.value: round(v, 3) for o, v in sorted(
                 organ_loads(best_x).items(), key=lambda kv: -kv[1])}}
 
@@ -252,7 +283,9 @@ def optimise_chance_constrained(required: float = 0.90, restarts: int = 10,
         step = {k: (v[1] - v[0]) / 4.0 for k, v in BOUNDS.items()}
 
         def score(y: dict) -> float:
-            return worst_margin(y) if survivable_share(y, n=n) >= required else -math.inf
+            if survivable_share(y, n=n) < required:
+                return -math.inf
+            return worst_margin(y) - SESSION_TIE_BREAK * y["sessions"]
 
         cur = score(x)
         for _ in range(35):
@@ -273,5 +306,7 @@ def optimise_chance_constrained(required: float = 0.90, restarts: int = 10,
             best_x, best_v = x, cur
     return {"required_survivable_share": required,
             "decisions": {k: round(v, 4) for k, v in best_x.items()},
-            "worst_margin_per_day": round(best_v, 4),
+            "worst_margin_per_day": round(worst_margin(best_x), 4),
+            "realised_delivery_gain": round(
+                effective_gain(best_x["delivery_gain"], best_x["sessions"]), 2),
             "survivable_share": round(survivable_share(best_x, n=2500), 3)}
