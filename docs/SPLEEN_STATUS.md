@@ -1370,3 +1370,52 @@ eBAT). The corner needs 90%. Chance the virus meets that: 0. With it the corner 
 33% cleared and the whole space from 0.865 to 0.884. **Excluded as the corner's closer on
 evidence; the corner stays open.** It is a real, small add-on if given before a planned
 splenectomy; not added to the path.
+
+## Buildable constructs against the corner, and the multilingual search (2026-12-30)
+
+Module `hsa_buildable`. Wes: "every route needs to be closed, forward path is okay so long as
+it's really something that can be made", and the standing instruction to search in English and
+Asian languages. **Languages searched: English, Japanese, Chinese, Korean.**
+
+Requirement restated as two numbers: kill k as a multiple of growth on BOTH clones (1.3 for 18
+months, 1.6 for 12) and target prevalence q >= 0.871, since a dog without the target is left
+where it was.
+
+**From English sources, five constructs, none closes it.** PSMA-directed radioligand therapy:
+target measured in every canine tumour sample (PMID 30601866) and prognostic in 53 splenic cases
+(PMID 34438863), organ fits (marrow, dose-limiting in 20 dogs, PMID 37431065), but the only
+derivable rate is the licensed agent's randomised trial, 8.7 against 3.4 months (PMID 34161051),
+a time ratio of 2.56 and so k = 0.61: a brake, half of what is needed. PRAME-directed T-cell
+therapy: fails on site-specific target absence, 91% of cardiac but 2 of 16 other visceral
+angiosarcomas (PMID 43085663), and this case is splenic. NECTIN4 antibody-drug conjugate: neither
+k nor q derivable (human in-vitro only, PMID 35256687), and that is the stated reason. Engineered
+cell therapy against PSMA: fails on the limiting organ, since the same study measured the target
+on normal canine kidney, liver and intestine. Second cycle of the targeted toxin: fails the
+toxicity budget (circulation 0.36).
+
+**From the Japanese and Chinese search, one that does.** KDM2B inhibition (Gulay 2021,
+PMID 34023294, Hokkaido University, published in a Chinese journal, absent from the English
+screen): the target is highly expressed in canine tumour lines against normal canine endothelium
+and in clinical cases; silencing kills the cells by blocking DNA repair; the inhibitor decreased
+tumour size in vivo. It acts through DNA repair, so the vaccine-invisible clone is not exempt.
+With k drawn uniform 1.0 to 2.5 (shrinkage demonstrated, ceiling at the best this disease has
+shown), given after the chemotherapy block:
+
+| duration | corner cleared | whole space cleared |
+|---|---|---|
+| none | 0.222 | 0.865 |
+| 6 months | 0.643 | 0.931 |
+| 12 months | 0.901 | 0.983 |
+| 18 months | 0.962 | 0.994 |
+
+**What is weak.** k is a prior bounded by demonstrated shrinkage, not a measured rate, and there
+is no canine toxicity study, so its load is swept 0 to 0.5 and it becomes the worst axis. Tier:
+NEAR-FUTURE, not exists-today.
+
+Also from the Japanese search: lipophilic statins, with the target enzyme detected in canine
+tumour tissue and cell lines but not in normal canine vein or spleen (Kobayashi 2024,
+PMID 39319370). Culture viability only, so no rate; carried as a candidate second brake.
+
+**Flag, not used:** a 2026 Chinese-language report of MGMT expression in canine hemangiosarcoma
+cell lines as a temozolomide-resistance mechanism. Primary source not found on PubMed. If it
+holds it weakens route 8's brain-chemotherapy leg. Korean search found only case reports.
