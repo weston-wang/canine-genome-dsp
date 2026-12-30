@@ -285,6 +285,9 @@ PROGRAMMES = {
         phase="kill phase, forward-looking", use_rgn=True, meb_dose=None, pax=True),
     "both microtubule agents": dict(
         phase="kill phase, both microtubule agents", use_rgn=True, meb_dose=200, pax=True),
+    "mebendazole 100, obtainable today": dict(
+        phase="kill phase, today, lower mebendazole dose", use_rgn=False, meb_dose=100,
+        pax=False),
     "mebendazole 200 without dordaviprone": dict(
         phase="kill phase, today, dordaviprone held back for the liver", use_rgn=False,
         meb_dose=200, pax=False),

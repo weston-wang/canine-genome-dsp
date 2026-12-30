@@ -42,6 +42,7 @@ import random
 from .. import pkpd as _pk
 from . import edge_monte_carlo as emc
 from . import potency_model as pm
+from . import pulsed_kill as pulsed
 from . import survivable as sv
 from .catalogue import PARENCHYMA
 from .toxicity import Organ
@@ -188,6 +189,66 @@ def closes_the_corner(marizomib_kill: float, lineage_fold: float, programme: str
 
 KILL_GRID = (0.0, 0.02, 0.04, 0.054, 0.08, 0.12)
 
+#: Programmes once the proteasome inhibitor is added, including one that DROPS the forward-looking
+#: microtubule agent entirely. That agent has no safety data in any species, so its swept load is
+#: most of what keeps the forward-looking programme's survivable share at 64%.
+WITH_PROTEASOME = {
+    "today's agents plus the proteasome inhibitor":
+        "mebendazole 200, obtainable today",
+    "today's agents at the lower dose, plus the proteasome inhibitor":
+        "mebendazole 100, obtainable today",
+    "the same at the full dose, with the weekly agent held back for the liver":
+        "mebendazole 200 without dordaviprone",
+    "forward-looking agent plus the proteasome inhibitor":
+        "RGN3067, forward-looking",
+}
+
+
+def scored(programme: str, schedule: str = "weekly, every week of the cycle",
+           lineage_fold: float | None = None, n: int = 6_000, seed: int = emc.SEED) -> dict:
+    """Closes at the edge AND survivable, with the proteasome inhibitor's kill drawn from the
+    pulsed-occupancy model and its organ loads charged."""
+    cfg = sv.PROGRAMMES[programme]
+    agents = sv.PHASES[cfg["phase"]]
+    rng = random.Random(seed)
+    pri = {p.name: p for p in emc.PRIORS}
+    closes = tol = both = 0
+    for _ in range(n):
+        lineage = (math.log10(lineage_fold) if lineage_fold is not None
+                   else rng.gauss(0.0, pm.LINEAGE_SD))
+        kp = pri["kp_uu"].draw(rng)
+        occ_e, _, days = sv._occupancy(rng, pri, cfg["use_rgn"], cfg["meb_dose"], lineage, kp)
+        kill = math.log(1 + occ_e) / days + pulsed.draw_kill_rate(schedule, rng) * kp
+        duty = pri["duty"].draw(rng)
+        other = pri["other_agents_scale"].draw(rng)
+        e_ok = min(sv._margins(PARENCHYMA, kill, duty, _pk.GROWTH_PER_DAY, other, cfg["pax"])) > 0
+        k = rng.uniform(*sv.INTERACTION_RANGE)
+        loads: dict = {}
+        counts: dict = {}
+        for a in agents:
+            for ld in sv.LOADS[a]:
+                loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+                counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        for ld in MARIZOMIB_LOADS:
+            loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+            counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        t_ok = all(v * (k if counts[o] > 1 else 1.0) <= 1.0 for o, v in loads.items())
+        closes += e_ok
+        tol += t_ok
+        both += e_ok and t_ok
+    return {"edge_closes": round(closes / n, 3), "survivable": round(tol / n, 3),
+            "both": round(both / n, 3)}
+
+
+def comparison(n: int = 6_000) -> dict:
+    return {label: scored(prog, n=n) for label, prog in WITH_PROTEASOME.items()}
+
+
+def comparison_across_cell_type(n: int = 3_000) -> dict:
+    return {label: {f: scored(prog, lineage_fold=f, n=n)["both"]
+                    for f in (1.0, 3.0, 10.0, 30.0, 100.0)}
+            for label, prog in WITH_PROTEASOME.items()}
+
 
 def corner_table(programme: str = "mebendazole 200, obtainable today", n: int = 3_000) -> dict:
     """How much of the open corner a tubulin-independent kill of each size would close."""
@@ -202,4 +263,7 @@ def report() -> dict:
                                            "kill phase, forward-looking")},
             "corner_table": corner_table(),
             "corner_table_forward": corner_table("RGN3067, forward-looking"),
+            "schedules": pulsed.schedule_table(),
+            "comparison": comparison(),
+            "comparison_across_cell_type": comparison_across_cell_type(),
             "lineage_support": HISTIOCYTIC_PROTEASOME_IC50_NM}

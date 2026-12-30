@@ -46,3 +46,16 @@ def test_the_remaining_ceiling_is_the_toxicity_budget_not_the_potency():
                               n=4000)["share_of_sweep_survivable"]
     got = im.closes_the_corner(0.12, 100.0, programme=prog, n=2000)
     assert got <= ceiling + 0.05
+
+
+def test_dropping_the_unsafe_agent_for_full_dose_is_worse_not_better():
+    c = im.comparison(n=2500)
+    assert (c["today's agents plus the proteasome inhibitor"]["both"]
+            < c["forward-looking agent plus the proteasome inhibitor"]["both"])
+
+
+def test_the_lower_dose_plus_the_proteasome_inhibitor_is_the_best_programme():
+    c = im.comparison(n=2500)
+    best = max(c, key=lambda k: c[k]["both"])
+    assert best == "today's agents at the lower dose, plus the proteasome inhibitor"
+    assert c[best]["survivable"] > c["today's agents plus the proteasome inhibitor"]["survivable"]

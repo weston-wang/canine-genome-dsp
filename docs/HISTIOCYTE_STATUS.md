@@ -3623,3 +3623,80 @@ swept across the full range a tolerable dose could have.
 3. It did not prolong survival in that trial. That is an efficacy result in a different tumour
    rather than a statement about rate, but it is the honest reason to carry it as a lead.
 
+
+
+---
+
+## 2026-12-30: pulsed-drug rate model, and the best programme
+
+New module `core/pulsed_kill.py`, tests in `tests/core/test_pulsed_kill.py`; section 0e.
+
+Two corrections to 0d.
+
+**The rate model was the wrong shape, and is now replaced.** `ln(1 + C/IC50) / days` assumes a
+reversible drug held at a steady concentration. An irreversible inhibitor given as a brief
+infusion breaks both halves: its concentration is gone within hours while its effect lasts until
+the target is remade. `core/pulsed_kill.py` models occupancy instead, in three steps, each with
+its unmeasured quantity swept rather than assumed:
+
+1. **Occupancy after a dose.** More than 30% of baseline proteasome activity in the brain of
+   non-human primates (PMID 26681765). Only a lower bound is reported, so it is swept 0.30 to 0.60.
+2. **Recovery between doses.** Occupancy decays as the cell makes new target. No half-life for
+   proteasome resynthesis could be sourced from here, so it is swept 0.5 to 3 days.
+3. **Kill from average occupancy**, scaled so the drug's own cytotoxic assay is reproduced. The
+   occupancy its IC50 produced is also unmeasured, and is swept 0.3 to 0.8.
+
+That makes the schedule a variable rather than an assumption:
+
+| Schedule | Doses per 28 days | Mean target occupancy | Kill per day, median (5th to 95th) | Reaches 0.054 | Reaches 0.12 |
+|---|---|---|---|---|---|
+| weekly, as given in the trial | 3 | 0.122 | 0.1 (0.034 to 0.24) | 83% | 38% |
+| weekly, every week of the cycle | 4 | 0.16 | 0.131 (0.045 to 0.308) | 91% | 56% |
+| twice weekly | 8 | 0.284 | 0.231 (0.088 to 0.512) | 100% | 87% |
+| every other day | 14 | 0.414 | 0.338 (0.145 to 0.711) | 100% | 98% |
+| daily | 28 | 0.592 | 0.486 (0.24 to 0.969) | 100% | 100% |
+
+The trial's own schedule reaches the required 0.054/day in 83%
+of draws, with a median of 0.1/day. Dosing
+every week of the cycle rather than three weeks in four is enough to reach a median of
+0.131/day, and that is the schedule scored
+below. Denser schedules are shown for comparison but not scored, because the toxicity figures are
+from the weekly schedule and a denser one would raise the neurological load by an unknown amount.
+
+**Dropping the agent with no safety data does NOT lift the survivable share.** That was worth
+testing and it is wrong. Replacing the forward-looking microtubule agent with the licensed one at
+its full dose moves the survivable share from 63%
+down to 14%, because the licensed
+drug's liver rate at that dose is a real measured 4 in 15, which is worse than the unknown it
+replaces.
+
+**But the lower dose is, and it is now the best programme.** Lowering the licensed drug's dose
+trades a little potency for a great deal of liver budget, and the proteasome inhibitor supplies
+the kill that is given up. Every agent in it is obtainable today.
+
+| Programme | Edge closes | Survivable | Both |
+|---|---|---|---|
+| today's agents at the lower dose, plus the proteasome inhibitor | 79% | 82% | **65%** |
+| forward-looking agent plus the proteasome inhibitor | 95% | 63% | **60%** |
+| the same at the full dose, with the weekly agent held back for the liver | 92% | 25% | **23%** |
+| today's agents plus the proteasome inhibitor | 92% | 14% | **12%** |
+
+Across the whole cell-type range:
+
+| Programme | 1x | 3x | 10x | 30x | 100x |
+|---|---|---|---|---|---|
+| today's agents at the lower dose, plus the proteasome inhibitor | 66% | 53% | 46% | 44% | 43% |
+| forward-looking agent plus the proteasome inhibitor | 62% | 56% | 47% | 40% | 36% |
+| the same at the full dose, with the weekly agent held back for the liver | 26% | 22% | 18% | 15% | 14% |
+| today's agents plus the proteasome inhibitor | 14% | 12% | 10% | 9% | 8% |
+
+So the recommendation changes: **the best programme is the all-obtainable-today one at the lower
+dose with the proteasome inhibitor added**, which beats the forward-looking programme both overall
+and in the worst corner, and which depends on no compound that has to be made.
+
+**What this still does not fix:**
+
+- Kill is taken as proportional to average occupancy. A threshold relation, where nothing dies until occupancy passes some level, would make dense dosing matter even more and sparse dosing worth even less.
+- Toxicity is charged at the trial's weekly schedule. A denser schedule would raise the neurological load, and by how much is not known, so any denser schedule here is a calculation and not a proposal.
+- Occupancy in brain comes from one primate study reporting a lower bound, in normal brain rather than tumour.
+
