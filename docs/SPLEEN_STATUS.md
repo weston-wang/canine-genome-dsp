@@ -1771,3 +1771,130 @@ status, and what closes it if it fails. The points that moved:
   it at all.
 - **C8** gained a candidate: statins are the only agent found anywhere on this line that acts on
   the bleeding rather than on the cancer. No in-vivo rate, so a candidate and not a closure.
+
+## The method question: optimization, interactions, latent states (2026-12-30)
+
+Wes: "I think you are doing a naive brute force search approach the axes right now right? Should
+this be treated as a constrained numerical optimization problem, potentially using something like
+volterra to model drug and disease interactions across all axes, using something like markov chains
+to model latent and hidden disease states". Module `hsa_optimize`, tests in
+`tests/test_hsa_optimize.py`.
+
+Yes, it was brute force: `hsa_horizon.search()` enumerates 240 schedules over five **integer**
+dimensions, which cannot find an interior optimum and returns no dual information.
+
+### 1. Constrained optimization: worth doing, and it changed two things
+
+Recast as: maximise the margin of the worst clone, over continuous dose fractions and durations,
+subject to a whole-course load of at most 0.33 on every organ. Solved with SLSQP.
+
+**The shadow prices are the valuable output, and they are narrow.** Exactly one constraint binds,
+marrow, at 0.33. Inflammation (0.228), the immune axis (0.283) and the bladder (0.134) are all
+slack. Marrow prices at **0.88 margin units per unit of budget freed; every other organ prices at
+exactly zero.** Three passes have called shifting the toxicity burden the highest-value unworked
+item without being able to score it. It is now scored and the answer is specific: **platelet support
+is the only protection worth having.** A bladder protectant, a cardioprotectant or an immune-sparing
+measure buys nothing, however good the agent, because those constraints are not binding. Nor does a
+delivery route that spares anything except marrow, which is a second and better reason for the
+delivery verdict reached earlier today.
+
+**The naive version is unsafe and was corrected.** Maximising against central estimates parks the
+solution exactly *on* the binding constraint, so it violates it in about half the space. Restated as
+a chance constraint — the budget must hold in 90% of the space, carrying the Beta(2,6) uncertainty
+on the class rate and the swept probit slope — the picture changes sharply:
+
+| | dose fraction of the inhibitor | marrow at the 90th percentile | worst margin |
+|---|---|---|---|
+| central-estimate optimum | 0.43 | **0.86**, far over the limit | 1.26 |
+| chance-constrained at 90% | **0.184** | 0.33 | 0.85 |
+
+The prescribable dose is **18% of the maximum tolerated dose, not 43%**. This also puts the recorded
+"median 44%" in its place: that figure is a per-draw median, which presumes the dose can be titrated
+to each dog's own sensitivity. The dose you can actually prescribe without knowing it is far lower.
+Both are correct answers to different questions, and the prescribable one is what a programme needs.
+
+A caution worth keeping: left unbounded, the optimizer ran the activator to 101 weeks because the
+inflammation axis has room. 72 weeks is already a transfer from an 8-week canine course. An
+optimizer walks into exactly the region where an input is least supported, so every bound in the
+model has to be defended as an evidence bound.
+
+### 2. Interaction terms: the full model overbuilds, but the interaction is load-bearing here
+
+A full competition model over 8 agents and 2 clones needs **45 coefficients** — 28 agent-agent
+pairs, 16 agent-clone cross terms, 1 clone-clone competition — none measured, with no serial
+measurement of clone fractions in a dog with this tumour to fit them against. That replaces a
+handful of defensible structural choices with 45 invented constants.
+
+So instead the assumption itself was tested. The one interaction the model already carries, the
+redundancy between the vaccine and the macrophage activator, was set to each end of its sweep over
+the same 40,000 draws:
+
+| | cleared overall | cleared in the corner |
+|---|---|---|
+| fully redundant | 0.822 | **0.080** |
+| mid-point, as used | 0.865 | 0.225 |
+| fully independent | 0.893 | **0.334** |
+
+**One parameter moves the corner by 25 points.** This is where this line differs from the histiocyte
+line, whose site closed with its interaction set to zero: here the mid-point is not a safe summary
+and the conservative end is much worse than the headline. Redundancy is the plausible end, because
+both mechanisms are immune. That argues for reporting the sensitivity, not for adding 44 unmeasured
+friends to the one parameter that is doing the work.
+
+### 3. Latent states: the argument holds where it does not matter and fails where it does
+
+The analytic argument is sound: summing the two compartments, the seeding term cancels, because
+moving a cell between compartments conserves cells, so if **both** compartments decline the total
+declines whatever the seeding rate is. Tested:
+
+- Outside the corner it holds. Turning seeding off moves overall clearing from 0.865 to 0.871;
+  multiplying it by a thousand moves it to 0.849. A 1000-fold change in an invented input moves the
+  verdict about two points.
+- **Inside the corner it fails**, because the argument needs every compartment to be declining and
+  inside the corner the clone the vaccine cannot see is growing by definition. Seeding off gives
+  0.261, a thousand times the rate gives 0.145: a swing of nearly 12 points.
+
+So the seeding rate is inert exactly where the question is already answered and live exactly where it
+is not. A hidden semi-Markov formulation still would not help, because what it adds is a dormancy
+dwell-time distribution nobody has measured in this tumour; it would carry the same unknown in a
+shape that looks fitted.
+
+**A name collision worth flagging.** The repository's `volterra.py` is **not** a Lotka-Volterra
+population model: it is a second-order Volterra *series*, a kernel regression for spatial genomic
+tracks, sharing only the name. And `osteosarcoma_hsmm.py` states in its own docstring that its
+parameters are illustrative priors for method development and not fitted clinical parameters.
+Reusing either because of its file name would be the same failure as any other unsourced input.
+
+### 4. Mortality is not an organ load
+
+An organ load can be de-rated by cutting the dose; a death cannot. Folding mortality into the 0.33
+organ budget lets a dose reduction appear to buy back something it cannot, so it now has its own
+ledger in `hsa_optimize.MORTALITY_LEDGER` with its own cap.
+
+For the programme as given, the components with canine exposure are one targeted-toxin cycle (0
+deaths in 23 dogs; Borgatti 2017, PMID 28193671, 10.1158/1535-7163.MCT-16-0637) and the macrophage
+activator (0 deaths in 16). Combined as independent Beta posteriors on zero events, the **upper
+bound on treatment death is 9.3%** — driven entirely by how few dogs were studied, not by observed
+harm, and it cannot go below about 9% on 23 and 16 dogs. The epigenetic inhibitor and the
+radioligand have **no canine exposure at all**, so that bound excludes the two agents that carry the
+corner, which is the honest statement of where the mortality risk is unquantified.
+
+The ledger also turned up a measured confirmation and a new sequence constraint in this tumour: in
+25 dogs given three targeted-toxin cycles at a reduced interval before chemotherapy, six had acute
+hypotension and two needed hospitalisation, with no survival benefit, and the authors conclude
+repeated cycles gave greater toxicity and reduced efficacy than **a single cycle given between
+surgery and a delayed chemotherapy start** (Borgatti 2020, PMID 32187827, 10.1111/vco.12590). The
+programme's order must be stated that way.
+
+### 5. Which way the missing trial cuts for the closing agent
+
+Reading an organ cost at each agent's own trial rather than a flat range lowers it for agents whose
+trials saw no events. The closing agent has no trial at all, so it is anchored on the class at its
+maximum tolerated dose, 1 dose-limiting event in 6 per cycle. The BET trials now give the real
+numbers for a chromatin-directed inhibitor at that dose: 1 in 6 at the recommended **intermittent**
+schedule, but 2 of 4 at 80 mg **continuous** and 5 of 6 at 40 mg twice daily. The closing agent is
+modelled as continuous for 18 months, so 0.25 per cycle sits at the optimistic end of what the class
+shows under continuous dosing. The anchor was **not** raised on that basis, because those are
+bromodomain readers and the closing agent is a demethylase inhibitor, and raising a load on a
+cross-subclass transfer would mirror the error being corrected. It is recorded as a direction, which
+means the dose fraction the optimizer returns is a ceiling rather than an estimate.
