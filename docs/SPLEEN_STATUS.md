@@ -31,6 +31,12 @@ Where an earlier section disagrees with it, this block wins.
 | C. low-dose oral chemotherapy replaces the kinase pair | passes | 0.988 | 0.00 |
 | D. C plus the macrophage activator given with the chemotherapy block | passes | **0.9996** | **0.76** |
 
+**Ten-year clone simulation of programme D** (`hsa_forward_path_simulation`, 600 runs over the
+sourced growth distribution, unsourced preset inputs swept): free of relapse at ten years in
+**0.978** with the macrophage activator given for 8 weeks as trialled, 0.995 if its effect is
+sustained, 0.973 without it. The tumour is held, not cleared: it falls below one cell in only 11%
+of cases, so the low-dose brake has to run throughout.
+
 Programme D is the current forward path. Shares are over the whole growth range (0.018-0.143/day):
 every effect is carried as a time ratio from a dog trial, so the growth rate cancels. Not closed
 outright: one corner (+0.06 of the growth rate) and a quarter of the space for a vaccine-invisible
@@ -1240,3 +1246,29 @@ which a ratio can be derived, so not counted. Propranolol and toceranib: negativ
    trialled. Per-year loads pass (bladder 0.10); three years cumulates to about 0.26 on bladder.
 5. If the vaccine does not work at all, no real combination holds this tumour for ten years: every
    other agent here is a brake or a finite course.
+
+## Ten-year simulation of the forward path (2026-12-30)
+
+Module `hsa_forward_path_simulation`. The toxicity gate is checked first and the run refuses a
+programme that fails it. Mapping: no kinase drug (no first-drug kill, no resistance advantage);
+low-dose chemotherapy as a proportional brake on every clone for the whole run; vaccine as a kill
+on the four clones it sees; macrophage activator as a kill on all five clones that can be switched
+off after a stated number of days; starting burden drawn jointly with the growth rate from the
+surgery-alone extrapolation, replacing the engine's default 0.3. Swept because unsourced: seeding
+rate x0.25-4, immune-escape seeding x0.1-10, pre-existing probability 0.3-1.0. No growth discount
+on the vaccine-invisible clone.
+
+| run (300 draws x 2) | free of relapse at ten years | slower-growth half | faster half | tumour under one cell |
+|---|---|---|---|---|
+| D, activator 8 weeks as trialled | 0.978 | 0.983 | 0.973 | 0.11 |
+| D, activator effect sustained | 0.995 | 0.997 | 0.993 | 0.72 (median day 516) |
+| C, no activator | 0.973 | 0.980 | 0.967 | 0.12 |
+
+Relapse through the vaccine-invisible clone: 0.5% of runs or fewer. Growth rate makes about one
+point of difference, as the rate algebra predicted.
+
+**What the run exposes.** The path holds the tumour; it mostly does not clear it. So the brake
+runs for the full ten years, against six months in its trial. The toxicity gate passes per year
+(bladder 0.10, marrow 0.05); over ten years the same hazard cumulates to about 0.57 for a serious
+bladder event and 0.34 for marrow. The engine cannot stop the brake part-way and has no extinction
+rule, so "stop after N years" is not simulated.
