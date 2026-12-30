@@ -4380,3 +4380,142 @@ surface mass closed previously. The leptomeninges and fluid close on all ten com
 every brought-in row. The invading edge closes on all ten and on the 20-fold worst case of the row
 that subsumes the corner. The second primary remains, and it needs surveillance rather than a
 better drug.
+
+
+# 0m. Optimization, interactions and latent states (2026-12-30)
+
+---
+
+## 0m. Optimization, interactions and latent states
+
+Wes: "I think you are doing a naive brute force search approach the axes right now right? Should
+this be treated as a constrained numerical optimization problem, potentially using something like
+volterra ... using something like markov chains to model latent and hidden disease states". The
+description of the current method is accurate: `combination_search` enumerates subsets of up to
+four agents at nominal doses, the margin model adds independent kill rates, and the Monte Carlo
+sweeps inputs around whatever the enumeration chose. Three separate questions, three different
+answers.
+
+### 1. Constrained optimization: worth doing, and it found a real missing constraint
+
+Stated properly, the problem is: maximise the worst route's margin over a continuous dose
+multiplier per agent and the delivery gain, subject to every organ's whole-course load being at
+most 1.0. Kill is concave in dose because it goes as log(1 + C/IC50); load is convex in dose
+because it goes through the probit of section 0g. Coordinate ascent with restarts suffices and no
+gradient library is available here anyway.
+
+**The naive optimum is worthless, and that is itself the finding.** Maximising the margin at the
+central estimate gives +0.2692/day against the enumerated programme's +0.1490/day, an 81%
+improvement, by pushing the liver-limiting drug to full dose. But a maximiser under inequality
+constraints sits **on** the binding constraint by construction, and that solution survives in
+**7%** of the swept space against the enumerated programme's **99.7%**. An optimum at the mean of
+an uncertain constraint is not an optimum.
+
+The correct formulation is chance-constrained: maximise the margin subject to the budget holding in
+at least 90% of the swept space.
+
+| | Dose of the liver-limiting agent | Sessions | Worst margin | Survivable share |
+|---|---|---|---|---|
+| Enumerated best (section 0j) | 0.50 | 6 | +0.1490/day | 99.7% |
+| Naive optimum at the mean | 1.00 | 2 | +0.2692/day | **7%** |
+| **Chance-constrained at 90%** | **0.80** | **2.6** | **+0.2177/day** | **89.4%** |
+
+So the optimizer does find a better interior point that enumeration missed, raising the dose from
+half to four fifths while cutting sessions, and it buys 46% more margin for about ten points of
+survivability. Whether that trade is worth taking is a clinical judgement rather than a modelling
+one, and both points are now on the record.
+
+**The optimizer also exposed a missing constraint in my own model, which is the more useful
+result.** It drove sessions down to the minimum, because nothing in the model ties the delivery
+gain to the number of sonications: the gain is granted if any session happens, while the procedural
+load compounds per session. In reality each drug cycle needs its own barrier opening to benefit
+from one, so sessions and cycles are coupled and the model does not say so. Section 0j charged six
+sessions without the gain ever requiring six. **That coupling is not yet encoded**, and until it is,
+the session count in the table above should be read as an artifact rather than a recommendation.
+
+### Shadow prices: what each organ's budget is actually worth
+
+| Organ | Shadow price, margin per day per unit of budget |
+|---|---|
+| **Local CNS / normal-brain tolerance** | **0.039** |
+| Hepatotoxicity | 0.000 |
+| Myelosuppression | 0.000 |
+| Seizure threshold | 0.000 |
+| Procedural | 0.000 |
+| Immune-mediated | 0.000 |
+
+**Only one organ's budget is worth anything, and it is the brain.** This is the quantitative form
+of the corner named in section 0i, and it **corrects section 0k**. That section named organ
+protection as the strongest unworked axis and proposed colony-stimulating factor support for the
+marrow-limited agents. The shadow price on marrow is zero: marrow is not binding on this
+programme, so a marrow protectant buys nothing. The axis is right, the organ was wrong. What would
+be worth 0.039/day per unit is a **CNS** protectant, and nothing in the catalogue is one.
+
+### 2. Lotka-Volterra interactions: overbuilding, and here is the count
+
+A five-agent, four-clone interaction system needs on the order of **81** coefficients. The number
+measured for this tumour is **zero**. Building it would replace three defensible structural choices
+with 81 invented constants, which is precisely the failure this line has spent the day removing.
+The three choices it would replace are worth stating, because each is a correct handling of an
+interaction whose coefficient cannot be measured:
+
+* the one known antagonism, cell-cycle arrest opposing a concurrent mitotic poison, is handled by
+  **forbidding** the combination through phase separation rather than guessing its size;
+* correlated organ loads are carried by a drawn 1.0 to 1.5 factor on any organ loaded twice, which
+  is the one-parameter version of the same idea;
+* competition between clones is handled by the **worst-route convention**, which is where a
+  competing-clone model converges anyway, since the least sensitive clone takes over.
+
+What is supportable is a one-parameter test of the assumption itself:
+
+| Interaction | Meaning | Worst margin | Verdict |
+|---|---|---|---|
+| 0.00 | the weaker agent contributes **nothing** | +0.0785/day | CLOSED |
+| 0.50 | strongly sub-additive | +0.1138/day | CLOSED |
+| 1.00 | additive, as the model assumes | +0.1490/day | CLOSED |
+| 1.25 | synergy | +0.1664/day | CLOSED |
+
+**The conclusion does not depend on additivity.** Even where the weaker agent contributes nothing
+at all, the margin is +0.0785/day against a 0.055/day bar and the site still closes.
+
+### 3. Latent states: provably redundant here, and the proof is one line
+
+Dormancy, the invading edge behind an intact barrier and undetected spread are handled now as
+separate compartments. The question is whether a Markov or hidden semi-Markov object over them
+would change anything. It cannot, and the reason is stronger than missing data.
+
+**Let compartment i hold burden N_i with net decline rate m_i > 0, and let cells move between
+compartments at any rates q_ij ≥ 0. Then the total burden declines at least as fast as the worst
+compartment, whatever the transition structure.**
+
+dN_i/dt = −m_i N_i + Σ_j (q_ji N_j − q_ij N_i). Summing over i, every transition term appears once
+with each sign and cancels, because movement conserves cells. So d(ΣN_i)/dt = −Σ m_i N_i ≤
+−min(m_i)·ΣN_i. **The transition rates do not appear in the result.**
+
+Since every compartment closes, seeding from one site to another only moves cells into a
+compartment that is also killing them. A latent-state layer is not merely unsupported by the data,
+it is known in advance to give the same answer.
+
+**Where it would matter, and these are real:**
+
+* if any site's margin were negative, because then flux decides whether the whole system declines
+  and per-site verdicts stop being sufficient;
+* for **timing** rather than closure, since how long to treat and when surveillance starts depend
+  on dwell times in the dormant state, which a margin does not carry;
+* for the **second primary**, the one route no margin closes. That is a hazard over time from a
+  persisting inherited lesion, and it is the one place on this line where the osteosarcoma side's
+  existing hidden semi-Markov machinery would genuinely apply.
+
+### Did any verdict move?
+
+Three things moved, none of them the closure verdict.
+
+1. **The organ-protection axis was priced, and section 0k named the wrong organ.** Marrow protection
+   is worth zero; only a CNS protectant is worth anything, at 0.039/day per unit of budget.
+2. **A better interior point exists**, at four fifths dose rather than half, worth 46% more margin
+   for about ten points of survivability.
+3. **A constraint is missing from the model**: sessions and drug cycles are not coupled, which the
+   optimizer found by driving sessions to the floor.
+
+The closure verdict itself is unchanged and is now better supported, because it survives the
+removal of additivity entirely and is provably indifferent to any latent-state structure.
