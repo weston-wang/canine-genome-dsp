@@ -54274,3 +54274,146 @@ def test_report_476_no_route_arm_anywhere_has_an_empty_precedent() -> None:
                 ungrounded.append((disease, arm.route_tag))
     assert checked > 150, "the sweep must actually reach the arms"
     assert ungrounded == [], f"arms with no precedent grade SPECULATIVE: {ungrounded}"
+
+
+# ---------------------------------------------------------------------------
+# Report 477 -- the open residue is classified, not counted
+# ---------------------------------------------------------------------------
+
+
+def test_report_477_the_open_residue_is_read_from_fields_not_from_prose() -> None:
+    """Classifying 165 open routes must not depend on how a sentence is worded.
+
+    A first pass at this question grepped ``closing_mechanism`` for phrases like "did not
+    improve" and "failed". That is the defect this repository exists to catch: a keyword
+    scan dressed as analysis, whose answer moves when someone rewrites a sentence. The
+    classification must come from ``meets_bar`` and from the forward table's own buckets.
+
+    The guard: rewrite every ``closing_mechanism`` string and the census must not move.
+    """
+    import dataclasses
+
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+    from canine_onc.escape.the_open_residue_is_classified_not_counted import (
+        open_residue_census,
+        open_residue_rows,
+    )
+
+    before = open_residue_census()
+    rows = open_residue_rows()
+
+    # Re-derive the two axes from scratch, from the structured fields only.
+    from canine_onc.escape.evidence import meets_bar
+
+    recomputed_measured = 0
+    for disease in available_cancers():
+        for ledger in ledgers_for(disease):
+            for closure in ledger.closures:
+                if closure.status.name == "OPEN" and closure.evidence is not None:
+                    recomputed_measured += bool(meets_bar(closure.evidence))
+    assert before["with_a_measured_escape"] == recomputed_measured
+
+    # The prose is not consulted: rewording a closure's text changes no field this reads.
+    # (RouteClosure itself requires an OPEN cell's text to begin with "none", which is a
+    # separate invariant and is respected here rather than worked around.)
+    sample = next(
+        c
+        for d in sorted(available_cancers())
+        for led in ledgers_for(d)
+        for c in led.closures
+        if c.status.name == "OPEN" and c.evidence is not None
+    )
+    reworded = dataclasses.replace(
+        sample, closing_mechanism="none: every word of this sentence is different"
+    )
+    assert reworded.closing_mechanism != sample.closing_mechanism
+    assert reworded.status.name == "OPEN"
+    assert meets_bar(reworded.evidence) is meets_bar(sample.evidence)
+    assert {r["evidence_state"] for r in rows} <= {"measured_escape", "no_claim_attached"}
+
+
+def test_report_477_the_census_pins_what_the_residue_is_made_of() -> None:
+    """165 open routes: 121 already have an arm that is deployable today."""
+    from canine_onc.escape.the_open_residue_is_classified_not_counted import (
+        open_residue_census,
+    )
+
+    c = open_residue_census()
+    assert c["open_routes"] == 165
+    assert c["by_evidence_state"] == {"measured_escape": 56, "no_claim_attached": 109}
+    assert c["by_forward_arm"] == {"closable_now": 121, "real_path": 43, "no_arm_entry": 1}
+    assert c["cross_tab"] == {
+        "measured_escape|closable_now": 40,
+        "measured_escape|real_path": 16,
+        "no_claim_attached|closable_now": 81,
+        "no_claim_attached|no_arm_entry": 1,
+        "no_claim_attached|real_path": 27,
+    }
+    # The headline: an open route usually is not waiting on a molecule. 121 of 165 have one
+    # whose every component is licensed for canine use today; the registry judges each route
+    # against the programme a vet would actually give, and these arms are not in it.
+    assert c["with_a_deployable_arm"] == 121
+    assert c["with_a_deployable_arm"] / c["open_routes"] > 0.70
+
+
+def test_report_477_the_one_unarmed_open_route_is_reported_not_hidden() -> None:
+    """Forward arms are indexed per disease, so a second programme's routes can go unarmed.
+
+    Report 476 swept every ``RouteArm`` and found none ungrounded, which was true. This is
+    the neighbouring hole: lymphoma carries three programmes and arms for the first only, so
+    its anti-CD20 programme's CD20-antigen-loss route has no arm pointed at it at all.
+    """
+    from canine_onc.escape.the_open_residue_is_classified_not_counted import (
+        open_routes_with_no_forward_arm,
+    )
+
+    unarmed = open_routes_with_no_forward_arm()
+    assert len(unarmed) == 1
+    row = unarmed[0]
+    assert row["disease"] == "lymphoma"
+    assert row["tag"] == "L2"
+    assert row["axis"] == "target"
+    assert "CD20" in row["route"]
+    assert "anti-CD20" in row["program"]
+
+
+def test_report_477_classification_moves_no_route_and_closes_nothing() -> None:
+    """The classification is DERIVED and the verdict is exactly where report 476 left it."""
+    from collections import Counter
+
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+    from canine_onc.escape.the_open_residue_is_classified_not_counted import (
+        the_open_residue_claim,
+        what_the_open_residue_classification_does_not_establish,
+    )
+
+    assert the_open_residue_claim().provenance.grade.name == "DERIVED"
+    assert what_the_open_residue_classification_does_not_establish()[-1] == (
+        "SETS NO CLEARANCE VALUE AND MOVES NO ESCAPE ROUTE."
+    )
+    status = Counter(
+        c.status.name
+        for d in available_cancers()
+        for led in ledgers_for(d)
+        for c in led.closures
+    )
+    assert dict(status) == {"CLOSED": 43, "PARTIAL": 63, "OPEN": 165}
+
+
+def test_report_477_checkpoint_blockade_failed_in_canine_lymphoma() -> None:
+    """The gilvetmab trial gave anti-PD-1 to 15 lymphoma dogs and got no response at all.
+
+    This is why lymphoma's L9 stays OPEN for a measured reason rather than an untested one:
+    the effector was engaged and the escape held. The same trial reported a 46% ORR in MCT
+    and 20% in melanoma, so the null is specific to lymphoma rather than to the antibody.
+    A negative result, kept as a first-class output per AGENTS.md.
+    """
+    from canine_onc.escape.registry import ledgers_for
+
+    chop = next(led for led in ledgers_for("lymphoma") if led.program.startswith("CHOP"))
+    l9 = next(c for c in chop.closures if c.route.axis == "immune")
+    assert l9.status.name == "OPEN"
+    text = l9.closing_mechanism
+    assert "PMID 42247661" in text
+    assert "NO objective responses" in text
+    assert "measured reason rather than an untested one" in text

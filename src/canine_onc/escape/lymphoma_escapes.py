@@ -98,6 +98,12 @@ _LIQBIOPSY = "PMID:42794612"
 # 8/11 (Lenz 2026, JVIM, PMID 42969556). The paper states canine CAR-T expansion/persistence
 # remains LIMITED; this is a preconditioning step, not a durable immune-effector closure.
 _CART_PRECOND = "PMID:42969556"
+#: The gilvetmab pivotal trial enrolled 15 dogs with stage III-V lymphoma alongside its
+#: melanoma and MCT cohorts and reported NO objective responses in any of them. That is a
+#: measured null for checkpoint blockade in canine lymphoma, which is a stronger reason for
+#: L9 to stay OPEN than "no effector is engaged": here an effector WAS engaged and the
+#: escape held. Recorded as a negative result, per AGENTS.md.
+_GILVETMAB_LYMPHOMA_NULL = "PMID:42247661"
 
 _RAB_PK = "PMID:19417014"     # Vail 2009 -- GS-9219 phase I/II, 38 dogs: intracellular PMEG-DP
                               # high and prolonged, plasma PMEG undetectable; 79% response
@@ -307,7 +313,11 @@ def chop_ledger() -> ClosureLedger:
             f"real 2026 canine step: bendamustine lymphodepletion preconditioning (11 dogs, up to 90 mg/m2, "
             f"880 -> 310 cells/uL, nodal response 8/11; PMID {_CART_PRECOND.split(':')[1]}), but that same "
             "report states canine CAR-T expansion/persistence is still LIMITED, so the effector is not yet "
-            "a closure -- L9 stays OPEN",
+            "a closure. The cheaper effector was tested and failed outright: the gilvetmab pivotal trial "
+            f"gave a caninized anti-PD-1 to 15 dogs with stage III-V lymphoma and recorded NO objective "
+            f"responses, against a 46% ORR in MCT and 20% in melanoma in the same study "
+            f"(PMID {_GILVETMAB_LYMPHOMA_NULL.split(':')[1]}). Checkpoint blockade is therefore not the "
+            "missing arm here, and L9 stays OPEN for a measured reason rather than an untested one",
             None,
         ),
         # L10 metabolic: OPEN for base CHOP (no asparaginase). L-asparaginase addition

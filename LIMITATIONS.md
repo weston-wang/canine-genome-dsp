@@ -9841,3 +9841,30 @@ Report 476 filled the twelve forward arms that reports 473–475 left empty, tak
   empty. Checked against the `RouteArm` instances, zero arms have an empty precedent. The
   lesson is the general one — a text scan that infers absence from the absence of one
   spelling is not evidence, and this repository's own detectors exist because of it.
+
+## Addendum (report 477): the open residue is 165 named gaps, not one unknown
+
+The instruction that produced this report was to close the 165 routes that remain open.
+They were not closed. What changed is that the number became a classification, read from
+structured fields (`meets_bar`, and the forward table's own buckets) rather than from the
+prose of `closing_mechanism`.
+
+- **121 of 165 have an arm deployable today.** Every component licensed for canine use. They
+  are open because the registry judges each route against the programme a veterinary
+  oncologist would actually give, and those arms are not in it. This is a therapy-adoption
+  gap. It is *not* evidence that giving the arm would close the route: licensed is not
+  effective, and none of these has met the bar.
+- **56 of 165 carry a bar-meeting claim, and in every one of the 56 the claim measures the
+  escape holding** rather than a closure. For these the obvious attempt has been made and
+  read out short. Further literature search will not move them.
+- **109 carry no claim at all.** A measurement could still arrive for these.
+- **1 has no forward arm whatsoever** — lymphoma's anti-CD20 programme, L2, CD20 antigen
+  loss. Forward arms are indexed per disease, so a disease with several programmes carries
+  arms for its first only. Report 476's sweep over `RouteArm` objects was correct; this is
+  the adjacent hole, and it is unfixed.
+
+A deliberate near-miss worth recording: a first pass at this classification grepped
+`closing_mechanism` for phrases like "did not improve" and "failed", which would have given a
+plausible table whose numbers moved whenever someone reworded a sentence. The shipped version
+reads fields, and `test_report_477_the_open_residue_is_read_from_fields_not_from_prose`
+re-derives the evidence axis independently.

@@ -15337,3 +15337,24 @@ discharges). And tranexamic acid, the obvious answer to hepatocellular periopera
 haemorrhage, was tested in dogs and changed nothing — no dog showed hyperfibrinolysis
 pre-operatively, so the antifibrinolytic had no substrate; the arm is procedural instead and
 the failed candidate is named in it.
+
+## Report 477 — the open residue is classified, not counted
+
+Asked to close the 165 open routes, I attempted the immune axis first — where canine agents
+have genuinely arrived — and closed nothing. The gilvetmab pivotal trial (PMID:42247661) is a
+commercially available caninized anti-PD-1 with conditional US licensure tested in 51 dogs,
+and its numbers do not reach the bar: 46% ORR in MCT with 72% progressing at a median PFI of
+about 116 days, 20% ORR in melanoma with a median time to progression of 56 days. Both were
+already encoded from earlier sweeps — which is itself the finding. The 165 are not open for
+want of searching.
+
+One datum from that trial was new and is now encoded: **anti-PD-1 was given to 15 dogs with
+stage III–V lymphoma and produced no objective responses at all**, in the same study that
+recorded 46% in MCT and 20% in melanoma. Lymphoma's L9 stays OPEN for a measured reason
+rather than an untested one — the effector was engaged and the escape held. A negative result,
+kept as a first-class output. The anti-PD-L1 antibody HFC-L1 reads the same way: one partial
+response in 12 dogs, a 10% ORR (PMID:41083373).
+
+`canine_onc.escape.the_open_residue_is_classified_not_counted` cross-tabulates the residue
+from structured fields and moves nothing. The verdict is exactly where report 476 left it:
+**43 CLOSED, 63 PARTIAL, 165 OPEN**, no cancer closed today.

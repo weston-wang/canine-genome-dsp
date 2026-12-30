@@ -5729,6 +5729,24 @@
       "summary": "The twelve escape routes that reports 473-475 left with no forward arm now each carry a named agent and a cited precedent: zoledronate for AGASACA's paraneoplastic hypercalcaemia, stereotactic biopsy for the CNS tumour diagnosed only by image, DEB-TACE for hepatocellular stroma and access harm, plasmapheresis and bortezomib for myeloma hyperviscosity and renal failure, mid-treatment FLT PET to separate nasal radiotoxicity from progression, sentinel node mapping for the oral SCC regional sanctuary, pentoxifylline-tocopherol for osteoradionecrosis, a tracheal stent for thyroid airway compression, rivaroxaban for thyroid competing mortality, and radiation-induced lumbosacral plexopathy as the named candidate behind AGASACA's late gait change. durable_if_every_real_path_delivered is 22 of 22, up from 15; speculative and no_path are both 0. Four arms are deployable today, eight are buildable.",
       "what_would_falsify_it": "Each arm carries its own falsifier. Collectively: if the four CLOSABLE_NOW arms cannot be delivered in the diseases named (zoledronate rebound inside the renal tolerance window, biopsy fatality exceeding its diagnostic benefit, sentinel node treatment not changing regional failure, antithrombotic prophylaxis trading thrombosis for haemorrhage), the durable-if-delivered verdict returns to 15 or fewer.",
       "limits": "THE REGISTRY VERDICT DID NOT MOVE: 43 CLOSED, 63 PARTIAL, 165 OPEN, and no cancer is closed today. This phase changed a conditional, not a verdict. Four arms rest on single canine cases or on 4 normal dogs; two precedents are human; two are indication transfers. A draft of this phase also reported 22 further ungrounded arms; that gap does not exist -- the scan behind it counted any precedent held in a variable rather than a string literal as empty, and checked against the RouteArm instances no arm has an empty precedent."
+    },
+    "477_the_open_residue_is_classified_not_counted": {
+      "status": "computationally_predicted",
+      "summary": "The instruction was to close the 165 open routes; they were not closed, and the residue was classified instead. Read from structured fields rather than prose: 121 of 165 already have a forward arm whose every component is licensed for canine use today, so their openness is a therapy-adoption gap rather than a missing molecule -- the registry judges each route against the programme a veterinary oncologist would actually give, and those arms are not in it. 56 of 165 carry a claim that clears the evidence bar, and in all 56 the claim measures the escape HOLDING rather than a closure, so the obvious attempt has been made and read out short; further literature search will not move them. 109 carry no claim at all. One open route has no forward arm whatsoever.",
+      "negative_results": [
+        "Checkpoint blockade was given to 15 dogs with stage III-V lymphoma in the gilvetmab pivotal trial and produced NO objective responses, against 46% ORR in MCT and 20% in melanoma in the same study (PMID 42247661). Lymphoma L9 stays OPEN for a measured reason rather than an untested one: the effector was engaged and the escape held.",
+        "The anti-PD-L1 antibody HFC-L1 gave one partial response in 12 dogs, a 10% objective response rate (PMID 41083373).",
+        "An attempt to close the immune axis from 2026 canine checkpoint-inhibitor data produced NO closures. The gilvetmab MCT and melanoma figures were already encoded by earlier sweeps, which is itself the finding: the 165 are not open for want of searching."
+      ],
+      "defects_found": [
+        "Forward arms are indexed per DISEASE, so a disease carrying several programmes has arms for its first only. Lymphoma's second programme (doxorubicin + caninized anti-CD20), route L2 (CD20 antigen loss), therefore has no forward arm at all. Report 476 swept every RouteArm and found none ungrounded, which was true; this is the hole next to it. Reported and pinned by test, not papered over."
+      ],
+      "method_note": "A first pass classified the residue by grepping closing_mechanism for phrases such as 'did not improve' and 'failed'. That is the defect this repository exists to catch -- a keyword scan dressed as analysis, whose answer moves when a sentence is reworded. The shipped classification reads meets_bar(closure.evidence) and the forward table's own buckets, and a test re-derives the evidence axis independently.",
+      "verdict_unchanged": "43 CLOSED, 63 PARTIAL, 165 OPEN; no cancer closed today.",
+      "artifacts": [
+        "src/canine_onc/escape/the_open_residue_is_classified_not_counted.py",
+        "reports/477_the_open_residue_is_classified_not_counted.md"
+      ]
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",
