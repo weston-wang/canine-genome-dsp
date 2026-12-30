@@ -1356,3 +1356,17 @@ for brain disease found on imaging; that conditional use is not gated.
 
 **Correction to the previous section:** "more doxorubicin breaks the heart limit" was not
 computed. The supported statement is that dose intensity was not associated with outcome.
+
+### Oncolytic virus, bounded (2026-12-30)
+
+`hsa_horizon.oncolytic_virus_bound()`. It was set aside as "no usable rate"; that was wrong, a
+bound can be derived. In the dog osteosarcoma trial (Makielski 2023, PMID 37965295; one
+intravenous dose before amputation) survival was not markedly improved and 35% of treated dogs
+passed 479 days against 26% of 57 controls. So the virus acts, if at all, by moving a fraction of
+dogs into the long-term tail: median 12%, 95% upper bound 38%, 22% chance of zero. Transfer to
+this tumour is a ceiling (effect ran through T cells already in the tumour, so it is not shown to
+reach a clone T cells cannot see; needs the primary in place). Toxicity passes (liver 0.20 with
+eBAT). The corner needs 90%. Chance the virus meets that: 0. With it the corner goes from 22% to
+33% cleared and the whole space from 0.865 to 0.884. **Excluded as the corner's closer on
+evidence; the corner stays open.** It is a real, small add-on if given before a planned
+splenectomy; not added to the path.

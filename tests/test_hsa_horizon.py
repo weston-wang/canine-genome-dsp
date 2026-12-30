@@ -28,3 +28,10 @@ def test_corner_screen_finds_nothing_and_says_so():
     assert len(h.CORNER_SCREEN) == 15
     assert not any(v.startswith("PASSES") for _, v, _ in h.CORNER_SCREEN)
     assert h.RECOMMENDED.checkpoint_months == 3 and not h.RECOMMENDED.lomustine_in_block
+
+
+def test_oncolytic_virus_is_bounded_and_fails_the_corner():
+    r = h.oncolytic_virus_bound(n=20000)
+    assert r["toxicity"]["passes"] and r["chance_it_meets_that"] == 0.0
+    assert 0.05 < r["extra_fraction_moved_to_long_term"]["median"] < 0.2
+    assert not any("NO DEFENSIBLE" in v for _, v, _ in h.CORNER_SCREEN)

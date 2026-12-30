@@ -349,15 +349,62 @@ CORNER_SCREEN = (
     ("mushroom polysaccharopeptide", "FAILS rate (contradicted)",
      "randomised: no gain with doxorubicin, worse alone in females (PMID 35442554)."),
     ("checkpoint antibody beyond 4 months", "FAILS toxicity", "immune load 0.364 at 6 months."),
-    ("oncolytic virus (VSV)", "NO DEFENSIBLE RANGE",
-     "one dog with this tumour in bone, alive past seven years (PMID 41150061). Clinical-stage in "
-     "dogs, so not theoretical, but one case fixes no rate."),
+    ("oncolytic virus (VSV)", "FAILS rate (bounded)",
+     "bounded from the osteosarcoma dog trial (PMID 37965295): as a ceiling it moves a median "
+     "12% of dogs (95% upper bound 38%) into the long-term tail; the corner needs 90%. Passes "
+     "toxicity. See oncolytic_virus_bound(). The single long-surviving dog with this tumour "
+     "(PMID 41150061) is consistent with that tail and does not raise the bound."),
     ("antibody to interleukin-8", "THEORETICAL", "mouse graft only (PMID 24582862)."),
     ("cell therapy", "THEORETICAL for this tumour",
      "no product in dogs; natural-killer augmentation made outcomes worse (in the record)."),
     ("radionuclide", "NOT DERIVABLE", "no dosimetry for these deposits (in the record)."),
 )
-CORNER_VERDICT = ("Nothing real qualifies. Of 15 agents and classes screened, 12 fail the rate, the "
-                  "duration or the toxicity limit, 2 are theoretical or not derivable, and 1 "
-                  "(oncolytic virus) is clinical-stage with a single case and no rate. The corner "
+CORNER_VERDICT = ("Nothing real qualifies. Of 15 agents and classes screened, 13 fail the rate, the "
+                  "duration or the toxicity limit and 2 are theoretical or not derivable. The "
+                  "oncolytic virus was bounded from its dog trial and fails the rate. The corner "
                   "stays open at about 15% of the space.")
+
+
+def oncolytic_virus_bound(n: int = 200_000, seed: int = 3) -> dict:
+    """Bound the oncolytic virus from the canine trial in a related tumour and gate it.
+
+    Makielski 2023 (PMID 37965295), one intravenous dose of VSV-IFNb-NIS before amputation in
+    appendicular osteosarcoma: event-free and overall survival 'not markedly improved'; 35% of
+    virus-treated dogs lived past 479 days against 26% of 57 local controls (25% of 157 national
+    controls by definition). So the virus does not act as a rate. It acts, if at all, by moving a
+    fraction of dogs into the long-term tail. That fraction is what can be bounded:
+        extra = (p_treated - p_control) / (1 - p_control)
+    with p_treated ~ Beta on 7 of 20 (22 dogs given virus, 3 exclusions across the study) and
+    p_control ~ Beta on 15 of 57.
+
+    TRANSFER to this tumour (written, with direction): different tumour; the long-term dogs were
+    those with pre-existing T-cell immunity in the tumour, so the effect runs through T cells and
+    is NOT shown to reach a clone T cells cannot see; and it was given with the primary tumour in
+    place, which here means before a planned splenectomy. Each difference pushes the transferred
+    fraction down or leaves it unchanged, so the osteosarcoma figure is a CEILING.
+    """
+    rng = np.random.default_rng(seed)
+    pt, pc = rng.beta(8, 14, n), rng.beta(16, 43, n)
+    extra = np.clip((pt - pc) / (1.0 - pc), 0.0, 1.0)
+    corner_share, cleared_in_corner, cleared_outside = 0.147, 0.222, 0.975
+    corner_after = cleared_in_corner + (1 - cleared_in_corner) * extra
+    overall_after = corner_share * corner_after + (1 - corner_share) * (
+        cleared_outside + (1 - cleared_outside) * extra)
+    liver = 1 - (1 - rng.beta(3, 22, n)) * (1 - rng.beta(3, 30, n))   # eBAT 2/23, virus 2/31
+    return {
+        "extra_fraction_moved_to_long_term": {"median": round(float(np.median(extra)), 3),
+                                              "upper_95": round(float(np.quantile(extra, 0.95)), 3),
+                                              "chance_it_is_zero": round(float((extra == 0).mean()), 3)},
+        "needed_to_close_the_corner": "0.9 or more (to take the corner from 22% to above 90%)",
+        "chance_it_meets_that": round(float((extra >= 0.9).mean()), 4),
+        "corner_cleared_with_it": round(float(corner_after.mean()), 3),
+        "overall_cleared_with_it": round(float(overall_after.mean()), 3),
+        "toxicity": {"whole_course_liver_load_with_eBAT": round(float(liver.mean()), 3),
+                     "passes": bool(liver.mean() <= BUDGET),
+                     "source": "no severe event attributable in the osteosarcoma trial; 2 of 9 "
+                               "dogs with transient liver toxicity in Naik 2018 (PMID 29158470), "
+                               "counted as 2 of 31"},
+        "verdict": "BOUNDED, passes toxicity, FAILS the corner's requirement. As a ceiling it "
+                   "moves about one dog in eight into the long-term tail; the corner needs nine "
+                   "in ten.",
+    }
