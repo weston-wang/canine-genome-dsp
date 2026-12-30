@@ -31,12 +31,12 @@ def test_the_tier_counts_match_the_verdict_text():
     an earlier draft of this verdict quoted counts that did not match the data."""
     counts = at.tier_counts()
     assert counts[at.LICENSED] == 6
-    assert counts[at.OFF_LABEL] == 4
-    assert counts[at.DOG_TRIALS] == 3
+    assert counts[at.OFF_LABEL] == 3       # the TORC1/2 inhibitor was re-tiered 2026-12-30:
+    assert counts[at.DOG_TRIALS] == 4      # investigational, so it has no label to be off
     assert sum(counts.values()) == len(at.PROGRAM_AGENTS) == 13
     assert "six licensed" in at.VERDICT["headline"]
-    assert "four off-label" in at.VERDICT["headline"]
-    assert "three administered" in at.VERDICT["headline"]
+    assert "three off-label" in at.VERDICT["headline"]
+    assert "four administered" in at.VERDICT["headline"]
 
 
 def test_the_load_bearing_components_are_the_ones_with_canine_trial_evidence():
@@ -61,7 +61,7 @@ def test_the_ebat_entry_carries_its_negative_trial_as_well_as_its_positive_one()
 def test_the_torc_duration_shortfall_is_not_disguised_as_an_existence_problem():
     """The dual TORC1/2 agent exists; what it lacks is duration data. Those are different gaps."""
     agent = next(a for a in at.PROGRAM_AGENTS if a.name == "dual TORC1/2 inhibitor")
-    assert agent.tier == at.OFF_LABEL
+    assert agent.tier == at.DOG_TRIALS      # re-tiered 2026-12-30: investigational, no label
     assert "17 days" in agent.existence_evidence
     assert "not its existence" in agent.existence_evidence
 
@@ -211,6 +211,7 @@ def test_unassessed_classes_are_labelled_unassessed_rather_than_excluded_or_clos
     unassessed = at.unassessed_classes()
     assert {c.modality_class for c in unassessed} == {
         "oncolytic virus", "cytokine agents",
+        "innate immune activators -- macrophage activation (L-MTP-PE / mifamurtide)",
         "radiation -- SYSTEMIC radionuclide therapy (radiopharmaceutical, radioimmunotherapy, "
         "radiotheranostic)"}
     for c in unassessed:
@@ -230,7 +231,8 @@ def test_the_ledger_covers_the_classes_rule_9_enumerates():
 def test_every_ledger_entry_has_exactly_one_of_the_three_statuses():
     for c in at.CLASS_LEDGER:
         assert c.status in (at.IN_PROGRAM, at.EXCLUDED, at.NOT_YET_ASSESSED), c.modality_class
-    assert len(at.CLASS_LEDGER) == 18   # +BNCT (2026-10-31), +systemic radionuclide (2026-11-01)
+    # +BNCT (2026-10-31), +systemic radionuclide (2026-11-01), +innate activators (2026-12-30)
+    assert len(at.CLASS_LEDGER) == 19
     assert len(at.classes_in_program()) == 8
 
 

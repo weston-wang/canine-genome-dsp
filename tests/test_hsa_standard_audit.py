@@ -230,9 +230,9 @@ def test_nothing_is_open_and_the_one_partial_cell_is_a_competing_event():
     assert c["open_cells"] == []
     assert c["nothing_open"] is True
     assert c["all_closed"] is False          # partial is not closed
-    assert len(c["partially_closed_cells"]) == 1
-    (number, _, site), = c["partially_closed_cells"]
-    assert number == "5" and site == dc.Site.CNS.value
+    # two closed-space sites: the brain, and (added 2026-12-30) the heart / pericardium
+    assert {(n, s) for n, _, s in c["partially_closed_cells"]} == {
+        ("5", dc.Site.CNS.value), ("5", dc.Site.HEART.value)}
     assert "COMPETING EVENT" in dc.VERDICT[
         "what_remains_open_and_why_it_is_not_a_cancer_control_failure"]
 
@@ -285,7 +285,9 @@ def test_splenic_rupture_is_not_counted_five_times():
     r5 = next(r for r in dc.ROUTES if r.number == "5")
     assert dc.route_status(r5, dc.Site.SPLEEN) == dc.CLOSED
     assert dc.route_status(r5, dc.Site.LUNG) == dc.NOT_APPLICABLE
+    assert dc.route_status(r5, dc.Site.LIVER) == dc.NOT_APPLICABLE
     assert dc.route_status(r5, dc.Site.CNS) == dc.PARTIALLY_CLOSED   # resectable if imaged
+    assert dc.route_status(r5, dc.Site.HEART) == dc.PARTIALLY_CLOSED  # closed space, like the skull
 
 
 def test_the_t_cell_arm_is_what_reaches_the_cns_and_the_antibody_arm_is_not():
@@ -298,7 +300,7 @@ def test_the_t_cell_arm_is_what_reaches_the_cns_and_the_antibody_arm_is_not():
 
 def test_the_verdict_corrects_the_earlier_overclaim():
     from canine_dsp import hsa_deterministic_closure as dc
-    assert "NO cell is OPEN and one is PARTIALLY" in dc.VERDICT["headline"]
+    assert "NO cell is OPEN and two are PARTIALLY" in dc.VERDICT["headline"]
     assert "intracranial haemorrhage" in dc.VERDICT["headline"]
 
 

@@ -9,7 +9,9 @@ adjuvant setting, ten-year horizon, assuming early detection. Evidence from anot
 (cardiac/dermal HSA, human angiosarcoma, other canine tumours, mice) is indirect and labelled as such
 in the narrative document.
 
-Last full literature sweep: **2026-09-30 / 10-01**.
+Last full literature sweep: **2026-09-30 / 10-01**; completed re-sweep 2026-10-31.
+Last independent coverage verification: **2026-12-30** (section near the end; read it before
+answering "is everything covered").
 
 ---
 
@@ -257,7 +259,7 @@ Rule 13 arrived on this branch mid-session from the lymphoma failure (failure 8)
 to-build agents, classes dismissed for lacking canine data. **This program had never been audited that
 way, and it passes.** Module `hsa_agent_tiers`; doc §6c.
 
-- **Thirteen components, zero to-build** — 6 licensed/standard of care, 4 off-label in dogs, 3 in a
+- **Thirteen components, zero to-build** — 6 licensed/standard of care, 3 off-label in dogs, 4 in a
   published canine trial. `program_is_built_from_existing_agents()` returns True. No molecule to
   invent, no construct to engineer, no hardware to implant.
 - **What the program carries is one unmeasured combination, not a missing agent.** The ~1.40× vaccine
@@ -708,6 +710,61 @@ confirmed that way; the preprint "empty set" was not, and was wrong.
 - Zero-result queries already tried: "Shine On hemangiosarcoma prevention trial"; "PLAUR canine
   hemangiosarcoma expression"; "suPAR dog hemangiosarcoma biomarker"; "uPAR PET imaging AE105
   micrometastasis"; "EGFR uPAR hemangiosarcoma microenvironment".
+
+## Independent coverage verification (2026-12-30) — the ledger checked from outside itself
+
+The user: *"verify that each one really covers all mechanisms and escapes, and then finds the combo
+of treatments closes each and everyone, forward path type of treatment is acceptable so long as they
+are real and buildable, not theoretical."* Module `hsa_coverage_verification`, tests
+`test_hsa_coverage_verification.py`; `hsa_deterministic_closure.single_points_of_failure()` is new.
+
+**Method.** The audit functions were run first and are clean (`failing()` empty, no OPEN cell,
+`failing_conditions()` empty). That is the ledger agreeing with itself, so the verification did not
+stop there. Two lists were built without consulting the ledger (29 failure classes, the treatment
+classes veterinary oncology has tried in this disease), each searched in the record by name and
+synonym, and then two questions the conjunction cannot ask of itself: what opens if any **one**
+mechanism fails, and do the components interfere with each other.
+
+**Result on coverage.** 19 of 29 already in the record, 3 closed by arguments the record already
+makes, 3 out of scope for a screened stage I–II dog, **4 new. None of the 4 opens a cancer-control
+cell.**
+
+| # | Finding | What changed |
+|---|---|---|
+| 1 | **Bleeding at the heart was scored N/A.** The pericardium is a closed space like the skull; the record's own bleeding evidence is cardiac; 8.7% of dogs with splenic disease had a concurrent right atrial mass (Boston 2011, PMID 21852509, doi 10.5326/JAAHA-MS-5603) | Route 5 at heart: N/A → **PARTIALLY CLOSED** (seven-dog local-control series, PMID 37800663, imaged mass only). Two partial cells now, both closed-space bleeding. New condition C10: echocardiography in staging and surveillance — MET at DERIVED by design |
+| 2 | **L-MTP-PE was absent from the catalogue.** Randomised, placebo-controlled, positive on DFS (P = 0.037) and OS (P = 0.029) in 32 dogs with this disease after splenectomy (Vail 1995, PMID 9815908) | Ledger is 19 classes: 8 in the program, 7 excluded, **4 unassessed**. Not credited: it works by *activating* monocytes/macrophages, and losartan and eBAT *remove* them — direction unexamined |
+| 3 | **The TORC1/2 inhibitor was tiered "off-label".** Sapanisertib is investigational with no approval in any species | Re-tiered to published-canine-trial (12 dogs, PMID 36590793). Counts 6 / 3 / 4. Still zero to-build, zero theoretical. It is the hardest component to source |
+| 4 | **No function asked whether two agents sharing a dose-limiting organ run together.** `core/toxicity.py` was never ported | Condition C11 — **MET at DERIVED by sequencing**: dox↔lomustine measured in 30 dogs; temozolomide after that block; eBAT's cycle before doxorubicin and before lomustine; kinase pair after chemotherapy (already priced: 0.932 / 0.928 / 0.896 for day 0 / 60 / 180). Kidney axis (losartan, meloxicam, TORC1/2) closed by **redundancy** — any one can be held without opening a cell; meloxicam withheld for the induction year |
+| 5 | **The kinase pair may blunt the vaccine it runs beside.** Trametinib suppressed T-cell proliferation and antigen-specific expansion in vitro (PMID 24764582, 26980764); pulsed dosing preserved T-cell function in mice (PMID 30995478). The record's stacking test covers the four vaccine levers, not this pair | Condition C12 — **PARTIAL**: priming protected by starting the pair at day 60 (costs 0.4 points); boosters during the induction year are UNEXAMINED, and the record's own result that continuous beats pulsed dosing means the schedule best for the clone is worst for the T cell |
+| 6 | **Four brain cells rest on one antibody.** Remove anti-PD-1 alone and routes 4, 6, 14, 15 open in the CNS; long-term neutralisation was never asked (it was asked of eBAT only) | Condition C13 — MET at DERIVED by redundancy (anti-PD-1 and anti-PD-L1 are distinct caninized antibodies), **unmeasured** |
+
+**Single points of failure, for the record.** Seven mechanisms have a backup at every cell they close
+(doxorubicin, eBAT, lomustine, temozolomide, losartan, the kinase pair, the vaccine's antibody arm).
+Three do not: surgery (route 5), the vaccine's T-cell arm (six routes in the brain plus route 10), and
+anti-PD-1 (four routes in the brain). The first two were already known as load-bearing; the third was
+not stated anywhere.
+
+**Conditions: 13, was 9.** `failing_conditions()` reads only statuses beginning OPEN or FAILS, so it is
+silent on UNEXAMINED, UNVERIFIED and PARTIAL. `conditions_not_yet_met()` returns **three**: the two
+route-8 conditions the ledger has always carried (compartment anthracycline-sensitive: unexamined;
+compartment exists at all: unverified) and **C12, the one new open item.**
+
+**The combination, as a sequence** (`THE_COMBINATION`; same 13 components, the order is new):
+find and stage (blood screen, abdominal and chest imaging, echocardiogram, brain MRI) → elective
+splenectomy → one early eBAT cycle, then doxorubicin alternating with lomustine, temozolomide after →
+ERstrePs vaccine primed after the chemotherapy block and **before** the kinase pair, with losartan
+and a checkpoint antibody → trametinib + TORC1/2 inhibitor for one year from about day 60 → boosters
+every 60–180 days, losartan, checkpoint antibody and meloxicam for life → resection or radiosurgery
+for an imaged brain deposit, radiotherapy for an imaged heart mass → the staging imaging set on the
+screening cadence.
+
+**Do not re-raise:** the second-primary question (stated and closed by the route-7 argument), liver
+or peritoneal bleeding (N/A stands, reason recorded), TIL/TCR-T, CD47/CSF1R, locoregional therapy,
+degraders (each dispositioned in `MODALITY_CHECKS`).
+
+**What this does not claim.** That the failure list is complete — it is a second independent list,
+and the first also read as complete before it was widened three times. No dog has received this
+combination. Every grade above is DERIVED or TRANSFERRED.
 
 ## Published reports
 

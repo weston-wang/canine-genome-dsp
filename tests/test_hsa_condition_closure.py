@@ -234,7 +234,7 @@ def test_a_met_condition_does_not_promote_a_route_site_cell():
     d = cc.WHY_A_CELL_STAYS_PARTIAL_WHILE_C8_IS_MET
     # the states this test is about really do coexist
     conj = dc.conjunction()
-    assert len(conj["partially_closed_cells"]) == 1
+    assert len(conj["partially_closed_cells"]) == 2   # CNS, and heart since 2026-12-30
     assert dc.failing_conditions() == []
     assert cc.C8_INTRACRANIAL_HAEMORRHAGE.status == cc.MET
     # and the reason is recorded

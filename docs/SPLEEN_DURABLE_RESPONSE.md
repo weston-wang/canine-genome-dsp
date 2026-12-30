@@ -2152,7 +2152,7 @@ construct engineered, no hardware implanted.
 | losartan | off-label | an ARB dogs already take indefinitely; exposure set by dose-escalation to a measured PD endpoint in 28 dogs |
 | caninized anti-PD-1 / PD-L1 | **canine trial** | 51 dogs on a booster-like schedule; a veterinary checkpoint inhibitor is now commercially available |
 | trametinib | off-label | target engagement in canine tumour tissue at the tolerated dose |
-| dual TORC1/2 inhibitor | off-label | 17-day beagle tolerability — a *duration* shortfall, not an existence problem |
+| dual TORC1/2 inhibitor | **canine trial** (re-tiered 2026-12-30: investigational, so not "off-label") | sapanisertib with trametinib in 12 dogs, PMID 36590793; 17-day beagle tolerability — a *duration* shortfall, not an existence problem |
 | lomustine | licensed | PMID 28828962 — 30 dogs, stage II splenic HSA, alternating with an anthracycline |
 | temozolomide | off-label | given to dogs; the angiosarcoma CNS evidence is human (PMID 37811120, 42125685) |
 | brain SRS | licensed | delivered to a dog with intracranial HSA (PMID 42038052) |
@@ -2437,6 +2437,17 @@ angle produced no new readout, so the GD3 randomised trial and VACCS remain pend
 `[]`; `FINDINGS` holds twelve dispositions and `ANGLES_SEARCHED` all eleven angles.*
 
 ---
+
+## 6f. Independent coverage verification (2026-12-30)
+
+Recorded in full in `docs/SPLEEN_STATUS.md` and `hsa_coverage_verification`. In short: the escape
+list held (29 classes checked from outside the ledger, none opens a cancer-control cell); bleeding at
+the heart was mis-scored N/A and is now PARTIALLY CLOSED; L-MTP-PE, which has a positive randomised
+trial in this disease (PMID 9815908), was missing from the catalogue and is now listed as unassessed;
+and four conditions were added — echocardiography (met), organ-axis sequencing (met by schedule and
+redundancy), the checkpoint antibody staying active (met by redundancy, unmeasured), and **the kinase
+pair not blunting the vaccine (partial — the one new open item).** Sections 6b–6e above predate this
+and say "one partial cell" and "nine conditions"; the current figures are two and thirteen.
 
 ## 7. The answer
 

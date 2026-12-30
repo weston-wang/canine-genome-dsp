@@ -181,6 +181,6 @@ def test_nothing_in_the_sweep_moved_a_cell_or_a_condition():
     from canine_dsp import hsa_condition_closure as cc
     conj = dc.conjunction()
     assert conj["nothing_open"]
-    assert len(conj["partially_closed_cells"]) == 1
+    assert len(conj["partially_closed_cells"]) == 2   # CNS, and heart since 2026-12-30
     assert dc.failing_conditions() == []
     assert cc.unmet() == []

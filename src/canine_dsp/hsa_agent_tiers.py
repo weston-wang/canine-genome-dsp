@@ -89,10 +89,15 @@ PROGRAM_AGENTS: tuple[Agent, ...] = (
           "one half of the parallel-pathway pair that clears the exposure criterion",
           "target engagement demonstrated in canine tumour tissue at the tolerated canine dose "
           "(~16 nM against an ~11 nM combination requirement)"),
-    Agent("dual TORC1/2 inhibitor", OFF_LABEL,
+    Agent("dual TORC1/2 inhibitor", DOG_TRIALS,
           "the other half of the pair; reduced to a one-year induction once the vaccine is raised",
-          "tolerability data in healthy beagles -- 17 days, which is the duration shortfall this "
-          "analysis treats as the component's binding weakness, not its existence"),
+          "sapanisertib was given with trametinib to 12 dogs (Front Vet Sci 9:1056408, PMID "
+          "36590793), and tolerability data in healthy beagles run to 17 days -- the duration "
+          "shortfall this analysis treats as the component's binding weakness, not its existence. "
+          "RE-TIERED 2026-12-30 from off-label to published-canine-trial: sapanisertib is an "
+          "investigational compound with no marketing approval in any species, so there is no "
+          "label for it to be off. It is real and has been dosed in dogs; it is not a pharmacy "
+          "item, and supply is a sourcing step the other off-label agents do not have"),
     Agent("lomustine", LICENSED,
           "CNS-penetrant finite-course log-remover for routes 8 and 12b in the brain",
           "Moore, Rassnick & Frimberger 2017, JAVMA 251(5):559-565, PMID 28828962 -- 30 dogs with "
@@ -386,6 +391,29 @@ CLASS_LEDGER: tuple[ClassDisposition, ...] = (
         "the named path: an IL-15 or IL-2 exposure-response transfer would have to clear the same "
         "two criteria every other lever here clears -- achievable exposure above effect "
         "concentration, and documented tolerability across the horizon"),
+    ClassDisposition(
+        "innate immune activators -- macrophage activation (L-MTP-PE / mifamurtide)",
+        NOT_YET_ASSESSED, DOG_TRIALS,
+        "absent from the ledger until 2026-12-30, although it is the one class with a randomised, "
+        "placebo-controlled, POSITIVE trial in this exact disease and setting. Found by the "
+        "independent coverage verification, not by any sweep. It is not folded into the program "
+        "because its mechanism runs against two components already in it: L-MTP-PE works by "
+        "ACTIVATING monocytes and macrophages to a tumoricidal state, while losartan blocks the "
+        "CCL2-CCR2 recruitment of monocytes and eBAT depletes uPAR+ myeloid cells. Whether they "
+        "add, overlap or cancel is unexamined, so the class is unassessed rather than credited",
+        "",
+        "the named path to assessment. EXISTENCE: Vail et al. 1995, Clin Cancer Res 1(10):1165-70, "
+        "PMID 9815908 -- 32 dogs with splenic hemangiosarcoma and no gross metastasis, "
+        "splenectomy, stratified by stage, randomised to doxorubicin/cyclophosphamide plus "
+        "L-MTP-PE or placebo liposomes; disease-free survival P = 0.037 and overall survival "
+        "P = 0.029 in favour of L-MTP-PE, with raised serum TNF-alpha and IL-6. Progress review: "
+        "MacEwen et al. 1994, PMID 7704483, doi 10.3109/10611869408996814. WHY IT MATTERS HERE: "
+        "the kill is antigen-independent and not pathway-directed, which is the profile route 8 "
+        "needs and currently gets only from finite-course cytotoxics. WHAT THE ASSESSMENT NEEDS: "
+        "(1) a kill-rate calibration from the trial's survival curves on the same method used for "
+        "the two vaccines; (2) a written direction for the interaction with CCR2 blockade and "
+        "uPAR+ myeloid depletion, since the agent needs the very cells those two remove; "
+        "(3) sourcing -- mifamurtide is licensed for human osteosarcoma in Europe, not for dogs"),
 )
 
 
@@ -562,8 +590,8 @@ RULE_14_PROXY_SEARCH = {
 
 VERDICT = {
     "headline": "The hemangiosarcoma program is built entirely from agents that exist today. "
-                "Thirteen components, zero to-build: six licensed or standard of care, four "
-                "off-label in dogs, and three administered in published canine trials. No molecule "
+                "Thirteen components, zero to-build: six licensed or standard of care, three "
+                "off-label in dogs, and four administered in published canine trials. No molecule "
                 "has to be invented, no construct engineered and no hardware implanted.",
     "the_contrast_that_prompted_the_audit": "this is the opposite of failure 8. The lymphoma "
                                             "closing programs rested on a CAR-T for dogs, a "

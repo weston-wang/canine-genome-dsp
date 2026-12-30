@@ -186,6 +186,25 @@ ROUTES: tuple[Route, ...] = (
 )
 
 
+ROUTE_5_HEART_PARTIAL_BASIS = (
+    "Added 2026-12-30 by the independent coverage verification (hsa_coverage_verification). The "
+    "cell was scored NOT APPLICABLE on the argument that rupture is a property of the primary "
+    "organ. That argument holds for liver, lung and peritoneum, where a deposit held microscopic "
+    "does not bleed lethally. It does not hold for the heart, for the same reason it does not "
+    "hold for the brain: the pericardium is a closed space, so a small right atrial deposit that "
+    "bleeds causes tamponade. The record's own bleeding evidence is cardiac -- every dog in the "
+    "failed Yunnan Baiyao trial (PMID 27669112) and in the positive local-control series (PMID "
+    "37800663) had a right atrial mass -- and a concurrent right atrial mass was found in 8.7% of "
+    "dogs presenting with splenic hemangiosarcoma (Boston, Higginson & Monteith 2011, JAAHA "
+    "47(5):336-41, PMID 21852509, doi 10.5326/JAAHA-MS-5603). PARTIAL and not CLOSED: the treating "
+    "component is a seven-dog series (hypofractionated radiotherapy; effusions resolved in all "
+    "seven, median overall survival 326 days), it reaches only an IMAGED mass, and no survival "
+    "benefit against a comparator is shown. PARTIAL and not OPEN: same species, same tumour, same "
+    "site, and the mass is detectable by echocardiography, which staging in this disease already "
+    "uses."
+)
+
+
 ROUTE_5_CNS_PARTIAL_BASIS = (
     "The mechanism that closes route 5 at the spleen is 'image the vascular mass and remove it "
     "before it bleeds'. That mechanism is now documented in the canine brain: two dogs with "
@@ -206,8 +225,9 @@ def route_status(route: Route, site: Site) -> str:
 
     Two special cases, both about route 5. Splenic rupture is a property of the primary organ, so
     it is NOT APPLICABLE at a distant deposit rather than open there -- scoring it OPEN at the lung
-    would be counting one hazard five times. The CNS is the exception: a vascular brain metastasis
-    can haemorrhage. That cell was OPEN until canine intracranial hemangiosarcoma was documented as
+    would be counting one hazard five times. The two CLOSED-SPACE sites are the exceptions: a
+    vascular brain metastasis can haemorrhage inside the skull, and a right atrial deposit can
+    bleed into the pericardium (added 2026-12-30; see ROUTE_5_HEART_PARTIAL_BASIS). That cell was OPEN until canine intracranial hemangiosarcoma was documented as
     resectable; it is now PARTIALLY CLOSED, on the terms in ROUTE_5_CNS_PARTIAL_BASIS.
     """
     if route.site_independent:
@@ -217,6 +237,8 @@ def route_status(route: Route, site: Site) -> str:
             return CLOSED                 # screening converts emergency rupture to elective surgery
         if site is Site.CNS:
             return PARTIALLY_CLOSED       # resectable if imaged and solitary; see the basis above
+        if site is Site.HEART:
+            return PARTIALLY_CLOSED       # local control if imaged; ROUTE_5_HEART_PARTIAL_BASIS
         return NOT_APPLICABLE
     return CLOSED if any(reaches(m, site) for m in route.closed_by) else OPEN
 
@@ -338,6 +360,33 @@ def failing_conditions() -> list[Condition]:
     return [c for c in CONDITIONS if c.status.startswith(("OPEN", "FAILS"))]
 
 
+def single_points_of_failure() -> dict[str, list[tuple[str, str]]]:
+    """For each closing mechanism: the route-site cells that would OPEN if it alone failed.
+
+    A cell can be CLOSED by one mechanism or by several. conjunction() does not distinguish them,
+    and it should be asked, because a mechanism can fail for a reason no route names (a neutralising
+    antibody against a biologic, a dose held for toxicity, a supply gap). An empty list means every
+    cell the mechanism closes has a second closer that reaches the same site.
+    """
+    mechanisms = sorted({m for r in ROUTES for m in r.closed_by})
+    out: dict[str, list[tuple[str, str]]] = {}
+    for m in mechanisms:
+        lost: list[tuple[str, str]] = []
+        for r in ROUTES:
+            if m not in r.closed_by:
+                continue
+            rest = [x for x in r.closed_by if x != m]
+            if r.site_independent or r.number == "5":
+                if not rest:
+                    lost.append((r.number, "every site"))
+                continue
+            for s in Site:
+                if reaches(m, s) and not any(reaches(x, s) for x in rest):
+                    lost.append((r.number, s.value))
+        out[m] = lost
+    return out
+
+
 # =================================================================================================
 # WHY THE ODDS ARE NOT THE VERDICT.
 # =================================================================================================
@@ -369,9 +418,11 @@ def odds_are_secondary() -> dict:
 
 
 VERDICT = {
-    "headline": "Of 15 routes across 6 anatomical sites, NO cell is OPEN and one is PARTIALLY "
-                "CLOSED: route 5 in its CNS form -- intracranial haemorrhage from a vascular brain "
-                "deposit. Every other route is CLOSED at every site.",
+    "headline": "Of 15 routes across 6 anatomical sites, NO cell is OPEN and two are PARTIALLY "
+                "CLOSED, both route 5 in a closed space: intracranial haemorrhage from a vascular "
+                "brain deposit, and pericardial haemorrhage from a right atrial deposit (the second "
+                "added 2026-12-30). Every other route is CLOSED at every site.",
+    "why_the_heart_cell_is_partial_and_not_closed": ROUTE_5_HEART_PARTIAL_BASIS,
     "why_that_cell_is_partial_and_not_closed": ROUTE_5_CNS_PARTIAL_BASIS,
     "the_cost_of_that_regrade": "it exposed a new OPEN condition. Every CNS closure in this ledger "
                                 "-- the alkylators for routes 8 and 12b, resection and SRS for "
