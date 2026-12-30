@@ -4182,3 +4182,103 @@ What section 0i named as the irreducible corner is unchanged by this, because th
 falls on survivability and the corner is an edge failure. The remaining 4.2% at six sessions is
 still the high tail of the canine potency transfer, plus 1.6% that now fails on the procedure
 alone.
+
+
+# 0k. Reachability, remaining axes, discrete-route verdict (2026-12-30)
+
+---
+
+## 0k. Is the corner reachable, which axes are left, and the verdict as routes
+
+Three things Wes asked, in his order.
+
+### 1. Most of the corner was never occupiable
+
+The residual corner is the high tail of the canine potency transfer, and that tail is produced by
+`potency_model.LINEAGE_SD`, whose own comment records it as **judgement**: 0.40 in log10, a factor
+of 2.5 per standard deviation, chosen because no glioma-versus-histiocyte pair exists. A prior
+chosen for safety is not a biologically reachable state. Two independent checks.
+
+**What the measured panels actually spread by.** Across-line spread is estimable from a range: for
+n normal draws the expected range is d_n standard deviations, with d_3 = 1.693 and d_4 = 2.059.
+
+| Panel | Binding site | Fold range | Implied lineage sigma (log10) |
+|---|---|---|---|
+| Vincristine, four canine histiocytic sarcoma lines | vinca, destabiliser | 1.53× | 0.089 |
+| Vinblastine, same four lines | vinca, destabiliser | 1.63× | 0.103 |
+| Paclitaxel, same four lines | taxane, stabiliser | 2.43× | 0.187 |
+| Mebendazole, three canine glioma lines | **colchicine, destabiliser** | 2.67× | 0.252 |
+| **Assumed in the model** | | | **0.400** |
+
+Every measured panel is tighter than the assumption, including the one for the actual drug at the
+actual binding site. Measured spread is 1.23 to 1.79-fold per standard deviation against an assumed
+2.51-fold.
+
+**By what mechanism a cell could get there.** Resistance to a colchicine-site binder has four known
+routes, and in these same lines two are excluded by measurement:
+
+* **Target alteration — excluded.** Canine and human beta-tubulin are 98.42% identical, computed in
+  this repository by Needleman-Wunsch. A site cannot be that conserved and differently drugged by an
+  order of magnitude.
+* **Efflux — excluded in these exact cells.** All four canine histiocytic sarcoma lines retained
+  rhodamine, so P-glycoprotein is not functional in them (PMID 25715778). A measured negative in the
+  lineage the corner is about, not an inference.
+* **Beta-III tubulin isotype switching — reachable**, 1.5 to 5-fold, the one route not measured here.
+* **A raised apoptotic threshold — reachable**, 1.5 to 4-fold.
+
+Multiplying the two live mechanisms as if independent and simultaneous, which is the most generous
+reading available to the corner, caps resistance at about 20-fold, or an IC50 of 832 nM.
+
+**Re-running with the prior pruned to the measured range:**
+
+| | Edge routes closing | Closes and survivable |
+|---|---|---|
+| Assumed sigma 0.40 | 95.7% | 93.7% |
+| Pruned to the measured midpoint | 97.5% | **95.5%** |
+| Pruned to the worst measured panel (0.252) | 97.0% | 95.0% |
+
+So the corner is **smaller but still reachable**: about half of what was open was prior rather than
+biology, and the rest remains. Pruning is reported as a correction to an input, not as a result.
+
+### 2. Seven further axes, and what each would have to deliver
+
+Mechanism, construct, dose, schedule and delivery have been worked. The remaining axes, screened
+against what would move the least robust route:
+
+| Axis | Status |
+|---|---|
+| **Protect or rescue the organ bearing the toxicity** | **Strongest candidate.** The only axis of the seven that acts on an organ rather than a mechanism, and section 0i showed the corner is defined by an organ. Colony-stimulating factor support would unlock the marrow-limited agents, low-dose lomustine at a derived 26.5% rate and the RGN3067 class at 36.3%, which is what retired that programme. Serious caveat: recombinant **human** G-CSF given to dogs provokes neutralising antibodies after about three weeks, so a canine-specific product is required for a course this long. It also does not help the brain-limited agent, which is the organ that actually binds. |
+| Synthetic lethality against the tumour's own lesions | Real, already partly in the ledger, gated on a stain. CDKN2A/B deletion in 62.8% of cases frequently takes MTAP with it, making PRMT5 or MAT2A inhibition conditionally lethal; a brain-penetrant PRMT5 inhibitor is already a reserve at a verified 20 nM GI50. The gate is the MTAP immunostain, never run, decidable before treatment. Division-gated, so it cannot replace the backbone. |
+| Resensitise the cell rather than kill it harder | Not pursuable. No clinical agent suppresses beta-III tubulin. Its value here is as the bound that pruned the prior above. |
+| Target the environment rather than the cell | Already in, and its escape is enumerated. Liposomal clodronate acts on the macrophage-lineage dependency, and CSF1R-independence is one of the ten computed routes. |
+| Interrupt dormancy so arrested cells re-enter the cycle | Solved by schedule. The persister is the only route closing at full robustness, because the backbone is continuous and not division-gated. |
+| Sequence and timing between agents | Already enforced in the report; the phased schedule remains uncoded in the legacy paths, which is an open item rather than a new axis. |
+| Local control of the edge by a non-drug modality | Already spent. The 0.055/day growth bar is derived from measured residual disease after surgery and radiation, and escalating radiation loads the same CNS-irritability axis that binds. |
+
+### 3. The verdict, as discrete routes
+
+Wes: "why is it in percentage? Should it be discrete routes". He is right and the point is not
+presentational. A share of a sampled prior space reads like a probability of cure, which it is not,
+and it is the same objection he made in commit 63151e4: "the whole point about looking at all
+mechanisms and escapes is to not leave it to odds."
+
+So each route now carries two separate things. The **verdict** is computed at the central estimate
+of every input, with no sampling, and it is the answer. The **robustness** is the share of the swept
+space in which that same verdict holds, and it is a statement about the inputs, never about a dog.
+
+**Programme: lower-dose mebendazole, marizomib, dordaviprone, anti-PD-1 and liposomal clodronate,
+given with transcranial volumetric focused ultrasound over six sessions.**
+
+| Site | Routes closed | Routes open | Least robust route |
+|---|---|---|---|
+| Invading edge, behind an intact barrier | **10 of 10** | 0 | MAPK reactivation above MEK, 97.6% |
+| Leptomeninges and cerebrospinal fluid | **10 of 10** | 0 | MAPK reactivation above MEK, 99.3% |
+
+Margins at the central estimate are +0.1490/day at the edge and +0.1666/day in the fluid, against a
+0.055/day growth bar. The surface mass closed previously and is unchanged.
+
+**One honest limitation of this table.** The margins are nearly identical across the ten routes at
+each site, because once a non-antigen-directed, non-division-gated agent carries the kill, the
+margin model does not discriminate between most routes. The ten verdicts are therefore ten readings
+of a similar quantity rather than ten independent findings, and the table should be read as "no
+enumerated route is open at either brain site" rather than as ten separate victories.
