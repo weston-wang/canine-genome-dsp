@@ -188,6 +188,65 @@ measurement of this compound.
 
 ---
 
+## 0b. Potency in the dog's own cells, modelled, and a forward path obtainable today
+
+The sweep in 0a found potency in the target cells to be the largest unknown and drew it flat across
+the human range. Here it is predicted instead (`core/potency_model.py`).
+
+**The model**, in log10: IC50 in canine histiocytic cells = IC50 in a human glioblastoma line (one
+of the source's reported values, drawn with its own assay length) + w x species shift + lineage
+shift.
+
+- **Target.** Dog and human beta-tubulin are 98.4% identical, so the binding constant should carry
+  over. The positions of the 7 differing residues could not be re-checked from this container.
+- **Species shift, measured.** Mebendazole binds the same colchicine site. Canine glioma lines:
+  30, 80, 30 nM (PMID 28078780). Human glioblastoma lines: 100 to 300 nM (PMID 21764822). Canine
+  cells are 4.2 times more sensitive on that pair. It is two
+  laboratories, so only a drawn fraction w (0 to 1) of the shift is applied.
+- **Lineage shift.** Canine HS lines die at 1.9 to 2.9 nM vincristine, level with the sensitive
+  lymphoma line and with no working efflux pump, but need 28 to 68 nM paclitaxel (PMID 25715778).
+  The direction favours sensitivity to a destabiliser; no number converts it. Centred on zero with
+  a factor-of-2.5 spread, which is judgement.
+
+**Prediction.** IC50 median **138 nM**, 90% interval 16 to 1138 nM.
+Chance it is worse than the worst human line (616 nM): 13%.
+
+**Does it clear the edge?** At the median prediction the worst route's margin is
++0.064 to +0.095/day
+(1.8% and 2.6% unbound, read as a 6-day assay, growth at the 0.055 bar). At the 95th percentile it
+is -0.033 to -0.025/day.
+So it clears on the central prediction and does not clear across the whole predicted range. This is
+a prediction, not a measurement, and it does not change the worst-case verdict in section 1.
+
+**Forward path: mebendazole.** Mebendazole, a licensed oral anthelmintic that binds the colchicine site of tubulin, the same site as RGN3067. Potency in three canine glioma lines (30, 80, 30 nM, PMID 28078780) and spinal-fluid levels in healthy dogs after oral dosing (PMID 37701529). Phase 1 with temozolomide in high-grade glioma, up to 200 mg/kg/day long term; 4 of 15 at that dose had reversible grade 3 liver-enzyme rises (PMID 33506200). Mouse brain-to-plasma 0.82 for polymorph C (PMID 25862759).
+
+Level used: dog spinal-fluid average over 24 h after one oral dose, 48.7 nM
+at 200 mg/kg (spread 13.0 to 52.5) and
+12.3 nM at 100 mg/kg. Spinal fluid is read as unbound drug; for brain
+tissue the same Kp,uu prior is applied on top. Central kill at 200 mg/kg: 0.258/day
+against the 0.068/day needed.
+
+Share of draws in which every computed route closes:
+
+| Microtubule agent | Edge | Edge, growth at the bar | Spinal fluid | Spinal fluid, at the bar |
+|---|---|---|---|---|
+| RGN3067, modelled potency (forward-looking) | 87% | 76% | 94% | 85% |
+| Mebendazole 200 mg/kg/day (obtainable today) | 80% | 64% | 96% | 89% |
+| Mebendazole 100 mg/kg/day | 49% | 29% | 83% | 60% |
+| Both, same-site occupancy added | 94% | 87% | 99% | 96% |
+
+- **What this buys.** The microtubule agent at the edge no longer depends on a compound nobody can
+  dispense. Mebendazole alone closes somewhat less often than RGN3067 (80% against 87%), but from inputs
+  measured in dogs and with a drug that can be dispensed.
+- **Not measured.** Potency in canine histiocytic cells; multi-dose levels in dogs; levels in dog brain tissue (spinal fluid stands in for it).
+- **Cautions.** Polymorph C is the form that reaches brain; polymorph A does not. Mouse efficacy improved with an efflux blocker, so it is pumped to some degree. Liver injury is the dose-limiting effect in people and has been reported in dogs. 200 mg/kg/day is a large tablet burden. Two microtubule poisons together have not been toxicity-checked here; marrow and nerve effects overlap.
+- **Shared weakness.** Both drugs hit one site in one cell type, so the lineage unknown is common
+  to them and adding the second does not remove it. One IC50 run in the canine HS lines for both
+  drugs settles it for both.
+
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |
