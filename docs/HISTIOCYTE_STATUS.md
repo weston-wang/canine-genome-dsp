@@ -3430,3 +3430,93 @@ Share of draws in which every computed route closes:
   to them and adding the second does not remove it. One IC50 run in the canine HS lines for both
   drugs settles it for both.
 
+
+
+---
+
+## 2026-12-30: toxicity budget made hard and sourced; closure gated on it
+
+New module `core/survivable.py`, tests in `tests/core/test_survivable.py`; section 0c of the
+consolidated report.
+
+The user: "the toxicity budget should have been there as a constraint right? the therapy cant kill
+the patient". Checked plainly, it was there in one place and missing in several.
+
+**Where it was enforced.** The combination search discards any set that oversubscribes an organ.
+
+**Where it was not.** `Regimen.closes`, `microtubule_route.closes`, the invading-edge Monte Carlo
+in 0a and the "both drugs together" row in 0b all reported closing margins for sets nobody had
+checked. The phased schedule was not in code at all. Each of those could report a programme as
+closing while it was over budget. `core/survivable.py` closes that gap: closure is now reported
+only as closes AND survivable.
+
+**The budget, re-derived.** A dose is called tolerable when fewer than one patient in three has a
+dose-limiting event. Applying that to a combination, under independent action, each agent's load on
+an organ is ln(1 - p) / ln(1 - 1/3), where p is its grade 3-or-worse rate on that organ at the
+planned dose, and loads on one organ add to at most 1.0. Where two agents load the same organ the
+sum is multiplied by a drawn interaction factor of 1.0 to 1.5, because independent action
+understates two drugs injuring one cell population. Rates come from labels and trials, re-read at
+source. What has no rate is swept over the whole range a tolerable dose could have, never set to
+zero. The 27 ordinal fractions are replaced for every agent in a phase.
+
+**Is each phase survivable?**
+
+| Phase | Tightest organ | Load, best case | Load, worst case | Share of sweep survivable | Loads with no backing |
+|---|---|---|---|---|---|
+| kill phase, obtainable today | hepatotoxicity | 0.82 | 1.63 | 14% | liposomal clodronate, mebendazole 200 mg/kg/day |
+| kill phase, today, with duvelisib for the PI3K route | myelosuppression | 1.56 | 2.73 | 0% | liposomal clodronate, mebendazole 200 mg/kg/day |
+| kill phase, forward-looking | myelosuppression | 0.22 | 1.82 | 64% | RGN3067, liposomal clodronate |
+| kill phase, both microtubule agents | myelosuppression | 0.22 | 2.21 | 9% | RGN3067, liposomal clodronate, mebendazole 200 mg/kg/day |
+| kill phase, MAPK-driven, today | hepatotoxicity | 0.82 | 1.63 | 14% | liposomal clodronate, mebendazole 200 mg/kg/day |
+| kill phase, today, dordaviprone held back for the liver | hepatotoxicity | 0.76 | 1.54 | 26% | liposomal clodronate, mebendazole 200 mg/kg/day |
+| kill phase, today, lower mebendazole dose | hepatotoxicity | 0.06 | 1.63 | 83% | liposomal clodronate, mebendazole 100 mg/kg/day |
+| hold phase | myelosuppression | 0.73 | 1.09 | 75% | none |
+| reserve on RB1 loss, niraparib | myelosuppression | 0.86 | 2.81 | 3% | none |
+| reserve on RB1 loss, PRMT5 inhibitor | myelosuppression | 0.22 | 1.82 | 64% | PRMT5 inhibitor (TNG456) |
+
+Three results stand out. The pairing that looked best in 0b, both microtubule agents together, is
+the least survivable, because the second one adds organ load without adding a mechanism. Adding
+duvelisib is over budget even on the most favourable reading of every rate. And the forward-looking
+phase's 64% is not a demonstrated collision: it is RGN3067 having no published safety data at all,
+so its loads are swept across the full range.
+
+**Closure, gated on survival** (growth pinned at the conservative bar):
+
+| Programme | Edge closes | Survivable | Both |
+|---|---|---|---|
+| mebendazole 200, obtainable today | 64% | 14% | **9%** |
+| RGN3067, forward-looking | 76% | 64% | **48%** |
+| both microtubule agents | 87% | 9% | **8%** |
+| mebendazole 200 without dordaviprone | 63% | 26% | **16%** |
+
+**Across the whole cell-type range.** The shared unknown is how much less sensitive a canine
+histiocytic cell is than a glioma cell at this binding site. Columns are that factor:
+
+| Programme | 0.1x | 0.3x | 1x | 2x | 3x | 5x | 10x | 30x | 100x |
+|---|---|---|---|---|---|---|---|---|---|
+| mebendazole 200, obtainable today | 14% | 14% | 10% | 5% | 3% | 1% | 0% | 0% | 0% |
+| RGN3067, forward-looking | 65% | 64% | 53% | 39% | 31% | 20% | 10% | 1% | 0% |
+| both microtubule agents | 9% | 9% | 8% | 7% | 6% | 4% | 1% | 0% | 0% |
+| mebendazole 200 without dordaviprone | 26% | 25% | 18% | 10% | 6% | 2% | 0% | 0% | 0% |
+
+**So no programme here closes the whole range.** The best reaches 48%
+of the space. Every programme here carries its edge kill on ONE binding site, so the cell-type unknown is common to all of them, and the second colchicine-site drug adds organ load without adding a mechanism.
+
+**The corner that cannot be closed, and why.** If canine histiocytic cells are about ten times less
+sensitive at the colchicine site than glioma cells, no combination in this catalogue closes the
+invading edge within the toxicity budget. The reason is structural, not a missing experiment: every
+agent with a derivable kill at that site is a colchicine-site binder, so they share the unknown, and
+the budget stops a third from being added. Closing that corner needs 0.054/day
+at the edge from a mechanism that does not bind tubulin. Each real candidate, and why it is not
+counted:
+
+- **lomustine.** The standard drug for this tumour in dogs, and it crosses the barrier. Its kill rate here (0.10/day) is uncited and its brain access uses the generic 0.021 the reference check failed. Neutropenia in 65-76% of dogs (PMID 35249267, 39467014) would use most or all of the marrow budget.
+- **dordaviprone.** Already in every phase and crosses the barrier. No kill rate can be derived: no unbound tumour level and no potency in these cells.
+- **radiation to the edge.** Does not depend on the barrier or on tubulin. It is a finite course, not a sustained rate, and normal-brain tolerance caps it.
+- **niraparib.** Measured at 227 nM unbound in non-enhancing tumour. It kills only a cell with defective homologous recombination, which is not shown for this tumour.
+- **CDK4/6 arrest.** Measured at the edge, but arrest scales growth and antimitotic kill by the same factor, so it cannot change the sign of the margin.
+
+That is the honest statement of the limit: not a bench assay to run, but a named gap in the
+catalogue. A brain-penetrant agent with a derivable kill rate at a site other than tubulin, whose
+dose-limiting organ is neither marrow nor liver, would close it. None in this catalogue qualifies.
+
