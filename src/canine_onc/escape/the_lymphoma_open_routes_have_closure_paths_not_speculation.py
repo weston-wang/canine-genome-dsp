@@ -44,6 +44,17 @@ __all__ = [
 _ARM_BY_ROUTE: dict[str, dict[str, object]] = {
     "L1": {"arm": "rabacfosadine (PMEG-diphosphate; not a P-glycoprotein substrate)", "exists": True,
            "precedent": "rabacfosadine is a licensed canine lymphoma agent"},
+    # L2 exists because report 477 found this route graded by no arm at all. CHOP closes L2, so
+    # while this map covered CHOP alone no arm was ever needed; lymphoma's anti-CD20 programme
+    # leaves it OPEN, and that programme was not graded. The single-target construct was tried and
+    # failed in the way the route predicts -- first-in-canine anti-CD20 CAR-T drove CD20-NEGATIVE
+    # outgrowth and did not persist (PMID 41376156) -- which is why the arm is the tandem receptor,
+    # not more of the same. In vitro only: the construct exists and kills canine DLBCL, no patient.
+    "L2": {"arm": "tandem CD19/CD20 CAR T cells (kills CD19- and/or CD20-positive canine DLBCL)",
+           "exists": False,
+           "precedent": "tandem canine CAR T cells built and shown to kill canine B-cell lymphoma "
+                        "in vitro (PMID 42480604); the single-target anti-CD20 CAR it replaces "
+                        "failed by CD20-negative outgrowth in dogs (PMID 41376156)"},
     "L3": {"arm": "ionising radiation (kills independently of any signalling node)", "exists": True,
            "precedent": "radiotherapy is standard veterinary practice"},
     "L4": {"arm": "oncolytic lysis (MOMP-independent kill)", "exists": False,
@@ -69,18 +80,26 @@ def _ledgers():
 
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        chop = ESCAPE_REGISTRY["lymphoma"][0]()
+        programs = tuple(build() for build in ESCAPE_REGISTRY["lymphoma"])
         designed = designed_ledger()
-    return chop, designed
+    return programs, designed
 
 
 def lymphoma_forward_paths() -> dict[str, object]:
     """Grade every CHOP-open lymphoma route by its path to closure in the designed program."""
-    chop, designed = _ledgers()
+    programs, designed = _ledgers()
     buf = io.StringIO()
     with contextlib.redirect_stdout(buf):
-        chop_conj = chop.conjunction()
-    chop_open = [r["tag"] for r in chop_conj["routes"] if r["status"] != "CLOSED"]
+        conjunctions = [led.conjunction() for led in programs]
+    chop_conj = conjunctions[0]
+    # Report 477 found one OPEN route graded by no arm at all, because this map used to read
+    # programme 0 (CHOP) alone while lymphoma carries three. A route left open by ANY of the
+    # three needs a path, so the union is graded. L2 enters here: CHOP closes it, the anti-CD20
+    # programme does not.
+    chop_open = sorted(
+        {r["tag"] for conj in conjunctions for r in conj["routes"] if r["status"] != "CLOSED"},
+        key=lambda t: int(t[1:]),
+    )
     designed_by_tag = {c.route.tag: c for c in designed.closures}
 
     detail = {}
@@ -111,6 +130,7 @@ def lymphoma_forward_paths() -> dict[str, object]:
     return {
         "disease": "lymphoma",
         "chop_verdict": chop_conj["verdict"],  # OPEN; unchanged
+        "programs_graded": len(programs),
         "chop_open_routes": chop_open,
         "closable_now": sorted(buckets["CLOSABLE_NOW"]),
         "real_path": sorted(buckets["REAL_PATH"]),

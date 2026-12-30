@@ -9858,10 +9858,14 @@ prose of `closing_mechanism`.
   escape holding** rather than a closure. For these the obvious attempt has been made and
   read out short. Further literature search will not move them.
 - **109 carry no claim at all.** A measurement could still arrive for these.
-- **1 has no forward arm whatsoever** — lymphoma's anti-CD20 programme, L2, CD20 antigen
-  loss. Forward arms are indexed per disease, so a disease with several programmes carries
-  arms for its first only. Report 476's sweep over `RouteArm` objects was correct; this is
-  the adjacent hole, and it is unfixed.
+- **1 had no forward arm whatsoever** — lymphoma's anti-CD20 programme, L2, CD20 antigen
+  loss. Forward arms are indexed per disease, and `lymphoma_forward_paths()` graded CHOP alone
+  while lymphoma carries three programmes; CHOP closes L2, so no arm was ever needed. Report
+  476's sweep over `RouteArm` objects was correct; this was the adjacent hole, and it was the
+  only one. **Fixed in the same report:** the map grades all three programmes and L2 carries a
+  tandem CD19/CD20 CAR arm, buildable rather than deployable. The residual limit is that the
+  arm rests on in-vitro canine data (PMID:42480604) with no treated dog, and the single-target
+  CAR it replaces failed in dogs (PMID:41376156).
 
 A deliberate near-miss worth recording: a first pass at this classification grepped
 `closing_mechanism` for phrases like "did not improve" and "failed", which would have given a

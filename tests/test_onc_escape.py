@@ -37616,15 +37616,23 @@ def test_path_to_closure_never_closes_a_route_and_gates_durability() -> None:
 
 
 def test_279_lymphoma_open_routes_have_paths_not_speculation() -> None:
-    """Report 279: every CHOP-open lymphoma route has a bar-meeting path; none speculative."""
+    """Report 279: every open lymphoma route has a bar-meeting path; none speculative.
+
+    Counts updated by report 477. This map used to grade programme 0 (CHOP) alone while
+    lymphoma carries three programmes, which left the anti-CD20 programme's L2 (CD20 antigen
+    loss) graded by nothing at all. It now grades the union of all three, so L2 joins the
+    set and real_path goes 3 -> 4. No route status moved; a route that had no arm now has one.
+    """
     from canine_onc.escape.the_lymphoma_open_routes_have_closure_paths_not_speculation import (
         lymphoma_forward_paths,
     )
 
     r = lymphoma_forward_paths()
     assert r["chop_verdict"] == "OPEN"  # strict verdict unchanged
+    assert r["programs_graded"] == 3
     assert r["speculative"] == [] and r["no_path"] == []
-    assert len(r["closable_now"]) == 6 and len(r["real_path"]) == 3
+    assert len(r["closable_now"]) == 6 and len(r["real_path"]) == 4
+    assert "L2" in r["real_path"]
     assert r["every_open_route_has_a_bar_meeting_path"] is True
     assert r["durable_if_every_real_path_delivered"] is True
     assert r["durable_now_by_program_change"] is False  # 3 routes still need buildable arms
@@ -40665,11 +40673,17 @@ def test_309_the_table_reads_every_disease_s_own_forward_module() -> None:
     # arms are licensed for canine use today -- zoledronate, stereotactic biopsy, sentinel
     # node mapping, rivaroxaban) and 37 -> 45 real_path (the remaining eight are buildable,
     # several from single canine cases or human precedent).
+    #
+    # Report 477: 45 -> 46 real_path. The lymphoma map graded programme 0 (CHOP) alone while
+    # lymphoma carries three, so the anti-CD20 programme's L2 (CD20 antigen loss) was graded by
+    # no arm at all -- the one route in the whole repository in that state. The map now grades
+    # all three programmes and L2 carries a tandem CD19/CD20 CAR arm, buildable rather than
+    # deployable. Exactly one arm was added; no route status moved.
     assert totals["closable_now"] == 157
-    assert totals["real_path"] == 45
+    assert totals["real_path"] == 46
     assert totals["speculative"] == 0
     assert totals["no_path"] == 0
-    assert totals["closable_now"] + totals["real_path"] == 202
+    assert totals["closable_now"] + totals["real_path"] == 203
 
     # closable_now must remain capable of being empty for a disease: the two hand modules whose
     # arms are NOT all licensed today still grade real_path, so this is not a blanket promotion.
@@ -54341,13 +54355,14 @@ def test_report_477_the_census_pins_what_the_residue_is_made_of() -> None:
     c = open_residue_census()
     assert c["open_routes"] == 165
     assert c["by_evidence_state"] == {"measured_escape": 56, "no_claim_attached": 109}
-    assert c["by_forward_arm"] == {"closable_now": 121, "real_path": 43, "no_arm_entry": 1}
+    # The no_arm_entry cell was 1 when report 477 found it and is 0 now: the same report fixed
+    # it by grading all three lymphoma programmes instead of CHOP alone. 43 -> 44 real_path.
+    assert c["by_forward_arm"] == {"closable_now": 121, "real_path": 44}
     assert c["cross_tab"] == {
         "measured_escape|closable_now": 40,
         "measured_escape|real_path": 16,
         "no_claim_attached|closable_now": 81,
-        "no_claim_attached|no_arm_entry": 1,
-        "no_claim_attached|real_path": 27,
+        "no_claim_attached|real_path": 28,
     }
     # The headline: an open route usually is not waiting on a molecule. 121 of 165 have one
     # whose every component is licensed for canine use today; the registry judges each route
@@ -54356,25 +54371,36 @@ def test_report_477_the_census_pins_what_the_residue_is_made_of() -> None:
     assert c["with_a_deployable_arm"] / c["open_routes"] > 0.70
 
 
-def test_report_477_the_one_unarmed_open_route_is_reported_not_hidden() -> None:
-    """Forward arms are indexed per disease, so a second programme's routes can go unarmed.
+def test_report_477_no_open_route_anywhere_is_left_without_an_arm() -> None:
+    """The defect report 477 surfaced, and the fix, pinned together.
 
-    Report 476 swept every ``RouteArm`` and found none ungrounded, which was true. This is
-    the neighbouring hole: lymphoma carries three programmes and arms for the first only, so
-    its anti-CD20 programme's CD20-antigen-loss route has no arm pointed at it at all.
+    Forward arms are indexed per DISEASE. ``lymphoma_forward_paths`` graded programme 0 (CHOP)
+    alone while lymphoma carries three, so the anti-CD20 programme's L2 -- CD20 antigen loss,
+    the escape that programme is most exposed to -- was graded by no arm at all. Report 476
+    swept every ``RouteArm`` object and found none ungrounded, which was true; this was the
+    hole beside it, and it was the only one in the repository.
+
+    The fix grades the union of all three programmes. L2's arm is the tandem CD19/CD20 CAR,
+    buildable and not deployable: the construct is built and kills canine B-cell lymphoma in
+    vitro, and the single-target anti-CD20 CAR it replaces failed in dogs by CD20-negative
+    outgrowth -- which is why the tandem receptor is the arm rather than more of the same.
     """
+    from canine_onc.escape.the_lymphoma_open_routes_have_closure_paths_not_speculation import (
+        lymphoma_forward_paths,
+    )
     from canine_onc.escape.the_open_residue_is_classified_not_counted import (
         open_routes_with_no_forward_arm,
     )
 
-    unarmed = open_routes_with_no_forward_arm()
-    assert len(unarmed) == 1
-    row = unarmed[0]
-    assert row["disease"] == "lymphoma"
-    assert row["tag"] == "L2"
-    assert row["axis"] == "target"
-    assert "CD20" in row["route"]
-    assert "anti-CD20" in row["program"]
+    assert open_routes_with_no_forward_arm() == ()
+
+    r = lymphoma_forward_paths()
+    assert r["programs_graded"] == 3, "grading CHOP alone is what caused the gap"
+    assert "L2" in r["real_path"]
+    l2 = r["per_route"]["L2"]
+    assert l2["exists_today"] is False, "in vitro only: no canine patient has had this"
+    assert "tandem" in l2["arm"]
+    assert "42480604" in l2["precedent"] and "41376156" in l2["precedent"]
 
 
 def test_report_477_classification_moves_no_route_and_closes_nothing() -> None:

@@ -20,6 +20,8 @@ buckets, never from the prose of `closing_mechanism`:
 | **no claim attached** | 81 | 27 | 1 | **109** |
 | **total** | **121** | **43** | **1** | **165** |
 
+(The "no arm" column was 1 when this table was taken and is 0 now — see the defect section below, which fixed it. `real_path` is correspondingly 44.)
+
 Three readings follow, and they point in different directions.
 
 **121 of 165 already have an arm whose every component is licensed for canine use today.**
@@ -62,13 +64,29 @@ output under AGENTS.md.
 The anti-PD-L1 antibody HFC-L1 reads the same way — 12 dogs, one partial response in a
 squamous cell carcinoma, a 10% objective response rate (PMID:41083373).
 
-## One defect this surfaced
+## One defect this surfaced — and fixed
 
-A single open route has no forward arm at all: **lymphoma's second programme (doxorubicin +
-caninized anti-CD20), L2, CD20 antigen loss.** Forward arms are indexed per *disease*, so a
-disease carrying several programmes has arms for its first only. Report 476 swept every
-`RouteArm` and found none ungrounded, which was true; this is the hole next to it. Reported,
-pinned by a test, not papered over.
+A single open route had no forward arm at all: **lymphoma's second programme (doxorubicin +
+caninized anti-CD20), L2, CD20 antigen loss** — the escape that programme is most exposed to.
+The cause was precise: `lymphoma_forward_paths()` read `ESCAPE_REGISTRY["lymphoma"][0]` and
+graded CHOP alone, while lymphoma carries three programmes. CHOP closes L2, so while the map
+covered CHOP only, no arm was ever needed. Report 476 swept every `RouteArm` object and found
+none ungrounded, which was true; this was the hole beside it, and it was the only one in the
+repository.
+
+Both halves are fixed. The map now grades the union of all three programmes, and L2 carries an
+arm:
+
+> **tandem CD19/CD20 CAR T cells**, graded `real_path` — buildable, not deployable. The
+> construct is built and kills canine B-cell lymphoma in vitro (PMID:42480604). The
+> single-target anti-CD20 CAR it replaces was tried in dogs and failed in exactly the way this
+> route predicts — CD20-negative outgrowth, no persistence (PMID:41376156) — which is why the
+> arm is a tandem receptor rather than more of the same.
+
+Effects, both exactly one route wide: the all-22 table moves `real_path` 45 → 46, and the
+residue's unarmed cell moves 1 → 0. No route status moved, nothing was closed, and
+`test_report_477_no_open_route_anywhere_is_left_without_an_arm` now pins the repository at zero
+unarmed open routes.
 
 ## What this does not establish
 
@@ -79,7 +97,8 @@ pinned by a test, not papered over.
 
 ## Verification
 
-- `PYTHONPATH=src pytest` — full gate.
+- `PYTHONPATH=src pytest` — full gate, twice: once on the classification (2912 passed, 2
+  skipped) and again after the defect fix.
 - `ruff check` — clean on the CI target set.
 - The registry verdict is unchanged: **43 CLOSED, 63 PARTIAL, 165 OPEN**, no cancer closed.
 - `test_report_477_the_open_residue_is_read_from_fields_not_from_prose` re-derives the

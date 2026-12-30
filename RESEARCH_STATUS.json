@@ -5739,13 +5739,14 @@
         "An attempt to close the immune axis from 2026 canine checkpoint-inhibitor data produced NO closures. The gilvetmab MCT and melanoma figures were already encoded by earlier sweeps, which is itself the finding: the 165 are not open for want of searching."
       ],
       "defects_found": [
-        "Forward arms are indexed per DISEASE, so a disease carrying several programmes has arms for its first only. Lymphoma's second programme (doxorubicin + caninized anti-CD20), route L2 (CD20 antigen loss), therefore has no forward arm at all. Report 476 swept every RouteArm and found none ungrounded, which was true; this is the hole next to it. Reported and pinned by test, not papered over."
+        "FOUND AND FIXED. Forward arms are indexed per DISEASE, and lymphoma_forward_paths() read ESCAPE_REGISTRY['lymphoma'][0], grading CHOP alone while lymphoma carries three programmes. CHOP closes L2, so no arm was ever needed; the anti-CD20 programme leaves L2 (CD20 antigen loss) OPEN, and that programme was never graded. It was the only open route in the repository with no forward arm at all. Report 476's sweep over RouteArm objects was correct; this was the hole beside it. The map now grades the union of all three programmes and L2 carries a tandem CD19/CD20 CAR arm, graded real_path (buildable, not deployable): the construct is built and kills canine B-cell lymphoma in vitro (PMID 42480604), and the single-target anti-CD20 CAR it replaces failed in dogs by CD20-negative outgrowth with no persistence (PMID 41376156), which is why the arm is a tandem receptor rather than more of the same. Effects are exactly one route wide: all-22 real_path 45 -> 46, unarmed open routes 1 -> 0. No route status moved and nothing was closed."
       ],
       "method_note": "A first pass classified the residue by grepping closing_mechanism for phrases such as 'did not improve' and 'failed'. That is the defect this repository exists to catch -- a keyword scan dressed as analysis, whose answer moves when a sentence is reworded. The shipped classification reads meets_bar(closure.evidence) and the forward table's own buckets, and a test re-derives the evidence axis independently.",
-      "verdict_unchanged": "43 CLOSED, 63 PARTIAL, 165 OPEN; no cancer closed today.",
+      "verdict_unchanged": "43 CLOSED, 63 PARTIAL, 165 OPEN; no cancer closed today. Forward table still 22 of 22 durable-if-every-real-path-delivered, with nothing speculative.",
       "artifacts": [
         "src/canine_onc/escape/the_open_residue_is_classified_not_counted.py",
-        "reports/477_the_open_residue_is_classified_not_counted.md"
+        "reports/477_the_open_residue_is_classified_not_counted.md",
+        "src/canine_onc/escape/the_lymphoma_open_routes_have_closure_paths_not_speculation.py (grades all three programmes; L2 arm added)"
       ]
     }
   },

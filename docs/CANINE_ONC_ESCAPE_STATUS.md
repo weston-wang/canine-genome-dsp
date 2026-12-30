@@ -15358,3 +15358,13 @@ response in 12 dogs, a 10% ORR (PMID:41083373).
 `canine_onc.escape.the_open_residue_is_classified_not_counted` cross-tabulates the residue
 from structured fields and moves nothing. The verdict is exactly where report 476 left it:
 **43 CLOSED, 63 PARTIAL, 165 OPEN**, no cancer closed today.
+
+**Defect found and fixed in the same report.** `lymphoma_forward_paths()` read
+`ESCAPE_REGISTRY["lymphoma"][0]`, grading CHOP alone while lymphoma carries three programmes.
+CHOP closes L2, so while the map covered CHOP only no arm was needed — leaving the anti-CD20
+programme's L2 (CD20 antigen loss) the single open route in the repository graded by no arm at
+all. The map now grades the union of all three programmes, and L2 carries a tandem CD19/CD20
+CAR arm graded `real_path`: the construct is built and kills canine B-cell lymphoma in vitro
+(PMID:42480604), and the single-target anti-CD20 CAR it replaces failed in dogs by
+CD20-negative outgrowth (PMID:41376156) — which is why the arm is a tandem receptor rather than
+more of the same. All-22 `real_path` 45 → 46; unarmed open routes 1 → 0; no route status moved.
