@@ -3812,3 +3812,96 @@ construct cannot lift the route that binds the edge, antibody formats cannot rea
 compartment, and the one agent with real brain-site evidence in this disease has no event rate at
 the dose that was actually tolerated. The ceiling is a documentation gap at reduced doses, sitting
 on one organ per programme, and it is the same gap in all three cases.
+
+
+# 0g. Deriving the reduced-dose event rate (2026-12-30)
+
+---
+
+## 0g. Deriving the reduced-dose event rate instead of sweeping it flat
+
+Section 0f ended by naming the ceiling: all three programmes were capped by a missing grade 3+
+event rate at the dose that would actually be used, so each unknown load was swept uniformly from
+zero to the full-dose rate. That sweep is wrong, and it was wrong in a way that happens to be
+generous. **A rate at half dose is not independent of the rate at full dose.** It is the same
+tolerance distribution read at a lower exposure, and the full-dose observation constrains it.
+Flattening it discards that constraint, which is exactly the move Wes's rule forbids anywhere
+else in this analysis.
+
+### The model
+
+Toxicity of this kind is a threshold phenomenon: a patient has a tolerance, the dose delivers an
+exposure, the event happens when exposure exceeds tolerance. If tolerance is log-normal across
+patients, the rate as a function of dose is a probit on log dose:
+
+    p(d) = Phi( Phi^-1(p_ref) + beta * log2(d / d_ref) )
+
+Only `beta`, the probit slope per doubling, has to be assumed, and it is bounded on both sides by
+what dose-finding trials look like. Below about 0.5, halving a dose would barely change the rate
+and dose reduction would not be the standard response to toxicity. Above about 2.0, one dose level
+would separate no-events from all-events and escalation designs could not find an MTD. It is swept
+over 0.5 to 2.0 and the sensitivity to that range is reported, not hidden. The reference rate is
+not a point either: it is a Beta posterior on the actual trial numerator and denominator with a
+Jeffreys prior, so 4 of 15 carries its own width.
+
+### What the three rates become
+
+| Agent and organ | Rate at the dose that was studied | Flat sweep assumed | Derived, 5th / 50th / 95th |
+|---|---|---|---|
+| Mebendazole liver at 100 mg/kg/day | 26.7% at 200 mg/kg/day (PMID 33506200) | uniform(0, 0.267), mean 13.3% | **0.3% / 3.2% / 17.0%** |
+| Lomustine marrow at 45 mg/m² | 65% at 60 to 90 mg/m² (PMID 35249267) | uniform(0, 0.650), mean 32.5% | **9.9% / 26.5% / 52.5%** |
+| RGN3067-class marrow | none, in any species | uniform(0, 0.360), mean 18.0% | **21.9% / 36.3% / 52.6%**, class assumption |
+
+Slope sensitivity for mebendazole: median 13.4% at beta 0.5, 5.4% at 1.0, 0.5% at 2.0. The
+assumption matters, which is why it is swept rather than fixed.
+
+The third row is the honest one. RGN3067 has **no anchor at any dose in any species**, so there is
+nothing to derive from and the only defensible substitute is what its class shows at the dose level
+it would be used at: grade 3+ neutropenia for single-agent microtubule inhibitors at MTD, taken as
+9 of 25, with no dose-reduction credit because no dose is specified. That is a worse assumption
+than a measurement and is labelled as one in the code.
+
+### Re-running the gate
+
+| Programme | Survivable, flat sweeps | Survivable, derived | What binds now |
+|---|---|---|---|
+| **Best, obtainable today** (lower-dose mebendazole + marizomib + dordaviprone + anti-PD-1 + clodronate) | 82.2% | **98.9%** | liver, 0.9% |
+| Forward-looking (RGN3067-class agent in place of mebendazole) | 99.8% | **3.2%** | marrow, 96.8% |
+| Best plus low-dose lomustine | 9.0% | 8.0% | marrow 82.9%, liver 55.5% |
+| Low-dose lomustine in place of mebendazole | 21.8% | 19.2% | marrow 72.6%, liver 31.9% |
+
+Two of these reverse, in opposite directions, and both reversals are informative.
+
+**The liver ceiling was an artifact of the flat prior.** Mebendazole at the halved dose derives to
+a 3.2% median grade 3 rate, not the 13.3% a uniform sweep assumed, and the hepatic failure share
+falls from 17.6% to 0.9%. The 17.7% over-budget share reported in section 0f was mostly the
+prior, not the drug.
+
+**The forward-looking programme does not survive contact with a class prior.** Swept flat, an agent
+with no safety data anywhere scored 99.8% survivable, because a uniform prior put half its mass
+below an 18% event rate. Held to what its class actually does at MTD, it fails 96.8% of draws on
+marrow. This is the correct direction: an agent that has never been dosed in any species should
+not be scored as though its unknown rate might be near zero. It also retires the forward-looking
+programme as a candidate until a real dose and a real rate exist.
+
+**Lomustine stays out, and now for a real reason rather than a prior.** At 45 mg/m² the derived
+median marrow rate is 26.5%, which is close to the one-in-three serious-event budget on its own
+before anything else is added. The one brain-site dog that ran 278 days without a dose reduction is
+carried as a likelihood and moves it only slightly, as a single clean observation should.
+
+### Both gates together
+
+For the best obtainable-today programme, with the derived liver rate and the toxicity gate kept
+hard:
+
+| | Edge closes | Survivable | Closes and survivable |
+|---|---|---|---|
+| Flat sweeps (section 0e) | 81.3% | 81.6% | **66.3%** |
+| Derived liver rate | 81.3% | 98.9% | **80.4%** |
+
+So the programme goes from 65 to 66% of the joint space to **80%**, and the binding constraint
+flips back to the brain edge. Toxicity is no longer what caps this line: **exposure and potency in
+the target cells are, again**, which is where sections 0a and 0b left it. The remaining 19% is
+almost entirely draws where the edge does not close, not draws where the patient is harmed.
+
+All agents in that programme remain obtainable today.
