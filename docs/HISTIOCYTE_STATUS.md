@@ -3700,3 +3700,115 @@ and in the worst corner, and which depends on no compound that has to be made.
 - Toxicity is charged at the trial's weekly schedule. A denser schedule would raise the neurological load, and by how much is not known, so any denser schedule here is a calculation and not a proposal.
 - Occupancy in brain comes from one primate study reporting a lower bound, in normal brain rather than tumour.
 
+
+
+# 0f. Buildable constructs and the survivability ceiling (2026-12-30)
+
+---
+
+## 0f. Buildable constructs, and what actually caps survivability
+
+Wes's standard for this pass: "every route needs to be closed, forward path is okay so long as
+it's really something that can be made." So the search was extended past licensed and trialled
+products to constructs that do not exist yet but could be built. It also ran under the project's
+new standing instruction to search in English and in Asian languages. **Languages searched:
+English, Japanese, Chinese and Korean.** Japanese returned the most valuable single result of the
+whole pass; see below.
+
+### What caps the ceiling
+
+Potency stopped being the binding constraint in section 0d, so the question is what the remaining
+ceiling is made of. `buildable.ceiling_attribution()` re-runs each programme and records, for
+every draw that fails the toxicity gate, which organ went over. The answer is not diffuse.
+
+| Programme | Share of draws over budget | What the overage is |
+|---|---|---|
+| Best, obtainable today (lower-dose mebendazole + marizomib + dordaviprone + anti-PD-1 + clodronate) | 17.7% | **All of it liver, from mebendazole.** Plus 0.3% local CNS tolerance from the proteasome inhibitor. |
+| Forward-looking (RGN3067-class agent in place of mebendazole) | 36.6% | **All of it marrow, from RGN3067.** Plus the same 0.3% CNS. |
+
+Neither ceiling is biology and neither is potency. Each is one agent's event rate on one organ.
+In the first case the rate is measured and bad: 4 of 15 human patients had grade 3 liver toxicity
+at 200 mg/kg (PMID 33506200), and even at the halved dose the swept load eats most of the hepatic
+budget. In the second the rate does not exist at all in any species, so it is swept over the whole
+tolerable range and the width of that sweep is the entire 36.6%.
+
+What would lift either ceiling is therefore narrow and specific: **a published grade 3+ event rate
+at the reduced dose**, or an agent carrying the same kill whose limiting organ is one nothing else
+in the programme loads. Adding potency does nothing. Adding a fourth agent makes it worse, because
+every additional agent adds load before it adds kill.
+
+### Six buildable construct classes
+
+`buildable.SCREEN` records, for each class, what exists today, what would have to be built, whether
+the parts are demonstrated, and the verdict.
+
+1. **Canine engineered cell therapy against CD204.** Target support is strong: CD204 is positive in
+   50 of 50 canine histiocytic sarcomas and negative in 80 of 81 other canine tumours (PMID
+   22901707), and the canine line expresses it (PMID 29490634). Canine T cells expand ex vivo to
+   about 10^9 (PMID 43062967) and an RNA-electroporated CD20 CAR has been infused into a dog and
+   tolerated (PMID 27401141). What must be built: a caninised anti-CD204 binder and stable
+   vector-encoded expression, since the authors' own conclusion was that transient RNA expression
+   is the gap. Parts demonstrated. **Scored below, and it does not help.**
+2. **Engineered cell therapy against CD18.** Rejected on target, not on buildability: CD18 is on
+   every leukocyte, and its inherited absence is a fatal immunodeficiency.
+3. **Bispecific T-cell engager.** Rejected on access. Antibody-format access to brain parenchyma in
+   this model is 0.001, three orders below a cell therapy's 0.50.
+4. **Antibody-drug conjugate.** Rejected on access plus payload: the mature payload classes are
+   either tubulin poisons, which is the site already saturated, or marrow-toxic.
+5. **Targeted radionuclide conjugate.** Rejected on access plus marrow.
+6. **Re-engineering an agent that failed on delivery or persistence rather than mechanism.**
+   Resolves to the same CD204 construct as (1).
+
+### The structural negative
+
+The CD204 construct scores **33% closes-and-survivable** at the brain edge against the current best
+programme's 65%, and it is **completely flat across its whole potency grid**, from 0.00 to 0.30 per
+day. `buildable.potency_grid()` returns identical closure at every value.
+
+The reason is structural, not a modelling artifact. The route that binds the invading edge is
+**antigen loss with MHC-I intact** (margin +0.0256 at a cytotoxic kill of 0.10). An engineered
+construct is `antigen_directed` by construction, so `covers()` denies it that route whatever its
+potency. The construct lifts nine of the ten computed routes and cannot touch the tenth, so the
+worst margin, which is what the gate reads, does not move. Every antibody-format variant inherits
+the same defect on top of its access problem.
+
+This is the honest answer to "can a buildable construct close the corner": **no, and the reason is
+that the corner is defined by loss of the thing a construct has to bind.** Only a non-antigen-
+directed agent can lift it, which is why marizomib remains the one pass.
+
+### What the Japanese-language search found
+
+Searching in Japanese returned a case the earlier English-only passes missed entirely: a **primary
+intracranial histiocytic sarcoma in a 3.4 kg dog**, transfrontally resected and then given
+**low-dose lomustine, 45 mg/m^2 every four to five weeks**, dosed for 278 days to a cumulative
+400 mg/m^2, surviving **359 days** (PMID 39761568, JAAHA 2025). Marrow toxicity was grade 2 to 3
+neutropenia, reversible, with no dose reduction or interruption needed before day 278;
+thrombocytopenia ended dosing. Liver showed an ALT of 336 U/L against a reference of 17 to 78 on
+day 96, which resolved on treatment.
+
+This matters because `independent_mechanism.SCREEN` rejected lomustine on its **full-dose** canine
+neutropenia rate, and this is exactly the dose-backing-off pattern that made the best programme
+work in section 0e. Lomustine is non-tubulin, crosses the intact barrier, and is the **only agent
+in the entire screen with a canine brain-site outcome in this disease.** It is also not
+antigen-directed, so unlike a construct it can lift the binding route.
+
+`buildable.lomustine_programme()` adds it at the reduced dose:
+
+| Variant | Edge closes | Survivable | Both |
+|---|---|---|---|
+| Added to the best programme | 92.7% | 8.8% | 8.2% |
+| Added in place of mebendazole | 75.9% | 21.3% | 15.9% |
+
+So it does what was hoped on the kill side and fails the gate. The reason is the same one as
+everywhere else in this section: **no grade 3+ event rate has ever been published at 45 mg/m^2.**
+The load is swept from zero to the full-dose rate, and that sweep is what destroys survivability,
+not any measured harm. One dog ran nine months on it without a dose reduction.
+
+### Where this leaves the line
+
+The best programme is unchanged at 65% closes-and-survivable, all agents obtainable today. Three
+separate attempts to beat it failed for three different and now-documented reasons: an engineered
+construct cannot lift the route that binds the edge, antibody formats cannot reach the
+compartment, and the one agent with real brain-site evidence in this disease has no event rate at
+the dose that was actually tolerated. The ceiling is a documentation gap at reduced doses, sitting
+on one organ per programme, and it is the same gap in all three cases.
