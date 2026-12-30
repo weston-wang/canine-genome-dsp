@@ -934,3 +934,71 @@ contains the allogeneic graft and the weekly cytarabine arm. Rewriting that stor
 are what produced the canine cytarabine infusion trials and the liposomal subcutaneous data). **Axes searched:** mechanism and
 class, delivery route and formulation, dose and schedule, engineered constructs. Schedule remains the one axis with headroom
 that the model does not yet exploit: every agent is charged as though all of them run at once.
+
+## M.43 (2026-12-30) -- dose as a decision variable, and two structural assumptions tested instead of replaced
+
+The user: *"I think you are doing a naive brute force search approach the axes right now right? Should this be treated as a
+constrained numerical optimization problem, potentially using something like volterra to model drug and disease interactions
+across all axes, using something like markov chains to model latent and hidden disease states, etc."*
+
+He is right about the shape. Up to M.42 dose was not a variable: every agent was charged at full dose, and if an organ went over
+budget every agent on that organ was cut by the same factor. That is a feasibility repair, and it cannot move budget BETWEEN
+agents on one organ.
+
+**1. It is a linear program, and solving it moves the answer.** Kill is linear in dose and so is each organ load, so for a fixed
+agent set `lymphoma_optimization.dose_lp` solves: maximise t subject to t <= sum of (kill x dose) over the agents still covering
+route r, for every reachable r; sum of (load x dose) <= 1 for every organ; 0 <= dose <= 1.
+
+| what was solved | worst-route margin /day | budget holds in | note |
+|---|---|---|---|
+| enumerated programme (M.42, all-or-nothing) | +0.0093 | 100% of draws | 3 agents, all at full dose |
+| LP at the central estimate, whole catalogue | +0.0899 | **68.5%** | parks on the marrow constraint |
+| **LP with the budget required to hold in 90% of the space** | **+0.0736** | **98.5%** | 5 agents at mixed doses |
+
+The naive optimum is the failure the histiocyte line warned about: maximising at the central estimate leaves the answer sitting
+on the binding constraint, where any adverse draw breaks it. The chance-constrained form (each agent's load entered at the 90th
+percentile of its own posterior, which is conservative for a sum of independent draws) keeps 8x the enumerated margin while
+holding the budget in 98.5% of the sampled space. **The verdict moves: the programme to report is the chance-constrained one**
+-- cyclophosphamide at 62% of dose, the CD5+CD7 CAR-T at 78%, the T-cell add-back, the dTERT vaccine and oral cytarabine at full
+dose, death probability 0.0%. Note which classes that is: the vaccine and the oral drug, the two the user said were being
+dismissed too easily, both enter at full dose because they are cheap on the binding organ.
+
+**2. Shadow prices, which is what the optimizer is actually for.**
+
+- At the loads each trial supports, in the reported three-agent programme, **every organ's shadow price is zero** and every dose
+  sits at 1.0. The toxicity budget is NOT what limits that programme; coverage is. A marrow rescue or a bladder protectant buys
+  it nothing.
+- Over the whole catalogue the binding organ is **marrow**, priced at **0.064/day per unit of marrow budget** (T-cell) and
+  marrow plus immune at 0.041 and 0.152 (B-cell). So stem-cell support is worth about 0.032/day if it frees half the marrow
+  allowance -- which is more than the entire margin of the enumerated programme.
+- **The price of the mortality cap is almost nothing.** Relaxing the 10% death cap to 20%, which lets the allogeneic graft back
+  in, buys **+0.0082/day** in the T-cell line and **0.0** in the B-cell line. Tightening it to 5% costs 0.0 and 0.0085. The
+  transplant is not worth its mortality at any cap, and that is now a number rather than a judgement.
+
+**3. Lotka-Volterra would overbuild, and here is the count.** The reported programme carries 6 agents, and the escape ladder
+defines at least 4 competing subclones, so a Lotka-Volterra system needs about 36 agent-agent cross-effects, 16 clone-clone
+competition terms and 24 agent-clone selectivity terms: **about 76 coefficients, none measured in dogs**, for a verdict that
+currently rests on 3 measured kill rates. That trades one stated assumption for 76 invented constants, which is the failure this
+project spent the day removing. (The repository's `volterra.py` is a second-order Volterra series over spatial genomic tracks, a
+signal-processing object; it is not an ecological model and does not transfer.)
+
+**What was done instead, and it found something.** `lymphoma_structure.additivity_sweep` replaces addition with a one-parameter
+family: a route's combined kill is (sum of k_i^q)^(1/q), which is full addition at q = 1 and credits only the single strongest
+surviving agent at q = infinity. **This line's closure does depend on the kills adding, partly.** The chance-constrained
+programme gives +0.0736 at q = 1, +0.0014 at q = 2, and **-0.019 at winner-takes-all**; the break point is near q = 2. A search
+for a programme that closes with no additivity at all (`search_under_winner_takes_all`) gets to -0.015 (B-cell) and -0.019
+(T-cell) and no further: **no programme in the catalogue closes if only one agent per route is credited.** Stated as a
+requirement rather than an assumption: the combination must be worth at least about **1.4 to 1.5 times its strongest member** on
+the worst route, not the 2 times that full addition would give for two equal agents. That is the standard first-order
+expectation for agents with distinct mechanisms and non-overlapping resistance, which is what the coverage rule already enforces
+(two agents on one axis do not both survive an escape that defeats that axis), but it is now stated as the condition it is.
+
+**4. The Markov structure cannot change a closure verdict, and there is a proof, not an opinion.** Movement between compartments
+conserves cells, so in the sum of the compartment equations every transition term cancels: if every compartment declines, the
+total declines whatever the transition rates are. The exception is a compartment with NO killing term, and that is exactly the
+case this line already models exactly -- a dormant cell is untouched by a division-gated agent, so `core/lymphoma_dormancy.py`
+solves the awake/dormant 2x2 eigenvalue in closed form and sweeps the dwell time. `lymphoma_structure.latent_state_check` builds
+the three-compartment generator (awake / dormant / sanctuary) under the reported programme: kills are 0.328, 0.164 and 0.130 per
+day against a 0.0903 bar, **no compartment lacks a killing term**, and the dominant rate is **-0.0398/day at every dwell time
+from 1 to 100 days and every awake fraction from 0.05 to 0.40**. The rate is set by the brain compartment, the slowest one. So
+the latent states decide TIMING, not closure, and a hidden semi-Markov layer would add machinery without changing a verdict.

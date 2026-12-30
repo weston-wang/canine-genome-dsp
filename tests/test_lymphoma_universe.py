@@ -1865,3 +1865,78 @@ def test_the_verdict_is_discrete_routes_and_the_five_marks_are_kept_apart():
                                                      tox_scale=C.scale_vector(ratios, res["programme"]))["rows"]}
     assert rows["CD5 antigen loss / down-modulation (T-lineage CAR relapse)"] == RT.CLOSED
     assert rows["CD7 antigen loss (T-lineage CAR relapse)"] == RT.CLOSED
+
+
+def test_dose_is_a_decision_variable_and_the_optimum_must_survive_the_sweep():
+    """Section M.43. The LP over continuous doses beats the equal-cut repair where an organ binds, and its central-estimate
+    optimum parks on the binding constraint: that is why the chance-constrained form is what gets reported."""
+    from canine_dsp import lymphoma_corner_search as C
+    from canine_dsp import lymphoma_optimization as O
+    from canine_dsp import lymphoma_survivability as SV
+    from canine_dsp import lymphoma_unknowns_mc as M
+
+    prog = ["CD5 + CD7 dual-target CAR-T (canine binder) [buildable]", "autologous T-cell add-back after chemotherapy",
+            "cyclophosphamide"]
+    ratios = C.posterior_ratios("T")
+    at_posterior = O.dose_lp("T", prog, tox_scale=C.scale_vector(ratios, prog))
+    assert at_posterior["closed"]
+    assert all(v == 0.0 for v in at_posterior["organ_shadow_price_per_day"].values())   # no organ binds there
+    assert all(v == 1.0 for v in at_posterior["doses"].values())
+    doubled = O.compare_with_the_repair_rule("T", prog, tox_scale=2.0)                  # where an organ does bind
+    assert doubled["gain_per_day"] > 0.02
+    assert doubled["organ_shadow_price_per_day"]["IMMUNE_MEDIATED"] > 0.0
+
+    pool = [n for n in M.agent_pool("T") if n not in C.THEORETICAL and SV.death_probability([n]) <= 0.10]
+    naive = O.dose_lp("T", pool, tox_scale=C.scale_vector(ratios, pool))
+    cc = O.chance_constrained("T", pool, level=0.90)
+    assert naive["worst_margin"] > cc["worst_margin"] > 0.05
+    v_naive = O.verify_over_the_sweep("T", naive["doses"], n=300)
+    v_cc = O.verify_over_the_sweep("T", cc["doses"], n=300)
+    assert v_naive["share_inside_budget"] < 0.80                 # the central-estimate optimum is not robust
+    assert v_cc["share_inside_budget"] >= 0.90                   # the chance-constrained one is, by construction
+    assert v_cc["share_closed"] == 1.0
+
+
+def test_the_mortality_cap_is_cheap_and_the_graft_is_not_worth_its_mortality():
+    """Section M.43: the shadow price of the death cap, which is the one the death ledger made possible."""
+    from canine_dsp import lymphoma_optimization as O
+
+    priced = O.price_of_the_mortality_cap("T", caps=(0.10, 0.20))
+    assert priced[0.20]["worst_margin"] - priced[0.10]["worst_margin"] < 0.01
+    assert any("HCT" in n for n in priced[0.20]["agents"])       # relaxing to 20% is what lets the graft in
+    assert not any("HCT" in n for n in priced[0.10]["agents"])
+
+
+def test_closure_depends_on_partial_additivity_and_the_requirement_is_stated():
+    """Section M.43. Interaction coefficients are not fitted (about 76 of them, none measured); the assumption they would
+    replace is tested directly instead, and this line does NOT survive winner-takes-all."""
+    from canine_dsp import lymphoma_corner_search as C
+    from canine_dsp import lymphoma_optimization as O
+    from canine_dsp import lymphoma_structure as S
+    from canine_dsp import lymphoma_survivability as SV
+    from canine_dsp import lymphoma_unknowns_mc as M
+
+    pool = [n for n in M.agent_pool("T") if n not in C.THEORETICAL and SV.death_probability([n]) <= 0.10]
+    doses = {k: v for k, v in O.chance_constrained("T", pool, level=0.90)["doses"].items() if v > 1e-6}
+    sweep = S.additivity_sweep("T", doses)["worst_margin_by_combination_rule"]
+    assert sweep["q=1"] > 0 and sweep["winner-takes-all"] < 0
+    assert sweep["q=1"] >= sweep["q=2"] >= sweep["winner-takes-all"]        # monotone in the exponent, as it must be
+    assert S.search_under_winner_takes_all("T")["closes_without_additivity"] is False
+
+
+def test_the_latent_states_decide_timing_not_closure():
+    """Section M.43: transitions conserve cells and cancel in the sum, so the chain cannot flip a verdict unless a compartment
+    has no killing term at all. Checked on the three-compartment generator."""
+    from canine_dsp import lymphoma_corner_search as C
+    from canine_dsp import lymphoma_optimization as O
+    from canine_dsp import lymphoma_structure as S
+    from canine_dsp import lymphoma_survivability as SV
+    from canine_dsp import lymphoma_unknowns_mc as M
+
+    pool = [n for n in M.agent_pool("T") if n not in C.THEORETICAL and SV.death_probability([n]) <= 0.10]
+    doses = {k: v for k, v in O.chance_constrained("T", pool, level=0.90)["doses"].items() if v > 1e-6}
+    chk = S.latent_state_check("T", doses)
+    assert chk["compartments_with_no_killing_term"] == []
+    assert chk["verdict_unchanged"]
+    assert len(set(chk["dominant_rate_by_sweep"].values())) == 1            # invariant to dwell time and awake fraction
+    assert chk["per_compartment_kill_per_day"]["sanctuary"] > chk["growth_per_day"]
