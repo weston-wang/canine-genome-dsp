@@ -243,3 +243,63 @@ FINAL_VERDICT = (
     "toxicity data, so its load is swept. That is the honest state: the corner closes on a "
     "buildable agent whose parts are demonstrated, not on one that exists as a product."
 )
+
+
+# ---------------------------------------------------------------------------
+# Re-derivation of the unmeasured side-effect load (2026-12-30, same day).
+# A flat sweep over an unmeasured rate is not neutral: it lets an agent that has
+# never been dosed score as though its rate might be near zero. Replaced with a
+# derivation, following the histiocyte line.
+# ---------------------------------------------------------------------------
+
+DERIVED_LOAD_METHOD = {
+    "anchor": "no safety data exist for this agent in any species, so the CLASS AT ITS MAXIMUM "
+              "TOLERATED DOSE is used, and labelled a class assumption, not a measurement. The "
+              "3+3 rule defines that dose as the one with at most 1 dose-limiting event in 6, so "
+              "the per-cycle rate is a Beta posterior on 1 of 6 (mean 0.25).",
+    "dose_response": "the rate at a reduced dose is the same tolerance distribution read at "
+                     "lower exposure: a probit on log dose through the anchor, with only the "
+                     "slope swept, 0.5 to 2.0 probit units per halving.",
+    "projection": "chronic dosing is many cycles, so the whole-course load is "
+                  "1 - (1 - rate)^(days/28).",
+    "efficacy_at_reduced_dose": "kill scales linearly with dose fraction. Most agents show "
+                                "diminishing returns, so a linear reading understates the kill "
+                                "at reduced dose and is conservative for a closure claim.",
+}
+
+DERIVED_LOAD_RESULT = {
+    "at_full_dose": "chronic dosing at the class's maximum tolerated dose gives a whole-course "
+                    "load of 0.89 over 12 months and 0.94 over 18. It stays within the 0.33 "
+                    "limit in under 2% of draws. The agent cannot be given at that dose.",
+    "tolerable_dose": "median 44% of the maximum tolerated dose over 18 months "
+                      "(10th-90th: 22% to 70%), which halves the kill.",
+    "corner_cleared": {"flat sweep (withdrawn)": 0.962, "derived, 12 months": 0.590,
+                       "derived, 18 months": 0.675},
+    "whole_space_cleared": {"flat sweep (withdrawn)": 0.994, "derived, 12 months": 0.926,
+                            "derived, 18 months": 0.946},
+}
+
+# The dose the budget forces costs half the kill, so a second agent on a FREE organ buys more
+# than pushing this one. The PSMA radioligand failed alone at 0.61 of growth, but its organ
+# (marrow) is unused and its rate is anchored in a randomised human trial and a canine
+# dose-escalation study.
+ADDING_THE_RADIOLIGAND = {
+    "why": "budget, not potency, is the binding constraint once the load is derived.",
+    "marrow_whole_course_with_it": 0.203,
+    "corner_cleared": 0.780,
+    "whole_space_cleared": 0.964,
+    "overlap": "the radioligand's contribution is discounted 50-100% for overlap with the other "
+               "agent and pro-rated over its 36-week dosing window.",
+}
+
+REVISED_VERDICT = (
+    "Deriving the unmeasured load instead of sweeping it flat costs five points and the corner no "
+    "longer closes outright. At the class's maximum tolerated dose, chronic dosing breaks the "
+    "whole-course limit in 98% of draws; the budget forces about 44% of that dose, which halves "
+    "the kill. The corner goes to 0.675 cleared and the whole space to 0.946, against 0.962 and "
+    "0.994 under the flat sweep. Adding the PSMA radioligand, which failed on its own rate but "
+    "sits on an unused organ with an anchored safety record, lifts those to 0.780 and 0.964. So "
+    "the honest figure is 96%, not 99%, and about a fifth of the corner is still open: the "
+    "closure rests on an agent with no safety anchor in any species, dosed at a fraction the "
+    "budget allows."
+)

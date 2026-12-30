@@ -1419,3 +1419,37 @@ PMID 39319370). Culture viability only, so no rate; carried as a candidate secon
 **Flag, not used:** a 2026 Chinese-language report of MGMT expression in canine hemangiosarcoma
 cell lines as a temozolomide-resistance mechanism. Primary source not found on PubMed. If it
 holds it weakens route 8's brain-chemotherapy leg. Korean search found only case reports.
+
+### Re-derivation of the unmeasured load, and the revised figure (2026-12-30)
+
+A flat sweep over an unmeasured side-effect rate is generous, not neutral: it lets an agent that
+has never been dosed score as though its rate might be near zero. The 0.994 above used one, so it
+is withdrawn.
+
+**Derivation.** No safety data exist for the inhibitor in any species, so the class at its
+maximum tolerated dose is the anchor, labelled a class assumption. The 3+3 rule defines that dose
+as at most 1 dose-limiting event in 6, giving a Beta posterior on 1 of 6 (mean 0.25 per cycle).
+The rate at a reduced dose is the same tolerance distribution read at lower exposure: a probit on
+log dose through that anchor, with only the slope swept (0.5 to 2.0 probit units per halving).
+Chronic dosing is many cycles, so the whole-course load is 1 - (1 - rate)^(days/28). Kill scales
+linearly with dose fraction, which understates it and so is conservative here.
+
+**Result.** At full dose the whole-course load is 0.89 over 12 months and 0.94 over 18, within
+the 0.33 limit in under 2% of draws: the agent cannot be given at that dose. The budget forces a
+median 44% of it (10th-90th: 22% to 70%), halving the kill.
+
+| | corner cleared | whole space |
+|---|---|---|
+| flat sweep (withdrawn) | 0.962 | 0.994 |
+| derived, 12 months | 0.590 | 0.926 |
+| derived, 18 months | 0.675 | 0.946 |
+| derived, 18 months, plus the PSMA radioligand | 0.780 | 0.964 |
+
+**Why the radioligand comes back.** Once the load is derived, budget rather than potency is the
+binding constraint. The radioligand failed on its own rate (0.61 of growth) but its organ, marrow,
+is unused at 0.20 with it added, and its rate is anchored in a randomised human trial and a canine
+dose-escalation study. Its contribution is discounted 50-100% for overlap and pro-rated over its
+dosing window.
+
+**Honest state.** 96%, not 99%. About a fifth of the corner stays open, and the closure rests on
+an agent with no safety anchor in any species, dosed at the fraction the budget allows.
