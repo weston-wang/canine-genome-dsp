@@ -768,6 +768,14 @@ combination. Every grade above is DERIVED or TRANSFERRED.
 
 ## Published reports
 
+**Flow diagram (2026-12-30): `https://claude.ai/artifact/VQvfLuFnhMPiupmGQnQPUN` — "Spleen
+escape-to-closure map".** Built at the user's request: *"Build me a flow diagram for each of the 3 that
+shows how each escape gets properly modeled and then closed with real medicine, including future
+looking ones."* One phone-readable page: a route-to-treatment map, the three places it is not fully
+closed, one card per route (modeled as, closed by, strength of evidence), five forward-looking
+treatments not yet counted, and the order the combination runs in. It is a view of
+`hsa_coverage_verification` and the conjunction; if either changes, regenerate it rather than edit it.
+
 **One report. `https://claude.ai/artifact/UwM7n4AnygB5d9wPKr5efx` — "The Splenic Ledger".**
 
 Consolidated 2026-10-03 at the user's instruction: *"Are there multiple final artifacts? If so
