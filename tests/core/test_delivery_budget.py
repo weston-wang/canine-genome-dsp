@@ -84,3 +84,43 @@ def test_the_corner_requirement_is_stated_as_four_conditions():
     w = db.WHAT_THE_CORNER_WOULD_TAKE
     assert "neither marrow, nor liver, nor brain" in w["requirement"]
     assert "not selective" in w["the_structural_problem"]
+
+
+def test_the_oral_route_is_charged_nothing_for_a_procedure():
+    assert db.procedure_load("oral, systemic (the current best programme)",
+                             random.Random(1)) == 0.0
+
+
+def test_the_implant_is_charged_more_than_the_transcranial_route():
+    imp = db.procedure_load("implanted multi-emitter ultrasound, re-sonicated each cycle",
+                            random.Random(3))
+    tc = db.procedure_load("transcranial focused ultrasound, volumetric, no implant",
+                           random.Random(3))
+    assert imp > tc
+
+
+def test_anaesthesia_accumulates_over_sessions():
+    one = db.procedure_load("transcranial focused ultrasound, volumetric, no implant",
+                            random.Random(5), sessions=1)
+    many = db.procedure_load("transcranial focused ultrasound, volumetric, no implant",
+                             random.Random(5), sessions=12)
+    assert many > one
+
+
+def test_charging_the_procedure_reverses_the_two_ultrasound_routes():
+    tc = db.with_the_procedure_charged(
+        "transcranial focused ultrasound, volumetric, no implant", n=2500)
+    imp = db.with_the_procedure_charged(
+        "implanted multi-emitter ultrasound, re-sonicated each cycle", n=2500)
+    oral = db.with_the_procedure_charged(
+        "oral, systemic (the current best programme)", n=2500)
+    assert tc["closes_and_survivable"] > oral["closes_and_survivable"]
+    assert imp["closes_and_survivable"] < oral["closes_and_survivable"]
+
+
+def test_the_charged_figure_is_below_the_uncharged_one():
+    charged = db.with_the_procedure_charged(
+        "transcranial focused ultrasound, volumetric, no implant", n=2500)
+    uncharged = db.regate_with_route(
+        "transcranial focused ultrasound, volumetric, no implant", "exposure", n=2500)
+    assert charged["closes_and_survivable"] < uncharged["closes_and_survivable"]

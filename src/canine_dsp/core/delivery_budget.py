@@ -594,3 +594,130 @@ def _convection(duty: float, n: int, seed: int) -> dict:
         both += e_ok and t_ok
     return {"edge_closes": round(closes / n, 3), "survivable": round(tol / n, 3),
             "closes_and_survivable": round(both / n, 3)}
+
+
+#: What a delivery procedure costs on the toxicity budget. The Spleen line reached this first and
+#: it applies here unchanged: a local route is not a free dose increase, it substitutes a
+#: procedural hazard for a systemic one, and an uncharged procedure is the same generous-prior
+#: error as an unmeasured event rate swept flat. Sections 0h and 0i charged nothing, so their
+#: figures were overstated. These are the real numbers.
+PROCEDURE_RATES = {
+    "anaesthesia per session, dog": (0.0005, 0.0133),
+    "barrier-opening grade 3, no implant": (0.0, 0.30),
+    "implant grade 3 procedure-related, per patient": (0.21, 0.39),
+    "implant wound infection": (0.061, 0.061),
+}
+
+PROCEDURE_SOURCES = {
+    "anaesthesia": "CEPSAF, 98,036 dogs: anaesthetic and sedation-related death 0.17% overall "
+                   "(1 in 601), 0.05% in healthy dogs and 1.33% (1 in 75) in SICK dogs, ASA 3 to "
+                   "5 (PMID 18466167). A dog with a brain tumour on multi-agent therapy is ASA 3 "
+                   "or worse, so the sick-dog figure is the one that applies. Note this is DEATH, "
+                   "charged against a budget defined on serious events, which is generous to the "
+                   "procedure rather than harsh.",
+    "no implant": "Transcranial MR-guided focused ultrasound, 6 patients, 145 barrier-disruption "
+                  "trials over 6 cycles at the same targets: no imaging changes related to the "
+                  "disruption and no clinical adverse effects (PMID 31899873). Zero of 6 patients "
+                  "is weak evidence, so the rate is swept from zero to 30% rather than taken as "
+                  "zero.",
+    "implant": "Nine-emitter implanted device, 33 patients, 90 monthly sonications: grade 3 "
+               "procedure-related events were pre-syncope 3, fatigue 1, WOUND INFECTION 2 and "
+               "pain at device connection 7, so 13 grade 3 procedure-related events across 33 "
+               "patients (PMID 38396134). Taken as a per-patient rate of 21% to 39% depending on "
+               "how many patients had more than one.",
+}
+
+#: Sessions over the whole course. Six monthly cycles is what both device trials ran.
+SESSIONS = 6
+
+
+def procedure_load(route_name: str, rng: random.Random, sessions: int = SESSIONS) -> float:
+    """The procedural load a route incurs over the whole course."""
+    if route_name.startswith("oral"):
+        return 0.0
+    per_session = rng.uniform(*PROCEDURE_RATES["anaesthesia per session, dog"])
+    cumulative_anaesthesia = 1.0 - (1.0 - per_session) ** sessions
+    if "implanted multi-emitter" in route_name:
+        p = rng.uniform(*PROCEDURE_RATES["implant grade 3 procedure-related, per patient"])
+    elif "transcranial" in route_name:
+        p = rng.uniform(*PROCEDURE_RATES["barrier-opening grade 3, no implant"])
+    elif "depot" in route_name or "convection" in route_name:
+        # A craniotomy or a catheter placement, charged as one implant-grade procedure.
+        p = rng.uniform(0.05, 0.39)
+    elif "intrathecal" in route_name:
+        p = 1.0 / 112.0  # about 1 complication in 112 in dogs and cats
+    else:
+        p = rng.uniform(0.05, 0.30)
+    combined = 1.0 - (1.0 - cumulative_anaesthesia) * (1.0 - p)
+    return sv.load_from_rate(min(combined, 0.98))
+
+
+def with_the_procedure_charged(route_name: str, spend: str = "exposure", n: int = 8_000,
+                               seed: int = 7, sessions: int = SESSIONS) -> dict:
+    """Section 0h re-run with the route paying its own way on the budget."""
+    import math as _m
+
+    from . import buildable as bl
+    from . import catalogue as _cat
+    from . import edge_monte_carlo as emc
+    from . import independent_mechanism as im
+    from . import potency_model as pm
+    from . import pulsed_kill as pulsed
+    from .catalogue import PARENCHYMA
+
+    route = ROUTES_BY_NAME[route_name]
+    rng = random.Random(seed)
+    pri = {p.name: p for p in emc.PRIORS}
+    closes = tol = both = 0
+    procedural_failures = 0
+    for _ in range(n):
+        gain = route.effective_gain(rng)
+        dose_ratio = 1.0 if spend == "exposure" else min(
+            1.0, route.dose_ratio_for_equal_exposure(rng))
+        kp = pri["kp_uu"].draw(rng)
+        kill = pulsed.draw_kill_rate("weekly, every week of the cycle", rng) * kp
+        _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
+        ic50 = 10 ** (_m.log10(rng.choice(pm.MEBENDAZOLE_CANINE_GLIOMA_NM))
+                      + rng.gauss(0.0, pm.ASSAY_NOISE_SD) + rng.gauss(0.0, pm.LINEAGE_SD))
+        csf = (_m.exp(rng.uniform(_m.log(lo), _m.log(hi))) / 24.0 / pm.MEBENDAZOLE_MW * 1000
+               * gain * dose_ratio)
+        kill += _m.log(1 + csf * kp / ic50) / 3.0
+        other = pri["other_agents_scale"].draw(rng)
+        e_ok = min(bl._margins(PARENCHYMA, kill, 0.0, _cat.GROWTH_PER_DAY, other)) > 0
+
+        k = rng.uniform(*sv.INTERACTION_RANGE)
+        loads: dict = {}
+        counts: dict = {}
+        src: list = []
+        for a in ("dordaviprone 625 mg weekly", "anti-PD-1 (gilvetmab)", "liposomal clodronate"):
+            src.extend(sv.LOADS[a])
+        beta = rng.uniform(*dr.BETA_RANGE)
+        for ld in sv.LOADS["mebendazole 100 mg/kg/day"]:
+            if ld.organ is Organ.HEPATIC:
+                p = dr.rate_at_dose(4 / 15, max(dose_ratio, 1e-4) * 0.5, beta)
+                src.append(sv.Load(Organ.HEPATIC, p, p, "derived", "section 0g probit"))
+            else:
+                src.append(ld)
+        src.extend(im.MARIZOMIB_LOADS)
+        for ld in src:
+            loads[ld.organ] = loads.get(ld.organ, 0.0) + ld.draw(rng)
+            counts[ld.organ] = counts.get(ld.organ, 0) + 1
+        loads[Organ.PROCEDURAL] = (loads.get(Organ.PROCEDURAL, 0.0)
+                                   + procedure_load(route_name, rng, sessions))
+        counts[Organ.PROCEDURAL] = counts.get(Organ.PROCEDURAL, 0) + 1
+        over = [o for o, v in loads.items() if v * (k if counts[o] > 1 else 1.0) > 1.0]
+        t_ok = not over
+        if over == [Organ.PROCEDURAL]:
+            procedural_failures += 1
+        closes += e_ok
+        tol += t_ok
+        both += e_ok and t_ok
+    return {"route": route_name, "spend": spend, "sessions": sessions,
+            "edge_closes": round(closes / n, 3), "survivable": round(tol / n, 3),
+            "closes_and_survivable": round(both / n, 3),
+            "fails_on_the_procedure_alone": round(procedural_failures / n, 3)}
+
+
+def how_many_sessions_the_budget_affords(route_name: str, n: int = 6_000) -> list[dict]:
+    return [with_the_procedure_charged(route_name, "exposure", n, sessions=s)
+            for s in (1, 2, 3, 4, 6, 8, 12)]

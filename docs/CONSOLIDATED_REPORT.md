@@ -912,6 +912,77 @@ statement this line has produced.
 
 ---
 
+---
+
+## 0j. The route pays its own way
+
+Sections 0h and 0i charged the delivery route nothing on the toxicity budget, which is the same
+generous-prior error diagnosed in section 0g, in a different place. The Spleen line reached this
+first and its lesson applies here unchanged: **a local route is not a free dose increase, it
+substitutes a procedural hazard for a systemic one**, and the budget has to be charged for a
+procedure exactly as it is charged for a drug. The figures in 0h and 0i were therefore overstated.
+
+### What a procedure actually costs
+
+| Charge | Rate | Source |
+|---|---|---|
+| Anaesthesia, per session, sick dog | **1.33%** death (1 in 75); 0.17% overall, 0.05% healthy | CEPSAF, 98,036 dogs (PMID 18466167) |
+| Barrier opening, no implant, grade 3 | 0 of 6 patients over 145 disruption trials, swept 0 to 30% | Transcranial MRgFUS, 6 cycles at the same targets, no imaging changes and no clinical adverse effects (PMID 31899873) |
+| Implant, grade 3 procedure-related | **21 to 39%** per patient | 13 grade 3 procedure-related events in 33 patients: pre-syncope 3, fatigue 1, wound infection 2, pain at device connection 7 (PMID 38396134) |
+| Implant wound infection | 6.1% (2 of 33) | same |
+
+A dog with a brain tumour on multi-agent therapy is ASA 3 or worse, so the sick-dog anaesthesia
+figure is the one that applies, and it compounds across sessions. Note that this charge is
+**death**, scored against a budget defined on serious events, which is generous to the procedure
+rather than harsh. These findings are from PubMed.
+
+### Re-running with the procedure charged
+
+Six sessions, which is what both device trials ran:
+
+| Route | Edge closes | Survivable | Closes and survivable | Fails on the procedure alone |
+|---|---|---|---|---|
+| **Transcranial volumetric ultrasound, no implant** | 95.8% | 98.0% | **93.9%** | 1.6% |
+| Oral, systemic (no procedure) | 81.3% | 99.8% | 80.4% | 0.0% |
+| Implanted depot at the resection margin | 94.7% | 74.8% | 68.5% | 24.8% |
+| **Implanted multi-emitter ultrasound** | 95.8% | 53.0% | **50.8%** | 46.6% |
+
+**Charging the procedure reverses the ranking of the two ultrasound routes, which were tied at
+95.3% when it was free.** The implanted device now loses outright and falls well below doing
+nothing, because its 21 to 39% grade 3 procedure-related rate takes a third of the budget before
+any drug is given, and that cost is incurred at implantation whether one session follows or twelve.
+
+### How many sessions the budget affords
+
+| Sessions | No implant | Implanted device |
+|---|---|---|
+| 1 | 95.4% | 63.3% |
+| 2 | 95.4% | 60.9% |
+| 4 | 95.4% | 55.7% |
+| **6** | **93.9%** | 50.8% |
+| 8 | 91.5% | 45.3% |
+| 12 | 85.9% | 34.0% |
+
+The non-implant route is free up to four sessions and still ahead at twelve. The implanted one is
+behind the oral baseline at one session and never recovers. This is the opposite shape to the
+Spleen line's result, where only two sessions fitted inside the budget, and the reason is the
+difference in the procedures themselves: transcranial sonication has no wound, no device and no
+vessel access, so its only compounding cost is the anaesthetic.
+
+### The corrected headline
+
+**93.9% of the joint space closes and is survivable**, on a route obtainable for a dog today, with
+every agent obtainable today, the toxicity gate hard, and the procedure paying its own way over six
+sessions. That is down from the 95.3% reported in section 0h, and the correction also disqualifies
+the implanted variant that section had treated as equivalent.
+
+What section 0i named as the irreducible corner is unchanged by this, because the procedural charge
+falls on survivability and the corner is an edge failure. The remaining 4.2% at six sessions is
+still the high tail of the canine potency transfer, plus 1.6% that now fails on the procedure
+alone.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |
