@@ -1453,3 +1453,86 @@ dosing window.
 
 **Honest state.** 96%, not 99%. About a fifth of the corner stays open, and the closure rests on
 an agent with no safety anchor in any species, dosed at the fraction the budget allows.
+
+## The delivery axis, searched in five languages (2026-12-30)
+
+Wes's instruction: "look at different classes of drugs, delivery methods, etc". Delivery was the
+one axis never worked on this line, and it is the right lever to reach for, because after the
+derived-load correction the binding constraint is the whole-course toxicity budget rather than
+potency: the budget holds the closing agent to a median 44% of its maximum tolerated dose, which
+halves its kill. A route that puts drug at the disease without putting it through the whole dog
+should buy that dose back.
+
+Module `hsa_delivery`, tests in `tests/test_hsa_delivery.py`.
+
+**Axes searched for this corner, to date.** Drug class and mechanism (`hsa_horizon.CORNER_SCREEN`,
+15 agents and classes). Engineered constructs (`hsa_buildable.CANDIDATES`, five, plus two late
+ones). Dose and schedule (`hsa_horizon.grid`/`search`, 240 schedules; plus the derived-dose probit
+in `hsa_buildable`). Delivery, here. **Languages:** English, Japanese, Chinese, Korean and German.
+German was added because the autopsy literature on this tumour is old and German; it supplied the
+metastatic-pattern source.
+
+**Two routes came from the Asian-language searches and would have been missed otherwise.** The
+canine pharmacokinetics of drug-eluting-bead chemoembolization are Japanese (Yamaguchi University;
+Nakasumi 2022, PMID 34866073, 10.1292/jvms.21-0396): after DEB-TACE with cisplatin, drug was **not
+detectable in peripheral veins in any of four dogs**, and only in traces after plain hepatic
+arterial infusion. The one report of chemoembolization applied to **this tumour type in a dog** is
+Korean (Chungbuk National University; Kim 2025, PMID 39906045, 10.3389/fvets.2024.1505671):
+carboplatin and gelfoam for a nasal hemangiosarcoma, tumour shrinkage sustained at 1, 3, 7 and 10
+months, no reperfusion of the embolized vessels, no significant complication. That is a measured
+effect on the right tumour type, in one dog, at a different site.
+
+**What the axis genuinely adds, and it is not nothing.** Near-zero systemic cost is *measured* in
+dogs rather than inferred. This is the only lever found anywhere on this line that adds kill
+without spending an organ axis, which is exactly the shape the budget-bound problem calls for.
+
+**Why it still does not close the corner.** Three reasons, in order of how hard they are to argue
+with.
+
+1. **Exposure.** The route substitutes a procedural hazard for the systemic load, and that hazard
+   is measured in dogs: 16 dogs, 27 DEB-TACE treatments, major complication after 3 of 27 (11%)
+   and treatment-caused death after 2 of 27 (7%), with stable disease or partial response in 85%
+   and median survival 337 days (Rogatko 2021, PMID 33955600, 10.1111/jvim.16109). Carried as a
+   Beta posterior, that is 0.138 major and 0.103 fatal per session. Against the same 0.33
+   whole-course budget every other agent is scored on, **two sessions** fit. Beads elute over
+   weeks, so two sessions supply **56 days** of exposure against the **540 days** the corner
+   requires: 10% of it. The verdict is scored against the grade ≥3 budget on purpose, because that
+   budget has a derivation; the mortality cap of 0.05 in the module is *stated, not derived*, and
+   nothing turns on it. Per rule 15, the direction of the transfer is recorded: both deaths
+   followed embolization of a large non-resectable liver tumour, so 0.103 is a **ceiling** on the
+   adjuvant rate, not the rate.
+2. **Geometry.** A catheter reaches one arterial bed; a cavity reaches one set of surfaces. This
+   tumour spreads haematogenously, which is what the German autopsy series of 321 canine
+   angiosarcomas among 13,869 autopsies reports (Geisel 1986, PMID 3764885, no DOI). The corner is
+   a statement about a **rate** held over a disseminated clone, so covering a compartment does not
+   change whether the agent out-paces growth outside it. Cutting burden shortens time to extinction
+   only where the margin is already positive, and inside the corner it is not.
+3. **It has been tried in this disease.** Intraperitoneal pegylated liposomal doxorubicin in 14
+   dogs with this tumour did not prevent intra-abdominal recurrence and all died with hepatic
+   metastases (Sorenmo 2007, PMID 18196746, 10.1892/06-214.1). Reformulating the drug to change
+   where it goes was tested randomised in 34 dogs and gave survival equal to the plain drug (Teske
+   2011, PMID 22077409, 10.1111/j.1476-5829.2011.00266.x). Both are measured negatives in the right
+   disease, not missing numbers.
+
+**Intracavitary delivery, bounded rather than dismissed.** It works, and the canine numbers put a
+ceiling on it. In 12 dogs with carcinomatosis, sarcomatosis or mesothelioma, intracavitary
+carboplatin and mitoxantrone was well tolerated with median survival 332 days against 25 untreated
+(Charney 2005, PMID 19754772, 10.1111/j.1476-5810.2005.00075.x). In 34 dogs with mesothelioma
+treated through a port, response was 37% at three weeks falling to 24% at fifteen, with 22% alive
+at one year (Moberg 2022, PMID 34647420, 10.1111/vco.12777). The route controls disease on a
+surface; it does not clear it.
+
+**A depot at the margin does not apply here**, for a mechanistic reason rather than for want of
+data: the primary leaves whole at splenectomy and the spread is blood-borne, so there is no margin
+for a depot to hold.
+
+**Effect on the headline: none.** The corner stands where the derived-load correction left it,
+0.780 of the corner cleared and 0.964 of the whole space, with about one fifth of the corner open.
+`corner_with_local_delivery(h)` shows the most this axis could ever add, if a dog's residual
+disease sat entirely inside one catheterisable bed: the ceiling is 0.962 of the corner at h = 1,
+and no canine per-site distribution with percentages was found, so h is swept. It gates only the
+size of this benefit and no closure claim rests on it.
+
+**Where this lands.** Chemoembolization goes into the record as a **salvage option with real canine
+numbers behind it**, for a dog that relapses with disease dominated by one arterial bed, and not as
+part of the closure programme.
