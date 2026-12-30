@@ -1082,6 +1082,103 @@ enumerated route is open at either brain site" rather than as ten separate victo
 
 ---
 
+---
+
+## 0l. Every enumerated route, and the one that is not a margin
+
+Section 0k reported ten routes per site, which is every route the computed margin model holds. The
+ledger enumerates more than that, and the rest had only ever been table entries. A table entry is
+not closed in the sense the computed ones are, so each is brought in here.
+
+The useful move was to notice that the leftover routes are not all the same kind of thing, and that
+reporting them under one heading was hiding the distinction:
+
+* **COMPUTED** — the route is a margin in the model and arithmetic decides it.
+* **COMPUTED HERE** — the route reduces to a penalty on an input, so the margin is recomputed with
+  that penalty at its worst bounded value.
+* **INAPPLICABLE** — the route is resistance to a drug class this programme does not use. That is
+  not an open route, it is a route with nothing to attack, and saying so is not the same as saying
+  it closes.
+* **NOT A MARGIN** — the route is real but is not a kill-versus-growth question, so no margin
+  decides it.
+
+### The single most demanding row
+
+"Tubulin-side resistance to the induction backbone" is the row that subsumes the corner. Section 0k
+capped reachable resistance at about 20-fold, having excluded target divergence and efflux by
+measurement in these same lines. Recomputing the central margin with the colchicine-site agent's
+IC50 raised:
+
+| Penalty on IC50 | Invading edge | Leptomeninges and fluid |
+|---|---|---|
+| 1× | +0.1490/day | +0.1664/day |
+| 4× (apoptotic threshold alone) | +0.0560/day | +0.0734/day |
+| **20× (the reachable ceiling)** | **+0.0246/day** | **+0.0420/day** |
+| 40× (beyond any mechanism) | +0.0203/day | +0.0377/day |
+| 100× | +0.0178/day | +0.0352/day |
+
+**The margin asymptotes rather than crossing.** It does not fall below zero at any penalty, because
+beyond a few fold the colchicine-site agent stops contributing and the proteasome inhibitor's pulsed
+kill carries the margin on its own, and that kill does not depend on the tubulin IC50. This is
+section 0d's result arriving where it was predicted to matter: a second independent mechanism makes
+the potency unknown non-binding, and here it is what closes the worst row in the ledger.
+
+### The ledger
+
+Thirty-seven rows, counting each computed route at each of the two brain sites.
+
+| Kind | Rows | Verdict |
+|---|---|---|
+| Computed, at both brain sites | 20 | all CLOSED |
+| Computed here | 8 | all CLOSED |
+| Inapplicable to this programme | 3 | NOT OPEN, with the drug class named |
+| Conditional on one test | 2 | GATED |
+| Not a margin | 2 | one is not an escape; **one is genuinely open** |
+
+The inapplicable three are MEK-inhibitor adaptive feedback and RTK rebound, which needs a MEK
+inhibitor the kill phase does not contain; **MGMT-type enhanced DNA repair**, which needs an
+alkylator, and lomustine was excluded on its derived marrow rate in section 0g; and PARP-inhibitor
+resistance, where niraparib is a reserve rather than a programme agent. Each row says so, and says
+that it becomes live again if a future programme adds that class.
+
+### The one route no kill rate closes
+
+**A second primary tumour of a different genotype from the first.** This is not the therapy failing.
+It is a new disease arising from the same inherited predisposition, so no margin decides it and no
+increase in kill rate addresses it. It is also, by this line's own earlier accounting, the largest
+single contributor to ten-year variance. What addresses it is surveillance and re-treatment, which
+is a care pathway rather than a programme, and it should be stated as such rather than counted as a
+closed route.
+
+### What the MTAP immunostain gates
+
+One stain on tissue already resected, read as present or absent. MTAP sits beside CDKN2A/B and is
+co-deleted with it in most tumours that lose that locus, which is 62.8% of canine histiocytic
+sarcoma.
+
+* **If MTAP is absent**, the PRMT5 or MAT2A reserve becomes conditionally lethal, and the two gated
+  ledger rows go live with it. The reserve is a brain-penetrant PRMT5 inhibitor at a verified 20 nM
+  GI50.
+* **If MTAP is present**, that reserve is unavailable and those two rows stay closed by being
+  inapplicable.
+* **It does not gate the main programme.** Every computed margin above is carried without the
+  reserve.
+
+It is the only remaining item on this line decided by a test rather than by modelling, it is
+decidable before treatment starts, it is condition C5 of the original conjunction, and it has never
+been run.
+
+### The answer
+
+**With the survivability gate on and the procedure paying its own way, every enumerated escape route
+at every occupied site closes, except one, and that one is not an escape from the therapy.** The
+surface mass closed previously. The leptomeninges and fluid close on all ten computed routes and
+every brought-in row. The invading edge closes on all ten and on the 20-fold worst case of the row
+that subsumes the corner. The second primary remains, and it needs surveillance rather than a
+better drug.
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |

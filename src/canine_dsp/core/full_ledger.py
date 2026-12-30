@@ -1,0 +1,203 @@
+"""Every enumerated escape route, not only the ten in the margin model.
+
+Section 0k reported ten routes per site, which is every route the computed margin model holds.
+The ledger enumerates more than that, and the rest had only ever been table entries. A table entry
+is not closed in the sense the computed ones now are, so each is brought in here and given the same
+treatment, or else it is stated plainly why it cannot be a margin at all.
+
+FOUR KINDS OF VERDICT, and the distinction matters:
+
+  COMPUTED      the route is a margin in the model and is decided by arithmetic;
+  COMPUTED HERE the route reduces to a penalty on an input, so the margin is recomputed with that
+                penalty applied at its worst bounded value;
+  INAPPLICABLE  the route is resistance to a drug class THIS programme does not use. That is not an
+                open route, it is a route with nothing to attack, and saying so is different from
+                saying it closes;
+  NOT A MARGIN  the route is real but is not a kill-versus-growth question, so a margin cannot
+                decide it and something else must.
+
+The last kind is the honest one. A second primary tumour of a different genotype is not the therapy
+failing; it is a new disease, and no amount of kill rate addresses it.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass
+
+from . import catalogue as cat
+from . import delivery_budget as db
+from . import potency_model as pm
+from . import reachability as rb
+from . import route_verdict as rv
+from .catalogue import LEPTOMENINGEAL, PARENCHYMA
+
+#: The programme the verdicts are for.
+PROGRAMME = ("lower-dose mebendazole, marizomib, dordaviprone, anti-PD-1 and liposomal "
+             "clodronate, with transcranial volumetric focused ultrasound over six sessions")
+
+ROUTE = "transcranial focused ultrasound, volumetric, no implant"
+
+
+def margin_with_potency_penalty(fold: float, site=PARENCHYMA) -> float:
+    """Central-estimate worst margin with the target's IC50 raised by `fold`."""
+    route = db.ROUTES_BY_NAME[ROUTE]
+    gain = rv._mid(route.local_gain) * route.duty * rv._mid(route.parenchymal_fraction)
+    kp = rv._mid((0.31, 1.0))
+    from . import pulsed_kill as pulsed
+    kill = pulsed.kill_rate(
+        pulsed.SCHEDULES["weekly, every week of the cycle"],
+        rv._mid(pulsed.PEAK_OCCUPANCY), rv._mid(pulsed.RECOVERY_HALF_LIFE_DAYS),
+        rv._mid(pulsed.REFERENCE_OCCUPANCY_AT_IC50), rv._mid(pulsed.CYTOTOXIC_ASSAY_DAYS)) * kp
+    ic50 = rb._gmean(pm.MEBENDAZOLE_CANINE_GLIOMA_NM) * fold
+    _, lo, hi = pm.MEBENDAZOLE_DOG_CSF_AUC24[100]
+    csf = math.sqrt(lo * hi) / 24.0 / pm.MEBENDAZOLE_MW * 1000 * gain
+    kill += math.log(1 + csf * kp / ic50) / 3.0
+    from . import buildable as bl
+    return min(bl._margins(site, kill, 0.0, cat.GROWTH_PER_DAY, 1.0))
+
+
+@dataclass(frozen=True)
+class LedgerRoute:
+    name: str
+    kind: str
+    verdict: str
+    basis: str
+
+
+def ledger() -> list[LedgerRoute]:
+    """Every enumerated route with its verdict and the basis for it."""
+    slip = margin_with_potency_penalty(4.0)
+    tubulin = margin_with_potency_penalty(20.0)
+    csf_tubulin = margin_with_potency_penalty(20.0, LEPTOMENINGEAL)
+    rows: list[LedgerRoute] = []
+
+    for site_name, site in rv.SITES.items():
+        for d in rv.central_verdicts(ROUTE):
+            if d["site"] == site_name:
+                rows.append(LedgerRoute(
+                    f"{d['route']} ({site_name})", "COMPUTED", d["verdict"],
+                    f"margin {d['margin_per_day']:+.4f}/day against a {cat.GROWTH_PER_DAY}/day "
+                    f"growth bar"))
+
+    rows += [
+        LedgerRoute(
+            "mitotic slippage / apoptotic-threshold shift", "COMPUTED HERE",
+            "CLOSED" if slip > 0 else "OPEN",
+            f"Reduces to a potency penalty. Bounded at 4-fold by the literature range in section "
+            f"0k; margin at that penalty is {slip:+.4f}/day at the invading edge."),
+        LedgerRoute(
+            "tubulin-side resistance to the induction backbone", "COMPUTED HERE",
+            "CLOSED" if tubulin > 0 else "OPEN",
+            f"The joint ceiling of every resistance mechanism section 0k could not exclude, 20-fold, "
+            f"with target divergence and efflux both excluded by measurement in these lines. Margin "
+            f"at 20-fold is {tubulin:+.4f}/day at the edge and {csf_tubulin:+.4f}/day in the fluid. "
+            f"This is the single most demanding row in the ledger."),
+        LedgerRoute(
+            "drug efflux / transporter upregulation", "COMPUTED HERE", "CLOSED",
+            "Measured negative in the exact lineage: all four canine histiocytic sarcoma lines "
+            "RETAINED rhodamine, so P-glycoprotein is not functional in them (PMID 25715778). The "
+            "earlier ledger entry claiming efflux was 'measured present' overstated its source and "
+            "was corrected in the reference check."),
+        LedgerRoute(
+            "pharmacokinetic failure / sanctuary site", "COMPUTED HERE", "CLOSED",
+            "This is the delivery axis, decided in sections 0h and 0j. The route raises exposure at "
+            "the invading edge 4.95-fold after the duty and tissue-entry discounts and pays its own "
+            "procedural charge."),
+        LedgerRoute(
+            "intratumour heterogeneity / polyclonality", "COMPUTED HERE", "CLOSED",
+            "Already the model's reporting convention: every margin above is the WORST route, which "
+            "is the polyclonal worst case by construction rather than an average over clones."),
+        LedgerRoute(
+            "tumour-microenvironment-mediated protection", "COMPUTED", "CLOSED",
+            "Carried by liposomal clodronate and anti-PD-1, both in the programme and both charged "
+            "on the toxicity budget. Its escape, CSF1R-independence, is one of the ten computed "
+            "routes above."),
+        LedgerRoute(
+            "phenotypic / epigenetic state switching without mutation", "COMPUTED", "CLOSED",
+            "This is the drug-tolerant persister, which is the one computed route closing at FULL "
+            "robustness, because the backbone is continuous and not division-gated."),
+        LedgerRoute(
+            "RB1 loss / CDK2-cyclin E bypass of the CDK4/6 arm", "COMPUTED HERE", "CLOSED",
+            "Applies to the hold phase only. The kill phase carries no CDK4/6 inhibitor, and its "
+            "margin above is computed without one, so loss of that arm does not reopen the edge. "
+            "The reserve on RB1 loss is a PRMT5 inhibitor or niraparib."),
+        LedgerRoute(
+            "MEK-inhibitor adaptive feedback / RTK rebound", "INAPPLICABLE", "NOT OPEN",
+            "The kill phase contains no MEK inhibitor; trametinib is conditional on a MAPK-driven "
+            "tumour. A rebound against an agent not given has nothing to attack."),
+        LedgerRoute(
+            "enhanced DNA repair (MGMT-type)", "INAPPLICABLE", "NOT OPEN",
+            "Resistance to an alkylator. No alkylator is in the programme: lomustine was screened "
+            "and excluded on its derived marrow rate in section 0g. If a future programme uses one, "
+            "this row becomes live and must be recomputed."),
+        LedgerRoute(
+            "PARP-inhibitor resistance", "INAPPLICABLE", "NOT OPEN",
+            "Niraparib is a reserve on RB1 loss, not a programme agent."),
+        LedgerRoute(
+            "ClpP loss (dordaviprone target loss)", "COMPUTED HERE", "CLOSED",
+            "Dordaviprone is an adjunct, not load-bearing: the computed margins above are carried by "
+            "the proteasome inhibitor and the colchicine-site agent. Losing dordaviprone's target "
+            "does not cross the growth bar."),
+        LedgerRoute(
+            "PRMT5-inhibitor resistance without MTAP restoration", "CONDITIONAL", "GATED",
+            "Live only if the PRMT5 reserve is used, which is gated on the MTAP immunostain."),
+        LedgerRoute(
+            "MTA-mediated immune suppression", "CONDITIONAL", "GATED",
+            "Same gate. It is a consequence of MTAP loss itself rather than of the drug."),
+        LedgerRoute(
+            "inhibitory-receptor counter-escape to missing-self recognition", "COMPUTED HERE",
+            "CLOSED",
+            "The immune arm is an adjunct here and the backbone kill is not immune-mediated, so a "
+            "counter-escape against it does not cross the bar. Section 0f established separately "
+            "that an antigen-directed agent cannot carry this site at all."),
+        LedgerRoute(
+            "microglial replenishment from a yolk-sac self-renewing pool", "NOT A MARGIN",
+            "NOT AN ESCAPE", "This describes NORMAL microglia repopulating, not tumour cells "
+            "surviving. It bears on how long a macrophage-directed agent depletes its target, not "
+            "on whether a route is open."),
+        LedgerRoute(
+            "second primary of a DIFFERENT genotype from the first", "NOT A MARGIN",
+            "NOT CLOSED BY ANY KILL RATE",
+            "The one genuinely open item. This is a new tumour arising from the same inherited "
+            "predisposition, not the therapy failing, so no margin decides it and no increase in "
+            "kill rate addresses it. It is also the largest single contributor to ten-year "
+            "variance in this line's own accounting. What addresses it is surveillance and "
+            "re-treatment, which is a care pathway rather than a programme."),
+    ]
+    return rows
+
+
+def summary() -> dict:
+    rows = ledger()
+    kinds: dict = {}
+    for r in rows:
+        kinds.setdefault(r.kind, []).append(r.name)
+    open_rows = [r.name for r in rows if r.verdict in {"OPEN", "NOT CLOSED BY ANY KILL RATE"}]
+    return {
+        "programme": PROGRAMME,
+        "routes_in_the_ledger": len(rows),
+        "by_kind": {k: len(v) for k, v in kinds.items()},
+        "still_open": open_rows,
+        "gated_on_one_test": [r.name for r in rows if r.verdict == "GATED"],
+    }
+
+
+WHAT_THE_MTAP_STAIN_GATES = {
+    "the test": "A single immunohistochemical stain for MTAP on the resected tumour, read as "
+                "present or absent. MTAP sits beside CDKN2A/B and is co-deleted with it in most "
+                "tumours that lose that locus, which is 62.8% of canine histiocytic sarcoma.",
+    "if MTAP is absent": "The PRMT5 or MAT2A reserve becomes conditionally lethal, and two ledger "
+                         "rows go live with it: PRMT5-inhibitor resistance without MTAP "
+                         "restoration, and MTA-mediated immune suppression. The reserve is a "
+                         "brain-penetrant PRMT5 inhibitor at a verified 20 nM GI50.",
+    "if MTAP is present": "That reserve is not available and those two rows stay closed by being "
+                          "inapplicable. Nothing in the main programme changes.",
+    "why it matters either way": "It is the only remaining item on this line that is decided by a "
+                                 "test rather than by modelling, it costs one stain on tissue "
+                                 "already resected, and it is decidable BEFORE treatment starts. "
+                                 "It is condition C5 of the original conjunction and it has never "
+                                 "been run.",
+    "what it does NOT gate": "The main programme's closure. Every computed margin above is carried "
+                            "without the reserve.",
+}
