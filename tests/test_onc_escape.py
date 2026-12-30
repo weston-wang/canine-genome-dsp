@@ -54443,3 +54443,54 @@ def test_report_477_checkpoint_blockade_failed_in_canine_lymphoma() -> None:
     assert "PMID 42247661" in text
     assert "NO objective responses" in text
     assert "measured reason rather than an untested one" in text
+
+
+def test_report_478_every_axis_has_a_plain_english_name() -> None:
+    """The public report's plain-English labels must cover every axis, by test not by luck.
+
+    ``PLAIN_AXIS`` renames the axes for readers who are not oncologists. A new axis with no
+    entry would otherwise render as a bare identifier in the published report, which is the
+    quiet kind of wrong: the page still draws, and nobody notices. So the mapping is asserted
+    exhaustive in both directions -- no axis unlabelled, and no label for an axis that no
+    longer exists.
+
+    Nothing in that mapping paraphrases a mechanism or a cited measurement. Renaming an axis
+    is safe; restating a measurement in plainer words is how a claim drifts from its source.
+    """
+    import importlib.util
+    import pathlib
+
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+
+    spec = importlib.util.spec_from_file_location(
+        "_bead",
+        pathlib.Path(__file__).resolve().parents[1]
+        / "scripts"
+        / "build_escape_artifact_data.py",
+    )
+    assert spec is not None and spec.loader is not None
+    bead = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bead)
+
+    live_axes = {
+        closure.route.axis
+        for disease in available_cancers()
+        for ledger in ledgers_for(disease)
+        for closure in ledger.closures
+    }
+    assert live_axes == set(bead.PLAIN_AXIS), "PLAIN_AXIS must match the live axis set exactly"
+    assert len(live_axes) == 17
+    assert set(bead.PLAIN_STATUS) == {"CLOSED", "PARTIAL", "OPEN"}
+
+    rows = bead.route_rows()
+    assert len(rows) == 271
+    assert all(r["plain_axis"] and r["plain_status"] and r["plain_arm"] for r in rows)
+
+    # A route still open always has an arm; a route with no arm is always already shut, because
+    # the forward table grades only what is not closed. If that ever inverts, the report would
+    # show an open route with nothing pointed at it and no reader could tell it was a bug.
+    for r in rows:
+        if r["status"] == "Open":
+            assert r["arm"] != "none", f"{r['disease']}/{r['tag']} open with no arm"
+        if r["arm"] == "none":
+            assert r["status"] == "Closed", f"{r['disease']}/{r['tag']} unshut with no arm"

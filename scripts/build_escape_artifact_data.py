@@ -28,11 +28,71 @@ import importlib
 import json
 import pathlib
 
+#: Plain-English name for each escape axis, for readers who are not oncologists.
+#:
+#: This is a LABELLING of the existing taxonomy, not a new judgement: the axis set is owned by
+#: the route modules and this dict only renames each one. It is exhaustive by test -- a new axis
+#: with no entry here fails ``test_report_478_every_axis_has_a_plain_english_name`` rather than
+#: silently rendering as a bare identifier. Nothing here restates a mechanism, because
+#: paraphrasing a cited measurement into plainer words is how a claim drifts from its source.
+PLAIN_AXIS: dict[str, str] = {
+    "pharmacokinetic": "The drug never arrives",
+    "target": "The target changes or disappears",
+    "bypass": "The tumour reroutes around the block",
+    "apoptosis": "The cell refuses to die",
+    "phenotypic": "The cell changes what it is",
+    "sanctuary": "Somewhere the treatment cannot reach",
+    "heterogeneity": "The cells are not all alike",
+    "microenvironment": "The neighbourhood shields the tumour",
+    "immune": "The tumour hides from the immune system",
+    "metabolic": "The cell rewires its fuel supply",
+    "competing_mortality": "Something else takes the dog first",
+    "detection": "We cannot see it in time",
+    "endpoint": "We are measuring the wrong thing",
+    "germline": "It is written in the breed's DNA",
+    "iatrogenic": "The treatment itself does harm",
+    "mechanical": "A physical structure gives way",
+    "paraneoplastic": "The tumour poisons the body from a distance",
+}
+
+#: Plain-English reading of each closure status.
+PLAIN_STATUS: dict[str, str] = {
+    "CLOSED": "Shut",
+    "PARTIAL": "Partly shut",
+    "OPEN": "Still open",
+}
+
+#: Plain-English reading of how far the forward arm for a route reaches.
+PLAIN_ARM: dict[str, str] = {
+    "closable_now": "Could be given today",
+    "real_path": "Buildable, not yet available",
+    "speculative": "Named, but nothing to build on",
+    "no_path": "Nothing pointed at it",
+    "none": "No arm recorded",
+}
+
+
+def _arm_grades() -> dict[str, dict[str, str]]:
+    """disease -> route tag -> forward-arm grade, from the forward table (its owner)."""
+    from canine_onc.escape.the_forward_paths_cover_every_disease import (
+        every_disease_forward_table,
+    )
+
+    out: dict[str, dict[str, str]] = {}
+    for disease, buckets in every_disease_forward_table()["rows"].items():
+        per_tag: dict[str, str] = {}
+        for grade in ("closable_now", "real_path", "speculative", "no_path"):
+            for tag in buckets.get(grade, ()):
+                per_tag[tag] = grade
+        out[disease] = per_tag
+    return out
+
 
 def route_rows() -> list[dict[str, object]]:
     """Every enumerated route, one row per cancer x programme x route."""
     from canine_onc.escape import registry
 
+    arms = _arm_grades()
     rows: list[dict[str, object]] = []
     for disease in sorted(registry.available_cancers()):
         for led in registry.ledgers_for(disease):
@@ -59,6 +119,15 @@ def route_rows() -> list[dict[str, object]]:
                         # disease-specific, so this is False for every row. The field
                         # stays so the page can still say the template is gone.
                         "templated": False,
+                        # Plain-English labels, so the report reads without a glossary.
+                        # Each is a lookup on a field owned elsewhere, never a paraphrase
+                        # of a mechanism or of a cited measurement.
+                        "plain_axis": PLAIN_AXIS[closure.route.axis],
+                        "plain_status": PLAIN_STATUS[closure.status.name],
+                        "arm": arms.get(disease, {}).get(closure.route.tag, "none"),
+                        "plain_arm": PLAIN_ARM[
+                            arms.get(disease, {}).get(closure.route.tag, "none")
+                        ],
                     }
                 )
     return rows
