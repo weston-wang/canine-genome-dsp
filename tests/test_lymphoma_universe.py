@@ -1625,3 +1625,30 @@ def test_closure_with_a_sourced_rate_for_every_escape():
     assert gi.rabacfosadine_outcome_kill("B") == pytest.approx(0.0903 * (1 - 21 / 126), abs=1e-6)
     assert U.HCT_GRAFT_KILL_GROSS == pytest.approx(2.6 / 166 + 0.0903, abs=5e-4)
     assert A.failing() == []
+
+
+def test_monte_carlo_over_the_bounded_unknowns():
+    """Section M.39 -- the user: "when i hear measurement, to me that means finite outcomes which should be just a computational
+    model and monte carlo". The unknowns M.38 left without a number are swept over stated priors. Asserted: the simulation's
+    deterministic core agrees with `reachable_growing`, and the pattern of the result (not its third decimal)."""
+    from canine_dsp import lymphoma_unknowns_mc as M, lymphoma_escape_rates as R
+    import numpy as np
+
+    # one fixed point of the prior must reproduce the deterministic M.38 answer exactly
+    for name, (ip, extras) in M.PROGRAMMES.items():
+        b = M._programme(name)
+        for clonal in (False, True):
+            ok, worst = M._closes(b, clonal, R.MU_PER_BP_PER_DIVISION["high"], 1000.0, np.full(M.n_unsourced(name), 0.1),
+                                  np.ones(len(b["names"])), 1.0)
+            ref = R.reachable_growing(ip, extras, tp53_clonal=clonal, end="high", unsourced=0.1, max_de_novo=20)
+            assert ok == ref["closed"] and worst == pytest.approx(ref["worst_margin"], abs=1e-9), (name, clonal)
+
+    r = M.run(n=1500, seed=1)
+    assert r["B today"]["share_closed"] < 0.5 and r["T today"]["share_closed"] < 0.15
+    assert r["B today"]["share_closed_tp53_clonal"] == 0.0 and r["T today"]["share_closed_tp53_clonal"] == 0.0
+    assert r["B + tandem CAR-T"]["share_closed"] > 0.9 and r["T + dual CAR-T + add-back"]["share_closed"] > 0.7
+    for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back"):
+        assert next(iter(r[name]["variance_share"])) == "CAR-T kill kept under exhaustion"
+    armoured, bare = M.run(n=800, seed=1, car_keep=1.0), M.run(n=800, seed=1, car_keep=0.0)
+    for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back"):
+        assert armoured[name]["share_closed"] > 0.98 and bare[name]["share_closed"] < 0.55

@@ -1145,6 +1145,17 @@ def sourced_rate_closure_item() -> Item:
                 f"TP53-clonal dogs (section M.38)")
 
 
+def unknowns_monte_carlo(n: int = 20000) -> dict:
+    """Section M.39: the unknowns M.38 left unbacked, swept over stated priors (`lymphoma_unknowns_mc`). A SENSITIVITY statement
+    (CLAUDE.md rule 12), reported next to its decidable form: the share of CAR-T kill that must survive immune exhaustion."""
+    from . import lymphoma_unknowns_mc as M
+    r = M.run(n)
+    out = {name: {k: v for k, v in res.items() if not k.startswith("_")} for name, res in r.items()}
+    out["decidable"] = {name: {"TP53 wild-type": M.car_keep_threshold(name, False), "TP53 clonal": M.car_keep_threshold(name, True)}
+                        for name in ("B + tandem CAR-T", "T + dual CAR-T + add-back")}
+    return out
+
+
 def t_cell_programme_item() -> Item:
     """The corrected T-cell closing programme as its own pass/fail line (section M.37), with every alternative recomputed live."""
     base = sequential_stacking("T")

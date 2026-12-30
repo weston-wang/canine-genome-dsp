@@ -4,7 +4,7 @@ Branch-specific state, kept out of `CLAUDE.md` so that file can stay identical o
 before answering any "did we cover X / what's missing" question about lymphoma. Update it in the same
 session as any new result or user decision.
 
-## CURRENT ANSWER (2026-12-30, section M.38). Everything below this block is the dated history that led here.
+## CURRENT ANSWER (2026-12-30, sections M.38 and M.39). Everything below this block is the dated history that led here.
 
 Goal, in the user's words: "make sure every mechanism and every escape is closed by either real data or rigorous model, potency, toxicity etc all need to be considered"; "looking for 10+ years of durability"; "assuming early detection"; near-future agents count, theoretical ones do not.
 
@@ -15,7 +15,8 @@ Goal, in the user's words: "make sure every mechanism and every escape is closed
 - **Neither lineage closes on drugs obtainable today alone** (0 of 4 strata each). Sections M.24-M.29 and M.37, which said otherwise, rested on unsourced escape rates and two typed-in potencies and are superseded.
 - **Strata:** TP53 clonal at diagnosis or not (measurable at diagnosis; 25.6% of dogs), and the low or high end of the mutation-rate bracket.
 - **Brain** is closed by its own programme (radiation + intrathecal methotrexate; B +0.0726, T +0.0351 on today's agents). Not re-examined with sourced escape rates in M.38: that analysis covers the body compartment only.
-- **Still without backing, stated plainly:** the toxicity budget fractions (judgement; events are cited, fractions are not derived); six escape rates with no source (handled as a tolerance: both programmes stay closed up to a rate of 0.1 per cell); the loss-of-function target size in the gene-loss derivation (300-1,000 bases, an approximation); `potency_grade()` still reads the first word of a hand-written string.
+- **The unknowns, swept by Monte Carlo (M.39; `lymphoma_standard_audit.unknowns_monte_carlo()`):** over stated priors on the six unsourced escape rates, the toxicity loads, the mutation-rate inputs, TP53 status and CAR-T performance under exhaustion, today's drugs close B-cell in 35% of the sampled space and T-cell in 7% (0% of TP53-clonal dogs in either). With the CAR-T programmes: B-cell 94%, T-cell 77%; 99.6% and 99.99% if the exhaustion armour works fully; 49% and 35% if it does not work at all. The single unknown that decides it is the share of CAR-T kill that survives immune exhaustion. Decidable form: B-cell closes if the CAR-T keeps at least 26% of its kill against exhausted-state cells (2.5% in TP53 wild-type dogs); T-cell needs 45% (28%). This is a sensitivity statement over a prior, not odds for a dog (CLAUDE.md rule 12).
+- **Still without backing, stated plainly:** (toxicity loads and the six escape rates are now swept in M.39 rather than left open; the items here are what M.39 did not sweep) the toxicity budget fractions (judgement; events are cited, fractions are not derived); six escape rates with no source (handled as a tolerance: both programmes stay closed up to a rate of 0.1 per cell); the loss-of-function target size in the gene-loss derivation (300-1,000 bases, an approximation); `potency_grade()` still reads the first word of a hand-written string.
 - **Removed 2026-12-30** as stale and regenerable: `LYMPH_NODE_CLOSING_COMBINATION.md` (first-pass 26-agent result; `lymphoma_coverage_ledger.program_report`), `LYMPH_NODE_ESCAPE_CONFIRMATION.md` (output of `lymphoma_joint.escape_matrix`). Both remain in git history. `LYMPH_NODE_DURABLE_RESPONSE.md`, `LYMPH_NODE_COVERAGE_LEDGER.md` and `LYMPH_NODE_PLAIN_LANGUAGE.html` carry a superseded banner. The `PRIOR_ART`, `UNIVERSE` and `universe/SWEEP_*` files are literature records and stand.
 
 ## Settled (do not re-raise as new)
@@ -677,3 +678,49 @@ User: "check the full commit history, if there are still numbers that are not ju
 - **Not fixed, and why:** toxicity budget fractions (no rule maps an adverse-event rate to a budget fraction; deriving one changes every margin and needs its own pass); the brain compartment under sourced rates (not analysed); the `potency_grade` string parse.
 - **Citation corrections:** the APAVAC series is 300 dogs with 148 as the chemotherapy-only arm (PMID 31174615).
 - **Docs cleanup:** see the CURRENT ANSWER block at the top of this file.
+
+
+## M.39 (2026-12-30) Monte Carlo over the bounded unknowns
+
+The user: "when i hear measurement, to me that means finite outcomes which should be just a computational model and monte carlo". So the unknowns M.38 listed as "still without backing" are swept rather than left open. Code: `src/canine_dsp/lymphoma_unknowns_mc.py`; audit entry `lymphoma_standard_audit.unknowns_monte_carlo()`; test `test_monte_carlo_over_the_bounded_unknowns` (which also asserts the simulation's core reproduces M.38's deterministic answer exactly at a fixed point). 20,000 draws, seed 20261230, body compartment, growth 0.0903/day. Each draw runs the same test as M.38: enumerate every subset of the escapes that are not already present, keep those the division budget can reach, and ask whether any still grows.
+
+**Standing rule this sits beside.** CLAUDE.md rule 12 (the user, earlier): "I don't want odds of achieving 10 years, the whole point about looking at all mechanisms and escapes is to not leave it to odds." The figures below are shares of a stated prior, i.e. how much of the unknown space the conclusion survives, not odds for a dog. The decidable form is the threshold table at the end.
+
+**Priors, and why each bound is where it is.**
+
+| unknown | prior | why these bounds |
+|---|---|---|
+| six unsourced escape rates (immune exhaustion, drug-tolerant persister, autophagy independence, lineage switch, CD47, MGMT), each independent | log-uniform 1e-9 to 1e-1 per cell | Floor: a heritable state is not rarer than one specific base change (the model's point-mutation rate). Ceiling: above 1 cell in 10 the escape would be visible in the dog trials the kill rates come from. Log-uniform because nothing favours any decade. |
+| somatic mutation rate | log-uniform 2.66e-9 to 8.1e-9 per base per division | Measured in human and mouse (PMID 28485371, doi 10.1038/ncomms15183); the dog is taken to lie between. |
+| loss-of-function target per gene | log-uniform 300 to 1,000 bases | Approximation carried from M.38. |
+| TP53 clonal at diagnosis | yes in 25.6% of draws | 11 of 43 dogs (PMID 39922874). Also reported per stratum, since it is measurable in the individual dog. |
+| toxicity load of each agent | catalogued load x log-uniform 0.5 to 2, independent per agent | The loads are judgement anchored on cited adverse-event rates. A factor of two either way is the widest reading that still respects the anchor. Organ capacity is held at 1. |
+| CAR-T kill kept against exhausted-state cells | uniform 0 to 1 | Bounded by definition (0 = armour does nothing, 1 = works fully, the catalogue's specification). **No measurement places it inside that range**, so this one is an ignorance prior and both ends are reported separately. |
+
+**Not swept, because no defensible range exists.** (1) Whether drug kill rates add: that is the model's structure, not a parameter. (2) Sampling error of the trial-derived potencies: real, but needs per-dog data the papers do not give. (3) Correlation between toxicity loads: drawn independently; if every load is jointly doubled, TP53-clonal dogs do not close even with the armour working.
+
+**Share of the sampled space in which the programme closes.**
+
+| programme | all draws | TP53 wild-type | TP53 clonal | armour works fully | armour does nothing |
+|---|---|---|---|---|---|
+| B-cell, today's four drugs | 34.8% | 46.6% | 0% | same | same |
+| B-cell + tandem CD19/CD20 CAR-T | 93.8% | 97.6% | 82.9% | 99.6% | 48.6% |
+| T-cell, today's seven drugs | 6.8% | 9.1% | 0% | same | same |
+| T-cell + CD5+CD7 CAR-T + add-back | 77.1% | 83.6% | 58.3% | 99.99% | 35.3% |
+
+**Which unknown carries the variance** (share of closed/open variance explained by each unknown alone, decile bins).
+
+- CAR-T programmes: CAR-T kill kept under exhaustion (B 21%, T 35%); then TP53 status (7% each); then the exhaustion escape rate (B 3%, T 11%). Every toxicity load and every other escape rate is at or below 1%. With the armour fixed at "works fully" nothing explains more than about 1%: the result is then insensitive to all of them.
+- Today's drugs, B-cell: TP53 status 18%, cytarabine-infusion toxicity load 15%, exhaustion rate 15%. T-cell: cytarabine load 8%, exhaustion rate 6%, graft load 4%.
+- Of the six unsourced rates only immune exhaustion matters. Its effect is a step: below about 1e-5 per cell the exhausted state does not combine with other escapes inside the division budget; above it, it does. The other five never exceed 0.1% of the variance.
+
+**Decidable form** (pessimistic corner: high mutation rate, 1,000-base target, every unsourced escape at 0.1, catalogued toxicity loads): the least share of CAR-T kill that must survive exhaustion.
+
+| programme | TP53 wild-type | TP53 clonal |
+|---|---|---|
+| B-cell + tandem CAR-T | 2.5% | 25.8% |
+| T-cell + dual CAR-T + add-back | 27.8% | 45.4% |
+
+So the open question has reduced to one bench measurement: kill rate of the armoured CAR-T against PD-L1-high target cells relative to PD-L1-low, in vitro. Above the threshold the programme closes across the rest of the unknown space; below it, it does not.
+
+**Today's drugs do not close under any reading of the unknowns in TP53-clonal dogs** (0 of about 5,100 draws for each lineage). That part of M.38 is robust, not an artefact of pessimistic rates.

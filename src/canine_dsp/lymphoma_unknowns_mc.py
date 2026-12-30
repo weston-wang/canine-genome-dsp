@@ -1,0 +1,225 @@
+"""Monte Carlo over the unknowns that section M.38 left without a number (docs/LYMPH_NODE_STATUS.md section M.39).
+
+The user: "when i hear measurement, to me that means finite outcomes which should be just a computational model and monte carlo".
+So an unknown that is BOUNDED is swept instead of being left as "no backing". Each gets a prior with stated bounds; the joint space
+is sampled; for each draw the same deterministic test as `lymphoma_escape_rates.reachable_growing` is run (does any reachable
+escape combination grow?). The output is the share of the unknown space in which each programme closes, and which unknown decides it.
+
+READ THIS AS A SENSITIVITY STATEMENT (CLAUDE.md rule 12). It is the fraction of a stated prior, not the odds for a dog. The decidable
+result is the threshold on the dominant unknown, which `thresholds()` reports.
+
+PRIORS (every bound has a reason; none is fitted to a result):
+  six unsourced escape rates   log-uniform 1e-9 .. 1e-1 per cell, independent. Lower bound: a heritable state cannot plausibly be
+                               rarer than one specific base change (the POINT rate, ~1e-9). Upper bound: above 1 cell in 10 the
+                               escape would already show in the dog trials the kill rates are calibrated on (complete responses
+                               in 73-76% of dogs on doxorubicin, PMID 20691026, require >99% of cells to die).
+  somatic mutation rate        log-uniform 2.66e-9 .. 8.1e-9 per base per division (human and mouse measurements, PMID 28485371).
+  loss-of-function target      log-uniform 300 .. 1000 bases per gene (an approximation; see lymphoma_escape_rates).
+  TP53 clonal at diagnosis     Bernoulli 0.256 (11/43 dogs, PMID 39922874). Also reported per stratum.
+  toxicity budget fractions    each agent's whole load profile x an independent log-uniform factor 0.5 .. 2. The fractions are
+                               judgement anchored on cited adverse-event rates; a factor of two either way is the widest reading
+                               that still respects the anchor (e.g. a 0.3 load would have to mean 0.15 or 0.6 of an organ's
+                               tolerance). Organ capacity stays 1.0.
+  CAR-T kill kept under        uniform 0 .. 1. 0 = an exhausted cell is not killed by the CAR-T at all, 1 = the armour works
+  immune exhaustion            fully (the catalogue's specification). Bounded by definition; no measurement places it, so the
+                               two ends are also reported separately.
+NOT SWEPT, because no defensible range exists: whether drug kill rates ADD (a structural assumption, not a parameter; the
+winner-takes-all alternative is reported in M.34), and the trial-derived potencies themselves (their sampling error is real but
+needs the per-dog data).
+"""
+
+from __future__ import annotations
+
+from itertools import combinations
+
+import numpy as np
+
+from . import lymphoma_escape_rates as R
+from . import lymphoma_grounded_inputs as gi
+from . import lymphoma_joint as J
+from . import lymphoma_sustained as S
+from .core import lymphoma_grounded as G
+from .core.lymphoma_catalogue import SYSTEMIC
+
+UNSOURCED_BOUNDS = (1e-9, 1e-1)
+TOX_SCALE_BOUNDS = (0.5, 2.0)
+TP53_CLONAL_SHARE = 0.256
+PROGRAMMES = {
+    "B today": ("B", ()),
+    "B + tandem CAR-T": ("B", ("tandem CD19/CD20",)),
+    "T today": ("T", ()),
+    "T + dual CAR-T + add-back": ("T", ("CD5 + CD7 dual-target", "autologous T-cell add-back")),
+}
+
+
+def _build(ip: str, extras) -> dict:
+    """Everything about a programme that does not depend on the draw: agents at FULL dose, their toxicity loads, and for every
+    subset of the not-always-present escapes which agents still cover it (with TP53 in or out of the starting set)."""
+    pool = S.lawful_pool(ip, SYSTEMIC)
+    allag = J._pools(ip, J.CENTRAL["kill"], J.CENTRAL["duty"])[SYSTEMIC]
+    reg = [[v for k, v in pool.items() if k.startswith(x)][0] for x in S.LAWFUL_PROGRAMS[ip]]
+    reg += [next(a for k, a in allag.items() if k.startswith(x)) for x in extras]
+    profs = G.regimen_profiles(reg, gi.EFFLUX_CO_DOSE_MULTIPLIER_CANINE_PROXY)
+    axes = sorted({ax for p in profs for ax in p.load() if ax.name != "NONE"}, key=lambda a: a.name)
+    load = np.array([[p.load().get(ax, 0.0) for ax in axes] for p in profs])
+    esc = J._escapes(ip)
+    kinds = [R.basis_for(e.name)[0] for e in esc]
+    base = tuple(e for e, k in zip(esc, kinds) if k == R.PRESENT)
+    tp53 = next(e for e, k in zip(esc, kinds) if k == R.STRATUM)
+    rest = [e for e, k in zip(esc, kinds) if k not in (R.PRESENT, R.STRATUM)]
+    out = {"full": np.array([a.effective_kill for a in reg]), "load": load, "names": [a.name for a in reg],
+           "is_car": np.array(["CAR-T" in a.name for a in reg]), "rest": rest, "rest_kinds": [R.basis_for(e.name)[0] for e in rest],
+           "rest_values": [R.basis_for(e.name)[1] for e in rest]}
+    exh = [i for i, e in enumerate(rest) if e.name.startswith("T-cell exhaustion")][0]
+    for label, start, extra_members in (("wt", base, (tp53,)), ("clonal", base + (tp53,), ())):
+        members = list(rest) + list(extra_members)             # de-novo candidates in this stratum
+        subsets, cover = [], []
+        for k in range(len(members) + 1):
+            for c in combinations(range(len(members)), k):
+                s = start + tuple(members[i] for i in c)
+                subsets.append(c)
+                cover.append([G.covers_conjunction(a, s) for a in reg])
+        mem = np.zeros((len(subsets), len(members)), dtype=bool)
+        for r, c in enumerate(subsets):
+            mem[r, list(c)] = True
+        out[label] = {"cover": np.array(cover, dtype=float), "mem": mem, "has_exh": mem[:, exh], "n_members": len(members)}
+    return out
+
+
+_CACHE: dict = {}
+
+
+def _programme(name: str) -> dict:
+    if name not in _CACHE:
+        _CACHE[name] = _build(*PROGRAMMES[name])
+    return _CACHE[name]
+
+
+def _closes(b: dict, clonal: bool, mu: float, target: float, unsourced: np.ndarray, tox: np.ndarray, car_keep: float) -> tuple:
+    load = b["load"] * tox[:, None]
+    totals = load.sum(axis=0)
+    cuts = np.where(totals > 1.0, 1.0 / np.maximum(totals, 1e-12), 1.0)
+    factor = np.array([cuts[load[i] > 0].min() if (load[i] > 0).any() else 1.0 for i in range(load.shape[0])])
+    kill = b["full"] * factor
+    rates, j = [], 0
+    for kind, value in zip(b["rest_kinds"], b["rest_values"]):
+        if kind == R.FRACTION:
+            rates.append(value)
+        elif kind == R.GENE_LOSS:
+            rates.append(mu * target)
+        elif kind == R.POINT:
+            rates.append(mu / 3.0)
+        else:
+            rates.append(unsourced[j]); j += 1
+    s = b["clonal" if clonal else "wt"]
+    if not clonal:
+        rates.append(mu * target)                              # TP53 arises de novo as one gene loss
+    expected = np.log(R.division_budget()) + s["mem"] @ np.log(np.array(rates))
+    reach = expected >= 0.0
+    k_exh = np.where(b["is_car"], kill * car_keep, kill)
+    margin = np.where(s["has_exh"], s["cover"] @ k_exh, s["cover"] @ kill) - G.GROWTH_PER_DAY
+    worst = margin[reach].min()
+    return bool(worst > 0.0), float(worst)
+
+
+def n_unsourced(name: str) -> int:
+    return sum(1 for k in _programme(name)["rest_kinds"] if k == R.UNSOURCED)
+
+
+def unsourced_names(name: str) -> list:
+    b = _programme(name)
+    return [e.name for e, k in zip(b["rest"], b["rest_kinds"]) if k == R.UNSOURCED]
+
+
+def run(n: int = 20000, seed: int = 20261230, car_keep: str | float = "prior") -> dict:
+    """Sample the joint prior `n` times. `car_keep`: "prior" (uniform 0..1), or a fixed number (1.0 armoured, 0.0 not)."""
+    rng = np.random.default_rng(seed)
+    out = {}
+    for name in PROGRAMMES:
+        b = _programme(name)
+        nu, na = n_unsourced(name), len(b["names"])
+        lo, hi = np.log10(UNSOURCED_BOUNDS)
+        draws = {"unsourced": 10 ** rng.uniform(lo, hi, (n, nu)),
+                 "mu": 10 ** rng.uniform(np.log10(R.MU_PER_BP_PER_DIVISION["low"]), np.log10(R.MU_PER_BP_PER_DIVISION["high"]), n),
+                 "target": 10 ** rng.uniform(np.log10(300.0), np.log10(1000.0), n),
+                 "clonal": rng.random(n) < TP53_CLONAL_SHARE,
+                 "tox": 10 ** rng.uniform(np.log10(TOX_SCALE_BOUNDS[0]), np.log10(TOX_SCALE_BOUNDS[1]), (n, na)),
+                 "car_keep": rng.uniform(0.0, 1.0, n) if car_keep == "prior" else np.full(n, float(car_keep))}
+        closed = np.zeros(n, dtype=bool)
+        worst = np.zeros(n)
+        for i in range(n):
+            closed[i], worst[i] = _closes(b, bool(draws["clonal"][i]), draws["mu"][i], draws["target"][i], draws["unsourced"][i],
+                                          draws["tox"][i], draws["car_keep"][i])
+        out[name] = {"n": n, "share_closed": float(closed.mean()),
+                     "share_closed_tp53_wild_type": float(closed[~draws["clonal"]].mean()),
+                     "share_closed_tp53_clonal": float(closed[draws["clonal"]].mean()),
+                     "median_worst_margin": float(np.median(worst)),
+                     "variance_share": _variance_shares(name, draws, closed), "_draws": draws, "_closed": closed}
+    return out
+
+
+def _eta2(x: np.ndarray, y: np.ndarray, bins: int = 10) -> float:
+    """Share of the variance of the closed/open outcome explained by one unknown alone (correlation ratio, decile bins)."""
+    var = y.var()
+    if var == 0:
+        return 0.0
+    if x.dtype == bool:
+        groups = [y[x], y[~x]]
+    else:
+        edges = np.quantile(x, np.linspace(0, 1, bins + 1))
+        idx = np.clip(np.searchsorted(edges, x, side="right") - 1, 0, bins - 1)
+        groups = [y[idx == k] for k in range(bins)]
+    between = sum(len(g) * (g.mean() - y.mean()) ** 2 for g in groups if len(g)) / len(y)
+    return float(between / var)
+
+
+def _variance_shares(name: str, draws: dict, closed: np.ndarray) -> dict:
+    y = closed.astype(float)
+    b = _programme(name)
+    shares = {}
+    for j, nm in enumerate(unsourced_names(name)):
+        shares[f"rate: {nm}"] = _eta2(np.log10(draws["unsourced"][:, j]), y)
+    for j, nm in enumerate(b["names"]):
+        shares[f"toxicity load: {nm}"] = _eta2(np.log10(draws["tox"][:, j]), y)
+    shares["mutation rate"] = _eta2(np.log10(draws["mu"]), y)
+    shares["loss-of-function target size"] = _eta2(np.log10(draws["target"]), y)
+    shares["TP53 clonal at diagnosis"] = _eta2(draws["clonal"], y)
+    if draws["car_keep"].std() > 0 and b["is_car"].any():
+        shares["CAR-T kill kept under exhaustion"] = _eta2(draws["car_keep"], y)
+    return dict(sorted(shares.items(), key=lambda kv: -kv[1]))
+
+
+def thresholds(result: dict, name: str, unknown: str, bins: int = 10) -> list:
+    """Share closed in each decile of one unknown: where along its range the programme flips. (decile low, high, share closed)"""
+    d, y = result[name]["_draws"], result[name]["_closed"].astype(float)
+    b = _programme(name)
+    if unknown == "CAR-T kill kept under exhaustion":
+        x = d["car_keep"]
+    elif unknown.startswith("rate: "):
+        x = d["unsourced"][:, unsourced_names(name).index(unknown[6:])]
+    elif unknown.startswith("toxicity load: "):
+        x = d["tox"][:, b["names"].index(unknown[15:])]
+    elif unknown in ("mutation rate", "loss-of-function target size"):
+        x = d["mu"] if unknown == "mutation rate" else d["target"]
+    else:
+        raise KeyError(f"no continuous range for: {unknown}")
+    edges = np.quantile(x, np.linspace(0, 1, bins + 1))
+    idx = np.clip(np.searchsorted(edges, x, side="right") - 1, 0, bins - 1)
+    return [(float(edges[k]), float(edges[k + 1]), float(y[idx == k].mean())) for k in range(bins)]
+
+
+def car_keep_threshold(name: str, clonal: bool, unsourced: float = 0.1, tox_scale: float = 1.0) -> float | None:
+    """The DECIDABLE form of the result: the smallest share of CAR-T kill that must survive immune exhaustion for the programme
+    to close, at the pessimistic corner of the other unknowns (high mutation rate, 1000-base target, every unsourced escape at
+    `unsourced`, toxicity loads as catalogued x `tox_scale`). None if it does not close even with the armour working fully."""
+    b = _programme(name)
+    args = (R.MU_PER_BP_PER_DIVISION["high"], 1000.0, np.full(n_unsourced(name), unsourced), np.full(len(b["names"]), tox_scale))
+    if not _closes(b, clonal, *args, 1.0)[0]:
+        return None
+    if _closes(b, clonal, *args, 0.0)[0]:
+        return 0.0
+    lo, hi = 0.0, 1.0
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        lo, hi = (lo, mid) if _closes(b, clonal, *args, mid)[0] else (mid, hi)
+    return round(hi, 3)
