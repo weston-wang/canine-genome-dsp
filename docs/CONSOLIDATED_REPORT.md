@@ -333,6 +333,105 @@ dose-limiting organ is neither marrow nor liver, would close it. None in this ca
 
 ---
 
+## 0d. The search for a tubulin-independent agent, and what closes the open corner
+
+Section 0c left one corner open: if canine histiocytic cells are about ten times less sensitive at
+the colchicine site than glioma cells, nothing closed the invading edge inside the budget. The
+model states the requirement itself, so it can be searched against. An agent must (1) act through
+something other than tubulin, (2) reach cells behind an intact barrier, and (3) have a
+dose-limiting organ that is neither marrow nor liver, both of which are already spent. The rate it
+must supply is **0.054/day** at the edge.
+
+**The search, with every class and why it passed or failed:**
+
+| Class | Result |
+|---|---|
+| proteasome inhibition (marizomib) | PASSES all three. Scored below. |
+| proteasome inhibition (bortezomib, carfilzomib, ixazomib) | Fails filter 2. These are the agents marizomib was designed to replace: they do not reach brain, which is why marizomib exists. |
+| nitrosourea alkylation (lomustine) | Fails filter 3. Neutropenia in 65-76% of treated dogs (PMID 35249267, 39467014) would take the marrow budget on its own, and its kill rate in this model is uncited. |
+| XPO1 inhibition (selinexor, verdinexor) | Fails filter 3. Thrombocytopenia is the class dose-limiting event, on the spent axis. |
+| HDAC inhibition (panobinostat, vorinostat) | Fails filter 3. Thrombocytopenia and neutropenia lead the class. |
+| ClpP agonism (dordaviprone) | Passes 1 to 3 and is already in every phase, but no kill rate can be derived: no unbound tumour level and no potency in these cells. |
+| PARP inhibition (niraparib) | Fails filter 3 and needs a repair defect this tumour is not shown to have. |
+| CDK4/6 arrest (abemaciclib) | Fails the requirement itself. Arrest scales kill and growth by the same factor, so it cannot change the sign of a margin. |
+| radiation to the edge | Passes 1 and 2. It is a finite course rather than a sustained rate, and normal-brain tolerance caps it, so it cannot supply a per-day rate indefinitely. |
+| PI3K/mTOR (paxalisib) | Already in the forward-looking phase; it covers a route rather than supplying edge kill. |
+| MEK inhibition (trametinib) | Conditional on the tumour being MAPK-driven, so it cannot carry every route. |
+| alkylation (temozolomide) | Fails filter 3. Marrow is its dose-limiting organ. |
+
+**The one that passes: marizomib,** an irreversible pan-proteasome inhibitor.
+
+- *Barrier.* It distributes into rat brain at 30% of blood levels and inhibits proteasome activity
+  in the brain of non-human primates, which is why it exists at all: the approved proteasome
+  inhibitors do not reach brain (PMID 26681765).
+- *Organ profile.* In a 749-patient randomised trial its grade 3/4 excess is neurological, 33.4%
+  against 20.2% on the control arm, and psychiatric, 14.3% against 2.8%. The trial states the
+  haematological and biochemistry profiles did not differ between arms (PMID 38502052). That is
+  the profile the budget needs.
+- *Lineage.* The mechanism has support the tubulin route does not. A histiocytic sarcoma line from
+  another mammal was screened against an FDA-approved library and the proteasome inhibitors came
+  out as the sensitive class, at about 10 to 16 nM (PMID 38880614).
+
+**What it costs the budget: almost nothing.** Adding it to the obtainable-today phase moves the
+survivable share from 14% to
+14%, and the
+forward-looking phase from 64% to
+63%. It loads organs
+nothing else in the programme loads.
+
+**What the margin would require of it.** No plasma concentration at the trial dose could be found,
+so its kill rate cannot be derived the way the other two were. The question is therefore inverted:
+to supply 0.054/day it needs **13.4 to
+27.8 nM unbound in brain**, which is only
+6% to 12% of
+its own cytotoxic IC50 in glioblastoma lines (241 and 244 nM, PMID 39204194), and
+44.6 to 92.8 nM in
+blood at the rat brain ratio.
+
+**What a tubulin-independent kill of each size would buy.** Columns are the shared cell-type
+unknown. Share of draws closing at the edge AND inside the budget.
+
+*Obtainable-today programme:*
+
+| Added kill per day | 1x | 3x | 10x | 30x | 100x |
+|---|---|---|---|---|---|
+| 0 | 10% | 3% | 0% | 0% | 0% |
+| 0.02 | 12% | 4% | 0% | 0% | 0% |
+| 0.04 | 13% | 8% | 2% | 0% | 0% |
+| 0.054 | 14% | 12% | 6% | 3% | 1% |
+| 0.08 | 13% | 15% | 13% | 12% | 10% |
+| 0.12 | 13% | 13% | 13% | 13% | 13% |
+
+*Forward-looking programme:*
+
+| Added kill per day | 1x | 3x | 10x | 30x | 100x |
+|---|---|---|---|---|---|
+| 0 | 51% | 29% | 9% | 1% | 0% |
+| 0.02 | 57% | 38% | 15% | 3% | 0% |
+| 0.04 | 60% | 48% | 26% | 8% | 0% |
+| 0.054 | 63% | 57% | 41% | 24% | 10% |
+| 0.08 | 64% | 64% | 62% | 58% | 56% |
+| 0.12 | 64% | 64% | 64% | 64% | 64% |
+
+**The corner is closable, and the limit then changes character.** At about 0.12/day from a
+tubulin-independent mechanism, closure becomes FLAT across the whole cell-type range, out to a
+hundred-fold. The remaining ceiling is then exactly each programme's survivable share, so potency
+stops being the binding constraint and the toxicity budget becomes it. For the forward-looking
+programme that ceiling is 64%, and most of what keeps it there is that the
+forward-looking microtubule agent has no published safety data in any species, so its load is
+swept across the full range a tolerable dose could have.
+
+**Why this is a lead and not a closure.** Three things, none of them a bench assay:
+
+1. No exposure figure for marizomib at the dose used, so the rate is required rather than derived.
+2. It is irreversible and pulsed, so the sustained-concentration rate model is the wrong shape for
+   it, and nothing here corrects for that.
+3. It did not prolong survival in that trial. That is an efficacy result in a different tumour
+   rather than a statement about rate, but it is the honest reason to carry it as a lead.
+
+
+---
+
 ## 1. The verdict
 
 | | Full programme | Licensed drugs only |
