@@ -15368,3 +15368,32 @@ CAR arm graded `real_path`: the construct is built and kills canine B-cell lymph
 (PMID:42480604), and the single-target anti-CD20 CAR it replaces failed in dogs by
 CD20-negative outgrowth (PMID:41376156) — which is why the arm is a tandem receptor rather than
 more of the same. All-22 `real_path` 45 → 46; unarmed open routes 1 → 0; no route status moved.
+
+## Report 479 — the cure is priced for every open route
+
+Every one of the 165 open routes is charged for the treatment that would close it. The engine is
+the standard logistic normal-tissue complication probability curve (`p = 1/(1 + (1/U)^k)`,
+`k = 4·γ₅₀`), with burdens on one organ adding and organs composing independently. A burden enters
+only by inverting the curve on a published canine rate; nothing is authored. An unpriced organ
+yields `None`, never a small number.
+
+**Verdict unchanged: 43 CLOSED / 63 PARTIAL / 165 OPEN. No closure is overturned.** The worst
+priced programme is histiocytic sarcoma at 5.61% treatment-caused mortality against its 23.7-day
+lethal window — a break-even tail cost of 1.4 days.
+
+- **Structural property:** the verdict is exactly independent of γ₅₀ for modalities on different
+  organs, and depends on it only where arms share one. Both halves are measured in dogs —
+  carboplatin's MTD fell from 300 to 200 mg/m² when combined with toceranib (PMID 28799187), while
+  toceranib + radiotherapy (PMID 34655275) and vinblastine + radiotherapy (PMID 31245847) showed no
+  potentiation.
+- **Counter-intuitive result:** lomustine's 45% grade 4 neutropenia contributes less mortality
+  than its 6.1% hepatotoxicity, because 7 of 11 hepatotoxic dogs died. Severity grade is not
+  lethality.
+- **Named gaps:** 85 routes blocked by an unpriced modality (prednisolone 32, head-and-neck
+  radiotherapy 15, toceranib 13, …), 8 by one unpriced organ (vinblastine, gut).
+- **Open and unbounded:** repeat anaesthesia over a 20-fraction radiotherapy course, 1.33%–23.6%,
+  affecting 41 open routes.
+
+Sources are canine cohorts throughout: PMIDs 39032511, 30697816, 35524687, 14765735, 19222832,
+28194917, 31245847, 7983623, 18466167, 34904326, 28799187, 34655275. Builds on report 471, which
+owns `break_even_tail` and `implied_lethal_window` and is imported rather than restated.

@@ -9872,3 +9872,37 @@ A deliberate near-miss worth recording: a first pass at this classification grep
 plausible table whose numbers moved whenever someone reworded a sentence. The shipped version
 reads fields, and `test_report_477_the_open_residue_is_read_from_fields_not_from_prose`
 re-derives the evidence axis independently.
+
+## Addendum — report 479 (treatment harm is priced, and mostly cannot be)
+
+The platform now charges every open escape route for the treatment that would close it, but the
+charge is only as good as the canine toxicity literature, and that literature is thin.
+
+- **93 of 165 open routes carry no harm number at all.** 85 because a modality in their programme
+  has no published canine grade ≥3 rate (prednisolone alone blocks 32), 8 because one organ of an
+  otherwise-priced modality has none (vinblastine's gastrointestinal rate). These return `None`
+  rather than a small number, by construction. **The 72 that are priced are the ones with
+  published rates, which is a fact about the literature and not about the drugs.**
+- **The biggest uncharged cost in the platform cannot be bounded.** Canine radiotherapy needs
+  general anaesthesia for every fraction. A 20-fraction course is worth 1.33% as one exposure and
+  23.6% as twenty independent draws — a 17.8-fold interval whose upper end exceeds several of
+  these diseases' own hazard and would overturn closures by itself. No canine series found
+  reports per-fraction anaesthetic mortality across a radiotherapy course. 41 open routes sit
+  inside a radiotherapy programme. The honest state is unknown, bounded and wide enough to matter.
+- **The model scores death, not suffering.** Transient grade 3 dermatitis and anusitis occurred in
+  *every* irradiated dog in the pelvic series and contributes almost nothing to the output.
+- **It does not score an arm stopping.** The real cost of sterile haemorrhagic cystitis is that
+  the drug is discontinued, which reopens the escape route it was closing. That is a route
+  reopening rather than a death, and nothing in this package scores it.
+- **No time axis.** An agent given once and an agent given for six months consume organ tolerance
+  identically.
+- **Cohort frequencies, not patients.** The doxorubicin series shows a four-fold breed effect
+  (15.4% vs 3.0%) the model does not carry, and its own entry mixes a 494-dog full-course heart
+  figure with a 19-dog single-dose marrow and gut figure.
+- **The typed-constant detector does not cover this module.** `shape_census()` is unchanged at
+  320/337/133 with 19 collisions, but `classify_name` gates on name tokens and classified zero of
+  report 479's constants. `ORGAN_CASE_FATALITY` is a dict of per-organ rates multiplied into an
+  arithmetic result — exactly what the detector exists to catch — and escapes because "fatality"
+  is not in the marker list. **Pins unchanged means no constant was added whose name trips the
+  detector, not that the new constants are audited.** Left as a reported blind spot rather than
+  patched by renaming.

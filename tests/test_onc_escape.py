@@ -53398,8 +53398,19 @@ def test_report_470_the_census_is_self_consistent() -> None:
     # these two numbers did not move.
     # 235 -> 236: report 475's universes are data modules that state routes and closures,
     # so one of them joined the non-computing side by design, exactly as described above.
-    assert c["modules_that_compute_nothing"] <= 236
-    assert c["booleans_from_non_computing_modules"] <= 1765
+    # Raised 236 -> 237 by report 479. treatment_harm.py reports a boolean (``determined``:
+    # whether every organ it was handed had a published canine rate) and calls none of
+    # THE_DECISION_MACHINERY, so the detector flags it correctly by its own rule. It is a false
+    # positive for this detector's PURPOSE: the boolean is about data sufficiency, not about
+    # whether an escape route is closed, and the module is pure NTCP arithmetic with no business
+    # importing ClosureLedger. Making it import the closure machinery to clear the flag would be
+    # gaming the detector, which is worse than the finding. The companion module WAS a true
+    # finding and was fixed rather than pinned: the_cure_is_priced_for_every_open_route.py
+    # reported "any_closure_overturned_by_priced_harm" while deciding openness by comparing
+    # status NAMES, and now asks the ledger through is_closed() and open_routes().
+    assert c["modules_that_compute_nothing"] <= 237
+    # 1765 -> 1766 for the same reason: treatment_harm.py's one reported boolean.
+    assert c["booleans_from_non_computing_modules"] <= 1766
     # The totals are only checked for internal consistency, above, and for being non-trivial.
     assert c["modules_reporting_booleans"] >= 284
     assert c["booleans_reported"] >= 1976
@@ -54494,3 +54505,268 @@ def test_report_478_every_axis_has_a_plain_english_name() -> None:
             assert r["arm"] != "none", f"{r['disease']}/{r['tag']} open with no arm"
         if r["arm"] == "none":
             assert r["status"] == "Closed", f"{r['disease']}/{r['tag']} unshut with no arm"
+
+
+# ---------------------------------------------------------------------------
+# Report 479: the treatment that closes a route is charged for what it costs
+# ---------------------------------------------------------------------------
+
+
+def test_report_479_the_ntcp_curve_inverts_exactly() -> None:
+    """The one mathematical claim the harm model rests on, checked at the ends and the middle.
+
+    A burden enters the model ONLY by inverting the complication curve on an observed rate, so
+    if the inversion is not exact the burdens are not the rates anyone published.
+    """
+    from canine_onc.escape.treatment_harm import (
+        complication_probability,
+        tolerance_consumed_by_observed_rate,
+    )
+
+    for rate in (0.001, 0.05, 0.211, 0.45, 0.5, 0.8, 0.999):
+        for gamma in (0.5, 1.0, 2.0, 4.0):
+            consumed = tolerance_consumed_by_observed_rate(rate, gamma)
+            assert complication_probability(consumed, gamma) == pytest.approx(rate, abs=1e-12)
+    # p = 0.5 lands exactly on tolerance = 1 whatever the steepness, which is what makes the
+    # curve's parameter a steepness and not a shift.
+    for gamma in (0.5, 1.0, 2.0, 4.0):
+        assert tolerance_consumed_by_observed_rate(0.5, gamma) == pytest.approx(1.0, abs=1e-12)
+    for bad in (0.0, 1.0, -0.1, 1.5):
+        with pytest.raises(ValueError):
+            tolerance_consumed_by_observed_rate(bad)
+
+
+def test_report_479_every_toxicity_rate_traces_to_a_canine_pmid() -> None:
+    """No authored rates. Every number in the catalogue cites a PMID that resolves."""
+    import json
+    import pathlib
+    import re
+
+    from canine_onc.escape.modality_toxicity_catalogue import MODALITY_TOXICITY
+
+    fixture = json.loads(
+        (pathlib.Path(__file__).resolve().parents[1] / "data" / "pubmed_record_fixture.json")
+        .read_text(encoding="utf-8")
+    )
+    assert MODALITY_TOXICITY, "the catalogue must not be empty"
+    for key, modality in MODALITY_TOXICITY.items():
+        pmids = re.findall(r"PMID:(\d+)", modality.source)
+        assert pmids, f"{key}: no PMID in its source"
+        for pmid in pmids:
+            assert pmid in fixture, f"{key}: PMID {pmid} has no fixture record"
+        for organ, rate in modality.observed_grade3.items():
+            assert 0.0 < rate < 1.0, f"{key}/{organ.value}: {rate} is not a rate"
+
+
+def test_report_479_an_unpriced_organ_yields_no_number_at_all() -> None:
+    """The refusal to guess is structural, not a convention.
+
+    A modality with an organ this catalogue cannot price must make the whole composition
+    undetermined. A small number in place of an unknown one is the failure mode this guards.
+    """
+    from canine_onc.escape.modality_toxicity_catalogue import MODALITY_TOXICITY
+    from canine_onc.escape.treatment_harm import ModalityToxicity, Organ, compose_harm
+
+    unpriceable = ModalityToxicity(
+        name="synthetic_agent_with_an_unpriced_organ",
+        observed_grade3={Organ.MARROW: 0.2},
+        source="synthetic: software verification only, never biological evidence",
+        organs_unpriced=(Organ.NEURO,),
+    )
+    composed = compose_harm((MODALITY_TOXICITY["carboplatin"], unpriceable))
+    assert composed["mortality"] is None
+    assert composed["determined"] is False
+    assert composed["blocking"], "an undetermined composition must name what blocked it"
+    # and it must not be rescuable by asking for a different steepness
+    assert compose_harm((unpriceable,), gamma_50=4.0)["mortality"] is None
+
+
+def test_report_479_steepness_only_matters_where_arms_share_an_organ() -> None:
+    """The structural property that makes the one free parameter nearly harmless.
+
+    Two modalities on DIFFERENT organs compose to a verdict independent of the steepness: the
+    inversion and the curve cancel. Two on ONE organ do not, because their burdens add before
+    the curve is applied. So the parameter can only move the answer in exactly the case the
+    module exists to compute, and the sweep is what shows where.
+
+    Both halves are measured facts in dogs, which is why the model is built this way rather than
+    special-casing them: combining carboplatin with toceranib forced carboplatin's MTD down from
+    300 to 200 mg/m2 with neutropenia dose-limiting (PMID 28799187), while adding toceranib to
+    radiotherapy did not potentiate radiation toxicity across 63 dogs (PMID 34655275), and
+    vinblastine with radiotherapy did not raise neutropenia across 86 dogs (PMID 31245847).
+    """
+    from canine_onc.escape.modality_toxicity_catalogue import MODALITY_TOXICITY as M
+    from canine_onc.escape.treatment_harm import steepness_sensitivity
+
+    shared = steepness_sensitivity((M["carboplatin"], M["carboplatin"]))
+    assert shared["spread"] > 0.01, "two arms on one organ must depend on the steepness"
+    separate = steepness_sensitivity(
+        (M["carboplatin"], M["definitive radiotherapy, pelvic field"])
+    )
+    assert separate["spread"] == pytest.approx(0.0, abs=1e-12)
+    # and the shared-organ case must be super-additive: two draws cost more than one
+    assert shared["by_gamma"]["1.0"] > steepness_sensitivity((M["carboplatin"],))["by_gamma"]["1.0"]
+
+
+def test_report_479_severity_grade_is_not_lethality() -> None:
+    """The counter-intuitive result, pinned because it is the module's point.
+
+    Lomustine's 45% grade 4 neutropenia (PMID 19222832) contributes LESS mortality than its 6.1%
+    hepatotoxicity (PMID 14765735), because 7 of 11 hepatotoxic dogs died of liver failure while
+    neutropenia is usually survived with supportive care. How often an organ fails matters less
+    than what happens when it does. A model that ranked arms by worst reported grade would get
+    this backwards.
+    """
+    from canine_onc.escape.the_cure_is_priced_for_every_open_route import programme_harm
+
+    harm = programme_harm("histiocytic_sarcoma")
+    per_organ = harm["per_organ"]
+    liver, marrow = per_organ["liver"], per_organ["marrow"]
+    assert marrow["grade3_probability"] > liver["grade3_probability"] * 5
+    liver_cost = liver["grade3_probability"] * liver["case_fatality"]
+    marrow_cost = marrow["grade3_probability"] * marrow["case_fatality"]
+    assert liver_cost > marrow_cost, "the quieter toxicity is the lethal one here"
+    assert liver["case_fatality_is_measured"] is True
+    assert marrow["case_fatality_is_measured"] is False
+
+
+def test_report_479_a_cited_mitigation_lowers_harm_and_a_failed_one_is_recorded() -> None:
+    """Furosemide closes part of the iatrogenic route; dexamethasone did not.
+
+    Recording the failure matters as much as the success: it is the counterexample that stops
+    "a mitigation exists" being treated as "the harm is handled".
+    """
+    from canine_onc.escape.modality_toxicity_catalogue import MODALITY_TOXICITY as M
+    from canine_onc.escape.treatment_harm import compose_harm
+
+    cyclo = M["metronomic cyclophosphamide"]
+    assert cyclo.mitigation is not None
+    before = compose_harm((cyclo,))["mortality"]
+    after = compose_harm((cyclo.mitigated(),))["mortality"]
+    assert isinstance(before, float) and isinstance(after, float)
+    assert after < before, "furosemide must lower the composed cost"
+    # a mitigation that does not lower its rate is refused outright
+    import dataclasses
+
+    with pytest.raises(ValueError):
+        dataclasses.replace(
+            cyclo, mitigation=("no better", next(iter(cyclo.observed_grade3)), 0.9)
+        )
+    # the failed one is on the record
+    assert "19222832" in M["lomustine"].source
+    from canine_onc.escape import modality_toxicity_catalogue as cat
+
+    assert "FAILED" in (cat.__doc__ or "") and "dexamethasone" in (cat.__doc__ or "")
+
+
+def test_report_479_every_open_route_is_charged_or_says_why_not() -> None:
+    """All 165 open routes are accounted for, and the gaps are named rather than counted.
+
+    The split is load-bearing: a modality with no canine rate at all and an organ of an
+    otherwise-priced modality are different research tasks, and three programmes read as having
+    no blocker until they were separated.
+    """
+    from canine_onc.escape.the_cure_is_priced_for_every_open_route import open_route_harm_table
+
+    table = open_route_harm_table()
+    assert table["open_routes"] == 165
+    assert table["priced"] == 72
+    assert table["undetermined"] == 93
+    assert table["priced"] + table["undetermined"] == table["open_routes"]
+    assert (
+        table["undetermined_for_want_of_a_modality"]
+        + table["undetermined_for_want_of_an_organ"]
+        == table["undetermined"]
+    )
+    assert table["undetermined_for_want_of_a_modality"] == 85
+    assert table["undetermined_for_want_of_an_organ"] == 8
+    # the single biggest unlock, named so it can be gone and got
+    assert table["rates_to_go_and_find"]["prednisolone"] == 32
+    assert table["organ_rates_to_go_and_find"] == {
+        "vinblastine (given with prednisolone): gut": 8
+    }
+    for row in table["rows"]:
+        if row["determined"]:
+            assert isinstance(row["treatment_mortality"], float)
+            assert row["break_even_tail_days"] > row["lethal_window_days"]
+        else:
+            assert row["treatment_mortality"] is None
+            assert row["unpriced"] or row["blocking_organs"], (
+                f"{row['disease']}|{row['tag']}: undetermined with no reason given"
+            )
+
+
+def test_report_479_treatment_harm_overturns_no_closure_and_moves_no_route() -> None:
+    """Pricing the cure changed no verdict, and the module is the thing that says so.
+
+    The worst priced programme is histiocytic sarcoma: 5.6% treatment-caused mortality against
+    its own 23.7-day lethal window, so the treatment must buy 1.4 days beyond the window to pay
+    for itself. It does. Reporting this as "harm overturns nothing" is only honest alongside the
+    93 routes whose harm is unknown and the repeat-anaesthesia interval that is wide enough to
+    overturn several on its own.
+    """
+    from canine_onc.escape.registry import available_cancers, ledgers_for
+    from canine_onc.escape.the_cure_is_priced_for_every_open_route import (
+        open_route_harm_table,
+        repeat_anaesthesia_interval,
+    )
+
+    table = open_route_harm_table()
+    assert table["any_closure_overturned_by_priced_harm"] is False
+    assert table["worst_priced_mortality"] == pytest.approx(0.0561, abs=5e-4)
+    # the tail cost stays small for every priced programme
+    for row in table["rows"]:
+        if row["determined"]:
+            cost = row["break_even_tail_days"] - row["lethal_window_days"]
+            assert 0.0 < cost < 10.0
+
+    # the registry verdict is untouched: 43 / 63 / 165, as pinned since report 477
+    counts = {"CLOSED": 0, "PARTIAL": 0, "OPEN": 0}
+    for cancer in available_cancers():
+        for ledger in ledgers_for(cancer):
+            for closure in ledger.closures:
+                counts[closure.status.name] += 1
+    assert counts == {"CLOSED": 43, "PARTIAL": 63, "OPEN": 165}
+
+    # and the honest counterweight: the interval nothing found can close
+    interval = repeat_anaesthesia_interval()
+    assert interval["as_independent_events"] > 4.0 * interval["as_one_exposure"]
+    assert table["open_routes_under_a_radiotherapy_programme"] == 41
+
+
+def test_report_479_the_report_dataset_carries_the_harm_without_inventing_it() -> None:
+    """The public report's rows show what the cure costs, or say it is not known.
+
+    The page must never render a small number where the harm is undetermined, so the generator
+    emits ``None`` and a reason rather than a figure, and the reason is the module's own field.
+    """
+    import importlib.util
+    import pathlib
+
+    script = (
+        pathlib.Path(__file__).resolve().parents[1] / "scripts" / "build_escape_artifact_data.py"
+    )
+    spec = importlib.util.spec_from_file_location("build_escape_artifact_data_479", script)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    rows = module.route_rows()
+    assert len(rows) == 271
+    priced = [r for r in rows if r["treatment_mortality"] is not None]
+    assert len(priced) == 72
+    for row in rows:
+        if row["status"] != "Open":
+            # harm is charged against the programme an OPEN route's answer would be given in
+            assert row["treatment_mortality"] is None
+            assert row["harm_undetermined_because"] is None
+            continue
+        if row["treatment_mortality"] is None:
+            assert row["harm_undetermined_because"], (
+                f"{row['disease']}|{row['tag']}: no number and no reason"
+            )
+        else:
+            assert row["harm_undetermined_because"] is None
+            assert 0.0 < row["treatment_mortality"] < 0.10
+            assert row["break_even_tail_days"] > row["lethal_window_days"]
+    assert sum(1 for r in rows if r["needs_repeat_anaesthesia"]) == 41

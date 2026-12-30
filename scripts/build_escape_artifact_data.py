@@ -88,16 +88,31 @@ def _arm_grades() -> dict[str, dict[str, str]]:
     return out
 
 
+def _harm_by_route() -> dict[tuple[str, int, str], dict[str, object]]:
+    """Report 479's treatment-harm row for each open route, keyed (disease, programme, tag).
+
+    Read from the harm table rather than recomputed, so the page cannot disagree with the module.
+    """
+    from canine_onc.escape.the_cure_is_priced_for_every_open_route import open_route_harm_table
+
+    return {
+        (str(r["disease"]), int(r["programme_index"]), str(r["tag"])): r
+        for r in open_route_harm_table()["rows"]
+    }
+
+
 def route_rows() -> list[dict[str, object]]:
     """Every enumerated route, one row per cancer x programme x route."""
     from canine_onc.escape import registry
 
     arms = _arm_grades()
+    harm = _harm_by_route()
     rows: list[dict[str, object]] = []
     for disease in sorted(registry.available_cancers()):
-        for led in registry.ledgers_for(disease):
+        for index, led in enumerate(registry.ledgers_for(disease)):
             for closure in led.closures:
                 evidence = closure.evidence
+                cost = harm.get((disease, index, closure.route.tag))
                 rows.append(
                     {
                         "disease": disease,
@@ -124,6 +139,28 @@ def route_rows() -> list[dict[str, object]]:
                         # of a mechanism or of a cited measurement.
                         "plain_axis": PLAIN_AXIS[closure.route.axis],
                         "plain_status": PLAIN_STATUS[closure.status.name],
+                        # Report 479: what the treatment that would close this route costs.
+                        # None for a route that is not open, and for an open route whose
+                        # programme contains a modality with no published canine rate -- the
+                        # page must show "not known" there, never a small number.
+                        "treatment_mortality": (
+                            cost["treatment_mortality"] if cost else None
+                        ),
+                        "harm_undetermined_because": (
+                            ", ".join(
+                                list(cost["unpriced"]) + list(cost["blocking_organs"])
+                            )
+                            or None
+                        )
+                        if cost and not cost["determined"]
+                        else None,
+                        "break_even_tail_days": (
+                            cost["break_even_tail_days"] if cost else None
+                        ),
+                        "lethal_window_days": cost["lethal_window_days"] if cost else None,
+                        "needs_repeat_anaesthesia": bool(cost["has_radiotherapy"])
+                        if cost
+                        else False,
                         "arm": arms.get(disease, {}).get(closure.route.tag, "none"),
                         "plain_arm": PLAIN_ARM[
                             arms.get(disease, {}).get(closure.route.tag, "none")

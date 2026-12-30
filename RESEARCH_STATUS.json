@@ -5748,6 +5748,16 @@
         "reports/477_the_open_residue_is_classified_not_counted.md",
         "src/canine_onc/escape/the_lymphoma_open_routes_have_closure_paths_not_speculation.py (grades all three programmes; L2 arm added)"
       ]
+    },
+    "479_the_cure_is_priced_for_every_open_route": {
+      "status": "computationally_predicted",
+      "summary": "Charged every one of the 165 open escape routes for the treatment that would close it, by composing published canine organ toxicity on the standard logistic NTCP curve. 72 priced, 93 undetermined with the missing rate named for each (85 for want of a modality, 8 for want of one organ). Worst priced treatment-caused mortality 5.61% (histiocytic sarcoma) against a 23.7-day lethal window, a break-even tail cost of 1.4 days. NO closure is overturned and no route moved: 43 CLOSED / 63 PARTIAL / 165 OPEN, unchanged.",
+      "negative_results": [
+        "Dexamethasone chemoprotection FAILED in dogs: 64% grade 4 neutropenia against 45% in historical controls (PMID 19222832).",
+        "My own first wrong answer: scoring sterile haemorrhagic cystitis against the kidney at 25% case fatality made it three quarters of a four-arm stack's mortality. Separating bladder wall from kidney took that stack from 10.26% to 3.49%.",
+        "The typed-constant detector classified ZERO constants of this report: classify_name gates on name tokens and none of ORGAN_CASE_FATALITY, MODALITY_TOXICITY, STEEPNESS_GAMMA_50 or PROGRAMME_MODALITIES contains one. Pins unchanged at 320/337/133/19 is vacuous for this module, not a pass."
+      ],
+      "what_would_falsify": "A canine series reporting per-fraction anaesthetic mortality across a definitive radiotherapy course. The cost of 20 fractions is bounded only between 1.33% (one exposure) and 23.6% (independent draws), a 17.8-fold interval whose upper end would overturn closures on its own, and 41 open routes sit inside a radiotherapy programme. Also: a canine grade >=3 rate for prednisolone, which alone blocks 32 of the 93 undetermined routes."
     }
   },
   "reference_species": "dog (Canis lupus familiaris)",
