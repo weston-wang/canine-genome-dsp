@@ -470,7 +470,10 @@ RIC_OPEN_CONDITION = ("2 Gy conditioning gives mixed chimerism; the graft kill i
 #: The T-cell closure on LAWFUL, FDA-APPROVED, AVAILABLE agents (section M.25). Adding rabacfosadine takes the worst depth-1/depth-2
 #: margin from -0.00082/day to +0.01691/day at the model's growth bar, so sequential stacking is blocked with nothing near-future.
 #: It closes at growth 0.0903 (+0.01691) and 0.10 (+0.00721); it is short at 0.12 (-0.01279), which is above the model's bar.
-T_LAWFUL_CLOSURE_MARGIN = 0.01691
+#: SUPERSEDED by section M.37 (2026-12-30): +0.01691 used a typed-in 0.06/day for rabacfosadine. With its T-cell trial rate
+#: (0.0249/day, PMID 34952995) the seven-agent margin is -0.00063, so T-cell closes only with
+#: `lymphoma_standard_audit.T_CLOSING_ADDITION`. The constant now holds the corrected value.
+T_LAWFUL_CLOSURE_MARGIN = -0.00063
 #: THE COST, measured in dogs and not to be omitted when this closure is quoted: delayed FATAL pulmonary fibrosis, grade 5 in
 #: 3/63 dogs (4.8%) at 119/133/144 days and 2/51 in a second series (PMID 32346934). That is why its window is hard-capped at 105 d.
 RABACFOSADINE_FATAL_PULMONARY_FIBROSIS = (0.048, "3/63 at 119-144 d; 2/51 second series; PMID 32346934")

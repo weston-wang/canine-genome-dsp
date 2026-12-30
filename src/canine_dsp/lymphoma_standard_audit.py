@@ -393,6 +393,14 @@ def closure_to_reachable_depth() -> dict:
                     for k in range(1, depth + 1) for c in combinations(esc, k)) - G.GROWTH_PER_DAY
         out[ip] = {"lawful_only_margin": worst, "lawful_only_closes": worst > 0,
                    "needs_tier_C_agent": None if worst > 0 else DEPTH_LADDER_CONJUNCTION_AWARE[ip]["agent"]}
+    # Section M.37: T-cell no longer closes on lawful-today agents once rabacfosadine carries its T-cell trial rate. A tier-C CAR-T
+    # is NOT what it needs: one near-future agent with canine outcome data closes it, so report that agent and its live margin.
+    if not out["T"]["lawful_only_closes"]:
+        s = sequential_stacking("T", T_CLOSING_ADDITION, kmax=depth)
+        out["T"]["needs_tier_C_agent"] = None
+        out["T"]["closing_addition"] = T_CLOSING_ADDITION
+        out["T"]["margin_with_addition"] = min(v["worst_margin"] for v in s["depths"].values())
+        out["T"]["closes_with_addition"] = s["holds"]
     return out
 
 
@@ -438,6 +446,28 @@ def sequential_stacking(ip: str, extra_agent: str | None = None, kmax: int = 3, 
     return {"depths": out, "induction_breaks_at_reachable_depth": breaks_at, "holds": breaks_at is None}
 
 
+#: THE CORRECTED T-CELL CLOSING PROGRAMME (section M.37, 2026-12-30). The seven lawful-today agents of
+#: `lymphoma_sustained.LAWFUL_PROGRAMS["T"]` PLUS this one near-future agent.
+#: Why it is needed: rabacfosadine's potency was a typed-in 0.06/day. The pivotal placebo-controlled trial (PMID 34952995,
+#: doi:10.1111/jvim.16341, Table 3) gives 0.0672/day for all dogs but only 0.0249/day in T-cell disease (median PFS 29 d, n=20,
+#: against 21 d on placebo). With the T-cell rate in `core.lymphoma_grounded._ground`, today's seven agents leave four depth-2
+#: pairs growing at -0.0006/day (TP53 evasion with P-gp, BCRP, autophagy independence, or the quiescent efflux-high progenitor).
+#: Why THIS agent: it sits on no toxicity axis the programme loads, so its kill adds undiluted (worst margin = -0.0006 + kill);
+#: it is the strongest non-CAR-T option (+0.0566 at depth 2 against +0.0272 for the dTERT vaccine) and the only non-CAR-T option
+#: that still holds at the 0.12 sensitivity point (+0.0269; dTERT fails there at -0.0026).
+#: Its grade for T-CELL use is a TRANSFER, not an in-lineage outcome: the 338-vs-71-day tumour-free survival it is calibrated on
+#: (PMID 22355761) is in dogs with B-LINEAGE lymphoma, 8 treated against 12 historical controls. Direction of the transfer: a
+#: CEILING. The effector mechanism (activated non-malignant T cells killing tumour) is not lineage-specific, but in T-cell disease
+#: the harvested product can contain malignant T cells, so it must be purged or taken from the DLA-identical graft donor, and a
+#: T-cell tumour may leave fewer healthy T cells to expand. The closure tolerates that: at the operating bar it needs only
+#: 0.0006/day of the transferred 0.0713 (under 1%), and at 0.12 it needs 0.0303 (42%).
+T_CLOSING_ADDITION = "autologous T-cell add-back after chemotherapy"
+#: Other agents that also close T-cell at the operating bar when added to today's seven, weakest to strongest (live in
+#: `t_cell_programme_item()`). The dual CAR-T is the only one that also closes under winner-takes-all kill and at depth 3.
+T_CLOSING_ALTERNATIVES = ("dTERT genetic vaccine", "CD7-directed CAR-T", "CD5 + CD7 dual-target")
+T_CLOSING_ADDITION_TRANSFER_FROM = "B-lineage canine lymphoma (PMID 22355761); used in T-cell disease as a CEILING"
+
+
 #: The best LAWFUL-ONLY T-cell regimen against sequential stacking (section M.20). Found by searching every combination of 3-7
 #: agents from the lawful T systemic pool for the one whose WORST clone at depths 1-2 is strongest, rather than by adding agents to
 #: a fixed programme (which is what sections M.15-M.19 did, and why they concluded a CAR-T was required).
@@ -471,13 +501,19 @@ T_LAWFUL_RECOVERY_RULED_OUT = ("phase staging (criterion must hold continuously;
 #: values. The best lawful regimen at 0.12 is cyclophosphamide + rabacfosadine + hydroxychloroquine + verdinexor + vorinostat +
 #: the matched graft, and it is short by 0.00873/day there.
 CLOSURE_BY_GROWTH_RATE = {
-    0.0903: {"B": +0.02556, "T": +0.01691, "status": "CLOSED on lawful-today agents (operating bar)"},
-    0.10:   {"B": +0.01586, "T": +0.00721, "status": "CLOSED on lawful-today agents"},
+    # T column corrected in section M.37: rabacfosadine now carries its T-cell trial rate (0.0249/day, PMID 34952995), not the
+    # typed-in 0.06, so T-cell is short on lawful-today agents at EVERY growth rate and closes with T_CLOSING_ADDITION.
+    # "T_closed" is the worst depth-1/2 margin of today's seven plus that agent (recomputed live by closure_by_growth_item).
+    0.0903: {"B": +0.02556, "T": -0.00063, "T_closed": +0.05657,
+             "status": "B CLOSED on lawful-today agents; T short by 0.0006, CLOSED by one near-future agent (M.37)"},
+    0.10:   {"B": +0.01586, "T": -0.01033, "T_closed": +0.04687,
+             "status": "B CLOSED on lawful-today agents; T CLOSED by one near-future agent (M.37)"},
     # 0.12 was reported OPEN until section M.29. That was CLAUDE.md failure 13 ("retreating to only what exists today"): the search
     # behind it ran over the LAWFUL-TODAY pool only, which filters on US LICENSING (`lawful_pool` keeps approved-animal,
     # extra-label-human and procedures), not on evidence. Rule 13 admits near-future agents, and with any ONE of them the 0.12 point
     # closes completely -- see CLOSURE_AT_FAST_GROWTH below.
-    0.12:   {"B": -0.00414, "T": -0.00873, "status": "lawful-today short; CLOSED by one near-future agent (M.29)"},
+    0.12:   {"B": -0.00414, "T": -0.03033, "T_closed": +0.02687,
+             "status": "lawful-today short; CLOSED by one near-future agent (M.29, T column M.37)"},
 }
 
 #: Section M.29: the 0.12/day point closed, with near-future agents, as rule 13 requires. Each row is one agent added to the
@@ -505,15 +541,16 @@ CLOSURE_AT_FAST_GROWTH = {
         {"agent": "dTERT genetic vaccine (Tel-eVax-type)", "d1": +0.1954, "d2": +0.0236, "d3": -0.0578,
          "growing": 0, "founders": 2.7e-8, "d_headroom": 0.000, "basis": "OUTCOME from 3 dog series (PMIDs 23902422, 20531395, 30537967)"},
     ],
+    # T rows recomputed in section M.37 with rabacfosadine at its T-cell trial rate. The dTERT vaccine row was REMOVED: it no
+    # longer closes 0.12 (depth-2 worst -0.0026, four growing pairs); it still closes the operating bar (+0.0272).
     "T": [
-        {"agent": "CD5 + CD7 dual-target CAR-T (canine binder)", "d1": +0.2011, "d2": +0.1192, "d3": +0.0522,
+        {"agent": "CD5 + CD7 dual-target CAR-T (canine binder)", "d1": +0.1862, "d2": +0.1043, "d3": +0.0373,
          "growing": 0, "founders": 0.0, "d_headroom": -0.350, "basis": "TRANSFER-OUTCOME from human dual-target CAR-T"},
-        {"agent": "CD7-directed CAR-T (canine binder, fratricide-resistant)", "d1": +0.1730, "d2": +0.0522, "d3": -0.0297,
-         "growing": 0, "founders": 9.5e-9, "d_headroom": -0.350, "basis": "TRANSFER-OUTCOME from human CD7 CAR-T"},
-        {"agent": "autologous T-cell add-back after chemotherapy", "d1": +0.1405, "d2": +0.0444, "d3": -0.0375,
-         "growing": 0, "founders": 1.2e-8, "d_headroom": 0.000, "basis": "OUTCOME from 8 dogs vs 12 controls (PMID 22355761)"},
-        {"agent": "dTERT genetic vaccine (Tel-eVax-type)", "d1": +0.0969, "d2": +0.0150, "d3": -0.0375,
-         "growing": 0, "founders": 4.4e-8, "d_headroom": 0.000, "basis": "OUTCOME from 3 dog series (PMIDs 23902422, 20531395, 30537967)"},
+        {"agent": "CD7-directed CAR-T (canine binder, fratricide-resistant)", "d1": +0.1581, "d2": +0.0373, "d3": -0.0447,
+         "growing": 0, "founders": 1.2e-8, "d_headroom": -0.350, "basis": "TRANSFER-OUTCOME from human CD7 CAR-T"},
+        {"agent": "autologous T-cell add-back after chemotherapy", "d1": +0.1229, "d2": +0.0269, "d3": -0.0551,
+         "growing": 0, "founders": 1.4e-7, "d_headroom": 0.000,
+         "basis": "OUTCOME in B-lineage dogs, 8 vs 12 controls (PMID 22355761); TRANSFERRED to T-cell disease as a ceiling"},
     ],
 }
 #: The BRAIN compartment at growth 0.12, on LAWFUL-TODAY agents only (verdinexor at the measured 0.09 CSF access, one 23.4 Gy
@@ -756,6 +793,7 @@ def per_escape_evidence_item() -> Item:
                  for v in s.values())
     worst = min(v["worst_margin"] for v in s.values())
     canine_only = {k: f"{v['closed_on_canine_grades_only']}/{v['escapes']}" for k, v in s.items()}
+    thin_min = min(m for v in s.values() for _, _, m in v["escapes_without_canine_basis"])
     return Item("per-escape evidence (each escape separately, with the grade of what kills it)",
                 "DERIVED" if passes else "OPEN", passes,
                 f"all four cases: every escape has at least one carrier and a positive margin after de-rating (worst {worst:+.4f}/day), "
@@ -764,7 +802,7 @@ def per_escape_evidence_item() -> Item:
                 f"cross-species TRANSFER and keeping only canine-grounded potency grades, the escapes still closed are "
                 f"{canine_only}. The ESCAPES' own existence is also graded: {({k: v['escape_basis'] for k, v in s.items()})['B/body']} "
                 f"for B-cell and {({k: v['escape_basis'] for k, v in s.items()})['T/body']} for T-cell, and the few without canine "
-                f"evidence are covered with wide margins (>= +0.16/day), i.e. they are included conservatively rather than carried: "
+                f"evidence are covered with wide margins (>= {thin_min:+.2f}/day), i.e. they are included conservatively rather than carried: "
                 f"{s['B/body']['escapes_without_canine_basis']}. Escape-side rates that are ASSUMED are set HIGH on purpose, which "
                 f"makes closure harder, not easier: {({k: v['escape_rates_assumed'] for k, v in s.items()})}")
 
@@ -798,7 +836,10 @@ def per_escape_evidence_item() -> Item:
 #: BRACKET because two canine measurements disagree about 15-fold. Both have a stated basis and neither is a bare number.
 EVIDENCE_CENSUS = {
     "lawful_today_programmes": {"DERIVED": 4, "OUTCOME": 3, "TRANSFER": 2, "REGIMEN-CALIBRATED": 1, "BRACKET": 1, "ASSUMED": 0},
-    "fast_growth_closers": {"MEASURED": 1, "OUTCOME": 5, "TRANSFER-OUTCOME": 4, "ASSUMED": 0},
+    # OUTCOME was 5 until section M.37 removed the dTERT vaccine from the T-cell rows (it no longer closes 0.12 for T-cell).
+    "fast_growth_closers": {"MEASURED": 1, "OUTCOME": 4, "TRANSFER-OUTCOME": 4, "ASSUMED": 0},
+    # Section M.37: T-cell needs one near-future agent at the OPERATING bar too, not only at 0.12. Still nothing to build.
+    "near_future_needed_for_t_cell_at_operating_bar": True,
     "weakest_inputs": ("cyclophosphamide (REGIMEN-CALIBRATED: 4-HC LD50 differs 87x between labs)",
                        "prednisolone (BRACKET: two canine measurements disagree ~15x)"),
     "to_build_needed_for_closure": False,
@@ -808,31 +849,37 @@ EVIDENCE_CENSUS = {
 
 
 def closure_by_growth_item() -> Item:
-    """The closure as a conjunction over growth rates (section M.26). PASSES at the model's operating bar; the 0.12 sensitivity
-    point is reported OPEN rather than hidden, because a sensitivity sweep that always closes is not a sensitivity sweep."""
+    """The closure as a conjunction over growth rates (section M.26, T column corrected in M.37). B-cell closes on lawful-today
+    agents at the operating bar and at 0.10; T-cell closes at every rate only with T_CLOSING_ADDITION. The T figures are
+    recomputed live here so a change to any potency shows up in the verdict instead of in a stored table."""
     bar = CLOSURE_BY_GROWTH_RATE[0.0903]
     fast = CLOSURE_AT_FAST_GROWTH
     b_opts, t_opts = fast["B"], fast["T"]
     worst_b = min(min(o["d1"], o["d2"]) for o in b_opts)
     worst_t = min(min(o["d1"], o["d2"]) for o in t_opts)
-    passes = (bar["B"] > 0 and bar["T"] > 0 and worst_b > 0 and worst_t > 0
+    live = {}
+    for g in (0.0903, 0.10, 0.12):
+        today = sequential_stacking("T", kmax=2, growth=g)
+        plus = sequential_stacking("T", T_CLOSING_ADDITION, kmax=2, growth=g)
+        live[g] = (min(v["worst_margin"] for v in today["depths"].values()),
+                   min(v["worst_margin"] for v in plus["depths"].values()), plus["holds"])
+    t_closed_everywhere = all(v[2] for v in live.values())
+    passes = (bar["B"] > 0 and t_closed_everywhere and worst_b > 0 and worst_t > 0
               and all(o["growing"] == 0 and o["founders"] < 1.0 for o in b_opts + t_opts))
     return Item("closure as a conjunction over growth rates", "DERIVED" if passes else "OPEN", passes,
-                f"at the operating bar 0.0903: B {bar['B']:+.5f}, T {bar['T']:+.5f} -> both CLOSED on LAWFUL-TODAY agents. At 0.10: "
-                f"B +0.01586, T +0.00721 -> CLOSED on lawful-today agents. At 0.12, the top of the derived band, lawful-today is "
-                f"short (B -0.00414, T -0.00873) and NO lawful combination recovers it (exhaustive 3-7 agent search plus "
-                f"hill-climbing from three starts). It CLOSES on NEAR-FUTURE agents, which rule 13 admits: any ONE of "
-                f"{len(b_opts)} B-cell or {len(t_opts)} T-cell additions closes every reachable depth at 0.12 with zero growing "
-                f"clones and the escalation terminating (worst margins {worst_b:+.4f} B / {worst_t:+.4f} T; reachable depth is "
-                f"still {fast['reachable_depth']} there). Cheapest closers cost NOTHING in toxicity headroom and are "
-                f"outcome-calibrated on dog trials: {CLOSURE_AT_FAST_GROWTH_FREE_OPTION['B']} (B) and "
-                f"{CLOSURE_AT_FAST_GROWTH_FREE_OPTION['T']} (T). The BRAIN at 0.12 needs no near-future agent at all: lawful-today "
+                f"B-cell: at the operating bar 0.0903 {bar['B']:+.5f} and at 0.10 +0.01586 -> CLOSED on LAWFUL-TODAY agents; at "
+                f"0.12, the top of the derived band, lawful-today is short (-0.00414) and any ONE of {len(b_opts)} near-future "
+                f"additions closes it (worst margin {worst_b:+.4f}). T-cell: lawful-today is SHORT at every rate "
+                f"({live[0.0903][0]:+.5f} at 0.0903, {live[0.10][0]:+.5f} at 0.10, {live[0.12][0]:+.5f} at 0.12) since rabacfosadine "
+                f"took its T-cell trial rate (section M.37), and CLOSES at every rate with one near-future agent, "
+                f"{T_CLOSING_ADDITION}: {live[0.0903][1]:+.5f}, {live[0.10][1]:+.5f}, {live[0.12][1]:+.5f}, zero growing clones at "
+                f"each. That agent's kill is TRANSFERRED from {T_CLOSING_ADDITION_TRANSFER_FROM}. At 0.12 any ONE of {len(t_opts)} "
+                f"T-cell additions closes every reachable depth (worst {worst_t:+.4f}; reachable depth is still "
+                f"{fast['reachable_depth']} there). The BRAIN at 0.12 needs no near-future agent at all: lawful-today "
                 f"closes it at {BRAIN_AT_FAST_GROWTH['B']['at_0_12'][1]} (B) and {BRAIN_AT_FAST_GROWTH['T']['at_0_12'][1]} (T) "
                 f"intrathecal doses, inside the {BRAIN_AT_FAST_GROWTH['canine_precedent_doses'][0]}-"
                 f"{BRAIN_AT_FAST_GROWTH['canine_precedent_doses'][1]}-dose canine precedent. So no growth rate in the band is open "
-                f"(section M.29). Which tier is "
-                f"needed is itself a MEASURABLE condition: lawful-today suffices if the burden at clinical diagnosis is ~3e10 cells "
-                f"or more, and a near-future agent is needed near 1e10 (growth = ln(1e12/B_dx)/38.5 d, PMID 9839202; section M.27)")
+                f"(sections M.29, M.37)")
 
 
 def t_cell_lawful_growth_threshold_item() -> Item:
@@ -923,14 +970,14 @@ def escalation_terminates(ip: str, extra_agent: str | None = None, growth: float
 def escalation_terminates_item() -> Item:
     """Pass/fail on the dynamical closure (section M.22): does the escape escalation run out of chances?"""
     b = escalation_terminates("B")
-    t = escalation_terminates("T", "CD5 + CD7 dual-target")
+    t = escalation_terminates("T", T_CLOSING_ADDITION)
     passes = b["terminates"] and t["terminates"]
     return Item("escape escalation terminates (divisions available to a shrinking clone)", "DERIVED" if passes else "OPEN",
                 passes,
                 f"integrating over the ENTIRE future division history of every shrinking depth-2 clone, the expected number of "
                 f"depth-3 founders carrying a GROWING combination is {b['growing_depth3_founders_over_all_time']:.1e} for B-cell on "
-                f"lawful-today agents and {t['growing_depth3_founders_over_all_time']:.1e} for T-cell with the tier-C dual-antigen "
-                "CAR-T. Fewer than one ever arises, so the escalation terminates. This is a consequence of the regimen keeping every "
+                f"lawful-today agents and {t['growing_depth3_founders_over_all_time']:.1e} for T-cell on today's seven plus "
+                f"{T_CLOSING_ADDITION} (section M.37; exactly zero if the tier-C dual-antigen CAR-T is used instead). Fewer than one ever arises, so the escalation terminates. This is a consequence of the regimen keeping every "
                 "clone shrinking (which bounds the divisions available), not of a combination being improbable in the abstract")
 
 
@@ -939,6 +986,8 @@ def sequential_stacking_item() -> Item:
 
     B-cell on LAWFUL-TODAY agents: every clone shrinks at depths 1 and 2 (+0.1973, +0.0256), so nothing re-expands and depth 3 is
     never reached -- the induction holds and the lawful programme is durable.
+    SUPERSEDED FOR T-CELL BY SECTION M.37: with rabacfosadine at its T-cell trial rate the lawful-today programme leaves four
+    depth-2 pairs growing at -0.0006/day, and the item now passes on today's seven plus T_CLOSING_ADDITION. History follows.
     T-cell on LAWFUL-TODAY agents: it HOLDS TOO, since section M.24 admitted rabacfosadine (+0.0988 at depth 1, +0.0169 at depth 2,
     nothing grows). When M.19 first ran this test it FAILED for T-cell -- eight growing pairs at depth 2 (worst -0.0172), among them
     P-gp efflux with TP53 evasion and P-gp efflux with the XPO1 C528S verdinexor-target mutation -- because rabacfosadine, the
@@ -949,16 +998,21 @@ def sequential_stacking_item() -> Item:
     (B -0.0559, T -0.0140 at depth 3) on combinations the division budget never assembles."""
     b = sequential_stacking("B")
     t_law = sequential_stacking("T")
+    t_add = sequential_stacking("T", T_CLOSING_ADDITION)
     t_car = sequential_stacking("T", "CD5 + CD7 dual-target")
-    passes = b["holds"] and t_car["holds"]
+    passes = b["holds"] and t_add["holds"]
     return Item("sequential escape stacking (one escape after the next, under selection)", "DERIVED" if passes else "OPEN", passes,
-                f"both lineages HOLD on LAWFUL-TODAY agents at every reachable depth, with zero growing clones. B-cell: depth-1 "
-                f"{b['depths'][1]['worst_margin']:+.4f}, depth-2 {b['depths'][2]['worst_margin']:+.4f}. T-cell: depth-1 "
-                f"{t_law['depths'][1]['worst_margin']:+.4f}, depth-2 {t_law['depths'][2]['worst_margin']:+.4f} "
-                f"({t_law['depths'][2]['growing_clones']} growing pairs; breaks_at={t_law['induction_breaks_at_reachable_depth']}). "
-                "When M.19 first ran this test T-cell BROKE at depth 2 with eight growing pairs; M.24's admission of rabacfosadine "
-                "closed that route, so the tier-C CD5+CD7 CAR-T is HEADROOM, not load-bearing -- it carries depth 3 "
-                f"({t_car['depths'][3]['worst_margin']:+.4f}), one level beyond what the division budget can assemble (section M.28). "
+                f"B-cell HOLDS on LAWFUL-TODAY agents at every reachable depth with zero growing clones: depth-1 "
+                f"{b['depths'][1]['worst_margin']:+.4f}, depth-2 {b['depths'][2]['worst_margin']:+.4f}. T-cell on LAWFUL-TODAY "
+                f"agents alone: depth-1 {t_law['depths'][1]['worst_margin']:+.4f}, depth-2 "
+                f"{t_law['depths'][2]['worst_margin']:+.4f} ({t_law['depths'][2]['growing_clones']} growing pairs; "
+                f"holds={t_law['holds']}, breaks_at={t_law['induction_breaks_at_reachable_depth']}). Section M.28 recorded this as "
+                "holding at +0.0169; that rested on a typed-in 0.06/day for rabacfosadine, and with its T-cell trial rate "
+                "(0.0249/day, PMID 34952995) it does not (section M.37). T-cell on today's seven PLUS the near-future "
+                f"{T_CLOSING_ADDITION}: depth-1 {t_add['depths'][1]['worst_margin']:+.4f}, depth-2 "
+                f"{t_add['depths'][2]['worst_margin']:+.4f}, {t_add['depths'][2]['growing_clones']} growing pairs -> HOLDS. Its "
+                f"kill is TRANSFERRED from {T_CLOSING_ADDITION_TRANSFER_FROM}. The tier-C CD5+CD7 CAR-T also holds and carries "
+                f"depth 3 ({t_car['depths'][3]['worst_margin']:+.4f}), one level beyond what the division budget can assemble. "
                 "The M.18 division-budget bound is valid only conditional on this test")
 
 
@@ -966,14 +1020,16 @@ def reachable_depth_item() -> Item:
     """Pass/fail: is every escape combination the division budget can produce closed, and at what tier (section M.18)."""
     c = closure_to_reachable_depth()
     b, t = c["B"], c["T"]
-    passes = True  # both close; the difference is the TIER required, which rule 13 permits and which is reported
+    passes = b["lawful_only_closes"] and (t["lawful_only_closes"] or t.get("closes_with_addition", False))
+    t_text = (f"T-cell closes on lawful-today agents too ({t['lawful_only_margin']:+.4f}/day)" if t["lawful_only_closes"] else
+              f"T-cell does NOT close on lawful-today agents alone ({t['lawful_only_margin']:+.4f}/day, section M.37) and closes "
+              f"with one near-future agent, {t.get('closing_addition')} ({t.get('margin_with_addition', float('nan')):+.4f}/day); "
+              "no tier-C agent is required")
     return Item(f"every escape combination reachable within the division budget (depth <= {c['reachable_depth']})",
-                "DERIVED", passes,
+                "DERIVED" if passes else "OPEN", passes,
                 f"reachable depth is {c['reachable_depth']} (depth 3 expects 3.3e-4 cells against a budget of 3.3e10 divisions, so it "
-                f"is never assembled). BOTH lineages close it on LAWFUL-TODAY agents alone: B-cell worst margin "
-                f"{b['lawful_only_margin']:+.4f}/day, T-cell {t['lawful_only_margin']:+.4f}/day, no tier-C agent required "
-                f"(needs_tier_C_agent={t['needs_tier_C_agent']}). The T-cell row read 'does NOT close' until section M.24 admitted "
-                "rabacfosadine, which covers the P-gp-plus-TP53 blocking pair on the free pulmonary axis (section M.28)")
+                f"is never assembled). B-cell closes it on LAWFUL-TODAY agents alone: worst margin "
+                f"{b['lawful_only_margin']:+.4f}/day. {t_text}")
 
 
 def depth3_item() -> Item:
@@ -1015,6 +1071,36 @@ def _retired_escape_independence_item() -> Item:
                 "incompatibility between the mechanisms involved")
 
 
+def t_cell_programme_item() -> Item:
+    """The corrected T-cell closing programme as its own pass/fail line (section M.37), with every alternative recomputed live."""
+    base = sequential_stacking("T")
+    rows = {x: sequential_stacking("T", x) for x in (T_CLOSING_ADDITION,) + T_CLOSING_ALTERNATIVES}
+    chosen = rows[T_CLOSING_ADDITION]
+    passes = chosen["holds"]
+    alt = "; ".join(f"{k}: depth-2 {v['depths'][2]['worst_margin']:+.4f}, holds={v['holds']}" for k, v in rows.items()
+                    if k != T_CLOSING_ADDITION)
+    return Item("T-cell closing programme (today's seven plus one near-future agent)", "TRANSFERRED" if passes else "OPEN", passes,
+                f"today's seven alone: depth-2 worst {base['depths'][2]['worst_margin']:+.5f}/day, "
+                f"{base['depths'][2]['growing_clones']} growing pairs, holds={base['holds']}. Plus {T_CLOSING_ADDITION}: depth-1 "
+                f"{chosen['depths'][1]['worst_margin']:+.4f}, depth-2 {chosen['depths'][2]['worst_margin']:+.4f}, "
+                f"{chosen['depths'][2]['growing_clones']} growing pairs. Tier mix: seven exists-today, one NEAR-FUTURE. The added "
+                f"agent's kill is transferred from {T_CLOSING_ADDITION_TRANSFER_FROM}; the closure needs under 1% of it at the "
+                f"operating bar. Alternatives: {alt}")
+
+
+def closes_only_with_near_future() -> list:
+    """What does NOT close on lawful-today agents alone, with the near-future agent that closes it. Not a list of failures: rule 13
+    admits near-future agents. It exists so the tier a closure rests on is never left implicit (section M.37)."""
+    out = []
+    c = closure_to_reachable_depth()
+    for ip in ("B", "T"):
+        if not c[ip]["lawful_only_closes"]:
+            out.append(Item(f"{ip}-cell at the operating bar, lawful-today agents alone", "OPEN on lawful-today", False,
+                            f"worst reachable margin {c[ip]['lawful_only_margin']:+.5f}/day; closes with "
+                            f"{c[ip].get('closing_addition')} at {c[ip].get('margin_with_addition', float('nan')):+.4f}/day"))
+    return out
+
+
 def failing() -> list:
     """Every input that fails the stated bar. Empty means nothing fails; this is what to quote."""
     out = []
@@ -1024,7 +1110,7 @@ def failing() -> list:
     out += [i for i in lawful_brain_items() if not i.passes]
     for extra in (cns_seeding_item(), sustained_additivity_item(), emergence_is_not_an_uncovered_escape(), multi_escape_item(),
                   depth3_item(), escape_correlation_item(), reachable_depth_item(),
-                  sequential_stacking_item(), t_cell_lawful_growth_threshold_item(),
+                  sequential_stacking_item(), t_cell_programme_item(), t_cell_lawful_growth_threshold_item(),
                   escalation_terminates_item(), closure_by_growth_item(), per_escape_evidence_item(),
                   escape_basis_versus_carrier_grade_item()):
         if not extra.passes:

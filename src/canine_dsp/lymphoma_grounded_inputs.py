@@ -329,3 +329,18 @@ def continuous_it_cytarabine(immunophenotype: str, csf_setpoint_nM: float = 3000
     mg_per_day = csf_setpoint_nM * 1e-9 * _ARAC_MW * (DOG_CSF_VOLUME_ML / 1000.0) * k_elim_per_h * 24.0 * 1000.0
     return {"kill_per_day": kill, "ic50_nM": ic50.value, "setpoint_nM": csf_setpoint_nM,
             "infusion_mg_per_day": mg_per_day}
+
+
+# --- rabacfosadine, outcome-calibrated by immunophenotype (section M.36) ---------------------------
+#: Randomised, double-blinded, placebo-controlled trial, 148 dogs in the efficacy analysis (PMID 34952995, PMC8783351 full
+#: text). Median progression-free survival in days. Placebo is the pooled arm (n = 36): the paper gives no placebo median by
+#: immunophenotype. T-cell n = 20, B-cell n = 92 (Table 3); all rabacfosadine dogs n = 112.
+RABACFOSADINE_RCT_PFS_DAYS = {"placebo": 21.0, "all": 82.0, "B": 126.0, "T": 29.0}
+
+
+def rabacfosadine_outcome_kill(immunophenotype: str = "all", growth: float = GROWTH_PER_DAY) -> float:
+    """Per-day kill by the same rule as `core.lymphoma_universe.outcome_kill`: k = g * (1 - 1/ratio), ratio = PFS on drug /
+    PFS on placebo. All dogs 0.067, B-cell 0.075, T-cell 0.025. The catalogue literal 0.20 x 0.30 = 0.06 matches the all-dog
+    figure but overstates T-cell disease 2.4-fold, and the T-cell programme is the only place the model uses the drug."""
+    d = RABACFOSADINE_RCT_PFS_DAYS
+    return growth * (1.0 - d["placebo"] / d[immunophenotype])

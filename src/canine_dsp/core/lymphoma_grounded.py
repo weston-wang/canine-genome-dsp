@@ -206,6 +206,13 @@ def _ground(a: Agent, immunophenotype: str) -> Agent:
                                   "11167827) against the MEASURED canine tumour concentration ~31 uM (100x "
                                   "plasma, PMID 24991836). Human ATLL IC50 13-26 uM would give more. A P-gp "
                                   "substrate (PMID 32992777), so it does not cover the pump clone.")
+    if a.name == "rabacfosadine" and immunophenotype == "T":
+        k = gi.rabacfosadine_outcome_kill("T")
+        kw["potency"] = k / a.duty          # effective kill = potency x access x duty; the duty (0.30) is kept
+        kw["potency_evidence"] = (f"OUTCOME: {k:.3f}/day in T-cell disease = growth x (1 - 21/29), from the randomised "
+                                  "placebo-controlled trial (PMID 34952995): median PFS 29 d in 20 T-cell dogs against 21 d on "
+                                  "placebo (B-cell 126 d, all dogs 82 d). Replaces the literal 0.06/day, which matched the "
+                                  "all-dog figure (0.067) but not T-cell (section M.36).")
     if a.name.startswith("venetoclax"):
         kw["efflux_substrate"] = True      # sources conflict (PMID 29441961, 26927160 vs 34475043): conservative
     # CNS access replaced by non-canine MEASUREMENTS where they exist (each written as a transfer):
