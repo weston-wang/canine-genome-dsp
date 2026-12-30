@@ -3113,3 +3113,89 @@ as the default CDK4/6 agent (finding 3; it remains the choice if dordaviprone is
 **Deciding measurements this adds to the lab plan, in order:** (1) RGN3067 unbound fraction in brain
 homogenate; (2) RGN3067 and dordaviprone IC50 in the canine HS lines, TP53-mutant and wild-type (CHS-3);
 (3) canine PK for RGN3067.
+
+## 2026-12-30 (later): reference check of every number in the computed path
+
+**Asked (verbatim):** *"check the references ... i think if a number if used it actually had backing."*
+Each number that feeds the margin, toxicity or durability arithmetic was traced to the citation the
+code attaches to it and the source was re-fetched (PubMed abstract, PMC full text where PMC serves
+it). **That belief holds for the measured drug inputs and does not hold for the catalogue.**
+
+### Tally
+
+| Outcome | Count | Which |
+|---|---|---|
+| Source supports the number as described | 12 | cobimetinib IC50 372 nM and canine Cmax 1640 nM (PMID 39202410); duvelisib 287 nM (PMID 42129963); vincristine 1.77–2.69 ng/mL (PMID 25715778); vincristine Vd 0.660 L/kg and t½ 21.5 min (PMID 25649934); ribociclib IC50 40 nM and 374/560/2152 nM (PMID 31285369); ribociclib 170 nM, range 65–1770, at 400 mg (PMID 41206763); 243 d, 201 d, 10 of 16 (PMID 19453368); clodronate 2 of 5 dogs (PMID 19760220); hydroxychloroquine 100-fold tumour:plasma (PMC4203518 abstract); RGN3067 worst IC50 616 nM and non-substrate status (PMID 38398008); paxalisib not a P-gp/BCRP substrate (PMID 27638506) |
+| Source says something different | 6 | below |
+| Not verifiable here | 5 | sagopilone brain:plasma 0.80 and paclitaxel 0 (PMC serves no full text; abstract says only "free access to the brain"); paxalisib Kp,uu 0.31 (not in the abstract, no PMC copy); hydroxychloroquine 12.5 mg/kg/day; abemaciclib and duvelisib label figures (labels not re-fetched); anti-PD-1 0.02 ("this project's measured two-point figure", internal) |
+| No citation at all | 5 families | below |
+
+### The six where the source says something different
+
+1. **RGN3067 exposure, 20 µM.** Plasma total, not brain unbound; 97.4–98.2% protein-bound. Recorded
+   in the previous section.
+2. **RGN3067's worst IC50 comes from a 144-hour assay, and the model divides by 3 days.** The four
+   patient-derived lines (148–616 nM) were read after 144 h; only U87 and LN-18 (117, 560 nM) were 72 h
+   (PMC10887108, methods 2.2 and Fig. 6B). `k = ln(1 + C/IC50) / assay_days` with the right divisor
+   halves the kill. Combined with finding 1, the invading-edge margin is:
+
+   | Potency read | Kill /day | Invaded brain | CSF |
+   |---|---|---|---|
+   | 616 nM at its real 144 h, unbound average (fu 2.6%) | 0.063 | **−0.014** | +0.004 |
+   | same, fu 1.8% | 0.046 | −0.025 | −0.007 |
+   | LN-18 560 nM at 72 h, fu 2.6% | 0.137 | +0.033 | +0.051 |
+   | LN-18 560 nM at 72 h, fu 1.8% | 0.100 | +0.010 | +0.027 |
+
+   **This supersedes the +0.03 / +0.04 central estimate written earlier today.** The invading-edge margin
+   is about zero, between −0.03 and +0.03, and the CSF margin is between −0.01 and +0.05. Neither is a
+   closure by margin on this agent's published numbers.
+3. **`DEFAULT_ASSAY_DAYS = 3.0` is applied to every drug and is right for some.** Cobimetinib 72 h
+   (correct). Vincristine 48 h (PMC4488404; the model understates its kill by 1.5×). PRMT5 inhibitors
+   7 days (the model overstates by 2.3×). RGN3067 as above.
+4. **PRMT5-inhibitor potency, 10 nM "class GI50 <10 nM".** Viability GI50 in MTAP-null cells is **100 nM
+   for TNG908** (PMC11056935; 130 nM in HCT116), **20 nM for TNG456**, the brain-penetrant compound this
+   arm now names, and 4 nM only for TNG462, which the same paper says does not cross the barrier (efflux
+   ratio 80) (PMC13266975). The figure in use belongs to the one member that cannot be used in the brain.
+   Correct value for this arm: 20 nM, 7-day assay.
+5. **Ribociclib at 600 mg: 693 nM (range 68–2345), not 634** (PMC13070491). Favourable and not load-bearing;
+   the 400 mg figure is the one used.
+6. **Generic small-molecule brain access 0.021, described as "MEASURED small-molecule unbound access in
+   normal brain (chlorambucil, PMC6128565)".** That paper measures no brain concentration. It cites,
+   second-hand, a **total** brain-tissue:plasma ratio of chlorambucil in **normal rat** brain. So it is
+   one alkylator's total ratio in a rat, applied as the unbound access of every unspecified small
+   molecule in a dog. Under rule 15 that is a cross-compound transfer with no written comparison.
+   Grade TRANSFERRED at best, not MEASURED. It sets the "nothing closes without a penetrant drug"
+   baseline (−0.049/day) and the 9.35× shortfall, both of which inherit the weakness.
+
+Also found while reading PMID 25715778 at full text: the record says efflux "is measured present in
+canine HS" as the basis of route A13. The paper found ABCB1 mRNA raised in three lines and P-gp protein
+in two, **and then showed by rhodamine-123 efflux that the pump was not functional in any of the four
+lines** ("did not have enough function to efflux its substrate"). A13 stays listed, as a mechanism
+that could be acquired; "measured present" should read "expressed, not functional at baseline".
+
+### The five families with no citation behind them
+
+These are in the computed path and no source is attached in the code. Several say so in their own notes.
+
+| Family | Values | Where | What stands behind it |
+|---|---|---|---|
+| Catalogue kill potencies | 15 values, 0.06 to 0.30 per day (trametinib, ERK, CSF1R and CD204 0.20; PI3K 0.15; lomustine, parthenolide, sulfasalazine, hydroxychloroquine 0.10; statin, anti-CD47 0.08; clodronate 0.06; radiation 0.30; intrathecal 0.12; reference 0.15) | `core/catalogue.agents_in`, `microtubule_route.REFERENCE_POTENCY` | Nothing. Three are labelled ASSUMED in their notes |
+| Time-on-drug and dormancy | reference duty 0.80, lomustine 0.30, cycling fraction 0.20 | `microtubule_route`, `core/dormancy.py` | Nothing; the cycling fraction is swept 0.05–1.0 and says "unmeasured" |
+| Compartment access | liposome 0.01 / 0.30, antibody 0.001 / 0.01, cell therapy 0.5, small molecule in CSF 0.005 | `core/catalogue.py` | Nothing attached |
+| Toxicity budget fractions | 27 profiles, 0.2 to 0.85 | `core/toxicity.PROFILES` | Each cites a label or trial for *which* event is dose-limiting; the fraction itself is an ordinal judgement, and one profile says so |
+| Durability priors | second-primary rate 1.6 (0.8–3.0); reroute 0.18, 0.30, 0.35, 0.60; CSF failure 0.12 and 0.35; spread factor 3.0 | `emergence.py` | Judgement. The second-primary anchor (6 of 16 relapse-free) would give about 1.0, not 1.6; the code says the ten-year extrapolation is assumed |
+
+One more defect in the same path: `microtubule_route.build()` passes **one** `potency` argument to both
+the microtubule agent and paxalisib, so in the headline calculation the PI3K drug is given RGN3067's
+kill rate. Paxalisib has no potency of its own anywhere in the model.
+
+### What this does to the claims
+
+- The growth bar, the ribociclib access figures, the canine-cell potencies for cobimetinib, duvelisib
+  and vincristine, and the clodronate result are sound as cited.
+- The margin engine's catalogue runs on uncited potencies, so its "0 of 10 routes close on generic
+  drugs" baseline is illustrative, not derived.
+- The only computed kill margin at the invading edge rests on RGN3067, and on its published numbers
+  that margin is about zero.
+- Not corrected in code in this commit: `pkpd.PARAMS['rgn3067']`, `PARAMS['tng908']`, a per-drug
+  assay length, the 0.021 provenance label, 634 → 693, the paxalisib potency, and the A13 wording.
